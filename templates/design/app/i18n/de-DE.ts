@@ -87,6 +87,7 @@ export default {
   root: {
     commandActions: "Aktionen",
     noCommands: "Keine passenden Befehle",
+    quickActions: "Schnellaktionen",
     searchCommands: "Befehle suchen",
     noSelection: "Nichts ausgewählt",
     selectText: "Textebene auswählen",
@@ -870,7 +871,6 @@ export default {
       catalogUnavailable:
         "Die vollständige Schriftbibliothek konnte nicht geladen werden.",
       noTokens: "Keine Schrift-Tokens",
-      noWeightTokens: "Keine Gewichts-Tokens",
     },
     fontFamilies: {
       inherit: "Erben",
@@ -892,6 +892,8 @@ export default {
       bold: "Deutlich",
       extraBold: "Extra fett",
       black: "Schwarz",
+      italic: "{weight} kursiv",
+      variable: "Stärke: {value}",
     },
     textAligns: {
       left: "Links",
@@ -1806,7 +1808,7 @@ export default {
       star: "Stern",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Agent fragen",
       more: "Weitere Werkzeuge",
@@ -1871,9 +1873,11 @@ export default {
         "Eine Notiz zu allem hinterlassen, für ein Teammitglied oder den Agenten",
       interact: "Die laufende App verwenden",
       design: "Auf der Zeichenfläche bearbeiten",
+      commands: "Befehle suchen und ausführen",
+      zoom: "Zoom und Ansichtseinstellungen",
     },
     imageBar: {
-      tool: "Bild",
+      tool: "Bild erstellen",
       toolHelp: "Bilder aus einem Prompt erzeugen",
       placeholder: "Beschreibe ein Bild",
       model: "Modell",
@@ -1905,6 +1909,15 @@ export default {
       sendFailed:
         "Das konnte nicht an den Agenten gesendet werden. Dein Prompt ist zurück in der Leiste.",
     },
+    textCommands: {
+      alignLeft: "Text linksbündig",
+      alignCenter: "Text zentrieren",
+      alignRight: "Text rechtsbündig",
+      justify: "Text im Blocksatz",
+      uppercase: "Großbuchstaben",
+      lowercase: "Kleinbuchstaben",
+      capitalize: "Wortanfänge groß",
+    },
     keyboardShortcuts: {
       title: "Tastenkürzel",
       close: "Schließen: Tastenkürzel",
@@ -1934,6 +1947,7 @@ export default {
         alt: "Alt",
         shift: "Umschalt",
         arrowDown: "Pfeil nach unten",
+        space: "Leertaste",
         arrowLeft: "Pfeil nach links",
         arrowRight: "Pfeil nach rechts",
         arrowUp: "Pfeil nach oben",
@@ -1972,7 +1986,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "Pipette",
         commentTool: "Kommentar anheften",

@@ -14,6 +14,7 @@ export default {
   root: {
     commandActions: "Actions",
     noCommands: "No matching commands",
+    quickActions: "Quick actions",
     searchCommands: "Search commands",
     noSelection: "Nothing selected",
     selectText: "Select a text layer",
@@ -786,7 +787,6 @@ export default {
     fontPicker: {
       catalogUnavailable: "Couldn't load the full font library.",
       noTokens: "No font tokens",
-      noWeightTokens: "No weight tokens",
     },
     fontFamilies: {
       inherit: "Inherit",
@@ -808,6 +808,8 @@ export default {
       bold: "Bold",
       extraBold: "Extra Bold",
       black: "Black",
+      italic: "{weight} Italic",
+      variable: "Weight: {value}",
     },
     textAligns: {
       left: "Left",
@@ -1702,7 +1704,7 @@ export default {
       star: "Star",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Ask agent",
       more: "More tools",
@@ -1763,9 +1765,11 @@ export default {
       comment: "Leave a note on anything for a teammate or the agent",
       interact: "Use the running app",
       design: "Edit on the canvas",
+      commands: "Search and run any command",
+      zoom: "Zoom and view settings",
     },
     imageBar: {
-      tool: "Image",
+      tool: "Create image",
       toolHelp: "Generate images from a prompt",
       placeholder: "Describe an image",
       model: "Model",
@@ -1797,6 +1801,15 @@ export default {
       sendFailed:
         "Couldn't send that to the agent. Your prompt is back in the bar.",
     },
+    textCommands: {
+      alignLeft: "Align text left",
+      alignCenter: "Align text center",
+      alignRight: "Align text right",
+      justify: "Justify text",
+      uppercase: "Uppercase",
+      lowercase: "Lowercase",
+      capitalize: "Capitalize",
+    },
     keyboardShortcuts: {
       title: "Keyboard shortcuts",
       close: "Close keyboard shortcuts",
@@ -1826,6 +1839,7 @@ export default {
         alt: "Alt",
         shift: "Shift",
         arrowDown: "Down Arrow",
+        space: "Space",
         arrowLeft: "Left Arrow",
         arrowRight: "Right Arrow",
         arrowUp: "Up Arrow",
@@ -1864,7 +1878,7 @@ export default {
         frameTool: "Frame tool",
         textTool: "Text tool",
         penTool: "Pen tool",
-        handTool: "Hand tool",
+        handTool: "Pan tool",
         scaleTool: "Scale tool",
         eyedropper: "Eyedropper",
         commentTool: "Pin comment",

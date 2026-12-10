@@ -55,6 +55,7 @@ import {
   FieldTrailer,
   ScrubStyleInput,
 } from "./field-primitives";
+import { FrameSizeMenu } from "./frame-size-menu";
 import { SectionIconButton, SectionIconToggle } from "./inspector-controls";
 import { authoredStyleValue } from "./interaction-state-helpers";
 import {
@@ -312,6 +313,16 @@ export function LayoutSection({
 
   const layoutActions = (
     <>
+      {element.primitiveKind === "frame" && onStylesChange ? (
+        <FrameSizeMenu
+          onPick={(preset) =>
+            onStylesChange({
+              width: `${preset.width}px`,
+              height: `${preset.height}px`,
+            })
+          }
+        />
+      ) : null}
       {flexChild || gridChild ? (
         <LayoutAdvancedPopover
           element={element}

@@ -90,8 +90,10 @@ import { optionValue, parseNumericValue } from "./style-options";
 import {
   displayFontFamilyName,
   FONT_FAMILY_OPTIONS,
+  FONT_VARIABLE_WEIGHTS,
   FONT_WEIGHT_OPTIONS,
-  isKnownFontWeight,
+  fontWeightSelectValue,
+  parseFontWeightSelectValue,
   isTextDecorationLineActive,
   nextTextDecorationLineValue,
   letterSpacingScrubCssValue,
@@ -707,13 +709,32 @@ export function TypographyProperties({
             ...baseFontFamilyOptions,
           ],
   );
-  const baseFontWeightOptions = FONT_WEIGHT_OPTIONS.map((option) => ({
-    value: option.value,
-    label: t(`editPanel.fontWeights.${option.key}`),
-  }));
-  const currentFontWeight = styles.fontWeight || "400";
+  const weightName = (key: string) => t(`editPanel.fontWeights.${key}`);
+  const baseFontWeightOptions = [
+    ...FONT_WEIGHT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: weightName(option.key),
+    })),
+    ...FONT_WEIGHT_OPTIONS.map((option, index) => ({
+      value: fontWeightSelectValue(option.value, "italic"),
+      label: t("editPanel.fontWeights.italic", {
+        weight: weightName(option.key),
+      }),
+      separatorBefore: index === 0,
+    })),
+    ...FONT_VARIABLE_WEIGHTS.map((weight, index) => ({
+      value: weight,
+      label: t("editPanel.fontWeights.variable", { value: weight }),
+      separatorBefore: index === 0,
+    })),
+  ];
+  const currentFontWeight = fontWeightSelectValue(
+    styles.fontWeight || "400",
+    isMixedValue(styles.fontStyle) ? undefined : styles.fontStyle,
+  );
   const fontWeightOptions =
-    fontWeightIsMixed || isKnownFontWeight(currentFontWeight)
+    fontWeightIsMixed ||
+    baseFontWeightOptions.some((option) => option.value === currentFontWeight)
       ? baseFontWeightOptions
       : [
           { value: currentFontWeight, label: currentFontWeight },
@@ -936,7 +957,15 @@ export function TypographyProperties({
             {...(fontWeightBound && {
               onDetach: () => detachToken("fontWeight", authoredFontWeight),
             })}
-            onValueChange={(value) => onStyleChange("fontWeight", value)}
+            onValueChange={(value) => {
+              const { fontWeight, fontStyle } =
+                parseFontWeightSelectValue(value);
+              if (!value.startsWith("var(") && onStylesChange) {
+                onStylesChange({ fontWeight, fontStyle });
+              } else {
+                onStyleChange("fontWeight", value);
+              }
+            }}
             popupProps={{ "data-design-chrome-region": "right-panel" }}
             labels={{
               popup: t("editPanel.labels.weight"),
@@ -945,7 +974,6 @@ export function TypographyProperties({
               detach: t("designEditor.tokens.field.detach"),
               tokensLoading: t("designEditor.tokens.field.loading"),
               tokensError: t("editPanel.colorPicker.tokensFailed"),
-              noTokens: t("editPanel.fontPicker.noWeightTokens"),
             }}
           />
         </div>

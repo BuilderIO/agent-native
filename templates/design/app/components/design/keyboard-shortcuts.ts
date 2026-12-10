@@ -108,7 +108,7 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
   shortcut({
     id: "hand-tool",
     category: "tools",
-    bindings: ["h"],
+    bindings: ["space"],
     labelKey: "designEditor.keyboardShortcuts.commands.handTool",
     handler: "onHandTool",
   }),
@@ -645,6 +645,7 @@ const KEY_LABELS: Record<string, string> = {
   enter: "↩",
   escape: "Esc",
   plus: "+",
+  space: "Space",
   tab: "Tab",
 };
 
@@ -696,6 +697,7 @@ const ACCESSIBLE_KEY_NAME_BY_TOKEN: Record<string, string> = {
   delete: "delete",
   enter: "enter",
   shift: "shift",
+  space: "space",
   tab: "tab",
   "?": "questionMark",
   "\\": "backslash",

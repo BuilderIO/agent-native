@@ -115,6 +115,10 @@ export const canvasSelectionCssInputs = {
     fallback: "var(--fg-muted)",
     description: "Ink for an unselected object name displayed over artwork.",
   },
+  "--canvas-selection-label-ink": {
+    fallback: "var(--fg-brand, var(--_selection-ink))",
+    description: "Ink for an object name that is hovered or selected.",
+  },
 } as const satisfies CssInputs;
 
 const designFilePanelInset = {

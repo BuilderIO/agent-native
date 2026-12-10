@@ -85,6 +85,7 @@ export default {
   root: {
     commandActions: "操作",
     noCommands: "一致するコマンドがありません",
+    quickActions: "クイックアクション",
     searchCommands: "コマンドを検索",
     noSelection: "未選択",
     selectText: "テキストレイヤーを選択",
@@ -863,7 +864,6 @@ export default {
     fontPicker: {
       catalogUnavailable: "フォントライブラリ全体を読み込めませんでした。",
       noTokens: "フォントトークンがありません",
-      noWeightTokens: "ウェイトトークンがありません",
     },
     fontFamilies: {
       inherit: "継承する",
@@ -885,6 +885,8 @@ export default {
       bold: "大胆な",
       extraBold: "エクストラボールド",
       black: "黒",
+      italic: "{weight} イタリック",
+      variable: "ウェイト: {value}",
     },
     textAligns: {
       left: "左",
@@ -1783,7 +1785,7 @@ export default {
       star: "星",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "エージェントに質問",
       more: "その他のツール",
@@ -1844,9 +1846,11 @@ export default {
       comment: "チームメンバーやエージェント向けに、どの要素にもメモを残す",
       interact: "実行中のアプリを使う",
       design: "キャンバス上で編集",
+      commands: "コマンドを検索して実行",
+      zoom: "ズームと表示設定",
     },
     imageBar: {
-      tool: "画像",
+      tool: "画像を作成",
       toolHelp: "プロンプトから画像を生成",
       placeholder: "画像を説明してください",
       model: "モデル",
@@ -1877,6 +1881,15 @@ export default {
       sendFailed:
         "エージェントに送信できませんでした。プロンプトはバーに戻っています。",
     },
+    textCommands: {
+      alignLeft: "テキストを左揃え",
+      alignCenter: "テキストを中央揃え",
+      alignRight: "テキストを右揃え",
+      justify: "テキストを両端揃え",
+      uppercase: "大文字",
+      lowercase: "小文字",
+      capitalize: "先頭を大文字",
+    },
     keyboardShortcuts: {
       title: "キーボードショートカット",
       close: "近い: キーボードショートカット",
@@ -1906,6 +1919,7 @@ export default {
         alt: "Altキー",
         shift: "Shiftキー",
         arrowDown: "下矢印キー",
+        space: "スペース",
         arrowLeft: "左矢印キー",
         arrowRight: "右矢印キー",
         arrowUp: "上矢印キー",
@@ -1944,7 +1958,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "スポイトツール",
         commentTool: "コメントをピン留め",

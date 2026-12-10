@@ -95,6 +95,7 @@ import {
 import { createPortal } from "react-dom";
 
 import { useDesignBooting } from "@/components/design/DesignBootingContext";
+import { useViewSettings } from "@/hooks/use-view-settings";
 import {
   isDesignHostChatEmbed,
   sendToDesignAgentChatAndConfirm,
@@ -154,6 +155,7 @@ import {
   getReviewPopoverPlacement,
   isReviewPointVisible,
   placeReviewDraftPin,
+  reviewPlaneClipPath,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewPinPosition,
@@ -1008,6 +1010,24 @@ const WORKING_AREA_CHROME_SELECTOR =
   '[data-design-chrome-region="left-shell"], [data-design-chrome-region="right-panel"], [data-design-chrome-region="top-bar"]';
 const BOTTOM_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
 const BOTTOM_CHROME_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
+const TOOL_HINT_SELECTOR = "[data-design-tool-hint]";
+function placementPlaneClipPath(
+  plane: Pick<DOMRect, "left" | "top" | "width" | "height">,
+): string | undefined {
+  const rects = (selector: string, toBottom: boolean) =>
+    Array.from(document.querySelectorAll(selector), (element) => {
+      const { left, top, right, bottom, width, height } =
+        element.getBoundingClientRect();
+      return width > 0 && height > 0
+        ? [{ left, top, right, bottom, toBottom }]
+        : [];
+    }).flat();
+  return reviewPlaneClipPath(plane, [
+    ...rects(BOTTOM_CHROME_SELECTOR, true),
+    ...rects(TOOL_HINT_SELECTOR, false),
+  ]);
+}
+
 const CAMERA_SETTLE_RESCAN_MS = 150;
 const PLACEMENT_CENTER = { x: 50, y: 50 };
 // The Pin comment tool, which the label cannot find: it is translated.
@@ -1209,6 +1229,9 @@ export function ReviewCanvasPins({
   >([]);
   const [draftComposerOpen, setDraftComposerOpen] = useState(false);
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
+  const {
+    settings: { showResolvedComments },
+  } = useViewSettings({ enabled: Boolean(currentUserEmail) });
   const onActiveThreadChangeRef = useRef(onActiveThreadChange);
   onActiveThreadChangeRef.current = onActiveThreadChange;
   const emittedThreadIdRef = useRef<string | null>(null);
@@ -3270,7 +3293,7 @@ export function ReviewCanvasPins({
         watchedRegions.clear();
         document
           .querySelectorAll(
-            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
+            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}, ${TOOL_HINT_SELECTOR}`,
           )
           .forEach((region) => {
             watchedRegions.add(region);
@@ -3394,7 +3417,13 @@ export function ReviewCanvasPins({
   const nodesJudgeable =
     Object.keys(frameNodeGeometry).length > 0 ||
     Boolean(previewBody?.firstElementChild);
-  const visibleThreads = threads.filter((thread) => thread.root.anchor);
+  const visibleThreads = threads.filter(
+    (thread) =>
+      thread.root.anchor &&
+      (showResolvedComments ||
+        thread.root.status !== "resolved" ||
+        thread.root.threadId === activeThreadId),
+  );
   const positionedThreads = visibleThreads
     .flatMap((thread) => {
       const position = pinPositionFor(thread.root.threadId, thread.root.anchor);
@@ -3512,7 +3541,7 @@ export function ReviewCanvasPins({
           data-review-click-plane-target={
             screenAnchorId ?? (boardGeometry ? "board" : undefined)
           }
-          className="group fixed z-40 cursor-crosshair touch-pinch-zoom"
+          className="group fixed z-40 touch-pinch-zoom"
           onKeyDown={(event) => {
             if (
               event.key === "Escape" &&
@@ -3548,6 +3577,7 @@ export function ReviewCanvasPins({
             top: placementRect.top,
             width: placementRect.width,
             height: placementRect.height,
+            clipPath: placementPlaneClipPath(placementRect),
           }}
           onPointerDown={handlePlacementPointerDown}
           onPointerMove={(event) => {

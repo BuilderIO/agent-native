@@ -86,6 +86,7 @@ export default {
   root: {
     commandActions: "Ações",
     noCommands: "Nenhum comando correspondente",
+    quickActions: "Ações rápidas",
     searchCommands: "Buscar comandos",
     noSelection: "Nada selecionado",
     selectText: "Selecione uma camada de texto",
@@ -864,7 +865,6 @@ export default {
       catalogUnavailable:
         "Não foi possível carregar a biblioteca completa de fontes.",
       noTokens: "Nenhum token de fonte",
-      noWeightTokens: "Nenhum token de peso",
     },
     fontFamilies: {
       inherit: "Herdar",
@@ -886,6 +886,8 @@ export default {
       bold: "Audacioso",
       extraBold: "Extra Negrito",
       black: "Preto",
+      italic: "{weight} itálico",
+      variable: "Peso: {value}",
     },
     textAligns: {
       left: "Esquerda",
@@ -1792,7 +1794,7 @@ export default {
       star: "Estrela",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Perguntar ao agente",
       more: "Mais ferramentas",
@@ -1856,9 +1858,11 @@ export default {
         "Deixe uma nota em qualquer elemento para um colega ou para o agente",
       interact: "Use o app em execução",
       design: "Edite na tela",
+      commands: "Pesquise e execute qualquer comando",
+      zoom: "Zoom e ajustes de visualização",
     },
     imageBar: {
-      tool: "Imagem",
+      tool: "Criar imagem",
       toolHelp: "Gere imagens a partir de um prompt",
       placeholder: "Descreva uma imagem",
       model: "Modelo",
@@ -1892,6 +1896,15 @@ export default {
       sendFailed:
         "Não foi possível enviar isso ao agente. Seu prompt voltou para a barra.",
     },
+    textCommands: {
+      alignLeft: "Alinhar texto à esquerda",
+      alignCenter: "Centralizar texto",
+      alignRight: "Alinhar texto à direita",
+      justify: "Justificar texto",
+      uppercase: "Maiúsculas",
+      lowercase: "Minúsculas",
+      capitalize: "Capitalizar",
+    },
     keyboardShortcuts: {
       title: "Atalhos de teclado",
       close: "Fechar: Atalhos de teclado",
@@ -1921,6 +1934,7 @@ export default {
         alt: "Alt",
         shift: "Shift",
         arrowDown: "Seta para baixo",
+        space: "Espaço",
         arrowLeft: "Seta para a esquerda",
         arrowRight: "Seta para a direita",
         arrowUp: "Seta para cima",
@@ -1959,7 +1973,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "Conta-gotas",
         commentTool: "Fixar comentário",

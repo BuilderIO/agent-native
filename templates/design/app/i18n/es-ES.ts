@@ -86,6 +86,7 @@ export default {
   root: {
     commandActions: "Acciones",
     noCommands: "No hay comandos coincidentes",
+    quickActions: "Acciones rápidas",
     searchCommands: "Buscar comandos",
     noSelection: "Nada seleccionado",
     selectText: "Selecciona una capa de texto",
@@ -867,7 +868,6 @@ export default {
       catalogUnavailable:
         "No se pudo cargar la biblioteca completa de fuentes.",
       noTokens: "No hay tokens de fuente",
-      noWeightTokens: "No hay tokens de grosor",
     },
     fontFamilies: {
       inherit: "Heredar",
@@ -889,6 +889,8 @@ export default {
       bold: "Atrevido",
       extraBold: "Extra negrita",
       black: "Negro",
+      italic: "{weight} cursiva",
+      variable: "Grosor: {value}",
     },
     textAligns: {
       left: "Izquierda",
@@ -1799,7 +1801,7 @@ export default {
       star: "Estrella",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Preguntar al agente",
       more: "Más herramientas",
@@ -1865,9 +1867,11 @@ export default {
         "Deja una nota en cualquier elemento para un compañero o para el agente",
       interact: "Usa la app en ejecución",
       design: "Edita en el lienzo",
+      commands: "Busca y ejecuta cualquier comando",
+      zoom: "Zoom y ajustes de vista",
     },
     imageBar: {
-      tool: "Imagen",
+      tool: "Crear imagen",
       toolHelp: "Genera imágenes a partir de un prompt",
       placeholder: "Describe una imagen",
       model: "Modelo",
@@ -1902,6 +1906,15 @@ export default {
       sendFailed:
         "No se pudo enviar eso al agente. Tu mensaje sigue en la barra.",
     },
+    textCommands: {
+      alignLeft: "Alinear texto a la izquierda",
+      alignCenter: "Centrar texto",
+      alignRight: "Alinear texto a la derecha",
+      justify: "Justificar texto",
+      uppercase: "Mayúsculas",
+      lowercase: "Minúsculas",
+      capitalize: "Capitalizar",
+    },
     keyboardShortcuts: {
       title: "Atajos de teclado",
       close: "Cerca: Atajos de teclado",
@@ -1931,6 +1944,7 @@ export default {
         alt: "Alt",
         shift: "Mayús",
         arrowDown: "Flecha abajo",
+        space: "Barra espaciadora",
         arrowLeft: "Flecha izquierda",
         arrowRight: "Flecha derecha",
         arrowUp: "Flecha arriba",
@@ -1969,7 +1983,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "Cuentagotas",
         commentTool: "Fijar comentario",

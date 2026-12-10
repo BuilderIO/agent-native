@@ -84,6 +84,7 @@ export default {
   root: {
     commandActions: "작업",
     noCommands: "일치하는 명령이 없습니다",
+    quickActions: "빠른 작업",
     searchCommands: "명령 검색",
     noSelection: "선택 항목 없음",
     selectText: "텍스트 레이어 선택",
@@ -855,7 +856,6 @@ export default {
     fontPicker: {
       catalogUnavailable: "전체 글꼴 라이브러리를 불러오지 못했습니다.",
       noTokens: "글꼴 토큰 없음",
-      noWeightTokens: "굵기 토큰 없음",
     },
     fontFamilies: {
       inherit: "상속",
@@ -877,6 +877,8 @@ export default {
       bold: "용감한",
       extraBold: "매우 굵게",
       black: "검은색",
+      italic: "{weight} 이탤릭",
+      variable: "두께: {value}",
     },
     textAligns: {
       left: "왼쪽",
@@ -1762,7 +1764,7 @@ export default {
       star: "별",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "에이전트에게 질문",
       more: "더 많은 도구",
@@ -1823,9 +1825,11 @@ export default {
       comment: "팀원이나 에이전트에게 전달할 메모를 아무 항목에나 남기기",
       interact: "실행 중인 앱 사용",
       design: "캔버스에서 편집",
+      commands: "명령을 검색하고 실행",
+      zoom: "확대/축소 및 보기 설정",
     },
     imageBar: {
-      tool: "이미지",
+      tool: "이미지 만들기",
       toolHelp: "프롬프트로 이미지 생성",
       placeholder: "이미지를 설명하세요",
       model: "모델",
@@ -1856,6 +1860,15 @@ export default {
       sendFailed:
         "에이전트에 보내지 못했습니다. 프롬프트가 입력창에 다시 돌아와 있습니다.",
     },
+    textCommands: {
+      alignLeft: "텍스트 왼쪽 정렬",
+      alignCenter: "텍스트 가운데 정렬",
+      alignRight: "텍스트 오른쪽 정렬",
+      justify: "텍스트 양쪽 정렬",
+      uppercase: "대문자",
+      lowercase: "소문자",
+      capitalize: "단어 첫 글자 대문자",
+    },
     keyboardShortcuts: {
       title: "키보드 단축키",
       close: "닫다: 키보드 단축키",
@@ -1885,6 +1898,7 @@ export default {
         alt: "Alt 키",
         shift: "Shift 키",
         arrowDown: "아래쪽 화살표 키",
+        space: "스페이스",
         arrowLeft: "왼쪽 화살표 키",
         arrowRight: "오른쪽 화살표 키",
         arrowUp: "위쪽 화살표 키",
@@ -1923,7 +1937,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "스포이드",
         commentTool: "댓글 고정",

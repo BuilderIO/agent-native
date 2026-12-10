@@ -403,7 +403,6 @@ export function useDesignEditorView(editor: {
     handleSelectedScreenStyleChange,
     handleSelectedScreenStylesChange,
     canvasBackground,
-    themedCanvasBackground,
     handleCanvasBackgroundChange,
     handleScreenGeometryChange,
     handleScreenHeightModeChange,
@@ -432,13 +431,11 @@ export function useDesignEditorView(editor: {
     interactPickSource,
   } = editorLayerActions;
   const {
-    frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,
     handleTextTool,
     handlePenTool,
     handleHandTool,
-    handleScaleTool,
     pendingVisualStyleNavigationBlocker,
     activeLocalhostConnectionId,
     activeLocalhostConnectionResult,
@@ -1147,7 +1144,6 @@ export function useDesignEditorView(editor: {
     selectedScreenLayoutGrid,
     onLayoutGridChange: canEditDesign ? handleLayoutGridChange : undefined,
     canvasBackground,
-    canvasBackgroundFallback: themedCanvasBackground,
     onCanvasBackgroundChange: canEditDesign
       ? handleCanvasBackgroundChange
       : undefined,
@@ -1311,8 +1307,9 @@ export function useDesignEditorView(editor: {
       className="relative flex h-full flex-col overflow-hidden bg-surface-canvas"
     >
       <DesignCommandMenu
-        editorCommands={() =>
+        editorCommands={(quick) =>
           editorCommands(editor, {
+            quick,
             alignDisabledReason,
             changeMode: handleToolbarModeChange,
             share: firstOutputActionsAvailable ? openShare : undefined,
@@ -1426,15 +1423,11 @@ export function useDesignEditorView(editor: {
                     pinMode={pinMode}
                     activeTool={activeTool}
                     hasActiveFile={Boolean(activeFile)}
-                    frameToolDraws={frameToolDraws}
                     onFrameToolDrawsChange={setFrameToolDraws}
                     onMove={announcingToolArmed(handleMoveTool)}
                     onHand={announcingToolArmed(handleHandTool)}
-                    onScale={announcingToolArmed(handleScaleTool)}
                     onFrame={announcingToolArmed(handleFrameTool)}
                     onText={announcingToolArmed(handleTextTool)}
-                    onShape={announcingToolArmed(handleShapeTool)}
-                    onPen={announcingToolArmed(handlePenTool)}
                     onCommentPin={announcingToolArmed(handlePinToolToggle)}
                     canComment={canCommentDesign}
                     onCommands={
@@ -1442,9 +1435,6 @@ export function useDesignEditorView(editor: {
                         ? openCommandMenu
                         : undefined
                     }
-                    onAskAgent={askAgent.onAskAgent}
-                    askAgentActive={askAgent.askAgentActive}
-                    onImage={askAgent.onImage}
                     imageActive={askAgent.imageActive}
                     interactControls={interactBrowserControls}
                     onSelectToEdit={interactCapture.toggleSelect}

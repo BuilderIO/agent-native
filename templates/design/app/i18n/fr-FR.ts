@@ -88,6 +88,7 @@ export default {
   root: {
     commandActions: "Actions",
     noCommands: "Aucune commande correspondante",
+    quickActions: "Actions rapides",
     searchCommands: "Rechercher des commandes",
     noSelection: "Aucune sélection",
     selectText: "Sélectionnez un calque de texte",
@@ -867,7 +868,6 @@ export default {
       catalogUnavailable:
         "Impossible de charger la bibliothèque complète de polices.",
       noTokens: "Aucun jeton de police",
-      noWeightTokens: "Aucun jeton de graisse",
     },
     fontFamilies: {
       inherit: "Hériter",
@@ -889,6 +889,8 @@ export default {
       bold: "Audacieux",
       extraBold: "Extra audacieux",
       black: "Noir",
+      italic: "{weight} italique",
+      variable: "Graisse : {value}",
     },
     textAligns: {
       left: "Gauche",
@@ -1806,7 +1808,7 @@ export default {
       star: "Étoile",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Demander à l’agent",
       more: "Plus d’outils",
@@ -1873,9 +1875,11 @@ export default {
         "Laissez une note sur un élément pour un collègue ou pour l’agent",
       interact: "Utiliser l’application en cours d’exécution",
       design: "Modifier sur le canevas",
+      commands: "Rechercher et lancer une commande",
+      zoom: "Zoom et réglages d'affichage",
     },
     imageBar: {
-      tool: "Image",
+      tool: "Créer une image",
       toolHelp: "Générer des images à partir d’un prompt",
       placeholder: "Décrivez une image",
       model: "Modèle",
@@ -1908,6 +1912,15 @@ export default {
       sendFailed:
         "Impossible d’envoyer ceci à l’agent. Votre message est revenu dans la barre.",
     },
+    textCommands: {
+      alignLeft: "Aligner le texte à gauche",
+      alignCenter: "Centrer le texte",
+      alignRight: "Aligner le texte à droite",
+      justify: "Justifier le texte",
+      uppercase: "Majuscules",
+      lowercase: "Minuscules",
+      capitalize: "Initiales en majuscules",
+    },
     keyboardShortcuts: {
       title: "Raccourcis clavier",
       close: "Fermer: Raccourcis clavier",
@@ -1937,6 +1950,7 @@ export default {
         alt: "Alt",
         shift: "Majuscule",
         arrowDown: "Flèche vers le bas",
+        space: "Espace",
         arrowLeft: "Flèche vers la gauche",
         arrowRight: "Flèche vers la droite",
         arrowUp: "Flèche vers le haut",
@@ -1975,7 +1989,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "Pipette",
         commentTool: "Épingler un commentaire",

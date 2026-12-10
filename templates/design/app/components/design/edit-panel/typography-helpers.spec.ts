@@ -4,8 +4,11 @@ import { MIXED_VALUE } from "./selection-helpers";
 import {
   displayFontFamilyName,
   FONT_FAMILY_OPTIONS,
+  FONT_VARIABLE_WEIGHTS,
   FONT_WEIGHT_OPTIONS,
+  fontWeightSelectValue,
   isKnownFontWeight,
+  parseFontWeightSelectValue,
   isTextDecorationLineActive,
   letterSpacingScrubCssValue,
   nextTextDecorationLineValue,
@@ -608,5 +611,41 @@ describe("parseLetterSpacingInput / resolveLetterSpacingFieldValue", () => {
 describe("letterSpacingScrubCssValue", () => {
   it("keeps small percent tracking precise enough to round-trip through em", () => {
     expect(letterSpacingScrubCssValue(0.01, "%")).toBe("0.0001em");
+  });
+});
+
+describe("font weight select values", () => {
+  it("reads italic and oblique as the italic variant of the weight", () => {
+    expect(fontWeightSelectValue("700", "italic")).toBe("700 italic");
+    expect(fontWeightSelectValue("400", "oblique 10deg")).toBe("400 italic");
+    expect(fontWeightSelectValue("400", "normal")).toBe("400");
+    expect(fontWeightSelectValue("400", undefined)).toBe("400");
+  });
+
+  it("splits a select value into the weight and the style to write", () => {
+    expect(parseFontWeightSelectValue("700 italic")).toEqual({
+      fontWeight: "700",
+      fontStyle: "italic",
+    });
+    expect(parseFontWeightSelectValue("450")).toEqual({
+      fontWeight: "450",
+      fontStyle: "normal",
+    });
+  });
+
+  it("round-trips every listed weight in both styles", () => {
+    for (const { value } of FONT_WEIGHT_OPTIONS) {
+      for (const style of ["normal", "italic"] as const) {
+        expect(
+          parseFontWeightSelectValue(fontWeightSelectValue(value, style)),
+        ).toEqual({ fontWeight: value, fontStyle: style });
+      }
+    }
+  });
+
+  it("keeps the in-between weights off the named weights", () => {
+    for (const weight of FONT_VARIABLE_WEIGHTS) {
+      expect(isKnownFontWeight(weight)).toBe(false);
+    }
   });
 });

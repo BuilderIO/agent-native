@@ -8,12 +8,9 @@ import {
 import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
 import {
   Inspector,
-  InspectorContent,
   InspectorHeader,
-  InspectorSection,
-  InspectorSectionHeader,
 } from "@agent-native/toolkit/ui/base-ui/inspector";
-import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
+import { ChevronDownIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { useState } from "react";
 
 import {
@@ -21,42 +18,42 @@ import {
   type FrameSizePreset,
   type FrameSizePresetCategoryKey,
 } from "../inspector";
+import { FRAME_PRESET_CATEGORY_ICONS } from "./frame-preset-icons";
 
 function FramePresetCategoryGroup({
   title,
+  Icon,
   presets,
-  defaultOpen = false,
   onPick,
 }: {
   title: string;
+  Icon: (typeof FRAME_PRESET_CATEGORY_ICONS)[FrameSizePresetCategoryKey];
   presets: FrameSizePreset[];
-  defaultOpen?: boolean;
   onPick: (preset: FrameSizePreset) => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [open, setOpen] = useState(false);
 
   return (
-    <Collapsible
-      open={open}
-      onOpenChange={setOpen}
-      render={<InspectorSection />}
-    >
-      <InspectorSectionHeader>
-        <CollapsibleTrigger
-          render={<Button variant="ghost" color="gray" className="min-w-0" />}
-        >
-          {open ? (
-            <IconChevronDown />
-          ) : (
-            <IconChevronRight className="rtl:-scale-x-100" />
-          )}
-          <Heading as="h3" textStyle="label" truncate>
-            {title}
-          </Heading>
-        </CollapsibleTrigger>
-      </InspectorSectionHeader>
+    <Collapsible open={open} onOpenChange={setOpen}>
+      <CollapsibleTrigger
+        render={
+          <Button
+            variant="ghost"
+            color="gray"
+            className="w-full min-w-0 justify-start"
+          />
+        }
+      >
+        {open ? (
+          <ChevronDownIcon />
+        ) : (
+          <ChevronRightIcon className="rtl:-scale-x-100" />
+        )}
+        <Icon />
+        <span className="min-w-0 truncate">{title}</span>
+      </CollapsibleTrigger>
       <CollapsiblePanel>
-        <InspectorContent>
+        <div className="flex flex-col ps-12">
           {presets.map((preset) => (
             <Button
               key={preset.name}
@@ -76,13 +73,13 @@ function FramePresetCategoryGroup({
               </span>
             </Button>
           ))}
-        </InspectorContent>
+        </div>
       </CollapsiblePanel>
     </Collapsible>
   );
 }
 
-const FRAME_PRESET_CATEGORY_LABEL_KEYS: Record<
+export const FRAME_PRESET_CATEGORY_LABEL_KEYS: Record<
   FrameSizePresetCategoryKey,
   string
 > = {
@@ -113,15 +110,17 @@ export function FramePresetsPanel({
           {t("editPanel.framePresets.title")}
         </Heading>
       </InspectorHeader>
-      {FRAME_SIZE_PRESET_CATEGORIES.map((category, index) => (
-        <FramePresetCategoryGroup
-          key={category.key}
-          title={t(FRAME_PRESET_CATEGORY_LABEL_KEYS[category.key])}
-          presets={category.presets}
-          defaultOpen={index === 0}
-          onPick={onPick}
-        />
-      ))}
+      <div className="flex flex-col gap-0.5 p-2">
+        {FRAME_SIZE_PRESET_CATEGORIES.map((category) => (
+          <FramePresetCategoryGroup
+            key={category.key}
+            title={t(FRAME_PRESET_CATEGORY_LABEL_KEYS[category.key])}
+            Icon={FRAME_PRESET_CATEGORY_ICONS[category.key]}
+            presets={category.presets}
+            onPick={onPick}
+          />
+        ))}
+      </div>
     </Inspector>
   );
 }

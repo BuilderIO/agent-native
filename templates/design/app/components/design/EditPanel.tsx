@@ -148,6 +148,7 @@ import {
 } from "./edit-panel/fill-gradient-helpers";
 import { FillProperties } from "./edit-panel/fill-properties";
 import { FramePresetsPanel } from "./edit-panel/frame-presets-panel";
+import { FrameSizeMenu } from "./edit-panel/frame-size-menu";
 import type { InspectCodeSourceLocation } from "./edit-panel/inspect-code-source";
 import {
   InspectorIconButton,
@@ -365,7 +366,6 @@ interface EditPanelProps {
     next: Partial<LayoutGrid> | null,
   ) => void;
   canvasBackground?: string | null;
-  canvasBackgroundFallback?: string | null;
   onCanvasBackgroundChange?: (value: string, meta?: StyleChangeMeta) => void;
   onScreenGeometryChange?: (
     screenId: string,
@@ -907,7 +907,7 @@ function SelectionHeader({
         </div>
       }
     >
-      <Heading as="h2" textStyle="label">
+      <Heading as="h2" textStyle="label-large-strong">
         {title}
       </Heading>
       {repeatCount > 1 ? (
@@ -937,55 +937,10 @@ function ScreenSelectionHeader({
         </div>
       }
     >
-      <Heading as="h2" textStyle="label">
+      <Heading as="h2" textStyle="label-large-strong">
         {screen.title}
       </Heading>
     </DesignSelectionHeader>
-  );
-}
-
-function ScreenSizePresetPicker({
-  onPick,
-}: {
-  onPick: (preset: FrameSizePreset) => void;
-}) {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  const label = t("editPanel.framePresets.applyToFrame");
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <PopoverTrigger
-              render={
-                <IconButton
-                  type="button"
-                  variant="ghost"
-                  color="gray"
-                  size="sm"
-                  aria-label={label}
-                />
-              }
-            />
-          }
-        >
-          <IconDeviceMobile />
-        </TooltipTrigger>
-        <TooltipPopup side="left">{label}</TooltipPopup>
-      </Tooltip>
-      <PopoverPopup align="end" side="left" className="p-0">
-        <div className="flex max-h-80 flex-col overflow-hidden">
-          <FramePresetsPanel
-            onPick={(preset) => {
-              onPick(preset);
-              setOpen(false);
-            }}
-          />
-        </div>
-      </PopoverPopup>
-    </Popover>
   );
 }
 
@@ -1230,7 +1185,18 @@ function ScreenGeometryProperties({
           </div>
         </PanelSection>
       ) : null}
-      <PanelSection title={t("editPanel.sections.positionLayout")}>
+      <PanelSection
+        title={t("editPanel.sections.positionLayout")}
+        actions={
+          editable ? (
+            <FrameSizeMenu
+              onPick={(preset) =>
+                commit({ width: preset.width, height: preset.height })
+              }
+            />
+          ) : undefined
+        }
+      >
         <div className="flex min-w-0 flex-col gap-1">
           <InspectorGrid className="items-center">
             <div className="min-w-0">
@@ -1365,15 +1331,6 @@ function ScreenGeometryProperties({
                 }
               />
             </div>
-            {editable ? (
-              <ScreenSizePresetPicker
-                onPick={(preset) =>
-                  commit({ width: preset.width, height: preset.height })
-                }
-              />
-            ) : (
-              <div />
-            )}
             {onConstraintChange ? (
               <SizingConstraintRows
                 width={screen.sizeConstraints?.width}
@@ -1411,7 +1368,6 @@ function PageProperties({
   onStyleChange,
   onStylesChange,
   canvasBackground,
-  canvasBackgroundFallback,
   onCanvasBackgroundChange,
 }: {
   scope: "canvas" | "document";
@@ -1419,7 +1375,6 @@ function PageProperties({
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
   canvasBackground?: string | null;
-  canvasBackgroundFallback?: string | null;
   onCanvasBackgroundChange?: (value: string, meta?: StyleChangeMeta) => void;
 }) {
   const t = useT();
@@ -1452,7 +1407,7 @@ function PageProperties({
         <PanelSection title={t("editPanel.sections.canvas")}>
           <ColorInput
             label={t("editPanel.labels.background")}
-            value={canvasBackground ?? canvasBackgroundFallback ?? ""}
+            value={canvasBackground ?? ""}
             supportedPaintTypes={["solid", "none"]}
             onChange={(value, meta) => onCanvasBackgroundChange(value, meta)}
             allowDesignHistoryHotkeys
@@ -1977,7 +1932,6 @@ export const EditPanel = memo(function EditPanel({
   selectedScreenLayoutGrid,
   onLayoutGridChange,
   canvasBackground,
-  canvasBackgroundFallback,
   onCanvasBackgroundChange,
   onScreenGeometryChange,
   onScreenHeightModeChange,
@@ -2952,9 +2906,6 @@ export const EditPanel = memo(function EditPanel({
                       onStylesChange={onStylesChange}
                       {...(canvasBackground !== undefined
                         ? { canvasBackground }
-                        : {})}
-                      {...(canvasBackgroundFallback !== undefined
-                        ? { canvasBackgroundFallback }
                         : {})}
                       {...(onCanvasBackgroundChange !== undefined
                         ? { onCanvasBackgroundChange }

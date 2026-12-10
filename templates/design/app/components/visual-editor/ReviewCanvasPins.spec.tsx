@@ -26,6 +26,7 @@ import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-
 import { ReviewCommentEventContext } from "@/lib/review-comment-events";
 
 const mocks = vi.hoisted(() => ({
+  showResolvedComments: true,
   createMutate: vi.fn(),
   replyMutate: vi.fn(),
   reactMutate: vi.fn(),
@@ -137,6 +138,14 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   }),
   useAvatarUrl: () => null,
   useSession: () => ({ session: mocks.session }),
+}));
+
+vi.mock("@/hooks/use-view-settings", () => ({
+  useViewSettings: () => ({
+    settings: { showResolvedComments: mocks.showResolvedComments },
+    update: vi.fn(),
+    toggle: vi.fn(),
+  }),
 }));
 
 vi.mock("@agent-native/core/client/uploads", () => ({
@@ -548,6 +557,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     mocks.useRealComposer = false;
     mocks.useRealThreads = false;
     mocks.session = null;
+    mocks.showResolvedComments = true;
     // Comment boxes keep drafts in the browser; each test starts with none.
     window.localStorage.clear();
     mocks.createMutate.mockReset();
@@ -2478,6 +2488,24 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       expect(pin()?.getAttribute("aria-label")).toBe(
         "Thread by Sam, Alex, and 1 other, 3 comments",
       );
+    });
+
+    it("takes a resolved thread off the canvas unless resolved comments are shown", async () => {
+      reviewComments = [{ ...comment, status: "resolved" }];
+      mocks.showResolvedComments = false;
+      await renderPinsOnly();
+      expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(0);
+
+      mocks.showResolvedComments = true;
+      await renderPinsOnly();
+      expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(1);
+    });
+
+    it("keeps an open thread on the canvas whatever the resolved setting", async () => {
+      reviewComments = [{ ...comment, status: "open" }];
+      mocks.showResolvedComments = false;
+      await renderPinsOnly();
+      expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(1);
     });
 
     it("says resolved, and unread and resolved together, in the pin name", async () => {
