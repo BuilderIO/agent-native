@@ -91,6 +91,7 @@ import {
   agentNativeApiDisabledReason,
   assertAgentNativeApiEnabled,
 } from "./api-surface.js";
+import { resolveBrowserLocale } from "./browser-locale.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
 import {
   clientBuildId,
@@ -787,6 +788,10 @@ async function performActionFetch<T>(
   const tz = resolveUserTimezone();
   if (tz) {
     headers["x-user-timezone"] = tz;
+  }
+  const locale = resolveBrowserLocale();
+  if (locale) {
+    headers["x-user-locale"] = locale;
   }
   const browserSessionId = getOrCreateAnalyticsSessionId();
   if (browserSessionId) {

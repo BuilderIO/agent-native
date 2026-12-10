@@ -4608,6 +4608,7 @@ export default {
     expect(allowHeaders).toContain("X-Agent-Native-Client-Compatibility");
     expect(allowHeaders).toContain("X-Agent-Native-Build-Id");
     expect(allowHeaders).toContain("X-User-Timezone");
+    expect(allowHeaders).toContain("X-User-Locale");
   });
 
   it("mounts an action under its custom http.path, not its name", async () => {

@@ -211,6 +211,15 @@ export function normalizeLocaleCode(
   return match ?? null;
 }
 
+/** A built-in locale from an untrusted `x-user-locale` value; bare tags like `de` map to `de-DE`. */
+export function parseRequestLocale(
+  value: unknown,
+): BuiltinLocaleCode | undefined {
+  if (typeof value !== "string" || value.length > 35) return undefined;
+  const locale = normalizeLocaleCode(value.trim(), SUPPORTED_LOCALES);
+  return isLocaleCode(locale) ? locale : undefined;
+}
+
 export function normalizeLocalePreference(
   value: unknown,
   supportedLocales?: readonly LocaleCode[],

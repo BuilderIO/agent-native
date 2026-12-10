@@ -31,6 +31,7 @@ import {
 } from "../agent-engine-readiness.js";
 import { getOrCreateAnalyticsSessionId } from "../analytics-session.js";
 import { agentChatStreamingUrl, agentNativePath } from "../api-path.js";
+import { resolveBrowserLocale } from "../browser-locale.js";
 import { CHAT_REQUEST_TOO_LARGE_MESSAGE } from "../error-format.js";
 import {
   appendMissingFinalResponseWarning,
@@ -5638,6 +5639,10 @@ export function createAgentNativeChatRuntime(
       const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (timeZone && !headers.has("x-user-timezone")) {
         headers.set("x-user-timezone", timeZone);
+      }
+      const locale = resolveBrowserLocale();
+      if (locale && !headers.has("x-user-locale")) {
+        headers.set("x-user-locale", locale);
       }
       return headers;
     },

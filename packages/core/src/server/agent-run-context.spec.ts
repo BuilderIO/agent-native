@@ -624,6 +624,37 @@ describe("server/agent-run-context", () => {
     expect(requestContext.timezone).toBe("America/Los_Angeles");
   });
 
+  it("reads the UI locale header and ignores unsupported values", async () => {
+    const read = (locale: string) =>
+      resolveAgentRunRequestContext({
+        event: makeEvent({ "x-user-locale": locale }),
+        ownerContext: { owner: "alice@example.com", anonymous: false },
+      });
+
+    expect((await read("de-DE")).locale).toBe("de-DE");
+    expect((await read("es")).locale).toBe("es-ES");
+    expect((await read("xx-YY")).locale).toBeUndefined();
+    expect((await read("<script>")).locale).toBeUndefined();
+  });
+
+  it("restores the UI locale captured in a durable run payload", async () => {
+    const event = makeEvent();
+    event.context.__agentChatBackgroundBody = {
+      [AGENT_CHAT_REQUEST_CONTEXT_FIELD]: {
+        requestOrigin: "https://app.example.test",
+        locale: "ja-JP",
+      },
+    };
+
+    const requestContext = await resolveAgentRunRequestContext({
+      event,
+      ownerContext: { owner: "alice@example.com", anonymous: false },
+      isBackgroundWorker: true,
+    });
+
+    expect(requestContext.locale).toBe("ja-JP");
+  });
+
   it("does not restore loopback eligibility from a durable payload", async () => {
     const event = makeEvent();
     event.context.__agentChatBackgroundBody = {

@@ -235,6 +235,8 @@ export interface RequestContext {
   /** Ticket identity for a signed embed capability; never a user identity. */
   capabilitySessionId?: string;
   timezone?: string;
+  /** The locale the requesting UI resolved; a supported locale code only. */
+  locale?: string;
   /** Date calculation default, not a detected or persistable user preference. */
   dateTimezoneFallback?: "UTC";
   /**
@@ -767,6 +769,10 @@ export function getRequestTimezone(): string | undefined {
   const store = als.getStore();
   if (store !== undefined) return store.timezone;
   return processEnv("AGENT_USER_TIMEZONE");
+}
+
+export function getRequestLocale(): string | undefined {
+  return als.getStore()?.locale;
 }
 
 export function getRequestDateTimezone(): string | undefined {

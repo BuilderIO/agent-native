@@ -41,6 +41,7 @@ import {
 } from "../localization/shared.js";
 import { injectedAgentNativeConfig } from "./app-config.js";
 import { setClientAppState } from "./application-state.js";
+import { browserLanguageCandidates } from "./browser-locale.js";
 import { callAction } from "./use-action.js";
 import { useSession } from "./use-session.js";
 
@@ -183,15 +184,6 @@ const LocaleContext =
   globalThis.__AGENT_NATIVE_LOCALE_CONTEXT__ ??
   (globalThis.__AGENT_NATIVE_LOCALE_CONTEXT__ =
     createContext<LocaleContextValue | null>(null));
-
-function browserLanguageCandidates(): string[] {
-  if (typeof navigator === "undefined") return [];
-  return navigator.languages?.length
-    ? [...navigator.languages]
-    : navigator.language
-      ? [navigator.language]
-      : [];
-}
 
 function readStoredPreference(
   supportedLocales?: readonly LocaleCode[],

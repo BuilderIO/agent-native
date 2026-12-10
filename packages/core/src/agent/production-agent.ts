@@ -15375,6 +15375,7 @@ export function createProductionAgentHandler(
         ...(requestContext?.timezone
           ? { timezone: requestContext.timezone }
           : {}),
+        ...(requestContext?.locale ? { locale: requestContext.locale } : {}),
         isLoopbackRequest:
           !dispatchToBackground && requestContext?.isLoopbackRequest === true,
         isDirectLoopbackRequest:
