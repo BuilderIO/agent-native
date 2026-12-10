@@ -16,7 +16,7 @@ import {
   useLaunchDarklyFlag,
   useLaunchDarklyFlagStatus,
   useLaunchDarklyFlags,
-} from "./use-launchdarkly-flag.js";
+} from "./index.js";
 
 function jsonResponse(body: unknown): Response {
   return new Response(JSON.stringify(body), {
