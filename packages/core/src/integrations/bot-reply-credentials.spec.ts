@@ -45,6 +45,10 @@ function recordingAdapter(seen: Record<string, unknown>): PlatformAdapter {
       seen.hydrateIncomingMessage = replyPlatform();
       return message;
     },
+    async hydrateIncomingIdentity(message) {
+      seen.hydrateIncomingIdentity = replyPlatform();
+      return message;
+    },
     async sendResponse() {
       seen.sendResponse = replyPlatform();
       return { status: "delivered" };
@@ -90,6 +94,7 @@ describe("withBotReplyCredentials", () => {
       { userEmail: "owner@example.test", isIntegrationCaller: true },
       async () => {
         await adapter.hydrateIncomingMessage?.(incoming);
+        await adapter.hydrateIncomingIdentity?.(incoming);
         await adapter.sendResponse(message, incoming);
         await adapter.sendSystemNotice?.(incoming, "notice");
         await adapter.postProcessingPlaceholder?.(incoming);
@@ -109,6 +114,7 @@ describe("withBotReplyCredentials", () => {
 
     expect(seen).toEqual({
       hydrateIncomingMessage: "fake",
+      hydrateIncomingIdentity: "fake",
       sendResponse: "fake",
       sendSystemNotice: "fake",
       postProcessingPlaceholder: "fake",
