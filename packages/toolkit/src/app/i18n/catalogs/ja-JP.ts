@@ -1403,9 +1403,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "新規",
   "secrets.noKeysFound": "キーが見つかりません。",
   "secrets.overridesVault":
-    "この個人用キーは、ワークスペースの Vault の値を上書きします。Vault のキーを使用するには削除してください。",
+    "この個人用キーは、ワークスペースの Vault の値の代わりに使われます。",
   "secrets.overridesWorkspace":
-    "この個人用キーは、ワークスペースの値を上書きします。共有キーを使用するには削除してください。",
+    "この個人用キーは、ワークスペースの値の代わりに使われます。",
   "secrets.setForWorkspace": "このワークスペースの全員に設定されています。",
   "secrets.sourceEnvironment": "環境",
   "secrets.sourceVault": "Vault",
@@ -1414,6 +1414,15 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "必須",
   "secrets.searchKeys": "キーを検索...",
   "secrets.usePersonalKey": "代わりに個人用キーを使用",
+  "credentialChoice.useOrgs": "組織のものを使用",
+  "credentialChoice.useMine": "自分のものを使用",
+  "credentialChoice.mineInUse": "組織のキーの代わりに使われます",
+  "credentialChoice.orgsInUse": "代わりに組織のキーが使われます",
+  "credentialChoice.orgRowInUse": "あなた自身のキーの代わりに使われます",
+  "credentialChoice.orgRowMineInUse": "代わりにあなた自身のキーが使われます",
+  "credentialChoice.secretsOrgsInUse":
+    "個人用キーは保存されていますが、代わりにワークスペースの値が使われます。",
+  "credentialChoice.switchFailed": "キーを切り替えられませんでした",
   "secrets.testing": "テスト中…",
   "secrets.cannotCheckAlone": "このキーは単独では確認できません",
   "selection.attached": "選択範囲の {{formattedCount}} 文字を添付しました",
@@ -3273,6 +3282,8 @@ const messages: ToolkitAgentChatTranslation = {
     "接続済み · {{space}}。組織の接続の代わりに使われます。",
   "settingsModel.builderPersonalOverOrgPlain":
     "接続済み。組織の接続の代わりに使われます。",
+  "settingsModel.builderOrgOverPersonal":
+    "接続済み。代わりに組織の接続が使われます。",
   "settingsModel.builderUnknown": "Builder.io の接続を確認できませんでした。",
   "settingsModel.cancel": "キャンセル",
   "settingsModel.change": "変更",

@@ -288,6 +288,45 @@ describe("ApiKeysSettingsPage", () => {
     return header;
   }
 
+  it("says which of two same-name keys is in use and switches from the caller's row", async () => {
+    state.listing = listing({
+      canManageOrg: true,
+      keys: [
+        entry({ inUse: false }),
+        entry({ scope: "org", storedScope: "org", inUse: true }),
+      ],
+    });
+    callActionMock.mockResolvedValue({
+      key: "STRIPE_SECRET_KEY",
+      use: "personal",
+    });
+    await render();
+
+    const mine = row("secrets:STRIPE_SECRET_KEY");
+    expect(mine.textContent).toContain(
+      "The organization's key is used instead · Use mine",
+    );
+    const orgs = row("secrets:org-org:STRIPE_SECRET_KEY");
+    expect(orgs.textContent).toContain("Used instead of your own key");
+    expect(() => buttonByText("Use mine", orgs)).toThrow();
+
+    await act(async () => buttonByText("Use mine", mine).click());
+    expect(callActionMock).toHaveBeenCalledWith(
+      "set-credential-choice",
+      { key: "STRIPE_SECRET_KEY", use: "personal" },
+      { method: "POST" },
+    );
+  });
+
+  it("offers the organization's key while the caller's own is in use", async () => {
+    state.listing = listing({ keys: [entry({ inUse: true })] });
+    await render();
+
+    expect(row("secrets:STRIPE_SECRET_KEY").textContent).toContain(
+      "Used instead of the organization's key · Use the organization's",
+    );
+  });
+
   it("shows a member's own keys with what uses them, and managed keys collapsed", async () => {
     await render();
 

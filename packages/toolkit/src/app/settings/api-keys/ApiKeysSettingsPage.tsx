@@ -39,6 +39,7 @@ import {
 } from "../../integrations/index.js";
 import { toast } from "../../shared/toast.js";
 import { ReadOnlySettingValue } from "../app-group/ReadOnlySettingValue.js";
+import { CredentialChoiceButton } from "../CredentialChoiceButton.js";
 import { ProviderDialog } from "../model/ProviderDialog.js";
 import { SettingsGroup, SettingsRow } from "../SettingsRow.js";
 import { useSettingsPageHeader } from "../shell/context.js";
@@ -64,6 +65,7 @@ import {
 
 const K = "agentChat.settingsApiKeys.";
 const M = "agentChat.settingsModel.";
+const C = "agentChat.credentialChoice.";
 
 type ProviderDialogState =
   | { mode: "manage"; provider: AgentProviderId; scope: AgentEngineKeyScope }
@@ -338,12 +340,31 @@ function KeyRow({
   const usedBy = <UsedBy entry={entry} />;
   const hasUse = !!entry.provider || usedByFeatures(entry).length > 0;
   const custom = !entry.registered && !entry.provider;
+  const choice =
+    entry.inUse === undefined ? null : (
+      <>
+        {entry.masked || hasUse ? " · " : null}
+        {entry.scope === "user" ? (
+          <>
+            {t(entry.inUse ? `${C}mineInUse` : `${C}orgsInUse`)}
+            {" · "}
+            <CredentialChoiceButton
+              name={entry.name}
+              use={entry.inUse ? "shared" : "personal"}
+            />
+          </>
+        ) : (
+          t(entry.inUse ? `${C}orgRowInUse` : `${C}orgRowMineInUse`)
+        )}
+      </>
+    );
   const description: ReactNode = (
     <>
       {entry.masked ? <span className="font-mono">{entry.masked}</span> : null}
       {entry.masked && hasUse ? " · " : null}
       {hasUse ? usedBy : null}
-      {custom && entry.canEditOrigins && (entry.masked || hasUse)
+      {choice}
+      {custom && entry.canEditOrigins && (entry.masked || hasUse || choice)
         ? " · "
         : null}
       {custom && entry.canEditOrigins
@@ -393,7 +414,7 @@ function KeyRow({
         )
       }
       description={
-        entry.masked || hasUse || (custom && entry.canEditOrigins)
+        entry.masked || hasUse || choice || (custom && entry.canEditOrigins)
           ? description
           : undefined
       }

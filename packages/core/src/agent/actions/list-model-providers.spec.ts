@@ -19,6 +19,15 @@ const mocks = vi.hoisted(() => ({
   defaultReadContext: null as Record<string, unknown> | null,
   authorityAllowed: true,
   deploymentEngines: new Set<string>(),
+  shared: new Set<string>(),
+  readChoices: vi.fn(),
+}));
+
+vi.mock("../../server/credential-read-order.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../../server/credential-read-order.js")
+  >()),
+  readSharedCredentialChoices: mocks.readChoices,
 }));
 
 vi.mock("../../secrets/storage.js", () => ({
@@ -182,6 +191,9 @@ beforeEach(() => {
   mocks.defaultReadContext = null;
   mocks.authorityAllowed = true;
   mocks.deploymentEngines.clear();
+  mocks.shared.clear();
+  mocks.readChoices.mockReset();
+  mocks.readChoices.mockImplementation(async () => new Set(mocks.shared));
 });
 
 describe("list-model-providers", () => {
@@ -375,6 +387,42 @@ describe("list-model-providers", () => {
       masked: "••••3333",
     });
     expect(entry(listing, "anthropic").org).not.toBeNull();
+  });
+
+  it("says which of two saved keys the caller's chats run on", async () => {
+    setSecret("org", "org-1", "ANTHROPIC_API_KEY", "sk-ant-test-fake-2222");
+    setSecret(
+      "user",
+      "member@example.com",
+      "ANTHROPIC_API_KEY",
+      "sk-ant-test-fake-3333",
+    );
+    setSecret("org", "org-1", "OPENAI_API_KEY", "sk-test-fake-4444");
+    let listing = await run("member@example.com");
+    expect(entry(listing, "anthropic").inUse).toBe("user");
+    expect(entry(listing, "openai").inUse).toBeUndefined();
+
+    mocks.shared.add("ANTHROPIC_API_KEY");
+    listing = await run("member@example.com");
+    expect(entry(listing, "anthropic").inUse).toBe("org");
+    expect(mocks.readChoices).toHaveBeenCalledWith(
+      "org-1",
+      "member@example.com",
+    );
+  });
+
+  it("leaves the choice out while a member's personal keys are restricted", async () => {
+    mocks.restricted = true;
+    setSecret("org", "org-1", "ANTHROPIC_API_KEY", "sk-ant-test-fake-2222");
+    setSecret(
+      "user",
+      "member@example.com",
+      "ANTHROPIC_API_KEY",
+      "sk-ant-test-fake-3333",
+    );
+    const listing = await run("member@example.com");
+    expect(entry(listing, "anthropic").inUse).toBeUndefined();
+    expect(mocks.readChoices).not.toHaveBeenCalled();
   });
 
   it("lists a key in the organization's legacy workspace row as the organization's", async () => {

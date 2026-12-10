@@ -1383,9 +1383,9 @@ const messages = {
   "secrets.newKey": "New",
   "secrets.noKeysFound": "No keys found.",
   "secrets.overridesVault":
-    "This personal key overrides the workspace Vault value. Remove it to use the Vault key.",
+    "This personal key is used instead of the workspace Vault value.",
   "secrets.overridesWorkspace":
-    "This personal key overrides the workspace value. Remove it to use the shared key.",
+    "This personal key is used instead of the workspace value.",
   "secrets.setForWorkspace": "Set for everyone in this workspace.",
   "secrets.sourceEnvironment": "Environment",
   "secrets.sourceVault": "Vault",
@@ -1394,6 +1394,15 @@ const messages = {
   "secrets.required": "Required",
   "secrets.searchKeys": "Search keys...",
   "secrets.usePersonalKey": "Use a personal key instead",
+  "credentialChoice.useOrgs": "Use the organization's",
+  "credentialChoice.useMine": "Use mine",
+  "credentialChoice.mineInUse": "Used instead of the organization's key",
+  "credentialChoice.orgsInUse": "The organization's key is used instead",
+  "credentialChoice.orgRowInUse": "Used instead of your own key",
+  "credentialChoice.orgRowMineInUse": "Your own key is used instead",
+  "credentialChoice.secretsOrgsInUse":
+    "Your personal key is saved, but the workspace value is used instead.",
+  "credentialChoice.switchFailed": "Couldn't switch keys",
   "secrets.testing": "Testing…",
   "secrets.cannotCheckAlone": "This key can't be checked on its own",
   "selection.attached": "{{formattedCount}} characters of selection attached",
@@ -3283,6 +3292,8 @@ const messages = {
     "Connected · {{space}}. Used instead of the organization's connection.",
   "settingsModel.builderPersonalOverOrgPlain":
     "Connected. Used instead of the organization's connection.",
+  "settingsModel.builderOrgOverPersonal":
+    "Connected. The organization's connection is used instead.",
   "settingsModel.builderUnknown": "Couldn't check the Builder.io connection.",
   "settingsModel.cancel": "Cancel",
   "settingsModel.change": "Change",

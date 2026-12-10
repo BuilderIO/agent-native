@@ -39,6 +39,7 @@ import React, {
 
 import { useOrgSwitcherAppLinks } from "../org/workspace-app-links.js";
 import { PrimitiveButton as Button } from "../PrimitiveButton.js";
+import { CredentialChoiceButton } from "./CredentialChoiceButton.js";
 import { KeyProviderTile } from "./KeyProviderTile.js";
 import { NewKeyMenu, normalizeKeyName } from "./NewKeyMenu.js";
 import { SettingsCrossLinkHint } from "./SettingsCrossLinkHint.js";
@@ -699,7 +700,12 @@ function SecretCard({
                         secret.overrides === "vault"
                           ? "secrets.overridesVault"
                           : "secrets.overridesWorkspace",
-                      )}
+                      )}{" "}
+                      <CredentialChoiceButton
+                        name={secret.key}
+                        use="shared"
+                        onChanged={onChanged}
+                      />
                     </p>
                   )}
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -750,9 +756,20 @@ function SecretCard({
               {isShadowedSet && (
                 <>
                   <p className="text-[10px] text-muted-foreground">
-                    {secret.source === "vault"
-                      ? t("secrets.managedInVault")
-                      : t("secrets.setForWorkspace")}
+                    {secret.personalUnused ? (
+                      <>
+                        {t("agentChat.credentialChoice.secretsOrgsInUse")}{" "}
+                        <CredentialChoiceButton
+                          name={secret.key}
+                          use="personal"
+                          onChanged={onChanged}
+                        />
+                      </>
+                    ) : secret.source === "vault" ? (
+                      t("secrets.managedInVault")
+                    ) : (
+                      t("secrets.setForWorkspace")
+                    )}
                   </p>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Button
@@ -783,7 +800,7 @@ function SecretCard({
                         <IconExternalLink size={10} />
                       </a>
                     )}
-                    {secret.scope === "user" && (
+                    {secret.scope === "user" && !secret.personalUnused && (
                       <Button
                         type="button"
                         intent="neutral"
