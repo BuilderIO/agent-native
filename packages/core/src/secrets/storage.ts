@@ -28,6 +28,7 @@ import {
 } from "../db/client.js";
 import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
 import { isDeployedServerRuntime } from "../db/server-runtime.js";
+import { sql } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
 import { invalidateAgentEngineStatusCache } from "../server/agent-engine-status-cache.js";
 import { isLoopbackHost } from "../server/origin-allowlist.js";
@@ -614,6 +615,86 @@ export async function readAppSecrets(args: {
     );
   }
   return results;
+}
+
+/**
+ * Fill this request's memo for every key at every scope with one statement, so
+ * a credential's scope waterfall answers from memory. A row that cannot be
+ * decrypted is left out of the memo: the read that needs it reports the
+ * failure. Throws when the statement fails; without a request memo it does
+ * nothing.
+ */
+export async function prefetchAppSecrets(args: {
+  keys: readonly string[];
+  scopes: ReadonlyArray<{ scope: SecretScope; scopeId: string }>;
+}): Promise<void> {
+  const cache = requestSecretsCache();
+  if (!cache) return;
+  const misses = new Set<string>();
+  const keys = new Set<string>();
+  const scopes = new Map<string, { scope: SecretScope; scopeId: string }>();
+  for (const key of args.keys) {
+    if (!key) continue;
+    for (const { scope, scopeId } of args.scopes) {
+      const cacheKey = secretCacheKey({ key, scope, scopeId });
+      if (cache.has(cacheKey)) continue;
+      misses.add(cacheKey);
+      keys.add(key);
+      scopes.set(`${scope}|${scopeId}`, { scope, scopeId });
+    }
+  }
+  if (misses.size === 0) return;
+
+  const keyList = [...keys];
+  const scopeList = [...scopes.values()];
+  const scopeMatch = sql.join(
+    scopeList.map(
+      ({ scope, scopeId }) =>
+        sql`(scope = ${sql.value(scope)} AND scope_id = ${sql.value(scopeId)})`,
+    ),
+    sql` OR `,
+  );
+  const { rows } = await getDbExec().execute(
+    sql`SELECT scope, scope_id, key, encrypted_value, shared_encrypted_value, updated_at, id FROM app_secrets WHERE key IN ${sql.in(keyList)} AND (${scopeMatch})`,
+  );
+  const answered = new Map<string, ReadSecretResult | undefined>();
+  for (const row of rows) {
+    const ref: SecretRef = {
+      key: String(row.key ?? ""),
+      scope: String(row.scope ?? "") as SecretScope,
+      scopeId: String(row.scope_id ?? ""),
+    };
+    const cacheKey = secretCacheKey(ref);
+    if (!misses.has(cacheKey)) continue;
+    try {
+      const decrypted = decryptAppSecretValue(
+        row.encrypted_value as string,
+        row.shared_encrypted_value as string | null,
+      );
+      if (decrypted.needsSharedCiphertext) {
+        await populateSharedAppSecret(
+          row.id,
+          decrypted.value,
+          decrypted.sharedCiphertextToReplace ?? null,
+        );
+      }
+      answered.set(cacheKey, {
+        value: decrypted.value,
+        last4: last4(decrypted.value),
+        updatedAt: Number(row.updated_at ?? 0),
+      });
+    } catch {
+      answered.set(cacheKey, undefined);
+    }
+  }
+  for (const cacheKey of misses) {
+    if (!answered.has(cacheKey)) {
+      cache.set(cacheKey, null);
+      continue;
+    }
+    const result = answered.get(cacheKey);
+    if (result) cache.set(cacheKey, result);
+  }
 }
 
 export async function getAppSecretMeta(

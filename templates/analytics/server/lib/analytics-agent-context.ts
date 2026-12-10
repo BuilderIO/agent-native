@@ -15,6 +15,10 @@ import {
   type AnalyticsQueryCatalogCandidate,
 } from "./analytics-query-catalog";
 import { renderDataDictionary } from "./data-dictionary-context";
+import {
+  loadDbtMetricCatalog,
+  type DbtSemanticLayerFacts,
+} from "./dbt-metric-catalog";
 
 const CATALOG_CANDIDATE_LIMIT = 24;
 const PROMPT_CANDIDATE_LIMIT = 8;
@@ -23,6 +27,7 @@ const MAX_REFERENCE_CONTENT_CHARS = 4_000;
 const MAX_EMBEDDING_CACHE_ENTRIES = 256;
 const MAX_EMBEDDING_SUMMARY_CHARS = 400;
 const DOCUMENT_EMBEDDING_TIMEOUT_MS = 15_000;
+const DBT_PREFETCH_WAIT_MS = 600;
 
 export interface AnalyticsPromptCandidate {
   id: string;
@@ -185,7 +190,29 @@ function candidateContent(candidate: AnalyticsQueryCatalogCandidate): string {
       : []),
   ];
   if (candidate.kind === "data-dictionary") {
+    const repository = candidate.dbtRepository;
     lines.push(
+      candidate.dbtSemanticLayer
+        ? `${dbtSemanticLayerLabel(candidate.dbtSemanticLayer)}.`
+        : "",
+      candidate.dbtSemanticLayer
+        ? [
+            candidate.dbtSemanticLayer.metricType
+              ? `Metric type: ${candidate.dbtSemanticLayer.metricType}.`
+              : "",
+            candidate.dbtSemanticLayer.dimensions.length
+              ? `Dimensions: ${candidate.dbtSemanticLayer.dimensions.join(", ")}.`
+              : "",
+            candidate.dbtSemanticLayer.granularities.length
+              ? `Time granularities: ${candidate.dbtSemanticLayer.granularities.join(", ")}.`
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" ")
+        : "",
+      repository
+        ? `Also in the dbt repository index (source ${repository.source ?? "not recorded"}; path ${repository.sourcePath ?? "not recorded"}; revision ${repository.sourceRevision ?? "not recorded"}; repository metadata ${repository.stale ? "stale" : "within refresh window or unreported"}).`
+        : "",
       renderDataDictionary([
         {
           metric: candidate.metric,
@@ -219,7 +246,11 @@ function candidateContent(candidate: AnalyticsQueryCatalogCandidate): string {
           : `Subject scope: ${candidate.semanticScope}.`
         : "",
       candidate.origin === "source-index"
-        ? `Source metadata freshness timestamp: ${candidate.sourceIndexGeneratedAt ?? "unknown time"}; age: ${candidate.sourceIndexAgeDays ?? "unknown"} days; freshness: ${staleSourceIndex ? "stale" : "within refresh window or unreported"}; source revisions: ${candidate.sourceIndexSources ?? "not recorded"}; source path: ${candidate.sourcePath ?? "not recorded"}; entry revision: ${candidate.sourceRevision ?? "not recorded"}. Static metadata is a search aid, not proof of runtime behavior; verify model grain, lineage, and current live schema before SQL.`
+        ? `${candidate.sourceKind === "dbt" ? "Parsed from the dbt repository. " : ""}Source metadata freshness timestamp: ${candidate.sourceIndexGeneratedAt ?? "unknown time"}; age: ${candidate.sourceIndexAgeDays ?? "unknown"} days; freshness: ${staleSourceIndex ? "stale" : "within refresh window or unreported"}; source revisions: ${candidate.sourceIndexSources ?? "not recorded"}; source path: ${candidate.sourcePath ?? "not recorded"}; entry revision: ${candidate.sourceRevision ?? "not recorded"}. ${
+            candidate.sourceKind === "dbt" && candidate.entryType === "metric"
+              ? "Repository metadata is not proof the metric is deployed; query it with `query-dbt-semantic-metric`, which reports when it is not."
+              : "Static metadata is a search aid, not proof of runtime behavior; verify model grain, lineage, and current live schema before SQL."
+          }`
         : "",
       candidate.source?.toLowerCase().includes("bigquery")
         ? "Source dialect: BigQuery GoogleSQL; use STRING, not TEXT, and avoid ILIKE."
@@ -286,9 +317,31 @@ function candidateEmbeddingSummary(
     .slice(0, MAX_EMBEDDING_SUMMARY_CHARS);
 }
 
+function dbtSemanticLayerLabel(facts: DbtSemanticLayerFacts): string {
+  const connections = facts.connections
+    .map((connection) => `${connection.label} (connectionId=${connection.id})`)
+    .join(", ");
+  return `dbt Semantic Layer metric (live, ${facts.connections.length === 1 ? "connection" : "connections"} ${connections}); query with \`query-dbt-semantic-metric\` metricName=${facts.metricName}${facts.connections.length === 1 ? "" : " and one connectionId"}`;
+}
+
+function dataDictionaryOriginLabel(
+  candidate: Extract<
+    AnalyticsQueryCatalogCandidate,
+    { kind: "data-dictionary" }
+  >,
+): string {
+  if (candidate.origin === "dbt-semantic-layer") return "dbt Semantic Layer";
+  if (candidate.origin === "source-index") {
+    return candidate.sourceKind === "dbt"
+      ? "dbt repository index"
+      : "Source index";
+  }
+  return "Data dictionary";
+}
+
 function candidateName(candidate: AnalyticsQueryCatalogCandidate): string {
   return candidate.kind === "data-dictionary"
-    ? `${candidate.origin === "source-index" ? "Source index" : "Data dictionary"}: ${candidate.metric}`
+    ? `${dataDictionaryOriginLabel(candidate)}: ${candidate.metric}`
     : `${candidate.dashboardTitle}: ${candidate.panelTitle}`;
 }
 
@@ -491,19 +544,33 @@ function jevDescription(
   retrievalRank: number,
   similarity?: number,
 ): string {
+  if (candidate.kind === "data-dictionary" && candidate.dbtSemanticLayer) {
+    const similarityText =
+      similarity === undefined
+        ? ""
+        : `; embedding similarity ${similarity.toFixed(3)}`;
+    return `Analytics ${dbtSemanticLayerLabel(candidate.dbtSemanticLayer)}${candidate.dbtRepository ? "; also in the dbt repository index" : ""}; retrieval rank ${retrievalRank}${similarityText}. ${candidateEmbeddingSummary(candidate)}`.slice(
+      0,
+      MAX_EMBEDDING_SUMMARY_CHARS,
+    );
+  }
   const kind =
     candidate.kind === "data-dictionary"
       ? candidate.origin === "source-index"
-        ? "generated source-index entry"
+        ? candidate.sourceKind === "dbt"
+          ? "dbt repository index entry"
+          : "generated source-index entry"
         : "dictionary entry"
       : "dashboard panel";
   const trust =
     candidate.kind === "data-dictionary"
       ? candidate.approved
         ? "approved"
-        : candidate.aiGenerated
-          ? "AI generated and unapproved"
-          : "unreviewed"
+        : candidate.origin === "source-index" && candidate.sourceKind === "dbt"
+          ? "parsed from the dbt repository, not approved in Analytics"
+          : candidate.aiGenerated
+            ? "AI generated and unapproved"
+            : "unreviewed"
       : candidate.dashboardCertified
         ? "certified"
         : "not certified";
@@ -612,11 +679,17 @@ export async function retrieveAnalyticsPromptReferences(input: {
 }): Promise<AnalyticsPromptReferences> {
   const deadlineAt = input.deadlineAt ?? Date.now() + 1_300;
   const request = retrievalQuery(input.request);
+  const dbtLookup = loadDbtMetricCatalog({
+    orgId: input.orgId,
+    waitUntil: deadlineAt,
+    maxWaitMs: DBT_PREFETCH_WAIT_MS,
+  });
   let searchResults: AnalyticsQueryCatalogCandidate[];
   // A source that is unavailable, partial, or truncated can hide references
   // the other source's hits cannot stand in for, so neither "empty" nor "ok"
   // holds even when this lookup found candidates.
   let catalogComplete: boolean;
+  let dbtStatus: "complete" | "pending" | "failed";
   try {
     const search = await beforeDeadline(
       (signal) =>
@@ -626,6 +699,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
           orgId: input.orgId,
           limit: CATALOG_CANDIDATE_LIMIT,
           signal,
+          liveDbtMetrics: dbtLookup,
         }),
       deadlineAt,
     );
@@ -640,6 +714,13 @@ export async function retrieveAnalyticsPromptReferences(input: {
       search.value.dictionarySearchStatus === "available" &&
       !search.value.truncated &&
       !search.value.dictionarySearchTruncated;
+    const dbt = search.value.dbtSemanticLayer?.status;
+    dbtStatus =
+      dbt === "pending"
+        ? "pending"
+        : dbt === "partial" || dbt === "unavailable"
+          ? "failed"
+          : "complete";
   } catch (error) {
     console.warn(
       "[analytics] Reference catalog unavailable; continuing without preload.",
@@ -647,8 +728,14 @@ export async function retrieveAnalyticsPromptReferences(input: {
     );
     return noPromptReferences("failed");
   }
+  const completeStatus = (found: "ok" | "empty"): AnalyticsPrefetchStatus =>
+    !catalogComplete || dbtStatus === "failed"
+      ? "failed"
+      : dbtStatus === "pending"
+        ? "timed_out"
+        : found;
   if (searchResults.length === 0) {
-    return noPromptReferences(catalogComplete ? "empty" : "failed");
+    return noPromptReferences(completeStatus("empty"));
   }
 
   let ranked: RankedCandidate[] = searchResults.map((candidate) => ({
@@ -703,6 +790,6 @@ export async function retrieveAnalyticsPromptReferences(input: {
       .filter((_, index) => clearsRelevanceBar(shortlisted[index]!, terms))
       .slice(0, FALLBACK_CANDIDATE_LIMIT)
       .map((candidate) => candidate.id),
-    prefetchStatus: catalogComplete ? "ok" : "failed",
+    prefetchStatus: completeStatus("ok"),
   };
 }

@@ -5,7 +5,11 @@ import {
 } from "@agent-native/core/server";
 import { z } from "zod";
 
-import { searchAnalyticsQueryCatalog } from "../server/lib/analytics-query-catalog.js";
+import {
+  searchAnalyticsQueryCatalog,
+  type DbtSemanticLayerSearchStatus,
+} from "../server/lib/analytics-query-catalog.js";
+import { loadDbtMetricCatalog } from "../server/lib/dbt-metric-catalog.js";
 import type {
   SourceIndexFreshness,
   SourceIndexScanCoverage,
@@ -108,9 +112,30 @@ function sourceIndexSourcesFreshnessGuidance(
   return "Per-source source-index freshness is stale or unknown. Treat missing references as inconclusive and verify current schema or source metadata before reporting that no matching source exists.";
 }
 
+function dbtSemanticLayerGuidance(
+  lookup: DbtSemanticLayerSearchStatus | null,
+): string {
+  switch (lookup?.status) {
+    case "available":
+      return lookup.liveMetricCount > 0
+        ? "Results with `dbtSemanticLayer` are live dbt Semantic Layer metrics: query one with `query-dbt-semantic-metric`, passing its exact `metricName` and a listed connection id as `connectionId`."
+        : "";
+    case "partial":
+      return "Some dbt Semantic Layer metric catalogs could not be read in full (see `dbtSemanticLayer.connections`), so a dbt metric missing here may still exist.";
+    case "unavailable":
+      return "The live dbt Semantic Layer metric catalog could not be read, so a dbt metric missing here may still exist.";
+    case "pending":
+      return "The live dbt Semantic Layer metric catalog was still loading, so a dbt metric missing here may still exist.";
+    case "not-connected":
+    case "not-configured":
+    case undefined:
+      return "";
+  }
+}
+
 export default defineAction({
   description:
-    "Find definitions, dashboard SQL previews, and source-index references. Returns ranked metadata, freshness and coverage, not live values. For full panel SQL, call `get-sql-dashboard` with `id` set to the result's dashboardId and `panelIds` containing its panelId. dbt-sourced metrics are owner-defined: query them with `query-dbt-semantic-metric` before warehouse SQL. For rosters, use row-grain sources over aggregates. Stale generated entries are hints; use `search-bigquery-schema` for columns or partitions, then query live before reporting.",
+    "Find definitions, dashboard SQL previews, source-index references, and live dbt Semantic Layer metrics. Returns ranked metadata, freshness and coverage, not live values. For full panel SQL, call `get-sql-dashboard` with `id` set to the result's dashboardId and `panelIds` containing its panelId. dbt-sourced metrics are owner-defined: query them with `query-dbt-semantic-metric` before warehouse SQL. For rosters, use row-grain sources over aggregates. Stale generated entries are hints; use `search-bigquery-schema` for columns or partitions, then query live before reporting.",
   schema: z.object({
     question: z
       .string()
@@ -130,12 +155,14 @@ export default defineAction({
         statusCode: 401,
       });
     }
+    const orgId = getRequestOrgId() || null;
     const result = await searchAnalyticsQueryCatalog({
       search: question,
       limit,
       nextPage,
       email,
-      orgId: getRequestOrgId() || null,
+      orgId,
+      liveDbtMetrics: loadDbtMetricCatalog({ orgId }),
     });
     const { candidates, ...paginationAndCoverage } = result;
     const compactedCandidates = candidates.map(compactDashboardQuery);
@@ -178,6 +205,7 @@ export default defineAction({
           ? "Some dashboard SQL previews were shortened to keep the result readable. Call `get-sql-dashboard` with `id` set to the matching dashboardId and `panelIds` containing the panelId before relying on the full query."
           : "",
         sourceIndexGuidance,
+        dbtSemanticLayerGuidance(result.dbtSemanticLayer),
         scanGuidance,
         freshnessGuidance,
         sourceFreshnessGuidance,

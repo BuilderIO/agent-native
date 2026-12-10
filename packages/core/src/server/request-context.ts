@@ -10,6 +10,7 @@ import {
   type ViewportMode,
 } from "../shared/viewport-mode.js";
 import type { SignupAttributionContext } from "./attribution.js";
+import type { RequestMemo } from "./request-memo.js";
 
 export { normalizeViewportMode, type ViewportMode };
 
@@ -256,6 +257,8 @@ export interface RequestContext {
    */
   browserSessionId?: string;
   trackingScope?: TrackingEventScope;
+  /** Shared by every context nested in one request; see `requestMemoKey`. */
+  requestMemo?: RequestMemo;
   /**
    * Browser attribution captured before a Better Auth signup crosses into its
    * async user-create hook. Analytics-only; never used for authorization.
@@ -550,6 +553,12 @@ export function runWithRequestContext<T>(
     inheritedContext?.trackingScope !== undefined
   ) {
     context = { ...context, trackingScope: inheritedContext.trackingScope };
+  }
+  if (
+    context.requestMemo === undefined &&
+    inheritedContext?.requestMemo !== undefined
+  ) {
+    context = { ...context, requestMemo: inheritedContext.requestMemo };
   }
   if (
     context.a2aIdentityAssurance === undefined &&
