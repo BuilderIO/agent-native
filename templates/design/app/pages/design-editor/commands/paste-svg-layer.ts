@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { isShaderWriteInFlight } from "@/components/design/shader-source-coordination";
 import type { ElementInfo } from "@/components/design/types";
@@ -226,7 +226,9 @@ export function runPastedSvgLayer(
     targetFileId,
   });
   if (resolvedInsertionOptions.positionError) {
-    toast.error(args.t("designEditor.toasts.primitiveInsertFailed"), {
+    toast.add({
+      type: "error",
+      title: args.t("designEditor.toasts.primitiveInsertFailed"),
       id: resolvedInsertionOptions.positionError,
     });
     return true;
@@ -280,7 +282,9 @@ export function runPastedSvgLayer(
       insertionOptions.placement === "after")
   ) {
     if (isShaderWriteInFlight(targetFileId)) {
-      toast.error(args.t("designEditor.toasts.saveConflict"), {
+      toast.add({
+        type: "error",
+        title: args.t("designEditor.toasts.saveConflict"),
         id: `design-source-shader-conflict:${targetFileId}`,
       });
       return true;
@@ -311,13 +315,14 @@ export function runPastedSvgLayer(
     cloneOptions,
   );
   if (!insertion) {
-    toast.error(
-      args.t(
+    toast.add({
+      type: "error",
+      title: args.t(
         unsupportedStructure
           ? "designEditor.componentInstances.linkedStructureUnsupported"
           : "designEditor.toasts.primitiveInsertFailed",
       ),
-    );
+    });
     return true;
   }
   const nextContent = insertion.content;
@@ -332,8 +337,10 @@ export function runPastedSvgLayer(
     });
   }
   if (publication.status !== "accepted") {
-    toast.error(args.t("designEditor.toasts.primitiveInsertFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: args.t("designEditor.toasts.primitiveInsertFailed"),
+      timeout: 4000,
     });
     return true;
   }

@@ -87,44 +87,16 @@ it("releases every pending screen when the worker fails", async () => {
   expect(FakeWorker.instances).toHaveLength(started);
   expect(warmer.isPreviewParsePending("<p>c</p>")).toBe(false);
 });
-
-it("counts document colors in a worker, keyed by the screen", async () => {
-  const warmer = await loadWarmer();
-  const counted = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p style='color:#fff'>a</p>" },
-  ]);
-  const [worker] = FakeWorker.instances;
-  const [request] = worker!.posted;
-  expect(request).toMatchObject({ kind: "colors", fileId: "screen-1" });
-
-  worker!.onmessage!({
-    data: { kind: "colors", id: request!.id, counts: [["#ffffff", 1]] },
-  } as MessageEvent);
-
-  expect(await counted).toEqual([new Map([["#ffffff", 1]])]);
-});
-
-it("answers color counts with null when the worker fails", async () => {
-  const warmer = await loadWarmer();
-  const counted = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p>a</p>" },
-  ]);
-  FakeWorker.instances[0]!.onerror!({ preventDefault() {} });
-
-  expect(await counted).toEqual([null]);
-});
+// oracle-change: the worker no longer counts document colors, so the color-count cases are gone and the preview cases remain
 
 const reply = (worker: FakeWorker, request: PreviewParseRequest) =>
   worker.onmessage!({
-    data:
-      request.kind === "colors"
-        ? { kind: "colors", id: request.id, counts: [] }
-        : {
-            kind: "preview",
-            id: request.id,
-            provenance: { versionHash: "", uniqueNodeIds: [] },
-            runtimeSpans: [],
-          },
+    data: {
+      kind: "preview",
+      id: request.id,
+      provenance: { versionHash: "", uniqueNodeIds: [] },
+      runtimeSpans: [],
+    },
   } as MessageEvent);
 
 it("gives each worker one parse at a time and drops screens the canvas stopped wanting", async () => {
@@ -146,33 +118,6 @@ it("gives each worker one parse at a time and drops screens the canvas stopped w
   expect(pool[0]!.posted[pool[0]!.posted.length - 1]).toMatchObject({
     content: screens[7],
   });
-});
-
-it("keeps only a screen's newest queued color count", async () => {
-  const warmer = await loadWarmer();
-  warmer.wantPreviewParses(
-    Array.from({ length: 8 }, (_, index) => `<p>${index}</p>`),
-  );
-  const pool = FakeWorker.instances;
-  const stale = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p>old</p>" },
-  ]);
-  const fresh = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p>new</p>" },
-  ]);
-  expect(await stale).toEqual([null]);
-
-  warmer.wantPreviewParses([]);
-  for (const worker of pool) reply(worker, worker.posted[0]!);
-  const colorJobs = pool.flatMap((worker) =>
-    worker.posted.filter((request) => request.kind === "colors"),
-  );
-  expect(colorJobs).toEqual([
-    expect.objectContaining({ fileId: "screen-1", content: "<p>new</p>" }),
-  ]);
-  const owner = pool.find((worker) => worker.posted.includes(colorJobs[0]!))!;
-  reply(owner, colorJobs[0]!);
-  expect(await fresh).toEqual([new Map()]);
 });
 
 it("drops a requested parse once every requester cancels it", async () => {

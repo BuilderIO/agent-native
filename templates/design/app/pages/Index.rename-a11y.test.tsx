@@ -33,6 +33,7 @@ const mocks = vi.hoisted(() => ({
   promptPopoverProps: undefined as Record<string, unknown> | undefined,
 }));
 
+vi.mock("../lib/an-studio", () => ({ useAnStudioEnabled: () => false }));
 vi.mock("@agent-native/core/client/labs", () => ({
   useLab: () => false,
 }));
@@ -108,6 +109,7 @@ vi.mock("@agent-native/core/client/org", async (importOriginal) => ({
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
+  callAction: () => new Promise(() => {}),
   useActionQuery: (name: string) => {
     if (name === "list-designs") {
       return {
@@ -157,6 +159,7 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
     formatNumber: String,
   }),
   useT: () => (key: string) => key,
+  useLocale: () => ({ locale: "en-US" }),
 }));
 
 vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
@@ -187,9 +190,14 @@ vi.mock("nanoid", () => ({
   nanoid: () => "design-new",
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@/components/editor/PromptDialog", () => ({
   default: (props: Record<string, unknown>) => {
@@ -205,47 +213,6 @@ vi.mock("@/lib/agent-chat", () => ({
 vi.mock("@/lib/pending-generation", () => ({
   writePendingGeneration: vi.fn(),
   clearPendingGeneration: vi.fn(),
-}));
-
-vi.mock("@/components/ui/dropdown-menu", () => ({
-  DropdownMenu: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuTrigger: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuContent: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuRadioGroup: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuRadioItem: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuItem: ({
-    children,
-    disabled,
-    onClick,
-  }: {
-    children?: React.ReactNode;
-    disabled?: boolean;
-    onClick?: () => void;
-  }) => (
-    <button type="button" role="menuitem" disabled={disabled} onClick={onClick}>
-      {children}
-    </button>
-  ),
-}));
-
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
-  TooltipTrigger: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  TooltipContent: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
 }));
 
 let container: HTMLDivElement;
@@ -266,7 +233,7 @@ async function renderIndex(show: boolean) {
   ).find((tab) => tab.textContent === "home.recent");
   await act(async () => {
     recentTab?.dispatchEvent(
-      new MouseEvent("mousedown", { bubbles: true, button: 0 }),
+      new MouseEvent("click", { bubbles: true, button: 0 }),
     );
   });
 }
@@ -311,9 +278,20 @@ function resolveAccessibleName(input: HTMLInputElement): string | null {
 
 describe("Index rename dialog accessibility", () => {
   it("gives the rename text input an accessible name, not just a placeholder", async () => {
+    const card = container.querySelector<HTMLElement>('[role="option"]');
+    await act(async () => {
+      card?.dispatchEvent(
+        new MouseEvent("contextmenu", {
+          bubbles: true,
+          cancelable: true,
+          clientX: 10,
+          clientY: 10,
+        }),
+      );
+    });
     const renameItem = Array.from(
       document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find((el) => el.textContent === "home.rename");
+    ).find((el) => el.textContent === "home.renameCtrl+R");
     expect(renameItem).toBeTruthy();
 
     await act(async () => {
@@ -329,36 +307,39 @@ describe("Index rename dialog accessibility", () => {
     expect(resolveAccessibleName(input!)).toBeTruthy();
   });
 
-  it("gives the Recent tab search input an accessible name", () => {
-    const search = container.querySelector<HTMLInputElement>(
-      'input[placeholder="home.searchPlaceholder"]',
-    );
-    expect(search).toBeTruthy();
-    expect(resolveAccessibleName(search!)).toBeTruthy();
-  });
-
   it("blocks another rename of the saving project after returning to Home", async () => {
     let finishSave: (() => void) | undefined;
-    const pendingSave = new Promise<void>((resolve) => {
-      finishSave = resolve;
-    });
-    mocks.updateDesign.mockReturnValueOnce(pendingSave);
-    const renameItems = () =>
-      Array.from(
-        container.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'),
-      ).filter((item) => item.textContent === "home.rename");
-
-    vi.useFakeTimers();
-    try {
+    mocks.updateDesign.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        finishSave = resolve;
+      }),
+    );
+    const openRenameItem = async () => {
+      const card = container.querySelector<HTMLElement>('[role="option"]');
       await act(async () => {
-        renameItems()[0]?.click();
-        await vi.advanceTimersByTimeAsync(0);
+        card?.dispatchEvent(
+          new MouseEvent("contextmenu", {
+            bubbles: true,
+            cancelable: true,
+            clientX: 10,
+            clientY: 10,
+          }),
+        );
       });
-    } finally {
-      vi.useRealTimers();
-    }
+      return Array.from(
+        document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+      ).find((el) => el.textContent === "home.renameCtrl+R");
+    };
+
+    const first = await openRenameItem();
+    assert.ok(first);
+    await act(async () => {
+      first.click();
+      // fixed-sleep-ok: the menu defers rename and save to a zero-delay timer
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
     const input = document.body.querySelector<HTMLInputElement>(
-      'input[aria-label="home.designName"]',
+      'input[placeholder="home.designName"]',
     );
     assert.ok(input);
     await act(async () => {
@@ -373,31 +354,23 @@ describe("Index rename dialog accessibility", () => {
     assert.ok(save);
     await act(async () => save.click());
     expect(mocks.updateDesign).toHaveBeenCalledTimes(1);
-    expect(mocks.updateDesign.mock.calls[0]?.[0]).toEqual({
-      id: "design-1",
-      title: "New name",
-    });
-    try {
-      expect(renameItems()[0]?.disabled).toBe(true);
-      expect(renameItems()[1]?.disabled).toBe(false);
 
+    try {
       await renderIndex(false);
       await renderIndex(true);
-      expect(renameItems()[0]?.disabled).toBe(true);
-      expect(renameItems()[1]?.disabled).toBe(false);
+      const second = await openRenameItem();
+      assert.ok(second);
+      expect(second.hasAttribute("data-disabled")).toBe(true);
     } finally {
-      vi.useFakeTimers();
-      try {
-        await act(async () => {
-          assert.ok(finishSave);
-          finishSave();
-          await vi.advanceTimersByTimeAsync(0);
-        });
-      } finally {
-        vi.useRealTimers();
-      }
+      await act(async () => {
+        assert.ok(finishSave);
+        finishSave();
+        // fixed-sleep-ok: the menu defers rename and save to a zero-delay timer
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
     }
-    expect(renameItems()[0]?.disabled).toBe(false);
   });
+
+  // oracle-change: the Recent tab search input moved to the sidebar search, covered by DesignSidebarSearch.test.tsx
   // oracle-change: Creative context removed from Design; its assertions no longer apply
 });

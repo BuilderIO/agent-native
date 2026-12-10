@@ -41,6 +41,7 @@ import {
   type ContentPart,
   type SSEEvent,
 } from "../sse-event-processor.js";
+import { getUiLocale } from "../ui-locale.js";
 import { runOutcomeForCode, type ServerRunState } from "./run-outcome.js";
 import {
   acceptedPromptForMetadata,
@@ -476,6 +477,8 @@ export interface AgentChatRuntimeApprovalRequestEvent extends AgentChatRuntimeEv
   readonly toolCallId?: AgentChatRuntimeToolCallId;
   readonly toolName?: string;
   readonly message: string;
+  /** The action wrote `message`, so it says what is being approved. */
+  readonly actionQuestion?: true;
   readonly input?: unknown;
   readonly allowPersistentApproval?: false;
   /** The server's approval row, when the agent-native store created one. */
@@ -4736,7 +4739,10 @@ function mapAgentNativeEvent(
     const toolCallId =
       ev.id ??
       (storedToolCall?.type === "tool-call" ? storedToolCall.toolCallId : "");
-    const structuredMeta = agentNativeStructuredMeta(ev);
+    const structuredMeta = definedMetadata({
+      ...agentNativeStructuredMeta(ev),
+      ...(ev.notExecuted ? { notExecuted: true } : {}),
+    });
     if (storedToolCall?.type === "tool-call") {
       if (input.message.omitFromPersistedHistory) {
         storedToolCall.omitFromPersistedHistory = true;
@@ -4781,7 +4787,11 @@ function mapAgentNativeEvent(
         ...(metadata ? { metadata } : {}),
         toolCallId,
         toolName,
-        status: ev.isError || ev.error ? "failed" : "completed",
+        status: ev.notExecuted
+          ? "cancelled"
+          : ev.isError || ev.error
+            ? "failed"
+            : "completed",
         result: ev.chatUIResult !== undefined ? ev.chatUIResult : ev.result,
         resultText: ev.result,
         error: ev.error,
@@ -4860,6 +4870,7 @@ function mapAgentNativeEvent(
         approvalToolCallId ??= part.toolCallId;
         part.approval = {
           approvalKey,
+          ...(ev.label ? { label: ev.label } : {}),
           ...(ev.askId ? { askId: ev.askId } : {}),
           ...(ev.allowPersistentApproval === false
             ? { allowPersistentApproval: false }
@@ -4881,6 +4892,7 @@ function mapAgentNativeEvent(
         toolCallId: approvalToolCallId,
         toolName: ev.tool,
         message: ev.label ?? "Approve this tool call?",
+        ...(ev.label ? { actionQuestion: true as const } : {}),
         input: ev.input,
         ...(ev.allowPersistentApproval === false
           ? { allowPersistentApproval: false }
@@ -5634,6 +5646,10 @@ export function createAgentNativeChatRuntime(
       const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (timeZone && !headers.has("x-user-timezone")) {
         headers.set("x-user-timezone", timeZone);
+      }
+      const locale = getUiLocale();
+      if (locale && !headers.has("x-user-locale")) {
+        headers.set("x-user-locale", locale);
       }
       return headers;
     },

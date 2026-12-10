@@ -1,22 +1,30 @@
 import { useT } from "@agent-native/core/client/i18n";
-import * as SliderPrimitive from "@radix-ui/react-slider";
-import { IconEye, IconEyeOff } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
-
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  InspectorGrid,
+  InspectorSelectPopup,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
+  PopoverTitle,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@agent-native/toolkit/ui/base-ui/popover";
 import {
   Select,
-  SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { EyeClosedIcon, EyeOpenIcon } from "@radix-ui/react-icons";
+import { useEffect, useRef, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
+import { ScrubInput } from "../inspector";
+import { useInspectorEdgeAnchor } from "../inspector/inspector-edge-anchor";
 import type { ElementInfo } from "../types";
 import { commitStylePatch } from "./field-primitives";
 import {
@@ -25,11 +33,6 @@ import {
   withoutExposureFilter,
 } from "./image-exposure-filter";
 import { SectionIconButton } from "./inspector-controls";
-import {
-  InspectorGrid,
-  InspectorGridCell,
-  InspectorPaintRow,
-} from "./inspector-grid";
 import type {
   StyleChangeHandler,
   StylesChangeHandler,
@@ -172,63 +175,6 @@ export function imageAdjustmentFilter(
   );
 }
 
-function clampPercent(value: number, min: number, max: number): number {
-  return Math.round(Math.min(max, Math.max(min, value)));
-}
-
-function NumberField({
-  label,
-  value,
-  min,
-  max,
-  onCommit,
-  className,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  onCommit: (value: number) => void;
-  className?: string;
-}) {
-  const [draft, setDraft] = useState(String(value));
-  useEffect(() => setDraft(String(value)), [value]);
-  const discardOnBlurRef = useRef(false);
-  const commit = () => {
-    if (discardOnBlurRef.current) {
-      discardOnBlurRef.current = false;
-      return;
-    }
-    const parsed = Number.parseFloat(draft.replace(/%$/, ""));
-    if (!Number.isFinite(parsed)) {
-      setDraft(String(value));
-      return;
-    }
-    onCommit(clampPercent(parsed, min, max));
-  };
-  return (
-    <input
-      aria-label={label}
-      inputMode="numeric"
-      value={draft}
-      onChange={(event) => setDraft(event.target.value)}
-      onBlur={commit}
-      onKeyDown={(event) => {
-        if (event.key === "Enter") event.currentTarget.blur();
-        if (event.key === "Escape") {
-          discardOnBlurRef.current = true;
-          setDraft(String(value));
-          event.currentTarget.blur();
-        }
-      }}
-      className={cn(
-        "min-w-0 bg-transparent text-right tabular-nums !text-[11px] outline-none",
-        className,
-      )}
-    />
-  );
-}
-
 function AdjustmentSlider({
   label,
   value,
@@ -240,126 +186,25 @@ function AdjustmentSlider({
   onChange: (value: number) => void;
   onCommit: (value: number) => void;
 }) {
-  const position = (value + 100) / 2;
-  const activeDragRef = useRef<{
-    pointerId: number;
-    latestValue: number;
-    changed: boolean;
-    committed: boolean;
-    canceled: boolean;
-  } | null>(null);
-  const commitLostDrag = (pointerId: number) => {
-    const drag = activeDragRef.current;
-    if (!drag || drag.pointerId !== pointerId) return;
-    if (drag.changed && !drag.committed && !drag.canceled) {
-      drag.committed = true;
-      onCommit(drag.latestValue);
-    }
-  };
   return (
     <InspectorGrid className="items-center">
-      <InspectorGridCell span={10}>
-        <span className="truncate !text-[11px] text-muted-foreground">
+      <div className="min-w-0">
+        <Text color="gray" className="truncate">
           {label}
-        </span>
-      </InspectorGridCell>
-      <InspectorGridCell span={18} className="flex items-center">
-        {/* Image adjustment slider: a neutral pill, the knob at the centre
-            for zero, and an accent fill from the centre once it moves. */}
-        <SliderPrimitive.Root
-          value={[value]}
+        </Text>
+      </div>
+      <div className="col-span-2 flex min-w-0 items-center">
+        <Slider
+          thumbLabel={label}
+          value={value}
           min={-100}
           max={100}
           step={1}
-          onPointerDown={(event) => {
-            if (event.button !== 0) {
-              event.preventDefault();
-              return;
-            }
-            activeDragRef.current = {
-              pointerId: event.pointerId,
-              latestValue: value,
-              changed: false,
-              committed: false,
-              canceled: false,
-            };
-          }}
-          onValueChange={(values) => {
-            for (const resolved of values) {
-              if (activeDragRef.current) {
-                activeDragRef.current.latestValue = resolved;
-                activeDragRef.current.changed = true;
-              }
-              onChange(resolved);
-              break;
-            }
-          }}
-          onValueCommit={(values) => {
-            for (const resolved of values) {
-              if (activeDragRef.current) {
-                if (
-                  activeDragRef.current.committed ||
-                  activeDragRef.current.canceled
-                ) {
-                  return;
-                }
-                activeDragRef.current.committed = true;
-              }
-              onCommit(resolved);
-              break;
-            }
-          }}
-          onPointerUp={(event) => {
-            const target = event.target as Element | null;
-            const hasCapture =
-              typeof target?.hasPointerCapture === "function" &&
-              target.hasPointerCapture(event.pointerId);
-            if (!hasCapture) commitLostDrag(event.pointerId);
-          }}
-          onPointerCancel={(event) => {
-            if (activeDragRef.current?.pointerId === event.pointerId) {
-              activeDragRef.current.canceled = true;
-            }
-          }}
-          onLostPointerCapture={(event) => commitLostDrag(event.pointerId)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") {
-              if (activeDragRef.current) {
-                activeDragRef.current.canceled = true;
-              }
-            } else {
-              activeDragRef.current = null;
-            }
-          }}
-          className="relative flex h-4 w-full touch-none select-none items-center"
-        >
-          <SliderPrimitive.Track className="relative h-4 w-full grow overflow-hidden rounded-full border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)]">
-            {value !== 0 ? (
-              <>
-                <span
-                  className="pointer-events-none absolute inset-y-0 rounded-full bg-[var(--design-editor-accent-color)]"
-                  style={{
-                    left: `${Math.min(50, position)}%`,
-                    width: `${Math.abs(position - 50)}%`,
-                  }}
-                />
-                <span className="pointer-events-none absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background" />
-              </>
-            ) : null}
-          </SliderPrimitive.Track>
-          <SliderPrimitive.Thumb
-            aria-label={label}
-            className={
-              /* guard:allow-raw-color — The neutral adjustment knob stays white in both themes. */
-              "flex size-4 items-center justify-center rounded-full border border-black/10 bg-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            }
-          >
-            {value !== 0 ? (
-              <span className="pointer-events-none size-1.5 rounded-full bg-[var(--design-editor-accent-color)]" />
-            ) : null}
-          </SliderPrimitive.Thumb>
-        </SliderPrimitive.Root>
-      </InspectorGridCell>
+          onValueChange={(next) => onChange(next)}
+          onValueCommitted={(next) => onCommit(next)}
+          className="w-full"
+        />
+      </div>
     </InspectorGrid>
   );
 }
@@ -373,6 +218,7 @@ export function ImageElementFill({
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
 }) {
+  const edge = useInspectorEdgeAnchor();
   const t = useT();
   const styles = element.computedStyles;
   const mode = imageScaleModeFromStyles(styles);
@@ -405,10 +251,10 @@ export function ImageElementFill({
     <img
       src={element.imageSource}
       alt=""
-      className="size-4 shrink-0 rounded-[3px] border border-border/60 object-cover"
+      className="size-4 shrink-0 rounded-[3px] border border-line-subtle object-cover"
     />
   ) : (
-    <span className="size-4 shrink-0 rounded-[3px] border border-border/60" />
+    <span className="size-4 shrink-0 rounded-[3px] border border-line-subtle" />
   );
   const sliders: Array<[Exclude<keyof ImageAdjustments, "opacity">, string]> = [
     ["exposure", t("editPanel.labels.imageExposure")],
@@ -416,78 +262,87 @@ export function ImageElementFill({
     ["saturation", t("editPanel.labels.imageSaturation")],
   ];
   return (
-    <InspectorPaintRow>
-      <InspectorGridCell span={20}>
+    <div className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1">
+      <div className="col-span-1 flex min-w-0 items-center gap-1">
         <Popover>
-          <div className="flex h-6 w-full items-center gap-1.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 !text-[11px] hover:bg-[var(--design-editor-panel-raised-bg)]">
-            <PopoverTrigger asChild>
-              <button
+          <PopoverTrigger
+            render={
+              <Button
                 type="button"
+                variant="surface"
+                color="gray"
                 aria-label={t("editPanel.labels.imageAdjustments")}
-                className="flex h-full min-w-0 flex-1 items-center gap-1.5 text-left focus-visible:outline-none"
-              >
-                {thumbnail}
-                <span className="min-w-0 flex-1 truncate">
-                  {t("editPanel.labels.image")}
-                </span>
-              </button>
-            </PopoverTrigger>
-            <NumberField
+                className="min-w-0 flex-1 justify-start"
+              />
+            }
+          >
+            {thumbnail}
+            <span className="min-w-0 flex-1 truncate">
+              {t("editPanel.labels.image")}
+            </span>
+          </PopoverTrigger>
+          <div className="w-12 shrink-0">
+            <ScrubInput
               label={t("editPanel.labels.opacity")}
+              icon={null}
               value={adjustments.opacity}
               min={0}
               max={100}
-              onCommit={(value) => adjust("opacity", value, "commit")}
-              className="w-7 shrink-0"
+              step={1}
+              precision={0}
+              unit="%"
+              onChange={(value, meta) =>
+                adjust(
+                  "opacity",
+                  value,
+                  meta.phase === "preview" ? "preview" : "commit",
+                )
+              }
             />
-            <span className="-ml-1 tabular-nums text-muted-foreground">%</span>
           </div>
-          <PopoverContent
+          <PopoverPopup
+            id={edge.id}
+            anchor={edge.anchor}
             side="left"
             align="start"
-            sideOffset={8}
-            className="w-[252px] p-0 shadow-xl"
+            sideOffset={0}
             data-design-chrome-region="right-panel"
-            onInteractOutside={(event) => {
-              const target = event.target as Element | null;
-              if (target?.closest?.('[role="listbox"]')) event.preventDefault();
-            }}
-            onFocusOutside={(event) => event.preventDefault()}
           >
-            <div className="border-b border-border/70 px-3 py-2 !text-[11px] font-medium">
-              {t("editPanel.labels.image")}
-            </div>
-            <div className="space-y-2 p-3">
+            <PopoverTitle>{t("editPanel.labels.image")}</PopoverTitle>
+            <div className="w-63 flex flex-col gap-2">
               <Select
+                aria-label={t("editPanel.labels.imageScaleMode")}
                 value={mode}
-                onValueChange={(next) =>
+                items={(Object.keys(labels) as ImageScaleMode[]).map((key) => ({
+                  value: key,
+                  label: labels[key],
+                }))}
+                onValueChange={(next) => {
+                  if (next === null) return;
                   commitStylePatch(
                     imageScaleModePatch(next as ImageScaleMode),
                     onStyleChange,
                     onStylesChange,
-                  )
-                }
+                  );
+                }}
               >
-                <SelectTrigger
-                  aria-label={t("editPanel.labels.imageScaleMode")}
-                  className="h-6 w-24 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-                >
+                <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <InspectorSelectPopup>
                   {(Object.keys(labels) as ImageScaleMode[]).map((key) => (
-                    <SelectItem key={key} value={key} className="!text-[11px]">
+                    <SelectItem key={key} value={key}>
                       {labels[key]}
                     </SelectItem>
                   ))}
-                </SelectContent>
+                </InspectorSelectPopup>
               </Select>
               {element.imageSource ? (
                 <img
                   src={element.imageSource}
                   alt=""
                   className={cn(
-                    "h-[120px] w-full rounded-md border border-border/60 bg-[var(--design-editor-control-bg)]",
+                    "h-30 w-full rounded-md border border-line-subtle",
                     mode === "fit" ? "object-contain" : "object-cover",
                   )}
                   style={{
@@ -505,26 +360,24 @@ export function ImageElementFill({
                 />
               ))}
             </div>
-          </PopoverContent>
+          </PopoverPopup>
         </Popover>
-      </InspectorGridCell>
-      <InspectorGridCell span={4} className="flex justify-center">
-        <SectionIconButton
-          label={
-            hidden
-              ? t("editPanel.labels.showLayer")
-              : t("editPanel.labels.hideLayer")
-          }
-          onClick={toggleHidden}
-          activateOnPointerDown
-        >
-          {hidden ? (
-            <IconEyeOff className="size-3.5" />
-          ) : (
-            <IconEye className="size-3.5" />
-          )}
-        </SectionIconButton>
-      </InspectorGridCell>
-    </InspectorPaintRow>
+      </div>
+      <SectionIconButton
+        label={
+          hidden
+            ? t("editPanel.labels.showLayer")
+            : t("editPanel.labels.hideLayer")
+        }
+        onClick={toggleHidden}
+        activateOnPointerDown
+      >
+        {hidden ? (
+          <EyeClosedIcon className="size-3.5" />
+        ) : (
+          <EyeOpenIcon className="size-3.5" />
+        )}
+      </SectionIconButton>
+    </div>
   );
 }

@@ -158,7 +158,8 @@ test.describe("drag feedback", () => {
       steps: 4,
     });
     await page.mouse.move(dst.x + dst.width / 2, dst.y + 3, { steps: 14 });
-    await expect(page.locator("[data-layer-drop-indicator]")).toHaveCount(1);
+    // oracle-change: the design-system layer tree marks the drop target with data-drop
+    await expect(page.locator(".layer-tree-row[data-drop]")).toHaveCount(1);
     await page.mouse.up();
     await app.settled();
 

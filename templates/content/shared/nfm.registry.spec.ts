@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 
+import { measureCpuMs } from "@agent-native/core/testing/cpu-time";
 import { describe, expect, it } from "vitest";
 
 import { canonicalizeNfm, docToNfm, nfmToDoc } from "./nfm";
@@ -231,6 +232,52 @@ describe("nfm registry blocks — inline round-trip", () => {
         data: parsed!.data,
       }),
     ).toBe(raw);
+  });
+
+  it("reads a block whose props run tens of thousands of lines, in time that grows with its length", () => {
+    const checklist = (length: number) =>
+      L(
+        '<Checklist id="c-long" items={[',
+        ...Array.from(
+          { length },
+          (_, index) => `  {"id": "item-${index}", "label": "Item ${index}"},`,
+        ),
+        "]} />",
+      );
+    const block = checklist(20_000);
+    const nfm = L("Before.", block, "After.");
+
+    const doc = nfmToDoc(nfm);
+
+    expect(doc.content.map((node) => node.type)).toEqual([
+      "paragraph",
+      "registryBlock",
+      "paragraph",
+    ]);
+    expect(doc.content[1]).toMatchObject({ attrs: { __raw: block } });
+    expect(docToNfm(doc)).toBe(nfm);
+
+    const cheapestCpuMs = (text: string) =>
+      Math.min(
+        ...Array.from({ length: 3 }, () => measureCpuMs(() => nfmToDoc(text))),
+      );
+    const shorter = cheapestCpuMs(L("Before.", checklist(5_000), "After."));
+    const longer = cheapestCpuMs(nfm);
+    expect(longer).toBeLessThan(shorter * 10);
+  });
+
+  it("carries a quote and its backslash from one line of a tag to the next", () => {
+    const block = L(
+      '<Checklist id="c-quote" summary="ends in a backslash \\',
+      '> is still quoted" items={[]} />',
+    );
+    const doc = nfmToDoc(L(block, "After."));
+
+    expect(doc.content.map((node) => node.type)).toEqual([
+      "registryBlock",
+      "paragraph",
+    ]);
+    expect(doc.content[0]).toMatchObject({ attrs: { __raw: block } });
   });
 });
 

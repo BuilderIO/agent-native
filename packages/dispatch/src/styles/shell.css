@@ -27,12 +27,19 @@
   margin-inline-start: -8px;
 }
 
+.dispatch-side-brand-group {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: auto;
+}
+
 .dispatch-side-brand {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 7px;
-  margin-inline-end: auto;
   border-radius: 6px;
   color: inherit;
   font-weight: 550;
@@ -75,6 +82,13 @@
 .dispatch-side-ib[aria-expanded="true"] {
   background: var(--dispatch-hover);
   color: hsl(var(--foreground));
+}
+
+.dispatch-side-ib:disabled {
+  opacity: 0.5;
+  cursor: default;
+  background: transparent;
+  color: hsl(var(--dispatch-side-icon));
 }
 
 .dispatch-side-ib-sm {
@@ -132,6 +146,18 @@
 
 .dispatch-side-field > input::-webkit-search-cancel-button {
   display: none;
+}
+
+.dispatch-side-kbd {
+  flex-shrink: 0;
+  padding-inline: 5px;
+  border-radius: 4px;
+  background: var(--dispatch-hover);
+  color: hsl(var(--dispatch-faint));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
 }
 
 .dispatch-side-scroll {
@@ -254,6 +280,11 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* The stage label follows the name, clear of the pin at the row's end. */
+.dispatch-side-app .dispatch-side-row-title {
+  flex: 0 1 auto;
 }
 
 /* A chat waiting for its AI title: faint "New chat" with a soft shimmer. */

@@ -33,6 +33,8 @@ let restoreContentDatabase: typeof import("./restore-content-database.js").defau
 let permanentlyDeleteDocument: typeof import("./permanently-delete-document.js").default;
 let planContentTrashPurge: typeof import("./plan-content-trash-purge.js").default;
 let blocksFieldIdentity: typeof import("./_blocks-field-identity.js");
+let switchPageToLiveCopy: typeof import("../server/live-copy/switch.js").switchPageToLiveCopy;
+let liveCopyFlags: typeof import("../server/test-support/live-copy-page.js");
 
 beforeAll(async () => {
   if (!POSTGRES_URL) return;
@@ -66,6 +68,9 @@ beforeAll(async () => {
   planContentTrashPurge = (await import("./plan-content-trash-purge.js"))
     .default;
   blocksFieldIdentity = await import("./_blocks-field-identity.js");
+  switchPageToLiveCopy = (await import("../server/live-copy/switch.js"))
+    .switchPageToLiveCopy;
+  liveCopyFlags = await import("../server/test-support/live-copy-page.js");
   await (await import("../server/plugins/db.js")).default(undefined as any);
   const now = new Date().toISOString();
   await getDb()
@@ -1168,6 +1173,77 @@ postgresSuite("migrate-content-database-rows PostgreSQL locking", () => {
         await getDb().execute(
           sql.raw(`DROP FUNCTION IF EXISTS ${functionName}()`),
         );
+        await cleanupFixture(seed);
+      }
+    },
+    60_000,
+  );
+
+  it.each(["row", "collection page"] as const)(
+    "refuses to switch the %s when the collection's migration commits while the switch waits for the collection",
+    async (target) => {
+      const seed = await fixture();
+      seed.plan.rows[0].content = "# Before";
+      const pageId =
+        target === "row" ? seed.documentId : seed.databaseDocumentId;
+      let releaseFlush = () => {};
+      let migration: Promise<unknown> | undefined;
+      let conversion: Promise<unknown> | undefined;
+      try {
+        await liveCopyFlags.turnLiveCopyFlagsOn(OWNER);
+        const flushReleased = new Promise<void>((resolve) => {
+          releaseFlush = resolve;
+        });
+        let flushEntered!: () => void;
+        const flushStarted = new Promise<void>((resolve) => {
+          flushEntered = resolve;
+        });
+        flushOpenDocumentEditorToSql.mockImplementationOnce(async () => {
+          flushEntered();
+          await flushReleased;
+        });
+        migration = runWithRequestContext({ userEmail: OWNER }, () =>
+          action.run({ phase: "apply", plan: seed.plan }),
+        );
+        await flushStarted;
+        conversion = runWithRequestContext({ userEmail: OWNER }, () =>
+          switchPageToLiveCopy(pageId, {
+            ctx: { caller: "cli", userEmail: OWNER },
+          }),
+        );
+        await waitForPostgresLockWait(1, conversion);
+
+        releaseFlush();
+        await migration;
+
+        await expect(conversion).rejects.toMatchObject({
+          code: "ineligible",
+          blockers: ["database_row"],
+        });
+        const [page] = await getDb()
+          .select()
+          .from(schema.documents)
+          .where(eq(schema.documents.id, pageId));
+        expect(page.liveBodySwitchedAt).toBeNull();
+        expect(
+          await getDb()
+            .select()
+            .from(schema.contentDatabaseMigrationReceipts)
+            .where(
+              eq(
+                schema.contentDatabaseMigrationReceipts.databaseId,
+                seed.databaseId,
+              ),
+            ),
+        ).toEqual([expect.objectContaining({ state: "applied" })]);
+      } finally {
+        releaseFlush();
+        await Promise.allSettled(
+          [migration, conversion].filter(
+            (pending): pending is Promise<unknown> => Boolean(pending),
+          ),
+        );
+        await liveCopyFlags.turnLiveCopyFlagsOff();
         await cleanupFixture(seed);
       }
     },

@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { renderProjectTitleControl } from "./project-title-control";
 
@@ -72,9 +71,9 @@ describe("Design project title tooltip", () => {
           <TooltipProvider>{control}</TooltipProvider>
         </MemoryRouter>,
       );
-      expect(html).toContain('data-state="closed"');
+      // oracle-change: Base UI tooltip triggers carry no data-state when closed, so the Radix attribute check no longer applies
       expect(html).toContain(title);
-      expect(html).toMatch(canEdit || hasBrief ? /<button\b/ : /tabindex="0"/);
+      expect(html).toMatch(canEdit ? /<button\b/ : /tabindex="0"/);
     },
   );
 
@@ -83,7 +82,8 @@ describe("Design project title tooltip", () => {
     ["read-only with brief", false, true],
     ["editable", true, false],
   ])(
-    "shows the full title in a tooltip on hover when %s",
+    // oracle-change: the editable title is a click-to-rename button, so its tooltip names the action instead of repeating the title
+    "shows the full title (read-only) or the rename action (editable) in a tooltip on hover when %s",
     async (_name, canEdit, hasBrief) => {
       const host = document.createElement("div");
       document.body.appendChild(host);
@@ -91,31 +91,35 @@ describe("Design project title tooltip", () => {
       await act(async () => {
         root.render(
           <MemoryRouter>
-            <TooltipProvider delayDuration={0}>
+            <TooltipProvider delay={0}>
               {titleControl(canEdit, hasBrief, false)}
             </TooltipProvider>
           </MemoryRouter>,
         );
       });
       cleanup = () => act(async () => root.unmount()).then(() => host.remove());
-      const trigger = host.querySelector('[data-state="closed"]');
+      const trigger = host.querySelector('button, [tabindex="0"]');
       if (!trigger) throw new Error("Missing tooltip trigger");
       expect(trigger.textContent).toBe(title);
 
       await act(async () => {
         trigger.dispatchEvent(
-          new PointerEvent("pointermove", {
+          new PointerEvent("pointerenter", {
             bubbles: true,
             pointerType: "mouse",
           }),
         );
+        trigger.dispatchEvent(new MouseEvent("mouseenter"));
+        trigger.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
       });
 
       await vi.waitFor(() => {
         const tooltip = document.body.querySelector(
           '[data-agent-native-tooltip="true"]',
         );
-        expect(tooltip?.textContent).toContain(title);
+        expect(tooltip?.textContent).toContain(
+          canEdit ? "designEditor.fileMenu.rename" : title,
+        );
       });
     },
   );

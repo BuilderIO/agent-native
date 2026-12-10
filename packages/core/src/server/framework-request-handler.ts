@@ -39,6 +39,7 @@ import {
   markRequestBoundaryInstalled,
   runWithRequestContext,
 } from "./request-context.js";
+import { createRequestMemo } from "./request-memo.js";
 
 const BOOTSTRAPPED = new WeakSet<object>();
 const IN_BOOTSTRAP = new WeakSet<object>();
@@ -339,10 +340,12 @@ function registerRequestContextBoundary(nitroApp: any): void {
             ? {}
             : { isSyntheticTraffic: syntheticTraffic }),
           trackingScope,
+          requestMemo: createRequestMemo(),
         }
       : {
           isSyntheticTraffic: syntheticTraffic,
           trackingScope,
+          requestMemo: createRequestMemo(),
         };
     return runWithRequestDbPoolScope(hasCloudflareRuntime(), event.req, () =>
       runWithRequestContext(requestContext, () => next()),

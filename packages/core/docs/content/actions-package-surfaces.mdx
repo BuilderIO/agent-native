@@ -9,7 +9,7 @@ Reference for every non-UI surface generated from your `defineAction()` registry
 
 ## CLI (`@agent-native/actions/cli`) {#cli}
 
-When `package.json` is present, `npx @agent-native/actions init` adds `"action": "actions"` to `scripts`. You can run commands via `pnpm action ...` or directly via `npx @agent-native/actions ...`.
+When `package.json` is present, `npx @agent-native/actions init` adds `"action": "actions"` to `scripts`. You can run commands via `pnpm action ...` or directly via `npx @agent-native/actions ...`. In 0.1.4 both can exit 0 and print nothing when a package manager starts the command through a link; if yours does, point the script at a two-line runner that calls `runActionCli` from `@agent-native/actions/cli` ([Quickstart → If the CLI prints nothing](/docs/actions-package-quickstart#cli-no-output)).
 
 The CLI discovers `actions/*.ts` automatically (or loads an explicit registry with `--registry`).
 
@@ -32,19 +32,19 @@ npx @agent-native/actions inspect
 
 ### CLI Commands & Flags
 
-| Command / Flag                          | Description                                                              |
-| --------------------------------------- | ------------------------------------------------------------------------ |
-| `init [--framework <name>] [--dry-run]` | Detect framework, scaffold starter files, and install the agent skill    |
-| `skill [--force] [--print]`             | Install or print `.agents/skills/agent-native-actions/SKILL.md`          |
-| `generate [--dir <path>]`               | Regenerate `.generated/actions.ts` and `.generated/action-types.d.ts`    |
-| `mcp [--registry <path>]`               | Start a local `stdio` MCP server over `actions/`                         |
-| `inspect`                               | Print JSON metadata for all discovered actions                           |
-| `--list`                                | Print action names, HTTP methods, and descriptions                       |
-| `--help`                                | Print an action's description and input JSON Schema                      |
-| `--approved`                            | Confirm execution for an action gated by `needsApproval`                 |
-| `--registry <file>`                     | Load an explicit `createActions()` export instead of scanning `actions/` |
-| `--dir <path>`                          | Scan a custom actions directory (default: `actions`)                     |
-| `--remote <url> [--token <bearer>]`     | Invoke an action against a deployed HTTP endpoint                        |
+| Command / Flag                          | Description                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| `init [--framework <name>] [--dry-run]` | Detect framework, scaffold starter files, and install the agent skill  |
+| `skill [--force] [--print]`             | Install or print `.agents/skills/agent-native-actions/SKILL.md`        |
+| `generate [--dir <path>]`               | Regenerate `.generated/actions.ts` and `.generated/action-types.d.ts`  |
+| `mcp [--registry <path>]`               | Start a local `stdio` MCP server over `actions/`                       |
+| `inspect`                               | Print JSON metadata for all discovered actions                         |
+| `--list`                                | Print action names, HTTP methods, and descriptions                     |
+| `--help`                                | Print an action's description and input JSON Schema                    |
+| `--approved`                            | Confirm execution for an action gated by `needsApproval`               |
+| `--registry <file>`                     | Load a `createActions()` export (`actions` or default), not `actions/` |
+| `--dir <path>`                          | Scan a custom actions directory (default: `actions`)                   |
+| `--remote <url> [--token <bearer>]`     | Invoke an action against a deployed HTTP endpoint                      |
 
 ### Approval Gates in the Terminal
 
@@ -52,6 +52,8 @@ When an action defines `needsApproval`:
 
 - **Interactive TTY:** prints the action name and parsed input, then prompts `Approve and run? [y/N]`.
 - **Non-interactive (coding agent / CI):** exits with code `2` and prints a structured message instructing the caller to confirm with a human before re-running with `--approved`.
+
+The flag and the prompt only work on a registry without a `verifyApproval` function. With one, the verifier decides alone and never sees the flag or your answer, so `--approved` still exits `2` unless the verifier itself approves `caller: "cli"`. Keep the CLI on its default scan of `actions/` rather than `--registry`. `--approved` isn't sent with `--remote`. To approve from your UI or anywhere else, see [Approving actions](/docs/actions-package-auth-migration#approvals).
 
 ### Coding Agent Skill {#skill}
 
@@ -62,6 +64,8 @@ npx @agent-native/actions skill
 npx @agent-native/actions skill --force
 npx @agent-native/actions skill --print
 ```
+
+`init` and `skill` leave an existing `SKILL.md` alone, so after you upgrade `@agent-native/actions`, run `skill --force` to replace the copy an older version installed. The skill tracks these docs, and an old copy teaches agents the problems they describe.
 
 ## MCP Server (`@agent-native/actions/mcp`) {#mcp}
 
@@ -90,7 +94,7 @@ createNextHandler(actions, {
 
 ### Local `stdio` MCP (Standalone / No Web Server)
 
-For local repos or Node-only projects without an HTTP server, run `npx @agent-native/actions mcp`:
+For local repos or Node-only projects without an HTTP server, run `npx @agent-native/actions mcp` (or `node scripts/actions-cli.mjs mcp` if the CLI prints nothing for you):
 
 ```json
 {
@@ -114,11 +118,12 @@ For local repos or Node-only projects without an HTTP server, run `npx @agent-na
 | `destructive: true`                 | Sets `annotations.destructiveHint = true`                                       |
 | `retrySafe: true`                   | Sets `annotations.idempotentHint = true`                                        |
 | `mcpTool: false`                    | Keeps the action available over HTTP/UI while excluding it from MCP             |
+| `needsApproval`                     | Unapproved calls return `approval_required`; MCP calls can't carry approval     |
 | `fail(msg, { errorCode, details })` | Returns `isError: true` with machine-readable `errorCode` and bounded `details` |
 
 ## AI SDK Tool Exporters {#ai-sdks}
 
-Export registered actions as tool definitions (plus tool-call executors for Anthropic and OpenAI) using the same validation and context pipeline as your UI. All three accept `{ context, only?, exclude?, approvalToken? }` and skip actions with `agentTool: false`.
+Export registered actions as tool definitions (plus tool-call executors for Anthropic and OpenAI) using the same validation and context pipeline as your UI. All three accept `{ context, only?, exclude?, approvalToken? }` and skip actions with `agentTool: false`. `approvalToken` goes to your registry's `verifyApproval` with `caller: "agent"`; without a verifier, `needsApproval` actions always return `approval_required` here.
 
 <TabsBlock
   id="ai-sdk-export-tabs"

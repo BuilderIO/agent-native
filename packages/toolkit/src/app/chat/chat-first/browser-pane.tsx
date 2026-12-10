@@ -170,7 +170,7 @@ export function ChatFirstBrowserPane({
       </header>
       {navigationError ? (
         <p
-          className="flex items-center gap-2 border-b border-[hsl(var(--agent-kit-warning)/0.4)] bg-[hsl(var(--agent-kit-warning)/0.1)] px-3 py-1.5 text-xs text-foreground"
+          className="flex items-center gap-2 border-b border-status-warning-line bg-status-warning-subtle px-3 py-1.5 text-xs text-foreground"
           role="alert"
         >
           <IconAlertTriangle

@@ -15,6 +15,7 @@ import { getDb, schema } from "../server/db/index.js";
 import {
   announceContentRecordsCreated,
   contentRecordOrigin,
+  type ContentRecordOrigin,
   type ContentRecordOriginContext,
 } from "../server/lib/content-record-events.js";
 import {
@@ -37,6 +38,7 @@ import type {
   ContentDatabaseRowPatchReceipt,
 } from "../shared/api.js";
 import {
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   isUrlPropertyValue,
@@ -59,6 +61,8 @@ import {
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import {
   enqueuePropertyChangeWebhooks,
+  enqueueRowCreatedWebhooks,
+  withContentWebhookDelivery,
   type PropertyChangeForWebhooks,
 } from "./_content-webhooks.js";
 import { lockExistingDatabaseMemberships } from "./_database-membership-lock.js";
@@ -1026,6 +1030,7 @@ function snapshotProperties(context: MutationContext) {
       id: definition.id,
       type: definition.type as DocumentPropertyType,
       systemRole: definition.systemRole,
+      optionsJson: definition.optionsJson,
     },
   }));
 }
@@ -1059,7 +1064,11 @@ export function revisionPropertyIds(context: MutationContext) {
       .filter(
         (definition) =>
           !isBlocksPropertyType(definition.type as DocumentPropertyType) &&
-          !isComputedPropertyType(definition.type as DocumentPropertyType),
+          !isComputedPropertyType(definition.type as DocumentPropertyType) &&
+          !isBlockingProperty({
+            type: definition.type,
+            options: parsePropertyOptions(definition.optionsJson),
+          }),
       )
       .map((definition) => definition.id),
   );
@@ -1372,6 +1381,7 @@ async function createInsideTransaction(
     values: Map<string, string>;
     itemId?: string;
     documentId?: string;
+    origin: ContentRecordOrigin;
   },
 ) {
   await assertCollectionAcceptsNewRows(context.database.id, tx);
@@ -1469,6 +1479,11 @@ async function createInsideTransaction(
     databaseId: context.database.id,
     documentIds: [documentId],
   });
+  await enqueueRowCreatedWebhooks(
+    tx,
+    [{ database: context.database, itemId, documentId }],
+    args.origin,
+  );
   const snapshot = await rowSnapshot(
     tx,
     context.database.id,
@@ -1708,7 +1723,16 @@ async function announceCreatedRow(
   );
 }
 
-export async function createDatabaseRow(
+export function createDatabaseRow(
+  input: CreateDatabaseRowMutationInput,
+  ctx?: ContentRecordOriginContext,
+): Promise<ContentDatabaseRowMutationResult> {
+  return withContentWebhookDelivery(ctx, () =>
+    createDatabaseRowInScope(input, ctx),
+  );
+}
+
+async function createDatabaseRowInScope(
   input: CreateDatabaseRowMutationInput,
   ctx?: ContentRecordOriginContext,
 ): Promise<ContentDatabaseRowMutationResult> {
@@ -1763,6 +1787,7 @@ export async function createDatabaseRow(
         {
           title: input.title,
           values,
+          origin: contentRecordOrigin(ctx, "direct"),
         },
       );
       const built = resultForReceipt("create", "created", locked, snapshot, {
@@ -1884,7 +1909,16 @@ export async function updateDatabaseRow(
   return result;
 }
 
-export async function upsertDatabaseRow(
+export function upsertDatabaseRow(
+  input: UpsertDatabaseRowMutationInput,
+  ctx?: ActionRunContext,
+): Promise<ContentDatabaseRowMutationResult> {
+  return withContentWebhookDelivery(ctx, () =>
+    upsertDatabaseRowInScope(input, ctx),
+  );
+}
+
+async function upsertDatabaseRowInScope(
   input: UpsertDatabaseRowMutationInput,
   ctx?: ActionRunContext,
 ): Promise<ContentDatabaseRowMutationResult> {
@@ -2053,6 +2087,7 @@ export async function upsertDatabaseRow(
             values,
             itemId,
             documentId,
+            origin: contentRecordOrigin(ctx, "direct"),
           },
         );
         await touchContentDatabase(

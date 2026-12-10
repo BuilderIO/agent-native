@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import {
   listIntegrationStatuses,
+  listManagedIntegrationInstallations,
   saveIntegrationEnvVars,
 } from "@agent-native/core/client/integrations";
 import React, { act } from "react";
@@ -88,6 +89,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "messaging.managed.disconnect": "Disconnect",
         "messaging.managed.requiredCredentials":
           "Save the required Slack app credentials below to enable Add to Slack.",
+        "dispatch.pages.dataLoadFailed": "Could not load data",
+        "dispatch.pages.tryAgain": "Try again",
       }) as Record<string, string>
     )[key]?.replace(/\{\{(\w+)\}\}/g, (_, name: string) =>
       String(values?.[name]),
@@ -162,6 +165,76 @@ describe("MessagingSetupPanel", () => {
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
+  });
+
+  it("offers Slack installation when the OAuth credentials are saved and no workspace is connected", async () => {
+    clientState.statuses = [
+      { platform: "slack", label: "Slack", configured: false, enabled: false },
+    ];
+    clientState.envStatuses = [
+      { key: "SLACK_CLIENT_ID", required: true, configured: true },
+    ];
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <MessagingSetupPanel />
+        </TooltipProvider>,
+      );
+    });
+    const slack = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent.includes("Slack"),
+    );
+    await act(async () => slack?.click());
+
+    expect(container.textContent).toContain("No workspaces connected yet");
+    expect(
+      container.querySelector(
+        'a[href="/_agent-native/integrations/slack/oauth/start"]',
+      )?.textContent,
+    ).toContain("Add to Slack");
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent === "Enable",
+      ),
+    ).toBe(false);
+  });
+
+  it("shows a retry when managed workspace status is unavailable", async () => {
+    vi.mocked(listManagedIntegrationInstallations).mockRejectedValueOnce(
+      Object.assign(new Error("Fixture database is unavailable"), {
+        status: 503,
+      }),
+    );
+    clientState.installations = [
+      {
+        id: "fixture",
+        platform: "slack",
+        status: "connected",
+        health: "healthy",
+        teamName: "Example workspace",
+        scopes: ["chat:write"],
+        updatedAt: "2026-12-09T00:00:00Z",
+      },
+    ];
+    clientState.statuses = [
+      { platform: "slack", label: "Slack", configured: true, enabled: true },
+    ];
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <MessagingSetupPanel />
+        </TooltipProvider>,
+      );
+    });
+    expect(container.textContent).toContain("Could not load data");
+    expect(container.textContent).toContain("HTTP 503");
+    expect(container.textContent).not.toContain("Not configured");
+    const retry = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent.includes("Try again"),
+    );
+    await act(async () => retry?.click());
+    expect(container.textContent).not.toContain("Could not load data");
+    expect(container.textContent).toContain("Connected");
   });
 
   it("renders catalog-backed channel cards", async () => {

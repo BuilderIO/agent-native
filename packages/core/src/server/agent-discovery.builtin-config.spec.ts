@@ -23,15 +23,11 @@ import { resetBuiltinAgentsConfigForTests } from "./builtin-agents.js";
 import { runWithRequestContext } from "./request-context.js";
 
 const mocks = vi.hoisted(() => ({
-  resourceList: vi.fn(),
-  resourceGet: vi.fn(),
   resourceListContentByOwnersAndPrefixes: vi.fn(),
   getSetting: vi.fn(),
 }));
 
 vi.mock("../resources/store.js", () => ({
-  resourceGet: mocks.resourceGet,
-  resourceList: mocks.resourceList,
   resourceListContentByOwnersAndPrefixes:
     mocks.resourceListContentByOwnersAndPrefixes,
   SHARED_OWNER: "__shared__",
@@ -119,8 +115,6 @@ beforeEach(() => {
   vi.stubEnv("APP_URL", "https://workspace.example.test");
   vi.spyOn(process, "cwd").mockReturnValue(isolatedCwd);
   resetBuiltinAgentsConfigForTests();
-  mocks.resourceList.mockResolvedValue([]);
-  mocks.resourceGet.mockResolvedValue(null);
   mocks.resourceListContentByOwnersAndPrefixes.mockResolvedValue([]);
   mocks.getSetting.mockResolvedValue(null);
 });
@@ -164,12 +158,7 @@ describe("discoverAgents with builder config", () => {
   it("does not let seeded manifests re-add built-ins that are not included", async () => {
     builderConfig({ mode: "selected", include: ["mail"] });
     const manifests = [seededManifest("calendar"), seededManifest("slides")];
-    mocks.resourceList.mockImplementation(async (owner: string) =>
-      owner === "__shared__" ? manifests : [],
-    );
-    mocks.resourceGet.mockImplementation(async (id: string) =>
-      manifests.find((manifest) => manifest.id === id),
-    );
+    mocks.resourceListContentByOwnersAndPrefixes.mockResolvedValue(manifests);
 
     const agents = await runWithRequestContext({ orgId: "org-a" }, () =>
       discoverAgents("dispatch"),
@@ -202,12 +191,7 @@ describe("discoverAgents with builder config", () => {
         }),
       },
     ];
-    mocks.resourceList.mockImplementation(async (owner: string) =>
-      owner === "__shared__" ? manifests : [],
-    );
-    mocks.resourceGet.mockImplementation(async (id: string) =>
-      manifests.find((manifest) => manifest.id === id),
-    );
+    mocks.resourceListContentByOwnersAndPrefixes.mockResolvedValue(manifests);
 
     const agents = await runWithRequestContext({ orgId: "org-a" }, () =>
       discoverAgents("dispatch"),

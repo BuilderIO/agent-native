@@ -30,6 +30,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 import { ACTION_BATCH_ACTION_NAME } from "../shared/action-batch.js";
@@ -117,9 +118,12 @@ import {
   currentPrivateActionScope,
   currentSessionScope,
   onSessionIdentityPublished,
+  subscribeSessionIdentityPublished,
+  subscribeSessionInvalidation,
   subscribeSessionScope,
 } from "./session-identity.js";
 import { retainFallbackToolDoneRefresh } from "./tool-done-refresh.js";
+import { getUiLocale } from "./ui-locale.js";
 import { recheckSessionAfterUnauthorized } from "./use-session.js";
 import { reportWriteFailure } from "./write-failure-event.js";
 
@@ -297,6 +301,7 @@ export interface ClientActionCallOptions {
   onResponse?: (response: Response) => void;
   /** Opt a write in or out of the keepalive default that survives a reload. */
   keepalive?: boolean;
+  priority?: RequestPriority;
 }
 
 function resolveUserTimezone(): string | undefined {
@@ -352,6 +357,7 @@ export interface ActionFetchOptions {
   uiOnly?: boolean;
   /** Disable only the transport's capability-recovery resend; outer retry policies are separate. */
   retryUiCapability?: boolean;
+  priority?: RequestPriority;
 }
 
 type InternalActionFetchOptions = ActionFetchOptions & {
@@ -788,6 +794,10 @@ async function performActionFetch<T>(
   if (tz) {
     headers["x-user-timezone"] = tz;
   }
+  const locale = getUiLocale();
+  if (locale) {
+    headers["x-user-locale"] = locale;
+  }
   const browserSessionId = getOrCreateAnalyticsSessionId();
   if (browserSessionId) {
     headers["X-Agent-Native-Session-Id"] = browserSessionId;
@@ -810,6 +820,7 @@ async function performActionFetch<T>(
     headers,
     cache: "no-store",
     keepalive: options?.keepalive,
+    ...(options?.priority ? { priority: options.priority } : {}),
   };
 
   if (method === "GET" && params && Object.keys(params).length > 0) {
@@ -1417,6 +1428,7 @@ export function callAction<
     beforeSend: options.beforeSend,
     onResponse: options.onResponse,
     keepalive: options.keepalive,
+    priority: options.priority,
   });
 }
 
@@ -1695,6 +1707,49 @@ const actionQueryCacheRevokers = new WeakMap<QueryClient, () => void>();
 const actionQueryCacheBindingRevokers = new WeakMap<object, () => void>();
 let actionQueryCacheBindingToken: object | undefined;
 
+const listQueryReadEpochs = new WeakMap<object, object>();
+const listQueryEpochListeners = new Set<() => void>();
+let listQueryEpoch = {};
+let listQuerySessionInvalidated = false;
+
+function revokeListQueryPlaceholders(): void {
+  listQueryEpoch = {};
+  for (const listener of listQueryEpochListeners) listener();
+}
+
+function subscribeListQueryEpoch(listener: () => void): () => void {
+  listQueryEpochListeners.add(listener);
+  return () => listQueryEpochListeners.delete(listener);
+}
+
+function currentListQueryEpoch(): object {
+  return listQueryEpoch;
+}
+
+function skipListQueryEpochSubscription(): () => void {
+  return () => {};
+}
+
+function noListQueryEpoch(): undefined {
+  return undefined;
+}
+
+subscribeSessionScope(revokeListQueryPlaceholders);
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function"
+) {
+  subscribeSessionInvalidation(() => {
+    listQuerySessionInvalidated = true;
+    revokeListQueryPlaceholders();
+  });
+  subscribeSessionIdentityPublished(() => {
+    if (!listQuerySessionInvalidated) return;
+    listQuerySessionInvalidated = false;
+    revokeListQueryPlaceholders();
+  });
+}
+
 export function registerActionQueryCacheRevoker(
   client: QueryClient,
   revoke: () => void,
@@ -1718,7 +1773,9 @@ function revokeActionQueryCacheForClient(
 export function setActionQueryCacheBindingToken(
   token: object | undefined,
 ): void {
+  if (token === actionQueryCacheBindingToken) return;
   actionQueryCacheBindingToken = token;
+  revokeListQueryPlaceholders();
 }
 
 const accessDeniedActionQueryBindings = new WeakMap<Query, object>();
@@ -1839,6 +1896,11 @@ export function useActionQueryCanFetch(queryKey?: QueryKey): boolean {
   );
 }
 
+function isActionQueryAccessDenied(error: unknown): boolean {
+  const status = actionErrorStatus(error);
+  return status === 401 || status === 403 || status === 404;
+}
+
 /**
  * Runs one read of an `["action", …]` query with `useActionQuery`'s handling
  * of refused reads and saved results; whether it may start is
@@ -1856,6 +1918,7 @@ export async function runActionQueryRead<R>(
 ): Promise<R> {
   const query = client.getQueryCache().find({ queryKey, exact: true });
   const bindingTokenAtFetch = actionQueryCacheBindingToken;
+  const sessionScopeAtFetch = currentSessionScope();
   let lastResponse: Response | undefined;
   let result: R;
   try {
@@ -1863,11 +1926,13 @@ export async function runActionQueryRead<R>(
       lastResponse = response;
     });
   } catch (error) {
-    const status = actionErrorStatus(error);
-    if (
-      !signal?.aborted &&
-      (status === 401 || status === 403 || status === 404)
-    ) {
+    if (!signal?.aborted && isActionQueryAccessDenied(error)) {
+      if (
+        bindingTokenAtFetch === actionQueryCacheBindingToken &&
+        sessionScopeAtFetch === currentSessionScope()
+      ) {
+        revokeListQueryPlaceholders();
+      }
       if (query) {
         setAccessDeniedActionQueryBinding(query, bindingTokenAtFetch);
         revokeBrowserPersistableActionQuery(query);
@@ -1878,6 +1943,7 @@ export async function runActionQueryRead<R>(
     throw error;
   }
   if (query && !signal?.aborted) {
+    listQueryReadEpochs.delete(query);
     clearAccessDeniedActionQueryBinding(query);
     recordActionQueryBrowserPersist(query, lastResponse, bindingTokenAtFetch);
   }
@@ -1885,6 +1951,42 @@ export async function runActionQueryRead<R>(
 }
 
 const UNBATCHED_REFETCHES_META_KEY = "actionUnbatchedRefetches";
+
+const LIST_NAVIGATION_PARAMS = new Set([
+  "cursor",
+  "limit",
+  "offset",
+  "page",
+  "pageSize",
+  "pageToken",
+  "sort",
+  "sortBy",
+  "sortOrder",
+  "tab",
+]);
+
+function listQueryScopeKey(queryKey: QueryKey): string | undefined {
+  const [prefix, name, params, ...scope] = queryKey;
+  if (
+    params !== undefined &&
+    (typeof params !== "object" ||
+      params === null ||
+      Object.getPrototypeOf(params) !== Object.prototype)
+  )
+    return undefined;
+
+  const entries = Object.entries(params ?? {});
+  const scopeParams = Object.fromEntries(
+    entries.filter(
+      ([key, value]) =>
+        !LIST_NAVIGATION_PARAMS.has(key) ||
+        (value != null &&
+          typeof value !== "number" &&
+          typeof value !== "string"),
+    ),
+  );
+  return hashKey([prefix, name, scopeParams, ...scope]);
+}
 
 /**
  * A first fetch is what the page is waiting on, so it goes alone. On
@@ -1955,6 +2057,7 @@ export function useActionQuery<
      */
     batchRefetches?: boolean;
     batchInitial?: boolean;
+    priority?: RequestPriority;
     /** Captures a local projection fence before the authorized read starts. */
     onRequestStart?: () => unknown;
     /** Receives canonical responses only, never optimistic query-cache writes. */
@@ -1983,6 +2086,7 @@ export function useActionQuery<
     beforeSend,
     uiOnly,
     retryUiCapability,
+    priority,
     ...restOptions
   } = options ?? {};
   const { queryKey, meta } = actionQueryDescriptor(actionName, params, {
@@ -1996,10 +2100,58 @@ export function useActionQuery<
   )?.i18n;
   useEffect(() => retainFallbackToolDoneRefresh(queryClient), [queryClient]);
   const canFetch = useActionQueryCanFetch(queryKey);
+  const bindingPending = useContext(
+    trustedActionQueryCacheBindingPendingContext,
+  );
   const circuitKey = () => hashKey(queryKey);
   const surfaceOptions = useRef({ restOptions, callerEnabled, canFetch });
   surfaceOptions.current = { restOptions, callerEnabled, canFetch };
   const queryHash = hashKey(queryKey);
+  const queryDefaults = queryClient.getDefaultOptions().queries;
+  const canRetainList =
+    method === "GET" &&
+    actionName.startsWith("list-") &&
+    !uiOnly &&
+    !beforeSend &&
+    typeof callerEnabled !== "function" &&
+    !("placeholderData" in restOptions) &&
+    !("placeholderData" in (queryDefaults ?? {})) &&
+    !("placeholderData" in queryClient.getQueryDefaults(queryKey));
+  const retainedScope = canRetainList ? listQueryScopeKey(queryKey) : undefined;
+  const canShowPrevious =
+    retainedScope !== undefined &&
+    canFetch &&
+    !bindingPending &&
+    !listQuerySessionInvalidated &&
+    callerEnabled !== false &&
+    currentPrivateActionScope() !== undefined &&
+    !isEmbedAuthActive() &&
+    (restOptions.refetchIntervalInBackground || !isSurfaceHidden());
+  const listEpoch = useSyncExternalStore(
+    canShowPrevious ? subscribeListQueryEpoch : skipListQueryEpochSubscription,
+    canShowPrevious ? currentListQueryEpoch : noListQueryEpoch,
+    noListQueryEpoch,
+  );
+  const placeholderData = useMemo<UseQueryOptions<R>["placeholderData"]>(() => {
+    if (!canShowPrevious) return undefined;
+    return (previous, source) => {
+      const cache = queryClient.getQueryCache();
+      const target = cache.get(queryHash);
+      if (
+        source &&
+        source.queryHash !== queryHash &&
+        currentListQueryEpoch() === listEpoch &&
+        listQueryReadEpochs.get(source) === listEpoch &&
+        source.state.status === "success" &&
+        cache.get(source.queryHash) === source &&
+        target?.state.error == null &&
+        !isActionQueryAccessDenied(target?.state.fetchFailureReason) &&
+        listQueryScopeKey(source.queryKey) === retainedScope
+      )
+        return previous;
+      return undefined;
+    };
+  }, [canShowPrevious, listEpoch, queryClient, queryHash, retainedScope]);
   useEffect(() => {
     if (typeof window === "undefined") return;
     return observeActionQuerySurface(
@@ -2071,6 +2223,7 @@ export function useActionQuery<
               visibleOnly: !restOptions.refetchIntervalInBackground,
               uiOnly: uiOnly || interactive,
               ...(retryUiCapability === undefined ? {} : { retryUiCapability }),
+              ...(priority ? { priority } : {}),
               batch:
                 method === "GET" &&
                 (initialBatch || canBatchActionQueryFetch(query)),
@@ -2091,6 +2244,15 @@ export function useActionQuery<
       }
       resetActionFailureCircuit(key);
       if (!signal.aborted) {
+        if (
+          query &&
+          canShowPrevious &&
+          listEpoch === currentListQueryEpoch() &&
+          lastResponse?.headers.get(ACTION_BROWSER_PERSIST_HEADER) ===
+            ACTION_BROWSER_PERSIST_ALLOW
+        ) {
+          listQueryReadEpochs.set(query, listEpoch);
+        }
         try {
           onServerResult?.(result, {
             requestContext,
@@ -2122,6 +2284,7 @@ export function useActionQuery<
       return again;
     },
     retryDelay: defaultActionQueryRetryDelay,
+    ...(placeholderData === undefined ? {} : { placeholderData }),
     ...restOptions,
     enabled: (query) => {
       if (

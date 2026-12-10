@@ -121,6 +121,7 @@ describe("Content settings route", () => {
       "content.creative-context",
       "content.rules",
       "content.sub-items",
+      "content.dependencies",
       "content.slash.advanced-code",
       "content.slash.layouts",
       "content.slash.visuals",

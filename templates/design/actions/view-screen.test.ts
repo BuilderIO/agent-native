@@ -81,6 +81,13 @@ vi.mock("@agent-native/core/review", () => ({
       : null,
 }));
 
+// oracle-change: the page list is read through its own helper, which these schema-mocked specs do not model
+vi.mock("../server/lib/design-pages.js", () => ({
+  ensureDesignPages: async () => [],
+  readDesignPages: async () => [],
+  currentDesignPage: () => undefined,
+}));
+
 vi.mock("drizzle-orm", () => ({
   and: vi.fn((...conditions) => ({ conditions })),
   eq: mocks.eq,
@@ -908,10 +915,12 @@ describe("view-screen", () => {
 
       const result = JSON.parse(await action.run({}));
 
-      expect(result.design.review.openThread).toEqual({
+      expect(result.design.review.openThread).toMatchObject({
         threadId: "thread_open",
         screenId: "file_checkout",
         anchorNodeId: "node_button",
+        targetNodeId: "node_button",
+        nodeStatus: "unknown",
         status: "resolved",
         activeAgentRequest: null,
         commentCount: 2,

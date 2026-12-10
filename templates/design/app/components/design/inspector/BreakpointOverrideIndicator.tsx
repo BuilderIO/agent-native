@@ -1,11 +1,12 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { memo } from "react";
-
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { memo } from "react";
+
 import { cn } from "@/lib/utils";
 
 export interface BreakpointOverrideIndicatorProps {
@@ -39,34 +40,40 @@ function BreakpointOverrideIndicatorContent({
   return (
     <span className={cn("inline-flex shrink-0 items-center", className)}>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <span
-            className="inline-block size-1.5 shrink-0 rounded-full bg-[var(--design-editor-accent-color)]"
-            role="img"
-            aria-label={tooltip}
-          />
-        </TooltipTrigger>
-        <TooltipContent>{tooltip}</TooltipContent>
+        <TooltipTrigger
+          render={
+            <span
+              className="inline-block size-1.5 shrink-0 rounded-pill bg-fill-brand"
+              role="img"
+              aria-label={tooltip}
+            />
+          }
+        />
+        <TooltipPopup>{tooltip}</TooltipPopup>
       </Tooltip>
       {onReset ? (
         <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                onReset();
-              }}
-              className="ml-0.5 cursor-pointer text-[10px] font-medium text-muted-foreground hover:text-foreground"
-              aria-label={t("editPanel.breakpointOverride.reset")}
-            >
-              {t("editPanel.breakpointOverride.resetShort")}
-            </button>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                color="gray"
+                size="sm"
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onReset();
+                }}
+                aria-label={t("editPanel.breakpointOverride.reset")}
+              />
+            }
+          >
+            {t("editPanel.breakpointOverride.resetShort")}
           </TooltipTrigger>
-          <TooltipContent>
+          <TooltipPopup>
             {t("editPanel.breakpointOverride.resetTooltip")}
-          </TooltipContent>
+          </TooltipPopup>
         </Tooltip>
       ) : null}
     </span>

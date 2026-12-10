@@ -171,7 +171,7 @@ providers build it.
   `extra.failureContext` (`observability/failure-context.ts`): app, route,
   action or automation name, `threadId`, `runId`, `requestId`, `userScope`
   (`org` or `personal`, never an email), `threadUrl`
-  (`https://<app host>/?thread=<chat_threads.id>`), build, environment,
+  (`https://<app host>/?agentThread=<chat_threads.id>`), build, environment,
   `errorCode`, `failureClass`. The boundary derives it from what the call site
   already passes (`tags.action`, `extra.runId` / `threadId` / `request_id`,
   `aiTraceId`) and from the ambient chat run, so a capture inside a run names

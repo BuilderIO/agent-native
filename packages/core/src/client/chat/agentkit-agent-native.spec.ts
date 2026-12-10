@@ -5754,6 +5754,388 @@ describe("createAgentNativeAgentKitTransport", () => {
     await transport.dispose();
   });
 
+  const approvedReply = "Created the shared skill at `skills/pop-songwriting`.";
+  const approvalWaiting = "Waiting for your approval to run resources.";
+  const pausedReasoning = "Reading the workspace instructions.";
+  const continuationReasoning = "Writing the approved skill.";
+  it.each([
+    [
+      "the waiting line and the reply",
+      [
+        { type: "reasoning", text: pausedReasoning },
+        { type: "text", text: approvalWaiting },
+        { type: "text", text: approvedReply },
+      ],
+      false,
+      [pausedReasoning],
+    ],
+    [
+      "only the reply",
+      [
+        { type: "reasoning", text: continuationReasoning },
+        { type: "text", text: approvedReply },
+      ],
+      false,
+      [pausedReasoning, continuationReasoning],
+    ],
+    [
+      "only the reply, opened by the paused run",
+      [
+        { type: "reasoning", text: continuationReasoning },
+        { type: "text", text: approvedReply },
+      ],
+      true,
+      [pausedReasoning, continuationReasoning],
+    ],
+  ])(
+    "keeps an approval continuation's reply after a reload when the snapshot holds %s",
+    async (_shape, snapshotParts, pausedRunOpenedReply, reasoning) => {
+      const threadId = "thread-approval-reload";
+      const pausedRunId = "run-approval-paused";
+      const continuationRunId = "run-approval-continuation";
+      const submittedContinuationRunId = "run-approval-submitted";
+      const turnId = "turn-approval-reload";
+      const assistantId = `message-turn-${turnId}`;
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          const url = String(input);
+          if (url.includes(`/runs/active?threadId=${threadId}`)) {
+            return json({
+              active: false,
+              status: "completed",
+              runId: submittedContinuationRunId,
+            });
+          }
+          if (url.includes("/runs/latest?")) {
+            return json({
+              runId: submittedContinuationRunId,
+              turnId,
+              status: "completed",
+            });
+          }
+          if (url.endsWith(`/threads/${threadId}`)) {
+            return json({
+              id: threadId,
+              threadData: JSON.stringify({
+                messages: [
+                  {
+                    message: {
+                      id: `server-user-${pausedRunId}`,
+                      role: "user",
+                      content: [
+                        {
+                          type: "text",
+                          text: "Can you make me a shared skill to write a pop song?",
+                        },
+                      ],
+                      metadata: {
+                        custom: {
+                          submittedRunId: pausedRunId,
+                          submittedTurnId: turnId,
+                          agentKitMessageId: "message-user",
+                        },
+                      },
+                    },
+                    parentId: null,
+                  },
+                  {
+                    message: {
+                      id: `server-${pausedRunId}`,
+                      role: "assistant",
+                      status: { type: "complete", reason: "stop" },
+                      content: [
+                        { type: "reasoning", text: pausedReasoning },
+                        {
+                          type: "tool-call",
+                          toolCallId: "call-read",
+                          toolName: "resources",
+                          args: { action: "read", path: "AGENTS.md" },
+                          result: "# Agent Instructions",
+                        },
+                        {
+                          type: "tool-call",
+                          toolCallId: "call-write",
+                          toolName: "resources",
+                          args: {
+                            action: "write",
+                            path: "skills/pop-songwriting/SKILL.md",
+                          },
+                        },
+                        { type: "text", text: approvalWaiting },
+                      ],
+                      metadata: {
+                        runId: pausedRunId,
+                        custom: { turnId, foldedRunIds: [pausedRunId] },
+                      },
+                    },
+                    parentId: `server-user-${pausedRunId}`,
+                  },
+                ],
+                agentKit: {
+                  messages: [
+                    {
+                      id: "message-user",
+                      role: "user",
+                      status: "complete",
+                      parts: [
+                        {
+                          type: "text",
+                          text: "Can you make me a shared skill to write a pop song?",
+                        },
+                      ],
+                    },
+                    {
+                      id: assistantId,
+                      role: "assistant",
+                      status: "complete",
+                      parts: snapshotParts,
+                    },
+                  ],
+                  events: [
+                    ...(pausedRunOpenedReply
+                      ? [
+                          {
+                            id: `${pausedRunId}:1`,
+                            type: "message.created",
+                            sequence: 1,
+                            threadId,
+                            runId: pausedRunId,
+                            occurredAt: "2026-12-04T01:46:27.285Z",
+                            message: {
+                              id: assistantId,
+                              role: "assistant",
+                              parts: [],
+                            },
+                          },
+                        ]
+                      : []),
+                    {
+                      id: `${continuationRunId}:1`,
+                      type: "message.completed",
+                      sequence: 1,
+                      threadId,
+                      runId: continuationRunId,
+                      occurredAt: "2026-12-04T01:46:52.308Z",
+                      message: {
+                        id: assistantId,
+                        role: "assistant",
+                        parts: [{ type: "text", text: approvedReply }],
+                      },
+                    },
+                  ],
+                  runs: [
+                    {
+                      id: pausedRunId,
+                      threadId,
+                      status: "completed",
+                      activeMessageId: assistantId,
+                      lastSequence: 1538,
+                    },
+                    {
+                      id: continuationRunId,
+                      threadId,
+                      status: "completed",
+                      activeMessageId: assistantId,
+                      lastSequence: 1,
+                    },
+                    {
+                      id: submittedContinuationRunId,
+                      threadId,
+                      status: "completed",
+                      lastSequence: 0,
+                    },
+                  ],
+                  toolCalls: [
+                    {
+                      id: "call-read",
+                      name: "resources",
+                      input: { action: "read", path: "AGENTS.md" },
+                      status: "completed",
+                      output: "# Agent Instructions",
+                      messageId: assistantId,
+                      runId: pausedRunId,
+                    },
+                    {
+                      id: "call-write",
+                      name: "resources",
+                      input: {
+                        action: "write",
+                        path: "skills/pop-songwriting/SKILL.md",
+                      },
+                      status: "completed",
+                      output: "Wrote skills/pop-songwriting/SKILL.md",
+                      messageId: assistantId,
+                      runId: continuationRunId,
+                    },
+                  ],
+                },
+              }),
+            });
+          }
+          return json({ error: "Not found" }, 404);
+        }) as typeof fetch,
+      });
+
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      const assistantParts = snapshot?.messages
+        .filter((message) => message.role === "assistant")
+        .flatMap((message) => message.parts);
+      expect(
+        assistantParts?.flatMap((part) =>
+          part.type === "text" ? [part.text] : [],
+        ),
+      ).toEqual([approvalWaiting, approvedReply]);
+      expect(
+        assistantParts?.flatMap((part) =>
+          part.type === "reasoning" ? [part.text] : [],
+        ),
+      ).toEqual(reasoning);
+      await transport.dispose();
+    },
+  );
+
+  const failedRetryStaleAnswer = "An earlier version of the answer.";
+  it.each([
+    [
+      "opened the reply and moved on",
+      [
+        ["snapshot-assistant", "original", "message.created", 1],
+        ["snapshot-assistant", "original", "message.completed", 2],
+        ["snapshot-assistant", "retry", "message.created", 1],
+        ["message-retry", "retry", "message.created", 2],
+      ],
+      undefined,
+    ],
+    [
+      "ended the reply empty",
+      [["snapshot-assistant", "retry", "message.completed", 1]],
+      "snapshot-assistant",
+    ],
+  ] as const)(
+    "uses the completed durable answer when a failed retry %s",
+    async (_shape, eventSpecs, originalActiveMessageId) => {
+      const threadId = "thread-failed-retry-answer";
+      const runIds = {
+        original: "run-failed-retry-answer",
+        retry: "run-failed-retry",
+      };
+      const runId = runIds.original;
+      const finalAnswer = "The final answer.";
+      const events = eventSpecs.map(([id, run, type, sequence]) => ({
+        id: `${runIds[run]}:${sequence}`,
+        type,
+        sequence,
+        threadId,
+        runId: runIds[run],
+        occurredAt: "2026-10-12T00:00:00.000Z",
+        message: {
+          id,
+          role: "assistant",
+          ...(run === "retry" && type === "message.completed"
+            ? { status: "error", parts: [] }
+            : {
+                status: "complete",
+                parts: [{ type: "text", text: failedRetryStaleAnswer }],
+              }),
+        },
+      }));
+      const lastSequence = (run: keyof typeof runIds) =>
+        Math.max(
+          0,
+          ...eventSpecs.flatMap(([, eventRun, , sequence]) =>
+            eventRun === run ? [sequence] : [],
+          ),
+        );
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          const url = String(input);
+          if (url.includes(`/runs/active?threadId=${threadId}`)) {
+            return json({ active: false, status: "completed", runId });
+          }
+          if (url.includes("/runs/latest?")) {
+            return json({ runId, turnId: "turn-1", status: "completed" });
+          }
+          if (url.endsWith(`/threads/${threadId}`)) {
+            return json({
+              id: threadId,
+              threadData: JSON.stringify({
+                messages: [
+                  {
+                    message: {
+                      id: "server-user",
+                      role: "user",
+                      content: [{ type: "text", text: "Answer the question" }],
+                      metadata: {
+                        custom: {
+                          agentKitMessageId: "snapshot-user",
+                          submittedRunId: runId,
+                          submittedTurnId: "turn-1",
+                        },
+                      },
+                    },
+                  },
+                  {
+                    message: {
+                      id: "server-assistant",
+                      role: "assistant",
+                      status: { type: "complete" },
+                      content: [{ type: "text", text: finalAnswer }],
+                      metadata: { runId, custom: { turnId: "turn-1" } },
+                    },
+                  },
+                ],
+                agentKit: {
+                  messages: [
+                    {
+                      id: "snapshot-user",
+                      role: "user",
+                      parts: [{ type: "text", text: "Answer the question" }],
+                    },
+                    {
+                      id: "snapshot-assistant",
+                      role: "assistant",
+                      status: "complete",
+                      parts: [{ type: "text", text: failedRetryStaleAnswer }],
+                      metadata: { runId },
+                    },
+                  ],
+                  events,
+                  runs: [
+                    {
+                      id: runId,
+                      threadId,
+                      status: "completed",
+                      ...(originalActiveMessageId
+                        ? { activeMessageId: originalActiveMessageId }
+                        : {}),
+                      lastSequence: lastSequence("original"),
+                    },
+                    {
+                      id: runIds.retry,
+                      threadId,
+                      status: "failed",
+                      lastSequence: lastSequence("retry"),
+                    },
+                  ],
+                },
+              }),
+            });
+          }
+          return json({ error: "Not found" }, 404);
+        }) as typeof fetch,
+      });
+
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      expect(
+        snapshot?.messages
+          .filter((message) => message.role === "assistant")
+          .flatMap((message) => message.parts)
+          .flatMap((part) => (part.type === "text" ? [part.text] : [])),
+      ).toEqual([finalAnswer]);
+      await transport.dispose();
+    },
+  );
+
   const streamedDraft = "Here are the main answers so you can pick.";
   it.each([
     ["a saved reply of text", [], [{ type: "text", text: streamedDraft }]],

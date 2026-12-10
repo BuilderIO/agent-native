@@ -1,5 +1,6 @@
 export * from "./config.js";
 export * from "./authorization/index.js";
+export { isValidDelegatedMcpCredentialIssuedAt } from "./mcp/credential-issued-at.js";
 
 export {
   createProductionAgentHandler,

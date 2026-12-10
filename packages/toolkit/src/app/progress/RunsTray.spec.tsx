@@ -4,10 +4,7 @@ import {
   WRITE_FAILURE_EVENT,
   type WriteFailureDetail,
 } from "@agent-native/core/client/write-failure";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+import { Menu, MenuPopup } from "@agent-native/toolkit/ui/base-ui/menu";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -51,11 +48,11 @@ describe("RunsTrayMenuItem", () => {
   it("opens the runs submenu from a click", async () => {
     await act(async () => {
       root.render(
-        <DropdownMenu open>
-          <DropdownMenuContent forceMount>
+        <Menu open>
+          <MenuPopup>
             <RunsTrayMenuItem pollMs={0} />
-          </DropdownMenuContent>
-        </DropdownMenu>,
+          </MenuPopup>
+        </Menu>,
       );
     });
 
@@ -104,11 +101,11 @@ describe("RunsTrayMenuItem", () => {
 
     await act(async () => {
       root.render(
-        <DropdownMenu open>
-          <DropdownMenuContent forceMount>
+        <Menu open>
+          <MenuPopup>
             <RunsTrayMenuItem pollMs={0} />
-          </DropdownMenuContent>
-        </DropdownMenu>,
+          </MenuPopup>
+        </Menu>,
       );
     });
     await act(async () => {
@@ -133,15 +130,15 @@ describe("RunsTrayMenuItem", () => {
     try {
       const titleItem = await vi.waitFor(() => {
         const item = Array.from(
-          document.querySelectorAll<HTMLButtonElement>(
-            'button[role="menuitem"]',
+          document.querySelectorAll<HTMLElement>(
+            '[role="menuitem"][data-runs-tray-title]',
           ),
         ).find((button) => button.textContent?.includes("Review slides"));
         expect(item).toBeTruthy();
         return item!;
       });
 
-      expect(titleItem.hasAttribute("data-radix-collection-item")).toBe(true);
+      expect(titleItem.hasAttribute("tabindex")).toBe(true);
       await act(async () => {
         titleItem.dispatchEvent(
           new KeyboardEvent("keydown", {
@@ -188,11 +185,11 @@ describe("RunsTrayMenuItem", () => {
 
     await act(async () => {
       root.render(
-        <DropdownMenu open>
-          <DropdownMenuContent forceMount>
+        <Menu open>
+          <MenuPopup>
             <RunsTrayMenuItem pollMs={0} />
-          </DropdownMenuContent>
-        </DropdownMenu>,
+          </MenuPopup>
+        </Menu>,
       );
     });
     const runsTrigger = document.querySelector(
@@ -276,11 +273,11 @@ describe("RunsTrayMenuItem", () => {
 
     await act(async () => {
       root.render(
-        <DropdownMenu open>
-          <DropdownMenuContent forceMount>
+        <Menu open>
+          <MenuPopup>
             <RunsTrayMenuItem pollMs={0} />
-          </DropdownMenuContent>
-        </DropdownMenu>,
+          </MenuPopup>
+        </Menu>,
       );
     });
     await act(async () => {
@@ -350,11 +347,11 @@ describe("RunsTrayMenuItem", () => {
 
     await act(async () => {
       root.render(
-        <DropdownMenu open>
-          <DropdownMenuContent forceMount>
+        <Menu open>
+          <MenuPopup>
             <RunsTrayMenuItem pollMs={0} />
-          </DropdownMenuContent>
-        </DropdownMenu>,
+          </MenuPopup>
+        </Menu>,
       );
     });
     const runsTrigger = document.querySelector(
@@ -370,7 +367,7 @@ describe("RunsTrayMenuItem", () => {
     });
 
     const otherRunTitle = Array.from(
-      document.querySelectorAll('button[role="menuitem"]'),
+      document.querySelectorAll('[role="menuitem"][data-runs-tray-title]'),
     ).find((button) => button.textContent?.includes("Another active run"));
     const stopButton = document.querySelector(
       '[aria-label="Stop Manage the active run"]',
@@ -444,11 +441,11 @@ describe("RunsTrayMenuItem", () => {
 
     await act(async () => {
       root.render(
-        <DropdownMenu open onOpenChange={onOpenChange}>
-          <DropdownMenuContent forceMount>
+        <Menu open onOpenChange={(open) => onOpenChange(open)}>
+          <MenuPopup>
             <RunsTrayMenuItem pollMs={0} />
-          </DropdownMenuContent>
-        </DropdownMenu>,
+          </MenuPopup>
+        </Menu>,
       );
     });
     const runsTrigger = document.querySelector(
@@ -472,7 +469,9 @@ describe("RunsTrayMenuItem", () => {
         '[aria-label="Stop Manage the active run"]',
       ) as HTMLButtonElement | null;
       const otherRunTitle = Array.from(
-        document.querySelectorAll<HTMLButtonElement>('button[role="menuitem"]'),
+        document.querySelectorAll<HTMLElement>(
+          '[role="menuitem"][data-runs-tray-title]',
+        ),
       ).find((button) => button.textContent?.includes("Another active run"));
       expect(stopButton).toBeTruthy();
       expect(otherRunTitle).toBeTruthy();
@@ -493,7 +492,9 @@ describe("RunsTrayMenuItem", () => {
       expect(onOpenChange).not.toHaveBeenCalledWith(false);
 
       const firstRunTitle = Array.from(
-        document.querySelectorAll<HTMLButtonElement>('button[role="menuitem"]'),
+        document.querySelectorAll<HTMLElement>(
+          '[role="menuitem"][data-runs-tray-title]',
+        ),
       ).find((button) => button.textContent?.includes("Manage the active run"));
       expect(firstRunTitle).toBeTruthy();
 

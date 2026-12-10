@@ -60,17 +60,17 @@ vi.mock("./external-agent-host.js", () => ({
   useExternalAgentHost: () => useExternalAgentHostMock(),
 }));
 
-vi.mock("@agent-native/toolkit/ui/dropdown-menu", () => ({
-  DropdownMenuItem: ({
+vi.mock("@agent-native/toolkit/ui/base-ui/menu", () => ({
+  MenuItem: ({
     children,
-    onSelect,
+    onClick,
     ...rest
   }: {
     children: ReactNode;
-    onSelect?: () => void;
+    onClick?: () => void;
     [key: string]: unknown;
   }) => (
-    <button type="button" role="menuitem" onClick={onSelect} {...rest}>
+    <button type="button" role="menuitem" onClick={onClick} {...rest}>
       {children}
     </button>
   ),

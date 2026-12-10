@@ -23,6 +23,7 @@ import {
   subscribeChatFirstOpenBrowser,
 } from "../chat-first-state.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromClientBarrel } from "../index.js";
+import { publishUiLocale, resetUiLocaleForTests } from "../ui-locale.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromChatBarrel } from "./index.js";
 import {
   AGENT_CALL_APPROVAL_WIDGET_KIND,
@@ -1852,6 +1853,96 @@ describe("createAgentNativeChatRuntime", () => {
     expect(new Headers(chatRequest?.headers).get("x-user-timezone")).toBe(
       Intl.DateTimeFormat().resolvedOptions().timeZone,
     );
+  });
+
+  it("sends the browser's locale with a chat turn", async () => {
+    vi.stubGlobal("navigator", { languages: ["de", "en-US"] });
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Hallo" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "de-DE",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("sends the locale the i18n provider published over the browser's", async () => {
+    vi.stubGlobal("navigator", { languages: ["fr-FR"] });
+    vi.stubGlobal("window", {
+      location: {
+        href: "https://app.example.test/chat",
+        origin: "https://app.example.test",
+      },
+    });
+    publishUiLocale("en-US");
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Bonjour" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "en-US",
+      );
+    } finally {
+      resetUiLocaleForTests();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("keeps a caller-supplied locale header", async () => {
+    vi.stubGlobal("navigator", { languages: ["de", "en-US"] });
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+        headers: { "x-user-locale": "fr-FR" },
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Bonjour" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "fr-FR",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("checks AI readiness before posting a new turn", async () => {
@@ -6353,6 +6444,39 @@ describe("createAgentNativeChatRuntime", () => {
       reason: "tool-use",
     });
     expect(session.continueTurn).toBeTypeOf("function");
+  });
+
+  it("marks an approval question only when the action wrote it", async () => {
+    const request = async (label?: string) => {
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl: "/_agent-native/agent-chat",
+        threadId: "thread-approval-question",
+        fetch: vi.fn().mockResolvedValue(
+          sseResponse([
+            { type: "tool_start", id: "call-1", tool: "publish", input: {} },
+            {
+              type: "approval_required",
+              tool: "publish",
+              input: {},
+              approvalKey: "publish:{}",
+              toolCallId: "call-1",
+              ...(label ? { label } : {}),
+            },
+            { type: "done" },
+          ]),
+        ) as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      const turn = await session.startTurn({ prompt: "run it" });
+      return (await drain(turn.events)).find(
+        (event) => event.type === "approval-request",
+      );
+    };
+    expect(await request("Publish 2 pages?")).toMatchObject({
+      message: "Publish 2 pages?",
+      actionQuestion: true,
+    });
+    expect(await request()).not.toHaveProperty("actionQuestion");
   });
 
   it("matches an id-less approval to the unique same-name call with matching input", async () => {

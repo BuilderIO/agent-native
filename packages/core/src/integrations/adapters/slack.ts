@@ -2149,7 +2149,14 @@ async function startSlackRunProgress(
 
   const streamTs = started.ts;
   if (typeof streamTs !== "string") return null;
-  return createSlackRunProgress(token, incoming, channel, threadTs, streamTs);
+  return createSlackRunProgress(
+    token,
+    incoming,
+    channel,
+    threadTs,
+    streamTs,
+    false,
+  );
 }
 
 function isSlackStreamProgressRef(ref: PlatformRunProgressRef): boolean {
@@ -2166,7 +2173,32 @@ async function resumeSlackRunProgress(
   const channel = incoming.platformContext.channelId;
   const threadTs = incoming.platformContext.threadTs;
   if (typeof channel !== "string" || typeof threadTs !== "string") return null;
-  return createSlackRunProgress(token, incoming, channel, threadTs, streamTs);
+  return createSlackRunProgress(
+    token,
+    incoming,
+    channel,
+    threadTs,
+    streamTs,
+    true,
+  );
+}
+
+function slackCancelBlockId(streamTs: string): string {
+  return `agent-native-running-${streamTs}`;
+}
+
+function streamAnswerBlocks(
+  message: OutgoingMessage,
+  controlBlocks: unknown[],
+): unknown[] {
+  const provided = Array.isArray(message.platformContext.blocks)
+    ? message.platformContext.blocks
+    : [];
+  const answer =
+    provided.length > 0
+      ? provided
+      : buildResponseBlocks(message.text.trim() ? message.text : "Done.", {});
+  return [...answer.slice(0, 50 - controlBlocks.length), ...controlBlocks];
 }
 
 function createSlackRunProgress(
@@ -2175,6 +2207,7 @@ function createSlackRunProgress(
   channel: string,
   threadTs: string,
   streamTs: string,
+  resumed: boolean,
 ): PlatformRunProgress {
   const tasks = new Map<string, { title: string; status: string }>();
   const toolTaskIds = new Map<string, string>();
@@ -2189,6 +2222,8 @@ function createSlackRunProgress(
   let pendingTimer: ReturnType<typeof setTimeout> | null = null;
   let approvalControls: { approve: string; deny: string } | null = null;
   let cancelControl: string | null = null;
+  const cancelBlockId = slackCancelBlockId(streamTs);
+  let cancelButtonMayShow = resumed;
 
   const append = async (chunk: Record<string, unknown>) => {
     const now = Date.now();
@@ -2231,6 +2266,33 @@ function createSlackRunProgress(
   const taskId = (prefix: string, explicit?: string) =>
     `${prefix}:${explicit || ++sequence}`.slice(0, 240);
 
+  const clearCancelButton = async (signal?: AbortSignal) => {
+    if (!cancelButtonMayShow) return;
+    cancelButtonMayShow = false;
+    try {
+      await postSlackJson(
+        token,
+        "chat.appendStream",
+        {
+          channel,
+          ts: streamTs,
+          chunks: [
+            {
+              type: "blocks",
+              blocks: [{ type: "divider", block_id: cancelBlockId }],
+            },
+          ],
+        },
+        signal,
+      );
+    } catch (error) {
+      console.warn(
+        "[slack] chat.appendStream failed; the Cancel button may stay",
+        { errorCode: streamFailureCode(error) },
+      );
+    }
+  };
+
   return {
     ref: { kind: "slack-stream", streamTs },
     responseTargetRef: streamTs,
@@ -2259,12 +2321,13 @@ function createSlackRunProgress(
             runId: context.lineage.runId,
             incoming,
           });
+          cancelButtonMayShow = true;
           await append({
             type: "blocks",
             blocks: [
               {
                 type: "actions",
-                block_id: `agent-native-running-${Date.now()}`,
+                block_id: cancelBlockId,
                 elements: [
                   {
                     type: "button",
@@ -2400,15 +2463,13 @@ function createSlackRunProgress(
     },
     async complete(message, opts) {
       if (pendingTimer) clearTimeout(pendingTimer);
+      await clearCancelButton(opts?.signal);
       const finalChunks = [...tasks.entries()].map(([id, task]) => ({
         type: "task_update",
         id,
         title: task.title,
         status: task.status === "in_progress" ? "complete" : task.status,
       }));
-      const messageBlocks = Array.isArray(message.platformContext.blocks)
-        ? message.platformContext.blocks
-        : [];
       const controlBlocks = approvalControls
         ? [
             {
@@ -2433,7 +2494,7 @@ function createSlackRunProgress(
             },
           ]
         : [];
-      const terminalBlocks = [...messageBlocks, ...controlBlocks].slice(0, 50);
+      const terminalBlocks = streamAnswerBlocks(message, controlBlocks);
       const markedTerminalBlocks = opts?.idempotencyKey
         ? (withSlackDeliveryMarker(
             { text: message.text || "Done.", blocks: terminalBlocks },
@@ -2448,13 +2509,8 @@ function createSlackRunProgress(
           channel,
           ts: streamTs,
           session_status: "closed",
-          chunks: [
-            ...finalChunks,
-            { type: "markdown_text", text: message.text || "Done." },
-          ],
-          ...(markedTerminalBlocks.length
-            ? { blocks: markedTerminalBlocks }
-            : {}),
+          chunks: finalChunks,
+          blocks: markedTerminalBlocks,
         },
         opts?.signal,
       );
@@ -2463,6 +2519,7 @@ function createSlackRunProgress(
     },
     async fail(message, opts) {
       if (pendingTimer) clearTimeout(pendingTimer);
+      await clearCancelButton(opts?.signal);
       await postSlackJson(
         token,
         "chat.stopStream",

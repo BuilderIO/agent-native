@@ -521,6 +521,7 @@ const FUNCTION_URL_CORS = JSON.stringify({
     "x-agent-native-session-id",
     "x-agent-native-surface",
     "x-user-timezone",
+    "x-user-locale",
   ],
   AllowMethods: ["POST"],
   AllowOrigins: ["*"],

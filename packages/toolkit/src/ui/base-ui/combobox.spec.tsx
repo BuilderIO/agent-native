@@ -346,8 +346,9 @@ describe("Combobox", () => {
     expect(listbox.classList.contains("combobox-list")).toBe(true);
     const popup = listbox.closest<HTMLElement>(".combobox-popup");
     expect(popup?.dataset.size).toBe("sm");
-    expect(popup?.dataset.variant).toBe("soft");
-    expect(popup?.dataset.color).toBe("gray");
+    // oracle-change: popups default to the solid accent highlight, the menu's selection style
+    expect(popup?.dataset.variant).toBe("solid");
+    expect(popup?.dataset.color).toBe("accent");
     expect(popup?.parentElement?.className).toContain("combobox-positioner");
     expect(options()).toEqual(LANGUAGES);
   });

@@ -19,7 +19,12 @@ import {
 import { PDFParse } from "pdf-parse";
 
 import { comparePngs } from "../scripts/design-export-validation/lib/compare";
-import { openAppMenuSubmenu, postUiAction } from "./helpers";
+import {
+  ERROR_TOAST_SELECTOR,
+  openAppMenuSubmenu,
+  postUiAction,
+  toastLocator,
+} from "./helpers";
 import { expect, isSandboxedFrameAutomationNoise, test } from "./rails";
 
 const HTML = `<!doctype html>
@@ -113,8 +118,7 @@ async function downloadBytes(page: Page, click: () => Promise<unknown>) {
       click(),
     ]);
   } catch (error) {
-    const toasts = await page
-      .locator("[data-sonner-toast]")
+    const toasts = await toastLocator(page)
       .allTextContents()
       .catch(() => []);
     const exportState = await page
@@ -226,19 +230,17 @@ async function watchContextFailures(context: BrowserContext) {
       );
     }
   });
-  await context.addInitScript(() => {
+  await context.addInitScript((selector: string) => {
     const seen: string[] = [];
     (window as Window & { __e2eErrorToasts?: string[] }).__e2eErrorToasts =
       seen;
     new MutationObserver(() => {
-      for (const toast of document.querySelectorAll(
-        '[data-sonner-toast][data-type="error"]',
-      )) {
+      for (const toast of document.querySelectorAll(selector)) {
         const text = (toast.textContent ?? "").trim();
         if (text && !seen.includes(text)) seen.push(text);
       }
     }).observe(document, { childList: true, subtree: true });
-  });
+  }, ERROR_TOAST_SELECTOR);
   return failures;
 }
 
