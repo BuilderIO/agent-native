@@ -1,7 +1,14 @@
 import { accessFilter } from "@agent-native/core/sharing";
-import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import { PROPERTY_ANCHOR } from "../server/lib/document-comment-mirror.js";
+import {
+  documentCommentTarget,
+  liveDocumentComments,
+  openDocumentComments,
+  reviewComments,
+} from "../server/lib/document-comments.js";
 import type { ContentDatabaseItemComments } from "../shared/api.js";
 
 /**
@@ -16,23 +23,24 @@ export async function readOpenCommentSummaries(
   if (documentIds.length === 0) return summaries;
   const roots = await getDb()
     .select({
-      documentId: schema.documentComments.documentId,
-      threadId: schema.documentComments.threadId,
-      propertyId: schema.documentComments.propertyId,
+      documentId: reviewComments.resourceId,
+      threadId: reviewComments.threadId,
+      anchorKind: reviewComments.anchorKind,
+      anchorJson: sql<
+        string | null
+      >`CASE WHEN ${reviewComments.anchorKind} = ${PROPERTY_ANCHOR} THEN ${reviewComments.anchorJson} END`,
     })
-    .from(schema.documentComments)
+    .from(reviewComments)
     .innerJoin(
       schema.documents,
-      and(
-        eq(schema.documents.id, schema.documentComments.documentId),
-        eq(schema.documents.ownerEmail, schema.documentComments.ownerEmail),
-      ),
+      eq(schema.documents.id, reviewComments.resourceId),
     )
     .where(
       and(
-        inArray(schema.documentComments.documentId, [...new Set(documentIds)]),
-        isNull(schema.documentComments.parentId),
-        eq(schema.documentComments.resolved, 0),
+        liveDocumentComments(),
+        inArray(reviewComments.resourceId, [...new Set(documentIds)]),
+        isNull(reviewComments.parentCommentId),
+        openDocumentComments(),
         isNull(schema.documents.trashedAt),
         accessFilter(
           schema.documents,
@@ -43,19 +51,17 @@ export async function readOpenCommentSummaries(
         ),
       ),
     )
-    .orderBy(
-      asc(schema.documentComments.createdAt),
-      asc(schema.documentComments.id),
-    );
+    .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id));
   for (const root of roots) {
     const summary = summaries.get(root.documentId) ?? {
       open: 0,
       properties: {},
     };
     summary.open += 1;
-    if (root.propertyId) {
-      const property = summary.properties[root.propertyId];
-      summary.properties[root.propertyId] = {
+    const { propertyId } = documentCommentTarget(root);
+    if (propertyId) {
+      const property = summary.properties[propertyId];
+      summary.properties[propertyId] = {
         open: (property?.open ?? 0) + 1,
         latestThreadId: root.threadId,
       };

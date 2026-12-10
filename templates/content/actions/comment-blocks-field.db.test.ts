@@ -417,6 +417,9 @@ describe("listing comments by tab", () => {
         content: "Sit amet",
         authorEmail: OWNER,
       });
+    const { copyDocumentComments } =
+      await import("../server/lib/document-comment-mirror.js");
+    await copyDocumentComments(fixture.row);
 
     const listed = await as(() =>
       listComments.run({ documentId: fixture.row }),

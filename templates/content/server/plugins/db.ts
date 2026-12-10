@@ -1,4 +1,8 @@
-import { runMigrations } from "@agent-native/core/db";
+import {
+  deferMigration,
+  type MigrationRunResult,
+  runMigrations,
+} from "@agent-native/core/db";
 import {
   searchIndexMigration,
   semanticSearchMigration,
@@ -6,6 +10,7 @@ import {
 } from "@agent-native/core/search";
 
 import { documentSearchIndex } from "../db/index.js";
+import { copyChangedDocumentComments } from "../lib/document-comment-copy.js";
 import { prepareDocumentCommentMirror } from "../lib/document-comment-mirror.js";
 import { scheduleStartupMaintenance } from "../lib/startup-maintenance.js";
 
@@ -2141,9 +2146,30 @@ const runContentSchemaMigrations = runMigrations(
       name: "content-t3-agent-request-runs",
       sql: `ALTER TABLE t3_agent_requests ADD COLUMN IF NOT EXISTS t3_run_id TEXT`,
     },
+    {
+      version: 157,
+      name: "content-comments-copy-changed-to-review-kit",
+      sql: {},
+      run: copyCommentsTheReviewKitLacks,
+    },
   ],
   { table: "content_migrations" },
 );
+
+async function copyCommentsTheReviewKitLacks(): Promise<MigrationRunResult> {
+  try {
+    const { pages, failed } = await copyChangedDocumentComments();
+    console.info(
+      `[db] Copied the comments on ${pages - failed.length} of ${pages} page(s) whose review kit copy had fallen behind`,
+    );
+  } catch (error) {
+    console.error(
+      "[db] Couldn't copy comments to the review kit; it runs again on the next start:",
+      error instanceof Error ? error.message : error,
+    );
+    return deferMigration();
+  }
+}
 
 export const runContentSourceMigrations = runMigrations(
   [

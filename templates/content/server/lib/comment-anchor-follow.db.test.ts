@@ -137,7 +137,7 @@ describe("followCommentAnchors", () => {
   it("moves the review kit's copy of the quote too", async () => {
     const { copyDocumentComments } =
       await import("./document-comment-mirror.js");
-    const { commentCopyDifferences } =
+    const { commentCopyDifferences, kitComment } =
       await import("./document-comment-mirror.test-fixture.js");
     const { documentId, id } = await addComment(page, "the plan");
     await getDb()
@@ -147,6 +147,7 @@ describe("followCommentAnchors", () => {
     const next = `Here first. ${page}`;
     expect(await commit(documentId, page, next)).toEqual([id]);
     expect(await commentCopyDifferences(documentId)).toEqual([]);
+    expect((await kitComment(id))?.updated_at).toBe(created);
   });
 
   it("saves a page whose comments haven't been copied yet", async () => {

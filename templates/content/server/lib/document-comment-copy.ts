@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 
+import { getDbExec } from "@agent-native/core/db";
 import { listMirroredResourceIds } from "@agent-native/core/review";
 import { getSetting, mutateSetting } from "@agent-native/core/settings";
 import { asc, gt, inArray } from "drizzle-orm";
@@ -8,12 +9,13 @@ import { getDb, schema } from "../db/index.js";
 import {
   copyDocumentComments,
   DOCUMENT_COMMENTS_REVIEW_RESOURCE,
+  prepareDocumentCommentMirror,
 } from "./document-comment-mirror.js";
 
 export const DOCUMENT_COMMENT_COPY_SWEEP_ID = "content-document-comment-copy";
 
 export const DOCUMENT_COMMENT_COPY_STATE_KEY =
-  "content-document-comment-copy-v1";
+  "content-document-comment-copy-v2";
 
 const PAGE_BATCH = 50;
 
@@ -226,4 +228,67 @@ export async function runDocumentCommentCopySweep(context: {
   const report = { status: "ran", ...copied } as const;
   console.info(`[${DOCUMENT_COMMENT_COPY_SWEEP_ID}] ${JSON.stringify(report)}`);
   return report;
+}
+
+const CHANGED_PAGES_SQL = `SELECT c.document_id
+    FROM document_comments c
+    JOIN documents d ON d.id = c.document_id AND d.owner_email = c.owner_email
+    LEFT JOIN agent_review_comments k
+      ON k.id = c.id AND k.resource_type = ? AND k.deleted_at IS NULL
+   WHERE k.id IS NULL
+      OR k.updated_at <> c.updated_at
+      OR (k.status = 'resolved') <> (c.resolved <> 0)
+   UNION
+  SELECT k.resource_id
+    FROM agent_review_comments k
+   WHERE k.resource_type = ? AND k.deleted_at IS NULL
+     AND NOT EXISTS (
+       SELECT 1 FROM document_comments c
+         JOIN documents d ON d.id = c.document_id AND d.owner_email = c.owner_email
+        WHERE c.id = k.id AND c.document_id = k.resource_id)
+   UNION
+  SELECT k.resource_id
+    FROM document_comment_reactions r
+    JOIN agent_review_comments k
+      ON k.id = r.comment_id AND k.resource_type = ? AND k.deleted_at IS NULL
+   WHERE NOT EXISTS (
+     SELECT 1 FROM agent_review_comment_reactions o
+      WHERE o.comment_id = r.comment_id
+        AND o.actor_email = r.actor_email AND o.reaction = r.reaction)
+   UNION
+  SELECT k.resource_id
+    FROM agent_review_comment_reactions r
+    JOIN agent_review_comments k
+      ON k.id = r.comment_id AND k.resource_type = ? AND k.deleted_at IS NULL
+   WHERE NOT EXISTS (
+     SELECT 1 FROM document_comment_reactions o
+      WHERE o.comment_id = r.comment_id
+        AND o.actor_email = r.actor_email AND o.reaction = r.reaction)`;
+
+export interface ChangedCommentsCopy {
+  pages: number;
+  failed: string[];
+}
+
+export async function copyChangedDocumentComments(): Promise<ChangedCommentsCopy> {
+  await prepareDocumentCommentMirror();
+  // guard:allow-unscoped — the copy covers every Page with comments, and reads only their IDs.
+  const { rows } = await getDbExec().execute({
+    sql: CHANGED_PAGES_SQL,
+    args: Array.from({ length: 4 }, () => DOCUMENT_COMMENTS_REVIEW_RESOURCE),
+  });
+  const pages = rows.map((row) => String(row.document_id));
+  const failed: string[] = [];
+  for (const documentId of pages) {
+    try {
+      await copyDocumentComments(documentId);
+    } catch (error) {
+      failed.push(documentId);
+      console.warn(
+        `[${DOCUMENT_COMMENT_COPY_SWEEP_ID}] page ${documentId} failed at release, so the sweep copies it:`,
+        error instanceof Error ? error.message : error,
+      );
+    }
+  }
+  return { pages: pages.length, failed };
 }

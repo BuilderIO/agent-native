@@ -6,8 +6,14 @@ import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { commentActorKind } from "../server/lib/comment-submission-source.js";
-import { readStoredCommentMentions } from "../shared/comment-mentions.js";
+import {
+  documentCommentFieldName,
+  documentCommentFromReview,
+  documentCommentTarget,
+  liveDocumentComments,
+  openDocumentComments,
+  reviewComments,
+} from "../server/lib/document-comments.js";
 import { resolveContentDatabaseRead } from "./_database-utils.js";
 
 const DEFAULT_THREAD_LIMIT = 200;
@@ -78,27 +84,19 @@ export default defineAction({
     const db = getDb();
     const roots = await db
       .select({
-        threadId: schema.documentComments.threadId,
-        documentId: schema.documentComments.documentId,
-        ownerEmail: schema.documentComments.ownerEmail,
+        threadId: reviewComments.threadId,
+        documentId: reviewComments.resourceId,
         rowTitle: schema.documents.title,
-        resolved: schema.documentComments.resolved,
-        quotedText: schema.documentComments.quotedText,
-        propertyId: schema.documentComments.propertyId,
-        propertyName: schema.documentComments.propertyName,
-        propertyValue: schema.documentComments.propertyValue,
-        fieldId: schema.documentComments.fieldId,
-        fieldName: schema.documentComments.fieldName,
-        blockId: schema.documentComments.blockId,
-        blockType: schema.documentComments.blockType,
+        status: reviewComments.status,
+        anchorKind: reviewComments.anchorKind,
+        anchorJson: reviewComments.anchorJson,
+        fieldId: reviewComments.surfaceId,
+        metadataJson: reviewComments.metadataJson,
       })
-      .from(schema.documentComments)
+      .from(reviewComments)
       .innerJoin(
         schema.documents,
-        and(
-          eq(schema.documents.id, schema.documentComments.documentId),
-          eq(schema.documents.ownerEmail, schema.documentComments.ownerEmail),
-        ),
+        eq(schema.documents.id, reviewComments.resourceId),
       )
       .innerJoin(
         schema.contentDatabaseItems,
@@ -109,8 +107,9 @@ export default defineAction({
       )
       .where(
         and(
-          isNull(schema.documentComments.parentId),
-          includeResolved ? undefined : eq(schema.documentComments.resolved, 0),
+          liveDocumentComments(),
+          isNull(reviewComments.parentCommentId),
+          includeResolved ? undefined : openDocumentComments(),
           isNull(schema.documents.trashedAt),
           eq(schema.documents.ownerEmail, database.ownerEmail),
           accessFilter(
@@ -122,34 +121,29 @@ export default defineAction({
           ),
         ),
       )
-      .orderBy(
-        desc(schema.documentComments.createdAt),
-        desc(schema.documentComments.id),
-      )
+      .orderBy(desc(reviewComments.createdAt), desc(reviewComments.id))
       .limit(threadLimit + 1);
     const truncated = roots.length > threadLimit;
     const threadRoots = roots.slice(0, threadLimit);
     const comments = threadRoots.length
-      ? await db
-          .select()
-          .from(schema.documentComments)
-          .where(
-            and(
-              inArray(
-                schema.documentComments.threadId,
-                threadRoots.map((root) => root.threadId),
+      ? (
+          await db
+            .select()
+            .from(reviewComments)
+            .where(
+              and(
+                liveDocumentComments(),
+                inArray(
+                  reviewComments.threadId,
+                  threadRoots.map((root) => root.threadId),
+                ),
+                inArray(reviewComments.resourceId, [
+                  ...new Set(threadRoots.map((root) => root.documentId)),
+                ]),
               ),
-              // Lets the read use the Page-and-thread index.
-              inArray(schema.documentComments.documentId, [
-                ...new Set(threadRoots.map((root) => root.documentId)),
-              ]),
-              eq(schema.documentComments.ownerEmail, database.ownerEmail),
-            ),
-          )
-          .orderBy(
-            asc(schema.documentComments.createdAt),
-            asc(schema.documentComments.id),
-          )
+            )
+            .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id))
+        ).map(documentCommentFromReview)
       : [];
     const profiles = await getUserProfiles(
       comments.map((comment) => comment.authorEmail),
@@ -166,45 +160,46 @@ export default defineAction({
       databaseDocumentId: database.documentId,
       truncated,
       threads: threadRoots.map((root) => {
-        const target: ContentDatabaseCommentTarget = root.propertyId
+        const placed = documentCommentTarget(root);
+        const target: ContentDatabaseCommentTarget = placed.propertyId
           ? {
               kind: "property",
-              propertyId: root.propertyId,
-              propertyName: root.propertyName,
-              propertyValue: root.propertyValue,
+              propertyId: placed.propertyId,
+              propertyName: placed.propertyName,
+              propertyValue: placed.propertyValue,
             }
-          : root.blockId
+          : placed.blockId
             ? {
                 kind: "block",
-                blockId: root.blockId,
-                blockType: root.blockType,
+                blockId: placed.blockId,
+                blockType: placed.blockType,
               }
-            : root.quotedText
-              ? { kind: "text", quotedText: root.quotedText }
+            : placed.quotedText
+              ? { kind: "text", quotedText: placed.quotedText }
               : { kind: "page" };
         return {
           threadId: root.threadId,
           documentId: root.documentId,
           rowTitle: root.rowTitle,
           path: `/page/${root.documentId}?comment=${encodeURIComponent(root.threadId)}`,
-          resolved: Boolean(root.resolved),
+          resolved: root.status === "resolved",
           target,
           fieldId: root.fieldId,
-          fieldName: root.fieldName,
+          fieldName: documentCommentFieldName(root),
           comments: (commentsByThread.get(root.threadId) ?? [])
             .filter((comment) => comment.documentId === root.documentId)
             .map((comment) => ({
               id: comment.id,
               parentId: comment.parentId,
               content: comment.content,
-              mentions: readStoredCommentMentions(comment.mentionsJson),
+              mentions: comment.mentions,
               authorEmail: comment.authorEmail,
               authorName: resolveUserProfileName(
                 comment.authorEmail,
                 comment.authorName,
                 profiles.get(comment.authorEmail.toLowerCase())?.name,
               ),
-              actorKind: commentActorKind(comment),
+              actorKind: comment.actorKind,
               createdAt: comment.createdAt,
               updatedAt: comment.updatedAt,
             })),

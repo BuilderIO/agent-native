@@ -327,6 +327,9 @@ describe("comment images", () => {
       ownerEmail: OWNER,
       attachmentsJson: JSON.stringify([image(id)]),
     });
+    const { copyDocumentComments } =
+      await import("./document-comment-mirror.js");
+    await copyDocumentComments(doc);
     expect(await status(id, VIEWER)).toBe(404);
     const listed = await as(VIEWER, () =>
       listComments.run({ documentId: doc }, { caller: "mcp" }),
