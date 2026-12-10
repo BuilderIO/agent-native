@@ -1786,10 +1786,6 @@ export default {
       textFromData:
         "Ce texte provient de données. Demandez à l'agent de le modifier.",
       askAgent: "Demander à l'agent",
-      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
-      turnDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      cancel: "Annuler",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

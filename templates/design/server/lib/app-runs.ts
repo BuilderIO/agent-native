@@ -116,6 +116,21 @@ export async function runFusionAgent(
 ): Promise<SendFusionMessageResult> {
   const result = await sendWithRunLog(run, args);
   if (result.completed) await markRunFinished(run.designId);
+  else if (run.kind === "build" && run.buildBatchId) {
+    await getDb()
+      .update(schema.designFusionEdits)
+      .set({
+        status: "error",
+        error: "The build did not complete.",
+        updatedAt: new Date().toISOString(),
+      })
+      .where(
+        and(
+          eq(schema.designFusionEdits.batchId, run.buildBatchId),
+          eq(schema.designFusionEdits.status, "sent"),
+        ),
+      );
+  }
   return result;
 }
 

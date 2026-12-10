@@ -1,0 +1,119 @@
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
+import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  MAX_CHANGES_PER_BUILD,
+  type PendingChange,
+} from "@shared/pending-changes";
+import { useEffect, useRef, useState } from "react";
+
+import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
+
+const IDLE_MS = 3000;
+const RUN_POLL_MS = 2000;
+
+export function useBackgroundBuild({
+  designId,
+  enabled,
+  changes,
+}: {
+  designId: string;
+  enabled: boolean;
+  changes: readonly PendingChange[];
+}): void {
+  const reportLimit = useReportAnStudioLimit();
+  const build = useActionMutation("build-frame-changes");
+  const [pointerDown, setPointerDown] = useState(false);
+  const run = useActionQuery(
+    "read-build-batch",
+    { designId },
+    {
+      enabled,
+      refetchInterval: (query) =>
+        query.state.data?.running || build.isPending ? RUN_POLL_MS : false,
+    },
+  );
+  const paused = pointerDown || build.isPending || Boolean(run.data?.running);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+  const changesRef = useRef(changes);
+  changesRef.current = changes;
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const dirty = useRef(false);
+  const idleWaiters = useRef<Array<() => void>>([]);
+
+  const cancel = () => clearTimeout(timer.current);
+  const buildNow = async () => {
+    cancel();
+    const result = await build.mutateAsync({ designId });
+    if (result.sentCount >= MAX_CHANGES_PER_BUILD) dirty.current = true;
+  };
+  const schedule = () => {
+    cancel();
+    timer.current = setTimeout(() => {
+      buildNow().catch((error: Error) => {
+        if (!reportLimit(error))
+          toast.add({ type: "error", title: error.message });
+      });
+    }, IDLE_MS);
+  };
+  const settle = () =>
+    new Promise<void>((resolve) => {
+      if (!pausedRef.current) return resolve();
+      idleWaiters.current.push(resolve);
+    });
+
+  const latest = useRef({ buildNow, settle, cancel });
+  latest.current = { buildNow, settle, cancel };
+
+  useEffect(() => {
+    if (!enabled) return;
+    const down = () => {
+      setPointerDown(true);
+      if (changesRef.current.length > 0) dirty.current = true;
+    };
+    const up = () => setPointerDown(false);
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, [enabled]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    if (changes.length === 0) return cancel();
+    if (pausedRef.current) dirty.current = true;
+    else schedule();
+  }, [changes]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    if (paused) return cancel();
+    if (dirty.current) {
+      dirty.current = false;
+      schedule();
+    }
+    for (const resolve of idleWaiters.current.splice(0)) resolve();
+  }, [paused, enabled]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    return registerBeforeAgentTurnGate(async (signal) => {
+      if (changesRef.current.length === 0) return true;
+      latest.current.cancel();
+      await latest.current.settle();
+      if (signal.aborted) return false;
+      await latest.current.buildNow();
+      return true;
+    });
+  }, [enabled]);
+
+  useEffect(() => cancel, []);
+}

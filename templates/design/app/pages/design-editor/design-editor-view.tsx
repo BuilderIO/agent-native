@@ -167,8 +167,6 @@ export function useDesignEditorView(editor: {
   pendingChanges: PendingChangesState;
   switchTarget: EditorMode | null;
   setSwitchTarget: (next: EditorMode | null) => void;
-  turnResolver: ((go: boolean) => void) | null;
-  setTurnResolver: (next: ((go: boolean) => void) | null) => void;
   bootLoading: boolean;
 }) {
   const {
@@ -197,8 +195,6 @@ export function useDesignEditorView(editor: {
     pendingChanges,
     switchTarget,
     setSwitchTarget,
-    turnResolver,
-    setTurnResolver,
     bootLoading,
   } = editor;
   const {
@@ -940,10 +936,6 @@ export function useDesignEditorView(editor: {
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
     }
     handleModeChange(next);
-  };
-  const answerTurn = (go: boolean) => {
-    turnResolver?.(go);
-    setTurnResolver(null);
   };
   const leaveForSwitchTarget = () => {
     if (switchTarget) handleModeChange(switchTarget);
@@ -1715,26 +1707,6 @@ export function useDesignEditorView(editor: {
             leaveForSwitchTarget();
           }}
           onBuilt={leaveForSwitchTarget}
-        />
-      ) : null}
-      {anStudioEnabled ? (
-        <PendingChangesSwitchDialog
-          beforeTurn
-          open={turnResolver !== null}
-          designId={id}
-          count={pendingChanges.changes.length}
-          onStay={() => answerTurn(false)}
-          onDiscard={() => {
-            if (!pendingChanges.dismissAll()) {
-              toast.add({
-                type: "error",
-                title: t("designEditor.build.cannotDismiss"),
-              });
-              return;
-            }
-            answerTurn(true);
-          }}
-          onBuilt={() => answerTurn(true)}
         />
       ) : null}
 

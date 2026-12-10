@@ -34,6 +34,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "コンテキストを読み込めませんでした。",
   "composer.contextLinkRequired": "リンクを入力してください。",
   "composer.submitFailed": "送信できませんでした。もう一度お試しください。",
+  "composer.waitingToSend": "送信を待機中",
+  "composer.cancelSend": "キャンセル",
   "composer.attachmentsRemainAfterSubmit":
     "メッセージは送信されましたが、添付ファイルが残っています。再送信する前に削除してください。",
   "composer.addContext": "コンテキストを追加",

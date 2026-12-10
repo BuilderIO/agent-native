@@ -1753,9 +1753,6 @@ export default {
       discard: "تجاهل",
       textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
       askAgent: "اسأل الوكيل",
-      turnTitle: "هل تريد بناء تغييراتك قبل سؤال الوكيل؟",
-      turnDescription: "تغييرات ليست في كود التطبيق بعد: {{count}}.",
-      cancel: "إلغاء",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

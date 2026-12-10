@@ -1744,9 +1744,6 @@ export default {
       textFromData:
         "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
       askAgent: "에이전트에게 요청",
-      turnTitle: "에이전트에게 요청하기 전에 변경 사항을 빌드할까요?",
-      turnDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
-      cancel: "취소",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:
