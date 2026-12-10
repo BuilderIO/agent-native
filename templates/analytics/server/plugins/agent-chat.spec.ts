@@ -5494,6 +5494,85 @@ describe("realDataFinalGuard", () => {
     });
   });
 
+  it("accepts a cumulative metric's end-day value as the trailing period it covers", () => {
+    const userText =
+      "Break down weekly active builders for the 7 days ending 2026-12-09 by organization tier (builder_activity__organization_tier).";
+    const draftText =
+      "Weekly active builders for the 7 days ending 2026-12-09 by organization tier: enterprise 2,252, free 1,515, self_serve 718.";
+    const tierGroup = { name: "builder_activity__organization_tier" };
+    const metric = (type?: string) => ({
+      name: "weekly_active_builders",
+      ...(type ? { type } : {}),
+      queryableGranularities: ["DAY", "WEEK"],
+      dimensionsCount: 2,
+      dimensions: [
+        {
+          name: "builder_activity__organization_tier",
+          type: "CATEGORICAL",
+          queryableGranularities: [],
+        },
+        { name: "metric_time", queryableGranularities: ["DAY", "WEEK"] },
+      ],
+    });
+    const guardFor = (
+      timeRange: { startDate: string; endDate: string },
+      type?: string,
+    ) =>
+      realDataFinalGuard(
+        guardContext({
+          userText,
+          draftText,
+          runStartedAt: Date.parse("2026-12-10T20:00:00.000Z"),
+          toolCalls: [
+            dbtMetricCall(
+              timeRange,
+              [tierGroup],
+              undefined,
+              "weekly_active_builders",
+            ),
+          ],
+          toolResults: [
+            dbtMetricResult(
+              {
+                groupBy: [tierGroup, { name: "metric_time", grain: "DAY" }],
+                timeRange,
+              },
+              [
+                {
+                  builder_activity__organization_tier: "enterprise",
+                  metric_time__day: `${timeRange.endDate}T00:00:00.000`,
+                  weekly_active_builders: 2252,
+                },
+              ],
+              { metric: metric(type) },
+              undefined,
+              "weekly_active_builders",
+            ),
+          ],
+        }),
+      );
+    const endDay = { startDate: "2026-12-09", endDate: "2026-12-09" };
+
+    expect(guardFor(endDay, "CUMULATIVE")).toBeNull();
+    expect(
+      guardFor(
+        { startDate: "2026-12-03", endDate: "2026-12-09" },
+        "CUMULATIVE",
+      ),
+    ).toBeNull();
+    expect(
+      guardFor(
+        { startDate: "2026-12-08", endDate: "2026-12-08" },
+        "CUMULATIVE",
+      ),
+    ).toMatchObject({
+      retryMessage: expect.stringContaining("same bounded date range"),
+    });
+    expect(guardFor(endDay)).toMatchObject({
+      retryMessage: expect.stringContaining("same bounded date range"),
+    });
+  });
+
   it("tells the user in plain words what a retried check is doing", () => {
     expect(
       realDataFinalGuard(
