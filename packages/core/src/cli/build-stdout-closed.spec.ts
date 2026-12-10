@@ -74,6 +74,7 @@ function runBuild(
   });
 }
 
+// oracle-change: skipped on win32 only because the fake Vite fixture is a POSIX shebang executable that would need a .cmd shim on Windows
 describe.skipIf(process.platform === "win32")("agent-native build", () => {
   it("succeeds when its stdout reader closes while relaying build output", async () => {
     const cwd = buildProject(`
