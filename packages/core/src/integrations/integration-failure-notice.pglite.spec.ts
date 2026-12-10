@@ -45,6 +45,8 @@ const {
   claimIntegrationCampaign,
   createIntegrationCampaign,
   ensureIntegrationCampaignsTable,
+  getIntegrationCampaign,
+  releaseIntegrationCampaign,
   retriesLostAttempt,
   scheduleNextIntegrationCampaign,
   waitForA2AIntegrationCampaign,
@@ -73,6 +75,11 @@ async function seedTask(payload: unknown, createdAt = Date.now()) {
       createdAt,
     ],
   );
+}
+
+async function storedPayload() {
+  const task = await getPendingTask(TASK_ID);
+  return JSON.parse(task?.payload ?? "null");
 }
 
 function createCampaign() {
@@ -159,6 +166,47 @@ describe("stalled integration requests", () => {
     expect((await claim(id)).retriesLost).toBe(true);
   });
 
+  it("starts a fresh message after a lost attempt", async () => {
+    const { id } = await createCampaign();
+    const first = await claim(id);
+    await scheduleNextIntegrationCampaign(id, {
+      runId: first.runId,
+      leaseToken: first.leaseToken,
+      nextRunAt: Date.now(),
+      progressRef: "old-message",
+    });
+
+    await claim(id);
+    expect((await getIntegrationCampaign(id))?.progressRef).toBe("old-message");
+    await loseAttempt(id);
+    await claim(id);
+    expect((await getIntegrationCampaign(id))?.progressRef).toBeNull();
+  });
+
+  it("does not spend a try on an attempt handed back before it ran", async () => {
+    const { id } = await createCampaign();
+    const { runId, leaseToken } = await claim(id);
+    const nextRunAt = Date.now() - 1;
+
+    await expect(
+      releaseIntegrationCampaign(id, { runId, leaseToken: "old", nextRunAt }),
+    ).resolves.toBe(false);
+    await expect(
+      releaseIntegrationCampaign(id, { runId, leaseToken, nextRunAt }),
+    ).resolves.toBe(true);
+    expect(await getIntegrationCampaign(id)).toMatchObject({
+      status: "pending",
+      chunkCount: 0,
+    });
+
+    const next = await claim(id);
+    expect(next.result).toMatchObject({
+      kind: "claimed",
+      campaign: { chunkCount: 1 },
+    });
+    expect(next.retriesLost).toBe(false);
+  });
+
   it("does not count attempts that wait on another agent", async () => {
     const { id } = await createCampaign();
     const { runId, leaseToken } = await claim(id);
@@ -189,7 +237,7 @@ describe("stalled integration requests", () => {
       attempts: 0,
       errorMessage: "stalled twice",
     });
-    expect(JSON.parse(task!.payload)).toEqual({
+    expect(await storedPayload()).toEqual({
       kind: "response-delivery",
       incoming,
       message: {
@@ -210,9 +258,29 @@ describe("stalled integration requests", () => {
     await expect(
       queueIntegrationFailureNotice(TASK_ID, "stalled twice"),
     ).resolves.toBe("busy");
-    expect(JSON.parse((await getPendingTask(TASK_ID))!.payload)).toEqual({
-      incoming,
-    });
+    expect(await storedPayload()).toEqual({ incoming });
+  });
+
+  it("leaves a request alone once it has moved on since the sweep saw it", async () => {
+    await seedTask({ incoming });
+    const task = await getPendingTask(TASK_ID);
+    const updatedAt = Number(task?.updatedAt);
+
+    for (const seen of [
+      { status: "processing", updatedAt: updatedAt - 1 },
+      { status: "pending", updatedAt },
+    ]) {
+      await expect(
+        queueIntegrationFailureNotice(TASK_ID, "stalled twice", seen),
+      ).resolves.toBe("busy");
+    }
+    expect(await storedPayload()).toEqual({ incoming });
+    await expect(
+      queueIntegrationFailureNotice(TASK_ID, "stalled twice", {
+        status: "processing",
+        updatedAt,
+      }),
+    ).resolves.toBe("queued");
   });
 
   it.each([
@@ -253,9 +321,7 @@ describe("stalled integration requests", () => {
       await expect(
         queueIntegrationFailureNotice(TASK_ID, "stalled twice"),
       ).resolves.toBe(expected);
-      expect(JSON.parse((await getPendingTask(TASK_ID))!.payload)).toEqual(
-        payload,
-      );
+      expect(await storedPayload()).toEqual(payload);
     },
   );
 });

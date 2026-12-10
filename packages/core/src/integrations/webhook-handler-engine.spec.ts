@@ -51,6 +51,7 @@ const appendUnsavedAttemptContextMock = vi.hoisted(() => vi.fn());
 const claimIntegrationCampaignMock = vi.hoisted(() => vi.fn());
 const claimIntegrationCampaignDeliveryForTaskMock = vi.hoisted(() => vi.fn());
 const scheduleNextIntegrationCampaignMock = vi.hoisted(() => vi.fn());
+const releaseIntegrationCampaignMock = vi.hoisted(() => vi.fn());
 const completeIntegrationCampaignTaskMock = vi.hoisted(() => vi.fn());
 const heartbeatIntegrationCampaignMock = vi.hoisted(() => vi.fn());
 const waitForA2AIntegrationCampaignMock = vi.hoisted(() => vi.fn());
@@ -115,6 +116,7 @@ vi.mock("./integration-campaigns-store.js", () => ({
   claimIntegrationCampaignDeliveryForTask:
     claimIntegrationCampaignDeliveryForTaskMock,
   scheduleNextIntegrationCampaign: scheduleNextIntegrationCampaignMock,
+  releaseIntegrationCampaign: releaseIntegrationCampaignMock,
   completeIntegrationCampaignTask: completeIntegrationCampaignTaskMock,
   heartbeatIntegrationCampaign: heartbeatIntegrationCampaignMock,
   waitForA2AIntegrationCampaign: waitForA2AIntegrationCampaignMock,
@@ -382,6 +384,7 @@ describe("integration webhook handler engine resolution", () => {
       },
     });
     scheduleNextIntegrationCampaignMock.mockResolvedValue(true);
+    releaseIntegrationCampaignMock.mockResolvedValue(true);
     completeIntegrationCampaignTaskMock.mockResolvedValue(true);
     heartbeatIntegrationCampaignMock.mockResolvedValue(true);
     waitForA2AIntegrationCampaignMock.mockResolvedValue(true);
@@ -2496,10 +2499,7 @@ describe("integration webhook handler engine resolution", () => {
       turnId: "integration-turn-task-lost",
       status: "processing",
       chunkCount: 2,
-      progressRef: JSON.stringify({
-        kind: "slack-stream",
-        streamTs: "1719000000.000099",
-      }),
+      progressRef: null,
       checkpoint: null,
     };
 
@@ -2521,7 +2521,7 @@ describe("integration webhook handler engine resolution", () => {
       );
     }
 
-    it("says it is trying again in a fresh progress message", async () => {
+    it("says it is trying again, then starts a fresh progress message", async () => {
       getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
       claimIntegrationCampaignMock.mockResolvedValueOnce({
         kind: "claimed",
@@ -2533,44 +2533,38 @@ describe("integration webhook handler engine resolution", () => {
       const onEvent = vi.fn(async () => undefined);
       const complete = vi.fn(async () => ({ status: "delivered" as const }));
       const startRunProgress = vi.fn(async () => ({ onEvent, complete }));
-      const resumeRunProgress = vi.fn();
       const sendSystemNotice = vi.fn(async () => undefined);
 
       const result = await processLostTask({
         startRunProgress,
-        resumeRunProgress,
         sendSystemNotice,
       });
 
       expect(result).toEqual({ status: "completed" });
-      expect(startRunProgress).toHaveBeenCalledWith(expect.any(Object), {
-        title: retryNotice,
-      });
-      expect(resumeRunProgress).not.toHaveBeenCalled();
-      expect(sendSystemNotice).not.toHaveBeenCalled();
-      expect(onEvent).not.toHaveBeenCalledWith(
-        expect.objectContaining({ detail: "Continuing in the background" }),
+      expect(sendSystemNotice).toHaveBeenCalledExactlyOnceWith(
+        expect.any(Object),
+        retryNotice,
       );
+      expect(sendSystemNotice).toHaveBeenCalledBefore(getThreadMappingMock);
+      expect(startRunProgress).toHaveBeenCalledOnce();
       expect(complete).toHaveBeenCalledOnce();
     });
 
-    it("posts the note on its own when no progress message can start", async () => {
+    it("still answers when the note cannot be posted", async () => {
       getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
       claimIntegrationCampaignMock.mockResolvedValueOnce({
         kind: "claimed",
         campaign: { ...campaign, errorMessage: "lost-attempt" },
       });
-      const sendSystemNotice = vi.fn(async () => undefined);
 
-      await processLostTask({
-        startRunProgress: vi.fn(async () => null),
-        sendSystemNotice,
-      });
-
-      expect(sendSystemNotice).toHaveBeenCalledExactlyOnceWith(
-        expect.any(Object),
-        retryNotice,
-      );
+      await expect(
+        processLostTask({
+          sendSystemNotice: vi.fn(async () => {
+            throw new Error("Slack is down");
+          }),
+        }),
+      ).resolves.toEqual({ status: "completed" });
+      expect(startRunMock).toHaveBeenCalledOnce();
     });
 
     it("says it stopped trying after a second one, without running again", async () => {
@@ -2582,15 +2576,12 @@ describe("integration webhook handler engine resolution", () => {
       claimIntegrationCampaignDeliveryForTaskMock.mockResolvedValueOnce(
         campaign,
       );
+      getA2AContinuationTaskOutcomeMock.mockResolvedValueOnce("missing");
       const sendResponse = vi.fn(async () => ({
         status: "delivered" as const,
       }));
-      const resumeRunProgress = vi.fn();
 
-      const result = await processLostTask({
-        sendResponse,
-        resumeRunProgress,
-      });
+      const result = await processLostTask({ sendResponse });
 
       expect(result).toEqual({ status: "campaign-failed" });
       expect(sendResponse).toHaveBeenCalledExactlyOnceWith(
@@ -2603,7 +2594,6 @@ describe("integration webhook handler engine resolution", () => {
           placeholderRef: undefined,
         },
       );
-      expect(resumeRunProgress).not.toHaveBeenCalled();
       expect(failIntegrationCampaignMock).toHaveBeenCalledWith(
         "campaign-lost",
         expect.objectContaining({
@@ -2613,6 +2603,38 @@ describe("integration webhook handler engine resolution", () => {
       expect(startRunMock).not.toHaveBeenCalled();
       expect(getThreadMappingMock).not.toHaveBeenCalled();
     });
+
+    it.each([
+      { a2aOutcome: "active", status: "campaign-pending", finishes: 0 },
+      { a2aOutcome: "terminal-delivered", status: "completed", finishes: 1 },
+    ])(
+      "does not report a failure when another agent's work is $a2aOutcome",
+      async ({ a2aOutcome, status, finishes }) => {
+        getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
+        claimIntegrationCampaignMock.mockResolvedValueOnce({
+          kind: "stalled",
+          campaign,
+        });
+        claimIntegrationCampaignDeliveryForTaskMock.mockResolvedValueOnce(
+          campaign,
+        );
+        getA2AContinuationTaskOutcomeMock.mockResolvedValueOnce(a2aOutcome);
+        const sendResponse = vi.fn();
+
+        const result = await processLostTask({ sendResponse });
+
+        expect(result).toEqual({ status });
+        expect(waitForA2AIntegrationCampaignMock).toHaveBeenCalledTimes(
+          1 - finishes,
+        );
+        expect(completeIntegrationCampaignTaskMock).toHaveBeenCalledTimes(
+          finishes,
+        );
+        expect(sendResponse).not.toHaveBeenCalled();
+        expect(failIntegrationCampaignMock).not.toHaveBeenCalled();
+        expect(startRunMock).not.toHaveBeenCalled();
+      },
+    );
 
     it("owns the attempt before setup and hands it back when setup fails", async () => {
       getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
@@ -2624,14 +2646,17 @@ describe("integration webhook handler engine resolution", () => {
 
       await expect(processLostTask({})).rejects.toThrow("setup failed");
 
-      expect(
-        claimIntegrationCampaignMock.mock.invocationCallOrder[0],
-      ).toBeLessThan(getThreadMappingMock.mock.invocationCallOrder[0]!);
-      const { runId, leaseToken } =
-        claimIntegrationCampaignMock.mock.calls[0]![1];
-      expect(scheduleNextIntegrationCampaignMock).toHaveBeenCalledWith(
+      expect(claimIntegrationCampaignMock).toHaveBeenCalledBefore(
+        getThreadMappingMock,
+      );
+      const lease = claimIntegrationCampaignMock.mock.calls[0]?.[1];
+      expect(releaseIntegrationCampaignMock).toHaveBeenCalledExactlyOnceWith(
         "campaign-lost",
-        { runId, leaseToken, nextRunAt: expect.any(Number) },
+        {
+          runId: lease?.runId,
+          leaseToken: lease?.leaseToken,
+          nextRunAt: expect.any(Number),
+        },
       );
       expect(createIntegrationCampaignMock).not.toHaveBeenCalled();
     });

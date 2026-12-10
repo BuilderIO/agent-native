@@ -86,7 +86,7 @@ export interface PlatformDeliveryReceipt {
 }
 
 export interface PlatformDeliveryOptions {
-  placeholderRef?: string;
+  placeholderRef?: string | undefined;
   idempotencyKey?: string;
   reconcileAfter?: number;
   signal?: AbortSignal;
@@ -209,7 +209,6 @@ export interface PlatformAdapter {
 
   startRunProgress?(
     incoming: IncomingMessage,
-    opts?: { title?: string },
   ): Promise<PlatformRunProgress | null>;
 
   resumeRunProgress?(

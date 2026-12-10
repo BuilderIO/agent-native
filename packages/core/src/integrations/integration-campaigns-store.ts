@@ -245,14 +245,15 @@ export async function claimIntegrationCampaign(
 
   const now = Date.now();
   const leaseExpiresAt = now + input.leaseDurationMs;
-  const dueClause = `(status IN ('pending', 'waiting') AND next_run_at <= ?)
-    OR (status = 'processing' AND lease_expires_at IS NOT NULL AND lease_expires_at <= ?)`;
   const result = await getDbExec().execute({
     sql: `UPDATE integration_campaigns
            SET status = ?, chunk_count = CASE WHEN status = 'waiting' OR checkpoint = ? THEN chunk_count ELSE chunk_count + 1 END, current_run_id = ?,
                lease_token = ?, lease_expires_at = ?, updated_at = ?,
-               error_message = CASE WHEN status = 'processing' AND (checkpoint IS NULL OR checkpoint <> ?) THEN ? ELSE NULL END
-           WHERE id = ? AND (status = 'waiting' OR checkpoint = ? OR chunk_count < ?) AND (${dueClause})
+               error_message = CASE WHEN status = 'processing' AND (checkpoint IS NULL OR checkpoint <> ?) THEN ? ELSE NULL END,
+               progress_ref = CASE WHEN status = 'processing' AND (checkpoint IS NULL OR checkpoint <> ?) THEN NULL ELSE progress_ref END
+           WHERE id = ? AND (status = 'waiting' OR checkpoint = ? OR chunk_count < ?)
+             AND ((status IN ('pending', 'waiting') AND next_run_at <= ?)
+               OR (status = 'processing' AND lease_expires_at IS NOT NULL AND lease_expires_at <= ?))
              AND (status <> 'processing' OR error_message IS NULL OR error_message <> ?)
            RETURNING *`,
     args: [
@@ -264,6 +265,7 @@ export async function claimIntegrationCampaign(
       now,
       A2A_WAITING_CHECKPOINT,
       LOST_ATTEMPT_ERROR,
+      A2A_WAITING_CHECKPOINT,
       id,
       A2A_WAITING_CHECKPOINT,
       input.maxChunks,
@@ -394,6 +396,23 @@ export async function scheduleNextIntegrationCampaign(
       input.runId,
       input.leaseToken,
     ],
+  });
+  return affectedRows(result) > 0;
+}
+
+export async function releaseIntegrationCampaign(
+  id: string,
+  input: { runId: string; leaseToken: string; nextRunAt: number },
+): Promise<boolean> {
+  await ensureTable();
+  const result = await getDbExec().execute({
+    sql: `UPDATE integration_campaigns
+          SET status = 'pending', chunk_count = chunk_count - 1,
+              current_run_id = NULL, lease_token = NULL, lease_expires_at = NULL,
+              next_run_at = ?, updated_at = ?
+          WHERE id = ? AND status = 'processing' AND current_run_id = ?
+            AND lease_token = ?`,
+    args: [input.nextRunAt, Date.now(), id, input.runId, input.leaseToken],
   });
   return affectedRows(result) > 0;
 }

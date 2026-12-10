@@ -2086,15 +2086,46 @@ describe("runAgentLoopDirectWithSoftTimeout", () => {
       );
 
       expect(messages).toHaveLength(1 + added);
+      expect(JSON.stringify(messages).includes("create-report")).toBe(
+        added > 0,
+      );
       expect(mockGetCurrentTurnEventsForThread).toHaveBeenCalledWith(
         "thread-3",
         "turn-3",
       );
-      if (added) {
-        expect(JSON.stringify(messages.at(-1))).toContain("create-report");
-      }
     },
   );
+
+  it("still names the earlier writes when the record is only readable once", async () => {
+    mockGetCurrentTurnEventsForThread
+      .mockResolvedValueOnce([
+        {
+          type: "tool_start",
+          tool: "create-report",
+          id: "call-1",
+          input: { title: "Q3" },
+        },
+        {
+          type: "tool_done",
+          tool: "create-report",
+          id: "call-1",
+          result: "created",
+        },
+      ] as AgentChatEvent[])
+      .mockRejectedValueOnce(new Error("db unavailable"));
+    const messages: EngineMessage[] = [
+      { role: "user", content: [{ type: "text", text: "go" }] },
+    ];
+
+    await appendUnsavedAttemptContext(
+      messages,
+      "run_timeout",
+      "thread-3",
+      "turn-3",
+    );
+
+    expect(JSON.stringify(messages.slice(1))).toContain("create-report");
+  });
 
   it("warns a retry when it cannot tell what the unsaved attempt did", async () => {
     mockGetCurrentTurnEventsForThread.mockRejectedValue(

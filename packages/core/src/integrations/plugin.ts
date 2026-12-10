@@ -2808,9 +2808,9 @@ export function createIntegrationsPlugin(
                 task: {
                   platform: task.platform,
                   externalThreadId: task.externalThreadId,
-                  platformContext: task.dispatchScope
-                    ? { channelId: task.dispatchScope }
-                    : undefined,
+                  ...(task.dispatchScope
+                    ? { platformContext: { channelId: task.dispatchScope } }
+                    : {}),
                 },
                 event,
                 baseUrl: getBaseUrl(event),

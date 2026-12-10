@@ -204,6 +204,7 @@ describe("integration campaigns store", () => {
       expect.any(Number),
       '{"waitingForA2A":true}',
       "An attempt ended without reporting back",
+      '{"waitingForA2A":true}',
       "campaign-1",
       '{"waitingForA2A":true}',
       3,

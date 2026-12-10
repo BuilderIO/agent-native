@@ -85,6 +85,7 @@ import {
   failIntegrationCampaign,
   getIntegrationCampaignForTask,
   heartbeatIntegrationCampaign,
+  releaseIntegrationCampaign,
   retriesLostAttempt,
   scheduleNextIntegrationCampaign,
   waitForA2AIntegrationCampaign,
@@ -117,6 +118,7 @@ import type {
   PlatformAdapter,
   IncomingMessage,
   OutgoingMessage,
+  PlatformDeliveryOptions,
   PlatformDeliveryReceipt,
   PlatformRunProgress,
   PlatformRunProgressRef,
@@ -139,6 +141,7 @@ const CUTOFF_INTEGRATION_RESPONSE_MESSAGE =
 const INTEGRATION_CAMPAIGN_LEASE_MS = 16 * 60_000;
 const INTEGRATION_CAMPAIGN_MAX_CHUNKS = 4;
 const INTEGRATION_CAMPAIGN_A2A_CHECK_MS = 30_000;
+const INTEGRATION_CAMPAIGN_RELEASE_DELAY_MS = 30_000;
 
 function stringifyInboundValue(value: unknown): string {
   if (typeof value === "string") return value;
@@ -631,9 +634,9 @@ type ClaimedIntegrationCampaign = {
 };
 
 function responseDeliveryOptions(
-  opts: { taskId?: string; placeholderRef?: string },
+  opts: { taskId?: string; placeholderRef?: string | undefined },
   progress?: PlatformRunProgress | null,
-) {
+): PlatformDeliveryOptions {
   const options = {
     placeholderRef: opts.placeholderRef,
     ...(opts.taskId
@@ -655,9 +658,9 @@ async function claimCampaignForRun(input: {
   threadId: string;
   incoming: IncomingMessage;
   adapter: PlatformAdapter;
-  placeholderRef?: string;
-  principalType?: "user" | "service";
-  orgScope?: "personal";
+  placeholderRef: string | undefined;
+  principalType: "user" | "service" | undefined;
+  orgScope: "personal" | undefined;
 }): Promise<ClaimedIntegrationCampaign | ProcessIntegrationTaskResult> {
   const { existing, taskId, threadId, incoming, adapter } = input;
   if (existing.status === "completed") {
@@ -689,13 +692,27 @@ async function claimCampaignForRun(input: {
     if (!deliveryCampaign) {
       return { status: "campaign-active" };
     }
-    const exhaustedProgressRef =
-      !stalled && deliveryCampaign.progressRef
-        ? parseIntegrationProgressRef(deliveryCampaign.progressRef)
-        : null;
+    if (stalled) {
+      const a2aOutcome = await getA2AContinuationTaskOutcome(taskId);
+      if (a2aOutcome === "active" || a2aOutcome === "terminal-delivered") {
+        return resolveA2AWait(
+          {
+            row: deliveryCampaign,
+            runId: deliveryRunId,
+            leaseToken: deliveryLeaseToken,
+          },
+          taskId,
+          a2aOutcome,
+        );
+      }
+    }
+    const exhaustedProgressRef = deliveryCampaign.progressRef
+      ? parseIntegrationProgressRef(deliveryCampaign.progressRef)
+      : null;
     const exhaustedProgress = exhaustedProgressRef
       ? await adapter
           .resumeRunProgress?.(incoming, exhaustedProgressRef)
+          // coercion-ok: no live message to update means the reply is posted as a new one
           .catch(() => null)
       : null;
     const exhaustedMessage = adapter.formatAgentResponse(
@@ -792,40 +809,50 @@ async function claimCampaignForRun(input: {
     try {
       waitingForA2A =
         JSON.parse(campaign.row.checkpoint).waitingForA2A === true;
+      // coercion-ok: a checkpoint that isn't JSON isn't a wait on another agent
     } catch {}
     if (waitingForA2A) {
-      const a2aOutcome = await getA2AContinuationTaskOutcome(taskId);
-      if (a2aOutcome !== "terminal-delivered") {
-        if (
-          a2aOutcome === "terminal-without-delivery" &&
-          (await reconcileTerminalA2AParentIfDisabled(taskId))
-        ) {
-          return { status: "campaign-failed" };
-        }
-        if (a2aOutcome !== "active") {
-          console.warn(
-            `[integrations] Waiting campaign ${campaign.row.id} has A2A outcome ${a2aOutcome} without terminal delivery proof`,
-          );
-        }
-        const waiting = await waitForA2AIntegrationCampaign(campaign.row.id, {
-          runId: campaign.runId,
-          leaseToken: campaign.leaseToken,
-          nextRunAt: Date.now() + INTEGRATION_CAMPAIGN_A2A_CHECK_MS,
-          progressRef: campaign.row.progressRef,
-        });
-        return {
-          status: waiting ? "campaign-pending" : "campaign-active",
-        };
-      }
-      const completed = await completeIntegrationCampaignTask(campaign.row.id, {
-        integrationTaskId: taskId,
-        runId: campaign.runId,
-        leaseToken: campaign.leaseToken,
-      });
-      return { status: completed ? "completed" : "campaign-active" };
+      return resolveA2AWait(
+        campaign,
+        taskId,
+        await getA2AContinuationTaskOutcome(taskId),
+      );
     }
   }
   return campaign;
+}
+
+async function resolveA2AWait(
+  campaign: ClaimedIntegrationCampaign,
+  taskId: string,
+  a2aOutcome: Awaited<ReturnType<typeof getA2AContinuationTaskOutcome>>,
+): Promise<ProcessIntegrationTaskResult> {
+  if (a2aOutcome === "terminal-delivered") {
+    const completed = await completeIntegrationCampaignTask(campaign.row.id, {
+      integrationTaskId: taskId,
+      runId: campaign.runId,
+      leaseToken: campaign.leaseToken,
+    });
+    return { status: completed ? "completed" : "campaign-active" };
+  }
+  if (
+    a2aOutcome === "terminal-without-delivery" &&
+    (await reconcileTerminalA2AParentIfDisabled(taskId))
+  ) {
+    return { status: "campaign-failed" };
+  }
+  if (a2aOutcome !== "active") {
+    console.warn(
+      `[integrations] Waiting campaign ${campaign.row.id} has A2A outcome ${a2aOutcome} without terminal delivery proof`,
+    );
+  }
+  const waiting = await waitForA2AIntegrationCampaign(campaign.row.id, {
+    runId: campaign.runId,
+    leaseToken: campaign.leaseToken,
+    nextRunAt: Date.now() + INTEGRATION_CAMPAIGN_A2A_CHECK_MS,
+    progressRef: campaign.row.progressRef,
+  });
+  return { status: waiting ? "campaign-pending" : "campaign-active" };
 }
 
 async function processIncomingMessage(
@@ -879,10 +906,10 @@ async function processIncomingMessage(
 function releaseIntegrationCampaignClaim(
   campaign: ClaimedIntegrationCampaign,
 ): Promise<boolean> {
-  return scheduleNextIntegrationCampaign(campaign.row.id, {
+  return releaseIntegrationCampaign(campaign.row.id, {
     runId: campaign.runId,
     leaseToken: campaign.leaseToken,
-    nextRunAt: Date.now(),
+    nextRunAt: Date.now() + INTEGRATION_CAMPAIGN_RELEASE_DELAY_MS,
   });
 }
 
@@ -920,11 +947,12 @@ async function runIncomingMessage(
     });
   const deliveryOptions = responseDeliveryOptions(opts);
 
-  if (opts.durableCampaign && !claimedCampaign && opts.attempts === 2) {
+  const earlierAttemptStalled = claimedCampaign
+    ? retriesLostAttempt(claimedCampaign.row)
+    : opts.durableCampaign && opts.attempts === 2;
+  if (earlierAttemptStalled) {
     await adapter
-      .sendSystemNotice?.(incoming, INTEGRATION_RETRY_NOTICE, {
-        dedupeKey: `integration-retry:${opts.taskId}`,
-      })
+      .sendSystemNotice?.(incoming, INTEGRATION_RETRY_NOTICE)
       .catch(() => {});
   }
 
@@ -1036,9 +1064,6 @@ async function runIncomingMessage(
     reservationId: opts.taskId ?? `integration:${incoming.externalThreadId}`,
   });
   if (!budgetReservations.allowed) {
-    if (claimedCampaign) {
-      await releaseIntegrationCampaignClaim(claimedCampaign);
-    }
     const outgoing = adapter.formatAgentResponse(
       "This channel or requester has reached its configured AI usage budget. An admin can review the budget in Messaging settings.",
     );
@@ -1080,6 +1105,9 @@ async function runIncomingMessage(
       }
       return { status: "completed" };
     } catch (error) {
+      if (claimedCampaign) {
+        await releaseIntegrationCampaignClaim(claimedCampaign);
+      }
       return {
         status: "delivery-pending",
         payload: deliveryPayload,
@@ -1251,34 +1279,15 @@ async function runIncomingMessage(
   const runId =
     campaign?.runId ??
     `integration-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const retryingLostAttempt = Boolean(
-    campaign && retriesLostAttempt(campaign.row),
-  );
-  const storedProgressRef =
-    campaign?.row.progressRef && !retryingLostAttempt
-      ? parseIntegrationProgressRef(campaign.row.progressRef)
-      : null;
+  const storedProgressRef = campaign?.row.progressRef
+    ? parseIntegrationProgressRef(campaign.row.progressRef)
+    : null;
   const progress = storedProgressRef
     ? await adapter
         .resumeRunProgress?.(incoming, storedProgressRef)
         .catch(() => null)
-    : await adapter
-        .startRunProgress?.(
-          incoming,
-          retryingLostAttempt ? { title: INTEGRATION_RETRY_NOTICE } : undefined,
-        )
-        .catch(() => null);
-  if (retryingLostAttempt && !progress) {
-    await adapter
-      .sendSystemNotice?.(incoming, INTEGRATION_RETRY_NOTICE)
-      .catch(() => {});
-  }
-  if (
-    campaign &&
-    campaign.row.chunkCount > 1 &&
-    !retryingLostAttempt &&
-    progress
-  ) {
+    : await adapter.startRunProgress?.(incoming).catch(() => null);
+  if (campaign && campaign.row.chunkCount > 1 && progress) {
     await Promise.resolve(
       progress.onEvent({
         type: "agent_call_progress",

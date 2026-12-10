@@ -1314,35 +1314,6 @@ describe("slackAdapter", () => {
     ).toEqual([]);
   });
 
-  it.each([
-    { opts: undefined, title: "I’m looking into this for you" },
-    { opts: { title: "Trying again" }, title: "Trying again" },
-  ])("heads a new Slack stream with $title", async ({ opts, title }) => {
-    const requests = recordSlackCalls("999.004");
-
-    await slackAdapter({
-      resolveBotToken: async () => "managed-token",
-    }).startRunProgress?.(
-      {
-        platform: "slack",
-        externalThreadId: "A123:T123:C123:111.222",
-        text: "summarize it",
-        senderId: "U123",
-        tenantId: "T123",
-        timestamp: 1,
-        platformContext: { channelId: "C123", threadTs: "111.222" },
-      },
-      opts,
-    );
-
-    const start = requests.find(
-      (request) => request.method === "chat.startStream",
-    );
-    expect(JSON.stringify(start?.body)).toContain(
-      JSON.stringify({ type: "plan_update", title }),
-    );
-  });
-
   it("shows a finished Slack stream's answer once, in sections Slack accepts", async () => {
     const requests = recordSlackCalls("999.005");
     const adapter = slackAdapter({

@@ -24,6 +24,7 @@ function parseRequestPayload(payload: string): RequestPayload | null {
   let parsed: (Partial<RequestPayload> & { kind?: unknown }) | null;
   try {
     parsed = JSON.parse(payload);
+    // coercion-ok: a payload nobody can read has no request to answer
   } catch {
     return null;
   }
@@ -35,9 +36,16 @@ function parseRequestPayload(payload: string): RequestPayload | null {
 export async function queueIntegrationFailureNotice(
   taskId: string,
   failureReason: string,
+  seen?: { status: string; updatedAt: number },
 ): Promise<"queued" | "busy" | "unavailable"> {
   const task = await getPendingTask(taskId);
   if (!task || (task.status !== "pending" && task.status !== "processing")) {
+    return "busy";
+  }
+  if (
+    seen &&
+    (task.status !== seen.status || task.updatedAt !== seen.updatedAt)
+  ) {
     return "busy";
   }
   const request = parseRequestPayload(task.payload);

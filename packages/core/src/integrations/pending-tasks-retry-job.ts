@@ -132,6 +132,7 @@ export async function retryStuckPendingTasks(
 
   let stuckRows: StuckTaskRow[];
   try {
+    // raw-sql-ok: the scope clause is fixed text; its values are bound args
     const { rows } = await client.execute({
       sql: `
         SELECT id, platform, external_thread_id, dispatch_scope, status, attempts, updated_at, last_dispatch_outcome
@@ -203,11 +204,11 @@ export async function retryStuckPendingTasks(
       task: {
         platform: row.platform,
         externalThreadId: row.externalThreadId,
-        platformContext: row.dispatchScope
-          ? { channelId: row.dispatchScope }
-          : undefined,
+        ...(row.dispatchScope
+          ? { platformContext: { channelId: row.dispatchScope } }
+          : {}),
       },
-      baseUrl,
+      ...(baseUrl ? { baseUrl } : {}),
       portableSettleMs: 1_000,
     });
     if (outcome === "failed") result.dispatchFailed += 1;
@@ -232,6 +233,7 @@ export async function retryStuckPendingTasks(
         const notice = await queueIntegrationFailureNotice(
           row.id,
           `Retry job: exceeded ${attemptLimit} attempts`,
+          row,
         );
         if (notice === "busy") {
           result.skipped += 1;

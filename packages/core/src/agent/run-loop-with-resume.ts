@@ -161,7 +161,14 @@ export async function appendUnsavedAttemptContext(
     (event) => event.type === "tool_start" || event.type === "tool_done",
   );
   if (persisted && !usedTools) return;
-  await appendContinuationAndJournal(messages, reason, threadId, turnId);
+  await appendContinuationAndJournal(
+    messages,
+    reason,
+    threadId,
+    turnId,
+    events,
+    [],
+  );
 }
 
 async function completedSideEffectInCurrentTurn(
