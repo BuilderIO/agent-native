@@ -69,9 +69,13 @@ const tsxIsBinShim = !tsxCli.endsWith(".mjs") && !tsxCli.endsWith(".js");
 const tsxCommand = tsxIsBinShim ? tsxCli : process.execPath;
 const tsxLeadingArgs = tsxIsBinShim ? [] : [tsxCli];
 const spawnTimeoutMs = 30_000;
+const runnerDatabaseDir = path.join(
+  fs.mkdtempSync(path.join(os.tmpdir(), "an-runner-db-")),
+  "pglite",
+);
 
 beforeEach(() => {
-  vi.stubEnv("DATABASE_URL", "pglite:./data/pglite");
+  vi.stubEnv("DATABASE_URL", `pglite:${runnerDatabaseDir}`);
 });
 
 afterEach(() => {
