@@ -458,9 +458,9 @@ it("offers the reference sources and creates designs with no system link", async
   expect(
     mocks.promptProps?.contextMenuItems.map((item: { id: string }) => item.id),
   ).toEqual([
+    "import-file",
     "figma-reference",
     "design-reference",
-    "content-reference",
     "website-reference",
   ]);
   await act(async () => mocks.promptProps?.onSubmit("New design", [], {}));
@@ -501,73 +501,6 @@ describe("Index skip to editor", () => {
     ).toBeNull();
   });
 
-  it("keeps home suggestions enabled before and after connection", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-
-    let bar = container.querySelector<HTMLElement>(
-      '[data-agent-suggestion-bar="true"]',
-    );
-    expect(
-      bar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-    expect(container.textContent).toContain("Connect AI");
-
-    mocks.agentEngine = { state: "configured", missing: false, canChat: true };
-    await act(async () => root.render(<Index />));
-    bar = container.querySelector<HTMLElement>(
-      '[data-agent-suggestion-bar="true"]',
-    );
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-    const actionsRow = container.querySelector("[data-home-prompt-actions]");
-    const skipButton = container.querySelector(
-      '[data-testid="design-home-skip-prompt"]',
-    );
-    expect(actionsRow).toBeTruthy();
-    expect(skipButton?.closest("[data-home-prompt-actions]")).toBe(actionsRow);
-  });
-
-  it("keeps the suggestion row beside a selected template", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-    await act(async () =>
-      mocks.promptProps?.onTemplateChange("saved-template"),
-    );
-
-    expect(mocks.promptProps?.selectedTemplateId).toBe("saved-template");
-    expect(
-      container.querySelector("[data-home-prompt-actions]"),
-    ).not.toBeNull();
-    expect(
-      container.querySelector('[data-agent-suggestion-bar="true"]'),
-    ).not.toBeNull();
-  });
-
-  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): suggestion chips only fill the prompt bar; they no longer submit or create a design.
-  it("fills the prompt bar from a suggestion without submitting or creating a design", async () => {
-    await completeFirstRun();
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    await act(async () => suggestion?.click());
-    expect(mocks.setComposerText).toHaveBeenCalledWith(
-      expect.stringMatching(/^home\.suggestions\.design\./),
-    );
-    expect(mocks.focusComposer).toHaveBeenCalled();
-    expect(mocks.submitWithText).not.toHaveBeenCalled();
-    expect(mocks.createDesign).not.toHaveBeenCalled();
-    expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
-  });
-
   it("persists one empty shell before navigating without starting generation", async () => {
     mocks.agentEngine = { state: "missing", missing: true, canChat: false };
     await act(async () => root.render(<Index />));
@@ -584,24 +517,13 @@ describe("Index skip to editor", () => {
       }),
     );
 
-    expect(mocks.promptProps?.skipLabel).toBe("Go to canvas");
-    expect(mocks.promptProps?.showInlineSkip).toBe(false);
-    const skipButton = container.querySelector<HTMLButtonElement>(
-      '[data-testid="design-home-skip-prompt"]',
-    );
-    const actionsRow = skipButton?.closest("[data-home-prompt-actions]");
-    expect(actionsRow).toBeTruthy();
-    expect(skipButton).toBeTruthy();
-    expect(
-      actionsRow?.querySelector('[data-agent-suggestion-bar="true"]'),
-    ).not.toBeNull();
-    expect(
-      actionsRow?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    // oracle-change: the suggestion row layout class moved into the design-system part, so the Tailwind justify class is gone
-    expect(actionsRow?.className).toContain("justify-between");
+    // oracle-change: Go to canvas became the New file button in the home library.
+    const newFile = [
+      ...container.querySelectorAll<HTMLButtonElement>("button"),
+    ].find((button) => button.textContent === "home.newFile");
+    expect(newFile).toBeTruthy();
     await act(async () => {
-      skipButton?.click();
+      newFile?.click();
       await Promise.resolve();
     });
 
@@ -776,180 +698,6 @@ describe("Index skip to editor", () => {
     ).toBe(false);
   });
 
-  it("renders three suggestions while the profile role is still loading", async () => {
-    await act(async () => root.render(null));
-    mocks.suggestionProfileFetching = true;
-    mocks.suggestionRole = null;
-    await act(async () => root.render(<Index />));
-
-    const bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(bar).not.toBeNull();
-    expect(bar?.getAttribute("aria-busy")).toBeNull();
-    expect(
-      bar?.querySelectorAll('[data-agent-suggestion-placeholder="true"]'),
-    ).toHaveLength(0);
-    expect(
-      bar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    expect(bar?.textContent).toContain("home.suggestionLabels.general.");
-  });
-
-  it("adopts the profile role for returning users and refreshes it after onboarding", async () => {
-    await act(async () => root.render(null));
-    mocks.suggestionProfileFetching = true;
-    mocks.suggestionRole = null;
-    await act(async () => root.render(<Index />));
-    expect(
-      container.querySelector('[aria-label="home.suggestedPrompts"]')
-        ?.textContent,
-    ).toContain("home.suggestionLabels.general.");
-
-    mocks.suggestionProfileFetching = false;
-    mocks.suggestionRole = "marketing";
-    await act(async () => root.render(<Index />));
-    const bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(bar?.textContent).toContain("home.suggestionLabels.marketing.");
-    expect(bar?.textContent).not.toContain("home.suggestionLabels.general.");
-
-    mocks.refetch.mockClear();
-    await act(async () => {
-      window.dispatchEvent(new Event("agent-native:first-run-completed"));
-    });
-    const completedBar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(completedBar?.textContent).toContain(
-      "home.suggestionLabels.marketing.",
-    );
-    expect(completedBar?.textContent).not.toContain(
-      "home.suggestionLabels.general.",
-    );
-    expect(mocks.refetch).toHaveBeenCalled();
-  });
-
-  it("keeps suggestions available before AI setup and after connection", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-
-    let bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(
-      bar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-
-    mocks.agentEngine = { state: "configured", missing: false, canChat: true };
-    await act(async () => root.render(<Index />));
-    bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-  });
-
-  it("prefills and tracks a suggestion before AI setup", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-    await completeFirstRun();
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    const label = suggestion?.textContent ?? "";
-
-    await act(async () => suggestion?.click());
-
-    const prompt = mocks.promptProps?.initialText;
-    expect(prompt).toMatch(/^home\.suggestions\.design\./);
-    expect(prompt).not.toBe(label);
-    expect(mocks.setComposerText).toHaveBeenCalledWith(prompt);
-    expect(mocks.focusComposer).toHaveBeenCalled();
-    expect(mocks.homeSuggestionEvent).toHaveBeenCalledWith(
-      "home_suggestion_clicked",
-      expect.objectContaining({
-        app_id: "design",
-        role: "design",
-        suggestion_id: expect.any(String),
-        position: 1,
-      }),
-    );
-
-    const editedPrompt = `${prompt} with a mobile version`;
-    await act(async () => {
-      mocks.promptProps?.onPromptTextChange?.(editedPrompt);
-      await mocks.promptProps?.onSubmit(editedPrompt, [], {});
-    });
-    const submitEvent = mocks.trackDesignRelay.mock.calls.find(
-      ([name]) => name === "design_prompt_submitted",
-    );
-    expect(submitEvent?.[1]).toMatchObject({ prompt_source: "composer" });
-  });
-
-  it("uses general prompts when the profile cannot be read", async () => {
-    await act(async () => root.render(null));
-    mocks.suggestionProfileError = true;
-    await act(async () => root.render(<Index />));
-    expect(
-      container.querySelector('[aria-label="home.suggestedPrompts"]')
-        ?.textContent,
-    ).toContain("home.suggestionLabels.general.");
-  });
-
-  it.each([
-    { state: "missing", missing: true, ready: false },
-    { state: "unknown", missing: false, ready: false },
-    { state: "unavailable", missing: false, ready: false },
-    { state: "configured", missing: false, ready: true },
-    { state: "configured", missing: true, ready: false },
-  ])(
-    "shows the suggestion slot only when chat is ready for $state (missing=$missing)",
-    async ({ state, missing, ready }) => {
-      await act(async () => root.render(null));
-      mocks.agentEngine = { state, missing, canChat: ready };
-      await act(async () => root.render(<Index />));
-      expect(mocks.promptProps?.disabled).not.toBe(true);
-      expect(mocks.promptProps).toMatchObject({
-        requireAgentEngine: true,
-        showMissingApiKeySetup: false,
-        showModelSelector: true,
-        modelStatusChecksEnabled: true,
-      });
-      expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
-      expect(
-        mocks.requireAgentEngineConfiguredForDispatch,
-      ).not.toHaveBeenCalled();
-      expect(container.textContent).not.toContain(
-        "agentChat.setup.checkingProvider",
-      );
-      expect(container.textContent).not.toContain("Checking AI connection");
-      const suggestionBar = container.querySelector<HTMLElement>(
-        '[aria-label="home.suggestedPrompts"]',
-      );
-      expect(Boolean(suggestionBar)).toBe(true);
-      expect(suggestionBar?.getAttribute("aria-busy") ?? null).toBeNull();
-      expect(
-        suggestionBar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-      ).toHaveLength(3);
-      expect(
-        [
-          ...(suggestionBar?.querySelectorAll<HTMLButtonElement>("button") ??
-            []),
-        ].every((button) => !button.disabled),
-      ).toBe(true);
-    },
-  );
-
   it("does not navigate on failure and allows a successful retry", async () => {
     mocks.createDesign
       .mockRejectedValueOnce(new Error("database unavailable"))
@@ -1115,7 +863,6 @@ describe("Index search empty state", () => {
     expect(container.textContent).toContain("Try a different search.");
     expect(container.textContent).not.toContain("home.createFirstDesign");
     expect(container.textContent).not.toContain("home.pickStartingPoint");
-    expect(container.textContent).toContain("home.suggestionLabels.design.");
   });
 
   it("keeps searched shared designs visible when the user owns no designs", async () => {
@@ -1256,12 +1003,6 @@ describe("home library", () => {
   it("does not server-render the home library", () => {
     expect(renderToString(<Index />)).not.toContain(
       "agent-prompt-home-library",
-    );
-  });
-
-  it("renders ready suggestions before effects snapshot them", () => {
-    expect(renderToString(<Index />)).toContain(
-      'aria-label="home.suggestedPrompts"',
     );
   });
 
@@ -1616,33 +1357,6 @@ describe("home funnel tracking", () => {
       ).rejects.toThrow("database unavailable");
     });
     expect(promptEvents()).toHaveLength(0);
-  });
-
-  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): a chip click only fills the prompt; the prompt-submit event fires when the user sends it.
-  it("records a home suggestion click and tags the later submit with its source", async () => {
-    mocks.createDesign.mockResolvedValue(undefined);
-    await completeFirstRun();
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    await act(async () => suggestion?.click());
-    expect(promptEvents()).toHaveLength(0);
-    await act(async () => {
-      await mocks.promptProps?.onSubmit("Edited prompt", [], {});
-    });
-    expect(promptEvents()[0][1]).toMatchObject({
-      prompt_source: "home_suggestion",
-      output_id: "design-1",
-    });
-    expect(mocks.homeSuggestionEvent).toHaveBeenCalledWith(
-      "home_suggestion_clicked",
-      expect.objectContaining({
-        app_id: "design",
-        role: "design",
-        suggestion_id: expect.stringMatching(/^design-suggestion-/),
-        position: 1,
-      }),
-    );
   });
 
   it("records a template prompt with the copied design id", async () => {
