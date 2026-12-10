@@ -285,7 +285,7 @@ const cases: readonly Case[] = [
         roster?.metric === "model:user_organization_role" &&
         roster.origin === "source-index" &&
         roster.approved === false &&
-        roster.aiGenerated === true &&
+        roster.aiGenerated === false &&
         roster.grain?.includes("user-organization array entry") === true &&
         roster.inferredMembershipKeys?.join(",") ===
           "user_id,organization_id" &&

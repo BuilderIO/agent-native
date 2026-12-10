@@ -229,12 +229,14 @@ import {
   getRequestRunContext,
   ensureRequestRunContext,
   getRequestContext,
+  getRequestLocale,
   getRequestAuthCapability,
   getRequestOrgId,
   getRequestUserEmail,
   runWithRequestContext,
   type RequestRunContext,
 } from "../server/request-context.js";
+import { createRequestMemo } from "../server/request-memo.js";
 import { secretKeyNames } from "../server/secret-key-aliases.js";
 import { fireInternalDispatch } from "../server/self-dispatch.js";
 import { reportUnusableToolSchema } from "../server/unusable-tool-schema.js";
@@ -2652,6 +2654,7 @@ export function resolveSourceSweepToolCallThreshold(): number {
 }
 const EXPANDED_TOOL_SCHEMA_WARN_BYTES = 32_000;
 const MAX_TOOL_SEARCH_OVERFLOW_NAMES_SHOWN = 5;
+const MAX_DEFERRED_PROVIDER_TOOLS = 10_000;
 const PROVIDER_CORE_TOOL_NAMES = [
   TOOL_SEARCH_ACTION_NAME,
   FOLLOW_UP_SUGGESTIONS_TOOL_NAME,
@@ -5377,6 +5380,7 @@ async function applyObservationalMemoryToContext(
 type CachedReadOnlyToolResult = {
   content: string;
   images?: EngineToolResultPart["images"];
+  toolReferences?: string[];
 };
 
 /**
@@ -5567,6 +5571,9 @@ function seedReadOnlyToolResultsFromHistory(
     cache.set(call.key, {
       content: part.content,
       ...(part.images?.length ? { images: part.images } : {}),
+      ...(part.toolReferences?.length
+        ? { toolReferences: part.toolReferences }
+        : {}),
     });
   }
 
@@ -7121,6 +7128,28 @@ function sourceSweepDelegationGuardMessage(action: string): string {
   );
 }
 
+function withoutToolReferences(
+  messages: EngineMessage[],
+  keep: (toolName: string) => boolean = () => false,
+): EngineMessage[] {
+  const dangling = (part: EngineContentPart) =>
+    part.type === "tool-result" &&
+    part.toolReferences?.some((name) => !keep(name));
+  return messages.map((message) =>
+    message.content.some(dangling)
+      ? {
+          ...message,
+          content: message.content.map((part) => {
+            if (part.type !== "tool-result" || !dangling(part)) return part;
+            const { toolReferences = [], ...rest } = part;
+            const kept = toolReferences.filter(keep);
+            return kept.length > 0 ? { ...rest, toolReferences: kept } : rest;
+          }),
+        }
+      : message,
+  );
+}
+
 function restrictAgentTeamsAfterSourceSweep(tools: EngineTool[]): EngineTool[] {
   return tools.map((tool) => {
     if (tool.name !== "agent-teams") return tool;
@@ -8131,6 +8160,12 @@ async function runAgentLoopInternal(opts: {
   const noteToolNeeded = (name: string) => {
     if (loadedToolNames.delete(name)) loadedToolNames.add(name);
   };
+  let providerToolCatalog: EngineTool[] | undefined;
+  let providerToolsByName = new Map<string, EngineTool>();
+  const setProviderToolCatalog = (catalog: EngineTool[]) => {
+    providerToolCatalog = catalog;
+    providerToolsByName = new Map(catalog.map((tool) => [tool.name, tool]));
+  };
   // `names` lead with what the model needs most. Below MAX_PROVIDER_TOOLS they
   // append in registry order, so the tools prefix of the prompt cache survives.
   // Past it the request keeps, in this order: tool-search and the follow-up
@@ -8140,23 +8175,46 @@ async function runAgentLoopInternal(opts: {
   // that still does not fit is returned as overflow and never becomes active,
   // so `activeTools` is exactly what the engine sends and nothing it dropped is
   // reported as loaded.
+  const deferredLoadedNames = new Set<string>();
   const expandActiveTools = (
     names: string[],
     pinned: ReadonlySet<string> = new Set(),
+    promote = false,
   ): { added: string[]; overflow: string[] } => {
     const requested = new Set(names);
     for (const name of requested) noteToolNeeded(name);
-    const wanted = [...requested].flatMap((name) => {
-      const tool = availableToolMap.get(name);
-      return tool &&
-        !activeToolNames.has(name) &&
-        !isUnavailableActionEntry(actions[name])
-        ? [tool]
-        : [];
-    });
     const added: string[] = [];
     const overflow: string[] = [];
-    if (wanted.length > 0) {
+    const deferLoads = providerToolCatalog !== undefined && !promote;
+    const loadedNames = deferLoads
+      ? activeToolNames
+      : providerToolCatalog
+        ? new Set(activeTools.map((tool) => tool.name))
+        : activeToolNames;
+    const wanted = [...requested].flatMap((name) => {
+      const tool = availableToolMap.get(name);
+      if (
+        !tool ||
+        loadedNames.has(name) ||
+        isUnavailableActionEntry(actions[name])
+      ) {
+        return [];
+      }
+      if (providerToolCatalog && !providerToolsByName.has(name)) {
+        overflow.push(name);
+        return [];
+      }
+      return [tool];
+    });
+    if (deferLoads) {
+      for (const tool of wanted) {
+        activeToolNames.add(tool.name);
+        deferredLoadedNames.add(tool.name);
+        loadedToolNames.add(tool.name);
+        added.push(tool.name);
+        expandedToolSchemaBytes += JSON.stringify(tool).length;
+      }
+    } else if (wanted.length > 0) {
       if (activeTools.length + wanted.length <= MAX_PROVIDER_TOOLS) {
         const wantedNames = new Set(wanted.map((tool) => tool.name));
         activeTools = [
@@ -8184,6 +8242,7 @@ async function runAgentLoopInternal(opts: {
       }
       activeToolNames.clear();
       for (const tool of activeTools) activeToolNames.add(tool.name);
+      for (const name of deferredLoadedNames) activeToolNames.add(name);
       for (const name of loadedToolNames) {
         if (!activeToolNames.has(name)) loadedToolNames.delete(name);
       }
@@ -8227,6 +8286,23 @@ async function runAgentLoopInternal(opts: {
         ". Load the ones you still need with tool-search `names`.",
       ),
     );
+  }
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => {
+    const eagerNames = new Set(activeTools.map((tool) => tool.name));
+    return [
+      ...activeTools,
+      ...candidates
+        .filter(
+          (tool) =>
+            !eagerNames.has(tool.name) &&
+            !isUnavailableActionEntry(actions[tool.name]),
+        )
+        .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
+        .map((tool) => ({ ...tool, deferLoading: true })),
+    ];
+  };
+  if (engine.name === "anthropic" && engine.supportedModels.includes(model)) {
+    setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
   // Each run resolves the caller's current tools, so a tool the conversation
   // already used or loaded can be gone now. Calls to it are told so rather
@@ -8958,12 +9034,22 @@ async function runAgentLoopInternal(opts: {
             providerOptions.anthropic;
           providerOptions = { ...providerOptions, anthropic };
         }
-        const engineMessages = isAgentModelVisionCapable(
+        const visionMessages = isAgentModelVisionCapable(
           model,
           engine.capabilities.vision === true,
         )
           ? contextMessages
           : replaceImagesForModelWithoutVision(contextMessages, model);
+        const engineMessages =
+          loopBreakerCloseout || completingFollowUpSuggestions
+            ? withoutToolReferences(visionMessages)
+            : providerToolCatalog
+              ? withoutToolReferences(
+                  visionMessages,
+                  (name) =>
+                    providerToolsByName.get(name)?.deferLoading === true,
+                )
+              : visionMessages;
         const reasoningEffort = completingFollowUpSuggestions
           ? ("none" as const)
           : effectiveReasoningEffort;
@@ -8978,8 +9064,10 @@ async function runAgentLoopInternal(opts: {
             : completingFollowUpSuggestions
               ? [followUpSuggestionsTool]
               : sourceSweepDelegationGuardActive
-                ? restrictAgentTeamsAfterSourceSweep(activeTools)
-                : activeTools,
+                ? restrictAgentTeamsAfterSourceSweep(
+                    providerToolCatalog ?? activeTools,
+                  )
+                : (providerToolCatalog ?? activeTools),
           abortSignal: signal,
           maxOutputTokens: resolveMaxOutputTokensForEngine(
             engine.name,
@@ -9913,7 +10001,16 @@ async function runAgentLoopInternal(opts: {
             : Math.max(0, Math.min(3, Math.trunc(guard.maxRetries ?? 1)));
         if (finalGuardRetries < maxGuardRetries) {
           if (typeof guard !== "string" && guard.expandToolSurface) {
-            expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
+            expandActiveTools(
+              [...activeToolNames, ...availableToolMap.keys()],
+              undefined,
+              true,
+            );
+            if (providerToolCatalog) {
+              setProviderToolCatalog(
+                buildProviderToolCatalog(providerToolCatalog),
+              );
+            }
           }
           if (receiptGuard && receiptGuard.maxRetries > 0) {
             receiptGuardRetried = true;
@@ -11641,6 +11738,9 @@ async function runAgentLoopInternal(opts: {
             ...(cachedResult.images?.length
               ? { images: cachedResult.images }
               : {}),
+            ...(providerToolCatalog && cachedResult.toolReferences?.length
+              ? { toolReferences: cachedResult.toolReferences }
+              : {}),
           };
         }
 
@@ -11692,6 +11792,7 @@ async function runAgentLoopInternal(opts: {
         let mcpApp:
           | import("../mcp-client/app-result.js").AgentMcpAppPayload
           | undefined;
+        let toolReferences: string[] | undefined;
         let toolResultImages:
           | import("./engine/types.js").EngineToolResultImagePart[]
           | undefined;
@@ -11836,6 +11937,7 @@ async function runAgentLoopInternal(opts: {
                 ...(actionUserEmail ? { userEmail: actionUserEmail } : {}),
                 ...(actionOrgId ? { orgId: actionOrgId } : {}),
                 ...(requestContext?.run ? { run: requestContext.run } : {}),
+                requestMemo: createRequestMemo(),
               },
               () =>
                 runWithDurableTurnToolScope(
@@ -12107,6 +12209,12 @@ async function runAgentLoopInternal(opts: {
               toolNamesLoadedThisStep.has(name),
             );
             toolSearch = { matched, overflow, loadedThisStep };
+            if (providerToolCatalog) {
+              const referenced = [...new Set(matched)].filter(
+                (name) => providerToolsByName.get(name)?.deferLoading === true,
+              );
+              if (referenced.length > 0) toolReferences = referenced;
+            }
             if (matched.length > 0) {
               resultForAgent = withLoadedToolNames(
                 rawForAgent as Record<string, unknown>,
@@ -12184,7 +12292,7 @@ async function runAgentLoopInternal(opts: {
                 overflow.length > shown.length
                   ? `, and ${overflow.length - shown.length} more`
                   : "";
-              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
+              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${providerToolCatalog ? MAX_DEFERRED_PROVIDER_TOOLS : MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
               // A repeated search's own message says its matches are
               // available, which these are not.
               result =
@@ -12451,6 +12559,7 @@ async function runAgentLoopInternal(opts: {
             readOnlyToolResultCache.set(cacheKey, {
               content: result,
               ...(toolResultImages?.length ? { images: toolResultImages } : {}),
+              ...(toolReferences ? { toolReferences } : {}),
             });
           }
         }
@@ -12464,6 +12573,7 @@ async function runAgentLoopInternal(opts: {
           ...(!isError && toolResultImages && toolResultImages.length > 0
             ? { images: toolResultImages }
             : {}),
+          ...(!isError && toolReferences ? { toolReferences } : {}),
         };
       } finally {
         lateOutcomeDecision.abort();
@@ -15411,11 +15521,13 @@ export function createProductionAgentHandler(
       mutableBody[AGENT_CHAT_BROWSER_SESSION_ID_FIELD] =
         getRequestContext()?.browserSessionId ?? null;
       const requestContext = getRequestContext();
+      const locale = getRequestLocale();
       mutableBody[AGENT_CHAT_REQUEST_CONTEXT_FIELD] = {
         requestOrigin: requestContext?.requestOrigin ?? null,
         ...(requestContext?.timezone
           ? { timezone: requestContext.timezone }
           : {}),
+        ...(locale ? { locale } : {}),
         isLoopbackRequest:
           !dispatchToBackground && requestContext?.isLoopbackRequest === true,
         isDirectLoopbackRequest:

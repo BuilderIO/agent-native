@@ -8,6 +8,7 @@ const { prepareUser } = await import("./labs-qa-users.ts");
 
 function stubLabs(options: {
   userExists: boolean;
+  failOnce?: string;
   fetchError?: Error;
   failHost?: string;
   failPath?: string;
@@ -15,6 +16,7 @@ function stubLabs(options: {
   verificationLink?: string;
 }) {
   const requests: string[] = [];
+  let failed = false;
   let signedIn = false;
   let signedUp = false;
   const original = globalThis.fetch;
@@ -34,6 +36,14 @@ function stubLabs(options: {
     requests.push(`${method} ${url.pathname.split("/_agent-native/auth")[1]}`);
     const json = (status: number, body: unknown) =>
       new Response(JSON.stringify(body), { status });
+    if (
+      options.failOnce &&
+      url.pathname.endsWith(options.failOnce) &&
+      !failed
+    ) {
+      failed = true;
+      throw new TypeError("fetch failed");
+    }
     if (url.pathname.endsWith("/sign-in/email")) {
       signedIn = options.userExists || signedUp;
       return json(signedIn ? 200 : 401, {});
@@ -84,6 +94,22 @@ await test("read-only runs sign in to an existing QA user without signing up", a
     labs.restore();
   }
 });
+
+for (const failOnce of ["/sign-in/email", "/session"]) {
+  await test(`read-only sign-in retries one transient fetch failure on ${failOnce}`, async () => {
+    const labs = stubLabs({ userExists: true, failOnce });
+    try {
+      await prepareUser("1", { readOnly: true });
+      assert.deepEqual(signUps(labs.requests), []);
+      assert.equal(
+        labs.requests.filter((r) => r.endsWith("/sign-in/email")).length,
+        2,
+      );
+    } finally {
+      labs.restore();
+    }
+  });
+}
 
 await test("read-only runs fail on a missing QA user and never sign one up", async () => {
   const labs = stubLabs({ userExists: false });
