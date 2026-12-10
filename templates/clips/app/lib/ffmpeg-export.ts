@@ -466,7 +466,6 @@ export async function exportConcat(
       "veryfast",
       "-crf",
       "22",
-      // Variable frame rate stops ffmpeg duplicating frames to fill MediaRecorder's inferred 1000 fps.
       "-fps_mode",
       "vfr",
       ...(includesAudio
