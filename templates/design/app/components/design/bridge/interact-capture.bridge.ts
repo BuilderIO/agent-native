@@ -1196,31 +1196,36 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return mark;
   }
 
-  window.addEventListener("scroll", drawLivePatchMarks, {
-    capture: true,
-    passive: true,
-  });
-  window.addEventListener("resize", drawLivePatchMarks, { passive: true });
-  window.addEventListener("popstate", scheduleLivePatchApply);
-  var pushState = history.pushState;
-  var replaceState = history.replaceState;
-  history.pushState = function (data, unused, url) {
-    pushState.call(history, data, unused, url);
-    scheduleLivePatchApply();
-  };
-  history.replaceState = function (data, unused, url) {
-    replaceState.call(history, data, unused, url);
-    scheduleLivePatchApply();
-  };
-  new MutationObserver(function (records) {
-    if (
-      records.some(function (record) {
-        return !isOverlay(record.target);
-      })
-    ) {
+  var livePatchWatching = false;
+  function watchLivePatches(): void {
+    if (livePatchWatching) return;
+    livePatchWatching = true;
+    window.addEventListener("scroll", drawLivePatchMarks, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("resize", drawLivePatchMarks, { passive: true });
+    window.addEventListener("popstate", scheduleLivePatchApply);
+    var pushState = history.pushState;
+    var replaceState = history.replaceState;
+    history.pushState = function (data, unused, url) {
+      pushState.call(history, data, unused, url);
       scheduleLivePatchApply();
-    }
-  }).observe(document.documentElement, { childList: true, subtree: true });
+    };
+    history.replaceState = function (data, unused, url) {
+      replaceState.call(history, data, unused, url);
+      scheduleLivePatchApply();
+    };
+    new MutationObserver(function (records) {
+      if (
+        records.some(function (record) {
+          return !isOverlay(record.target);
+        })
+      ) {
+        scheduleLivePatchApply();
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   window.addEventListener("message", function (event: MessageEvent) {
     if (event.source !== window.parent) return;
@@ -1253,6 +1258,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     if (data.type === LIVE_PATCH_SET) {
       if (!Array.isArray(data.patches)) return;
+      watchLivePatches();
       livePatches = data.patches as LivePatch[];
       livePatchReplyPending = true;
       void applyLivePatches();
