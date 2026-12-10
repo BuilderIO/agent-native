@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   searchAnalyticsDictionaryCatalog: vi.fn(),
   searchAnalyticsQueryCatalog: vi.fn(),
   embed: vi.fn(),
+  loadDbtMetricCatalog: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/embeddings", () => ({
@@ -24,6 +25,11 @@ vi.mock("./analytics-query-catalog", async (importActual) => ({
   searchAnalyticsQueryCatalog: mocks.searchAnalyticsQueryCatalog,
 }));
 
+vi.mock("./dbt-metric-catalog", async (importActual) => ({
+  ...(await importActual<typeof import("./dbt-metric-catalog")>()),
+  loadDbtMetricCatalog: mocks.loadDbtMetricCatalog,
+}));
+
 import {
   retrieveAnalyticsPromptReferences,
   summarizeAnalyticsRun,
@@ -32,6 +38,11 @@ import {
   rankAnalyticsQueryCatalog,
   type AnalyticsQueryCatalogCandidate,
 } from "./analytics-query-catalog";
+import {
+  summarizeDbtMetricLookup,
+  withLiveDbtMetrics,
+  type DbtMetricLookup,
+} from "./dbt-metric-catalog";
 
 const candidates: AnalyticsQueryCatalogCandidate[] = [
   {
@@ -83,6 +94,7 @@ const candidates: AnalyticsQueryCatalogCandidate[] = [
 describe("retrieveAnalyticsPromptReferences", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.loadDbtMetricCatalog.mockResolvedValue({ status: "no-connection" });
     mocks.searchAnalyticsDictionaryCatalog.mockResolvedValue({
       candidates: [candidates[1], candidates[0], candidates[2]],
       searched: 3,
@@ -269,7 +281,7 @@ describe("retrieveAnalyticsPromptReferences", () => {
     const expectedNames = [
       "Data dictionary: Approved truth",
       "Certified truth: Reference panel",
-      "Source index: dbt truth",
+      "dbt repository index: dbt truth",
     ];
     const permutations = [
       [approved, dbt, certifiedPanel],
@@ -379,7 +391,7 @@ describe("retrieveAnalyticsPromptReferences", () => {
       });
 
       expect(result.jevPromptCandidates[0]?.name).toBe(
-        "Source index: dbt truth",
+        "dbt repository index: dbt truth",
       );
     }
   });
@@ -510,7 +522,7 @@ describe("retrieveAnalyticsPromptReferences", () => {
       });
 
       expect(result.jevPromptCandidates[0]?.name).toBe(
-        "Source index: Workspace membership bridge",
+        "dbt repository index: Workspace membership bridge",
       );
     }
   });
@@ -1035,6 +1047,234 @@ describe("retrieveAnalyticsPromptReferences", () => {
       jevFallbackCandidateIds: [],
       prefetchStatus: "failed",
     });
+  });
+});
+
+describe("live dbt Semantic Layer metrics in the prefetch", () => {
+  const liveCatalog: DbtMetricLookup = {
+    status: "loaded",
+    catalogs: [
+      {
+        status: "ready",
+        connection: { id: "conn-prod", label: "Prod dbt" },
+        totalItems: 1,
+        metrics: [
+          {
+            name: "weekly_active_users",
+            description: "Distinct users with a product event in the week.",
+            type: "SIMPLE",
+            dimensions: ["metric_time", "plan"],
+            granularities: ["DAY", "WEEK"],
+          },
+        ],
+      },
+    ],
+  };
+  const repositoryEntry = {
+    id: "index-analytics-dbt-metric-weekly_active_users",
+    metric: "metric:weekly_active_users",
+    definition: "Distinct users with a product event in the week. Type: simple",
+    source: "analytics-dbt",
+    sourceKind: "dbt",
+    entryType: "metric",
+    status: "active",
+    sourcePath: "models/metrics.yml",
+    sourceRevision: "abc123",
+    sourceIndexGeneratedAt: "2026-12-01T00:00:00.000Z",
+    sourceIndexAgeDays: 9,
+    sourceIndexStaleAfterDays: 30,
+    sourceIndexStale: false,
+    sourceIndex: true,
+    approved: false,
+    aiGenerated: false,
+  };
+  const dictionaryEntry = {
+    id: "signups",
+    metric: "Weekly signups",
+    definition: "New accounts created in a week.",
+    source: "bigquery",
+    table: "signups",
+  };
+
+  function catalogOf(entries: Record<string, unknown>[]) {
+    mocks.searchAnalyticsDictionaryCatalog.mockImplementation(
+      async (args: {
+        search: string;
+        limit: number;
+        liveDbtMetrics?: Promise<DbtMetricLookup>;
+      }) => {
+        const lookup = await args.liveDbtMetrics;
+        return {
+          candidates: rankAnalyticsQueryCatalog({
+            search: args.search,
+            dashboards: [],
+            dictionaryEntries: withLiveDbtMetrics(entries, lookup),
+            limit: args.limit,
+          }),
+          searched: entries.length,
+          of: entries.length,
+          truncated: false,
+          nextPage: null,
+          searchedDictionaryEntryCount: entries.length,
+          dictionarySearchTruncated: false,
+          dictionarySearchStatus: "available",
+          sourceIndexStatus: "available",
+          dbtSemanticLayer: lookup ? summarizeDbtMetricLookup(lookup) : null,
+        };
+      },
+    );
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.availableEmbeddingFamilies.mockResolvedValue([]);
+    mocks.loadDbtMetricCatalog.mockResolvedValue(liveCatalog);
+  });
+
+  it("labels a live metric with its connection and exact query call", async () => {
+    catalogOf([dictionaryEntry]);
+
+    const result = await retrieveAnalyticsPromptReferences({
+      request: "weekly active users",
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+
+    expect(mocks.loadDbtMetricCatalog).toHaveBeenCalledWith(
+      expect.objectContaining({ orgId: "org-1", maxWaitMs: 600 }),
+    );
+    const live = result.jevPromptCandidates.find(
+      ({ name }) => name === "dbt Semantic Layer: weekly_active_users",
+    );
+    expect(live?.description).toContain(
+      "dbt Semantic Layer metric (live, connection Prod dbt (connectionId=conn-prod)); query with `query-dbt-semantic-metric` metricName=weekly_active_users",
+    );
+    expect(live?.content).toContain("Dimensions: metric_time, plan.");
+    expect(live?.content).toContain("Time granularities: DAY, WEEK.");
+    expect(live?.content).toContain(
+      "trust: defined in the dbt project but not marked approved in Analytics",
+    );
+    expect(live?.content).not.toContain("trust: AI-generated");
+    expect(result.prefetchStatus).toBe("ok");
+  });
+
+  it("shows a metric that is both repo-indexed and live as one reference with both facts", async () => {
+    catalogOf([repositoryEntry, dictionaryEntry]);
+
+    const result = await retrieveAnalyticsPromptReferences({
+      request: "weekly active users",
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+
+    const matches = result.jevPromptCandidates.filter(({ content }) =>
+      content.includes("weekly_active_users"),
+    );
+    expect(matches).toHaveLength(1);
+    const [merged] = matches as [(typeof matches)[number]];
+    expect(merged.description).toContain("also in the dbt repository index");
+    expect(merged.content).toContain(
+      "Also in the dbt repository index (source analytics-dbt; path models/metrics.yml; revision abc123; repository metadata within refresh window or unreported).",
+    );
+  });
+
+  it("labels a repo-indexed dbt metric as parsed from the repository, not AI generated", async () => {
+    mocks.loadDbtMetricCatalog.mockResolvedValue({ status: "no-connection" });
+    catalogOf([repositoryEntry]);
+
+    const result = await retrieveAnalyticsPromptReferences({
+      request: "weekly active users",
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+
+    expect(result.jevPromptCandidates).toHaveLength(1);
+    const [reference] = result.jevPromptCandidates as [
+      (typeof result.jevPromptCandidates)[number],
+    ];
+    expect(reference.name).toBe(
+      "dbt repository index: metric:weekly_active_users",
+    );
+    expect(reference.description).toContain(
+      "dbt repository index entry; retrieval rank 1; parsed from the dbt repository, not approved in Analytics",
+    );
+    expect(reference.content).toContain("Parsed from the dbt repository.");
+    expect(reference.content).toContain(
+      "query it with `query-dbt-semantic-metric`",
+    );
+    expect(reference.content).toContain(
+      "trust: defined in the dbt project but not marked approved in Analytics",
+    );
+    expect(reference.content).not.toContain("trust: AI-generated");
+    expect(result.prefetchStatus).toBe("ok");
+  });
+
+  it("reports a failed or unfinished dbt lookup instead of a complete one", async () => {
+    catalogOf([dictionaryEntry]);
+    const prefetch = () =>
+      retrieveAnalyticsPromptReferences({
+        request: "weekly active users",
+        email: "owner@example.com",
+        orgId: "org-1",
+      });
+
+    mocks.loadDbtMetricCatalog.mockResolvedValue({
+      status: "loaded",
+      catalogs: [
+        {
+          status: "failed",
+          connection: { id: "conn-prod", label: "Prod dbt" },
+          message: "The dbt Semantic Layer request failed with HTTP 503.",
+        },
+      ],
+    });
+    expect((await prefetch()).prefetchStatus).toBe("failed");
+
+    mocks.loadDbtMetricCatalog.mockResolvedValue({
+      status: "unavailable",
+      message: "The dbt token could not be checked.",
+    });
+    expect((await prefetch()).prefetchStatus).toBe("failed");
+
+    mocks.loadDbtMetricCatalog.mockResolvedValue({ status: "pending" });
+    expect((await prefetch()).prefetchStatus).toBe("timed_out");
+
+    mocks.loadDbtMetricCatalog.mockResolvedValue({ status: "not-configured" });
+    expect((await prefetch()).prefetchStatus).toBe("ok");
+
+    catalogOf([]);
+    mocks.loadDbtMetricCatalog.mockResolvedValue({
+      status: "unavailable",
+      message: "The dbt connections could not be resolved.",
+    });
+    expect((await prefetch()).prefetchStatus).toBe("failed");
+  });
+
+  it("scores a live metric like a dictionary entry with the same text", () => {
+    const ranked = rankAnalyticsQueryCatalog({
+      search: "weekly active users",
+      dashboards: [],
+      dictionaryEntries: [
+        ...withLiveDbtMetrics([], liveCatalog),
+        {
+          id: "plain",
+          metric: "weekly_active_users",
+          definition:
+            "Distinct users with a product event in the week. Type: SIMPLE",
+          source: "dbt Semantic Layer",
+          action: "query-dbt-semantic-metric",
+        },
+      ],
+      limit: 5,
+    });
+    const scoreOf = (origin: string) =>
+      ranked.find(
+        (candidate) =>
+          candidate.kind === "data-dictionary" && candidate.origin === origin,
+      )?.score;
+
+    expect(scoreOf("dbt-semantic-layer")).toBeGreaterThan(0);
+    expect(scoreOf("dbt-semantic-layer")).toBe(scoreOf("data-dictionary"));
   });
 });
 
