@@ -36,6 +36,7 @@ describe("livePatchesFor", () => {
       ],
       elementsByFrame: { "frame-1": elements, "frame-2": elements },
       framesOnPage: new Set(["frame-1"]),
+      stateOf: () => "queued",
     });
     expect(patches.map((patch) => patch.id)).toEqual([
       "frame-1:a:color",
@@ -48,6 +49,7 @@ describe("livePatchesFor", () => {
       changes: [change({})],
       elementsByFrame: { "frame-1": elements },
       framesOnPage: new Set(["frame-1"]),
+      stateOf: () => "queued",
     });
     expect(first).toMatchObject({
       nodeIds: ["a"],
@@ -60,7 +62,18 @@ describe("livePatchesFor", () => {
       changes: [change({ scope: { copyIndex: 1 }, nodeId: "b" })],
       elementsByFrame: { "frame-1": elements },
       framesOnPage: new Set(["frame-1"]),
+      stateOf: () => "queued",
     });
     expect(single.map((patch) => patch.nodeIds)).toEqual([["b"]]);
+  });
+
+  it("takes each patch's state from stateOf", () => {
+    const [patch] = livePatchesFor({
+      changes: [change({ scope: { copyIndex: 0 } })],
+      elementsByFrame: { "frame-1": elements },
+      framesOnPage: new Set(["frame-1"]),
+      stateOf: () => "building",
+    });
+    expect(patch).toMatchObject({ state: "building" });
   });
 });

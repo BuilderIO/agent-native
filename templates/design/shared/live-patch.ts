@@ -29,10 +29,12 @@ export function livePatchesFor({
   changes,
   elementsByFrame,
   framesOnPage,
+  stateOf,
 }: {
   changes: readonly PendingChange[];
   elementsByFrame: Readonly<Record<string, Record<string, CapturedElement>>>;
   framesOnPage: ReadonlySet<string>;
+  stateOf: (change: PendingChange) => LivePatchState;
 }): LivePatch[] {
   const patches: LivePatch[] = [];
   for (const change of changes) {
@@ -52,7 +54,7 @@ export function livePatchesFor({
         ...(text !== undefined ? { text } : {}),
         property: change.property,
         value: change.after,
-        state: "queued",
+        state: stateOf(change),
       });
     }
   }

@@ -50,6 +50,22 @@ export function useLivePatches({
 
   useEffect(() => {
     if (!enabled) return;
+    const observers = runningScreenIds.flatMap((screenId) => {
+      const iframe = interactFrameForScreen(screenId);
+      if (!iframe) return [];
+      const observer = new ResizeObserver(() =>
+        setReadyCount((count) => count + 1),
+      );
+      observer.observe(iframe);
+      return [observer];
+    });
+    return () => {
+      for (const observer of observers) observer.disconnect();
+    };
+  }, [enabled, runningScreenIds]);
+
+  useEffect(() => {
+    if (!enabled) return;
     const frame = requestAnimationFrame(() => {
       for (const screenId of runningScreenIds) {
         const iframe = interactFrameForScreen(screenId);
@@ -67,7 +83,12 @@ export function useLivePatches({
         );
         postToInteractFrame(iframe, {
           type: "agent-native:live-patch-set",
-          patches: livePatchesFor({ changes, elementsByFrame, framesOnPage }),
+          patches: livePatchesFor({
+            changes,
+            elementsByFrame,
+            framesOnPage,
+            stateOf: () => "queued",
+          }),
         });
       }
     });
