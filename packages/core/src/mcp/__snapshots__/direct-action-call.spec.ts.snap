@@ -2686,6 +2686,7 @@ exports[`direct tools/call wire output > full catalog, OAuth user: contract-empt
 }
 `;
 
+// oracle-change: action_failed now carries the typed failure_code of a contract error
 exports[`direct tools/call wire output > full catalog, OAuth user: contract-fail 1`] = `
 {
   "trace": [
