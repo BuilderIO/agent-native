@@ -12,6 +12,7 @@ import {
 import { DesignBootingContext } from "@/components/design/DesignBootingContext";
 import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
 import { sourceChipLabel } from "@/components/design/edit-panel/code-section";
+import { useBlockPagePinchZoom } from "@/hooks/use-block-page-pinch-zoom";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
 import { useSelectAllOnFocus } from "@/hooks/use-select-all-on-focus";
 import { trackAppEventRelay } from "@/lib/app-events";
@@ -63,6 +64,7 @@ const NO_FRAME_RUN_IDS = {};
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
   useContainHorizontalOverscroll();
+  useBlockPagePinchZoom();
   useSelectAllOnFocus();
   return <DesignEditor key={id ?? "missing-design"} />;
 }
