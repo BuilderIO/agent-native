@@ -37,6 +37,9 @@ Link a local document to a Notion page for syncing.
 pnpm action link-notion-page --documentId abc123 --pageId <notion-page-id-or-url>
 ```
 
+A page a local folder owns refuses linking and pulling with `SOURCE_READ_ONLY`;
+its file on that device is where its text changes.
+
 `--pageIdOrUrl` and `--url` are accepted aliases for `--pageId`. There is no
 `--notionPageId` flag — passing it is silently dropped by the action's schema
 and the action fails with "documentId and pageId are required".
@@ -210,6 +213,14 @@ equivalent: `canonicalizeNotionNfm` leaves it out of pushes and sync hashes,
 and `keepCodeBlockWrap` puts it back on the blocks whose code Notion returns
 unchanged, so toggling it is not a change to sync.
 
+Interactive HTML (`html interactive` code blocks) can't run in Notion. A push
+writes each as an `html` code block whose first line is
+`<!-- Runs in Content: <url> -->`, followed by a paragraph that is only a link
+to that URL (`interactiveHtmlForNotion`). A pull reads a code block that starts
+with that comment as the block, with any edits made to its code, and drops the
+link right below it (`notionMarkdownToNfm`). A code block whose comment is gone
+comes back as plain code, and its link stays a link.
+
 ## Sync State
 
 The `document_sync_links` table tracks sync relationships:
@@ -254,7 +265,9 @@ the two copies from drifting.
   it for a push.
 - Because storage is canonical NFM, a no-op sync changes nothing: editing the
   same document in Notion and in the app will not create growing inconsistencies.
-- Always check `connect-notion-status` before attempting sync operations.
+- Inside Content, check `connect-notion-status` before attempting sync
+  operations. It isn't offered over MCP; there, a sync action without a
+  connected Notion account fails with "Connect your Notion account before …".
 - A Notion export is a one-time copy, not a sync. The Import dialog takes the
   export's `.zip` (Markdown & CSV, with subpages); `import-content` takes the
   files inside it and rebuilds the page tree, but lists databases as not

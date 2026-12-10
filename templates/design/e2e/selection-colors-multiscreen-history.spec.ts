@@ -55,7 +55,7 @@ test("one Undo restores Selection Colors across two selected Screens", async ({
   const layers = page.getByRole("tree", { name: "Layers" });
   const screens = layers.locator('[role="treeitem"][aria-level="1"]');
   await expect(screens).toHaveCount(2);
-  await screens.first().locator("[data-layer-row-button]").click();
+  await screens.first().click();
   await page.keyboard.press(
     process.platform === "darwin" ? "Meta+A" : "Control+A",
   );

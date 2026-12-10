@@ -196,6 +196,7 @@ let hydration: "idle" | "pending" | "failed" | "done" = "idle";
 let pendingUpdates: WorkspaceAppLayoutUpdate[] = [];
 let deviceSaved = true;
 let writeSequence = 0;
+let persistedLayout: ChatFirstAppLayoutPreference | null = null;
 const listeners = new Set<() => void>();
 
 function currentSnapshot(): WorkspaceAppLayoutSnapshot {
@@ -217,6 +218,12 @@ function writeDeviceLayout(next: ChatFirstAppLayoutPreference) {
 
 function settlePersistence(writeId: number, workspaceSaved: boolean) {
   if (writeId !== writeSequence) return;
+  if (workspaceSaved) {
+    persistedLayout = currentSnapshot().layout;
+  } else if (persistedLayout) {
+    writeDeviceLayout(persistedLayout);
+    setSnapshot({ layout: persistedLayout });
+  }
   const scope: WorkspaceAppLayoutPersistenceError | null = workspaceSaved
     ? deviceSaved
       ? null
@@ -248,6 +255,7 @@ function finishHydration(saved: ChatFirstAppLayoutPreference | null) {
         saved,
       )
     : currentSnapshot().layout;
+  persistedLayout = saved ?? next;
   setSnapshot({ layout: next });
   if (updates.length > 0) {
     persistWorkspaceAppLayout(next);
@@ -330,6 +338,7 @@ export function resetWorkspaceAppLayoutStoreForTests() {
   pendingUpdates = [];
   deviceSaved = true;
   writeSequence = 0;
+  persistedLayout = null;
   listeners.clear();
 }
 

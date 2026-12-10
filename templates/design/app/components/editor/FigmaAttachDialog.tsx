@@ -1,14 +1,42 @@
 import { actionErrorMessage } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSettingsRoute } from "@agent-native/core/client/navigation";
+import {
+  Button,
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import { Checkbox } from "@agent-native/toolkit/ui/base-ui/checkbox";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@agent-native/toolkit/ui/base-ui/collapsible";
+import {
+  Dialog,
+  DialogFooter,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  ChevronRightIcon,
+  ExclamationTriangleIcon,
+  MagnifyingGlassIcon,
+  UploadIcon,
+} from "@radix-ui/react-icons";
 import { MAX_FIGMA_PAGE_IMPORT_FRAMES } from "@shared/figma-reference";
 import { parseFigmaFileKey } from "@shared/figma-url";
-import {
-  IconAlertTriangle,
-  IconChevronRight,
-  IconSearch,
-  IconUpload,
-} from "@tabler/icons-react";
 import {
   useEffect,
   useId,
@@ -19,23 +47,6 @@ import {
 } from "react";
 import { Link } from "react-router";
 
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   FIGMA_IMPORT_FORMAT,
   importFormatsAccept,
@@ -104,7 +115,6 @@ export function FigmaAttachDialog({
   onAttachFile: (file: File) => void;
 }) {
   const t = useT();
-  const linkId = useId();
   const searchId = useId();
   const [file, setFile] = useState<File | null>(null);
   const [link, setLink] = useState("");
@@ -121,6 +131,7 @@ export function FigmaAttachDialog({
   const fileInput = useRef<HTMLInputElement>(null);
   const linkInput = useRef<HTMLInputElement>(null);
   const loadVersion = useRef(0);
+  const linkLoadTimer = useRef<number | undefined>(undefined);
 
   const resetLink = () => {
     loadVersion.current += 1;
@@ -143,6 +154,7 @@ export function FigmaAttachDialog({
   }, [open]);
 
   const load = async (url: string) => {
+    window.clearTimeout(linkLoadTimer.current);
     const version = ++loadVersion.current;
     setNotice(null);
     setTree(null);
@@ -153,10 +165,11 @@ export function FigmaAttachDialog({
       setTree(result);
       setSelected(new Set(result.preselected));
       setSelectedPages(new Set(result.preselectedPages));
+      const onlyPage = result.pages.length === 1 ? result.pages[0] : undefined;
       setExpanded(
         new Set(
-          result.pages.length === 1
-            ? result.pages.map((page) => page.id)
+          onlyPage && onlyPage.frames !== null
+            ? [onlyPage.id]
             : result.expandedPages,
         ),
       );
@@ -195,6 +208,7 @@ export function FigmaAttachDialog({
       () => void loadRef.current(url),
       LINK_LOAD_DELAY_MS,
     );
+    linkLoadTimer.current = timer;
     return () => window.clearTimeout(timer);
   }, [link, figmaConnected]);
 
@@ -388,7 +402,7 @@ export function FigmaAttachDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[480px]" aria-describedby={undefined}>
+      <DialogPopup aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>{t("homeContext.figmaDialogTitle")}</DialogTitle>
         </DialogHeader>
@@ -409,19 +423,19 @@ export function FigmaAttachDialog({
               }}
               onDragLeave={() => setDragOver(false)}
               onDrop={onDrop}
-              className="flex min-w-0 flex-col items-center gap-3 rounded-lg border border-dashed border-border px-4 py-6 text-center transition-colors data-[over]:border-solid data-[over]:border-ring data-[over]:bg-accent"
+              className="flex min-w-0 flex-col items-center gap-3 rounded-control border border-dashed border-line px-4 py-6 text-center transition-colors data-[over]:border-solid data-[over]:border-line-focus data-[over]:bg-fill-hover"
             >
-              <IconUpload
-                aria-hidden="true"
-                stroke={1.5}
-                className="size-5 text-muted-foreground"
-              />
-              <span
-                className="w-full truncate text-sm font-medium"
+              <Text color="gray">
+                <UploadIcon aria-hidden="true" />
+              </Text>
+              <Text
+                weight="medium"
+                truncate
+                className="w-full"
                 {...(file ? { title: file.name } : {})}
               >
                 {file?.name ?? t("homeContext.figmaDropTitle")}
-              </span>
+              </Text>
               <input
                 ref={fileInput}
                 type="file"
@@ -439,24 +453,21 @@ export function FigmaAttachDialog({
                 variant="outline"
                 size="sm"
                 onClick={() => fileInput.current?.click()}
+                color="gray"
               >
                 {t("homeContext.figmaChooseFile")}
               </Button>
             </div>
           )}
-          <div className="grid min-w-0 gap-2">
-            <Label htmlFor={linkId}>
-              {t("designEditor.import.figmaUrlLabel")}
-            </Label>
+          <Field className="min-w-0">
+            <FieldLabel>{t("designEditor.import.figmaUrlLabel")}</FieldLabel>
             <Input
               ref={linkInput}
-              id={linkId}
               type="url"
               inputMode="url"
               autoComplete="off"
               value={link}
               placeholder={t("designEditor.import.figmaUrlPlaceholder")}
-              aria-invalid={notice?.kind === "error" || undefined}
               onChange={(event) => {
                 setLink(event.target.value);
                 if (event.target.value.trim()) setFile(null);
@@ -464,38 +475,34 @@ export function FigmaAttachDialog({
                 resetLink();
               }}
             />
-          </div>
+          </Field>
           {notice ? (
-            <div
-              role="status"
-              className="flex items-start gap-2 text-[13px] leading-5 text-muted-foreground"
-            >
-              <IconAlertTriangle
-                aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-500"
-              />
-              <div className="grid gap-2">
-                <span>{noticeText}</span>
-                {notice.kind === "connect" ? (
-                  <Button
-                    asChild
+            <Callout role="status" variant="surface" color="warning">
+              <CalloutIcon>
+                <ExclamationTriangleIcon />
+              </CalloutIcon>
+              <CalloutText>{noticeText}</CalloutText>
+              {notice.kind === "connect" ? (
+                <CalloutActions>
+                  <ButtonLink
                     variant="outline"
                     size="sm"
-                    className="justify-self-start"
+                    color="gray"
+                    render={
+                      <Link to={buildSettingsRoute("integrations", "figma")} />
+                    }
                   >
-                    <Link to={buildSettingsRoute("integrations", "figma")}>
-                      {t("homeContext.connectFigma")}
-                    </Link>
-                  </Button>
-                ) : null}
-              </div>
-            </div>
+                    {t("homeContext.connectFigma")}
+                  </ButtonLink>
+                </CalloutActions>
+              ) : null}
+            </Callout>
           ) : null}
           {loading ? (
             <div className="grid gap-1" aria-busy="true">
               {[0, 1, 2, 3].map((row) => (
-                <div key={row} className="flex h-8 items-center gap-2 px-2">
-                  <Skeleton className="size-4 rounded-sm" />
+                <div key={row} className="flex items-center gap-2 px-2">
+                  <Skeleton className="size-4" />
                   <Skeleton className="h-3.5 w-2/3" />
                 </div>
               ))}
@@ -503,21 +510,18 @@ export function FigmaAttachDialog({
           ) : tree ? (
             <div className="grid min-w-0 gap-2">
               {listSize > 8 ? (
-                <div className="relative">
-                  <IconSearch
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                  />
-                  <Input
-                    id={searchId}
-                    type="search"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder={t("homeContext.figmaSearch")}
-                    aria-label={t("homeContext.figmaSearch")}
-                    className="pl-8"
-                  />
-                </div>
+                <Input
+                  id={searchId}
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={t("homeContext.figmaSearch")}
+                  aria-label={t("homeContext.figmaSearch")}
+                >
+                  <InputSlot>
+                    <MagnifyingGlassIcon aria-hidden="true" />
+                  </InputSlot>
+                </Input>
               ) : null}
               <div
                 ref={pageList}
@@ -528,7 +532,10 @@ export function FigmaAttachDialog({
                     <FigmaPageRow
                       key={page.id}
                       page={page}
-                      open={Boolean(search) || expanded.has(page.id)}
+                      open={
+                        expanded.has(page.id) ||
+                        (Boolean(search) && page.frames !== null)
+                      }
                       onOpenChange={(isOpen) => toggleExpanded(page, isOpen)}
                       loadingFrames={loadingPages.has(page.id)}
                       state={pageState(page)}
@@ -538,32 +545,29 @@ export function FigmaAttachDialog({
                     />
                   ))
                 ) : (
-                  <p className="px-2 py-2 text-[13px] leading-5 text-muted-foreground">
+                  <Text as="p" color="gray" className="px-2 py-2">
                     {t("homeContext.empty")}
-                  </p>
+                  </Text>
                 )}
               </div>
             </div>
           ) : notice ? null : (
-            <p className="text-[13px] leading-5 text-muted-foreground">
+            <Text as="p" color="gray">
               {t("homeContext.figmaPasteHint")}
-            </p>
+            </Text>
           )}
-          <DialogFooter className="items-center gap-2 sm:justify-between">
-            <span
-              className="text-[13px] tabular-nums text-muted-foreground"
-              aria-live="polite"
-            >
+          <DialogFooter className="items-center justify-between">
+            <Text color="gray" className="tabular-nums" aria-live="polite">
               {tree && selectedCount > 0
                 ? t("homeContext.figmaSelectedCount", { count: selectedCount })
                 : null}
-            </span>
+            </Text>
             <Button type="submit" size="sm" disabled={!canSubmit}>
               {t("homeContext.figmaAddToPrompt")}
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }
@@ -588,7 +592,6 @@ function FigmaPageRow({
   onFrameChange: (id: string, checked: boolean) => void;
 }) {
   const t = useT();
-  const pageId = useId();
   const frames = (page.frames ?? []).map((frame) => (
     <FigmaCheckRow
       key={frame.id}
@@ -611,60 +614,60 @@ function FigmaPageRow({
     <Collapsible open={open} onOpenChange={onOpenChange}>
       <div
         data-figma-page-id={page.id}
-        className="flex h-8 min-w-0 items-center gap-1 rounded-md pe-2 hover:bg-accent"
+        className="flex min-h-8 min-w-0 items-center gap-1 rounded-control pe-2 hover:bg-fill-hover"
       >
         {page.frames === null || page.frames.length ? (
-          <CollapsibleTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="size-6 shrink-0 text-muted-foreground"
-              aria-label={t("homeContext.figmaShowFrames", { name: page.name })}
-            >
-              <IconChevronRight
-                aria-hidden="true"
-                className="size-4 transition-transform duration-150 data-[open=true]:rotate-90"
-                data-open={open}
+          <CollapsibleTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                aria-label={t("homeContext.figmaShowFrames", {
+                  name: page.name,
+                })}
               />
-            </Button>
+            }
+          >
+            <ChevronRightIcon
+              aria-hidden="true"
+              className="transition-transform duration-150 data-[open=true]:rotate-90"
+              data-open={open}
+            />
           </CollapsibleTrigger>
         ) : (
-          <span className="size-6 shrink-0" aria-hidden="true" />
+          <span className="w-6 shrink-0" aria-hidden="true" />
         )}
-        <Checkbox
-          id={pageId}
-          checked={state}
-          // The loaded frames take over this page's selection when they land.
-          disabled={loadingFrames}
-          onCheckedChange={(checked) => onPageChange(checked === true)}
-        />
-        <Label
-          htmlFor={pageId}
-          className="min-w-0 flex-1 truncate ps-1 leading-8"
-          title={page.name}
-        >
-          {page.name}
-        </Label>
+        <Field className="min-w-0 flex-1">
+          <FieldLabel title={page.name}>
+            <Checkbox
+              checked={state === true}
+              indeterminate={state === "indeterminate"}
+              disabled={loadingFrames}
+              onCheckedChange={(checked) => onPageChange(checked)}
+            />
+            <span className="min-w-0 flex-1 truncate">{page.name}</span>
+          </FieldLabel>
+        </Field>
         {page.frames?.length ? (
-          <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+          <Text color="gray" className="shrink-0 tabular-nums">
             {page.frames.length}
-          </span>
+          </Text>
         ) : null}
       </div>
       {capped ? (
-        <p className="pb-1.5 ps-12 pe-2 text-xs text-muted-foreground">
+        <Text as="p" color="gray" className="pb-2 ps-12 pe-2">
           {t("homeContext.figmaPageFrameCap", {
             limit: MAX_FIGMA_PAGE_IMPORT_FRAMES,
           })}
-        </p>
+        </Text>
       ) : null}
-      <CollapsibleContent>
+      <CollapsiblePanel>
         {loadingFrames ? (
           <div aria-busy="true">
             {[0, 1, 2].map((row) => (
-              <div key={row} className="flex h-8 items-center gap-2 ps-12 pe-2">
-                <Skeleton className="size-4 rounded-sm" />
+              <div key={row} className="flex items-center gap-2 ps-12 pe-2">
+                <Skeleton className="size-4" />
                 <Skeleton className="h-3.5 w-1/2" />
               </div>
             ))}
@@ -672,7 +675,7 @@ function FigmaPageRow({
         ) : (
           frames
         )}
-      </CollapsibleContent>
+      </CollapsiblePanel>
     </Collapsible>
   );
 }
@@ -688,27 +691,21 @@ function FigmaCheckRow({
   onCheckedChange: (checked: boolean) => void;
   inset: boolean;
 }) {
-  const id = useId();
   return (
-    <div
+    <Field
       className={cn(
-        "flex h-8 min-w-0 items-center gap-2 rounded-md pe-2 hover:bg-accent",
+        "min-w-0 rounded-control pe-2 hover:bg-fill-hover",
         inset ? "ps-12" : "ps-2",
       )}
     >
-      <Checkbox
-        id={id}
-        checked={checked}
-        onCheckedChange={(next) => onCheckedChange(next === true)}
-      />
-      <Label
-        htmlFor={id}
-        className="min-w-0 flex-1 truncate font-normal leading-8"
-        title={label}
-      >
-        {label}
-      </Label>
-    </div>
+      <FieldLabel title={label}>
+        <Checkbox
+          checked={checked}
+          onCheckedChange={(next) => onCheckedChange(next)}
+        />
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+      </FieldLabel>
+    </Field>
   );
 }
 

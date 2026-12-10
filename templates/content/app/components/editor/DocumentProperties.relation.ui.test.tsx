@@ -22,7 +22,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   },
 }));
 
-import { PropertyValuePopover } from "./DocumentProperties";
+import { displayValue, PropertyValuePopover } from "./DocumentProperties";
 
 const relationProperty: DocumentProperty = {
   definition: {
@@ -47,6 +47,54 @@ const searchableRelationProperty: DocumentProperty = {
     options: { relation: { databaseId: "database-1" } },
   },
 };
+
+describe("dependency links to rows in Trash", () => {
+  it("leaves them out of the cell rather than counting them as unavailable", () => {
+    (
+      globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+    ).IS_REACT_ACT_ENVIRONMENT = true;
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    const blockedBy: DocumentProperty = {
+      ...relationProperty,
+      definition: {
+        ...relationProperty.definition,
+        name: "Blocked by",
+        options: {
+          relation: { databaseId: "database", dependency: "blocked_by" },
+        },
+      },
+      value: ["live", "trashed", "hidden"],
+      relationTargets: [
+        {
+          documentId: "live",
+          title: "Build site",
+          icon: null,
+          databaseId: "database",
+          databaseDocumentId: "database-page",
+        },
+      ],
+      dependencyLinksInTrash: ["trashed"],
+    };
+
+    act(() => root.render(displayValue(blockedBy)));
+    expect(container.textContent).toContain("Build site");
+    expect(container.textContent).toContain("1 unavailable");
+
+    act(() =>
+      root.render(
+        displayValue({ ...blockedBy, value: ["trashed"], relationTargets: [] }),
+      ),
+    );
+    expect(container.textContent).not.toContain("unavailable");
+    expect(container.textContent).not.toContain("Build site");
+
+    act(() => root.unmount());
+    (
+      globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+    ).IS_REACT_ACT_ENVIRONMENT = false;
+  });
+});
 
 describe("relation property value trigger", () => {
   let container: HTMLDivElement;

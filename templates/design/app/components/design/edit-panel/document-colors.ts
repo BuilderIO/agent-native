@@ -7,7 +7,6 @@ import {
   type EditIntentTarget,
   type CodeLayerNode,
 } from "@shared/code-layer";
-import { gamutOf, parseWideColor } from "@shared/color-spaces";
 import {
   isWideGamutNotation,
   normalizeCssColor,
@@ -775,8 +774,6 @@ function patchColorTokenScan(
   };
 }
 
-// Selection colors and the palette re-read each screen on every render, and
-// tokenizing a large imported screen costs hundreds of ms. Callers only read.
 const COLOR_TOKEN_CACHE_MAX_CHARS = 8_000_000;
 const colorTokenScans = new Map<string, ColorTokenScan>();
 const colorTokenScanContentByFile = new Map<string, string>();
@@ -819,76 +816,6 @@ function colorTokenScan(content: string, fileId?: string): ColorTokenScan {
     }
   }
   return scan;
-}
-
-export type DocumentColorCountCache = Map<
-  string,
-  { content: string; counts: Map<string, number> }
->;
-
-export function documentFileColorCounts(
-  file: DocumentColorSourceFile,
-  cache: DocumentColorCountCache,
-): Map<string, number> {
-  const cached = cache.get(file.id);
-  if (cached?.content === file.content) return cached.counts;
-  const counts = new Map<string, number>();
-  for (const { value: token } of colorTokenScan(file.content, file.id).tokens) {
-    const hex = documentColorHex(token);
-    if (hex) counts.set(hex, (counts.get(hex) ?? 0) + 1);
-  }
-  cache.set(file.id, { content: file.content, counts });
-  return counts;
-}
-
-const documentColorHexByToken = new Map<string, string | null>();
-
-/**
- * A palette entry for a color token: sRGB colors as #RRGGBB, and a color
- * outside sRGB as authored, so it is never flattened into its sRGB fallback.
- */
-export function paletteColorValue(value: string): string | null {
-  const wide = parseWideColor(value.trim());
-  if (wide?.kind === "ok" && gamutOf(wide.color.linear) !== "srgb") {
-    return normalizeCssColor(value);
-  }
-  const parsed = parseCssColor(value);
-  return parsed ? rgbaToHex(parsed) : null;
-}
-
-function documentColorHex(token: string): string | null {
-  let hex = documentColorHexByToken.get(token);
-  if (hex === undefined) {
-    const parsed = parseCssColor(token);
-    hex = parsed && parsed.a !== 0 ? paletteColorValue(token) : null;
-    if (hex && !isWideGamutNotation(hex)) hex = hex.toUpperCase();
-    if (documentColorHexByToken.size >= 4096) documentColorHexByToken.clear();
-    documentColorHexByToken.set(token, hex);
-  }
-  return hex;
-}
-
-export function extractDocumentColorPalette(
-  files: DocumentColorSourceFile[],
-  limit = 24,
-  cache: DocumentColorCountCache = new Map(),
-): string[] {
-  const countByHex = new Map<string, number>();
-  const fileIds = new Set<string>();
-  for (const file of files) {
-    fileIds.add(file.id);
-    if (!file.content) continue;
-    for (const [hex, count] of documentFileColorCounts(file, cache)) {
-      countByHex.set(hex, (countByHex.get(hex) ?? 0) + count);
-    }
-  }
-  for (const fileId of cache.keys()) {
-    if (!fileIds.has(fileId)) cache.delete(fileId);
-  }
-  return Array.from(countByHex.entries())
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, limit)
-    .map(([hex]) => hex);
 }
 
 export interface SelectionColorValue {

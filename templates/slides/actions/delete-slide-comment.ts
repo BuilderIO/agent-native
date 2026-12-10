@@ -72,6 +72,7 @@ export default defineAction({
       isOtherPerson(comment.authorEmail, viewer),
     );
   },
+  mcpTool: false,
   run: async (args, ctx) => {
     await assertAccess("deck", args.deckId, "commenter");
     const comment = await findSlideComment(args.deckId, args.id);
@@ -86,7 +87,7 @@ export default defineAction({
     const removed = await removedComments(args.deckId, comment);
     if (isUnlinkedReply(comment, removed)) {
       fail(
-        "This reply isn't linked to its thread yet, so deleting it would delete the whole thread. Try again after Slides restarts.",
+        "This reply isn't linked to its thread, so deleting it would delete the whole thread.",
         { errorCode: "reply_not_linked", statusCode: 409 },
       );
     }

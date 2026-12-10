@@ -31,8 +31,6 @@ export function isKnownFontWeight(value: string): boolean {
   return FONT_WEIGHT_OPTIONS.some((option) => option.value === value);
 }
 
-export type TextResizeMode = "auto-width" | "auto-height" | "fixed";
-
 export type LineHeightUnit = "px" | "%";
 
 export interface LineHeightFieldValue {
@@ -165,7 +163,7 @@ export function resolveLineHeightFieldValue(
   const raw = authored || computedLineHeight?.trim() || "normal";
   if (/^(?:normal|auto)$/i.test(raw)) {
     return {
-      text: "Auto",
+      text: "Normal",
       value: lineHeightPixels(computedLineHeight, fontSize, resolvedNormalPx),
       unit: "px",
     };
@@ -180,6 +178,18 @@ export function resolveLineHeightFieldValue(
         text: formatScrubValue(value, { unit, displayUnit: shownUnit(unit) }),
         value,
         unit,
+      };
+    }
+  }
+
+  const em = raw.match(/^([+]?(?:\d*\.)?\d+)\s*em$/i);
+  if (em) {
+    const value = Number(em[1]) * 100;
+    if (Number.isFinite(value) && value >= 0) {
+      return {
+        text: formatScrubValue(value, { unit: "%", precision: 2 }),
+        value,
+        unit: "%",
       };
     }
   }
@@ -229,7 +239,7 @@ export function parseLineHeightInput(
   const raw = input.trim();
   if (/^(?:auto|normal)$/i.test(raw)) {
     return {
-      text: "Auto",
+      text: "Normal",
       value: current.value,
       unit: "px",
       cssValue: "normal",
@@ -357,16 +367,6 @@ export function letterSpacingScrubCssValue(
   unit: LetterSpacingUnit,
 ): string {
   return letterSpacingCssValue(value, unit);
-}
-
-export function resolveFixedResizeDimension(
-  authoredValue: string | undefined,
-  isAuto: boolean,
-  boundingSizePx: number,
-): string {
-  if (authoredValue && !isAuto) return authoredValue;
-  const size = Number.isFinite(boundingSizePx) ? Math.round(boundingSizePx) : 0;
-  return `${Math.max(1, size)}px`;
 }
 
 export function resolveFontFamilyFieldValue(

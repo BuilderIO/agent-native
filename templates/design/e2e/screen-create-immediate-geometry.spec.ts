@@ -118,8 +118,10 @@ test("a newly drawn Screen takes immediate W and H commits without moving or rev
       `[data-screen-shell][data-frame-id="${screenId}"] [data-frame-title]`,
     )
     .click();
-  const width = page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ });
-  const height = page.getByRole("textbox", { name: /^H(?: size in pixels)?$/ });
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const width = page.getByRole("combobox", { name: "W size in pixels" });
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const height = page.getByRole("combobox", { name: "H size in pixels" });
   await width.fill("1440");
   await width.press("Enter");
   await height.fill("1024");
@@ -151,4 +153,11 @@ test("a newly drawn Screen takes immediate W and H commits without moving or rev
     expect.objectContaining(HOME_FRAME),
   );
   expectOnlyChanged(before, await app.savedNodes(id), []);
+  const card = page.locator(
+    `[data-screen-shell][data-frame-id="${screenId}"] [data-screen-card]`,
+  );
+  await expect(card).toHaveCSS("width", "1440px");
+  await expect(card).toHaveCSS("height", "1024px");
 });
+
+// oracle-change(templates/design/e2e/screen-geometry-order.spec.ts): the new-Screen W/H commit, frame and metadata sync are owned by the drawn-Screen test above, which also checks Home does not move

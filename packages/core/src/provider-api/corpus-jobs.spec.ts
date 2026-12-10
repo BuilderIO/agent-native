@@ -4,6 +4,7 @@ const jobs = new Map<string, Record<string, unknown>>();
 const hits = new Map<string, Record<string, unknown>[]>();
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   isProductionServerlessFunctionRuntime: () => false,
   getDbExec: () => ({
     execute: async (sql: string | { sql: string; args: unknown[] }) => {
@@ -230,6 +231,15 @@ describe("provider corpus jobs", () => {
     jobs.clear();
     hits.clear();
     _resetProviderCorpusJobsStoreForTests();
+  });
+
+  it("is not served to outside agents over MCP", () => {
+    const action = createProviderCorpusJobAction({
+      appId: "analytics",
+      getRuntime: () => ({ executeRequest: vi.fn() }),
+    });
+
+    expect(action.mcpTool).toBe(false);
   });
 
   it("refuses to start a HubSpot write job before any request runs", async () => {

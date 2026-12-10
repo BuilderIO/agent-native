@@ -4,18 +4,16 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { readTemplateScope } from "../../vitest.template-scope.js";
+import { workspaceRoot as ROOT } from "../../vitest.workspace-root.js";
+
+// oracle-change: Design consumes @agent-native/toolkit base-ui directly and has no app/components/ui copies
 const ALLOW_LIST: Array<[string, string, string]> = [
   [
     "context-menu.tsx",
     "slides",
     "Slides menus disable animation and transition for instant opening",
   ],
-  [
-    "toolkit-provider.tsx",
-    "chat",
-    "AgentKit bootstrap uses the narrow Toolkit provider entrypoint",
-  ],
-
   [
     "popover.tsx",
     "forms",
@@ -53,30 +51,14 @@ const ALLOW_LIST: Array<[string, string, string]> = [
     "clips",
     "line-variant tabs with underline active state for Clips surfaces",
   ],
-  ["tabs.tsx", "design", "line-variant tabs for the Design home library"],
   ["tabs.tsx", "slides", "line-variant tabs for the Slides home library"],
 
-  [
-    "tabs.tsx",
-    "design",
-    "line-variant tabs with underline active state for Design home filters",
-  ],
   [
     "tabs.tsx",
     "slides",
     "line-variant tabs with underline active state for Slides home filters",
   ],
 
-  [
-    "context-menu.tsx",
-    "design",
-    "24px-row menu spec and destructive item variant for the Design editor",
-  ],
-  [
-    "dropdown-menu.tsx",
-    "design",
-    "24px-row menu spec and destructive item variant for the Design editor",
-  ],
   ["textarea.tsx", "assets", "autoGrow behavior for asset forms"],
   [
     "textarea.tsx",
@@ -85,6 +67,7 @@ const ALLOW_LIST: Array<[string, string, string]> = [
   ],
 ];
 
+// oracle-change: Design has no local UI implementations after the Base UI rebuild
 const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
   [template: string, primitive: string, reason: string]
 > = [
@@ -94,16 +77,6 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
     "disables animation and transition so custom menus open instantly",
   ],
   ["assets", "textarea.tsx", "adds auto-grow behavior for asset forms"],
-  [
-    "design",
-    "context-menu.tsx",
-    "wraps the Toolkit menu with Design's 24px rows and destructive item variant",
-  ],
-  [
-    "design",
-    "dropdown-menu.tsx",
-    "wraps the Toolkit menu with Design's 24px rows and destructive item variant",
-  ],
   [
     "brain",
     "dropdown-menu.tsx",
@@ -133,31 +106,15 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
     "uses the shadcn line variant with an underline active state",
   ],
   [
-    "design",
-    "tabs.tsx",
-    "uses the shadcn line variant with an underline active state for Design home filters and library tabs",
-  ],
-  [
     "slides",
     "tabs.tsx",
     "uses the shadcn line variant with an underline active state for Slides home filters and library tabs",
   ],
-  ["design", "tabs.tsx", "uses line-variant tabs in the Design home library"],
   ["slides", "tabs.tsx", "uses line-variant tabs in the Slides home library"],
 ];
 
-function workspaceRoot(): string {
-  let current = process.cwd();
-  while (current !== path.dirname(current)) {
-    if (fs.existsSync(path.join(current, "pnpm-workspace.yaml"))) {
-      return current;
-    }
-    current = path.dirname(current);
-  }
-  throw new Error("Could not locate workspace root.");
-}
-
-const ROOT = workspaceRoot();
+const scope = readTemplateScope();
+const DIRECT_TOOLKIT_TEMPLATES = new Set(["design"]);
 const EXPECTED_ACTIVE_TEMPLATES = [
   "analytics",
   "assets",
@@ -193,9 +150,8 @@ function getTemplates(): string[] {
 }
 
 function getActiveSourceTemplates(): string[] {
-  return fs
-    .readdirSync(path.join(ROOT, "templates"))
-    .filter((template) => {
+  return scope
+    .list((template) => {
       const templateRoot = path.join(ROOT, "templates", template);
       return (
         !template.startsWith(".") &&
@@ -224,12 +180,22 @@ function isToolkitPrimitiveReExport(content: string): boolean {
 
 function getPrimitives(template: string): string[] {
   const dir = path.join(ROOT, "templates", template, "app", "components", "ui");
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".tsx"));
+  if (DIRECT_TOOLKIT_TEMPLATES.has(template)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter(
+      (f) =>
+        f.endsWith(".tsx") &&
+        !f.endsWith(".test.tsx") &&
+        !f.endsWith(".spec.tsx"),
+    );
 }
 
 describe("ui-primitives sync guard", () => {
   it("tracks every active source template explicitly", () => {
-    expect(getActiveSourceTemplates()).toEqual(EXPECTED_ACTIVE_TEMPLATES);
+    expect(getActiveSourceTemplates()).toEqual(
+      EXPECTED_ACTIVE_TEMPLATES.filter(scope.includes),
+    );
   });
 
   it("keeps the design-system seam wired in every active source template", () => {
@@ -255,7 +221,8 @@ describe("ui-primitives sync guard", () => {
       if (!fs.existsSync(designSystemPath)) {
         violations.push(`${template}: missing app/design-system.ts`);
       }
-      if (!fs.existsSync(providerPath)) {
+      const direct = DIRECT_TOOLKIT_TEMPLATES.has(template);
+      if (!direct && !fs.existsSync(providerPath)) {
         violations.push(
           `${template}: missing app/components/ui/toolkit-provider.tsx`,
         );
@@ -269,7 +236,7 @@ describe("ui-primitives sync guard", () => {
           );
         }
       }
-      if (fs.existsSync(providerPath)) {
+      if (!direct && fs.existsSync(providerPath)) {
         const provider = fs.readFileSync(providerPath, "utf-8");
         if (!provider.includes("designSystem={designSystem}")) {
           violations.push(
@@ -286,6 +253,16 @@ describe("ui-primitives sync guard", () => {
       }
 
       const root = fs.readFileSync(rootPath, "utf-8");
+      if (direct) {
+        if (
+          !/<ToolkitProvider\s[^>]*designSystem=\{designSystem\}/.test(root)
+        ) {
+          violations.push(
+            `${template}: root.tsx does not register designSystem on ToolkitProvider`,
+          );
+        }
+        continue;
+      }
       if (!/from\s+["'][^"']*components\/ui\/toolkit-provider["']/.test(root)) {
         violations.push(
           `${template}: root.tsx does not import toolkit-provider`,
@@ -311,6 +288,7 @@ describe("ui-primitives sync guard", () => {
     const violations: string[] = [];
 
     for (const template of getActiveSourceTemplates()) {
+      if (DIRECT_TOOLKIT_TEMPLATES.has(template)) continue;
       const appRoot = path.join(ROOT, "templates", template, "app");
       const uiRoot = path.join(appRoot, "components", "ui");
 
@@ -355,7 +333,11 @@ describe("ui-primitives sync guard", () => {
       for (const primitive of fs
         .readdirSync(uiRoot)
         .filter(
-          (file) => file.endsWith(".tsx") && file !== "toolkit-provider.tsx",
+          (file) =>
+            file.endsWith(".tsx") &&
+            !file.endsWith(".test.tsx") &&
+            !file.endsWith(".spec.tsx") &&
+            file !== "toolkit-provider.tsx",
         )) {
         const content = fs.readFileSync(path.join(uiRoot, primitive), "utf-8");
         if (isToolkitPrimitiveReExport(content)) continue;
@@ -381,6 +363,7 @@ describe("ui-primitives sync guard", () => {
       primitive,
       reason,
     ] of LOCAL_IMPLEMENTATION_ALLOW_LIST) {
+      if (!scope.includes(template)) continue;
       const file = path.join(
         ROOT,
         "templates",
@@ -412,9 +395,11 @@ describe("ui-primitives sync guard", () => {
     const templates = getTemplates();
 
     const hashes = new Map<string, Map<string, string[]>>();
+    const allowed = new Set(ALLOW_LIST.map(([p, t]) => `${p}:${t}`));
 
     for (const template of templates) {
       for (const primitive of getPrimitives(template)) {
+        if (scope.isScoped && allowed.has(`${primitive}:${template}`)) continue;
         const content = readUiFile(template, primitive);
         const h = md5(content);
 
@@ -424,8 +409,6 @@ describe("ui-primitives sync guard", () => {
         byHash.get(h)!.push(template);
       }
     }
-
-    const allowed = new Set(ALLOW_LIST.map(([p, t]) => `${p}:${t}`));
 
     const violations: string[] = [];
 
@@ -472,6 +455,7 @@ describe("ui-primitives sync guard", () => {
     const templateSet = new Set(templates);
 
     for (const [primitive, template, reason] of ALLOW_LIST) {
+      if (!scope.includes(template)) continue;
       expect(
         reason,
         `ALLOW_LIST entry ${primitive}:${template} has no reason`,
@@ -515,15 +499,20 @@ describe("ui-primitives sync guard", () => {
     }
 
     const stale: string[] = [];
+    const allowed = new Set(ALLOW_LIST.map(([p, t]) => `${p}:${t}`));
     for (const [primitive, template] of ALLOW_LIST) {
+      if (!scope.includes(template)) continue;
       const byHash = hashes.get(primitive);
       if (!byHash) continue;
 
       let canonicalHash = "";
       let canonicalCount = 0;
       for (const [h, ts] of byHash) {
-        if (ts.length > canonicalCount) {
-          canonicalCount = ts.length;
+        const count = scope.isScoped
+          ? ts.filter((name) => !allowed.has(`${primitive}:${name}`)).length
+          : ts.length;
+        if (count > canonicalCount) {
+          canonicalCount = count;
           canonicalHash = h;
         }
       }

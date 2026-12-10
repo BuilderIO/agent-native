@@ -1468,6 +1468,47 @@ describe("snapshot-changed", () => {
   });
 });
 
+describe("assertion-weakened", () => {
+  const before = [
+    `import { expect as check, it } from "${VITEST}";`,
+    'it("keeps a malformed receipt unverified", () => {',
+    '  check(readReceipt()).toEqual({ verified: "unverified" });',
+    "});",
+  ].join("\n");
+  const exact = '  check(readReceipt()).toEqual({ verified: "unverified" });';
+  const presence = "  check(readReceipt()).toBeDefined();";
+  const diff = [
+    `diff --git a/${SPEC} b/${SPEC}`,
+    `--- a/${SPEC}`,
+    `+++ b/${SPEC}`,
+    "@@ -3 +3 @@",
+    `-${exact}`,
+    `+${presence}`,
+  ].join("\n");
+
+  it("flags a value assertion replaced by a presence check on the same result", () => {
+    const source = before.replace(exact, presence);
+    assert.deepEqual(
+      flagged({ [SPEC]: { source, added: [3] } }, diff, { [SPEC]: before }),
+      [`${SPEC}:3: assertion-weakened`],
+    );
+  });
+
+  it("allows an explained replacement and an added check on another value", () => {
+    for (const replacement of [
+      `${presence} // oracle-change: Function now returns an opaque receipt`,
+      "  check(otherReceipt()).toBeDefined();",
+      '  check(readReceipt()).toStrictEqual({ verified: "unverified" });',
+    ]) {
+      const source = before.replace(exact, replacement);
+      assert.deepEqual(
+        flagged({ [SPEC]: { source, added: [3] } }, diff, { [SPEC]: before }),
+        [],
+      );
+    }
+  });
+});
+
 describe("assertions-removed", () => {
   it("flags a spec that drops two expect lines and adds a skip, with exactly those violations", () => {
     const diff = [

@@ -4586,6 +4586,63 @@ describe("provider API runtime", () => {
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
+  it("exposes the TwitterAPI.io catalog entry and sends its API key in X-API-Key to api.twitterapi.io", async () => {
+    resolveCredential.mockResolvedValue("twitterapi-io-key-example");
+    createSsrfSafeDispatcher.mockResolvedValue({ dispatch: vi.fn() });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      Response.json({
+        status: "success",
+        data: { id: "1", userName: "builderio" },
+      }),
+    );
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["twitter"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    const [catalogEntry] = await runtime.listCatalog("twitter");
+
+    expect(catalogEntry).toMatchObject({
+      id: "twitter",
+      label: "Twitter/X via TwitterAPI.io",
+      defaultBaseUrl: "https://api.twitterapi.io",
+      auth: "api-key-header:X-API-Key",
+      credentialKeys: ["TWITTER_BEARER_TOKEN"],
+      docsUrls: ["https://docs.twitterapi.io/"],
+      templateUses: ["analytics"],
+      examples: [
+        {
+          label: "Look up a user",
+          method: "GET",
+          path: "/twitter/user/info",
+          query: { userName: "<username>" },
+        },
+      ],
+    });
+    expect(getProviderApiConfig("twitter").auth).toEqual({
+      type: "api-key-header",
+      key: "TWITTER_BEARER_TOKEN",
+      header: "X-API-Key",
+    });
+
+    await runtime.executeRequest({
+      provider: "twitter",
+      path: "/twitter/user/info",
+      query: { userName: "builderio" },
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+      "https://api.twitterapi.io/twitter/user/info?userName=builderio",
+    );
+    const headers = fetchMock.mock.calls[0]?.[1]?.headers;
+    expect(headers).toMatchObject({
+      "X-API-Key": "twitterapi-io-key-example",
+    });
+    expect(headers).not.toHaveProperty("Authorization");
+  });
+
   it("requests a workspace connection when a custom resolver finds no credential", async () => {
     resolveCredential.mockResolvedValue("local-token");
     describeCredentialScopeGap.mockResolvedValue(null);

@@ -145,6 +145,7 @@ export async function refreshGitHubPullRequestsBeforeRead(
     syncGitHubPullRequests({
       sourceId: link.sourceId,
       budgetMs: SWEEP_SYNC_BUDGET_MS,
+      trigger: "read",
     }).then(
       async (result) => {
         await announceSync(link, owner, result).catch((error: unknown) => {

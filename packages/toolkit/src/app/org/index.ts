@@ -82,7 +82,10 @@ export {
 } from "./GroupsSection.js";
 export { AuthenticationSection } from "./AuthenticationSection.js";
 export { AppsAccessSection } from "./AppsAccessSection.js";
-export { OrgGeneralPage } from "./pages/OrgGeneralPage.js";
+export {
+  OrgGeneralPage,
+  OrgGeneralPageActionsProvider,
+} from "./pages/OrgGeneralPage.js";
 export { OrgMembersPage } from "./pages/OrgMembersPage.js";
 export { OrgAuthenticationPage } from "./pages/OrgAuthenticationPage.js";
 export { OrgAppsPage } from "./pages/OrgAppsPage.js";

@@ -530,7 +530,7 @@ test("Pen continues a selected authored open SVG in place", async ({ app }) => {
   await expandAllLayers(page);
   await page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Pasted SVG", exact: true })
+    .getByRole("treeitem", { name: "Pasted SVG", exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual(["Pasted SVG"]);
   const before = await app.savedNodes(id);

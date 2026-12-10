@@ -7,7 +7,6 @@ import {
   attachToolSearch,
   loadActionsFromStaticRegistry,
 } from "@agent-native/core/server";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { describe, expect, it } from "vitest";
 
 import { filterDirectA2AActions } from "../../../packages/core/src/server/agent-chat/action-filters-a2a.js";
@@ -18,7 +17,6 @@ const projectRoot = path.resolve(
   "..",
 );
 
-generateActionRegistryForProject(projectRoot);
 const { default: actionsRegistry } = await import(
   `${pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts")).href}?cacheBust=${Date.now()}`
 );

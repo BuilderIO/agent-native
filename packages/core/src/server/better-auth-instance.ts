@@ -115,6 +115,7 @@ import {
   signupAttributionContextFromCookieHeader,
   signupAttributionContextFromHeaders,
 } from "./attribution.js";
+import { verificationEmailFailureLogFields } from "./auth-email-logging.js";
 import {
   requestConsentCategoryStateFromHeaders,
   type ConsentCategoryState,
@@ -127,11 +128,8 @@ import {
 } from "./deploy-settings.js";
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { emailAuthLinkLandingUrl } from "./email-auth-links.js";
-import {
-  getDeploymentEmailReadiness,
-  sendEmail,
-  type EmailReadiness,
-} from "./email.js";
+import { resolveEmailPasswordAuthPolicy } from "./email-password-auth-policy.js";
+import { getDeploymentEmailReadiness, sendEmail } from "./email.js";
 import {
   canonicalFrameworkPathname,
   publicFrameworkPath,
@@ -866,49 +864,11 @@ export function resolveSignupTrackingProperties(): Record<string, string> {
   };
 }
 
-export function shouldSkipEmailVerification(): boolean {
-  const value = process.env.AUTH_SKIP_EMAIL_VERIFICATION;
-  if (value == null) {
-    const deployContext =
-      process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT || process.env.CONTEXT;
-    return (
-      process.env.NODE_ENV === "development" ||
-      process.env.NODE_ENV === "test" ||
-      deployContext === "deploy-preview"
-    );
-  }
-  const normalized = value.trim().toLowerCase();
-  return normalized !== "" && normalized !== "0" && normalized !== "false";
-}
-
-export function isDeployPreview(): boolean {
-  const deployContext =
-    process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT || process.env.CONTEXT;
-  return deployContext === "deploy-preview";
-}
-
-export function resolveEmailPasswordAuthPolicy(
-  emailReadiness: EmailReadiness,
-): {
-  requireEmailVerification: boolean;
-  disableSignUp: boolean;
-} {
-  const emailConfigured = emailReadiness.status === "ready";
-  const emailProviderMissing = emailReadiness.status === "not-configured";
-  const declared = getAppConfig().auth.requireEmailVerification;
-  if (declared !== undefined) {
-    return {
-      requireEmailVerification: declared && emailConfigured,
-      disableSignUp: emailProviderMissing ? declared : !emailConfigured,
-    };
-  }
-  const hosted = process.env.NODE_ENV === "production" || isDeployPreview();
-  return {
-    requireEmailVerification:
-      emailConfigured && (hosted || !shouldSkipEmailVerification()),
-    disableSignUp: !emailConfigured && !emailProviderMissing,
-  };
-}
+export { isDeployPreview } from "./deploy-environment.js";
+export {
+  resolveEmailPasswordAuthPolicy,
+  shouldSkipEmailVerification,
+} from "./email-password-auth-policy.js";
 
 export function getAuthSecret(): string {
   return resolveAuthSecret();
@@ -2308,6 +2268,12 @@ async function createBetterAuthInstance(
   const emailReadiness = getDeploymentEmailReadiness();
   const { requireEmailVerification, disableSignUp } =
     resolveEmailPasswordAuthPolicy(emailReadiness);
+  console.info("[auth] email/password sign-up policy", {
+    emailProvider: emailReadiness.provider,
+    emailReadiness: emailReadiness.status,
+    requireEmailVerification,
+    disableSignUp,
+  });
 
   const shouldMirrorGoogleAccountTokens =
     (config?.googleScopes?.length ?? 0) > 0;
@@ -2476,16 +2442,24 @@ async function createBetterAuthInstance(
         : CORE_VERIFY_SIGNUP_EMAIL_ID,
       { email: user.email, verifyUrl: deliveredVerifyUrl },
     );
-    await sendEmail({
-      to: user.email,
-      ...renderedEmail,
-      disableClickTracking: true,
-      templateId: emailChange
-        ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
-        : CORE_VERIFY_SIGNUP_EMAIL_ID,
-      authCritical: true,
-      timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        ...renderedEmail,
+        disableClickTracking: true,
+        templateId: emailChange
+          ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
+          : CORE_VERIFY_SIGNUP_EMAIL_ID,
+        authCritical: true,
+        timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
+      });
+    } catch (error) {
+      console.error(
+        "[auth] verification email send failed",
+        verificationEmailFailureLogFields(error, emailReadiness, user.email),
+      );
+      throw error;
+    }
   };
 
   const auth = betterAuth({

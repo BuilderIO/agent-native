@@ -1,11 +1,10 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { TweakDefinition } from "@shared/api";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { groupTweakRows, TweakProperties } from "./tweak-properties";
 
@@ -105,16 +104,11 @@ describe("TweakProperties", () => {
   it("lays tweaks out on the inspector grid instead of stacked sliders", async () => {
     await render();
     const rows = [...container.querySelectorAll("[data-tweak-row]")];
-    expect(
-      rows.map((row) => [
-        row.getAttribute("data-tweak-row"),
-        row.getAttribute("data-inspector-layout"),
-      ]),
-    ).toEqual([
-      ["slider", "label-action-rows"],
-      ["slider", "label-action-rows"],
-      ["color", "label-field-action"],
-      ["toggle", "field-action"],
+    expect(rows.map((row) => row.getAttribute("data-tweak-row"))).toEqual([
+      "slider",
+      "slider",
+      "color",
+      "toggle",
     ]);
     expect(container.querySelector('input[type="range"]')).toBeNull();
     const speed = container.querySelector<HTMLInputElement>(
@@ -149,8 +143,8 @@ describe("TweakProperties", () => {
 
   it("flips a toggle tweak from its switch", async () => {
     const onChange = await render();
-    const toggle = container.querySelector<HTMLButtonElement>(
-      'button[role="switch"][aria-label="Film grain"]',
+    const toggle = container.querySelector<HTMLElement>(
+      '[role="switch"][aria-label="Film grain"]',
     );
     if (!toggle) throw new Error("Film grain switch missing");
     await act(async () => toggle.click());

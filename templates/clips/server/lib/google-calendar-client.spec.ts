@@ -14,6 +14,7 @@ vi.mock("@agent-native/core/server", () => ({
 }));
 
 import {
+  GOOGLE_CALENDAR_SCOPES,
   detectPlatform,
   pickJoinUrl,
   refreshAccessTokenWithFallback,
@@ -24,6 +25,15 @@ describe("Clips Google Calendar OAuth client", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     mocks.resolveGoogleProviderCredentialCandidatesWithReader.mockReset();
+  });
+
+  it("asks Google only for Calendar permissions verified for Builder's client", () => {
+    expect(GOOGLE_CALENDAR_SCOPES).toEqual([
+      "openid",
+      "email",
+      "profile",
+      "https://www.googleapis.com/auth/calendar.readonly",
+    ]);
   });
 
   it("detects and extracts Teams Live meeting links", () => {

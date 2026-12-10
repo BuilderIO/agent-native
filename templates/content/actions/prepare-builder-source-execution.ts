@@ -55,6 +55,7 @@ export default defineAction({
       .optional()
       .describe("Required explicit confirmation for unpublish transitions"),
   }),
+  mcpTool: "search",
   run: async (
     args: PrepareBuilderSourceExecutionRequest,
     context,

@@ -6,11 +6,15 @@ Choose the orientation that matches the drawn line. A vertical separator needs h
 import { Inline } from "@agent-native/toolkit/ui/base-ui/layout";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 
-<Inline gap={2} render={<nav aria-label="Project" />}>
-  <a href="/projects/research">Overview</a>
-  <Separator orientation="vertical" />
-  <a href="/projects/research/activity">Activity</a>
-</Inline>;
+export function Example() {
+  return (
+    <Inline gap={2} render={<nav aria-label="Project" />}>
+      <a href="/projects/research">Overview</a>
+      <Separator orientation="vertical" />
+      <a href="/projects/research/activity">Activity</a>
+    </Inline>
+  );
+}
 ```
 
 [Base UI · Separator](https://base-ui.com/react/components/separator)

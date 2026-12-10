@@ -789,6 +789,9 @@
       "@agent-native/core/review/suggestions/actions/decide-resource-suggestion": [
         "./../core/src/review/suggestions/actions/decide-resource-suggestion.ts"
       ],
+      "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion": [
+        "./../core/src/review/suggestions/actions/reopen-resource-suggestion.ts"
+      ],
       "@agent-native/core/comments-review/actions/list-review-comments": [
         "./../core/src/review/actions/list-review-comments.ts"
       ],
@@ -1158,6 +1161,9 @@
       "@agent-native/core/client/frame": ["./../core/src/client/frame.ts"],
       "@agent-native/core/client/host-bridge": [
         "./../core/src/client/host-bridge.ts"
+      ],
+      "@agent-native/core/client/host-chat": [
+        "./../core/src/client/host-chat.ts"
       ],
       "@agent-native/core/client/integrations/brand/integration-brands": [
         "./../core/src/client/integrations/brand/integration-brands.ts"

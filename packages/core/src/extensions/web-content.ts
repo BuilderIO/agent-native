@@ -1,6 +1,6 @@
 import safeRegex from "safe-regex2";
 
-import { loadOptionalPeer } from "../shared/optional-peer.js";
+import { isMissingPeer, loadOptionalPeer } from "../shared/optional-peer.js";
 
 export type WebResponseMode =
   | "auto"
@@ -65,6 +65,11 @@ export interface WebContentResult {
   agentMetadata?: unknown[];
   content?: string;
   fullContent?: string;
+  /** Format of `fullContent`: the requested `saveContentFormat` when
+   * extraction produced usable text, or `"raw"` when it failed or the
+   * extracted markdown/text was empty and `fullContent` is the original
+   * response body. Callers must not label the latter as text/markdown. */
+  fullContentFormat?: "raw" | "markdown" | "text";
   contentLength?: number;
   links?: WebContentLink[];
   matches?: WebContentMatch[];
@@ -72,9 +77,23 @@ export interface WebContentResult {
   omittedMatches?: number;
   searchSource?: WebSearchSource;
   truncated?: boolean;
+  /** `content` is the raw response body because extraction failed or produced
+   * no usable text. Truncation footers must not describe that body as
+   * extracted content. */
+  rawBodyFallback?: boolean;
   searchTruncated?: boolean;
+  /** Markdown was needed but could not be produced: the Turndown peer is
+   * missing, or the HTML parser or Turndown rejected the body (an
+   * unparseable root such as a frameset). `mode: "markdown"` is
+   * the request, not proof the body is Markdown; `fullContentFormat` /
+   * extracted text is the actual payload. Notices must say whether the
+   * shown corpus is extracted text or raw HTML. Extracted searches used
+   * plain text and will not include Markdown-only tokens such as link
+   * targets. */
+  markdownUnavailable?: boolean;
 }
 
+const WEB_CONTENT_TRUNCATION_MARKER = "\n... (truncated)";
 const DEFAULT_MAX_CONTENT_CHARS = 32_000;
 const MAX_SEARCH_SOURCE_CHARS = 500_000;
 const DEFAULT_MAX_MATCHES = 50;
@@ -175,36 +194,76 @@ export async function processWebContent(
           200_000,
         );
 
-  const extracted =
+  const shouldExtract =
     html &&
     !emptyHtmlBody &&
-    (mode !== "raw" || hasWebContentSearch(search) || options.saveContentFormat)
-      ? await extractHtml(
-          options.body,
-          options.url,
-          extract,
-          mode === "markdown" ||
-            mode === "matches" ||
-            options.saveContentFormat === "markdown",
-        )
-      : null;
+    (mode !== "raw" ||
+      (hasWebContentSearch(search) && search?.source !== "raw") ||
+      options.saveContentFormat);
+  const savingText = options.saveContentFormat === "text";
+  const includeMarkdown =
+    mode === "markdown" ||
+    options.saveContentFormat === "markdown" ||
+    (!savingText &&
+      ((mode === "matches" && search?.source !== "raw") ||
+        (mode !== "text" &&
+          hasWebContentSearch(search) &&
+          search?.source !== "raw")));
+  const extracted = shouldExtract
+    ? await safeExtractHtml(options.body, options.url, extract, includeMarkdown)
+    : null;
+  const extractionFailed = shouldExtract && !extracted;
+  const markdownUnavailable = extracted
+    ? extracted.markdownUnavailable === true
+    : includeMarkdown && extractionFailed;
+  const extractedMarkdown = extracted?.markdown || "";
+  const extractedPlainText = extracted?.text || "";
+  const realExtractedText = extractedMarkdown || extractedPlainText;
+  const hasRealExtractedContent = realExtractedText.length > 0;
+  const extractedSearchCorpus =
+    mode === "text" || savingText
+      ? extractedPlainText
+      : extractedMarkdown
+        ? unescapeMarkdownLiterals(extractedMarkdown)
+        : extractedPlainText;
+  const hasExtractedSearchContent = extractedSearchCorpus.length > 0;
+  const noUsableExtractedText = shouldExtract && !hasRealExtractedContent;
   const baseContent = contentForMode(mode, options.body, extracted);
+  const fallbackSearchSource: WebSearchSource = hasRealExtractedContent
+    ? "extracted"
+    : "raw";
+  const selectedExtractedText =
+    mode === "text" ? extractedPlainText : realExtractedText;
+  const rawBodyFallback =
+    (mode === "text" || mode === "markdown") && !selectedExtractedText;
+  const savedExtractedText =
+    options.saveContentFormat === "text"
+      ? extractedPlainText
+      : realExtractedText;
   const fullContent = options.saveContentFormat
-    ? options.saveContentFormat === "text"
-      ? (extracted?.text ?? (extracted ? "" : options.body))
-      : extracted?.markdown ||
-        extracted?.text ||
-        (extracted ? "" : options.body)
+    ? savedExtractedText || options.body
     : undefined;
+  const actualSavedFormat: "raw" | "markdown" | "text" | undefined =
+    options.saveContentFormat
+      ? savedExtractedText
+        ? options.saveContentFormat === "markdown" && !extractedMarkdown
+          ? "text"
+          : options.saveContentFormat
+        : "raw"
+      : undefined;
+  const fullContentFormat = actualSavedFormat;
   const result: WebContentResult = {
     mode,
     extract,
     contentType,
     ...metadataFromExtraction(extracted),
     ...(fullContent !== undefined ? { fullContent } : {}),
+    ...(fullContentFormat !== undefined ? { fullContentFormat } : {}),
     ...(mode !== "links" && mode !== "metadata"
       ? { contentLength: baseContent.length }
       : {}),
+    ...(rawBodyFallback ? { rawBodyFallback: true } : {}),
+    ...(markdownUnavailable ? { markdownUnavailable: true } : {}),
   };
 
   if (
@@ -221,40 +280,57 @@ export async function processWebContent(
   }
 
   if (mode === "links") {
-    result.links = extracted?.links ?? [];
+    if (extracted) result.links = extracted.links;
+    if (extractionFailed) {
+      applyFallbackBody(result, options.body, maxChars);
+    }
     return result;
   }
 
   if (mode === "metadata") {
-    if (options.includeLinks) result.links = extracted?.links ?? [];
+    if (options.includeLinks && extracted) result.links = extracted.links;
+    if (extractionFailed) {
+      applyFallbackBody(result, options.body, maxChars);
+    }
     return result;
   }
 
   if (mode === "matches") {
+    if (
+      noUsableExtractedText &&
+      !options.saveContentFormat &&
+      Number.isFinite(maxChars)
+    ) {
+      applyFallbackBody(result, options.body, maxChars);
+    }
     const matchResult = findWebContentMatches({
       raw: options.body,
-      extracted: baseContent,
+      extracted: hasExtractedSearchContent
+        ? extractedSearchCorpus
+        : baseContent,
       search,
-      fallbackSearchSource: html ? "extracted" : "raw",
+      fallbackSearchSource,
+      hasExtractedContent: hasExtractedSearchContent,
     });
     Object.assign(result, matchResult);
-    if (options.includeLinks) result.links = extracted?.links ?? [];
+    if (options.includeLinks && extracted) result.links = extracted.links;
     return result;
   }
 
-  const truncated = baseContent.length > maxChars;
-  result.content = truncated
-    ? `${baseContent.slice(0, maxChars)}\n... (truncated)`
-    : baseContent;
-  result.truncated = truncated;
-  if (options.includeLinks) result.links = extracted?.links ?? [];
+  const limited = limitWebContent(baseContent, maxChars);
+  result.content = limited.content;
+  result.truncated = limited.truncated;
+  if (options.includeLinks && extracted) result.links = extracted.links;
 
   if (hasWebContentSearch(search)) {
     const matchResult = findWebContentMatches({
       raw: options.body,
-      extracted: baseContent,
+      extracted: hasExtractedSearchContent
+        ? extractedSearchCorpus
+        : baseContent,
       search,
-      fallbackSearchSource: html ? "extracted" : "raw",
+      fallbackSearchSource,
+      hasExtractedContent: hasExtractedSearchContent,
     });
     result.matches = matchResult.matches;
     result.totalMatches = matchResult.totalMatches;
@@ -267,7 +343,15 @@ export async function processWebContent(
 }
 
 export function formatWebContentResult(result: WebContentResult): string {
-  if (result.mode === "raw") return result.content ?? "";
+  if (result.mode === "raw") {
+    const lines: string[] = [];
+    if (result.content) lines.push(result.content);
+    if (hasSearchSummary(result)) {
+      lines.push("", formatMatches(result));
+    }
+    appendMarkdownUnavailableFooter(lines, result);
+    return lines.join("\n");
+  }
 
   const lines: string[] = [];
   if (result.title) lines.push(`# ${result.title}`, "");
@@ -280,10 +364,13 @@ export function formatWebContentResult(result: WebContentResult): string {
 
   if (result.mode === "matches") {
     lines.push(formatMatches(result));
+    if (result.content) lines.push("", result.content);
   } else if (result.mode === "links") {
-    lines.push(formatLinks(result.links ?? []));
+    lines.push(formatLinks(result.links));
+    if (result.content) lines.push("", result.content);
   } else if (result.mode === "metadata") {
     lines.push(formatMetadata(result));
+    if (result.content) lines.push("", result.content);
   } else if (result.content) {
     lines.push(result.content);
   }
@@ -302,11 +389,64 @@ export function formatWebContentResult(result: WebContentResult): string {
       JSON.stringify(result.agentMetadata, null, 2),
     );
   }
-  if (result.matches?.length && result.mode !== "matches") {
+  if (result.mode !== "matches" && hasSearchSummary(result)) {
     lines.push("", formatMatches(result));
   }
+  appendRawTruncationFooter(lines, result);
+  appendMarkdownUnavailableFooter(lines, result);
 
   return lines.join("\n").trim();
+}
+
+function limitWebContent(
+  body: string,
+  maxChars: number,
+): { content: string; truncated: boolean } {
+  if (body.length <= maxChars) return { content: body, truncated: false };
+  return {
+    content: `${body.slice(0, maxChars)}${WEB_CONTENT_TRUNCATION_MARKER}`,
+    truncated: true,
+  };
+}
+
+function applyFallbackBody(
+  result: WebContentResult,
+  body: string,
+  maxChars: number,
+) {
+  const limited = limitWebContent(body, maxChars);
+  result.content = limited.content;
+  result.truncated = limited.truncated;
+  result.contentLength = body.length;
+  result.rawBodyFallback = true;
+}
+
+function appendMarkdownUnavailableFooter(
+  lines: string[],
+  result: WebContentResult,
+) {
+  if (!result.markdownUnavailable) return;
+  const shown = result.rawBodyFallback
+    ? "raw HTML"
+    : result.mode === "text" ||
+        result.mode === "markdown" ||
+        result.searchSource === "extracted"
+      ? "extracted text"
+      : null;
+  if (!shown) return;
+  lines.push("", `Markdown conversion unavailable; showing ${shown}.`);
+}
+
+function appendRawTruncationFooter(lines: string[], result: WebContentResult) {
+  if (!result.rawBodyFallback || !result.truncated) return;
+  if (
+    result.content &&
+    !result.content.includes(WEB_CONTENT_TRUNCATION_MARKER)
+  ) {
+    lines.push(WEB_CONTENT_TRUNCATION_MARKER.trim());
+  }
+  if (result.contentLength === undefined) return;
+  lines.push("", `Full raw response: ${result.contentLength} characters.`);
 }
 
 function resolveMode(
@@ -335,6 +475,44 @@ function isHtmlResponse(contentType: string | null, body: string): boolean {
   );
 }
 
+function isHtmlParserRejection(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const message = error.message;
+  return (
+    /of ['"]documentElement['"] as it is null/i.test(message) ||
+    /null \(reading ['"]documentElement['"]\)/i.test(message) ||
+    /null \(reading ['"]firstChild['"]\)/i.test(message) ||
+    /null \(reading ['"]tagName['"]\)/i.test(message)
+  );
+}
+
+async function safeExtractHtml(
+  body: string,
+  url: string,
+  extract: WebExtractMode,
+  includeMarkdown: boolean,
+): Promise<{
+  html: string;
+  text: string;
+  markdown: string;
+  links: WebContentLink[];
+  title?: string;
+  excerpt?: string;
+  byline?: string;
+  siteName?: string;
+  lang?: string;
+  publishedTime?: string;
+  agentMetadata?: unknown[];
+  markdownUnavailable?: boolean;
+} | null> {
+  try {
+    return await extractHtml(body, url, extract, includeMarkdown);
+  } catch (error) {
+    if (!isHtmlParserRejection(error)) throw error;
+    return null;
+  }
+}
+
 async function extractHtml(
   body: string,
   url: string,
@@ -352,6 +530,7 @@ async function extractHtml(
   lang?: string;
   publishedTime?: string;
   agentMetadata?: unknown[];
+  markdownUnavailable?: boolean;
 }> {
   const { parseHTML } = await loadOptionalPeer(
     "linkedom",
@@ -364,15 +543,51 @@ async function extractHtml(
   const agentMetadata = collectAgentMetadata(document);
   removeNonContentNodes(document);
   const pageTitle = textOrUndefined(document.title);
-  const article =
-    extract === "readability"
-      ? new (
-          await loadOptionalPeer(
-            "@mozilla/readability",
-            () => import("@mozilla/readability"),
-          )
-        ).Readability(document.cloneNode(true) as Document).parse()
-      : null;
+  let article: {
+    content?: string | null;
+    textContent?: string | null;
+    title?: string | null;
+    excerpt?: string | null;
+    byline?: string | null;
+    siteName?: string | null;
+    lang?: string | null;
+    publishedTime?: string | null;
+  } | null = null;
+  if (extract === "readability") {
+    const { Readability } = await loadOptionalPeer(
+      "@mozilla/readability",
+      () => import("@mozilla/readability"),
+    );
+    try {
+      const parsed = new Readability(
+        document.cloneNode(true) as Document,
+      ).parse();
+      article = parsed
+        ? {
+            ...(parsed.content !== undefined
+              ? { content: parsed.content }
+              : {}),
+            ...(parsed.textContent !== undefined
+              ? { textContent: parsed.textContent }
+              : {}),
+            ...(parsed.title !== undefined ? { title: parsed.title } : {}),
+            ...(parsed.excerpt !== undefined
+              ? { excerpt: parsed.excerpt }
+              : {}),
+            ...(parsed.byline !== undefined ? { byline: parsed.byline } : {}),
+            ...(parsed.siteName !== undefined
+              ? { siteName: parsed.siteName }
+              : {}),
+            ...(parsed.lang !== undefined ? { lang: parsed.lang } : {}),
+            ...(parsed.publishedTime !== undefined
+              ? { publishedTime: parsed.publishedTime }
+              : {}),
+          }
+        : null;
+    } catch (error) {
+      if (!isHtmlParserRejection(error)) throw error;
+    }
+  }
   const sourceHtml =
     extract === "none"
       ? body
@@ -388,11 +603,13 @@ async function extractHtml(
         document.body?.textContent ||
         document.documentElement.textContent ||
         "";
-  const markdown = includeMarkdown ? await htmlToMarkdown(absoluteHtml) : "";
+  const converted = includeMarkdown
+    ? await htmlToMarkdown(absoluteHtml)
+    : { markdown: "" };
   return {
     html: absoluteHtml,
     text: normalizeWhitespace(sourceText),
-    markdown,
+    markdown: converted.markdown,
     links: mergeLinks(
       alternateLinks,
       collectLinks(absoluteHtml, url, parseDocument),
@@ -404,6 +621,7 @@ async function extractHtml(
     lang: textOrUndefined(article?.lang),
     publishedTime: textOrUndefined(article?.publishedTime),
     ...(agentMetadata.length ? { agentMetadata } : {}),
+    ...(converted.unavailable ? { markdownUnavailable: true } : {}),
   };
 }
 
@@ -491,22 +709,40 @@ function htmlToPlainText(
 ): string {
   const document = parseFullDocument(html, parseDocument);
   removeNonContentNodes(document);
-  return normalizeWhitespace(document.body?.textContent ?? "");
+  const bodyText = normalizeWhitespace(document.body.textContent);
+  if (bodyText) return bodyText;
+  return normalizeWhitespace(
+    [...document.querySelectorAll("noframes")]
+      .map((node) => node.textContent)
+      .join(" "),
+  );
 }
 
-async function htmlToMarkdown(html: string): Promise<string> {
-  const { default: TurndownService } = await loadOptionalPeer(
-    "turndown",
-    () => import("turndown"),
-  );
-  const turndown = new TurndownService({
-    headingStyle: "atx",
-    bulletListMarker: "-",
-    codeBlockStyle: "fenced",
-    linkStyle: "inlined",
-  });
-  turndown.remove(["script", "style", "noscript"]);
-  return normalizeMarkdown(turndown.turndown(html));
+async function htmlToMarkdown(
+  html: string,
+): Promise<{ markdown: string; unavailable?: true }> {
+  try {
+    const { default: TurndownService } = await loadOptionalPeer(
+      "turndown",
+      () => import("turndown"),
+    );
+    const turndown = new TurndownService({
+      headingStyle: "atx",
+      bulletListMarker: "-",
+      codeBlockStyle: "fenced",
+      linkStyle: "inlined",
+    });
+    turndown.remove(["script", "style", "noscript"]);
+    return { markdown: normalizeMarkdown(turndown.turndown(html)) };
+  } catch (error) {
+    if (isMissingPeer(error, "turndown")) {
+      return { markdown: "", unavailable: true };
+    }
+    if (isHtmlParserRejection(error)) {
+      return { markdown: "", unavailable: true };
+    }
+    throw error;
+  }
 }
 
 function removeNonContentNodes(document: Document) {
@@ -602,7 +838,7 @@ function contentForMode(
   extracted: ExtractedHtml | null,
 ): string {
   if (mode === "raw") return raw;
-  if (mode === "text") return extracted?.text ?? raw;
+  if (mode === "text") return extracted?.text || raw;
   if (mode === "markdown" || mode === "matches") {
     return extracted?.markdown || extracted?.text || raw;
   }
@@ -631,6 +867,7 @@ function findWebContentMatches(options: {
   extracted: string;
   search: WebContentSearchOptions | null;
   fallbackSearchSource: WebSearchSource;
+  hasExtractedContent?: boolean;
 }): Pick<
   WebContentResult,
   | "matches"
@@ -640,8 +877,12 @@ function findWebContentMatches(options: {
   | "searchTruncated"
 > {
   const search = options.search ?? {};
-  const sourceMode = search.source ?? options.fallbackSearchSource;
+  const requestedSource = search.source ?? options.fallbackSearchSource;
+  let sourceMode: WebSearchSource = options.hasExtractedContent
+    ? requestedSource
+    : "raw";
   const source = sourceMode === "raw" ? options.raw : options.extracted;
+  if (source === options.raw) sourceMode = "raw";
   const searchTruncated = source.length > MAX_SEARCH_SOURCE_CHARS;
   const searchable = searchTruncated
     ? source.slice(0, MAX_SEARCH_SOURCE_CHARS)
@@ -782,6 +1023,10 @@ function makeSnippet(source: string, index: number, contextChars: number) {
   return `${prefix}${normalizeWhitespace(source.slice(start, end))}${suffix}`;
 }
 
+function unescapeMarkdownLiterals(markdown: string): string {
+  return markdown.replace(/\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, "$1");
+}
+
 function normalizeMarkdown(value: string): string {
   return value
     .replace(/\n{3,}/g, "\n\n")
@@ -798,9 +1043,20 @@ function textOrUndefined(value: string | null | undefined): string | undefined {
   return normalized || undefined;
 }
 
+function hasSearchSummary(result: WebContentResult): boolean {
+  return (
+    result.matches !== undefined ||
+    result.totalMatches !== undefined ||
+    result.searchSource !== undefined
+  );
+}
+
 function formatMatches(result: WebContentResult): string {
   const matches = result.matches ?? [];
-  const header = `Matches: ${matches.length}${result.totalMatches !== undefined ? ` shown of ${result.totalMatches}` : ""}${result.omittedMatches ? ` (${result.omittedMatches} omitted)` : ""}`;
+  const sourceLabel = result.searchSource
+    ? ` [source: ${result.searchSource}]`
+    : "";
+  const header = `Matches: ${matches.length}${result.totalMatches !== undefined ? ` shown of ${result.totalMatches}` : ""}${result.omittedMatches ? ` (${result.omittedMatches} omitted)` : ""}${sourceLabel}`;
   if (!matches.length) return header;
   return [
     header,
@@ -811,7 +1067,8 @@ function formatMatches(result: WebContentResult): string {
   ].join("\n");
 }
 
-function formatLinks(links: WebContentLink[]): string {
+function formatLinks(links: WebContentLink[] | undefined): string {
+  if (!links) return "Links unavailable.";
   if (!links.length) return "(none)";
   return links
     .map(

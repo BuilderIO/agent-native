@@ -72,4 +72,27 @@ describe("interactive create start shapes", () => {
       fs.existsSync(path.join(workspaceRoot, "apps", "forms", "package.json")),
     ).toBe(true);
   });
+
+  it.each([
+    ["npm/10.8.2 node/v22.12.0 darwin arm64 workspaces/false", true],
+    ["pnpm/10.29.1 npm/? node/v22.12.0 darwin arm64", false],
+  ])(
+    "tells %s to enable pnpm in the next steps: %s",
+    async (userAgent, expectsNote) => {
+      vi.stubEnv("npm_config_user_agent", userAgent);
+      try {
+        await createApp("my-platform");
+      } finally {
+        vi.unstubAllEnvs();
+      }
+
+      const outro = String(clack.outro.mock.calls.at(-1)?.[0]);
+      expect(outro).toContain("  pnpm install");
+      expect(
+        outro.includes(
+          "This project uses pnpm: run `corepack enable`, then `pnpm install`.",
+        ),
+      ).toBe(expectsNote);
+    },
+  );
 });

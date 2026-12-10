@@ -275,7 +275,7 @@ se aplican después de activar `AGENT_NATIVE_ENABLE_KEEP_WARM`:
 | `AGENT_NATIVE_DISABLE_KEEP_WARM`            | Desactiva keep-warm incluso cuando `AGENT_NATIVE_ENABLE_KEEP_WARM` está definida. Se mantiene por compatibilidad con configuraciones antiguas.                                                                                                                       |
 | `AGENT_NATIVE_KEEP_WARM_SCHEDULE`           | Cambia la frecuencia del calentamiento con una expresión cron de 5 campos, como `*/5 * * * *`. El valor predeterminado es `* * * * *`, cada minuto. Un valor que no sea un cron válido **hace fallar la compilación**.                                               |
 | `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND` | Omite el calentamiento de la función en segundo plano y sigue calentando la función del servidor. Calentar el servidor es una sola solicitud. Calentar la función en segundo plano inicia un contenedor nuevo que vuelve a comprobar el esquema de la base de datos. |
-| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | Solo workspaces multiaplicación: cuántas instancias del servidor mantiene calientes cada app, de 1 a 50. El valor predeterminado es `1`. Un valor fuera de ese rango **hace fallar el build**.                                                                       |
+| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | Cuántas instancias del servidor mantiene calientes cada app, de 1 a 50. El valor predeterminado es `1`. Un valor fuera de ese rango **hace fallar el build**.                                                                                                        |
 
 ### Workspaces multiaplicación {#netlify-workspace-keep-warm}
 

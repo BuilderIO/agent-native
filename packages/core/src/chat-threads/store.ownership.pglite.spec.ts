@@ -47,6 +47,7 @@ vi.mock("../db/create-get-db.js", () => ({
 }));
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getScopedDbExec: () => undefined,
   getDbExec: () => ({
     execute: async (input: string | { sql: string; args?: unknown[] }) => {
@@ -200,7 +201,7 @@ async function share(
 
 describe("chat thread ownership lists (real SQL)", () => {
   beforeAll(async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE chat_threads (
         id TEXT PRIMARY KEY,

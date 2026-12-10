@@ -21,6 +21,7 @@ import { type RegistryBlockSideMapBlock } from "@agent-native/toolkit/editor";
 import {
   applyDocSurgically,
   createSharedEditorExtensions,
+  isListItem,
   RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION,
   TaskListPasteNormalization,
   useCollabReconcile,
@@ -30,6 +31,7 @@ import type { ContentLinkTarget } from "@shared/api";
 import { appStateKeyForBrowserTab } from "@shared/app-state-tabs";
 import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
+import { hasSemanticCollaborationContent } from "@shared/collab-seed";
 import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
 import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
@@ -40,6 +42,7 @@ import {
   parseRegistryBlockData,
   type ParsedRegistryBlock,
 } from "@shared/nfm-registry";
+import type { PublicInteractiveHtml } from "@shared/public-reader";
 import { suggestionFormattingSourceRange } from "@shared/suggestion-formatting";
 import type { SuggestionPlacement } from "@shared/suggestion-placement";
 import {
@@ -49,6 +52,7 @@ import {
   suggestionTextPresentationForSource,
   type SuggestionPresentationContext,
 } from "@shared/suggestion-text";
+import { isPendingWikiHref, wikiHeadingSlug } from "@shared/wiki-link-href";
 import { IconMusic, IconPhoto, IconVideo } from "@tabler/icons-react";
 import {
   getSchema,
@@ -120,6 +124,7 @@ import { contentBlockRegistry } from "@/blocks/contentBlockRegistry";
 import { FileStorageStatusGate } from "@/components/editor/FileStorageStatusGate";
 import { Button } from "@/components/ui/button";
 import type { CommentThread } from "@/hooks/use-comments";
+import { useStableCallback } from "@/hooks/use-stable-callback";
 import {
   CONTENT_EDITABLE_MARK,
   markStartupMilestone,
@@ -130,12 +135,20 @@ import {
   type AnalyticsChartPasteOptions,
 } from "./analytics-chart/analytics-chart-paste";
 import {
+  currentTurnIntoTarget,
+  selectedListItem,
+  turnBlockInto,
+  turnSelectedListItemInto,
+  type TurnIntoTarget,
+} from "./block-actions";
+import {
   blockLinkId,
   blockLinkUrl,
   editorDocBlockIds,
   heldBlockLinkId,
   useBlockIdentityStamps,
   useLinkedBlockReveal,
+  usePublicBlockIds,
 } from "./block-links";
 import type { BlockAt } from "./block-menu-registry";
 import { BlockActionsMenu } from "./BlockActionsMenu";
@@ -150,6 +163,7 @@ import { flushBeforeSave } from "./collab-flush-before-save";
 import { ColumnResizeControls } from "./ColumnResizeControls";
 import {
   buildDocText,
+  captureAnchor,
   resolveAnchor,
   resolveAnchorPoint,
   type CommentTextAnchor,
@@ -174,13 +188,21 @@ import { reportEditorMerge } from "./editor-merge-telemetry";
 import { observeEditorMount } from "./editor-mount-telemetry";
 import {
   EDITOR_NON_EDIT_META,
+  currentEditorUndoMarker,
+  editorUndoMarker,
   isActiveSlashCommandDraft,
   runPersistableHistoryCommand,
 } from "./editor-transaction-meta";
 import { AudioNode } from "./extensions/AudioNode";
-import { BlockIdentityIds } from "./extensions/BlockIdentityIds";
+import {
+  BlockIdentityIds,
+  withHeldBlockIdentityIds,
+} from "./extensions/BlockIdentityIds";
 import { BodyElementTiming } from "./extensions/BodyElementTiming";
-import { CodeBlock, DrawingCodeBlock } from "./extensions/CodeBlockNode";
+import {
+  DrawingCodeBlock,
+  isInteractiveHtmlCodeBlock,
+} from "./extensions/CodeBlockNode";
 import {
   CommentHighlight,
   type CommentHighlightOptions,
@@ -191,6 +213,7 @@ import {
 import { ContentReferenceNode } from "./extensions/ContentReferenceNode";
 import { DragHandle } from "./extensions/DragHandle";
 import { ImageNode, type ContentImageOptions } from "./extensions/ImageNode";
+import { ListItemKeys } from "./extensions/ListItemKeys";
 import {
   LOCAL_FILE_USER_EDIT_META,
   LocalMdxComponentNode,
@@ -220,6 +243,11 @@ import {
 import { TablePresentation } from "./extensions/TablePresentation";
 import { VideoBlockIds } from "./extensions/VideoBlockIds";
 import { VideoNode, type ContentVideoOptions } from "./extensions/VideoNode";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import {
+  ContentFormPaste,
+  type ContentFormPasteOptions,
+} from "./form-inline/content-form-paste";
 import {
   getImageFiles,
   getAudioFiles,
@@ -255,6 +283,7 @@ import {
   waitForImageUploadsToSettle,
   wasImageUploadBlockRemoved,
 } from "./image-upload-previews";
+import { InteractiveHtmlContext } from "./interactive-html/interactive-html-context";
 import {
   LinkCardPaste,
   type LinkCardPasteContext,
@@ -266,6 +295,8 @@ import {
   measureLiveBodyParity,
   reportLiveBodyParity,
 } from "./live-body-parity";
+import { usePageChecksActions } from "./page-checks/page-checks-context";
+import { PageCheckMarks } from "./page-checks/PageCheckMarks";
 import { imageDisplaySrc } from "./private-media-src";
 import { SlashCommandMenu } from "./SlashCommandMenu";
 import {
@@ -808,6 +839,56 @@ export function getRecentEditPresenceMarkerRect(
   );
 }
 
+const LIST_ITEM_MARKERS: ReadonlyArray<[RegExp, TurnIntoTarget]> = [
+  [/^[-+*]$/, "bulletedList"],
+  [/^\d+[.)]$/, "numberedList"],
+  [/^\[[ xX]?\]$/, "todoList"],
+  [/^[|"]$/, "quote"],
+];
+
+function turnBlockByMarker(view: EditorView, from: number, text: string) {
+  const { selection } = view.state;
+  const { $from } = selection;
+  if (text !== " " || !selection.empty || $from.parent.type.spec.code) {
+    return false;
+  }
+  const marker = view.state.doc.textBetween($from.start(), from);
+  const item = selectedListItem(selection);
+  const target = item
+    ? LIST_ITEM_MARKERS.find(([pattern]) => pattern.test(marker))?.[1]
+    : $from.parent.type.name === "paragraph" && /^\d+\)$/.test(marker)
+      ? "numberedList"
+      : undefined;
+  if (
+    !target ||
+    (item && currentTurnIntoTarget(item.node, $from.node(-2)) === target)
+  ) {
+    return false;
+  }
+  const tr = view.state.tr.delete($from.start(), from);
+  const turned = item
+    ? turnSelectedListItemInto(tr, target)
+    : turnBlockInto(tr, $from.before(), target);
+  if (!turned) return false;
+  const $caret = tr.selection.$from;
+  if ($caret.depth >= 3 && isListItem($caret.node(-1))) {
+    const start = Number.parseInt(marker, 10);
+    const list = $caret.node(-2);
+    if (
+      list.type.name === "orderedList" &&
+      $caret.index(-2) === 0 &&
+      start > 1
+    ) {
+      tr.setNodeAttribute($caret.before(-2), "start", start);
+    }
+    if (/x/i.test(marker) && "checked" in $caret.node(-1).attrs) {
+      tr.setNodeAttribute($caret.before(-1), "checked", true);
+    }
+  }
+  view.dispatch(tr.scrollIntoView());
+  return true;
+}
+
 const NotionMarkdownShortcuts = Extension.create({
   name: "notionMarkdownShortcuts",
   priority: 1000,
@@ -858,6 +939,7 @@ const NotionMarkdownShortcuts = Extension.create({
         key: new PluginKey("notionMarkdownShortcuts"),
         props: {
           handleTextInput(view, from, _to, text) {
+            if (turnBlockByMarker(view, from, text)) return true;
             const shortcut = readBlockShortcut(view, from, text);
             if (!shortcut) return false;
 
@@ -1943,13 +2025,11 @@ interface VisualEditorProps {
    * and load only for people who can open the page.
    */
   privateImageUploads?: boolean;
+  mediaUploadsBlockedMessage?: string;
   localFilePath?: string | null;
   referenceDepth?: number;
-  /**
-   * Draw Mermaid code blocks as diagrams. Public pages turn it off: they
-   * never run document source.
-   */
   drawDiagrams?: boolean;
+  runInteractiveHtml?: boolean;
   onComment?: (
     quotedText: string,
     offsetTop: number,
@@ -1962,6 +2042,7 @@ interface VisualEditorProps {
     | undefined;
   /** Starts a comment on a whole block, such as a video. */
   onBlockComment?: (target: CommentBlockTarget, offsetTop: number) => void;
+  pageCheckMarks?: boolean;
   commentThreads?: CommentThread[];
   activeThreadId?: string | null;
   hoveredThreadId?: string | null;
@@ -2008,6 +2089,7 @@ interface VisualEditorProps {
     controller: VisualEditorHistoryController | null,
   ) => void;
   onHistoryStateChange?: (state: VisualEditorHistoryState) => void;
+  onUndoBeforeHistory?: () => boolean;
   onSelectionControllerChange?: (
     controller: VisualEditorSelectionController | null,
   ) => void;
@@ -2016,6 +2098,9 @@ interface VisualEditorProps {
   ) => void;
   blockLinks?: boolean;
   linkedBlockId?: string | null;
+  linkedBlockFullScreen?: boolean;
+  onFullScreenClosed?: () => void;
+  publicInteractiveHtml?: PublicInteractiveHtml & { documentId: string };
   onBlockIdentityIds?: (markdown: string, ids: EditorBlockIds) => void;
   /** Receives a reader for where the editor shows suggestions' words. */
   onSuggestionPlacementsChange?: (
@@ -2035,10 +2120,13 @@ export interface VisualEditorHistoryState {
 export interface VisualEditorHistoryController {
   undo: () => boolean;
   redo: () => boolean;
+  undoMarker: () => unknown;
+  currentUndoMarker: () => unknown;
   replaceWithAuthoritativeContent: (snapshot: {
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   }) => boolean;
 }
 
@@ -2059,6 +2147,52 @@ export interface VisualEditorSelectionController {
   preserveSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
   releaseSelectionPreservation: () => void;
   restoreSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
+  captureTextSelection: () => VisualEditorTextSelection | null;
+  focus: (at?: VisualEditorTextSelection | null) => boolean;
+}
+
+export interface VisualEditorTextSelection {
+  anchor: { prefix: string; suffix: string; startOffset: number };
+  head: { prefix: string; suffix: string; startOffset: number };
+}
+
+type VisualEditorTextPoint = VisualEditorTextSelection["anchor"];
+
+function captureVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  selection: Selection,
+): VisualEditorTextSelection | null {
+  if (!(selection instanceof TextSelection)) return null;
+  const point = (position: number): VisualEditorTextPoint => {
+    const { prefix, suffix, startOffset } = captureAnchor(
+      doc,
+      position,
+      position,
+    );
+    return { prefix, suffix, startOffset };
+  };
+  return { anchor: point(selection.anchor), head: point(selection.head) };
+}
+
+function resolveVisualEditorTextPoint(
+  doc: ProseMirrorNode,
+  point: VisualEditorTextPoint,
+) {
+  return (
+    resolveAnchorPoint(doc, point) ??
+    resolveAnchorPoint(doc, { ...point, suffix: "" }) ??
+    resolveAnchorPoint(doc, { ...point, prefix: "" })
+  );
+}
+
+function resolveVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  kept: VisualEditorTextSelection,
+): TextSelection | null {
+  const anchor = resolveVisualEditorTextPoint(doc, kept.anchor);
+  const head = resolveVisualEditorTextPoint(doc, kept.head);
+  if (anchor == null || head == null) return null;
+  return TextSelection.create(doc, anchor, head);
 }
 
 const visualEditorDocJsonCache = new WeakMap<ProseMirrorNode, string>();
@@ -2201,16 +2335,6 @@ export function suggestionReplacementIntentForTransaction(
   };
 }
 
-function hasSemanticCollaborationContent(value: string): boolean {
-  return (
-    value
-      .split(/\r?\n/)
-      .filter((line) => !/^<empty-block\b[^>]*\/>$/.test(line.trim()))
-      .join("\n")
-      .trim().length > 0
-  );
-}
-
 export function shouldSeedCollaborativeContent({
   content,
   currentMarkdown,
@@ -2248,6 +2372,14 @@ export function parseNfmForCollabReconcile(
   } catch {
     return null;
   }
+}
+
+export function parseNfmForCollabMerge(
+  editor: CoreEditor,
+  value: string,
+): ProseMirrorNode | null {
+  const parsed = parseNfmForCollabReconcile(editor, value);
+  return parsed && withHeldBlockIdentityIds(parsed, editor.state.doc);
 }
 
 export function shouldApplyExternalContentSync({
@@ -2371,6 +2503,7 @@ interface VisualEditorExtensionOptions {
   usesPrivateImageUploads?: () => boolean;
   onPickedImageFile?: ContentImageOptions["onPickedImageFile"];
   canMutateMedia?: () => boolean;
+  refuseMediaUpload?: () => boolean;
   isSuggesting?: () => boolean;
   onSuggestionRefused?: () => void;
   onJoinTitle?: (text: string) => void;
@@ -2390,6 +2523,7 @@ interface VisualEditorExtensionOptions {
   analyticsChartPaste?: AnalyticsChartPasteOptions["getContext"];
   linkCardPaste?: LinkCardPasteOptions["getContext"];
   designScreenPaste?: DesignScreenPasteOptions["getContext"];
+  contentFormPaste?: ContentFormPasteOptions["getContext"];
 }
 
 export function hasAncestorType(
@@ -3444,6 +3578,7 @@ export function createVisualEditorExtensions({
   usesPrivateImageUploads,
   onPickedImageFile,
   canMutateMedia,
+  refuseMediaUpload,
   isSuggesting,
   onSuggestionRefused,
   onJoinTitle,
@@ -3459,6 +3594,7 @@ export function createVisualEditorExtensions({
   analyticsChartPaste,
   linkCardPaste,
   designScreenPaste,
+  contentFormPaste,
 }: VisualEditorExtensionOptions = {}): Extensions {
   return createSharedEditorExtensions({
     preset: "content",
@@ -3485,7 +3621,7 @@ export function createVisualEditorExtensions({
       CompatibleCode,
       EmptyLineParagraph,
       NotionBlockquote,
-      drawDiagrams ? DrawingCodeBlock : CodeBlock,
+      DrawingCodeBlock.configure({ drawDiagrams }),
       VisualEditorPlaceholder.configure({
         emptyBlockPlaceholder,
         emptyDocumentPlaceholder,
@@ -3512,6 +3648,7 @@ export function createVisualEditorExtensions({
         usesPrivateImageUploads,
         onPickedImageFile,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       VideoNode.configure({
         HTMLAttributes: { class: "content-video" },
@@ -3519,6 +3656,7 @@ export function createVisualEditorExtensions({
         onVideoComment,
         canCommentOnVideo,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       VideoBlockIds.configure({
         isEdit: isLocalEditorEdit,
@@ -3530,6 +3668,7 @@ export function createVisualEditorExtensions({
         documentId,
         onAudioComment: onMediaComment,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       MediaSourceCommit.configure({ onMediaSourceCommitted }),
       ImageUploadRemovals,
@@ -3574,6 +3713,7 @@ export function createVisualEditorExtensions({
       DragHandle,
       TypographyReplacements,
       NotionMarkdownShortcuts,
+      ListItemKeys,
       ...(analyticsChartPaste
         ? [AnalyticsChartPaste.configure({ getContext: analyticsChartPaste })]
         : []),
@@ -3582,6 +3722,9 @@ export function createVisualEditorExtensions({
         : []),
       ...(designScreenPaste
         ? [DesignScreenPaste.configure({ getContext: designScreenPaste })]
+        : []),
+      ...(contentFormPaste
+        ? [ContentFormPaste.configure({ getContext: contentFormPaste })]
         : []),
       MarkdownPasteDetection,
       SelectAllDocument,
@@ -3931,12 +4074,15 @@ export function VisualEditor({
   widgetLoadDiagnosticsActive = false,
   localFileMode = false,
   privateImageUploads = false,
+  mediaUploadsBlockedMessage,
   localFilePath,
   referenceDepth,
   drawDiagrams = true,
+  runInteractiveHtml = false,
   onComment,
   onSuggestEdit,
   onBlockComment,
+  pageCheckMarks = false,
   commentThreads,
   activeThreadId,
   hoveredThreadId,
@@ -3965,14 +4111,32 @@ export function VisualEditor({
   notionPageId,
   onHistoryControllerChange,
   onHistoryStateChange,
+  onUndoBeforeHistory,
   onSelectionControllerChange,
   onPersistenceControllerChange,
   onSuggestionPlacementsChange,
   blockLinks = false,
   linkedBlockId = null,
+  linkedBlockFullScreen = false,
+  onFullScreenClosed,
+  publicInteractiveHtml,
   onBlockIdentityIds,
 }: VisualEditorProps) {
   const t = useT();
+  const pageCheckActions = usePageChecksActions();
+  const pageChecksHere = pageCheckMarks && !!pageCheckActions?.enabled;
+  const addCheckAt =
+    pageChecksHere &&
+    pageCheckActions.canEdit &&
+    !suggesting &&
+    !directoryWidgetEditing
+      ? pageCheckActions.openAdd
+      : undefined;
+  const commentFromCheck = useStableCallback(
+    (...args: Parameters<NonNullable<VisualEditorProps["onComment"]>>) => {
+      onComment?.(...args);
+    },
+  );
   const tRef = useRef(t);
   tRef.current = t;
   const widgetBridgeActive = isEmbedMcpChatBridgeActive();
@@ -3996,6 +4160,14 @@ export function VisualEditor({
   const [isDraggingMedia, setIsDraggingMedia] = useState(false);
   const suggestingRef = useRef(suggesting);
   suggestingRef.current = suggesting;
+  const mediaUploadsBlockedRef = useRef(mediaUploadsBlockedMessage);
+  mediaUploadsBlockedRef.current = mediaUploadsBlockedMessage;
+  const refuseBlockedMediaUpload = useCallback(() => {
+    const message = mediaUploadsBlockedRef.current;
+    if (!message) return false;
+    toast(message, { id: "media-uploads-blocked" });
+    return true;
+  }, []);
   const privateImageTargetRef = useRef<{ documentId: string } | null>(null);
   privateImageTargetRef.current =
     privateImageUploads && documentId ? { documentId } : null;
@@ -4130,6 +4302,8 @@ export function VisualEditor({
   );
   const onHistoryStateChangeRef = useRef(onHistoryStateChange);
   onHistoryStateChangeRef.current = onHistoryStateChange;
+  const onUndoBeforeHistoryRef = useRef(onUndoBeforeHistory);
+  onUndoBeforeHistoryRef.current = onUndoBeforeHistory;
   const historyStateNotificationRef = useRef<VisualEditorHistoryState | null>(
     null,
   );
@@ -4271,6 +4445,11 @@ export function VisualEditor({
     (request: PendingImagePicker) => {
       runIfMediaCreationAllowed(suggestingRef.current, () => {
         if (pendingImagePickerRef.current) return;
+        if (refuseBlockedMediaUpload()) {
+          const view = historyEditorRef.current?.view;
+          if (view) restorePendingImagePicker(view, request);
+          return;
+        }
         if (
           !privateImageTargetRef.current &&
           fileStorageStateRef.current !== "configured"
@@ -4369,6 +4548,19 @@ export function VisualEditor({
         : null,
     [documentId, localFileMode],
   );
+  const onFormPageRef = useRef(false);
+  onFormPageRef.current = useFormCanvas() !== null;
+  const getContentFormPasteContext = useCallback(
+    () =>
+      documentId && !localFileMode
+        ? {
+            canEdit: !suggestingRef.current,
+            appOrigin: window.location.origin,
+            onFormPage: onFormPageRef.current,
+          }
+        : null,
+    [documentId, localFileMode],
+  );
   const designLinks = useActionQuery(
     "get-design-links",
     {},
@@ -4448,6 +4640,7 @@ export function VisualEditor({
         usesPrivateImageUploads,
         onPickedImageFile,
         canMutateMedia,
+        refuseMediaUpload: refuseBlockedMediaUpload,
         isSuggesting,
         onSuggestionRefused,
         onJoinTitle,
@@ -4463,6 +4656,7 @@ export function VisualEditor({
         analyticsChartPaste: getAnalyticsChartPasteContext,
         linkCardPaste: getLinkCardPasteContext,
         designScreenPaste: getDesignScreenPasteContext,
+        contentFormPaste: getContentFormPasteContext,
       }),
       Extension.create({
         name: "suggestingCaretOnPageSwap",
@@ -4534,6 +4728,7 @@ export function VisualEditor({
       usesPrivateImageUploads,
       onPickedImageFile,
       canMutateMedia,
+      refuseBlockedMediaUpload,
       isSuggesting,
       onSuggestionRefused,
       onJoinTitle,
@@ -4549,6 +4744,7 @@ export function VisualEditor({
       getAnalyticsChartPasteContext,
       getLinkCardPasteContext,
       getDesignScreenPasteContext,
+      getContentFormPasteContext,
     ],
   );
 
@@ -4571,6 +4767,15 @@ export function VisualEditor({
   // The Page text sent up for each version of the editor's document, so the
   // highlights can tell whether the Page's drafts have caught up with it.
   const sentContentRef = useRef(new WeakMap<ProseMirrorNode, string>());
+  const lastLocalFileEmissionRef = useRef<{
+    content: string;
+    markdown: string;
+  } | null>(null);
+  const lastLocalFileContentRef = useRef(content);
+  if (lastLocalFileContentRef.current !== content) {
+    lastLocalFileContentRef.current = content;
+    lastLocalFileEmissionRef.current = null;
+  }
   const markUserEditIntent = useCallback(() => {
     lastUserEditIntentAtRef.current = Date.now();
     hasUserEditIntentRef.current = true;
@@ -4600,7 +4805,16 @@ export function VisualEditor({
           normalized,
           editorDocBlockIds(editorToPersist.state.doc),
         );
-        if (localFileMode && normalized === content && options?.strict !== true)
+        const lastLocalFileEmission = lastLocalFileEmissionRef.current;
+        const localFileBody =
+          lastLocalFileEmission?.content === content
+            ? lastLocalFileEmission.markdown
+            : content;
+        if (
+          localFileMode &&
+          normalized === localFileBody &&
+          options?.strict !== true
+        )
           return "unchanged" as const;
         if (
           !shouldPersistEffectivelyEmptyEditorUpdate({
@@ -4611,10 +4825,12 @@ export function VisualEditor({
           return "unchanged" as const;
         }
         if (options?.immediate && onSaveContentRef.current) {
+          lastLocalFileEmissionRef.current = { content, markdown: normalized };
           return onSaveContentRef.current(normalized);
         }
         if (options?.immediate) return "failed" as const;
         if (!guards.registerEmitted(normalized)) return "unchanged" as const;
+        lastLocalFileEmissionRef.current = { content, markdown: normalized };
         const generation = draftEmissionGenerationRef.current;
         pendingDraftEmissionsRef.current.push(() => {
           if (generation === draftEmissionGenerationRef.current)
@@ -4673,10 +4889,12 @@ export function VisualEditor({
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   } | null>(null);
   const selectionSyncTimerRef = useRef<
     ReturnType<typeof setTimeout> | undefined
   >(undefined);
+  const editableRef = useRef(editable);
   const editor = useEditor({
     onCreate: ({ editor }) => {
       if (editor.isDestroyed || !editor.view.dom.isConnected) return;
@@ -4693,9 +4911,10 @@ export function VisualEditor({
     extensions,
     content: ydoc ? undefined : nfmToDoc(content),
     editorProps: {
-      attributes: {
+      attributes: () => ({
         class: "content-editor",
-      },
+        ...(editableRef.current ? {} : { role: "none" }),
+      }),
       handleDrop(view, event) {
         const droppedFiles = Array.from(event.dataTransfer?.files ?? []);
         if (
@@ -4724,6 +4943,10 @@ export function VisualEditor({
           audioFiles.length === 0
         ) {
           return false;
+        }
+        if (refuseBlockedMediaUpload()) {
+          event.preventDefault();
+          return true;
         }
         return runIfMediaCreationAllowed(suggestingRef.current, () => {
           event.preventDefault();
@@ -4790,6 +5013,10 @@ export function VisualEditor({
         ) {
           return false;
         }
+        if (refuseBlockedMediaUpload()) {
+          event.preventDefault();
+          return true;
+        }
         return runIfMediaCreationAllowed(suggestingRef.current, () => {
           event.preventDefault();
           const videosToClips =
@@ -4843,12 +5070,21 @@ export function VisualEditor({
       },
       handleDOMEvents: {
         beforeinput(view, event) {
-          if (
-            (event.inputType === "historyUndo" ||
-              event.inputType === "historyRedo") &&
-            suggestionDecisionHoldsHistory(view.state)
-          ) {
+          const historyInput =
+            event.inputType === "historyUndo" ||
+            event.inputType === "historyRedo";
+          if (historyInput && suggestionDecisionHoldsHistory(view.state)) {
             event.preventDefault();
+            return true;
+          }
+          if (historyInput && view.editable && historyEditorRef.current) {
+            event.preventDefault();
+            const undo = event.inputType === "historyUndo";
+            if (undo && onUndoBeforeHistoryRef.current?.()) return true;
+            runPersistableHistoryCommand(
+              historyEditorRef.current,
+              undo ? "undo" : "redo",
+            );
             return true;
           }
           if (view.editable) markUserEditIntent();
@@ -4874,6 +5110,8 @@ export function VisualEditor({
             historyEditorRef.current
           ) {
             event.preventDefault();
+            if (!event.shiftKey && onUndoBeforeHistoryRef.current?.())
+              return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
               event.shiftKey ? "redo" : "undo",
@@ -4898,7 +5136,7 @@ export function VisualEditor({
           return runIfMediaCreationAllowed(suggestingRef.current, () => {
             event.preventDefault();
             event.dataTransfer!.dropEffect = "copy";
-            setIsDraggingMedia(true);
+            if (!mediaUploadsBlockedRef.current) setIsDraggingMedia(true);
           });
         },
         dragleave(view, event) {
@@ -5044,7 +5282,10 @@ export function VisualEditor({
         }
         return parsedTexts.get(text) ?? null;
       };
-      const next = request.merge(live, (text) => parse(text) !== null);
+      const next = request.merge(
+        hasUserEditIntentRef.current ? live : null,
+        (text) => parse(text) !== null,
+      );
       if (next === null || next === live) return;
       const parsed = parse(next);
       if (!parsed) return;
@@ -5131,11 +5372,28 @@ export function VisualEditor({
     documentId,
     enabled: blockLinks && editable && !suggesting,
   });
+  usePublicBlockIds(editor, publicInteractiveHtml?.blockIds);
+  const linkDocumentId = blockLinks
+    ? documentId
+    : publicInteractiveHtml?.documentId;
+  const fullScreenBlockId = linkedBlockFullScreen ? linkedBlockId : null;
+  const [fullScreenPos, setFullScreenPos] = useState<number | null>(null);
+  const [openedBlockId, setOpenedBlockId] = useState(fullScreenBlockId);
+  if (fullScreenBlockId !== openedBlockId) {
+    setOpenedBlockId(fullScreenBlockId);
+    setFullScreenPos(null);
+  }
   useLinkedBlockReveal({
     editor,
-    documentId,
-    blockId: blockLinks ? linkedBlockId : null,
+    documentId: linkDocumentId,
+    blockId: linkDocumentId ? linkedBlockId : null,
+    fullScreen: linkedBlockFullScreen,
     ready: collabSynced,
+    onRevealed: ({ pos, node }) => {
+      if (linkedBlockFullScreen && isInteractiveHtmlCodeBlock(node)) {
+        setFullScreenPos(pos);
+      }
+    },
     onDeleted: () => toast(tRef.current("editor.blockMenu.linkedBlockDeleted")),
     onMissing: () =>
       toast.error(tRef.current("editor.blockMenu.linkedBlockMissing")),
@@ -5143,14 +5401,15 @@ export function VisualEditor({
       toast.error(tRef.current("editor.blockMenu.linkedBlockLookupFailed")),
   });
   const copyBlockLink = useCallback(
-    (block: BlockAt) => {
-      if (!documentId) return;
+    (block: BlockAt, options?: { fullScreen?: boolean }) => {
+      if (!linkDocumentId) return;
       const copy = async (id: string | null) => {
         if (!id) {
           toast.error(tRef.current("editor.blockMenu.linkNotReady"));
           return;
         }
-        if (await writeClipboardText(blockLinkUrl(documentId, id))) {
+        const url = blockLinkUrl(linkDocumentId, id, options);
+        if (await writeClipboardText(url)) {
           toast.success(tRef.current("editor.blockMenu.linkCopied"));
         } else {
           toast.error(tRef.current("editor.blockMenu.copyLinkFailed"));
@@ -5165,7 +5424,7 @@ export function VisualEditor({
       void blockLinkId({
         editor,
         block,
-        documentId,
+        documentId: linkDocumentId,
         stamp: canWrite,
         save: canWrite
           ? async () => {
@@ -5193,12 +5452,39 @@ export function VisualEditor({
     },
     [
       bodyIsLiveCopy,
-      documentId,
       editable,
       editor,
       flushCollabUpdates,
+      linkDocumentId,
       persistEditorContent,
       requestCollabSync,
+    ],
+  );
+  const publicDisplaySources = publicInteractiveHtml?.displaySources ?? null;
+  const interactiveHtml = useMemo(
+    () => ({
+      runsOnOpen: runInteractiveHtml,
+      displaySources: publicDisplaySources,
+      fullScreenPos,
+      onFullScreenClosed: () => {
+        setFullScreenPos(null);
+        onFullScreenClosed?.();
+      },
+      copyLink: linkDocumentId
+        ? (pos: number) => {
+            const node = editor.state.doc.nodeAt(pos);
+            if (node) copyBlockLink({ pos, node }, { fullScreen: true });
+          }
+        : null,
+    }),
+    [
+      copyBlockLink,
+      editor,
+      fullScreenPos,
+      linkDocumentId,
+      onFullScreenClosed,
+      publicDisplaySources,
+      runInteractiveHtml,
     ],
   );
 
@@ -5208,15 +5494,25 @@ export function VisualEditor({
       return;
     }
     onHistoryControllerChange?.({
-      undo: () => runPersistableHistoryCommand(editor, "undo"),
+      undo: () =>
+        onUndoBeforeHistoryRef.current?.() ||
+        runPersistableHistoryCommand(editor, "undo"),
       redo: () => runPersistableHistoryCommand(editor, "redo"),
+      undoMarker: () => editorUndoMarker(editor),
+      currentUndoMarker: () => currentEditorUndoMarker(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
+        const liveDocumentHoldsSnapshot = Boolean(
+          ydoc &&
+          snapshot.collabContentRevision &&
+          snapshot.collabContentRevision === snapshot.contentRevision,
+        );
         const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
         if (!parsed) return false;
-        applyDocSurgically(editor, parsed);
+        if (!liveDocumentHoldsSnapshot) applyDocSurgically(editor, parsed);
         let applied =
+          liveDocumentHoldsSnapshot ||
           canonicalizeNfm(docToNfm(editor.getJSON() as any)) ===
-          canonicalizeNfm(snapshot.content);
+            canonicalizeNfm(snapshot.content);
         if (!applied) {
           editor
             .chain()
@@ -5256,6 +5552,7 @@ export function VisualEditor({
     notifyHistoryStateChange,
     onHistoryControllerChange,
     onHistoryStateChange,
+    ydoc,
   ]);
 
   useEffect(() => {
@@ -5368,6 +5665,22 @@ export function VisualEditor({
         lastFocusedSelectionRef.current = snapshot;
         return true;
       },
+      captureTextSelection: () => {
+        if (editor.isDestroyed || !editor.isFocused) return null;
+        return captureVisualEditorTextSelection(
+          editor.state.doc,
+          editor.state.selection,
+        );
+      },
+      focus: (at) => {
+        if (editor.isDestroyed || !editor.isEditable) return false;
+        const selection =
+          at && resolveVisualEditorTextSelection(editor.state.doc, at);
+        if (selection)
+          editor.view.dispatch(editor.state.tr.setSelection(selection));
+        editor.view.focus();
+        return editor.isFocused;
+      },
     });
     return () => {
       editor.off("selectionUpdate", rememberFocusedSelection);
@@ -5397,6 +5710,10 @@ export function VisualEditor({
       onStorageUnavailable?: () => void,
     ) => {
       if (suggestingRef.current) return;
+      if (refuseBlockedMediaUpload()) {
+        restorePendingImagePicker(editor.view, request);
+        return;
+      }
       if (
         !privateImageTargetRef.current &&
         fileStorageStateRef.current !== "configured"
@@ -5429,7 +5746,13 @@ export function VisualEditor({
       });
       if (!editor.isDestroyed) announceImageUpload(outcome, options.messages);
     },
-    [editor, imageUploadOptions, imageUploadOwner, uploadBodyImage],
+    [
+      editor,
+      imageUploadOptions,
+      imageUploadOwner,
+      refuseBlockedMediaUpload,
+      uploadBodyImage,
+    ],
   );
   persistUploadedImageRef.current = async () => {
     // The page doesn't save while another of this editor's images is still on
@@ -5642,7 +5965,7 @@ export function VisualEditor({
     acknowledgedLocalSnapshot,
     mergedLocalSave,
     collabContentRevision: propsPredateAcknowledgedRestore
-      ? null
+      ? (acknowledgedRestore?.collabContentRevision ?? null)
       : collabContentRevision,
     requestCollabSync,
     onBaseAwareReconcile,
@@ -5660,12 +5983,13 @@ export function VisualEditor({
       ydoc && editable && documentId ? requestSnapshotAdoption : undefined,
     onInitialSeedError,
     overlapPolicy: "prefer-live",
+    keepTrailingBlankLine: !suggesting,
     editable,
     isEditorFocused: isVisualEditorFocused,
     getMarkdown: getCollabMarkdown,
     setContent: setCollabContent,
     normalizeValue: canonicalizeNfm,
-    parseValue: parseNfmForCollabReconcile,
+    parseValue: parseNfmForCollabMerge,
     shouldSeed: shouldSeedCollabContent,
     initialAppliedUpdatedAt: null,
   });
@@ -5847,6 +6171,7 @@ export function VisualEditor({
   }, [editor, editable, documentId, visitKey, suggesting, editorMountMode]);
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
+    editableRef.current = editable;
     editor.setEditable(editable);
   }, [editor, editable]);
   useEffect(() => {
@@ -6248,9 +6573,55 @@ export function VisualEditor({
   }, [editable, editor, initialSelection, onInitialSelectionApplied]);
 
   useEffect(() => {
+    if (editor.isDestroyed) return;
+    const wanted = headingFromHash(window.location.hash);
+    if (!wanted.text) return;
+    const headingPosition = (): number | null => {
+      const exact: number[] = [];
+      const similar: number[] = [];
+      editor.state.doc.descendants((node, pos) => {
+        if (exact.length) return false;
+        if (node.type.name !== "heading") return true;
+        const text = node.textContent.trim();
+        if (text === wanted.text) exact.push(pos);
+        else if (wanted.slug && wikiHeadingSlug(text) === wanted.slug) {
+          similar.push(pos);
+        }
+        return false;
+      });
+      const [found = null] = exact;
+      const [near = null] = similar;
+      return found ?? near;
+    };
+    const scrollToHeading = () => {
+      const found = headingPosition();
+      if (found === null) return;
+      const dom = editor.view.nodeDOM(found);
+      if (!(dom instanceof HTMLElement) || !dom.getClientRects().length) return;
+      dom.scrollIntoView({ block: "start" });
+      stop();
+    };
+    const resized = new ResizeObserver(scrollToHeading);
+    const stop = () => {
+      resized.disconnect();
+      editor.off("transaction", scrollToHeading);
+      editor.off("focus", stop);
+    };
+    resized.observe(editor.view.dom);
+    editor.on("transaction", scrollToHeading);
+    editor.on("focus", stop);
+    scrollToHeading();
+    return stop;
+  }, [editor]);
+
+  useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     const handleClick = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest<HTMLAnchorElement>("a.content-link");
+      if (link && isPendingWikiHref(link.getAttribute("href"))) {
+        event.preventDefault();
+      }
       const editBoundary = target?.closest<HTMLElement>(
         "[data-suggestion-edit-boundary]",
       );
@@ -6400,6 +6771,7 @@ export function VisualEditor({
               }),
             ).then(isEditorDraftSaveAccepted)
           }
+          onAddCheck={addCheckAt}
         />
       ) : null}
       <LinkHoverPreview editor={editor} editable={editable} />
@@ -6414,6 +6786,7 @@ export function VisualEditor({
           editor={editor}
           onComment={onComment}
           onCopyLink={blockLinks && documentId ? copyBlockLink : undefined}
+          onAddCheck={addCheckAt ? (block) => addCheckAt(block.pos) : undefined}
           onTurnTableIntoCollection={
             documentId && !directoryWidgetEditing
               ? turnTableIntoCollection
@@ -6443,17 +6816,28 @@ export function VisualEditor({
         onOpenChange={handleFileStorageSetupOpenChange}
       />
       <RegistryBlockDataProvider value={registryBlockDataValue}>
-        {showStoredBody ? (
-          <StaticDocumentBody
-            schema={editor.schema}
-            content={content}
-            documentId={referenceDepth ? undefined : documentId}
-          />
-        ) : null}
-        <DrawDiagramsContext.Provider value={drawDiagrams}>
-          <EditorContent editor={editor} hidden={showStoredBody} />
-        </DrawDiagramsContext.Provider>
+        <InteractiveHtmlContext.Provider value={interactiveHtml}>
+          {showStoredBody ? (
+            <StaticDocumentBody
+              schema={editor.schema}
+              content={content}
+              documentId={referenceDepth ? undefined : documentId}
+              runInteractiveHtml={runInteractiveHtml}
+            />
+          ) : null}
+          <DrawDiagramsContext.Provider value={drawDiagrams}>
+            <EditorContent editor={editor} hidden={showStoredBody} />
+          </DrawDiagramsContext.Provider>
+        </InteractiveHtmlContext.Provider>
       </RegistryBlockDataProvider>
+      {pageChecksHere && !showStoredBody ? (
+        <PageCheckMarks
+          editor={editor}
+          wrapperRef={wrapperRef}
+          onComment={onComment ? commentFromCheck : undefined}
+          suggesting={suggesting}
+        />
+      ) : null}
       {collabState.initialSeedFailed ? (
         <div
           role="alert"
@@ -6480,4 +6864,17 @@ export function VisualEditor({
       />
     </div>
   );
+}
+
+function headingFromHash(hash: string): { text: string; slug: string } {
+  const text = decodedHash(hash).trim();
+  return { text, slug: wikiHeadingSlug(text) };
+}
+
+function decodedHash(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return hash.slice(1);
+  }
 }

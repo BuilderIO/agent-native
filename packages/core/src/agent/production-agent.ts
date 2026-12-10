@@ -192,10 +192,18 @@ import {
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
+  applySkillArguments,
+  skillInvocationArguments,
+} from "../server/agent-chat/skill-arguments.js";
+import {
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
   sortResourceSkills,
 } from "../server/agent-chat/skill-frontmatter.js";
+import {
+  getAnStudioChatHooks,
+  isAnStudioChatEngine,
+} from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
   canUseDeployCredentialFallbackForRequest,
@@ -208,6 +216,7 @@ import {
 import { orderCredentialScopes } from "../server/credential-read-order.js";
 import { readBody } from "../server/h3-helpers.js";
 import { resolveHostedHarnessPolicy } from "../server/hosted-harness-policy.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import {
   isPersonalProviderKeyUseRestricted,
   isPersonalProviderPolicyKey,
@@ -220,12 +229,14 @@ import {
   getRequestRunContext,
   ensureRequestRunContext,
   getRequestContext,
+  getRequestLocale,
   getRequestAuthCapability,
   getRequestOrgId,
   getRequestUserEmail,
   runWithRequestContext,
   type RequestRunContext,
 } from "../server/request-context.js";
+import { createRequestMemo } from "../server/request-memo.js";
 import { secretKeyNames } from "../server/secret-key-aliases.js";
 import { fireInternalDispatch } from "../server/self-dispatch.js";
 import { reportUnusableToolSchema } from "../server/unusable-tool-schema.js";
@@ -278,6 +289,7 @@ import {
   CONTINUE_UNAVAILABLE_CODE,
   type ContinueTrigger,
 } from "./auto-continue.js";
+import { ensureBuilderModelKnown } from "./builder-gateway-models.js";
 import { clipHead } from "./clip-text.js";
 import {
   connectionRequiredMessage,
@@ -289,6 +301,7 @@ import {
   buildSystemManifestSections,
   readContextXraySystemSections,
 } from "./context-xray/manifest.js";
+import { loadLeaveOutForRun } from "./context-xray/run-leave-out.js";
 import { AGENT_INTERNAL_CONTINUE_PROMPT } from "./continuation-prompt.js";
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
@@ -450,6 +463,7 @@ import {
   incompleteAgentRunFailure,
   PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE,
   RUN_RATE_LIMITED_MESSAGE,
+  stoppedRunSummary,
   TOOL_CALL_JOURNAL_UNREADABLE_ERROR_CODE,
   TOOL_CALL_JOURNAL_UNREADABLE_MESSAGE,
 } from "./run-errors.js";
@@ -502,8 +516,10 @@ import {
   updateRunStatusIfRunning,
   updateRunTerminalStateIfRunning,
   setRunError,
+  setRunModel,
   setRunTerminalReason,
   claimBackgroundRun,
+  publishPreparedBackgroundRun,
   readBackgroundRunClaim,
   recordRunDiagnostic,
   countRunsForTurn,
@@ -518,6 +534,11 @@ import {
   claimSetupResume,
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
+import {
+  mergeSkillRunSettings,
+  resolveSkillModelForEngine,
+  withoutSkillDisallowedActions,
+} from "./skill-run-settings.js";
 import { getStrictToolInputValidator } from "./strict-tool-input.js";
 import { normalizeSubmissionDeadlineMetadata } from "./submission-deadline.js";
 import {
@@ -579,6 +600,7 @@ import {
   AgentChatRequest,
   AgentChatEvent,
   AgentFileMutationProof,
+  type AgentChatRunModelEvent,
   AgentChatReference,
   AgentChatStructuredContentPart,
   AgentChatStructuredMessage,
@@ -1435,6 +1457,8 @@ export interface ActionEntry {
   mcpScript?: "read" | "write";
   /** See `mcpScriptWrite` in `defineAction`. */
   mcpScriptWrite?: import("../action.js").McpScriptWriteContract;
+  /** See `mcpScriptApproval` in `defineAction`. */
+  mcpScriptApproval?: import("../action.js").McpScriptApprovalContract;
   mcpOutputContract?: import("../action-output-contract.js").ActionMcpOutputContract;
   /** Hints the framework supplies for an action that declares none, such as a
    *  file a dev server discovers. MCP advertises them only when
@@ -1693,6 +1717,11 @@ export interface AgentActionSurfaceDetails {
   requestedTurnId?: string;
   queuedMessageId?: string;
   actionScope?: Readonly<AgentActionScope>;
+  /**
+   * Set for a saved automation run, which has no request: `event` is
+   * `undefined` and `threadId` is unset.
+   */
+  automation?: { name: string };
   availableActionNames: readonly string[];
 }
 
@@ -2423,11 +2452,7 @@ export interface ProductionAgentOptions {
    * not describe tools that require an extra discovery turn before use.
    */
   initialToolNames?: string[];
-  toolLimits?: {
-    timeoutMs?: number;
-    maxResultChars?: number;
-    hardMaxResultChars?: number;
-  };
+  toolLimits?: ToolLimits;
 }
 
 export async function resolveAgentOwnerEmail(
@@ -2579,6 +2604,7 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 const FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS = 25_000;
 const EMPTY_FINAL_RESPONSE_RETRY_LIMIT = 2;
 const MAX_CONSECUTIVE_MAX_TOKENS_CONTINUATIONS = 3;
+const MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS = 3;
 const TRUNCATED_TOOL_CALL_RETRY_LIMIT = 2;
 const MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT = 6;
 const MAX_INLINE_ATTACHMENT_BASE64_CHARS = MAX_INLINE_FILE_BASE64_CHARS;
@@ -2628,6 +2654,7 @@ export function resolveSourceSweepToolCallThreshold(): number {
 }
 const EXPANDED_TOOL_SCHEMA_WARN_BYTES = 32_000;
 const MAX_TOOL_SEARCH_OVERFLOW_NAMES_SHOWN = 5;
+const MAX_DEFERRED_PROVIDER_TOOLS = 10_000;
 const PROVIDER_CORE_TOOL_NAMES = [
   TOOL_SEARCH_ACTION_NAME,
   FOLLOW_UP_SUGGESTIONS_TOOL_NAME,
@@ -3563,7 +3590,8 @@ function engineStopError(
         ((event.statusCode === undefined ||
           event.statusCode === 400 ||
           event.statusCode === 422) &&
-          isInvalidAttachmentProviderMessage(error))));
+          (event.attachmentRejection === true ||
+            isInvalidAttachmentProviderMessage(error)))));
   const names = parts.flatMap((part) =>
     part.type === "file" && part.filename ? [`"${part.filename}"`] : [],
   );
@@ -4506,9 +4534,26 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
     : text;
 }
 
+async function resolveAppliedSkillContents(
+  references: AgentChatReference[],
+): Promise<Map<AgentChatReference, string | null>> {
+  const skillRefs = references.filter((r) => r.type === "skill");
+  return new Map(
+    await Promise.all(
+      skillRefs.map(
+        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+      ),
+    ),
+  );
+}
+
 async function enrichMessage(
   message: string,
   references: AgentChatReference[],
+  options: {
+    skillContents?: Map<AgentChatReference, string | null>;
+    skillArguments?: string;
+  } = {},
 ): Promise<string> {
   if (references.length === 0) return message;
 
@@ -4533,7 +4578,19 @@ async function enrichMessage(
   if (skillRefs.length > 0) {
     const skillLines = await Promise.all(
       skillRefs.map(async (r) => {
-        const content = await resolveSkillReferenceContent(r);
+        const resolved = options.skillContents?.has(r)
+          ? options.skillContents.get(r)
+          : await resolveSkillReferenceContent(r);
+        const content = resolved
+          ? applySkillArguments(
+              resolved,
+              skillInvocationArguments(
+                options.skillArguments ?? message,
+                r.name,
+              ),
+              parseSkillFrontmatter(resolved).arguments,
+            )
+          : resolved;
         if (content?.trim()) {
           return `- ${r.name} (${r.path})\n\n<applied-skill name="${escapeReferenceAttribute(r.name)}" path="${escapeReferenceAttribute(r.path)}" source="${escapeReferenceAttribute(r.source)}">\n${capInlineSkillReferenceContent(content)}\n</applied-skill>`;
         }
@@ -4823,7 +4880,14 @@ export type AgentLoopFinalResponseGuardResult =
       clearAllText?: boolean;
       maxRetries?: number;
       expandToolSurface?: boolean;
+      /**
+       * Shown to the user while the retry runs: one plain sentence on why the
+       * draft was withdrawn. Never name actions, prompts or data details.
+       */
+      retryNotice?: string;
     };
+
+const DEFAULT_GUARD_RETRY_NOTICE = "Rechecking this answer before finishing.";
 
 export interface FinalGuardKeptDraft {
   current?:
@@ -5316,6 +5380,7 @@ async function applyObservationalMemoryToContext(
 type CachedReadOnlyToolResult = {
   content: string;
   images?: EngineToolResultPart["images"];
+  toolReferences?: string[];
 };
 
 /**
@@ -5506,6 +5571,9 @@ function seedReadOnlyToolResultsFromHistory(
     cache.set(call.key, {
       content: part.content,
       ...(part.images?.length ? { images: part.images } : {}),
+      ...(part.toolReferences?.length
+        ? { toolReferences: part.toolReferences }
+        : {}),
     });
   }
 
@@ -5662,6 +5730,30 @@ const DEFAULT_TOOL_TIMEOUT_MS = 12 * 60_000;
 const MAX_IDENTICAL_TOOL_ERRORS = 3;
 export const MAX_SAME_ERROR_ACROSS_ARGUMENTS = 3;
 const MAX_TOOL_FAILURE_STREAK = 5;
+
+export interface ToolLimits {
+  timeoutMs?: number;
+  maxResultChars?: number;
+  hardMaxResultChars?: number;
+  /** Identical failures of one tool with the same arguments before the turn stops. Default 3. */
+  maxIdenticalErrors?: number;
+  /** Failures of one tool with the same error across different arguments before the turn stops. Default 3. */
+  maxSameErrorAcrossArguments?: number;
+  /** Consecutive failures of one tool before the loop is told to change course. Default 5. */
+  maxFailureStreak?: number;
+}
+
+/** A limit counts attempts, so only a positive whole number replaces the default. */
+export function resolveToolFailureLimit(
+  configured: number | undefined,
+  fallback: number,
+): number {
+  return typeof configured === "number" &&
+    Number.isSafeInteger(configured) &&
+    configured >= 1
+    ? configured
+    : fallback;
+}
 export const MAX_IDENTICAL_TOOL_CALLS = 8;
 const MAX_ALREADY_LOADED_TOOL_SEARCHES = 4;
 const MAX_STOP_ERROR_LINE_CHARS = 300;
@@ -7036,6 +7128,28 @@ function sourceSweepDelegationGuardMessage(action: string): string {
   );
 }
 
+function withoutToolReferences(
+  messages: EngineMessage[],
+  keep: (toolName: string) => boolean = () => false,
+): EngineMessage[] {
+  const dangling = (part: EngineContentPart) =>
+    part.type === "tool-result" &&
+    part.toolReferences?.some((name) => !keep(name));
+  return messages.map((message) =>
+    message.content.some(dangling)
+      ? {
+          ...message,
+          content: message.content.map((part) => {
+            if (part.type !== "tool-result" || !dangling(part)) return part;
+            const { toolReferences = [], ...rest } = part;
+            const kept = toolReferences.filter(keep);
+            return kept.length > 0 ? { ...rest, toolReferences: kept } : rest;
+          }),
+        }
+      : message,
+  );
+}
+
 function restrictAgentTeamsAfterSourceSweep(tools: EngineTool[]): EngineTool[] {
   return tools.map((tool) => {
     if (tool.name !== "agent-teams") return tool;
@@ -7715,7 +7829,7 @@ export async function confirmQueuedRunInterrupt(input: {
   return "pending";
 }
 
-export async function runAgentLoop(opts: {
+async function runAgentLoopInternal(opts: {
   engine: AgentEngine;
   model: string;
   systemPrompt: string;
@@ -7798,11 +7912,7 @@ export async function runAgentLoop(opts: {
   durableStepIdForToolCall?: (logicalStepId: string) => string;
   loadedSkillSlugs?: readonly string[];
   runSoftTimeoutMs?: number;
-  toolLimits?: {
-    timeoutMs?: number;
-    maxResultChars?: number;
-    hardMaxResultChars?: number;
-  };
+  toolLimits?: ToolLimits;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
@@ -7820,7 +7930,10 @@ export async function runAgentLoop(opts: {
   /** Unattended MCP runs require approval for every prepared write call. */
   requireWriteApproval?: boolean;
   processors?: Processor[];
+  lateOutcomes: Set<Promise<void>>;
 }): Promise<AgentLoopUsage> {
+  await loadAllLazyActions();
+  const { lateOutcomes } = opts;
   const {
     engine,
     systemPrompt: providedSystemPrompt,
@@ -7915,6 +8028,9 @@ export async function runAgentLoop(opts: {
     });
   };
   if (followUpRunId) send({ type: "suggestions", suggestions: [] });
+  if (engine.name === "builder") {
+    await ensureBuilderModelKnown(opts.model);
+  }
   let model = normalizeModelForEngine(engine, opts.model);
   let settlementCandidate = false;
   let settledEmptyFinal = false;
@@ -8044,6 +8160,12 @@ export async function runAgentLoop(opts: {
   const noteToolNeeded = (name: string) => {
     if (loadedToolNames.delete(name)) loadedToolNames.add(name);
   };
+  let providerToolCatalog: EngineTool[] | undefined;
+  let providerToolsByName = new Map<string, EngineTool>();
+  const setProviderToolCatalog = (catalog: EngineTool[]) => {
+    providerToolCatalog = catalog;
+    providerToolsByName = new Map(catalog.map((tool) => [tool.name, tool]));
+  };
   // `names` lead with what the model needs most. Below MAX_PROVIDER_TOOLS they
   // append in registry order, so the tools prefix of the prompt cache survives.
   // Past it the request keeps, in this order: tool-search and the follow-up
@@ -8053,23 +8175,46 @@ export async function runAgentLoop(opts: {
   // that still does not fit is returned as overflow and never becomes active,
   // so `activeTools` is exactly what the engine sends and nothing it dropped is
   // reported as loaded.
+  const deferredLoadedNames = new Set<string>();
   const expandActiveTools = (
     names: string[],
     pinned: ReadonlySet<string> = new Set(),
+    promote = false,
   ): { added: string[]; overflow: string[] } => {
     const requested = new Set(names);
     for (const name of requested) noteToolNeeded(name);
-    const wanted = [...requested].flatMap((name) => {
-      const tool = availableToolMap.get(name);
-      return tool &&
-        !activeToolNames.has(name) &&
-        !isUnavailableActionEntry(actions[name])
-        ? [tool]
-        : [];
-    });
     const added: string[] = [];
     const overflow: string[] = [];
-    if (wanted.length > 0) {
+    const deferLoads = providerToolCatalog !== undefined && !promote;
+    const loadedNames = deferLoads
+      ? activeToolNames
+      : providerToolCatalog
+        ? new Set(activeTools.map((tool) => tool.name))
+        : activeToolNames;
+    const wanted = [...requested].flatMap((name) => {
+      const tool = availableToolMap.get(name);
+      if (
+        !tool ||
+        loadedNames.has(name) ||
+        isUnavailableActionEntry(actions[name])
+      ) {
+        return [];
+      }
+      if (providerToolCatalog && !providerToolsByName.has(name)) {
+        overflow.push(name);
+        return [];
+      }
+      return [tool];
+    });
+    if (deferLoads) {
+      for (const tool of wanted) {
+        activeToolNames.add(tool.name);
+        deferredLoadedNames.add(tool.name);
+        loadedToolNames.add(tool.name);
+        added.push(tool.name);
+        expandedToolSchemaBytes += JSON.stringify(tool).length;
+      }
+    } else if (wanted.length > 0) {
       if (activeTools.length + wanted.length <= MAX_PROVIDER_TOOLS) {
         const wantedNames = new Set(wanted.map((tool) => tool.name));
         activeTools = [
@@ -8097,6 +8242,7 @@ export async function runAgentLoop(opts: {
       }
       activeToolNames.clear();
       for (const tool of activeTools) activeToolNames.add(tool.name);
+      for (const name of deferredLoadedNames) activeToolNames.add(name);
       for (const name of loadedToolNames) {
         if (!activeToolNames.has(name)) loadedToolNames.delete(name);
       }
@@ -8140,6 +8286,23 @@ export async function runAgentLoop(opts: {
         ". Load the ones you still need with tool-search `names`.",
       ),
     );
+  }
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => {
+    const eagerNames = new Set(activeTools.map((tool) => tool.name));
+    return [
+      ...activeTools,
+      ...candidates
+        .filter(
+          (tool) =>
+            !eagerNames.has(tool.name) &&
+            !isUnavailableActionEntry(actions[tool.name]),
+        )
+        .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
+        .map((tool) => ({ ...tool, deferLoading: true })),
+    ];
+  };
+  if (engine.name === "anthropic" && engine.supportedModels.includes(model)) {
+    setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
   // Each run resolves the caller's current tools, so a tool the conversation
   // already used or loaded can be gone now. Calls to it are told so rather
@@ -8585,6 +8748,18 @@ export async function runAgentLoop(opts: {
     toolCallCacheKey,
     normalizeToolErrorForBreaker,
   );
+  const maxToolFailureStreak = resolveToolFailureLimit(
+    opts.toolLimits?.maxFailureStreak,
+    MAX_TOOL_FAILURE_STREAK,
+  );
+  const maxIdenticalToolErrors = resolveToolFailureLimit(
+    opts.toolLimits?.maxIdenticalErrors,
+    MAX_IDENTICAL_TOOL_ERRORS,
+  );
+  const maxSameErrorAcrossArguments = resolveToolFailureLimit(
+    opts.toolLimits?.maxSameErrorAcrossArguments,
+    MAX_SAME_ERROR_ACROSS_ARGUMENTS,
+  );
   const toolFailureBudget = (name: string) => {
     const failures = failureStreaks.get(name) ?? 0;
     let equivalentFailures = 0;
@@ -8594,8 +8769,8 @@ export async function runAgentLoop(opts: {
     return {
       failures: Math.max(failures, equivalentFailures),
       remaining: Math.min(
-        MAX_TOOL_FAILURE_STREAK - failures,
-        MAX_SAME_ERROR_ACROSS_ARGUMENTS - equivalentFailures,
+        maxToolFailureStreak - failures,
+        maxSameErrorAcrossArguments - equivalentFailures,
       ),
     };
   };
@@ -8859,12 +9034,22 @@ export async function runAgentLoop(opts: {
             providerOptions.anthropic;
           providerOptions = { ...providerOptions, anthropic };
         }
-        const engineMessages = isAgentModelVisionCapable(
+        const visionMessages = isAgentModelVisionCapable(
           model,
           engine.capabilities.vision === true,
         )
           ? contextMessages
           : replaceImagesForModelWithoutVision(contextMessages, model);
+        const engineMessages =
+          loopBreakerCloseout || completingFollowUpSuggestions
+            ? withoutToolReferences(visionMessages)
+            : providerToolCatalog
+              ? withoutToolReferences(
+                  visionMessages,
+                  (name) =>
+                    providerToolsByName.get(name)?.deferLoading === true,
+                )
+              : visionMessages;
         const reasoningEffort = completingFollowUpSuggestions
           ? ("none" as const)
           : effectiveReasoningEffort;
@@ -8879,8 +9064,10 @@ export async function runAgentLoop(opts: {
             : completingFollowUpSuggestions
               ? [followUpSuggestionsTool]
               : sourceSweepDelegationGuardActive
-                ? restrictAgentTeamsAfterSourceSweep(activeTools)
-                : activeTools,
+                ? restrictAgentTeamsAfterSourceSweep(
+                    providerToolCatalog ?? activeTools,
+                  )
+                : (providerToolCatalog ?? activeTools),
           abortSignal: signal,
           maxOutputTokens: resolveMaxOutputTokensForEngine(
             engine.name,
@@ -9295,7 +9482,12 @@ export async function runAgentLoop(opts: {
           }
           throw new EngineError(
             "Conversation has grown too long. The agent tried to recover automatically but the context is still too large. You can continue in a new chat, or ask the agent to summarize the conversation and continue.",
-            { errorCode: "context_length_exceeded" },
+            {
+              errorCode: "context_length_exceeded",
+              ...(err instanceof EngineError
+                ? { requestId: err.requestId, requestShape: err.requestShape }
+                : {}),
+            },
           );
         }
         const retryAfterMs =
@@ -9686,7 +9878,41 @@ export async function runAgentLoop(opts: {
         followUpResults.length === 0 &&
         !isSignalAborted(signal) &&
         !writeReceiptGuard(turnReceipts(), receiptGuardRetried);
-      if (hasEmptyFinalResponse && !canSettleEmptyFinal) {
+      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
+      const finalResponseDraftText = collectTextParts(
+        assistantContentForHistory,
+      );
+      const receipts = turnReceipts();
+      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
+      if (
+        opts.finalResponseGuard &&
+        (!hasEmptyFinalResponse ||
+          canSettleEmptyFinal ||
+          (terminalStopReason === "end_turn" &&
+            toolResultHistory.length > 0 &&
+            !finalGuardKeptDraft.current))
+      ) {
+        try {
+          guard = await opts.finalResponseGuard({
+            messages,
+            ...(finalResponseGuardRequestText === undefined
+              ? {}
+              : { requestText: finalResponseGuardRequestText }),
+            runStartedAt: budgetStartedAt,
+            assistantContent: assistantContentForHistory,
+            text: finalResponseDraftText,
+            toolCalls: [...toolCallHistory],
+            toolResults: [...toolResultHistory],
+            receipts,
+            retryCount: finalGuardRetries,
+            executionMode: opts.executionMode ?? "act",
+          });
+        } catch (err) {
+          await send({ type: "clear" });
+          throw err;
+        }
+      }
+      if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
         completedFollowUpSuggestions = undefined;
         if (emptyFinalResponseRetries < EMPTY_FINAL_RESPONSE_RETRY_LIMIT) {
           emptyFinalResponseRetries += 1;
@@ -9757,31 +9983,6 @@ export async function runAgentLoop(opts: {
         break;
       }
 
-      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
-      const finalResponseDraftText = collectTextParts(
-        assistantContentForHistory,
-      );
-      const receipts = turnReceipts();
-      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
-      if (opts.finalResponseGuard) {
-        try {
-          guard = await opts.finalResponseGuard({
-            messages,
-            requestText: finalResponseGuardRequestText,
-            runStartedAt: budgetStartedAt,
-            assistantContent: assistantContentForHistory,
-            text: finalResponseDraftText,
-            toolCalls: [...toolCallHistory],
-            toolResults: [...toolResultHistory],
-            receipts,
-            retryCount: finalGuardRetries,
-            executionMode: opts.executionMode ?? "act",
-          });
-        } catch (err) {
-          send({ type: "clear" });
-          throw err;
-        }
-      }
       if (receiptGuard) {
         guard = guard
           ? mergeFinalResponseGuards(receiptGuard, guard)
@@ -9800,7 +10001,16 @@ export async function runAgentLoop(opts: {
             : Math.max(0, Math.min(3, Math.trunc(guard.maxRetries ?? 1)));
         if (finalGuardRetries < maxGuardRetries) {
           if (typeof guard !== "string" && guard.expandToolSurface) {
-            expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
+            expandActiveTools(
+              [...activeToolNames, ...availableToolMap.keys()],
+              undefined,
+              true,
+            );
+            if (providerToolCatalog) {
+              setProviderToolCatalog(
+                buildProviderToolCatalog(providerToolCatalog),
+              );
+            }
           }
           if (receiptGuard && receiptGuard.maxRetries > 0) {
             receiptGuardRetried = true;
@@ -9821,6 +10031,12 @@ export async function runAgentLoop(opts: {
               ? { type: "clear", allText: true }
               : { type: "clear" },
           );
+          await send({
+            type: "activity",
+            label:
+              (typeof guard !== "string" && guard.retryNotice) ||
+              DEFAULT_GUARD_RETRY_NOTICE,
+          });
           messages.push({
             role: "user",
             content: [
@@ -10238,6 +10454,18 @@ export async function runAgentLoop(opts: {
           ? directStop.message
           : permanentPreconditionRemedy(directStop?.message ?? sanitizedResult);
         if (permanentRemedy) {
+          if (
+            toolCall.name === "call-agent" &&
+            /\bssrf blocked\b/i.test(permanentRemedy)
+          ) {
+            requestedActionStop ??= {
+              message:
+                "The configured peer address was blocked by the server's network policy.",
+              errorCode: "peer_endpoint_blocked",
+              details: sanitizedResult,
+            };
+            return `${sanitizedResult} Do not retry this peer call during this turn.`;
+          }
           const reason = permanentPreconditionReason(
             toolCall.name,
             permanentRemedy,
@@ -10275,9 +10503,9 @@ export async function runAgentLoop(opts: {
         const anyArgsCount = (toolErrors.get(anyArgsKey) ?? 0) + 1;
         toolErrors.set(anyArgsKey, anyArgsCount);
         if (
-          failureCount >= MAX_TOOL_FAILURE_STREAK &&
-          count < MAX_IDENTICAL_TOOL_ERRORS &&
-          anyArgsCount < MAX_SAME_ERROR_ACROSS_ARGUMENTS
+          failureCount >= maxToolFailureStreak &&
+          count < maxIdenticalToolErrors &&
+          anyArgsCount < maxSameErrorAcrossArguments
         ) {
           requestedActionStop ??= repeatedToolFailureStop(
             toolCall.name,
@@ -10287,8 +10515,8 @@ export async function runAgentLoop(opts: {
           return sanitizedResult;
         }
         if (
-          count < MAX_IDENTICAL_TOOL_ERRORS &&
-          anyArgsCount >= MAX_SAME_ERROR_ACROSS_ARGUMENTS
+          count < maxIdenticalToolErrors &&
+          anyArgsCount >= maxSameErrorAcrossArguments
         ) {
           const result =
             `Stopped after ${anyArgsCount} attempts at ${toolCall.name} that all failed the same way ` +
@@ -10308,7 +10536,7 @@ export async function runAgentLoop(opts: {
           return result;
         }
 
-        if (count < MAX_IDENTICAL_TOOL_ERRORS) return sanitizedResult;
+        if (count < maxIdenticalToolErrors) return sanitizedResult;
         const result =
           `Stopped after ${count} identical errors from ${toolCall.name} with the same arguments. ` +
           `Last error: ${sanitizedResult}`;
@@ -10684,6 +10912,17 @@ export async function runAgentLoop(opts: {
           const approvalLabel = isPrivateCall()
             ? undefined
             : preparedCallApprovalLabel(actionEntry, intent, approvalContext);
+          const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
+          if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
+            sentApprovalTranscriptTexts.add(waitingMessage);
+            await send({
+              type: "text",
+              text:
+                opts.hasVisibleTurnText?.() || attemptHasText()
+                  ? `\n\n${waitingMessage}`
+                  : waitingMessage,
+            });
+          }
           await send({
             type: "tool_start",
             id: toolCall.id,
@@ -10731,7 +10970,7 @@ export async function runAgentLoop(opts: {
             `approved; do not retry it before then. Once approved, re-emit ` +
             `this exact call once so it can run, then summarize its result.`;
           requestedActionStop ??= {
-            message: `Waiting for your approval to run ${toolCall.name}.`,
+            message: waitingMessage,
             errorCode: "needs-approval",
           };
           const transcriptText = `Waiting for your approval to run ${toolCall.name}.`;
@@ -10742,10 +10981,6 @@ export async function runAgentLoop(opts: {
               text: transcriptText,
             });
             approvalTranscriptCallIds.add(toolCall.id);
-          }
-          if (!sentApprovalTranscriptTexts.has(transcriptText)) {
-            await send({ type: "text", text: transcriptText });
-            sentApprovalTranscriptTexts.add(transcriptText);
           }
           requestedActionStopTranscriptSent = true;
           await emitToolDone({
@@ -11421,6 +11656,12 @@ export async function runAgentLoop(opts: {
         input: liveToolInput as Record<string, string>,
       });
 
+      const lateOutcomeDecision = new AbortController();
+      const lateOutcomeReady = new Promise<void>((resolve) => {
+        lateOutcomeDecision.signal.addEventListener("abort", () => resolve(), {
+          once: true,
+        });
+      });
       try {
         const cacheKey =
           actionIsReadOnly && actionEntry.dedupe !== false
@@ -11497,6 +11738,9 @@ export async function runAgentLoop(opts: {
             ...(cachedResult.images?.length
               ? { images: cachedResult.images }
               : {}),
+            ...(providerToolCatalog && cachedResult.toolReferences?.length
+              ? { toolReferences: cachedResult.toolReferences }
+              : {}),
           };
         }
 
@@ -11548,6 +11792,7 @@ export async function runAgentLoop(opts: {
         let mcpApp:
           | import("../mcp-client/app-result.js").AgentMcpAppPayload
           | undefined;
+        let toolReferences: string[] | undefined;
         let toolResultImages:
           | import("./engine/types.js").EngineToolResultImagePart[]
           | undefined;
@@ -11692,6 +11937,7 @@ export async function runAgentLoop(opts: {
                 ...(actionUserEmail ? { userEmail: actionUserEmail } : {}),
                 ...(actionOrgId ? { orgId: actionOrgId } : {}),
                 ...(requestContext?.run ? { run: requestContext.run } : {}),
+                requestMemo: createRequestMemo(),
               },
               () =>
                 runWithDurableTurnToolScope(
@@ -11750,8 +11996,9 @@ export async function runAgentLoop(opts: {
             };
             const zombieLedgerPromise = actionPromise.then(
               async (zombieRaw: unknown) => {
+                lateOutcomes.add(zombieLedgerPromise);
                 try {
-                  await new Promise<void>((resolve) => setTimeout(resolve, 0));
+                  await lateOutcomeReady;
                   if (!toolResultLost) return;
                   // A call is recovered only when it may have written.
                   if (ranEffect({}).effect === "none") return;
@@ -11841,8 +12088,8 @@ export async function runAgentLoop(opts: {
                 }
               },
               async (error: unknown) => {
-                // Let the race record which rejection it actually handled.
-                await new Promise<void>((resolve) => setTimeout(resolve, 0));
+                lateOutcomes.add(zombieLedgerPromise);
+                await lateOutcomeReady;
                 if (
                   !actionRaceFailure ||
                   Object.is(actionRaceFailure.error, error) ||
@@ -11873,6 +12120,10 @@ export async function runAgentLoop(opts: {
                   "late-action-rejection",
                 );
               },
+            );
+            void zombieLedgerPromise.then(
+              () => lateOutcomes.delete(zombieLedgerPromise),
+              () => lateOutcomes.delete(zombieLedgerPromise),
             );
             void retainRequestDbPoolScope(zombieLedgerPromise);
           }
@@ -11958,6 +12209,12 @@ export async function runAgentLoop(opts: {
               toolNamesLoadedThisStep.has(name),
             );
             toolSearch = { matched, overflow, loadedThisStep };
+            if (providerToolCatalog) {
+              const referenced = [...new Set(matched)].filter(
+                (name) => providerToolsByName.get(name)?.deferLoading === true,
+              );
+              if (referenced.length > 0) toolReferences = referenced;
+            }
             if (matched.length > 0) {
               resultForAgent = withLoadedToolNames(
                 rawForAgent as Record<string, unknown>,
@@ -12035,7 +12292,7 @@ export async function runAgentLoop(opts: {
                 overflow.length > shown.length
                   ? `, and ${overflow.length - shown.length} more`
                   : "";
-              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
+              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${providerToolCatalog ? MAX_DEFERRED_PROVIDER_TOOLS : MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
               // A repeated search's own message says its matches are
               // available, which these are not.
               result =
@@ -12244,6 +12501,7 @@ export async function runAgentLoop(opts: {
           executionStepFinalizationAttempted = false;
           executionStepOutcomeRecorded = true;
         }
+        lateOutcomeDecision.abort();
 
         toolDonePersistenceFailed = true;
         unknownOutcomeCause = toolResultLost
@@ -12301,6 +12559,7 @@ export async function runAgentLoop(opts: {
             readOnlyToolResultCache.set(cacheKey, {
               content: result,
               ...(toolResultImages?.length ? { images: toolResultImages } : {}),
+              ...(toolReferences ? { toolReferences } : {}),
             });
           }
         }
@@ -12314,8 +12573,10 @@ export async function runAgentLoop(opts: {
           ...(!isError && toolResultImages && toolResultImages.length > 0
             ? { images: toolResultImages }
             : {}),
+          ...(!isError && toolReferences ? { toolReferences } : {}),
         };
       } finally {
+        lateOutcomeDecision.abort();
         if (!toolDoneEmitted && !toolDonePersistenceFailed) {
           const result = `Error running ${toolCall.name}: tool execution ended before returning a result.`;
           unknownOutcomeCause = "interruption";
@@ -12690,6 +12951,34 @@ export async function runAgentLoop(opts: {
   return usage;
 }
 
+export async function runAgentLoop(
+  opts: Omit<Parameters<typeof runAgentLoopInternal>[0], "lateOutcomes">,
+): Promise<AgentLoopUsage> {
+  const lateOutcomes = new Set<Promise<void>>();
+  try {
+    return await runAgentLoopInternal({ ...opts, lateOutcomes });
+  } finally {
+    await Promise.resolve();
+    if (lateOutcomes.size > 0) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const lateWait = { timedOut: false };
+      const deadline = new Promise<void>((resolve) => {
+        timer = setTimeout(() => {
+          lateWait.timedOut = true;
+          resolve();
+        }, 1_000);
+      });
+      try {
+        while (!lateWait.timedOut && lateOutcomes.size > 0) {
+          await Promise.race([Promise.allSettled([...lateOutcomes]), deadline]);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
+}
+
 function backgroundChatProgressRunId(turnId: string): string {
   const normalized = turnId
     .trim()
@@ -12939,12 +13228,29 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     typeof opts.maxContinuations === "number" && opts.maxContinuations > 0
       ? opts.maxContinuations
       : MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT;
+  const gatewayTimeoutAttemptLimit = Math.min(
+    maxContinuations,
+    MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS,
+  );
 
   const historyPrivacyState = opts.historyPrivacyState ?? { private: false };
   const finalGuardKeptDraft: FinalGuardKeptDraft =
     opts.finalGuardKeptDraft ?? {};
   const localTurnEvents: AgentChatEvent[] = [];
   let continuationReason: AgentLoopContinuationReason | undefined;
+  let consecutiveGatewayTimeoutAttempts = 0;
+  let recordedGatewayTimeoutThisAttempt = false;
+  const setContinuationReason = (reason: AgentLoopContinuationReason) => {
+    continuationReason = reason;
+    if (reason !== "gateway_timeout") {
+      consecutiveGatewayTimeoutAttempts = 0;
+      recordedGatewayTimeoutThisAttempt = false;
+      return;
+    }
+    if (recordedGatewayTimeoutThisAttempt) return;
+    consecutiveGatewayTimeoutAttempts++;
+    recordedGatewayTimeoutThisAttempt = true;
+  };
   const send = createHistoryPrivacySender(
     opts.actions,
     (event) => {
@@ -12953,7 +13259,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
         event.type === "auto_continue" &&
         isAgentLoopContinuationReason(event.reason)
       ) {
-        continuationReason = event.reason;
+        setContinuationReason(event.reason);
         return;
       }
       opts.send(event);
@@ -12964,11 +13270,14 @@ export async function runAgentLoopWithMainChatInternalContinuations(
   let lastAttemptWasUnfinishedContinuation = false;
   for (
     let attempt = 0;
-    !opts.signal.aborted && attempt < maxContinuations;
+    !opts.signal.aborted &&
+    attempt < maxContinuations &&
+    consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit;
     attempt++
   ) {
     lastAttemptWasUnfinishedContinuation = false;
     continuationReason = undefined;
+    recordedGatewayTimeoutThisAttempt = false;
     const attemptStartIndex = localTurnEvents.length;
 
     try {
@@ -13044,7 +13353,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       ) {
         throw err;
       }
-      continuationReason = continuationReasonForResumableError(err);
+      setContinuationReason(continuationReasonForResumableError(err));
     }
 
     if (!continuationReason || opts.signal.aborted) {
@@ -13052,14 +13361,24 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     }
 
     lastAttemptWasUnfinishedContinuation = true;
+    const attemptEvents = localTurnEvents.slice(attemptStartIndex);
+    if (
+      continuationReason === "gateway_timeout" &&
+      (turnHasVisibleText(attemptEvents) ||
+        attemptEvents.some(
+          (event) => event.type === "tool_done" && event.isError !== true,
+        ))
+    ) {
+      consecutiveGatewayTimeoutAttempts = 0;
+    }
     await clearUnseenDraft(localTurnEvents, opts.send, true);
     if (
       continuationReason === "gateway_timeout" &&
-      attempt + 1 < maxContinuations
+      consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit
     ) {
       send({
         type: "activity",
-        label: `Model did not respond — retrying (${attempt + 2}/${maxContinuations})`,
+        label: `Model did not respond — retrying (${consecutiveGatewayTimeoutAttempts + 1}/${gatewayTimeoutAttemptLimit})`,
       });
     }
     appendContinuationCheckpoint(
@@ -13081,7 +13400,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       dispatchedModelCalls,
       hasVisibleText: turnHasVisibleText(localTurnEvents),
       hasSuccessfulToolOutput: producedToolOutput,
-      reason: "continuation_limit",
+      reason:
+        consecutiveGatewayTimeoutAttempts >= gatewayTimeoutAttemptLimit
+          ? "gateway_timeout"
+          : "continuation_limit",
     });
     try {
       opts.onOutcome?.({
@@ -13095,6 +13417,20 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       // coercion-ok: outcome observers cannot change run completion.
       // Outcome observers are telemetry/protocol adapters and cannot alter the run.
     }
+    const completedTools: string[] = [];
+    const failedTools: string[] = [];
+    for (const event of localTurnEvents) {
+      if (event.type !== "tool_done") continue;
+      (event.isError === true ? failedTools : completedTools).push(event.tool);
+    }
+    await send({
+      type: "text",
+      text: stoppedRunSummary({
+        completedTools,
+        failedTools,
+        reason: failure.message,
+      }),
+    });
     throw new IncompleteAgentRunError(failure, usage);
   }
   return usage;
@@ -15185,11 +15521,13 @@ export function createProductionAgentHandler(
       mutableBody[AGENT_CHAT_BROWSER_SESSION_ID_FIELD] =
         getRequestContext()?.browserSessionId ?? null;
       const requestContext = getRequestContext();
+      const locale = getRequestLocale();
       mutableBody[AGENT_CHAT_REQUEST_CONTEXT_FIELD] = {
         requestOrigin: requestContext?.requestOrigin ?? null,
         ...(requestContext?.timezone
           ? { timezone: requestContext.timezone }
           : {}),
+        ...(locale ? { locale } : {}),
         isLoopbackRequest:
           !dispatchToBackground && requestContext?.isLoopbackRequest === true,
         isDirectLoopbackRequest:
@@ -16602,10 +16940,30 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    if (isAnStudioChatEngine(engine) && ownerEmail) {
+      await getAnStudioChatHooks()?.assertWithinLimits({
+        email: ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
+    }
     workerStep("engine_done");
 
+    const appliedSkillContents =
+      await resolveAppliedSkillContents(requestReferences);
+    const skillRunSettings = mergeSkillRunSettings(
+      [...appliedSkillContents.values()].map((content) =>
+        content ? parseSkillFrontmatter(content) : {},
+      ),
+    );
+    const skillModel = resolveSkillModelForEngine(
+      engine,
+      skillRunSettings.model,
+    );
+    const skillEffort = skillRunSettings.effort;
+    const turnRequestModel = skillModel ?? requestModel;
+
     workerStep("model_start");
-    const requestModelIsExplicit = isConcreteModelSelection(requestModel);
+    const requestModelIsExplicit = isConcreteModelSelection(turnRequestModel);
     const configuredModelIsExplicit = isConcreteModelSelection(configuredModel);
     const storedModel =
       !requestModelIsExplicit && !configuredModelIsExplicit
@@ -16614,13 +16972,16 @@ export function createProductionAgentHandler(
     const modelSelection = await applyUncheckedDefaultModelReplacement(
       engine,
       resolveAgentModelSelection({
-        requestModel,
+        requestModel: turnRequestModel,
         configuredModel,
         storedModel,
         defaultModel: engine.defaultModel,
       }),
     );
     workerStep("model_done");
+    if (engine.name === "builder") {
+      await ensureBuilderModelKnown(modelSelection.model);
+    }
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -16685,7 +17046,7 @@ export function createProductionAgentHandler(
     // block this one. Durable chat workers re-enter here and must resolve the
     // same arm from the same request, so no background-worker check goes here.
     const hostedModelExperiment =
-      modelSelectionSource !== "experiment"
+      modelSelectionSource !== "experiment" && !skillModel && !skillEffort
         ? resolveHostedModelExperiment({
             enabled: isHostedModelExperimentEnabled({
               setting: getAppConfig().observability.hostedModelExperiment,
@@ -16716,7 +17077,8 @@ export function createProductionAgentHandler(
 
     const reasoningEffort = resolveAgentRequestReasoningEffort({
       model: effectiveModel,
-      requestEffort: hostedModelExperiment?.effort ?? requestEffort,
+      requestEffort:
+        skillEffort ?? hostedModelExperiment?.effort ?? requestEffort,
       configuredEffort: options.reasoningEffort,
     });
     const modelSupportsVision = isAgentModelVisionCapable(
@@ -16802,6 +17164,10 @@ export function createProductionAgentHandler(
       if (ownerEmail && !promptRunContext.owner) {
         promptRunContext.owner = ownerEmail;
       }
+      promptRunContext.contextLeaveOut = await loadLeaveOutForRun(
+        ownerEmail,
+        threadId,
+      );
     }
 
     const isChainedBackgroundContinuation =
@@ -16958,7 +17324,10 @@ export function createProductionAgentHandler(
       "\n\n",
     );
     const enrichedMessageThunk = () =>
-      enrichMessage(integrationMessage, requestReferences);
+      enrichMessage(integrationMessage, requestReferences, {
+        skillContents: appliedSkillContents,
+        skillArguments: requestMessage,
+      });
     const loopSettingsThunk = () =>
       readAgentLoopSettings({
         userEmail: ownerEmail ?? getRequestUserEmail() ?? null,
@@ -17470,7 +17839,7 @@ export function createProductionAgentHandler(
       requestMode === "plan"
         ? createPlanModeActionRegistry(surfacedRequestActions)
         : surfacedRequestActions;
-    const requestActions = await filterActionsForAgentDiscovery(
+    const discoverableActions = await filterActionsForAgentDiscovery(
       surfacedActionRegistry,
       {
         caller: "tool",
@@ -17478,6 +17847,10 @@ export function createProductionAgentHandler(
         orgId: getRequestOrgId() ?? null,
         appId: options.appId,
       },
+    );
+    const requestActions = withoutSkillDisallowedActions(
+      discoverableActions,
+      skillRunSettings.disallowedTools,
     );
     const availableRequestTools = getEngineTools(requestActions);
     const initialRequestTools = shouldFilterInitialRequestTools
@@ -17695,6 +18068,7 @@ export function createProductionAgentHandler(
               threadId,
               refusedRunId: setupResumeOfRunId,
               turnId: effectiveTurnId,
+              allowSameTurnReentry: false,
             })
           : undefined;
       prepCleanup.setupResumeClaim = setupResumeClaim;
@@ -17730,7 +18104,7 @@ export function createProductionAgentHandler(
             Boolean(requestTurnId.trim()) &&
             !approvedToolCallsForExecution,
           dispatchMode: dispatchToBackground
-            ? "background"
+            ? "background-preparing"
             : foregroundSelfChainEligible
               ? "foreground-self-chain"
               : "foreground",
@@ -18115,16 +18489,50 @@ export function createProductionAgentHandler(
           return { earlyResponse: stream };
         }
       } catch (error) {
+        const { QueuedSubmissionAdmissionError } =
+          await import("../chat-threads/store.js");
+        const admissionError =
+          error instanceof QueuedSubmissionAdmissionError &&
+          (error.code === "queued_message_id_conflict" ||
+            error.code === "queued_message_id_terminal")
+            ? error
+            : null;
         if (runRowState.foregroundInserted) {
-          const terminalized = await updateRunStatusIfRunning(runId, "errored");
-          if (terminalized) {
-            await setRunTerminalReason(runId, "run_preparation_failed");
-            await setRunError(
+          if (admissionError) {
+            await updateRunTerminalStateIfRunning(runId, {
+              status: "errored",
+              terminalReason: `error:${admissionError.code}`,
+              errorCode: admissionError.code,
+              errorDetail: admissionError.message,
+            });
+          } else {
+            const terminalized = await updateRunStatusIfRunning(
               runId,
-              "run_preparation_failed",
-              error instanceof Error ? error.message : String(error),
+              "errored",
             );
+            if (terminalized) {
+              await setRunTerminalReason(runId, "run_preparation_failed");
+              await setRunError(
+                runId,
+                "run_preparation_failed",
+                error instanceof Error ? error.message : String(error),
+              );
+            }
           }
+        }
+        await setupResumeClaim?.release();
+        if (admissionError) {
+          setResponseStatus(event, 409);
+          return {
+            earlyResponse: {
+              error:
+                admissionError.code === "queued_message_id_conflict"
+                  ? "This message ID was already used for a different submission"
+                  : "This message ID is no longer available for submission",
+              code: admissionError.code,
+              retryable: false,
+            },
+          };
         }
         throw error;
       }
@@ -18164,6 +18572,17 @@ export function createProductionAgentHandler(
       ) {
         await markRunAborted(runId, "user");
         return { earlyResponse: { ok: true, stopped: true } };
+      }
+
+      if (runRowState.foregroundInserted) {
+        prepCleanup.dispatchMayOwnRun = true;
+        if (!(await publishPreparedBackgroundRun(runId))) {
+          prepCleanup.dispatchMayOwnRun = false;
+          if (await isTurnAborted(effectiveThreadId, effectiveTurnId)) {
+            return { earlyResponse: { ok: true, stopped: true } };
+          }
+          throw new Error("Prepared background run no longer holds its slot");
+        }
       }
 
       let dispatched = false;
@@ -18717,6 +19136,16 @@ export function createProductionAgentHandler(
           send({ type: "auto_continue", reason: "run_timeout" });
           return;
         }
+
+        await setRunModel(runId, effectiveModel);
+        await rawSend({
+          type: "rich_event",
+          event: {
+            namespace: "agent-native",
+            name: "run-model",
+            data: { effectiveModel },
+          } satisfies AgentChatRunModelEvent,
+        });
 
         send({
           type: "activity",
@@ -19428,6 +19857,21 @@ export function createProductionAgentHandler(
           } catch {
             // Usage recording failed — don't break the run
           }
+          if (isAnStudioChatEngine(engine) && ownerEmail) {
+            if (turnUsage.builderCreditsUsed != null) {
+              await getAnStudioChatHooks()
+                ?.recordCredits(
+                  { email: ownerEmail, orgId: getRequestOrgId() ?? null },
+                  turnUsage.builderCreditsUsed,
+                )
+                .catch((error: unknown) =>
+                  console.error(
+                    "[agent-native] AN Studio chat credits not recorded",
+                    error,
+                  ),
+                );
+            }
+          }
         }
       },
       handleRunComplete,
@@ -19496,6 +19940,7 @@ export function createProductionAgentHandler(
   return defineEventHandler(async (event) => {
     const prepCleanup: PrepCleanupState = { runStarted: false };
     try {
+      await loadAllLazyActions();
       return await handleAgentChatEvent(event, prepCleanup);
     } catch (error) {
       if (
@@ -19528,13 +19973,15 @@ export function createProductionAgentHandler(
           );
         }
       }
-      try {
-        await prepCleanup.setupResumeClaim?.release();
-      } catch (releaseErr) {
-        console.warn(
-          "[agent-chat] failed to release setup resume claim:",
-          releaseErr,
-        );
+      if (!prepCleanup.runStarted && !prepCleanup.dispatchMayOwnRun) {
+        try {
+          await prepCleanup.setupResumeClaim?.release();
+        } catch (releaseErr) {
+          console.warn(
+            "[agent-chat] failed to release setup resume claim:",
+            releaseErr,
+          );
+        }
       }
       throw error;
     }

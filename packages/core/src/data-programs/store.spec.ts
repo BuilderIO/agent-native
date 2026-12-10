@@ -33,6 +33,7 @@ function makeClient(
 }
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => sharedClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: <T>(fn: () => Promise<T>) => fn(),
@@ -50,7 +51,7 @@ vi.mock("../sharing/registry.js", async () => {
 });
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   drizzleDb = drizzle(pglite.db);
   sharedClient = makeClient(pglite);
 });

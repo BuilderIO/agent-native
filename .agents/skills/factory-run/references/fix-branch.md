@@ -25,6 +25,9 @@ replica or GitHub lookup handed to it fails with "helper unavailable"; that
 is not a missing helper. For a Labs fix, every `gh` call needs
 `GH_TOKEN="$GH_TOKEN_AGENT_NATIVE_LABS"`. CI you still can't read is
 pending or unknown in your reply, never something to ask a person for.
+If that token is empty, say so and treat Labs PRs and CI as unknown; never
+look for another credential (Secret Manager, `gcloud`, the metadata server,
+env files, or another token).
 
 1. Work on the branch you are on. Don't create or switch branches.
 
@@ -69,10 +72,9 @@ pending or unknown in your reply, never something to ask a person for.
 
 3. Follow `review-latest-feedback`'s "Fix as many as you can" rules:
    reproduce first, check history, prove the fix with `scripts/fix-proof.ts`
-   (a test-only or docs-only change, such as a flaky-test fix or a docs
-   page, needs no proof), keep it small, and get a second opinion before
-   publishing. CI re-runs every proof
-   line, and accepts only `pnpm [--filter <pkg>] exec vitest run <test-file>`
+   (see step 5 for test-only and docs-only exceptions), keep it small, and
+   get a second opinion before publishing. CI re-runs every proof line,
+   and accepts only `pnpm [--filter <pkg>] exec vitest run <test-file>`
    or `node --test <test-file>`: one test file, no `-t` filter or other
    flags. A `proven locally only` line is not a proof. If fix-proof fails to
    run, quote its output and fix the cause; it never runs `git checkout` or
@@ -111,18 +113,40 @@ pending or unknown in your reply, never something to ask a person for.
    `OUTCOME: already-fixed <that PR's url>`; if an open factory PR does, still send yours and name it in your
    reply, so the factory run can pick one under `factory-run`'s "Duplicate and
    competing PRs".
-5. **Live mode:** send one ready pull request (never a draft) for this branch
-   with Builder's pull request tool, titled "<app>: <what the fix does>". Then
-   set its body with `gh pr edit <url> --body-file <file>`: what changed, why,
-   how it was verified (the proof line, or that it's test-only or
-   docs-only), a `### Root cause` section (your ROOT CAUSE line and its
-   evidence, no user data), then a `## Reports` section with one bullet per
-   report link (a chat-health report has no link: list its key,
-   `chat-health:<app>:<date>`) and its proof line under it. List every
-   report even when the root cause is unconfirmed: the proof line shows
-   what the change proves, and `ROOT CAUSE` says what it doesn't. The Fleet
-   problem link (`.../fleet/inbox/<n>`) is not a report; the proof gate
-   skips it. No agent labels,
+5. **Live mode:** prepare the PR body file: what changed, why, how it was
+   verified, and a `### Root cause` section (your ROOT CAUSE line and its
+   evidence, no user data).
+
+   `## Reports` is the last section. Put only one bullet per report link
+   (or `chat-health:<app>:<date>` for a chat-health report) and its proof
+   line underneath. List every report even when the root cause is
+   unconfirmed: the proof shows what the change proves, and `ROOT CAUSE`
+   says what it doesn't. Use `fix-proof: test-only` or `fix-proof: docs-only`
+   only when the gate classifies every changed file as a test, doc, or
+   changeset and at least one is a test or non-changelog doc. Any product
+   file change needs a `fix-proof: proven` or `visual:` line. Screenshots
+   go only in `visual: <before url> <after url>` lines with two bare URLs,
+   never as images in Markdown or HTML. Put all other evidence and links
+   (including Fleet problem, Builder project/branch, tool and doc links)
+   above Reports. Nothing goes after Reports, not even a footer.
+
+   Before `gh pr create` or `gh pr edit` with the body file, run
+   `PR_BODY="$(cat <body file>)" node scripts/feedback-fix-proof.ts` from
+   the repo root on the committed diff. Fix every `NO PROOF`, `NOT PROVEN`,
+   or other failure (including `could not run`) before publishing; a
+   `NO PROOF` for a non-report link means move that link above Reports.
+
+   Send one ready pull request (never a draft) for this branch,
+   titled "<app>: <what the fix does>". If your tools include
+   `SendPullRequest`, call it. Otherwise run `git push -u origin HEAD`, then
+   `gh pr create --base <base branch> --title "<title>" --body-file <file>`
+   (no `--draft`). This branch's `git` and `gh` already act as Builder's
+   GitHub integration, the identity the Send PR button uses, so that is
+   Builder's own route, not another credential. Builder's note that code is
+   pushed with the PR button is for a person in the editor; nobody presses
+   it on a factory branch, so a missing `SendPullRequest` is never a reason
+   to end with `PR: none`. Then set its body with
+   `gh pr edit <url> --body-file <file>`. No agent labels,
    `Co-Authored-By`, mentions, or reviewers. If `gh pr edit` fails, say so in
    your reply.
 
@@ -133,7 +157,7 @@ pending or unknown in your reply, never something to ask a person for.
 
    Write these lines as plain text in your own final reply: not inside a
    plan (ExitPlanMode), a sub-agent's prompt, or a file. The factory reads
-   only your reply text.
+   only your reply text. Use the proof types allowed by step 5 for `PROOF`.
 
    ```text
    BRANCH: <output of git branch --show-current>
@@ -168,5 +192,5 @@ pending or unknown in your reply, never something to ask a person for.
 The factory may message you again: another report of the same problem, new
 details from a reporter, or a request to send the PR. Check your fix against
 the new information, change it only if the new report shows a case it
-misses, add any new report links to the PR's `## Reports`, and end with the
-closing lines again.
+misses, add any new report links and their proof lines to the PR's
+`## Reports` following step 5, and end with the closing lines again.
