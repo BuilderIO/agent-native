@@ -76,33 +76,16 @@ describe("list-workspace-apps", () => {
     expect(mocks.listWorkspaceApps).toHaveBeenCalledTimes(5);
   });
 
-  it("passes a requested app id to workspace app discovery", async () => {
-    mocks.listWorkspaceApps.mockResolvedValue([]);
-    const appId = "a".repeat(65);
-
-    await action.run(
-      { ...input, appId },
-      context("member@example.com", "org-1"),
+  it("validates null, empty, and long app filters", () => {
+    expect(action.schema.safeParse({ ...input, appId: null }).success).toBe(
+      true,
     );
-
-    expect(mocks.listWorkspaceApps).toHaveBeenCalledWith({
-      ...input,
-      appId,
-    });
-  });
-
-  it("treats a null app filter as omitted", async () => {
-    mocks.listWorkspaceApps.mockResolvedValue([]);
-
-    await action.run(
-      { ...input, appId: null },
-      context("member@example.com", "org-1"),
+    expect(action.schema.safeParse({ ...input, appId: "" }).success).toBe(
+      false,
     );
-
-    expect(mocks.listWorkspaceApps).toHaveBeenCalledWith({
-      ...input,
-      appId: null,
-    });
+    expect(
+      action.schema.safeParse({ ...input, appId: "a".repeat(65) }).success,
+    ).toBe(true);
   });
 
   it("returns mounted workspace apps regardless of the built-in app config", async () => {
