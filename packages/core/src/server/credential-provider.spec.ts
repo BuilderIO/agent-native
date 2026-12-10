@@ -2377,7 +2377,7 @@ describe("resolveSecret (generic)", () => {
       mockGetRequestUserEmail.mockReturnValue(`integration@${platform}`);
       mockGetRequestContext.mockReturnValue({
         isIntegrationCaller: true,
-        integrationTaskPlatform: platform,
+        integrationReplyPlatform: platform,
       });
       expect(await resolveSecret(key)).toBe(`fake-deploy-${key}`);
 
@@ -2454,7 +2454,7 @@ describe("resolveSecret (generic)", () => {
     mockGetRequestOrgId.mockReturnValue(undefined);
     mockGetRequestContext.mockReturnValue({
       isIntegrationCaller: true,
-      integrationTaskPlatform: "telegram",
+      integrationReplyPlatform: "telegram",
     });
     expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
   });
@@ -2469,7 +2469,7 @@ describe("resolveSecret (generic)", () => {
 
     mockGetRequestContext.mockReturnValue({
       isIntegrationCaller: true,
-      integrationTaskPlatform: "whatsapp",
+      integrationReplyPlatform: "whatsapp",
     });
     expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
   });
@@ -2493,7 +2493,7 @@ describe("resolveSecret (generic)", () => {
     expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
 
     mockGetRequestContext.mockReturnValue({
-      integrationTaskPlatform: "telegram",
+      integrationReplyPlatform: "telegram",
     });
     expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
   });

@@ -32,6 +32,7 @@ vi.mock("../../db/client.js", async (importOriginal) => ({
 
 import { resolveSecret } from "../../server/credential-provider.js";
 import { runWithRequestContext } from "../../server/request-context.js";
+import { withBotReplyCredentials } from "../bot-reply-credentials.js";
 import {
   clearMicrosoftTeamsAccessTokenCache,
   microsoftTeamsAdapter,
@@ -103,7 +104,7 @@ function asIntegrationRun<T>(platform: string, fn: () => Promise<T>) {
     {
       userEmail: `integration@${platform}`,
       isIntegrationCaller: true,
-      integrationTaskPlatform: platform,
+      integrationReplyPlatform: platform,
     },
     fn,
   );
@@ -132,7 +133,7 @@ describe("replies use bot credentials set as environment variables in production
       {
         userEmail: "linked-member@example.test",
         isIntegrationCaller: true,
-        integrationTaskPlatform: "telegram",
+        integrationReplyPlatform: "telegram",
         integration: {
           taskId: "task-1",
           incoming: {
@@ -286,6 +287,110 @@ describe("the deployed bot belongs to the organization that owns the integration
     expect(urls.some((url) => url.includes("api.telegram.org"))).toBe(true);
     expect(urls.some((url) => url.includes("graph.facebook.com"))).toBe(true);
     expect(urls.some((url) => url.includes("/v3/conversations/"))).toBe(true);
+  });
+});
+
+describe("in a bot turn, only the bot's reply gets the deployed bot credentials", () => {
+  const telegramIncoming = {
+    platform: "telegram",
+    externalThreadId: "chat:1",
+    text: "hi",
+    senderId: "2",
+    timestamp: 1,
+    platformContext: { chatId: 1 },
+  };
+
+  function inBotTurn<T>(fn: () => Promise<T>) {
+    return runWithRequestContext(
+      {
+        userEmail: "linked-member@example.test",
+        isIntegrationCaller: true,
+        integration: { taskId: "task-1", incoming: telegramIncoming },
+      },
+      fn,
+    );
+  }
+
+  it("sends each bot's reply through the adapter the task processor wraps", async () => {
+    await inBotTurn(() =>
+      withBotReplyCredentials(telegramAdapter(), "telegram").sendResponse(
+        { text: "hello", platformContext: {} },
+        telegramIncoming,
+      ),
+    );
+    await inBotTurn(() =>
+      withBotReplyCredentials(whatsappAdapter(), "whatsapp").sendResponse(
+        { text: "hello", platformContext: {} },
+        {
+          platform: "whatsapp",
+          externalThreadId: "15551234567",
+          text: "hi",
+          senderId: "15551234567",
+          timestamp: 1,
+          platformContext: {},
+        },
+      ),
+    );
+    await expect(
+      inBotTurn(() =>
+        withBotReplyCredentials(
+          microsoftTeamsAdapter(),
+          "microsoft-teams",
+        ).sendResponse(
+          { text: "hello", platformContext: {} },
+          teamsReplyContext(),
+        ),
+      ),
+    ).resolves.toEqual({ status: "delivered" });
+    expect(urls.some((url) => url.includes("api.telegram.org"))).toBe(true);
+    expect(urls.some((url) => url.includes("graph.facebook.com"))).toBe(true);
+    expect(urls.some((url) => url.includes("/v3/conversations/"))).toBe(true);
+  });
+
+  it("does not let a tool in the turn send through the deployed Telegram bot", async () => {
+    const toolAdapter = telegramAdapter();
+    const send = toolAdapter.sendMessageToTarget;
+    if (!send) throw new Error("the Telegram adapter cannot send to a target");
+    await expect(
+      inBotTurn(() =>
+        send.call(
+          toolAdapter,
+          { text: "hello", platformContext: {} },
+          { destination: "999" },
+        ),
+      ),
+    ).rejects.toThrow("TELEGRAM_BOT_TOKEN not configured");
+
+    const wrapped = withBotReplyCredentials(telegramAdapter(), "telegram");
+    await expect(
+      inBotTurn(async () => {
+        if (!wrapped.sendMessageToTarget) {
+          throw new Error("the Telegram adapter cannot send to a target");
+        }
+        await wrapped.sendMessageToTarget(
+          { text: "hello", platformContext: {} },
+          { destination: "999" },
+        );
+      }),
+    ).rejects.toThrow("TELEGRAM_BOT_TOKEN not configured");
+    expect(urls.some((url) => url.includes("api.telegram.org"))).toBe(false);
+  });
+
+  it("does not let a reply for one platform use another platform's bot", async () => {
+    await inBotTurn(() =>
+      withBotReplyCredentials(whatsappAdapter(), "telegram").sendResponse(
+        { text: "hello", platformContext: {} },
+        {
+          platform: "whatsapp",
+          externalThreadId: "15551234567",
+          text: "hi",
+          senderId: "15551234567",
+          timestamp: 1,
+          platformContext: {},
+        },
+      ),
+    );
+    expect(urls.some((url) => url.includes("graph.facebook.com"))).toBe(false);
   });
 });
 

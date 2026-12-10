@@ -313,14 +313,14 @@ function messagingBotPlatformForKey(key: string | undefined) {
   return key ? MESSAGING_BOT_DEPLOY_CREDENTIAL_PLATFORMS.get(key) : undefined;
 }
 
-function isMessagingBotIntegrationRun(key: string | undefined): boolean {
+function isMessagingBotReplyDelivery(key: string | undefined): boolean {
   const platform = messagingBotPlatformForKey(key);
   const requestContext = getRequestContext();
   return (
     !!platform &&
     !isHostedWorkspaceRuntime() &&
     requestContext?.isIntegrationCaller === true &&
-    requestContext.integrationTaskPlatform === platform
+    requestContext.integrationReplyPlatform === platform
   );
 }
 
@@ -379,7 +379,7 @@ export function canUseDeployCredentialFallbackForRequest(
   const email = getRequestUserEmail();
   if (!email) return true;
   if (isAppProvidedDeployCredentialKey(key)) return true;
-  if (isMessagingBotIntegrationRun(key)) return true;
+  if (isMessagingBotReplyDelivery(key)) return true;
   if (isHostedWorkspaceRuntime()) return false;
   if (!isProductionLikeRuntime()) return true;
   return isLocalDatabase();

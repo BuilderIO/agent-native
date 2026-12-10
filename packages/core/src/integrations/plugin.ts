@@ -78,6 +78,7 @@ import { microsoftTeamsAdapter } from "./adapters/microsoft-teams.js";
 import { slackAdapter } from "./adapters/slack.js";
 import { telegramAdapter } from "./adapters/telegram.js";
 import { whatsappAdapter } from "./adapters/whatsapp.js";
+import { withBotReplyCredentials } from "./bot-reply-credentials.js";
 import {
   createComputerApprovalRequest,
   decideComputerApproval,
@@ -2330,12 +2331,16 @@ export function createIntegrationsPlugin(
             setResponseStatus(event, 200);
             return { ok: true, taskId };
           }
-          const adapter = adapterMap.get(task.platform);
-          if (!adapter) {
+          const registeredAdapter = adapterMap.get(task.platform);
+          if (!registeredAdapter) {
             await markTaskFailed(taskId, `Unknown platform: ${task.platform}`);
             setResponseStatus(event, 404);
             return { error: "Unknown platform" };
           }
+          const adapter = withBotReplyCredentials(
+            registeredAdapter,
+            task.platform,
+          );
           const principalType =
             taskPayload.kind === "system-notice"
               ? "service"
@@ -2358,7 +2363,6 @@ export function createIntegrationsPlugin(
               userEmail: task.ownerEmail,
               ...integrationRequestContext(requestScope),
               isIntegrationCaller: true,
-              integrationTaskPlatform: task.platform,
             },
             async () => {
               if (

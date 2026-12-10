@@ -75,6 +75,7 @@ import {
   clearIntegrationAwaitingInput,
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
+import { withBotReplyCredentials } from "./bot-reply-credentials.js";
 import {
   claimIntegrationCampaignDeliveryForTask,
   claimIntegrationCampaign,
@@ -549,14 +550,17 @@ export async function processIntegrationTask(
   const orgScope =
     parsed.orgScope ??
     (task.orgId === null && principalType === "user" ? "personal" : undefined);
+  const replyOptions = {
+    ...options,
+    adapter: withBotReplyCredentials(options.adapter, task.platform),
+  };
 
   if (!campaignOptions?.continuationInvocation) {
     await recordInboundIntegrationAudit(task, parsed.incoming);
   }
 
-  return processIncomingMessage(parsed.incoming, options, {
+  return processIncomingMessage(parsed.incoming, replyOptions, {
     taskId: task.id,
-    taskPlatform: task.platform,
     attempts: task.attempts,
     placeholderRef: parsed.placeholderRef,
     orgId: task.orgId,
@@ -610,7 +614,6 @@ async function processIncomingMessage(
   options: WebhookHandlerOptions,
   opts: {
     taskId?: string;
-    taskPlatform?: string;
     attempts?: number;
     placeholderRef?: string;
     orgId?: string | null;
@@ -636,12 +639,7 @@ async function processIncomingMessage(
     principalType: opts.principalType,
   });
   const orgId = requestScope.orgId;
-  const requestContext = {
-    ...integrationRequestContext(requestScope),
-    ...(opts.taskPlatform
-      ? { integrationTaskPlatform: opts.taskPlatform }
-      : {}),
-  };
+  const requestContext = integrationRequestContext(requestScope);
   let effectiveSystemPrompt = systemPrompt + buildRuntimeContextPrompt();
   const deliveryOptions = {
     placeholderRef: opts.placeholderRef,
