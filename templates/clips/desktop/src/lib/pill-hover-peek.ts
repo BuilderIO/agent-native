@@ -128,7 +128,12 @@ export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
     },
     reset() {
       clearTimer();
-      if (hovered) suppress();
+      if (hovered) {
+        suppress();
+      } else {
+        clearRearm();
+        suppressed = false;
+      }
       state = "closed";
     },
     setEnabled(next) {

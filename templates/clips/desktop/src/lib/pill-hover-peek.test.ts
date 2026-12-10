@@ -237,6 +237,19 @@ describe("createHoverPeek", () => {
       expect(controller.state()).toBe("peeking");
     });
 
+    it("drops a collapse's hold when the pill is hidden and quickly shown again", () => {
+      const controller = rearmingPeek();
+      controller.hover(true);
+      controller.toggle();
+      controller.toggle();
+      controller.hover(false);
+      controller.reset();
+      vi.advanceTimersByTime(100);
+      controller.hover(true);
+      vi.advanceTimersByTime(150);
+      expect(controller.state()).toBe("peeking");
+    });
+
     it("still opens a closed pill on a click after the press", () => {
       const controller = rearmingPeek();
       controller.hover(true);

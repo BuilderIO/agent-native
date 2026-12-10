@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   assistantChats: vi.fn(),
   changeTranscript: null as null | ((lines: unknown[]) => void),
   sendMessages: vi.fn(),
+  stopClicks: vi.fn(),
   listeners: new Map<string, (event: { payload?: unknown }) => void>(),
 }));
 
@@ -44,6 +45,11 @@ vi.mock("@agent-native/toolkit/app/chat", () => ({
     return createElement(
       "div",
       null,
+      createElement("button", {
+        type: "button",
+        "data-agent-composer-slot": "stop-button",
+        onClick: () => mocks.stopClicks(),
+      }),
       props.isActiveComposer === true
         ? (props.composerSlot as ReactNode)
         : null,
@@ -132,6 +138,7 @@ describe("meeting pill AI readiness retry", () => {
     mocks.assistantChats.mockReset();
     mocks.changeTranscript = null;
     mocks.sendMessages.mockReset();
+    mocks.stopClicks.mockReset();
     mocks.listeners.clear();
     Object.defineProperty(window, "__TAURI_INTERNALS__", {
       configurable: true,
@@ -287,6 +294,73 @@ describe("meeting pill AI readiness retry", () => {
     });
     await flush();
     expect(statusCalls()).toBe(before + 1);
+  });
+
+  const send = (name: string, payload: unknown) =>
+    act(async () => {
+      mocks.listeners.get(name)?.({ payload });
+    });
+
+  it("keeps the starting state when a new meeting's context beats its show", async () => {
+    await renderExpandedMeetingPill();
+    await send("clips:pill-hidden", null);
+    await send("clips:pill-context", {
+      mode: "meeting",
+      meetingId: "meeting-2",
+      starting: true,
+    });
+    await send("clips:pill-context", {
+      mode: "meeting",
+      meetingId: "meeting-2",
+      shown: true,
+    });
+    await flush();
+
+    expect(host.querySelector(".pill-timer-starting")).not.toBeNull();
+  });
+
+  it("ignores a late stop from the meeting before", async () => {
+    await renderExpandedMeetingPill();
+    await send("clips:pill-hidden", null);
+    await send("clips:pill-context", {
+      mode: "meeting",
+      meetingId: "meeting-2",
+      shown: true,
+    });
+    await flush();
+
+    await send("meetings:transcription-stopped", { meetingId: "meeting-1" });
+    await flush();
+    expect(host.querySelector('[aria-label="Dismiss"]')).toBeNull();
+
+    await send("meetings:transcription-stopped", { meetingId: "meeting-2" });
+    await flush();
+    expect(host.querySelector('[aria-label="Dismiss"]')).not.toBeNull();
+  });
+
+  it("stops checking once the meeting finishes", async () => {
+    statusResponses.push(unavailable(), unavailable());
+    await renderExpandedMeetingPill();
+    expect(statusCalls()).toBe(2);
+
+    await send("meetings:transcription-stopped", { meetingId: "meeting-1" });
+    await flush();
+    await act(async () => {
+      window.dispatchEvent(new Event("focus"));
+    });
+    await act(async () => vi.advanceTimersByTime(120_000));
+    await flush();
+
+    expect(statusCalls()).toBe(2);
+  });
+
+  it("stops the pill's AI chats when it hides", async () => {
+    await renderExpandedMeetingPill();
+    const before = mocks.stopClicks.mock.calls.length;
+
+    await send("clips:pill-hidden", null);
+
+    expect(mocks.stopClicks.mock.calls.length).toBeGreaterThan(before);
   });
 
   it("logs why the check failed", async () => {

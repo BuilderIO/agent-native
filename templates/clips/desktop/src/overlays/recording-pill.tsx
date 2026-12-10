@@ -279,16 +279,18 @@ export function MeetingPill() {
   const providerStatusRef = useRef(providerStatus);
   providerStatusRef.current = providerStatus;
   useEffect(() => {
-    if (pillDemoMode || !expanded) return;
+    if (pillDemoMode || !expanded || sessionEnded || finished) return;
     if (ctxRef.current.mode !== "meeting" || !ctxRef.current.meetingId) return;
     const status = providerStatusRef.current;
     if (status !== "unavailable" && status !== "missing") return;
     void checkProviderStatus({ quiet: true });
-  }, [checkProviderStatus, expanded]);
+  }, [checkProviderStatus, expanded, finished, sessionEnded]);
 
   useEffect(() => {
     if (
       pillDemoMode ||
+      sessionEnded ||
+      finished ||
       ctx.mode !== "meeting" ||
       !ctx.meetingId ||
       (providerStatus !== "missing" && providerStatus !== "unavailable")
@@ -298,7 +300,14 @@ export function MeetingPill() {
     const onFocus = () => void checkProviderStatus();
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
-  }, [checkProviderStatus, ctx.meetingId, ctx.mode, providerStatus]);
+  }, [
+    checkProviderStatus,
+    ctx.meetingId,
+    ctx.mode,
+    finished,
+    providerStatus,
+    sessionEnded,
+  ]);
 
   /** The last ~2 minutes of transcript, capped, most recent last. */
   const recentTranscriptText = useCallback(() => {
@@ -330,6 +339,7 @@ export function MeetingPill() {
   const sheetDragMovedRef = useRef(false);
   const activeMeetingIdRef = useRef<string | null>(null);
   const sessionEndedRef = useRef(false);
+  const heldContextRef = useRef<PillContext | null>(null);
   // Detached / "floating" mode moves the pill to the top-right when the main
   // app loses focus, with a drag handle. Driven by
   // the `clips:pill-detached` event from Rust (toggled by JS via
@@ -376,10 +386,24 @@ export function MeetingPill() {
     };
     trackListen(
       listen<PillContext & { shown?: boolean }>("clips:pill-context", (ev) => {
-        if (sessionEndedRef.current && !ev.payload.shown) return;
+        const { shown, ...incoming } = ev.payload;
+        const held = heldContextRef.current;
+        const sameTarget =
+          held !== null &&
+          held.meetingId === incoming.meetingId &&
+          held.mode === incoming.mode;
+        if (sessionEndedRef.current && !shown) {
+          heldContextRef.current = sameTarget
+            ? { ...held, ...incoming }
+            : incoming;
+          return;
+        }
+        heldContextRef.current = null;
+        const payload: PillContext =
+          shown && sameTarget ? { ...held, ...incoming } : incoming;
         const prev = ctxRef.current;
-        const meetingId = ev.payload?.meetingId ?? null;
-        const mode = ev.payload?.mode ?? "clip";
+        const meetingId = payload.meetingId ?? null;
+        const mode = payload.mode ?? "clip";
         const isSameSession =
           !sessionEndedRef.current &&
           prev.meetingId === meetingId &&
@@ -399,10 +423,9 @@ export function MeetingPill() {
           // so carrying the old one opened the new meeting under the previous
           // meeting's name — and scaffolded any ask made in that window with
           // it, which is a wrong answer rather than a wrong label.
-          title:
-            ev.payload?.title ?? (isSameSession ? prev.title : null) ?? null,
+          title: payload.title ?? (isSameSession ? prev.title : null) ?? null,
           starting:
-            ev.payload?.starting ??
+            payload.starting ??
             (isSameSession ? prev.starting : false) ??
             false,
         };
@@ -453,7 +476,7 @@ export function MeetingPill() {
         setAskChips([]);
         setAskSheetOpen(false);
         activeMeetingIdRef.current =
-          ev.payload?.mode === "meeting" ? (next.meetingId ?? null) : null;
+          payload.mode === "meeting" ? (next.meetingId ?? null) : null;
         if (stopFallbackRef.current) {
           clearTimeout(stopFallbackRef.current);
           stopFallbackRef.current = null;
@@ -499,6 +522,9 @@ export function MeetingPill() {
           if (reason === "replaced" || reason === "app-quit") return;
           if (sessionEndedRef.current) return;
           if (ctxRef.current.mode !== "meeting") return;
+          const stoppedId = ev.payload.meetingId;
+          const liveId = ctxRef.current.meetingId;
+          if (stoppedId && liveId && stoppedId !== liveId) return;
           const meetingId = ev.payload?.meetingId ?? activeMeetingIdRef.current;
           if (!meetingId) return;
           showFinished(meetingId);
@@ -522,6 +548,11 @@ export function MeetingPill() {
         sessionEndedRef.current = true;
         setSessionEnded(true);
         providerStatusAbortRef.current?.abort();
+        stopAgentKitChat(askChatContainerRef.current);
+        stopAgentKitChat(chipsChatContainerRef.current);
+        chipsRequestRef.current += 1;
+        expectedChipsPromptRef.current = null;
+        setPendingChipsPrompt(null);
         hoverPeek.hover(false);
         hoverPeek.reset();
         setExpanded(false);
@@ -662,6 +693,7 @@ export function MeetingPill() {
     }
     setStopping(false);
     setFinishedMeetingId(meetingId);
+    providerStatusAbortRef.current?.abort();
     hoverPeek.pin();
   }
 
