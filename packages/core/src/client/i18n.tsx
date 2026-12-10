@@ -41,7 +41,7 @@ import {
 } from "../localization/shared.js";
 import { injectedAgentNativeConfig } from "./app-config.js";
 import { setClientAppState } from "./application-state.js";
-import { browserLanguageCandidates } from "./browser-locale.js";
+import { browserLanguageCandidates, publishUiLocale } from "./ui-locale.js";
 import { callAction } from "./use-action.js";
 import { useSession } from "./use-session.js";
 
@@ -465,7 +465,13 @@ function I18nRuntime({
   const [preference, setPreferenceState] = useState<LocalePreference>(
     initialState.preference,
   );
-  const [locale, setLocale] = useState<LocaleCode>(initialState.locale);
+  const [locale, setLocale] = useState<LocaleCode>(() => {
+    publishUiLocale(initialState.locale);
+    return initialState.locale;
+  });
+  useEffect(() => {
+    publishUiLocale(locale);
+  }, [locale]);
   const [loading, setLoading] = useState(false);
   const i18nRef = useRef<I18nInstance | null>(null);
   const appMessagesLoadedRef = useRef<Set<LocaleCode> | null>(null);

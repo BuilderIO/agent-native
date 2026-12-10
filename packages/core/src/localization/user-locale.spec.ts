@@ -27,6 +27,20 @@ describe("resolveUserLocale", () => {
     await expect(resolveUserLocale("a@b.test")).resolves.toBe("fr-FR");
   });
 
+  it("never lets the request locale override a pinned locale", async () => {
+    getUserSettingMock.mockResolvedValue({ locale: "it-IT" });
+    getRequestLocaleMock.mockReturnValue("de-DE");
+
+    await expect(resolveUserLocale("a@b.test")).resolves.toBe("en-US");
+  });
+
+  it("maps a pinned regional variant to its built-in locale", async () => {
+    getUserSettingMock.mockResolvedValue({ locale: "es-MX" });
+    getRequestLocaleMock.mockReturnValue("de-DE");
+
+    await expect(resolveUserLocale("a@b.test")).resolves.toBe("es-ES");
+  });
+
   it("follows the requesting UI when the preference is system", async () => {
     getUserSettingMock.mockResolvedValue({ locale: "system" });
     getRequestLocaleMock.mockReturnValue("de-DE");

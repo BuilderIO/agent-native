@@ -21,6 +21,7 @@ import {
   useLocale,
   useT,
 } from "./i18n.js";
+import { getUiLocale, resetUiLocaleForTests } from "./ui-locale.js";
 
 function LocaleProbe() {
   const { locale } = useLocale();
@@ -48,6 +49,30 @@ describe("AgentNativeI18nProvider locale loading", () => {
     container.remove();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    resetUiLocaleForTests();
+  });
+
+  it("publishes the locale it resolved, not the browser's unsupported language", async () => {
+    vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["fr-FR"]);
+    vi.spyOn(window.navigator, "language", "get").mockReturnValue("fr-FR");
+    loadCoreMessagesForLocaleMock.mockResolvedValue({});
+    const catalog: AgentNativeI18nCatalog = {
+      sourceLocale: "en-US",
+      messages: { greeting: "Hello" },
+      supportedLocales: ["en-US", "es-ES"],
+      restrictToCatalogLocales: true,
+    };
+
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider catalog={catalog} persistPreference={false}>
+          <LocaleProbe />
+        </AgentNativeI18nProvider>,
+      );
+    });
+
+    expect(container.textContent).toBe("en-US:Hello");
+    expect(getUiLocale()).toBe("en-US");
   });
 
   it("normalizes configured locale codes before applying catalog restrictions", async () => {
@@ -70,6 +95,40 @@ describe("AgentNativeI18nProvider locale loading", () => {
       );
     });
     expect(container.textContent).toBe("en-US,fr-FR");
+  });
+
+  it("republishes when the locale changes after mount", async () => {
+    loadCoreMessagesForLocaleMock.mockResolvedValue({});
+    const catalog: AgentNativeI18nCatalog = {
+      sourceLocale: "en-US",
+      messages: { greeting: "Hello" },
+      supportedLocales: ["en-US", "de-DE"],
+      loadMessages: async () => ({ greeting: "Hallo" }),
+    };
+    const locale: { set?: ReturnType<typeof useLocale>["setPreference"] } = {};
+    function Capture() {
+      locale.set = useLocale().setPreference;
+      return null;
+    }
+
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider
+          catalog={catalog}
+          initialPreference="en-US"
+          persistPreference={false}
+        >
+          <Capture />
+        </AgentNativeI18nProvider>,
+      );
+    });
+    expect(getUiLocale()).toBe("en-US");
+
+    await act(async () => {
+      await locale.set?.("de-DE");
+    });
+
+    await vi.waitFor(() => expect(getUiLocale()).toBe("de-DE"));
   });
 
   it("falls back to the source locale when supplemental messages fail to load", async () => {

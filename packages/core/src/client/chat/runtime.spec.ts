@@ -23,6 +23,7 @@ import {
   subscribeChatFirstOpenBrowser,
 } from "../chat-first-state.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromClientBarrel } from "../index.js";
+import { publishUiLocale, resetUiLocaleForTests } from "../ui-locale.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromChatBarrel } from "./index.js";
 import {
   AGENT_CALL_APPROVAL_WIDGET_KIND,
@@ -1876,6 +1877,35 @@ describe("createAgentNativeChatRuntime", () => {
         "de-DE",
       );
     } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("sends the locale the i18n provider published over the browser's", async () => {
+    vi.stubGlobal("navigator", { languages: ["fr-FR"] });
+    publishUiLocale("en-US");
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Bonjour" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "en-US",
+      );
+    } finally {
+      resetUiLocaleForTests();
       vi.unstubAllGlobals();
     }
   });
