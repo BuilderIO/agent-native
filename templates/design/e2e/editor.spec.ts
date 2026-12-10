@@ -161,7 +161,14 @@ test("agent rail keeps the shared chat header and chat switcher", async ({
   ).toBeVisible();
   await expect(
     agentPanel.getByRole("button", { name: "Collapse sidebar", exact: true }),
+  ).toHaveCount(0);
+  await agentPanel
+    .getByRole("button", { name: "Agent panel options", exact: true })
+    .click();
+  await expect(
+    page.getByRole("menuitem", { name: "Collapse sidebar" }),
   ).toBeVisible();
+  await page.keyboard.press("Escape");
   for (const removed of ["Chat", "Workspace", "Workspace mode", "Share"]) {
     await expect(
       agentPanel.getByRole("button", { name: removed, exact: true }),
