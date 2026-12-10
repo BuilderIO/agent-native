@@ -198,6 +198,7 @@ describe("interact capture live patches", () => {
     const result = itemAt(await messages(page, INTERACT_CAPTURE_RESULT), 0);
     expect(result).toMatchObject({ requestId: 7, ok: true });
     expect(String(result?.html)).not.toContain("rgb(255, 0, 0)");
+    expect(String(result?.html)).not.toContain("data-an-patch");
     await page.close();
   });
 });

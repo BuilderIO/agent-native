@@ -1286,6 +1286,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var runtimeNodeId = hooks.nodeIdFor(sourceNode);
       cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
       cloneNode.removeAttribute("data-agent-native-runtime-locked");
+      cloneNode.removeAttribute("data-an-patch");
       if (sourceNode instanceof HTMLInputElement && cloneNode instanceof HTMLInputElement) {
         if (sourceNode.type === "file") {
           if (sourceNode.files?.length) {
@@ -2128,7 +2129,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var pinObserver = null;
     var editing = null;
     var livePatches = [];
-    var livePatchReplyPending = false;
+    var livePatchCounts = "";
     var livePatchRun = 0;
     var livePatchFrame = 0;
     var livePatchAnchors = /* @__PURE__ */ new WeakMap();
@@ -2936,7 +2937,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         capturing = false;
       }
     }
-    function anchorFor(el) {
+    async function anchorFor(el) {
       var known = livePatchAnchors.get(el);
       if (known) return known;
       var located = codeLocations(/* @__PURE__ */ new Map([["patch", el]])).then(
@@ -2945,7 +2946,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
         }
       );
       livePatchAnchors.set(el, located);
-      return located;
+      var anchor = await located;
+      if (!anchor) livePatchAnchors.delete(el);
+      return anchor;
     }
     async function livePatchMatches(patch, el) {
       if (patch.text !== void 0) {
@@ -3008,14 +3011,13 @@ export const interactCaptureBridgeScript: string = `"use strict";
         return entry.state !== "missed";
       });
       drawLivePatchMarks();
-      if (livePatchReplyPending) {
-        livePatchReplyPending = false;
-        post({
-          type: LIVE_PATCH_RESULT,
-          results: livePatches.map(function(patch2, index2) {
-            return { id: patch2.id, matched: matches[index2].length };
-          })
-        });
+      var results = livePatches.map(function(patch2, index2) {
+        return { id: patch2.id, matched: matches[index2].length };
+      });
+      var counts = JSON.stringify(results);
+      if (counts !== livePatchCounts) {
+        livePatchCounts = counts;
+        post({ type: LIVE_PATCH_RESULT, results });
       }
     }
     function drawLivePatchMarks() {
@@ -3071,7 +3073,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       };
       new MutationObserver(function(records) {
         if (records.some(function(record) {
-          return !isOverlay(record.target);
+          return !(record.target instanceof Element && isOverlay(record.target));
         })) {
           scheduleLivePatchApply();
         }
@@ -3097,7 +3099,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         if (!Array.isArray(data.patches)) return;
         watchLivePatches();
         livePatches = data.patches;
-        livePatchReplyPending = true;
+        livePatchCounts = "";
         void applyLivePatches();
         return;
       }

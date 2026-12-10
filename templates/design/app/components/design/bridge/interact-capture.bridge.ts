@@ -87,7 +87,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var pinObserver: MutationObserver | null = null;
   var editing: { pin: string; el: HTMLElement; before: string } | null = null;
   var livePatches: LivePatch[] = [];
-  var livePatchReplyPending = false;
+  var livePatchCounts = "";
   var livePatchRun = 0;
   var livePatchFrame = 0;
   var livePatchAnchors = new WeakMap<Element, Promise<SourceAnchor | null>>();
@@ -1046,7 +1046,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
   }
 
-  function anchorFor(el: Element): Promise<SourceAnchor | null> {
+  async function anchorFor(el: Element): Promise<SourceAnchor | null> {
     var known = livePatchAnchors.get(el);
     if (known) return known;
     var located = codeLocations(new Map([["patch", el]])).then(
@@ -1055,7 +1055,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       },
     );
     livePatchAnchors.set(el, located);
-    return located;
+    var anchor = await located;
+    if (!anchor) livePatchAnchors.delete(el);
+    return anchor;
   }
 
   async function livePatchMatches(
@@ -1134,14 +1136,13 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       return entry.state !== "missed";
     });
     drawLivePatchMarks();
-    if (livePatchReplyPending) {
-      livePatchReplyPending = false;
-      post({
-        type: LIVE_PATCH_RESULT,
-        results: livePatches.map(function (patch, index) {
-          return { id: patch.id, matched: matches[index].length };
-        }),
-      });
+    var results = livePatches.map(function (patch, index) {
+      return { id: patch.id, matched: matches[index].length };
+    });
+    var counts = JSON.stringify(results);
+    if (counts !== livePatchCounts) {
+      livePatchCounts = counts;
+      post({ type: LIVE_PATCH_RESULT, results: results });
     }
   }
 
@@ -1219,7 +1220,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     new MutationObserver(function (records) {
       if (
         records.some(function (record) {
-          return !isOverlay(record.target);
+          return !(
+            record.target instanceof Element && isOverlay(record.target)
+          );
         })
       ) {
         scheduleLivePatchApply();
@@ -1260,7 +1263,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       if (!Array.isArray(data.patches)) return;
       watchLivePatches();
       livePatches = data.patches as LivePatch[];
-      livePatchReplyPending = true;
+      livePatchCounts = "";
       void applyLivePatches();
       return;
     }
