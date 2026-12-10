@@ -665,11 +665,16 @@ describe("a run the server reaps after its worker died", () => {
       const messageId = `next-${seq}`;
       const laterTurn = `queued-${messageId}`;
       const nextPrompt = userTurn("Never mind");
-      (nextPrompt.message as any).metadata = {
-        custom: { submittedTurnId: laterTurn },
-      };
       const later = JSON.stringify({
-        messages: [userTurn("Bill Ana"), nextPrompt],
+        messages: [
+          userTurn("Bill Ana"),
+          {
+            message: {
+              ...nextPrompt.message,
+              metadata: { custom: { submittedTurnId: laterTurn } },
+            },
+          },
+        ],
       });
       threadDataBeforeFoldWrite = later;
       beforeFoldUpdate = async () => {
