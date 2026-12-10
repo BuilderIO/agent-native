@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 
-import { getRequestContext } from "../server/request-context.js";
+import { requestMemoKey } from "../server/request-memo.js";
 import { createTtlCache } from "../shared/ttl-cache.js";
 
 /**
@@ -25,12 +25,12 @@ const requestOrgIds = new WeakMap<object, Map<string, Promise<string[]>>>();
 function cacheForRequest(
   create: boolean,
 ): Map<string, Promise<string[]>> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = requestOrgIds.get(ctx);
+  const memoKey = requestMemoKey();
+  if (!memoKey) return null;
+  let cache = requestOrgIds.get(memoKey);
   if (!cache && create) {
     cache = new Map();
-    requestOrgIds.set(ctx, cache);
+    requestOrgIds.set(memoKey, cache);
   }
   return cache ?? null;
 }
