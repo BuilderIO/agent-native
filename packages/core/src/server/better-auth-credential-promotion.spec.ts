@@ -80,6 +80,7 @@ async function addAccount(
 
 async function loadWithPglite(pglite: Pglite) {
   vi.doMock("../db/client.js", () => ({
+    getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => createPgliteExec(pglite),
     isLocalDatabase: () => true,
     onSharedDbPoolsClosed: () => {},
@@ -105,7 +106,7 @@ describe("replaceUnverifiedCredentialWithGoogle (real pglite)", () => {
   });
 
   it("promotes a cross-app SSO user, keeping the identity-SSO link", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await seedAuthTables(pglite);
     await addAccount(pglite, "cred-1", "credential", "owner@example.test");
     await addAccount(pglite, "sso-1", "agent-native", "owner@example.test");
@@ -126,7 +127,7 @@ describe("replaceUnverifiedCredentialWithGoogle (real pglite)", () => {
   }, 30_000);
 
   it("ends sessions that were signed in with the replaced credential", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await seedAuthTables(pglite);
     await addAccount(pglite, "cred-1", "credential", "owner@example.test");
     await pglite.exec(`
@@ -161,7 +162,7 @@ describe("replaceUnverifiedCredentialWithGoogle (real pglite)", () => {
   }, 30_000);
 
   it("keeps sessions when the promotion is refused", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await seedAuthTables(pglite);
     await addAccount(pglite, "cred-1", "credential", "owner@example.test");
     await addAccount(pglite, "gh-1", "github", "github-sub-1");
@@ -185,7 +186,7 @@ describe("replaceUnverifiedCredentialWithGoogle (real pglite)", () => {
   }, 30_000);
 
   it("refuses to promote when a third-party account also holds the address", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await seedAuthTables(pglite);
     await addAccount(pglite, "cred-1", "credential", "owner@example.test");
     await addAccount(pglite, "sso-1", "agent-native", "owner@example.test");

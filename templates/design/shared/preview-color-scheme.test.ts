@@ -307,6 +307,7 @@ describe("resolveInteractPreviewTheme", () => {
     ).toEqual({
       scheme: "dark",
       displayMode: "dark",
+      shownScheme: "dark",
       pickerVisible: true,
       darkAvailable: true,
     });
@@ -329,6 +330,7 @@ describe("resolveInteractPreviewTheme", () => {
     ).toEqual({
       scheme: "light",
       displayMode: "light",
+      shownScheme: "light",
       pickerVisible: true,
       darkAvailable: false,
     });
@@ -362,6 +364,7 @@ describe("resolveInteractPreviewTheme", () => {
     ).toEqual({
       scheme: null,
       displayMode: "system",
+      shownScheme: "light",
       pickerVisible: true,
       darkAvailable: false,
     });
@@ -370,9 +373,27 @@ describe("resolveInteractPreviewTheme", () => {
     ).toEqual({
       scheme: null,
       displayMode: "system",
+      shownScheme: "light",
       pickerVisible: true,
       darkAvailable: true,
     });
+  });
+
+  it("shows System as the scheme the app renders as authored", () => {
+    expect(
+      resolveInteractPreviewTheme({
+        mode: "system",
+        availability: "yes",
+        authored: "dark",
+      }),
+    ).toMatchObject({ scheme: null, shownScheme: "dark" });
+    expect(
+      resolveInteractPreviewTheme({
+        mode: "light",
+        availability: "yes",
+        authored: "dark",
+      }),
+    ).toMatchObject({ scheme: "light", shownScheme: "light" });
   });
 
   it("leaves the document alone and hides the picker when the page cannot take the bridge", () => {
@@ -382,6 +403,7 @@ describe("resolveInteractPreviewTheme", () => {
       ).toEqual({
         scheme: null,
         displayMode: mode,
+        shownScheme: mode === "system" ? "light" : mode,
         pickerVisible: false,
         darkAvailable: false,
       });

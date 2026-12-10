@@ -17,6 +17,7 @@ import {
 import {
   assertReviewableResourceAccess,
   canCommentOnReviewableResource,
+  getReviewableResource,
 } from "../registry.js";
 import {
   getLiveReviewAuthorsByThread,
@@ -118,6 +119,9 @@ export default defineAction({
         comments,
         actionCtx?.userEmail ?? null,
         reviewReactionActor(actionCtx),
+        getReviewableResource(args.resourceType)?.unreadFromOthers
+          ? { unreadFromOthers: true }
+          : {},
       )),
       canReact:
         Boolean(actionCtx?.userEmail) &&

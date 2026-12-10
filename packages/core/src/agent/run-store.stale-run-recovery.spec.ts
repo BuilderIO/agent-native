@@ -88,6 +88,7 @@ function makeRawClient(withTransaction: boolean) {
 let currentClient = makeRawClient(true);
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => currentClient,
   getScopedDbExec: () => undefined,
   getScopedTransactionDbExec: () => undefined,
@@ -304,7 +305,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ? AND owner_run_id = ?`,
       )
       .run(thread, turn, runId);
@@ -1206,7 +1207,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -1626,7 +1627,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -1934,7 +1935,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);

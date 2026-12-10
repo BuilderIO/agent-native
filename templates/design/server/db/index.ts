@@ -6,7 +6,9 @@ import {
   DESIGN_AGENT_CONTEXT_ENDPOINT,
   DESIGN_AGENT_RESOURCE_KIND,
 } from "../../shared/agent-readable.js";
+import { readFusionApp } from "../../shared/full-app.js";
 import { designSharePath } from "../../shared/visual-edit-preview.js";
+import { isBuilderIdentityEnabled } from "../lib/builder-identity-enabled.js";
 import { capabilityDesignAccessRole } from "../lib/design-data-access.js";
 import * as schema from "./schema.js";
 
@@ -26,6 +28,42 @@ registerIdentityColumns([
     reason:
       "Rekeying keeps cancel authority and attribution after an email change; requests remain as design review history when a member leaves.",
   },
+  {
+    table: "design_app_runs",
+    column: "requested_by",
+    emailChange: "rekey",
+    offboard: "retain",
+    orgScope: {
+      column: "design_id",
+      references: { table: "designs", column: "id", orgColumn: "org_id" },
+    },
+    reason:
+      "Rekeying keeps who asked for each agent run attributed after an email change; runs remain as the app's history when a member leaves.",
+  },
+  {
+    table: "design_frame_captures",
+    column: "captured_by",
+    emailChange: "rekey",
+    offboard: "retain",
+    orgScope: {
+      column: "design_id",
+      references: { table: "designs", column: "id", orgColumn: "org_id" },
+    },
+    reason:
+      "Rekeying keeps who captured each frame attributed after an email change; captures remain as the frame's Refresh history when a member leaves.",
+  },
+  {
+    table: "design_app_previews",
+    column: "created_by",
+    emailChange: "rekey",
+    offboard: "retain",
+    orgScope: {
+      column: "design_id",
+      references: { table: "designs", column: "id", orgColumn: "org_id" },
+    },
+    reason:
+      "Rekeying keeps who shared each preview attributed after an email change; previews stay as the design's share history when a member leaves.",
+  },
 ]);
 
 registerShareableResource({
@@ -43,6 +81,11 @@ registerShareableResource({
   getDb,
   capabilityAccessRole: capabilityDesignAccessRole,
   ownerAccessIgnoresOrg: true,
+  accessRequests: (design) => {
+    if (!isBuilderIdentityEnabled()) return true;
+    const app = readFusionApp(design.data);
+    return !app || app.projectId === "local";
+  },
 });
 
 registerShareableResource({

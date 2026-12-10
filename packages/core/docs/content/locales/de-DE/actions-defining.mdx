@@ -412,9 +412,9 @@ if (!email) {
 }
 ```
 
-Der Browser erhält `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` und `callAction()` reichen es als `Error` mit `status`, `errorCode`, `details` und `actionMessage` weiter.
+Der Browser erhält `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` und `callAction()` reichen es als `Error` mit `status`, `errorCode` und `details` weiter. Zeigen Sie seine Meldung mit `actionErrorMessage()` an, das unten beschrieben wird.
 
-`error.message` behält das Präfix `Action <name> failed:`, das in eine Konsole gehört und in einem Toast falsch klingt. `actionErrorMessage()` liefert nur den Text, den die Action geschrieben hat, oder `undefined`, wenn niemand einen verfasst hat:
+`error.message` behält das Präfix `Action <name> failed:`, das in eine Konsole gehört und in einem Toast falsch klingt. `actionErrorMessage()` wählt die Meldung in dieser Reihenfolge. Eine vertrauenswürdige, typisierte, für den Aufrufer lesbare 4xx-Ablehnung (zum Beispiel `fail()`) liefert ihre Meldung. Gibt es keine, wird der bekannte Katalogtext der App geliefert. Andernfalls liefert die Funktion den übergebenen Fallback oder `undefined`, wenn keiner übergeben wurde:
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Ein Netzwerkabbruch, eine HTML-Fehlerseite eines Proxys und eine bloße Statuszeile verfassen keine Nachricht. Sie liefern deshalb `undefined` statt eines Strings, den eine UI versehentlich anzeigen würde. Kombiniere die Funktion immer mit eigenen Texten.
+Ein unerwarteter Serverfehler (`action_execution_failed`), eine 5xx-Antwort, ein Netzwerkabbruch, ein Validierungsfehler, ein HTML- oder JSON-Fehler eines Proxys und eine bloße Statuszeile geben Server- oder Proxy-Text nie als von der Action verfasste Meldung preis. Meldungen, die das Framework für den Agenten (`transaction_conflict`, `save_conflict`, `approval_required`, `ui_capability_required`) oder für die Anfragevalidierung (`invalid_action_request_body`, `mcp_widget_query_too_large`) schreibt, zählen ebenfalls nicht als von der Action verfasster Text. Kombiniere die Funktion immer mit eigenen Texten.
 
 ### Was jeder Throw erzeugt {#failure-shapes}
 

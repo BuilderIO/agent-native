@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 
+import { getAppConfig } from "../app-config/index.js";
 import {
   MAX_BACKGROUND_RUN_CONTINUATIONS,
   TURN_RUN_LEDGER_SLACK,
@@ -650,6 +651,10 @@ export const agentRunsStore = defineStore({
                   AND thread_projection_retry_order IS NULL`,
         });
       },
+    },
+    {
+      name: "effective-model",
+      sql: `ALTER TABLE agent_runs ADD COLUMN IF NOT EXISTS model TEXT`,
     },
   ],
 });
@@ -1946,6 +1951,19 @@ function earlierTurnProjectionPendingSql(): string {
   )`;
 }
 
+/** Publish a reserved run only after the request has accepted its submission. */
+export async function publishPreparedBackgroundRun(
+  runId: string,
+): Promise<boolean> {
+  const { rowsAffected } = await getDbExec().execute({
+    sql: `UPDATE agent_runs
+          SET dispatch_mode = 'background', heartbeat_at = ?
+          WHERE id = ? AND status = 'running' AND dispatch_mode = 'background-preparing'`,
+    args: [Date.now(), runId],
+  });
+  return rowsAffected > 0;
+}
+
 export async function claimBackgroundRun(runId: string): Promise<boolean> {
   if (getScopedDbExec() === undefined) await ensureRunTables();
   const client = getDbExec();
@@ -2330,7 +2348,11 @@ export async function tryClaimRunSlot(
   options?: {
     turnId?: string;
     replayCompletedTurn?: boolean;
-    dispatchMode?: "foreground" | "foreground-self-chain" | "background";
+    dispatchMode?:
+      | "foreground"
+      | "foreground-self-chain"
+      | "background"
+      | "background-preparing";
     dispatchPayload?: string;
     continuationOrder?: number;
     turnInitiator?: AgentTurnInitiator;
@@ -2520,6 +2542,8 @@ export async function tryClaimRunSlot(
               turn,
               stoppedRunId: continueOf.runId,
               nowMs: now,
+              maxAutoContinuesPerTurn:
+                getAppConfig().agent.maxAutoContinuesPerTurn,
             })
           : admitManualContinue({
               turn,
@@ -2586,6 +2610,18 @@ export async function tryClaimRunSlot(
     throw transactionResult.refused;
   }
   return transactionResult.result;
+}
+
+export async function setRunModel(runId: string, model: string): Promise<void> {
+  await ensureRunTables();
+  await withFencedExecutionWrite(
+    (tx) =>
+      tx.execute({
+        sql: "UPDATE agent_runs SET model = ? WHERE id = ? AND status = 'running'",
+        args: [model, runId],
+      }),
+    { runId },
+  );
 }
 
 export async function setRunError(
@@ -3163,7 +3199,11 @@ async function attemptStaleRunRecovery(
       }
     | undefined;
   const dispatchMode = row?.dispatch_mode ?? "";
-  if (!row?.thread_id || !dispatchMode.startsWith("background")) {
+  if (
+    !row?.thread_id ||
+    !dispatchMode.startsWith("background") ||
+    dispatchMode === "background-preparing"
+  ) {
     return { outcome: "not_background" };
   }
   const payload = row.dispatch_payload;
@@ -4109,6 +4149,14 @@ export async function markRunAborted(
   return updateRunAborted(runId, reason, false, stop);
 }
 
+/** Abort a failed lease startup only while the run has no worker generation. */
+export async function abortRunAfterExecutionLeaseClaimFailure(
+  runId: string,
+  reason: string,
+): Promise<boolean> {
+  return updateRunAborted(runId, reason, false, undefined, true);
+}
+
 /** Abort only when no model or tool work has crossed its dispatch boundary. */
 export async function markRunAbortedAtSafeBoundary(
   runId: string,
@@ -4123,9 +4171,12 @@ async function updateRunAborted(
   reason: string | undefined,
   requireSafeBoundary: boolean,
   stop?: UserStopOptions,
+  requireUnclaimed = false,
 ): Promise<boolean> {
   await ensureRunTables();
-  const fence = currentExecutionFenceForScope({ runId });
+  const fence = requireUnclaimed
+    ? undefined
+    : currentExecutionFenceForScope({ runId });
   const client = getDbExec();
   if (!client.transaction) {
     throw new Error("Atomic run cancellation requires transaction support");
@@ -4158,6 +4209,12 @@ async function updateRunAborted(
         String(lockedRun.worker_generation) !== fence.generation)
     ) {
       throw new StaleExecutionFenceError(fence);
+    }
+    if (
+      requireUnclaimed &&
+      (!lockedRun || lockedRun.worker_generation != null)
+    ) {
+      return { rowsAffected: 0, appendTerminalEvent: false };
     }
     if (requireSafeBoundary) {
       if (lockedRun) {
@@ -5552,6 +5609,7 @@ export async function getRunByThread(
   terminalReason: string | null;
   diagStage: string | null;
   inFlightSince: number | null;
+  model?: string | null;
 } | null> {
   await ensureRunTables();
   const client = getDbExec();
@@ -5565,7 +5623,7 @@ export async function getRunByThread(
   const continuationOrder = options?.turnId
     ? `, COALESCE(continuation_order, 0) DESC`
     : "";
-  const sql = `SELECT id, thread_id, turn_id, status, started_at, heartbeat_at, completed_at, last_progress_at, dispatch_mode, terminal_reason, diag_stage, error_code, in_flight_since FROM agent_runs WHERE thread_id = ?${turnClause}${statusClause} ORDER BY ${markerPriority}${continuationOrder}, started_at DESC LIMIT 1`;
+  const sql = `SELECT id, thread_id, turn_id, status, started_at, heartbeat_at, completed_at, last_progress_at, dispatch_mode, terminal_reason, diag_stage, error_code, in_flight_since, model FROM agent_runs WHERE thread_id = ?${turnClause}${statusClause} ORDER BY ${markerPriority}${continuationOrder}, started_at DESC LIMIT 1`;
   const args = options?.turnId ? [threadId, options.turnId] : [threadId];
   const { rows } = await client.execute({ sql, args });
   if (rows.length === 0) return null;
@@ -5583,6 +5641,7 @@ export async function getRunByThread(
     diag_stage?: string | null;
     error_code?: string | null;
     in_flight_since?: number | string | null;
+    model?: string | null;
   };
   const canReconcileFromEvents =
     r.status === "running" ||
@@ -5605,6 +5664,7 @@ export async function getRunByThread(
     terminalReason: r.terminal_reason ?? null,
     diagStage: r.diag_stage ?? null,
     inFlightSince: r.in_flight_since == null ? null : Number(r.in_flight_since),
+    model: r.model ?? null,
   };
 }
 

@@ -25,6 +25,7 @@ export default defineAction({
       ),
   }),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async (args, ctx) => {
     if (!ctx?.userEmail) fail("Not authenticated.", { statusCode: 401 });
     const scopeKey = JSON.stringify([

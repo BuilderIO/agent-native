@@ -111,18 +111,15 @@ Cada operación específica de Design es un archivo TypeScript en
 | `hydrate-figma-paste-images`  | Resolver las referencias de imagen de un pegado del portapapeles de Figma                                                                     |
 | `fill-figma-paste-image`      | Rellenar una imagen de Figma que falta tras pegar con una imagen subida                                                                       |
 
-### Puntos de quiebre y estados de pantalla
+### Estados de pantalla
 
-| Action                  | Qué hace                                                     |
-| ----------------------- | ------------------------------------------------------------ |
-| `add-breakpoint`        | Añadir un punto de quiebre responsivo                        |
-| `remove-breakpoint`     | Eliminar un punto de quiebre responsivo                      |
-| `set-active-breakpoint` | Definir qué punto de quiebre se está editando                |
-| `create-design-state`   | Guardar un estado alternativo con nombre, como vacío o error |
-| `apply-design-state`    | Aplicar un estado guardado                                   |
-| `capture-design-state`  | Capturar el estado actual como una instantánea con nombre    |
-| `list-design-states`    | Listar los estados guardados                                 |
-| `delete-design-state`   | Eliminar un estado guardado                                  |
+| Action                 | Qué hace                                                     |
+| ---------------------- | ------------------------------------------------------------ |
+| `create-design-state`  | Guardar un estado alternativo con nombre, como vacío o error |
+| `apply-design-state`   | Aplicar un estado guardado                                   |
+| `capture-design-state` | Capturar el estado actual como una instantánea con nombre    |
+| `list-design-states`   | Listar los estados guardados                                 |
+| `delete-design-state`  | Eliminar un estado guardado                                  |
 
 ### Componentes
 
@@ -438,11 +435,11 @@ archivo renderizado. El panel de capas refleja esa división: las pantallas
 son marcos de nivel superior, con capas de DOM/código anidadas para la
 pantalla activa.
 
-Cada pantalla es un único documento renderizado a diferentes anchos, no
-copias separadas por punto de quiebre: un marco base (el más ancho) se
-propaga hacia abajo, y las ediciones hechas en un punto de quiebre activo
-más estrecho persisten como anulaciones acotadas a ese ancho, por encima de
-él.
+Cada pantalla es un solo documento. Se adapta al ancho mediante su propio
+diseño (ajuste de línea, rellenar y abrazar, tamaños mínimos y máximos,
+columnas de cuadrícula automáticas), no mediante modificaciones por ancho. Los
+marcos de dispositivo y las pantallas redimensionadas muestran ese mismo
+documento en otros anchos como vista previa.
 
 ## Extensiones del editor
 

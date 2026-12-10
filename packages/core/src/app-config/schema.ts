@@ -32,6 +32,7 @@ import type {
   AppConfigSectionInputs,
   AppConfigSectionOutputs,
 } from "./sections.js";
+import { stagedUploadsConfig } from "./staged-uploads.js";
 import { testIdentityConfig } from "./test-identity.js";
 import { workspaceConfig } from "./workspace.js";
 
@@ -106,6 +107,7 @@ export const appConfigSchema = z.object({
   privateBlob: privateBlobConfig.prefault({}),
   providerPause: providerPauseConfig.prefault({}),
   runtime: runtimeConfig.prefault({}),
+  stagedUploads: stagedUploadsConfig.prefault({}),
   testIdentity: testIdentityConfig.prefault({}),
   workspace: workspaceConfig.prefault({}),
 });

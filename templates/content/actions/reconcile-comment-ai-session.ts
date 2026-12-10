@@ -24,6 +24,7 @@ export default defineAction({
     runId: z.string().min(1).max(200).optional(),
     terminalReason: z.string().max(500).optional(),
   }),
+  mcpTool: false,
   run: reconcileCommentAiSession,
   changeResource: commentAiChangeResource,
 });

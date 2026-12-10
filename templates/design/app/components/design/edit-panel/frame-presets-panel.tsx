@@ -1,5 +1,19 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@agent-native/toolkit/ui/base-ui/collapsible";
+import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
+import {
+  Inspector,
+  InspectorContent,
+  InspectorHeader,
+  InspectorSection,
+  InspectorSectionHeader,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
+import { ChevronDownIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { useState } from "react";
 
 import {
@@ -22,44 +36,49 @@ function FramePresetCategoryGroup({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <section className="shrink-0 border-t border-[var(--design-editor-control-border)] first:border-t-0">
-      <button
-        type="button"
-        className="flex min-h-[var(--design-section-height)] w-full min-w-0 cursor-pointer items-center gap-1.5 px-2 text-left"
-        onClick={() => setOpen((current) => !current)}
-        aria-expanded={open}
-      >
-        {open ? (
-          <IconChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
-        ) : (
-          <IconChevronRight className="size-3.5 shrink-0 text-muted-foreground rtl:-scale-x-100" />
-        )}
-        <h3 className="design-sidebar-section-title min-w-0 flex-1 truncate text-foreground">
-          {title}
-        </h3>
-      </button>
-      {open ? (
-        <div className="design-sidebar-control-stack pb-2">
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      render={<InspectorSection />}
+    >
+      <InspectorSectionHeader>
+        <CollapsibleTrigger
+          render={<Button variant="ghost" color="gray" className="min-w-0" />}
+        >
+          {open ? (
+            <ChevronDownIcon />
+          ) : (
+            <ChevronRightIcon className="rtl:-scale-x-100" />
+          )}
+          <Heading as="h3" textStyle="label" truncate>
+            {title}
+          </Heading>
+        </CollapsibleTrigger>
+      </InspectorSectionHeader>
+      <CollapsiblePanel>
+        <InspectorContent>
           {presets.map((preset) => (
-            <button
+            <Button
               key={preset.name}
               type="button"
-              className="flex min-h-[var(--design-row-height)] w-full min-w-0 cursor-pointer items-center gap-2 px-2 ps-8 text-left hover:bg-[var(--design-editor-control-hover-bg)]"
+              variant="ghost"
+              color="gray"
+              className="w-full min-w-0 justify-between"
               onClick={() => onPick(preset)}
             >
-              <span className="min-w-0 flex-1 truncate !text-[11px] text-foreground">
+              <span className="min-w-0 flex-1 truncate text-start">
                 {preset.name}
               </span>
-              <span className="shrink-0 !text-[11px] tabular-nums text-muted-foreground">
+              <span className="shrink-0 tabular-nums text-fg-muted">
                 {preset.width}
                 {"×"}
                 {preset.height}
               </span>
-            </button>
+            </Button>
           ))}
-        </div>
-      ) : null}
-    </section>
+        </InspectorContent>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 
@@ -85,23 +104,24 @@ export function FramePresetsPanel({
   const t = useT();
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="flex h-10 shrink-0 items-center border-b border-border/90 px-3">
-        <h3 className="design-sidebar-context-title min-w-0 flex-1 truncate text-foreground">
+    <Inspector
+      aria-label={t("editPanel.framePresets.title")}
+      className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+    >
+      <InspectorHeader>
+        <Heading as="h3" textStyle="label" truncate>
           {t("editPanel.framePresets.title")}
-        </h3>
-      </div>
-      <div className="design-inspector-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        {FRAME_SIZE_PRESET_CATEGORIES.map((category, index) => (
-          <FramePresetCategoryGroup
-            key={category.key}
-            title={t(FRAME_PRESET_CATEGORY_LABEL_KEYS[category.key])}
-            presets={category.presets}
-            defaultOpen={index === 0}
-            onPick={onPick}
-          />
-        ))}
-      </div>
-    </div>
+        </Heading>
+      </InspectorHeader>
+      {FRAME_SIZE_PRESET_CATEGORIES.map((category, index) => (
+        <FramePresetCategoryGroup
+          key={category.key}
+          title={t(FRAME_PRESET_CATEGORY_LABEL_KEYS[category.key])}
+          presets={category.presets}
+          defaultOpen={index === 0}
+          onPick={onPick}
+        />
+      ))}
+    </Inspector>
   );
 }

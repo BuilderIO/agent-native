@@ -48,11 +48,9 @@ import {
   focusAgentChat,
 } from "@agent-native/toolkit/app/chat/AgentSidebar";
 import { defaultChatFirstCopy } from "@agent-native/toolkit/app/chat/chat-first-copy";
-import type { ChatFirstPrimaryTab } from "@agent-native/toolkit/app/chat/chat-first/primary-nav";
 import type {
   ChatFirstAgentActivity,
   ChatFirstAppItem,
-  ChatFirstAppRailSection,
   ChatFirstCopy,
   ChatFirstEmbedTarget,
 } from "@agent-native/toolkit/app/chat/chat-first/types";
@@ -62,13 +60,17 @@ import {
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
-import { InvitationBanner, OrgSwitcher } from "@agent-native/toolkit/app/org";
+import { NotificationsBell } from "@agent-native/toolkit/app/notifications";
+import {
+  type AccountMenuUtilityLink,
+  InvitationBanner,
+  OrgSwitcher,
+} from "@agent-native/toolkit/app/org";
 import { RunsTray } from "@agent-native/toolkit/app/progress";
 import { isSettingsPathname } from "@agent-native/toolkit/app/settings";
 import {
   AppSidebarFooter,
   AppSidebarHeader,
-  openCommandMenu,
 } from "@agent-native/toolkit/app/shared";
 import { ChatHistoryMenuItem } from "@agent-native/toolkit/chat-history";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
@@ -86,7 +88,6 @@ import {
   IconShield,
   IconWorld,
   IconDeviceDesktop,
-  IconPlus,
 } from "@tabler/icons-react";
 import {
   createContext,
@@ -97,12 +98,18 @@ import {
   useContext,
   useCallback,
   type ComponentType,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { useIsMobile } from "../../hooks/use-mobile";
+import {
+  firstTaggedAppId,
+  recordChatAppMark,
+  useChatAppMarks,
+} from "../../lib/chat-app-marks";
 import {
   chatFirstPaneSignature,
   planChatFirstAppRoute,
@@ -115,6 +122,11 @@ import {
   resolveDispatchChatFirstAppTarget,
   visibleChatFirstSurfaceTabId,
 } from "../../lib/chat-first-pane";
+import {
+  readChatHistoryIncludesExternal,
+  useChatHistoryIncludesExternal,
+  writeChatHistoryIncludesExternal,
+} from "../../lib/chat-history-source";
 import { getDispatchRunThreadContext } from "../../lib/dispatch-run-thread.js";
 import {
   chatFirstExternalApps,
@@ -123,7 +135,6 @@ import {
 } from "../../lib/other-apps";
 import { cn } from "../../lib/utils";
 import {
-  tierWorkspaceApps,
   useWorkspaceAppLayout,
   appListsStatus,
   type WorkspaceAppsStatus,
@@ -140,6 +151,7 @@ import {
   workspaceAppInitialPathFromPathname,
   workspaceAppDirectHref,
   workspaceAppDirectLaunchHref,
+  workspaceAppHref,
   workspaceAppRoute,
   workspaceAppTargetPath,
   type WorkspaceAppSummary,
@@ -148,23 +160,29 @@ import {
   CHAT_FIRST_PANE_BINDING_MAX_AGE_MS,
   CHAT_FIRST_PANE_CONTEXT_STATE_KEY,
   CHAT_FIRST_PANE_STATE_KEY,
+  parsePersistedChatFirstPane,
 } from "../../shared/chat-first-pane";
 import { AppIcon } from "../app-icon";
-import { CreateAppPopover } from "../create-app-popover";
 import {
   AgentChatSurface,
   ChatFirstAgentsPane,
   ChatFirstAppPane,
-  ChatFirstAppsRail,
   ChatFirstBrowserPane,
-  ChatFirstChatHistory,
-  ChatFirstPrimaryNavigation,
   ChatFirstSessionWatchPane,
   ChatFirstSurfaceContent,
   ChatFirstSurfacePanel,
   ChatFirstSurfacePanelToggle,
   ChatFirstSurfaceTabs,
 } from "../deferred-chat-components.js";
+import { AppPaneHeader } from "../shell/app-pane-header";
+import { useChatColumnWidth } from "../shell/chat-column-width";
+import { ChatHeader } from "../shell/chat-header";
+import {
+  type ChatPaneApp,
+  ChatPaneAppContext,
+} from "../shell/chat-pane-context";
+import { DispatchSidebar } from "../shell/dispatch-sidebar";
+import { chatThreadPath, useSidebarChats } from "../shell/use-sidebar-chats";
 import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../ui/sheet";
 import {
@@ -180,6 +198,7 @@ import {
   WorkspaceAppFrame,
   type WorkspaceAppViewReader,
   WorkspaceAppKeepAlive,
+  useWorkspaceAppChildBrowserTab,
 } from "../workspace-app-host";
 import {
   AppNotice,
@@ -214,6 +233,8 @@ export interface DispatchNavItem {
 export interface DispatchExtensionConfig {
   chatFirst?: boolean;
   navItems?: readonly DispatchNavItem[];
+  /** App-owned downloads listed in the account menu. */
+  utilityLinks?: readonly AccountMenuUtilityLink[];
   queryKeys?: readonly string[];
 }
 
@@ -273,6 +294,8 @@ export interface DispatchSidebarBrandProps {
 
 export interface DispatchNavContentProps extends DispatchSidebarBrandProps {
   onNavigate?: () => void;
+  /** Phone drawer: closes it from the sidebar's own button. */
+  onClose?: () => void;
   extensions?: DispatchExtensionConfig;
   chatFirstMode?: boolean;
   chatFirstEmbedded?: boolean;
@@ -285,7 +308,6 @@ export interface DispatchNavContentProps extends DispatchSidebarBrandProps {
   chatFirstAppsStatus?: WorkspaceAppsStatus;
   chatFirstAppsError?: string | null;
   chatFirstActiveAppId?: string;
-  chatFirstActivePrimaryTab?: ChatFirstPrimaryTab;
   onChatFirstNewChat?: () => void;
   onChatFirstAppOpen?: (app: ChatFirstAppItem) => void;
   onChatFirstAppsRetry?: () => void;
@@ -299,30 +321,13 @@ export interface DispatchLayoutProps extends DispatchSidebarBrandProps {
 }
 
 const CHROMELESS_PATHS = ["/approval", "/browser-chat", "/browser-connect"];
-// With nothing pinned, the sidebar suggests this many apps; All apps has the rest.
-const CHAT_FIRST_RAIL_SUGGESTED_APPS = 3;
 const CHAT_FIRST_ROUTE_TIMEOUT_MS = 6_000;
 const CHAT_FIRST_PANE_READ_TIMEOUT_MS = 450;
 const NO_CHAT_FIRST_APPS: ChatFirstAppItem[] = [];
+const NO_CHAT_APP_MARKS: ReadonlyMap<string, string> = new Map();
 const SIDEBAR_COLLAPSE_KEY = "dispatch.sidebar.collapsed";
-const CHAT_HISTORY_SOURCE_KEY = "dispatch.chat-history.source";
 export const CHAT_FIRST_SURFACE_PANEL_TOGGLE_CLASS_NAME =
   "absolute right-3 top-2 z-20";
-
-function appIds(apps: readonly ChatFirstAppItem[]): string[] {
-  return apps.map((app) => app.id);
-}
-
-function renderChatFirstRailIcon(app: ChatFirstAppItem) {
-  return (
-    <AppIcon
-      id={app.id}
-      name={app.name}
-      size="sm"
-      className="size-7 rounded-lg"
-    />
-  );
-}
 
 interface DispatchChatFirstPane {
   appId: string;
@@ -439,29 +444,6 @@ export function isRedesignedSettingsPath(
   );
 }
 
-function chatFirstPrimaryTabForPath(
-  pathname: string,
-): ChatFirstPrimaryTab | undefined {
-  if (pathname === "/chat" || pathname.startsWith("/chat/")) {
-    return "new-chat";
-  }
-  if (
-    pathname === "/admin/integrations" ||
-    pathname.startsWith("/admin/integrations/")
-  ) {
-    return "integrations";
-  }
-  if (
-    pathname === "/automations" ||
-    pathname.startsWith("/automations/") ||
-    pathname === "/admin/automations" ||
-    pathname.startsWith("/admin/automations/")
-  ) {
-    return "scheduled";
-  }
-  return undefined;
-}
-
 export function dispatchNavLinkTarget(path: string): string {
   if (typeof window === "undefined") return path;
   const basePath = appBasePath();
@@ -498,6 +480,7 @@ const DISPATCH_CHAT_FIRST_COPY_KEYS: Record<string, string> = {
   workspaceApps: "chatFirstWorkspaceApps",
   createWorkspaceApp: "chatFirstCreateWorkspaceApp",
   openApp: "chatFirstOpenApp",
+  openInNewTab: "chatFirstOpenInNewTab",
   appsLoadError: "chatFirstAppsLoadError",
   noWorkspaceApps: "chatFirstNoWorkspaceApps",
   createApp: "chatFirstCreateApp",
@@ -596,24 +579,6 @@ function createDispatchChatFirstCopy(
   };
 }
 
-function chatThreadPath(threadId: string | null): string {
-  return threadId ? `/chat/${encodeURIComponent(threadId)}` : "/chat";
-}
-
-function persistedChatFirstPane(value: unknown): DispatchChatFirstPane | null {
-  if (!value || typeof value !== "object") return null;
-  const record = value as Record<string, unknown>;
-  if (typeof record.appId !== "string" || !record.appId.trim()) return null;
-  return {
-    appId: record.appId,
-    ...(record.placement === "main" || record.placement === "side"
-      ? { placement: record.placement }
-      : {}),
-    ...(typeof record.path === "string" ? { path: record.path } : {}),
-    ...(typeof record.view === "string" ? { view: record.view } : {}),
-  };
-}
-
 function threadIdFromPath(pathname: string): string | null {
   const match = pathname.match(/^\/chat\/([^/]+)/);
   if (!match) return null;
@@ -637,37 +602,10 @@ function threadSourceIcon(platform: string | undefined): ReactNode {
   return <IconWorld size={13} aria-hidden="true" />;
 }
 
-function readChatHistoryIncludesExternal(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return localStorage.getItem(CHAT_HISTORY_SOURCE_KEY) === "all";
-  } catch {
-    // coercion-ok: localStorage is optional browser persistence.
-    return false;
-  }
-}
-
 function DispatchChatsSection({
   onNavigate,
-  showNewChat = false,
-  appsRail,
-  chatFirstMode = false,
-  chatFirstEmbedded = false,
-  collapsed = false,
-  chatFirstNavigation,
 }: {
-  onNavigate?: () => void;
-  showNewChat?: boolean;
-  appsRail?: ReactNode;
-  chatFirstMode?: boolean;
-  chatFirstEmbedded?: boolean;
-  collapsed?: boolean;
-  chatFirstNavigation?: {
-    activeTab?: ChatFirstPrimaryTab;
-    onNewChat?: () => void;
-    onOpenIntegrations: () => void;
-    onOpenScheduled: () => void;
-  };
+  onNavigate?: (() => void) | undefined;
 }) {
   const t = useT();
   const chatFirstCopy = useMemo(() => createDispatchChatFirstCopy(t), [t]);
@@ -693,6 +631,7 @@ function DispatchChatsSection({
   const displayedActiveThreadId =
     threadIdFromPath(localPathname) ??
     (localPathname === "/chat" ? null : activeThreadId);
+
   const history = useOwnershipChatHistory({
     getThreadUrl: (threadId) => appPath(chatThreadPath(threadId)),
     includeExternal,
@@ -750,12 +689,7 @@ function DispatchChatsSection({
 
   useEffect(() => {
     if (!historyPreferenceReady) return;
-    try {
-      localStorage.setItem(
-        CHAT_HISTORY_SOURCE_KEY,
-        includeExternal ? "all" : "local",
-      );
-    } catch {} // coercion-ok: localStorage is optional browser persistence.
+    writeChatHistoryIncludesExternal(includeExternal);
   }, [historyPreferenceReady, includeExternal]);
 
   function openThread(threadId: string, options?: { isNew?: boolean }) {
@@ -811,180 +745,167 @@ function DispatchChatsSection({
     </Tooltip>
   );
 
-  const collapsedChatFirst = collapsed && chatFirstMode;
-  const showChatFirstHistory =
-    !collapsedChatFirst &&
-    chatFirstMode &&
-    (history.loading ||
-      history.sections.some(
-        (section) => section.items.length > 0 || section.error != null,
-      ));
-  // The source toggle filters every section, so it sits in the first header.
-  const chatFirstHistorySections = history.sections.map((section, index) =>
-    index === 0
-      ? {
-          ...section,
-          label: (
-            <div className="flex flex-1 items-center justify-between gap-2">
-              <span>{section.label}</span>
-              {sourceToggle}
-            </div>
-          ),
-        }
-      : section,
-  );
-
   return (
-    <div
-      className={cn(
-        "min-w-0",
-        showNewChat ? "dispatch-chat-first-chats" : "space-y-0.5",
-      )}
-    >
-      {showNewChat && chatFirstNavigation ? (
-        <nav className={cn("space-y-0.5 py-2", collapsed ? "px-1.5" : "px-2")}>
-          <ChatFirstPrimaryNavigation
-            copy={chatFirstCopy}
-            onNewChat={() => {
-              chatFirstNavigation.onNewChat?.();
-              void handleNewChat();
-            }}
-            onOpenIntegrations={chatFirstNavigation.onOpenIntegrations}
-            onOpenScheduled={chatFirstNavigation.onOpenScheduled}
-            onSearch={openCommandMenu}
-            activeTab={chatFirstNavigation.activeTab}
-            collapsed={collapsed}
-          />
-        </nav>
-      ) : null}
-      {!collapsedChatFirst && !showChatFirstHistory ? (
-        <div className="flex justify-end px-2 pt-0.5">{sourceToggle}</div>
-      ) : null}
-      {showChatFirstHistory ? (
-        <ChatFirstChatHistory
-          sections={chatFirstHistorySections}
-          {...history.listProps}
-          onDelete={listProps.onDelete}
-          onNewChat={() => void handleNewChat()}
-          showNewChat={false}
-          railLabels={history.railLabels}
-          activeId={displayedActiveThreadId}
-          label={t("dispatch.sidebar.chats")}
-          onSelect={(threadId) => openThread(threadId)}
-          renameMaxLength={160}
-          labels={{
-            options: (item) =>
-              t("dispatch.sidebar.chatOptions", {
-                title: item.titleText ?? "",
-              }),
-            renameInput: (item) =>
-              t("dispatch.sidebar.renameThread", {
-                title: item.titleText ?? "",
-              }),
-            rename: t("dispatch.sidebar.renameChat"),
-            pin: t("agentChat.contextXray.pin"),
-            unpin: t("agentChat.contextXray.unpin"),
-            delete: t("extensions.delete"),
-          }}
-          renderAdditionalRowActions={(item) => (
-            <>
-              <ChatHistoryMenuItem
-                onSelect={() => {
-                  void writeClipboardText(item.id).then((copied) => {
-                    toast[copied ? "success" : "error"](
-                      copied
-                        ? chatFirstCopy("sessionIdCopied")
-                        : t("agentChat.recovery.copyFailed"),
-                    );
-                  });
-                }}
-              >
-                {chatFirstCopy("copySessionId")}
-              </ChatHistoryMenuItem>
-              {!chatFirstEmbedded ? (
-                <ChatHistoryMenuItem
-                  onSelect={() => {
-                    emitChatFirstSessionWatch({
-                      sessionId: item.id,
-                      title: item.titleText,
-                      kind: "agent-chat",
-                      sourceSessionId: displayedActiveThreadId ?? undefined,
-                    });
-                  }}
-                >
-                  {chatFirstCopy("watchSession")}
-                </ChatHistoryMenuItem>
-              ) : null}
-            </>
-          )}
-          className="min-w-0 px-2"
-        />
-      ) : !collapsedChatFirst && !chatFirstMode ? (
-        <OwnershipChatHistoryRail
-          sections={history.sections}
-          listProps={listProps}
-          activeId={displayedActiveThreadId}
-          onSelect={(threadId) => openThread(threadId)}
-          onNewChat={() => void handleNewChat()}
-          railLabels={{
-            newChat: t("dispatch.sidebar.newChat"),
-          }}
-          renameMaxLength={160}
-          labels={{
-            options: (item) =>
-              t("dispatch.sidebar.chatOptions", {
-                title: item.titleText ?? "",
-              }),
-            renameInput: (item) =>
-              t("dispatch.sidebar.renameThread", {
-                title: item.titleText ?? "",
-              }),
-            rename: t("dispatch.sidebar.renameChat"),
-            pin: t("agentChat.contextXray.pin"),
-            unpin: t("agentChat.contextXray.unpin"),
-            delete: t("extensions.delete"),
-          }}
-          renderAdditionalRowActions={(item) => (
-            <>
-              <ChatHistoryMenuItem
-                onSelect={() => {
-                  void writeClipboardText(item.id).then((copied) => {
-                    toast[copied ? "success" : "error"](
-                      copied
-                        ? chatFirstCopy("sessionIdCopied")
-                        : t("agentChat.recovery.copyFailed"),
-                    );
-                  });
-                }}
-              >
-                {chatFirstCopy("copySessionId")}
-              </ChatHistoryMenuItem>
-              {chatFirstMode && !chatFirstEmbedded ? (
-                <ChatHistoryMenuItem
-                  onSelect={() => {
-                    emitChatFirstSessionWatch({
-                      sessionId: item.id,
-                      title: item.titleText,
-                      kind: "agent-chat",
-                      sourceSessionId: displayedActiveThreadId ?? undefined,
-                    });
-                  }}
-                >
-                  {chatFirstCopy("watchSession")}
-                </ChatHistoryMenuItem>
-              ) : null}
-            </>
-          )}
-          className="min-w-0 px-2"
-        />
-      ) : null}
-      {appsRail}
+    <div className="min-w-0 space-y-0.5">
+      <div className="flex justify-end px-2 pt-0.5">{sourceToggle}</div>
+      <OwnershipChatHistoryRail
+        sections={history.sections}
+        listProps={listProps}
+        activeId={displayedActiveThreadId}
+        onSelect={(threadId) => openThread(threadId)}
+        onNewChat={() => void handleNewChat()}
+        railLabels={{
+          newChat: t("dispatch.sidebar.newChat"),
+        }}
+        renameMaxLength={160}
+        labels={{
+          options: (item) =>
+            t("dispatch.sidebar.chatOptions", {
+              title: item.titleText ?? "",
+            }),
+          renameInput: (item) =>
+            t("dispatch.sidebar.renameThread", {
+              title: item.titleText ?? "",
+            }),
+          rename: t("dispatch.sidebar.renameChat"),
+          pin: t("agentChat.contextXray.pin"),
+          unpin: t("agentChat.contextXray.unpin"),
+          delete: t("extensions.delete"),
+        }}
+        renderAdditionalRowActions={(item) => (
+          <>
+            <ChatHistoryMenuItem
+              onSelect={() => {
+                void writeClipboardText(item.id).then((copied) => {
+                  toast[copied ? "success" : "error"](
+                    copied
+                      ? chatFirstCopy("sessionIdCopied")
+                      : t("agentChat.recovery.copyFailed"),
+                  );
+                });
+              }}
+            >
+              {chatFirstCopy("copySessionId")}
+            </ChatHistoryMenuItem>
+          </>
+        )}
+        className="min-w-0 px-2"
+      />
     </div>
+  );
+}
+
+function DispatchChatFirstNav({
+  brandName,
+  brandIcon,
+  chatFirstEmbedded,
+  collapsed,
+  onCollapsedChange,
+  onClose,
+  onNavigate,
+  apps,
+  appLayout,
+  appsStatus,
+  appsError,
+  activeAppId,
+  onTogglePinned,
+  onNewChat,
+  onOpenApp,
+  onRefreshApps,
+  utilityLinks,
+}: {
+  brandName: ReactNode;
+  brandIcon?: ReactNode;
+  chatFirstEmbedded: boolean;
+  collapsed: boolean;
+  onCollapsedChange?: ((collapsed: boolean) => void) | undefined;
+  onClose?: (() => void) | undefined;
+  onNavigate?: (() => void) | undefined;
+  apps: readonly ChatFirstAppItem[];
+  appLayout?: ChatFirstAppLayoutPreference | undefined;
+  appsStatus: WorkspaceAppsStatus;
+  appsError?: string | null | undefined;
+  activeAppId?: string | undefined;
+  onTogglePinned?: ((appId: string) => void) | undefined;
+  onNewChat?: (() => void) | undefined;
+  onOpenApp?: ((app: ChatFirstAppItem) => void) | undefined;
+  onRefreshApps?: (() => void) | undefined;
+  utilityLinks?: readonly AccountMenuUtilityLink[] | undefined;
+}) {
+  const location = useLocation();
+  const localPathname = localDispatchPath(location.pathname);
+  const includeExternal = useChatHistoryIncludesExternal();
+  const chats = useSidebarChats({
+    routeThreadId: threadIdFromPath(localPathname),
+    onNewChatRoute: localPathname === "/chat",
+    navTarget: dispatchNavLinkTarget,
+    includeExternal,
+    onNavigate,
+  });
+  const appMarks = useChatAppMarks();
+  return (
+    <DispatchSidebar
+      brandName={brandName}
+      brandIcon={brandIcon}
+      brandHref={dispatchNavLinkTarget("/chat")}
+      collapsed={collapsed}
+      onCollapsedChange={onCollapsedChange}
+      onClose={onClose}
+      chats={chats}
+      chatAppMarks={
+        appMarks.status === "ready" ? appMarks.marks : NO_CHAT_APP_MARKS
+      }
+      onNewChat={() => {
+        onNewChat?.();
+        void chats.newChat();
+      }}
+      onWatchChat={
+        chatFirstEmbedded
+          ? undefined
+          : (chat) => {
+              emitChatFirstSessionWatch({
+                sessionId: chat.id,
+                title: chat.title,
+                kind: "agent-chat",
+                sourceSessionId: chats.activeId ?? undefined,
+              });
+            }
+      }
+      apps={apps}
+      appLayout={appLayout}
+      appsStatus={appsStatus}
+      appsError={appsError}
+      activeAppId={activeAppId}
+      onOpenApp={(app) => {
+        onOpenApp?.(app);
+        onNavigate?.();
+      }}
+      onTogglePinned={onTogglePinned}
+      onRefreshApps={() => onRefreshApps?.()}
+      navTarget={dispatchNavLinkTarget}
+      notifications={
+        <NotificationsBell
+          pollMs={30_000}
+          side={collapsed ? "right" : "top"}
+          className="dispatch-side-bell"
+        />
+      }
+      account={
+        <OrgSwitcher
+          compact
+          reserveSpace
+          currentAppId="dispatch"
+          utilityLinks={utilityLinks}
+          className="dispatch-side-account"
+        />
+      }
+    />
   );
 }
 
 export function NavContent({
   onNavigate,
+  onClose,
   extensions,
   brandName = DISPATCH_SIDEBAR_LABEL,
   brandIcon,
@@ -999,21 +920,72 @@ export function NavContent({
   chatFirstAppsStatus = "ready",
   chatFirstAppsError,
   chatFirstActiveAppId,
-  chatFirstActivePrimaryTab,
   onChatFirstNewChat,
   onChatFirstAppOpen,
   onChatFirstAppsRetry,
 }: DispatchNavContentProps) {
+  if (chatFirstMode) {
+    return (
+      <DispatchChatFirstNav
+        brandName={brandName}
+        brandIcon={brandIcon}
+        chatFirstEmbedded={chatFirstEmbedded}
+        collapsed={collapsed}
+        onCollapsedChange={collapsible ? onCollapsedChange : undefined}
+        onClose={onClose}
+        onNavigate={onNavigate}
+        apps={chatFirstApps}
+        appLayout={chatFirstAppLayout}
+        appsStatus={chatFirstAppsStatus}
+        appsError={chatFirstAppsError}
+        activeAppId={chatFirstActiveAppId}
+        onTogglePinned={onChatFirstTogglePinned}
+        onNewChat={onChatFirstNewChat}
+        onOpenApp={onChatFirstAppOpen}
+        onRefreshApps={onChatFirstAppsRetry}
+        utilityLinks={extensions?.utilityLinks}
+      />
+    );
+  }
+  return (
+    <DispatchStandardNav
+      onNavigate={onNavigate}
+      extensions={extensions}
+      brandName={brandName}
+      brandIcon={brandIcon}
+      collapsed={collapsed}
+      collapsible={collapsible}
+      onCollapsedChange={onCollapsedChange}
+    />
+  );
+}
+
+function DispatchStandardNav({
+  onNavigate,
+  extensions,
+  brandName,
+  brandIcon,
+  collapsed,
+  collapsible,
+  onCollapsedChange,
+}: {
+  onNavigate?: (() => void) | undefined;
+  extensions?: DispatchExtensionConfig | undefined;
+  brandName: ReactNode;
+  brandIcon?: ReactNode;
+  collapsed: boolean;
+  collapsible: boolean;
+  onCollapsedChange?: ((collapsed: boolean) => void) | undefined;
+}) {
   const t = useT();
-  const chatFirstCopy = useMemo(() => createDispatchChatFirstCopy(t), [t]);
   const location = useLocation();
   const navigate = useNavigate();
+  const localPathname = localDispatchPath(location.pathname);
   const extensionNavItems = extensions?.navItems ?? EMPTY_NAV_ITEMS;
   const primaryNavItems = [
     ...PRIMARY_NAV_ITEMS,
     ...navItemsForSection(extensionNavItems, "primary"),
   ];
-  const localPathname = localDispatchPath(location.pathname);
   const navLabel = (item: DispatchNavItem) => {
     const key =
       item.id === "thread-debug"
@@ -1052,109 +1024,6 @@ export function NavContent({
   const feedbackButton = (
     <FeedbackButton variant={collapsed ? "icon" : "sidebar"} side="right" />
   );
-  const chatFirstCreateAppTrigger = useMemo(
-    () => (
-      <CreateAppPopover
-        align="start"
-        trigger={
-          <button
-            type="button"
-            className="flex size-6 items-center justify-center rounded text-sidebar-foreground/55 hover:bg-sidebar-accent hover:text-sidebar-foreground"
-            aria-label={chatFirstCopy("createWorkspaceApp")}
-            title={chatFirstCopy("createWorkspaceApp")}
-          >
-            <IconPlus size={14} aria-hidden="true" />
-          </button>
-        }
-      />
-    ),
-    [chatFirstCopy],
-  );
-
-  const chatFirstAppTiers = useMemo(
-    () =>
-      tierWorkspaceApps(
-        chatFirstApps,
-        chatFirstAppLayout ?? { pinnedIds: [], orderedIds: [] },
-      ),
-    [chatFirstAppLayout, chatFirstApps],
-  );
-  // One section: the user's pins, or until they pin something, a few apps
-  // (workspace apps first, else hosted ones). The open app always shows.
-  const chatFirstAppSections = useMemo<ChatFirstAppRailSection[]>(() => {
-    const { pinned, apps, hosted } = chatFirstAppTiers;
-    const ids = appIds(
-      pinned.length > 0
-        ? pinned
-        : (apps.length > 0 ? apps : hosted).slice(
-            0,
-            CHAT_FIRST_RAIL_SUGGESTED_APPS,
-          ),
-    );
-    if (
-      chatFirstActiveAppId &&
-      !ids.includes(chatFirstActiveAppId) &&
-      chatFirstApps.some((app) => app.id === chatFirstActiveAppId)
-    ) {
-      ids.push(chatFirstActiveAppId);
-    }
-    return [
-      {
-        id: pinned.length > 0 ? "pinned" : "apps",
-        label:
-          pinned.length > 0
-            ? t("dispatch.pages.pinnedApps")
-            : t("dispatch.nav.apps"),
-        appIds: ids,
-        action: chatFirstCreateAppTrigger,
-        ...(chatFirstAppsStatus === "ready" && ids.length === 0
-          ? { emptyLabel: chatFirstCopy("noWorkspaceApps") }
-          : {}),
-      },
-    ];
-  }, [
-    chatFirstActiveAppId,
-    chatFirstAppTiers,
-    chatFirstApps,
-    chatFirstAppsStatus,
-    chatFirstCopy,
-    chatFirstCreateAppTrigger,
-    t,
-  ]);
-
-  const openChatFirstRailApp = useCallback(
-    (app: ChatFirstAppItem) => {
-      onChatFirstAppOpen?.(app);
-      onNavigate?.();
-    },
-    [onChatFirstAppOpen, onNavigate],
-  );
-  const openChatFirstAllApps = useCallback(() => {
-    void navigate(dispatchNavLinkTarget("/apps"));
-    onNavigate?.();
-  }, [navigate, onNavigate]);
-
-  const chatFirstAppsRail = (
-    <ChatFirstAppsRail
-      apps={chatFirstApps}
-      sections={chatFirstAppSections}
-      activeAppId={chatFirstActiveAppId}
-      activeTab={chatFirstActivePrimaryTab}
-      collapsed={collapsed}
-      grayscaleInactiveIcons={false}
-      loading={chatFirstAppsStatus === "loading"}
-      error={chatFirstAppsError}
-      layout={chatFirstAppLayout}
-      onTogglePinned={onChatFirstTogglePinned}
-      onRetry={onChatFirstAppsRetry}
-      onOpenApp={openChatFirstRailApp}
-      onOpenAllApps={openChatFirstAllApps}
-      createAppTrigger={chatFirstCreateAppTrigger}
-      renderIcon={renderChatFirstRailIcon}
-      copy={chatFirstCopy}
-    />
-  );
-
   const renderNavItem = (item: DispatchNavItem) => {
     const Icon = item.icon;
     const itemMatchesLocalPath = navItemMatchesPath(item, localPathname);
@@ -1242,11 +1111,7 @@ export function NavContent({
           </Link>
         )}
         {!collapsed && item.id === "chat" && itemMatchesLocalPath ? (
-          <DispatchChatsSection
-            onNavigate={onNavigate}
-            chatFirstMode={chatFirstMode}
-            chatFirstEmbedded={chatFirstEmbedded}
-          />
+          <DispatchChatsSection onNavigate={onNavigate} />
         ) : null}
       </li>
     );
@@ -1260,6 +1125,14 @@ export function NavContent({
         )}
       >
         {BOTTOM_NAV_ITEMS.map(renderNavItem)}
+        <li>
+          <NotificationsBell
+            pollMs={30_000}
+            side={collapsible ? "right" : "top"}
+            variant="sidebar"
+            collapsed={collapsed}
+          />
+        </li>
       </ul>
     </nav>
   );
@@ -1273,47 +1146,18 @@ export function NavContent({
         collapsed={collapsed}
       />
 
-      {chatFirstMode ? (
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-          <DispatchChatsSection
-            onNavigate={onNavigate}
-            showNewChat
-            chatFirstMode
-            chatFirstEmbedded={chatFirstEmbedded}
-            collapsed={collapsed}
-            chatFirstNavigation={{
-              activeTab: chatFirstActivePrimaryTab,
-              onNewChat: onChatFirstNewChat,
-              onOpenIntegrations: () => {
-                void navigate(dispatchNavLinkTarget("/admin/integrations"));
-                onNavigate?.();
-              },
-              onOpenScheduled: () => {
-                void navigate(dispatchNavLinkTarget("/admin/automations"));
-                onNavigate?.();
-              },
-            }}
-            appsRail={chatFirstAppsRail}
-          />
-        </div>
-      ) : null}
-      {!chatFirstMode ? (
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <nav className={cn("py-2", collapsed ? "px-1.5" : "px-2")}>
-            <ul
-              className={cn(
-                collapsed ? "flex flex-col items-center gap-1" : "space-y-0.5",
-              )}
-            >
-              {primaryNavItems.map(renderNavItem)}
-            </ul>
-          </nav>
-        </div>
-      ) : null}
-      <div
-        className="mt-auto shrink-0"
-        data-dispatch-sidebar-footer={chatFirstMode ? "chat-first" : "standard"}
-      >
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <nav className={cn("py-2", collapsed ? "px-1.5" : "px-2")}>
+          <ul
+            className={cn(
+              collapsed ? "flex flex-col items-center gap-1" : "space-y-0.5",
+            )}
+          >
+            {primaryNavItems.map(renderNavItem)}
+          </ul>
+        </nav>
+      </div>
+      <div className="mt-auto shrink-0" data-dispatch-sidebar-footer="standard">
         {bottomNavigation}
         <AppSidebarFooter
           collapsed={collapsed}
@@ -1324,8 +1168,9 @@ export function NavContent({
               compact={collapsed}
               reserveSpace
               currentAppId="dispatch"
+              utilityLinks={extensions?.utilityLinks}
               className={cn(
-                "!bg-transparent !text-primary hover:!bg-accent/60 hover:!text-primary",
+                "!bg-transparent !text-foreground hover:!bg-accent/60 hover:!text-foreground",
                 collapsed ? "!size-9 !p-0 [&>svg]:!size-4" : "min-w-0 flex-1",
               )}
             />
@@ -1490,6 +1335,21 @@ function DispatchLayout({
       }
       const threadId = detail.threadId;
       if (!threadId) return;
+      const draft = getChatFirstSurfaceTabsStore("new").getSnapshot();
+      const draftApp = draft.tabs.find(
+        (tab) =>
+          tab.id ===
+          visibleChatFirstSurfaceTabId(draft.tabs, draft.activeTabId),
+      );
+      if (
+        draftApp?.kind === "app" &&
+        draftApp.appId &&
+        !firstTaggedAppId(detail.text)
+      ) {
+        recordChatAppMark(threadId, draftApp.appId).catch((error: unknown) => {
+          console.error("[dispatch] could not record the chat's app", error);
+        });
+      }
       setSentNewChat((current) =>
         current?.locationKey === newChatLocationKey &&
         current.threadId === threadId &&
@@ -1604,12 +1464,17 @@ function DispatchLayout({
         id: app.id,
         name: app.name,
         source: app.source ?? "workspace",
+        href: workspaceAppHref(app),
       })),
     [chatFirstWorkspaceApps],
   );
+  const openChatFirstAppInPaneRef = useRef<
+    ((app: ChatFirstAppItem) => boolean) | null
+  >(null);
   const openChatFirstApp = useCallback(
     (app: ChatFirstAppItem) => {
       if (isDispatchWorkspaceAppId(app.id)) return;
+      if (openChatFirstAppInPaneRef.current?.(app)) return;
       const registration = chatFirstAppRegistrations.find(
         (candidate) => candidate.id.toLowerCase() === app.id.toLowerCase(),
       );
@@ -1673,6 +1538,13 @@ function DispatchLayout({
   const [pendingChatFirstPaneRestore, setPendingChatFirstPaneRestore] =
     useState<DispatchChatFirstPane | null>(null);
   const [chatFirstNotice, setChatFirstNotice] = useState<string | null>(null);
+  const [chatColumnHidden, setChatColumnHidden] = useState(false);
+  const [lastClosedPaneApp, setLastClosedPaneApp] = useState<{
+    scope: string;
+    appId: string;
+  } | null>(null);
+  const chatColumn = useChatColumnWidth();
+  const chatAppMarks = useChatAppMarks();
   const chatFirstSessionWatch = useChatFirstSessionWatch();
   const chatFirstSurfaceTabs = useChatFirstSurfaceTabs(chatFirstSurfaceScope);
   const chatFirstSurfaceTabsStore = getChatFirstSurfaceTabsStore(
@@ -1694,6 +1566,8 @@ function DispatchLayout({
     chatFirstSurfaceScope,
   );
   const chatFirstPaneHydratedRef = useRef(false);
+  const chatFirstSurfaceScopeRef = useRef(chatFirstSurfaceScope);
+  chatFirstSurfaceScopeRef.current = chatFirstSurfaceScope;
   const pendingChatFirstOpenAppRef = useRef<ChatFirstOpenAppDetail | null>(
     null,
   );
@@ -1703,6 +1577,7 @@ function DispatchLayout({
     tabId: string;
   } | null>(null);
   const turnViewportLockRef = useRef(createTurnViewportLock());
+  const workspaceAppChildTab = useWorkspaceAppChildBrowserTab();
   const previousChatFirstSurfaceScopeRef = useRef(chatFirstSurfaceScope);
   const previousChatFirstSurfaceTabCountRef = useRef<number | null>(null);
   const activeChatFirstSurfaceTab = useMemo(
@@ -1847,12 +1722,6 @@ function DispatchLayout({
     activeChatFirstSurfaceTab.placement === "main";
   const chatFirstAppSelected =
     chatFirstMode && activeChatFirstSurfaceTab?.kind === "app";
-  const chatFirstActivePrimaryTab = chatFirstAppSelected
-    ? activeChatFirstSurfaceTab?.kind === "app" &&
-      activeChatFirstSurfaceTab.appId === "dispatch"
-      ? chatFirstPrimaryTabForPath(activeChatFirstSurfaceTab.path ?? "")
-      : undefined
-    : chatFirstPrimaryTabForPath(localPathname);
   const chatFirstActiveAppId = isWorkspaceAppRoute
     ? (workspaceAppIdFromRoute(localPathname) ?? undefined)
     : chatFirstAppSelected && activeChatFirstSurfaceTab?.kind === "app"
@@ -1897,8 +1766,9 @@ function DispatchLayout({
       pane: DispatchChatFirstPane,
       placement: ChatFirstAppSurfacePlacement = "side",
       provisional = false,
+      beforeChat = false,
     ) => {
-      if (placement === "side" && !chatFirstHasActiveChat) {
+      if (placement === "side" && !chatFirstHasActiveChat && !beforeChat) {
         pendingChatFirstOpenAppRef.current = {
           app: pane.appId,
           ...(pane.path ? { path: pane.path } : {}),
@@ -1906,7 +1776,6 @@ function DispatchLayout({
         };
         return;
       }
-      setSidebarCollapsed(true);
       setChatFirstNotice(null);
       closeChatFirstSessionWatch();
       if (!isChatRoute) {
@@ -1963,6 +1832,26 @@ function DispatchLayout({
       setChatFirstSurfacePanelOpen,
     ],
   );
+  openChatFirstAppInPaneRef.current =
+    chatFirstMode && isChatRoute
+      ? (app) => {
+          const builtin = chatFirstAppRegistrations.some(
+            (candidate) =>
+              candidate.id.toLowerCase() === app.id.toLowerCase() &&
+              candidate.source === "builtin",
+          );
+          if (builtin) return false;
+          const resolution = resolveDispatchChatFirstAppTarget(
+            { app: app.id },
+            chatFirstAppRegistrations,
+            { currentOrigin: window.location.origin },
+          );
+          if (resolution.status !== "ready") return false;
+          setChatColumnHidden(false);
+          openChatFirstPane(resolution.target, "side", false, true);
+          return true;
+        }
+      : null;
   const openChatFirstSurface = useCallback(
     (kind: ChatFirstSurfaceKind) => {
       if (kind === "browser") {
@@ -2216,21 +2105,33 @@ function DispatchLayout({
     }
     chatFirstPaneHydratedRef.current = true;
     if (chatFirstPane) return;
+    const unreadable = () =>
+      setChatFirstNotice(
+        "The last app pane could not be restored from workspace state.",
+      );
+    const scope = chatFirstSurfaceScope;
     let active = true;
+    let settled = false;
     void readClientAppState<unknown>(CHAT_FIRST_PANE_STATE_KEY)
       .then((value) => {
+        settled = true;
         if (!active) return;
-        setPendingChatFirstPaneRestore(persistedChatFirstPane(value));
+        const state = parsePersistedChatFirstPane(value);
+        if (state.status === "restorable") {
+          setPendingChatFirstPaneRestore(state.pane);
+        } else if (state.status === "unreadable") {
+          unreadable();
+        }
       })
       .catch(() => {
-        if (active) {
-          setChatFirstNotice(
-            "The last app pane could not be restored from workspace state.",
-          );
-        }
+        settled = true;
+        if (active) unreadable();
       });
     return () => {
       active = false;
+      if (!settled && chatFirstSurfaceScopeRef.current === scope) {
+        chatFirstPaneHydratedRef.current = false;
+      }
     };
   }, [chatFirstMode, chatFirstPane, chatFirstSurfaceScope, isChatRoute]);
 
@@ -2291,6 +2192,14 @@ function DispatchLayout({
     pendingChatFirstPaneRestore,
   ]);
 
+  const carriedChatFirstPaneRef = useRef<DispatchChatFirstPane | null>(null);
+  const draftPaneClearedRef = useRef(false);
+  useEffect(() => {
+    if (draftPaneClearedRef.current) return;
+    draftPaneClearedRef.current = true;
+    if (chatFirstSurfaceScope === "new") chatFirstSurfaceTabsStore.closeAll();
+  }, [chatFirstSurfaceScope, chatFirstSurfaceTabsStore]);
+
   useEffect(() => {
     if (previousChatFirstSurfaceScopeRef.current === chatFirstSurfaceScope) {
       return;
@@ -2306,17 +2215,67 @@ function DispatchLayout({
     chatFirstSurfaceTabsStore.closeAll();
     setChatFirstSurfacePanelOpen(false);
     closeChatFirstSessionWatch();
+    setChatColumnHidden(false);
+    const carried = carriedChatFirstPaneRef.current;
+    carriedChatFirstPaneRef.current = null;
+    if (carried && chatFirstSurfaceScope === "new") {
+      openChatFirstPane(carried, "side", false, true);
+      return;
+    }
+    if (!chatGainedItsId) return;
+    const draftTabs = getChatFirstSurfaceTabsStore("new");
+    const draft = draftTabs.getSnapshot();
+    const draftTabId = visibleChatFirstSurfaceTabId(
+      draft.tabs,
+      draft.activeTabId,
+    );
+    const draftApp = draft.tabs.find((tab) => tab.id === draftTabId);
+    draftTabs.closeAll();
+    if (draftApp?.kind === "app" && draftApp.appId) {
+      openChatFirstPane({
+        appId: draftApp.appId,
+        ...(draftApp.path ? { path: draftApp.path } : {}),
+        ...(draftApp.view ? { view: draftApp.view } : {}),
+      });
+    }
   }, [
     chatFirstSurfaceScope,
     chatFirstSurfaceTabsStore,
+    openChatFirstPane,
     persistChatFirstPane,
     setChatFirstSurfacePanelOpen,
+  ]);
+
+  const chatAppOpenedForScopeRef = useRef<string | null>(null);
+  const chatMarkedAppId =
+    chatFirstMode &&
+    isChatRoute &&
+    chatFirstHasActiveChat &&
+    chatAppMarks.status === "ready"
+      ? (chatAppMarks.marks.get(chatFirstSurfaceScope) ?? null)
+      : null;
+  useEffect(() => {
+    if (!chatFirstHasActiveChat) {
+      chatAppOpenedForScopeRef.current = null;
+      return;
+    }
+    if (!chatMarkedAppId) return;
+    if (chatAppOpenedForScopeRef.current === chatFirstSurfaceScope) return;
+    chatAppOpenedForScopeRef.current = chatFirstSurfaceScope;
+    if (chatFirstSurfaceTabsStore.getSnapshot().tabs.length > 0) return;
+    openChatFirstPane({ appId: chatMarkedAppId });
+  }, [
+    chatFirstHasActiveChat,
+    chatFirstSurfaceScope,
+    chatFirstSurfaceTabsStore,
+    chatMarkedAppId,
+    openChatFirstPane,
   ]);
 
   useEffect(() => {
     const tabCount = chatFirstSurfaceTabs.tabs.length;
     const previousTabCount = previousChatFirstSurfaceTabCountRef.current;
-    if (!chatFirstMode || !chatFirstHasActiveChat) {
+    if (!chatFirstMode) {
       setChatFirstSurfacePanelOpen(false);
     } else if (
       tabCount > 0 &&
@@ -2884,6 +2843,62 @@ function DispatchLayout({
         renderTab={renderChatFirstSurfaceTab}
       />
     ) : null;
+  const chatPaneShown =
+    chatFirstMode &&
+    chatFirstSurfacePanel.open &&
+    chatFirstSurfaceTabs.tabs.length > 0;
+  const chatPaneAppTab =
+    chatPaneShown && visibleChatFirstSurfaceTab?.kind === "app"
+      ? visibleChatFirstSurfaceTab
+      : null;
+  const chatPaneAppFor = (appId: string): ChatPaneApp => {
+    const app = chatFirstResolvableApps.find(
+      (candidate) => candidate.id.toLowerCase() === appId.toLowerCase(),
+    );
+    return { id: app?.id ?? appId, name: app?.name ?? appId, icon: app?.icon };
+  };
+  const chatPaneApp = chatPaneAppTab?.appId
+    ? chatPaneAppFor(chatPaneAppTab.appId)
+    : null;
+  const chatPaneAppSummary = chatPaneApp
+    ? chatFirstResolvableApps.find((app) => app.id === chatPaneApp.id)
+    : undefined;
+  const reopenAppId =
+    chatPaneShown || !chatFirstHasActiveChat
+      ? null
+      : lastClosedPaneApp?.scope === chatFirstSurfaceScope
+        ? lastClosedPaneApp.appId
+        : chatAppMarks.status === "ready"
+          ? (chatAppMarks.marks.get(chatFirstSurfaceScope) ?? null)
+          : null;
+  const startChatInPlace = () => {
+    carriedChatFirstPaneRef.current = chatPaneAppTab?.appId
+      ? {
+          appId: chatPaneAppTab.appId,
+          ...(chatPaneAppTab.path ? { path: chatPaneAppTab.path } : {}),
+          ...(chatPaneAppTab.view ? { view: chatPaneAppTab.view } : {}),
+        }
+      : null;
+    if (!carriedChatFirstPaneRef.current) {
+      closeChatFirstSessionWatch();
+      chatFirstSurfaceTabsStore.closeAll();
+      setChatFirstSurfacePanelOpen(false);
+    }
+    navigateWithAgentChatViewTransition(
+      navigate,
+      dispatchNavLinkTarget("/chat"),
+    );
+  };
+  const closeChatPaneApp = () => {
+    if (chatPaneAppTab?.appId) {
+      setLastClosedPaneApp({
+        scope: chatFirstSurfaceScope,
+        appId: chatPaneAppTab.appId,
+      });
+      closeChatFirstSurfaceTab(chatPaneAppTab);
+    }
+    setChatColumnHidden(false);
+  };
 
   if (CHROMELESS_PATHS.some((path) => localPathname === path)) {
     return <>{children}</>;
@@ -3060,9 +3075,12 @@ function DispatchLayout({
           appName={workspaceAppChatRegistration.name ?? workspaceAppId}
           agentPageHref={agentPageHref}
           onFullscreenRequest={openAskAgentFullscreen}
+          browserTabId={workspaceAppChildTab.browserTabId}
         >
           <WorkspaceAppKeepAlive
             activeAppId={workspaceAppId}
+            claimBrowserTab
+            onViewReaderChange={workspaceAppChildTab.onViewReaderChange}
             {...(workspaceAppDeepPath
               ? { initialPath: workspaceAppDeepPath }
               : {})}
@@ -3095,22 +3113,73 @@ function DispatchLayout({
         >
           {chatFirstSurfaceContent}
         </div>
-      ) : (
-        <>
-          {appContent}
-          {chatFirstMode &&
-          chatFirstHasActiveChat &&
-          chatFirstSurfacePanel.open ? (
-            <ChatFirstSurfacePanel
-              width={chatFirstSurfaceResize.width}
-              onResizePointerDown={chatFirstSurfaceResize.onPointerDown}
-              copy={chatFirstCopy}
-            >
-              {chatFirstSurfaceTabsBar}
-              {chatFirstSurfaceContent}
-            </ChatFirstSurfacePanel>
+      ) : chatFirstMode ? (
+        <ChatPaneAppContext.Provider value={chatPaneApp}>
+          <div
+            className="dispatch-chat-column dispatch-shell"
+            data-pane-open={chatPaneShown || undefined}
+            data-hidden={(chatPaneShown && chatColumnHidden) || undefined}
+            style={
+              {
+                "--dispatch-chat-column-width": `${chatColumn.width}px`,
+              } as CSSProperties
+            }
+          >
+            <ChatHeader
+              threadId={chatFirstHasActiveChat ? chatFirstSurfaceScope : null}
+              paneOpen={chatPaneShown}
+              paneApp={chatPaneApp}
+              onCloseChat={() => setChatColumnHidden(true)}
+              onNewChat={startChatInPlace}
+              reopenApp={reopenAppId ? chatPaneAppFor(reopenAppId) : null}
+              onReopenApp={(app) =>
+                openChatFirstPane({ appId: app.id }, "side", false, true)
+              }
+              onOpenSidebar={() => setMobileOpen(true)}
+            />
+            {appContent}
+          </div>
+          {chatPaneShown ? (
+            <>
+              {chatColumnHidden ? null : (
+                <div
+                  role="separator"
+                  aria-orientation="vertical"
+                  aria-label={t("mvpHome.resizeChat")}
+                  aria-valuenow={chatColumn.width}
+                  tabIndex={0}
+                  className="dispatch-pane-resize-handle"
+                  onPointerDown={chatColumn.onPointerDown}
+                  onKeyDown={chatColumn.onKeyDown}
+                />
+              )}
+              <section
+                className="dispatch-app-pane dispatch-shell"
+                aria-label={chatPaneApp?.name ?? chatFirstCopy("sideSurfaces")}
+                data-chat-first-surface-panel
+              >
+                {chatPaneApp ? (
+                  <AppPaneHeader
+                    app={chatPaneApp}
+                    href={
+                      chatPaneAppSummary
+                        ? workspaceAppHref(chatPaneAppSummary)
+                        : null
+                    }
+                    chatHidden={chatColumnHidden}
+                    onOpenChat={() => setChatColumnHidden(false)}
+                    onClose={closeChatPaneApp}
+                  />
+                ) : (
+                  chatFirstSurfaceTabsBar
+                )}
+                {chatFirstSurfaceContent}
+              </section>
+            </>
           ) : null}
-        </>
+        </ChatPaneAppContext.Provider>
+      ) : (
+        appContent
       )}
     </div>
   ) : workspaceAppRouteActive ? null : isWorkspaceAppRoute ? (
@@ -3142,6 +3211,8 @@ function DispatchLayout({
                 className={cn(
                   "agent-layout-left-drawer hidden shrink-0 flex-col border-e !border-e-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 ease-out lg:flex",
                   sidebarCollapsed ? "w-14" : "w-[260px]",
+                  chatFirstMode &&
+                    "[--agent-layout-left-drawer-expanded-width:280px]",
                 )}
               >
                 <NavContent
@@ -3159,7 +3230,6 @@ function DispatchLayout({
                     chatFirstAppsError ? chatFirstCopy("appsLoadError") : null
                   }
                   chatFirstActiveAppId={chatFirstActiveAppId}
-                  chatFirstActivePrimaryTab={chatFirstActivePrimaryTab}
                   onChatFirstNewChat={() => {
                     closeChatFirstSessionWatch();
                     chatFirstSurfaceTabsStore.closeAll();
@@ -3167,7 +3237,6 @@ function DispatchLayout({
                   }}
                   onChatFirstAppOpen={(app) => {
                     if (isDispatchWorkspaceAppId(app.id)) return;
-                    setSidebarCollapsed(true);
                     openChatFirstApp(app);
                   }}
                   onChatFirstAppsRetry={() => {
@@ -3183,7 +3252,10 @@ function DispatchLayout({
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetContent
                 side="left"
-                className="w-72 bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+                className={cn(
+                  "bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden",
+                  chatFirstMode ? "w-full sm:max-w-none" : "w-72",
+                )}
               >
                 <SheetTitle className="sr-only">
                   {t("dispatch.nav.navigation")}
@@ -3207,7 +3279,6 @@ function DispatchLayout({
                       chatFirstAppsError ? chatFirstCopy("appsLoadError") : null
                     }
                     chatFirstActiveAppId={chatFirstActiveAppId}
-                    chatFirstActivePrimaryTab={chatFirstActivePrimaryTab}
                     onChatFirstNewChat={() => {
                       closeChatFirstSessionWatch();
                       chatFirstSurfaceTabsStore.closeAll();
@@ -3219,6 +3290,7 @@ function DispatchLayout({
                       void chatFirstConnectedAppsQuery.refetch();
                     }}
                     onNavigate={() => setMobileOpen(false)}
+                    onClose={() => setMobileOpen(false)}
                   />
                 </div>
               </SheetContent>

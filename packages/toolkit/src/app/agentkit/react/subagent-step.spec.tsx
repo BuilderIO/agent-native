@@ -225,7 +225,7 @@ describe("AgentSubagentStep", () => {
     // Its state is said in words, not only by the shimmer.
     expect(
       content?.querySelector(
-        '.agentkit-activity-item[data-status="running"] .agentkit-visually-hidden',
+        '.agentkit-activity-item[data-status="running"] [role="status"]',
       )?.textContent,
     ).toBe("Running");
     const message = content?.querySelector(
@@ -407,7 +407,7 @@ describe("AgentSubagentStep", () => {
     await toggle(step);
     const words = (status: string) =>
       step.querySelector(
-        `.agentkit-activity-item[data-status="${status}"] .agentkit-visually-hidden`,
+        `.agentkit-activity-item[data-status="${status}"] [role="status"]`,
       )?.textContent;
     expect(words("failed")).toBe("Failed");
     expect(words("cancelled")).toBe("Stopped");

@@ -16,6 +16,7 @@ import {
   contentDatabaseFilterOperatorsForType,
   contentDatabaseFilterToday,
   contentDatabaseFilterTree,
+  contentDatabasePersonFilterValues,
   contentDatabaseRelativeDateRange,
   contentDatabaseRelativeDateRangeToken,
   contentDatabaseSortOrder,
@@ -1430,5 +1431,164 @@ describe("content database sort order", () => {
       "unchecked",
       "cleared",
     ]);
+  });
+});
+
+describe("content database Form column filters", () => {
+  const formProperty = {
+    definition: {
+      ...dateProperty.definition,
+      id: "form",
+      name: "Form",
+      type: "form_response",
+    },
+    value: null,
+    editable: false,
+  } satisfies DocumentProperty;
+
+  function answered(
+    id: string,
+    response: string[] | null,
+  ): ContentDatabaseItem {
+    return {
+      ...item(id, id, "2026-11-30"),
+      properties: [{ ...formProperty, value: response }],
+    };
+  }
+
+  const items = [
+    answered("intake-anonymous", ["intake", "Sleep study intake", "anonymous"]),
+    answered("intake-sam", ["intake", "Sleep study intake", "sam@lab.example"]),
+    answered("follow-up", ["follow-up", "Follow-up", "anonymous"]),
+    answered("typed", null),
+  ];
+
+  function matching(filter: Omit<ContentDatabaseFilter, "key" | "label">) {
+    return applyContentDatabaseTableQuery(items, [formProperty], {
+      search: "",
+      filters: [{ key: "form", label: "Form", ...filter }],
+      sorts: [],
+      filterMode: "and",
+    }).map((row) => row.document.id);
+  }
+
+  it("keeps only one form's answers when filtered by that form", () => {
+    expect(matching({ operator: "contains", value: "intake" })).toEqual([
+      "intake-anonymous",
+      "intake-sam",
+    ]);
+    expect(matching({ operator: "does_not_equal", value: "intake" })).toEqual([
+      "follow-up",
+      "typed",
+    ]);
+  });
+
+  it("tells answers from records made any other way", () => {
+    expect(matching({ operator: "is_empty", value: "" })).toEqual(["typed"]);
+    expect(matching({ operator: "is_not_empty", value: "" })).toHaveLength(3);
+  });
+
+  it("offers a form's choice operators", () => {
+    expect(contentDatabaseFilterOperatorsForType("form_response")).toEqual([
+      "contains",
+      "does_not_equal",
+      "is_empty",
+      "is_not_empty",
+    ]);
+  });
+});
+
+describe("content database Me filters", () => {
+  const ownerProperty = {
+    definition: {
+      ...dateProperty.definition,
+      id: "owner",
+      name: "Owner",
+      type: "person",
+    },
+    value: null,
+    editable: true,
+  } satisfies DocumentProperty;
+
+  function owned(id: string, owners: string[] | null): ContentDatabaseItem {
+    return {
+      ...item(id, id, "2026-12-03"),
+      properties: [{ ...ownerProperty, value: owners }],
+    };
+  }
+
+  const items = [
+    owned("ada", ["ada@example.com"]),
+    owned("lin", ["Lin@Example.com"]),
+    owned("both", ["ada@example.com", "lin@example.com"]),
+    owned("nobody", null),
+  ];
+
+  function matching(
+    operator: ContentDatabaseFilter["operator"],
+    people: string[],
+    viewerEmail: string | null,
+  ) {
+    return applyContentDatabaseTableQuery(
+      items,
+      [ownerProperty],
+      {
+        search: "",
+        filters: [
+          {
+            key: "owner",
+            label: "Owner",
+            operator,
+            value: JSON.stringify(people),
+          },
+        ],
+        sorts: [],
+        filterMode: "and",
+      },
+      { viewerEmail },
+    ).map((row) => row.document.id);
+  }
+
+  it("reads Me as whoever opens the view", () => {
+    expect(matching("contains", ["@me"], "ada@example.com")).toEqual([
+      "ada",
+      "both",
+    ]);
+    expect(matching("contains", ["@ME"], " LIN@example.com ")).toEqual([
+      "lin",
+      "both",
+    ]);
+  });
+
+  it("matches no one as Me when nobody is signed in", () => {
+    expect(matching("contains", ["@me"], null)).toEqual([]);
+    expect(matching("does_not_equal", ["@me"], "")).toEqual([
+      "ada",
+      "lin",
+      "both",
+      "nobody",
+    ]);
+  });
+
+  it("combines Me with other people and with is not", () => {
+    expect(
+      matching("contains", ["@me", "lin@example.com"], "ada@example.com"),
+    ).toEqual(["ada", "lin", "both"]);
+    expect(matching("does_not_equal", ["@me"], "ada@example.com")).toEqual([
+      "lin",
+      "nobody",
+    ]);
+  });
+
+  it("keeps an email filter on that one person, whoever reads it", () => {
+    expect(
+      matching("contains", ["ada@example.com"], "lin@example.com"),
+    ).toEqual(["ada", "both"]);
+    expect(
+      contentDatabasePersonFilterValues(
+        JSON.stringify(["@me", "Ada@example.com", "lin@example.com"]),
+        "ADA@example.com",
+      ),
+    ).toEqual(["ada@example.com", "lin@example.com"]);
   });
 });

@@ -1,5 +1,290 @@
 # @agent-native/scheduling
 
+## 0.4.13
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8381a40]
+- Updated dependencies
+- Updated dependencies [b306e46]
+  - @agent-native/toolkit@0.240.2
+
+## 0.4.12
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [26dabb9]
+- Updated dependencies [3c67906]
+- Updated dependencies [34a6dc7]
+- Updated dependencies
+  - @agent-native/toolkit@0.240.1
+
+## 0.4.11
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [498421d]
+- Updated dependencies [49d6f5f]
+- Updated dependencies [f9abd2d]
+- Updated dependencies [498f623]
+- Updated dependencies
+- Updated dependencies [768e8bd]
+- Updated dependencies [cdd4309]
+  - @agent-native/toolkit@0.240.0
+
+## 0.4.10
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [4c80c18]
+- Updated dependencies [9cddece]
+- Updated dependencies
+- Updated dependencies [9cddece]
+  - @agent-native/toolkit@0.239.0
+
+## 0.4.9
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 605687b: Requires zod ^4.6.7, which builds schemas about 2.5x faster at server startup. Provider tool schemas still send tuples open (zod 4.6 closes them with `items: false` and `maxItems`), and action input errors still name the field that failed inside a union, which zod 4.6 otherwise reports as "Invalid input". `flattenUnionIssues` is exported from `@agent-native/core/action` for apps that report zod issues themselves.
+- Updated dependencies [30e742c]
+- Updated dependencies [156aafa]
+- Updated dependencies [521bee0]
+- Updated dependencies [156aafa]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [015a56d]
+- Updated dependencies [98823be]
+- Updated dependencies [21437af]
+- Updated dependencies [d30a932]
+- Updated dependencies [6396072]
+- Updated dependencies [b9fefec]
+- Updated dependencies [8af2e00]
+- Updated dependencies [156aafa]
+- Updated dependencies [91210e2]
+- Updated dependencies [9f8c305]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [861a448]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [7109f51]
+- Updated dependencies [2031cbc]
+- Updated dependencies [4729740]
+- Updated dependencies [4aca7ce]
+- Updated dependencies [36f3c53]
+- Updated dependencies [a6a7286]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [bb0799b]
+- Updated dependencies [156aafa]
+- Updated dependencies [2a6115e]
+- Updated dependencies [9e998e5]
+- Updated dependencies [4729740]
+- Updated dependencies [4729740]
+- Updated dependencies [6396072]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [3b409d4]
+- Updated dependencies [85badcb]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [63781fc]
+- Updated dependencies [e3462f8]
+- Updated dependencies [c85553a]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies
+- Updated dependencies [864c2f0]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [22fbd60]
+- Updated dependencies [156aafa]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [72fa7bb]
+- Updated dependencies [156aafa]
+- Updated dependencies [36f3c53]
+- Updated dependencies [1a1d7a4]
+- Updated dependencies [36f3c53]
+- Updated dependencies [f248dca]
+- Updated dependencies [ecef7f0]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [efac2b4]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [e2b2b67]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [a367a63]
+- Updated dependencies [156aafa]
+  - @agent-native/toolkit@0.238.0
+
+## 0.4.8
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [c003319]
+- Updated dependencies
+- Updated dependencies [2452408]
+  - @agent-native/toolkit@0.237.2
+
+## 0.4.7
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [b3da817]
+- Updated dependencies
+  - @agent-native/toolkit@0.237.1
+
+## 0.4.6
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [146f471]
+- Updated dependencies [9cfb56a]
+- Updated dependencies [c78129f]
+- Updated dependencies [c770674]
+- Updated dependencies [6ad3f7a]
+- Updated dependencies [ea5b112]
+- Updated dependencies [a026ff7]
+- Updated dependencies
+- Updated dependencies [b36a38c]
+- Updated dependencies [0de29d0]
+- Updated dependencies [45c40e2]
+- Updated dependencies [4465d33]
+- Updated dependencies [532732b]
+- Updated dependencies [2214716]
+- Updated dependencies [24227f2]
+  - @agent-native/toolkit@0.237.0
+
+## 0.4.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [1094e57]
+- Updated dependencies [4916392]
+- Updated dependencies [6c84762]
+- Updated dependencies [d1b2511]
+- Updated dependencies [086321b]
+- Updated dependencies [c874ba0]
+- Updated dependencies [f8ad67d]
+- Updated dependencies [3812bcb]
+- Updated dependencies [a1af52d]
+- Updated dependencies [21d839a]
+- Updated dependencies
+- Updated dependencies [040332c]
+- Updated dependencies [d6190e4]
+- Updated dependencies [0d32852]
+- Updated dependencies [004a270]
+- Updated dependencies [b1e9f0e]
+  - @agent-native/toolkit@0.236.0
+
+## 0.4.4
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+- Updated dependencies [409e04a]
+- Updated dependencies
+- Updated dependencies [d70dc40]
+- Updated dependencies [1f5e3fe]
+- Updated dependencies [52757ad]
+  - @agent-native/toolkit@0.235.1
+
+## 0.4.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8959acb]
+- Updated dependencies [3cf91b8]
+- Updated dependencies [6409765]
+- Updated dependencies [3b2114d]
+- Updated dependencies
+- Updated dependencies [415f03e]
+- Updated dependencies [a37f935]
+- Updated dependencies [4827e48]
+- Updated dependencies [4827e48]
+- Updated dependencies [4827e48]
+- Updated dependencies [0a08ec4]
+- Updated dependencies [3e81b56]
+  - @agent-native/toolkit@0.235.0
+
+## 0.4.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [0f7bf06]
+- Updated dependencies
+- Updated dependencies [459726e]
+- Updated dependencies [0315ffa]
+- Updated dependencies [124141d]
+- Updated dependencies [4ad86d5]
+- Updated dependencies [f037abc]
+- Updated dependencies [971ad70]
+- Updated dependencies [631ee7c]
+  - @agent-native/toolkit@0.234.0
+
+## 0.4.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [6f4b56e]
+- Updated dependencies [a57a58f]
+- Updated dependencies [c71955a]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [7c866e8]
+- Updated dependencies [6f84c01]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [c541b37]
+- Updated dependencies
+- Updated dependencies [a57a58f]
+- Updated dependencies [c3bcccd]
+- Updated dependencies [bb20dd7]
+- Updated dependencies [2a7cf8c]
+- Updated dependencies [4b68858]
+- Updated dependencies [b755252]
+- Updated dependencies [87dfdb6]
+- Updated dependencies [a57a58f]
+  - @agent-native/toolkit@0.233.0
+
 ## 0.4.0
 
 ### Minor Changes
@@ -1276,118 +1561,5 @@
 - Updated dependencies [163dd55]
 - Updated dependencies [5b7a8ea]
   - @agent-native/toolkit@0.18.0
-
-## 0.1.52
-
-### Patch Changes
-
-- 6621544: Generate `docs/llms-full.txt` in a locale-independent order. The bundle sorted its sections with `localeCompare`, so a full-ICU Node produced a different order than the small-ICU build that generated the committed file — leaving the tracked artifact modified after every `pnpm install`.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.6
-
-## 0.1.51
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-- Updated dependencies [ac1ecfc]
-- Updated dependencies
-- Updated dependencies [5a12f71]
-- Updated dependencies [d2b314b]
-- Updated dependencies [5c96078]
-  - @agent-native/toolkit@0.17.5
-
-## 0.1.50
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.4
-
-## 0.1.49
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [db91905]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.3
-
-## 0.1.48
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [65a3b88]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.2
-
-## 0.1.47
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.1
-
-## 0.1.46
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [cf473dc]
-  - @agent-native/toolkit@0.17.0
-
-## 0.1.45
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.16
-
-## 0.1.44
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.15
-
-## 0.1.43
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.14
-
-## 0.1.42
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.13
-
-## 0.1.41
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.12
-
-## 0.1.40
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.10
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

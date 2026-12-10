@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act, type ReactNode } from "react";
+import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -37,22 +37,6 @@ vi.mock("./localhost-bridge-proxy.js", () => ({
   persistLocalhostBridgeTransport: mocks.persistTransport,
   readPersistedLocalhostBridgeTransport: mocks.readPersistedTransport,
 }));
-
-vi.mock("@/components/ui/alert-dialog", () => {
-  const passthrough = ({ children }: { children?: ReactNode }) => (
-    <>{children}</>
-  );
-  return {
-    AlertDialog: passthrough,
-    AlertDialogAction: passthrough,
-    AlertDialogCancel: passthrough,
-    AlertDialogContent: passthrough,
-    AlertDialogDescription: passthrough,
-    AlertDialogFooter: passthrough,
-    AlertDialogHeader: passthrough,
-    AlertDialogTitle: passthrough,
-  };
-});
 
 import {
   createOpenVisualEditWebMcpActions,

@@ -50,3 +50,357 @@ body {
 [data-storybook-stage] .design-file-panel {
   --sb-layer-column-step: calc(var(--control-height-1) + var(--space-2));
 }
+
+/* Storybook dims the alternate switch label even when the control is enabled. */
+.sbdocs-content
+  .docblock-argstable
+  label[aria-disabled="false"]
+  > input[role="switch"]
+  ~ span[aria-hidden="true"] {
+  color: var(--fg-default);
+}
+
+.sbdocs.sbdocs-wrapper {
+  padding: clamp(var(--space-5), 4vw, var(--space-8))
+    clamp(var(--space-4), 4vw, var(--space-7));
+}
+
+.sbdocs-wrapper .sbdocs-content {
+  max-width: 60rem;
+  overflow-wrap: anywhere;
+}
+
+.sbdocs-content
+  :is(h1, h2, h3, p, li, a, summary):not(:where(.sb-unstyled, .sb-unstyled *)) {
+  font-family: var(--font-family-sans);
+}
+
+.sbdocs-content :is(h1, h2, h3):not(:where(.sb-unstyled *)) {
+  color: var(--fg-default);
+  text-wrap: balance;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.025em;
+  scroll-margin-block-start: var(--space-5);
+}
+
+.sbdocs-content h1:not(:where(.sb-unstyled *)) {
+  font-size: clamp(var(--font-size-7), 4vw, var(--font-size-8));
+  line-height: 1.16;
+  margin-block: 0 var(--space-3);
+}
+
+.sbdocs-wrapper .sbdocs-content h2:not(:where(.sb-unstyled *)) {
+  font-size: var(--font-size-5);
+  line-height: var(--line-height-5);
+  margin-block: var(--space-7) var(--space-3);
+  border: 0;
+  padding: 0;
+}
+
+.sbdocs-content :is(p, li):not(:where(.sb-unstyled, .sb-unstyled *)) {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  max-inline-size: 76ch;
+}
+
+.sbdocs-content :is(p, li, td) code:not(:where(.sb-unstyled *)) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+}
+
+.sbdocs-content a:not(:where(.sb-unstyled *)) {
+  color: var(--fg-brand);
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--accent-8);
+}
+
+.sbdocs-content a:focus-visible:not(:where(.sb-unstyled *)) {
+  outline: var(--focus-ring-width) solid var(--line-focus);
+  outline-offset: var(--space-1);
+}
+
+.sbdocs-content .ds-reference-header p {
+  font-size: var(--font-size-4);
+  color: var(--fg-muted);
+  line-height: var(--line-height-4);
+  margin-block: var(--space-2) var(--space-5);
+}
+
+.sbdocs-content .ds-reference-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.sbdocs-content .ds-reference-header nav a {
+  color: var(--fg-default);
+  text-decoration: none;
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-3);
+}
+
+.ds-reference-header .ds-reference-source {
+  margin-inline-start: auto;
+}
+
+.sbdocs-content
+  :is(.ds-reference-header nav, .ds-example-links, .ds-directory)
+  a:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.sbdocs-content .ds-sample {
+  min-inline-size: 0;
+  border: 1px solid var(--line-default);
+  border-radius: var(--radius-4);
+}
+
+.sbdocs-content .ds-sample :is(.sbdocs-preview, .ds-sample-code > div) {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: inherit;
+}
+
+.ds-sample .docs-story {
+  max-block-size: min(68vh, 40rem);
+  overflow: auto;
+  overflow-wrap: normal;
+}
+
+.ds-sample .docs-story:has(iframe) {
+  max-block-size: none;
+}
+
+.ds-sample .docs-story [data-storybook-stage] > .mx-auto {
+  padding: var(--space-6) var(--space-4);
+  max-inline-size: 100%;
+}
+
+.ds-reference:is([data-collection="Components"], [data-collection="Typography"])
+  .docs-story
+  [data-storybook-stage]
+  > .mx-auto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: safe center;
+  align-items: center;
+  min-block-size: 9rem;
+}
+
+.ds-reference[data-collection="Patterns"]
+  .docs-story
+  [data-storybook-stage]
+  > .mx-auto
+  > * {
+  margin-inline: auto;
+}
+
+.ds-reference:is(
+    [data-module="dialog"],
+    [data-module="alert-dialog"],
+    [data-module="loading-screen"],
+    [data-module="tooltip"],
+    [data-module="grid-backdrop"]
+  )
+  .docs-story
+  [data-storybook-stage]
+  > .mx-auto {
+  justify-items: stretch;
+}
+
+.ds-reference:is(
+    [data-module="design-file-panel"],
+    [data-module="design-property-inspector"],
+    [data-module="layer-tree"],
+    [data-module="empty"]
+  )
+  .docs-story
+  [data-storybook-stage]
+  > div
+  > :first-child {
+  margin-inline: auto;
+  max-block-size: 30rem;
+}
+
+.ds-sample-code {
+  border-radius: inherit;
+}
+
+.ds-sample-code:not(:first-child) {
+  border-top: 1px solid var(--line-default);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.sbdocs-content .ds-sample-code pre {
+  max-block-size: 18rem;
+  overflow: auto;
+  background: var(--surface-app);
+  font-size: var(--font-size-2);
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.sbdocs-content :is(ul.ds-example-links, .ds-directory ul) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-2) var(--space-5);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sbdocs-content :is(ul.ds-example-links, .ds-directory ul) li {
+  padding: 0;
+  margin: 0;
+}
+
+.sbdocs-content :is(ul.ds-example-links, .ds-directory ul) a {
+  display: block;
+  text-decoration: none;
+}
+
+.sbdocs-content .ds-controls,
+.sbdocs-content table:not(:where(.sb-unstyled, .sb-unstyled *)) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.sbdocs-content table:not(:where(.sb-unstyled, .sb-unstyled *)) {
+  display: block;
+}
+
+.sbdocs-content .ds-controls {
+  overflow-wrap: normal;
+}
+
+.ds-controls .docblock-argstable {
+  min-inline-size: 42rem;
+}
+
+.sbdocs-content details > summary {
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  margin-block-start: var(--space-5);
+}
+
+@media (max-width: 42rem) {
+  .ds-reference-header .ds-reference-source {
+    margin-inline-start: 0;
+  }
+  .ds-sample .docs-story [data-storybook-stage] > .mx-auto {
+    padding: var(--space-4) var(--space-2);
+  }
+  .ds-reference .docs-story [data-storybook-stage] > .mx-auto > * {
+    max-inline-size: 100%;
+  }
+  .ds-sample .docs-story :is(.checkbox-cards, .radio-cards) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ds-reference .ds-sample,
+.ds-reference .ds-controls {
+  scroll-margin-block-start: var(--space-5);
+}
+
+.ds-reference .ds-source-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  border-block-end: 1px solid var(--line-default);
+  color: var(--fg-muted);
+  background: var(--surface-app);
+  line-height: var(--line-height-2);
+  font-weight: var(--font-weight-strong);
+  font-size: var(--font-size-2);
+}
+
+.ds-reference .ds-source-label a {
+  font: inherit;
+  text-decoration: none;
+}
+
+.ds-reference .ds-source-label a:hover {
+  text-decoration: underline;
+}
+
+.ds-reference .ds-comparison {
+  margin-block: var(--space-4);
+}
+
+.ds-reference[data-module="comment-peek"]
+  .docs-story
+  [data-storybook-stage]
+  > .mx-auto
+  > div {
+  inline-size: min(100%, 16rem);
+}
+
+.ds-reference[data-module="tooltip"]
+  .docs-story
+  [data-storybook-stage]
+  > .mx-auto
+  > div {
+  inline-size: min(100%, 19rem);
+  margin-inline: auto;
+}
+
+.ds-reference[data-page="components-menu-craft--compact"]
+  .docs-story
+  [data-storybook-stage]
+  > .mx-auto
+  > div {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ds-reference[data-module="aspect-ratio"]
+  .ds-comparison
+  .docs-story
+  [data-storybook-stage]
+  > .mx-auto
+  > div {
+  inline-size: min(100%, 26rem);
+}
+
+.ds-reference .ds-controls .docblock-argstable {
+  margin-block: 0;
+}
+
+@media (max-width: 42rem) {
+  .ds-reference .ds-source-label {
+    padding-inline: var(--space-3);
+  }
+  .ds-reference .ds-sample-code pre,
+  .ds-reference .ds-sample-code pre code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+.ds-reference[data-module="empty"]
+  .docs-story
+  [data-storybook-stage]
+  > div
+  > :first-child {
+  max-block-size: 16rem;
+}
+
+.ds-reference[data-module="badge"]
+  .ds-comparison
+  [data-storybook-stage]
+  > .mx-auto
+  > div
+  > div {
+  flex-wrap: wrap;
+}

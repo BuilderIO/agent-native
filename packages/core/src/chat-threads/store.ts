@@ -51,6 +51,7 @@ import { defineStore } from "../db/store-registry.js";
 import { fromMigrationEntries } from "../db/versioned-store-migrations.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { getRequestOrgId } from "../server/request-context.js";
+import { AGENT_THREAD_QUERY_PARAM } from "../shared/agent-sidebar-url.js";
 import {
   assertNoInlineImageBytes,
   stripInlineBytes,
@@ -65,6 +66,7 @@ import { registerShareableResource } from "../sharing/registry.js";
 import { roleSatisfies, type ShareRole } from "../sharing/schema.js";
 import { emitChatThreadChange } from "./emitter.js";
 import {
+  AUTOMATION_THREAD_SOURCE_BACKFILL_SQL,
   CHAT_THREAD_SCHEMA_MIGRATIONS,
   CHAT_THREAD_SCHEMA_MIGRATIONS_TABLE,
 } from "./schema-migrations.js";
@@ -115,6 +117,7 @@ export function withThreadDataLock<T>(
   return next as Promise<T>;
 }
 
+// raw-sql-ok: the data migration's SQL is a static constant with no interpolated values
 export const chatThreadsStore = defineStore({
   id: "chat_threads",
   migrations: [
@@ -329,6 +332,11 @@ export const chatThreadsStore = defineStore({
         `ALTER TABLE chat_threads ADD COLUMN IF NOT EXISTS edit_root_id TEXT`,
         `ALTER TABLE chat_threads ADD COLUMN IF NOT EXISTS edit_prefix_count BIGINT`,
       ],
+    },
+    {
+      name: "automation-thread-source-app-backfill",
+      kind: "data",
+      sql: AUTOMATION_THREAD_SOURCE_BACKFILL_SQL,
     },
   ],
 });
@@ -1462,7 +1470,7 @@ export function registerChatThreadsShareable(): void {
     displayName: "Chat",
     titleColumn: "title",
     getResourcePath: (thread) =>
-      `/?thread=${encodeURIComponent(String(thread.id ?? ""))}`,
+      `/?${AGENT_THREAD_QUERY_PARAM}=${encodeURIComponent(String(thread.id ?? ""))}`,
     getDb: () => getChatThreadsDb(),
     assertSharingChange: async ({ resource, change }) => {
       if (change.kind === "visibility" && change.visibility === "private")
@@ -4073,6 +4081,17 @@ export async function mutateThreadQueuedMessages(
                 (message) => message.id === mutation.messageId,
               );
               if (!selected) {
+                const consumedRunId = submittedQueuedMessageRunId(
+                  repository,
+                  mutation.messageId,
+                );
+                if (consumedRunId) {
+                  response = {
+                    alreadySubmitted: true,
+                    submittedRunId: consumedRunId,
+                  };
+                  break;
+                }
                 throw new Error(
                   `Unknown queued message: ${mutation.messageId}`,
                 );
@@ -4188,6 +4207,17 @@ export async function mutateThreadQueuedMessages(
                 (message) => message.id === mutation.messageId,
               );
               if (index < 0) {
+                const consumedRunId = submittedQueuedMessageRunId(
+                  repository,
+                  mutation.messageId,
+                );
+                if (consumedRunId) {
+                  response = {
+                    alreadySubmitted: true,
+                    submittedRunId: consumedRunId,
+                  };
+                  break;
+                }
                 throw new Error(
                   `Unknown queued message: ${mutation.messageId}`,
                 );

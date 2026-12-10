@@ -1,7 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 
 import { canonicalA2AAudience } from "../a2a/audience.js";
-import { isLoopbackAddress } from "../a2a/auth-policy.js";
 import {
   signA2AOrgMemberDelegationToken,
   signA2AToken,
@@ -13,6 +12,7 @@ import {
   isHostedWorkspaceRuntime,
   resolveVercelDeploymentProtectionHeaders,
 } from "../server/deployment-protection.js";
+import { isLoopbackHostname } from "../server/loopback.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import { getRequestContext } from "../server/request-context.js";
 import { workspaceUserGroupsIncludeUser } from "../workspace-connections/groups.js";
@@ -168,7 +168,7 @@ function configuredWorkspaceDirectory(): string | null {
 
   try {
     const url = new URL(gatewayUrl);
-    if (!isLoopbackAddress(url.hostname.replace(/^\[|\]$/g, ""))) {
+    if (!isLoopbackHostname(url.hostname.replace(/^\[|\]$/g, ""))) {
       return gatewayUrl;
     }
     const basePath = url.pathname.replace(/\/+$/, "");
@@ -434,7 +434,7 @@ async function resolveHostedWorkspaceAppAuth(
       requestContext?.a2aIdentityAssurance === "org-member";
     const orgDomain = orgId ? await cachedOrgDomain(orgId) : null;
     const normalizedOrgDomain = orgDomain?.trim() || undefined;
-    if (orgId && !normalizedOrgDomain) {
+    if (orgId && !normalizedOrgDomain && delegatedMember) {
       return workspaceAppAccessUnavailable("org-domain-missing", { audience });
     }
     stage = "token-signing-failed";
@@ -496,6 +496,7 @@ async function resolveHostedWorkspaceAppAuth(
         audience,
         extraClaims: {
           jti: randomUUID(),
+          ...(orgId && !normalizedOrgDomain ? { org_id: orgId } : {}),
         },
       });
     }
@@ -1010,6 +1011,31 @@ export async function checkWorkspaceAppAccess(
   );
   if (hostedAccess !== null) return hostedAccess;
 
+  return checkWorkspaceAppRowAccess(normalizedAppId, context, email, true);
+}
+
+/**
+ * Decides access to a workspace app from this deployment's own app, member and
+ * share rows, as {@link checkWorkspaceAppAccess} does once it reaches them, but
+ * never asks a hosted directory and never registers or claims an app. A caller
+ * who could only be admitted by registering or claiming one is denied.
+ */
+export async function checkWorkspaceAppAccessFromRows(
+  appId: string,
+  context: WorkspaceAppAccessContext,
+): Promise<boolean> {
+  const normalizedAppId = appId.trim();
+  const email = normalizedEmail(context.email);
+  if (!normalizedAppId || !email) return false;
+  return checkWorkspaceAppRowAccess(normalizedAppId, context, email, false);
+}
+
+async function checkWorkspaceAppRowAccess(
+  normalizedAppId: string,
+  context: WorkspaceAppAccessContext,
+  email: string,
+  mayWrite: boolean,
+): Promise<boolean> {
   // One line per denial naming the branch that denied, so the next person (or the
   // next session) reads the answer instead of adding a fourth hypothesis. 11/5: a
   // fresh account's first action on a configured app was denied and three different
@@ -1030,6 +1056,7 @@ export async function checkWorkspaceAppAccess(
     const db = getDbExec();
     let app = await cachedWorkspaceAppRow(db, normalizedAppId);
     if (!app) {
+      if (!mayWrite) return deny("no-row-read-only", { row: false });
       const orgId = context.orgId?.trim() || null;
       if (!orgId) return deny("no-row-no-org", { row: false, org: false });
       const member = await loadWorkspaceOrgMember(db, orgId, email);
@@ -1116,6 +1143,7 @@ export async function checkWorkspaceAppAccess(
       ) {
         return true;
       }
+      if (!mayWrite) return deny("claim-read-only", { row: true, org: true });
       if (
         !(await claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
           ...member,

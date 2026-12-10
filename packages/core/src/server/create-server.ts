@@ -93,7 +93,8 @@ export function createServer(
           .map((header) => header.trim());
         const embedCorsRequest =
           isMcpEmbedCorsOrigin(requestOrigin) &&
-          (requestedHeaders.includes(EMBED_TARGET_HEADER.toLowerCase()) ||
+          (requestedHeaders.includes("authorization") ||
+            requestedHeaders.includes(EMBED_TARGET_HEADER.toLowerCase()) ||
             requestedHeaders.includes(EMBED_TRANSPLANT_HEADER) ||
             Boolean(getRequestHeader(event, EMBED_TARGET_HEADER)) ||
             Boolean(getRequestHeader(event, EMBED_TRANSPLANT_HEADER)) ||
@@ -181,6 +182,7 @@ export function createServer(
             phase: "runtime",
             appName: getAppConfig().app.name,
             missingDeploySettings: getMissingDeploySettings(),
+            includeSecretStrength: false,
           }),
         };
       }),

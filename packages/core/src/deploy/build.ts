@@ -26,6 +26,7 @@ import { declaredEnvKeys } from "../app-config/describe.js";
 import { getAppConfig } from "../app-config/index.js";
 import type { AgentNativeFirstRunOnboardingMode } from "../config.js";
 import { PRODUCTION_SERVER_BUILD_MARKER_ENV_VAR } from "../db/server-runtime.js";
+import { CORE_UNDICI_SPECIFIER } from "../extensions/url-safety.js";
 import {
   INTEGRATION_RECOVERY_RUNTIME_MARKER,
   INTEGRATION_RETRY_SWEEP_PATH,
@@ -130,6 +131,10 @@ import {
   IMMUTABLE_ASSET_CACHE_HEADERS,
   prefixAssetPath,
 } from "./immutable-assets.js";
+import {
+  buildLazyActionRegistry,
+  lazyActionRegistryPlugin,
+} from "./lazy-action-registry.js";
 import { writeNetlifyStaticHeaders } from "./netlify-static-headers.js";
 import {
   discoverPlugins,
@@ -3627,34 +3632,70 @@ export function copyInstalledBrowserRuntimePackages(
   return copiedCount;
 }
 
+function findAppUndiciDir(nodeModulesRoots: string[]): string | null {
+  for (const root of nodeModulesRoots) {
+    const dir = path.join(root, "undici");
+    if (readPackageManifest(dir)) return fs.realpathSync(dir);
+  }
+  return null;
+}
+
 export function copyInstalledExternalSsrPackages(
   serverDir: string | undefined,
   projectCwd = cwd,
-  options: { includeSsrPackages?: boolean } = {},
+  options: { includeSsrPackages?: boolean; coreUndiciDir?: string | null } = {},
 ): number {
   if (!serverDir || !fs.existsSync(serverDir)) return 0;
+
+  const undiciOnly = options.includeSsrPackages === false;
+  const { coreUndiciDir } = options;
 
   const packagesToCopy = new Set<string>();
   walkServerJavaScriptFiles(serverDir, (filePath) => {
     const source = fs.readFileSync(filePath, "utf-8");
     // Keep undici opaque to client bundlers, but copy it into the server runtime.
-    if (/(\"|'|\x60)undici\1/.test(source)) packagesToCopy.add("undici");
-    if (options.includeSsrPackages !== false) {
-      for (const packageName of SERVERLESS_EXTERNAL_SSR_PACKAGES) {
-        if (hasExternalSsrRuntimeReference(source, packageName)) {
-          packagesToCopy.add(packageName);
-        }
+    if (
+      /(\"|'|\x60)undici\1/.test(source) ||
+      source.includes(CORE_UNDICI_SPECIFIER)
+    ) {
+      packagesToCopy.add("undici");
+    }
+    if (undiciOnly) return;
+    for (const packageName of SERVERLESS_EXTERNAL_SSR_PACKAGES) {
+      if (hasExternalSsrRuntimeReference(source, packageName)) {
+        packagesToCopy.add(packageName);
       }
     }
   });
   if (packagesToCopy.size === 0) return 0;
+
+  const emittedUndiciDir = path.join(serverDir, "node_modules", "undici");
+  const tracedUndici =
+    undiciOnly && packagesToCopy.has("undici")
+      ? readPackageManifest(emittedUndiciDir)
+      : null;
+
+  if (undiciOnly && packagesToCopy.has("undici") && !coreUndiciDir) {
+    throw new Error(
+      "[deploy] Could not resolve undici from @agent-native/core's dependencies for the Node server output.",
+    );
+  }
 
   const nodeModulesRoots = nodeModulesAncestors(projectCwd);
   const copiedPackages = new Set<string>();
   let copiedCount = 0;
   const versions: Record<string, string> = {};
   for (const packageName of packagesToCopy) {
-    const packageDir = findInstalledPackageRoot(packageName, nodeModulesRoots);
+    if (packageName === "undici" && tracedUndici) {
+      console.log(
+        `[deploy] Kept ${typeof tracedUndici.name === "string" ? tracedUndici.name : "(unnamed package)"} ${typeof tracedUndici.version === "string" ? tracedUndici.version : "(version unknown)"} already traced at node_modules/undici for the app; Core uses its own copy at ${CORE_UNDICI_SPECIFIER}.`,
+      );
+      continue;
+    }
+    const packageDir =
+      undiciOnly && packageName === "undici"
+        ? (findAppUndiciDir(nodeModulesRoots) ?? coreUndiciDir)
+        : findInstalledPackageRoot(packageName, nodeModulesRoots);
     if (!packageDir) {
       if (packageName === "undici") {
         throw new Error(
@@ -3665,7 +3706,10 @@ export function copyInstalledExternalSsrPackages(
     }
     const manifest = readPackageManifest(packageDir);
     if (typeof manifest?.version === "string") {
-      versions[packageName] = manifest.version;
+      versions[packageName] =
+        typeof manifest.name === "string" && manifest.name !== packageName
+          ? `npm:${manifest.name}@${manifest.version}`
+          : manifest.version;
     }
     copiedCount += copyRuntimePackageTree(
       packageName,
@@ -3676,7 +3720,21 @@ export function copyInstalledExternalSsrPackages(
     );
   }
   for (const packageName of copiedPackages) {
+    if (undiciOnly) continue;
     pruneExternalSsrPackageArtifacts(serverDir, packageName);
+  }
+
+  if (undiciOnly && packagesToCopy.has("undici") && coreUndiciDir) {
+    copiedCount += copyRuntimePackageTree(
+      CORE_UNDICI_SPECIFIER,
+      coreUndiciDir,
+      serverDir,
+      nodeModulesRoots,
+      copiedPackages,
+    );
+    console.log(
+      `[deploy] Copied Core's undici to ${CORE_UNDICI_SPECIFIER} so SSRF protection keeps Core's compatible version.`,
+    );
   }
 
   if (copiedCount === 0) return 0;
@@ -3704,6 +3762,7 @@ export function copyPresetRuntimePackages(
   targetPreset: string,
   serverDir: string | undefined,
   projectCwd = cwd,
+  resolveCoreUndici: () => string | null = resolveCoreUndiciPackageDir,
 ): void {
   if (
     targetPreset === "netlify" ||
@@ -3717,9 +3776,10 @@ export function copyPresetRuntimePackages(
     copyInstalledExternalSsrPackages(serverDir, projectCwd);
     sanitizeServerlessFunctionPackageManifest(serverDir);
     pruneServerlessFunctionDeadWeight(serverDir);
-  } else if (targetPreset === "node" || targetPreset === "node-server") {
+  } else if (shouldCopyOnlyUndiciForPreset(targetPreset)) {
     copyInstalledExternalSsrPackages(serverDir, projectCwd, {
       includeSsrPackages: false,
+      coreUndiciDir: resolveCoreUndici(),
     });
   }
 }
@@ -5044,6 +5104,36 @@ export function shouldBundleYjsRuntimeForPreset(targetPreset: string): boolean {
   );
 }
 
+export function shouldCopyOnlyUndiciForPreset(targetPreset: string): boolean {
+  return (
+    targetPreset === "node" ||
+    targetPreset === "node-server" ||
+    targetPreset === "koyeb" ||
+    targetPreset === "render_com"
+  );
+}
+
+export function resolveCoreUndiciPackageDir(
+  resolveModule: (specifier: string) => string = (specifier) =>
+    createRequire(import.meta.url).resolve(specifier),
+): string | null {
+  for (const specifier of ["undici/package.json", "undici"]) {
+    try {
+      const resolvedPath = resolveModule(specifier);
+      const packageDir =
+        specifier === "undici/package.json"
+          ? path.dirname(resolvedPath)
+          : packageRootFromResolvedPath("undici", resolvedPath);
+      if (packageDir && readPackageManifest(packageDir)?.name === "undici") {
+        return packageDir;
+      }
+    } catch {
+      // coercion-ok: a failed probe falls through to the next specifier, and null makes copyInstalledExternalSsrPackages throw for Node output
+    }
+  }
+  return null;
+}
+
 const NITRO_AGENT_NATIVE_SERVER_CHUNK_RE =
   /@agent-native[\\/](?:core|creative-context)(?:[\\/]|$)/;
 
@@ -5074,6 +5164,12 @@ export function nitroServerCodeSplittingGroupsForPreset(targetPreset: string) {
           // nothing else claims part of the package.
           priority: 20,
         })),
+        {
+          name: () => "server-initial",
+          debugName: "server-initial",
+          tags: ["$initial" as const],
+          priority: 10,
+        },
         {
           test: NITRO_AGENT_NATIVE_SERVER_CHUNK_RE,
           name: () => "agent-native-core",
@@ -6651,6 +6747,10 @@ export default bundle;
   const pathAliases: Record<string, string> = {};
   if (fs.existsSync(appDir)) pathAliases["@"] = appDir;
   if (fs.existsSync(sharedDir)) pathAliases["@shared"] = sharedDir;
+  const lazyActionRegistryPath = await buildLazyActionRegistry(
+    cwd,
+    pathAliases,
+  );
 
   const providedPluginsNitroPlugin = await writeProvidedPluginsNitroPlugin();
   const awsLambdaStreaming = isAwsLambdaStreamingBuild(
@@ -6737,6 +6837,9 @@ export default bundle;
         ? { external: ["yjs", ...optionalPeerExternals] }
         : {}),
       plugins: [
+        ...(lazyActionRegistryPath
+          ? [lazyActionRegistryPlugin(cwd, lazyActionRegistryPath)]
+          : []),
         ...(preset.startsWith("cloudflare")
           ? [createCloudflareModuleStubPlugin()]
           : []),

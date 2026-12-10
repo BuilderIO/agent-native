@@ -1,11 +1,16 @@
 import { useOnboardingChecklist } from "@agent-native/core/client/onboarding/use-onboarding-checklist";
 import { IconCheck, IconChevronDown, IconChevronUp } from "@tabler/icons-react";
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentProps, ComponentType, ReactNode } from "react";
 
 import { Button } from "../../ui/button.js";
 import { Progress } from "../../ui/progress.js";
 import { Skeleton } from "../../ui/skeleton.js";
 import { cn } from "../../utils.js";
+import {
+  GettingStartedCompact,
+  GettingStartedCompactError,
+  GettingStartedCompactSkeleton,
+} from "./GettingStartedCompact.js";
 
 export interface GettingStartedLabels {
   title: string;
@@ -18,18 +23,17 @@ export interface GettingStartedLabels {
   retry: string;
 }
 
-export interface GettingStartedLinkProps {
+export interface GettingStartedLinkProps extends Omit<
+  ComponentProps<"a">,
+  "href"
+> {
   to: string;
   className?: string;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
-function NativeLink({ to, className, children }: GettingStartedLinkProps) {
-  return (
-    <a href={to} className={className}>
-      {children}
-    </a>
-  );
+function NativeLink({ to, ...props }: GettingStartedLinkProps) {
+  return <a href={to} {...props} />;
 }
 
 export interface GettingStartedCardProps {
@@ -42,6 +46,8 @@ export interface GettingStartedCardProps {
   LinkComponent?: ComponentType<GettingStartedLinkProps>;
   /** Number of rows to reserve while the first answer loads. */
   expectedSteps?: number;
+  /** `compact` draws the card from the design-system parts. */
+  density?: "default" | "compact";
   className?: string;
 }
 
@@ -56,6 +62,7 @@ export function GettingStartedCard({
   stepTitles,
   LinkComponent = NativeLink,
   expectedSteps = 6,
+  density = "default",
   className,
 }: GettingStartedCardProps) {
   const {
@@ -69,8 +76,43 @@ export function GettingStartedCard({
     setCollapsed,
   } = useOnboardingChecklist(checklist);
 
+  const compact = density === "compact";
+  if (compact) {
+    if (status === "loading") {
+      return (
+        <GettingStartedCompactSkeleton
+          title={labels.title}
+          expectedSteps={expectedSteps}
+        />
+      );
+    }
+    if (status === "error") {
+      return (
+        <GettingStartedCompactError
+          labels={labels}
+          onRetry={() => void refresh()}
+        />
+      );
+    }
+    if (dismissed || totalCount === 0 || completeCount === totalCount) {
+      return null;
+    }
+    return (
+      <GettingStartedCompact
+        labels={labels}
+        steps={steps}
+        stepTitles={stepTitles}
+        LinkComponent={LinkComponent}
+        completeCount={completeCount}
+        totalCount={totalCount}
+        collapsed={collapsed}
+        onToggle={() => void setCollapsed(!collapsed)}
+      />
+    );
+  }
   const frame = cn(
-    "overflow-hidden rounded-[14px] border border-border bg-card text-card-foreground shadow-sm",
+    "overflow-hidden border border-border bg-card text-card-foreground shadow-sm",
+    "rounded-[14px]",
     className,
   );
 
@@ -99,7 +141,8 @@ export function GettingStartedCard({
         role="alert"
         className={cn(
           frame,
-          "flex items-center justify-between gap-2 px-4 py-3",
+          "px-4 py-3",
+          "flex items-center justify-between gap-2",
         )}
       >
         <span className="text-[13px] text-muted-foreground">

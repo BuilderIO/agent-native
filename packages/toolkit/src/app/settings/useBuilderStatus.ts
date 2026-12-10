@@ -12,7 +12,8 @@ import { openMcpAppHostLink } from "@agent-native/core/client/mcp-app-host";
 import { oauthPopupWaitingUrl } from "@agent-native/core/client/oauth-popup";
 import { applyBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
+
+import { toast } from "../shared/toast.js";
 
 /**
  * A Builder.io connection: the organization's shared one, or the caller's
@@ -96,6 +97,10 @@ export interface BuilderStatus {
   isEnterprise?: boolean;
   isFreeAccount?: boolean;
   connectError?: { message: string; at: number; code?: string };
+  /** This connect attempt linked an existing Builder account to AN Studio. */
+  anStudioLinked?: boolean;
+  /** An existing Builder credential doesn't finish a connect until the AN Studio link lands. */
+  anStudioLinkPending?: boolean;
   authError?: { message: string; at: number };
 }
 
@@ -661,12 +666,21 @@ export interface OpenBuilderConnectPopupOptions {
   features?: string;
 }
 
-export function openBuilderConnectPopup({
-  url,
-  source = "builder_connect",
-  flow,
-  features = "noopener,noreferrer",
-}: OpenBuilderConnectPopupOptions = {}): Window | null {
+export function openBuilderConnectPopup(
+  options: OpenBuilderConnectPopupOptions = {},
+): Window | null {
+  return openConnectWindow(options);
+}
+
+function openConnectWindow(
+  {
+    url,
+    source = "builder_connect",
+    flow,
+    features = "noopener,noreferrer",
+  }: OpenBuilderConnectPopupOptions,
+  fallback?: { url: string; onOpened: () => void },
+): Window | null {
   if (typeof window === "undefined") return null;
   const origin = getCallbackOrigin() || window.location.origin;
   const href =
@@ -687,7 +701,18 @@ export function openBuilderConnectPopup({
     connect_url_kind: connectUrlKind,
   });
   try {
-    const opened = window.open(trackedHref, "_blank", features);
+    let opened = window.open(trackedHref, "_blank", features);
+    if (!opened && fallback) {
+      opened = window.open(
+        withBuilderConnectTrackingParams(fallback.url, {
+          source,
+          ...(flow !== undefined ? { flow } : {}),
+        }),
+        "_blank",
+        features,
+      );
+      if (opened) fallback.onOpened();
+    }
     if (!opened && !/AgentNativeDesktop/i.test(navigator.userAgent || "")) {
       trackEvent("builder connect popup blocked", {
         feature: "builder",
@@ -822,12 +847,20 @@ export interface BuilderConnectTarget {
  * is "configured" before their personal connect has even begun.
  */
 export function isBuilderConnectComplete(
-  s: Pick<BuilderStatus, "configured" | "envManaged" | "grants"> & {
+  s: Pick<
+    BuilderStatus,
+    | "configured"
+    | "envManaged"
+    | "grants"
+    | "anStudioLinked"
+    | "anStudioLinkPending"
+  > & {
     credentialSource?: BuilderStatus["credentialSource"] | null;
   },
   target: BuilderConnectTarget | null,
 ): boolean {
-  if (!target) return hasBuilderOAuthCredential(s);
+  if (s.anStudioLinked) return true;
+  if (!target) return !s.anStudioLinkPending && hasBuilderOAuthCredential(s);
   const grant = s.grants?.[target.scope];
   if (!grant || grant.needsReconnect) return false;
   return !target.hadGrant || grant.connectedAt !== target.connectedAtAtStart;
@@ -1694,12 +1727,25 @@ export function useBuilderConnectFlow(
         }
       } else {
         const embeddedWindow = isEmbeddedWindow();
-        const opened = openBuilderConnectPopup({
-          url: embeddedWindow ? oauthPopupWaitingUrl() : "about:blank",
-          source: clickTrackingSource,
-          flow: clickTrackingFlow,
-          features: "width=600,height=700",
-        });
+        let popupLoadsWaitingPage = embeddedWindow;
+        const opened = openConnectWindow(
+          {
+            url: embeddedWindow ? oauthPopupWaitingUrl() : "about:blank",
+            source: clickTrackingSource,
+            ...(clickTrackingFlow !== undefined
+              ? { flow: clickTrackingFlow }
+              : {}),
+            features: "width=600,height=700",
+          },
+          embeddedWindow
+            ? undefined
+            : {
+                url: oauthPopupWaitingUrl(),
+                onOpened: () => {
+                  popupLoadsWaitingPage = true;
+                },
+              },
+        );
         if (opened) activePopupRef.current = opened;
         if (!opened) {
           if (!embeddedWindow) {
@@ -1776,7 +1822,7 @@ export function useBuilderConnectFlow(
             connectAttemptIdRef.current === connectAttemptId &&
             connectStartedAtRef.current === started &&
             cancelledConnectAttemptIdRef.current !== connectAttemptId;
-          const popupReady = embeddedWindow
+          const popupReady = popupLoadsWaitingPage
             ? waitForBuilderConnectPopupLoad(
                 opened,
                 () => !isCurrentConnectAttempt() || isPopupClosed(opened),

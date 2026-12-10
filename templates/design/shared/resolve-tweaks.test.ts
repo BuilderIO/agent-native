@@ -89,12 +89,12 @@ describe("resolveTweaksToCssVars", () => {
     });
   });
 
-  it("includes direct CSS custom-property selections", () => {
+  // oracle-change: direct --var selection keys are design tokens now, no longer tweak output
+  it("ignores CSS custom-property keys: design tokens are not tweaks", () => {
     expect(
       resolveTweaksToCssVars(tweaks, {
         "--shadow-glow": "0 0 24px rgba(14, 165, 233, 0.4)",
-        "--radius-card": 6,
-        "--feature-enabled": false,
+        "--color-accent": "#111827",
         "not-a-css-var": "ignored",
       }),
     ).toEqual({
@@ -102,18 +102,7 @@ describe("resolveTweaksToCssVars", () => {
       "--radius": "12px",
       "--dark-mode": "1",
       "--density": "normal",
-      "--shadow-glow": "0 0 24px rgba(14, 165, 233, 0.4)",
-      "--radius-card": "6px",
-      "--feature-enabled": "0",
     });
-  });
-
-  it("lets direct CSS custom-property selections override tweak defaults", () => {
-    expect(
-      resolveTweaksToCssVars(tweaks, {
-        "--color-accent": "#111827",
-      })["--color-accent"],
-    ).toBe("#111827");
   });
 
   it("drops unsafe CSS values before they can break out of a declaration", () => {
@@ -156,15 +145,11 @@ describe("resolveTweaksToCssVars", () => {
     expect(
       resolveTweaksToCssVars(tweaks, {
         "theme-accent": "red; color: black",
-        "--color-invalid": "#GGGGGG",
-        "--shadow-glow": "0 0 24px red; color: black",
-        "--safe-shadow": "0 0 24px rgba(14, 165, 233, 0.4)",
       }),
     ).toEqual({
       "--radius": "12px",
       "--dark-mode": "1",
       "--density": "normal",
-      "--safe-shadow": "0 0 24px rgba(14, 165, 233, 0.4)",
     });
   });
 

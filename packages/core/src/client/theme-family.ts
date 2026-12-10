@@ -11,12 +11,14 @@ import {
   getThemeFamilyUrlOverride,
   isThemeFamily,
   resolveThemeFamilyConfig,
+  defaultThemeFamilyForHostname,
   THEME_FAMILY_ATTRIBUTE,
   THEME_FAMILY_STATUS_ATTRIBUTE,
   themeFamilyAppStateKey,
   themeFamilyStorageKey,
   type ThemeFamily,
 } from "../appearance/theme-family.js";
+import { ACTION_SELF_REFRESHING_META_KEY } from "./action-query-scope.js";
 import {
   injectedAgentNativeAppId,
   injectedAgentNativeConfig,
@@ -402,12 +404,20 @@ export function useThemeFamily(): ThemeFamilyHook {
     const [configuredFamilies, configuredDefaultFamily] = JSON.parse(
       themeFamilyConfigKey,
     ) as [ThemeFamily[] | null, ThemeFamily | null];
-    return resolveThemeFamilyConfig({
+    const resolved = resolveThemeFamilyConfig({
       ...(configuredFamilies === null ? {} : { families: configuredFamilies }),
       ...(configuredDefaultFamily === null
         ? {}
         : { defaultFamily: configuredDefaultFamily }),
     });
+    const hostnameDefault =
+      typeof window === "undefined"
+        ? null
+        : defaultThemeFamilyForHostname(window.location.hostname);
+    return hostnameDefault === "agent-native" &&
+      resolved.families.includes(hostnameDefault)
+      ? { ...resolved, defaultFamily: hostnameDefault }
+      : resolved;
   }, [themeFamilyConfigKey]);
   const urlOverride =
     typeof window === "undefined"
@@ -416,7 +426,11 @@ export function useThemeFamily(): ThemeFamilyHook {
   const query = useActionQuery<ThemeFamilyPreference>(
     "get-theme-family" as never,
     undefined,
-    { retry: false, queryKeyScope: ["theme-family", runtimeAppId] },
+    {
+      retry: false,
+      queryKeyScope: ["theme-family", runtimeAppId],
+      meta: { [ACTION_SELF_REFRESHING_META_KEY]: true },
+    },
   );
   const queryData = query.data;
   const refetchThemeFamily = query.refetch;

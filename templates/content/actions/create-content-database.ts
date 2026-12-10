@@ -139,6 +139,20 @@ const createDatabaseReliableSchema = createDatabaseAgentSchema.extend({
   parentId: z.string().min(1).nullish(),
 });
 
+const createDatabaseInputSchema = createContentDatabaseSchema.superRefine(
+  (args, context) => {
+    if (args.idempotencyKey === undefined) return;
+    const reliable = createDatabaseReliableSchema.safeParse(args);
+    for (const issue of reliable.error?.issues ?? []) {
+      context.addIssue({
+        code: "custom",
+        path: issue.path,
+        message: issue.message,
+      });
+    }
+  },
+);
+
 export default defineAction({
   description:
     "Create one ordinary Content collection in an exact authorized space with a default table and verified receipt. Retry a lost response with the same payload and idempotency key.",
@@ -154,7 +168,7 @@ export default defineAction({
     summary: (_args, result) =>
       setupAuditSummary(result, "Created Content database"),
   },
-  schema: createContentDatabaseSchema,
+  schema: createDatabaseInputSchema,
   mcpApp: {
     structuredContent: true,
     compactCatalog: true,

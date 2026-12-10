@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();
@@ -30,6 +30,7 @@ const client = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => client,
   getScopedDbExec: () => undefined,
   getScopedTransactionDbExec: () => undefined,
@@ -420,7 +421,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -626,7 +627,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -661,7 +662,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -729,7 +730,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ? AND owner_run_id = ?`,
       )
       .run(thread, turn, run);
@@ -785,7 +786,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);

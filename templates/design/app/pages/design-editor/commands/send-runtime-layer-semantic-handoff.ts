@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { elementInfoFromCodeLayerNode } from "@/pages/design-editor/code-layer-state";
@@ -81,11 +81,12 @@ export function runSendRuntimeLayerSemanticHandoff(
     }),
   );
   if (sourceAnchors.some((anchor) => !anchor)) {
-    toast.error(
-      reactSourceAnchorUnavailableReason(infos)
+    toast.add({
+      type: "error",
+      title: reactSourceAnchorUnavailableReason(infos)
         ? t("designEditor.toasts.reactSourceAnchorsUnavailable")
         : t("designEditor.toasts.reactSourceAnchorsLoading"),
-    );
+    });
     return true;
   }
   const subjectAnchorIds = sourceAnchors.map(
@@ -123,7 +124,7 @@ export function runSendRuntimeLayerSemanticHandoff(
     versionHashes: [],
   });
   if (!handoff.ok) {
-    toast.error(handoff.rejection.reason);
+    toast.add({ type: "error", title: handoff.rejection.reason });
     return true;
   }
   sendToDesignAgentChat({

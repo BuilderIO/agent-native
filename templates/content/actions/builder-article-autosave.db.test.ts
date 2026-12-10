@@ -7,11 +7,15 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { firstRow } from "../server/lib/first-row";
 import {
   BUILDER_CMS_SAFE_WRITE_MODEL,
   type ExecuteBuilderSourceExecutionRequest,
 } from "../shared/api";
+import { builderBlocksHash } from "../shared/builder-mdx";
+import { BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS } from "./_builder-article-autosave-rules";
 import type { BuilderCmsEntryLiveState } from "./_builder-cms-read-client";
+import { normalizeBuilderCmsApiEntry } from "./_builder-cms-source-adapter";
 import type { BuilderCmsWriteResult } from "./_builder-cms-write-client";
 import { registerMemoryPrivateBlobProvider } from "./_builder-private-blob.test-fixture";
 import type { ExecuteBuilderSourceExecutionDeps } from "./execute-builder-source-execution";
@@ -34,6 +38,9 @@ let executeWithDeps: typeof import("./execute-builder-source-execution.js").exec
 let realAutosaveDeps: typeof import("./run-builder-article-autosave.js").realBuilderArticleAutosaveDeps;
 let setAutosave: typeof import("./set-builder-article-autosave.js").default;
 let listAutosaves: typeof import("./list-builder-article-autosaves.js").default;
+let setProperty: typeof import("./set-document-property.js").default;
+let configureProperty: typeof import("./configure-document-property.js").default;
+let utils: typeof import("./_database-source-utils.js");
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
@@ -51,6 +58,10 @@ beforeAll(async () => {
     await import("./run-builder-article-autosave.js"));
   setAutosave = (await import("./set-builder-article-autosave.js")).default;
   listAutosaves = (await import("./list-builder-article-autosaves.js")).default;
+  setProperty = (await import("./set-document-property.js")).default;
+  configureProperty = (await import("./configure-document-property.js"))
+    .default;
+  utils = await import("./_database-source-utils.js");
 }, 60000);
 
 afterAll(() => {
@@ -246,6 +257,7 @@ function harness(args: {
     matches: [],
   }));
   const refreshSource = vi.fn(async () => ({}));
+  const readBody = vi.fn(async () => ({}));
   const deps = {
     ...realAutosaveDeps(),
     execute: (request: ExecuteBuilderSourceExecutionRequest) =>
@@ -261,8 +273,9 @@ function harness(args: {
         { automatic: true },
       ),
     refreshSource,
+    readBody,
   };
-  return { deps, executeWrite, readLiveEntry, refreshSource };
+  return { deps, executeWrite, readBody, readLiveEntry, refreshSource };
 }
 
 async function record(sourceId: string, documentId: string) {
@@ -334,6 +347,107 @@ async function addMembership(
   return databaseId;
 }
 
+async function addBuilderField(
+  ids: Awaited<ReturnType<typeof seedArticle>>,
+  name: string,
+  sourceFieldKey: string,
+  field: {
+    type?: string;
+    sourceFieldType?: string;
+    options?: Array<{ id: string; name: string; color: "gray" | "blue" }>;
+  } = {},
+) {
+  const propertyId = `prop_${name}_${ids.sourceId}`;
+  await getDb()
+    .insert(schema.documentPropertyDefinitions)
+    .values({
+      id: propertyId,
+      ownerEmail: OWNER,
+      databaseId: ids.databaseId,
+      name,
+      type: field.type ?? "text",
+      ...(field.options
+        ? { optionsJson: JSON.stringify({ options: field.options }) }
+        : {}),
+      createdAt: SEEDED_AT,
+      updatedAt: SEEDED_AT,
+    });
+  await getDb()
+    .insert(schema.contentDatabaseSourceFields)
+    .values({
+      id: `field_${name}_${ids.sourceId}`,
+      ownerEmail: OWNER,
+      sourceId: ids.sourceId,
+      propertyId,
+      localFieldKey: propertyId,
+      sourceFieldKey,
+      sourceFieldLabel: name,
+      sourceFieldType: field.sourceFieldType ?? field.type ?? "text",
+      mappingType: "property",
+      writeOwner: "source",
+      readOnly: 0,
+      provenance: "source field",
+      freshness: "fresh",
+      createdAt: SEEDED_AT,
+      updatedAt: SEEDED_AT,
+    });
+  return propertyId;
+}
+
+async function builderHolds(values: Record<string, unknown>) {
+  const ids = await seedArticle();
+  await getDb()
+    .delete(schema.contentDatabaseSourceChangeSets)
+    .where(eq(schema.contentDatabaseSourceChangeSets.id, ids.changeSetId));
+  await getDb()
+    .update(schema.documents)
+    .set({ title: "Old title" })
+    .where(eq(schema.documents.id, ids.rowDocumentId));
+  await getDb()
+    .update(schema.contentDatabaseSourceRows)
+    .set({
+      sourceValuesJson: JSON.stringify({
+        "data.title": "Old title",
+        ...values,
+        published: "draft",
+      }),
+    })
+    .where(eq(schema.contentDatabaseSourceRows.sourceId, ids.sourceId));
+  return ids;
+}
+
+function builderLive(
+  ids: Awaited<ReturnType<typeof seedArticle>>,
+  values: NonNullable<BuilderCmsEntryLiveState["values"]>,
+): BuilderCmsEntryLiveState {
+  return {
+    ...liveDraft(ids.entryId),
+    values: { "data.title": "Old title", ...values, published: "draft" },
+  };
+}
+
+async function fill(
+  ids: Awaited<ReturnType<typeof seedArticle>>,
+  propertyId: string,
+  value: unknown,
+) {
+  await asOwner(() =>
+    setProperty.run(
+      {
+        databaseId: ids.databaseId,
+        documentId: ids.rowDocumentId,
+        propertyId,
+        value,
+      },
+      { caller: "frontend", userEmail: OWNER },
+    ),
+  );
+  await getDb()
+    .update(schema.documentPropertyValues)
+    .set({ updatedAt: SEEDED_AT })
+    .where(eq(schema.documentPropertyValues.propertyId, propertyId));
+}
+
 async function listRows(rowDocumentId: string, now: string) {
   const database = await autosave.resolveArticleDatabase(rowDocumentId);
   if (!database) throw new Error("The row has no collection.");
@@ -370,6 +484,383 @@ describe("Builder article autosave", () => {
     const saved = await record(ids.sourceId, ids.rowDocumentId);
     expect(saved.savedEditAt).toBe(SEEDED_AT);
     expect(saved.attemptId).toBeNull();
+  });
+
+  it("saves a Builder field someone fills in Content with the draft", async () => {
+    const ids = await seedArticle();
+    await getDb()
+      .delete(schema.contentDatabaseSourceChangeSets)
+      .where(eq(schema.contentDatabaseSourceChangeSets.id, ids.changeSetId));
+    await getDb()
+      .update(schema.documents)
+      .set({ title: "Old title" })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    const handle = await addBuilderField(ids, "Handle", "data.handle");
+    const { deps, executeWrite } = harness({ entryId: ids.entryId });
+
+    await asOwner(() =>
+      setProperty.run(
+        {
+          databaseId: ids.databaseId,
+          documentId: ids.rowDocumentId,
+          propertyId: handle,
+          value: "draft-fields-check",
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    await getDb()
+      .update(schema.documentPropertyValues)
+      .set({ updatedAt: SEEDED_AT })
+      .where(eq(schema.documentPropertyValues.propertyId, handle));
+    await asOwner(() =>
+      autosave.runBuilderArticleAutosaveWithDeps(
+        { documentId: ids.rowDocumentId },
+        deps,
+      ),
+    );
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    const [{ request }] = executeWrite.mock.calls[0] as unknown as [
+      { request: { method: string; body: { data: Record<string, unknown> } } },
+    ];
+    expect(request.method).toBe("PATCH");
+    expect(request.body.data).toMatchObject({ handle: "draft-fields-check" });
+  });
+
+  it("keeps Builder fields read-only in Content outside Builder's blog article models", async () => {
+    const ids = await seedArticle();
+    const handle = await addBuilderField(ids, "Handle", "data.handle");
+    await getDb()
+      .update(schema.contentDatabaseSources)
+      .set({ sourceTable: "docs-content" })
+      .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
+
+    await expect(
+      asOwner(() =>
+        setProperty.run(
+          {
+            databaseId: ids.databaseId,
+            documentId: ids.rowDocumentId,
+            propertyId: handle,
+            value: "draft-fields-check",
+          },
+          { caller: "frontend", userEmail: OWNER },
+        ),
+      ),
+    ).rejects.toMatchObject({ errorCode: "PROPERTY_NOT_WRITABLE" });
+  });
+
+  it("saves to the real blog only after its write mode is chosen again", async () => {
+    const ids = await seedArticle();
+    await getDb()
+      .update(schema.contentDatabaseSources)
+      .set({ sourceTable: "blog-article" })
+      .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
+    const { deps, executeWrite } = harness({ entryId: ids.entryId });
+    const run = () =>
+      asOwner(() =>
+        autosave.runBuilderArticleAutosaveWithDeps(
+          { documentId: ids.rowDocumentId },
+          deps,
+        ),
+      );
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "builder_autosave_not_available",
+    });
+    expect(executeWrite).not.toHaveBeenCalled();
+
+    const sources = await getDb()
+      .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
+    const metadata = JSON.parse(
+      firstRow(sources)?.metadataJson ?? "{}",
+    ) as Record<string, unknown>;
+    await getDb()
+      .update(schema.contentDatabaseSources)
+      .set({
+        metadataJson: JSON.stringify({
+          ...metadata,
+          writeModeModel: "blog-article",
+        }),
+      })
+      .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
+    await run();
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes one web link for a Builder image and turns down links Builder can't read", async () => {
+    const ids = await seedArticle();
+    const image = await addBuilderField(ids, "Image", "data.image", {
+      type: "files_media",
+      sourceFieldType: "file",
+    });
+    const write = (value: unknown) =>
+      asOwner(() =>
+        setProperty.run(
+          {
+            databaseId: ids.databaseId,
+            documentId: ids.rowDocumentId,
+            propertyId: image,
+            value,
+          },
+          { caller: "frontend", userEmail: OWNER },
+        ),
+      );
+
+    await expect(write(["/api/private-media/cover.png"])).rejects.toMatchObject(
+      { errorCode: "INVALID_PROPERTY_VALUE" },
+    );
+    await expect(
+      write(["https://cdn.builder.io/a.png", "https://cdn.builder.io/b.png"]),
+    ).rejects.toMatchObject({ errorCode: "INVALID_PROPERTY_VALUE" });
+    await write(["https://cdn.builder.io/a.png"]);
+  });
+
+  it("keeps the options of a Builder field that saves to Builder", async () => {
+    const ids = await seedArticle();
+    const builderTeam = { id: "author_1", name: "Builder Team", color: "gray" };
+    const author = await addBuilderField(ids, "Author", "data.author", {
+      type: "select",
+      sourceFieldType: "reference",
+      options: [builderTeam as { id: string; name: string; color: "gray" }],
+    });
+
+    await expect(
+      asOwner(() =>
+        configureProperty.run(
+          {
+            id: author,
+            documentId: ids.rowDocumentId,
+            name: "Author",
+            type: "select",
+            options: {
+              options: [
+                builderTeam,
+                { id: "made_up", name: "Made Up", color: "blue" },
+              ],
+            },
+          },
+          { caller: "frontend", userEmail: OWNER },
+        ),
+      ),
+    ).rejects.toMatchObject({ errorCode: "SOURCE_OPTIONS_LOCKED" });
+  });
+
+  it("saves a field edited while an earlier change waits on the next run", async () => {
+    const ids = await seedArticle();
+    const handle = await addBuilderField(ids, "Handle", "data.handle");
+    const { deps, executeWrite, readLiveEntry } = harness({
+      entryId: ids.entryId,
+    });
+    await asOwner(() =>
+      setProperty.run(
+        {
+          databaseId: ids.databaseId,
+          documentId: ids.rowDocumentId,
+          propertyId: handle,
+          value: "draft-fields-check",
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    await getDb()
+      .update(schema.documentPropertyValues)
+      .set({ updatedAt: SEEDED_AT })
+      .where(eq(schema.documentPropertyValues.propertyId, handle));
+
+    await asOwner(() =>
+      autosave.runBuilderArticleAutosaveWithDeps(
+        { documentId: ids.rowDocumentId },
+        deps,
+      ),
+    );
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect((await record(ids.sourceId, ids.rowDocumentId)).savedEditAt).toBe(
+      "2026-06-29T14:00:00.000Z",
+    );
+    const listed = await asOwner(() =>
+      listRows(ids.rowDocumentId, "2026-06-29T15:31:00.000Z"),
+    );
+    expect(listed.rows[0]?.autosave?.due).toBe(true);
+
+    readLiveEntry.mockResolvedValue({
+      ...liveDraft(ids.entryId),
+      lastUpdated: LAST_UPDATED_MS + 5000,
+      values: { "data.title": "New title", published: "draft" },
+    });
+    await age(ids.sourceId);
+    await asOwner(() =>
+      autosave.runBuilderArticleAutosaveWithDeps(
+        { documentId: ids.rowDocumentId },
+        deps,
+      ),
+    );
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    const [{ request }] = executeWrite.mock.calls[1] as unknown as [
+      { request: { body: { data: Record<string, unknown> } } },
+    ];
+    expect(request.body.data).toEqual({ handle: "draft-fields-check" });
+    const settled = await asOwner(() =>
+      listRows(ids.rowDocumentId, "2026-06-29T15:31:00.000Z"),
+    );
+    expect(settled.rows[0]?.autosave?.due).toBe(false);
+  });
+
+  it("finds nothing to save once Builder holds the date picked in Content", async () => {
+    const ids = await seedArticle();
+    await getDb()
+      .delete(schema.contentDatabaseSourceChangeSets)
+      .where(eq(schema.contentDatabaseSourceChangeSets.id, ids.changeSetId));
+    await getDb()
+      .update(schema.documents)
+      .set({ title: "Old title" })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    await getDb()
+      .update(schema.contentDatabaseSourceRows)
+      .set({
+        sourceValuesJson: JSON.stringify({
+          "data.title": "Old title",
+          "data.date": Date.UTC(2026, 10, 23),
+          published: "draft",
+        }),
+      })
+      .where(eq(schema.contentDatabaseSourceRows.sourceId, ids.sourceId));
+    const date = await addBuilderField(ids, "Date", "data.date", {
+      type: "date",
+    });
+    const { deps, executeWrite } = harness({ entryId: ids.entryId });
+    await asOwner(() =>
+      setProperty.run(
+        {
+          databaseId: ids.databaseId,
+          documentId: ids.rowDocumentId,
+          propertyId: date,
+          value: { start: "2026-11-23", includeTime: false },
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    await getDb()
+      .update(schema.documentPropertyValues)
+      .set({ updatedAt: SEEDED_AT })
+      .where(eq(schema.documentPropertyValues.propertyId, date));
+
+    await asOwner(() =>
+      autosave.runBuilderArticleAutosaveWithDeps(
+        { documentId: ids.rowDocumentId },
+        deps,
+      ),
+    );
+
+    expect(executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves a new time on a day Builder already holds, and nothing once it holds that time", async () => {
+    for (const [held, expectedWrites] of [
+      [Date.UTC(2026, 10, 23, 12), 1],
+      [Date.UTC(2026, 10, 23, 17), 0],
+    ] as const) {
+      const ids = await builderHolds({ "data.date": held });
+      const date = await addBuilderField(ids, "Date", "data.date", {
+        type: "date",
+      });
+      const { deps, executeWrite } = harness({
+        entryId: ids.entryId,
+        live: builderLive(ids, { "data.date": held }),
+      });
+      await fill(ids, date, { start: "2026-11-23T17:00", includeTime: true });
+
+      await asOwner(() =>
+        autosave.runBuilderArticleAutosaveWithDeps(
+          { documentId: ids.rowDocumentId },
+          deps,
+        ),
+      );
+
+      const sent = (
+        executeWrite.mock.calls as unknown as [
+          { request: { body: { data: Record<string, unknown> } } },
+        ][]
+      ).map(([{ request }]) => Object.keys(request.body.data));
+      expect(sent).toEqual(expectedWrites ? [["date"]] : []);
+    }
+  });
+
+  it("finds nothing to save once Builder holds a link in its own form", async () => {
+    const ids = await builderHolds({
+      "data.image": "https://cdn.builder.io/cover.png",
+    });
+    const image = await addBuilderField(ids, "Image", "data.image", {
+      type: "files_media",
+      sourceFieldType: "file",
+    });
+    const { deps, executeWrite } = harness({
+      entryId: ids.entryId,
+      live: builderLive(ids, {
+        "data.image": "https://cdn.builder.io/cover.png",
+      }),
+    });
+    await fill(ids, image, ["https://CDN.builder.io/cover.png"]);
+
+    await asOwner(() =>
+      autosave.runBuilderArticleAutosaveWithDeps(
+        { documentId: ids.rowDocumentId },
+        deps,
+      ),
+    );
+
+    expect(executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("empties Builder's image when it's cleared in Content", async () => {
+    const ids = await builderHolds({
+      "data.image": "https://cdn.builder.io/cover.png",
+    });
+    const image = await addBuilderField(ids, "Image", "data.image", {
+      type: "files_media",
+      sourceFieldType: "file",
+    });
+    const { deps, executeWrite } = harness({
+      entryId: ids.entryId,
+      live: builderLive(ids, {
+        "data.image": "https://cdn.builder.io/cover.png",
+      }),
+    });
+    await fill(ids, image, ["https://cdn.builder.io/cover.png"]);
+    await fill(ids, image, null);
+
+    await asOwner(() =>
+      autosave.runBuilderArticleAutosaveWithDeps(
+        { documentId: ids.rowDocumentId },
+        deps,
+      ),
+    );
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    const [{ request }] = executeWrite.mock.calls[0] as unknown as [
+      { request: { body: { data: Record<string, unknown> } } },
+    ];
+    expect(request.body.data).toEqual({ image: null });
+  });
+
+  it("turns down an Author that isn't one of the field's options", async () => {
+    const ids = await seedArticle();
+    const author = await addBuilderField(ids, "Author", "data.author", {
+      type: "select",
+      sourceFieldType: "reference",
+      options: [{ id: "author_1", name: "Builder Team", color: "gray" }],
+    });
+
+    await expect(fill(ids, author, "made_up")).rejects.toMatchObject({
+      errorCode: "INVALID_PROPERTY_VALUE",
+    });
+    await fill(ids, author, "author_1");
   });
 
   it("leaves Builder alone when a run finds nothing new to save", async () => {
@@ -446,11 +937,65 @@ describe("Builder article autosave", () => {
     ).rejects.toThrow(/published in Builder/);
   });
 
-  it("waits while Builder's editor holds changes Content didn't make", async () => {
+  it("waits while Builder's editor is saving the draft, then saves once it goes quiet", async () => {
     const ids = await seedArticle();
+    const builderSavedAt = Date.parse("2026-06-29T15:00:30.000Z");
+    let now = builderSavedAt + 30_000;
     const { deps, executeWrite } = harness({
       entryId: ids.entryId,
-      live: { ...liveDraft(ids.entryId), hasAutosaves: true },
+      live: {
+        ...liveDraft(ids.entryId),
+        hasAutosaves: true,
+        lastUpdated: builderSavedAt,
+      },
+      executionDeps: { now: () => new Date(now).toISOString() },
+    });
+    const run = () =>
+      asOwner(() =>
+        autosave.runBuilderArticleAutosaveWithDeps(
+          { documentId: ids.rowDocumentId },
+          deps,
+        ),
+      );
+
+    const waiting = await run();
+
+    expect(executeWrite).not.toHaveBeenCalled();
+    expect(waiting.autosave).toMatchObject({
+      enabled: true,
+      state: "waiting",
+      reason: "builder_editor_changes",
+    });
+
+    now = builderSavedAt + BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS;
+    await age(ids.sourceId);
+    const saved = await run();
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(saved.autosave).toMatchObject({
+      enabled: true,
+      state: "saved",
+      reason: null,
+    });
+  });
+
+  it("saves a draft Builder still marks with editor changes once Content has read them", async () => {
+    const ids = await seedArticle();
+    const builderSavedAt = Date.parse("2026-06-29T15:00:30.000Z");
+    await getDb()
+      .update(schema.contentDatabaseSourceRows)
+      .set({ lastSourceUpdatedAt: String(builderSavedAt) })
+      .where(eq(schema.contentDatabaseSourceRows.sourceId, ids.sourceId));
+    const { deps, executeWrite } = harness({
+      entryId: ids.entryId,
+      live: {
+        ...liveDraft(ids.entryId),
+        hasAutosaves: true,
+        lastUpdated: builderSavedAt,
+      },
+      executionDeps: {
+        now: () => new Date(builderSavedAt + 30_000).toISOString(),
+      },
     });
 
     const status = await asOwner(() =>
@@ -460,12 +1005,8 @@ describe("Builder article autosave", () => {
       ),
     );
 
-    expect(executeWrite).not.toHaveBeenCalled();
-    expect(status.autosave).toMatchObject({
-      enabled: true,
-      state: "waiting",
-      reason: "builder_editor_changes",
-    });
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(status.autosave).toMatchObject({ state: "saved", reason: null });
   });
 
   it("keeps a good save through the switch, and clears a stop", async () => {
@@ -1271,5 +1812,626 @@ describe("Builder article autosave", () => {
     expect(request.body.published).toBe("draft");
     expect(request.body.data).not.toHaveProperty("author");
     expect(status.autosave).toMatchObject({ state: "saved", error: null });
+  });
+
+  async function createFromTitleThenType(
+    body: string,
+    options: { saveOnRunClock?: boolean } = {},
+  ) {
+    const ids = await seedArticle({ linked: false });
+    const created = `created_${ids.entryId}`;
+    const live: BuilderCmsEntryLiveState = {
+      ...liveDraft(created),
+      lastUpdated: LAST_UPDATED_MS + 5000,
+      values: { "data.title": "New title", published: "draft" },
+    };
+    let runAt = SEEDED_AT;
+    const { deps, executeWrite, readBody, readLiveEntry, refreshSource } =
+      harness({
+        entryId: created,
+        live,
+        executionDeps: options.saveOnRunClock
+          ? { now: () => runAt }
+          : undefined,
+      });
+    const run = (now: string, retry = false) => {
+      runAt = now;
+      return asOwner(() =>
+        autosave.runBuilderArticleAutosaveWithDeps(
+          { documentId: ids.rowDocumentId, retry },
+          { ...deps, now: () => now },
+        ),
+      );
+    };
+    await run("2026-06-29T15:00:05.000Z");
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    await getDb()
+      .update(schema.documents)
+      .set({ content: body, updatedAt: "2026-06-29T15:00:30.000Z" })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    const blocks = [
+      {
+        "@type": "@builder.io/sdk:Element",
+        "@version": 2,
+        id: "text-typed-in-builder",
+        component: {
+          name: "Text",
+          options: { text: "<p>Typed in Builder.</p>" },
+        },
+      },
+    ];
+    live.blocksHash = null;
+    const typeBodyInBuilder = (lastUpdated: number) => {
+      live.blocksHash = builderBlocksHash(blocks);
+      live.lastUpdated = lastUpdated;
+    };
+    const readBuilderBody = async () => {
+      const entry = normalizeBuilderCmsApiEntry(
+        {
+          id: created,
+          name: "New title",
+          published: "draft",
+          lastUpdated: Number(live.lastUpdated),
+          data: { title: "New title", blocks },
+        },
+        BUILDER_CMS_SAFE_WRITE_MODEL,
+      );
+      if (!entry) throw new Error("Builder's entry couldn't be read.");
+      await utils.enqueueBuilderBodyHydration({
+        sourceId: ids.sourceId,
+        ownerEmail: OWNER,
+        orgId: null,
+        databaseItemId: ids.itemId,
+        documentId: ids.rowDocumentId,
+        sourceTable: BUILDER_CMS_SAFE_WRITE_MODEL,
+        entry,
+        now: new Date().toISOString(),
+        priority: -1,
+      });
+      const read = await utils.processBuilderBodyHydrationQueue({
+        sourceId: ids.sourceId,
+        limit: 1,
+      });
+      expect(read).toMatchObject({ succeeded: 1, failed: 0 });
+    };
+    const prepareReview = async () => {
+      const database = await deps.resolveDatabase(ids.rowDocumentId);
+      if (!database) throw new Error("The article has no collection.");
+      const snapshot = await deps.getSourceSnapshot({
+        database,
+        sourceId: ids.sourceId,
+        documentId: ids.rowDocumentId,
+        unreadBodies: new Map(),
+      });
+      const changeSet = snapshot?.changeSets.findLast(
+        (candidate) =>
+          candidate.direction === "outbound" && !!candidate.bodyChange,
+      );
+      if (!changeSet) throw new Error("The article has no body to review.");
+      const prepared = await deps.prepareReview({
+        databaseId: ids.databaseId,
+        sourceId: ids.sourceId,
+        changeSetIds: [changeSet.id],
+        documentIds: [ids.rowDocumentId],
+      });
+      return (
+        prepared.preparedChangeSetMappings.find(
+          (mapping) => mapping.requestedChangeSetId === changeSet.id,
+        )?.preparedChangeSetId ?? changeSet.id
+      );
+    };
+    const saveReviewed = (changeSetId: string) =>
+      executeWithDeps(
+        {
+          databaseId: ids.databaseId,
+          sourceId: ids.sourceId,
+          changeSetId,
+        },
+        {
+          ...realExecutionDeps(ids.sourceId, changeSetId),
+          executeWrite,
+          readLiveEntry,
+        },
+      );
+    return {
+      created,
+      deps,
+      executeWrite,
+      ids,
+      live,
+      prepareReview,
+      readBody,
+      readBuilderBody,
+      readLiveEntry,
+      refreshSource,
+      run,
+      saveReviewed,
+      typeBodyInBuilder,
+    };
+  }
+
+  const setBodyHydration = (
+    itemId: string,
+    status: string,
+    error: string | null = null,
+  ) =>
+    getDb()
+      .update(schema.contentDatabaseItems)
+      .set({ bodyHydrationStatus: status, bodyHydrationError: error })
+      .where(eq(schema.contentDatabaseItems.id, itemId));
+
+  it("saves a body typed after an article's first save", async () => {
+    const { executeWrite, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+
+    const status = await run("2026-06-29T15:00:40.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    const [[create], [save]] = executeWrite.mock.calls as unknown as [
+      { request: { method: string; body: { data: { blocks?: unknown[] } } } },
+    ][];
+    expect(create.request.method).toBe("POST");
+    expect(create.request.body.data).not.toHaveProperty("blocks");
+    expect(save.request.method).toBe("PATCH");
+    expect(JSON.stringify(save.request.body.data.blocks)).toContain(
+      "Typed after the title was saved.",
+    );
+    expect(status.autosave).toMatchObject({ state: "saved", error: null });
+  });
+
+  it("won't save a body over one Builder gained after the first save", async () => {
+    const { executeWrite, live, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    live.blocksHash = "body-typed-in-builder";
+
+    const status = await run("2026-06-29T15:00:40.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(status.autosave?.state).not.toBe("saved");
+  });
+
+  it("saves over a body Builder's editor only re-saved with its empty isRSC fields", async () => {
+    const { executeWrite, ids, live, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    await run("2026-06-29T15:00:40.000Z");
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    const [, [save]] = executeWrite.mock.calls as unknown as [
+      { request: { body: { data: { blocks: unknown[] } } } },
+    ][];
+    const editorSaved = JSON.parse(
+      JSON.stringify(save.request.body.data.blocks, (key, value: unknown) =>
+        key === "component" && value && typeof value === "object"
+          ? { ...value, isRSC: null }
+          : value,
+      ),
+    ) as unknown[];
+    expect(JSON.stringify(editorSaved)).toContain('"isRSC":null');
+    live.blocksHash = builderBlocksHash(editorSaved);
+    live.lastUpdated = LAST_UPDATED_MS + 60_000;
+    live.hasAutosaves = true;
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content:
+          "Typed after the title was saved. Added after Builder's editor saved.",
+        updatedAt: "2026-06-29T15:00:50.000Z",
+      })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    await age(ids.sourceId);
+
+    const status = await run("2026-06-29T15:01:40.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    const [, , [next]] = executeWrite.mock.calls as unknown as [
+      { request: { body: { data: { blocks: unknown[] } } } },
+    ][];
+    expect(JSON.stringify(next.request.body.data.blocks)).toContain(
+      "Added after Builder's editor saved.",
+    );
+    expect(status.autosave).toMatchObject({ state: "saved", reason: null });
+  });
+
+  it("has nothing left to send once a later save carries edits typed while Builder's editor was saving", async () => {
+    const { executeWrite, ids, live, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+      { saveOnRunClock: true },
+    );
+    await run("2026-06-29T15:00:40.000Z");
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    const blocksOf = (call: number) =>
+      (
+        executeWrite.mock.calls[call] as unknown as [
+          { request: { body: { data: { blocks: unknown[] } } } },
+        ]
+      )[0].request.body.data.blocks;
+    live.blocksHash = builderBlocksHash(blocksOf(1));
+    live.lastUpdated = Date.parse("2026-06-29T15:01:00.000Z");
+    live.hasAutosaves = true;
+    const type = async (content: string, at: string) => {
+      await getDb()
+        .update(schema.documents)
+        .set({ content, updatedAt: at })
+        .where(eq(schema.documents.id, ids.rowDocumentId));
+      await age(ids.sourceId);
+    };
+
+    await type(
+      "Typed after the title was saved. One.",
+      "2026-06-29T15:01:10.000Z",
+    );
+    const waiting = await run("2026-06-29T15:01:20.000Z");
+    await type(
+      "Typed after the title was saved. One. Two.",
+      "2026-06-29T15:01:30.000Z",
+    );
+    await run("2026-06-29T15:01:40.000Z");
+    await type(
+      "Typed after the title was saved. One. Two. Three.",
+      "2026-06-29T15:01:50.000Z",
+    );
+    const saved = await run("2026-06-29T15:03:10.000Z");
+
+    expect(waiting.autosave).toMatchObject({
+      state: "waiting",
+      reason: "builder_editor_changes",
+    });
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    expect(JSON.stringify(blocksOf(2))).toContain("One. Two. Three.");
+    expect(saved.autosave).toMatchObject({
+      state: "saved",
+      reason: null,
+      due: true,
+    });
+
+    live.blocksHash = builderBlocksHash(blocksOf(2));
+    live.lastUpdated = LAST_UPDATED_MS + 5000;
+    await age(ids.sourceId);
+    const later = await run("2026-06-29T15:06:40.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    expect(later.autosave).toMatchObject({
+      state: "saved",
+      reason: null,
+      due: false,
+    });
+  });
+
+  it("won't save over that body on a retry that has refreshed the row", async () => {
+    const { executeWrite, ids, live, refreshSource, run } =
+      await createFromTitleThenType("Typed after the title was saved.");
+    const lastUpdated = LAST_UPDATED_MS + 9000;
+    live.blocksHash = "body-typed-in-builder";
+    live.lastUpdated = lastUpdated;
+    const stopped = await run("2026-06-29T15:00:40.000Z");
+    expect(stopped.autosave?.reason).toBe("builder_changed");
+    refreshSource.mockImplementation(async () => {
+      await getDb()
+        .update(schema.contentDatabaseSourceRows)
+        .set({
+          sourceValuesJson: JSON.stringify({
+            "data.title": "New title",
+            published: "draft",
+            lastUpdated: String(lastUpdated),
+            "__builder.body.blocksHash": "body-typed-in-builder",
+            "__builder.body.blockCount": 1,
+          }),
+          lastSourceUpdatedAt: String(lastUpdated),
+        })
+        .where(eq(schema.contentDatabaseSourceRows.sourceId, ids.sourceId));
+      await setBodyHydration(ids.itemId, "pending");
+      return {};
+    });
+
+    const status = await run("2026-06-29T15:01:40.000Z", true);
+
+    expect(refreshSource).toHaveBeenCalledTimes(1);
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(status.autosave?.state).not.toBe("saved");
+  });
+
+  it.each([1000, 0])(
+    "won't save over that body on a retry that has read it %i ms newer",
+    async (newerBy) => {
+      const {
+        executeWrite,
+        live,
+        readBuilderBody,
+        refreshSource,
+        run,
+        typeBodyInBuilder,
+      } = await createFromTitleThenType("Typed after the title was saved.");
+      typeBodyInBuilder(Number(live.lastUpdated) + newerBy);
+      const stopped = await run("2026-06-29T15:00:40.000Z");
+      expect(stopped.autosave?.reason).toBe("builder_changed");
+      refreshSource.mockImplementation(async () => {
+        await readBuilderBody();
+        return {};
+      });
+
+      const status = await run("2026-06-29T15:01:40.000Z", true);
+
+      expect(refreshSource).toHaveBeenCalledTimes(1);
+      expect(executeWrite).toHaveBeenCalledTimes(1);
+      expect(status.autosave).toMatchObject({
+        state: "review",
+        reason: "edit_conflict",
+      });
+    },
+  );
+
+  const keepEachSave = ({
+    created,
+    executeWrite,
+    live,
+  }: Awaited<ReturnType<typeof createFromTitleThenType>>) =>
+    executeWrite.mockImplementation(async (...calls: unknown[]) => {
+      const [write] = calls as [
+        { request: { body: { data?: { blocks?: unknown } } } },
+      ];
+      const blocks = write.request.body.data?.blocks;
+      if (Array.isArray(blocks)) live.blocksHash = builderBlocksHash(blocks);
+      live.lastUpdated = Number(live.lastUpdated) + 1000;
+      return {
+        ok: true,
+        status: 200,
+        entryId: created,
+        responseBody: {
+          id: created,
+          published: "draft",
+          lastUpdated: live.lastUpdated,
+          data: { title: "New title" },
+        },
+      };
+    });
+
+  it("saves on its own again once Review Builder update saves over a conflict", async () => {
+    const article = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    const {
+      executeWrite,
+      ids,
+      live,
+      prepareReview,
+      readBuilderBody,
+      refreshSource,
+      run,
+      saveReviewed,
+      typeBodyInBuilder,
+    } = article;
+    keepEachSave(article);
+    typeBodyInBuilder(Number(live.lastUpdated) + 1000);
+    await run("2026-06-29T15:00:40.000Z");
+    refreshSource.mockImplementation(async () => {
+      await readBuilderBody();
+      return {};
+    });
+    const stopped = await run("2026-06-29T15:01:40.000Z", true);
+    expect(stopped.autosave).toMatchObject({
+      state: "review",
+      reason: "edit_conflict",
+    });
+
+    await asOwner(async () => saveReviewed(await prepareReview()));
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(await record(ids.sourceId, ids.rowDocumentId)).toMatchObject({
+      state: "saved",
+      reason: null,
+    });
+
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content: "Typed after the title was saved, and after the review.",
+        updatedAt: "2026-06-29T15:03:00.000Z",
+      })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    const saved = await run("2026-06-29T15:03:10.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    const [save] = executeWrite.mock.calls[2] as unknown as [
+      { request: { body: { data: { blocks?: unknown[] } } } },
+    ];
+    expect(JSON.stringify(save.request.body.data.blocks)).toContain(
+      "and after the review.",
+    );
+    expect(saved.autosave).toMatchObject({ state: "saved", error: null });
+  });
+
+  it("saves on its own again once Review Builder update saves after Builder changed under an automatic save", async () => {
+    const article = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    const { executeWrite, ids, prepareReview, saveReviewed } = article;
+    keepEachSave(article);
+    await getDb()
+      .update(schema.contentDatabaseBuilderAutosaves)
+      .set({
+        state: "failed",
+        reason: "builder_changed",
+        lastError: "Builder changed after this save was prepared.",
+      })
+      .where(
+        eq(
+          schema.contentDatabaseBuilderAutosaves.documentId,
+          ids.rowDocumentId,
+        ),
+      );
+
+    await asOwner(async () => saveReviewed(await prepareReview()));
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(await record(ids.sourceId, ids.rowDocumentId)).toMatchObject({
+      state: "saved",
+      reason: null,
+      lastError: null,
+    });
+  });
+
+  it("needs a new review before a save approved over no body replaces one", async () => {
+    const {
+      executeWrite,
+      live,
+      prepareReview: prepare,
+      readBuilderBody,
+      saveReviewed: push,
+      typeBodyInBuilder,
+    } = await createFromTitleThenType("Typed after the title was saved.");
+
+    await asOwner(async () => {
+      const approved = await prepare();
+      typeBodyInBuilder(Number(live.lastUpdated));
+      await expect(push(approved)).rejects.toThrow(
+        "Builder body changed since this diff was approved; refresh and re-review.",
+      );
+      await readBuilderBody();
+      await expect(push(approved)).rejects.toThrow(
+        "Builder body changed since this change was reviewed. Refresh and review it again.",
+      );
+      expect(executeWrite).toHaveBeenCalledTimes(1);
+
+      const reviewedAgain = await prepare();
+      expect(reviewedAgain).not.toBe(approved);
+      await push(reviewedAgain);
+      expect(executeWrite).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  it.each(["pending", "hydrating"])(
+    "holds a body back while Builder's is %s",
+    async (reading) => {
+      const { executeWrite, ids, run } = await createFromTitleThenType(
+        "Typed after the title was saved.",
+      );
+      await setBodyHydration(ids.itemId, reading);
+
+      const waiting = await run("2026-06-29T15:00:40.000Z");
+
+      expect(executeWrite).toHaveBeenCalledTimes(1);
+      expect(waiting.autosave).toMatchObject({
+        state: "waiting",
+        reason: "builder_body_unread",
+        due: false,
+      });
+
+      await setBodyHydration(ids.itemId, "hydrated");
+      const saved = await run("2026-06-29T15:01:40.000Z");
+
+      expect(executeWrite).toHaveBeenCalledTimes(2);
+      expect(saved.autosave).toMatchObject({ state: "saved", due: false });
+    },
+  );
+
+  it.each(["error", "unavailable"])(
+    "fails when its body read ended %s, and a retry reads it and saves",
+    async (reading) => {
+      const { executeWrite, ids, readBody, refreshSource, run } =
+        await createFromTitleThenType("Typed after the title was saved.");
+      const error = "Builder no longer returns this source entry.";
+      await setBodyHydration(ids.itemId, reading, error);
+
+      const failed = await run("2026-06-29T15:00:40.000Z");
+
+      expect(executeWrite).toHaveBeenCalledTimes(1);
+      expect(failed.autosave).toMatchObject({
+        state: "failed",
+        reason: "builder_body_unreadable",
+        error,
+        canSave: true,
+        due: false,
+      });
+
+      readBody.mockImplementation(async () => {
+        expect(refreshSource).toHaveBeenCalledTimes(1);
+        await setBodyHydration(ids.itemId, "hydrated");
+        return {};
+      });
+      const saved = await run("2026-06-29T15:00:50.000Z", true);
+
+      expect(readBody).toHaveBeenCalledExactlyOnceWith({
+        sourceId: ids.sourceId,
+        documentId: ids.rowDocumentId,
+      });
+      expect(executeWrite).toHaveBeenCalledTimes(2);
+      expect(saved.autosave).toMatchObject({ state: "saved", due: false });
+    },
+  );
+
+  it("stays failed when a retry still can't read the body", async () => {
+    const { executeWrite, ids, readBody, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    await setBodyHydration(ids.itemId, "error", "Builder didn't answer.");
+    await run("2026-06-29T15:00:40.000Z");
+
+    const status = await run("2026-06-29T15:00:50.000Z", true);
+
+    expect(readBody).toHaveBeenCalledTimes(1);
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(status.autosave).toMatchObject({
+      state: "failed",
+      reason: "builder_body_unreadable",
+      canSave: true,
+    });
+  });
+
+  it("saves on its own once a body it couldn't read has been read", async () => {
+    const { executeWrite, ids, readBody, refreshSource, run } =
+      await createFromTitleThenType("Typed after the title was saved.");
+    await setBodyHydration(ids.itemId, "error", "Builder didn't answer.");
+    await run("2026-06-29T15:00:40.000Z");
+    await setBodyHydration(ids.itemId, "hydrated");
+
+    const saved = await run("2026-06-29T15:01:40.000Z");
+
+    expect(refreshSource).not.toHaveBeenCalled();
+    expect(readBody).not.toHaveBeenCalled();
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(saved.autosave).toMatchObject({ state: "saved", due: false });
+  });
+
+  it("saves a title while the body waits for Builder's", async () => {
+    const { executeWrite, ids, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    await setBodyHydration(ids.itemId, "pending");
+    await getDb()
+      .update(schema.documents)
+      .set({ title: "Newer title", updatedAt: "2026-06-29T15:00:35.000Z" })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+
+    const titleSaved = await run("2026-06-29T15:00:40.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(titleSaved.autosave).toMatchObject({ state: "saved", due: true });
+
+    const waiting = await run("2026-06-29T15:00:45.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(waiting.autosave).toMatchObject({
+      state: "waiting",
+      reason: "builder_body_unread",
+    });
+  });
+
+  it("doesn't wait for Builder's body when the page's is already saved", async () => {
+    const { executeWrite, ids, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    await run("2026-06-29T15:00:40.000Z");
+    await setBodyHydration(ids.itemId, "pending");
+    await getDb()
+      .update(schema.documents)
+      .set({ title: "Newer title", updatedAt: "2026-06-29T15:00:45.000Z" })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+
+    const status = await run("2026-06-29T15:00:50.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    expect(status.autosave).toMatchObject({ state: "saved", due: false });
   });
 });

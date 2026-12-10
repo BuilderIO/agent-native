@@ -4,7 +4,7 @@ import {
   comboboxProps,
 } from "@agent-native/design-system";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import { IconCheck, IconChevronDown, IconX } from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { inheritedName, type AccessibleName } from "./accessible-name.js";
@@ -207,7 +207,7 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
             removeLabel === undefined ? id + " " + labelId : undefined
           }
         >
-          <IconX aria-hidden />
+          <Cross2Icon aria-hidden />
         </BaseCombobox.ChipRemove>
       </BaseCombobox.Chip>
     );
@@ -232,7 +232,7 @@ const ComboboxTrigger = React.forwardRef<
       {...listboxActionName(children, props, "Show options", render)}
       className={partClassName("combobox-trigger", className)}
     >
-      {children ?? <IconChevronDown aria-hidden />}
+      {children ?? <ChevronDownIcon aria-hidden />}
     </BaseCombobox.Trigger>
   );
 });
@@ -255,7 +255,7 @@ const ComboboxClear = React.forwardRef<
       {...listboxActionName(children, props, "Clear", render)}
       className={partClassName("combobox-clear", className)}
     >
-      {children ?? <IconX aria-hidden />}
+      {children ?? <Cross2Icon aria-hidden />}
     </BaseCombobox.Clear>
   );
 });
@@ -300,7 +300,7 @@ const ComboboxItem = React.forwardRef<HTMLDivElement, BaseCombobox.Item.Props>(
       className={partClassName("combobox-item", className)}
     >
       <BaseCombobox.ItemIndicator className="combobox-item-indicator">
-        <IconCheck aria-hidden />
+        <CheckIcon aria-hidden />
       </BaseCombobox.ItemIndicator>
       {children}
     </BaseCombobox.Item>

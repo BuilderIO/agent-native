@@ -50,3 +50,35 @@ describe("previous encryption key configuration", () => {
     ).toThrow();
   });
 });
+
+describe("Builder preview local development configuration", () => {
+  it("stays off unless the opt-in variable is set", () => {
+    expect(
+      schema.parse(readEnvConfigLayer(schema, {})).auth
+        .allowBuilderPreviewLocalDev,
+    ).toBe(false);
+    expect(
+      schema.parse(
+        readEnvConfigLayer(schema, {
+          AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV: "1",
+        }),
+      ).auth.allowBuilderPreviewLocalDev,
+    ).toBe(true);
+  });
+});
+
+describe("email verification skip configuration", () => {
+  it.each([
+    [undefined, undefined],
+    ["", false],
+    ["0", false],
+    [" FALSE ", false],
+    ["1", true],
+    ["custom", true],
+  ])("preserves the legacy skip alias %s", (value, expected) => {
+    const config = readEnvConfigLayer(schema, {
+      AUTH_SKIP_EMAIL_VERIFICATION: value,
+    });
+    expect(schema.parse(config).auth.skipEmailVerification).toBe(expected);
+  });
+});

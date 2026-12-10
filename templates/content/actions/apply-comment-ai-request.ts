@@ -86,6 +86,7 @@ export default defineAction({
     "Apply exact edits against the latest Page, verify the save, post one receipt, and resolve the source thread. Pass the latest attemptId from get-comment-ai-context. Unrelated edits are tolerated when every target remains unique. A find that is missing, repeated, or overlapping in an unchanged Page is refused with nothing saved, so correct it and call again with the same attemptId; true overlap with a later Page change stays open as a typed review conflict.",
   schema: payloadSchema,
   errors: commentAiEditErrors,
+  mcpTool: false,
   run: async (args, ctx) => {
     const request = await requireCommentAiRequest("apply-resolve");
     if (request.status === "resolved") {

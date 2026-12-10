@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { measureNaturalDocumentHeight } from "@/components/design/design-canvas/content-size-report";
 import {
@@ -335,7 +335,10 @@ export async function runDownloadAllScreensPdf({
     }
     const pdf = await createMultiPageRasterPdf(pages);
     triggerBlobDownload(pdf, fallbackExportName("pdf", "all-screens"));
-    toast.success(t("designEditor.toasts.pdfAllScreensDownloaded"));
+    toast.add({
+      type: "success",
+      title: t("designEditor.toasts.pdfAllScreensDownloaded"),
+    });
     trackBrowserDesignExported("pdf_all_screens", {
       ...exportTracking,
       status: "completed",

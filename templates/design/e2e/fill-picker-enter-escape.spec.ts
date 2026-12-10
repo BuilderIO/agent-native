@@ -16,7 +16,7 @@ test("Fill Hex Enter applies and saves the colour, and one Escape closes the pic
   await expandAllLayers(page);
   await page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Fill probe", exact: true })
+    .getByRole("treeitem", { name: "Fill probe", exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual(["Fill probe"]);
 

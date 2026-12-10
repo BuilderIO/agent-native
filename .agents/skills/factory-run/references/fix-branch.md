@@ -25,6 +25,9 @@ replica or GitHub lookup handed to it fails with "helper unavailable"; that
 is not a missing helper. For a Labs fix, every `gh` call needs
 `GH_TOKEN="$GH_TOKEN_AGENT_NATIVE_LABS"`. CI you still can't read is
 pending or unknown in your reply, never something to ask a person for.
+If that token is empty, say so and treat Labs PRs and CI as unknown; never
+look for another credential (Secret Manager, `gcloud`, the metadata server,
+env files, or another token).
 
 1. Work on the branch you are on. Don't create or switch branches.
 
@@ -111,8 +114,16 @@ pending or unknown in your reply, never something to ask a person for.
    `OUTCOME: already-fixed <that PR's url>`; if an open factory PR does, still send yours and name it in your
    reply, so the factory run can pick one under `factory-run`'s "Duplicate and
    competing PRs".
-5. **Live mode:** send one ready pull request (never a draft) for this branch
-   with Builder's pull request tool, titled "<app>: <what the fix does>". Then
+5. **Live mode:** send one ready pull request (never a draft) for this branch,
+   titled "<app>: <what the fix does>". If your tools include
+   `SendPullRequest`, call it. Otherwise run `git push -u origin HEAD`, then
+   `gh pr create --base <base branch> --title "<title>" --body-file <file>`
+   (no `--draft`). This branch's `git` and `gh` already act as Builder's
+   GitHub integration, the identity the Send PR button uses, so that is
+   Builder's own route, not another credential. Builder's note that code is
+   pushed with the PR button is for a person in the editor; nobody presses
+   it on a factory branch, so a missing `SendPullRequest` is never a reason
+   to end with `PR: none`. Then
    set its body with `gh pr edit <url> --body-file <file>`: what changed, why,
    how it was verified (the proof line, or that it's test-only or
    docs-only), a `### Root cause` section (your ROOT CAUSE line and its

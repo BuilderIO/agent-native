@@ -41,6 +41,7 @@ export default defineAction({
         "Target column property to bind the field to, or null to unbind.",
       ),
   }),
+  mcpTool: "search",
   run: async (
     args: BindContentDatabaseSourceFieldRequest,
     context,

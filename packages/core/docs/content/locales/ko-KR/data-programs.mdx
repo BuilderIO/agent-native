@@ -8,7 +8,7 @@ search: "data program emit rows schema providerFetch dashboard panel program sou
 
 **데이터 프로그램(data program)**은 이름이 지정되고 저장된, 에이전트가 작성한 JS 스크립트로, 데이터를 가져오고, 조인하고, 필터링하거나 집계합니다 — `providerFetch` / `providerFetchAll` / `providerSearchAll`을 통한 provider API, `appAction`을 통한 app 데이터, 또는 Resources 기반 workspace 파일을 사용하며, 결과와 함께 `emit(rows, schema)`를 정확히 한 번 호출합니다. 결과는 SQL에 캐시되며, 어떤 차트/테이블 컴포넌트든 이를 렌더링할 수 있고, 페이지 뷰마다가 아니라 여러분이 선택한 정책에 따라 갱신됩니다.
 
-[`run-code`](/docs/actions-overview)가 사용 가능한 곳이라면 어디서든 자동으로 사용할 수 있습니다 — app별로 마운트하거나 설정할 필요가 없습니다. 여러분의 app에 이미 run-code가 활성화되어 있다면, `save-data-program`, `preview-data-program`, `run-data-program`, `list-data-programs`, `get-data-program`, `delete-data-program`은 이미 등록된 actions입니다.
+[`run-code`](/docs/actions-agent-tools#production-code-execution)가 사용 가능한 곳이라면 어디서든 자동으로 사용할 수 있습니다 — app별로 마운트하거나 설정할 필요가 없습니다. 여러분의 app에 이미 run-code가 활성화되어 있다면, `save-data-program`, `preview-data-program`, `run-data-program`, `list-data-programs`, `get-data-program`, `delete-data-program`은 이미 등록된 actions입니다.
 
 <Diagram id="doc-block-dp-overview" title={"일회성 쿼리에서 실시간 패널로"} summary={"run-code 스크립트는 emit()을 호출하는 순간 저장된 프로그램이 됩니다. 어떤 dashboard 패널이든 여기에 바인딩할 수 있으며, 이후 캐시/갱신 정책이 이어받습니다."}>
 
@@ -189,16 +189,17 @@ await appAction("save-data-program", {
 
 각 `(programId, paramsHash)` 쌍은 `data_program_runs`에 자체 실행 이력을 가지며, `paramsHash`는 params뿐 아니라 **뷰어**도 포함합니다(이유는 보안 섹션 참조). 각 읽기마다 발생하는 일:
 
-| 상황                                                                                            | 동작                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 신선한 캐시(`refreshTtlMs`보다 최신이거나, `refreshMode: "manual"`이면서 이전 성공이 있는 경우) | 캐시된 행을 즉시 반환, `cacheHit: true`                                                                                                                                 |
-| 캐시가 TTL보다 오래된 경우                                                                      | 동기적으로 재실행됩니다 — 패널 뷰로 트리거된 읽기는 25초, 에이전트/수동 호출은 120초의 예산을 가지며, 성공 시 캐시를 교체합니다                                         |
-| `refreshMode: "manual"`                                                                         | 자동으로 갱신되지 않습니다. 명시적인 `forceRefresh: true`(또는 UI의 수동 갱신 action)만이 재실행합니다                                                                  |
-| 아직 캐시가 없는 경우                                                                           | 일반적인 첫 가져오기처럼 동기적으로 실행됩니다                                                                                                                          |
-| `background: true` 프로그램, 신선한 캐시가 없는 경우                                            | 마지막으로 성공한 실행 결과를 `stale: true`와 함께 즉시 제공하고, 내구성 있는 백그라운드 실행을 큐에 넣습니다(10분 예산). 이후 호출은 실행이 완료되면 결과를 확정합니다 |
-| 백그라운드 프로그램이 아직 실행 중이고 이전 성공이 없는 경우                                    | `background_pending` 실패 — "아직 계산 중"이라는 명시적 상태를 표시해야 하며, 빈 결과는 결코 안 됩니다                                                                  |
-| 실행이 실패하는 경우(타임아웃, 샌드박스 오류, 잘못된 `emit()` 형태)                             | 구조화된 `{ code, message }` 실패. 이전 성공이 존재하면 `lastGoodRun`으로 첨부되어, 패널이 비어 있는 대신 오래된 데이터를 제공할 수 있습니다                            |
-| 프로그램이 보관 처리된 경우(`delete-data-program`을 통한 소프트 삭제)                           | 명시적인 `archived` 실패 — 조용한 빈 패널은 결코 없습니다                                                                                                               |
+| 상황                                                                                                                       | 동작                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 신선한 캐시(`refreshTtlMs`보다 최신이거나, `refreshMode: "manual"`이면서 이전 성공이 있는 경우)                            | 캐시된 행을 즉시 반환, `cacheHit: true`                                                                                                                                 |
+| 캐시가 TTL보다 오래된 경우                                                                                                 | 동기적으로 재실행됩니다 — 패널 뷰로 트리거된 읽기는 25초, 에이전트/수동 호출은 120초의 예산을 가지며, 성공 시 캐시를 교체합니다                                         |
+| `refreshMode: "manual"`                                                                                                    | 자동으로 갱신되지 않습니다. 명시적인 `forceRefresh: true`(또는 UI의 수동 갱신 action)만이 재실행합니다                                                                  |
+| 아직 캐시가 없는 경우                                                                                                      | 일반적인 첫 가져오기처럼 동기적으로 실행됩니다                                                                                                                          |
+| `background: true` 프로그램, 신선한 캐시가 없는 경우                                                                       | 마지막으로 성공한 실행 결과를 `stale: true`와 함께 즉시 제공하고, 내구성 있는 백그라운드 실행을 큐에 넣습니다(10분 예산). 이후 호출은 실행이 완료되면 결과를 확정합니다 |
+| `background: true` 프로그램, 신선한 캐시가 있지만 더 새로운 실행이 아직 대기 중이거나 실행 중인 경우(강제 새로 고침 후 등) | 캐시된 행을 `stale: true`와 함께 반환하므로, 패널은 더 새로운 행이 오고 있음을 알고 다시 읽습니다                                                                       |
+| 백그라운드 프로그램이 아직 실행 중이고 이전 성공이 없는 경우                                                               | `background_pending` 실패 — "아직 계산 중"이라는 명시적 상태를 표시해야 하며, 빈 결과는 결코 안 됩니다                                                                  |
+| 실행이 실패하는 경우(타임아웃, 샌드박스 오류, 잘못된 `emit()` 형태)                                                        | 구조화된 `{ code, message }` 실패. 이전 성공이 존재하면 `lastGoodRun`으로 첨부되어, 패널이 비어 있는 대신 오래된 데이터를 제공할 수 있습니다                            |
+| 프로그램이 보관 처리된 경우(`delete-data-program`을 통한 소프트 삭제)                                                      | 명시적인 `archived` 실패 — 조용한 빈 패널은 결코 없습니다                                                                                                               |
 
 `background: true`는 포그라운드 타임아웃을 일상적으로 초과하는 프로그램(대규모 다중 provider join, 깊은 페이지네이션 등)에만 사용하세요. 그 외 모든 경우는 포그라운드로 유지해야 합니다 — 추론하기 더 간단하고 더 빠르게 신선한 데이터를 제공합니다.
 
@@ -352,6 +353,6 @@ emit(rows, [
 ## 관련 문서 {#related}
 
 - [확장 기능](/docs/extensions) — 데이터 프로그램이 보안 태세와 공유 모델을 공유하지만 자체 UI를 가진 샌드박스화된 mini-app 프리미티브.
-- [Actions](/docs/actions-overview) — 데이터 프로그램이 구축되는 기반이 되는 `run-code` 규약과 샌드박스 전역 객체(`providerFetch`, `appAction` 등).
+- [`run-code`](/docs/actions-agent-tools#production-code-execution) — 데이터 프로그램이 구축되는 기반이 되는 `run-code` 규약과 샌드박스 전역 객체(`providerFetch`, `appAction` 등).
 - [공유 및 개인정보 보호](/docs/sharing) — 데이터 프로그램이 사용하는, 조직 내부로 한정되며 결코 공개되지 않는 공유 모델.
 - [보안](/docs/security) — 프레임워크의 자격 증명 처리 및 접근 범위 지정 불변 조건.

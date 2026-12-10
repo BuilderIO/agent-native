@@ -43,6 +43,29 @@ function toastElement(text: string): HTMLElement {
 }
 
 describe("Toast part", () => {
+  it("renders custom content in place of the text and actions, and closes by id", async () => {
+    mount();
+    let id = "";
+    act(() => {
+      id = toast.add({
+        timeout: 0,
+        content: (
+          <button type="button" onClick={() => toast.close(id)}>
+            Custom notice
+          </button>
+        ),
+      });
+    });
+    const notice = await screen.findByRole("button", { name: "Custom notice" });
+    expect(notice.closest(".toast")?.querySelector(".toast-close")).toBeNull();
+    fireEvent.click(notice);
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "Custom notice" }),
+      ).toBeNull(),
+    );
+  });
+
   it("raises a neutral surface toast from outside React, with its title and description", async () => {
     mount();
     act(() => {

@@ -1,11 +1,7 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  getBrowserTabId,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import {
   getEmbedAuthToken,
   isEmbedAuthActive,
@@ -16,7 +12,9 @@ import {
   useT,
   type LocaleCode,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import {
   createHomeSuggestionOrder,
   createHomeSuggestionRandom,
@@ -34,20 +32,21 @@ import {
   type AppShellFirstPaintHome,
 } from "@agent-native/toolkit/app/shared";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
-import { CommandMenu } from "@agent-native/toolkit/app/shared";
-import {
-  IconArrowRight,
-  IconArrowsMaximize,
-  IconHome,
-  IconHierarchy2,
-  IconHistory,
-  IconSun,
-  IconMoon,
-  IconTemplate,
-} from "@tabler/icons-react";
+import { ToolkitProvider } from "@agent-native/toolkit/provider";
+import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import { PopupSizeProvider } from "@agent-native/toolkit/ui/base-ui/popup-size";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Toaster } from "@agent-native/toolkit/ui/base-ui/toast";
+import { ArrowRightIcon, HomeIcon, LayoutIcon } from "@radix-ui/react-icons";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
-import { useTheme } from "next-themes";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   Links,
   Meta,
@@ -56,35 +55,32 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
-  useNavigate,
 } from "react-router";
 import type { LinksFunction } from "react-router";
 
+import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
+import {
+  DesignCommandMenu,
+  DesignMenuContext,
+} from "@/components/DesignCommandMenu";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
 } from "@/components/home/DesignHomeLibrary";
 import { DesignRecentSkeleton } from "@/components/home/DesignRecentSkeleton";
+import { DesignLoadingShell } from "@/components/layout/DesignLoadingShell";
 import { Layout as AppLayout } from "@/components/layout/Layout";
 import { DesignTemplateGrid } from "@/components/templates/DesignTemplateGrid";
-import { Button } from "@/components/ui/button";
-import { Toaster } from "@/components/ui/sonner";
-import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
+import { designSystem } from "@/design-system";
 import {
   DESIGN_HOME_SUGGESTION_POOLS,
   trackDesignHomeSuggestionClick,
 } from "@/home-suggestions";
-import { DESIGN_CHAT_STORAGE_KEY } from "@/lib/agent-chat";
 import { isBuilderHostEmbed } from "@/lib/builder-host-origin";
 import { useDesignVariantPickTracking } from "@/lib/design-funnel-tracking";
 import { shouldInvalidateDesignQueryForSync } from "@/lib/design-sync-invalidation";
-import {
-  requestDesignHistoryOpen,
-  requestDesignUiToggle,
-} from "@/lib/design-ui-events";
 import "@/lib/register-google-font-catalog";
 
-import changelog from "../CHANGELOG.md?raw";
 import {
   BUILDER_SIGNUP_EXPERIMENT_ID,
   BUILDER_SIGNUP_HOSTED_HOSTS,
@@ -210,17 +206,15 @@ function DesignFirstPaintLibrary({
         recent: messages.home.recent,
       }}
       browseAll={
-        <Button
+        <ButtonLink
           variant="ghost"
           size="sm"
-          className="min-w-[111px] justify-center"
-          asChild
+          className="justify-center"
+          render={<Link to="/templates" />}
         >
-          <Link to="/templates">
-            {messages.home.browseAllTemplates}
-            <IconArrowRight />
-          </Link>
-        </Button>
+          {messages.home.browseAllTemplates}
+          <ArrowRightIcon />
+        </ButtonLink>
       }
       templates={
         <DesignTemplateGrid
@@ -243,33 +237,43 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
   return {
     appName: messages.navigation.brand,
     pageTitle: messages.home.pageTitle,
-    promptTitle: messages.home.designPromptTitle,
+    promptTitle: <Skeleton>{messages.home.designTodayPromptTitle}</Skeleton>,
+    composerFallback: (
+      <div data-design-home-composer>
+        <Skeleton
+          className="h-29.5"
+          style={{ borderRadius: "var(--shape-panel)" }}
+        />
+      </div>
+    ),
+    frame: (main: ReactNode) => (
+      <DesignLoadingShell messages={messages}>{main}</DesignLoadingShell>
+    ),
     promptPlaceholder: messages.home.describeBuild,
     suggestedPromptsLabel: messages.home.suggestedPrompts,
     sidebarItems: [
       {
         label: messages.navigation.home,
         to: "/home",
-        icon: IconHome,
+        icon: HomeIcon,
       },
       {
         label: messages.navigation.templates,
         to: "/templates",
-        icon: IconTemplate,
+        icon: LayoutIcon,
       },
     ],
     templatesLabel: messages.navigation.templates,
     recentLabel: messages.home.recent,
     browseAllLabel: messages.home.browseAllTemplates,
     library: <DesignFirstPaintLibrary messages={messages} />,
-    skipPromptLabel: messages.promptDialog.skipPrompt,
+    skipPromptLabel: messages.promptDialog.goToCanvas,
   };
 }
 
 const designFirstPaintHome: Omit<AppShellFirstPaintHome, "suggestions"> = {
   appId: "design",
   ...designFirstPaintCopy(designEnglish),
-  headerHeight: 56,
   localizeMessages: (messages) =>
     designFirstPaintCopy(messages as typeof designEnglish),
   suggestionRole: "general",
@@ -294,7 +298,12 @@ const designFirstPaintHome: Omit<AppShellFirstPaintHome, "suggestions"> = {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-design-app suppressHydrationWarning>
+    <html
+      lang="en"
+      data-app-theme="design"
+      data-design-app
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -385,88 +394,12 @@ export function SignedOutRefreshSetup() {
   return null;
 }
 
-function ThemeToggleItem() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const t = useT();
-  const isDark = resolvedTheme === "dark";
-  return (
-    <CommandMenu.Item
-      onSelect={() => setTheme(isDark ? "light" : "dark")}
-      keywords={["theme", "dark", "light", "mode"]}
-    >
-      {isDark ? <IconSun size={16} /> : <IconMoon size={16} />}
-      {t("root.toggleTheme")}
-    </CommandMenu.Item>
-  );
-}
-
-function DesignCommandMenu({
-  open,
-  onOpenChange,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}) {
-  const t = useT();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const isDesignEditor = location.pathname.startsWith("/design/");
-  return (
-    <CommandMenu
-      open={open}
-      onOpenChange={onOpenChange}
-      changelog={changelog}
-      changelogKey="design"
-      chatStorageKey={DESIGN_CHAT_STORAGE_KEY}
-    >
-      <CommandMenu.Group heading={t("root.commandActions")}>
-        {isDesignEditor || location.pathname.startsWith("/templates") ? (
-          <CommandMenu.Item onSelect={() => navigate("/home")}>
-            {t("navigation.home")}
-          </CommandMenu.Item>
-        ) : null}
-        {location.pathname === "/home" ? (
-          <CommandMenu.Item onSelect={() => navigate("/templates")}>
-            {t("navigation.templates")}
-          </CommandMenu.Item>
-        ) : null}
-        <CommandMenu.Item onSelect={() => navigate("/settings/agent")}>
-          <IconHierarchy2 size={16} />
-          {t("root.openAgent")}
-        </CommandMenu.Item>
-        {isDesignEditor ? (
-          <CommandMenu.Item
-            onSelect={requestDesignHistoryOpen}
-            keywords={["history", "versions", "restore", "checkpoints"]}
-          >
-            <IconHistory size={16} />
-            {"Version history" /* i18n-ignore */}
-          </CommandMenu.Item>
-        ) : null}
-      </CommandMenu.Group>
-      <CommandMenu.Group heading={t("root.commandAppearance")}>
-        {isDesignEditor ? (
-          <CommandMenu.Item
-            onSelect={requestDesignUiToggle}
-            keywords={["canvas", "focus", "panels", "hide ui", "show ui"]}
-          >
-            <IconArrowsMaximize size={16} />
-            {t("designEditor.keyboardShortcuts.commands.toggleUi")}
-          </CommandMenu.Item>
-        ) : null}
-        <ThemeToggleItem />
-      </CommandMenu.Group>
-    </CommandMenu>
-  );
-}
-
 function DesignToaster() {
+  const t = useT();
   return (
     <Toaster
-      richColors
-      position="bottom-right"
-      offset={{ bottom: 44, right: 32 }}
-      mobileOffset={{ bottom: 44, right: 16 }}
+      regionLabel={t("common.notifications")}
+      closeLabel={t("common.dismissNotification")}
     />
   );
 }
@@ -504,15 +437,21 @@ function PrivateRootContent() {
     <>
       {hasSession ? <DbSyncSetup /> : <SignedOutRefreshSetup />}
       <OpenVisualEditWebMcp />
-      {hasSession && !isPublicVisualEdit && (
-        <DesignCommandMenu
-          open={cmdkOpen && !activatingBuilderSignup}
-          onOpenChange={(open) => {
-            if (!open || !activatingBuilderSignup) setCmdkOpen(open);
-          }}
-        />
-      )}
-      {content}
+      <DesignMenuContext.Provider
+        value={
+          hasSession && !isPublicVisualEdit
+            ? {
+                open: cmdkOpen && !activatingBuilderSignup,
+                onOpenChange: setCmdkOpen,
+              }
+            : null
+        }
+      >
+        {!/^\/(design|visual-edit)\//.test(location.pathname) && (
+          <DesignCommandMenu />
+        )}
+        {content}
+      </DesignMenuContext.Provider>
     </>
   );
 }
@@ -579,7 +518,7 @@ export default function Root() {
       ),
     [homeSuggestionOrder, homeSuggestionRole, homeSuggestionSeed],
   );
-  const firstPaintHome =
+  const firstPaint =
     location.pathname === "/" || location.pathname === "/home" ? (
       <QueryClientProvider client={queryClient}>
         <AppShellSkeleton
@@ -596,19 +535,23 @@ export default function Root() {
           }}
         />
       </QueryClientProvider>
+    ) : isPrivateDesignEditorPath(location.pathname) ? (
+      <div className="h-dvh bg-surface-canvas">
+        <DesignEditorLoading label={designEnglish.home.openingDesign} server />
+      </div>
     ) : undefined;
   return (
     <HomeSuggestionSeedProvider
       seed={homeSuggestionSeed}
       role={homeSuggestionRole}
     >
-      <AppToolkitProvider>
+      <ToolkitProvider designSystem={designSystem}>
         <AppProviders
           builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
           builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
           queryClient={queryClient}
           skeletonLayout="prompt-library"
-          {...(firstPaintHome ? { clientOnlyFallback: firstPaintHome } : {})}
+          {...(firstPaint ? { clientOnlyFallback: firstPaint } : {})}
           sessionBypass={sessionBypass}
           {...(supportsUnsupportedDeviceNotice(location.pathname)
             ? {
@@ -624,9 +567,11 @@ export default function Root() {
           i18n={{ catalog: i18nCatalog }}
           toaster={<DesignToaster />}
         >
-          <PrivateRootContent />
+          <PopupSizeProvider size="sm">
+            <PrivateRootContent />
+          </PopupSizeProvider>
         </AppProviders>
-      </AppToolkitProvider>
+      </ToolkitProvider>
     </HomeSuggestionSeedProvider>
   );
 }

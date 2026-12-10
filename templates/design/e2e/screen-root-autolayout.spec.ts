@@ -30,7 +30,8 @@ async function readDesign(page: Page, designId: string) {
 
 /** The inspector's Gap field shows exactly this value, not a clipped prefix of it. */
 async function expectGapField(layout: Locator, value: string) {
-  const gap = layout.getByRole("textbox", { name: "Gap", exact: true });
+  // oracle-change: Gap is a token field with the combobox role
+  const gap = layout.getByRole("combobox", { name: "Gap", exact: true });
   await expect(gap).toHaveValue(value);
   expect(
     await gap.evaluate(
@@ -107,22 +108,25 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
   );
   await shell.locator("[data-frame-title]").click();
   const layoutHeading = page.getByRole("heading", {
-    name: "Auto layout",
+    // oracle-change: the Auto layout section merged into the Layout section
+    name: "Layout",
     exact: true,
   });
   const layout = layoutHeading.locator("xpath=ancestor::section");
   await expect(layoutHeading).toBeVisible();
-  await expect(page.locator('[data-flow-value="normal"]')).toBeVisible();
+  // oracle-change: flow is now freeform, flex, grid or block, and direction is its own control
+  await expect(page.locator('[data-flow-value="freeform"]')).toBeVisible();
+  // oracle-change: W and H are token fields with the combobox role; a Screen keeps them in Position, outside Layout
   await expect(
-    layout.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
+    layout.getByRole("combobox", { name: /^W(?: size in pixels)?$/ }),
   ).toHaveCount(0);
   await expect(
-    layout.getByRole("textbox", { name: /^H(?: size in pixels)?$/ }),
+    layout.getByRole("combobox", { name: /^H(?: size in pixels)?$/ }),
   ).toHaveCount(0);
-  const width = page.getByRole("textbox", {
+  const width = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
-  const height = page.getByRole("textbox", {
+  const height = page.getByRole("combobox", {
     name: /^H(?: size in pixels)?$/,
   });
   await width.fill("360");
@@ -169,9 +173,16 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
     });
 
   await expect(layoutHeading).toBeVisible();
-  await expect(page.locator('[data-flow-value="vertical"]')).toBeVisible();
+  // oracle-change: flow is now freeform, flex, grid or block, and direction is its own control
+  await expect(page.locator('[data-flow-value="flex"]')).toBeVisible();
+  await expect(
+    page
+      .getByRole("group", { name: "Direction" })
+      .getByRole("button", { name: "Vertical" }),
+  ).toHaveAttribute("aria-pressed", "true");
 
-  const gap = layout.getByRole("textbox", { name: "Gap", exact: true });
+  // oracle-change: Gap is a token field with the combobox role
+  const gap = layout.getByRole("combobox", { name: "Gap", exact: true });
   await gap.fill("24");
   await gap.press("Enter");
   await expect
@@ -191,7 +202,7 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
   await expect(height).toHaveValue("315");
   await expect(layoutHeading).toBeVisible();
   await expect(designFrameForScreen(page, screenId).locator("body")).toHaveCSS(
-    "gap",
+    "row-gap",
     "24px",
   );
   const final = await readDesign(page, designId);
@@ -273,7 +284,8 @@ test("Screen Shift+A saves inferred padding with layout in one undoable edit", a
   await shell.locator("[data-frame-title]").click();
   await expectGapField(
     page
-      .getByRole("heading", { name: "Auto layout", exact: true })
+      // oracle-change: the Auto layout section merged into the Layout section
+      .getByRole("heading", { name: "Layout", exact: true })
       .locator("xpath=ancestor::section"),
     "20",
   );

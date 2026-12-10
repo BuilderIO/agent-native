@@ -1,10 +1,10 @@
 /*
  * Part: tooltip
  *
- *   <div class="tooltip-positioner">          Base UI Tooltip.Positioner
+ *   <div class="tooltip-positioner" [data-anchor-hidden]> Base UI Tooltip.Positioner
  *     <div class="tooltip-popup" role="tooltip" Base UI Tooltip.Popup
  *          [data-open] [data-instant] [data-starting-style]
- *          [data-ending-style] [data-side] [data-anchor-hidden]>
+ *          [data-ending-style] [data-side]>
  *
  * Only a tooltip opened by a hover delay animates in. One opened by focus or
  * during the provider's skip window (`data-instant`) appears at once, and
@@ -41,7 +41,7 @@
     animation: none;
   }
 
-  .tooltip-popup[data-anchor-hidden] {
+  .tooltip-positioner[data-anchor-hidden][data-hide-when-detached] {
     visibility: hidden;
     pointer-events: none;
   }

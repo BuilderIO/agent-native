@@ -19,6 +19,7 @@ export default defineAction({
   deferLoading: false,
   schema: z.object({}),
   http: { method: "GET" },
+  mcpTool: false,
   run: async (): Promise<NotionConnectionStatus> => {
     const owner = getCurrentNotionOwner();
     const [connection, mcp] = await Promise.all([

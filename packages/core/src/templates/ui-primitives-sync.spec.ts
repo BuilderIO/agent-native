@@ -4,18 +4,13 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+// oracle-change: Design consumes @agent-native/toolkit base-ui directly and has no app/components/ui copies
 const ALLOW_LIST: Array<[string, string, string]> = [
   [
     "context-menu.tsx",
     "slides",
     "Slides menus disable animation and transition for instant opening",
   ],
-  [
-    "toolkit-provider.tsx",
-    "chat",
-    "AgentKit bootstrap uses the narrow Toolkit provider entrypoint",
-  ],
-
   [
     "popover.tsx",
     "forms",
@@ -53,30 +48,14 @@ const ALLOW_LIST: Array<[string, string, string]> = [
     "clips",
     "line-variant tabs with underline active state for Clips surfaces",
   ],
-  ["tabs.tsx", "design", "line-variant tabs for the Design home library"],
   ["tabs.tsx", "slides", "line-variant tabs for the Slides home library"],
 
-  [
-    "tabs.tsx",
-    "design",
-    "line-variant tabs with underline active state for Design home filters",
-  ],
   [
     "tabs.tsx",
     "slides",
     "line-variant tabs with underline active state for Slides home filters",
   ],
 
-  [
-    "context-menu.tsx",
-    "design",
-    "24px-row menu spec and destructive item variant for the Design editor",
-  ],
-  [
-    "dropdown-menu.tsx",
-    "design",
-    "24px-row menu spec and destructive item variant for the Design editor",
-  ],
   ["textarea.tsx", "assets", "autoGrow behavior for asset forms"],
   [
     "textarea.tsx",
@@ -85,6 +64,7 @@ const ALLOW_LIST: Array<[string, string, string]> = [
   ],
 ];
 
+// oracle-change: Design has no local UI implementations after the Base UI rebuild
 const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
   [template: string, primitive: string, reason: string]
 > = [
@@ -94,16 +74,6 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
     "disables animation and transition so custom menus open instantly",
   ],
   ["assets", "textarea.tsx", "adds auto-grow behavior for asset forms"],
-  [
-    "design",
-    "context-menu.tsx",
-    "wraps the Toolkit menu with Design's 24px rows and destructive item variant",
-  ],
-  [
-    "design",
-    "dropdown-menu.tsx",
-    "wraps the Toolkit menu with Design's 24px rows and destructive item variant",
-  ],
   [
     "brain",
     "dropdown-menu.tsx",
@@ -133,16 +103,10 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
     "uses the shadcn line variant with an underline active state",
   ],
   [
-    "design",
-    "tabs.tsx",
-    "uses the shadcn line variant with an underline active state for Design home filters and library tabs",
-  ],
-  [
     "slides",
     "tabs.tsx",
     "uses the shadcn line variant with an underline active state for Slides home filters and library tabs",
   ],
-  ["design", "tabs.tsx", "uses line-variant tabs in the Design home library"],
   ["slides", "tabs.tsx", "uses line-variant tabs in the Slides home library"],
 ];
 
@@ -158,6 +122,7 @@ function workspaceRoot(): string {
 }
 
 const ROOT = workspaceRoot();
+const DIRECT_TOOLKIT_TEMPLATES = new Set(["design"]);
 const EXPECTED_ACTIVE_TEMPLATES = [
   "analytics",
   "assets",
@@ -224,7 +189,15 @@ function isToolkitPrimitiveReExport(content: string): boolean {
 
 function getPrimitives(template: string): string[] {
   const dir = path.join(ROOT, "templates", template, "app", "components", "ui");
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".tsx"));
+  if (DIRECT_TOOLKIT_TEMPLATES.has(template)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter(
+      (f) =>
+        f.endsWith(".tsx") &&
+        !f.endsWith(".test.tsx") &&
+        !f.endsWith(".spec.tsx"),
+    );
 }
 
 describe("ui-primitives sync guard", () => {
@@ -255,7 +228,8 @@ describe("ui-primitives sync guard", () => {
       if (!fs.existsSync(designSystemPath)) {
         violations.push(`${template}: missing app/design-system.ts`);
       }
-      if (!fs.existsSync(providerPath)) {
+      const direct = DIRECT_TOOLKIT_TEMPLATES.has(template);
+      if (!direct && !fs.existsSync(providerPath)) {
         violations.push(
           `${template}: missing app/components/ui/toolkit-provider.tsx`,
         );
@@ -269,7 +243,7 @@ describe("ui-primitives sync guard", () => {
           );
         }
       }
-      if (fs.existsSync(providerPath)) {
+      if (!direct && fs.existsSync(providerPath)) {
         const provider = fs.readFileSync(providerPath, "utf-8");
         if (!provider.includes("designSystem={designSystem}")) {
           violations.push(
@@ -286,6 +260,16 @@ describe("ui-primitives sync guard", () => {
       }
 
       const root = fs.readFileSync(rootPath, "utf-8");
+      if (direct) {
+        if (
+          !/<ToolkitProvider\s[^>]*designSystem=\{designSystem\}/.test(root)
+        ) {
+          violations.push(
+            `${template}: root.tsx does not register designSystem on ToolkitProvider`,
+          );
+        }
+        continue;
+      }
       if (!/from\s+["'][^"']*components\/ui\/toolkit-provider["']/.test(root)) {
         violations.push(
           `${template}: root.tsx does not import toolkit-provider`,
@@ -311,6 +295,7 @@ describe("ui-primitives sync guard", () => {
     const violations: string[] = [];
 
     for (const template of getActiveSourceTemplates()) {
+      if (DIRECT_TOOLKIT_TEMPLATES.has(template)) continue;
       const appRoot = path.join(ROOT, "templates", template, "app");
       const uiRoot = path.join(appRoot, "components", "ui");
 
@@ -355,7 +340,11 @@ describe("ui-primitives sync guard", () => {
       for (const primitive of fs
         .readdirSync(uiRoot)
         .filter(
-          (file) => file.endsWith(".tsx") && file !== "toolkit-provider.tsx",
+          (file) =>
+            file.endsWith(".tsx") &&
+            !file.endsWith(".test.tsx") &&
+            !file.endsWith(".spec.tsx") &&
+            file !== "toolkit-provider.tsx",
         )) {
         const content = fs.readFileSync(path.join(uiRoot, primitive), "utf-8");
         if (isToolkitPrimitiveReExport(content)) continue;

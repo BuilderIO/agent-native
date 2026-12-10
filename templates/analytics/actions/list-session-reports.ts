@@ -28,6 +28,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
+  mcpTool: "search",
   run: async (args) => {
     const scope = await sessionReportActionScope();
     return { reports: await listSessionReports(args, scope) };

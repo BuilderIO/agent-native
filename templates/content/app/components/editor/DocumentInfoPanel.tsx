@@ -7,6 +7,7 @@ import {
   isEmptyPropertyValue,
   isPrimaryBlocksField,
 } from "@shared/properties";
+import type { ReactNode } from "react";
 
 import {
   documentPropertiesReadFailed,
@@ -17,6 +18,7 @@ import {
 import type { DatabaseRowView } from "./database/row-view-layout";
 import { useNow } from "./database/SourceStatusLine";
 import { DescriptionField } from "./DescriptionField";
+import { DocumentBacklinks } from "./DocumentBacklinks";
 import { DocumentProperties } from "./DocumentProperties";
 
 interface DocumentInfoPanelProps {
@@ -29,6 +31,7 @@ interface DocumentInfoPanelProps {
   rowViewPending?: boolean;
   canEdit: boolean;
   onSaveDescription: (description: string) => Promise<unknown>;
+  checks?: ReactNode;
 }
 
 export function DocumentInfoPanel({
@@ -41,6 +44,7 @@ export function DocumentInfoPanel({
   rowViewPending,
   canEdit,
   onSaveDescription,
+  checks,
 }: DocumentInfoPanelProps) {
   const t = useT();
   const isLocalFileDocument = document.source?.mode === "local-files";
@@ -105,6 +109,8 @@ export function DocumentInfoPanel({
           wrapValues
         />
       ) : null}
+      {checks}
+      <DocumentBacklinks documentId={document.id} />
       <PageDetails
         document={document}
         blockFields={

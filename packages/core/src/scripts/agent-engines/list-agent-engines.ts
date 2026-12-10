@@ -1,4 +1,8 @@
 import { getAgentAppModelDefaultForCurrentRequest } from "../../agent/app-model-defaults.js";
+import {
+  readBuilderGatewayModels,
+  type BuilderGatewayModelsResult,
+} from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import {
   isDefaultAgentEngineScopeResolved,
@@ -30,6 +34,7 @@ import type { ActionTool } from "../../agent/types.js";
 import { getAppConfig } from "../../app-config/index.js";
 import { CHATGPT_SUBSCRIPTION_LAB } from "../../labs/core-labs.js";
 import { getUserLabEnabled } from "../../labs/store.js";
+import { isAnStudioChatActive } from "../../server/an-studio-service-account.js";
 import {
   CredentialStoreUnavailableError,
   prefetchSecrets,
@@ -95,6 +100,10 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
     (entry) =>
       entry.name !== CHATGPT_SUBSCRIPTION_ENGINE_NAME || chatGPTLabEnabled,
   );
+  const builderCatalogPromise: Promise<BuilderGatewayModelsResult | undefined> =
+    registeredEngines.some((entry) => entry.name === "builder")
+      ? readBuilderGatewayModels()
+      : Promise.resolve(undefined);
   const chatGPTEntry = registeredEngines.find(
     (entry) => entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME,
   );
@@ -117,23 +126,32 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
         error instanceof Error ? error.message : String(error);
     }
   }
-  const withChatGPTModels = <T extends (typeof registeredEngines)[number]>(
+  const builderCatalog = await builderCatalogPromise;
+  const withDynamicModels = <T extends (typeof registeredEngines)[number]>(
     entry: T,
-  ): T =>
-    entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME && chatGPTCatalog
-      ? ({
-          ...entry,
-          defaultModel: chatGPTCatalog.models[0] ?? "",
-          supportedModels: chatGPTCatalog.models,
-          modelDisplayNames: chatGPTCatalog.modelDisplayNames,
-        } as T)
-      : entry;
-  const engines = registeredEngines.map(withChatGPTModels);
+  ): T => {
+    if (entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME && chatGPTCatalog) {
+      return {
+        ...entry,
+        defaultModel: chatGPTCatalog.models[0] ?? "",
+        supportedModels: chatGPTCatalog.models,
+        modelDisplayNames: chatGPTCatalog.modelDisplayNames,
+      } as T;
+    }
+    if (entry.name === "builder" && builderCatalog?.state === "available") {
+      return {
+        ...entry,
+        supportedModels: builderCatalog.modelIds,
+      } as T;
+    }
+    return entry;
+  };
+  const engines = registeredEngines.map(withDynamicModels);
   const engineFor = (name: string) => {
     const entry =
       engines.find((candidate) => candidate.name === name) ??
       getAgentEngineEntry(name);
-    return entry ? withChatGPTModels(entry) : undefined;
+    return entry ? withDynamicModels(entry) : undefined;
   };
   const providerKeys = [
     ...new Set(
@@ -255,10 +273,12 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
       let configured: boolean | undefined;
       let configuredError: string | undefined;
       try {
-        configured = await isStoredEngineUsableForRequest(
-          { engine: e.name, model: e.defaultModel },
-          e,
-        );
+        configured =
+          (e.name === "builder" && (await isAnStudioChatActive())) ||
+          (await isStoredEngineUsableForRequest(
+            { engine: e.name, model: e.defaultModel },
+            e,
+          ));
       } catch (error) {
         if (error instanceof ForbiddenError) throw error;
         configuredError =
@@ -295,7 +315,9 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
             : applyProviderModelSelection(e.supportedModels, modelSelection),
         ...(e.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME && chatGPTCatalog
           ? { modelDisplayNames: chatGPTCatalog.modelDisplayNames }
-          : {}),
+          : e.name === "builder" && builderCatalog?.state === "available"
+            ? { modelDisplayNames: builderCatalog.displayNames }
+            : {}),
         recommendedModels:
           e.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME
             ? (chatGPTCatalog?.models ?? [])
@@ -313,6 +335,7 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
           : {}),
         acceptsCustomModels: await resolveEngineAcceptsCustomModels(e),
         preserveCustomModels: await resolveEnginePreservesCustomModels(e),
+        ...(e.keepsUnlistedModels ? { keepsUnlistedModels: true } : {}),
         capabilities: e.capabilities,
         requiredEnvVars: e.requiredEnvVars,
         installPackage: e.installPackage,

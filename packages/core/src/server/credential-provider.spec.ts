@@ -68,6 +68,16 @@ vi.mock("./builder-oauth.js", () => ({
     mockGetBuilderOAuthSession(
       ...(args as [string, string | null | undefined, string | undefined]),
     ),
+  resolveBuilderOAuthRequestAccess: (input: {
+    ownerEmail: string;
+    requiredScope: string;
+    orgId?: string | null;
+  }) =>
+    mockGetBuilderOAuthSession(
+      input.ownerEmail,
+      input.orgId,
+      input.requiredScope,
+    ),
 }));
 vi.mock("./request-context.js", () => ({
   getRequestContext: () => mockGetRequestContext(),
@@ -215,6 +225,10 @@ beforeEach(() => {
   delete process.env.SLACK_SIGNING_SECRET;
   delete process.env.SLACK_BOT_TOKEN;
   delete process.env.GITHUB_TOKEN;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_ID;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_SECRET;
+  delete process.env.GITHUB_CLIENT_ID;
+  delete process.env.GITHUB_CLIENT_SECRET;
   mockReadAppSecret.mockResolvedValue(null);
   mockReadAppSecretMeta.mockResolvedValue(null);
   mockReadAppSecrets.mockImplementation(
@@ -1520,6 +1534,39 @@ describe("resolveBuilderCredential", () => {
 
     await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
   });
+
+  it("reports an OAuth-only Builder connection as complete", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockResolvedValue(null);
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue({
+      accessToken: "oauth-access-token",
+      scopes: ["builder:ai:invoke"],
+      scope: "user",
+    });
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
+    expect(mockGetBuilderOAuthSession).toHaveBeenCalledWith(
+      "member@b.com",
+      "builder_io",
+      "builder:ai:invoke",
+    );
+  });
+
+  it("does not report an unusable OAuth grant as a complete Builder connection", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockImplementation(async ({ key }) =>
+      key === "BUILDER_PRIVATE_KEY" || key === "BUILDER_PUBLIC_KEY"
+        ? { value: `user-${key}`, last4: "-key", updatedAt: 1 }
+        : null,
+    );
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue(null);
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(false);
+  });
 });
 
 describe("Builder org fallback (transient org-context dropout)", () => {
@@ -2358,6 +2405,26 @@ describe("resolveSecret (generic)", () => {
     expect(
       canUseDeployCredentialFallbackForRequest("NOTION_CLIENT_SECRET"),
     ).toBe(true);
+  });
+
+  it("uses app-provided GitHub integration OAuth client env in a signed-in production shared-database request", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.GITHUB_INTEGRATION_CLIENT_ID = "github-deploy-client-id";
+    process.env.GITHUB_INTEGRATION_CLIENT_SECRET = "github-deploy-secret";
+    process.env.GITHUB_CLIENT_ID = "github-sign-in-client-id";
+    process.env.GITHUB_CLIENT_SECRET = "github-sign-in-secret";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockReadAppSecret.mockResolvedValue(null);
+
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_ID")).toBe(
+      "github-deploy-client-id",
+    );
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_SECRET")).toBe(
+      "github-deploy-secret",
+    );
+    expect(await resolveSecret("GITHUB_CLIENT_ID")).toBeNull();
+    expect(await resolveSecret("GITHUB_CLIENT_SECRET")).toBeNull();
   });
 
   it("blocks deploy-level provider keys for signed-in hosted workspace users on a shared database", async () => {

@@ -5,9 +5,13 @@ The component renders a semantic blockquote. Show a visible attribution or sourc
 ```tsx
 import { Blockquote } from "@agent-native/toolkit/ui/base-ui/blockquote";
 
-<Blockquote cite="https://example.org/research">
-  Participants found the shortcut useful.
-</Blockquote>;
+export function Example() {
+  return (
+    <Blockquote cite="https://example.org/research">
+      Participants found the shortcut useful.
+    </Blockquote>
+  );
+}
 ```
 
 [Radix Themes · Blockquote](https://www.radix-ui.com/themes/docs/components/blockquote)

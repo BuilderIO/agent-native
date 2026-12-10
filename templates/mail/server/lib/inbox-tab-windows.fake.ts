@@ -1,4 +1,4 @@
-import { AI_IMPORTANT_LABEL } from "@shared/ai-priority.js";
+import type { InboxFilterFlags } from "@shared/inbox-filters.js";
 import type { InboxThreadItem } from "@shared/inbox-threads.js";
 
 import type { InboxTabWindows, InboxThreadRow } from "./inbox-store.js";
@@ -7,22 +7,14 @@ import {
   type ResolvedInboxTab,
 } from "./inbox-tabs-server.js";
 
-/**
- * Test double for `readInboxTabWindows`: the same windows computed in memory
- * from rows a spec already holds. A row counts as AI-important when one of its
- * raw Gmail label ids is in `aiLabelIdsByAccount`, as the SQL decides it, so
- * the action's label wiring is exercised. Equivalence with the SQL is asserted
- * by inbox-store.tab-windows-pglite.spec.ts.
- */
 export function inMemoryTabWindows(
   rows: InboxThreadRow[],
   params: {
     tabs: readonly ResolvedInboxTab[];
-    aiLabelIdsByAccount: ReadonlyMap<string, readonly string[]>;
     pageTabId: string;
     pageOffset: number;
     pageLimit: number;
-    pageUnreadOnly: boolean;
+    pageAccepts?: ((flags: InboxFilterFlags) => boolean) | undefined;
     previewLimit: number;
   },
   toItem: (row: InboxThreadRow) => InboxThreadItem,
@@ -30,13 +22,8 @@ export function inMemoryTabWindows(
   const rowByItem = new Map<InboxThreadItem, InboxThreadRow>();
   const items = rows.map((row) => {
     const item = toItem(row);
-    const aiIds = params.aiLabelIdsByAccount.get(row.accountEmail) ?? [];
-    const aiImportant = row.labelIds.some((id) => aiIds.includes(id));
-    const shaped = aiImportant
-      ? { ...item, labelIds: [...item.labelIds, AI_IMPORTANT_LABEL] }
-      : item;
-    rowByItem.set(shaped, row);
-    return shaped;
+    rowByItem.set(item, row);
+    return item;
   });
   const byTab = partitionInboxItems(items, [...params.tabs]);
   const rowsOf = (tabId: string) =>
@@ -45,8 +32,20 @@ export function inMemoryTabWindows(
     members.filter((row) => (row.unreadCount ?? 0) > 0);
 
   const active = rowsOf(params.pageTabId);
-  const pool = params.pageUnreadOnly ? unreadOf(active) : active;
+  const pageAccepts = params.pageAccepts;
+  const pool = pageAccepts
+    ? active.filter((row) =>
+        pageAccepts({
+          unread: (row.unreadCount ?? 0) > 0,
+          starred: row.isStarred,
+        }),
+      )
+    : active;
   return {
+    hasUnclassified: items.some((item) => item.isAutomated === null),
+    hasLegacyClassification: items.some(
+      (item) => item.classificationNeedsRefresh === true,
+    ),
     counts: new Map(
       params.tabs.map((tab) => {
         const members = rowsOf(tab.id);
@@ -63,5 +62,6 @@ export function inMemoryTabWindows(
       ]),
     ),
     page: pool.slice(params.pageOffset, params.pageOffset + params.pageLimit),
+    pageTotal: pool.length,
   };
 }
