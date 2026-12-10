@@ -43,7 +43,10 @@ export async function buildLazyActionRegistry(
     await import("../server/lazy-actions.js");
   const manifest: Record<string, unknown> = {};
   const eager: string[] = [];
-  for (const [name, mod] of Object.entries(modules)) {
+  const { preloadedActionModuleSource } =
+    await import("../server/lazy-actions.js");
+  for (const [name, wrapped] of Object.entries(modules)) {
+    const mod = preloadedActionModuleSource(wrapped);
     const entry = Object.values(
       loadActionsFromStaticRegistry({ [name]: mod }),
     ).at(0);
