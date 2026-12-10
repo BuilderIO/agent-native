@@ -2289,12 +2289,20 @@ function isPersonalProviderOAuth(
   return provider === "slack" || provider === "zoom";
 }
 
+function canRequestDispatchSlackWriteScopes(appId?: string): boolean {
+  return (
+    appId === "dispatch" && currentWorkspaceProviderOAuthAppId() === "dispatch"
+  );
+}
+
 function allowedWorkspaceOAuthScopes(
   provider: WorkspaceConnectionProvider,
   appId?: string,
 ): readonly string[] {
   const scopes = getWorkspaceConnectionOAuth(provider)?.scopes ?? [];
-  if (provider.id !== "slack" || appId === "dispatch") return scopes;
+  if (provider.id !== "slack" || canRequestDispatchSlackWriteScopes(appId)) {
+    return scopes;
+  }
   const dispatchWriteScopes = new Set<string>(
     SLACK_DISPATCH_WRITE_OAUTH_SCOPES,
   );
@@ -2306,7 +2314,7 @@ function defaultAuthorizationScopes(
   appId?: string,
 ) {
   if (provider.id === "slack") {
-    return appId === "dispatch"
+    return canRequestDispatchSlackWriteScopes(appId)
       ? [
           ...SLACK_PUBLIC_HISTORY_OAUTH_SCOPES,
           ...SLACK_DISPATCH_WRITE_OAUTH_SCOPES,

@@ -37,6 +37,10 @@ vi.mock("../workspace-connections/store.js", async (original) => ({
   upsertWorkspaceConnectionGrant: mocks.upsertWorkspaceConnectionGrant,
 }));
 
+import {
+  defineAppConfig,
+  resetAppConfigForTests,
+} from "../app-config/index.js";
 import { getWorkspaceConnectionProvider } from "../connections/catalog.js";
 import { encryptSecretValue } from "../secrets/crypto.js";
 import { encodeOAuthState } from "./google-oauth.js";
@@ -88,6 +92,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  resetAppConfigForTests();
 });
 
 function callbackEvent(
@@ -174,6 +179,7 @@ describe("workspace OAuth consent", () => {
   ])(
     "requests Slack personal scopes for $appId",
     async ({ appId, writeScopes }) => {
+      defineAppConfig({ app: { workspaceId: appId } });
       mocks.resolveSecret.mockResolvedValue("synthetic-client-config");
       const event = mockEvent(
         new Request(
@@ -202,11 +208,12 @@ describe("workspace OAuth consent", () => {
     },
   );
 
-  it("rejects Slack write scopes requested outside Dispatch", async () => {
+  it("rejects Dispatch Slack write scopes requested by another app", async () => {
+    defineAppConfig({ app: { workspaceId: appId } });
     const url = new URL(
       `https://example.test${workspaceProviderOAuthPath("slack", "start")}`,
     );
-    url.searchParams.set("appId", appId);
+    url.searchParams.set("appId", "dispatch");
     url.searchParams.set("scope", "user");
     url.searchParams.set(
       "requestedScopes",
