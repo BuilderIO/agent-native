@@ -2712,7 +2712,6 @@ export default {
     invalidWebsiteUrl: "有効なHTTPまたはHTTPSのURLを入力してください。",
     searchDesigns: "デザインを検索…",
     searchPresentations: "プレゼンテーションを検索…",
-    searchPages: "ページを検索…",
     searchDesign: "デザインを検索…",
     notReady:
       "まだ送信できません。選択したコンテキストと接続を確認して、再試行してください。",
@@ -2723,7 +2722,6 @@ export default {
     design: "デザインの参照",
     slides: "スライド",
     referenceDesign: "デザインを参照…",
-    contentPage: "Content のページ…",
     connectFigma: "Figma を接続",
     figmaReference: "Figma デザイン…",
     figmaDialogTitle: "Figma デザインを追加",

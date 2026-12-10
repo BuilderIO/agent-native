@@ -2699,7 +2699,6 @@ export default {
     invalidWebsiteUrl: "أدخل عنوان URL صالحًا ببروتوكول HTTP أو HTTPS.",
     searchDesigns: "البحث في التصاميم…",
     searchPresentations: "البحث في العروض التقديمية…",
-    searchPages: "البحث في الصفحات…",
     searchDesign: "البحث في التصميم…",
     notReady:
       "الطلب غير جاهز للإرسال. تحقق من السياق المحدد والاتصال ثم أعد المحاولة.",
@@ -2710,7 +2709,6 @@ export default {
     design: "مراجع التصميم",
     slides: "الشرائح",
     referenceDesign: "استخدام تصميم كمرجع…",
-    contentPage: "صفحة Content…",
     connectFigma: "ربط Figma",
     figmaReference: "تصميم Figma…",
     figmaDialogTitle: "إضافة تصميم Figma",

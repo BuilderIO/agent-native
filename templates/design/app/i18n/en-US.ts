@@ -2621,7 +2621,6 @@ export default {
     invalidWebsiteUrl: "Enter a valid HTTP or HTTPS URL.",
     searchDesigns: "Search designs…",
     searchPresentations: "Search presentations…",
-    searchPages: "Search pages…",
     searchDesign: "Search design…",
     notReady:
       "The prompt is not ready to submit. Check the selected context and connection, then try again.",
@@ -2632,7 +2631,6 @@ export default {
     design: "Design references",
     slides: "Slides",
     referenceDesign: "Reference a design…",
-    contentPage: "Content page…",
     connectFigma: "Connect Figma",
     figmaReference: "Figma design…",
     figmaDialogTitle: "Add Figma design",

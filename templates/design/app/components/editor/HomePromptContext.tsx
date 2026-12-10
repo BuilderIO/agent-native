@@ -30,7 +30,7 @@ import {
   type DesignBrief,
 } from "@shared/design-briefs";
 import { parseFigmaFileKey, parseFigmaNodeId } from "@shared/figma-url";
-import { IconFileText, IconPalette, IconWorld } from "@tabler/icons-react";
+import { IconPalette, IconWorld } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 
@@ -631,52 +631,6 @@ export function useHomePromptContext({
       };
     },
   };
-  const contentPicker: ComposerContextPickerConfig = {
-    scopeKey: identity,
-    refreshKey,
-    presentation: {
-      type: "dialog",
-      mode: "multiple",
-      onAttach: (items: readonly ComposerContextPickerItem[]) =>
-        attachBatch(
-          items.map((item) => ({
-            title: item.title,
-            ...(item.url ? { url: item.url } : {}),
-            id: item.id,
-            source: "content" as const,
-          })),
-        ),
-    },
-    searchPlaceholder: t("homeContext.searchPages"),
-    emptyMessage: t("homeContext.empty"),
-    selectedIds: [...requests.current.values()]
-      .filter(({ reference }) => reference.source === "content")
-      .map(({ reference }) => reference.id),
-    load: async ({ search, page, cursor, signal }) => {
-      try {
-        const result = composerSourceListSchema.safeParse(
-          await callAction(
-            "read-composer-source",
-            { source: "content", operation: "list", search, page, cursor },
-            { method: "GET", signal },
-          ),
-        );
-        if (!result.success) throw new Error(loadFailed);
-        const { items, hasMore, nextCursor } = result.data;
-        return {
-          items: items.map(({ id, title, url }) => ({
-            id,
-            title,
-            ...(url ? { url } : {}),
-          })),
-          hasMore,
-          ...(nextCursor === undefined ? {} : { nextCursor }),
-        };
-      } catch (error) {
-        throw new Error(actionErrorMessage(error) ?? loadFailed);
-      }
-    },
-  };
   const menuItems: ComposerContextMenuItem[] = [
     {
       id: "figma-reference",
@@ -704,15 +658,6 @@ export function useHomePromptContext({
       picker: designPicker,
     },
   ];
-  menuItems.push({
-    id: "content-reference",
-    referenceType: "content",
-    order: 25,
-    icon: <IconFileText />,
-    label: t("homeContext.contentPage"),
-    intent: "add-context",
-    picker: contentPicker,
-  });
   menuItems.push({
     id: "website-reference",
     order: 30,

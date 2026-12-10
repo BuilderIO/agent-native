@@ -2681,7 +2681,6 @@ export default {
     invalidWebsiteUrl: "유효한 HTTP 또는 HTTPS URL을 입력하세요.",
     searchDesigns: "디자인 검색…",
     searchPresentations: "프레젠테이션 검색…",
-    searchPages: "페이지 검색…",
     searchDesign: "디자인 검색…",
     notReady:
       "아직 요청을 제출할 수 없습니다. 선택한 컨텍스트와 연결을 확인한 후 다시 시도하세요.",
@@ -2692,7 +2691,6 @@ export default {
     design: "디자인 참조",
     slides: "슬라이드",
     referenceDesign: "디자인 참조…",
-    contentPage: "Content 페이지…",
     connectFigma: "Figma 연결",
     figmaReference: "Figma 디자인…",
     figmaDialogTitle: "Figma 디자인 추가",

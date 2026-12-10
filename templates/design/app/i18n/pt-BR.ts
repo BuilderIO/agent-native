@@ -2735,7 +2735,6 @@ export default {
     invalidWebsiteUrl: "Insira uma URL HTTP ou HTTPS válida.",
     searchDesigns: "Buscar designs…",
     searchPresentations: "Buscar apresentações…",
-    searchPages: "Buscar páginas…",
     searchDesign: "Buscar design…",
     notReady:
       "A solicitação ainda não está pronta. Confira o contexto selecionado e a conexão e tente novamente.",
@@ -2746,7 +2745,6 @@ export default {
     design: "Referências de design",
     slides: "Slides",
     referenceDesign: "Usar um design como referência…",
-    contentPage: "Página do Content…",
     connectFigma: "Conectar Figma",
     figmaReference: "Design do Figma…",
     figmaDialogTitle: "Adicionar design do Figma",

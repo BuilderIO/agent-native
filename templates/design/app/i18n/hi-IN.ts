@@ -2660,7 +2660,6 @@ export default {
     invalidWebsiteUrl: "मान्य HTTP या HTTPS URL दर्ज करें।",
     searchDesigns: "डिज़ाइन खोजें…",
     searchPresentations: "प्रस्तुतियाँ खोजें…",
-    searchPages: "पेज खोजें…",
     searchDesign: "डिज़ाइन खोजें…",
     notReady:
       "प्रॉम्प्ट अभी भेजने के लिए तैयार नहीं है। चुना गया संदर्भ और कनेक्शन जाँचें, फिर प्रयास करें।",
@@ -2671,7 +2670,6 @@ export default {
     design: "डिज़ाइन संदर्भ",
     slides: "स्लाइड",
     referenceDesign: "डिज़ाइन को संदर्भ बनाएँ…",
-    contentPage: "Content पेज…",
     connectFigma: "Figma कनेक्ट करें",
     figmaReference: "Figma डिज़ाइन…",
     figmaDialogTitle: "Figma डिज़ाइन जोड़ें",
