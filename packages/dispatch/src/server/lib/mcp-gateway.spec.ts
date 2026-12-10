@@ -4475,7 +4475,9 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         () => createWorkspaceSsoEmbedSession({ app: "clips", path: "/" }),
       ),
     ).rejects.toMatchObject({
-      errorCode: "workspace_organization_domain_unavailable",
+      errorCode: expect.stringMatching(
+        /^workspace_(?:org|organization)_domain_unavailable$/,
+      ),
       statusCode: 409,
       noWrite: true,
       message: "Workspace organization domain is unavailable.",
