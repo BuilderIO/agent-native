@@ -165,6 +165,63 @@ describe("workspace OAuth consent", () => {
     },
   );
 
+  it.each([
+    {
+      appId: "dispatch",
+      writeScopes: ["chat:write", "files:write", "im:write"],
+    },
+    { appId, writeScopes: [] },
+  ])(
+    "requests Slack personal scopes for $appId",
+    async ({ appId, writeScopes }) => {
+      mocks.resolveSecret.mockResolvedValue("synthetic-client-config");
+      const event = mockEvent(
+        new Request(
+          `https://example.test${workspaceProviderOAuthPath("slack", "start")}?appId=${appId}&scope=user`,
+        ),
+      );
+
+      const result = await handleWorkspaceProviderOAuthStart(event, "slack");
+
+      expect(result).toBeInstanceOf(Response);
+      const location = (result as Response).headers.get("location");
+      expect(location).toBeTruthy();
+      const authorizationUrl = new URL(location!);
+      const requestedScopes = authorizationUrl.searchParams
+        .get("user_scope")
+        ?.split(",");
+      expect(requestedScopes).toEqual(expect.arrayContaining(slackScopes));
+      for (const scope of ["chat:write", "files:write", "im:write"]) {
+        if (writeScopes.includes(scope)) {
+          expect(requestedScopes).toContain(scope);
+        } else {
+          expect(requestedScopes).not.toContain(scope);
+        }
+      }
+      expect(authorizationUrl.searchParams.has("scope")).toBe(false);
+    },
+  );
+
+  it("rejects Slack write scopes requested outside Dispatch", async () => {
+    const url = new URL(
+      `https://example.test${workspaceProviderOAuthPath("slack", "start")}`,
+    );
+    url.searchParams.set("appId", appId);
+    url.searchParams.set("scope", "user");
+    url.searchParams.set(
+      "requestedScopes",
+      [...slackScopes, "chat:write"].join(" "),
+    );
+    const event = mockEvent(new Request(url));
+
+    const result = await handleWorkspaceProviderOAuthStart(event, "slack");
+
+    expect(result).toMatchObject({
+      error: "Requested OAuth scopes are invalid or unsupported.",
+    });
+    expect(mocks.resolveSecret).not.toHaveBeenCalled();
+  });
+
   it("requests a Slack user grant and Zoom separates required and optional scopes", () => {
     const input = {
       clientId: "fixture",
