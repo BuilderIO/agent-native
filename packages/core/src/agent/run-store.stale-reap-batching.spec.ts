@@ -94,7 +94,6 @@ describe("reapAllStaleRuns accounting", () => {
       reaped: 0,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     };
@@ -110,7 +109,6 @@ describe("reapAllStaleRuns accounting", () => {
       reaped: 2,
       failed: 1,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -138,7 +136,6 @@ describe("reapAllStaleRuns accounting", () => {
       reaped: 5,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });

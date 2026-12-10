@@ -6264,19 +6264,13 @@ export async function getCurrentTurnEventsForThread(
 }
 
 const REAP_ALL_STALE_BATCH_LIMIT = 200;
-const STALE_PROJECTION_DEFER_MS = 60 * 60_000;
 
-type StaleRunProjectionOutcome =
-  | "projected"
-  | "deferred"
-  | "expired"
-  | "failed";
+type StaleRunProjectionOutcome = "projected" | "deferred" | "failed";
 
 export interface StaleRunReapResult {
   reaped: number;
   failed: number;
   deferred: number;
-  expired: number;
   stuck: number;
   truncated: boolean;
 }
@@ -6286,7 +6280,6 @@ export async function reapAllStaleRuns(): Promise<StaleRunReapResult> {
     reaped: 0,
     failed: 0,
     deferred: 0,
-    expired: 0,
     stuck: 0,
     truncated: false,
   };
@@ -6881,31 +6874,7 @@ async function finalizeStaleRun(
 ): Promise<StaleRunProjectionOutcome> {
   if (!projectThread) return "projected";
   try {
-    const outcome = await projectRunThread(runId);
-    if (
-      outcome === "deferred" &&
-      (await resolveRunThreadProjection(
-        runId,
-        Date.now() - STALE_PROJECTION_DEFER_MS,
-      ))
-    ) {
-      console.warn(
-        `[run-store] dropping stopped run ${runId}: thread projection retry window expired`,
-      );
-      captureError(
-        new Error("Stopped run thread projection retry window expired"),
-        {
-          tags: {
-            component: "agent-run-store",
-            operation: "expire-reaped-run-projection",
-            source,
-          },
-          extra: { runId },
-        },
-      );
-      return "expired";
-    }
-    return outcome;
+    return await projectRunThread(runId);
   } catch (error) {
     console.error(
       `[run-store] stale run ${runId} projection failed (${source}):`,
@@ -6965,35 +6934,23 @@ async function projectRunThread(
     await bumpRunThreadProjectionRetryOrder(runId);
     return "deferred";
   }
-  await resolveRunThreadProjection(runId);
-  return "projected";
-}
-
-async function resolveRunThreadProjection(
-  runId: string,
-  expireBefore?: number,
-): Promise<boolean> {
   const client = getDbExec();
   if (!client.transaction) {
     throw new Error(
       "Run thread projection completion requires transaction support",
     );
   }
-  return client.transaction(async (tx) => {
+  await client.transaction(async (tx) => {
     const { rows } = await tx.execute({
       sql: `UPDATE agent_runs
             SET thread_projection_pending = FALSE,
                 thread_projection_retry_order = NULL,
                 thread_projection_error_code = NULL
             WHERE id = ? AND thread_projection_pending IS TRUE
-              AND (CAST(? AS BIGINT) IS NULL OR (
-                thread_projection_error_code IS NULL
-                AND COALESCE(completed_at, started_at) <= ?
-              ))
             RETURNING id`,
-      args: [runId, expireBefore ?? null, expireBefore ?? null],
+      args: [runId],
     });
-    if (rows.length === 0) return false;
+    if (rows.length === 0) return;
     // Give queued same-turn successors a dispatch window when their gate opens.
     await tx.execute({
       sql: `UPDATE agent_runs AS successor
@@ -7023,8 +6980,8 @@ async function resolveRunThreadProjection(
               )`,
       args: [Date.now(), runId],
     });
-    return true;
   });
+  return "projected";
 }
 
 export type RunThreadProjectionRetry =
@@ -7263,7 +7220,7 @@ async function retryPendingStaleRunThreadProjections(
   });
   const truncated = rows.length > REAP_ALL_STALE_BATCH_LIMIT;
   const pending = truncated ? rows.slice(0, REAP_ALL_STALE_BATCH_LIMIT) : rows;
-  const result = { failed: 0, deferred: 0, expired: 0, stuck: 0, truncated };
+  const result = { failed: 0, deferred: 0, stuck: 0, truncated };
   for (const row of pending) {
     const projection = row as {
       id?: unknown;

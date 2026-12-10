@@ -354,7 +354,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
       reaped: 0,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -372,7 +371,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     currentClient = makeRawClient(true);
     const { runId, thread, turn } = ids();
     await insertRun(runId, thread, turn);
-    await setStaleLiveness(runId, Date.now() - STALE_PAST_MS);
+    await setDeadOnArrival(runId, Date.now() - 2 * 60 * 60_000);
     foldReapedRunIntoThreadMock
       .mockResolvedValueOnce("retry")
       .mockResolvedValueOnce("projected");
@@ -390,7 +389,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
       reaped: 0,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -402,59 +400,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
       .all(runId)) as Array<{ thread_projection_pending: boolean }>;
     expect(foldReapedRunIntoThreadMock).toHaveBeenCalledTimes(2);
     expect(projected?.thread_projection_pending).toBe(false);
-  });
-
-  it("expires a deferred projection and releases its same-turn successor", async () => {
-    currentClient = makeRawClient(true);
-    const capture = vi
-      .spyOn(await import("../server/capture-error.js"), "captureError")
-      .mockReturnValue(undefined);
-    const { runId, thread, turn } = ids();
-    const successor = `${runId}-successor`;
-    await insertRun(runId, thread, turn, { continuationOrder: 0 });
-    await pglite
-      .prepare(
-        `UPDATE agent_runs
-         SET status = 'errored', completed_at = ?, thread_projection_pending = TRUE
-         WHERE id = ?`,
-      )
-      .run(Date.now() - 2 * 60 * 60 * 1000, runId);
-    await insertRun(successor, thread, turn, {
-      dispatchMode: "background",
-      dispatchPayload: JSON.stringify({ prompt: "Continue" }),
-      continuationOrder: 1,
-    });
-    foldReapedRunIntoThreadMock.mockResolvedValue("retry");
-
-    expect(await claimBackgroundRun(successor)).toBe(false);
-    await expect(reapAllStaleRuns()).resolves.toEqual({
-      reaped: 0,
-      failed: 0,
-      deferred: 0,
-      expired: 1,
-      stuck: 0,
-      truncated: false,
-    });
-    expect((await readRow(runId))?.thread_projection_pending).toBe(false);
-    expect(await claimBackgroundRun(successor)).toBe(true);
-    await expect(reapAllStaleRuns()).resolves.toEqual({
-      reaped: 0,
-      failed: 0,
-      deferred: 0,
-      expired: 0,
-      stuck: 0,
-      truncated: false,
-    });
-    expect(foldReapedRunIntoThreadMock).toHaveBeenCalledExactlyOnceWith(runId);
-    expect(capture).toHaveBeenCalledExactlyOnceWith(
-      expect.any(Error),
-      expect.objectContaining({
-        tags: expect.objectContaining({
-          operation: "expire-reaped-run-projection",
-        }),
-        extra: { runId },
-      }),
-    );
   });
 
   it("does not fail a missing-payload dispatch while a worker owns the live lease", async () => {
@@ -1705,7 +1650,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -1787,7 +1731,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 0,
       deferred: 1,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -1833,7 +1776,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 1,
       failed: 0,
       deferred: 1,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -1885,7 +1827,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 0,
       deferred: 200,
-      expired: 0,
       stuck: 0,
       truncated: true,
     });
@@ -1948,7 +1889,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 200,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: true,
     });
@@ -1992,7 +1932,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -2009,7 +1948,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -2055,7 +1993,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 0,
       deferred: 1,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });
@@ -2090,7 +2027,6 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
       reaped: 0,
       failed: 0,
       deferred: 0,
-      expired: 0,
       stuck: 0,
       truncated: false,
     });

@@ -14,7 +14,6 @@ const sweepHarness = vi.hoisted(() => ({
     failed: 0,
     stuck: 0,
     deferred: 0,
-    expired: 0,
     truncated: false,
   },
   staleReapError: null as Error | null,
@@ -561,7 +560,6 @@ describe("queued submission inbox recurring sweep", () => {
       failed: 0,
       stuck: 0,
       deferred: 0,
-      expired: 0,
       truncated: false,
     };
     sweepHarness.staleReapError = null;
@@ -617,7 +615,6 @@ describe("queued submission inbox recurring sweep", () => {
         failed: 0,
         stuck: 0,
         deferred: 0,
-        expired: 0,
         truncated: false,
       },
       error: new Error("stale reaper unavailable"),
@@ -630,7 +627,6 @@ describe("queued submission inbox recurring sweep", () => {
         failed: 1,
         stuck: 0,
         deferred: 0,
-        expired: 0,
         truncated: false,
       },
       error: null,
@@ -639,7 +635,6 @@ describe("queued submission inbox recurring sweep", () => {
         failed: 1,
         stuck: 0,
         deferred: 0,
-        expired: 0,
         truncated: false,
       },
     },
@@ -650,7 +645,6 @@ describe("queued submission inbox recurring sweep", () => {
         failed: 0,
         stuck: 0,
         deferred: 0,
-        expired: 0,
         truncated: true,
       },
       error: null,
@@ -659,7 +653,6 @@ describe("queued submission inbox recurring sweep", () => {
         failed: 0,
         stuck: 0,
         deferred: 0,
-        expired: 0,
         truncated: true,
       },
     },
@@ -678,25 +671,6 @@ describe("queued submission inbox recurring sweep", () => {
       });
     },
   );
-
-  it("reports stuck, deferred and expired projections without failing the sweep", async () => {
-    sweepHarness.staleReapResult = {
-      reaped: 0,
-      failed: 0,
-      stuck: 1,
-      deferred: 3,
-      expired: 1,
-      truncated: false,
-    };
-    const sweep = await createSweepHandler();
-    const response = await sweep();
-
-    expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toMatchObject({
-      ok: true,
-      staleRunsReaped: sweepHarness.staleReapResult,
-    });
-  });
 
   it("hands the job scheduler the extra app ids the app lists", async () => {
     vi.stubEnv("AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS", "true");
