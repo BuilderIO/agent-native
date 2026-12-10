@@ -7,11 +7,15 @@ vi.mock("../db/ddl-guard.js", () => ({
   ensureTableExists: vi.fn().mockResolvedValue(undefined),
 }));
 
-function createMockEvent(path: string, headers: Record<string, string>) {
+function createMockEvent(
+  path: string,
+  headers: Record<string, string>,
+  method = "OPTIONS",
+) {
   const requestHeaders = new Headers({ host: "localhost:3000", ...headers });
   return {
     req: {
-      method: "OPTIONS",
+      method,
       url: `http://localhost:3000${path}`,
       headers: requestHeaders,
     },
@@ -19,7 +23,7 @@ function createMockEvent(path: string, headers: Record<string, string>) {
     res: { headers: new Headers(), status: 200 },
     node: {
       req: {
-        method: "OPTIONS",
+        method,
         url: path,
         headers: { host: "localhost:3000", ...headers },
         socket: { remoteAddress: "127.0.0.1" },
@@ -66,5 +70,29 @@ describe("auth CORS preflight", () => {
     expect(
       event.res.headers.get("access-control-allow-headers")?.split(","),
     ).toContain("X-User-Locale");
+  });
+
+  it("lets a configured frontend read the run headers of a chat response", async () => {
+    const app = { use: vi.fn<(handler: unknown) => void>() };
+    await autoMountAuth(app as unknown as Parameters<typeof autoMountAuth>[0]);
+    const guard = app.use.mock.calls
+      .map((call) => call[0])
+      .find((arg) => typeof arg === "function") as (
+      event: ReturnType<typeof createMockEvent>,
+    ) => Promise<unknown>;
+
+    const event = createMockEvent(
+      "/_agent-native/agent-chat",
+      { origin: "https://content-ui.example.test" },
+      "POST",
+    );
+
+    await guard(event);
+    const exposed = event.res.headers
+      .get("access-control-expose-headers")
+      ?.split(",");
+    expect(exposed).toEqual(
+      expect.arrayContaining(["X-Run-Id", "X-Turn-Id", "X-Dispatch-Mode"]),
+    );
   });
 });
