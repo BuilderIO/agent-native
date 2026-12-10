@@ -10,6 +10,10 @@ body:has(.hosted-sign-in) {
   font-family: var(--font-family-sans);
 }
 
+.hosted-sign-in > .grid-backdrop {
+  opacity: 0.5;
+}
+
 .hosted-sign-in .auth-centered {
   padding: var(--space-9) var(--space-4);
 }
