@@ -301,6 +301,7 @@ export interface ClientActionCallOptions {
   onResponse?: (response: Response) => void;
   /** Opt a write in or out of the keepalive default that survives a reload. */
   keepalive?: boolean;
+  priority?: RequestPriority;
 }
 
 function resolveUserTimezone(): string | undefined {
@@ -356,6 +357,7 @@ export interface ActionFetchOptions {
   uiOnly?: boolean;
   /** Disable only the transport's capability-recovery resend; outer retry policies are separate. */
   retryUiCapability?: boolean;
+  priority?: RequestPriority;
 }
 
 type InternalActionFetchOptions = ActionFetchOptions & {
@@ -818,6 +820,7 @@ async function performActionFetch<T>(
     headers,
     cache: "no-store",
     keepalive: options?.keepalive,
+    ...(options?.priority ? { priority: options.priority } : {}),
   };
 
   if (method === "GET" && params && Object.keys(params).length > 0) {
@@ -1425,6 +1428,7 @@ export function callAction<
     beforeSend: options.beforeSend,
     onResponse: options.onResponse,
     keepalive: options.keepalive,
+    priority: options.priority,
   });
 }
 
@@ -2053,6 +2057,7 @@ export function useActionQuery<
      */
     batchRefetches?: boolean;
     batchInitial?: boolean;
+    priority?: RequestPriority;
     /** Captures a local projection fence before the authorized read starts. */
     onRequestStart?: () => unknown;
     /** Receives canonical responses only, never optimistic query-cache writes. */
@@ -2081,6 +2086,7 @@ export function useActionQuery<
     beforeSend,
     uiOnly,
     retryUiCapability,
+    priority,
     ...restOptions
   } = options ?? {};
   const { queryKey, meta } = actionQueryDescriptor(actionName, params, {
@@ -2217,6 +2223,7 @@ export function useActionQuery<
               visibleOnly: !restOptions.refetchIntervalInBackground,
               uiOnly: uiOnly || interactive,
               ...(retryUiCapability === undefined ? {} : { retryUiCapability }),
+              ...(priority ? { priority } : {}),
               batch:
                 method === "GET" &&
                 (initialBatch || canBatchActionQueryFetch(query)),
