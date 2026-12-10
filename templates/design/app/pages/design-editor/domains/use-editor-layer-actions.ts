@@ -32,6 +32,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   canonicalElementInfoForCodeLayerNode,
@@ -1734,6 +1735,7 @@ export function useEditorLayerActions({
   });
 
   const interactPick = interactCapture.pick;
+  const anStudioEnabled = useAnStudioEnabled();
   const interactPickAnchor = usePickedSourceAnchor({
     enabled: editorModes.interactLocationEnabled,
     screenId: interactPick?.fileId ?? null,
@@ -1759,11 +1761,7 @@ export function useEditorLayerActions({
       deselectAgentSelectable(previous.chip.kind, previous.chip.id);
       liveChipRef.current = null;
     }
-    if (
-      !editorModes.interactLocationEnabled ||
-      !interactPick ||
-      interactPickAnchor === undefined
-    ) {
+    if (!anStudioEnabled || !interactPick || interactPickAnchor === undefined) {
       return;
     }
     const label =
