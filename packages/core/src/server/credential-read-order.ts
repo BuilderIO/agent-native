@@ -10,18 +10,18 @@
  * lives here and nowhere else.
  */
 import { readOrgMemberRole } from "./personal-provider-key-policy.js";
-import { getRequestContext } from "./request-context.js";
+import { requestMemoKey } from "./request-memo.js";
 
 // One role read per (email, org) per request: a chat turn resolves many keys.
 const _requestAnswers = new WeakMap<object, Map<string, Promise<boolean>>>();
 
 function requestCache(): Map<string, Promise<boolean>> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = _requestAnswers.get(ctx);
+  const memoKey = requestMemoKey();
+  if (!memoKey) return null;
+  let cache = _requestAnswers.get(memoKey);
   if (!cache) {
     cache = new Map();
-    _requestAnswers.set(ctx, cache);
+    _requestAnswers.set(memoKey, cache);
   }
   return cache;
 }

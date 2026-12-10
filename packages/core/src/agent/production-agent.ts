@@ -236,6 +236,7 @@ import {
   runWithRequestContext,
   type RequestRunContext,
 } from "../server/request-context.js";
+import { createRequestMemo } from "../server/request-memo.js";
 import { secretKeyNames } from "../server/secret-key-aliases.js";
 import { fireInternalDispatch } from "../server/self-dispatch.js";
 import { reportUnusableToolSchema } from "../server/unusable-tool-schema.js";
@@ -11837,6 +11838,7 @@ async function runAgentLoopInternal(opts: {
                 ...(actionUserEmail ? { userEmail: actionUserEmail } : {}),
                 ...(actionOrgId ? { orgId: actionOrgId } : {}),
                 ...(requestContext?.run ? { run: requestContext.run } : {}),
+                requestMemo: createRequestMemo(),
               },
               () =>
                 runWithDurableTurnToolScope(

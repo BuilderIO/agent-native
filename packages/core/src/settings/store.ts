@@ -5,19 +5,19 @@ import { ensureIndexExists, ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { captureError } from "../server/capture-error.js";
-import { getRequestContext } from "../server/request-context.js";
+import { requestMemoKey } from "../server/request-memo.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
 import { createEventEmitter } from "../shared/optional-node-builtins.js";
 
 const _requestSettingsCache = new WeakMap<object, Map<string, string | null>>();
 
 function requestSettingsCache(): Map<string, string | null> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = _requestSettingsCache.get(ctx);
+  const memoKey = requestMemoKey();
+  if (!memoKey) return null;
+  let cache = _requestSettingsCache.get(memoKey);
   if (!cache) {
     cache = new Map();
-    _requestSettingsCache.set(ctx, cache);
+    _requestSettingsCache.set(memoKey, cache);
   }
   return cache;
 }

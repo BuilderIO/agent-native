@@ -7,8 +7,8 @@
  * This repo has exactly two general caching patterns. Reach for an existing one
  * rather than hand-rolling a third `Map` with timestamps in it:
  *
- * 1. **Request-scoped** — `WeakMap<RequestContext, Map<...>>`, freed with the
- *    request. Use when repeated reads within ONE request must collapse but no
+ * 1. **Request-scoped** — a `WeakMap` keyed on `requestMemoKey()`, freed with
+ *    the request. Use when repeated reads within ONE request must collapse but no
  *    answer may outlive it. See `settings/store.ts` (`requestSettingsCache`),
  *    `org/request-org-cache.ts`, `secrets/storage.ts`.
  * 2. **Process-scoped with a TTL** — this module. Use when every request
