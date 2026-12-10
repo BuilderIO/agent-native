@@ -81,7 +81,7 @@ describe("useLivePatches", () => {
 
     const lastPatchCount = () => {
       const calls = vi.mocked(postToInteractFrame).mock.calls;
-      const message = calls.at(-1)?.[1] as { patches: unknown[] };
+      const message = calls[calls.length - 1]?.[1] as { patches: unknown[] };
       return message.patches.length;
     };
     expect(lastPatchCount()).toBe(1);
