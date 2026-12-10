@@ -70,15 +70,15 @@ export default createProviderApiRequestAction(
   { executeRequest: executeProviderApiRequest },
   {
     description:
-      "Make an arbitrary authenticated HTTP request to a Slides-connected provider API. " +
-      "Use this as the flexible escape hatch when a convenience action cannot express the needed Google Drive endpoint, file metadata field, export format, query, request body, pagination mode, payload shape, or API version. " +
-      "The request is constrained to the provider host, uses the user's configured Google Docs/Drive OAuth connection automatically, blocks private/internal URLs, and redacts secrets from responses. " +
+      "Make an authenticated HTTP request to a provider API available to Slides. " +
+      "Use this for Google Drive or Notion endpoints not covered by a first-class action, including reading Notion page markdown. " +
+      "The request is constrained to the provider host, uses the user's configured Google Drive or Notion workspace connection when applicable, blocks private/internal URLs, and redacts secrets from responses. " +
       "\n\nSTAGING MODE (preferred for large responses): Pass stageAs to write response items into a scratch dataset instead of returning the raw body. " +
       "Returns { dataset, rowCount, columns, sampleRows } so only a compact summary enters context. Use query-staged-dataset to aggregate, filter, and project the data without re-fetching. " +
       "\n\nPAGINATION: When stageAs is set, pass pagination config to fetch all pages server-side into the same dataset. For Google Drive files.list, use nextCursorPath='nextPageToken', cursorParam='pageToken', and itemsPath='files'.",
     schema: z.object({
       provider: ProviderSchema.describe(
-        "Configured provider API to call, e.g. google_drive.",
+        "Configured provider API to call, e.g. google_drive or notion.",
       ),
       method: MethodSchema.default("GET").describe("HTTP method to use."),
       path: z
@@ -117,7 +117,7 @@ export default createProviderApiRequestAction(
         .min(1)
         .optional()
         .describe(
-          "Unused for Slides Google Docs OAuth; reserved for shared grants.",
+          "Workspace connection id for a provider with multiple connections; omit to use the app-granted connection. Google Docs OAuth uses accountId instead.",
         ),
       accountId: z
         .string()

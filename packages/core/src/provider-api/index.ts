@@ -1664,8 +1664,15 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
     credentialKeys: ["NOTION_API_KEY"],
     docsUrls: ["https://developers.notion.com/reference/intro"],
     defaultHeaders: { "Notion-Version": "2026-03-11" },
-    templateUses: ["analytics", "brain", "content", "dispatch"],
-    examples: [{ label: "Search", method: "POST", path: "/search", body: {} }],
+    templateUses: ["analytics", "brain", "content", "dispatch", "slides"],
+    examples: [
+      { label: "Search", method: "POST", path: "/search", body: {} },
+      {
+        label: "Read page markdown",
+        method: "GET",
+        path: "/pages/{page_id}/markdown",
+      },
+    ],
     notes: [
       "The name GET /users/me returns is the label whoever minted the token typed into Notion, so it often names an unrelated product or team. Call it the Notion-side integration label and never restate it as the workspace, app, or product the user is currently in.",
     ],

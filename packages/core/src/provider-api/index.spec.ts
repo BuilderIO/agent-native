@@ -190,6 +190,7 @@ describe("provider API template-use allow-list", () => {
     expect(listProviderApiIdsForTemplateUse("slides")).toEqual([
       "google_drive",
       "google_slides",
+      "notion",
     ]);
   });
 });

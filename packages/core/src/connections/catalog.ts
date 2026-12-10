@@ -258,7 +258,7 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
       scopes: [],
     },
     capabilities: ["search", "import", "docs"],
-    recommendedTemplateUses: ["brain", "content", "dispatch"],
+    recommendedTemplateUses: ["brain", "content", "dispatch", "slides"],
   }),
   defineWorkspaceConnectionProvider({
     id: "gmail",
