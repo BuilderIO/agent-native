@@ -2,6 +2,7 @@ const messages = {
   composerSources: {
     reference: "Référencer une conversation…",
     group: "Conversations",
+    people: "Personnes",
     authentication: "Connectez-vous pour ajouter une référence.",
     invalid: "Choisissez une référence valide avant l’envoi.",
     unavailable:
