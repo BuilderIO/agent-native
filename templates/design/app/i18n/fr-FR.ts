@@ -241,7 +241,8 @@ export default {
       flex: "Flex",
       grid: "Grille",
       block: "Bloc",
-      blockUnavailable: "Bloc nécessite du contenu qui s'écoule dans la mise en page",
+      blockUnavailable:
+        "Bloc nécessite du contenu qui s'écoule dans la mise en page",
       flexTitle: "Paramètres flex",
       gridTitle: "Paramètres de grille",
       distribution: "Répartition",

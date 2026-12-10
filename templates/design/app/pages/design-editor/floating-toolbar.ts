@@ -1,6 +1,12 @@
 import type { EditorMode } from "./types";
 
-export type ToolbarGroupId = "move" | "hand" | "frame" | "text" | "pen" | "comment";
+export type ToolbarGroupId =
+  | "move"
+  | "hand"
+  | "frame"
+  | "text"
+  | "pen"
+  | "comment";
 
 export function getToolbarGroups(
   mode: EditorMode,
