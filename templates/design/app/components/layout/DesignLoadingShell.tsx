@@ -25,14 +25,14 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/sidebar";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import {
-  IconArchive,
-  IconHome,
-  IconLayoutGrid,
-  IconSearch,
-  IconSettings,
-  IconTemplate,
-  IconUsers,
-} from "@tabler/icons-react";
+  ArchiveIcon,
+  GearIcon,
+  HomeIcon,
+  LayoutIcon,
+  MagnifyingGlassIcon,
+  PersonIcon,
+  ViewGridIcon,
+} from "@radix-ui/react-icons";
 import type { CSSProperties, ReactNode } from "react";
 
 import type designEnglish from "@/i18n/en-US";
@@ -82,7 +82,7 @@ export function DesignLoadingShell({
             tabIndex={-1}
           >
             <InputSlot side="left">
-              <IconSearch aria-hidden />
+              <MagnifyingGlassIcon aria-hidden />
             </InputSlot>
           </Input>
         </SidebarAccount>
@@ -92,17 +92,14 @@ export function DesignLoadingShell({
               <NavigationMenuItem>
                 <NavigationMenuLink
                   render={<span />}
-                  leading={<IconHome />}
+                  leading={<HomeIcon />}
                   active
                 >
                   {navigation.home}
                 </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  render={<span />}
-                  leading={<IconTemplate />}
-                >
+                <NavigationMenuLink render={<span />} leading={<LayoutIcon />}>
                   {navigation.templates}
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -110,28 +107,25 @@ export function DesignLoadingShell({
             <Separator />
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuText leading={<IconUsers />}>
+                <NavigationMenuText leading={<PersonIcon />}>
                   <Skeleton className="w-20" />
                 </NavigationMenuText>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuLink
                   render={<span />}
-                  leading={<IconLayoutGrid />}
+                  leading={<ViewGridIcon />}
                 >
                   {navigation.files}
                 </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavigationMenuLink render={<span />} leading={<IconArchive />}>
+                <NavigationMenuLink render={<span />} leading={<ArchiveIcon />}>
                   {navigation.archive}
                 </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  render={<span />}
-                  leading={<IconSettings />}
-                >
+                <NavigationMenuLink render={<span />} leading={<GearIcon />}>
                   {navigation.settings}
                 </NavigationMenuLink>
               </NavigationMenuItem>

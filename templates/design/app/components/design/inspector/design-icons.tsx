@@ -1,21 +1,23 @@
 export {
-  IconTextSize as IconText,
-  IconSpacingHorizontal as IconGap,
-  IconSpacingVertical as IconGapVertical,
-  IconSpacingHorizontal as IconPaddingHorizontal,
-  IconSpacingVertical as IconPaddingVertical,
-  IconArrowRight as IconFlowHorizontal,
-  IconArrowDown as IconFlowVertical,
   IconBoxMultiple as IconFlowBlock,
-  IconLayoutColumns as IconFlowFlex,
   IconShape as IconFlowFreeform,
-  IconLayoutGrid as IconFlowGrid,
-  IconAdjustmentsHorizontal as IconLayoutSettings,
   IconArrowAutofitWidth as IconSizingFixed,
   IconArrowsMinimize as IconSizingHug,
   IconArrowsMaximize as IconSizingFill,
-  IconViewportNarrow as IconSizingMin,
-  IconViewportWide as IconSizingMax,
   IconVariable as IconSizingVariable,
-  IconX as IconSizingRemove,
 } from "@tabler/icons-react";
+export {
+  ArrowRightIcon as IconFlowHorizontal,
+  ArrowDownIcon as IconFlowVertical,
+  ColumnsIcon as IconFlowFlex,
+  GridIcon as IconFlowGrid,
+  MixerHorizontalIcon as IconLayoutSettings,
+} from "@radix-ui/react-icons";
+export {
+  FontSizeIcon as IconText,
+  ColumnSpacingIcon as IconGap,
+  RowSpacingIcon as IconGapVertical,
+  ColumnSpacingIcon as IconPaddingHorizontal,
+  RowSpacingIcon as IconPaddingVertical,
+  Cross2Icon as IconSizingRemove,
+} from "@radix-ui/react-icons";

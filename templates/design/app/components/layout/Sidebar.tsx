@@ -19,7 +19,7 @@ import {
   SidebarFooter,
   SidebarHeader,
 } from "@agent-native/toolkit/ui/base-ui/sidebar";
-import { IconHome, IconTemplate } from "@tabler/icons-react";
+import { HomeIcon, LayoutIcon } from "@radix-ui/react-icons";
 import type { CSSProperties } from "react";
 import { Link, useLocation } from "react-router";
 
@@ -69,7 +69,7 @@ export function Sidebar() {
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuLink
-                leading={<IconHome />}
+                leading={<HomeIcon />}
                 active={
                   location.pathname === "/home" ||
                   location.pathname.startsWith("/design/") ||
@@ -82,7 +82,7 @@ export function Sidebar() {
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuLink
-                leading={<IconTemplate />}
+                leading={<LayoutIcon />}
                 active={location.pathname.startsWith("/templates")}
                 render={<Link to="/templates" />}
               >

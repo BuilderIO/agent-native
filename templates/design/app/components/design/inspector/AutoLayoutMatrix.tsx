@@ -28,16 +28,16 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconArrowBack,
-  IconBorderBottom,
-  IconBorderLeft,
-  IconBorderRight,
-  IconBorderTop,
-  IconBoxModel2,
-  IconBoxPadding,
-  IconCheck,
-  IconChevronDown,
-} from "@tabler/icons-react";
+  BorderBottomIcon,
+  BorderLeftIcon,
+  BorderRightIcon,
+  BorderTopIcon,
+  BoxModelIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  PaddingIcon,
+} from "@radix-ui/react-icons";
+import { IconArrowBack } from "@tabler/icons-react";
 import {
   Fragment,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -74,8 +74,6 @@ import {
   IconGapVertical,
   IconPaddingHorizontal,
   IconPaddingVertical,
-  IconSizingMax,
-  IconSizingMin,
 } from "./design-icons";
 import { ScrubInput, type ScrubInputChangeMeta } from "./ScrubInput";
 import {
@@ -1187,10 +1185,10 @@ function FourSideSpacingProperties({
           <InspectorGrid className={gridClass}>
             {(
               [
-                ["top", IconBorderTop],
-                ["right", IconBorderRight],
-                ["bottom", IconBorderBottom],
-                ["left", IconBorderLeft],
+                ["top", BorderTopIcon],
+                ["right", BorderRightIcon],
+                ["bottom", BorderBottomIcon],
+                ["left", BorderLeftIcon],
               ] as const
             ).map(([side, icon], index) => (
               <Fragment key={side}>
@@ -1358,7 +1356,7 @@ function SpacingLinkButton({
           />
         }
       >
-        {linked ? <IconBoxPadding /> : <IconBoxModel2 />}
+        {linked ? <PaddingIcon /> : <BoxModelIcon />}
       </TooltipTrigger>
       <TooltipPopup>{linked ? unlinkLabel : linkLabel}</TooltipPopup>
     </Tooltip>
@@ -1613,7 +1611,7 @@ export function SizingField({
               <span className="min-w-0 grow truncate text-left">
                 {showWord ? modeLabel : sizeText}
               </span>
-              <IconChevronDown />
+              <ChevronDownIcon />
             </TooltipTrigger>
             <TooltipPopup>{`${axis} · ${modeLabel} — click to change sizing mode`}</TooltipPopup>
           </Tooltip>
@@ -1640,7 +1638,7 @@ function SizingMenuItem({
       data-design-sizing-menu-item={label}
       disabled={disabled}
       onClick={onSelect}
-      trailing={active ? <IconCheck /> : null}
+      trailing={active ? <CheckIcon /> : null}
     >
       <span className="min-w-0 flex-1 truncate">{label}</span>
     </MenuItem>
@@ -1717,7 +1715,7 @@ export function SizingConstraintRows({
 
   const field = (axis: AutoLayoutSizingAxis, kind: SizingConstraintKind) => {
     const horizontal = axis === "horizontal";
-    const [label, placeholder, removeLabel] = horizontal
+    const [label, shortLabel, removeLabel] = horizontal
       ? kind === "min"
         ? [labels.minWidth, labels.minWidthShort, labels.removeMinWidth]
         : [labels.maxWidth, labels.maxWidthShort, labels.removeMaxWidth]
@@ -1729,9 +1727,8 @@ export function SizingConstraintRows({
     return (
       <SizingConstraintField
         key={`${kind}-${axis}`}
-        kind={kind}
         label={label}
-        placeholder={placeholder}
+        shortLabel={shortLabel}
         value={value}
         disabled={disabled}
         tokenBinding={tokenBinding?.(axis, kind)}
@@ -1767,9 +1764,8 @@ export function SizingConstraintRows({
 }
 
 function SizingConstraintField({
-  kind,
   label,
-  placeholder,
+  shortLabel,
   value,
   disabled,
   tokenBinding,
@@ -1779,9 +1775,8 @@ function SizingConstraintField({
   onRemove,
   onChange,
 }: {
-  kind: SizingConstraintKind;
   label: string;
-  placeholder: string;
+  shortLabel: string;
   value: number | null;
   disabled: boolean;
   tokenBinding: Omit<TokenFieldBinding, "extraGroups"> | undefined;
@@ -1811,13 +1806,11 @@ function SizingConstraintField({
             },
           ],
         }}
-        label={label}
+        label={shortLabel}
         ariaLabel={label}
-        icon={kind === "min" ? IconSizingMin : IconSizingMax}
-        prefix="icon"
         value={value ?? 0}
         mixed={value == null}
-        mixedLabel={placeholder}
+        mixedLabel=""
         onChange={onChange}
         unit="px"
         min={0}

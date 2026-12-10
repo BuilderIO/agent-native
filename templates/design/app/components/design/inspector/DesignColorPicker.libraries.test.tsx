@@ -178,7 +178,7 @@ describe("Libraries pane", () => {
     expect(
       active.map((row) => row.querySelector(".item-title")?.textContent),
     ).toEqual(["On primary"]);
-    expect(active[0]!.querySelector(".tabler-icon-check")).not.toBeNull();
+    expect(active[0]?.querySelector('svg[viewBox="0 0 15 15"]')).not.toBeNull();
   });
 
   it("opens on Libraries when the design has tokens", () => {

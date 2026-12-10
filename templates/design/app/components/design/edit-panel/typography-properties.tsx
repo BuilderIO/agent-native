@@ -30,29 +30,26 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconAlignCenter,
-  IconBold,
-  IconAlignJustified,
-  IconAlignLeft,
-  IconAlignRight,
-  IconArrowAutofitHeight,
-  IconArrowAutofitWidth,
-  IconLayoutAlignBottom,
-  IconLayoutAlignMiddle,
-  IconLayoutAlignTop,
-  IconLetterCase,
-  IconLetterCaseLower,
-  IconLetterCaseToggle,
-  IconLetterCaseUpper,
-  IconLetterSpacing,
-  IconLineHeight,
-  IconSquare,
-  IconStrikethrough,
-  IconTextSize,
-  IconTextWrap,
-  IconTypography,
-  IconUnderline,
-} from "@tabler/icons-react";
+  FontBoldIcon,
+  FontFamilyIcon,
+  FontSizeIcon,
+  LetterCaseCapitalizeIcon,
+  LetterCaseLowercaseIcon,
+  LetterCaseToggleIcon,
+  LetterCaseUppercaseIcon,
+  LetterSpacingIcon,
+  LineHeightIcon,
+  StrikethroughIcon,
+  TextAlignBottomIcon,
+  TextAlignTopIcon,
+  TextAlignMiddleIcon,
+  TextAlignCenterIcon,
+  TextAlignJustifyIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+  UnderlineIcon,
+} from "@radix-ui/react-icons";
+import {} from "@tabler/icons-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
@@ -100,7 +97,6 @@ import {
   parseLetterSpacingInput,
   parseLineHeightInput,
   resolveLetterSpacingFieldValue,
-  resolveFixedResizeDimension,
   resolveFontFamilyFieldValue,
   resolveLineHeightFieldValue,
   sortFontFamilyOptions,
@@ -108,7 +104,6 @@ import {
   textTruncationStyleChanges,
   TEXT_CASE_OPTIONS,
   type TextDecorationLineToken,
-  type TextResizeMode,
 } from "./typography-helpers";
 
 interface ChoiceItem<Value extends string> {
@@ -191,43 +186,6 @@ function DecorationToggle({
   );
 }
 
-function TextResizeControls({
-  labelledBy,
-  resizeMode,
-  onResizeModeChange,
-}: {
-  labelledBy: string;
-  resizeMode: TextResizeMode;
-  onResizeModeChange: (mode: TextResizeMode) => void;
-}) {
-  const t = useT();
-
-  return (
-    <ChoiceSegmentedControl
-      labelledBy={labelledBy}
-      value={resizeMode}
-      onValueChange={onResizeModeChange}
-      items={[
-        {
-          value: "auto-width",
-          label: t("editPanel.textResize.autoWidth"),
-          icon: <IconArrowAutofitWidth />,
-        },
-        {
-          value: "auto-height",
-          label: t("editPanel.textResize.autoHeight"),
-          icon: <IconArrowAutofitHeight />,
-        },
-        {
-          value: "fixed",
-          label: t("editPanel.textResize.fixed"),
-          icon: <IconSquare />,
-        },
-      ]}
-    />
-  );
-}
-
 function previewText({ textContent, htmlContent }: ElementInfo) {
   if (htmlContent && /<br\b/i.test(htmlContent)) {
     const lines = htmlContent
@@ -238,14 +196,49 @@ function previewText({ textContent, htmlContent }: ElementInfo) {
   return textContent?.trim();
 }
 
-type TextAlign = "left" | "center" | "right" | "justify";
-type TextWrap = "wrap" | "nowrap" | "balance" | "pretty";
-const TEXT_WRAP_VALUES: readonly TextWrap[] = [
-  "nowrap",
-  "balance",
+type TextWrapStyle = "auto" | "pretty" | "balance" | "stable";
+const TEXT_WRAP_STYLES: readonly TextWrapStyle[] = [
+  "auto",
   "pretty",
-  "wrap",
+  "balance",
+  "stable",
 ];
+type WhiteSpaceValue =
+  | "normal"
+  | "nowrap"
+  | "pre"
+  | "pre-wrap"
+  | "pre-line"
+  | "break-spaces";
+const WHITE_SPACE_VALUES: readonly WhiteSpaceValue[] = [
+  "normal",
+  "nowrap",
+  "pre",
+  "pre-wrap",
+  "pre-line",
+  "break-spaces",
+];
+
+const WORD_BREAK_VALUES = ["normal", "break-all", "keep-all"] as const;
+type WordBreakValue = (typeof WORD_BREAK_VALUES)[number];
+const OVERFLOW_WRAP_VALUES = ["normal", "break-word", "anywhere"] as const;
+type OverflowWrapValue = (typeof OVERFLOW_WRAP_VALUES)[number];
+
+function textWrapStyleOf(textWrap: string): TextWrapStyle {
+  const tokens = textWrap.split(" ");
+  return (
+    TEXT_WRAP_STYLES.find((v) => v !== "auto" && tokens.includes(v)) ?? "auto"
+  );
+}
+
+function hasLegacyNoWrap(textWrap: string): boolean {
+  return textWrap.split(" ").includes("nowrap");
+}
+
+function textWrapValue(style: TextWrapStyle, noWrap: boolean): string {
+  if (noWrap) return style === "auto" ? "nowrap" : `nowrap ${style}`;
+  return style === "auto" ? "wrap" : style;
+}
 
 function OffOnControl({
   value,
@@ -276,16 +269,42 @@ function OffOnControl({
   );
 }
 
+function OptionSegments<T extends string>({
+  value,
+  options,
+  labelledBy,
+  onValueChange,
+}: {
+  value: T | "";
+  options: readonly { value: T; label: string }[];
+  labelledBy: string;
+  onValueChange: (value: T) => void;
+}) {
+  return (
+    <SegmentedControl
+      aria-labelledby={labelledBy}
+      value={value}
+      onValueChange={(next) => next && onValueChange(next as T)}
+    >
+      {options.map((option) => (
+        <SegmentedControlItem key={option.value} value={option.value}>
+          {option.label}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  );
+}
+
 function TypographyDetailsPopover({
   preview,
-  textAlign,
-  onTextAlignChange,
-  textWrap,
-  onTextWrapChange,
-  keepWords,
-  onKeepWordsChange,
-  resizeMode,
-  onResizeModeChange,
+  wrapStyle,
+  onWrapStyleChange,
+  whiteSpace,
+  onWhiteSpaceChange,
+  wordBreak,
+  onWordBreakChange,
+  overflowWrap,
+  onOverflowWrapChange,
   underlineActive,
   strikethroughActive,
   onToggleUnderline,
@@ -302,14 +321,14 @@ function TypographyDetailsPopover({
   onTruncationLineCountChange,
 }: {
   preview: ReactNode;
-  textAlign: TextAlign | "";
-  onTextAlignChange: (value: TextAlign) => void;
-  textWrap: TextWrap | "";
-  onTextWrapChange: (value: TextWrap) => void;
-  keepWords: boolean | null;
-  onKeepWordsChange: (on: boolean) => void;
-  resizeMode: TextResizeMode;
-  onResizeModeChange: (mode: TextResizeMode) => void;
+  wrapStyle: TextWrapStyle | "";
+  onWrapStyleChange: (value: TextWrapStyle) => void;
+  whiteSpace: WhiteSpaceValue | "";
+  onWhiteSpaceChange: (value: WhiteSpaceValue) => void;
+  wordBreak: WordBreakValue | "";
+  onWordBreakChange: (value: WordBreakValue) => void;
+  overflowWrap: OverflowWrapValue | "";
+  onOverflowWrapChange: (value: OverflowWrapValue) => void;
   underlineActive: boolean;
   strikethroughActive: boolean;
   onToggleUnderline: () => void;
@@ -326,24 +345,34 @@ function TypographyDetailsPopover({
   onTruncationLineCountChange: (value: number, meta: StyleChangeMeta) => void;
 }) {
   const t = useT();
+  const [open, setOpen] = useState(false);
   const applePlatform = useApplePlatform();
   const shortcut = (binding: string) =>
     formatShortcutLabel(binding, applePlatform);
-  const [open, setOpen] = useState(false);
-  const alignLabel = useId();
   const caseLabel = useId();
   const decorationLabel = useId();
   const wrapLabel = useId();
-  const keepWordsLabel = useId();
-  const resizeLabel = useId();
+  const whiteSpaceLabel = useId();
+  const wordBreakLabel = useId();
+  const overflowWrapLabel = useId();
   const truncationLabel = useId();
   const title = t("editPanel.typographyDetails.label");
-  const wrapOptions = [
-    { value: "wrap", label: t("editPanel.typographyDetails.wrapNormal") },
-    { value: "nowrap", label: t("editPanel.typographyDetails.wrapNone") },
-    { value: "balance", label: t("editPanel.typographyDetails.wrapBalance") },
-    { value: "pretty", label: t("editPanel.typographyDetails.wrapPretty") },
-  ] as const;
+  const wrapOptions = TEXT_WRAP_STYLES.map((value) => ({
+    value,
+    label: t(`editPanel.typographyDetails.wrap.${value}`),
+  }));
+  const whiteSpaceOptions = WHITE_SPACE_VALUES.map((value) => ({
+    value,
+    label: t(`editPanel.typographyDetails.whiteSpace.${value}`),
+  }));
+  const wordBreakOptions = WORD_BREAK_VALUES.map((value) => ({
+    value,
+    label: t(`editPanel.typographyDetails.wordBreak.${value}`),
+  }));
+  const overflowWrapOptions = OVERFLOW_WRAP_VALUES.map((value) => ({
+    value,
+    label: t(`editPanel.typographyDetails.overflowWrap.${value}`),
+  }));
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -375,41 +404,6 @@ function TypographyDetailsPopover({
         </div>
         <InspectorControlField
           label={
-            <span id={alignLabel}>
-              {t("editPanel.typographyDetails.alignmentLabel")}
-            </span>
-          }
-        >
-          <ChoiceSegmentedControl
-            labelledBy={alignLabel}
-            value={textAlign}
-            onValueChange={onTextAlignChange}
-            items={[
-              {
-                value: "left",
-                label: t("editPanel.textAligns.left"),
-                icon: <IconAlignLeft />,
-              },
-              {
-                value: "center",
-                label: t("editPanel.textAligns.center"),
-                icon: <IconAlignCenter />,
-              },
-              {
-                value: "right",
-                label: t("editPanel.textAligns.right"),
-                icon: <IconAlignRight />,
-              },
-              {
-                value: "justify",
-                label: t("editPanel.textAligns.justify"),
-                icon: <IconAlignJustified />,
-              },
-            ]}
-          />
-        </InspectorControlField>
-        <InspectorControlField
-          label={
             <span id={caseLabel}>
               {t("editPanel.typographyDetails.caseLabel")}
             </span>
@@ -423,22 +417,22 @@ function TypographyDetailsPopover({
               {
                 value: "none",
                 label: t("editPanel.textCases.none"),
-                icon: <IconLetterCase />,
+                icon: <LetterCaseCapitalizeIcon />,
               },
               {
                 value: "uppercase",
                 label: t("editPanel.textCases.uppercase"),
-                icon: <IconLetterCaseUpper />,
+                icon: <LetterCaseUppercaseIcon />,
               },
               {
                 value: "lowercase",
                 label: t("editPanel.textCases.lowercase"),
-                icon: <IconLetterCaseLower />,
+                icon: <LetterCaseLowercaseIcon />,
               },
               {
                 value: "capitalize",
                 label: t("editPanel.textCases.capitalize"),
-                icon: <IconLetterCaseToggle />,
+                icon: <LetterCaseToggleIcon />,
               },
             ]}
           />
@@ -462,7 +456,7 @@ function TypographyDetailsPopover({
               pressed={underlineActive}
               onPressedChange={onToggleUnderline}
             >
-              <IconUnderline />
+              <UnderlineIcon />
             </DecorationToggle>
             <DecorationToggle
               label={t("editPanel.textDecorations.strikethrough")}
@@ -470,7 +464,7 @@ function TypographyDetailsPopover({
               pressed={strikethroughActive}
               onPressedChange={onToggleStrikethrough}
             >
-              <IconStrikethrough />
+              <StrikethroughIcon />
             </DecorationToggle>
           </Inline>
         </InspectorControlField>
@@ -482,13 +476,14 @@ function TypographyDetailsPopover({
           }
         >
           <Select
-            value={textWrap}
+            value={wrapStyle}
             items={wrapOptions}
             aria-labelledby={wrapLabel}
-            onValueChange={(next) => next && onTextWrapChange(next as TextWrap)}
+            onValueChange={(next) =>
+              next && onWrapStyleChange(next as TextWrapStyle)
+            }
           >
             <SelectTrigger className="w-full min-w-0">
-              <IconTextWrap aria-hidden />
               <SelectValue />
             </SelectTrigger>
             <InspectorSelectPopup>
@@ -502,28 +497,57 @@ function TypographyDetailsPopover({
         </InspectorControlField>
         <InspectorControlField
           label={
-            <span id={keepWordsLabel}>
-              {t("editPanel.typographyDetails.keepWords")}
+            <span id={whiteSpaceLabel}>
+              {t("editPanel.typographyDetails.whiteSpaceLabel")}
             </span>
           }
         >
-          <OffOnControl
-            value={keepWords}
-            labelledBy={keepWordsLabel}
-            onValueChange={onKeepWordsChange}
+          <Select
+            value={whiteSpace}
+            items={whiteSpaceOptions}
+            aria-labelledby={whiteSpaceLabel}
+            onValueChange={(next) =>
+              next && onWhiteSpaceChange(next as WhiteSpaceValue)
+            }
+          >
+            <SelectTrigger className="w-full min-w-0">
+              <SelectValue />
+            </SelectTrigger>
+            <InspectorSelectPopup>
+              {whiteSpaceOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </InspectorSelectPopup>
+          </Select>
+        </InspectorControlField>
+        <InspectorControlField
+          label={
+            <span id={wordBreakLabel}>
+              {t("editPanel.typographyDetails.wordBreakLabel")}
+            </span>
+          }
+        >
+          <OptionSegments
+            value={wordBreak}
+            options={wordBreakOptions}
+            labelledBy={wordBreakLabel}
+            onValueChange={onWordBreakChange}
           />
         </InspectorControlField>
         <InspectorControlField
           label={
-            <span id={resizeLabel}>
-              {t("editPanel.typographyDetails.textBox")}
+            <span id={overflowWrapLabel}>
+              {t("editPanel.typographyDetails.overflowWrapLabel")}
             </span>
           }
         >
-          <TextResizeControls
-            labelledBy={resizeLabel}
-            resizeMode={resizeMode}
-            onResizeModeChange={onResizeModeChange}
+          <OptionSegments
+            value={overflowWrap}
+            options={overflowWrapOptions}
+            labelledBy={overflowWrapLabel}
+            onValueChange={onOverflowWrapChange}
           />
         </InspectorControlField>
         <InspectorControlField
@@ -744,53 +768,19 @@ export function TypographyProperties({
 
   const authoredResizeWidth = authoredStyleValue(element, "width");
   const authoredResizeHeight = authoredStyleValue(element, "height");
-  const authoredWhiteSpace = authoredStyleValue(element, "whiteSpace");
   const hasInlineStyleInfo = Boolean(element.inlineStyles);
   const widthIsAuto = hasInlineStyleInfo
-    ? !authoredResizeWidth || authoredResizeWidth === "max-content"
+    ? !authoredResizeWidth ||
+      authoredResizeWidth === "max-content" ||
+      authoredResizeWidth === "fit-content"
     : !styles.width ||
       styles.width === "auto" ||
-      styles.width === "max-content";
+      styles.width === "max-content" ||
+      styles.width === "fit-content";
   const heightIsAuto = hasInlineStyleInfo
     ? !authoredResizeHeight || authoredResizeHeight === "auto"
     : !styles.height || styles.height === "auto";
-  const isPreWrapOrNoWrap = hasInlineStyleInfo
-    ? authoredWhiteSpace === "pre-wrap" || authoredWhiteSpace === "nowrap"
-    : styles.whiteSpace === "nowrap";
-  const resizeMode: TextResizeMode =
-    widthIsAuto && isPreWrapOrNoWrap
-      ? "auto-width"
-      : !heightIsAuto && !widthIsAuto
-        ? "fixed"
-        : "auto-height";
-  const keptSize = (
-    property: "width" | "height",
-    isAuto: boolean,
-  ): Record<string, string> =>
-    isMultiSelection && (isAuto || isMixedValue(styles[property]))
-      ? {}
-      : {
-          [property]: resolveFixedResizeDimension(
-            styles[property],
-            isAuto,
-            element.boundingRect[property],
-          ),
-        };
-  const setResizeMode = (mode: TextResizeMode) => {
-    commitStylePatch(
-      {
-        ...(mode === "auto-width"
-          ? { width: "max-content" }
-          : keptSize("width", widthIsAuto)),
-        ...(mode === "fixed"
-          ? keptSize("height", heightIsAuto)
-          : { height: "auto" }),
-        whiteSpace: mode === "auto-width" ? "pre-wrap" : "normal",
-      },
-      onStyleChange,
-      onStylesChange,
-    );
-  };
+  const fixedSize = !heightIsAuto && !widthIsAuto;
 
   const display = (styles.display || "").toLowerCase();
   const isFlexText = display.includes("flex");
@@ -841,38 +831,56 @@ export function TypographyProperties({
               {isMultiSelection ? "Aa" : previewText(element) || "Aa"}
             </span>
           }
-          textAlign={
-            isMixedValue(styles.textAlign)
-              ? ""
-              : textAlign === "start"
-                ? "left"
-                : textAlign === "end"
-                  ? "right"
-                  : textAlign === "center" ||
-                      textAlign === "right" ||
-                      textAlign === "justify"
-                    ? textAlign
-                    : "left"
-          }
-          onTextAlignChange={(next) => onStyleChange("textAlign", next)}
-          textWrap={
+          wrapStyle={
             isMixedValue(styles.textWrap)
               ? ""
-              : (TEXT_WRAP_VALUES.find((value) =>
-                  (styles.textWrap || "wrap").split(" ").includes(value),
-                ) ?? "wrap")
+              : textWrapStyleOf(styles.textWrap || "wrap")
           }
-          onTextWrapChange={(next) => onStyleChange("textWrap", next)}
-          keepWords={
+          onWrapStyleChange={(next) =>
+            onStyleChange(
+              "textWrap",
+              textWrapValue(next, hasLegacyNoWrap(styles.textWrap || "")),
+            )
+          }
+          whiteSpace={
+            isMixedValue(styles.whiteSpace)
+              ? ""
+              : hasLegacyNoWrap(styles.textWrap || "") &&
+                  (styles.whiteSpace || "normal") === "normal"
+                ? "nowrap"
+                : (WHITE_SPACE_VALUES.find((v) => v === styles.whiteSpace) ??
+                  "normal")
+          }
+          onWhiteSpaceChange={(next) =>
+            commitStylePatch(
+              {
+                whiteSpace: next,
+                ...(hasLegacyNoWrap(styles.textWrap || "")
+                  ? {
+                      textWrap: textWrapValue(
+                        textWrapStyleOf(styles.textWrap || ""),
+                        false,
+                      ),
+                    }
+                  : {}),
+              },
+              onStyleChange,
+              onStylesChange,
+            )
+          }
+          wordBreak={
             isMixedValue(styles.wordBreak)
-              ? null
-              : styles.wordBreak === "keep-all"
+              ? ""
+              : (WORD_BREAK_VALUES.find((v) => v === styles.wordBreak) ?? "")
           }
-          onKeepWordsChange={(on) =>
-            onStyleChange("wordBreak", on ? "keep-all" : "normal")
+          onWordBreakChange={(next) => onStyleChange("wordBreak", next)}
+          overflowWrap={
+            isMixedValue(styles.overflowWrap)
+              ? ""
+              : (OVERFLOW_WRAP_VALUES.find((v) => v === styles.overflowWrap) ??
+                "")
           }
-          resizeMode={resizeMode}
-          onResizeModeChange={setResizeMode}
+          onOverflowWrapChange={(next) => onStyleChange("overflowWrap", next)}
           underlineActive={underlineActive}
           strikethroughActive={strikethroughActive}
           onToggleUnderline={() => toggleTextDecorationLine("underline")}
@@ -886,11 +894,9 @@ export function TypographyProperties({
           truncationToggleDisabled={
             lineClampIsMixed ||
             !onStylesChange ||
-            (!truncationEnabled && resizeMode === "fixed")
+            (!truncationEnabled && fixedSize)
           }
-          truncationLineCountDisabled={
-            !onStylesChange || resizeMode === "fixed"
-          }
+          truncationLineCountDisabled={!onStylesChange || fixedSize}
           onTruncationEnabledChange={(enabled) =>
             applyTextTruncation(enabled, truncationLineCount ?? 1)
           }
@@ -903,7 +909,7 @@ export function TypographyProperties({
       <InspectorGrid className="items-center">
         <div className="col-span-3 min-w-0">
           <FontPicker
-            icon={<IconTypography />}
+            icon={<FontFamilyIcon />}
             googleFonts
             aria-label={t("editPanel.labels.font")}
             value={
@@ -940,7 +946,7 @@ export function TypographyProperties({
       <InspectorGrid className="items-center">
         <div className="min-w-0">
           <FontWeightPicker
-            icon={<IconBold />}
+            icon={<FontBoldIcon />}
             aria-label={t("editPanel.labels.weight")}
             className="w-full"
             value={
@@ -981,7 +987,7 @@ export function TypographyProperties({
           <TokenScrubInput
             label={t("editPanel.labels.size")}
             ariaLabel={t("editPanel.labels.size")}
-            icon={IconTextSize}
+            icon={FontSizeIcon}
             value={
               !fontSizeIsMixed && styles.fontSize
                 ? parseNumericValue(styles.fontSize)
@@ -1058,7 +1064,7 @@ export function TypographyProperties({
               }}
               label={t("editPanel.labels.lineHeight")}
               ariaLabel={t("editPanel.labels.lineHeight")}
-              icon={IconLineHeight}
+              icon={LineHeightIcon}
               value={lineHeightIsMixed ? 0 : lineHeightField.value}
               textValue={lineHeightIsMixed ? undefined : lineHeightField.text}
               unit={lineHeightField.unit}
@@ -1100,7 +1106,7 @@ export function TypographyProperties({
               }}
               label={t("editPanel.labels.tracking")}
               ariaLabel={t("editPanel.labels.tracking")}
-              icon={IconLetterSpacing}
+              icon={LetterSpacingIcon}
               value={letterSpacingIsMixed ? 0 : letterSpacingField.value}
               textValue={
                 letterSpacingIsMixed ? undefined : letterSpacingField.text
@@ -1139,7 +1145,9 @@ export function TypographyProperties({
                 ? "left"
                 : textAlign === "end"
                   ? "right"
-                  : textAlign === "center" || textAlign === "right"
+                  : textAlign === "center" ||
+                      textAlign === "right" ||
+                      textAlign === "justify"
                     ? textAlign
                     : "left"
             }
@@ -1148,17 +1156,22 @@ export function TypographyProperties({
               {
                 value: "left",
                 label: t("editPanel.textAligns.left"),
-                icon: <IconAlignLeft />,
+                icon: <TextAlignLeftIcon />,
               },
               {
                 value: "center",
                 label: t("editPanel.textAligns.center"),
-                icon: <IconAlignCenter />,
+                icon: <TextAlignCenterIcon />,
               },
               {
                 value: "right",
                 label: t("editPanel.textAligns.right"),
-                icon: <IconAlignRight />,
+                icon: <TextAlignRightIcon />,
+              },
+              {
+                value: "justify",
+                label: t("editPanel.textAligns.justify"),
+                icon: <TextAlignJustifyIcon />,
               },
             ]}
           />
@@ -1172,17 +1185,17 @@ export function TypographyProperties({
               {
                 value: "top",
                 label: t("editPanel.typographyDetails.alignTop"),
-                icon: <IconLayoutAlignTop />,
+                icon: <TextAlignTopIcon style={{ translate: "0 2px" }} />,
               },
               {
                 value: "middle",
                 label: t("editPanel.typographyDetails.alignMiddle"),
-                icon: <IconLayoutAlignMiddle />,
+                icon: <TextAlignMiddleIcon />,
               },
               {
                 value: "bottom",
                 label: t("editPanel.typographyDetails.alignBottom"),
-                icon: <IconLayoutAlignBottom />,
+                icon: <TextAlignBottomIcon style={{ translate: "0 -2px" }} />,
               },
             ]}
           />

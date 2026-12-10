@@ -12,7 +12,7 @@ import {
   PropertyValue,
 } from "@agent-native/toolkit/ui/base-ui/property-list";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
-import { IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import { type ComponentProps, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -76,7 +76,7 @@ export function InspectorControlPopoverContent({
               aria-label={t("designEditor.close")}
               onClick={onClose}
             >
-              <IconX />
+              <Cross2Icon />
             </IconButton>
           </>
         }

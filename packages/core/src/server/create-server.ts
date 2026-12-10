@@ -17,6 +17,7 @@ import {
   corsAllowHeadersFor,
   EMBED_TRANSPLANT_HEADER,
   isMcpEmbedCorsOrigin,
+  AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   MCP_EMBED_CORS_ALLOW_HEADERS,
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
@@ -116,6 +117,11 @@ export function createServer(
             allowedOrigin,
           );
           setResponseHeader(event, "Vary", "Origin");
+          setResponseHeader(
+            event,
+            "Access-Control-Expose-Headers",
+            AGENT_NATIVE_CORS_EXPOSE_HEADERS,
+          );
           if (shouldAllowMcpEmbedCredentials(allowedOrigin)) {
             setResponseHeader(
               event,

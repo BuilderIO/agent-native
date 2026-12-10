@@ -16,7 +16,8 @@ import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconApps, IconArtboard, IconPalette } from "@tabler/icons-react";
+import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
+import { IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
   Suspense,
@@ -956,11 +957,11 @@ function CreationModeToggle({
       }}
     >
       <SegmentedControlItem value="design">
-        <IconPalette />
+        <ColorWheelIcon />
         {"Design" /* i18n-ignore compact new-design mode toggle, flag-gated */}
       </SegmentedControlItem>
       <SegmentedControlItem value="app">
-        <IconApps />
+        <ViewGridIcon />
         {
           "Full app" /* i18n-ignore compact new-design mode toggle, flag-gated */
         }

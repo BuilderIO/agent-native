@@ -174,6 +174,7 @@ import {
   corsAllowHeadersFor,
   EMBED_TRANSPLANT_HEADER,
   isMcpEmbedCorsOrigin,
+  AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   MCP_EMBED_CORS_ALLOW_HEADERS,
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
@@ -3908,6 +3909,11 @@ export function createCoreRoutesPlugin(
             event,
             "Access-Control-Allow-Headers",
             corsAllowHeadersFor(requestedHeaders, MCP_EMBED_CORS_ALLOW_HEADERS),
+          );
+          setResponseHeader(
+            event,
+            "Access-Control-Expose-Headers",
+            AGENT_NATIVE_CORS_EXPOSE_HEADERS,
           );
         }),
       );

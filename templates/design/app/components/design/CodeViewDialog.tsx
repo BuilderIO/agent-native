@@ -10,7 +10,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/dialog";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconCode } from "@tabler/icons-react";
+import { CodeIcon } from "@radix-ui/react-icons";
 import { useState } from "react";
 
 interface CodeViewResult {
@@ -33,7 +33,7 @@ export function CodeViewButton({ designId }: { designId: string }) {
         title={t("designEditor.code.menu")}
         onClick={() => setOpen(true)}
       >
-        <IconCode aria-hidden="true" />
+        <CodeIcon aria-hidden="true" />
       </IconButton>
       <CodeViewDialog designId={designId} open={open} onOpenChange={setOpen} />
     </>

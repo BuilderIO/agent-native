@@ -30,6 +30,11 @@ vi.mock("@agent-native/core/server", () => ({
   getRequestUserEmail: () => "author@example.com",
   getRequestUserName: () => "Authenticated Profile Name",
 }));
+vi.mock("../server/lib/document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: vi.fn(),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 vi.mock("./_content-webhooks.js", () => ({
   enqueueCommentWebhooks: vi.fn(async () => 0),
   scheduleContentWebhookDelivery: vi.fn(),

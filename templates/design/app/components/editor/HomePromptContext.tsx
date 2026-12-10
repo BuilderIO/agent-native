@@ -24,13 +24,13 @@ import {
 } from "@agent-native/toolkit/app/chat/composer/index";
 import { COMPOSER_CONTEXT_MAX_BYTES } from "@agent-native/toolkit/composer";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { ColorWheelIcon, FileTextIcon, GlobeIcon } from "@radix-ui/react-icons";
 import {
   DESIGN_BRIEF_LIMIT,
   designBriefSchema,
   type DesignBrief,
 } from "@shared/design-briefs";
 import { parseFigmaFileKey, parseFigmaNodeId } from "@shared/figma-url";
-import { IconPalette, IconWorld } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 
@@ -652,7 +652,7 @@ export function useHomePromptContext({
       id: "design-reference",
       referenceType: "design",
       order: 20,
-      icon: <IconPalette />,
+      icon: <ColorWheelIcon />,
       label: t("homeContext.referenceDesign"),
       intent: "add-context",
       picker: designPicker,
@@ -661,7 +661,7 @@ export function useHomePromptContext({
   menuItems.push({
     id: "website-reference",
     order: 30,
-    icon: <IconWorld />,
+    icon: <GlobeIcon />,
     label: t("homeContext.websiteReferenceMenu"),
     intent: "add-context",
     picker: {

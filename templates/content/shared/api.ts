@@ -1781,6 +1781,7 @@ export interface RefreshContentDatabaseSourceRequest {
   sourceId?: string;
   fullRefresh?: boolean;
   finishBuilderPagination?: boolean;
+  builderContinuationRetry?: boolean;
   expectedBuilderContinuationOffset?: number;
 }
 

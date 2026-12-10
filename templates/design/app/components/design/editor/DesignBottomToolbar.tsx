@@ -18,6 +18,10 @@ import {
   MixIcon,
   Pencil1Icon,
   PlayIcon,
+  SizeIcon,
+  SlashIcon,
+  SquareIcon,
+  StarIcon,
   TextIcon,
 } from "@radix-ui/react-icons";
 import {

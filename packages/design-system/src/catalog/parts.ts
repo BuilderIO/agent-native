@@ -760,7 +760,7 @@ export const PARTS: readonly PartDefinition[] = [
     name: "tabs",
     cssInputs: tabsCssInputs,
     kind: "component",
-    subParts: ["list", "tab", "indicator", "panel"],
+    subParts: ["list", "tab", "tab-close", "indicator", "panel"],
     baseUi: "@base-ui/react/tabs",
     toolkit: "@agent-native/toolkit/ui/base-ui/tabs",
     status: "built",

@@ -15,7 +15,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 import type { ReactNode } from "react";
 
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
@@ -161,7 +161,7 @@ export function renderZoomMenu({
           }
         >
           {zoomLabel}
-          <IconChevronDown />
+          <ChevronDownIcon />
         </TooltipTrigger>
         <ShortcutTooltipContent
           label={t("designEditor.zoom")}

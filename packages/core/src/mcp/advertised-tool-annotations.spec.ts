@@ -6,6 +6,7 @@ import {
   BASELINE_PATH,
   readLegacyBaseline,
 } from "../../../../scripts/guard-no-new-legacy-mcp-hints.js";
+import { catalogContractAppIdsFromEnv } from "../../vitest.template-scope.js";
 import { isMcpReadOnlyTool } from "../action-call-classification.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { loadActionsFromStaticRegistry } from "../server/action-discovery.js";
@@ -14,7 +15,10 @@ import {
   LOAD_TIMEOUT_MS,
   SURFACES,
   baselineSection,
+  catalogBaselineForApps,
+  catalogTemplateScope,
   loadAppCatalogs,
+  templateIdsWithAgentChat,
   withCatalogClient,
   type AppCatalog,
   type SurfaceCatalog,
@@ -180,16 +184,6 @@ function catalogModes(surface: SurfaceCatalog) {
     fullCatalog: boolean;
     env: boolean;
   }>;
-}
-
-function catalogContractAppIdsFromEnv(): string[] | undefined {
-  const raw = process.env.CATALOG_CONTRACT_APPS?.trim();
-  if (!raw) return undefined;
-  const ids = raw
-    .split(",")
-    .map((slug) => slug.trim())
-    .filter(Boolean);
-  return ids.length > 0 ? ids : undefined;
 }
 
 describe("MCP framework runtime boundary", () => {
@@ -445,12 +439,15 @@ function declaredMismatches(): string[] {
 }
 
 describe("MCP destructiveHint contract over each app's real catalog", () => {
-  const scopedAppIds = catalogContractAppIdsFromEnv();
+  const catalogOnly = catalogContractAppIdsFromEnv();
+  const isScoped = catalogTemplateScope.isScoped || catalogOnly !== undefined;
 
   it("builds a catalog that includes the framework tools for every app", () => {
-    const requiredApps = scopedAppIds
-      ? apps.map((app) => app.appId)
-      : ["content", "design", "forms", "mail", "plan", "slides"];
+    const requiredApps = catalogTemplateScope.isScoped
+      ? templateIdsWithAgentChat(catalogOnly)
+      : catalogOnly
+        ? apps.map((app) => app.appId)
+        : ["content", "design", "forms", "mail", "plan", "slides"];
     expect(apps.map((app) => app.appId)).toEqual(
       expect.arrayContaining(requiredApps),
     );
@@ -493,7 +490,7 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("advertises exactly the reviewed hints of every server-provided tool", () => {
-    const minMatches = scopedAppIds ? 0 : 1;
+    const minMatches = isScoped ? 0 : 1;
     for (const [name, hints] of Object.entries(SERVER_DECIDED_TOOLS)) {
       const tools = apps.flatMap((app) =>
         advertisements(app).filter(({ tool }) => tool.name === name),
@@ -507,7 +504,7 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("advertises read-only actions that still write as writes", () => {
-    const minMatches = scopedAppIds ? 0 : 1;
+    const minMatches = isScoped ? 0 : 1;
     for (const name of READ_ONLY_ACTIONS_THAT_WRITE) {
       const served = apps.flatMap((app) =>
         advertisements(app).filter(({ tool }) => tool.name === name),
@@ -562,7 +559,7 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
       }),
     );
     expect(problems).toEqual([]);
-    expect(checked).toBeGreaterThanOrEqual(scopedAppIds ? 0 : 1);
+    expect(checked).toBeGreaterThanOrEqual(isScoped ? 0 : 1);
   });
 
   it("classifies mutating actions from metadata independent of MCP hints", () => {
@@ -664,15 +661,14 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("has a legacy section for every app, plus core, and nothing else", () => {
-    const expectedSections = scopedAppIds
-      ? apps.map((app) => app.appId)
-      : [...apps.map((app) => app.appId), "core"].sort();
-    const actualSections = scopedAppIds
-      ? Object.keys(LEGACY_UNREVIEWED).filter((k) =>
-          expectedSections.includes(k),
-        )
-      : Object.keys(LEGACY_UNREVIEWED).sort();
-    expect(actualSections.sort()).toEqual([...expectedSections].sort());
+    const sections = apps.map((app) => app.appId);
+    if (!catalogOnly || catalogTemplateScope.isScoped) sections.push("core");
+    const baseline = catalogBaselineForApps(
+      LEGACY_UNREVIEWED,
+      sections,
+      isScoped,
+    );
+    expect(Object.keys(baseline).sort()).toEqual(sections.sort());
   });
 
   it("requires every mutating tool outside the legacy baseline to declare destructiveHint", () => {
@@ -695,20 +691,22 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("keeps the legacy baseline limited to tools that are still undeclared", () => {
-    const loadedSections = new Set(apps.map((app) => app.appId));
+    const loadedSections = apps.map((app) => app.appId);
     const undeclared = new Set<string>();
     for (const app of apps) {
       for (const name of undeclaredMutatingTools(app)) {
         undeclared.add(`${baselineSection(app, name)}/${name}`);
       }
     }
-    const stale = Object.entries(LEGACY_UNREVIEWED).flatMap(
-      ([section, names]) => {
-        if (scopedAppIds && !loadedSections.has(section)) return [];
-        return names
-          .filter((name) => !undeclared.has(`${section}/${name}`))
-          .map((name) => `${section}/${name}`);
-      },
+    const baseline = catalogBaselineForApps(
+      LEGACY_UNREVIEWED,
+      loadedSections,
+      isScoped,
+    );
+    const stale = Object.entries(baseline).flatMap(([section, names]) =>
+      names
+        .filter((name) => !undeclared.has(`${section}/${name}`))
+        .map((name) => `${section}/${name}`),
     );
     expect(
       stale,
@@ -717,9 +715,10 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("lists each legacy tool once", () => {
-    const names = Object.entries(LEGACY_UNREVIEWED).flatMap(
-      ([section, sectionNames]) =>
-        sectionNames.map((name) => `${section}/${name}`),
+    const sections = [...apps.map((app) => app.appId), "core"];
+    const baseline = catalogBaselineForApps(LEGACY_UNREVIEWED, sections);
+    const names = Object.entries(baseline).flatMap(([section, sectionNames]) =>
+      sectionNames.map((name) => `${section}/${name}`),
     );
     expect(new Set(names).size).toBe(names.length);
   });

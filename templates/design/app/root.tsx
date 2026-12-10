@@ -38,7 +38,7 @@ import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { PopupSizeProvider } from "@agent-native/toolkit/ui/base-ui/popup-size";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Toaster } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconArrowRight, IconHome, IconTemplate } from "@tabler/icons-react";
+import { ArrowRightIcon, HomeIcon, LayoutIcon } from "@radix-ui/react-icons";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
@@ -214,7 +214,7 @@ function DesignFirstPaintLibrary({
           render={<Link to="/templates" />}
         >
           {messages.home.browseAllTemplates}
-          <IconArrowRight />
+          <ArrowRightIcon />
         </ButtonLink>
       }
       templates={
@@ -256,12 +256,12 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
       {
         label: messages.navigation.home,
         to: "/home",
-        icon: IconHome,
+        icon: HomeIcon,
       },
       {
         label: messages.navigation.templates,
         to: "/templates",
-        icon: IconTemplate,
+        icon: LayoutIcon,
       },
     ],
     templatesLabel: messages.navigation.templates,
