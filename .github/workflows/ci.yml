@@ -1437,11 +1437,12 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell --with-deps chromium
 
-      - name: Build Content for the two-tab convergence lane
+      - name: Build and migrate Content for the convergence lane
         id: convergence-build
         run: |
           docker exec "${{ job.services.postgres.id }}" createdb -U postgres content_convergence
           pnpm --filter content build
+          pnpm --filter content migrate:production
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
 
