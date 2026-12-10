@@ -1,4 +1,9 @@
-import { appPath, expandAllLayers, selectTool } from "./helpers";
+import {
+  appPath,
+  expandAllLayers,
+  selectTool,
+  expectToolArmed,
+} from "./helpers";
 import {
   childrenOf,
   expect,
@@ -142,11 +147,7 @@ async function laidOutSize(app: App, nodeId: string) {
 
 async function draw(app: App, tool: "Rectangle" | "Frame", box: Box) {
   await selectTool(app.page, tool);
-  // oracle-change: an armed shape takes over the Frame group's main button again.
-  const toolbar = app.page.locator("[data-design-bottom-toolbar]");
-  await expect(
-    toolbar.getByRole("button", { name: tool, exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  await expectToolArmed(app.page, tool);
   const start = await app.pagePoint(box.left, box.top);
   const end = await app.pagePoint(box.left + box.width, box.top + box.height);
   await app.page.mouse.move(start.x, start.y);

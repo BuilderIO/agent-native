@@ -397,6 +397,7 @@ export function useDesignEditorView(editor: {
     handleSelectedScreenStyleChange,
     handleSelectedScreenStylesChange,
     canvasBackground,
+    themedCanvasBackground,
     handleCanvasBackgroundChange,
     handleScreenGeometryChange,
     handleScreenHeightModeChange,
@@ -1138,6 +1139,7 @@ export function useDesignEditorView(editor: {
     selectedScreenLayoutGrid,
     onLayoutGridChange: canEditDesign ? handleLayoutGridChange : undefined,
     canvasBackground,
+    canvasBackgroundFallback: themedCanvasBackground,
     onCanvasBackgroundChange: canEditDesign
       ? handleCanvasBackgroundChange
       : undefined,

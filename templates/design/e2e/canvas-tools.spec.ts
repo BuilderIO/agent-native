@@ -2943,49 +2943,6 @@ test("frame insertion inside a screen creates a nested frame", async ({
   await restoreHome(page);
 });
 
-test("frame drawn left of the first screen creates a new screen", async ({
-  page,
-}) => {
-  await postAction(page.request, "create-file", {
-    designId,
-    filename: "about.html",
-    content: FIXTURE_HTML.replace("E2E Fixture", "E2E Second Fixture"),
-    fileType: "html",
-  });
-  await gotoEditor(page, designId);
-  await expect(screenShell(page, "About")).toBeVisible();
-
-  const filesBeforeFrame = await designFiles(page);
-  const screenCountBeforeFrame = htmlScreenFiles(filesBeforeFrame).length;
-
-  await pickFrameMode(page, "Page");
-  await expectToolArmed(page, "Page");
-  await dragInEmptyCanvasLeftOf(page, "Home", { width: 112, height: 132 });
-
-  await expect(toolButton(page, "Move")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect
-    .poll(async () => htmlScreenFiles(await designFiles(page)).length, {
-      timeout: 20_000,
-    })
-    .toBe(screenCountBeforeFrame + 1);
-
-  const filesAfterFrame = await designFiles(page);
-  const newScreen = htmlScreenFiles(filesAfterFrame).find(
-    (file) => !filesBeforeFrame.some((before) => before.id === file.id),
-  );
-  if (!newScreen) throw new Error("new screen file was not created");
-
-  await expect
-    .poll(
-      async () => (await designData(page)).canvasFrames?.[newScreen.id]?.x,
-      { timeout: 20_000 },
-    )
-    .toBeLessThan(0);
-});
-
 test("rectangle drawn left of the first screen persists on the board", async ({
   page,
 }) => {

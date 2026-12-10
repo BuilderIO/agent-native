@@ -365,6 +365,7 @@ interface EditPanelProps {
     next: Partial<LayoutGrid> | null,
   ) => void;
   canvasBackground?: string | null;
+  canvasBackgroundFallback?: string | null;
   onCanvasBackgroundChange?: (value: string, meta?: StyleChangeMeta) => void;
   onScreenGeometryChange?: (
     screenId: string,
@@ -1367,6 +1368,7 @@ function PageProperties({
   onStyleChange,
   onStylesChange,
   canvasBackground,
+  canvasBackgroundFallback,
   onCanvasBackgroundChange,
 }: {
   scope: "canvas" | "document";
@@ -1374,6 +1376,7 @@ function PageProperties({
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
   canvasBackground?: string | null;
+  canvasBackgroundFallback?: string | null;
   onCanvasBackgroundChange?: (value: string, meta?: StyleChangeMeta) => void;
 }) {
   const t = useT();
@@ -1406,7 +1409,7 @@ function PageProperties({
         <PanelSection title={t("editPanel.sections.canvas")}>
           <ColorInput
             label={t("editPanel.labels.background")}
-            value={canvasBackground ?? ""}
+            value={canvasBackground ?? canvasBackgroundFallback ?? ""}
             supportedPaintTypes={["solid", "none"]}
             onChange={(value, meta) => onCanvasBackgroundChange(value, meta)}
             allowDesignHistoryHotkeys
@@ -1931,6 +1934,7 @@ export const EditPanel = memo(function EditPanel({
   selectedScreenLayoutGrid,
   onLayoutGridChange,
   canvasBackground,
+  canvasBackgroundFallback,
   onCanvasBackgroundChange,
   onScreenGeometryChange,
   onScreenHeightModeChange,
@@ -2905,6 +2909,9 @@ export const EditPanel = memo(function EditPanel({
                       onStylesChange={onStylesChange}
                       {...(canvasBackground !== undefined
                         ? { canvasBackground }
+                        : {})}
+                      {...(canvasBackgroundFallback !== undefined
+                        ? { canvasBackgroundFallback }
                         : {})}
                       {...(onCanvasBackgroundChange !== undefined
                         ? { onCanvasBackgroundChange }

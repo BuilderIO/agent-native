@@ -2,7 +2,7 @@ import { type FrameLocator, type Page } from "@playwright/test";
 
 import { PENDING_TEXT_INTERCEPT_CAP_MS } from "../app/components/design/design-canvas/pending-text-edit";
 import { FIXTURE_HTML } from "./global-setup";
-import { appPath, gotoEditor } from "./helpers";
+import { appPath, gotoEditor, expectToolArmed } from "./helpers";
 import { expect, expectOnlyChanged, test, type App } from "./rails";
 
 const MOD = process.platform === "darwin" ? "Meta" : "Control";
@@ -553,12 +553,7 @@ test("board target: undo before the board canvas mounts leaves no node and swall
   await page.keyboard.press(`${MOD}+z`);
   await page.keyboard.press("r");
 
-  // oracle-change: an armed shape takes over the Frame group's main button again.
-  await expect(
-    page
-      .locator("[data-design-bottom-toolbar]")
-      .getByRole("button", { name: "Rectangle", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  await expectToolArmed(page, "Rectangle");
 
   await outlastPendingCreation(app);
   const boardHtml = await fileContent(page, designId, "__board__.html");

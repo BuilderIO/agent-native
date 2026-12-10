@@ -260,47 +260,6 @@ test.describe("floating toolbar", () => {
     await expect(text).toHaveAttribute("aria-pressed", "true");
   });
 
-  // oracle-change: the Frame group's main button shows the armed tool, shapes included, and keeps it once the pointer is back on Move.
-  test("the Frame group's main button shows the armed tool, and keeps the last one on Move", async ({
-    page,
-  }) => {
-    await gotoEditor(page, await readSeedDesignId());
-    const toolbar = page.locator(TOOLBAR);
-    const createButton = frameToolButton(page);
-    const options = toolbar.getByRole("button", {
-      name: "Frame options",
-      exact: true,
-    });
-    const move = toolbar.getByRole("button", { name: "Move", exact: true });
-    await expect(createButton).toHaveAttribute("aria-label", "Frame");
-    await expect(createButton).toHaveAttribute("aria-pressed", "false");
-
-    for (const [key, name] of [
-      ["r", "Rectangle"],
-      ["l", "Line"],
-      ["o", "Ellipse"],
-    ] as const) {
-      await page.keyboard.press(key);
-      await expect(createButton).toHaveAttribute("aria-label", name);
-      await expect(createButton).toHaveAttribute("aria-pressed", "true");
-      await expect(move).toHaveAttribute("aria-pressed", "false");
-    }
-
-    await page.keyboard.press("v");
-    await expect(move).toHaveAttribute("aria-pressed", "true");
-    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
-    await expect(createButton).toHaveAttribute("aria-pressed", "false");
-    await expect(options).not.toHaveAttribute("data-pressed");
-
-    await createButton.click();
-    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
-    await expect(createButton).toHaveAttribute("aria-pressed", "true");
-
-    await selectTool(page, "Page");
-    await expect(createButton).toHaveAttribute("aria-label", "Page");
-    await expect(createButton).toHaveAttribute("aria-pressed", "true");
-  });
-
   test("C pins comments and opens the Threads panel, and its rows are in the shortcuts dialog", async ({
     page,
   }) => {

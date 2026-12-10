@@ -269,6 +269,7 @@ export function useEditorSourceAndSync({
   } = editorCanvasAndScreens;
   const {
     zoom,
+    resolvedTheme,
     initialGenerationChromeLimited,
     selectedCodeLayerNode,
     selectedElementLayerId,
@@ -387,6 +388,8 @@ export function useEditorSourceAndSync({
   const {
     commitOverviewScreenStylesRef,
     handleSelectedScreenStyleChange,
+    canvasBackground,
+    setThemedCanvasBackground,
     selectionColorPreviewHistoryRef,
     selectionColorPickerSessionRef,
     selectionColorScopeIdentity,
@@ -1591,6 +1594,19 @@ export function useEditorSourceAndSync({
   useLayoutEffect(() => {
     selectedLayerTargetsRef.current = selectedLayerTargets;
   }, [selectedLayerTargets]);
+  useEffect(() => {
+    if (canvasBackground) return;
+    const frame = requestAnimationFrame(() => {
+      const probe = document.createElement("span");
+      probe.style.cssText =
+        "position:absolute;visibility:hidden;background-color:var(--surface-canvas)";
+      document.body.append(probe);
+      const painted = window.getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      setThemedCanvasBackground(painted || null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [canvasBackground, resolvedTheme]);
 
   useEffect(() => {
     const pendingLayerId = pendingOverviewLayerSelectionRef.current;

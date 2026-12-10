@@ -1,6 +1,6 @@
 import { type Page } from "@playwright/test";
 
-import { appPath, designFrame, selectTool } from "./helpers";
+import { appPath, designFrame, selectTool, expectToolArmed } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
@@ -524,8 +524,7 @@ test.describe("physical cross-screen auto-layout behavior", () => {
       '[data-design-bottom-toolbar] button[aria-label="Rectangle"]',
     );
     await selectTool(page, "Rectangle");
-    // oracle-change: an armed shape takes over the Frame group's main button again.
-    await expect(rectangleTool).toHaveAttribute("aria-pressed", "true");
+    await expectToolArmed(page, "Rectangle");
     await page.mouse.move(boardPoint.x, boardPoint.y);
     await page.mouse.down();
     await page.mouse.move(boardPoint.x + 100, boardPoint.y + 64, { steps: 8 });

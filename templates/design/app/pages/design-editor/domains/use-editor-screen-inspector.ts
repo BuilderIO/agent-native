@@ -1,5 +1,6 @@
 import { actionErrorMessage } from "@agent-native/core/client/hooks";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { useTheme } from "next-themes";
 import { useState, useCallback, useRef, useMemo } from "react";
 
 import { selectionColorTargets } from "@/components/design/edit-panel/document-colors";
@@ -682,11 +683,15 @@ export function useEditorScreenInspector({
   const [canvasBackgroundDraft, setCanvasBackgroundDraft] = useState<
     string | null
   >(null);
+  const { resolvedTheme: canvasTheme } = useTheme();
   const canvasBackground =
     canvasBackgroundDraft ??
     persistedCanvasBackground ??
-    DEFAULT_CANVAS_BACKGROUND;
-  canvasBackgroundRef.current = canvasBackground;
+    (canvasTheme === "dark" ? null : DEFAULT_CANVAS_BACKGROUND);
+  const [themedCanvasBackground, setThemedCanvasBackground] = useState<
+    string | null
+  >(null);
+  canvasBackgroundRef.current = canvasBackground ?? themedCanvasBackground;
   const handleCanvasBackgroundChange = useCallback(
     (value: string, meta?: { phase?: "preview" | "commit" | "cancel" }) => {
       if (!id || !canEditDesignRef.current) return;
@@ -1431,6 +1436,8 @@ export function useEditorScreenInspector({
     handleSelectedScreenStyleChange,
     handleSelectedScreenStylesChange,
     canvasBackground,
+    themedCanvasBackground,
+    setThemedCanvasBackground,
     handleCanvasBackgroundChange,
     handleScreenGeometryChange,
     handleScreenHeightModeChange,

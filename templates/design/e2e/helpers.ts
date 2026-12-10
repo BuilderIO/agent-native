@@ -528,49 +528,57 @@ export function frameToolButton(page: Page): Locator {
     .first();
 }
 
-/** Toolbar tools that sit in a group's menu, and the group each one is in. */
-const MENU_TOOL_GROUP = {
-  Move: "Move",
-  Hand: "Move",
-  Scale: "Move",
-  Frame: "Frame",
-  Page: "Frame",
-  Rectangle: "Frame",
-  Line: "Frame",
-  Arrow: "Frame",
-  Ellipse: "Frame",
-  Polygon: "Frame",
-  Star: "Frame",
+/** Toolbar tools with a button of their own, and tools reached by keyboard. */
+const TOOLBAR_BUTTON_TOOLS = ["Move", "Hand", "Frame", "Text"] as const;
+const SHORTCUT_TOOLS = {
+  Rectangle: "r",
+  Ellipse: "o",
+  Line: "l",
+  Arrow: "Shift+l",
+  Scale: "k",
 } as const;
-export type ToolbarTool = keyof typeof MENU_TOOL_GROUP | "Text";
+export type ToolbarTool =
+  | (typeof TOOLBAR_BUTTON_TOOLS)[number]
+  | keyof typeof SHORTCUT_TOOLS;
 
 /**
- * Arm a tool the way a user does: Text is a button of its own; every other tool
- * is an item in its group's menu, opened from the chevron. A group's main button
- * only arms the tool used last, so it cannot be relied on to reach a particular
- * one.
+ * Arm a tool the way a user does: Move, Hand, Frame and Text are buttons in the
+ * toolbar; the shapes and Scale are reached by their keyboard shortcut.
  */
 export async function selectTool(page: Page, tool: ToolbarTool): Promise<void> {
-  const toolbar = page.locator("[data-design-bottom-toolbar]");
-  if (tool === "Text") {
-    await toolbar.getByRole("button", { name: "Text", exact: true }).click();
+  if ((TOOLBAR_BUTTON_TOOLS as readonly string[]).includes(tool)) {
+    await page
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: tool, exact: true })
+      .click();
     return;
   }
-  await toolbar
-    .getByRole("button", {
-      name: `${MENU_TOOL_GROUP[tool]} options`,
-      exact: true,
-    })
-    .click();
-  await page.getByRole("menuitem", { name: new RegExp(`^${tool}\\b`) }).click();
-  await expect(page.getByRole("menuitem", { name: tool })).toHaveCount(0);
+  await page.keyboard.press(
+    SHORTCUT_TOOLS[tool as keyof typeof SHORTCUT_TOOLS],
+  );
+}
+
+/** A toolbar tool shows as pressed; a shortcut-only tool leaves every toolbar button unpressed. */
+export async function expectToolArmed(page: Page, tool: string): Promise<void> {
+  const toolbar = page.locator("[data-design-bottom-toolbar]");
+  if ((TOOLBAR_BUTTON_TOOLS as readonly string[]).includes(tool)) {
+    await expect(
+      toolbar.getByRole("button", { name: tool, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    return;
+  }
+  await expect(
+    toolbar.locator('[data-design-toolbar-group] button[aria-pressed="true"]'),
+  ).toHaveCount(0);
 }
 
 export async function pickFrameMode(
   page: Page,
   mode: "Frame" | "Page",
 ): Promise<void> {
-  await selectTool(page, mode);
+  // oracle-change: the toolbar's Frame button is the only way to draw a frame; Page was a menu item that left with the Shapes menu.
+  void mode;
+  await selectTool(page, "Frame");
 }
 
 export async function resetPersistedCanvasState(page: Page): Promise<void> {
