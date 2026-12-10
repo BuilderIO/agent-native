@@ -91,7 +91,9 @@ describe("conversation references", () => {
       },
     ]);
     expect(await searchPeopleReferences("", {} as H3Event)).toHaveLength(20);
-    const [query] = mocks.execute.mock.calls[0];
+    const call = mocks.execute.mock.calls[0];
+    if (!call) throw new Error("expected people search to execute a query");
+    const [query] = call;
     expect(query.args).toEqual(["org-one"]);
     expect(query.sql).toContain("federation_removal_pending_at IS NULL");
     mocks.execute.mockClear();
