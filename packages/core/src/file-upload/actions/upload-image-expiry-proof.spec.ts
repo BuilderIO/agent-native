@@ -26,7 +26,7 @@ vi.mock("../registry.js", () => ({
 import { runUploadReceiptCleanupOnce } from "./upload-image.js";
 
 describe("expired staged upload receipts", () => {
-  it("commits the receipt without deleting the uploaded object", async () => {
+  it("prunes expired receipt metadata without deleting the uploaded object", async () => {
     const now = Date.now();
     const value = {
       expiresAt: now - 1,
@@ -59,10 +59,7 @@ describe("expired staged upload receipts", () => {
       "owner@example.com",
       "file-upload-receipt:report-image",
       value,
-      expect.objectContaining({
-        status: "committed",
-        expiresAt: now + 24 * 60 * 60 * 1000,
-      }),
+      null,
     );
   });
 });
