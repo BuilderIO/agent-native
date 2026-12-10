@@ -73,11 +73,14 @@ describe("first-load request scheduler", () => {
     }
     void scheduled("/assets/chunk.js");
     void scheduled("https://cdn.example.test/_agent-native/x");
-    void scheduled("/_agent-native/events", {
+    void scheduled("/_agent-native/stream", {
       headers: { accept: "text/event-stream" },
     });
+    void scheduled("/_agent-native/poll?since=1");
+    void scheduled("/_agent-native/events?live=1");
+    void scheduled("/_agent-native/agent-chat/runs/latest");
 
-    expect(fetch).toHaveBeenCalledTimes(FIRST_LOAD_MAX_IN_FLIGHT + 3);
+    expect(fetch).toHaveBeenCalledTimes(FIRST_LOAD_MAX_IN_FLIGHT + 6);
   });
 
   it("sends a keepalive write at once and counts it against the cap", async () => {

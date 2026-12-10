@@ -2,7 +2,10 @@ import { frameworkRoutePrefix } from "./api-path.js";
 import { isBackendRequest } from "./backend-fetch.js";
 import { markPassThroughFetch } from "./fetch-transport.js";
 
+declare const __AGENT_NATIVE_FIRST_LOAD_REQUEST_CAP__: boolean | undefined;
+
 export const FIRST_LOAD_MAX_IN_FLIGHT = 4;
+const LONG_LIVED_ROUTES = ["/poll", "/events", "/agent-chat/"];
 export const FIRST_LOAD_SLOT_RELEASE_MS = 6_000;
 export const FIRST_LOAD_QUIET_MS = 1_500;
 export const FIRST_LOAD_MAX_WINDOW_MS = 15_000;
@@ -45,10 +48,13 @@ function isAppServerRequest(
   if (url.origin !== page.origin && !isBackendRequest(input, pageHref)) {
     return false;
   }
-  return (
-    url.pathname.includes(`${frameworkRoutePrefix()}/`) ||
-    url.pathname.includes("/mcp/")
-  );
+  const prefix = frameworkRoutePrefix();
+  const prefixAt = url.pathname.indexOf(`${prefix}/`);
+  if (prefixAt >= 0) {
+    const route = url.pathname.slice(prefixAt + prefix.length);
+    return !LONG_LIVED_ROUTES.some((longLived) => route.startsWith(longLived));
+  }
+  return url.pathname.includes("/mcp/");
 }
 
 export function createFirstLoadRequestScheduler(options: {
@@ -161,6 +167,12 @@ export function createFirstLoadRequestScheduler(options: {
 
 export function ensureFirstLoadRequestScheduler(): void {
   if (installed || typeof window === "undefined") return;
+  if (
+    typeof __AGENT_NATIVE_FIRST_LOAD_REQUEST_CAP__ === "undefined" ||
+    !__AGENT_NATIVE_FIRST_LOAD_REQUEST_CAP__
+  ) {
+    return;
+  }
   if (typeof window.fetch !== "function") return;
   const win = window;
   const pageFetch = win.fetch;
