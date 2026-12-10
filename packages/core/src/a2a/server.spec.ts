@@ -1146,6 +1146,73 @@ describe("mountA2A auth", () => {
     );
   });
 
+  it.each([
+    [true, { requesterEmail: "alice@builder.io", orgId: "org-builder" }],
+    [false, undefined],
+  ] as const)(
+    "grants a chat channel's account member access only for a current member (member: %s)",
+    async (isMember, expected) => {
+      process.env.A2A_SECRET = "shared-global-secret";
+      resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+        orgId: "org-builder",
+        orgDomain: "builder.io",
+      });
+      isOrgMemberForA2AMock.mockResolvedValueOnce(isMember);
+      const token = await new jose.SignJWT({
+        sub: "integration@slack",
+        org_domain: "builder.io",
+        channel_requester: "alice@builder.io",
+      })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuedAt()
+        .setExpirationTime("15m")
+        .sign(new TextEncoder().encode("shared-global-secret"));
+      const handler = await mountedA2AHandler(config);
+      const event = postEvent({ authorization: `Bearer ${token}` });
+
+      const response = await handler(event);
+
+      expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+      expect(event.context.__a2aVerifiedEmail).toBe("integration@slack");
+      expect(event.context.__a2aVerifiedOrgId).toBe("org-builder");
+      expect(event.context.__a2aChannelMember).toEqual(expected);
+      expect(isOrgMemberForA2AMock).toHaveBeenCalledWith(
+        "org-builder",
+        "alice@builder.io",
+        event,
+      );
+    },
+  );
+
+  it("fails closed when the channel requester's membership can't be read", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+    });
+    isOrgMemberForA2AMock.mockRejectedValueOnce(new Error("db down"));
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const token = await new jose.SignJWT({
+      sub: "integration@slack",
+      org_domain: "builder.io",
+      channel_requester: "alice@builder.io",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("15m")
+      .sign(new TextEncoder().encode("shared-global-secret"));
+    const handler = await mountedA2AHandler(config);
+    const event = postEvent({ authorization: `Bearer ${token}` });
+
+    const response = await handler(event);
+    error.mockRestore();
+
+    expect(event._status).toBe(503);
+    expect(response).toMatchObject({ error: { code: -32003 } });
+    expect(event.context.__a2aChannelMember).toBeUndefined();
+    expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+  });
+
   it("downgrades a user JWT when the deployment and organization secrets collide", async () => {
     process.env.A2A_SECRET = "same-secret";
     resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
@@ -2575,6 +2642,45 @@ describe("verifyA2AToken (exported)", () => {
       orgDomain: "builder.io",
       orgId: "org-builder",
     });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("reads the channel requester only for a chat channel's shared account", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const channelToken = await signToken("shared-global-secret", {
+      sub: "integration@slack",
+      org_domain: "builder.io",
+      channel_requester: " Alice@Builder.io ",
+    });
+    const personToken = await signToken("shared-global-secret", {
+      sub: "bob@builder.io",
+      org_domain: "builder.io",
+      channel_requester: "alice@builder.io",
+    });
+    const unboundToken = await signToken("shared-global-secret", {
+      sub: "integration@slack",
+      channel_requester: "alice@builder.io",
+    });
+
+    await expect(verifyA2AToken(channelToken)).resolves.toEqual({
+      email: "integration@slack",
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+      channelRequester: "alice@builder.io",
+    });
+    await expect(verifyA2AToken(personToken)).resolves.toEqual({
+      email: "bob@builder.io",
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+    });
+    await expect(verifyA2AToken(unboundToken)).resolves.not.toHaveProperty(
+      "channelRequester",
+    );
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
