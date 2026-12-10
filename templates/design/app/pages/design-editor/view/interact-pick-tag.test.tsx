@@ -27,6 +27,7 @@ async function render(anchorTop: number) {
         pick={{
           fileId: "home",
           route: null,
+          tag: "div",
           steps: [
             { layerId: "nav", label: "Nav", chainIndex: 2 },
             { layerId: "logo", label: "Logo", chainIndex: 1 },

@@ -149,10 +149,11 @@ describe("Design Select adapter", () => {
     ).toBeNull();
   });
 
-  it("puts the route and code location in a live element's context", () => {
+  it("puts the tag, route and code location in a live element's context", () => {
     const selectable = liveElementSelectable({
       screenId: "file-1",
       route: "/pricing?plan=pro",
+      tag: "button",
       label: "Start free trial",
       layerId: "cta",
       sourceAnchor: { file: "src/pages/Pricing.tsx", line: 42, column: 7 },
@@ -162,6 +163,7 @@ describe("Design Select adapter", () => {
     expect(selectable.getContext()).toContain(
       "Code location: src/pages/Pricing.tsx:42",
     );
+    expect(selectable.getContext()).toContain("Tag: button");
     expect(selectable.getContext()).toContain("Route: /pricing?plan=pro");
   });
 });

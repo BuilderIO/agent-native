@@ -176,12 +176,14 @@ export function designElementSelectable(
 export function liveElementSelectable({
   screenId,
   route,
+  tag,
   label,
   layerId,
   sourceAnchor,
 }: {
   screenId: string;
   route: string | null;
+  tag: string;
   label: string;
   layerId: string;
   sourceAnchor: SourceAnchor | null;
@@ -196,6 +198,7 @@ export function liveElementSelectable({
         `Selected live app element: ${title}`,
         `fileId: ${screenId}`,
         `targetNodeId: ${layerId}`,
+        `Tag: ${tag}`,
         `Route: ${route ?? "unknown"}`,
         sourceAnchor
           ? `Code location: ${sourceAnchor.file}:${sourceAnchor.line}`

@@ -65,6 +65,7 @@ export interface InteractPick {
   steps: InteractPickTagStep[];
   activeLayerId: string;
   selector: string;
+  tag: string;
   anchor: InteractRect;
   route: string | null;
 }
@@ -621,6 +622,7 @@ export function useInteractCapture({
           activeLayerId: picked.layerId,
           selector:
             itemAt(chain, picked.chainIndex)?.selector ?? pickedStep.selector,
+          tag: itemAt(chain, picked.chainIndex)?.tag ?? pickedStep.tag,
           anchor: frameRectToWindow(frame, pickedStep.rect),
           route: routeByScreenRef.current.get(fileId) ?? null,
         });

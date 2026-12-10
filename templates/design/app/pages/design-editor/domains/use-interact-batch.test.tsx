@@ -66,6 +66,7 @@ const PICK: InteractPick = {
   steps: [{ layerId: "title", label: "Hero title", chainIndex: 0 }],
   activeLayerId: "title",
   selector: "#title",
+  tag: "h1",
   anchor: { left: 0, top: 0, width: 10, height: 10 },
   route: null,
 };

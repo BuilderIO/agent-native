@@ -1755,6 +1755,7 @@ export function useEditorLayerActions({
       liveElementSelectable({
         screenId: interactPick.fileId,
         route: interactPick.route,
+        tag: interactPick.tag,
         label,
         layerId: interactPick.activeLayerId,
         sourceAnchor: interactPickAnchor,
