@@ -1,7 +1,9 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
+import { workspacePrivateIconUrl } from "@agent-native/core/client/uploads";
 import { buildSettingsRoute } from "@agent-native/core/navigation";
+import { ResourceIcon } from "@agent-native/toolkit/icons";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import {
   NavigationMenuItem,
@@ -11,12 +13,13 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/navigation-menu";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
-  IconArchive,
-  IconLayoutGrid,
-  IconSettings,
-  IconUsers,
-} from "@tabler/icons-react";
+  ArchiveIcon,
+  GearIcon,
+  PersonIcon,
+  ViewGridIcon,
+} from "@radix-ui/react-icons";
 import { Link, useLocation } from "react-router";
 
 interface TierLimit {
@@ -68,19 +71,19 @@ export function DesignWorkspaceSection() {
   const items = [
     {
       route: "/files",
-      icon: <IconLayoutGrid />,
+      icon: <ViewGridIcon />,
       label: t("navigation.files"),
       active: location.pathname.startsWith("/files"),
     },
     {
       route: "/archive",
-      icon: <IconArchive />,
+      icon: <ArchiveIcon />,
       label: t("navigation.archive"),
       active: location.pathname.startsWith("/archive"),
     },
     {
       route: buildSettingsRoute("org"),
-      icon: <IconSettings />,
+      icon: <GearIcon />,
       label: t("navigation.settings"),
       active: location.pathname.startsWith("/settings"),
     },
@@ -92,10 +95,19 @@ export function DesignWorkspaceSection() {
       <NavigationMenuList aria-label={name}>
         <NavigationMenuItem>
           <NavigationMenuText
-            leading={<IconUsers />}
+            leading={
+              <ResourceIcon
+                value={org.icon}
+                size={16}
+                resolveImageUrl={(image) =>
+                  workspacePrivateIconUrl(org.orgId ?? "", image)
+                }
+                fallback={<PersonIcon />}
+              />
+            }
             trailing={<WorkspacePlanBadge />}
           >
-            {name}
+            <Text weight="strong">{name}</Text>
           </NavigationMenuText>
         </NavigationMenuItem>
         {items.map((item) => (

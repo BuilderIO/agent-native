@@ -16,7 +16,7 @@ import {
   MenuPopup,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { IconCheck, IconChevronDown } from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 
 import { cn } from "@/lib/utils";
 
@@ -106,7 +106,7 @@ export function DesignCollaboratorsMenu({
             />
           ))}
         </span>
-        {hasMultipleCollaborators ? <IconChevronDown /> : null}
+        {hasMultipleCollaborators ? <ChevronDownIcon /> : null}
       </MenuTrigger>
       <MenuPopup size="sm" align="start">
         <MenuGroup>
@@ -140,7 +140,7 @@ export function DesignCollaboratorsMenu({
                     {t("presence.youLabel")}
                   </span>
                 ) : isFollowing ? (
-                  <IconCheck className="text-fg-brand" />
+                  <CheckIcon className="text-fg-brand" />
                 ) : (
                   <span className="type-caption text-fg-muted">
                     {t("presence.follow")}

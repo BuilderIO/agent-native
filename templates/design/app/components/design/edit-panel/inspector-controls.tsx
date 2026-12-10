@@ -1,11 +1,12 @@
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import { ToggleGroup } from "@agent-native/toolkit/ui/base-ui/toggle-group";
 import {
   Tooltip,
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconGripVertical } from "@tabler/icons-react";
+import { DragHandleDots2Icon } from "@radix-ui/react-icons";
 import { useRef, useState, type DragEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -84,14 +85,15 @@ export function SectionIconToggle({
     <Tooltip>
       <TooltipTrigger
         render={
-          <IconButton
+          <Toggle
             type="button"
-            variant={active || mixed ? "soft" : "ghost"}
-            {...(active || mixed ? {} : { color: "gray" as const })}
+            variant={mixed ? "soft" : "ghost"}
+            color={active || mixed ? "accent" : "gray"}
             aria-label={label}
-            aria-pressed={mixed ? "mixed" : active}
+            pressed={!mixed && active}
+            {...(mixed ? { "aria-pressed": "mixed" as const } : {})}
             disabled={disabled}
-            onClick={onClick}
+            onPressedChange={onClick}
           />
         }
       >
@@ -195,7 +197,7 @@ export function RowDragHandle({
         aria-label={label}
         className="cursor-grab opacity-0 group-hover:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
       >
-        <IconGripVertical className="pointer-events-none" />
+        <DragHandleDots2Icon className="pointer-events-none" />
       </IconButton>
       {dropIndicator ? (
         <span

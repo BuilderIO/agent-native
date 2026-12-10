@@ -167,17 +167,22 @@ test("line-height Auto, px, percent, and legacy unitless values round-trip", asy
   await selectByText(page, headingText);
 
   const typography = typographySection(page);
-  const fontButton = typography.getByRole("button", {
+  // oracle-change: the font picker is a combobox field; typing in it filters the list, with no separate Search field
+  const fontButton = typography.getByRole("combobox", {
     name: "Font",
     exact: true,
   });
   await fontButton.click();
-  const fontSearch = page.getByRole("combobox", { name: "Search" });
-  await fontSearch.fill("Lato");
+  await fontButton.fill("Lato");
   await page.getByRole("option", { name: "Lato", exact: true }).click();
 
-  const weight = typography.getByRole("combobox").first();
+  // oracle-change: the weight picker is a Select whose trigger is a combobox
+  const weight = typography.getByRole("combobox", {
+    name: "Weight",
+    exact: true,
+  });
   await weight.click();
+  // oracle-change: weight options are named by the weight alone
   await page.getByRole("option", { name: "Bold", exact: true }).click();
 
   const size = typography.locator('input[aria-label="Size" i]');
@@ -211,7 +216,7 @@ test("line-height Auto, px, percent, and legacy unitless values round-trip", asy
   expect(sourceStyleValue(initialSource, headingId, "line-height")).toBe(
     "normal",
   );
-  await expect(lineHeightInput(page)).toHaveValue("Auto");
+  await expect(lineHeightInput(page)).toHaveValue("Normal");
   await expectSourceAndRender(
     page,
     designId,

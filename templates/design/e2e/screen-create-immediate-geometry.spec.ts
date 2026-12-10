@@ -118,8 +118,10 @@ test("a newly drawn Screen takes immediate W and H commits without moving or rev
       `[data-screen-shell][data-frame-id="${screenId}"] [data-frame-title]`,
     )
     .click();
-  const width = page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ });
-  const height = page.getByRole("textbox", { name: /^H(?: size in pixels)?$/ });
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const width = page.getByRole("combobox", { name: "W size in pixels" });
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const height = page.getByRole("combobox", { name: "H size in pixels" });
   await width.fill("1440");
   await width.press("Enter");
   await height.fill("1024");

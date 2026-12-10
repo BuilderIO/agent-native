@@ -51,10 +51,20 @@ export const CONTENT_SUB_ITEMS = defineLab({
   keywords: "sub-items subitems subtasks parent child nested tree hierarchy",
 });
 
+export const CONTENT_DEPENDENCIES = defineLab({
+  key: "content.dependencies",
+  displayName: "Dependencies",
+  description:
+    "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
+  keywords:
+    "dependencies blocked by blocking blockers depends on waiting tasks",
+});
+
 export const CONTENT_LABS = defineLabs([
   CONTENT_CREATIVE_CONTEXT,
   CONTENT_RULES,
   CONTENT_SUB_ITEMS,
+  CONTENT_DEPENDENCIES,
   CONTENT_SLASH_ADVANCED_CODE,
   CONTENT_SLASH_LAYOUTS,
   CONTENT_SLASH_VISUALS,

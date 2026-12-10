@@ -10,7 +10,7 @@ import {
   Tooltip,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconClipboard, IconSearch } from "@tabler/icons-react";
+import { ClipboardIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { memo, type ReactElement } from "react";
 
 import {
@@ -98,6 +98,7 @@ export function renderLeftSidebar({
   minimalUiToggle,
   leftContentWidth,
   leftSidebarVisible,
+  agentComposerHeader,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -121,6 +122,7 @@ export function renderLeftSidebar({
   minimalUiToggle: ReactElement | null;
   leftContentWidth: number;
   leftSidebarVisible: boolean;
+  agentComposerHeader: ReactElement | null;
 }) {
   const {
     hostEmbeddedEditor,
@@ -179,6 +181,7 @@ export function renderLeftSidebar({
     selectPage,
     handleAddPage,
     handleRenamePage,
+    handleReorderPages,
     handleDeletePage,
   } = editorGenerationAndAccess;
   const { handleTokensApplied } = editorFilesAndSaving;
@@ -190,6 +193,7 @@ export function renderLeftSidebar({
   const { layersPanelRef } = editorExportAndHandoff;
   const {
     designIsEmpty,
+    returningChatGreetingKey,
     chatMessageCount,
     overviewLayerPanelFiles,
     singleBlankScreenLayerPanelFiles,
@@ -206,6 +210,10 @@ export function renderLeftSidebar({
   const { applyingTemplateId, handleFirstRunTemplate } = editorSourceAndSync;
 
   const showFirstRunStart = designIsEmpty && chatMessageCount === 0;
+  const chatGreetingKey =
+    designDataReady && designIsEmpty
+      ? "chat.emptyState"
+      : returningChatGreetingKey;
 
   const disabledPanels = initialGenerationChromeLimited
     ? INITIAL_GENERATION_DISABLED_LEFT_PANELS
@@ -252,12 +260,13 @@ export function renderLeftSidebar({
                         color="gray"
                         className="shrink-0"
                         aria-label={t("designEditor.columnHead.search")}
+                        aria-haspopup="dialog"
                         data-design-column-head-search
                         onClick={openCommandMenu}
                       />
                     }
                   >
-                    <IconSearch />
+                    <MagnifyingGlassIcon />
                   </TooltipTrigger>
                   <ShortcutTooltipContent
                     label={t("designEditor.columnHead.search")}
@@ -336,6 +345,9 @@ export function renderLeftSidebar({
                       ? (pageId, name) => void handleRenamePage(pageId, name)
                       : undefined
                   }
+                  onReorderPages={
+                    canEditDesign ? handleReorderPages : undefined
+                  }
                   onDeletePage={
                     canEditDesign
                       ? (pageId) => void handleDeletePage(pageId)
@@ -372,7 +384,7 @@ export function renderLeftSidebar({
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
                   storageKey={DESIGN_CHAT_STORAGE_KEY}
-                  emptyStateText={t("chat.emptyState")}
+                  emptyStateText={t(chatGreetingKey)}
                   suggestions={designAgentSuggestions}
                   dynamicSuggestions={designAgentSuggestionConfig}
                   scope={designChatScope}
@@ -402,6 +414,7 @@ export function renderLeftSidebar({
                       />
                     ) : null
                   }
+                  composerHeaderSlot={agentComposerHeader}
                   composerSlot={
                     detectedFigmaComposerLink ? (
                       <FigmaLinkComposerBubble
@@ -418,7 +431,7 @@ export function renderLeftSidebar({
                   className="flex min-h-0 flex-1 flex-col items-center justify-center px-5 text-center"
                 >
                   <div className="mb-3 flex size-10 items-center justify-center rounded-control bg-fill-brand-subtle text-fg-brand">
-                    <IconClipboard className="size-5" />
+                    <ClipboardIcon className="size-5" />
                   </div>
                   <p className="type-label text-fg">
                     {t("designEditor.pendingVisualStyles.copyPrompt")}

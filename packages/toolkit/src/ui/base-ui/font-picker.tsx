@@ -2,14 +2,8 @@ import {
   type FontPickerOwnProps,
   fontPickerProps,
 } from "@agent-native/design-system";
-import {
-  IconAdjustmentsHorizontal,
-  IconCheck,
-  IconChevronDown,
-  IconPlus,
-  IconSearch,
-  IconX,
-} from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
+import { IconBackspace } from "@tabler/icons-react";
 import * as React from "react";
 
 import {
@@ -24,7 +18,7 @@ import {
   useFontPreviewPrefetch,
   useWarmWhenIdle,
   warmFontPickerPreviews,
-} from "../../design-tweaks/font-family.js";
+} from "../../design-tweaks/font-picker-support.js";
 import {
   type GoogleFontCatalogState,
   loadGoogleFontCatalog,
@@ -34,25 +28,12 @@ import {
 } from "../../design-tweaks/google-fonts.js";
 import { cn } from "../../utils.js";
 import { isComposingKey } from "../is-composing-key.js";
-import { IconButton } from "./button.js";
 import { Input, InputSlot } from "./input.js";
-import {
-  Menu,
-  MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuTrigger,
-} from "./menu.js";
-import {
-  Popover,
-  PopoverClose,
-  PopoverPopup,
-  PopoverTrigger,
-} from "./popover.js";
+import { Popover, PopoverPopup } from "./popover.js";
 import { splitProps } from "./props.js";
-import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
+import { TokenChip } from "./token-chip.js";
 
-export type { FontPickerSource } from "../../design-tweaks/font-family.js";
+export type { FontPickerSource } from "../../design-tweaks/font-picker-support.js";
 
 export type FontPickerTab = "fonts" | "tokens";
 
@@ -93,28 +74,18 @@ const GENERIC_FAMILIES = new Set([
 export interface FontPickerLabels {
   popup: string;
   mixed: string;
-  fonts: string;
   tokens: string;
-  close: string;
-  search: string;
-  sources: string;
-  allFonts: string;
-  googleFonts: string;
-  inThisDesign: string;
   addFont: string;
   catalogUnavailable: string;
   noFonts: string;
   tokensLoading: string;
   tokensError: string;
   noTokens: string;
+  detach: string;
 }
 
 /** Glyphs for the popup's buttons, the search field and the selected row. */
 export interface FontPickerIcons {
-  close: React.ReactNode;
-  sources: React.ReactNode;
-  addFont: React.ReactNode;
-  search: React.ReactNode;
   check: React.ReactNode;
 }
 
@@ -123,8 +94,8 @@ type DataAttributes = Partial<Record<`data-${string}`, string | undefined>>;
 export interface FontPickerProps
   extends
     Omit<
-      React.ComponentPropsWithoutRef<"button">,
-      "value" | "defaultValue" | "onChange" | "color"
+      React.ComponentPropsWithoutRef<"input">,
+      "value" | "defaultValue" | "onChange" | "color" | "size"
     >,
     FontPickerOwnProps {
   /** The font stack, or `var(--token)` for a font token. */
@@ -136,10 +107,16 @@ export interface FontPickerProps
   mixed?: boolean;
   /** Fonts the document already uses, listed first under "In this design". */
   documentFonts?: readonly string[];
-  /** The Google Fonts catalog; the shared one when omitted. */
+  /** Opt into fetching Google Fonts previews and the shared catalog. Defaults to offline. */
+  googleFonts?: boolean;
+  /** A host-supplied catalog. Searching it never requires remote previews. */
   catalog?: GoogleFontCatalogState;
-  /** The design's font tokens. Without them the popup has no Tokens tab. */
+  /** A leading glyph inside the field, before the font. */
+  icon?: React.ReactNode;
+  /** The design's font tokens. Without them the list has no Tokens group. */
   tokens?: FontPickerTokens;
+  /** Lists Detach first under Tokens while `value` is a token. */
+  onDetach?: () => void;
   /** Adds an "Add font" button that calls this, after the popover closes. */
   onUpload?: () => void;
   /** Disables "Add font" while an upload runs. */
@@ -154,28 +131,18 @@ export interface FontPickerProps
 const DEFAULT_LABELS: FontPickerLabels = {
   popup: "Font",
   mixed: "Mixed",
-  fonts: "Fonts",
   tokens: "Tokens",
-  close: "Close",
-  search: "Search",
-  sources: "Font sources",
-  allFonts: "All fonts",
-  googleFonts: "Google Fonts",
-  inThisDesign: "In this design",
   addFont: "Add font",
   catalogUnavailable: "Couldn't load the full font library.",
   noFonts: "No fonts",
   tokensLoading: "Loading tokens",
   tokensError: "Couldn't load tokens.",
   noTokens: "No font tokens",
+  detach: "Detach token",
 };
 
 const DEFAULT_ICONS: FontPickerIcons = {
-  close: <IconX />,
-  sources: <IconAdjustmentsHorizontal />,
-  addFont: <IconPlus />,
-  search: <IconSearch />,
-  check: <IconCheck />,
+  check: <CheckIcon />,
 };
 
 const DEFAULT_OPTIONS: readonly FontFamilySelectOption[] =
@@ -184,11 +151,17 @@ const DEFAULT_OPTIONS: readonly FontFamilySelectOption[] =
     label: option.label ?? displayFontFamilyName(option.value),
   }));
 
-const ROW_HEIGHT = 24;
+const OFFLINE_CATALOG: GoogleFontCatalogState = { status: "idle" };
+const ROW_HEIGHT = 20;
+const SEPARATOR_HEIGHT = 9;
 const LIST_HEIGHT = 368;
 const POPUP_CLEARANCE = 448 + 8;
 const SCREEN_ROWS = Math.ceil(LIST_HEIGHT / ROW_HEIGHT);
 const OVERSCAN = 4;
+
+type ListRow = FontPickerRow | { kind: "action"; key: string; label: string };
+
+const DETACH_KEY = "detach";
 
 const TOKEN_VALUE = /^var\(\s*(--[\w-]+)\s*(?:,[\s\S]*)?\)$/;
 
@@ -227,19 +200,18 @@ function matchTokens(
 }
 
 /**
- * Picks a font for text. The trigger is a field that names the font; its
- * popover has a Fonts tab, which searches the Google Fonts catalog and the
- * caller's fonts with every name drawn in its own face, and a Tokens tab with
- * the design's font-family tokens. A menu narrows the fonts to one source, and
- * "Add font" hands off to the host's upload. Arrow keys move through the list
- * from the search field and Enter chooses.
+ * Picks a font for text. The field names the font and is a combobox: clicking
+ * it opens one list, the design's font-family tokens under a Tokens heading
+ * and then the fonts, each name drawn in its own face, and typing in the field
+ * filters it. "Add font" hands off to the host's upload. Arrow keys move
+ * through the list and Enter chooses.
  *
  * @import import { FontPicker } from "@agent-native/toolkit/ui/base-ui/font-picker";
  */
-const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
+const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
   (props, ref) => {
     const [
-      attributes,
+      ,
       {
         className,
         value,
@@ -247,8 +219,11 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         options = DEFAULT_OPTIONS,
         mixed = false,
         documentFonts,
+        googleFonts = false,
         catalog,
         tokens,
+        icon,
+        onDetach,
         onUpload,
         uploading = false,
         onOpenChange,
@@ -263,30 +238,29 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     ] = splitProps(fontPickerProps, props);
     const labels = { ...DEFAULT_LABELS, ...labelsProp };
     const icons = { ...DEFAULT_ICONS, ...iconsProp };
-    const popupTheme = popupProps?.["data-app-theme"];
     const [open, setOpen] = React.useState(false);
     const [side, setSide] = React.useState<"bottom" | "left" | "right">(
       "bottom",
     );
-    const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+    const triggerRef = React.useRef<HTMLDivElement | null>(null);
     const setTriggerRef = React.useCallback(
-      (node: HTMLButtonElement | null) => {
+      (node: HTMLDivElement | null) => {
         triggerRef.current = node;
         if (typeof ref === "function") ref(node);
         else if (ref) ref.current = node;
       },
       [ref],
     );
-    const [tab, setTab] = React.useState<FontPickerTab>("fonts");
-    const [source, setSource] = React.useState<FontPickerSource>("all");
+    const source: FontPickerSource = "all";
     const [search, setSearch] = React.useState("");
+    const [typing, setTyping] = React.useState(false);
     const [activeIndex, setActiveIndex] = React.useState(-1);
     const [scrollTop, setScrollTop] = React.useState(0);
     const viewportRef = React.useRef<HTMLDivElement>(null);
-    const searchRef = React.useRef<HTMLInputElement>(null);
     const listId = React.useId();
     const sharedCatalog = useGoogleFontCatalog();
-    const catalogState = catalog ?? sharedCatalog;
+    const catalogState =
+      catalog ?? (googleFonts ? sharedCatalog : OFFLINE_CATALOG);
     const catalogFonts =
       catalogState.status === "ready" ? catalogState.fonts : undefined;
     useGoogleFontPreviewVersion();
@@ -303,7 +277,12 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         displayFontFamilyName(value));
     const selectedKey =
       mixed || selectedVar !== undefined ? "" : firstFamilyKey(value);
-    const activeTab: FontPickerTab = tokens === undefined ? "fonts" : tab;
+    const tokenChip =
+      selectedVar === undefined
+        ? undefined
+        : selectedToken
+          ? displayFontFamilyName(selectedToken.value)
+          : selectedVar.replace(/^--/, "");
 
     const documentFontsKey = (documentFonts ?? []).join("\n");
     const optionsKey = options
@@ -327,42 +306,92 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         ),
       [optionsKey, catalogFonts, documentFontsKey, search, source],
     );
+    const detachable = onDetach !== undefined && selectedVar !== undefined;
     const tokenRows = React.useMemo(
       () =>
         tokens?.status === "ready"
-          ? matchTokens(tokens.tokens, search, catalogState)
+          ? [
+              ...(detachable && !search.trim()
+                ? [
+                    {
+                      kind: "option" as const,
+                      key: DETACH_KEY,
+                      value: DETACH_KEY,
+                      label: labels.detach,
+                      previewFamily: "inherit",
+                    },
+                  ]
+                : []),
+              ...matchTokens(tokens.tokens, search, catalogState),
+            ]
           : [],
-      [tokens, search, catalogState],
+      [tokens, search, catalogState, detachable, labels.detach],
     );
-    const selectedIn = (list: readonly FontPickerRow[], inTab: FontPickerTab) =>
-      list.findIndex((row) =>
-        row.kind !== "option"
-          ? false
-          : inTab === "tokens"
-            ? selectedVar !== undefined && row.value === `var(${selectedVar})`
-            : selectedKey !== "" && firstFamilyKey(row.value) === selectedKey,
-      );
-    const rows: readonly FontPickerRow[] =
-      activeTab === "fonts" ? fontRows : tokenRows;
-    const selectedIndex = selectedIn(rows, activeTab);
+    const rows: readonly ListRow[] = React.useMemo(
+      () => [
+        ...tokenRows,
+        ...(tokenRows.length && fontRows.length
+          ? [{ kind: "header", key: "separator", label: "" } as const]
+          : []),
+        ...fontRows,
+        ...(onUpload
+          ? [
+              {
+                kind: "action",
+                key: "add-font",
+                label: labels.addFont,
+              } as const,
+            ]
+          : []),
+      ],
+      [tokenRows, fontRows, onUpload, labels.addFont],
+    );
+    const selectedIndex = rows.findIndex((row) =>
+      row.kind !== "option"
+        ? false
+        : selectedVar !== undefined
+          ? row.value === `var(${selectedVar})`
+          : selectedKey !== "" &&
+            !row.value.startsWith("var(") &&
+            firstFamilyKey(row.value) === selectedKey,
+    );
 
     const first = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN);
+    const actionIndex = onUpload ? rows.length - 1 : -1;
+    const actionRow = actionIndex >= 0 ? rows[actionIndex] : undefined;
+    const scrollCount = onUpload ? rows.length - 1 : rows.length;
     const last = Math.min(
-      rows.length,
+      scrollCount,
       Math.ceil((scrollTop + LIST_HEIGHT) / ROW_HEIGHT) + OVERSCAN,
     );
     const visibleRows = rows.slice(first, last);
+    const separatorIndex = rows.findIndex((row) => row.kind === "header");
+    const rowTop = (index: number) =>
+      separatorIndex >= 0 && index > separatorIndex
+        ? (index - 1) * ROW_HEIGHT + SEPARATOR_HEIGHT
+        : index * ROW_HEIGHT;
 
+    const previewRows = React.useMemo(
+      () =>
+        rows.map(
+          (row): FontPickerRow =>
+            row.kind === "action"
+              ? { kind: "header", key: row.key, label: row.label }
+              : row,
+        ),
+      [rows],
+    );
     const noteScroll = useFontPreviewPrefetch({
-      open,
-      rows,
+      open: open && googleFonts,
+      rows: previewRows,
       first,
       last,
       search,
       screenRows: SCREEN_ROWS,
     });
 
-    const warm = () =>
+    const warm = () => {
+      if (!googleFonts) return;
       warmFontPickerPreviews({
         options,
         documentFonts: documentFontsKey ? documentFontsKey.split("\n") : [],
@@ -370,17 +399,19 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         screenRows: SCREEN_ROWS,
         ...(catalog !== undefined ? { catalog } : {}),
       });
+    };
     useWarmWhenIdle(warm);
 
     const scrollToIndex = (index: number, center = false) => {
       const viewport = viewportRef.current;
-      if (!viewport) return;
-      const top = index * ROW_HEIGHT;
+      if (!viewport || index === actionIndex) return;
+      const height = viewport.clientHeight || LIST_HEIGHT;
+      const top = rowTop(index);
       let next = viewport.scrollTop;
-      if (center) next = top - (LIST_HEIGHT - ROW_HEIGHT) / 2;
+      if (center) next = top - (height - ROW_HEIGHT) / 2;
       else if (top < next) next = top;
-      else if (top + ROW_HEIGHT > next + LIST_HEIGHT) {
-        next = top + ROW_HEIGHT - LIST_HEIGHT;
+      else if (top + ROW_HEIGHT > next + height) {
+        next = top + ROW_HEIGHT - height;
       }
       next = Math.max(0, next);
       viewport.scrollTop = next;
@@ -388,12 +419,12 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     };
 
     const firstOptionIndex = (
-      list: readonly FontPickerRow[],
+      list: readonly ListRow[],
       from: number,
       step: 1 | -1,
     ) => {
       for (let index = from; index >= 0 && index < list.length; index += step) {
-        if (list[index]?.kind === "option") return index;
+        if (list[index]?.kind !== "header") return index;
       }
       return -1;
     };
@@ -422,30 +453,42 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
       onOpenChange?.(next);
       if (!next) {
         setSearch("");
+        setTyping(false);
         setScrollTop(0);
         return;
       }
-      void loadGoogleFontCatalog();
-      const nextTab: FontPickerTab =
-        selectedVar !== undefined && tokens !== undefined ? "tokens" : "fonts";
-      setTab(nextTab);
-      const list = nextTab === "fonts" ? fontRows : tokenRows;
-      const selected = selectedIn(list, nextTab);
-      const index = selected >= 0 ? selected : firstOptionIndex(list, 0, 1);
+      if (googleFonts && catalog === undefined) void loadGoogleFontCatalog();
+      const index =
+        selectedIndex >= 0 ? selectedIndex : firstOptionIndex(rows, 0, 1);
       setActiveIndex(index);
       requestAnimationFrame(() => scrollToIndex(Math.max(index, 0), true));
     };
 
-    const choose = (nextValue: string) => {
-      onValueChange(nextValue);
+    const choose = (row: ListRow) => {
+      if (row.kind === "header") return;
       changeOpen(false);
+      if (row.kind === "action") onUpload?.();
+      else if (row.value === DETACH_KEY) onDetach?.();
+      else onValueChange(row.value);
     };
 
     const effectiveActive =
       activeIndex === -2 ? firstOptionIndex(rows, 0, 1) : activeIndex;
 
-    const onSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    const onFieldKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
       if (isComposingKey(event)) return;
+      if (!open) {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          changeOpen(true);
+        }
+        return;
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        changeOpen(false);
+        return;
+      }
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         const step = event.key === "ArrowDown" ? 1 : -1;
@@ -462,260 +505,246 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         }
       } else if (event.key === "Enter") {
         const row = effectiveActive >= 0 ? rows.at(effectiveActive) : undefined;
-        if (row?.kind === "option") {
+        if (row && row.kind !== "header") {
           event.preventDefault();
-          choose(row.value);
+          choose(row);
         }
       }
     };
 
     const activeRowId =
-      effectiveActive >= 0 && rows[effectiveActive]?.kind === "option"
+      effectiveActive >= 0 && rows[effectiveActive]?.kind !== "header"
         ? `${listId}-${effectiveActive}`
         : undefined;
 
-    const status = (() => {
-      if (activeTab === "tokens") {
-        if (tokens?.status === "loading") {
-          return { state: "loading", text: labels.tokensLoading } as const;
-        }
-        if (tokens?.status === "error") {
-          return { state: "error", text: labels.tokensError } as const;
-        }
-        if (rows.length === 0) {
-          return { state: "empty", text: labels.noTokens } as const;
-        }
-        return null;
+    const hasOptions = rows.some((row) => row.kind === "option");
+    const notes = [
+      tokens?.status === "loading"
+        ? { state: "loading", text: labels.tokensLoading }
+        : tokens?.status === "error"
+          ? { state: "error", text: labels.tokensError }
+          : null,
+      catalogState.status === "error"
+        ? { state: "error", text: labels.catalogUnavailable }
+        : null,
+    ].filter((note) => note !== null);
+
+    const renderRow = (
+      row: ListRow,
+      index: number,
+      style: React.CSSProperties | undefined,
+    ) => {
+      if (row.kind === "header") {
+        return (
+          <div
+            key={row.key}
+            role="none"
+            className="combobox-separator font-picker-separator"
+            style={style}
+          />
+        );
       }
-      return rows.length === 0
-        ? ({ state: "empty", text: labels.noFonts } as const)
-        : null;
-    })();
+      const selected = index === selectedIndex;
+      return (
+        <div
+          key={row.key}
+          id={`${listId}-${index}`}
+          role="option"
+          aria-selected={selected}
+          data-highlighted={index === effectiveActive ? "" : undefined}
+          data-font-family={
+            row.kind === "option" ? row.font?.family : undefined
+          }
+          data-custom-font-option={
+            row.kind === "option" && row.custom ? "" : undefined
+          }
+          className="combobox-item font-picker-row"
+          style={style}
+          onMouseMove={() => {
+            if (index !== effectiveActive) setActiveIndex(index);
+          }}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => choose(row)}
+        >
+          <span className="combobox-item-indicator">
+            {selected ? icons.check : null}
+          </span>
+          {row.kind === "action" ? (
+            <span className="font-picker-label">{row.label}</span>
+          ) : row.value === DETACH_KEY ? (
+            <>
+              <span className="font-picker-label">{row.label}</span>
+              <IconBackspace aria-hidden className="property-token-shortcut" />
+            </>
+          ) : googleFonts ? (
+            <FontPickerRowLabel
+              row={row}
+              className="font-picker-label"
+              pendingClassName="font-picker-label"
+            />
+          ) : (
+            <span
+              className="font-picker-label"
+              style={{ fontFamily: row.previewFamily ?? row.value }}
+            >
+              {row.label}
+            </span>
+          )}
+        </div>
+      );
+    };
 
     return (
-      <Popover open={open} onOpenChange={changeOpen}>
-        <PopoverTrigger
+      <Popover
+        open={open}
+        onOpenChange={(next, details) => {
+          if (
+            !next &&
+            details.reason === "outside-press" &&
+            triggerRef.current?.contains(details.event.target as Node)
+          ) {
+            details.cancel();
+            return;
+          }
+          changeOpen(next);
+        }}
+      >
+        <div
           ref={setTriggerRef}
-          {...rest}
-          {...attributes}
-          title={rest.title ?? selectedLabel}
-          className={cn("select-trigger font-picker", className)}
-          onPointerEnter={(event) => {
-            onPointerEnter?.(event);
-            warm();
-          }}
-          onPointerDown={(event) => {
-            onPointerDown?.(event);
-            warm();
-          }}
-          onFocus={(event) => {
-            onFocus?.(event);
-            warm();
+          className={cn("font-picker", className)}
+          onClick={() => {
+            if (open) return;
+            changeOpen(true);
+            triggerRef.current?.querySelector("input")?.focus();
           }}
         >
-          <span className="select-value">{selectedLabel}</span>
-          <span className="select-icon" aria-hidden>
-            <IconChevronDown />
-          </span>
-        </PopoverTrigger>
+          <Input
+            {...rest}
+            {...(props.variant !== undefined && { variant: props.variant })}
+            {...(props.color !== undefined && { color: props.color })}
+            {...(props.radius !== undefined && { radius: props.radius })}
+            role="combobox"
+            spellCheck={false}
+            autoComplete="off"
+            aria-expanded={open}
+            aria-controls={open ? listId : undefined}
+            aria-autocomplete="list"
+            aria-activedescendant={open ? activeRowId : undefined}
+            title={rest.title ?? selectedLabel}
+            value={typing ? search : selectedLabel}
+            data-token-chip={tokenChip && !typing ? "" : undefined}
+            onValueChange={(next) => {
+              if (!open) changeOpen(true);
+              setTyping(true);
+              setSearch(next);
+              resetList();
+            }}
+            onPointerEnter={(event) => {
+              onPointerEnter?.(event);
+              warm();
+            }}
+            onPointerDown={(event) => {
+              onPointerDown?.(event);
+              warm();
+            }}
+            onFocus={(event) => {
+              onFocus?.(event);
+              event.currentTarget.select();
+              warm();
+            }}
+            onKeyDown={onFieldKeyDown}
+          >
+            {icon ? (
+              <InputSlot side="left" aria-hidden>
+                {icon}
+              </InputSlot>
+            ) : null}
+            {tokenChip && !typing ? (
+              <InputSlot
+                side="left"
+                className="property-token-chip"
+                aria-hidden
+              >
+                <TokenChip>{tokenChip}</TokenChip>
+              </InputSlot>
+            ) : null}
+            <InputSlot side="right" aria-hidden>
+              <ChevronDownIcon />
+            </InputSlot>
+          </Input>
+        </div>
         <PopoverPopup
           {...popupProps}
           className={cn("font-picker-popup", popupProps?.className)}
+          anchor={triggerRef}
           side={side}
           align="start"
-          sideOffset={8}
+          sideOffset={4}
+          padding="none"
+          width="var(--anchor-width)"
           collisionAvoidance={{
             side: "shift",
             align: "shift",
             fallbackAxisSide: "none",
           }}
           dir={rest.dir}
-          aria-label={labels.popup}
-          initialFocus={searchRef}
+          role="presentation"
+          initialFocus={false}
+          finalFocus={false}
         >
-          <div className="font-picker-header">
-            {tokens === undefined ? (
-              <span />
-            ) : (
-              <SegmentedControl
-                className="font-picker-tabs"
-                aria-label={labels.popup}
-                value={activeTab}
-                onValueChange={(next) => {
-                  setTab(next === "tokens" ? "tokens" : "fonts");
-                  resetList();
-                }}
-              >
-                <SegmentedControlItem value="fonts">
-                  {labels.fonts}
-                </SegmentedControlItem>
-                <SegmentedControlItem value="tokens">
-                  {labels.tokens}
-                </SegmentedControlItem>
-              </SegmentedControl>
-            )}
-            <PopoverClose
-              render={<IconButton variant="ghost" color="gray" />}
-              aria-label={labels.close}
+          {notes.map((note) => (
+            <div
+              key={note.text}
+              role="status"
+              className="combobox-status font-picker-status"
+              data-state={note.state}
             >
-              {icons.close}
-            </PopoverClose>
-          </div>
-          <div className="font-picker-toolbar">
-            <Input
-              ref={searchRef}
-              className="font-picker-search"
-              role="combobox"
-              aria-label={labels.search}
-              aria-expanded
-              aria-controls={listId}
-              aria-autocomplete="list"
-              aria-activedescendant={activeRowId}
-              placeholder={labels.search}
-              value={search}
-              onValueChange={(next) => {
-                setSearch(next);
-                resetList();
-              }}
-              onKeyDown={onSearchKeyDown}
-            >
-              <InputSlot side="left" aria-hidden>
-                {icons.search}
-              </InputSlot>
-            </Input>
-            <div className="font-picker-actions">
-              {activeTab === "fonts" ? (
-                <Menu>
-                  <MenuTrigger
-                    render={<IconButton variant="ghost" color="gray" />}
-                    aria-label={labels.sources}
-                  >
-                    {icons.sources}
-                  </MenuTrigger>
-                  <MenuPopup
-                    align="end"
-                    {...(popupTheme ? { "data-app-theme": popupTheme } : {})}
-                  >
-                    <MenuRadioGroup
-                      value={source}
-                      onValueChange={(next) => {
-                        if (
-                          next === "all" ||
-                          next === "google" ||
-                          next === "design"
-                        ) {
-                          setSource(next);
-                          resetList();
-                        }
-                      }}
-                    >
-                      <MenuRadioItem value="all" indicator="check">
-                        {labels.allFonts}
-                      </MenuRadioItem>
-                      <MenuRadioItem value="google" indicator="check">
-                        {labels.googleFonts}
-                      </MenuRadioItem>
-                      <MenuRadioItem value="design" indicator="check">
-                        {labels.inThisDesign}
-                      </MenuRadioItem>
-                    </MenuRadioGroup>
-                  </MenuPopup>
-                </Menu>
-              ) : null}
-              {onUpload ? (
-                <IconButton
-                  variant="ghost"
-                  color="gray"
-                  aria-label={labels.addFont}
-                  disabled={uploading}
-                  onClick={() => {
-                    changeOpen(false);
-                    onUpload();
-                  }}
-                >
-                  {icons.addFont}
-                </IconButton>
-              ) : null}
+              {note.text}
             </div>
-          </div>
-          {activeTab === "fonts" && catalogState.status === "error" ? (
-            <p role="status" className="font-picker-note">
-              {labels.catalogUnavailable}
-            </p>
-          ) : null}
-          <div
-            ref={viewportRef}
-            id={listId}
-            role="listbox"
-            aria-label={activeTab === "fonts" ? labels.fonts : labels.tokens}
-            className="font-picker-list"
-            onScroll={(event) => {
-              const next = event.currentTarget.scrollTop;
-              noteScroll(next);
-              setScrollTop(next);
-            }}
-          >
-            {status ? (
-              <div
-                role="status"
-                className="font-picker-status"
-                data-state={status.state}
-              >
-                {status.text}
-              </div>
-            ) : (
+          ))}
+          <div className="font-picker-listbox">
+            <div
+              ref={viewportRef}
+              id={listId}
+              role="listbox"
+              aria-label={labels.popup}
+              aria-owns={actionRow ? `${listId}-${actionIndex}` : undefined}
+              tabIndex={0}
+              className="combobox-list font-picker-list"
+              data-size="sm"
+              data-variant="solid"
+              onScroll={(event) => {
+                const next = event.currentTarget.scrollTop;
+                noteScroll(next);
+                setScrollTop(next);
+              }}
+            >
+              {!hasOptions ? (
+                <div className="combobox-empty">
+                  {tokens !== undefined && fontRows.length === 0
+                    ? labels.noTokens
+                    : labels.noFonts}
+                </div>
+              ) : null}
               <div
                 className="font-picker-rows"
-                style={{ height: rows.length * ROW_HEIGHT }}
+                style={{ height: rowTop(scrollCount) }}
               >
                 {visibleRows.map((row, offset) => {
                   const index = first + offset;
-                  const style = { top: index * ROW_HEIGHT };
-                  if (row.kind === "header") {
-                    return (
-                      <div
-                        key={row.key}
-                        role="presentation"
-                        className="font-picker-heading"
-                        style={style}
-                      >
-                        {row.label}
-                      </div>
-                    );
-                  }
-                  const selected = index === selectedIndex;
-                  return (
-                    <div
-                      key={row.key}
-                      id={`${listId}-${index}`}
-                      role="option"
-                      aria-selected={selected}
-                      data-highlighted={
-                        index === effectiveActive ? "" : undefined
-                      }
-                      data-font-family={row.font?.family}
-                      data-custom-font-option={row.custom ? "" : undefined}
-                      className="font-picker-row"
-                      style={style}
-                      onMouseMove={() => {
-                        if (index !== effectiveActive) setActiveIndex(index);
-                      }}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => choose(row.value)}
-                    >
-                      <span className="font-picker-check" aria-hidden>
-                        {selected ? icons.check : null}
-                      </span>
-                      <FontPickerRowLabel
-                        row={row}
-                        className="font-picker-label"
-                        pendingClassName="font-picker-label"
-                      />
-                    </div>
-                  );
+                  return renderRow(row, index, { top: rowTop(index) });
                 })}
               </div>
-            )}
+            </div>
+            {actionRow ? (
+              <div
+                className="combobox-list font-picker-footer"
+                data-size="sm"
+                data-variant="solid"
+              >
+                {renderRow(actionRow, actionIndex, undefined)}
+              </div>
+            ) : null}
           </div>
         </PopoverPopup>
       </Popover>

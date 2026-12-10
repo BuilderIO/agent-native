@@ -9,21 +9,25 @@ import {
   AutocompleteItem,
 } from "@agent-native/toolkit/ui/base-ui/autocomplete";
 
-<Autocomplete
-  aria-label="Search tags"
-  items={["accessibility", "animation", "analytics"]}
->
-  <AutocompleteInput />
-  <AutocompletePopup>
-    <AutocompleteList>
-      {(tag) => (
-        <AutocompleteItem key={tag} value={tag}>
-          {tag}
-        </AutocompleteItem>
-      )}
-    </AutocompleteList>
-  </AutocompletePopup>
-</Autocomplete>;
+export function Example() {
+  return (
+    <Autocomplete
+      aria-label="Search tags"
+      items={["accessibility", "animation", "analytics"]}
+    >
+      <AutocompleteInput />
+      <AutocompletePopup>
+        <AutocompleteList>
+          {(tag) => (
+            <AutocompleteItem key={tag} value={tag}>
+              {tag}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompletePopup>
+    </Autocomplete>
+  );
+}
 ```
 
 ## Suggestions
@@ -31,6 +35,8 @@ import {
 The [remote-search example](?path=/story/components-autocomplete--async-filtering) waits 150 ms after typing and cancels superseded requests.
 
 For grouped suggestions, pass groups with an `items` array. The `filter` callback receives each suggestion. The [grouped search example](?path=/story/components-autocomplete--groups) matches word prefixes in any order.
+
+A result highlighted by the keyboard or pointer follows its item when refreshed results reorder. Use unique primitive values or objects with a stable string or numeric `id` or `value`. Pass `getItemId` when your item uses another identifier. A new query clears the old highlight. A virtualized list can restore a moved result only while that option is mounted.
 
 Use `AutocompleteEmpty` for an empty result set and `AutocompleteStatus` to announce an asynchronous search.
 

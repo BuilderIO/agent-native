@@ -39,12 +39,13 @@ import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { ThreadRowList } from "@agent-native/toolkit/ui/base-ui/thread-row";
 import {
-  IconAdjustmentsHorizontal,
-  IconDots,
-  IconSearch,
-} from "@tabler/icons-react";
+  DotsHorizontalIcon,
+  MagnifyingGlassIcon,
+  MixerHorizontalIcon,
+} from "@radix-ui/react-icons";
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
 
+import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 import { cn } from "@/lib/utils";
 
 import { reviewNodeReference } from "../../../shared/review-node-reference";
@@ -95,6 +96,7 @@ export function ReviewCommentsPanel({
   className,
 }: ReviewCommentsPanelProps) {
   const t = useT();
+  const hideShortcut = useShortcutLabel("shift+c");
   const [search, setSearch] = useState("");
   const [showResolved, setShowResolved] = useState(false);
   const [onlyMine, setOnlyMine] = useState(false);
@@ -293,7 +295,7 @@ export function ReviewCommentsPanel({
           className="min-w-0 flex-1"
         >
           <InputSlot>
-            <IconSearch aria-hidden />
+            <MagnifyingGlassIcon aria-hidden />
           </InputSlot>
         </Input>
         <Menu>
@@ -309,7 +311,7 @@ export function ReviewCommentsPanel({
               />
             }
           >
-            <IconAdjustmentsHorizontal />
+            <MixerHorizontalIcon />
           </MenuTrigger>
           <MenuPopup size="sm" align="end" style={SORT_MENU_STYLE}>
             <MenuRadioGroup
@@ -366,14 +368,14 @@ export function ReviewCommentsPanel({
               />
             }
           >
-            <IconDots />
+            <DotsHorizontalIcon />
           </MenuTrigger>
           <MenuPopup size="sm" align="end" style={MORE_MENU_STYLE}>
             {onHide ? (
               <>
                 <MenuItem
                   onClick={onHide}
-                  trailing={<MenuShortcut>{"⇧C"}</MenuShortcut>}
+                  trailing={<MenuShortcut>{hideShortcut}</MenuShortcut>}
                 >
                   {t("canvasMenu.toggleCommentsHide")}
                 </MenuItem>

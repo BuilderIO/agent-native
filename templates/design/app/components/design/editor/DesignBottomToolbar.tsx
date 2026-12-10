@@ -6,31 +6,32 @@ import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   Toolbar,
   ToolbarSeparator,
+  ToolbarGroup as ButtonGroup,
 } from "@agent-native/toolkit/ui/base-ui/toolbar";
 import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
+  ArrowRightIcon,
+  ChatBubbleIcon,
+  CircleIcon,
+  CursorArrowIcon,
+  FrameIcon,
+  HandIcon,
+  ImageIcon,
+  MagnifyingGlassIcon,
   Pencil1Icon,
   Pencil2Icon,
   PlayIcon,
+  SizeIcon,
+  SlashIcon,
+  SquareIcon,
+  StarIcon,
   TextIcon,
 } from "@radix-ui/react-icons";
 import {
-  IconArrowRight,
-  IconClick,
   IconDevices,
-  IconFrame,
-  IconHandStop,
   IconHexagon,
-  IconLine,
-  IconMessage,
-  IconOval,
-  IconPhoto,
-  IconPointer,
-  IconScale,
   IconScan,
-  IconSquare,
   IconSparkles,
-  IconStar,
 } from "@tabler/icons-react";
 import {
   useCallback,
@@ -48,6 +49,7 @@ import type {
 import {
   DesignModeTab,
   DesignToolbarCompactProvider,
+  DesignToolbarButton,
   DesignToolbarMenuTool,
   DesignToolbarOverflowMenu,
   DesignToolbarTool,
@@ -69,6 +71,7 @@ import {
   getActiveShapeGroupTool,
   getToolbarGroups,
   resolveGroupTool,
+  type CreateGroupTool,
   type FrameGroupTool,
   type PenGroupTool,
   type ToolbarGroupId,
@@ -87,13 +90,20 @@ const STORAGE_SETUP_TOAST_ID = "design-file-storage-setup";
 export const DESIGN_FILE_STORAGE_REQUIRED_EVENT =
   "design:file-storage-required";
 
-export type InteractCaptureTarget = "page" | "visible" | "pick";
+export const INTERACT_CAPTURE_OPTIONS = [
+  ["page", "captureWholePage"],
+  ["visible", "captureVisible"],
+  ["pick", "capturePick"],
+] as const;
+export type InteractCaptureTarget =
+  | (typeof INTERACT_CAPTURE_OPTIONS)[number][0]
+  | "refresh";
 
 /** One tool of a group: its menu row, and the group's main button while it is the one shown. */
 type ToolDescriptor<Tool extends string> = {
   key: Tool;
   label: string;
-  shortcut?: string;
+  shortcut?: string | undefined;
   description?: string;
   disabled?: boolean;
   icon: () => ReactNode;
@@ -109,7 +119,6 @@ type ToolbarGroup = {
   icon: ReactNode;
   primaryShortcut?: string | undefined;
   description?: string | undefined;
-  variantActive?: boolean;
   onClick: () => void;
   options: DesignToolbarOption[];
 };
@@ -397,6 +406,7 @@ export function DesignBottomToolbar({
   onPen,
   onCommentPin,
   canComment,
+  onCommands,
   onAskAgent,
   askAgentActive = false,
   onImage,
@@ -407,6 +417,7 @@ export function DesignBottomToolbar({
   onInteractComment,
   interactCommentActive = false,
   onCapture,
+  refreshFrameName,
   selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
@@ -429,6 +440,7 @@ export function DesignBottomToolbar({
   onCommentPin: () => void;
   /** Comments need a signed-in commenter; a widget's write ticket does not cover them. */
   canComment: boolean;
+  onCommands?: (() => void) | undefined;
   onAskAgent?: (() => void) | undefined;
   askAgentActive?: boolean;
   onImage?: (() => void) | undefined;
@@ -439,6 +451,7 @@ export function DesignBottomToolbar({
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
+  refreshFrameName?: string | null | undefined;
   selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
@@ -455,8 +468,13 @@ export function DesignBottomToolbar({
   const applePlatform = useApplePlatform();
   // Each group's main button keeps the last tool armed, so a second click draws
   // another Rectangle rather than going back to a Frame.
-  const activeFrameTool = getActiveFrameGroupTool(activeTool, frameToolDraws);
-  const activeShapeTool = getActiveShapeGroupTool(activeTool);
+  const activeCreateTool: CreateGroupTool | null =
+    getActiveFrameGroupTool(activeTool, frameToolDraws) ??
+    getActiveShapeGroupTool(activeTool);
+  const lastCreateTool = useLastUsedTool<CreateGroupTool>(
+    activeCreateTool,
+    frameToolDraws,
+  );
   const activePenTool = getActivePenGroupTool(activeTool);
   const lastPenTool = useLastUsedTool<PenGroupTool>(activePenTool, "pen");
   useEffect(() => {
@@ -530,11 +548,11 @@ export function DesignBottomToolbar({
       groupLabel,
       icon:
         armed.tool === "hand" ? (
-          <IconHandStop />
+          <HandIcon />
         ) : armed.tool === "scale" ? (
-          <IconScale />
+          <SizeIcon />
         ) : (
-          <IconPointer />
+          <CursorArrowIcon />
         ),
       primaryShortcut: armed.shortcut,
       description: t(`designEditor.toolHelp.${armed.tool}`),
@@ -548,7 +566,7 @@ export function DesignBottomToolbar({
         {
           key: "move",
           label: t("designEditor.tools.move"),
-          icon: <IconPointer />,
+          icon: <CursorArrowIcon />,
           shortcut: moveShortcut("move"),
           active: activeTool === "move" && mode === "edit",
           onSelect: onMove,
@@ -556,7 +574,7 @@ export function DesignBottomToolbar({
         {
           key: "hand",
           label: t("designEditor.tools.hand"),
-          icon: <IconHandStop />,
+          icon: <HandIcon />,
           shortcut: moveShortcut("hand"),
           active: activeTool === "hand",
           onSelect: onHand,
@@ -564,7 +582,7 @@ export function DesignBottomToolbar({
         {
           key: "scale",
           label: t("designEditor.tools.scale"),
-          icon: <IconScale />,
+          icon: <SizeIcon />,
           shortcut: moveShortcut("scale"),
           active: activeTool === "scale",
           onSelect: onScale,
@@ -574,60 +592,50 @@ export function DesignBottomToolbar({
   })();
 
   const createGroup = ((): ToolbarGroup => {
-    const shapeOption = (
+    const shapeTool = (
       key: ShapeTool,
-      icon: ReactNode,
+      icon: () => ReactNode,
       binding?: string,
-    ): DesignToolbarOption => ({
+    ): ToolDescriptor<CreateGroupTool> => ({
       key,
       label: t(`designEditor.tools.${key}`),
+      shortcut: binding,
+      description: t(`designEditor.toolHelp.${key}`),
       icon,
-      ...(binding ? { shortcut: shortcut(binding) } : {}),
-      active: key === activeShapeTool,
-      onSelect: () => onShape(key),
+      select: () => onShape(key),
     });
-    const selectFrame = () => {
-      onFrameToolDrawsChange("frame");
-      onFrame();
-    };
-    const selectScreen = () => {
-      onFrameToolDrawsChange("screen");
-      onFrame();
-    };
-    return {
+    const frameTool = (
+      key: FrameGroupTool,
+      icon: () => ReactNode,
+      binding?: string,
+    ): ToolDescriptor<CreateGroupTool> => ({
+      key,
+      label: t(`designEditor.tools.${key}`),
+      shortcut: binding,
+      description: t(`designEditor.toolHelp.${key}`),
+      icon,
+      select: () => {
+        onFrameToolDrawsChange(key);
+        onFrame();
+      },
+    });
+    return buildToolVariantGroup<CreateGroupTool>({
       id: "frame",
-      active: activeFrameTool !== null,
-      label: t("designEditor.tools.frame"),
       groupLabel: t("designEditor.tools.frame"),
-      icon: <IconFrame />,
-      primaryShortcut: "F",
-      description: t("designEditor.toolHelp.frame"),
-      variantActive: activeShapeTool !== null,
-      onClick: selectFrame,
-      options: [
-        {
-          key: "frame",
-          label: t("designEditor.tools.frame"),
-          icon: <IconFrame />,
-          shortcut: shortcut("F"),
-          active: activeFrameTool === "frame",
-          onSelect: selectFrame,
-        },
-        {
-          key: "screen",
-          label: t("designEditor.tools.screen"),
-          icon: <IconDevices />,
-          active: activeFrameTool === "screen",
-          onSelect: selectScreen,
-        },
-        shapeOption("rect", <IconSquare />, "r"),
-        shapeOption("ellipse", <IconOval />, "o"),
-        shapeOption("line", <IconLine />, "l"),
-        shapeOption("arrow", <IconArrowRight />, "shift+l"),
-        shapeOption("polygon", <IconHexagon />),
-        shapeOption("star", <IconStar />),
+      active: activeCreateTool,
+      lastUsed: lastCreateTool,
+      shortcutLabel: shortcut,
+      tools: [
+        frameTool("frame", () => <FrameIcon />, "F"),
+        frameTool("screen", () => <IconDevices />),
+        shapeTool("rect", () => <SquareIcon />, "r"),
+        shapeTool("ellipse", () => <CircleIcon />, "o"),
+        shapeTool("line", () => <SlashIcon />, "l"),
+        shapeTool("arrow", () => <ArrowRightIcon />, "shift+l"),
+        shapeTool("polygon", () => <IconHexagon />),
+        shapeTool("star", () => <StarIcon />),
       ],
-    };
+    });
   })();
 
   const textGroup: ToolbarGroup = {
@@ -665,7 +673,7 @@ export function DesignBottomToolbar({
     active: activeTool === "comment" && mode === "comment" && pinMode,
     label: t("designEditor.modes.comment"),
     groupLabel: t("designEditor.modes.comment"),
-    icon: <IconMessage />,
+    icon: <ChatBubbleIcon />,
     primaryShortcut: "C",
     description: t("designEditor.toolHelp.comment"),
     onClick: onCommentPin,
@@ -686,7 +694,6 @@ export function DesignBottomToolbar({
         ? {
             ...group,
             active: false,
-            variantActive: false,
             options: group.options.map((option) => ({
               ...option,
               active: false,
@@ -703,7 +710,6 @@ export function DesignBottomToolbar({
       icon={group.icon}
       optionsLabel={optionsLabel(group.groupLabel)}
       options={group.options}
-      variantActive={group.variantActive ?? false}
       onPrimary={group.onClick}
       primaryShortcut={group.primaryShortcut}
       description={group.description}
@@ -719,7 +725,7 @@ export function DesignBottomToolbar({
       shortcut: group.primaryShortcut
         ? shortcut(group.primaryShortcut)
         : undefined,
-      active: group.active || (group.variantActive ?? false),
+      active: group.active,
       onSelect: group.onClick,
       options: group.options,
     },
@@ -789,7 +795,7 @@ export function DesignBottomToolbar({
       ? toggleItem({
           id: "image",
           label: t("designEditor.imageBar.tool"),
-          icon: <IconPhoto />,
+          icon: <ImageIcon />,
           description: t("designEditor.imageBar.toolHelp"),
           active: imageActive,
           onSelect: onImage,
@@ -801,19 +807,28 @@ export function DesignBottomToolbar({
     if (!onCapture) return null;
     const label = t("designEditor.responsiveInteract.capture");
     const icon = <IconScan />;
-    const options = (
-      [
-        ["page", "captureWholePage"],
-        ["visible", "captureVisible"],
-        ["pick", "capturePick"],
-      ] as const
-    ).map(([target, key]) => ({
-      key: target,
-      label: t(`designEditor.responsiveInteract.${key}`),
-      icon: null,
-      disabled: Boolean(selectCaptureReason),
-      onSelect: () => onCapture(target),
-    }));
+    const options = [
+      ...(refreshFrameName
+        ? [
+            {
+              key: "refresh",
+              label: t("designEditor.responsiveInteract.captureRefresh", {
+                name: refreshFrameName,
+              }),
+              icon: null,
+              disabled: Boolean(selectCaptureReason),
+              onSelect: () => onCapture("refresh"),
+            },
+          ]
+        : []),
+      ...INTERACT_CAPTURE_OPTIONS.map(([target, key]) => ({
+        key: target,
+        label: t(`designEditor.responsiveInteract.${key}`),
+        icon: null,
+        disabled: Boolean(selectCaptureReason),
+        onSelect: () => onCapture(target),
+      })),
+    ];
     return {
       id: "capture",
       node: (
@@ -840,6 +855,31 @@ export function DesignBottomToolbar({
     };
   })();
   const leadingGroups = groups.filter((group) => group.id === "move");
+  const commandsLabel = t("root.searchCommands");
+  const commandsIcon = <MagnifyingGlassIcon aria-hidden="true" />;
+  const commandsItem: FoldableItem | null = onCommands
+    ? {
+        id: "commands",
+        node: (
+          <ButtonGroup key="commands" data-design-toolbar-group="commands">
+            <DesignToolbarButton
+              label={commandsLabel}
+              icon={commandsIcon}
+              shortcut="$mod+k"
+              dialogShortcut={applePlatform ? "Meta+k" : "Control+k"}
+              onClick={onCommands}
+            />
+          </ButtonGroup>
+        ),
+        entry: {
+          key: "commands",
+          label: `${commandsLabel}…`,
+          icon: commandsIcon,
+          shortcut: shortcut("$mod+k"),
+          onSelect: onCommands,
+        },
+      }
+    : null;
   const foldableItems: FoldableItem[] = (
     interact
       ? [
@@ -847,7 +887,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "select",
                 label: t("designEditor.responsiveInteract.selectToEdit"),
-                icon: <IconClick />,
+                icon: <CursorArrowIcon />,
                 binding: "V",
                 description: t(
                   "designEditor.responsiveInteract.selectToEditHint",
@@ -863,7 +903,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "comment",
                 label: t("designEditor.modes.comment"),
-                icon: <IconMessage />,
+                icon: <ChatBubbleIcon />,
                 binding: "C",
                 description: t("designEditor.toolHelp.comment"),
                 disabledReason: selectCaptureReason,
@@ -872,6 +912,7 @@ export function DesignBottomToolbar({
               })
             : null,
           captureItem,
+          commandsItem,
         ]
       : [
           ...groups
@@ -880,6 +921,7 @@ export function DesignBottomToolbar({
           imageItem,
           askAgentItem,
           ...groups.filter((group) => group.id === "comment").map(groupItem),
+          commandsItem,
         ]
   ).filter((item): item is FoldableItem => item !== null);
   const canCompact = interact && Boolean(interactControls);

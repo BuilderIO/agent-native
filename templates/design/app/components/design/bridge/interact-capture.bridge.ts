@@ -1,7 +1,23 @@
+import type {
+  CapturedElement,
+  FrameLocation,
+  SourceAnchor,
+} from "../../../../shared/app-frames";
+import { itemAt } from "../../../../shared/item-at";
 import {
   buildSourceEquivalentSelector,
   resolveSourceEquivalentSelectorResult,
 } from "../../../../shared/source-equivalent-selector";
+import {
+  parseRawModule,
+  TEXT_FROM_DATA_ATTRIBUTE,
+  textInSource,
+} from "./data-bound-text";
+import {
+  elementDebugProvenance,
+  remapReactElementProvenance,
+  type FrameworkDebugProvenance,
+} from "./debug-provenance";
 import {
   serializeRuntimeLayerSnapshot,
   type RuntimeLayerSnapshot,
@@ -22,11 +38,32 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
   var REVIEW_WATCH = "agent-native:interact-review-watch";
+  var PIN_STYLE = "agent-native:interact-pin-style";
+  var PIN_TEXT = "agent-native:interact-pin-text";
+  var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
+  var PIN_CLEAR = "agent-native:interact-pin-clear";
+  var PIN_FOCUS = "agent-native:interact-pin-focus";
+  var PIN_RECTS = "agent-native:interact-pin-rects";
+  var MARK_STYLE = "agent-native:interact-mark-style";
+  var PIN_STYLE_PROPERTIES = [
+    "fontFamily",
+    "fontWeight",
+    "fontSize",
+    "textAlign",
+    "color",
+    "lineHeight",
+    "letterSpacing",
+    "backgroundColor",
+    "borderRadius",
+    "gap",
+  ];
   var NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
   var CAPTURE_ROOT = "data-agent-native-capture-root";
   var OVERLAY = "data-agent-native-interact-capture-overlay";
   var MAX_CHAIN = 64;
   var INLINE_RESOURCE_BUDGET_BYTES = 5_000_000;
+  var SOURCE_MAP_WAIT_MS = 3_000;
+  var STATE_PARAM = "an-state";
 
   var selecting = false;
   var capturing = false;
@@ -37,6 +74,13 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var reviewWatching = false;
   var reviewLayoutFrame = 0;
   var reviewObserver: MutationObserver | null = null;
+  var pins = new Map<
+    string,
+    { el: Element; styles: Record<string, string>; text: string | null }
+  >();
+  var pinRectsFrame = 0;
+  var pinObserver: MutationObserver | null = null;
+  var editing: { pin: string; el: HTMLElement; before: string } | null = null;
 
   function post(message: Record<string, unknown>): void {
     window.parent.postMessage(message, "*");
@@ -109,6 +153,10 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     swallow(event);
     var target = pickTarget(event);
     if (!target) return;
+    pickElement(target);
+  }
+
+  function pickElement(target: Element): void {
     chain = [];
     for (
       var node: Element | null = target;
@@ -135,6 +183,17 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }
 
   function onKeyDown(event: KeyboardEvent): void {
+    if (editing) {
+      if (event.key === "Escape") {
+        swallow(event);
+        editing.el.textContent = editing.before;
+        finishTextEdit(false);
+      } else if (event.key === "Enter" && !event.shiftKey) {
+        swallow(event);
+        finishTextEdit(true);
+      }
+      return;
+    }
     if (event.key !== "Escape") return;
     swallow(event);
     stopSelecting();
@@ -171,6 +230,200 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     marked = next;
     markBox = markBox ?? box("mark");
     onViewportChange();
+    postMarkStyle();
+  }
+
+  function kebab(property: string): string {
+    return property.replace(/[A-Z]/g, function (letter) {
+      return "-" + letter.toLowerCase();
+    });
+  }
+
+  function leafText(el: Element): string | null {
+    if (el.children.length > 0) return null;
+    var text = el.textContent;
+    return text.trim() ? text : null;
+  }
+
+  function postMarkStyle(): void {
+    if (!marked) return;
+    var computed = window.getComputedStyle(marked);
+    var styles: Record<string, string> = {};
+    PIN_STYLE_PROPERTIES.forEach(function (property) {
+      styles[property] = computed.getPropertyValue(kebab(property));
+    });
+    var display = computed.display;
+    post({
+      type: MARK_STYLE,
+      styles: styles,
+      text: leafText(marked),
+      layout: /grid/.test(display)
+        ? "grid"
+        : /flex/.test(display)
+          ? "flex"
+          : "block",
+    });
+  }
+
+  function pinElement(pin: string, selector: unknown): Element | null {
+    var bound = pins.get(pin);
+    if (bound && bound.el.isConnected) return bound.el;
+    if (typeof selector === "string" && selector) {
+      var found: Element | null = null;
+      try {
+        found = document.querySelector(selector);
+      } catch {
+        found = null;
+      }
+      if (found) return found;
+    }
+    return bound ? null : marked;
+  }
+
+  function bindPin(pin: string, el: Element) {
+    var entry = pins.get(pin);
+    if (!entry || entry.el !== el) {
+      entry = { el: el, styles: {}, text: null };
+      pins.set(pin, entry);
+      watchPins();
+    }
+    return entry;
+  }
+
+  function applyPinStyle(
+    pin: string,
+    selector: unknown,
+    styles: unknown,
+  ): void {
+    if (typeof pin !== "string" || !styles || typeof styles !== "object")
+      return;
+    var found = pinElement(pin, selector);
+    if (!(found instanceof HTMLElement)) return;
+    var el: HTMLElement = found;
+    var entry = bindPin(pin, el);
+    Object.entries(styles as Record<string, unknown>).forEach(function ([
+      property,
+      value,
+    ]) {
+      if (PIN_STYLE_PROPERTIES.indexOf(property) === -1) return;
+      var name = kebab(property);
+      if (!(property in entry.styles)) {
+        entry.styles[property] = el.style.getPropertyValue(name);
+      }
+      if (typeof value === "string" && value) {
+        el.style.setProperty(name, value);
+      } else {
+        el.style.setProperty(name, entry.styles[property] ?? "");
+      }
+    });
+    if (el === marked) postMarkStyle();
+    schedulePinRects();
+  }
+
+  function startTextEdit(pin: unknown, selector: unknown): void {
+    if (typeof pin !== "string" || editing) return;
+    var el = pinElement(pin, selector);
+    if (!(el instanceof HTMLElement) || leafText(el) === null) return;
+    var entry = bindPin(pin, el);
+    if (entry.text === null) entry.text = el.textContent;
+    editing = { pin: pin, el: el, before: el.textContent };
+    el.setAttribute("contenteditable", "plaintext-only");
+    el.addEventListener("blur", onEditBlur);
+    el.focus();
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }
+
+  function onEditBlur(): void {
+    finishTextEdit(true);
+  }
+
+  function finishTextEdit(commit: boolean): void {
+    var current = editing;
+    if (!current) return;
+    editing = null;
+    current.el.removeEventListener("blur", onEditBlur);
+    current.el.removeAttribute("contenteditable");
+    window.getSelection()?.removeAllRanges();
+    if (commit) {
+      post({
+        type: PIN_TEXT_RESULT,
+        pin: current.pin,
+        text: current.el.textContent,
+      });
+    }
+    if (current.el === marked) postMarkStyle();
+    schedulePinRects();
+  }
+
+  function clearPins(ids: unknown): void {
+    var wanted = Array.isArray(ids) ? ids : Array.from(pins.keys());
+    wanted.forEach(function (id) {
+      var entry = typeof id === "string" ? pins.get(id) : undefined;
+      if (!entry) return;
+      if (entry.el instanceof HTMLElement) {
+        var el = entry.el;
+        Object.entries(entry.styles).forEach(function ([property, before]) {
+          if (before) el.style.setProperty(kebab(property), before);
+          else el.style.removeProperty(kebab(property));
+        });
+        if (!el.getAttribute("style")) el.removeAttribute("style");
+        if (entry.text !== null) el.textContent = entry.text;
+      }
+      pins.delete(id as string);
+    });
+    if (marked) postMarkStyle();
+    watchPins();
+    schedulePinRects();
+  }
+
+  function focusPin(pin: unknown, selector: unknown): void {
+    if (typeof pin !== "string") return;
+    var el = pinElement(pin, selector);
+    if (!el) return;
+    el.scrollIntoView({ block: "center", inline: "nearest" });
+    pickElement(el);
+  }
+
+  function schedulePinRects(): void {
+    if (pinRectsFrame) return;
+    pinRectsFrame = window.requestAnimationFrame(function () {
+      pinRectsFrame = 0;
+      var rects: Record<string, unknown> = {};
+      pins.forEach(function (entry, id) {
+        rects[id] = entry.el.isConnected ? rectOf(entry.el) : null;
+      });
+      post({ type: PIN_RECTS, rects: rects });
+    });
+  }
+
+  function watchPins(): void {
+    var active = pins.size > 0;
+    if (active === Boolean(pinObserver)) return;
+    if (active) {
+      window.addEventListener("scroll", schedulePinRects, {
+        capture: true,
+        passive: true,
+      });
+      window.addEventListener("resize", schedulePinRects, { passive: true });
+      pinObserver =
+        typeof MutationObserver === "function"
+          ? new MutationObserver(schedulePinRects)
+          : null;
+      pinObserver?.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+      });
+      return;
+    }
+    window.removeEventListener("scroll", schedulePinRects, { capture: true });
+    window.removeEventListener("resize", schedulePinRects);
+    pinObserver?.disconnect();
+    pinObserver = null;
   }
 
   function clearMark(): void {
@@ -200,6 +453,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function stopSelecting(): void {
     if (!selecting) return;
+    finishTextEdit(true);
     selecting = false;
     window.removeEventListener("pointermove", onPointerMove, true);
     window.removeEventListener("click", onClick, true);
@@ -360,19 +614,49 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return found;
   }
 
+  async function locatedElements(): Promise<Record<string, CapturedElement>> {
+    var sources = new Map<string, Element>();
+    document.body.querySelectorAll("*").forEach(function (el, index) {
+      if (!isOverlay(el)) sources.set(String(index), el);
+    });
+    var found = await codeLocations(sources);
+    var byNode = new Map<string, CapturedElement>();
+    Object.entries(found).forEach(function ([index, entry]) {
+      var el = sources.get(index);
+      if (!el) return;
+      var nodeId = nodeIdFor(el);
+      var seen = byNode.get(nodeId);
+      byNode.set(
+        nodeId,
+        seen ? { ...seen, copies: (seen.copies ?? 1) + 1 } : entry,
+      );
+    });
+    return Object.fromEntries(byNode);
+  }
+
   function answerReview(data: Record<string, unknown>): void {
     var correlationId = data.correlationId;
     if (typeof correlationId !== "string" || !correlationId) return;
     if (data.type === "agent-native:review-anchor-at-point") {
       var anchor = reviewAnchorAt(Number(data.x), Number(data.y));
       var selector = anchor ? buildSourceEquivalentSelector(anchor) : "";
-      postReviewReply({
+      var reply = {
         type: "agent-native:review-anchor-at-point-result",
         correlationId: correlationId,
         nodeId: anchor ? nodeIdFor(anchor) : undefined,
         hitSelector: selector || undefined,
         tagName: anchor ? anchor.tagName.toLowerCase() : undefined,
         rect: boxOf(anchor),
+      };
+      if (!anchor || data.withSourceAnchor !== true) {
+        postReviewReply(reply);
+        return;
+      }
+      void codeLocations(new Map([["pin", anchor]])).then(function (found) {
+        var located = itemAt(Object.values(found), 0);
+        postReviewReply(
+          located ? { ...reply, sourceAnchor: located.anchor } : reply,
+        );
       });
       return;
     }
@@ -391,6 +675,16 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         correlationId: correlationId,
         selectorStatus: resolution.status,
         rect: boxOf(element),
+      });
+      return;
+    }
+    if (data.type === "agent-native:review-source-elements") {
+      void locatedElements().then(function (elements) {
+        postReviewReply({
+          type: "agent-native:review-source-elements-result",
+          correlationId: correlationId,
+          elements: elements,
+        });
       });
       return;
     }
@@ -435,10 +729,207 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     post({ type: CAPTURE_RESULT, requestId, ok: false, reason: reason });
   }
 
+  function anchorOf(provenance: FrameworkDebugProvenance): SourceAnchor | null {
+    return provenance.sourceFile && provenance.line
+      ? {
+          file: provenance.sourceFile,
+          line: provenance.line,
+          column: provenance.column ?? 0,
+        }
+      : null;
+  }
+
+  async function codeLocations(
+    sources: Map<string, Element>,
+  ): Promise<Record<string, CapturedElement>> {
+    var found: Record<string, CapturedElement> = {};
+    var remaps: Promise<void>[] = [];
+    var settled = false;
+    sources.forEach(function (el, nodeId) {
+      var provenance = elementDebugProvenance(el);
+      if (provenance.method !== "debug-stack") {
+        var anchor = anchorOf(provenance);
+        if (anchor) found[nodeId] = { anchor: anchor };
+        return;
+      }
+      remaps.push(
+        remapReactElementProvenance(el, provenance).then(function (mapped) {
+          var remapped =
+            mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
+          if (remapped && !settled) found[nodeId] = { anchor: remapped };
+        }),
+      );
+    });
+    await Promise.race([
+      Promise.all(remaps),
+      new Promise(function (resolve) {
+        setTimeout(resolve, SOURCE_MAP_WAIT_MS);
+      }),
+    ]);
+    settled = true;
+    return found;
+  }
+
+  function tokenRefs(
+    declarations: CSSStyleDeclaration,
+  ): Record<string, string> {
+    var found: Record<string, string> = {};
+    Array.from(declarations).forEach(function (property) {
+      var name = /var\(\s*(--(?!_|tw-)[\w-]+)/.exec(
+        declarations.getPropertyValue(property),
+      )?.[1];
+      if (name) found[property] = name;
+    });
+    return found;
+  }
+
+  function collectTokenRules(
+    rules: CSSRuleList,
+    out: { selector: string; refs: Record<string, string> }[],
+  ): void {
+    Array.from(rules).forEach(function (rule) {
+      if (rule instanceof CSSStyleRule) {
+        var refs = tokenRefs(rule.style);
+        if (
+          Object.keys(refs).length &&
+          CSS.supports("selector(" + rule.selectorText + ")")
+        ) {
+          out.push({ selector: rule.selectorText, refs: refs });
+        }
+      } else if (
+        rule instanceof CSSMediaRule &&
+        !window.matchMedia(rule.conditionText).matches
+      ) {
+        return;
+      }
+      if (rule instanceof CSSGroupingRule) {
+        collectTokenRules(rule.cssRules, out);
+      }
+    });
+  }
+
+  function readableTokenRules(): {
+    selector: string;
+    refs: Record<string, string>;
+  }[] {
+    var out: { selector: string; refs: Record<string, string> }[] = [];
+    Array.from(document.styleSheets).forEach(function (sheet) {
+      if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
+        return;
+      }
+      collectTokenRules(sheet.cssRules, out);
+    });
+    return out;
+  }
+
+  function addDesignSystemMarks(
+    elements: Record<string, CapturedElement>,
+    sources: Map<string, Element>,
+  ): void {
+    var rules = readableTokenRules();
+    Object.entries(elements).forEach(function ([nodeId, entry]) {
+      var el = sources.get(nodeId);
+      if (!el) return;
+      var source = el;
+      var variant = source.getAttribute("data-variant");
+      if (variant) entry.variant = variant;
+      var tokens: Record<string, string> = {};
+      rules.forEach(function (rule) {
+        if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
+      });
+      if (source instanceof HTMLElement) {
+        Object.assign(tokens, tokenRefs(source.style));
+      }
+      if (Object.keys(tokens).length) entry.tokens = tokens;
+    });
+  }
+
+  function ownTexts(el: Element): string[] {
+    return Array.from(el.childNodes)
+      .filter(function (node) {
+        return node.nodeType === Node.TEXT_NODE;
+      })
+      .map(function (node) {
+        return (node.textContent ?? "").replace(/\s+/g, " ").trim();
+      })
+      .filter(Boolean);
+  }
+
+  async function readSource(file: string): Promise<string> {
+    var res = await fetch(
+      new URL(
+        (file.charAt(0) === "/" ? "/@fs" + file : "/" + file) + "?raw",
+        window.location.origin,
+      ),
+      { signal: AbortSignal.timeout(SOURCE_MAP_WAIT_MS) },
+    );
+    var source = res.ok ? parseRawModule(await res.text()) : null;
+    if (source === null) throw new Error("source-unreadable");
+    return source;
+  }
+
+  async function addDataBoundMarks(
+    elements: Record<string, CapturedElement>,
+    sources: Map<string, Element>,
+    html: string,
+  ): Promise<string> {
+    var files = new Map<string, Promise<string>>();
+    var stamped = html;
+    await Promise.all(
+      Object.entries(elements).map(async function ([nodeId, entry]) {
+        var el = sources.get(nodeId);
+        var texts = el ? ownTexts(el) : [];
+        if (!texts.length) return;
+        var file = entry.anchor.file;
+        var pending = files.get(file) ?? readSource(file);
+        files.set(file, pending);
+        var [read] = await Promise.allSettled([pending]);
+        if (read.status !== "fulfilled") return;
+        var source = read.value;
+        if (
+          texts.every(function (text) {
+            return textInSource(source, entry.anchor.line, text);
+          })
+        ) {
+          return;
+        }
+        entry.dataBound = ["text"];
+        var anchorKey =
+          file + ":" + entry.anchor.line + ":" + entry.anchor.column;
+        stamped = stamped.replace(
+          NODE_ID_ATTRIBUTE + '="' + nodeId + '"',
+          function (match) {
+            return (
+              match +
+              " " +
+              TEXT_FROM_DATA_ATTRIBUTE +
+              '="' +
+              anchorKey.replace(/&/g, "&amp;").replace(/"/g, "&quot;") +
+              '"'
+            );
+          },
+        );
+      }),
+    );
+    return stamped;
+  }
+
+  function frameLocation(): FrameLocation {
+    var url = new URL(window.location.href);
+    var state = url.searchParams.get(STATE_PARAM);
+    url.searchParams.delete(STATE_PARAM);
+    return {
+      route: url.pathname + url.search + url.hash,
+      ...(state ? { state: state } : {}),
+      width: window.innerWidth,
+    };
+  }
+
   async function capture(
     requestId: number,
     mode: unknown,
     inlineResources: boolean,
+    withCodeLocations: boolean,
   ): Promise<void> {
     if (capturing) {
       captureFailure(requestId, "busy");
@@ -454,6 +945,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       var snapshot: RuntimeLayerSnapshot;
       var partRect: DOMRect | null = null;
       var partNodeId = "";
+      var sources = new Map<string, Element>();
       try {
         part?.setAttribute(CAPTURE_ROOT, "");
         snapshot = serializeRuntimeLayerSnapshot({
@@ -465,6 +957,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
             );
           },
           nodeIdFor: nodeIdFor,
+          decorateClone: withCodeLocations
+            ? function (source, _clone, nodeId) {
+                if (!part || part.contains(source)) sources.set(nodeId, source);
+              }
+            : undefined,
           isBridgeHeadStyle: function () {
             return false;
           },
@@ -488,6 +985,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       };
       var documentHeight = documentScrollHeight();
       var html = snapshot.html;
+      var app = withCodeLocations
+        ? { location: frameLocation(), elements: await codeLocations(sources) }
+        : null;
+      if (app) addDesignSystemMarks(app.elements, sources);
+      if (app) html = await addDataBoundMarks(app.elements, sources, html);
       if (inlineResources) {
         var inlined = await inlineRuntimeSnapshotResources(
           html,
@@ -506,6 +1008,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         html: html,
         viewport: viewport,
         documentHeight: documentHeight,
+        ...(app ? { app: app } : {}),
         ...(partRect
           ? {
               part: {
@@ -532,6 +1035,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       requestId?: unknown;
       mode?: unknown;
       inlineResources?: unknown;
+      codeLocations?: unknown;
+      pin?: unknown;
+      pins?: unknown;
+      selector?: unknown;
+      styles?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
     if (data.type.indexOf("agent-native:review-") === 0) {
@@ -555,9 +1063,30 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       if (typeof data.index === "number") setMark(data.index);
       return;
     }
+    if (data.type === PIN_STYLE) {
+      applyPinStyle(data.pin as string, data.selector, data.styles);
+      return;
+    }
+    if (data.type === PIN_TEXT) {
+      startTextEdit(data.pin, data.selector);
+      return;
+    }
+    if (data.type === PIN_CLEAR) {
+      clearPins(data.pins);
+      return;
+    }
+    if (data.type === PIN_FOCUS) {
+      focusPin(data.pin, data.selector);
+      return;
+    }
     if (data.type === CAPTURE) {
       if (typeof data.requestId !== "number") return;
-      void capture(data.requestId, data.mode, data.inlineResources === true);
+      void capture(
+        data.requestId,
+        data.mode,
+        data.inlineResources === true,
+        data.codeLocations === true,
+      );
     }
   });
 

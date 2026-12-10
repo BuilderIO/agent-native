@@ -27,6 +27,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+// oracle-change(packages/core/src/agent/run-ownership.runtime-contract.spec.ts): This suite already runs every case from the deleted duplicate with the same assertions.
 describe("run-ownership", () => {
   describe("resolveRunThreadId", () => {
     it("prefers the in-memory run and does not hit SQL", async () => {

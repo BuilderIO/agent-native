@@ -23,7 +23,7 @@ import {
   TableMedia,
   TableRow,
 } from "@agent-native/toolkit/ui/base-ui/table";
-import { type ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 import { DesignThumbnail } from "@/components/design/DesignThumbnail";
 import {
@@ -69,6 +69,7 @@ export function DesignRecentTable<T extends DesignRecentTableItem>({
   onIntent,
   presence,
   renderMenu,
+  onItemKeyDown,
 }: {
   items: readonly T[];
   selectedIds: ReadonlySet<string>;
@@ -79,6 +80,7 @@ export function DesignRecentTable<T extends DesignRecentTableItem>({
     | Readonly<Record<string, readonly DesignActivePerson[]>>
     | undefined;
   renderMenu: (targets: T[]) => ReactNode;
+  onItemKeyDown: (targets: T[], event: KeyboardEvent) => void;
 }) {
   const t = useT();
   const { locale } = useLocale();
@@ -110,6 +112,9 @@ export function DesignRecentTable<T extends DesignRecentTableItem>({
                     onPointerEnter={() => onIntent?.(item.id)}
                     onPointerDown={() => onIntent?.(item.id)}
                     onFocus={() => onIntent?.(item.id)}
+                    onKeyDown={(event) =>
+                      onItemKeyDown(targetsFor(item), event)
+                    }
                   />
                 }
               >

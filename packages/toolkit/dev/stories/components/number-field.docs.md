@@ -7,13 +7,19 @@ import {
   NumberFieldIncrement,
 } from "@agent-native/toolkit/ui/base-ui/number-field";
 
-<NumberField aria-label="Seats" defaultValue={4} min={1} max={50} step={1}>
-  <NumberFieldDecrement />
-  <NumberFieldIncrement />
-</NumberField>;
+export function Example() {
+  return (
+    <NumberField aria-label="Seats" defaultValue={4} min={1} max={50} step={1}>
+      <NumberFieldDecrement />
+      <NumberFieldIncrement />
+    </NumberField>
+  );
+}
 ```
 
 Fields display numbers without digit grouping (`1280`) and step in whole numbers by default. Typed decimals round to at most two places on commit. Set `step` for fractional increments or `format` for a different precision. Use `unit="degree"` to display the symbol beside the value, as in `3.86°`.
+
+`className` and `style` target the frame and accept callbacks that receive the current numeric value, including `null` for an empty field. The ref and `render` target the visible input. For example, `render={(props, state) => <input {...props} data-count={state.value} />}` keeps the built-in keyboard controls.
 
 ## Handling changes
 

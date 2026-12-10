@@ -209,8 +209,10 @@ describe("Appearance clip content", () => {
   });
 
   it("shows a Mixed clip state instead of a plausible default", async () => {
-    await render("frame", { overflow: "Mixed" });
+    const onStyleChange = await render("frame", { overflow: "Mixed" });
     expect(toggle()?.getAttribute("aria-pressed")).toBe("mixed");
+    await act(async () => toggle()?.click());
+    expect(onStyleChange).toHaveBeenCalledExactlyOnceWith("overflow", "hidden");
   });
 
   it("does not offer Clip content on a shape or text", async () => {
@@ -267,10 +269,11 @@ describe("Appearance corner radius on boxless text", () => {
       (button) => button.getAttribute("aria-label") === "Independent corners",
     );
 
-  it("hides the radius field and corner toggle for layers without a box", async () => {
+  // oracle-change: a layer without a box keeps the radius field in the grid, disabled, as the design shows
+  it("disables the radius field and corner toggle for layers without a box", async () => {
     await render(true);
-    expect(radiusInput()).toBeNull();
-    expect(cornersToggle()).toBeUndefined();
+    expect(radiusInput()?.disabled).toBe(true);
+    expect(cornersToggle()?.disabled).toBe(true);
   });
 
   it("keeps the radius editable for layers with a box", async () => {
@@ -392,5 +395,57 @@ describe("Appearance corner radius on boxless text", () => {
       "30%",
       expect.objectContaining({ phase: "commit" }),
     );
+  });
+});
+
+describe("Appearance corner radius token binding", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+  });
+
+  afterEach(async () => {
+    await act(async () => root.unmount());
+    container.remove();
+  });
+
+  it("reads a radius token bound on all four corners without a shorthand", async () => {
+    const corner = "var(--radius-md)";
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <AppearanceProperties
+            element={{
+              ...element({
+                borderRadius: "6px",
+                borderTopLeftRadius: "6px",
+                borderTopRightRadius: "6px",
+                borderBottomRightRadius: "6px",
+                borderBottomLeftRadius: "6px",
+              }),
+              inlineStyles: {
+                borderTopLeftRadius: corner,
+                borderTopRightRadius: corner,
+                borderBottomRightRadius: corner,
+                borderBottomLeftRadius: corner,
+              },
+            }}
+            onStyleChange={vi.fn()}
+            hidden={false}
+          />
+        </TooltipProvider>,
+      );
+    });
+    const input = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Corner radius"]',
+    );
+    expect(input?.value).toBe("radius-md");
+    expect(
+      input?.closest(".property-token-combobox")?.hasAttribute("data-bound"),
+    ).toBe(true);
   });
 });

@@ -9,6 +9,7 @@ import {
 import { CanvasContextMenu } from "@/components/design/CanvasContextMenu";
 import { FusionAppBanner } from "@/components/design/FusionAppBanner";
 import { GenerationStatusCard } from "@/components/design/GenerationStatusCard";
+import type { PendingCounts } from "@/components/design/multi-screen/types";
 import { ReadOnlyDesignBanner } from "@/components/design/ReadOnlyDesignBanner";
 import { readSystemClipboard } from "@/lib/design-clipboard";
 import { hasExplicitOverviewZoomCommand as hasExplicitOverviewZoomCommandFromSearchParams } from "@/lib/design-editor-route";
@@ -70,7 +71,9 @@ export function renderEditorCanvasArea({
   leftChromeOverlayInset,
   rightSidebarVisible,
   chromeInsetLeft,
+  pendingCounts,
 }: {
+  pendingCounts: PendingCounts | undefined;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -219,6 +222,7 @@ export function renderEditorCanvasArea({
   } = editorExportAndHandoff;
   const {
     codeLayerOwnerByNodeId,
+    effectiveCodeLayerState,
     canEditSelectedLiveLayer,
     canEditSingleSelectedLiveLayer,
     getSingleSelectedRenamableLayerId,
@@ -238,7 +242,10 @@ export function renderEditorCanvasArea({
     handleToggleHiddenForSelection,
     handleCopyLayerLink,
   } = editorLayerActions;
-  const { handleBooleanSubtractSelection } = editorSourceAndSync;
+  const { handleBooleanSubtractSelection, hotkeys } = editorSourceAndSync;
+  const selectionLocked = selectedLayerIdsState.some((id) =>
+    effectiveCodeLayerState.lockedIds.has(id),
+  );
 
   const activeScreenLayoutGridStep =
     activeFileId && layoutGrids[activeFileId]
@@ -374,11 +381,13 @@ export function renderEditorCanvasArea({
         toggleUiHide: t("canvasMenu.toggleUiHide"),
         toggleCommentsShow: t("canvasMenu.toggleCommentsShow"),
         toggleCommentsHide: t("canvasMenu.toggleCommentsHide"),
-        arrange: t("layersPanel.arrange"),
         transform: t("layersPanel.transform"),
         booleanOperations: t("layersPanel.booleanOperations"),
         subtract: t("layersPanel.subtract"),
         pasteHere: t("layersPanel.pasteHere"),
+        cut: t("designEditor.keyboardShortcuts.commands.cut"),
+        duplicate: t("layersPanel.duplicate"),
+        delete: t("layersPanel.delete"),
         copy: t("layersPanel.copy"),
         pasteToReplace: t("layersPanel.pasteToReplace"),
         bringForward: t("layersPanel.bringForward"),
@@ -449,8 +458,9 @@ export function renderEditorCanvasArea({
       }
       canPasteOver={canEditDesign && hasCanvasClipboard && Boolean(activeFile)}
       canReorder={
+        !selectionLocked &&
         (canEditDesign || canEditSingleSelectedLiveLayer) &&
-        Boolean(selectedElement)
+        (Boolean(selectedElement) || selectedDomLayerIds.length > 0)
       }
       canRename={
         (canEditDesign || canEditSingleSelectedLiveLayer) &&
@@ -543,6 +553,13 @@ export function renderEditorCanvasArea({
       onPasteHere={(details) =>
         void handleContextMenuPaste(details.point ?? undefined)
       }
+      onCut={
+        selectionLocked || !hotkeys.onCut
+          ? undefined
+          : () => void hotkeys.onCut?.()
+      }
+      onDuplicate={hotkeys.onDuplicate}
+      onDelete={selectionLocked ? undefined : hotkeys.onDelete}
       onCopy={handleCopySelection}
       onPaste={() => void handleContextMenuPaste()}
       onPasteOver={handlePasteOverSelection}
@@ -766,6 +783,7 @@ export function renderEditorCanvasArea({
                   overviewScreenContentRenderKey,
                   chromeInsetLeft,
                   chromeInsetRight,
+                  pendingCounts,
                   selectedPenPathNodeId,
                 })}
               </>

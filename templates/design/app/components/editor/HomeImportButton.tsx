@@ -10,10 +10,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconUpload } from "@tabler/icons-react";
+import { UploadIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   MAX_BROWSER_FIG_BYTES,
   validateFigUploadFile,
@@ -134,7 +135,7 @@ export function HomeImportButton() {
       if (!result.id) throw new Error(t("home.failedToCreateDesign"));
       setPendingDesignImport(result.id, { kind: "file", file, prepared });
       prepared = undefined;
-      void navigate(`/design/${result.id}`);
+      openDesignPath(navigate, `/design/${result.id}`);
     } catch (cause) {
       releaseFigImportToast(toastOwner);
       const actionMessage = actionErrorMessage(cause);
@@ -193,7 +194,7 @@ export function HomeImportButton() {
             />
           }
         >
-          <IconUpload />
+          <UploadIcon />
           <span className="design-home-import-label">{t("home.import")}</span>
         </TooltipTrigger>
         <TooltipPopup>{t("home.figmaFile")}</TooltipPopup>

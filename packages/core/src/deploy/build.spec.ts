@@ -246,10 +246,10 @@ describe("nitroServerCodeSplittingGroupsForPreset", () => {
 
     expect(
       config.output?.codeSplitting?.groups.map((group) => group.name("")),
-    ).toEqual(["_libs/drizzle-orm", "agent-native-core"]);
+    ).toEqual(["_libs/drizzle-orm", "server-initial", "agent-native-core"]);
     expect(
       config.output?.codeSplitting?.groups.map((group) => group.debugName),
-    ).toEqual(["drizzle-orm", "agent-native-core"]);
+    ).toEqual(["drizzle-orm", "server-initial", "agent-native-core"]);
   });
 });
 

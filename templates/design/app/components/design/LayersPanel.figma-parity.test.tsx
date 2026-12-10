@@ -1,7 +1,15 @@
 // @vitest-environment happy-dom
 
+import {
+  ColumnsIcon,
+  Component1Icon,
+  FrameIcon,
+  GroupIcon,
+  RowsIcon,
+} from "@radix-ui/react-icons";
 import { act, createRef, type ComponentProps } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -76,9 +84,14 @@ function rowIcon(host: HTMLElement, id: string) {
 
 function iconName(host: HTMLElement, id: string) {
   const svg = rowIcon(host, id).querySelector("svg");
-  return Array.from(svg?.classList ?? []).find(
+  const tabler = Array.from(svg?.classList ?? []).find(
     (name) => name.startsWith("tabler-icon-") && name !== "tabler-icon",
   );
+  return tabler ?? svg?.querySelector("path")?.getAttribute("d") ?? undefined;
+}
+
+function radixPath(Icon: typeof FrameIcon) {
+  return /\sd="([^"]+)"/.exec(renderToStaticMarkup(<Icon />))?.[1];
 }
 
 async function pressKey(
@@ -348,8 +361,8 @@ describe("LayersPanel layer icons", () => {
         },
       ],
     });
-    expect(iconName(host, "row")).toBe("tabler-icon-layout-columns");
-    expect(iconName(host, "stack")).toBe("tabler-icon-layout-rows");
+    expect(iconName(host, "row")).toBe(radixPath(ColumnsIcon));
+    expect(iconName(host, "stack")).toBe(radixPath(RowsIcon));
   });
 
   it("gives frames, groups and real components their own glyphs", async () => {
@@ -357,6 +370,18 @@ describe("LayersPanel layer icons", () => {
       { id: "frame", name: "Card", type: "frame" },
       { id: "group", name: "Group", type: "group" },
       { id: "component", name: "Button", type: "component" },
+      {
+        id: "instance",
+        name: "Button copy",
+        type: "component",
+        selectionTone: "instance",
+      },
+      {
+        id: "variant",
+        name: "Primary button",
+        type: "component",
+        selectionTone: "variant",
+      },
       {
         id: "button",
         name: "Action",
@@ -367,17 +392,20 @@ describe("LayersPanel layer icons", () => {
     ];
     const { host } = await renderPanel({ layers });
 
-    expect(iconName(host, "frame")).toBe("tabler-icon-frame");
-    expect(iconName(host, "group")).toBe("tabler-icon-square-dashed");
-    expect(iconName(host, "component")).toBe("tabler-icon-components");
-    expect(iconName(host, "button")).toBe("tabler-icon-frame");
-    const componentColor = "text-[var(--canvas-component)]";
+    expect(iconName(host, "frame")).toBe(radixPath(FrameIcon));
+    expect(iconName(host, "group")).toBe(radixPath(GroupIcon));
+    expect(iconName(host, "component")).toBe(radixPath(Component1Icon));
+    expect(iconName(host, "button")).toBe(radixPath(FrameIcon));
     expect(
-      rowIcon(host, "component").querySelector("svg")?.getAttribute("class"),
-    ).toContain(componentColor);
+      rowIcon(host, "component").querySelector('[data-tone="component"]'),
+    ).not.toBeNull();
     expect(
-      rowIcon(host, "button").querySelector("svg")?.getAttribute("class"),
-    ).not.toContain(componentColor);
+      rowIcon(host, "instance").querySelector('[data-tone="instance"]'),
+    ).not.toBeNull();
+    expect(
+      rowIcon(host, "variant").querySelector('[data-tone="variant"]'),
+    ).not.toBeNull();
+    expect(rowIcon(host, "button").querySelector("[data-tone]")).toBeNull();
   });
 });
 

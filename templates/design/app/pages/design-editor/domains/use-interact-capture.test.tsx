@@ -31,6 +31,9 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   actionErrorMessage: (error: unknown) =>
     error instanceof Error ? error.message : undefined,
 }));
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => false,
+}));
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
   const { sonnerShapedToast } =
     await import("@/test-support/sonner-shaped-toast");
@@ -160,6 +163,7 @@ async function mount(
   const selectLayer = vi.fn();
   const onRuntimeLayerSnapshot = vi.fn();
   const showComments = vi.fn();
+  const showOnCanvas = vi.fn();
   const latest: { current: Controls | null } = { current: null };
   function Harness() {
     latest.current = useInteractCapture({
@@ -185,6 +189,7 @@ async function mount(
       selectLayer,
       setActiveFileId: vi.fn(),
       onRuntimeLayerSnapshot,
+      showOnCanvas,
     });
     return null;
   }
@@ -195,7 +200,13 @@ async function mount(
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
   );
-  return { latest, selectLayer, onRuntimeLayerSnapshot, showComments };
+  return {
+    latest,
+    selectLayer,
+    onRuntimeLayerSnapshot,
+    showComments,
+    showOnCanvas,
+  };
 }
 
 const RECT = { left: 10, top: 40, width: 100, height: 20 };
@@ -515,7 +526,10 @@ describe("useInteractCapture", () => {
       must(frame.contentWindow, "frame window"),
       "postMessage",
     );
-    mocks.mutateAsync.mockResolvedValue({ filename: "home-capture.html" });
+    mocks.mutateAsync.mockResolvedValue({
+      id: "capture-1",
+      filename: "home-capture.html",
+    });
     const { latest } = await mount({ sourceType: "localhost" });
     await act(async () =>
       fromFrame(frame, { type: INTERACT_READY }, PROXY_ORIGIN),
@@ -627,8 +641,11 @@ describe("useInteractCapture", () => {
       must(frame.contentWindow, "frame window"),
       "postMessage",
     );
-    mocks.mutateAsync.mockResolvedValue({ filename: "home-capture.html" });
-    const { latest } = await mount();
+    mocks.mutateAsync.mockResolvedValue({
+      id: "capture-1",
+      filename: "home-capture.html",
+    });
+    const { latest, showOnCanvas } = await mount();
     await act(async () => must(latest.current, "controls").capture("visible"));
     const request = post.mock.calls.find(
       ([message]) => (message as { type?: string }).type === INTERACT_CAPTURE,
@@ -654,7 +671,20 @@ describe("useInteractCapture", () => {
     );
     expect(mocks.toastSuccess).toHaveBeenCalledWith(
       "designEditor.interactCapture.captured:home-capture.html",
+      {
+        action: {
+          label: "designEditor.interactCapture.showOnCanvas",
+          onClick: expect.any(Function),
+        },
+      },
     );
+    expect(showOnCanvas).not.toHaveBeenCalled();
+    const [, options] = mocks.toastSuccess.mock.calls[0] as [
+      string,
+      { action: { onClick: () => void } },
+    ];
+    act(() => options.action.onClick());
+    expect(showOnCanvas).toHaveBeenCalledExactlyOnceWith("capture-1");
   });
 
   it("captures the top of a page taller than the size cap and says so", async () => {
@@ -663,7 +693,10 @@ describe("useInteractCapture", () => {
       must(frame.contentWindow, "frame window"),
       "postMessage",
     );
-    mocks.mutateAsync.mockResolvedValue({ filename: "home-capture.html" });
+    mocks.mutateAsync.mockResolvedValue({
+      id: "capture-1",
+      filename: "home-capture.html",
+    });
     const { latest } = await mount();
     await act(async () => must(latest.current, "controls").capture("page"));
     const request = capturePosted(post)?.[0];
@@ -685,6 +718,7 @@ describe("useInteractCapture", () => {
     );
     expect(mocks.toastSuccess).toHaveBeenCalledWith(
       `designEditor.interactCapture.capturedPageTop:home-capture.html|${CAPTURE_MAX_DIMENSION_PX.toLocaleString()}|${(31_240).toLocaleString()}`,
+      expect.objectContaining({ action: expect.anything() }),
     );
   });
 
@@ -721,7 +755,10 @@ describe("useInteractCapture", () => {
       must(frame.contentWindow, "frame window"),
       "postMessage",
     );
-    mocks.mutateAsync.mockResolvedValue({ filename: "home-capture.html" });
+    mocks.mutateAsync.mockResolvedValue({
+      id: "capture-1",
+      filename: "home-capture.html",
+    });
     const { latest, selectLayer } = await mount();
     await act(async () => must(latest.current, "controls").capture("pick"));
     expect(must(latest.current, "controls").selectActive).toBe(true);

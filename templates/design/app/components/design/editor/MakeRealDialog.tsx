@@ -31,11 +31,13 @@ import { Link } from "@agent-native/toolkit/ui/base-ui/link";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
-  IconCircleCheck,
-  IconExternalLink,
-  IconRocket,
-} from "@tabler/icons-react";
+  CheckCircledIcon,
+  ExternalLinkIcon,
+  RocketIcon,
+} from "@radix-ui/react-icons";
 import { useEffect, useState } from "react";
+
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 
 export interface DesignMigrationResult {
   branchName?: string;
@@ -73,6 +75,7 @@ export function MakeRealDialog({
   const t = useT();
   const { session } = useSession();
   const canMigrate = isBuilderEmail(session?.email);
+  const anStudioEnabled = useAnStudioEnabled();
 
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [joiningWaitlist, setJoiningWaitlist] = useState(false);
@@ -182,7 +185,7 @@ export function MakeRealDialog({
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
                   <Text color="success">
-                    <IconCircleCheck />
+                    <CheckCircledIcon />
                   </Text>
                   {"You're on the waitlist" /* i18n-ignore */}
                 </DialogTitle>
@@ -200,7 +203,7 @@ export function MakeRealDialog({
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
-                  <IconRocket />
+                  <RocketIcon />
                   {"Make this a real app" /* i18n-ignore */}
                 </DialogTitle>
                 <DialogDescription>
@@ -260,7 +263,7 @@ export function MakeRealDialog({
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <IconRocket />
+                <RocketIcon />
                 {result.cta.label}
               </DialogTitle>
               {result.cta.description ? (
@@ -280,7 +283,7 @@ export function MakeRealDialog({
                   <BuilderConnectPopover flow={builderConnect}>
                     <Button>
                       {result.cta.primaryAction}
-                      <IconExternalLink />
+                      <ExternalLinkIcon />
                     </Button>
                   </BuilderConnectPopover>
                 ) : (
@@ -290,7 +293,7 @@ export function MakeRealDialog({
                     rel="noopener noreferrer"
                   >
                     {result.cta.primaryAction}
-                    <IconExternalLink />
+                    <ExternalLinkIcon />
                   </ButtonLink>
                 )
               ) : null}
@@ -301,7 +304,7 @@ export function MakeRealDialog({
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <Text color="success">
-                  <IconCircleCheck />
+                  <CheckCircledIcon />
                 </Text>
                 {"Migration started" /* i18n-ignore */}
               </DialogTitle>
@@ -321,7 +324,7 @@ export function MakeRealDialog({
                     </DataListItem>
                   </DataList>
                 ) : null}
-                {result.url ? (
+                {result.url && !anStudioEnabled ? (
                   <Link
                     href={withBuilderUtmTrackingParams(result.url, {
                       campaign: "product",
@@ -332,7 +335,7 @@ export function MakeRealDialog({
                     className="inline-flex items-center gap-1"
                   >
                     {"Open in Builder" /* i18n-ignore */}
-                    <IconExternalLink />
+                    <ExternalLinkIcon />
                   </Link>
                 ) : null}
               </div>
@@ -347,7 +350,7 @@ export function MakeRealDialog({
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <IconRocket />
+                <RocketIcon />
                 {"Make this a real app" /* i18n-ignore */}
               </DialogTitle>
               <DialogDescription>

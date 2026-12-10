@@ -17,6 +17,7 @@ import type {
 } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { auditAttribution } from "../audit/attribution.js";
+import { deployedAction } from "../server/lazy-actions.harness.js";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -102,7 +103,7 @@ const executor = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureScriptLedgerTables();
 });
 
@@ -802,6 +803,22 @@ describe("createScriptWriteGate", () => {
 
 describe("recoverScriptWrites", () => {
   const actions = { "save-thing": writeEntry() };
+
+  it("settles a write of an action a deploy build has not loaded yet", async () => {
+    const lazy = {
+      "save-thing": deployedAction("save-thing", writeEntry()),
+    };
+    await leavePending(0, "a");
+    receipts.add("a");
+
+    await expect(
+      recoverScriptWrites({
+        appId: "app-a",
+        actions: lazy,
+        now: T0 + 3 * 60_000,
+      }),
+    ).resolves.toEqual({ settled: 1, unsettled: 0 });
+  });
 
   async function leavePending(seq: number, key: string) {
     const writes = gate();

@@ -719,6 +719,67 @@ it("lets the host resolve drops, vetoing and marking them with the Alt key", () 
   expect(onDropTargetChange).toHaveBeenLastCalledWith(null);
 });
 
+it("routes keyboard and row actions through the host move policy and retains focus", () => {
+  const onMove = vi.fn();
+  const onItemsChange = vi.fn();
+  const tree = (allowed: boolean) => (
+    <LayerTree
+      {...props}
+      onItemsChange={onItemsChange}
+      onMove={onMove}
+      canMove={({ placement }) => allowed && placement === "inside"}
+      renderActions={(item, commands) => (
+        <button
+          type="button"
+          disabled={!commands.canMove("in")}
+          onClick={() => commands.move("in")}
+        >
+          Indent {item.name}
+        </button>
+      )}
+    />
+  );
+  const { rerender } = render(tree(false));
+  const footer = screen.getByRole("treeitem", { name: "Footer" });
+  const indent = screen.getByRole<HTMLButtonElement>("button", {
+    name: "Indent Footer",
+  });
+  footer.scrollIntoView = vi.fn();
+  act(() => footer.focus());
+  fireEvent.keyDown(footer, { key: "ArrowRight", altKey: true });
+  expect(indent.disabled).toBe(true);
+  expect(onMove).not.toHaveBeenCalled();
+  expect(
+    screen
+      .getByRole("treeitem", { name: "Page" })
+      .getAttribute("aria-expanded"),
+  ).toBe("false");
+  rerender(tree(true));
+  expect(indent.disabled).toBe(false);
+  fireEvent.keyDown(footer, { key: "ArrowUp", altKey: true });
+  expect(onMove).not.toHaveBeenCalled();
+  fireEvent.keyDown(footer, { key: "ArrowRight", altKey: true });
+  const intent = {
+    ids: ["footer"],
+    targetId: "page",
+    placement: "inside",
+    duplicate: false,
+  };
+  expect(onMove).toHaveBeenCalledExactlyOnceWith(intent);
+  expect(document.activeElement).toBe(footer);
+  expect(
+    screen
+      .getByRole("treeitem", { name: "Page" })
+      .getAttribute("aria-expanded"),
+  ).toBe("true");
+  act(() => indent.focus());
+  fireEvent.click(indent);
+  expect(onMove).toHaveBeenCalledTimes(2);
+  expect(onMove).toHaveBeenLastCalledWith(intent);
+  expect(document.activeElement).toBe(footer);
+  expect(onItemsChange).not.toHaveBeenCalled();
+});
+
 it("reports the dragged ids so the host can set a drag image", () => {
   const onItemDragStart = vi.fn();
   render(

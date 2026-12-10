@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { waitForEditorBoot } from "./editor-boot";
 import {
   appPath,
+  frameToolButton,
   gotoEditor,
   readSeedDesignId,
   resetPersistedCanvasState,
@@ -106,6 +107,7 @@ test.describe("floating toolbar", () => {
     "image",
     "ask-agent",
     "comment",
+    "commands",
   ];
 
   test("at 1024px the toolbar stays one row and folds what does not fit into More tools", async ({
@@ -165,7 +167,7 @@ test.describe("floating toolbar", () => {
 
   // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so the toolbar no longer has zero agent controls.
   // oracle-change: shapes live in the Frame options menu and Image is a button of its own, so there is no Shapes group.
-  test("offers Move, Frame, Text, Pen, Image, Ask agent and Comment, each with the menu it needs", async ({
+  test("offers the editor tools and command search, each with the menu it needs", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
@@ -194,6 +196,52 @@ test.describe("floating toolbar", () => {
     }
   });
 
+  test("toolbar search and the command shortcut both change the active tool", async ({
+    page,
+  }) => {
+    await gotoEditor(page, await readSeedDesignId());
+    const toolbar = page.locator(TOOLBAR);
+    const search = toolbar.getByRole("button", {
+      name: "Search commands",
+      exact: true,
+    });
+    await expect(search).toHaveAttribute("aria-haspopup", "dialog");
+    await expect(search).not.toHaveAttribute("aria-pressed");
+    await search.focus();
+    await search.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Search commands" });
+    const input = dialog.getByRole("combobox");
+    await expect(input).toBeFocused();
+    await input.fill("Group selection");
+    await expect(
+      dialog.getByRole("option", {
+        name: /^Group selection Select a layer (Command|Control) G/,
+      }),
+    ).toBeDisabled();
+    await input.press("Enter");
+    await expect(input).toBeFocused();
+    await input.fill("no such command");
+    await expect(dialog.getByRole("status")).toHaveText("No matching commands");
+    await input.press("Enter");
+    await expect(input).toBeFocused();
+    await input.press("Escape");
+    await expect(search).toBeFocused();
+    await search.click();
+    await input.fill("Frame tool");
+    await input.press("Enter");
+    await expect(
+      toolbar.getByRole("button", { name: "Frame", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("ControlOrMeta+k");
+    await input.fill("Move tool");
+    await dialog
+      .getByRole("option", { name: "Move tool V", exact: true })
+      .click();
+    await expect(
+      toolbar.getByRole("button", { name: "Move", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("Text is a button of its own and follows the tool", async ({ page }) => {
     await gotoEditor(page, await readSeedDesignId());
     const toolbar = page.locator(TOOLBAR);
@@ -212,41 +260,45 @@ test.describe("floating toolbar", () => {
     await expect(text).toHaveAttribute("aria-pressed", "true");
   });
 
-  // oracle-change: shapes are items in the Frame options menu, so the Frame group's chevron shows a shape in use while its main button stays for Frame and Page.
-  test("the Frame options chevron shows a shape in use, and is unarmed when the pointer is back on Move", async ({
+  // oracle-change: the Frame group's main button shows the armed tool, shapes included, and keeps it once the pointer is back on Move.
+  test("the Frame group's main button shows the armed tool, and keeps the last one on Move", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
     const toolbar = page.locator(TOOLBAR);
-    const frameButton = toolbar
-      .locator('[data-design-toolbar-group="frame"] button')
-      .first();
-    const shapes = toolbar.getByRole("button", {
+    const createButton = frameToolButton(page);
+    const options = toolbar.getByRole("button", {
       name: "Frame options",
       exact: true,
     });
     const move = toolbar.getByRole("button", { name: "Move", exact: true });
-    await expect(shapes).not.toHaveAttribute("data-pressed");
-    await expect(frameButton).toHaveAttribute("aria-pressed", "false");
+    await expect(createButton).toHaveAttribute("aria-label", "Frame");
+    await expect(createButton).toHaveAttribute("aria-pressed", "false");
 
-    for (const key of ["r", "l", "o"]) {
+    for (const [key, name] of [
+      ["r", "Rectangle"],
+      ["l", "Line"],
+      ["o", "Ellipse"],
+    ] as const) {
       await page.keyboard.press(key);
-      await expect(shapes).toHaveAttribute("data-pressed");
-      await expect(frameButton).toHaveAttribute("aria-pressed", "false");
+      await expect(createButton).toHaveAttribute("aria-label", name);
+      await expect(createButton).toHaveAttribute("aria-pressed", "true");
       await expect(move).toHaveAttribute("aria-pressed", "false");
     }
 
     await page.keyboard.press("v");
     await expect(move).toHaveAttribute("aria-pressed", "true");
-    await expect(shapes).not.toHaveAttribute("data-pressed");
+    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
+    await expect(createButton).toHaveAttribute("aria-pressed", "false");
+    await expect(options).not.toHaveAttribute("data-pressed");
 
-    await selectTool(page, "Ellipse");
-    await expect(shapes).toHaveAttribute("data-pressed");
-    await expect(move).toHaveAttribute("aria-pressed", "false");
+    await createButton.click();
+    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
+    await expect(createButton).toHaveAttribute("aria-pressed", "true");
 
     await selectTool(page, "Page");
-    await expect(frameButton).toHaveAttribute("aria-pressed", "true");
-    await expect(shapes).not.toHaveAttribute("data-pressed");
+    await expect(createButton).toHaveAttribute("aria-label", "Page");
+    await expect(createButton).toHaveAttribute("aria-pressed", "true");
   });
 
   test("C pins comments and opens the Threads panel, and its rows are in the shortcuts dialog", async ({
@@ -313,7 +365,24 @@ test.describe("floating toolbar", () => {
     ).toHaveCount(0);
     await expect
       .poll(() => toolbarGroups(page))
-      .toEqual(["select", "ask-agent", "image", "comment", "capture"]);
+      .toEqual([
+        "select",
+        "ask-agent",
+        "image",
+        "comment",
+        "capture",
+        "commands",
+      ]);
+    await toolbar
+      .getByRole("button", { name: "Search commands", exact: true })
+      .click();
+    const search = page.getByRole("dialog", { name: "Search commands" });
+    await search.getByRole("combobox").fill("capture");
+    await expect(
+      search.getByRole("option", { name: /Whole page/ }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(search).toBeHidden();
     for (const key of ["r", "t", "p", "h", "k", "f"]) {
       await page.keyboard.press(key);
     }

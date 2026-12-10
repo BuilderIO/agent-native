@@ -16,6 +16,7 @@ import {
   useReviewComments,
   useSendReviewThreadToAgent,
 } from "@agent-native/core/client/review";
+import { type ResourceAccessGateStatus } from "@agent-native/core/client/sharing";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
@@ -39,7 +40,6 @@ import { failPendingTextCapture } from "@/components/design/design-canvas/pendin
 import { recordDesignPerformance } from "@/components/design/design-trace";
 import { getUnreadReviewThreadIds } from "@/components/design/ReviewCommentsPanel";
 import type { ElementInfo } from "@/components/design/types";
-import { type DesignAccessStatus } from "@/components/DesignAccessState";
 import {
   useAgentGenerating,
   type GenerationFailure,
@@ -116,15 +116,6 @@ import {
 import { useDesignSourceHydration } from "../use-design-source-hydration";
 import type { EditorCore } from "./use-editor-core";
 import type { EditorHistory } from "./use-editor-history";
-
-type RequestDesignAccessResult = {
-  ok: boolean;
-  alreadyHasAccess: boolean;
-  alreadyRequested: boolean;
-  notifiedOwner: boolean;
-  requestId?: string;
-  message: string;
-};
 
 const EMPTY_READY_VIEW_FILES: readonly DesignFile[] = [];
 // Each refetch re-renders the live canvas; the ghost refetches on its own when its call lands.
@@ -804,18 +795,28 @@ export function useEditorGenerationAndAccess({
     },
   );
   const {
-    data: designAccessStatus,
+    data: resourceAccessStatus,
     isLoading: designAccessStatusLoading,
     isFetching: designAccessStatusFetching,
     isError: designAccessStatusError,
     dataUpdatedAt: designAccessStatusUpdatedAt,
     refetch: refetchDesignAccessStatus,
-  } = useActionQuery<DesignAccessStatus>(
-    "get-design-access-status",
-    id ? { designId: id } : undefined,
+  } = useActionQuery<ResourceAccessGateStatus>(
+    "get-resource-access-status",
+    id ? { resourceType: "design", resourceId: id } : undefined,
     {
       enabled: !shellMode && Boolean(id) && !isDesignRead(designReadResult),
     },
+  );
+  const designAccessStatus = useMemo(
+    () =>
+      resourceAccessStatus
+        ? {
+            hasAccess: resourceAccessStatus.state === "allowed",
+            signedIn: resourceAccessStatus.state !== "signed-out",
+          }
+        : undefined,
+    [resourceAccessStatus],
   );
   const { state: designReadState, metadata: allPagesMetadata } =
     useRetainedDesignRead({
@@ -920,19 +921,43 @@ export function useEditorGenerationAndAccess({
         : [],
     [allPagesMetadata],
   );
-  const layersPanelPages = useMemo(
-    () =>
-      designPages.map((page) => ({
-        id: page.id,
-        name: page.name,
-        frameCount: allPageFiles.filter(
-          (file) =>
-            !isBoardFile(file.filename) &&
-            pageIdOfFile(file.pageId, designPages) === page.id,
-        ).length,
-      })),
-    [allPageFiles, designPages],
-  );
+  const reorderPages = useActionMutation<
+    { pageIds: string[] },
+    { designId: string; pageIds: string[] }
+  >("reorder-design-pages", {
+    scope: { id: `page-order:${id}` },
+    onSuccess: refreshDesignRead,
+    onError: pageMutationFailed,
+  });
+  const handleReorderPages = (pageIds: string[]) => {
+    if (!id) return;
+    if (currentPageId && !chosenPageId) setChosenPageId(currentPageId);
+    reorderPages.mutate({ designId: id, pageIds });
+  };
+  const pendingOrder =
+    reorderPages.isPending && reorderPages.variables.designId === id
+      ? reorderPages.variables.pageIds
+      : undefined;
+  const layersPanelPages = useMemo(() => {
+    const rows = designPages.map((page) => ({
+      id: page.id,
+      name: page.name,
+      frameCount: allPageFiles.filter(
+        (file) =>
+          !isBoardFile(file.filename) &&
+          pageIdOfFile(file.pageId, designPages) === page.id,
+      ).length,
+    }));
+    if (pendingOrder) {
+      const positions = new Map(pendingOrder.map((pageId, i) => [pageId, i]));
+      rows.sort(
+        (a, b) =>
+          (positions.get(a.id) ?? rows.length) -
+          (positions.get(b.id) ?? rows.length),
+      );
+    }
+    return rows;
+  }, [allPageFiles, designPages, pendingOrder]);
   const handleDeletePage = useCallback(
     async (pageId: string) => {
       if (!id) return;
@@ -1093,41 +1118,6 @@ export function useEditorGenerationAndAccess({
     hydratedDesignRef.current = { metadata: metadataResult, design };
     return design;
   }, [metadataResult, sourceLoader, sourceRevision, dependencyStatusByRoot]);
-  const requestDesignAccessMutation = useActionMutation<
-    RequestDesignAccessResult,
-    { designId: string }
-  >("request-design-access");
-  const [designAccessRequestSent, setDesignAccessRequestSent] = useState(false);
-
-  useEffect(() => {
-    setDesignAccessRequestSent(false);
-  }, [id]);
-
-  const handleRequestDesignAccess = useCallback(async () => {
-    if (!id || requestDesignAccessMutation.isPending) return;
-    try {
-      const result = await requestDesignAccessMutation.mutateAsync({
-        designId: id,
-      });
-      if (result.alreadyHasAccess) {
-        await Promise.all([refetchDesign(), refetchDesignAccessStatus()]);
-      } else if (result.notifiedOwner) {
-        setDesignAccessRequestSent(true);
-      }
-    } catch (error) {
-      toast.add({
-        type: "error",
-        title: actionErrorMessage(error) ?? t("common.genericError"),
-      });
-    }
-  }, [
-    id,
-    refetchDesign,
-    refetchDesignAccessStatus,
-    requestDesignAccessMutation,
-    t,
-  ]);
-
   const shellDesign = useMemo(
     () => (shellInput ? buildShellDesign(shellInput).design : null),
     [shellInput],
@@ -1970,16 +1960,14 @@ export function useEditorGenerationAndAccess({
     selectPage,
     handleAddPage,
     handleRenamePage,
+    handleReorderPages,
     handleDeletePage,
     designDataReady,
+    designFetching,
     refetchDesign,
     designAccessStatus,
     designAccessStatusLoading,
     designAccessStatusError,
-    refetchDesignAccessStatus,
-    requestDesignAccessMutation,
-    designAccessRequestSent,
-    handleRequestDesignAccess,
     design,
     sourceMetadata,
     sourceLoader,

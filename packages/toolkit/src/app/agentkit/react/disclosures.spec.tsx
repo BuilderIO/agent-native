@@ -153,20 +153,20 @@ async function click(element: Element | null | undefined) {
 
 function expectSharedSummary(trigger: HTMLElement | null) {
   expect(trigger?.tagName).toBe("BUTTON");
-  // A trace line is `display: contents`: its parts are the summary's boxes.
-  const children = Array.from(trigger?.children ?? [])
-    .flatMap((child) =>
-      child.classList.contains("agentkit-trace-line")
-        ? Array.from(child.children)
-        : [child],
-    )
-    .map((child) => child.classList[child.classList.length - 1]);
-  // Icon column first, then the label, then the chevron right after it.
-  expect(children).toEqual([
-    "agentkit-disclosure-icon-slot",
-    "agentkit-disclosure-label",
+  expect(trigger?.querySelector("button")).toBeNull();
+  expect(
+    trigger?.querySelector(
+      ".agentkit-disclosure-icon-slot, .conversation-activity-icon",
+    ),
+  ).not.toBeNull();
+  expect(
+    trigger?.querySelector(
+      ".agentkit-disclosure-label, .conversation-activity-label",
+    ),
+  ).not.toBeNull();
+  expect(trigger?.lastElementChild?.classList).toContain(
     "agentkit-disclosure-chevron",
-  ]);
+  );
 }
 
 function activityEvents(count: number) {
@@ -462,9 +462,18 @@ describe("AgentKit disclosures", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     await click(trigger);
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(searched.querySelector(".agentkit-work-objects")).toBeNull();
     expect(searched.querySelectorAll(".agentkit-activity-item")).toHaveLength(
       3,
     );
+    expect(
+      Array.from(
+        searched.querySelectorAll(
+          '.agentkit-activity-detail[data-kind="query"] q',
+        ),
+        (query) => query.textContent,
+      ),
+    ).toEqual(["meaning of life", "Susan Wolf", "Metz"]);
 
     const more = step.querySelector<HTMLButtonElement>(".agentkit-work-more");
     expect(more?.textContent).toBe("+2 more");
@@ -989,6 +998,101 @@ describe("a turn that only answered", () => {
         }) as AgentEvent,
     );
   }
+
+  it("shows run totals once and distinguishes the failed peer from the peer that did not run", async () => {
+    const diagnostic = "Peer call failed (SSRF blocked: private address)";
+    const finished: AgentMessage = {
+      ...reply,
+      createdAt: at(3_000),
+    };
+    const protocol = [
+      { type: "run.started", occurredAt: at(0) },
+      {
+        type: "tool.updated",
+        occurredAt: at(1_000),
+        toolCall: {
+          id: "search-1",
+          name: "search",
+          input: { query: "Example" },
+          output: "Found sources",
+          status: "completed",
+          runId: RUN,
+        },
+      },
+      { type: "message.completed", occurredAt: at(3_000), message: finished },
+      {
+        type: "tool.updated",
+        occurredAt: at(4_000),
+        toolCall: {
+          id: "call-brain",
+          name: "call-agent",
+          input: { agent: "brain" },
+          output: `Stopped: call-agent can't run yet: ${diagnostic}. Do not retry it with different arguments. ${diagnostic}`,
+          status: "failed",
+          runId: RUN,
+        },
+      },
+      {
+        type: "tool.updated",
+        occurredAt: at(4_500),
+        toolCall: {
+          id: "call-design",
+          name: "call-agent",
+          input: { agent: "design" },
+          output:
+            "Not executed: call-agent was called after an earlier action stopped or paused this turn. Continue with the results already collected.",
+          status: "completed",
+          runId: RUN,
+        },
+      },
+      {
+        type: "run.failed",
+        occurredAt: at(5_000),
+        error: {
+          code: "peer_endpoint_blocked",
+          message: "The assigned address was blocked.",
+          details: diagnostic,
+        },
+      },
+    ].map((event, index) => ({
+      ...event,
+      id: `event-${index}`,
+      threadId: THREAD,
+      runId: RUN,
+      sequence: index + 1,
+    })) as AgentEvent[];
+    const container = await renderThread([user, finished], protocol);
+    const workRows = Array.from(
+      container.querySelectorAll(".agentkit-activities"),
+    );
+    expect(workRows).toHaveLength(2);
+    for (const row of workRows)
+      await click(row.querySelector(".agentkit-activities-summary"));
+
+    const totals = container.querySelectorAll(".agentkit-run-details");
+    expect(totals).toHaveLength(1);
+    expect(totals[0].textContent).toContain("Tool calls2");
+    const brain = container.querySelector(
+      '[data-status="failed"].agentkit-activity-item',
+    );
+    expect(brain?.querySelector("button")?.textContent).toContain("Call Brain");
+    const design = container.querySelector(
+      '[data-status="cancelled"][data-not-run]',
+    );
+    expect(design?.querySelector("button")?.textContent).toContain(
+      "Call Design",
+    );
+    expect(design?.querySelector("button")?.textContent).toContain("Not run");
+    expect(
+      container.querySelector(".agentkit-run-failure")?.textContent,
+    ).toContain("Peer connection blocked");
+    expect(
+      container.querySelector(".agentkit-run-failure")?.textContent,
+    ).not.toContain(diagnostic);
+    await click(brain?.querySelector("button"));
+    const details = brain?.querySelector(".agentkit-activity-summary");
+    expect(details?.textContent.split(diagnostic)).toHaveLength(2);
+  });
 
   it("shows a Worked for row under its reply that opens to the run details", async () => {
     for (const work of [[startingAgent], []]) {

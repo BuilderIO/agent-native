@@ -8,7 +8,7 @@ import {
   CommentPinCount,
 } from "@agent-native/toolkit/ui/base-ui/comment-pin";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
-import { IconCircleCheck } from "@tabler/icons-react";
+import { CheckCircledIcon } from "@radix-ui/react-icons";
 import type { ComponentPropsWithRef } from "react";
 
 export interface ReviewPinAuthor {
@@ -17,7 +17,7 @@ export interface ReviewPinAuthor {
   agent?: { kind: ReviewAgentKind } | null;
 }
 
-const MAX_AUTHOR_AVATARS = 3;
+export const MAX_REVIEW_PIN_AUTHORS = 3;
 
 export function ReviewPinBadge({
   authors,
@@ -26,6 +26,7 @@ export function ReviewPinBadge({
   resolved = false,
   unread = false,
   pending = false,
+  peeking = false,
   ariaLabel,
   className,
   ...buttonProps
@@ -37,12 +38,13 @@ export function ReviewPinBadge({
   resolved?: boolean;
   unread?: boolean | undefined;
   pending?: boolean;
+  peeking?: boolean;
   ariaLabel: string;
   className?: string;
 } & Omit<ComponentPropsWithRef<"button">, "children" | "color">) {
   const shownAuthors = uniqueReviewPinAuthors(authors).slice(
     0,
-    MAX_AUTHOR_AVATARS,
+    MAX_REVIEW_PIN_AUTHORS,
   );
   const showCount = count !== undefined && count > 1;
   return (
@@ -51,6 +53,7 @@ export function ReviewPinBadge({
       unread={unread}
       selected={selected}
       resolved={resolved}
+      peeking={peeking}
       className={className}
       {...buttonProps}
     >
@@ -73,7 +76,7 @@ export function ReviewPinBadge({
         <CommentPinCount>{count}</CommentPinCount>
       ) : null}
       {resolved && !pending ? (
-        <IconCircleCheck aria-hidden="true" data-review-pin-resolved-check />
+        <CheckCircledIcon aria-hidden="true" data-review-pin-resolved-check />
       ) : null}
     </CommentPin>
   );

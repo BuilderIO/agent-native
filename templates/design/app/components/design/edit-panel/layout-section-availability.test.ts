@@ -47,8 +47,6 @@ const absoluteStyles = {
 };
 
 const allCapabilities: LayoutSelectionCapabilities = {
-  canAddAutoLayout: true,
-  autoLayoutOpen: false,
   canDistribute: true,
   tidyUpApplies: true,
 };
@@ -65,15 +63,14 @@ function availability(
 }
 
 describe("layoutAvailability", () => {
-  it("offers a lone freeform frame constraints and Add auto layout, and no multi-selection actions", () => {
+  it("offers a lone freeform frame constraints and its Flow, and no multi-selection actions", () => {
     // oracle-change: constraints belong to absolutely positioned layers only, so the freeform frame is absolute
     const result = availability(frame(absoluteStyles));
     expect(result.header.tidyUp).toBe(false);
     expect(result.header.distribute).toBe("hidden");
     expect(result.rows.constraints).toBe(true);
-    expect(result.rows.addAutoLayout).toBe(true);
-    // oracle-change(templates/design/app/components/design/edit-panel/layout-section-availability.test.ts): a frame without auto layout has no Auto layout section to size it in, so Layout must offer W and H.
-    expect(result.rows.size).toBe(true);
+    // oracle-change: Layout and Auto layout are one section; a freeform frame picks Flex or Grid from Flow instead of an Add auto layout button.
+    expect(result.rows.flow).toBe(true);
   });
 
   it("offers Resize to fit only while it would change something", () => {
@@ -119,98 +116,52 @@ describe("layoutAvailability", () => {
     ).toBe(false);
   });
 
-  describe("Add auto layout and the Auto layout section share one slot", () => {
-    const row = (overrides: Partial<ElementInfo> = {}) =>
-      frame({
-        computedStyles: { display: "flex", width: "120px", height: "40px" },
-        isFlexContainer: true,
-        ...overrides,
-      });
-    const slot = (
-      info: ElementInfo,
-      count = 1,
-      capabilities: Partial<LayoutSelectionCapabilities> = {},
-    ) => {
-      const { rows } = availability(info, count, capabilities);
-      return { button: rows.addAutoLayout, section: rows.autoLayoutSection };
-    };
+  // oracle-change: Layout and Auto layout merged into one section, so the button/section slot became a single Flow row for every container.
+  describe("Flow shows for every frame and never for other layers", () => {
+    const flow = (info: ElementInfo, count = 1) =>
+      availability(info, count).rows.flow;
 
-    it("offers only the button for a frame without auto layout", () => {
-      expect(slot(frame())).toEqual({ button: true, section: false });
-    });
-
-    it("offers only the section for flex and for grid", () => {
-      expect(slot(row())).toEqual({ button: false, section: true });
+    it("shows for freeform, flex and grid frames", () => {
+      expect(flow(frame())).toBe(true);
       expect(
-        slot(
+        flow(
+          frame({
+            computedStyles: { display: "flex", width: "120px", height: "40px" },
+            isFlexContainer: true,
+          }),
+        ),
+      ).toBe(true);
+      expect(
+        flow(
           frame({
             computedStyles: { display: "grid", width: "120px", height: "40px" },
             isGridContainer: true,
           }),
         ),
-      ).toEqual({ button: false, section: true });
+      ).toBe(true);
     });
 
-    it("keeps the section open, and the button away, once Freeform is chosen inside it", () => {
-      expect(slot(frame(), 1, { autoLayoutOpen: true })).toEqual({
-        button: false,
-        section: true,
-      });
+    it("shows for multi-selections of frames, mixed display included", () => {
+      expect(flow(frame(), 2)).toBe(true);
+      expect(
+        flow(
+          frame({
+            computedStyles: {
+              display: "Mixed",
+              width: "120px",
+              height: "40px",
+            },
+          }),
+          2,
+        ),
+      ).toBe(true);
     });
 
-    it("offers the button, not the section, to a multi-selection of plain frames", () => {
-      expect(slot(frame(), 2)).toEqual({ button: true, section: false });
+    it("stays away from text, groups, and children of an auto layout", () => {
+      expect(flow(text())).toBe(false);
+      expect(flow(element({ isGroup: true }))).toBe(false);
+      expect(flow(text(inFlexParent()))).toBe(false);
     });
-
-    it("keeps a mixed-display multi-selection editable in the section", () => {
-      const mixed = frame({
-        computedStyles: { display: "Mixed", width: "120px", height: "40px" },
-      });
-      expect(slot(mixed, 2)).toEqual({ button: false, section: true });
-    });
-
-    it("offers only the button to text, groups, and children of an auto layout", () => {
-      expect(slot(text())).toEqual({ button: true, section: false });
-      expect(slot(element({ isGroup: true }))).toEqual({
-        button: true,
-        section: false,
-      });
-      expect(slot(text(inFlexParent()))).toEqual({
-        button: true,
-        section: false,
-      });
-    });
-
-    it("offers neither when the editor cannot add auto layout and the frame has none", () => {
-      expect(slot(frame(), 1, { canAddAutoLayout: false })).toEqual({
-        button: false,
-        section: false,
-      });
-    });
-
-    it("never offers both", () => {
-      for (const info of [frame(), row(), text(), element({ isGroup: true })]) {
-        for (const open of [false, true]) {
-          for (const count of [1, 2, 3]) {
-            const { button, section } = slot(info, count, {
-              autoLayoutOpen: open,
-            });
-            expect(button && section).toBe(false);
-          }
-        }
-      }
-    });
-  });
-
-  // oracle-change: W and H sit in Layout for every layer, so an Auto layout section never takes the size row over
-  it("sizes every layer inside Layout, with or without an Auto layout section", () => {
-    expect(availability(text()).rows.size).toBe(true);
-    expect(availability(frame()).rows.size).toBe(true);
-    expect(
-      availability(
-        frame({ isFlexContainer: true, computedStyles: { display: "flex" } }),
-      ).rows.size,
-    ).toBe(true);
   });
 
   describe("constraints need a parent frame and an absolutely positioned layer", () => {
@@ -385,9 +336,10 @@ describe("layoutAvailability", () => {
     ).toBe("disabled");
   });
 
-  it("treats a group as a layer that sizes itself in Layout", () => {
+  it("treats a group as a layer with constraints and no Flow of its own", () => {
+    // oracle-change: every layer has a size row now, so the group check is about Flow
     const group = element({ isGroup: true, ...absoluteStyles });
-    expect(availability(group).rows.size).toBe(true);
+    expect(availability(group).rows.flow).toBe(false);
     expect(availability(group).rows.constraints).toBe(true);
   });
 

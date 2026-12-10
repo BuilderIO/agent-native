@@ -9,14 +9,15 @@ import {
   useAgentSettingsTabs,
   type SettingsTabItem,
 } from "@agent-native/toolkit/app/settings";
+import { ActivityLogIcon } from "@radix-ui/react-icons";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
-import { IconActivity } from "@tabler/icons-react";
 import { useMemo } from "react";
 
 import { CreateOrganizationButton } from "@/components/layout/CreateOrganizationDialog";
 import enUSMessages from "@/i18n/en-US";
 
 import changelog from "../../CHANGELOG.md?raw";
+import { useAnStudioEnabled } from "../lib/an-studio";
 
 const createOrganizationAction = <CreateOrganizationButton />;
 
@@ -48,7 +49,7 @@ export default function SettingsRoute() {
         {
           id: "observability",
           label: t("routeTitles.agentObservability"),
-          icon: IconActivity,
+          icon: ActivityLogIcon,
           group: "agent",
           keywords: OBSERVABILITY_KEYWORDS,
           content: (
@@ -61,15 +62,20 @@ export default function SettingsRoute() {
       ]
     : [];
   const settingsTabs = [...agentSettingsTabs, ...observabilityTabs];
+  const anStudioEnabled = useAnStudioEnabled();
   const labs = useMemo(
     () => [
       {
         ...FULL_APP_BUILDING_LAB,
         displayName: t("settings.labFullAppBuilding"),
-        description: t("settings.labFullAppBuildingDescription"),
+        description: t(
+          anStudioEnabled
+            ? "settings.labFullAppBuildingDescription"
+            : "settings.labFullAppBuildingDescriptionBuilder",
+        ),
       },
     ],
-    [t],
+    [t, anStudioEnabled],
   );
 
   return (

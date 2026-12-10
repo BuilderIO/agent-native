@@ -9,7 +9,7 @@ import {
   AvatarGroup,
 } from "@agent-native/toolkit/ui/base-ui/avatar";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
-import { DropdownMenuItem } from "@agent-native/toolkit/ui/dropdown-menu";
+import { MenuItem } from "@agent-native/toolkit/ui/base-ui/menu";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconCheck, IconCopy, IconPlugConnected } from "@tabler/icons-react";
 import {
@@ -226,20 +226,20 @@ function ConnectToYourAgentMenuItemInner() {
   if (!enabled) return null;
 
   return (
-    <DropdownMenuItem
+    <MenuItem
       data-connect-to-your-agent-menu-item=""
-      onSelect={() => {
+      onClick={() => {
         void copyPrompt();
       }}
     >
       <IconPlugConnected
         size={14}
         stroke={1.75}
-        className="shrink-0 text-muted-foreground"
+        className="shrink-0 text-fg-muted"
         aria-hidden="true"
       />
       <span>{t("agentChat.connectAgent.menuItem")}</span>
-    </DropdownMenuItem>
+    </MenuItem>
   );
 }
 

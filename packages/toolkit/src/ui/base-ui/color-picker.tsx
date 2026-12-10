@@ -1,10 +1,10 @@
 import {
-  IconCheck,
-  IconChevronDown,
-  IconColorPicker,
-  IconCopy,
-  IconGridDots,
-} from "@tabler/icons-react";
+  CheckIcon,
+  ChevronDownIcon,
+  CopyIcon,
+  GridIcon,
+} from "@radix-ui/react-icons";
+import { IconColorPicker } from "@tabler/icons-react";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
@@ -713,7 +713,7 @@ function ColorPicker({
               className="color-picker-opacity"
               bare
               label={copy.opacity}
-              prefix={<IconGridDots />}
+              prefix={<GridIcon />}
               unit="percent"
               min={0}
               max={100}
@@ -776,7 +776,7 @@ function ColorPicker({
               )
             }
           >
-            {copied ? <IconCheck /> : <IconCopy />}
+            {copied ? <CheckIcon /> : <CopyIcon />}
           </IconButton>
         </div>
         {!opaque && (
@@ -804,7 +804,7 @@ function ColorPicker({
                   />
                 }
               >
-                <IconChevronDown />
+                <ChevronDownIcon />
               </MenuTrigger>
               <MenuPopup align="end">
                 <MenuRadioGroup

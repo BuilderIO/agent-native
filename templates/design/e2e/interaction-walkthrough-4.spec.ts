@@ -155,12 +155,12 @@ test("a Shift-drawn board square dragged into the screen lands centred on the re
   const { scale } = await app.pagePoint(0, 0);
 
   await page.keyboard.press("r");
-  // oracle-change: an armed shape shows as the Frame group's pressed options chevron, not a Rectangle button
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
-    page.locator(
-      '[data-design-toolbar-group="frame"] [data-toolbar-disclosure][data-pressed]',
-    ),
-  ).toHaveCount(1);
+    page
+      .locator('[data-design-toolbar-group="frame"]')
+      .getByRole("button", { name: "Rectangle", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.down("Shift");
   await drag(page, start.page, {
     x: start.page.x + Math.round(70 * scale),

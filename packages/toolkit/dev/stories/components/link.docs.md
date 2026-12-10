@@ -5,7 +5,9 @@ An `href` preserves browser navigation, focus and the link context menu. The `re
 ```tsx
 import { Link } from "@agent-native/toolkit/ui/base-ui/link";
 
-<Link href="/settings/billing">Billing settings</Link>;
+export function Example() {
+  return <Link href="/settings/billing">Billing settings</Link>;
+}
 ```
 
 [Radix Themes design reference](https://www.radix-ui.com/themes/docs/components/link)

@@ -11,7 +11,7 @@ Skills는 특정 패턴과 워크플로에 관한 깊이 있는 지식을 에이
 
 Skills는 `.agents/skills/<name>/SKILL.md`에 거주하며 상담원을 위한 자세한 지침을 담고 있습니다. 각 기술은 데이터 저장 방법, 상태 동기화 방법, 상담원 채팅에 작업 위임 방법 등 한 가지 문제에 중점을 둡니다.
 
-모든 스킬의 앞부분 `name` 및 `description`는 항상 시스템 프롬프트의 skills 블록에 삽입되므로 에이전트는 skills가 무엇인지 알 수 있습니다. 전체 기술 본문은 에이전트가 기술이 작업과 관련이 있다고 결정할 때 요청 시 로드됩니다(`docs-search`를 통해서도 표시됨). 이것이 설명을 짧게 유지하고 트리거별로 중요한 이유입니다. 설명은 에이전트가 나머지 로드 여부를 결정하기 전에 읽는 유일한 내용입니다.
+모든 스킬의 앞부분 `name` 및 `description`는 시스템 프롬프트의 skills 블록에 삽입되므로 에이전트는 skills가 무엇인지 알 수 있습니다. 단, [`disable-model-invocation: true`](#claude-code-settings)를 설정한 스킬은 제외됩니다. 전체 기술 본문은 에이전트가 기술이 작업과 관련이 있다고 결정할 때 요청 시 로드됩니다(`docs-search`를 통해서도 표시됨). 이것이 설명을 짧게 유지하고 트리거별로 중요한 이유입니다. 설명은 에이전트가 나머지 로드 여부를 결정하기 전에 읽는 유일한 내용입니다.
 
 <Diagram id="doc-block-199ekw5" title={"점진적 공개"} summary={"모든 기술의 이름 + 설명만 항상 맥락에 있습니다. 작업이 일치할 때 요청 시 전체 본문이 로드됩니다."}>
 
@@ -207,6 +207,41 @@ scope: dev
 ```
 
 `scope`가 없거나 인식할 수 없는 값으로 설정된 경우 기본값은 `both`로 설정되므로 모든 기존 기술은 런타임 시 계속 로드됩니다. 이 필드는 이전 버전과 완전히 호환됩니다. `scope: dev` 기술은 모든 곳에서 런타임 에이전트에 표시되지 않습니다. 시스템 프롬프트에 삽입된 skills 블록과 `docs-search` 결과에서 제외됩니다.
+
+### Claude Code 설정 {#claude-code-settings}
+
+Claude Code용으로 작성한 스킬은 여기서도 똑같이 작동합니다. 다음 프런트매터 필드는 [Claude Code의 스킬](https://code.claude.com/docs/en/skills)에서와 같은 의미입니다.
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| 필드                       | 하는 일                                                                                                                                                                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | `true`이면 스킬이 에이전트의 스킬 목록에서 빠지므로 에이전트가 스스로 고르지 않습니다. `/name`으로는 여전히 실행됩니다. 설정에서는 **자동으로 사용** 스위치로 표시됩니다.                                                    |
+| `when_to_use`              | 에이전트의 스킬 목록에서 `description` 뒤에 붙습니다.                                                                                                                                                                        |
+| `argument-hint`            | `/` 메뉴에서 스킬 옆에 표시됩니다.                                                                                                                                                                                           |
+| `arguments`                | `/name` 뒤에 입력한 인수의 이름입니다. 공백으로 구분한 문자열이나 YAML 목록으로 쓰며, `$issue`에는 첫 번째 인수가 들어갑니다.                                                                                                |
+| `model`                    | `/name`으로 스킬을 실행하는 턴의 모델입니다. 모델 ID나, 앱 엔진이 제공하는 최신 모델을 뜻하는 `opus`, `sonnet`, `haiku` 같은 계열을 씁니다. 엔진이 제공하지 않는 모델은 무시됩니다. `inherit`는 채팅의 모델을 그대로 씁니다. |
+| `effort`                   | 그 턴의 추론 노력입니다. 모델이 지원하면 `low`, `medium`, `high`, `xhigh`, `max` 중 하나를 씁니다.                                                                                                                           |
+| `disallowed-tools`         | 그 턴 동안 에이전트에게서 빼는 작업입니다. 이름이나 `*` 패턴으로, 공백이나 쉼표로 구분한 문자열 또는 YAML 목록으로 씁니다. `Bash(rm *)`처럼 도구의 입력을 제한하는 규칙은 여기서 적용되지 않습니다.                          |
+| `allowed-tools`            | 읽어서 보관하지만 아직 적용하지는 않습니다. 다른 곳에서 추가한 스킬은 추가한 사람이 목록을 확인하기 전까지 승인 요청을 건너뛰면 안 되기 때문입니다.                                                                          |
+
+입력한 인수는 에이전트가 읽기 전에 스킬 본문에 채워집니다. `$ARGUMENTS`는 입력한 전체이고, `$ARGUMENTS[0]` 또는 `$0`은 첫 번째 인수입니다. 인수는 공백으로 나뉘며 따옴표로 묶은 단어는 하나로 묶입니다. 인수가 없는 번호 자리 표시자는 그대로 남고, 이름 자리 표시자는 빈 값이 됩니다. 숫자나 선언한 이름 앞에 달러 기호를 그대로 쓰려면 `\$`를 씁니다. 자리 표시자가 없는 스킬이라도 입력한 텍스트는 메시지로 에이전트에 전달됩니다.
+
+불리언 값에는 `true`/`false`, `yes`/`no`, `on`/`off`, `1`/`0`을 쓸 수 있습니다. `context`, `agent`, `hooks`, `paths` 같은 다른 Claude Code 필드는 파일에 그대로 남고 아직 쓰이지 않습니다.
 
 ### 코딩 에이전트에 개발 전용 기술 노출 {#dev-only-skills}
 

@@ -25,7 +25,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconCheck, IconChevronDown, IconDots } from "@tabler/icons-react";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  DotsHorizontalIcon,
+} from "@radix-ui/react-icons";
 import {
   cloneElement,
   createContext,
@@ -121,12 +125,16 @@ export function DesignToolbarButton({
   disabled,
   icon,
   onClick,
+  shortcut,
+  dialogShortcut,
 }: {
   label: string;
   description?: string | undefined;
   disabled?: boolean;
   icon: ReactNode;
   onClick: () => void;
+  shortcut?: string;
+  dialogShortcut?: string;
 }) {
   return (
     <Tooltip>
@@ -136,6 +144,8 @@ export function DesignToolbarButton({
             disabled={disabled}
             focusableWhenDisabled={false}
             aria-label={label}
+            aria-haspopup={dialogShortcut ? "dialog" : undefined}
+            aria-keyshortcuts={dialogShortcut}
             onClick={onClick}
           />
         }
@@ -144,6 +154,7 @@ export function DesignToolbarButton({
       </TooltipTrigger>
       <ShortcutTooltipContent
         side="top"
+        shortcut={shortcut}
         label={label}
         description={description}
       />
@@ -215,7 +226,6 @@ export function DesignToolbarTool({
   onPrimary,
   primaryShortcut,
   description,
-  variantActive = false,
   disabled,
   disabledReason,
 }: {
@@ -230,7 +240,6 @@ export function DesignToolbarTool({
   /** Shown in the tooltip beside the label. */
   primaryShortcut?: string | undefined;
   description?: string | undefined;
-  variantActive?: boolean;
   disabled?: boolean | undefined;
   disabledReason?: string | undefined;
 }) {
@@ -274,10 +283,9 @@ export function DesignToolbarTool({
           <ToolbarButton
             aria-label={optionsLabel}
             data-toolbar-disclosure=""
-            data-pressed={variantActive ? "" : undefined}
             render={<MenuTrigger />}
           >
-            <IconChevronDown />
+            <ChevronDownIcon />
           </ToolbarButton>
           <MenuPopup size="sm" side="top" align="center" sideOffset={12}>
             <DesignToolbarOptionRows options={options} />
@@ -304,7 +312,7 @@ export function DesignToolbarOverflowMenu({
               <ToolbarButton aria-label={label} render={<MenuTrigger />} />
             }
           >
-            <IconDots />
+            <DotsHorizontalIcon />
           </TooltipTrigger>
           <ShortcutTooltipContent side="top" label={label} />
         </Tooltip>
@@ -344,7 +352,7 @@ export function DesignToolbarOverflowMenu({
                         ) : null}
                         {entry.active ? (
                           <MenuTrailing>
-                            <IconCheck />
+                            <CheckIcon />
                           </MenuTrailing>
                         ) : null}
                       </>

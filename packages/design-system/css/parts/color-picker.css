@@ -43,6 +43,10 @@
     min-width: 0;
   }
 
+  .color-picker[aria-disabled="true"] .color-picker-preview {
+    opacity: 0.5;
+  }
+
   .color-picker-preview {
     display: grid;
     grid-template-rows: 1fr 1fr;

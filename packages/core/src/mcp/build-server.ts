@@ -46,7 +46,10 @@ import {
   APP_CAPABILITIES_META_KEY,
   projectAppManifest,
 } from "../manifest/index.js";
-import { implicitServiceOrgRole } from "../org/service-identity.js";
+import {
+  implicitServiceOrgRole,
+  parseServiceIdentityEmail,
+} from "../org/service-identity.js";
 import {
   assertServicePrincipalMayCall,
   assertServicePrincipalMayRun,
@@ -63,9 +66,9 @@ import {
   buildDeepLink,
   isAgentNativeOpenUrl,
   isSameOriginUrl,
-  toAbsoluteOpenUrl,
   toDesktopOpenUrl,
   toVsCodeOpenUrl,
+  toWebOpenUrl,
 } from "../server/deep-link.js";
 import {
   getEmbedSessionOrigin,
@@ -161,6 +164,7 @@ import {
   MCP_CONNECT_SCOPE,
   type StoredConnectTokenIdentity,
 } from "./connect-store.js";
+import { isValidDelegatedMcpCredentialIssuedAt } from "./credential-issued-at.js";
 import { createDirectActionCall } from "./direct-action-call.js";
 import { MCP_APP_REQUEST_ORIGIN_CSP_SOURCE } from "./embed-app.js";
 import {
@@ -1617,10 +1621,11 @@ export function mcpAppEmbedOpenLinkMeta(
         : null;
   if (!embedStartUrl) return {};
 
-  const webUrl = toAbsoluteOpenUrl(
+  const webUrl = toWebOpenUrl(
     withMcpChatBridgeParam(embedStartUrl),
     meta?.origin,
   );
+  if (!webUrl) return {};
   const deepLinkUrl =
     typeof out.deepLinkUrl === "string" && out.deepLinkUrl !== HIDDEN_EMBED_URL
       ? out.deepLinkUrl
@@ -1650,7 +1655,7 @@ export function mcpAppEmbedOpenLinkMeta(
       ? out.url
       : pathFromRouteLike;
   const safeOpenUrl = explicitOpenUrl
-    ? toAbsoluteOpenUrl(explicitOpenUrl, meta?.origin)
+    ? toWebOpenUrl(explicitOpenUrl, meta?.origin)
     : null;
   const isNativeOpenUrl = safeOpenUrl
     ? isAgentNativeOpenUrl(safeOpenUrl, meta?.origin, meta?.basePath)
@@ -2430,6 +2435,15 @@ async function renewMcpDirectoryWidgetEmbedSession(
   };
 }
 
+function markdownLink(label: string, url: string): string {
+  const text = label.replace(/\s+/g, " ").replace(/[\\[\]`<>]/g, "\\$&");
+  const destination = url
+    .replace(/\(/g, "%28")
+    .replace(/\)/g, "%29")
+    .replace(/(&#?[a-z0-9]+);/gi, "$1%3B");
+  return `[${text}](${destination})`;
+}
+
 export function buildLinkArtifacts(
   entry: ActionEntry,
   args: Record<string, any>,
@@ -2451,12 +2465,16 @@ export function buildLinkArtifacts(
     const linkUrl = isNativeOpenUrl
       ? withCollapsedAgentSidebarParam(lk.url)
       : lk.url;
-    const webUrl = toAbsoluteOpenUrl(linkUrl, meta?.origin);
-    const desktopUrl = isNativeOpenUrl ? toDesktopOpenUrl(linkUrl) : webUrl;
+    const webUrl = toWebOpenUrl(linkUrl, meta?.origin);
+    if (!webUrl) return {};
+    const desktopUrl = isNativeOpenUrl ? toDesktopOpenUrl(webUrl) : webUrl;
     const vscodeUrl = toVsCodeOpenUrl(webUrl);
     const markdownUrl = meta?.target === "desktop" ? desktopUrl : webUrl;
     return {
-      block: { type: "text", text: `\n\n[${lk.label} →](${markdownUrl})` },
+      block: {
+        type: "text",
+        text: `\n\n${markdownLink(`${lk.label} →`, markdownUrl)}`,
+      },
       _meta: {
         "agent-native/openLink": {
           label: lk.label,
@@ -3558,13 +3576,15 @@ export function conciseToolResultText(
   if (result === true || result == null) return `${name} completed.`;
   if (result && typeof result === "object" && !Array.isArray(result)) {
     const record = result as Record<string, unknown>;
-    const link = firstShownField(record, "url", "webUrl", "urlPath", "path");
+    const rawLink = firstShownField(record, "url", "webUrl", "urlPath", "path");
+    const hasLink = typeof rawLink === "string" && rawLink.trim().length > 0;
+    const link = hasLink ? toWebOpenUrl(rawLink, undefined) : null;
     const nextAction = firstShownField(record, "nextRequiredAction");
     const next =
       typeof nextAction === "string" && nextAction.trim()
         ? ` Next: ${nextAction.trim()}`
         : "";
-    const tail = `${typeof link === "string" && link.trim() ? ` ${shortenLinkText(link.trim())}` : ""}${next}`;
+    const tail = `${link ? ` ${shortenLinkText(link)}` : ""}${next}`;
     const message = firstShownField(record, "message", "summary");
     if (typeof message === "string" && message.trim()) {
       return `${truncateToolText(message.trim(), maxTextLength, paging)}${tail}`;
@@ -3580,9 +3600,7 @@ export function conciseToolResultText(
     if (typeof id === "string" && id.trim()) {
       return `${name} completed for ${id.trim()}.${tail}`;
     }
-    if (typeof link === "string" && link.trim()) {
-      return `${name} completed:${tail}`;
-    }
+    if (hasLink) return `${name} completed${link ? ":" : "."}${tail}`;
     if (isSuccessOnlyResult(record)) return `${name} completed.${next}`;
   }
   const text = JSON.stringify(result);
@@ -4138,6 +4156,7 @@ export async function createMCPServerForRequest(
         ...(mcpRequestId ? { mcpRequestId } : {}),
         mcpCredentialIssuedAtMs:
           effectiveIdentity?.mcpCredentialIssuedAtMs ?? null,
+        mcpOAuthScopes: effectiveIdentity?.oauthScopes ?? null,
         ...(run ? { run } : {}),
         ...(timezone ? { timezone } : {}),
         ...(dateTimezoneFallback ? { dateTimezoneFallback } : {}),
@@ -4543,8 +4562,10 @@ export async function createMCPServerForRequest(
             };
             if (directoryCatalog) {
               delete annotations["agent-native/producesOpenLink"];
-            } else if (hasLink) {
-              annotations["agent-native/producesOpenLink"] = true;
+            } else {
+              annotations["agent-native/declaresApproval"] =
+                entry.needsApproval !== undefined;
+              if (hasLink) annotations["agent-native/producesOpenLink"] = true;
             }
             const outputSchema = directoryCatalog
               ? mcpAppResource
@@ -5731,6 +5752,22 @@ export class McpIdentityVerificationRefusedError extends Error {
 interface VerifiedMcpA2AIdentity {
   payload: Record<string, unknown>;
   identityAssurance?: "org-member";
+  deploymentSecretVerified?: boolean;
+  audienceVerified?: boolean;
+}
+
+export function acceptsDelegatedMcpCredentialIssueTime(input: {
+  deploymentSecretVerified: boolean;
+  firstPartyMcp: boolean;
+  tokenScope: string | undefined;
+  audienceVerified: boolean;
+}): boolean {
+  return (
+    input.deploymentSecretVerified &&
+    input.firstPartyMcp &&
+    input.tokenScope === MCP_CONNECT_SCOPE &&
+    input.audienceVerified
+  );
 }
 
 async function verifyA2AJwtForMcp(
@@ -5794,12 +5831,19 @@ async function verifyA2AJwtForMcp(
   const verifyWithSecret = async (secret: string) => {
     for (const audience of audiences ?? [undefined]) {
       try {
+        const verifyOptions =
+          typeof audience === "string" && audience.trim().length > 0
+            ? { audience }
+            : undefined;
         const { payload } = await jose.jwtVerify(
           token,
           new TextEncoder().encode(secret),
-          audience ? { audience } : undefined,
+          verifyOptions,
         );
-        return payload as Record<string, unknown>;
+        return {
+          payload: payload as Record<string, unknown>,
+          audienceVerified: typeof verifyOptions?.audience === "string",
+        };
       } catch {
         // coercion-ok: bad signature or audience rejects this candidate; credential lookup failures throw separately.
       }
@@ -5809,8 +5853,9 @@ async function verifyA2AJwtForMcp(
 
   const globalSecret = readDeployCredentialEnv("A2A_SECRET")?.trim();
   if (globalSecret) {
-    const payload = await verifyWithSecret(globalSecret);
-    if (payload) {
+    const verified = await verifyWithSecret(globalSecret);
+    if (verified) {
+      const { payload } = verified;
       if (orgDomain) {
         let organization: {
           orgId: string;
@@ -5833,7 +5878,9 @@ async function verifyA2AJwtForMcp(
             payload as JWTPayload,
             organization,
           ) as Record<string, unknown> | null;
-          return claims ? { payload: claims } : null;
+          return claims
+            ? { payload: claims, audienceVerified: verified.audienceVerified }
+            : null;
         }
       }
 
@@ -5849,7 +5896,11 @@ async function verifyA2AJwtForMcp(
         !hasOrganizationClaim &&
         !hasOrganizationDomainClaim
       ) {
-        return { payload };
+        return {
+          payload,
+          deploymentSecretVerified: true,
+          audienceVerified: verified.audienceVerified,
+        };
       }
 
       let verifiedOrganization:
@@ -5872,6 +5923,8 @@ async function verifyA2AJwtForMcp(
               org_domain: verifiedOrganization.orgDomain,
             }
           : payload,
+        deploymentSecretVerified: true,
+        audienceVerified: verified.audienceVerified,
       };
     }
   }
@@ -5894,13 +5947,15 @@ async function verifyA2AJwtForMcp(
   }
   if (!organization) return null;
 
-  const payload = await verifyWithSecret(organization.secret);
-  if (!payload) return null;
+  const verified = await verifyWithSecret(organization.secret);
+  if (!verified) return null;
   const claims = organizationPrincipalClaims(
-    payload as JWTPayload,
+    verified.payload as JWTPayload,
     organization,
   ) as Record<string, unknown> | null;
-  return claims ? { payload: claims } : null;
+  return claims
+    ? { payload: claims, audienceVerified: verified.audienceVerified }
+    : null;
 }
 
 async function isOrgMemberDelegationToken(token: string): Promise<boolean> {
@@ -6419,7 +6474,38 @@ export async function verifyAuth(
         : firstPartyMcp || tokenScope === MCP_CONNECT_SCOPE
           ? null
           : undefined;
-    return admitServicePrincipal({
+    const acceptsDelegatedIssueTime = acceptsDelegatedMcpCredentialIssueTime({
+      deploymentSecretVerified:
+        verifiedA2AIdentity.deploymentSecretVerified === true,
+      firstPartyMcp,
+      tokenScope,
+      audienceVerified: verifiedA2AIdentity.audienceVerified === true,
+    });
+    const sourceCredentialIssuedAtMs =
+      payload.agent_native_mcp_credential_issued_at_ms;
+    const hasDelegatedUserSubject =
+      typeof payload.sub === "string" &&
+      !parseServiceIdentityEmail(payload.sub);
+    const delegatedCredentialIssuedAtMs =
+      acceptsDelegatedIssueTime &&
+      hasDelegatedUserSubject &&
+      typeof sourceCredentialIssuedAtMs === "number" &&
+      isValidDelegatedMcpCredentialIssuedAt({
+        issuedAtMs: sourceCredentialIssuedAtMs,
+        tokenIatMs:
+          typeof payload.iat === "number" ? payload.iat * 1000 : Number.NaN,
+      })
+        ? (sourceCredentialIssuedAtMs as number)
+        : undefined;
+    if (
+      acceptsDelegatedIssueTime &&
+      hasDelegatedUserSubject &&
+      sourceCredentialIssuedAtMs !== undefined &&
+      delegatedCredentialIssuedAtMs === undefined
+    ) {
+      return { authed: false, refusal: "invalid" };
+    }
+    const admitted = {
       authed: true,
       identity: {
         userEmail: typeof payload.sub === "string" ? payload.sub : undefined,
@@ -6450,10 +6536,30 @@ export async function verifyAuth(
             ? (payload.org_domain as string)
             : undefined,
         ...(firstPartyMcp ? { firstPartyMcp: true } : {}),
+        ...(delegatedCredentialIssuedAtMs !== undefined
+          ? { mcpCredentialIssuedAtMs: delegatedCredentialIssuedAtMs }
+          : {}),
       },
       fullSurface: true,
       fullCatalog: payload.catalog_scope === "full",
-    });
+    } satisfies VerifyAuthResult;
+    if (
+      typeof delegatedCredentialIssuedAtMs === "number" &&
+      typeof admitted.identity.userEmail === "string"
+    ) {
+      const { checkCredentialEmailRetirement } =
+        await import("./credential-membership.js");
+      const retirement = await checkCredentialEmailRetirement({
+        email: admitted.identity.userEmail,
+        issuedAt: Math.floor(delegatedCredentialIssuedAtMs / 1000),
+      });
+      if (retirement !== "current") {
+        return retirement === "unavailable"
+          ? { authed: false, unavailable: true }
+          : { authed: false, refusal: "email-retired" };
+      }
+    }
+    return admitServicePrincipal(admitted);
   }
 
   // A token that declares the member-delegation type must pass that verifier;

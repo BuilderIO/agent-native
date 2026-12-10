@@ -81,7 +81,7 @@ export function DesignTemplateGrid({
           pending={template.id === pendingId}
           pendingLabel={pendingLabel}
           disabled={disabled}
-          selected={template.id === selectedId}
+          previewOpen={template.id === selectedId}
           onSelect={onSelect}
           actions={renderActions?.(template)}
         />
@@ -95,7 +95,7 @@ function DesignTemplateCard({
   pending,
   pendingLabel,
   disabled,
-  selected,
+  previewOpen,
   onSelect,
   actions,
 }: {
@@ -103,7 +103,7 @@ function DesignTemplateCard({
   pending: boolean;
   pendingLabel: string;
   disabled: boolean;
-  selected: boolean;
+  previewOpen: boolean;
   onSelect: (template: DesignLibraryTemplate, element: HTMLElement) => void;
   actions?: ReactNode;
 }) {
@@ -129,7 +129,8 @@ function DesignTemplateCard({
         <ImageCardTarget
           aria-labelledby={titleId}
           aria-describedby={template.description ? descriptionId : undefined}
-          aria-pressed={selected}
+          aria-haspopup="dialog"
+          aria-expanded={previewOpen}
           aria-disabled={disabled || undefined}
           onClick={(event) => {
             if (!disabled) onSelect(template, event.currentTarget);

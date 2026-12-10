@@ -18,18 +18,20 @@ import {
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Menu,
-  MenuGroup,
+  MenuSeparator,
   MenuItem,
   MenuPopup,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
-import { IconDots } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useNavigate, useSearchParams } from "react-router";
+
+import { openDesignPath } from "@/lib/design-editor-route";
 
 import {
   DesignShare,
@@ -138,7 +140,7 @@ export function DesignTemplateLibrary({
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-designs"],
       });
-      void navigate(`/design/${result.id}`);
+      openDesignPath(navigate, `/design/${result.id}`);
     } catch (error) {
       toast.add({
         type: "error",
@@ -253,17 +255,16 @@ function TemplateMenu({
             />
           }
         >
-          <IconDots aria-hidden />
+          <DotsHorizontalIcon aria-hidden />
         </MenuTrigger>
         <MenuPopup size="sm" align="end">
-          <MenuGroup>
-            <MenuItem onClick={() => shareRef.current?.open()}>
-              {t("designEditor.share")}
-            </MenuItem>
-            <MenuItem color="danger" disabled={disabled} onClick={onDelete}>
-              {t("home.delete")}
-            </MenuItem>
-          </MenuGroup>
+          <MenuItem onClick={() => shareRef.current?.open()}>
+            {t("designEditor.share")}…
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem color="danger" disabled={disabled} onClick={onDelete}>
+            {t("home.delete")}…
+          </MenuItem>
         </MenuPopup>
       </Menu>
       <DesignShare

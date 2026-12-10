@@ -12,10 +12,12 @@ import {
   PropertyValue,
 } from "@agent-native/toolkit/ui/base-ui/property-list";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
-import { IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import { type ComponentProps, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
+
+import { useInspectorEdgeAnchor } from "./inspector-edge-anchor";
 
 export const INSPECTOR_CONTROL_POPOVER_WIDTH_PX = 256;
 
@@ -49,12 +51,15 @@ export function InspectorControlPopoverContent({
   anchor?: ComponentProps<typeof PopoverPopup>["anchor"];
 }) {
   const t = useT();
+  const { id: popupId, anchor: edgeAnchor } = useInspectorEdgeAnchor();
+  const edgeAnchored = anchor === undefined && side === "left";
   return (
     <PopoverPopup
-      anchor={anchor}
+      id={popupId}
+      anchor={edgeAnchored ? edgeAnchor : anchor}
       side={side}
-      align={align}
-      sideOffset={sideOffset}
+      align={edgeAnchored ? "start" : align}
+      sideOffset={edgeAnchored ? 0 : sideOffset}
       width={`min(${INSPECTOR_CONTROL_POPOVER_WIDTH_PX}px, calc(100vw - 2rem))`}
       className={className}
     >
@@ -71,7 +76,7 @@ export function InspectorControlPopoverContent({
               aria-label={t("designEditor.close")}
               onClick={onClose}
             >
-              <IconX />
+              <Cross2Icon />
             </IconButton>
           </>
         }
@@ -83,7 +88,7 @@ export function InspectorControlPopoverContent({
       {footer ? (
         <>
           <Separator />
-          <div className="flex items-center">{footer}</div>
+          <div className="popover-footer">{footer}</div>
         </>
       ) : null}
     </PopoverPopup>

@@ -23,6 +23,7 @@ import {
   PreviewCardPopup,
   PreviewCardTrigger,
 } from "../../../src/ui/base-ui/preview-card.js";
+import { Switch } from "../../../src/ui/base-ui/switch.js";
 import {
   Tabs,
   TabsList,
@@ -68,13 +69,13 @@ export const NestedRegions: StoryObj = {
         corners="round"
         palette="workspace-blue"
         render={<section aria-label="Design tools" />}
-        className="grid gap-3 rounded-lg bg-surface-canvas p-4 text-fg"
+        className="grid max-w-md justify-items-start gap-3 rounded-lg border border-line bg-surface-canvas p-4 text-fg"
       >
         <Sample label="Design settings" />
         <ThemeProvider
           appTheme="slides"
           render={<section aria-label="Slides tools" />}
-          className="grid gap-3 rounded-lg bg-surface-canvas p-4"
+          className="grid w-full justify-items-start gap-3 rounded-lg border border-line bg-surface-canvas p-4"
         >
           <Sample label="Slide settings" />
           <ThemeProvider
@@ -93,7 +94,10 @@ export const NestedRegions: StoryObj = {
           </ThemeProvider>
         </ThemeProvider>
         <ThemeProvider appTheme="baseline">
-          <ThemeProvider appearance="light" className="grid gap-2">
+          <ThemeProvider
+            appearance="light"
+            className="grid justify-items-start gap-3"
+          >
             <Sample label="Baseline preview" />
             <ThemeProvider appTheme="design">
               <ThemeProvider palette="workspace-blue">
@@ -228,12 +232,18 @@ export const NestedPalettes: StoryObj = {
         <ThemeProvider
           appearance="dark"
           palette="catalog-sky"
-          className="grid gap-3 p-4"
+          className="mt-3 grid max-w-sm justify-items-start gap-3 rounded-lg bg-surface-canvas p-4"
         >
           <Button>Sky dark</Button>
-          <ThemeProvider appearance="light">
+          <ThemeProvider
+            appearance="light"
+            className="grid w-full justify-items-start gap-3 rounded-lg bg-surface-canvas p-3"
+          >
             <Button>Sky light</Button>
-            <ThemeProvider palette="catalog-coral" className="grid gap-2">
+            <ThemeProvider
+              palette="catalog-coral"
+              className="grid justify-items-start gap-3"
+            >
               <Button>Coral light</Button>
               <ThemeProvider appearance="dark">
                 <Button>Coral dark</Button>
@@ -280,12 +290,12 @@ export const ExternalAppearance: StoryObj = {
         <div className={mode} data-palette="catalog-coral" data-radius="large">
           <ThemeProvider
             appTheme="design"
-            className="grid gap-3 bg-surface-canvas p-4 text-fg"
+            className="grid max-w-md justify-items-start gap-3 rounded-lg bg-surface-canvas p-4 text-fg"
           >
             <Button onClick={() => setMode(mode === "dark" ? "light" : "dark")}>
               Change document appearance
             </Button>
-            <div className="light">
+            <div className="light w-full rounded-lg bg-surface-canvas p-3">
               <ThemeProvider appTheme="slides">
                 <ThemeProvider appTheme="design">
                   <Button>Light preview</Button>
@@ -356,7 +366,12 @@ export const TokenOverrides: StoryObj = {
         }}
       >
         <Dialog>
-          <DialogTrigger render={<Button />}>Control size</DialogTrigger>
+          <div className="flex items-center gap-3">
+            <DialogTrigger render={<Button />}>Control size</DialogTrigger>
+            <Button variant="surface" color="gray" size="lg">
+              Large reference
+            </Button>
+          </div>
           <DialogPopup aria-describedby={undefined}>
             <DialogTitle>Control size</DialogTitle>
             <Toggle pressed={tall} onPressedChange={setTall}>
@@ -390,16 +405,19 @@ export const TokenOverrides: StoryObj = {
 
 function DirectionTabs({ label }: { label: string }) {
   return (
-    <Tabs defaultValue="layers">
-      <TabsList aria-label={label}>
-        <TabsTab value="layers">Layers</TabsTab>
-        <TabsTab value="assets">Assets</TabsTab>
-        <TabsTab value="history">History</TabsTab>
-      </TabsList>
-      <TabsPanel value="layers">Layer list</TabsPanel>
-      <TabsPanel value="assets">Asset library</TabsPanel>
-      <TabsPanel value="history">Version history</TabsPanel>
-    </Tabs>
+    <>
+      <div className="mb-1 text-xs text-fg-muted">{label}</div>
+      <Tabs defaultValue="layers">
+        <TabsList aria-label={label}>
+          <TabsTab value="layers">Layers</TabsTab>
+          <TabsTab value="assets">Assets</TabsTab>
+          <TabsTab value="history">History</TabsTab>
+        </TabsList>
+        <TabsPanel value="layers">Layer list</TabsPanel>
+        <TabsPanel value="assets">Asset library</TabsPanel>
+        <TabsPanel value="history">Version history</TabsPanel>
+      </Tabs>
+    </>
   );
 }
 
@@ -417,7 +435,7 @@ function AutomaticDirectionTabs() {
 
 export const ReadingDirection: StoryObj = {
   render: () => (
-    <ThemeProvider dir="rtl" className="grid gap-4">
+    <ThemeProvider dir="rtl" className="grid max-w-md gap-4">
       <ThemeProvider density="compact">
         <DirectionTabs label="Workspace" />
       </ThemeProvider>
@@ -462,6 +480,15 @@ export const ReadingDirection: StoryObj = {
     });
     await userEvent.click(canvas.getByRole("button", { name: "Design" }));
     await expect(getComputedStyle(automatic).direction).toBe("rtl");
+    await waitFor(async () => {
+      const active = within(automatic).getByRole("tab", { selected: true });
+      const line = automatic.querySelector(".tabs-indicator");
+      if (!line) throw new Error("Missing tab indicator");
+      await expect(line.getBoundingClientRect().left).toBeCloseTo(
+        active.getBoundingClientRect().left,
+        0,
+      );
+    });
     await userEvent.click(
       within(automatic).getByRole("tab", { name: "Layers" }),
     );
@@ -488,6 +515,10 @@ export const InitialDialog: StoryObj = {
               closeLabel="Close settings"
             >
               <DialogTitle>Workspace settings</DialogTitle>
+              <label className="mt-3 flex items-center justify-between gap-4 text-sm">
+                Snap to grid
+                <Switch defaultChecked />
+              </label>
             </DialogPopup>
           </Dialog>
           <Dialog>
@@ -532,20 +563,28 @@ export const LogicalPopupSides: StoryObj = {
           dir={dir}
           appearance={dir === "rtl" ? "dark" : "light"}
           render={<section aria-label={dir.toUpperCase()} />}
-          className="grid justify-items-center gap-6 bg-surface-canvas p-6 text-fg"
+          className="grid justify-items-center gap-10 bg-surface-canvas p-8 text-fg"
         >
           <Popover defaultOpen>
             <PopoverTrigger render={<Button />}>Details</PopoverTrigger>
-            <PopoverPopup side="inline-start" style={{ width: "6rem" }}>
+            <PopoverPopup
+              side="inline-start"
+              sideOffset={12}
+              style={{ width: "6rem" }}
+            >
               <PopoverArrow data-testid="start-arrow" />
-              <PopoverTitle>Details</PopoverTitle>
+              <PopoverTitle>Layout</PopoverTitle>
             </PopoverPopup>
           </Popover>
           <PreviewCard defaultOpen>
             <PreviewCardTrigger href="#profile">Profile</PreviewCardTrigger>
-            <PreviewCardPopup side="inline-end" style={{ width: "6rem" }}>
+            <PreviewCardPopup
+              side="inline-end"
+              sideOffset={12}
+              style={{ width: "6rem" }}
+            >
               <PreviewCardArrow data-testid="end-arrow" />
-              Profile
+              Ada
             </PreviewCardPopup>
           </PreviewCard>
         </ThemeProvider>
@@ -584,16 +623,26 @@ export const CanvasNotifications: StoryObj = {
           ref={canvas}
           appearance="dark"
           density="compact"
-          className="min-h-64 rounded-lg bg-surface-canvas p-4"
+          className="min-h-64 rounded-lg bg-surface-canvas p-4 text-fg"
         >
           <Toaster
             container={canvas}
             regionLabel="Canvas notifications"
             closeLabel="Dismiss"
           >
-            <Button onClick={() => toast.add({ title: "Frame exported" })}>
-              Export frame
-            </Button>
+            <div className="flex items-center justify-between gap-3">
+              <span className="type-label">Cover</span>
+              <Button onClick={() => toast.add({ title: "Frame exported" })}>
+                Export frame
+              </Button>
+            </div>
+            <div
+              className="mx-auto mt-5 aspect-video w-60 max-w-full rounded-md"
+              style={{
+                background:
+                  "linear-gradient(135deg, var(--accent-4), var(--accent-9), var(--accent-11))",
+              }}
+            />
           </Toaster>
         </ThemeProvider>
       </ThemeProvider>
@@ -621,7 +670,7 @@ export const SystemAppearance: StoryObj = {
       appearance="system"
       appTheme="design"
       render={<section aria-label="System appearance" />}
-      className="grid gap-3 rounded-lg bg-surface-canvas p-4 text-fg"
+      className="grid max-w-md justify-items-start gap-3 rounded-lg border border-line bg-surface-canvas p-4 text-fg"
     >
       <Sample label="Workspace settings" />
       <ThemeProvider

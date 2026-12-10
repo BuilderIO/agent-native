@@ -22,16 +22,17 @@ import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
-  IconChevronLeft,
-  IconChevronRight,
-  IconSearch,
-} from "@tabler/icons-react";
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MagnifyingGlassIcon,
+} from "@radix-ui/react-icons";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { useDesignArchive } from "@/hooks/use-design-archive";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   readStoredDesignFilter,
   writeStoredDesignFilter,
@@ -44,7 +45,6 @@ import {
 } from "@/lib/design-library-prefs";
 import { warmDesignOpen } from "@/lib/design-open-prefetch";
 
-import { DesignFileMenu } from "./DesignFileMenu";
 import { DesignLibraryControls } from "./DesignLibraryControls";
 import {
   DesignLibraryItems,
@@ -186,7 +186,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
             className="w-full"
           >
             <InputSlot>
-              <IconSearch aria-hidden />
+              <MagnifyingGlassIcon aria-hidden />
             </InputSlot>
           </Input>
         </div>
@@ -228,19 +228,15 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
           items={designs}
           selectedIds={selectedIds}
           onSelectedIdsChange={setSelectedIds}
-          onOpen={(id) => void navigate(`/design/${id}`)}
+          onOpen={(id) => openDesignPath(navigate, `/design/${id}`)}
           onIntent={warmDesignOpen}
           presence={presence.data?.presence}
-          renderMenu={(targets) => (
-            <DesignFileMenu
-              targets={targets}
-              archived={archived}
-              onOpen={(id) => void navigate(`/design/${id}`)}
-              onArchive={archiveSelected}
-              onRestore={restoreSelected}
-              onDelete={setDeleteIds}
-            />
-          )}
+          actions={{
+            archived,
+            onArchive: archiveSelected,
+            onRestore: restoreSelected,
+            onDelete: setDeleteIds,
+          }}
         />
       )}
       {totalPages > 1 ? (
@@ -257,7 +253,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
               onClick={() => setPage(page - 1)}
               disabled={page <= 1 || isFetching}
             >
-              <IconChevronLeft />
+              <ChevronLeftIcon />
               {t("home.paginationPrevious")}
             </Button>
             <Text
@@ -276,7 +272,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
               disabled={page >= totalPages || isFetching}
             >
               {t("home.paginationNext")}
-              <IconChevronRight />
+              <ChevronRightIcon />
             </Button>
           </div>
         </nav>

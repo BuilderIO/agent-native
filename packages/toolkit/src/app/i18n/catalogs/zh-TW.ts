@@ -1253,6 +1253,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在建立分支...",
   "recovery.newChatHint":
     "如果重試後仍出現相同錯誤，請開始新的聊天工作階段，並從已完成的變更繼續。",
+  "recovery.peerEndpointBlocked": "與其他代理的連線遭到封鎖",
+  "recovery.peerEndpointBlockedHint":
+    "網路原則封鎖了為其他代理設定的位址。工作區管理員可以檢查此連線。",
+  "recovery.timeoutHistory": "逾時記錄",
   "recovery.backgroundTimeout":
     "上一次代理背景執行在完成前達到時間限制。部分工作已保留；請繼續或重試以從這裡接續。",
   "recovery.noProgress":
@@ -3318,6 +3322,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "顯示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再顯示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "呼叫 {{agent}}",
+  "toolCells.notRun": "未執行",
   "toolCells.timedOut": "已逾時",
   "toolCells.exitCode": "結束代碼 {{code}}",
   "toolCells.copyOutput": "複製輸出",

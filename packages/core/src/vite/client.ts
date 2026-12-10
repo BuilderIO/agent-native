@@ -804,6 +804,37 @@ function hasToolkitDep(pkg: string, cwd: string): boolean {
   );
 }
 
+function resolvesNestedOptimizeDep(entry: string, cwd: string): boolean {
+  let basedir = cwd;
+  for (const specifier of entry.split(">").map((part) => part.trim())) {
+    const segments = specifier.split("/");
+    const packageName = segments
+      .slice(0, specifier.startsWith("@") ? 2 : 1)
+      .join("/");
+    const packageDir = findInstalledPackageDir(packageName, basedir);
+    if (!packageDir) return false;
+    basedir = packageDir;
+  }
+  return true;
+}
+
+function findInstalledPackageDir(
+  packageName: string,
+  fromDir: string,
+): string | null {
+  for (let dir = fromDir; ; dir = path.dirname(dir)) {
+    const candidate = path.join(
+      dir,
+      "node_modules",
+      ...packagePathSegments(packageName),
+    );
+    if (fs.existsSync(path.join(candidate, "package.json"))) {
+      return fs.realpathSync(candidate);
+    }
+    if (path.dirname(dir) === dir) return null;
+  }
+}
+
 function hasOptimizeDep(pkg: string, cwd: string): boolean {
   if (pkg === "@agent-native/core" && findCorePackageRoot(cwd)) return true;
   return hasDep(pkg, cwd) || hasToolkitDep(pkg, cwd) || hasCoreDep(pkg, cwd);
@@ -1264,10 +1295,6 @@ function getDefaultOptimizeDeps(cwd: string): string[] {
     ...(hasDep("@sentry/browser", cwd)
       ? [{ specifier: "@sentry/browser" }]
       : []),
-    {
-      specifier: "@shadcn/react/message-scroller",
-      packageName: "@shadcn/react",
-    },
     { specifier: "@tanstack/react-query" },
     { specifier: "@tabler/icons-react" },
     { specifier: "@uiw/react-codemirror" },
@@ -1473,7 +1500,7 @@ function getAgentKitOptimizeDeps(cwd: string): string[] {
         ]
       : [];
 
-  return [
+  const entries = [
     ...standaloneChatEntries,
     ...(hasCoreDep("cron-parser", cwd) ? ["@agent-native/core/jobs/cron"] : []),
     ...(hasCoreDep("ajv", cwd)
@@ -1548,6 +1575,9 @@ function getAgentKitOptimizeDeps(cwd: string): string[] {
         ]
       : []),
   ];
+  return entries.filter(
+    (entry) => !entry.includes(">") || resolvesNestedOptimizeDep(entry, cwd),
+  );
 }
 
 function getAgentKitOptimizeExcludes(

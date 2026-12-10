@@ -124,7 +124,7 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
   {
     theme: "dark",
-    // oracle-change: the rebuilt design system paints the dark canvas #212121
+    // oracle-change: Design's dark --surface-canvas now resolves to #212121.
     canvasHex: "212121",
     expectedCanvasRgb: "33,33,33",
     boardTextColor: "rgb(255, 255, 255)",
@@ -164,12 +164,12 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     const rectStart = { x: sampleX - 100, y: sampleY - 240 };
     const rectEnd = { x: rectStart.x + 200, y: rectStart.y + 140 };
     await selectTool(page, "Rectangle");
-    // oracle-change: a shape tool armed from the Frame menu marks the group's options button, not a Rectangle button
+    // oracle-change: an armed shape takes over the Frame group's main button again.
     await expect(
-      page.locator(
-        '[data-design-toolbar-group="frame"] [data-toolbar-disclosure]',
-      ),
-    ).toHaveAttribute("data-pressed", "");
+      page
+        .locator('[data-design-toolbar-group="frame"]')
+        .getByRole("button", { name: "Rectangle", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
     await page.mouse.move(rectStart.x, rectStart.y);
     await page.mouse.down();
     await page.mouse.move(rectEnd.x, rectEnd.y, { steps: 12 });
@@ -212,7 +212,13 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     await page.mouse.down();
     await page.mouse.move(sampleX + 160, sampleY + 200, { steps: 12 });
     await page.mouse.up();
+    const boardText = page
+      .locator("[data-board-surface-layer] iframe")
+      .contentFrame()
+      .locator("[data-agent-native-text-editing]");
+    await expect(boardText).toBeFocused();
     await page.keyboard.type("board text");
+    await expect(boardText).toHaveText("board text");
     await page.keyboard.press("Escape");
 
     await expect

@@ -192,10 +192,18 @@ import {
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
+  applySkillArguments,
+  skillInvocationArguments,
+} from "../server/agent-chat/skill-arguments.js";
+import {
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
   sortResourceSkills,
 } from "../server/agent-chat/skill-frontmatter.js";
+import {
+  getAnStudioChatHooks,
+  isAnStudioChatEngine,
+} from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
   canUseDeployCredentialFallbackForRequest,
@@ -208,6 +216,7 @@ import {
 import { orderCredentialScopes } from "../server/credential-read-order.js";
 import { readBody } from "../server/h3-helpers.js";
 import { resolveHostedHarnessPolicy } from "../server/hosted-harness-policy.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import {
   isPersonalProviderKeyUseRestricted,
   isPersonalProviderPolicyKey,
@@ -505,8 +514,10 @@ import {
   updateRunStatusIfRunning,
   updateRunTerminalStateIfRunning,
   setRunError,
+  setRunModel,
   setRunTerminalReason,
   claimBackgroundRun,
+  publishPreparedBackgroundRun,
   readBackgroundRunClaim,
   recordRunDiagnostic,
   countRunsForTurn,
@@ -521,6 +532,11 @@ import {
   claimSetupResume,
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
+import {
+  mergeSkillRunSettings,
+  resolveSkillModelForEngine,
+  withoutSkillDisallowedActions,
+} from "./skill-run-settings.js";
 import { getStrictToolInputValidator } from "./strict-tool-input.js";
 import { normalizeSubmissionDeadlineMetadata } from "./submission-deadline.js";
 import {
@@ -582,6 +598,7 @@ import {
   AgentChatRequest,
   AgentChatEvent,
   AgentFileMutationProof,
+  type AgentChatRunModelEvent,
   AgentChatReference,
   AgentChatStructuredContentPart,
   AgentChatStructuredMessage,
@@ -2585,6 +2602,7 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 const FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS = 25_000;
 const EMPTY_FINAL_RESPONSE_RETRY_LIMIT = 2;
 const MAX_CONSECUTIVE_MAX_TOKENS_CONTINUATIONS = 3;
+const MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS = 3;
 const TRUNCATED_TOOL_CALL_RETRY_LIMIT = 2;
 const MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT = 6;
 const MAX_INLINE_ATTACHMENT_BASE64_CHARS = MAX_INLINE_FILE_BASE64_CHARS;
@@ -4513,9 +4531,26 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
     : text;
 }
 
+async function resolveAppliedSkillContents(
+  references: AgentChatReference[],
+): Promise<Map<AgentChatReference, string | null>> {
+  const skillRefs = references.filter((r) => r.type === "skill");
+  return new Map(
+    await Promise.all(
+      skillRefs.map(
+        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+      ),
+    ),
+  );
+}
+
 async function enrichMessage(
   message: string,
   references: AgentChatReference[],
+  options: {
+    skillContents?: Map<AgentChatReference, string | null>;
+    skillArguments?: string;
+  } = {},
 ): Promise<string> {
   if (references.length === 0) return message;
 
@@ -4540,7 +4575,19 @@ async function enrichMessage(
   if (skillRefs.length > 0) {
     const skillLines = await Promise.all(
       skillRefs.map(async (r) => {
-        const content = await resolveSkillReferenceContent(r);
+        const resolved = options.skillContents?.has(r)
+          ? options.skillContents.get(r)
+          : await resolveSkillReferenceContent(r);
+        const content = resolved
+          ? applySkillArguments(
+              resolved,
+              skillInvocationArguments(
+                options.skillArguments ?? message,
+                r.name,
+              ),
+              parseSkillFrontmatter(resolved).arguments,
+            )
+          : resolved;
         if (content?.trim()) {
           return `- ${r.name} (${r.path})\n\n<applied-skill name="${escapeReferenceAttribute(r.name)}" path="${escapeReferenceAttribute(r.path)}" source="${escapeReferenceAttribute(r.source)}">\n${capInlineSkillReferenceContent(content)}\n</applied-skill>`;
         }
@@ -4830,7 +4877,14 @@ export type AgentLoopFinalResponseGuardResult =
       clearAllText?: boolean;
       maxRetries?: number;
       expandToolSurface?: boolean;
+      /**
+       * Shown to the user while the retry runs: one plain sentence on why the
+       * draft was withdrawn. Never name actions, prompts or data details.
+       */
+      retryNotice?: string;
     };
+
+const DEFAULT_GUARD_RETRY_NOTICE = "Rechecking this answer before finishing.";
 
 export interface FinalGuardKeptDraft {
   current?:
@@ -7849,6 +7903,7 @@ async function runAgentLoopInternal(opts: {
   processors?: Processor[];
   lateOutcomes: Set<Promise<void>>;
 }): Promise<AgentLoopUsage> {
+  await loadAllLazyActions();
   const { lateOutcomes } = opts;
   const {
     engine,
@@ -9735,7 +9790,41 @@ async function runAgentLoopInternal(opts: {
         followUpResults.length === 0 &&
         !isSignalAborted(signal) &&
         !writeReceiptGuard(turnReceipts(), receiptGuardRetried);
-      if (hasEmptyFinalResponse && !canSettleEmptyFinal) {
+      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
+      const finalResponseDraftText = collectTextParts(
+        assistantContentForHistory,
+      );
+      const receipts = turnReceipts();
+      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
+      if (
+        opts.finalResponseGuard &&
+        (!hasEmptyFinalResponse ||
+          canSettleEmptyFinal ||
+          (terminalStopReason === "end_turn" &&
+            toolResultHistory.length > 0 &&
+            !finalGuardKeptDraft.current))
+      ) {
+        try {
+          guard = await opts.finalResponseGuard({
+            messages,
+            ...(finalResponseGuardRequestText === undefined
+              ? {}
+              : { requestText: finalResponseGuardRequestText }),
+            runStartedAt: budgetStartedAt,
+            assistantContent: assistantContentForHistory,
+            text: finalResponseDraftText,
+            toolCalls: [...toolCallHistory],
+            toolResults: [...toolResultHistory],
+            receipts,
+            retryCount: finalGuardRetries,
+            executionMode: opts.executionMode ?? "act",
+          });
+        } catch (err) {
+          await send({ type: "clear" });
+          throw err;
+        }
+      }
+      if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
         completedFollowUpSuggestions = undefined;
         if (emptyFinalResponseRetries < EMPTY_FINAL_RESPONSE_RETRY_LIMIT) {
           emptyFinalResponseRetries += 1;
@@ -9806,31 +9895,6 @@ async function runAgentLoopInternal(opts: {
         break;
       }
 
-      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
-      const finalResponseDraftText = collectTextParts(
-        assistantContentForHistory,
-      );
-      const receipts = turnReceipts();
-      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
-      if (opts.finalResponseGuard) {
-        try {
-          guard = await opts.finalResponseGuard({
-            messages,
-            requestText: finalResponseGuardRequestText,
-            runStartedAt: budgetStartedAt,
-            assistantContent: assistantContentForHistory,
-            text: finalResponseDraftText,
-            toolCalls: [...toolCallHistory],
-            toolResults: [...toolResultHistory],
-            receipts,
-            retryCount: finalGuardRetries,
-            executionMode: opts.executionMode ?? "act",
-          });
-        } catch (err) {
-          send({ type: "clear" });
-          throw err;
-        }
-      }
       if (receiptGuard) {
         guard = guard
           ? mergeFinalResponseGuards(receiptGuard, guard)
@@ -9870,6 +9934,12 @@ async function runAgentLoopInternal(opts: {
               ? { type: "clear", allText: true }
               : { type: "clear" },
           );
+          await send({
+            type: "activity",
+            label:
+              (typeof guard !== "string" && guard.retryNotice) ||
+              DEFAULT_GUARD_RETRY_NOTICE,
+          });
           messages.push({
             role: "user",
             content: [
@@ -10287,6 +10357,18 @@ async function runAgentLoopInternal(opts: {
           ? directStop.message
           : permanentPreconditionRemedy(directStop?.message ?? sanitizedResult);
         if (permanentRemedy) {
+          if (
+            toolCall.name === "call-agent" &&
+            /\bssrf blocked\b/i.test(permanentRemedy)
+          ) {
+            requestedActionStop ??= {
+              message:
+                "The configured peer address was blocked by the server's network policy.",
+              errorCode: "peer_endpoint_blocked",
+              details: sanitizedResult,
+            };
+            return `${sanitizedResult} Do not retry this peer call during this turn.`;
+          }
           const reason = permanentPreconditionReason(
             toolCall.name,
             permanentRemedy,
@@ -13036,12 +13118,29 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     typeof opts.maxContinuations === "number" && opts.maxContinuations > 0
       ? opts.maxContinuations
       : MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT;
+  const gatewayTimeoutAttemptLimit = Math.min(
+    maxContinuations,
+    MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS,
+  );
 
   const historyPrivacyState = opts.historyPrivacyState ?? { private: false };
   const finalGuardKeptDraft: FinalGuardKeptDraft =
     opts.finalGuardKeptDraft ?? {};
   const localTurnEvents: AgentChatEvent[] = [];
   let continuationReason: AgentLoopContinuationReason | undefined;
+  let consecutiveGatewayTimeoutAttempts = 0;
+  let recordedGatewayTimeoutThisAttempt = false;
+  const setContinuationReason = (reason: AgentLoopContinuationReason) => {
+    continuationReason = reason;
+    if (reason !== "gateway_timeout") {
+      consecutiveGatewayTimeoutAttempts = 0;
+      recordedGatewayTimeoutThisAttempt = false;
+      return;
+    }
+    if (recordedGatewayTimeoutThisAttempt) return;
+    consecutiveGatewayTimeoutAttempts++;
+    recordedGatewayTimeoutThisAttempt = true;
+  };
   const send = createHistoryPrivacySender(
     opts.actions,
     (event) => {
@@ -13050,7 +13149,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
         event.type === "auto_continue" &&
         isAgentLoopContinuationReason(event.reason)
       ) {
-        continuationReason = event.reason;
+        setContinuationReason(event.reason);
         return;
       }
       opts.send(event);
@@ -13061,11 +13160,14 @@ export async function runAgentLoopWithMainChatInternalContinuations(
   let lastAttemptWasUnfinishedContinuation = false;
   for (
     let attempt = 0;
-    !opts.signal.aborted && attempt < maxContinuations;
+    !opts.signal.aborted &&
+    attempt < maxContinuations &&
+    consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit;
     attempt++
   ) {
     lastAttemptWasUnfinishedContinuation = false;
     continuationReason = undefined;
+    recordedGatewayTimeoutThisAttempt = false;
     const attemptStartIndex = localTurnEvents.length;
 
     try {
@@ -13141,7 +13243,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       ) {
         throw err;
       }
-      continuationReason = continuationReasonForResumableError(err);
+      setContinuationReason(continuationReasonForResumableError(err));
     }
 
     if (!continuationReason || opts.signal.aborted) {
@@ -13149,14 +13251,24 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     }
 
     lastAttemptWasUnfinishedContinuation = true;
+    const attemptEvents = localTurnEvents.slice(attemptStartIndex);
+    if (
+      continuationReason === "gateway_timeout" &&
+      (turnHasVisibleText(attemptEvents) ||
+        attemptEvents.some(
+          (event) => event.type === "tool_done" && event.isError !== true,
+        ))
+    ) {
+      consecutiveGatewayTimeoutAttempts = 0;
+    }
     await clearUnseenDraft(localTurnEvents, opts.send, true);
     if (
       continuationReason === "gateway_timeout" &&
-      attempt + 1 < maxContinuations
+      consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit
     ) {
       send({
         type: "activity",
-        label: `Model did not respond — retrying (${attempt + 2}/${maxContinuations})`,
+        label: `Model did not respond — retrying (${consecutiveGatewayTimeoutAttempts + 1}/${gatewayTimeoutAttemptLimit})`,
       });
     }
     appendContinuationCheckpoint(
@@ -13178,7 +13290,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       dispatchedModelCalls,
       hasVisibleText: turnHasVisibleText(localTurnEvents),
       hasSuccessfulToolOutput: producedToolOutput,
-      reason: "continuation_limit",
+      reason:
+        consecutiveGatewayTimeoutAttempts >= gatewayTimeoutAttemptLimit
+          ? "gateway_timeout"
+          : "continuation_limit",
     });
     try {
       opts.onOutcome?.({
@@ -16713,10 +16828,30 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    if (isAnStudioChatEngine(engine) && ownerEmail) {
+      await getAnStudioChatHooks()?.assertWithinLimits({
+        email: ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
+    }
     workerStep("engine_done");
 
+    const appliedSkillContents =
+      await resolveAppliedSkillContents(requestReferences);
+    const skillRunSettings = mergeSkillRunSettings(
+      [...appliedSkillContents.values()].map((content) =>
+        content ? parseSkillFrontmatter(content) : {},
+      ),
+    );
+    const skillModel = resolveSkillModelForEngine(
+      engine,
+      skillRunSettings.model,
+    );
+    const skillEffort = skillRunSettings.effort;
+    const turnRequestModel = skillModel ?? requestModel;
+
     workerStep("model_start");
-    const requestModelIsExplicit = isConcreteModelSelection(requestModel);
+    const requestModelIsExplicit = isConcreteModelSelection(turnRequestModel);
     const configuredModelIsExplicit = isConcreteModelSelection(configuredModel);
     const storedModel =
       !requestModelIsExplicit && !configuredModelIsExplicit
@@ -16725,7 +16860,7 @@ export function createProductionAgentHandler(
     const modelSelection = await applyUncheckedDefaultModelReplacement(
       engine,
       resolveAgentModelSelection({
-        requestModel,
+        requestModel: turnRequestModel,
         configuredModel,
         storedModel,
         defaultModel: engine.defaultModel,
@@ -16799,7 +16934,7 @@ export function createProductionAgentHandler(
     // block this one. Durable chat workers re-enter here and must resolve the
     // same arm from the same request, so no background-worker check goes here.
     const hostedModelExperiment =
-      modelSelectionSource !== "experiment"
+      modelSelectionSource !== "experiment" && !skillModel && !skillEffort
         ? resolveHostedModelExperiment({
             enabled: isHostedModelExperimentEnabled({
               setting: getAppConfig().observability.hostedModelExperiment,
@@ -16830,7 +16965,8 @@ export function createProductionAgentHandler(
 
     const reasoningEffort = resolveAgentRequestReasoningEffort({
       model: effectiveModel,
-      requestEffort: hostedModelExperiment?.effort ?? requestEffort,
+      requestEffort:
+        skillEffort ?? hostedModelExperiment?.effort ?? requestEffort,
       configuredEffort: options.reasoningEffort,
     });
     const modelSupportsVision = isAgentModelVisionCapable(
@@ -17076,7 +17212,10 @@ export function createProductionAgentHandler(
       "\n\n",
     );
     const enrichedMessageThunk = () =>
-      enrichMessage(integrationMessage, requestReferences);
+      enrichMessage(integrationMessage, requestReferences, {
+        skillContents: appliedSkillContents,
+        skillArguments: requestMessage,
+      });
     const loopSettingsThunk = () =>
       readAgentLoopSettings({
         userEmail: ownerEmail ?? getRequestUserEmail() ?? null,
@@ -17588,7 +17727,7 @@ export function createProductionAgentHandler(
       requestMode === "plan"
         ? createPlanModeActionRegistry(surfacedRequestActions)
         : surfacedRequestActions;
-    const requestActions = await filterActionsForAgentDiscovery(
+    const discoverableActions = await filterActionsForAgentDiscovery(
       surfacedActionRegistry,
       {
         caller: "tool",
@@ -17596,6 +17735,10 @@ export function createProductionAgentHandler(
         orgId: getRequestOrgId() ?? null,
         appId: options.appId,
       },
+    );
+    const requestActions = withoutSkillDisallowedActions(
+      discoverableActions,
+      skillRunSettings.disallowedTools,
     );
     const availableRequestTools = getEngineTools(requestActions);
     const initialRequestTools = shouldFilterInitialRequestTools
@@ -17813,6 +17956,7 @@ export function createProductionAgentHandler(
               threadId,
               refusedRunId: setupResumeOfRunId,
               turnId: effectiveTurnId,
+              allowSameTurnReentry: false,
             })
           : undefined;
       prepCleanup.setupResumeClaim = setupResumeClaim;
@@ -17848,7 +17992,7 @@ export function createProductionAgentHandler(
             Boolean(requestTurnId.trim()) &&
             !approvedToolCallsForExecution,
           dispatchMode: dispatchToBackground
-            ? "background"
+            ? "background-preparing"
             : foregroundSelfChainEligible
               ? "foreground-self-chain"
               : "foreground",
@@ -18233,16 +18377,50 @@ export function createProductionAgentHandler(
           return { earlyResponse: stream };
         }
       } catch (error) {
+        const { QueuedSubmissionAdmissionError } =
+          await import("../chat-threads/store.js");
+        const admissionError =
+          error instanceof QueuedSubmissionAdmissionError &&
+          (error.code === "queued_message_id_conflict" ||
+            error.code === "queued_message_id_terminal")
+            ? error
+            : null;
         if (runRowState.foregroundInserted) {
-          const terminalized = await updateRunStatusIfRunning(runId, "errored");
-          if (terminalized) {
-            await setRunTerminalReason(runId, "run_preparation_failed");
-            await setRunError(
+          if (admissionError) {
+            await updateRunTerminalStateIfRunning(runId, {
+              status: "errored",
+              terminalReason: `error:${admissionError.code}`,
+              errorCode: admissionError.code,
+              errorDetail: admissionError.message,
+            });
+          } else {
+            const terminalized = await updateRunStatusIfRunning(
               runId,
-              "run_preparation_failed",
-              error instanceof Error ? error.message : String(error),
+              "errored",
             );
+            if (terminalized) {
+              await setRunTerminalReason(runId, "run_preparation_failed");
+              await setRunError(
+                runId,
+                "run_preparation_failed",
+                error instanceof Error ? error.message : String(error),
+              );
+            }
           }
+        }
+        await setupResumeClaim?.release();
+        if (admissionError) {
+          setResponseStatus(event, 409);
+          return {
+            earlyResponse: {
+              error:
+                admissionError.code === "queued_message_id_conflict"
+                  ? "This message ID was already used for a different submission"
+                  : "This message ID is no longer available for submission",
+              code: admissionError.code,
+              retryable: false,
+            },
+          };
         }
         throw error;
       }
@@ -18282,6 +18460,17 @@ export function createProductionAgentHandler(
       ) {
         await markRunAborted(runId, "user");
         return { earlyResponse: { ok: true, stopped: true } };
+      }
+
+      if (runRowState.foregroundInserted) {
+        prepCleanup.dispatchMayOwnRun = true;
+        if (!(await publishPreparedBackgroundRun(runId))) {
+          prepCleanup.dispatchMayOwnRun = false;
+          if (await isTurnAborted(effectiveThreadId, effectiveTurnId)) {
+            return { earlyResponse: { ok: true, stopped: true } };
+          }
+          throw new Error("Prepared background run no longer holds its slot");
+        }
       }
 
       let dispatched = false;
@@ -18835,6 +19024,16 @@ export function createProductionAgentHandler(
           send({ type: "auto_continue", reason: "run_timeout" });
           return;
         }
+
+        await setRunModel(runId, effectiveModel);
+        await rawSend({
+          type: "rich_event",
+          event: {
+            namespace: "agent-native",
+            name: "run-model",
+            data: { effectiveModel },
+          } satisfies AgentChatRunModelEvent,
+        });
 
         send({
           type: "activity",
@@ -19546,6 +19745,21 @@ export function createProductionAgentHandler(
           } catch {
             // Usage recording failed — don't break the run
           }
+          if (isAnStudioChatEngine(engine) && ownerEmail) {
+            if (turnUsage.builderCreditsUsed != null) {
+              await getAnStudioChatHooks()
+                ?.recordCredits(
+                  { email: ownerEmail, orgId: getRequestOrgId() ?? null },
+                  turnUsage.builderCreditsUsed,
+                )
+                .catch((error: unknown) =>
+                  console.error(
+                    "[agent-native] AN Studio chat credits not recorded",
+                    error,
+                  ),
+                );
+            }
+          }
         }
       },
       handleRunComplete,
@@ -19614,6 +19828,7 @@ export function createProductionAgentHandler(
   return defineEventHandler(async (event) => {
     const prepCleanup: PrepCleanupState = { runStarted: false };
     try {
+      await loadAllLazyActions();
       return await handleAgentChatEvent(event, prepCleanup);
     } catch (error) {
       if (
@@ -19646,13 +19861,15 @@ export function createProductionAgentHandler(
           );
         }
       }
-      try {
-        await prepCleanup.setupResumeClaim?.release();
-      } catch (releaseErr) {
-        console.warn(
-          "[agent-chat] failed to release setup resume claim:",
-          releaseErr,
-        );
+      if (!prepCleanup.runStarted && !prepCleanup.dispatchMayOwnRun) {
+        try {
+          await prepCleanup.setupResumeClaim?.release();
+        } catch (releaseErr) {
+          console.warn(
+            "[agent-chat] failed to release setup resume claim:",
+            releaseErr,
+          );
+        }
       }
       throw error;
     }
