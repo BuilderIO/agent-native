@@ -10,8 +10,19 @@ import {
 } from "../../shared/mcp-provider-hosts.js";
 import { mergeDefinitionsById } from "../../shared/merge-by-id.js";
 import { agentNativePath } from "../api-path.js";
-import { openOAuthPopup } from "../oauth-popup.js";
-import { markMcpConnectionPending } from "./mcp-connection-refresh.js";
+import {
+  fetchOAuthRelayStart,
+  getOAuthRelayEndpoints,
+  openOAuthPopup,
+  openOAuthRelayPopup,
+  runOAuthRelayFlow,
+  shouldUseOAuthRelay,
+} from "../oauth-popup.js";
+import {
+  clearMcpConnectionPending,
+  markMcpConnectionPending,
+} from "./mcp-connection-refresh.js";
+import { notifyMcpConnectionComplete } from "./mcp-connection-resume.js";
 import { mcpIntegrationLogo } from "./mcp-integration-logos.js";
 
 export type McpIntegrationAuthMode = "none" | "headers" | "oauth";
@@ -1021,6 +1032,7 @@ export function navigateToMcpOAuthStart(url: string): boolean {
         );
       }
       url = startUrl.href;
+      if (shouldUseOAuthRelay()) return startMcpOAuthRelay(url);
     }
     const popup = openOAuthPopup({
       initialUrl: url,
@@ -1034,6 +1046,42 @@ export function navigateToMcpOAuthStart(url: string): boolean {
     console.error("Failed to open MCP OAuth popup.", error);
     return false;
   }
+}
+
+function startMcpOAuthRelay(startUrl: string): boolean {
+  const relay = getOAuthRelayEndpoints();
+  const popup = relay ? openOAuthRelayPopup("width=640,height=760") : null;
+  if (!relay || !popup) return false;
+  markMcpConnectionPending();
+  const returnUrl = new URL(startUrl, window.location.href).searchParams.get(
+    "return",
+  );
+  const completionId =
+    returnUrl && URL.canParse(returnUrl, window.location.href)
+      ? new URL(returnUrl, window.location.href).searchParams.get("resume")
+      : null;
+  void runOAuthRelayFlow({
+    popup,
+    relay,
+    start: () => fetchOAuthRelayStart(startUrl),
+    redeemUrl: new URL(
+      agentNativePath("/_agent-native/mcp/servers/oauth/callback"),
+      window.location.href,
+    ).href,
+  }).then((result) => {
+    if (result.status === "connected") {
+      notifyMcpConnectionComplete(completionId ?? undefined);
+      return;
+    }
+    clearMcpConnectionPending();
+    if (result.status === "failed") {
+      console.error(
+        `MCP OAuth relay failed at ${result.stage}.`,
+        result.message ?? "",
+      );
+    }
+  });
+  return true;
 }
 
 export function resolveMcpIntegrationScope(

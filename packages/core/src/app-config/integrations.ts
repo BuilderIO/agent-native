@@ -23,6 +23,13 @@ export const integrationsConfig = z.object({
       env: ["WEBHOOK_BASE_URL"],
       doc: "Optional public base URL for self-callback and webhook targets.",
     }),
+  oauthRelayUrl: z
+    .url({ protocol: /^https$/ })
+    .optional()
+    .meta({
+      env: ["AGENT_NATIVE_OAUTH_RELAY_URL"],
+      doc: "Base URL of an OAuth relay (`{base}/callback`, `{base}/result`) for apps framed on a host that refuses top-level visits. Set by that host; unset keeps OAuth redirects on the app origin.",
+    }),
   platforms: z
     .array(z.string().min(1))
     .optional()

@@ -9,7 +9,13 @@ import {
 import { usePollLoop } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { openMcpAppHostLink } from "@agent-native/core/client/mcp-app-host";
-import { oauthPopupWaitingUrl } from "@agent-native/core/client/oauth-popup";
+import {
+  fetchOAuthRelayStart,
+  getOAuthRelayEndpoints,
+  oauthPopupWaitingUrl,
+  runOAuthRelayFlow,
+  shouldUseOAuthRelay,
+} from "@agent-native/core/client/oauth-popup";
 import { applyBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { useState, useEffect, useCallback, useRef } from "react";
 
@@ -1725,6 +1731,88 @@ export function useBuilderConnectFlow(
             );
           })();
         }
+      } else if (shouldUseOAuthRelay()) {
+        const relay = getOAuthRelayEndpoints();
+        const opened = relay
+          ? openConnectWindow({
+              url: "about:blank",
+              source: clickTrackingSource,
+              ...(clickTrackingFlow !== undefined
+                ? { flow: clickTrackingFlow }
+                : {}),
+              features: "width=600,height=700",
+            })
+          : null;
+        if (!relay || !opened) {
+          connectStartedAtRef.current = null;
+          setConnecting(false);
+          restoreExistingAccount();
+          setError(
+            "Couldn't open Builder. Allow popups and try again.",
+            "launch",
+          );
+          return;
+        }
+        const isCurrentRelayAttempt = () =>
+          mountedRef.current &&
+          connectAttemptIdRef.current === connectAttemptId &&
+          connectStartedAtRef.current === started &&
+          cancelledConnectAttemptIdRef.current !== connectAttemptId;
+        showBuilderConnectPopupPlaceholder(opened);
+        void (async () => {
+          const result = await runOAuthRelayFlow({
+            popup: opened,
+            relay,
+            isCancelled: () => !isCurrentRelayAttempt(),
+            start: async () => {
+              const s = await fetchStatus(undefined, connectAttemptId);
+              if (s) markStatusAvailable();
+              else markStatusUnavailable();
+              const startUrl = withConnectAttempt(
+                s?.connectUrl ?? cachedFreshUrl ?? signedPropUrl ?? fallbackUrl,
+              );
+              return fetchOAuthRelayStart(
+                withBuilderConnectTrackingParams(startUrl, {
+                  source: clickTrackingSource,
+                  ...(clickTrackingFlow !== undefined
+                    ? { flow: clickTrackingFlow }
+                    : {}),
+                }),
+              );
+            },
+            redeemUrl: new URL(
+              agentNativePath("/_agent-native/builder/callback"),
+              origin,
+            ).href,
+          });
+          if (
+            !isCurrentRelayAttempt() ||
+            result.status === "connected" ||
+            result.status === "cancelled"
+          ) {
+            return;
+          }
+          connectStartedAtRef.current = null;
+          setConnecting(false);
+          restoreExistingAccount();
+          trackEvent("builder_connect_failed", {
+            feature: "builder",
+            stage: "client",
+            reason: `oauth_relay_${result.status === "failed" ? result.stage : result.status}`,
+            source: clickTrackingSource,
+            flow:
+              cleanTrackingParam(clickTrackingFlow) ??
+              inferBuilderConnectTrackingFlow(clickTrackingSource),
+          });
+          setError(
+            result.status === "failed" && result.message
+              ? result.message
+              : t("agentChat.settingsShell.builder.setupFailed"),
+            result.status === "failed" && result.stage === "start"
+              ? "launch"
+              : "connection",
+          );
+        })();
       } else {
         const embeddedWindow = isEmbeddedWindow();
         let popupLoadsWaitingPage = embeddedWindow;

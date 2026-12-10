@@ -90,6 +90,7 @@ vi.mock("./remote-store.js", () => ({
   },
 }));
 
+import { resetAppConfigForTests } from "../app-config/store.js";
 import {
   DEFAULT_MCP_INTEGRATIONS,
   mcpUrlRequiresOrganizationScope,
@@ -1268,3 +1269,225 @@ async function invokeCallback(
 function cookieName(setCookie: string): string {
   return setCookie.slice(0, setCookie.indexOf("="));
 }
+
+describe("MCP OAuth relay for framed apps", () => {
+  const RELAY = "https://relay.example.test/oauth/relay";
+  const RELAY_CALLBACK = `${RELAY}/callback`;
+  const relayFlow: McpOAuthFlow = {
+    ...baseFlow,
+    redirectUri: RELAY_CALLBACK,
+    state: "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b",
+  };
+
+  function mountRoutes(reconfigure = vi.fn(async () => true)) {
+    const routes: Array<(event: H3Event) => unknown> = [];
+    callbackMocks.getH3App.mockReturnValue({
+      use: (_base: string, handler: (event: H3Event) => unknown) => {
+        routes.push(handler);
+      },
+    });
+    mountMcpOAuthRoutes({}, { reconfigure });
+    expect(routes).toHaveLength(1);
+    return routes[0];
+  }
+
+  function flowCookie(flow: McpOAuthFlow, crossSite: boolean): string {
+    const writeEvent = mockEvent(new Request("https://app.example.com/start"));
+    setMcpOAuthFlowCookie(writeEvent, flow, true, { crossSite });
+    return writeEvent.res.headers
+      .getSetCookie()
+      .map((value) => value.split(";", 1)[0])
+      .join("; ");
+  }
+
+  function redeemRequest(
+    flow: McpOAuthFlow,
+    headers: Record<string, string>,
+    body: Record<string, string> = {
+      state: flow.state,
+      code: "authorization-code",
+    },
+  ): H3Event {
+    return mockEvent(
+      new Request("https://app.example.com/callback", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          cookie: flowCookie(flow, true),
+          ...headers,
+        },
+        body: JSON.stringify(body),
+      }),
+    );
+  }
+
+  beforeEach(() => {
+    vi.stubEnv("BETTER_AUTH_SECRET", "oauth-routes-test-secret");
+    resetAppConfigForTests();
+    callbackMocks.getH3App.mockReset();
+    callbackMocks.getOrgContext.mockReset().mockResolvedValue(null);
+    callbackMocks.getSession
+      .mockReset()
+      .mockResolvedValue({ email: "alice@example.com" });
+    callbackMocks.startMcpOAuthAuthorization.mockReset().mockResolvedValue({
+      authorizationUrl: new URL("https://auth.example.com/authorize"),
+      codeVerifier: "<CODE_VERIFIER>",
+      state: relayFlow.state,
+      clientInformation: { client_id: "mcp-dynamic-client" },
+    });
+    callbackMocks.finishMcpOAuthAuthorization.mockReset().mockResolvedValue({
+      credentials: {
+        serverUrl: baseFlow.url,
+        clientInformation: baseFlow.clientInformation,
+        tokens: { access_token: "access-token", token_type: "bearer" },
+      },
+    });
+    callbackMocks.addOAuthRemoteServer
+      .mockReset()
+      .mockResolvedValue({ ok: true, server: persistedServer });
+    callbackMocks.validateMcpOAuthCallbackIssuer.mockReset();
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
+  });
+
+  const START_URL =
+    "https://app.example.com/start?name=linear&url=https%3A%2F%2Fmcp.example.com%2Fmcp";
+
+  it("keeps the app-origin redirect when no relay is configured", async () => {
+    const handler = mountRoutes();
+    const result = await handler(mockEvent(new Request(START_URL)));
+
+    expect((result as Response).status).toBe(302);
+    expect(callbackMocks.startMcpOAuthAuthorization).toHaveBeenCalledWith(
+      expect.objectContaining({
+        redirectUrl: expect.stringMatching(
+          /\/_agent-native\/mcp\/servers\/oauth\/callback$/,
+        ),
+      }),
+    );
+  });
+
+  it("refuses a relay start the deployment has no relay for", async () => {
+    const handler = mountRoutes();
+    const event = mockEvent(new Request(`${START_URL}&oauthRelay=1`));
+    await handler(event);
+
+    expect(event.res.status).toBe(400);
+    expect(callbackMocks.startMcpOAuthAuthorization).not.toHaveBeenCalled();
+  });
+
+  it("starts a relay flow as JSON with the relay callback and a cross-site cookie", async () => {
+    vi.stubEnv("AGENT_NATIVE_OAUTH_RELAY_URL", RELAY);
+    resetAppConfigForTests();
+    const handler = mountRoutes();
+    const event = mockEvent(new Request(`${START_URL}&oauthRelay=1`));
+    const result = await handler(event);
+
+    expect(result).toEqual({
+      authorizationUrl: "https://auth.example.com/authorize",
+      state: relayFlow.state,
+    });
+    expect(callbackMocks.startMcpOAuthAuthorization).toHaveBeenCalledWith(
+      expect.objectContaining({ redirectUrl: RELAY_CALLBACK }),
+    );
+    const cookies = event.res.headers.getSetCookie();
+    expect(cookies.length).toBeGreaterThan(0);
+    for (const cookie of cookies) {
+      expect(cookie).toMatch(/SameSite=None/i);
+      expect(cookie).toMatch(/Partitioned/i);
+    }
+  });
+
+  it("rejects a cross-origin relay redeem before any token exchange", async () => {
+    vi.stubEnv("AGENT_NATIVE_OAUTH_RELAY_URL", RELAY);
+    resetAppConfigForTests();
+    const handler = mountRoutes();
+    const event = redeemRequest(relayFlow, { "sec-fetch-site": "cross-site" });
+    await handler(event);
+
+    expect(event.res.status).toBe(403);
+    expect(callbackMocks.finishMcpOAuthAuthorization).not.toHaveBeenCalled();
+  });
+
+  it("rejects a redeem whose Origin is another host when fetch metadata is absent", async () => {
+    vi.stubEnv("AGENT_NATIVE_OAUTH_RELAY_URL", RELAY);
+    resetAppConfigForTests();
+    const handler = mountRoutes();
+    const event = redeemRequest(relayFlow, {
+      origin: "https://attacker.example.test",
+    });
+    await handler(event);
+
+    expect(event.res.status).toBe(403);
+    expect(callbackMocks.finishMcpOAuthAuthorization).not.toHaveBeenCalled();
+  });
+
+  it("redeems a same-origin relay result with the relay redirect URI", async () => {
+    vi.stubEnv("AGENT_NATIVE_OAUTH_RELAY_URL", RELAY);
+    resetAppConfigForTests();
+    const reconfigure = vi.fn(async () => true);
+    const handler = mountRoutes(reconfigure);
+    const result = await handler(
+      redeemRequest(relayFlow, { "sec-fetch-site": "same-origin" }),
+    );
+
+    expect(result).toEqual({ ok: true, connected: true });
+    expect(callbackMocks.finishMcpOAuthAuthorization).toHaveBeenCalledWith(
+      expect.objectContaining({
+        redirectUrl: RELAY_CALLBACK,
+        authorizationCode: "authorization-code",
+        codeVerifier: "<CODE_VERIFIER>",
+      }),
+    );
+    expect(reconfigure).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses to redeem a flow that was started on the app callback", async () => {
+    vi.stubEnv("AGENT_NATIVE_OAUTH_RELAY_URL", RELAY);
+    resetAppConfigForTests();
+    const handler = mountRoutes();
+    const appFlow = { ...relayFlow, redirectUri: baseFlow.redirectUri };
+    const event = redeemRequest(appFlow, { "sec-fetch-site": "same-origin" });
+    await handler(event);
+
+    expect(event.res.status).toBe(400);
+    expect(callbackMocks.finishMcpOAuthAuthorization).not.toHaveBeenCalled();
+  });
+
+  it("refuses to finish a relay flow through the GET callback", async () => {
+    vi.stubEnv("AGENT_NATIVE_OAUTH_RELAY_URL", RELAY);
+    resetAppConfigForTests();
+    const handler = mountRoutes();
+    const event = mockEvent(
+      new Request(
+        `https://app.example.com/callback?state=${relayFlow.state}&code=authorization-code`,
+        { headers: { cookie: flowCookie(relayFlow, false) } },
+      ),
+    );
+    await handler(event);
+
+    expect(event.res.status).toBe(400);
+    expect(callbackMocks.finishMcpOAuthAuthorization).not.toHaveBeenCalled();
+  });
+
+  it("refuses a relay redeem with a state that does not match the flow", async () => {
+    vi.stubEnv("AGENT_NATIVE_OAUTH_RELAY_URL", RELAY);
+    resetAppConfigForTests();
+    const handler = mountRoutes();
+    const event = redeemRequest(
+      relayFlow,
+      { "sec-fetch-site": "same-origin" },
+      {
+        state: "00000000-0000-4000-8000-000000000000",
+        code: "authorization-code",
+      },
+    );
+    await handler(event);
+
+    expect(event.res.status).toBe(400);
+    expect(callbackMocks.finishMcpOAuthAuthorization).not.toHaveBeenCalled();
+  });
+});
