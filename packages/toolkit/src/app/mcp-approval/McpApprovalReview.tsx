@@ -282,7 +282,7 @@ function ReviewFrame({
       <div className="mb-6 flex items-center gap-1.5 text-sm font-semibold">
         <AgentNativeIcon
           aria-hidden="true"
-          className="h-3.5 w-6 text-primary"
+          className="h-3.5 w-6 text-foreground"
         />
         {appName}
       </div>

@@ -5,8 +5,14 @@ time from the command menu (Cmd+K → "What's new").
 
 ## 2026-12-07
 
+### Improved
+
+- Pages open ready to type sooner, especially ones nobody has opened in the editor yet, like rows an agent wrote. Opening a page from the sidebar or a collection now asks for its live copy at the same time as the page, and the server builds a missing live copy from the saved text instead of waiting for your browser to build it and send it back.
+- Analytics charts in a page now update on their own when someone who can edit the page opens it. A chart whose copy is over an hour old asks Analytics again, one chart at a time. The page saves the new copy only if the numbers changed, or once a day to keep the chart's date current, so its history doesn't fill up with refreshes. People who can only read the page see the last saved copy, and their opening never reaches Analytics.
+
 ### Fixed
 
+- An agent can no longer accept one piece of a suggested edit on its own, such as half of a reworded sentence. It has to accept all of the edit's pieces together, as Accept on the suggestion card does, so a page never ends up with part of an edit.
 - Suggestion cards now say what changed in plain words. Making words bold reads "Format “permit”: Bold", removing a link reads "Remove “park rules”" without its web address, deleting a code line names that whole line, and a group typed in Suggesting mode is titled "Suggestions". A new bullet typed above one you just lengthened is its own suggestion, drawn in its own bullet.
 
 ## 2026-12-06

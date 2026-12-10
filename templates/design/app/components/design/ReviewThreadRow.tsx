@@ -17,7 +17,7 @@ import {
   ThreadRowMedia,
   ThreadRowMeta,
 } from "@agent-native/toolkit/ui/base-ui/thread-row";
-import { IconCircleCheck } from "@tabler/icons-react";
+import { CheckCircledIcon } from "@radix-ui/react-icons";
 
 export interface ReviewThreadRowProps {
   thread: ReviewThread;
@@ -83,7 +83,7 @@ export function ReviewThreadRow({
         </ThreadRowMedia>
         {resolved || unread ? (
           <ThreadRowIndicator dot={!resolved && unread}>
-            {resolved ? <IconCircleCheck aria-hidden="true" /> : null}
+            {resolved ? <CheckCircledIcon aria-hidden="true" /> : null}
           </ThreadRowIndicator>
         ) : null}
       </ThreadRowHeader>

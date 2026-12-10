@@ -44,7 +44,6 @@ export function TokenColorPicker({
         <ColorSwatch
           size="sm"
           value={shown}
-          style={{ borderRadius: "var(--radius-1)" }}
           render={
             <button
               type="button"

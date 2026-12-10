@@ -220,14 +220,14 @@ describe("agent-native shell surface tokens", () => {
       /\.agent-sidebar-panel\[data-agent-sidebar-animation="drawer"\][\s\S]*?box-shadow: var\(--agent-kit-drawer-elevation\);/s,
     );
     expect(tokens).toMatch(
-      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[\s\S]*?--agent-kit-shadow-color: var\(--surface-canvas\);[\s\S]*?--agent-kit-drawer-elevation:/s,
+      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[^}]*--agent-kit-drawer-elevation:[^}]*var\(--agent-kit-shadow-color\)/s,
     );
     expect(css).not.toContain("hsl(var(--foreground) / 0.07)");
     expect(css).not.toContain("hsl(var(--foreground) / 0.12)");
     expect(css).not.toContain("hsl(var(--agent-shadow)");
-    expect(tokens).toContain("--agent-kit-shadow-color: var(--fg-default);");
+    expect(tokens).toContain("--agent-kit-shadow-color: black;");
     expect(tokens).toMatch(
-      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[\s\S]*?--agent-kit-shadow-color: var\(--surface-canvas\);[\s\S]*?--agent-kit-composer-elevation:[\s\S]*?color-mix\(\s*in srgb,\s*var\(--agent-kit-shadow-color\) 22%,\s*transparent\s*\)/s,
+      /:is\(\.dark, :root\[data-theme="dark"\]:not\(\.light\)\)\s*\{[^}]*--agent-kit-composer-elevation:[^;]*var\(--shadow-tint-a2\)/s,
     );
     expect(css).toMatch(
       /::view-transition-old\(agent-native-sidebar-drawer\),\s*::view-transition-new\(agent-native-sidebar-drawer\)[\s\S]*?height: 100%;/s,

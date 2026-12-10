@@ -1047,6 +1047,8 @@ function PromptComposerInner({
   const composerModelListLoading =
     showModelSelector &&
     (modelListLoading ?? (availableModels ? false : models.isLoading));
+  const composerModelListUnavailable =
+    showModelSelector && !availableModels && models.isError === true;
   const handleModelChange = showModelSelector
     ? (onModelChange ?? models.onModelChange)
     : undefined;
@@ -1203,8 +1205,10 @@ function PromptComposerInner({
   >(NO_HIDDEN_ATTACHMENTS);
   const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
   useEffect(() => {
-    if (engineState !== "unavailable") setEngineNoticeDismissed(false);
-  }, [engineState]);
+    if (engineState !== "unavailable" && !composerModelListUnavailable) {
+      setEngineNoticeDismissed(false);
+    }
+  }, [composerModelListUnavailable, engineState]);
   const retryEngineStatus = useCallback(() => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
@@ -1311,11 +1315,15 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {engineState === "unavailable" &&
+        {(composerModelListUnavailable || engineState === "unavailable") &&
         !setupCardVisible &&
         !engineNoticeDismissed ? (
           <ComposerNotice
-            noticeId="provider-status-unavailable"
+            noticeId={
+              composerModelListUnavailable
+                ? "model-list-unavailable"
+                : "provider-status-unavailable"
+            }
             actions={
               <Button
                 type="button"
@@ -1329,7 +1337,11 @@ function PromptComposerInner({
             onDismiss={() => setEngineNoticeDismissed(true)}
             dismissLabel={t("agentChat.common.dismiss")}
           >
-            {t("agentChat.setup.providerStatusUnavailable")}
+            {t(
+              composerModelListUnavailable
+                ? "agentChat.setup.modelListUnavailable"
+                : "agentChat.setup.providerStatusUnavailable",
+            )}
           </ComposerNotice>
         ) : null}
         <PromptAttachmentStrip
@@ -1436,6 +1448,7 @@ function PromptComposerInner({
           agentOnly={agentOnly}
           showAutoModelOption={showAutoModelOption}
           modelListLoading={composerModelListLoading}
+          modelListUnavailable={composerModelListUnavailable}
           modelSelectorChevron={modelSelectorChevron}
           onModelChange={handleModelChange}
           onEffortChange={handleEffortChange}

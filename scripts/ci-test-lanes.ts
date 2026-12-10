@@ -18,7 +18,11 @@ import {
   isStandaloneE2eRunner,
   normalizeChangedPath,
 } from "./ci-change-scope.ts";
-import { loadTimings, type TestTimings } from "./ci-test-timings.ts";
+import {
+  loadTimings,
+  WALL_RATIO_PREFIX,
+  type TestTimings,
+} from "./ci-test-timings.ts";
 import { pnpmCommand } from "./lib/pnpm-command.ts";
 
 const ROOT = process.cwd();
@@ -75,15 +79,18 @@ interface TestFile {
 
 interface WeightedPkg {
   name: string;
+  dir?: string;
   files: number;
   shardable?: boolean;
   tests?: readonly TestFile[];
+  startup?: number;
 }
 
 interface LaneItem {
   name: string;
   files: number;
   shard?: string;
+  tests?: string[];
 }
 
 type PnpmWorkspace = {
@@ -272,6 +279,8 @@ export function assertVisualTestPackages(
 }
 
 const MIN_TEST_WEIGHT = 0.1;
+const CORE_DIR = "packages/core";
+const PACKAGE_STARTUP_SECONDS = 10;
 
 function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
@@ -283,7 +292,7 @@ export function weighTests(
   files: readonly string[],
   timings: TestTimings | null,
 ): TestFile[] {
-  const fallback = timings ? median([...timings.values()]) : 1;
+  const fallback = timings ? median(fileSeconds(timings)) : 1;
   const weighed = files.map((file) => ({
     file,
     weight: Math.max(
@@ -291,7 +300,27 @@ export function weighTests(
       timings?.get(`${dir}/${file}`) ?? fallback,
     ),
   }));
-  return mergeShadowedTests(weighed);
+  const tests = dir === CORE_DIR ? mergeShadowedTests(weighed) : weighed;
+  const ratio = timings ? wallRatio(dir, timings) : 1;
+  return tests.map((test) => ({ ...test, weight: test.weight * ratio }));
+}
+
+function wallRatio(dir: string, timings: TestTimings): number {
+  const own = timings.get(`${WALL_RATIO_PREFIX}${dir}`);
+  if (own !== undefined && own > 0) return own;
+  const known = [...timings]
+    .filter(([name, ratio]) => name.startsWith(WALL_RATIO_PREFIX) && ratio > 0)
+    .map(([, ratio]) => ratio);
+  console.warn(
+    `::warning::No usable wall/sum ratio for ${dir}; using the median of the others.`,
+  );
+  return known.length ? median(known) : 1;
+}
+
+function fileSeconds(timings: TestTimings): number[] {
+  return [...timings]
+    .filter(([name]) => !name.startsWith(WALL_RATIO_PREFIX))
+    .map(([, seconds]) => seconds);
 }
 
 function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
@@ -313,7 +342,9 @@ function weighPackages(
   return pkgs.map((pkg) => {
     const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings);
     return {
+      startup: timings ? PACKAGE_STARTUP_SECONDS : 0,
       name: pkg.name,
+      dir: pkg.dir,
       files: Math.max(
         1,
         tests.reduce((sum, test) => sum + test.weight, 0),
@@ -573,6 +604,7 @@ export function listTestFiles(dir: string): string[] {
 interface PackageShard {
   name: string;
   shard: string;
+  tests?: string[];
 }
 
 interface Lane {
@@ -657,12 +689,18 @@ export function splitLargePackages(
           ),
         )
       : 1;
-    if (count < 2) return [{ name: pkg.name, files: pkg.files }];
-    return shardsOf(pkg.files, undefined, count).map((shard, index) => ({
-      name: pkg.name,
-      files: shard.weight,
-      shard: `${index + 1}/${count}`,
-    }));
+    const startup = pkg.startup ?? 0;
+    if (count < 2) return [{ name: pkg.name, files: pkg.files + startup }];
+    return shardsOf(pkg.files, pkg.dir ? pkg.tests : undefined, count).map(
+      (shard, index) => ({
+        name: pkg.name,
+        files: shard.weight + startup,
+        shard: `${index + 1}/${count}`,
+        ...(shard.files && {
+          tests: shard.files.map((file) => `${pkg.dir}/${file}`),
+        }),
+      }),
+    );
   });
 }
 
@@ -839,6 +877,7 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
                 {
                   name: item.name,
                   shard: item.shard,
+                  ...(item.tests && { tests: item.tests }),
                 },
               ]
             : [],
@@ -849,6 +888,38 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
         coreMode: b.coreShard ? coreMode : "",
       };
     });
+}
+
+const BROWSER_IMPORT_RE =
+  /^\s*import\s+(?!type\s)[^;]*?from\s*["'][^"']*(?:playwright|chromium)|(?:require|import)\s*\(\s*["'][^"']*(?:playwright|chromium)/m;
+
+function packageTestFiles(dir: string, tests?: string[]): string[] {
+  return (tests ?? listTestFiles(dir)).map((file) =>
+    path.join(ROOT, dir, file),
+  );
+}
+
+export function laneNeedsBrowser(
+  lane: Pick<Lane, "lane" | "packages" | "packageShards" | "coreFiles">,
+  dirs: ReadonlyMap<string, string>,
+): boolean {
+  const dirOf = (name: string): string => {
+    const dir = dirs.get(name);
+    if (!dir) throw new Error(`${lane.lane} names unknown package ${name}`);
+    return dir;
+  };
+  const files = [
+    ...(lane.coreFiles ? packageTestFiles(dirOf(CORE), lane.coreFiles) : []),
+    ...lane.packages.flatMap((name) => packageTestFiles(dirOf(name))),
+    ...lane.packageShards.flatMap((shard) =>
+      shard.tests
+        ? shard.tests.map((file) => path.join(ROOT, file))
+        : packageTestFiles(dirOf(shard.name)),
+    ),
+  ];
+  return files.some((file) =>
+    BROWSER_IMPORT_RE.test(readFileSync(file, "utf8")),
+  );
 }
 
 function isCompleteShardSet(shards: readonly string[]): boolean {
@@ -1035,7 +1106,16 @@ async function main(): Promise<void> {
     "visual_consumers",
     visual ? (includesDesign ? "content-slides" : "design-content-slides") : "",
   );
-  emit("matrix", JSON.stringify({ include: lanes }));
+  const dirs = new Map(all.map((pkg) => [pkg.name, pkg.dir]));
+  emit(
+    "matrix",
+    JSON.stringify({
+      include: lanes.map((lane) => ({
+        ...lane,
+        browser: laneNeedsBrowser(lane, dirs),
+      })),
+    }),
+  );
   emit("has_tests", String(lanes.length > 0));
   emit("catalog_contract_apps", catalogContractApps);
   summarize(lanes, coreFiles, coreMode);

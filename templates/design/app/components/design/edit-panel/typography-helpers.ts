@@ -31,8 +31,6 @@ export function isKnownFontWeight(value: string): boolean {
   return FONT_WEIGHT_OPTIONS.some((option) => option.value === value);
 }
 
-export type TextResizeMode = "auto-width" | "auto-height" | "fixed";
-
 export type LineHeightUnit = "px" | "%";
 
 export interface LineHeightFieldValue {
@@ -369,16 +367,6 @@ export function letterSpacingScrubCssValue(
   unit: LetterSpacingUnit,
 ): string {
   return letterSpacingCssValue(value, unit);
-}
-
-export function resolveFixedResizeDimension(
-  authoredValue: string | undefined,
-  isAuto: boolean,
-  boundingSizePx: number,
-): string {
-  if (authoredValue && !isAuto) return authoredValue;
-  const size = Number.isFinite(boundingSizePx) ? Math.round(boundingSizePx) : 0;
-  return `${Math.max(1, size)}px`;
 }
 
 export function resolveFontFamilyFieldValue(

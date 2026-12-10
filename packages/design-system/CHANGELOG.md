@@ -1,5 +1,40 @@
 # @agent-native/design-system
 
+## 0.240.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.0
+
+### Minor Changes
+
+- cdd4309: Menu, select, combobox and autocomplete popups default to the solid accent highlight, and row highlights no longer fade. Token fields and the font picker are comboboxes: the whole field opens one list, typing in the field filters it, and the chevron is decoration. Token lists no longer have a search field of their own, and `searchLabel` and `search` labels are removed. `FontWeightPicker` is a select that lists weights, then tokens under a heading with Detach first; its `weights` and `close` labels are removed. `FontPicker` lists tokens under a heading instead of a tab and drops the unused `fonts`, `close`, `search`, `sources`, `allFonts`, `googleFonts` and `inThisDesign` labels and the `close`, `sources`, `addFont` and `search` icons. The tabbed `font-picker-shell` module is removed.
+
+### Patch Changes
+
+- cdd4309: Narrow inspector size fields keep the same label gap as the other fields.
+- Release all public npm packages with a patch version bump.
+
+## 0.239.0
+
+### Patch Changes
+
+- 4c80c18: Find editor controls by task or symbol with the optional discovery module. The installed manifest includes usage guidance and links to related modules, and the package ships a portable coding agent skill. Browse versioned Markdown guides and executable editor recipes. Use the optional an-design CLI and MCP server for setup, design references, validation and visual input checks.
+
+  Copy independently typechecked examples from every component guide. Updated editor demos show interaction states, and right-to-left controls keep their indicators aligned.
+
+- 9cddece: Adds `FontWeightPicker`, a Weights and Tokens picker that shares `FontPicker`'s header, and `FontPicker` lists Detach first on its Tokens tab when given `onDetach`.
+- Release all public npm packages with a patch version bump.
+- 9cddece: `PropertyTokenCombobox` opens with nothing highlighted, adds a search field, lists rows from the typed value (equal tokens, Use, and a create form), leading rows, a mixed-selection Detach row and tooltips on cut-off names, and `PropertyNumber`'s api gains `commitText`.
+
 ## 0.238.0
 
 ### Minor Changes

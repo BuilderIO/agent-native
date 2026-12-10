@@ -13,14 +13,9 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { Cross2Icon, ExternalLinkIcon, Link2Icon } from "@radix-ui/react-icons";
 import { maxPenCornerRadius } from "@shared/pen-path";
-import {
-  IconX,
-  IconLayoutSidebar,
-  IconDeviceFloppy,
-  IconExternalLink,
-  IconLink,
-} from "@tabler/icons-react";
+import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
 import { BuildMenu } from "@/components/design/BuildMenu";
 import { CodeViewButton } from "@/components/design/CodeViewDialog";
@@ -47,7 +42,7 @@ import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
 import { TurnSelectionNotice } from "@/components/design/TurnSelectionNotice";
-import { DesignAccessState } from "@/components/DesignAccessState";
+import { DesignAccessScreen } from "@/components/DesignAccessScreen";
 import { DesignCommandMenu } from "@/components/DesignCommandMenu";
 import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
 import { useDesignViewers } from "@/hooks/use-design-viewers";
@@ -89,10 +84,7 @@ import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
 } from "./editor-constants";
-import {
-  buildSignInHrefForComment,
-  buildSignInHrefForDesignIntent,
-} from "./editor-helpers";
+import { buildSignInHrefForDesignIntent } from "./editor-helpers";
 import { resolveLocalhostSourceWriteContent } from "./editor-state";
 import { resolveScreenRoute } from "./interact-routes";
 import { resolveLeftSidebarWidth } from "./left-sidebar-width";
@@ -258,14 +250,11 @@ export function useDesignEditorView(editor: {
     pendingGenerationActive,
     generating,
     designLoading,
+    designFetching,
     refetchDesign,
     designAccessStatus,
     designAccessStatusLoading,
     designAccessStatusError,
-    refetchDesignAccessStatus,
-    requestDesignAccessMutation,
-    designAccessRequestSent,
-    handleRequestDesignAccess,
     design,
     canShareDesign,
     canEditDesign,
@@ -300,12 +289,8 @@ export function useDesignEditorView(editor: {
     tweakMutationsEnabled,
     handleTokensApplied,
   } = editorFilesAndSaving;
-  const {
-    activeFile,
-    activeScreenSnapshotOnly,
-    activeOverviewScreen,
-    activeCanvasSourceType,
-  } = editorActiveScreenAndGeometry;
+  const { activeFile, activeScreenSnapshotOnly, activeOverviewScreen } =
+    editorActiveScreenAndGeometry;
   const {
     currentUser,
     runtimeLayerSnapshotReadiness,
@@ -365,7 +350,6 @@ export function useDesignEditorView(editor: {
     handleStyleChange,
     handleStylesChange,
     commitStylesByTarget,
-    handleFontUploaded,
   } = editorSelectionAndStyles;
   const { breakpointContext } = editorScreenChangeHandlers;
   const {
@@ -605,23 +589,11 @@ export function useDesignEditorView(editor: {
 
   if (!design) {
     return (
-      <DesignAccessState
-        accessStatus={designAccessStatus}
-        accessStatusError={
-          designAccessStatusError ||
-          !designAccessStatus ||
-          designAccessStatus.hasAccess
-        }
-        readFailed={
-          !designAccessStatusError && Boolean(designAccessStatus?.hasAccess)
-        }
-        accessRequestPending={requestDesignAccessMutation.isPending}
-        accessRequestSent={designAccessRequestSent}
-        signInHref={buildSignInHrefForComment()}
-        onRequestAccess={() => void handleRequestDesignAccess()}
-        onRetryAccessCheck={() => {
-          void Promise.all([refetchDesign(), refetchDesignAccessStatus()]);
-        }}
+      <DesignAccessScreen
+        designId={id}
+        reloading={designFetching}
+        onReload={() => void refetchDesign()}
+        loading={<DesignEditorSkeleton embedded={embedded} />}
       />
     );
   }
@@ -864,11 +836,11 @@ export function useDesignEditorView(editor: {
           aria-label={"Open local preview" /* i18n-ignore */}
           title={activeScreenPreviewUrl}
         >
-          <IconLink />
+          <Link2Icon />
           <span className="type-code min-w-0 flex-1 truncate">
             {activeScreenPreviewUrl}
           </span>
-          <IconExternalLink />
+          <ExternalLinkIcon />
         </ButtonLink>
         {(activeLocalhostRouteIsWritable ||
           activeLocalhostRouteIsCompiledSource) &&
@@ -1266,10 +1238,6 @@ export function useDesignEditorView(editor: {
     onComponentPropApplied: handleComponentPropApplied,
     onShaderSourceApplied: handleShaderSourceApplied,
     onShaderSourceEdit: handleShaderSourceEdit,
-    onFontUploaded:
-      canEditActiveVisualScreen && activeCanvasSourceType === "inline"
-        ? handleFontUploaded
-        : undefined,
     onStyleChange: handleStyleChange,
     onStylesChange: handleStylesChange,
     onStylesChangeByTarget: commitStylesByTarget,
@@ -1369,7 +1337,7 @@ export function useDesignEditorView(editor: {
                 getDesignHostChannel().send({ type: "design:close" });
               }}
             >
-              <IconX />
+              <Cross2Icon />
             </IconButton>
           </div>
           <iframe

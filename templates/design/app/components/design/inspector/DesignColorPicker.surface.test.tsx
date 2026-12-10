@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
 
 import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { CheckIcon, CopyIcon } from "@radix-ui/react-icons";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import enUS from "../../../i18n/en-US";
@@ -144,6 +146,11 @@ describe("DesignColorPicker surface", () => {
   });
 });
 
+const iconPath = (Icon: typeof CheckIcon) =>
+  /\sd="([^"]+)"/.exec(renderToStaticMarkup(<Icon />))?.[1] ?? "";
+const drawsIcon = (button: HTMLElement, Icon: typeof CheckIcon) =>
+  button.querySelector("svg path")?.getAttribute("d") === iconPath(Icon);
+
 describe("DesignColorPicker copy button", () => {
   async function clickCopy(writeText: () => Promise<void>) {
     vi.stubGlobal("navigator", { clipboard: { writeText } });
@@ -161,14 +168,14 @@ describe("DesignColorPicker copy button", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     const button = await clickCopy(writeText);
     expect(writeText).toHaveBeenCalledWith("#3b82f6");
-    expect(button.querySelector(".tabler-icon-check")).not.toBeNull();
+    expect(drawsIcon(button, CheckIcon)).toBe(true);
   });
 
   it("does not claim success when the clipboard write is refused", async () => {
     const writeText = vi.fn().mockRejectedValue(new Error("denied"));
     const button = await clickCopy(writeText);
     expect(writeText).toHaveBeenCalledWith("#3b82f6");
-    expect(button.querySelector(".tabler-icon-check")).toBeNull();
-    expect(button.querySelector(".tabler-icon-copy")).not.toBeNull();
+    expect(drawsIcon(button, CheckIcon)).toBe(false);
+    expect(drawsIcon(button, CopyIcon)).toBe(true);
   });
 });

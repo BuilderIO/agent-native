@@ -1353,6 +1353,9 @@ export function appendCanvasPrimitiveToHtml(
     if (primitive.kind === "text" && primitive.autoSize) {
       element.style.width = "max-content";
       element.style.height = "auto";
+    } else if (primitive.kind === "text") {
+      element.style.width = `${width}px`;
+      element.style.height = "auto";
     } else {
       element.style.width = `${width}px`;
       element.style.height = `${height}px`;

@@ -1144,8 +1144,9 @@ export async function resolveHasBuilderPrivateKey(): Promise<boolean> {
 }
 
 export async function resolveHasCompleteBuilderConnection(): Promise<boolean> {
-  const creds = await resolveBuilderCredentials();
-  return !!(creds.privateKey && creds.publicKey);
+  const { hasUsableBuilderConnection } =
+    await import("../agent/engine/registry.js");
+  return hasUsableBuilderConnection();
 }
 
 /**

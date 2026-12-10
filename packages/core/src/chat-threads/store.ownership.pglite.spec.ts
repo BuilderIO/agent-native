@@ -201,7 +201,7 @@ async function share(
 
 describe("chat thread ownership lists (real SQL)", () => {
   beforeAll(async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE chat_threads (
         id TEXT PRIMARY KEY,

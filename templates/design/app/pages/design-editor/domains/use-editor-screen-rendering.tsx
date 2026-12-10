@@ -243,6 +243,7 @@ export function useEditorScreenRendering({
     canEditLiveScreen,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
   } = editorLiveEditsAndPresence;
   const {
     hoveredCanvasSelectorCandidates,
@@ -913,7 +914,9 @@ export function useEditorScreenRendering({
             screenSnapshotOnly ? undefined : handleLiveRoutePathChange
           }
           previewColorScheme={screenIsActive ? previewColorScheme : null}
-          previewReloadNonce={screenReloadNonces[screen.id] ?? 0}
+          previewReloadNonce={
+            (screenReloadNonces[screen.id] ?? 0) + fusionRunReloadNonce
+          }
           onPreviewThemeStatus={handlePreviewThemeStatus}
           onPrototypeNavigate={
             mode === "interact" && screenIsActive
@@ -1219,6 +1222,7 @@ export function useEditorScreenRendering({
       getRuntimeVerificationSnapshotCallback,
       designFusionUrl,
       fusionAppStarting,
+      fusionRunReloadNonce,
       handleComponentSourceJump,
       inScreenGradientEditTarget,
       handleInScreenGradientEditChange,

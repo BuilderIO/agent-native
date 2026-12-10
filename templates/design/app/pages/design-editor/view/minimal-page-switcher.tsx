@@ -6,7 +6,7 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 
 import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorLayerModels } from "../domains/use-editor-layer-models";
@@ -42,7 +42,7 @@ export function renderMinimalPageSwitcher({
         }
       >
         <span className="truncate">{activePage.name}</span>
-        <IconChevronDown />
+        <ChevronDownIcon />
       </MenuTrigger>
       <MenuPopup size="sm" align="start">
         <MenuRadioGroup

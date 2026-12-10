@@ -3,14 +3,37 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-09
+
+### Fixed
+
+- The toolbar's Frame button now shows the shape you picked, so you can see which tool is active.
+- Adding auto layout no longer turns a layer's spare room into padding, so the alignment buttons move it. Text you drag out now grows with its font size, and the padding field shows both values (for example 0, 122) when the sides differ.
+
+## 2026-12-08
+
+### Improved
+
+- Stroke is now Border and Outline for boxes: set each border side's width, style and color, and give an outline an offset. Vectors keep Stroke, with Start and End point as dropdowns for open paths.
+- The inspector is cleaner: Layout merges into one section with min and max rows, layout guides open a settings dialog, token fields and the font picker filter as you type, and dialogs open flush against the inspector.
+
+### Changed
+
+- Asking for access to a design now works the way it does in Content and Clips. A design link you can't open says whether you don't have access or the design doesn't exist, in the editor and in Present. Signed in, you can request access with an optional note, and the page opens the design once the owner approves; signed out, you sign in first and come back to the link. The owner gets a notification and an email, and approves from either or from the Share dialog, choosing the role to grant.
+
 ## 2026-12-07
 
 ### Added
 
+- After a capture in Interact, the success toast has a Show on canvas button that takes you to the new screen in Design.
+- For Fusion app screens, the inspector's Code section shows the selected layer's source line with its file on the right, a Developer disclosure with the path and View full code, and holding ⌥ on the canvas shows the layer's file:line chip, which jumps to that section.
+- Select in Interact opens a toolbar on the picked layer (font, weight, size, align, color and spacing for text; fill, radius and gap for boxes) with a note line; each change previews live as a numbered pin, and the batch can be saved to the design or sent to the agent together.
 - Drag frames or selected layers from the layer hierarchy onto another page to move them there.
 
 ### Improved
 
+- Interact's Screen panel opens on Responsive, lists Responsive, Desktop, Tablet and Mobile in one row, rotates tablets and phones, and themes the preview Light or Dark from the app's own default; the preview always fits, so the zoom menu is gone.
+- The color picker now opens on your design tokens when the app has them.
 - Drag tokens within a group or use the new menu commands and shortcuts to save their order.
 - Hovering a comment pin now grows the pin itself into a preview of the thread's first comment, and clicking it opens the thread to the right of the pin, moving the canvas if the thread would not fit. In Present, a pin by the right edge grows and opens to the left instead.
 - Drag pages to reorder them, or use the right-click menu and keyboard shortcuts for page and file actions.
@@ -2171,29 +2194,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Changed
 
 - Advanced Design editor panels are hidden by default while they are refined.
-
-## 2026-08-13
-
-### Added
-
-- The design audit now catches a screen that renders behind a full-frame Alpine overlay — the failure a screenshot cannot show, because the capture waits for Alpine to settle and the overlay is gone by then.
-- The design audit now reports when a screen uses none of its linked design system's fonts, colors, or token names.
-
-### Improved
-
-- Attach a UI screenshot and the design is reproduced from it instead of being reinterpreted as three alternative directions.
-- The design system preview now shows how many named tokens were captured, so a large imported system no longer looks like a handful of colors.
-
-### Fixed
-
-- A screen whose Alpine overlay would cover it on load — `x-cloak` without its hiding rule, or a broken Alpine script URL — is now caught when it is saved instead of shipping as a blank or covered design.
-- Linking a design system means you never get generic direction cards: exploring variants without real HTML is now refused for that design rather than rendering placeholder screens that ignore your tokens.
-- Your design system, original prompt, and reference screenshots now reach the turn that actually generates the design, instead of being spent on the questions step.
-
-## 2026-08-12
-
-### Improved
-
-- Shared designs now keep viewers read-only and let commenters add review comments without editing the design.
 
 For the full list of updates, see the [changelog folder](./changelog/).

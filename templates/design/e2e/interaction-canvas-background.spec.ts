@@ -211,14 +211,12 @@ async function sampleXY(
 
 async function drawFirstRectangle(page: Page) {
   await selectTool(page, "Rectangle");
-  // oracle-change: the armed tool now shows on the Frame group button as data-pressed, not on a Rectangle button's aria-pressed.
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
     page
-      .locator(
-        '[data-design-bottom-toolbar] button[aria-label="Frame options"]',
-      )
-      .first(),
-  ).toHaveAttribute("data-pressed", "");
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: "Rectangle", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   // A rectangle drawn over a Screen nests into it instead of reaching the
   // board, so start below any Screen the design opens with.
   const screens = page.locator("[data-screen-card]");

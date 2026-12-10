@@ -181,7 +181,6 @@ export function AgentPanelTab({
   onClose?: (() => void) | undefined;
   closeLabel: string;
   tabRef?: ((el: HTMLElement | null) => void) | undefined;
-  /** `strip` tabs never squeeze below 112px; the strip scrolls instead. */
   size?: "default" | "compact" | "strip";
 }) {
   return (
@@ -189,7 +188,7 @@ export function AgentPanelTab({
       className={cn(
         "agent-tab-group relative flex items-center",
         size === "strip"
-          ? "min-w-28 max-w-[200px] shrink"
+          ? "min-w-28 grow shrink"
           : size === "compact"
             ? "min-w-12 max-w-36 shrink"
             : "min-w-14 max-w-40 shrink",
@@ -204,6 +203,7 @@ export function AgentPanelTab({
         tabIndex={active ? 0 : -1}
         aria-keyshortcuts={onClose ? "Delete Backspace" : undefined}
         ref={tabRef}
+        title={label}
         onClick={onSelect}
         onKeyDown={(event) => closeAgentPanelTabOnKey(event, onClose)}
         className={cn(
@@ -290,7 +290,9 @@ function AgentPanelThreadMenuContent({
             }
           }}
         >
-          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+          <span className="min-w-0 flex-1 truncate" title={item.label}>
+            {item.label}
+          </span>
           {item.running ? <RunningDot /> : null}
           {onClose ? (
             <IconButton
@@ -327,6 +329,7 @@ export function AgentPanelThreadSwitcher({
     <Menu>
       <MenuTrigger
         type="button"
+        title={active?.label ?? props.newLabel}
         data-agent-thread-switcher=""
         render={
           <Button
@@ -338,7 +341,9 @@ export function AgentPanelThreadSwitcher({
         }
         className="agent-thread-switcher min-w-0 max-w-full"
       >
-        <span className="truncate">{active?.label ?? props.newLabel}</span>
+        <span className="min-w-0 truncate">
+          {active?.label ?? props.newLabel}
+        </span>
         {active?.running ? <RunningDot /> : null}
         <IconChevronDown
           size={16}

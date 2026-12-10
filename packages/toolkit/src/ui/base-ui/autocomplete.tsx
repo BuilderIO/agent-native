@@ -6,7 +6,7 @@ import {
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { IconChevronDown, IconX } from "@tabler/icons-react";
+import { ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import type { AccessibleName } from "./accessible-name.js";
@@ -160,7 +160,7 @@ const AutocompleteTrigger = React.forwardRef<
       {...listboxActionName(children, props, "Show suggestions", render)}
       className={partClassName("autocomplete-trigger", className)}
     >
-      {children ?? <IconChevronDown aria-hidden />}
+      {children ?? <ChevronDownIcon aria-hidden />}
     </BaseAutocomplete.Trigger>
   );
 });
@@ -183,7 +183,7 @@ const AutocompleteClear = React.forwardRef<
       {...listboxActionName(children, props, "Clear", render)}
       className={partClassName("autocomplete-clear", className)}
     >
-      {children ?? <IconX aria-hidden />}
+      {children ?? <Cross2Icon aria-hidden />}
     </BaseAutocomplete.Clear>
   );
 });

@@ -82,10 +82,12 @@ async function draw(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
-  // oracle-change: shapes are armed from the Frame menu, so an armed shape highlights the Frame options chevron instead of a button of its own.
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
-    app.page.getByRole("button", { name: "Frame options", exact: true }),
-  ).toHaveAttribute("data-pressed", "");
+    app.page
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: tool.name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   const start = await app.pagePoint(box.x, box.y);
   const end = await app.pagePoint(box.x + box.width, box.y + box.height);
   await app.page.mouse.move(start.x, start.y);
@@ -256,9 +258,11 @@ test("O and R draw an ellipse and a rectangle exactly where dragged inside the f
     .poll(() => app.selectedLayers())
     .toStrictEqual([rect.attrs["data-agent-native-layer-name"]]);
 
-  const radius = inspectorSection(app, "Appearance").getByRole("combobox", {
-    name: "Corner radius",
-  });
+  // oracle-change: Corner radius renders as a plain text field when no radius tokens exist
+  const radius = inspectorSection(app, "Appearance").getByLabel(
+    "Corner radius",
+    { exact: true },
+  );
   await radius.fill("10");
   await radius.press("Enter");
   await expect(app.node(rect.id)).toHaveCSS("border-radius", "10px");

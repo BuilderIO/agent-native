@@ -156,7 +156,12 @@
     background-color: transparent;
   }
 
+  /* The value takes the free space, so a leading icon sits beside it rather
+     than spreading the trigger's items apart. */
   .select-value {
+    flex: 1;
+    min-width: 0;
+    text-align: start;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
@@ -180,6 +185,17 @@
     display: inline-flex;
     flex-shrink: 0;
     color: var(--fg-muted);
+  }
+
+  .select-leading {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline-end: var(--space-1);
+    color: var(--fg-muted);
+  }
+  .select-leading svg {
+    width: var(--_icon);
+    height: var(--_icon);
   }
 
   .select-trigger:is([data-variant="soft"], [data-variant="ghost"])
@@ -301,9 +317,8 @@
     -webkit-user-select: none;
     user-select: none;
     outline-style: none;
-    transition-property: color, background-color;
-    transition-duration: var(--duration-2);
-    transition-timing-function: var(--ease-standard);
+    /* No transition: the highlight follows the pointer at once, since a fade
+       on every row it crosses reads as flashing. */
   }
 
   .select-popup[data-variant="solid"]
@@ -326,6 +341,22 @@
   .select-popup[data-variant="soft"][data-high-contrast]
     .select-item[data-highlighted]:not([data-disabled]) {
     color: var(--accent-12);
+  }
+
+  .select-item-text {
+    display: flex;
+    flex: 1;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .select-item-detail {
+    margin-inline-start: auto;
+    color: var(--fg-muted);
+  }
+
+  .select-item[data-highlighted]:not([data-disabled]) .select-item-detail {
+    color: inherit;
   }
 
   .select-item[data-disabled] {

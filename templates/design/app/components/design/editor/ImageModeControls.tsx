@@ -16,6 +16,11 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
+  AspectRatioIcon,
+  ChevronDownIcon,
+  MagicWandIcon,
+} from "@radix-ui/react-icons";
+import {
   DESIGN_IMAGE_MODELS,
   IMAGE_ASPECT_RATIO_GROUPS,
   findImageModel,
@@ -23,11 +28,6 @@ import {
   type ImageAspectRatio,
   type DesignImageModelId,
 } from "@shared/image-generation";
-import {
-  IconAspectRatio,
-  IconChevronDown,
-  IconWand,
-} from "@tabler/icons-react";
 import { Fragment } from "react";
 
 export interface ImageSettings {
@@ -98,9 +98,9 @@ export function ImageModeControls({
             />
           }
         >
-          <IconWand />
+          <MagicWandIcon />
           {selectedModel?.label}
-          <IconChevronDown />
+          <ChevronDownIcon />
         </MenuTrigger>
         <MenuPopup size="sm" side="top" align="start">
           <MenuRadioGroup
@@ -132,9 +132,9 @@ export function ImageModeControls({
             />
           }
         >
-          <IconAspectRatio />
+          <AspectRatioIcon />
           {settings.aspectRatio}
-          <IconChevronDown />
+          <ChevronDownIcon />
         </MenuTrigger>
         <MenuPopup size="sm" side="top" align="start">
           {IMAGE_ASPECT_RATIO_GROUPS.map((group, index) => (

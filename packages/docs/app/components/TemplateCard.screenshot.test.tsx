@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../i18n";
+import type { LaunchAppSlug } from "./apps-domain-cutover";
 import { TEMPLATE_SCREENSHOTS } from "./template-screenshots";
 import { templates, TemplateCard } from "./TemplateCard";
 
@@ -13,12 +14,16 @@ afterEach(() => {
   cleanup();
 });
 
-function renderCard(slug: string, appsCutover = false) {
+function renderCard(slug: string) {
   const template = templates.find((entry) => entry.slug === slug);
   if (!template) {
     throw new Error(`No template fixture for slug "${slug}"`);
   }
 
+  return renderTemplateCard(<TemplateCard template={template} />);
+}
+
+function renderTemplateCard(card: React.ReactNode) {
   return render(
     <MemoryRouter>
       <AgentNativeI18nProvider
@@ -27,7 +32,7 @@ function renderCard(slug: string, appsCutover = false) {
         initialPreference="en-US"
         persistPreference={false}
       >
-        <TemplateCard template={template} appsCutover={appsCutover} />
+        {card}
       </AgentNativeI18nProvider>
     </MemoryRouter>,
   );
@@ -68,17 +73,30 @@ describe("TemplateCard copy", () => {
 });
 
 describe("TemplateCard cutover", () => {
+  // oracle-change: Launch cards open on the hosted app or its workspace route.
   it.each([
     ["mail", "https://apps.agent-native.com/mail-2", "Mail"],
-    ["clips", "https://clips.agent-native.com", "Clipsbeta"],
-    ["slides", "https://slides.agent-native.com", "SlidesPreview"],
-    ["assets", "https://assets.agent-native.com", "AssetsPreview"],
-  ])(
-    "uses the cutover destination and status for %s",
-    (slug, href, heading) => {
-      const { getByRole } = renderCard(slug, true);
+    ["calendar", "https://apps.agent-native.com/calendar-2", "Calendar"],
+    ["content", "https://apps.agent-native.com/content-2", "Docs"],
+    ["team-chat", "https://apps.agent-native.com/chat", "Team Chat"],
+    ["design", "https://design.agent-native.com", "Design"],
+    ["clips", "https://clips.agent-native.com", "Clips"],
+  ] as const)(
+    "uses the launch destination and screenshots for %s",
+    (slug: LaunchAppSlug, href, name) => {
+      const { container, getByRole } = renderTemplateCard(
+        <TemplateCard launchApp={slug} />,
+      );
       expect(getByRole("link").getAttribute("href")).toBe(href);
-      expect(getByRole("heading").textContent).toBe(heading);
+      expect(getByRole("heading").firstChild?.textContent).toBe(name);
+      expect(
+        Array.from(container.querySelectorAll("img"), (image) =>
+          image.getAttribute("src"),
+        ),
+      ).toEqual([
+        `/app-launch-screenshots/${slug}-dark.webp`,
+        `/app-launch-screenshots/${slug}-light.webp`,
+      ]);
     },
   );
 });

@@ -533,6 +533,7 @@ vi.mock("./AgentKitAssistantChat.js", async () => {
           data-model-options={props.availableModels
             ?.flatMap((group) => group.models ?? [])
             .join(",")}
+          data-model-list-error={props.modelListError ? "true" : "false"}
           data-composer-disabled={props.composerDisabled ? "true" : "false"}
           data-composer-submission-disabled={
             props.composerSubmissionDisabled ? "true" : "false"
@@ -5176,6 +5177,75 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     el.remove();
   });
 
+  it("retries an unavailable model catalog before showing the error", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const unavailable = {
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    };
+    const load = vi
+      .fn()
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValue(chatgptCatalog("model-after-retry"));
+    modelCatalogMocks.load = load;
+    const view = () =>
+      container.querySelector("[data-testid='assistant-chat']");
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(<MultiTabAssistantChat storageKey="catalog-retry-test" />);
+      });
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+
+      await act(async () => vi.advanceTimersByTimeAsync(250));
+      expect(load).toHaveBeenCalledTimes(2);
+      await act(async () => vi.advanceTimersByTimeAsync(1_000));
+      expect(load).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+    expect(view()?.getAttribute("data-model-options")).toBe(
+      "model-after-retry",
+    );
+  });
+
+  it("shows the model catalog error once retries run out", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const load = vi.fn(async () => ({
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    }));
+    modelCatalogMocks.load = load;
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat storageKey="catalog-retry-exhausted" />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(1_250));
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(load).toHaveBeenCalledTimes(3);
+    expect(
+      container
+        .querySelector("[data-testid='assistant-chat']")
+        ?.getAttribute("data-model-list-error"),
+    ).toBe("true");
+  });
+
   it("routes host model catalog retries to the host", async () => {
     const onRetryModelList = vi.fn();
     const el = document.createElement("div");
@@ -7392,6 +7462,62 @@ describe("MultiTabAssistantChat agent-team tabs", () => {
         subAgentName: "Research",
       }),
     );
+  });
+
+  it("does not mark a restored idle tab as running while its thread is missing, and follows real run events", async () => {
+    window.localStorage.setItem(
+      openTabsStorageKey("agent-team-test"),
+      JSON.stringify(["thread-1", "thread-gone"]),
+    );
+    let tabs: Array<{ id: string; status: string }> = [];
+    const snapshots: Array<Array<{ id: string; status: string }>> = [];
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="agent-team-test"
+          renderHeader={(props) => {
+            tabs = props.tabs;
+            snapshots.push(props.tabs.map((tab) => ({ ...tab })));
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    const goneSnapshots = snapshots.filter((snapshot) =>
+      snapshot.some((tab) => tab.id === "thread-gone"),
+    );
+    expect(goneSnapshots.length).toBeGreaterThan(0);
+    for (const snapshot of goneSnapshots) {
+      expect(snapshot.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+        "running",
+      );
+    }
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: true, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("running");
+    expect(tabs.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+      "running",
+    );
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: false, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
   });
 });
 

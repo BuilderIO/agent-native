@@ -57,12 +57,6 @@ vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mocks.invalidateQueries }),
 }));
 
-vi.mock("@tabler/icons-react", () => ({
-  IconDeviceDesktop: () => null,
-  IconDeviceMobile: () => null,
-  IconPlus: () => null,
-}));
-
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
   const { sonnerShapedToast } =
     await import("@/test-support/sonner-shaped-toast");

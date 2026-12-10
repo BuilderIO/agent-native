@@ -44,6 +44,17 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  AngleIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  CodeIcon,
+  Component1Icon,
+  ExternalLinkIcon,
+  MobileIcon,
+  PlusIcon,
+  TargetIcon,
+} from "@radix-ui/react-icons";
 import type { TweakDefinition } from "@shared/api";
 import { alphaToOpacity, parseCssColor } from "@shared/color-utils";
 import {
@@ -52,18 +63,7 @@ import {
   type InteractionState,
 } from "@shared/interaction-states";
 import type { LayoutGrid } from "@shared/layout-grid";
-import {
-  IconAngle,
-  IconChevronDown,
-  IconChevronRight,
-  IconCode,
-  IconComponents,
-  IconDeviceMobile,
-  IconExternalLink,
-  IconPlus,
-  IconRotateClockwise,
-  IconTarget,
-} from "@tabler/icons-react";
+import { IconRotateClockwise } from "@tabler/icons-react";
 import {
   memo,
   useCallback,
@@ -75,7 +75,6 @@ import {
   type ReactNode,
 } from "react";
 
-import type { UploadedFont } from "@/lib/font-upload";
 import { cn } from "@/lib/utils";
 import {
   PngCaptureError,
@@ -163,10 +162,8 @@ import {
 } from "./edit-panel/interaction-state-helpers";
 import { isInteractiveElement } from "./edit-panel/interactive-element";
 import { LayoutGridProperties } from "./edit-panel/layout-grid-properties";
-import {
-  LayoutContextProperties,
-  LayoutGuideProperties,
-} from "./edit-panel/layout-properties";
+import { LayoutGuideProperties } from "./edit-panel/layout-guide-properties";
+import { LayoutContextProperties } from "./edit-panel/layout-properties";
 import { LayoutSection } from "./edit-panel/layout-section";
 import {
   ColorInput,
@@ -223,6 +220,7 @@ import { TypographyProperties } from "./edit-panel/typography-properties";
 import {
   ExportSettingsPanel,
   DesignColorPicker,
+  SizingConstraintRows,
   SizingField,
   type ScrubInputChangeMeta,
   useExportRows,
@@ -230,6 +228,7 @@ import {
   type FrameSizePreset,
   InteractionStatePanel,
   type ActiveInteractionState,
+  useOpenSizingConstraints,
 } from "./inspector";
 import { colorSwatchPaintFor } from "./inspector/color-picker-swatch";
 import { readFillField, showsOpacity } from "./inspector/fill-field-reading";
@@ -421,7 +420,6 @@ interface EditPanelProps {
   onStylesChange?: StylesChangeHandler;
   onStylesChangeByTarget?: StylesByTargetHandler;
   trackUndoableEdit?: TrackUndoableEdit;
-  onFontUploaded?: (font: UploadedFont) => void | Promise<void>;
   onExport?: (settings: ExportSettingsValue[]) => void;
   onRenderExportPreview?: () => Promise<Blob>;
   exporting?: boolean;
@@ -585,7 +583,7 @@ function SourceLocationSummary({
         title={sourcePositionLabel(source)}
       >
         <div className="flex min-w-0 items-center gap-1">
-          <IconCode className="size-3 shrink-0 text-fg-subtle" />
+          <CodeIcon className="size-3 shrink-0 text-fg-subtle" />
           {source.componentName ? (
             <span className="shrink-0 font-medium text-fg">
               {source.componentName}
@@ -673,7 +671,7 @@ function CreateComponentPopover({
             />
           }
         >
-          <IconComponents />
+          <Component1Icon />
         </TooltipTrigger>
         <TooltipPopup>
           {t("editPanel.sourceInspector.createComponent")}
@@ -755,7 +753,7 @@ function InspectCodePopover({ data }: { data: InspectCodeData }) {
             />
           }
         >
-          <IconCode />
+          <CodeIcon />
         </TooltipTrigger>
         <TooltipPopup>
           {t("editPanel.sourceInspector.inspectCode")}
@@ -831,7 +829,7 @@ function InspectCodePopoverBody({ data }: { data: InspectCodeData }) {
           variant="outline"
           className="w-full"
         >
-          <IconExternalLink />
+          <ExternalLinkIcon />
           {t("editPanel.sourceInspector.openInVsCode")}
         </ButtonLink>
       ) : null}
@@ -891,7 +889,7 @@ function SelectionHeader({
                 label={t("editPanel.sourceInspector.createComponent")}
                 disabled
               >
-                <IconComponents />
+                <Component1Icon />
               </SectionIconButton>
             )
           ) : null}
@@ -902,7 +900,7 @@ function SelectionHeader({
               label={t("editPanel.sourceInspector.inspectCode")}
               disabled
             >
-              <IconCode />
+              <CodeIcon />
             </SectionIconButton>
           )}
           {trailing}
@@ -973,7 +971,7 @@ function ScreenSizePresetPicker({
             />
           }
         >
-          <IconDeviceMobile />
+          <MobileIcon />
         </TooltipTrigger>
         <TooltipPopup side="left">{label}</TooltipPopup>
       </Tooltip>
@@ -1030,6 +1028,7 @@ function ScreenGeometryProperties({
   onScreenUrlChange?: (screenId: string, url: string) => void;
   screenSourcePending?: boolean;
 }) {
+  const openConstraints = useOpenSizingConstraints(screen.id);
   const t = useT();
   const noop = useCallback(() => {}, []);
   const editable = Boolean(onGeometryChange);
@@ -1260,7 +1259,7 @@ function ScreenGeometryProperties({
                 ariaLabel={t("editPanel.labels.rotation")}
                 tooltipLabel={t("editPanel.labels.rotation")}
                 hideIcon={false}
-                icon={IconAngle}
+                icon={AngleIcon}
                 labelClassName="[&>span]:sr-only"
                 value={`${normalizeRotationDegrees(-(screen.rotation ?? 0))}deg`}
                 unit="deg"
@@ -1320,7 +1319,9 @@ function ScreenGeometryProperties({
                         })
                     : undefined
                 }
-                onMinMaxChange={onConstraintChange}
+                onAddConstraint={
+                  onConstraintChange ? openConstraints.open : undefined
+                }
               />
             </div>
             <div className="min-w-0">
@@ -1359,7 +1360,9 @@ function ScreenGeometryProperties({
                         })
                     : undefined
                 }
-                onMinMaxChange={onConstraintChange}
+                onAddConstraint={
+                  onConstraintChange ? openConstraints.open : undefined
+                }
               />
             </div>
             {editable ? (
@@ -1367,6 +1370,22 @@ function ScreenGeometryProperties({
                 onPick={(preset) =>
                   commit({ width: preset.width, height: preset.height })
                 }
+              />
+            ) : (
+              <div />
+            )}
+            {onConstraintChange ? (
+              <SizingConstraintRows
+                width={screen.sizeConstraints?.width}
+                height={screen.sizeConstraints?.height}
+                currentSize={{
+                  horizontal: screen.width,
+                  vertical: screen.height,
+                }}
+                openSlots={openConstraints.slots}
+                onClose={openConstraints.close}
+                disabled={!editable}
+                onChange={onConstraintChange}
               />
             ) : null}
           </InspectorGrid>
@@ -1474,7 +1493,6 @@ function PageProperties({
                 options={fontFamilyOptions}
                 labels={{
                   popup: t("editPanel.labels.font"),
-                  search: t("root.commandSearch"),
                   catalogUnavailable: t(
                     "editPanel.fontPicker.catalogUnavailable",
                   ),
@@ -1629,9 +1647,9 @@ function ExportPreviewDisclosure({
         aria-expanded={open}
       >
         {open ? (
-          <IconChevronDown />
+          <ChevronDownIcon />
         ) : (
-          <IconChevronRight className="rtl:-scale-x-100" />
+          <ChevronRightIcon className="rtl:-scale-x-100" />
         )}
         {label}
       </Button>
@@ -1901,7 +1919,7 @@ export function SelectionColorsProperties({
                         />
                       }
                     >
-                      <IconTarget />
+                      <TargetIcon />
                     </TooltipTrigger>
                     <TooltipPopup side="left">
                       {t("designEditor.keyboardShortcuts.commands.find")}
@@ -2009,7 +2027,6 @@ export const EditPanel = memo(function EditPanel({
   onComponentPropApplied,
   onShaderSourceApplied,
   onShaderSourceEdit,
-  onFontUploaded,
   componentNodeId,
   componentRuntime,
   requestLocalhostWrite,
@@ -3047,10 +3064,6 @@ export const EditPanel = memo(function EditPanel({
                           {...(onStylesChangeProp !== undefined
                             ? { onStylesChange }
                             : {})}
-                          {...(designId !== undefined ? { designId } : {})}
-                          {...(onFontUploaded !== undefined
-                            ? { onFontUploaded }
-                            : {})}
                         />
                       ) : null}
                       {selectionIsGroup || selectionIsLineOnly ? null : (
@@ -3135,7 +3148,14 @@ export const EditPanel = memo(function EditPanel({
                           element={
                             stateResolvedInspectorElement ?? inspectorElement
                           }
-                          onStyleChange={onStyleChange}
+                          onStylesChange={(patch, meta) =>
+                            commitStylePatch(
+                              patch,
+                              onStyleChange,
+                              onStylesChangeProp ? onStylesChange : undefined,
+                              meta,
+                            )
+                          }
                         />
                       ) : null}
                     </>
@@ -3153,7 +3173,7 @@ export const EditPanel = memo(function EditPanel({
                             disabled={exporting}
                             onClick={exportRows.addRow}
                           >
-                            <IconPlus />
+                            <PlusIcon />
                           </SectionIconButton>
                         </span>
                       }

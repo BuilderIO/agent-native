@@ -86,22 +86,23 @@ export const Playground: Story = {
   render: (args) => <Live {...args} />,
 };
 
-/** Open on Fonts: search, the sources menu, Add font, and the list. */
+/** Open: the field keeps focus and filters the one list as you type. */
 export const Open: Story = {
   parameters: {
     docs: { story: { inline: false, autoplay: true, height: "640px" } },
   },
   render: (args) => <Live {...args} />,
   play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Font" }));
+    const field = canvas.getByRole("combobox", { name: "Font" });
+    await userEvent.click(field);
     const page = within(canvasElement.ownerDocument.body);
-    const search = await page.findByRole("combobox", { name: "Search" });
-    await waitFor(() => expect(search).toHaveFocus());
+    await page.findByRole("listbox");
+    await waitFor(() => expect(field).toHaveFocus());
     await settled(canvasElement);
   },
 };
 
-/** A token value opens on Tokens with its token checked. */
+/** A token value lists its token checked under Tokens. */
 export const Tokens: Story = {
   parameters: {
     docs: { story: { inline: false, autoplay: true, height: "640px" } },
@@ -109,7 +110,7 @@ export const Tokens: Story = {
   args: { value: "var(--font-heading)" },
   render: (args) => <Live {...args} />,
   play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Font" }));
+    await userEvent.click(canvas.getByRole("combobox", { name: "Font" }));
     const page = within(canvasElement.ownerDocument.body);
     const selected = await page.findByRole("option", { selected: true });
     await expect(selected).toHaveTextContent("Heading");

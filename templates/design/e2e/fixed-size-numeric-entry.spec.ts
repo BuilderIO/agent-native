@@ -81,10 +81,19 @@ async function setDimension(page: Page, axis: "W" | "H", value: number) {
   await input.press("Enter");
 }
 
-function sizingMode(page: Page, axis: "W" | "H", mode: "Fixed" | "Fill") {
-  return page.getByRole("button", {
-    name: new RegExp(`^${axis}(?: sizing mode — | \\d+ )${mode}$`),
-  });
+function sizeField(page: Page, axis: "W" | "H") {
+  return page.getByRole("combobox", { name: `${axis} size in pixels` });
+}
+
+async function expectSizingMode(
+  page: Page,
+  axis: "W" | "H",
+  mode: "Fixed" | "Fill",
+) {
+  // oracle-change: W/H are token fields whose text shows Fill, or the pixel size when Fixed
+  await expect(sizeField(page, axis)).toHaveValue(
+    mode === "Fill" ? "Fill" : /^\d+$/,
+  );
 }
 
 async function setSizingMode(
@@ -93,9 +102,11 @@ async function setSizingMode(
   currentMode: "Fixed" | "Fill",
   nextMode: "Fixed" | "Fill",
 ) {
-  await sizingMode(page, axis, currentMode).click();
+  await expectSizingMode(page, axis, currentMode);
+  await sizeField(page, axis).click();
   await page
-    .getByRole("menuitem", {
+    // oracle-change: sizing modes are rows of the W/H token field list, not a separate menu
+    .getByRole("option", {
       name: nextMode === "Fill" ? "Fill container" : "Fixed",
       exact: true,
     })
@@ -124,7 +135,9 @@ test("numeric Fixed size sticks on a Frame's row main axis while its cross axis 
   const designId = await app.seed(CONSTRAINED_FLEX_HTML);
   const screenId = await screenFileId(page, designId);
   await reopenAndSelect(app, designId, "Row Frame");
-  await setSizingMode(page, "H", "Fill", "Fill");
+  // oracle-change: picking the already active Fill row is a no-op, so the 100% cross axis is set Fixed and back to Fill to land on stretch
+  await setSizingMode(page, "H", "Fill", "Fixed");
+  await setSizingMode(page, "H", "Fixed", "Fill");
   await expect
     .poll(() => readInlineSizingStyles(page, designId, screenId, ROW_FRAME_ID))
     .toMatchObject({ height: "auto", alignSelf: "stretch" });
@@ -158,8 +171,8 @@ test("numeric Fixed size sticks on a Frame's row main axis while its cross axis 
   });
 
   await reopenAndSelect(app, designId, "Row Frame");
-  await expect(sizingMode(page, "W", "Fixed")).toBeVisible();
-  await expect(sizingMode(page, "H", "Fill")).toBeVisible();
+  await expectSizingMode(page, "W", "Fixed");
+  await expectSizingMode(page, "H", "Fill");
   expect(await renderedSize(app, ROW_FRAME_ID)).toEqual({
     width: 260,
     height: 124,
@@ -175,7 +188,7 @@ test("numeric Fixed size sticks on a Frame's row main axis while its cross axis 
     alignSelf: "auto",
     flexShrink: "0",
   });
-  await expect(sizingMode(page, "H", "Fixed")).toBeVisible();
+  await expectSizingMode(page, "H", "Fixed");
   expect(await renderedSize(app, ROW_FRAME_ID)).toEqual({
     width: 260,
     height: 124,
@@ -193,7 +206,9 @@ test("numeric Fixed size sticks on a leaf's column main axis while its cross axi
   const designId = await app.seed(CONSTRAINED_FLEX_HTML);
   const screenId = await screenFileId(page, designId);
   await reopenAndSelect(app, designId, "Column Leaf");
-  await setSizingMode(page, "W", "Fill", "Fill");
+  // oracle-change: picking the already active Fill row is a no-op, so the 100% cross axis is set Fixed and back to Fill to land on stretch
+  await setSizingMode(page, "W", "Fill", "Fixed");
+  await setSizingMode(page, "W", "Fixed", "Fill");
   await expect
     .poll(() =>
       readInlineSizingStyles(page, designId, screenId, COLUMN_LEAF_ID),
@@ -229,8 +244,8 @@ test("numeric Fixed size sticks on a leaf's column main axis while its cross axi
   });
 
   await reopenAndSelect(app, designId, "Column Leaf");
-  await expect(sizingMode(page, "W", "Fill")).toBeVisible();
-  await expect(sizingMode(page, "H", "Fixed")).toBeVisible();
+  await expectSizingMode(page, "W", "Fill");
+  await expectSizingMode(page, "H", "Fixed");
   expect(await renderedSize(app, COLUMN_LEAF_ID)).toEqual({
     width: 164,
     height: 220,
@@ -246,7 +261,7 @@ test("numeric Fixed size sticks on a leaf's column main axis while its cross axi
     alignSelf: "auto",
     flexShrink: "0",
   });
-  await expect(sizingMode(page, "W", "Fixed")).toBeVisible();
+  await expectSizingMode(page, "W", "Fixed");
   expect(await renderedSize(app, COLUMN_LEAF_ID)).toEqual({
     width: 164,
     height: 220,

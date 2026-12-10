@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-08
+
+### Fixed
+
+- Fixed data questions in chat failing with "Something went wrong".
+
 ## 2026-12-04
 
 ### Improved
@@ -1302,13 +1308,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Chart series controls stay open while moving from the legend
 - Daily dashboard emails now include every panel reliably, even for large dashboards.
 - Fixed extension updates failing before changes could be applied.
-
-## 2026-07-20
-
-### Fixed
-
-- Account deep dives now finish with partial data when HubSpot pipeline or owner lookups fail, and failed deal searches report a clear error.
-- Dashboard email reports now include an image when a single panel is still loading.
-- Fixed Analytics dashboard requests that stall without visible progress.
 
 For the full list of updates, see the [changelog folder](./changelog/).

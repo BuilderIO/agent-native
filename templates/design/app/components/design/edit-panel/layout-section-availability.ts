@@ -20,8 +20,6 @@ export interface LayoutSelectionFacts {
 }
 
 export interface LayoutSelectionCapabilities {
-  canAddAutoLayout: boolean;
-  autoLayoutOpen: boolean;
   canDistribute: boolean;
   tidyUpApplies: boolean;
 }
@@ -37,9 +35,7 @@ export interface LayoutAvailability {
   };
   rows: {
     constraints: boolean;
-    addAutoLayout: boolean;
-    autoLayoutSection: boolean;
-    size: boolean;
+    flow: boolean;
   };
 }
 
@@ -101,8 +97,6 @@ export function layoutAvailability(
   capabilities: LayoutSelectionCapabilities,
 ): LayoutAvailability {
   const multiple = facts.selectionCount > 1;
-  const autoLayoutSection =
-    facts.container && (facts.hasAutoLayout || capabilities.autoLayoutOpen);
   return {
     header: {
       resizeToFit: facts.canResizeToFit,
@@ -118,9 +112,7 @@ export function layoutAvailability(
     },
     rows: {
       constraints: facts.constrainable,
-      addAutoLayout: capabilities.canAddAutoLayout && !autoLayoutSection,
-      autoLayoutSection,
-      size: true,
+      flow: facts.container,
     },
   };
 }

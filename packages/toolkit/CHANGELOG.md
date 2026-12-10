@@ -1,5 +1,66 @@
 # @agent-native/toolkit
 
+## 0.240.2
+
+### Patch Changes
+
+- 8381a40: A freshly created chat app passes typecheck again, the chat panel retries a failed model list before showing "Couldn't load models", and fresh installs no longer print a Vite warning about `style-to-js` on first start. The chat page now shows "Couldn't load models" with a retry instead of "Connect agent" when the model list can't be read, and a Builder.io connection made through the pop-up counts as connected. `/_agent-native/builder/status` reads each secret scope once instead of once per key, which cuts its database round trips from 36 to 16. The runtime config notice shows only in dev or to signed-in users, and the public `/ping` probe no longer reports weak secrets. With a custom `getSession`, the built-in login route returns 501 instead of a success that signs no one in. `create` run from npm now says to run `corepack enable` before `pnpm install`.
+- Release all public npm packages with a patch version bump.
+- b306e46: Use the monochrome Agent-Native mark in shared branding and application sidebars.
+- Updated dependencies
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/design-system@0.240.2
+
+## 0.240.1
+
+### Patch Changes
+
+- 26dabb9: Link an existing Builder account into an Agent-Native Studio space on the next Builder connect instead of saving OAuth credentials.
+- 3c67906: Keep a Builder connect waiting for a pending Studio link instead of finishing on an older Builder connection.
+- 34a6dc7: Sync inline webview themes via `?colorScheme=dark|light` on frame 0 and same-window `agent-native-theme-update` messages without overwriting the user's saved theme preference.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.240.1
+  - @agent-native/design-system@0.240.1
+
+## 0.240.0
+
+### Minor Changes
+
+- cdd4309: Menu, select, combobox and autocomplete popups default to the solid accent highlight, and row highlights no longer fade. Token fields and the font picker are comboboxes: the whole field opens one list, typing in the field filters it, and the chevron is decoration. Token lists no longer have a search field of their own, and `searchLabel` and `search` labels are removed. `FontWeightPicker` is a select that lists weights, then tokens under a heading with Detach first; its `weights` and `close` labels are removed. `FontPicker` lists tokens under a heading instead of a tab and drops the unused `fonts`, `close`, `search`, `sources`, `allFonts`, `googleFonts` and `inThisDesign` labels and the `close`, `sources`, `addFont` and `search` icons. The tabbed `font-picker-shell` module is removed.
+
+### Patch Changes
+
+- 498421d: Let chat tabs in the agent sidebar grow to the panel width instead of truncating at a fixed cap (the full title stays available on hover), and stop showing the running indicator for a restored idle tab whose thread row has not loaded yet.
+- 49d6f5f: Label every app Alpha except Clips and Design, in app headers, sign-in pages and Dispatch app lists.
+- f9abd2d: Use translucent black elevation for the chat composer and related overlays in light and dark mode.
+- 498f623: A collapsed chat history rail section no longer keeps its rows in the keyboard tab order. The collapsed section now leaves the tab order and accessibility tree once its closing animation finishes, and the template sidebars mark the closed section inert right away, so keyboard and screen reader users cannot land on hidden chats (WCAG 2.4.3, 4.1.2).
+- Release all public npm packages with a patch version bump.
+- 768e8bd: Keep Settings interactive after confirming removal from a resource row menu.
+- Updated dependencies [cdd4309]
+- Updated dependencies
+- Updated dependencies [cdd4309]
+  - @agent-native/design-system@0.240.0
+  - @agent-native/agentkit@0.240.0
+
+## 0.239.0
+
+### Patch Changes
+
+- 4c80c18: Find editor controls by task or symbol with the optional discovery module. The installed manifest includes usage guidance and links to related modules, and the package ships a portable coding agent skill. Browse versioned Markdown guides and executable editor recipes. Use the optional an-design CLI and MCP server for setup, design references, validation and visual input checks.
+
+  Copy independently typechecked examples from every component guide. Updated editor demos show interaction states, and right-to-left controls keep their indicators aligned.
+
+- 9cddece: Adds `FontWeightPicker`, a Weights and Tokens picker that shares `FontPicker`'s header, and `FontPicker` lists Detach first on its Tokens tab when given `onDetach`.
+- Release all public npm packages with a patch version bump.
+- 9cddece: `PropertyTokenCombobox` opens with nothing highlighted, adds a search field, lists rows from the typed value (equal tokens, Use, and a create form), leading rows, a mixed-selection Detach row and tooltips on cut-off names, and `PropertyNumber`'s api gains `commitText`.
+- Updated dependencies [4c80c18]
+- Updated dependencies [9cddece]
+- Updated dependencies
+- Updated dependencies [9cddece]
+  - @agent-native/design-system@0.239.0
+  - @agent-native/agentkit@0.239.0
+
 ## 0.238.0
 
 ### Minor Changes
@@ -2035,34 +2096,5 @@
 - Release all public npm packages with a patch version bump.
 - dcc9f89: Remove the separate AI editing pill so the agent presence circle carries the status tooltip.
 - 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
-
-## 0.17.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.5
-
-### Patch Changes
-
-- ac1ecfc: Keep slash-prefixed prompts when no command handler is available.
-- Release all public npm packages with a patch version bump.
-- 5a12f71: Use opaque white and soft-gray checkerboards for transparency.
-- d2b314b: Keep uploaded files and pasted text visible in chat history without importing new-deck references.
-- 5c96078: Use soft-gray checkerboards for transparency in shared visual color controls.
-
-## 0.17.4
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.3
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

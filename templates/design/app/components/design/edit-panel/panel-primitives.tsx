@@ -1,4 +1,4 @@
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
 import { DesignPropertySection } from "@agent-native/toolkit/ui/base-ui/design-property-inspector";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
@@ -769,36 +769,17 @@ export function PanelSection({
   title,
   actions,
   children,
-  onEmptyTitleClick,
-  emptyTitleActionLabel,
 }: {
   title: string;
   actions?: ReactNode;
   children?: ReactNode;
-  onEmptyTitleClick?: () => void;
-  emptyTitleActionLabel?: string;
 }) {
   const hasContent = Children.toArray(children).length > 0;
   return (
     <DesignPropertySection
       data-design-inspector-section
       titleLabel={title}
-      title={
-        onEmptyTitleClick && !hasContent ? (
-          <Button
-            type="button"
-            variant="ghost"
-            aria-label={emptyTitleActionLabel ?? title}
-            className="min-w-0 justify-start"
-            onClick={onEmptyTitleClick}
-            color="gray"
-          >
-            {title}
-          </Button>
-        ) : (
-          title
-        )
-      }
+      title={title}
       actions={
         actions ? (
           <div className="flex items-center gap-1">{actions}</div>

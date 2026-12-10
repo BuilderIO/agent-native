@@ -71,6 +71,7 @@ const koKR = {
   header: {
     docs: "문서",
     templates: "앱",
+    download: "다운로드",
     skills: "스킬",
     searchAria: "문서 검색",
     searchPlaceholder: "문서 검색...",
@@ -610,12 +611,35 @@ const koKR = {
     },
   },
   templatesPage: {
-    previewBadge: "미리보기",
+    launchApps: {
+      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      calendar: {
+        name: "캘린더",
+        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+      },
+      content: {
+        name: "문서",
+        description: "공유 문서를 작성하고 정리하세요.",
+      },
+      "team-chat": {
+        name: "팀 채팅",
+        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+      },
+      design: {
+        name: "디자인",
+        description: "아이디어를 인터랙티브 프로토타입으로 만들어 보세요.",
+      },
+      clips: {
+        name: "클립",
+        description: "화면을 녹화하고 사용 방법을 공유하세요.",
+      },
+    },
     title: "귀하가 소유한 오픈 소스 에이전트 기반 앱",
     eyebrow: "작동하는 app에서 시작하고 agent가 발전시키게 하세요.",
     body: "모든 것을 맞춤 설정할 수 있습니다.",
     firstPartyTitle: "Agent-Native가 만든 앱",
-    viewLegacyApps: "이전 앱 보기",
+    downloadDesktopApp: "데스크톱 앱 다운로드",
+    legacyApps: "이전 앱",
     community:
       "빈 앱에서 시작하고 싶다면 프레임워크 가이드로 처음부터 시작하세요.",
     createYourOwn: "처음부터 시작",
@@ -2223,28 +2247,12 @@ const koKR = {
     runFromSource: "직접 만들기",
     runFromSourceBody:
       "명령줄에서 Agent-Native 앱을 생성하고 macOS, Windows, Linux에서 로컬로 실행하세요.",
+    comingSoon: "곧 공개",
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
-        alternative: "Intel Mac용",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows용 다운로드",
-        alternative: "ARM64",
-        gridPrimary: "x64 설치 프로그램",
-        gridAlternative: "Arm64 설치 프로그램",
-        note: "Windows 10 이상.",
-      },
-      linux: {
-        primary: "Linux 아카이브 다운로드",
-        appImage: "AppImage 다운로드",
-        deb: ".deb 다운로드",
-        gridPrimary: "x86_64",
-        gridAppImage: "범용",
-        gridDeb: "Debian / Ubuntu",
-        note: "아카이브는 FUSE 없이 동작합니다. 일부 배포판에서는 AppImage에 FUSE 2가 필요할 수 있습니다.",
       },
     },
   },
@@ -2636,6 +2644,7 @@ const koKR = {
     databaseProviders: "데이터베이스 프로바이더",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

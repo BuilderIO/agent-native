@@ -170,8 +170,8 @@ export const colorProp: EnumPropDef<Color> = enumProp(
  */
 export const popupColorProp: EnumPropDef<Color> = enumProp(
   COLORS,
-  "The scale the highlighted row draws from; gray unless set.",
-  "gray",
+  "The scale the highlighted row draws from; the accent unless set.",
+  "accent",
 );
 
 export const highContrastProp: BooleanPropDef = booleanProp(
