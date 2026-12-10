@@ -762,6 +762,20 @@ function elementAnchorAtPoint(
   }
 }
 
+function elementRelativePoint(
+  canvas: HTMLElement,
+  element: Element,
+  clientX: number,
+  clientY: number,
+): ReviewAnchorPoint | null {
+  const rect = elementScreenRect(canvas, element);
+  if (!rect || rect.width <= 0 || rect.height <= 0) return null;
+  return {
+    xPct: clampPercent(((clientX - rect.left) / rect.width) * 100),
+    yPct: clampPercent(((clientY - rect.top) / rect.height) * 100),
+  };
+}
+
 function anchorAtPoint(
   canvas: HTMLElement,
   clientX: number,
@@ -776,9 +790,13 @@ function anchorAtPoint(
   if (xPct < 0 || xPct > 100 || yPct < 0 || yPct > 100) return null; // i18n-ignore canvas coordinate guard
   const element = elementAnchorAtPoint(canvas, clientX, clientY);
   const attached = Boolean(element.nodeId || element.targetSelector);
-  const pinPoint =
+  const relativePoint =
     attached && element.element
-      ? relativeElementCanvasPoint(canvas, element.element, NODE_PIN_ANCHOR)
+      ? elementRelativePoint(canvas, element.element, clientX, clientY)
+      : null;
+  const pinPoint =
+    attached && element.element && relativePoint
+      ? relativeElementCanvasPoint(canvas, element.element, relativePoint)
       : null;
   const point = pinPoint ?? { xPct, yPct };
   const worldPoint =
@@ -795,6 +813,7 @@ function anchorAtPoint(
           : { screenId, screenPoint: { xPct, yPct } }
         : {}),
       point,
+      ...(pinPoint && relativePoint ? { relativePoint } : {}),
       ...(worldPoint ? { worldPoint } : {}),
     },
     metadata: {
@@ -1588,7 +1607,7 @@ export function ReviewCanvasPins({
         const point = relativeElementCanvasPoint(
           canvas,
           element,
-          NODE_PIN_ANCHOR,
+          parsed.relativePoint ?? NODE_PIN_ANCHOR,
           frameGeometry,
         );
         if (point) {
@@ -2673,6 +2692,14 @@ export function ReviewCanvasPins({
             delete anchor.worldPoint;
             delete anchor.canvasPoint;
           }
+          const refinedElement =
+            nodeElement ??
+            (anchor.selector ? selectorElement(canvas, anchor.selector) : null);
+          const refinedRelative = refinedElement
+            ? elementRelativePoint(canvas, refinedElement, clientX, clientY)
+            : null;
+          if (refinedRelative) anchor.relativePoint = refinedRelative;
+          else delete anchor.relativePoint;
           const metadata = { ...current.metadata };
           if (nodeFoundById) delete metadata.targetSelector;
           else if (anchorSelector) metadata.targetSelector = anchorSelector;
@@ -3179,6 +3206,16 @@ export function ReviewCanvasPins({
         delete nextAnchor.relativePoint;
         if (hit.nodeId) nextAnchor.nodeId = hit.nodeId;
         if (hit.targetSelector) nextAnchor.selector = hit.targetSelector;
+        const hitRelative =
+          hit.element && (hit.nodeId || hit.targetSelector)
+            ? elementRelativePoint(
+                canvas,
+                hit.element,
+                canvasRect.left + (point.xPct / 100) * canvasRect.width,
+                canvasRect.top + (point.yPct / 100) * canvasRect.height,
+              )
+            : null;
+        if (hitRelative) nextAnchor.relativePoint = hitRelative;
         if (hit.nodeId || hit.targetSelector) {
           delete nextAnchor.screenPoint;
           delete nextAnchor.worldPoint;
