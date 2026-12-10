@@ -498,6 +498,28 @@ describe("listReviewCommentReactors", () => {
     expect(reactors["never-written"]).toEqual({});
     expect(await listReviewCommentReactors([])).toEqual({});
   });
+
+  it("names people in the order the app says they reacted", async () => {
+    const comment = copy({
+      reactions: [
+        {
+          actorEmail: "ana@example.com",
+          reaction: "👍",
+          createdAt: "2026-11-01T11:00:00.000Z",
+        },
+        {
+          actorEmail: "sam@example.com",
+          reaction: "👍",
+          createdAt: "2026-11-01T10:00:00.000Z",
+        },
+      ],
+    });
+    await mirrorReviewComments(DECK, [comment]);
+
+    expect(await listReviewCommentReactors([comment.id])).toEqual({
+      [comment.id]: { "👍": ["sam@example.com", "ana@example.com"] },
+    });
+  });
 });
 
 describe("listMirroredResourceIds", () => {
@@ -525,9 +547,10 @@ describe("listMirroredResourceIds", () => {
 });
 
 describe("deleteMirroredReviewComments", () => {
-  it("clears what a deleted comment said", async () => {
+  it("clears what a deleted comment said and who reacted to it", async () => {
     const comment = copy();
-    await mirrorReviewComments(DECK, [comment]);
+    const kept = copy();
+    await mirrorReviewComments(DECK, [comment, kept]);
 
     expect(
       await deleteMirroredReviewComments(DECK, [comment.id], "sam@example.com"),
@@ -540,6 +563,10 @@ describe("deleteMirroredReviewComments", () => {
       deletedBy: "sam@example.com",
       revision: 2,
     });
+    expect(await reactionsOn(comment.id)).toEqual([]);
+    expect(await reactionsOn(kept.id)).toEqual([
+      { actor_email: "sam@example.com", reaction: "👍" },
+    ]);
     expect(
       await deleteMirroredReviewComments(DECK, [comment.id], "sam@example.com"),
     ).toEqual({ deleted: 0 });
@@ -558,6 +585,7 @@ describe("deleteMirroredReviewComments", () => {
       deleted: 2,
     });
     expect((await stored(second.id))?.status).toBe("deleted");
+    expect(await reactionsOn(second.id)).toEqual([]);
     expect((await stored(elsewhere.id))?.status).toBe("open");
   });
 });

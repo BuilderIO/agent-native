@@ -62,7 +62,7 @@ export default defineAction({
     const addPulled = (comment: typeof schema.documentComments.$inferInsert) =>
       db.transaction(async (tx) => {
         await tx.insert(schema.documentComments).values(comment);
-        await mirrorDocumentComments(tx, documentId, { ids: [comment.id] });
+        await mirrorDocumentComments(tx, documentId, [comment.id]);
       });
 
     const existingByNotionId = new Map<
@@ -252,7 +252,7 @@ export default defineAction({
                 eq(schema.documentComments.ownerEmail, ownerEmail),
               ),
             );
-          await mirrorDocumentComments(tx, documentId, { ids: [lc.id] });
+          await mirrorDocumentComments(tx, documentId, [lc.id]);
         });
         if (!isReply) {
           rootDiscussionIdByThreadId.set(lc.threadId, created.discussionId);

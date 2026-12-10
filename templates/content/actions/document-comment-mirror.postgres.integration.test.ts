@@ -1,3 +1,4 @@
+import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -26,7 +27,6 @@ const POSTGRES_URL =
   process.env.CONTENT_ROW_MUTATION_POSTGRES_URL ??
   process.env.CONTENT_MIGRATION_POSTGRES_URL;
 const OWNER = "mirror-lock-owner@example.test";
-const TIMEOUT = 20_000;
 
 let database: typeof import("../server/db/index.js");
 let fixture: typeof import("../server/lib/document-comment-mirror.test-fixture.js");
@@ -84,85 +84,114 @@ async function createPage(commenters: readonly string[] = []) {
 const comment = (documentId: string, content: string) =>
   as(OWNER, () => addComment.run({ documentId, content }, ctxFor(OWNER)));
 
+// oracle-change: new suite, skipped without PostgreSQL like Content's other Postgres integration files.
 describe.skipIf(!POSTGRES_URL)("copying comments on PostgreSQL", () => {
-  it(
-    "keeps every reaction people make at once",
-    async () => {
-      const people = Array.from(
-        { length: 8 },
-        (_, index) => `mirror-lock-person-${index}@example.test`,
-      );
-      const documentId = await createPage(people);
-      const { id: commentId } = await comment(documentId, "Who's in?");
-      for (const active of [true, false]) {
-        await Promise.all(
-          people.map((email) =>
-            as(email, () =>
-              reactToComment.run(
-                { documentId, commentId, reaction: "👍", active },
-                ctxFor(email),
-              ),
+  it("keeps every reaction people make at once", async () => {
+    const people = Array.from(
+      { length: 8 },
+      (_, index) => `mirror-lock-person-${index}@example.test`,
+    );
+    const documentId = await createPage(people);
+    const { id: commentId } = await comment(documentId, "Who's in?");
+    for (const active of [true, false]) {
+      await Promise.all(
+        people.map((email) =>
+          as(email, () =>
+            reactToComment.run(
+              { documentId, commentId, reaction: "👍", active },
+              ctxFor(email),
             ),
           ),
-        );
-        expect(await fixture.commentCopyDifferences(documentId)).toEqual([]);
-      }
-    },
-    TIMEOUT,
-  );
-
-  it(
-    "keeps a comment someone adds while the Page's are copied",
-    async () => {
-      const documentId = await createPage();
-      await comment(documentId, "Before");
-      const comparing = Promise.withResolvers<void>();
-      const added = Promise.withResolvers<void>();
-      beforeCompare.run = async () => {
-        comparing.resolve();
-        await added.promise;
-      };
-      const copying = mirror.copyDocumentComments(documentId);
-      try {
-        await comparing.promise;
-        await comment(documentId, "Meanwhile");
-      } finally {
-        beforeCompare.run = undefined;
-        added.resolve();
-      }
-
-      expect(await copying).toEqual({ comments: 1, differences: [] });
+        ),
+      );
       expect(await fixture.commentCopyDifferences(documentId)).toEqual([]);
-    },
-    TIMEOUT,
-  );
+    }
+  });
 
-  it(
-    "fails rather than waits for a comment someone is changing",
-    async () => {
-      const documentId = await createPage();
-      const { id } = await comment(documentId, "Being changed");
-      const { schema } = database;
-      const { eq } = await import("drizzle-orm");
-      const held = Promise.withResolvers<void>();
-      const release = Promise.withResolvers<void>();
-      const changing = database.getDb().transaction(async (tx) => {
-        await tx
-          .select({ id: schema.documentComments.id })
-          .from(schema.documentComments)
-          .where(eq(schema.documentComments.id, id))
-          .for("update");
-        held.resolve();
-        await release.promise;
-      });
-      await held.promise;
-      try {
-        await expect(mirror.copyDocumentComments(documentId)).rejects.toThrow();
-      } finally {
-        release.resolve();
-        await changing;
+  it("keeps a comment someone adds while the Page's are copied", async () => {
+    const documentId = await createPage();
+    await comment(documentId, "Before");
+    const comparing = Promise.withResolvers<void>();
+    const added = Promise.withResolvers<void>();
+    beforeCompare.run = async () => {
+      comparing.resolve();
+      await added.promise;
+    };
+    const copying = mirror.copyDocumentComments(documentId);
+    try {
+      await comparing.promise;
+      await comment(documentId, "Meanwhile");
+    } finally {
+      beforeCompare.run = undefined;
+      added.resolve();
+    }
+
+    expect(await copying).toEqual({ comments: 1, differences: [] });
+    expect(await fixture.commentCopyDifferences(documentId)).toEqual([]);
+  });
+
+  it("keeps a comment someone is saving again when Content lost it but the kit didn't", async () => {
+    const documentId = await createPage();
+    const { id } = await comment(documentId, "Saved again");
+    const { schema } = database;
+    const { eq } = await import("drizzle-orm");
+    const deleted = await database
+      .getDb()
+      .delete(schema.documentComments)
+      .where(eq(schema.documentComments.id, id))
+      .returning();
+    const saved = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const saving = database.getDb().transaction(async (tx) => {
+      await tx.insert(schema.documentComments).values(deleted);
+      await mirror.mirrorDocumentComments(tx, documentId, [id]);
+      saved.resolve();
+      await release.promise;
+    });
+    await saved.promise;
+    let finished = false;
+    const copying = mirror.copyDocumentComments(documentId).finally(() => {
+      finished = true;
+    });
+    try {
+      let waiting = false;
+      while (!waiting && !finished) {
+        const { rows } = await getDbExec().execute(
+          "SELECT 1 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND query LIKE '%agent_review_comments%'",
+        );
+        waiting = rows.length > 0;
       }
-    },
-    TIMEOUT,
-  );
+    } finally {
+      release.resolve();
+      await saving;
+    }
+
+    expect(await copying).toEqual({ comments: 0, differences: [] });
+    expect(await fixture.commentCopyDifferences(documentId)).toEqual([]);
+  });
+
+  it("fails rather than waits for a comment someone is changing", async () => {
+    const documentId = await createPage();
+    const { id } = await comment(documentId, "Being changed");
+    const { schema } = database;
+    const { eq } = await import("drizzle-orm");
+    const held = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const changing = database.getDb().transaction(async (tx) => {
+      await tx
+        .select({ id: schema.documentComments.id })
+        .from(schema.documentComments)
+        .where(eq(schema.documentComments.id, id))
+        .for("update");
+      held.resolve();
+      await release.promise;
+    });
+    await held.promise;
+    try {
+      await expect(mirror.copyDocumentComments(documentId)).rejects.toThrow();
+    } finally {
+      release.resolve();
+      await changing;
+    }
+  });
 });

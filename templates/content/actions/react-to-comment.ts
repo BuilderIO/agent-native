@@ -71,9 +71,6 @@ export default defineAction({
 
     await prepareDocumentCommentMirror();
     await db.transaction(async (tx) => {
-      // Locked so a delete of the comment either waits and then removes this
-      // reaction with the others, or finishes first, and so that two people
-      // reacting at once each copy the other's reaction to the review kit.
       const comments = await tx
         .select({ id: schema.documentComments.id })
         .from(schema.documentComments)
@@ -104,9 +101,7 @@ export default defineAction({
             ),
           );
       }
-      await mirrorDocumentComments(tx, args.documentId, {
-        ids: [args.commentId],
-      });
+      await mirrorDocumentComments(tx, args.documentId, [args.commentId]);
     });
 
     await writeAppState("refresh-signal", { ts: Date.now() });

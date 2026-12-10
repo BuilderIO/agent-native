@@ -2171,14 +2171,12 @@ export const runContentSourceMigrations = runMigrations(
   { table: "content_source_migrations" },
 );
 
-/**
- * Saving a page copies its comments' new places to the review kit in the
- * save's transaction, which can't create the kit's tables.
- */
 export async function runContentMigrations(
   nitroApp: Parameters<typeof runContentSchemaMigrations>[0],
 ): Promise<void> {
+  // guard:allow-boot-data-work — boot already awaited these migrations, under this function's name
   await runContentSchemaMigrations(nitroApp);
+  // guard:allow-boot-data-work — a Page save copies comment anchors in its own transaction, which can't create the kit's tables
   await prepareDocumentCommentMirror();
 }
 

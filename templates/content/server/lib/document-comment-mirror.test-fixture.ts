@@ -8,11 +8,14 @@ import {
   DOCUMENT_COMMENTS_REVIEW_RESOURCE,
 } from "./document-comment-mirror.js";
 
-/** How the review kit's copy of a Page's comments differs from Content's. */
 export async function commentCopyDifferences(documentId: string) {
   const db = getDb();
-  const [document] = await db
-    .select()
+  const documents = await db
+    .select({
+      ownerEmail: schema.documents.ownerEmail,
+      orgId: schema.documents.orgId,
+      visibility: schema.documents.visibility,
+    })
     .from(schema.documents)
     .where(eq(schema.documents.id, documentId));
   const rows = await db
@@ -27,13 +30,7 @@ export async function commentCopyDifferences(documentId: string) {
     {
       resourceType: DOCUMENT_COMMENTS_REVIEW_RESOURCE,
       resourceId: documentId,
-      ...(document
-        ? {
-            ownerEmail: document.ownerEmail,
-            orgId: document.orgId,
-            visibility: document.visibility,
-          }
-        : {}),
+      ...documents.at(0),
     },
     rows.map((row) => documentCommentCopy(row, reactions)),
   );

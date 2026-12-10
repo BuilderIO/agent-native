@@ -197,7 +197,7 @@ export default defineAction({
               ),
             );
         }
-        await tx
+        const thread = await tx
           .update(schema.documentComments)
           .set({ resolved: args.resolved ? 1 : 0, updatedAt })
           .where(
@@ -205,7 +205,8 @@ export default defineAction({
               eq(schema.documentComments.documentId, comment.documentId),
               eq(schema.documentComments.threadId, comment.threadId),
             ),
-          );
+          )
+          .returning({ id: schema.documentComments.id });
         if (args.resolved && root && !root.resolved) {
           webhookEvents = await enqueueCommentWebhooks(
             tx as unknown as ReturnType<typeof getDb>,
@@ -228,9 +229,11 @@ export default defineAction({
             },
           );
         }
-        await mirrorDocumentComments(tx, comment.documentId, {
-          threadId: comment.threadId,
-        });
+        await mirrorDocumentComments(
+          tx,
+          comment.documentId,
+          thread.map(({ id }) => id),
+        );
       });
       if (webhookEvents) scheduleContentWebhookDelivery();
     } else {
@@ -244,9 +247,7 @@ export default defineAction({
               eq(schema.documentComments.documentId, comment.documentId),
             ),
           );
-        await mirrorDocumentComments(tx, comment.documentId, {
-          ids: [args.id],
-        });
+        await mirrorDocumentComments(tx, comment.documentId, [args.id]);
       });
     }
 

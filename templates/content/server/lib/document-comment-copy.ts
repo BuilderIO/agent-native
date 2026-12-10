@@ -10,10 +10,6 @@ import {
   DOCUMENT_COMMENTS_REVIEW_RESOURCE,
 } from "./document-comment-mirror.js";
 
-// Comments written before Content started copying them to the review kit.
-// This copies every Page's once, a minute's sweep at a time, then checks the
-// Pages only the kit has comments for.
-
 export const DOCUMENT_COMMENT_COPY_SWEEP_ID = "content-document-comment-copy";
 
 export const DOCUMENT_COMMENT_COPY_STATE_KEY =
@@ -25,17 +21,14 @@ const DEADLINE_MARGIN_MS = 10_000;
 
 const MAX_ATTEMPTS = 5;
 
-/** How many of the Pages that went wrong the saved state names. */
 const MAX_LISTED = 50;
 
 const STAGES = ["content", "kit", "done"] as const;
 
 type CopyState = {
   stage: (typeof STAGES)[number];
-  /** The last Page this stage finished with. */
   after: string;
-  /** How often the next Page has failed. */
-  attempts: number;
+  failing: { documentId: string; attempts: number } | null;
   pages: number;
   comments: number;
   differences: string[];
@@ -63,15 +56,24 @@ function list(value: unknown): string[] {
     : [];
 }
 
+function record(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object"
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
 function parseState(value: Record<string, unknown> | null): CopyState {
-  const run =
-    value?.run && typeof value.run === "object"
-      ? (value.run as Record<string, unknown>)
-      : null;
+  const run = record(value?.run);
+  const failing = record(value?.failing);
   return {
     stage: STAGES.find((stage) => stage === value?.stage) ?? "content",
     after: text(value?.after),
-    attempts: count(value?.attempts),
+    failing: failing
+      ? {
+          documentId: text(failing.documentId),
+          attempts: count(failing.attempts),
+        }
+      : null,
     pages: count(value?.pages),
     comments: count(value?.comments),
     differences: list(value?.differences),
@@ -110,7 +112,6 @@ async function nextPages(state: CopyState): Promise<string[]> {
   return pages.map(({ documentId }) => documentId);
 }
 
-/** The first stage copied the Pages Content has comments for. */
 async function pagesLeftToCopy(
   state: CopyState,
   pages: readonly string[],
@@ -129,8 +130,10 @@ function listed(entries: string[], added: string): string[] {
   return entries.length < MAX_LISTED ? [...entries, added] : entries;
 }
 
-/** Copies one Page, and says whether to go on to the next. */
-async function copyPage(state: CopyState, documentId: string) {
+async function copiedOrGaveUp(
+  state: CopyState,
+  documentId: string,
+): Promise<boolean> {
   try {
     const copied = await copyDocumentComments(documentId);
     state.pages += 1;
@@ -143,14 +146,15 @@ async function copyPage(state: CopyState, documentId: string) {
       state.differences = listed(state.differences, difference);
     }
   } catch (error) {
-    state.attempts += 1;
+    const earlier =
+      state.failing?.documentId === documentId ? state.failing.attempts : 0;
+    const attempts = earlier + 1;
+    state.failing = { documentId, attempts };
     console.warn(
-      `[${DOCUMENT_COMMENT_COPY_SWEEP_ID}] page ${documentId} failed (attempt ${state.attempts} of ${MAX_ATTEMPTS}):`,
+      `[${DOCUMENT_COMMENT_COPY_SWEEP_ID}] page ${documentId} failed (attempt ${attempts} of ${MAX_ATTEMPTS}):`,
       error instanceof Error ? error.message : error,
     );
-    // A comment on it is being changed, or the database is struggling: the
-    // next sweep tries again.
-    if (state.attempts < MAX_ATTEMPTS) return false;
+    if (attempts < MAX_ATTEMPTS) return false;
     console.error(
       `[${DOCUMENT_COMMENT_COPY_SWEEP_ID}] page ${documentId} left out`,
     );
@@ -167,17 +171,16 @@ export async function runDocumentCommentCopySweep(context: {
     id: randomUUID(),
     leaseUntil: new Date(context.deadlineAt).toISOString(),
   };
-  let claim = null as CopyState | null;
-  await mutateSetting(DOCUMENT_COMMENT_COPY_STATE_KEY, (current) => {
-    claim = parseState(current);
-    return claim.stage === "done" || leased(claim, Date.now())
-      ? claim
-      : { ...claim, run: lease };
-  });
-  if (!claim) throw new Error("The comment copy's claim recorded no answer.");
-  const state: CopyState = claim;
+  const state = parseState(
+    await mutateSetting(DOCUMENT_COMMENT_COPY_STATE_KEY, (current) => {
+      const saved = parseState(current);
+      return saved.stage === "done" || leased(saved, Date.now())
+        ? saved
+        : { ...saved, run: lease };
+    }),
+  );
   if (state.stage === "done") return { status: "done" };
-  if (leased(state, Date.now())) return { status: "busy" };
+  if (state.run?.id !== lease.id) return { status: "busy" };
 
   const save = (run: CopyState["run"]) =>
     mutateSetting(DOCUMENT_COMMENT_COPY_STATE_KEY, (current) => {
@@ -198,12 +201,15 @@ export async function runDocumentCommentCopySweep(context: {
           copying = false;
           break;
         }
-        if (left.has(documentId) && !(await copyPage(state, documentId))) {
+        if (
+          left.has(documentId) &&
+          !(await copiedOrGaveUp(state, documentId))
+        ) {
           copying = false;
           break;
         }
         state.after = documentId;
-        state.attempts = 0;
+        state.failing = null;
       }
       if (copying && pages.length < PAGE_BATCH) {
         state.stage = state.stage === "content" ? "kit" : "done";

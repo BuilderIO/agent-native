@@ -609,7 +609,7 @@ export async function reanchorSourceComment(
       String(root.id),
     ],
   });
-  await mirrorDocumentCommentsIn(tx, documentId, { ids: [String(root.id)] });
+  await mirrorDocumentCommentsIn(tx, documentId, [String(root.id)]);
 }
 
 function failLiveCopyRefusal(

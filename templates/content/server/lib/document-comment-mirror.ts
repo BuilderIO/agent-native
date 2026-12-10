@@ -9,24 +9,20 @@ import {
   type ReviewMirrorDifference,
   type ReviewMirrorResource,
 } from "@agent-native/core/review";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 
 import { readStoredCommentImages } from "../../shared/comment-images.js";
 import {
+  type CommentMention,
   commentMentionKey,
   readStoredCommentMentions,
 } from "../../shared/comment-mentions.js";
 import type { CommentQuoteAnchor } from "../../shared/comment-reanchor.js";
 import { drizzleOverExec } from "../db/exec.js";
 import { getDb, schema } from "../db/index.js";
+import { commentActorKind } from "./comment-submission-source.js";
 import { firstRow } from "./first-row.js";
 
-/**
- * The type the review kit keeps Page comments under. It isn't `document`,
- * which the kit's own comment actions serve to anyone who can read the Page,
- * and it stays unregistered while Content still reads its own table, so no
- * kit action can reach these copies.
- */
 export const DOCUMENT_COMMENTS_REVIEW_RESOURCE = "document-comments";
 
 const QUOTE_ANCHOR = "quote";
@@ -36,17 +32,10 @@ const PROPERTY_ANCHOR = "property";
 type CommentRow = typeof schema.documentComments.$inferSelect;
 type ReactionRow = Pick<
   typeof schema.documentCommentReactions.$inferSelect,
-  "commentId" | "actorEmail" | "reaction"
+  "commentId" | "actorEmail" | "reaction" | "createdAt"
 >;
 type CommentReader = Pick<ReturnType<typeof getDb>, "select">;
 
-/** Which of a Page's comments a write changed. */
-export type ChangedComments =
-  | { ids: readonly string[] }
-  | { threadId: string }
-  | "all";
-
-/** Call before opening the transaction the comments are written in. */
 export function prepareDocumentCommentMirror(): Promise<void> {
   return ensureReviewTables();
 }
@@ -96,8 +85,10 @@ function commentAnchor(
   return {};
 }
 
-function commentMetadata(row: CommentRow): Record<string, unknown> {
-  const mentions = readStoredCommentMentions(row.mentionsJson);
+function commentMetadata(
+  row: CommentRow,
+  mentions: readonly CommentMention[],
+): Record<string, unknown> {
   const attachments = readStoredCommentImages(row.attachmentsJson);
   const metadata = {
     fieldName: row.fieldName,
@@ -110,8 +101,6 @@ function commentMetadata(row: CommentRow): Record<string, unknown> {
     notionCommentId: row.notionCommentId,
     notionDiscussionId: row.notionDiscussionId,
     attachments: attachments.length ? attachments : null,
-    // The kit's mentions hold a name and an ID; an agent's model, engine and
-    // thread don't fit in them.
     mentions: mentions.some(({ kind }) => kind === "agent") ? mentions : null,
   };
   return Object.fromEntries(
@@ -119,10 +108,16 @@ function commentMetadata(row: CommentRow): Record<string, unknown> {
   );
 }
 
+function isoTime(stored: string): string | undefined {
+  const time = Date.parse(stored);
+  return Number.isNaN(time) ? undefined : new Date(time).toISOString();
+}
+
 export function documentCommentCopy(
   row: CommentRow,
   reactions: readonly ReactionRow[],
 ): ReviewCommentCopy {
+  const mentions = readStoredCommentMentions(row.mentionsJson);
   return {
     id: row.id,
     threadId: row.threadId,
@@ -132,10 +127,9 @@ export function documentCommentCopy(
     body: row.content,
     authorEmail: row.authorEmail,
     authorName: row.authorName,
-    createdBy: row.actorKind === "agent" ? "agent" : "human",
-    // Left empty, the kit would put the comment in its agent queue.
+    createdBy: commentActorKind(row) === "agent" ? "agent" : "human",
     resolutionTarget: "human",
-    mentions: readStoredCommentMentions(row.mentionsJson).map((mention) =>
+    mentions: mentions.map((mention) =>
       mention.kind === "person"
         ? { label: mention.name, email: mention.email }
         : { label: mention.name, id: commentMentionKey(mention) },
@@ -143,10 +137,14 @@ export function documentCommentCopy(
     resolved: Boolean(row.resolved),
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
-    metadata: commentMetadata(row),
+    metadata: commentMetadata(row, mentions),
     reactions: reactions
       .filter(({ commentId }) => commentId === row.id)
-      .map(({ actorEmail, reaction }) => ({ actorEmail, reaction })),
+      .map(({ actorEmail, reaction, createdAt }) => ({
+        actorEmail,
+        reaction,
+        createdAt: isoTime(createdAt),
+      })),
   };
 }
 
@@ -175,14 +173,10 @@ async function reviewResource(
     : null;
 }
 
-function changedCommentsWhere(documentId: string, changed: ChangedComments) {
-  const onPage = eq(schema.documentComments.documentId, documentId);
-  if (changed === "all") return onPage;
+function pageComments(documentId: string, ids: readonly string[]) {
   return and(
-    onPage,
-    "threadId" in changed
-      ? eq(schema.documentComments.threadId, changed.threadId)
-      : inArray(schema.documentComments.id, [...changed.ids]),
+    eq(schema.documentComments.documentId, documentId),
+    inArray(schema.documentComments.id, [...ids]),
   );
 }
 
@@ -196,6 +190,7 @@ async function withReactions(
       commentId: schema.documentCommentReactions.commentId,
       actorEmail: schema.documentCommentReactions.actorEmail,
       reaction: schema.documentCommentReactions.reaction,
+      createdAt: schema.documentCommentReactions.createdAt,
     })
     .from(schema.documentCommentReactions)
     .where(
@@ -207,20 +202,16 @@ async function withReactions(
   return rows.map((row) => documentCommentCopy(row, reactions));
 }
 
-/**
- * Copies the Page's changed comments to the review kit. Run it last in the
- * transaction that changed them, which holds their rows: a comment another
- * transaction is changing is copied by that one.
- */
 export async function mirrorDocumentComments(
   db: CommentReader,
   documentId: string,
-  changed: ChangedComments,
+  writtenIds: readonly string[],
 ): Promise<void> {
+  if (!writtenIds.length) return;
   const rows = await db
     .select()
     .from(schema.documentComments)
-    .where(changedCommentsWhere(documentId, changed))
+    .where(pageComments(documentId, writtenIds))
     .orderBy(asc(schema.documentComments.id));
   if (!rows.length) return;
   const resource = await reviewResource(db, documentId);
@@ -228,21 +219,16 @@ export async function mirrorDocumentComments(
   await mirrorReviewComments(resource, await withReactions(db, rows));
 }
 
-/** `mirrorDocumentComments` in a transaction core opened. */
 export function mirrorDocumentCommentsIn(
   tx: DbExec,
   documentId: string,
-  changed: ChangedComments,
+  writtenIds: readonly string[],
 ): Promise<void> {
   return withDbExec(tx, () =>
-    mirrorDocumentComments(drizzleOverExec(tx), documentId, changed),
+    mirrorDocumentComments(drizzleOverExec(tx), documentId, writtenIds),
   );
 }
 
-/**
- * Moves the copies' quotes with the comments', in the transaction that saves
- * the Page's body, so it's one statement.
- */
 export async function moveMirroredDocumentCommentQuotes(
   tx: DbExec,
   documentId: string,
@@ -260,7 +246,6 @@ export async function moveMirroredDocumentCommentQuotes(
   );
 }
 
-/** Deletes the copies of comments the enclosing transaction deleted. */
 export async function deleteMirroredDocumentComments(
   documentId: string,
   ids: readonly string[] | "all",
@@ -278,11 +263,26 @@ export interface CopiedDocumentComments {
   differences: ReviewMirrorDifference[];
 }
 
-/**
- * Makes the kit's copy of one Page's comments match Content's, and compares
- * the two. A comment someone is changing fails it rather than waiting, so it
- * can't deadlock with them: run it again later.
- */
+async function staleCopies(
+  tx: CommentReader & Pick<ReturnType<typeof getDb>, "execute">,
+  documentId: string,
+  extraIds: readonly string[],
+): Promise<string[]> {
+  if (!extraIds.length) return [];
+  await tx.execute(
+    sql`SELECT id FROM agent_review_comments WHERE id IN (${sql.join(
+      extraIds.map((id) => sql`${id}`),
+      sql`, `,
+    )}) ORDER BY id FOR UPDATE`,
+  );
+  const written = await tx
+    .select({ id: schema.documentComments.id })
+    .from(schema.documentComments)
+    .where(pageComments(documentId, extraIds));
+  const kept = new Set(written.map(({ id }) => id));
+  return extraIds.filter((id) => !kept.has(id));
+}
+
 export async function copyDocumentComments(
   documentId: string,
 ): Promise<CopiedDocumentComments> {
@@ -291,7 +291,7 @@ export async function copyDocumentComments(
     const rows = await tx
       .select()
       .from(schema.documentComments)
-      .where(changedCommentsWhere(documentId, "all"))
+      .where(eq(schema.documentComments.documentId, documentId))
       .orderBy(asc(schema.documentComments.id))
       .for("update", { noWait: true });
     const resource = await reviewResource(tx, documentId);
@@ -305,23 +305,12 @@ export async function copyDocumentComments(
       resource,
       copies,
     );
-    const extra = differences
+    const extraIds = differences
       .filter(({ problem }) => problem === "extra")
       .map(({ id }) => id);
-    if (!extra.length) return { comments: rows.length, differences };
-    // A comment added since the rows were read has its copy already, so only
-    // the ones still missing from Content's table are stale.
-    const added = new Set(
-      (
-        await tx
-          .select({ id: schema.documentComments.id })
-          .from(schema.documentComments)
-          .where(changedCommentsWhere(documentId, { ids: extra }))
-      ).map(({ id }) => id),
-    );
     await deleteMirroredDocumentComments(
       documentId,
-      extra.filter((id) => !added.has(id)),
+      await staleCopies(tx, documentId, extraIds),
     );
     return {
       comments: rows.length,

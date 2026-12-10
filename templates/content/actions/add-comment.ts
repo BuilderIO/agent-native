@@ -740,7 +740,7 @@ export async function addCommentWithGuard(
         actor: { kind: actorKind, email: email.trim().toLowerCase() },
       },
     );
-    await mirrorDocumentComments(tx, documentId, { ids: [id] });
+    await mirrorDocumentComments(tx, documentId, [id]);
     return true;
   });
   if (!inserted) return { id, threadId, notified: null, replayed: true };

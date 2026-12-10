@@ -229,11 +229,7 @@ export async function rebaselinePageForCanonicalBody(
   const rebasedQuotes = quoteOutcomes
     .filter(({ outcome }) => outcome.kind === "rebased")
     .map(({ id }) => id);
-  if (rebasedQuotes.length) {
-    await mirrorDocumentCommentsIn(tx, input.documentId, {
-      ids: rebasedQuotes,
-    });
-  }
+  await mirrorDocumentCommentsIn(tx, input.documentId, rebasedQuotes);
 
   return {
     status: "rebaselined",

@@ -189,7 +189,7 @@ export default defineAction({
             false,
           );
         }
-        await tx
+        const resolved = await tx
           .update(schema.documentComments)
           .set({ resolved: 1, updatedAt: now })
           .where(
@@ -198,7 +198,8 @@ export default defineAction({
               eq(schema.documentComments.threadId, request.threadId),
               eq(schema.documentComments.ownerEmail, request.ownerEmail),
             ),
-          );
+          )
+          .returning({ id: schema.documentComments.id });
         const root = comments.find(
           (comment) => comment.id === request.threadId,
         );
@@ -239,9 +240,11 @@ export default defineAction({
             updatedAt: now,
           })
           .where(eq(schema.commentAiRequests.id, request.id));
-        await mirrorDocumentComments(tx, request.documentId, {
-          threadId: request.threadId,
-        });
+        await mirrorDocumentComments(
+          tx,
+          request.documentId,
+          resolved.map(({ id }) => id),
+        );
       });
       if (webhookEvents) scheduleContentWebhookDelivery();
       return serializeCommentAiRequest(

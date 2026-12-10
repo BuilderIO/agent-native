@@ -864,7 +864,7 @@ export async function unlinkDocumentFromNotion(
         ),
       )
       .returning({ id: schema.documentComments.id });
-    await tx
+    const unlinked = await tx
       .update(schema.documentComments)
       .set({ notionCommentId: null })
       .where(
@@ -872,12 +872,17 @@ export async function unlinkDocumentFromNotion(
           eq(schema.documentComments.documentId, documentId),
           eq(schema.documentComments.ownerEmail, owner),
         ),
-      );
+      )
+      .returning({ id: schema.documentComments.id });
     await deleteMirroredDocumentComments(
       documentId,
       deleted.map(({ id }) => id),
     );
-    await mirrorDocumentComments(tx, documentId, "all");
+    await mirrorDocumentComments(
+      tx,
+      documentId,
+      unlinked.map(({ id }) => id),
+    );
   });
 }
 
