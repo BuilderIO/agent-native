@@ -10,6 +10,7 @@
  * the audit helpers import it without a cycle.
  */
 import type {
+  ActionAutomationContext,
   ActionCallRecord,
   ActionCaller,
   ActionExecutionOutcome,
@@ -25,6 +26,92 @@ import { getAsyncLocalStorageCtor } from "./shared/optional-node-builtins.js";
 export const ACTION_EXECUTION_KEY = Symbol.for(
   "agent-native.action.executionKey",
 );
+
+/** A deploy build's lazy entry, and every copy of it, links to its loader. */
+export const LAZY_ACTION_ENTRY = Symbol.for(
+  "@agent-native/core.lazy-action-entry",
+);
+
+/** A lazy entry's schema stand-in answers this with the loaded schema. */
+export const LAZY_SCHEMA_TARGET = Symbol.for(
+  "@agent-native/core.lazy-schema-target",
+);
+
+/** `schema`, or the loaded schema a lazy entry's stand-in stands for. */
+export function resolvedActionSchema<T>(schema: T): T {
+  const target =
+    schema !== null && typeof schema === "object"
+      ? (schema as { [LAZY_SCHEMA_TARGET]?: unknown })[LAZY_SCHEMA_TARGET]
+      : undefined;
+  return (target ?? schema) as T;
+}
+
+export interface LazyActionLink {
+  readonly name: string;
+  readonly entry: object | undefined;
+  loadEntry(): Promise<unknown>;
+}
+
+export class LazyActionNotLoadedError extends Error {
+  constructor(name: string, path: readonly string[], loadFailure?: unknown) {
+    super(
+      loadFailure === undefined
+        ? `Action "${name}" is not loaded yet, so its ${path.join(".")} cannot be read synchronously. Await ensureActionEntryLoaded(entry) or loadAllLazyActions() before using it.`
+        : `Action "${name}" failed to load, so its ${path.join(".")} cannot be read: ${
+            loadFailure instanceof Error
+              ? loadFailure.message
+              : String(loadFailure)
+          }`,
+      loadFailure === undefined ? undefined : { cause: loadFailure },
+    );
+    this.name = "LazyActionNotLoadedError";
+  }
+}
+
+/**
+ * Rethrows a lazy action's not-loaded error, so a fallback for an action's own
+ * failing code never answers for an action that has not loaded.
+ */
+export function rethrowLazyActionNotLoaded(error: unknown): void {
+  if (error instanceof LazyActionNotLoadedError) throw error;
+}
+
+function lazyActionLink(entry: object): LazyActionLink | undefined {
+  return (entry as { [LAZY_ACTION_ENTRY]?: LazyActionLink })[LAZY_ACTION_ENTRY];
+}
+
+/** Whether `entry` is a lazy entry whose action has not loaded yet. */
+export function actionEntryNotLoaded(entry: object): boolean {
+  const link = lazyActionLink(entry);
+  return link !== undefined && !link.entry;
+}
+
+/** The load still pending for `entry`, if it is a lazy entry not loaded yet. */
+export function pendingActionEntryLoad(
+  entry: object,
+): Promise<unknown> | undefined {
+  return actionEntryNotLoaded(entry)
+    ? lazyActionLink(entry)?.loadEntry()
+    : undefined;
+}
+
+/**
+ * The key of the action `entry` runs, or undefined for an entry with no
+ * action identity. A lazy entry is built from JSON, which cannot carry the
+ * key, so it answers with the loaded action's key, and throws until that
+ * loads.
+ */
+export function actionExecutionKey(entry: object): object | undefined {
+  const own = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
+  if (own !== null && typeof own === "object") return own;
+  const link = lazyActionLink(entry);
+  if (link && !link.entry) {
+    throw new LazyActionNotLoadedError(link.name, ["identity"]);
+  }
+  const loaded = link?.entry as Record<symbol, unknown> | undefined;
+  const key = loaded?.[ACTION_EXECUTION_KEY];
+  return key !== null && typeof key === "object" ? key : undefined;
+}
 
 export type ActionExecutionRun = (
   args: any,
@@ -187,6 +274,23 @@ export function currentActionOriginCaller(): ActionCaller | undefined {
     caller = frame.context?.caller ?? caller;
   }
   return caller;
+}
+
+/**
+ * The automation run the action calls running now belong to: the outermost
+ * call's `automation`, which the automation runner set, whatever caller label
+ * it ran under. Undefined outside an automation run.
+ */
+export function currentActionAutomation(): ActionAutomationContext | undefined {
+  let automation: ActionAutomationContext | undefined;
+  for (
+    let frame = actionExecutionStorage?.getStore()?.frame;
+    frame;
+    frame = frame.parent
+  ) {
+    automation = frame.context?.automation ?? automation;
+  }
+  return automation;
 }
 
 /**

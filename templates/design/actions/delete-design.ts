@@ -1,15 +1,27 @@
-import { defineAction } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
+import { deleteFusionProject } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { assertAccess } from "@agent-native/core/sharing";
+import {
+  assertAccess,
+  deleteAccessRequestsForResource,
+} from "@agent-native/core/sharing";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import { failureMessage } from "../server/lib/fusion-errors.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import {
   deleteVisualEditSnapshotBlobs,
   queueVisualEditSnapshotBlobCleanupInTransaction,
 } from "../server/lib/visual-edit-snapshot-blobs.js";
 import { withDesignSourceMutationTransaction } from "../server/source-workspace.js";
+import { readFusionApp } from "../shared/full-app.js";
 
 const expectedCreatedShellSchema = z.object({
   title: z.string(),
@@ -36,8 +48,30 @@ export default defineAction({
         "When supplied, delete only if this personal private design shell is unchanged and has no user content, versions, shares, or state. Used to safely clean up a newly created shell after a failed handoff.",
       ),
   }),
+  needsApproval: ({ expectedCreatedShell }, ctx) =>
+    expectedCreatedShell === undefined && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ id, expectedCreatedShell }) => {
-    await assertAccess("design", id, "admin");
+    const access = await assertAccess("design", id, "admin");
+
+    const fusionApp =
+      expectedCreatedShell || !(await isAnStudioEnabled(id))
+        ? null
+        : readFusionApp(
+            (access.resource as typeof schema.designs.$inferSelect).data,
+          );
+    if (fusionApp?.draftBranchId) {
+      try {
+        await withOwnerBuilderAccess(id, () =>
+          deleteFusionProject(fusionApp.projectId),
+        );
+      } catch (error) {
+        fail(failureMessage(error), {
+          errorCode: "fusion_project_delete_failed",
+          statusCode: 502,
+        });
+      }
+    }
 
     const callerEmail = getRequestUserEmail();
     const deletion = await withDesignSourceMutationTransaction(
@@ -241,6 +275,7 @@ export default defineAction({
       },
     );
     if (!deletion.deleted) return { id, deleted: false };
+    await deleteAccessRequestsForResource("design", id);
     await deleteVisualEditSnapshotBlobs(deletion.privateBlobHandles);
 
     return { id, deleted: true };

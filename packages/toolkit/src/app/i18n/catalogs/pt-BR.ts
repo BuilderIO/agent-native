@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Somente administradores podem convidar outras pessoas. Peça ajuda ao seu administrador para convidá-las ou peça que ele também torne você administrador.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Somente administradores podem convidar membros",
+  "settingsOrg.invitationPolicyInvalid":
+    "A configuração de convites salva é inválida, então só administradores podem convidar. Escolha uma opção para repará-la.",
   "settingsApiKeys.approvedOrigins": "Origens aprovadas",
   "settingsApiKeys.originsHint":
     "Uma origem HTTPS exata por linha. Vazio bloqueia o encaminhamento. HTTP local é permitido.",
@@ -68,6 +72,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Tempo esgotado",
   "agent.failureReason.response": "Sem resultado útil",
   "agent.closed": "encerrou",
+  "approvals.noApprovals": "Sem aprovações",
+  "approvals.noApprovalsDescription":
+    "Executar ações sem perguntar, no chat deste app e para agentes que você conecta de fora. Ações bloqueadas continuam perguntando, e agentes externos continuam passando pela página de revisão quando uma ação exige.",
+  "approvals.actionsTitle": "Ações que podem perguntar",
+  "approvals.actionsDescription":
+    "Escolha quais ações perguntam antes de rodar no chat deste app. Agentes que você conecta de fora, como o Claude Code, continuam perguntando, a menos que “Sem aprovações” esteja ativado.",
+  "approvals.ask": "Perguntar",
+  "approvals.dontAsk": "Não perguntar",
+  "approvals.someCalls": "Pergunta em algumas chamadas",
+  "approvals.locked": "Bloqueada",
+  "approvals.lockedReason":
+    "O app não deixa você desativar isso. Ele pergunta sempre que esta ação precisa de aprovação.",
+  "approvals.coveredByNoApprovals":
+    "Não pergunta enquanto “Sem aprovações” estiver ativado.",
+  "approvals.saveError": "Não foi possível salvar esta escolha. Tente de novo.",
+  "approvals.loadError": "Não foi possível carregar as ações.",
+  "approvals.retry": "Tentar de novo",
+  "approvals.empty": "Nenhuma ação deste app pede aprovação.",
+  "approvals.askLabel": "Perguntar antes de executar {{action}}",
   "approval.alwaysAllow": "Sempre permitir",
   "approval.alwaysAllowHint": "Aprovar e sempre permitir este comando exato",
   "approval.alwaysAllowAction": "Sempre permitir esta ação",
@@ -138,6 +161,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Ainda não apareceu um resumo. Você pode tentar novamente, mas o agente ainda pode estar trabalhando.",
   "onboarding.back": "Voltar",
+  "onboarding.authSocialSignInLabel": "Configurar o login social no host",
+  "onboarding.authSocialSignInDescription":
+    "Defina GOOGLE_SIGN_IN_CLIENT_ID e GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET, para o login com Google. Defina GITHUB_CLIENT_ID e GITHUB_CLIENT_SECRET para o login com GitHub.",
   "onboarding.chooseRole": "Escolha sua função",
   "onboarding.customizeRole": "Vamos personalizar isso para você.",
   "onboarding.roleQuestion": "O que melhor descreve sua função?",
@@ -254,6 +280,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Use o Builder.io (gratuito) ou configure seu próprio armazenamento de objetos compatível com S3.",
   "onboarding.fileStorage.reconnectBuilder": "Usar Builder.io",
   "onboarding.fileStorage.custom": "Usar chaves personalizadas",
+  "onboarding.fileStorage.setUp": "Configurar armazenamento",
   "onboarding.fileStorage.customDescription":
     "Configure um bucket compatível com S3 com uma URL pública estável.",
   "onboarding.capability.voiceInput.label": "Entrada de voz",
@@ -299,6 +326,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agente",
   "common.you": "Você",
   "agentPanel.mode": "Modo",
+  "agentPanel.hostChatFailed":
+    "Não foi possível enviar para o chat. Tente novamente.",
+  "agentPanel.hostChatDraft":
+    "Este chat não aceita rascunhos. Digite sua solicitação no chat.",
+  "agentPanel.hostChatAttachments": "Este chat não pode receber estes anexos.",
+  "agentPanel.hostChatTextOnly":
+    "Somente o texto foi enviado. Este chat não pode receber anexos.",
   "agentPanel.uiMode": "Interface",
   "agentPanel.keyScope": "Escopo da chave",
   "agentPanel.personalKeyScope": "Pessoal",
@@ -961,6 +995,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "Bifurcando...",
   "recovery.newChatHint":
     "Se a nova tentativa resultar no mesmo erro, inicie uma nova sessão de chat e continue a partir das alterações já realizadas.",
+  "recovery.peerEndpointBlocked": "Conexão com o outro agente bloqueada",
+  "recovery.peerEndpointBlockedHint":
+    "A política de rede bloqueou o endereço configurado do outro agente. Um administrador do espaço de trabalho pode verificar a conexão.",
+  "recovery.timeoutHistory": "Histórico de tempo limite excedido",
   "recovery.backgroundTimeout":
     "A execução anterior do agente em segundo plano atingiu o limite de tempo antes de terminar. O trabalho parcial foi preservado; continue ou tente novamente a partir daqui.",
   "recovery.noProgress":
@@ -1320,6 +1358,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agentes Conectados",
   "mentions.sections.files": "Arquivos",
   "mentions.sections.other": "Outro",
+  "mentions.keyHintClose": "esc fechar",
+  "mentions.keyHintMove": "↑↓ mover",
+  "mentions.keyHintPick": "↵ marcar",
   "mentions.skills": "Habilidades",
   "mentions.typeToSearch": "Digite para pesquisar...",
   "pastedText.characters": "{{formattedCount}} caracteres",
@@ -3008,6 +3049,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Abrir menu de configurações",
   "settingsShell.page.apiKeys": "Chaves de API",
   "settingsShell.page.appGeneral": "Geral",
+  "settingsShell.page.approvals": "Aprovações",
   "settingsShell.page.apps": "Aplicativos",
   "settingsShell.page.audit": "Log de auditoria",
   "settingsShell.page.auth": "Autenticação",
@@ -3476,7 +3518,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "Suas marcações vão para o T3 Code no seu computador. Seus acessos ao Claude Code e ao Codex ficam lá; este app nunca os vê.",
   "settingsModel.t3CodeDialogStep1":
-    "No T3 Code, abra Settings › Environments, abra o menu deste computador e escolha Copy MCP URL.",
+    "No computador onde seus agentes vão rodar, abra Settings › Sharing & access no T3 Code, escolha Use in another app (MCP), depois Something else… e copie a URL.",
   "settingsModel.t3CodeDialogStep2":
     "Cole aqui. O T3 Connect precisa estar ativado para este app alcançar seu computador.",
   "settingsModel.t3CodeAddressLabel": "URL MCP do T3 Code",
@@ -3804,6 +3846,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "Mostrar {{count}} linhas anteriores",
   "toolCells.showMoreLines": "Mostrar mais {{count}} linhas",
   "toolCells.partial": "Parcial",
+  "toolCells.callPeer": "Chamar {{agent}}",
+  "toolCells.notRun": "Não executado",
   "toolCells.timedOut": "Tempo esgotado",
   "toolCells.exitCode": "Código de saída {{code}}",
   "toolCells.copyOutput": "Copiar saída",
@@ -3945,9 +3989,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Usa o modelo padrão",
   "composer.modelDescription.claude-opus-5-5":
     "O modelo Claude mais capaz para trabalhos complexos",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "O modelo GPT mais capaz para raciocínio complexo",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "O modelo Gemini mais capaz para trabalhos complexos",
   "composer.modelDescription.claude-sonnet-5-5":
     "Velocidade e capacidade equilibradas para o dia a dia",
@@ -3957,7 +4001,7 @@ const messages: ToolkitAgentChatTranslation = {
     "O modelo Claude mais rápido para tarefas rápidas",
   "composer.modelDescription.gpt-6-luna":
     "Modelo GPT rápido e de menor custo para tarefas do dia a dia",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modelo Gemini rápido para tarefas do dia a dia",
   "composer.modelDescription.gpt-5-4-mini":
     "Modelo GPT pequeno e de baixo custo",
@@ -4340,6 +4384,25 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — cole no Claude, ChatGPT, Codex ou no seu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar este app ao seu agente",
+  "approvalsTab.askBeforeRowChanges":
+    "Perguntar antes que agentes alterem linhas",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Os agentes perguntam a você antes de alterar linhas de uma coleção.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“Sem aprovações” está ativado, então os agentes não perguntam.",
+  "notifications.title": "Notificações",
+  "notifications.markAllRead": "Marcar tudo como lido",
+  "notifications.empty": "Nenhuma notificação ainda.",
+  "notifications.browserPrompt":
+    "Receba um alerta do sistema para novas notificações.",
+  "notifications.enableBrowser": "Ativar",
+  "notifications.dismiss": "Dispensar notificação",
+  "notifications.unread_one": "{{count}} não lida",
+  "notifications.unread_many": "{{count}} não lidas",
+  "notifications.unread_other": "{{count}} não lidas",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Aviso",
+  "notifications.severity.critical": "Crítico",
 };
 
 export default messages;

@@ -5055,6 +5055,7 @@ describe("SSE event processor tool id matching", () => {
             id: "call-renewed-approval",
             approvalKey: 'publish-release:{"version":"1.2.3"}',
             askId: "ask-renewed",
+            label: "Publish version 1.2.3?",
             input: { version: "1.2.3" },
           },
           {
@@ -5079,6 +5080,7 @@ describe("SSE event processor tool id matching", () => {
       approvalPause: true,
       approval: {
         askId: "ask-renewed",
+        label: "Publish version 1.2.3?",
       },
     });
   });

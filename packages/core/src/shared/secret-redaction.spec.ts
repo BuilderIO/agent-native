@@ -270,6 +270,19 @@ describe("redactSecretsInText shapes", () => {
       "use sk-example as a placeholder",
     );
   });
+
+  it("handles JWT word boundaries and partial segments linearly", () => {
+    const jwt = join(
+      "eyJhbGciOiJIUzI1NiJ9.",
+      "eyJzdWIiOiJjYW5hcnkifQ.",
+      "CANARYSIGNATURE",
+    );
+    expect(redact(`prefix_${jwt}`)).toBe(`prefix_${jwt}`);
+    expect(redact(`eyJ-eyJ- ${jwt}`)).toBe(`eyJ-eyJ- ${P}`);
+    expect(redact(`prefix-${jwt}`)).toBe(`prefix-${P}`);
+    expect(redact("eyJaa.bb.cc")).toBe("eyJaa.bb.cc");
+    expect(redact("eyJaaaa.bb.")).toBe("eyJaaaa.bb.");
+  });
 });
 
 describe("redactSecretsInText tails", () => {

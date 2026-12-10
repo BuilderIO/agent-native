@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveLineHeight, sidesAreLinked } from "./style-options";
+import {
+  BLEND_MENU_GROUPS,
+  BLEND_MENU_OPTIONS,
+  BLEND_MODE_OPTIONS,
+  resolveLineHeight,
+  sidesAreLinked,
+} from "./style-options";
 
 describe("resolveLineHeight", () => {
   it("divides a px-computed line-height by font-size to recover the ratio", () => {
@@ -48,5 +54,47 @@ describe("sidesAreLinked", () => {
     expect(
       sidesAreLinked({ top: "", right: "0px", bottom: "0", left: "" }),
     ).toBe(true);
+  });
+});
+
+describe("blend menu", () => {
+  it("orders modes by family, pass through leading Normal", () => {
+    expect(BLEND_MENU_GROUPS).toEqual([
+      ["pass-through", "normal"],
+      ["darken", "multiply", "color-burn"],
+      ["lighten", "screen", "color-dodge"],
+      ["overlay", "soft-light", "hard-light"],
+      ["difference", "exclusion"],
+      ["hue", "saturation", "color", "luminosity"],
+    ]);
+  });
+
+  it("lists every menu option once, each a CSS mix-blend-mode keyword", () => {
+    const grouped = BLEND_MENU_GROUPS.flat();
+    expect([...grouped].sort()).toEqual(
+      BLEND_MENU_OPTIONS.map((option) => option.value).sort(),
+    );
+    expect(new Set(grouped).size).toBe(grouped.length);
+    const css = new Set([
+      "normal",
+      "multiply",
+      "screen",
+      "overlay",
+      "darken",
+      "lighten",
+      "color-dodge",
+      "color-burn",
+      "hard-light",
+      "soft-light",
+      "difference",
+      "exclusion",
+      "hue",
+      "saturation",
+      "color",
+      "luminosity",
+    ]);
+    expect(BLEND_MODE_OPTIONS.map((option) => option.value).sort()).toEqual(
+      [...css].sort(),
+    );
   });
 });

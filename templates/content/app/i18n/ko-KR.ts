@@ -2,6 +2,36 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "하위 항목",
+  subItemsParentColumnName: "상위 항목",
+  addSubItem: "하위 항목 추가",
+  newSubItemTitle: "새 하위 항목 제목",
+  openSubItemsOf: "{{title}}의 하위 항목 펼치기",
+  closeSubItemsOf: "{{title}}의 하위 항목 접기",
+  subItemsContextRow: "일치하는 하위 항목이 있어 표시됨",
+  failedToAddSubItem: "하위 항목을 추가하지 못했습니다",
+  subItemAddedAtTopLevel: "행이 추가되었지만 하위 항목으로 추가되지 않았습니다",
+  subItemLoop: "행을 자기 자신이나 자신의 하위 항목 아래에 중첩할 수 없습니다.",
+  subItemOneParent: "행에는 상위 항목을 하나만 지정할 수 있습니다.",
+  failedToTurnOnSubItems: "하위 항목을 켜지 못했습니다",
+  searchForAParent: "상위 항목 검색",
+  removeParent: "상위 항목 제거",
+  dependencies: "종속성",
+  dependenciesBlockedByColumnName: "차단 원인",
+  dependenciesBlockingColumnName: "차단 대상",
+  dependencyLoop:
+    "행은 자기 자신이나, 이미 직접 또는 다른 행을 거쳐 차단하고 있는 행에 의해 차단될 수 없습니다.",
+  dependencyRowNotEditable:
+    "이 행 중 하나를 편집할 수 없어 해당 행의 ‘차단 원인’을 바꿀 수 없습니다.",
+  dependencyChanged: "저장하는 동안 이 행들이 변경되었습니다. 다시 시도하세요.",
+  failedToTurnOnDependencies: "종속성을 켜지 못했습니다",
+  turnOffDependenciesQuestion: "종속성을 끌까요?",
+  turnOffDependenciesDescription:
+    "‘차단 원인’ 및 ‘차단 대상’ 열과 그 안의 모든 링크가 삭제됩니다. 되돌릴 수 없습니다.",
+  turnOff: "끄기",
+  failedToTurnOffDependencies: "종속성을 끄지 못했습니다",
+  searchForABlocker: "이 행들을 차단하는 행 검색",
+  clearBlockedBy: "‘차단 원인’ 비우기",
   fitToWidth: "너비에 맞추기",
   githubLinkTitle: "GitHub 폴더 연결",
   githubNewCollectionTitle: "GitHub 폴더로 새 컬렉션 만들기",
@@ -409,6 +439,8 @@ const database = {
   checksOnly: "검사만",
   pushed: "푸시됨",
   ready: "준비됨",
+  openFullScreen: "전체 화면으로 열기",
+  closeFullScreen: "전체 화면 닫기",
   openAsFullPage: "전체 페이지로 열기",
   pick: "및 선택",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -728,6 +760,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "로컬 작업 사본",
+  workingCopyAdded: "{{time}} 추가됨",
+  workingCopyUnavailable: "작업 사본을 더 이상 사용할 수 없습니다",
+  workingCopyMediaUnavailable:
+    "작업 사본 페이지에는 이미지와 미디어를 추가할 수 없습니다.",
+  workingCopyLocalMediaHidden:
+    "작업 사본에서는 로컬 미디어가 표시되지 않습니다.",
+  workingCopyBlockHidden: "이 블록은 작업 사본에서 표시되지 않습니다.",
   interruptedPicker:
     "지난번에 폴더 선택기가 완료되지 않아 이 브라우저 프로필에서 비활성화되었습니다. Agent-Native Desktop, Chrome, Edge 또는 다른 Chromium 브라우저를 사용하세요.",
   unsupportedElectron:
@@ -792,6 +832,8 @@ const editor = {
     "이 페이지의 일부 세부 정보는 Notion의 {{name}} 데이터베이스에서 가져오며 여기서는 보기 전용입니다.",
   syncedPageSourceUnreadable: "이 페이지의 출처를 확인하지 못했습니다.",
   syncedPageCheckAgain: "다시 시도",
+  localFileMissing:
+    "파일을 더 이상 사용할 수 없습니다. 디스크에서 이동되거나 삭제되어 이 페이지를 편집할 수 없습니다.",
   textColor: "텍스트 색상",
   resizeColumns: "열 너비 조절",
   backgroundColor: "배경색",
@@ -1138,6 +1180,8 @@ const editor = {
     noMatchingPropertyTypes: "일치하는 속성 유형이 없습니다.",
     typeChangeUnavailable:
       "기존 값을 보호하기 위해 속성 유형을 변경할 수 없습니다.",
+    propertyChangedElsewhere:
+      "이 속성이 다른 곳에서 변경되어 변경 내용이 저장되지 않았습니다. 지금은 최신 설정이 표시됩니다.",
     notMappedToBuilder: "빌더에 매핑되지 않았습니다.",
     onlyBlocksPropertyWarning:
       "이는 이 객체 유형에 존재하는 유일한 블록 특성입니다. 이 유형의 모든 개체에 대한 기본 콘텐츠(본문)가 삭제됩니다.",
@@ -1244,6 +1288,12 @@ const editor = {
     collapsibleBlockDescription: "접이식 블록",
     database: "컬렉션",
     databaseDescription: "이 페이지 안의 인라인 컬렉션",
+    linkedView: "컬렉션의 연결된 보기",
+    linkedViewDescription: "기존 컬렉션을 자체 탭과 함께 여기에 표시",
+    linkedViewSearch: "컬렉션 검색…",
+    linkedViewLoading: "컬렉션 불러오는 중…",
+    linkedViewLoadFailed: "컬렉션을 불러올 수 없습니다",
+    linkedViewEmpty: "컬렉션을 찾을 수 없습니다",
     collectionInline: "컬렉션 — 인라인",
     collectionInlineDescription: "이 페이지 안에 컬렉션 추가",
     collectionFullPage: "컬렉션 — 전체 페이지",
@@ -1356,6 +1406,8 @@ const editor = {
     orgLinkCanView: "링크가 있는 조직의 모든 사용자가 볼 수 있습니다.",
     pin: "고정",
     unpin: "고정 해제",
+    fullWidth: "전체 너비",
+    fullWidthUpdateFailed: "페이지 너비를 변경할 수 없습니다.",
     printDialogOpened: "인쇄 대화상자가 열렸습니다.",
     printDialogOpenedDescription:
       "PDF로 저장을 선택하여 내보내기를 완료합니다.",
@@ -1554,6 +1606,12 @@ const comments = {
   suggestionRemoveText: "“{{text}}” 삭제",
   suggestionAddParagraph: "단락 “{{text}}” 추가",
   suggestionRemoveParagraph: "단락 “{{text}}” 삭제",
+  suggestionFormat: "“{{text}}” 서식 지정: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” 서식 제거: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” 뒤에 줄바꿈 추가",
+  suggestionRemoveLineBreak: "“{{text}}” 뒤의 줄바꿈 제거",
+  suggestionAddParagraphBreak: "“{{text}}” 뒤에 단락 나누기 추가",
+  suggestionRemoveParagraphBreak: "“{{text}}” 뒤의 단락 나누기 제거",
   suggestionDetails: "제안 세부정보",
   proposalEditCount_other: "편집 {{count}}개",
   acceptRemaining: "나머지 수락",
@@ -1611,6 +1669,7 @@ const reference = {
 const sidebarPinned = {
   recent: "최근 방문",
   customizeSidebar: "사이드바 사용자 지정",
+  sections: "사이드바 섹션",
   noRecentVisits: "최근 방문 기록 없음",
   noPinnedItems: "고정된 항목 없음",
   showMore: "더 보기",
@@ -1663,6 +1722,11 @@ const exactEnglish = {
     suggestionRejectFailed: "제안을 거부하지 못했습니다",
     proposalAcceptFailed: "이 제안들을 수락하지 못했습니다",
     proposalRejectFailed: "이 제안들을 거부하지 못했습니다",
+    suggestionUndoAcceptFailed: "이 제안의 수락을 취소하지 못했습니다",
+    suggestionUndoAcceptEdited:
+      "수락한 뒤 해당 텍스트가 수정되어 수락 상태로 유지됩니다. 텍스트를 직접 되돌려 주세요.",
+    suggestionUndoAcceptDecidedAgain:
+      "그 이후 다시 열리거나 다시 수락되어 현재 상태 그대로 유지됩니다.",
     suggestionDecisionReverted:
       "다시 대기 중입니다. 그 이후에 입력한 내용은 유지됩니다.",
     proposalDecisionReverted:
@@ -1797,6 +1861,27 @@ const history = {
   historyGroupGitHub: "GitHub에서 동기화됨",
   historyGroupOperation: "작업",
   historyGroupRestore: "복원",
+  historyGroupNamed: "이름 있는 버전",
+  historyAllChanges: "모든 변경 사항",
+  historyCompareIdentical: "이 버전은 현재 페이지와 같습니다.",
+  historyCompareLabel: "이 버전에서 현재 페이지까지의 변경 사항",
+  historyCompareLoadError: "현재 페이지와 비교할 수 없습니다.",
+  historyCompareTitle: "제목",
+  historyCompareWithCurrent: "현재와 비교",
+  historyNameCurrentVersion: "현재 버전 이름 지정",
+  historyNameVersion: "이 버전 이름 지정",
+  historyNamedVersions: "이름 있는 버전",
+  historyPreview: "미리 보기",
+  historyRemoveVersionName: "이름 제거",
+  historyRenameVersion: "이름 변경",
+  historySaveVersionName: "이름 저장",
+  historyVersionNameFailed: "이 버전에 이름을 지정할 수 없습니다.",
+  historyVersionNameLabel: "버전 이름",
+  historyVersionNameRemoved: "이름을 제거했습니다.",
+  historyVersionNameTaken:
+    "이 페이지의 다른 버전에 이미 “{{name}}” 이름이 붙어 있습니다.",
+  historyVersionNamed: "“{{name}}”(으)로 저장했습니다.",
+  historyViewMode: "보기",
   historyGroupUndo: "실행 취소",
   historyGroupAgentUndo: "에이전트 실행 취소",
   historyViewChanges: "변경 사항 보기",
@@ -2001,6 +2086,15 @@ const overrides = {
     labCreativeContext: "크리에이티브 컨텍스트",
     labCreativeContextDescription:
       "Content에서 제어된 참조 컨텍스트를 연결하고 재사용합니다.",
+    labRules: "규칙",
+    labRulesDescription:
+      "행이 추가되거나 다른 열이 바뀌면 컬렉션의 열을 자동으로 설정합니다.",
+    labSubItems: "하위 항목",
+    labSubItemsDescription:
+      "표 보기와 목록 보기에서 컬렉션의 행을 상위 행 아래에 중첩하고, 각 행의 페이지에 하위 항목을 나열합니다.",
+    labDependencies: "종속성",
+    labDependenciesDescription:
+      "컬렉션에 ‘차단 원인’과 ‘차단 대상’ 열을 추가해 각 행이 어떤 행을 기다리는지 표시할 수 있게 합니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",
@@ -2030,6 +2124,9 @@ const overrides = {
     pageMissing: "이 페이지는 존재하지 않습니다",
     pageInTrash: "이 페이지는 휴지통에 있습니다",
     pageInTrashAskOwner: "소유자에게 복원을 요청하세요.",
+    pageInTrashFileDeleted:
+      "파일이 삭제되었거나 폴더 밖으로 이동되어 이 페이지가 휴지통으로 이동했습니다. 복원해도 파일은 다시 만들어지지 않습니다.",
+    localFileGone: "파일을 더 이상 사용할 수 없습니다",
     openTrash: "휴지통 열기",
     goToMyPages: "내 페이지로 이동",
     noPageDescription: "사이드바에서 페이지를 선택하거나 새로 만드세요.",
@@ -2166,6 +2263,7 @@ const overrides = {
     t3NewThread: "새 스레드",
     t3PickedThread: "선택한 스레드",
     t3LastAnsweredHere: "이 페이지에서 마지막으로 답한 스레드",
+    t3AnsweringThisDiscussion: "이 토론에 답하고 있는 스레드",
     t3OtherThreads: "최근 스레드",
     t3NoThreads: "일치하는 스레드가 없습니다.",
     t3ThreadsLoadFailed:

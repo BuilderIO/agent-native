@@ -20,12 +20,6 @@ const EMPTY_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
   <section data-agent-native-node-id="card" data-agent-native-layer-name="Card" style="width:400px;height:160px;background:#eeeeee"></section>
 </body></html>`;
 
-const LAYERS_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
-<body style="margin:0;padding:40px;font-family:system-ui;background:#ffffff">
-  <button data-agent-native-node-id="alpha" data-agent-native-layer-name="Alpha Button" style="width:120px;height:44px">Alpha</button>
-  <button data-agent-native-node-id="beta" data-agent-native-layer-name="Beta Button" style="width:120px;height:44px">Beta</button>
-</body></html>`;
-
 const TEXT_LEAF_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
 <body style="margin:0;font-family:system-ui;background:#ffffff;min-height:800px">
   <p data-agent-native-node-id="label" data-agent-native-layer-name="Label" style="position:absolute;left:120px;top:200px;margin:0;font-size:20px">Button</p>
@@ -146,37 +140,7 @@ test.describe("interaction: button component", () => {
     await expect(app.node(created[0]!)).toHaveText("Button");
   });
 
-  test("double-click a layer row in the panel enters rename mode", async ({
-    app,
-  }) => {
-    const id = await app.seed(LAYERS_SCREEN);
-    await app.open(id);
-    await app.zoomToFit();
-    await clickCentre(app, "alpha");
-    await expect.poll(() => app.selectedLayers()).toEqual(["Alpha Button"]);
-    await app.settled();
-    const before = await app.savedNodes(id);
-    const row = app.page
-      .getByRole("tree", { name: "Layers" })
-      .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
-      );
-
-    await row.dblclick();
-    const input = row.locator("input");
-    await expect(input).toBeVisible();
-    await input.fill("Renamed Alpha");
-    await input.press("Enter");
-    await app.settled();
-
-    const after = await app.savedNodes(id);
-    expect(after.get("alpha")?.attrs["data-agent-native-layer-name"]).toBe(
-      "Renamed Alpha",
-    );
-    expectOnlyChanged(before, after, ["alpha"]);
-    await expect(row).toContainText("Renamed Alpha");
-  });
-
+  // oracle-change: removed "double-click a layer row in the panel enters rename mode", owned by interaction-layers-panel "rename via double-click commits on Enter and cancels on Escape"
   test("Shift+A wraps a text leaf in a hug-contents frame; retyping auto-resizes it", async ({
     app,
   }) => {
@@ -240,7 +204,7 @@ test.describe("interaction: button component", () => {
     ).toEqual(await app.designRect("label"));
   });
 
-  test("inspector controls edit fill, stroke, corner radius, shadow, and padding", async ({
+  test("inspector controls edit fill, border, corner radius, shadow, and padding", async ({
     app,
   }) => {
     const id = await app.seed(FRAME_SCREEN);
@@ -253,15 +217,13 @@ test.describe("interaction: button component", () => {
     const page = app.page;
 
     const fill = inspectorSection(page, /^Fill$/i);
-    await fill
-      .locator("[data-inspector-action-rail]")
-      .getByRole("button", { name: "Add fill" })
-      .click();
+    // oracle-change: the inspector has no action rail; the section header carries the Add fill button.
+    await fill.getByRole("button", { name: "Add fill" }).last().click();
     const color = fill.getByRole("textbox", { name: "Color" }).first();
     await color.fill("DEB0FB");
     await color.press("Enter");
-    await inspectorSection(page, /^Stroke$/i)
-      .getByRole("button", { name: "Add stroke" })
+    await inspectorSection(page, /^Border$/i)
+      .getByRole("button", { name: "Add border" })
       .last()
       .click();
     await setInspectorInput(
@@ -273,7 +235,8 @@ test.describe("interaction: button component", () => {
       .getByRole("button", { name: "Add effect" })
       .click();
     await page.getByRole("menuitem", { name: "Drop shadow" }).click();
-    const autoLayout = inspectorSection(page, /Auto layout/i);
+    // oracle-change: padding moved from the removed Auto layout section into the Layout section
+    const autoLayout = inspectorSection(page, /^Layout$/i);
     await setInspectorInput(autoLayout, "Left / Right", "32");
     await setInspectorInput(autoLayout, "Top / Bottom", "24");
     await app.settled();
@@ -547,3 +510,162 @@ test.describe("interaction: overview canvas and cross-boundary interactions", ()
     expect((await app.savedNodes(id)).has("chip")).toBe(false);
   });
 });
+
+async function openBoardRectangle(app: App) {
+  const id = await app.seed(EMPTY_SCREEN);
+  const fileId = await placeScreenAtOrigin(app, id);
+  await app.open(id);
+  await zoomTo25(app);
+  const origin = await screenOrigin(app, fileId);
+  await app.page.keyboard.press("r");
+  await app.page.mouse.click(origin.x - 120, origin.y + 100);
+  await app.settled();
+  const rect = [...(await app.savedNodes(id, BOARD)).values()].find(
+    (node) => node.attrs["data-an-primitive"] === "rectangle",
+  );
+  if (!rect) throw new Error("The board rectangle was not saved");
+  await app.page.keyboard.press("v");
+  await app.page.mouse.click(origin.x - 145, origin.y + 65);
+  await app.settled();
+  return { id, rect, center: await centreOf(boardNode(app, rect.id)) };
+}
+
+async function verifyFreshBoardDrag(app: App, id: string, rect: SavedNode) {
+  const saved = async () =>
+    styleOf((await app.savedNodes(id, BOARD)).get(rect.id));
+  const original = styleOf(rect);
+  await expect.poll(saved).toEqual(original);
+  await dragBy(app, await centreOf(boardNode(app, rect.id)), 12, 8);
+  const moved = {
+    ...original,
+    left: `${px(original.left) + 48}px`,
+    top: `${px(original.top) + 32}px`,
+  };
+  await expect.poll(saved).toEqual(moved);
+  await app.page.keyboard.press(`${MOD}+z`);
+  await expect.poll(saved).toEqual(original);
+  await app.page.keyboard.press(`${MOD}+Shift+z`);
+  await expect.poll(saved).toEqual(moved);
+}
+
+test("losing pointer capture finishes a held board marquee before the next drag", async ({
+  app,
+  page,
+}) => {
+  const { id, rect, center } = await openBoardRectangle(app);
+  const board = page
+    .locator("[data-board-surface-layer] iframe")
+    .contentFrame();
+  const shield = board.locator('[data-agent-native-edit-overlay="shield"]');
+  const marquee = board.locator(
+    '[data-agent-native-edit-overlay="marquee-selection"]',
+  );
+  await shield.evaluate((element) => {
+    for (const type of ["gotpointercapture", "lostpointercapture"]) {
+      element.addEventListener(
+        type,
+        (event) => {
+          if (event instanceof PointerEvent && event.isTrusted) {
+            element.setAttribute("data-qa-" + type, String(event.pointerId));
+          }
+        },
+        { once: true },
+      );
+    }
+  });
+  await page.mouse.move(center.x - 25, center.y - 22);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(center.x + 7, center.y + 8, { steps: 8 });
+    await expect(marquee).toBeVisible();
+    const pointerId = await shield.evaluate((element) => {
+      const pointer = element.getAttribute("data-qa-gotpointercapture");
+      if (pointer === null || !element.hasPointerCapture(Number(pointer)))
+        throw new Error("The board marquee has no captured pointer");
+      element.releasePointerCapture(Number(pointer));
+      return pointer;
+    });
+    await page.mouse.move(center.x + 8, center.y + 9);
+    await expect(shield).toHaveAttribute(
+      "data-qa-lostpointercapture",
+      pointerId,
+    );
+    await expect(marquee).toBeHidden();
+    await page.mouse.move(center.x + 28, center.y + 15);
+    await expect(marquee).toBeHidden();
+  } finally {
+    await page.mouse.up();
+  }
+  await verifyFreshBoardDrag(app, id, rect);
+});
+
+test(
+  "losing application focus cancels the active board rectangle drag",
+  { tag: "@native-window-focus" },
+  async ({ app, page, context }) => {
+    const other = await context.newPage();
+    try {
+      await other.setContent("<button>Other document</button>");
+      await page.bringToFront();
+      const { id, rect, center } = await openBoardRectangle(app);
+      const editorInput = await context.newCDPSession(page);
+      const otherInput = await context.newCDPSession(other);
+      for (const session of [editorInput, otherInput]) {
+        await session.send("Emulation.setFocusEmulationEnabled", {
+          enabled: false,
+        });
+      }
+      await page.evaluate(() => {
+        window.addEventListener(
+          "blur",
+          (event) => {
+            if (event.isTrusted && !document.hasFocus())
+              document.body.setAttribute("data-qa-window-blurred", "true");
+          },
+          { once: true },
+        );
+      });
+      await page.mouse.move(center.x, center.y);
+      await editorInput.send("Input.dispatchMouseEvent", {
+        type: "mousePressed",
+        ...center,
+        button: "left",
+        buttons: 1,
+        clickCount: 1,
+      });
+      for (let step = 1; step <= 8; step++) {
+        await editorInput.send("Input.dispatchMouseEvent", {
+          type: "mouseMoved",
+          x: center.x + (20 * step) / 8,
+          y: center.y + (5 * step) / 8,
+          button: "left",
+          buttons: 1,
+        });
+      }
+      const node = boardNode(app, rect.id);
+      await expect
+        .poll(() => centreOf(node))
+        .toEqual({ x: center.x + 20, y: center.y + 5 });
+      await other.bringToFront();
+      await other.locator("button").focus();
+      await expect(page.locator("body")).toHaveAttribute(
+        "data-qa-window-blurred",
+        "true",
+      );
+      await otherInput.send("Input.dispatchMouseEvent", {
+        type: "mouseReleased",
+        x: 12,
+        y: 10,
+        button: "left",
+        buttons: 0,
+        clickCount: 1,
+      });
+      await page.bringToFront();
+      await page.mouse.move(center.x + 28, center.y + 15);
+      await expect.poll(() => centreOf(node)).toEqual(center);
+      await verifyFreshBoardDrag(app, id, rect);
+    } finally {
+      await other.close();
+    }
+  },
+);

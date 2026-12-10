@@ -1,9 +1,9 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import {
   parseSolidFillLayer,
@@ -39,6 +39,10 @@ import {
 import { runCanMoveLayer } from "../commands/can-move-layer";
 import { runLayerMarqueeSelectionChange } from "../commands/layer-marquee-selection-change";
 import { runLayerMove } from "../commands/layer-move";
+import {
+  canMoveLayersToPage,
+  moveLayersToPage,
+} from "../commands/layer-move-to-page";
 import { runLayerMoveToScreen } from "../commands/layer-move-to-screen";
 import { runLayerRename } from "../commands/layer-rename";
 import { runLayerSelectionChange } from "../commands/layer-selection-change";
@@ -49,14 +53,19 @@ import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
 } from "../design-data-geometry-utils";
+import { LOCALHOST_WRITE_EXTENSIONS } from "../editor-constants";
 import {
   buildSignInHrefForDesignIntent,
   samePlainData,
 } from "../editor-helpers";
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
+import { isRunningAppScreen } from "../interact-capture-frames";
 import { hasScopedLayerState } from "../layer-state-scope";
-import { deriveStatePreviewTarget } from "../pending-edits";
+import {
+  deriveStatePreviewTarget,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
 import {
   measurePositionCoordinateContext,
   positionCoordinateRenderOffsetForWindow,
@@ -79,8 +88,12 @@ import type { EditorHistory } from "./use-editor-history";
 import type { EditorLayerModels } from "./use-editor-layer-models";
 import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure";
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
+import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useInteractBatch } from "./use-interact-batch";
+import { useInteractCapture } from "./use-interact-capture";
+import { usePickedSourceAnchor } from "./use-picked-source-anchor";
 
 function readRenderedLayerInfo(
   owner: {
@@ -150,6 +163,7 @@ function readRenderedLayerInfo(
               parentLayout: {
                 ...base.parentLayout,
                 display: parentComputed.display,
+                direction: parentComputed.direction,
               },
             }
           : {}),
@@ -179,7 +193,9 @@ export function useEditorLayerActions({
   editorLayoutAndStructure,
   editorEditCommands,
   editorLayerModels,
+  editorModes,
 }: {
+  editorModes: EditorModes;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -200,6 +216,7 @@ export function useEditorLayerActions({
     id,
     isSignedIn,
     queryClient,
+    mode,
     setMode,
     setActiveTool,
     viewMode,
@@ -250,6 +267,7 @@ export function useEditorLayerActions({
     applyMarqueeSelectionChange,
     design,
     canEditDesign,
+    canCommentDesign,
     canEditLiveScreens,
     renameScreenMutation,
   } = editorGenerationAndAccess;
@@ -265,6 +283,7 @@ export function useEditorLayerActions({
     boardFileIdRef,
     overviewScreens,
     updateLiveScreenSnapshotContent,
+    handleScreenRuntimeLayerSnapshot,
   } = editorFilesAndSaving;
   const {
     handleGeometryCommit,
@@ -304,14 +323,19 @@ export function useEditorLayerActions({
     handleStyleChange,
     canvasContextMenuRef,
   } = editorSelectionAndStyles;
-  const { setRuntimeStructureDeleteRequest, getActiveFileSelectedNodeIds } =
-    editorLayoutAndStructure;
+  const {
+    setRuntimeStructureDeleteRequest,
+    getActiveFileSelectedNodeIds,
+    viewSettings,
+    showComments,
+  } = editorLayoutAndStructure;
   const {
     setRuntimeStructureMoveRequest,
     runtimeStructureMoveRevisionRef,
     setRuntimeLayerRenameRequest,
   } = editorEditCommands;
   const {
+    codeLayerModelsByFile,
     codeLayerOwnerByNodeId,
     effectiveCodeLayerState,
     visualScreenFileIds,
@@ -605,10 +629,6 @@ export function useEditorLayerActions({
     : undefined;
 
   const [addLocalhostScreenOpen, setAddLocalhostScreenOpen] = useState(false);
-  const handleOpenAddLocalhostScreen = useCallback(
-    () => setAddLocalhostScreenOpen(true),
-    [],
-  );
   const addLocalhostScreenFallbackPaths = useMemo(() => {
     const paths = new Set<string>();
     for (const screen of overviewScreens) {
@@ -651,16 +671,24 @@ export function useEditorLayerActions({
     activeScreenRouteSourceFile,
     activeOverviewScreen?.url,
   ]);
+  const activeLocalhostWriteExtension = (
+    activeLocalhostRelPath?.match(/\.[^.]+$/)?.[0] ?? ""
+  ).toLowerCase();
+  const activeLocalhostWritablePath = LOCALHOST_WRITE_EXTENSIONS.has(
+    activeLocalhostWriteExtension,
+  )
+    ? activeLocalhostRelPath
+    : undefined;
   const activeLocalhostSourceSnapshot = activeFile?.id
     ? liveScreenSnapshotsById[activeFile.id]
     : undefined;
   const currentLocalhostPreviewUrl = activeOverviewScreen?.url;
-  const activeLocalhostSourceSnapshotHtml =
-    activeLocalhostSourceSnapshot &&
+  const activeLocalhostWriteSnapshot =
     currentLocalhostPreviewUrl &&
-    activeLocalhostSourceSnapshot.url === currentLocalhostPreviewUrl
-      ? activeLocalhostSourceSnapshot.html
+    activeLocalhostSourceSnapshot?.url === currentLocalhostPreviewUrl
+      ? activeLocalhostSourceSnapshot
       : undefined;
+  const activeLocalhostSourceSnapshotHtml = activeLocalhostWriteSnapshot?.html;
 
   const fileIdSet = new Set(files.map((f) => f.id));
   const selectedDomLayerIds = selectedLayerIds.filter(
@@ -1032,6 +1060,7 @@ export function useEditorLayerActions({
           ),
         screenId: owner.fileId,
         selector: preferredCodeLayerSelector(owner.node),
+        share: true,
       }).then((measured) => {
         if (!measured) return;
         cache(layerId, owner, measured);
@@ -1059,6 +1088,7 @@ export function useEditorLayerActions({
             ),
           screenId: owner.fileId,
           selector: preferredCodeLayerSelector(owner.node),
+          share: true,
         }).then((measured) => {
           if (
             !measured ||
@@ -1102,6 +1132,7 @@ export function useEditorLayerActions({
         currentSelectedIds?: string[];
         id: string;
         range: boolean;
+        preserveMode?: boolean;
       },
     ) => {
       if (!sameStringIds(selectedLayerIdsStateRef.current, ids)) {
@@ -1399,7 +1430,7 @@ export function useEditorLayerActions({
           codeLayerOwnerByNodeId,
           designSourceType,
           files,
-          getFreshActiveContent,
+          getScreenContent,
           liveScreenSnapshotsById,
           lockedLayerIds,
           overviewScreens,
@@ -1421,7 +1452,7 @@ export function useEditorLayerActions({
       codeLayerOwnerByNodeId,
       designSourceType,
       files,
-      getFreshActiveContent,
+      getScreenContent,
       liveScreenSnapshotsById,
       lockedLayerIds,
       overviewScreens,
@@ -1445,7 +1476,7 @@ export function useEditorLayerActions({
           codeLayerOwnerByNodeId,
           designSourceType,
           files,
-          getFreshActiveContent,
+          getScreenContent,
           hiddenLayerIds,
           liveScreenSnapshotsById,
           overviewScreens,
@@ -1467,7 +1498,7 @@ export function useEditorLayerActions({
       codeLayerOwnerByNodeId,
       designSourceType,
       files,
-      getFreshActiveContent,
+      getScreenContent,
       hiddenLayerIds,
       liveScreenSnapshotsById,
       overviewScreens,
@@ -1490,18 +1521,86 @@ export function useEditorLayerActions({
         if (ownerFileId) url.searchParams.set("screen", ownerFileId);
       }
       if (!navigator.clipboard) {
-        toast.error(t("review.copyLinkFailed"));
+        toast.add({ type: "error", title: t("review.copyLinkFailed") });
         return;
       }
       navigator.clipboard
         .writeText(url.toString())
-        .then(() => toast.success(t("review.linkCopied")))
-        .catch(() => toast.error(t("review.copyLinkFailed")));
+        .then(() =>
+          toast.add({ type: "success", title: t("review.linkCopied") }),
+        )
+        .catch(() =>
+          toast.add({ type: "error", title: t("review.copyLinkFailed") }),
+        );
     },
     [codeLayerOwnerByNodeId, files, t],
   );
 
+  const pageMoveArgs = {
+    canEditDesign,
+    designSourceType,
+    boardFileId,
+    codeLayerOwnerByNodeId,
+    effectiveCodeLayerState,
+    liveScreenIds,
+    lockedLayerIds,
+    visualScreenFileIds,
+  };
+  const movingToPage = useRef(false);
+  const { currentPageId, selectPage } = editorGenerationAndAccess;
+  const canDropLayers = (ids: string[]) =>
+    Boolean(
+      id &&
+      currentPageId &&
+      !movingToPage.current &&
+      canMoveLayersToPage(pageMoveArgs, ids),
+    );
+  const handleMoveLayersToPage = async (ids: string[], pageId: string) => {
+    if (
+      !id ||
+      !currentPageId ||
+      pageId === currentPageId ||
+      !canDropLayers(ids)
+    )
+      return;
+    movingToPage.current = true;
+    try {
+      await moveLayersToPage(
+        {
+          ...pageMoveArgs,
+          designId: id,
+          sourcePageId: currentPageId,
+          pageId,
+          getScreenContent,
+          activeBreakpointWidthState,
+          ...(activeFileId ? { activeFileId } : {}),
+          overviewScreens,
+          flush: editorFilesAndSaving.flushPendingFileContentSavesForBackground,
+        },
+        ids,
+      );
+      await queryClient.invalidateQueries({
+        queryKey: ["action", "get-design"],
+      });
+      if (layerPanelHandlersRef.current.currentPageId === currentPageId) {
+        setSelectedLayerIdsState([]);
+        setOverviewSelectedScreenIds([]);
+        selectPage(pageId);
+      }
+    } catch (error) {
+      console.error("Moving layers to a page failed", error);
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+      });
+    } finally {
+      movingToPage.current = false;
+    }
+  };
   const layerPanelHandlers = {
+    currentPageId,
+    canMoveLayersToPage: canDropLayers,
+    onMoveLayersToPage: handleMoveLayersToPage,
     onRename: handleLayerRename,
     onToggleLocked: handleToggleLayerLocked,
     onToggleHidden: handleToggleLayerHidden,
@@ -1515,6 +1614,9 @@ export function useEditorLayerActions({
   const layerPanelCallbacks = useMemo(() => {
     const latest = () => layerPanelHandlersRef.current;
     return {
+      canMoveLayersToPage: (ids: string[]) => latest().canMoveLayersToPage(ids),
+      onMoveLayersToPage: (ids: string[], pageId: string) =>
+        void latest().onMoveLayersToPage(ids, pageId),
       onRename: (...args: Parameters<typeof handleLayerRename>) =>
         latest().onRename(...args),
       onToggleLocked: (...args: Parameters<typeof handleToggleLayerLocked>) =>
@@ -1572,8 +1674,73 @@ export function useEditorLayerActions({
     },
     [boardFileId, handleScreenElementMarqueeSelect],
   );
+  const interactCapture = useInteractCapture({
+    t,
+    designId: id,
+    interactActive: mode === "interact",
+    singleScreenView: viewMode === "single",
+    activeScreen: activeOverviewScreen
+      ? {
+          ...activeOverviewScreen,
+          sourceType: resolveOverviewScreenSourceType(
+            activeOverviewScreen,
+            designSourceType,
+          ),
+        }
+      : null,
+    canEditDesign,
+    canComment: canCommentDesign,
+    commentsHidden: viewSettings.commentsHidden,
+    showComments,
+    getFileModel: (fileId) =>
+      codeLayerModelsByFile.find((model) => model.fileId === fileId) ?? null,
+    selectLayer: (layerId) =>
+      handleLayerSelectionChange([layerId], {
+        additive: false,
+        id: layerId,
+        range: false,
+        preserveMode: true,
+      }),
+    setActiveFileId,
+    onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+    showOnCanvas: editorModes.showScreenOnCanvas,
+    refreshFrame: editorModes.appFrameRefresh,
+  });
+  const interactBatchScreens = useMemo(
+    () =>
+      overviewScreens.map((screen) => ({
+        id: screen.id,
+        name: screen.title || screen.filename,
+        runningApp: isRunningAppScreen({
+          sourceType: resolveOverviewScreenSourceType(screen, designSourceType),
+        }),
+      })),
+    [designSourceType, overviewScreens],
+  );
+  const interactBatch = useInteractBatch({
+    t,
+    designId: id,
+    designTitle: design?.title,
+    interactActive: mode === "interact",
+    activeScreenId: activeOverviewScreen?.id ?? null,
+    pick: interactCapture.pick,
+    screens: interactBatchScreens,
+    startSelect: interactCapture.startSelecting,
+  });
+
+  const interactPickAnchor = usePickedSourceAnchor({
+    enabled: editorModes.interactLocationEnabled && mode === "interact",
+    screenId: interactCapture.pick?.fileId ?? null,
+    pickRect: interactCapture.pick?.anchor ?? null,
+  });
+  const interactPickSource = interactPickAnchor
+    ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
+    : null;
 
   return {
+    interactCapture,
+    interactBatch,
+    interactPickSource,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,
@@ -1601,10 +1768,12 @@ export function useEditorLayerActions({
     activeScreenRouteSourceFile,
     addLocalhostScreenOpen,
     setAddLocalhostScreenOpen,
-    handleOpenAddLocalhostScreen,
     addLocalhostScreenFallbackPaths,
     handleAddScreenAffordance,
     activeLocalhostRelPath,
+    activeLocalhostWritablePath,
+    activeLocalhostWriteExtension,
+    activeLocalhostWriteSnapshot,
     activeLocalhostSourceSnapshotHtml,
     selectedDomLayerIds,
     selectedActiveFileNodeIds,

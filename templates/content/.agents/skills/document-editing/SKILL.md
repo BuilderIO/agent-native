@@ -147,6 +147,25 @@ the same text before and is still out of Trash; applying again makes new
 pages, so ask first. The Import dialog reads the `.zip` itself; an agent
 passes the files inside it.
 
+Wiki links (`[[Note]]`, `[[Note|label]]`, `[[Note#Heading]]`) link to the
+note of that name in the same import, matched as Obsidian does (the closest
+path wins), or else to a page in the destination space whose title, imported
+file name or `aliases:` entry matches. `![[file.png]]` embeds an imported
+image, and `![[Note]]` becomes a link. A link nothing matches stays greyed as
+`/wiki/<name>` and is noted as `wiki-link-not-in-content`; a name that two
+existing pages share is noted as `wiki-link-ambiguous`, naming both. Markdown
+export writes a greyed link back as `[[Name]]`. A greyed link connects by
+itself when a page answering to its name arrives in the space (created,
+imported, renamed into it, or named with `set-page-names`), in the pages the
+caller can edit, unless more than one page answers to that name.
+
+For Markdown you write yourself from a wiki-linked notes app, pass
+`wikiLinks: true` to `create-document` or `edit-document` for the same
+handling, and `names` to `create-document` for the file name (without `.md`)
+and aliases the page answers to. `set-page-names` sets those names on a page
+already in Content. Leave `wikiLinks` off for other writes: `[[ ]]` then stays
+literal text.
+
 Pass an
 `idempotencyKey` on every apply, and reuse it only to retry the same files,
 with the same image `url`s, into the same place. `IMPORT_INCOMPLETE` means
@@ -232,6 +251,19 @@ edit commits. Restore it before editing. A local-folder sync
 (`import-content-source`) leaves a page in Trash unchanged and lists it in
 `skipped`.
 
+A page a local folder owns (linked with `truthPolicy: "source_primary"`)
+refuses title, body and description edits, moves and Trash with
+`SOURCE_READ_ONLY` (409), naming the folder. So do batch row titles, Notion
+link and pull, deleting a collection's last Blocks field, row migrations, and
+Trash of a page that holds one; `import-content-source` lists its file in
+`skipped`, as it does a new place for one in its front matter. A page is the
+folder's only while the folder's link to it remains and stores that policy; a
+one-time Markdown import or a folder with no stored policy stays editable in
+Content. Don't retry another writer: the file on the device that holds the
+folder is the only place to change it. Without a revision, `edit-document`
+asks an open Content tab on that device to write the file. When none can, it
+refuses the same way.
+
 ### undo-document-change
 
 Undo one History entry on a page, such as one agent's edits, keeping every
@@ -313,8 +345,8 @@ pnpm action update-document --id abc123 --description "Stable guidance for what 
 ```
 
 A page in Trash refuses `update-document` (except a favorite toggle),
-`restore-document-version` and a Blocks value set with `set-document-property`,
-with `DOCUMENT_NOT_FOUND`, like `edit-document`.
+`restore-document-version`, `name-document-version` and a Blocks value set
+with `set-document-property`, with `DOCUMENT_NOT_FOUND`, like `edit-document`.
 
 ### Suggested edits
 
@@ -327,9 +359,10 @@ match the page's current text exactly once. Content builds the tracked change
 and anchor server-side; the page stays unchanged until a reviewer accepts.
 The action separates disjoint punctuation and word changes into independent
 review edits. Its result gives the first `suggestionId`, all `suggestionIds`,
-and a `proposalId`. To add another
-find/replace call to that proposal, pass its `proposalId`, the same `summary`,
-and a fresh `idempotencyKey`. Retry the same call with its original key.
+a `proposalId`, and the review's `summary` (Content writes one when you leave
+it out). To add another find/replace call to that review, pass its
+`proposalId`, that `summary` unchanged, and a fresh `idempotencyKey`; each
+edit's card names its own change. Retry the same call with its original key.
 An unchanged replacement creates no suggestion and reports an error.
 Inside tables, callouts, toggles, and columns, suggest text: edit a cell, or
 edit or add a paragraph in a callout, toggle, or column. Keep each `find`
@@ -364,7 +397,16 @@ suggestions leave the Page unchanged and drop out of review. Call
 `baseRevision` as `observedBase`. An accept that fails with `suggestion_stale`
 didn't land because the text around it changed; the Page is unchanged and the
 suggestion stays pending, so tell the user which suggestion it was instead of
-counting it as accepted. Suggested edits are
+counting it as accepted. Suggestions in one proposal that share a
+`metadata.reviewUnit` are pieces of one edit, such as the halves of a reworded
+sentence: accept them together with one `decide-resource-suggestion-proposal`
+call listing every pending piece. Accepting a piece alone fails with
+`suggestion_partial_unit` and changes nothing, and once a piece is rejected or
+withdrawn, the rest can only be rejected. To undo an accept the user asks to take back, call
+`reopen-resource-suggestion` with a fresh idempotency key: it puts the old
+words back and makes the suggestion pending again, or fails with
+`suggestion_stale`, changing nothing, when those words were edited since.
+Suggested edits are
 unavailable for local-file, source-owned, externally linked, or trashed Pages,
 Collection Pages, Pages with inline databases, and collection-item Pages without
 an accessible primary Blocks field.
@@ -399,8 +441,9 @@ pnpm action delete-document --id abc123 \
 ```
 
 Before those 30 days pass, restore the receipt's `trashRootId` with its
-`trashedAt` (also listed by `list-content-trash`), or permanently delete it
-sooner, only after it is in Trash:
+`trashedAt` (also listed by `list-content-trash`). Inside Content, you can also
+permanently delete it sooner, only after it is in Trash; permanent deletion and
+purges aren't offered over MCP:
 
 ```bash
 pnpm action restore-document --id abc123 \
@@ -487,7 +530,7 @@ A new comment emails the document owner, earlier authors in the thread, and anyo
 
 ### Webhooks
 
-A webhook sends a signed POST to a public HTTPS URL, with no username or password in it, when something changes on a collection's rows (`--databaseId`) or on one page (`--documentId`). Events are `property.changed` (one per changed property, with old and new value; select options also carry `oldLabel`/`newLabel`), `comment.created`, and `comment.resolved`. `--propertyIds` limits `property.changed` to those properties. Managing webhooks takes admin access to the collection or page, and a person approves each registration, every time.
+A webhook sends a signed POST to a public HTTPS URL, with no username or password in it, when something changes on a collection's rows (`--databaseId`) or on one page (`--documentId`). Events are `property.changed` (one per changed property, with old and new value; select options also carry `oldLabel`/`newLabel`), `comment.created`, and `comment.resolved`. A collection's webhook can also take `row.created` and `source.synced`; asking for either on a page's webhook fails with `WEBHOOK_EVENT_NEEDS_COLLECTION` (400). `row.created` comes once per new row added in the app or by an agent, through `upsert-database-item-by-key`, a form, a duplicate, or a source sync; the rows a collection starts with when it's made send none. Its `data` is `{ itemId, title, origin, properties, truncated }`, where `origin` is `app`, `agent`, `slack`, `form`, `duplicate`, `sync` or `automation`, and `properties` lists the row's stored values as `{ propertyId, propertyName, propertyType, value, label }`. `source.synced` comes once per sync of a connected GitHub folder or GitHub pull-request search that added, changed, renamed or removed rows, and once per Builder CMS refresh that added rows; its `documentId` is the collection's page and its `data` is `{ sourceId, sourceType, sourceName, trigger, state, firstImport, created, updated, renamed, trashed, remaining }`, with `trigger` one of `link`, `manual`, `read` and `background`, and `state` one of `synced`, `partial` (more is left for the next sync) and `error`. A GitHub source's first import sends `source.synced` with `firstImport: true` and no `row.created` for the rows it brings in; later syncs send `row.created` for each new row and then `source.synced`. Attaching a Builder CMS model sends nothing. A model too big to read in one go finishes its first import over several later steps, and each step that adds rows sends `source.synced` with `firstImport: true` and no `row.created`, until one read of the whole model succeeds. `remaining` is how many items are left for the next sync, or `null` when that isn't known, as after a partial Builder read or an error. `source.synced` is a summary sent once the sync's rows are saved, so it can be missed if the server stops between the two; the sync's `row.created` events are saved with its rows and still go out. `--propertyIds` limits `property.changed` to those properties, and the values `row.created` carries to the same ones. Managing webhooks takes admin access to the collection or page, and a person approves each registration, every time.
 
 ```bash
 pnpm action create-content-webhook --databaseId db123 --url https://example.com/hook \
@@ -496,7 +539,7 @@ pnpm action list-content-webhooks --databaseId db123   # recent deliveries, neve
 pnpm action delete-content-webhook --id wh_abc
 ```
 
-`create-content-webhook` returns the signing secret once. Requests follow Standard Webhooks: `webhook-id` is the event ID, `webhook-timestamp` is Unix seconds, and `webhook-signature` is `v1,` + base64 HMAC-SHA256 of `{id}.{timestamp}.{body}`, keyed with the base64-decoded secret after `whsec_`. The body is `{ id, type, occurredAt, webhookId, sequence, documentId, databaseId, actor: { kind: "human" | "agent", email }, data }`. A comment event's `data.content` is the comment's Markdown and `data.contentText` the same comment as plain text. Any 2xx acknowledges. Text values over 16,000 characters and comments over 2,000, as Markdown or as plain text, are cut short, with `data.truncated: true`; read the page for the rest. Delivery is at least once: a failure is retried for about 28 hours with the same `webhook-id` and body, so receivers dedupe on it; for one property on one page, a larger `sequence` is the later change. Events can arrive out of order, for example when one is retried, so compare `sequence` rather than trusting arrival order. A URL whose host is or resolves to a private, internal, or Tailnet (100.64.0.0/10) address is refused, at registration and again before each send, and events stop if the webhook's creator loses admin access. While the page or collection a webhook watches, or the row an event came from, is in Trash, its events wait, and they go out if it's restored; its webhooks can still be listed and removed meanwhile, but a new one needs it out of Trash. Permanently deleting the page or collection a webhook watches removes the webhook and its secret within about a minute. After a webhook is removed, a request that was already on its way can still arrive. A collection's webhook sends nothing from a row whose page its creator can't open. `property.changed` comes from edits to a value, including clearing it. Changes that remove values without editing them send nothing: deleting a property, a type change that clears its values, and deleting rows or pages. Imports, source syncs, row creation, duplication, row migrations, Blocks fields, Notion comment sync, and reopening a thread don't send events yet either. A receiver that mirrors a collection should re-read it from time to time rather than rely on events alone.
+`create-content-webhook` returns the signing secret once. Requests follow Standard Webhooks: `webhook-id` is the event ID, `webhook-timestamp` is Unix seconds, and `webhook-signature` is `v1,` + base64 HMAC-SHA256 of `{id}.{timestamp}.{body}`, keyed with the base64-decoded secret after `whsec_`. The body is `{ id, type, occurredAt, webhookId, sequence, documentId, databaseId, actor: { kind: "human" | "agent", email }, data }`. A comment event's `data.content` is the comment's Markdown and `data.contentText` the same comment as plain text. Any 2xx acknowledges. Text values over 16,000 characters and comments over 2,000, as Markdown or as plain text, are cut short, with `data.truncated: true`; read the page for the rest. Delivery is at least once: a failure is retried for about 28 hours with the same `webhook-id` and body, so receivers dedupe on it; for one property on one page, a larger `sequence` is the later change. Events can arrive out of order, for example when one is retried, so compare `sequence` rather than trusting arrival order. A URL whose host is or resolves to a private, internal, or Tailnet (100.64.0.0/10) address is refused, at registration and again before each send, and events stop if the webhook's creator loses admin access. While the page or collection a webhook watches, or the row an event came from, is in Trash, its events wait, and they go out if it's restored; its webhooks can still be listed and removed meanwhile, but a new one needs it out of Trash. Permanently deleting the page or collection a webhook watches removes the webhook and its secret within about a minute. After a webhook is removed, a request that was already on its way can still arrive. A collection's webhook sends nothing from a row whose page its creator can't open. `property.changed` comes from edits to a value, including clearing it. Changes that remove values without editing them send nothing: deleting a property, a type change that clears its values, and deleting rows or pages. Imports, row migrations, Blocks fields, Notion comment sync, and reopening a thread don't send events yet either. A source sync's edits to existing rows don't send `property.changed`; its `source.synced` counts them. A Builder CMS refresh that adds no rows sends nothing, even when existing entries changed, and its `source.synced` always has `updated: null`. Switching a Builder CMS source from adding details to existing rows to adding rows of its own brings in its unmatched entries without sending `row.created` or `source.synced`. A receiver that mirrors a collection should re-read it from time to time rather than rely on events alone.
 
 ### Property generations
 
@@ -508,7 +551,8 @@ To act once per change, key on the change ID, not the generation. `get-document`
 
 ### refresh-list
 
-Trigger the UI to refresh the document list.
+Trigger the UI to refresh the document list. Only Content's own agent has it;
+it isn't offered over MCP.
 
 ```bash
 pnpm action refresh-list
@@ -682,7 +726,11 @@ the page, has Analytics run the panel as you, and returns
 block, exactly as returned; never write or change an `AnalyticsChart` tag's
 data by hand. To refresh a chart, call it again with `purpose: "refresh"` and
 the chart's `id` from `get-document` as `blockId`, then replace the old tag
-with the new one.
+with the new one. Charts also refresh themselves: when someone who can edit
+the page opens it, each chart whose copy is over an hour old asks Analytics
+again, at most once an hour, and the page changes only when the numbers did
+or the copy's day moved on.
+So refresh a chart only when the person asks, not to keep it current.
 
 Saving the page records which dashboards its charts come from, so each
 dashboard's Cited in list in Analytics shows the page.
@@ -825,7 +873,10 @@ failures stop the run.
 | "Add this Analytics chart"   | `capture-analytics-chart --documentId ... --link ...`, then `edit-document` with the tag       |
 | "Pin this Design screen"     | `capture-design-screen --documentId ... --link ...`, then `edit-document` with the tag         |
 | "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
+| "This note was also called…" | `set-page-names --id ... --names '["Old file name","Alias"]'` so `[[Old file name]]` links  |
 | "Show me the document tree"  | `list-documents`                                                                              |
+| "Name this version"          | `name-document-version --documentId ... --name "Week of Nov 17"`                              |
+| "What changed since then?"   | `compare-document-versions --documentId ... --fromVersionName "Week of Nov 17"`               |
 
 Always run `refresh-list` after any create, update, or delete operation.
 

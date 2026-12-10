@@ -1,4 +1,50 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Menu,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import {
+  Popover,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import {
+  Select,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  AngleIcon,
+  BorderAllIcon,
+  BorderBottomIcon,
+  BorderDashedIcon,
+  BorderLeftIcon,
+  BorderRightIcon,
+  BorderSplitIcon,
+  BorderStyleIcon,
+  BorderTopIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  MixerHorizontalIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
 import { withCssColorOpacity } from "@shared/color-utils";
 import {
   isVectorEndpointStyle,
@@ -9,48 +55,24 @@ import {
   VECTOR_START_ENDPOINT_PROPERTY,
   type VectorEndpointStyle,
 } from "@shared/vector-endpoints";
-import {
-  IconArrowsLeftRight,
-  IconBorderStyle,
-  IconEye,
-  IconEyeOff,
-  IconMinus,
-  IconPlus,
-} from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { IconArrowsHorizontal, IconArrowsLeftRight } from "@tabler/icons-react";
+import { useEffect, useState, type ReactNode } from "react";
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
-import { ScrubInput } from "../inspector";
+import { ScrubInput, type ScrubInputChangeMeta } from "../inspector";
 import { parseVarReference } from "../inspector/color-picker-tokens";
 import type { DesignPaintType } from "../inspector/DesignColorPicker";
+import {
+  InspectorControlField,
+  InspectorControlPopoverContent,
+} from "../inspector/InspectorControlPopover";
 import type { ElementInfo } from "../types";
 import { isTextElement } from "./element-classification";
 import { commitStylePatch, FieldTrailer } from "./field-primitives";
 import { SectionIconButton } from "./inspector-controls";
-import {
-  INSPECTOR_GRID_PAIR_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_SPAN,
-  INSPECTOR_GRID_STROKE_GUTTER_SPAN,
-  INSPECTOR_GRID_STROKE_POSITION_SPAN,
-  INSPECTOR_GRID_STROKE_WEIGHT_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
-  InspectorPaintRow,
-} from "./inspector-grid";
-import { ColorInput, PanelSection, SubsectionLabel } from "./panel-primitives";
+import { ColorInput, FieldLabel, PanelSection } from "./panel-primitives";
 import {
   cssColorOrFallback,
   cssLengthNumber,
-  insideStrokeBoxSizing,
-  outlineOffsetForPosition,
-  readStrokeOutlinePosition,
   readTextStrokeStyle,
   resolveRestoredStrokeStyle,
   resolveTextStrokeColor,
@@ -64,12 +86,28 @@ import {
   vectorStrokeIsVisible,
 } from "./position-helpers";
 import { isMixedValue, isVectorShapeSelection } from "./selection-helpers";
+import {
+  dashPatternValue,
+  readBorderSideWidths,
+  readDashPattern,
+  sidePropertyName,
+  sideWidthsPatch,
+  STROKE_SIDES,
+  strokeSidesMode,
+  strokeSidesWidth,
+  widthsForMode,
+  type SideWidths,
+  type StrokeSide,
+  type StrokeSidesMode,
+} from "./stroke-sides";
 import type {
   BreakpointOverrideFieldContext,
   StyleChangeHandler,
+  StyleChangeMeta,
   StylesChangeHandler,
 } from "./style-change-types";
 import { STROKE_POSITION_OPTIONS } from "./style-options";
+import { VectorEndpointIcon } from "./vector-endpoint-icons";
 import { vectorEndpointInspectorIdentity } from "./vector-endpoint-inspector";
 
 const SOLID_ONLY_PAINT_TYPES: DesignPaintType[] = ["solid"];
@@ -86,13 +124,285 @@ const DEFAULT_STROKE_COLOR = "#000000";
 type StrokeLayerKind = "border" | "outline";
 type StrokePosition = "inside" | "outside" | "center";
 
-function StrokeLayerControl({
+const STROKE_ROW_CLASS =
+  "grid grid-cols-[repeat(2,minmax(0,1fr))_calc(var(--control-height-3)*2+var(--space-1))] items-center gap-2";
+
+const STROKE_SIDE_ICONS: Record<
+  Exclude<StrokeSidesMode, "custom">,
+  typeof BorderAllIcon
+> = {
+  all: BorderAllIcon,
+  top: BorderTopIcon,
+  bottom: BorderBottomIcon,
+  left: BorderLeftIcon,
+  right: BorderRightIcon,
+};
+
+function StrokeColorRow({
+  color,
+  visible,
+  onToggleVisible,
+  onRemove,
+  trailer,
+}: {
+  color: ReactNode;
+  visible: boolean;
+  onToggleVisible: () => void;
+  onRemove: () => void;
+  trailer?: ReactNode;
+}) {
+  const t = useT();
+  return (
+    <div className={STROKE_ROW_CLASS}>
+      <div className="col-span-2 min-w-0">{color}</div>
+      <div className="flex items-center justify-end gap-1">
+        <SectionIconButton
+          label={
+            visible
+              ? t("editPanel.labels.hideLayer")
+              : t("editPanel.labels.showLayer")
+          }
+          onClick={onToggleVisible}
+        >
+          {visible ? <EyeOpenIcon /> : <EyeClosedIcon />}
+        </SectionIconButton>
+        <SectionIconButton
+          label={t("editPanel.labels.removeLayer")}
+          onClick={onRemove}
+        >
+          <MinusIcon />
+        </SectionIconButton>
+        {trailer}
+      </div>
+    </div>
+  );
+}
+
+function StrokeSettingsRow({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <InspectorControlField label={label}>{children}</InspectorControlField>
+  );
+}
+
+function StrokeJoinIcon({ join }: { join: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+      <path
+        d="M3 13L8 4L13 13"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinejoin={join as "miter" | "round" | "bevel"}
+        strokeMiterlimit="10"
+      />
+    </svg>
+  );
+}
+
+function StrokeSettingsPopover({
+  children,
+  labelKey = "settings",
+}: {
+  children: ReactNode;
+  labelKey?: "settings" | "outlineSettings";
+}) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const label = t(`editPanel.strokeSettings.${labelKey}`);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant="ghost"
+                  color="gray"
+                  aria-label={label}
+                />
+              }
+            />
+          }
+        >
+          <MixerHorizontalIcon />
+        </TooltipTrigger>
+        <TooltipPopup>{label}</TooltipPopup>
+      </Tooltip>
+      <InspectorControlPopoverContent
+        title={label}
+        onClose={() => setOpen(false)}
+      >
+        {children}
+      </InspectorControlPopoverContent>
+    </Popover>
+  );
+}
+
+function StrokeSidesMenu({
+  mode,
+  onPick,
+}: {
+  mode: StrokeSidesMode;
+  onPick: (mode: StrokeSidesMode) => void;
+}) {
+  const t = useT();
+  const label = t("editPanel.strokeSettings.sides");
+  const Icon = mode === "custom" ? BorderSplitIcon : STROKE_SIDE_ICONS[mode];
+  const options: { value: StrokeSidesMode; label: string }[] = [
+    { value: "all", label: t("editPanel.labels.allSides") },
+    { value: "top", label: t("editPanel.strokeSettings.top") },
+    { value: "bottom", label: t("editPanel.strokeSettings.bottom") },
+    { value: "left", label: t("editPanel.strokeSettings.left") },
+    { value: "right", label: t("editPanel.strokeSettings.right") },
+  ];
+  return (
+    <Menu>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <MenuTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant="ghost"
+                  color="gray"
+                  aria-label={label}
+                />
+              }
+            />
+          }
+        >
+          <Icon />
+        </TooltipTrigger>
+        <TooltipPopup>{label}</TooltipPopup>
+      </Tooltip>
+      <MenuPopup size="sm" align="end">
+        <MenuRadioGroup
+          value={mode}
+          onValueChange={(next) => onPick(next as StrokeSidesMode)}
+        >
+          {options.map((option) => (
+            <MenuRadioItem
+              key={option.value}
+              value={option.value}
+              indicator="check"
+            >
+              {option.label}
+            </MenuRadioItem>
+          ))}
+          <MenuSeparator />
+          <MenuRadioItem value="custom" indicator="check">
+            {t("editPanel.strokeSettings.custom")}
+          </MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuPopup>
+    </Menu>
+  );
+}
+
+function StrokeStyleSelect({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const t = useT();
+  const options = ["solid", "dashed", "dotted", "double"].map((style) => ({
+    value: style,
+    label: t(`editPanel.borderStyleOptions.${style}`),
+  }));
+  return (
+    <StrokeSettingsRow label={t("editPanel.labels.style")}>
+      <Select
+        value={value}
+        items={options}
+        onValueChange={(next) => next && onChange(next)}
+        aria-label={t("editPanel.labels.style")}
+      >
+        <SelectTrigger className="w-full min-w-0" icon={<BorderStyleIcon />}>
+          <SelectValue />
+        </SelectTrigger>
+        <InspectorSelectPopup>
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </InspectorSelectPopup>
+      </Select>
+    </StrokeSettingsRow>
+  );
+}
+
+const BOX_LINE_STYLES = [
+  "solid",
+  "dashed",
+  "dotted",
+  "double",
+  "groove",
+  "ridge",
+  "inset",
+  "outset",
+] as const;
+
+const SIDE_PROPERTY_SUFFIX: Record<StrokeSide, string> = {
+  top: "Top",
+  right: "Right",
+  bottom: "Bottom",
+  left: "Left",
+};
+
+function BoxLineStyleSelect({
+  value,
+  onChange,
+  label,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+}) {
+  const t = useT();
+  const options = BOX_LINE_STYLES.map((style) => ({
+    value: style,
+    label: t(`editPanel.borderStyleOptions.${style}`),
+  }));
+  return (
+    <Select
+      value={value === "none" || value === "hidden" ? "solid" : value}
+      items={options}
+      onValueChange={(next) => next && onChange(next)}
+      aria-label={label}
+    >
+      <SelectTrigger className="w-full min-w-0" icon={<BorderStyleIcon />}>
+        <SelectValue />
+      </SelectTrigger>
+      <InspectorSelectPopup>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </InspectorSelectPopup>
+    </Select>
+  );
+}
+
+function BoxLineControl({
   kind,
   visible,
   color,
   gradient,
   supportsGradient,
   width,
+  sideWidths,
   styleValue,
   outlineOffset,
   onStyleChange,
@@ -104,76 +414,66 @@ function StrokeLayerControl({
   kind: StrokeLayerKind;
   visible: boolean;
   color: string;
-  gradient?: string;
-  supportsGradient?: boolean;
+  gradient?: string | undefined;
+  supportsGradient?: boolean | undefined;
   width: string;
+  sideWidths?: SideWidths;
   styleValue: string;
   outlineOffset?: string;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
   onRemove: () => void;
-  element?: ElementInfo;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
+  element: ElementInfo;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
 }) {
   const t = useT();
-  const strokePositionOptions = STROKE_POSITION_OPTIONS.map((option) => ({
-    value: option.value,
-    label: t(`editPanel.labels.${option.key}`),
-  }));
   const prefix = kind === "border" ? "border" : "outline";
-  const position: StrokePosition =
-    kind === "border"
-      ? "inside"
-      : readStrokeOutlinePosition(width, outlineOffset);
+  const styles = element.computedStyles;
+  const widths =
+    kind === "border" && sideWidths
+      ? sideWidths
+      : widthsForMode("all", cssLengthNumber(width));
+  const derivedSidesMode = strokeSidesMode(widths);
+  const [customSides, setCustomSides] = useState(false);
+  const sidesMode = customSides ? "custom" : derivedSidesMode;
+  const weight = strokeSidesWidth(widths);
 
-  const movePosition = (next: string) => {
-    if (next === position) return;
-    const nextPosition = next as StrokePosition;
-    if (kind === "outline" && nextPosition !== "inside") {
-      onStyleChange(
-        "outlineOffset",
-        outlineOffsetForPosition(nextPosition, width),
+  const pickSides = (next: StrokeSidesMode) => {
+    if (next === "custom") {
+      setCustomSides(true);
+      return;
+    }
+    setCustomSides(false);
+    commitStylePatch(
+      sideWidthsPatch(widthsForMode(next, weight || 1)),
+      onStyleChange,
+      onStylesChange,
+    );
+  };
+
+  const editWeight = (value: number, meta?: StyleChangeMeta) => {
+    const next = Math.max(0, roundToOneDecimal(value));
+    if (kind === "border" && sidesMode !== "all" && sidesMode !== "custom") {
+      commitStylePatch(
+        sideWidthsPatch(widthsForMode(sidesMode, next)),
+        onStyleChange,
+        onStylesChange,
+        meta,
       );
       return;
     }
-    const nextPrefix = nextPosition === "inside" ? "border" : "outline";
-    const patch: Record<string, string> = {
-      [`${nextPrefix}Color`]: color,
-      [`${nextPrefix}Width`]: width || "1px",
-      [`${nextPrefix}Style`]: styleValue || "solid",
-    };
-    if (nextPrefix === "border") {
-      Object.assign(
-        patch,
-        insideStrokeBoxSizing(element?.computedStyles ?? {}),
-      );
-    }
-    if (nextPrefix === "outline") {
-      patch.outlineOffset = outlineOffsetForPosition(
-        nextPosition === "center" ? "center" : "outside",
-        width || "1px",
-      );
-    }
-    if (kind === "border") {
-      patch.borderWidth = "0px";
-      patch.borderStyle = "none";
-    } else {
-      patch.outlineWidth = "0px";
-      patch.outlineStyle = "none";
-    }
-    if (onStylesChange) {
-      onStylesChange(patch);
-    } else {
-      Object.entries(patch).forEach(([property, value]) =>
-        onStyleChange(property, value),
-      );
-    }
+    onStyleChange(`${prefix}Width`, `${next}px`, meta);
   };
 
+  const boundToken = parseVarReference(
+    element.inlineStyles?.[`${prefix}Color`] ?? "",
+  )?.name;
+  const widthLabel = t("editPanel.labels.width");
+
   return (
-    <div className="space-y-2">
-      <InspectorPaintRow>
-        <InspectorGridCell span={20}>
+    <>
+      <StrokeColorRow
+        color={
           <ColorInput
             label=""
             value={gradient || cssColorOrFallback(color, DEFAULT_STROKE_COLOR)}
@@ -194,144 +494,170 @@ function StrokeLayerControl({
               supportsGradient ? CSS_BORDER_PAINT_TYPES : SOLID_ONLY_PAINT_TYPES
             }
             bindTokens
-            boundToken={
-              parseVarReference(element?.inlineStyles?.[`${prefix}Color`] ?? "")
-                ?.name
-            }
+            {...(boundToken && { boundToken })}
           />
-        </InspectorGridCell>
-        <InspectorGridCell span={4} className="flex justify-center">
-          <SectionIconButton
-            label={
-              visible
-                ? t("editPanel.labels.hideLayer")
-                : t("editPanel.labels.showLayer")
-            }
-            onClick={() => {
-              if (kind === "border" && gradient) {
-                onStyleChange(
-                  `${prefix}Color`,
-                  visible ? "transparent" : gradient,
-                );
-                return;
-              }
-              if (visible) {
-                onStyleChange(
-                  `${prefix}Color`,
-                  withCssColorOpacity(color, 0) ?? "transparent",
-                );
-                return;
-              }
-              commitStylePatch(
-                strokeShowPatch(prefix, color, width, styleValue),
-                onStyleChange,
-                onStylesChange,
-              );
-            }}
-          >
-            {visible ? (
-              <IconEye className="size-3.5" />
-            ) : (
-              <IconEyeOff className="size-3.5" />
-            )}
-          </SectionIconButton>
-        </InspectorGridCell>
-        <InspectorGridCell span={4} className="flex justify-center">
-          <SectionIconButton
-            label={t("editPanel.labels.removeLayer")}
-            onClick={onRemove}
-          >
-            <IconMinus className="size-3.5" />
-          </SectionIconButton>
-        </InspectorGridCell>
-        {kind === "border" && element ? (
-          <InspectorGridCell span={1} className="flex justify-center">
+        }
+        visible={visible}
+        onToggleVisible={() => {
+          if (kind === "border" && gradient) {
+            onStyleChange(`${prefix}Color`, visible ? "transparent" : gradient);
+            return;
+          }
+          if (visible) {
+            onStyleChange(
+              `${prefix}Color`,
+              withCssColorOpacity(color, 0) ?? "transparent",
+            );
+            return;
+          }
+          commitStylePatch(
+            strokeShowPatch(prefix, color, width, styleValue),
+            onStyleChange,
+            onStylesChange,
+          );
+        }}
+        onRemove={onRemove}
+        trailer={
+          kind === "border" ? (
             <FieldTrailer
               element={element}
               overrideProperty="border-color"
               breakpointOverrideContext={breakpointOverrideContext}
             />
-          </InspectorGridCell>
-        ) : null}
-      </InspectorPaintRow>
-      <div className="design-sidebar-property-group">
-        <InspectorGrid className="items-center" layout="pair">
-          <InspectorGridCell span={INSPECTOR_GRID_STROKE_POSITION_SPAN}>
-            <Select value={position} onValueChange={movePosition}>
-              <SelectTrigger
-                aria-label={t("editPanel.labels.position")}
-                // guard:allow-part-geometry unchanged 24px inspector trigger classes, reflowed only to add aria-label
-                className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {strokePositionOptions.map((option) => (
-                  <SelectItem
-                    key={option.value}
-                    value={option.value}
-                    className="!text-[11px]"
-                  >
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </InspectorGridCell>
-          <InspectorGridCell
-            span={INSPECTOR_GRID_STROKE_GUTTER_SPAN}
-            ariaHidden
+          ) : null
+        }
+      />
+      <div className={STROKE_ROW_CLASS}>
+        <div className="group/field relative min-w-0">
+          <ScrubInput
+            label="W"
+            ariaLabel={widthLabel}
+            value={weight}
+            mixed={
+              sidesMode === "custom" &&
+              !STROKE_SIDES.every((side) => widths[side] === widths.top)
+            }
+            onChange={editWeight}
+            unit="px"
+            min={0}
+            precision={1}
+            className="w-full"
           />
-          <InspectorGridCell span={INSPECTOR_GRID_STROKE_WEIGHT_SPAN}>
-            <div className="group/field relative min-w-0">
-              <ScrubInput
-                label={t("editPanel.labels.weight")}
-                ariaLabel={t("editPanel.labels.weight")}
-                icon={IconBorderStyle}
-                value={cssLengthNumber(width)}
-                onChange={(value, meta) => {
-                  const nextWidth = `${Math.max(0, roundToOneDecimal(value))}px`;
-                  if (kind === "outline" && position === "center") {
-                    const patch = {
-                      outlineWidth: nextWidth,
-                      outlineOffset: outlineOffsetForPosition(
-                        "center",
-                        nextWidth,
-                      ),
-                    };
-                    if (onStylesChange) onStylesChange(patch, meta);
-                    else
-                      Object.entries(patch).forEach(([p, v]) =>
-                        onStyleChange(p, v, meta),
-                      );
-                    return;
-                  }
-                  onStyleChange(`${prefix}Width`, nextWidth, meta);
-                }}
-                unit="px"
-                min={0}
-                precision={1}
-                className="w-full gap-0"
-                labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px] [&>span]:hidden"
-                inputClassName="h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
+          {kind === "border" ? (
+            <FieldTrailer
+              element={element}
+              overrideProperty="border-width"
+              breakpointOverrideContext={breakpointOverrideContext}
+              className="absolute -top-2 right-0"
+            />
+          ) : null}
+        </div>
+        {kind === "border" ? (
+          <BoxLineStyleSelect
+            label={t("editPanel.labels.style")}
+            value={styleValue}
+            onChange={(next) => onStyleChange("borderStyle", next)}
+          />
+        ) : (
+          <ScrubInput
+            label={t("editPanel.labels.offset")}
+            ariaLabel={t("editPanel.labels.offset")}
+            value={cssLengthNumber(outlineOffset, 0)}
+            onChange={(value, meta) =>
+              onStyleChange(
+                "outlineOffset",
+                `${roundToOneDecimal(value)}px`,
+                meta,
+              )
+            }
+            unit="px"
+            precision={1}
+            className="w-full"
+          />
+        )}
+        <div className="flex items-center justify-end gap-1">
+          {kind === "border" ? (
+            <StrokeSidesMenu mode={sidesMode} onPick={pickSides} />
+          ) : (
+            <StrokeSettingsPopover labelKey="outlineSettings">
+              <StrokeStyleSelect
+                value={styleValue === "none" ? "solid" : styleValue}
+                onChange={(next) => onStyleChange("outlineStyle", next)}
               />
-              {kind === "border" && element ? (
-                <FieldTrailer
-                  element={element}
-                  overrideProperty="border-width"
-                  breakpointOverrideContext={breakpointOverrideContext}
-                  className="absolute -top-2 right-0"
-                />
-              ) : null}
-            </div>
-          </InspectorGridCell>
-        </InspectorGrid>
+            </StrokeSettingsPopover>
+          )}
+        </div>
       </div>
-    </div>
+      {kind === "border" && sidesMode === "custom"
+        ? STROKE_SIDES.map((side) => {
+            const SideIcon = STROKE_SIDE_ICONS[side];
+            const sideLabel = t(`editPanel.strokeSettings.${side}`);
+            const suffix = SIDE_PROPERTY_SUFFIX[side];
+            const sideColor =
+              styles[`border${suffix}Color`] || styles.borderColor || color;
+            const sideStyle =
+              styles[`border${suffix}Style`] || styles.borderStyle || "solid";
+            return (
+              <div key={side} className="flex flex-col gap-1">
+                <FieldLabel>{sideLabel}</FieldLabel>
+                <ColorInput
+                  label=""
+                  value={cssColorOrFallback(sideColor, DEFAULT_STROKE_COLOR)}
+                  onChange={(value, meta) =>
+                    commitStylePatch(
+                      { [`border${suffix}Color`]: value },
+                      onStyleChange,
+                      onStylesChange,
+                      meta,
+                    )
+                  }
+                  supportedPaintTypes={SOLID_ONLY_PAINT_TYPES}
+                  bindTokens
+                />
+                <div className={STROKE_ROW_CLASS}>
+                  <ScrubInput
+                    label={sideLabel}
+                    ariaLabel={`${sideLabel} ${widthLabel}`}
+                    icon={SideIcon}
+                    value={widths[side]}
+                    onChange={(value, meta) =>
+                      onStyleChange(
+                        sidePropertyName(side),
+                        `${Math.max(0, roundToOneDecimal(value))}px`,
+                        meta,
+                      )
+                    }
+                    unit="px"
+                    min={0}
+                    precision={1}
+                    className="w-full"
+                  />
+                  <BoxLineStyleSelect
+                    label={`${sideLabel} ${t("editPanel.labels.style")}`}
+                    value={sideStyle}
+                    onChange={(next) =>
+                      onStyleChange(`border${suffix}Style`, next)
+                    }
+                  />
+                </div>
+              </div>
+            );
+          })
+        : null}
+    </>
   );
 }
 
-/** The inside stroke the add-stroke button gives a layer with no border. */
+function definedStyles(
+  entries: Record<string, string | undefined>,
+): Record<string, string> {
+  const patch: Record<string, string> = {};
+  for (const [property, value] of Object.entries(entries)) {
+    if (value !== undefined) patch[property] = value;
+  }
+  return patch;
+}
+
 export function addBorderPatch(
   styles: Record<string, string>,
 ): Record<string, string> {
@@ -344,56 +670,47 @@ export function addBorderPatch(
         existingBorderColor,
       DEFAULT_STROKE_COLOR,
     ),
-    ...insideStrokeBoxSizing(styles),
   };
 }
 
-export function StrokeProperties({
+export function addOutlinePatch(
+  styles: Record<string, string>,
+): Record<string, string> {
+  return {
+    outlineWidth: "1px",
+    outlineStyle: resolveRestoredStrokeStyle(styles.outlineStyle),
+    outlineColor: cssColorOrFallback(
+      styles.outlineColor || styles.borderColor,
+      DEFAULT_STROKE_COLOR,
+    ),
+    outlineOffset: styles.outlineOffset || "0px",
+  };
+}
+
+type BoxLineSectionProps = {
+  element: ElementInfo;
+  onStyleChange: StyleChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
+};
+
+export function BorderProperties({
   element,
   onStyleChange,
   onStylesChange,
   breakpointOverrideContext,
-}: {
-  element: ElementInfo;
-  onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
-}) {
+}: BoxLineSectionProps) {
   const t = useT();
   const styles = element.computedStyles;
-  if (isTextElement(element)) {
-    return (
-      <TextStrokeProperties
-        element={element}
-        onStyleChange={onStyleChange}
-        onStylesChange={onStylesChange}
-      />
-    );
-  }
-  if (isVectorShapeSelection(element)) {
-    return (
-      <VectorStrokeProperties
-        element={element}
-        onStyleChange={onStyleChange}
-        onStylesChange={onStylesChange}
-        breakpointOverrideContext={breakpointOverrideContext}
-      />
-    );
-  }
+  const { widths: borderSideWidths } = readBorderSideWidths(styles);
+  const borderWidthPx = `${strokeSidesWidth(borderSideWidths)}px`;
   const borderVisible =
-    strokeIsVisible(styles.borderWidth, styles.borderStyle) &&
+    strokeIsVisible(borderWidthPx, styles.borderStyle) &&
     !strokeHiddenByColor(styles.borderColor);
-  const outlineVisible =
-    strokeIsVisible(styles.outlineWidth, styles.outlineStyle) &&
-    !strokeHiddenByColor(styles.outlineColor);
-  const strokeIsMixed = [
+  const isMixed = [
     styles.borderWidth,
     styles.borderStyle,
     styles.borderColor,
-    styles.outlineWidth,
-    styles.outlineStyle,
-    styles.outlineColor,
-    styles.outlineOffset,
   ].some(isMixedValue);
   const inlineStyles = element.inlineStyles ?? {};
   const borderGradient = inlineStyles["--an-css-border-gradient"];
@@ -437,150 +754,183 @@ export function StrokeProperties({
     ].every((radius) => !radius || cssLengthNumber(radius) === 0);
   const cssBorderGradientVisible =
     Boolean(borderGradient) && inlineStyles.borderImageSource !== "none";
-  const borderExists = strokeIsVisible(styles.borderWidth, styles.borderStyle);
+  const borderExists = strokeIsVisible(borderWidthPx, styles.borderStyle);
+  const addBorder = () =>
+    commitStylePatch(
+      isMixed
+        ? {
+            borderWidth: "1px",
+            borderStyle: "solid",
+            borderColor: DEFAULT_STROKE_COLOR,
+          }
+        : addBorderPatch(styles),
+      onStyleChange,
+      onStylesChange,
+    );
+
+  return (
+    <PanelSection
+      title={t("editPanel.sections.border")}
+      actions={
+        <SectionIconButton
+          label={t("editPanel.labels.addBorder")}
+          onClick={addBorder}
+        >
+          <PlusIcon />
+        </SectionIconButton>
+      }
+    >
+      {isMixed ? (
+        <Text as="p" color="gray">
+          {t("editPanel.labels.mixedContentHint")}
+        </Text>
+      ) : borderExists ? (
+        <BoxLineControl
+          kind="border"
+          visible={borderVisible || cssBorderGradientVisible}
+          color={
+            inlineStyles["--an-css-border-solid-color"] ||
+            styles.borderColor ||
+            DEFAULT_STROKE_COLOR
+          }
+          gradient={borderGradient}
+          supportsGradient={canEditBorderGradient}
+          width={borderWidthPx}
+          sideWidths={borderSideWidths}
+          styleValue={styles.borderStyle || "none"}
+          onStyleChange={onStyleChange}
+          onStylesChange={onStylesChange}
+          onRemove={() =>
+            commitStylePatch(
+              { borderWidth: "0px", borderStyle: "none" },
+              onStyleChange,
+              onStylesChange,
+            )
+          }
+          element={element}
+          breakpointOverrideContext={breakpointOverrideContext}
+        />
+      ) : null}
+    </PanelSection>
+  );
+}
+
+export function OutlineProperties({
+  element,
+  onStyleChange,
+  onStylesChange,
+  breakpointOverrideContext,
+}: BoxLineSectionProps) {
+  const t = useT();
+  const styles = element.computedStyles;
+  const outlineVisible =
+    strokeIsVisible(styles.outlineWidth, styles.outlineStyle) &&
+    !strokeHiddenByColor(styles.outlineColor);
+  const isMixed = [
+    styles.outlineWidth,
+    styles.outlineStyle,
+    styles.outlineColor,
+    styles.outlineOffset,
+  ].some(isMixedValue);
   const outlineExists = strokeIsVisible(
     styles.outlineWidth,
     styles.outlineStyle,
   );
-  const hasStrokeContent = strokeIsMixed || borderExists || outlineExists;
-  const addStroke = () => {
-    if (strokeIsMixed) {
-      commitStylePatch(
-        {
-          borderWidth: "1px",
-          borderStyle: "solid",
-          borderColor: DEFAULT_STROKE_COLOR,
-          outlineWidth: "0px",
-          outlineStyle: "none",
-          ...insideStrokeBoxSizing(styles),
-        },
-        onStyleChange,
-        onStylesChange,
-      );
-      return;
-    }
-    if (!borderVisible) {
-      commitStylePatch(addBorderPatch(styles), onStyleChange, onStylesChange);
-      return;
-    }
-    if (outlineVisible) {
-      const outlineWidth = `${Math.max(1, cssLengthNumber(styles.outlineWidth, 1)) + 1}px`;
-      const outlineStyle = resolveRestoredStrokeStyle(styles.outlineStyle);
-      const outlineColor = cssColorOrFallback(
-        styles.outlineColor || styles.borderColor,
-        DEFAULT_STROKE_COLOR,
-      );
-      commitStylePatch(
-        {
-          outlineWidth,
-          outlineStyle,
-          outlineColor,
-          outlineOffset: styles.outlineOffset || "0px",
-        },
-        onStyleChange,
-        onStylesChange,
-      );
-      return;
-    }
+  const addOutline = () =>
     commitStylePatch(
-      {
-        outlineWidth: "1px",
-        outlineStyle: "solid",
-        outlineColor: cssColorOrFallback(
-          styles.borderColor,
-          DEFAULT_STROKE_COLOR,
-        ),
-        outlineOffset: "0px",
-      },
+      isMixed
+        ? {
+            outlineWidth: "1px",
+            outlineStyle: "solid",
+            outlineColor: DEFAULT_STROKE_COLOR,
+            outlineOffset: "0px",
+          }
+        : addOutlinePatch(styles),
       onStyleChange,
       onStylesChange,
     );
-  };
 
   return (
     <PanelSection
-      title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
+      title={t("editPanel.sections.outline")}
       actions={
-        <>
-          <SectionIconButton
-            label={t("editPanel.labels.addStroke")}
-            onClick={addStroke}
-          >
-            <IconPlus className="size-3.5" />
-          </SectionIconButton>
-        </>
+        <SectionIconButton
+          label={t("editPanel.labels.addOutline")}
+          onClick={addOutline}
+        >
+          <PlusIcon />
+        </SectionIconButton>
       }
     >
-      {hasStrokeContent ? (
-        <>
-          {strokeIsMixed ? (
-            <p className="px-1.5 py-2 !text-[11px] text-muted-foreground">
-              {
-                "Click + to replace mixed content" /* i18n-ignore mixed-content helper text */
-              }
-            </p>
-          ) : borderExists ? (
-            <StrokeLayerControl
-              kind="border"
-              visible={borderVisible || cssBorderGradientVisible}
-              color={
-                inlineStyles["--an-css-border-solid-color"] ||
-                styles.borderColor ||
-                DEFAULT_STROKE_COLOR
-              }
-              gradient={borderGradient}
-              supportsGradient={canEditBorderGradient}
-              width={styles.borderWidth || "0px"}
-              styleValue={styles.borderStyle || "none"}
-              onStyleChange={onStyleChange}
-              onStylesChange={onStylesChange}
-              onRemove={() => {
-                if (onStylesChange) {
-                  onStylesChange({
-                    borderWidth: "0px",
-                    borderStyle: "none",
-                  });
-                } else {
-                  onStyleChange("borderWidth", "0px");
-                }
-              }}
-              element={element}
-              breakpointOverrideContext={breakpointOverrideContext}
-            />
-          ) : null}
-          {outlineExists ? (
-            <StrokeLayerControl
-              kind="outline"
-              visible={outlineVisible}
-              color={
-                styles.outlineColor ||
-                styles.borderColor ||
-                DEFAULT_STROKE_COLOR
-              }
-              width={styles.outlineWidth || "0px"}
-              styleValue={styles.outlineStyle || "solid"}
-              outlineOffset={styles.outlineOffset || "0px"}
-              onStyleChange={onStyleChange}
-              onStylesChange={onStylesChange}
-              onRemove={() => {
-                if (onStylesChange) {
-                  onStylesChange({
-                    outlineWidth: "0px",
-                    outlineStyle: "none",
-                  });
-                } else {
-                  onStyleChange("outlineWidth", "0px");
-                }
-              }}
-              element={element}
-              breakpointOverrideContext={breakpointOverrideContext}
-            />
-          ) : null}
-        </>
+      {isMixed ? (
+        <Text as="p" color="gray">
+          {t("editPanel.labels.mixedContentHint")}
+        </Text>
+      ) : outlineExists ? (
+        <BoxLineControl
+          kind="outline"
+          visible={outlineVisible}
+          color={styles.outlineColor || DEFAULT_STROKE_COLOR}
+          width={styles.outlineWidth || "0px"}
+          styleValue={styles.outlineStyle || "solid"}
+          outlineOffset={styles.outlineOffset || "0px"}
+          onStyleChange={onStyleChange}
+          onStylesChange={onStylesChange}
+          onRemove={() =>
+            commitStylePatch(
+              { outlineWidth: "0px", outlineStyle: "none" },
+              onStyleChange,
+              onStylesChange,
+            )
+          }
+          element={element}
+          breakpointOverrideContext={breakpointOverrideContext}
+        />
       ) : null}
     </PanelSection>
+  );
+}
+
+export function StrokeProperties({
+  element,
+  onStyleChange,
+  onStylesChange,
+  breakpointOverrideContext,
+}: BoxLineSectionProps) {
+  if (isTextElement(element)) {
+    return (
+      <TextStrokeProperties
+        element={element}
+        onStyleChange={onStyleChange}
+        onStylesChange={onStylesChange}
+      />
+    );
+  }
+  if (isVectorShapeSelection(element)) {
+    return (
+      <VectorStrokeProperties
+        element={element}
+        onStyleChange={onStyleChange}
+        onStylesChange={onStylesChange}
+        breakpointOverrideContext={breakpointOverrideContext}
+      />
+    );
+  }
+  return (
+    <>
+      <BorderProperties
+        element={element}
+        onStyleChange={onStyleChange}
+        onStylesChange={onStylesChange}
+        breakpointOverrideContext={breakpointOverrideContext}
+      />
+      <OutlineProperties
+        element={element}
+        onStyleChange={onStyleChange}
+        onStylesChange={onStylesChange}
+        breakpointOverrideContext={breakpointOverrideContext}
+      />
+    </>
   );
 }
 
@@ -591,7 +941,7 @@ function TextStrokeProperties({
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
 }) {
   const t = useT();
   const styles = element.computedStyles;
@@ -611,27 +961,25 @@ function TextStrokeProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addStroke")}
           onClick={addStroke}
         >
-          <IconPlus className="size-3.5" />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
       {isMixed ? (
-        <p className="px-1.5 py-2 !text-[11px] text-muted-foreground">
+        <Text as="p" color="gray">
           {
             "Click + to replace mixed content" /* i18n-ignore mixed-content helper text */
           }
-        </p>
+        </Text>
       ) : strokeExists ? (
-        <div className="space-y-2">
-          <InspectorPaintRow>
-            <InspectorGridCell span={20}>
+        <>
+          <StrokeColorRow
+            color={
               <ColorInput
                 label=""
                 value={resolveTextStrokeColor(color)}
@@ -640,86 +988,54 @@ function TextStrokeProperties({
                 }
                 supportedPaintTypes={SOLID_ONLY_PAINT_TYPES}
               />
-            </InspectorGridCell>
-            <InspectorGridCell span={4} className="flex justify-center">
-              <SectionIconButton
-                label={
-                  visible
-                    ? t("editPanel.labels.hideLayer")
-                    : t("editPanel.labels.showLayer")
-                }
-                onClick={() => {
-                  if (visible) {
-                    onStyleChange(
-                      "-webkit-text-stroke-color",
-                      withCssColorOpacity(color, 0) ?? "transparent",
-                    );
-                    return;
-                  }
-                  const restoredColor =
-                    withCssColorOpacity(color, 100) ?? DEFAULT_STROKE_COLOR;
-                  commitStylePatch(
-                    {
-                      "-webkit-text-stroke-color": restoredColor,
-                      "-webkit-text-stroke-width":
-                        width === "0px" ? "1px" : width,
-                    },
-                    onStyleChange,
-                    onStylesChange,
-                  );
-                }}
-              >
-                {visible ? (
-                  <IconEye className="size-3.5" />
-                ) : (
-                  <IconEyeOff className="size-3.5" />
-                )}
-              </SectionIconButton>
-            </InspectorGridCell>
-            <InspectorGridCell span={4} className="flex justify-center">
-              <SectionIconButton
-                label={t("editPanel.labels.removeLayer")}
-                onClick={() => {
-                  commitStylePatch(
-                    {
-                      "-webkit-text-stroke-width": "0px",
-                      "-webkit-text-stroke-color": "transparent",
-                    },
-                    onStyleChange,
-                    onStylesChange,
-                  );
-                }}
-              >
-                <IconMinus className="size-3.5" />
-              </SectionIconButton>
-            </InspectorGridCell>
-          </InspectorPaintRow>
-          <InspectorGrid className="items-center" layout="pair">
-            <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN} ariaHidden />
-            <InspectorGridCell
-              span={INSPECTOR_GRID_PAIR_GUTTER_SPAN}
-              ariaHidden
+            }
+            visible={visible}
+            onToggleVisible={() => {
+              if (visible) {
+                onStyleChange(
+                  "-webkit-text-stroke-color",
+                  withCssColorOpacity(color, 0) ?? "transparent",
+                );
+                return;
+              }
+              const restoredColor =
+                withCssColorOpacity(color, 100) ?? DEFAULT_STROKE_COLOR;
+              commitStylePatch(
+                {
+                  "-webkit-text-stroke-color": restoredColor,
+                  "-webkit-text-stroke-width": width === "0px" ? "1px" : width,
+                },
+                onStyleChange,
+                onStylesChange,
+              );
+            }}
+            onRemove={() => {
+              commitStylePatch(
+                {
+                  "-webkit-text-stroke-width": "0px",
+                  "-webkit-text-stroke-color": "transparent",
+                },
+                onStyleChange,
+                onStylesChange,
+              );
+            }}
+          />
+          <div className={STROKE_ROW_CLASS}>
+            <ScrubInput
+              label="W"
+              ariaLabel={t("editPanel.labels.weight")}
+              value={cssLengthNumber(width)}
+              onChange={(value, meta) => {
+                const nextWidth = `${Math.max(0, roundToOneDecimal(value))}px`;
+                onStyleChange("-webkit-text-stroke-width", nextWidth, meta);
+              }}
+              unit="px"
+              min={0}
+              precision={1}
+              className="w-full"
             />
-            <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-              <ScrubInput
-                label={t("editPanel.labels.weight")}
-                ariaLabel={t("editPanel.labels.weight")}
-                icon={IconBorderStyle}
-                value={cssLengthNumber(width)}
-                onChange={(value, meta) => {
-                  const nextWidth = `${Math.max(0, roundToOneDecimal(value))}px`;
-                  onStyleChange("-webkit-text-stroke-width", nextWidth, meta);
-                }}
-                unit="px"
-                min={0}
-                precision={1}
-                className="w-full gap-0"
-                labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px] [&>span]:hidden"
-                inputClassName="h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
-              />
-            </InspectorGridCell>
-          </InspectorGrid>
-        </div>
+          </div>
+        </>
       ) : null}
     </PanelSection>
   );
@@ -734,7 +1050,7 @@ function VectorEndpointControls({
   element: ElementInfo;
   styles: Record<string, string>;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
 }) {
   const t = useT();
   const startStyle = styles[VECTOR_START_ENDPOINT_PROPERTY];
@@ -831,60 +1147,246 @@ function VectorEndpointControls({
     }
   };
 
-  const select = (side: "start" | "end", value: VectorEndpointStyle) => (
-    <Select
-      value={value}
-      onValueChange={(next) =>
-        updateEndpoint(
-          side === "start"
-            ? VECTOR_START_ENDPOINT_PROPERTY
-            : VECTOR_END_ENDPOINT_PROPERTY,
-          next,
-        )
-      }
-    >
-      <SelectTrigger
-        aria-label={
-          side === "start"
-            ? t("designEditor.vectorEndpoints.startPoint")
-            : t("designEditor.vectorEndpoints.endPoint")
+  const select = (side: "start" | "end", value: VectorEndpointStyle) => {
+    const label =
+      side === "start"
+        ? t("designEditor.vectorEndpoints.startPoint")
+        : t("designEditor.vectorEndpoints.endPoint");
+    return (
+      <Select
+        value={value}
+        items={VECTOR_ENDPOINT_STYLES.map((option) => ({
+          value: option,
+          label: endpointLabels[option],
+        }))}
+        onValueChange={(next) =>
+          next &&
+          updateEndpoint(
+            side === "start"
+              ? VECTOR_START_ENDPOINT_PROPERTY
+              : VECTOR_END_ENDPOINT_PROPERTY,
+            next,
+          )
         }
-        className="h-6 min-w-0 flex-1 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
+        aria-label={label}
       >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {VECTOR_ENDPOINT_STYLES.map((option) => (
-          <SelectItem key={option} value={option} className="!text-[11px]">
-            {endpointLabels[option]}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
+        <Tooltip>
+          <TooltipTrigger render={<SelectTrigger className="w-full min-w-0" />}>
+            <SelectValue>
+              <span className="flex min-w-0 items-center gap-1">
+                <VectorEndpointIcon style={value} side={side} />
+                <span className="truncate">{endpointLabels[value]}</span>
+              </span>
+            </SelectValue>
+          </TooltipTrigger>
+          <TooltipPopup>{label}</TooltipPopup>
+        </Tooltip>
+        <InspectorSelectPopup>
+          {VECTOR_ENDPOINT_STYLES.map((option) => (
+            <SelectItem key={option} value={option}>
+              <span className="flex min-w-0 items-center gap-1">
+                <VectorEndpointIcon style={option} side={side} />
+                {endpointLabels[option]}
+              </span>
+            </SelectItem>
+          ))}
+        </InspectorSelectPopup>
+      </Select>
+    );
+  };
 
   return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-1">
-      <div className="min-w-0 space-y-1">
-        <SubsectionLabel>
-          {t("designEditor.vectorEndpoints.startPoint")}
-        </SubsectionLabel>
-        {select("start", currentEndpoints.startPoint)}
-      </div>
-      <SectionIconButton
-        label={t("designEditor.vectorEndpoints.swap")}
-        onClick={swapEndpoints}
-        className="mb-0.5"
-      >
-        <IconArrowsLeftRight className="size-3.5" />
-      </SectionIconButton>
-      <div className="min-w-0 space-y-1">
-        <SubsectionLabel>
-          {t("designEditor.vectorEndpoints.endPoint")}
-        </SubsectionLabel>
-        {select("end", currentEndpoints.endPoint)}
+    <div className={STROKE_ROW_CLASS}>
+      {select("start", currentEndpoints.startPoint)}
+      {select("end", currentEndpoints.endPoint)}
+      <div className="flex items-center justify-end gap-1">
+        <SectionIconButton
+          label={t("designEditor.vectorEndpoints.swap")}
+          onClick={swapEndpoints}
+        >
+          <IconArrowsLeftRight />
+        </SectionIconButton>
       </div>
     </div>
+  );
+}
+
+function VectorStrokeSettings({
+  styles,
+  onStyleChange,
+}: {
+  styles: Record<string, string>;
+  onStyleChange: StyleChangeHandler;
+}) {
+  const t = useT();
+  const pattern = readDashPattern(styles.strokeDasharray);
+  const cap = styles.strokeLinecap || "butt";
+  const join = styles.strokeLinejoin || "miter";
+  const styleOptions = ["solid", "dashed"].map((style) => ({
+    value: style,
+    label: t(`editPanel.borderStyleOptions.${style}`),
+  }));
+  const capOptions = ["butt", "round", "square"].map((value) => ({
+    value,
+    label: t(`editPanel.strokeSettings.${value}`),
+  }));
+  const capSelect = (
+    <StrokeSettingsRow label={t("editPanel.strokeSettings.cap")}>
+      <Select
+        value={cap}
+        items={capOptions}
+        aria-label={t("editPanel.strokeSettings.cap")}
+        onValueChange={(next) => next && onStyleChange("strokeLinecap", next)}
+      >
+        <SelectTrigger className="w-full min-w-0">
+          <SelectValue />
+        </SelectTrigger>
+        <InspectorSelectPopup>
+          {capOptions.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </InspectorSelectPopup>
+      </Select>
+    </StrokeSettingsRow>
+  );
+  const joinSegments = (
+    <StrokeSettingsRow label={t("editPanel.strokeSettings.join")}>
+      <SegmentedControl
+        className="w-full"
+        value={join}
+        aria-label={t("editPanel.strokeSettings.join")}
+        onValueChange={(next) => onStyleChange("strokeLinejoin", next)}
+      >
+        {["miter", "round", "bevel"].map((value) => {
+          const label = t(`editPanel.strokeSettings.${value}`);
+          return (
+            <Tooltip key={value}>
+              <TooltipTrigger
+                render={
+                  <SegmentedControlItem value={value} aria-label={label} />
+                }
+              >
+                <StrokeJoinIcon join={value} />
+              </TooltipTrigger>
+              <TooltipPopup>{label}</TooltipPopup>
+            </Tooltip>
+          );
+        })}
+      </SegmentedControl>
+    </StrokeSettingsRow>
+  );
+  const lengthField = (
+    label: string,
+    icon: (props: { className?: string; "aria-hidden"?: boolean }) => ReactNode,
+    value: number,
+    onChange: (value: number, meta?: ScrubInputChangeMeta) => void,
+    min = 0,
+  ) => (
+    <StrokeSettingsRow label={label}>
+      <ScrubInput
+        label={label}
+        ariaLabel={label}
+        icon={icon}
+        value={value}
+        onChange={onChange}
+        min={min}
+        precision={1}
+        className="w-full"
+      />
+    </StrokeSettingsRow>
+  );
+  return (
+    <>
+      <StrokeSettingsRow label={t("editPanel.labels.style")}>
+        <Select
+          value={pattern ? "dashed" : "solid"}
+          items={styleOptions}
+          onValueChange={(next) =>
+            next &&
+            onStyleChange(
+              "strokeDasharray",
+              next === "dashed" ? dashPatternValue(4, 4) : "none",
+            )
+          }
+          aria-label={t("editPanel.labels.style")}
+        >
+          <SelectTrigger className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
+          <InspectorSelectPopup>
+            {styleOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </InspectorSelectPopup>
+        </Select>
+      </StrokeSettingsRow>
+      {pattern ? (
+        <>
+          {lengthField(
+            t("editPanel.strokeSettings.dash"),
+            BorderDashedIcon,
+            pattern.dash,
+            (value, meta) =>
+              onStyleChange(
+                "strokeDasharray",
+                dashPatternValue(
+                  Math.max(0, roundToOneDecimal(value)),
+                  pattern.gap,
+                ),
+                meta,
+              ),
+          )}
+          {lengthField(
+            t("editPanel.strokeSettings.gap"),
+            IconArrowsHorizontal,
+            pattern.gap,
+            (value, meta) =>
+              onStyleChange(
+                "strokeDasharray",
+                dashPatternValue(
+                  pattern.dash,
+                  Math.max(0, roundToOneDecimal(value)),
+                ),
+                meta,
+              ),
+          )}
+        </>
+      ) : null}
+      {pattern
+        ? lengthField(
+            t("editPanel.strokeSettings.dashOffset"),
+            IconArrowsHorizontal,
+            cssLengthNumber(styles.strokeDashoffset, 0),
+            (value, meta) =>
+              onStyleChange(
+                "strokeDashoffset",
+                String(roundToOneDecimal(value)),
+                meta,
+              ),
+            -100000,
+          )
+        : null}
+      {capSelect}
+      {joinSegments}
+      {join === "miter"
+        ? lengthField(
+            t("editPanel.strokeSettings.miterLimit"),
+            AngleIcon,
+            cssLengthNumber(styles.strokeMiterlimit, 4),
+            (value, meta) =>
+              onStyleChange(
+                "strokeMiterlimit",
+                String(Math.max(1, roundToOneDecimal(value))),
+                meta,
+              ),
+            1,
+          )
+        : null}
+    </>
   );
 }
 
@@ -896,8 +1398,8 @@ function VectorStrokeProperties({
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
+  onStylesChange?: StylesChangeHandler | undefined;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
 }) {
   const t = useT();
   const styles = element.computedStyles;
@@ -928,6 +1430,7 @@ function VectorStrokeProperties({
   const supportsEndpointControls =
     element.tagName?.toLowerCase() === "svg" &&
     isVectorEndpointPrimitiveKind(element.primitiveKind) &&
+    !(element.primitiveKind === "path" && canAlignStroke) &&
     // Marker choices require a structural SVG rewrite. Keep them out of a
     // responsive scope until the marker DOM can be scoped with the value.
     breakpointOverrideContext?.activeWidthPx == null;
@@ -947,27 +1450,25 @@ function VectorStrokeProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.stroke")}
-      onEmptyTitleClick={addStroke}
-      emptyTitleActionLabel={t("editPanel.labels.addStroke")}
       actions={
         <SectionIconButton
           label={t("editPanel.labels.addStroke")}
           onClick={addStroke}
         >
-          <IconPlus className="size-3.5" />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
       {isMixed ? (
-        <p className="px-1.5 py-2 !text-[11px] text-muted-foreground">
+        <Text as="p" color="gray">
           {
             "Click + to replace mixed content" /* i18n-ignore mixed-content helper text */
           }
-        </p>
+        </Text>
       ) : strokeExists ? (
-        <div className="space-y-2">
-          <InspectorPaintRow>
-            <InspectorGridCell span={20}>
+        <>
+          <StrokeColorRow
+            color={
               <ColorInput
                 label=""
                 value={
@@ -977,7 +1478,7 @@ function VectorStrokeProperties({
                 onChange={(value, meta) => onStyleChange("stroke", value, meta)}
                 supportsLayeredFills
                 singlePaint
-                backgroundImage={strokeGradient}
+                {...(strokeGradient && { backgroundImage: strokeGradient })}
                 onBackgroundImageChange={(value) =>
                   onStyleChange("stroke", value)
                 }
@@ -986,57 +1487,105 @@ function VectorStrokeProperties({
                 }
                 supportedPaintTypes={VECTOR_STROKE_PAINT_TYPES}
               />
-            </InspectorGridCell>
-            <InspectorGridCell span={4} className="flex justify-center">
-              <SectionIconButton
-                label={
-                  visible
-                    ? t("editPanel.labels.hideLayer")
-                    : t("editPanel.labels.showLayer")
-                }
-                onClick={() => {
-                  if (strokeGradient) {
-                    onStyleChange(
-                      "stroke",
-                      visible ? "transparent" : strokeGradient,
-                    );
-                    return;
-                  }
-                  if (visible) {
-                    onStyleChange(
-                      "stroke",
-                      withCssColorOpacity(stroke, 0) ?? "transparent",
-                    );
-                    return;
-                  }
-                  commitStylePatch(
-                    {
-                      stroke:
-                        withCssColorOpacity(stroke, 100) ??
-                        DEFAULT_STROKE_COLOR,
-                      strokeWidth: cssLengthNumber(width) > 0 ? width : "1px",
-                    },
-                    onStyleChange,
-                    onStylesChange,
+            }
+            visible={visible}
+            onToggleVisible={() => {
+              if (strokeGradient) {
+                onStyleChange(
+                  "stroke",
+                  visible ? "transparent" : strokeGradient,
+                );
+                return;
+              }
+              if (visible) {
+                onStyleChange(
+                  "stroke",
+                  withCssColorOpacity(stroke, 0) ?? "transparent",
+                );
+                return;
+              }
+              commitStylePatch(
+                {
+                  stroke:
+                    withCssColorOpacity(stroke, 100) ?? DEFAULT_STROKE_COLOR,
+                  strokeWidth: cssLengthNumber(width) > 0 ? width : "1px",
+                },
+                onStyleChange,
+                onStylesChange,
+              );
+            }}
+            onRemove={() => onStyleChange("stroke", "none")}
+          />
+          <div className={STROKE_ROW_CLASS}>
+            <ScrubInput
+              label="W"
+              ariaLabel={t("editPanel.labels.weight")}
+              value={cssLengthNumber(width)}
+              onChange={(value, meta) =>
+                onStyleChange(
+                  "strokeWidth",
+                  `${Math.max(0, roundToOneDecimal(value))}px`,
+                  meta,
+                )
+              }
+              unit="px"
+              min={0}
+              precision={1}
+              className="w-full"
+            />
+            <Select
+              value={canAlignStroke ? position : "center"}
+              disabled={!canAlignStroke}
+              items={positionOptions}
+              aria-label={t("editPanel.labels.position")}
+              onValueChange={(next) => {
+                if (
+                  next === null ||
+                  !STROKE_POSITION_OPTIONS.some((o) => o.value === next)
+                )
+                  return;
+                const patch = definedStyles({
+                  stroke: cssColorOrFallback(stroke, DEFAULT_STROKE_COLOR),
+                  strokeWidth: width === "0px" ? "1px" : width,
+                  strokeOpacity: styles.strokeOpacity,
+                  strokeDasharray: styles.strokeDasharray,
+                  strokeDashoffset: styles.strokeDashoffset,
+                  strokeLinecap: styles.strokeLinecap,
+                  strokeLinejoin: styles.strokeLinejoin,
+                  strokeMiterlimit: styles.strokeMiterlimit,
+                  opacity: styles.vectorOpacity,
+                  transform: styles.vectorTransform,
+                  transformOrigin: styles.vectorTransformOrigin,
+                  transformBox: styles.vectorTransformBox,
+                  "--an-vector-stroke-position": next,
+                });
+                if (onStylesChange) onStylesChange(patch);
+                else
+                  Object.entries(patch).forEach(([property, value]) =>
+                    onStyleChange(property, value),
                   );
-                }}
-              >
-                {visible ? (
-                  <IconEye className="size-3.5" />
-                ) : (
-                  <IconEyeOff className="size-3.5" />
-                )}
-              </SectionIconButton>
-            </InspectorGridCell>
-            <InspectorGridCell span={4} className="flex justify-center">
-              <SectionIconButton
-                label={t("editPanel.labels.removeLayer")}
-                onClick={() => onStyleChange("stroke", "none")}
-              >
-                <IconMinus className="size-3.5" />
-              </SectionIconButton>
-            </InspectorGridCell>
-          </InspectorPaintRow>
+              }}
+            >
+              <SelectTrigger className="w-full min-w-0">
+                <SelectValue />
+              </SelectTrigger>
+              <InspectorSelectPopup>
+                {positionOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </InspectorSelectPopup>
+            </Select>
+            <div className="flex items-center justify-end gap-1">
+              <StrokeSettingsPopover>
+                <VectorStrokeSettings
+                  styles={styles}
+                  onStyleChange={onStyleChange}
+                />
+              </StrokeSettingsPopover>
+            </div>
+          </div>
           {supportsEndpointControls ? (
             <VectorEndpointControls
               element={element}
@@ -1045,82 +1594,7 @@ function VectorStrokeProperties({
               onStylesChange={onStylesChange}
             />
           ) : null}
-          <InspectorGrid className="items-center" layout="pair">
-            <InspectorGridCell span={INSPECTOR_GRID_STROKE_POSITION_SPAN}>
-              <Select
-                value={canAlignStroke ? position : "center"}
-                disabled={!canAlignStroke}
-                onValueChange={(next) => {
-                  if (!STROKE_POSITION_OPTIONS.some((o) => o.value === next))
-                    return;
-                  const patch = {
-                    stroke: cssColorOrFallback(stroke, DEFAULT_STROKE_COLOR),
-                    strokeWidth: width === "0px" ? "1px" : width,
-                    strokeOpacity: styles.strokeOpacity,
-                    strokeDasharray: styles.strokeDasharray,
-                    strokeDashoffset: styles.strokeDashoffset,
-                    strokeLinecap: styles.strokeLinecap,
-                    strokeLinejoin: styles.strokeLinejoin,
-                    strokeMiterlimit: styles.strokeMiterlimit,
-                    opacity: styles.vectorOpacity,
-                    transform: styles.vectorTransform,
-                    transformOrigin: styles.vectorTransformOrigin,
-                    transformBox: styles.vectorTransformBox,
-                    "--an-vector-stroke-position": next,
-                  };
-                  if (onStylesChange) onStylesChange(patch);
-                  else
-                    Object.entries(patch).forEach(([property, value]) =>
-                      onStyleChange(property, value),
-                    );
-                }}
-              >
-                <SelectTrigger
-                  aria-label={t("editPanel.labels.position")}
-                  className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {positionOptions.map((option) => (
-                    <SelectItem
-                      key={option.value}
-                      value={option.value}
-                      className="!text-[11px]"
-                    >
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </InspectorGridCell>
-            <InspectorGridCell
-              span={INSPECTOR_GRID_STROKE_GUTTER_SPAN}
-              ariaHidden
-            />
-            <InspectorGridCell span={INSPECTOR_GRID_STROKE_WEIGHT_SPAN}>
-              <ScrubInput
-                label={t("editPanel.labels.weight")}
-                ariaLabel={t("editPanel.labels.weight")}
-                icon={IconBorderStyle}
-                value={cssLengthNumber(width)}
-                onChange={(value, meta) =>
-                  onStyleChange(
-                    "strokeWidth",
-                    `${Math.max(0, roundToOneDecimal(value))}px`,
-                    meta,
-                  )
-                }
-                unit="px"
-                min={0}
-                precision={1}
-                className="w-full gap-0"
-                labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px] [&>span]:hidden"
-                inputClassName="h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
-              />
-            </InspectorGridCell>
-          </InspectorGrid>
-        </div>
+        </>
       ) : null}
     </PanelSection>
   );

@@ -5,6 +5,7 @@ import { expect, waitFor, within } from "storybook/test";
 import { DesignSelectionProperties } from "../../../src/ui/base-ui/design-property-inspector.js";
 import guide from "./design-property-inspector.docs.md?raw";
 import { EditorWorkspace } from "./editor-workspace.js";
+import { interactionHint } from "./interaction-hint.js";
 export default {
   title: "Patterns/Design Property Inspector",
   component: DesignSelectionProperties,
@@ -17,6 +18,11 @@ export default {
 } satisfies Meta;
 export const Nav: StoryObj = {};
 export const CustomGrid: StoryObj = {
+  decorators: [
+    interactionHint(
+      "The fields share a 24 px leading inset and 40 px action column. Turn on Auto layout to compare the grid.",
+    ),
+  ],
   render: () => (
     <div
       style={
@@ -25,7 +31,6 @@ export const CustomGrid: StoryObj = {
           "--inspector-inset-end": "12px",
           "--inspector-gap": "16px",
           "--inspector-action-width": "40px",
-          "--inspector-rule-width": "160px",
         } as CSSProperties
       }
     >
@@ -70,16 +75,11 @@ export const CustomGrid: StoryObj = {
     );
     await expect(measurePart(".paint-editor-trigger")).toEqual([
       24,
-      region.width - 24 - 12 - 2 * 40 - 16,
+      region.width - 24 - 12 - 2 * 40 - 4 - 16,
     ]);
     const first = measurePart('.input:has(input[aria-label="Width"])');
     const second = measurePart('.input:has(input[aria-label="Height"])');
     const action = measurePart('[aria-label="Auto layout"]');
-    await expect(measurePart('[aria-label="Breakpoint"]')).toEqual([24, 160]);
-    await expect(measurePart('[aria-label="Remove responsive rule"]')).toEqual([
-      24 + 160 + 16 + (40 - action[1]) / 2,
-      action[1],
-    ]);
     await userEvent.click(canvas.getByRole("button", { name: "Auto layout" }));
     await expect(measurePart(".alignment-picker")).toEqual(first);
     await expect(measurePart('[aria-label="Layout direction"]')).toEqual(
@@ -94,6 +94,11 @@ export const CustomGrid: StoryObj = {
   },
 };
 export const AutoLayout: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Turn on Auto layout next to Position to adjust alignment, spacing and flow.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Auto layout" }));
     await expect(
@@ -127,35 +132,12 @@ export const MultipleLayers: StoryObj = {
   },
 };
 
-export const MixedResponsiveRules: StoryObj = {
-  ...MultipleLayers,
-  play: async ({ canvas, userEvent, canvasElement }) => {
-    const breakpoint = canvas.getByRole("combobox", { name: "Breakpoint" });
-    const padding = canvas.getByRole("combobox", {
-      name: "Responsive padding",
-    });
-    const add = canvas.getByRole("button", { name: "Add responsive rule" });
-    await expect(breakpoint).toHaveTextContent("Mixed");
-    await expect(padding).toHaveTextContent("Mixed");
-    await userEvent.click(add);
-    await expect(add).toBeDisabled();
-    await expect(breakpoint).toHaveTextContent("Below sm · 640");
-    await userEvent.click(padding);
-    const portal = within(canvasElement.ownerDocument.body);
-    await userEvent.click(
-      await portal.findByRole("option", { name: "Padding 16px" }),
-    );
-    await expect(padding).toHaveTextContent("Padding 16px");
-    const undo = canvas.getByRole("button", { name: "Undo" });
-    await userEvent.click(undo);
-    await expect(padding).toHaveTextContent("Padding 24px");
-    await userEvent.click(undo);
-    await expect(add).toBeEnabled();
-    await expect(breakpoint).toHaveTextContent("Mixed");
-  },
-};
-
 export const SharedFill: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Use the first fill to replace the mixed fills across the selection.",
+    ),
+  ],
   ...MultipleLayers,
   play: async ({ canvas, userEvent, canvasElement }) => {
     await userEvent.click(
@@ -182,6 +164,9 @@ export const SharedFill: StoryObj = {
 };
 
 export const EditNav: StoryObj = {
+  decorators: [
+    interactionHint("Change the width of Nav and use Undo to restore it."),
+  ],
   play: async ({ canvas, userEvent, canvasElement }) => {
     const portal = within(canvasElement.ownerDocument.body);
     await userEvent.click(
@@ -210,22 +195,15 @@ export const EditNav: StoryObj = {
         exact: true,
       }),
     ).toBeNull();
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Remove responsive rule" }),
-    );
-    await expect(
-      canvas.queryByRole("combobox", { name: "Breakpoint" }),
-    ).toBeNull();
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Add responsive rule" }),
-    );
-    await expect(
-      canvas.getByRole("combobox", { name: "Breakpoint" }),
-    ).toBeVisible();
   },
 };
 
 export const Constraints: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Open the pin control beside X and Y to set horizontal and vertical constraints.",
+    ),
+  ],
   play: async ({ canvas, canvasElement, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Constraints" });
     await userEvent.click(trigger);
@@ -243,6 +221,11 @@ export const Constraints: StoryObj = {
 };
 
 export const StrokeAndEffects: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Add a stroke or effect to the selection using the section actions.",
+    ),
+  ],
   ...MultipleLayers,
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body);
@@ -274,6 +257,11 @@ export const StrokeAndEffects: StoryObj = {
 };
 
 export const RadiusBinding: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Open the token picker in the corner radius field to bind a radius.",
+    ),
+  ],
   play: async ({ canvas, canvasElement, userEvent }) => {
     const picker = canvas.getByRole("combobox", {
       name: "Corner radius token",

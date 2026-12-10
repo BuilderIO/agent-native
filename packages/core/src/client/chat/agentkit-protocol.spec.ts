@@ -5728,6 +5728,41 @@ describe("createAgentKitProtocolAdapter", () => {
     );
   });
 
+  it.each([true, undefined])(
+    "tells the card whether the action wrote the question (%s)",
+    async (actionQuestion) => {
+      async function* approvalEvents(): AsyncIterable<AgentChatRuntimeEvent> {
+        yield {
+          type: "approval-request",
+          approvalId: "approval-1",
+          toolCallId: "tool-1",
+          toolName: "publish",
+          message: "Publish?",
+          ...(actionQuestion ? { actionQuestion } : {}),
+        };
+      }
+      const transport = createAgentKitProtocolAdapter(
+        createRuntime(approvalEvents, {
+          capabilities: {
+            messages: { streaming: true },
+            tools: { events: true, approvals: true },
+          },
+        }),
+      );
+      const { runId } = await transport.startRun({
+        threadId: "thread-1",
+        messages: [userMessage("Publish")],
+      });
+      const events = await drain(
+        transport.subscribeToRun({ threadId: "thread-1", runId }),
+      );
+      const requested = events.find(
+        (event) => event.type === "approval.requested",
+      );
+      expect(requested?.request.metadata?.actionQuestion).toBe(actionQuestion);
+    },
+  );
+
   it("binds approval decisions to the exact pending request and fails closed", async () => {
     const continueTurn = vi.fn(
       async (input?: {

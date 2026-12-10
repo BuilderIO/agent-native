@@ -1,7 +1,8 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
 
+import { flipScale } from "@/components/design/edit-panel/transform-helpers";
 import { resolveScreenHeightMode } from "@/components/design/multi-screen/screen-height";
 import type {
   RuntimeLayerRenameRequest,
@@ -44,6 +45,7 @@ import {
 import {
   overviewNudgeTargetsElement,
   overviewSelectionTargetsElement,
+  selectionIncludesLockedLayer,
 } from "../selection-state";
 import { type DesignFile } from "../types";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
@@ -132,7 +134,6 @@ export function useEditorEditCommands({
     latestClipboardMutationContentRef,
     clipboardPasteUndoStackRef,
     clipboardPasteRedoStackRef,
-    activeBreakpointWidthStateRef,
     undoManagerRef,
     contentUndoStackRef,
     contentRedoStackRef,
@@ -187,13 +188,11 @@ export function useEditorEditCommands({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
     applyGeometryHistoryContentChangesRef,
     enqueueFrameGeometryDataSave,
     writeFrameGeometrySnapshot,
     handleGeometryCommit,
     activeFile,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
   const {
@@ -223,6 +222,7 @@ export function useEditorEditCommands({
   const { runtimeStructureInsertRevisionRef, selectionRevisionRef } =
     editorToolsAndVectors;
   const {
+    effectiveCodeLayerStateRef,
     selectedLayerTargetsRef,
     canEditActiveVisualScreen,
     applyLinkedComponentEdit,
@@ -369,8 +369,10 @@ export function useEditorEditCommands({
             : current,
         );
         if (!rollbackIsComplete) {
-          toast.error(t("designEditor.toasts.layerMoveFailed"), {
-            duration: 4000,
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.layerMoveFailed"),
+            timeout: 4000,
           });
         }
         return;
@@ -380,8 +382,10 @@ export function useEditorEditCommands({
           runtimeStructurePendingTransactionRef,
           transactionId,
         );
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return;
       }
@@ -398,8 +402,10 @@ export function useEditorEditCommands({
         );
       }
       if (!rollbackIsComplete) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
       }
     },
@@ -661,12 +667,19 @@ export function useEditorEditCommands({
               throw new Error("Screen source could not be loaded");
             deleteScreens(loaded);
           } catch {
-            toast.error(t("designEditor.sourceLoadFailed"));
+            toast.add({
+              type: "error",
+              title: t("designEditor.sourceLoadFailed"),
+            });
           } finally {
             release();
           }
         },
-        () => toast.error(t("designEditor.sourceLoadFailed")),
+        () =>
+          toast.add({
+            type: "error",
+            title: t("designEditor.sourceLoadFailed"),
+          }),
       );
       return false;
     },
@@ -701,49 +714,31 @@ export function useEditorEditCommands({
     handleStylesChange(styles);
   }, [canEditActiveVisualScreen, handleStylesChange, selectedElement]);
 
-  const parseSelectionScaleValue = useCallback(
-    (value: string | undefined): [number, number] => {
-      const trimmed = (value ?? "").trim();
-      if (!trimmed || trimmed === "none") return [1, 1];
-      const parts = trimmed
-        .split(/\s+/)
-        .filter((token) => token !== "")
-        .map(Number);
-      const sx = Number.isFinite(parts[0]) ? parts[0]! : 1;
-      const sy = Number.isFinite(parts[1]) ? parts[1]! : sx;
-      return [sx, sy];
-    },
-    [],
-  );
-
   const handleFlipHorizontal = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
-    const [sx, sy] = parseSelectionScaleValue(
-      selectedElement.computedStyles.scale,
+    handleStyleChange(
+      "flipX",
+      flipScale(selectedElement.computedStyles.scale, "flipX"),
     );
-    handleStyleChange("scale", `${sx === -1 ? 1 : -1} ${sy}`);
-  }, [
-    canEditDesign,
-    handleStyleChange,
-    parseSelectionScaleValue,
-    selectedElement,
-  ]);
+  }, [canEditDesign, handleStyleChange, selectedElement]);
 
   const handleFlipVertical = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
-    const [sx, sy] = parseSelectionScaleValue(
-      selectedElement.computedStyles.scale,
+    handleStyleChange(
+      "flipY",
+      flipScale(selectedElement.computedStyles.scale, "flipY"),
     );
-    handleStyleChange("scale", `${sx} ${sy === -1 ? 1 : -1}`);
-  }, [
-    canEditDesign,
-    handleStyleChange,
-    parseSelectionScaleValue,
-    selectedElement,
-  ]);
+  }, [canEditDesign, handleStyleChange, selectedElement]);
 
   const changeSelectedZIndex = useCallback(
     (mode: "forward" | "front" | "backward" | "back") => {
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       if (!canEditDesign && selectedLayerIdsState.length === 1) {
         const selectedId = selectedLayerIdsState[0]!;
         const owner = codeLayerOwnerByNodeIdRef.current.get(selectedId);
@@ -788,8 +783,6 @@ export function useEditorEditCommands({
         {
           activeFile,
           applyLinkedComponentEdit,
-          activeBreakpointUpperBoundPx,
-          activeBreakpointWidthStateRef,
           applyLocalContentUpdate,
           canEditDesign,
           codeLayerOwnerByNodeIdRef,
@@ -808,15 +801,15 @@ export function useEditorEditCommands({
             };
           },
           reportRefusal: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 reason === "linked-component"
                   ? "designEditor.componentInstances.linkedEditScopeUnsupported"
                   : "designEditor.patchProof.selectorMissing",
               ),
-              { duration: 4000 },
-            ),
-          responsiveEditScopeRef,
+              timeout: 4000,
+            }),
           selectedElement,
           selectedLayerIdsState,
           setSelectedElement,
@@ -826,7 +819,6 @@ export function useEditorEditCommands({
     },
     [
       activeFile,
-      activeBreakpointUpperBoundPx,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       canEditDesign,
@@ -897,10 +889,16 @@ export function useEditorEditCommands({
   const handleNudgeSelection = useCallback(
     (direction: "up" | "right" | "down" | "left", largeStep: boolean) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runNudgeSelection(
         {
           activeFile,
-          activeBreakpointUpperBoundPx,
           applyLinkedComponentEdit,
           applyLocalContentUpdate,
           boardFileId,
@@ -934,7 +932,6 @@ export function useEditorEditCommands({
       );
     },
     [
-      activeBreakpointUpperBoundPx,
       activeCanvasSourceType,
       activeFile,
       applyLinkedComponentEdit,

@@ -69,17 +69,17 @@ vi.mock("@shared/review-summary", () => ({
   readDesignReviewSummary: () => null,
 }));
 
-vi.mock("@tabler/icons-react", () => ({
-  IconMessageCircle: () => null,
-  // The review kit's comment box loads its formatting bar's icons.
-  IconBold: () => null,
-  IconCheck: () => null,
-  IconCode: () => null,
-  IconItalic: () => null,
-  IconLink: () => null,
-  IconStrikethrough: () => null,
-  IconUnlink: () => null,
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/drawer", () => {
+  const passthrough = ({ children }: { children?: ReactNode }) =>
+    children ?? null;
+  return {
+    Drawer: passthrough,
+    DrawerDescription: passthrough,
+    DrawerHeader: passthrough,
+    DrawerPopup: passthrough,
+    DrawerTitle: passthrough,
+  };
+});
 
 vi.mock("react-router", () => ({
   Link: () => null,
@@ -105,26 +105,6 @@ vi.mock("@/components/QueryErrorState", () => ({
   QueryErrorState: () => null,
 }));
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children }: { children?: ReactNode }) => children ?? null,
-}));
-
-vi.mock("@/components/ui/sheet", () => {
-  const passthrough = ({ children }: { children?: ReactNode }) =>
-    children ?? null;
-  return {
-    Sheet: passthrough,
-    SheetContent: passthrough,
-    SheetDescription: passthrough,
-    SheetHeader: passthrough,
-    SheetTitle: passthrough,
-  };
-});
-
-vi.mock("@/components/ui/skeleton", () => ({
-  Skeleton: () => null,
-}));
-
 vi.mock("@/components/visual-editor/ReviewCanvasPins", () => ({
   ReviewCanvasPins: () => "review-canvas-pins",
 }));
@@ -141,6 +121,7 @@ import {
   PRESENT_FORWARDED_KEY_MESSAGE,
   readPresentForwardedKey,
   resolvePresentEscapeAction,
+  resolvePresentLinkTarget,
   shouldBlockPresentPageNavigation,
 } from "./present-review-state";
 
@@ -191,6 +172,24 @@ describe("present review keyboard state", () => {
         commentMode: false,
       }),
     ).toBe(false);
+  });
+});
+
+describe("links between screens in presentation mode", () => {
+  const screens = ["index.html", "pricing.html"];
+  const link = (screen: string) => ({ type: "prototype-navigate", screen });
+
+  it("targets the screen a link names, with or without its extension", () => {
+    expect(resolvePresentLinkTarget(screens, link("pricing.html"))).toBe(1);
+    expect(resolvePresentLinkTarget(screens, link("./Pricing"))).toBe(1);
+  });
+
+  it("stays put for a path no screen has and for other messages", () => {
+    expect(resolvePresentLinkTarget(screens, link("missing.html"))).toBeNull();
+    expect(resolvePresentLinkTarget(screens, link(""))).toBeNull();
+    expect(
+      resolvePresentLinkTarget(screens, { screen: "pricing.html" }),
+    ).toBeNull();
   });
 });
 

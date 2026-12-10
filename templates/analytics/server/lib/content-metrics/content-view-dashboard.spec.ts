@@ -120,10 +120,18 @@ function contentView() {
   return entry.buildConfig();
 }
 
-async function runPanel(id: string, timeRange = "28d") {
+async function runPanel(
+  id: string,
+  timeRange = "28d",
+  filters: Record<string, string> = {},
+) {
   const panel = contentView().panels.find((candidate) => candidate.id === id);
   if (!panel) throw new Error(`no panel ${id}`);
-  const sql = interpolateDashboardPanelSql(panel.sql, { timeRange }, panel);
+  const sql = interpolateDashboardPanelSql(
+    panel.sql,
+    { timeRange, ...filters },
+    panel,
+  );
   return (await queryFirstPartyAnalytics(sql, ALICE, { cache: false })).rows;
 }
 
@@ -274,6 +282,11 @@ describe("Content view dashboard", () => {
               "latest",
               "covered",
               "x_month",
+              "firsts",
+              "bounds",
+              "wk",
+              "tot",
+              "cells",
             ].includes(name),
         );
       expect(tables.length).toBeGreaterThan(0);
@@ -375,7 +388,7 @@ describe("Content view dashboard", () => {
       },
       {
         severity: "critical",
-        message: `**Builder signups stopped at the cost cap** on the ${runDay(1)} run.`,
+        message: `**Signups and new blog visitors stopped at the cost cap** on the ${runDay(1)} run.`,
       },
     ]);
     expect(bigQuery.query).not.toHaveBeenCalled();
@@ -402,7 +415,7 @@ describe("Content view dashboard", () => {
         "daily.dev visits",
         "Search clicks and impressions",
         "Search queries",
-        "Builder signups",
+        "Signups and new blog visitors",
         "Agent-Native signups",
       ].map((label) => ({
         severity: "warning",
@@ -435,6 +448,11 @@ describe("Content view dashboard", () => {
         author: "Ada",
         published: "2026-09-01",
         signups: 2,
+        signups_influenced: null,
+        new_visitors: null,
+        signup_rate: null,
+        agent_native_first_visit: 1,
+        agent_native_influenced: null,
         agent_native_signups: 4,
         pageviews: 5,
         daily_dev_visits: 3,
@@ -448,6 +466,11 @@ describe("Content view dashboard", () => {
         author: "Grace",
         published: daysAgo(0),
         signups: null,
+        signups_influenced: null,
+        new_visitors: null,
+        signup_rate: null,
+        agent_native_first_visit: null,
+        agent_native_influenced: null,
         agent_native_signups: null,
         pageviews: null,
         daily_dev_visits: 0,
@@ -769,7 +792,7 @@ describe("Content view dashboard", () => {
     for (const [errorCode, message] of [
       [
         "x_bearer_token_missing",
-        "**X posts aren't connected yet**: waiting for an X API Bearer token under Data Sources.",
+        "**X posts aren't connected yet**: waiting for a TwitterAPI.io API key under Data Sources.",
       ],
       [
         "x_accounts_not_configured",
@@ -959,6 +982,141 @@ describe("Content view dashboard", () => {
     ).toBe(2);
   });
 
+  it("leaves a week no run collected without a bar in weekly signups", async () => {
+    expect(
+      (await runPanel("signups-per-week")).map((row) => [
+        row.signups,
+        row.agent_native_first_visit,
+        row.agent_native_signups,
+      ]),
+    ).toEqual([
+      [null, null, null],
+      [null, null, null],
+      [null, null, null],
+      [2, 1, 4],
+    ]);
+  });
+
+  it("counts new visitors, signup rate and signups influenced, leaving the influenced total blank for a publish window", async () => {
+    await client.exec(`
+      INSERT INTO analytics_content_items (id, tenant_key, owner_email, org_id, source, external_id, url, title, author, published_at, first_seen_at, updated_at) VALUES
+        ('all', 'org:org_a', 'alice@example.test', 'org_a', 'signups', 'all-articles', 'https://www.builder.io/blog', 'All blog articles', NULL, NULL, '2026-09-01', '2026-09-01'),
+        ('ball', 'org:org_b', 'carol@example.test', 'org_b', 'signups', 'all-articles', 'https://www.builder.io/blog', 'All blog articles', NULL, NULL, '2026-09-01', '2026-09-01');
+      INSERT INTO analytics_content_metric_snapshots (id, tenant_key, owner_email, org_id, item_id, metric_date, metric, value, source, run_id, collected_at) VALUES
+        ('v1', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${daysAgo(3)}', 'new_visitors_first_touch', 40, 'signups', 'r5', '${daysAgo(1)}'),
+        ('v2', 'org:org_a', 'alice@example.test', 'org_a', 'a2', '${daysAgo(3)}', 'new_visitors_first_touch', 10, 'signups', 'r5', '${daysAgo(1)}'),
+        ('v3', 'org:org_b', 'carol@example.test', 'org_b', 'b1', '${daysAgo(3)}', 'new_visitors_first_touch', 900, 'signups', 'rb', '${daysAgo(1)}'),
+        ('i1', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${daysAgo(3)}', 'signups_influenced', 3, 'signups', 'r5', '${daysAgo(1)}'),
+        ('i2', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${daysAgo(3)}', 'signups_influenced_source', 1, 'signups', 'r5', '${daysAgo(1)}'),
+        ('i3', 'org:org_a', 'alice@example.test', 'org_a', 'a2', '${daysAgo(3)}', 'signups_influenced', 2, 'signups', 'r5', '${daysAgo(1)}'),
+        ('t1', 'org:org_a', 'alice@example.test', 'org_a', 'all', '${daysAgo(3)}', 'signups_influenced_any_article', 4, 'signups', 'r5', '${daysAgo(1)}'),
+        ('t2', 'org:org_a', 'alice@example.test', 'org_a', 'all', '${daysAgo(3)}', 'signups_influenced_any_article_source', 1, 'signups', 'r5', '${daysAgo(1)}'),
+        ('t3', 'org:org_b', 'carol@example.test', 'org_b', 'ball', '${daysAgo(3)}', 'signups_influenced_any_article', 99, 'signups', 'rb', '${daysAgo(1)}');
+    `);
+
+    expect(await runPanel("total-new-visitors")).toEqual([{ visitors: 50 }]);
+    expect(await runPanel("signup-rate")).toEqual([{ rate: 0.04 }]);
+    expect(await runPanel("total-signups-influenced")).toEqual([
+      { signups: 4 },
+    ]);
+    expect(
+      await runPanel("total-signups-influenced", "28d", {
+        published: "last30",
+      }),
+    ).toEqual([{ signups: null }]);
+    expect(
+      (await runPanel("articles", "28d", { published: "last30" })).map(
+        (row) => row.title,
+      ),
+    ).toEqual(["Post two"]);
+    expect(
+      await runPanel("total-new-visitors", "28d", { published: "last30" }),
+    ).toEqual([{ visitors: 10 }]);
+    expect(await runPanel("agent-native-influenced")).toEqual([{ signups: 1 }]);
+    expect(
+      (await runPanel("new-visitors-per-week")).map((row) => row.new_visitors),
+    ).toEqual([null, null, null, 50]);
+
+    const articles = await runPanel("articles");
+    expect(articles.find((row) => row.title === "Post one")).toMatchObject({
+      signups: 2,
+      signups_influenced: 3,
+      new_visitors: 40,
+      signup_rate: 0.05,
+      agent_native_influenced: 1,
+    });
+    expect(articles.find((row) => row.title === "Post two")).toMatchObject({
+      signups_influenced: 2,
+      new_visitors: 10,
+      signup_rate: null,
+    });
+    expect(
+      (await runPanel("authors")).find((row) => row.author === "Ada"),
+    ).toMatchObject({ new_visitors: 40, signup_rate: 0.05 });
+    expect(
+      (await runPanel("author-articles")).find(
+        (row) => row.title === "Post one",
+      ),
+    ).toMatchObject({ new_visitors: 40, signup_rate: 0.05 });
+  });
+
+  it("rates signups only over the article's days that new visitors were collected", async () => {
+    await client.exec(`
+      INSERT INTO analytics_content_metric_snapshots (id, tenant_key, owner_email, org_id, item_id, metric_date, metric, value, source, run_id, collected_at) VALUES
+        ('old', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${daysAgo(10)}', 'signups_first_touch', 30, 'signups', 'r5', '${daysAgo(9)}'),
+        ('late', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${daysAgo(2)}', 'signups_first_touch', 5, 'signups', 'r5', '${daysAgo(1)}'),
+        ('v1', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${daysAgo(3)}', 'new_visitors_first_touch', 20, 'signups', 'r5', '${daysAgo(1)}');
+    `);
+    expect(await runPanel("signup-rate")).toEqual([{ rate: 0.1 }]);
+    expect(
+      (await runPanel("articles")).find((row) => row.title === "Post one"),
+    ).toMatchObject({ signups: 37, new_visitors: 20, signup_rate: 0.1 });
+    expect(
+      (await runPanel("authors")).find((row) => row.author === "Ada"),
+    ).toMatchObject({ signup_rate: 0.1 });
+  });
+
+  it("counts every Agent-Native signup, those with no visitor ID, by week and by app", async () => {
+    await client.exec(`
+      INSERT INTO analytics_content_items (id, tenant_key, owner_email, org_id, source, external_id, url, title, author, published_at, first_seen_at, updated_at) VALUES
+        ('app0', 'org:org_a', 'alice@example.test', 'org_a', 'signups', 'app:', NULL, NULL, NULL, NULL, '2026-09-01', '2026-09-01'),
+        ('appm', 'org:org_a', 'alice@example.test', 'org_a', 'signups', 'app:mail', NULL, 'mail', NULL, NULL, '2026-09-01', '2026-09-01'),
+        ('bapp', 'org:org_b', 'carol@example.test', 'org_b', 'signups', 'app:mail', NULL, 'mail', NULL, NULL, '2026-09-01', '2026-09-01');
+      INSERT INTO analytics_content_metric_snapshots (id, tenant_key, owner_email, org_id, item_id, metric_date, metric, value, source, run_id, collected_at) VALUES
+        ('n1', 'org:org_a', 'alice@example.test', 'org_a', 'app0', '${daysAgo(3)}', 'source_signups_all', 2, 'signups', 'r5', '${daysAgo(1)}'),
+        ('n2', 'org:org_a', 'alice@example.test', 'org_a', 'app0', '${daysAgo(3)}', 'source_signups_no_visitor', 2, 'signups', 'r5', '${daysAgo(1)}'),
+        ('n3', 'org:org_a', 'alice@example.test', 'org_a', 'appm', '${daysAgo(3)}', 'source_signups_all', 5, 'signups', 'r5', '${daysAgo(1)}'),
+        ('n4', 'org:org_a', 'alice@example.test', 'org_a', 'appm', '${daysAgo(3)}', 'source_signups_no_visitor', 1, 'signups', 'r5', '${daysAgo(1)}'),
+        ('n5', 'org:org_a', 'alice@example.test', 'org_a', 'appm', '${daysAgo(10)}', 'source_signups_all', 0, 'signups', 'r5', '${daysAgo(1)}'),
+        ('n6', 'org:org_a', 'alice@example.test', 'org_a', 'appm', '${daysAgo(10)}', 'source_signups_no_visitor', 0, 'signups', 'r5', '${daysAgo(1)}'),
+        ('n7', 'org:org_b', 'carol@example.test', 'org_b', 'bapp', '${daysAgo(3)}', 'source_signups_all', 50, 'signups', 'rb', '${daysAgo(1)}');
+    `);
+
+    expect(await runPanel("agent-native-all")).toEqual([{ signups: 7 }]);
+    expect(await runPanel("agent-native-no-visitor")).toEqual([{ signups: 3 }]);
+    expect(
+      (await runPanel("agent-native-signups-per-week")).map((row) => [
+        row.with_visitor,
+        row.no_visitor,
+      ]),
+    ).toEqual([
+      [null, null],
+      [null, null],
+      [0, 0],
+      [4, 3],
+    ]);
+    expect(await runPanel("agent-native-by-app")).toEqual([
+      { app: "mail", signups: 5 },
+      { app: "No app named", signups: 2 },
+    ]);
+  });
+
+  it("links no dashboard that only Builder has", () => {
+    for (const panel of contentView().panels) {
+      expect(panel.sql).not.toMatch(/\]\(\/dashboards\//);
+    }
+  });
+
   it("keeps the time range and the organization in every panel", async () => {
     await client.exec(`
       INSERT INTO analytics_content_metric_snapshots (id, tenant_key, owner_email, org_id, item_id, metric_date, metric, value, source, run_id, collected_at) VALUES
@@ -984,6 +1142,9 @@ describe("Content view dashboard", () => {
         articles: 1,
         with_signups: 1,
         signups: 2,
+        new_visitors: null,
+        signup_rate: null,
+        agent_native_first_visit: 1,
         agent_native_signups: 4,
       },
       {
@@ -991,6 +1152,9 @@ describe("Content view dashboard", () => {
         articles: 1,
         with_signups: 0,
         signups: null,
+        new_visitors: null,
+        signup_rate: null,
+        agent_native_first_visit: null,
         agent_native_signups: null,
       },
     ]);

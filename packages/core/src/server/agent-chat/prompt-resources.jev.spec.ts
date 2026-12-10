@@ -184,6 +184,50 @@ describe("resource skill reference selection and bounded refill", () => {
     );
   }
 
+  it.each([true, false])(
+    "inlines every Required skill in compact context with runtime tool hints set to %s",
+    async (runtimeToolHints) => {
+      defineAppConfig({ agent: { promptSkills: { maxEntries: 1 } } });
+      const orgId = "org-1";
+      const organizationSkills = Array.from({ length: 41 }, (_, index) =>
+        candidate(index, "", "__organization__:" + orgId),
+      );
+      const last = candidate(41, "", "__workspace__:__organization__:" + orgId);
+      const required = [...organizationSkills, last];
+      const instructions =
+        "Check source freshness. ".repeat(2200) + "Record the query evidence.";
+      last.content += "\n" + instructions;
+      catalog([...required, candidate(42)]);
+      mocks.readSkillChoices.mockResolvedValue({
+        switches: {},
+        marks: Object.fromEntries(
+          required.map(({ owner, path }) => [
+            (owner === last.owner ? "workspace:" : "organization:") + path,
+            "required",
+          ]),
+        ),
+      });
+
+      const prompt = await loadResourcesForPrompt(
+        "user@example.test",
+        true,
+        undefined,
+        orgId,
+        { runtimeToolHints },
+      );
+      const applied = promptResourceManifestSections(prompt).filter(
+        (section) =>
+          section.governance === "required" &&
+          section.sourceRef?.path?.startsWith("skills/"),
+      );
+      expect(applied.map(({ sourceRef }) => sourceRef?.path)).toEqual(
+        required.map(({ path }) => path),
+      );
+      expect(applied.at(-1)?.content).toContain(instructions);
+      expect(prompt).not.toContain("Body candidate-042");
+    },
+  );
+
   it.each([1, 3, 60, 240, 500])(
     "applies a resource ceiling of %i and stops when full",
     async (maxEntries) => {
@@ -448,7 +492,7 @@ describe("resource skill reference selection and bounded refill", () => {
   it("refills past 81 excluded candidates to 40 eligible distinct skills", async () => {
     const exclusions = [
       "scope: dev",
-      "user-invocable: false",
+      "disable-model-invocation: true",
       "requires-lab: disabled.lab",
     ];
     const excluded = Array.from({ length: 81 }, (_, index) =>
@@ -468,7 +512,7 @@ describe("resource skill reference selection and bounded refill", () => {
   it("preserves scope priority and accepted-name deduplication across batches", async () => {
     const personal = candidate(0);
     const excluded = Array.from({ length: 39 }, (_, index) =>
-      candidate(index + 1, "user-invocable: false"),
+      candidate(index + 1, "requires-lab: disabled.lab"),
     );
     const duplicate = {
       ...candidate(40, "", "__shared__"),
@@ -479,10 +523,7 @@ describe("resource skill reference selection and bounded refill", () => {
     };
     const replacement = {
       ...candidate(41, "", "__shared__"),
-      content: excluded[0].content.replace(
-        "user-invocable: false",
-        "user-invocable: true",
-      ),
+      content: excluded[0].content.replace("requires-lab: disabled.lab", ""),
     };
     const workspace = candidate(42, "", "__workspace__");
     catalog([workspace, duplicate, replacement, ...excluded, personal]);
@@ -495,6 +536,35 @@ describe("resource skill reference selection and bounded refill", () => {
     expect(prompt).not.toContain("Lower priority duplicate.");
     expect(prompt).not.toContain("more skills omitted");
     expect(mocks.resourceGet).toHaveBeenCalledTimes(43);
+  });
+
+  it("lists a user-invocable: false skill, which only leaves the / menu", async () => {
+    const hidden = candidate(0, "user-invocable: false");
+    catalog([hidden]);
+    const prompt = await loadResourcesForPrompt("user@example.test", true);
+    expect(skillNames(prompt)).toEqual([hidden.id]);
+  });
+
+  it("leaves a disable-model-invocation skill out and keeps its name from a shared copy", async () => {
+    const manual = candidate(0, "disable-model-invocation: yes");
+    const shared = {
+      ...candidate(1, "", "__shared__"),
+      content: manual.content
+        .replace("disable-model-invocation: yes", "")
+        .replace("Short workflow.", "Shared copy."),
+    };
+    const other = candidate(2);
+    catalog([shared, manual, other]);
+    const prompt = await loadResourcesForPrompt("user@example.test", true);
+    expect(skillNames(prompt)).toEqual([other.id]);
+    expect(prompt).not.toContain("Shared copy.");
+  });
+
+  it("appends when_to_use to a listed skill's description", async () => {
+    const skill = candidate(0, "when_to_use: When a release goes out.");
+    catalog([skill]);
+    const prompt = await loadResourcesForPrompt("user@example.test", true);
+    expect(prompt).toContain("Short workflow. When a release goes out.");
   });
 
   it("does not start another hydration batch after filling 40 entries", async () => {
@@ -608,7 +678,7 @@ describe("resource skill reference selection and bounded refill", () => {
           index === 0 || index === 41
             ? "scope: dev"
             : index === 42
-              ? "user-invocable: false"
+              ? "disable-model-invocation: true"
               : index === 43
                 ? "requires-lab: tail.lab"
                 : "",
@@ -2938,7 +3008,9 @@ describe("preloadJevContextForPrompt", () => {
 name: ${name}
 description: ${description}
 ---
-# ${name}`,
+# ${name}
+
+${description}`,
     });
     const candidates = [
       skill(
@@ -3006,9 +3078,8 @@ description: ${description}
       email: owner,
       orgId: "org-1",
     });
-    expect(prompt).toContain(
-      "`brand-voice` at resource `skills/brand-voice/SKILL.md`",
-    );
+    expect(prompt).toContain("<required-skills>");
+    expect(prompt).not.toContain("`brand-voice` at resource");
     expect(prompt).toContain("The organization's voice.");
     expect(prompt).not.toContain("My own voice.");
     expect(prompt).not.toContain("My renamed voice.");
@@ -3016,7 +3087,7 @@ description: ${description}
     expect(prompt).not.toContain("meeting-notes");
   });
 
-  it("keeps a person's same-named skill out when a Required one is hidden from the / picker", async () => {
+  it("inlines a Required skill hidden from the / picker and rejects its personal shadow", async () => {
     const owner = "user@example.test";
     const candidates = [
       {
@@ -3028,7 +3099,9 @@ name: brand-voice
 description: The organization's voice.
 user-invocable: false
 ---
-# brand-voice`,
+# brand-voice
+
+Use the organization glossary.`,
       },
       {
         id: "renamed",
@@ -3075,6 +3148,7 @@ description: Meeting notes.
     );
 
     expect(prompt).toContain("Meeting notes.");
+    expect(prompt).toContain("Use the organization glossary.");
     expect(prompt).not.toContain("My renamed voice.");
     expect(prompt).not.toContain("The organization's voice.");
   });

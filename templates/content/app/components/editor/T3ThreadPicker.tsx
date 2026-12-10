@@ -16,7 +16,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
+  discussionThread,
   lastAnsweredThread,
   useT3AgentRequestsContext,
   useT3Threads,
@@ -26,6 +28,16 @@ import {
 import { agentMentionMedia } from "./CommentIdentity";
 
 const NEW_THREAD = "__new__";
+const LOADING_WIDTHS = [
+  "w-3/4",
+  "w-1/2",
+  "w-2/3",
+  "w-4/5",
+  "w-3/5",
+  "w-2/3",
+  "w-1/2",
+  "w-3/4",
+];
 
 export interface T3ThreadChoice {
   threadId: string | null;
@@ -34,11 +46,13 @@ export interface T3ThreadChoice {
 
 export function T3ThreadPicker({
   mention,
+  discussionId,
   threadTitle,
   onChange,
   onClose,
 }: {
   mention: CommentAgentMention;
+  discussionId?: string | undefined;
   threadTitle: string | null;
   onChange: (choice: T3ThreadChoice) => void;
   onClose: () => void;
@@ -54,15 +68,24 @@ export function T3ThreadPicker({
     return () => clearTimeout(timer);
   }, [search]);
   const { requests } = useT3AgentRequestsContext();
+  const discussion = discussionThread(requests, agent, discussionId);
   const last = lastAnsweredThread(requests, agent);
-  const threads = useT3Threads(agent, query, open);
+  const pinned = [
+    ...(discussion
+      ? [{ ...discussion, note: t("comments.t3AnsweringThisDiscussion") }]
+      : []),
+    ...(last && last.threadId !== discussion?.threadId
+      ? [{ ...last, note: t("comments.t3LastAnsweredHere") }]
+      : []),
+  ];
+  const threads = useT3Threads(agent, query, true);
   const listed = (threads.data?.threads ?? []).filter(
-    (thread) => thread.threadId !== last?.threadId,
+    (thread) => !pinned.some((item) => item.threadId === thread.threadId),
   );
   const selected = mention.thread ?? NEW_THREAD;
   const currentLabel = mention.thread
     ? (threadTitle ??
-      (mention.thread === last?.threadId ? last.title : null) ??
+      pinned.find((item) => item.threadId === mention.thread)?.title ??
       t("comments.t3PickedThread"))
     : t("comments.t3NewThread");
   const media = agentMentionMedia(mention.model, mention.engine, null);
@@ -122,25 +145,28 @@ export function T3ThreadPicker({
           <CommandList className="max-h-72">
             {!search.trim() ? (
               <CommandGroup>
-                {last ? (
+                {pinned.map((thread) => (
                   <CommandItem
-                    value={last.threadId}
-                    onSelect={() => pick(last)}
+                    key={thread.threadId}
+                    value={thread.threadId}
+                    onSelect={() =>
+                      pick({ threadId: thread.threadId, title: thread.title })
+                    }
                     className="gap-2"
                   >
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate">
-                        {last.title ?? t("comments.t3PickedThread")}
+                        {thread.title ?? t("comments.t3PickedThread")}
                       </span>
                       <span className="truncate text-xs text-muted-foreground">
-                        {t("comments.t3LastAnsweredHere")}
+                        {thread.note}
                       </span>
                     </span>
-                    {selected === last.threadId ? (
+                    {selected === thread.threadId ? (
                       <IconCheck size={14} className="shrink-0" />
                     ) : null}
                   </CommandItem>
-                ) : null}
+                ))}
                 <CommandItem
                   value={NEW_THREAD}
                   onSelect={() => pick({ threadId: null, title: null })}
@@ -162,6 +188,17 @@ export function T3ThreadPicker({
               </p>
             ) : threads.isSuccess && listed.length === 0 && search.trim() ? (
               <CommandEmpty>{t("comments.t3NoThreads")}</CommandEmpty>
+            ) : null}
+            {threads.isPending && !search.trim() ? (
+              <CommandGroup heading={t("comments.t3OtherThreads")}>
+                <div aria-hidden data-t3-threads-loading>
+                  {LOADING_WIDTHS.map((width, index) => (
+                    <div key={index} className="flex h-8 items-center px-2">
+                      <Skeleton className={`h-3.5 ${width}`} />
+                    </div>
+                  ))}
+                </div>
+              </CommandGroup>
             ) : null}
             {listed.length ? (
               <CommandGroup

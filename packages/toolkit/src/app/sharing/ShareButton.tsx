@@ -72,8 +72,8 @@ import type {
   Ref,
   UIEvent as ReactUIEvent,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { AccessRequestsSection } from "./AccessRequestsSection.js";
 import {
   agentLinkExpiresAt,

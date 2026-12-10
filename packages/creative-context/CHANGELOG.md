@@ -1,5 +1,54 @@
 # @agent-native/creative-context
 
+## 0.8.89
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.88
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.87
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.86
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.85
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 605687b: Requires zod ^4.6.7, which builds schemas about 2.5x faster at server startup. Provider tool schemas still send tuples open (zod 4.6 closes them with `items: false` and `maxItems`), and action input errors still name the field that failed inside a union, which zod 4.6 otherwise reports as "Invalid input". `flattenUnionIssues` is exported from `@agent-native/core/action` for apps that report zod issues themselves.
+
+## 0.8.84
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.83
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.82
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.81
 
 ### Patch Changes
@@ -587,56 +636,6 @@
 ### Patch Changes
 
 - 1f8e13c: Route managed Google OAuth through the provider-aware root callback on standalone apps.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.15
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.14
-
-### Patch Changes
-
-- 4776e61: Reduce CI lint warnings across publishable packages.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.13
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.12
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.11
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.10
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.9
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.8
-
-### Patch Changes
-
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

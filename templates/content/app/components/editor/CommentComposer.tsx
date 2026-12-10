@@ -64,6 +64,7 @@ import {
   type MentionMember,
 } from "@/hooks/use-mention-members";
 import {
+  discussionThread,
   lastAnsweredThread,
   useT3AgentRequestsContext,
   type T3Agent,
@@ -146,6 +147,7 @@ interface CommentComposerProps {
   onAiDraftChange?: (draft: CommentAiDraft | null) => void;
   aiModelStorageKey?: string;
   t3Agents?: boolean;
+  t3Discussion?: string;
   /**
    * The AI can reply or suggest changes but not apply them, as in a Blocks
    * field tab, whose changes are always suggested.
@@ -387,6 +389,7 @@ export const CommentComposer = forwardRef<
     aiModelStorageKey,
     aiSuggestOnly,
     t3Agents: t3AgentsEnabled = true,
+    t3Discussion,
     onEscape,
     confirmEscape = false,
     onBlur,
@@ -549,7 +552,7 @@ export const CommentComposer = forwardRef<
     Boolean(aiDraft);
 
   useImperativeHandle(forwardedRef, () => ({
-    focus: () => composerRef.current?.focus(),
+    focus: (options) => composerRef.current?.focus(options),
     insertText: (text) => composerRef.current?.insertText(text),
     insertTextAtCursor: (text) =>
       composerRef.current?.insertTextAtCursor?.(text),
@@ -559,8 +562,8 @@ export const CommentComposer = forwardRef<
     replaceReference: (refType, reference) =>
       composerRef.current?.replaceReference(refType, reference),
     getSelection: () => composerRef.current?.getSelection() ?? null,
-    setSelection: (start, end, direction) =>
-      composerRef.current?.setSelection(start, end, direction),
+    setSelection: (start, end, direction, options) =>
+      composerRef.current?.setSelection(start, end, direction, options),
     dismissPopover: () => composerRef.current?.dismissPopover() ?? false,
     submitWithText: (text) =>
       composerRef.current?.submitWithText(text) ?? Promise.resolve(false),
@@ -630,7 +633,9 @@ export const CommentComposer = forwardRef<
       };
     });
     const t3Items = t3Agents.map((agent) => {
-      const last = lastAnsweredThread(t3Requests, agent.kind);
+      const last =
+        discussionThread(t3Requests, agent.kind, t3Discussion) ??
+        lastAnsweredThread(t3Requests, agent.kind);
       const mention = t3Mention(agent, last?.threadId);
       return {
         ...t3Reference(mention),
@@ -736,6 +741,7 @@ export const CommentComposer = forwardRef<
     connectedModels,
     members,
     t3Agents,
+    t3Discussion,
     t3Requests,
     models.availableModels,
     models.configuredModels,
@@ -767,6 +773,7 @@ export const CommentComposer = forwardRef<
     composerRef.current?.setText(
       value,
       textReferences(value, mentionsRef.current, currentAiDraft),
+      { preventScroll: true },
     );
     if (currentAiDraft) {
       composerRef.current?.replaceReference(
@@ -1176,6 +1183,7 @@ export const CommentComposer = forwardRef<
         <div className="mt-1 flex min-w-0" data-t3-thread-choice>
           <T3ThreadPicker
             mention={taggedT3Agent}
+            discussionId={t3Discussion}
             threadTitle={
               taggedT3Agent.thread
                 ? (t3ThreadTitles[taggedT3Agent.thread] ?? null)

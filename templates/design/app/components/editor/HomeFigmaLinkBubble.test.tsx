@@ -30,13 +30,18 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useFormatters: () => ({ formatNumber: String }),
 }));
 vi.mock("react-router", () => ({ useNavigate: () => mocks.navigate }));
-vi.mock("sonner", () => ({
-  toast: {
-    success: mocks.success,
-    warning: mocks.warning,
-    error: mocks.error,
-  },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: {
+      success: mocks.success,
+      warning: mocks.warning,
+      error: mocks.error,
+    },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@/lib/figma-connection", () => ({
   FIGMA_ACCESS_TOKEN_SECRET_KEY: "FIGMA_ACCESS_TOKEN",
 }));

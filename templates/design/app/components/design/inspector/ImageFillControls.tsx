@@ -2,25 +2,25 @@ import { callAction } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
-import { IconX } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Callout, CalloutText } from "@agent-native/toolkit/ui/base-ui/callout";
+import { ImagePanel } from "@agent-native/toolkit/ui/base-ui/image-panel";
+import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
+import { PaintPickerImagePane } from "@agent-native/toolkit/ui/base-ui/paint-picker";
 import {
   Select,
-  SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { Cross2Icon } from "@radix-ui/react-icons";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 
 import type { StyleChangeMeta } from "../edit-panel/style-change-types";
 
@@ -44,7 +44,6 @@ type UploadImageResult = {
 };
 
 let nextImageUploadRequestId = 0;
-let nextUnscopedImageUploadTargetId = 0;
 const imageUploadRequestsByTarget = new Map<
   string,
   { latestId: number; pendingIds: Set<number> }
@@ -105,11 +104,6 @@ function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
-// guard:allow-raw-color — fixed light checkerboard tile keeps transparency visible.
-const CHECKER_A = "#e5e5e5";
-// guard:allow-raw-color — fixed light checkerboard tile keeps transparency visible.
-const CHECKER_B = "#ffffff";
-const CHECKERBOARD_IMAGE = `conic-gradient(${CHECKER_A} 25%, ${CHECKER_B} 0 50%, ${CHECKER_A} 0 75%, ${CHECKER_B} 0)`;
 const FIT_MARKER_RE =
   /\/\*\s*agent-native-image-fit:(fill|fit|crop|tile)\s*\*\//i;
 
@@ -309,22 +303,15 @@ export function ImageFillControls({
   useEffect(() => {
     if (canUploadImages) setStorageSetupOpen(false);
   }, [canUploadImages]);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [storageSetupOpen, setStorageSetupOpen] = useState(false);
-  const [urlDraft, setUrlDraft] = useState(value.url);
-  const urlDraftRef = useRef(value.url);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
-  const [focused, setFocused] = useState(false);
   const latestValueRef = useRef(value);
   const latestOnChangeRef = useRef(onChange);
   const latestUploadTargetKeyRef = useRef(uploadTargetKey);
   const activeUploadRequestIdRef = useRef(0);
-  const fallbackUploadTargetKeyRef = useRef<string | null>(null);
+  const fallbackUploadTargetKey = useId();
   const unmountedRef = useRef(false);
-  if (!fallbackUploadTargetKeyRef.current) {
-    fallbackUploadTargetKeyRef.current = `unscoped-image-upload-${++nextUnscopedImageUploadTargetId}`;
-  }
   latestValueRef.current = value;
   latestOnChangeRef.current = onChange;
   latestUploadTargetKeyRef.current = uploadTargetKey;
@@ -336,31 +323,26 @@ export function ImageFillControls({
     };
   }, []);
 
-  useEffect(() => {
-    if (focused) return;
-    urlDraftRef.current = value.url;
-    setUrlDraft(value.url);
-  }, [focused, value.url]);
+  const currentUploadTargetKey = () =>
+    latestUploadTargetKeyRef.current ?? fallbackUploadTargetKey;
 
-  const commitUrl = () => {
-    const url = urlDraftRef.current.trim();
-    if (url === value.url) return;
-    onChange({ ...value, url });
+  const changeImageSource = (next: ImageFillValue) => {
+    imageUploadRequestsByTarget.delete(currentUploadTargetKey());
+    setUploadingImage(false);
+    setUploadError(null);
+    onChange(next);
   };
 
-  const requestImageUpload = () => {
-    if (disabled || uploadingImage) return;
-    if (canUploadImages) fileInputRef.current?.click();
-    else setStorageSetupOpen(true);
+  const requestImageUpload = (event: MouseEvent<HTMLButtonElement>) => {
+    if (canUploadImages) return;
+    event.preventDefault();
+    setStorageSetupOpen(true);
   };
 
-  const handleFilePick = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
+  const handleFiles = async (files: File[]) => {
+    const file = files[0];
     if (!file || !canUploadImages) return;
-    input.value = "";
-    const uploadTargetKey =
-      latestUploadTargetKeyRef.current ?? fallbackUploadTargetKeyRef.current!;
+    const uploadTargetKey = currentUploadTargetKey();
     const uploadRequestId = beginImageUpload(uploadTargetKey);
     activeUploadRequestIdRef.current = uploadRequestId;
     const onChangeAtStart = latestOnChangeRef.current;
@@ -368,15 +350,16 @@ export function ImageFillControls({
     const isCurrentLocalUpload = () =>
       !unmountedRef.current &&
       activeUploadRequestIdRef.current === uploadRequestId &&
-      (latestUploadTargetKeyRef.current ??
-        fallbackUploadTargetKeyRef.current) === uploadTargetKey;
+      currentUploadTargetKey() === uploadTargetKey;
     const reportFailure = (message: string) => {
       if (!isLatestImageUpload(uploadTargetKey, uploadRequestId)) return;
       if (isCurrentLocalUpload()) {
         setUploadError(message);
         return;
       }
-      toast.error(t("designEditor.import.errors.uploadFailed"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.import.errors.uploadFailed"),
         description: message,
       });
     };
@@ -397,10 +380,6 @@ export function ImageFillControls({
           const value = canUseLatestTargetState
             ? latestValueRef.current
             : valueAtStart;
-          if (canUseLatestTargetState) {
-            urlDraftRef.current = result.url;
-            setUrlDraft(result.url);
-          }
           onChange(
             { ...value, url: result.url },
             { requirePersistedSourceAcceptance: true },
@@ -425,117 +404,72 @@ export function ImageFillControls({
   };
 
   return (
-    <div className={cn("space-y-2 px-3 py-3", className)}>
-      <div
-        className="relative h-40 w-full overflow-hidden rounded-md border border-border/60"
-        style={{
-          backgroundImage: value.url
-            ? `url("${escapeForQuotedUrl(value.url.trim())}")`
-            : CHECKERBOARD_IMAGE,
-          backgroundColor: value.url ? undefined : CHECKER_B,
-          backgroundSize: value.url
-            ? value.fit === "fit"
-              ? "contain"
-              : value.fit === "tile"
-                ? "auto"
-                : "cover"
-            : "8px 8px",
-          backgroundRepeat: value.fit === "tile" ? "repeat" : "no-repeat",
-          backgroundPosition: value.fit === "tile" ? "top left" : "center",
-        }}
-      >
-        {value.url && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                aria-label={"Remove image" /* i18n-ignore */}
-                disabled={disabled}
-                onClick={() => {
-                  setUrlDraft("");
-                  onChange({ ...value, url: "" });
-                }}
-                className="absolute right-1 top-1 flex size-5 items-center justify-center rounded bg-black/50 text-white hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <IconX className="size-3" />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent>{"Remove image" /* i18n-ignore */}</TooltipContent>
-          </Tooltip>
-        )}
-      </div>
-
-      <Input
-        value={urlDraft}
-        disabled={disabled}
-        placeholder={"Image URL" /* i18n-ignore */}
-        aria-label={"Image URL" /* i18n-ignore */}
-        spellCheck={false}
-        className="h-6 min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 !text-[11px] md:!text-[11px]"
-        onChange={(event) => {
-          urlDraftRef.current = event.target.value;
-          setUrlDraft(event.target.value);
-        }}
-        onFocus={() => setFocused(true)}
-        onBlur={() => {
-          setFocused(false);
-          commitUrl();
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            commitUrl();
-            event.currentTarget.blur();
-          }
-        }}
-      />
-
-      <div className="grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          disabled={disabled || uploadingImage}
-          onClick={requestImageUpload}
-          className="h-6 min-w-0 rounded-md border-[var(--design-editor-control-border)] px-2 !text-[11px] font-normal shadow-none"
-        >
-          {t("editPanel.colorPicker.chooseImage")}
-        </Button>
-        <Select
-          value={value.fit}
-          onValueChange={(v) =>
-            onChange(
-              mergeImageFitDraft(value, urlDraftRef.current, v as ImageFitMode),
-            )
-          }
-          disabled={disabled}
-        >
-          <SelectTrigger
-            aria-label={"Fill" /* i18n-ignore image fit selector */}
-            className="h-6 w-full rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 !text-[11px] shadow-none focus:ring-0 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-ring [&>svg]:size-3 [&>svg]:shrink-0"
+    <PaintPickerImagePane
+      {...(className && { className })}
+      footer={
+        <>
+          <Select
+            value={value.fit}
+            items={FIT_MODES.map(({ mode, label }) => ({ value: mode, label }))}
+            aria-label={"Fill"}
+            onValueChange={(v) => {
+              if (v === null) return;
+              onChange(mergeImageFitDraft(value, value.url, v as ImageFitMode));
+            }}
+            disabled={disabled}
           >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="!text-[11px]">
-            {FIT_MODES.map(({ mode, label }) => (
-              <SelectItem key={mode} value={mode} className="!text-[11px]">
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        disabled={!canUploadImages}
-        onChange={handleFilePick}
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <InspectorSelectPopup>
+              {FIT_MODES.map(({ mode, label }) => (
+                <SelectItem key={mode} value={mode}>
+                  {label}
+                </SelectItem>
+              ))}
+            </InspectorSelectPopup>
+          </Select>
+          {value.url && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    color="gray"
+                    aria-label={"Remove image"}
+                    disabled={disabled}
+                    onClick={() => changeImageSource({ ...value, url: "" })}
+                  />
+                }
+              >
+                <Cross2Icon />
+              </TooltipTrigger>
+              <TooltipPopup>{"Remove image"}</TooltipPopup>
+            </Tooltip>
+          )}
+        </>
+      }
+    >
+      <ImagePanel
+        src={value.url ? value.url.trim() : undefined}
+        fit={
+          value.fit === "fit" ? "fit" : value.fit === "tile" ? "tile" : "fill"
+        }
+        loading={uploadingImage}
+        disabled={disabled}
+        labels={{
+          name: t("editPanel.labels.image"),
+          upload: t("editPanel.colorPicker.chooseImage"),
+        }}
+        onUploadClick={requestImageUpload}
+        makeDisabled
+        onFiles={(files) => void handleFiles(files)}
       />
       {uploadError && (
-        <p className="text-[10px] leading-snug text-destructive">
-          {uploadError}
-        </p>
+        <Callout role="alert" color="warning">
+          <CalloutText>{uploadError}</CalloutText>
+        </Callout>
       )}
 
       <FileStorageSetupPopover
@@ -552,6 +486,6 @@ export function ImageFillControls({
             }
           : { status: "missing" as const })}
       />
-    </div>
+    </PaintPickerImagePane>
   );
 }

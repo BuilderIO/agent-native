@@ -45,12 +45,17 @@ function Live(props: GridSizePickerProps) {
         onOpenSettings={() => setSettings((count) => count + 1)}
       />
       <code className="text-xs text-fg-muted">
-        grid-template-columns: repeat({value.columns}, 1fr);{" "}
+        grid-template-columns: repeat({value.columns}, 1fr);
+        <br />
         {value.rows === "auto"
           ? "grid-auto-rows: auto;"
           : `grid-template-rows: repeat(${value.rows}, 1fr);`}{" "}
-        settings opened {settings}×
       </code>
+      {settings > 0 && (
+        <output className="text-xs text-fg-muted">
+          Settings opened {settings}×
+        </output>
+      )}
     </div>
   );
 }
@@ -62,9 +67,19 @@ export const Playground: Story = {
 
 /** Open: the fields, the matrix to size by pointer or arrow keys, the readout. */
 export const Open: Story = {
-  render: (args) => <Live {...args} />,
-  play: async ({ canvas, userEvent }) => {
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "480px" } },
+  },
+  render: (args) => <GridSizePicker {...args} />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "4 × Auto" }));
+    await waitFor(() =>
+      expect(
+        within(canvasElement.ownerDocument.body).getByRole("grid", {
+          name: "Columns and rows",
+        }),
+      ).toBeVisible(),
+    );
   },
 };
 
@@ -73,14 +88,14 @@ export const Variants: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
       {gridSizePickerProps.variant.values.map((variant) => (
-        <div key={variant} className="flex items-start gap-3">
+        <div key={variant} className="flex flex-wrap items-start gap-3">
           {COLORS.map((color) => (
-            <GridSizePicker
-              key={color}
-              {...args}
-              variant={variant}
-              color={color}
-            />
+            <div key={color} className="grid justify-items-start gap-1">
+              <GridSizePicker {...args} variant={variant} color={color} />
+              <span className="text-xs text-fg-muted">
+                {variant} {color}
+              </span>
+            </div>
           ))}
         </div>
       ))}

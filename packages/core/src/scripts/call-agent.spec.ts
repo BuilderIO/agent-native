@@ -367,6 +367,53 @@ describe("call-agent action", () => {
     });
   });
 
+  it("says a refused shared integration account can't reach it, without reconnect advice", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "service",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({
+      errorCode: "a2a_auth_rejected",
+      message: expect.stringContaining("HTTP 403"),
+    });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("shared integration account");
+    expect(message).toContain("can't reach this in Slides from here");
+    expect(message).toContain("Don't ask them to reconnect anything.");
+    expect(message).not.toContain("A2A authentication configuration");
+  });
+
+  it("keeps the peer auth diagnosis when the caller acts as the person", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "user",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({ errorCode: "a2a_auth_rejected" });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("A2A authentication configuration");
+    expect(message).not.toContain("shared integration account");
+  });
+
   it("explains a missing workspace domain when it causes peer auth rejection", async () => {
     getOrgDomainMock.mockResolvedValueOnce(null);
     callAgentMock.mockRejectedValueOnce(

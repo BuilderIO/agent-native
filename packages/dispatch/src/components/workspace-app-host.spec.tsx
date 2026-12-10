@@ -43,6 +43,7 @@ const clientState = vi.hoisted(() => {
     suppressFrameLoad: false,
     theme: "dark" as "dark" | "light",
     workspaceSsoEnabled: false,
+    workspaceSsoFlagLoading: false,
     workspaceSsoMutateAsync,
     sendToAgentChatAndConfirm: vi.fn(),
   };
@@ -95,6 +96,10 @@ vi.mock("@agent-native/toolkit/app/chat/AgentSidebar", () => ({
 
 vi.mock("@agent-native/core/client/feature-flags", () => ({
   useFeatureFlag: () => clientState.workspaceSsoEnabled,
+  useFeatureFlagState: () =>
+    clientState.workspaceSsoFlagLoading
+      ? { status: "loading", enabled: false }
+      : { status: "ready", enabled: clientState.workspaceSsoEnabled },
 }));
 
 vi.mock("@agent-native/core/client/agent-chat", () => ({
@@ -189,6 +194,10 @@ function postGuestReply(port: MessagePort, result: unknown): Promise<void> {
   return handled.promise;
 }
 
+function embedAppRoutes() {
+  window.history.replaceState({}, "", "/?embedded=1");
+}
+
 describe("WorkspaceAppKeepAlive", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -212,9 +221,13 @@ describe("WorkspaceAppKeepAlive", () => {
     clientState.clientSurface = "web";
     clientState.frameLoadHandler = null;
     clientState.suppressFrameLoad = false;
+    clientState.workspaceSsoMutateAsync.mockImplementation(async () => ({
+      startUrl: "about:blank",
+    }));
     clientState.workspaceSsoMutateAsync.mockClear();
     clientState.theme = "dark";
     clientState.workspaceSsoEnabled = false;
+    clientState.workspaceSsoFlagLoading = false;
     clientState.sendToAgentChatAndConfirm.mockReset();
     clientState.sendToAgentChatAndConfirm.mockResolvedValue({
       tabId: "active",
@@ -225,6 +238,7 @@ describe("WorkspaceAppKeepAlive", () => {
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
+    window.history.replaceState({}, "", "/");
     Object.defineProperty(window, "parent", {
       configurable: true,
       value: window,
@@ -237,6 +251,7 @@ describe("WorkspaceAppKeepAlive", () => {
   });
 
   it("keeps visited app frames in the DOM while hiding inactive apps", async () => {
+    embedAppRoutes();
     await act(async () => {
       root.render(<WorkspaceAppKeepAlive activeAppId="mail" />);
       await Promise.resolve();
@@ -423,7 +438,7 @@ describe("WorkspaceAppKeepAlive", () => {
     // Labs 11/5: 0 of 16 action calls returned 200 and the app rendered
     // "Couldn't load content"; the same app framed directly returned 16 of 16).
     // A same-origin app shares the workspace cookie, so it now loads directly.
-    "loads %s directly at its own home path when its registry url is this Dispatch's page",
+    "loads %s directly at its own home path when it shares Dispatch's origin",
     async (id, homePath, expectedPath) => {
       await act(async () => {
         root.render(
@@ -433,7 +448,7 @@ describe("WorkspaceAppKeepAlive", () => {
               name: id,
               path: `/${id}`,
               homePath,
-              url: `${window.location.origin}/dispatch/apps/${id}`,
+              url: `${window.location.origin}/${id}`,
             }}
           />,
         );
@@ -446,7 +461,9 @@ describe("WorkspaceAppKeepAlive", () => {
         document
           .querySelector("[data-chat-first-app-embed-url]")
           ?.getAttribute("data-chat-first-app-embed-url"),
-      ).toBe(`/${id}${expectedPath}`.replace(/\/+$/, ""));
+      ).toBe(
+        `${window.location.origin}/${id}${expectedPath}`.replace(/\/+$/, ""),
+      );
     },
   );
 
@@ -459,7 +476,7 @@ describe("WorkspaceAppKeepAlive", () => {
             name: "Docs",
             path: "/docs",
             homePath: "/home",
-            url: `${window.location.origin}/dispatch/apps/docs`,
+            url: `${window.location.origin}/docs`,
           }}
           initialPath="/settings/integrations/notion"
         />,
@@ -473,10 +490,10 @@ describe("WorkspaceAppKeepAlive", () => {
       document
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/docs/settings/integrations/notion");
+    ).toBe(`${window.location.origin}/docs/settings/integrations/notion`);
   });
 
-  it("never falls back to framing this Dispatch's own page for the app", async () => {
+  it("never falls back to an embed session for a same-origin app", async () => {
     clientState.legacyMutateError = new Error("Embed failed");
     clientState.legacyErrorMutateAsync.mockRejectedValue(
       clientState.legacyMutateError,
@@ -491,7 +508,7 @@ describe("WorkspaceAppKeepAlive", () => {
             name: "Onboarding",
             path: "/onboarding",
             homePath: "/accounts",
-            url: `${window.location.origin}/dispatch/apps/onboarding`,
+            url: `${window.location.origin}/onboarding`,
           }}
         />,
       );
@@ -503,7 +520,7 @@ describe("WorkspaceAppKeepAlive", () => {
       container
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/onboarding/accounts");
+    ).toBe(`${window.location.origin}/onboarding/accounts`);
   });
 
   it("keeps a Dispatch page url on another origin as the app url", async () => {
@@ -589,7 +606,9 @@ describe("WorkspaceAppKeepAlive", () => {
       url: "https://custom.example/custom-sso",
       chrome: "minimal",
     });
-    expect(navigateToTopWindow).toHaveBeenCalledWith("about:blank");
+    expect(navigateToTopWindow).toHaveBeenCalledWith("about:blank", {
+      replace: false,
+    });
     expect(clientState.legacyMutateAsync).not.toHaveBeenCalled();
     expect(container.querySelector("iframe")).toBeNull();
   });
@@ -1294,7 +1313,9 @@ describe("WorkspaceAppKeepAlive", () => {
       await Promise.resolve();
     });
 
-    expect(navigateToTopWindow).toHaveBeenCalledWith("/mail/home");
+    expect(navigateToTopWindow).toHaveBeenCalledWith("/mail/home", {
+      replace: false,
+    });
     expect(clientState.legacyMutateAsync).toHaveBeenCalledWith({
       app: "mail",
       path: "/mail/home",
@@ -1357,6 +1378,7 @@ describe("WorkspaceAppKeepAlive", () => {
   });
 
   it("evicts the oldest inactive app after reaching the keep-alive limit", async () => {
+    embedAppRoutes();
     await act(async () => {
       root.render(<WorkspaceAppKeepAlive activeAppId="mail" />);
       await Promise.resolve();
@@ -1395,14 +1417,87 @@ describe("WorkspaceAppKeepAlive", () => {
     expect(container.querySelectorAll("iframe")).toHaveLength(3);
   });
 
+  it("opens a plain-tab app route at the app's own address instead of embedding it", async () => {
+    const navigateToTopWindow = vi.fn(() => true);
+    clientState.workspaceApps = [
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "https://mail.example.test/mail",
+        status: "ready",
+      },
+    ];
+
+    await act(async () => {
+      root.render(
+        <WorkspaceAppHost
+          appId="mail"
+          initialPath="/threads/42?view=all#top"
+          navigateToTopWindow={navigateToTopWindow}
+        />,
+      );
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(navigateToTopWindow).toHaveBeenCalledWith(
+      "https://mail.example.test/mail/threads/42?view=all#top",
+      { replace: true },
+    );
+    expect(clientState.legacyMutateAsync).not.toHaveBeenCalled();
+    expect(container.querySelector("iframe")).toBeNull();
+  });
+
+  it("waits for the SSO flag before a plain-tab app route leaves Dispatch", async () => {
+    const navigateToTopWindow = vi.fn(() => true);
+    clientState.workspaceSsoFlagLoading = true;
+    clientState.workspaceApps = [
+      {
+        id: "custom-sso",
+        name: "Custom SSO",
+        path: "/custom-sso",
+        url: "https://custom.example/custom-sso",
+        workspaceSso: true,
+        status: "ready",
+      },
+    ];
+    const render = async () => {
+      await act(async () => {
+        root.render(
+          <WorkspaceAppHost
+            appId="custom-sso"
+            navigateToTopWindow={navigateToTopWindow}
+          />,
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+    };
+
+    await render();
+    expect(navigateToTopWindow).not.toHaveBeenCalled();
+
+    clientState.workspaceSsoFlagLoading = false;
+    clientState.workspaceSsoEnabled = true;
+    await render();
+
+    expect(clientState.workspaceSsoMutateAsync).toHaveBeenCalled();
+    expect(navigateToTopWindow).toHaveBeenCalledTimes(1);
+    expect(navigateToTopWindow).toHaveBeenCalledWith("about:blank", {
+      replace: true,
+    });
+  });
+
   it("keeps a same-origin app's deep route through the host, not just the frame", async () => {
+    embedAppRoutes();
     clientState.workspaceApps = [
       {
         id: "docs",
         name: "Docs",
         path: "/docs",
         homePath: "/home",
-        url: `${window.location.origin}/dispatch/apps/docs`,
+        url: `${window.location.origin}/docs`,
         status: "ready",
       },
     ];
@@ -1422,17 +1517,18 @@ describe("WorkspaceAppKeepAlive", () => {
       container
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/docs/settings/integrations/notion");
+    ).toBe(`${window.location.origin}/docs/settings/integrations/notion`);
   });
 
   it("gives the kept-alive pane the deep route it is showing", async () => {
+    embedAppRoutes();
     clientState.workspaceApps = [
       {
         id: "docs",
         name: "Docs",
         path: "/docs",
         homePath: "/home",
-        url: `${window.location.origin}/dispatch/apps/docs`,
+        url: `${window.location.origin}/docs`,
         status: "ready",
       },
     ];
@@ -1451,17 +1547,18 @@ describe("WorkspaceAppKeepAlive", () => {
       container
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/docs/settings/integrations/notion");
+    ).toBe(`${window.location.origin}/docs/settings/integrations/notion`);
   });
 
   it("keeps a neighbour's route when another app becomes active", async () => {
+    embedAppRoutes();
     clientState.workspaceApps = [
       {
         id: "docs",
         name: "Docs",
         path: "/docs",
         homePath: "/home",
-        url: `${window.location.origin}/dispatch/apps/docs`,
+        url: `${window.location.origin}/docs`,
         status: "ready",
       },
       {
@@ -1469,7 +1566,7 @@ describe("WorkspaceAppKeepAlive", () => {
         name: "Mail",
         path: "/mail",
         homePath: "/inbox",
-        url: `${window.location.origin}/dispatch/apps/mail`,
+        url: `${window.location.origin}/mail`,
         status: "ready",
       },
     ];
@@ -1501,7 +1598,9 @@ describe("WorkspaceAppKeepAlive", () => {
           ?.getAttribute("data-chat-first-app-embed-url"),
       ].join("="),
     );
-    expect(urls).toContain("docs=/docs/settings/integrations/notion");
-    expect(urls).toContain("mail=/mail/threads/42");
+    expect(urls).toContain(
+      `docs=${window.location.origin}/docs/settings/integrations/notion`,
+    );
+    expect(urls).toContain(`mail=${window.location.origin}/mail/threads/42`);
   });
 });

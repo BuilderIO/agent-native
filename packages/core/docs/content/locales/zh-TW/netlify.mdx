@@ -224,7 +224,7 @@ Keep-warm **預設為停用**。讓資料庫保持喚醒會阻止它暫停，進
 | `AGENT_NATIVE_DISABLE_KEEP_WARM`            | 即使設定了 `AGENT_NATIVE_ENABLE_KEEP_WARM`，也會停用 keep-warm。為了與舊版設定相容而保留。                                              |
 | `AGENT_NATIVE_KEEP_WARM_SCHEDULE`           | 以 5 段式 cron 運算式變更喚醒的執行頻率，例如 `*/5 * * * *`。預設值是 `* * * * *`，也就是每分鐘一次。無效的 cron 值會**導致建置失敗**。 |
 | `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND` | 略過背景函式的喚醒，仍持續喚醒伺服器函式。喚醒伺服器只是一次請求。喚醒背景函式會啟動一個新的容器，並再次檢查資料庫 schema。             |
-| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | 僅限多應用程式工作區：每個應用程式保持喚醒的伺服器實例數，範圍 1 到 50。預設值為 `1`。超出範圍的值**會使建置失敗**。                    |
+| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | 每個應用程式保持喚醒的伺服器實例數，範圍 1 到 50。預設值為 `1`。超出範圍的值**會使建置失敗**。                                          |
 
 ### 多應用程式工作區 {#netlify-workspace-keep-warm}
 

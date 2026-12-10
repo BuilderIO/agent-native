@@ -1,7 +1,10 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
-export type PageHeaderProps = useRender.ComponentProps<"header">;
+export interface PageHeaderProps extends useRender.ComponentProps<"header"> {
+  /** A 40px bar for panels, with the actions on the same right edge as a section header. */
+  density?: "compact";
+}
 
 /**
  * The bar at the top of a canvas: whatever leads (a SidebarToggle, a back
@@ -10,26 +13,41 @@ export type PageHeaderProps = useRender.ComponentProps<"header">;
  *
  * @import import { PageHeader, PageHeaderTitle, PageHeaderActions } from "@agent-native/toolkit/ui/base-ui/page-header";
  */
-function PageHeader({ render, ...props }: PageHeaderProps) {
+function PageHeader({ render, density, ...props }: PageHeaderProps) {
   return useRender({
     defaultTagName: "header",
     render,
-    props: mergeProps<"header">({ className: "page-header" }, props),
+    props: mergeProps<"header">(
+      {
+        className: density ? "page-header page-header-compact" : "page-header",
+      },
+      props,
+    ),
   });
 }
 
-export type PageHeaderTitleProps = useRender.ComponentProps<"h1">;
+export interface PageHeaderTitleProps extends useRender.ComponentProps<"h1"> {
+  /** Quiet text in the regular weight, for a count or status beside the actions. */
+  tone?: "muted";
+}
 
 /**
  * The page's title, an `h1` by default.
  *
  * @import import { PageHeaderTitle } from "@agent-native/toolkit/ui/base-ui/page-header";
  */
-function PageHeaderTitle({ render, ...props }: PageHeaderTitleProps) {
+function PageHeaderTitle({ render, tone, ...props }: PageHeaderTitleProps) {
   return useRender({
     defaultTagName: "h1",
     render,
-    props: mergeProps<"h1">({ className: "page-header-title" }, props),
+    props: mergeProps<"h1">(
+      {
+        className: tone
+          ? "page-header-title page-header-title-muted"
+          : "page-header-title",
+      },
+      props,
+    ),
   });
 }
 

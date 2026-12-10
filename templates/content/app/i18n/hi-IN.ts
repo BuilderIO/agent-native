@@ -2,6 +2,37 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "उप-आइटम",
+  subItemsParentColumnName: "मूल आइटम",
+  addSubItem: "उप-आइटम जोड़ें",
+  newSubItemTitle: "नए उप-आइटम का शीर्षक",
+  openSubItemsOf: "{{title}} के उप-आइटम दिखाएँ",
+  closeSubItemsOf: "{{title}} के उप-आइटम छिपाएँ",
+  subItemsContextRow: "दिखाया गया क्योंकि एक उप-आइटम मेल खाता है",
+  failedToAddSubItem: "उप-आइटम नहीं जोड़ा जा सका",
+  subItemAddedAtTopLevel: "पंक्ति जोड़ दी गई, लेकिन उप-आइटम के रूप में नहीं",
+  subItemLoop:
+    "किसी पंक्ति को खुद के नीचे या अपने ही किसी उप-आइटम के नीचे नेस्ट नहीं किया जा सकता।",
+  subItemOneParent: "किसी पंक्ति का केवल एक मूल आइटम हो सकता है।",
+  failedToTurnOnSubItems: "उप-आइटम चालू नहीं किए जा सके",
+  searchForAParent: "मूल आइटम खोजें",
+  removeParent: "मूल आइटम हटाएँ",
+  dependencies: "निर्भरताएँ",
+  dependenciesBlockedByColumnName: "द्वारा अवरुद्ध",
+  dependenciesBlockingColumnName: "अवरुद्ध करता है",
+  dependencyLoop:
+    "कोई पंक्ति खुद से अवरुद्ध नहीं हो सकती, न ही ऐसी पंक्ति से जिसे वह पहले से सीधे या दूसरी पंक्तियों के ज़रिए अवरुद्ध करती है।",
+  dependencyRowNotEditable:
+    "आप इनमें से एक पंक्ति संपादित नहीं कर सकते, इसलिए उसका “द्वारा अवरुद्ध” नहीं बदल सकता।",
+  dependencyChanged: "सहेजते समय ये पंक्तियाँ बदल गईं। फिर से कोशिश करें।",
+  failedToTurnOnDependencies: "निर्भरताएँ चालू नहीं की जा सकीं",
+  turnOffDependenciesQuestion: "निर्भरताएँ बंद करें?",
+  turnOffDependenciesDescription:
+    "इससे “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम और उनके सभी लिंक हट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।",
+  turnOff: "बंद करें",
+  failedToTurnOffDependencies: "निर्भरताएँ बंद नहीं की जा सकीं",
+  searchForABlocker: "इन्हें अवरुद्ध करने वाली पंक्ति खोजें",
+  clearBlockedBy: "“द्वारा अवरुद्ध” खाली करें",
   fitToWidth: "चौड़ाई में फ़िट करें",
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
@@ -389,6 +420,8 @@ const database = {
   checksOnly: "केवल जाँच",
   pushed: "पुश किया गया",
   ready: "तैयार",
+  openFullScreen: "पूर्ण स्क्रीन में खोलें",
+  closeFullScreen: "पूर्ण स्क्रीन बंद करें",
   openAsFullPage: "पूरे पेज के रूप में खोलें",
   pick: "और चुनें",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -708,6 +741,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "स्थानीय कार्यशील प्रतियां",
+  workingCopyAdded: "{{time}} जोड़ी गई",
+  workingCopyUnavailable: "कार्यशील प्रति अब उपलब्ध नहीं है",
+  workingCopyMediaUnavailable:
+    "कार्यशील प्रति के पेज में छवियां और मीडिया नहीं जोड़े जा सकते।",
+  workingCopyLocalMediaHidden: "कार्यशील प्रति में स्थानीय मीडिया नहीं दिखाया जाता।",
+  workingCopyBlockHidden: "यह ब्लॉक कार्यशील प्रति में नहीं दिखाया जाता।",
   interruptedPicker:
     "पिछली बार फ़ोल्डर पिकर पूरा नहीं हुआ था, इसलिए इसे इस ब्राउज़र प्रोफ़ाइल में बंद कर दिया गया है। Agent-Native Desktop, Chrome, Edge या किसी अन्य Chromium ब्राउज़र का उपयोग करें।",
   unsupportedElectron:
@@ -770,6 +810,8 @@ const editor = {
     "इस पेज के कुछ विवरण Notion में {{name}} डेटाबेस से आते हैं और यहाँ केवल देखने के लिए हैं।",
   syncedPageSourceUnreadable: "यह पेज कहाँ से आता है, इसकी जाँच नहीं हो सकी।",
   syncedPageCheckAgain: "फिर से कोशिश करें",
+  localFileMissing:
+    "फ़ाइल अब उपलब्ध नहीं है। इसे डिस्क पर ले जाया या हटाया गया है, इसलिए यह पेज संपादित नहीं किया जा सकता।",
   textColor: "टेक्स्ट का रंग",
   resizeColumns: "कॉलम का आकार बदलें",
   backgroundColor: "पृष्ठभूमि का रंग",
@@ -1107,6 +1149,8 @@ const editor = {
     noMatchingPropertyTypes: "कोई मेल खाता संपत्ति प्रकार नहीं",
     typeChangeUnavailable:
       "मौजूदा मानों की सुरक्षा के लिए प्रॉपर्टी का प्रकार नहीं बदला जा सकता।",
+    propertyChangedElsewhere:
+      "यह प्रॉपर्टी कहीं और बदल गई, इसलिए आपका बदलाव सहेजा नहीं गया। अब इसकी नवीनतम सेटिंग्स दिख रही हैं।",
     notMappedToBuilder: "बिल्डर को मैप नहीं किया गया.",
     onlyBlocksPropertyWarning:
       "यह इस ऑब्जेक्ट प्रकार में मौजूद एकमात्र ब्लॉक प्रॉपर्टी है। यह इस प्रकार की सभी वस्तुओं के लिए मुख्य सामग्री (मुख्य भाग) को हटा देगा।",
@@ -1212,6 +1256,12 @@ const editor = {
     collapsibleBlockDescription: "बंधनेवाला ब्लॉक",
     database: "संग्रह",
     databaseDescription: "इस पेज में इनलाइन संग्रह",
+    linkedView: "संग्रह का लिंक किया गया व्यू",
+    linkedViewDescription: "किसी मौजूदा संग्रह को यहाँ उसके अपने टैब के साथ दिखाएँ",
+    linkedViewSearch: "संग्रह खोजें…",
+    linkedViewLoading: "संग्रह लोड हो रहे हैं…",
+    linkedViewLoadFailed: "संग्रह लोड नहीं हो सके",
+    linkedViewEmpty: "कोई संग्रह नहीं मिला",
     collectionInline: "संग्रह — इनलाइन",
     collectionInlineDescription: "इस पेज में एक संग्रह जोड़ें",
     collectionFullPage: "संग्रह — पूरा पेज",
@@ -1319,6 +1369,8 @@ const editor = {
     orgLinkCanView: "आपके संगठन का कोई भी व्यक्ति जिसके पास लिंक है, देख सकता है",
     pin: "पिन करें",
     unpin: "अनपिन करें",
+    fullWidth: "पूरी चौड़ाई",
+    fullWidthUpdateFailed: "पेज की चौड़ाई बदली नहीं जा सकी।",
     printDialogOpened: "प्रिंट संवाद खोला गया",
     printDialogOpenedDescription:
       "निर्यात समाप्त करने के लिए पीडीएफ के रूप में सहेजें चुनें।",
@@ -1520,6 +1572,12 @@ const comments = {
   suggestionRemoveText: "“{{text}}” हटाएँ",
   suggestionAddParagraph: "अनुच्छेद “{{text}}” जोड़ें",
   suggestionRemoveParagraph: "अनुच्छेद “{{text}}” हटाएँ",
+  suggestionFormat: "“{{text}}” को फ़ॉर्मैट करें: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” से फ़ॉर्मैटिंग हटाएँ: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” के बाद लाइन ब्रेक जोड़ें",
+  suggestionRemoveLineBreak: "“{{text}}” के बाद का लाइन ब्रेक हटाएँ",
+  suggestionAddParagraphBreak: "“{{text}}” के बाद पैराग्राफ़ ब्रेक जोड़ें",
+  suggestionRemoveParagraphBreak: "“{{text}}” के बाद का पैराग्राफ़ ब्रेक हटाएँ",
   suggestionDetails: "सुझाव का विवरण",
   proposalEditCount_one: "{{count}} संपादन",
   proposalEditCount_other: "{{count}} संपादन",
@@ -1578,6 +1636,7 @@ const reference = {
 const sidebarPinned = {
   recent: "हाल ही में देखे गए",
   customizeSidebar: "साइडबार अनुकूलित करें",
+  sections: "साइडबार अनुभाग",
   noRecentVisits: "हाल ही में कोई पेज नहीं देखा",
   noPinnedItems: "कोई पिन किया गया आइटम नहीं",
   showMore: "और दिखाएँ",
@@ -1630,6 +1689,11 @@ const exactEnglish = {
     suggestionRejectFailed: "सुझाव अस्वीकार नहीं किया जा सका",
     proposalAcceptFailed: "सुझाव स्वीकार नहीं किए जा सके",
     proposalRejectFailed: "सुझाव अस्वीकार नहीं किए जा सके",
+    suggestionUndoAcceptFailed: "इस सुझाव को स्वीकार करना पूर्ववत नहीं हो सका",
+    suggestionUndoAcceptEdited:
+      "स्वीकार करने के बाद इसके शब्द बदले गए, इसलिए यह स्वीकार ही रहेगा। टेक्स्ट को खुद वापस बदलें।",
+    suggestionUndoAcceptDecidedAgain:
+      "तब से इसे फिर से खोला या स्वीकार किया गया है, इसलिए यह जैसा है वैसा ही रहेगा।",
     suggestionDecisionReverted:
       "यह फिर से लंबित है। उसके बाद आपने जो भी टाइप किया, वह सुरक्षित है।",
     proposalDecisionReverted:
@@ -1762,6 +1826,26 @@ const history = {
   historyGroupGitHub: "GitHub से सिंक किया गया",
   historyGroupOperation: "कार्रवाई",
   historyGroupRestore: "पुनर्स्थापना",
+  historyGroupNamed: "नाम वाला संस्करण",
+  historyAllChanges: "सभी बदलाव",
+  historyCompareIdentical: "यह संस्करण मौजूदा पेज से मेल खाता है।",
+  historyCompareLabel: "इस संस्करण से मौजूदा पेज तक के बदलाव",
+  historyCompareLoadError: "मौजूदा पेज से तुलना नहीं हो सकी।",
+  historyCompareTitle: "शीर्षक",
+  historyCompareWithCurrent: "मौजूदा से तुलना करें",
+  historyNameCurrentVersion: "मौजूदा संस्करण को नाम दें",
+  historyNameVersion: "इस संस्करण को नाम दें",
+  historyNamedVersions: "नाम वाले संस्करण",
+  historyPreview: "पूर्वावलोकन",
+  historyRemoveVersionName: "नाम हटाएँ",
+  historyRenameVersion: "नाम बदलें",
+  historySaveVersionName: "नाम सहेजें",
+  historyVersionNameFailed: "इस संस्करण को नाम नहीं दिया जा सका।",
+  historyVersionNameLabel: "संस्करण का नाम",
+  historyVersionNameRemoved: "नाम हटाया गया।",
+  historyVersionNameTaken: "इस पेज के किसी दूसरे संस्करण का नाम पहले से “{{name}}” है।",
+  historyVersionNamed: "“{{name}}” के रूप में सहेजा गया।",
+  historyViewMode: "दिखाएँ",
   historyGroupUndo: "पूर्ववत",
   historyGroupAgentUndo: "एजेंट द्वारा पूर्ववत",
   historyViewChanges: "बदलाव देखें",
@@ -1964,6 +2048,15 @@ const overrides = {
     labCreativeContext: "क्रिएटिव संदर्भ",
     labCreativeContextDescription:
       "Content में प्रबंधित संदर्भ संदर्भ को कनेक्ट और पुन: उपयोग करें।",
+    labRules: "नियम",
+    labRulesDescription:
+      "जब कोई पंक्ति जोड़ी जाए या कोई दूसरा कॉलम बदले, तो संग्रह का एक कॉलम अपने आप सेट करें।",
+    labSubItems: "उप-आइटम",
+    labSubItemsDescription:
+      "टेबल और लिस्ट व्यू में किसी संग्रह की पंक्तियों को मूल पंक्ति के नीचे नेस्ट करता है, और हर पंक्ति के पेज पर उसके उप-आइटम दिखाता है।",
+    labDependencies: "निर्भरताएँ",
+    labDependenciesDescription:
+      "किसी संग्रह में “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम जोड़ता है, ताकि हर पंक्ति बता सके कि वह किन पंक्तियों का इंतज़ार कर रही है।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",
@@ -1990,6 +2083,9 @@ const overrides = {
     pageMissing: "यह पेज मौजूद नहीं है",
     pageInTrash: "यह पेज ट्रैश में है",
     pageInTrashAskOwner: "मालिक से इसे रीस्टोर करने के लिए कहें।",
+    pageInTrashFileDeleted:
+      "इसकी फ़ाइल हटा दी गई है या फ़ोल्डर से बाहर ले जाई गई है, इसलिए यह पेज ट्रैश में चला गया है। इसे पुनर्स्थापित करने से फ़ाइल दोबारा नहीं बनेगी।",
+    localFileGone: "फ़ाइल अब उपलब्ध नहीं है",
     openTrash: "ट्रैश खोलें",
     goToMyPages: "मेरे पेज पर जाएं",
     noPageDescription: "sidebar से page चुनें या नया बनाएं।",
@@ -2126,6 +2222,7 @@ const overrides = {
     t3NewThread: "नया थ्रेड",
     t3PickedThread: "चुना गया थ्रेड",
     t3LastAnsweredHere: "इस पेज पर पिछली बार इसी ने जवाब दिया",
+    t3AnsweringThisDiscussion: "इस चर्चा में जवाब दे रहा है",
     t3OtherThreads: "हाल के थ्रेड",
     t3NoThreads: "कोई थ्रेड मेल नहीं खाता।",
     t3ThreadsLoadFailed: "थ्रेड दिखाने के लिए T3 Code तक नहीं पहुँच सके।",

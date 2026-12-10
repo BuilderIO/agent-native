@@ -5,7 +5,6 @@ import {
   type ReactNode,
 } from "react";
 
-import { AgentNativeMenuMark } from "@/components/design/editor/AgentNativeMenuMark";
 import { SidebarResizeHandle } from "@/components/design/editor/SidebarResizeHandle";
 import { EditPanel } from "@/components/design/EditPanel";
 
@@ -19,34 +18,39 @@ import {
   snapInspectorDragWidth,
 } from "../inspector-width";
 import { rightInspectorPanelClassName } from "../minimal-inspector";
+import { InteractActionsIsland } from "./interact-actions-island";
 
 export function renderRightRail({
   editorCore,
   editorHistory,
   editorContentAndComponents,
   projectTitleControl,
+  projectMenu,
   minimalUiToggle,
+  minimalPageSwitcher,
   rightSidebarActions,
-  interactFloatingBar,
+  urlScreenBar,
   rightSidebarVisible,
   floatingHeadAllowed,
   leftDrawerCoversCanvas,
   leftInset,
-  commentsPanel,
+  reviewUnreadCount,
   editPanelProps,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorContentAndComponents: EditorContentAndComponents;
   projectTitleControl: ReactElement;
+  projectMenu: ReactElement | null;
   minimalUiToggle: ReactElement | null;
+  minimalPageSwitcher: ReactElement | null;
   rightSidebarActions: ReactElement;
-  interactFloatingBar: ReactElement | null;
+  urlScreenBar: ReactElement | null;
   rightSidebarVisible: boolean;
   floatingHeadAllowed: boolean;
   leftDrawerCoversCanvas: boolean;
   leftInset: number;
-  commentsPanel: ReactElement | null;
+  reviewUnreadCount: number;
   editPanelProps: Omit<
     import("react").ComponentProps<typeof EditPanel>,
     "width"
@@ -62,7 +66,6 @@ export function renderRightRail({
     setFloatingTopChromeHeight,
   } = editorHistory;
   const { uiHidden } = editorContentAndComponents;
-  const showComments = commentsPanel !== null;
   const floatingHeadVisible =
     floatingHeadAllowed &&
     !minimalUi &&
@@ -71,7 +74,19 @@ export function renderRightRail({
     !uiHidden &&
     !leftDrawerCoversCanvas;
   const floatingBarVisible =
-    interactFloatingBar !== null && !minimalUi && !leftDrawerCoversCanvas;
+    urlScreenBar !== null && !minimalUi && !leftDrawerCoversCanvas;
+  const floatingActions =
+    mode === "interact" ? (
+      <InteractActionsIsland
+        label={t("designEditor.columnHead.shareAndPeople")}
+        unreadLabel={t("designEditor.columnHead.unreadComments")}
+        hasUnreadComments={reviewUnreadCount > 0}
+      >
+        {rightSidebarActions}
+      </InteractActionsIsland>
+    ) : (
+      rightSidebarActions
+    );
 
   return (
     <>
@@ -85,7 +100,7 @@ export function renderRightRail({
           {minimalUi ? null : (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 start-0 z-[1] w-px bg-[var(--design-editor-panel-divider-color)]"
+              className="pointer-events-none absolute inset-y-0 start-0 z-[1] w-px bg-line-subtle"
             />
           )}
           <SidebarResizeHandle
@@ -101,14 +116,7 @@ export function renderRightRail({
             onReset={() => setRightSidebarWidth(DEFAULT_INSPECTOR_WIDTH)}
           />
           {rightSidebarActions}
-          {showComments ? (
-            <div
-              data-design-comments-panel
-              className="flex min-h-0 flex-1 flex-col overflow-hidden"
-            >
-              {commentsPanel}
-            </div>
-          ) : mode === "edit" ? (
+          {mode === "edit" ? (
             <div className="min-h-0 flex-1">
               <EditPanel {...editPanelProps} width={rightSidebarWidth} />
             </div>
@@ -126,10 +134,10 @@ export function renderRightRail({
         >
           {floatingBarVisible ? (
             <div
-              data-design-interact-floating
+              data-design-url-screen-slot
               className="pointer-events-none flex min-w-0 flex-1 justify-center"
             >
-              {interactFloatingBar}
+              {urlScreenBar}
             </div>
           ) : (
             <div aria-hidden="true" className="flex-1" />
@@ -137,9 +145,9 @@ export function renderRightRail({
           {floatingHeadVisible ? (
             <div
               data-design-floating-right-head
-              className="pointer-events-auto min-w-0 max-w-[680px] shrink overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] shadow-xl"
+              className="pointer-events-auto min-w-0 max-w-170 shrink overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4"
             >
-              {rightSidebarActions}
+              {floatingActions}
             </div>
           ) : null}
         </FloatingTopChrome>
@@ -150,27 +158,24 @@ export function renderRightRail({
           data-design-minimal-ui
           className="pointer-events-none absolute inset-x-0 top-0 z-[90]"
         >
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 pt-3 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)]">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 pt-3">
             <div
               data-design-minimal-bar="left"
-              className="pointer-events-auto flex h-10 min-w-0 max-w-full items-center overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-1 shadow-xl"
+              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-center md:justify-self-start overflow-hidden rounded-popup border border-line bg-surface-raised p-1 shadow-elevation-4"
             >
-              <AgentNativeMenuMark className="mx-1 size-5 shrink-0 text-foreground dark:text-white" />
-              <div className="min-w-0 flex-1 px-1">{projectTitleControl}</div>
+              {projectMenu}
+              <div className="flex min-w-0 flex-1 flex-col items-start px-1">
+                {projectTitleControl}
+                {minimalPageSwitcher}
+              </div>
               {minimalUiToggle}
-            </div>
-            <div
-              data-design-minimal-bar="interact"
-              className="pointer-events-none order-last col-span-2 flex min-w-0 justify-center md:order-none md:col-span-1"
-            >
-              {interactFloatingBar}
             </div>
             {!rightSidebarVisible || uiHidden ? (
               <div
                 data-design-minimal-bar="right"
-                className="pointer-events-auto min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] shadow-xl md:max-w-[680px]"
+                className="pointer-events-auto min-w-0 max-w-full overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4 md:max-w-170"
               >
-                {rightSidebarActions}
+                {floatingActions}
               </div>
             ) : (
               <div aria-hidden="true" style={{ width: rightSidebarWidth }} />

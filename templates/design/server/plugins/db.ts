@@ -674,6 +674,172 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
       CREATE INDEX IF NOT EXISTS design_version_files_design_hash_idx
         ON design_version_files (design_id, content_hash)`,
   },
+  {
+    version: 53,
+    name: "fig-upload-results",
+    sql: `CREATE TABLE IF NOT EXISTS design_fig_upload_results (
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      owner_email TEXT NOT NULL,
+      upload_id TEXT NOT NULL,
+      result JSONB,
+      expires_at TEXT NOT NULL,
+      PRIMARY KEY (design_id, owner_email, upload_id)
+    );
+    CREATE INDEX IF NOT EXISTS design_fig_upload_results_expiry ON design_fig_upload_results (expires_at)`,
+  },
+  {
+    version: 54,
+    name: "design-archived-at",
+    sql: `ALTER TABLE designs ADD COLUMN IF NOT EXISTS archived_at TEXT`,
+  },
+  {
+    version: 55,
+    name: "design-pages",
+    sql: `CREATE TABLE IF NOT EXISTS design_pages (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      position INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT,
+      updated_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS design_pages_design_position_idx ON design_pages (design_id, position);
+    ALTER TABLE design_files ADD COLUMN IF NOT EXISTS page_id TEXT`,
+  },
+  {
+    version: 56,
+    name: "design-spotlights",
+    sql: `CREATE TABLE IF NOT EXISTS design_spotlights (
+      design_id TEXT PRIMARY KEY REFERENCES designs(id) ON DELETE CASCADE,
+      spotlighter_email TEXT NOT NULL,
+      spotlighter_name TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      countdown_seconds INTEGER NOT NULL,
+      expires_at TEXT NOT NULL
+    )`,
+  },
+  {
+    version: 57,
+    name: "design-viewers",
+    sql: `CREATE TABLE IF NOT EXISTS design_viewers (
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      viewer_email TEXT NOT NULL,
+      viewer_name TEXT NOT NULL,
+      avatar_url TEXT,
+      color TEXT,
+      last_viewed_at TEXT NOT NULL,
+      PRIMARY KEY (design_id, viewer_email)
+    );
+    CREATE INDEX IF NOT EXISTS design_viewers_design_viewed_idx ON design_viewers (design_id, last_viewed_at)`,
+  },
+  {
+    version: 58,
+    name: "design-spotlight-requests",
+    sql: `CREATE TABLE IF NOT EXISTS design_spotlight_responses (
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      spotlight_started_at TEXT NOT NULL,
+      viewer_email TEXT NOT NULL,
+      response TEXT NOT NULL,
+      responded_at TEXT NOT NULL,
+      PRIMARY KEY (design_id, spotlight_started_at, viewer_email)
+    );
+    CREATE TABLE IF NOT EXISTS design_spotlight_takeovers (
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      requester_email TEXT NOT NULL,
+      requester_name TEXT NOT NULL,
+      requested_at TEXT NOT NULL,
+      PRIMARY KEY (design_id, requester_email)
+    )`,
+  },
+  {
+    version: 59,
+    name: "design-app-runs",
+    sql: `CREATE TABLE IF NOT EXISTS design_app_runs (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      requested_by TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      finished_at TEXT,
+      outcome TEXT NOT NULL,
+      summary TEXT,
+      changed_files JSONB,
+      build_batch_id TEXT
+    );
+    CREATE INDEX IF NOT EXISTS design_app_runs_design_idx ON design_app_runs (design_id, started_at)`,
+  },
+  {
+    version: 60,
+    name: "design-frame-captures",
+    sql: `CREATE TABLE IF NOT EXISTS design_frame_captures (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      frame_id TEXT NOT NULL,
+      html TEXT NOT NULL,
+      elements JSONB NOT NULL,
+      location JSONB NOT NULL,
+      scope JSONB NOT NULL,
+      captured_at TEXT NOT NULL,
+      captured_after_run_id TEXT,
+      captured_by TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS design_frame_captures_frame_idx ON design_frame_captures (design_id, frame_id, captured_at)`,
+  },
+  {
+    version: 61,
+    name: "design-fusion-edits-build-log",
+    sql: `ALTER TABLE design_fusion_edits ADD COLUMN IF NOT EXISTS frame_id TEXT;
+    ALTER TABLE design_fusion_edits ADD COLUMN IF NOT EXISTS change TEXT`,
+  },
+  {
+    version: 62,
+    name: "design-app-runs-undoes-run",
+    sql: `ALTER TABLE design_app_runs ADD COLUMN IF NOT EXISTS undoes_run_id TEXT`,
+  },
+  {
+    version: 63,
+    name: "design-app-previews",
+    sql: `CREATE TABLE IF NOT EXISTS design_app_previews (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      project_id TEXT NOT NULL,
+      branch_name TEXT NOT NULL,
+      branch_id TEXT NOT NULL,
+      commit_hash TEXT NOT NULL,
+      created_by TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS design_app_previews_design_idx ON design_app_previews (design_id, created_at)`,
+  },
+  {
+    version: 64,
+    name: "design-app-runs-one-running-build",
+    sql: `CREATE UNIQUE INDEX IF NOT EXISTS design_app_runs_one_running_build ON design_app_runs (design_id) WHERE kind = 'build' AND outcome = 'running'`,
+  },
+  {
+    version: 65,
+    name: "design-credit-metering",
+    sql: `CREATE TABLE IF NOT EXISTS design_credit_readings (
+      owner_email TEXT NOT NULL,
+      project_id TEXT NOT NULL,
+      branch_name TEXT NOT NULL,
+      credits_read DOUBLE PRECISION NOT NULL DEFAULT 0,
+      PRIMARY KEY (project_id, branch_name)
+    );
+    CREATE TABLE IF NOT EXISTS design_credit_usage (
+      owner_email TEXT NOT NULL,
+      org_id TEXT NOT NULL DEFAULT '',
+      day TEXT NOT NULL,
+      credits DOUBLE PRECISION NOT NULL DEFAULT 0,
+      PRIMARY KEY (owner_email, org_id, day)
+    );
+    CREATE INDEX IF NOT EXISTS design_credit_usage_org_day_idx ON design_credit_usage (org_id, day);
+    CREATE TABLE IF NOT EXISTS an_studio_apps (
+      design_id TEXT PRIMARY KEY REFERENCES designs (id) ON DELETE CASCADE,
+      owner_email TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS an_studio_apps_owner_idx ON an_studio_apps (owner_email)`,
+  },
 ];
 
 export const designVisualEditPendingBigintRevisionMigration =

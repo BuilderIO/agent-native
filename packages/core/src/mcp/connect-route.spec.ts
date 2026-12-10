@@ -578,6 +578,13 @@ describe("handleMcpConnect", () => {
         '<details id="staticTokenMint" class="connections static-token-mint">',
       );
       expect(body).toContain('class="flow-terminal"');
+      const flowMark = body.match(
+        /<svg class="flow-mark"[^>]*>[\s\S]*?<\/svg>/,
+      )?.[0];
+      expect(flowMark?.match(/fill="currentColor"/g)).toEqual([
+        'fill="currentColor"',
+        'fill="currentColor"',
+      ]);
       expect(body).not.toContain("&lt;/&gt;");
       expect(body).not.toContain("connectionsEl.open = true");
       // The page never embeds a token.
@@ -662,7 +669,9 @@ describe("handleMcpConnect", () => {
       getSessionMock.mockResolvedValue({ email: "u@example.com" });
       const res = await handleMcpConnect(ev({ acceptLanguage: "es-ES" }), "/");
       const body = await res.text();
-      expect(body).toContain("Haz clic en Añadir a Claude.");
+      expect(body).toContain(
+        "Selecciona Añadir a Claude para abrir Connectors.",
+      );
       expect(body).not.toContain("Click Add to Claude.");
       expect(body).toContain("Tu URL de MCP");
       expect(body).toContain("Conexiones existentes");
@@ -705,7 +714,9 @@ describe("handleMcpConnect", () => {
         "/",
       );
       const body = await res.text();
-      expect(body).toContain("Haz clic en Añadir a Claude.");
+      expect(body).toContain(
+        "Selecciona Añadir a Claude para abrir Connectors.",
+      );
       expect(body).not.toContain("Click Add to Claude.");
       expect(body).toContain('<html lang="es-ES" dir="ltr">');
     });

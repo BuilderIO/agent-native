@@ -30,7 +30,7 @@ export function MentionChip({
     <span
       {...props}
       className={cn(
-        "mx-1 inline-flex max-w-[200px] items-center h-5 gap-1 rounded-[var(--agent-kit-radius-xs,0.25rem)] border border-border bg-muted/50 px-2 text-xs leading-4 font-medium text-foreground align-middle",
+        "mx-1 inline-flex max-w-[200px] items-center h-5 gap-1 rounded-control border border-line bg-fill-neutral px-2 text-xs leading-4 font-medium text-fg align-middle",
         className,
       )}
     >

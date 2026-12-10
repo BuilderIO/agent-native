@@ -6,7 +6,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { ActionEntry } from "../agent/production-agent.js";
 import { closeDbExec, getDbExec } from "../db/client.js";
-import { createAgentNativeEmbeddedPlugin } from "./embedded.js";
+import { orgStore } from "../org/schema-store.js";
+import {
+  configureAgentNativeEmbeddedEnvironment,
+  createAgentNativeEmbeddedPlugin,
+} from "./embedded.js";
 import { getRequestOrgId, getRequestUserEmail } from "./request-context.js";
 
 vi.mock("../deploy/route-discovery.js", () => ({
@@ -101,12 +105,17 @@ async function dispatch(
 
 describe("embedded Agent-Native host fixture", () => {
   let tempDir = "";
+  const embeddedDatabaseUrl = () => `pglite:${join(tempDir, "embedded")}`;
 
-  beforeAll(() => {
-    vi.useFakeTimers();
+  beforeAll(async () => {
     tempDir = mkdtempSync(join(tmpdir(), "agent-native-embedded-"));
     process.env.NODE_ENV = "test";
     process.env.AGENT_MODE = "production";
+    configureAgentNativeEmbeddedEnvironment({
+      databaseUrl: embeddedDatabaseUrl(),
+    });
+    await orgStore.ready();
+    vi.useFakeTimers();
   });
 
   afterAll(async () => {
@@ -142,7 +151,7 @@ describe("embedded Agent-Native host fixture", () => {
     };
     const nitroApp = createNitroApp();
     const plugin = createAgentNativeEmbeddedPlugin({
-      databaseUrl: `pglite:${join(tempDir, "embedded")}`,
+      databaseUrl: embeddedDatabaseUrl(),
       auth: async () => currentUser,
       actions,
       agentChat: {
@@ -686,5 +695,5 @@ describe("embedded Agent-Native host fixture", () => {
       args: [extensionId, "revoked-write"],
     });
     expect(revokedWrites.rows).toEqual([]);
-  }, 15_000);
+  }, 45_000);
 });

@@ -11,6 +11,7 @@ import { type TweakSelections } from "@shared/resolve-tweaks";
 import { viewportSizeFromFrameGeometry } from "./data-operations";
 import { frameGeometryEquals } from "./geometry-persistence";
 import type { GeometryHistoryEntry } from "./history";
+import type { AlignableRect, NodePositionPatch } from "./layout-operations";
 import type { DesignData } from "./types";
 
 export function isDesignData(
@@ -39,11 +40,6 @@ export function buildAuthoritativeTweakSelections(
       persistedSelections[tweak.id] !== undefined
         ? persistedSelections[tweak.id]
         : tweak.defaultValue;
-  }
-  for (const [key, value] of Object.entries(persistedSelections)) {
-    if (/^--[-_a-zA-Z0-9]+$/.test(key)) {
-      selections[key] = value;
-    }
   }
   return selections;
 }
@@ -91,6 +87,23 @@ export function cloneCanvasFrameGeometry(
       { ...geometry },
     ]),
   );
+}
+
+export function moveFramesToRectPositions(
+  before: CanvasFrameGeometryById,
+  rects: ReadonlyArray<AlignableRect & { frame: { x: number; y: number } }>,
+  positions: ReadonlyMap<string, NodePositionPatch>,
+): CanvasFrameGeometryById {
+  const after = cloneCanvasFrameGeometry(before);
+  for (const rect of rects) {
+    const position = positions.get(rect.id);
+    if (!position) continue;
+    const next = { ...after[rect.id] };
+    if (position.x !== undefined) next.x = rect.frame.x + position.x - rect.x;
+    if (position.y !== undefined) next.y = rect.frame.y + position.y - rect.y;
+    after[rect.id] = next;
+  }
+  return after;
 }
 
 export function staleGeometryFrameIds(

@@ -141,8 +141,10 @@ async function drawWithTool(
   size: { width: number; height: number },
 ) {
   await selectTool(page, tool);
+  const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
-    page.locator(`[data-design-bottom-toolbar] button[aria-label="${tool}"]`),
+    toolbar.getByRole("button", { name: tool, exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
@@ -200,11 +202,9 @@ function inspectorSection(page: Page, title: RegExp) {
 }
 
 async function chooseWidthMenuItem(page: Page, item: RegExp) {
-  await page
-    .locator('button[aria-label*="sizing mode" i], button[aria-label^="W "]')
-    .first()
-    .click();
-  await page.getByRole("menuitem", { name: item }).click();
+  // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+  await page.getByRole("combobox", { name: "W size in pixels" }).click();
+  await page.getByRole("option", { name: item }).click();
 }
 
 test.describe("interaction: responsive card with auto layout and constraints", () => {
@@ -554,30 +554,5 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     ).toBe(true);
   });
 
-  test("Cmd+Opt+K turns the clicked frame into a main component and changes nothing else", async ({
-    app,
-    page,
-  }) => {
-    const id = await app.seed(CARD_SCREEN);
-    await app.open(id);
-    await app.zoomToFit();
-    const before = await app.savedNodes(id);
-    const card = await app.designRect("card");
-    const padding = await app.pagePoint(card.x + 6, card.y + 6);
-    await page.mouse.click(padding.x, padding.y);
-    await expect.poll(() => app.selectedLayers()).toEqual(["card"]);
-
-    await page.keyboard.press(`${MOD}+Alt+k`);
-    await app.settled();
-
-    const after = await app.savedNodes(id);
-    const { "data-agent-native-component-id": componentId, ...attrs } =
-      after.get("card")!.attrs;
-    expect(componentId).toMatch(/^[\w-]{8,}$/);
-    expect(attrs).toEqual({
-      ...before.get("card")!.attrs,
-      "data-agent-native-component": "Card",
-    });
-    expectOnlyChanged(before, after, ["card"]);
-  });
+  // oracle-change: removed "Cmd+Opt+K turns the clicked frame into a main component and ", owned by interaction-walkthrough-1 "Cmd+Alt+K annotates the selection as a component", which runs the same gesture with a stricter component-id check
 });

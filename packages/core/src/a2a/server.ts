@@ -41,6 +41,7 @@ import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { publicFrameworkPath } from "../server/framework-route-prefix.js";
 import { readBody } from "../server/h3-helpers.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import { hasSameOriginBrowserEvidence } from "../server/request-origin.js";
 import type { AgentProfileMetadata } from "../shared/agent-profile.js";
 import { generateAgentCard } from "./agent-card.js";
@@ -52,6 +53,11 @@ import {
   isTrustedLocalRequest,
   UNSIGNED_REMOTE_REQUEST_REFUSED,
 } from "./auth-policy.js";
+import {
+  A2A_CHANNEL_REQUESTER_CLAIM,
+  isChannelAccountEmail,
+  normalizeChannelRequesterEmail,
+} from "./channel-requester.js";
 import { handleJsonRpcH3, processA2ATaskFromQueue } from "./handlers.js";
 import {
   A2A_ORG_MEMBER_DELEGATION_TYPE,
@@ -110,6 +116,11 @@ export interface A2ATokenPayload {
   orgDomain: string | null;
   orgId?: string;
   identityAssurance?: "user" | "organization" | "org-member";
+  /**
+   * Who tagged the chat bot, on a user assertion for the channel's shared
+   * account bound to an org. Unchecked until the receiver confirms membership.
+   */
+  channelRequester?: string;
   claims?: jose.JWTPayload;
 }
 
@@ -158,6 +169,10 @@ function identityPayload(
           : { org_domain: undefined }),
       }
     : payload;
+  const channelRequester =
+    verifiedOrganization && !identityAssurance && isChannelAccountEmail(email)
+      ? normalizeChannelRequesterEmail(payload[A2A_CHANNEL_REQUESTER_CLAIM])
+      : null;
   return {
     email,
     orgDomain:
@@ -167,6 +182,7 @@ function identityPayload(
       ? { identityAssurance: "organization" as const }
       : {}),
     ...(identityAssurance ? { identityAssurance } : {}),
+    ...(channelRequester ? { channelRequester } : {}),
     ...(audienceOptions?.includeClaims ? { claims } : {}),
   };
 }
@@ -839,6 +855,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a/approvals`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       const approvalId = (event.path || "")
         .split("?")[0]
         .replace(/^\//, "")
@@ -1021,6 +1038,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a/_process-task`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       if (getMethod(event) !== "POST") {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
@@ -1070,6 +1088,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       if (getMethod(event) !== "POST") {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
@@ -1084,6 +1103,7 @@ export function mountA2A(
       let verifiedOrgDomain: string | null = null;
       let verifiedOrgId: string | undefined;
       let verifiedOrgFromSoleMembership = false;
+      let verifiedChannelRequester: string | undefined;
       let verifiedIdentityAssurance:
         | "user"
         | "organization"
@@ -1188,6 +1208,40 @@ export function mountA2A(
             };
           }
         }
+
+        if (
+          tokenPayload.channelRequester &&
+          verifiedIdentityAssurance === "user" &&
+          verifiedOrgId &&
+          isChannelAccountEmail(verifiedCallerEmail)
+        ) {
+          try {
+            const { isOrgMemberForA2A } = await import("../org/membership.js");
+            if (
+              await isOrgMemberForA2A(
+                verifiedOrgId,
+                tokenPayload.channelRequester,
+                event,
+              )
+            ) {
+              verifiedChannelRequester = tokenPayload.channelRequester;
+            }
+          } catch (error) {
+            console.error(
+              "[a2a] channel requester membership check failed:",
+              error,
+            );
+            setResponseStatus(event, 503);
+            return {
+              jsonrpc: "2.0",
+              id: null,
+              error: {
+                code: -32003,
+                message: "A2A identity verification is temporarily unavailable",
+              },
+            };
+          }
+        }
       }
 
       if (!bearerTokenVerified && config.apiKeyEnv) {
@@ -1279,6 +1333,12 @@ export function mountA2A(
       }
       if (verifiedOrgFromSoleMembership) {
         event.context.__a2aOrgFromSoleMembership = true;
+      }
+      if (verifiedChannelRequester && verifiedOrgId) {
+        event.context.__a2aChannelMember = {
+          requesterEmail: verifiedChannelRequester,
+          orgId: verifiedOrgId,
+        };
       }
       if (servicePrincipalAllowedActions !== undefined) {
         event.context.__a2aServicePrincipalAllowedActions =

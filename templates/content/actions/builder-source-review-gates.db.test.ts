@@ -1414,7 +1414,7 @@ describe("Builder source review execution gates", () => {
     expect(response.review.rows[0]?.bodyChange).toEqual(body);
   });
 
-  it("gives a revision an unused id when an earlier one with the same payload was sent", async () => {
+  it("gives a revision an unused id, and stops offering the original once a revision is sent", async () => {
     const seeded = await seedBuilderSource({
       sourceTable: BUILDER_CMS_SAFE_WRITE_MODEL,
       changeSetState: "approved",
@@ -1458,12 +1458,16 @@ describe("Builder source review execution gates", () => {
     const first = await prepare();
     if (!first) throw new Error("The first prepare returned no change set.");
     expect(first).not.toBe(seeded.changeSetId);
+    await expect(prepare()).resolves.toBe(`${first}-2`);
+
     await db
       .update(schema.contentDatabaseSourceChangeSets)
       .set({ state: "applied" })
-      .where(eq(schema.contentDatabaseSourceChangeSets.id, first));
+      .where(eq(schema.contentDatabaseSourceChangeSets.id, `${first}-2`));
 
-    await expect(prepare()).resolves.toBe(`${first}-2`);
+    await expect(prepare()).rejects.toThrow(
+      `Requested Builder change-set is not reviewable: ${seeded.changeSetId}.`,
+    );
   });
 
   it("freezes an approved body after a failed dispatched attempt", async () => {

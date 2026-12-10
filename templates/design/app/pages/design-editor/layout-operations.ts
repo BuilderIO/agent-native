@@ -70,17 +70,17 @@ export function computeDistributedPositions(
     axis === "horizontal" ? a.x - b.x : a.y - b.y,
   );
   const first = sorted[0]!;
-  const last = sorted[sorted.length - 1]!;
   const size = (rect: AlignableRect) =>
     axis === "horizontal" ? rect.width : rect.height;
   const start = (rect: AlignableRect) =>
     axis === "horizontal" ? rect.x : rect.y;
-  const totalSpan = start(last) + size(last) - start(first);
+  const spanEnd = Math.max(...sorted.map((rect) => start(rect) + size(rect)));
+  const totalSpan = spanEnd - start(first);
   const totalContentSize = sorted.reduce((sum, rect) => sum + size(rect), 0);
   const gapCount = sorted.length - 1;
   const gap = (totalSpan - totalContentSize) / gapCount;
   let cursor = start(first) + size(first) + gap;
-  for (let index = 1; index < sorted.length - 1; index += 1) {
+  for (let index = 1; index < sorted.length; index += 1) {
     const rect = sorted[index]!;
     const position = Math.round(cursor);
     if (position !== Math.round(start(rect))) {
@@ -179,15 +179,16 @@ export function computeTidyPositions(
         below.x < above.x + above.width && above.x < below.x + below.width,
     );
   const columns = Math.max(1, Math.ceil(Math.sqrt(sorted.length)));
-  const median = (values: number[]): number => {
-    const sortedValues = [...values].sort((a, b) => a - b);
-    const mid = Math.floor(sortedValues.length / 2);
-    return sortedValues.length % 2 === 0
-      ? (sortedValues[mid - 1]! + sortedValues[mid]!) / 2
-      : sortedValues[mid]!;
-  };
-  const cellWidth = median(sorted.map((rect) => rect.width));
-  const cellHeight = median(sorted.map((rect) => rect.height));
+  const columnWidths: number[] = [];
+  const rowHeights: number[] = [];
+  sorted.forEach((rect, index) => {
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    columnWidths[column] = Math.max(columnWidths[column] ?? 0, rect.width);
+    rowHeights[row] = Math.max(rowHeights[row] ?? 0, rect.height);
+  });
+  const trackOffset = (sizes: number[], track: number) =>
+    sizes.slice(0, track).reduce((sum, size) => sum + size + gap, 0);
   const gapsFound = singleColumn
     ? neighbourPairs(sorted).map(
         ([above, below]) => below.y - (above.y + above.height),
@@ -198,7 +199,13 @@ export function computeTidyPositions(
         ),
       );
   const positiveGaps = gapsFound.filter((gap) => gap > 0);
-  const gap = positiveGaps.length > 0 ? Math.max(...positiveGaps) : 24;
+  const tightestGrid = rows.length > 1 && !singleColumn;
+  const gap =
+    positiveGaps.length > 0
+      ? tightestGrid
+        ? Math.min(...positiveGaps)
+        : Math.max(...positiveGaps)
+      : 24;
   const originX = Math.min(...sorted.map((rect) => rect.x));
   const originY = Math.min(...sorted.map((rect) => rect.y));
   let cursor = rows.length === 1 ? originX : originY;
@@ -214,9 +221,9 @@ export function computeTidyPositions(
       y = Math.round(cursor);
       cursor += rect.height + gap;
     } else {
-      x = Math.round(originX + (index % columns) * (cellWidth + gap));
+      x = Math.round(originX + trackOffset(columnWidths, index % columns));
       y = Math.round(
-        originY + Math.floor(index / columns) * (cellHeight + gap),
+        originY + trackOffset(rowHeights, Math.floor(index / columns)),
       );
     }
     if (x !== Math.round(rect.x) || y !== Math.round(rect.y)) {
@@ -276,6 +283,8 @@ export type AlignNodeLayout =
       parent: AutoLayoutParent;
       /** Stretched across the parent's cross axis, so cross alignment is a no-op. */
       fillsCrossAxis: boolean;
+      alignSelf?: string;
+      justifySelf?: string;
     }
   /** A shape inside an editable SVG, moved by its CSS `translate`. */
   | { kind: "svg-shape"; offset: SvgShapeOffset }
@@ -517,26 +526,32 @@ export function planSharedMoves(
 
 // `normal` packs justify-content at the start but stretches align-items and
 // justify-items, so it only equals flex-start for justify-content.
-function normalizeFlexAlignment(property: string, value: string): string {
+function normalizeFlexAlignment(
+  property: string,
+  value: string,
+  axis: { reversed: boolean; flipped: boolean; horizontal: boolean },
+): string {
   const trimmed = value.trim();
   if (trimmed === "normal") {
     return property === "justify-content" ? "flex-start" : "stretch";
   }
-  if (trimmed === "start" || trimmed === "left") return "flex-start";
-  if (trimmed === "end" || trimmed === "right") return "flex-end";
+  if (trimmed === "start" || trimmed === "end") {
+    return (trimmed === "start") !== axis.reversed ? "flex-start" : "flex-end";
+  }
+  if (trimmed === "left" || trimmed === "right") {
+    const starts = axis.horizontal
+      ? (trimmed === "left") !== axis.flipped
+      : !axis.reversed;
+    return starts ? "flex-start" : "flex-end";
+  }
   return trimmed;
 }
 
-/**
- * A lone auto layout child aligns by changing its frame's alignment:
- * the main axis is `justify-content`, the cross axis `align-items`. Reversed
- * directions, `wrap-reverse`, and right-to-left text flip which value lands on
- * the requested visual edge.
- */
 export function autoLayoutAlignmentPatch(
   parent: AutoLayoutParent,
   edge: DesignHotkeyAlignEdge,
   fillsCrossAxis: boolean,
+  selfAlignment?: { alignSelf?: string; justifySelf?: string },
 ): StylePatch {
   const horizontal = edge === "left" || edge === "center-h" || edge === "right";
   const placement =
@@ -547,30 +562,43 @@ export function autoLayoutAlignmentPatch(
         : "end";
   const rtl = parent.direction === "rtl";
   let property: string;
-  let flipped: boolean;
+  let reversed = false;
   let current: string;
   if (parent.display === "grid") {
     property = horizontal ? "justify-items" : "align-items";
-    flipped = horizontal && rtl;
     current = horizontal ? parent.justifyItems : parent.alignItems;
   } else {
     const row = !parent.flexDirection.startsWith("column");
     const isMainAxis = horizontal === row;
     if (!isMainAxis && fillsCrossAxis) return [];
     property = isMainAxis ? "justify-content" : "align-items";
-    const reversed = isMainAxis
+    reversed = isMainAxis
       ? parent.flexDirection.endsWith("-reverse")
       : parent.flexWrap === "wrap-reverse";
-    flipped = reversed !== (horizontal && rtl);
     current = isMainAxis ? parent.justifyContent : parent.alignItems;
   }
+  const self =
+    property === "align-items"
+      ? selfAlignment?.alignSelf
+      : property === "justify-items"
+        ? selfAlignment?.justifySelf
+        : undefined;
+  if (self && self !== "auto") {
+    property = property === "align-items" ? "align-self" : "justify-self";
+    current = self;
+  }
+  const flipped = reversed !== (horizontal && rtl);
   const value =
     placement === "center"
       ? "center"
       : (placement === "start") !== flipped
         ? "flex-start"
         : "flex-end";
-  return normalizeFlexAlignment(property, current) === value
+  return normalizeFlexAlignment(property, current, {
+    reversed,
+    flipped,
+    horizontal,
+  }) === value
     ? []
     : [[property, value]];
 }
@@ -980,6 +1008,8 @@ function measureAlignNode(
       layout: {
         kind: "auto-layout-child",
         parent: parentLayout,
+        alignSelf: styles.alignSelf,
+        justifySelf: styles.justifySelf,
         fillsCrossAxis: fillsFlexCrossAxis(
           element,
           styles,

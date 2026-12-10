@@ -932,7 +932,7 @@ function configureBridgeCors(
         "access-control-allow-methods":
           "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS",
         "access-control-allow-headers":
-          "accept, authorization, content-type, x-agent-native-browser-tab, x-agent-native-build-id, x-agent-native-client-compatibility, x-agent-native-client-platform, x-agent-native-csrf, x-agent-native-desktop-verifier, x-agent-native-embed-target, x-agent-native-embed-transplant, x-agent-native-frontend, x-agent-native-live-edit-capability, x-agent-native-live-edit-registration-capability, x-agent-native-session-id, x-bridge-token, x-csrf-token, x-design-preview-token, x-request-source, x-requested-with, x-xsrf-token, x-user-timezone",
+          "accept, authorization, content-type, x-agent-native-browser-tab, x-agent-native-build-id, x-agent-native-client-compatibility, x-agent-native-client-platform, x-agent-native-csrf, x-agent-native-desktop-verifier, x-agent-native-embed-target, x-agent-native-embed-transplant, x-agent-native-frontend, x-agent-native-live-edit-capability, x-agent-native-live-edit-registration-capability, x-agent-native-session-id, x-bridge-token, x-csrf-token, x-design-preview-token, x-request-source, x-requested-with, x-xsrf-token, x-user-timezone, x-user-locale",
         "access-control-allow-credentials": "true",
         "access-control-allow-private-network": "true",
         vary: "Origin",
@@ -4032,10 +4032,13 @@ export async function startDesignConnectBridge(
               });
               return;
             }
-            const installsSupportedDesignBridge =
+            const installsEditorBridge =
               script.includes("agent-native:editor-chrome-ready") ||
               script.includes("embedded-canvas-pan");
-            if (!installsSupportedDesignBridge) {
+            const installsCaptureBridge = script.includes(
+              "agent-native:interact-capture-ready",
+            );
+            if (!installsEditorBridge && !installsCaptureBridge) {
               sendJson(res, 400, {
                 ok: false,
                 error:
@@ -4053,7 +4056,7 @@ export async function startDesignConnectBridge(
               });
               return;
             }
-            liveEditBridgeScript = script;
+            if (installsEditorBridge) liveEditBridgeScript = script;
             if (bridgeKey) {
               liveEditBridgeScripts.delete(bridgeKey);
               liveEditBridgeScripts.set(bridgeKey, script);

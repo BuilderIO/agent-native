@@ -4,6 +4,7 @@ import { sourceContentHash } from "@shared/source-workspace";
 import { QueryClient } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import {
   assert,
   afterEach,
@@ -52,7 +53,12 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("sonner", () => ({ toast: mocks.toast }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: mocks.toast }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@agent-native/core/client/hooks", () => {
   const refetch = async () => ({ isSuccess: true });
@@ -62,7 +68,7 @@ vi.mock("@agent-native/core/client/hooks", () => {
       data:
         name === "get-design"
           ? mocks.metadata.current
-          : name === "get-design-access-status"
+          : name === "get-resource-access-status"
             ? mocks.access.current.data
             : undefined,
       error: null,
@@ -70,7 +76,7 @@ vi.mock("@agent-native/core/client/hooks", () => {
       isLoading: false,
       isFetching: false,
       dataUpdatedAt:
-        name === "get-design-access-status"
+        name === "get-resource-access-status"
           ? mocks.access.current.updatedAt
           : 1,
       status: "success",
@@ -244,7 +250,13 @@ async function mountAccess(
   const host = document.createElement("div");
   document.body.appendChild(host);
   const root = createRoot(host);
-  await act(async () => root.render(<Harness surface={surface} />));
+  await act(async () =>
+    root.render(
+      <MemoryRouter>
+        <Harness surface={surface} />
+      </MemoryRouter>,
+    ),
+  );
   await vi.waitFor(() =>
     expect(required(latest.current).design?.files).toHaveLength(
       expectedInitialLoaded,
@@ -262,12 +274,24 @@ async function mountAccess(
     ) => {
       mocks.metadata.current = read;
       if (accessCheck) mocks.access.current = accessCheck;
-      await act(async () => root.render(<Harness surface={surface} />));
+      await act(async () =>
+        root.render(
+          <MemoryRouter>
+            <Harness surface={surface} />
+          </MemoryRouter>,
+        ),
+      );
     },
     rerender: async (next: Surface, nextDesign: DesignData) => {
       mocks.design.current = nextDesign;
       mocks.metadata.current = metadataOf(nextDesign);
-      await act(async () => root.render(<Harness surface={next} />));
+      await act(async () =>
+        root.render(
+          <MemoryRouter>
+            <Harness surface={next} />
+          </MemoryRouter>,
+        ),
+      );
       await vi.waitFor(() =>
         expect(required(latest.current).design?.files).toHaveLength(
           nextDesign.files.length,
@@ -519,6 +543,7 @@ describe("automatic canonical source persistence", () => {
       access().onSourceDemandChange({
         pinned: [FILE_ID, "failed"],
         preview: [],
+        inView: [],
       }),
     );
     await vi.waitFor(() =>
@@ -552,7 +577,11 @@ describe("automatic canonical source persistence", () => {
     );
     const committed = access().awaitCommittedSources(["second"]);
     await act(async () =>
-      access().onSourceDemandChange({ pinned: ["second"], preview: [] }),
+      access().onSourceDemandChange({
+        pinned: ["second"],
+        preview: [],
+        inView: [],
+      }),
     );
     await expect(committed).resolves.toBeUndefined();
     expect(
@@ -610,7 +639,11 @@ describe("automatic canonical source persistence", () => {
     expect(access().sourceMetadata).toHaveLength(500);
     expect(mocks.reads).toEqual([FILE_ID]);
     await act(async () =>
-      access().onSourceDemandChange({ pinned: ["screen-500"], preview: [] }),
+      access().onSourceDemandChange({
+        pinned: ["screen-500"],
+        preview: [],
+        inView: [],
+      }),
     );
     await vi.waitFor(() =>
       expect(access().design?.files.map((file) => file.id)).toContain(
@@ -917,7 +950,7 @@ describe("an open design whose read is lost", () => {
       expect(mocks.reads).toHaveLength(sourceReads);
 
       await readReturns(lostRead, {
-        data: { exists: true, hasAccess: true, signedIn: true },
+        data: { state: "allowed", role: "editor" },
         updatedAt: 2,
       });
       expect(access().design).toBe(open);
@@ -932,7 +965,7 @@ describe("an open design whose read is lost", () => {
     expect(access().design).not.toBeNull();
 
     await readReturns(undefined, {
-      data: { exists: true, hasAccess: false, signedIn: true },
+      data: { state: "denied", canRequest: true },
       updatedAt: 2,
     });
 

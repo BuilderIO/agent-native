@@ -239,6 +239,73 @@
     min-block-size: var(--control-height-4);
     min-inline-size: 0;
   }
+  /* ---- split: a title row over a nav column and a scrolling pane ---- */
+
+  .dialog-popup:has(> .dialog-split) {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+    inline-size: calc(100vw - var(--space-3) * 2);
+    max-inline-size: 48rem;
+    block-size: min(35rem, calc(100dvh - var(--space-6)));
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .dialog-popup:has(> .dialog-split) > .dialog-header {
+    padding: var(--space-4) var(--space-5) var(--space-3);
+  }
+
+  .dialog-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: 0;
+    border-block-start: 1px solid var(--line-subtle);
+  }
+
+  .dialog-split-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: var(--space-2);
+    overflow: auto;
+    border-block-end: 1px solid var(--line-subtle);
+  }
+
+  .dialog-split-content {
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0 var(--space-5) var(--space-5);
+    overflow-y: auto;
+  }
+
+  .dialog-split-heading {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    margin: 0;
+    padding: var(--space-4) 0 var(--space-1);
+    background-color: var(--surface-raised);
+    color: var(--fg-muted);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (min-width: 40rem) {
+    .dialog-split {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .dialog-split-nav {
+      border-block-end: 0;
+      border-inline-end: 1px solid var(--line-subtle);
+    }
+  }
+
   @media (forced-colors: active) {
     .dialog-popup {
       outline: 1px solid CanvasText;

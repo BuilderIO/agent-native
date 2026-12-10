@@ -82,6 +82,15 @@ const steps = [20, 25, 35, 50, 75, 100] as const;
 function frameValue(doc: DocumentState, layer: WorkspaceLayer) {
   return doc.geometry.get(layer.id) ?? originalGeometry(layer);
 }
+function centerOffset(
+  child: LayerGeometry,
+  before: LayerGeometry,
+  after: LayerGeometry,
+) {
+  return child.constraints.horizontal === "center" && !after.auto
+    ? (after.width - before.width) / 2
+    : 0;
+}
 const workspaceRadiusTokens = RADIUS_STEPS.map((value, index) => ({
   id: "radius-" + (index + 1),
   label: "Radius " + (index + 1),
@@ -322,7 +331,7 @@ function Canvas({
   currentSelection,
   onSelect,
   onAll,
-  zoom,
+  zoom: requestedZoom,
   setZoom,
 }: {
   layers: WorkspaceLayer[];
@@ -331,12 +340,12 @@ function Canvas({
   currentSelection: readonly LayerGeometry[];
   onSelect: (id: string, extend: boolean) => void;
   onAll: () => void;
-  zoom: number;
+  zoom: number | null;
   setZoom: (n: number) => void;
 }) {
   const root = layers[0];
   const [pan, setPan] = React.useState(false);
-  const scroller = React.useRef<HTMLDivElement>(null);
+
   const drag = React.useRef<{
     x: number;
     y: number;
@@ -357,6 +366,28 @@ function Canvas({
   const paper = byLayer(root);
   const artWidth = Math.max(1, paper.width),
     artHeight = Math.max(1, paper.height);
+  const [available, setAvailable] = React.useState<number | null>(null);
+  const scroller = React.useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const style = getComputedStyle(node);
+    setAvailable(
+      node.clientWidth -
+        parseFloat(style.paddingInlineStart) -
+        parseFloat(style.paddingInlineEnd),
+    );
+    const observer = new ResizeObserver(([entry]) => {
+      setAvailable(entry.contentRect.width);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  const zoom =
+    requestedZoom ??
+    (available === null
+      ? 35
+      : (steps
+          .filter((step) => step <= 35 && (artWidth * step) / 100 <= available)
+          .at(-1) ?? steps[0]));
   const factor = zoom / 100;
   const children = React.useMemo(() => {
     const map = new Map<string, WorkspaceLayer[]>();
@@ -372,19 +403,25 @@ function Canvas({
     layer: WorkspaceLayer,
     flowChild: boolean,
     parentLocked: boolean,
+    parentFrame?: LayerGeometry,
   ): React.ReactNode {
     if (layer.hidden) return null;
     const geo = byLayer(layer),
       layout = geo.auto;
     const locked = !!layer.locked || parentLocked;
     const isSelected = selectionIndex.has(layer.id);
+    const parent = layer.parentId && pageGeometry.get(layer.parentId);
+    const shift =
+      parent && parentFrame && !isSelected && !locked
+        ? centerOffset(geo, parent, parentFrame)
+        : 0;
     return (
       <div
         key={layer.id}
         className="workspace-art-box"
         style={{
           position: flowChild ? "relative" : "absolute",
-          left: flowChild ? undefined : geo.x,
+          left: flowChild ? undefined : geo.x + shift,
           top: flowChild ? undefined : geo.y,
           width: geo.width,
           height: geo.height,
@@ -438,14 +475,12 @@ function Canvas({
                     padding: layout.paddingY + "px " + layout.paddingX + "px",
                     overflow: layout.clip ? "hidden" : "visible",
                   }
-                : geo.responsive && artWidth < geo.responsive.maxWidth
-                  ? { insetInline: geo.responsive.padding }
-                  : undefined
+                : undefined
             }
           >
             {children
               .get(layer.id)
-              ?.map((l) => renderLayer(l, !!layout, locked))}
+              ?.map((l) => renderLayer(l, !!layout, locked, geo))}
           </div>
         )}
         {isSelected && selectionIndex.size === 1 && (
@@ -470,6 +505,7 @@ function Canvas({
       <div
         ref={scroller}
         className="workspace-scroller"
+        dir="ltr"
         role="region"
         aria-label="Design canvas"
         tabIndex={0}
@@ -501,7 +537,8 @@ function Canvas({
         }}
       >
         <div
-          className="workspace-paper-viewport"
+          className="workspace-paper-viewport light"
+          lang="en"
           style={{ width: artWidth * factor, height: artHeight * factor }}
         >
           <div
@@ -779,15 +816,16 @@ export function EditorWorkspace({
   const pageSelections = React.useRef(
     new Map<string, readonly string[]>([["home", requestedSelection]]),
   );
-  const [zoom, setZoom] = React.useState(35);
+  const [requestedZoom, setZoom] = React.useState<number | null>(null);
   const [preview, setPreview] = React.useState<Preview | null>(null);
   const narrow = React.useSyncExternalStore(
     subscribe,
     () => matchMedia(viewport).matches,
     () => false,
   );
-  const { byId, groups, owners, locked } = React.useMemo(() => {
-    const { byId, order } = indexLayers(doc.layers);
+
+  const { byId, groups, owners, locked, children } = React.useMemo(() => {
+    const { byId, order, children } = indexLayers(doc.layers);
     const locked = new Set<string>();
     const groups = new Map<string, WorkspaceLayer[]>(),
       owners = new Map<string, string>();
@@ -805,7 +843,7 @@ export function EditorWorkspace({
       if (existing) existing.push(layer);
       else groups.set(page, [layer]);
     }
-    return { byId, groups, owners, locked };
+    return { byId, groups, owners, locked, children };
   }, [doc.layers]);
   const fallbackPage = !groups.has(requestedPage)
     ? Array.from(pageSelections.current.keys())
@@ -922,12 +960,20 @@ export function EditorWorkspace({
           ) {
             geometry ??= new Map(d.geometry);
             geometry.set(l.id, next);
+            if (old.width === next.width) continue;
+            for (const child of children.get(l.id) ?? []) {
+              if (targets.has(child.id) || locked.has(child.id)) continue;
+              const value = frameValue(d, child);
+              const shift = centerOffset(value, old, next);
+              if (shift)
+                geometry.set(child.id, { ...value, x: value.x + shift });
+            }
           }
         }
         return geometry ? { ...d, geometry } : d;
       });
     },
-    [commit, editableLayers],
+    [commit, editableLayers, targets, locked, children],
   );
   const edit = React.useCallback(
     <T,>(
@@ -1010,7 +1056,7 @@ export function EditorWorkspace({
       doc={doc}
       selectionIndex={selectionIndex}
       currentSelection={currentSelection}
-      zoom={zoom}
+      zoom={requestedZoom}
       setZoom={setZoom}
       onAll={selectPage}
       onSelect={selectLayer}

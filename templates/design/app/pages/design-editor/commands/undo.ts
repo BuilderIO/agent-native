@@ -1,11 +1,14 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { recorder } from "@agent-native/core/client/recorder";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
-import { type CodeLayerNode } from "@shared/code-layer";
+import {
+  releaseRetiredCodeLayerDocument,
+  type CodeLayerNode,
+} from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -937,7 +940,10 @@ export function runUndo({
         clipboardPasteUndoStackRef.current.slice(0, -1);
       historyOrderRef.current = historyOrderRef.current.slice(0, -1);
       prunedUndoHistory += 1;
-      toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+      });
       return false;
     }
     if (!preparedReplay) return false;
@@ -1024,7 +1030,9 @@ export function runUndo({
           fileType: activeFile.fileType,
         }).content;
       } catch {
-        toast.error(t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: t("common.genericError"),
           id: `design-source-identity:${activeFile.id}`,
         });
         return false;
@@ -1203,7 +1211,10 @@ export function runUndo({
       contentUndoStackRef.current.pop();
       contentUndoSelectionStackRef.current.pop();
       prunedUndoHistory += 1;
-      toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+      });
       return false;
     }
     if (!preparedReplay) {
@@ -1355,7 +1366,10 @@ export function runUndo({
         "[design] skipping stale geometry undo; frames changed since capture:",
         stale,
       );
-      toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+      });
       return !hasRemainingOrder && undoGeometry();
     }
     geometryRedoStackRef.current = [
@@ -1514,7 +1528,10 @@ export function runUndo({
           "[design] skipping stale duplicate stack undo; frames changed since capture:",
           restored.staleFrameIds,
         );
-        toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+        toast.add({
+          color: "info",
+          title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+        });
         writeFrameGeometrySnapshot(currentGeometry);
         return;
       }
@@ -1532,7 +1549,20 @@ export function runUndo({
     performDeleteFiles(createdFiles, {
       skipFileCreationRedoPrune: true,
       preserveHistory: true,
-      onMutationSettled: (deletedFiles, failedFiles) => {
+      onMutationSettled: (deletedFiles, failedFiles, snapshots = []) => {
+        const deletedFilenames = new Set(
+          deletedFiles.map((file) => file.filename),
+        );
+        const retiredSources = new Set(
+          [...deletedFiles, ...snapshots, ...entries]
+            .filter(
+              (file) =>
+                deletedFilenames.has(file.filename) && file.fileType === "html",
+            )
+            .map((file) => file.content),
+        );
+        for (const content of retiredSources)
+          releaseRetiredCodeLayerDocument(content);
         if (
           failedFiles.length > 0 ||
           deletedFiles.length !== createdFiles.length
@@ -1552,9 +1582,6 @@ export function runUndo({
               precedingBatchKeys.add(item.historyBatchId ?? item);
             }
           }
-          const deletedFilenames = new Set(
-            deletedFiles.map((file) => file.filename),
-          );
           const failedEntries = entries.filter(
             (item) => !deletedFilenames.has(item.filename),
           );
@@ -1862,7 +1889,10 @@ export function runUndo({
           "file-deleted",
         ];
         if (metadataRestore.skippedVariantMemberships) {
-          toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+          toast.add({
+            color: "info",
+            title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+          });
         }
         // A refetch here can overwrite restored geometry before its queued save finishes.
         const firstRestoredId = recreatedEntry.files[0]?.id;
@@ -1976,11 +2006,13 @@ export function runUndo({
         void queryClient.invalidateQueries({
           queryKey: ["action", "get-design"],
         });
-        toast.error(
-          cleanupFailedFileIds.size > 0 || !(error instanceof Error)
-            ? t("common.genericError")
-            : error.message,
-        );
+        toast.add({
+          type: "error",
+          title:
+            cleanupFailedFileIds.size > 0 || !(error instanceof Error)
+              ? t("common.genericError")
+              : error.message,
+        });
       } finally {
         fileHistoryMutationPendingRef.current = false;
         onFileHistoryMutationSettled?.();

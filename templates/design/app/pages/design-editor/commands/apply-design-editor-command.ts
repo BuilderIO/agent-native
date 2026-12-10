@@ -23,6 +23,12 @@ import {
   clampZoom,
   shouldDeferOverviewZoomCommand,
 } from "@/pages/design-editor/overview-camera";
+import {
+  canRotateInteractDevice,
+  isInteractFormat,
+  rotateInteractDevice,
+  type InteractFormat,
+} from "@/pages/design-editor/responsive-interact";
 import { findDesignFileByScreenTarget } from "@/pages/design-editor/screen-command-utils";
 import {
   getDesignToolActivationState,
@@ -51,6 +57,7 @@ export interface ApplyDesignEditorCommandArgs {
     SetStateAction<{ width: number; height: number }>
   >;
   setInteractTheme: Dispatch<SetStateAction<InteractThemeMode>>;
+  setInteractFormat?: Dispatch<SetStateAction<InteractFormat>>;
   setMode: Dispatch<SetStateAction<EditorMode>>;
   setPinMode: Dispatch<SetStateAction<boolean>>;
   setOverviewSelectedScreenIds: Dispatch<SetStateAction<string[]>>;
@@ -89,6 +96,7 @@ export function runApplyDesignEditorCommand(
     setInteractDeviceName,
     setInteractDeviceSize,
     setInteractTheme,
+    setInteractFormat,
     setMode,
     setOverviewSelectedScreenIds,
     setPinMode,
@@ -309,12 +317,21 @@ export function runApplyDesignEditorCommand(
 
   // An explicit device wins over the one derived from the screen above.
   if (requestedInteractDevice) {
-    setInteractDeviceName(requestedInteractDevice.name);
-    setInteractDeviceSize({
-      width: requestedInteractDevice.width,
-      height: requestedInteractDevice.height,
-    });
+    const landscape =
+      commandRecord.interactOrientation === "landscape" &&
+      canRotateInteractDevice(requestedInteractDevice.category);
+    const device = landscape
+      ? rotateInteractDevice(requestedInteractDevice)
+      : requestedInteractDevice;
+    setInteractDeviceName(device.name);
+    setInteractDeviceSize({ width: device.width, height: device.height });
   }
+  const requestedInteractFormat = isInteractFormat(commandRecord.interactFormat)
+    ? commandRecord.interactFormat
+    : requestedInteractDevice
+      ? "fixed"
+      : null;
+  if (requestedInteractFormat) setInteractFormat?.(requestedInteractFormat);
 
   return true;
 }

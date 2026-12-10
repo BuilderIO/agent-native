@@ -13,6 +13,17 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+  type ContentRecordOrigin,
+  type ContentRecordOriginContext,
+} from "../server/lib/content-record-events.js";
+import {
+  enqueuePropertyChangeRuleRuns,
+  enqueueRowAddedRuleRuns,
+  withContentRuleRuns,
+} from "../server/lib/content-rule-outbox.js";
+import {
   documentCreationAttribution,
   documentEditAttribution,
   requireDocumentRequestActor,
@@ -27,6 +38,7 @@ import type {
   ContentDatabaseRowPatchReceipt,
 } from "../shared/api.js";
 import {
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   isUrlPropertyValue,
@@ -49,6 +61,8 @@ import {
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import {
   enqueuePropertyChangeWebhooks,
+  enqueueRowCreatedWebhooks,
+  withContentWebhookDelivery,
   type PropertyChangeForWebhooks,
 } from "./_content-webhooks.js";
 import { lockExistingDatabaseMemberships } from "./_database-membership-lock.js";
@@ -56,9 +70,14 @@ import {
   normalizeDatabasePropertyInput,
   type DatabasePropertyEntry,
 } from "./_database-property-input.js";
-import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
+import {
+  assertAgentsMayEditPageText,
+  type CallProvenance,
+} from "./_document-agent-lock.js";
 import {
   assertCollectionAcceptsNewRows,
+  assertLocalFolderAllowsPageEdit,
+  assertLocalFolderAllowsPagesEdit,
   assertSourceAllowsPageEdit,
 } from "./_document-source.js";
 import {
@@ -77,6 +96,7 @@ import {
   readPropertyTombstones,
   recordPropertyChangeIds,
   unguardablePropertyIds,
+  unlockedPropertyGenerationConflicts,
   type PropertyGenerations,
 } from "./_property-generations.js";
 import {
@@ -250,10 +270,10 @@ export interface DatabaseRowPatchInput {
   itemId: string;
   documentId: string;
   expectedRowRevision: string;
-  expectedPropertyGenerations?: PropertyGenerations;
-  title?: string;
-  propertyEntries?: DatabasePropertyEntry[];
-  propertyValues?: Record<string, unknown>;
+  expectedPropertyGenerations?: PropertyGenerations | undefined;
+  title?: string | undefined;
+  propertyEntries?: DatabasePropertyEntry[] | undefined;
+  propertyValues?: Record<string, unknown> | undefined;
 }
 
 export interface PatchDatabaseRowsMutationInput {
@@ -1010,6 +1030,7 @@ function snapshotProperties(context: MutationContext) {
       id: definition.id,
       type: definition.type as DocumentPropertyType,
       systemRole: definition.systemRole,
+      optionsJson: definition.optionsJson,
     },
   }));
 }
@@ -1043,7 +1064,11 @@ export function revisionPropertyIds(context: MutationContext) {
       .filter(
         (definition) =>
           !isBlocksPropertyType(definition.type as DocumentPropertyType) &&
-          !isComputedPropertyType(definition.type as DocumentPropertyType),
+          !isComputedPropertyType(definition.type as DocumentPropertyType) &&
+          !isBlockingProperty({
+            type: definition.type,
+            options: parsePropertyOptions(definition.optionsJson),
+          }),
       )
       .map((definition) => definition.id),
   );
@@ -1312,9 +1337,11 @@ async function withMutationLocks<T>(
   database: DatabaseRow,
   run: () => Promise<T>,
 ): Promise<T> {
-  return withPositionLock(
-    documentsPositionScope(database.ownerEmail, database.documentId),
-    () => withPositionLock(databaseItemsPositionScope(database.id), run),
+  return withContentRuleRuns(() =>
+    withPositionLock(
+      documentsPositionScope(database.ownerEmail, database.documentId),
+      () => withPositionLock(databaseItemsPositionScope(database.id), run),
+    ),
   );
 }
 
@@ -1354,6 +1381,7 @@ async function createInsideTransaction(
     values: Map<string, string>;
     itemId?: string;
     documentId?: string;
+    origin: ContentRecordOrigin;
   },
 ) {
   await assertCollectionAcceptsNewRows(context.database.id, tx);
@@ -1447,6 +1475,15 @@ async function createInsideTransaction(
     values: args.values,
     now,
   });
+  await enqueueRowAddedRuleRuns(tx, {
+    databaseId: context.database.id,
+    documentIds: [documentId],
+  });
+  await enqueueRowCreatedWebhooks(
+    tx,
+    [{ database: context.database, itemId, documentId }],
+    args.origin,
+  );
   const snapshot = await rowSnapshot(
     tx,
     context.database.id,
@@ -1473,6 +1510,7 @@ async function writeRowTitle(
   args: { title: string; expectedRowRevision: string },
 ) {
   assertSourceAllowsPageEdit(before.document);
+  await assertLocalFolderAllowsPageEdit(before.document, "edit", tx);
   const [updatedDocument] = await tx
     .update(schema.documents)
     .set({
@@ -1628,7 +1666,7 @@ async function updateInsideTransaction(
     values: args.values,
     now,
   });
-  await enqueuePropertyChangeWebhooks(tx, {
+  const propertyChanges = {
     databaseId: context.database.id,
     rows: [
       {
@@ -1641,7 +1679,9 @@ async function updateInsideTransaction(
         ),
       },
     ],
-  });
+  };
+  await enqueuePropertyChangeWebhooks(tx, propertyChanges);
+  await enqueuePropertyChangeRuleRuns(tx, propertyChanges);
   const after = await rowSnapshot(
     tx,
     context.database.id,
@@ -1659,8 +1699,42 @@ async function updateInsideTransaction(
   };
 }
 
-export async function createDatabaseRow(
+async function announceCreatedRow(
+  context: MutationContext,
+  result: ContentDatabaseRowMutationResult,
+  ctx: ContentRecordOriginContext | undefined,
+) {
+  const { receipt } = result;
+  if (
+    receipt.outcome !== "created" ||
+    receipt.idempotency.result !== "applied"
+  ) {
+    return;
+  }
+  await announceContentRecordsCreated(
+    [
+      {
+        database: context.database,
+        itemId: receipt.row.itemId,
+        documentId: receipt.row.documentId,
+      },
+    ],
+    contentRecordOrigin(ctx, "direct"),
+  );
+}
+
+export function createDatabaseRow(
   input: CreateDatabaseRowMutationInput,
+  ctx?: ContentRecordOriginContext,
+): Promise<ContentDatabaseRowMutationResult> {
+  return withContentWebhookDelivery(ctx, () =>
+    createDatabaseRowInScope(input, ctx),
+  );
+}
+
+async function createDatabaseRowInScope(
+  input: CreateDatabaseRowMutationInput,
+  ctx?: ContentRecordOriginContext,
 ): Promise<ContentDatabaseRowMutationResult> {
   const initial = await loadContext(input.target, "editor");
   const inputDigest = databaseMutationPayloadDigest("create", input);
@@ -1713,6 +1787,7 @@ export async function createDatabaseRow(
         {
           title: input.title,
           values,
+          origin: contentRecordOrigin(ctx, "direct"),
         },
       );
       const built = resultForReceipt("create", "created", locked, snapshot, {
@@ -1735,6 +1810,7 @@ export async function createDatabaseRow(
       return built;
     });
   });
+  await announceCreatedRow(initial, result, ctx);
   return result;
 }
 
@@ -1833,7 +1909,16 @@ export async function updateDatabaseRow(
   return result;
 }
 
-export async function upsertDatabaseRow(
+export function upsertDatabaseRow(
+  input: UpsertDatabaseRowMutationInput,
+  ctx?: ActionRunContext,
+): Promise<ContentDatabaseRowMutationResult> {
+  return withContentWebhookDelivery(ctx, () =>
+    upsertDatabaseRowInScope(input, ctx),
+  );
+}
+
+async function upsertDatabaseRowInScope(
   input: UpsertDatabaseRowMutationInput,
   ctx?: ActionRunContext,
 ): Promise<ContentDatabaseRowMutationResult> {
@@ -2002,6 +2087,7 @@ export async function upsertDatabaseRow(
             values,
             itemId,
             documentId,
+            origin: contentRecordOrigin(ctx, "direct"),
           },
         );
         await touchContentDatabase(
@@ -2073,6 +2159,7 @@ export async function upsertDatabaseRow(
       return built;
     });
   });
+  await announceCreatedRow(initial, result, ctx);
   return result;
 }
 
@@ -2629,17 +2716,7 @@ async function patchRowsInsideTransaction(
   ctx: ActionRunContext | undefined,
 ): Promise<ContentDatabaseRowPatchReceipt[]> {
   const actor = requireDocumentRequestActor();
-  const unguardable = rows.flatMap((row, index) => {
-    const propertyIds = unguardablePropertyIds(
-      row.expectedPropertyGenerations,
-      context.definitions,
-    );
-    return propertyIds.length
-      ? [{ index, itemId: row.itemId, documentId: row.documentId, propertyIds }]
-      : [];
-  });
-  if (unguardable.length)
-    throw propertyNotGuardableError({ rows: unguardable });
+  assertPropertyGenerationsGuardable(context, rows);
   const itemIds = rows.map((row) => row.itemId);
   const documentIds = rows.map((row) => row.documentId);
   // Memberships, then pages, each by id, as saves take them. The snapshot
@@ -2648,55 +2725,8 @@ async function patchRowsInsideTransaction(
   await lockDocumentRows(tx, documentIds);
   const revisionIds = revisionPropertyIds(context);
   const before = await rowSnapshots(tx, context.database.id, rows, revisionIds);
-  // Missing and stale rows share one report so a single reread covers both.
-  const unavailable: RowPatchIssue[] = [];
-  for (const [index, row] of rows.entries()) {
-    const actual = before.get(row.itemId)?.revision;
-    if (actual === row.expectedRowRevision) continue;
-    unavailable.push({
-      index,
-      itemId: row.itemId,
-      documentId: row.documentId,
-      ...(actual === undefined
-        ? { reason: "not_found" }
-        : {
-            reason: "stale_revision",
-            expected: row.expectedRowRevision,
-            actual,
-          }),
-    });
-  }
-  const missing = unavailable.some((issue) => issue.reason === "not_found");
-  rowPatchIssues(
-    missing ? "ROW_NOT_FOUND" : "ROW_REVISION_CONFLICT",
-    "Some rows are not active members of this collection or changed since they were read; nothing was written. Reread the listed rows before retrying.",
-    unavailable,
-    missing ? 404 : 409,
-  );
-  const generationConflicts = await propertyGenerationConflicts(
-    tx,
-    rows.map((row) => ({
-      documentId: row.documentId,
-      expected: row.expectedPropertyGenerations,
-    })),
-  );
-  if (generationConflicts.size) {
-    throw propertyGenerationConflictError({
-      rows: rows.flatMap((row, index) => {
-        const conflicts = generationConflicts.get(row.documentId);
-        return conflicts
-          ? [
-              {
-                index,
-                itemId: row.itemId,
-                documentId: row.documentId,
-                conflicts,
-              },
-            ]
-          : [];
-      }),
-    });
-  }
+  assertRowsCurrent(rows, before);
+  await assertPropertyGenerationsCurrent(tx, rows, { lock: true });
 
   const now = new Date().toISOString();
   const valueUpdates: Array<{
@@ -2722,7 +2752,10 @@ async function patchRowsInsideTransaction(
     }
     const titleChanged =
       row.title !== undefined && row.title.trim() !== snapshot.document.title;
-    if (titleChanged) assertAgentsMayEditPageText(snapshot.document, ctx);
+    if (titleChanged) {
+      assertSourceAllowsPageEdit(snapshot.document);
+      assertAgentsMayEditPageText(snapshot.document, ctx);
+    }
     return {
       documentId: row.documentId,
       snapshot,
@@ -2737,6 +2770,10 @@ async function patchRowsInsideTransaction(
     plan.titleChanged
       ? [{ index, snapshot: plan.snapshot, title: rows[index].title!.trim() }]
       : [],
+  );
+  await assertLocalFolderAllowsPagesEdit(
+    tx,
+    titleWrites.map((write) => write.snapshot.document.id),
   );
   const staleTitles: RowPatchIssue[] = [];
   for (const chunk of chunked(titleWrites, ROW_PATCH_WRITE_CHUNK)) {
@@ -2835,7 +2872,7 @@ async function patchRowsInsideTransaction(
     "Some rows claim a natural key that is already in use or cannot change; nothing was written.",
     await claimNaturalKeys(tx, context, rows, patches, now),
   );
-  await enqueuePropertyChangeWebhooks(tx, {
+  const propertyChanges = {
     databaseId: context.database.id,
     rows: planned.map((plan) => ({
       documentId: plan.documentId,
@@ -2846,7 +2883,9 @@ async function patchRowsInsideTransaction(
         plan.changedValues,
       ),
     })),
-  });
+  };
+  await enqueuePropertyChangeWebhooks(tx, propertyChanges);
+  await enqueuePropertyChangeRuleRuns(tx, propertyChanges);
 
   const after = await rowSnapshots(tx, context.database.id, rows, revisionIds);
   return rows.map((row, index) => {
@@ -2937,6 +2976,212 @@ export async function patchDatabaseRows(
       throw error;
     }
   });
+}
+
+function* alongside<T, U>(
+  left: Iterable<T>,
+  right: Iterable<U>,
+): Generator<[T, U]> {
+  const others = right[Symbol.iterator]();
+  for (const item of left) {
+    const other = others.next();
+    if (other.done) return;
+    yield [item, other.value];
+  }
+}
+
+function assertRowsCurrent(
+  rows: CanonicalRowPatch[],
+  snapshots: Map<string, RowSnapshot>,
+): RowSnapshot[] {
+  const current: RowSnapshot[] = [];
+  const unavailable: RowPatchIssue[] = [];
+  for (const [index, row] of rows.entries()) {
+    const snapshot = snapshots.get(row.itemId);
+    const actual = snapshot?.revision;
+    if (snapshot && actual === row.expectedRowRevision) {
+      current.push(snapshot);
+      continue;
+    }
+    unavailable.push({
+      index,
+      itemId: row.itemId,
+      documentId: row.documentId,
+      ...(actual === undefined
+        ? { reason: "not_found" }
+        : {
+            reason: "stale_revision",
+            expected: row.expectedRowRevision,
+            actual,
+          }),
+    });
+  }
+  const missing = unavailable.some((issue) => issue.reason === "not_found");
+  rowPatchIssues(
+    missing ? "ROW_NOT_FOUND" : "ROW_REVISION_CONFLICT",
+    "Some rows are not active members of this collection or changed since they were read; nothing was written. Reread the listed rows before retrying.",
+    unavailable,
+    missing ? 404 : 409,
+  );
+  return current;
+}
+
+function assertPropertyGenerationsGuardable(
+  context: MutationContext,
+  rows: CanonicalRowPatch[],
+) {
+  const unguardable = rows.flatMap((row, index) => {
+    const propertyIds = unguardablePropertyIds(
+      row.expectedPropertyGenerations,
+      context.definitions,
+    );
+    return propertyIds.length
+      ? [{ index, itemId: row.itemId, documentId: row.documentId, propertyIds }]
+      : [];
+  });
+  if (unguardable.length)
+    throw propertyNotGuardableError({ rows: unguardable });
+}
+
+async function assertPropertyGenerationsCurrent(
+  db: Db,
+  rows: CanonicalRowPatch[],
+  options: { lock: boolean },
+) {
+  const findConflicts = options.lock
+    ? propertyGenerationConflicts
+    : unlockedPropertyGenerationConflicts;
+  const generationConflicts = await findConflicts(
+    db,
+    rows.map((row) => ({
+      documentId: row.documentId,
+      expected: row.expectedPropertyGenerations,
+    })),
+  );
+  if (generationConflicts.size) {
+    throw propertyGenerationConflictError({
+      rows: rows.flatMap((row, index) => {
+        const conflicts = generationConflicts.get(row.documentId);
+        return conflicts
+          ? [
+              {
+                index,
+                itemId: row.itemId,
+                documentId: row.documentId,
+                conflicts,
+              },
+            ]
+          : [];
+      }),
+    });
+  }
+}
+
+export interface RowPatchPlanRow {
+  title: string;
+  newTitle?: string;
+  changes: Array<{
+    name: string;
+    type: DocumentPropertyType;
+    optionsJson: string;
+    now: string | undefined;
+    after: string;
+  }>;
+}
+
+export async function planRowPatches(
+  input: PatchDatabaseRowsMutationInput,
+  ctx?: CallProvenance,
+): Promise<RowPatchPlanRow[]> {
+  const rows = canonicalRowPatches(input.rows);
+  const context = await loadContext(input.target, "editor");
+  await assertRowEditorAccess(rows);
+  const db = getDb();
+  const replay = await replayRowPatchReceipt(
+    context,
+    input.idempotencyKey,
+    rowPatchPayloadDigest(input, rows),
+    rows,
+  );
+  if (replay) return [];
+  assertSchema(context, input.expectedSchemaRevision);
+  const patches = await normalizeRowPatches(context, rows);
+  assertPropertyGenerationsGuardable(context, rows);
+  const snapshots = assertRowsCurrent(
+    rows,
+    await rowSnapshots(
+      db,
+      context.database.id,
+      rows,
+      revisionPropertyIds(context),
+    ),
+  );
+  await assertPropertyGenerationsCurrent(db, rows, { lock: false });
+  const definitions = new Map(
+    context.definitions.map((definition) => [definition.id, definition]),
+  );
+  const plan: RowPatchPlanRow[] = [];
+  const retitled: string[] = [];
+  for (const [[row, snapshot], patch] of alongside(
+    alongside(rows, snapshots),
+    patches,
+  )) {
+    const title = row.title?.trim();
+    const newTitle =
+      title !== undefined && title !== snapshot.document.title
+        ? title
+        : undefined;
+    if (newTitle !== undefined) {
+      assertSourceAllowsPageEdit(snapshot.document);
+      assertAgentsMayEditPageText(snapshot.document, ctx);
+      retitled.push(row.documentId);
+    }
+    plan.push({
+      title: snapshot.document.title,
+      ...(newTitle !== undefined ? { newTitle } : {}),
+      changes: [...patch].flatMap(([propertyId, after]) => {
+        const now = snapshot.values.get(propertyId);
+        if (now === after) return [];
+        const definition = definitions.get(propertyId);
+        if (!definition) {
+          throw new ActionContractError(
+            `Property ${propertyId} is not in this collection's schema.`,
+            { errorCode: "UNKNOWN_PROPERTY", statusCode: 400 },
+          );
+        }
+        return [
+          {
+            name: definition.name,
+            type: definition.type as DocumentPropertyType,
+            optionsJson: definition.optionsJson,
+            now,
+            after,
+          },
+        ];
+      }),
+    });
+  }
+  await assertLocalFolderAllowsPagesEdit(db, retitled);
+  return plan;
+}
+
+export async function currentRowRevisions(
+  target: DatabaseMutationTargetInput,
+  rows: ReadonlyArray<{ itemId: string; documentId: string }>,
+): Promise<{ schemaRevision: string; rows: Map<string, string> }> {
+  const context = await loadContext(target, "viewer");
+  const snapshots = await rowSnapshots(
+    getDb(),
+    context.database.id,
+    rows,
+    revisionPropertyIds(context),
+  );
+  return {
+    schemaRevision: context.schemaRevision,
+    rows: new Map(
+      [...snapshots].map(([itemId, snapshot]) => [itemId, snapshot.revision]),
+    ),
+  };
 }
 
 function patchRowsTransaction(

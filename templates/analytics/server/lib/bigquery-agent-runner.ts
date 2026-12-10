@@ -430,7 +430,7 @@ async function freezeQuery(
       `BigQuery rejected the SQL: ${dryRun.error.slice(0, 1_000)} Fix the query before running it.`,
     );
   }
-  crossCheckBigQueryAgentDryRun(checked, dryRun);
+  crossCheckBigQueryAgentDryRun(dryRun);
   const estimate = conservativeBillableEstimate(dryRun);
   if (estimate.status === "unavailable") {
     throw new QueryRefusal(

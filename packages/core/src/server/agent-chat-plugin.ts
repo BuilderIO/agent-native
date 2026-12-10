@@ -63,6 +63,11 @@ import {
   writeAgentAppModelDefaultSettings,
 } from "../agent/app-model-defaults.js";
 import { approvalKeyWithArguments } from "../agent/approval-key.js";
+import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+  ensureBuilderModelKnown,
+} from "../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../agent/chatgpt-subscription-contract.js";
 import { readDefaultAgentEngineSetting } from "../agent/default-agent-engine.js";
 import { DEFAULT_ANTHROPIC_MODEL } from "../agent/default-model.js";
@@ -165,6 +170,10 @@ import {
   type ThreadAnnotationSnapshotConflict,
 } from "../agent/thread-data-builder.js";
 import { appendThreadDebugHistory } from "../agent/thread-debug-history.js";
+import {
+  createListToolApprovalPoliciesEntry,
+  LIST_TOOL_APPROVAL_POLICIES_ACTION,
+} from "../agent/tool-approval-list.js";
 import { denyAgentToolApproval } from "../agent/tool-approval-store.js";
 import { attachToolSearch } from "../agent/tool-search.js";
 import type {
@@ -176,6 +185,7 @@ import type {
 } from "../agent/types.js";
 import { getAppConfig } from "../app-config/index.js";
 import { readAppStateForCurrentTab } from "../application-state/script-helpers.js";
+import { isReversibleWriteInlineApprovalAction } from "../approval/reversible-write-policy.js";
 import { runChatThreadDataMigrations } from "../chat-threads/migrations.js";
 import {
   ChatThreadSourceAppRequiredError,
@@ -4070,7 +4080,10 @@ export function createAgentChatPlugin(
       // HTTP/frontend surface keeps the full `*All` sets so actions with
       // `agentTool: false` (hidden from every agent tool list) remain callable
       // via `useActionMutation` / `callAction` / `/_agent-native/actions/<name>`.
+      let approvalListActions: Record<string, ActionEntry> = {};
       const httpActions: Record<string, ActionEntry> = {
+        [LIST_TOOL_APPROVAL_POLICIES_ACTION]:
+          createListToolApprovalPoliciesEntry(() => approvalListActions),
         ...discoveredActionsAll,
         ...templateScriptsAll,
         ...engineScripts,
@@ -5547,6 +5560,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           : "";
 
       const prodHandlerActions = leanPrompt ? leanActions : prodActions;
+      approvalListActions = prodHandlerActions;
       const prodHandler = createProductionAgentHandler({
         assertAiSetupReady: requireAgentChatAiSetup,
         actions: prodHandlerActions,
@@ -6264,6 +6278,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   })) ??
                   engine.defaultModel ??
                   resolvedModel;
+                if (engine.name === "builder") {
+                  await ensureBuilderModelKnown(modelCandidate);
+                }
                 const model = normalizeModelForEngine(engine, modelCandidate);
                 // Intentionally NOT setting `initialToolNames` here (unlike
                 // schedulerDeps/dispatcher above). `AgentTeamRunConfig.actions`
@@ -6607,14 +6624,16 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               };
             }
           }
-          if (
-            entry.name === "builder" &&
-            normalizeModelForEngine(entry, model) !== model
-          ) {
-            setResponseStatus(event, 400);
-            return {
-              error: `Model "${model}" is not supported by Builder. Choose one of: ${entry.supportedModels.join(", ")}`,
-            };
+          if (entry.name === "builder") {
+            try {
+              await assertBuilderModelsSelectable([model]);
+            } catch (error) {
+              if (!(error instanceof BuilderModelNotSelectableError)) {
+                throw error;
+              }
+              setResponseStatus(event, error.statusCode);
+              return { error: error.message };
+            }
           }
 
           await writeAgentAppModelDefaultSettings(
@@ -6805,6 +6824,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           const skills: Array<{
             name: string;
             description?: string;
+            argumentHint?: string;
             path: string;
             source: "codebase" | "resource";
           }> = [];
@@ -6847,6 +6867,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               skills.push({
                 name: skillName,
                 description: skill.meta.description || fm.description,
+                ...(fm.argumentHint ? { argumentHint: fm.argumentHint } : {}),
                 path: `${skill.dir}/SKILL.md`,
                 source: "codebase",
               });
@@ -6923,6 +6944,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                       skills.push({
                         name: skillName,
                         description: fm.description,
+                        ...(fm.argumentHint
+                          ? { argumentHint: fm.argumentHint }
+                          : {}),
                         path: skillRelPath,
                         source: "codebase",
                       });
@@ -6997,6 +7021,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             skills.push({
               name: skillName,
               description: fm.description,
+              ...(fm.argumentHint ? { argumentHint: fm.argumentHint } : {}),
               path: r.path,
               source: "resource",
             });
@@ -7462,6 +7487,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           });
           const titleRequestContext = {
             userEmail: ownerEmail,
+            ...(titleOwnerContext.authUserId
+              ? { authUserId: titleOwnerContext.authUserId }
+              : {}),
             ...orgScope,
             requestOrigin: getForwardedRequestOrigin(event),
             isLoopbackRequest: isLoopbackRequest(event),
@@ -8004,6 +8032,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 ? { startMessageId }
                 : {}),
               startedAt: run.startedAt,
+              ...(run.model == null ? {} : { model: run.model }),
               status: run.status,
               heartbeatAt: run.heartbeatAt,
               completedAt: run.completedAt,
@@ -10969,7 +10998,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             return { error: "Method not allowed" };
           }
           setResponseHeader(event, "Cache-Control", "no-store");
-          return { [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true };
+          return agentChatCapabilities(httpActions);
         }),
       );
 
@@ -11862,6 +11891,26 @@ export function capabilitiesRouteMatches(
     capabilitiesRouteRequestPath(event),
     capabilitiesPath,
   );
+}
+
+export const ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID =
+  "x-agent-native-ask-before-row-changes" as const;
+
+export function agentChatCapabilities(
+  actions: Record<
+    string,
+    Pick<ActionEntry, "needsApproval" | "userTurn" | "requiresUserTurn">
+  >,
+): Record<string, true> {
+  const usesRowChangeApproval = Object.values(actions).some((entry) =>
+    isReversibleWriteInlineApprovalAction(entry),
+  );
+  return {
+    [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true,
+    ...(usesRowChangeApproval
+      ? { [ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID]: true }
+      : {}),
+  };
 }
 
 export function matchesCapabilitiesRoutePath(

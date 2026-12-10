@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
 
+import { elementInfoFromCodeLayerNode } from "../code-layer-state";
 import {
   resolveNudgeTarget,
   runNudgeSelection,
@@ -62,7 +63,7 @@ describe("resolveNudgeTarget", () => {
   });
 });
 
-describe("runNudgeSelection — rapid translate nudges", () => {
+describe("runNudgeSelection — consecutive nudges", () => {
   const setup = ({ top = "50px", stretched = false } = {}) => {
     let content = `<div data-agent-native-node-id="box" style="position:absolute;left:100px;top:${top};${stretched ? "right:200px" : "width:80px"}"></div>`;
     const source = { kind: "design-file" as const, fileId: "screen-a" };
@@ -201,6 +202,59 @@ describe("runNudgeSelection — rapid translate nudges", () => {
       "120px",
       "110px",
     ]);
+  });
+
+  it("keeps using the rendered flex axis after reordering a layer", () => {
+    const { args, setContent } = setup();
+    setContent(`
+      <style>.stack { flex-direction: column; }</style>
+      <main class="stack" style="display:flex">
+        <div data-agent-native-node-id="alpha">Alpha</div>
+        <div data-agent-native-node-id="beta">Beta</div>
+        <div data-agent-native-node-id="gamma">Gamma</div>
+      </main>`);
+    args.selectedElement = {
+      ...element(""),
+      selector: '[data-agent-native-node-id="alpha"]',
+      sourceId: "alpha",
+      parentDisplay: "flex",
+      parentLayout: { display: "flex", flexDirection: "column" },
+    };
+    args.applyLocalContentUpdate = setContent;
+    args.setSelectedElement = (next) => {
+      args.selectedElement =
+        typeof next === "function" ? next(args.selectedElement) : next;
+    };
+    const order = () =>
+      buildCodeLayerProjection(args.getFreshActiveContent()).nodes.flatMap(
+        (node) => node.dataAttributes["data-agent-native-node-id"] ?? [],
+      );
+
+    runNudgeSelection(args, "down", false);
+    expect(order()).toEqual(["beta", "alpha", "gamma"]);
+    const activeLayer = buildCodeLayerProjection(
+      args.getFreshActiveContent(),
+    ).nodes.find(
+      (node) => node.dataAttributes["data-agent-native-node-id"] === "alpha",
+    );
+    if (!activeLayer) throw new Error("Active layer is missing from fixture");
+    args.selectedLayerTargetsRef.current = [
+      {
+        fileId: args.activeFile.id,
+        layerId: activeLayer.id,
+        node: activeLayer,
+        tree: [],
+        elementInfo: args.selectedElement,
+      },
+    ];
+    args.renderedElementInfoByLayerKeyRef.current.set(
+      `${args.activeFile.id}:${activeLayer.id}`,
+      elementInfoFromCodeLayerNode(activeLayer),
+    );
+    runNudgeSelection(args, "right", false);
+    expect(order()).toEqual(["beta", "alpha", "gamma"]);
+    runNudgeSelection(args, "down", false);
+    expect(order()).toEqual(["beta", "gamma", "alpha"]);
   });
 });
 
