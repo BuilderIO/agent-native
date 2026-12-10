@@ -7,6 +7,7 @@ import {
 import {
   isRequiredEditableBuilderField,
   isBuilderReferenceModelField,
+  keepSavedReferenceNames,
   propertyTypeForRequiredBuilderField,
   readBuilderReferenceSnapshot,
   referenceItemValues,
@@ -219,6 +220,11 @@ describe("safe Builder required-field materialization", () => {
       async () => {
         throw new Error("Builder is unavailable");
       },
+      async () => ({
+        state: "live" as const,
+        entries: [{ id: "724dd11feeb549f0", title: "724dd11feeb549f0" }],
+        progress: { partial: false, hasMore: false },
+      }),
     ]) {
       const snapshot = await readBuilderReferenceSnapshot({
         sourceTable: "blog-article",
@@ -240,7 +246,27 @@ describe("safe Builder required-field materialization", () => {
           name: "blog-author:724dd11f",
         }),
       ]);
+      expect(snapshot.unnamedIds).toEqual(new Set(["724dd11feeb549f0"]));
     }
+  });
+
+  it("keeps a saved author name when a later name read comes back without it", () => {
+    expect(
+      keepSavedReferenceNames({
+        options: [
+          { id: "724dd11feeb549f0", name: "blog-author:724dd11f", color: "blue" as const },
+          { id: "e5984d6174094e29", name: "Steve Sewell", color: "blue" as const },
+        ],
+        saved: [
+          { id: "724dd11feeb549f0", name: "Alice Moore", color: "blue" as const },
+          { id: "e5984d6174094e29", name: "Steve S.", color: "blue" as const },
+        ],
+        unnamedIds: new Set(["724dd11feeb549f0"]),
+      }),
+    ).toEqual([
+      { id: "724dd11feeb549f0", name: "Alice Moore", color: "blue" as const },
+      { id: "e5984d6174094e29", name: "Steve Sewell", color: "blue" as const },
+    ]);
   });
 
   it("tells apart two Builder authors with the same name", async () => {
