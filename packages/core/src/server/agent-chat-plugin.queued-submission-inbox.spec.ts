@@ -10,11 +10,13 @@ const sweepHarness = vi.hoisted(() => ({
   settingsEmitter: null as EventEmitter | null,
   closeHooks: [] as Array<() => void | Promise<void>>,
   staleReapResult: {
-    scanned: 0,
     reaped: 0,
     failed: 0,
+    stuck: 0,
+    deferred: 0,
+    expired: 0,
     truncated: false,
-  } as { scanned: number; reaped: number; failed: number; truncated: boolean },
+  },
   staleReapError: null as Error | null,
   runAccess: true,
   stripMountPrefix: false,
@@ -555,9 +557,11 @@ describe("queued submission inbox recurring sweep", () => {
     sweepHarness.settingsEmitter = new EventEmitter();
     sweepHarness.closeHooks.length = 0;
     sweepHarness.staleReapResult = {
-      scanned: 0,
       reaped: 0,
       failed: 0,
+      stuck: 0,
+      deferred: 0,
+      expired: 0,
       truncated: false,
     };
     sweepHarness.staleReapError = null;
@@ -608,21 +612,56 @@ describe("queued submission inbox recurring sweep", () => {
   it.each([
     {
       label: "throws",
-      result: { scanned: 0, reaped: 0, failed: 0, truncated: false },
+      result: {
+        reaped: 0,
+        failed: 0,
+        stuck: 0,
+        deferred: 0,
+        expired: 0,
+        truncated: false,
+      },
       error: new Error("stale reaper unavailable"),
       expected: null,
     },
     {
       label: "reports failed rows",
-      result: { scanned: 1, reaped: 0, failed: 1, truncated: false },
+      result: {
+        reaped: 0,
+        failed: 1,
+        stuck: 0,
+        deferred: 0,
+        expired: 0,
+        truncated: false,
+      },
       error: null,
-      expected: { scanned: 1, reaped: 0, failed: 1, truncated: false },
+      expected: {
+        reaped: 0,
+        failed: 1,
+        stuck: 0,
+        deferred: 0,
+        expired: 0,
+        truncated: false,
+      },
     },
     {
       label: "reaches its batch cap",
-      result: { scanned: 201, reaped: 200, failed: 0, truncated: true },
+      result: {
+        reaped: 200,
+        failed: 0,
+        stuck: 0,
+        deferred: 0,
+        expired: 0,
+        truncated: true,
+      },
       error: null,
-      expected: { scanned: 201, reaped: 200, failed: 0, truncated: true },
+      expected: {
+        reaped: 200,
+        failed: 0,
+        stuck: 0,
+        deferred: 0,
+        expired: 0,
+        truncated: true,
+      },
     },
   ])(
     "reports an incomplete stale-run sweep when it $label",
@@ -639,6 +678,25 @@ describe("queued submission inbox recurring sweep", () => {
       });
     },
   );
+
+  it("reports stuck, deferred and expired projections without failing the sweep", async () => {
+    sweepHarness.staleReapResult = {
+      reaped: 0,
+      failed: 0,
+      stuck: 1,
+      deferred: 3,
+      expired: 1,
+      truncated: false,
+    };
+    const sweep = await createSweepHandler();
+    const response = await sweep();
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      ok: true,
+      staleRunsReaped: sweepHarness.staleReapResult,
+    });
+  });
 
   it("hands the job scheduler the extra app ids the app lists", async () => {
     vi.stubEnv("AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS", "true");
