@@ -2088,11 +2088,13 @@ async function createServerRecording(
           id: string;
           uploadMode?: string;
           maxClipDurationMs?: number | null;
+          storageMode?: string;
           existingRecording?: boolean;
         };
         id?: string;
         uploadMode?: string;
         maxClipDurationMs?: number | null;
+        storageMode?: string;
         existingRecording?: boolean;
       };
       const result = data.result ?? data;
@@ -2106,7 +2108,11 @@ async function createServerRecording(
       const uploadMode: UploadMode =
         result.uploadMode === "streaming" ? "streaming" : "buffered";
       setTakeClipLimitMs(result.maxClipDurationMs);
-      return { id: result.id, uploadMode };
+      return {
+        id: result.id,
+        uploadMode,
+        ownStorage: result.storageMode === "own",
+      };
     } catch (err) {
       // Nothing was created, so there is nothing to abort.
       if (err instanceof SourceAlreadyUploadedError) throw err;
@@ -3868,6 +3874,7 @@ async function startNativeFullscreenRecording(
   let id = "";
   let warmedRecordingId = "";
   let uploadMode: UploadMode = "buffered";
+  let ownStorage = false;
   let localCameraExport: LocalRecordingExportHandle | null = null;
   let localCameraStream: MediaStream | null = null;
   let localOwnsCameraStream = false;
@@ -4039,6 +4046,7 @@ async function startNativeFullscreenRecording(
         invoke("native_fullscreen_recording_warm", {
           recordingId,
           ...captureParams,
+          ownStorage,
         }),
         { signal: params.signal },
       );
@@ -4096,6 +4104,7 @@ async function startNativeFullscreenRecording(
         createRecording: async () => {
           const createRes = await recordingPromise;
           assertStartupActive();
+          ownStorage = createRes.ownStorage;
           return createRes;
         },
         startTranscription: async () => {
@@ -4151,6 +4160,7 @@ async function startNativeFullscreenRecording(
         maxDurationMs: params.maxDurationMs,
         displayId: params.displayId,
         uploadMode,
+        ownStorage,
         richTracks: params.richTracks === true,
         cameraLabel:
           params.richTracks === true && wantsCamera
