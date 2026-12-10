@@ -2210,6 +2210,24 @@ describe("DatabaseView UI regressions", () => {
     });
     expect(tableGridRenders.count).toBeGreaterThan(0);
 
+    const settle = async () => {
+      let seen = -1;
+      let quietTicks = 0;
+      await vi.waitFor(
+        async () => {
+          await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+          quietTicks = tableGridRenders.count === seen ? quietTicks + 1 : 0;
+          seen = tableGridRenders.count;
+          expect(quietTicks).toBeGreaterThanOrEqual(3);
+        },
+        { timeout: 15_000, interval: 0 },
+      );
+    };
+    await settle();
+    await press(filterButton);
+    await pressEscape();
+    await settle();
+
     tableGridRenders.count = 0;
     await press(filterButton);
     expect(filterButton.getAttribute("aria-expanded")).toBe("true");
