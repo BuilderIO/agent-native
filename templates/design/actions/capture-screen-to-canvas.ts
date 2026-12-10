@@ -50,7 +50,12 @@ import {
   type InteractCaptureMode,
 } from "../shared/interact-capture.js";
 import { itemAt } from "../shared/item-at.js";
-import { diffFrameAgainstCapture } from "../shared/pending-changes.js";
+import {
+  changeLanded,
+  changeKey,
+  diffFrameAgainstCapture,
+  type PendingChange,
+} from "../shared/pending-changes.js";
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import createFile from "./create-file.js";
 import deleteFile from "./delete-file.js";
@@ -72,7 +77,8 @@ type CaptureErrorCode =
   | "capture_resource_type_refused"
   | "capture_frame_not_found"
   | "capture_frame_has_edits"
-  | "capture_refresh_not_saved";
+  | "capture_refresh_not_saved"
+  | "capture_build_change_unreadable";
 
 const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_needs_live_page",
@@ -90,6 +96,7 @@ const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_frame_not_found",
   "capture_frame_has_edits",
   "capture_refresh_not_saved",
+  "capture_build_change_unreadable",
 );
 
 const DEFAULT_CAPTURE_WIDTH = 1440;
@@ -201,21 +208,26 @@ async function prepareAppFrame(
   };
 }
 
-const builtChangeSchema = z.object({
-  nodeId: z.string(),
-  property: z.string(),
-  after: z.string(),
-});
+const sentChangeSchema = z
+  .object({
+    nodeId: z.string(),
+    property: z.string(),
+    before: z.string(),
+    after: z.string(),
+    anchor: z.object({
+      file: z.string(),
+      line: z.number(),
+      column: z.number(),
+    }),
+  })
+  .passthrough();
 
-const changeKey = (change: z.infer<typeof builtChangeSchema>) =>
-  `${change.nodeId}|${change.property}|${change.after}`;
-
-async function sentChangeKeys(
+async function sentChanges(
   designId: string,
   frameId: string,
   batchId: string | undefined,
-): Promise<Set<string>> {
-  if (!batchId) return new Set();
+): Promise<PendingChange[]> {
+  if (!batchId) return [];
   const rows = await getDb()
     .select({ change: schema.designFusionEdits.change })
     .from(schema.designFusionEdits)
@@ -228,14 +240,22 @@ async function sentChangeKeys(
       ),
     )
     .limit(MAX_BUILD_CHANGES);
-  return new Set(
-    rows.flatMap((row) => {
-      const change = builtChangeSchema.safeParse(
-        JSON.parse(row.change ?? "null"),
+  return rows.map((row) => {
+    const change: unknown = JSON.parse(row.change ?? "null");
+    if (!sentChangeSchema.safeParse(change).success) {
+      errors.fail(
+        "A sent build change could not be read back.",
+        "capture_build_change_unreadable",
+        { statusCode: 500 },
       );
-      return change.success ? [changeKey(change.data)] : [];
-    }),
-  );
+    }
+    return change as PendingChange;
+  });
+}
+
+interface RefreshedFrame {
+  frame: { id: string; filename: string; content: string };
+  unbuilt: PendingChange[];
 }
 
 async function frameToRefresh(
@@ -243,7 +263,7 @@ async function frameToRefresh(
   frameId: string,
   appFrame: unknown,
   buildBatchId: string | undefined,
-): Promise<{ id: string; filename: string; content: string }> {
+): Promise<RefreshedFrame> {
   if (!appFrame) {
     errors.fail(
       "Refresh needs a capture from the running app.",
@@ -260,19 +280,26 @@ async function frameToRefresh(
       { statusCode: 404 },
     );
   }
-  const built = await sentChangeKeys(designId, frameId, buildBatchId);
-  const unbuilt = diffFrameAgainstCapture(
+  const { elements } = capture.capture;
+  const sent = await sentChanges(designId, frameId, buildBatchId);
+  const sentKeys = new Set(sent.map(changeKey));
+  const edits = diffFrameAgainstCapture(
     { id: frameId, html: frame.content },
-    { html: capture.html, elements: capture.capture.elements },
-  ).filter((change) => !built.has(changeKey(change)));
-  if (unbuilt.length > 0) {
-    errors.fail(
-      "This frame has edits that aren't in the code yet. Build or undo them before refreshing it.",
-      "capture_frame_has_edits",
-      { statusCode: 409 },
-    );
-  }
-  return frame;
+    { html: capture.html, elements },
+  ).filter((change) => !sentKeys.has(changeKey(change)));
+  const editKeys = new Set(edits.map(changeKey));
+  const undos = sent
+    .filter(
+      (change) => change.property !== "add" && change.property !== "remove",
+    )
+    .map((change) => ({
+      ...change,
+      before: change.after,
+      after: change.before,
+    }))
+    .filter((undo) => changeLanded(undo, frame.content, elements))
+    .filter((undo) => !editKeys.has(changeKey(undo)));
+  return { frame, unbuilt: [...edits, ...undos] };
 }
 
 async function readFrameFile(
@@ -562,10 +589,10 @@ export default defineAction({
         : null;
     if (refreshed && appFrame) {
       await updateFile.run(
-        { id: refreshed.id, content: appFrame.html },
+        { id: refreshed.frame.id, content: appFrame.html },
         context,
       );
-      const written = await readFrameFile(designId, refreshed.id);
+      const written = await readFrameFile(designId, refreshed.frame.id);
       if (
         written?.content !== annotateScreenHtmlForPersist(appFrame.html, "html")
       ) {
@@ -578,8 +605,8 @@ export default defineAction({
     }
     const created = refreshed
       ? {
-          ...refreshed,
-          urlPath: `/design/${encodeURIComponent(designId)}?editorView=overview&screen=${encodeURIComponent(refreshed.id)}`,
+          ...refreshed.frame,
+          urlPath: `/design/${encodeURIComponent(designId)}?editorView=overview&screen=${encodeURIComponent(refreshed.frame.id)}`,
         }
       : await createFile.run(
           {
@@ -606,7 +633,7 @@ export default defineAction({
       } catch (error) {
         if (refreshed) {
           await updateFile.run(
-            { id: refreshed.id, content: refreshed.content },
+            { id: refreshed.frame.id, content: refreshed.frame.content },
             context,
           );
         } else {
@@ -698,8 +725,14 @@ export default defineAction({
     });
 
     const settled =
-      refreshed && buildBatchId
-        ? await settleBuildBatch(designId, buildBatchId, refreshed.id, context)
+      refreshed && (buildBatchId || refreshed.unbuilt.length > 0)
+        ? await settleBuildBatch(
+            designId,
+            buildBatchId,
+            refreshed.frame.id,
+            context,
+            { reapply: refreshed.unbuilt },
+          )
         : null;
 
     const { placement } = placed;

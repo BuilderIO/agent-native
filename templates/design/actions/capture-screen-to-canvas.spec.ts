@@ -26,6 +26,11 @@ const mocks = vi.hoisted(() => {
     createFileRun: vi.fn(),
     updateFileRun: vi.fn(),
     readFrameCapture: vi.fn(async (): Promise<unknown> => null),
+    settleBuildBatch: vi.fn(async () => ({
+      landed: 0,
+      missed: 0,
+      reapplied: 0,
+    })),
     anStudioEnabled: vi.fn(async () => false),
     uploadFile: vi.fn(),
     saveFrameCapture: vi.fn(),
@@ -76,6 +81,12 @@ vi.mock("@agent-native/core/file-upload", () => ({
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "owner@example.com",
+}));
+vi.mock("../server/lib/build-frame-changes.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/lib/build-frame-changes.js")
+  >()),
+  settleBuildBatch: mocks.settleBuildBatch,
 }));
 vi.mock("../server/lib/frame-captures.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../server/lib/frame-captures.js")>()),
@@ -417,16 +428,23 @@ describe("capture-screen-to-canvas", () => {
       ).toMatchObject({ x: 1496, y: 0 });
     });
 
-    it("refuses to refresh a frame with edits that aren't in the code yet", async () => {
+    // oracle-change: a refresh with unbuilt edits now succeeds and hands them to the build instead of refusing
+    it("keeps an edit made during a refresh by handing it to the build to reapply", async () => {
       stageRefresh(
         annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
-        false,
       );
-      await expect(refresh()).rejects.toMatchObject({
-        errorCode: "capture_frame_has_edits",
-      });
-      expect(mocks.updateFileRun).not.toHaveBeenCalled();
-      expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
+      await refresh();
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        undefined,
+        "about",
+        undefined,
+        {
+          reapply: [
+            expect.objectContaining({ nodeId: "title", after: "edited" }),
+          ],
+        },
+      );
     });
 
     it("puts the previous frame back when the new capture can't be saved", async () => {
