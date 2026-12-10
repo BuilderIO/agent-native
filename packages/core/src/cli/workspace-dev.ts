@@ -36,14 +36,18 @@ import {
   escapeHtml,
 } from "./gateway-helpers.js";
 import { openUrlInBrowser } from "./open-url.js";
-import { DEV_SERVER_SUPERVISOR_ENV, shimSpawnTarget } from "./process.js";
+import {
+  DEV_SERVER_SUPERVISOR_ENV,
+  shimSpawnTarget,
+  type ShimSpawnTarget,
+} from "./process.js";
 import { captureSentryException } from "./sentry-telemetry.js";
 
 // App directories may contain spaces, so Windows gets a quoted command line.
 export function pnpmSpawnTarget(
   args: string[],
   platform: NodeJS.Platform = process.platform,
-): [string, string[], boolean] {
+): ShimSpawnTarget {
   return shimSpawnTarget("pnpm", args, platform);
 }
 
@@ -99,6 +103,7 @@ const DEFAULT_GATEWAY_PORT = 8080;
 const DEFAULT_APP_PORT_START = 8100;
 const PROXY_READY_RETRY_DELAY_MS = 250;
 export const DEFAULT_PROXY_READY_TIMEOUT_MS = 60_000;
+export const DEFAULT_PROXY_PROBE_TIMEOUT_MS = 10_000;
 const APP_RESTART_MAX_DELAY_MS = 10_000;
 const DEFAULT_PROXY_RESPONSE_TIMEOUT_MS = 5_000;
 const DEFAULT_PROXY_NON_HTML_RESPONSE_TIMEOUT_MS = 120_000;
@@ -722,6 +727,9 @@ export async function runWorkspaceDev(
   const proxyReadyTimeoutMs = Number(
     env.WORKSPACE_PROXY_READY_TIMEOUT_MS ?? DEFAULT_PROXY_READY_TIMEOUT_MS,
   );
+  const proxyProbeTimeoutMs = Number(
+    env.WORKSPACE_PROXY_PROBE_TIMEOUT_MS ?? DEFAULT_PROXY_PROBE_TIMEOUT_MS,
+  );
   const proxyResponseTimeoutMs = Number(
     env.WORKSPACE_PROXY_RESPONSE_TIMEOUT_MS ??
       DEFAULT_PROXY_RESPONSE_TIMEOUT_MS,
@@ -993,7 +1001,7 @@ export async function runWorkspaceDev(
       });
       return;
     }
-    const [pnpmCommand, pnpmArgs, pnpmShell] = pnpmTarget;
+    const [pnpmCommand, pnpmArgs, pnpmShell, pnpmShimEnv] = pnpmTarget;
     const child = spawnProcess(pnpmCommand, pnpmArgs, {
       ...(pnpmShell ? { shell: true } : {}),
       cwd: root,
@@ -1035,6 +1043,7 @@ export async function runWorkspaceDev(
             : {}),
           PORT: String(app.port),
           WORKSPACE_GATEWAY_URL: gatewayUrl,
+          ...pnpmShimEnv,
         },
         pollingMode,
       ),
@@ -1210,19 +1219,37 @@ export async function runWorkspaceDev(
   async function waitForHttpReady(
     app: WorkspaceApp,
     deadline: number,
+    current: () => boolean = () => true,
   ): Promise<boolean> {
-    while (Date.now() < deadline) {
-      const timeoutMs = Math.min(1_000, Math.max(1, deadline - Date.now()));
+    while (Date.now() < deadline && current()) {
+      const timeoutMs = Math.min(
+        proxyProbeTimeoutMs,
+        Math.max(1, deadline - Date.now()),
+      );
       if (await probeHttpReady(app, timeoutMs)) return true;
-      await new Promise((r) => setTimeout(r, PROXY_READY_RETRY_DELAY_MS));
+      await new Promise((r) =>
+        setTimeout(
+          r,
+          Math.min(
+            PROXY_READY_RETRY_DELAY_MS,
+            Math.max(0, deadline - Date.now()),
+          ),
+        ),
+      );
     }
     return false;
   }
 
   function ensureReadinessProbe(app: WorkspaceApp): void {
+    const child = app.process;
     if (app.ready || app.readinessProbe || app.installing) return;
-    app.readinessProbe = waitForHttpReady(app, Date.now() + proxyReadyTimeoutMs)
+    const probe: Promise<void> = waitForHttpReady(
+      app,
+      Date.now() + proxyReadyTimeoutMs,
+      () => app.process === child,
+    )
       .then((ready) => {
+        if (app.process !== child) return;
         if (ready) {
           app.ready = true;
           return;
@@ -1230,8 +1257,40 @@ export async function runWorkspaceDev(
         failAppStartupTimeout(app);
       })
       .finally(() => {
-        app.readinessProbe = undefined;
+        if (app.readinessProbe === probe) delete app.readinessProbe;
       });
+    app.readinessProbe = probe;
+  }
+
+  async function waitForSharedReadiness(
+    app: WorkspaceApp,
+    deadline: number,
+    signal?: AbortSignal,
+  ): Promise<"ready" | "timeout" | "cancelled"> {
+    let deadlineTimer: NodeJS.Timeout | undefined;
+    let onAbort: (() => void) | undefined;
+    const stop = new Promise<void>((resolve) => {
+      deadlineTimer = setTimeout(resolve, Math.max(0, deadline - Date.now()));
+      deadlineTimer.unref();
+      onAbort = resolve;
+      signal?.addEventListener("abort", onAbort, { once: true });
+    });
+    try {
+      while (!app.ready) {
+        if (signal?.aborted) return "cancelled";
+        if (Date.now() >= deadline) return "timeout";
+        ensureReadinessProbe(app);
+        await Promise.race([
+          app.readinessProbe ??
+            new Promise((r) => setTimeout(r, PROXY_READY_RETRY_DELAY_MS)),
+          stop,
+        ]);
+      }
+      return "ready";
+    } finally {
+      clearTimeout(deadlineTimer);
+      if (onAbort) signal?.removeEventListener("abort", onAbort);
+    }
   }
 
   function proxyHttp(
@@ -1348,24 +1407,30 @@ export async function runWorkspaceDev(
       return;
     }
 
-    void waitForHttpReady(app, Date.now() + proxyReadyTimeoutMs).then(
-      (ready) => {
-        if (!ready) {
-          failAppStartupTimeout(app);
-          if (!res.headersSent) {
-            res.writeHead(502, { "content-type": "text/plain" });
-            res.end(
-              `App "${app.id}" is not ready yet: no HTTP response from 127.0.0.1:${app.port}`,
-            );
-          } else {
-            res.end();
-          }
-          return;
+    const client = new AbortController();
+    res.once("close", () => {
+      if (!res.writableFinished) client.abort();
+    });
+    void waitForSharedReadiness(
+      app,
+      Date.now() + proxyReadyTimeoutMs,
+      client.signal,
+    ).then((outcome) => {
+      if (outcome === "cancelled") return;
+      if (outcome === "timeout") {
+        if (!res.headersSent) {
+          res.writeHead(502, { "content-type": "text/plain" });
+          res.end(
+            `App "${app.id}" is not ready yet: no HTTP response from 127.0.0.1:${app.port}`,
+          );
+        } else {
+          res.end();
         }
-        app.ready = true;
-        dispatch();
-      },
-    );
+        return;
+      }
+      app.ready = true;
+      dispatch();
+    });
   }
 
   function proxyUpgrade(
@@ -1506,10 +1571,7 @@ export async function runWorkspaceDev(
         if (!app) continue;
         if (app.process && !app.process.killed) continue;
         startApp(app);
-        ensureReadinessProbe(app);
-        await waitForHttpReady(app, Date.now() + proxyReadyTimeoutMs).catch(
-          () => false,
-        );
+        await waitForSharedReadiness(app, Date.now() + proxyReadyTimeoutMs);
       }
     }
 
@@ -1612,6 +1674,7 @@ export async function runWorkspaceDev(
             name: app.name,
             description: app.description,
             path: `/${app.id}`,
+            url: `${gatewayUrl}/${app.id}`,
             audience: app.audience,
             publicPaths: app.publicPaths,
             protectedPaths: app.protectedPaths,

@@ -1,5 +1,6 @@
-import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 const sourceRead = vi.hoisted(() => ({
   get: () => ({ files: [] as unknown[] }),
@@ -22,9 +23,16 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   },
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
+
+import { getDuplicateScreenGeometry } from "@shared/duplicate-screen-geometry";
 
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
 
@@ -39,7 +47,6 @@ import {
   remapFileCreationHistoryEntryIds,
 } from "../history";
 import {
-  getDuplicateScreenGeometry,
   runDuplicateScreen,
   type DuplicateScreenArgs,
 } from "./duplicate-screen";

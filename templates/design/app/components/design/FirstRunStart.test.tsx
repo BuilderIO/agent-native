@@ -1,3 +1,4 @@
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 // @vitest-environment happy-dom
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -44,10 +45,6 @@ vi.mock("@/components/design/DesignExtensionsPanel", () => ({
   AssetLibraryPanel: () => null,
   DesignExtensionsPanel: () => null,
 }));
-vi.mock("@/components/design/editor/DesignWorkspaceRail", () => ({
-  DesignWorkspaceRail: () => null,
-  INITIAL_GENERATION_DISABLED_LEFT_PANELS: [],
-}));
 vi.mock("@/components/design/editor/LeftPanelHeader", () => ({
   LeftPanelHeader: ({ children }: { children: ReactNode }) => (
     <div>{children}</div>
@@ -67,6 +64,10 @@ vi.mock("@/components/editor/DesignComposerContextProvider", () => ({
 vi.mock("@/components/editor/FigmaLinkComposerBubble", () => ({
   FigmaLinkComposerBubble: () => null,
 }));
+vi.mock("@agent-native/toolkit/app/feedback", () => ({
+  FeedbackButton: () => null,
+}));
+vi.mock("@agent-native/toolkit/app/org", () => ({ OrgSwitcher: () => null }));
 
 let container: HTMLDivElement;
 let root: Root;
@@ -135,7 +136,11 @@ describe("editor first-run templates", () => {
       leftSidebarVisible: true,
     } as unknown as Parameters<typeof renderLeftSidebar>[0];
     await act(async () =>
-      root.render(<MemoryRouter>{renderLeftSidebar(props)}</MemoryRouter>),
+      root.render(
+        <MemoryRouter>
+          <TooltipProvider>{renderLeftSidebar(props)}</TooltipProvider>
+        </MemoryRouter>,
+      ),
     );
     return onPickTemplate;
   }

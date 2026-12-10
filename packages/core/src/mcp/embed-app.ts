@@ -9,10 +9,10 @@ import {
   MCP_APP_HOST_FILL_ATTRIBUTE,
   MCP_APP_PANE_FILL_MAX_HEIGHT,
 } from "../shared/mcp-app-display.js";
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "../shared/mcp-app-widget-embed-source.js";
 import {
   EMBED_TOKEN_STORAGE_KEY,
   MCP_CHAT_BRIDGE_STORAGE_KEY,
-  resolveMcpAppEmbedBasePath,
 } from "../shared/mcp-app-widget-embed.js";
 import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootstrap.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
@@ -40,7 +40,21 @@ export interface EmbedAppOptions {
   baseUriDomains?: string[];
   frameDomains?: string[];
   height?: number;
+  /**
+   * `"fullscreen"` (the default) is the whole app: Claude opens it in its side
+   * panel, and a ChatGPT directory widget shows a launcher that fills the pane
+   * once opened. `"inline"` is one piece of the app, such as a clip's player or
+   * one chart: it stays in the chat at its own `height`, with the Open button
+   * for the rest. A read-only action may only show a piece (see
+   * mcp-read-app-views.spec.ts).
+   */
+  display?: EmbedAppDisplay;
 }
+
+export type EmbedAppDisplay = "fullscreen" | "inline";
+
+/** What `embedApp()` asks the host for when `display` is left out. */
+export const DEFAULT_EMBED_APP_DISPLAY: EmbedAppDisplay = "fullscreen";
 
 function attr(value: string | undefined): string {
   return String(value ?? "")
@@ -58,6 +72,7 @@ export function embedApp(
   const openLabel = options.openLabel ?? "Open in app";
   const startToolName = options.startToolName ?? "create_embed_session";
   const embedByDefault = options.embedByDefault !== false;
+  const display = options.display ?? DEFAULT_EMBED_APP_DISPLAY;
   const height = Math.max(
     320,
     Math.min(900, options.height ?? DEFAULT_MCP_APP_SHELL_HEIGHT),
@@ -73,11 +88,14 @@ export function embedApp(
     requiresEmbedSession: true,
     // Claude reads this from the resources/read content item and moves the
     // view to its side panel; hosts that do not know the field ignore it.
-    _meta: { ui: { preferredDisplayMode: "fullscreen" } },
+    ...(display === "fullscreen"
+      ? { _meta: { ui: { preferredDisplayMode: "fullscreen" } } }
+      : {}),
     ...(options.description ? { description: options.description } : {}),
     html: (ctx) => {
       const remoteBridgeFallbackEnabled = ctx.catalogMode !== "directory";
-      const fillsPane = ctx.catalogMode === "directory";
+      const fillsPane =
+        display === "fullscreen" && ctx.catalogMode === "directory";
       return `<!doctype html>
 <html lang="en">
 <head>
@@ -415,23 +433,17 @@ export function embedApp(
     // A field whose embed URL MCP hid holds the placeholder, which opens nothing.
     function firstNonEmbedStartUrl(values) {
       for (const value of values) {
-        if (
-          typeof value === "string" &&
-          value &&
-          value !== hiddenEmbedUrl &&
-          !isEmbedStartUrl(value)
-        ) {
-          return value;
-        }
+        if (value === hiddenEmbedUrl || isEmbedStartUrl(value)) continue;
+        const url = webUrl(value);
+        if (url) return url;
       }
       return "";
     }
 
     function firstEmbedStartUrl(values) {
       for (const value of values) {
-        if (typeof value === "string" && value && isEmbedStartUrl(value)) {
-          return withChatBridgeParam(value);
-        }
+        const url = webUrl(value);
+        if (url && isEmbedStartUrl(url)) return withChatBridgeParam(url);
       }
       return "";
     }
@@ -670,6 +682,21 @@ export function embedApp(
         : { url: value, chrome };
     }
 
+    // The link's parsed spelling, or "" when it is not one a person may be sent to.
+    function webUrl(value) {
+      if (typeof value !== "string" || !value || value.length > 8192) return "";
+      if (value.includes("\\\\")) return "";
+      for (const char of value) if (char < " " || char === "\\u007f") return "";
+      const base = "https://agent-native.invalid";
+      if (!URL.canParse(value, base)) return "";
+      const url = new URL(value, base);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+      if (url.username || url.password) return "";
+      if (url.origin !== base) return url.href;
+      const path = url.pathname + url.search + url.hash;
+      return path.startsWith("//") ? "" : path;
+    }
+
     function isEmbedStartUrl(value) {
       if (typeof value !== "string" || !value) return false;
       try {
@@ -803,7 +830,7 @@ export function embedApp(
         }
       } catch (_err) {}
       // Keep transplanted auth storage on the same mount resolver as its reader.
-      var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};
+      var resolveMcpAppEmbedBasePath = ${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE};
       function activeConfig() {
         return window[${JSON.stringify(EXTERNAL_EMBED_WINDOW_KEY)}] || config;
       }
@@ -936,13 +963,24 @@ export function embedApp(
         }
         return url.toString();
       }
+      function isPublicStaticAssetRequest(value) {
+        if (typeof value !== "string" || !URL.canParse(value, location.href)) {
+          return false;
+        }
+        var pathname = new URL(value, location.href).pathname || "";
+        if (/(?:^|\\/)(?:_agent-native|api)\\//i.test(pathname)) return false;
+        return /(?:^|\\/)assets\\/[^/]+\\.(?:m?js|css|map|woff2?|ttf|otf|svg|png|jpe?g|gif|webp|avif|ico)$/i.test(
+          pathname
+        );
+      }
       function authHeaders(input, init) {
         var active = activeConfig();
         var authorizedTarget = authorizedTargetPath();
         var requestUrl = input instanceof Request ? input.url : input;
         if (
           authorizedTarget !== null &&
-          !requestBelongsToTargetMount(requestUrl, authorizedTarget)
+          (isPublicStaticAssetRequest(requestUrl) ||
+            !requestBelongsToTargetMount(requestUrl, authorizedTarget))
         ) {
           authorizedTarget = null;
         }
@@ -1193,6 +1231,51 @@ export function embedApp(
         base,
         ...nodes.map((node) => document.importNode(node, true))
       );
+      installBaseUrlFallback(baseHref);
+    }
+
+    // Claude's sandbox CSP sets base-uri 'self', so the base element above is
+    // ignored there and URLs React creates after hydration (modulepreload
+    // links, route chunks) would resolve against the sandbox origin and 404.
+    function installBaseUrlFallback(baseHref) {
+      if (document.baseURI === baseHref) return;
+      const absolute = (value) => {
+        if (
+          typeof value !== "string" ||
+          !value ||
+          /^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(value)
+        ) {
+          return value;
+        }
+        try {
+          return new URL(value, baseHref).href;
+        } catch (_err) {
+          return value;
+        }
+      };
+      const nativeSetAttribute = Element.prototype.setAttribute;
+      Element.prototype.setAttribute = function(name, value) {
+        const key = String(name).toLowerCase();
+        const resource =
+          (key === "href" && (this instanceof HTMLLinkElement)) ||
+          (key === "src" && (this instanceof HTMLScriptElement || this instanceof HTMLImageElement));
+        return nativeSetAttribute.call(this, name, resource ? absolute(value) : value);
+      };
+      const targets = [
+        [HTMLLinkElement, "href"],
+        [HTMLScriptElement, "src"],
+        [HTMLImageElement, "src"]
+      ];
+      for (const [ctor, prop] of targets) {
+        const descriptor = Object.getOwnPropertyDescriptor(ctor.prototype, prop);
+        if (!descriptor || !descriptor.set) continue;
+        Object.defineProperty(ctor.prototype, prop, {
+          ...descriptor,
+          set(value) {
+            descriptor.set.call(this, absolute(value));
+          }
+        });
+      }
     }
 
     function isModuleScript(script) {
@@ -2108,6 +2191,10 @@ export function embedApp(
       }
     }
 
+    function nativeAppUsable() {
+      return !!app && !openAiBridge;
+    }
+
     async function ensureHostAppConnected() {
       if (!app || typeof app.connect !== "function") return;
       if (!appConnectPromise) {
@@ -2132,7 +2219,7 @@ export function embedApp(
       if (data && data.structuredContent && typeof data.structuredContent === "object") {
         params.structuredContent = data.structuredContent;
       }
-      if (app && typeof app.updateModelContext === "function") {
+      if (nativeAppUsable() && typeof app.updateModelContext === "function") {
         await ensureHostAppConnected();
         return await app.updateModelContext(params);
       }
@@ -2171,7 +2258,7 @@ export function embedApp(
     }
 
     async function openHostLink(data) {
-      const url = typeof (data && data.url) === "string" ? data.url : "";
+      const url = webUrl(data && data.url);
       if (!url) return { isError: true };
       if (openAiBridge && typeof openAiBridge.openExternal === "function") {
         return await openAiBridge.openExternal({ href: url, redirectUrl: false });
@@ -2191,16 +2278,14 @@ export function embedApp(
         : fillsPane
         ? paneFillHeight(hostState().context || {})
         : applyIntrinsicHeight(visibleIntrinsicHeight());
-      if (!openAiBridge || typeof openAiBridge.notifyIntrinsicHeight !== "function") {
-        if (app && typeof app.sendSizeChanged === "function") {
-          try {
-            app.sendSizeChanged({ height });
-          } catch (err) {
-            console.warn("[agent-native] MCP host rejected size update", err);
-          }
+      if (app && typeof app.sendSizeChanged === "function") {
+        try {
+          app.sendSizeChanged({ height });
+        } catch (err) {
+          console.warn("[agent-native] MCP host rejected size update", err);
         }
-        return;
       }
+      if (!openAiBridge || typeof openAiBridge.notifyIntrinsicHeight !== "function") return;
       try {
         openAiBridge.notifyIntrinsicHeight({ height });
       } catch (err) {
@@ -2325,7 +2410,7 @@ export function embedApp(
       }
       try {
         let result = null;
-        if (app && typeof app.sendMessage === "function") {
+        if (nativeAppUsable() && typeof app.sendMessage === "function") {
           await ensureHostAppConnected();
         }
         if (hostChatRequest && hostChatRequest.cancelled) {
@@ -2333,7 +2418,7 @@ export function embedApp(
           return;
         }
         if (hostChatRequest) hostChatRequest.state = "sending";
-        if (app && typeof app.sendMessage === "function") {
+        if (nativeAppUsable() && typeof app.sendMessage === "function") {
           result = await app.sendMessage({
             role: "user",
             content,
@@ -2645,10 +2730,30 @@ export function embedApp(
       titleEl.textContent = String(label);
     }
 
+    let openAiBridgeWindow = window;
+
     function readOpenAiBridge() {
-      return window.openai && typeof window.openai === "object"
-        ? window.openai
-        : null;
+      // ChatGPT can inject the bridge into a sandbox around the widget HTML.
+      let frame = window;
+      while (frame) {
+        let bridge;
+        try {
+          bridge = frame === window ? window.openai : frame.openai;
+        } catch (err) {
+          if (!err || err.name !== "SecurityError") throw err;
+        }
+        if (bridge && typeof bridge === "object") {
+          if (frame !== openAiBridgeWindow) {
+            openAiBridgeWindow.removeEventListener("openai:set_globals", onOpenAiGlobals);
+            openAiBridgeWindow = frame;
+            frame.addEventListener("openai:set_globals", onOpenAiGlobals, { passive: true });
+          }
+          return bridge;
+        }
+        if (frame === frame.parent) break;
+        frame = frame.parent;
+      }
+      return null;
     }
 
     function isChatGptHostHint() {
@@ -2658,6 +2763,14 @@ export function embedApp(
       try {
         if (/^(?:[^.]+\\.)?web-sandbox\\.oaiusercontent\\.com$/i.test(window.location.hostname || "")) return true;
       } catch (_err) {}
+      try {
+        const origins = window.location.ancestorOrigins;
+        for (let i = 0; origins && i < origins.length; i += 1) {
+          if (/(?:^|[./])(?:chatgpt\\.com|oaiusercontent\\.com)$/i.test(String(origins[i]))) return true;
+        }
+      } catch (err) {
+        console.warn("[agent-native] could not inspect ancestor origins for the ChatGPT bridge", err);
+      }
       try {
         return /chatgpt/i.test(String(navigator.userAgent || ""));
       } catch (_err) {
@@ -2766,10 +2879,11 @@ export function embedApp(
       });
     }
 
-    window.addEventListener("openai:set_globals", () => {
+    function onOpenAiGlobals() {
       const bridge = readOpenAiBridge();
       if (bridge && (!appFrame || openAiBridge)) syncOpenAiBridge(bridge);
-    }, { passive: true });
+    }
+    window.addEventListener("openai:set_globals", onOpenAiGlobals, { passive: true });
 
     // App tools: the host calls these on this open view, so a "filter it" or
     // "open that one" turn changes the panel in place instead of opening a new view.
@@ -3013,6 +3127,8 @@ export function embedApp(
     function createNativeMcpAppsBridge() {
       let rpcId = 0;
       let connectPromise = null;
+      let initialized = false;
+      let toolListChangedPending = false;
       let hostContext = {};
       let hostContextFields = {};
       const pendingRequests = new Map();
@@ -3123,12 +3239,18 @@ export function embedApp(
             );
             setHostContext(result, true);
             rpcNotify("ui/notifications/initialized", {});
+            initialized = true;
+            if (toolListChangedPending) {
+              toolListChangedPending = false;
+              rpcNotify("notifications/tools/list_changed", {});
+            }
             if (typeof nativeApp.onhostcontextchanged === "function") {
               nativeApp.onhostcontextchanged(hostContextFields);
             }
             return hostContext;
           })().catch((err) => {
             connectPromise = null;
+            window.removeEventListener("message", onMessage);
             throw err;
           });
           return await connectPromise;
@@ -3160,10 +3282,11 @@ export function embedApp(
           return await rpcRequest("ui/request-display-mode", objectValue(params));
         },
         sendSizeChanged(params) {
-          rpcNotify("ui/notifications/size-changed", objectValue(params));
+          if (initialized) rpcNotify("ui/notifications/size-changed", objectValue(params));
         },
         sendToolListChanged() {
-          if (connectPromise) rpcNotify("notifications/tools/list_changed", {});
+          if (initialized) rpcNotify("notifications/tools/list_changed", {});
+          else toolListChangedPending = true;
         },
         async sendMessage(params) {
           await nativeApp.connect();
@@ -3313,15 +3436,27 @@ export function embedApp(
     }
 
     try {
-      const initialOpenAiBridge = await waitForOpenAiBridge();
-      if (!syncOpenAiBridge(initialOpenAiBridge)) {
-        try {
-          await startNativeMcpAppsBridge();
-        } catch (nativeErr) {
+      const nativeStartup = startNativeMcpAppsBridge();
+      // ChatGPT may leave ui/initialize unanswered; the pane must not wait out
+      // that 5 s timeout before telling the host it is ready.
+      const openAiStartup = waitForOpenAiBridge().then((bridge) => {
+        const synced = syncOpenAiBridge(bridge);
+        if (synced) notifyOuterMcpAppReady();
+        return synced;
+      });
+      await Promise.all([
+        openAiStartup,
+        nativeStartup.catch(async (nativeErr) => {
+          await openAiStartup;
+          if (openAiBridge) {
+            console.warn("[agent-native] native MCP Apps bridge failed; using the ChatGPT bridge", nativeErr);
+            app = null;
+            return;
+          }
           console.warn("[agent-native] native MCP Apps bridge failed", nativeErr);
           ${remoteBridgeFallbackEnabled ? "await startMcpAppsBridge();" : "throw nativeErr;"}
-        }
-      }
+        })
+      ]);
     } catch (err) {
       console.error("[agent-native] MCP app shell failed", err);
       reportEmbedError(

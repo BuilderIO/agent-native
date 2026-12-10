@@ -23,7 +23,7 @@ import {
   hasBetterAuthUserEmail,
   trackSignupEvent,
 } from "./better-auth-instance.js";
-import { requestAllowsConsentCategory } from "./consent-route.js";
+import { requestConsentCategoryState } from "./consent-route.js";
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { writeDesktopSso } from "./desktop-sso.js";
 import { getPublicFrameworkPathname } from "./framework-request-context.js";
@@ -629,6 +629,52 @@ export function resolveOAuthRedirectUri(
   return getDefaultOAuthRedirectUrl(event, defaultPath, options);
 }
 
+/**
+ * Link schemes of the Agent-Native desktop app. A flow it starts runs consent
+ * in the system browser and returns through this link, so the app's own
+ * session (which holds the flow cookie) finishes it.
+ */
+export const DESKTOP_OAUTH_HANDOFF_SCHEMES = [
+  "agentnative-app",
+  "t3code",
+  "t3code-dev",
+  "agent-native-proof",
+] as const;
+export const DESKTOP_OAUTH_HANDOFF_HEADER = "x-agent-native-oauth-handoff";
+
+export function desktopOAuthHandoffScheme(value: unknown): string | undefined {
+  return typeof value === "string" &&
+    (DESKTOP_OAUTH_HANDOFF_SCHEMES as readonly string[]).includes(value)
+    ? value
+    : undefined;
+}
+
+export function workspaceOAuthFlowCookieName(
+  provider: string,
+  flowId: string,
+): string {
+  return `an_workspace_oauth_${provider}_${flowId}`;
+}
+
+/** Sends the system browser's callback query back to the desktop app. */
+export function desktopOAuthHandoffPage(
+  scheme: string,
+  query: string,
+): Response {
+  const href = escapeHtml(`${scheme}://app/oauth-callback?${query}`);
+  return new Response(
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta http-equiv="refresh" content="0;url=${href}"><title>Return to Agent-Native</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><p style="font-size:16px;margin:0 0 12px 0"><a href="${href}" style="color:inherit">Return to Agent-Native</a></p><p style="font-size:13px;color:GrayText;margin:0">You can close this tab.</p></body></html>`,
+    {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+      },
+    },
+  );
+}
+
 export interface OAuthStatePayload {
   redirectUri: string;
   owner?: string;
@@ -645,6 +691,7 @@ export interface OAuthStatePayload {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
   builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
@@ -708,6 +755,7 @@ export interface EncodeOAuthStateOptions {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
   builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
@@ -768,6 +816,7 @@ export function encodeOAuthState(
   const payload: Record<string, unknown> = {
     n: nonce,
     r: opts.redirectUri,
+    t: Math.floor(Date.now() / 1000),
   };
   if (opts.owner) payload.o = opts.owner;
   if (opts.orgId) payload.g = opts.orgId;
@@ -784,6 +833,8 @@ export function encodeOAuthState(
   if (opts.desktopBrowserBindingHash)
     payload.bh = opts.desktopBrowserBindingHash;
   if (opts.desktopWebview) payload.dw = true;
+  const handoffScheme = desktopOAuthHandoffScheme(opts.handoffScheme);
+  if (handoffScheme) payload.hs = handoffScheme;
   if (opts.builderSignupAttemptId) payload.bs = opts.builderSignupAttemptId;
   if (opts.signupAttribution) payload.ft = opts.signupAttribution;
   const signupAnonymousId = normalizeAnalyticsAnonymousId(
@@ -808,7 +859,11 @@ export type OAuthStateDecodeFailureReason =
   | "missing-state"
   | "missing-delimiter"
   | "bad-signature"
+  | "expired"
   | "malformed-payload";
+
+/** A consent screen left open longer than this has to be started again. */
+export const OAUTH_STATE_MAX_AGE_SECONDS = 30 * 60;
 
 export type DecodeOAuthStateResult =
   | ({ ok: true } & OAuthStatePayload)
@@ -846,6 +901,11 @@ export function decodeOAuthState(
     }
 
     const parsed = JSON.parse(Buffer.from(data, "base64url").toString());
+    const issuedAt = typeof parsed.t === "number" ? parsed.t : NaN;
+    const age = Math.floor(Date.now() / 1000) - issuedAt;
+    if (!(age >= -60 && age <= OAUTH_STATE_MAX_AGE_SECONDS)) {
+      return { ok: false, reason: "expired", redirectUri: fallbackUri };
+    }
     return {
       ok: true,
       redirectUri: parsed.r || fallbackUri,
@@ -865,6 +925,7 @@ export function decodeOAuthState(
       desktopBrowserBindingHash:
         typeof parsed.bh === "string" ? parsed.bh : undefined,
       desktopWebview: parsed.dw === true,
+      handoffScheme: desktopOAuthHandoffScheme(parsed.hs),
       builderSignupAttemptId:
         typeof parsed.bs === "string" && parsed.bs.length <= 128
           ? parsed.bs
@@ -896,16 +957,64 @@ export interface OAuthOwnerResult {
   hasProductionSession: boolean;
 }
 
+/**
+ * The account an OAuth callback connects to. A browser callback belongs to the
+ * session it arrives with; the signed state's owner stands in only for a
+ * desktop hand-off bound to its browser, which the caller verifies before
+ * this runs.
+ */
+export function oauthCallbackOwner(
+  sessionEmail: string | null | undefined,
+  state: {
+    owner?: string | undefined;
+    desktop?: boolean | undefined;
+    flowId?: string | undefined;
+    desktopBrowserBindingHash?: string | undefined;
+  },
+): string | undefined {
+  if (sessionEmail) {
+    return oauthStateOwnerMatches(sessionEmail, state.owner)
+      ? sessionEmail
+      : undefined;
+  }
+  return state.desktop && state.flowId && state.desktopBrowserBindingHash
+    ? state.owner || undefined
+    : undefined;
+}
+
+function oauthStateOwnerMatches(
+  sessionEmail: string,
+  stateOwner: string | undefined,
+): boolean {
+  return (
+    !stateOwner ||
+    stateOwner.trim().toLowerCase() === sessionEmail.trim().toLowerCase()
+  );
+}
+
 export async function resolveOAuthOwner(
   event: H3Event,
   stateOwner?: string,
+  flow: Pick<
+    OAuthStatePayload,
+    "desktop" | "flowId" | "desktopBrowserBindingHash"
+  > = {},
 ): Promise<OAuthOwnerResult> {
   const { getSession } = await import("./auth.js");
   const existingSession = await getSession(event);
   const hasProductionSession = !!existingSession?.email;
-  const owner = hasProductionSession
-    ? existingSession!.email
-    : stateOwner || undefined;
+  if (
+    existingSession?.email &&
+    !oauthStateOwnerMatches(existingSession.email, stateOwner)
+  ) {
+    throw new Error(
+      "This link was started from a different account. Sign in again and retry.",
+    );
+  }
+  const owner = oauthCallbackOwner(existingSession?.email, {
+    ...flow,
+    owner: stateOwner,
+  });
 
   return { owner, hasProductionSession };
 }
@@ -971,11 +1080,12 @@ export async function createOAuthSession(
     }
     if (shouldTrackSignup && opts.trackSignup) {
       const signupCookieHeader = getHeader(event, "cookie") ?? null;
-      const performanceAllowed = requestAllowsConsentCategory(
-        event,
-        "performance",
-      );
-      const targetingAllowed = requestAllowsConsentCategory(event, "targeting");
+      const consent = {
+        performance: requestConsentCategoryState(event, "performance"),
+        targeting: requestConsentCategoryState(event, "targeting"),
+      };
+      const performanceAllowed = consent.performance === "allowed";
+      const targetingAllowed = consent.targeting === "allowed";
       const baseAttribution = targetingAllowed
         ? (opts.trackSignup.attribution ??
           signupAttributionFromCookieHeader(signupCookieHeader))
@@ -1015,6 +1125,7 @@ export async function createOAuthSession(
         attribution,
         anonymousId,
         sessionId,
+        consent,
       });
     }
     // Desktop SSO: record this session in the home-dir broker file so
@@ -1074,7 +1185,7 @@ export function oauthCallbackResponse(
       headers.append("set-cookie", cookie);
     }
     return new Response(
-      `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Connected</title></head><body style="background:#111;color:#aaa;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><p>Connected! Returning to app…</p><script>window.location.href=${JSON.stringify(deepLink)};setTimeout(function(){window.location.href=${JSON.stringify(webFallback)}},1500)</script></body></html>`,
+      `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Connected</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><p>Connected! Returning to app…</p><script>window.location.href=${JSON.stringify(deepLink)};setTimeout(function(){window.location.href=${JSON.stringify(webFallback)}},1500)</script></body></html>`,
       { status: 200, headers },
     );
   }

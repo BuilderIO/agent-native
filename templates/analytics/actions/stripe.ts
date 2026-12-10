@@ -73,6 +73,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   grounding: true,
+  mcpTool: false,
   run: async (args) => {
     const credentials = await requireActionCredentials(
       ["STRIPE_SECRET_KEY"],

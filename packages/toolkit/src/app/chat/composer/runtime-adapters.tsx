@@ -25,12 +25,14 @@ import {
   isTrustedFrameMessage,
   tryDelegateBuildRequestToBuilder,
 } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import {
   isMcpIntegrationCatalogAvailable,
   useCreateMcpServer,
 } from "@agent-native/core/client/resources";
+import { buildSettingsRoute } from "@agent-native/core/navigation";
 import {
   FRAMEWORK_INTERNAL_ROUTE_PREFIX,
   matchesPathPrefix,
@@ -42,6 +44,7 @@ import {
   type ComposerRuntimeAdapters,
 } from "@agent-native/toolkit/composer/runtime-adapters";
 import { useMemo, type ReactNode } from "react";
+import { Link } from "react-router";
 
 import { McpIntegrationDialogDeferred } from "../../resources/McpIntegrationDialogDeferred.js";
 import { DeferredBuilderConnectPopover } from "../../settings/deferred-builder-connect-popover.js";
@@ -78,15 +81,33 @@ function subscribeSidebarState(
 
 type CoreComposerRuntimeAdapters = Omit<ComposerRuntimeAdapters, "translate">;
 
+function ProviderSettingsLink() {
+  const t = useT();
+  return (
+    <Link
+      to={buildSettingsRoute("model")}
+      className="font-medium underline underline-offset-2"
+    >
+      {t("agentChat.common.settings")}
+    </Link>
+  );
+}
+
+function useComposerHostChat(): boolean {
+  return useHostChat() !== null;
+}
+
 export const coreComposerAdapters: CoreComposerRuntimeAdapters = {
   resolvePath: resolveComposerPath,
   models: {
     ...coreComposerModelAdapters,
     BuilderSetupCard,
     BuilderSetupContent,
+    ProviderSettingsLink,
   },
   agentChat: {
     sendToAgentChat,
+    useHostChat: useComposerHostChat,
     setContextItem: setAgentChatContextItem,
     requestThreadOpen: requestAgentChatThreadOpen,
     formatContextItems: (items) =>

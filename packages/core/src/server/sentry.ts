@@ -166,6 +166,7 @@ function scrubSentryRequest(request: SentryRequest) {
         lk === "authorization" ||
         lk === "set-cookie" ||
         lk === "proxy-authorization" ||
+        lk === "x-agent-native-google-grant" ||
         SENSITIVE_HEADER_RE.test(lk)
       ) {
         delete headers[k];

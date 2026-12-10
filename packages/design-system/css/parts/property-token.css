@@ -1,0 +1,152 @@
+@layer components {
+  .property-token-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .property-token-field > :first-child,
+  .property-token-field > .select-trigger {
+    grid-area: 1 / 1;
+  }
+  .property-token-field[data-picker]:not([data-bound]) .input {
+    padding-inline-end: var(--control-height-3);
+  }
+  .property-token-popup .select-item-text {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .property-token-field > :first-child {
+    min-inline-size: 0;
+  }
+  .property-token-field > :only-child {
+    grid-column: 1 / -1;
+  }
+  .property-token-field[data-bound] > .select-trigger {
+    gap: calc(var(--space-1) / 2);
+    padding-inline-start: var(--space-1);
+    padding-inline-end: var(--space-1);
+  }
+  .property-token-field:not([data-bound]) > .select-trigger {
+    inline-size: var(--control-height-3);
+    justify-self: end;
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .property-token-field:not([data-bound]) > .select-trigger .select-icon {
+    display: none;
+  }
+  /* The field opens its list, so its frame, icon and chevron take the arrow;
+     only the text you can type in takes the text cursor. */
+  .property-token-combobox .input {
+    cursor: default;
+  }
+  .property-token-combobox .input-control {
+    cursor: text;
+  }
+  /* The list is the field's width; rows may widen it so they never clip,
+     but an empty or status message wraps inside it instead. */
+  .property-token-list > :is(.combobox-empty, .combobox-status) {
+    inline-size: 0;
+    min-inline-size: 100%;
+  }
+  .property-token-combobox [data-property-token-chevron] {
+    color: var(--fg-muted);
+  }
+  .property-token-combobox[data-bound] .input-control {
+    color: var(--fg-brand);
+    text-overflow: ellipsis;
+  }
+  .property-token-prefix {
+    display: inline-flex;
+    color: var(--fg-muted);
+  }
+  .property-token-prefix > svg,
+  .property-token-icon {
+    inline-size: var(--control-icon-size-3);
+    block-size: var(--control-icon-size-3);
+  }
+  .property-token-field > label {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--font-size-1);
+    color: var(--fg-muted);
+  }
+  .property-token-field .select-value,
+  .property-token-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+  .property-token-field .select-value > span:last-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .property-token-badge {
+    flex-shrink: 1;
+    min-inline-size: 0;
+  }
+  /* The chip's text sits where the unbound value's text does: binding a
+     token never moves the value. */
+  .badge.property-token-badge[data-variant="surface"] {
+    block-size: var(--control-line-height-2);
+    padding-inline: var(--space-2);
+    margin-inline-start: calc(var(--space-1) * -1);
+    background-color: var(--gray-a2);
+    color: var(--fg-default);
+  }
+  .select-value:has(> .property-token-badge) {
+    margin-inline-start: calc(var(--space-1) * -1);
+  }
+  .select-value > .badge.property-token-badge[data-variant="surface"] {
+    margin-inline-start: 0;
+  }
+  :is(.input[data-token-chip], .input:has(> [data-token-chip]))
+    > .input-control {
+    color: transparent;
+  }
+  .input-slot.property-token-chip {
+    min-inline-size: 0;
+    flex-shrink: 1;
+    padding-inline: 0;
+  }
+  .property-token-badge > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .property-token-shortcut {
+    margin-inline-start: auto;
+    inline-size: var(--control-icon-size-2);
+    block-size: var(--control-icon-size-2);
+    color: var(--fg-muted);
+  }
+  .property-token-option {
+    column-gap: var(--space-2);
+  }
+  .property-token-option small {
+    margin-inline-start: auto;
+    color: var(--fg-muted);
+    font: inherit;
+  }
+  .property-token-option[data-highlighted]
+    :is(small, .property-token-shortcut) {
+    color: inherit;
+  }
+  .property-token-swatch {
+    forced-color-adjust: none;
+    flex: none;
+    inline-size: var(--size-2);
+    block-size: var(--size-2);
+    border-radius: var(--radius-1);
+    box-shadow: inset 0 0 0 1px var(--line-subtle);
+  }
+  .property-token-create {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2) var(--space-2);
+  }
+}

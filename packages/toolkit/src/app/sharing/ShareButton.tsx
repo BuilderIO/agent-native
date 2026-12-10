@@ -72,8 +72,8 @@ import type {
   Ref,
   UIEvent as ReactUIEvent,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { AccessRequestsSection } from "./AccessRequestsSection.js";
 import {
   agentLinkExpiresAt,
@@ -130,6 +130,11 @@ export interface ShareButtonProps {
   agentShareLabel?: string;
   /** Destinations in the Send to menu beside Copy link. */
   sendTo?: ShareSendTo;
+  /**
+   * Receives the Send to menu's agent destinations instead of launching the
+   * native app. An explicit `sendTo.openInAgent` still takes precedence.
+   */
+  onAgentShareHandoff?: (request: AgentShareHandoffRequest) => void;
   /** Leaves the Send to menu out, for an app that offers it in a tab of its own. */
   hideSendTo?: boolean;
   /** Immediate human-link copy action beside the Share trigger. */
@@ -244,6 +249,17 @@ export interface ShareSendToItem {
   disabled?: boolean;
 }
 
+/** What an app receives instead of a native agent launch. */
+export interface AgentShareHandoffRequest {
+  destination: AgentShareDestination;
+  /** The localized agent-read prompt the native deep link would carry. */
+  prompt: string;
+  shareUrl: string;
+  resourceType: string;
+  resourceId: string;
+  resourceTitle?: string;
+}
+
 /**
  * The Send to menu. Each group renders only when the app supplies it; the
  * agent link is added on its own for agent-readable resources.
@@ -270,6 +286,7 @@ type OrgMemberSearch = ShareButtonOrgMemberSearch;
 type Share = ShareButtonShare;
 
 const STAGED_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+const USER_SHARE_PRINCIPAL = /^[^\s@]+@[^\s@]+$/;
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
 const SHARE_SECTION_LABEL = "text-xs font-medium text-muted-foreground";
@@ -514,6 +531,18 @@ export function ShareButton(props: ShareButtonProps) {
     focusReturn.current.pendingInvite = null;
   };
   const autoFocusHandlers = {
+    onEscapeKeyDown: (event: KeyboardEvent) => {
+      const input = document.activeElement;
+      if (
+        input instanceof HTMLInputElement &&
+        input.getAttribute("role") === "combobox" &&
+        input.getAttribute("aria-expanded") === "true"
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+        controller.setSuggestionsOpen(false);
+      }
+    },
     onPointerDownCapture: cancelPendingInviteFocus,
     onKeyDownCapture: cancelPendingInviteFocus,
     onOpenAutoFocus: (event: Event) =>
@@ -646,10 +675,11 @@ export function ShareButton(props: ShareButtonProps) {
       <PopoverContent
         align="end"
         sideOffset={6}
+        aria-label={triggerLabel}
         {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
-          "z-[2000] w-[384px] max-w-[calc(100vw-1rem)] rounded-lg p-4 shadow-lg",
+          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-4 shadow-lg",
           SHARE_POPOVER_SURFACE,
           props.popoverClassName,
         )}
@@ -1003,6 +1033,19 @@ function useAgentReadSendTo(
           resource_id: props.resourceId,
           destination,
         });
+        if (props.onAgentShareHandoff) {
+          props.onAgentShareHandoff({
+            destination,
+            prompt: prompt(),
+            shareUrl: props.shareUrl ?? window.location.href,
+            resourceType: props.resourceType,
+            resourceId: props.resourceId,
+            ...(props.resourceTitle !== undefined
+              ? { resourceTitle: props.resourceTitle }
+              : {}),
+          });
+          return;
+        }
         window.location.assign(buildAgentShareDeepLink(destination, prompt()));
       }),
     copyAgentPrompt:
@@ -1339,14 +1382,17 @@ export function SharePeopleInvite({
     groupSuggestions,
     agentSuggestions,
     selectGroup,
+    selectedGroup,
     selectedAgent,
     selectAgent,
     handleAdd,
     data,
   } = controller;
-  const hasInvitees = stagedInvites
-    ? staged.length > 0
-    : inviteEmail.trim().length > 0;
+  const canAddTyped =
+    selectedGroup !== null ||
+    selectedAgent !== null ||
+    USER_SHARE_PRINCIPAL.test(inviteEmail.trim());
+  const hasInvitees = stagedInvites ? staged.length > 0 : canAddTyped;
   const stage = (email: string) => {
     const next = email.trim().toLowerCase();
     if (!STAGED_EMAIL.test(next)) return false;
@@ -1369,7 +1415,7 @@ export function SharePeopleInvite({
     <>
       {canManage ? (
         <div className="space-y-2">
-          <div className="flex items-stretch gap-1.5">
+          <div className="flex items-start gap-1.5">
             <MemberAutocomplete
               value={inviteEmail}
               open={suggestionsOpen && !basicSharingOnly}
@@ -1392,7 +1438,8 @@ export function SharePeopleInvite({
                 if (shareError) setShareError(null);
               }}
               onSubmit={() => {
-                if (!stagedInvites || !stage(inviteEmail)) handleAdd();
+                if (stagedInvites && stage(inviteEmail)) return;
+                if (canAddTyped) handleAdd();
               }}
               leading={
                 staged.length > 0
@@ -1929,6 +1976,10 @@ function MemberAutocomplete({
       value.trim().length > 0);
 
   useEffect(() => {
+    if (!listOpen) setActiveIndex(-1);
+  }, [listOpen]);
+
+  useEffect(() => {
     setActiveIndex(-1);
   }, [value]);
 
@@ -2071,158 +2122,155 @@ function MemberAutocomplete({
   };
 
   return (
-    <Popover open={listOpen} onOpenChange={onOpenChange}>
-      <PopoverAnchor asChild>
-        <div
-          className={cn(
-            "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
-            leading ? "min-h-9 flex-wrap gap-1 ps-1.5" : "h-9",
-          )}
-        >
-          {leading}
-          <input
-            ref={inputRef}
-            type="text"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={listOpen}
-            aria-controls={listOpen ? listboxId : undefined}
-            aria-activedescendant={
-              activeIndex >= 0 ? optionId(listboxId, activeIndex) : undefined
-            }
-            placeholder={placeholder}
-            value={value}
-            onChange={(event) => {
-              onValueChange(event.target.value);
-              onOpenChange(true);
-            }}
-            onFocus={() => onOpenChange(true)}
-            onBlur={() => {
-              setTimeout(() => {
-                if (document.activeElement !== inputRef.current) {
-                  onOpenChange(false);
-                }
-              }, 0);
-            }}
-            onKeyDown={handleKeyDown}
-            autoComplete="off"
-            className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-          />
-          {search.isLoading ? (
-            <IconLoader2
-              aria-hidden
-              size={14}
-              strokeWidth={1.8}
-              className="me-2 shrink-0 animate-spin text-muted-foreground"
-            />
-          ) : null}
-          {trailing}
-        </div>
-      </PopoverAnchor>
-      <PopoverContent
-        align="start"
-        sideOffset={4}
-        data-agent-native-share-overlay=""
-        onOpenAutoFocus={(event) => event.preventDefault()}
+    <div className="min-w-0 flex-1">
+      <div
         className={cn(
-          SHARE_NESTED_OVERLAY_Z,
-          "w-[var(--radix-popper-anchor-width)] min-w-[18rem] rounded-md p-1 shadow-lg",
-          SHARE_POPOVER_SURFACE,
+          "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
+          leading ? "min-h-9 flex-wrap gap-1 ps-1.5" : "h-9",
         )}
       >
-        <div
-          id={listboxId}
-          role="listbox"
-          className="max-h-56 overflow-y-auto overflow-x-hidden"
-          onScroll={handleScroll}
-        >
-          {groupSuggestionsByShareState(suggestions, shares).map((group) => (
-            <div
-              key={group.key}
-              role="group"
-              aria-label={
-                group.key === "already"
-                  ? t("agentChat.share.alreadyInvited", {
-                      defaultValue: "Already invited",
-                    })
-                  : t("agentChat.share.notInvitedToPage", {
-                      defaultValue: "Not invited to page",
-                    })
+        {leading}
+        <input
+          ref={inputRef}
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={listOpen}
+          aria-controls={listOpen ? listboxId : undefined}
+          aria-activedescendant={
+            listOpen && activeIndex >= 0
+              ? optionId(listboxId, activeIndex)
+              : undefined
+          }
+          placeholder={placeholder}
+          value={value}
+          onChange={(event) => {
+            onValueChange(event.target.value);
+            onOpenChange(true);
+          }}
+          onFocus={() => onOpenChange(true)}
+          onBlur={() => {
+            setTimeout(() => {
+              if (document.activeElement !== inputRef.current) {
+                onOpenChange(false);
               }
-            >
+            }, 0);
+          }}
+          onKeyDown={handleKeyDown}
+          autoComplete="off"
+          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+        />
+        {search.isLoading ? (
+          <IconLoader2
+            aria-hidden
+            size={14}
+            strokeWidth={1.8}
+            className="me-2 shrink-0 animate-spin text-muted-foreground"
+          />
+        ) : null}
+        {trailing}
+      </div>
+      {listOpen ? (
+        <div
+          className={cn(
+            "mt-1 rounded-md border p-1 shadow-lg",
+            SHARE_POPOVER_SURFACE,
+          )}
+        >
+          <div
+            id={listboxId}
+            role="listbox"
+            className="max-h-56 overflow-y-auto overflow-x-hidden"
+            onScroll={handleScroll}
+          >
+            {groupSuggestionsByShareState(suggestions, shares).map((group) => (
               <div
-                aria-hidden
-                className="px-2 pb-1 pt-1.5 text-xs font-medium text-muted-foreground"
+                key={group.key}
+                role="group"
+                aria-label={
+                  group.key === "already"
+                    ? t("agentChat.share.alreadyInvited", {
+                        defaultValue: "Already invited",
+                      })
+                    : t("agentChat.share.notInvitedToPage", {
+                        defaultValue: "Not invited to page",
+                      })
+                }
               >
-                {group.key === "already"
-                  ? t("agentChat.share.alreadyInvited", {
-                      defaultValue: "Already invited",
-                    })
-                  : t("agentChat.share.notInvitedToPage", {
-                      defaultValue: "Not invited to page",
-                    })}
+                <div
+                  aria-hidden
+                  className="px-2 pb-1 pt-1.5 text-xs font-medium text-muted-foreground"
+                >
+                  {group.key === "already"
+                    ? t("agentChat.share.alreadyInvited", {
+                        defaultValue: "Already invited",
+                      })
+                    : t("agentChat.share.notInvitedToPage", {
+                        defaultValue: "Not invited to page",
+                      })}
+                </div>
+                {group.rows.map((suggestion) => renderSuggestion(suggestion))}
               </div>
-              {group.rows.map((suggestion) => renderSuggestion(suggestion))}
-            </div>
-          ))}
+            ))}
 
-          {search.isLoading && suggestions.length === 0 ? (
-            <div className="px-3 py-3 text-sm text-muted-foreground">
-              {t("agentChat.share.searching", {
-                defaultValue: "Searching...",
-              })}
-            </div>
-          ) : null}
+            {search.isLoading && suggestions.length === 0 ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.searching", {
+                  defaultValue: "Searching...",
+                })}
+              </div>
+            ) : null}
 
-          {search.error ? (
-            <div className="px-3 py-3 text-sm text-muted-foreground">
-              {t("agentChat.share.loadPeopleFailed", {
-                defaultValue: "Could not load people.",
-              })}
-            </div>
-          ) : null}
+            {search.error ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.loadPeopleFailed", {
+                  defaultValue: "Could not load people.",
+                })}
+              </div>
+            ) : null}
 
-          {agentsUnavailable ? (
-            <div className="px-3 py-3 text-sm text-muted-foreground">
-              {t("agentChat.share.loadAgentsFailed", {
-                defaultValue: "Could not load agents.",
-              })}
-            </div>
-          ) : null}
+            {agentsUnavailable ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.loadAgentsFailed", {
+                  defaultValue: "Could not load agents.",
+                })}
+              </div>
+            ) : null}
 
-          {!search.isLoading && !search.error && suggestions.length === 0 ? (
-            <div className="px-3 py-3 text-sm text-muted-foreground">
-              {t("agentChat.share.noMatches", {
-                defaultValue: "No matches.",
-              })}
-            </div>
-          ) : null}
+            {!search.isLoading && !search.error && suggestions.length === 0 ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.noMatches", {
+                  defaultValue: "No matches.",
+                })}
+              </div>
+            ) : null}
 
-          {search.isLoadingMore ? (
-            <div className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground">
-              <IconLoader2
-                aria-hidden
-                size={14}
-                strokeWidth={1.8}
-                className="animate-spin"
-              />
-              {t("agentChat.share.loading", { defaultValue: "Loading..." })}
-            </div>
-          ) : null}
+            {search.isLoadingMore ? (
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground">
+                <IconLoader2
+                  aria-hidden
+                  size={14}
+                  strokeWidth={1.8}
+                  className="animate-spin"
+                />
+                {t("agentChat.share.loading", { defaultValue: "Loading..." })}
+              </div>
+            ) : null}
 
-          {search.hasMore && !search.isLoadingMore ? (
-            <button
-              type="button"
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={search.loadMore}
-              className="mt-1 flex w-full items-center justify-center rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-            >
-              {t("agentChat.share.loadMore", { defaultValue: "Load more" })}
-            </button>
-          ) : null}
+            {search.hasMore && !search.isLoadingMore ? (
+              <button
+                type="button"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={search.loadMore}
+                className="mt-1 flex w-full items-center justify-center rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              >
+                {t("agentChat.share.loadMore", { defaultValue: "Load more" })}
+              </button>
+            ) : null}
+          </div>
         </div>
-      </PopoverContent>
-    </Popover>
+      ) : null}
+    </div>
   );
 }
 

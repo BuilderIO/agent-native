@@ -68,6 +68,7 @@ import {
   resolveToolMaxResultChars,
   type ActionAutomationContext,
   type ActionCallIntent,
+  type ActionMcpTool,
   type PreparedActionCall,
   type ActionCaller,
   type ActionRunContext,
@@ -191,10 +192,18 @@ import {
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
+  applySkillArguments,
+  skillInvocationArguments,
+} from "../server/agent-chat/skill-arguments.js";
+import {
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
   sortResourceSkills,
 } from "../server/agent-chat/skill-frontmatter.js";
+import {
+  getAnStudioChatHooks,
+  isAnStudioChatEngine,
+} from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
   canUseDeployCredentialFallbackForRequest,
@@ -207,6 +216,7 @@ import {
 import { orderCredentialScopes } from "../server/credential-read-order.js";
 import { readBody } from "../server/h3-helpers.js";
 import { resolveHostedHarnessPolicy } from "../server/hosted-harness-policy.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import {
   isPersonalProviderKeyUseRestricted,
   isPersonalProviderPolicyKey,
@@ -219,12 +229,14 @@ import {
   getRequestRunContext,
   ensureRequestRunContext,
   getRequestContext,
+  getRequestLocale,
   getRequestAuthCapability,
   getRequestOrgId,
   getRequestUserEmail,
   runWithRequestContext,
   type RequestRunContext,
 } from "../server/request-context.js";
+import { createRequestMemo } from "../server/request-memo.js";
 import { secretKeyNames } from "../server/secret-key-aliases.js";
 import { fireInternalDispatch } from "../server/self-dispatch.js";
 import { reportUnusableToolSchema } from "../server/unusable-tool-schema.js";
@@ -250,7 +262,9 @@ import {
   stripInlineDataUrls,
 } from "../shared/inline-bytes.js";
 import {
+  isGPTReasoningModel,
   isReasoningEffort,
+  isUnsetReasoningEffort,
   normalizeReasoningEffortForRequest,
   stepDownReasoningEffort,
   type ReasoningEffort,
@@ -275,6 +289,7 @@ import {
   CONTINUE_UNAVAILABLE_CODE,
   type ContinueTrigger,
 } from "./auto-continue.js";
+import { ensureBuilderModelKnown } from "./builder-gateway-models.js";
 import { clipHead } from "./clip-text.js";
 import {
   connectionRequiredMessage,
@@ -286,11 +301,13 @@ import {
   buildSystemManifestSections,
   readContextXraySystemSections,
 } from "./context-xray/manifest.js";
+import { loadLeaveOutForRun } from "./context-xray/run-leave-out.js";
 import { AGENT_INTERNAL_CONTINUE_PROMPT } from "./continuation-prompt.js";
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
   AGENT_CHAT_REQUEST_CONTEXT_FIELD,
   AGENT_CHAT_TURN_GRANT_FIELD,
+  backgroundRunInitiatorMarker,
   AGENT_CHAT_BACKGROUND_RUN_FIELD,
   AGENT_CHAT_BACKGROUND_SETUP_CLEANUP_FIELD,
   AGENT_CHAT_PROCESS_RUN_PATH,
@@ -325,6 +342,7 @@ import {
   isProviderConnectionErrorMessage,
   isProviderTokenRateLimitMessage,
   isRejectedRequestErrorCode,
+  MODEL_REFUSAL_MESSAGE,
   PROVIDER_RATE_LIMITED_ERROR_CODE,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "./engine/error-detail.js";
@@ -443,7 +461,11 @@ import { applyUncheckedDefaultModelReplacement } from "./provider-model-selectio
 import {
   IncompleteAgentRunError,
   incompleteAgentRunFailure,
+  PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE,
   RUN_RATE_LIMITED_MESSAGE,
+  stoppedRunSummary,
+  TOOL_CALL_JOURNAL_UNREADABLE_ERROR_CODE,
+  TOOL_CALL_JOURNAL_UNREADABLE_MESSAGE,
 } from "./run-errors.js";
 import {
   startRun,
@@ -463,6 +485,7 @@ import {
   isHostedRuntime,
   resolveRunSoftTimeoutMs,
   resolveRunToolTimeoutCeilingMs,
+  carriesAssistantText,
   endsAfterToolResultWithoutAssistantFinal,
   endsDuringActionPreparation,
 } from "./run-manager.js";
@@ -471,6 +494,8 @@ import {
   writeLedgerEntry,
   readLedgerEntry,
   beginAgentExecutionStep,
+  PRIVATE_REPLAY_IDENTITY_PATTERN,
+  privateExecutionStepIdentity,
   privateExecutionStepInputJson,
   completeAgentExecutionStep,
   markAgentExecutionStepDispatched,
@@ -491,8 +516,10 @@ import {
   updateRunStatusIfRunning,
   updateRunTerminalStateIfRunning,
   setRunError,
+  setRunModel,
   setRunTerminalReason,
   claimBackgroundRun,
+  publishPreparedBackgroundRun,
   readBackgroundRunClaim,
   recordRunDiagnostic,
   countRunsForTurn,
@@ -507,6 +534,11 @@ import {
   claimSetupResume,
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
+import {
+  mergeSkillRunSettings,
+  resolveSkillModelForEngine,
+  withoutSkillDisallowedActions,
+} from "./skill-run-settings.js";
 import { getStrictToolInputValidator } from "./strict-tool-input.js";
 import { normalizeSubmissionDeadlineMetadata } from "./submission-deadline.js";
 import {
@@ -526,6 +558,7 @@ import {
   findUnresolvedJournalStepForCall,
   findInterruptedLegacyJournalEntryForCall,
   findReplayableJournalEntry,
+  findReplayablePrivateJournalEntry,
   hasJournalStepForCall,
   isUnavailableToolCallInput,
   journalEntriesAmbiguousInHistory,
@@ -567,10 +600,14 @@ import {
   AgentChatRequest,
   AgentChatEvent,
   AgentFileMutationProof,
+  type AgentChatRunModelEvent,
   AgentChatReference,
   AgentChatStructuredContentPart,
   AgentChatStructuredMessage,
   RunEvent,
+  RESPONSE_GUARD_DRAFT_KEPT_EVENT,
+  RESPONSE_GUARD_RICH_EVENT_NAMESPACE,
+  UNKNOWN_TOOL_ERROR_CODE,
   type ToolErrorClass,
   type UnknownWriteCause,
 } from "./types.js";
@@ -1394,6 +1431,7 @@ export interface ActionEntry {
   access?: import("../authorization/check-action.js").ActionAccessConfig;
   fileMutationProof?: (args: unknown) => AgentFileMutationProof | undefined;
   schema?: unknown;
+  outputSchema?: import("@standard-schema/spec").StandardSchemaV1;
   /** The input schema agents are shown, when `defineAction` was given one
    *  narrower than `schema`. */
   agentInputSchema?: unknown;
@@ -1404,7 +1442,7 @@ export interface ActionEntry {
   requiresSignedInBrowser?: boolean;
   opensAnotherAppEmbed?: boolean;
   agentTool?: boolean;
-  mcpTool?: boolean;
+  mcpTool?: ActionMcpTool;
   /** True when this entry's raw tool schema was authored by an external MCP
    *  server (imported via the MCP client), not a local action. Distinct
    *  from `mcpTool`, which controls whether a *local* action is exposed to
@@ -1419,6 +1457,8 @@ export interface ActionEntry {
   mcpScript?: "read" | "write";
   /** See `mcpScriptWrite` in `defineAction`. */
   mcpScriptWrite?: import("../action.js").McpScriptWriteContract;
+  /** See `mcpScriptApproval` in `defineAction`. */
+  mcpScriptApproval?: import("../action.js").McpScriptApprovalContract;
   mcpOutputContract?: import("../action-output-contract.js").ActionMcpOutputContract;
   /** Hints the framework supplies for an action that declares none, such as a
    *  file a dev server discovers. MCP advertises them only when
@@ -1476,6 +1516,20 @@ export interface ActionEntry {
     args: unknown,
     ctx?: import("../action.js").ActionRunContext,
   ): string;
+  /** See `ActionDefinition.mcpNeedsApproval`. */
+  mcpNeedsApproval?(
+    this: void,
+    args: unknown,
+    ctx?: import("../action.js").ActionRunContext,
+  ): boolean | Promise<boolean>;
+  /** See `ActionDefinition.approvalNotice`. */
+  approvalNotice?(
+    this: void,
+    args: unknown,
+    ctx: import("../action.js").ActionApprovalNoticeContext,
+  ): string | undefined | Promise<string | undefined>;
+  /** See `ActionDefinition.approvalProof`. */
+  approvalProof?: "review-page";
   allowPersistentApproval?: boolean;
   /**
    * Identifies what this entry does under its name. Approvals, including
@@ -1663,6 +1717,11 @@ export interface AgentActionSurfaceDetails {
   requestedTurnId?: string;
   queuedMessageId?: string;
   actionScope?: Readonly<AgentActionScope>;
+  /**
+   * Set for a saved automation run, which has no request: `event` is
+   * `undefined` and `threadId` is unset.
+   */
+  automation?: { name: string };
   availableActionNames: readonly string[];
 }
 
@@ -2333,6 +2392,8 @@ export interface ProductionAgentOptions {
     message: string;
     attachments?: AgentChatAttachment[];
     queuedMessageId?: string;
+    /** A promoted queued message's claim; saving it checks the claim. */
+    queuedMessageClaimId?: string;
     agentKitMessageId?: string;
     submissionExpiresAt?: unknown;
     retryContext: RefusedTurnRetryContext;
@@ -2391,11 +2452,7 @@ export interface ProductionAgentOptions {
    * not describe tools that require an extra discovery turn before use.
    */
   initialToolNames?: string[];
-  toolLimits?: {
-    timeoutMs?: number;
-    maxResultChars?: number;
-    hardMaxResultChars?: number;
-  };
+  toolLimits?: ToolLimits;
 }
 
 export async function resolveAgentOwnerEmail(
@@ -2547,6 +2604,7 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 const FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS = 25_000;
 const EMPTY_FINAL_RESPONSE_RETRY_LIMIT = 2;
 const MAX_CONSECUTIVE_MAX_TOKENS_CONTINUATIONS = 3;
+const MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS = 3;
 const TRUNCATED_TOOL_CALL_RETRY_LIMIT = 2;
 const MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT = 6;
 const MAX_INLINE_ATTACHMENT_BASE64_CHARS = MAX_INLINE_FILE_BASE64_CHARS;
@@ -2596,6 +2654,7 @@ export function resolveSourceSweepToolCallThreshold(): number {
 }
 const EXPANDED_TOOL_SCHEMA_WARN_BYTES = 32_000;
 const MAX_TOOL_SEARCH_OVERFLOW_NAMES_SHOWN = 5;
+const MAX_DEFERRED_PROVIDER_TOOLS = 10_000;
 const PROVIDER_CORE_TOOL_NAMES = [
   TOOL_SEARCH_ACTION_NAME,
   FOLLOW_UP_SUGGESTIONS_TOOL_NAME,
@@ -3531,7 +3590,8 @@ function engineStopError(
         ((event.statusCode === undefined ||
           event.statusCode === 400 ||
           event.statusCode === 422) &&
-          isInvalidAttachmentProviderMessage(error))));
+          (event.attachmentRejection === true ||
+            isInvalidAttachmentProviderMessage(error)))));
   const names = parts.flatMap((part) =>
     part.type === "file" && part.filename ? [`"${part.filename}"`] : [],
   );
@@ -4351,9 +4411,7 @@ export async function callConnectedAgentReference(input: {
   });
   relay.start();
   try {
-    const callerAuth = await input.resolveCallerAuth({
-      includeGoogleToken: true,
-    });
+    const callerAuth = await input.resolveCallerAuth();
     const response = await input.callAgent(input.path, input.message, {
       async: true,
       apiKey: callerAuth.apiKey,
@@ -4476,9 +4534,26 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
     : text;
 }
 
+async function resolveAppliedSkillContents(
+  references: AgentChatReference[],
+): Promise<Map<AgentChatReference, string | null>> {
+  const skillRefs = references.filter((r) => r.type === "skill");
+  return new Map(
+    await Promise.all(
+      skillRefs.map(
+        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+      ),
+    ),
+  );
+}
+
 async function enrichMessage(
   message: string,
   references: AgentChatReference[],
+  options: {
+    skillContents?: Map<AgentChatReference, string | null>;
+    skillArguments?: string;
+  } = {},
 ): Promise<string> {
   if (references.length === 0) return message;
 
@@ -4503,7 +4578,19 @@ async function enrichMessage(
   if (skillRefs.length > 0) {
     const skillLines = await Promise.all(
       skillRefs.map(async (r) => {
-        const content = await resolveSkillReferenceContent(r);
+        const resolved = options.skillContents?.has(r)
+          ? options.skillContents.get(r)
+          : await resolveSkillReferenceContent(r);
+        const content = resolved
+          ? applySkillArguments(
+              resolved,
+              skillInvocationArguments(
+                options.skillArguments ?? message,
+                r.name,
+              ),
+              parseSkillFrontmatter(resolved).arguments,
+            )
+          : resolved;
         if (content?.trim()) {
           return `- ${r.name} (${r.path})\n\n<applied-skill name="${escapeReferenceAttribute(r.name)}" path="${escapeReferenceAttribute(r.path)}" source="${escapeReferenceAttribute(r.source)}">\n${capInlineSkillReferenceContent(content)}\n</applied-skill>`;
         }
@@ -4793,7 +4880,20 @@ export type AgentLoopFinalResponseGuardResult =
       clearAllText?: boolean;
       maxRetries?: number;
       expandToolSurface?: boolean;
+      /**
+       * Shown to the user while the retry runs: one plain sentence on why the
+       * draft was withdrawn. Never name actions, prompts or data details.
+       */
+      retryNotice?: string;
     };
+
+const DEFAULT_GUARD_RETRY_NOTICE = "Rechecking this answer before finishing.";
+
+export interface FinalGuardKeptDraft {
+  current?:
+    | { draft: string; prefix: string; clearAllText?: boolean }
+    | undefined;
+}
 
 export type AgentLoopFinalResponseGuard = (
   context: AgentLoopFinalResponseGuardContext,
@@ -4802,6 +4902,24 @@ export type AgentLoopFinalResponseGuard = (
   | null
   | undefined
   | Promise<AgentLoopFinalResponseGuardResult | null | undefined>;
+
+function keptGuardDraftRecordEvent(failure: {
+  message: string;
+  errorCode?: string | undefined;
+}): AgentChatEvent {
+  return {
+    type: "rich_event",
+    event: {
+      namespace: RESPONSE_GUARD_RICH_EVENT_NAMESPACE,
+      name: RESPONSE_GUARD_DRAFT_KEPT_EVENT,
+      version: 1,
+      data: {
+        errorCode: failure.errorCode ?? "engine_error",
+        message: failure.message,
+      },
+    },
+  };
+}
 
 function collectTextParts(parts: EngineContentPart[]): string {
   return parts
@@ -4838,8 +4956,7 @@ export function turnHasVisibleText(events: readonly AgentChatEvent[]): boolean {
   let visible = false;
   for (const event of events) {
     if (event.type === "clear") visible = false;
-    else if (event.type === "text" && event.text.trim().length > 0)
-      visible = true;
+    else if (carriesAssistantText(event)) visible = true;
   }
   return visible;
 }
@@ -4900,27 +5017,30 @@ export function appendContinuationCheckpoint(
   });
 }
 
+const CONTINUATION_NOTES = {
+  run_timeout: "The previous run reached an internal execution budget.",
+  loop_limit: "The previous run reached an internal step budget.",
+  max_tokens:
+    "The previous LLM call reached the model output-token cap before the response finished.",
+  stream_ended:
+    "The previous stream ended before the agent sent a final completion signal.",
+  gateway_timeout:
+    "The previous LLM call hit an upstream gateway timeout before the response finished streaming.",
+  rate_limited:
+    "The previous LLM call was temporarily rate limited after exhausting its short provider retry budget.",
+  network_interrupted:
+    "The previous LLM call was cut off by a transport-level interruption (socket dropped, connection reset, or stream closed unexpectedly).",
+  no_progress:
+    "The previous run stopped producing progress events while the connection stayed open.",
+  empty_response: "The previous LLM call ended without an answer.",
+} satisfies Record<AgentLoopContinuationReason | "empty_response", string>;
+
 export function appendAgentLoopContinuation(
   messages: EngineMessage[],
-  reason: AgentLoopContinuationReason,
+  reason: keyof typeof CONTINUATION_NOTES,
   options: { actionPreparationTool?: string; journalNote?: string } = {},
 ) {
-  const note =
-    reason === "loop_limit"
-      ? "The previous run reached an internal step budget."
-      : reason === "max_tokens"
-        ? "The previous LLM call reached the model output-token cap before the response finished."
-        : reason === "stream_ended"
-          ? "The previous stream ended before the agent sent a final completion signal."
-          : reason === "gateway_timeout"
-            ? "The previous LLM call hit an upstream gateway timeout before the response finished streaming."
-            : reason === "rate_limited"
-              ? "The previous LLM call was temporarily rate limited after exhausting its short provider retry budget."
-              : reason === "network_interrupted"
-                ? "The previous LLM call was cut off by a transport-level interruption (socket dropped, connection reset, or stream closed unexpectedly)."
-                : reason === "no_progress"
-                  ? "The previous run stopped producing progress events while the connection stayed open."
-                  : "The previous run reached an internal execution budget.";
+  const note = CONTINUATION_NOTES[reason];
   const actionInputNote = options.actionPreparationTool
     ? actionPreparationContinuationNote(options.actionPreparationTool)
     : "";
@@ -5001,6 +5121,10 @@ export function isResumableEngineError(err: unknown): boolean {
     text.includes("too much time has passed without sending any data") ||
     text.includes("terminated")
   );
+}
+
+export function isSilentAfterKeptDraft(err: EngineError): boolean {
+  return isRejectedRequestErrorCode(err.errorCode);
 }
 
 export function isTransientProviderRateLimitError(err: unknown): boolean {
@@ -5256,6 +5380,7 @@ async function applyObservationalMemoryToContext(
 type CachedReadOnlyToolResult = {
   content: string;
   images?: EngineToolResultPart["images"];
+  toolReferences?: string[];
 };
 
 /**
@@ -5446,6 +5571,9 @@ function seedReadOnlyToolResultsFromHistory(
     cache.set(call.key, {
       content: part.content,
       ...(part.images?.length ? { images: part.images } : {}),
+      ...(part.toolReferences?.length
+        ? { toolReferences: part.toolReferences }
+        : {}),
     });
   }
 
@@ -5602,6 +5730,30 @@ const DEFAULT_TOOL_TIMEOUT_MS = 12 * 60_000;
 const MAX_IDENTICAL_TOOL_ERRORS = 3;
 export const MAX_SAME_ERROR_ACROSS_ARGUMENTS = 3;
 const MAX_TOOL_FAILURE_STREAK = 5;
+
+export interface ToolLimits {
+  timeoutMs?: number;
+  maxResultChars?: number;
+  hardMaxResultChars?: number;
+  /** Identical failures of one tool with the same arguments before the turn stops. Default 3. */
+  maxIdenticalErrors?: number;
+  /** Failures of one tool with the same error across different arguments before the turn stops. Default 3. */
+  maxSameErrorAcrossArguments?: number;
+  /** Consecutive failures of one tool before the loop is told to change course. Default 5. */
+  maxFailureStreak?: number;
+}
+
+/** A limit counts attempts, so only a positive whole number replaces the default. */
+export function resolveToolFailureLimit(
+  configured: number | undefined,
+  fallback: number,
+): number {
+  return typeof configured === "number" &&
+    Number.isSafeInteger(configured) &&
+    configured >= 1
+    ? configured
+    : fallback;
+}
 export const MAX_IDENTICAL_TOOL_CALLS = 8;
 const MAX_ALREADY_LOADED_TOOL_SEARCHES = 4;
 const MAX_STOP_ERROR_LINE_CHARS = 300;
@@ -6338,6 +6490,8 @@ export function buildFirstRequestPayloadDetail(input: {
 
 const DEFAULT_INITIAL_TOOL_NAMES = new Set([
   "resources",
+  "save-memory",
+  "delete-memory",
   "framework-search",
   "docs-search",
   "get-framework-context",
@@ -6827,10 +6981,10 @@ export function permanentPreconditionReason(
     .replace(/[.。]+$/, "");
   const nestedPrecondition = reason
     .match(
-      /\bI stopped because [\w-]+ can't run yet:\s*(.+?)(?:\. That needs to be fixed outside this chat\b|\.?$)/i,
+      /\bI stopped because [\w-]+ can't run yet:\s*(.+?)(?:\.? That needs to be fixed outside this chat\b|\.?$)/i,
     )?.[1]
     ?.trim();
-  if (nestedPrecondition) return nestedPrecondition;
+  if (nestedPrecondition) return shortenPreconditionReason(nestedPrecondition);
   if (!reason) return null;
   if (
     /\bI stopped because\b/i.test(reason) ||
@@ -6838,9 +6992,30 @@ export function permanentPreconditionReason(
   ) {
     return null;
   }
-  return reason.length > PERMANENT_PRECONDITION_REASON_MAX_CHARS
-    ? `${reason.slice(0, PERMANENT_PRECONDITION_REASON_MAX_CHARS).trim()}…`
-    : reason;
+  return shortenPreconditionReason(reason);
+}
+
+const SENTENCE_END_NOT_ABBREVIATION = /(?<!\b[a-z]\.[a-z])[.!?](?=\s)/gi;
+
+function shortenPreconditionReason(reason: string): string {
+  const maxBeforeClosingMark = PERMANENT_PRECONDITION_REASON_MAX_CHARS - 1;
+  if (reason.length <= maxBeforeClosingMark) return reason;
+  let sentenceEnd = 0;
+  for (const { index } of reason.matchAll(SENTENCE_END_NOT_ABBREVIATION)) {
+    if (index >= maxBeforeClosingMark) break;
+    sentenceEnd = index + 1;
+  }
+  if (sentenceEnd >= maxBeforeClosingMark / 2) {
+    return reason.slice(0, sentenceEnd).replace(/\.$/, "");
+  }
+  const wordEnd = reason.lastIndexOf(" ", maxBeforeClosingMark);
+  const cut =
+    wordEnd >= maxBeforeClosingMark / 2 ? wordEnd : maxBeforeClosingMark;
+  return `${reason.slice(0, cut).replace(/[\s,;:—–-]+$/, "")}…`;
+}
+
+function asSentence(text: string): string {
+  return /[.!?…]$/.test(text) ? text : `${text}.`;
 }
 
 const SOURCE_SWEEP_TOOL_NAME =
@@ -6950,6 +7125,28 @@ function sourceSweepDelegationGuardMessage(action: string): string {
     `provider quota, timeout, or cost limits. Continue in the main turn with a ` +
     `bulk/code/provider API path if one is available, or answer from gathered ` +
     `evidence with explicit coverage gaps.`
+  );
+}
+
+function withoutToolReferences(
+  messages: EngineMessage[],
+  keep: (toolName: string) => boolean = () => false,
+): EngineMessage[] {
+  const dangling = (part: EngineContentPart) =>
+    part.type === "tool-result" &&
+    part.toolReferences?.some((name) => !keep(name));
+  return messages.map((message) =>
+    message.content.some(dangling)
+      ? {
+          ...message,
+          content: message.content.map((part) => {
+            if (part.type !== "tool-result" || !dangling(part)) return part;
+            const { toolReferences = [], ...rest } = part;
+            const kept = toolReferences.filter(keep);
+            return kept.length > 0 ? { ...rest, toolReferences: kept } : rest;
+          }),
+        }
+      : message,
   );
 }
 
@@ -7632,7 +7829,7 @@ export async function confirmQueuedRunInterrupt(input: {
   return "pending";
 }
 
-export async function runAgentLoop(opts: {
+async function runAgentLoopInternal(opts: {
   engine: AgentEngine;
   model: string;
   systemPrompt: string;
@@ -7707,6 +7904,7 @@ export async function runAgentLoop(opts: {
   priorTurnInputTokens?: number;
   finalResponseGuard?: AgentLoopFinalResponseGuard;
   finalResponseGuardRequestText?: string;
+  finalGuardKeptDraft?: FinalGuardKeptDraft;
   threadId?: string;
   turnId?: string;
   /** Recovery paths overlay completed durable steps missing from tool_done. */
@@ -7714,11 +7912,7 @@ export async function runAgentLoop(opts: {
   durableStepIdForToolCall?: (logicalStepId: string) => string;
   loadedSkillSlugs?: readonly string[];
   runSoftTimeoutMs?: number;
-  toolLimits?: {
-    timeoutMs?: number;
-    maxResultChars?: number;
-    hardMaxResultChars?: number;
-  };
+  toolLimits?: ToolLimits;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
@@ -7736,7 +7930,10 @@ export async function runAgentLoop(opts: {
   /** Unattended MCP runs require approval for every prepared write call. */
   requireWriteApproval?: boolean;
   processors?: Processor[];
+  lateOutcomes: Set<Promise<void>>;
 }): Promise<AgentLoopUsage> {
+  await loadAllLazyActions();
+  const { lateOutcomes } = opts;
   const {
     engine,
     systemPrompt: providedSystemPrompt,
@@ -7831,6 +8028,9 @@ export async function runAgentLoop(opts: {
     });
   };
   if (followUpRunId) send({ type: "suggestions", suggestions: [] });
+  if (engine.name === "builder") {
+    await ensureBuilderModelKnown(opts.model);
+  }
   let model = normalizeModelForEngine(engine, opts.model);
   let settlementCandidate = false;
   let settledEmptyFinal = false;
@@ -7960,6 +8160,12 @@ export async function runAgentLoop(opts: {
   const noteToolNeeded = (name: string) => {
     if (loadedToolNames.delete(name)) loadedToolNames.add(name);
   };
+  let providerToolCatalog: EngineTool[] | undefined;
+  let providerToolsByName = new Map<string, EngineTool>();
+  const setProviderToolCatalog = (catalog: EngineTool[]) => {
+    providerToolCatalog = catalog;
+    providerToolsByName = new Map(catalog.map((tool) => [tool.name, tool]));
+  };
   // `names` lead with what the model needs most. Below MAX_PROVIDER_TOOLS they
   // append in registry order, so the tools prefix of the prompt cache survives.
   // Past it the request keeps, in this order: tool-search and the follow-up
@@ -7969,23 +8175,46 @@ export async function runAgentLoop(opts: {
   // that still does not fit is returned as overflow and never becomes active,
   // so `activeTools` is exactly what the engine sends and nothing it dropped is
   // reported as loaded.
+  const deferredLoadedNames = new Set<string>();
   const expandActiveTools = (
     names: string[],
     pinned: ReadonlySet<string> = new Set(),
+    promote = false,
   ): { added: string[]; overflow: string[] } => {
     const requested = new Set(names);
     for (const name of requested) noteToolNeeded(name);
-    const wanted = [...requested].flatMap((name) => {
-      const tool = availableToolMap.get(name);
-      return tool &&
-        !activeToolNames.has(name) &&
-        !isUnavailableActionEntry(actions[name])
-        ? [tool]
-        : [];
-    });
     const added: string[] = [];
     const overflow: string[] = [];
-    if (wanted.length > 0) {
+    const deferLoads = providerToolCatalog !== undefined && !promote;
+    const loadedNames = deferLoads
+      ? activeToolNames
+      : providerToolCatalog
+        ? new Set(activeTools.map((tool) => tool.name))
+        : activeToolNames;
+    const wanted = [...requested].flatMap((name) => {
+      const tool = availableToolMap.get(name);
+      if (
+        !tool ||
+        loadedNames.has(name) ||
+        isUnavailableActionEntry(actions[name])
+      ) {
+        return [];
+      }
+      if (providerToolCatalog && !providerToolsByName.has(name)) {
+        overflow.push(name);
+        return [];
+      }
+      return [tool];
+    });
+    if (deferLoads) {
+      for (const tool of wanted) {
+        activeToolNames.add(tool.name);
+        deferredLoadedNames.add(tool.name);
+        loadedToolNames.add(tool.name);
+        added.push(tool.name);
+        expandedToolSchemaBytes += JSON.stringify(tool).length;
+      }
+    } else if (wanted.length > 0) {
       if (activeTools.length + wanted.length <= MAX_PROVIDER_TOOLS) {
         const wantedNames = new Set(wanted.map((tool) => tool.name));
         activeTools = [
@@ -8013,6 +8242,7 @@ export async function runAgentLoop(opts: {
       }
       activeToolNames.clear();
       for (const tool of activeTools) activeToolNames.add(tool.name);
+      for (const name of deferredLoadedNames) activeToolNames.add(name);
       for (const name of loadedToolNames) {
         if (!activeToolNames.has(name)) loadedToolNames.delete(name);
       }
@@ -8056,6 +8286,23 @@ export async function runAgentLoop(opts: {
         ". Load the ones you still need with tool-search `names`.",
       ),
     );
+  }
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => {
+    const eagerNames = new Set(activeTools.map((tool) => tool.name));
+    return [
+      ...activeTools,
+      ...candidates
+        .filter(
+          (tool) =>
+            !eagerNames.has(tool.name) &&
+            !isUnavailableActionEntry(actions[tool.name]),
+        )
+        .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
+        .map((tool) => ({ ...tool, deferLoading: true })),
+    ];
+  };
+  if (engine.name === "anthropic" && engine.supportedModels.includes(model)) {
+    setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
   // Each run resolves the caller's current tools, so a tool the conversation
   // already used or loaded can be gone now. Calls to it are told so rather
@@ -8128,6 +8375,8 @@ export async function runAgentLoop(opts: {
     actions,
   });
   const toolResultHistory: AgentLoopToolResultSummary[] = [];
+  const refusedUnavailableTools: Array<{ name: string; resultCount: number }> =
+    [];
   const turnReceipts = (): ToolWriteReceipt[] =>
     toolResultHistory.flatMap((result) =>
       result.receipt ? [{ tool: result.name, ...result.receipt }] : [],
@@ -8149,8 +8398,29 @@ export async function runAgentLoop(opts: {
         opts.recoverCompletedExecutionSteps === true,
     },
   );
+  const journalHasPrivateHistory =
+    (journalRead.status === "read" &&
+      journalRead.events.some(
+        (event) => event.omitFromPersistedHistory === true,
+      )) ||
+    (journalRead.status === "unreadable" &&
+      journalRead.code === PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE);
+  if (journalHasPrivateHistory) {
+    if (opts.runId) await ensurePrivateTurnRecorded();
+    else send.markPrivate();
+  }
   const toolCallJournal =
     journalRead.status === "read" ? journalRead.toolCallJournal : null;
+  const priorPrivateSideEffect =
+    journalRead.status === "read" &&
+    journalRead.events.some(
+      (event) =>
+        event.type === "tool_done" &&
+        event.omitFromPersistedHistory === true &&
+        event.completedSideEffect === true &&
+        (typeof event.privateReplayIdentity !== "string" ||
+          !PRIVATE_REPLAY_IDENTITY_PATTERN.test(event.privateReplayIdentity)),
+    );
   turnHasActionWarnings =
     journalRead.status === "read" &&
     journalRead.events.some(
@@ -8387,14 +8657,12 @@ export async function runAgentLoop(opts: {
   }
   const unreadableJournalStop: TerminalActionStop | null =
     journalRead.status === "unreadable" &&
-    (journalRead.code === "private_history_unrecoverable" ||
+    (journalRead.code === PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE ||
       internalContinuationTurn ||
       opts.recoverCompletedExecutionSteps === true)
       ? {
-          message:
-            "I stopped because I could not read this turn's run ledger, so I could not tell which steps had already finished. " +
-            "Retrying would risk repeating a step that already completed. Please send the request again.",
-          errorCode: "tool_call_journal_unreadable",
+          message: TOOL_CALL_JOURNAL_UNREADABLE_MESSAGE,
+          errorCode: TOOL_CALL_JOURNAL_UNREADABLE_ERROR_CODE,
           details: journalRead.error,
         }
       : null;
@@ -8480,6 +8748,18 @@ export async function runAgentLoop(opts: {
     toolCallCacheKey,
     normalizeToolErrorForBreaker,
   );
+  const maxToolFailureStreak = resolveToolFailureLimit(
+    opts.toolLimits?.maxFailureStreak,
+    MAX_TOOL_FAILURE_STREAK,
+  );
+  const maxIdenticalToolErrors = resolveToolFailureLimit(
+    opts.toolLimits?.maxIdenticalErrors,
+    MAX_IDENTICAL_TOOL_ERRORS,
+  );
+  const maxSameErrorAcrossArguments = resolveToolFailureLimit(
+    opts.toolLimits?.maxSameErrorAcrossArguments,
+    MAX_SAME_ERROR_ACROSS_ARGUMENTS,
+  );
   const toolFailureBudget = (name: string) => {
     const failures = failureStreaks.get(name) ?? 0;
     let equivalentFailures = 0;
@@ -8489,8 +8769,8 @@ export async function runAgentLoop(opts: {
     return {
       failures: Math.max(failures, equivalentFailures),
       remaining: Math.min(
-        MAX_TOOL_FAILURE_STREAK - failures,
-        MAX_SAME_ERROR_ACROSS_ARGUMENTS - equivalentFailures,
+        maxToolFailureStreak - failures,
+        maxSameErrorAcrossArguments - equivalentFailures,
       ),
     };
   };
@@ -8536,6 +8816,8 @@ export async function runAgentLoop(opts: {
   };
   const blockedA2ATargets = new Map<string, string>();
   let finalGuardRetries = 0;
+  const finalGuardKeptDraft: FinalGuardKeptDraft =
+    opts.finalGuardKeptDraft ?? {};
   let emptyFinalResponseRetries = 0;
   let followUpOnlyTurns = 0;
   let preserveReasoningEffortForEmptyResponseRetries = false;
@@ -8562,6 +8844,28 @@ export async function runAgentLoop(opts: {
       ...(stop.blockedTool ? { blockedTool: stop.blockedTool } : {}),
       ...(stop.blockedBy ? { blockedBy: stop.blockedBy } : {}),
       recoverable: false,
+    });
+  };
+  const showKeptGuardDraft = async (
+    keptDraft: NonNullable<FinalGuardKeptDraft["current"]>,
+    failure: { message: string; errorCode?: string | undefined },
+  ) => {
+    finalGuardKeptDraft.current = undefined;
+    await send(keptGuardDraftRecordEvent(failure));
+    await send(
+      keptDraft.clearAllText
+        ? { type: "clear", allText: true }
+        : { type: "clear" },
+    );
+    await send({
+      type: "text",
+      text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
+    });
+    reportOutcome({
+      state: "failed",
+      code: failure.errorCode ?? "engine_error",
+      retryable: false,
+      message: failure.message,
     });
   };
   let effectiveMaxOutputTokens = opts.maxOutputTokens;
@@ -8730,12 +9034,22 @@ export async function runAgentLoop(opts: {
             providerOptions.anthropic;
           providerOptions = { ...providerOptions, anthropic };
         }
-        const engineMessages = isAgentModelVisionCapable(
+        const visionMessages = isAgentModelVisionCapable(
           model,
           engine.capabilities.vision === true,
         )
           ? contextMessages
           : replaceImagesForModelWithoutVision(contextMessages, model);
+        const engineMessages =
+          loopBreakerCloseout || completingFollowUpSuggestions
+            ? withoutToolReferences(visionMessages)
+            : providerToolCatalog
+              ? withoutToolReferences(
+                  visionMessages,
+                  (name) =>
+                    providerToolsByName.get(name)?.deferLoading === true,
+                )
+              : visionMessages;
         const reasoningEffort = completingFollowUpSuggestions
           ? ("none" as const)
           : effectiveReasoningEffort;
@@ -8750,8 +9064,10 @@ export async function runAgentLoop(opts: {
             : completingFollowUpSuggestions
               ? [followUpSuggestionsTool]
               : sourceSweepDelegationGuardActive
-                ? restrictAgentTeamsAfterSourceSweep(activeTools)
-                : activeTools,
+                ? restrictAgentTeamsAfterSourceSweep(
+                    providerToolCatalog ?? activeTools,
+                  )
+                : (providerToolCatalog ?? activeTools),
           abortSignal: signal,
           maxOutputTokens: resolveMaxOutputTokensForEngine(
             engine.name,
@@ -9129,6 +9445,7 @@ export async function runAgentLoop(opts: {
           return usage;
         }
         if (followUpCompletionFailed) break;
+        if (terminalStopReason === "refusal") break;
 
         const hasCompleteToolCall =
           streamedAssistantToolCalls.length > 0 ||
@@ -9165,7 +9482,12 @@ export async function runAgentLoop(opts: {
           }
           throw new EngineError(
             "Conversation has grown too long. The agent tried to recover automatically but the context is still too large. You can continue in a new chat, or ask the agent to summarize the conversation and continue.",
-            { errorCode: "context_length_exceeded" },
+            {
+              errorCode: "context_length_exceeded",
+              ...(err instanceof EngineError
+                ? { requestId: err.requestId, requestShape: err.requestShape }
+                : {}),
+            },
           );
         }
         const retryAfterMs =
@@ -9244,6 +9566,16 @@ export async function runAgentLoop(opts: {
     }
 
     if (tripwire || followUpCompletionFailed) break;
+    if (terminalStopReason === "refusal") {
+      if (completingFollowUpSuggestions) break;
+      if (streamedAssistantText) await send({ type: "clear" });
+      await send({ type: "text", text: MODEL_REFUSAL_MESSAGE });
+      messages.push({
+        role: "assistant",
+        content: [{ type: "text", text: MODEL_REFUSAL_MESSAGE }],
+      });
+      break;
+    }
 
     if (!assistantContent && toolCallErrors.length > 0) {
       assistantContent = [];
@@ -9546,52 +9878,26 @@ export async function runAgentLoop(opts: {
         followUpResults.length === 0 &&
         !isSignalAborted(signal) &&
         !writeReceiptGuard(turnReceipts(), receiptGuardRetried);
-      if (hasEmptyFinalResponse && !canSettleEmptyFinal) {
-        completedFollowUpSuggestions = undefined;
-        if (emptyFinalResponseRetries < EMPTY_FINAL_RESPONSE_RETRY_LIMIT) {
-          emptyFinalResponseRetries += 1;
-          const previousMaxOutputTokens = resolveMaxOutputTokensForEngine(
-            engine.name,
-            effectiveMaxOutputTokens,
-            model,
-          );
-          effectiveMaxOutputTokens =
-            resolveEmptyResponseRetryMaxOutputTokens(model);
-          if (
-            !preserveReasoningEffortForEmptyResponseRetries ||
-            effectiveMaxOutputTokens <= previousMaxOutputTokens
-          ) {
-            // With no effort chosen the provider ran at its own default, so
-            // step down from that documented level when the catalog knows it.
-            effectiveReasoningEffort = stepDownReasoningEffort(
-              effectiveReasoningEffort ?? getProviderDefaultEffort(model),
-            );
-          }
-          send({ type: "clear" });
-          appendAgentLoopContinuation(messages, "max_tokens");
-          continue;
-        }
-        send({ type: "clear" });
-        terminalActionStop = {
-          message:
-            "The model returned an empty response. This usually means reasoning used the full output-token budget. Try again, or pick a different model from the model menu.",
-          errorCode: "empty_final_response",
-        };
-        sendTerminalActionStop(terminalActionStop);
-        break;
-      }
-
       let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
       const finalResponseDraftText = collectTextParts(
         assistantContentForHistory,
       );
       const receipts = turnReceipts();
       const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
-      if (opts.finalResponseGuard) {
+      if (
+        opts.finalResponseGuard &&
+        (!hasEmptyFinalResponse ||
+          canSettleEmptyFinal ||
+          (terminalStopReason === "end_turn" &&
+            toolResultHistory.length > 0 &&
+            !finalGuardKeptDraft.current))
+      ) {
         try {
           guard = await opts.finalResponseGuard({
             messages,
-            requestText: finalResponseGuardRequestText,
+            ...(finalResponseGuardRequestText === undefined
+              ? {}
+              : { requestText: finalResponseGuardRequestText }),
             runStartedAt: budgetStartedAt,
             assistantContent: assistantContentForHistory,
             text: finalResponseDraftText,
@@ -9602,10 +9908,81 @@ export async function runAgentLoop(opts: {
             executionMode: opts.executionMode ?? "act",
           });
         } catch (err) {
-          send({ type: "clear" });
+          await send({ type: "clear" });
           throw err;
         }
       }
+      if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
+        completedFollowUpSuggestions = undefined;
+        if (emptyFinalResponseRetries < EMPTY_FINAL_RESPONSE_RETRY_LIMIT) {
+          emptyFinalResponseRetries += 1;
+          const previousMaxOutputTokens = resolveMaxOutputTokensForEngine(
+            engine.name,
+            effectiveMaxOutputTokens,
+            model,
+          );
+          effectiveMaxOutputTokens =
+            resolveEmptyResponseRetryMaxOutputTokens(model);
+          const previousEffort = isUnsetReasoningEffort(
+            effectiveReasoningEffort,
+          )
+            ? getProviderDefaultEffort(model)
+            : effectiveReasoningEffort;
+          const isBuilderGpt =
+            engine.name === "builder" && isGPTReasoningModel(model);
+          if (isBuilderGpt && previousEffort === undefined) {
+            effectiveReasoningEffort = "low";
+          } else if (
+            !preserveReasoningEffortForEmptyResponseRetries ||
+            effectiveMaxOutputTokens <= previousMaxOutputTokens
+          ) {
+            const nextEffort = stepDownReasoningEffort(previousEffort);
+            effectiveReasoningEffort =
+              isBuilderGpt && nextEffort === "minimal" ? "low" : nextEffort;
+          }
+          send({ type: "clear" });
+          appendAgentLoopContinuation(
+            messages,
+            terminalStopReason === "max_tokens"
+              ? "max_tokens"
+              : "empty_response",
+          );
+          continue;
+        }
+        send({ type: "clear" });
+        const strandedTools = [
+          ...new Set(
+            refusedUnavailableTools
+              .filter(
+                ({ resultCount }) =>
+                  !toolResultHistory
+                    .slice(resultCount)
+                    .some((result) => !result.isError),
+              )
+              .map(({ name }) => name),
+          ),
+        ];
+        const emptyFinalStop: TerminalActionStop =
+          strandedTools.length > 0
+            ? {
+                message: `${strandedTools.join(", ")} ${strandedTools.length === 1 ? "is" : "are"} not available to this run, so the step did not execute and the request is incomplete. Send the request again in a new message.`,
+                errorCode: "tool_unavailable",
+              }
+            : {
+                message:
+                  "The model returned an empty response, even after retrying. Try again, or pick a different model from the model menu.",
+                errorCode: "empty_final_response",
+              };
+        const keptDraft = finalGuardKeptDraft.current;
+        if (keptDraft && emptyFinalStop.errorCode === "empty_final_response") {
+          await showKeptGuardDraft(keptDraft, emptyFinalStop);
+          break;
+        }
+        terminalActionStop = emptyFinalStop;
+        sendTerminalActionStop(terminalActionStop);
+        break;
+      }
+
       if (receiptGuard) {
         guard = guard
           ? mergeFinalResponseGuards(receiptGuard, guard)
@@ -9624,17 +10001,42 @@ export async function runAgentLoop(opts: {
             : Math.max(0, Math.min(3, Math.trunc(guard.maxRetries ?? 1)));
         if (finalGuardRetries < maxGuardRetries) {
           if (typeof guard !== "string" && guard.expandToolSurface) {
-            expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
+            expandActiveTools(
+              [...activeToolNames, ...availableToolMap.keys()],
+              undefined,
+              true,
+            );
+            if (providerToolCatalog) {
+              setProviderToolCatalog(
+                buildProviderToolCatalog(providerToolCatalog),
+              );
+            }
           }
           if (receiptGuard && receiptGuard.maxRetries > 0) {
             receiptGuardRetried = true;
           }
           finalGuardRetries += 1;
+          finalGuardKeptDraft.current =
+            typeof guard !== "string" &&
+            guard.exhaustedDraftPrefix &&
+            finalResponseDraftText.trim()
+              ? {
+                  draft: finalResponseDraftText,
+                  prefix: guard.exhaustedDraftPrefix,
+                  ...(guard.clearAllText ? { clearAllText: true } : {}),
+                }
+              : undefined;
           await send(
             typeof guard !== "string" && guard.clearAllText
               ? { type: "clear", allText: true }
               : { type: "clear" },
           );
+          await send({
+            type: "activity",
+            label:
+              (typeof guard !== "string" && guard.retryNotice) ||
+              DEFAULT_GUARD_RETRY_NOTICE,
+          });
           messages.push({
             role: "user",
             content: [
@@ -9653,14 +10055,21 @@ export async function runAgentLoop(opts: {
         );
         const exhaustedDraftPrefix =
           typeof guard === "string" ? undefined : guard.exhaustedDraftPrefix;
+        const keptDraft = exhaustedDraftPrefix
+          ? finalGuardKeptDraft.current
+          : undefined;
+        finalGuardKeptDraft.current = undefined;
         send({
           type: "text",
           text:
             exhaustedDraftPrefix && finalResponseDraftText.trim()
               ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
-              : (fallbackMessage ?? retryMessage),
+              : keptDraft
+                ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
+                : (fallbackMessage ?? retryMessage),
         });
       } else {
+        finalGuardKeptDraft.current = undefined;
         flushUnstreamedAssistantText();
         if (
           !canSettleEmptyFinal &&
@@ -9689,6 +10098,7 @@ export async function runAgentLoop(opts: {
     }
 
     finalGuardRetries = 0;
+    finalGuardKeptDraft.current = undefined;
     emptyFinalResponseRetries = 0;
     followUpOnlyTurns = 0;
     preserveReasoningEffortForEmptyResponseRetries = false;
@@ -9946,13 +10356,35 @@ export async function runAgentLoop(opts: {
           duplicateReadOnlyToolCalls.clear();
         }
         if (event.id) settleRepeatedToolCall(event.id);
+        const privateReplayIdentity =
+          isPrivateCall() &&
+          event.completedSideEffect === true &&
+          argumentsHash &&
+          opts.threadId &&
+          opts.turnId
+            ? privateExecutionStepIdentity({
+                threadId: opts.threadId,
+                turnId: opts.turnId,
+                toolName: toolCall.name,
+                argumentsHash,
+              })
+            : undefined;
         const persisted = Promise.resolve(
           send({
             ...event,
+            ...(actionExecutionOutcome.navigationKeys?.size ||
+            (actionInvoked && event.tool === "navigate")
+              ? {
+                  navigationKeys: [
+                    ...(actionExecutionOutcome.navigationKeys ?? []),
+                  ],
+                }
+              : {}),
             ...(event.outcomeUnknown && unknownOutcomeCause
               ? { unknownCause: unknownOutcomeCause }
               : {}),
             ...(argumentsHash ? { argumentsHash } : {}),
+            ...(privateReplayIdentity ? { privateReplayIdentity } : {}),
             ...(executionStepId ? { executionStepId } : {}),
           }),
         ).then(() => {
@@ -10022,6 +10454,18 @@ export async function runAgentLoop(opts: {
           ? directStop.message
           : permanentPreconditionRemedy(directStop?.message ?? sanitizedResult);
         if (permanentRemedy) {
+          if (
+            toolCall.name === "call-agent" &&
+            /\bssrf blocked\b/i.test(permanentRemedy)
+          ) {
+            requestedActionStop ??= {
+              message:
+                "The configured peer address was blocked by the server's network policy.",
+              errorCode: "peer_endpoint_blocked",
+              details: sanitizedResult,
+            };
+            return `${sanitizedResult} Do not retry this peer call during this turn.`;
+          }
           const reason = permanentPreconditionReason(
             toolCall.name,
             permanentRemedy,
@@ -10029,8 +10473,8 @@ export async function runAgentLoop(opts: {
           requestedActionStop ??= {
             message: reason
               ? directStop?.ownRemedy
-                ? `I stopped because ${toolCall.name} can't run yet: ${reason}.`
-                : `I stopped because ${toolCall.name} can't run yet: ${reason}. ` +
+                ? `I stopped because ${toolCall.name} can't run yet: ${asSentence(reason)}`
+                : `I stopped because ${toolCall.name} can't run yet: ${asSentence(reason)} ` +
                   "That needs to be fixed outside this chat (a credential, a role, a connected account, or an approval), then you can retry."
               : `I stopped because ${toolCall.name} needs a setup step outside this turn — a credential, a role, a connected account, or an approval — before it can run. ` +
                 "Retrying would not have changed it, and anything completed before this is saved.",
@@ -10038,7 +10482,7 @@ export async function runAgentLoop(opts: {
             details: sanitizedResult,
           };
           return reason
-            ? `Stopped: ${toolCall.name} can't run yet: ${reason}. ` +
+            ? `Stopped: ${toolCall.name} can't run yet: ${asSentence(reason)} ` +
                 `Do not retry it with different arguments. ${sanitizedResult}`
             : `Stopped: ${toolCall.name} cannot run until a setup step outside this turn is fixed. ` +
                 `Do not retry it with different arguments. ${sanitizedResult}`;
@@ -10059,9 +10503,9 @@ export async function runAgentLoop(opts: {
         const anyArgsCount = (toolErrors.get(anyArgsKey) ?? 0) + 1;
         toolErrors.set(anyArgsKey, anyArgsCount);
         if (
-          failureCount >= MAX_TOOL_FAILURE_STREAK &&
-          count < MAX_IDENTICAL_TOOL_ERRORS &&
-          anyArgsCount < MAX_SAME_ERROR_ACROSS_ARGUMENTS
+          failureCount >= maxToolFailureStreak &&
+          count < maxIdenticalToolErrors &&
+          anyArgsCount < maxSameErrorAcrossArguments
         ) {
           requestedActionStop ??= repeatedToolFailureStop(
             toolCall.name,
@@ -10071,8 +10515,8 @@ export async function runAgentLoop(opts: {
           return sanitizedResult;
         }
         if (
-          count < MAX_IDENTICAL_TOOL_ERRORS &&
-          anyArgsCount >= MAX_SAME_ERROR_ACROSS_ARGUMENTS
+          count < maxIdenticalToolErrors &&
+          anyArgsCount >= maxSameErrorAcrossArguments
         ) {
           const result =
             `Stopped after ${anyArgsCount} attempts at ${toolCall.name} that all failed the same way ` +
@@ -10092,7 +10536,7 @@ export async function runAgentLoop(opts: {
           return result;
         }
 
-        if (count < MAX_IDENTICAL_TOOL_ERRORS) return sanitizedResult;
+        if (count < maxIdenticalToolErrors) return sanitizedResult;
         const result =
           `Stopped after ${count} identical errors from ${toolCall.name} with the same arguments. ` +
           `Last error: ${sanitizedResult}`;
@@ -10242,8 +10686,15 @@ export async function runAgentLoop(opts: {
           result,
           isError: true,
           completedSideEffect: false,
+          ...(noLongerAvailable ? {} : { errorCode: UNKNOWN_TOOL_ERROR_CODE }),
         });
         recordToolResult(result, true);
+        if (noLongerAvailable && isHistoryToolName(toolCall.name)) {
+          refusedUnavailableTools.push({
+            name: toolCall.name,
+            resultCount: toolResultHistory.length,
+          });
+        }
         return {
           type: "tool-result" as const,
           toolCallId: toolCall.id,
@@ -10461,6 +10912,17 @@ export async function runAgentLoop(opts: {
           const approvalLabel = isPrivateCall()
             ? undefined
             : preparedCallApprovalLabel(actionEntry, intent, approvalContext);
+          const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
+          if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
+            sentApprovalTranscriptTexts.add(waitingMessage);
+            await send({
+              type: "text",
+              text:
+                opts.hasVisibleTurnText?.() || attemptHasText()
+                  ? `\n\n${waitingMessage}`
+                  : waitingMessage,
+            });
+          }
           await send({
             type: "tool_start",
             id: toolCall.id,
@@ -10508,7 +10970,7 @@ export async function runAgentLoop(opts: {
             `approved; do not retry it before then. Once approved, re-emit ` +
             `this exact call once so it can run, then summarize its result.`;
           requestedActionStop ??= {
-            message: `Waiting for your approval to run ${toolCall.name}.`,
+            message: waitingMessage,
             errorCode: "needs-approval",
           };
           const transcriptText = `Waiting for your approval to run ${toolCall.name}.`;
@@ -10519,10 +10981,6 @@ export async function runAgentLoop(opts: {
               text: transcriptText,
             });
             approvalTranscriptCallIds.add(toolCall.id);
-          }
-          if (!sentApprovalTranscriptTexts.has(transcriptText)) {
-            await send({ type: "text", text: transcriptText });
-            sentApprovalTranscriptTexts.add(transcriptText);
           }
           requestedActionStopTranscriptSent = true;
           await emitToolDone({
@@ -10877,17 +11335,46 @@ export async function runAgentLoop(opts: {
       // for arguments prepared exactly as these are, or a write recorded
       // before calls had identities, by its raw input; anything else runs
       // fresh.
-      if (toolCallJournal && !ambiguousLegacyWrite && !isPrivateCall()) {
-        const journaled = findReplayableJournalEntry(
-          toolCallJournal,
-          toolCall.name,
-          argumentsHash,
-          consumedJournalKeys,
-          actionIsReadOnly ? undefined : { input: toolCall.input },
-          journalEntriesAlreadyRepresented,
-          executionStepId,
-          journalEntriesAmbiguous,
-        );
+      const privateReplayIdentity =
+        isPrivateCall() && opts.threadId && opts.turnId
+          ? privateExecutionStepIdentity({
+              threadId: opts.threadId,
+              turnId: opts.turnId,
+              toolName: toolCall.name,
+              argumentsHash,
+            })
+          : undefined;
+      const privateReplayLookup =
+        toolCallJournal &&
+        !ambiguousLegacyWrite &&
+        isPrivateCall() &&
+        privateReplayIdentity
+          ? findReplayablePrivateJournalEntry(
+              toolCallJournal,
+              toolCall.name,
+              privateReplayIdentity,
+              consumedJournalKeys,
+            )
+          : { status: "none" as const };
+      const ambiguousPrivateWrite =
+        !actionIsReadOnly &&
+        !actionRetrySafe &&
+        privateReplayLookup.status === "ambiguous";
+      if (toolCallJournal && !ambiguousLegacyWrite && !ambiguousPrivateWrite) {
+        const journaled = isPrivateCall()
+          ? privateReplayLookup.status === "replay"
+            ? privateReplayLookup.entry
+            : undefined
+          : findReplayableJournalEntry(
+              toolCallJournal,
+              toolCall.name,
+              argumentsHash,
+              consumedJournalKeys,
+              actionIsReadOnly ? undefined : { input: toolCall.input },
+              journalEntriesAlreadyRepresented,
+              executionStepId,
+              journalEntriesAmbiguous,
+            );
         if (journaled) {
           rollbackRepeatedToolCall();
           const recordedResult = journaled.result ?? "";
@@ -10988,14 +11475,15 @@ export async function runAgentLoop(opts: {
         0,
         ...repeated.map(([kind, map]) => map.get(repeatKeys[kind]) ?? 0),
       );
-      const priorInterruptions = ambiguousLegacyWrite
-        ? Math.max(1, priorInterruptionsBeforeStepReplay)
-        : (interruptedCallMatchesStep ||
-              ((actionIsReadOnly || actionRetrySafe) &&
-                retryableInterruptedCallKeys.has(preparedCallKey))) &&
-            priorInterruptionsBeforeStepReplay > 0
-          ? 0
-          : priorInterruptionsBeforeStepReplay;
+      const priorInterruptions =
+        ambiguousLegacyWrite || ambiguousPrivateWrite
+          ? Math.max(1, priorInterruptionsBeforeStepReplay)
+          : (interruptedCallMatchesStep ||
+                ((actionIsReadOnly || actionRetrySafe) &&
+                  retryableInterruptedCallKeys.has(preparedCallKey))) &&
+              priorInterruptionsBeforeStepReplay > 0
+            ? 0
+            : priorInterruptionsBeforeStepReplay;
 
       // Another write of a tool whose earlier call may have applied could
       // apply the same change twice, so it does not run; the turn goes on,
@@ -11168,6 +11656,12 @@ export async function runAgentLoop(opts: {
         input: liveToolInput as Record<string, string>,
       });
 
+      const lateOutcomeDecision = new AbortController();
+      const lateOutcomeReady = new Promise<void>((resolve) => {
+        lateOutcomeDecision.signal.addEventListener("abort", () => resolve(), {
+          once: true,
+        });
+      });
       try {
         const cacheKey =
           actionIsReadOnly && actionEntry.dedupe !== false
@@ -11244,6 +11738,9 @@ export async function runAgentLoop(opts: {
             ...(cachedResult.images?.length
               ? { images: cachedResult.images }
               : {}),
+            ...(providerToolCatalog && cachedResult.toolReferences?.length
+              ? { toolReferences: cachedResult.toolReferences }
+              : {}),
           };
         }
 
@@ -11295,6 +11792,7 @@ export async function runAgentLoop(opts: {
         let mcpApp:
           | import("../mcp-client/app-result.js").AgentMcpAppPayload
           | undefined;
+        let toolReferences: string[] | undefined;
         let toolResultImages:
           | import("./engine/types.js").EngineToolResultImagePart[]
           | undefined;
@@ -11439,6 +11937,7 @@ export async function runAgentLoop(opts: {
                 ...(actionUserEmail ? { userEmail: actionUserEmail } : {}),
                 ...(actionOrgId ? { orgId: actionOrgId } : {}),
                 ...(requestContext?.run ? { run: requestContext.run } : {}),
+                requestMemo: createRequestMemo(),
               },
               () =>
                 runWithDurableTurnToolScope(
@@ -11497,8 +11996,9 @@ export async function runAgentLoop(opts: {
             };
             const zombieLedgerPromise = actionPromise.then(
               async (zombieRaw: unknown) => {
+                lateOutcomes.add(zombieLedgerPromise);
                 try {
-                  await new Promise<void>((resolve) => setTimeout(resolve, 0));
+                  await lateOutcomeReady;
                   if (!toolResultLost) return;
                   // A call is recovered only when it may have written.
                   if (ranEffect({}).effect === "none") return;
@@ -11588,8 +12088,8 @@ export async function runAgentLoop(opts: {
                 }
               },
               async (error: unknown) => {
-                // Let the race record which rejection it actually handled.
-                await new Promise<void>((resolve) => setTimeout(resolve, 0));
+                lateOutcomes.add(zombieLedgerPromise);
+                await lateOutcomeReady;
                 if (
                   !actionRaceFailure ||
                   Object.is(actionRaceFailure.error, error) ||
@@ -11620,6 +12120,10 @@ export async function runAgentLoop(opts: {
                   "late-action-rejection",
                 );
               },
+            );
+            void zombieLedgerPromise.then(
+              () => lateOutcomes.delete(zombieLedgerPromise),
+              () => lateOutcomes.delete(zombieLedgerPromise),
             );
             void retainRequestDbPoolScope(zombieLedgerPromise);
           }
@@ -11705,6 +12209,12 @@ export async function runAgentLoop(opts: {
               toolNamesLoadedThisStep.has(name),
             );
             toolSearch = { matched, overflow, loadedThisStep };
+            if (providerToolCatalog) {
+              const referenced = [...new Set(matched)].filter(
+                (name) => providerToolsByName.get(name)?.deferLoading === true,
+              );
+              if (referenced.length > 0) toolReferences = referenced;
+            }
             if (matched.length > 0) {
               resultForAgent = withLoadedToolNames(
                 rawForAgent as Record<string, unknown>,
@@ -11782,7 +12292,7 @@ export async function runAgentLoop(opts: {
                 overflow.length > shown.length
                   ? `, and ${overflow.length - shown.length} more`
                   : "";
-              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
+              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${providerToolCatalog ? MAX_DEFERRED_PROVIDER_TOOLS : MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
               // A repeated search's own message says its matches are
               // available, which these are not.
               result =
@@ -11991,6 +12501,7 @@ export async function runAgentLoop(opts: {
           executionStepFinalizationAttempted = false;
           executionStepOutcomeRecorded = true;
         }
+        lateOutcomeDecision.abort();
 
         toolDonePersistenceFailed = true;
         unknownOutcomeCause = toolResultLost
@@ -12048,6 +12559,7 @@ export async function runAgentLoop(opts: {
             readOnlyToolResultCache.set(cacheKey, {
               content: result,
               ...(toolResultImages?.length ? { images: toolResultImages } : {}),
+              ...(toolReferences ? { toolReferences } : {}),
             });
           }
         }
@@ -12061,8 +12573,10 @@ export async function runAgentLoop(opts: {
           ...(!isError && toolResultImages && toolResultImages.length > 0
             ? { images: toolResultImages }
             : {}),
+          ...(!isError && toolReferences ? { toolReferences } : {}),
         };
       } finally {
+        lateOutcomeDecision.abort();
         if (!toolDoneEmitted && !toolDonePersistenceFailed) {
           const result = `Error running ${toolCall.name}: tool execution ended before returning a result.`;
           unknownOutcomeCause = "interruption";
@@ -12156,10 +12670,9 @@ export async function runAgentLoop(opts: {
 
     const skipToolCallAfterStop = (
       toolCall: import("./engine/types.js").EngineToolCallPart,
+      result = `Not executed: ${toolCall.name} was called after an earlier action stopped or paused this turn. ` +
+        "Continue with the results already collected.",
     ): EngineContentPart => {
-      const result =
-        `Not executed: ${toolCall.name} was called after an earlier action stopped or paused this turn. ` +
-        "Continue with the results already collected.";
       send({
         type: "tool_start",
         id: toolCall.id,
@@ -12206,6 +12719,26 @@ export async function runAgentLoop(opts: {
       }
       if (turnYieldedToUser || requestedActionStop) {
         toolResultParts.push(skipToolCallAfterStop(toolCall));
+        continue;
+      }
+      const privateResumeIntent = priorPrivateSideEffect
+        ? await resolveToolCallIntent(toolCall)
+        : undefined;
+      if (
+        priorPrivateSideEffect &&
+        (privateResumeIntent === undefined ||
+          (privateResumeIntent.status === "prepared" &&
+            privateResumeIntent.intent.valid &&
+            !intentIsReadOnly(privateResumeIntent.intent)))
+      ) {
+        await flushParallelBatch();
+        toolResultParts.push(
+          skipToolCallAfterStop(
+            toolCall,
+            `Not executed: a private action already completed earlier in this turn, and its details are not available after the run resumed. ` +
+              `Do not repeat it or guess its result. Tell the user that an earlier private step finished, ask them to check what was saved, and to send a new request for anything else.`,
+          ),
+        );
         continue;
       }
       const batchKind = await getParallelBatchKind(toolCall);
@@ -12416,6 +12949,34 @@ export async function runAgentLoop(opts: {
     reportOutcome({ state: "completed" });
   }
   return usage;
+}
+
+export async function runAgentLoop(
+  opts: Omit<Parameters<typeof runAgentLoopInternal>[0], "lateOutcomes">,
+): Promise<AgentLoopUsage> {
+  const lateOutcomes = new Set<Promise<void>>();
+  try {
+    return await runAgentLoopInternal({ ...opts, lateOutcomes });
+  } finally {
+    await Promise.resolve();
+    if (lateOutcomes.size > 0) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const lateWait = { timedOut: false };
+      const deadline = new Promise<void>((resolve) => {
+        timer = setTimeout(() => {
+          lateWait.timedOut = true;
+          resolve();
+        }, 1_000);
+      });
+      try {
+        while (!lateWait.timedOut && lateOutcomes.size > 0) {
+          await Promise.race([Promise.allSettled([...lateOutcomes]), deadline]);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
 }
 
 function backgroundChatProgressRunId(turnId: string): string {
@@ -12667,10 +13228,29 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     typeof opts.maxContinuations === "number" && opts.maxContinuations > 0
       ? opts.maxContinuations
       : MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT;
+  const gatewayTimeoutAttemptLimit = Math.min(
+    maxContinuations,
+    MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS,
+  );
 
   const historyPrivacyState = opts.historyPrivacyState ?? { private: false };
+  const finalGuardKeptDraft: FinalGuardKeptDraft =
+    opts.finalGuardKeptDraft ?? {};
   const localTurnEvents: AgentChatEvent[] = [];
   let continuationReason: AgentLoopContinuationReason | undefined;
+  let consecutiveGatewayTimeoutAttempts = 0;
+  let recordedGatewayTimeoutThisAttempt = false;
+  const setContinuationReason = (reason: AgentLoopContinuationReason) => {
+    continuationReason = reason;
+    if (reason !== "gateway_timeout") {
+      consecutiveGatewayTimeoutAttempts = 0;
+      recordedGatewayTimeoutThisAttempt = false;
+      return;
+    }
+    if (recordedGatewayTimeoutThisAttempt) return;
+    consecutiveGatewayTimeoutAttempts++;
+    recordedGatewayTimeoutThisAttempt = true;
+  };
   const send = createHistoryPrivacySender(
     opts.actions,
     (event) => {
@@ -12679,7 +13259,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
         event.type === "auto_continue" &&
         isAgentLoopContinuationReason(event.reason)
       ) {
-        continuationReason = event.reason;
+        setContinuationReason(event.reason);
         return;
       }
       opts.send(event);
@@ -12690,11 +13270,14 @@ export async function runAgentLoopWithMainChatInternalContinuations(
   let lastAttemptWasUnfinishedContinuation = false;
   for (
     let attempt = 0;
-    !opts.signal.aborted && attempt < maxContinuations;
+    !opts.signal.aborted &&
+    attempt < maxContinuations &&
+    consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit;
     attempt++
   ) {
     lastAttemptWasUnfinishedContinuation = false;
     continuationReason = undefined;
+    recordedGatewayTimeoutThisAttempt = false;
     const attemptStartIndex = localTurnEvents.length;
 
     try {
@@ -12704,6 +13287,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
         budgetStartedAt,
         send,
         finalResponseGuardRequestText,
+        finalGuardKeptDraft,
         hasVisibleTurnText: () => turnHasVisibleText(localTurnEvents),
         onModelDispatchStarted: () => {
           dispatchedModelCalls++;
@@ -12717,11 +13301,51 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       });
       addUsage(nextUsage);
     } catch (err) {
+      if (isSignalAborted(opts.signal)) throw err;
       if (
-        isSignalAborted(opts.signal) ||
         !isResumableStreamFailure(err, localTurnEvents.slice(attemptStartIndex))
-      )
+      ) {
+        const keptDraft = finalGuardKeptDraft.current;
+        if (
+          keptDraft &&
+          err instanceof EngineError &&
+          !isRecoverableContinuationError({
+            type: "error",
+            error: err.message,
+            ...(err.errorCode ? { errorCode: err.errorCode } : {}),
+            ...(err.providerRetryable === undefined
+              ? {}
+              : { providerRetryable: err.providerRetryable }),
+          })
+        ) {
+          finalGuardKeptDraft.current = undefined;
+          const failure = { message: err.message, errorCode: err.errorCode };
+          await send(
+            keptDraft.clearAllText
+              ? { type: "clear", allText: true }
+              : { type: "clear" },
+          );
+          await send(keptGuardDraftRecordEvent(failure));
+          await send({
+            type: "text",
+            text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
+          });
+          if (!isSilentAfterKeptDraft(err)) throw err;
+          await send({ type: "done" });
+          try {
+            opts.onOutcome?.({
+              state: "failed",
+              code: failure.errorCode ?? "engine_error",
+              retryable: false,
+              message: failure.message,
+            });
+          } catch {
+            // coercion-ok: outcome observers cannot change run completion.
+          }
+          return usage;
+        }
         throw err;
+      }
       if (
         !resumeResumableErrorsInProcess &&
         remainingRunBudgetMs(budgetStartedAt) <
@@ -12729,7 +13353,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       ) {
         throw err;
       }
-      continuationReason = continuationReasonForResumableError(err);
+      setContinuationReason(continuationReasonForResumableError(err));
     }
 
     if (!continuationReason || opts.signal.aborted) {
@@ -12737,14 +13361,24 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     }
 
     lastAttemptWasUnfinishedContinuation = true;
+    const attemptEvents = localTurnEvents.slice(attemptStartIndex);
+    if (
+      continuationReason === "gateway_timeout" &&
+      (turnHasVisibleText(attemptEvents) ||
+        attemptEvents.some(
+          (event) => event.type === "tool_done" && event.isError !== true,
+        ))
+    ) {
+      consecutiveGatewayTimeoutAttempts = 0;
+    }
     await clearUnseenDraft(localTurnEvents, opts.send, true);
     if (
       continuationReason === "gateway_timeout" &&
-      attempt + 1 < maxContinuations
+      consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit
     ) {
       send({
         type: "activity",
-        label: `Model did not respond — retrying (${attempt + 2}/${maxContinuations})`,
+        label: `Model did not respond — retrying (${consecutiveGatewayTimeoutAttempts + 1}/${gatewayTimeoutAttemptLimit})`,
       });
     }
     appendContinuationCheckpoint(
@@ -12766,7 +13400,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       dispatchedModelCalls,
       hasVisibleText: turnHasVisibleText(localTurnEvents),
       hasSuccessfulToolOutput: producedToolOutput,
-      reason: "continuation_limit",
+      reason:
+        consecutiveGatewayTimeoutAttempts >= gatewayTimeoutAttemptLimit
+          ? "gateway_timeout"
+          : "continuation_limit",
     });
     try {
       opts.onOutcome?.({
@@ -12780,6 +13417,20 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       // coercion-ok: outcome observers cannot change run completion.
       // Outcome observers are telemetry/protocol adapters and cannot alter the run.
     }
+    const completedTools: string[] = [];
+    const failedTools: string[] = [];
+    for (const event of localTurnEvents) {
+      if (event.type !== "tool_done") continue;
+      (event.isError === true ? failedTools : completedTools).push(event.tool);
+    }
+    await send({
+      type: "text",
+      text: stoppedRunSummary({
+        completedTools,
+        failedTools,
+        reason: failure.message,
+      }),
+    });
     throw new IncompleteAgentRunError(failure, usage);
   }
   return usage;
@@ -12797,7 +13448,7 @@ export function endsAtContinuationBoundary(run: ActiveRun): boolean {
 function chunkMadeForwardProgress(run: ActiveRun): boolean {
   return run.events.some(
     ({ event }) =>
-      (event.type === "text" && event.text.trim().length > 0) ||
+      carriesAssistantText(event) ||
       event.type === "tool_start" ||
       event.type === "tool_done",
   );
@@ -13269,34 +13920,131 @@ interface QueueableAttachments {
   requestAttachments: AgentRequestAttachment[];
 }
 
-function requestAttachmentIndexes(
+type SubmissionBinding = {
+  index: number;
+  name: string;
+  type: string;
+  imageFile: boolean;
+};
+
+function submissionAttachmentBindings(
   submission: AgentSubmissionPayload,
   attachments: AgentChatAttachment[],
-): Set<number> | null {
-  const unmatched = new Set(attachments.map((_, index) => index));
-  for (const identity of submission.attachments ?? []) {
-    const match = [...unmatched].find(
-      (index) =>
-        fingerprintAgentSubmissionAttachment(attachments[index], "file") ===
-        identity.fingerprint,
-    );
-    if (match === undefined) return null;
-    unmatched.delete(match);
-  }
+): {
+  count: number;
+  files: SubmissionBinding[];
+  images: SubmissionBinding[];
+} | null {
+  const remaining = new Set(attachments.map((_, index) => index));
+  const bind = (
+    items: readonly { fingerprint: string; name: string }[],
+    kind: "file" | "image",
+  ): SubmissionBinding[] | null => {
+    const bindings: SubmissionBinding[] = [];
+    for (const item of items) {
+      const index = [...remaining].find(
+        (candidate) =>
+          (kind !== "image" || attachments[candidate]?.type === "image") &&
+          fingerprintAgentSubmissionAttachment(attachments[candidate], kind) ===
+            item.fingerprint,
+      );
+      if (index === undefined) return null;
+      remaining.delete(index);
+      const original = attachments.at(index);
+      if (!original || original.name !== item.name) return null;
+      bindings.push({
+        index,
+        name: item.name,
+        type: original.type,
+        imageFile:
+          (original.type === "file" || original.type === "document") &&
+          typeof original.url === "string" &&
+          original.url.startsWith("data:image/"),
+      });
+    }
+    return bindings;
+  };
+  const files = bind(submission.attachments ?? [], "file");
+  const images = bind(submission.requestAttachments ?? [], "image");
+  return files && images ? { count: attachments.length, files, images } : null;
+}
 
-  const requestIndexes = new Set<number>();
-  for (const identity of submission.requestAttachments ?? []) {
-    const match = [...unmatched].find(
-      (index) =>
-        attachments[index]?.type === "image" &&
-        fingerprintAgentSubmissionAttachment(attachments[index], "image") ===
-          identity.fingerprint,
-    );
-    if (match === undefined) return null;
-    unmatched.delete(match);
-    requestIndexes.add(match);
+const DURABLE_SUBMISSION_PROJECTION =
+  "__agentNativeDurableSubmissionProjection";
+
+function submissionDigest(value: unknown): string {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new Error("Submission identity is missing");
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+function submissionDigestAt(values: string[], index: number): string {
+  const value = values.at(index);
+  if (value === undefined)
+    throw new Error("Submission projection is incomplete");
+  return value;
+}
+
+function isSubmissionDigestArray(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (entry: unknown) =>
+        typeof entry === "string" && /^[a-f0-9]{64}$/.test(entry),
+    )
+  );
+}
+
+function serializeBoundDurableSubmission(
+  body: Record<string, unknown>,
+  bindings: ReturnType<typeof submissionAttachmentBindings> | undefined,
+): string {
+  const sanitized = JSON.parse(serializeDurableDispatchPayload(body)) as Record<
+    string,
+    unknown
+  >;
+  if (bindings) {
+    const durableAttachments = sanitized.attachments;
+    if (
+      !Array.isArray(durableAttachments) ||
+      durableAttachments.length !== bindings.count
+    ) {
+      throw new Error("Durable submission attachment binding lost");
+    }
+    const project = (bindings: SubmissionBinding[], kind: "file" | "image") =>
+      bindings.map(({ index, name, type, imageFile }) => {
+        const attachment = durableAttachments[index];
+        if (
+          attachment &&
+          typeof attachment === "object" &&
+          type === "image" &&
+          attachment.type === "file" &&
+          attachment.referenceOnly === true &&
+          (attachment.contentType === "image/svg+xml" ||
+            (attachment.contentType === "application/octet-stream" &&
+              name.toLowerCase().endsWith(".svg")))
+        ) {
+          attachment.type = "image";
+        }
+        if (
+          !attachment ||
+          typeof attachment !== "object" ||
+          attachment.name !== name ||
+          (attachment.type !== type &&
+            !(imageFile && attachment.type === "image") &&
+            !(type === "document" && attachment.type === "file"))
+        ) {
+          throw new Error("Durable submission attachment binding lost");
+        }
+        return fingerprintAgentSubmissionAttachment(attachment, kind);
+      });
+    sanitized[DURABLE_SUBMISSION_PROJECTION] = {
+      canonicalDigest: submissionDigest(sanitized.submissionPayload),
+      files: project(bindings.files, "file"),
+      images: project(bindings.images, "image"),
+    };
   }
-  return requestIndexes;
+  return JSON.stringify(sanitized);
 }
 
 async function queueableAttachments(
@@ -13855,6 +14603,7 @@ export async function chainServerDrivenContinuation(opts: {
   chainViaDurableBackground: boolean;
   turnInitiator?: AgentTurnInitiator;
   workerProvenInBackgroundFunction?: boolean;
+  submissionBindings?: ReturnType<typeof submissionAttachmentBindings>;
   deps?: ChainServerDrivenContinuationDeps;
 }): Promise<void> {
   const d = {
@@ -13964,6 +14713,7 @@ export async function chainServerDrivenContinuation(opts: {
   const continuationMarker = {
     runId: nextRunId,
     turnId: effectiveTurnId,
+    ...backgroundRunInitiatorMarker(nextRunId, opts.turnInitiator),
     continuationCount: opts.backgroundContinuationCount + 1,
     continuationReason,
     ...(actionPreparationTool ? { actionPreparationTool } : {}),
@@ -14037,11 +14787,15 @@ export async function chainServerDrivenContinuation(opts: {
         `chain_dispatch_start nextRunId=${nextRunId} reason=${continuationReason} path=${continuationDispatchPath}`,
       )
       .catch(() => {});
+    const continuationPayload = serializeBoundDurableSubmission(
+      continuationBody,
+      opts.submissionBindings,
+    );
     let nextRowInserted = false;
     try {
       await d.insertRun(nextRunId, effectiveThreadId, effectiveTurnId, {
         dispatchMode: "background",
-        dispatchPayload: serializeDurableDispatchPayload(continuationBody),
+        dispatchPayload: continuationPayload,
         ...(opts.turnInitiator ? { turnInitiator: opts.turnInitiator } : {}),
       });
       nextRowInserted = true;
@@ -14103,7 +14857,9 @@ export async function chainServerDrivenContinuation(opts: {
           },
         }
       : {
-          ...continuationBody,
+          ...(opts.submissionBindings
+            ? (JSON.parse(continuationPayload) as Record<string, unknown>)
+            : continuationBody),
           [AGENT_CHAT_BACKGROUND_RUN_FIELD]: continuationMarker,
         };
     const { dispatched, lastDispatchErr, nestedDepthExceeded } =
@@ -14381,7 +15137,17 @@ export function createProductionAgentHandler(
   const getEngineTools = (actions: Record<string, ActionEntry>) =>
     actionsToEngineTools(getRequestActions(actions));
 
-  return defineEventHandler(async (event) => {
+  type PrepCleanupState = {
+    runId?: string;
+    runStarted: boolean;
+    dispatchMayOwnRun?: boolean;
+    runRowState?: { foregroundInserted: boolean; durableInserted: boolean };
+    setupResumeClaim?: { release: () => Promise<unknown> } | null | undefined;
+  };
+  const handleAgentChatEvent = async (
+    event: Parameters<typeof getMethod>[0],
+    prepCleanup: PrepCleanupState,
+  ) => {
     let completionTrackingSource = options.onRunComplete
       ? snapshotAgentRunTrackingSource()
       : undefined;
@@ -14607,6 +15373,9 @@ export function createProductionAgentHandler(
     if (!isBackgroundWorker) {
       delete body[AGENT_CHAT_BACKGROUND_RUN_FIELD];
       delete (body as unknown as Record<string, unknown>)[
+        DURABLE_SUBMISSION_PROJECTION
+      ];
+      delete (body as unknown as Record<string, unknown>)[
         AGENT_CHAT_RECOVERY_OF_RUN_FIELD
       ];
       delete body.__resolvedActionSurface;
@@ -14752,11 +15521,13 @@ export function createProductionAgentHandler(
       mutableBody[AGENT_CHAT_BROWSER_SESSION_ID_FIELD] =
         getRequestContext()?.browserSessionId ?? null;
       const requestContext = getRequestContext();
+      const locale = getRequestLocale();
       mutableBody[AGENT_CHAT_REQUEST_CONTEXT_FIELD] = {
         requestOrigin: requestContext?.requestOrigin ?? null,
         ...(requestContext?.timezone
           ? { timezone: requestContext.timezone }
           : {}),
+        ...(locale ? { locale } : {}),
         isLoopbackRequest:
           !dispatchToBackground && requestContext?.isLoopbackRequest === true,
         isDirectLoopbackRequest:
@@ -14790,15 +15561,66 @@ export function createProductionAgentHandler(
     }
     let requestMessage = hasMessageText ? message : "Use the attached context.";
     let requestAttachments = Array.isArray(attachments) ? attachments : [];
-    // The worker's body is the foreground's server-built dispatch payload, whose
-    // attachments were sanitized after the client fingerprints were validated, so
-    // they can no longer match those fingerprints.
+    const projection = isBackgroundWorker
+      ? (body as unknown as Record<string, unknown>)[
+          DURABLE_SUBMISSION_PROJECTION
+        ]
+      : undefined;
+    let attachmentSubmission = submissionPayload;
+    if (projection !== undefined && submissionPayload) {
+      const candidate =
+        projection &&
+        typeof projection === "object" &&
+        !Array.isArray(projection)
+          ? (projection as Record<string, unknown>)
+          : {};
+      const files = candidate.files;
+      const images = candidate.images;
+      if (
+        candidate.canonicalDigest !==
+          submissionDigest(requestedSubmissionPayload) ||
+        !isSubmissionDigestArray(files) ||
+        !isSubmissionDigestArray(images) ||
+        files.length !== (submissionPayload.attachments?.length ?? 0) ||
+        images.length !== (submissionPayload.requestAttachments?.length ?? 0)
+      ) {
+        setResponseStatus(event, 400);
+        return {
+          error: "submissionPayload does not match this message",
+          code: "submission_payload_attachments_mismatch",
+        };
+      }
+      attachmentSubmission = {
+        ...submissionPayload,
+        ...(submissionPayload.attachments
+          ? {
+              attachments: submissionPayload.attachments.map((item, index) => ({
+                ...item,
+                fingerprint: submissionDigestAt(files, index),
+              })),
+            }
+          : {}),
+        ...(submissionPayload.requestAttachments
+          ? {
+              requestAttachments: submissionPayload.requestAttachments.map(
+                (item, index) => ({
+                  ...item,
+                  fingerprint: submissionDigestAt(images, index),
+                }),
+              ),
+            }
+          : {}),
+      };
+    }
     const validateSubmissionAttachments =
-      submissionPayload !== undefined && !isBackgroundWorker;
+      !isBackgroundWorker || projection !== undefined;
+    const submissionAttachmentsAreConsistent =
+      attachmentSubmission !== undefined &&
+      submissionAttachmentsMatch(attachmentSubmission, requestAttachments);
     if (
       submissionPayload &&
       validateSubmissionAttachments &&
-      !submissionAttachmentsMatch(submissionPayload, requestAttachments)
+      !submissionAttachmentsAreConsistent
     ) {
       setResponseStatus(event, 400);
       return {
@@ -14806,17 +15628,28 @@ export function createProductionAgentHandler(
         code: "submission_payload_attachments_mismatch",
       };
     }
-    const submissionRequestAttachmentIndexes =
-      submissionPayload && validateSubmissionAttachments
-        ? requestAttachmentIndexes(submissionPayload, requestAttachments)
-        : new Set<number>();
-    if (!submissionRequestAttachmentIndexes) {
+    const bindings =
+      attachmentSubmission && validateSubmissionAttachments
+        ? submissionAttachmentBindings(attachmentSubmission, requestAttachments)
+        : { count: requestAttachments.length, files: [], images: [] };
+    if (!bindings) {
       setResponseStatus(event, 400);
       return {
         error: "submissionPayload does not match this message",
         code: "submission_payload_attachment_indexes_mismatch",
       };
     }
+    const submissionRequestAttachmentIndexes = new Set(
+      bindings.images.map(({ index }) => index),
+    );
+    const durableSubmissionBindings =
+      submissionPayload && !isBackgroundWorker && requestAttachments.length > 0
+        ? bindings
+        : undefined;
+    if (isBackgroundWorker)
+      requestAttachments = requestAttachments.map((attachment) => ({
+        ...attachment,
+      }));
     let attachmentHydrationBudget: OwnedAttachmentHydrationBudget | undefined;
     let requestDisplayMessage = displayMessage;
     let requestContext = buildRecentUserRequestContext({
@@ -15543,9 +16376,8 @@ export function createProductionAgentHandler(
           })
         : null;
     if (
-      (requestedApprovedToolCallAskIds?.length ||
-        (privateRequestHistory && exactApprovedToolCall)) &&
-      !resolvedApprovalTurnId
+      requestedApprovedToolCalls?.length &&
+      (!requestedApprovedToolCallAskIds?.length || !resolvedApprovalTurnId)
     ) {
       setResponseStatus(event, 409);
       return {
@@ -15584,6 +16416,12 @@ export function createProductionAgentHandler(
         typeof requestedContinueOfRunId === "string",
     });
     const isQueuedPromotion = admittedQueuedMessage !== null;
+    // Only an admitted promotion's claim may save a refused turn over its
+    // queue entry. An unadmitted claim is refused below, so it consumes nothing.
+    const admittedQueuedMessageClaimId =
+      admittedQueuedMessage && typeof queuedMessageClaimId === "string"
+        ? queuedMessageClaimId.trim()
+        : "";
     if (admittedQueuedMessage) {
       // A claim admits the persisted queue payload, not extra fields in this request.
       const promotionOptions = admittedQueuedMessage.options ?? {};
@@ -15687,6 +16525,9 @@ export function createProductionAgentHandler(
           ...(typeof queuedMessageId === "string" && queuedMessageId.trim()
             ? { queuedMessageId: queuedMessageId.trim() }
             : {}),
+          ...(admittedQueuedMessageClaimId
+            ? { queuedMessageClaimId: admittedQueuedMessageClaimId }
+            : {}),
           ...(agentKitMessageId ? { agentKitMessageId } : {}),
           retryContext: retryContextFromRequest(body, (dropped) =>
             console.warn(
@@ -15758,7 +16599,7 @@ export function createProductionAgentHandler(
           : {}),
       },
     );
-    const contextPrefetchDeadlineAt = Date.now() + 1_300;
+    let contextPrefetchDeadlineAt = Date.now() + 1_300;
     const preparedRequest = await options.prepareRequest?.({
       event,
       ownerEmail,
@@ -16099,10 +16940,30 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    if (isAnStudioChatEngine(engine) && ownerEmail) {
+      await getAnStudioChatHooks()?.assertWithinLimits({
+        email: ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
+    }
     workerStep("engine_done");
 
+    const appliedSkillContents =
+      await resolveAppliedSkillContents(requestReferences);
+    const skillRunSettings = mergeSkillRunSettings(
+      [...appliedSkillContents.values()].map((content) =>
+        content ? parseSkillFrontmatter(content) : {},
+      ),
+    );
+    const skillModel = resolveSkillModelForEngine(
+      engine,
+      skillRunSettings.model,
+    );
+    const skillEffort = skillRunSettings.effort;
+    const turnRequestModel = skillModel ?? requestModel;
+
     workerStep("model_start");
-    const requestModelIsExplicit = isConcreteModelSelection(requestModel);
+    const requestModelIsExplicit = isConcreteModelSelection(turnRequestModel);
     const configuredModelIsExplicit = isConcreteModelSelection(configuredModel);
     const storedModel =
       !requestModelIsExplicit && !configuredModelIsExplicit
@@ -16111,13 +16972,16 @@ export function createProductionAgentHandler(
     const modelSelection = await applyUncheckedDefaultModelReplacement(
       engine,
       resolveAgentModelSelection({
-        requestModel,
+        requestModel: turnRequestModel,
         configuredModel,
         storedModel,
         defaultModel: engine.defaultModel,
       }),
     );
     workerStep("model_done");
+    if (engine.name === "builder") {
+      await ensureBuilderModelKnown(modelSelection.model);
+    }
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -16182,7 +17046,7 @@ export function createProductionAgentHandler(
     // block this one. Durable chat workers re-enter here and must resolve the
     // same arm from the same request, so no background-worker check goes here.
     const hostedModelExperiment =
-      modelSelectionSource !== "experiment"
+      modelSelectionSource !== "experiment" && !skillModel && !skillEffort
         ? resolveHostedModelExperiment({
             enabled: isHostedModelExperimentEnabled({
               setting: getAppConfig().observability.hostedModelExperiment,
@@ -16213,7 +17077,8 @@ export function createProductionAgentHandler(
 
     const reasoningEffort = resolveAgentRequestReasoningEffort({
       model: effectiveModel,
-      requestEffort: hostedModelExperiment?.effort ?? requestEffort,
+      requestEffort:
+        skillEffort ?? hostedModelExperiment?.effort ?? requestEffort,
       configuredEffort: options.reasoningEffort,
     });
     const modelSupportsVision = isAgentModelVisionCapable(
@@ -16266,6 +17131,9 @@ export function createProductionAgentHandler(
           ...(typeof queuedMessageId === "string" && queuedMessageId.trim()
             ? { queuedMessageId: queuedMessageId.trim() }
             : {}),
+          ...(admittedQueuedMessageClaimId
+            ? { queuedMessageClaimId: admittedQueuedMessageClaimId }
+            : {}),
           ...(agentKitMessageId ? { agentKitMessageId } : {}),
           retryContext: retryContextFromRequest(body, (dropped) =>
             console.warn(
@@ -16288,6 +17156,132 @@ export function createProductionAgentHandler(
           controller.close();
         },
       });
+    }
+
+    const promptRunContext = ensureRequestRunContext();
+    if (promptRunContext) {
+      promptRunContext.appDiscoveryQuery = requestMessage;
+      if (ownerEmail && !promptRunContext.owner) {
+        promptRunContext.owner = ownerEmail;
+      }
+      promptRunContext.contextLeaveOut = await loadLeaveOutForRun(
+        ownerEmail,
+        threadId,
+      );
+    }
+
+    const isChainedBackgroundContinuation =
+      isBackgroundWorker && backgroundContinuationCount > 0;
+    const isReaperSuccessor =
+      isBackgroundWorker &&
+      typeof mutableBody[AGENT_CHAT_RECOVERY_OF_RUN_FIELD] === "string" &&
+      Boolean(mutableBody[AGENT_CHAT_RECOVERY_OF_RUN_FIELD]);
+    const isClientTurnContinuation =
+      !isBackgroundWorker &&
+      internalContinuation === true &&
+      !continueOf &&
+      !approvedToolCallsForExecution?.length &&
+      typeof message === "string" &&
+      message.startsWith(AGENT_INTERNAL_CONTINUE_PROMPT) &&
+      typeof threadId === "string" &&
+      threadId.trim().length > 0 &&
+      typeof requestTurnId === "string" &&
+      requestTurnId.trim().length > 0;
+    const shouldRecoverCompletedExecutionSteps =
+      isChainedBackgroundContinuation ||
+      isReaperSuccessor ||
+      Boolean(continueOf) ||
+      isClientTurnContinuation;
+    const runId = backgroundRunMarker?.runId ?? generateRunId();
+    const effectiveThreadId = threadId ?? runId;
+    const effectiveTurnId =
+      typeof backgroundRunMarker?.turnId === "string" &&
+      backgroundRunMarker.turnId.trim()
+        ? backgroundRunMarker.turnId.trim()
+        : (resolvedApprovalTurnId ??
+          (typeof requestTurnId === "string" && requestTurnId.trim()
+            ? requestTurnId.trim()
+            : runId));
+    if (dispatchToBackground && getAppConfig().agent.interactiveChatTurns) {
+      const grant = mintDurableTurnGrant({
+        runId,
+        turnId: effectiveTurnId,
+        initiator: turnInitiator,
+        interactive: isProviderInteractiveScope(),
+        continuation:
+          internalContinuation === true ||
+          Boolean(continueOf) ||
+          Boolean(requestedAutoContinueOfRunId) ||
+          Boolean(requestedContinueOfRunId),
+        lifetimeMs: MAX_TURN_WALL_CLOCK_MS,
+      });
+      if (grant) mutableBody[AGENT_CHAT_TURN_GRANT_FIELD] = grant;
+    }
+    let durableDispatchPayload: string | undefined;
+    if (dispatchToBackground) {
+      try {
+        const dispatchBody = {
+          ...body,
+          ...(Array.isArray(attachments) || requestAttachments.length > 0
+            ? { attachments: requestAttachments }
+            : {}),
+        } as unknown as Record<string, unknown>;
+        delete dispatchBody.queuedMessageClaimId;
+        durableDispatchPayload = serializeBoundDurableSubmission(
+          dispatchBody,
+          durableSubmissionBindings,
+        );
+      } catch (error) {
+        if (!(error instanceof DurableAttachmentReferenceRequiredError)) {
+          throw error;
+        }
+        setResponseStatus(event, 503);
+        return {
+          error: error.message,
+          code: error.code,
+          retryable: false,
+        };
+      }
+    }
+    const foregroundSelfChainEligible =
+      !isBackgroundWorker &&
+      !dispatchToBackground &&
+      typeof threadId === "string" &&
+      threadId.trim().length > 0 &&
+      isAgentChatForegroundSelfChainEnabled();
+    const runRowState = {
+      foregroundInserted: false,
+      durableInserted: false,
+    };
+    prepCleanup.runId = runId;
+    prepCleanup.runRowState = runRowState;
+    let setupResumeClaim:
+      | Awaited<ReturnType<typeof claimSetupResume>>
+      | undefined;
+    const messageToPersist =
+      typeof requestDisplayMessage === "string" &&
+      requestDisplayMessage.trim().length > 0
+        ? requestDisplayMessage
+        : requestMessage;
+
+    const deferExecutionContext =
+      dispatchToBackground && !shouldRecoverCompletedExecutionSteps;
+    let backgroundDispatchAttempted = false;
+    if (deferExecutionContext) {
+      backgroundDispatchAttempted = true;
+      const slotResult = await claimForegroundRunSlot();
+      if (slotResult.earlyResponse !== null) {
+        return slotResult.earlyResponse;
+      }
+      const preparedResult = await runOnRunPreparedHook();
+      if (preparedResult.earlyResponse !== null) {
+        return preparedResult.earlyResponse;
+      }
+      const dispatchResult = await dispatchDurableBackgroundRun();
+      if (dispatchResult.earlyResponse !== null) {
+        return dispatchResult.earlyResponse;
+      }
+      contextPrefetchDeadlineAt = Date.now() + 1_300;
     }
 
     attachmentHydrationBudget ??= createOwnedAttachmentHydrationBudget();
@@ -16330,15 +17324,15 @@ export function createProductionAgentHandler(
       "\n\n",
     );
     const enrichedMessageThunk = () =>
-      enrichMessage(integrationMessage, requestReferences);
+      enrichMessage(integrationMessage, requestReferences, {
+        skillContents: appliedSkillContents,
+        skillArguments: requestMessage,
+      });
     const loopSettingsThunk = () =>
       readAgentLoopSettings({
         userEmail: ownerEmail ?? getRequestUserEmail() ?? null,
         orgId: getRequestOrgId() ?? null,
       }).catch(() => readAgentLoopSettings({}));
-
-    const promptRunContext = ensureRequestRunContext();
-    if (promptRunContext) promptRunContext.appDiscoveryQuery = requestMessage;
 
     let systemPromptError: Error | null = null;
     const systemPromptThunk = (): Promise<string> =>
@@ -16571,6 +17565,36 @@ export function createProductionAgentHandler(
               const skillLines: string[] = [];
               const agentLines: string[] = [];
               const jobLines: string[] = [];
+              const detailResources = allResources.filter((r) => {
+                const kind = getResourceKind(r.path);
+                return (
+                  kind === "skill" ||
+                  kind === "agent" ||
+                  kind === "remote-agent"
+                );
+              });
+              const fullById = new Map<
+                string,
+                Awaited<ReturnType<typeof resourceGet>>
+              >();
+              if (detailResources.length > 0) {
+                const resourceOpts = {
+                  userEmail: ownerEmail,
+                  ...(orgId !== undefined ? { orgId } : {}),
+                };
+                const concurrency = Math.min(4, detailResources.length);
+                let nextIndex = 0;
+                await Promise.all(
+                  Array.from({ length: concurrency }, async () => {
+                    while (nextIndex < detailResources.length) {
+                      const item = detailResources.at(nextIndex++);
+                      if (!item) break;
+                      const full = await resourceGet(item.id, resourceOpts);
+                      fullById.set(item.id, full);
+                    }
+                  }),
+                );
+              }
               for (const r of allResources) {
                 const scope = isWorkspaceResourceOwner(r.owner)
                   ? "workspace"
@@ -16593,10 +17617,7 @@ export function createProductionAgentHandler(
                   kind === "agent" ||
                   kind === "remote-agent"
                 ) {
-                  const full = await resourceGet(r.id, {
-                    userEmail: ownerEmail,
-                    orgId,
-                  });
+                  const full = fullById.get(r.id);
                   if (!full) continue;
                   if (kind === "skill") {
                     const skill = parseSkillMetadata(full.content, r.path);
@@ -16745,7 +17766,7 @@ export function createProductionAgentHandler(
         // The foreground of a dispatched run never prompts the model; the
         // worker re-reads, so reading here would pay for it twice.
         (): Promise<PriorConnectionNote> =>
-          threadId && !dispatchToBackground
+          threadId && (!dispatchToBackground || backgroundDispatchAttempted)
             ? resolvePriorConnectionNote({
                 threadId,
                 orgId: getRequestOrgId() ?? null,
@@ -16761,11 +17782,26 @@ export function createProductionAgentHandler(
     workerStep("context_all");
 
     if (systemPromptError) {
-      if (isBackgroundWorker) throw systemPromptError;
+      const err = systemPromptError as Error;
+      if (runRowState.foregroundInserted || runRowState.durableInserted) {
+        try {
+          const terminalized = await updateRunStatusIfRunning(runId, "errored");
+          if (terminalized) {
+            await setRunTerminalReason(runId, "system_prompt_failed");
+            await setRunError(runId, "system_prompt_failed", err.message);
+          }
+        } catch (cleanupErr) {
+          console.warn(
+            "[agent-chat] failed to mark run errored after system prompt failure:",
+            cleanupErr,
+          );
+        }
+      }
+      await setupResumeClaim?.release();
+      if (isBackgroundWorker) throw err;
       setResponseHeader(event, "Content-Type", "text/event-stream");
       setResponseHeader(event, "Cache-Control", "no-cache");
       const encoder = new TextEncoder();
-      const err = systemPromptError as Error;
       return new ReadableStream({
         start(controller) {
           controller.enqueue(
@@ -16803,7 +17839,7 @@ export function createProductionAgentHandler(
       requestMode === "plan"
         ? createPlanModeActionRegistry(surfacedRequestActions)
         : surfacedRequestActions;
-    const requestActions = await filterActionsForAgentDiscovery(
+    const discoverableActions = await filterActionsForAgentDiscovery(
       surfacedActionRegistry,
       {
         caller: "tool",
@@ -16811,6 +17847,10 @@ export function createProductionAgentHandler(
         orgId: getRequestOrgId() ?? null,
         appId: options.appId,
       },
+    );
+    const requestActions = withoutSkillDisallowedActions(
+      discoverableActions,
+      skillRunSettings.disallowedTools,
     );
     const availableRequestTools = getEngineTools(requestActions);
     const initialRequestTools = shouldFilterInitialRequestTools
@@ -16834,10 +17874,13 @@ export function createProductionAgentHandler(
           COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS - systemPrompt.length - 2,
         )
       : undefined;
+    const effectiveDispatchToBackground = backgroundDispatchAttempted
+      ? false
+      : dispatchToBackground;
     const [requestTools, jevPreload] = await Promise.all([
       preloadJevTools({
         request: jevRequestContext,
-        skip: Boolean(internalContinuation || dispatchToBackground),
+        skip: Boolean(internalContinuation || effectiveDispatchToBackground),
         deadlineAt: contextPrefetchDeadlineAt,
         apiKey: jevContextCredentials.apiKey,
         personalApiKey: jevContextCredentials.personalApiKey,
@@ -16863,7 +17906,7 @@ export function createProductionAgentHandler(
         compact: options.jevContextCompact,
         maxChars: jevContextMaxChars,
         contextPrefetchDeadlineAt,
-        dispatchToBackground,
+        dispatchToBackground: effectiveDispatchToBackground,
         internalContinuation: Boolean(internalContinuation),
         candidates: jevPromptCandidates,
         fallbackCandidateIds: jevFallbackCandidateIds,
@@ -17003,97 +18046,19 @@ export function createProductionAgentHandler(
       tools: requestTools,
       availableToolCount: availableRequestTools.length,
     });
-    const isChainedBackgroundContinuation =
-      isBackgroundWorker && backgroundContinuationCount > 0;
-    const isReaperSuccessor =
-      isBackgroundWorker &&
-      typeof mutableBody[AGENT_CHAT_RECOVERY_OF_RUN_FIELD] === "string" &&
-      Boolean(mutableBody[AGENT_CHAT_RECOVERY_OF_RUN_FIELD]);
-    const isClientTurnContinuation =
-      !isBackgroundWorker &&
-      internalContinuation === true &&
-      !continueOf &&
-      !approvedToolCallsForExecution?.length &&
-      typeof message === "string" &&
-      message.startsWith(AGENT_INTERNAL_CONTINUE_PROMPT) &&
-      typeof threadId === "string" &&
-      threadId.trim().length > 0 &&
-      typeof requestTurnId === "string" &&
-      requestTurnId.trim().length > 0;
-    const shouldRecoverCompletedExecutionSteps =
-      isChainedBackgroundContinuation ||
-      isReaperSuccessor ||
-      Boolean(continueOf) ||
-      isClientTurnContinuation;
-    const runId = backgroundRunMarker?.runId ?? generateRunId();
-    const effectiveThreadId = threadId ?? runId;
-    const effectiveTurnId =
-      typeof backgroundRunMarker?.turnId === "string" &&
-      backgroundRunMarker.turnId.trim()
-        ? backgroundRunMarker.turnId.trim()
-        : (resolvedApprovalTurnId ??
-          (typeof requestTurnId === "string" && requestTurnId.trim()
-            ? requestTurnId.trim()
-            : runId));
-    // Only a fresh turn the owner is driving from the page right now hands its
-    // foreground standing to the durable run; continuations never mint one.
-    if (dispatchToBackground && getAppConfig().agent.interactiveChatTurns) {
-      const grant = mintDurableTurnGrant({
-        runId,
-        turnId: effectiveTurnId,
-        initiator: turnInitiator,
-        interactive: isProviderInteractiveScope(),
-        continuation:
-          internalContinuation === true ||
-          Boolean(continueOf) ||
-          Boolean(requestedAutoContinueOfRunId) ||
-          Boolean(requestedContinueOfRunId),
-        lifetimeMs: MAX_TURN_WALL_CLOCK_MS,
-      });
-      if (grant) mutableBody[AGENT_CHAT_TURN_GRANT_FIELD] = grant;
-    }
-    let durableDispatchPayload: string | undefined;
-    if (dispatchToBackground) {
-      try {
-        const dispatchBody = {
-          ...body,
-          ...(Array.isArray(attachments) || requestAttachments.length > 0
-            ? { attachments: requestAttachments }
-            : {}),
-        } as unknown as Record<string, unknown>;
-        // This one-time claim authorizes only the request that consumes it.
-        delete dispatchBody.queuedMessageClaimId;
-        durableDispatchPayload = serializeDurableDispatchPayload(dispatchBody);
-      } catch (error) {
-        if (!(error instanceof DurableAttachmentReferenceRequiredError)) {
-          throw error;
-        }
-        setResponseStatus(event, 503);
-        return {
-          error: error.message,
-          code: error.code,
-          retryable: false,
-        };
-      }
-    }
-    const foregroundSelfChainEligible =
-      !isBackgroundWorker &&
-      !dispatchToBackground &&
-      typeof threadId === "string" &&
-      threadId.trim().length > 0 &&
-      isAgentChatForegroundSelfChainEnabled();
-    let foregroundRunRowInserted = false;
-    let setupResumeClaim:
-      | Awaited<ReturnType<typeof claimSetupResume>>
-      | undefined;
 
-    if (threadId && !isBackgroundWorker) {
+    async function claimForegroundRunSlot(): Promise<
+      { earlyResponse: unknown } | { earlyResponse: null }
+    > {
+      if (!threadId || isBackgroundWorker) {
+        return { earlyResponse: null };
+      }
       if (
         typeof requestTurnId === "string" &&
         requestTurnId &&
         (await isTurnAborted(threadId, requestTurnId))
       ) {
-        return { ok: true, stopped: true };
+        return { earlyResponse: { ok: true, stopped: true } };
       }
       const setupResumeOfRunId = setupResumeRefusedRunId(body);
       setupResumeClaim =
@@ -17103,11 +18068,14 @@ export function createProductionAgentHandler(
               threadId,
               refusedRunId: setupResumeOfRunId,
               turnId: effectiveTurnId,
+              allowSameTurnReentry: false,
             })
           : undefined;
+      prepCleanup.setupResumeClaim = setupResumeClaim;
       if (setupResumeOfRunId && ownerEmail && !setupResumeClaim) {
-        // Another tab already sent this refused prompt again.
-        return { ok: true, stopped: true, resumeAlreadySent: true };
+        return {
+          earlyResponse: { ok: true, stopped: true, resumeAlreadySent: true },
+        };
       }
       let slot;
       try {
@@ -17124,7 +18092,6 @@ export function createProductionAgentHandler(
         if (ownerEmail && !isAuthorizedApprovalContinuation) {
           await ensureAgentToolApprovalTable();
         }
-        // The inbox read runs under the slot lock, but its schema must be ready first.
         await queuedSubmissionStore?.ensureChatThreadTables();
         slot = await tryClaimRunSlot(threadId, runId, undefined, {
           turnId: effectiveTurnId,
@@ -17137,11 +18104,11 @@ export function createProductionAgentHandler(
             Boolean(requestTurnId.trim()) &&
             !approvedToolCallsForExecution,
           dispatchMode: dispatchToBackground
-            ? "background"
+            ? "background-preparing"
             : foregroundSelfChainEligible
               ? "foreground-self-chain"
               : "foreground",
-          ...(dispatchToBackground
+          ...(dispatchToBackground && durableDispatchPayload !== undefined
             ? { dispatchPayload: durableDispatchPayload }
             : {}),
           ...(continueOf ? { continueOf } : {}),
@@ -17170,47 +18137,59 @@ export function createProductionAgentHandler(
           error instanceof AgentTurnInitiatorUnavailableError
         ) {
           setResponseStatus(event, 409);
-          return { error: "This agent turn cannot resume for this initiator" };
+          return {
+            earlyResponse: {
+              error: "This agent turn cannot resume for this initiator",
+            },
+          };
         }
         throw error;
       }
       if (slot.turnAborted) {
         await setupResumeClaim?.release();
-        return { ok: true, stopped: true };
+        return { earlyResponse: { ok: true, stopped: true } };
       }
       if (slot.continueRefused) {
         await setupResumeClaim?.release();
         setResponseStatus(event, 409);
-        return continueRefusal(slot.continueRefused);
+        return { earlyResponse: continueRefusal(slot.continueRefused) };
       }
       if (slot.completedRunId) {
         const stream = await replayCompletedTurn(threadId, effectiveTurnId);
         if (!stream) {
           setResponseStatus(event, 500);
-          return { error: "Failed to replay completed agent run" };
+          return {
+            earlyResponse: { error: "Failed to replay completed agent run" },
+          };
         }
         setResponseHeader(event, "Content-Type", "text/event-stream");
         setResponseHeader(event, "Cache-Control", "no-cache");
         setResponseHeader(event, "Connection", "keep-alive");
         setResponseHeader(event, "X-Run-Id", slot.completedRunId);
-        // The client leaves a replay's turn out unless named here, and this
-        // replay was found by its turn, so the stored turn is known.
         setRunTurnIdHeader(event, effectiveTurnId);
         setResponseHeader(event, "X-Dispatch-Mode", "replay");
-        return stream;
+        return { earlyResponse: stream };
       }
       if (!slot.claimed) {
         await setupResumeClaim?.release();
         if (slot.queuedSubmissionPending) {
           const queued = await tryAdmitBusySubmission();
-          if (queued !== null) return queued;
-          return runSlotBusy(event, null);
+          if (queued !== null) return { earlyResponse: queued };
+          return { earlyResponse: runSlotBusy(event, null) };
         }
         const queued = await tryAdmitBusySubmission();
-        if (queued !== null) return queued;
-        return runSlotBusy(event, slot.activeRunId);
+        if (queued !== null) return { earlyResponse: queued };
+        return { earlyResponse: runSlotBusy(event, slot.activeRunId) };
       }
-      foregroundRunRowInserted = true;
+      runRowState.foregroundInserted = true;
+      return { earlyResponse: null };
+    }
+
+    if (!backgroundDispatchAttempted) {
+      const slotResult = await claimForegroundRunSlot();
+      if (slotResult.earlyResponse !== null) {
+        return slotResult.earlyResponse;
+      }
     }
 
     const approvalStoreBinding = (
@@ -17259,11 +18238,6 @@ export function createProductionAgentHandler(
       await markRunAborted(runId, "user").catch(() => {});
       return { ok: true, stopped: true };
     }
-    const messageToPersist =
-      typeof requestDisplayMessage === "string" &&
-      requestDisplayMessage.trim().length > 0
-        ? requestDisplayMessage
-        : requestMessage;
     const priorTurnInputTokensFromBody = Number(
       (body as unknown as Record<string, unknown>)[
         AGENT_CHAT_TURN_INPUT_TOKENS_FIELD
@@ -17419,8 +18393,12 @@ export function createProductionAgentHandler(
         const { getThread } = await import("../chat-threads/store.js");
         const { recoverThreadHistoryForRequest } =
           await import("./thread-data-builder.js");
+        const threadData = (await getThread(threadId))?.threadData;
         const recovered = recoverThreadHistoryForRequest(
-          (await getThread(threadId))?.threadData,
+          threadData,
+          backgroundDispatchAttempted
+            ? { excludeSubmittedTurnId: effectiveTurnId }
+            : undefined,
         );
         if (recovered.length > 0) messages.unshift(...recovered);
       } catch (err) {
@@ -17452,7 +18430,16 @@ export function createProductionAgentHandler(
     setupMark("depsThread");
     workerStep("owner_thread");
 
-    if (options.onRunPrepared && !internalContinuation && !isBackgroundWorker) {
+    async function runOnRunPreparedHook(): Promise<
+      { earlyResponse: unknown } | { earlyResponse: null }
+    > {
+      if (
+        !options.onRunPrepared ||
+        internalContinuation ||
+        isBackgroundWorker
+      ) {
+        return { earlyResponse: null };
+      }
       try {
         const prepared = await options.onRunPrepared({
           runId,
@@ -17478,7 +18465,7 @@ export function createProductionAgentHandler(
             ? prepared.duplicateRunId.trim()
             : undefined;
         if (duplicateRunId) {
-          if (foregroundRunRowInserted) {
+          if (runRowState.foregroundInserted) {
             await markRunAborted(runId, "duplicate_submission");
           }
           await setupResumeClaim?.release();
@@ -17486,9 +18473,11 @@ export function createProductionAgentHandler(
           if (!stream) {
             setResponseStatus(event, 503);
             return {
-              error: "The accepted submission run is no longer replayable",
-              code: "queued_message_run_unavailable",
-              retryable: true,
+              earlyResponse: {
+                error: "The accepted submission run is no longer replayable",
+                code: "queued_message_run_unavailable",
+                retryable: true,
+              },
             };
           }
           setResponseHeader(event, "Content-Type", "text/event-stream");
@@ -17497,31 +18486,73 @@ export function createProductionAgentHandler(
           setResponseHeader(event, "X-Run-Id", duplicateRunId);
           setRunTurnIdHeader(event, getRun(duplicateRunId)?.turnId);
           setResponseHeader(event, "X-Dispatch-Mode", "replay");
-          return stream;
+          return { earlyResponse: stream };
         }
       } catch (error) {
-        if (foregroundRunRowInserted) {
-          const terminalized = await updateRunStatusIfRunning(runId, "errored");
-          if (terminalized) {
-            await setRunTerminalReason(runId, "run_preparation_failed");
-            await setRunError(
+        const { QueuedSubmissionAdmissionError } =
+          await import("../chat-threads/store.js");
+        const admissionError =
+          error instanceof QueuedSubmissionAdmissionError &&
+          (error.code === "queued_message_id_conflict" ||
+            error.code === "queued_message_id_terminal")
+            ? error
+            : null;
+        if (runRowState.foregroundInserted) {
+          if (admissionError) {
+            await updateRunTerminalStateIfRunning(runId, {
+              status: "errored",
+              terminalReason: `error:${admissionError.code}`,
+              errorCode: admissionError.code,
+              errorDetail: admissionError.message,
+            });
+          } else {
+            const terminalized = await updateRunStatusIfRunning(
               runId,
-              "run_preparation_failed",
-              error instanceof Error ? error.message : String(error),
+              "errored",
             );
+            if (terminalized) {
+              await setRunTerminalReason(runId, "run_preparation_failed");
+              await setRunError(
+                runId,
+                "run_preparation_failed",
+                error instanceof Error ? error.message : String(error),
+              );
+            }
           }
+        }
+        await setupResumeClaim?.release();
+        if (admissionError) {
+          setResponseStatus(event, 409);
+          return {
+            earlyResponse: {
+              error:
+                admissionError.code === "queued_message_id_conflict"
+                  ? "This message ID was already used for a different submission"
+                  : "This message ID is no longer available for submission",
+              code: admissionError.code,
+              retryable: false,
+            },
+          };
         }
         throw error;
       }
+      return { earlyResponse: null };
     }
 
-    if (dispatchToBackground) {
-      let backgroundRowInserted = foregroundRunRowInserted;
+    async function dispatchDurableBackgroundRun(): Promise<
+      { earlyResponse: unknown } | { earlyResponse: null }
+    > {
+      if (!dispatchToBackground) {
+        return { earlyResponse: null };
+      }
+      let backgroundRowInserted = runRowState.foregroundInserted;
       if (!backgroundRowInserted) {
         try {
           await insertRun(runId, effectiveThreadId, effectiveTurnId, {
             dispatchMode: "background",
-            dispatchPayload: durableDispatchPayload!,
+            ...(durableDispatchPayload !== undefined
+              ? { dispatchPayload: durableDispatchPayload }
+              : {}),
             ...(turnInitiator ? { turnInitiator } : {}),
           });
           backgroundRowInserted = true;
@@ -17533,32 +18564,35 @@ export function createProductionAgentHandler(
           );
         }
       }
+      runRowState.durableInserted = backgroundRowInserted;
 
       if (
         backgroundRowInserted &&
         (await isTurnAborted(effectiveThreadId, effectiveTurnId))
       ) {
         await markRunAborted(runId, "user");
-        return { ok: true, stopped: true };
+        return { earlyResponse: { ok: true, stopped: true } };
+      }
+
+      if (runRowState.foregroundInserted) {
+        prepCleanup.dispatchMayOwnRun = true;
+        if (!(await publishPreparedBackgroundRun(runId))) {
+          prepCleanup.dispatchMayOwnRun = false;
+          if (await isTurnAborted(effectiveThreadId, effectiveTurnId)) {
+            return { earlyResponse: { ok: true, stopped: true } };
+          }
+          throw new Error("Prepared background run no longer holds its slot");
+        }
       }
 
       let dispatched = false;
       const backgroundDispatchPath = resolveAgentChatProcessRunDispatchPath();
       const expectsNetlifyBackgroundFunction =
         dispatchPathTargetsNetlifyBackgroundFunction(backgroundDispatchPath);
+      prepCleanup.dispatchMayOwnRun = true;
       try {
         await fireInternalDispatch({
           event,
-          // On hosted Netlify this resolves to the background function's DEFAULT
-          // url (/.netlify/functions/<name>, or per-app <app>-agent-background for
-          // workspaces) — the function declares NO custom config.path, so it keeps
-          // its default url, and `background: true` makes that url async (202,
-          // 15-min budget). The `server` /* catch-all already excludes /.netlify/*
-          // so it never shadows it. Off-Netlify this resolves to the framework
-          // `_process-run` route and the same in-process catch-all handles it
-          // inline. `fireInternalDispatch` strips the app base path for
-          // /.netlify/* targets so the request reaches the host-root function url;
-          // the Authorization Bearer HMAC is preserved either way.
           path: backgroundDispatchPath,
           taskId: runId,
           ...(expectsNetlifyBackgroundFunction
@@ -17572,6 +18606,7 @@ export function createProductionAgentHandler(
                   backgroundFunctionRuntimeExpected:
                     expectsNetlifyBackgroundFunction,
                   payloadRef: true,
+                  ...backgroundRunInitiatorMarker(runId, turnInitiator),
                 },
               }
             : {
@@ -17581,6 +18616,7 @@ export function createProductionAgentHandler(
                   turnId: effectiveTurnId,
                   backgroundFunctionRuntimeExpected:
                     expectsNetlifyBackgroundFunction,
+                  ...backgroundRunInitiatorMarker(runId, turnInitiator),
                 },
               },
         });
@@ -17616,45 +18652,79 @@ export function createProductionAgentHandler(
           setResponseHeader(event, "X-Run-Id", runId);
           setRunTurnIdHeader(event, effectiveTurnId);
           setResponseHeader(event, "X-Dispatch-Mode", "background");
-          return stream;
+          return { earlyResponse: stream };
         }
         const terminalReason =
           backgroundOutcome.action === "stream"
             ? "background_subscribe_failed"
             : "background_dispatch_failed";
-        const statusUpdated = await updateRunStatusIfRunning(
-          runId,
-          "errored",
-        ).catch(() => false);
-        if (statusUpdated) {
-          await setRunTerminalReason(runId, terminalReason).catch(() => {});
+        try {
+          const statusUpdated = await updateRunStatusIfRunning(
+            runId,
+            "errored",
+          );
+          if (statusUpdated) {
+            await setRunTerminalReason(runId, terminalReason);
+          }
+        } catch (cleanupErr) {
+          console.warn(
+            "[agent-chat] failed to mark background run errored after subscribe failure:",
+            cleanupErr,
+          );
         }
         setResponseStatus(event, 500);
         return {
-          error:
-            backgroundOutcome.action === "stream"
-              ? "Failed to subscribe to background run"
-              : "Failed to dispatch background run",
+          earlyResponse: {
+            error:
+              backgroundOutcome.action === "stream"
+                ? "Failed to subscribe to background run"
+                : "Failed to dispatch background run",
+          },
         };
       }
 
+      prepCleanup.dispatchMayOwnRun = false;
       if (backgroundOutcome.reason === "worker-never-claimed") {
-        const priorClaim = await readBackgroundRunClaim(runId).catch(
-          () => null,
-        );
-        const priorDiag = priorClaim?.diagStage ?? "none";
+        let priorDiag = "none";
+        try {
+          const priorClaim = await readBackgroundRunClaim(runId);
+          priorDiag = priorClaim?.diagStage ?? "none";
+        } catch (diagErr) {
+          console.warn(
+            "[agent-chat] failed to read prior background claim diagnostic:",
+            diagErr,
+          );
+        }
         console.error(
           "[agent-chat] background worker did not claim the 202-dispatched run " +
             `within grace; recovering inline. bgFnPriorDiag=${priorDiag}`,
           runId,
         );
-        await recordRunDiagnostic(
-          runId,
-          RUN_DIAG_STAGE.foregroundInlineRecovery,
-          `202 dispatched but no worker claimed within grace; bgFnPriorDiag=${priorDiag}`,
-        ).catch(() => {});
+        try {
+          await recordRunDiagnostic(
+            runId,
+            RUN_DIAG_STAGE.foregroundInlineRecovery,
+            `202 dispatched but no worker claimed within grace; bgFnPriorDiag=${priorDiag}`,
+          );
+        } catch (diagErr) {
+          console.warn(
+            "[agent-chat] failed to record foreground inline recovery diagnostic:",
+            diagErr,
+          );
+        }
       }
-      // Fall through to the inline `startRun` path below.
+      return { earlyResponse: null };
+    }
+
+    if (!backgroundDispatchAttempted) {
+      const preparedResult = await runOnRunPreparedHook();
+      if (preparedResult.earlyResponse !== null) {
+        return preparedResult.earlyResponse;
+      }
+      const dispatchResult = await dispatchDurableBackgroundRun();
+      if (dispatchResult.earlyResponse !== null) {
+        return dispatchResult.earlyResponse;
+      }
     }
 
     const trackedProgressOwner =
@@ -17843,6 +18913,11 @@ export function createProductionAgentHandler(
                     ? { attachments: requestAttachments }
                     : {}),
                 } as unknown as Record<string, unknown>,
+                ...(submissionPayload &&
+                validateSubmissionAttachments &&
+                requestAttachments.length > 0
+                  ? { submissionBindings: bindings }
+                  : {}),
                 backgroundContinuationCount,
                 noProgressRepeat,
                 turnInputTokens,
@@ -17939,6 +19014,7 @@ export function createProductionAgentHandler(
     }
 
     // raw-sql-ok: run callback IDs and prompts reach static queries as bound arguments.
+    prepCleanup.runStarted = true;
     const startedRun = startRun(
       runId,
       effectiveThreadId,
@@ -18060,6 +19136,16 @@ export function createProductionAgentHandler(
           send({ type: "auto_continue", reason: "run_timeout" });
           return;
         }
+
+        await setRunModel(runId, effectiveModel);
+        await rawSend({
+          type: "rich_event",
+          event: {
+            namespace: "agent-native",
+            name: "run-model",
+            data: { effectiveModel },
+          } satisfies AgentChatRunModelEvent,
+        });
 
         send({
           type: "activity",
@@ -18431,6 +19517,7 @@ export function createProductionAgentHandler(
           },
           ownerEmail,
           orgId: getRequestOrgId() ?? null,
+          appId: options.appId,
           ...(options.appId && getRequestOrgId()
             ? { appAuthorization: getRequestRunContext()?.appAuthorization }
             : {}),
@@ -18770,6 +19857,21 @@ export function createProductionAgentHandler(
           } catch {
             // Usage recording failed — don't break the run
           }
+          if (isAnStudioChatEngine(engine) && ownerEmail) {
+            if (turnUsage.builderCreditsUsed != null) {
+              await getAnStudioChatHooks()
+                ?.recordCredits(
+                  { email: ownerEmail, orgId: getRequestOrgId() ?? null },
+                  turnUsage.builderCreditsUsed,
+                )
+                .catch((error: unknown) =>
+                  console.error(
+                    "[agent-native] AN Studio chat credits not recorded",
+                    error,
+                  ),
+                );
+            }
+          }
         }
       },
       handleRunComplete,
@@ -18790,7 +19892,7 @@ export function createProductionAgentHandler(
           : foregroundSelfChainEligible
             ? "foreground-self-chain"
             : "foreground",
-        runRowAlreadyInserted: foregroundRunRowInserted,
+        runRowAlreadyInserted: runRowState.foregroundInserted,
         executionLease: true,
         // An anonymous run is not a user; `run_started` does not name one either.
         userId: turnInitiator?.anonymous
@@ -18833,6 +19935,56 @@ export function createProductionAgentHandler(
     );
 
     return stream;
+  };
+
+  return defineEventHandler(async (event) => {
+    const prepCleanup: PrepCleanupState = { runStarted: false };
+    try {
+      await loadAllLazyActions();
+      return await handleAgentChatEvent(event, prepCleanup);
+    } catch (error) {
+      if (
+        !prepCleanup.runStarted &&
+        !prepCleanup.dispatchMayOwnRun &&
+        prepCleanup.runId &&
+        (prepCleanup.runRowState?.foregroundInserted ||
+          prepCleanup.runRowState?.durableInserted)
+      ) {
+        try {
+          const terminalized = await updateRunStatusIfRunning(
+            prepCleanup.runId,
+            "errored",
+          );
+          if (terminalized) {
+            await setRunTerminalReason(
+              prepCleanup.runId,
+              "run_preparation_failed",
+            );
+            await setRunError(
+              prepCleanup.runId,
+              "run_preparation_failed",
+              error instanceof Error ? error.message : String(error),
+            );
+          }
+        } catch (cleanupErr) {
+          console.warn(
+            "[agent-chat] failed to mark run errored after preparation failure:",
+            cleanupErr,
+          );
+        }
+      }
+      if (!prepCleanup.runStarted && !prepCleanup.dispatchMayOwnRun) {
+        try {
+          await prepCleanup.setupResumeClaim?.release();
+        } catch (releaseErr) {
+          console.warn(
+            "[agent-chat] failed to release setup resume claim:",
+            releaseErr,
+          );
+        }
+      }
+      throw error;
+    }
   });
 }
 

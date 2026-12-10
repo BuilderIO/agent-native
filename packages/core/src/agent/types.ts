@@ -12,6 +12,8 @@ import type { ArtifactReceipt } from "../artifacts/detect.js";
 import type { AgentMcpAppPayload } from "../mcp-client/app-result.js";
 import type { ReasoningEffort } from "../shared/reasoning-effort.js";
 
+export const ASSISTANT_RUN_DURATION_METADATA_KEY = "agentNativeRunDurationMs";
+
 export interface AgentNativeJsonSchema {
   type?: string | string[];
   description?: string;
@@ -386,6 +388,12 @@ export interface AgentChatRichEventEnvelope {
   metadata?: Record<string, unknown>;
 }
 
+export interface AgentChatRunModelEvent extends AgentChatRichEventEnvelope {
+  namespace: "agent-native";
+  name: "run-model";
+  data: { effectiveModel: string };
+}
+
 /**
  * Why a write's outcome is unknown. `rejection`: it failed and said so,
  * without showing it wrote nothing. `interruption`: its result never came.
@@ -447,6 +455,7 @@ type AgentChatEventPayload =
         | "tool_use"
         | "max_tokens"
         | "stop_sequence"
+        | "refusal"
         | "error";
       errorCode?: string;
     }
@@ -471,6 +480,7 @@ type AgentChatEventPayload =
       isError?: boolean;
       errorCode?: string;
       completedSideEffect?: boolean;
+      navigationKeys?: string[];
       /** The call was skipped without executing or serving a result. */
       notExecuted?: true;
       /** Compact action write evidence retained even when `result` is truncated. */
@@ -486,6 +496,8 @@ type AgentChatEventPayload =
        * continued turn replays a committed call only for the same identity.
        */
       argumentsHash?: string;
+      /** Keyed HMAC identity for deterministic replay of a committed private tool call. */
+      privateReplayIdentity?: string;
       /** False marks current completed events; absence is reserved for older journals. */
       approvalPause?: boolean;
       outcomeUnknown?: true;
@@ -586,6 +598,13 @@ type AgentChatEventPayload =
       type: "done";
       reason?: "user" | "loop_breaker" | "action_settled";
       message?: string;
+      /**
+       * On a user's Stop: the last event of the run their browser had shown,
+       * or -1 for none. The saved reply keeps no text or reasoning written
+       * after it.
+       */
+      shownThroughSeq?: number;
+      durationMs?: number;
     }
   | {
       type: "error";
@@ -654,6 +673,16 @@ export const CONTINUATION_REASONS = [
 ] as const;
 
 export type ContinuationReason = (typeof CONTINUATION_REASONS)[number];
+
+/**
+ * `tool_done.errorCode` for a call whose tool name does not exist. Nothing ran
+ * and the model self-corrects from the error, so chat UIs hide the cell.
+ */
+export const UNKNOWN_TOOL_ERROR_CODE = "unknown_tool";
+
+export const RESPONSE_GUARD_RICH_EVENT_NAMESPACE =
+  "agent-native.response-guard";
+export const RESPONSE_GUARD_DRAFT_KEPT_EVENT = "draft_kept_after_failure";
 
 export function isContinuationTerminalReason(reason: unknown): boolean {
   return (

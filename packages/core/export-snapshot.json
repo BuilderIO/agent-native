@@ -454,6 +454,9 @@
     "./review/suggestions/actions/decide-resource-suggestion": [
       "dist/review/suggestions/actions/decide-resource-suggestion.js"
     ],
+    "./review/suggestions/actions/reopen-resource-suggestion": [
+      "dist/review/suggestions/actions/reopen-resource-suggestion.js"
+    ],
     "./comments-review/actions/list-review-comments": [
       "dist/review/actions/list-review-comments.js"
     ],

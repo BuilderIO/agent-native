@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 
+import { getAppConfig } from "../app-config/index.js";
 import {
   MAX_BACKGROUND_RUN_CONTINUATIONS,
   TURN_RUN_LEDGER_SLACK,
@@ -65,6 +66,7 @@ import {
   type ExecutionFence,
   withFencedExecutionWrite,
 } from "./execution-fence.js";
+import { resolvePrivateSafeError } from "./run-errors.js";
 import {
   AGENT_RUN_MIGRATIONS,
   AGENT_RUN_MIGRATIONS_TABLE,
@@ -218,8 +220,15 @@ export function __resetNoRunningRunsProbeForTests(): void {
   _noRunningRunsUntil = 0;
 }
 
-async function hasRunningRuns(): Promise<boolean> {
-  if (Date.now() < _noRunningRunsUntil) return false;
+/**
+ * Whether any agent run is still running. A "no" is cached for a few seconds
+ * because hot paths probe on every request; `fresh` skips that cache for a
+ * caller about to act on the answer.
+ */
+export async function hasRunningRuns(
+  options: { fresh?: boolean } = {},
+): Promise<boolean> {
+  if (!options.fresh && Date.now() < _noRunningRunsUntil) return false;
   const { rows } = await getDbExec().execute({
     sql: `SELECT id FROM agent_runs WHERE status = 'running' LIMIT 1`,
     args: [],
@@ -643,6 +652,10 @@ export const agentRunsStore = defineStore({
         });
       },
     },
+    {
+      name: "effective-model",
+      sql: `ALTER TABLE agent_runs ADD COLUMN IF NOT EXISTS model TEXT`,
+    },
   ],
 });
 
@@ -959,7 +972,9 @@ export type AgentExecutionStepAdmission =
   | { status: "completed"; resultJson: string | null; errorJson: string | null }
   | { status: "unknown" };
 
-export function privateExecutionStepInputJson(input: {
+export const PRIVATE_REPLAY_IDENTITY_PATTERN = /^hmac-v1:[a-f0-9]{64}$/;
+
+export function privateExecutionStepIdentity(input: {
   threadId: string;
   turnId: string;
   toolName: string;
@@ -976,9 +991,18 @@ export function privateExecutionStepInputJson(input: {
       ]),
     )
     .digest("hex");
+  return `hmac-v1:${identity}`;
+}
+
+export function privateExecutionStepInputJson(input: {
+  threadId: string;
+  turnId: string;
+  toolName: string;
+  argumentsHash: string;
+}): string {
   return JSON.stringify({
     omitFromPersistedHistory: true,
-    identity: `hmac-v1:${identity}`,
+    identity: privateExecutionStepIdentity(input),
   });
 }
 
@@ -1927,6 +1951,19 @@ function earlierTurnProjectionPendingSql(): string {
   )`;
 }
 
+/** Publish a reserved run only after the request has accepted its submission. */
+export async function publishPreparedBackgroundRun(
+  runId: string,
+): Promise<boolean> {
+  const { rowsAffected } = await getDbExec().execute({
+    sql: `UPDATE agent_runs
+          SET dispatch_mode = 'background', heartbeat_at = ?
+          WHERE id = ? AND status = 'running' AND dispatch_mode = 'background-preparing'`,
+    args: [Date.now(), runId],
+  });
+  return rowsAffected > 0;
+}
+
 export async function claimBackgroundRun(runId: string): Promise<boolean> {
   if (getScopedDbExec() === undefined) await ensureRunTables();
   const client = getDbExec();
@@ -2311,7 +2348,11 @@ export async function tryClaimRunSlot(
   options?: {
     turnId?: string;
     replayCompletedTurn?: boolean;
-    dispatchMode?: "foreground" | "foreground-self-chain" | "background";
+    dispatchMode?:
+      | "foreground"
+      | "foreground-self-chain"
+      | "background"
+      | "background-preparing";
     dispatchPayload?: string;
     continuationOrder?: number;
     turnInitiator?: AgentTurnInitiator;
@@ -2501,6 +2542,8 @@ export async function tryClaimRunSlot(
               turn,
               stoppedRunId: continueOf.runId,
               nowMs: now,
+              maxAutoContinuesPerTurn:
+                getAppConfig().agent.maxAutoContinuesPerTurn,
             })
           : admitManualContinue({
               turn,
@@ -2567,6 +2610,18 @@ export async function tryClaimRunSlot(
     throw transactionResult.refused;
   }
   return transactionResult.result;
+}
+
+export async function setRunModel(runId: string, model: string): Promise<void> {
+  await ensureRunTables();
+  await withFencedExecutionWrite(
+    (tx) =>
+      tx.execute({
+        sql: "UPDATE agent_runs SET model = ? WHERE id = ? AND status = 'running'",
+        args: [model, runId],
+      }),
+    { runId },
+  );
 }
 
 export async function setRunError(
@@ -3144,7 +3199,11 @@ async function attemptStaleRunRecovery(
       }
     | undefined;
   const dispatchMode = row?.dispatch_mode ?? "";
-  if (!row?.thread_id || !dispatchMode.startsWith("background")) {
+  if (
+    !row?.thread_id ||
+    !dispatchMode.startsWith("background") ||
+    dispatchMode === "background-preparing"
+  ) {
     return { outcome: "not_background" };
   }
   const payload = row.dispatch_payload;
@@ -3256,6 +3315,7 @@ function attemptStaleRunRecoveryDispatch(successorRunId: string): void {
       const [
         {
           AGENT_CHAT_BACKGROUND_RUN_FIELD,
+          backgroundRunInitiatorMarker,
           resolveAgentChatProcessRunDispatchPath,
         },
         { fireInternalDispatch },
@@ -3263,6 +3323,7 @@ function attemptStaleRunRecoveryDispatch(successorRunId: string): void {
         import("./durable-background.js"),
         import("../server/self-dispatch.js"),
       ]);
+      const initiator = await getTurnInitiatorByRun(successorRunId);
       await fireInternalDispatch({
         path: resolveAgentChatProcessRunDispatchPath(),
         taskId: successorRunId,
@@ -3271,6 +3332,7 @@ function attemptStaleRunRecoveryDispatch(successorRunId: string): void {
           [AGENT_CHAT_BACKGROUND_RUN_FIELD]: {
             runId: successorRunId,
             payloadRef: true,
+            ...backgroundRunInitiatorMarker(successorRunId, initiator),
           },
         },
       });
@@ -3344,7 +3406,7 @@ async function reapSingleStaleRun(
   runId: string,
   source: string,
   maxStaleMs?: number,
-): Promise<{ reaped: boolean; projectionFailed: boolean }> {
+): Promise<{ reaped: boolean; projection: StaleRunProjectionOutcome }> {
   const completedAt = Date.now();
   const staleClause =
     typeof maxStaleMs === "number"
@@ -3388,7 +3450,7 @@ async function reapSingleStaleRun(
     typeof runScope?.thread_id !== "string" ||
     typeof runScope.turn_id !== "string"
   ) {
-    return { reaped: false, projectionFailed: false };
+    return { reaped: false, projection: "projected" };
   }
   const reapResult = await client.transaction(async (tx) => {
     await lockThreadRunSlot(tx, runScope.thread_id as string);
@@ -3411,6 +3473,23 @@ async function reapSingleStaleRun(
       (run.worker_generation == null ||
         String(run.worker_generation) === lease.generation);
     if (lease?.isLive && generationMatches) {
+      return { reaped: false, outcome: null };
+    }
+    if (
+      typeof maxStaleMs !== "number" &&
+      lease &&
+      generationMatches &&
+      (await ownsLapsedTurnLease(
+        tx,
+        {
+          threadId: runScope.thread_id as string,
+          turnId: runScope.turn_id as string,
+          runId,
+          generation: lease.generation,
+        },
+        { lapsedWithinMs: TURN_EXECUTION_LEASE_MS },
+      ))
+    ) {
       return { reaped: false, outcome: null };
     }
     const repaired = await reconcileTerminalRunInRecoveryTransaction(tx, runId);
@@ -3573,16 +3652,16 @@ async function reapSingleStaleRun(
   // Saved before the successor starts: a successor that folds its own reply
   // first would have this older run's steps land after its, and take its
   // error and status.
-  let projectionFailed = false;
+  let projection: StaleRunProjectionOutcome = "projected";
   if ("repaired" in reapResult && reapResult.shouldProjectRepairedRun) {
-    projectionFailed = !(await finalizeStaleRun(runId, source));
+    projection = await finalizeStaleRun(runId, source);
   } else if (reaped) {
     // A newer generation owns the turn, so it must remain the sole thread projector.
-    projectionFailed = !(await finalizeStaleRun(
+    projection = await finalizeStaleRun(
       runId,
       source,
       outcome?.outcome !== "execution_lease_changed",
-    ));
+    );
   }
 
   if (
@@ -3602,7 +3681,7 @@ async function reapSingleStaleRun(
       RUN_DIAG_STAGE.staleRunRecoveryAttempted,
       forensics ? `${detail} ${forensics}` : detail,
     ).catch(() => {});
-    if (outcome.outcome === "recovered" && !projectionFailed) {
+    if (outcome.outcome === "recovered" && projection === "projected") {
       attemptStaleRunRecoveryDispatch(outcome.successorRunId);
     }
   } else if (reaped && forensics) {
@@ -3613,7 +3692,7 @@ async function reapSingleStaleRun(
     ).catch(() => {});
   }
 
-  return { reaped, projectionFailed };
+  return { reaped, projection };
 }
 
 export async function reapIfStale(
@@ -4027,8 +4106,15 @@ export async function getRunStatus(runId: string): Promise<string | null> {
 
 const RECOVERABLE_ABORT_REASONS = new Set(["background_worker_died"]);
 
+/** What a user's Stop request reports about the run it stops. */
+export interface UserStopOptions {
+  /** The last event of the run the user's browser had shown, or -1 for none. */
+  shownThroughSeq?: number;
+}
+
 export function terminalEventForAbortReason(
   reason: string | undefined,
+  stop?: UserStopOptions,
 ): AgentChatEvent {
   const normalized = (reason ?? "").trim() || "user";
   if (isContinuationTerminalReason(normalized)) {
@@ -4038,9 +4124,13 @@ export function terminalEventForAbortReason(
     };
   }
   if (isRequestedStopAbortReason(normalized)) {
+    if (normalized === "displaced") return { type: "done" };
     return {
       type: "done",
-      ...(normalized !== "displaced" ? { reason: "user" } : {}),
+      reason: "user",
+      ...(stop?.shownThroughSeq !== undefined
+        ? { shownThroughSeq: stop.shownThroughSeq }
+        : {}),
     };
   }
   return {
@@ -4054,33 +4144,47 @@ export function terminalEventForAbortReason(
 export async function markRunAborted(
   runId: string,
   reason?: string,
+  stop?: UserStopOptions,
 ): Promise<boolean> {
-  return updateRunAborted(runId, reason, false);
+  return updateRunAborted(runId, reason, false, stop);
+}
+
+/** Abort a failed lease startup only while the run has no worker generation. */
+export async function abortRunAfterExecutionLeaseClaimFailure(
+  runId: string,
+  reason: string,
+): Promise<boolean> {
+  return updateRunAborted(runId, reason, false, undefined, true);
 }
 
 /** Abort only when no model or tool work has crossed its dispatch boundary. */
 export async function markRunAbortedAtSafeBoundary(
   runId: string,
   reason?: string,
+  stop?: UserStopOptions,
 ): Promise<boolean> {
-  return updateRunAborted(runId, reason, true);
+  return updateRunAborted(runId, reason, true, stop);
 }
 
 async function updateRunAborted(
   runId: string,
   reason: string | undefined,
   requireSafeBoundary: boolean,
+  stop?: UserStopOptions,
+  requireUnclaimed = false,
 ): Promise<boolean> {
   await ensureRunTables();
-  const fence = currentExecutionFenceForScope({ runId });
+  const fence = requireUnclaimed
+    ? undefined
+    : currentExecutionFenceForScope({ runId });
   const client = getDbExec();
   if (!client.transaction) {
     throw new Error("Atomic run cancellation requires transaction support");
   }
-  const abortEvent = terminalEventForAbortReason(reason) as unknown as Record<
-    string,
-    unknown
-  >;
+  const abortEvent = terminalEventForAbortReason(
+    reason,
+    stop,
+  ) as unknown as Record<string, unknown>;
   const commitAbort = async (tx: DbExec) => {
     await lockExecutionLeasesForRuns(tx, [runId]);
     await lockAndAssertCurrentExecutionFences(tx);
@@ -4105,6 +4209,12 @@ async function updateRunAborted(
         String(lockedRun.worker_generation) !== fence.generation)
     ) {
       throw new StaleExecutionFenceError(fence);
+    }
+    if (
+      requireUnclaimed &&
+      (!lockedRun || lockedRun.worker_generation != null)
+    ) {
+      return { rowsAffected: 0, appendTerminalEvent: false };
     }
     if (requireSafeBoundary) {
       if (lockedRun) {
@@ -4161,7 +4271,11 @@ async function updateRunAborted(
       terminalRun.terminal_reason === `aborted:${reason ?? "user"}` &&
       (!requireSafeBoundary || terminalRun.in_flight_since == null);
     if (appendTerminalEvent) {
-      await appendAbortTerminalRunEventInTransaction(tx, runId, abortEvent);
+      await appendAbortTerminalRunEventInTransaction(
+        tx,
+        runId,
+        await withFirstStopCutoff(tx, runId, abortEvent),
+      );
       return { rowsAffected: 0, appendTerminalEvent: true };
     }
     return { rowsAffected: 0, appendTerminalEvent: false };
@@ -4178,6 +4292,41 @@ async function updateRunAborted(
     );
   }
   return abortResult.rowsAffected > 0 || abortResult.appendTerminalEvent;
+}
+
+async function withFirstStopCutoff(
+  tx: DbExec,
+  runId: string,
+  event: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
+  if (event["type"] !== "done" || event["reason"] !== "user") return event;
+  const shownThroughSeq = await readUserStopCutoff(tx, runId);
+  return shownThroughSeq === undefined ? event : { ...event, shownThroughSeq };
+}
+
+async function readUserStopCutoff(
+  db: DbExec,
+  runId: string,
+): Promise<number | undefined> {
+  const { rows } = await db.execute({
+    sql: `SELECT event_data FROM agent_run_events
+          WHERE run_id = ? ORDER BY seq DESC LIMIT 1`,
+    args: [runId],
+  });
+  const data = (rows[0] as { event_data?: string } | undefined)?.event_data;
+  let last: { type?: unknown; reason?: unknown; shownThroughSeq?: unknown };
+  try {
+    last = data ? JSON.parse(data) : {};
+  } catch {
+    // coercion-ok: appending the final event reports the malformed last event.
+    return undefined;
+  }
+  return last.type === "done" &&
+    last.reason === "user" &&
+    typeof last.shownThroughSeq === "number" &&
+    Number.isSafeInteger(last.shownThroughSeq)
+    ? last.shownThroughSeq
+    : undefined;
 }
 
 async function lockExecutionLeasesForRuns(
@@ -4503,7 +4652,7 @@ export async function isRunAborted(runId: string): Promise<boolean> {
 
 export async function getRunAbortState(
   runId: string,
-): Promise<{ aborted: boolean; reason?: string }> {
+): Promise<{ aborted: boolean; reason?: string; shownThroughSeq?: number }> {
   await ensureRunTables();
   const client = getDbExec();
   const { rows } = await client.execute({
@@ -4513,9 +4662,22 @@ export async function getRunAbortState(
   if (rows.length === 0) return { aborted: false };
   const row = rows[0] as { status: string; abort_reason?: string | null };
   if (row.status !== "aborted") return { aborted: false };
+  let shownThroughSeq: number | undefined;
+  try {
+    shownThroughSeq = await readUserStopCutoff(client, runId);
+  } catch (error) {
+    captureError(error, {
+      tags: {
+        component: "agent-run-store",
+        operation: "read-user-stop-cutoff",
+      },
+      extra: { runId },
+    });
+  }
   return {
     aborted: true,
     ...(row.abort_reason ? { reason: row.abort_reason } : {}),
+    ...(shownThroughSeq !== undefined ? { shownThroughSeq } : {}),
   };
 }
 
@@ -4600,6 +4762,10 @@ function omitPersistedRunEventContent(event: Record<string, unknown>) {
         ...(event.approvalPause === true ? { approvalPause: true } : {}),
         ...(event.outcomeUnknown === true ? { outcomeUnknown: true } : {}),
         ...(event.replayed === true ? { replayed: true } : {}),
+        ...(typeof event.privateReplayIdentity === "string" &&
+        PRIVATE_REPLAY_IDENTITY_PATTERN.test(event.privateReplayIdentity)
+          ? { privateReplayIdentity: event.privateReplayIdentity }
+          : {}),
       };
     case "approval_required":
       return {
@@ -4693,16 +4859,22 @@ function omitPersistedRunEventContent(event: Record<string, unknown>) {
       return {
         ...base,
         ...(event.reason ? { reason: event.reason } : {}),
+        ...(typeof event.durationMs === "number"
+          ? { durationMs: event.durationMs }
+          : {}),
       };
-    case "error":
+    case "error": {
+      const safeError = resolvePrivateSafeError(event.errorCode);
       return {
         ...base,
-        error: "Private content omitted",
+        error: safeError ? safeError.message : "Private content omitted",
+        ...(safeError ? { errorCode: safeError.errorCode } : {}),
         ...(event.recoverable === true ? { recoverable: true } : {}),
         ...(event.providerRetryable === true
           ? { providerRetryable: true }
           : {}),
       };
+    }
     case "loop_limit":
       return {
         ...base,
@@ -5437,6 +5609,7 @@ export async function getRunByThread(
   terminalReason: string | null;
   diagStage: string | null;
   inFlightSince: number | null;
+  model?: string | null;
 } | null> {
   await ensureRunTables();
   const client = getDbExec();
@@ -5450,7 +5623,7 @@ export async function getRunByThread(
   const continuationOrder = options?.turnId
     ? `, COALESCE(continuation_order, 0) DESC`
     : "";
-  const sql = `SELECT id, thread_id, turn_id, status, started_at, heartbeat_at, completed_at, last_progress_at, dispatch_mode, terminal_reason, diag_stage, error_code, in_flight_since FROM agent_runs WHERE thread_id = ?${turnClause}${statusClause} ORDER BY ${markerPriority}${continuationOrder}, started_at DESC LIMIT 1`;
+  const sql = `SELECT id, thread_id, turn_id, status, started_at, heartbeat_at, completed_at, last_progress_at, dispatch_mode, terminal_reason, diag_stage, error_code, in_flight_since, model FROM agent_runs WHERE thread_id = ?${turnClause}${statusClause} ORDER BY ${markerPriority}${continuationOrder}, started_at DESC LIMIT 1`;
   const args = options?.turnId ? [threadId, options.turnId] : [threadId];
   const { rows } = await client.execute({ sql, args });
   if (rows.length === 0) return null;
@@ -5468,6 +5641,7 @@ export async function getRunByThread(
     diag_stage?: string | null;
     error_code?: string | null;
     in_flight_since?: number | string | null;
+    model?: string | null;
   };
   const canReconcileFromEvents =
     r.status === "running" ||
@@ -5490,6 +5664,7 @@ export async function getRunByThread(
     terminalReason: r.terminal_reason ?? null,
     diagStage: r.diag_stage ?? null,
     inFlightSince: r.in_flight_since == null ? null : Number(r.in_flight_since),
+    model: r.model ?? null,
   };
 }
 
@@ -5884,6 +6059,11 @@ function isReadableJournalEvent(value: unknown): value is AgentChatEvent {
             (value.argumentsHash === undefined ||
               (typeof value.argumentsHash === "string" &&
                 /^[a-f0-9]{64}$/.test(value.argumentsHash))) &&
+            (value.privateReplayIdentity === undefined ||
+              (typeof value.privateReplayIdentity === "string" &&
+                PRIVATE_REPLAY_IDENTITY_PATTERN.test(
+                  value.privateReplayIdentity,
+                ))) &&
             (value.approvalPause === undefined ||
               typeof value.approvalPause === "boolean") &&
             (value.outcomeUnknown === undefined ||
@@ -6085,35 +6265,37 @@ export async function getCurrentTurnEventsForThread(
 
 const REAP_ALL_STALE_BATCH_LIMIT = 200;
 
+type StaleRunProjectionOutcome = "projected" | "deferred" | "failed";
+
 export interface StaleRunReapResult {
   reaped: number;
   failed: number;
+  deferred: number;
+  stuck: number;
   truncated: boolean;
 }
 
 export async function reapAllStaleRuns(): Promise<StaleRunReapResult> {
-  const nothingStale: StaleRunReapResult = {
+  const result: StaleRunReapResult = {
     reaped: 0,
     failed: 0,
+    deferred: 0,
+    stuck: 0,
     truncated: false,
   };
   await ensureRunTables();
   const client = getDbExec();
-  let failedCount = 0;
-  let truncated = false;
   try {
-    const pending = await retryPendingStaleRunThreadProjections(client);
-    failedCount += pending.failed;
-    truncated = pending.truncated;
+    Object.assign(result, await retryPendingStaleRunThreadProjections(client));
   } catch (error) {
-    failedCount += 1;
+    result.failed += 1;
     console.error(
       "[run-store] stale-run thread projection retry failed:",
       error,
     );
   }
   if (!(await hasRunningRuns())) {
-    return { ...nothingStale, failed: failedCount, truncated };
+    return result;
   }
   const now = Date.now();
   const scanned = await client.execute({
@@ -6125,9 +6307,9 @@ export async function reapAllStaleRuns(): Promise<StaleRunReapResult> {
           LIMIT ${REAP_ALL_STALE_BATCH_LIMIT + 1}`,
     args: [now],
   });
-  truncated ||= scanned.rows.length > REAP_ALL_STALE_BATCH_LIMIT;
+  result.truncated ||= scanned.rows.length > REAP_ALL_STALE_BATCH_LIMIT;
   const stale = {
-    rows: truncated
+    rows: result.truncated
       ? scanned.rows.slice(0, REAP_ALL_STALE_BATCH_LIMIT)
       : scanned.rows,
   };
@@ -6137,20 +6319,19 @@ export async function reapAllStaleRuns(): Promise<StaleRunReapResult> {
       await reconcileTerminalRunFromEvents(id);
     }
   }
-  let reapedCount = 0;
   for (const row of stale.rows) {
     const id = (row as { id?: unknown }).id;
     if (typeof id !== "string") continue;
     try {
-      const result = await reapSingleStaleRun(id, "reap-all-stale");
-      if (result.reaped) reapedCount += 1;
-      if (result.projectionFailed) failedCount += 1;
+      const reap = await reapSingleStaleRun(id, "reap-all-stale");
+      if (reap.reaped) result.reaped += 1;
+      if (reap.projection !== "projected") result[reap.projection] += 1;
     } catch (error) {
-      failedCount += 1;
+      result.failed += 1;
       console.error(`[run-store] stale reap failed for run ${id}:`, error);
     }
   }
-  return { reaped: reapedCount, failed: failedCount, truncated };
+  return result;
 }
 
 const RUN_OUTCOME_DAY_MS = 86_400_000;
@@ -6690,10 +6871,10 @@ async function finalizeStaleRun(
   runId: string,
   source: string,
   projectThread = true,
-): Promise<boolean> {
-  if (!projectThread) return true;
+): Promise<StaleRunProjectionOutcome> {
+  if (!projectThread) return "projected";
   try {
-    return (await projectRunThread(runId)) === "projected";
+    return await projectRunThread(runId);
   } catch (error) {
     console.error(
       `[run-store] stale run ${runId} projection failed (${source}):`,
@@ -6707,7 +6888,7 @@ async function finalizeStaleRun(
       },
       extra: { runId },
     });
-    return false;
+    return "failed";
   }
 }
 
@@ -7025,7 +7206,7 @@ async function appendTerminalRunEventInTransaction(
 
 async function retryPendingStaleRunThreadProjections(
   client: ReturnType<typeof getDbExec>,
-): Promise<{ failed: number; truncated: boolean }> {
+): Promise<Omit<StaleRunReapResult, "reaped">> {
   const { rows } = await client.execute({
     sql: `SELECT id, thread_projection_error_code FROM agent_runs
           WHERE thread_projection_pending IS TRUE
@@ -7039,15 +7220,15 @@ async function retryPendingStaleRunThreadProjections(
   });
   const truncated = rows.length > REAP_ALL_STALE_BATCH_LIMIT;
   const pending = truncated ? rows.slice(0, REAP_ALL_STALE_BATCH_LIMIT) : rows;
-  let failed = 0;
+  const result = { failed: 0, deferred: 0, stuck: 0, truncated };
   for (const row of pending) {
     const projection = row as {
       id?: unknown;
       thread_projection_error_code?: unknown;
     };
     if (projection.thread_projection_error_code != null) {
-      failed += 1;
-      console.error(
+      result.stuck += 1;
+      console.warn(
         `[run-store] stale projection stuck for run ${String(projection.id)}:`,
         projection.thread_projection_error_code,
       );
@@ -7055,14 +7236,13 @@ async function retryPendingStaleRunThreadProjections(
     }
     const runId = projection.id;
     if (typeof runId !== "string") continue;
-    if (!(await finalizeStaleRun(runId, "stale-projection-retry"))) {
-      failed += 1;
-      console.error(
-        `[run-store] stale projection retry failed for run ${runId}`,
-      );
-    }
+    const projectionOutcome = await finalizeStaleRun(
+      runId,
+      "stale-projection-retry",
+    );
+    if (projectionOutcome !== "projected") result[projectionOutcome] += 1;
   }
-  return { failed, truncated };
+  return result;
 }
 
 async function appendTerminalRunEvent(

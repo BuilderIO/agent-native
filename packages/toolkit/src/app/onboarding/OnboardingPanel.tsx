@@ -526,19 +526,23 @@ function MethodBlock({
   onCompleted: () => Promise<void>;
   onMarkManualComplete: () => void;
 }) {
+  const t = useT();
+  const label = method.labelKey ? t(method.labelKey) : method.label;
+  const description = method.descriptionKey
+    ? t(method.descriptionKey)
+    : method.description;
+
   return (
     <div style={method.primary ? styles.methodPrimary : styles.method}>
       <div style={styles.methodHeader}>
         <span style={styles.methodLabel}>
-          {method.label}
+          {label}
           {method.badge && (
             <span style={badgeStyle(method.badge)}>{method.badge}</span>
           )}
         </span>
       </div>
-      {method.description && (
-        <p style={styles.methodDesc}>{method.description}</p>
-      )}
+      {description && <p style={styles.methodDesc}>{description}</p>}
       <MethodBody
         method={method}
         stepId={stepId}

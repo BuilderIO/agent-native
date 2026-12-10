@@ -69,7 +69,38 @@ describe("index-design-tokens", () => {
     ]);
   });
 
-  it("includes raw CSS vars persisted in tweakSelections", async () => {
+  it("includes tokens saved in the design's token record", async () => {
+    const fakeDesign = {
+      id: "design_1",
+      data: JSON.stringify({
+        tweakSelections: { "--not-a-token-key": "ignored-by-record" },
+        tokens: {
+          items: { "--space-4": { value: "16px", source: "Brand kit" } },
+          order: [],
+          imports: [],
+          baseline: {},
+        },
+      }),
+    };
+    mockResolveAccess.mockResolvedValue({
+      role: "editor",
+      resource: fakeDesign,
+    });
+    mockFrom.mockReturnValue({ where: () => Promise.resolve([]) });
+
+    const result = await action.run({ designId: "design_1" });
+
+    expect(result.tokens).toEqual([
+      expect.objectContaining({
+        cssVar: "--space-4",
+        value: "16px",
+        source: "Brand kit",
+        type: "spacing",
+      }),
+    ]);
+  });
+
+  it("reads tokens an older design kept as raw CSS vars in tweakSelections", async () => {
     const glow = "0 0 24px rgba(14, 165, 233, 0.4)";
     const fakeDesign = {
       id: "design_1",
@@ -96,9 +127,9 @@ describe("index-design-tokens", () => {
 
     expect(token).toMatchObject({
       cssVar: "--shadow-glow",
-      isTweakOverride: true,
+      isTweakOverride: false,
       name: "Shadow Glow",
-      source: "Tweaks",
+      source: "Current design",
       type: "shadow",
       value: glow,
     });
@@ -277,5 +308,46 @@ describe("index-design-tokens", () => {
       sourceValues: { "index.html": "8px", "task-details.html": "12px" },
       value: "8px",
     });
+  });
+});
+
+describe("index-design-tokens compact", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  async function runWith(compact?: boolean) {
+    mockResolveAccess.mockResolvedValue({
+      role: "viewer",
+      resource: { id: "design_1", data: JSON.stringify({}) },
+    });
+    mockFrom.mockReturnValue({
+      where: () =>
+        Promise.resolve([
+          { filename: "a.html", content: ":root { --brand: #111111; }" },
+          { filename: "b.html", content: ":root { --brand: #222222; }" },
+        ]),
+    });
+    return action.run({ designId: "design_1", compact });
+  }
+
+  it("lists every contributing file by default", async () => {
+    const result = await runWith();
+
+    expect(result.tokens[0]).toMatchObject({
+      cssVar: "--brand",
+      sources: ["a.html", "b.html"],
+      sourceValues: { "a.html": "#111111", "b.html": "#222222" },
+    });
+  });
+
+  it("leaves out the per-file lists but keeps the token and its groups", async () => {
+    const result = await runWith(true);
+
+    expect(result.tokens[0]).not.toHaveProperty("sources");
+    expect(result.tokens[0]).not.toHaveProperty("sourceValues");
+    expect(result.tokens[0]).toMatchObject({ cssVar: "--brand" });
+    expect(result.tokenCount).toBe(1);
+    expect(result.groups.flatMap((group) => group.tokens)).toHaveLength(1);
   });
 });

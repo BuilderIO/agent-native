@@ -244,7 +244,10 @@ export function pausedMessage(
   const next = isTransientAutomationFailureCode(code)
     ? "It retries on its own and resumes once this clears."
     : "Fix the cause, then enable the automation again.";
-  const detail = `Paused after ${count} consecutive ${code} failures: ${message} ${next}`;
+  const detail =
+    code === "write_tool_outcome_unknown"
+      ? `${message} ${next}`
+      : `Paused after ${count} consecutive ${code} failures: ${message} ${next}`;
   return deliveryNote
     ? withDeliveryNote(detail, deliveryNote)
     : truncate(detail);
@@ -269,10 +272,9 @@ export function withDeliveryNote(
 
 /**
  * The one place a failure becomes persisted state. `countTowardPause: false`
- * (a manual run) records the real cause without moving the streak, so asking
- * for a run never pauses the automation. `eventId` keys the streak on the
- * event: a queue or webhook retry of an event already counted records its
- * cause without counting again, so one bad event cannot pause by itself.
+ * (a manual run) records ordinary failures without moving the streak. An
+ * unknown write always pauses because a later scheduled run could repeat it.
+ * `eventId` keys ordinary failures on the event, so a retry cannot count twice.
  */
 export function applyAutomationFailure(
   meta: Pick<
@@ -293,7 +295,10 @@ export function applyAutomationFailure(
   );
   const retryOfCountedEvent =
     options.eventId !== undefined && options.eventId === meta.lastFailedEventId;
-  if (options.countTowardPause === false || retryOfCountedEvent) {
+  if (
+    failure.code !== "write_tool_outcome_unknown" &&
+    (options.countTowardPause === false || retryOfCountedEvent)
+  ) {
     return {
       consecutiveFailures: meta.consecutiveFailures ?? 0,
       pause: false,
@@ -309,9 +314,12 @@ export function applyAutomationFailure(
       ? 0
       : (meta.consecutiveFailures ?? 0);
   const count = prior + 1;
-  const threshold = failure.precondition
-    ? PRECONDITION_PAUSE_AFTER
-    : RUNTIME_PAUSE_AFTER;
+  const threshold =
+    failure.code === "write_tool_outcome_unknown"
+      ? 1
+      : failure.precondition
+        ? PRECONDITION_PAUSE_AFTER
+        : RUNTIME_PAUSE_AFTER;
   const pause = count >= threshold;
   return {
     consecutiveFailures: count,
@@ -401,9 +409,27 @@ function runtimeBackoffMs(consecutiveFailures: number): number {
 }
 
 /**
- * A transient pause is probed on the same widening backoff (capped at 6h)
- * that spaced the failures before it, counted from when it paused.
+ * When a transient pause is next probed, as epoch ms: on the same widening
+ * backoff (capped at 6h) that spaced the failures before it, counted from when
+ * it paused. `0` when the pause time is unreadable, and `null` for a pause that
+ * isn't transient.
  */
+export function transientPauseProbeAt(
+  meta: Pick<
+    JobFrontmatter,
+    "pausedReason" | "pausedAt" | "consecutiveFailures"
+  >,
+): number | null {
+  if (!isTransientAutomationFailureCode(meta.pausedReason)) return null;
+  const pausedAtMs = meta.pausedAt ? Date.parse(meta.pausedAt) : Number.NaN;
+  if (!Number.isFinite(pausedAtMs)) return 0;
+  return (
+    pausedAtMs +
+    runtimeBackoffMs(meta.consecutiveFailures ?? RUNTIME_PAUSE_AFTER)
+  );
+}
+
+/** Whether a transient pause's probe is due (see `transientPauseProbeAt`). */
 export function isTransientPauseProbeDue(
   meta: Pick<
     JobFrontmatter,
@@ -411,13 +437,8 @@ export function isTransientPauseProbeDue(
   >,
   now: Date,
 ): boolean {
-  if (!isTransientAutomationFailureCode(meta.pausedReason)) return false;
-  const pausedAtMs = meta.pausedAt ? Date.parse(meta.pausedAt) : Number.NaN;
-  return (
-    !Number.isFinite(pausedAtMs) ||
-    now.getTime() - pausedAtMs >=
-      runtimeBackoffMs(meta.consecutiveFailures ?? RUNTIME_PAUSE_AFTER)
-  );
+  const probeAt = transientPauseProbeAt(meta);
+  return probeAt !== null && now.getTime() >= probeAt;
 }
 
 /**

@@ -3,10 +3,22 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { accessFilter } from "@agent-native/core/sharing";
 import { resolveUserProfileName } from "@agent-native/core/user-profile";
 import { getUserProfiles } from "@agent-native/core/user-profile/server";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  sql,
+} from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import { newestCapturedFrameIds } from "../server/lib/frame-captures.js";
+import { isAppScreenFile } from "../server/lib/fusion-screens.js";
 import { isOverviewScreenFile } from "../shared/design-files.js";
 
 const DESIGN_LIST_DEFAULT_PAGE_SIZE = 12;
@@ -23,7 +35,9 @@ export default defineAction({
     "List design projects accessible to the current user. Pass page and " +
     "pageSize for pagination; omitted values use the first bounded page. " +
     "Set includeAll only for a lightweight UI picker; it returns the first " +
-    "bounded picker page. Returns optional HTML previews.",
+    "bounded picker page. Returns optional HTML previews. This only reads: " +
+    "to also show the user the matches, call navigate with view=list and " +
+    "search set to the same text.",
   schema: z.object({
     page: z.coerce
       .number()
@@ -50,12 +64,30 @@ export default defineAction({
       .describe(
         "Set to 'me' or 'not-me' to filter by whether the current user owns each design",
       ),
+    archived: z
+      .boolean()
+      .optional()
+      .describe(
+        "Set to true to list only archived designs. Omitted or false excludes them.",
+      ),
     search: z
       .string()
       .trim()
       .max(200)
       .optional()
       .describe("Case-insensitive substring search against design titles"),
+    sortBy: z
+      .enum(["alphabetical", "created", "modified"])
+      .optional()
+      .describe(
+        "Sort field: alphabetical by title, date created, or last modified. Defaults to modified.",
+      ),
+    order: z
+      .enum(["asc", "desc"])
+      .optional()
+      .describe(
+        "Sort direction. Defaults to desc for dates (newest first) and asc for alphabetical.",
+      ),
     compact: z
       .enum(["true", "false"])
       .optional()
@@ -103,6 +135,9 @@ export default defineAction({
     const search = args.search ? args.search.toLowerCase() : null;
     const where = and(
       accessFilter(schema.designs, schema.designShares),
+      args.archived === true
+        ? isNotNull(schema.designs.archivedAt)
+        : isNull(schema.designs.archivedAt),
       args.createdBy === "me"
         ? sql`lower(trim(${schema.designs.ownerEmail})) = ${ownerEmail}`
         : args.createdBy === "not-me"
@@ -114,6 +149,18 @@ export default defineAction({
     );
     const offset = (page - 1) * pageSize;
 
+    const sortColumn =
+      args.sortBy === "alphabetical"
+        ? sql`lower(${schema.designs.title})`
+        : args.sortBy === "created"
+          ? schema.designs.createdAt
+          : schema.designs.updatedAt;
+    const direction =
+      (args.order ?? (args.sortBy === "alphabetical" ? "asc" : "desc")) ===
+      "asc"
+        ? asc
+        : desc;
+    const orderBy = [direction(sortColumn), direction(schema.designs.id)];
     const designsQuery = db
       .select({
         id: schema.designs.id,
@@ -124,10 +171,11 @@ export default defineAction({
         ownerEmail: schema.designs.ownerEmail,
         createdAt: schema.designs.createdAt,
         updatedAt: schema.designs.updatedAt,
+        archivedAt: schema.designs.archivedAt,
       })
       .from(schema.designs)
       .where(where)
-      .orderBy(desc(schema.designs.updatedAt), desc(schema.designs.id));
+      .orderBy(...orderBy);
     const rowsPromise = designsQuery.limit(pageSize).offset(offset);
     const [countRows, rows] = await Promise.all([
       db
@@ -147,6 +195,7 @@ export default defineAction({
       const ids = rows.map((r) => r.id);
       const fileRows = await db
         .select({
+          id: schema.designFiles.id,
           designId: schema.designFiles.designId,
           filename: schema.designFiles.filename,
           content: sql<string>`substr(${schema.designFiles.content}, 1, ${PREVIEW_MAX_BYTES})`,
@@ -160,17 +209,25 @@ export default defineAction({
           ),
         );
 
+      const skipAppScreens = await isAnStudioEnabled();
+      const newestCaptures = skipAppScreens
+        ? await newestCapturedFrameIds(ids)
+        : new Map<string, string>();
       const byDesign = new Map<string, typeof fileRows>();
       for (const f of fileRows) {
         if (!isOverviewScreenFile(f)) continue;
+        if (skipAppScreens && isAppScreenFile(f)) continue;
         const list = byDesign.get(f.designId);
         if (list) list.push(f);
         else byDesign.set(f.designId, [f]);
       }
 
       for (const [designId, files] of byDesign) {
+        const newestCapture = newestCaptures.get(designId);
         const indexFile =
-          files.find((f) => f.filename === "index.html") ?? files[0];
+          files.find((f) => f.id === newestCapture) ??
+          files.find((f) => f.filename === "index.html") ??
+          files[0];
         if (!indexFile?.content) continue;
         const trimmed =
           indexFile.content.length > PREVIEW_MAX_BYTES
@@ -207,6 +264,7 @@ export default defineAction({
         ),
         createdAt: row.createdAt,
         updatedAt: row.updatedAt,
+        archivedAt: row.archivedAt,
       };
       if (args.includePreview === "true") {
         return { ...base, previewHtml: previews.get(row.id) ?? null };

@@ -14,11 +14,13 @@ import {
   isPausedByFramework,
   isPseudoOwner,
   isReservedIdentityBlocked,
+  isTransientAutomationFailureCode,
   pauseNow,
   PRECONDITION_PAUSE_AFTER,
   RUNTIME_PAUSE_AFTER,
   runtimeFailureNextRun,
   pausedMessage,
+  transientPauseProbeAt,
   withDeliveryNote,
   type AutomationFailure,
 } from "./automation-outcome.js";
@@ -90,6 +92,7 @@ describe("classifyAutomationFailure", () => {
     ["http_401", "http_401", false],
     ["credits-limit-daily", "credits-limit-daily", false],
     ["http_502", "http_502", false],
+    ["write_tool_outcome_unknown", "write_tool_outcome_unknown", false],
     [
       "background_automation_hard_timeout",
       "background_automation_hard_timeout",
@@ -101,6 +104,13 @@ describe("classifyAutomationFailure", () => {
       message: "boom",
       precondition,
     });
+  });
+
+  it("does not classify an unknown write as a transient provider failure", () => {
+    expect(isTransientAutomationFailureCode("write_tool_outcome_unknown")).toBe(
+      false,
+    );
+    expect(isTransientAutomationFailureCode("http_503")).toBe(true);
   });
 
   it("types the app tool supplier's untyped missing-tools error", () => {
@@ -272,6 +282,26 @@ describe("applyAutomationFailure", () => {
     );
   });
 
+  it.each([undefined, "event-1"])(
+    "pauses an uncertain manual write even when the event was already counted (%s)",
+    (eventId) => {
+      const transition = applyAutomationFailure(
+        { enabled: true, lastFailedEventId: "event-1" },
+        {
+          code: "write_tool_outcome_unknown",
+          message: "An action may already have applied.",
+          precondition: false,
+        },
+        NOW,
+        { countTowardPause: false, eventId },
+      );
+      expect(transition).toMatchObject({
+        pause: true,
+        patch: { enabled: false, pausedReason: "write_tool_outcome_unknown" },
+      });
+    },
+  );
+
   it("records a manual run's cause without moving the streak", () => {
     const transition = applyAutomationFailure(
       {
@@ -395,5 +425,43 @@ describe("withDeliveryNote", () => {
     expect(withDeliveryNote("Gateway returned 502")).toBe(
       "Gateway returned 502. No delivery was confirmed.",
     );
+  });
+});
+
+describe("transientPauseProbeAt", () => {
+  it("probes a transient pause one backoff after it paused", () => {
+    const pausedAt = "2026-11-20T11:00:00.000Z";
+    expect(
+      transientPauseProbeAt({
+        pausedReason: "http_429",
+        pausedAt,
+        consecutiveFailures: RUNTIME_PAUSE_AFTER,
+      }),
+    ).toBe(Date.parse(pausedAt) + 4 * 60 * 60_000);
+    expect(transientPauseProbeAt({ pausedReason: "http_503", pausedAt })).toBe(
+      Date.parse(pausedAt) + 4 * 60 * 60_000,
+    );
+    expect(
+      transientPauseProbeAt({
+        pausedReason: "http_503",
+        pausedAt,
+        consecutiveFailures: 12,
+      }),
+    ).toBe(Date.parse(pausedAt) + 6 * 60 * 60_000);
+  });
+
+  it("probes at once when the pause time is unreadable", () => {
+    expect(
+      transientPauseProbeAt({ pausedReason: "http_429", pausedAt: "soon" }),
+    ).toBe(0);
+  });
+
+  it("has no probe for a pause that needs the owner", () => {
+    expect(
+      transientPauseProbeAt({
+        pausedReason: "missing_credentials",
+        pausedAt: "2026-11-20T11:00:00.000Z",
+      }),
+    ).toBeNull();
   });
 });

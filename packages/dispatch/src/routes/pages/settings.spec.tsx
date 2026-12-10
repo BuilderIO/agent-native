@@ -72,6 +72,10 @@ vi.mock("../../components/hosted-apps-settings-group", () => ({
   HostedAppsSettingsGroup: () => <section data-hosted-apps-group />,
 }));
 
+vi.mock("../../components/google-broker-settings-group.js", () => ({
+  GoogleBrokerSettingsGroup: () => <section data-google-broker-group />,
+}));
+
 vi.mock("@agent-native/toolkit/app/settings", () => ({
   AccountSettingsCard: () => null,
   CORE_SETTINGS_PAGES: [
@@ -96,14 +100,17 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
   SettingsRow: ({
     id,
     label,
+    control,
     children,
   }: {
     id?: string;
     label: ReactNode;
+    control?: ReactNode;
     children?: ReactNode;
   }) => (
     <div data-row={id}>
       {label}
+      {control}
       {children}
     </div>
   ),
@@ -197,6 +204,22 @@ describe("Dispatch settings route", () => {
     ).toBe("/admin");
   });
 
+  it("switches chats from other channels into the sidebar list", async () => {
+    state.redesign = true;
+    localStorage.removeItem("dispatch.chat-history.source");
+    render();
+
+    const row = container.querySelector('[data-row="external-chats"]');
+    expect(row?.textContent).toContain("mvpShell.externalChatsTitle");
+    const toggle = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="mvpShell.externalChatsTitle"]',
+    );
+    expect(toggle?.getAttribute("aria-checked")).toBe("false");
+    await act(async () => toggle?.click());
+    expect(localStorage.getItem("dispatch.chat-history.source")).toBe("all");
+    expect(toggle?.getAttribute("aria-checked")).toBe("true");
+  });
+
   it("drops the language row in the redesigned Settings", () => {
     state.redesign = true;
     render();
@@ -211,7 +234,7 @@ describe("Dispatch settings route", () => {
     );
     expect(
       state.pageProps?.generalSearchEntries?.map((entry) => entry.hash),
-    ).toEqual(["workspace-resources", "chat-first"]);
+    ).toEqual(["workspace-resources", "chat-first", "external-chats"]);
     expect(
       state.pageProps?.extraTabs?.find((tab) => tab.id === "admin")?.href,
     ).toBe("/admin");

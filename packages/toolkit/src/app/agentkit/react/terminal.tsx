@@ -1,6 +1,7 @@
 import { IconAlertTriangle, IconTerminal2 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
+import { Button } from "../../../ui/base-ui/button.js";
 import {
   CodeBlock,
   CodeBlockContent,
@@ -202,8 +203,11 @@ export function TerminalOutput({
     <CodeBlock size="sm">
       {hidden ? (
         <CodeBlockHeader>
-          <button
+          <Button
             type="button"
+            size="sm"
+            variant="ghost"
+            color="gray"
             className="agentkit-terminal-earlier"
             onClick={setShowAll}
           >
@@ -211,7 +215,7 @@ export function TerminalOutput({
               "{{count}}",
               () => `${hidden}`,
             )}
-          </button>
+          </Button>
         </CodeBlockHeader>
       ) : null}
       <CodeBlockContent

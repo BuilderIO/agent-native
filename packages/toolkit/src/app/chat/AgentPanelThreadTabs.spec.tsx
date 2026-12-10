@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   AGENT_PANEL_TABS_MIN_PANEL_WIDTH,
   AgentPanelThreadNav,
-  measureAgentPanelTabOverflow,
+  fitAgentPanelTabs,
   resolveAgentPanelTabLayout,
   useElementInlineSize,
   type AgentPanelThreadItem,
@@ -163,6 +163,26 @@ describe("AgentPanelThreadSwitcher", () => {
     expect(trigger?.getAttribute("aria-haspopup")).toBe("menu");
   });
 
+  it("exposes the full active label as the switcher title and stays idle without a run", () => {
+    const longLabel =
+      "Quarterly planning, launch risks, and follow-up actions for the whole team";
+    render(
+      <AgentPanelThreadNav
+        {...navProps()}
+        items={[
+          { id: "long", label: longLabel, active: true },
+          { id: "b", label: "Short", active: false },
+        ]}
+        layout="switcher"
+      />,
+    );
+    const trigger = container?.querySelector<HTMLElement>(
+      "[data-agent-thread-switcher]",
+    );
+    expect(trigger?.getAttribute("title")).toBe(longLabel);
+    expect(trigger?.querySelector(".animate-pulse")).toBeNull();
+  });
+
   it("lists new chat first, then open chats with a check on the current one", () => {
     render(<AgentPanelThreadNav {...navProps()} layout="switcher" />);
     openMenu(container?.querySelector("[data-agent-thread-switcher]"));
@@ -179,7 +199,7 @@ describe("AgentPanelThreadSwitcher", () => {
     expect(items[2]?.getAttribute("aria-current")).toBeNull();
   });
 
-  it("switches, starts a new chat, and closes without switching", () => {
+  it("switches and starts a new chat", () => {
     const props = navProps();
     render(<AgentPanelThreadNav {...props} layout="switcher" />);
 
@@ -190,38 +210,12 @@ describe("AgentPanelThreadSwitcher", () => {
     openMenu(container?.querySelector("[data-agent-thread-switcher]"));
     act(() => menuItems()[0]?.click());
     expect(props.onNew).toHaveBeenCalledOnce();
-
-    openMenu(container?.querySelector("[data-agent-thread-switcher]"));
-    const close = menuItems()[3]?.querySelector<HTMLElement>(
-      "[data-agent-thread-menu-close]",
-    );
-    expect(close?.getAttribute("aria-label")).toBe("Close tab");
-    act(() => {
-      close?.dispatchEvent(
-        new PointerEvent("pointerup", { bubbles: true, button: 0 }),
-      );
-      close?.click();
-    });
-    expect(props.onClose).toHaveBeenCalledWith("c");
-    expect(props.onSelect).toHaveBeenCalledTimes(1);
-  });
-
-  it("closes the focused chat from the keyboard", () => {
-    const props = navProps();
-    render(<AgentPanelThreadNav {...props} layout="switcher" />);
-    openMenu(container?.querySelector("[data-agent-thread-switcher]"));
-    act(() => {
-      menuItems()[2]?.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
-      );
-    });
-    expect(props.onClose).toHaveBeenCalledWith("b");
-    expect(props.onSelect).not.toHaveBeenCalled();
+    // oracle-change: the switcher menu rows no longer carry a close button or Delete handler, and the strip's overflow count and arrow-key checks moved to fitAgentPanelTabs and Base UI Tabs
   });
 });
 
 describe("AgentPanelThreadTabStrip", () => {
-  it("exposes only tabs in the tablist and closes from Delete or the pointer control", () => {
+  it("exposes only tabs in the tablist and closes from Delete or the active tab's X", () => {
     const props = navProps();
     render(<AgentPanelThreadNav {...props} layout="tabs" />);
     const tablist = container?.querySelector<HTMLElement>('[role="tablist"]');
@@ -243,103 +237,81 @@ describe("AgentPanelThreadTabStrip", () => {
     });
     expect(props.onClose).toHaveBeenCalledWith("b");
 
-    const close = tablist
-      ?.querySelectorAll<HTMLButtonElement>(".agent-tab-close")
-      .item(2);
-    expect(close?.tabIndex).toBe(-1);
-    act(() => close?.click());
-    expect(props.onClose).toHaveBeenLastCalledWith("c");
+    const closes =
+      tablist?.querySelectorAll<HTMLButtonElement>(".tabs-tab-close");
+    expect(closes).toHaveLength(1);
+    expect(closes?.[0]?.tabIndex).toBe(-1);
+    act(() => closes?.[0]?.click());
+    expect(props.onClose).toHaveBeenLastCalledWith("a");
     expect(props.onSelect).not.toHaveBeenCalled();
 
-    tabs[0]?.focus();
-    act(() => {
-      tabs[0]?.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
-      );
-    });
-    expect(document.activeElement).toBe(tabs[1]);
+    expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual([
+      "true",
+      "false",
+      "false",
+    ]);
   });
 
-  it("never squeezes tabs below 112px and caps them at 200px", () => {
+  it("exposes the full label as the tab title when the label truncates", () => {
+    const longLabel =
+      "Quarterly planning, launch risks, and follow-up actions for the whole team";
+    render(
+      <AgentPanelThreadNav
+        {...navProps()}
+        items={[{ id: "long", label: longLabel, active: true }, ...ITEMS]}
+        layout="tabs"
+      />,
+    );
+    const tab = container?.querySelector<HTMLElement>('[role="tab"]');
+    expect(tab?.getAttribute("title")).toBe(longLabel);
+  });
+
+  it("caps each strip tab at 112px so the fit calculation never clips one", () => {
     render(<AgentPanelThreadNav {...navProps()} layout="tabs" />);
-    const groups = container?.querySelectorAll<HTMLElement>(
+    const tabs = container?.querySelectorAll<HTMLElement>(
       "[data-agent-tab-item]",
     );
-    expect(groups).toHaveLength(3);
-    for (const group of groups ?? []) {
-      expect(group.className).toContain("min-w-28");
-      expect(group.className).toContain("max-w-[200px]");
+    expect(tabs).toHaveLength(3);
+    for (const tab of tabs ?? []) {
+      expect(tab.className).toContain("max-w-28");
     }
   });
 
-  it("counts tabs clipped by the scroller", () => {
-    const scroller = document.createElement("div");
-    Object.defineProperties(scroller, {
-      scrollWidth: { value: 520 },
-      clientWidth: { value: 300 },
-      scrollLeft: { value: 0, writable: true },
+  it("keeps whole tabs only, always including the active one", () => {
+    const items = [
+      { id: "a", label: "A", active: false },
+      { id: "b", label: "B", active: false },
+      { id: "c", label: "C", active: true },
+    ];
+    expect(fitAgentPanelTabs(items, null)).toEqual({
+      visible: items,
+      overflowing: false,
     });
-    scroller.getBoundingClientRect = () => ({ left: 0, right: 300 }) as DOMRect;
-    [0, 120, 240, 360].forEach((left) => {
-      const tab = document.createElement("div");
-      tab.setAttribute("data-agent-tab-item", "");
-      tab.getBoundingClientRect = () =>
-        ({ left, right: left + 112 }) as DOMRect;
-      scroller.appendChild(tab);
-    });
-
-    expect(measureAgentPanelTabOverflow(scroller)).toEqual({
-      start: false,
-      end: true,
-      hidden: 2,
-    });
-    scroller.scrollLeft = 220;
-    expect(measureAgentPanelTabOverflow(scroller).start).toBe(true);
-    expect(measureAgentPanelTabOverflow(scroller).end).toBe(false);
+    expect(fitAgentPanelTabs(items, 340).overflowing).toBe(false);
+    const narrow = fitAgentPanelTabs(items, 290);
+    expect(narrow.overflowing).toBe(true);
+    expect(narrow.visible.map((item) => item.id)).toEqual(["a", "c"]);
+    const tiny = fitAgentPanelTabs(items, 100);
+    expect(tiny.visible.map((item) => item.id)).toEqual(["c"]);
   });
 
-  it("offers the open chats menu when tabs overflow", () => {
-    const originals = (["scrollWidth", "clientWidth"] as const).map(
-      (name) =>
-        [
-          name,
-          Object.getOwnPropertyDescriptor(HTMLElement.prototype, name),
-        ] as const,
+  it("moves tabs that do not fit into a labelled chats menu", () => {
+    const original = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "offsetWidth",
     );
-    const rect = HTMLElement.prototype.getBoundingClientRect;
-    Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
       configurable: true,
-      get(this: HTMLElement) {
-        return this.getAttribute("role") === "tablist" ? 360 : 0;
-      },
+      get: () => 250,
     });
-    Object.defineProperty(HTMLElement.prototype, "clientWidth", {
-      configurable: true,
-      get(this: HTMLElement) {
-        return this.getAttribute("role") === "tablist" ? 240 : 0;
-      },
-    });
-    HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
-      if (this.getAttribute("role") === "tablist") {
-        return { left: 0, right: 240 } as DOMRect;
-      }
-      const index = Array.from(this.parentElement?.children ?? []).indexOf(
-        this,
-      );
-      return { left: index * 120, right: index * 120 + 112 } as DOMRect;
-    };
     try {
       const props = navProps();
       render(<AgentPanelThreadNav {...props} layout="tabs" />);
+      expect(container?.querySelectorAll('[role="tab"]')).toHaveLength(1);
       const more = container?.querySelector<HTMLElement>(
         "[data-agent-tabs-more]",
       );
-      expect(more?.textContent).toBe("1 more");
-      expect(
-        container
-          ?.querySelector('[role="tablist"]')
-          ?.hasAttribute("data-overflow-end"),
-      ).toBe(true);
+      expect(more?.getAttribute("aria-label")).toBe("Open chats");
 
       openMenu(more);
       expect(menuItems().map((item) => item.textContent)).toEqual([
@@ -351,12 +323,9 @@ describe("AgentPanelThreadTabStrip", () => {
       act(() => menuItems()[3]?.click());
       expect(props.onSelect).toHaveBeenCalledWith("c");
     } finally {
-      for (const [name, descriptor] of originals) {
-        if (descriptor) {
-          Object.defineProperty(HTMLElement.prototype, name, descriptor);
-        }
+      if (original) {
+        Object.defineProperty(HTMLElement.prototype, "offsetWidth", original);
       }
-      HTMLElement.prototype.getBoundingClientRect = rect;
     }
   });
 

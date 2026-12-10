@@ -1,0 +1,111 @@
+/*
+ * Part: font-picker
+ *
+ *   <div class="font-picker">                           the field, a combobox
+ *     <div class="input" data-variant="surface|soft"    the input part
+ *          [data-color] [data-radius] [data-disabled]>
+ *       <input class="input-control" role="combobox">   the font; typing filters
+ *       <div class="input-slot" aria-hidden><svg/>      the chevron, decoration
+ *   <div class="popover-popup font-picker-popup">       as wide as the field
+ *     <div class="combobox-status font-picker-status"   tokens or the library
+ *          role="status" data-state="loading|error">    did not load
+ *     <div class="font-picker-listbox" role="listbox">
+ *       <div class="combobox-list font-picker-list"     the scrolling rows,
+ *            data-size="sm">                            small
+ *       <div class="combobox-list font-picker-footer">  "Add font", pinned
+ *       <div class="combobox-empty">                    nothing matches
+ *       <div class="font-picker-rows">                  every row's height
+ *         <div class="combobox-separator font-picker-separator">  tokens | fonts
+ *         <div class="combobox-item font-picker-row" role="option"
+ *              aria-selected [data-highlighted]>
+ *           <span class="combobox-item-indicator">      check on the selected row
+ *           <span class="font-picker-label"
+ *                 data-font-preview="pending|loaded">   the name, in its face
+ *
+ * The field is one control: a press anywhere on it opens the list and typing
+ * filters it, so only the text takes the text cursor. The popup is the
+ * combobox's list, so its rows, check column, highlight and concentric
+ * corners are a combobox's; tokens lead under their own heading and "Add font"
+ * is pinned under the scrolling rows. Rows are the small row's fixed 20px, the grid the toolkit
+ * virtualizes over, and the list is only as tall as its rows. Each name is set
+ * in its own face; until the face loads it reads in the UI font, muted, rather
+ * than in a wrong fallback face.
+ */
+
+@layer components {
+  .font-picker {
+    min-width: 0;
+  }
+  .font-picker > .input {
+    width: 100%;
+    cursor: default;
+  }
+  .font-picker .input-control {
+    cursor: text;
+  }
+
+  /* ---- popup ---- */
+
+  .popover-popup.font-picker-popup {
+    display: flex;
+    flex-direction: column;
+    max-height: min(calc(7 * var(--size-8)), var(--available-height, 100vb));
+    overflow: hidden;
+  }
+
+  .font-picker-status[data-state="error"] {
+    color: var(--fg-danger);
+  }
+
+  /* ---- list ---- */
+
+  .font-picker-listbox {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* "Add font", pinned under the scrolling fonts. */
+  .font-picker-footer {
+    flex: none;
+    box-shadow: inset 0 1px var(--line-subtle);
+  }
+
+  .font-picker-list {
+    overscroll-behavior: contain;
+  }
+
+  .font-picker-rows {
+    position: relative;
+  }
+
+  .font-picker-list .font-picker-row {
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    height: var(--control-height-2);
+    min-height: 0;
+  }
+
+  .font-picker-list .font-picker-separator {
+    position: absolute;
+    inset-inline: 0;
+  }
+
+  .font-picker-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .font-picker-label[data-font-preview="pending"] {
+    color: var(--fg-muted);
+  }
+  .font-picker-row[data-highlighted]
+    .font-picker-label[data-font-preview="pending"] {
+    color: inherit;
+  }
+}
