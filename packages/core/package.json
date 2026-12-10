@@ -691,6 +691,7 @@
     "./localization/mcp-settings-messages": "./dist/localization/mcp-settings-messages.js",
     "./localization/privacy-choice-messages": "./dist/localization/privacy-choice-messages.js",
     "./localization/shared": "./dist/localization/shared.js",
+    "./localization/user-locale": "./dist/localization/user-locale.js",
     "./navigation/settings-redirects": "./dist/navigation/settings-redirects.js",
     "./notifications/types": "./dist/notifications/types.js",
     "./observability/types": "./dist/observability/types.js",

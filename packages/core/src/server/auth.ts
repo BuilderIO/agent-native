@@ -3628,6 +3628,7 @@ function applyCorsHeaders(
             "X-Content-Save-Origin",
             "X-Agent-Native-CSRF",
             "X-User-Timezone",
+            "X-User-Locale",
             "X-Agent-Native-Desktop-Verifier",
             "X-Agent-Native-Test-Traffic",
             EMBED_TARGET_HEADER,

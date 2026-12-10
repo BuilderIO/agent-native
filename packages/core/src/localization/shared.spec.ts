@@ -5,6 +5,7 @@ import {
   normalizeLocaleCode,
   normalizeLocalePreference,
   normalizeLocalizationPreference,
+  parseRequestLocale,
   resolveLocaleFromCandidates,
   resolveLocaleFromPreference,
 } from "./shared.js";
@@ -53,5 +54,22 @@ describe("localization shared helpers", () => {
     );
     expect(resolveLocaleFromCandidates([], ["it-IT"])).toBe("it-IT");
     expect(resolveLocaleFromPreference("it-IT", [], ["en-US"])).toBe("en-US");
+  });
+
+  it("parses an untrusted request locale into a built-in locale", () => {
+    expect(parseRequestLocale("de-DE")).toBe("de-DE");
+    expect(parseRequestLocale("es")).toBe("es-ES");
+    expect(parseRequestLocale(" de-DE ")).toBe("de-DE");
+    expect(parseRequestLocale("xx-YY")).toBeUndefined();
+    expect(parseRequestLocale("")).toBeUndefined();
+    expect(parseRequestLocale(["de-DE"])).toBeUndefined();
+    expect(parseRequestLocale(undefined)).toBeUndefined();
+  });
+
+  it("accepts a request locale of 35 characters and rejects 36", () => {
+    const longest = "de-DE-x-abcdefgh-abcdefgh-abcdefg-a";
+    expect(longest).toHaveLength(35);
+    expect(parseRequestLocale(longest)).toBe("de-DE");
+    expect(parseRequestLocale(`${longest}b`)).toBeUndefined();
   });
 });

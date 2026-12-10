@@ -123,6 +123,7 @@ import {
   subscribeSessionScope,
 } from "./session-identity.js";
 import { retainFallbackToolDoneRefresh } from "./tool-done-refresh.js";
+import { getUiLocale } from "./ui-locale.js";
 import { recheckSessionAfterUnauthorized } from "./use-session.js";
 import { reportWriteFailure } from "./write-failure-event.js";
 
@@ -790,6 +791,10 @@ async function performActionFetch<T>(
   const tz = resolveUserTimezone();
   if (tz) {
     headers["x-user-timezone"] = tz;
+  }
+  const locale = getUiLocale();
+  if (locale) {
+    headers["x-user-locale"] = locale;
   }
   const browserSessionId = getOrCreateAnalyticsSessionId();
   if (browserSessionId) {
