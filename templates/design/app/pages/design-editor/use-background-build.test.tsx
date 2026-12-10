@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   mutateAsync: vi.fn(),
   pending: false,
   run: { running: false },
+  gate: undefined as undefined | ((signal: AbortSignal) => Promise<boolean>),
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
@@ -21,7 +22,10 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   useActionQuery: () => ({ data: mocks.run }),
 }));
 vi.mock("@agent-native/core/client/navigation", () => ({
-  registerBeforeAgentTurnGate: () => () => {},
+  registerBeforeAgentTurnGate: (gate: typeof mocks.gate) => {
+    mocks.gate = gate;
+    return () => {};
+  },
 }));
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({
   toast: { add: vi.fn() },
@@ -57,6 +61,11 @@ function Harness({ changes }: { changes: PendingChange[] }) {
 
 async function render(changes: PendingChange[]) {
   await act(async () => root.render(<Harness changes={changes} />));
+}
+
+function runGate(signal: AbortSignal) {
+  if (!mocks.gate) throw new Error("turn gate was not registered");
+  return mocks.gate(signal);
 }
 
 async function advance(ms: number) {
@@ -133,5 +142,34 @@ describe("useBackgroundBuild", () => {
     await render(first);
     await advance(IDLE_MS);
     expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not rebuild when the same edits arrive in a new list", async () => {
+    await render(first);
+    await advance(IDLE_MS);
+    expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
+
+    await render([change("a")]);
+    await advance(IDLE_MS * 2);
+    expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it("Cancel ends the turn at once, while a run is going or a build is in flight", async () => {
+    mocks.run = { running: true };
+    await render(first);
+    const running = new AbortController();
+    const waiting = runGate(running.signal);
+    await act(async () => running.abort());
+    await expect(waiting).resolves.toBe(false);
+
+    mocks.run = { running: false };
+    await render(first);
+    mocks.mutateAsync.mockImplementationOnce(() => new Promise(() => {}));
+    const building = new AbortController();
+    const pending = runGate(building.signal);
+    await act(async () => {});
+    expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
+    await act(async () => building.abort());
+    await expect(pending).resolves.toBe(false);
   });
 });

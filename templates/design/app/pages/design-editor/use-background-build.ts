@@ -5,6 +5,7 @@ import {
 import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
+  changeKey,
   MAX_CHANGES_PER_BUILD,
   type PendingChange,
 } from "@shared/pending-changes";
@@ -14,6 +15,11 @@ import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
 const IDLE_MS = 3000;
 const RUN_POLL_MS = 2000;
+
+const abortedGate = (signal: AbortSignal) =>
+  new Promise<false>((resolve) =>
+    signal.addEventListener("abort", () => resolve(false), { once: true }),
+  );
 
 export function useBackgroundBuild({
   designId,
@@ -89,12 +95,13 @@ export function useBackgroundBuild({
     };
   }, [enabled]);
 
+  const changesKey = changes.map(changeKey).join("\n");
   useEffect(() => {
     if (!enabled) return;
     if (changes.length === 0) return cancel();
     if (pausedRef.current) dirty.current = true;
     else schedule();
-  }, [changes]);
+  }, [changesKey]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -111,13 +118,16 @@ export function useBackgroundBuild({
 
   useEffect(() => {
     if (!enabled) return;
-    return registerBeforeAgentTurnGate(async (signal) => {
+    return registerBeforeAgentTurnGate((signal) => {
       if (changesRef.current.length === 0) return true;
-      latest.current.cancel();
-      await latest.current.settle();
       if (signal.aborted) return false;
-      await latest.current.buildNow();
-      return true;
+      latest.current.cancel();
+      const built = latest.current.settle().then(async () => {
+        if (signal.aborted) return false;
+        await latest.current.buildNow();
+        return true;
+      });
+      return Promise.race([built, abortedGate(signal)]);
     });
   }, [enabled]);
 
