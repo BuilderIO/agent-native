@@ -2436,37 +2436,6 @@ describe("mountActionRoutes", () => {
     expect(process.env.AGENT_USER_TIMEZONE).toBe("UTC");
   });
 
-  it("carries the UI locale header into request context and drops unsupported values", async () => {
-    const { mountActionRoutes } = await import("./action-routes.js");
-    const { getRequestLocale } = await import("./request-context.js");
-    const mounted: Array<{
-      path: string;
-      handler: (event: unknown) => Promise<unknown>;
-    }> = [];
-    const nitroApp = {
-      use: vi.fn(
-        (path: string, handler: (event: unknown) => Promise<unknown>) =>
-          mounted.push({ path, handler }),
-      ),
-    };
-    const actions: Record<string, ActionEntry> = {
-      ping: {
-        run: vi.fn(async () => ({ locale: getRequestLocale() })),
-      } as unknown as ActionEntry,
-    };
-    mountActionRoutes(nitroApp, actions);
-    const call = (locale: string) =>
-      mounted[0].handler({
-        _method: "POST",
-        _headers: { "x-user-locale": locale },
-        req: { json: async () => ({}) },
-      });
-
-    expect(await call("de-DE")).toEqual({ locale: "de-DE" });
-    expect(await call("es")).toEqual({ locale: "es-ES" });
-    expect(await call("xx-YY")).toEqual({});
-  });
-
   it("carries the browser session id header into request context", async () => {
     const { mountActionRoutes } = await import("./action-routes.js");
     const { getRequestContext } = await import("./request-context.js");

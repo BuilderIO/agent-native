@@ -1883,6 +1883,12 @@ describe("createAgentNativeChatRuntime", () => {
 
   it("sends the locale the i18n provider published over the browser's", async () => {
     vi.stubGlobal("navigator", { languages: ["fr-FR"] });
+    vi.stubGlobal("window", {
+      location: {
+        href: "https://app.example.test/chat",
+        origin: "https://app.example.test",
+      },
+    });
     publishUiLocale("en-US");
     try {
       const fetchMock = vi.fn(async (input: RequestInfo | URL) =>

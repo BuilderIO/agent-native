@@ -216,7 +216,7 @@ export function parseRequestLocale(
   value: unknown,
 ): BuiltinLocaleCode | undefined {
   if (typeof value !== "string" || value.length > 35) return undefined;
-  const locale = normalizeLocaleCode(value.trim(), SUPPORTED_LOCALES);
+  const locale = normalizeLocaleCode(value, SUPPORTED_LOCALES);
   return isLocaleCode(locale) ? locale : undefined;
 }
 

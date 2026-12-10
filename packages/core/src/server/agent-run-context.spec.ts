@@ -655,6 +655,27 @@ describe("server/agent-run-context", () => {
     expect(requestContext.locale).toBe("ja-JP");
   });
 
+  it("ignores a durable payload that carries no readable UI locale", async () => {
+    const restore = async (captured: unknown) => {
+      const event = makeEvent();
+      event.context.__agentChatBackgroundBody = {
+        [AGENT_CHAT_REQUEST_CONTEXT_FIELD]: captured,
+      };
+      return (
+        await resolveAgentRunRequestContext({
+          event,
+          ownerContext: { owner: "alice@example.com", anonymous: false },
+          isBackgroundWorker: true,
+        })
+      ).locale;
+    };
+
+    expect(await restore(null)).toBeUndefined();
+    expect(await restore("ja-JP")).toBeUndefined();
+    expect(await restore(["ja-JP"])).toBeUndefined();
+    expect(await restore({ locale: "xx-YY" })).toBeUndefined();
+  });
+
   it("does not restore loopback eligibility from a durable payload", async () => {
     const event = makeEvent();
     event.context.__agentChatBackgroundBody = {

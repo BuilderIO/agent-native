@@ -225,6 +225,7 @@ import {
   getRequestRunContext,
   ensureRequestRunContext,
   getRequestContext,
+  getRequestLocale,
   getRequestAuthCapability,
   getRequestOrgId,
   getRequestUserEmail,
@@ -15370,12 +15371,13 @@ export function createProductionAgentHandler(
       mutableBody[AGENT_CHAT_BROWSER_SESSION_ID_FIELD] =
         getRequestContext()?.browserSessionId ?? null;
       const requestContext = getRequestContext();
+      const locale = getRequestLocale();
       mutableBody[AGENT_CHAT_REQUEST_CONTEXT_FIELD] = {
         requestOrigin: requestContext?.requestOrigin ?? null,
         ...(requestContext?.timezone
           ? { timezone: requestContext.timezone }
           : {}),
-        ...(requestContext?.locale ? { locale: requestContext.locale } : {}),
+        ...(locale ? { locale } : {}),
         isLoopbackRequest:
           !dispatchToBackground && requestContext?.isLoopbackRequest === true,
         isDirectLoopbackRequest:

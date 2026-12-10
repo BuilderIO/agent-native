@@ -531,14 +531,9 @@ export async function resolveAgentRunRequestContext(options: {
           (durableRequestContext as Record<string, unknown>).timezone,
         )
       : undefined;
-  const durableLocale =
-    durableRequestContext &&
-    typeof durableRequestContext === "object" &&
-    !Array.isArray(durableRequestContext)
-      ? parseRequestLocale(
-          (durableRequestContext as Record<string, unknown>).locale,
-        )
-      : undefined;
+  const durableLocale = parseRequestLocale(
+    (durableRequestContext as { locale?: unknown } | null | undefined)?.locale,
+  );
   const run = {
     ...(options.isBackgroundWorker ? { isBackgroundWorker: true } : {}),
     ...(waitUntil ? { waitUntil } : {}),

@@ -3,6 +3,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  browserLanguageCandidates,
   getUiLocale,
   publishUiLocale,
   resetUiLocaleForTests,
@@ -34,6 +35,21 @@ describe("getUiLocale", () => {
     vi.stubGlobal("navigator", { languages: ["fr-FR"] });
 
     expect(getUiLocale()).toBe("fr-FR");
+  });
+
+  it("lists the browser's preferred languages, else its single language", () => {
+    vi.stubGlobal("navigator", { languages: ["fr", "en-US"], language: "de" });
+    expect(browserLanguageCandidates()).toEqual(["fr", "en-US"]);
+
+    vi.stubGlobal("navigator", { languages: [], language: "de" });
+    expect(browserLanguageCandidates()).toEqual(["de"]);
+
+    vi.stubGlobal("navigator", { language: "de" });
+    expect(browserLanguageCandidates()).toEqual(["de"]);
+
+    vi.stubGlobal("navigator", { languages: [] });
+    expect(browserLanguageCandidates()).toEqual([]);
+    expect(getUiLocale()).toBeUndefined();
   });
 
   it("is undefined without a browser", () => {
