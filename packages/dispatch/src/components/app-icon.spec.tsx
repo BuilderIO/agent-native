@@ -65,6 +65,12 @@ describe("AppIcon", () => {
     },
   );
 
+  it("keeps an explicit manifest icon over the name-based standard icon", () => {
+    expect(appIconComponent("custom-chat", "Chat", "filetext")).toBe(
+      appIconComponent("content", "Content"),
+    );
+  });
+
   it("keeps an explicit manifest color over the name-based standard color", () => {
     act(() => {
       root.render(<AppIcon id="custom-docs" name="Docs" color="#112233" />);
