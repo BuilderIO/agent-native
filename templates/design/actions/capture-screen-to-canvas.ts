@@ -225,16 +225,16 @@ const sentChangeSchema = z
 async function sentChanges(
   designId: string,
   frameId: string,
-  batchId: string | undefined,
-): Promise<PendingChange[]> {
-  if (!batchId) return [];
+): Promise<Array<{ batchId: string | null; change: PendingChange }>> {
   const rows = await getDb()
-    .select({ change: schema.designFusionEdits.change })
+    .select({
+      batchId: schema.designFusionEdits.batchId,
+      change: schema.designFusionEdits.change,
+    })
     .from(schema.designFusionEdits)
     .where(
       and(
         eq(schema.designFusionEdits.designId, designId),
-        eq(schema.designFusionEdits.batchId, batchId),
         eq(schema.designFusionEdits.frameId, frameId),
         eq(schema.designFusionEdits.status, "sent"),
       ),
@@ -249,7 +249,7 @@ async function sentChanges(
         { statusCode: 500 },
       );
     }
-    return change as PendingChange;
+    return { batchId: row.batchId, change: change as PendingChange };
   });
 }
 
@@ -281,8 +281,8 @@ async function frameToRefresh(
     );
   }
   const { elements } = capture.capture;
-  const sent = await sentChanges(designId, frameId, buildBatchId);
-  const sentKeys = new Set(sent.map(changeKey));
+  const sent = await sentChanges(designId, frameId);
+  const sentKeys = new Set(sent.map(({ change }) => changeKey(change)));
   const edits = diffFrameAgainstCapture(
     { id: frameId, html: frame.content },
     { html: capture.html, elements },
@@ -290,8 +290,12 @@ async function frameToRefresh(
   const editKeys = new Set(edits.map(changeKey));
   const undos = sent
     .filter(
-      (change) => change.property !== "add" && change.property !== "remove",
+      ({ batchId, change }) =>
+        batchId === buildBatchId &&
+        change.property !== "add" &&
+        change.property !== "remove",
     )
+    .map(({ change }) => change)
     .map((change) => ({
       ...change,
       before: change.after,

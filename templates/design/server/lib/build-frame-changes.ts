@@ -141,13 +141,6 @@ export async function settleBuildBatch(
   const missedIds: string[] = [];
   let content = refreshed.html;
   let reapplied = 0;
-  for (const change of reapply) {
-    const next = reapplyChange(content, change, elements);
-    if (next !== null) {
-      content = next;
-      reapplied += 1;
-    }
-  }
   for (const row of waiting) {
     const change = JSON.parse(row.change ?? "null") as PendingChange | null;
     if (!change) continue;
@@ -156,6 +149,13 @@ export async function settleBuildBatch(
       continue;
     }
     missedIds.push(row.id);
+    const next = reapplyChange(content, change, elements);
+    if (next !== null) {
+      content = next;
+      reapplied += 1;
+    }
+  }
+  for (const change of reapply) {
     const next = reapplyChange(content, change, elements);
     if (next !== null) {
       content = next;

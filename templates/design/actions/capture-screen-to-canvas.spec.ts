@@ -395,7 +395,7 @@ describe("capture-screen-to-canvas", () => {
         .mockResolvedValueOnce([
           { id: "about", filename: "about.html", content: frameContent },
         ]);
-      if (sent) mocks.selectLimit.mockResolvedValueOnce(sent);
+      mocks.selectLimit.mockResolvedValueOnce(sent ?? []);
       if (!writes) return;
       mocks.selectLimit.mockImplementationOnce(async () => {
         const written = mocks.updateFileRun.mock.calls.at(-1)?.[0] as
@@ -460,6 +460,7 @@ describe("capture-screen-to-canvas", () => {
     });
 
     const sentTextEdit = {
+      batchId: "batch-1",
       change: JSON.stringify({
         frameId: "about",
         nodeId: "title",
@@ -493,6 +494,16 @@ describe("capture-screen-to-canvas", () => {
         undefined,
         { reapply: [] },
       );
+    });
+
+    it("does not treat an edit sent in an older batch as unbuilt", async () => {
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        true,
+        [{ ...sentTextEdit, batchId: "batch-0" }],
+      );
+      await refresh();
+      expect(mocks.settleBuildBatch).not.toHaveBeenCalled();
     });
 
     it("keeps an undo made during the run so the build plays it back", async () => {

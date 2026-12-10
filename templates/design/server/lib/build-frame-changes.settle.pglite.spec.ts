@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { drizzle } from "drizzle-orm/pglite";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import updateFile from "../../actions/update-file.js";
 import * as schema from "../db/schema.js";
 
 const mocks = vi.hoisted(() => ({
@@ -46,7 +47,10 @@ function textChange(nodeId: string, after: string) {
   });
 }
 
-let pglite: { query: (sql: string) => Promise<{ rows: unknown[] }> };
+let pglite: {
+  exec: (sql: string) => Promise<unknown>;
+  query: (sql: string) => Promise<{ rows: unknown[] }>;
+};
 
 async function setup() {
   pglite = await PGlite.create("memory://");
@@ -59,7 +63,7 @@ async function setup() {
       id TEXT PRIMARY KEY, build_batch_id TEXT,
       started_at TEXT, finished_at TEXT);
   `);
-  mocks.db = drizzle(pglite, { schema });
+  mocks.db = drizzle(pglite as never, { schema });
   return pglite;
 }
 
@@ -95,5 +99,35 @@ describe("settleBuildBatch", () => {
       { id: "old-landed", status: "landed" },
       { id: "old-missed", status: "missed" },
     ]);
+  });
+
+  it("lets a user's undo of a missed change win over that change's reapply", async () => {
+    vi.mocked(updateFile.run).mockClear();
+    await pglite.exec(`
+      INSERT INTO design_fusion_edits VALUES
+        ('undo-missed', 'design-1', 'batch-undo', 'about', 'sent', '${textChange("title", "edited")}', '2026-12-06T10:00:00Z', NULL);
+    `);
+    mocks.readFrameCapture.mockResolvedValue({
+      html: '<p data-agent-native-node-id="title">old</p>',
+      capture: { elements: { title: { anchor } } },
+    });
+    await settleBuildBatch("design-1", "batch-undo", "about", undefined, {
+      reapply: [
+        {
+          frameId: "about",
+          nodeId: "title",
+          anchor,
+          property: "text",
+          before: "edited",
+          after: "old",
+          scope: "all-copies",
+        },
+      ],
+    });
+    for (const [input] of vi.mocked(updateFile.run).mock.calls) {
+      expect(input.content).toBe(
+        '<p data-agent-native-node-id="title">old</p>',
+      );
+    }
   });
 });
