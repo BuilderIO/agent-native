@@ -107,7 +107,7 @@ export default defineAction({
       )
       .where(
         and(
-          liveDocumentComments(),
+          liveDocumentComments(schema.documents.ownerEmail),
           isNull(reviewComments.parentCommentId),
           includeResolved ? undefined : openDocumentComments(),
           isNull(schema.documents.trashedAt),
@@ -132,7 +132,7 @@ export default defineAction({
             .from(reviewComments)
             .where(
               and(
-                liveDocumentComments(),
+                liveDocumentComments(database.ownerEmail),
                 inArray(
                   reviewComments.threadId,
                   threadRoots.map((root) => root.threadId),

@@ -2162,6 +2162,7 @@ async function copyCommentsTheReviewKitLacks(): Promise<MigrationRunResult> {
     console.info(
       `[db] Copied the comments on ${pages - failed.length} of ${pages} page(s) whose review kit copy had fallen behind`,
     );
+    if (failed.length) return deferMigration();
   } catch (error) {
     console.error(
       "[db] Couldn't copy comments to the review kit; it runs again on the next start:",

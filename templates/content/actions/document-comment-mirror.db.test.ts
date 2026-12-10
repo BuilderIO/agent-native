@@ -476,6 +476,12 @@ describe("reading a Page's comments from the review kit", () => {
       });
     }
     await mirror.copyDocumentComments(documentId);
+    await db
+      .delete(schema.documentComments)
+      .where(eq(schema.documentComments.documentId, documentId));
+    await db
+      .delete(schema.documentCommentReactions)
+      .where(eq(schema.documentCommentReactions.documentId, documentId));
 
     const plain = {
       document_id: documentId,
@@ -604,13 +610,15 @@ describe("reading a Page's comments from the review kit", () => {
     const id = await commentFromBeforeCopies(documentId, {
       ownerEmail: STRANGER,
     });
-    await mirror.mirrorDocumentComments(db, documentId, [id]);
-    expect((await fixture.kitComment(id))?.status).toBe("open");
-
     await mirror.copyDocumentComments(documentId);
-
-    expect((await fixture.kitComment(id))?.status).toBe("deleted");
+    expect((await fixture.kitComment(id))?.status).toBe("open");
     expect(await listed(documentId)).toEqual([]);
+
+    await db
+      .update(schema.documentComments)
+      .set({ ownerEmail: OWNER })
+      .where(eq(schema.documentComments.id, id));
+    expect(await listed(documentId)).toMatchObject([{ id }]);
   });
 });
 
@@ -688,10 +696,8 @@ describe("the copy made at release", () => {
     expect((await fixture.kitComment(deleted.id))?.status).toBe("deleted");
   });
 
-  it("leaves a Page it can't copy to the sweep and copies the rest", async () => {
-    const failing = await createPage();
-    const id = await commentFromBeforeCopies(failing);
-    await mirrorReviewComments(
+  const heldElsewhere = (id: string) =>
+    mirrorReviewComments(
       { resourceType: "another", resourceId: "elsewhere", ownerEmail: OWNER },
       [
         {
@@ -708,17 +714,53 @@ describe("the copy made at release", () => {
         },
       ],
     );
+
+  const letGo = (id: string) =>
+    getDbExec().execute({
+      sql: "DELETE FROM agent_review_comments WHERE id = ?",
+      args: [id],
+    });
+
+  it("tries again for a Page it couldn't copy", async () => {
+    const documentId = await createPage();
+    const id = await commentFromBeforeCopies(documentId);
+    await heldElsewhere(id);
+    const warned = vi.spyOn(console, "warn").mockReturnValue();
+
+    const copied = copy.copyChangedDocumentComments();
+    await vi.waitFor(() => expect(warned).toHaveBeenCalled());
+    warned.mockRestore();
+    await letGo(id);
+
+    expect(await copied).toEqual({ pages: 1, failed: [] });
+    await matches(documentId);
+  });
+
+  it("copies the rest when a Page still can't be copied, and runs again at the next release", async () => {
+    const { runContentMigrations } = await import("../server/plugins/db.js");
+    const named = "'content-comments-copy-changed-to-review-kit'";
+    const release = async () => {
+      await runContentMigrations(undefined);
+      const { rows } = await getDbExec().execute(
+        `SELECT name FROM content_migrations_named WHERE name = ${named}`,
+      );
+      return rows.length === 1;
+    };
+    const failing = await createPage();
+    const id = await commentFromBeforeCopies(failing);
+    await heldElsewhere(id);
     const later = await createPage();
     await commentFromBeforeCopies(later);
+    await getDbExec().execute(
+      `DELETE FROM content_migrations_named WHERE name = ${named}`,
+    );
 
-    expect(await copy.copyChangedDocumentComments()).toEqual({
-      pages: 2,
-      failed: [failing],
-    });
+    expect(await release()).toBe(false);
     await matches(later);
-    await db
-      .delete(schema.documentComments)
-      .where(eq(schema.documentComments.id, id));
+
+    await letGo(id);
+    expect(await release()).toBe(true);
+    await matches(failing);
   });
 });
 

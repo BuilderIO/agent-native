@@ -37,7 +37,7 @@ export async function readOpenCommentSummaries(
     )
     .where(
       and(
-        liveDocumentComments(),
+        liveDocumentComments(schema.documents.ownerEmail),
         inArray(reviewComments.resourceId, [...new Set(documentIds)]),
         isNull(reviewComments.parentCommentId),
         openDocumentComments(),

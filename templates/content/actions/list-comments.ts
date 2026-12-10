@@ -25,8 +25,11 @@ export default defineAction({
   run: async (args, ctx) => {
     const documentId = args.documentId;
 
-    await assertAccess("document", documentId, "viewer");
-    const rows = await readDocumentComments(documentId);
+    const access = await assertAccess("document", documentId, "viewer");
+    const rows = await readDocumentComments(
+      documentId,
+      access.resource.ownerEmail as string,
+    );
     const profiles = await getUserProfiles(rows.map((row) => row.authorEmail));
     const reactors = await listReviewCommentReactors(rows.map(({ id }) => id));
     const viewer = getRequestUserEmail()?.toLowerCase();

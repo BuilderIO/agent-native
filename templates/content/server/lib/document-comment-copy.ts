@@ -232,7 +232,7 @@ export async function runDocumentCommentCopySweep(context: {
 
 const CHANGED_PAGES_SQL = `SELECT c.document_id
     FROM document_comments c
-    JOIN documents d ON d.id = c.document_id AND d.owner_email = c.owner_email
+    JOIN documents d ON d.id = c.document_id
     LEFT JOIN agent_review_comments k
       ON k.id = c.id AND k.resource_type = ? AND k.deleted_at IS NULL
    WHERE k.id IS NULL
@@ -244,7 +244,6 @@ const CHANGED_PAGES_SQL = `SELECT c.document_id
    WHERE k.resource_type = ? AND k.deleted_at IS NULL
      AND NOT EXISTS (
        SELECT 1 FROM document_comments c
-         JOIN documents d ON d.id = c.document_id AND d.owner_email = c.owner_email
         WHERE c.id = k.id AND c.document_id = k.resource_id)
    UNION
   SELECT k.resource_id
@@ -270,6 +269,26 @@ export interface ChangedCommentsCopy {
   failed: string[];
 }
 
+const RELEASE_ATTEMPTS = 4;
+
+const RELEASE_RETRY_MS = 500;
+
+async function pagesNotCopied(pages: readonly string[]): Promise<string[]> {
+  const failed: string[] = [];
+  for (const documentId of pages) {
+    try {
+      await copyDocumentComments(documentId);
+    } catch (error) {
+      failed.push(documentId);
+      console.warn(
+        `[${DOCUMENT_COMMENT_COPY_SWEEP_ID}] page ${documentId} failed at release:`,
+        error instanceof Error ? error.message : error,
+      );
+    }
+  }
+  return failed;
+}
+
 export async function copyChangedDocumentComments(): Promise<ChangedCommentsCopy> {
   await prepareDocumentCommentMirror();
   // guard:allow-unscoped — the copy covers every Page with comments, and reads only their IDs.
@@ -278,17 +297,11 @@ export async function copyChangedDocumentComments(): Promise<ChangedCommentsCopy
     args: Array.from({ length: 4 }, () => DOCUMENT_COMMENTS_REVIEW_RESOURCE),
   });
   const pages = rows.map((row) => String(row.document_id));
-  const failed: string[] = [];
-  for (const documentId of pages) {
-    try {
-      await copyDocumentComments(documentId);
-    } catch (error) {
-      failed.push(documentId);
-      console.warn(
-        `[${DOCUMENT_COMMENT_COPY_SWEEP_ID}] page ${documentId} failed at release, so the sweep copies it:`,
-        error instanceof Error ? error.message : error,
-      );
-    }
+  let failed = await pagesNotCopied(pages);
+  for (let retry = 1; failed.length && retry < RELEASE_ATTEMPTS; retry += 1) {
+    const wait = retry * RELEASE_RETRY_MS;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    failed = await pagesNotCopied(failed);
   }
   return { pages: pages.length, failed };
 }

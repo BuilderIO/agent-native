@@ -148,12 +148,10 @@ export function documentCommentCopy(
   };
 }
 
-type DocumentReviewResource = ReviewMirrorResource & { ownerEmail: string };
-
 async function reviewResource(
   db: CommentReader,
   documentId: string,
-): Promise<DocumentReviewResource | null> {
+): Promise<ReviewMirrorResource | null> {
   // guard:allow-unscoped — the caller checked access to write this Page's comments; only its sharing is read.
   const document = firstRow(
     await db
@@ -269,7 +267,6 @@ export interface CopiedDocumentComments {
 async function staleCopies(
   tx: CommentReader & Pick<ReturnType<typeof getDb>, "execute">,
   documentId: string,
-  ownerEmail: string,
   extraIds: readonly string[],
 ): Promise<string[]> {
   if (!extraIds.length) return [];
@@ -282,12 +279,7 @@ async function staleCopies(
   const written = await tx
     .select({ id: schema.documentComments.id })
     .from(schema.documentComments)
-    .where(
-      and(
-        pageComments(documentId, extraIds),
-        eq(schema.documentComments.ownerEmail, ownerEmail),
-      ),
-    );
+    .where(pageComments(documentId, extraIds));
   const kept = new Set(written.map(({ id }) => id));
   return extraIds.filter((id) => !kept.has(id));
 }
@@ -308,10 +300,7 @@ export async function copyDocumentComments(
       await deleteMirroredDocumentComments(documentId, "all");
       return { comments: 0, differences: [] };
     }
-    const copies = await withReactions(
-      tx,
-      rows.filter(({ ownerEmail }) => ownerEmail === resource.ownerEmail),
-    );
+    const copies = await withReactions(tx, rows);
     await mirrorReviewComments(resource, copies);
     const { differences } = await compareMirroredReviewComments(
       resource,
@@ -322,10 +311,10 @@ export async function copyDocumentComments(
       .map(({ id }) => id);
     await deleteMirroredDocumentComments(
       documentId,
-      await staleCopies(tx, documentId, resource.ownerEmail, extraIds),
+      await staleCopies(tx, documentId, extraIds),
     );
     return {
-      comments: copies.length,
+      comments: rows.length,
       differences: differences.filter(({ problem }) => problem !== "extra"),
     };
   });

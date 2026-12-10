@@ -1,5 +1,5 @@
 import { table, text } from "@agent-native/core/db/schema";
-import { and, asc, eq, isNull, ne } from "drizzle-orm";
+import { and, asc, eq, isNull, ne, notExists, sql } from "drizzle-orm";
 
 import {
   type CommentImage,
@@ -9,7 +9,7 @@ import {
   type CommentMention,
   readStoredCommentMentions,
 } from "../../shared/comment-mentions.js";
-import { getDb } from "../db/index.js";
+import { getDb, schema } from "../db/index.js";
 import {
   BLOCK_ANCHOR,
   DOCUMENT_COMMENTS_REVIEW_RESOURCE,
@@ -41,11 +41,24 @@ export const reviewComments = table("agent_review_comments", {
 
 type ReviewCommentRow = typeof reviewComments.$inferSelect;
 
-export function liveDocumentComments() {
+export function liveDocumentComments(
+  pageOwner: string | typeof schema.documents.ownerEmail,
+) {
   return and(
     eq(reviewComments.resourceType, DOCUMENT_COMMENTS_REVIEW_RESOURCE),
     isNull(reviewComments.deletedAt),
     ne(reviewComments.status, "deleted"),
+    notExists(
+      getDb()
+        .select({ found: sql`1` })
+        .from(schema.documentComments)
+        .where(
+          and(
+            eq(schema.documentComments.id, reviewComments.id),
+            ne(schema.documentComments.ownerEmail, pageOwner),
+          ),
+        ),
+    ),
   );
 }
 
@@ -188,13 +201,17 @@ export function documentCommentFromReview(
 
 export async function readDocumentComments(
   documentId: string,
+  pageOwner: string,
 ): Promise<DocumentComment[]> {
   // guard:allow-unscoped — the caller checked it may read this Page, which its comments follow.
   const rows = await getDb()
     .select()
     .from(reviewComments)
     .where(
-      and(liveDocumentComments(), eq(reviewComments.resourceId, documentId)),
+      and(
+        liveDocumentComments(pageOwner),
+        eq(reviewComments.resourceId, documentId),
+      ),
     )
     .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id));
   return rows.map(documentCommentFromReview);
