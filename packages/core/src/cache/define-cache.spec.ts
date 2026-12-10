@@ -5,9 +5,11 @@ import {
   defineAppConfig,
   resetAppConfigForTests,
 } from "../app-config/index.js";
-import { defineCache } from "./define-cache.js";
-import { createMemoryCacheDriver } from "./memory-driver.js";
-import type { CacheDriver } from "./types.js";
+import {
+  createMemoryCacheDriver,
+  defineCache,
+  type CacheDriver,
+} from "./index.js";
 
 const captureError = vi.hoisted(() => vi.fn());
 vi.mock("../server/capture-error.js", () => ({ captureError }));
