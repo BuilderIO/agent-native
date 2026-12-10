@@ -3,10 +3,17 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { resetAppConfigForTests } from "../app-config/index.js";
 
 const mocks = vi.hoisted(() => ({ execute: vi.fn() }));
+const cacheMocks = vi.hoisted(() => ({
+  getCachedWorkspaceAccess: vi.fn(() => undefined),
+  invalidateMemberOrgCaches: vi.fn(),
+  rememberWorkspaceAccess: vi.fn(),
+  workspaceAccessGenerationNow: vi.fn(() => 0),
+}));
 
 vi.mock("../db/client.js", () => ({
   getDbExec: () => ({ execute: mocks.execute }),
 }));
+vi.mock("./request-org-cache.js", () => cacheMocks);
 
 import { checkWorkspaceAppAccess } from "./workspace-app-access.js";
 
