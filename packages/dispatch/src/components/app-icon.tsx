@@ -59,7 +59,7 @@ const APP_VISUALS_BY_ID: Record<
   assets: { icon: IconPhoto, colorRgb: "15 118 110" },
   brain: { icon: IconBrain, colorRgb: "139 92 246" },
   calendar: { icon: IconCalendar, colorRgb: "0 181 255" },
-  chat: { icon: IconMessageCircle, colorRgb: "24 24 27" },
+  chat: { icon: IconMessageCircle, colorRgb: "59 130 246" },
   clips: { icon: IconVideoPlus, colorRgb: "14 165 233" },
   content: { icon: IconFileText, colorRgb: "16 185 129" },
   crm: { icon: IconUsers, colorRgb: "37 99 235" },

@@ -93,7 +93,7 @@ describe("AppIcon", () => {
       docs.querySelector("svg")?.outerHTML,
     );
     expect(chat.style.getPropertyValue("--dispatch-app-mark-rgb")).toBe(
-      "24 24 27",
+      "59 130 246",
     );
     expect(docs.style.getPropertyValue("--dispatch-app-mark-rgb")).toBe(
       "16 185 129",
