@@ -13,7 +13,11 @@ import type { DbExec } from "../db/client.js";
 import type { IncomingMessage } from "./types.js";
 
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
-const connection = { dropAfterNextCommit: false, staysDown: false, down: false };
+const connection = {
+  dropAfterNextCommit: false,
+  staysDown: false,
+  down: false,
+};
 
 vi.mock("../db/client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../db/client.js")>()),
@@ -33,22 +37,18 @@ vi.mock("../db/client.js", async (importOriginal) => ({
       return { rows: [], rowsAffected: changes };
     },
     transaction: async <T>(fn: (tx: DbExec) => Promise<T>): Promise<T> => {
-      let foldsTasks = false;
+      const statements: string[] = [];
       const result = await pglite.transaction((tx) =>
         fn({
           ...tx,
           execute: (input) => {
-            if (
-              typeof input !== "string" &&
-              /payload = \?\s+WHERE id = \? AND status = 'pending'/.test(
-                input.sql,
-              )
-            ) {
-              foldsTasks = true;
-            }
+            if (typeof input !== "string") statements.push(input.sql);
             return tx.execute(input);
           },
         }),
+      );
+      const foldsTasks = statements.some((sql) =>
+        /payload = \?\s+WHERE id = \? AND status = 'pending'/.test(sql),
       );
       if (foldsTasks && connection.dropAfterNextCommit) {
         connection.dropAfterNextCommit = false;
