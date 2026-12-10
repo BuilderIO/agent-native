@@ -55,7 +55,7 @@ export interface ReviewCommentCopy {
   reactions?: ReadonlyArray<{
     actorEmail: string;
     reaction: string;
-    createdAt?: string;
+    createdAt?: string | undefined;
   }>;
   /**
    * The comment's kind, who should act on it, and when the agent took it up,

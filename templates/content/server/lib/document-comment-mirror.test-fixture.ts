@@ -7,17 +7,20 @@ import {
   documentCommentCopy,
   DOCUMENT_COMMENTS_REVIEW_RESOURCE,
 } from "./document-comment-mirror.js";
+import { firstRow } from "./first-row.js";
 
 export async function commentCopyDifferences(documentId: string) {
   const db = getDb();
-  const documents = await db
-    .select({
-      ownerEmail: schema.documents.ownerEmail,
-      orgId: schema.documents.orgId,
-      visibility: schema.documents.visibility,
-    })
-    .from(schema.documents)
-    .where(eq(schema.documents.id, documentId));
+  const document = firstRow(
+    await db
+      .select({
+        ownerEmail: schema.documents.ownerEmail,
+        orgId: schema.documents.orgId,
+        visibility: schema.documents.visibility,
+      })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, documentId)),
+  );
   const rows = await db
     .select()
     .from(schema.documentComments)
@@ -30,7 +33,7 @@ export async function commentCopyDifferences(documentId: string) {
     {
       resourceType: DOCUMENT_COMMENTS_REVIEW_RESOURCE,
       resourceId: documentId,
-      ...documents.at(0),
+      ...document,
     },
     rows.map((row) => documentCommentCopy(row, reactions)),
   );

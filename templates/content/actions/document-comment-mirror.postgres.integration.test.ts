@@ -149,17 +149,22 @@ describe.skipIf(!POSTGRES_URL)("copying comments on PostgreSQL", () => {
       await release.promise;
     });
     await saved.promise;
-    let finished = false;
-    const copying = mirror.copyDocumentComments(documentId).finally(() => {
-      finished = true;
-    });
+    const copying = mirror.copyDocumentComments(documentId);
+    const finished = copying.then(
+      () => true,
+      () => true,
+    );
     try {
-      let waiting = false;
-      while (!waiting && !finished) {
+      for (;;) {
         const { rows } = await getDbExec().execute(
           "SELECT 1 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND query LIKE '%agent_review_comments%'",
         );
-        waiting = rows.length > 0;
+        if (rows.length) break;
+        const pollAgain = new Promise<false>((resolve) =>
+          setTimeout(() => resolve(false), 10),
+        );
+        if (await Promise.race([finished, pollAgain]))
+          throw new Error("The copy finished without waiting for the save.");
       }
     } finally {
       release.resolve();
