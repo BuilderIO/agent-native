@@ -33,6 +33,15 @@ describe("AppIcon", () => {
     expect(icon.style.color).toBe("rgb(var(--dispatch-app-icon-color-rgb))");
   });
 
+  it("keeps generic custom app icons on the generated-color fallback", () => {
+    act(() => {
+      root.render(<AppIcon id="workspace-custom-1" name="Custom" />);
+    });
+
+    const icon = container.firstElementChild as HTMLElement;
+    expect(icon.style.getPropertyValue("--dispatch-app-icon-hue")).not.toBe("");
+  });
+
   it.each([
     ["Chat", "chat", "chat"],
     ["Docs", "content", "content"],
