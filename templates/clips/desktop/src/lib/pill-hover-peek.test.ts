@@ -103,6 +103,39 @@ describe("createHoverPeek", () => {
     expect(controller.state()).toBe("closed");
   });
 
+  it("pins instead of collapsing when the click lands just after the peek opened", () => {
+    const controller = createHoverPeek({
+      openDelayMs: 150,
+      closeDelayMs: 300,
+      settleMs: 800,
+      setExpanded,
+    });
+    controller.hover(true);
+    vi.advanceTimersByTime(150);
+    expect(controller.justPeeked()).toBe(true);
+    vi.advanceTimersByTime(799);
+    controller.interact();
+    controller.toggle();
+    expect(controller.state()).toBe("pinned");
+    vi.advanceTimersByTime(1);
+    expect(controller.justPeeked()).toBe(false);
+    controller.toggle();
+    expect(controller.state()).toBe("closed");
+  });
+
+  it("collapses a pin the user opened, however soon the next click comes", () => {
+    const controller = createHoverPeek({
+      openDelayMs: 150,
+      closeDelayMs: 300,
+      settleMs: 800,
+      setExpanded,
+    });
+    controller.toggle();
+    expect(controller.justPeeked()).toBe(false);
+    controller.toggle();
+    expect(controller.state()).toBe("closed");
+  });
+
   it("does not peek while disabled and closes a peek when disabled", () => {
     const controller = peek();
     controller.hover(true);

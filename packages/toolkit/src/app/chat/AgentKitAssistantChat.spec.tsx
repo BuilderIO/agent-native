@@ -5255,6 +5255,17 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(onRetryModelList).not.toHaveBeenCalled();
   });
 
+  it("leaves a failed readiness check to the composer's own notice", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toBeNull();
+  });
+
   it("offers a model catalog retry when AI is configured", async () => {
     const onRetryModelList = vi.fn();
     chatMocks.readiness = {

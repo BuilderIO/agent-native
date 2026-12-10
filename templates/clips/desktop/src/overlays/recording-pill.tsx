@@ -58,6 +58,8 @@ const HOVER_CLOSE_GRACE_MS = 300;
 
 const HOVER_REARM_MS = 700;
 
+const HOVER_SETTLE_MS = 800;
+
 const PROVIDER_STATUS_RETRY_DELAYS_MS = [2_000, 5_000, 15_000, 30_000, 60_000];
 
 const PROVIDER_STATUS_TIMEOUT_MS = 15_000;
@@ -297,9 +299,13 @@ export function MeetingPill() {
     ) {
       return;
     }
-    const onFocus = () => void checkProviderStatus();
-    window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
+    const recheck = () => void checkProviderStatus();
+    window.addEventListener("focus", recheck);
+    window.addEventListener("agent-engine:configured-changed", recheck);
+    return () => {
+      window.removeEventListener("focus", recheck);
+      window.removeEventListener("agent-engine:configured-changed", recheck);
+    };
   }, [
     checkProviderStatus,
     ctx.meetingId,
@@ -355,6 +361,7 @@ export function MeetingPill() {
     openDelayMs: HOVER_INTENT_MS,
     closeDelayMs: HOVER_CLOSE_GRACE_MS,
     rearmDelayMs: HOVER_REARM_MS,
+    settleMs: HOVER_SETTLE_MS,
     setExpanded: (next) => {
       setExpanded(next);
       invoke("recording_pill_expand", { expanded: next }).catch(() => {});
@@ -1080,20 +1087,36 @@ export function MeetingPill() {
 
   const handlePillMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
-    hoverPeek.interact();
     const target = e.target as HTMLElement;
-    if (target.closest("[data-no-drag]")) return;
+    const movesPill =
+      hoverPeek.justPeeked() || target.closest(".pill-expand-btn") !== null;
+    if (!movesPill) {
+      hoverPeek.interact();
+      if (target.closest("[data-no-drag]")) return;
+    }
     dragStartScreenPointRef.current = { x: e.screenX, y: e.screenY };
     invoke("recording_pill_start_drag").catch((err) => {
       console.warn("[clips-pill] startDragging failed", err);
     });
   };
 
-  const handlePillMediaClick = (e: React.MouseEvent) => {
+  const takeDirectClick = (e: React.MouseEvent) => {
     const start = dragStartScreenPointRef.current;
     dragStartScreenPointRef.current = null;
-    if (!isDirectPillClick(start, { x: e.screenX, y: e.screenY })) return;
-    toggleExpanded();
+    return isDirectPillClick(start, { x: e.screenX, y: e.screenY });
+  };
+
+  const handlePillMediaClick = (e: React.MouseEvent) => {
+    if (takeDirectClick(e)) toggleExpanded();
+  };
+
+  const handleExpandClick = (e: React.MouseEvent) => {
+    const fromKeyboard = e.detail === 0;
+    if (takeDirectClick(e) || fromKeyboard) toggleExpanded();
+  };
+
+  const handlePillClick = (e: React.MouseEvent) => {
+    if (takeDirectClick(e)) hoverPeek.interact();
   };
 
   const closeFinished = (openMeeting: boolean) => {
@@ -1127,6 +1150,7 @@ export function MeetingPill() {
           hovered ? " pill-hovered" : ""
         }`}
         onMouseDown={handlePillMouseDown}
+        onClick={handlePillClick}
       >
         <div
           className={`pill-header${
@@ -1262,8 +1286,7 @@ export function MeetingPill() {
             ) : (
               <button
                 type="button"
-                onClick={toggleExpanded}
-                data-no-drag
+                onClick={handleExpandClick}
                 className="pill-expand-btn"
                 aria-label={expanded ? "Collapse" : "Expand"}
               >
@@ -1375,64 +1398,47 @@ export function MeetingPill() {
                   composerAreaClassName="pill-agentkit-composer"
                   composerLayoutVariant="compact"
                   composerPlaceholder={
-                    !pillDemoMode &&
-                    providerStatus !== "eligible" &&
-                    providerStatus !== "unknown"
+                    !pillDemoMode && providerStatus === "missing"
                       ? t("agentChat.setup.connectToChat")
                       : t("agentChat.agentNativeClips.meetingAsk.placeholder")
                   }
                   composerSlot={
                     <>
-                      {!pillDemoMode &&
-                      providerStatus !== "eligible" &&
-                      providerStatus !== "unknown" ? (
+                      {!pillDemoMode && providerStatus === "missing" ? (
                         <div
                           className="pill-ask-provider-status"
                           data-no-drag
                           role="status"
                         >
-                          <span>
-                            {providerStatus === "unavailable"
-                              ? t("agentChat.setup.providerStatusUnavailable")
-                              : t("agentChat.setup.connectToStart")}
-                          </span>
-                          {providerStatus === "missing" ? (
-                            <div className="pill-ask-provider-actions">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  void openExternal(
-                                    new URL(
-                                      "/settings/integrations/builder?builderConnect=1",
-                                      loadStoredServerUrl(),
-                                    ).toString(),
-                                  )
-                                }
-                              >
-                                {t("agentChat.setup.connectBuilder")}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  void openExternal(
-                                    new URL(
-                                      "/settings/keys",
-                                      loadStoredServerUrl(),
-                                    ).toString(),
-                                  )
-                                }
-                              >
-                                {t("agentChat.setup.addOwnKeys")}
-                              </button>
-                            </div>
-                          ) : providerStatus === "unavailable" ? (
+                          <span>{t("agentChat.setup.connectToStart")}</span>
+                          <div className="pill-ask-provider-actions">
                             <button
                               type="button"
-                              onClick={() => void checkProviderStatus()}
+                              onClick={() =>
+                                void openExternal(
+                                  new URL(
+                                    "/settings/integrations/builder?builderConnect=1",
+                                    loadStoredServerUrl(),
+                                  ).toString(),
+                                )
+                              }
                             >
-                              {t("agentChat.common.retry")}
+                              {t("agentChat.setup.connectBuilder")}
                             </button>
-                          ) : null}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void openExternal(
+                                  new URL(
+                                    "/settings/keys",
+                                    loadStoredServerUrl(),
+                                  ).toString(),
+                                )
+                              }
+                            >
+                              {t("agentChat.setup.addOwnKeys")}
+                            </button>
+                          </div>
                         </div>
                       ) : null}
                       {askSheetOpen ? (
@@ -1465,12 +1471,12 @@ export function MeetingPill() {
                   isActiveComposer
                   composerDisabled={
                     !ctx.meetingId ||
-                    (!pillDemoMode &&
-                      providerStatus !== "eligible" &&
-                      providerStatus !== "unknown")
+                    (!pillDemoMode && providerStatus === "missing")
                   }
                   composerSubmissionDisabled={
-                    !pillDemoMode && providerStatus !== "eligible"
+                    !pillDemoMode &&
+                    (providerStatus === "missing" ||
+                      providerStatus === "unknown")
                   }
                   onMessageCountChange={handleAskMessageCountChange}
                   plusMenuMode="hidden"

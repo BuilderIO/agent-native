@@ -199,8 +199,19 @@ describe("meeting pill AI readiness retry", () => {
     await flush();
   }
 
-  const statusText = () =>
-    host.querySelector(".pill-ask-provider-status span")?.textContent ?? null;
+  const activeChatProps = () => {
+    const active = mocks.assistantChats.mock.calls
+      .map(([props]) => props)
+      .filter((props) => props.isActiveComposer === true);
+    return active[active.length - 1];
+  };
+
+  const showSuggestions = () =>
+    act(async () => activeChatProps().onMessageCountChange(1));
+
+  const suggestionsBlocked = () =>
+    host.querySelector<HTMLButtonElement>(".pill-ask-suggestions button")
+      ?.disabled;
 
   const statusCalls = () =>
     fetchMock.mock.calls.filter(([url]) =>
@@ -210,16 +221,32 @@ describe("meeting pill AI readiness retry", () => {
   it("clears a failed check at meeting start without anyone clicking Retry", async () => {
     statusResponses.push(unavailable(), unavailable());
     await renderExpandedMeetingPill();
-    expect(statusText()).toBe("agentChat.setup.providerStatusUnavailable");
+    await showSuggestions();
+    expect(suggestionsBlocked()).toBe(true);
 
     await act(async () => vi.advanceTimersByTime(2_000));
     await flush();
 
-    expect(statusText()).toBeNull();
+    expect(suggestionsBlocked()).toBe(false);
     expect(statusCalls()).toBe(3);
   });
 
-  it("keeps the error on screen between background retries, then backs off", async () => {
+  it("leaves the failed check's warning and Retry to the chat", async () => {
+    statusResponses.push(unavailable(), unavailable(), unavailable());
+    await renderExpandedMeetingPill();
+    expect(host.querySelector(".pill-ask-provider-status")).toBeNull();
+    expect(activeChatProps().composerDisabled).toBe(false);
+    expect(activeChatProps().composerSubmissionDisabled).toBe(false);
+
+    const before = statusCalls();
+    await act(async () => {
+      window.dispatchEvent(new Event("agent-engine:configured-changed"));
+    });
+    await flush();
+    expect(statusCalls()).toBe(before + 1);
+  });
+
+  it("keeps checking in the background, then backs off", async () => {
     statusResponses.push(
       unavailable(),
       unavailable(),
@@ -227,10 +254,11 @@ describe("meeting pill AI readiness retry", () => {
       unavailable(),
     );
     await renderExpandedMeetingPill();
+    await showSuggestions();
 
     await act(async () => vi.advanceTimersByTime(2_000));
     await flush();
-    expect(statusText()).toBe("agentChat.setup.providerStatusUnavailable");
+    expect(suggestionsBlocked()).toBe(true);
     expect(statusCalls()).toBe(3);
 
     await act(async () => vi.advanceTimersByTime(4_999));
@@ -240,12 +268,12 @@ describe("meeting pill AI readiness retry", () => {
     await act(async () => vi.advanceTimersByTime(1));
     await flush();
     expect(statusCalls()).toBe(4);
-    expect(statusText()).toBe("agentChat.setup.providerStatusUnavailable");
+    expect(suggestionsBlocked()).toBe(true);
 
     await act(async () => vi.advanceTimersByTime(15_000));
     await flush();
     expect(statusCalls()).toBe(5);
-    expect(statusText()).toBeNull();
+    expect(suggestionsBlocked()).toBe(false);
   });
 
   it("stops retrying once the meeting ends and the pill hides", async () => {
@@ -265,11 +293,14 @@ describe("meeting pill AI readiness retry", () => {
   it("treats a check that never answers as a failure", async () => {
     statusHangs = true;
     await renderExpandedMeetingPill();
+    const before = statusCalls();
 
     await act(async () => vi.advanceTimersByTime(15_000));
     await flush();
+    await act(async () => vi.advanceTimersByTime(2_000));
+    await flush();
 
-    expect(statusText()).toBe("agentChat.setup.providerStatusUnavailable");
+    expect(statusCalls()).toBe(before + 1);
   });
 
   it("checks again when the same meeting's pill is shown after hiding", async () => {

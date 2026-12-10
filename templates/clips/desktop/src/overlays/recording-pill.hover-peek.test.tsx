@@ -207,12 +207,77 @@ describe("meeting pill hover", () => {
     await hover(true);
     await act(async () => vi.advanceTimersByTime(200));
     await act(async () => {
-      host
-        .querySelector(".pill-inner")
-        ?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      const pill = host.querySelector(".pill-inner");
+      pill?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      pill?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     await hover(false);
     await act(async () => vi.advanceTimersByTime(1_000));
     expect(transcriptVisible()).toBe(true);
+  });
+
+  const mouse = (selector: string, type: string, x = 100) =>
+    act(async () => {
+      host.querySelector(selector)?.dispatchEvent(
+        new MouseEvent(type, {
+          bubbles: true,
+          detail: 1,
+          screenX: x,
+          screenY: 100,
+        }),
+      );
+    });
+
+  const dragCalls = () =>
+    mocks.invoke.mock.calls.filter(
+      ([cmd]) => cmd === "recording_pill_start_drag",
+    ).length;
+
+  async function peek(restMs: number) {
+    await renderMeetingPill();
+    await hover(true);
+    await act(async () => vi.advanceTimersByTime(150 + restMs));
+    expect(transcriptVisible()).toBe(true);
+  }
+
+  it.each([200, 5_000])(
+    "moves the pill when a press lands on the collapse button %i ms after it opened",
+    async (restMs) => {
+      await peek(restMs);
+      await mouse(".pill-expand-btn", "mousedown");
+      expect(dragCalls()).toBe(1);
+      await mouse(".pill-expand-btn", "click", 300);
+      expect(transcriptVisible()).toBe(true);
+
+      await hover(false);
+      await act(async () => vi.advanceTimersByTime(1_000));
+      expect(transcriptVisible()).toBe(false);
+    },
+  );
+
+  it("keeps the pill open when a click lands just after it opened under the pointer", async () => {
+    await peek(200);
+    await mouse(".pill-expand-btn", "mousedown");
+    await mouse(".pill-expand-btn", "click");
+    await hover(false);
+    await act(async () => vi.advanceTimersByTime(1_000));
+    expect(transcriptVisible()).toBe(true);
+  });
+
+  it("collapses on a click once the pill has been open for a moment", async () => {
+    await peek(5_000);
+    await mouse(".pill-expand-btn", "mousedown");
+    await mouse(".pill-expand-btn", "click");
+    expect(transcriptVisible()).toBe(false);
+  });
+
+  it("moves the pill when a press lands on the ask box just after it opened", async () => {
+    await peek(200);
+    await mouse(".pill-ask-sheet", "mousedown");
+    expect(dragCalls()).toBe(1);
+
+    await act(async () => vi.advanceTimersByTime(1_000));
+    await mouse(".pill-ask-sheet", "mousedown");
+    expect(dragCalls()).toBe(1);
   });
 });

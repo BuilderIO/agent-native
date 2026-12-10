@@ -5903,7 +5903,6 @@ function AgentKitComposerSurface({
   setupMissing,
   providerStatus,
   modelListUnavailable,
-  retryProviderStatus,
   retryModelList,
   fileStorageConfigured,
   fileStorageMissing,
@@ -5946,7 +5945,6 @@ function AgentKitComposerSurface({
   setupMissing: boolean;
   providerStatus: AgentEngineConfiguredState;
   modelListUnavailable: boolean;
-  retryProviderStatus: () => void;
   retryModelList?: () => void;
   fileStorageConfigured: boolean;
   fileStorageMissing: boolean;
@@ -6358,13 +6356,11 @@ function AgentKitComposerSurface({
             />
           ))
         : null}
-      {!setupMissing &&
-      (modelListUnavailable ||
-        (!canChat && providerStatus !== "configured")) ? (
+      {!setupMissing && modelListUnavailable ? (
         <GuidedQuestionProviderGate
           providerStatus={providerStatus}
-          modelListUnavailable={modelListUnavailable}
-          onRetry={modelListUnavailable ? retryModelList : retryProviderStatus}
+          modelListUnavailable
+          onRetry={retryModelList}
         />
       ) : null}
       {selectionLength !== null && selectionLength > 0 ? (

@@ -5058,7 +5058,6 @@ body[data-clips-route]:not([data-clips-route="popover"]) #root {
   font-size: 11px;
 }
 
-.pill-ask-provider-status > button,
 .pill-ask-provider-actions > button {
   border: 0;
   background: transparent;
@@ -5069,7 +5068,6 @@ body[data-clips-route]:not([data-clips-route="popover"]) #root {
   text-underline-offset: 2px;
 }
 
-.pill-ask-provider-status > button:focus-visible,
 .pill-ask-provider-actions > button:focus-visible {
   outline: 2px solid hsl(var(--ui-ring));
   outline-offset: 2px;

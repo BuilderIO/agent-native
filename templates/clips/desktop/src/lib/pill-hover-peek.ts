@@ -4,6 +4,7 @@ export interface HoverPeekOptions {
   openDelayMs: number;
   closeDelayMs: number;
   rearmDelayMs?: number;
+  settleMs?: number;
   setExpanded: (expanded: boolean) => void;
 }
 
@@ -11,6 +12,7 @@ export interface HoverPeek {
   hover: (hovered: boolean) => void;
   toggle: () => void;
   interact: () => void;
+  justPeeked: () => boolean;
   pin: () => void;
   /** The owner already collapsed the pill natively; forget any peek or pin. */
   reset: () => void;
@@ -25,10 +27,12 @@ export interface HoverPeek {
  */
 export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
   const rearmDelayMs = options.rearmDelayMs ?? 0;
+  const settleMs = options.settleMs ?? 0;
   let state: HoverPeekState = "closed";
   let hovered = false;
   let enabled = true;
   let suppressed = false;
+  let peekedAt: number | null = null;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let rearmTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -68,6 +72,9 @@ export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
     const wasExpanded = state !== "closed";
     state = next;
     const expanded = next !== "closed";
+    if (expanded !== wasExpanded) {
+      peekedAt = next === "peeking" ? Date.now() : null;
+    }
     if (expanded !== wasExpanded) options.setExpanded(expanded);
   };
 
@@ -80,6 +87,9 @@ export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
       }
     }, options.openDelayMs);
   };
+
+  const justPeeked = () =>
+    peekedAt !== null && Date.now() - peekedAt < settleMs;
 
   const collapse = () => {
     clearTimer();
@@ -105,7 +115,7 @@ export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
       }, options.closeDelayMs);
     },
     toggle() {
-      if (state !== "closed") {
+      if (state !== "closed" && !justPeeked()) {
         collapse();
         return;
       }
@@ -122,6 +132,7 @@ export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
       clearTimer();
       transition("pinned");
     },
+    justPeeked,
     pin() {
       clearTimer();
       transition("pinned");
@@ -135,6 +146,7 @@ export function createHoverPeek(options: HoverPeekOptions): HoverPeek {
         suppressed = false;
       }
       state = "closed";
+      peekedAt = null;
     },
     setEnabled(next) {
       enabled = next;
