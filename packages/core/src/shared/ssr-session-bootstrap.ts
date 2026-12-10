@@ -146,6 +146,7 @@ export function hasSessionHint(sessionHintCookieName?: string): boolean {
   try {
     cookies = document.cookie;
   } catch {
+    // coercion-ok: a sandboxed frame that may not read cookies has no session hint
     return false;
   }
   return cookies.split(";").some((cookie) => {

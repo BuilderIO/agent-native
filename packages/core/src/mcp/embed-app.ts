@@ -2166,6 +2166,7 @@ export function embedApp(
         void document.cookie;
         return true;
       } catch {
+        // coercion-ok: the throw is the answer; a sandboxed frame cannot use cookies
         return false;
       }
     }
