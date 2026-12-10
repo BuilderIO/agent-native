@@ -26,9 +26,11 @@ Export `createContext` and a typed action builder via `createActionBuilder<AppCo
             code: `// actions/context.ts
 import { auth } from "@clerk/nextjs/server";
 import { createActionBuilder, type ActionContextInput } from "@agent-native/actions";
+// Write verifyApiKey as in "API Keys for Your Own Sign-In" below, storing each key's orgId too.
 import { verifyApiKey } from "../lib/api-keys";\n
-export async function createContext({ caller, headers }: ActionContextInput) {
-  if (caller === "cli") {
+export async function createContext({ caller, request, headers }: ActionContextInput) {
+  // The CLI and the stdio MCP server run on your machine and send no request.
+  if (!request && (caller === "cli" || caller === "mcp")) {
     const devUserId =
       process.env.NODE_ENV !== "production" ? process.env.DEV_USER_ID ?? null : null;
     return { caller, userId: devUserId, orgId: null };
@@ -59,9 +61,9 @@ export const defineAppAction = createActionBuilder<AppContext>();`,
             code: `// actions/context.ts
 import { createActionBuilder, type ActionContextInput } from "@agent-native/actions";
 import { auth, usesApiKey } from "../lib/auth";\n
-export async function createContext({ caller, headers }: ActionContextInput) {
-  // The local CLI sends no cookies or headers. Outside production, run it as a dev user.
-  if (caller === "cli") {
+export async function createContext({ caller, request, headers }: ActionContextInput) {
+  // The CLI and the stdio MCP server send no request. Outside production, run them as a dev user.
+  if (!request && (caller === "cli" || caller === "mcp")) {
     const devUserId =
       process.env.NODE_ENV !== "production" ? process.env.DEV_USER_ID : undefined;
     return {
@@ -115,7 +117,7 @@ export const defineAppAction = createActionBuilder<AppContext>();`,
 
 ### API Keys for Claude Code and Scripts {#api-keys}
 
-Browsers send your session cookie, but Claude Code (`claude mcp add --header`) and the CLI (`--token`) send an API key as `Authorization: Bearer <key>`. Your context has to accept both. With Better Auth, add the API-key plugin (`pnpm add @better-auth/api-key`) and change three of its defaults:
+Browsers send your session cookie, but Claude Code (`claude mcp add --header`) and the CLI (`--token`) send an API key as `Authorization: Bearer <key>`. Your context has to accept both. If your app has its own sign-in, see [API keys for your own sign-in](#own-session-api-keys). With Better Auth, add the API-key plugin (`pnpm add @better-auth/api-key`) and change three of its defaults:
 
 ```ts
 // lib/auth.ts
@@ -156,6 +158,124 @@ await runMigrations();
 - **A key and a browser session look the same in `ctx`.** `enableSessionForAPIKeys` gives a key its owner's session, so `getSession` can't tell you whether a person or an agent is calling. The recipe above reads the `Authorization` header itself and sets `ctx.authMethod`. You need that to let a person's click approve an action that an agent's key can't (see [Approving actions](#approvals)).
 
 A signed-in user makes a key with `POST /api/auth/api-key/create`, which returns it once, as `key`. A script or seed on the server can make one for any user with `auth.api.createApiKey({ body: { name, userId } })`, which returns the same `key`. Pass it to Claude Code with `--header "Authorization: Bearer $MY_APP_API_KEY"` and to the CLI with `--token`.
+
+### API Keys for Your Own Sign-In {#own-session-api-keys}
+
+If your app signs people in itself (its own session cookie, not Clerk, Better Auth or Supabase), keys take three small pieces: a table of key hashes, a context that checks the key before the cookie, and an MCP `authenticate` that checks the key. Generate each key at random, show it once, and store only its SHA-256 hash, so a leaked table can't sign anyone in. A key is long and random, so a plain hash is enough; passwords are what need a slow hash.
+
+```ts
+// lib/api-keys.ts
+import { createHash, randomBytes } from "node:crypto";
+import { db } from "./db";
+
+const sha256 = (key: string) => createHash("sha256").update(key).digest("hex");
+
+/** Makes a key for a user. Show it once: only its hash is stored. */
+export async function createApiKey(userId: string): Promise<string> {
+  const key = `sk_${randomBytes(32).toString("base64url")}`;
+  await db.apiKeys.create({ data: { keyHash: sha256(key), userId } });
+  return key;
+}
+
+/** The key's owner, or null for a missing, wrong or revoked key. */
+export async function verifyApiKey(
+  key: string | null,
+): Promise<{ userId: string } | null> {
+  if (!key) return null;
+  const row = await db.apiKeys.findUnique({ where: { keyHash: sha256(key) } });
+  return row ? { userId: row.userId } : null;
+}
+
+/** The key in an `Authorization: Bearer <key>` header, or null. */
+export const bearerToken = (headers: Headers) =>
+  headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1] ?? null;
+```
+
+The `apiKeys` table needs a unique `keyHash` column and a `userId`; revoke a key by deleting its row. Then check the key in `actions/context.ts`, before the cookie:
+
+```ts
+// actions/context.ts
+import {
+  createActionBuilder,
+  type ActionContextInput,
+} from "@agent-native/actions";
+import { bearerToken, verifyApiKey } from "../lib/api-keys";
+import { getUserFromCookie } from "../lib/session"; // yours: the user a Cookie header signs in, or null
+
+export async function createContext({
+  caller,
+  request,
+  headers,
+}: ActionContextInput) {
+  // The CLI and the stdio MCP server run on your machine and send no request.
+  if (!request && (caller === "cli" || caller === "mcp")) {
+    const devUserId =
+      process.env.NODE_ENV !== "production"
+        ? process.env.DEV_USER_ID
+        : undefined;
+    return {
+      caller,
+      user: devUserId ? { id: devUserId } : null,
+      authMethod: devUserId ? ("dev" as const) : null,
+    };
+  }
+  // Claude Code and the CLI's --token send a key. A wrong key is signed out.
+  const key = bearerToken(headers);
+  if (key) {
+    const owner = await verifyApiKey(key);
+    return {
+      caller,
+      user: owner ? { id: owner.userId } : null,
+      authMethod: owner ? ("api-key" as const) : null,
+    };
+  }
+  // Browsers, Server Components and form actions send your session cookie.
+  const user = await getUserFromCookie(headers.get("cookie"));
+  return {
+    caller,
+    user: user ? { id: user.id } : null,
+    authMethod: user ? ("session" as const) : null,
+  };
+}
+
+export type AppContext = Awaited<ReturnType<typeof createContext>>;
+export const defineAppAction = createActionBuilder<AppContext>();
+```
+
+Read the cookie from `headers`, not `request`: Server Components and form actions call with headers and no request. If your session helper only works inside Next.js (`cookies()` from `next/headers`), add a variant that takes the `Cookie` header, since the CLI loads this file with plain Node. `ctx.authMethod` tells a person's session from an agent's key, which [Approving actions](#approvals) needs.
+
+MCP clients send a key, never a browser cookie, so the route's `authenticate` checks only the key:
+
+```ts
+// app/api/agent-native/[...path]/route.ts
+import { createNextHandler } from "@agent-native/actions/next";
+import { actions } from "../../../../.generated/actions";
+import { bearerToken, verifyApiKey } from "../../../../lib/api-keys";
+
+export const { GET, POST, PUT, PATCH, DELETE, OPTIONS } = createNextHandler(
+  actions,
+  {
+    mcp: {
+      authenticate: async (request) =>
+        Boolean(await verifyApiKey(bearerToken(request.headers))),
+    },
+  },
+);
+```
+
+To issue a key, run `createApiKey` from a script, or from a settings page for the signed-in user, and show the result once:
+
+```ts
+// scripts/create-api-key.ts
+import { createApiKey } from "../lib/api-keys";
+
+const userId = process.argv[2];
+if (!userId)
+  throw new Error("Usage: npx tsx scripts/create-api-key.ts <userId>");
+createApiKey(userId).then((key) => process.stdout.write(`${key}\n`));
+```
+
+`export MY_APP_API_KEY=$(npx tsx scripts/create-api-key.ts usr_123)` keeps the key off your screen (add `--env-file=.env.local` after `tsx` if `lib/db` reads it). Then connect Claude Code with `--header "Authorization: Bearer $MY_APP_API_KEY"` and call the CLI with `--remote … --token "$MY_APP_API_KEY"`.
 
 ## 2. Authorization, Approvals & Structured Errors {#errors}
 
