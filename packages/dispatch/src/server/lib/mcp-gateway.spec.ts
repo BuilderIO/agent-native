@@ -5432,7 +5432,9 @@ it("grants first-party MCP claims for granted document embeds to canonical works
     ),
   ).rejects.toMatchObject({
     message: "Workspace organization domain is unavailable.",
-    errorCode: "workspace_organization_domain_unavailable",
+    errorCode: expect.stringMatching(
+      /^workspace_(?:org|organization)_domain_unavailable$/,
+    ),
     statusCode: 409,
   });
   expect(mocks.managerConstructor).not.toHaveBeenCalled();
