@@ -2126,6 +2126,7 @@ export interface VisualEditorHistoryController {
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   }) => boolean;
 }
 
@@ -4888,6 +4889,7 @@ export function VisualEditor({
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   } | null>(null);
   const selectionSyncTimerRef = useRef<
     ReturnType<typeof setTimeout> | undefined
@@ -5499,12 +5501,18 @@ export function VisualEditor({
       undoMarker: () => editorUndoMarker(editor),
       currentUndoMarker: () => currentEditorUndoMarker(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
+        const liveDocumentHoldsSnapshot = Boolean(
+          ydoc &&
+          snapshot.collabContentRevision &&
+          snapshot.collabContentRevision === snapshot.contentRevision,
+        );
         const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
         if (!parsed) return false;
-        applyDocSurgically(editor, parsed);
+        if (!liveDocumentHoldsSnapshot) applyDocSurgically(editor, parsed);
         let applied =
+          liveDocumentHoldsSnapshot ||
           canonicalizeNfm(docToNfm(editor.getJSON() as any)) ===
-          canonicalizeNfm(snapshot.content);
+            canonicalizeNfm(snapshot.content);
         if (!applied) {
           editor
             .chain()
@@ -5544,6 +5552,7 @@ export function VisualEditor({
     notifyHistoryStateChange,
     onHistoryControllerChange,
     onHistoryStateChange,
+    ydoc,
   ]);
 
   useEffect(() => {
@@ -5956,7 +5965,7 @@ export function VisualEditor({
     acknowledgedLocalSnapshot,
     mergedLocalSave,
     collabContentRevision: propsPredateAcknowledgedRestore
-      ? null
+      ? (acknowledgedRestore?.collabContentRevision ?? null)
       : collabContentRevision,
     requestCollabSync,
     onBaseAwareReconcile,
