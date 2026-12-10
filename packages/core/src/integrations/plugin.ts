@@ -34,7 +34,10 @@ import {
 } from "../server/auth.js";
 import { registerBackgroundJobStop } from "../server/background-jobs.js";
 import { FRAMEWORK_ROUTE_PREFIX } from "../server/core-routes-plugin.js";
-import { resolveSecret } from "../server/credential-provider.js";
+import {
+  hasDeploymentMessagingBotCredentials,
+  resolveSecret,
+} from "../server/credential-provider.js";
 import {
   getH3App,
   markDefaultPluginProvided,
@@ -972,8 +975,19 @@ export function createIntegrationsPlugin(
     ): Promise<string | null | undefined> {
       const existing = await getIntegrationConfig(platform);
       const existingOwner = existing?.owner?.trim();
-      if (!existingOwner) return undefined;
       const actor = actorEmail?.trim().toLowerCase() ?? "";
+      if (!existingOwner) {
+        if (
+          !hasDeploymentMessagingBotCredentials(platform) ||
+          canManageDeploymentWithoutOrg(actor)
+        ) {
+          return undefined;
+        }
+        throw createError({
+          statusCode: 403,
+          message: `${platform} uses this deployment's bot, so a deployment admin has to turn it on or off first.`,
+        });
+      }
       const storedOrgId = storedIntegrationOwnerOrgId(existing);
       if (actor) {
         if (typeof storedOrgId === "string") {

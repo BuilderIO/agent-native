@@ -313,6 +313,22 @@ function messagingBotPlatformForKey(key: string | undefined) {
   return key ? MESSAGING_BOT_DEPLOY_CREDENTIAL_PLATFORMS.get(key) : undefined;
 }
 
+/**
+ * Whether this deployment's environment variables configure a bot for
+ * `platform` that its owner and its replies can use. The first owner of such
+ * a bot needs deployment authority, because owning it hands out those
+ * credentials.
+ */
+export function hasDeploymentMessagingBotCredentials(
+  platform: string,
+): boolean {
+  if (isHostedWorkspaceRuntime()) return false;
+  for (const [key, keyPlatform] of MESSAGING_BOT_DEPLOY_CREDENTIAL_PLATFORMS) {
+    if (keyPlatform === platform && process.env[key]) return true;
+  }
+  return false;
+}
+
 function isMessagingBotReplyDelivery(key: string | undefined): boolean {
   const platform = messagingBotPlatformForKey(key);
   const requestContext = getRequestContext();

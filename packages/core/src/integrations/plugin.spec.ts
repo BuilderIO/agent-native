@@ -1394,6 +1394,94 @@ describe("integrations plugin routes", () => {
     );
   });
 
+  describe("an unowned bot set by environment variables", () => {
+    const telegram = { ...adapter, platform: "telegram", label: "Telegram" };
+    const telegramKeys = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_WEBHOOK_SECRET"];
+    const savedKeys = new Map<string, string | undefined>();
+
+    beforeEach(() => {
+      for (const key of telegramKeys) {
+        savedKeys.set(key, process.env[key]);
+        delete process.env[key];
+      }
+      process.env.TELEGRAM_BOT_TOKEN = "fake-telegram-bot-token";
+      getSessionMock.mockResolvedValue({ email: "org-admin@example.test" });
+      getOrgContextMock.mockResolvedValue({ orgId: "org-b", role: "owner" });
+      readOrgMemberRoleMock.mockResolvedValue("owner");
+      resolveOrgScopeForEmailMock.mockResolvedValue({
+        status: "organization",
+        orgId: "org-b",
+      });
+    });
+
+    afterEach(() => {
+      for (const [key, value] of savedKeys) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    });
+
+    it.each(["enable", "disable"])(
+      "cannot be claimed by an organization admin who can %s channels",
+      async (action) => {
+        const nitroApp = createNitroApp();
+        await createIntegrationsPlugin({ adapters: [telegram] })(nitroApp);
+
+        const result = await dispatch(
+          nitroApp,
+          `/_agent-native/integrations/telegram/${action}`,
+          "POST",
+        );
+
+        expect(result.status).toBe(403);
+        expect(saveIntegrationConfigMock).not.toHaveBeenCalled();
+        expect(canManageDeploymentWithoutOrgMock).toHaveBeenCalledWith(
+          "org-admin@example.test",
+        );
+      },
+    );
+
+    it("can be claimed by a deployment admin", async () => {
+      canManageDeploymentWithoutOrgMock.mockReturnValue(true);
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [telegram] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/telegram/enable",
+        "POST",
+      );
+
+      expect(result.status).toBe(200);
+      expect(saveIntegrationConfigMock).toHaveBeenCalledWith(
+        "telegram",
+        { enabled: true, ownerOrgId: "org-b" },
+        "default",
+        "org-admin@example.test",
+      );
+    });
+
+    it("can still be claimed by an organization admin when no bot is set in the environment", async () => {
+      delete process.env.TELEGRAM_BOT_TOKEN;
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [telegram] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/telegram/enable",
+        "POST",
+      );
+
+      expect(result.status).toBe(200);
+      expect(saveIntegrationConfigMock).toHaveBeenCalledWith(
+        "telegram",
+        { enabled: true, ownerOrgId: "org-b" },
+        "default",
+        "org-admin@example.test",
+      );
+    });
+  });
+
   it("needs a current admin of the recorded organization, even for the previous owner", async () => {
     getSessionMock.mockResolvedValue({ email: "first-admin@example.test" });
     getOrgContextMock.mockResolvedValue({ orgId: "org-second", role: "owner" });

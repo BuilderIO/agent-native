@@ -125,6 +125,7 @@ import {
   recordBuilderGatewayAuthFailure,
   recordProviderCredentialAuthFailure,
   resolveCredentialWriteScope,
+  hasDeploymentMessagingBotCredentials,
   writeBuilderCredentials,
   deleteBuilderCredentials,
   resolveBuilderCredential,
@@ -2457,6 +2458,18 @@ describe("resolveSecret (generic)", () => {
       integrationReplyPlatform: "telegram",
     });
     expect(await resolveSecret("TELEGRAM_BOT_TOKEN")).toBeNull();
+  });
+
+  it("reports which platforms have a bot set by environment variables, except in a hosted workspace", () => {
+    for (const [key] of MESSAGING_BOT_KEYS) delete process.env[key];
+    deployBotKey("TELEGRAM_BOT_TOKEN");
+
+    expect(hasDeploymentMessagingBotCredentials("telegram")).toBe(true);
+    expect(hasDeploymentMessagingBotCredentials("whatsapp")).toBe(false);
+    expect(hasDeploymentMessagingBotCredentials("slack")).toBe(false);
+
+    process.env.AGENT_NATIVE_WORKSPACE = "1";
+    expect(hasDeploymentMessagingBotCredentials("telegram")).toBe(false);
   });
 
   it("treats only a run of the same platform as the bot", async () => {
