@@ -1229,6 +1229,24 @@ describe("live dbt Semantic Layer metrics in the prefetch", () => {
     expect(result.prefetchStatus).toBe("ok");
   });
 
+  it("lists every live dbt metric for the agent even when the search matches none of them", async () => {
+    catalogOf([dictionaryEntry]);
+
+    const result = await retrieveAnalyticsPromptReferences({
+      request: "quarterly revenue by region",
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+
+    expect(result.jevPromptCandidates).toEqual([]);
+    expect(result.contextNote).toContain(
+      "query it with `query-dbt-semantic-metric` on Prod dbt (`conn-prod`)",
+    );
+    expect(result.contextNote).toContain(
+      "- weekly_active_users (simple): Distinct users with a product event in the week.",
+    );
+  });
+
   it("shows a metric that is both repo-indexed and live as one reference with both facts", async () => {
     catalogOf([repositoryEntry, dictionaryEntry]);
 
