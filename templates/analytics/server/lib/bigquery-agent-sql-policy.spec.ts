@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  BIGQUERY_AGENT_DATASET_ALLOWLIST,
   BigQueryAgentSqlRefusal,
   checkBigQueryAgentSql,
   checkBigQueryAgentTableKind,
@@ -25,7 +24,7 @@ function refused(sql: string) {
 }
 
 describe("BigQuery outside-agent SQL policy", () => {
-  it("accepts one SELECT over fully qualified allowlisted tables and resolves @project", () => {
+  it("accepts one SELECT over fully qualified tables and resolves @project", () => {
     const checked = checkBigQueryAgentSql(
       `WITH recent AS (
          SELECT user_id FROM \`builder-3b0a2.dbt_mart.users\` WHERE created_at > '2026-01-01'
@@ -167,24 +166,21 @@ describe("BigQuery outside-agent SQL policy", () => {
     ).toHaveLength(1);
   });
 
-  it("refuses a table outside the dataset allowlist and names the allowed datasets", () => {
-    const error = refused("SELECT * FROM `builder-3b0a2.raw_pii.users`");
-    expect(error.code).toBe("query_table_not_allowed");
-    expect(error.message).toContain("dbt_mart");
-  });
-
-  it("refuses cloud billing data, which is left off the allowlist", () => {
-    const error = refused(
-      "SELECT cost FROM `builder-3b0a2.billing_export.gcp_billing_export_v1_0123`",
-    );
-    expect(error.code).toBe("query_table_not_allowed");
-    expect(error.message).not.toContain("billing_export:");
-  });
-
-  it("refuses a table in a project with no allowlist", () => {
-    expect(refused("SELECT * FROM `other-project-1.dbt_mart.users`").code).toBe(
-      "query_table_not_allowed",
-    );
+  // oracle-change: the dataset allowlist is gone; BigQuery IAM on the connection decides which datasets and projects are readable, and views are allowed.
+  it("leaves dataset and project access to the connection's IAM grants", () => {
+    expect(
+      checkBigQueryAgentSql(
+        "SELECT cost FROM `builder-3b0a2.billing_export.gcp_billing_export_v1_0123` JOIN `other-project-1.sales.orders` USING (id)",
+        "someone-elses-project",
+      ).tables,
+    ).toEqual([
+      {
+        projectId: "builder-3b0a2",
+        datasetId: "billing_export",
+        tableId: "gcp_billing_export_v1_0123",
+      },
+      { projectId: "other-project-1", datasetId: "sales", tableId: "orders" },
+    ]);
   });
 
   it.each([
@@ -196,43 +192,14 @@ describe("BigQuery outside-agent SQL policy", () => {
     expect(error.message).toContain("project.dataset.table");
   });
 
-  it("is deny-all on a connection whose project has no allowlist", () => {
-    expect(
-      refusal(() =>
-        checkBigQueryAgentSql(
-          "SELECT * FROM `builder-3b0a2.dbt_mart.users`",
-          "someone-elses-project",
-        ),
-      ).code,
-    ).toBe("query_table_not_allowed");
-  });
-
-  it("keeps the reviewed dataset list exactly as approved", () => {
-    expect(BIGQUERY_AGENT_DATASET_ALLOWLIST).toEqual({
-      "builder-3b0a2": [
-        "amplitude",
-        "dbt_analytics",
-        "dbt_mart",
-        "dbt_staging_bigquery",
-        "dbt_staging_firestore",
-        "finance",
-        "hubspot",
-        "metrics",
-        "sigma_materialized",
-      ],
-    });
-  });
-
-  it("refuses unreviewed views and external tables, and accepts plain tables", () => {
+  it("accepts tables and views, and refuses external tables", () => {
     const ref = { projectId: PROJECT, datasetId: "dbt_mart", tableId: "v" };
-    expect(
-      refusal(() => checkBigQueryAgentTableKind(ref, { type: "VIEW" })).code,
-    ).toBe("query_table_not_allowed");
-    expect(
-      refusal(() =>
-        checkBigQueryAgentTableKind(ref, { type: "MATERIALIZED_VIEW" }),
-      ).code,
-    ).toBe("query_table_not_allowed");
+    expect(() =>
+      checkBigQueryAgentTableKind(ref, { type: "VIEW" }),
+    ).not.toThrow();
+    expect(() =>
+      checkBigQueryAgentTableKind(ref, { type: "MATERIALIZED_VIEW" }),
+    ).not.toThrow();
     expect(
       refusal(() => checkBigQueryAgentTableKind(ref, { type: "EXTERNAL" }))
         .code,
@@ -388,7 +355,7 @@ describe("BigQuery outside-agent SQL policy", () => {
     expect(error.message).toContain("project.dataset.table");
   });
 
-  it("accepts time travel on an allowlisted table", () => {
+  it("accepts time travel on a table", () => {
     expect(
       checkBigQueryAgentSql(
         "SELECT id FROM `builder-3b0a2.dbt_mart.users` FOR SYSTEM_TIME AS OF TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR)",
@@ -399,7 +366,7 @@ describe("BigQuery outside-agent SQL policy", () => {
     ]);
   });
 
-  it("refuses TABLESAMPLE SYSTEM even on an allowlisted table, since the lexer cannot bound its source", () => {
+  it("refuses TABLESAMPLE SYSTEM on any table, since the lexer cannot bound its source", () => {
     const error = refused(
       "SELECT id FROM `builder-3b0a2.dbt_mart.users` TABLESAMPLE SYSTEM (10 PERCENT)",
     );
@@ -417,21 +384,20 @@ describe("BigQuery outside-agent SQL policy", () => {
   });
 
   describe("dry-run cross-check", () => {
-    const checked = checkBigQueryAgentSql(
-      "SELECT id FROM `builder-3b0a2.dbt_mart.users`",
-      PROJECT,
-    );
     const users = {
       projectId: PROJECT,
       datasetId: "dbt_mart",
       tableId: "users",
     };
 
-    it("passes when the dry run reads exactly the named tables as one SELECT", () => {
+    it("passes one SELECT, including a view's underlying tables the SQL does not name", () => {
       expect(() =>
-        crossCheckBigQueryAgentDryRun(checked, {
+        crossCheckBigQueryAgentDryRun({
           statementType: "SELECT",
-          referencedTables: [users],
+          referencedTables: [
+            users,
+            { projectId: PROJECT, datasetId: "raw", tableId: "people" },
+          ],
         }),
       ).not.toThrow();
     });
@@ -445,15 +411,15 @@ describe("BigQuery outside-agent SQL policy", () => {
       ],
       ["no statement type", { referencedTables: [users] }],
     ])("refuses a dry run that reports %s", (_name, dryRun) => {
-      expect(
-        refusal(() => crossCheckBigQueryAgentDryRun(checked, dryRun)).code,
-      ).toBe("query_statement_not_allowed");
+      expect(refusal(() => crossCheckBigQueryAgentDryRun(dryRun)).code).toBe(
+        "query_statement_not_allowed",
+      );
     });
 
     it("refuses a dry run that reads a routine, and one whose routine list is unreadable", () => {
       expect(
         refusal(() =>
-          crossCheckBigQueryAgentDryRun(checked, {
+          crossCheckBigQueryAgentDryRun({
             statementType: "SELECT",
             referencedTables: [users],
             referencedRoutines: [
@@ -464,7 +430,7 @@ describe("BigQuery outside-agent SQL policy", () => {
       ).toBe("query_feature_not_allowed");
       expect(
         refusal(() =>
-          crossCheckBigQueryAgentDryRun(checked, {
+          crossCheckBigQueryAgentDryRun({
             statementType: "SELECT",
             referencedTables: [users],
             referencedRoutines: "malformed",
@@ -473,67 +439,10 @@ describe("BigQuery outside-agent SQL policy", () => {
       ).toBe("query_feature_not_allowed");
     });
 
-    it("refuses a missing table list when the SQL names a table", () => {
+    it("refuses a dry run whose table list is unreadable", () => {
       expect(
         refusal(() =>
-          crossCheckBigQueryAgentDryRun(checked, { statementType: "SELECT" }),
-        ).code,
-      ).toBe("query_table_not_allowed");
-    });
-
-    it("refuses a dry-run table outside the allowlist even when the SQL names it", () => {
-      const outside = checkBigQueryAgentSql(
-        "SELECT id FROM `builder-3b0a2.dbt_mart.users`",
-        PROJECT,
-      );
-      outside.tables.push({
-        projectId: PROJECT,
-        datasetId: "billing_export",
-        tableId: "costs",
-      });
-      expect(
-        refusal(() =>
-          crossCheckBigQueryAgentDryRun(outside, {
-            statementType: "SELECT",
-            referencedTables: [
-              users,
-              {
-                projectId: PROJECT,
-                datasetId: "billing_export",
-                tableId: "costs",
-              },
-            ],
-          }),
-        ).code,
-      ).toBe("query_table_not_allowed");
-    });
-
-    it("refuses a table the SQL does not name, even inside the allowlist", () => {
-      expect(
-        refusal(() =>
-          crossCheckBigQueryAgentDryRun(checked, {
-            statementType: "SELECT",
-            referencedTables: [
-              users,
-              { projectId: PROJECT, datasetId: "raw_pii", tableId: "people" },
-            ],
-          }),
-        ).code,
-      ).toBe("query_table_not_allowed");
-    });
-
-    it("refuses a named table the dry run does not read (a view) and an unreadable list", () => {
-      expect(
-        refusal(() =>
-          crossCheckBigQueryAgentDryRun(checked, {
-            statementType: "SELECT",
-            referencedTables: [],
-          }),
-        ).code,
-      ).toBe("query_table_not_allowed");
-      expect(
-        refusal(() =>
-          crossCheckBigQueryAgentDryRun(checked, {
+          crossCheckBigQueryAgentDryRun({
             statementType: "SELECT",
             referencedTables: "malformed",
           }),

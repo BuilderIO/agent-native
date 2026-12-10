@@ -10,26 +10,15 @@ import {
   semanticScopeForSearch,
 } from "../server/lib/analytics-term-matcher.js";
 import {
-  bigQueryGet,
   flattenBigQueryFields,
   getBigQueryProjectId,
   getBigQueryTableMetadata,
+  listBigQueryDatasetsPage,
   listBigQueryTablesPage,
   type BigQueryTableMetadata,
   type BigQueryTableSummary,
 } from "../server/lib/bigquery";
 import { cliBoolean } from "./schema-helpers";
-
-interface DatasetListResponse {
-  datasets?: Array<{
-    datasetReference?: { projectId?: string; datasetId?: string };
-    friendlyName?: string;
-    labels?: Record<string, string>;
-    location?: string;
-  }>;
-  nextPageToken?: string;
-  totalItems?: number;
-}
 
 const PROJECT_RE = /^[A-Za-z][A-Za-z0-9-]{4,61}[A-Za-z0-9]$/;
 const ID_RE = /^[A-Za-z0-9_]+$/;
@@ -296,36 +285,24 @@ async function listDatasetsPage(
   search: string,
   pageToken?: string,
 ) {
-  const url = new URL(
-    `https://bigquery.googleapis.com/bigquery/v2/projects/${projectId}/datasets`,
+  const page = await listBigQueryDatasetsPage(
+    projectId,
+    limit,
+    pageToken ? { pageToken } : {},
   );
-  url.searchParams.set("maxResults", String(Math.min(limit, 1000)));
-  if (pageToken) url.searchParams.set("pageToken", pageToken);
-  const result = await bigQueryGet<DatasetListResponse>(url.toString());
   const q = search.toLowerCase();
-  const datasets = (result.datasets ?? [])
-    .map((dataset) => ({
-      projectId: dataset.datasetReference?.projectId,
-      datasetId: dataset.datasetReference?.datasetId,
-      friendlyName: dataset.friendlyName,
-      labels: dataset.labels,
-      location: dataset.location,
-    }))
-    .filter((dataset) => {
-      if (!q) return true;
-      return [dataset.datasetId, dataset.friendlyName, dataset.location]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase()
-        .includes(q);
-    })
-    .slice(0, limit);
   return {
-    datasets,
-    ...(result.nextPageToken ? { nextPageToken: result.nextPageToken } : {}),
-    ...(typeof result.totalItems === "number"
-      ? { totalItems: result.totalItems }
-      : {}),
+    ...page,
+    datasets: page.datasets
+      .filter((dataset) => {
+        if (!q) return true;
+        return [dataset.datasetId, dataset.friendlyName, dataset.location]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      })
+      .slice(0, limit),
   };
 }
 
