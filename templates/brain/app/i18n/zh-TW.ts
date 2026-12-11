@@ -70,6 +70,7 @@ const messages = {
       save: "儲存",
       saveFailed: "無法儲存變更，請再試一次。",
       adminOnly: "只有組織擁有者和管理員可以變更 Brain 設定。",
+      adminStatusFailed: "無法驗證您的組織角色。在完成驗證前，設定為唯讀。",
       loadFailed: "無法載入 Brain 設定。",
       retry: "再試一次",
     },

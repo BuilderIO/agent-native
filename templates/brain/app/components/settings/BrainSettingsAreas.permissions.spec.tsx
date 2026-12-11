@@ -4,7 +4,13 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 
-const fixture = vi.hoisted(() => ({ isAdmin: false }));
+const fixture = vi.hoisted(() => ({
+  adminQuery: {
+    data: undefined as { isAdmin: boolean } | undefined,
+    isError: false,
+    refetch: vi.fn(),
+  },
+}));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
@@ -18,10 +24,13 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => {
         name === "get-brain-settings"
           ? { settings: { companyName: "Acme" } }
           : name === "get-brain-admin-status"
-            ? { isAdmin: fixture.isAdmin }
+            ? fixture.adminQuery.data
             : undefined,
-      isError: false,
-      refetch: vi.fn(),
+      isError: name === "get-brain-admin-status" && fixture.adminQuery.isError,
+      refetch:
+        name === "get-brain-admin-status"
+          ? fixture.adminQuery.refetch
+          : vi.fn(),
     }),
     useActionMutation: () => ({ mutateAsync: vi.fn() }),
   };
@@ -56,16 +65,22 @@ it("makes every Brain setting read-only for non-admins", async () => {
   const host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
-  client = new QueryClient();
+  const queryClient = new QueryClient();
+  client = queryClient;
   const render = () =>
     root?.render(
       createElement(
         QueryClientProvider,
-        { client },
+        { client: queryClient },
         createElement(SettingsAreas),
       ),
     );
 
+  await act(async () => render());
+  expect(host.textContent).not.toContain("settings.area.adminOnly");
+  expect(host.querySelector("fieldset")).toBeNull();
+
+  fixture.adminQuery.data = { isAdmin: false };
   await act(async () => render());
 
   expect(host.textContent).toContain("settings.area.adminOnly");
@@ -85,9 +100,21 @@ it("makes every Brain setting read-only for non-admins", async () => {
     expect(control?.closest("fieldset")?.disabled).toBe(true);
   }
 
-  fixture.isAdmin = true;
+  fixture.adminQuery.data = undefined;
+  fixture.adminQuery.isError = true;
+  await act(async () => render());
+  expect(host.textContent).toContain("settings.area.adminStatusFailed");
+  expect(host.querySelector("fieldset")).toBeNull();
+  const retryButton = host.querySelector<HTMLButtonElement>("button");
+  expect(retryButton?.textContent).toContain("settings.area.retry");
+  await act(async () => retryButton?.click());
+  expect(fixture.adminQuery.refetch).toHaveBeenCalledOnce();
+
+  fixture.adminQuery.data = { isAdmin: true };
+  fixture.adminQuery.isError = false;
   await act(async () => render());
   expect(host.textContent).not.toContain("settings.area.adminOnly");
+  expect(host.textContent).not.toContain("settings.area.adminStatusFailed");
   for (const selector of selectors) {
     expect(
       host
