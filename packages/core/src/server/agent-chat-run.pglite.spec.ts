@@ -151,7 +151,7 @@ import { runWithRequestContext } from "./request-context.js";
 import { createRequestMemo } from "./request-memo.js";
 
 const OWNER = "owner@example.test";
-const STATEMENTS_BEFORE_MODEL_CALL = 93;
+const STATEMENTS_BEFORE_MODEL_CALL = 89;
 const APP_ID = "chat-run-spec";
 
 let h3App: ReturnType<typeof createApp>;
@@ -245,6 +245,7 @@ beforeAll(async () => {
   vi.stubEnv("AUTH_DISABLED", undefined);
   vi.stubEnv("DATABASE_URL", "pglite:memory://");
   vi.stubEnv("ANTHROPIC_API_KEY", "sk-ant-test-placeholder");
+  vi.stubEnv("AGENT_RUN_PIPELINE", "resolved");
   h3App = createApp();
   await createAgentChatPlugin({
     appId: APP_ID,
