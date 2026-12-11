@@ -159,7 +159,11 @@ export async function findLocalRecordingsToFinish(
       ) {
         return true;
       }
-      const retainedAt = meta.uploadedAt ?? meta.completedAt ?? meta.savedAt;
+      const retainedAt =
+        meta.keptAfterUploadAt ??
+        meta.uploadedAt ??
+        meta.completedAt ??
+        meta.savedAt;
       const retainedAtMs = Date.parse(retainedAt);
       return (
         !Number.isFinite(retainedAtMs) ||

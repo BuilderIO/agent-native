@@ -386,7 +386,11 @@ export async function uploadLocalRecording(
     }
     const kept =
       proof === "mismatch" ? "mismatch" : !whole ? "partial" : "unverified";
-    await persist({ state: "uploaded", keptAfterUpload: kept });
+    await persist({
+      state: "uploaded",
+      keptAfterUpload: kept,
+      keptAfterUploadAt: new Date().toISOString(),
+    });
     return { recordingId: serverId, status: "ready", kept };
   };
 
