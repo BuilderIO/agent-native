@@ -983,7 +983,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "Dieser Lauf kann nicht mehr fortgesetzt werden. Sende eine Nachricht, um weiterzumachen.",
   "errorMessages.invalidAttachmentNamed":
-    "Der Modellanbieter hat {{name}} abgelehnt, weil Format oder Größe nicht unterstützt werden. Exportiere Bilder kleiner als PNG, JPEG, GIF oder WebP. Verwende für Dokumente ein unterstütztes Format oder füge den relevanten Text ein und versuche es erneut.",
+    "Der Modellanbieter konnte {{name}} nicht lesen. Verwenden Sie für Bilder ein kleineres PNG, JPEG, GIF oder WebP; verwenden Sie für Dokumente ein unterstütztes Format oder fügen Sie den relevanten Text ein. Prüfen Sie bei einer URL, ob sie öffentlich zugänglich und noch gültig ist, und hängen Sie sie erneut an.",
   "recovery.resendVerificationEmail":
     "Bestätigungs-E-Mail für das App-Konto erneut senden",
   "recovery.sendingVerificationEmail": "Wird gesendet...",
@@ -1517,7 +1517,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "Das Modell hat eine angehängte Datei abgelehnt, daher wurde diese Nachricht nie gesendet. Entfernen Sie den Anhang und versuchen Sie es erneut – eine PDF-, eine reine Textdatei oder ein JPEG-, PNG-, GIF- oder WebP-Bild wird direkt gelesen; andere Formate müssen hochgeladen und verlinkt werden.",
   "errorMessages.invalidAttachment":
-    "Der Modellanbieter hat diesen Anhang wegen seines Formats oder seiner Größe abgelehnt. Exportieren Sie Bilder als kleinere PNG-, JPEG-, GIF- oder WebP-Datei; verwenden Sie für Dokumente ein unterstütztes Dateiformat oder fügen Sie den relevanten Text ein und hängen Sie ihn erneut an.",
+    "Der Modellanbieter konnte diesen Anhang nicht lesen. Verwenden Sie für Bilder ein kleineres PNG, JPEG, GIF oder WebP; verwenden Sie für Dokumente ein unterstütztes Format oder fügen Sie den relevanten Text ein. Prüfen Sie bei einer URL, ob sie öffentlich zugänglich und noch gültig ist, und hängen Sie sie erneut an.",
   "errorMessages.noProviderConnected":
     "Es ist kein LLM-Anbieter verbunden. Öffne Einstellungen > Agent > KI-Anbieter und verbinde dann Builder.io oder füge einen Anbieterschlüssel hinzu.",
   "errorMessages.openBuilderSpaceSettings":

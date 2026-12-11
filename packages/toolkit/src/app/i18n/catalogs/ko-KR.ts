@@ -769,7 +769,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "모델이 첨부 파일을 거부하여 이 메시지는 전송되지 않았습니다. 첨부를 제거하고 다시 시도하세요. PDF, 일반 텍스트 파일, JPEG·PNG·GIF·WebP 이미지는 직접 읽을 수 있지만 다른 형식은 업로드한 뒤 링크해야 합니다.",
   "errorMessages.invalidAttachment":
-    "모델 제공업체가 첨부 파일의 형식 또는 크기 때문에 거부했습니다. 이미지는 더 작은 PNG, JPEG, GIF 또는 WebP로 내보내세요. 문서는 지원되는 파일 형식을 사용하거나 관련 텍스트를 붙여 넣은 다음 다시 첨부하세요.",
+    "모델 제공업체가 이 첨부 파일을 읽지 못했습니다. 이미지는 더 작은 PNG, JPEG, GIF 또는 WebP를 사용하고, 문서는 지원되는 형식을 사용하거나 관련 텍스트를 붙여 넣으세요. URL인 경우 공개적으로 접근할 수 있고 만료되지 않았는지 확인한 뒤 다시 첨부하세요.",
   "errorMessages.noProviderConnected":
     "연결된 LLM 제공업체가 없습니다. 설정 > 에이전트 > AI 제공업체를 열고 Builder.io를 연결하거나 제공업체 키를 추가하세요.",
   "errorMessages.openBuilderSpaceSettings": "Builder 스페이스 설정 열기",
@@ -1310,7 +1310,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "이 실행은 더 이상 계속할 수 없습니다. 계속하려면 메시지를 보내세요.",
   "errorMessages.invalidAttachmentNamed":
-    "모델 제공업체가 지원되지 않는 형식 또는 크기 때문에 {{name}}을(를) 거부했습니다. 이미지는 더 작은 PNG, JPEG, GIF 또는 WebP로 내보내세요. 문서는 지원되는 형식을 사용하거나 관련 텍스트를 붙여 넣은 뒤 다시 시도하세요.",
+    "모델 제공업체가 {{name}}을(를) 읽지 못했습니다. 이미지는 더 작은 PNG, JPEG, GIF 또는 WebP를 사용하고, 문서는 지원되는 형식을 사용하거나 관련 텍스트를 붙여 넣으세요. URL인 경우 공개적으로 접근할 수 있고 만료되지 않았는지 확인한 뒤 다시 첨부하세요.",
   "recovery.resendVerificationEmail": "앱 계정 인증 이메일 다시 보내기",
   "recovery.sendingVerificationEmail": "보내는 중...",
   "recovery.verificationEmailRequested":
