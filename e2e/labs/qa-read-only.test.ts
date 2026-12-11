@@ -83,7 +83,7 @@ await test("matches workspace-mounted and app-relative settings expectations", (
       true,
     ],
     [
-      "content-2",
+      "calendar-2",
       "https://labs.agent-native.com/calendar-2/settings",
       String.raw`^/content-2/settings(\?|$)`,
       false,

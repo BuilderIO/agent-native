@@ -6,7 +6,9 @@ export function matchesQaUrlExpectation(
   expectation: string | RegExp,
 ): boolean {
   const pattern =
-    typeof expectation === "string" ? new RegExp(expectation) : expectation;
+    typeof expectation === "string"
+      ? new RegExp(expectation)
+      : new RegExp(expectation.source, expectation.flags.replace(/[gy]/g, ""));
   const appPath = `/${app}`;
   const pathname =
     url.pathname === appPath
