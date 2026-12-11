@@ -471,8 +471,12 @@ function getState(): SessionReplayState {
   const state = g[SESSION_REPLAY_STATE_KEY]!;
   state.resourceNodes ??= new Map();
   state.transientClientErrorFailures ??= 0;
-  state.authClearGeneration ??= 0;
-  state.serverRetryNeedsSnapshot ??= false;
+  if (!Object.hasOwn(state, "authClearGeneration")) {
+    state.authClearGeneration = 0;
+  }
+  if (!Object.hasOwn(state, "serverRetryNeedsSnapshot")) {
+    state.serverRetryNeedsSnapshot = false;
+  }
   getServerRetryPauses(state);
   state.restoreIframeBridge ??= null;
   state.pendingFlushReason ??= null;
@@ -2385,7 +2389,9 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
       clearReplayServerRetry(state, payload.publicKey);
       if (state.serverRetryNeedsSnapshot) {
         state.serverRetryNeedsSnapshot = false;
-        if (state.active && !hasFullSnapshot(events)) {
+        if (hasFullSnapshot(events)) {
+          state.awaitingFullSnapshot = false;
+        } else if (state.active) {
           state.awaitingFullSnapshot = true;
           const previousInternal = replayCaptureInternal;
           replayCaptureInternal = true;
