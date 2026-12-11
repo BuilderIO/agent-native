@@ -303,13 +303,11 @@ describe("app signup policies", () => {
     const mine = { id: "app", admit };
     const remove = registerSignupAdmission(mine);
     registerSignupAdmission(mine);
-    for (const env of ["production", undefined]) {
-      vi.stubEnv("NODE_ENV", env);
-      expect(() => registerSignupAdmission({ id: "app", admit })).toThrow(
-        /already registered/,
-      );
-    }
-    vi.unstubAllEnvs();
+    const registerAnother = () => registerSignupAdmission({ id: "app", admit });
+    process.env.NODE_ENV = "production";
+    expect(registerAnother).toThrow(/already registered/);
+    delete process.env.NODE_ENV;
+    expect(registerAnother).toThrow(/already registered/);
     expect(() => registerSignupAdmission({ id: "", admit })).toThrow(/id/);
 
     await expect(isSignupAdmitted(person)).resolves.toBe(true);
@@ -320,12 +318,11 @@ describe("app signup policies", () => {
   });
 
   it("takes the newer policy when a dev reload registers it again", async () => {
-    vi.stubEnv("NODE_ENV", "development");
+    process.env.NODE_ENV = "development";
     const older = vi.fn(() => ({ status: "refused" as const }));
     const newer = vi.fn(() => ({ status: "admitted" as const }));
     const removeOlder = registerSignupAdmission({ id: "app", admit: older });
     registerSignupAdmission({ id: "app", admit: newer });
-    vi.unstubAllEnvs();
     removeOlder();
 
     await expect(isSignupAdmitted(person)).resolves.toBe(true);
