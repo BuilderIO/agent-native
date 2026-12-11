@@ -323,4 +323,19 @@ describe("backfillUserSecretSubjects", () => {
     expect(await scopeIdOf(daveSlack)).toBe(dave);
     expect(await scopeIdOf("org-row")).toBe("org-1");
   });
+
+  it("gives a retired address with a leftover row no subject", async () => {
+    await ensureAppSecrets();
+    await retire("gone@example.test", true);
+    const leftover = await insertSecret(
+      "gone@example.test",
+      "OPENAI_API_KEY",
+      1,
+    );
+
+    await mod.backfillUserSecretSubjects(exec as never);
+
+    expect(await subjects()).toEqual([]);
+    expect(await scopeIdOf(leftover)).toBe("gone@example.test");
+  });
 });

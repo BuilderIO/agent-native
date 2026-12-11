@@ -1462,6 +1462,16 @@ export async function rekeyIdentity(
     );
     const count = Number(rows[0]?.count ?? 0);
     counts[`${entry.table}.${entry.column}`] = count;
+    if (entry.mode === "subject") {
+      const destination = await db.unsafe(
+        `SELECT 1 FROM identity_subjects WHERE email = LOWER($1) LIMIT 1`,
+        [newEmail],
+      );
+      if (destination.length)
+        throw new Error(
+          "Credential subject collision detected; no identity data was changed.",
+        );
+    }
     if (!count) continue;
 
     if (entry.emailChange === "delete") {
@@ -1485,14 +1495,6 @@ export async function rekeyIdentity(
           [...args, newEmail, `solo:${newEmail}`],
         );
     } else if (entry.mode === "subject") {
-      const destination = await db.unsafe(
-        `SELECT 1 FROM identity_subjects WHERE email = LOWER($1) LIMIT 1`,
-        [newEmail],
-      );
-      if (destination.length)
-        throw new Error(
-          "Credential subject collision detected; no identity data was changed.",
-        );
       if (!options.dryRun)
         await db.unsafe(
           `UPDATE identity_subjects SET email = LOWER($2) WHERE ${where}`,

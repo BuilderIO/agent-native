@@ -1363,6 +1363,23 @@ describe("per-request read memo", () => {
     });
   });
 
+  it("drops the cached read when the same user writes with other casing", async () => {
+    await runWithRequestContext({}, async () => {
+      const lower = {
+        scope: "user" as const,
+        scopeId: "casey@example.test",
+        key: "CASED",
+      };
+      expect(await mod.readAppSecret(lower)).toBeNull();
+      await mod.writeAppSecret({
+        ...lower,
+        scopeId: "Casey@Example.test",
+        value: "cased-1234",
+      });
+      expect((await mod.readAppSecret(lower))?.value).toBe("cased-1234");
+    });
+  });
+
   it("lets a batch read prime single-key reads, including known-absent keys", async () => {
     await mod.writeAppSecret({
       ...userRef,

@@ -33,6 +33,7 @@ import { defineStore } from "../db/store-registry.js";
 import {
   ensureIdentitySubjectsTable,
   findSubjectId,
+  normalizeSubjectEmail,
   resolveSubjectId,
   userScopeId,
 } from "../identity/subjects.js";
@@ -427,7 +428,9 @@ async function populateSharedAppSecret(
 const requestSecretsCache = requestScopedMap<ReadSecretResult | null>();
 
 function secretCacheKey(ref: SecretRef): string {
-  return `${ref.scope}|${ref.scopeId}|${ref.key}`;
+  const scopeId =
+    ref.scope === "user" ? normalizeSubjectEmail(ref.scopeId) : ref.scopeId;
+  return `${ref.scope}|${scopeId}|${ref.key}`;
 }
 
 function invalidateRequestSecret(ref: SecretRef): void {

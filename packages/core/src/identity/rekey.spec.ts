@@ -1240,6 +1240,24 @@ describe("rekeyIdentity", () => {
     }
   });
 
+  it("refuses a destination subject when the source has none", async () => {
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+    try {
+      await seed(pg);
+      await pg.exec(`
+        CREATE TABLE identity_subjects (email TEXT PRIMARY KEY, subject_id TEXT NOT NULL UNIQUE, created_at BIGINT NOT NULL);
+        INSERT INTO identity_subjects VALUES ('new@example.test', 'subject-new', 2);
+      `);
+      await expect(
+        pg.db.transaction((tx) =>
+          rekeyIdentity(dbAdapter(tx), "old@example.test", "new@example.test"),
+        ),
+      ).rejects.toThrow(/Credential subject collision/);
+    } finally {
+      await pg.close();
+    }
+  });
+
   it("refuses a destination tool-consent key collision", async () => {
     const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {

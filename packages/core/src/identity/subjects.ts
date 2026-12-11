@@ -22,7 +22,7 @@ export const IDENTITY_SUBJECTS_CREATE_SQL = `CREATE TABLE IF NOT EXISTS identity
 
 export const identitySubjectsStore = defineStore({
   id: "identity_subjects",
-  after: ["app_secrets"],
+  after: ["app_secrets", "identity_retired_emails"],
   migrations: [
     {
       name: "baseline",
@@ -46,22 +46,21 @@ export const identitySubjectsStore = defineStore({
 /**
  * Gives every email that keys user-scope `app_secrets` rows a subject and
  * moves the newest row per key onto it. A key the subject already holds keeps
- * the subject's row: reads already return that one.
+ * the subject's row: reads already return that one. A retired address gets no
+ * subject: its rows belong to whoever rekeyed away, not its next holder.
  */
 export async function backfillUserSecretSubjects(exec: DbExec): Promise<void> {
-  const { rows } = await exec.execute({
-    sql: `SELECT to_regclass('app_secrets') IS NOT NULL AS present`,
-    args: [],
-  });
-  const present = rows[0]?.present;
-  if (typeof present !== "boolean")
-    throw new Error("Could not tell whether app_secrets exists.");
-  if (!present) return;
+  if (!(await tableExists(exec, "app_secrets"))) return;
+  const notRetired = (await tableExists(exec, "identity_retired_emails"))
+    ? "AND NOT EXISTS (SELECT 1 FROM identity_retired_emails r WHERE r.email = LOWER(s.scope_id))"
+    : "";
+  // raw-sql-ok: notRetired is one of two constant clauses, never input
   await exec.execute({
     sql: `WITH emails AS (
             SELECT DISTINCT LOWER(s.scope_id) AS email FROM app_secrets s
              WHERE s.scope = 'user'
                AND NOT EXISTS (SELECT 1 FROM identity_subjects i WHERE i.subject_id = s.scope_id)
+               ${notRetired}
           ), created AS (
             INSERT INTO identity_subjects (email, subject_id, created_at)
             SELECT email, gen_random_uuid()::text, ? FROM emails
@@ -81,6 +80,17 @@ export async function backfillUserSecretSubjects(exec: DbExec): Promise<void> {
           UPDATE app_secrets t SET scope_id = moves.subject_id FROM moves WHERE t.id = moves.id`, // guard:allow-unbounded-read — the emails of user-scope rows, read once per database
     args: [Date.now()],
   });
+}
+
+async function tableExists(exec: DbExec, table: string): Promise<boolean> {
+  const { rows } = await exec.execute({
+    sql: `SELECT to_regclass(?) IS NOT NULL AS present`,
+    args: [table],
+  });
+  const present = rows[0]?.present;
+  if (typeof present !== "boolean")
+    throw new Error(`Could not tell whether ${table} exists.`);
+  return present;
 }
 
 export async function ensureIdentitySubjectsTable(): Promise<void> {
