@@ -1,4 +1,3 @@
-import { isElectron } from "@agent-native/core/client/auth/auth-page-helpers";
 import {
   usePresence,
   useFollowUser,
@@ -7,6 +6,7 @@ import {
   type AttributedRecentEdit,
   type OtherPresence,
 } from "@agent-native/core/client/collab";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useLab } from "@agent-native/core/client/labs";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
@@ -92,6 +92,7 @@ export function useEditorLiveEditsAndPresence({
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
 }) {
+  const hostChat = useHostChat();
   const {
     t,
     id,
@@ -824,12 +825,12 @@ export function useEditorLiveEditsAndPresence({
     if (
       !shouldAutoOpenGenerationAgentPanel({
         initialGenerationChromeLimited,
-        hostOwnsChat: isElectron(),
+        hostOwnsChat: hostChat !== null,
       })
     )
       return;
     setActiveLeftPanel("agent");
-  }, [initialGenerationChromeLimited]);
+  }, [hostChat, initialGenerationChromeLimited]);
   const durableLockedLayerCount = useMemo(
     () =>
       saveTemplateOpen

@@ -346,6 +346,13 @@ export function useEditorGenerationAndAccess({
         if (settledPending && latest?.startedAt !== settledPending.startedAt)
           return;
         if (!settledPending && latest) return;
+        if (pendingQuestionsVisibleRef.current) {
+          setHasPendingGeneration(false);
+          setRetryablePrompt(null);
+          setGenerationIssue(null);
+          staleToastShownRef.current = false;
+          return;
+        }
         // Only output the run is confirmed to have saved stops a retry; a
         // check that could not be read keeps the usual retry path.
         if (outputState !== "has_output") {
@@ -723,6 +730,9 @@ export function useEditorGenerationAndAccess({
   const pendingQuestionsVisible = Boolean(
     pendingQuestions && pendingQuestions.length > 0,
   );
+  useLayoutEffect(() => {
+    pendingQuestionsVisibleRef.current = pendingQuestionsVisible;
+  }, [pendingQuestionsVisible]);
 
   useEffect(() => {
     return () => clearGenerationCompleteTimer();
@@ -731,7 +741,6 @@ export function useEditorGenerationAndAccess({
     return () => clearAutoRetryTimer();
   }, [clearAutoRetryTimer]);
   useEffect(() => {
-    pendingQuestionsVisibleRef.current = pendingQuestionsVisible;
     if (!pendingQuestionsVisible || !hasPendingGeneration || generating) return;
     clearGenerationCompleteTimer();
     setHasPendingGeneration(false);

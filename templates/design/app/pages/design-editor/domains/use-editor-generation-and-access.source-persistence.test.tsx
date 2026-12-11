@@ -51,6 +51,7 @@ const mocks = vi.hoisted(() => ({
     info: vi.fn(),
     message: vi.fn(),
   },
+  outputRead: null as null | (() => Promise<{ status: string }>),
   questionFlow: {
     questions: null as null | Array<{ id: string; question: string }>,
     handleSubmit: () => {},
@@ -101,7 +102,7 @@ vi.mock("@agent-native/core/client/hooks", () => {
     actionErrorMessage: () => undefined,
     callAction: async (name: string, params: { fileId?: string }) => {
       if (name === "get-design-generation-output") {
-        return { status: "no_output" };
+        return mocks.outputRead?.() ?? { status: "no_output" };
       }
       if (name === "get-design" && params.fileId) {
         mocks.reads.push(params.fileId);
@@ -445,6 +446,7 @@ describe("automatic canonical source persistence", () => {
     for (const fn of Object.values(mocks.toast)) fn.mockClear();
     mocks.reads.length = 0;
     mocks.failIds.clear();
+    mocks.outputRead = null;
     mocks.questionFlow.questions = null;
   });
 
@@ -472,6 +474,49 @@ describe("automatic canonical source persistence", () => {
     await act(async () => {
       access().markGenerationStale();
       await Promise.resolve();
+    });
+
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(
+      window.sessionStorage.getItem("design.pending-generation.design-1"),
+    ).not.toBeNull();
+    expect(mocks.toast.error).not.toHaveBeenCalled();
+  });
+
+  it("keeps the pending prompt when questions appear during the stale-output check", async () => {
+    let resolveOutput!: (value: { status: string }) => void;
+    const outputCheck = new Promise<{ status: string }>((resolve) => {
+      resolveOutput = resolve;
+    });
+    mocks.outputRead = () => outputCheck;
+    window.sessionStorage.setItem(
+      "design.pending-generation.design-1",
+      JSON.stringify({
+        prompt: "Create two responsive event templates",
+        runTabId: "run-tab",
+        currentRunId: "run-1",
+        currentTurnId: "turn-1",
+        createdAt: Date.now(),
+      }),
+    );
+    const { access, rerender } = await mountAccess(
+      VISUAL_EDIT_SIGNED_IN,
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+
+    await act(async () => {
+      access().markGenerationStale();
+      await Promise.resolve();
+    });
+    mocks.questionFlow.questions = [
+      { id: "form_factor", question: "Which form factor should this use?" },
+    ];
+    await rerender(VISUAL_EDIT_SIGNED_IN, designData({}));
+    await act(async () => {
+      resolveOutput({ status: "no_output" });
+      await outputCheck;
     });
 
     expect(access().generationIssue).toBeNull();
