@@ -188,7 +188,6 @@ export default {
     post: "發布",
     posting: "正在發布…",
     postFailed: "無法發布這則評論",
-    cancel: "取消",
     loading: "正在載入評論",
     replyPlaceholder: "回覆此討論串…",
     reply: "回覆",
