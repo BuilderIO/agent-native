@@ -370,10 +370,20 @@ export function useInteractCapture({
     ) => {
       const { t } = latestRef.current;
       if (!designId) return;
-      const showOnCanvasAction = (screenId: string) => ({
-        children: t("designEditor.interactCapture.showOnCanvas"),
-        onClick: () => latestRef.current.showOnCanvas(screenId),
-      });
+      // An action toast never times out, so the action has to close it.
+      const addShowOnCanvasToast = (screenId: string, title: string) => {
+        const id = toast.add({
+          type: "success",
+          title,
+          actionProps: {
+            children: t("designEditor.interactCapture.showOnCanvas"),
+            onClick: () => {
+              latestRef.current.showOnCanvas(screenId);
+              toast.close(id);
+            },
+          },
+        });
+      };
       setCapturing(true);
       const startedAt = performance.now();
       try {
@@ -437,10 +447,9 @@ export function useInteractCapture({
             : {}),
         });
         if (refreshing) {
-          toast.add({
-            type: "success",
-            actionProps: showOnCanvasAction(refreshing.id),
-            title: saved.build
+          addShowOnCanvasToast(
+            refreshing.id,
+            saved.build
               ? t("designEditor.interactCapture.refreshedBuild", {
                   name: refreshing.name,
                   landed: saved.build.landed,
@@ -449,7 +458,7 @@ export function useInteractCapture({
               : t("designEditor.interactCapture.refreshed", {
                   name: refreshing.name,
                 }),
-          });
+          );
           return;
         }
         if (saved.appCapture) {
@@ -465,10 +474,9 @@ export function useInteractCapture({
           };
           trackDesignRelay("app_frame_captured", captured);
         }
-        toast.add({
-          type: "success",
-          actionProps: showOnCanvasAction(saved.id),
-          title: pageClipped
+        addShowOnCanvasToast(
+          saved.id,
+          pageClipped
             ? t("designEditor.interactCapture.capturedPageTop", {
                 name: saved.filename,
                 max: CAPTURE_MAX_DIMENSION_PX.toLocaleString(),
@@ -477,7 +485,7 @@ export function useInteractCapture({
             : t("designEditor.interactCapture.captured", {
                 name: saved.filename,
               }),
-        });
+        );
       } catch (error) {
         toast.add({
           type: "error",
