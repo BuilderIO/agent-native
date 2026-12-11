@@ -22,6 +22,7 @@ import {
   openPageOverview,
   selectTool,
   type ToolbarTool,
+  expectToolArmed,
 } from "./helpers";
 import { childrenOf, expect, expectOnlyChanged, styleOf, test } from "./rails";
 
@@ -122,28 +123,6 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 
 function toolButton(page: Page, name: string): Locator {
   return page.locator(`button[aria-label="${name}"]`).first();
-}
-
-// oracle-change: shapes and Page live in the Frame menu, so an armed one marks the menu trigger instead of a button of its own
-async function expectToolArmed(page: Page, tool: ToolbarTool): Promise<void> {
-  const toolbar = page.locator("[data-design-bottom-toolbar]");
-  if (tool === "Frame" || tool === "Page") {
-    await expect(toolButton(page, "Frame")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    return;
-  }
-  if (tool === "Move" || tool === "Text") {
-    await expect(toolButton(page, tool)).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    return;
-  }
-  await expect(
-    toolbar.getByRole("button", { name: "Frame options", exact: true }),
-  ).toHaveAttribute("data-pressed", "");
 }
 
 function modeButton(page: Page, mode: "edit" | "interact"): Locator {
@@ -1183,17 +1162,10 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
       .evaluateAll((groups) =>
         groups.map((group) => group.getAttribute("data-design-toolbar-group")),
       );
-  // oracle-change: Interact brings its own Select, Ask agent, Image, Comment and Capture controls (ENG-14611) in place of the Design tool groups; shapes live in the Frame group.
+  // oracle-change: Interact brings its own Select, Comment and Capture controls in place of the Design tool groups; Ask agent and Image left the toolbar.
   await expect
     .poll(toolbarGroups)
-    .toEqual([
-      "select",
-      "ask-agent",
-      "image",
-      "comment",
-      "capture",
-      "commands",
-    ]);
+    .toEqual(["select", "comment", "capture", "commands"]);
   await modeButton(page, "edit").click();
   await expect(modeButton(page, "edit")).toHaveAttribute(
     "aria-pressed",
@@ -1207,16 +1179,7 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
     .toEqual(homeBox);
   await expect
     .poll(toolbarGroups)
-    .toEqual([
-      "move",
-      "frame",
-      "text",
-      "pen",
-      "image",
-      "ask-agent",
-      "comment",
-      "commands",
-    ]);
+    .toEqual(["move", "hand", "frame", "text", "pen", "comment", "commands"]);
 });
 
 test.describe("compact project title menu", () => {
@@ -1531,10 +1494,7 @@ test("overview pan and cursor-anchored zoom retain a continuously painted iframe
   );
 
   await page.keyboard.press("h");
-  await expect(toolButton(page, "Hand")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(toolButton(page, "Pan")).toHaveAttribute("aria-pressed", "true");
   const start = {
     x: initialIframeBox.x + initialIframeBox.width / 2,
     y: initialIframeBox.y + initialIframeBox.height / 2,
@@ -1686,45 +1646,6 @@ test("selection, same-screen move, text and style edits, undo redo, and zoom nev
   const snapshot = await readIframePaintProbe(page, "focused-edit-stable");
   expect(snapshot?.animationFrames ?? 0).toBeGreaterThan(5);
   await expectIframePaintStable(page, "focused-edit-stable");
-});
-
-test("Hand and Scale shortcuts project the active move-group tool", async ({
-  page,
-}) => {
-  await page.keyboard.press("h");
-  await expect(toolButton(page, "Hand")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(toolButton(page, "Move")).toHaveCount(0);
-
-  await toolButton(page, "Hand").click();
-  await expect(toolButton(page, "Hand")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-
-  await page.getByRole("button", { name: "Move options" }).click();
-  await expect(
-    page.getByRole("menuitem").filter({ hasText: "Hand" }),
-  ).toHaveText(/HandH$/);
-  await expect(
-    page.getByRole("menuitem").filter({ hasText: "Scale" }),
-  ).toHaveText(/ScaleK$/);
-  await page.keyboard.press("Escape");
-
-  await page.keyboard.press("k");
-  await expect(toolButton(page, "Scale")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(toolButton(page, "Hand")).toHaveCount(0);
-
-  await toolButton(page, "Scale").click();
-  await expect(toolButton(page, "Scale")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
 });
 
 async function textEditingCount(page: Page): Promise<number> {
@@ -2955,49 +2876,7 @@ test("frame insertion inside a screen creates a nested frame", async ({
   );
   await restoreHome(page);
 });
-
-test("frame drawn left of the first screen creates a new screen", async ({
-  page,
-}) => {
-  await postAction(page.request, "create-file", {
-    designId,
-    filename: "about.html",
-    content: FIXTURE_HTML.replace("E2E Fixture", "E2E Second Fixture"),
-    fileType: "html",
-  });
-  await gotoEditor(page, designId);
-  await expect(screenShell(page, "About")).toBeVisible();
-
-  const filesBeforeFrame = await designFiles(page);
-  const screenCountBeforeFrame = htmlScreenFiles(filesBeforeFrame).length;
-
-  await pickFrameMode(page, "Page");
-  await expectToolArmed(page, "Page");
-  await dragInEmptyCanvasLeftOf(page, "Home", { width: 112, height: 132 });
-
-  await expect(toolButton(page, "Move")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect
-    .poll(async () => htmlScreenFiles(await designFiles(page)).length, {
-      timeout: 20_000,
-    })
-    .toBe(screenCountBeforeFrame + 1);
-
-  const filesAfterFrame = await designFiles(page);
-  const newScreen = htmlScreenFiles(filesAfterFrame).find(
-    (file) => !filesBeforeFrame.some((before) => before.id === file.id),
-  );
-  if (!newScreen) throw new Error("new screen file was not created");
-
-  await expect
-    .poll(
-      async () => (await designData(page)).canvasFrames?.[newScreen.id]?.x,
-      { timeout: 20_000 },
-    )
-    .toBeLessThan(0);
-});
+// oracle-change: Page drawing left the toolbar with the Shapes menu.
 
 test("rectangle drawn left of the first screen persists on the board", async ({
   page,

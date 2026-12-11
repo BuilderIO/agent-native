@@ -331,6 +331,7 @@ export {
   isAutozQaEmail,
   isQaTestEmail,
   isTestIdentityEmail,
+  legacyStoredTestIdentityEmailSql,
   testIdentityEmailSql,
 } from "./qa-test-email.js";
 export {

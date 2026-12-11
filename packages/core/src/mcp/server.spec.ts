@@ -34,6 +34,7 @@ import { loadActionsFromStaticRegistry } from "../server/action-discovery.js";
 import { registerErrorCaptureProvider } from "../server/capture-error.js";
 import { resolveEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { filesystemActionEntry } from "../server/filesystem-action-entry.js";
+import { deployedAction } from "../server/lazy-actions.harness.js";
 import {
   EXPLICIT_PUBLIC_ORIGIN_ENV_KEYS,
   WORKSPACE_GATEWAY_ORIGIN_ENV_KEYS,
@@ -1981,6 +1982,38 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
       consoleInfo.mockRestore();
     }
   }, 120_000);
+
+  it("loads no action module for a request it refuses", async () => {
+    const load = vi.fn(async () => ({
+      default: defineAction({
+        description: "Read a thing",
+        schema: z.object({}),
+        run: async () => "ok",
+      }),
+    }));
+    const lazy = deployedAction(
+      "read-lazy-thing",
+      {
+        default: defineAction({
+          description: "Read a thing",
+          schema: z.object({}),
+          run: async () => "ok",
+        }),
+      },
+      load,
+    );
+    const event = makeWebEvent({ headers: { authorization: "" } });
+    event.res = { status: 200 };
+
+    const lazyConfig: Parameters<typeof handleMcpRequest>[1] = {
+      ...config,
+      actions: { "read-lazy-thing": lazy },
+    };
+    const result = await handleMcpRequest(event, lazyConfig);
+
+    expect(result).toMatchObject({ error: "Unauthorized" });
+    expect(load).not.toHaveBeenCalled();
+  });
 
   it("logs web-runtime response statuses for directory errors", async () => {
     const requestLogs: Array<Record<string, any>> = [];

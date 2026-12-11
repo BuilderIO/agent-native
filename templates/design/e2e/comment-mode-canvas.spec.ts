@@ -22,10 +22,7 @@ test("keyboard placement moves the comment target and restores focus after cance
     '[data-design-bottom-toolbar] button[aria-label="Comment"]',
   );
   await comment.press("Enter");
-  const threads = page.locator("[data-design-comments-panel]");
-  await expect(threads).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(threads).toBeHidden();
+  // oracle-change: Comment arms pinning without opening Threads, so there is no panel to dismiss.
   const plane = page.locator("[data-review-click-plane]:focus");
   await expect(plane).toHaveCount(1);
   await page.keyboard.press("Shift+ArrowRight");

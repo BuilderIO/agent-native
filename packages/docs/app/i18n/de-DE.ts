@@ -79,6 +79,7 @@ const deDE = {
   header: {
     docs: "Dokumente",
     templates: "Apps",
+    download: "Herunterladen",
     skills: "Fähigkeiten",
     searchAria: "Dokumentation durchsuchen",
     searchPlaceholder: "Docs suchen...",
@@ -620,13 +621,39 @@ const deDE = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "E-Mails lesen, organisieren und beantworten.",
+      },
+      calendar: {
+        name: "Kalender",
+        description: "Die Woche planen und Termine vereinbaren.",
+      },
+      content: {
+        name: "Dokumente",
+        description: "Gemeinsame Dokumente schreiben und organisieren.",
+      },
+      "team-chat": {
+        name: "Teamchat",
+        description: "Teamgespräche in Kanälen und Threads führen.",
+      },
+      design: {
+        name: "Design",
+        description: "Aus einer Idee einen interaktiven Prototyp erstellen.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Den Bildschirm aufnehmen und die Anleitung teilen.",
+      },
+    },
     title: "Open-Source-Agent-Native Apps, die Sie besitzen",
     eyebrow:
       "Starte mit einer funktionierenden App und lass sie vom Agenten weiterentwickeln.",
     body: "Du kannst alles anpassen.",
     firstPartyTitle: "Von Agent-Native erstellt",
     downloadDesktopApp: "Desktop-App herunterladen",
-    viewLegacyApps: "Alte Apps ansehen",
+    legacyApps: "Alte Apps",
     community:
       "Du möchtest lieber eine leere App? Starte von Grund auf mit dem Framework-Guide.",
     createYourOwn: "Von Grund auf starten",

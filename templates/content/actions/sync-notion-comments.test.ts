@@ -33,6 +33,11 @@ const notionSyncMocks = vi.hoisted(() => ({
   getSyncLink: vi.fn(),
 }));
 
+vi.mock("../server/lib/document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: vi.fn(),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 vi.mock("./_notion-action-utils.js", () => notionActionUtilsMocks);
 vi.mock("../server/lib/notion.js", () => notionLibMocks);
 vi.mock("../server/lib/notion-sync.js", () => notionSyncMocks);
@@ -81,6 +86,7 @@ vi.mock("../server/db/index.js", () => {
   };
 
   const db = {
+    transaction: async (run: (tx: unknown) => Promise<unknown>) => run(db),
     select: (projection?: Record<string, unknown>) => ({
       from: () => ({
         where: (cond: any) => {

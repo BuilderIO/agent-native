@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "無法載入內容脈絡。",
   "composer.contextLinkRequired": "請輸入連結。",
   "composer.submitFailed": "無法提交。請重試。",
+  "composer.buildingDesignChanges": "正在建置設計變更",
+  "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "訊息已送出，但仍有附件。請先移除附件再傳送下一則訊息。",
   "composer.addContext": "新增上下文",
@@ -725,7 +727,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "模型拒絕了一個附加檔案，因此這則訊息並未送出。請移除附件後重試：PDF、純文字檔案以及 JPEG、PNG、GIF、WebP 圖片可直接讀取；其他格式需要先上傳再以連結引用。",
   "errorMessages.invalidAttachment":
-    "模型供應商因附件格式或大小不受支援而拒絕了該附件。圖片請匯出為較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的檔案格式，或貼上相關文字，然後重新附加。",
+    "模型供應商無法讀取此附件。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
   "errorMessages.noProviderConnected":
     "尚未連線 LLM 供應商。開啟設定 > 代理 > AI 供應商，然後連線 Builder.io 或新增供應商金鑰。",
   "errorMessages.openBuilderSpaceSettings": "開啟 Builder 空間設定",
@@ -1232,7 +1234,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "複製失敗",
   "recovery.continueUnavailable": "此執行已無法繼續。傳送訊息以繼續。",
   "errorMessages.invalidAttachmentNamed":
-    "模型供應商拒絕了 {{name}}，因為其格式或大小不受支援。圖片請匯出為較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字後重試。",
+    "模型供應商無法讀取 {{name}}。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
   "recovery.resendVerificationEmail": "重新傳送應用程式帳戶驗證郵件",
   "recovery.sendingVerificationEmail": "正在傳送...",
   "recovery.verificationEmailRequested":
@@ -3829,7 +3831,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新連線",
   "googleServices.retry": "重試",
   "googleServices.loadFailed": "無法檢查 Google 存取權。",
-  "connectAgent.pillLabel": "連線到你的代理程式",
+  "connectAgent.pillLabel": "連線你的所有代理程式",
   "connectAgent.copiedLabel": "已複製提示詞",
   "connectAgent.copyFailed": "無法複製提示詞",
   "connectAgent.menuItem": "連線到你的代理程式",

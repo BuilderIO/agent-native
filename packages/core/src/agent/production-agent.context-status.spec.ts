@@ -1,7 +1,15 @@
 import { randomUUID } from "node:crypto";
 
 import { mockEvent } from "h3";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { PNG_BASE64 } from "../file-upload/test-image-fixtures.js";
 import {
@@ -20,7 +28,8 @@ import {
   type ActionEntry,
   type ProductionAgentOptions,
 } from "./production-agent.js";
-import { insertRun } from "./run-store.js";
+import { replayCompletedTurn } from "./run-manager.js";
+import { getRunByThread, insertRun } from "./run-store.js";
 
 function createProductionAgentHandler(
   options: Omit<ProductionAgentOptions, "assertAiSetupReady"> &
@@ -72,6 +81,23 @@ vi.mock("../observability/experiments.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../observability/experiments.js")>()),
   resolveActiveExperimentConfig: mockResolveActiveExperimentConfig,
 }));
+
+const contextPreloadCalls = vi.hoisted(() => [] as unknown[]);
+vi.mock("../server/agent-chat/prompt-resources.js", async (importOriginal) => {
+  const original =
+    await importOriginal<
+      typeof import("../server/agent-chat/prompt-resources.js")
+    >();
+  return {
+    ...original,
+    preloadJevContextWithStatus: (
+      options: Parameters<typeof original.preloadJevContextWithStatus>[0],
+    ) => {
+      contextPreloadCalls.push(options);
+      return original.preloadJevContextWithStatus(options);
+    },
+  };
+});
 
 const instrumented = vi.hoisted(
   () =>
@@ -137,9 +163,12 @@ async function firstPrompt(
   text: string;
   runContext: RequestRunContext | undefined;
   images: EngineMessage["content"];
+  stream: string | undefined;
+  model: string | undefined;
 }> {
   let text = "";
   let images: EngineMessage["content"] = [];
+  let model: string | undefined;
   let runContext: RequestRunContext | undefined;
   const engine: AgentEngine = {
     name: "test",
@@ -154,6 +183,7 @@ async function firstPrompt(
       parallelToolCalls: false,
     },
     async *stream(opts): AsyncIterable<EngineEvent> {
+      model ??= opts.model;
       const last = [...opts.messages]
         .reverse()
         .find((message: EngineMessage) => message.role === "user");
@@ -202,11 +232,11 @@ async function firstPrompt(
   );
   await during?.();
   const response = await pending;
-  if (response instanceof ReadableStream) {
-    const reader = response.getReader();
-    while (!(await reader.read()).done) {}
-  }
-  return { text, runContext, images };
+  const stream =
+    response instanceof ReadableStream
+      ? await new Response(response).text()
+      : undefined;
+  return { text, runContext, images, stream, model };
 }
 
 describe("reference prefetch status", () => {
@@ -280,6 +310,32 @@ describe("reference prefetch status", () => {
     const { text } = await firstPrompt({ prepareRequest });
 
     expect(text).not.toContain("<context-note>");
+  });
+});
+
+describe("Jev context preload", () => {
+  it("ranks context for the request's owner and org, with workspace apps when call-agent exists", async () => {
+    contextPreloadCalls.length = 0;
+
+    await firstPrompt({
+      actions: {
+        "call-agent": {
+          tool: {
+            description: "Ask another app",
+            parameters: { type: "object" },
+          },
+          run: async () => "ok",
+        } as ActionEntry,
+      },
+    });
+
+    expect(contextPreloadCalls).toEqual([
+      expect.objectContaining({
+        owner: "owner@example.com",
+        orgId: null,
+        workspaceAppsEnabled: true,
+      }),
+    ]);
   });
 });
 
@@ -643,6 +699,55 @@ describe("run trace metadata", () => {
         experimentAssignments: assignments,
       });
     });
+
+    it.each(["foreground", "background"] as const)(
+      "streams and records the model that ran in %s",
+      async (mode) => {
+        const threadId = `thread-${randomUUID()}`;
+        const runId = `run-${randomUUID()}`;
+        const background =
+          mode === "background" ? { runId, turnId: runId } : undefined;
+        if (background) {
+          vi.stubEnv("AGENT_CHAT_FORCE_BACKGROUND_RUNTIME", "1");
+          onTestFinished(() => vi.unstubAllEnvs());
+          await insertRun(runId, threadId, runId, {
+            dispatchMode: "background",
+            turnInitiator: { email: "owner@example.com", anonymous: false },
+          });
+        }
+
+        const { stream, model } = await firstPrompt(
+          {},
+          { threadId },
+          { background },
+        );
+        const replay = background
+          ? await replayCompletedTurn(threadId, runId)
+          : null;
+        const sse = background ? await new Response(replay).text() : stream;
+        const events: unknown[] = (sse ?? "")
+          .split("\n")
+          .filter((line) => line.startsWith("data: "))
+          .map((line) => JSON.parse(line.slice(6)));
+
+        expect(model).toBe("gpt-5-6-terra");
+        expect(events).toContainEqual(
+          expect.objectContaining({
+            type: "rich_event",
+            event: {
+              namespace: "agent-native",
+              name: "run-model",
+              data: { effectiveModel: "gpt-5-6-terra" },
+            },
+          }),
+        );
+        await expect(
+          getRunByThread(threadId, { includeTerminal: true }),
+        ).resolves.toMatchObject({
+          model: "gpt-5-6-terra",
+        });
+      },
+    );
 
     it("records assignments when an active experiment has no model override", async () => {
       mockResolveActiveExperimentConfig.mockResolvedValue({

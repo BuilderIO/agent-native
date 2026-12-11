@@ -1,4 +1,4 @@
-import { fail } from "@agent-native/core/action";
+import { fail, type ActionRunContext } from "@agent-native/core/action";
 import { resolveOrgIdForEmail } from "@agent-native/core/org";
 import {
   sendFusionBranchMessage,
@@ -8,6 +8,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, desc, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
+import { readFusionApp, writeFusionApp } from "../../shared/full-app.js";
 import { getDb, schema } from "../db/index.js";
 import {
   assertWithinCreditLimits,
@@ -15,6 +16,8 @@ import {
   type LimitOwner,
 } from "./an-studio-limits.js";
 import { isAnStudioEnabled } from "./an-studio.js";
+import { trackAppEvent } from "./app-events.js";
+import { mutateDesignData } from "./design-data-mutation.js";
 import { withOwnerBuilderAccess } from "./owner-access.js";
 
 export type AppRunKind = "prompt" | "build" | "interact-chat" | "reject";
@@ -40,6 +43,93 @@ export interface AppRun {
 }
 
 export const APP_RUN_MAX_WAIT_MS = 15 * 60_000;
+
+export type TrackedAppRun = Pick<
+  AppRun,
+  "id" | "designId" | "kind" | "requestedBy" | "startedAt" | "buildBatchId"
+>;
+
+export function trackedAppRunColumns() {
+  return {
+    id: schema.designAppRuns.id,
+    designId: schema.designAppRuns.designId,
+    kind: schema.designAppRuns.kind,
+    requestedBy: schema.designAppRuns.requestedBy,
+    startedAt: schema.designAppRuns.startedAt,
+    buildBatchId: schema.designAppRuns.buildBatchId,
+  };
+}
+
+function appRunProperties(
+  run: TrackedAppRun,
+  ownerEmail: string,
+  ctx: ActionRunContext | undefined,
+  privateTurn: boolean,
+) {
+  const ids = privateTurn
+    ? {}
+    : {
+        output_id: run.designId,
+        app_run_id: run.id,
+        ...(run.buildBatchId ? { build_batch_id: run.buildBatchId } : {}),
+      };
+  return {
+    ...ids,
+    output_type: "design" as const,
+    run_kind: run.kind,
+    is_owner: run.requestedBy.toLowerCase() === ownerEmail.toLowerCase(),
+    ...(ctx?.actionName ? { action_name: ctx.actionName } : {}),
+  };
+}
+
+function appRunSource(run: TrackedAppRun, ctx: ActionRunContext | undefined) {
+  return ctx?.userEmail?.toLowerCase() === run.requestedBy.toLowerCase()
+    ? ctx
+    : { userId: run.requestedBy };
+}
+
+function trackAppRunStarted(
+  run: TrackedAppRun,
+  ownerEmail: string,
+  ctx: ActionRunContext | undefined,
+): void {
+  try {
+    trackAppEvent(
+      "app_run_started",
+      appRunProperties(
+        run,
+        ownerEmail,
+        ctx,
+        ctx?.omitFromPersistedHistory === true,
+      ),
+      appRunSource(run, ctx),
+    );
+  } catch {
+    // coercion-ok: analytics is best-effort and must never fail the operation it describes.
+  }
+}
+
+export function trackAppRunFinished(
+  run: TrackedAppRun,
+  ownerEmail: string,
+  outcome: AppRunOutcome,
+  ctx?: ActionRunContext,
+  privateTurn = ctx?.omitFromPersistedHistory === true,
+): void {
+  try {
+    trackAppEvent(
+      "app_run_finished",
+      {
+        ...appRunProperties(run, ownerEmail, ctx, privateTurn),
+        outcome,
+        ms: Date.now() - Date.parse(run.startedAt),
+      },
+      appRunSource(run, ctx),
+    );
+  } catch {
+    // coercion-ok: analytics is best-effort and must never fail the operation it describes.
+  }
+}
 
 export function readAppRunOutcome(
   run: Pick<AppRun, "outcome" | "startedAt">,
@@ -109,7 +199,38 @@ export async function runFusionAgent(
     kind: AppRunKind;
     buildBatchId?: string;
     undoesRunId?: string;
+    ctx?: ActionRunContext | undefined;
   },
+  args: SendArgs,
+): Promise<SendFusionMessageResult> {
+  const result = await sendWithRunLog(run, args);
+  if (result.completed) await markRunFinished(run.designId);
+  return result;
+}
+
+async function markRunFinished(designId: string): Promise<void> {
+  const at = new Date().toISOString();
+  try {
+    await mutateDesignData({
+      designId,
+      mutate: (current) => {
+        const app = readFusionApp(current);
+        return app
+          ? writeFusionApp(current, { ...app, lastRunFinishedAt: at })
+          : current;
+      },
+      isApplied: (current) => {
+        const app = readFusionApp(current);
+        return !app || (app.lastRunFinishedAt ?? "") >= at;
+      },
+    });
+  } catch (error) {
+    console.error("[design:app-runs] could not mark the run finished", error);
+  }
+}
+
+async function sendWithRunLog(
+  run: Parameters<typeof runFusionAgent>[0],
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
   if (!(await isAnStudioEnabled(run.designId)))
@@ -125,7 +246,7 @@ export async function runFusionAgent(
       owner,
     });
     await assertWithinCreditLimits(owner);
-    const result = await logFusionRun(run, args, requestedBy);
+    const result = await logFusionRun(run, args, requestedBy, owner);
     await recordCreditsAfterRun(args, owner);
     return result;
   });
@@ -161,27 +282,29 @@ async function recordCreditsAfterRun(
 }
 
 async function logFusionRun(
-  run: {
-    designId: string;
-    kind: AppRunKind;
-    buildBatchId?: string;
-    undoesRunId?: string;
-  },
+  run: Parameters<typeof runFusionAgent>[0],
   args: SendArgs,
   requestedBy: string,
+  owner: LimitOwner,
 ): Promise<SendFusionMessageResult> {
   const id = nanoid();
   const db = getDb();
-  await db.insert(schema.designAppRuns).values({
+  const tracked: TrackedAppRun = {
     id,
     designId: run.designId,
     kind: run.kind,
     requestedBy,
     startedAt: new Date().toISOString(),
-    outcome: "running",
     buildBatchId: run.buildBatchId ?? null,
+  };
+  await db.insert(schema.designAppRuns).values({
+    ...tracked,
+    outcome: "running",
     undoesRunId: run.undoesRunId ?? null,
   });
+  trackAppRunStarted(tracked, owner.email, run.ctx);
+  const trackFinished = (outcome: AppRunOutcome) =>
+    trackAppRunFinished(tracked, owner.email, outcome, run.ctx);
 
   const changed = new Set<string>();
   const unlistedTools = new Set<string>();
@@ -206,32 +329,36 @@ async function logFusionRun(
       onEvent,
     });
   } catch (error) {
-    await finishRun(id, {
+    const recorded = await finishRun(id, run.buildBatchId, {
       outcome: "failed",
       summary: error instanceof Error ? error.message : String(error),
       changedFiles: null,
     });
+    if (recorded) trackFinished("failed");
     throw error;
   }
 
   const outcome = outcomeForResult(result, fireAndForget);
   const streamSeen = !fireAndForget && !result.unconfirmed && !result.timedOut;
-  await finishRun(id, {
+  const recorded = await finishRun(id, run.buildBatchId, {
     outcome,
     summary: (result.response ?? result.error)?.slice(0, MAX_SUMMARY_LENGTH),
     changedFiles: streamSeen && unlistedTools.size === 0 ? [...changed] : null,
   });
+  if (recorded) trackFinished(outcome);
   return result;
 }
 
 async function finishRun(
   id: string,
+  buildBatchId: string | undefined,
   update: Pick<AppRun, "outcome" | "changedFiles"> & {
     summary: string | null | undefined;
   },
-): Promise<void> {
+): Promise<boolean> {
+  let ended = false;
   try {
-    await getDb()
+    const rows = await getDb()
       .update(schema.designAppRuns)
       .set({
         outcome: update.outcome,
@@ -244,10 +371,24 @@ async function finishRun(
           eq(schema.designAppRuns.id, id),
           eq(schema.designAppRuns.outcome, "running"),
         ),
-      );
+      )
+      .returning({ id: schema.designAppRuns.id });
+    ended = rows.length > 0;
+    if (buildBatchId && update.outcome !== "completed") {
+      await getDb()
+        .update(schema.designFusionEdits)
+        .set({ status: "error", updatedAt: new Date().toISOString() })
+        .where(
+          and(
+            eq(schema.designFusionEdits.batchId, buildBatchId),
+            eq(schema.designFusionEdits.status, "sent"),
+          ),
+        );
+    }
   } catch (error) {
     console.error("[design:app-runs] could not record the run's end", error);
   }
+  return ended;
 }
 
 export async function listAppRuns(

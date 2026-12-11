@@ -53,6 +53,8 @@ Esta página cubre las rutas de cliente, las páginas renderizadas en el navegad
 
 En Chat, `rootAuth: true` puede servir el acceso en `/` antes de que React Router alcance `_index.tsx`, según la ruta de inicio. Personaliza esa respuesta en el plugin de autenticación.
 
+`app.homePath` es la ruta privada a la que llegan los usuarios con sesión iniciada, por defecto `/home`. Cuando tiene un valor distinto de `/`, la página servida en `/` incluye un script que envía a un visitante con cookie de sesión a `homePath`, así que los usuarios con sesión no pueden quedarse en una página pública de inicio en `/`. `rootAuth: false` no cambia esto. Para mantener un `/` público que los usuarios con sesión aún puedan abrir, establece `homePath` en `/` y enlaza directamente a la ruta de tu aplicación.
+
 ## Enrutamiento basado en archivos {#file-based-routing}
 
 ### Mapeo de archivo → URL

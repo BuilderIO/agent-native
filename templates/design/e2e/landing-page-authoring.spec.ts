@@ -1,4 +1,4 @@
-import { selectTool, type ToolbarTool } from "./helpers";
+import { selectTool, type ToolbarTool, expectToolArmed } from "./helpers";
 import {
   childrenOf,
   expect,
@@ -37,14 +37,8 @@ async function openDesign(
 
 async function useTool(app: App, name: ToolbarTool) {
   await selectTool(app.page, name);
-  // oracle-change: an armed shape shows as the Frame group's pressed options chevron, not a Rectangle button
-  await expect(
-    app.page.locator(
-      name === "Rectangle"
-        ? '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"] [data-toolbar-disclosure][data-pressed]'
-        : `[data-design-bottom-toolbar] button[aria-label="${name}"][aria-pressed="true"]`,
-    ),
-  ).toHaveCount(1);
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+  await expectToolArmed(app.page, name);
 }
 
 async function drawBox(app: App, tool: "Frame" | "Rectangle", box: Box) {

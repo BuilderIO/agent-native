@@ -37,11 +37,18 @@ export async function createDesignAppProject({
   title: string;
   prompt: string;
 }) {
-  const access = await withOwnerBuilderAccess(designId, async () => ({
-    builderStatus: await resolveBuilderStatus(),
-    studio: Boolean(getRequestContext()?.anStudio),
-  }));
-  if (!access.builderStatus.connected && !access.studio) {
+  const access = await withOwnerBuilderAccess(
+    designId,
+    async (_caller, studioLinkPending) => ({
+      builderStatus: await resolveBuilderStatus(),
+      studio: Boolean(getRequestContext()?.anStudio),
+      studioLinkPending,
+    }),
+  );
+  if (
+    access.studioLinkPending ||
+    (!access.builderStatus.connected && !access.studio)
+  ) {
     return {
       status: "not-configured" as const,
       designId,
@@ -59,7 +66,7 @@ export async function createDesignAppProject({
         ),
       },
       message:
-        "Builder is not connected. Direct the user to connect, then retry create-builder-app.",
+        "Builder is not connected. Call connect-builder to show the connect card, then retry create-builder-app once the user connects.",
     };
   }
 
@@ -100,6 +107,7 @@ export async function createDesignAppProject({
     status: "building" as const,
     statusMessage: APP_STARTING_MESSAGE,
     pendingPrompt: preamble,
+    firstPrompt: prompt,
     ...(studio ? { studio: true as const } : {}),
     createdAt: now,
     updatedAt: now,
@@ -123,15 +131,20 @@ export async function createDesignAppProject({
     branchName: draft.branchName,
     message:
       `Started building "${title}" as a full app on branch ` +
-      `"${draft.branchName}". Call sync-builder-app to poll for the ` +
-      `preview URL once the container finishes booting.`,
+      `"${draft.branchName}". Once it boots, the canvas asks this chat to ` +
+      `send the build prompt; tell the user and end the turn instead of polling.`,
   };
 }
 
 export async function sendPendingFirstPrompt(
   designId: string,
   app: DesignFusionApp & { pendingPrompt: string },
-): Promise<string | null> {
+  send: Omit<
+    Parameters<typeof runFusionAgent>[1],
+    "projectId" | "branchName" | "prompt"
+  >,
+  ctx?: Parameters<typeof runFusionAgent>[0]["ctx"],
+): Promise<Awaited<ReturnType<typeof runFusionAgent>> | null> {
   const prompt = app.pendingPrompt;
   const claim = { won: false };
   await mutateDesignData({
@@ -166,15 +179,37 @@ export async function sendPendingFirstPrompt(
   let sent: Awaited<ReturnType<typeof runFusionAgent>>;
   try {
     sent = await runFusionAgent(
-      { designId, kind: "prompt" },
-      { projectId: app.projectId, branchName: app.branchName, prompt },
+      { designId, kind: "prompt", ctx },
+      { ...send, projectId: app.projectId, branchName: app.branchName, prompt },
     );
   } catch (error) {
     await keepForRetry(failureMessage(error));
     throw error;
   }
-  if (!sent.error || sent.timedOut || sent.unconfirmed) return null;
-  const error = failureMessage(sent.error ?? "The first prompt was not sent");
-  await keepForRetry(error);
-  return error;
+  if (sent.error && !sent.timedOut && !sent.unconfirmed)
+    await keepForRetry(failureMessage(sent.error));
+  return sent;
+}
+
+// Surfaced once, server-side, so another tab or a reopen can't repeat it.
+export async function surfaceFirstPrompt(
+  designId: string,
+  firstPrompt: string,
+): Promise<string | null> {
+  const claim = { won: false };
+  await mutateDesignData({
+    designId,
+    mutate: (current) => {
+      const persisted = readFusionApp(current);
+      claim.won = Boolean(
+        persisted?.pendingPrompt && !persisted.firstPromptSurfaced,
+      );
+      return claim.won && persisted
+        ? writeFusionApp(current, { ...persisted, firstPromptSurfaced: true })
+        : current;
+    },
+    isApplied: (current) =>
+      readFusionApp(current)?.firstPromptSurfaced === true,
+  });
+  return claim.won ? firstPrompt : null;
 }

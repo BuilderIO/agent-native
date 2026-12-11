@@ -2480,7 +2480,10 @@ async function createTargetMcpUserCredentials(input: {
     ? (await getOrgDomain(input.orgId))?.trim().toLowerCase() || undefined
     : undefined;
   if ((input.firstPartyMcp || input.runtime) && input.orgId && !orgDomain) {
-    throw new Error("Workspace organization domain is unavailable.");
+    fail("Workspace organization domain is unavailable.", {
+      errorCode: "workspace_organization_domain_unavailable",
+      statusCode: 409,
+    });
   }
   const credentials: TargetMcpCredential[] = [];
   if (getGlobalA2ASecret()) {

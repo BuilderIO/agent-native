@@ -699,7 +699,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
         ]),
       );
       resetAppConfigForTests();
-      database = await createTestPglite();
+      database = await createTestPglite({ reuseEmptyBootstrap: true });
       await database.exec(`
         CREATE TABLE workspace_apps (
           id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT,
@@ -889,7 +889,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
         JSON.stringify([{ id: "clips", name: "Clips", path: "/clips" }]),
       );
       resetAppConfigForTests();
-      database = await createTestPglite();
+      database = await createTestPglite({ reuseEmptyBootstrap: true });
       await database.exec(`
         CREATE TABLE workspace_apps (
           id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT,

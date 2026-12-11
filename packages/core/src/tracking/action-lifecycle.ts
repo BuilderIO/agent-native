@@ -61,6 +61,18 @@ function outputId(result: unknown): string | undefined {
   return undefined;
 }
 
+const FAILURE_CODE_PATTERN = /^(?:[a-z0-9_-]+|[A-Z0-9_-]+|[A-Za-z_-]+)$/;
+
+function failureCode(error: unknown): string | undefined {
+  const code =
+    error && typeof error === "object"
+      ? (error as { errorCode?: unknown }).errorCode
+      : undefined;
+  if (typeof code !== "string" || !code || code === "action_failed")
+    return undefined;
+  return code.length <= 64 && FAILURE_CODE_PATTERN.test(code) ? code : "other";
+}
+
 async function isAppUiCall(ctx: ActionRunContext): Promise<boolean> {
   if (ctx.caller !== "frontend") return false;
   const { getRequestContext } = await import("../server/request-context.js");
@@ -100,13 +112,12 @@ export function wrapRunWithActionTracking(
       }),
       ctx,
     );
+    const privateCall =
+      options.includeOutputId === false ||
+      ctx.omitFromPersistedHistory === true;
     try {
       const result = await run(args, ctx);
-      const id =
-        options.includeOutputId === false ||
-        ctx.omitFromPersistedHistory === true
-          ? undefined
-          : outputId(result);
+      const id = privateCall ? undefined : outputId(result);
       track(
         AGENT_NATIVE_ACTION_EVENTS.completed,
         actionProperties(ctx, kind, {
@@ -121,6 +132,7 @@ export function wrapRunWithActionTracking(
       );
       return result;
     } catch (error) {
+      const code = privateCall ? undefined : failureCode(error);
       track(
         AGENT_NATIVE_ACTION_EVENTS.failed,
         actionProperties(ctx, kind, {
@@ -130,6 +142,7 @@ export function wrapRunWithActionTracking(
           success: false,
           duration_ms: Date.now() - startedAt,
           failure_type: classifyTrackingFailure(error),
+          ...(code ? { failure_code: code } : {}),
         }),
         ctx,
       );

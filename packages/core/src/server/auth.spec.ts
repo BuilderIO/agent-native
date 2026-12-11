@@ -1,6 +1,14 @@
 import crypto from "node:crypto";
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  beforeEach,
+  afterEach,
+} from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import {
@@ -88,6 +96,11 @@ function readAuthPageData(html: string): Record<string, unknown> {
 
 describe("server/auth", () => {
   let originalEnv: NodeJS.ProcessEnv;
+
+  beforeAll(async () => {
+    await import("./auth.js");
+    vi.resetModules();
+  }, 120_000);
 
   beforeEach(() => {
     originalEnv = { ...process.env };
@@ -948,7 +961,12 @@ describe("server/auth", () => {
       expect(landingResponse).toBeInstanceOf(Response);
       expect((landingResponse as Response).status).toBe(200);
       const landingHtml = await (landingResponse as Response).text();
-      expect(landingHtml).toContain("Continue signing in");
+      expect(landingHtml).toContain("Confirm this email link");
+      expect(landingHtml).toMatch(/<style nonce="[^"]+">/);
+      expect(landingHtml).toContain('class="auth-card"');
+      expect(
+        (landingResponse as Response).headers.get("content-security-policy"),
+      ).toContain("style-src 'nonce-");
       expect(landingHtml).toContain('method="post"');
       const landingAction = landingHtml.match(/action="([^"]+)"/)?.[1];
       expect(landingAction).toBeTruthy();
@@ -2552,6 +2570,33 @@ describe("server/auth", () => {
       );
     });
 
+    it("refuses built-in password login when the app supplies getSession", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const getSession = vi.fn(async () => null);
+
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app, { getSession });
+
+      const loginHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/login",
+      )?.[1];
+      expect(loginHandler).toBeTypeOf("function");
+      const event = createJsonPostEvent("/_agent-native/auth/login", {
+        email: "someone@example.com",
+        password: "placeholder-password",
+      });
+
+      expect(await loginHandler(event)).toEqual({
+        error: expect.stringContaining("custom auth provider"),
+      });
+      expect(event.res.status).toBe(501);
+      expect(event.res.headers.get("set-cookie")).toBeNull();
+      expect(getSession).not.toHaveBeenCalled();
+    });
+
     it("reports an unavailable Better Auth instance during logout", async () => {
       vi.stubEnv("NODE_ENV", "production");
       delete process.env.ACCESS_TOKEN;
@@ -3700,7 +3745,7 @@ describe("server/auth", () => {
         expect(response.status).toBe(503);
         const html = await response.text();
         expect(html).toContain("Finish setting up this deployment");
-        expect(html).not.toContain("Continue signing in");
+        expect(html).not.toContain("Confirm this email link");
       });
 
       it("leaves a custom getSession's sign-in page alone", async () => {
@@ -11429,7 +11474,7 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKENS;
       delete process.env.AUTH_DISABLED;
 
-      const database = await createTestPglite();
+      const database = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await database.exec(`
           CREATE TABLE sessions (token TEXT PRIMARY KEY, email TEXT, created_at BIGINT NOT NULL);

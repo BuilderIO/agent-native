@@ -16,7 +16,7 @@ import {
 import { PROVIDER_ENV_VARS } from "../agent/engine/provider-env-vars.js";
 import type { AutomationExecutionIdentity } from "../automations/service.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 const store = vi.hoisted(() => ({
   secrets: new Map<string, string>(),

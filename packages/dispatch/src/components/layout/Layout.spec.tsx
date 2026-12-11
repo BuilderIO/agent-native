@@ -564,6 +564,7 @@ describe("Dispatch NavContent", () => {
     }
     const toggles = vi.fn();
     window.addEventListener("agent-panel:toggle", toggles);
+    workspaceAppNavigation.navigateToWorkspaceApp.mockReturnValue(false);
     try {
       await act(async () => {
         root.render(
@@ -612,6 +613,7 @@ describe("Dispatch NavContent", () => {
       expect(toggles).toHaveBeenCalledTimes(1);
     } finally {
       window.removeEventListener("agent-panel:toggle", toggles);
+      workspaceAppNavigation.navigateToWorkspaceApp.mockReturnValue(true);
     }
   });
 
@@ -3244,7 +3246,7 @@ describe("Dispatch NavContent", () => {
     const sidebarLogo = container.querySelector(
       'a[href="/overview"] svg[data-agent-native-icon], [data-sidebar-header] svg[data-agent-native-icon]',
     );
-    expect(sidebarLogo?.className).toContain("text-primary");
+    expect(sidebarLogo?.className).toContain("text-foreground");
     expect(sidebarLogo?.className).toContain("h-3.5");
     expect(sidebarLogo?.className).toContain("w-6");
     expect(container.textContent).not.toContain("Workspace control plane");

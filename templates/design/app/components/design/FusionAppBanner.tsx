@@ -1,3 +1,4 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
@@ -8,11 +9,9 @@ import {
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { ExclamationTriangleIcon, ReloadIcon } from "@radix-ui/react-icons";
 import { APP_STARTING_MESSAGE } from "@shared/full-app";
-import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef } from "react";
-
-import { useAnStudioEnabled } from "../../lib/an-studio";
 
 const SYNC_POLL_INTERVAL_MS = 8000;
 
@@ -41,37 +40,49 @@ export function FusionAppBanner({
   const syncMutateRef = useRef(syncMutation.mutate);
   syncMutateRef.current = syncMutation.mutate;
   const syncInFlightRef = useRef(false);
-  const anStudioEnabled = useAnStudioEnabled();
-  const pollWake = !anStudioEnabled;
-  const runSync = useCallback(
-    (wake: boolean): void => {
-      if (syncInFlightRef.current) return;
-      syncInFlightRef.current = true;
-      syncMutateRef.current(
-        { designId, wake },
-        {
-          onSettled: () => {
-            syncInFlightRef.current = false;
-          },
+  const runSync = useCallback((): void => {
+    if (syncInFlightRef.current) return;
+    syncInFlightRef.current = true;
+    syncMutateRef.current(
+      { designId },
+      {
+        onSuccess: (result) => {
+          if (
+            result.status !== "ready" ||
+            !("firstPrompt" in result) ||
+            !result.firstPrompt
+          )
+            return;
+          sendToAgentChat({
+            message: result.firstPrompt,
+            context: JSON.stringify({
+              designId,
+              next: "send-builder-message with firstPrompt: true",
+            }),
+            submit: true,
+            openSidebar: true,
+          });
         },
-      );
-    },
-    [designId],
-  );
+        onSettled: () => {
+          syncInFlightRef.current = false;
+        },
+      },
+    );
+  }, [designId]);
   // A container saved as ready may have gone to sleep since: check it once
   // on open. One that is starting is then polled until it is up.
   useEffect(() => {
-    if (canSync) runSync(true);
+    if (canSync) runSync();
   }, [canSync, runSync]);
   useEffect(() => {
     if (!canSync || status !== "building") return;
-    runSync(pollWake);
+    runSync();
     const interval = window.setInterval(() => {
       if (document.hidden) return;
-      runSync(pollWake);
+      runSync();
     }, SYNC_POLL_INTERVAL_MS);
     return () => window.clearInterval(interval);
-  }, [canSync, pollWake, runSync, status]);
+  }, [canSync, runSync, status]);
 
   // A check that failed for this editor (e.g. no Builder access) isn't saved
   // to the app, so it shows only in this editor's banner.
@@ -107,7 +118,7 @@ export function FusionAppBanner({
       <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
         <Callout variant="surface" color="danger">
           <CalloutIcon>
-            <IconAlertTriangle />
+            <ExclamationTriangleIcon />
           </CalloutIcon>
           <CalloutText className="truncate">
             {checkError || statusMessage || t("fusionApp.banner.buildFailed")}
@@ -118,10 +129,12 @@ export function FusionAppBanner({
                 size="sm"
                 variant="outline"
                 loading={syncMutation.isPending}
-                onClick={() => runSync(true)}
+                onClick={() => {
+                  runSync();
+                }}
                 color="gray"
               >
-                <IconRefresh />
+                <ReloadIcon />
                 {t("fusionApp.banner.retry")}
               </Button>
             </CalloutActions>

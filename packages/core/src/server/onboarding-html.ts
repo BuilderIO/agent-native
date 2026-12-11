@@ -69,6 +69,10 @@ import {
 } from "./identity-sso-store.js";
 import { getPublicOAuthOrigin } from "./oauth-public-origin.js";
 import { getWorkspaceGatewayReturnOrigin } from "./oauth-return-url.js";
+import {
+  getChatGptSignInClientId,
+  hasChatGptSignInCredentials,
+} from "./social-sign-in-providers.js";
 function hasGoogleOAuth(): boolean {
   return hasGoogleSignInCredentials();
 }
@@ -1198,6 +1202,8 @@ function serializeAuthPageData(value: unknown): string {
 
 export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   const showGoogle = hasGoogleOAuth();
+  const showChatgpt = hasChatGptSignInCredentials();
+  const chatgptClientId = getChatGptSignInClientId();
   const googleOnly = !!opts.googleOnly;
   const authMode = opts.authMode ?? "password";
   const simplifiedAuth = opts.initialPrompt === true;
@@ -1419,6 +1425,8 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     githubUrl: "https://github.com/BuilderIO/agent-native",
     appName: hasMarketing ? marketing?.appName : undefined,
     showGoogle,
+    showChatgpt,
+    ...(chatgptClientId ? { chatgptClientId } : {}),
     organizationSsoEnabled: getAppConfig().access.sso.enabled,
     signupLegalNotice,
     signupLocalModeNote,
@@ -1716,6 +1724,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   .form.active { display: block; }
   .card.verifying :is(.tabs, .auth-tabs),
   .card.verifying #google-btn,
+  .card.verifying #chatgpt-btn,
   .card.verifying #google-err,
   .card.verifying #auth-divider,
   .card.verifying #identity-sso-entry,
@@ -2021,6 +2030,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   }
   .card.magic-link-complete .subtitle,
   .card.magic-link-complete #google-signin,
+  .card.magic-link-complete #chatgpt-signin,
   .card.magic-link-complete #auth-divider,
   .card.magic-link-complete #auth-tabs,
   .card.magic-link-complete #identity-sso-entry,
@@ -2078,9 +2088,13 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   @media (prefers-reduced-motion: reduce) {
     .animate-spin { animation: none; }
   }
-  .google-signin {
+  .google-signin,
+  .chatgpt-signin {
     position: relative;
     width: 100%;
+  }
+  .google-signin + .chatgpt-signin {
+    margin-top: 0.625rem;
   }
   .google-error { margin-top: 0.5rem; font-size: 0.8125rem; color: #f87171; display: none; }
   .google-error.show { display: block; }

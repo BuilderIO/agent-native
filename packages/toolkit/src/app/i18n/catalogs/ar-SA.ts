@@ -35,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "تعذّر تحميل السياق.",
   "composer.contextLinkRequired": "أدخل رابطًا.",
   "composer.submitFailed": "تعذّر الإرسال. حاول مجددًا.",
+  "composer.buildingDesignChanges": "جارٍ إنشاء تغييرات التصميم",
+  "composer.cancelSend": "إلغاء",
   "composer.attachmentsRemainAfterSubmit":
     "تم إرسال الرسالة، لكن ما زالت هناك مرفقات. أزِلها قبل الإرسال مرة أخرى.",
   "composer.addContext": "إضافة سياق",
@@ -770,7 +772,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "رفض النموذج ملفًا مرفقًا، لذلك لم تُرسل هذه الرسالة إطلاقًا. أزل المرفق وأعد المحاولة — تُقرأ ملفات PDF والنصوص العادية وصور JPEG وPNG وGIF وWebP مباشرةً، أما الصيغ الأخرى فيجب رفعها والإشارة إليها برابط.",
   "errorMessages.invalidAttachment":
-    "رفض مزوّد النموذج هذا المرفق بسبب نوعه أو حجمه. للصور، صدّر نسخة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيق ملف مدعومًا أو الصق النص ذي الصلة، ثم أرفقه مجددًا.",
+    "تعذّر على مزوّد النموذج قراءة هذا المرفق. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
   "errorMessages.noProviderConnected":
     "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > موفّرو الذكاء الاصطناعي، ثم اربط Builder.io أو أضف مفتاح موفّر.",
   "errorMessages.openBuilderSpaceSettings": "فتح إعدادات مساحة Builder",
@@ -1320,7 +1322,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "لم يعد بالإمكان متابعة هذا التشغيل. أرسل رسالة للمتابعة.",
   "errorMessages.invalidAttachmentNamed":
-    "رفض موفّر النموذج {{name}} لأن تنسيقه أو حجمه غير مدعوم. صدّر الصور بحجم أصغر بصيغة PNG أو JPEG أو GIF أو WebP. للمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة ثم أعد المحاولة.",
+    "تعذّر على مزوّد النموذج قراءة {{name}}. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
   "recovery.resendVerificationEmail":
     "إعادة إرسال رسالة التحقق من حساب التطبيق",
   "recovery.sendingVerificationEmail": "جارٍ الإرسال...",
@@ -4335,7 +4337,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "إعادة الربط",
   "googleServices.retry": "إعادة المحاولة",
   "googleServices.loadFailed": "تعذّر التحقق من وصول Google.",
-  "connectAgent.pillLabel": "الاتصال بوكيلك",
+  "connectAgent.pillLabel": "اربط جميع وكلائك",
   "connectAgent.copiedLabel": "تم نسخ المطالبة",
   "connectAgent.copyFailed": "تعذّر نسخ المطالبة",
   "connectAgent.menuItem": "الاتصال بوكيلك",

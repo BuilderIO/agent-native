@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import action from "./update-view-settings.js";
 
 describe("view settings agent input", () => {
+  // oracle-change: showResolvedComments is a new setting the agent can read and change
   it("advertises only current settings while accepting legacy client updates", () => {
     const parameters = action.tool.parameters as {
       properties: Record<string, unknown>;
@@ -13,6 +14,7 @@ describe("view settings agent input", () => {
       "multiplayerCursors",
       "pixelGrid",
       "rulers",
+      "showResolvedComments",
       "snapToPixelGrid",
     ]);
     const legacyPatch = {

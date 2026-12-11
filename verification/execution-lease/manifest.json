@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "4dd622939c63fb1b8c1d92dde52ca0d4e4d5b2cd",
+    "syncCommit": "df15c04f5a5e423a0b779385dbc82a53e460c421",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -163,7 +163,7 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "reapSingleStaleRun",
-        "sha256": "a275bf98c65610718f2fc60ef3ef35ebfbb4de5ae3ae55658e47c8905f967582"
+        "sha256": "c7a314a651c9ab683aaa9031668a452640be7d2fdd1daea05651f06f4de3d6ad"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -188,17 +188,17 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "tryClaimRunSlot",
-        "sha256": "e6126146016be0bd2737352c53137222aab4b3c64235bfb5622d43776ec233da"
+        "sha256": "3c345417a68899f2fac9bdf01528f93d0facb66d87e85a3e7386ce652ed7704f"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "attemptStaleRunRecovery",
-        "sha256": "ad73090034f9876ea38496be86a78ababc80ef43fbbd387af7111305636caa17"
+        "sha256": "e72545f7cd6b3041f6439ab67c973fdccf8982af36d50466e23d6ce95539e150"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "insertRun",
-        "sha256": "22001a58bde6df7e8c22a599cd56f1611b72a603595ed8428321a85d336f13df"
+        "sha256": "034139bc18fed6bec3604bb381141cfede169c4a32351c764acb57c30beb4ea3"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",

@@ -29,6 +29,8 @@ const messages = {
   "composer.contextLoadFailed": "Could not load context.",
   "composer.contextLinkRequired": "Enter a link.",
   "composer.submitFailed": "Could not submit. Try again.",
+  "composer.buildingDesignChanges": "Building design changes",
+  "composer.cancelSend": "Cancel",
   "composer.attachmentsRemainAfterSubmit":
     "The message was sent, but some attachments remain. Remove them before sending again.",
   "composer.addContext": "Add context",
@@ -773,7 +775,7 @@ const messages = {
   "errorMessages.malformedRequestAttachment":
     "The model rejected an attached file, so this message was never sent. Remove the attachment and retry — a PDF, a plain-text file, or a JPEG, PNG, GIF, or WebP image is read directly; other formats have to be uploaded and linked instead.",
   "errorMessages.invalidAttachment":
-    "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+    "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "errorMessages.noProviderConnected":
     "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
   "errorMessages.openBuilderSpaceSettings": "Open Builder space settings",
@@ -1315,7 +1317,7 @@ const messages = {
   "recovery.continueUnavailable":
     "This run can't be continued anymore. Send a message to keep going.",
   "errorMessages.invalidAttachmentNamed":
-    "The model provider rejected {{name}} because its format or size is unsupported. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text, then retry.",
+    "The model provider couldn't read {{name}}. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "recovery.resendVerificationEmail": "Resend app account verification email",
   "recovery.sendingVerificationEmail": "Sending...",
   "recovery.verificationEmailRequested":
@@ -4165,7 +4167,7 @@ const messages = {
   "googleServices.reconnect": "Reconnect",
   "googleServices.retry": "Retry",
   "googleServices.loadFailed": "Couldn't check Google access.",
-  "connectAgent.pillLabel": "Connect to your agent",
+  "connectAgent.pillLabel": "Connect all your agents",
   "connectAgent.copiedLabel": "Copied prompt",
   "connectAgent.copyFailed": "Could not copy prompt",
   "connectAgent.menuItem": "Connect to your agent",

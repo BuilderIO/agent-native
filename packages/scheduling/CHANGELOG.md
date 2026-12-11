@@ -1,5 +1,65 @@
 # @agent-native/scheduling
 
+## 0.4.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/toolkit@0.241.1
+
+## 0.4.14
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [7b3baa8]
+- Updated dependencies [cb86b70]
+- Updated dependencies [4ca645e]
+- Updated dependencies [7b3baa8]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [d680a08]
+- Updated dependencies [dd6b083]
+- Updated dependencies [dd6b083]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [760efbd]
+- Updated dependencies [d77cee5]
+- Updated dependencies
+- Updated dependencies [0f0a321]
+- Updated dependencies [9357270]
+- Updated dependencies [e5f4ea0]
+- Updated dependencies [e376052]
+- Updated dependencies [49cb6a1]
+- Updated dependencies [10fc029]
+- Updated dependencies [1402ffa]
+- Updated dependencies [7d49bf4]
+- Updated dependencies [9357270]
+  - @agent-native/toolkit@0.241.0
+
+## 0.4.13
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8381a40]
+- Updated dependencies
+- Updated dependencies [b306e46]
+  - @agent-native/toolkit@0.240.2
+
+## 0.4.12
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [26dabb9]
+- Updated dependencies [3c67906]
+- Updated dependencies [34a6dc7]
+- Updated dependencies
+  - @agent-native/toolkit@0.240.1
+
 ## 0.4.11
 
 ### Patch Changes
@@ -1514,53 +1574,5 @@
 - Updated dependencies [e74593d]
 - Updated dependencies
   - @agent-native/toolkit@0.19.1
-
-## 0.1.54
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [349ce5c]
-- Updated dependencies [353f95a]
-- Updated dependencies [a1869cc]
-- Updated dependencies [f0fb6c5]
-- Updated dependencies [03711a6]
-  - @agent-native/toolkit@0.19.0
-
-## 0.1.53
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [844fa10]
-- Updated dependencies [4af2889]
-- Updated dependencies
-- Updated dependencies [dcc9f89]
-- Updated dependencies [163dd55]
-- Updated dependencies [5b7a8ea]
-  - @agent-native/toolkit@0.18.0
-
-## 0.1.52
-
-### Patch Changes
-
-- 6621544: Generate `docs/llms-full.txt` in a locale-independent order. The bundle sorted its sections with `localeCompare`, so a full-ICU Node produced a different order than the small-ICU build that generated the committed file — leaving the tracked artifact modified after every `pnpm install`.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.6
-
-## 0.1.51
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-- Updated dependencies [ac1ecfc]
-- Updated dependencies
-- Updated dependencies [5a12f71]
-- Updated dependencies [d2b314b]
-- Updated dependencies [5c96078]
-  - @agent-native/toolkit@0.17.5
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

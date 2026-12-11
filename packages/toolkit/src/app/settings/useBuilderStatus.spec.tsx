@@ -410,6 +410,40 @@ describe("useBuilderStatus", () => {
     expect(container.textContent).toContain("loaded configured fresh");
   });
 
+  it("shares one status read between hooks mounted together", async () => {
+    const pendingResponses: Array<(response: Response) => void> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            pendingResponses.push(resolve);
+          }),
+      ),
+    );
+
+    await act(async () => {
+      root.render(
+        <>
+          <BuilderStatusProbe />
+          <BuilderStatusProbe />
+        </>,
+      );
+      await Promise.resolve();
+    });
+    await flushAfterPaint();
+    expect(pendingResponses).toHaveLength(1);
+
+    await act(async () => {
+      pendingResponses[0]?.(jsonResponse(connectedBuilderStatus));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(
+      container.textContent.match(/loaded configured fresh/g),
+    ).toHaveLength(2);
+  });
+
   it("ignores an older refresh after a newer status request starts", async () => {
     const pendingResponses: Array<(response: Response) => void> = [];
     vi.stubGlobal(
@@ -4667,6 +4701,15 @@ describe("isBuilderConnectComplete", () => {
         null,
       ),
     ).toBe(true);
+  });
+
+  it("keeps an old credential from finishing a pending AN Studio link", () => {
+    expect(
+      isBuilderConnectComplete(
+        { configured: true, anStudioLinkPending: true },
+        null,
+      ),
+    ).toBe(false);
   });
 
   it("finishes a scoped connect only when that grant is newly saved", () => {

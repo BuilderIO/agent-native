@@ -782,24 +782,27 @@ async function createWorkspaceInteractive(
   noteCreateStep("finish");
   finalizeScaffold(targetDir, opts?.inPlace);
 
-  const installSteps = hasPnpm()
-    ? [
-        `  pnpm install`,
-        `  pnpm dev          # starts Dispatch on http://localhost:8092`,
-      ]
-    : [
-        `  # pnpm is required but wasn't found on your PATH. Install it first:`,
-        `  npm install -g pnpm`,
-        ``,
-        `  pnpm install`,
-        `  pnpm dev          # starts Dispatch on http://localhost:8092`,
-      ];
+  const npmNote = npmInvocationNote();
+  const installSteps =
+    npmNote.length > 0 || hasPnpm()
+      ? [
+          `  pnpm install`,
+          `  pnpm dev          # starts Dispatch on http://localhost:8092`,
+        ]
+      : [
+          `  # pnpm is required but wasn't found on your PATH. Install it first:`,
+          `  npm install -g pnpm`,
+          ``,
+          `  pnpm install`,
+          `  pnpm dev          # starts Dispatch on http://localhost:8092`,
+        ];
 
   clack.outro(
     [
       `Workspace ready · ${templates.length} app${templates.length === 1 ? "" : "s"}`,
       `Path: ${opts?.inPlace ? process.cwd() : path.resolve(targetDir)}`,
       `Apps: ${scaffoldedApps.map(titleCase).join(", ")}`,
+      ...npmNote,
       "Next:",
       `  cd ${opts?.inPlace ? "." : name}`,
       ...installSteps,
@@ -820,6 +823,12 @@ function workspaceAppNameForTemplateSelection(templateName: string): string {
   if (!appName) appName = "app";
   if (!/^[a-z]/.test(appName)) appName = `app-${appName}`;
   return appName;
+}
+
+function npmInvocationNote(): string[] {
+  return process.env.npm_config_user_agent?.startsWith("npm/")
+    ? ["This project uses pnpm: run `corepack enable`, then `pnpm install`."]
+    : [];
 }
 
 function hasPnpm(): boolean {
@@ -1017,6 +1026,7 @@ async function addSelectedAppsToWorkspace(
       `Added ${templates.length} app${templates.length === 1 ? "" : "s"} to ${path.resolve(workspace.workspaceRoot)}:`,
       ...templates.map((template) => `  · ${template}`),
       "",
+      ...npmInvocationNote(),
       "Next steps:",
       "  pnpm install",
       "  pnpm dev",
@@ -1140,6 +1150,7 @@ async function scaffoldOneAppIntoWorkspace(
       [
         `Added apps/${appName} to ${path.resolve(workspace.workspaceRoot)}.`,
         ``,
+        ...npmInvocationNote(),
         `  pnpm install`,
         `  pnpm dev`,
         ``,
@@ -1246,6 +1257,7 @@ async function createStandaloneApp(
         "Headless app ready",
         `Path: ${projectPath}`,
         "Included: Headless",
+        ...npmInvocationNote(),
         "Next:",
         "",
         `  cd ${changeDirectory}`,
@@ -1260,6 +1272,7 @@ async function createStandaloneApp(
         "Standalone app ready",
         `Path: ${projectPath}`,
         `Included: ${includedApp}`,
+        ...npmInvocationNote(),
         "Next:",
         "",
         `  cd ${changeDirectory}`,
@@ -1564,7 +1577,7 @@ function isLocalWorkspaceTemplate(
   if (!fs.existsSync(registry)) return false;
   const data = JSON.parse(fs.readFileSync(registry, "utf8"));
   if (
-    !Array.isArray(data.templates) ||
+    !Array.isArray(data?.templates) ||
     !data.templates.every((entry: unknown) => typeof entry === "string")
   ) {
     throw new Error(`Invalid local template registry: ${registry}`);

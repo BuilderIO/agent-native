@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "无法加载上下文。",
   "composer.contextLinkRequired": "请输入链接。",
   "composer.submitFailed": "无法提交。请重试。",
+  "composer.buildingDesignChanges": "正在构建设计更改",
+  "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "消息已发送，但仍有附件。请先移除附件再发送下一条消息。",
   "composer.addContext": "添加上下文",
@@ -724,7 +726,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "模型拒绝了一个附加文件，因此该消息未发送。请移除附件后重试：PDF、纯文本文件以及 JPEG、PNG、GIF、WebP 图片可直接读取；其他格式需要先上传再以链接形式引用。",
   "errorMessages.invalidAttachment":
-    "模型提供商因附件格式或大小不受支持而拒绝了该附件。图片请导出为更小的 PNG、JPEG、GIF 或 WebP；文档请使用受支持的文件格式，或粘贴相关文本，然后重新附加。",
+    "模型提供商无法读取此附件。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",
   "errorMessages.noProviderConnected":
     "尚未连接 LLM 提供商。打开设置 > 智能体 > AI 提供商，然后连接 Builder.io 或添加提供商密钥。",
   "errorMessages.openBuilderSpaceSettings": "打开 Builder 空间设置",
@@ -1228,7 +1230,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "复制失败",
   "recovery.continueUnavailable": "此运行已无法继续。发送消息以继续。",
   "errorMessages.invalidAttachmentNamed":
-    "模型提供商拒绝了 {{name}}，因为其格式或大小不受支持。图像请导出为更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本后重试。",
+    "模型提供商无法读取 {{name}}。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",
   "recovery.resendVerificationEmail": "重新发送应用账户验证邮件",
   "recovery.sendingVerificationEmail": "正在发送...",
   "recovery.verificationEmailRequested":
@@ -3810,7 +3812,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新连接",
   "googleServices.retry": "重试",
   "googleServices.loadFailed": "无法检查 Google 访问权限。",
-  "connectAgent.pillLabel": "连接到你的代理",
+  "connectAgent.pillLabel": "连接你的所有代理",
   "connectAgent.copiedLabel": "已复制提示词",
   "connectAgent.copyFailed": "无法复制提示词",
   "connectAgent.menuItem": "连接到你的代理",

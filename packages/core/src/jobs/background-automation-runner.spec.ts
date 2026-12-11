@@ -18,7 +18,7 @@ import {
   RUNTIME_PAUSE_AFTER,
 } from "./automation-outcome.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();
@@ -113,6 +113,8 @@ vi.mock("../chat-threads/store.js", () => ({
   claimSteeredQueuedMessages: async () => [],
   deferSteeredQueuedMessages: async () => undefined,
 }));
+
+import { resolveOwnerEngineApiKey } from "../agent/production-agent.js";
 
 vi.mock("../agent/production-agent.js", async (importOriginal) => ({
   filterActionsByAllowedNames: (
@@ -3424,8 +3426,6 @@ describe("runBackgroundAutomation — preconditions fail before any thread or ru
       await seedOrg([["bob@agent-native.test", "owner"]]);
       const { ensureTable } = await import("./run-history.js");
       await ensureTable();
-      const { resolveOwnerEngineApiKey } =
-        await import("../agent/production-agent.js");
       const { runAgentLoopDirectWithSoftTimeout } =
         await import("../agent/run-loop-with-resume.js");
       const name = `recipient-denied-${deniedAt}-${transient}-${nonError}-${accountUntracked}`;
@@ -3558,8 +3558,6 @@ describe("runBackgroundAutomation — preconditions fail before any thread or ru
       await seedOrg([["bob@agent-native.test", "owner"]]);
       const history = await import("./run-history.js");
       await history.ensureTable();
-      const { resolveOwnerEngineApiKey } =
-        await import("../agent/production-agent.js");
       const { runAgentLoopDirectWithSoftTimeout } =
         await import("../agent/run-loop-with-resume.js");
       const name = `recipient-denied-history-${failedWrite}`;

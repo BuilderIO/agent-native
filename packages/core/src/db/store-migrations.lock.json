@@ -157,6 +157,10 @@
     {
       "name": "thread-projection-retry-order-backfill-repair",
       "checksum": null
+    },
+    {
+      "name": "effective-model",
+      "checksum": "83e257c5538bfce2"
     }
   ],
   "agent_team_run_queue": [
@@ -614,6 +618,12 @@
     },
     {
       "name": "extension-indexes-and-tables",
+      "checksum": null
+    }
+  ],
+  "framework_cache": [
+    {
+      "name": "baseline",
       "checksum": null
     }
   ],

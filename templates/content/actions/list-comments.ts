@@ -7,6 +7,7 @@ import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { commentActorKind } from "../server/lib/comment-submission-source.js";
 import {
   commentImageAgentLinks,
   readsWithoutSessionCookie,
@@ -105,11 +106,7 @@ export default defineAction({
       submission_source: row.submissionSource,
       submission_run_id: row.submissionRunId,
       submission_thread_id: row.submissionThreadId,
-      actor_kind:
-        row.actorKind ??
-        (row.submissionSource === "agent" || row.submissionSource === "mcp"
-          ? "agent"
-          : "human"),
+      actor_kind: commentActorKind(row),
       author_model: row.authorModel,
       author_effort: row.authorEffort,
       author_client: row.authorClient,
