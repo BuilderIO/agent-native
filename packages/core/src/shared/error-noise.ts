@@ -97,6 +97,11 @@ const THIRD_PARTY_HOST_RE =
 // foreign to each other.
 const FIRST_PARTY_FAMILY_RE = /(?:^|\.)(?:agent-native\.com|builder\.io)$/i;
 const AMPLITUDE_HOST_RE = /\b(?:api2?|cdn|regionconfig)\.amplitude\.com\b/i;
+const VECTOR_NETWORK_HOST_RE =
+  /(?:^|[^a-z0-9.-])api\.vector\.co(?:$|[^a-z0-9.-])/i;
+const VECTOR_PIXEL_FRAME_RE =
+  /^https?:\/\/(?:[^/]+\.)?vector\.co\/pixel\.js(?:$|[?#])/i;
+const VECTOR_VISITOR_ID_FUNCTION_RE = /\bgetOrCreateVisitorId\b/i;
 
 // Our own fetch/XHR patches (Sentry wrap, db-sync, session replay). They sit
 // between the failing native call and the code that issued it, so they are the
@@ -551,7 +556,16 @@ const RULES: readonly NoiseRule[] = [
   {
     reason: "third-party-origin",
     surfaces: BROWSER,
-    test: ({ origin }) => origin.thirdParty > 0 && origin.firstParty === 0,
+    test: ({ origin, isNetworkFailure, value, frames }) =>
+      origin.thirdParty > 0 &&
+      (origin.firstParty === 0 ||
+        (isNetworkFailure &&
+          VECTOR_NETWORK_HOST_RE.test(value) &&
+          frames.some(
+            (frame) =>
+              VECTOR_PIXEL_FRAME_RE.test(frame.filename ?? "") &&
+              VECTOR_VISITOR_ID_FUNCTION_RE.test(frame.function ?? ""),
+          ))),
   },
   {
     reason: "amplitude-network",
