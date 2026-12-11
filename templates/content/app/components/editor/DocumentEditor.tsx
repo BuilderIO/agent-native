@@ -3559,10 +3559,7 @@ function PageEditorSessionBody({
   const privateImageUploads = !isLocalFileDocument && !isGitHubSourceDocument;
   useConvertPageToLiveCopyOnOpen(
     documentId,
-    backfillLiveCopy &&
-      canEdit &&
-      !isLocalFileDocument &&
-      !isGitHubSourceDocument,
+    backfillLiveCopy && canEdit && !isLocalFileDocument,
   );
   const canComment =
     !mcpDirectoryWidgetReadOnly &&

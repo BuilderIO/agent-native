@@ -786,10 +786,15 @@ export function useEditorModes({
       activeFile,
     });
   }, [activeFile, design?.title, id]);
+  // A captured copy is a snapshot of the running app, not another app to run.
+  const interactPickerScreens = useMemo(() => {
+    const copyIds = new Set(capturedFrames.map((frame) => frame.id));
+    return overviewScreens.filter((screen) => !copyIds.has(screen.id));
+  }, [capturedFrames, overviewScreens]);
   const interactControls = useInteractControls({
     active: responsiveInteractActive,
     activeScreenId: activeFile?.id ?? null,
-    screens: overviewScreens,
+    screens: interactPickerScreens,
     interactTheme,
     setInteractTheme,
     requestDarkStyles,
