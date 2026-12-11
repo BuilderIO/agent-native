@@ -5229,6 +5229,7 @@ function SuggestionThreadView({
     ],
   };
   const error = comments.error ?? reply.error;
+  const decidable = canDecide && suggestion.status === "pending";
   return (
     <div
       ref={focusTarget}
@@ -5356,8 +5357,9 @@ function SuggestionThreadView({
           comments.data?.discussion && root ? (
             <CommentQuietActions
               overlay={
+                decidable &&
                 commentId === thread.comments[0]?.id &&
-                surface !== "panel" &&
+                surface === "rail" &&
                 !compact
               }
             >
@@ -5437,7 +5439,7 @@ function SuggestionThreadView({
           </>
         }
         threadActions={
-          canDecide && suggestion.status === "pending" ? (
+          decidable ? (
             <SuggestionDecisionButtons
               disabled={deciding}
               acceptDisabled={acceptDisabled || unplaceable}

@@ -207,10 +207,10 @@ export const CommentIconButton = forwardRef<
 });
 
 export function CommentQuietActions({
-  overlay = true,
+  overlay,
   children,
 }: {
-  overlay?: boolean;
+  overlay: boolean;
   children: ReactNode;
 }) {
   return (
@@ -218,7 +218,7 @@ export function CommentQuietActions({
       className={cn(
         "order-first flex items-center gap-0.5",
         overlay &&
-          "absolute end-full top-0 h-7 group-hover/comment:bg-popover group-focus-within/comment:bg-popover group-focus-within/comment:*:opacity-100 has-[[data-state=open]]:bg-popover has-[[data-state=open]]:*:opacity-100 max-md:static pointer-coarse:static",
+          "absolute isolate end-full top-0 me-0.5 h-7 before:pointer-events-none before:absolute before:inset-y-0 before:end-full before:-z-10 before:w-4 before:bg-inherit before:mask-l-from-0% rtl:before:-scale-x-100 group-hover/comment:bg-popover group-focus-within/comment:bg-popover group-focus-within/comment:*:opacity-100 has-[[data-state=open]]:bg-popover has-[[data-state=open]]:*:opacity-100 max-md:static max-md:before:hidden pointer-coarse:static pointer-coarse:before:hidden",
       )}
       data-comment-quiet-actions
     >

@@ -152,7 +152,7 @@ describe("comment header in a 320px column", () => {
           actions={
             <>
               <button type="button">Resolve</button>
-              <CommentQuietActions>
+              <CommentQuietActions overlay>
                 <button type="button">React</button>
               </CommentQuietActions>
             </>

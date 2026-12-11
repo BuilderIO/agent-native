@@ -658,7 +658,9 @@ export function CommentEntry({
         (!feedLayout && addReaction) || menu || headerActions ? (
           <>
             {reactionIsQuiet && addReaction ? (
-              <CommentQuietActions>{addReaction}</CommentQuietActions>
+              <CommentQuietActions overlay={!!(menu || headerActions)}>
+                {addReaction}
+              </CommentQuietActions>
             ) : null}
             {revealActions === "hover" ? addReaction : null}
             {menu}

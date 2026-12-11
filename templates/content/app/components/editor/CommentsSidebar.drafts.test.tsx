@@ -924,12 +924,13 @@ function pendingSuggestion(id: string) {
 }
 
 it.each([
-  ["inline", false, true],
-  ["inline", true, false],
-  ["history", false, false],
+  { presentation: "inline", compact: false, decidable: true, overlays: true },
+  { presentation: "inline", compact: false, decidable: false, overlays: false },
+  { presentation: "inline", compact: true, decidable: true, overlays: false },
+  { presentation: "history", compact: false, decidable: true, overlays: false },
 ] as const)(
-  "draws a suggestion's reactions and menu before its Accept, in the %s presentation with compact %s",
-  async (presentation, compact, overlays) => {
+  "draws a suggestion's reactions and menu before its Accept ($presentation, compact $compact, decidable $decidable)",
+  async ({ presentation, compact, decidable, overlays }) => {
     const suggestion = pendingSuggestion("pending-pointer-decision");
     const container = document.createElement("div");
     document.body.append(container);
@@ -944,7 +945,7 @@ it.each([
           presentation={presentation}
           compact={compact}
           canComment
-          canDecideSuggestions
+          canDecideSuggestions={decidable}
           onDecideSuggestion={vi.fn()}
           forceVisible
         />
