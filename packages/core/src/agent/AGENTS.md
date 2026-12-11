@@ -76,7 +76,7 @@ Each should come from `resolveRunContext` instead.
 
 Also still on the request path: after every run, `cleanupOldRuns`
 (`run-manager.ts`) and `runAutomatedEvals` (via the trace flush) run, and
-their statements land on the next turn's connection.
+in profiling their statements overlapped the next turn.
 
 ## Request types the handler branches on
 
