@@ -2217,7 +2217,7 @@ const messages = {
     flowSavingHistory: "Saving to history…",
     flowPasted: "Pasted",
     flowCopied: "Copied to clipboard",
-    flowAlsoOnClipboard: "Also copied to your clipboard in case the paste missed",
+    flowAlsoOnClipboard: "Also copied to your clipboard",
     flowPastedHistoryFailed: "Pasted, but history wasn’t saved",
     flowCopiedHistoryFailed: "Copied, but history wasn’t saved",
     flowHistoryNotSaved: "Dictation history wasn’t saved",

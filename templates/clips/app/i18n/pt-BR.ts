@@ -2281,7 +2281,7 @@ const messages = {
     flowSavingHistory: "Salvando no histórico…",
     flowPasted: "Colado",
     flowCopied: "Copiado para a área de transferência",
-    flowAlsoOnClipboard: "Também copiado para a área de transferência, caso a colagem tenha falhado",
+    flowAlsoOnClipboard: "Também copiado para a área de transferência",
     flowPastedHistoryFailed: "Colado, mas não salvo no histórico",
     flowCopiedHistoryFailed: "Copiado, mas não salvo no histórico",
     flowHistoryNotSaved: "O ditado não foi salvo no histórico",
