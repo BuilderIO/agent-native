@@ -795,8 +795,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
           },
           function () {
             pending.delete(nodeId);
-            if (settled) scheduleLivePatchApply();
-            else unavailable?.add(nodeId);
+            if (!settled) unavailable?.add(nodeId);
           },
         ),
       );

@@ -2765,8 +2765,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
             },
             function() {
               pending.delete(nodeId);
-              if (settled) scheduleLivePatchApply();
-              else unavailable?.add(nodeId);
+              if (!settled) unavailable?.add(nodeId);
             }
           )
         );
