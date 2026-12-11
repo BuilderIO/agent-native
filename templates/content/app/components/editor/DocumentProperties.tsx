@@ -580,7 +580,10 @@ export function displayValue(
   if (type === "multi_select" && Array.isArray(value)) {
     if (value.length === 0)
       return <span className="text-muted-foreground/70">{empty}</span>;
-    if (presentation === "compact" && displayOptions.optionsRoom !== undefined) {
+    if (
+      presentation === "compact" &&
+      displayOptions.optionsRoom !== undefined
+    ) {
       return (
         <CountedOptionPills
           options={value

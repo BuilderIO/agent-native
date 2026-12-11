@@ -53,8 +53,7 @@ function renderCell(
 }
 
 const all = channels("blog", "newsletter", "social");
-const allWidth =
-  chip("Blog") + GAP + chip("Newsletter") + GAP + chip("Social");
+const allWidth = chip("Blog") + GAP + chip("Newsletter") + GAP + chip("Social");
 
 afterEach(() => {
   vi.restoreAllMocks();
