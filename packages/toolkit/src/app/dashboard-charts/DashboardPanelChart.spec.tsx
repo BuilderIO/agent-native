@@ -412,6 +412,59 @@ describe("DashboardPanelChart", () => {
     expect(container.textContent).toContain("/docs");
   });
 
+  it.each(["text", "link", "number"] as const)(
+    "pins a table's first visible column when it holds a %s",
+    async (format) => {
+      await render(
+        <DashboardPanelChart
+          panel={panel("table", {
+            columns: [
+              { key: "id", hidden: true },
+              { key: "label", format, width: 280 },
+              { key: "views" },
+              { key: "signups" },
+            ],
+          })}
+          rows={[
+            { id: 1, label: 41, views: 30, signups: 2 },
+            { id: 2, label: 42, views: 12, signups: 1 },
+          ]}
+        />,
+      );
+      const placement = ["sticky", "start-0", "z-1", "z-2", "z-3"];
+      const rows = [...container.querySelectorAll("tr")].map((row) =>
+        [...row.children].map(({ classList }) =>
+          placement.filter((name) => classList.contains(name)).join(" "),
+        ),
+      );
+      expect(rows).toEqual([
+        ["sticky start-0 z-3", "sticky z-2", "sticky z-2"],
+        ["sticky start-0 z-1", "", ""],
+        ["sticky start-0 z-1", "", ""],
+      ]);
+    },
+  );
+
+  it("marks a table while it is scrolled sideways", async () => {
+    await render(
+      <DashboardPanelChart
+        panel={panel("table")}
+        rows={[{ path: "/pricing", views: 30 }]}
+      />,
+    );
+    const box = container.querySelector("table")?.parentElement;
+    const scrollTo = (left: number) =>
+      act(() => {
+        if (box) box.scrollLeft = left;
+        box?.dispatchEvent(new Event("scroll"));
+      });
+    expect(box?.hasAttribute("data-scrolled")).toBe(false);
+    scrollTo(40);
+    expect(box?.hasAttribute("data-scrolled")).toBe(true);
+    scrollTo(0);
+    expect(box?.hasAttribute("data-scrolled")).toBe(false);
+  });
+
   it("links session cells to replays only when the app turns them on", async () => {
     const rows = [{ session_id: "s-1", views: 3 }];
     await render(<DashboardPanelChart panel={panel("table")} rows={rows} />);

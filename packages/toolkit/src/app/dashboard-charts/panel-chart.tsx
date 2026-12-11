@@ -1987,8 +1987,13 @@ export function tableFillColumn(
 const MIN_TABLE_COLUMN_WIDTH = 48;
 const MIN_FILL_COLUMN_WIDTH = 96;
 const TABLE_HEAD_CELL_CLASS =
-  "sticky top-0 z-1 h-9 whitespace-nowrap border-b border-border bg-card align-middle text-xs font-medium text-muted-foreground";
+  "sticky top-0 z-2 h-9 whitespace-nowrap border-b border-border bg-card align-middle text-xs font-medium text-muted-foreground";
 const TABLE_BODY_CELL_CLASS = "h-10 px-3 whitespace-nowrap";
+const PINNED_CELL_CLASS =
+  "sticky start-0 after:pointer-events-none after:absolute after:inset-y-0 after:end-0 after:w-px after:bg-border after:opacity-0 group-data-scrolled/table:after:opacity-100";
+const PINNED_HEAD_CELL_CLASS = `${PINNED_CELL_CLASS} z-3`;
+const PINNED_BODY_CELL_CLASS = `${PINNED_CELL_CLASS} z-1 bg-inherit bg-linear-to-r from-card to-card before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:bg-inherit`;
+const PINNED_COLUMN_MAX_WIDTH = "max(50cqi, 100cqi - 20rem)";
 // Other text columns stop at this width and end in an ellipsis.
 const TABLE_TEXT_MAX_WIDTH_CLASS = "max-w-80";
 const COLUMN_DRAG_MIME = "application/x-analytics-table-column";
@@ -1996,10 +2001,10 @@ const COLUMN_DRAG_MIME = "application/x-analytics-table-column";
 // A set width must also be the cell's max-width: with max-width 0 Chrome
 // resolves the preferred width to 0 and the column collapses to its padding.
 function sizedColumnClass(col: TableColumnConfig): string {
-  return col.width ? " overflow-hidden text-ellipsis" : "";
+  return col.width ? "overflow-hidden text-ellipsis" : "";
 }
 
-function sizedColumnStyle(width: number | undefined) {
+function sizedColumnStyle(width: number | string | undefined) {
   return width ? { width, maxWidth: width } : undefined;
 }
 
@@ -2213,6 +2218,7 @@ export function TableRenderer({
           TABLE_HEAD_CELL_CLASS,
           "px-3",
           numberColumns.has(col.key) ? "text-right" : "text-left",
+          col.key === pinnedKey && PINNED_HEAD_CELL_CLASS,
           // No `relative` for the resize handle: the sticky header already
           // anchors it, and twMerge would drop `sticky` for it.
           sortable && "cursor-pointer select-none hover:text-foreground",
@@ -2393,6 +2399,7 @@ export function TableRenderer({
   const page = Math.min(requestedPage, Math.max(pageCount - 1, 0));
   const displayRows = sortedRows.slice(page * pageSize, (page + 1) * pageSize);
 
+  const pinnedKey = columns[0]?.key;
   const fillKey = tableFillColumn(columns, numberColumns);
   // The fill column's max-width of 0 drops its content from the table's
   // minimum width, so it takes only the spare width; a width set on it (saved
@@ -2403,14 +2410,25 @@ export function TableRenderer({
     width: number | undefined,
     part: "head" | "body",
   ): CSSProperties => {
+    const maxWidth = key === pinnedKey ? PINNED_COLUMN_MAX_WIDTH : undefined;
+    const capped = (size: number) =>
+      maxWidth ? `min(${size}px, ${maxWidth})` : size;
     if (key === fillKey) {
-      const minWidth = Math.max(width ?? 0, MIN_FILL_COLUMN_WIDTH);
-      return part === "head" ? { minWidth } : { maxWidth: 0, minWidth };
+      const minWidth = capped(Math.max(width ?? 0, MIN_FILL_COLUMN_WIDTH));
+      return part === "head"
+        ? { maxWidth, minWidth }
+        : { maxWidth: 0, minWidth };
     }
-    return sizedColumnStyle(width) ?? { width: 1 };
+    return sizedColumnStyle(width && capped(width)) ?? { width: 1, maxWidth };
   };
   const bodyCellStyle = (col: TableColumnConfig) =>
     columnStyle(col.key, col.width, "body");
+  const bodyCellClass = (col: TableColumnConfig) =>
+    cn(
+      TABLE_BODY_CELL_CLASS,
+      sizedColumnClass(col),
+      col.key === pinnedKey && PINNED_BODY_CELL_CLASS,
+    );
   const textSpanClass = (col: TableColumnConfig) =>
     cn(
       "block truncate",
@@ -2489,7 +2507,13 @@ export function TableRenderer({
   return (
     <div className="space-y-1">
       <div
-        className={`relative overflow-auto ${TABLE_SCROLL_MAX_HEIGHT_CLASS}`}
+        className={`group/table @container relative isolate overflow-auto ${TABLE_SCROLL_MAX_HEIGHT_CLASS}`}
+        onScroll={({ currentTarget }) =>
+          currentTarget.toggleAttribute(
+            "data-scrolled",
+            currentTarget.scrollLeft !== 0,
+          )
+        }
       >
         {/* Separate borders keep the sticky header's bottom border in place
             while rows scroll under it. */}
@@ -2593,7 +2617,7 @@ export function TableRenderer({
                     return (
                       <td
                         key={col.key}
-                        className={`${TABLE_BODY_CELL_CLASS}${sizedColumnClass(col)}`}
+                        className={bodyCellClass(col)}
                         style={bodyCellStyle(col)}
                       >
                         {safeHref ? (
@@ -2645,9 +2669,8 @@ export function TableRenderer({
                     <td
                       key={col.key}
                       className={cn(
-                        TABLE_BODY_CELL_CLASS,
+                        bodyCellClass(col),
                         numeric && "text-right tabular-nums",
-                        sizedColumnClass(col),
                       )}
                       style={bodyCellStyle(col)}
                     >
