@@ -449,9 +449,10 @@ export function createProviderApiRequestAction<
             "createProviderApiRequestAction requires appId when stageAs is used.",
           );
         }
+        const credentialContext = getCredentialContext();
         const ownerEmail = options.getOwnerEmail
           ? options.getOwnerEmail()
-          : (getCredentialContext()?.userEmail ?? null);
+          : (credentialContext?.userEmail ?? null);
         if (!ownerEmail) {
           throw new Error("No authenticated context for provider API staging.");
         }
@@ -459,6 +460,7 @@ export function createProviderApiRequestAction<
           return await stagingExecuteRequest(args, runtime.executeRequest, {
             appId: options.appId,
             ownerEmail,
+            orgId: credentialContext?.orgId ?? null,
           });
         } catch (error) {
           rethrowStagingError(error);

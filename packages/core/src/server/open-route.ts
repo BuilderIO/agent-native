@@ -1,7 +1,14 @@
 import type { H3Event } from "h3";
-import { defineEventHandler, getHeader, getMethod } from "h3";
+import { createError, defineEventHandler, getHeader, getMethod } from "h3";
 
+import { appStateSessionIdForUser } from "../application-state/script-helpers.js";
 import { appStatePut, appStateGet } from "../application-state/store.js";
+import {
+  getOrgContext,
+  getOrgScopeResolutionError,
+  hasForbiddenOrgScope,
+  hasOrgScopeResolutionUnavailable,
+} from "../org/context.js";
 import {
   AGENT_SIDEBAR_QUERY_PARAM,
   withCollapsedAgentSidebarParam,
@@ -223,11 +230,31 @@ export function createOpenRouteHandler(options: OpenRouteOptions = {}) {
     // A HEAD response loads no page that could take the command.
     if (session?.email && method === "GET") {
       try {
+        const orgContext = await getOrgContext(event);
+        if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
+          throw createError({
+            statusCode: 403,
+            statusMessage: "Workspace membership required",
+          });
+        }
+        if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
+          throw (
+            getOrgScopeResolutionError(event) ??
+            createError({
+              statusCode: 503,
+              statusMessage: "Organization scope is unavailable. Please retry.",
+            })
+          );
+        }
+        const sessionId = appStateSessionIdForUser(
+          session.email,
+          orgContext.orgId ?? null,
+        );
         // Tabs read only their own `navigate:<tabId>` row, and the tab this
         // link opens doesn't exist yet. Pick its ID here and hand it over on
         // the redirect; the page adopts it as its tab ID.
         const tabId = crypto.randomUUID();
-        await appStatePut(session.email, `navigate:${tabId}`, navPayload, {
+        await appStatePut(sessionId, `navigate:${tabId}`, navPayload, {
           requestSource: "deep-link",
         });
         target = appendSearchParams(
@@ -253,9 +280,9 @@ export function createOpenRouteHandler(options: OpenRouteOptions = {}) {
                 !!draft.replyToThreadId;
               const existing = hasContent
                 ? null
-                : await appStateGet(session.email, composeKey);
+                : await appStateGet(sessionId, composeKey);
               if (hasContent || !existing) {
-                await appStatePut(session.email, composeKey, draft, {
+                await appStatePut(sessionId, composeKey, draft, {
                   requestSource: "deep-link",
                 });
               }

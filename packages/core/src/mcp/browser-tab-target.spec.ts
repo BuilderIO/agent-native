@@ -17,6 +17,7 @@ vi.mock("../application-state/last-used-tab.js", () => ({
 }));
 vi.mock("../server/request-context.js", () => ({
   getRequestUserEmail: () => userEmail,
+  getRequestOrgId: () => undefined,
 }));
 
 const NOW = 1_800_000_000_000;

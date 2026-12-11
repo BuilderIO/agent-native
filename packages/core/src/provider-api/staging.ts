@@ -92,6 +92,7 @@ export type ProviderApiExecutor = (
 export interface StagingRuntimeContext {
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
 }
 
 function getAtPath(obj: unknown, path: string): unknown {
@@ -211,6 +212,7 @@ export async function stagingExecuteRequest(
   const datasetId = stagedDatasetId({
     appId: ctx.appId,
     ownerEmail: ctx.ownerEmail,
+    orgId: ctx.orgId,
     name: datasetName,
   });
 
@@ -352,10 +354,12 @@ export async function stagingExecuteRequest(
     supersedes: legacyStagedDatasetId({
       appId: ctx.appId,
       ownerEmail: ctx.ownerEmail,
+      orgId: ctx.orgId,
       name: datasetName,
     }),
     appId: ctx.appId,
     ownerEmail: ctx.ownerEmail,
+    orgId: ctx.orgId,
     name: datasetName,
     rows: allRows,
     columns,

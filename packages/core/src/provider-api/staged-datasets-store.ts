@@ -18,6 +18,13 @@ export const STAGED_DATASET_MAX_AGE_MS = 14 * DAY_MS;
 const INSERT_BATCH_ROWS = 500;
 const INSERT_BATCH_BYTES = 1024 * 1024;
 
+export const STAGED_DATASET_LEGACY_SCOPE = "__legacy__";
+export const STAGED_DATASET_PERSONAL_SCOPE = "__personal__";
+
+function stagedDatasetScope(orgId: string | null | undefined): string {
+  return orgId ? orgId : STAGED_DATASET_PERSONAL_SCOPE;
+}
+
 export const stagedDatasetsStore = defineStore({
   id: "staged_datasets",
   migrations: [
@@ -30,6 +37,7 @@ export const stagedDatasetsStore = defineStore({
             id TEXT NOT NULL,
             app_id TEXT NOT NULL,
             owner_email TEXT NOT NULL,
+            org_id TEXT NOT NULL DEFAULT '__legacy__',
             name TEXT NOT NULL,
             columns TEXT NOT NULL,
             row_count ${integerType} NOT NULL DEFAULT 0,
@@ -54,6 +62,11 @@ export const stagedDatasetsStore = defineStore({
           "staged_datasets",
           "byte_size_utf8_updated_at",
           `ALTER TABLE staged_datasets ADD COLUMN IF NOT EXISTS byte_size_utf8_updated_at ${integerType}`,
+        );
+        await ensureColumnExists(
+          "staged_datasets",
+          "org_id",
+          `ALTER TABLE staged_datasets ADD COLUMN IF NOT EXISTS org_id TEXT NOT NULL DEFAULT '${STAGED_DATASET_LEGACY_SCOPE}'`,
         );
       },
     },
@@ -107,6 +120,24 @@ export const stagedDatasetsStore = defineStore({
         );
       },
     },
+    {
+      name: "org-scope-indexes",
+      run: async () => {
+        await ensureIndexExists(
+          "staged_datasets_scope_v2_idx",
+          `CREATE INDEX IF NOT EXISTS staged_datasets_scope_v2_idx ON staged_datasets (app_id, org_id, owner_email)`,
+        );
+        await ensureIndexExists(
+          "staged_datasets_scope_name_v2_idx",
+          `CREATE INDEX IF NOT EXISTS staged_datasets_scope_name_v2_idx ON staged_datasets (app_id, org_id, owner_email, name)`,
+        );
+      },
+    },
+    {
+      name: "org-scope-backfill-legacy",
+      kind: "data",
+      sql: `UPDATE staged_datasets SET org_id = '${STAGED_DATASET_LEGACY_SCOPE}' WHERE org_id IS NULL`,
+    },
   ],
 });
 
@@ -118,6 +149,7 @@ export interface StagedDatasetMeta {
   id: string;
   appId: string;
   ownerEmail: string;
+  orgId: string | null;
   name: string;
   columns: string[];
   rowCount: number;
@@ -175,6 +207,7 @@ export interface UpsertDatasetOptions {
   id: string;
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
   name: string;
   rows: Record<string, unknown>[];
   columns: string[];
@@ -207,10 +240,18 @@ function generateId(): string {
 export function stagedDatasetId(scope: {
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
   name: string;
 }): string {
   const digest = createHash("sha256")
-    .update(JSON.stringify([scope.appId, scope.ownerEmail, scope.name]))
+    .update(
+      JSON.stringify([
+        scope.appId,
+        scope.ownerEmail,
+        stagedDatasetScope(scope.orgId),
+        scope.name,
+      ]),
+    )
     .digest("hex")
     .slice(0, 16);
   const label = scope.name.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 48);
@@ -221,6 +262,7 @@ export function stagedDatasetId(scope: {
 export function legacyStagedDatasetId(scope: {
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
   name: string;
 }): string {
   return `ds_${scope.appId}_${scope.ownerEmail}_${scope.name}`
@@ -231,10 +273,14 @@ export function legacyStagedDatasetId(scope: {
 // The app-wide backstop spans owners, so one writer per app plans, evicts, and
 // writes at a time, and an explicit delete takes the same lock so it cannot land between a
 // writer's eviction plan and its deletes.
-async function lockStagedDatasetApp(tx: DbExec, appId: string): Promise<void> {
+async function lockStagedDatasetApp(
+  tx: DbExec,
+  appId: string,
+  orgScope: string,
+): Promise<void> {
   await tx.execute({
     sql: `SELECT pg_advisory_xact_lock(hashtext(?))`,
-    args: [`staged-datasets:${appId}`],
+    args: [`staged-datasets:${appId}:${orgScope}`],
   });
 }
 
@@ -245,31 +291,33 @@ async function lockStagedDatasetApp(tx: DbExec, appId: string): Promise<void> {
 async function removeStaleStagedDatasets(
   tx: DbExec,
   appId: string,
+  orgScope: string,
   writingId: string,
   now: number,
   staleBefore: number,
 ): Promise<void> {
   await tx.execute({
-    sql: `UPDATE staged_datasets SET removed_at = ?, removed_reason = 'stale', row_count = 0, byte_size = 0 WHERE app_id = ? AND removed_at IS NULL AND updated_at < ? AND id <> ?`,
-    args: [now, appId, staleBefore, writingId],
+    sql: `UPDATE staged_datasets SET removed_at = ?, removed_reason = 'stale', row_count = 0, byte_size = 0 WHERE app_id = ? AND org_id = ? AND removed_at IS NULL AND updated_at < ? AND id <> ?`,
+    args: [now, appId, orgScope, staleBefore, writingId],
   });
   await tx.execute({
-    sql: `DELETE FROM staged_dataset_rows WHERE dataset_id IN (SELECT id FROM staged_datasets WHERE app_id = ? AND removed_at = ?)`,
-    args: [appId, now],
+    sql: `DELETE FROM staged_dataset_rows WHERE dataset_id IN (SELECT id FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at = ?)`,
+    args: [appId, orgScope, now],
   });
   await tx.execute({
-    sql: `DELETE FROM staged_datasets WHERE app_id = ? AND removed_at < ? AND id <> ?`,
-    args: [appId, staleBefore, writingId],
+    sql: `DELETE FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at < ? AND id <> ?`,
+    args: [appId, orgScope, staleBefore, writingId],
   });
 }
 
 async function backfillLegacyByteSizes(
   tx: DbExec,
   appId: string,
+  orgScope: string,
 ): Promise<void> {
   await tx.execute({
-    sql: `UPDATE staged_datasets AS dataset SET byte_size = legacy.byte_size, byte_size_utf8_updated_at = dataset.updated_at FROM (SELECT previous.id, COALESCE(SUM(OCTET_LENGTH(staged_row.row_data)), 0)::BIGINT AS byte_size FROM staged_datasets AS previous LEFT JOIN staged_dataset_rows AS staged_row ON staged_row.dataset_id = previous.id WHERE previous.app_id = ? AND previous.byte_size_utf8_updated_at IS DISTINCT FROM previous.updated_at GROUP BY previous.id) AS legacy WHERE dataset.id = legacy.id`,
-    args: [appId],
+    sql: `UPDATE staged_datasets AS dataset SET byte_size = legacy.byte_size, byte_size_utf8_updated_at = dataset.updated_at FROM (SELECT previous.id, COALESCE(SUM(OCTET_LENGTH(staged_row.row_data)), 0)::BIGINT AS byte_size FROM staged_datasets AS previous LEFT JOIN staged_dataset_rows AS staged_row ON staged_row.dataset_id = previous.id WHERE previous.app_id = ? AND previous.org_id = ? AND previous.byte_size_utf8_updated_at IS DISTINCT FROM previous.updated_at GROUP BY previous.id) AS legacy WHERE dataset.id = legacy.id`,
+    args: [appId, orgScope],
   });
 }
 
@@ -399,6 +447,7 @@ export async function upsertStagedDataset(
   const db = getDbExec();
   const now = Date.now();
   const id = options.id || generateId();
+  const orgScope = stagedDatasetScope(options.orgId);
 
   // An append builds on the rows stored at the moment it holds the app lock, so
   // it is prepared inside the transaction below; anything else is prepared here
@@ -411,17 +460,18 @@ export async function upsertStagedDataset(
     // Totals, eviction and the write all happen under this lock in this
     // transaction: nothing is planned against a stale snapshot, and a failure
     // rolls the evictions back with the write.
-    await lockStagedDatasetApp(tx, options.appId);
+    await lockStagedDatasetApp(tx, options.appId, orgScope);
     // A caller-chosen or legacy id can still name another owner's dataset, and
     // the id-keyed write below would replace its rows in place.
     const { rows: idOwner } = await tx.execute({
-      sql: `SELECT id, app_id, owner_email, updated_at, removed_at, removed_reason FROM staged_datasets WHERE id = ?`,
+      sql: `SELECT id, app_id, owner_email, org_id, updated_at, removed_at, removed_reason FROM staged_datasets WHERE id = ?`,
       args: [id],
     });
     if (
       idOwner[0] &&
       (idOwner[0].app_id !== options.appId ||
-        idOwner[0].owner_email !== options.ownerEmail)
+        idOwner[0].owner_email !== options.ownerEmail ||
+        idOwner[0].org_id !== orgScope)
     ) {
       throw new Error(
         `Staged dataset id ${id} belongs to another owner. Use a different name.`,
@@ -459,11 +509,12 @@ export async function upsertStagedDataset(
     let supersededId: string | undefined;
     if (options.supersedes && options.supersedes !== id) {
       const { rows: legacy } = await tx.execute({
-        sql: `SELECT id FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ? AND name = ?`,
+        sql: `SELECT id FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ? AND name = ? AND removed_at IS NULL`,
         args: [
           options.supersedes,
           options.appId,
           options.ownerEmail,
+          orgScope,
           options.name,
         ],
       });
@@ -472,19 +523,27 @@ export async function upsertStagedDataset(
       }
     }
     const staleBefore = now - STAGED_DATASET_MAX_AGE_MS;
-    await removeStaleStagedDatasets(tx, options.appId, id, now, staleBefore);
+    await removeStaleStagedDatasets(
+      tx,
+      options.appId,
+      orgScope,
+      id,
+      now,
+      staleBefore,
+    );
     // The timestamp marker lets older writers be corrected without rescanning
     // stored payloads on every write. Returning a quota failure commits this
     // one-time normalization and the stale cleanup above, but evicts nothing.
-    await backfillLegacyByteSizes(tx, options.appId);
+    await backfillLegacyByteSizes(tx, options.appId, orgScope);
     const excluded = supersededId ? [id, supersededId] : [id];
     const excludedSql = excluded.map(() => " AND id <> ?").join("");
     const { rows: totals } = await tx.execute({
-      sql: `SELECT COALESCE(SUM(row_count), 0) AS app_rows, COALESCE(SUM(byte_size), 0) AS app_bytes, COALESCE(SUM(CASE WHEN owner_email = ? THEN row_count ELSE 0 END), 0) AS owner_rows, COALESCE(SUM(CASE WHEN owner_email = ? THEN byte_size ELSE 0 END), 0) AS owner_bytes FROM staged_datasets WHERE app_id = ? AND removed_at IS NULL${excludedSql}`,
+      sql: `SELECT COALESCE(SUM(row_count), 0) AS app_rows, COALESCE(SUM(byte_size), 0) AS app_bytes, COALESCE(SUM(CASE WHEN owner_email = ? THEN row_count ELSE 0 END), 0) AS owner_rows, COALESCE(SUM(CASE WHEN owner_email = ? THEN byte_size ELSE 0 END), 0) AS owner_bytes FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at IS NULL${excludedSql}`,
       args: [
         options.ownerEmail,
         options.ownerEmail,
         options.appId,
+        orgScope,
         ...excluded,
       ],
     });
@@ -498,8 +557,8 @@ export async function upsertStagedDataset(
       total("app_bytes") + byteSize > MAX_BYTES_PER_APP
     ) {
       const { rows: peers } = await tx.execute({
-        sql: `SELECT id, owner_email, byte_size, row_count, updated_at FROM staged_datasets WHERE app_id = ? AND removed_at IS NULL${excludedSql}`,
-        args: [options.appId, ...excluded],
+        sql: `SELECT id, owner_email, byte_size, row_count, updated_at FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at IS NULL${excludedSql}`,
+        args: [options.appId, orgScope, ...excluded],
       });
       const eviction = planStagedDatasetEviction({
         candidates: peers.map((r) => ({
@@ -539,8 +598,8 @@ export async function upsertStagedDataset(
         args: [supersededId],
       });
       await tx.execute({
-        sql: `DELETE FROM staged_datasets WHERE id = ? AND app_id = ?`,
-        args: [supersededId, options.appId],
+        sql: `DELETE FROM staged_datasets WHERE id = ? AND app_id = ? AND org_id = ?`,
+        args: [supersededId, options.appId, orgScope],
       });
     }
     for (const victimId of evictIds) {
@@ -549,8 +608,8 @@ export async function upsertStagedDataset(
         args: [victimId],
       });
       await tx.execute({
-        sql: `UPDATE staged_datasets SET removed_at = ?, removed_reason = 'capacity', row_count = 0, byte_size = 0 WHERE id = ? AND app_id = ?`,
-        args: [now, victimId, options.appId],
+        sql: `UPDATE staged_datasets SET removed_at = ?, removed_reason = 'capacity', row_count = 0, byte_size = 0 WHERE id = ? AND app_id = ? AND org_id = ?`,
+        args: [now, victimId, options.appId, orgScope],
       });
     }
 
@@ -586,11 +645,12 @@ export async function upsertStagedDataset(
     }
 
     const result = await tx.execute({
-      sql: `INSERT INTO staged_datasets (id, app_id, owner_email, name, columns, row_count, byte_size, byte_size_utf8_updated_at, created_at, updated_at, source_complete) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, columns=EXCLUDED.columns, row_count=EXCLUDED.row_count, byte_size=EXCLUDED.byte_size, byte_size_utf8_updated_at=EXCLUDED.byte_size_utf8_updated_at, updated_at=EXCLUDED.updated_at, removed_at=NULL, removed_reason=NULL, source_complete=EXCLUDED.source_complete WHERE staged_datasets.app_id = EXCLUDED.app_id AND staged_datasets.owner_email = EXCLUDED.owner_email`,
+      sql: `INSERT INTO staged_datasets (id, app_id, owner_email, org_id, name, columns, row_count, byte_size, byte_size_utf8_updated_at, created_at, updated_at, source_complete) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, columns=EXCLUDED.columns, row_count=EXCLUDED.row_count, byte_size=EXCLUDED.byte_size, byte_size_utf8_updated_at=EXCLUDED.byte_size_utf8_updated_at, updated_at=EXCLUDED.updated_at, removed_at=NULL, removed_reason=NULL, source_complete=EXCLUDED.source_complete WHERE staged_datasets.app_id = EXCLUDED.app_id AND staged_datasets.owner_email = EXCLUDED.owner_email AND staged_datasets.org_id = EXCLUDED.org_id`,
       args: [
         id,
         options.appId,
         options.ownerEmail,
+        orgScope,
         options.name,
         JSON.stringify(prepared.columns),
         allRows.length,
@@ -614,6 +674,7 @@ export async function upsertStagedDataset(
     id,
     appId: options.appId,
     ownerEmail: options.ownerEmail,
+    orgId: options.orgId ?? null,
     name: options.name,
     columns: prepared.columns,
     rowCount: prepared.rows.length,
@@ -628,12 +689,18 @@ export async function getStagedDatasetRows(options: {
   id: string;
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
 }): Promise<Record<string, unknown>[]> {
   await ensureTables();
   const db = getDbExec();
   const { rows: meta } = await db.execute({
-    sql: `SELECT id, removed_at, removed_reason FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ?`,
-    args: [options.id, options.appId, options.ownerEmail],
+    sql: `SELECT id, removed_at, removed_reason FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ?`,
+    args: [
+      options.id,
+      options.appId,
+      options.ownerEmail,
+      stagedDatasetScope(options.orgId),
+    ],
   });
   if (meta.length === 0) return [];
   if (meta[0].removed_at != null) throw removedError(meta[0]);
@@ -651,12 +718,18 @@ export async function getStagedDatasetMeta(options: {
   id: string;
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
 }): Promise<StagedDatasetMeta | null> {
   await ensureTables();
   const db = getDbExec();
   const { rows } = await db.execute({
-    sql: `SELECT id, app_id, owner_email, name, columns, row_count, byte_size, created_at, updated_at, source_complete, removed_at, removed_reason FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ?`,
-    args: [options.id, options.appId, options.ownerEmail],
+    sql: `SELECT id, app_id, owner_email, org_id, name, columns, row_count, byte_size, created_at, updated_at, source_complete, removed_at, removed_reason FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ?`,
+    args: [
+      options.id,
+      options.appId,
+      options.ownerEmail,
+      stagedDatasetScope(options.orgId),
+    ],
   });
   if (rows.length === 0) return null;
   if (rows[0].removed_at != null) throw removedError(rows[0]);
@@ -666,12 +739,17 @@ export async function getStagedDatasetMeta(options: {
 export async function listStagedDatasets(options: {
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
 }): Promise<StagedDatasetMeta[]> {
   await ensureTables();
   const db = getDbExec();
   const { rows } = await db.execute({
-    sql: `SELECT id, app_id, owner_email, name, columns, row_count, byte_size, created_at, updated_at, source_complete FROM staged_datasets WHERE app_id = ? AND owner_email = ? AND removed_at IS NULL ORDER BY updated_at DESC`,
-    args: [options.appId, options.ownerEmail],
+    sql: `SELECT id, app_id, owner_email, org_id, name, columns, row_count, byte_size, created_at, updated_at, source_complete FROM staged_datasets WHERE app_id = ? AND owner_email = ? AND org_id = ? AND removed_at IS NULL ORDER BY updated_at DESC`,
+    args: [
+      options.appId,
+      options.ownerEmail,
+      stagedDatasetScope(options.orgId),
+    ],
   });
   return rows.map(rowToMeta);
 }
@@ -680,14 +758,16 @@ export async function deleteStagedDataset(options: {
   id: string;
   appId: string;
   ownerEmail: string;
+  orgId?: string | null;
 }): Promise<boolean> {
   await ensureTables();
   const db = getDbExec();
   return withDbTransaction(db, async (tx) => {
-    await lockStagedDatasetApp(tx, options.appId);
+    const orgScope = stagedDatasetScope(options.orgId);
+    await lockStagedDatasetApp(tx, options.appId, orgScope);
     const removed = await tx.execute({
-      sql: `DELETE FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ?`,
-      args: [options.id, options.appId, options.ownerEmail],
+      sql: `DELETE FROM staged_datasets WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ?`,
+      args: [options.id, options.appId, options.ownerEmail, orgScope],
     });
     if (removed.rowsAffected === 0) return false;
     await tx.execute({
@@ -699,10 +779,17 @@ export async function deleteStagedDataset(options: {
 }
 
 function rowToMeta(row: Record<string, unknown>): StagedDatasetMeta {
+  const scope = String(row.org_id ?? STAGED_DATASET_LEGACY_SCOPE);
+  if (scope === STAGED_DATASET_LEGACY_SCOPE) {
+    throw new Error(
+      `Staged dataset ${String(row.id ?? "") || "(unknown)"} is legacy-scoped and not accessible in the current organization context. Stage it again in this scope.`,
+    );
+  }
   return {
     id: row.id as string,
     appId: row.app_id as string,
     ownerEmail: row.owner_email as string,
+    orgId: scope === STAGED_DATASET_PERSONAL_SCOPE ? null : scope,
     name: row.name as string,
     columns: JSON.parse(row.columns as string) as string[],
     rowCount: Number(row.row_count),

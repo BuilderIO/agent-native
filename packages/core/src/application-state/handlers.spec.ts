@@ -24,6 +24,20 @@ vi.mock("../server/auth.js", () => ({
   getSession: vi.fn().mockResolvedValue({ email: "user@example.com" }),
 }));
 
+const mockGetOrgContext = vi.fn(async () => ({ orgId: null }));
+const mockHasForbiddenOrgScope = vi.fn(() => false);
+const mockHasOrgScopeResolutionUnavailable = vi.fn(() => false);
+const mockGetOrgScopeResolutionError = vi.fn(() => undefined);
+
+vi.mock("../org/context.js", () => ({
+  getOrgContext: (...args: any[]) => mockGetOrgContext(...args),
+  hasForbiddenOrgScope: (...args: any[]) => mockHasForbiddenOrgScope(...args),
+  hasOrgScopeResolutionUnavailable: (...args: any[]) =>
+    mockHasOrgScopeResolutionUnavailable(...args),
+  getOrgScopeResolutionError: (...args: any[]) =>
+    mockGetOrgScopeResolutionError(...args),
+}));
+
 let lastStatus = 200;
 const lastHeaders: Record<string, string> = {};
 
@@ -71,6 +85,10 @@ describe("application-state handlers", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     lastStatus = 200;
+    mockGetOrgContext.mockResolvedValue({ orgId: null });
+    mockHasForbiddenOrgScope.mockReturnValue(false);
+    mockHasOrgScopeResolutionUnavailable.mockReturnValue(false);
+    mockGetOrgScopeResolutionError.mockReturnValue(undefined);
     vi.mocked(getSession).mockResolvedValue({
       email: "user@example.com",
     } as any);
@@ -207,6 +225,15 @@ describe("application-state handlers", () => {
       await expect(getState(event)).rejects.toMatchObject({
         statusCode: 401,
       });
+      expect(mockAppStateGet).not.toHaveBeenCalled();
+    });
+
+    it("fails closed instead of downgrading to personal scope when org scope is forbidden", async () => {
+      mockHasForbiddenOrgScope.mockReturnValue(true);
+
+      await expect(
+        getState({ _params: { key: "navigation" }, _headers: {} }),
+      ).rejects.toMatchObject({ statusCode: 403 });
       expect(mockAppStateGet).not.toHaveBeenCalled();
     });
   });

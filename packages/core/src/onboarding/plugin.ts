@@ -1,4 +1,5 @@
 import {
+  createError,
   deleteCookie,
   defineEventHandler,
   getCookie,
@@ -11,8 +12,14 @@ import {
 } from "h3";
 
 import { getAppConfig } from "../app-config/index.js";
+import { appStateSessionIdForUser } from "../application-state/script-helpers.js";
 import { appStateGet, appStatePut } from "../application-state/store.js";
-import { getOrgContext } from "../org/context.js";
+import {
+  getOrgContext,
+  getOrgScopeResolutionError,
+  hasForbiddenOrgScope,
+  hasOrgScopeResolutionUnavailable,
+} from "../org/context.js";
 import { readBrowserSessionIdHeader } from "../server/agent-run-context.js";
 import { readBuildFirstRunOnboardingMode } from "../server/first-run-onboarding-build-mode.js";
 import {
@@ -74,10 +81,29 @@ async function resolveOnboardingContext(
   const { getSession } = await import("../server/auth.js");
   const session = await getSession(event);
   if (!session) return { sessionId: "local" };
+  const orgContext = await getOrgContext(event);
+  if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: "Workspace membership required",
+    });
+  }
+  if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
+    throw (
+      getOrgScopeResolutionError(event) ??
+      createError({
+        statusCode: 503,
+        statusMessage: "Organization scope is unavailable. Please retry.",
+      })
+    );
+  }
   return {
-    sessionId: session.email,
+    sessionId: appStateSessionIdForUser(
+      session.email,
+      orgContext.orgId ?? null,
+    ),
     userEmail: session.email,
-    orgId: session.orgId ?? null,
+    orgId: orgContext.orgId ?? null,
   };
 }
 

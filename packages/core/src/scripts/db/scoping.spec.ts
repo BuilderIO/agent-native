@@ -109,6 +109,8 @@ describe("scoping", () => {
 
       const mockClient = {
         unsafe: vi.fn().mockResolvedValue([
+          { table_name: "application_state", column_name: "session_id" },
+          { table_name: "application_state", column_name: "key" },
           { table_name: "notes", column_name: "id" },
           { table_name: "notes", column_name: "owner_email" },
           { table_name: "notes", column_name: "org_id" },
@@ -128,6 +130,13 @@ describe("scoping", () => {
       const ctx = await buildScopingPostgres(mockClient);
       expect(ctx.active).toBe(true);
       expect(ctx.orgId).toBe("org-123");
+
+      const appStateView = ctx.setup.find((s) =>
+        s.includes('"application_state"'),
+      );
+      expect(appStateView).toContain(
+        `"session_id" = 'org:org-123:user:alice+qa@test.com'`,
+      );
 
       const notesView = ctx.setup.find((s) => s.includes('"notes"'));
       expect(notesView).toContain('"owner_email" = ');

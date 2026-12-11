@@ -70,6 +70,8 @@ const {
   MAX_BYTES_PER_OWNER,
   MAX_ROWS_PER_OWNER,
   STAGED_DATASET_MAX_AGE_MS,
+  STAGED_DATASET_LEGACY_SCOPE,
+  STAGED_DATASET_PERSONAL_SCOPE,
   StagedDatasetRemovedError,
   deleteStagedDataset,
   getStagedDatasetMeta,
@@ -98,17 +100,19 @@ async function seed(
     removedReason?: string;
     rowCount?: number;
     appId?: string;
+    orgScope?: string;
     name?: string;
     rowData?: string;
     legacyByteSize?: boolean;
   } = {},
 ) {
   await pglite.query(
-    `INSERT INTO staged_datasets (id, app_id, owner_email, name, columns, row_count, byte_size, byte_size_utf8_updated_at, created_at, updated_at, removed_at, removed_reason) VALUES (?, ?, ?, ?, '["seed"]', ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO staged_datasets (id, app_id, owner_email, org_id, name, columns, row_count, byte_size, byte_size_utf8_updated_at, created_at, updated_at, removed_at, removed_reason) VALUES (?, ?, ?, ?, ?, '["seed"]', ?, ?, ?, ?, ?, ?, ?)`,
     [
       id,
       extra.appId ?? APP,
       ownerEmail,
+      extra.orgScope ?? STAGED_DATASET_PERSONAL_SCOPE,
       extra.name ?? id,
       extra.rowCount ?? 1,
       byteSize,

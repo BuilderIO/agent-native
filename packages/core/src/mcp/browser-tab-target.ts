@@ -2,8 +2,12 @@ import {
   findLastUsedBrowserTab,
   LAST_USED_BROWSER_TAB_MAX_AGE_MS,
 } from "../application-state/last-used-tab.js";
-import { normalizeBrowserTabId } from "../application-state/script-helpers.js";
 import {
+  appStateSessionIdForUser,
+  normalizeBrowserTabId,
+} from "../application-state/script-helpers.js";
+import {
+  getRequestOrgId,
   getRequestUserEmail,
   type BrowserTabTarget,
   type BrowserTabTargetSlot,
@@ -30,7 +34,9 @@ export function createBrowserTabTargetSlot(
           ? { kind: "unavailable" }
           : normalizedRequestedTabId
             ? { kind: "requested", tabId: normalizedRequestedTabId }
-            : await findLastUsedBrowserTab(userEmail);
+            : await findLastUsedBrowserTab(
+                appStateSessionIdForUser(userEmail, getRequestOrgId() ?? null),
+              );
         slot.resolved = target;
         return target;
       })();

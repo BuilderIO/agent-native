@@ -4,6 +4,7 @@ import { setCookie, type H3Event } from "h3";
 
 import { warnAgent } from "../agent/action-warnings.js";
 import { getAppConfig } from "../app-config/index.js";
+import { appStateSessionIdForUser } from "../application-state/script-helpers.js";
 import { appStatePut } from "../application-state/store.js";
 import {
   getDbExec,
@@ -1262,7 +1263,7 @@ async function tryCreateDefaultOrg(
     if (shouldWriteFirstRunOnboardingEligibility()) {
       try {
         await appStatePut(
-          email,
+          appStateSessionIdForUser(email, orgId),
           FIRST_RUN_ONBOARDING_ELIGIBLE_KEY,
           { orgId, at: new Date(now).toISOString() },
           { requestSource: "org-auto-create" },

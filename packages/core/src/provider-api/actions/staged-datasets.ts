@@ -191,12 +191,13 @@ function resolveScope(
 ) {
   const appId = options.appId ?? args.appId;
   if (!appId) throw new Error(`No app id for ${actionName}.`);
+  const credentialContext = getCredentialContext();
   const ownerEmail = options.getOwnerEmail
     ? options.getOwnerEmail()
-    : (getCredentialContext()?.userEmail ?? null);
+    : (credentialContext?.userEmail ?? null);
   if (!ownerEmail)
     throw new Error(`No authenticated context for ${actionName}.`);
-  return { appId, ownerEmail };
+  return { appId, ownerEmail, orgId: credentialContext?.orgId ?? null };
 }
 
 export type CreateQueryStagedDatasetActionOptions<

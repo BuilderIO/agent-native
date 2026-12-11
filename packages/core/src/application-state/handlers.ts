@@ -21,7 +21,10 @@ import {
 } from "../shared/app-state-routes.js";
 import { browserTabUsedKey } from "./last-used-tab.js";
 import { appStateSaveIfCurrent } from "./save-if-current.js";
-import { appStateKeyForBrowserTab } from "./script-helpers.js";
+import {
+  appStateKeyForBrowserTab,
+  appStateSessionIdForUser,
+} from "./script-helpers.js";
 import {
   appStateGet,
   appStateGetManyEntries,
@@ -43,7 +46,31 @@ export type AppStateAnonymousOwnerResolver = (
 async function getSessionId(event: H3Event): Promise<string> {
   const { getSession } = await import("../server/auth.js");
   const session = await getSession(event);
-  if (session?.email) return session.email;
+  if (session?.email) {
+    const {
+      getOrgContext,
+      getOrgScopeResolutionError,
+      hasForbiddenOrgScope,
+      hasOrgScopeResolutionUnavailable,
+    } = await import("../org/context.js");
+    const orgContext = await getOrgContext(event);
+    if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
+      throw createError({
+        statusCode: 403,
+        statusMessage: "Workspace membership required",
+      });
+    }
+    if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
+      throw (
+        getOrgScopeResolutionError(event) ??
+        createError({
+          statusCode: 503,
+          statusMessage: "Organization scope is unavailable. Please retry.",
+        })
+      );
+    }
+    return appStateSessionIdForUser(session.email, orgContext.orgId ?? null);
+  }
   const anonymousOwner = event.context?.[
     APP_STATE_ANONYMOUS_OWNER_CONTEXT_KEY
   ] as AppStateAnonymousOwnerResolver | undefined;

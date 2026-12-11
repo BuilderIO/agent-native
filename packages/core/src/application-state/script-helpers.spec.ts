@@ -109,6 +109,33 @@ describe("application-state script-helpers", () => {
       expect(mockAppStateGet).toHaveBeenCalledWith("alice@test.com", "my-key");
     });
 
+    it("uses different session ids for the same user in different orgs", async () => {
+      const { readAppState } = await import("./script-helpers.js");
+      const { runWithRequestContext } =
+        await import("../server/request-context.js");
+      mockAppStateGet.mockResolvedValue({ ok: true });
+
+      await runWithRequestContext(
+        { userEmail: "alice@test.com", orgId: "org-a" },
+        () => readAppState("navigation"),
+      );
+      await runWithRequestContext(
+        { userEmail: "alice@test.com", orgId: "org-b" },
+        () => readAppState("navigation"),
+      );
+
+      expect(mockAppStateGet).toHaveBeenNthCalledWith(
+        1,
+        "org:org-a:user:alice@test.com",
+        "navigation",
+      );
+      expect(mockAppStateGet).toHaveBeenNthCalledWith(
+        2,
+        "org:org-b:user:alice@test.com",
+        "navigation",
+      );
+    });
+
     it("scopes ambient navigation reads to the request browser tab", async () => {
       process.env.AGENT_USER_EMAIL = "alice@test.com";
       const { readAppState } = await import("./script-helpers.js");

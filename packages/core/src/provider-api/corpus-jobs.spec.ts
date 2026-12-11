@@ -24,6 +24,7 @@ vi.mock("../db/client.js", () => ({
           id,
           appId,
           ownerEmail,
+          orgId,
           name,
           mode,
           status,
@@ -40,7 +41,9 @@ vi.mock("../db/client.js", () => ({
         const existing = jobs.get(String(id));
         if (
           existing &&
-          (existing.app_id !== appId || existing.owner_email !== ownerEmail)
+          (existing.app_id !== appId ||
+            existing.owner_email !== ownerEmail ||
+            existing.org_id !== orgId)
         ) {
           return { rows: [], rowsAffected: 0 };
         }
@@ -48,6 +51,7 @@ vi.mock("../db/client.js", () => ({
           id,
           app_id: appId,
           owner_email: ownerEmail,
+          org_id: orgId,
           name,
           mode,
           status,
@@ -73,11 +77,14 @@ vi.mock("../db/client.js", () => ({
       }
 
       if (/SELECT \* FROM provider_corpus_jobs WHERE id/i.test(rawSql)) {
-        const [id, appId, ownerEmail] = args.map(String);
+        const [id, appId, ownerEmail, orgId] = args.map(String);
         const job = jobs.get(id);
         return {
           rows:
-            job && job.app_id === appId && job.owner_email === ownerEmail
+            job &&
+            job.app_id === appId &&
+            job.owner_email === ownerEmail &&
+            job.org_id === orgId
               ? [job]
               : [],
           rowsAffected: 0,
@@ -89,10 +96,13 @@ vi.mock("../db/client.js", () => ({
           rawSql,
         )
       ) {
-        const [appId, ownerEmail] = args.map(String);
+        const [appId, ownerEmail, orgId] = args.map(String);
         return {
           rows: Array.from(jobs.values()).filter(
-            (job) => job.app_id === appId && job.owner_email === ownerEmail,
+            (job) =>
+              job.app_id === appId &&
+              job.owner_email === ownerEmail &&
+              job.org_id === orgId,
           ),
           rowsAffected: 0,
         };
@@ -114,12 +124,14 @@ vi.mock("../db/client.js", () => ({
           id,
           appId,
           ownerEmail,
+          orgId,
         ] = args;
         const job = jobs.get(String(id));
         if (
           job &&
           job.app_id === String(appId) &&
-          job.owner_email === String(ownerEmail)
+          job.owner_email === String(ownerEmail) &&
+          job.org_id === String(orgId)
         ) {
           Object.assign(job, {
             status,
@@ -170,9 +182,14 @@ vi.mock("../db/client.js", () => ({
       }
 
       if (/DELETE FROM provider_corpus_jobs WHERE id/i.test(rawSql)) {
-        const [id, appId, ownerEmail] = args.map(String);
+        const [id, appId, ownerEmail, orgId] = args.map(String);
         const job = jobs.get(id);
-        if (job && job.app_id === appId && job.owner_email === ownerEmail) {
+        if (
+          job &&
+          job.app_id === appId &&
+          job.owner_email === ownerEmail &&
+          job.org_id === orgId
+        ) {
           jobs.delete(id);
           return { rows: [], rowsAffected: 1 };
         }
