@@ -164,11 +164,6 @@ const builderCreditUsageSchema = z
 
 export type BuilderCreditUsage = z.infer<typeof builderCreditUsageSchema>;
 
-/**
- * Builder's credit service failing is an upstream outage, not a bug in the
- * caller: it is typed so the action route answers 502/503 without filing an
- * error issue per sidebar poll, and still counts it in `action_error_counts`.
- */
 function builderCreditUsageUnavailable(upstreamStatus?: number): never {
   return fail("Builder credit usage is unavailable right now.", {
     errorCode: "builder_credit_usage_unavailable",
@@ -178,7 +173,7 @@ function builderCreditUsageUnavailable(upstreamStatus?: number): never {
       upstreamStatus >= 500
         ? 503
         : upstreamStatus >= 400
-          ? 424
+          ? 409
           : 502,
     ...(upstreamStatus === undefined ? {} : { details: { upstreamStatus } }),
   });
