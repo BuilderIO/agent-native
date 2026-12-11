@@ -20,27 +20,17 @@ export default defineAction({
       ...(ctx?.orgId ? { orgId: ctx.orgId } : {}),
     };
     const uniqueKeys = [...new Set(keys)];
-    const results = await Promise.all(
+    const flags: Record<string, boolean> = {};
+    const errors: Record<string, string> = {};
+    await Promise.all(
       uniqueKeys.map(async (key) => {
         try {
-          return {
-            key,
-            value: await readLaunchDarklyFlag(key, actor, defaultValue),
-          };
+          flags[key] = await readLaunchDarklyFlag(key, actor, defaultValue);
         } catch (error) {
-          return {
-            key,
-            error: error instanceof Error ? error.message : String(error),
-          };
+          errors[key] = error instanceof Error ? error.message : String(error);
         }
       }),
     );
-    const flags: Record<string, boolean> = {};
-    const errors: Record<string, string> = {};
-    for (const result of results) {
-      if ("error" in result) errors[result.key] = result.error;
-      else flags[result.key] = result.value;
-    }
     return { flags, errors };
   },
 });
