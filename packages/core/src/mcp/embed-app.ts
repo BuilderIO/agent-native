@@ -2750,6 +2750,25 @@ export function embedApp(
 
     let openAiBridgeWindow = window;
 
+    // A WindowProxy can turn cross-origin between discovery and these property
+    // accesses; only that SecurityError is expected, anything else is a bug.
+    function moveOpenAiListener(frame) {
+      try {
+        frame.addEventListener("openai:set_globals", onOpenAiGlobals, { passive: true });
+      } catch (err) {
+        if (!err || err.name !== "SecurityError") throw err;
+        return false;
+      }
+      const previous = openAiBridgeWindow;
+      openAiBridgeWindow = frame;
+      try {
+        previous.removeEventListener("openai:set_globals", onOpenAiGlobals);
+      } catch (err) {
+        if (!err || err.name !== "SecurityError") throw err;
+      }
+      return true;
+    }
+
     function readOpenAiBridge() {
       // ChatGPT can inject the bridge into a sandbox around the widget HTML.
       let frame = window;
@@ -2761,12 +2780,7 @@ export function embedApp(
           if (!err || err.name !== "SecurityError") throw err;
         }
         if (bridge && typeof bridge === "object") {
-          if (frame !== openAiBridgeWindow) {
-            openAiBridgeWindow.removeEventListener("openai:set_globals", onOpenAiGlobals);
-            openAiBridgeWindow = frame;
-            frame.addEventListener("openai:set_globals", onOpenAiGlobals, { passive: true });
-          }
-          return bridge;
+          if (frame === openAiBridgeWindow || moveOpenAiListener(frame)) return bridge;
         }
         if (frame === frame.parent) break;
         frame = frame.parent;

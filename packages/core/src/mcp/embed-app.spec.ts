@@ -3088,6 +3088,11 @@ async function mountRestoredWidget(
   callTool: (name: string, args: Record<string, unknown>) => Promise<unknown>,
   catalogMode: "directory" | "app" = "directory",
   nested = false,
+  shapeFrames?: (frames: {
+    win: { parent: unknown };
+    bridgeWindow: Record<string, unknown>;
+    bridge: Record<string, unknown>;
+  }) => void,
 ) {
   const resource = embedApp({ title: "Slides" });
   const html =
@@ -3140,9 +3145,13 @@ async function mountRestoredWidget(
   const host = "slides-agent-native-com.web-sandbox.oaiusercontent.com";
   const hostEvents = new EventTarget();
   const parent = { postMessage: vi.fn() };
-  const bridgeWindow = {
+  const bridgeGlobalsListeners: Array<() => void> = [];
+  const bridgeWindow: Record<string, unknown> = {
     openai: bridge,
-    addEventListener: hostEvents.addEventListener.bind(hostEvents),
+    addEventListener: (type: string, listener: () => void) => {
+      bridgeGlobalsListeners.push(listener);
+      hostEvents.addEventListener(type, listener);
+    },
     removeEventListener: hostEvents.removeEventListener.bind(hostEvents),
   };
   const win = {
@@ -3159,6 +3168,7 @@ async function mountRestoredWidget(
     requestAnimationFrame: (run: () => void) => setTimeout(run, 0),
     visualViewport: null,
   };
+  shapeFrames?.({ win, bridgeWindow, bridge });
   const dispatch = (type: string, event: Record<string, unknown> = {}) => {
     for (const listener of listeners.get(type) ?? []) listener(event);
   };
@@ -3190,7 +3200,13 @@ async function mountRestoredWidget(
   const stage = document.querySelector("[data-stage]")!;
   return {
     bridge,
-    hostMessages: win.parent.postMessage,
+    bridgeWindow,
+    // Runs the registered openai:set_globals handler directly so a throw reaches the test.
+    fireBridgeGlobals: () => {
+      for (const listener of bridgeGlobalsListeners) listener();
+    },
+    hostMessages: (win.parent as { postMessage: typeof parent.postMessage })
+      .postMessage,
     respondToHost: async (id: number, result: Record<string, unknown>) => {
       dispatch("message", {
         source: win.parent,
@@ -3256,6 +3272,103 @@ it("loads the ChatGPT tool result and follows globals from an ancestor iframe", 
   } finally {
     vi.useRealTimers();
   }
+});
+
+const crossOriginAccessError = () =>
+  Object.assign(
+    new Error("Blocked a frame from accessing a cross-origin frame."),
+    {
+      name: "SecurityError",
+    },
+  );
+
+const blockCrossOrigin = (
+  frame: Record<string, unknown>,
+  props: string[],
+  error: () => Error = crossOriginAccessError,
+) => {
+  for (const prop of props) {
+    Object.defineProperty(frame, prop, {
+      configurable: true,
+      get: () => {
+        throw error();
+      },
+    });
+  }
+};
+
+describe("ChatGPT bridge listener migration across cross-origin ancestors", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("skips an ancestor whose addEventListener turned cross-origin and uses the next bridge", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+      ({ win, bridgeWindow, bridge }) => {
+        const crossOrigin: Record<string, unknown> = {
+          openai: bridge,
+          parent: bridgeWindow,
+        };
+        blockCrossOrigin(crossOrigin, [
+          "addEventListener",
+          "removeEventListener",
+        ]);
+        (win.parent as { parent: unknown }).parent = crossOrigin;
+      },
+    );
+    expect(shell.frame()?.src).toBe(
+      `${WIDGET_SPENT_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+  });
+
+  it("keeps using the bridge when the previous bridge window turned cross-origin before cleanup", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const outerListeners: Array<() => void> = [];
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: (_type: string, listener: () => void) => {
+        outerListeners.push(listener);
+      },
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    blockCrossOrigin(shell.bridgeWindow, ["openai", "removeEventListener"]);
+
+    expect(() => shell.fireBridgeGlobals()).not.toThrow();
+    expect(outerListeners).toHaveLength(1);
+  });
+
+  it("rethrows non-SecurityError failures while migrating the listener", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    blockCrossOrigin(shell.bridgeWindow, ["openai"]);
+    blockCrossOrigin(
+      shell.bridgeWindow,
+      ["removeEventListener"],
+      () => new TypeError("unrelated"),
+    );
+
+    expect(() => shell.fireBridgeGlobals()).toThrow("unrelated");
+  });
 });
 
 it("initializes the MCP Apps host while the ChatGPT bridge is active", async () => {
