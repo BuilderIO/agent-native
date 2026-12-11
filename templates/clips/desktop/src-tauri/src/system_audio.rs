@@ -77,6 +77,7 @@ pub async fn audio_transcription_start(
     owner: Option<String>,
     run_id: Option<u64>,
     engine: Option<String>,
+    yield_to_active: Option<bool>,
 ) -> Result<(), String> {
     let _ = meeting_id;
     crate::logfile::diagnostic("[meeting-audio] transcription engine start requested");
@@ -90,6 +91,7 @@ pub async fn audio_transcription_start(
         owner,
         run_id,
         engine,
+        yield_to_active,
     )
     .await;
     if let Err(error) = &result {

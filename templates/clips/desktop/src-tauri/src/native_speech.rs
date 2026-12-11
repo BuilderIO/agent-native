@@ -11,6 +11,7 @@ pub async fn native_speech_start(
     mic_device_label: Option<String>,
     owner: Option<String>,
     run_id: Option<u64>,
+    yield_to_active: Option<bool>,
 ) -> Result<(), String> {
     #[cfg(target_os = "macos")]
     {
@@ -21,11 +22,20 @@ pub async fn native_speech_start(
             mic_device_label,
             macos::SessionOwner::from_param(owner),
             run_id,
+            yield_to_active.unwrap_or(false),
         )
     }
     #[cfg(not(target_os = "macos"))]
     {
-        let _ = (app, locale, mic_device_id, mic_device_label, owner, run_id);
+        let _ = (
+            app,
+            locale,
+            mic_device_id,
+            mic_device_label,
+            owner,
+            run_id,
+            yield_to_active,
+        );
         Err("Native speech recognition is only supported on macOS.".into())
     }
 }
@@ -109,7 +119,8 @@ pub(crate) mod macos {
     use std::sync::{Arc, Mutex, OnceLock};
 
     use crate::speech_capture_ownership::{
-        claim as claim_speech_capture, SpeechCaptureEngine, SpeechCaptureLease, SpeechCaptureOwner,
+        claim as claim_speech_capture, claim_if_idle as claim_speech_capture_if_idle,
+        SpeechCaptureEngine, SpeechCaptureLease, SpeechCaptureOwner,
     };
     use block2::{RcBlock, StackBlock};
     use dispatch2::{DispatchQueue, DispatchRetained};
@@ -1639,6 +1650,7 @@ pub(crate) mod macos {
         mic_device_label: Option<String>,
         owner: SessionOwner,
         run_id: Option<u64>,
+        yield_to_active: bool,
     ) -> Result<(), String> {
         native_speech_start_impl_inner(
             app,
@@ -1647,6 +1659,7 @@ pub(crate) mod macos {
             mic_device_label,
             owner,
             run_id,
+            yield_to_active,
             0,
             None,
             None,
@@ -1660,17 +1673,20 @@ pub(crate) mod macos {
         mic_device_label: Option<String>,
         owner: SessionOwner,
         run_id: Option<u64>,
+        yield_to_active: bool,
         restart_attempt: u32,
         restart_guard: Option<RestartGuard>,
         restart_reserved_generation: Option<Arc<AtomicU64>>,
     ) -> Result<(), String> {
-        let capture_lease = claim_speech_capture(
-            match owner {
-                SessionOwner::Dictation => SpeechCaptureOwner::Dictation,
-                SessionOwner::Meeting => SpeechCaptureOwner::Meeting,
-            },
-            SpeechCaptureEngine::Native,
-        )
+        let capture_owner = match owner {
+            SessionOwner::Dictation => SpeechCaptureOwner::Dictation,
+            SessionOwner::Meeting => SpeechCaptureOwner::Meeting,
+        };
+        let capture_lease = if yield_to_active {
+            claim_speech_capture_if_idle(capture_owner, SpeechCaptureEngine::Native)
+        } else {
+            claim_speech_capture(capture_owner, SpeechCaptureEngine::Native)
+        }
         .map_err(str::to_owned)?;
         if owner == SessionOwner::Dictation {
             start_authority_result(begin_dictation_run(run_id)).map_err(str::to_owned)?;
@@ -1892,6 +1908,7 @@ pub(crate) mod macos {
                                 mic_device_label,
                                 owner,
                                 run_id,
+                                false,
                                 next_attempt,
                                 Some(guard),
                                 Some(reserved_generation.clone()),

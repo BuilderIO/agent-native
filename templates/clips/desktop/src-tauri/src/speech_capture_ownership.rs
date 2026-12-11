@@ -44,6 +44,17 @@ fn conflicting_owner(
         .find(|active_owner| *active_owner != requested)
 }
 
+fn blocking_owner(
+    registry: &OwnershipRegistry,
+    requested: SpeechCaptureOwner,
+    idle_only: bool,
+) -> Option<SpeechCaptureOwner> {
+    if idle_only {
+        return registry.claims.values().copied().next();
+    }
+    conflicting_owner(registry, requested)
+}
+
 pub(crate) struct SpeechCaptureLease {
     engine: SpeechCaptureEngine,
     id: u64,
@@ -63,10 +74,27 @@ pub(crate) fn claim(
     owner: SpeechCaptureOwner,
     engine: SpeechCaptureEngine,
 ) -> Result<SpeechCaptureLease, &'static str> {
+    claim_with(owner, engine, false)
+}
+
+/// Claims the speech engine only when no capture of any owner holds it, so
+/// the caller gives way to a live session instead of replacing it.
+pub(crate) fn claim_if_idle(
+    owner: SpeechCaptureOwner,
+    engine: SpeechCaptureEngine,
+) -> Result<SpeechCaptureLease, &'static str> {
+    claim_with(owner, engine, true)
+}
+
+fn claim_with(
+    owner: SpeechCaptureOwner,
+    engine: SpeechCaptureEngine,
+    idle_only: bool,
+) -> Result<SpeechCaptureLease, &'static str> {
     let mut registry = registry()
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    if let Some(active_owner) = conflicting_owner(&registry, owner) {
+    if let Some(active_owner) = blocking_owner(&registry, owner, idle_only) {
         return Err(active_owner.busy_error());
     }
 
@@ -92,11 +120,62 @@ impl Drop for SpeechCaptureLease {
 #[cfg(test)]
 mod tests {
     use super::{
-        claim, conflicting_owner, OwnershipRegistry, SpeechCaptureEngine, SpeechCaptureOwner,
+        blocking_owner, claim, claim_if_idle, conflicting_owner, OwnershipRegistry,
+        SpeechCaptureEngine, SpeechCaptureOwner,
     };
     use std::sync::Mutex;
 
     static TEST_LOCK: Mutex<()> = Mutex::new(());
+
+    #[test]
+    fn idle_only_claim_gives_way_to_a_live_meeting_on_either_engine() {
+        let _lock = TEST_LOCK
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        for meeting_engine in [SpeechCaptureEngine::Whisper, SpeechCaptureEngine::Native] {
+            let meeting = claim(SpeechCaptureOwner::Meeting, meeting_engine)
+                .expect("the meeting should claim the shared slot");
+
+            for clip_engine in [SpeechCaptureEngine::Whisper, SpeechCaptureEngine::Native] {
+                assert_eq!(
+                    claim_if_idle(SpeechCaptureOwner::Meeting, clip_engine)
+                        .err()
+                        .as_deref(),
+                    Some("speech-engine-busy-meeting")
+                );
+            }
+            assert!(
+                claim(SpeechCaptureOwner::Meeting, SpeechCaptureEngine::Whisper).is_ok(),
+                "the meeting may still prepare its own replacement run"
+            );
+
+            drop(meeting);
+        }
+
+        assert!(claim_if_idle(SpeechCaptureOwner::Meeting, SpeechCaptureEngine::Whisper).is_ok());
+    }
+
+    #[test]
+    fn idle_only_scan_reports_any_live_owner() {
+        let mut registry = OwnershipRegistry::default();
+        assert_eq!(
+            blocking_owner(&registry, SpeechCaptureOwner::Meeting, true),
+            None
+        );
+
+        registry.claims.insert(
+            (SpeechCaptureEngine::Native, 1),
+            SpeechCaptureOwner::Dictation,
+        );
+        assert_eq!(
+            blocking_owner(&registry, SpeechCaptureOwner::Dictation, true),
+            Some(SpeechCaptureOwner::Dictation)
+        );
+        assert_eq!(
+            blocking_owner(&registry, SpeechCaptureOwner::Dictation, false),
+            None
+        );
+    }
 
     #[test]
     fn native_and_whisper_captures_share_one_owner_boundary() {
