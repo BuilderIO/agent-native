@@ -15,7 +15,9 @@ export function meta() {
 
 // A section or extension needs its dashboard; every other type draws alone.
 const VALID_CHART_TYPES = new Set<string>(
-  PANEL_CHART_TYPES.filter((type) => type !== "section" && type !== "extension"),
+  PANEL_CHART_TYPES.filter(
+    (type) => type !== "section" && type !== "extension",
+  ),
 );
 const VALID_SOURCES = new Set([
   "bigquery",

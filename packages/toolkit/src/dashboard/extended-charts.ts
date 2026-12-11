@@ -175,7 +175,10 @@ export function buildScatterData(
   );
   const configuredY =
     present(rows, config?.yKey) ??
-    present(rows, Array.isArray(config?.yKeys) ? config.yKeys.at(0) : undefined);
+    present(
+      rows,
+      Array.isArray(config?.yKeys) ? config.yKeys.at(0) : undefined,
+    );
   // x is never the y column. Two measures plot against each other; one plots
   // over time.
   const xCandidates = measures.filter((key) => key !== configuredY);
