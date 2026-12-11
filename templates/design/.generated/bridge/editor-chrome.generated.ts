@@ -2659,10 +2659,22 @@ export const editorChromeBridgeScript: string = `"use strict";
     var leafLocation = fiberDebugLocation(leafFiber);
     var componentFiber = enclosingComponentFiber(leafFiber);
     var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-    return Promise.all([
+    return Promise.allSettled([
       provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
       provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-    ]).then(function([mappedLeaf, mappedOwner]) {
+    ]).then(function([leaf, owner]) {
+      if (leaf.status === "rejected" && owner.status === "rejected") {
+        throw leaf.reason;
+      }
+      const failed = leaf.status === "rejected" ? leaf : owner;
+      if (failed.status === "rejected") {
+        console.warn(
+          "[design:bridge] React source remap partly failed",
+          failed.reason
+        );
+      }
+      const mappedLeaf = leaf.status === "fulfilled" ? leaf.value : null;
+      const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
       if (!mappedLeaf && !mappedOwner) return null;
       var next = { ...provenance };
       if (mappedLeaf) {

@@ -772,6 +772,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     var found: Record<string, CapturedElement> = {};
     var remaps: Promise<void>[] = [];
     var settled = false;
+    var pending = new Set<string>();
     sources.forEach(function (el, nodeId) {
       forgetReactDebugProvenance(el);
       var provenance = elementDebugProvenance(el);
@@ -780,9 +781,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         if (anchor) found[nodeId] = { anchor: anchor };
         return;
       }
+      pending.add(nodeId);
       remaps.push(
         remapReactElementProvenance(el, provenance).then(
           function (mapped) {
+            pending.delete(nodeId);
             var remapped =
               mapped?.method === "debug-stack-remapped"
                 ? anchorOf(mapped)
@@ -790,7 +793,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
             if (remapped && !settled) found[nodeId] = { anchor: remapped };
           },
           function () {
-            if (!settled) unavailable?.add(nodeId);
+            pending.delete(nodeId);
+            unavailable?.add(nodeId);
           },
         ),
       );
@@ -802,6 +806,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       }),
     ]);
     settled = true;
+    pending.forEach(function (nodeId) {
+      unavailable?.add(nodeId);
+    });
     return found;
   }
 
