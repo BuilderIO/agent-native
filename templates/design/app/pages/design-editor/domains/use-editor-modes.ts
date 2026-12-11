@@ -149,7 +149,6 @@ export function useEditorModes({
     pendingVisualStyleEditsRef,
     pendingLiveNonStyleEditsRef,
     clearPendingLiveEditState,
-    setActiveLeftPanel,
     setMinimalUi,
     setExpandedLayerIds,
     selectedLayerIdsState,
@@ -956,7 +955,6 @@ export function useEditorModes({
       return;
     }
     showComments();
-    setActiveLeftPanel("threads");
     if (viewMode !== "overview") {
       enterOverviewFromZoom("comment");
       return;

@@ -702,14 +702,12 @@ describe("connect setup initial tool names", () => {
 });
 
 describe("interactive agent run options — wiring guards", () => {
-  it("spreads resolveInteractiveAgentRunOptions(options) into every createProductionAgentHandler call site", () => {
+  it("spreads resolveInteractiveAgentRunOptions(options) into every createChatRunHandler call site", () => {
     const source = readFileSync(agentChatPluginSourceUrl, {
       encoding: "utf-8",
     });
 
-    const handlerCallSites = [
-      ...source.matchAll(/createProductionAgentHandler\(\{/g),
-    ];
+    const handlerCallSites = [...source.matchAll(/createChatRunHandler\(\{/g)];
     const handlerBlocks = handlerCallSites.map((handlerCallSite, index) => {
       const start = handlerCallSite.index ?? 0;
       const end = handlerCallSites[index + 1]?.index ?? source.length;

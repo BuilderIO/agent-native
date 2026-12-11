@@ -35,6 +35,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var READY = "agent-native:interact-capture-ready";
   var PING = "agent-native:interact-capture-ping";
   var PICK = "agent-native:interact-pick";
+  var ALT_STATE = "agent-native:alt-state";
+  var LIVE_CONTEXTMENU = "agent-native:live-contextmenu";
   var MARK_RECT = "agent-native:interact-mark-rect";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
@@ -71,6 +73,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var STATE_PARAM = "an-state";
 
   var selecting = false;
+  var altPickOn = false;
+  var altHeld = false;
   var capturing = false;
   var hoverBox: HTMLElement | null = null;
   var markBox: HTMLElement | null = null;
@@ -90,7 +94,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var livePatchCounts = "";
   var livePatchRun = 0;
   var livePatchFrame = 0;
-  var livePatchAnchors = new WeakMap<Element, Promise<SourceAnchor | null>>();
   var livePatchMarked: { el: Element; state: LivePatchState }[] = [];
   var livePatchMarkLayer: HTMLElement | null = null;
   var livePatchStyleElement = document.createElement("style");
@@ -150,6 +153,10 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return Boolean(el.closest("[" + OVERLAY + "]"));
   }
 
+  function isBridgeOwned(el: Element): boolean {
+    return isOverlay(el) || el === livePatchStyleElement;
+  }
+
   function pickTarget(event: Event): Element | null {
     var target = event.target;
     if (!(target instanceof Element)) return null;
@@ -169,36 +176,90 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     event.stopImmediatePropagation();
   }
 
+  function syncHover(): void {
+    var wanted = selecting || altHeld;
+    if (wanted && !hoverBox) {
+      hoverBox = box("hover");
+      window.addEventListener("pointermove", onPointerMove, true);
+    } else if (!wanted && hoverBox) {
+      window.removeEventListener("pointermove", onPointerMove, true);
+      hoverBox.remove();
+      hoverBox = null;
+    }
+  }
+
+  function setAltHeld(down: boolean): void {
+    altHeld = down;
+    syncHover();
+  }
+
+  function onAltKey(event: KeyboardEvent): void {
+    if (!altPickOn || event.key !== "Alt") return;
+    setAltHeld(event.type === "keydown");
+  }
+
+  function onAltPointer(event: Event): void {
+    if (selecting || (altPickOn && (event as MouseEvent).altKey))
+      swallow(event);
+  }
+
   function onClick(event: MouseEvent): void {
+    var alt = altPickOn && event.altKey;
+    if (!selecting && !alt) return;
     swallow(event);
     var target = pickTarget(event);
     if (!target) return;
-    pickElement(target);
+    pickElement(target, alt ? "alt" : "select");
   }
 
-  function pickElement(target: Element): void {
-    chain = [];
+  function onContextMenu(event: MouseEvent): void {
+    if (!altPickOn || event.shiftKey) return;
+    swallow(event);
+    var target = pickTarget(event);
+    if (!target) return;
+    post({
+      type: LIVE_CONTEXTMENU,
+      x: event.clientX,
+      y: event.clientY,
+      chain: chainPayload(chainFrom(target)),
+      route: frameLocation().route,
+    });
+  }
+
+  function chainFrom(target: Element): Element[] {
+    var nodes: Element[] = [];
     for (
       var node: Element | null = target;
       node &&
       node !== document.body &&
       node !== document.documentElement &&
-      chain.length < MAX_CHAIN;
+      nodes.length < MAX_CHAIN;
       node = node.parentElement
     ) {
-      chain.push(node);
+      nodes.push(node);
     }
+    return nodes;
+  }
+
+  function chainPayload(nodes: Element[]) {
+    return nodes.map(function (el) {
+      return {
+        sourceId: nodeIdFor(el),
+        selector: buildSourceEquivalentSelector(el),
+        tag: el.tagName.toLowerCase(),
+        rect: rectOf(el),
+      };
+    });
+  }
+
+  function pickElement(target: Element, via: "alt" | "select"): void {
+    chain = chainFrom(target);
     setMark(0);
     post({
       type: PICK,
-      chain: chain.map(function (el) {
-        return {
-          sourceId: nodeIdFor(el),
-          selector: buildSourceEquivalentSelector(el),
-          tag: el.tagName.toLowerCase(),
-          rect: rectOf(el),
-        };
-      }),
+      via: via,
+      chain: chainPayload(chain),
+      route: frameLocation().route,
     });
   }
 
@@ -405,7 +466,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     var el = pinElement(pin, selector);
     if (!el) return;
     el.scrollIntoView({ block: "center", inline: "nearest" });
-    pickElement(el);
+    pickElement(el, "select");
   }
 
   function schedulePinRects(): void {
@@ -462,29 +523,33 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   function startSelecting(): void {
     if (selecting) return;
     selecting = true;
-    hoverBox = box("hover");
-    window.addEventListener("pointermove", onPointerMove, true);
-    window.addEventListener("click", onClick, true);
     window.addEventListener("keydown", onKeyDown, true);
-    POINTER_EVENTS.forEach(function (type) {
-      window.addEventListener(type, swallow, true);
-    });
+    syncHover();
   }
 
   function stopSelecting(): void {
-    if (!selecting) return;
-    finishTextEdit(true);
-    selecting = false;
-    window.removeEventListener("pointermove", onPointerMove, true);
-    window.removeEventListener("click", onClick, true);
-    window.removeEventListener("keydown", onKeyDown, true);
-    POINTER_EVENTS.forEach(function (type) {
-      window.removeEventListener(type, swallow, true);
-    });
-    hoverBox?.remove();
-    hoverBox = null;
+    if (selecting) {
+      finishTextEdit(true);
+      selecting = false;
+      window.removeEventListener("keydown", onKeyDown, true);
+      syncHover();
+    }
     clearMark();
   }
+
+  window.addEventListener("click", onClick, true);
+  window.addEventListener("contextmenu", onContextMenu, true);
+  POINTER_EVENTS.forEach(function (type) {
+    window.addEventListener(type, onAltPointer, true);
+  });
+  window.addEventListener("keydown", onAltKey, true);
+  window.addEventListener("keyup", onAltKey, true);
+  window.addEventListener("blur", function () {
+    setAltHeld(false);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) setAltHeld(false);
+  });
 
   function structuralPath(el: Element): string {
     var parts: string[] = [];
@@ -495,7 +560,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     ) {
       var parent: Element | null = node.parentElement;
       var position = parent
-        ? Array.prototype.indexOf.call(parent.children, node)
+        ? Array.from(parent.children)
+            .filter(function (sibling) {
+              return !isBridgeOwned(sibling);
+            })
+            .indexOf(node)
         : 0;
       parts.unshift(node.tagName.toLowerCase() + ":" + position);
     }
@@ -834,6 +903,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }[] {
     var out: { selector: string; refs: Record<string, string> }[] = [];
     Array.from(document.styleSheets).forEach(function (sheet) {
+      if (sheet === livePatchSheet) return;
       if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
         return;
       }
@@ -1046,36 +1116,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
   }
 
-  async function anchorFor(el: Element): Promise<SourceAnchor | null> {
-    var known = livePatchAnchors.get(el);
-    if (known) return known;
-    var located = codeLocations(new Map([["patch", el]])).then(
-      function (found) {
-        return itemAt(Object.values(found), 0)?.anchor ?? null;
-      },
-    );
-    livePatchAnchors.set(el, located);
-    var anchor = await located;
-    if (!anchor) livePatchAnchors.delete(el);
-    return anchor;
-  }
-
-  async function livePatchMatches(
-    patch: LivePatch,
-    el: Element,
-  ): Promise<boolean> {
-    if (patch.text !== undefined) {
-      if (el.textContent.trim() !== patch.text.trim()) return false;
-    }
-    var anchor = await anchorFor(el);
-    return (
-      anchor !== null &&
-      anchor.file === patch.anchor.file &&
-      anchor.line === patch.anchor.line &&
-      anchor.column === patch.anchor.column
-    );
-  }
-
   function scheduleLivePatchApply(): void {
     if (livePatchFrame) return;
     livePatchFrame = requestAnimationFrame(function () {
@@ -1093,17 +1133,35 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       });
     });
     var byId = new Map(Object.entries(reviewElementsById(Array.from(nodeIds))));
-    var matches: Element[][] = [];
-    for (var index = 0; index < livePatches.length; index += 1) {
-      var patch = livePatches[index];
-      var found: Element[] = [];
-      for (var k = 0; k < patch.nodeIds.length; k += 1) {
-        var el = byId.get(patch.nodeIds[k]);
-        if (el && (await livePatchMatches(patch, el))) found.push(el);
-      }
-      matches.push(found);
-    }
+    var sources = new Map<string, Element>();
+    livePatches.forEach(function (patch, index) {
+      patch.nodeIds.forEach(function (id, k) {
+        var el = byId.get(id);
+        if (
+          el &&
+          (patch.text === undefined ||
+            el.textContent.trim() === patch.text.trim())
+        ) {
+          sources.set(index + ":" + k, el);
+        }
+      });
+    });
+    var located: Partial<Record<string, CapturedElement>> =
+      await codeLocations(sources);
     if (run !== livePatchRun) return;
+    var matches = livePatches.map(function (patch, index) {
+      return patch.nodeIds.flatMap(function (id, k) {
+        var el = byId.get(id);
+        var entry = located[index + ":" + k];
+        return el &&
+          entry &&
+          entry.anchor.file === patch.anchor.file &&
+          entry.anchor.line === patch.anchor.line &&
+          entry.anchor.column === patch.anchor.column
+          ? [el]
+          : [];
+      });
+    });
 
     document
       .querySelectorAll("[" + PATCH_ATTRIBUTE + "]")
@@ -1235,6 +1293,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     var data = event.data as {
       type?: unknown;
       active?: unknown;
+      down?: unknown;
       index?: unknown;
       requestId?: unknown;
       mode?: unknown;
@@ -1270,6 +1329,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     if (data.type === SELECT) {
       if (data.active === true) startSelecting();
       else stopSelecting();
+      return;
+    }
+    if (data.type === ALT_STATE) {
+      altPickOn = true;
+      setAltHeld(data.down === true);
       return;
     }
     if (data.type === MARK) {

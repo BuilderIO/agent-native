@@ -33,6 +33,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "Kontext konnte nicht geladen werden.",
   "composer.contextLinkRequired": "Gib einen Link ein.",
   "composer.submitFailed": "Senden fehlgeschlagen. Versuche es erneut.",
+  "composer.buildingDesignChanges": "Designänderungen werden erstellt",
+  "composer.cancelSend": "Abbrechen",
   "composer.attachmentsRemainAfterSubmit":
     "Die Nachricht wurde gesendet, aber einige Anhänge sind noch vorhanden. Entferne sie, bevor du erneut sendest.",
   "composer.addContext": "Kontext hinzufügen",
@@ -4356,7 +4358,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "Erneut verbinden",
   "googleServices.retry": "Erneut versuchen",
   "googleServices.loadFailed": "Google-Zugriff konnte nicht geprüft werden.",
-  "connectAgent.pillLabel": "Mit deinem Agenten verbinden",
+  "connectAgent.pillLabel": "Verbinde alle deine Agenten",
   "connectAgent.copiedLabel": "Prompt kopiert",
   "connectAgent.copyFailed": "Prompt konnte nicht kopiert werden",
   "connectAgent.menuItem": "Mit deinem Agenten verbinden",

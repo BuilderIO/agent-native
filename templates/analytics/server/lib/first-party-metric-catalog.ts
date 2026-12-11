@@ -1,4 +1,4 @@
-import { testIdentityEmailSql } from "@agent-native/core/shared";
+import { legacyStoredTestIdentityEmailSql } from "@agent-native/core/shared";
 
 import {
   designBuilderSignupQueries,
@@ -1183,7 +1183,7 @@ function buildOnboardingEventsCte(
 ), onboarding_events AS (
   SELECT * FROM scoped_onboarding_events
   WHERE ${options.emailFilterSql ?? FUNNEL_EMAIL_FILTER}
-    AND NOT ${testIdentityEmailSql("funnel_user_email")}
+    AND NOT ${legacyStoredTestIdentityEmailSql("funnel_user_email")}
 )`;
 }
 
@@ -1511,7 +1511,7 @@ const sqlNameList = (names: readonly string[]) =>
  */
 const ONBOARDING_JOURNEY_SCOPE_CTES = `, session_summary AS (
   SELECT session_id,
-    MAX(CASE WHEN coalesce(${testIdentityEmailSql("funnel_user_email")}, FALSE) THEN 1 ELSE 0 END) AS has_test,
+    MAX(CASE WHEN coalesce(${legacyStoredTestIdentityEmailSql("funnel_user_email")}, FALSE) THEN 1 ELSE 0 END) AS has_test,
     MAX(CASE WHEN lower(coalesce(funnel_user_email, '')) LIKE '%@builder.io' THEN 1 ELSE 0 END) AS has_builder,
     MAX(CASE WHEN event_name IN (${sqlNameList(JOURNEY_COHORT_EVENT_NAMES)}) THEN 1 ELSE 0 END) AS has_cohort,
     MAX(CASE WHEN event_name IN (${sqlNameList(JOURNEY_INTEGRATION_EVENT_NAMES)}) THEN 1 ELSE 0 END) AS has_standalone_setup
@@ -1532,7 +1532,7 @@ const ONBOARDING_JOURNEY_SCOPE_CTES = `, session_summary AS (
 const ONBOARDING_JOURNEY_INCLUDED_SESSION_FILTER = `has_test = 0
   AND ('{{emailFilter}}' IN ('', 'all') OR ('{{emailFilter}}' = 'exclude_builder' AND has_builder = 0) OR ('{{emailFilter}}' = 'only_builder' AND has_builder = 1))
   AND (has_cohort = 1 OR has_standalone_setup = 1)`;
-const ONBOARDING_JOURNEY_SESSIONLESS_IDENTITY_FILTER = `NOT COALESCE(${testIdentityEmailSql("e.funnel_user_email")}, FALSE)
+const ONBOARDING_JOURNEY_SESSIONLESS_IDENTITY_FILTER = `NOT COALESCE(${legacyStoredTestIdentityEmailSql("e.funnel_user_email")}, FALSE)
     AND ('{{emailFilter}}' IN ('', 'all') OR ('{{emailFilter}}' = 'exclude_builder' AND lower(coalesce(e.funnel_user_email, '')) NOT LIKE '%@builder.io') OR ('{{emailFilter}}' = 'only_builder' AND lower(coalesce(e.funnel_user_email, '')) LIKE '%@builder.io'))`;
 const ONBOARDING_JOURNEY_OUTPUT_LINK_CANDIDATE_FILTER = `${ONBOARDING_JOURNEY_INCLUDED_SESSION_FILTER}
   AND (
@@ -1602,7 +1602,7 @@ function buildOnboardingJourneyEventCtes(
         THEN NULLIF(e.properties::jsonb ->> 'generation_attempt_id', '')
     END AS output_attempt_id,
     CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
-      MAX(CASE WHEN coalesce(${testIdentityEmailSql("e.funnel_user_email")}, FALSE) THEN 1 ELSE 0 END)
+      MAX(CASE WHEN coalesce(${legacyStoredTestIdentityEmailSql("e.funnel_user_email")}, FALSE) THEN 1 ELSE 0 END)
         OVER (PARTITION BY e.session_id)
       ELSE 0 END AS has_test,
     CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
@@ -2269,7 +2269,7 @@ export function buildOnboardingJourneyPersonFollowupSql(
     AND ${FIRST_PARTY_TEMPLATE_FILTER}${nonProductionActivityFilter}
 ), activity_session_identity AS (
   SELECT session_id,
-    MAX(CAST(${testIdentityEmailSql("funnel_user_email")} AS integer)) AS has_test,
+    MAX(CAST(${legacyStoredTestIdentityEmailSql("funnel_user_email")} AS integer)) AS has_test,
     MAX(CASE WHEN lower(coalesce(funnel_user_email, '')) LIKE '%@builder.io' THEN 1 ELSE 0 END) AS has_builder
   FROM activity_events
   WHERE NULLIF(session_id, '') IS NOT NULL
@@ -2289,7 +2289,7 @@ export function buildOnboardingJourneyPersonFollowupSql(
   WHERE included.session_id IS NOT NULL OR (
     NULLIF(activity.session_id, '') IS NULL
     AND ${FUNNEL_EMAIL_FILTER.replace(/funnel_user_email/g, "activity.funnel_user_email")}
-    AND NOT ${testIdentityEmailSql("activity.funnel_user_email")}
+    AND NOT ${legacyStoredTestIdentityEmailSql("activity.funnel_user_email")}
   )
 ), event_keys AS (
   SELECT keyed.session_id, keyed.activity_app, keyed.event_at,

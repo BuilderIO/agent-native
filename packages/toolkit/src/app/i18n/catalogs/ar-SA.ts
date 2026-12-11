@@ -35,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "تعذّر تحميل السياق.",
   "composer.contextLinkRequired": "أدخل رابطًا.",
   "composer.submitFailed": "تعذّر الإرسال. حاول مجددًا.",
+  "composer.buildingDesignChanges": "جارٍ إنشاء تغييرات التصميم",
+  "composer.cancelSend": "إلغاء",
   "composer.attachmentsRemainAfterSubmit":
     "تم إرسال الرسالة، لكن ما زالت هناك مرفقات. أزِلها قبل الإرسال مرة أخرى.",
   "composer.addContext": "إضافة سياق",
@@ -4335,7 +4337,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "إعادة الربط",
   "googleServices.retry": "إعادة المحاولة",
   "googleServices.loadFailed": "تعذّر التحقق من وصول Google.",
-  "connectAgent.pillLabel": "الاتصال بوكيلك",
+  "connectAgent.pillLabel": "اربط جميع وكلائك",
   "connectAgent.copiedLabel": "تم نسخ المطالبة",
   "connectAgent.copyFailed": "تعذّر نسخ المطالبة",
   "connectAgent.menuItem": "الاتصال بوكيلك",

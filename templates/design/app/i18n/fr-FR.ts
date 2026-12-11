@@ -88,6 +88,7 @@ export default {
   root: {
     commandActions: "Actions",
     noCommands: "Aucune commande correspondante",
+    quickActions: "Actions rapides",
     searchCommands: "Rechercher des commandes",
     noSelection: "Aucune sélection",
     selectText: "Sélectionnez un calque de texte",
@@ -118,7 +119,6 @@ export default {
     openNavigation: "Ouvrir la navigation",
     signedInAs: "Connecté en tant que",
     inviteMembers: "Inviter des membres",
-    whatsNew: "Nouveautés",
     planFree: "Gratuit",
     planPro: "Pro",
     planEnterprise: "Enterprise",
@@ -241,6 +241,8 @@ export default {
       flex: "Flex",
       grid: "Grille",
       block: "Bloc",
+      blockUnavailable:
+        "Bloc nécessite du contenu qui s'écoule dans la mise en page",
       flexTitle: "Paramètres flex",
       gridTitle: "Paramètres de grille",
       distribution: "Répartition",
@@ -868,7 +870,6 @@ export default {
       catalogUnavailable:
         "Impossible de charger la bibliothèque complète de polices.",
       noTokens: "Aucun jeton de police",
-      noWeightTokens: "Aucun jeton de graisse",
     },
     fontFamilies: {
       inherit: "Hériter",
@@ -890,6 +891,8 @@ export default {
       bold: "Audacieux",
       extraBold: "Extra audacieux",
       black: "Noir",
+      italic: "{weight} italique",
+      variable: "Graisse : {value}",
     },
     textAligns: {
       left: "Gauche",
@@ -1296,7 +1299,6 @@ export default {
       resizeLeftPanel: "Redimensionner le panneau gauche",
       resizeInspector: "Redimensionner l’inspecteur",
       whatsNew: "Nouveautés",
-      viewAllUpdates: "Voir toutes les mises à jour",
       search: "Rechercher",
       hideFilePanel: "Masquer le panneau des fichiers",
       showFilePanel: "Afficher le panneau des fichiers",
@@ -1398,6 +1400,11 @@ export default {
       tooLarge:
         "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      liveMenu: {
+        selectForAgent: "Sélectionner pour l’agent",
+        comment: "Commenter",
+        copyToDesign: "Copier dans Design",
+      },
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
@@ -1786,10 +1793,6 @@ export default {
       textFromData:
         "Ce texte provient de données. Demandez à l'agent de le modifier.",
       askAgent: "Demander à l'agent",
-      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
-      turnDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      cancel: "Annuler",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
@@ -1827,7 +1830,7 @@ export default {
       star: "Étoile",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Demander à l’agent",
       more: "Plus d’outils",
@@ -1894,9 +1897,11 @@ export default {
         "Laissez une note sur un élément pour un collègue ou pour l’agent",
       interact: "Utiliser l’application en cours d’exécution",
       design: "Modifier sur le canevas",
+      commands: "Rechercher et lancer une commande",
+      zoom: "Zoom et réglages d'affichage",
     },
     imageBar: {
-      tool: "Image",
+      tool: "Créer une image",
       toolHelp: "Générer des images à partir d’un prompt",
       placeholder: "Décrivez une image",
       model: "Modèle",
@@ -1929,6 +1934,15 @@ export default {
       sendFailed:
         "Impossible d’envoyer ceci à l’agent. Votre message est revenu dans la barre.",
     },
+    textCommands: {
+      alignLeft: "Aligner le texte à gauche",
+      alignCenter: "Centrer le texte",
+      alignRight: "Aligner le texte à droite",
+      justify: "Justifier le texte",
+      uppercase: "Majuscules",
+      lowercase: "Minuscules",
+      capitalize: "Initiales en majuscules",
+    },
     keyboardShortcuts: {
       title: "Raccourcis clavier",
       close: "Fermer: Raccourcis clavier",
@@ -1958,6 +1972,7 @@ export default {
         alt: "Alt",
         shift: "Majuscule",
         arrowDown: "Flèche vers le bas",
+        space: "Espace",
         arrowLeft: "Flèche vers la gauche",
         arrowRight: "Flèche vers la droite",
         arrowUp: "Flèche vers le haut",
@@ -1996,7 +2011,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "Pipette",
         commentTool: "Épingler un commentaire",
@@ -2767,7 +2782,6 @@ export default {
     invalidWebsiteUrl: "Saisissez une URL HTTP ou HTTPS valide.",
     searchDesigns: "Rechercher des designs…",
     searchPresentations: "Rechercher des présentations…",
-    searchPages: "Rechercher des pages…",
     searchDesign: "Rechercher un design…",
     notReady:
       "La demande n’est pas prête. Vérifiez le contexte sélectionné et la connexion, puis réessayez.",
@@ -2778,7 +2792,6 @@ export default {
     design: "Références de design",
     slides: "Diapositives",
     referenceDesign: "Utiliser un design comme référence…",
-    contentPage: "Page Content…",
     connectFigma: "Connecter Figma",
     figmaReference: "Design Figma…",
     figmaDialogTitle: "Ajouter un design Figma",
@@ -2978,7 +2991,7 @@ export default {
     designNextPromptTitle: "Que veux-tu concevoir ensuite ?",
     designSomethingNewPromptTitle: "Créons quelque chose de nouveau",
     designTodayPromptTitle: "Que créons-nous aujourd’hui ?",
-    designGreeting: "Que concevons-nous, {{name}} ?",
+    designGreeting: "Que construisons-nous, {{name}} ?",
     presenceActive_one: "{{count}} personne active",
     presenceActive_many: "{{count}} personnes actives",
     presenceActive_other: "{{count}} personnes actives",
@@ -2991,6 +3004,7 @@ export default {
     searchPlaceholder: "Rechercher des modèles...",
     newDesign: "Nouveau Design",
     newDesignLower: "Nouveau design",
+    newFile: "Nouveau fichier",
     createDesignProject: "Créer un projet de conception",
     createdBy: "Créé par",
     allAuthors: "Tous les auteurs",

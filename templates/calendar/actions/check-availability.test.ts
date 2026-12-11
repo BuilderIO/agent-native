@@ -20,6 +20,10 @@ vi.mock("@agent-native/core/settings", () => ({
   readSetting: readSettingMock,
 }));
 
+vi.mock("@agent-native/core/localization/user-locale", () => ({
+  resolveUserLocale: vi.fn(async () => "en"),
+}));
+
 vi.mock("./list-events.js", () => ({
   listCalendarEvents: listCalendarEventsMock,
 }));
