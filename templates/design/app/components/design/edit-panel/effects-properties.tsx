@@ -557,7 +557,7 @@ function ShadowEffectRow({
               next && onChange({ inset: next === "inner" })
             }
           >
-            <SelectTrigger variant="ghost" icon={<SquareIcon />}>
+            <SelectTrigger icon={<SquareIcon />}>
               <SelectValue />
             </SelectTrigger>
             <SelectPopup>

@@ -168,7 +168,7 @@ function LayoutGuideRow({
             next && onChange({ kind: next as LayoutGuideKind })
           }
         >
-          <SelectTrigger variant="ghost" icon={<Icon />}>
+          <SelectTrigger icon={<Icon />}>
             <SelectValue />
           </SelectTrigger>
           <SelectPopup>
