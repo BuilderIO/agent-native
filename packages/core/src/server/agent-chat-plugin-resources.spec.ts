@@ -3719,6 +3719,8 @@ describe("compact skills summary and the request registry", () => {
       | "reasoningEffort"
       | "disableAutomaticContextPrefetch"
       | "initialToolNames"
+      | "leanPrompt"
+      | "systemPrompt"
     > = {},
   ) {
     createAgentChatPlugin({
@@ -3768,18 +3770,22 @@ describe("compact skills summary and the request registry", () => {
     expect(systemPrompt).toContain("emit them in the same step");
   });
 
-  it("forwards the context opt-out and keeps configured starter tools", async () => {
-    const { handler } = await mountLeanHandler(
+  it("forwards the context opt-out and keeps starter tools on the standard prompt path", async () => {
+    const { handler, systemPrompt } = await mountLeanHandler(
       { preset: "minimal", docs: true },
       {
         disableAutomaticContextPrefetch: true,
         initialToolNames: ["starter-action"],
+        leanPrompt: false,
+        systemPrompt: "App-owned system prompt",
       },
     );
 
     expect(handler.disableAutomaticContextPrefetch).toBe(true);
     expect(handler.initialToolNames).toContain("starter-action");
     expect(handler.actions).toHaveProperty("tool-search");
+    expect(systemPrompt).toContain("App-owned system prompt");
+    expect(systemPrompt).not.toContain("save-memory` writes personal memory");
   });
 
   it("forwards the widget validator and configured reasoning effort to the runtime handler", async () => {

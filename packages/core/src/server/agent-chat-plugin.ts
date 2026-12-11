@@ -3678,7 +3678,7 @@ export function createAgentChatPlugin(
           templateScripts,
           "tool",
           lazyContext ? chatInitialToolNames : undefined,
-        ) + corpusToolsPrompt;
+        ) + (options?.disableAutomaticContextPrefetch ? "" : corpusToolsPrompt);
       // The CLI listing reads every action's parameters, which converts each
       // schema, so it waits for the first dev prompt that asks for it.
       let devActionsPromptText: string | undefined;
@@ -3714,9 +3714,13 @@ export function createAgentChatPlugin(
           generateActionsPrompt(
             promptActions,
             mode,
-            mode === "tool" && lazyContext ? chatInitialToolNames : undefined,
+            mode === "tool" &&
+              lazyContext &&
+              options?.disableAutomaticContextPrefetch
+              ? chatInitialToolNames
+              : undefined,
           ) +
-          (loadCorpusToolsInitially
+          (loadCorpusToolsInitially && !options?.disableAutomaticContextPrefetch
             ? generateCorpusToolsPrompt(promptCorpus)
             : "")
         );
@@ -3736,6 +3740,9 @@ export function createAgentChatPlugin(
             ...(a2aAgentDelegationEnabled ? callAgentScript : {}),
           }),
           "tool",
+          lazyContext && options?.disableAutomaticContextPrefetch
+            ? chatInitialToolNames
+            : undefined,
         );
       };
 
@@ -5328,7 +5335,7 @@ export function createAgentChatPlugin(
         generateActionsPrompt(
           filterReadOnlyActions(templateScripts),
           "tool",
-          lazyContext ? effectiveInitialToolNames : undefined,
+          lazyContext ? chatInitialToolNames : undefined,
         ) +
         "\n\nYou are answering from a public shared page. Treat the visible resource as read-only: do not create, edit, delete, comment on, share, or otherwise mutate app data. If the user asks for a change, describe what you would change or suggest signing in to edit.";
       const resolveAnonymousReadOnlyPrompt = (): string => {
@@ -5347,6 +5354,9 @@ export function createAgentChatPlugin(
               filterReadOnlyActions(templateScripts),
             ),
             "tool",
+            lazyContext && options?.disableAutomaticContextPrefetch
+              ? chatInitialToolNames
+              : undefined,
           ) +
           "\n\nYou are answering from a public shared page. Treat the visible resource as read-only: do not create, edit, delete, comment on, share, or otherwise mutate app data. If the user asks for a change, describe what you would change or suggest signing in to edit."
         );
@@ -5661,7 +5671,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             lazyContext,
             options?.appId,
             undefined,
-            { disabledFrameworkGroups, skillReadTool },
+            {
+              disabledFrameworkGroups,
+              skillReadTool,
+              disableAutomaticContextPrefetch:
+                options?.disableAutomaticContextPrefetch,
+            },
           );
           // In lazy context mode, skip embedding the full schema. When database
           // tools are enabled the agent can call `db-schema` on demand.
@@ -11099,7 +11114,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               lazyContext,
               options?.appId,
               undefined,
-              { disabledFrameworkGroups, skillReadTool },
+              {
+                disabledFrameworkGroups,
+                skillReadTool,
+                disableAutomaticContextPrefetch:
+                  options?.disableAutomaticContextPrefetch,
+              },
             );
             const schemaBlock = lazyContext
               ? ""
