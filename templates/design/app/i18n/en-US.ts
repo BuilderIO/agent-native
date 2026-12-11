@@ -3335,7 +3335,6 @@ export default {
       starting: "Starting your app…",
       building: "Building your app…",
       buildFailed: "Couldn't build your app",
-      firstPromptChat: "The app is up. Have Builder build it.",
       retry: "Retry",
     },
     menu: {
