@@ -56,8 +56,9 @@ const registry: SignupPolicyRegistry = (globals.__agentNativeSignupPolicies ??=
 
 /**
  * Register a signup policy. Every registered policy is asked, and one refusal
- * refuses the account. Registering the same policy object again is a no-op.
- * Returns a function that removes it.
+ * refuses the account. A different policy under an id already taken throws in
+ * production; elsewhere it replaces the first, as a dev reload needs. Returns a
+ * function that removes the policy.
  */
 export function registerSignupAdmission(
   policy: SignupAdmissionPolicy,
@@ -69,8 +70,6 @@ export function registerSignupAdmission(
   if (existing < 0) {
     registry.policies.push(policy);
   } else if (registry.policies[existing] !== policy) {
-    // A dev reload runs the app's plugin again in the same process, with a new
-    // policy object. In production, two modules claimed one id.
     if (process.env.NODE_ENV === "production") {
       throw new Error(
         `Signup policy "${policy.id}" is already registered by another module.`,
@@ -114,7 +113,6 @@ async function askSignupPolicy(
       return "refused";
     }
     if (decision === undefined) return undefined;
-    // Policies are app code that may not be type-checked against this union.
     const status: unknown = (decision as { status?: unknown } | null)?.status;
     if (status === "admitted" || status === "refused") return status;
     console.error(
