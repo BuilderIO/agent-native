@@ -435,6 +435,8 @@ export async function uploadLocalRecording(
     serverRecordingId: serverId,
     staleServerRecordingIds: [...staleServerIds],
     lastError: null,
+    keptAfterUpload: null,
+    keptAfterUploadAt: null,
   });
 
   let uploaded: Awaited<ReturnType<typeof createAndUpload>>;
