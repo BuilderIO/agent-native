@@ -254,6 +254,19 @@ async function addToCollection(id: string, systemRole?: string) {
     .values({ id: `item-${id}`, ownerEmail, databaseId, documentId: id });
 }
 
+async function addCollectionSource(id: string, sourceType: string) {
+  await getDb()
+    .insert(schema.contentDatabaseSources)
+    .values({
+      id: `source-${id}`,
+      databaseId: `database-${id}`,
+      ownerEmail,
+      sourceType,
+      sourceName: "Collection source",
+      sourceTable: "synthetic-collection-source",
+    });
+}
+
 const unfinishedMigrationStates = ["applying", "applied", "verified"];
 
 async function addMigrationReceipt(
@@ -513,20 +526,36 @@ describe("an editor's open", () => {
     });
   });
 
-  it("leaves a page some source owns on its writer", async () => {
+  it("converts a page that follows a file in GitHub, as no one's edit", async () => {
     const id = await insertPage(stored, {
       sourceMode: "github",
       sourceRootPath: "github:example/docs@main",
       sourcePath: "docs/page.md",
     });
+    await addToCollection(id);
+    await addCollectionSource(id, "github");
 
     await expect(convertOnOpen(id)).resolves.toEqual({
       id,
-      status: "skipped",
-      reason: "ineligible",
-      blockers: ["source_owned"],
+      status: "converted",
     });
-    expect(await page(id)).toMatchObject({ liveBodySwitchedAt: null });
+    expect(await page(id)).toMatchObject({
+      content: canonicalizeNfm(stored),
+      updatedBy: null,
+    });
+    const entries = await getDb()
+      .select({
+        operation: schema.documentVersions.operation,
+        actorKind: schema.documentVersions.actorKind,
+        actorEmail: schema.documentVersions.actorEmail,
+      })
+      .from(schema.documentVersions)
+      .where(eq(schema.documentVersions.documentId, id));
+    expect(entries).toContainEqual({
+      operation: "switch-live-body",
+      actorKind: "source",
+      actorEmail: null,
+    });
   });
 });
 
@@ -565,16 +594,7 @@ describe("which pages can be switched", () => {
       blocker: "collection_source",
       setUp: async (id) => {
         await addToCollection(id, "files");
-        await getDb()
-          .insert(schema.contentDatabaseSources)
-          .values({
-            id: `source-${id}`,
-            databaseId: `database-${id}`,
-            ownerEmail,
-            sourceType: "mock-local",
-            sourceName: "Collection source",
-            sourceTable: "synthetic-collection-source",
-          });
+        await addCollectionSource(id, "mock-local");
       },
     },
     {
@@ -656,16 +676,14 @@ describe("which pages can be switched", () => {
         reason: "ineligible",
         blockers: [blocker],
       });
-      if (blocker !== "source_owned") {
-        const refusal = await as(ownerEmail, () =>
-          setSwitch.run({ id, switched: true }, ctx),
-        ).catch((error: unknown) => error);
-        expect(refusal).toMatchObject({
-          errorCode: "LIVE_BODY_SWITCH_INELIGIBLE",
-          statusCode: 409,
-          details: { blockers: [blocker] },
-        });
-      }
+      const refusal = await as(ownerEmail, () =>
+        setSwitch.run({ id, switched: true }, ctx),
+      ).catch((error: unknown) => error);
+      expect(refusal).toMatchObject({
+        errorCode: "LIVE_BODY_SWITCH_INELIGIBLE",
+        statusCode: 409,
+        details: { blockers: [blocker] },
+      });
       expect(await page(id)).toMatchObject({
         content: stored,
         bodyRevision: 1,

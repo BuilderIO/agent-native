@@ -5,6 +5,7 @@ import {
   ActionContractError,
   isAgentConnectionRequiredError,
 } from "@agent-native/core/action";
+import { LiveCopyError } from "@agent-native/core/collab";
 import { isPrivateBlobConfiguredForRequest } from "@agent-native/core/private-blob";
 import {
   deletePrivateMedia,
@@ -21,14 +22,12 @@ import {
   announceContentRecordsCreated,
   type CreatedContentRecord,
 } from "../server/lib/content-record-events.js";
-import {
-  assertLegacyBodyWriter,
-  lockLegacyBodyWrites,
-} from "../server/lib/document-body-revision.js";
+import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import {
   recordCreatedDocumentsHistory,
   recordDocumentHistoryTransition,
 } from "../server/lib/document-history.js";
+import { nextDocumentUpdatedAt } from "../server/lib/document-updated-at.js";
 import { firstRow } from "../server/lib/first-row.js";
 import {
   GitHubSourceDeadlineError,
@@ -42,7 +41,16 @@ import {
   type GitHubRepositoryTarget,
   type GitHubTreeEntry,
 } from "../server/lib/github-source-client.js";
+import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
 import { syncPageLinks, syncPageLinksMany } from "../server/lib/page-links.js";
+import { CONTENT_LIVE_COPY_EDITS } from "../server/live-copy/binding.js";
+import { drizzleOverExec } from "../server/live-copy/exec-db.js";
+import {
+  editContentLiveCopy,
+  isLiveCopyRefusal,
+  liveCopyBaseChanged,
+  liveCopyWriteLeftPath,
+} from "../server/live-copy/write.js";
 import { tabsFrozenBy } from "../shared/column-rules.js";
 import {
   classifyGitHubSourceFile,
@@ -131,7 +139,6 @@ type DocumentRow = typeof schema.documents.$inferSelect;
 type SourceRow = typeof schema.contentDatabaseSourceRows.$inferSelect;
 
 export const GITHUB_SYNC_OPERATION = "sync-github-source";
-const GITHUB_BODY_WRITER = { operation: "GitHub folder sync" };
 /** How long a running sync holds its lease; longer than any sync's budget. */
 const SYNC_LEASE_MS = 2 * 60 * 1000;
 /** Files previewed before linking, enough to see the frontmatter's shape. */
@@ -1272,12 +1279,10 @@ type StoredAssetRequest = Exclude<ImportAssetRequest, { kind: "remote" }>;
  * storage isn't set up or is down, and `"failed"` that this upload failed;
  * either way the page leaves the image out until a later sync can store it.
  * Null means the image can't be stored at all, and the page leaves it out.
- * `beforeUpload` runs before each copy the sync can't take back.
  */
 async function uploadAsset(
   run: SyncRun,
   request: StoredAssetRequest,
-  beforeUpload: () => Promise<void>,
 ): Promise<{ sha: string; url: string } | "no-storage" | "failed" | null> {
   if (request.kind === "data-url") {
     if (!isImportImageMediaType(request.mediaType)) return null;
@@ -1289,7 +1294,6 @@ async function uploadAsset(
     if (run.rejectedAssets.has(sha)) return null;
     if (run.failedAssetShas.has(sha)) return "failed";
     if (storageDown(run)) return "no-storage";
-    await beforeUpload();
     const extension = request.mediaType.split("/")[1]?.split("+")[0] ?? "img";
     const stored = await storeImage(run, {
       data,
@@ -1320,7 +1324,6 @@ async function uploadAsset(
   if (run.rejectedAssets.has(key)) return null;
   if (run.failedAssetShas.has(entry.sha)) return "failed";
   if (storageDown(run)) return "no-storage";
-  await beforeUpload();
   const data = await asLinker(run.state, run.database.orgId, () =>
     readGitHubBlob({
       owner: run.state.owner,
@@ -1353,12 +1356,7 @@ async function uploadAsset(
  * uses, with images copied into Content storage and links to other files in
  * the folder pointing at their pages.
  */
-async function buildPage(
-  run: SyncRun,
-  relativePath: string,
-  text: string,
-  beforeUpload: () => Promise<void>,
-) {
+async function buildPage(run: SyncRun, relativePath: string, text: string) {
   const draft = parseMarkdownImport({
     sourcePath: relativePath,
     text,
@@ -1388,7 +1386,7 @@ async function buildPage(
   let imagesWaiting = 0;
   let imagesFailed = false;
   for (const [key, request] of requests) {
-    const uploaded = await uploadAsset(run, request, beforeUpload);
+    const uploaded = await uploadAsset(run, request);
     if (uploaded === "no-storage" || uploaded === "failed") imagesWaiting += 1;
     if (uploaded === "failed") imagesFailed = true;
     if (
@@ -1705,17 +1703,6 @@ async function buildFile(
   const text = await readFileText(run, file);
   if (text === null) return { skipped: "not-text" };
   const linkedRow = file.row ?? file.renamedFrom;
-  // An upload can't roll back with the write, so a page the write would refuse
-  // refuses before the first one. Only a page this file's record still links
-  // refuses here: a restore that released the record gives the file a new
-  // page. The write rechecks both under its locks.
-  let uploadsAllowed: Promise<void> | undefined;
-  const beforeUpload = () =>
-    (uploadsAllowed ??= (async () => {
-      if (linkedRow && (await recordStillLinked(run.db, linkedRow))) {
-        await assertLegacyBodyWriter(linkedRow.documentId, GITHUB_BODY_WRITER);
-      }
-    })());
   const {
     draft,
     page,
@@ -1724,7 +1711,7 @@ async function buildFile(
     mediaIds,
     imagesWaiting,
     imagesFailed,
-  } = await buildPage(run, file.entry.path, text, beforeUpload);
+  } = await buildPage(run, file.entry.path, text);
   if (page.content.length > MAX_IMPORT_PAGE_CHARACTERS) {
     return { skipped: "too-large" };
   }
@@ -1783,79 +1770,215 @@ async function applyFile(
 ): Promise<FileOutcome> {
   const built = await buildFile(run, file);
   if ("skipped" in built) return built;
-  const { page, values, state: nextState } = built;
-  const linkedRow = file.row ?? file.renamedFrom;
-  const previous = linkedRow ? rowState(linkedRow) : null;
+  const { outcome, created } = await saveFile(run, built);
+  await announceContentRecordsCreated(created, "sync");
+  countSavedImages(built);
+  return outcome;
+}
 
-  let created: CreatedContentRecord[] = [];
-  const outcome = await withAppendPositions(run, () =>
-    run.db.transaction(async (tx: Db): Promise<FileOutcome> => {
+interface LinkedFile extends BuiltFile {
+  row: SourceRow;
+}
+
+function pageChanged({ row, state }: LinkedFile) {
+  const previous = rowState(row);
+  return (
+    !previous ||
+    previous.contentHash !== state.contentHash ||
+    previous.metaHash !== state.metaHash
+  );
+}
+
+function syncHistory(run: SyncRun, documentId: string) {
+  return {
+    groupId: `github:${run.sourceId}:${run.commitSha}:${documentId}`,
+    groupKind: "operation" as const,
+    actorKind: "source" as const,
+    actorEmail: null,
+    origin: "github",
+  };
+}
+
+async function recordPageChange(
+  tx: Db,
+  run: SyncRun,
+  before: DocumentRow,
+  after: { title: string; content: string; bodyRevision: number },
+  now: string,
+) {
+  if (before.title === after.title && before.content === after.content) return;
+  await recordDocumentHistoryTransition({
+    db: tx,
+    ownerEmail: before.ownerEmail,
+    documentId: before.id,
+    before: { title: before.title, content: before.content },
+    after: { title: after.title, content: after.content },
+    beforeBodyRevision: before.bodyRevision,
+    afterBodyRevision: after.bodyRevision,
+    cause: {
+      ...syncHistory(run, before.id),
+      operation: GITHUB_SYNC_OPERATION,
+    },
+    now,
+  });
+}
+
+function pageFields(
+  run: SyncRun,
+  { file, page }: LinkedFile,
+  document: DocumentRow,
+) {
+  return {
+    title: page.title,
+    description: page.description ?? "",
+    icon: page.icon ?? document.icon,
+    sourcePath: file.repoPath,
+    sourceUpdatedAt: run.now,
+  };
+}
+
+async function saveFileRecord(
+  tx: Db,
+  run: SyncRun,
+  linked: LinkedFile,
+): Promise<FileOutcome> {
+  const { file, row, values, state } = linked;
+  const valuesChanged = await writePropertyValues(
+    tx,
+    run,
+    row.documentId,
+    values,
+  );
+  await upsertSourceRow(tx, run, {
+    rowId: row.id,
+    itemId: row.databaseItemId,
+    documentId: row.documentId,
+    state,
+    values,
+  });
+  if (file.renamedFrom) return "renamed";
+  return pageChanged(linked) || valuesChanged ? "updated" : "unchanged";
+}
+
+async function saveFileThroughLiveCopy(
+  run: SyncRun,
+  linked: LinkedFile,
+  resetColumns: () => void,
+): Promise<FileOutcome> {
+  const { page, row, mediaIds } = linked;
+  // guard:allow-unscoped — the id comes from the collection's own source record, which the write rechecks under the collection's lock.
+  const stored = firstRow(
+    await run.db
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, row.documentId)),
+  );
+  let outcome: FileOutcome = "unchanged";
+  await editContentLiveCopy(row.documentId, {
+    edit: CONTENT_LIVE_COPY_EDITS.replaceBody,
+    input: { content: page.content, expected: stored?.content ?? "" },
+    cause: {
+      operation: GITHUB_SYNC_OPERATION,
+      bySource: true,
+      title: page.title,
+      historyGrouping: syncHistory(run, row.documentId),
+      lockCollections: [run.database.id],
+      beforeWrite: async (exec) => {
+        const tx = drizzleOverExec(exec);
+        await lockLinkedCollection(tx, run);
+        if (!(await recordStillLinked(tx, row))) throw new PageReleasedError();
+      },
+    },
+    persist: async (exec) => {
+      resetColumns();
+      const tx = drizzleOverExec(exec);
+      // guard:allow-unscoped — the page this commit locked.
+      const document = firstRow(
+        await tx
+          .select()
+          .from(schema.documents)
+          .where(eq(schema.documents.id, row.documentId)),
+      );
+      assert(document, "A live-copy commit holds its page's lock.");
+      const updatedAt = nextDocumentUpdatedAt(document.updatedAt);
+      await tx
+        .update(schema.documents)
+        .set({ ...pageFields(run, linked, document), updatedAt })
+        .where(eq(schema.documents.id, document.id));
+      await recordPageChange(
+        tx,
+        run,
+        document,
+        {
+          title: page.title,
+          content: document.content,
+          bodyRevision: document.bodyRevision,
+        },
+        updatedAt,
+      );
+      await bindStoredImages(tx, [{ documentId: document.id, mediaIds }]);
+      outcome = await saveFileRecord(tx, run, linked);
+    },
+  });
+  return outcome;
+}
+
+class PageReleasedError extends Error {}
+
+async function saveFileInTransaction(
+  run: SyncRun,
+  built: BuiltFile,
+  linkedRow: SourceRow | null,
+  leaveLiveCopy: boolean,
+): Promise<{ outcome: FileOutcome; created: CreatedContentRecord[] }> {
+  const { file, page } = built;
+  return withAppendPositions(run, () =>
+    run.db.transaction(async (tx: Db) => {
       await lockLinkedCollection(tx, run);
       // A restore that released the page since this sync planned the
       // file deleted its record; the file then gets a new page.
-      const linked =
-        linkedRow && (await recordStillLinked(tx, linkedRow))
-          ? linkedRow
-          : null;
-      if (linked) {
+      if (linkedRow && (await recordStillLinked(tx, linkedRow))) {
+        const linked: LinkedFile = { ...built, row: linkedRow };
         // guard:allow-unscoped — the id comes from the collection's own
         // source record, which this transaction just found still linked
         // under the collection's lock.
         const [document] = await tx
           .select()
           .from(schema.documents)
-          .where(eq(schema.documents.id, linked.documentId));
+          .where(eq(schema.documents.id, linkedRow.documentId));
         if (document) {
-          const bodyChanged =
-            !previous ||
-            previous.contentHash !== nextState.contentHash ||
-            previous.metaHash !== nextState.metaHash;
-          const moved = document.sourcePath !== file.repoPath;
-          if (bodyChanged) {
-            const legacy = await lockLegacyBodyWrites(tx, [document.id], {
-              ...GITHUB_BODY_WRITER,
-              content: page.content,
-            });
-            const [written] = await tx
-              .update(schema.documents)
-              .set({
-                title: page.title,
-                content: page.content,
-                bodyRevision: legacy.bodyRevision(page.content),
-                description: page.description ?? "",
-                icon: page.icon ?? document.icon,
-                sourcePath: file.repoPath,
-                sourceUpdatedAt: run.now,
-                updatedAt: run.now,
-              })
-              .where(eq(schema.documents.id, document.id))
-              .returning({ bodyRevision: schema.documents.bodyRevision });
-            if (
-              document.title !== page.title ||
-              document.content !== page.content
-            ) {
-              await recordDocumentHistoryTransition({
-                db: tx,
-                ownerEmail: document.ownerEmail,
-                documentId: document.id,
-                before: {
-                  title: document.title,
-                  content: document.content,
-                },
-                after: { title: page.title, content: page.content },
-                beforeBodyRevision: document.bodyRevision,
-                afterBodyRevision: written?.bodyRevision,
-                cause: {
-                  groupId: `github:${run.sourceId}:${run.commitSha}:${document.id}`,
-                  groupKind: "operation",
-                  actorKind: "source",
-                  actorEmail: null,
-                  origin: "github",
-                  operation: GITHUB_SYNC_OPERATION,
-                },
-                now: run.now,
-              });
+          if (pageChanged(linked)) {
+            if (leaveLiveCopy) {
+              await tx
+                .update(schema.documents)
+                .set({ liveBodySwitchedAt: null })
+                .where(eq(schema.documents.id, document.id));
             }
+            const legacy = await lockLegacyBodyWrites(tx, [document.id], {
+              operation: "GitHub folder sync",
+              content: page.content,
+              routed: true,
+            });
+            const written = firstRow(
+              await tx
+                .update(schema.documents)
+                .set({
+                  ...pageFields(run, linked, document),
+                  content: page.content,
+                  bodyRevision: legacy.bodyRevision(page.content),
+                  updatedAt: run.now,
+                })
+                .where(eq(schema.documents.id, document.id))
+                .returning({ bodyRevision: schema.documents.bodyRevision }),
+            );
+            assert(written, "The sync's transaction holds its page's lock.");
+            await recordPageChange(
+              tx,
+              run,
+              document,
+              { ...page, bodyRevision: written.bodyRevision },
+              run.now,
+            );
             await bindStoredImages(tx, [
               { documentId: document.id, mediaIds: built.mediaIds },
             ]);
@@ -1864,7 +1987,7 @@ async function applyFile(
               before: document.content,
               after: page.content,
             });
-          } else if (moved) {
+          } else if (document.sourcePath !== file.repoPath) {
             await tx
               .update(schema.documents)
               .set({
@@ -1874,38 +1997,86 @@ async function applyFile(
               })
               .where(eq(schema.documents.id, document.id));
           }
-          const valuesChanged = await writePropertyValues(
-            tx,
-            run,
-            document.id,
-            values,
-          );
-          await upsertSourceRow(tx, run, {
-            rowId: linked.id,
-            itemId: linked.databaseItemId,
-            documentId: document.id,
-            state: nextState,
-            values,
-          });
-          return file.renamedFrom
-            ? "renamed"
-            : bodyChanged || valuesChanged
-              ? "updated"
-              : "unchanged";
+          return {
+            outcome: await saveFileRecord(tx, run, linked),
+            created: [],
+          };
         }
         // The page is gone for good (purged from Trash): the file gets a
         // new page, and the stale row is replaced below.
         await tx
           .delete(schema.contentDatabaseSourceRows)
-          .where(eq(schema.contentDatabaseSourceRows.id, linked.id));
+          .where(eq(schema.contentDatabaseSourceRows.id, linkedRow.id));
       }
-      created = await insertNewPages(tx, run, [built]);
-      return "created";
+      const created = await insertNewPages(tx, run, [built]);
+      return { outcome: "created" as const, created };
     }),
   );
-  await announceContentRecordsCreated(created, "sync");
-  countSavedImages(built);
-  return outcome;
+}
+
+const FILE_SAVE_ATTEMPTS = 3;
+
+function pageMovedUnderWrite(error: unknown) {
+  return (
+    liveCopyWriteLeftPath(error) ||
+    liveCopyBaseChanged(error) ||
+    (error instanceof LiveCopyError && error.code === "version_conflict") ||
+    (error instanceof ActionContractError &&
+      error.errorCode === "DOCUMENT_METADATA_SCOPE_CHANGED")
+  );
+}
+
+function liveCopyWorkerFailed(error: unknown) {
+  return (
+    error instanceof LiveCopyError &&
+    (error.code === "build_failed" || error.code === "derive_failed")
+  );
+}
+
+async function saveFile(
+  run: SyncRun,
+  built: BuiltFile,
+): Promise<{ outcome: FileOutcome; created: CreatedContentRecord[] }> {
+  let row = built.file.row ?? built.file.renamedFrom;
+  let leaveLiveCopy = false;
+  const columns = structuredClone(run.columns);
+  const resetColumns = () => {
+    run.columns = structuredClone(columns);
+  };
+  for (let attempt = 1; ; attempt += 1) {
+    resetColumns();
+    try {
+      const linked = row ? { ...built, row } : null;
+      if (
+        linked &&
+        !leaveLiveCopy &&
+        pageChanged(linked) &&
+        (await isLiveBodyWriterPage(linked.row.documentId))
+      ) {
+        const outcome = await saveFileThroughLiveCopy(
+          run,
+          linked,
+          resetColumns,
+        );
+        return { outcome, created: [] };
+      }
+      return await saveFileInTransaction(run, built, row, leaveLiveCopy);
+    } catch (error) {
+      if (error instanceof PageReleasedError) {
+        row = null;
+        continue;
+      }
+      const moved = pageMovedUnderWrite(error);
+      const retryable = moved || liveCopyWorkerFailed(error);
+      if (retryable && attempt < FILE_SAVE_ATTEMPTS) continue;
+      if (moved || !isLiveCopyRefusal(error)) throw error;
+      console.warn(
+        `[github-source] page ${row?.documentId} left its live copy, which couldn't take its file:`,
+        error.message,
+      );
+      leaveLiveCopy = true;
+    }
+  }
 }
 
 /** New files a sync writes in one transaction. */
