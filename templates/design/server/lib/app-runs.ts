@@ -238,7 +238,7 @@ async function logFusionRun(
       onEvent,
     });
   } catch (error) {
-    await finishRun(id, {
+    await finishRun(id, run.buildBatchId, {
       outcome: "failed",
       summary: error instanceof Error ? error.message : String(error),
       changedFiles: null,
@@ -248,7 +248,7 @@ async function logFusionRun(
 
   const outcome = outcomeForResult(result, fireAndForget);
   const streamSeen = !fireAndForget && !result.unconfirmed && !result.timedOut;
-  await finishRun(id, {
+  await finishRun(id, run.buildBatchId, {
     outcome,
     summary: (result.response ?? result.error)?.slice(0, MAX_SUMMARY_LENGTH),
     changedFiles: streamSeen && unlistedTools.size === 0 ? [...changed] : null,
@@ -258,6 +258,7 @@ async function logFusionRun(
 
 async function finishRun(
   id: string,
+  buildBatchId: string | undefined,
   update: Pick<AppRun, "outcome" | "changedFiles"> & {
     summary: string | null | undefined;
   },
@@ -277,6 +278,17 @@ async function finishRun(
           eq(schema.designAppRuns.outcome, "running"),
         ),
       );
+    if (buildBatchId && update.outcome !== "completed") {
+      await getDb()
+        .update(schema.designFusionEdits)
+        .set({ status: "error", updatedAt: new Date().toISOString() })
+        .where(
+          and(
+            eq(schema.designFusionEdits.batchId, buildBatchId),
+            eq(schema.designFusionEdits.status, "sent"),
+          ),
+        );
+    }
   } catch (error) {
     console.error("[design:app-runs] could not record the run's end", error);
   }
