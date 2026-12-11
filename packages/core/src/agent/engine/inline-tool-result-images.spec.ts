@@ -46,10 +46,10 @@ function imagesOf(message: EngineMessage | undefined) {
 }
 
 describe("inlineOwnedToolResultImages", () => {
-  let fetchSpy: ReturnType<typeof vi.fn>;
+  let fetchSpy: ReturnType<typeof vi.fn<typeof fetch>>;
 
   beforeEach(() => {
-    fetchSpy = vi.fn(async () => pngResponse());
+    fetchSpy = vi.fn<typeof fetch>(async () => pngResponse());
     vi.stubGlobal("fetch", fetchSpy);
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
@@ -91,10 +91,10 @@ describe("inlineOwnedToolResultImages", () => {
       resolveFetchStarted = resolve;
     });
     fetchSpy.mockImplementation(
-      async (_url: URL, init: RequestInit) =>
-        await new Promise<Response>((_resolve, reject) => {
+      (_url: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
           resolveFetchStarted();
-          init.signal?.addEventListener(
+          init?.signal?.addEventListener(
             "abort",
             () => reject(new Error("aborted")),
             { once: true },

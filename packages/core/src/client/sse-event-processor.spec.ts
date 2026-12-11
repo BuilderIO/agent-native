@@ -5919,7 +5919,7 @@ describe("auto-continue on a deployment that replaces the error message", () => 
     expect(outcome.continued).toBe(false);
     const last = outcome.results?.at(-1) as any;
     expect(last.content.at(-1).text).toContain(
-      "export a smaller PNG, JPEG, GIF, or WebP",
+      "use a smaller PNG, JPEG, GIF, or WebP",
     );
     expect(last.content.at(-1).text).not.toMatch(/retry/i);
     expect(last.metadata.custom.runError).toMatchObject({
