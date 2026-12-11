@@ -778,8 +778,6 @@ describe("opening a page", () => {
           `${index === 1 ? "New " : ""}${text}${peerParagraphs.includes(index) ? " Beta" : ""}`,
       );
       expect(opened.editor.state.doc.textContent).toBe(merged.join(""));
-      // The save runs on a timer after settle(), so only this editor's own
-      // onChange payload can stand in for the saved body.
       await vi.waitFor(() => {
         const payload: string | undefined = opened.onChange.mock.lastCall?.[0];
         for (const text of merged) expect(payload).toContain(text);
