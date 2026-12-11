@@ -1401,7 +1401,7 @@ describe("scopedAnalyticsSql", () => {
         ],
       );
       for (const column of ["user_id", "event.user_id"]) {
-        const sql = `SELECT user_id FROM analytics_events AS event WHERE NOT ${storedPredicate.replaceAll("stored_email", column)}`;
+        const sql = `SELECT user_id FROM analytics_events AS event WHERE NOT ${storedPredicate.replace(/stored_email/g, column)}`;
         const scoped = scopedAnalyticsSql(
           sql,
           { userEmail: "owner@example.org", orgId: null },
