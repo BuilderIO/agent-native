@@ -88,9 +88,13 @@ vi.mock("../db/index.js", async () => {
 import { sql } from "drizzle-orm";
 
 import { LeaseLostError } from "./recording-leases.js";
-import { STITCH_LEASE_RENEW_MS } from "./stitch-job-store.js";
+import {
+  STITCH_LEASE_RENEW_MS,
+  StitchJobSettledError,
+} from "./stitch-job-store.js";
 import {
   downloadStitchSource,
+  recoverStitchJobs,
   resolveStitchDestinationProvider,
   runDurableStitchJob,
   STITCH_BACKGROUND_FUNCTION_BUDGET_MS,
@@ -133,6 +137,8 @@ const recording = {
   videoUrl: "https://storage.example/clips/src-1.mp4",
   storageMode: "own" as const,
   videoSizeBytes: 10,
+  ownerEmail: "owner@example.com",
+  orgId: "org-1",
 };
 
 function drippingResponse(signal: AbortSignal): Response {
@@ -200,6 +206,8 @@ describe("source downloads", () => {
       recording.videoUrl,
       expect.objectContaining({
         recordingId: "src-1",
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
         timeoutMs: 30 * 60_000,
         signal: expect.any(AbortSignal),
       }),
@@ -371,6 +379,35 @@ describe("durable runner", () => {
       expect.any(Function),
     );
     expect(mocks.dbUpdate).toHaveBeenCalled();
+  });
+
+  it("skips a job out of attempts that another worker already failed", async () => {
+    mocks.claim.mockResolvedValue({ claimed: false, reason: "exhausted" });
+    mocks.settle.mockRejectedValue(new StitchJobSettledError("dest"));
+    await expect(runDurableStitchJob("dest")).resolves.toEqual({
+      status: "skipped",
+      reason: "exhausted",
+    });
+  });
+
+  it("keeps sweeping past an abandoned stitch it could not fail and counts only those it failed", async () => {
+    mocks.plan.mockResolvedValue({
+      dispatch: [],
+      exhausted: [{ recordingId: "c" }],
+      orphaned: [{ recordingId: "a" }, { recordingId: "b" }],
+    });
+    mocks.settle
+      .mockRejectedValueOnce(new StitchJobSettledError("a"))
+      .mockRejectedValueOnce(new Error("database unavailable"));
+    await expect(recoverStitchJobs()).resolves.toEqual({
+      dispatched: 0,
+      failed: 1,
+    });
+    expect(mocks.claimLease.mock.calls.map(([key]) => key)).toEqual([
+      "stitch:a",
+      "stitch:b",
+      "stitch:c",
+    ]);
   });
 
   it("stops the stitch and leaves the recording alone once the lease is lost", async () => {

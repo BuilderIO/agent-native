@@ -68,6 +68,7 @@ import {
   STITCH_LEASE_MS,
   STITCH_LEASE_RENEW_MS,
   STITCH_MAX_ATTEMPTS,
+  StitchJobSettledError,
   stitchJobSourceIds,
   stitchLeaseKey,
   type StitchClaim,
@@ -614,6 +615,7 @@ export async function concatVideoFiles(
   // One ffprobe at a time: probes are quick and the host is shared.
   const probes: Awaited<ReturnType<typeof probeStitchSource>>[] = [];
   for (const source of sources) {
+    signal?.throwIfAborted();
     probes.push(await probeStitchSource(source.path));
   }
   const plan = planStitch(probes);
@@ -927,7 +929,13 @@ function sourceLimitError(
 export async function downloadStitchSource(
   recording: Pick<
     RecordingRow,
-    "id" | "title" | "videoUrl" | "storageMode" | "videoSizeBytes"
+    | "id"
+    | "title"
+    | "videoUrl"
+    | "storageMode"
+    | "videoSizeBytes"
+    | "ownerEmail"
+    | "orgId"
   >,
   path: string,
   budget: StitchByteBudget,
@@ -974,6 +982,8 @@ export async function downloadStitchSource(
     const response = await fetchRecordingMediaResponse(videoUrl, {
       recordingId: recording.id,
       storageMode: recording.storageMode,
+      ownerEmail: recording.ownerEmail,
+      orgId: recording.orgId,
       timeoutMs: options.maxMs ?? STITCH_SOURCE_TRANSFER_MAX_MS,
       signal: controller.signal,
     });
@@ -1511,6 +1521,7 @@ async function runStitchJob(
       now: new Date().toISOString(),
       thumbnailUrl: shareableThumbnail(sources[0]),
     };
+    signal.throwIfAborted();
     await promoteStitch(lease, ready);
     // The row now points at the upload: never delete it from here on.
     uploadedUrl = null;
@@ -1538,6 +1549,12 @@ async function runStitchJob(
     }
     const reason = shortReason(cause);
     console.warn(`[stitch-job] ${recordingId} failed:`, reason);
+    try {
+      await failStitch(lease, recordingId, reason);
+    } catch (failError) {
+      if (isLeaseLost(failError)) return { status: "lost" };
+      throw failError;
+    }
     if (uploadedUrl) {
       await deleteStoredMediaUrl(uploadedUrl, { recordingId }).catch(
         (cleanupError) => {
@@ -1550,12 +1567,6 @@ async function runStitchJob(
           });
         },
       );
-    }
-    try {
-      await failStitch(lease, recordingId, reason);
-    } catch (failError) {
-      if (isLeaseLost(failError)) return { status: "lost" };
-      throw failError;
     }
     return { status: "failed", reason };
   } finally {
@@ -1586,18 +1597,38 @@ async function failAbandonedStitch(
 ): Promise<boolean> {
   const lease = await claimLease(stitchLeaseKey(recordingId), STITCH_LEASE_MS);
   if (!lease) return false;
-  await failStitch(lease, recordingId, reason);
-  return true;
+  try {
+    await failStitch(lease, recordingId, reason);
+    return true;
+  } catch (error) {
+    if (error instanceof StitchJobSettledError) return false;
+    throw error;
+  }
+}
+
+async function failAbandonedStitches(
+  jobs: readonly StitchJobRow[],
+  reason: string,
+): Promise<number> {
+  let failed = 0;
+  for (const job of jobs) {
+    try {
+      if (await failAbandonedStitch(job.recordingId, reason)) failed += 1;
+    } catch (error) {
+      console.warn("[stitch-job] could not fail an abandoned stitch", {
+        recordingId: job.recordingId,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+  return failed;
 }
 
 export type DurableStitchResult =
   | StitchJobOutcome
   | {
       status: "skipped";
-      reason: Exclude<
-        Extract<StitchClaim, { claimed: false }>["reason"],
-        "exhausted"
-      >;
+      reason: Extract<StitchClaim, { claimed: false }>["reason"];
     };
 
 /**
@@ -1612,8 +1643,10 @@ export async function runDurableStitchJob(
 ): Promise<DurableStitchResult> {
   const claim = await claimStitchJob(recordingId);
   if (!claim.claimed) {
-    if (claim.reason === "exhausted") {
-      await failAbandonedStitch(recordingId, EXHAUSTED_REASON);
+    if (
+      claim.reason === "exhausted" &&
+      (await failAbandonedStitch(recordingId, EXHAUSTED_REASON))
+    ) {
       return { status: "failed", reason: EXHAUSTED_REASON };
     }
     return { status: "skipped", reason: claim.reason };
@@ -1685,17 +1718,9 @@ export async function recoverStitchJobs(now: number = Date.now()): Promise<{
   failed: number;
 }> {
   const plan = await planStitchRecovery(now);
-  let failed = 0;
-  for (const job of plan.orphaned) {
-    if (await failAbandonedStitch(job.recordingId, ORPHANED_REASON)) {
-      failed += 1;
-    }
-  }
-  for (const job of plan.exhausted) {
-    if (await failAbandonedStitch(job.recordingId, EXHAUSTED_REASON)) {
-      failed += 1;
-    }
-  }
+  const failed =
+    (await failAbandonedStitches(plan.orphaned, ORPHANED_REASON)) +
+    (await failAbandonedStitches(plan.exhausted, EXHAUSTED_REASON));
   let dispatched = 0;
   for (const job of plan.dispatch) {
     try {

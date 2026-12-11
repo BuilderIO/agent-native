@@ -22,7 +22,7 @@ vi.mock("../db/index.js", async () => {
 });
 
 const { getDb } = await import("../db/index.js");
-const { isLeaseLost } = await import("./recording-leases.js");
+const { claimLease, isLeaseLost } = await import("./recording-leases.js");
 const {
   assertStitchCapacity,
   claimStitchJob,
@@ -38,6 +38,8 @@ const {
   STITCH_MAX_ACTIVE_TOTAL,
   STITCH_MAX_ATTEMPTS,
   STITCH_MAX_RUNNING,
+  StitchJobSettledError,
+  stitchLeaseKey,
   StitchQueueFullError,
 } = await import("./stitch-job-store.js");
 
@@ -216,6 +218,21 @@ describe("stitch job leases", () => {
       state: "failed",
       lastError: "recording changed",
     });
+  });
+
+  it("frees the lease of a late worker that finds the job settled", async () => {
+    await queue("rec-1");
+    await settle(await claimed("rec-1"), "rec-1", "failed", "gave up");
+
+    const late = await claimLease(stitchLeaseKey("rec-1"), STITCH_LEASE_MS);
+    if (!late) throw new Error("expected the settled job's lease to be free");
+    await expect(settle(late, "rec-1", "failed", "again")).rejects.toThrow(
+      StitchJobSettledError,
+    );
+    expect(await job("rec-1")).toMatchObject({ lastError: "gave up" });
+    await expect(
+      claimLease(stitchLeaseKey("rec-1"), STITCH_LEASE_MS),
+    ).resolves.not.toBeNull();
   });
 
   it("stops after the last attempt", async () => {

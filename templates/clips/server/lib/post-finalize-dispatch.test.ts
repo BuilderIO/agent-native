@@ -228,13 +228,16 @@ describe("post-finalize dispatch", () => {
       kind: "stitch",
       awaitDurableAcceptance: true,
     });
-    const rejection = expect(dispatch).rejects.toThrow(
-      "worker acceptance timed out after 10000ms",
+    const failure = dispatch.then(
+      () => null,
+      (error: unknown) => error,
     );
 
     await vi.advanceTimersByTimeAsync(10_000);
 
-    await rejection;
+    expect(String(await failure)).toContain(
+      "worker acceptance timed out after 10000ms",
+    );
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe(
       "https://clips.example/.netlify/functions/server-agent-background",
     );
@@ -266,9 +269,7 @@ describe("post-finalize dispatch", () => {
 
   it("leaves a stitch the durable function refused to the recovery sweep", async () => {
     vi.stubEnv("NETLIFY", "true");
-    vi.mocked(fetch).mockResolvedValueOnce(
-      new Response(null, { status: 503 }),
-    );
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }));
 
     await expect(
       dispatchPostFinalizeJob({

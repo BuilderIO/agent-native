@@ -9,7 +9,18 @@
  * `writeUnderLease`, so a worker that lost its lease can never overwrite the
  * outcome of the one that took over.
  */
-import { and, asc, eq, inArray, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
+import {
+  and,
+  asc,
+  eq,
+  inArray,
+  lt,
+  lte,
+  ne,
+  or,
+  sql,
+  type SQL,
+} from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
 import {
@@ -173,7 +184,9 @@ export type StitchClaim =
  * worker's lease ran out. Refuses when STITCH_MAX_RUNNING other stitches hold
  * live leases (the job stays queued for the sweep) or every attempt was used.
  */
-export async function claimStitchJob(recordingId: string): Promise<StitchClaim> {
+export async function claimStitchJob(
+  recordingId: string,
+): Promise<StitchClaim> {
   const db = getDb();
   const lease = await claimLease(stitchLeaseKey(recordingId), STITCH_LEASE_MS);
   if (lease) {
@@ -228,11 +241,19 @@ export function renewStitchLease(lease: StitchLease): Promise<boolean> {
   return renewLease(lease, STITCH_LEASE_MS);
 }
 
+export class StitchJobSettledError extends Error {
+  constructor(recordingId: string) {
+    super(`The stitch job for ${recordingId} was already settled.`);
+    this.name = "StitchJobSettledError";
+  }
+}
+
 /**
  * Settles the job and writes its recording in one transaction, both fenced by
  * the lease: once it ran out, nothing is written and LeaseLostError is thrown.
  * `writeRecording` may throw to leave the job unsettled. The lease is released
- * afterwards.
+ * afterwards, and StitchJobSettledError is thrown when the job had already
+ * settled.
  */
 export async function settleStitchJob<Row>(
   lease: StitchLease,
@@ -262,17 +283,14 @@ export async function settleStitchJob<Row>(
       return [{ recordingRows: await writeRecording(tx, held) }];
     }),
   );
-  const rows = settled.flatMap((entry) => entry.recordingRows);
-  if (settled.length === 0) {
-    throw new Error(`The stitch job for ${recordingId} was already settled.`);
-  }
   await releaseLease(lease).catch((error: unknown) => {
     console.warn("[stitch-job] could not release the lease", {
       recordingId,
       error: error instanceof Error ? error.message : String(error),
     });
   });
-  return rows;
+  if (settled.length === 0) throw new StitchJobSettledError(recordingId);
+  return settled.flatMap((entry) => entry.recordingRows);
 }
 
 export interface StitchRecoveryPlan {

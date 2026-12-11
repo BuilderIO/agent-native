@@ -165,7 +165,8 @@ export default defineAction({
       createdAt: now,
       updatedAt: now,
       // A server stitch gets its own thumbnail once the video is ready.
-      thumbnailUrl: videoUrl && !firstSource.done ? firstSource.value.thumbnailUrl : null,
+      thumbnailUrl:
+        videoUrl && !firstSource.done ? firstSource.value.thumbnailUrl : null,
       ...(videoUrl
         ? {}
         : { thumbnailStatus: "pending" as const, storageMode: "own" as const }),
