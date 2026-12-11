@@ -518,8 +518,10 @@ async function assertMailConnected(page: Page, step: Step): Promise<void> {
 
 async function runStep(page: Page, step: Step): Promise<void> {
   if ("ifVisible" in step) {
+    const condition = interpolate(step.ifVisible);
+    await assertMailConnected(page, { ifVisible: condition, then: [] });
     const shown = await page
-      .locator(interpolate(step.ifVisible))
+      .locator(condition)
       .first()
       .waitFor({ state: "visible", timeout: 5_000 })
       .then(

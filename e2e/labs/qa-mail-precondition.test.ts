@@ -75,6 +75,32 @@ test("clicks and assertions that address the disconnected state are exempt", () 
   );
 });
 
+test("conditional row and QA conversation targets are guarded", () => {
+  for (const ifVisible of [
+    "[data-mail-row-index]",
+    "[data-inbox-thread-id]",
+    "[data-mail-thread-id]",
+    "text=QA conversation 1",
+    'role=button[name="QA conversation 3"]',
+  ])
+    assert.equal(mailContentAssertion({ ifVisible }, "mail-2"), ifVisible);
+  assert.equal(
+    mailContentAssertion({ ifVisible: "[data-mail-row-index]" }, "forms-2"),
+    null,
+  );
+});
+
+test("conditional disconnected-state targets are exempt", () => {
+  for (const ifVisible of [
+    "text=Gmail is not connected",
+    'role=button[name="Connect Gmail"]',
+    "[data-mail-row-index], text=Gmail is not connected",
+    "text=QA conversation 1, text=Connect Gmail",
+    ".compose-button",
+  ])
+    assert.equal(mailContentAssertion({ ifVisible }, "mail-2"), null);
+});
+
 test("precondition error carries the QA precondition prefix", () => {
   assert.match(
     mailDisconnectedPreconditionError("Inbox").message,

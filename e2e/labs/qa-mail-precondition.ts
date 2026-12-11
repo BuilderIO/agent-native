@@ -16,11 +16,17 @@ const DISCONNECTED_STATE_TARGETS = [MAIL_DISCONNECTED_TEXT, "Connect Gmail"];
  * does not need mailbox content or addresses the disconnected state itself.
  */
 export function mailContentAssertion(
-  step: { expectText?: string; expectVisible?: string; click?: string },
+  step: {
+    expectText?: string;
+    expectVisible?: string;
+    click?: string;
+    ifVisible?: string;
+  },
   app: string,
 ): string | null {
   if (app !== "mail-2") return null;
-  const target = step.expectVisible ?? step.expectText ?? step.click;
+  const target =
+    step.expectVisible ?? step.expectText ?? step.click ?? step.ifVisible;
   if (target === undefined) return null;
   if (DISCONNECTED_STATE_TARGETS.some((t) => target.includes(t))) return null;
   if (MAIL_ROW_SELECTORS.some((s) => target.includes(s))) return target;
