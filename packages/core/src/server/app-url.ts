@@ -74,9 +74,19 @@ function normalizePlatformUrl(value: string | undefined): string | undefined {
   }
 }
 
+/**
+ * True when Vercel itself says this deployment is a preview. Vercel's own
+ * target wins over AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT here, so a preview
+ * never resolves to the production alias.
+ */
+export function isVercelPreviewDeployment(): boolean {
+  return process.env.VERCEL_ENV?.trim().toLowerCase() === "preview";
+}
+
 export function vercelDeploymentUrl(): string | undefined {
   const branchUrl = getAppConfig().runtime.vercelBranchUrl;
-  const production = resolveDeployEnvironment() === "production";
+  const production =
+    !isVercelPreviewDeployment() && resolveDeployEnvironment() === "production";
   const candidates = production
     ? [
         process.env.VERCEL_PROJECT_PRODUCTION_URL,
@@ -141,10 +151,10 @@ export function resolveAppRuntimeUrl(): string | undefined {
   const config = getAppConfig();
   if (config.workspace.gatewayUrl) return config.workspace.gatewayUrl;
 
-  const isVercelPreview =
-    process.env.VERCEL_ENV?.trim().toLowerCase() === "preview";
   const deploymentUrl =
-    isVercelPreview || !config.app.url ? vercelDeploymentUrl() : undefined;
+    isVercelPreviewDeployment() || !config.app.url
+      ? vercelDeploymentUrl()
+      : undefined;
 
   return (
     deploymentUrl ?? config.app.url ?? firstConfiguredUrl(["URL", "DEPLOY_URL"])

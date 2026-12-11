@@ -11,7 +11,7 @@ import {
   getConfiguredAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
-import { vercelDeploymentUrl } from "./app-url.js";
+import { isVercelPreviewDeployment, vercelDeploymentUrl } from "./app-url.js";
 import { publicFrameworkPath } from "./framework-route-prefix.js";
 import { getRequestContext } from "./request-context.js";
 
@@ -68,8 +68,7 @@ export function resolveSelfDispatchBaseUrl(event?: any): string {
  * fallback to a bad host there would drop background work invisibly.
  */
 export function resolveDeploymentBaseUrl(event?: any): string {
-  const isVercelPreview =
-    process.env.VERCEL_ENV?.trim().toLowerCase() === "preview";
+  const isVercelPreview = isVercelPreviewDeployment();
   const fromEnv =
     process.env.DEPLOY_PRIME_URL ||
     process.env.DEPLOY_URL ||

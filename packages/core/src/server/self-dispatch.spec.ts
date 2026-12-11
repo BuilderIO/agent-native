@@ -824,6 +824,7 @@ describe("resolveDeploymentBaseUrl on Vercel", () => {
     "VERCEL_BRANCH_URL",
     "VERCEL_PROJECT_PRODUCTION_URL",
     "VERCEL_URL",
+    "AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT",
   ];
 
   beforeEach(() => {
@@ -857,6 +858,16 @@ describe("resolveDeploymentBaseUrl on Vercel", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
     vi.stubEnv("APP_URL", "https://app.example.com");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
+    expect(resolveSelfDispatchBaseUrl()).toBe("https://app-abc123.vercel.app");
+  });
+
+  it("keeps a preview off the production alias when the deployment environment says production", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "app.example.com");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
 
     expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
     expect(resolveSelfDispatchBaseUrl()).toBe("https://app-abc123.vercel.app");
