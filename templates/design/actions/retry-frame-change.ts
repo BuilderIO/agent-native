@@ -1,6 +1,6 @@
 import { defineAction } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -15,7 +15,7 @@ export default defineAction({
   },
   mcpTool: false,
   description:
-    "Retry a change that Build missed on a frame: it goes back into the next Build's changes.",
+    "Retry a change that Build missed or never confirmed on a frame: it goes back into the next Build's changes. Only call after checking the app shows the change did not land.",
   schema: z.object({
     designId: z.string(),
     frameId: z.string(),
@@ -36,7 +36,7 @@ export default defineAction({
         and(
           eq(schema.designFusionEdits.designId, designId),
           eq(schema.designFusionEdits.frameId, frameId),
-          eq(schema.designFusionEdits.status, "missed"),
+          inArray(schema.designFusionEdits.status, ["missed", "unconfirmed"]),
         ),
       );
     const matches = missed.filter(

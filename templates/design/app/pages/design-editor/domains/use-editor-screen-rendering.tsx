@@ -329,9 +329,9 @@ export function useEditorScreenRendering({
     mutationKey: BUILD_FRAME_CHANGES_KEY,
   });
   const retryBuildFrame = useCallback(
-    (frameId: string) =>
+    () =>
       buildFrames.mutate(
-        { designId: editorCore.id ?? "", frameId },
+        { designId: editorCore.id ?? "" },
         {
           onError: (error) =>
             toast.add({ type: "error", title: error.message }),
