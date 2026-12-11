@@ -500,4 +500,29 @@ describe("AuthPage", () => {
       }),
     ).toBe("/dispatch/_agent-native/google/auth-url");
   });
+
+  it("renders the Sign in with ChatGPT button with OpenAI verification attributes when OPENAI_CLIENT_ID is set", () => {
+    const prevId = process.env.OPENAI_CLIENT_ID;
+    try {
+      delete process.env.OPENAI_CLIENT_ID;
+      const withoutChatgpt = getOnboardingHtml();
+      expect(propsFromHtml(withoutChatgpt).showChatgpt).toBe(false);
+      expect(withoutChatgpt).not.toContain('id="chatgpt-btn"');
+
+      process.env.OPENAI_CLIENT_ID = "oaiapp_test123";
+      const withChatgpt = getOnboardingHtml();
+      const props = propsFromHtml(withChatgpt);
+      expect(props.showChatgpt).toBe(true);
+      expect(props.chatgptClientId).toBe("oaiapp_test123");
+      expect(withChatgpt).toContain('id="chatgpt-btn"');
+      expect(withChatgpt).toContain("data-oai-siwc-button");
+      expect(withChatgpt).toContain(
+        'data-oai-siwc-button-client="oaiapp_test123"',
+      );
+      expect(withChatgpt).toContain("Continue with ChatGPT");
+    } finally {
+      if (prevId === undefined) delete process.env.OPENAI_CLIENT_ID;
+      else process.env.OPENAI_CLIENT_ID = prevId;
+    }
+  });
 });

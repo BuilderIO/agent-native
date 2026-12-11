@@ -24,6 +24,7 @@ import {
   createEmailVerificationToken,
 } from "better-auth/api";
 import { bearer } from "better-auth/plugins/bearer";
+import { genericOAuth } from "better-auth/plugins/generic-oauth";
 import { jwt } from "better-auth/plugins/jwt";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { twoFactor } from "better-auth/plugins/two-factor";
@@ -158,7 +159,10 @@ import {
   hasContinuationLocalRequestContext,
 } from "./request-context.js";
 import { keepRunnerSessionExpiry } from "./runner-session-label.js";
-import { recordActiveSocialSignInProviders } from "./social-sign-in-providers.js";
+import {
+  recordActiveSocialSignInProviders,
+  resolveChatGptSignInCredentials,
+} from "./social-sign-in-providers.js";
 import { persistUserFirstTouchAttribution } from "./user-first-touch-attribution.js";
 
 function identityRekeyDbFromExec(
@@ -2245,11 +2249,38 @@ async function createBetterAuthInstance(
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
     };
   }
-  recordActiveSocialSignInProviders(
-    Object.entries(socialProviders)
+  const chatgptCredentials = resolveChatGptSignInCredentials();
+  const chatgptPlugins: BetterAuthPlugin[] = chatgptCredentials
+    ? [
+        genericOAuth({
+          config: [
+            {
+              providerId: "chatgpt",
+              discoveryUrl:
+                "https://auth.openai.com/.well-known/openid-configuration",
+              authorizationUrl:
+                "https://auth.openai.com/api/accounts/authorize",
+              tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
+              userInfoUrl:
+                "https://auth.openai.com/api/accounts/oauth/userinfo",
+              clientId: chatgptCredentials.clientId,
+              ...(chatgptCredentials.clientSecret
+                ? { clientSecret: chatgptCredentials.clientSecret }
+                : { tokenEndpointAuth: { method: "none" as const } }),
+              scopes: ["openid", "profile", "email"],
+              pkce: true,
+              requireIdTokenVerification: true,
+            },
+          ],
+        }),
+      ]
+    : [];
+  recordActiveSocialSignInProviders([
+    ...Object.entries(socialProviders)
       .filter(([, provider]) => Boolean(provider))
       .map(([id]) => id),
-  );
+    ...(chatgptCredentials ? ["chatgpt"] : []),
+  ]);
 
   const database = await buildDatabaseConfig();
 
@@ -2614,7 +2645,7 @@ async function createBetterAuthInstance(
       // account-takeover vector.
       accountLinking: {
         enabled: true,
-        trustedProviders: ["google", "github"],
+        trustedProviders: ["google", "github", "chatgpt"],
       },
     },
     databaseHooks: {
@@ -2911,6 +2942,7 @@ async function createBetterAuthInstance(
               accountLockout: { enabled: true },
             }),
           ]),
+      ...chatgptPlugins,
       ...enterprisePlugins,
       ...configuredPlugins,
       {

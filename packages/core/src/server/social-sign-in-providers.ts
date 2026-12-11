@@ -25,6 +25,33 @@ function hasGitHubSignInCredentials(): boolean {
   );
 }
 
+export interface ChatGptSignInCredentials {
+  clientId: string;
+  clientSecret?: string;
+}
+
+/**
+ * Resolve OpenAI Sign in with ChatGPT OIDC credentials from the deployment
+ * environment. Supports both confidential clients (OPENAI_CLIENT_ID +
+ * OPENAI_CLIENT_SECRET) and PKCE public clients (OPENAI_CLIENT_ID only).
+ */
+export function resolveChatGptSignInCredentials(): ChatGptSignInCredentials | null {
+  // config-ok: OAuth client credentials are deployment-scoped secrets read alongside GOOGLE_CLIENT_ID / GITHUB_CLIENT_ID
+  const clientId = process.env.OPENAI_CLIENT_ID?.trim();
+  if (!clientId) return null;
+  // config-ok: OAuth client credentials are deployment-scoped secrets read alongside GOOGLE_CLIENT_SECRET / GITHUB_CLIENT_SECRET
+  const clientSecret = process.env.OPENAI_CLIENT_SECRET?.trim() || undefined;
+  return clientSecret ? { clientId, clientSecret } : { clientId };
+}
+
+export function hasChatGptSignInCredentials(): boolean {
+  return resolveChatGptSignInCredentials() !== null;
+}
+
+export function getChatGptSignInClientId(): string | undefined {
+  return resolveChatGptSignInCredentials()?.clientId;
+}
+
 /**
  * The sign-in methods this deployment offers. Before Better Auth initialises
  * in this process, it falls back to the same credential checks Better Auth
@@ -36,11 +63,13 @@ export function resolveDeploymentSignInMethods(): OrgSignInMethods {
       emailPassword: true,
       google: activeProviders.includes("google"),
       github: activeProviders.includes("github"),
+      chatgpt: activeProviders.includes("chatgpt"),
     };
   }
   return {
     emailPassword: true,
     google: hasGoogleSignInCredentials(),
     github: hasGitHubSignInCredentials(),
+    chatgpt: hasChatGptSignInCredentials(),
   };
 }
