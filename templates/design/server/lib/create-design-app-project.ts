@@ -107,6 +107,7 @@ export async function createDesignAppProject({
     status: "building" as const,
     statusMessage: APP_STARTING_MESSAGE,
     pendingPrompt: preamble,
+    firstPrompt: prompt,
     ...(studio ? { studio: true as const } : {}),
     createdAt: now,
     updatedAt: now,
@@ -142,6 +143,7 @@ export async function sendPendingFirstPrompt(
     Parameters<typeof runFusionAgent>[1],
     "projectId" | "branchName" | "prompt"
   >,
+  ctx?: Parameters<typeof runFusionAgent>[0]["ctx"],
 ): Promise<Awaited<ReturnType<typeof runFusionAgent>> | null> {
   const prompt = app.pendingPrompt;
   const claim = { won: false };
@@ -177,7 +179,7 @@ export async function sendPendingFirstPrompt(
   let sent: Awaited<ReturnType<typeof runFusionAgent>>;
   try {
     sent = await runFusionAgent(
-      { designId, kind: "prompt" },
+      { designId, kind: "prompt", ctx },
       { ...send, projectId: app.projectId, branchName: app.branchName, prompt },
     );
   } catch (error) {
@@ -187,4 +189,27 @@ export async function sendPendingFirstPrompt(
   if (sent.error && !sent.timedOut && !sent.unconfirmed)
     await keepForRetry(failureMessage(sent.error));
   return sent;
+}
+
+// Surfaced once, server-side, so another tab or a reopen can't repeat it.
+export async function surfaceFirstPrompt(
+  designId: string,
+  firstPrompt: string,
+): Promise<string | null> {
+  const claim = { won: false };
+  await mutateDesignData({
+    designId,
+    mutate: (current) => {
+      const persisted = readFusionApp(current);
+      claim.won = Boolean(
+        persisted?.pendingPrompt && !persisted.firstPromptSurfaced,
+      );
+      return claim.won && persisted
+        ? writeFusionApp(current, { ...persisted, firstPromptSurfaced: true })
+        : current;
+    },
+    isApplied: (current) =>
+      readFusionApp(current)?.firstPromptSurfaced === true,
+  });
+  return claim.won ? firstPrompt : null;
 }

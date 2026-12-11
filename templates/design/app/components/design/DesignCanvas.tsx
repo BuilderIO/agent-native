@@ -21,7 +21,11 @@ import { type ReviewThread } from "@agent-native/toolkit/app/review";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
-import { isLoopbackPreviewAllowed } from "@shared/builder-preview-url";
+import { ReloadIcon } from "@radix-ui/react-icons";
+import {
+  isBuilderPreviewUrl,
+  isLoopbackPreviewAllowed,
+} from "@shared/builder-preview-url";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   DEFAULT_CANVAS_MAX_ZOOM,
@@ -68,7 +72,7 @@ import {
   injectCanvasContextRecorder,
   isVisualLayerKind,
 } from "@shared/visual-layers";
-import { IconPlugConnectedX, IconRefresh } from "@tabler/icons-react";
+import { IconPlugConnectedX } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import {
   useCallback,
@@ -520,6 +524,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--canvas-accent-strong",
   "--canvas-accent-contrast",
   "--canvas-field-background",
+  "--canvas-field-border",
   "--canvas-field-foreground",
   "--canvas-component",
   "--canvas-component-hover",
@@ -537,6 +542,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--canvas-instance-badge",
   "--canvas-variant-badge",
   "--canvas-selection-idle-label",
+  "--canvas-selection-label-ink",
   "--fill-brand",
   "--fill-brand-hover",
   "--fg-brand",
@@ -2774,7 +2780,8 @@ export function DesignCanvas({
   const referenceEligible = Boolean(
     externalPreviewUrl &&
     sourceType !== "localhost" &&
-    !usesLiveEditInjectedBridge,
+    !usesLiveEditInjectedBridge &&
+    !isBuilderPreviewUrl(externalPreviewUrl),
   );
   useEffect(() => {
     setReferenceCopyActive(false);
@@ -5994,6 +6001,20 @@ export function DesignCanvas({
   const selectedSelectorCandidatesRef = useRef(selectedSelectorCandidates);
   selectedSelectorCandidatesRef.current = selectedSelectorCandidates;
 
+  useEffect(() => {
+    const commitFrameLabelEdit = (event: PointerEvent) => {
+      const iframe = iframeRef.current;
+      if (!iframe || event.target === iframe) return;
+      iframe.contentWindow?.postMessage(
+        { type: "agent-native:commit-frame-label-edit" },
+        "*",
+      );
+    };
+    document.addEventListener("pointerdown", commitFrameLabelEdit, true);
+    return () =>
+      document.removeEventListener("pointerdown", commitFrameLabelEdit, true);
+  }, []);
+
   const replayIframeEditorState = useCallback(() => {
     const iframe = iframeRef.current;
     if (!iframe) return;
@@ -8428,7 +8449,7 @@ export function DesignCanvas({
               onClick={handleManualLiveEditSameInstanceRetry}
               color="gray"
             >
-              <IconRefresh className="size-3.5" />
+              <ReloadIcon className="size-3.5" />
               {"Retry" /* i18n-ignore local dev bridge retry button */}
             </Button>
           </Card>
@@ -8500,7 +8521,7 @@ export function DesignCanvas({
                   disabled={localhostPreviewRetryPending}
                   color="gray"
                 >
-                  <IconRefresh className="size-3.5" />
+                  <ReloadIcon className="size-3.5" />
                   {t("designCanvas.localBridge.previewCredentialsRetry")}
                 </Button>
               ) : null}
@@ -8528,7 +8549,7 @@ export function DesignCanvas({
                 onClick={handleConnectLocalNetworkAccess}
                 color="gray"
               >
-                <IconRefresh className="size-3.5" />
+                <ReloadIcon className="size-3.5" />
                 {"Retry" /* i18n-ignore local dev bridge retry button */}
               </Button>
             </Card>
@@ -8558,7 +8579,7 @@ export function DesignCanvas({
                 disabled={connectingLocalNetworkAccess}
                 color="gray"
               >
-                <IconRefresh className="size-3.5" />
+                <ReloadIcon className="size-3.5" />
                 {
                   connectingLocalNetworkAccess
                     ? "Connecting…"
@@ -8600,7 +8621,7 @@ export function DesignCanvas({
                 onClick={handleManualSnapshotRetry}
                 color="gray"
               >
-                <IconRefresh className="size-3.5" />
+                <ReloadIcon className="size-3.5" />
                 {"Retry" /* i18n-ignore local dev bridge retry button */}
               </Button>
             </Card>

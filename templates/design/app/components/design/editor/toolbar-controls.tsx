@@ -25,7 +25,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconCheck, IconChevronDown, IconDots } from "@tabler/icons-react";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  DotsHorizontalIcon,
+} from "@radix-ui/react-icons";
 import {
   cloneElement,
   createContext,
@@ -224,9 +228,11 @@ export function DesignToolbarTool({
   description,
   disabled,
   disabledReason,
+  grouped,
 }: {
   groupId: string;
   active: boolean;
+  grouped?: boolean;
   label: string;
   icon: ReactNode;
   /** Accessible name of the chevron; the group's name, not the armed variant's. */
@@ -248,7 +254,8 @@ export function DesignToolbarTool({
       aria-label={label}
       render={
         <Toggle
-          pressed={active}
+          value={groupId}
+          {...(grouped ? {} : { pressed: active })}
           onPressedChange={onPrimary}
           variant={active ? "solid" : "ghost"}
           color={active ? "accent" : "gray"}
@@ -281,7 +288,7 @@ export function DesignToolbarTool({
             data-toolbar-disclosure=""
             render={<MenuTrigger />}
           >
-            <IconChevronDown />
+            <ChevronDownIcon />
           </ToolbarButton>
           <MenuPopup size="sm" side="top" align="center" sideOffset={12}>
             <DesignToolbarOptionRows options={options} />
@@ -308,7 +315,7 @@ export function DesignToolbarOverflowMenu({
               <ToolbarButton aria-label={label} render={<MenuTrigger />} />
             }
           >
-            <IconDots />
+            <DotsHorizontalIcon />
           </TooltipTrigger>
           <ShortcutTooltipContent side="top" label={label} />
         </Tooltip>
@@ -348,7 +355,7 @@ export function DesignToolbarOverflowMenu({
                         ) : null}
                         {entry.active ? (
                           <MenuTrailing>
-                            <IconCheck />
+                            <CheckIcon />
                           </MenuTrailing>
                         ) : null}
                       </>

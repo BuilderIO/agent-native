@@ -1780,6 +1780,78 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.rootProps.slots.widget).toBe(AgentKitActionWidget);
   });
 
+  it("shows the action question without an expandable tool row while approval is pending", async () => {
+    const input = { event: { attendees: [{ email: "alex@example.com" }] } };
+    const tool: AgentToolCall = {
+      id: "calendar-tool",
+      name: "update-calendar-event",
+      input,
+      status: "completed",
+      runId: "run-1",
+      messageId: "assistant-1",
+      metadata: { chatUI: { renderer: "calendar.event" } },
+    };
+    const request = {
+      id: "approval-1",
+      title: "Update this calendar event?",
+      kind: "approval",
+      metadata: {
+        toolCallId: tool.id,
+        toolName: tool.name,
+        actionQuestion: true,
+        input,
+      },
+    };
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.renderRealToolCalls = true;
+    chatMocks.thread.messages = [
+      {
+        id: "assistant-1",
+        role: "assistant",
+        status: "complete",
+        parts: [{ type: "text", text: "Waiting for approval." }],
+      },
+    ];
+    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.runs = {
+      "run-1": { id: "run-1", status: "awaiting_approval", lastSequence: 2 },
+    };
+    chatMocks.thread.approvals = { [request.id]: request };
+    chatMocks.thread.approvalRunIds = { [request.id]: "run-1" };
+    chatMocks.thread.events = [
+      {
+        id: "calendar-tool-updated",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 1,
+        occurredAt: "2026-09-28T00:00:00.000Z",
+        type: "tool.updated",
+        toolCall: tool,
+      },
+      {
+        id: "calendar-approval-requested",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 2,
+        occurredAt: "2026-09-28T00:00:01.000Z",
+        type: "approval.requested",
+        request,
+      },
+    ];
+    await useRealComposer();
+    await mount(baseProps({ isNewThread: false }));
+
+    expect(chatMocks.approvalCardProps.question).toBe(
+      "Update this calendar event?",
+    );
+    expect(
+      container.querySelector("[data-agent-tool-call-id=calendar-tool]"),
+    ).toBeNull();
+    expect(container.querySelector("pre, code")).toBeNull();
+    expect(container.textContent).not.toContain("alex@example.com");
+  });
+
   it("shows failed tools through the shared fallback without an app renderer", async () => {
     const at = "2026-09-28T00:00:00.000Z";
     const failedTool: AgentToolCall = {

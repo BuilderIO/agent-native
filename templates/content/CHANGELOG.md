@@ -3,11 +3,29 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-11
+
+### Improved
+
+- A page's ⋮ menu is easier to scan, with fewer dividers, Undo and Redo just above Move to Trash, and Connect Notion beside Export and Import, where the arrow keys now reach it.
+
+### Fixed
+
+- Comment cards keep the author's name, Agent badge and time on one line, and a suggestion's Accept and Reject line up with the buttons on other cards.
+- Table cells with several choices show whole ones and count the rest, and column headings start where their values do.
+
 ## 2026-12-09
 
 ### Fixed
 
 - The Google sign-in button now shows a loading spinner while sign-in is starting.
+- The page editor no longer crashes on document-level pointer movement.
+
+## 2026-12-08
+
+### Added
+
+- A collection's webhooks can now send an event when a row is added, whether in the app, by an agent, through a form, as a duplicate or by a source sync, and once each time a connected GitHub source syncs new or changed rows or a connected Builder model syncs new rows. Collection admins can add and remove webhooks from the collection's settings.
 
 ## 2026-12-07
 
@@ -1291,22 +1309,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Fixed
 
 - Missing databases no longer trigger repeated personal-view errors in the editor or sidebar.
-
-## 2026-07-28
-
-### Improved
-
-- Builder content reads now negotiate the newest MCP protocol while remaining compatible with legacy servers.
-- Public content pages load faster before the optional Ask sidebar appears
-
-### Fixed
-
-- Builder-backed Files & media fields now accept direct file URLs in bulk updates.
-
-## 2026-07-27
-
-### Improved
-
-- Content sidebar page lists now load with quiet skeletons and less visual chrome.
 
 For the full list of updates, see the [changelog folder](./changelog/).

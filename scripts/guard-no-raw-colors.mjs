@@ -71,6 +71,7 @@ const EXCLUDED_BUILD_DIR =
 const EXCLUDED_TEST_FILE = /\.(stories|spec|test)\./;
 const EXCLUDED_E2E_DIR = /(^|\/)e2e\//;
 const EXCLUDED_TOKEN_PATH = /(^|\/)(brand|tokens|theme)(\/|$)/i;
+const EXCLUDED_REFERENCE_SKIN = /(^|\/)app\/skins\/reference\//;
 const THEME_DEFINITION_FILE =
   /(^|\/)(global\.css|packages\/core\/src\/cli\/templates-meta\.ts)$/;
 
@@ -119,6 +120,7 @@ function inScope(relPath) {
   if (EXCLUDED_TEST_FILE.test(relPath)) return false;
   if (EXCLUDED_E2E_DIR.test(relPath)) return false;
   if (EXCLUDED_TOKEN_PATH.test(relPath)) return false;
+  if (EXCLUDED_REFERENCE_SKIN.test(relPath)) return false;
   if (THEME_DEFINITION_FILE.test(relPath)) return false;
   return true;
 }

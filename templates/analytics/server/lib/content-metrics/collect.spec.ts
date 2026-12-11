@@ -34,7 +34,8 @@ vi.mock("@agent-native/core/server", () => ({
     mocks.contexts.push(ctx);
     return fn();
   },
-  testIdentitySql: (column: string) => `is_test_identity(${column})`,
+  testIdentitySql: (column: string, dialect: string) =>
+    `is_test_identity(${column}, ${dialect})`,
 }));
 
 vi.mock("../../db/index.js", async () => {
@@ -2875,7 +2876,7 @@ describe("content collection", () => {
       expect(sql).toContain(
         "event_date BETWEEN DATE '2026-07-17' AND DATE '2026-10-14'",
       );
-      expect(sql).toContain("AND NOT is_test_identity(user_id)");
+      expect(sql).toContain("AND NOT is_test_identity(user_id, bigquery)");
       expect(sql).toContain(
         "QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY received_at DESC) = 1",
       );

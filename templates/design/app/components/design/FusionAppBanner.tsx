@@ -9,8 +9,8 @@ import {
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { ExclamationTriangleIcon, ReloadIcon } from "@radix-ui/react-icons";
 import { APP_STARTING_MESSAGE } from "@shared/full-app";
-import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef } from "react";
 
 const SYNC_POLL_INTERVAL_MS = 8000;
@@ -40,9 +40,6 @@ export function FusionAppBanner({
   const syncMutateRef = useRef(syncMutation.mutate);
   syncMutateRef.current = syncMutation.mutate;
   const syncInFlightRef = useRef(false);
-  const firstPromptHandedOffRef = useRef(false);
-  const tRef = useRef(t);
-  tRef.current = t;
   const runSync = useCallback((): void => {
     if (syncInFlightRef.current) return;
     syncInFlightRef.current = true;
@@ -52,14 +49,12 @@ export function FusionAppBanner({
         onSuccess: (result) => {
           if (
             result.status !== "ready" ||
-            !("firstPromptPending" in result) ||
-            !result.firstPromptPending ||
-            firstPromptHandedOffRef.current
+            !("firstPrompt" in result) ||
+            !result.firstPrompt
           )
             return;
-          firstPromptHandedOffRef.current = true;
           sendToAgentChat({
-            message: tRef.current("fusionApp.banner.firstPromptChat"),
+            message: result.firstPrompt,
             context: JSON.stringify({
               designId,
               next: "send-builder-message with firstPrompt: true",
@@ -123,7 +118,7 @@ export function FusionAppBanner({
       <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
         <Callout variant="surface" color="danger">
           <CalloutIcon>
-            <IconAlertTriangle />
+            <ExclamationTriangleIcon />
           </CalloutIcon>
           <CalloutText className="truncate">
             {checkError || statusMessage || t("fusionApp.banner.buildFailed")}
@@ -135,12 +130,11 @@ export function FusionAppBanner({
                 variant="outline"
                 loading={syncMutation.isPending}
                 onClick={() => {
-                  firstPromptHandedOffRef.current = false;
                   runSync();
                 }}
                 color="gray"
               >
-                <IconRefresh />
+                <ReloadIcon />
                 {t("fusionApp.banner.retry")}
               </Button>
             </CalloutActions>

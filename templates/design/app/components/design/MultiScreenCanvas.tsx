@@ -21,6 +21,7 @@ import {
   GradientStop,
   GradientTrack,
 } from "@agent-native/toolkit/ui/base-ui/paint-editor";
+import { CopyIcon } from "@radix-ui/react-icons";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   CANVAS_FIT_PADDING_PX,
@@ -98,7 +99,6 @@ import {
   vectorEndpointMarkerRefX,
   vectorEndpointShape,
 } from "@shared/vector-endpoints";
-import { IconCopy } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import {
   Fragment,
@@ -232,6 +232,7 @@ import {
   getIframePaintRetentionStyle,
   SCALED_IFRAME_PAINT_RETENTION_STYLE,
 } from "./scaled-iframe-paint";
+import { ScreenSelectedContext } from "./ScreenSelectedContext";
 import {
   type ElementInfo,
   type ElementSelectionIntent,
@@ -13449,7 +13450,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                 zoom: canvasZoom,
               }),
               transformOrigin: "top left",
-              background: CANVAS_BACKGROUND_VAR,
+              background: canvasBackground || CANVAS_BACKGROUND_VAR,
               ...SCALED_IFRAME_PAINT_RETENTION_STYLE,
               ...getIframePaintRetentionStyle({
                 viewportWidth: boardStaticPreviewViewport.width,
@@ -13516,7 +13517,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                     geometry: boardGeo,
                     interactive: boardSurfaceInteractive,
                   }),
-                  background: CANVAS_BACKGROUND_VAR,
+                  background: canvasBackground || CANVAS_BACKGROUND_VAR,
                 }}
               >
                 <DesignCanvas
@@ -13776,6 +13777,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                 selectedIdSet.has(screen.id) &&
                 !isBreakpointSelectionTarget(screen)
               }
+              inSelection={selectedIdSet.has(screen.id)}
               dragging={movingScreenIds?.includes(screen.id)}
               elementSelectedInScreen={selectedElementScreenId === screen.id}
               pendingReview={pendingReviewScreenIdSet.has(screen.id)}
@@ -14354,7 +14356,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                 : duplicatePreview.display}
             </span>
             <span className="flex items-center gap-1 rounded-md border border-line bg-surface-app px-1.5 py-0.5 type-label text-fg-muted shadow-sm">
-              <IconCopy className="h-3 w-3" />
+              <CopyIcon className="h-3 w-3" />
               {duplicatePreview.canDuplicate
                 ? duplicatePreview.moved
                   ? t("multiScreenCanvas.fork")
@@ -15247,30 +15249,33 @@ function ScreenTitleRenameInput({
     onDone(name);
   };
   return (
-    <Input
-      size="sm"
-      data-frame-title-input
-      aria-label={ariaLabel}
-      autoFocus
-      value={value}
-      onFocus={(e) => e.currentTarget.select()}
-      onChange={(e) => setValue(e.currentTarget.value)}
-      onBlur={() => finish(value.trim() || null)}
-      onKeyDown={(e) => {
-        e.stopPropagation();
-        if (e.key === "Enter") {
-          e.preventDefault();
-          finish(value.trim() || null);
-        } else if (e.key === "Escape") {
-          e.preventDefault();
-          finish(null);
-        }
-      }}
-      onClick={(e) => e.stopPropagation()}
-      onDoubleClick={(e) => e.stopPropagation()}
-      onContextMenu={(e) => e.stopPropagation()}
-      className="min-w-0 flex-1"
-    />
+    <span className="light flex min-w-0 flex-1">
+      <Input
+        size="sm"
+        variant="soft"
+        data-frame-title-input
+        aria-label={ariaLabel}
+        autoFocus
+        value={value}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => setValue(e.currentTarget.value)}
+        onBlur={() => finish(value.trim() || null)}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === "Enter") {
+            e.preventDefault();
+            finish(value.trim() || null);
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            finish(null);
+          }
+        }}
+        onClick={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => e.stopPropagation()}
+        onContextMenu={(e) => e.stopPropagation()}
+        className="min-w-0 flex-1"
+      />
+    </span>
   );
 }
 
@@ -15325,6 +15330,7 @@ interface ScreenProps {
   focusedInteract: boolean;
   interactCornerClass: string | null;
   isSelected: boolean;
+  inSelection: boolean;
   dragging?: boolean;
   elementSelectedInScreen: boolean;
   isTopScreen: boolean;
@@ -15421,6 +15427,7 @@ const Screen = memo(function Screen({
   focusedInteract,
   interactCornerClass,
   isSelected,
+  inSelection,
   dragging,
   elementSelectedInScreen,
   isTopScreen,
@@ -16161,7 +16168,9 @@ const Screen = memo(function Screen({
               title={screen.filename}
             />
           )}
-          {!sourcePending && screenContent}
+          <ScreenSelectedContext.Provider value={inSelection}>
+            {!sourcePending && screenContent}
+          </ScreenSelectedContext.Provider>
           {layoutGridBoardSize > 0 ? (
             <span
               data-layout-grid={screen.id}
@@ -16259,6 +16268,7 @@ const Screen = memo(function Screen({
           onStaticPreviewLoad={onStaticPreviewLoad}
           activeBreakpointWidth={screen.activeBreakpointWidth}
           isScreenSelected={isSelected}
+          inSelection={inSelection}
           dragging={dragging ?? false}
           penActive={penActive}
           creationToolActive={creationToolActive}
@@ -16335,6 +16345,7 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.focusedInteract === next.focusedInteract &&
     prev.interactCornerClass === next.interactCornerClass &&
     prev.isSelected === next.isSelected &&
+    prev.inSelection === next.inSelection &&
     prev.dragging === next.dragging &&
     prev.elementSelectedInScreen === next.elementSelectedInScreen &&
     prev.isTopScreen === next.isTopScreen &&
@@ -16402,6 +16413,7 @@ function BreakpointPreviewRow({
   onStaticPreviewLoad,
   activeBreakpointWidth,
   isScreenSelected,
+  inSelection,
   dragging,
   penActive,
   creationToolActive,
@@ -16431,6 +16443,7 @@ function BreakpointPreviewRow({
   onStaticPreviewLoad?: ScreenProps["onStaticPreviewLoad"];
   activeBreakpointWidth: number | undefined;
   isScreenSelected: boolean;
+  inSelection: boolean;
   dragging?: boolean;
   penActive: boolean;
   creationToolActive: boolean;
@@ -16714,7 +16727,9 @@ function BreakpointPreviewRow({
                     </span>
                   </div>
                 ) : editableContent ? (
-                  editableContent
+                  <ScreenSelectedContext.Provider value={inSelection}>
+                    {editableContent}
+                  </ScreenSelectedContext.Provider>
                 ) : externalPreviewPendingOrigin ? null : (
                   <iframe
                     key={nativePreviewSurfaceDocumentKey(

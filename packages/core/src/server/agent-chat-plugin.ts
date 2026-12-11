@@ -68,6 +68,7 @@ import {
   BuilderModelNotSelectableError,
   ensureBuilderModelKnown,
 } from "../agent/builder-gateway-models.js";
+import { createChatRunHandler } from "../agent/chat-run-handler.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../agent/chatgpt-subscription-contract.js";
 import { readDefaultAgentEngineSetting } from "../agent/default-agent-engine.js";
 import { DEFAULT_ANTHROPIC_MODEL } from "../agent/default-model.js";
@@ -106,7 +107,6 @@ import {
 } from "../agent/execution-fence.js";
 import { hostedHarnessSystemPrompt } from "../agent/harness/hosted.js";
 import {
-  createProductionAgentHandler,
   endsAtContinuationBoundary,
   actionsToEngineTools,
   executeAgentToolCall,
@@ -138,6 +138,10 @@ import {
   resolveProviderModelSelectionAtScope,
   type EffectiveProviderModelSelection,
 } from "../agent/provider-model-selection.js";
+import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "../agent/run-context.js";
 import { isRunFailureRetryable } from "../agent/run-failure-retry.js";
 import { startRun, type ActiveRun } from "../agent/run-manager.js";
 import {
@@ -209,6 +213,7 @@ import {
   retryQueuedSubmissionReceipt,
   renewQueuedSubmissionClaim,
   resolveRunThreadScope,
+  hasThreadAccess,
   resolveThreadAccess,
   resolveThreadAppAccessScope,
   listThreads,
@@ -250,6 +255,7 @@ import {
 } from "../file-upload/thread-image-history.js";
 import {
   filterFrameworkToolGroups,
+  frameworkGroupEnabled,
   resolveFrameworkTools,
   type FrameworkToolGroup,
 } from "../framework-tools.js";
@@ -4691,12 +4697,12 @@ export function createAgentChatPlugin(
               });
             }
             const sourceAppId = pluginSourceAppId(options, getAppConfig());
-            if (sourceAppId) {
+            if (sourceAppId && !thread.source?.appId) {
               await setThreadSourceIfMissing(threadId, ownerEmail, {
                 appId: sourceAppId,
               });
             }
-            const access = await resolveThreadAccess(
+            const access = await hasThreadAccess(
               ownerEmail,
               threadId,
               "editor",
@@ -4943,7 +4949,7 @@ export function createAgentChatPlugin(
           });
         }
 
-        const existingThread = await getThread(details.threadId);
+        const existingThread = await readThreadAtTurnStart(details.threadId);
         if (!existingThread) return undefined;
         if (
           threadScopeMismatch(
@@ -4958,11 +4964,10 @@ export function createAgentChatPlugin(
         }
 
         const orgId = await getOrgIdFromEvent(details.event);
-        const thread = await resolveThreadAccess(
+        const thread = await resolveEditableThreadAtTurnStart(
           details.ownerEmail,
           details.threadId,
-          "editor",
-          { orgId },
+          orgId,
         );
         if (!thread)
           throw createError({
@@ -5561,7 +5566,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
 
       const prodHandlerActions = leanPrompt ? leanActions : prodActions;
       approvalListActions = prodHandlerActions;
-      const prodHandler = createProductionAgentHandler({
+      const prodHandler = createChatRunHandler({
         assertAiSetupReady: requireAgentChatAiSetup,
         actions: prodHandlerActions,
         systemPrompt: async (event: any) => {
@@ -5681,6 +5686,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         },
         model: resolveConfiguredAgentModel(options),
         appId: options?.appId,
+        workspaceAppDiscovery: frameworkGroupEnabled(
+          disabledFrameworkGroups,
+          "workspaceApps",
+        ),
         hostedHarnessConfig,
         apiKey: options?.apiKey,
         ...resolveInteractiveAgentRunOptions(options),
@@ -5789,7 +5798,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
 
       const anonymousHandler =
         options?.anonymousOwner && options.anonymousReadOnly !== false
-          ? createProductionAgentHandler({
+          ? createChatRunHandler({
               assertAiSetupReady: requireAgentChatAiSetup,
               actions: anonymousReadOnlyActions,
               systemPrompt: async (event: any) => {
@@ -5866,8 +5875,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           : null;
 
       // Build the dev handler (with filesystem/bash/db tools) if environment allows toggling
-      let devHandler: ReturnType<typeof createProductionAgentHandler> | null =
-        null;
+      let devHandler: ReturnType<typeof createChatRunHandler> | null = null;
       if (canToggle) {
         const { createDevScriptRegistry } =
           await import("../scripts/dev/index.js");
@@ -5974,7 +5982,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         // call back into the fully-assembled devActions registry.
         devRunCodeToolActions = devActions;
         reservedActionRegistries.push(devActions);
-        devHandler = createProductionAgentHandler({
+        devHandler = createChatRunHandler({
           assertAiSetupReady: requireAgentChatAiSetup,
           actions: devActions,
           resolveAdditionalActions: (details) =>
@@ -6065,6 +6073,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           },
           model: resolveConfiguredAgentModel(options),
           appId: options?.appId,
+          workspaceAppDiscovery: frameworkGroupEnabled(
+            disabledFrameworkGroups,
+            "workspaceApps",
+          ),
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,

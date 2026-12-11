@@ -16,7 +16,8 @@ import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconApps, IconArtboard, IconPalette } from "@tabler/icons-react";
+import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
+import { IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
   Suspense,
@@ -148,6 +149,7 @@ interface PromptPopoverProps {
   submissionIdentity?: string;
   contextItems?: AgentChatContextItem[];
   contextMenuItems?: ComposerContextMenuItem[];
+  includeDefaultMentionSearch?: boolean;
   onRemoveContextItem?: (key: string) => void;
   onRetryContextItem?: (key: string) => void;
   onPasteContext?: (clipboard: DataTransfer) => boolean;
@@ -236,6 +238,7 @@ export default function PromptPopover({
   submissionIdentity,
   contextItems,
   contextMenuItems,
+  includeDefaultMentionSearch,
   onRemoveContextItem,
   onRetryContextItem,
   onPasteContext,
@@ -693,6 +696,9 @@ export default function PromptPopover({
       }
       initialTextOverridesSavedDraft={initialTextOverridesSavedDraft}
       contextMenuItems={contextMenuItems ?? []}
+      {...(includeDefaultMentionSearch === undefined
+        ? {}
+        : { includeDefaultMentionSearch })}
       // Inside the composer so an attached setup card above meets the box directly.
       toolbarSlot={inline ? creationModeToggle : undefined}
     />
@@ -749,7 +755,7 @@ export default function PromptPopover({
               <button
                 type="button"
                 data-start-blank-canvas
-                disabled={loading || skipInFlight}
+                disabled={loading || skipInFlight || submissionDisabled}
                 onClick={() => {
                   if (loading || skipInFlightRef.current) return;
                   trackEvent("design_start_mode_selected", {
@@ -835,7 +841,7 @@ export default function PromptPopover({
               type="button"
               variant="ghost"
               size="sm"
-              disabled={loading || skipInFlight}
+              disabled={loading || skipInFlight || submissionDisabled}
               onClick={() => {
                 if (loading || skipInFlightRef.current) return;
                 skipInFlightRef.current = true;
@@ -951,11 +957,11 @@ function CreationModeToggle({
       }}
     >
       <SegmentedControlItem value="design">
-        <IconPalette />
+        <ColorWheelIcon />
         {"Design" /* i18n-ignore compact new-design mode toggle, flag-gated */}
       </SegmentedControlItem>
       <SegmentedControlItem value="app">
-        <IconApps />
+        <ViewGridIcon />
         {
           "Full app" /* i18n-ignore compact new-design mode toggle, flag-gated */
         }

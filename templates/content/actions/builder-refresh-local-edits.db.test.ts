@@ -4,7 +4,7 @@ import { join } from "node:path";
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
 
 import { getDbExec } from "@agent-native/core/db";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 
 import type { ContentDatabaseItem } from "../shared/api";
@@ -30,6 +30,7 @@ const builder = vi.hoisted(() => ({
   entriesPerRead: Number.POSITIVE_INFINITY,
   // Builder can leave out the time an entry last changed.
   bodyReadOmitsUpdateTime: false,
+  bodyReadGate: null as null | Promise<void>,
   // How Builder reports an emptied body: an empty block list, or an empty
   // blocks string with no list.
   emptiedBodies: new Map<string, "blocks" | "blocksString">(),
@@ -77,6 +78,7 @@ vi.mock("./_builder-cms-read-client.js", async () => {
         const beforeRead = builder.beforeEntriesRead;
         builder.beforeEntriesRead = null;
         await beforeRead?.();
+        if (args?.includeBodies) await builder.bodyReadGate;
         const startOffset = args?.offset ?? 0;
         const nextOffset = Math.min(
           startOffset + builder.entriesPerRead,
@@ -422,6 +424,17 @@ async function pendingEdit(entryId: string) {
         changeSet.documentId === documentId,
     ) ?? null
   );
+}
+
+async function queuedBodyReads(entryIds: string[]) {
+  const queue = schema.contentDatabaseBodyHydrationQueue;
+  const rows = await getDb()
+    .select({ id: queue.id })
+    .from(queue)
+    .where(
+      and(eq(queue.sourceId, SOURCE_ID), inArray(queue.sourceRowId, entryIds)),
+    );
+  return rows.length;
 }
 
 async function editConflicts(entryId: string) {
@@ -1037,19 +1050,28 @@ it("moves unedited properties to the values a bulk body read brings and flags an
   for (const id of ids) {
     builder.entries.set(id, { title: id, author: "Old", updatedAt: tick() });
   }
+  let openBodyRead!: () => void;
+  builder.bodyReadGate = new Promise<void>((resolve) => {
+    openBodyRead = resolve;
+  });
   await refresh();
   await editAuthor("entry-bulk-1", "Mine");
   for (const id of ids) editInBuilder(id, { author: "New" });
   // Without an update time the read can't show it is the version the
   // refresh saw, so nothing but the values says what changed.
   builder.bodyReadOmitsUpdateTime = true;
+  openBodyRead();
   try {
     await utils.processBuilderBodyHydrationQueue({
       sourceId: SOURCE_ID,
       limit: 50,
       preloadBodies: true,
     });
+    await vi.waitFor(async () => expect(await queuedBodyReads(ids)).toBe(0), {
+      timeout: 10_000,
+    });
   } finally {
+    builder.bodyReadGate = null;
     builder.bodyReadOmitsUpdateTime = false;
   }
 

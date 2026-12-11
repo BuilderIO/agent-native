@@ -1,5 +1,57 @@
 # @agent-native/skills
 
+## 0.4.25
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [f495559]
+- Updated dependencies [9318164]
+- Updated dependencies [7b3baa8]
+- Updated dependencies [4465cdf]
+- Updated dependencies [f9b2812]
+- Updated dependencies [a6ee298]
+- Updated dependencies [e17272c]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [edcf7e9]
+- Updated dependencies [9ba9819]
+- Updated dependencies [ee07bd2]
+- Updated dependencies [29c10bd]
+- Updated dependencies [9357270]
+- Updated dependencies [48cccb9]
+- Updated dependencies [34a7abf]
+- Updated dependencies [dd6b083]
+- Updated dependencies [dd6b083]
+- Updated dependencies [9409071]
+- Updated dependencies [c1d3378]
+- Updated dependencies [dd6b083]
+- Updated dependencies [511c0ce]
+- Updated dependencies [90d8b97]
+- Updated dependencies [dd6b083]
+- Updated dependencies [159ef6f]
+- Updated dependencies
+- Updated dependencies [9e3e5cd]
+- Updated dependencies [aab0871]
+- Updated dependencies [f394559]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [e5f4ea0]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [5bce311]
+- Updated dependencies [3e8de9c]
+- Updated dependencies [6ed3020]
+- Updated dependencies [79a72aa]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [e376052]
+- Updated dependencies [49cb6a1]
+- Updated dependencies [a707390]
+- Updated dependencies [9cff999]
+- Updated dependencies [1402ffa]
+- Updated dependencies [4a109a8]
+  - @agent-native/core@0.241.0
+
 ## 0.4.24
 
 ### Patch Changes
@@ -3267,32 +3319,5 @@
 - Updated dependencies [56beef0]
 - Updated dependencies [ff39391]
   - @agent-native/core@0.176.2
-
-## 0.2.716
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [e977e59]
-- Updated dependencies [0a07d1a]
-- Updated dependencies [4af2889]
-- Updated dependencies [a1b4ae8]
-- Updated dependencies [8fe0f75]
-- Updated dependencies [6675922]
-- Updated dependencies [0fee765]
-- Updated dependencies [1f8e13c]
-- Updated dependencies
-- Updated dependencies [c2b2ca7]
-- Updated dependencies [5820376]
-- Updated dependencies [c2b2ca7]
-- Updated dependencies [8edbd88]
-- Updated dependencies [3feb9ce]
-- Updated dependencies [8239ce1]
-- Updated dependencies [c2b2ca7]
-- Updated dependencies [ea6123a]
-- Updated dependencies [ef5d097]
-- Updated dependencies [5b7a8ea]
-- Updated dependencies [48b09d5]
-  - @agent-native/core@1.0.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

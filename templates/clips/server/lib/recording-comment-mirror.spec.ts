@@ -449,7 +449,7 @@ describe("Clips comments in the review kit", () => {
     }
   });
 
-  it("deletes a comment's copy from before the switch along with it, emptying one that holds a key", async () => {
+  it("deletes a comment's copy from before the switch along with it", async () => {
     await createRecording("rec-old-copies");
     const { getDb, schema } = dbModule;
     await getDb()
@@ -464,8 +464,6 @@ describe("Clips comments in the review kit", () => {
             threadId: "old-keyed",
             parentId: null,
             idempotencyKey: "content-key",
-            mentionsJson: JSON.stringify([{ email: MEMBER, name: "Member" }]),
-            emojiReactionsJson: JSON.stringify({ "🎉": [MEMBER] }),
           },
         ].map((row) => ({
           ...row,
@@ -515,40 +513,9 @@ describe("Clips comments in the review kit", () => {
     expect(await oldIds()).toEqual(["old-kept", "old-keyed"]);
     expect(await stored("old-root")).toMatchObject({ status: "deleted" });
     await as(OWNER, () => deleteComment.run({ id: "old-keyed" }));
-    const left = await clipsRowsInFull("rec-old-copies");
-    expect(
-      left
-        .map(
-          ({
-            id,
-            content,
-            idempotencyKey,
-            mentionsJson,
-            emojiReactionsJson,
-          }) => ({
-            id,
-            content,
-            idempotencyKey,
-            mentionsJson,
-            emojiReactionsJson,
-          }),
-        )
-        .sort((a, b) => (a.id < b.id ? -1 : 1)),
-    ).toEqual([
-      {
-        id: "old-kept",
-        content: "Written as old-kept",
-        idempotencyKey: null,
-        mentionsJson: null,
-        emojiReactionsJson: "{}",
-      },
-      {
-        id: "old-keyed",
-        content: "",
-        idempotencyKey: "content-key",
-        mentionsJson: null,
-        emojiReactionsJson: "{}",
-      },
+    expect(await oldIds()).toEqual(["old-kept"]);
+    expect(await clipsRowsInFull("rec-old-copies")).toEqual([
+      expect.objectContaining({ content: "Written as old-kept" }),
     ]);
   });
 

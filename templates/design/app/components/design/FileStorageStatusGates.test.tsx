@@ -1,4 +1,5 @@
 // oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
+// oracle-change: Shapes, Pen and Scale left the Design toolbar (keeping their shortcuts); Hand is its own button, Frame is a plain button with no menu or Page, and Comment sits after Ask agent
 // oracle-change: the toolbar follows the Figma shell: Shapes lists Rectangle, Ellipse, Line, Arrow; the switch reads Interact | Design; Comment is named Comment
 // @vitest-environment happy-dom
 
@@ -380,14 +381,11 @@ describe("DesignBottomToolbar", () => {
         pinMode={false}
         activeTool="move"
         hasActiveFile
-        frameToolDraws="frame"
         onFrameToolDrawsChange={vi.fn()}
         onMove={vi.fn()}
         onHand={vi.fn()}
-        onScale={vi.fn()}
         onFrame={vi.fn()}
         onText={vi.fn()}
-        onShape={vi.fn()}
         onPen={vi.fn()}
         onCommentPin={vi.fn()}
         onModeChange={vi.fn()}
@@ -410,29 +408,25 @@ describe("DesignBottomToolbar", () => {
     container.querySelector<HTMLButtonElement>(`[data-option="${key}"]`);
   const mainButton = (group: string) =>
     container.querySelector<HTMLButtonElement>(`[data-main="${group}"]`);
-  /** The icon a group's main button draws: a Tabler icon's name, or the stand-in's. */
-  const iconOf = (group: string) => {
-    const svg = mainButton(group)?.querySelector("svg");
-    return (
-      svg?.getAttribute("data-icon") ??
-      Array.from(svg?.classList ?? [])
-        .find((name) => name.startsWith("tabler-icon-"))
-        ?.replace("tabler-icon-", "")
-    );
-  };
   const pressed = (group: string) =>
     mainButton(group)?.getAttribute("aria-pressed");
 
-  it("offers Move, Create, Text, Pen and Comment in Design, in that order, with no Agent", async () => {
+  it("offers Move, Hand, Create, Text and Comment in Design, in that order, with no Agent", async () => {
     await renderToolbar();
 
-    expect(groups()).toEqual(["move", "frame", "text", "pen", "comment"]);
+    expect(groups()).toEqual([
+      "move",
+      "hand",
+      "frame",
+      "text",
+      "pen",
+      "comment",
+    ]);
     expect(container.querySelector('[aria-label*="agent" i]')).toBeNull();
   });
 
-  it("orders the tools, Ask agent, Comment and zoom, then the Interact | Design switch last", async () => {
+  it("orders the tools and zoom, then the Interact | Design switch last", async () => {
     await renderToolbar({
-      onAskAgent: vi.fn(),
       showModeTabs: true,
       zoomControl: <button type="button">50%</button>,
     });
@@ -450,10 +444,10 @@ describe("DesignBottomToolbar", () => {
     );
     expect(order).toEqual([
       "move",
+      "hand",
       "frame",
       "text",
       "pen",
-      "ask-agent",
       "comment",
       "zoom",
       "designEditor.modes.interact",
@@ -461,7 +455,7 @@ describe("DesignBottomToolbar", () => {
     ]);
   });
 
-  // oracle-change: Interact's browser controls moved from the floating top bar into this toolbar, so Interact now runs the controls, its tools, zoom, then the Interact | Design switch last
+  // oracle-change: Ask agent left the toolbar for / and Quick Actions, so no tool order or test mentions it. Interact's browser controls moved from the floating top bar into this toolbar, so Interact now runs the controls, its tools, zoom, then the Interact | Design switch last
   const interactOrder = () =>
     Array.from(
       container.querySelectorAll<HTMLElement>(
@@ -476,13 +470,13 @@ describe("DesignBottomToolbar", () => {
           : item.getAttribute("aria-label")),
     );
 
-  it("runs Interact as the browser controls, Select, Ask agent, Comment, Capture, zoom, then the switch", async () => {
+  it("runs Interact as the browser controls, Select, Comment, Capture, zoom, then the switch", async () => {
     await renderToolbar({
       mode: "interact",
       showModeTabs: true,
+      onCommentPin: vi.fn(),
       interactControls: <div data-slot="interact-controls" />,
       onSelectToEdit: vi.fn(),
-      onAskAgent: vi.fn(),
       onInteractComment: vi.fn(),
       onCapture: vi.fn(),
       zoomControl: <button type="button">50%</button>,
@@ -491,7 +485,6 @@ describe("DesignBottomToolbar", () => {
     expect(interactOrder()).toEqual([
       "interact-controls",
       "select",
-      "ask-agent",
       "comment",
       "capture",
       "zoom",
@@ -511,11 +504,9 @@ describe("DesignBottomToolbar", () => {
   });
 
   it("leaves Interact's tools out until their callers wire them", async () => {
-    const onCommentPin = vi.fn();
     await renderToolbar({
       mode: "interact",
       showModeTabs: true,
-      onCommentPin,
       interactControls: <div data-slot="interact-controls" />,
       zoomControl: <button type="button">50%</button>,
     });
@@ -570,29 +561,13 @@ describe("DesignBottomToolbar", () => {
     expect(surface?.className).not.toContain("text-white");
   });
 
-  it("shows Ask agent only when asked for, armed by its caller and on /", async () => {
-    const onAskAgent = vi.fn();
-    await renderToolbar({ onAskAgent, askAgentActive: true });
-
-    const ask = mainButton("ask-agent");
-    expect(ask?.getAttribute("aria-label")).toBe("designEditor.tools.askAgent");
-    expect(ask?.getAttribute("aria-pressed")).toBe("true");
-    expect(ask?.dataset.primaryShortcut).toBe("/");
-    expect(ask?.dataset.description).toBe("designEditor.toolHelp.askAgent");
-    await act(async () => ask?.click());
-    expect(onAskAgent).toHaveBeenCalledOnce();
-
-    await renderToolbar({ onAskAgent, askAgentActive: false });
-    expect(mainButton("ask-agent")?.getAttribute("aria-pressed")).toBe("false");
-  });
-
   it("gives every control a line of help for its tooltip, following the armed tool", async () => {
     await renderToolbar({ showModeTabs: true });
     for (const [group, key] of [
       ["move", "move"],
       ["frame", "frame"],
+      ["hand", "hand"],
       ["text", "text"],
-      ["pen", "pen"],
       ["comment", "comment"],
     ] as const) {
       expect({
@@ -608,10 +583,6 @@ describe("DesignBottomToolbar", () => {
       "designEditor.toolHelp.design",
     ]);
 
-    await renderToolbar({ activeTool: "hand" });
-    expect(mainButton("move")?.dataset.description).toBe(
-      "designEditor.toolHelp.hand",
-    );
     // oracle-change: the Page (screen) variant left the Frame group; pages are canvases, not drawn.
     await renderToolbar({ activeTool: "frame" });
     expect(mainButton("frame")?.dataset.description).toBe(
@@ -646,12 +617,6 @@ describe("DesignBottomToolbar", () => {
     expect(onModeChange).toHaveBeenCalledExactlyOnceWith("edit");
   });
 
-  it("lists the Move group as Move, Hand and Scale", async () => {
-    await renderToolbar();
-
-    expect(optionKeys("move")).toEqual(["move", "hand", "scale"]);
-  });
-
   it("scrolls sideways on a phone without handing the swipe to browser history", async () => {
     await renderToolbar();
 
@@ -676,20 +641,16 @@ describe("DesignBottomToolbar", () => {
   it.each([
     ["move", "designEditor.tools.move", "onMove"],
     ["hand", "designEditor.tools.hand", "onHand"],
-    ["scale", "designEditor.tools.scale", "onScale"],
   ] as const)(
-    "projects the armed %s sub-tool onto the Move button and runs it on click",
+    "gives %s its own button, armed by its own tool, that runs only its handler",
     async (activeTool, label, handler) => {
-      const handlers = {
-        onMove: vi.fn(),
-        onHand: vi.fn(),
-        onScale: vi.fn(),
-      };
+      const handlers = { onMove: vi.fn(), onHand: vi.fn() };
       await renderToolbar({ activeTool, ...handlers });
 
-      expect(mainButton("move")?.getAttribute("aria-label")).toBe(label);
-      expect(mainButton("move")?.getAttribute("aria-pressed")).toBe("true");
-      await act(async () => mainButton("move")?.click());
+      const group = activeTool;
+      expect(mainButton(group)?.getAttribute("aria-label")).toBe(label);
+      expect(mainButton(group)?.getAttribute("aria-pressed")).toBe("true");
+      await act(async () => mainButton(group)?.click());
       expect(handlers[handler]).toHaveBeenCalledOnce();
       for (const other of Object.values(handlers)) {
         if (other !== handlers[handler]) expect(other).not.toHaveBeenCalled();
@@ -697,43 +658,14 @@ describe("DesignBottomToolbar", () => {
     },
   );
 
-  // oracle-change: the Frame menu lists Page after Frame so page-drawing stays reachable; Image/video left the Create menu (images come in as a fill, a drop or paste, or the image bar), so the menu ends at Star with no divider.
-  it("lists the Create group as Frame, Page, then the six shapes with no divider", async () => {
-    await renderToolbar();
-
-    expect(optionKeys("frame")).toEqual([
-      "frame",
-      "screen",
-      "rect",
-      "ellipse",
-      "line",
-      "arrow",
-      "polygon",
-      "star",
-    ]);
-    expect(
-      Array.from(
-        container.querySelectorAll<HTMLElement>(
-          '[data-group="frame"] [data-separator-before="true"]',
-        ),
-      ).map((item) => item.dataset.option),
-    ).toEqual([]);
-  });
-
-  it("makes Text and Comment single top-level buttons with no menu", async () => {
+  it("makes every tool a single top-level button with no menu", async () => {
     const onText = vi.fn();
     const onCommentPin = vi.fn();
     await renderToolbar({ onText, onCommentPin });
 
-    expect(optionKeys("text")).toEqual([]);
-    expect(optionKeys("comment")).toEqual([]);
-    expect(mainButton("text")?.getAttribute("aria-label")).toBe(
-      "designEditor.tools.text",
-    );
+    for (const group of ["move", "hand", "frame", "text", "pen", "comment"])
+      expect(optionKeys(group)).toEqual([]);
     expect(mainButton("text")?.dataset.primaryShortcut).toBe("T");
-    expect(mainButton("comment")?.getAttribute("aria-label")).toBe(
-      "designEditor.modes.comment",
-    );
     expect(mainButton("comment")?.dataset.primaryShortcut).toBe("C");
     await act(async () => mainButton("text")?.click());
     expect(onText).toHaveBeenCalledOnce();
@@ -741,49 +673,28 @@ describe("DesignBottomToolbar", () => {
     expect(onCommentPin).toHaveBeenCalledOnce();
   });
 
-  // oracle-change: the Page (screen) variant left the Frame group; pages are canvases, not drawn.
-  it("arms the Frame and shape tools through the right handlers", async () => {
+  it("arms Frame through its handler, and resets what it draws to a Frame", async () => {
     const onFrame = vi.fn();
     const onFrameToolDrawsChange = vi.fn();
-    const onShape = vi.fn();
-    await renderToolbar({ onFrame, onFrameToolDrawsChange, onShape });
+    await renderToolbar({ onFrame, onFrameToolDrawsChange });
 
-    await act(async () => option("frame")?.click());
+    await act(async () => mainButton("frame")?.click());
     expect(onFrameToolDrawsChange).toHaveBeenLastCalledWith("frame");
     expect(onFrame).toHaveBeenCalledOnce();
-    await act(async () => option("star")?.click());
-    expect(onShape).toHaveBeenLastCalledWith("star");
   });
 
-  // oracle-change: the main button follows the armed shape again, so the toolbar shows the tool in use.
-  it("puts the armed shape on the main button, and keeps it there once drawing is over", async () => {
-    const onFrame = vi.fn();
-    const onShape = vi.fn();
-    await renderToolbar({ onFrame, onShape });
-    expect(iconOf("frame")).toBe("frame");
-    expect(pressed("frame")).toBe("false");
-
-    await renderToolbar({ onFrame, onShape, activeTool: "ellipse" });
+  it("leaves the Frame button unarmed while a shortcut-drawn shape is in use", async () => {
+    await renderToolbar({ activeTool: "ellipse" });
     expect(mainButton("frame")?.getAttribute("aria-label")).toBe(
-      "designEditor.tools.ellipse",
+      "designEditor.tools.frame",
     );
-    expect(iconOf("frame")).toBe("oval");
-    expect(pressed("frame")).toBe("true");
-
-    // Drawing is over and the canvas is back on Move.
-    await renderToolbar({ onFrame, onShape, activeTool: "move" });
-    expect(iconOf("frame")).toBe("oval");
     expect(pressed("frame")).toBe("false");
-    expect(pressed("move")).toBe("true");
-    await act(async () => mainButton("frame")?.click());
-    expect(onShape).toHaveBeenLastCalledWith("ellipse");
-    expect(onFrame).not.toHaveBeenCalled();
   });
 
   it("highlights a group while any of its tools is armed, and only that group", async () => {
     await renderToolbar({ activeTool: "frame" });
     expect(pressed("frame")).toBe("true");
-    for (const group of ["move", "text", "pen", "comment"]) {
+    for (const group of ["move", "hand", "text", "pen", "comment"]) {
       expect(pressed(group), group).toBe("false");
     }
 
@@ -791,9 +702,9 @@ describe("DesignBottomToolbar", () => {
     expect(pressed("text")).toBe("true");
     expect(pressed("frame")).toBe("false");
 
-    await renderToolbar({ activeTool: "pen" });
-    expect(pressed("pen")).toBe("true");
-    expect(pressed("text")).toBe("false");
+    await renderToolbar({ activeTool: "hand" });
+    expect(pressed("hand")).toBe("true");
+    expect(pressed("move")).toBe("false");
 
     await renderToolbar({
       activeTool: "comment",
@@ -801,23 +712,16 @@ describe("DesignBottomToolbar", () => {
       pinMode: true,
     });
     expect(pressed("comment")).toBe("true");
-    expect(pressed("pen")).toBe("false");
+    expect(pressed("text")).toBe("false");
 
     // A comment tool left over from a pin session is not armed without pin mode.
     await renderToolbar({ activeTool: "comment", pinMode: false });
     expect(pressed("comment")).toBe("false");
   });
 
-  it("names the chevron after its group, not after the armed variant", async () => {
-    await renderToolbar({ activeTool: "ellipse" });
-
-    const optionsLabel = (group: string) =>
-      container
-        .querySelector<HTMLElement>(`[data-group="${group}"]`)
-        ?.getAttribute("data-options-label");
-    expect(optionsLabel("frame")).toBe(
-      'designEditor.tools.options {"tool":"designEditor.tools.frame"}',
-    );
+  it("leaves out Comment where a widget ticket cannot write it", async () => {
+    await renderToolbar({ showModeTabs: true, canComment: false });
+    expect(groups()).toEqual(["move", "hand", "frame", "text", "pen"]);
   });
 
   // oracle-change(templates/design/app/components/design/FileStorageStatusGates.test.tsx): deleted the Image/video dimming test; the option no longer exists.
@@ -846,21 +750,6 @@ describe("DesignBottomToolbar", () => {
     ).toBe("true");
     await act(async () => interact?.click());
     expect(onModeChange).toHaveBeenCalledWith("interact");
-  });
-
-  it("leaves out comments where a widget ticket cannot write them", async () => {
-    setUploadStatus();
-    const modeTab = (mode: string) =>
-      container.querySelector(
-        `button[aria-label="designEditor.${mode === "edit" ? "topBar.modeDesign" : `modes.${mode}`}"]`,
-      );
-
-    await renderToolbar({ showModeTabs: true, canComment: false });
-    expect(optionKeys("pen")).toEqual(["pen"]);
-    // oracle-change: Frame and Shapes merged into one "frame" entry.
-    expect(groups()).toEqual(["move", "frame", "text", "pen"]);
-    expect(modeTab("edit")).toBeTruthy();
-    expect(modeTab("interact")).toBeTruthy();
   });
 
   // oracle-change: the storage prompt is a toast raised by the required-storage event (paste or drop), not a popover from the removed Image/video option.

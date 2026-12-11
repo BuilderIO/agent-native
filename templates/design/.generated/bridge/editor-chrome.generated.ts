@@ -649,7 +649,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-label-ink: var(
       --_selection-tone-label,
-      var(--fg-brand, var(--_selection-ink))
+      var(--canvas-selection-label-ink, var(--fg-brand, var(--_selection-ink)))
     );
   }
 
@@ -848,6 +848,7 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-label[data-variant="ghost"]:where(
+      :hover,
       [data-show-tone],
       [data-hovered],
       [data-selected],
@@ -2547,8 +2548,8 @@ export const editorChromeBridgeScript: string = `"use strict";
   function unavailableProvenanceValue() {
     return null;
   }
-  function sourceMapRequestFailure(_error) {
-    return unavailableProvenanceValue();
+  function isSourceMap(value) {
+    return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
   function sourceMapUrlForFrame(servedUrl) {
     if (!servedUrl) return null;
@@ -2562,14 +2563,28 @@ export const editorChromeBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var SOURCE_MAP_FETCH_TIMEOUT_MS = 1e4;
   function loadProvenanceSourceMap(servedUrl) {
-    var mapUrl = sourceMapUrlForFrame(servedUrl);
+    const mapUrl = sourceMapUrlForFrame(servedUrl);
     if (!mapUrl) return Promise.resolve(null);
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
-    var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-      return response.ok ? response.json() : null;
-    }).catch(sourceMapRequestFailure);
+    var request = fetch(mapUrl, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS)
+    }).then(function(response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
+      if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
+      if (sourceMapPromiseCache?.get(mapUrl) === request) {
+        sourceMapPromiseCache.delete(mapUrl);
+      }
+    });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
   }
@@ -2648,10 +2663,19 @@ export const editorChromeBridgeScript: string = `"use strict";
     var leafLocation = fiberDebugLocation(leafFiber);
     var componentFiber = enclosingComponentFiber(leafFiber);
     var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-    return Promise.all([
+    return Promise.allSettled([
       provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
       provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-    ]).then(function([mappedLeaf, mappedOwner]) {
+    ]).then(function([leaf, owner]) {
+      if (leaf.status === "rejected") throw leaf.reason;
+      if (owner.status === "rejected") {
+        console.warn(
+          "[design:bridge] React owner source remap failed",
+          owner.reason
+        );
+      }
+      const mappedLeaf = leaf.value;
+      const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
       if (!mappedLeaf && !mappedOwner) return null;
       var next = { ...provenance };
       if (mappedLeaf) {
@@ -2894,6 +2918,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var runtimeNodeId = hooks.nodeIdFor(sourceNode);
       cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
       cloneNode.removeAttribute("data-agent-native-runtime-locked");
+      cloneNode.removeAttribute("data-an-patch");
       if (sourceNode instanceof HTMLInputElement && cloneNode instanceof HTMLInputElement) {
         if (sourceNode.type === "file") {
           if (sourceNode.files?.length) {
@@ -4677,7 +4702,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       elements.forEach(function(element) {
         var provenance = frameworkDebugProvenance(element);
         if (provenance.framework === "react" && (provenance.method === "debug-stack" || provenance.ownerMethod === "debug-stack")) {
-          pending.push(remapReactElementProvenance(element, provenance));
+          pending.push(
+            remapReactElementProvenance(element, provenance).catch(
+              function(error) {
+                console.warn("[design:bridge] React source remap failed", error);
+                return null;
+              }
+            )
+          );
         }
       });
       if (pending.length === 0) return;
@@ -6230,6 +6262,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "outlineStyle",
       "outlineWidth",
       "overflow",
+      "overflowWrap",
       "overflowX",
       "overflowY",
       "padding",
@@ -6880,7 +6913,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       textTransform: true,
       textWrap: true,
       whiteSpace: true,
-      wordBreak: true
+      wordBreak: true,
+      overflowWrap: true
     };
     function portableBorderSidePaints(cs, side) {
       var style = cs.getPropertyValue("border-" + side + "-style");
@@ -7495,6 +7529,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         textDecorationLine: cs.textDecorationLine,
         textWrap: cs.getPropertyValue("text-wrap"),
         wordBreak: cs.wordBreak,
+        overflowWrap: cs.overflowWrap,
         display: cs.display,
         overflow: cs.overflow,
         flexDirection: cs.flexDirection,
@@ -8111,7 +8146,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       window.parent.postMessage(message, "*");
       var framework = frameworkDebugProvenance(el);
       if (framework.framework === "react" && (framework.method === "debug-stack" || framework.ownerMethod === "debug-stack")) {
-        void remapReactElementProvenance(el, framework).then(function(mapped) {
+        void remapReactElementProvenance(el, framework).catch(function(error) {
+          console.warn("[design:bridge] React source remap failed", error);
+          return null;
+        }).then(function(mapped) {
           if (!mapped || el.isConnected === false || selectedEl !== el || selectionGeneration !== selectionGenerationAtPost) {
             return;
           }
@@ -12711,6 +12749,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
     var frameLabelRenderKey = "";
     var editingFrameLabel = false;
+    var finishFrameLabelEdit = null;
     var frameLabelButtons = /* @__PURE__ */ new Map();
     function frameLabelRectAbove(frame) {
       var label = frame ? frameLabelButtons.get(frame) : void 0;
@@ -12758,7 +12797,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (editingFrameLabel) return;
       var frames = outermostFrameElements();
       var line = chromeLineScale();
-      var fontSize = 11 * line;
+      var fontSize = 13 * line;
       var labelHeight = 16 * line;
       var placements = [];
       frames.forEach(function(frame) {
@@ -12801,7 +12840,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         label.toggleAttribute("data-selected", placement.selected);
         label.textContent = placement.text;
         label.title = placement.text;
-        label.style.cssText = "position:absolute;margin:0;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font-size:" + fontSize + "px;line-height:" + labelHeight + "px;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;";
+        label.style.cssText = "position:absolute;margin:0;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font-weight:450;font-size:" + fontSize + "px;line-height:" + labelHeight + "px;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;";
         label.addEventListener("mousedown", function(event) {
           event.stopPropagation();
           if (!interactionMode && !isLayerInteractionBlocked(placement.frame)) {
@@ -12823,11 +12862,20 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.setAttribute("data-agent-native-frame-label-input", "");
           input.setAttribute("aria-label", placement.text);
           input.value = placement.text;
-          input.style.cssText = label.style.cssText + ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
+          var labelWidth = label.getBoundingClientRect().width;
+          var fieldInset = 6;
+          if (!document.querySelector("style[data-agent-native-frame-label-style]")) {
+            var labelStyle = document.createElement("style");
+            labelStyle.setAttribute("data-agent-native-frame-label-style", "");
+            labelStyle.textContent = "[data-agent-native-frame-label-input]::selection{background:color-mix(in srgb,var(--canvas-accent) 16%,transparent);color:inherit;}";
+            document.head.appendChild(labelStyle);
+          }
+          input.style.cssText = label.style.cssText + ";font-family:var(--font-family-sans);font-weight:450;box-sizing:border-box;left:" + (placement.left - fieldInset - 2) + "px;width:" + (labelWidth + fieldInset * 2 + 4) + "px;field-sizing:content;min-width:" + (labelWidth + fieldInset * 2 + 4) + "px;padding:0 " + fieldInset + "px;border-radius:6px;border:2px solid var(--canvas-field-border);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
           var finished = false;
           function finish(commit) {
             if (finished) return;
             finished = true;
+            finishFrameLabelEdit = null;
             var name = input.value.trim();
             editingFrameLabel = false;
             frameLabelRenderKey = "";
@@ -12866,6 +12914,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.addEventListener("blur", function() {
             finish(true);
           });
+          finishFrameLabelEdit = finish;
           label.replaceWith(input);
           input.focus();
           input.select();
@@ -26430,6 +26479,10 @@ export const editorChromeBridgeScript: string = `"use strict";
             );
           }
         }
+        return;
+      }
+      if (e.data.type === "agent-native:commit-frame-label-edit") {
+        if (finishFrameLabelEdit) finishFrameLabelEdit(true);
         return;
       }
       if (e.data.type === "agent-native:cancel-text-edit") {

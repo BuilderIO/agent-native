@@ -75,6 +75,7 @@ import {
   DATABASE_NAME_COLUMN_DEFAULT_WIDTH,
   DATABASE_NARROW_HEADER_WIDTH,
   DATABASE_PROPERTY_COLUMN_DEFAULT_WIDTH,
+  databaseCellOptionsRoom,
   databaseColumnFitWidth,
   databaseColumnWrapsByDefault,
   databaseHeaderFitWidth,
@@ -140,6 +141,7 @@ import {
   IconTable,
   IconTimeline,
   IconTrash,
+  IconWebhook,
   IconX,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -397,6 +399,7 @@ import {
   databaseItemCommentAccess,
 } from "./database-cell-comments";
 import {
+  databaseCommentMarkerWidth,
   DatabaseItemCommentsContext,
   DatabaseRowCommentCount,
   type DatabaseItemCommentTarget,
@@ -430,6 +433,7 @@ import {
   DATABASE_VIEW_TABS_ROW_CLASS_NAME,
   DatabaseViewSkeleton,
 } from "./DatabaseViewSkeleton";
+import { DatabaseWebhooksPanel } from "./DatabaseWebhooksPanel";
 import {
   databaseDependencyColumns,
   dependencyErrorMessage,
@@ -666,6 +670,7 @@ export type ColumnKey = "name" | (string & {});
 
 const ACTION_COLUMN_WIDTH = 36;
 const NARROW_CHECKBOX_COLUMN_WIDTH = 48;
+const HEADER_TRIGGER_INSET = 4;
 const EMPTY_DEFAULT_ADD_PROPERTY_COLUMN_WIDTH = 220;
 const EMPTY_DEFAULT_BLANK_ROW_COUNT = 5;
 const DATABASE_DRAG_THRESHOLD = 6;
@@ -2121,6 +2126,7 @@ function DatabaseTable({
       expectedBuilderContinuationOffset?: number,
       onSuccess?: () => void,
       fullRefresh = false,
+      retry = false,
     ) => {
       if (!acquireDatabaseSourceOperation(refreshSourceInFlightRef, sourceId)) {
         return false;
@@ -2132,6 +2138,7 @@ function DatabaseTable({
           expectedBuilderContinuationOffset,
           fullRefresh: fullRefresh || undefined,
           finishBuilderPagination: fullRefresh || undefined,
+          builderContinuationRetry: retry || undefined,
         },
         {
           onError,
@@ -4475,6 +4482,7 @@ function DatabaseTable({
                 () => handleBuilderContinuationError(continuationKey),
                 builderSource.metadata.lastReadNextOffset,
                 () => handleBuilderContinuationSuccess(continuationKey),
+                true,
                 true,
               );
             }}
@@ -7912,6 +7920,7 @@ function DatabaseTableView({
                           property.definition.id,
                           columnWidths,
                         )}
+                        rowDensity={rowDensity}
                         documentId={databaseDocumentId}
                         source={source}
                         canEdit={canEdit}
@@ -8229,7 +8238,8 @@ type DatabaseSettingsPanel =
   | "source"
   | "layout"
   | "property_visibility"
-  | "group";
+  | "group"
+  | "webhooks";
 
 type PendingSourceCandidate = {
   sourceType: "mock-local" | "builder-cms" | "local-table" | "notion-database";
@@ -8403,6 +8413,7 @@ function DatabaseSettingsPanelSheet({
   onHideEmptyGroupsChange: (hideEmptyGroups: boolean) => void;
   onGroupsCollapsedChange: (groupIds: string[], collapsed: boolean) => void;
 }) {
+  const t = useT();
   const queryClient = useQueryClient();
   const [sourceNavStack, setSourceNavStack] = useState<SourceNavStep[]>([]);
   const sourceNavTop = sourceNavStack[sourceNavStack.length - 1];
@@ -8455,7 +8466,9 @@ function DatabaseSettingsPanelSheet({
           text:
             panel === "main"
               ? "Collection settings"
-              : databaseSettingsPanelTitle(panel),
+              : panel === "webhooks"
+                ? t("databaseWebhooks.title")
+                : databaseSettingsPanelTitle(panel),
         };
 
   const handleBack = () => {
@@ -8528,6 +8541,7 @@ function DatabaseSettingsPanelSheet({
             <DatabaseSettingsMainPanel
               activeView={activeView}
               source={source}
+              showWebhooks={canManage && !isFilesDatabase}
               sourceCount={sources.length || (source ? 1 : 0)}
               propertyCount={properties.length}
               hiddenCount={hiddenCount}
@@ -8605,7 +8619,12 @@ function DatabaseSettingsPanelSheet({
               onHideEmptyGroupsChange={onHideEmptyGroupsChange}
               onGroupsCollapsedChange={onGroupsCollapsedChange}
             />
-          ) : null}
+          ) : (
+            <DatabaseWebhooksPanel
+              databaseId={databaseId}
+              canManage={canManage}
+            />
+          )}
         </div>
       </SheetContent>
     </Sheet>
@@ -8629,6 +8648,7 @@ type DatabaseSubItemsSetting = {
 function DatabaseSettingsMainPanel({
   activeView,
   source,
+  showWebhooks,
   sourceCount,
   propertyCount,
   hiddenCount,
@@ -8638,6 +8658,7 @@ function DatabaseSettingsMainPanel({
 }: {
   activeView: ContentDatabaseView;
   source: ContentDatabaseSource | null;
+  showWebhooks: boolean;
   sourceCount: number;
   propertyCount: number;
   hiddenCount: number;
@@ -8645,6 +8666,7 @@ function DatabaseSettingsMainPanel({
   dependencies: DatabaseSubItemsSetting | null;
   onPanelChange: (panel: DatabaseSettingsPanel) => void;
 }) {
+  const t = useT();
   const groupLabel = activeView.groupByPropertyId ? "On" : "";
   const sourceBadgeCount = databaseSourceChangeSetsAreComplete(source)
     ? builderReviewableChangeSets(source).length
@@ -8689,6 +8711,13 @@ function DatabaseSettingsMainPanel({
           value={groupLabel}
           onClick={() => onPanelChange("group")}
         />
+        {showWebhooks ? (
+          <DatabaseSettingsRow
+            icon={<IconWebhook className="size-4" />}
+            label={t("databaseWebhooks.title")}
+            onClick={() => onPanelChange("webhooks")}
+          />
+        ) : null}
         {subItems ? (
           <DatabaseSettingsSwitch
             label={dbText("subItems")}
@@ -14243,6 +14272,7 @@ export function databaseTableCellDisplayValue(
   property: DocumentProperty,
   item?: Pick<ContentDatabaseItem, "bodyHydration" | "document">,
   wrapCells = false,
+  optionsRoom?: number,
 ) {
   if (property.definition.type === "blocks") {
     const content = typeof property.value === "string" ? property.value : "";
@@ -14286,6 +14316,7 @@ export function databaseTableCellDisplayValue(
   return displayValue(property, undefined, wrapCells ? "wrapped" : "compact", {
     interactiveRelations: true,
     interactiveUrls: true,
+    optionsRoom,
   });
 }
 
@@ -16607,6 +16638,7 @@ function DatabasePropertyHeader({
   readOnlyPresentation = false,
   property,
   width,
+  rowDensity,
   documentId,
   source,
   canEdit,
@@ -16626,6 +16658,7 @@ function DatabasePropertyHeader({
   readOnlyPresentation?: boolean;
   property: DocumentProperty;
   width: number;
+  rowDensity: DatabaseRowDensity;
   documentId: string;
   source: ContentDatabaseSource | null;
   canEdit: boolean;
@@ -16649,6 +16682,10 @@ function DatabasePropertyHeader({
   const narrow = width < DATABASE_NARROW_HEADER_WIDTH;
   const hideIcon = narrow && !iconOnly;
   const numeric = property.definition.type === "number";
+  const valueInset = databaseTableValueInset(
+    rowDensity,
+    canEdit && property.editable && property.definition.type !== "blocks",
+  );
   const openFillWithAi = useColumnFillMenu(property);
   const nameTooltip = useTruncatedHeaderTooltip();
   const columnState = databaseColumnHeaderState(
@@ -16664,17 +16701,22 @@ function DatabasePropertyHeader({
           ref={nameTooltip.ref}
           data-database-property-id={property.definition.id}
           className={cn(
-            "group relative flex h-8 min-w-0 items-center px-1 transition-colors",
+            "group relative flex h-8 min-w-0 items-center px-1 transition-colors [@media(any-hover:none)]:ps-1!",
             canReorder && "cursor-grab active:cursor-grabbing",
             isDragging && "opacity-45",
             dropSide && "bg-accent/40",
           )}
+          style={
+            iconOnly
+              ? undefined
+              : { paddingInlineStart: valueInset - HEADER_TRIGGER_INSET }
+          }
         >
           <DatabaseDropIndicator side={dropSide} />
           {canReorder && !readOnlyPresentation && !iconOnly && (
             <span
               aria-hidden="true"
-              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:opacity-100"
+              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:opacity-100 [@media(any-hover:hover)]:absolute [@media(any-hover:hover)]:inset-y-0 [@media(any-hover:hover)]:start-0 [@media(any-hover:hover)]:h-auto [@media(any-hover:hover)]:w-3"
               onPointerDown={onPointerDown}
             >
               <IconGripVertical className="size-3.5" />
@@ -17500,6 +17542,13 @@ export function databaseTableCellDensityClass(rowDensity: DatabaseRowDensity) {
   return "px-2 py-0.5";
 }
 
+function databaseTableValueInset(
+  rowDensity: DatabaseRowDensity,
+  inEditButton: boolean,
+) {
+  return (rowDensity === "comfortable" ? 10 : 8) + (inEditButton ? 4 : 0);
+}
+
 function databaseRowNameCellDensityClass(rowDensity: DatabaseRowDensity) {
   if (rowDensity === "compact") return "px-1 py-0.5";
   if (rowDensity === "comfortable") return "px-1.5 py-2";
@@ -17885,7 +17934,21 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
                 "text-transparent",
             )}
           >
-            {databaseTableCellDisplayValue(itemProperty, item, wrapCells)}
+            {databaseTableCellDisplayValue(
+              itemProperty,
+              item,
+              wrapCells,
+              databaseCellOptionsRoom(
+                columnWidth(property.definition.id, columnWidths),
+                databaseTableValueInset(
+                  rowDensity,
+                  canEdit && itemProperty.editable,
+                ),
+              ) -
+                databaseCommentMarkerWidth(
+                  item.comments?.properties[property.definition.id]?.open ?? 0,
+                ),
+            )}
           </div>
         );
         const isEditableCheckbox =

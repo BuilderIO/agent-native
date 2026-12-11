@@ -34,6 +34,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "コンテキストを読み込めませんでした。",
   "composer.contextLinkRequired": "リンクを入力してください。",
   "composer.submitFailed": "送信できませんでした。もう一度お試しください。",
+  "composer.buildingDesignChanges": "デザインの変更をビルド中",
+  "composer.cancelSend": "キャンセル",
   "composer.attachmentsRemainAfterSubmit":
     "メッセージは送信されましたが、添付ファイルが残っています。再送信する前に削除してください。",
   "composer.addContext": "コンテキストを追加",
@@ -4162,7 +4164,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "再接続",
   "googleServices.retry": "再試行",
   "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
-  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.pillLabel": "すべてのエージェントを接続",
   "connectAgent.copiedLabel": "プロンプトをコピーしました",
   "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
   "connectAgent.menuItem": "エージェントに接続",

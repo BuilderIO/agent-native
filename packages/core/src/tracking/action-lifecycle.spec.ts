@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { defineAction, type ActionRunContext } from "../action.js";
+import { defineAction, fail, type ActionRunContext } from "../action.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { wrapRunWithActionTracking } from "./action-lifecycle.js";
 import {
@@ -153,6 +153,132 @@ describe("action lifecycle tracking", () => {
         outcome: "http_error",
       },
     });
+  });
+
+  it("records the typed error code of a failed action", async () => {
+    const events = captureEvents();
+    const limited = defineAction({
+      description: "Start an app build.",
+      schema: z.object({}),
+      run: async () =>
+        fail("Daily credit limit reached.", {
+          errorCode: "an_studio_limit_reached",
+          statusCode: 429,
+        }),
+    });
+
+    await expect(limited.run({}, context)).rejects.toThrow(
+      "Daily credit limit reached.",
+    );
+
+    expect(events.filter((event) => event.name === "action_failed")).toEqual([
+      expect.objectContaining({
+        properties: expect.objectContaining({
+          failure_code: "an_studio_limit_reached",
+          failure_type: "http_error",
+        }),
+      }),
+    ]);
+  });
+
+  it("records no error code for a failure that named none", async () => {
+    const events = captureEvents();
+    const untyped = defineAction({
+      description: "Start an app build.",
+      schema: z.object({}),
+      run: async () => fail("Something went wrong."),
+    });
+
+    await expect(untyped.run({}, context)).rejects.toThrow(
+      "Something went wrong.",
+    );
+
+    const emptyCode = wrapRunWithActionTracking(async () => {
+      throw Object.assign(new Error("failed"), { errorCode: "" });
+    }, false);
+    await expect(emptyCode({}, context)).rejects.toThrow("failed");
+
+    const failed = events.filter((event) => event.name === "action_failed");
+    expect(failed).toHaveLength(2);
+    expect(
+      failed.every((event) => !("failure_code" in (event.properties ?? {}))),
+    ).toBe(true);
+  });
+
+  it("keeps upper-case and hyphenated error codes as they are", async () => {
+    const events = captureEvents();
+    for (const errorCode of [
+      "DOCUMENT_NOT_FOUND",
+      "design-version-checkpoint-changed",
+      "DeviceNotRegistered",
+    ]) {
+      const trackedRun = wrapRunWithActionTracking(async () => {
+        throw Object.assign(new Error("failed"), { errorCode });
+      }, false);
+      await expect(trackedRun({}, context)).rejects.toThrow("failed");
+    }
+
+    expect(
+      events
+        .filter((event) => event.name === "action_failed")
+        .map((event) => event.properties?.failure_code),
+    ).toEqual([
+      "DOCUMENT_NOT_FOUND",
+      "design-version-checkpoint-changed",
+      "DeviceNotRegistered",
+    ]);
+  });
+
+  it("records an error code that is not a plain identifier as other", async () => {
+    const events = captureEvents();
+    for (const errorCode of [
+      "token sk_live_123 rejected",
+      "ghp_AbCdEf123456",
+      "sk-live-Ab12Cd34",
+      "a".repeat(65),
+    ]) {
+      const trackedRun = wrapRunWithActionTracking(async () => {
+        throw Object.assign(new Error("failed"), { errorCode });
+      }, false);
+      await expect(trackedRun({}, context)).rejects.toThrow("failed");
+    }
+
+    expect(
+      events
+        .filter((event) => event.name === "action_failed")
+        .map((event) => event.properties?.failure_code),
+    ).toEqual(["other", "other", "other", "other"]);
+  });
+
+  it("records no error code for untyped errors or private actions", async () => {
+    const events = captureEvents();
+    const typed = () =>
+      Object.assign(new Error("failed"), { errorCode: "private_code" });
+    const untyped = wrapRunWithActionTracking(async () => {
+      throw new Error("failed");
+    }, false);
+    const privateAction = wrapRunWithActionTracking(
+      async () => {
+        throw typed();
+      },
+      false,
+      { includeOutputId: false },
+    );
+    const inheritedPrivateTurn = wrapRunWithActionTracking(async () => {
+      throw typed();
+    }, false);
+
+    await expect(untyped({}, context)).rejects.toThrow("failed");
+    await expect(privateAction({}, context)).rejects.toThrow("failed");
+    await expect(
+      inheritedPrivateTurn({}, { ...context, omitFromPersistedHistory: true }),
+    ).rejects.toThrow("failed");
+
+    const failed = events.filter((event) => event.name === "action_failed");
+    expect(failed).toHaveLength(3);
+    expect(
+      failed.every((event) => !("failure_code" in (event.properties ?? {}))),
+    ).toBe(true);
   });
 
   it("keeps arbitrary TypeErrors in the generic error bucket", async () => {

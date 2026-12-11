@@ -17,6 +17,11 @@ interface PickRect {
   height: number;
 }
 
+interface Resolved {
+  key: string;
+  anchor: SourceAnchor | null;
+}
+
 export function usePickedSourceAnchor({
   enabled,
   screenId,
@@ -25,17 +30,20 @@ export function usePickedSourceAnchor({
   enabled: boolean;
   screenId: string | null;
   pickRect: PickRect | null;
-}): SourceAnchor | null {
-  const [anchor, setAnchor] = useState<SourceAnchor | null>(null);
+}): SourceAnchor | null | undefined {
+  const [resolved, setResolved] = useState<Resolved | null>(null);
   const left = pickRect?.left;
   const top = pickRect?.top;
   const width = pickRect?.width;
   const height = pickRect?.height;
+  const key =
+    enabled && screenId && left !== undefined && top !== undefined
+      ? `${screenId}:${left}:${top}:${width}:${height}`
+      : null;
 
   useEffect(() => {
-    setAnchor(null);
     if (
-      !enabled ||
+      !key ||
       !screenId ||
       left === undefined ||
       top === undefined ||
@@ -46,8 +54,12 @@ export function usePickedSourceAnchor({
     }
     const frame = interactFrameForScreen(screenId);
     const frameRect = frame?.getBoundingClientRect();
-    if (!frame || !frameRect || frameRect.width === 0) return;
+    if (!frame || !frameRect || frameRect.width === 0) {
+      setResolved({ key, anchor: null });
+      return;
+    }
     const correlationId = crypto.randomUUID();
+    const requestKey: string = key;
     const scale = frame.clientWidth / frameRect.width;
     function onMessage(event: MessageEvent) {
       const data = event.data as {
@@ -59,10 +71,14 @@ export function usePickedSourceAnchor({
       if (data.correlationId !== correlationId) return;
       if (interactFrameForMessage(event) !== frame) return;
       window.clearTimeout(timer);
-      setAnchor(parseSourceAnchor(data.sourceAnchor));
+      setResolved({
+        key: requestKey,
+        anchor: parseSourceAnchor(data.sourceAnchor),
+      });
     }
     const timer = window.setTimeout(() => {
       window.removeEventListener("message", onMessage);
+      setResolved({ key: requestKey, anchor: null });
     }, REPLY_TIMEOUT_MS);
     window.addEventListener("message", onMessage);
     postToInteractFrame(frame, {
@@ -76,7 +92,8 @@ export function usePickedSourceAnchor({
       window.clearTimeout(timer);
       window.removeEventListener("message", onMessage);
     };
-  }, [enabled, screenId, left, top, width, height]);
+  }, [key, screenId, left, top, width, height]);
 
-  return anchor;
+  if (key === null) return null;
+  return resolved?.key === key ? resolved.anchor : undefined;
 }
