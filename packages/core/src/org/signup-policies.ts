@@ -1,12 +1,3 @@
-/**
- * Signup policies: an app's own code deciding who may create an account.
- *
- * With `AUTH_SIGNUP=app` an account is created only when a policy admits it.
- * In the other modes a policy can only narrow who the mode already admits.
- * With no policy registered, `open` and `invited` behave exactly as without
- * this module.
- */
-
 /** A request to create an account. */
 export interface SignupAdmissionRequest {
   /** Lowercased and trimmed. Not proof of ownership: see `emailVerified`. */
@@ -51,10 +42,13 @@ const policies: Map<string, SignupAdmissionPolicy> =
   (globals.__agentNativeSignupPolicies ??= new Map());
 
 /**
- * Register a signup policy. Every registered policy is asked, and one refusal
- * refuses the account. A different policy under an id already taken throws,
- * except in development, where a reload replaces the first. Returns a function
- * that removes the policy.
+ * Register a signup policy: an app's own code deciding who may create an
+ * account. With `AUTH_SIGNUP=app` an account is created only when a policy
+ * admits it; in the other modes a policy can only refuse people the mode admits.
+ * Every registered policy is asked, and one refusal is enough.
+ *
+ * A different policy under an id already taken throws, except in development,
+ * where a reload replaces the first. Returns a function that removes the policy.
  */
 export function registerSignupAdmission(
   policy: SignupAdmissionPolicy,
