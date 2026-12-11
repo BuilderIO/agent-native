@@ -567,7 +567,7 @@ export default function Index() {
       !firstPaintPrompt.text.trim() ||
       !quickActionsEnabled ||
       firstRunOwnsSurface ||
-      anStudioFlag.status === "loading" ||
+      anStudioFlag.status !== "ready" ||
       firstPaintSubmitRevisionRef.current === firstPaintPrompt.revision
     ) {
       return;

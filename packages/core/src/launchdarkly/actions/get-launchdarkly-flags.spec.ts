@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { evaluateModuleLoadedMock, isLaunchDarklyFlagEnabledMock } = vi.hoisted(
+const { evaluateModuleLoadedMock, readLaunchDarklyFlagMock } = vi.hoisted(
   () => ({
     evaluateModuleLoadedMock: vi.fn(),
-    isLaunchDarklyFlagEnabledMock: vi.fn(),
+    readLaunchDarklyFlagMock: vi.fn(),
   }),
 );
 
@@ -14,21 +14,21 @@ vi.mock("../../action.js", () => ({
 vi.mock("../evaluate.js", () => {
   evaluateModuleLoadedMock();
   return {
-    isLaunchDarklyFlagEnabled: (...args: unknown[]) =>
-      isLaunchDarklyFlagEnabledMock(...args),
+    readLaunchDarklyFlag: (...args: unknown[]) =>
+      readLaunchDarklyFlagMock(...args),
   };
 });
 
 const action = (await import("./get-launchdarkly-flags.js")).default;
 
 beforeEach(() => {
-  isLaunchDarklyFlagEnabledMock.mockReset();
+  readLaunchDarklyFlagMock.mockReset();
 });
 
 describe("get-launchdarkly-flags action", () => {
   it("loads LaunchDarkly evaluation only when the action runs", async () => {
     expect(evaluateModuleLoadedMock).not.toHaveBeenCalled();
-    isLaunchDarklyFlagEnabledMock.mockResolvedValue(false);
+    readLaunchDarklyFlagMock.mockResolvedValue(false);
 
     await action.run(
       { keys: ["new-editor"] },
@@ -39,7 +39,7 @@ describe("get-launchdarkly-flags action", () => {
   });
 
   it("evaluates each requested key for the caller's identity", async () => {
-    isLaunchDarklyFlagEnabledMock.mockImplementation(
+    readLaunchDarklyFlagMock.mockImplementation(
       async (key: string) => key === "new-editor",
     );
 
@@ -51,7 +51,7 @@ describe("get-launchdarkly-flags action", () => {
     expect(result).toEqual({
       flags: { "new-editor": true, "beta-export": false },
     });
-    expect(isLaunchDarklyFlagEnabledMock).toHaveBeenCalledWith(
+    expect(readLaunchDarklyFlagMock).toHaveBeenCalledWith(
       "new-editor",
       { userEmail: "ada@example.com", orgId: "org-1" },
       false,
@@ -59,14 +59,14 @@ describe("get-launchdarkly-flags action", () => {
   });
 
   it("passes a custom defaultValue through to every evaluation", async () => {
-    isLaunchDarklyFlagEnabledMock.mockResolvedValue(true);
+    readLaunchDarklyFlagMock.mockResolvedValue(true);
 
     await action.run(
       { keys: ["new-editor"], defaultValue: true },
       { caller: "frontend" },
     );
 
-    expect(isLaunchDarklyFlagEnabledMock).toHaveBeenCalledWith(
+    expect(readLaunchDarklyFlagMock).toHaveBeenCalledWith(
       "new-editor",
       { userEmail: undefined, orgId: undefined },
       true,
@@ -74,14 +74,14 @@ describe("get-launchdarkly-flags action", () => {
   });
 
   it("de-duplicates repeated keys into a single evaluation", async () => {
-    isLaunchDarklyFlagEnabledMock.mockResolvedValue(false);
+    readLaunchDarklyFlagMock.mockResolvedValue(false);
 
     await action.run(
       { keys: ["new-editor", "new-editor"] },
       { caller: "frontend" },
     );
 
-    expect(isLaunchDarklyFlagEnabledMock).toHaveBeenCalledTimes(1);
+    expect(readLaunchDarklyFlagMock).toHaveBeenCalledTimes(1);
   });
 });
 

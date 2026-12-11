@@ -36,6 +36,25 @@ export async function isLaunchDarklyFlagEnabled(
   }
 }
 
+export async function readLaunchDarklyFlag(
+  flagKey: string,
+  actor: LaunchDarklyActor,
+  defaultValue = false,
+): Promise<boolean> {
+  const client = await getLaunchDarklyClient();
+  if (!client) return defaultValue;
+  const detail = await client.boolVariationDetail(
+    flagKey,
+    buildLaunchDarklyContext(actor),
+    defaultValue,
+  );
+  if (detail.reason?.kind === "ERROR")
+    throw new Error(
+      `LaunchDarkly could not evaluate "${flagKey}": ${detail.reason.errorKind}`,
+    );
+  return detail.value;
+}
+
 export async function getAllLaunchDarklyFlags(
   actor: LaunchDarklyActor,
 ): Promise<Record<string, unknown>> {
