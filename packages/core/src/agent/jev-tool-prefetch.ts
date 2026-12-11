@@ -8,9 +8,6 @@ export {
   requestJevThroughBuilder,
   type JevResponse,
 } from "../decisions/providers/jev.js";
-import type { EngineTool } from "./engine/types.js";
-import type { ActionEntry } from "./production-agent.js";
-import { TOOL_SEARCH_ACTION_NAME } from "./tool-search.js";
 import type {
   AgentChatStructuredContentPart,
   AgentChatStructuredMessage,
@@ -18,7 +15,6 @@ import type {
 } from "./types.js";
 
 const MAX_JEV_CANDIDATES = 128;
-const MAX_JEV_CANDIDATE_DESCRIPTION_CHARS = 140;
 const DEFAULT_PREFETCH_LIMIT = 3;
 const MAX_PREFETCH_LIMIT = 5;
 const JEV_MODEL = "jev-latest";
@@ -195,12 +191,6 @@ export function buildRecentUserRequestContext(input: {
     : currentBlock;
 }
 
-export async function rankJevCandidates(
-  options: JevRankCandidatesOptions,
-): Promise<string[]> {
-  return (await rankJevCandidatesWithStatus(options)).ids;
-}
-
 export async function rankJevCandidatesWithStatus(
   options: JevRankCandidatesOptions,
 ): Promise<JevCandidateRanking> {
@@ -365,107 +355,4 @@ export function shortlistJevCandidates<T extends JevCandidate>(
     )
     .slice(0, MAX_JEV_CANDIDATES)
     .map(({ candidate }) => candidate);
-}
-
-export interface JevToolPrefetchOptions {
-  request: string;
-  skip?: boolean;
-  deadlineAt?: number;
-  apiKey?: string | undefined;
-  personalApiKey?: string | undefined;
-  directApiKey?: string | undefined;
-  builderAuth?: BuilderGatewayAuth | null;
-  registry: Record<string, ActionEntry>;
-  initialTools: EngineTool[];
-  availableTools: EngineTool[];
-  readOnlyOnly?: boolean;
-  limit?: number;
-}
-
-export async function preloadJevTools(
-  options: JevToolPrefetchOptions,
-): Promise<EngineTool[]> {
-  if (options.skip) return options.initialTools;
-  const request = options.request.trim();
-  const personalApiKey = options.personalApiKey?.trim();
-  const directApiKey = options.directApiKey?.trim();
-  const builderAuth = options.builderAuth;
-  if (!request || (!personalApiKey && !directApiKey && !builderAuth)) {
-    return options.initialTools;
-  }
-
-  const activeNames = new Set(options.initialTools.map((tool) => tool.name));
-  const candidates = options.availableTools.flatMap((tool) => {
-    const entry = options.registry[tool.name];
-    if (
-      tool.name === TOOL_SEARCH_ACTION_NAME ||
-      activeNames.has(tool.name) ||
-      !entry?.tool ||
-      (options.readOnlyOnly && entry.allowInPlanMode === false)
-    ) {
-      return [];
-    }
-    return [
-      {
-        id: tool.name,
-        description: compactJevText(
-          entry.tool.description || tool.description || tool.name,
-          MAX_JEV_CANDIDATE_DESCRIPTION_CHARS,
-        ),
-        metadata: { kind: "tool" },
-      },
-    ];
-  });
-  if (candidates.length === 0) return options.initialTools;
-
-  const prefetchLimit = Math.max(
-    1,
-    Math.min(options.limit ?? DEFAULT_PREFETCH_LIMIT, MAX_PREFETCH_LIMIT),
-  );
-  const remaining = Math.min(
-    JEV_TIMEOUT_MS,
-    options.deadlineAt === undefined
-      ? JEV_TIMEOUT_MS
-      : options.deadlineAt - Date.now(),
-  );
-  if (remaining <= 0) return options.initialTools;
-  const controller = new AbortController();
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  const selectedNames = await Promise.race([
-    rankJevCandidates({
-      request,
-      apiKey: options.apiKey,
-      personalApiKey,
-      directApiKey,
-      candidates,
-      candidateStateKey: "candidate_tools",
-      answerKey: "best_tool",
-      builderAuth,
-      question:
-        "Which tools should be loaded into the agent context first for this task? Pick the most useful tool; probabilities may be used to keep a small ranked shortlist.",
-      limit: prefetchLimit,
-      signal: controller.signal,
-      timeoutMs: remaining,
-    }),
-    new Promise<string[]>((resolve) => {
-      timeout = setTimeout(() => {
-        controller.abort();
-        resolve([]);
-      }, remaining);
-    }),
-  ]);
-  if (timeout) clearTimeout(timeout);
-  return selectedNames.length > 0
-    ? prependSelectedTools(options, selectedNames)
-    : options.initialTools;
-}
-
-function prependSelectedTools(
-  options: JevToolPrefetchOptions,
-  selectedNames: string[],
-): EngineTool[] {
-  const selected = selectedNames
-    .map((name) => options.availableTools.find((tool) => tool.name === name))
-    .filter((tool): tool is EngineTool => Boolean(tool));
-  return [...selected, ...options.initialTools];
 }
