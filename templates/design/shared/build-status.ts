@@ -11,7 +11,7 @@ export type BuildRow = {
 
 export function buildStatusView(rows: readonly BuildRow[]) {
   const stateByKey = new Map<string, LivePatchState>();
-  const frameBadge: Record<string, FrameBuildBadge> = {};
+  const frameBadge: Partial<Record<string, FrameBuildBadge>> = {};
   for (const row of rows) {
     if (row.status === "sent") {
       stateByKey.set(row.key, "building");

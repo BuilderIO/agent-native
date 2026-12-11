@@ -4,16 +4,13 @@ export type BuildLanding = {
   ticks: number;
 };
 
-// Query strings are dropped so a ready for `/page?x` still matches the frame's `/page`.
 export function readyTickKey(screenId: string, route: string) {
   return `${screenId}\n${route.split(/[?#]/)[0]}`;
 }
 
-// The baseline is held from the moment a build starts running. A ready that lands
-// before the batch id is known still counts toward the landing.
 export function nextBuildLanding(
   seen: BuildLanding | null,
-  build: { batchId?: string; running: boolean },
+  build: { batchId: string | undefined; running: boolean },
   ticks: number,
 ): { seen: BuildLanding | null; refresh: boolean } {
   if (build.running) {
