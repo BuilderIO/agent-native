@@ -18,7 +18,6 @@ import {
   readStoredCommentMentions,
 } from "../../shared/comment-mentions.js";
 import type { CommentQuoteAnchor } from "../../shared/comment-reanchor.js";
-import { drizzleOverExec } from "../db/exec.js";
 import { getDb, schema } from "../db/index.js";
 import { commentActorKind } from "./comment-submission-source.js";
 import { firstRow } from "./first-row.js";
@@ -29,7 +28,10 @@ export const QUOTE_ANCHOR = "quote";
 export const BLOCK_ANCHOR = "block";
 export const PROPERTY_ANCHOR = "property";
 
-type CommentRow = typeof schema.documentComments.$inferSelect;
+export type DocumentCommentRow = Omit<
+  typeof schema.documentComments.$inferSelect,
+  "ownerEmail"
+>;
 type ReactionRow = Pick<
   typeof schema.documentCommentReactions.$inferSelect,
   "commentId" | "actorEmail" | "reaction" | "createdAt"
@@ -50,7 +52,7 @@ function quoteAnchor(quote: CommentQuoteAnchor) {
 }
 
 function commentAnchor(
-  row: CommentRow,
+  row: DocumentCommentRow,
 ): Pick<ReviewCommentCopy, "anchor" | "anchorKind" | "anchorVersion"> {
   if (row.propertyId) {
     return {
@@ -86,7 +88,7 @@ function commentAnchor(
 }
 
 function commentMetadata(
-  row: CommentRow,
+  row: DocumentCommentRow,
   mentions: readonly CommentMention[],
 ): Record<string, unknown> {
   const attachments = readStoredCommentImages(row.attachmentsJson);
@@ -114,7 +116,7 @@ function isoTime(stored: string): string | undefined {
 }
 
 export function documentCommentCopy(
-  row: CommentRow,
+  row: DocumentCommentRow,
   reactions: readonly ReactionRow[],
 ): ReviewCommentCopy {
   const mentions = readStoredCommentMentions(row.mentionsJson);
@@ -148,10 +150,10 @@ export function documentCommentCopy(
   };
 }
 
-async function reviewResource(
+export async function documentReviewResource(
   db: CommentReader,
   documentId: string,
-): Promise<ReviewMirrorResource | null> {
+): Promise<(ReviewMirrorResource & { ownerEmail: string }) | null> {
   // guard:allow-unscoped — the caller checked access to write this Page's comments; only its sharing is read.
   const document = firstRow(
     await db
@@ -180,9 +182,9 @@ function pageComments(documentId: string, ids: readonly string[]) {
   );
 }
 
-async function withReactions(
+export async function documentCommentCopies(
   db: CommentReader,
-  rows: readonly CommentRow[],
+  rows: readonly DocumentCommentRow[],
 ): Promise<ReviewCommentCopy[]> {
   if (!rows.length) return [];
   const reactions = await db
@@ -200,33 +202,6 @@ async function withReactions(
       ),
     );
   return rows.map((row) => documentCommentCopy(row, reactions));
-}
-
-export async function mirrorDocumentComments(
-  db: CommentReader,
-  documentId: string,
-  writtenIds: readonly string[],
-): Promise<void> {
-  if (!writtenIds.length) return;
-  const rows = await db
-    .select()
-    .from(schema.documentComments)
-    .where(pageComments(documentId, writtenIds))
-    .orderBy(asc(schema.documentComments.id));
-  if (!rows.length) return;
-  const resource = await reviewResource(db, documentId);
-  if (!resource) return;
-  await mirrorReviewComments(resource, await withReactions(db, rows));
-}
-
-export function mirrorDocumentCommentsIn(
-  tx: DbExec,
-  documentId: string,
-  writtenIds: readonly string[],
-): Promise<void> {
-  return withDbExec(tx, () =>
-    mirrorDocumentComments(drizzleOverExec(tx), documentId, writtenIds),
-  );
 }
 
 export async function moveMirroredDocumentCommentQuotes(
@@ -295,12 +270,12 @@ export async function copyDocumentComments(
       .where(eq(schema.documentComments.documentId, documentId))
       .orderBy(asc(schema.documentComments.id))
       .for("update", { noWait: true });
-    const resource = await reviewResource(tx, documentId);
+    const resource = await documentReviewResource(tx, documentId);
     if (!resource) {
       await deleteMirroredDocumentComments(documentId, "all");
       return { comments: 0, differences: [] };
     }
-    const copies = await withReactions(tx, rows);
+    const copies = await documentCommentCopies(tx, rows);
     await mirrorReviewComments(resource, copies);
     const { differences } = await compareMirroredReviewComments(
       resource,

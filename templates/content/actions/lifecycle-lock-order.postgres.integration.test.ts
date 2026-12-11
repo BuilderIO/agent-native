@@ -5360,9 +5360,12 @@ isFavorite: true
           content: "A comment",
           authorEmail: OWNER,
         });
-        await getDb()
-          .insert(schema.documentComments)
-          .values([comment(ids.root, null), comment(ids.reply, ids.root)]);
+        const { seedDocumentComments } =
+          await import("../server/lib/document-comment-mirror.test-fixture.js");
+        await seedDocumentComments(
+          comment(ids.root, null),
+          comment(ids.reply, ids.root),
+        );
         await getDb()
           .insert(schema.commentAiRequests)
           .values({

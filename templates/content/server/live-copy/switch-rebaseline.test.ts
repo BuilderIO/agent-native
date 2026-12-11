@@ -239,22 +239,22 @@ async function commentInTab(documentId: string, text: string, quote: string) {
   sequence += 1;
   const id = `comment-${sequence}`;
   const now = new Date().toISOString();
-  await getDb()
-    .insert(schema.documentComments)
-    .values({
-      id,
-      ownerEmail,
-      documentId,
-      threadId: `thread-${id}`,
-      content: "Is this right?",
-      quotedText: quote,
-      anchorPrefix: text.slice(Math.max(0, at - 32), at),
-      anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
-      anchorStartOffset: at,
-      authorEmail: ownerEmail,
-      createdAt: now,
-      updatedAt: now,
-    });
+  const { seedDocumentComments } =
+    await import("../lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
+    id,
+    ownerEmail,
+    documentId,
+    threadId: `thread-${id}`,
+    content: "Is this right?",
+    quotedText: quote,
+    anchorPrefix: text.slice(Math.max(0, at - 32), at),
+    anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
+    anchorStartOffset: at,
+    authorEmail: ownerEmail,
+    createdAt: now,
+    updatedAt: now,
+  });
   return id;
 }
 

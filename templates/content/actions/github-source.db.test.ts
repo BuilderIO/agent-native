@@ -1167,16 +1167,16 @@ describe("GitHub folder source", () => {
     const notes = pages.find(
       (row) => row.sourcePath === "docs/notes/untitled-notes.md",
     )!;
-    await getDb()
-      .insert(schema.documentComments)
-      .values({
-        id: `comment-${Date.now()}`,
-        ownerEmail: owner,
-        documentId: faq.documentId,
-        threadId: `thread-${Date.now()}`,
-        content: "Keep this answer short.",
-        authorEmail: owner,
-      });
+    const { seedDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
+      id: `comment-${Date.now()}`,
+      ownerEmail: owner,
+      documentId: faq.documentId,
+      threadId: `thread-${Date.now()}`,
+      content: "Keep this answer short.",
+      authorEmail: owner,
+    });
 
     const {
       "docs/faq.md": faqText,

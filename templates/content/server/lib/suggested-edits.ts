@@ -72,7 +72,13 @@ import { commitCanonicalDocumentBodyMutation } from "./canonical-document-body-m
 import { commentThreadDigest } from "./comment-ai.js";
 import { recordDocumentBodyIntent } from "./document-body-intents.js";
 import { lockLegacyBodyWrites } from "./document-body-revision.js";
-import { mirrorDocumentCommentsIn } from "./document-comment-mirror.js";
+import {
+  documentCommentQuote,
+  documentCommentQuoteColumns,
+  readDocumentCommentRows,
+  saveDocumentComments,
+  withDocumentComments,
+} from "./document-comment-store.js";
 import { recordDocumentHistoryTransition } from "./document-history.js";
 import { assertInteractiveHtmlBlocks } from "./interactive-html-blocks.js";
 import { liveBodyWriterGate } from "./live-body-writer.js";
@@ -575,22 +581,15 @@ export async function reanchorSourceComment(
   )
     return;
   const root = (
-    await tx.execute({
-      // The page body's comments have no field.
-      sql: "SELECT id,quoted_text,anchor_prefix,anchor_suffix,anchor_start_offset FROM document_comments WHERE document_id = ? AND thread_id = ? AND parent_id IS NULL AND COALESCE(field_id, '') = ? ORDER BY created_at ASC LIMIT 1",
-      args: [documentId, threadId, fieldId ?? ""],
-    })
-  ).rows[0];
-  if (!root || root.quoted_text == null) return;
-  const quote = {
-    quotedText: String(root.quoted_text),
-    prefix: root.anchor_prefix == null ? null : String(root.anchor_prefix),
-    suffix: root.anchor_suffix == null ? null : String(root.anchor_suffix),
-    startOffset:
-      root.anchor_start_offset == null
-        ? null
-        : Number(root.anchor_start_offset),
-  };
+    await withDocumentComments(tx, (db) =>
+      readDocumentCommentRows(db, { documentId, threadId }),
+    )
+  ).find(
+    (comment) =>
+      comment.parentId === null && (comment.fieldId ?? "") === (fieldId ?? ""),
+  );
+  if (!root || root.quotedText === null) return;
+  const quote = documentCommentQuote(root);
   if (
     followedOnto !== undefined &&
     commentAnchorHoldsOn(quote, commentAnchorText(followedOnto))
@@ -598,18 +597,22 @@ export async function reanchorSourceComment(
     return;
   const next = reanchoredCommentQuote(quote, before, after);
   if (!next) return;
-  await tx.execute({
-    sql: "UPDATE document_comments SET quoted_text = ?, anchor_prefix = ?, anchor_suffix = ?, anchor_start_offset = ?, updated_at = ? WHERE id = ?",
-    args: [
-      next.quotedText,
-      next.prefix,
-      next.suffix,
-      next.startOffset,
-      now,
-      String(root.id),
-    ],
+  await withDocumentComments(tx, async (db) => {
+    const locked = await readDocumentCommentRows(
+      db,
+      { documentId, ids: [root.id] },
+      "wait",
+    );
+    await saveDocumentComments(
+      db,
+      documentId,
+      locked.map((comment) => ({
+        ...comment,
+        ...documentCommentQuoteColumns(next),
+        updatedAt: now,
+      })),
+    );
   });
-  await mirrorDocumentCommentsIn(tx, documentId, [String(root.id)]);
 }
 
 function failLiveCopyRefusal(
@@ -1102,30 +1105,16 @@ export async function assertCommentAiSuggestionBinding(
       errorCode: "comment_ai_thread_conflict",
     });
   }
-  const comments = (
-    await transaction.execute({
-      sql: `SELECT id,parent_id,content,resolved,quoted_text,anchor_prefix,anchor_suffix,anchor_start_offset
-            FROM document_comments
-            WHERE document_id = ? AND thread_id = ?
-            FOR UPDATE`,
-      args: [request.document_id, request.thread_id],
-    })
-  ).rows.map((comment) => ({
-    id: String(comment.id),
-    parentId: comment.parent_id == null ? null : String(comment.parent_id),
-    content: String(comment.content),
-    resolved: Number(comment.resolved),
-    quotedText:
-      comment.quoted_text == null ? null : String(comment.quoted_text),
-    anchorPrefix:
-      comment.anchor_prefix == null ? null : String(comment.anchor_prefix),
-    anchorSuffix:
-      comment.anchor_suffix == null ? null : String(comment.anchor_suffix),
-    anchorStartOffset:
-      comment.anchor_start_offset == null
-        ? null
-        : Number(comment.anchor_start_offset),
-  }));
+  const comments = await withDocumentComments(transaction, (db) =>
+    readDocumentCommentRows(
+      db,
+      {
+        documentId: String(request.document_id),
+        threadId: String(request.thread_id),
+      },
+      "wait",
+    ),
+  );
   const receiptId = commentIdForIdempotency(
     String(request.requester_email),
     String(request.document_id),

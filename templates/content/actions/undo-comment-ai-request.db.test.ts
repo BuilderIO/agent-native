@@ -126,7 +126,9 @@ beforeEach(async () => {
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: ROOT,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
