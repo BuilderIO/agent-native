@@ -29,6 +29,7 @@ import type {
   DocumentProperty,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
+import { databaseOptionsInRoom } from "@shared/database-table-column-sizing";
 import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
@@ -201,6 +202,7 @@ import {
   databaseRowPropertyLayout,
 } from "./database/row-view-layout";
 import { databaseSortDirectionLabel } from "./database/sort-direction";
+import { measureDatabaseLabel } from "./database/table-column-widths";
 import type {
   DatabaseFilter,
   DatabaseFiltersChange,
@@ -448,6 +450,7 @@ export function displayValue(
   displayOptions: {
     interactiveRelations?: boolean;
     interactiveUrls?: boolean;
+    optionsRoom?: number | undefined;
   } = {},
 ) {
   const value = property.value;
@@ -577,6 +580,16 @@ export function displayValue(
   if (type === "multi_select" && Array.isArray(value)) {
     if (value.length === 0)
       return <span className="text-muted-foreground/70">{empty}</span>;
+    if (presentation === "compact" && displayOptions.optionsRoom !== undefined) {
+      return (
+        <CountedOptionPills
+          options={value
+            .map((id) => optionById(property, id))
+            .filter((option) => option != null)}
+          room={displayOptions.optionsRoom}
+        />
+      );
+    }
     return (
       <span
         className={cn(
@@ -649,6 +662,41 @@ function OptionPill({
       <span className={propertyValueTextClass(presentation)}>
         {option.name}
       </span>
+    </span>
+  );
+}
+
+function CountedOptionPills({
+  options,
+  room,
+}: {
+  options: readonly DocumentPropertyOption[];
+  room: number;
+}) {
+  const { shown, fullWidth } = databaseOptionsInRoom(
+    options.map((option) => option.name),
+    room,
+    measureDatabaseLabel,
+  );
+  const hidden = options.filter((_, index) => !shown.includes(index));
+  return (
+    <span
+      className="inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1 overflow-hidden"
+      data-fit-width={hidden.length > 0 ? fullWidth : undefined}
+    >
+      {options
+        .filter((_, index) => shown.includes(index))
+        .map((option) => (
+          <OptionPill key={option.id} option={option} />
+        ))}
+      {hidden.length > 0 ? (
+        <span
+          className="shrink-0 text-xs font-medium text-muted-foreground"
+          title={hidden.map((option) => option.name).join(", ")}
+        >
+          +{hidden.length}
+        </span>
+      ) : null}
     </span>
   );
 }

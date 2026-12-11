@@ -14,6 +14,7 @@ export const DATABASE_NARROW_HEADER_WIDTH = 128;
 const CELL_BORDER = 1;
 const COMFORTABLE_CELL_PADDING = 20;
 const OPTION_CHIP_PADDING = 12;
+const OPTION_CHIP_GAP = 4;
 const CELL_BUTTON_PADDING = 8;
 const OPTION_CHIP_CHROME =
   OPTION_CHIP_PADDING +
@@ -122,6 +123,40 @@ function widestOptionChip(
     (widest, name) => Math.max(widest, measure(name) + OPTION_CHIP_CHROME),
     0,
   );
+}
+
+export function databaseCellOptionsRoom(
+  columnWidth: number,
+  valueInset: number,
+) {
+  return columnWidth - CELL_BORDER - 2 * valueInset;
+}
+
+export function databaseOptionsInRoom(
+  optionNames: readonly string[],
+  room: number,
+  measure: DatabaseLabelWidth,
+): { shown: readonly number[]; fullWidth: number } {
+  const chips = optionNames.map(
+    (name) => Math.ceil(measure(name)) + OPTION_CHIP_PADDING,
+  );
+  const fullWidth = chips.reduce(
+    (sum, chip) => sum + OPTION_CHIP_GAP + chip,
+    -OPTION_CHIP_GAP,
+  );
+  if (fullWidth <= room) {
+    return { shown: chips.map((_, index) => index), fullWidth };
+  }
+
+  const shown: number[] = [];
+  let left = room - Math.ceil(measure(`+${optionNames.length}`));
+  chips.forEach((chip, index) => {
+    const taken = chip + OPTION_CHIP_GAP;
+    if (taken > left) return;
+    left -= taken;
+    shown.push(index);
+  });
+  return { shown: shown.length > 0 ? shown : [0], fullWidth };
 }
 
 export function databaseColumnSizing(
