@@ -33,7 +33,10 @@ import { isMotionCaptureMetadataJson } from "../../shared/recording-capture.js";
 import { isYouTubeEmbedBackedRecording } from "../../shared/youtube.js";
 import { getDb, schema } from "../db/index.js";
 import { clearAudioLevelRepairPending } from "./audio-level-repair-state.js";
-import { noteCompressedCopyRewritten } from "./builder-media-compression.js";
+import {
+  noteCompressedCopyRewritten,
+  queueBuilderMediaCompression,
+} from "./builder-media-compression.js";
 import { allowsLegacyS3ObjectForPersistedMedia } from "./media-storage-provenance.js";
 import {
   deleteRecordingMediaObjects,
@@ -885,6 +888,20 @@ async function levelRecordingAudioOnce(params: {
     toUrl: upload.url,
   }).catch((err: unknown) => {
     console.warn("[audio-level] compression record update failed", {
+      recordingId,
+      error: err instanceof Error ? err.message : String(err),
+    });
+  });
+  void queueBuilderMediaCompression({
+    recordingId,
+    ownerEmail,
+    videoUrl: upload.url,
+    mimeType,
+    providerId: upload.provider,
+    assetDbId: upload.id,
+    sourceSizeBytes: leveled.bytes.byteLength,
+  }).catch((err: unknown) => {
+    console.warn("[audio-level] media compression queue failed", {
       recordingId,
       error: err instanceof Error ? err.message : String(err),
     });

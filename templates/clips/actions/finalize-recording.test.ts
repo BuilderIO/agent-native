@@ -463,7 +463,7 @@ describe("finalize-recording chunk completeness", () => {
     },
   );
 
-  it("keeps a rejected audio-level dispatch as a pending repair", async () => {
+  it("marks the audio level pending before a dispatch it does not wait on", async () => {
     mockDeleteAppState.mockResolvedValue(undefined);
     mockWriteAppState.mockResolvedValue(undefined);
     mockClearSeekableRepairPending.mockResolvedValue(undefined);
@@ -486,16 +486,24 @@ describe("finalize-recording chunk completeness", () => {
 
     await finalizeRecording.run({ id: "rec_1" });
 
-    expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
-      expect.objectContaining({ kind: "audio-level", requireAccepted: true }),
+    const markCall = mockWriteAppState.mock.calls.findIndex(
+      ([key]) => key === "recording-audio-level-repair-rec_1",
     );
-    expect(mockWriteAppState).toHaveBeenCalledWith(
-      "recording-audio-level-repair-rec_1",
-      expect.objectContaining({
-        recordingId: "rec_1",
-        status: "pending",
-        reason: "worker rejected 503",
-      }),
+    const dispatchCall = mockDispatchPostFinalizeJob.mock.calls.findIndex(
+      ([job]) => (job as { kind: string }).kind === "audio-level",
+    );
+    expect(mockWriteAppState.mock.calls[markCall]?.[1]).toMatchObject({
+      recordingId: "rec_1",
+      status: "pending",
+    });
+    expect(mockDispatchPostFinalizeJob.mock.calls[dispatchCall]?.[0]).toEqual({
+      recordingId: "rec_1",
+      kind: "audio-level",
+    });
+    expect(
+      mockWriteAppState.mock.invocationCallOrder[markCall] ?? Infinity,
+    ).toBeLessThan(
+      mockDispatchPostFinalizeJob.mock.invocationCallOrder[dispatchCall] ?? 0,
     );
   });
 

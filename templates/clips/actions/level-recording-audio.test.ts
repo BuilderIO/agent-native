@@ -248,6 +248,26 @@ describe("level-recording-audio", () => {
     expect(result).toMatchObject({ repairsRemaining: 60 });
   });
 
+  it("moves the sweep forward before slow repairs use up the time", async () => {
+    mockRows.value = [{ id: "rec-a", createdAt: "2026-11-10T10:00:00.000Z" }];
+    mockListRepairs.mockResolvedValue({ ids: ["repair-0"], remaining: 0 });
+    let now = 1_000_000;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => now);
+    mockEnsure.mockImplementation(async ({ recordingId }) => {
+      now += LEVEL_CALL_BUDGET_MS + 1;
+      return { recordingId, status: "skipped-fetch-failed", changed: false };
+    });
+
+    const result = await levelRecordingAudio.run({ all: true, limit: 1 });
+    clock.mockRestore();
+
+    expect(result).toMatchObject({
+      nextBefore: "2026-11-10T10:00:00.000Z|rec-a",
+      unprocessedIds: ["repair-0"],
+      repairsRemaining: 1,
+    });
+  });
+
   it("reports a pending sweep when explicit ids fill the batch", async () => {
     const ids = Array.from({ length: 50 }, (_, i) => `rec-${i}`);
     const result = await levelRecordingAudio.run({ ids, all: true });

@@ -230,8 +230,6 @@ export default defineAction({
     let repairIds: string[] = [];
     let repairListError: string | undefined;
     if (args.all) {
-      // Clips whose leveling job could not be queued come first, so a failed
-      // dispatch is retried by the next sweep.
       try {
         const repairs = await listAudioLevelRepairIds(
           Math.min(
@@ -246,9 +244,6 @@ export default defineAction({
         repairListError = err instanceof Error ? err.message : String(err);
         console.warn("[level-recording-audio] could not list repairs", err);
       }
-      for (const id of repairIds) {
-        if (!targetIds.includes(id)) targetIds.push(id);
-      }
     }
     let nextBefore: string | undefined;
     let sweepRows: { id: string; createdAt: string }[] = [];
@@ -258,7 +253,7 @@ export default defineAction({
       const cursor = args.before ? decodeSweepCursor(args.before) : null;
       const limit = Math.min(
         args.limit ?? DEFAULT_ALL_LIMIT,
-        MAX_TARGETS_PER_CALL - targetIds.length,
+        MAX_TARGETS_PER_CALL - targetIds.length - repairIds.length,
       );
       sweepLimit = limit;
       const rows =
@@ -303,6 +298,9 @@ export default defineAction({
       sweepFilledBatch = limit > 0 && rows.length === limit;
       for (const row of rows) {
         if (!targetIds.includes(row.id)) targetIds.push(row.id);
+      }
+      for (const id of repairIds) {
+        if (!targetIds.includes(id)) targetIds.push(id);
       }
     }
 

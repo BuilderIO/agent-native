@@ -18,6 +18,7 @@ const mockFetchProviderBytes = vi.hoisted(() => vi.fn());
 const mockWithRemuxSlot = vi.hoisted(() => vi.fn());
 const mockUploadRecordingMedia = vi.hoisted(() => vi.fn());
 const mockNoteCompressedCopyRewritten = vi.hoisted(() => vi.fn());
+const mockQueueBuilderMediaCompression = vi.hoisted(() => vi.fn());
 const leveledUrl = "https://storage.example.com/clips/rec-1-leveled.mp4";
 
 vi.mock("drizzle-orm", () => ({
@@ -60,6 +61,8 @@ vi.mock("./audio-level-repair-state.js", () => ({
 vi.mock("./builder-media-compression.js", () => ({
   noteCompressedCopyRewritten: (...args: unknown[]) =>
     mockNoteCompressedCopyRewritten(...args),
+  queueBuilderMediaCompression: (...args: unknown[]) =>
+    mockQueueBuilderMediaCompression(...args),
 }));
 
 vi.mock("./recording-media-cleanup.js", () => ({
@@ -96,6 +99,7 @@ describe("ensureRecordingAudioLevel", () => {
       reason: "skipped-fetch-failed",
     });
     mockNoteCompressedCopyRewritten.mockResolvedValue(true);
+    mockQueueBuilderMediaCompression.mockResolvedValue({ queued: true });
   });
 
   it("leaves a Motion clip untouched without downloading it", async () => {
@@ -142,7 +146,7 @@ describe("ensureRecordingAudioLevel", () => {
     );
   });
 
-  it("records the leveled file as a rewrite of a compressed copy", async () => {
+  it("records the leveled file for Builder compression", async () => {
     mockFetchProviderBytes.mockResolvedValue({
       ok: true,
       bytes: new Uint8Array([1, 2, 3]),
@@ -153,7 +157,11 @@ describe("ensureRecordingAudioLevel", () => {
       measurement: { integratedLufs: -40, samplePeakDbfs: -20 },
       gainDb: 24,
     });
-    mockUploadRecordingMedia.mockResolvedValue({ url: leveledUrl });
+    mockUploadRecordingMedia.mockResolvedValue({
+      url: leveledUrl,
+      provider: "builder",
+      id: "asset-1",
+    });
 
     const result = await ensureRecordingAudioLevel({
       recordingId: "rec-1",
@@ -166,6 +174,15 @@ describe("ensureRecordingAudioLevel", () => {
       ownerEmail: "owner@example.test",
       fromUrl: recording.videoUrl,
       toUrl: leveledUrl,
+    });
+    expect(mockQueueBuilderMediaCompression).toHaveBeenCalledWith({
+      recordingId: "rec-1",
+      ownerEmail: "owner@example.test",
+      videoUrl: leveledUrl,
+      mimeType: "video/mp4",
+      providerId: "builder",
+      assetDbId: "asset-1",
+      sourceSizeBytes: 3,
     });
   });
 });

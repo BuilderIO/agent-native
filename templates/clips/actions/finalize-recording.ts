@@ -1032,26 +1032,22 @@ async function completeReadyRecordingBookkeeping(params: {
     // No seekable job runs for this clip, so level its audio on its own. When
     // the seekable job does run, it levels the audio after the remux.
     if (isRemoteProviderUrl(params.videoUrl)) {
+      await markAudioLevelRepairPending({
+        recordingId: params.id,
+        reason: "queued",
+      }).catch((markErr: unknown) => {
+        console.error("[finalize] failed to mark audio level repair", {
+          id: params.id,
+          error: markErr instanceof Error ? markErr.message : String(markErr),
+        });
+      });
       await dispatchPostFinalizeJob({
         recordingId: params.id,
         kind: "audio-level",
-        requireAccepted: true,
-      }).catch(async (err: unknown) => {
-        const reason = err instanceof Error ? err.message : String(err);
+      }).catch((err: unknown) => {
         console.warn("[finalize] audio level dispatch failed", {
           id: params.id,
-          error: reason,
-        });
-        // Keep the clip findable for a retry: the leveling sweep picks up
-        // pending repair markers first.
-        await markAudioLevelRepairPending({
-          recordingId: params.id,
-          reason,
-        }).catch((markErr: unknown) => {
-          console.error("[finalize] failed to mark audio level repair", {
-            id: params.id,
-            error: markErr instanceof Error ? markErr.message : String(markErr),
-          });
+          error: err instanceof Error ? err.message : String(err),
         });
       });
     }
