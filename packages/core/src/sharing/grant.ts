@@ -112,6 +112,12 @@ export interface GrantResourceAccessInput {
    * Share replaces roles in both directions; approving a request only raises.
    */
   keepStrongerRole?: boolean;
+  /**
+   * The role the acting user needs. Only server code can set it, so an
+   * action that lets editors invite weaker roles passes `editor` and fixes
+   * the granted role itself. Defaults to `admin`.
+   */
+  actorMinRole?: ShareRole;
 }
 
 export interface GrantResourceAccessResult {
@@ -153,7 +159,7 @@ export async function grantResourceAccess(
   const access = await assertAccess(
     input.resourceType,
     input.resourceId,
-    "admin",
+    input.actorMinRole ?? "admin",
   );
   const actor = getRequestUserEmail();
   if (!actor) throw new ForbiddenError("Not signed in");
@@ -211,7 +217,11 @@ export async function grantResourceAccess(
   // registration cannot be bypassed by a second entry point.
   await reg.assertSharingChange?.({
     resource: access.resource,
-    change: { kind: "grant" },
+    change: {
+      kind: "grant",
+      principalType: input.principalType,
+      principalId,
+    },
   });
   const extensionTargetsBefore = await getExtensionShareChangeTargets(
     input.resourceType,
@@ -331,7 +341,11 @@ export async function grantResourceAccess(
     try {
       await reg.assertSharingChange?.({
         resource: access.resource,
-        change: { kind: "grant" },
+        change: {
+          kind: "grant",
+          principalType: input.principalType,
+          principalId,
+        },
       });
     } catch (error) {
       if (write.kind === "created") {

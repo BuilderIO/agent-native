@@ -17,6 +17,7 @@ Playfair Display
 ~/.claude/ on a local disk
 302 + signed JWT
 401 · WWW-Authenticate
+A → Z
 A2A
 adapter.sendResponse
 Agent-Native
@@ -51,10 +52,12 @@ Cloud SQL for PostgreSQL
 create-form · update-form
 createSession.resumeState
 CRUD
+Ctrl K
 Cursor · Codex
 dashboard_.$ticketId.tsx
 dbQuery / dbExec
 Debian / Ubuntu
+Fedora / RHEL
 Deno Deploy
 Dispatch hub
 event_name, other_event
@@ -99,8 +102,9 @@ Plan MCP connector
 POST JSON to NOTIFICATIONS_WEBHOOK_URL
 PR
 PR push
+Prisma Postgres
 Provider registry
-publicMcp + publicAgent.expose required
+publicAgent.expose required
 pull · push
 RBAC
 React UI
@@ -137,6 +141,7 @@ SSE push
 startFrame / easing / animatedProps
 Streamable HTTP
 Supabase Postgres
+T3 Code
 table · text · integer · real · now
 Temporary VIEW
 threads · application_state · settings · sessions · runs
@@ -146,11 +151,13 @@ Universal CLI
 UTC
 useActionQuery/Mutation
 Webhook URL
+Webhooks
 WWW-Authenticate
 X-Request-Source: TAB_ID
 Y.Doc
 Y.Doc update
 Yjs CRDT
+Z → A
 Docs Components
 Microsoft Foundry
 Gemini Enterprise

@@ -1,3 +1,9 @@
+// @vitest-environment happy-dom
+//
+// Mount the real DatabaseView with an empty mocked database so UI regressions
+// can cover its composed controls and mutation error paths without heavier row
+// and property subtrees.
+import { appPath } from "@agent-native/core/client/api-path";
 import type {
   BuilderCmsModelSummary,
   ContentDatabaseItem,
@@ -6,11 +12,6 @@ import type {
   ContentDatabaseTableQuery,
   DocumentProperty,
 } from "@shared/api";
-// @vitest-environment happy-dom
-//
-// Mount the real DatabaseView with an empty mocked database so UI regressions
-// can cover its composed controls and mutation error paths without heavier row
-// and property subtrees.
 import type { QueryClient as QueryClientType } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -19,6 +20,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const toastErrorMock = vi.hoisted(() => vi.fn());
 const toastSuccessMock = vi.hoisted(() => vi.fn());
+const writeClipboardTextMock = vi.hoisted(() => vi.fn());
+const widgetEmbed = vi.hoisted(() => ({ active: false }));
 const contentDatabaseQueryMock = vi.hoisted(() => vi.fn());
 const databaseItemsState = vi.hoisted(() => ({ settled: true, failed: false }));
 const databaseQueryState = vi.hoisted(() => ({
@@ -54,11 +57,29 @@ vi.mock("sonner", async (importOriginal) => {
   };
 });
 
+vi.mock("@agent-native/toolkit/clipboard", () => ({
+  writeClipboardText: writeClipboardTextMock,
+}));
+
 const benignMutation = vi.hoisted(() => ({
   mutate: vi.fn(),
   mutateAsync: vi.fn().mockResolvedValue(undefined),
   isPending: false,
 }));
+
+const rowMutations = vi.hoisted(() => {
+  const mutation = () => ({
+    mutate: vi.fn(),
+    mutateAsync: vi.fn(),
+    isPending: false,
+  });
+  return {
+    removeItems: mutation(),
+    duplicateItems: mutation(),
+    duplicateItem: mutation(),
+    deleteDocument: mutation(),
+  };
+});
 
 const addItemMutation = vi.hoisted(() => ({
   mutate: vi.fn(),
@@ -151,6 +172,13 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
   }),
 }));
 
+vi.mock("@agent-native/core/client/mcp-app-host", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/mcp-app-host")
+  >()),
+  useIsMcpAppWidgetEmbed: () => widgetEmbed.active,
+}));
+
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
   useT: () => (key: string) => key,
@@ -231,12 +259,6 @@ vi.mock("@/hooks/use-content-database", async (importOriginal) => ({
   useDisconnectContentDatabaseSource: () => benignMutation,
   useProcessBuilderBodyHydration: () => processBuilderBodiesMutation,
   usePrepareBuilderSourceReview: () => benignMutation,
-  usePreviewBuilderSourceReview: () => ({
-    data: undefined,
-    isLoading: false,
-    isFetching: false,
-    error: null,
-  }),
   useExecuteBuilderSourceExecution: () => benignMutation,
   useCancelPreparedBuilderSourceUpdate: () => benignMutation,
   useSetContentDatabaseSourceWriteMode: () => benignMutation,
@@ -248,9 +270,9 @@ vi.mock("@/hooks/use-content-database", async (importOriginal) => ({
   ],
   refreshAfterPersonalViewSave: vi.fn(),
   useUpdateContentDatabaseView: () => updateViewMutation,
-  useRemoveDatabaseItems: () => benignMutation,
-  useDuplicateDatabaseItem: () => benignMutation,
-  useDuplicateDatabaseItems: () => benignMutation,
+  useRemoveDatabaseItems: () => rowMutations.removeItems,
+  useDuplicateDatabaseItem: () => rowMutations.duplicateItem,
+  useDuplicateDatabaseItems: () => rowMutations.duplicateItems,
   useMoveDatabaseItem: () => benignMutation,
   useBuilderCmsModels: () => builderCmsModelsQuery,
   useMaterializeBuilderRequiredFields: () => benignMutation,
@@ -274,11 +296,17 @@ vi.mock("@/hooks/use-document-properties", async (importOriginal) => ({
   useSetBuilderEntryStatus: () => benignMutation,
 }));
 
+const contentSpacesData = vi.hoisted(() => ({
+  spaces: [],
+  catalogDocumentId: null as string | null,
+}));
+
 vi.mock("@/hooks/use-content-spaces", () => ({
   useContentSpaces: () => ({
-    data: { spaces: [] },
+    data: contentSpacesData,
     isLoading: false,
   }),
+  useCreateContentSpace: () => benignMutation,
   useDeleteContentSpace: () => benignMutation,
 }));
 
@@ -290,7 +318,7 @@ vi.mock("@/hooks/use-documents", async (importOriginal) => ({
   seedDatabaseItemDocumentCaches: vi.fn(),
   startDatabaseItemPreviewReads: vi.fn(),
   useCreateDocument: () => createDocumentMutation,
-  useDeleteDocument: () => benignMutation,
+  useDeleteDocument: () => rowMutations.deleteDocument,
   useUpdateDocument: () => benignMutation,
 }));
 
@@ -306,7 +334,31 @@ vi.mock("./database-cell-comments", async (importOriginal) => ({
     );
     return null;
   },
+  DatabaseCellCommentButtons: ({ item }: { item: ContentDatabaseItem }) => {
+    cellRendersByItemId.set(
+      item.id,
+      (cellRendersByItemId.get(item.id) ?? 0) + 1,
+    );
+    return null;
+  },
 }));
+
+const pageSurfaces = vi.hoisted(() => ({
+  props: [] as object[],
+}));
+vi.mock("../DocumentEditor", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../DocumentEditor")>();
+  const { createElement } = await import("react");
+  return {
+    ...actual,
+    PageEditorSurface: (
+      props: Parameters<typeof actual.PageEditorSurface>[0],
+    ) => {
+      pageSurfaces.props.push(props);
+      return createElement(actual.PageEditorSurface, props);
+    },
+  };
+});
 
 // The header and every row lay out their cells through one, so its render
 // count shows whether an update reached the table at all.
@@ -333,6 +385,7 @@ import {
   DatabaseView,
   defaultDatabaseViewConfig,
 } from "./DatabaseView";
+import { RowActionsCell as SharedRowActionsCell } from "./shared";
 
 const databaseViewConfig = defaultDatabaseViewConfig();
 
@@ -484,10 +537,42 @@ function findButtonByText(container: HTMLElement, text: string) {
   );
 }
 
+function selectableRow(id: string, title: string): ContentDatabaseItem {
+  return {
+    id: `item-${id}`,
+    databaseId: "database-1",
+    document: {
+      id: `document-${id}`,
+      parentId: "document-1",
+      title,
+      content: "",
+      icon: null,
+      position: 0,
+      isFavorite: false,
+      hideFromSearch: false,
+      accessRole: "viewer",
+      canView: true,
+      canEdit: false,
+      canManage: false,
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    },
+    position: 0,
+    properties: [],
+    bodyHydration: {
+      status: "hydrated",
+      attemptedAt: null,
+      error: null,
+      version: null,
+    },
+  };
+}
+
 describe("DatabaseView UI regressions", () => {
   let container: HTMLDivElement;
   let root: Root;
   let queryClient: QueryClientType;
+  let cleanupRowsVisibleListener: (() => void) | null = null;
 
   beforeEach(async () => {
     (
@@ -495,6 +580,8 @@ describe("DatabaseView UI regressions", () => {
     ).IS_REACT_ACT_ENVIRONMENT = true;
     toastErrorMock.mockReset();
     toastSuccessMock.mockReset();
+    writeClipboardTextMock.mockReset().mockResolvedValue(true);
+    widgetEmbed.active = false;
     contentDatabaseQueryMock.mockReset();
     databaseItemsState.settled = true;
     databaseItemsState.failed = false;
@@ -511,10 +598,19 @@ describe("DatabaseView UI regressions", () => {
       .mockResolvedValue(databaseResponse);
     processBuilderBodiesMutation.mutate.mockReset();
     benignMutation.mutateAsync.mockReset().mockResolvedValue(undefined);
+    for (const mutation of Object.values(rowMutations)) {
+      mutation.mutate.mockReset();
+      mutation.mutateAsync
+        .mockReset()
+        .mockImplementation((input: unknown) =>
+          benignMutation.mutateAsync(input),
+        );
+    }
     updateViewMutation.mutate.mockReset();
     updateViewMutation.mutateAsync
       .mockReset()
       .mockResolvedValue(databaseResponse);
+    contentSpacesData.catalogDocumentId = null;
     databaseResponse.items = [];
     databaseResponse.properties = [];
     databaseResponse.source = null;
@@ -546,6 +642,8 @@ describe("DatabaseView UI regressions", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    cleanupRowsVisibleListener?.();
+    cleanupRowsVisibleListener = null;
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
@@ -554,7 +652,7 @@ describe("DatabaseView UI regressions", () => {
     ).IS_REACT_ACT_ENVIRONMENT = false;
   });
 
-  async function renderDatabaseView(viewId?: string) {
+  async function renderDatabaseView(viewId?: string, canEdit = true) {
     const { QueryClientProvider } = await import("@tanstack/react-query");
     act(() => {
       root.render(
@@ -566,6 +664,7 @@ describe("DatabaseView UI regressions", () => {
                 <DatabaseView
                   databaseId="database-1"
                   databaseDocumentId="document-1"
+                  canEdit={canEdit}
                   viewId={viewId}
                 />
               </TooltipProvider>
@@ -576,7 +675,9 @@ describe("DatabaseView UI regressions", () => {
     });
   }
 
-  async function renderWorkspaceFilesView() {
+  async function renderWorkspaceFilesView({
+    layerContainer,
+  }: { layerContainer?: HTMLElement } = {}) {
     const { QueryClientProvider } = await import("@tanstack/react-query");
     act(() => {
       root.render(
@@ -588,6 +689,7 @@ describe("DatabaseView UI regressions", () => {
                 <DatabaseView
                   databaseId="database-3"
                   databaseDocumentId="document-3"
+                  layerContainer={layerContainer}
                 />
               </TooltipProvider>
             </MemoryRouter>
@@ -705,7 +807,136 @@ describe("DatabaseView UI regressions", () => {
     expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
   });
 
-  it("opens the main toolbar Sort and Filter menus with pointer and keyboard activation", async () => {
+  it("never offers to save a linked view's tabs to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const numbers = createDatabaseView("Numbers", "numbers");
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  canEdit={false}
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial, numbers],
+                    },
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const settingsButton = container.querySelector<HTMLElement>(
+      'button[aria-label="Collection settings"]',
+    );
+    if (!settingsButton) {
+      throw new Error("The linked view has no Collection settings button.");
+    }
+    await press(settingsButton);
+    const layoutRow = findButtonByText(document.body, "Layout");
+    if (!layoutRow) throw new Error("Collection settings has no Layout row.");
+    await press(layoutRow);
+    const wrapSwitch = [
+      ...document.querySelectorAll<HTMLElement>('[role="switch"]'),
+    ].find((option) => option.textContent.trim() === "Wrap all columns");
+    if (!wrapSwitch) throw new Error("Layout has no Wrap all columns switch.");
+    await press(wrapSwitch);
+    expect(wrapSwitch.getAttribute("aria-checked")).toBe("true");
+    await press(settingsButton);
+    const numbersTab = findButtonByText(container, "Numbers");
+    if (!numbersTab) throw new Error("The linked view has no Numbers tab.");
+
+    await act(async () => {
+      numbersTab.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(
+      new URL(currentRoute, "http://content.test").searchParams.get(
+        "databaseViewId:database-1:linked-collection-1",
+      ),
+    ).toBe(numbers.id);
+    expect(findButtonByText(container, "Not saved")).toBeUndefined();
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
+  it("adds a linked view's Form tab to the block, never to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const onViewConfigChange = vi.fn();
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial],
+                    },
+                    onViewConfigChange,
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const addView = container.querySelector<HTMLElement>(
+      'button[aria-label="Add collection view"]',
+    );
+    if (!addView) throw new Error("The linked view has no Add view button.");
+    await mousePointerDown(addView);
+    const formType = findButtonByText(document.body, "Form");
+    if (!formType) throw new Error("New view offers no Form type.");
+
+    await act(async () => {
+      formType.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(onViewConfigChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        views: [
+          expect.objectContaining({ id: editorial.id }),
+          expect.objectContaining({ type: "form" }),
+        ],
+      }),
+    );
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
+  // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the Sort button opened a menu of fields; it now opens a panel like Filter's, holding the sorts and their field picker
+  it("opens the toolbar's Sort and Filter panels with a click", async () => {
     await renderDatabaseView();
 
     const sortButton = container.querySelector<HTMLButtonElement>(
@@ -716,23 +947,17 @@ describe("DatabaseView UI regressions", () => {
     );
     expect(sortButton).toBeTruthy();
     expect(filterButton).toBeTruthy();
-    expect(sortButton?.getAttribute("aria-haspopup")).toBe("menu");
-    expect(filterButton?.getAttribute("aria-haspopup")).toBe("menu");
+    expect(sortButton?.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(filterButton?.getAttribute("aria-haspopup")).toBe("dialog");
 
     await act(async () => {
       sortButton?.focus();
-      sortButton?.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
+      sortButton?.click();
       await Promise.resolve();
     });
 
     expect(sortButton?.getAttribute("aria-expanded")).toBe("true");
-    expect(document.querySelector("[role=menu]")).toBeTruthy();
+    expect(document.querySelector("[role=dialog]")).toBeTruthy();
 
     await act(async () => {
       document.activeElement?.dispatchEvent(
@@ -744,14 +969,12 @@ describe("DatabaseView UI regressions", () => {
     expect(sortButton?.getAttribute("aria-expanded")).toBe("false");
 
     await act(async () => {
-      filterButton?.dispatchEvent(
-        new KeyboardEvent("keydown", { bubbles: true, key: "Enter" }),
-      );
+      filterButton?.click();
       await Promise.resolve();
     });
 
     expect(filterButton?.getAttribute("aria-expanded")).toBe("true");
-    expect(document.querySelector("[role=menu]")).toBeTruthy();
+    expect(document.querySelector("[role=dialog]")).toBeTruthy();
   });
 
   it("holds the placeholder until the first rows land, then keeps the view through later reads", async () => {
@@ -768,6 +991,32 @@ describe("DatabaseView UI regressions", () => {
 
     databaseItemsState.settled = false;
     await renderDatabaseView();
+    expect(findButtonByText(container, "New")).toBeTruthy();
+  });
+
+  it("draws a sorted view's rows the tab already read at once, while it rereads them", async () => {
+    const sorted = createDatabaseView("Sorted", "sorted", {
+      sorts: [{ key: "name", label: "Name", direction: "asc" }],
+    });
+    databaseResponse.database.viewConfig = {
+      activeViewId: sorted.id,
+      views: [sorted],
+      sorts: sorted.sorts,
+      filters: sorted.filters,
+      columnWidths: sorted.columnWidths,
+    };
+    databaseItemsState.settled = true;
+    databaseQueryState.tableQueryAnswered = false;
+    await renderDatabaseView();
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(contentDatabaseQueryMock).toHaveBeenLastCalledWith(
+      "document-1",
+      expect.any(Number),
+      expect.objectContaining({ sorts: sorted.sorts }),
+    );
     expect(findButtonByText(container, "New")).toBeTruthy();
   });
 
@@ -879,8 +1128,39 @@ describe("DatabaseView UI regressions", () => {
 
     expect(toastErrorMock).not.toHaveBeenCalled();
     expect(
-      window.document.body.querySelector('[aria-label^="Preview actions for"]'),
+      window.document.body.querySelector(
+        '[role="dialog"] [data-database-preview-controls]',
+      ),
     ).toBeTruthy();
+  });
+
+  it("opens a row's panel inside the full-screen dialog that shows the view", async () => {
+    createDocumentMutation.mutateAsync.mockResolvedValue({
+      id: "created-document",
+      spaceId: "space-foobar",
+    });
+    const createdItem = workspaceFilesItem("created-document");
+    databaseRefetchMock.mockResolvedValue({
+      data: { ...workspaceFilesResponse, items: [createdItem] },
+      isError: false,
+    });
+    const dialog = window.document.createElement("div");
+    window.document.body.append(dialog);
+    await renderWorkspaceFilesView({ layerContainer: dialog });
+
+    const newButton = findButtonByText(container, "New");
+    await act(async () => {
+      newButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+    await vi.waitFor(() =>
+      expect(
+        dialog.querySelector(
+          '[role="dialog"] [data-database-preview-controls]',
+        ),
+      ).toBeTruthy(),
+    );
+    dialog.remove();
   });
 
   it("reports a failed collection refresh after the page was created", async () => {
@@ -970,6 +1250,7 @@ describe("DatabaseView UI regressions", () => {
       'input[placeholder="Search"]',
     );
     expect(searchInput).toBeTruthy();
+    databaseItemsState.settled = false;
 
     await act(async () => {
       if (!searchInput) return;
@@ -1577,6 +1858,12 @@ describe("DatabaseView UI regressions", () => {
     await act(async () => {
       findButtonByText(
         document.body,
+        messagesByLocale["en-US"].database.sourceMore,
+      )?.click();
+    });
+    await act(async () => {
+      findButtonByText(
+        document.body,
         messagesByLocale["en-US"].database.addAsItems,
       )?.click();
       await Promise.resolve();
@@ -1619,35 +1906,10 @@ describe("DatabaseView UI regressions", () => {
   });
 
   it("removes the confirmed selection snapshot without clearing newer selections", async () => {
-    const row = (id: string, title: string): ContentDatabaseItem => ({
-      id: `item-${id}`,
-      databaseId: "database-1",
-      document: {
-        id: `document-${id}`,
-        parentId: "document-1",
-        title,
-        content: "",
-        icon: null,
-        position: 0,
-        isFavorite: false,
-        hideFromSearch: false,
-        accessRole: "viewer",
-        canView: true,
-        canEdit: false,
-        canManage: false,
-        createdAt: "2026-01-01T00:00:00.000Z",
-        updatedAt: "2026-01-01T00:00:00.000Z",
-      },
-      position: 0,
-      properties: [],
-      bodyHydration: {
-        status: "hydrated",
-        attemptedAt: null,
-        error: null,
-        version: null,
-      },
-    });
-    databaseResponse.items = [row("a", "Alpha"), row("b", "Beta")];
+    databaseResponse.items = [
+      selectableRow("a", "Alpha"),
+      selectableRow("b", "Beta"),
+    ];
     await renderDatabaseView();
 
     await act(async () => {
@@ -1678,16 +1940,57 @@ describe("DatabaseView UI regressions", () => {
       await Promise.resolve();
     });
 
-    expect(benignMutation.mutateAsync).toHaveBeenCalledWith({
-      documentId: "document-1",
-      itemIds: ["item-a"],
-    });
+    expect(rowMutations.removeItems.mutateAsync.mock.calls).toEqual([
+      [{ documentId: "document-1", itemIds: ["item-a"] }],
+    ]);
+    expect(rowMutations.deleteDocument.mutateAsync).not.toHaveBeenCalled();
+    expect(rowMutations.duplicateItems.mutateAsync).not.toHaveBeenCalled();
+    expect(rowMutations.duplicateItem.mutateAsync).not.toHaveBeenCalled();
+    expect(rowMutations.removeItems.mutate).not.toHaveBeenCalled();
+    expect(rowMutations.deleteDocument.mutate).not.toHaveBeenCalled();
+    expect(rowMutations.duplicateItems.mutate).not.toHaveBeenCalled();
+    expect(rowMutations.duplicateItem.mutate).not.toHaveBeenCalled();
     expect(container.textContent).toContain("1 selected");
     expect(
       container.querySelector<HTMLButtonElement>(
         '[aria-label="Deselect Beta"]',
       ),
     ).toBeTruthy();
+  });
+
+  it("duplicates every selected row in one batch call", async () => {
+    databaseResponse.items = [
+      selectableRow("a", "Alpha"),
+      selectableRow("b", "Beta"),
+    ];
+    await renderDatabaseView();
+
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>('[aria-label="Select Alpha"]')
+        ?.click();
+    });
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>('[aria-label="Select Beta"]')
+        ?.click();
+    });
+    await act(async () => {
+      findButtonByText(container, "Duplicate")?.click();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(rowMutations.duplicateItems.mutateAsync.mock.calls).toEqual([
+      [{ documentId: "document-1", itemIds: ["item-a", "item-b"] }],
+    ]);
+    expect(rowMutations.duplicateItem.mutateAsync).not.toHaveBeenCalled();
+    expect(rowMutations.removeItems.mutateAsync).not.toHaveBeenCalled();
+    expect(rowMutations.deleteDocument.mutateAsync).not.toHaveBeenCalled();
+    expect(rowMutations.duplicateItems.mutate).not.toHaveBeenCalled();
+    expect(rowMutations.duplicateItem.mutate).not.toHaveBeenCalled();
+    expect(rowMutations.removeItems.mutate).not.toHaveBeenCalled();
+    expect(rowMutations.deleteDocument.mutate).not.toHaveBeenCalled();
   });
 
   // Three rows filtered on a Status property, with that filter's chip.
@@ -1747,11 +2050,29 @@ describe("DatabaseView UI regressions", () => {
     };
     databaseQueryState.tableQueryAnswered = true;
     await renderDatabaseView();
-    const chip = [...container.querySelectorAll("button")].find((button) =>
-      button.textContent.trim().startsWith("Status"),
+    const filterButton = container.querySelector<HTMLElement>(
+      'button[aria-label="1 active filters"]',
     );
-    if (!chip) throw new Error("The Status filter chip did not render.");
-    return { chip, row, first, third };
+    if (!filterButton) {
+      throw new Error("The toolbar's Filter button doesn't count the filter.");
+    }
+    return { filterButton, row, first, third };
+  }
+
+  async function press(target: HTMLElement) {
+    await act(async () => {
+      target.click();
+      await Promise.resolve();
+    });
+  }
+
+  async function pressEscape() {
+    await act(async () => {
+      document.activeElement?.dispatchEvent(
+        new KeyboardEvent("keydown", { bubbles: true, key: "Escape" }),
+      );
+      await Promise.resolve();
+    });
   }
 
   async function mousePointerDown(target: Element) {
@@ -1767,27 +2088,29 @@ describe("DatabaseView UI regressions", () => {
     });
   }
 
-  it("redraws only the rows whose data changed when a chip opens, the table is sorted, a row changes, or a row goes", async () => {
-    const { chip, row, first, third } = await renderStatusFilteredTable();
+  // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone, so the Filter menu opens instead, and the Sort panel offers fields as options rather than menu items
+  it("redraws only the rows whose data changed when the Filter menu opens, the table is sorted, a row changes, or a row goes", async () => {
+    const { filterButton, row, first, third } =
+      await renderStatusFilteredTable();
     expect(cellRendersByItemId.get("item-a")).toBeGreaterThan(0);
 
     cellRendersByItemId.clear();
-    await mousePointerDown(chip);
-    expect(chip.getAttribute("aria-expanded")).toBe("true");
+    await press(filterButton);
+    expect(filterButton.getAttribute("aria-expanded")).toBe("true");
     expect([...cellRendersByItemId.keys()]).toEqual([]);
+    await pressEscape();
 
     // Sorting rebuilds the view but leaves every row's data as it was.
-    const sortButton = container.querySelector('button[aria-label="Sort"]');
-    if (!sortButton) throw new Error("The toolbar has no Sort button.");
-    await mousePointerDown(sortButton);
-    const statusItem = [...document.querySelectorAll("[role=menuitem]")].find(
-      (item) => item.textContent.trim() === "Status",
+    const sortButton = container.querySelector<HTMLElement>(
+      'button[aria-label="Sort"]',
     );
-    if (!statusItem) throw new Error("The Sort menu doesn't offer Status.");
-    await act(async () => {
-      statusItem.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      await Promise.resolve();
-    });
+    if (!sortButton) throw new Error("The toolbar has no Sort button.");
+    await press(sortButton);
+    const statusOption = [
+      ...document.querySelectorAll<HTMLElement>('[role="option"]'),
+    ].find((option) => option.textContent.trim() === "Status");
+    if (!statusOption) throw new Error("The Sort panel doesn't offer Status.");
+    await press(statusOption);
     expect(sortButton.getAttribute("aria-label")).toBe("1 active sorts");
     expect(
       container.querySelectorAll("[data-database-row-id]").length,
@@ -1808,89 +2131,649 @@ describe("DatabaseView UI regressions", () => {
     expect([...cellRendersByItemId.keys()]).toEqual([]);
   });
 
-  it("closes a filter chip's menu and its click shield when focus moves outside it", async () => {
-    const { chip } = await renderStatusFilteredTable();
-    await mousePointerDown(chip);
-    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
-    expect(chip.getAttribute("aria-expanded")).toBe("true");
-    expect(
-      document.querySelector("[data-menu-outside-click-shield]"),
-    ).not.toBeNull();
-    const outside = document.createElement("button");
-    document.body.append(outside);
-    await act(async () => {
-      outside.focus();
-      await Promise.resolve();
-    });
-    expect(chip.getAttribute("aria-expanded")).toBe("false");
-    expect(
-      document.querySelector("[data-menu-outside-click-shield]"),
-    ).toBeNull();
-    outside.remove();
-  });
-
-  it("opens the menu of a filter added from the Filter button", async () => {
+  it("keeps a filtered table with no matching rows on screen while it reads its rows again", async () => {
+    const { loadingDatabase, noRowsMatchThisView } =
+      messagesByLocale["en-US"].database;
     await renderStatusFilteredTable();
-    const addButton = [...container.querySelectorAll("button")].find(
-      (button) => button.textContent.trim() === "Filter",
-    );
-    if (!addButton) throw new Error("The bar's Filter button did not render.");
-    await mousePointerDown(addButton);
-    const nameItem = [...document.querySelectorAll("[role=menuitem]")].find(
-      (item) => item.textContent.trim() === "Name",
-    );
-    if (!nameItem) throw new Error("The Filter menu doesn't offer Name.");
-    await act(async () => {
-      nameItem.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
-    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    databaseResponse.items = [];
+    await renderDatabaseView();
+    expect(container.textContent).toContain(noRowsMatchThisView);
 
-    const nameChip = [...container.querySelectorAll("button")].find(
-      (button) => button.textContent.trim() === "Name",
-    );
-    expect(nameChip?.getAttribute("aria-expanded")).toBe("true");
+    databaseQueryState.tableQueryAnswered = false;
+    await renderDatabaseView();
+    expect(container.textContent).toContain(noRowsMatchThisView);
+    expect(container.textContent).not.toContain(loadingDatabase);
   });
 
-  it("opens and closes a filter chip without re-rendering the table", async () => {
-    const { chip } = await renderStatusFilteredTable();
-    expect(tableGridRenders.count).toBeGreaterThan(0);
+  // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone; the toolbar's Filter menu is the modal popover that keeps clicks off the table now
+  it("keeps clicks off the table while the Filter menu is open, and gives them back when it closes", async () => {
+    const { filterButton } = await renderStatusFilteredTable();
+    await press(filterButton);
+    expect(filterButton.getAttribute("aria-expanded")).toBe("true");
+    expect(document.body.style.pointerEvents).toBe("none");
+    await pressEscape();
+    expect(filterButton.getAttribute("aria-expanded")).toBe("false");
+    expect(document.body.style.pointerEvents).toBe("");
+  });
+
+  // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): filters are added from the Filter menu's Add filter button now, not a Filter chip on a bar under the toolbar
+  it("opens the editor of a filter added from the Filter menu", async () => {
+    const { filterButton } = await renderStatusFilteredTable();
+    await press(filterButton);
+    const addButton = document.querySelector<HTMLElement>("[data-filter-add]");
+    if (!addButton) throw new Error("The Filter menu has no Add filter.");
+    await press(addButton);
+    const nameOption = [
+      ...document.querySelectorAll<HTMLElement>('[role="option"]'),
+    ].find((option) => option.textContent.trim() === "Name");
+    if (!nameOption) throw new Error("The Filter menu doesn't offer Name.");
+    await press(nameOption);
+    expect(filterButton.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      document.querySelector('[role="dialog"] input[aria-label="Name"]'),
+    ).not.toBeNull();
+  });
+
+  // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone, so the toolbar's Filter menu is what opens and closes
+  it("opens and closes the Filter menu without re-rendering the table", async () => {
+    let resolveRowsVisible!: () => void;
+    const rowsVisible = new Promise<void>((resolve) => {
+      resolveRowsVisible = resolve;
+    });
+    const handleRowsVisible = (event: Event) => {
+      if (
+        (event as CustomEvent<{ documentId: string }>).detail.documentId !==
+        "document-1"
+      )
+        return;
+      window.removeEventListener(
+        "content-database-rows-visible",
+        handleRowsVisible,
+      );
+      cleanupRowsVisibleListener = null;
+      resolveRowsVisible();
+    };
+    document.documentElement.removeAttribute(
+      "data-content-database-rows-visible-document-id",
+    );
+    window.addEventListener("content-database-rows-visible", handleRowsVisible);
+    cleanupRowsVisibleListener = () =>
+      window.removeEventListener(
+        "content-database-rows-visible",
+        handleRowsVisible,
+      );
 
     tableGridRenders.count = 0;
-    await mousePointerDown(chip);
-    expect(chip.getAttribute("aria-expanded")).toBe("true");
-    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
-    const shield = document.querySelector("[data-menu-outside-click-shield]");
-    if (!shield) throw new Error("No click shield covers the page.");
+    const { filterButton } = await renderStatusFilteredTable();
     await act(async () => {
-      shield.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      await Promise.resolve();
+      await rowsVisible;
     });
-    expect(chip.getAttribute("aria-expanded")).toBe("false");
+    expect(tableGridRenders.count).toBeGreaterThan(0);
+
+    const settle = async () => {
+      let seen = -1;
+      let quietTicks = 0;
+      await vi.waitFor(
+        async () => {
+          await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+          quietTicks = tableGridRenders.count === seen ? quietTicks + 1 : 0;
+          seen = tableGridRenders.count;
+          expect(quietTicks).toBeGreaterThanOrEqual(3);
+        },
+        { timeout: 15_000, interval: 0 },
+      );
+    };
+    await settle();
+    await press(filterButton);
+    await pressEscape();
+    await settle();
+
+    tableGridRenders.count = 0;
+    await press(filterButton);
+    expect(filterButton.getAttribute("aria-expanded")).toBe("true");
+    await pressEscape();
+    expect(filterButton.getAttribute("aria-expanded")).toBe("false");
     expect(tableGridRenders.count).toBe(0);
   });
 
-  it("keeps a filter chip's click shield in place until an outside click lands, then closes the menu", async () => {
-    const { chip } = await renderStatusFilteredTable();
-    await mousePointerDown(chip);
-    // The menu starts listening for outside pointerdowns on the next task.
-    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
-    const shield = document.querySelector("[data-menu-outside-click-shield]");
-    if (!shield) throw new Error("No click shield covers the page.");
+  function commentableRow(
+    id: string,
+    title: string,
+    canComment: boolean,
+  ): ContentDatabaseItem {
+    const { database: _database, ...page } = fakeDocument;
+    return {
+      id: `item-${id}`,
+      databaseId: "database-1",
+      document: {
+        ...page,
+        id: `document-${id}`,
+        parentId: "document-1",
+        title,
+        accessRole: canComment ? "commenter" : "viewer",
+        canEdit: false,
+        canManage: false,
+        canComment,
+      },
+      position: 0,
+      properties: [],
+    };
+  }
 
-    // Closing on pointerdown would remove the shield before the click, which
-    // would then land on the table underneath.
-    await mousePointerDown(shield);
-    expect(chip.getAttribute("aria-expanded")).toBe("true");
-    expect(shield.isConnected).toBe(true);
+  const menuItem = (text: string) =>
+    [...document.querySelectorAll<HTMLElement>("[role=menuitem]")].find(
+      (item) => item.textContent.trim() === text,
+    );
+
+  async function selectMenuItem(text: string) {
+    const item = menuItem(text);
+    if (!item) throw new Error(`No "${text}" in the open menu.`);
     await act(async () => {
-      shield.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      item.click();
       await Promise.resolve();
     });
-    expect(chip.getAttribute("aria-expanded")).toBe("false");
+  }
+
+  it("copies the link that opens the collection on the view whose menu it is", async () => {
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const numbers = createDatabaseView("Numbers", "numbers");
+    databaseResponse.database.viewConfig = {
+      activeViewId: numbers.id,
+      views: [editorial, numbers],
+      sorts: numbers.sorts,
+      filters: numbers.filters,
+      columnWidths: numbers.columnWidths,
+    };
+    await renderDatabaseView();
+    const tab = container.querySelector('[aria-label="Numbers view menu"]');
+    if (!tab) throw new Error("Numbers is not the active view.");
+
+    await mousePointerDown(tab);
+    await selectMenuItem("Copy link to view");
+    expect(writeClipboardTextMock).toHaveBeenCalledWith(
+      `${window.location.origin}${appPath(
+        "/page/document-1?databaseId=database-1&viewId=numbers",
+      )}`,
+    );
+    expect(toastSuccessMock).toHaveBeenCalledWith("Copied view link");
+    expect(tab.getAttribute("aria-expanded")).toBe("false");
+
+    // The closed menu returns focus to its button on a timer, which would
+    // close a menu opened before it runs.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    // A copy the browser refused is not reported as copied.
+    toastSuccessMock.mockReset();
+    writeClipboardTextMock.mockResolvedValue(false);
+    await mousePointerDown(tab);
+    await selectMenuItem("Copy link to view");
+    expect(toastSuccessMock).not.toHaveBeenCalled();
+    expect(toastErrorMock).toHaveBeenCalledWith(
+      "editor.toolbar.couldNotCopyLink",
+      { description: "editor.toolbar.clipboardAccessUnavailable" },
+    );
+  });
+
+  it("copies a row's page link from its menu, and says when the copy fails", async () => {
+    databaseResponse.items = [commentableRow("a", "Alpha", false)];
+    await renderDatabaseView();
+    const trigger = container.querySelector(
+      '[aria-label="Row actions for Alpha"]',
+    );
+    if (!trigger) throw new Error("Alpha has no row menu.");
+
+    await mousePointerDown(trigger);
+    // Someone who can't comment on the row isn't offered a Comment.
+    expect(menuItem("editor.comment")).toBeUndefined();
+    await selectMenuItem("sidebar.copyLink");
+    expect(writeClipboardTextMock).toHaveBeenCalledWith(
+      `${window.location.origin}${appPath("/p/document-a")}`,
+    );
+    expect(toastSuccessMock).toHaveBeenCalledWith(
+      "editor.toolbar.copiedPageLink",
+    );
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    // The closed menu returns focus to its button on a timer, which would
+    // close a menu opened before it runs.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    toastSuccessMock.mockReset();
+    writeClipboardTextMock.mockResolvedValue(false);
+    await mousePointerDown(trigger);
+    await selectMenuItem("sidebar.copyLink");
+    expect(toastSuccessMock).not.toHaveBeenCalled();
+    expect(toastErrorMock).toHaveBeenCalledWith(
+      "editor.toolbar.couldNotCopyLink",
+      { description: "editor.toolbar.clipboardAccessUnavailable" },
+    );
+  });
+
+  it.each([
+    {
+      error: Object.assign(
+        new Error("Workspace references cannot be duplicated as pages"),
+        {
+          errorCode: "WORKSPACE_CATALOG_REFERENCE_PROTECTED",
+        },
+      ),
+      description: "sidebar.workspaceReferenceProtected",
+    },
+    { error: new Error("Unrelated failure"), description: "Unrelated failure" },
+  ])(
+    "reports row duplication failures without exposing protected-reference server text",
+    async ({ error, description }) => {
+      const row = commentableRow("a", "Alpha", true);
+      databaseResponse.items = [
+        { ...row, document: { ...row.document, canView: true } },
+      ];
+      benignMutation.mutateAsync.mockRejectedValueOnce(error);
+      await renderDatabaseView();
+      const trigger = container.querySelector(
+        '[aria-label="Row actions for Alpha"]',
+      );
+      if (!trigger) throw new Error("Alpha has no row menu.");
+
+      await mousePointerDown(trigger);
+      await selectMenuItem("Duplicate row");
+      expect(toastErrorMock).toHaveBeenCalledWith("Failed to duplicate row", {
+        description,
+      });
+    },
+  );
+
+  it.each(
+    [
+      {
+        error: Object.assign(new Error("Protected server detail"), {
+          errorCode: "WORKSPACE_CATALOG_REFERENCE_PROTECTED",
+        }),
+        description: "sidebar.workspaceReferenceProtected",
+      },
+      {
+        error: new Error("Unrelated failure"),
+        description: "Unrelated failure",
+      },
+      { error: null, description: "Something went wrong" },
+    ].flatMap((scenario) =>
+      (["duplicate", "remove"] as const).map((operation) => ({
+        ...scenario,
+        operation,
+      })),
+    ),
+  )(
+    "reports shared-view $operation errors without exposing protected details",
+    async ({ error, description, operation }) => {
+      const { QueryClientProvider } = await import("@tanstack/react-query");
+      const row = commentableRow("a", "Alpha", true);
+      const item = { ...row, document: { ...row.document, canView: true } };
+      const onPreviewItem = vi.fn();
+      const onDeletedPreviewItem = vi.fn(() => true);
+      act(() => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <AppToolkitProvider>
+              <SharedRowActionsCell
+                item={item}
+                databaseDocumentId="document-1"
+                onOpenPage={vi.fn()}
+                onPreviewItem={onPreviewItem}
+                onDeletedPreviewItem={onDeletedPreviewItem}
+              />
+            </AppToolkitProvider>
+          </QueryClientProvider>,
+        );
+      });
+      const trigger = container.querySelector(
+        '[aria-label="Row actions for Alpha"]',
+      );
+      if (!trigger) throw new Error("Alpha has no row menu.");
+
+      benignMutation.mutateAsync.mockRejectedValueOnce(error);
+      await mousePointerDown(trigger);
+      if (operation === "duplicate") {
+        await selectMenuItem("Duplicate row");
+      } else {
+        await selectMenuItem("Remove from collection");
+        const dialog = document.querySelector<HTMLElement>(
+          '[role="alertdialog"]',
+        );
+        const confirm = dialog && findButtonByText(dialog, "Remove");
+        if (!confirm) throw new Error("Removal confirmation is not available.");
+        await act(async () => {
+          confirm.click();
+          await Promise.resolve();
+        });
+      }
+      expect(toastErrorMock).toHaveBeenCalledWith(
+        operation === "duplicate"
+          ? "Failed to duplicate row"
+          : "Failed to remove row from collection",
+        { description },
+      );
+      expect(benignMutation.mutateAsync).toHaveBeenCalledWith(
+        operation === "duplicate"
+          ? { itemId: item.id }
+          : { documentId: "document-1", documentIds: [item.document.id] },
+      );
+      expect(onDeletedPreviewItem.mock.calls).toEqual(
+        operation === "remove" ? [[item]] : [],
+      );
+      expect(onPreviewItem.mock.calls).toEqual(
+        operation === "remove" ? [[item]] : [],
+      );
+    },
+  );
+
+  it("shows the protected-reference refusal when removing a row", async () => {
+    const row = commentableRow("a", "Alpha", true);
+    databaseResponse.items = [
+      { ...row, document: { ...row.document, canView: true } },
+    ];
+    benignMutation.mutateAsync.mockRejectedValueOnce(
+      Object.assign(
+        new Error("Workspace references cannot be removed as pages"),
+        {
+          errorCode: "WORKSPACE_CATALOG_REFERENCE_PROTECTED",
+        },
+      ),
+    );
+    await renderDatabaseView();
+    const trigger = container.querySelector(
+      '[aria-label="Row actions for Alpha"]',
+    );
+    if (!trigger) throw new Error("Alpha has no row menu.");
+    await mousePointerDown(trigger);
+    await selectMenuItem("Remove from collection");
+    const dialog = document.querySelector<HTMLElement>('[role="alertdialog"]');
+    const confirm = dialog && findButtonByText(dialog, "Remove");
+    if (!confirm) throw new Error("Removal confirmation is not available.");
+    await act(async () => {
+      confirm.click();
+      await Promise.resolve();
+    });
+    expect(toastErrorMock).toHaveBeenCalledWith(
+      "Failed to remove row from collection",
+      { description: "sidebar.workspaceReferenceProtected" },
+    );
+  });
+
+  it.each([
+    {
+      reader: "someone who can't edit the collection",
+      canEdit: false,
+      items: ["Open page", "sidebar.copyLink", "editor.comment"],
+    },
+    {
+      reader: "an editor",
+      canEdit: true,
+      items: [
+        "Open page",
+        "sidebar.copyLink",
+        "editor.comment",
+        "Duplicate row",
+        "Remove from collection",
+      ],
+    },
+  ])("gives $reader the row menu items they can use", async (role) => {
+    const open = commentableRow("a", "Alpha", true);
+    const closed = commentableRow("b", "Beta", false);
+    databaseResponse.items = [
+      { ...open, document: { ...open.document, canView: true } },
+      { ...closed, document: { ...closed.document, canView: false } },
+    ];
+    await renderDatabaseView(undefined, role.canEdit);
+
+    // A row whose page the reader can't open has nothing for them to do.
     expect(
-      document.querySelector("[data-menu-outside-click-shield]"),
+      container.querySelector('[aria-label="Row actions for Beta"]') !== null,
+    ).toBe(role.canEdit);
+    const trigger = container.querySelector(
+      '[aria-label="Row actions for Alpha"]',
+    );
+    if (!trigger) throw new Error("Alpha has no row menu.");
+    await mousePointerDown(trigger);
+    expect(
+      [...document.querySelectorAll<HTMLElement>("[role=menuitem]")].map(
+        (item) => item.textContent.trim(),
+      ),
+    ).toEqual(role.items);
+  });
+
+  it("gives a reader in an MCP App widget no row menu", async () => {
+    widgetEmbed.active = true;
+    const open = commentableRow("a", "Alpha", true);
+    databaseResponse.items = [
+      { ...open, document: { ...open.document, canView: true } },
+    ];
+    await renderDatabaseView(undefined, false);
+
+    expect(
+      container.querySelector('[aria-label="Row actions for Alpha"]'),
     ).toBeNull();
-    expect(document.activeElement).not.toBe(chip);
+  });
+
+  // oracle-change: DatabaseView.test.ts's PageEditorSurface source grep became this opened preview
+  it("keeps open the preview of the row's own page, in its collection, that a row's menu opened for a comment", async () => {
+    databaseResponse.items = [commentableRow("a", "Alpha", true)];
+    await renderDatabaseView();
+    pageSurfaces.props.length = 0;
+    const trigger = container.querySelector(
+      '[aria-label="Row actions for Alpha"]',
+    );
+    if (!trigger) throw new Error("Alpha has no row menu.");
+
+    await mousePointerDown(trigger);
+    await selectMenuItem("editor.comment");
+    await act(async () => {
+      // fixed-sleep-ok: lets the closing menu's deferred focus return run, so the check below sees where focus settles
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    // The preview closes when focus leaves it, so the menu must not hand focus
+    // back to its button.
+    expect(document.activeElement).not.toBe(trigger);
+    expect(
+      document.body.querySelector(
+        '[role="dialog"] [data-database-preview-controls]',
+      ),
+    ).toBeTruthy();
+    expect(pageSurfaces.props[pageSurfaces.props.length - 1]).toMatchObject({
+      documentId: "document-a",
+      databaseId: "database-1",
+      databaseDocumentId: "document-1",
+      host: "preview",
+    });
+  });
+
+  it("marks the row the preview shows, and moves the mark as it steps", async () => {
+    databaseResponse.items = [
+      commentableRow("a", "Alpha", true),
+      commentableRow("b", "Beta", true),
+    ];
+    await renderDatabaseView();
+    const markedRow = () =>
+      container
+        .querySelector("[data-database-row-preview-open]")
+        ?.getAttribute("data-database-row-id") ?? null;
+    const control = (label: string) => {
+      const button = document.body.querySelector<HTMLElement>(
+        `[data-database-preview-controls] [aria-label="${label}"]`,
+      );
+      if (!button) throw new Error(`The preview has no ${label}.`);
+      return button;
+    };
+    expect(markedRow()).toBeNull();
+
+    const opener = container.querySelector<HTMLElement>(
+      '[aria-label="Open Alpha preview"]',
+    );
+    if (!opener) throw new Error("Alpha has no title button.");
+    await act(async () => opener.click());
+    await vi.waitFor(() => expect(markedRow()).toBe("item-a"));
+
+    const next = control("Next collection page");
+    await act(async () => next.click());
+    await vi.waitFor(() => expect(markedRow()).toBe("item-b"));
+
+    const close = control("Close");
+    await act(async () => close.click());
+    await vi.waitFor(() => expect(markedRow()).toBeNull());
+  });
+
+  it("offers a comment from a board card's menu", async () => {
+    const done: DocumentProperty = {
+      definition: {
+        id: "done",
+        databaseId: "database-1",
+        name: "Done",
+        type: "checkbox",
+        visibility: "always_show",
+        options: {},
+        position: 0,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      value: null,
+      editable: true,
+    };
+    const view = createDatabaseView(
+      "Board",
+      "board",
+      { groupByPropertyId: "done" },
+      "board",
+    );
+    databaseResponse.database.viewConfig = {
+      activeViewId: view.id,
+      views: [view],
+      sorts: view.sorts,
+      filters: view.filters,
+      columnWidths: view.columnWidths,
+    };
+    databaseResponse.properties = [done];
+    databaseResponse.items = [
+      { ...commentableRow("a", "Alpha", true), properties: [done] },
+    ];
+    await renderDatabaseView();
+    const trigger = container.querySelector(
+      '[aria-label="Row actions for Alpha"]',
+    );
+    if (!trigger) throw new Error("Alpha's board card has no row menu.");
+
+    await mousePointerDown(trigger);
+    expect(menuItem("editor.comment")).toBeDefined();
+  });
+
+  it("adds a board group from the column it last read, so an older read is refused", async () => {
+    const shift: DocumentProperty = {
+      definition: {
+        id: "shift",
+        databaseId: "database-1",
+        name: "Shift",
+        type: "select",
+        visibility: "always_show",
+        options: {
+          options: [
+            { id: "day", name: "Day", color: "blue" },
+            { id: "night", name: "Night", color: "purple" },
+          ],
+        },
+        position: 0,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      value: null,
+      editable: true,
+    };
+    const view = createDatabaseView(
+      "Board",
+      "board",
+      { groupByPropertyId: "shift" },
+      "board",
+    );
+    databaseResponse.database.viewConfig = {
+      activeViewId: view.id,
+      views: [view],
+      sorts: view.sorts,
+      filters: view.filters,
+      columnWidths: view.columnWidths,
+    };
+    databaseResponse.properties = [shift];
+    await renderDatabaseView();
+    const input = container.querySelector<HTMLInputElement>(
+      '[aria-label="New board group name"]',
+    );
+    if (!input) throw new Error("The board has no new group field.");
+
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(input, "Swing");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    expect(benignMutation.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "shift",
+        name: "Shift",
+        expectedName: "Shift",
+        expectedType: "select",
+        expectedOptions: [
+          { id: "day", name: "Day" },
+          { id: "night", name: "Night" },
+        ],
+      }),
+    );
+  });
+
+  it("offers no page link or comment on a workspace's row, which opens the workspace", async () => {
+    contentSpacesData.catalogDocumentId = "document-1";
+    databaseResponse.items = [commentableRow("a", "Alpha", true)];
+    await renderDatabaseView();
+    const trigger = container.querySelector(
+      '[aria-label="Row actions for Alpha"]',
+    );
+    if (!trigger) throw new Error("Alpha has no row menu.");
+
+    await mousePointerDown(trigger);
+    expect(menuItem("Open page")).toBeDefined();
+    expect(menuItem("sidebar.copyLink")).toBeUndefined();
+    expect(menuItem("editor.comment")).toBeUndefined();
+  });
+
+  it("opens a full-page row on a new comment on the whole page from its menu", async () => {
+    const view = createDatabaseView("Pages", "pages", {
+      openPagesIn: "full_page",
+    });
+    databaseResponse.database.viewConfig = {
+      activeViewId: view.id,
+      views: [view],
+      sorts: view.sorts,
+      filters: view.filters,
+      columnWidths: view.columnWidths,
+    };
+    databaseResponse.items = [commentableRow("a", "Alpha", true)];
+    await renderDatabaseView();
+    const trigger = container.querySelector(
+      '[aria-label="Row actions for Alpha"]',
+    );
+    if (!trigger) throw new Error("Alpha has no row menu.");
+
+    await mousePointerDown(trigger);
+    await selectMenuItem("editor.comment");
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    const opened = new URL(currentRoute, "http://content.test");
+    expect(opened.pathname).toBe("/page/document-a");
+    expect(Object.fromEntries(opened.searchParams)).toMatchObject({
+      databaseId: "database-1",
+      databaseDocumentId: "document-1",
+      fromViewId: "pages",
+      commentPage: "1",
+    });
   });
 });

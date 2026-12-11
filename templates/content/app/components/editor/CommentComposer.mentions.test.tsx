@@ -13,7 +13,7 @@ import {
   typeRichEditorText,
 } from "./comment-composer-test-utils";
 import type { MentionEntry } from "./comment-drafts";
-import { CommentComposer } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 vi.mock("@/hooks/use-mention-members", () => ({
   useMentionMembers: () => ({
@@ -24,6 +24,10 @@ vi.mock("@/hooks/use-mention-members", () => ({
     isError: false,
     refetch: vi.fn(),
   }),
+}));
+vi.mock("./comment-images", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./comment-images")>()),
+  useCommentImageStorage: () => true,
 }));
 
 const first = { email: "sam.lee@example.test", name: "Sam Lee" };
@@ -45,7 +49,7 @@ describe("CommentComposer people who share a name", () => {
     const [mentions, setMentions] = useState(initialMentions);
     saved = { value, mentions };
     return (
-      <CommentComposer
+      <TestCommentComposer
         value={value}
         onChange={setValue}
         mentions={mentions}

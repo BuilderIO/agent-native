@@ -83,20 +83,46 @@ describe("org switcher app links", () => {
     expect(apps?.[0]?.href).toBe("/mail/inbox");
   });
 
-  it("preserves legacy hosted URLs when no home path is published", () => {
+  it("builds app links from the address and homePath, never from a stored page", () => {
     const apps = parseWorkspaceAppLinks({
       apps: [
         {
           id: "mail",
           path: "/mail",
-          url: "https://mail.example.test/inbox?tenant=acme#today",
+          url: "https://mail.example.test",
+          homePath: "/inbox",
+        },
+        {
+          id: "dispatch",
+          path: "/dispatch",
+          url: "https://agent-workspace.example.test/dispatch",
+          isDispatch: true,
         },
       ],
     });
 
-    expect(apps?.[0]?.href).toBe(
-      "https://mail.example.test/inbox?tenant=acme#today",
+    expect(apps?.find((app) => app.id === "mail")?.href).toBe(
+      "https://mail.example.test/inbox",
     );
+    expect(dispatchAppsHref(apps ?? [])).toBe(
+      "https://agent-workspace.example.test/dispatch/apps",
+    );
+  });
+
+  it("opens a pending app at its Builder branch", () => {
+    const apps = parseWorkspaceAppLinks({
+      apps: [
+        {
+          id: "mail",
+          path: "/mail",
+          url: null,
+          builderUrl: "https://builder.example.test/branches/mail",
+          status: "pending",
+        },
+      ],
+    });
+
+    expect(apps?.[0]?.href).toBe("https://builder.example.test/branches/mail");
   });
 
   it("accepts boolean-style workspace flags", () => {

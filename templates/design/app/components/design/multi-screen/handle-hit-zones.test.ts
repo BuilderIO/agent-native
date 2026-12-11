@@ -5,10 +5,13 @@ import {
   CORNER_HANDLE_SIZE_PX,
   EDGE_HANDLE_HIT_INWARD_PX,
   EDGE_HANDLE_HIT_OUTWARD_PX,
+  CORNER_HIT_REACH_PX,
   getCornerHandleGeometry,
+  getCornerHitGeometry,
   getEdgeHandleHitGeometry,
   getEdgeOutwardReachClearOf,
   HANDLE_MAX_INWARD_FRACTION,
+  topReachClearOfLabel,
 } from "./handle-hit-zones";
 
 describe("clampHandleInwardReach", () => {
@@ -52,6 +55,17 @@ describe("getEdgeHandleHitGeometry", () => {
     const geometry = getEdgeHandleHitGeometry(4, 1000);
     expect(geometry.thickness).toBe(56);
     expect(geometry.outwardOffset).toBe(-28);
+  });
+
+  it("keeps an unselected edge outside the first paragraph at fit zoom", () => {
+    const { thickness, outwardOffset } = getEdgeHandleHitGeometry(
+      4,
+      900,
+      undefined,
+      EDGE_HANDLE_HIT_INWARD_PX,
+    );
+    expect(thickness + outwardOffset).toBe(7);
+    expect(outwardOffset).toBe(-28);
   });
 
   it("clamps only the inward reach on small frames at low zoom", () => {
@@ -168,5 +182,47 @@ describe("getEdgeOutwardReachClearOf", () => {
         37,
       ).e,
     ).toBe(10);
+  });
+});
+
+describe("topReachClearOfLabel", () => {
+  const label = { x: 20, y: 22, width: 40, height: 16 };
+
+  it("stops a handle above the frame at its own name label", () => {
+    expect(topReachClearOfLabel({ left: 9, right: 31 }, 40, label, 11)).toBe(2);
+  });
+
+  it("keeps the full reach for a handle beside the label", () => {
+    expect(topReachClearOfLabel({ left: 169, right: 191 }, 40, label, 11)).toBe(
+      11,
+    );
+  });
+
+  it("keeps the full reach when the label sits out of range or inside the frame", () => {
+    expect(
+      topReachClearOfLabel(
+        { left: 9, right: 31 },
+        40,
+        { ...label, y: 0, height: 16 },
+        11,
+      ),
+    ).toBe(11);
+    expect(
+      topReachClearOfLabel({ left: 9, right: 31 }, 40, { ...label, y: 42 }, 11),
+    ).toBe(11);
+    expect(topReachClearOfLabel({ left: 9, right: 31 }, 40, null, 11)).toBe(11);
+  });
+});
+
+describe("getCornerHitGeometry", () => {
+  it("clips only the outward reach, keeping the corner's inward grab", () => {
+    const nominal = getCornerHitGeometry(1, 1, 400, 300);
+    const clipped = getCornerHitGeometry(1, 1, 400, 300, 2);
+    expect(nominal.outwardY).toBe(CORNER_HIT_REACH_PX);
+    expect(clipped.outwardY).toBe(2);
+    expect(clipped.height - clipped.outwardY).toBe(
+      nominal.height - nominal.outwardY,
+    );
+    expect(clipped.width).toBe(nominal.width);
   });
 });

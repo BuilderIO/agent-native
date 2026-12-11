@@ -128,6 +128,208 @@ async function startSession(
 }
 
 describe("realtime voice session controls", () => {
+  it.each(["live", "realtime"] as const)(
+    "posts the exact written answer once after the user's speech in %s",
+    async (protocol) => {
+      vi.stubGlobal(
+        "RTCPeerConnection",
+        class extends FakePeerConnection {
+          override createOffer() {
+            return Promise.resolve({ type: "offer", sdp: "offer-sdp" });
+          }
+          setLocalDescription() {
+            return Promise.resolve();
+          }
+          setRemoteDescription() {
+            return Promise.resolve();
+          }
+        },
+      );
+      channel.readyState = "open";
+      const sendToModel = vi.fn();
+      channel.send = sendToModel;
+      const firstWords = "Write structured JSON";
+      const remainingWords = " and explain it in a table.";
+      const text = firstWords + remainingWords;
+      const payload = {
+        id: "w".repeat(400),
+        details: { file: { origin: { kind: "example" } } },
+        url: `https://example.com/files/${"archive/".repeat(48)}report?view=full&lang=en`,
+        values: Array.from({ length: 30 }, (_, index) => index + 1),
+      };
+      const table = "| Field | Meaning |\n| --- | --- |\n| id | Identifier |";
+      const markdown = [
+        "```json",
+        JSON.stringify(payload),
+        "```",
+        "",
+        table,
+        "",
+      ].join("\n");
+      const request = vi.fn(async (url: string) =>
+        url.endsWith("/session")
+          ? new Response("answer-sdp", {
+              headers: { "X-Agent-Native-Realtime-Protocol": protocol },
+            })
+          : Response.json({
+              callId: "call-write",
+              status: "completed",
+              output: "Written answer accepted for this conversation.",
+              writtenResponse: markdown,
+            }),
+      );
+      vi.stubGlobal("fetch", request);
+      const threadId = `thread-written-${protocol}`;
+      const turns: RealtimeVoiceTranscriptMessage[] = [];
+      const work: RealtimeVoiceWorkUpdate[] = [];
+      const unregister = realtimeVoiceTranscriptRegistry.register({
+        threadId,
+        active: true,
+        append: (message) => {
+          turns.push(message);
+          return true;
+        },
+        appendWork: (update) => {
+          work.push(update);
+          return true;
+        },
+      });
+      const session = await startSession(undefined, { threadId });
+      try {
+        const call = {
+          type: "response.output_item.done",
+          item: {
+            type: "function_call",
+            call_id: "call-write",
+            name: "write-chat-response",
+            arguments: JSON.stringify({ markdown }),
+          },
+        };
+        if (protocol === "live") {
+          await session.send({
+            type: "session.input_transcript.delta",
+            event_id: "live-user",
+            delta: firstWords,
+            start_ms: 100,
+            end_ms: 750,
+          });
+        } else {
+          await session.send({
+            type: "conversation.item.created",
+            item: { type: "message", id: "spoken-request", role: "user" },
+          });
+        }
+        const callEvent =
+          protocol === "live"
+            ? {
+                type: "response.event",
+                delegation_id: "written-delegation",
+                event: call,
+              }
+            : call;
+        await session.send(callEvent);
+        await session.send(callEvent);
+        expect(turns.filter((turn) => turn.status === "complete")).toEqual([]);
+        if (protocol === "live") {
+          await session.send({
+            type: "session.input_transcript.delta",
+            event_id: "live-user-continued",
+            delta: remainingWords,
+            start_ms: 750,
+            end_ms: 1_000,
+          });
+          await session.send({
+            type: "session.output_transcript.delta",
+            event_id: "live-acknowledgment",
+            delta: "It’s in the chat.",
+            start_ms: 2_000,
+            end_ms: 2_800,
+          });
+          await session.send({ type: "session.closed" });
+        } else {
+          await session.send({
+            type: "conversation.item.input_audio_transcription.completed",
+            item_id: "spoken-request",
+            transcript: text,
+          });
+          await session.send({
+            type: "response.output_audio_transcript.done",
+            item_id: "spoken-acknowledgment",
+            transcript: "It’s in the chat.",
+          });
+        }
+
+        const finalTurns = turns.filter((turn) => turn.status === "complete");
+        expect(
+          finalTurns.map(({ role, text: answer }) => [role, answer]),
+        ).toEqual([
+          ["user", text],
+          ["assistant", markdown],
+          ["assistant", "It’s in the chat."],
+        ]);
+        expect(finalTurns[1]?.format).toBe("markdown");
+        const [, json = ""] = finalTurns[1]?.text.split("```") ?? [];
+        expect(JSON.parse(json.slice(4))).toEqual(payload);
+        expect(finalTurns[1]?.text).toContain(table);
+        expect(
+          request.mock.calls.filter(([url]) => url.endsWith("/tool")),
+        ).toHaveLength(1);
+        expect(JSON.stringify(sendToModel.mock.calls)).not.toContain(
+          payload.id,
+        );
+        expect(work).toHaveLength(0);
+      } finally {
+        session.unmount();
+        unregister();
+      }
+    },
+  );
+
+  it("discards an unfinished written reply when its session ends", async () => {
+    const threadId = "thread-cancelled-write";
+    const delivered: RealtimeVoiceTranscriptMessage[] = [];
+    const unregister = realtimeVoiceTranscriptRegistry.register({
+      threadId,
+      active: true,
+      append: (message) => {
+        delivered.push(message);
+        return true;
+      },
+    });
+    let finish = (_response: Response) => {};
+    const pending = new Promise<Response>((resolve) => {
+      finish = resolve;
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => pending),
+    );
+    const session = await startSession(undefined, { threadId });
+    try {
+      await session.send({
+        type: "response.function_call_arguments.done",
+        call_id: "stale-call",
+        name: "write-chat-response",
+        arguments: '{"markdown":"# Must not appear"}',
+      });
+      await act(async () => session.api().end());
+      await act(async () =>
+        finish(
+          Response.json({
+            callId: "stale-call",
+            status: "completed",
+            output: "Accepted",
+            writtenResponse: "# Must not appear",
+          }),
+        ),
+      );
+      expect(delivered).toEqual([]);
+    } finally {
+      session.unmount();
+      unregister();
+    }
+  });
+
   it("groups one reply's tool calls into one piece of work", async () => {
     const work: RealtimeVoiceWorkUpdate[] = [];
     const unregister = realtimeVoiceTranscriptRegistry.register({

@@ -16,15 +16,15 @@ export type ResourceIconValue =
       kind: "library";
       library: "tabler";
       name: string;
-      variant?: "outline" | "filled";
-      color?: ResourceIconColor;
+      variant?: "outline" | "filled" | undefined;
+      color?: ResourceIconColor | undefined;
     }
   | {
       version: 1;
       kind: "image";
       assetId: string;
       authority: string;
-      alt?: string;
+      alt?: string | undefined;
     };
 
 export interface ResourceIconImage extends Extract<

@@ -185,6 +185,7 @@ describe("Builder branch helpers", () => {
               prStatus: "open",
               prUrl: "https://github.com/acme/app/pull/7",
             },
+            creditsBilled: 12.5,
           }),
         );
 
@@ -195,6 +196,7 @@ describe("Builder branch helpers", () => {
           archived: false,
           prStatus: "open",
           prUrl: "https://github.com/acme/app/pull/7",
+          creditsBilled: 12.5,
         });
       },
     );
@@ -218,6 +220,7 @@ describe("Builder branch helpers", () => {
         archived: false,
         prStatus: null,
         prUrl: null,
+        creditsBilled: null,
       });
     });
 

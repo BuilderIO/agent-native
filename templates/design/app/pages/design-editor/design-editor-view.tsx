@@ -1,97 +1,65 @@
-import { CreativeContextShareTab } from "@agent-native/creative-context/client";
-import { ShareButton } from "@agent-native/toolkit/app/sharing";
-import { PresenceBar } from "@agent-native/toolkit/collab-ui";
+import { openCommandMenu } from "@agent-native/toolkit/app/shared";
 import type { AgentShareDestination } from "@agent-native/toolkit/sharing";
-import type {
-  MotionAnimationStyleDefinition,
-  MotionAnimationStyleMetadata,
-  MotionAnimationStyleTrackDefinition,
-} from "@shared/motion-animation-styles";
-import type { MotionBuiltInRecipe } from "@shared/motion-built-in-recipes";
-import { motionTimelineHasIncompatiblePositionTracks } from "@shared/motion-code";
-import type { MotionEasingVariable } from "@shared/motion-easing";
-import type {
-  MotionNativeStyleInstance,
-  MotionNativeStyleKey,
-} from "@shared/motion-native-style";
 import {
-  createMotionNativeStyleInstance,
-  motionNativeStyleEndTimeMs,
-  motionNativeStyleWithTextAnimationSettings,
-  motionTextDocumentWithNativeStyleSettings,
-} from "@shared/motion-native-style-runtime";
-import type { MotionTextAnimation } from "@shared/motion-text-code";
-import {
-  MOTION_DEFAULT_PLAYBACK_MODE,
-  withMotionTrackIdsFromExisting,
-  withTimelinePlaybackMode,
-  type MotionEase,
-} from "@shared/motion-timeline";
-import { maxPenCornerRadius } from "@shared/pen-path";
-import {
-  IconArrowsDown,
-  IconX,
-  IconCode,
-  IconArchive,
-  IconPhoto,
-  IconCheck,
-  IconDownload,
-  IconLayoutSidebar,
-  IconDeviceFloppy,
-  IconExternalLink,
-  IconLink,
-  IconMessageCircle,
-} from "@tabler/icons-react";
-import { toast } from "sonner";
-
-import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
-import type { CanvasMotionChoice } from "@/components/design/CanvasContextMenu";
-import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
-import {
-  isOutlineDrawingEligible,
-  motionStarterStyles,
-} from "@/components/design/edit-panel/motion-controls";
-import type { CapturedStyleTarget } from "@/components/design/edit-panel/style-change-types";
-import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
-import { EditorTopBar } from "@/components/design/editor/EditorTopBar";
-import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
-import { FusionAppMenu } from "@/components/design/FusionAppMenu";
-import { getUnavailableShortcutIds } from "@/components/design/keyboard-shortcuts";
-import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
-import {
-  removeMotionNativeStyleAndReconcileSelection,
-  type MotionNativeStyleIdentity,
-} from "@/components/design/motion-native-style-identity";
-import type { MotionDockEasingSegment } from "@/components/design/MotionDock";
-import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
-import { QuestionFlow } from "@/components/design/QuestionFlow";
-import { DesignAccessState } from "@/components/DesignAccessState";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Spinner } from "@/components/ui/spinner";
-import { Switch } from "@/components/ui/switch";
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { Cross2Icon, ExternalLinkIcon, Link2Icon } from "@radix-ui/react-icons";
+import { maxPenCornerRadius } from "@shared/pen-path";
+import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
+
+import { BuildMenu } from "@/components/design/BuildMenu";
+import { CodeViewButton } from "@/components/design/CodeViewDialog";
+import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
+import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
+import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
+import { DesignPresenceBar } from "@/components/design/editor/DesignPresenceBar";
+import { DesignSpotlightHint } from "@/components/design/editor/DesignSpotlightHint";
+import {
+  DesignToolHint,
+  DesignToolHintDock,
+  resolveDesignToolHintTool,
+} from "@/components/design/editor/DesignToolHint";
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
+import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
+import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
+import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
+import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
+import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
+import type { LayersPanelNode } from "@/components/design/LayersPanel";
+import { LiveContextMenu } from "@/components/design/LiveContextMenu";
+import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
+import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
+import { QuestionFlow } from "@/components/design/QuestionFlow";
+import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
+import { ShareLivePreview } from "@/components/design/ShareLivePreview";
+import { TurnSelectionNotice } from "@/components/design/TurnSelectionNotice";
+import { DesignAccessScreen } from "@/components/DesignAccessScreen";
+import { DesignCommandMenu } from "@/components/DesignCommandMenu";
+import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
+import { useDesignViewers } from "@/hooks/use-design-viewers";
+import { useSpotlight } from "@/hooks/use-spotlight";
 import { getDesignHostChannel } from "@/host/design-host-channel";
+import { isDesignHostChatEmbed } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
 } from "@/lib/design-import-file-picker";
-import { cn } from "@/lib/utils";
 
-import type { ResponsiveEditScope, ShareExportFormat } from "./command-types";
+import { appFrameOriginFor } from "./app-frame-origin";
+import { announcingToolArmed } from "./canvas-tool-armed-event";
 import { layoutMoveRefusalMessageKey } from "./commands/align-selection";
+import { runAskAgentSubmit } from "./commands/ask-agent-submit";
 import { resolveUrlScreen } from "./derive/url-screen";
-import { pageHasWebMcpHost } from "./design-editor-shared";
 import type { EditorActiveScreenAndGeometry } from "./domains/use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./domains/use-editor-canvas-and-screens";
 import type { EditorClipboard } from "./domains/use-editor-clipboard";
@@ -115,13 +83,9 @@ import type { EditorSourceAndSync } from "./domains/use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "./domains/use-editor-tools-and-vectors";
 import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
-  LOCALHOST_WRITE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
 } from "./editor-constants";
-import {
-  buildSignInHrefForComment,
-  buildSignInHrefForDesignIntent,
-} from "./editor-helpers";
+import { buildSignInHrefForDesignIntent } from "./editor-helpers";
 import { resolveLocalhostSourceWriteContent } from "./editor-state";
 import { resolveScreenRoute } from "./interact-routes";
 import { resolveLeftSidebarWidth } from "./left-sidebar-width";
@@ -130,48 +94,41 @@ import {
   hasMinimalInspectorSelection,
   isRightInspectorVisible,
 } from "./minimal-inspector";
-import {
-  addMotionMarkers,
-  motionMarkerValue,
-  motionMenuProperties,
-  nextReadyMadeStyle,
-} from "./motion-add-menu";
-import {
-  createMotionAnimationStyleTracks,
-  type MotionAnimationStyle,
-} from "./motion-animation-style";
-import {
-  applyMotionBuiltInRecipeToTargets,
-  applyMotionAnimationStyleToTargets,
-  motionAnimationStyleDefinitionFromTracks,
-  motionTextDocumentAsDockTracks,
-  resolveSelectedMotionTargets,
-} from "./motion-state";
-import { mergePresenceUsers } from "./presence-users";
+import { mergePresenceUsers, viewingScreenNames } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
-import { TOP_BAR_HEIGHT_PX, getTopBarModes, isTopBarVisible } from "./top-bar";
 import { type EditorMode } from "./types";
+import type { PendingChangesState } from "./use-pending-changes";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
+import { editorCommands } from "./view/editor-commands";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
+import {
+  InteractPinBadges,
+  useInteractBatchComposerHeader,
+} from "./view/interact-batch";
+import { InteractPickTag } from "./view/interact-pick-tag";
+import { InteractSelectionToolbar } from "./view/interact-selection-toolbar";
 import { renderLeftSidebar } from "./view/left-sidebar";
-import { renderMobileInspectorSheet } from "./view/mobile-inspector-sheet";
-import { renderMotionDockPanel } from "./view/motion-dock-panel";
+import { renderMinimalPageSwitcher } from "./view/minimal-page-switcher";
+import {
+  MobileCommentsSheet,
+  renderMobileInspectorSheet,
+} from "./view/mobile-inspector-sheet";
 import { renderNodeRewriteAndLocalhostDialogs } from "./view/node-rewrite-and-localhost-dialogs";
 import { renderPendingNodeRewriteButton } from "./view/pending-node-rewrite-button";
 import { renderProjectMenu } from "./view/project-menu";
 import { renderProjectTitleControl } from "./view/project-title-control";
 import { renderPromptPopovers } from "./view/prompt-popovers";
-import { renderPublishWaitlistControl } from "./view/publish-waitlist-control";
-import {
-  renderInteractFloatingBar,
-  renderInteractTopBarSlots,
-} from "./view/responsive-interact-toolbar";
+import { renderInteractBrowserControls } from "./view/responsive-interact-toolbar";
 import { renderRightRail } from "./view/right-rail";
 import { renderRightSidebarActions } from "./view/right-sidebar-actions";
-import { ShareCopyLinkButton } from "./view/share-copy-link-button";
+import { ShareControl } from "./view/share-control";
 import { renderSignedOutPersistenceActions } from "./view/signed-out-persistence-actions";
+import {
+  shouldShowVisualEditApplyHint,
+  VisualEditApplyHint,
+} from "./view/visual-edit-apply-hint";
 import { renderZoomMenu } from "./view/zoom-menu";
 import { VisualEditWebMcp } from "./VisualEditWebMcp";
 
@@ -180,69 +137,11 @@ import { VisualEditWebMcp } from "./VisualEditWebMcp";
 /* i18n-ignore */
 /* i18n-ignore */
 
-// Mirrors `--design-chrome-rail-width` in app/global.css (7 baseline units ×
-// 8px). The rail is always-on chrome (not measured via a ref) so the very
-// first overview camera render — before any layout effect could measure the
-// DOM — already accounts for it; see chromeInsetLeft below.
-const DESIGN_CHROME_RAIL_WIDTH_PX = 56;
-
-const EMPTY_MOTION_TEXT_ANIMATIONS: MotionTextAnimation[] = [];
-
-export function createMotionNativeStyleInstancesForTargets(args: {
-  styleKey: MotionNativeStyleKey;
-  targetNodeIds: readonly string[];
-  timelineOffset: number;
-}): MotionNativeStyleInstance[] {
-  return args.targetNodeIds.map((targetNodeId) => {
-    const instance = createMotionNativeStyleInstance({
-      styleKey: args.styleKey,
-      targetNodeId,
-    });
-    instance.timelineOffset = args.timelineOffset;
-    return instance;
-  });
-}
-
-function motionDimensionValue(
-  selectedElement: {
-    computedStyles: Record<string, string>;
-    boundingRect: { width: number; height: number };
-  } | null,
-  property: "width" | "height",
-): string {
-  const computed = selectedElement?.computedStyles[property]?.trim();
-  if (computed && computed !== "auto" && computed !== "none") return computed;
-  const size = selectedElement?.boundingRect[property] ?? 0;
-  return `${Number.isInteger(size) ? size : Number(size.toFixed(2))}px`;
-}
-
 function getActiveFileId(file: { id: string } | undefined): string | undefined {
   return file?.id;
 }
 
-export function renderDesignEditorView({
-  editorCore,
-  editorHistory,
-  editorGenerationAndAccess,
-  editorFilesAndSaving,
-  editorActiveScreenAndGeometry,
-  editorCanvasAndScreens,
-  editorLiveEditsAndPresence,
-  editorContentAndComponents,
-  editorToolsAndVectors,
-  editorSelectionAndStyles,
-  editorScreenChangeHandlers,
-  editorClipboard,
-  editorLayoutAndStructure,
-  editorEditCommands,
-  editorModes,
-  editorExportAndHandoff,
-  editorLayerModels,
-  editorScreenInspector,
-  editorLayerActions,
-  editorSourceAndSync,
-  editorScreenRendering,
-}: {
+export function useDesignEditorView(editor: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -264,7 +163,40 @@ export function renderDesignEditorView({
   editorLayerActions: EditorLayerActions;
   editorSourceAndSync: EditorSourceAndSync;
   editorScreenRendering: EditorScreenRendering;
+  canvasImagesReady: boolean;
+  pendingChanges: PendingChangesState;
+  switchTarget: EditorMode | null;
+  setSwitchTarget: (next: EditorMode | null) => void;
+  bootLoading: boolean;
 }) {
+  const {
+    editorCore,
+    editorHistory,
+    editorGenerationAndAccess,
+    editorFilesAndSaving,
+    editorActiveScreenAndGeometry,
+    editorCanvasAndScreens,
+    editorLiveEditsAndPresence,
+    editorContentAndComponents,
+    editorToolsAndVectors,
+    editorSelectionAndStyles,
+    editorScreenChangeHandlers,
+    editorClipboard,
+    editorLayoutAndStructure,
+    editorEditCommands,
+    editorModes,
+    editorExportAndHandoff,
+    editorLayerModels,
+    editorScreenInspector,
+    editorLayerActions,
+    editorSourceAndSync,
+    editorScreenRendering,
+    canvasImagesReady,
+    pendingChanges,
+    switchTarget,
+    setSwitchTarget,
+    bootLoading,
+  } = editor;
   const {
     t,
     id,
@@ -278,6 +210,7 @@ export function renderDesignEditorView({
     minimalUiLocked,
     hostOwnsChrome,
     hostEmbeddedEditor,
+    hostChat,
     liveRoutePathsByScreenId,
     mode,
     activeTool,
@@ -288,22 +221,18 @@ export function renderDesignEditorView({
   const {
     isBuilderDesignEmbed,
     builderPreviewUrl,
-    motionDockOpen,
-    setMotionDockOpenAnimated,
-    activeLeftPanel,
     leftSidebarWidth,
     rightSidebarWidth,
     minimalUi,
     isMobileViewport,
-    activeBreakpointWidthState,
+    commentsPanelOpen,
+    setCommentsPanelOpen,
     handleInteractionStateChange,
   } = editorHistory;
   const {
     setRuntimeLayerSnapshotRequest,
-    annotateLab,
-    drawMode,
     pinMode,
-    reviewFeedbackApplying,
+    reviewUnreadCount,
     pendingQuestions,
     pendingQuestionsTitle,
     pendingQuestionsDescription,
@@ -318,14 +247,11 @@ export function renderDesignEditorView({
     pendingGenerationActive,
     generating,
     designLoading,
+    designFetching,
     refetchDesign,
     designAccessStatus,
     designAccessStatusLoading,
     designAccessStatusError,
-    refetchDesignAccessStatus,
-    requestDesignAccessMutation,
-    designAccessRequestSent,
-    handleRequestDesignAccess,
     design,
     canShareDesign,
     canEditDesign,
@@ -335,25 +261,18 @@ export function renderDesignEditorView({
     liveCollaborationEnabled,
     handleLiveCollaborationChange,
     canEditPublicLiveScreenUrl,
-    reviewAgentQueueCount,
     updateScreenSourceMutation,
-    exportHtmlMutation,
-    exportZipMutation,
-    addBreakpointMutation,
-    removeBreakpointMutation,
-    updateBreakpointMutation,
-    handleApplyReviewFeedback,
   } = editorGenerationAndAccess;
   const {
     postAuthIntent,
-    creativeContextEnabled,
-    breakpointFramesHidden,
-    setBreakpointFramesHidden,
     editorPreferences,
     setEditorPreferences,
     getComponentExpectedFiles,
     pendingNodeRewriteByFile,
     documentColorFiles,
+    tweaks,
+    tweakSelections,
+    handleTweakChange,
     designSourceType,
     overviewScreens,
     layoutGrids,
@@ -362,18 +281,13 @@ export function renderDesignEditorView({
     hasLocalhostScreens,
     editorShareUrl,
     canvasFrameGeometryById,
+    unsavedChangeCount,
+    retryUnsavedChanges,
+    tweakMutationsEnabled,
+    handleTokensApplied,
   } = editorFilesAndSaving;
-  const {
-    responsiveEditScope,
-    activeFile,
-    designBreakpoints,
-    handleBreakpointBarSelect,
-    handleResponsiveEditScopeChange,
-    activeScreenBaseWidthPx,
-    activeScreenSnapshotOnly,
-    activeCanvasSourceType,
-    handleBreakpointBarRemove,
-  } = editorActiveScreenAndGeometry;
+  const { activeFile, activeScreenSnapshotOnly, activeOverviewScreen } =
+    editorActiveScreenAndGeometry;
   const {
     currentUser,
     runtimeLayerSnapshotReadiness,
@@ -388,35 +302,20 @@ export function renderDesignEditorView({
   } = editorCanvasAndScreens;
   const {
     zoom,
+    others,
     followingEmail,
     handleAvatarClick,
+    startFollowing,
+    clearFollowing,
     initialGenerationChromeLimited,
     activeRuntimeProjectionEligible,
     activeRuntimeSourceLocationUnavailable,
-    activeCodeLayerProjection,
-    motionTracks,
-    motionNativeStyles,
-    setMotionNativeStyles,
-    motionNativeStyleSelection,
-    setMotionNativeStyleSelection,
-    motionEasingVariables,
-    setMotionEasingVariables,
-    motionAnimationStyles,
-    motionTextDocument,
-    motionAudioClips,
-    motionDurationMs,
-    motionPlayhead,
-    motionDefaultEase,
-    motionPlaybackMode,
-    motionDockLiveState,
-    motionSelectedTarget,
-    setMotionOriginEditing,
-    motionKeyframeState,
     sourceCapabilities,
     selectedComponentNodeId,
     componentDetailsReady,
     selectedComponentHasLocalOverrides,
     fullAppBuildingEnabled,
+    anStudioEnabled,
     fusionApp,
   } = editorLiveEditsAndPresence;
   const {
@@ -425,16 +324,6 @@ export function renderDesignEditorView({
     selectedElementAlreadyComponent,
     selectedElementInsideComponent,
     defaultComponentName,
-    handleToggleMotionKeyframe,
-    handleMotionTracksChange,
-    handleMotionDockTracksChange,
-    handleMotionAudioClipsChange,
-    markMotionTracksDirty,
-    handleMotionAnimationStyleSaved,
-    handleMotionTextAnimationsChange,
-    handleMotionTextDocumentChange,
-    handleMotionNativeStyleChange,
-    handleMotionDurationChange,
     inspectCodeData,
     handleCreateComponent,
     handleGoToMainComponentMenuAction,
@@ -442,14 +331,13 @@ export function renderDesignEditorView({
     handleComponentPropApplied,
     handleShaderSourceApplied,
     handleShaderSourceEdit,
-    resolvedReviewPanelProps,
     handleToggleMinimalUi,
   } = editorContentAndComponents;
   const {
     vectorEditingState,
+    handleVectorEditExit,
     handleVectorCornerRadiusChange,
     handleMoveTool,
-    handleShapeTool,
     scaleToolControls,
   } = editorToolsAndVectors;
   const {
@@ -457,15 +345,19 @@ export function renderDesignEditorView({
     applyLinkedComponentEdit,
     handleStyleChange,
     handleStylesChange,
-    handleFontUploaded,
+    commitStylesByTarget,
   } = editorSelectionAndStyles;
   const { breakpointContext } = editorScreenChangeHandlers;
-  const { handleDesignMediaFiles } = editorClipboard;
   const {
     handleApplyLayoutFlow,
     handleDisableAutoLayout,
     handleAlignSelection,
     alignAvailability,
+    handleDistributeSelection,
+    handleTidyUp,
+    handleToggleAbsolutePosition,
+    canTidyUp,
+    handleAddAutoLayout,
   } = editorLayoutAndStructure;
 
   const {
@@ -477,6 +369,7 @@ export function renderDesignEditorView({
     handlePinToolToggle,
     handleScreenReload,
     handleCloseKeyboardShortcuts,
+    trackUndoableEdit,
   } = editorModes;
   const {
     pngExporting,
@@ -484,271 +377,18 @@ export function renderDesignEditorView({
     handleCopyCodingHandoff,
     handleSendCodingHandoff,
     visualEditPromptResult,
-    handleDownloadHtml,
-    handleDownloadZip,
-    handleDownloadPng,
-    handleDownloadSvg,
     handleRenderExportPreview,
     handleInspectorExport,
   } = editorExportAndHandoff;
   const {
-    shareExportFormat,
-    setShareExportFormat,
     selectedLayerIds,
     selectedInspectorElements,
+    activeLayerPanelNodes,
+    layerPanelFiles,
   } = editorLayerModels;
-  const selectedMotionTargets = resolveSelectedMotionTargets({
-    elements: selectedInspectorElements,
-    activeScreenId: activeFile?.id,
-    nodes: activeCodeLayerProjection.nodes,
-    preferredTarget: motionSelectedTarget,
-  });
-  const uniqueSelectedMotionTargets = [
-    ...new Map(
-      selectedMotionTargets.map((target) => [target.nodeId, target]),
-    ).values(),
-  ];
-  const canWriteMotion =
-    canEditDesign && editorContentAndComponents.motionControlsWritable;
-  const hasCompleteSelectedMotionTargets =
-    selectedInspectorElements.length > 0 &&
-    uniqueSelectedMotionTargets.length === selectedInspectorElements.length;
-  const canvasMotionTargetForInspector = hasCompleteSelectedMotionTargets
-    ? {
-        nodeId: uniqueSelectedMotionTargets[0]!.nodeId,
-        label: uniqueSelectedMotionTargets
-          .map((target) => target.label)
-          .join(", "),
-        isText: uniqueSelectedMotionTargets.every((target) => target.isText),
-        isPath: uniqueSelectedMotionTargets.every((target) =>
-          isOutlineDrawingEligible(target.element),
-        ),
-      }
-    : selectedInspectorElements.length <= 1
-      ? motionSelectedTarget
-      : null;
-  const motionDockTracksForInspector = withMotionTrackIdsFromExisting(
-    [
-      ...motionTracks,
-      ...motionTextDocumentAsDockTracks(
-        motionTextDocument,
-        activeCodeLayerProjection,
-      ),
-    ],
-    motionTracks,
-  );
-  const motionEasingSelection =
-    motionDockLiveState.selectedEasingSegment ?? null;
-  const motionEasingSegment: MotionDockEasingSegment | null = (() => {
-    if (!motionEasingSelection) return null;
-    const track = motionDockTracksForInspector.find(
-      (candidate) => candidate.id === motionEasingSelection.trackId,
-    );
-    if (!track) return null;
-    const orderedKeyframes = [...track.keyframes].sort((a, b) => a.t - b.t);
-    const fromIndex = orderedKeyframes.findIndex(
-      (keyframe, index) =>
-        keyframe.t === motionEasingSelection.fromT &&
-        orderedKeyframes[index + 1]?.t === motionEasingSelection.toT,
-    );
-    if (fromIndex < 0) return null;
-    const from = orderedKeyframes.find(
-      (_keyframe, index) => index === fromIndex,
-    );
-    if (!from) return null;
-    return {
-      ...motionEasingSelection,
-      targetNodeId: track.targetNodeId,
-      property: track.property,
-      label: track.label,
-      isTextAnimation: track.isTextAnimation ?? false,
-      ease: from.ease ?? motionDefaultEase,
-    };
-  })();
-  const activeFileId = getActiveFileId(activeFile);
-  const activeMotionEasingSegment =
-    motionDockOpen && activeFileId ? motionEasingSegment : null;
-  const motionTargetForInspector = activeMotionEasingSegment
-    ? {
-        nodeId: activeMotionEasingSegment.targetNodeId,
-        label: activeMotionEasingSegment.label,
-        isText: activeMotionEasingSegment.isTextAnimation,
-        isPath: false,
-      }
-    : canvasMotionTargetForInspector;
-
-  const handleMotionEasingSegmentChange = (ease: MotionEase) => {
-    if (!canWriteMotion || !activeMotionEasingSegment) return;
-    const nextTracks = motionDockTracksForInspector.map((track) => {
-      if (track.id !== activeMotionEasingSegment.trackId) return track;
-      const keyframes = track.keyframes.map((keyframe) => {
-        if (keyframe.t !== activeMotionEasingSegment.fromT) return keyframe;
-        if (keyframe.ease === ease) return keyframe;
-        return { ...keyframe, ease };
-      });
-      return keyframes.some(
-        (keyframe, index) => keyframe !== track.keyframes[index],
-      )
-        ? { ...track, keyframes }
-        : track;
-    });
-    if (
-      nextTracks.some(
-        (track, index) => track !== motionDockTracksForInspector[index],
-      )
-    ) {
-      handleMotionDockTracksChange(nextTracks);
-    }
-  };
-
-  const createMotionNativeStyle = (
-    styleKey: MotionNativeStyleKey,
-    onlyNodeIds?: readonly string[],
-  ) => {
-    const targetNodeIds =
-      onlyNodeIds ??
-      (hasCompleteSelectedMotionTargets
-        ? uniqueSelectedMotionTargets.map(({ nodeId }) => nodeId)
-        : motionTargetForInspector
-          ? [motionTargetForInspector.nodeId]
-          : []);
-    if (targetNodeIds.length === 0) return;
-    const createdInstances = createMotionNativeStyleInstancesForTargets({
-      styleKey,
-      targetNodeIds,
-      timelineOffset: (motionPlayhead * motionDurationMs) / 1000,
-    });
-    let nextTextDocument = motionTextDocument;
-    let instances: MotionNativeStyleInstance[];
-    try {
-      instances = createdInstances.map((instance) => {
-        if (instance.styleKey !== "TextStagger") return instance;
-        const targetAnimations =
-          nextTextDocument?.animations.filter(
-            (animation) => animation.targetNodeId === instance.targetNodeId,
-          ) ?? [];
-        const firstAnimation = targetAnimations[0];
-        if (!firstAnimation) return instance;
-        const seeded = motionNativeStyleWithTextAnimationSettings(
-          instance,
-          firstAnimation,
-        );
-        nextTextDocument = motionTextDocumentWithNativeStyleSettings(
-          nextTextDocument,
-          seeded,
-        );
-        return seeded;
-      });
-    } catch {
-      toast.error(t("designEditor.motion.textSyncUnsupported"));
-      return;
-    }
-    if (
-      motionTimelineHasIncompatiblePositionTracks({
-        tracks: motionTracks,
-        nativeStyles: [...motionNativeStyles, ...instances],
-      })
-    ) {
-      toast.error(t("designEditor.motion.positionStyleConflict"));
-      return;
-    }
-    const nextDurationMs = Math.max(
-      motionDurationMs,
-      ...instances.map(motionNativeStyleEndTimeMs),
-    );
-    setMotionNativeStyles((current) => [...current, ...instances]);
-    if (
-      JSON.stringify(nextTextDocument) !== JSON.stringify(motionTextDocument)
-    ) {
-      handleMotionTextDocumentChange(nextTextDocument);
-    }
-    if (nextDurationMs !== motionDurationMs) {
-      handleMotionDurationChange(nextDurationMs);
-    } else {
-      markMotionTracksDirty();
-    }
-    setMotionDockOpenAnimated(true);
-  };
-
-  const motionMenuElements = hasCompleteSelectedMotionTargets
-    ? uniqueSelectedMotionTargets.map((target) => target.element)
-    : [];
-  const handleMotionMenuSelect = (choice: CanvasMotionChoice) => {
-    setMotionDockOpenAnimated(true);
-    if (choice === "ready-made") {
-      const next = nextReadyMadeStyle({
-        targets: uniqueSelectedMotionTargets,
-        nativeStyles: motionNativeStyles,
-      });
-      if (!next) {
-        toast.info(t("designEditor.motion.addMenu.allStylesAdded"));
-        return;
-      }
-      createMotionNativeStyle(next.styleKey, next.nodeIds);
-      return;
-    }
-    const starterGroups = new Map<
-      string,
-      { styles: Record<string, string>; targets: CapturedStyleTarget[] }
-    >();
-    const markers = uniqueSelectedMotionTargets.map((target) => {
-      const starter = motionStarterStyles(target.element, choice);
-      if (starter) {
-        const group = starterGroups.get(JSON.stringify(starter)) ?? {
-          styles: starter,
-          targets: [],
-        };
-        group.targets.push({
-          fileId: target.element.sourceLayerIdentity?.screenId ?? "",
-          layerId: target.element.sourceLayerIdentity?.nodeId ?? "",
-          elementInfo: target.element,
-          upperBoundPx: breakpointContext?.upperBoundPx ?? null,
-          lowerBoundPx: breakpointContext?.lowerBoundPx ?? null,
-        });
-        starterGroups.set(JSON.stringify(starter), group);
-      }
-      return {
-        nodeId: target.nodeId,
-        label: target.label,
-        value: motionMarkerValue(
-          { ...target.element.computedStyles, ...starter },
-          choice,
-        ),
-      };
-    });
-    starterGroups.forEach(({ styles, targets }) =>
-      handleStylesChange(styles, { capturedStyleTargets: targets }),
-    );
-    handleMotionTracksChange((currentTracks) => {
-      const nextTracks = addMotionMarkers({
-        tracks: currentTracks,
-        targets: markers,
-        property: choice,
-        playhead:
-          editorContentAndComponents.motionLivePlayheadRef.current ??
-          motionPlayhead,
-        timelineDurationMs: motionDurationMs,
-        ease: motionDefaultEase as MotionEase,
-      });
-      return currentTracks.length === 0
-        ? withTimelinePlaybackMode(nextTracks, MOTION_DEFAULT_PLAYBACK_MODE)
-        : nextTracks;
-    });
-  };
-  const menuProperties = motionMenuProperties(motionMenuElements);
-  // Motion writes only land in inline sources; the menu must not offer them elsewhere.
-  const motionMenu =
-    editorLiveEditsAndPresence.motionLabEnabled &&
-    canEditActiveVisualScreen &&
-    activeCanvasSourceType === "inline" &&
-    canWriteMotion &&
-    menuProperties
-      ? { ...menuProperties, onSelect: handleMotionMenuSelect }
-      : undefined;
   const {
     selectedScreenGeometry,
     selectedScreenSource,
-    handleRemoveSelectedScreen,
     handleScreenSourceChange,
     handleScreenUrlChange,
     handleSelectedScreenStyleChange,
@@ -773,36 +413,32 @@ export function renderDesignEditorView({
     pendingInspectorInteractionStateStyles,
     activeLayerHidden,
     activeScreenIsLocalSource,
-    handleOpenAddLocalhostScreen,
     activeLocalhostRelPath,
+    activeLocalhostWritablePath,
+    activeLocalhostWriteExtension,
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
+    interactCapture,
+    interactBatch,
+    interactPickSource,
   } = editorLayerActions;
   const {
-    frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,
     handleTextTool,
     handlePenTool,
     handleHandTool,
-    handleScaleTool,
-    handleDrawTool,
     pendingVisualStyleNavigationBlocker,
     activeLocalhostConnectionId,
     activeLocalhostConnectionResult,
     componentRuntime,
     requestLocalhostWrite,
-    workbenchLocalhostConnections,
+    localhostScreenConnections,
   } = editorSourceAndSync;
-  const {
-    applyToSourcePending,
-    handleApplyToSource,
-    handleBreakpointBarAdd,
-    handleBreakpointChangeWidth,
-  } = editorScreenRendering;
+  const { applyToSourcePending, handleApplyToSource } = editorScreenRendering;
   const signInToShareHref = buildSignInHrefForDesignIntent("share");
   const canApplyPendingVisualEditsWithAgent =
-    canEditDesign && (isSignedIn || hostEmbeddedEditor || pageHasWebMcpHost());
+    editorToolsAndVectors.canChatWithAgent;
 
   const shouldOpenShare = postAuthIntent === "share" && canShareDesign;
   const activeNodeRewriteProposal = activeFile
@@ -817,7 +453,7 @@ export function renderDesignEditorView({
   });
   const activeRuntimeSourceLocationSnapshotFailed =
     activeRuntimeProjectionEligible &&
-    runtimeLayerSnapshotReadiness?.screenId === activeFileId &&
+    runtimeLayerSnapshotReadiness?.screenId === getActiveFileId(activeFile) &&
     runtimeLayerSnapshotReadiness?.readiness.status === "error";
   const pendingVisualStyleWarningOpen =
     pendingVisualStyleNavigationBlocker.state === "blocked";
@@ -826,138 +462,6 @@ export function renderDesignEditorView({
     generating,
     pendingGenerationActive,
   });
-
-  const shareExportOptions: Array<{
-    value: ShareExportFormat;
-    title: string;
-    extension: string;
-    // guard:allow-required-description - every export format option ships its own description
-    description: string;
-    Icon: typeof IconCode;
-    disabled: boolean;
-    onDownload: () => void;
-  }> = [
-    {
-      value: "html",
-      title: "Standalone HTML" /* i18n-ignore share export format */,
-      extension: ".html",
-      description:
-        // i18n-ignore share export description
-        "One self-contained file that works offline.",
-      Icon: IconCode,
-      disabled:
-        !activeFile || exportsUnavailable || exportHtmlMutation.isPending,
-      onDownload: handleDownloadHtml,
-    },
-    {
-      value: "png",
-      title: "PNG image" /* i18n-ignore share export format */,
-      extension: ".png",
-      description:
-        // i18n-ignore share export description
-        "Snapshot of the current screen.",
-      Icon: IconPhoto,
-      disabled: !activeFile || exportsUnavailable || pngExporting,
-      onDownload: () => void handleDownloadPng(),
-    },
-    {
-      value: "svg",
-      title: "SVG image" /* i18n-ignore share export format */,
-      extension: ".svg",
-      description:
-        // i18n-ignore share export description
-        "Scalable snapshot of the current screen.",
-      Icon: IconCode,
-      disabled: !activeFile || exportsUnavailable || svgExporting,
-      onDownload: () => void handleDownloadSvg(),
-    },
-    {
-      value: "zip",
-      title: "Project archive" /* i18n-ignore share export format */,
-      extension: ".zip",
-      description:
-        // i18n-ignore share export description
-        "Every file in this design, zipped.",
-      Icon: IconArchive,
-      disabled:
-        !activeFile || exportsUnavailable || exportZipMutation.isPending,
-      onDownload: handleDownloadZip,
-    },
-  ];
-  const selectedShareExportOption =
-    shareExportOptions.find((option) => option.value === shareExportFormat) ??
-    shareExportOptions[0];
-  const shareExportTab = (
-    <div className="space-y-3">
-      <div className="!text-[11px] font-semibold uppercase text-muted-foreground">
-        {"Format" /* i18n-ignore share export section label */}
-      </div>
-      <div className="grid grid-cols-1 gap-1.5">
-        {shareExportOptions.map((option) => {
-          const selected = option.value === shareExportFormat;
-          const ExportIcon = option.Icon;
-          return (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() => setShareExportFormat(option.value)}
-              className={cn(
-                "relative flex items-start gap-2.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] p-2.5 text-left transition-colors hover:bg-[var(--design-editor-panel-raised-bg)]",
-                selected
-                  ? "bg-[var(--design-editor-panel-raised-bg)] ring-1 ring-[var(--design-editor-accent-color)]"
-                  : "",
-              )}
-            >
-              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--design-editor-panel-raised-bg)] text-muted-foreground">
-                <ExportIcon className="size-3.5" strokeWidth={1.75} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[12px] font-semibold text-foreground">
-                  {option.title}{" "}
-                  <span className="!text-[11px] font-medium text-muted-foreground">
-                    {option.extension}
-                  </span>
-                </span>
-                <span className="mt-0.5 block !text-[11px] leading-4 text-muted-foreground">
-                  {option.description}
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute right-2.5 top-2.5 inline-flex size-4 items-center justify-center rounded-full border",
-                  selected
-                    ? "border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-color)] text-[var(--design-editor-accent-contrast-color)]"
-                    : "border-[var(--design-editor-control-border)] bg-[var(--design-editor-panel-bg)]",
-                )}
-              >
-                {selected ? <IconCheck className="size-3" /> : null}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--design-editor-panel-divider-color)] pt-3">
-        <div className="min-w-0">
-          <div className="text-[12px] font-medium text-foreground">
-            {selectedShareExportOption.title}
-          </div>
-          <div className="!text-[11px] text-muted-foreground">
-            {selectedShareExportOption.description}
-          </div>
-        </div>
-        <Button
-          type="button"
-          onClick={selectedShareExportOption.onDownload}
-          disabled={selectedShareExportOption.disabled}
-          className="h-8 gap-1.5 rounded-md bg-[var(--design-editor-accent-color)] px-3 text-[12px] text-[var(--design-editor-accent-contrast-color)] shadow-none hover:bg-[var(--design-editor-accent-hover-color)] hover:text-[var(--design-editor-accent-contrast-color)] disabled:bg-muted disabled:text-muted-foreground"
-        >
-          <IconDownload className="size-3.5" />
-          {"Download" /* i18n-ignore share export action */}
-        </Button>
-      </div>
-    </div>
-  );
   // The coding handoff is Design's agent prompt; until the canvas has frames
   // there is nothing to hand off, and the shared read prompt stands in.
   const designShareSendTo = exportsUnavailable
@@ -971,11 +475,6 @@ export function renderDesignEditorView({
     shareLabel: "Share link" /* i18n-ignore share tab label */,
     defaultValue: "share",
     tabs: [
-      {
-        value: "export",
-        label: t("designEditor.export"),
-        content: shareExportTab,
-      },
       ...(hasLocalhostScreens &&
       sessionResolved &&
       (!isSignedIn || canEditDesign)
@@ -986,61 +485,39 @@ export function renderDesignEditorView({
               content: isSignedIn ? (
                 <div className="flex items-center justify-between gap-4 py-1">
                   <div className="min-w-0">
-                    <div className="text-sm font-medium text-foreground">
+                    <div className="type-label text-fg">
                       {t("designEditor.liveCollaboration.title")}
                     </div>
                     {liveCollaborationSaving ? (
-                      <p className="text-xs text-muted-foreground">
+                      <p className="type-caption text-fg-muted">
                         {t("designEditor.liveCollaboration.saving")}
                       </p>
                     ) : null}
                   </div>
                   <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Switch
-                        checked={liveCollaborationEnabled}
-                        disabled={liveCollaborationSaving}
-                        aria-label={t("designEditor.liveCollaboration.title")}
-                        onCheckedChange={(enabled) =>
-                          void handleLiveCollaborationChange(enabled)
-                        }
-                      />
-                    </TooltipTrigger>
-                    <TooltipContent>
+                    <TooltipTrigger
+                      render={
+                        <Switch
+                          checked={liveCollaborationEnabled}
+                          disabled={liveCollaborationSaving}
+                          aria-label={t("designEditor.liveCollaboration.title")}
+                          onCheckedChange={(enabled) =>
+                            void handleLiveCollaborationChange(enabled)
+                          }
+                        />
+                      }
+                    />
+                    <TooltipPopup>
                       {t("designEditor.liveCollaboration.description")}
-                    </TooltipContent>
+                    </TooltipPopup>
                   </Tooltip>
                 </div>
               ) : (
                 <div className="flex justify-end py-1">
-                  <Button asChild size="sm">
-                    <a href={signInToShareHref}>
-                      {t("designEditor.signUpToShareLiveCanvas")}
-                    </a>
-                  </Button>
+                  <ButtonLink href={signInToShareHref} size="sm">
+                    {t("designEditor.signUpToShareLiveCanvas")}
+                  </ButtonLink>
                 </div>
-              ),
-            },
-          ]
-        : []),
-      ...(creativeContextEnabled
-        ? [
-            {
-              value: "context",
-              label: t("creativeContext.share.tabLabel", {
-                defaultValue: "Context",
-              }),
-              content: (
-                <CreativeContextShareTab
-                  resource={{
-                    appId: "design",
-                    resourceType: "design",
-                    resourceId: id ?? "",
-                    title: design?.title ?? "Untitled design",
-                    updatedAt: design?.updatedAt ?? undefined,
-                    preview: { kind: "document", label: "Design project" }, // i18n-ignore share-tab preview descriptor, template pages are raw-English
-                  }}
-                />
               ),
             },
           ]
@@ -1054,15 +531,10 @@ export function renderDesignEditorView({
   const addLocalhostScreenConnectionId =
     designSourceType === "localhost"
       ? activeLocalhostConnectionId ||
-        workbenchLocalhostConnections[0]?.connectionId
+        localhostScreenConnections[0]?.connectionId
       : undefined;
 
-  const activeLocalhostWriteExtension =
-    (activeLocalhostRelPath?.match(/\.[^.]+$/) ?? [])[0]?.toLowerCase() ?? "";
-  const activeLocalhostRouteIsWritable =
-    activeScreenIsLocalSource &&
-    Boolean(activeLocalhostRelPath) &&
-    LOCALHOST_WRITE_EXTENSIONS.has(activeLocalhostWriteExtension);
+  const activeLocalhostRouteIsWritable = Boolean(activeLocalhostWritablePath);
   const activeLocalhostSourceWriteContent = resolveLocalhostSourceWriteContent({
     extension: activeLocalhostWriteExtension,
     persistedContent: activeContent,
@@ -1073,16 +545,34 @@ export function renderDesignEditorView({
     Boolean(activeLocalhostRelPath) &&
     LOCALHOST_COMPILED_SOURCE_EXTENSIONS.has(activeLocalhostWriteExtension);
 
+  const spotlight = useSpotlight(id ?? "");
+  const previousViewers = useDesignViewers(
+    id ?? "",
+    currentUser
+      ? {
+          avatarUrl: currentUser.avatarUrl,
+          color: currentUser.color,
+        }
+      : null,
+  );
+
+  const interactComposerHeader = useInteractBatchComposerHeader(
+    mode === "interact",
+    interactBatch,
+  );
+
   if (!id) return null;
 
   if (
     designLoading ||
+    !canvasImagesReady ||
     (!design &&
       (pendingGenerationActive ||
         shellMode ||
         designAccessStatusLoading ||
         (!designAccessStatus && !designAccessStatusError)))
   ) {
+    if (bootLoading) return null;
     return (
       <DesignEditorSkeleton
         embedded={embedded}
@@ -1093,97 +583,20 @@ export function renderDesignEditorView({
 
   if (!design) {
     return (
-      <DesignAccessState
-        accessStatus={designAccessStatus}
-        accessStatusError={
-          designAccessStatusError ||
-          !designAccessStatus ||
-          designAccessStatus.hasAccess
-        }
-        accessRequestPending={requestDesignAccessMutation.isPending}
-        accessRequestSent={designAccessRequestSent}
-        signInHref={buildSignInHrefForComment()}
-        onRequestAccess={() => void handleRequestDesignAccess()}
-        onRetryAccessCheck={() => {
-          void Promise.all([refetchDesign(), refetchDesignAccessStatus()]);
-        }}
+      <DesignAccessScreen
+        designId={id}
+        reloading={designFetching}
+        onReload={() => void refetchDesign()}
+        loading={<DesignEditorSkeleton embedded={embedded} />}
       />
     );
   }
 
   const questionFlowActive = pendingQuestionsVisible;
 
-  const deviceFrameControl = (
-    <BreakpointDeviceControl
-      breakpoints={designBreakpoints}
-      activeWidthPx={activeBreakpointWidthState}
-      baseWidthPx={activeScreenBaseWidthPx}
-      canEdit={canEditDesign}
-      mutationPending={
-        addBreakpointMutation.isPending ||
-        removeBreakpointMutation.isPending ||
-        updateBreakpointMutation.isPending
-      }
-      showAllFrames={!breakpointFramesHidden}
-      onShowAllFramesChange={(value) => setBreakpointFramesHidden(!value)}
-      onSelect={handleBreakpointBarSelect}
-      onAdd={canEditDesign ? handleBreakpointBarAdd : undefined}
-      onRemove={canEditDesign ? handleBreakpointBarRemove : undefined}
-      onChangeWidth={canEditDesign ? handleBreakpointChangeWidth : undefined}
-    />
-  );
-  const responsiveEditScopeControl =
-    activeBreakpointWidthState === undefined ? null : (
-      <Select
-        value={responsiveEditScope}
-        onValueChange={(value) =>
-          handleResponsiveEditScopeChange(value as ResponsiveEditScope)
-        }
-      >
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <SelectTrigger
-              className="size-7 shrink-0 justify-center p-0 [&>svg:last-child]:hidden"
-              aria-label={t("designEditor.breakpointBar.scope.label")}
-              title={
-                responsiveEditScope === "only"
-                  ? t("designEditor.breakpointBar.scope.only")
-                  : t("designEditor.breakpointBar.scope.cascadeSmaller")
-              }
-            >
-              <IconArrowsDown className="size-3.5" aria-hidden="true" />
-              <SelectValue className="sr-only" />
-            </SelectTrigger>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">
-            {responsiveEditScope === "only"
-              ? t("designEditor.breakpointBar.scope.only")
-              : t("designEditor.breakpointBar.scope.cascadeSmaller")}
-          </TooltipContent>
-        </Tooltip>
-        <SelectContent>
-          <SelectItem value="cascade-smaller">
-            {t("designEditor.breakpointBar.scope.cascadeSmaller")}
-          </SelectItem>
-          <SelectItem value="only">
-            {t("designEditor.breakpointBar.scope.only")}
-          </SelectItem>
-        </SelectContent>
-      </Select>
-    );
-
-  const screenBreakpointControls = (
-    <div className="design-sidebar-property-group">
-      <div className="flex min-w-0 items-center gap-1">
-        <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {deviceFrameControl}
-        </div>
-        {responsiveEditScopeControl}
-      </div>
-    </div>
-  );
-
   const projectMenu = renderProjectMenu({
+    design,
+    widgetEmbed,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
@@ -1200,53 +613,46 @@ export function renderDesignEditorView({
 
   const projectTitleControl = renderProjectTitleControl({
     editorCore,
-    editorHistory,
     editorGenerationAndAccess,
     editorFilesAndSaving,
-    editorActiveScreenAndGeometry,
-    editorLiveEditsAndPresence,
-    editorLayoutAndStructure,
-    editorExportAndHandoff,
-    editorSourceAndSync,
     design,
-    widgetEmbed,
   });
 
+  const minimalUiToggleLabel = minimalUi
+    ? t("designEditor.columnHead.showFilePanel")
+    : t("designEditor.columnHead.hideFilePanel");
   const minimalUiToggle = minimalUiLocked ? null : (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          className="shrink-0 rounded-md"
-          aria-label={
-            minimalUi
-              ? "Exit minimal UI" /* i18n-ignore minimal UI chrome */
-              : "Minimize UI" /* i18n-ignore minimal UI chrome */
-          }
-          aria-pressed={minimalUi}
-          data-design-minimal-toggle="ui"
-          onClick={handleToggleMinimalUi}
-        >
-          <IconLayoutSidebar className="size-4" />
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>
-        {
-          minimalUi
-            ? "Exit minimal UI" /* i18n-ignore minimal UI chrome */
-            : "Minimize UI" /* i18n-ignore minimal UI chrome */
+      <TooltipTrigger
+        render={
+          <Toggle
+            type="button"
+            variant="ghost"
+            color="gray"
+            className="shrink-0"
+            aria-label={minimalUiToggleLabel}
+            pressed={minimalUi}
+            data-design-minimal-toggle="ui"
+            onPressedChange={handleToggleMinimalUi}
+          />
         }
-      </TooltipContent>
+      >
+        <IconLayoutSidebar />
+      </TooltipTrigger>
+      <ShortcutTooltipContent
+        label={minimalUiToggleLabel}
+        shortcut={"$mod+shift+\\"}
+      />
     </Tooltip>
   );
 
-  const renderZoomControl = (controlId: "toolbar" | "inspector" | "topbar") =>
+  const renderZoomControl = (controlId: "toolbar" | "inspector") =>
     renderZoomMenu({
       editorCore,
       editorActiveScreenAndGeometry,
       editorCanvasAndScreens,
+      editorFilesAndSaving,
+      editorGenerationAndAccess,
       editorLayoutAndStructure,
       editorModes,
       editorScreenRendering,
@@ -1267,34 +673,34 @@ export function renderDesignEditorView({
       compact,
     });
 
-  // Preview opens a window outside the host and Publish joins a waitlist the
-  // widget's write ticket cannot write, so a widget has neither. A ready
-  // Builder app gets its own menu: Publish deploys it instead.
-  const publishWaitlistControl = widgetEmbed ? null : fullAppBuildingEnabled &&
+  const fusionAppControl =
+    !widgetEmbed &&
+    anStudioEnabled &&
+    fullAppBuildingEnabled &&
     id &&
     fusionApp?.status === "ready" &&
     !hostEmbeddedEditor ? (
-    <FusionAppMenu
-      designId={id}
-      previewUrl={fusionApp.previewUrl}
-      editorUrl={fusionApp.editorUrl}
-      deployedUrl={fusionApp.deployedUrl}
-    />
-  ) : (
-    renderPublishWaitlistControl({
-      editorCore,
-      editorGenerationAndAccess,
-      editorActiveScreenAndGeometry,
-      editorCanvasAndScreens,
-      editorScreenInspector,
-      editorLayerActions,
-    })
-  );
-
-  // The controls below live in two places: the top bar (docked editor) and
-  // the minimal-UI right bar (which has no top bar). Build each once.
+      <>
+        {canEditDesign ? <FusionAppRunsMenu designId={id} /> : null}
+        {canEditDesign ? (
+          <TurnSelectionNotice
+            designId={id}
+            selectionFile={
+              activeFile?.id && selectedElement?.sourceId
+                ? pendingChanges.anchorFileOf(
+                    activeFile.id,
+                    selectedElement.sourceId,
+                  )
+                : null
+            }
+          />
+        ) : null}
+        <FusionAppEditsMenu designId={id} />
+        <CodeViewButton designId={id} />
+      </>
+    ) : null;
   const presenceControl = hostEmbeddedEditor ? null : (
-    <PresenceBar
+    <DesignPresenceBar
       activeUsers={mergePresenceUsers(
         currentUser ? [currentUser] : [],
         activeUsers,
@@ -1303,37 +709,31 @@ export function renderDesignEditorView({
       agentPresent={agentPresent || overviewAgentPresent}
       agentActive={agentActive || overviewAgentActive}
       currentUserEmail={currentUser?.email}
-      showCurrentUser
       followingEmail={followingEmail}
+      viewingByEmail={viewingScreenNames(others, layerPanelFiles)}
+      previousViewers={previousViewers}
+      spotlight={
+        currentUser
+          ? {
+              state: spotlight.spotlighting
+                ? "mine"
+                : spotlight.session
+                  ? "other"
+                  : "idle",
+              otherName: spotlight.session?.spotlighterName,
+              requested: spotlight.session?.takeoverRequestedByMe ?? false,
+              onSpotlightMe: spotlight.spotlightMe,
+              onStop: spotlight.stopSpotlight,
+              onRequestTakeover: spotlight.requestTakeover,
+            }
+          : undefined
+      }
       onAvatarClick={handleAvatarClick}
       disableAgentClick
       className="shrink-0"
     />
   );
 
-  const reviewFeedbackControl =
-    canEditDesign && reviewAgentQueueCount > 0 ? (
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        className="h-[var(--design-row-height)] gap-[var(--design-baseline-half)] rounded-md px-[var(--design-baseline-unit)] text-xs"
-        onClick={handleApplyReviewFeedback}
-        disabled={reviewFeedbackApplying}
-      >
-        {reviewFeedbackApplying ? (
-          <Spinner className="size-3.5" />
-        ) : (
-          <IconMessageCircle className="size-3.5" />
-        )}
-        {reviewFeedbackApplying
-          ? t("review.applyingFeedback")
-          : t("review.applyFeedback", { count: reviewAgentQueueCount })}
-      </Button>
-    ) : null;
-
-  const shareSegmentClassName =
-    "!border-primary !bg-primary !text-primary-foreground shadow-none hover:!border-primary/90 hover:!bg-primary/90 hover:!text-primary-foreground focus-visible:ring-ring [&_svg]:!text-primary-foreground";
   const firstOutputActionsAvailable =
     !hostEmbeddedEditor &&
     !uiHidden &&
@@ -1345,7 +745,13 @@ export function renderDesignEditorView({
         })
       : canRenderAuthenticatedShare);
   const nextStepShareActionEvent = "design:first-output-next-step-share";
-  const renderShareControl = (dense: boolean, actionEvent?: string) => {
+  const openShare = () =>
+    window.dispatchEvent(
+      new CustomEvent(nextStepShareActionEvent, {
+        detail: { tab: "share" },
+      }),
+    );
+  const renderShareControl = (_dense: boolean, actionEvent?: string) => {
     if (hostEmbeddedEditor) return null;
     if (widgetEmbed) {
       if (
@@ -1361,14 +767,37 @@ export function renderDesignEditorView({
       return sessionResolved ? signedOutPersistenceActions : null;
     }
 
+    if (
+      anStudioEnabled &&
+      (pendingChanges.changes.length > 0 || pendingChanges.status === "error")
+    ) {
+      return (
+        <div className="flex shrink-0 items-center">
+          <BuildMenu designId={id} pending={pendingChanges} />
+        </div>
+      );
+    }
+
     return (
-      <div className="flex items-center">
-        <ShareButton
+      <div className="flex shrink-0 items-center gap-1">
+        {canEditDesign && activeOverviewScreen?.sourceType === "localhost" ? (
+          <ShareLivePreview
+            key={activeOverviewScreen.id}
+            designId={id}
+            fileId={activeOverviewScreen.id}
+            tunnelUrl={activeOverviewScreen.tunnelUrl}
+            liveCollaborationEnabled={liveCollaborationEnabled}
+          />
+        ) : null}
+        {anStudioEnabled && fusionApp && design.accessRole === "editor" ? (
+          <InviteCommenterButton designId={id} />
+        ) : null}
+        <ShareControl
+          editorCore={editorCore}
           resourceType="design"
           resourceId={id}
-          resourceTitle={design.title}
           actionEvent={actionEvent}
-          hideTriggerIcon
+          autoFocusInvite
           defaultOpen={shouldOpenShare}
           shareUrl={editorShareUrl}
           shareUrlLabel={t(
@@ -1376,28 +805,9 @@ export function renderDesignEditorView({
               ? "designEditor.liveCanvasLink"
               : "designEditor.shareEditorLink",
           )}
-          shareUrlDescription={t("designEditor.shareEditorLinkDescription")}
           shareTabs={designShareTabs}
           sendTo={designShareSendTo}
           popoverClassName="z-[100010]"
-          triggerClassName={cn(
-            dense
-              ? "h-[var(--design-control-height)] px-[var(--design-baseline-unit)] text-xs"
-              : "h-[var(--design-row-height)] px-[calc(var(--design-baseline-unit)*1.5)] text-sm",
-            "rounded-r-none",
-            shareSegmentClassName,
-          )}
-        />
-        <ShareCopyLinkButton
-          editorCore={editorCore}
-          shareUrl={editorShareUrl}
-          className={cn(
-            dense
-              ? "h-[var(--design-control-height)]"
-              : "h-[var(--design-row-height)]",
-            "relative rounded-l-none before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-primary-foreground",
-            shareSegmentClassName,
-          )}
         />
       </div>
     );
@@ -1408,69 +818,66 @@ export function renderDesignEditorView({
     viewMode === "single" &&
     !activeScreenSnapshotOnly &&
     activeScreenPreviewUrl ? (
-      <div className="flex h-[var(--design-row-height)] min-w-0 items-center gap-[var(--design-baseline-half)]">
-        <a
+      <div className="flex min-w-0 items-center gap-1">
+        <ButtonLink
           href={activeScreenPreviewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-[var(--design-control-height)] min-w-0 flex-1 items-center gap-[var(--design-baseline-half)] rounded-md border border-border bg-[var(--design-editor-panel-raised-bg)] px-[var(--design-baseline-unit)] text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          variant="outline"
+          color="gray"
+          size="sm"
+          className="min-w-0 flex-1 justify-start"
           aria-label={"Open local preview" /* i18n-ignore */}
           title={activeScreenPreviewUrl}
         >
-          <IconLink className="size-3 shrink-0" />
-          <span className="min-w-0 flex-1 truncate font-mono">
+          <Link2Icon />
+          <span className="type-code min-w-0 flex-1 truncate">
             {activeScreenPreviewUrl}
           </span>
-          <IconExternalLink className="size-3 shrink-0" />
-        </a>
+          <ExternalLinkIcon />
+        </ButtonLink>
         {(activeLocalhostRouteIsWritable ||
           activeLocalhostRouteIsCompiledSource) &&
         canEditDesign &&
         id ? (
           activeLocalhostRouteIsCompiledSource ? (
             <Tooltip>
-              <TooltipTrigger asChild>
-                <span className="inline-flex">
-                  <Button
-                    size="icon"
-                    variant="outline"
-                    className="size-[var(--design-control-height)]"
-                    disabled
-                    aria-label={t("designEditor.applyToSource")}
-                  >
-                    <IconDeviceFloppy className="size-3" />
-                  </Button>
-                </span>
+              <TooltipTrigger render={<span className="inline-flex" />}>
+                <IconButton
+                  variant="outline"
+                  disabled
+                  aria-label={t("designEditor.applyToSource")}
+                  color="gray"
+                >
+                  <IconDeviceFloppy />
+                </IconButton>
               </TooltipTrigger>
-              <TooltipContent side="bottom">
+              <TooltipPopup side="bottom">
                 {t("designEditor.applyToSourceUnavailableCompiled")}
-              </TooltipContent>
+              </TooltipPopup>
             </Tooltip>
           ) : (
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  size="icon"
-                  variant="outline"
-                  className="size-[var(--design-control-height)]"
-                  disabled={
-                    applyToSourcePending || !activeLocalhostSourceWriteContent
-                  }
-                  aria-label={
-                    applyToSourcePending
-                      ? t("designEditor.writingToSource")
-                      : t("designEditor.applyToSource")
-                  }
-                  onClick={handleApplyToSource}
-                >
-                  {applyToSourcePending ? (
-                    <Spinner className="size-3" />
-                  ) : (
-                    <IconDeviceFloppy className="size-3" />
-                  )}
-                </Button>
+              <TooltipTrigger
+                render={
+                  <IconButton
+                    variant="outline"
+                    disabled={
+                      applyToSourcePending || !activeLocalhostSourceWriteContent
+                    }
+                    aria-label={
+                      applyToSourcePending
+                        ? t("designEditor.writingToSource")
+                        : t("designEditor.applyToSource")
+                    }
+                    onClick={handleApplyToSource}
+                    color="gray"
+                  />
+                }
+              >
+                {applyToSourcePending ? <Spinner /> : <IconDeviceFloppy />}
               </TooltipTrigger>
-              <TooltipContent side="bottom">
+              <TooltipPopup side="bottom">
                 {!activeLocalhostSourceWriteContent
                   ? NO_LOCALHOST_WRITE_CONTENT_MESSAGE
                   : activeLocalhostRelPath
@@ -1478,82 +885,79 @@ export function renderDesignEditorView({
                         path: activeLocalhostRelPath,
                       })
                     : t("designEditor.applyToSource")}
-              </TooltipContent>
+              </TooltipPopup>
             </Tooltip>
           )
         ) : null}
       </div>
     ) : null;
 
-  const topBarVisible = isTopBarVisible({
-    embedded,
-    isVisualEditSurface,
-    minimalUi,
-    uiHidden,
-  });
-
-  // Minimal UI hides the top bar, so its floating right bar carries the same
-  // controls.
+  const commentsInSheet =
+    isMobileViewport &&
+    !minimalUi &&
+    !hostOwnsChrome &&
+    !uiHidden &&
+    Boolean(editorToolsAndVectors.reviewCommentsPanelProps);
   const rightSidebarActions = renderRightSidebarActions({
     editorCore,
     editorHistory,
-    renderZoomControl,
     renderPendingNodeRewriteControl,
-    publishWaitlistControl,
     presenceControl,
-    reviewFeedbackControl,
+    fusionAppControl,
     renderShareControl: (dense) =>
-      renderShareControl(
-        dense,
-        !topBarVisible ? nextStepShareActionEvent : undefined,
-      ),
+      renderShareControl(dense, nextStepShareActionEvent),
     localPreviewRow,
+    commentsPanel:
+      !bootLoading && editorToolsAndVectors.reviewCommentsPanelProps ? (
+        <ReviewCommentsPanel
+          {...editorToolsAndVectors.reviewCommentsPanelProps}
+          onHide={() => setCommentsPanelOpen(false)}
+        />
+      ) : null,
+    commentsInSheet,
+    reviewUnreadCount,
   });
-
-  const topBarControlsVisible = !initialGenerationChromeLimited;
-  // The mode switch used to live in the bottom toolbar, so it keeps that
-  // toolbar's gating.
-  const topBarShowsModes =
-    designBottomToolbarMode === "editor" && design && !questionFlowActive;
+  const chromeControlsVisible = !initialGenerationChromeLimited;
   // Leaving Interact for Design needs a fresh runtime layer snapshot, same
   // as the Interact bar's own Edit button.
-  const handleTopBarModeChange = (next: EditorMode) => {
+  const handleToolbarModeChange = (next: EditorMode) => {
+    if (
+      anStudioEnabled &&
+      mode !== "interact" &&
+      next === "interact" &&
+      pendingChanges.changes.length > 0
+    ) {
+      setSwitchTarget(next);
+      return;
+    }
     if (mode === "interact" && next === "edit") {
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
     }
     handleModeChange(next);
   };
-  const topBarActions = (
-    <>
-      {renderPendingNodeRewriteControl(isMobileViewport)}
-      {reviewFeedbackControl}
-      {publishWaitlistControl}
-      {renderShareControl(
-        true,
-        topBarVisible ? nextStepShareActionEvent : undefined,
-      )}
-    </>
-  );
-
-  // Interact's device, theme and screen controls: in the top bar when it is
-  // docked, in a floating bar (with an Exit, since there is no mode switch)
-  // wherever the top bar is absent: minimal UI (which includes a widget), hidden
-  // UI, the visual-edit route.
-  const interactControlArgs = {
-    editorActiveScreenAndGeometry,
-    editorModes,
-    activeScreenId: activeFile?.id ?? null,
+  const leaveForSwitchTarget = () => {
+    if (switchTarget) handleModeChange(switchTarget);
+    setSwitchTarget(null);
   };
-  const interactInTopBar = topBarVisible;
-  const interactTopBarSlots =
-    responsiveInteractActive && interactInTopBar
-      ? renderInteractTopBarSlots(interactControlArgs)
-      : null;
-  // A URL screen in Design carries its route, Reload and Open in browser in
-  // the bar's centre, where Interact keeps its screen controls. It is a
-  // reading of the app's URL, not a picker.
+  const toolbarZoomControl =
+    !chromeControlsVisible || responsiveInteractActive
+      ? null
+      : renderZoomControl("toolbar");
+
+  const interactBrowserControls = responsiveInteractActive
+    ? renderInteractBrowserControls({
+        editorActiveScreenAndGeometry,
+        editorModes,
+        activeScreenId: activeFile?.id ?? null,
+      })
+    : null;
   const activeUrlScreen =
-    mode === "edit" && topBarVisible && !responsiveInteractActive
+    mode === "edit" &&
+    !responsiveInteractActive &&
+    !minimalUi &&
+    !uiHidden &&
+    !isVisualEditSurface &&
+    !embedded
       ? resolveUrlScreen({
           screen: overviewScreens.find(
             (screen) => screen.id === activeFile?.id,
@@ -1564,28 +968,29 @@ export function renderDesignEditorView({
             : undefined,
         })
       : null;
-  const interactFloatingBar =
-    responsiveInteractActive && !interactInTopBar && !hostOwnsChrome
-      ? renderInteractFloatingBar(interactControlArgs)
-      : null;
+  const urlScreenBar =
+    !hostOwnsChrome && activeUrlScreen ? (
+      <div
+        data-design-url-screen-floating
+        className="pointer-events-auto flex h-10 min-w-0 items-center rounded-popup border border-line bg-surface-raised px-2 shadow-elevation-4"
+      >
+        <UrlScreenControls
+          screen={activeUrlScreen}
+          onReload={handleScreenReload}
+        />
+      </div>
+    ) : null;
 
-  const leftContentWidth = resolveLeftSidebarWidth(
-    leftSidebarWidth,
-    activeLeftPanel,
-  );
+  const leftContentWidth = resolveLeftSidebarWidth(leftSidebarWidth);
   const leftSidebarVisible = !hostOwnsChrome && !uiHidden && !minimalUi;
   const leftChromeOverlayInset = leftSidebarVisible
-    ? `calc(var(--design-chrome-rail-width) + ${activeLeftPanel ? leftContentWidth : 0}px)`
+    ? `${leftContentWidth}px`
     : undefined;
   const minimalInspectorHasSelection = hasMinimalInspectorSelection({
     selectedElement,
     selectedLayerIds,
     selectedScreenGeometry,
-    motionEasingSegmentSelected: Boolean(activeMotionEasingSegment),
   });
-  // Below md the docked inspector panel is display:none and the Sheet below
-  // carries it, so the panel must neither inset the canvas nor displace the
-  // toolbar. Minimal UI floats the panel at every width instead.
   const rightSidebarVisible = isRightInspectorVisible({
     hostOwnsChrome,
     isMobileViewport,
@@ -1594,13 +999,32 @@ export function renderDesignEditorView({
     responsiveInteractActive,
     minimalUi,
     minimalInspectorHasSelection,
-    topBarVisible,
-    mode,
-    canEdit: canEditActiveVisualScreen,
   });
-  const chromeInsetLeft = leftSidebarVisible
-    ? DESIGN_CHROME_RAIL_WIDTH_PX + (activeLeftPanel ? leftContentWidth : 0)
-    : 0;
+  const dockedInspectorInset = rightSidebarVisible ? rightSidebarWidth : 0;
+  const chromeInsetLeft = leftSidebarVisible ? leftContentWidth : 0;
+  const toolHintTool = resolveDesignToolHintTool({
+    activeTool,
+    mode,
+    pinMode,
+    canEditDesign,
+    vectorEditing: Boolean(vectorEditingState),
+  });
+  const toolHintDone =
+    toolHintTool === "nodeEdit"
+      ? handleVectorEditExit
+      : toolHintTool === "pen"
+        ? () => {
+            window.dispatchEvent(
+              new KeyboardEvent("keydown", {
+                key: "Enter",
+                bubbles: true,
+                cancelable: true,
+              }),
+            );
+            handleMoveTool();
+          }
+        : handleMoveTool;
+  const leftDrawerCoversCanvas = isMobileViewport && leftSidebarVisible;
   const selectedRouteScreen = overviewScreens.find(
     (screen) => screen.id === selectedScreenGeometry?.id,
   );
@@ -1610,8 +1034,80 @@ export function renderDesignEditorView({
   const alignDisabledReason = alignDisabledReasonKey
     ? t(alignDisabledReasonKey)
     : undefined;
+  const copiesFrameId = activeFile?.id;
+  const copiesNodeId = selectedElement?.sourceId;
+  const selectedMarks =
+    anStudioEnabled &&
+    canEditActiveVisualScreen &&
+    copiesFrameId &&
+    copiesNodeId
+      ? pendingChanges.designSystemMarks(copiesFrameId, copiesNodeId)
+      : undefined;
+  const designSystem =
+    copiesFrameId && copiesNodeId && selectedMarks
+      ? {
+          ...selectedMarks,
+          onVariantChange: (variant: string) =>
+            pendingChanges.setVariant(copiesFrameId, copiesNodeId, variant),
+          onTokenChange: (property: string, cssVar: string) =>
+            handleStyleChange(property, `var(${cssVar})`),
+        }
+      : undefined;
+  const appCopies =
+    anStudioEnabled &&
+    canEditDesign &&
+    copiesFrameId &&
+    copiesNodeId &&
+    pendingChanges.changes.some(
+      (change) =>
+        change.frameId === copiesFrameId && change.nodeId === copiesNodeId,
+    )
+      ? pendingChanges.copiesOf(copiesFrameId, copiesNodeId)
+      : null;
+  const selectedLayerName =
+    selectedLayerIds.length === 1
+      ? findLayerPanelNodeName(activeLayerPanelNodes, selectedLayerIds[0])
+      : undefined;
+  const selectedSourceAnchor =
+    anStudioEnabled && fullAppBuildingEnabled && copiesFrameId && copiesNodeId
+      ? pendingChanges.anchorOf(copiesFrameId, copiesNodeId)
+      : null;
   const editPanelProps = {
+    designSystem,
+    codeSource:
+      id && selectedSourceAnchor
+        ? { designId: id, anchor: selectedSourceAnchor }
+        : undefined,
+    appFrameOrigin: appFrameOriginFor({
+      designId: id,
+      selectedScreenId: selectedScreenGeometry?.id,
+      capturedFrames: editorModes.capturedFrames,
+      appScreenId: editorModes.appScreenId,
+      canEditDesign,
+      openInInteract: editorModes.openAppFrameInInteract,
+      deleteFrame: () => {
+        const screenId = selectedScreenGeometry?.id;
+        if (screenId)
+          editorEditCommands.handleDeleteOverviewSelection([screenId], true);
+      },
+    }),
+    appCopies:
+      appCopies && copiesFrameId && copiesNodeId
+        ? {
+            ...appCopies,
+            onJustThisOneChange: (on: boolean) => {
+              if (
+                !pendingChanges.setJustThisOne(copiesFrameId, copiesNodeId, on)
+              )
+                toast.add({
+                  type: "error",
+                  title: t("designEditor.build.justThisOneFailed"),
+                });
+            },
+          }
+        : null,
     selectedElement,
+    selectedLayerName,
     textEditingState,
     selectionHidden: activeLayerHidden,
     onToggleSelectionHidden: canEditActiveVisualScreen
@@ -1647,12 +1143,7 @@ export function renderDesignEditorView({
     onScreenUrlChange: canEditPublicLiveScreenUrl
       ? handleScreenUrlChange
       : undefined,
-    onAddLocalhostScreen: canEditDesign
-      ? handleOpenAddLocalhostScreen
-      : undefined,
-    onRemoveScreen: canEditDesign ? handleRemoveSelectedScreen : undefined,
     screenSourcePending: updateScreenSourceMutation.isPending,
-    screenBreakpointControls,
     pageStyles,
     selectedScreenElement,
     onSelectedScreenStyleChange: canEditActiveVisualScreen
@@ -1701,6 +1192,10 @@ export function renderDesignEditorView({
     viewMode,
     mode,
     files: documentColorFiles,
+    tweaks,
+    tweakValues: tweakSelections,
+    onTweakChange:
+      canEditDesign && tweakMutationsEnabled ? handleTweakChange : undefined,
     activeTool,
     scaleToolControls: canEditDesign ? scaleToolControls : undefined,
     onCreateScreenFromPreset: canEditDesign
@@ -1717,21 +1212,6 @@ export function renderDesignEditorView({
             inspectorGridDebug,
           })
       : undefined,
-    motionInspector:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      motionDockOpen &&
-      Boolean(activeFile?.id) &&
-      (selectedInspectorElements.length > 0 ||
-        Boolean(activeMotionEasingSegment)),
-    motionEasingSegment: editorLiveEditsAndPresence.motionLabEnabled
-      ? activeMotionEasingSegment
-      : null,
-    onMotionEasingSegmentChange:
-      editorLiveEditsAndPresence.motionLabEnabled && canWriteMotion
-        ? handleMotionEasingSegmentChange
-        : undefined,
-    onMotionEasingSegmentBack:
-      editorLiveEditsAndPresence.handleMotionEasingSegmentBack,
     activeContent,
     pendingInteractionStateStyles: pendingInspectorInteractionStateStyles,
     activeFileUpdatedAt: activeFile?.updatedAt ?? null,
@@ -1741,360 +1221,11 @@ export function renderDesignEditorView({
     onComponentPropApplied: handleComponentPropApplied,
     onShaderSourceApplied: handleShaderSourceApplied,
     onShaderSourceEdit: handleShaderSourceEdit,
-    onFontUploaded:
-      canEditActiveVisualScreen && activeCanvasSourceType === "inline"
-        ? handleFontUploaded
-        : undefined,
     onStyleChange: handleStyleChange,
     onStylesChange: handleStylesChange,
-    motionKeyframeState:
-      editorLiveEditsAndPresence.motionLabEnabled && canWriteMotion
-        ? motionKeyframeState
-        : undefined,
-    onToggleMotionKeyframe:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditDesign &&
-      canWriteMotion
-        ? handleToggleMotionKeyframe
-        : undefined,
-    motionCode:
-      editorLiveEditsAndPresence.motionLabEnabled && motionTargetForInspector
-        ? {
-            source: {
-              tracks: motionTracks,
-              nativeStyles: motionNativeStyles,
-              textAnimations:
-                motionTextDocument?.animations ?? EMPTY_MOTION_TEXT_ANIMATIONS,
-              durationMs: motionDurationMs,
-              defaultEase: motionDefaultEase,
-              playbackMode: motionPlaybackMode,
-              easingVariables: motionEasingVariables,
-            },
-            nodes: activeCodeLayerProjection.nodes,
-            targets: activeMotionEasingSegment
-              ? [motionTargetForInspector]
-              : hasCompleteSelectedMotionTargets
-                ? uniqueSelectedMotionTargets
-                : [motionTargetForInspector],
-            onHoverLayer: editorLayerActions.layerPanelCallbacks.onHoverLayer,
-            onOpenInTimeline: () => setMotionDockOpenAnimated(true),
-          }
-        : undefined,
-    motionSelectedTarget: editorLiveEditsAndPresence.motionLabEnabled
-      ? motionTargetForInspector
-      : null,
-    onMotionOriginEditingChange: setMotionOriginEditing,
-    motionTextAnimations: motionSelectedTarget?.isText
-      ? (motionTextDocument?.animations.filter(
-          (animation) => animation.targetNodeId === motionSelectedTarget.nodeId,
-        ) ?? [])
-      : [],
-    onMotionTextAnimationsChange:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditActiveVisualScreen &&
-      canWriteMotion &&
-      motionSelectedTarget?.isText
-        ? (animations: MotionTextAnimation[]) =>
-            handleMotionTextAnimationsChange(
-              motionSelectedTarget.nodeId,
-              animations,
-            )
-        : undefined,
-    onCreateMotionTextAnimation:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditActiveVisualScreen &&
-      canWriteMotion &&
-      motionSelectedTarget?.isText
-        ? () => {
-            if (
-              motionTextDocument?.animations.some(
-                (animation) =>
-                  animation.targetNodeId === motionSelectedTarget.nodeId,
-              )
-            ) {
-              return;
-            }
-            const startTimeMs = motionPlayhead * motionDurationMs;
-            const animationDurationMs = Math.min(
-              1000,
-              Math.max(50, motionDurationMs - startTimeMs),
-            );
-            const nextTimelineDurationMs = Math.max(
-              motionDurationMs,
-              startTimeMs + animationDurationMs,
-            );
-            if (nextTimelineDurationMs !== motionDurationMs) {
-              handleMotionDurationChange(nextTimelineDurationMs);
-            }
-            handleMotionTextAnimationsChange(motionSelectedTarget.nodeId, [
-              {
-                targetNodeId: motionSelectedTarget.nodeId,
-                unit: "character",
-                direction: "forward",
-                staggerMs: 30,
-                delayMs: startTimeMs,
-                property: "opacity",
-                durationMs: animationDurationMs,
-                keyframes: [
-                  { t: 0, value: "0", ease: "ease-out" },
-                  { t: 1, value: "1" },
-                ],
-              },
-            ]);
-            setMotionDockOpenAnimated(true);
-          }
-        : undefined,
-    onCreateMotionStyle:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditActiveVisualScreen &&
-      canWriteMotion &&
-      motionTargetForInspector
-        ? (style: MotionAnimationStyle) => {
-            const properties = style.preset.additionalProperties ?? [
-              style.preset.property,
-            ];
-            const targets = hasCompleteSelectedMotionTargets
-              ? uniqueSelectedMotionTargets
-              : motionSelectedTarget
-                ? [{ ...motionSelectedTarget, element: selectedElement }]
-                : [];
-            const created = createMotionAnimationStyleTracks({
-              targets: targets.map((target) => ({
-                nodeId: target.nodeId,
-                label: target.label,
-                currentValues: {
-                  width: motionDimensionValue(target.element, "width"),
-                  height: motionDimensionValue(target.element, "height"),
-                },
-              })),
-              style,
-              defaultEase: motionDefaultEase,
-              currentTimeMs: motionPlayhead * motionDurationMs,
-              timelineDurationMs: motionDurationMs,
-            });
-            if (created.tracks.length === 0) {
-              toast.info(
-                t("designEditor.motion.trackExists", {
-                  property: properties.join(", "),
-                  label: motionTargetForInspector.label,
-                }),
-              );
-              return;
-            }
-
-            if (created.timelineDurationMs !== motionDurationMs) {
-              handleMotionDurationChange(created.timelineDurationMs);
-            }
-            handleMotionTracksChange((currentTracks) => {
-              const nextTracks = [...currentTracks, ...created.tracks];
-              return currentTracks.length === 0
-                ? withTimelinePlaybackMode(
-                    nextTracks,
-                    MOTION_DEFAULT_PLAYBACK_MODE,
-                  )
-                : nextTracks;
-            });
-            setMotionDockOpenAnimated(true);
-          }
-        : undefined,
-    motionNativeStyles,
-    selectedMotionNativeStyle: motionNativeStyleSelection,
-    onSelectMotionNativeStyle: setMotionNativeStyleSelection,
-    motionEasingVariables,
-    onMotionEasingVariablesChange:
-      canEditActiveVisualScreen && canWriteMotion
-        ? (variables: MotionEasingVariable[]) => {
-            setMotionEasingVariables(variables);
-            markMotionTracksDirty();
-          }
-        : undefined,
-    onCreateMotionNativeStyle:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditActiveVisualScreen &&
-      canWriteMotion &&
-      motionTargetForInspector
-        ? createMotionNativeStyle
-        : undefined,
-    onMotionNativeStyleChange:
-      canEditActiveVisualScreen && canWriteMotion
-        ? handleMotionNativeStyleChange
-        : undefined,
-    onRemoveMotionNativeStyle:
-      canEditActiveVisualScreen && canWriteMotion
-        ? (identity: MotionNativeStyleIdentity) => {
-            const result = removeMotionNativeStyleAndReconcileSelection(
-              motionNativeStyles,
-              motionNativeStyleSelection,
-              identity,
-              motionSelectedTarget?.nodeId,
-            );
-            if (result.styles === motionNativeStyles) return;
-            setMotionNativeStyles(result.styles);
-            setMotionNativeStyleSelection(result.selection);
-            markMotionTracksDirty();
-          }
-        : undefined,
-    motionAnimationStyles,
-    motionAnimationStyleTargetTracks: motionTargetForInspector
-      ? motionTracks
-          .filter(
-            (track) => track.targetNodeId === motionTargetForInspector.nodeId,
-          )
-          .map(
-            ({ label: _label, targetNodeId: _targetNodeId, ...track }) => track,
-          )
-      : [],
-    onSaveMotionAnimationStyle:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditActiveVisualScreen &&
-      canWriteMotion &&
-      motionTargetForInspector
-        ? (
-            metadata: MotionAnimationStyleMetadata,
-            styleTracks: MotionAnimationStyleTrackDefinition[],
-          ) => {
-            const style = motionAnimationStyleDefinitionFromTracks({
-              id: `user:${crypto.randomUUID()}`,
-              ...metadata,
-              targetNodeId: motionTargetForInspector.nodeId,
-              tracks: styleTracks.map((track) => ({
-                ...track,
-                targetNodeId: motionTargetForInspector.nodeId,
-                label: motionTargetForInspector.label,
-              })),
-            });
-            if (!style) return;
-            if (style.tracks.length > 24) {
-              toast.error(t("designEditor.motion.animationStyles.tooMany"));
-              return;
-            }
-            if (motionAnimationStyles.length >= 64) {
-              toast.error(t("designEditor.motion.animationStyles.limit"));
-              return;
-            }
-            handleMotionAnimationStyleSaved(style);
-          }
-        : undefined,
-    onApplyMotionAnimationStyle:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditActiveVisualScreen &&
-      canWriteMotion &&
-      motionTargetForInspector
-        ? (style: MotionAnimationStyleDefinition) => {
-            const targets = hasCompleteSelectedMotionTargets
-              ? uniqueSelectedMotionTargets.map(({ nodeId, label }) => ({
-                  nodeId,
-                  label,
-                }))
-              : [
-                  {
-                    nodeId: motionTargetForInspector.nodeId,
-                    label: motionTargetForInspector.label,
-                  },
-                ];
-            const result = applyMotionAnimationStyleToTargets({
-              style,
-              targets,
-              currentTimeMs: motionPlayhead * motionDurationMs,
-              timelineDurationMs: motionDurationMs,
-            });
-            if (result.unsupportedSequenceProperty) {
-              toast.error(
-                t("designEditor.motion.animationStyles.unsupportedSequence"),
-              );
-              return;
-            }
-            if (result.tracks.length === 0) {
-              toast.info(
-                t("designEditor.motion.trackExists", {
-                  property: style.tracks
-                    .map((track) => track.property)
-                    .join(", "),
-                  label: motionTargetForInspector.label,
-                }),
-              );
-              return;
-            }
-            if (result.timelineDurationMs !== motionDurationMs) {
-              handleMotionDurationChange(result.timelineDurationMs);
-            }
-            handleMotionTracksChange((currentTracks) => {
-              const nextTracks = [...currentTracks, ...result.tracks];
-              return currentTracks.length === 0
-                ? withTimelinePlaybackMode(
-                    nextTracks,
-                    MOTION_DEFAULT_PLAYBACK_MODE,
-                  )
-                : nextTracks;
-            });
-            setMotionDockOpenAnimated(true);
-          }
-        : undefined,
-    onApplyMotionRecipe:
-      editorLiveEditsAndPresence.motionLabEnabled &&
-      canEditActiveVisualScreen &&
-      canWriteMotion &&
-      motionTargetForInspector
-        ? (recipe: MotionBuiltInRecipe) => {
-            const targets = hasCompleteSelectedMotionTargets
-              ? uniqueSelectedMotionTargets.map(({ nodeId, label }) => ({
-                  nodeId,
-                  label,
-                }))
-              : [
-                  {
-                    nodeId: motionTargetForInspector.nodeId,
-                    label: motionTargetForInspector.label,
-                  },
-                ];
-            const result = applyMotionBuiltInRecipeToTargets({
-              recipe,
-              targets,
-              currentTimeMs: motionPlayhead * motionDurationMs,
-              timelineDurationMs: motionDurationMs,
-            });
-            if (result.tracks.length === 0) {
-              if (result.skippedTrackCount > 0) {
-                toast.info(t("designEditor.motion.recipeDoesNotFit"));
-              } else {
-                toast.info(
-                  t("designEditor.motion.trackExists", {
-                    property: Array.from(
-                      new Set(recipe.tracks.map((track) => track.property)),
-                    ).join(", "),
-                    label: motionTargetForInspector.label,
-                  }),
-                );
-              }
-              return;
-            }
-            if (result.timelineDurationMs !== motionDurationMs) {
-              handleMotionDurationChange(result.timelineDurationMs);
-            }
-            handleMotionTracksChange((currentTracks) => {
-              const nextTracks = [...currentTracks, ...result.tracks];
-              return currentTracks.length === 0
-                ? withTimelinePlaybackMode(
-                    nextTracks,
-                    MOTION_DEFAULT_PLAYBACK_MODE,
-                  )
-                : nextTracks;
-            });
-            setMotionDockOpenAnimated(true);
-          }
-        : undefined,
-    motionWriteUnavailable: !canWriteMotion,
-    motionWriteUnavailableReason:
-      editorContentAndComponents.motionSourceReadUnavailableReason ?? undefined,
-    motionAudioClips,
-    onMotionAudioClipsChange: canWriteMotion
-      ? handleMotionAudioClipsChange
-      : undefined,
-    motionAudioPlayheadMs: motionPlayhead * motionDurationMs,
-    motionAudioDurationMs: motionDurationMs,
-    onMotionAudioDurationChange: canWriteMotion
-      ? handleMotionDurationChange
-      : undefined,
+    onStylesChangeByTarget: commitStylesByTarget,
+    trackUndoableEdit,
+    onTokensApplied: handleTokensApplied,
     breakpointContext,
     onExport: handleInspectorExport,
     onRenderExportPreview: handleRenderExportPreview,
@@ -2135,10 +1266,18 @@ export function renderDesignEditorView({
     defaultComponentName,
     inspectCode: inspectCodeData,
     statesPanelProps,
-    reviewPanelProps: resolvedReviewPanelProps,
     onAlignSelection: canEditDesign ? handleAlignSelection : undefined,
     alignSelectionDisabled: !alignAvailability.canAlign,
     alignSelectionDisabledReason: alignDisabledReason,
+    onDistributeSelection: canEditDesign
+      ? handleDistributeSelection
+      : undefined,
+    onTidyUp: canEditDesign ? handleTidyUp : undefined,
+    onToggleAbsolutePosition: canEditDesign
+      ? handleToggleAbsolutePosition
+      : undefined,
+    tidyUpAvailable: canTidyUp,
+    onAddAutoLayout: canEditDesign ? handleAddAutoLayout : undefined,
     onDisableAutoLayout: canEditDesign ? handleDisableAutoLayout : undefined,
     onApplyLayoutFlow: canEditDesign ? handleApplyLayoutFlow : undefined,
     onInteractionStateChange: handleInteractionStateChange,
@@ -2147,26 +1286,43 @@ export function renderDesignEditorView({
   return (
     <div
       data-design-editor
-      className="relative flex h-full flex-col overflow-hidden bg-[var(--design-editor-canvas-bg)]"
+      className="relative flex h-full flex-col overflow-hidden bg-surface-canvas"
     >
-      {id ? <VisualEditWebMcp getPrompt={visualEditPromptResult} /> : null}
-      {/* ── Render: Builder embed preview ── */}
+      <DesignCommandMenu
+        editorCommands={(quick) =>
+          editorCommands(editor, {
+            quick,
+            alignDisabledReason,
+            changeMode: handleToolbarModeChange,
+            share: firstOutputActionsAvailable ? openShare : undefined,
+          })
+        }
+      />
+      {id ? (
+        <VisualEditWebMcp
+          getPrompt={visualEditPromptResult}
+          isCurrentScreen={(designId, fileId) =>
+            designId === id &&
+            overviewScreens.some((screen) => screen.id === fileId)
+          }
+        />
+      ) : null}
       {isBuilderDesignEmbed && builderPreviewUrl && (
-        <div className="absolute inset-0 z-50 flex flex-col bg-[var(--design-editor-canvas-bg)]">
-          <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border bg-background px-2">
-            <span className="flex-1 truncate text-sm font-medium text-foreground">
+        <div className="absolute inset-0 z-50 flex flex-col bg-surface-canvas">
+          <div className="flex h-10 shrink-0 items-center gap-2 border-b border-line-subtle bg-surface-app px-2">
+            <span className="type-label flex-1 truncate">
               {t("designEditor.designPreview")}
             </span>
-            <Button
+            <IconButton
               variant="ghost"
-              size="icon-sm"
-              className="cursor-pointer"
+              color="gray"
+              aria-label={t("designEditor.close")}
               onClick={() => {
                 getDesignHostChannel().send({ type: "design:close" });
               }}
             >
-              <IconX className="size-4" />
-            </Button>
+              <Cross2Icon />
+            </IconButton>
           </div>
           <iframe
             className="min-h-0 flex-1 border-0"
@@ -2176,47 +1332,7 @@ export function renderDesignEditorView({
           />
         </div>
       )}
-      {/* ── Render: main canvas area ── */}
-      <div
-        className="flex-1 flex overflow-hidden relative"
-        style={topBarVisible ? { paddingTop: TOP_BAR_HEIGHT_PX } : undefined}
-      >
-        {/* ── Render: top bar (canvas + inspector columns) ── */}
-        {topBarVisible ? (
-          <EditorTopBar
-            mode={mode}
-            onModeChange={handleTopBarModeChange}
-            modes={getTopBarModes({
-              showsModes: Boolean(topBarShowsModes),
-              annotateLab,
-            })}
-            leading={interactTopBarSlots?.leading}
-            center={
-              interactTopBarSlots?.center ??
-              (activeUrlScreen ? (
-                <UrlScreenControls
-                  screen={activeUrlScreen}
-                  onReload={handleScreenReload}
-                />
-              ) : null)
-            }
-            zoomControl={
-              topBarControlsVisible
-                ? (interactTopBarSlots?.zoomControl ??
-                  (!responsiveInteractActive
-                    ? renderZoomControl("topbar")
-                    : null))
-                : null
-            }
-            presence={topBarControlsVisible ? presenceControl : null}
-            actions={topBarControlsVisible ? topBarActions : null}
-            leftInset={chromeInsetLeft}
-            narrowLeftInset={
-              leftSidebarVisible ? DESIGN_CHROME_RAIL_WIDTH_PX : 0
-            }
-            inspectorWidth={rightSidebarVisible ? rightSidebarWidth : undefined}
-          />
-        ) : null}
+      <div className="flex-1 flex overflow-hidden relative">
         {renderLeftSidebar({
           editorCore,
           editorHistory,
@@ -2225,10 +1341,8 @@ export function renderDesignEditorView({
           editorCanvasAndScreens,
           editorLiveEditsAndPresence,
           editorContentAndComponents,
-          editorToolsAndVectors,
           editorSelectionAndStyles,
           editorClipboard,
-          editorEditCommands,
           editorModes,
           editorExportAndHandoff,
           editorLayerModels,
@@ -2238,52 +1352,186 @@ export function renderDesignEditorView({
           canApplyPendingVisualEditsWithAgent,
           projectMenu,
           projectTitleControl,
+          saveStatus: chromeControlsVisible ? (
+            <SaveStatusIndicator
+              unsavedChangeCount={unsavedChangeCount}
+              onRetry={retryUnsavedChanges}
+            />
+          ) : null,
           minimalUiToggle,
           leftContentWidth,
           leftSidebarVisible,
+          agentComposerHeader: interactComposerHeader,
         })}
 
-        {/* Interact shows no tools: the running app owns the surface and
-            nothing in it is selectable. The top bar's mode switch (the
-            floating bar's Exit in minimal UI, or Escape) is the way back; only
-            a shell with none of those keeps the switch here. */}
         {!hostOwnsChrome &&
           designBottomToolbarMode === "editor" &&
           design &&
           !questionFlowActive &&
-          !(isMobileViewport && leftSidebarVisible && activeLeftPanel) && (
-            <DesignBottomToolbar
-              mode={mode}
-              drawMode={drawMode}
-              pinMode={pinMode}
-              activeTool={activeTool}
-              hasActiveFile={Boolean(activeFile)}
-              frameToolDraws={frameToolDraws}
-              onFrameToolDrawsChange={setFrameToolDraws}
-              onMove={handleMoveTool}
-              onHand={handleHandTool}
-              onScale={handleScaleTool}
-              onFrame={handleFrameTool}
-              onText={handleTextTool}
-              onShape={handleShapeTool}
-              onMediaFiles={handleDesignMediaFiles}
-              onPen={handlePenTool}
-              onDraw={handleDrawTool}
-              onCommentPin={handlePinToolToggle}
-              canComment={canCommentDesign}
-              onModeChange={handleModeChange}
-              showModeTabs={!topBarVisible && !responsiveInteractActive}
-              annotateEnabled={annotateLab === "on"}
-            />
+          !leftDrawerCoversCanvas && (
+            <div
+              data-design-bottom-toolbar-dock
+              className="pointer-events-none fixed bottom-4 z-[70] flex justify-center px-2 md:px-4"
+              style={{ left: chromeInsetLeft, right: dockedInspectorInset }}
+            >
+              <AskAgentDock
+                onArmImage={handleMoveTool}
+                designId={id}
+                available={
+                  chromeControlsVisible &&
+                  canApplyPendingVisualEditsWithAgent &&
+                  isSignedIn &&
+                  !hostEmbeddedEditor &&
+                  !widgetEmbed &&
+                  !hostChat &&
+                  !isDesignHostChatEmbed()
+                }
+                selectedLayers={editorLayerModels.selectedLayerTargets}
+                onSubmit={(prompt, layers, image) =>
+                  runAskAgentSubmit(
+                    {
+                      designId: id,
+                      designTitle: design.title,
+                      activeFile,
+                      layers,
+                    },
+                    prompt,
+                    image,
+                  )
+                }
+              >
+                {(askAgent) => (
+                  <DesignBottomToolbar
+                    mode={mode}
+                    pinMode={pinMode}
+                    activeTool={activeTool}
+                    hasActiveFile={Boolean(activeFile)}
+                    onFrameToolDrawsChange={setFrameToolDraws}
+                    onMove={announcingToolArmed(handleMoveTool)}
+                    onHand={announcingToolArmed(handleHandTool)}
+                    onFrame={announcingToolArmed(handleFrameTool)}
+                    onText={announcingToolArmed(handleTextTool)}
+                    onPen={announcingToolArmed(handlePenTool)}
+                    onCommentPin={announcingToolArmed(handlePinToolToggle)}
+                    canComment={canCommentDesign}
+                    onCommands={
+                      isSignedIn && !hostEmbeddedEditor && !widgetEmbed
+                        ? openCommandMenu
+                        : undefined
+                    }
+                    imageActive={askAgent.imageActive}
+                    interactControls={interactBrowserControls}
+                    onSelectToEdit={interactCapture.toggleSelect}
+                    selectCaptureDisabledReason={
+                      interactCapture.selectCaptureDisabledReason
+                    }
+                    selectToEditActive={interactCapture.selectActive}
+                    {...(canCommentDesign
+                      ? {
+                          onInteractComment: interactCapture.toggleComment,
+                          interactCommentActive: interactCapture.commentActive,
+                        }
+                      : {})}
+                    {...(canEditDesign
+                      ? {
+                          onCapture: interactCapture.capture,
+                          refreshFrameName: interactCapture.refreshFrameName,
+                        }
+                      : {})}
+                    onModeChange={handleToolbarModeChange}
+                    showModeTabs
+                    zoomControl={toolbarZoomControl}
+                  />
+                )}
+              </AskAgentDock>
+            </div>
           )}
+
+        {!hostOwnsChrome && !questionFlowActive && !bootLoading ? (
+          <DesignToolHintDock
+            left={chromeInsetLeft}
+            right={dockedInspectorInset}
+          >
+            <DesignSpotlightHint
+              session={spotlight.session}
+              followingEmail={followingEmail}
+              inset={{ left: chromeInsetLeft, right: dockedInspectorInset }}
+              onFollow={startFollowing}
+              onStopFollowing={clearFollowing}
+              onStopSpotlight={spotlight.stopSpotlight}
+              onAnswer={spotlight.answer}
+              onAnswerTakeover={spotlight.answerTakeover}
+            />
+            {toolHintTool ? (
+              <DesignToolHint tool={toolHintTool} onDone={toolHintDone} />
+            ) : null}
+            {shouldShowVisualEditApplyHint({
+              editorCore,
+              editorFilesAndSaving,
+              editorExportAndHandoff,
+            }) ? (
+              <VisualEditApplyHint
+                editorCore={editorCore}
+                editorHistory={editorHistory}
+                editorFilesAndSaving={editorFilesAndSaving}
+                editorModes={editorModes}
+                editorExportAndHandoff={editorExportAndHandoff}
+                canApplyPendingVisualEditsWithAgent={
+                  canApplyPendingVisualEditsWithAgent
+                }
+              />
+            ) : null}
+          </DesignToolHintDock>
+        ) : null}
+
+        {mode === "interact" ? (
+          <InteractPinBadges batch={interactBatch} />
+        ) : null}
+        {interactCapture.liveMenu ? (
+          <LiveContextMenu
+            menu={interactCapture.liveMenu}
+            labels={{
+              selectForAgent: t(
+                "designEditor.interactCapture.liveMenu.selectForAgent",
+              ),
+              comment: t("designEditor.interactCapture.liveMenu.comment"),
+              copyToDesign: t(
+                "designEditor.interactCapture.liveMenu.copyToDesign",
+              ),
+            }}
+            canComment={interactCapture.commentAvailable}
+            canCopyToDesign={canEditDesign}
+            onSelectForAgent={interactCapture.pickLiveMenu}
+            onComment={() => {
+              if (!interactCapture.commentActive)
+                interactCapture.toggleComment();
+            }}
+            onCopyToDesign={interactCapture.copyLiveMenuToDesign}
+            onClose={interactCapture.closeLiveMenu}
+          />
+        ) : null}
+        {mode === "interact" && interactCapture.pick ? (
+          <>
+            <InteractPickTag
+              pick={interactCapture.pick}
+              onSelectStep={interactCapture.selectPickStep}
+            />
+            {canEditDesign ? (
+              <InteractSelectionToolbar
+                pick={interactCapture.pick}
+                batch={interactBatch}
+                source={interactPickSource}
+                onEditInDesign={() => handleToolbarModeChange("edit")}
+                onClose={interactCapture.stopSelect}
+              />
+            ) : null}
+          </>
+        ) : null}
 
         {!hostOwnsChrome ? (
           <KeyboardShortcutsDialog
             open={keyboardShortcutsOpen}
             onClose={handleCloseKeyboardShortcuts}
-            unavailableShortcutIds={getUnavailableShortcutIds({
-              annotateEnabled: annotateLab === "on",
-            })}
           />
         ) : null}
 
@@ -2298,11 +1546,13 @@ export function renderDesignEditorView({
           />
         ) : null}
 
-        {/* ── Render: canvas ── */}
         {questionFlowActive ? (
           <div
-            className="relative mx-1 h-full min-w-0 flex-1 overflow-hidden rounded-xl bg-[var(--design-editor-panel-bg)]"
-            style={{ paddingLeft: leftChromeOverlayInset }}
+            className="relative mx-1 h-full min-w-0 flex-1 overflow-hidden rounded-popup bg-surface-app"
+            style={{
+              paddingLeft: leftChromeOverlayInset,
+              paddingRight: dockedInspectorInset,
+            }}
           >
             <QuestionFlow
               questions={pendingQuestions ?? []}
@@ -2342,26 +1592,38 @@ export function renderDesignEditorView({
             editorScreenRendering,
             id,
             design,
-            canApplyPendingVisualEditsWithAgent,
             leftChromeOverlayInset,
             rightSidebarVisible,
             chromeInsetLeft,
-            motionMenu,
+            pendingCounts:
+              pendingChanges.status === "error"
+                ? "unknown"
+                : pendingChanges.status === "ready"
+                  ? pendingChanges.countsByFrame
+                  : undefined,
           })
         )}
 
-        {/* ── Render: right rail ── */}
         {renderRightRail({
           editorCore,
           editorHistory,
           editorContentAndComponents,
           projectTitleControl,
+          projectMenu: hostEmbeddedEditor ? null : projectMenu,
           minimalUiToggle,
-          localPreviewRow,
+          minimalPageSwitcher: minimalUi
+            ? renderMinimalPageSwitcher({
+                editorCore,
+                editorGenerationAndAccess,
+              })
+            : null,
           rightSidebarActions,
-          topBarVisible,
-          interactFloatingBar,
+          urlScreenBar,
           rightSidebarVisible,
+          floatingHeadAllowed: chromeControlsVisible,
+          leftDrawerCoversCanvas,
+          leftInset: chromeInsetLeft,
+          reviewUnreadCount,
           editPanelProps,
         })}
       </div>
@@ -2369,7 +1631,7 @@ export function renderDesignEditorView({
       <DesignFirstOutputNextStep
         key={id}
         outputId={id}
-        actionsAvailable={firstOutputActionsAvailable}
+        actionsAvailable={firstOutputActionsAvailable && !hostChat}
         {...(session && (session.userId ?? session.email)
           ? { userScope: session.userId ?? session.email }
           : {})}
@@ -2394,16 +1656,22 @@ export function renderDesignEditorView({
             }),
           )
         }
-        onShareLink={() =>
-          window.dispatchEvent(
-            new CustomEvent(nextStepShareActionEvent, {
-              detail: { tab: "share" },
-            }),
-          )
-        }
+        onShareLink={openShare}
       />
 
-      {/* ── Render: mobile inspector sheet ── */}
+      {commentsInSheet && editorToolsAndVectors.reviewCommentsPanelProps ? (
+        <MobileCommentsSheet
+          open={commentsPanelOpen && !pinMode}
+          onClose={() => setCommentsPanelOpen(false)}
+          title={t("designEditor.columnHead.comments")}
+        >
+          <ReviewCommentsPanel
+            {...editorToolsAndVectors.reviewCommentsPanelProps}
+            onHide={() => setCommentsPanelOpen(false)}
+          />
+        </MobileCommentsSheet>
+      ) : null}
+
       {renderMobileInspectorSheet({
         editorCore,
         editorHistory,
@@ -2420,7 +1688,6 @@ export function renderDesignEditorView({
         onChange={editorSourceAndSync.handleImportFileChange}
       />
 
-      {/* ── Render: dialogs ── */}
       {renderEditorDialogs({
         editorCore,
         editorHistory,
@@ -2432,20 +1699,26 @@ export function renderDesignEditorView({
         pendingVisualStyleWarningOpen,
       })}
 
-      {/* ── Render: motion dock ── */}
-      {renderMotionDockPanel({
-        editorCore,
-        editorHistory,
-        editorGenerationAndAccess,
-        editorActiveScreenAndGeometry,
-        editorCanvasAndScreens,
-        editorLiveEditsAndPresence,
-        editorContentAndComponents,
-        editorLayerActions,
-        layerSidebarInset: leftSidebarVisible ? DESIGN_CHROME_RAIL_WIDTH_PX : 0,
-      })}
+      {anStudioEnabled ? (
+        <PendingChangesSwitchDialog
+          open={switchTarget !== null}
+          designId={id}
+          count={pendingChanges.changes.length}
+          onStay={() => setSwitchTarget(null)}
+          onDiscard={() => {
+            if (!pendingChanges.dismissAll()) {
+              toast.add({
+                type: "error",
+                title: t("designEditor.build.cannotDismiss"),
+              });
+              return;
+            }
+            leaveForSwitchTarget();
+          }}
+          onBuilt={leaveForSwitchTarget}
+        />
+      ) : null}
 
-      {/* ── Render: prompt popovers ── */}
       {renderPromptPopovers({
         editorCore,
         editorHistory,
@@ -2459,7 +1732,6 @@ export function renderDesignEditorView({
         design,
       })}
 
-      {/* ── Render: node rewrite and localhost dialogs ── */}
       {renderNodeRewriteAndLocalhostDialogs({
         editorFilesAndSaving,
         editorActiveScreenAndGeometry,
@@ -2468,7 +1740,23 @@ export function renderDesignEditorView({
         id,
         activeNodeRewriteProposal,
         addLocalhostScreenConnectionId,
+        currentPageId: editorGenerationAndAccess.currentPageId,
       })}
     </div>
   );
+}
+
+function findLayerPanelNodeName(
+  nodes: readonly LayersPanelNode[],
+  id: string | undefined,
+): string | undefined {
+  if (!id) return undefined;
+  for (const node of nodes) {
+    if (node.id === id) return node.name;
+    const nested = node.children
+      ? findLayerPanelNodeName(node.children, id)
+      : undefined;
+    if (nested) return nested;
+  }
+  return undefined;
 }

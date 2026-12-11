@@ -6,7 +6,11 @@ import { MAX_UPLOAD_BYTES } from "@shared/upload-limits.js";
 import { and, eq, sql, type SQL } from "drizzle-orm";
 
 import { getDb, schema } from "../../server/db/index.js";
-import { queueBuilderMediaCompression } from "../../server/lib/builder-media-compression.js";
+import {
+  noteCompressedCopyRewritten,
+  queueBuilderMediaCompression,
+} from "../../server/lib/builder-media-compression.js";
+import { allowsLegacyS3ObjectForPersistedMedia } from "../../server/lib/media-storage-provenance.js";
 import {
   deleteRecordingMediaObjects,
   deleteSupersededHostedMedia,
@@ -16,7 +20,10 @@ import {
   isMissingMediaFacts,
 } from "../../server/lib/recording-media-facts.js";
 import { ownerEmailMatches } from "../../server/lib/recordings.js";
-import { fetchS3ObjectByUrl } from "../../server/lib/s3-upload-provider.js";
+import {
+  fetchS3ObjectByUrl,
+  isUrlInS3Storage,
+} from "../../server/lib/s3-upload-provider.js";
 import { clearSeekableRepairPending } from "../../server/lib/seekable-media-state.js";
 import { uploadRecordingMedia } from "../../server/lib/upload-recording-media.js";
 import {
@@ -26,9 +33,15 @@ import {
   type VideoFormat,
 } from "../../server/lib/video-remux.js";
 import { isLoomRecordingSource } from "../../shared/loom.js";
+import { isMotionCaptureMetadataJson } from "../../shared/recording-capture.js";
 import { isYouTubeEmbedBackedRecording } from "../../shared/youtube.js";
+import {
+  readResponseBytesWithLimit,
+  VideoDownloadTooLargeError,
+} from "./video-download-limits.js";
 
 const PROVIDER_FETCH_TIMEOUT_MS = 60_000;
+const PROVIDER_FETCH_MIN_BYTES_PER_MINUTE = 1024 * 1024;
 
 export type EnsureSeekableStatus =
   | "optimized"
@@ -39,6 +52,7 @@ export type EnsureSeekableStatus =
   | "skipped-too-large"
   | "skipped-fetch-failed"
   | "skipped-normalize-failed"
+  | "skipped-authoritative-source"
   | "skipped-upload-failed"
   | "not-found";
 
@@ -90,54 +104,107 @@ export async function fetchProviderBytes(
   options: {
     recordingId?: string;
     storageMode?: "own" | "hosted" | null;
-    /** Refuse anything larger than this; defaults to the upload limit. */
+    allowLegacyObjectKey?: boolean;
     maxBytes?: number;
   } = {},
 ): Promise<
   | { ok: true; bytes: Uint8Array }
   | { ok: false; reason: "skipped-fetch-failed" | "skipped-too-large" }
 > {
-  const controller = new AbortController();
-  const timeout = setTimeout(
-    () => controller.abort(),
-    PROVIDER_FETCH_TIMEOUT_MS,
-  );
-  try {
-    const res =
-      options.storageMode === "hosted"
-        ? options.recordingId
-          ? await fetchS3ObjectByUrl(videoUrl, {
-              recordingId: options.recordingId,
-              storageMode: "hosted",
-              timeoutMs: PROVIDER_FETCH_TIMEOUT_MS,
-            })
-          : null
-        : await fetch(videoUrl, { signal: controller.signal });
-    if (!res) return { ok: false, reason: "skipped-fetch-failed" };
-    if (!res.ok) {
+  const hosted = options.storageMode === "hosted";
+  let res: Response | null = null;
+  if (options.recordingId) {
+    try {
+      res = await fetchS3ObjectByUrl(videoUrl, {
+        recordingId: options.recordingId,
+        storageMode: hosted ? "hosted" : "own",
+        timeoutMs: PROVIDER_FETCH_TIMEOUT_MS,
+        ...(options.allowLegacyObjectKey && !hosted
+          ? { allowLegacyObjectKey: true }
+          : {}),
+      });
+    } catch (err) {
+      console.warn("[ensure-seekable-video] signed storage read failed", {
+        recordingId: options.recordingId,
+        storageMode: hosted ? "hosted" : "own",
+        error: err instanceof Error ? err.message : String(err),
+      });
+      if (hosted) return { ok: false, reason: "skipped-fetch-failed" };
+    }
+    if (res && !res.ok) {
+      console.warn("[ensure-seekable-video] signed storage read refused", {
+        recordingId: options.recordingId,
+        storageMode: hosted ? "hosted" : "own",
+        status: res.status,
+      });
       await res.body?.cancel().catch(() => {});
-      return { ok: false, reason: "skipped-fetch-failed" };
+      if (hosted) return { ok: false, reason: "skipped-fetch-failed" };
+      res = null;
+    } else if (res === null && !hosted) {
+      let inBucket: boolean | null;
+      try {
+        inBucket = await isUrlInS3Storage(videoUrl, { storageMode: "own" });
+      } catch (err) {
+        console.warn(
+          "[ensure-seekable-video] could not tell whether the stored URL is in the bucket",
+          {
+            recordingId: options.recordingId,
+            error: err instanceof Error ? err.message : String(err),
+          },
+        );
+        return { ok: false, reason: "skipped-fetch-failed" };
+      }
+      if (inBucket) {
+        console.warn(
+          "[ensure-seekable-video] not reading an in-bucket object the signed reader did not serve",
+          {
+            recordingId: options.recordingId,
+          },
+        );
+        return { ok: false, reason: "skipped-fetch-failed" };
+      }
+    }
+  }
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  let phase = "stored URL fetch";
+  try {
+    if (!res) {
+      if (hosted) return { ok: false, reason: "skipped-fetch-failed" };
+      const controller = new AbortController();
+      timeout = setTimeout(() => controller.abort(), PROVIDER_FETCH_TIMEOUT_MS);
+      res = await fetch(videoUrl, { signal: controller.signal });
+      clearTimeout(timeout);
+      timeout = undefined;
+      if (!res.ok) {
+        await res.body?.cancel().catch(() => {});
+        return { ok: false, reason: "skipped-fetch-failed" };
+      }
     }
 
-    const declaredLength = Number(res.headers.get("content-length") ?? "0");
-    const maxBytes = options.maxBytes ?? MAX_UPLOAD_BYTES;
-    if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
-      await res.body?.cancel().catch(() => {});
+    phase = "body read";
+    const buf = await readResponseBytesWithLimit(
+      res,
+      options.maxBytes ?? MAX_UPLOAD_BYTES,
+      {
+        idleMs: PROVIDER_FETCH_TIMEOUT_MS,
+        minBytesPerIdleWindow: PROVIDER_FETCH_MIN_BYTES_PER_MINUTE,
+      },
+    );
+    if (buf.byteLength === 0)
+      return { ok: false, reason: "skipped-fetch-failed" };
+    return { ok: true, bytes: buf };
+  } catch (err) {
+    if (err instanceof VideoDownloadTooLargeError) {
       return { ok: false, reason: "skipped-too-large" };
     }
-
-    // The declared length can be missing or wrong, so the limit is also
-    // enforced while the body streams in: an oversized file stops downloading
-    // before it fills memory.
-    const read = await readBodyWithinLimit(res.body, maxBytes);
-    if (!read.ok) return { ok: false, reason: "skipped-too-large" };
-    if (read.bytes.byteLength === 0)
-      return { ok: false, reason: "skipped-fetch-failed" };
-    return { ok: true, bytes: read.bytes };
-  } catch {
+    console.warn("[ensure-seekable-video] media read failed", {
+      recordingId: options.recordingId,
+      phase,
+      error: err instanceof Error ? err.message : String(err),
+    });
     return { ok: false, reason: "skipped-fetch-failed" };
   } finally {
-    clearTimeout(timeout);
+    if (timeout) clearTimeout(timeout);
   }
 }
 
@@ -233,6 +300,8 @@ async function ensureRecordingSeekableInternal(params: {
       height: schema.recordings.height,
       hasAudio: schema.recordings.hasAudio,
       mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
+      editsJson: schema.recordings.editsJson,
+      captureMetadataJson: schema.recordings.captureMetadataJson,
     })
     .from(schema.recordings)
     .where(
@@ -253,6 +322,17 @@ async function ensureRecordingSeekableInternal(params: {
   }
   if (!rec.videoUrl) {
     return { recordingId, status: "skipped-no-media", changed: false };
+  }
+  const preservesSource = isMotionCaptureMetadataJson(rec.captureMetadataJson);
+  if (normalizeTimeline && preservesSource) {
+    return {
+      recordingId,
+      status: "skipped-authoritative-source",
+      changed: false,
+      videoUrl: rec.videoUrl,
+      detail:
+        "Timeline normalization was skipped because this motion capture's source timestamps are authoritative evidence.",
+    };
   }
   if (!isRemoteProviderUrl(rec.videoUrl)) {
     return {
@@ -279,6 +359,11 @@ async function ensureRecordingSeekableInternal(params: {
   const fetched = await fetchProviderBytes(rec.videoUrl, {
     recordingId,
     storageMode: rec.storageMode,
+    allowLegacyObjectKey: allowsLegacyS3ObjectForPersistedMedia({
+      requestedUrl: rec.videoUrl,
+      persistedUrl: rec.videoUrl,
+      editsJson: rec.editsJson,
+    }),
   });
   if (!fetched.ok) {
     return { recordingId, status: fetched.reason, changed: false };
@@ -293,6 +378,7 @@ async function ensureRecordingSeekableInternal(params: {
     : await makeSeekable({
         mediaBytes: fetched.bytes,
         videoFormat,
+        ...(preservesSource ? { preserveTimestamps: true } : {}),
       });
   const outputFormat: VideoFormat = normalizeTimeline ? "mp4" : videoFormat;
 
@@ -423,9 +509,28 @@ async function ensureRecordingSeekableInternal(params: {
       replacementUrl: upload.url,
     });
   }
+  await noteCompressedCopyRewritten({
+    recordingId,
+    ownerEmail,
+    fromUrl: rec.videoUrl,
+    toUrl: upload.url,
+  }).catch((err) => {
+    console.warn("[ensure-seekable-video] compression record update failed", {
+      recordingId,
+      error: err instanceof Error ? err.message : String(err),
+    });
+  });
   await markRecordingSeekable(recordingId, upload.url);
   await writeAppState("refresh-signal", { ts: Date.now() });
 
+  if (preservesSource) {
+    return {
+      recordingId,
+      status: "optimized",
+      changed: true,
+      videoUrl: upload.url,
+    };
+  }
   void queueBuilderMediaCompression({
     recordingId,
     ownerEmail,
@@ -466,35 +571,4 @@ export async function ensureRecordingSeekable(params: {
     });
   }
   return result;
-}
-
-/**
- * Read a response body, giving up as soon as it passes `maxBytes`. The stream
- * is cancelled at that point, so the rest is never downloaded.
- */
-export async function readBodyWithinLimit(
-  body: ReadableStream<Uint8Array> | null,
-  maxBytes: number,
-): Promise<{ ok: true; bytes: Uint8Array } | { ok: false }> {
-  if (!body) return { ok: true, bytes: new Uint8Array(0) };
-  const reader = body.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > maxBytes) {
-      await reader.cancel().catch(() => {});
-      return { ok: false };
-    }
-    chunks.push(value);
-  }
-  const bytes = new Uint8Array(total);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return { ok: true, bytes };
 }

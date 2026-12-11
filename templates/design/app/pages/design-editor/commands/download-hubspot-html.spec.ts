@@ -24,7 +24,12 @@ vi.mock("@agent-native/core/client/hooks", () => ({
       ? error.actionMessage
       : undefined,
 }));
-vi.mock("sonner", () => ({ toast }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 beforeEach(() => {
   vi.clearAllMocks();

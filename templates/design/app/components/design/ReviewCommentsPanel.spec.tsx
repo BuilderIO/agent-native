@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import type { ReviewComment } from "@agent-native/core/review";
 import type { ReviewThread } from "@agent-native/toolkit/app/review";
-import { act } from "react";
+import { act, cloneElement, createContext, useContext } from "react";
 import type {
   ButtonHTMLAttributes,
   InputHTMLAttributes,
+  ReactElement,
   ReactNode,
 } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -12,6 +13,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  notificationMutate: vi.fn(),
+  notificationMode: "all" as string,
   unreadMutate: vi.fn(),
   bulkUnreadMutate: vi.fn(),
   reviewState: {
@@ -27,6 +30,29 @@ const mocks = vi.hoisted(() => ({
     isLoading: false,
     isError: false,
   },
+}));
+
+vi.mock("@/hooks/use-view-settings", async () => {
+  const { useState } = await import("react");
+  return {
+    useViewSettings: () => {
+      const [showResolvedComments, setShowResolvedComments] = useState(false);
+      return {
+        settings: { showResolvedComments },
+        update: (patch: { showResolvedComments?: boolean }) => {
+          if (patch.showResolvedComments !== undefined) {
+            setShowResolvedComments(patch.showResolvedComments);
+          }
+        },
+        toggle: vi.fn(),
+      };
+    },
+  };
+});
+
+vi.mock("@agent-native/core/client/hooks", () => ({
+  useActionQuery: () => ({ data: { mode: mocks.notificationMode } }),
+  useActionMutation: () => ({ mutate: mocks.notificationMutate }),
 }));
 
 vi.mock("@agent-native/core/client/review", () => ({
@@ -50,44 +76,108 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   }),
 }));
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => {
+  const passButton = ({
     children,
-    asChild,
+    variant: _variant,
+    color: _color,
+    size: _size,
     ...props
-  }: ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean }) =>
-    asChild ? (
-      <>{children}</>
-    ) : (
-      <button type="button" {...props}>
-        {children}
-      </button>
-    ),
-}));
+  }: ButtonHTMLAttributes<HTMLButtonElement> & Record<string, unknown>) => (
+    <button type="button" {...props}>
+      {children}
+    </button>
+  );
+  return {
+    IconButton: passButton,
+    ButtonLink: ({
+      children,
+      href,
+    }: {
+      children?: ReactNode;
+      href: string;
+    }) => <a href={href}>{children}</a>,
+  };
+});
 
-vi.mock("@/components/ui/input", () => ({
-  Input: (props: InputHTMLAttributes<HTMLInputElement> & { size?: string }) => (
-    <input {...props} size={undefined} />
+vi.mock("@agent-native/toolkit/ui/base-ui/input", () => ({
+  Input: ({
+    children,
+    size: _size,
+    ...props
+  }: InputHTMLAttributes<HTMLInputElement> & { size?: string }) => (
+    <>
+      <input {...props} />
+      {children}
+    </>
   ),
+  InputSlot: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
 
-vi.mock("@/components/ui/skeleton", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/skeleton", () => ({
   Skeleton: () => <span data-skeleton="" />,
 }));
 
-vi.mock("@/components/ui/dropdown-menu", () => {
+const RadioGroupContext = createContext<{
+  value?: string | undefined;
+  onValueChange?: ((value: string) => void) | undefined;
+}>({});
+
+function MockRadioItem({
+  children,
+  value,
+  disabled,
+}: {
+  children?: ReactNode;
+  value: string;
+  disabled?: boolean;
+}) {
+  const group = useContext(RadioGroupContext);
+  return (
+    <button
+      type="button"
+      role="menuitemradio"
+      aria-checked={group.value === value}
+      disabled={disabled}
+      onClick={() => group.onValueChange?.(value)}
+    >
+      {children}
+    </button>
+  );
+}
+
+vi.mock("@agent-native/toolkit/ui/base-ui/menu", () => {
   const passthrough = ({ children }: { children?: ReactNode }) => (
     <>{children}</>
   );
   return {
-    DropdownMenu: passthrough,
-    DropdownMenuTrigger: passthrough,
-    DropdownMenuContent: passthrough,
-    DropdownMenuLabel: passthrough,
-    DropdownMenuRadioGroup: passthrough,
-    DropdownMenuRadioItem: passthrough,
-    DropdownMenuSeparator: () => null,
-    DropdownMenuCheckboxItem: ({
+    Menu: passthrough,
+    MenuTrigger: ({
+      render,
+      children,
+    }: {
+      render: ReactElement<Record<string, unknown>>;
+      children?: ReactNode;
+    }) => cloneElement(render, undefined, children),
+    MenuPopup: passthrough,
+    MenuGroupLabel: passthrough,
+    MenuShortcut: passthrough,
+    MenuRadioGroup: ({
+      children,
+      value,
+      onValueChange,
+    }: {
+      children?: ReactNode;
+      value?: string;
+      onValueChange?: (value: string) => void;
+    }) => (
+      <RadioGroupContext.Provider value={{ value, onValueChange }}>
+        {children}
+      </RadioGroupContext.Provider>
+    ),
+    MenuRadioItem: MockRadioItem,
+    MenuSeparator: () => null,
+    MenuCheckboxItem: ({
       children,
       checked,
       onCheckedChange,
@@ -108,14 +198,21 @@ vi.mock("@/components/ui/dropdown-menu", () => {
         {children}
       </button>
     ),
-    DropdownMenuItem: ({
+    MenuItem: ({
       children,
-      onSelect,
+      onClick,
+      disabled,
     }: {
       children?: ReactNode;
-      onSelect?: () => void;
+      onClick?: () => void;
+      disabled?: boolean;
     }) => (
-      <button type="button" role="menuitem" onClick={() => onSelect?.()}>
+      <button
+        type="button"
+        role="menuitem"
+        disabled={disabled}
+        onClick={() => onClick?.()}
+      >
         {children}
       </button>
     ),
@@ -125,7 +222,6 @@ vi.mock("@/components/ui/dropdown-menu", () => {
 import {
   compareReviewThreads,
   getUnreadReviewThreadIds,
-  groupReviewThreadsByScreen,
   ReviewCommentsPanel,
   type ReviewCommentsPanelProps,
 } from "./ReviewCommentsPanel";
@@ -236,17 +332,6 @@ function rowIds(container: HTMLElement): string[] {
   );
 }
 
-// Each group is named by the heading it points at, not by an aria-label.
-// A group with no label yields `undefined`, which fails the equality check.
-function groupNames(container: HTMLElement): Array<string | null | undefined> {
-  return [...container.querySelectorAll("[role=group]")].map((group) => {
-    const headingId = group.getAttribute("aria-labelledby");
-    return headingId
-      ? document.getElementById(headingId)?.textContent
-      : undefined;
-  });
-}
-
 function typeInSearch(input: HTMLInputElement, value: string) {
   act(() => {
     // React tracks the value through its own setter, so write through the
@@ -269,7 +354,7 @@ function clickButton(container: HTMLElement, selector: string) {
 function clickMenuItem(container: HTMLElement, label: string) {
   const item = [
     ...container.querySelectorAll<HTMLElement>(
-      "[role=menuitemcheckbox], [role=menuitem]",
+      "[role=menuitemcheckbox], [role=menuitem], [role=menuitemradio]",
     ),
   ].find((candidate) => candidate.textContent === label);
   if (!item) throw new Error(`Missing menu item ${label}`);
@@ -278,6 +363,8 @@ function clickMenuItem(container: HTMLElement, label: string) {
 
 describe("ReviewCommentsPanel", () => {
   beforeEach(() => {
+    mocks.notificationMutate.mockReset();
+    mocks.notificationMode = "all";
     mocks.unreadMutate.mockReset();
     mocks.bulkUnreadMutate.mockReset();
     mocks.reviewState.isLoading = false;
@@ -307,52 +394,16 @@ describe("ReviewCommentsPanel", () => {
     ]);
   });
 
-  it("groups rows by screen in canvas order, board last, and shows routes only for localhost screens", () => {
-    const container = renderPanel({
-      screens: [
-        { id: "screen-2", name: "Screen 2", route: null },
-        { id: "screen-1", name: "Screen 1", route: "/home" },
-      ],
-    });
-
-    expect(groupNames(container)).toEqual([
-      "Screen 2",
-      "Screen 1",
-      "review.boardGroup",
-    ]);
-    const groups = [...container.querySelectorAll("[role=group]")];
-    const screen1 = groups[1];
-    expect(
-      screen1?.querySelector("span.text-muted-foreground")?.textContent,
-    ).toBe("/home");
-    expect(groups[0]?.textContent).toContain("Screen 2");
-    expect(groups[0]?.textContent).not.toContain("/home");
-    expect(groups[2]?.textContent).toContain("Board wide question");
-  });
-
-  it("sends threads with an unknown target to the board group", () => {
-    setComments([
-      makeRoot("t-gone", { targetId: "deleted-screen", body: "Stale target" }),
-    ]);
+  // oracle-change: the panel is a flat thread list now; grouping, search, filter menu, mark-all-read and New thread tests went with those controls
+  it("names the page on each row's meta line and leaves board threads unnamed", () => {
     const container = renderPanel();
 
-    expect(groupNames(container)).toEqual(["review.boardGroup"]);
-    expect(rowIds(container)).toEqual(["t-gone"]);
-  });
-
-  it("names each group with an h3 heading and lists its rows as list items", () => {
-    const container = renderPanel();
-
-    const groups = [...container.querySelectorAll<HTMLElement>("[role=group]")];
-    expect(groups).toHaveLength(3);
-    for (const group of groups) {
-      const headingId = group.getAttribute("aria-labelledby");
-      expect(headingId).toBeTruthy();
-      expect(document.getElementById(headingId ?? "")?.tagName).toBe("H3");
-      expect(
-        group.querySelector("ul > li > [data-review-thread-row]"),
-      ).not.toBeNull();
-    }
+    const row = (id: string) =>
+      container.querySelector<HTMLElement>(`[data-review-thread-id="${id}"]`);
+    expect(row("t-hero")?.textContent).toContain("Screen 1");
+    expect(row("t-docs")?.textContent).toContain("Screen 2");
+    expect(row("t-board")?.textContent).not.toContain("Screen");
+    expect(container.querySelector("[aria-labelledby]")).toBeNull();
     expect(
       container.querySelectorAll("ul > li > [data-review-thread-row]"),
     ).toHaveLength(4);
@@ -364,7 +415,6 @@ describe("ReviewCommentsPanel", () => {
       "review.threadsCount:4",
     );
 
-    clickButton(container, '[aria-label="review.search"]');
     const input = container.querySelector<HTMLInputElement>("input");
     if (!input) throw new Error("Missing search input");
     typeInSearch(input, "hero");
@@ -404,81 +454,66 @@ describe("ReviewCommentsPanel", () => {
     expect(openRow?.classList.contains("opacity-60")).toBe(false);
   });
 
-  it("filters rows by the search input and restores them on Escape", () => {
+  it("filters rows by the search input and shows no find shortcut", () => {
     const container = renderPanel();
 
-    clickButton(container, '[aria-label="review.search"]');
     const input = container.querySelector<HTMLInputElement>("input");
     if (!input) throw new Error("Missing search input");
     typeInSearch(input, "hero");
     expect(rowIds(container)).toEqual(["t-hero"]);
-    expect(container.textContent).toContain("review.threadsCount:1");
+    expect(container.textContent).not.toContain("⌘F");
 
-    act(() => {
-      input.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-      );
-    });
-    expect(container.querySelector("input")).toBeNull();
+    typeInSearch(input, "");
     expect(rowIds(container)).toHaveLength(4);
   });
 
-  it("returns focus to the search toggle when Escape closes search", () => {
+  it("leaves the find shortcut to the app's global search", () => {
     const container = renderPanel();
-    const toggle = container.querySelector<HTMLButtonElement>(
-      '[aria-label="review.search"]',
-    );
-
-    clickButton(container, '[aria-label="review.search"]');
     const input = container.querySelector<HTMLInputElement>("input");
-    expect(input).not.toBeNull();
-    expect(document.activeElement).toBe(input);
 
     act(() => {
-      input?.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      container.querySelector("[data-review-comments-panel]")?.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "f",
+          metaKey: true,
+          bubbles: true,
+        }),
       );
     });
 
-    expect(container.querySelector("input")).toBeNull();
-    expect(toggle?.getAttribute("aria-pressed")).toBe("false");
-    expect(document.activeElement).toBe(toggle);
+    expect(document.activeElement).not.toBe(input);
   });
 
-  it("marks the Filter button and names it as applied only while a filter is on", () => {
+  it("keeps the Filter button plain while a filter is on", () => {
     const container = renderPanel();
-    const idle = container.querySelector<HTMLElement>(
-      '[aria-label="review.filter"]',
-    );
-    expect(idle?.querySelector('span[aria-hidden="true"]')).toBeNull();
-    expect(
-      container.querySelector(
-        '[aria-label="review.filter, review.filtersActive"]',
-      ),
-    ).toBeNull();
-
     clickButton(container, '[aria-label="review.filter"]');
     clickMenuItem(container, "review.showResolved");
 
-    const active = container.querySelector<HTMLElement>(
-      '[aria-label="review.filter, review.filtersActive"]',
+    const button = container.querySelector<HTMLElement>(
+      '[aria-label="review.filter"]',
     );
-    expect(
-      active?.querySelector('span[aria-hidden="true"].bg-primary'),
-    ).not.toBeNull();
+    expect(button?.querySelector('span[aria-hidden="true"]')).toBeNull();
+  });
 
-    clickMenuItem(container, "review.showResolved");
+  it("offers only the sort and filter items the design shows", () => {
+    const container = renderPanel();
+    const labels = [
+      ...container.querySelectorAll(
+        "[role=menuitemradio], [role=menuitemcheckbox]",
+      ),
+    ].map((item) => item.textContent);
 
-    expect(
-      container.querySelector(
-        '[aria-label="review.filter, review.filtersActive"]',
-      ),
-    ).toBeNull();
-    expect(
-      container.querySelector(
-        '[aria-label="review.filter"] span[aria-hidden="true"]',
-      ),
-    ).toBeNull();
+    expect(labels).toEqual([
+      "review.sortByDate",
+      "review.sortByUnread",
+      "review.showResolved",
+      "review.onlyYours",
+      "review.currentPage",
+      "review.selectedLayer",
+      "review.notificationsAll",
+      "review.notificationsMentions",
+      "review.notificationsNone",
+    ]);
   });
 
   it("calls the focus handler with the thread when a row is clicked", () => {
@@ -499,12 +534,12 @@ describe("ReviewCommentsPanel", () => {
     const active = container.querySelector<HTMLElement>(
       '[data-review-thread-id="t-copy"]',
     );
-    expect(active?.classList.contains("bg-secondary")).toBe(true);
+    expect(active?.hasAttribute("data-selected")).toBe(true);
     expect(active?.getAttribute("aria-current")).toBe("true");
     const other = container.querySelector<HTMLElement>(
       '[data-review-thread-id="t-hero"]',
     );
-    expect(other?.classList.contains("bg-secondary")).toBe(false);
+    expect(other?.hasAttribute("data-selected")).toBe(false);
     expect(other?.getAttribute("aria-current")).toBeNull();
   });
 
@@ -526,7 +561,6 @@ describe("ReviewCommentsPanel", () => {
     setComments(FIXTURE, ["t-hero", "t-docs"]);
     const container = renderPanel();
 
-    clickButton(container, '[aria-label="review.filter"]');
     clickMenuItem(container, "review.markAllRead");
 
     expect(mocks.bulkUnreadMutate).toHaveBeenCalledTimes(1);
@@ -542,39 +576,41 @@ describe("ReviewCommentsPanel", () => {
     expect(mocks.unreadMutate).not.toHaveBeenCalled();
   });
 
-  it("hides mark-all-read when nothing is unread", () => {
+  it("disables mark-all-read when nothing is unread", () => {
     const container = renderPanel();
 
-    clickButton(container, '[aria-label="review.filter"]');
-
-    expect(container.textContent).not.toContain("review.markAllRead");
+    const item = [
+      ...container.querySelectorAll<HTMLButtonElement>("[role=menuitem]"),
+    ].find((candidate) => candidate.textContent === "review.markAllRead");
+    expect(item?.disabled).toBe(true);
   });
 
-  it("only shows the New thread button when the caller can start a thread", () => {
-    const withoutHandler = renderPanel();
-    expect(
-      withoutHandler.querySelector('[aria-label="review.newThread"]'),
-    ).toBeNull();
+  it("only offers Hide comments when the caller can use it", () => {
+    const bare = renderPanel();
+    expect(bare.textContent).not.toContain("canvasMenu.toggleCommentsHide");
     act(() => mounted?.root.unmount());
     mounted?.container.remove();
     mounted = null;
 
-    const onNewThread = vi.fn();
-    const container = renderPanel({ onNewThread });
-    clickButton(container, '[aria-label="review.newThread"]');
-    expect(onNewThread).toHaveBeenCalledTimes(1);
+    const onHide = vi.fn();
+    const container = renderPanel({ onHide });
+    clickMenuItem(container, "canvasMenu.toggleCommentsHide");
+    expect(onHide).toHaveBeenCalledTimes(1);
   });
 
-  it("disables New thread for a viewer who cannot comment", () => {
-    const container = renderPanel({
-      canComment: false,
-      onNewThread: vi.fn(),
-    });
+  it("shows the saved comment notification mode and saves a change", () => {
+    mocks.notificationMode = "mentions";
+    const container = renderPanel({ currentUserEmail: "me@example.com" });
 
-    const button = container.querySelector<HTMLButtonElement>(
-      '[aria-label="review.newThread"]',
+    const checked = [
+      ...container.querySelectorAll<HTMLElement>("[role=menuitemradio]"),
+    ].filter((item) => item.getAttribute("aria-checked") === "true");
+    expect(checked.map((item) => item.textContent)).toContain(
+      "review.notificationsMentions",
     );
-    expect(button?.disabled).toBe(true);
+
+    clickMenuItem(container, "review.notificationsNone");
+    expect(mocks.notificationMutate).toHaveBeenCalledWith({ mode: "none" });
   });
 
   it("shows the empty state when there are no threads", () => {
@@ -688,22 +724,5 @@ describe("ReviewCommentsPanel", () => {
         preferences,
       ),
     ).toBeGreaterThan(0);
-  });
-
-  it("groups pure thread lists without dropping board threads", () => {
-    const groups = groupReviewThreadsByScreen(
-      [
-        makeThread(makeRoot("a", { targetId: "screen-2" })),
-        makeThread(makeRoot("b", { targetId: null })),
-        makeThread(makeRoot("c", { targetId: "screen-1" })),
-      ],
-      SCREENS,
-    );
-
-    expect(groups.map((group) => group.screen?.id ?? null)).toEqual([
-      "screen-1",
-      "screen-2",
-      null,
-    ]);
   });
 });

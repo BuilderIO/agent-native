@@ -85,8 +85,9 @@ export function groupIntegrationsByCategory(
 
 export function matchesIntegrationQuery(
   integration: DefaultMcpIntegration,
-  normalizedQuery: string,
+  query: string,
 ): boolean {
+  const normalizedQuery = query.trim().toLowerCase();
   if (!normalizedQuery) return true;
   return [
     integration.name,

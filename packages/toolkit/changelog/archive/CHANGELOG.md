@@ -1,3 +1,197 @@
+## 0.19.0
+
+### Minor Changes
+
+- a1869cc: Render the shared authentication surface with hydratable React and reuse its marketing composition for SSR app entry pages.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
+- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
+- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
+- 03711a6: Keep app launch loaders animated across remounts, randomize their labels, and smoothly resize the centered label.
+
+## 0.18.0
+
+### Minor Changes
+
+- 163dd55: Add a shared font family picker for design and editor toolbars.
+
+### Patch Changes
+
+- 844fa10: Show the AI initials in collaborator presence avatars and expose the editing status on hover.
+- 4af2889: Use the cube loader for app shells and agent activity, with long-running hints delayed to five minutes.
+- Release all public npm packages with a patch version bump.
+- dcc9f89: Remove the separate AI editing pill so the agent presence circle carries the status tooltip.
+- 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
+
+## 0.17.6
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.17.5
+
+### Patch Changes
+
+- ac1ecfc: Keep slash-prefixed prompts when no command handler is available.
+- Release all public npm packages with a patch version bump.
+- 5a12f71: Use opaque white and soft-gray checkerboards for transparency.
+- d2b314b: Keep uploaded files and pasted text visible in chat history without importing new-deck references.
+- 5c96078: Use soft-gray checkerboards for transparency in shared visual color controls.
+
+## 0.17.4
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.17.3
+
+### Patch Changes
+
+- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
+- Release all public npm packages with a patch version bump.
+
+## 0.17.2
+
+### Patch Changes
+
+- 65a3b88: Keep shared feedback controls clear of the environment badge and editor chrome.
+- Release all public npm packages with a patch version bump.
+
+## 0.17.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.17.0
+
+### Minor Changes
+
+- cf473dc: Allow mention providers to show custom text or images with optional background
+  colors, or to omit leading media, while preserving the existing icon fallback.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.16.16
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.16.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.16.14
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.16.13
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.16.12
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.16.11
+
+### Patch Changes
+
+- 6c2e431: Show a terminal raw-source error when a persisted registry block cannot hydrate instead of leaving it indefinitely loading.
+- af1b3bb: Stop silently dropping a collaborator's edits. A client that was not the reconcile lead never marked itself seeded, so its own changes were never written back
+  to SQL — they survived in the shared CRDT while a peer stayed connected and disappeared when that peer left. Read-only viewers were also counted in the lead
+  election, so a viewer could win it and then apply nothing at all, leaving a session where every editor's work was dropped.
+- c595519: Adds a shared `afterBodyPointerUnlock` helper (`@agent-native/toolkit/ui/pointer-lock`) that defers opening a follow-up Dialog/Sheet/AlertDialog until `document.body.style.pointerEvents` is confirmed unlocked, avoiding the Radix dismissable-layer race where a new modal mounts before a closing one (with a nested Select) finishes unregistering and leaves the page permanently unclickable.
+- 9735e4d: Fix the desktop agent picker readiness, tooltip stacking, and terminal mode control.
+- 15b86eb: `VisualScrubInput` keeps focus on Enter instead of blurring and selects the
+  committed value so editing can continue in the field. Blurring handed the next
+  keystroke to whatever global shortcut owned that key, so typing a value and
+  continuing to type could fire a canvas command (a zoom jump, in the report that
+  found this) while the user believed they were still editing the field.
+
+## 0.16.10
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.16.9
+
+### Patch Changes
+
+- 10de7b9: Remove unused imports and unreachable declarations. Dispatch drops unused
+  imports from its layout, transactional email pages, and MCP gateway;
+  creative-context drops unused type imports and an unread `headingStyle`;
+  recap-cli drops the `node:os` import and two unread locals; skills drops the
+  unreferenced `maybeUpdateInstructions` helper; toolkit drops unused imports and
+  an unread `REALTIME_VOICE_REQUEST_SOURCE`. No runtime behavior changes.
+  `eslint/no-unused-vars` is now an oxlint error instead of a warning, so CI
+  blocks new ones.
+
+## 0.16.8
+
+### Patch Changes
+
+- 60b7e74: Pin Tiptap bubble-menu and floating-menu to 3.30.1 so npm no longer warns on optional peer mismatches when installing the CLI.
+
+## 0.16.7
+
+### Patch Changes
+
+- fc85cb2: Allow external prompt handoffs to insert text through the shared composer without publishing a runtime message update.
+
+## 0.16.6
+
+### Patch Changes
+
+- a2f21dc: Fix `ActionButton` and `IconButton` (from `@agent-native/toolkit/design-system`) not forwarding a native `ref`, which broke every Radix `asChild` trigger built on them — popovers, tooltips, dropdown menus, and dialogs positioned relative to the button would render off-screen (`transform: translate(0px, -200%)`) because Radix's `Slot` had no DOM node to measure. `ActionButton`/`IconButton` are now wrapped in `forwardRef`, and the forwarded ref is merged with the existing `elementRef` prop so both resolve to the same DOM node — existing consumers that pass `elementRef` explicitly are unaffected.
+
+  Also fix `IconButton` dropping a native `onClick`. `IconButtonProps` did not
+  declare `onClick` and the default adapter spread incoming props before setting
+  its own handler, so a Radix `asChild` trigger built on `IconButton` — popover,
+  dropdown menu, dialog — never opened at all. `IconButton` now merges `onClick`
+  with `onPress` the same way `ActionButton` already did.
+
+## 0.16.5
+
+### Patch Changes
+
+- 0b57293: Fix `ActionButton` and `IconButton` (from `@agent-native/toolkit/design-system`) not forwarding a native `ref`, which broke every Radix `asChild` trigger built on them — popovers, tooltips, dropdown menus, and dialogs positioned relative to the button would render off-screen (`transform: translate(0px, -200%)`) because Radix's `Slot` had no DOM node to measure. `ActionButton`/`IconButton` are now wrapped in `forwardRef`, and the forwarded ref is merged with the existing `elementRef` prop so both resolve to the same DOM node — existing consumers that pass `elementRef` explicitly are unaffected.
+
+  Also fix `IconButton` dropping a native `onClick`. `IconButtonProps` did not
+  declare `onClick` and the default adapter spread incoming props before setting
+  its own handler, so a Radix `asChild` trigger built on `IconButton` — popover,
+  dropdown menu, dialog — never opened at all. `IconButton` now merges `onClick`
+  with `onPress` the same way `ActionButton` already did.
+
+## 0.16.4
+
+### Patch Changes
+
+- 95ea873: Allow editor-owned controls outside TipTap's contenteditable surface to protect active edits from stale collaboration snapshots, and preserve a valid selection when collaborative documents initially hydrate block-only nodes.
+
+## 0.16.3
+
+### Patch Changes
+
+- 81fb79e: Keep shared composer labels theme-safe and translatable.
+
 ## 0.16.2
 
 ### Patch Changes

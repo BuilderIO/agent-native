@@ -1,4 +1,5 @@
 import { fail } from "@agent-native/core/action";
+import type { ActionRunContext } from "@agent-native/core/action";
 import { getDbExec, sql, type DbExec } from "@agent-native/core/db";
 import type {
   SuggestionAdapter,
@@ -13,6 +14,7 @@ import {
   readStoredBlocksField,
   writeStoredBlocksField,
 } from "../../actions/_blocks-field-write.js";
+import { assertBlocksFieldNotFrozen } from "../../actions/_column-rules.js";
 import { lockContentDatabaseMutation } from "../../actions/_content-database-mutation-lock.js";
 import { assertEditableDocument } from "../../actions/_document-edit-mutation.js";
 import { lockDocumentRows } from "../../actions/_row-lock-order.js";
@@ -22,6 +24,7 @@ import {
   CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER,
   parseBlocksFieldSuggestionRevision,
 } from "../../shared/blocks-field-suggestions.js";
+import { withListNumbersInOrder } from "../../shared/list-numbers.js";
 import {
   blocksStorageTarget,
   isBlocksPropertyType,
@@ -37,9 +40,12 @@ import {
 import { contentSuggestionPath } from "../../shared/suggestion-link.js";
 import { schema } from "../db/index.js";
 import { firstRow } from "./first-row.js";
+import { assertInteractiveHtmlBlocks } from "./interactive-html-blocks.js";
 import {
+  assertCommentAiSuggestionBinding,
   CONTENT_SUGGESTION_OPERATION_KINDS,
   drizzleTransactionForExec,
+  reanchorSourceComment,
   suggestionStaleError,
   validateSuggestionStructure,
 } from "./suggested-edits.js";
@@ -235,13 +241,6 @@ export const contentBlocksFieldSuggestionAdapter: SuggestionAdapter = {
     if (input.resourceType !== "document") {
       invalidSuggestion("Content suggestions are only available for Pages");
     }
-    // Ask AI answers on the body's thread; tabs don't take them yet.
-    if (input.metadata?.commentAiRequestId !== undefined) {
-      fail("Ask AI can't suggest edits in this tab yet.", {
-        statusCode: 409,
-        errorCode: "suggestion_field_unavailable",
-      });
-    }
     const { operation, fieldId, before, after } = fieldOperation(
       input.operations,
     );
@@ -252,6 +251,8 @@ export const contentBlocksFieldSuggestionAdapter: SuggestionAdapter = {
       );
     }
     const tx = (input.ctx?.transaction as DbExec | undefined) ?? getDbExec();
+    if (input.metadata?.commentAiRequestId !== undefined)
+      await assertCommentAiSuggestionBinding(tx, input, fieldId);
     const db = contentDb(tx);
     // A missing or trashed Page is refused as a tab's own save refuses it.
     assertEditableDocument(
@@ -267,6 +268,7 @@ export const contentBlocksFieldSuggestionAdapter: SuggestionAdapter = {
       input.resourceId,
       fieldId,
     );
+    const ctx = input.ctx as ActionRunContext | undefined;
     // A tab whose text the Collection's source owns can't take one, since
     // accepting it would be refused.
     await writableField(db, databaseId, fieldId);
@@ -283,6 +285,7 @@ export const contentBlocksFieldSuggestionAdapter: SuggestionAdapter = {
       before === content
     ) {
       checkSupportedStructure(before, after);
+      assertInteractiveHtmlBlocks(ctx, before, after);
       return input.operations;
     }
     // Someone saved the tab since the suggester read it. Their edit is moved
@@ -299,6 +302,7 @@ export const contentBlocksFieldSuggestionAdapter: SuggestionAdapter = {
       });
     }
     checkSupportedStructure(content, moved.after.markdown);
+    assertInteractiveHtmlBlocks(ctx, content, moved.after.markdown);
     return [moved];
   },
   async apply(context) {
@@ -335,31 +339,49 @@ export const contentBlocksFieldSuggestionAdapter: SuggestionAdapter = {
       ...currentAccess(),
       transaction: tx,
     });
+    // Under the page's row lock, which a change to the rule's column takes too.
+    await assertBlocksFieldNotFrozen(db, {
+      databaseId,
+      documentId,
+      propertyId: fieldId,
+    });
 
     const current = await readStoredBlocksField(db, documentId, fieldId);
-    const next =
+    const placed =
       applyMarkdownSuggestionOperation(current, operation) ??
       applyMarkdownSuggestionWithSiblings(
         current,
         operation,
         await acceptedRangesOnSameText(tx, context.suggestion, before, fieldId),
       );
-    if (next === null) throw suggestionStaleError(STALE_ACCEPT_MESSAGE);
+    if (placed === null) throw suggestionStaleError(STALE_ACCEPT_MESSAGE);
     if (current.includes("<InlineDatabase")) {
       fail(INLINE_DATABASE_MESSAGE, {
         statusCode: 409,
         errorCode: "suggestion_body_unavailable",
       });
     }
-    validateSuggestionStructure(current, next, UNSUPPORTED_ACCEPT_MESSAGE);
+    validateSuggestionStructure(current, placed, UNSUPPORTED_ACCEPT_MESSAGE);
+    const next = withListNumbersInOrder(placed);
+    const now = new Date().toISOString();
     await writeStoredBlocksField(db, {
       ownerEmail: database.ownerEmail,
       documentId,
       propertyId: fieldId,
       content: next,
       expectedRevision: await storedFieldRevision(tx, documentId, fieldId),
-      now: new Date().toISOString(),
+      now,
+      ctx: undefined,
     });
+    await reanchorSourceComment(
+      tx,
+      documentId,
+      context.suggestion,
+      current,
+      next,
+      now,
+      fieldId,
+    );
     return { resourceId: documentId, propertyId: fieldId };
   },
   describeOperation(operation) {

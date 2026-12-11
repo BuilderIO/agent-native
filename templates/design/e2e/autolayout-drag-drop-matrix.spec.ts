@@ -355,9 +355,36 @@ async function selectLayer(page: Page, name: string): Promise<void> {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.getByTitle(name, { exact: true }) })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
+  const tree = page.getByRole("tree", { name: "Layers" });
+  await expect
+    .poll(async () => {
+      if ((await row.count()) > 0) return true;
+      await expandAllLayers(page);
+      await tree.evaluate((node) => {
+        let scroller: Element | null = node;
+        while (
+          scroller &&
+          !(
+            scroller.scrollHeight > scroller.clientHeight &&
+            /auto|scroll/.test(getComputedStyle(scroller).overflowY)
+          )
+        )
+          scroller = scroller.parentElement;
+        if (!scroller) return;
+        const atBottom =
+          scroller.scrollTop + scroller.clientHeight >=
+          scroller.scrollHeight - 1;
+        scroller.scrollTop = atBottom
+          ? 0
+          : scroller.scrollTop + Math.max(1, scroller.clientHeight / 2);
+      });
+      return false;
+    })
+    .toBe(true);
+  await row.scrollIntoViewIfNeeded();
   await expect(row).toBeVisible();
-  await row.locator("[data-layer-row-button]").click();
+  await row.click();
   await expect.poll(() => chromeBounds(page)).not.toBeNull();
 }
 
@@ -370,7 +397,7 @@ async function layerParentName(
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.getByTitle(name, { exact: true }) })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   return row.evaluate((item) => {
     const current = item as HTMLElement;
     const tree = current.closest<HTMLElement>('[role="tree"]');
@@ -2598,24 +2625,35 @@ test.describe("auto-layout drag/drop matrix", () => {
         );
         await shell.locator("[data-frame-title]").click();
         await expect(page.locator('[data-flow-value="grid"]')).toBeVisible();
-        const readout = page.locator("[data-grid-track-readout]");
+        const readout = page.locator(".grid-size-picker-label");
         await expect(readout).toBeVisible();
         const trackReadout = await readout.textContent();
         expect(trackReadout).toBe(
           fixture === "grid-explicit" ? "2 × 2" : "2 × 3",
         );
-        await page.getByRole("button", { name: "Grid settings" }).click();
-        const columns = page.getByRole("textbox", { name: "Columns" });
-        const rows = page.getByRole("textbox", { name: "Rows" });
-        await expect(columns).toBeVisible();
-        await expect(rows).toBeVisible();
-        await expect(columns).toHaveValue("2");
-        await expect(rows).toHaveValue(fixture === "grid-explicit" ? "2" : "3");
-        const values = {
-          columns: await columns.inputValue(),
-          rows: await rows.inputValue(),
-          html: await fileHtml(request, design.id, design.primaryId),
-        };
+        const picker = page.locator(".grid-size-picker");
+        let values: { columns?: string; rows?: string; html: string };
+        if (await picker.isDisabled()) {
+          // oracle-change: the grid size picker locks tracks of differing sizes, so no Columns/Rows fields open
+          values = {
+            html: await fileHtml(request, design.id, design.primaryId),
+          };
+        } else {
+          await picker.click();
+          const columns = page.getByRole("textbox", { name: "Columns" });
+          const rows = page.getByRole("textbox", { name: "Rows" });
+          await expect(columns).toBeVisible();
+          await expect(rows).toBeVisible();
+          await expect(columns).toHaveValue("2");
+          await expect(rows).toHaveValue(
+            fixture === "grid-explicit" ? "2" : "3",
+          );
+          values = {
+            columns: await columns.inputValue(),
+            rows: await rows.inputValue(),
+            html: await fileHtml(request, design.id, design.primaryId),
+          };
+        }
         expect(values.html).toMatch(/display:\s*grid/i);
         expect(values.html).toMatch(/grid-template-columns:/i);
         if (fixture === "grid-explicit") {

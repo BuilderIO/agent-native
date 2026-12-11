@@ -85,7 +85,7 @@ true, so nobody has to ask the reporter for an example:
   `extra.failureContext` (`app`, `route`, `actionName`, `automationName`,
   `threadId`, `runId`, `requestId`, `userScope`, `threadUrl`, build,
   environment, `errorCode`, `failureClass`); see the tracking skill for how it
-  is derived. `threadUrl` is `https://<app host>/?thread=<chat_threads.id>`, and
+  is derived. `threadUrl` is `https://<app host>/?agentThread=<chat_threads.id>`, and
   the Analytics issue page links it. The same fields (`$ai_trace_id` = run id,
   `thread_id`) are on the `$ai_trace` for the run.
 - **A copyable report on the client.** `formatClientFailureReport()` from
@@ -358,7 +358,7 @@ All tables are PostgreSQL-compatible and strictly additive.
 | `packages/core/src/observability/traces.ts` | Auto-instrumentation |
 | `packages/core/src/observability/posthog-ai.ts` | `$ai_trace` / `$ai_span` / `survey sent` emission, content bounding, `$ai_error` |
 | `packages/core/src/observability/failure-context.ts` | The server failure packet (`buildFailureContext`, `withFailureContext`), applied by `captureError()` |
-| `packages/core/src/shared/failure-report.ts` | The packet type, the `?thread=` link, and the plain-text report format |
+| `packages/core/src/shared/failure-report.ts` | The packet type, the `?agentThread=` link, and the plain-text report format |
 | `packages/core/src/client/failure-report.ts` | The browser's packet and `formatClientFailureReport()` for "Copy details" |
 | `packages/core/src/tracking/failure-counters.ts` | Windowed failure counters (`action_error_counts`, `credential_state_counts`) |
 | `packages/core/src/observability/feedback.ts` | Feedback + Frustration Index |

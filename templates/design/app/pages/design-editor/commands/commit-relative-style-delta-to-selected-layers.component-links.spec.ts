@@ -37,6 +37,7 @@ function targetsFor(content: string, fileId: string, ids: string[]) {
   });
 }
 
+// oracle-change: relative edits no longer have a lower-bound-only scope, so that refusal case was removed
 it("routes relative multi-target values through one linked batch", () => {
   const main = `<section data-agent-native-node-id="main-root" data-agent-native-component="Card" ${COMPONENT_ID_ATTR}="card"><div data-agent-native-node-id="linked-child" style="width: 100px; margin-left: 8px; margin-right: 12px">Linked</div></section><div data-agent-native-node-id="plain-child" style="width: 200px; margin-left: 20px; margin-right: 30px">Plain</div>`;
   const copy = `<section data-agent-native-node-id="copy-root" ${COMPONENT_REF_ATTR}="card"><div data-agent-native-node-id="copy-child" ${COMPONENT_SOURCE_NODE_ID_ATTR}="linked-child" style="width: 100px; margin-left: 8px; margin-right: 12px">Linked</div></section>`;
@@ -65,8 +66,6 @@ it("routes relative multi-target values through one linked batch", () => {
 
   const applied = runCommitRelativeStyleDeltaToSelectedLayers(
     {
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: { current: undefined },
       activeCanvasSourceType: "inline",
       activeContent: main,
       activeFile,
@@ -79,7 +78,6 @@ it("routes relative multi-target values through one linked batch", () => {
       getScreenContent: (fileId) => files[fileId] ?? "",
       lastLocalContentRef: { current: null },
       latestActiveContentRef: { current: null },
-      responsiveEditScopeRef: { current: "cascade-smaller" },
       selectedLayerTargetsRef: { current: selectedLayerTargets },
       setSelectedElement: vi.fn(),
     },
@@ -155,8 +153,6 @@ it.each([
 
     const applied = runCommitRelativeStyleDeltaToSelectedLayers(
       {
-        activeBreakpointUpperBoundPx: null,
-        activeBreakpointWidthStateRef: { current: undefined },
         activeCanvasSourceType: "inline",
         activeContent: main,
         activeFile,
@@ -169,7 +165,6 @@ it.each([
         getScreenContent: () => main,
         lastLocalContentRef: { current: null },
         latestActiveContentRef: { current: null },
-        responsiveEditScopeRef: { current: "cascade-smaller" },
         selectedLayerTargetsRef: { current: selectedLayerTargets },
         setSelectedElement: vi.fn(),
       },
@@ -222,8 +217,6 @@ it("hands linked localhost relative targets to the live source route", () => {
   const applied = runCommitRelativeStyleDeltaToSelectedLayers(
     {
       activeCanvasSourceType: "localhost",
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: { current: undefined },
       activeContent: source,
       activeFile,
       applyFileContentUpdate,
@@ -238,7 +231,6 @@ it("hands linked localhost relative targets to the live source route", () => {
         fileId === "live-file" ? source : "",
       lastLocalContentRef: { current: null },
       latestActiveContentRef: { current: null },
-      responsiveEditScopeRef: { current: "cascade-smaller" },
       selectedLayerTargetsRef: { current: selectedLayerTargets },
       reportLinkedEditUnavailable,
       setSelectedElement: vi.fn(),
@@ -266,57 +258,6 @@ it("hands linked localhost relative targets to the live source route", () => {
     ["relative-gesture-1", true],
     ["relative-gesture-1", true],
   ]);
-});
-
-it("reports lower-bound-only linked relative edits as one refused batch", () => {
-  const main = `<section data-agent-native-node-id="main-root" data-agent-native-component="Card" ${COMPONENT_ID_ATTR}="card"><div data-agent-native-node-id="linked-child" style="width: 100px">Linked</div></section><div data-agent-native-node-id="plain-child" style="width: 200px">Plain</div>`;
-  const copy = `<section data-agent-native-node-id="copy-root" ${COMPONENT_REF_ATTR}="card"><div data-agent-native-node-id="copy-child" ${COMPONENT_SOURCE_NODE_ID_ATTR}="linked-child" style="width: 100px">Linked</div></section>`;
-  const selectedLayerTargets = [
-    ...targetsFor(main, "main-file", ["plain-child"]),
-    ...targetsFor(copy, "copy-file", ["copy-child"]),
-  ];
-  const applyLinkedComponentEdit = vi.fn();
-  const reportLinkedEditUnavailable = vi.fn();
-  const commitVisualStyles = vi.fn();
-  const activeFile: DesignFile = {
-    id: "main-file",
-    filename: "main.html",
-    fileType: "html",
-    content: main,
-    createdAt: "2026-01-01T00:00:00.000Z",
-    updatedAt: "2026-01-01T00:00:00.000Z",
-  };
-
-  const applied = runCommitRelativeStyleDeltaToSelectedLayers(
-    {
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: { current: 1280 },
-      activeContent: main,
-      activeFile,
-      applyFileContentUpdate: vi.fn(),
-      applyLinkedComponentEdit,
-      commitVisualStyles,
-      canEditDesign: true,
-      effectiveCodeLayerStateRef: {
-        current: { lockedIds: new Set(), hiddenIds: new Set() },
-      },
-      getScreenContent: (fileId) => (fileId === "main-file" ? main : copy),
-      lastLocalContentRef: { current: null },
-      latestActiveContentRef: { current: null },
-      responsiveEditScopeRef: { current: "only" },
-      selectedLayerTargetsRef: { current: selectedLayerTargets },
-      reportLinkedEditUnavailable,
-      setSelectedElement: vi.fn(),
-    },
-    "width",
-    10,
-  );
-
-  expect(applied).toBe(true);
-  expect(reportLinkedEditUnavailable).toHaveBeenCalledOnce();
-  expect(reportLinkedEditUnavailable).toHaveBeenCalledWith("scope");
-  expect(applyLinkedComponentEdit).not.toHaveBeenCalled();
-  expect(commitVisualStyles).not.toHaveBeenCalled();
 });
 
 it.each(["padding", "margin"] as const)(
@@ -355,8 +296,6 @@ it.each(["padding", "margin"] as const)(
 
     const applied = runCommitRelativeStyleDeltaToSelectedLayers(
       {
-        activeBreakpointUpperBoundPx: null,
-        activeBreakpointWidthStateRef: { current: undefined },
         activeContent: content,
         activeFile,
         applyFileContentUpdate,
@@ -367,7 +306,6 @@ it.each(["padding", "margin"] as const)(
         getScreenContent: (fileId) => files[fileId] ?? "",
         lastLocalContentRef: { current: null },
         latestActiveContentRef: { current: null },
-        responsiveEditScopeRef: { current: "cascade-smaller" },
         selectedLayerTargetsRef: { current: selectedLayerTargets },
         setSelectedElement: vi.fn(),
       },
@@ -399,3 +337,47 @@ it.each(["padding", "margin"] as const)(
     });
   },
 );
+
+it("stops a padding or gap nudge at zero on the layers that reach it", () => {
+  const main = `<section data-agent-native-node-id="main-root" data-agent-native-component="Card" ${COMPONENT_ID_ATTR}="card"><div data-agent-native-node-id="linked-child" style="padding-left: 0px; row-gap: 2px; margin-left: 0px">Linked</div></section><div data-agent-native-node-id="plain-child" style="padding-left: 18px; row-gap: 24px; margin-left: 20px">Plain</div>`;
+  const applyLinkedComponentEdit = vi.fn();
+
+  runCommitRelativeStyleDeltaToSelectedLayers(
+    {
+      activeCanvasSourceType: "inline",
+      activeContent: main,
+      activeFile: {
+        id: "main-file",
+        filename: "main.html",
+        fileType: "html",
+        content: main,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      applyFileContentUpdate: vi.fn(),
+      applyLinkedComponentEdit,
+      canEditDesign: true,
+      effectiveCodeLayerStateRef: {
+        current: { lockedIds: new Set(), hiddenIds: new Set() },
+      },
+      getScreenContent: () => main,
+      lastLocalContentRef: { current: null },
+      latestActiveContentRef: { current: null },
+      selectedLayerTargetsRef: {
+        current: targetsFor(main, "main-file", ["linked-child", "plain-child"]),
+      },
+      setSelectedElement: vi.fn(),
+    },
+    ["paddingLeft", "rowGap", "marginLeft"],
+    -10,
+  );
+
+  expect(applyLinkedComponentEdit.mock.calls[0]?.[2].targets).toMatchObject([
+    {
+      styles: { paddingLeft: "0px", rowGap: "0px", marginLeft: "-10px" },
+    },
+    {
+      styles: { paddingLeft: "8px", rowGap: "14px", marginLeft: "10px" },
+    },
+  ]);
+});

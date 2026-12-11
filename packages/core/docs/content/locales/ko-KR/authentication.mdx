@@ -93,12 +93,12 @@ description: "이메일/비밀번호, 소셜 공급자, 조직 및 MCP 보유자
 몇 가지 플래그가 이를 조정합니다. full details are in the [Environment Variables](#environment-variables) table:
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — 자동 개발자 계정 대신 로컬 개발자의 일반 가입 페이지를 사용하세요.
-- `AUTH_DISABLED=true` — 로그인/가입을 완전히 건너뛰고 모든 요청을 하나의 공유 사용자로 실행합니다(로컬 개발/미리 보기/데모만, 실제 사용자와의 프로덕션은 하지 않음).
+- `AUTH_DISABLED=true` — 로그인/가입을 완전히 건너뛰고 모든 요청을 하나의 공유 사용자로 실행합니다. 루프백(`localhost`) 서버의 로컬 개발 전용이며, 호스팅된 미리 보기, 데모, 프로덕션에는 절대 설정하지 마세요.
 - `AUTH_MODE=local` — CLI/에이전트 ID(개발자 사용자 `pnpm action`가 실행되는 ID)에만 영향을 미칩니다. 이는 브라우저 로그인 우회가 **아닙니다**.
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+`AUTH_DISABLED=true`는 **모든 요청을 같은 공유 사용자로 로그인**시키므로, 서버에 접근할 수 있는 누구나 전체 권한을 갖습니다. 루프백(`localhost`) 서버의 로컬 개발에만 사용하세요. 호스팅된 미리 보기, 데모, 프로덕션에는 실제 로그인이 필요합니다. QA 미리 보기에서는 `AUTH_SKIP_EMAIL_VERIFICATION=1`로 인증을 끄지 않고도 이메일 대기를 없앨 수 있습니다.
 
 </Callout>
 
@@ -341,6 +341,74 @@ export default createAuthPlugin({
 
 사용자 지정 인증은 UI 기능과 브라우저 승인에 사용할 선택적 `AuthOptions.getBrowserSession` 콜백도 구성해야 합니다. 이 콜백은 `H3Event`를 받고 `getSession`처럼 `AuthSession | null`을 반환하지만, 브라우저 쿠키만 읽어야 하며 bearer 토큰, 쿼리 토큰 또는 다른 헤더는 절대 읽으면 안 됩니다. 이 명시적 훅이 없으면 브라우저 전용 작업은 `401`을 반환합니다.
 
+사용자 지정 `getSession`을 사용하면 프레임워크에는 자체 로그인 양식이 없습니다. `POST /_agent-native/auth/login`은 `501`을 반환하고, `/_agent-native/auth/logout`은 프레임워크의 쿠키만 지웁니다. 따라서 사용자는 공급자의 브라우저 SDK로 로그인하고 로그아웃합니다. 로그인 문서는 두 가지 옵션으로 제어합니다.
+
+- `loginHtml`: `/sign-in`, `/login`, `/signup`, 기존의 `/_agent-native/sign-in`에서 제공되는 완전한 HTML 문서입니다. 방문자가 로그아웃 상태이면 MCP Connect와 OAuth 승인 같은 프레임워크 페이지도 이 문서를 제공합니다. 모든 방문자가 CDN에 캐시된 같은 사본을 받으므로 정적으로 유지하고, 세션은 브라우저 JavaScript에서 확인하세요. 비공개 페이지를 방문한 익명 사용자는 목적지가 쿼리에 인코딩된 채로 `/sign-in`에 도착합니다. `@agent-native/core/shared`의 `signInJourneyInlineScript()`가 아래 예시처럼 이를 디코딩하고 검증합니다. `loginHtml`이 없으면 이 경로들은 "Sign in is not configured" 페이지를 표시합니다.
+- `rootAuth`: 로그인 문서를 `/`에서도 제공하고, 로그인한 방문자를 앱의 홈 경로로 보내는 스크립트를 함께 넣습니다. `loginHtml`이 설정되면 기본값은 `true`이며, 홈 경로가 `/`이거나 인증을 공유하는 워크스페이스에서는 아무 효과가 없습니다.
+
+두 옵션 모두 Better Auth에서도 동작합니다. 이 경우 `loginHtml`은 기본 제공 로그인 페이지를 대체하고, `rootAuth`는 `marketing`이 설정된 경우에도 기본값이 `true`입니다.
+
+### Clerk 예시 {#byoa-clerk}
+
+Clerk의 브라우저 SDK가 사용자를 로그인시키고 Clerk의 `__session` 쿠키를 앱 도메인에 유지합니다. 서버의 `getSession`은 API 및 프레임워크 요청에서 `@clerk/backend`로 이 쿠키를 검증하며, SSR은 이를 호출하지 않습니다. 먼저 Clerk 세션 토큰에 이메일을 추가하세요 (Clerk Dashboard, **Sessions**, **Customize session token**). 값은 `{"primaryEmail": "{{user.primary_email_address}}"}`입니다. 그러면 요청마다 Clerk API를 추가로 호출하지 않고 검증할 수 있습니다.
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+`CLERK_SECRET_KEY`, `CLERK_PUBLISHABLE_KEY`, `CLERK_FRONTEND_API`(Clerk Dashboard의 Frontend API 호스트)를 설정하고, `authorizedParties`를 앱의 origin으로 바꾸세요. `__anCreateSignInJourney`의 인수는 앱의 기본 경로와 홈 경로입니다. `getBrowserSession`은 쿠키 헤더만 전달하므로 Bearer 토큰이 브라우저 세션을 대신할 수 없습니다. 로그아웃은 `Clerk.signOut()`으로 합니다.
+
 ## 공용 작업 공간 앱 {#public-workspace-apps}
 
 Workspace 앱은 기본적으로 내부용입니다. 익명의 방문자가 공개를 로드할 수 있도록 하려면
@@ -460,10 +528,10 @@ const state = encodeOAuthState({
 
 | 변수                                    | 목적                                                                                                                                                                             |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`                    | 더 나은 인증을 위한 서명 키(설정되지 않은 경우 자동 생성)                                                                                                                        |
+| `BETTER_AUTH_SECRET`                    | 세션과 Builder.io 연결 토큰의 서명 키입니다. 사용자 지정 인증을 사용하는 경우를 포함해 프로덕션에서 필수이며, 로컬 개발 환경에서는 설정되지 않은 경우 자동으로 생성됩니다        |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | QA/미리보기 환경에서 `1`로 설정하면 확인 없이 이메일/비밀번호 가입이 진행될 수 있습니다. 기본적으로 로컬 개발/테스트 건너뛰기                                                    |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | `0` 또는 `1`로 설정하면 프로덕션을 포함한 모든 환경에서 비밀번호 가입 확인 정책을 선언합니다. `AUTH_SKIP_EMAIL_VERIFICATION`보다 우선합니다                                      |
-| `AUTH_DISABLED`                         | 로그인/가입을 건너뛰려면 `true` 또는 `1`로 설정하세요. 모든 요청은 하나의 공유 사용자로 실행됩니다(로컬 개발/미리 보기에만 해당 - 실제 사용자가 있는 프로덕션에는 해당되지 않음) |
+| `AUTH_DISABLED`                         | 로그인/가입을 건너뛰려면 `true` 또는 `1`로 설정하세요. 모든 요청은 하나의 공유 사용자로 실행됩니다(루프백의 로컬 개발 전용 - 호스팅된 미리 보기, 데모, 프로덕션에서는 사용 금지) |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | 새로운 개발 데이터베이스에서 로컬 호스트 자동 로그인을 비활성화하려면 `1`로 설정하세요.                                                                                          |
 | `AUTH_MODE`                             | `local`는 CLI/에이전트 ID만 확인합니다(개발자 사용자 `pnpm action`가 실행되는 ID). 브라우저 로그인 우회는 절대 안 됩니다                                                         |
 | `COOKIE_DOMAIN`                         | 동일 데이터베이스 하위 도메인 전체에서 공유 세션 쿠키를 선택합니다([Cookie Realms](#cookie-realms) 참조)                                                                         |
@@ -484,6 +552,20 @@ const state = encodeOAuthState({
 User-Agent의 Canary 표시는 가용성 힌트일 뿐 원격 증명이 아니며, 인증과 권한 부여는 이를 신뢰하지 않습니다.
 정식 호스팅 앱은 앱별 identity hub 환경 설정 없이 패키지된 Desktop SSO Canary 요청을 인식합니다. 일반 브라우저는 일반 앱별 로그인을 계속 사용합니다. 자체 호스팅 앱에는 남아 있는 명시적 Desktop 또는 서버 측 페더레이션 경로에만 `AGENT_NATIVE_IDENTITY_HUB_URL`이 필요합니다. 안정적인 Desktop 빌드는 이후 릴리스가 별도로 승인될 때까지 브로커를 초기화하지 않습니다.
 Canary는 익명 앱 로그인 탐색을 가로채지 않습니다. 사용자는 활성 등록 앱에 대해 Desktop 설정에서 워크스페이스 로그인을 명시적으로 선택해야 하며, 일반 앱 로그인은 기본 경로로 유지됩니다.
+
+## 인증 페이지 사용자 지정
+
+Chat 템플릿은 `server/plugins/auth.ts`에서 `marketing: false`를 설정합니다. marketing 객체를 지정하면 패널이 활성화되며 모바일에서는 양식 아래에 표시됩니다. `AuthMarketingProps`는 렌더링된 페이지 속성을 설명합니다. 플러그인은 아래 `marketing` 필드를 받습니다. `authHeadHtml`은 앱이 작성한 신뢰할 수 있는 HTML을 기본 스타일 뒤에 추가합니다. 사용자 입력을 전달하지 마세요.
+
+```ts filename="server/plugins/auth.ts"
+import { createToolkitAuthPlugin } from "@agent-native/toolkit/app/auth/server";
+
+export default createToolkitAuthPlugin({
+  rootAuth: true,
+  marketing: { appName: "My app", tagline: "Make work easier" },
+  authHeadHtml: "<style>.auth-root { font-family: sans-serif; }</style>",
+});
+```
 
 ## 관리 배포와 초대
 

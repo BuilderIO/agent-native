@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 
 import type { CommentAiRequest } from "@shared/comment-ai";
-import { act, createElement } from "react";
+import { act, createElement, useRef } from "react";
+import { createPortal } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -9,6 +10,7 @@ import { agentLogoEngine } from "./agent-identity";
 import {
   acknowledgeCommentAiContinuation,
   boundedContinuationContext,
+  commentAiFailureReason,
   commentAiModelLabel,
   commentAiRequestsRefetchInterval,
   shouldReconcileCommentAiSnapshot,
@@ -19,6 +21,7 @@ import {
   type CommentAiController,
   useCommentAiRequests,
   useFreshAiResolutions,
+  useLeftAloneCountdown,
 } from "./comment-ai";
 
 const api = vi.hoisted(() => ({
@@ -62,6 +65,11 @@ vi.mock("@/lib/comment-ai-client", () => ({
 vi.mock("sonner", () => ({
   toast: { error: (...args: unknown[]) => api.toastError(...args) },
 }));
+
+function requireValue<T>(value: T | null | undefined, description: string): T {
+  if (value == null) throw new Error(`Expected ${description} to be present`);
+  return value;
+}
 
 function request(overrides: Partial<CommentAiRequest> = {}): CommentAiRequest {
   return {
@@ -210,14 +218,427 @@ describe("comment AI controls", () => {
       "comments.aiFailed",
     );
     expect(
-      document.querySelector('[role="alert"]')?.getAttribute("title"),
+      document.querySelector("[data-comment-ai-reason]")?.textContent,
     ).toBe(failed.error);
+    expect(
+      document.querySelector('[role="alert"]')?.hasAttribute("title"),
+    ).toBe(false);
     await act(async () =>
       [...document.querySelectorAll<HTMLButtonElement>("button")]
         .find((button) => button.textContent === "comments.retry")!
         .click(),
     );
     expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it("says in words why a request failed, not only on hover", async () => {
+    await act(async () => {
+      root.render(
+        createElement(CommentAiRequestStatus, {
+          request: request({ error: "error:credits-limit-daily" }),
+          onRetry: vi.fn(),
+          onStop: vi.fn(),
+        }),
+      );
+    });
+    expect(
+      document.querySelector("[data-comment-ai-reason]")?.textContent,
+    ).toBe("agentChat.errorMessages.creditsLimitReached");
+
+    const t = (key: string) => key;
+    expect(commentAiFailureReason("The request failed", t)).toBe(
+      "The request failed",
+    );
+    expect(commentAiFailureReason("error:some_new_code", t)).toBe(
+      "comments.aiFailedNoReason",
+    );
+    expect(commentAiFailureReason("run_timeout", t)).toBe(
+      "comments.aiStoppedTimeLimit",
+    );
+    expect(commentAiFailureReason("no_progress", t)).toBe(
+      "comments.aiStoppedEarly",
+    );
+    expect(commentAiFailureReason("error:gateway_timeout", t)).toBe(
+      "comments.aiStoppedEarly",
+    );
+    expect(commentAiFailureReason("constructor", t)).toBe(
+      "comments.aiFailedNoReason",
+    );
+    expect(commentAiFailureReason(null, t)).toBeNull();
+  });
+
+  it.each([
+    "This AI conversation is no longer available",
+    "The AI conversation could not be loaded",
+    "Internal details that must not be displayed",
+  ])(
+    "reports a protected conversation load failure and can resume: %s",
+    async (message) => {
+      const partial = request({
+        status: "needs-review",
+        agentThreadId: "agent-thread-1",
+        agentTurnId: "initial-turn-1",
+        result: { editApplied: true },
+      });
+      api.requests = [partial];
+      api.loadCommentAiConversation
+        .mockRejectedValueOnce(new Error(message))
+        .mockResolvedValue([
+          {
+            turnId: "initial-turn-1",
+            userText: "Original protected comment",
+            assistantText: "Previous answer",
+            status: "complete",
+          },
+        ]);
+      api.startBackgroundAgentSession.mockReturnValue({
+        operationId: "resume-1",
+        threadId: "agent-thread-1",
+        turnId: "resume-turn-1",
+        accepted: Promise.resolve(),
+        status: vi.fn(),
+      });
+      function Probe() {
+        const controller = useCommentAiRequests("document-1", {
+          enabled: true,
+        });
+        const current = requireValue(controller.requests[0], "AI request");
+        return createElement(CommentAiRequestStatus, {
+          request: current,
+          continuation: controller.continuations.get(current.operationId),
+          onRetry: () => controller.resume(current),
+          onStop: () => controller.stop(current),
+        });
+      }
+      await act(async () => root.render(createElement(Probe)));
+      const retry = () =>
+        requireValue(
+          [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+            (button) => button.textContent === "comments.retry",
+          ),
+          "retry button",
+        );
+
+      await act(async () => retry().click());
+      expect(api.toastError).toHaveBeenCalledWith(
+        "comments.aiConversationUnavailable",
+      );
+      expect(api.startBackgroundAgentSession).not.toHaveBeenCalled();
+      expect(api.callAction).not.toHaveBeenCalled();
+      expect(retry()).toBeTruthy();
+
+      await act(async () => retry().click());
+      expect(api.loadCommentAiConversation).toHaveBeenCalledTimes(2);
+      expect(api.loadCommentAiConversation).toHaveBeenLastCalledWith({
+        operationId: "request-1",
+        agentThreadId: "agent-thread-1",
+        initialTurnId: "",
+      });
+      expect(api.startBackgroundAgentSession).toHaveBeenCalledOnce();
+      expect(api.startBackgroundAgentSession).toHaveBeenCalledWith(
+        expect.objectContaining({
+          threadId: "agent-thread-1",
+          scope: { type: "content-comment-ai", id: "request-1" },
+          actionScope: { kind: "content-comment-ai", requestId: "request-1" },
+          instructions: expect.stringContaining("Original protected comment"),
+          usageLabel: "content:comment-ai-resume",
+        }),
+      );
+    },
+  );
+
+  it("reports unexpected retry rejections without losing the retry control", async () => {
+    const onRetry = vi.fn().mockRejectedValue(new Error("Unexpected failure"));
+    await act(async () => {
+      root.render(
+        createElement(CommentAiRequestStatus, {
+          request: request(),
+          onRetry,
+          onStop: vi.fn(),
+        }),
+      );
+    });
+    await act(async () => {
+      requireValue(
+        [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+          (button) => button.textContent === "comments.retry",
+        ),
+        "retry button",
+      ).click();
+    });
+    expect(api.toastError).toHaveBeenCalledWith("empty.genericError");
+    expect(document.body.textContent).toContain("comments.retry");
+  });
+
+  it("propagates a protected conversation load failure for a follow-up", async () => {
+    const base = request({
+      status: "replied",
+      agentThreadId: "agent-thread-1",
+      agentTurnId: "initial-turn-1",
+    });
+    const failure = new Error("The AI conversation could not be loaded");
+    api.requests = [base];
+    api.loadCommentAiConversation
+      .mockRejectedValueOnce(failure)
+      .mockResolvedValue([
+        {
+          turnId: "initial-turn-1",
+          userText: "Protected original",
+          assistantText: "Previous answer",
+          status: "complete",
+        },
+      ]);
+    api.startBackgroundAgentSession.mockReturnValue({
+      operationId: "follow-up-1",
+      threadId: "agent-thread-1",
+      turnId: "follow-up-turn-1",
+      accepted: Promise.resolve(),
+      status: vi.fn(),
+    });
+    let controller: CommentAiController;
+    function Probe() {
+      controller = useCommentAiRequests("document-1", { enabled: true });
+      return null;
+    }
+    await act(async () => root.render(createElement(Probe)));
+    await expect(
+      act(async () => controller.continue(base, "Follow up")),
+    ).rejects.toMatchObject({
+      message: "comments.aiConversationUnavailable",
+      cause: failure,
+    });
+    expect(api.startBackgroundAgentSession).not.toHaveBeenCalled();
+    expect(api.callAction).not.toHaveBeenCalled();
+    await act(async () => controller.continue(base, "Follow up"));
+    expect(api.startBackgroundAgentSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Follow up",
+        threadId: "agent-thread-1",
+        scope: { type: "content-comment-ai", id: "request-1" },
+        actionScope: { kind: "content-comment-ai", requestId: "request-1" },
+        instructions: expect.stringContaining("Protected original"),
+        usageLabel: "content:comment-ai-follow-up",
+      }),
+    );
+  });
+
+  it.each([
+    {
+      name: "the submitted model when no run recorded one",
+      fields: {
+        submittedModel: "claude-sonnet-5-5",
+        submittedEngine: "builder",
+      },
+      expected: { model: "claude-sonnet-5-5", engine: "builder" },
+    },
+    {
+      name: "the recorded model over the submitted one",
+      fields: {
+        model: "gpt-6-luna",
+        submittedModel: "claude-sonnet-5-5",
+        submittedEngine: "builder",
+      },
+      expected: { model: "gpt-6-luna", engine: "builder" },
+    },
+    {
+      name: "the recorded model alone when no engine was picked",
+      fields: { model: "gpt-6-luna", engine: "builder" },
+      expected: { model: "gpt-6-luna", engine: undefined },
+    },
+    {
+      name: "the default model when none was picked",
+      fields: {},
+      expected: { model: undefined, engine: undefined },
+    },
+  ])("resumes a stopped request on $name", async ({ fields, expected }) => {
+    const base = request({
+      status: "needs-review",
+      agentThreadId: "agent-thread-1",
+      agentTurnId: "initial-turn-1",
+      ...fields,
+    });
+    api.requests = [base];
+    api.loadCommentAiConversation.mockResolvedValue([]);
+    api.startBackgroundAgentSession.mockReturnValue({
+      operationId: "resume-1",
+      threadId: "agent-thread-1",
+      turnId: "resume-turn-1",
+      accepted: Promise.resolve(),
+      status: vi.fn(),
+    });
+    let controller: CommentAiController;
+    function Probe() {
+      controller = useCommentAiRequests("document-1", { enabled: true });
+      return null;
+    }
+    await act(async () => root.render(createElement(Probe)));
+    await act(async () => controller.resume(base));
+    expect(api.startBackgroundAgentSession).toHaveBeenCalledOnce();
+    const started = api.startBackgroundAgentSession.mock.calls[0]?.[0];
+    expect({ model: started?.model, engine: started?.engine }).toEqual(
+      expected,
+    );
+  });
+
+  it("starts a stopped request over on the server and sends its new session", async () => {
+    const stopped = request({
+      status: "needs-review",
+      agentThreadId: "agent-thread-1",
+      agentTurnId: "initial-turn-1",
+    });
+    api.requests = [stopped];
+    const backgroundSession = {
+      operationId: "request-1",
+      threadId: "agent-thread-2",
+      turnId: "agent-turn-2",
+      scope: { type: "content-comment-ai" as const, id: "request-1" },
+      actionScope: {
+        kind: "content-comment-ai" as const,
+        requestId: "request-1",
+      },
+    };
+    api.callAction.mockResolvedValue({
+      ...stopped,
+      status: "queued",
+      agentThreadId: "agent-thread-2",
+      agentTurnId: "agent-turn-2",
+      errorCode: null,
+      error: null,
+      outcome: "confirmed-start",
+      dispatch: true,
+      pendingSession: {
+        phase: "execution",
+        backgroundSession,
+        prompt: "Suggest changes: Please suggest a change",
+        context: "Hidden comment AI instructions",
+      },
+      backgroundSession,
+      actionScope: backgroundSession.actionScope,
+      prompt: "Suggest changes: Please suggest a change",
+      context: "Hidden comment AI instructions",
+    });
+    let controller: CommentAiController;
+    function Probe() {
+      controller = useCommentAiRequests("document-1", { enabled: true });
+      return null;
+    }
+    await act(async () => root.render(createElement(Probe)));
+    await act(async () => controller.retry(stopped));
+
+    expect(api.callAction).toHaveBeenCalledWith("retry-comment-ai-request", {
+      requestId: "request-1",
+      expectedUpdatedAt: stopped.updatedAt,
+    });
+    expect(api.loadCommentAiConversation).not.toHaveBeenCalled();
+    expect(api.startBackgroundAgentSession).toHaveBeenCalledOnce();
+    expect(api.startBackgroundAgentSession).toHaveBeenCalledWith({
+      message: "Suggest changes: Please suggest a change",
+      instructions: "Hidden comment AI instructions",
+      ...backgroundSession,
+      usageLabel: "content:comment-ai",
+    });
+  });
+
+  it.each([
+    ["comment_ai_already_active", "comments.aiRetryRefusedNewer"],
+    ["comment_ai_operation_conflict", "comments.aiRetryRefusedStarted"],
+    ["comment_ai_thread_resolved", "comments.aiRetryRefusedResolved"],
+    ["comment_ai_edit_applied", "comments.aiRetryRefusedEditApplied"],
+    ["AGENT_VIEW_ONLY", "comments.aiRetryRefusedViewOnly"],
+  ])("says why Retry was refused (%s) in one sentence", async (code, copy) => {
+    const refusal = Object.assign(new Error("Request failed"), {
+      errorCode: code,
+    });
+    await act(async () => {
+      root.render(
+        createElement(CommentAiRequestStatus, {
+          request: request(),
+          onRetry: vi.fn().mockRejectedValue(refusal),
+          onStop: vi.fn(),
+        }),
+      );
+    });
+    await act(async () => {
+      requireValue(
+        [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+          (button) => button.textContent === "comments.retry",
+        ),
+        "retry button",
+      ).click();
+    });
+    expect(api.toastError).toHaveBeenCalledExactlyOnceWith(copy);
+  });
+
+  it("says how a request ended when a resume turn finished without finishing it", async () => {
+    await act(async () => {
+      root.render(
+        createElement(CommentAiRequestStatus, {
+          request: request({ status: "needs-review" }),
+          continuation: {
+            operationId: "resume-1",
+            threadId: "agent-thread-1",
+            turnId: "resume-turn-1",
+            status: "completed",
+          },
+          onRetry: vi.fn(),
+          onStop: vi.fn(),
+        }),
+      );
+    });
+    const status = document.querySelector('[role="alert"]')?.textContent;
+    expect(status).toContain("comments.aiNeedsReview");
+    expect(status).not.toContain("comments.aiReplied");
+  });
+
+  it("finishes an Auto request reloaded while its classifier was still starting", async () => {
+    const operationId = "00000000-0000-4000-8000-000000000077";
+    const auto = request({
+      operationId,
+      requestId: operationId,
+      status: "classifying",
+      submittedMode: "auto",
+      intent: null,
+      errorCode: null,
+      error: null,
+    });
+    let finishClassifierStart!: (value: unknown) => void;
+    api.callAction
+      .mockReturnValueOnce(
+        new Promise((resolve) => {
+          finishClassifierStart = resolve;
+        }),
+      )
+      .mockResolvedValue({
+        ...auto,
+        status: "classified",
+        outcome: "confirmed-start",
+        dispatch: false,
+      });
+    api.requests = [auto];
+    function Probe() {
+      useCommentAiRequests("document-1", { enabled: true });
+      return null;
+    }
+    await act(async () => root.render(createElement(Probe)));
+    expect(api.callAction).toHaveBeenCalledOnce();
+
+    api.requests = [{ ...auto, status: "classified", intent: "reply" }];
+    await act(async () => root.render(createElement(Probe)));
+    expect(api.callAction).toHaveBeenCalledOnce();
+
+    await act(async () => {
+      finishClassifierStart({
+        ...auto,
+        outcome: "confirmed-start",
+        dispatch: false,
+      });
+      for (let tick = 0; tick < 5; tick += 1) await Promise.resolve();
+    });
+    expect(api.callAction).toHaveBeenCalledTimes(2);
+    expect(api.callAction).toHaveBeenLastCalledWith(
+      "start-comment-ai-request",
+      expect.objectContaining({ requestId: operationId }),
+    );
   });
 
   it("names the model a comment was sent to while it works", async () => {
@@ -257,8 +678,6 @@ describe("comment AI controls", () => {
         submittedModel: "claude-haiku-5-5",
       }),
     ).toBe("comments.aiWorkingNamed");
-    // A follow-up runs on request.model alone, so it doesn't name the
-    // submitted model.
     expect(
       await label(
         {
@@ -273,7 +692,7 @@ describe("comment AI controls", () => {
           status: "running",
         },
       ),
-    ).toBe("comments.aiWorking");
+    ).toBe("comments.aiWorkingNamed");
     expect(await label({ status: "running", model: null })).toBe(
       "comments.aiWorking",
     );
@@ -310,8 +729,8 @@ describe("comment AI controls", () => {
     });
 
     const change = document.querySelector("[data-comment-ai-change]")!;
-    expect(change.querySelector("del")?.textContent).toBe("are soft.");
-    expect(change.querySelector("ins")?.textContent).toBe("blur.");
+    expect(change.querySelector("del")?.textContent).toBe("are soft");
+    expect(change.querySelector("ins")?.textContent).toBe("blur");
     expect(change.textContent).toContain("comments.aiMoreChanges");
     expect(
       document.querySelector('[data-comment-ai-status="resolved"]')
@@ -938,6 +1357,67 @@ describe("comment AI controls", () => {
     vi.useRealTimers();
   });
 
+  it("checks a Retry's new turn instead of reporting the turn that ended", async () => {
+    vi.useFakeTimers();
+    function Probe() {
+      useCommentAiRequests("document-1", { enabled: true });
+      return null;
+    }
+    const turnStatus: Record<string, "running" | "completed"> = {
+      "initial-turn-1": "running",
+      "retry-turn-1": "running",
+    };
+    api.getBackgroundAgentSessionStatus.mockImplementation(
+      async ({ turnId }: { turnId: string }) => ({
+        operationId: "request-1",
+        threadId: "agent-thread-1",
+        turnId,
+        status: turnStatus[turnId],
+        runId: `run-${turnId}`,
+        terminalReason: null,
+      }),
+    );
+    const running = request({
+      status: "running",
+      errorCode: null,
+      error: null,
+      agentThreadId: "agent-thread-1",
+      agentTurnId: "initial-turn-1",
+    });
+    api.requests = [running];
+    await act(async () => root.render(createElement(Probe)));
+
+    turnStatus["initial-turn-1"] = "completed";
+    api.requests = [{ ...running, agentTurnId: "retry-turn-1" }];
+    await act(async () => root.render(createElement(Probe)));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_500);
+    });
+
+    expect(api.callAction).not.toHaveBeenCalled();
+    expect(api.getBackgroundAgentSessionStatus).toHaveBeenCalledWith(
+      expect.objectContaining({ turnId: "retry-turn-1" }),
+    );
+
+    turnStatus["retry-turn-1"] = "completed";
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_500);
+    });
+
+    expect(api.callAction).toHaveBeenCalledOnce();
+    expect(api.callAction).toHaveBeenCalledWith(
+      "reconcile-comment-ai-session",
+      {
+        operationId: "request-1",
+        threadId: "agent-thread-1",
+        turnId: "retry-turn-1",
+        status: "completed",
+        runId: "run-retry-turn-1",
+      },
+    );
+    vi.useRealTimers();
+  });
+
   it("does not downgrade a terminal turn when its acknowledgement rejects late", async () => {
     let controller: CommentAiController;
     function Probe() {
@@ -1368,5 +1848,149 @@ describe("comment AI continuation context", () => {
     expect(context).toContain("[Turn truncated]");
     expect(context).toContain("[Earlier conversation omitted]");
     expect(context).toContain("The latest launch fact is ORCHID-742.");
+  });
+});
+
+describe("useLeftAloneCountdown", () => {
+  const HOLD_MS = 1_000;
+  let container: HTMLDivElement;
+  let root: Root;
+
+  /** A card with a reply button inside it and a menu it opened in a portal. */
+  function Card({
+    enabled,
+    onGone,
+    showReply = true,
+    showMenu = true,
+    menuOpen = false,
+  }: {
+    enabled: boolean;
+    onGone: () => void;
+    showReply?: boolean;
+    showMenu?: boolean;
+    menuOpen?: boolean;
+  }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const { handlers } = useLeftAloneCountdown({
+      ref,
+      enabled,
+      holdMs: HOLD_MS,
+      onGone,
+    });
+    return (
+      <div ref={ref} {...handlers}>
+        {showReply ? <button data-reply="">Reply</button> : null}
+        <button aria-haspopup="menu" aria-expanded={menuOpen}>
+          More
+        </button>
+        {showMenu
+          ? createPortal(<button data-menu-item="">Edit</button>, document.body)
+          : null}
+      </div>
+    );
+  }
+  const button = (selector: string) => {
+    const element = document.querySelector<HTMLButtonElement>(selector);
+    if (!element) throw new Error(`No ${selector}`);
+    return element;
+  };
+  const wait = (ms: number) =>
+    act(() => {
+      vi.advanceTimersByTime(ms);
+    });
+
+  const actEnvironment = globalThis as typeof globalThis & {
+    IS_REACT_ACT_ENVIRONMENT?: boolean;
+  };
+  let wasActEnvironment: boolean | undefined;
+
+  beforeEach(() => {
+    wasActEnvironment = actEnvironment.IS_REACT_ACT_ENVIRONMENT;
+    actEnvironment.IS_REACT_ACT_ENVIRONMENT = true;
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+    vi.useRealTimers();
+    actEnvironment.IS_REACT_ACT_ENVIRONMENT = wasActEnvironment;
+  });
+
+  it("starts the count over when the focused element goes without a blur", async () => {
+    const onGone = vi.fn();
+    act(() => root.render(createElement(Card, { enabled: true, onGone })));
+    act(() => button("[data-reply]").focus());
+    wait(HOLD_MS * 3);
+    expect(onGone).not.toHaveBeenCalled();
+
+    // A peer deleting the reply takes its button, and the focus, with it.
+    // The page reports the removal once the render's task is done.
+    await act(async () =>
+      root.render(
+        createElement(Card, { enabled: true, onGone, showReply: false }),
+      ),
+    );
+    wait(HOLD_MS - 100);
+    expect(onGone).not.toHaveBeenCalled();
+    wait(100);
+    expect(onGone).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts the count over when its menu closes under the pointer", async () => {
+    const onGone = vi.fn();
+    act(() => root.render(createElement(Card, { enabled: true, onGone })));
+    act(() => {
+      button("[data-menu-item]").dispatchEvent(
+        new PointerEvent("pointerover", { bubbles: true }),
+      );
+    });
+    wait(HOLD_MS * 3);
+    expect(onGone).not.toHaveBeenCalled();
+
+    // Choosing an item closes the menu, which sends no pointerleave.
+    await act(async () =>
+      root.render(
+        createElement(Card, { enabled: true, onGone, showMenu: false }),
+      ),
+    );
+    wait(HOLD_MS);
+    expect(onGone).toHaveBeenCalledTimes(1);
+  });
+
+  it("holds while a menu it opened stays open after the pointer leaves", async () => {
+    const onGone = vi.fn();
+    act(() => root.render(createElement(Card, { enabled: true, onGone })));
+    await act(async () =>
+      root.render(
+        createElement(Card, { enabled: true, onGone, menuOpen: true }),
+      ),
+    );
+    wait(HOLD_MS * 3);
+    expect(onGone).not.toHaveBeenCalled();
+
+    await act(async () =>
+      root.render(
+        createElement(Card, { enabled: true, onGone, menuOpen: false }),
+      ),
+    );
+    wait(HOLD_MS);
+    expect(onGone).toHaveBeenCalledTimes(1);
+  });
+
+  it("holds for keyboard focus in its portal menu when the count starts", () => {
+    const onGone = vi.fn();
+    act(() => root.render(createElement(Card, { enabled: false, onGone })));
+    act(() => button("[data-menu-item]").focus());
+    act(() => root.render(createElement(Card, { enabled: true, onGone })));
+    wait(HOLD_MS * 3);
+    expect(onGone).not.toHaveBeenCalled();
+
+    act(() => button("[data-menu-item]").blur());
+    wait(HOLD_MS);
+    expect(onGone).toHaveBeenCalledTimes(1);
   });
 });

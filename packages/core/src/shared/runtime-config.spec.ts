@@ -36,6 +36,22 @@ describe("runtime configuration diagnostics", () => {
     });
   });
 
+  it("gives a healthy report no prompt to fix anything", () => {
+    // An agent that reads the probe after setup must not be told to fix a
+    // deployment that has nothing wrong with it.
+    const report = getRuntimeConfigReport(
+      { NODE_ENV: "development" },
+      {},
+      { phase: "runtime", appName: "Chat" },
+    );
+
+    expect(report.status).toBe("ok");
+    expect(report.prompt).toBe("");
+    expect(formatRuntimeConfigReport(report)).toBe(
+      "[agent-native] development runtime configuration is ready.",
+    );
+  });
+
   it("reports the auth and database fixes without exposing values", () => {
     const report = getRuntimeConfigReport(
       {
@@ -78,6 +94,25 @@ describe("runtime configuration diagnostics", () => {
       "weak-a2a-secret",
     ]);
     expect(report.prompt).toContain("openssl rand -hex 32");
+  });
+
+  it("leaves secret strength out when the caller opts out", () => {
+    const report = getRuntimeConfigReport(
+      {
+        NODE_ENV: "production",
+        BETTER_AUTH_SECRET: "short",
+        AGENT_NATIVE_WORKSPACE: "1",
+        A2A_SECRET: "also-short",
+        DATABASE_URL: "postgres://db.example/app",
+      },
+      { requiredEnv: ["NOTION_API_KEY"] },
+      { phase: "runtime", includeSecretStrength: false },
+    );
+
+    expect(report.issues.map((issue) => issue.code)).toEqual([
+      "missing-required-env",
+    ]);
+    expect(report.prompt).not.toContain("too short");
   });
 
   it("uses the workspace A2A secret as the auth fallback", () => {

@@ -8,6 +8,7 @@ function stringifyValue(value: unknown): string {
   return value == null ? "" : (JSON.stringify(value) ?? "");
 }
 
+import { AsyncLocalStorage } from "node:async_hooks";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +24,7 @@ import {
   createEmailVerificationToken,
 } from "better-auth/api";
 import { bearer } from "better-auth/plugins/bearer";
+import { genericOAuth } from "better-auth/plugins/generic-oauth";
 import { jwt } from "better-auth/plugins/jwt";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { twoFactor } from "better-auth/plugins/two-factor";
@@ -85,12 +87,15 @@ import { autoJoinDomainMatchingOrgs } from "../org/auto-join-domain.js";
 import {
   createFrameworkSCIMIdentity,
   frameworkOrgBridgePlugin,
+  resolveFrameworkSSOUser,
 } from "../org/scim-provisioning.js";
 import {
   enforceSignupAdmission,
   isBootstrapAdmin,
+  isDeploymentEmailDomainAllowed,
 } from "../org/signup-admission.js";
 import { normalizeAnalyticsSessionId } from "../shared/analytics-session-id.js";
+import type { ConsentCategory } from "../shared/consent.js";
 import { normalizeCorsOrigin } from "../shared/cors-origin.js";
 import { isGoogleProfileImageUrl } from "../shared/google-profile-image.js";
 import { loadOptionalPeer } from "../shared/optional-peer.js";
@@ -111,7 +116,11 @@ import {
   signupAttributionContextFromCookieHeader,
   signupAttributionContextFromHeaders,
 } from "./attribution.js";
-import { requestAllowsConsentCategoryFromHeaders } from "./consent-route.js";
+import { verificationEmailFailureLogFields } from "./auth-email-logging.js";
+import {
+  requestConsentCategoryStateFromHeaders,
+  type ConsentCategoryState,
+} from "./consent-route.js";
 import { resolveAuthCookieNamespace } from "./cookie-namespace.js";
 import { readCorsAllowedOrigins } from "./cors-origins.js";
 import {
@@ -120,11 +129,8 @@ import {
 } from "./deploy-settings.js";
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { emailAuthLinkLandingUrl } from "./email-auth-links.js";
-import {
-  getDeploymentEmailReadiness,
-  sendEmail,
-  type EmailReadiness,
-} from "./email.js";
+import { resolveEmailPasswordAuthPolicy } from "./email-password-auth-policy.js";
+import { getDeploymentEmailReadiness, sendEmail } from "./email.js";
 import {
   canonicalFrameworkPathname,
   publicFrameworkPath,
@@ -152,7 +158,12 @@ import {
   getRequestContext,
   hasContinuationLocalRequestContext,
 } from "./request-context.js";
-import { recordActiveSocialSignInProviders } from "./social-sign-in-providers.js";
+import { keepRunnerSessionExpiry } from "./runner-session-label.js";
+import {
+  buildChatGptOAuthProviderConfig,
+  recordActiveSocialSignInProviders,
+  resolveChatGptSignInCredentials,
+} from "./social-sign-in-providers.js";
 import { persistUserFirstTouchAttribution } from "./user-first-touch-attribution.js";
 
 function identityRekeyDbFromExec(
@@ -207,6 +218,17 @@ export {
   resolveAuthLoginModeFromReadiness,
   type AuthLoginMode,
 } from "./auth-login-mode.js";
+
+const magicLinkIssuedTokenHookStorage = new AsyncLocalStorage<
+  (email: string, token: string) => Promise<void>
+>();
+
+export function runWithMagicLinkIssuedTokenHook<T>(
+  hook: (email: string, token: string) => Promise<void>,
+  run: () => Promise<T>,
+): Promise<T> {
+  return magicLinkIssuedTokenHookStorage.run(hook, run);
+}
 
 const EXISTING_ACCOUNT_VERIFICATION_COOLDOWN_MS = 5 * 60_000;
 // Signup delivery holds its transaction, connection, and per-address lock.
@@ -283,7 +305,12 @@ function signupMethodFromRequestUrl(
 }
 
 export async function emitSignupEventForCreatedUser(
-  user: { id?: string; email?: string; name?: string | null },
+  user: {
+    id?: string;
+    email?: string;
+    name?: string | null;
+    emailVerified?: boolean;
+  },
   context?: BetterAuthUserCreateContext | null,
 ): Promise<void> {
   const email = user?.email;
@@ -292,14 +319,18 @@ export async function emitSignupEventForCreatedUser(
   const requestHeaders = context?.headers ?? context?.request?.headers ?? null;
   if (!requestHeaders) return;
   const cookieHeader = requestHeaders.get("cookie");
-  const performanceAllowed = requestAllowsConsentCategoryFromHeaders(
-    requestHeaders,
-    "performance",
-  );
-  const targetingAllowed = requestAllowsConsentCategoryFromHeaders(
-    requestHeaders,
-    "targeting",
-  );
+  const consent = {
+    performance: requestConsentCategoryStateFromHeaders(
+      requestHeaders,
+      "performance",
+    ),
+    targeting: requestConsentCategoryStateFromHeaders(
+      requestHeaders,
+      "targeting",
+    ),
+  };
+  const performanceAllowed = consent.performance === "allowed";
+  const targetingAllowed = consent.targeting === "allowed";
   const requestSessionId = performanceAllowed
     ? normalizeAnalyticsSessionId(
         requestHeaders.get("x-agent-native-session-id"),
@@ -395,10 +426,12 @@ export async function emitSignupEventForCreatedUser(
     signupMethod: signupMethodFromRequestUrl(context?.request?.url),
     authUserId: user.id,
     email,
+    emailVerified: user.emailVerified,
     name: user.name,
     attribution: eventAttribution,
     anonymousId: eventAnonymousId,
     sessionId: eventSessionId,
+    consent: ownsSignupAttribution ? consent : undefined,
   });
 }
 
@@ -422,16 +455,19 @@ export async function trackSignupEvent({
   signupMethod,
   authUserId,
   email,
+  emailVerified,
   name,
   attribution,
   anonymousId,
   sessionId,
+  consent,
 }: {
   authProvider: string;
   origin: SignupOrigin;
   signupMethod?: "google" | "magic_link" | "password";
   authUserId?: string;
   email: string;
+  emailVerified?: boolean;
   name?: string | null;
   /**
    * First-touch referral attribution derived from the visitor's `an_ft`
@@ -445,6 +481,7 @@ export async function trackSignupEvent({
   attribution?: Record<string, string | undefined>;
   anonymousId?: string;
   sessionId?: string;
+  consent?: Record<ConsentCategory, ConsentCategoryState>;
 }): Promise<void> {
   identify(email, {
     email,
@@ -459,6 +496,7 @@ export async function trackSignupEvent({
       }
     }
   }
+  delete cleanAttribution.email_verified;
   track(
     "signup",
     {
@@ -468,6 +506,15 @@ export async function trackSignupEvent({
       ...(signupMethod ? { signup_method: signupMethod } : {}),
       ...(authUserId ? { auth_user_id: authUserId } : {}),
       ...cleanAttribution,
+      ...(typeof emailVerified === "boolean"
+        ? { email_verified: emailVerified }
+        : {}),
+      ...(consent && consent.performance !== "allowed"
+        ? { analytics_consent: consent.performance }
+        : {}),
+      ...(consent && consent.targeting !== "allowed"
+        ? { attribution_consent: consent.targeting }
+        : {}),
     },
     {
       userId: email,
@@ -822,49 +869,11 @@ export function resolveSignupTrackingProperties(): Record<string, string> {
   };
 }
 
-export function shouldSkipEmailVerification(): boolean {
-  const value = process.env.AUTH_SKIP_EMAIL_VERIFICATION;
-  if (value == null) {
-    const deployContext =
-      process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT || process.env.CONTEXT;
-    return (
-      process.env.NODE_ENV === "development" ||
-      process.env.NODE_ENV === "test" ||
-      deployContext === "deploy-preview"
-    );
-  }
-  const normalized = value.trim().toLowerCase();
-  return normalized !== "" && normalized !== "0" && normalized !== "false";
-}
-
-export function isDeployPreview(): boolean {
-  const deployContext =
-    process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT || process.env.CONTEXT;
-  return deployContext === "deploy-preview";
-}
-
-export function resolveEmailPasswordAuthPolicy(
-  emailReadiness: EmailReadiness,
-): {
-  requireEmailVerification: boolean;
-  disableSignUp: boolean;
-} {
-  const emailConfigured = emailReadiness.status === "ready";
-  const emailProviderMissing = emailReadiness.status === "not-configured";
-  const declared = getAppConfig().auth.requireEmailVerification;
-  if (declared !== undefined) {
-    return {
-      requireEmailVerification: declared && emailConfigured,
-      disableSignUp: emailProviderMissing ? declared : !emailConfigured,
-    };
-  }
-  const hosted = process.env.NODE_ENV === "production" || isDeployPreview();
-  return {
-    requireEmailVerification:
-      emailConfigured && (hosted || !shouldSkipEmailVerification()),
-    disableSignUp: !emailConfigured && !emailProviderMissing,
-  };
-}
+export { isDeployPreview } from "./deploy-environment.js";
+export {
+  resolveEmailPasswordAuthPolicy,
+  shouldSkipEmailVerification,
+} from "./email-password-auth-policy.js";
 
 export function getAuthSecret(): string {
   return resolveAuthSecret();
@@ -1432,6 +1441,7 @@ export interface BetterAuthInternalAdapter {
       name?: string;
       image?: string | null;
       emailVerified?: boolean;
+      twoFactorEnabled?: boolean | null;
       onboardingRole?: string | null;
       createdAt?: Date | string;
     };
@@ -1481,7 +1491,7 @@ export interface BetterAuthInternalAdapter {
   createSession: (
     userId: string,
     dontRememberMe?: boolean,
-    override?: { expiresAt?: Date },
+    override?: { expiresAt?: Date; userAgent?: string; ipAddress?: string },
     overrideAll?: boolean,
   ) => Promise<{ token: string }>;
   deleteSession: (token: string) => Promise<void>;
@@ -1627,6 +1637,15 @@ export async function replaceUnverifiedCredentialWithGoogle(input: {
         "The unverified credential identity changed before Google linking",
       );
     }
+
+    await tx.execute({
+      sql: 'DELETE FROM "session" WHERE user_id = ?',
+      args: [input.userId],
+    });
+    await tx.execute({
+      sql: "DELETE FROM sessions WHERE LOWER(email) = LOWER(?)",
+      args: [input.email],
+    });
 
     const updated = await tx.execute({
       sql: 'UPDATE "user" SET email_verified = ?, updated_at = ? WHERE id = ? AND email = ? AND email_verified = ?',
@@ -1901,7 +1920,9 @@ async function syncGoogleProfile(
   const updates: {
     name?: string;
     image?: string;
+    emailVerified?: boolean;
   } = {};
+  if (existing.user.emailVerified !== true) updates.emailVerified = true;
   if (
     name &&
     isEmailDerivedName(existing.user.name, email) &&
@@ -1931,6 +1952,8 @@ export async function ensureGoogleAuthIdentityWithAdapter(
 ): Promise<boolean> {
   const email = identity.email.trim().toLowerCase();
   const accountId = identity.accountId.trim();
+  if (!isDeploymentEmailDomainAllowed(email))
+    throw new Error("Account domain is not allowed for this deployment");
   if (!email || !accountId) {
     throw new Error("Google identity is missing an email or account id");
   }
@@ -2067,6 +2090,61 @@ export async function ensureGoogleAuthIdentityWithAdapter(
   return false;
 }
 
+type BetterAuthInitContext = Parameters<
+  NonNullable<BetterAuthPlugin["init"]>
+>[0];
+
+/**
+ * Better Auth runs mail callbacks through `runInBackgroundOrAwait`, which logs
+ * and swallows their errors. Track the delivery promises so the runner can hand
+ * them back and a failed send fails the request.
+ */
+export function trackAuthEmailDeliveries(ctx: BetterAuthInitContext) {
+  const deliveries = new WeakSet<Promise<unknown>>();
+  const emailVerification = ctx.options.emailVerification;
+  const sendVerificationEmail = emailVerification?.sendVerificationEmail;
+  if (emailVerification && sendVerificationEmail) {
+    emailVerification.sendVerificationEmail = (...args) => {
+      const delivery = sendVerificationEmail(...args);
+      if (delivery instanceof Promise) deliveries.add(delivery);
+      return delivery;
+    };
+  }
+  const changeEmail = ctx.options.user?.changeEmail;
+  const sendChangeEmailConfirmation = changeEmail?.sendChangeEmailConfirmation;
+  if (changeEmail && sendChangeEmailConfirmation) {
+    changeEmail.sendChangeEmailConfirmation = (...args) => {
+      const delivery = sendChangeEmailConfirmation(...args);
+      if (delivery instanceof Promise) deliveries.add(delivery);
+      return delivery;
+    };
+  }
+  if (!sendVerificationEmail && !sendChangeEmailConfirmation) return;
+  const passwordOptions = ctx.options.emailAndPassword;
+  const onExistingUserSignUp = passwordOptions?.onExistingUserSignUp;
+  if (passwordOptions && onExistingUserSignUp) {
+    passwordOptions.onExistingUserSignUp = (...args) => {
+      const delivery = onExistingUserSignUp(...args);
+      deliveries.add(delivery);
+      return delivery;
+    };
+  }
+  const runInBackgroundOrAwait = ctx.runInBackgroundOrAwait.bind(ctx);
+  return {
+    context: {
+      runInBackgroundOrAwait(
+        task: Parameters<BetterAuthInitContext["runInBackgroundOrAwait"]>[0],
+      ) {
+        // Better Auth swallows even awaited task errors; verification and
+        // email-change mail must fail the request before the UI can claim
+        // mail was sent.
+        if (task instanceof Promise && deliveries.has(task)) return task;
+        return runInBackgroundOrAwait(task);
+      },
+    },
+  };
+}
+
 export async function resetBetterAuth(): Promise<void> {
   _authInitGeneration++;
   _auth = undefined;
@@ -2172,11 +2250,20 @@ async function createBetterAuthInstance(
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
     };
   }
-  recordActiveSocialSignInProviders(
-    Object.entries(socialProviders)
+  const chatgptCredentials = resolveChatGptSignInCredentials();
+  const chatgptPlugins: BetterAuthPlugin[] = chatgptCredentials
+    ? [
+        genericOAuth({
+          config: [buildChatGptOAuthProviderConfig(chatgptCredentials)],
+        }),
+      ]
+    : [];
+  const configuredSocialProviderIds = [
+    ...Object.entries(socialProviders)
       .filter(([, provider]) => Boolean(provider))
       .map(([id]) => id),
-  );
+    ...(chatgptCredentials ? ["chatgpt"] : []),
+  ];
 
   const database = await buildDatabaseConfig();
 
@@ -2195,6 +2282,12 @@ async function createBetterAuthInstance(
   const emailReadiness = getDeploymentEmailReadiness();
   const { requireEmailVerification, disableSignUp } =
     resolveEmailPasswordAuthPolicy(emailReadiness);
+  console.info("[auth] email/password sign-up policy", {
+    emailProvider: emailReadiness.provider,
+    emailReadiness: emailReadiness.status,
+    requireEmailVerification,
+    disableSignUp,
+  });
 
   const shouldMirrorGoogleAccountTokens =
     (config?.googleScopes?.length ?? 0) > 0;
@@ -2205,6 +2298,14 @@ async function createBetterAuthInstance(
   );
 
   const enterprisePlugins: BetterAuthPlugin[] = [];
+  if (
+    enterpriseAuthAdaptersBuilt &&
+    (access.sso.enabled || access.scim.enabled)
+  ) {
+    enterprisePlugins.push(
+      frameworkOrgBridgePlugin as unknown as BetterAuthPlugin,
+    );
+  }
   if (enterpriseAuthAdaptersBuilt && access.sso.enabled) {
     const { sso } = await loadOptionalPeer(
       "@better-auth/sso",
@@ -2213,23 +2314,11 @@ async function createBetterAuthInstance(
     enterprisePlugins.push(
       sso({
         domainVerification: { enabled: true },
-        resolveUser: async ({ providerUser }, context) => {
-          const existing = await context.database.findOne<{
-            id: string;
-          }>({
-            model: "user",
-            where: [
-              {
-                field: "email",
-                value: providerUser.email.trim().toLowerCase(),
-                mode: "insensitive",
-              },
-            ],
-          });
-          return existing
-            ? { action: "link", userId: existing.id, profile: "preserve" }
-            : { action: "continue" };
-        },
+        resolveUser: ({ providerId, providerUser }, context) =>
+          resolveFrameworkSSOUser(
+            { providerId, email: providerUser.email },
+            context.database,
+          ),
         provisionUserOnEveryLogin: true,
         provisionUser: async ({ user }) => {
           await autoJoinDomainMatchingOrgs(user.email, {
@@ -2260,9 +2349,6 @@ async function createBetterAuthInstance(
         "AUTH_SCIM_CREDENTIAL_HASH_SECRET (or BETTER_AUTH_SECRET) must contain at least 32 characters when SCIM is enabled",
       );
     }
-    enterprisePlugins.push(
-      frameworkOrgBridgePlugin as unknown as BetterAuthPlugin,
-    );
     enterprisePlugins.push(
       scim({
         connections: [],
@@ -2310,6 +2396,24 @@ async function createBetterAuthInstance(
           urlQueryKeys,
         });
       }
+      if (typeof token === "string" && token) {
+        const hook = magicLinkIssuedTokenHookStorage.getStore();
+        if (hook) {
+          try {
+            await hook(email, token);
+          } catch (error) {
+            console.warn(
+              "[agent-native][magic-link] failed to record Builder signup challenge:",
+              error instanceof Error ? error.name : typeof error,
+            );
+            const { captureError } = await import("./capture-error.js");
+            captureError(error, {
+              route: "magic-link",
+              tags: { phase: "builder-signup-challenge" },
+            });
+          }
+        }
+      }
       const deliveredMagicLinkUrl =
         desktopMagicLinkLandingUrl(url) ?? emailAuthLinkLandingUrl(url) ?? url;
       const { subject, html, text, appSender } = await renderTransactionalEmail(
@@ -2352,16 +2456,24 @@ async function createBetterAuthInstance(
         : CORE_VERIFY_SIGNUP_EMAIL_ID,
       { email: user.email, verifyUrl: deliveredVerifyUrl },
     );
-    await sendEmail({
-      to: user.email,
-      ...renderedEmail,
-      disableClickTracking: true,
-      templateId: emailChange
-        ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
-        : CORE_VERIFY_SIGNUP_EMAIL_ID,
-      authCritical: true,
-      timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        ...renderedEmail,
+        disableClickTracking: true,
+        templateId: emailChange
+          ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
+          : CORE_VERIFY_SIGNUP_EMAIL_ID,
+        authCritical: true,
+        timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
+      });
+    } catch (error) {
+      console.error(
+        "[auth] verification email send failed",
+        verificationEmailFailureLogFields(error, emailReadiness, user.email),
+      );
+      throw error;
+    }
   };
 
   const auth = betterAuth({
@@ -2448,13 +2560,20 @@ async function createBetterAuthInstance(
         if (!request) return;
         const token = new URL(request.url).searchParams.get("token");
         if (!token) return;
-        const db = getDbExec();
         const emailChange = await verifiedEmailChangeFromToken(
           token,
           secret,
           user.email,
         );
-        if (!emailChange) return;
+        if (!emailChange) {
+          track(
+            "email_verified",
+            { ...resolveSignupTrackingProperties(), email_verified: true },
+            { userId: user.email, authUserId: user.id },
+          );
+          return;
+        }
+        const db = getDbExec();
         try {
           await executeIdentityRekey(
             identityRekeyDbFromExec(db),
@@ -2520,6 +2639,7 @@ async function createBetterAuthInstance(
               session.userId,
               context?.context.adapter,
             );
+            if (!isDeploymentEmailDomainAllowed(email)) return false;
             const requiredProvider =
               await getRequiredAuthProviderForEmail(email);
             if (!requiredProvider) return;
@@ -2606,6 +2726,10 @@ async function createBetterAuthInstance(
               await import("../org/context.js");
             await bootstrapAdminOrganization(email);
           },
+        },
+        update: {
+          before: async (session, context) =>
+            keepRunnerSessionExpiry(session, context),
         },
       },
       user: {
@@ -2801,6 +2925,7 @@ async function createBetterAuthInstance(
               accountLockout: { enabled: true },
             }),
           ]),
+      ...chatgptPlugins,
       ...enterprisePlugins,
       ...configuredPlugins,
       {
@@ -2818,42 +2943,12 @@ async function createBetterAuthInstance(
             },
           ],
         },
-        init(ctx) {
-          const emailVerification = ctx.options.emailVerification;
-          if (!emailVerification?.sendVerificationEmail) return;
-          const sendVerificationEmail = emailVerification.sendVerificationEmail;
-          const deliveries = new WeakSet<Promise<unknown>>();
-          emailVerification.sendVerificationEmail = (...args) => {
-            const delivery = sendVerificationEmail(...args);
-            if (delivery instanceof Promise) deliveries.add(delivery);
-            return delivery;
-          };
-          const passwordOptions = ctx.options.emailAndPassword;
-          const onExistingUserSignUp = passwordOptions?.onExistingUserSignUp;
-          if (passwordOptions && onExistingUserSignUp) {
-            passwordOptions.onExistingUserSignUp = (...args) => {
-              const delivery = onExistingUserSignUp(...args);
-              deliveries.add(delivery);
-              return delivery;
-            };
-          }
-          const runInBackgroundOrAwait = ctx.runInBackgroundOrAwait.bind(ctx);
-          return {
-            context: {
-              runInBackgroundOrAwait(task) {
-                // Better Auth swallows even awaited task errors; verification
-                // must fail the request before the UI can claim mail was sent.
-                if (task instanceof Promise && deliveries.has(task))
-                  return task;
-                return runInBackgroundOrAwait(task);
-              },
-            },
-          };
-        },
+        init: trackAuthEmailDeliveries,
       },
     ],
   });
 
+  recordActiveSocialSignInProviders(configuredSocialProviderIds);
   return auth as unknown as BetterAuthInstance;
 }
 

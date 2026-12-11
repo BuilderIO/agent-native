@@ -17,6 +17,8 @@ import { writePlanLocalFiles } from "../server/lib/local-plan-files.js";
 import {
   importPlanAssets,
   applyImportedAssets,
+  skippedPlanAssetsWarning,
+  type SkippedPlanAsset,
 } from "../server/lib/plan-assets.js";
 import { createPlanVersionSnapshot } from "../server/lib/plan-versions.js";
 import { assertRecapWireframesHaveContent } from "../server/lib/visual-recap-validation.js";
@@ -65,6 +67,14 @@ function containsSalvagedBlock(
       return false;
     }) ?? false
   );
+}
+
+/** A revision later than `previous`, even when the clock hasn't moved on. */
+function revisionAfter(previous: string): string {
+  const current = nowIso();
+  return current > previous
+    ? current
+    : new Date(Date.parse(previous) + 1).toISOString();
 }
 
 export default defineAction({
@@ -180,13 +190,18 @@ export default defineAction({
         }
       }
 
+      const replaceWarnings: string[] = [];
       const incomingAssets = args.mdx["assets/"];
       if (incomingAssets && Object.keys(incomingAssets).length > 0) {
+        const skipped: SkippedPlanAsset[] = [];
         const srcByFilename = await importPlanAssets(
           args.planId,
           incomingAssets,
+          { onSkip: (asset) => skipped.push(asset) },
         );
         content = applyImportedAssets(content, srcByFilename);
+        const skippedWarning = skippedPlanAssetsWarning(skipped);
+        if (skippedWarning) replaceWarnings.push(skippedWarning);
       }
 
       await createPlanVersionSnapshot(args.planId, {
@@ -251,6 +266,7 @@ export default defineAction({
         path: planPath(bundle.plan.id, bundle.plan.kind),
         url: planPath(bundle.plan.id, bundle.plan.kind),
         ...(local?.written ? { localFiles: local } : {}),
+        ...(replaceWarnings.length > 0 ? { warnings: replaceWarnings } : {}),
       };
     }
 
@@ -290,14 +306,58 @@ export default defineAction({
         : {}),
     });
 
+    const warnings: string[] = [];
     const incomingAssetsCreate = args.mdx["assets/"];
     if (incomingAssetsCreate && Object.keys(incomingAssetsCreate).length > 0) {
-      const srcByFilename = await importPlanAssets(id, incomingAssetsCreate);
-      content = applyImportedAssets(content, srcByFilename);
-      await db
-        .update(schema.plans)
-        .set({ content: serializePlanContent(content) })
-        .where(eq(schema.plans.id, id));
+      const skipped: SkippedPlanAsset[] = [];
+      const srcByFilename = await importPlanAssets(id, incomingAssetsCreate, {
+        onSkip: (asset) => skipped.push(asset),
+      });
+      const skippedWarning = skippedPlanAssetsWarning(skipped);
+      if (skippedWarning) warnings.push(skippedWarning);
+      // The plan is listed from the insert on, so an editor can already have
+      // it open, and can save it while the assets upload. Rewrite what the plan
+      // holds at a revision only while it still holds that revision, and move
+      // the revision, which is what tells an open editor the content changed.
+      let base: { content: PlanContent; updatedAt: string } = {
+        content,
+        updatedAt: now,
+      };
+      let rewritten = false;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const written = await db
+          .update(schema.plans)
+          .set({
+            content: serializePlanContent(
+              applyImportedAssets(base.content, srcByFilename),
+            ),
+            updatedAt: revisionAfter(base.updatedAt),
+          })
+          .where(
+            and(
+              eq(schema.plans.id, id),
+              eq(schema.plans.updatedAt, base.updatedAt),
+            ),
+          )
+          .returning({ id: schema.plans.id });
+        if (written.length > 0) {
+          rewritten = true;
+          break;
+        }
+        const { plan } = await loadPlanBundle(id);
+        // Content that only reads with some blocks salvaged would lose those
+        // blocks' stored data if it were written back, so leave it as it is.
+        if (!plan.content || containsSalvagedBlock(plan.content.blocks)) break;
+        base = { content: plan.content, updatedAt: plan.updatedAt };
+      }
+      if (!rewritten) {
+        const uploaded = Object.entries(srcByFilename)
+          .map(([filename, src]) => `assets/${filename} is at ${src}`)
+          .join(", ");
+        warnings.push(
+          `The plan changed while its assets uploaded, so its image links weren't rewritten and still point at assets/ paths. ${uploaded}.`,
+        );
+      }
     }
 
     await writeEvent({
@@ -334,6 +394,7 @@ export default defineAction({
       path: planPath(id, kind),
       url: planPath(id, kind),
       ...(local?.written ? { localFiles: local } : {}),
+      ...(warnings.length > 0 ? { warnings } : {}),
     };
   },
   link: ({ result }) => {

@@ -134,6 +134,26 @@ describe("followCommentAnchors", () => {
     expect(followed.updatedAt).toBe(created);
   });
 
+  it("moves the review kit's copy of the quote too", async () => {
+    const { copyDocumentComments } =
+      await import("./document-comment-mirror.js");
+    const { commentCopyDifferences } =
+      await import("./document-comment-mirror.test-fixture.js");
+    const { documentId, id } = await addComment(page, "the plan");
+    await getDb()
+      .insert(schema.documents)
+      .values({ id: documentId, ownerEmail, title: "Page" });
+    await copyDocumentComments(documentId);
+    const next = `Here first. ${page}`;
+    expect(await commit(documentId, page, next)).toEqual([id]);
+    expect(await commentCopyDifferences(documentId)).toEqual([]);
+  });
+
+  it("saves a page whose comments haven't been copied yet", async () => {
+    const { documentId, id } = await addComment(page, "the plan");
+    expect(await commit(documentId, page, `Here first. ${page}`)).toEqual([id]);
+  });
+
   it("leaves the anchor of a quote the commit cut into", async () => {
     const { documentId, id } = await addComment(page, "the plan");
     const captured = await commentRow(id);

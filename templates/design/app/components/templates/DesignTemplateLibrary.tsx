@@ -1,3 +1,4 @@
+import { appPath } from "@agent-native/core/client/api-path";
 import {
   actionErrorMessage,
   useActionMutation,
@@ -5,34 +6,37 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { TemplatePreviewDialog } from "@agent-native/toolkit/app-shell";
-import { ShareButton } from "@agent-native/toolkit/app/sharing";
-import { designTemplateRetryKey } from "@shared/design-template-retry";
-import { IconDots } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
-import { nanoid } from "nanoid";
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { useNavigate, useSearchParams } from "react-router";
-import { toast } from "sonner";
-
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
-  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
-  AlertDialogHeader,
+  AlertDialogPopup,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuSeparator,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { DotsHorizontalIcon } from "@radix-ui/react-icons";
+import { designTemplateRetryKey } from "@shared/design-template-retry";
+import { useQueryClient } from "@tanstack/react-query";
+import { nanoid } from "nanoid";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useNavigate, useSearchParams } from "react-router";
 
+import { openDesignPath } from "@/lib/design-editor-route";
+
+import {
+  DesignShare,
+  type DesignShareHandle,
+} from "../design/share/DesignShare";
 import { DesignTemplateGrid } from "./DesignTemplateGrid";
 import { TemplatePreview } from "./TemplatePreview";
 
@@ -136,9 +140,12 @@ export function DesignTemplateLibrary({
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-designs"],
       });
-      void navigate(`/design/${result.id}`);
+      openDesignPath(navigate, `/design/${result.id}`);
     } catch (error) {
-      toast.error(actionErrorMessage(error) ?? t("templatesPage.createFailed"));
+      toast.add({
+        type: "error",
+        title: actionErrorMessage(error) ?? t("templatesPage.createFailed"),
+      });
     } finally {
       pending.current = false;
       setPendingId(null);
@@ -152,9 +159,12 @@ export function DesignTemplateLibrary({
       await queryClient.invalidateQueries({
         queryKey: ["action", "list-design-templates"],
       });
-      toast.success(t("templatesPage.deleted"));
+      toast.add({ type: "success", title: t("templatesPage.deleted") });
     } catch (error) {
-      toast.error(actionErrorMessage(error) ?? t("templatesPage.deleteFailed"));
+      toast.add({
+        type: "error",
+        title: actionErrorMessage(error) ?? t("templatesPage.deleteFailed"),
+      });
     }
   };
   return (
@@ -197,24 +207,20 @@ export function DesignTemplateLibrary({
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(null)}
       >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("templatesPage.deleteTitle")}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("templatesPage.deleteDescription", {
-                title: deleting?.title ?? "",
-              })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
+        <AlertDialogPopup>
+          <AlertDialogTitle>{t("templatesPage.deleteTitle")}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {t("templatesPage.deleteDescription", {
+              title: deleting?.title ?? "",
+            })}
+          </AlertDialogDescription>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("home.cancel")}</AlertDialogCancel>
             <AlertDialogAction onClick={() => void deleteSelected()}>
               {t("home.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AlertDialogPopup>
       </AlertDialog>
     </>
   );
@@ -230,35 +236,50 @@ function TemplateMenu({
   onDelete: () => void;
 }) {
   const t = useT();
+  const shareRef = useRef<DesignShareHandle>(null);
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild disabled={disabled}>
-        <Button
-          variant="secondary"
-          size="icon-sm"
+    <>
+      <Menu>
+        <MenuTrigger
           disabled={disabled}
-          aria-label={t("templatesPage.templateActions", {
-            title: template.title,
-          })}
+          render={
+            <IconButton
+              ref={setAnchor}
+              variant="soft"
+              disabled={disabled}
+              aria-label={t("templatesPage.templateActions", {
+                title: template.title,
+              })}
+              color="gray"
+            />
+          }
         >
-          <IconDots />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuGroup>
-          <ShareButton
-            resourceType="design-template"
-            resourceId={template.id}
-            allowedRoles={["viewer", "editor", "admin"]}
-            resourceTitle={template.title}
-            trigger="label"
-          />
-          <DropdownMenuItem disabled={disabled} onSelect={onDelete}>
-            {t("home.delete")}
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <DotsHorizontalIcon aria-hidden />
+        </MenuTrigger>
+        <MenuPopup size="sm" align="end">
+          <MenuItem onClick={() => shareRef.current?.open()}>
+            {t("designEditor.share")}…
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem color="danger" disabled={disabled} onClick={onDelete}>
+            {t("home.delete")}…
+          </MenuItem>
+        </MenuPopup>
+      </Menu>
+      <DesignShare
+        actionRef={shareRef}
+        anchor={anchor}
+        resourceType="design-template"
+        resourceId={template.id}
+        shareUrl={
+          typeof window === "undefined"
+            ? undefined
+            : `${window.location.origin}${appPath(`/templates?templateId=${encodeURIComponent(template.id)}`)}`
+        }
+        allowedRoles={["viewer", "editor", "admin"]}
+      />
+    </>
   );
 }
 
@@ -318,6 +339,7 @@ function DesignTemplatePreviewDialog({
   return (
     <TemplatePreviewDialog
       open
+      size="large"
       onOpenChange={(open) => !open && onClose()}
       title={template.title}
       restoreFocusRef={restoreFocusRef}

@@ -21,6 +21,18 @@ describe("buildStreamingFrameDocument", () => {
     expect(script).not.toMatch(/\bimport\b|\brequire\(/);
   });
 
+  it("places app head markup ahead of the streaming script", () => {
+    const doc = buildStreamingFrameDocument({
+      headMarkup: '<meta name="app-owned">',
+    });
+    expect(doc.indexOf('<meta name="app-owned">')).toBeGreaterThan(-1);
+    expect(doc.indexOf('<meta name="app-owned">')).toBeLessThan(
+      doc.indexOf("<script>"),
+    );
+    expect(buildStreamingFrameDocument()).not.toContain("app-owned");
+    expect(() => new Function(frameScript(doc))).not.toThrow();
+  });
+
   it("escapes the base href", () => {
     const doc = buildStreamingFrameDocument({
       baseHref: 'https://example.com/"><script>',

@@ -717,7 +717,7 @@ describe("SuggestionHighlight", () => {
     }
   });
 
-  it("keeps deletions quiet at rest and readable on hover, focus, or selection", () => {
+  it("keeps deletions quiet at rest and readable but struck on hover, focus, or selection", () => {
     const css = readFileSync(resolve(process.cwd(), "app/global.css"), {
       encoding: "utf8",
     });
@@ -726,10 +726,12 @@ describe("SuggestionHighlight", () => {
       /\.content-editor \.suggestion-delete\s*\{[^}]*color: hsl\(var\(--muted-foreground\)\);[^}]*text-decoration: line-through;/,
     );
     expect(css).toMatch(
-      /\.content-editor \.suggestion-delete:hover,[\s\S]*?\.content-editor \.suggestion-delete-widget:focus-visible\s*\{[^}]*color: hsl\(var\(--foreground\)\);[^}]*text-decoration: none;/,
+      /\.content-editor \.suggestion-delete:hover,[\s\S]*?\.content-editor \.suggestion-delete-widget:focus-visible\s*\{[^}]*color: hsl\(var\(--foreground\)\);/,
     );
+    // Selected removed text drops the selection's underline, which marks the
+    // new text, and stays struck so it can't be read as the replacement.
     expect(css).toMatch(
-      /\.content-editor \.suggestion-delete\.suggestion-highlight--active,[\s\S]*?\.content-editor \.suggestion-delete-widget\.suggestion-highlight--active\s*\{[^}]*color: hsl\(var\(--foreground\)\);[^}]*text-decoration: none;/,
+      /\.content-editor \.suggestion-delete\.suggestion-highlight--active,[\s\S]*?\.content-editor \.suggestion-delete-widget\.suggestion-highlight--active\s*\{[^}]*box-shadow: none;[^}]*color: hsl\(var\(--foreground\)\);[^}]*text-decoration: line-through;/,
     );
 
     const pointerAndFocusState = css.match(
@@ -738,8 +740,76 @@ describe("SuggestionHighlight", () => {
     const selectedState = css.match(
       /\.content-editor \.suggestion-delete\.suggestion-highlight--active,[\s\S]*?\.content-editor \.suggestion-delete-widget\.suggestion-highlight--active\s*\{([^}]*)\}/,
     )?.[1];
+    expect(pointerAndFocusState).not.toMatch(/text-decoration: none;/);
     expect(`${pointerAndFocusState}\n${selectedState}`).not.toMatch(
       /(?:font-size|line-height|margin|padding|border-width):/,
+    );
+  });
+
+  it("marks the active inserted words over an insertion's resting look", () => {
+    const css = readFileSync(resolve(process.cwd(), "app/global.css"), {
+      encoding: "utf8",
+    });
+    const resting = css.match(
+      /\.content-editor \.suggestion-insert\[data-suggestion-widget\],[\s\S]*?\{([^}]*)\}/,
+    )?.[1];
+    const active = css.match(
+      /\.content-editor\s+\.suggestion-insert\.suggestion-inline-widget\.suggestion-highlight--active\[data-suggestion-widget\],[\s\S]*?\{([^}]*)\}/,
+    )?.[1];
+
+    expect(resting).toContain("background: hsl(var(--suggestion) / 0.12);");
+    expect(active).toContain("background: hsl(var(--suggestion) / 0.16);");
+    expect(active).toContain(
+      "box-shadow: inset 0 -2px hsl(var(--suggestion));",
+    );
+    expect(css).not.toMatch(
+      /\.suggestion-insert\.suggestion-highlight--active/,
+    );
+    expect(css).toMatch(
+      /\.content-editor\s+\.suggestion-block-widget\.suggestion-highlight--active\[data-suggestion-widget\]\s*\{\s*box-shadow: inset 3px 0 hsl\(var\(--suggestion\)\);/,
+    );
+    expect(css).toMatch(
+      /\.content-editor\s+\.suggestion-block-widget\.suggestion-highlight--active\[data-suggestion-widget\]:not\(\s*\.suggestion-delete-widget\s*\)\s*\{\s*text-decoration: none;\s*\}/,
+    );
+  });
+
+  it("sets new words apart from the whole words they replace", () => {
+    const css = readFileSync(resolve(process.cwd(), "app/global.css"), {
+      encoding: "utf8",
+    });
+    expect(css).toMatch(
+      /\.content-editor\s+\.suggestion-inline-widget\.suggestion-insert--spaced\[data-suggestion-widget\]\s*\{[^}]*margin-inline-start: 0\.55em;/,
+    );
+
+    const text = "Clips keeps the recording you already made. Colour";
+    const insertion = (from: number, to: number, insertedText: string) => {
+      const widget = suggestionHighlightKey
+        .getState(
+          setSpecs(state(text), [
+            {
+              suggestionId: "replace",
+              kind: "replace",
+              from,
+              to,
+              insertedText,
+            },
+          ]),
+        )!
+        .decorations.find()
+        .find((deco) => deco.spec.key?.startsWith("replace:inserted:")) as any;
+      return widget.type.toDOM() as HTMLElement;
+    };
+    // "Clips keeps … made" runs to just before the full stop.
+    expect(
+      insertion(1, 43, "No special recording mode needed").className,
+    ).toContain("suggestion-insert--spaced");
+    // "ou" in "Colour" is part of a word.
+    expect(insertion(48, 50, "o").className).not.toContain(
+      "suggestion-insert--spaced",
+    );
+    // New text that starts with its own space needs no more room.
+    expect(insertion(1, 6, " Clip").className).not.toContain(
+      "suggestion-insert--spaced",
     );
   });
 
@@ -896,6 +966,118 @@ describe("SuggestionHighlight", () => {
           "div.widget Inserted words",
           "p Bravo two.",
         ]);
+      } finally {
+        view.destroy();
+      }
+    });
+
+    it.each([
+      [
+        "callout",
+        '<callout icon="💡">\n\tFirst line.\n\tNew line.\n</callout>',
+      ],
+      [
+        "toggle",
+        "<details>\n<summary>Title</summary>\n\tFirst line.\n\tNew line.\n</details>",
+      ],
+    ])(
+      "draws a saved last line of a %s inside it, below the line before",
+      (_, source) => {
+        const boxSchema = new Schema({
+          nodes: {
+            doc: { content: "block+" },
+            paragraph: {
+              group: "block",
+              content: "text*",
+              toDOM: () => ["p", 0],
+            },
+            box: {
+              group: "block",
+              content: "block+",
+              toDOM: () => ["aside", 0],
+            },
+            text: {},
+          },
+        });
+        const prose = (text: string) =>
+          boxSchema.node("paragraph", null, boxSchema.text(text));
+        const from = source.indexOf("\tNew line.");
+        const to = source.indexOf("</", from);
+        // The point is the end of the box's first line, as the page places it.
+        const point = 2 + "First line.".length;
+        const { view, mount } = mounted(
+          [
+            boxSchema.node("box", null, [prose("First line.")]),
+            prose("After."),
+          ],
+          [
+            {
+              suggestionId: "last",
+              kind: "add_block",
+              from: point,
+              to: point,
+              insertedText: source.slice(from, to),
+              insertedPresentation: { source, from, to },
+            },
+          ],
+        );
+        try {
+          expect(
+            Array.from(
+              mount.querySelector("aside")!.children,
+              (child) =>
+                `${child.tagName.toLowerCase()}${
+                  child.classList.contains("suggestion-block-widget")
+                    ? ".widget"
+                    : ""
+                } ${child.textContent}`,
+            ),
+          ).toEqual(["p First line.", "div.widget New line."]);
+          expect(mount.textContent).not.toContain("⇥");
+        } finally {
+          view.destroy();
+        }
+      },
+    );
+
+    it("keeps lines inline when text that follows them can't go after them", () => {
+      const boxSchema = new Schema({
+        nodes: {
+          doc: { content: "block+" },
+          paragraph: {
+            group: "block",
+            content: "text*",
+            toDOM: () => ["p", 0],
+          },
+          box: { group: "block", content: "block+", toDOM: () => ["aside", 0] },
+          text: {},
+        },
+      });
+      const prose = (text: string) =>
+        boxSchema.node("paragraph", null, boxSchema.text(text));
+      const source =
+        '<callout icon="💡">\n\tFirst line.\n\tNew line.\n\tXY.\n</callout>';
+      const from = source.indexOf("\tNew line.");
+      const to = source.indexOf("Y.", from);
+      // The "X" that starts the next line would be drawn at the point, before
+      // the new line, if the line went after the block the point ends.
+      const point = 2 + "First line.".length;
+      const { view, mount } = mounted(
+        [boxSchema.node("box", null, [prose("First line."), prose("Y.")])],
+        [
+          {
+            suggestionId: "tail",
+            kind: "add_block",
+            from: point,
+            to: point,
+            insertedText: source.slice(from, to),
+            insertedPresentation: { source, from, to },
+          },
+        ],
+      );
+      try {
+        expect(mount.querySelector(".suggestion-block-widget")).toBeNull();
+        expect(mount.querySelector("aside")!.children).toHaveLength(2);
       } finally {
         view.destroy();
       }
@@ -1466,28 +1648,64 @@ describe("SuggestionHighlight", () => {
     expect(deletion.type.toDOM().textContent).toBe("·⇥");
   });
 
-  it("makes contextual marked newlines visible in widgets", () => {
-    const source = "`Ec<br>ho`";
+  it("strikes a deleted link's words without spelling out where it pointed", () => {
+    const source = "Read the [park rules](https://example.com/rules) first.";
+    const from = source.indexOf("[park");
+    const to = source.indexOf(" first");
     const editorState = setSpecs(state(), [
       {
-        suggestionId: "context-code-break",
-        kind: "insert",
-        from: 1,
-        to: 1,
-        insertedText: source,
-        insertedPresentation: {
-          source,
-          from: 0,
-          to: source.length,
-        },
+        suggestionId: "deleted-link",
+        kind: "delete",
+        from: 7,
+        to: 7,
+        deletedText: source.slice(from, to),
+        deletedPresentation: { source, from, to },
       },
     ]);
-    const widget = suggestionHighlightKey
-      .getState(editorState)!
-      .decorations.find()[0] as any;
-    const dom = widget.type.toDOM();
-    expect(dom.querySelector("code")?.textContent).toBe("Ec↵ho");
+    const deletion = suggestionHighlightKey
+      .getState(editorState)
+      ?.decorations.find()
+      .find((decoration) => decoration.spec.key.includes("deleted-link"));
+    const dom = (
+      deletion as unknown as { type: { toDOM(): HTMLElement } } | undefined
+    )?.type.toDOM();
+    expect(dom?.textContent).toBe("park rules");
   });
+
+  it.each([
+    ["`Ec`<br>`ho`", ["Ec", "ho"], 1],
+    ["`Ec<br>ho`", ["Ec<br>ho"], 0],
+  ])(
+    "shows contextual code %j in widgets as the page reads it",
+    (source, codes, breaks) => {
+      const editorState = setSpecs(state(), [
+        {
+          suggestionId: "context-code-break",
+          kind: "insert",
+          from: 1,
+          to: 1,
+          insertedText: source,
+          insertedPresentation: {
+            source,
+            from: 0,
+            to: source.length,
+          },
+        },
+      ]);
+      const [widget] =
+        suggestionHighlightKey.getState(editorState)?.decorations.find() ?? [];
+      // A widget draws through its decoration's internal type.
+      const dom = (
+        widget as unknown as { type: { toDOM(): HTMLElement } } | undefined
+      )?.type.toDOM();
+      expect(
+        [...(dom?.querySelectorAll("code") ?? [])].map(
+          (code) => code.textContent,
+        ),
+      ).toEqual(codes);
+      expect(dom?.querySelectorAll("br")).toHaveLength(breaks);
+    },
+  );
 
   it("makes structural indentation visible in a zero-width widget", () => {
     const source = "\tParagraph";
@@ -1727,10 +1945,11 @@ describe("SuggestionHighlight", () => {
       ) as any
     ).type.toDOM() as HTMLElement;
 
+    expect(inserted.textContent).toBe(
+      "Bold Italic Strike Code Underline Link (https://example.test)",
+    );
+    expect(deleted.textContent).toBe("Bold Italic Strike Code Underline Link");
     for (const widget of [inserted, deleted]) {
-      expect(widget.textContent).toBe(
-        "Bold Italic Strike Code Underline Link (https://example.test)",
-      );
       expect(widget.querySelector("strong")?.textContent).toBe("Bold");
       expect(widget.querySelector("em")?.textContent).toBe("Italic");
       expect(widget.querySelector("s")?.textContent).toBe("Strike");
@@ -2134,8 +2353,11 @@ describe("settling suggestions", () => {
         ".suggestion-settling-text .comment-highlight",
       );
       expect(highlight?.getAttribute("data-comment-thread")).toBe("second");
+      expect(highlight?.getAttribute("data-comment-threads")).toBe(
+        "first second",
+      );
       expect(highlight?.className).toBe(
-        "comment-highlight comment-highlight--active",
+        "comment-highlight comment-highlight--overlap comment-highlight--active",
       );
     } finally {
       view.destroy();

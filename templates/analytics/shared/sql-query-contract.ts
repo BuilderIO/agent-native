@@ -21,6 +21,7 @@ export interface SqlQueryExecutionMetadata {
   partial?: boolean;
   /** When these rows were first received, preserved across cache hits. */
   fetchedAt?: string;
+  refreshPending?: boolean;
   /**
    * Generation of the warehouse model these rows were read from, as read
    * before the original query; preserved across cache hits. Absent when the
@@ -101,6 +102,10 @@ export function isSqlQueryAccessDenied(error: unknown): error is Error {
   );
 }
 
+/**
+ * Sources whose server keeps a cache that a panel's Refresh can skip: BigQuery
+ * results, and the run cache of a program panel's data program.
+ */
 export function supportsSqlQueryCacheBypass(source: string): boolean {
-  return source === "bigquery";
+  return source === "bigquery" || source === "program";
 }

@@ -32,6 +32,7 @@ import { parseStoredChapters } from "../../../shared/stored-chapters.js";
 import {
   normalizeTranscriptSegments,
   parseTranscriptSegments,
+  storedSegmentsUnreadable,
 } from "../../../shared/transcript-segments.js";
 import { resolveTranscriptPresentation } from "../../../shared/transcript-status.js";
 import { getDb, schema } from "../../db/index.js";
@@ -44,11 +45,13 @@ import {
 } from "../../lib/pending-redactions.js";
 import { resolvePlayerThumbnailUrl } from "../../lib/player-thumbnail-url.js";
 import { resolvePlayerVideoUrl } from "../../lib/player-video-url.js";
+import { listRecordingComments } from "../../lib/recording-comments.js";
 import {
   canOpenDirectRecordingPage,
   isRecordingExpiredForViewer,
   isRecordingTrashedForViewer,
   type RecordingPageAccessRole,
+  recordingUsesSharePassword,
 } from "../../lib/recording-page-access.js";
 import { hasExplicitRecordingShare } from "../../lib/recording-share-grant.js";
 import {
@@ -110,11 +113,13 @@ function setProtectedMediaAccessCookie(
   recordingId: string,
   password: string | null | undefined,
   sharePasswordVersion: string | null | undefined,
+  visibility: "private" | "org" | "public",
 ): string {
   const resourceId = getRecordingAccessTokenResourceId(
     recordingId,
     password,
     sharePasswordVersion,
+    visibility,
   );
   // This helper runs only after the share or agent-access gate above.
   const existingToken = getHeader(event, "x-clips-media-token") ?? "";
@@ -242,6 +247,7 @@ export default defineEventHandler(async (event) => {
           rec.id,
           rec.password,
           rec.sharePasswordVersion,
+          rec.visibility,
         ),
       }).ok
     : false;
@@ -316,7 +322,11 @@ export default defineEventHandler(async (event) => {
 
   let protectedMediaToken: string | null = null;
   let commentAccessToken: string | null = null;
-  if (rec.password && !viewerIsOwner) {
+  if (
+    recordingUsesSharePassword(rec.visibility) &&
+    rec.password &&
+    !viewerIsOwner
+  ) {
     if (!tokenAllowsAgentAccess) {
       if (!password) {
         // No password supplied at all â€” this is the initial load or a
@@ -351,6 +361,7 @@ export default defineEventHandler(async (event) => {
       recordingId,
       rec.password,
       rec.sharePasswordVersion,
+      rec.visibility,
     );
   } else if (tokenAllowsAgentAccess && !viewerIsOwner) {
     protectedMediaToken = setProtectedMediaAccessCookie(
@@ -358,6 +369,7 @@ export default defineEventHandler(async (event) => {
       recordingId,
       rec.password,
       rec.sharePasswordVersion,
+      rec.visibility,
     );
   }
 
@@ -369,25 +381,9 @@ export default defineEventHandler(async (event) => {
 
   const comments =
     rec.enableComments || viewerIsOwner
-      ? await db
-          .select()
-          .from(schema.recordingComments)
-          .where(eq(schema.recordingComments.recordingId, recordingId))
-          .orderBy(
-            asc(schema.recordingComments.videoTimestampMs),
-            asc(schema.recordingComments.createdAt),
-          )
+      ? await listRecordingComments(recordingId)
       : [];
   const hydratedComments = await hydrateCommentAuthorNames(comments);
-  const commentMentions = new Map(
-    hydratedComments.map((comment) => [
-      comment.id,
-      displayCommentMentions(comment.mentionsJson),
-    ]),
-  );
-  for (const comment of hydratedComments) {
-    Reflect.deleteProperty(comment, "mentionsJson");
-  }
 
   const reactions = rec.enableReactions
     ? await db
@@ -464,6 +460,7 @@ export default defineEventHandler(async (event) => {
               recordingId,
               rec.password,
               rec.sharePasswordVersion,
+              rec.visibility,
             ),
           })
         : undefined;
@@ -569,6 +566,9 @@ export default defineEventHandler(async (event) => {
           fullText: transcript.fullText,
           failureReason: transcriptPresentation.failureReason,
           segments: transcriptSegments,
+          ...(storedSegmentsUnreadable(transcript.segmentsJson)
+            ? { segmentsUnreadable: true as const }
+            : {}),
         }
       : null,
     comments: hydratedComments.map((c) => ({
@@ -579,10 +579,10 @@ export default defineEventHandler(async (event) => {
       authorEmail: c.authorEmail,
       authorName: c.authorName,
       content: c.content,
-      mentions: commentMentions.get(c.id) ?? [],
+      mentions: displayCommentMentions(c.mentions),
       videoTimestampMs: c.videoTimestampMs,
       emojiReactionsJson: c.emojiReactionsJson,
-      resolved: Boolean(c.resolved),
+      resolved: c.resolved,
       createdAt: c.createdAt,
       updatedAt: c.updatedAt,
     })),

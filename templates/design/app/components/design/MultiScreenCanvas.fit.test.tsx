@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -13,6 +14,11 @@ import { MultiScreenCanvas } from "./MultiScreenCanvas";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
+}));
+
+vi.mock("@/hooks/use-generating-design-preview", () => ({
+  GENERATION_DRAFT_SETTLE_MS: 0,
+  useGeneratingDesignPreview: () => null,
 }));
 
 const SURFACE_WIDTH = 800;
@@ -194,6 +200,66 @@ describe("MultiScreenCanvas auto-fit framing", () => {
     expect(frameScreenRight).toBeLessThanOrEqual(
       SURFACE_WIDTH - chromeInsetRight,
     );
+  });
+
+  const EDITOR_PANE = { width: 1437, height: 780 };
+  const EDITOR_INSETS = { chromeInsetLeft: 320, chromeInsetRight: 280 };
+
+  it("fits a single frame wider than the pane fully between the chrome insets", async () => {
+    const view = await renderScreens([1440], {
+      height: 900,
+      zoom: 60,
+      paneSize: EDITOR_PANE,
+      ...EDITOR_INSETS,
+    });
+    const frame = frameScreenRect(view, 0, 1440, 900);
+    const visibleRight = EDITOR_PANE.width - EDITOR_INSETS.chromeInsetRight;
+    expect(view.scale).toBeLessThan(0.6);
+    expect(frame.left).toBeGreaterThan(EDITOR_INSETS.chromeInsetLeft);
+    expect(frame.right).toBeLessThan(visibleRight);
+    expect(frame.left - EDITOR_INSETS.chromeInsetLeft).toBeCloseTo(
+      visibleRight - frame.right,
+      4,
+    );
+  });
+
+  it("keeps a single frame's top-left corner in view when it cannot fit even at the minimum zoom", async () => {
+    const view = await renderScreens([16384], {
+      height: 900,
+      chromeInsetLeft: 300,
+    });
+    const frame = frameScreenRect(view, 0, 16384, 900);
+    expect(view.scale).toBeCloseTo(0.1, 6);
+    expect(frame.left).toBeCloseTo(300, 4);
+    expect(frame.right).toBeGreaterThan(SURFACE_WIDTH);
+    expect(frame.top).toBeGreaterThan(0);
+  });
+
+  it("fits the generating frame of an empty design between the chrome insets", async () => {
+    pane = EDITOR_PANE;
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={new QueryClient()}>
+          <MultiScreenCanvas
+            screens={[]}
+            zoom={60}
+            creation={{ activeTool: "move" }}
+            geometry={{ geometryById: {} }}
+            onPick={() => {}}
+            camera={EDITOR_INSETS}
+            generatingDesignId="design-1"
+            activeDesignId="design-1"
+          />
+        </QueryClientProvider>,
+      );
+    });
+    const view = readView(container);
+    const frame = frameScreenRect(view, 0, 1440, 900);
+    const visibleRight = EDITOR_PANE.width - EDITOR_INSETS.chromeInsetRight;
+    expect(frame.left).toBeGreaterThan(EDITOR_INSETS.chromeInsetLeft);
+    expect(frame.right).toBeLessThan(visibleRight);
+    expect(frame.top).toBeGreaterThan(0);
+    expect(frame.top + frame.height).toBeLessThan(EDITOR_PANE.height);
   });
 
   it("fits the initial camera to board objects when the design has no screens", async () => {

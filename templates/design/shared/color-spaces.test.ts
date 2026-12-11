@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import {
   clipToGamut,
   deltaEOk,
@@ -32,7 +30,9 @@ import {
   type ColorMode,
   type Vec3,
   type WideColor,
-} from "./color-spaces";
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
+import { describe, expect, it } from "vitest";
+
 import { rgbaToHex } from "./color-utils";
 
 /*

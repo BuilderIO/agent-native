@@ -122,6 +122,17 @@ describe("parseSkillFrontmatter", () => {
     expect(meta.scope).toBeUndefined();
   });
 
+  it("reads disable-model-invocation and when_to_use", () => {
+    expect(
+      parseSkillFrontmatter(
+        "---\nname: foo\ndescription: hello\nwhen_to_use: When asked.\ndisable-model-invocation: yes\n---\nbody",
+      ),
+    ).toMatchObject({
+      whenToUse: "When asked.",
+      disableModelInvocation: true,
+    });
+  });
+
   it("marks an unknown scope value invalid rather than defaulting to both", () => {
     const meta = parseSkillFrontmatter(
       "---\nname: foo\ndescription: hello\nscope: production\n---\nbody",
@@ -299,6 +310,52 @@ describe("getDevelopmentSkills", () => {
 });
 
 describe("generateSkillsPromptBlock scope filtering", () => {
+  it("controls generated reference annotations without changing development output or bundle contents", () => {
+    const entry: Skill = {
+      ...skill("references", "both"),
+      meta: {
+        name: "references",
+        description: "Authored reference instructions.",
+      },
+      extraFiles: ["references/guide.md", "image.png"],
+      files: { "references/guide.md": "Reference body" },
+    };
+    const bundle = bundleWith([entry]);
+    const defaultBlock = generateSkillsPromptBlock(bundle);
+    expect(defaultBlock).toContain(
+      'refs via docs-search --slug "skill-references--<ref>": references-guide',
+    );
+    expect(defaultBlock).toContain("also contains: image.png");
+    expect(
+      generateSkillsPromptBlock(bundle, undefined, {
+        includeSupportingFiles: true,
+      }),
+    ).toBe(defaultBlock);
+    const withoutSupportingFiles = generateSkillsPromptBlock(
+      bundle,
+      undefined,
+      {
+        includeSupportingFiles: false,
+      },
+    );
+    expect(withoutSupportingFiles).toContain(
+      "Authored reference instructions.",
+    );
+    expect(withoutSupportingFiles).toContain("[skill-references]");
+    expect(withoutSupportingFiles).not.toContain("refs via");
+    expect(withoutSupportingFiles).not.toContain("also contains:");
+    expect(generateDevelopmentSkillsPromptBlock(bundle)).toContain(
+      "also contains: references/guide.md, image.png",
+    );
+    expect(bundle.skills.references?.extraFiles).toEqual([
+      "references/guide.md",
+      "image.png",
+    ]);
+    expect(bundle.skills.references?.files?.["references/guide.md"]).toBe(
+      "Reference body",
+    );
+  });
+
   it("omits scope: dev skills from the prompt block", () => {
     const bundle = bundleWith([
       skill("runtime-one", "both"),
@@ -323,6 +380,28 @@ describe("generateSkillsPromptBlock scope filtering", () => {
     const hints = block.match(/before starting a task it applies to/g) ?? [];
     expect(hints).toHaveLength(1);
     expect(block).toContain("Do not repeat an equivalent lookup");
+  });
+
+  it("leaves out skills with disable-model-invocation and appends when_to_use", () => {
+    const manual = skill("manual-one", "both");
+    const listed = skill("listed-one", "both");
+    const bundle = bundleWith([
+      { ...manual, meta: { ...manual.meta, disableModelInvocation: true } },
+      {
+        ...listed,
+        meta: {
+          ...listed.meta,
+          description: "Does a thing.",
+          whenToUse: "When asked to.",
+        },
+      },
+    ]);
+    const block = generateSkillsPromptBlock(bundle);
+    expect(block).not.toContain("manual-one");
+    expect(block).toContain("Does a thing. When asked to.");
+    expect(generateDevelopmentSkillsPromptBlock(bundle)).toContain(
+      "manual-one",
+    );
   });
 
   it("returns empty string when every skill is dev-scoped", () => {
@@ -678,7 +757,7 @@ describe("readAgentsBundleFromFs", () => {
     const runtimeSkills = getRuntimeSkills(bundle);
     const expected = [
       "design-generation",
-      "design-systems",
+      "design-tokens",
       "export-handoff",
       "hubspot-email",
       "hubspot-email-review",

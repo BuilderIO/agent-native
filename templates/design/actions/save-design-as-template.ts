@@ -38,6 +38,7 @@ export default defineAction({
     description: z.string().trim().max(500).optional(),
     category: designTemplateCategorySchema.optional().default("other"),
   }),
+  mcpTool: "search",
   run: async ({ designId, title, description, category }, ctx) => {
     const access = await resolveAccess("design", designId);
     if (!access || !["owner", "admin", "editor"].includes(access.role)) {
@@ -68,9 +69,10 @@ export default defineAction({
     const snapshot = await buildDesignSnapshot(designId, rawData);
     const screenFiles = snapshot.files.filter(isOverviewScreenFile);
     if (screenFiles.length === 0) {
-      throw new Error(
-        "Add at least one design screen before saving a template.",
-      );
+      fail("Add at least one design screen before saving a template.", {
+        errorCode: "template_requires_screen",
+        statusCode: 400,
+      });
     }
 
     const ownerEmail = getRequestUserEmail();
@@ -104,10 +106,6 @@ export default defineAction({
           (typeof source.description === "string" ? source.description : null),
         category,
         sourceDesignId: designId,
-        designSystemId:
-          typeof source.designSystemId === "string"
-            ? source.designSystemId
-            : null,
         data: JSON.stringify(data),
         width: dimensions.width,
         height: dimensions.height,

@@ -1,3 +1,4 @@
+import type { AgentChatMessage } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import type { ResourceView } from "@agent-native/core/client/resources/resource-views";
@@ -43,7 +44,6 @@ import {
   useState,
   type ComponentProps,
 } from "react";
-import { toast } from "sonner";
 
 import { uploadedSkillSlug } from "../../../../skill-upload.js";
 import { PromptComposer } from "../../../chat/index.js";
@@ -54,6 +54,7 @@ import {
   requestSkillFromAgent,
   ResourcesPanel,
 } from "../../../resources/index.js";
+import { toast } from "../../../shared/toast.js";
 
 /** Filled by the panel with a function that opens a resource in its editor. */
 export type OpenResourceRef = { current: ((id: string) => void) | null };
@@ -75,6 +76,7 @@ export function useOrganizationResourceAccess() {
   return {
     canEditOrg: canEditOrganizationResources(org),
     orgName: org?.orgName ?? null,
+    hasOrg: Boolean(org?.orgId),
   };
 }
 
@@ -87,11 +89,13 @@ export function ResourceSettingsPage({
   groups,
   openResourceRef,
   onEditingChange,
+  trashRemovedSkills,
 }: {
   view: ResourceView;
   groups: readonly ResourceSettingsGroupConfig[];
   openResourceRef: OpenResourceRef;
   onEditingChange?: (editing: boolean) => void;
+  trashRemovedSkills?: boolean | undefined;
 }) {
   return (
     <ResourcesPanel
@@ -102,6 +106,7 @@ export function ResourceSettingsPage({
       settingsGroups={groups}
       openResourceRef={openResourceRef}
       onEditingChange={onEditingChange}
+      trashRemovedSkills={trashRemovedSkills}
     />
   );
 }
@@ -207,11 +212,16 @@ export function useSeedResource(onCreated: (resource: ResourceMeta) => void) {
 export function AddSkillMenu({
   scope,
   placement,
+  label,
   onCreated,
+  onDescribe,
 }: {
   scope: EditableResourceScope;
   placement: AddActionPlacement;
+  /** Defaults to "Add skill". */
+  label?: string | undefined;
   onCreated: (resource: ResourceMeta) => void;
+  onDescribe?: ((message: AgentChatMessage) => Promise<void>) | undefined;
 }) {
   const t = useT();
   const [describing, setDescribing] = useState(false);
@@ -266,7 +276,7 @@ export function AddSkillMenu({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <AddButton
-            label={t("agentChat.settingsResources.skills.add")}
+            label={label ?? t("agentChat.settingsResources.skills.add")}
             placement={placement}
             pending={create.isPending}
             disabled={create.isPending}
@@ -297,8 +307,8 @@ export function AddSkillMenu({
               "agentChat.settingsResources.skills.describePlaceholder",
             )}
             draftScope="settings:create-skill"
-            onSubmit={(text) => {
-              requestSkillFromAgent(text, scope);
+            onSubmit={async (text) => {
+              await requestSkillFromAgent(text, scope, onDescribe);
               setDescribing(false);
             }}
           />
@@ -414,6 +424,7 @@ function CreateFileDialog({
         path,
         content: "",
         shared: scope === "shared",
+        uniquePath: true,
       });
       onOpenChange(false);
       onCreated(resource);

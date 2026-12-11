@@ -43,6 +43,11 @@ vi.mock("../../server/secret-key-aliases.js", () => ({
       : { value: null, lookupFailed: false },
 }));
 
+vi.mock("../../search/semantic.js", () => ({
+  forgetSemanticSearchForOrg: async () => undefined,
+  requeueSemanticSearchForOrg: async () => undefined,
+}));
+
 vi.mock("../../audit/record.js", () => ({
   recordActionAudit: async () => {},
 }));
@@ -59,7 +64,7 @@ const ctx = (userEmail: string) => ({
 });
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`
     CREATE TABLE org_members (
       org_id TEXT NOT NULL,

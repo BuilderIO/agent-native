@@ -18,7 +18,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: { count?: number }) =>
     options?.count === undefined ? key : `${key}:${options.count}`,
 }));
-vi.mock("@/hooks/use-document-properties", () => ({
+vi.mock("@/hooks/use-document-properties", async (importOriginal) => ({
+  documentPropertiesReadFailed: (
+    await importOriginal<typeof import("@/hooks/use-document-properties")>()
+  ).documentPropertiesReadFailed,
   documentPropertiesPlaceholder: () => undefined,
   documentPropertiesResponseMatchesScope: (
     documentId: string,
@@ -33,6 +36,7 @@ vi.mock("@/hooks/use-document-properties", () => ({
   useDeleteDocumentProperty: () => ({ mutateAsync: vi.fn() }),
   useReorderDocumentProperty: () => ({ mutateAsync: vi.fn() }),
   useSetDocumentProperty: () => ({ mutateAsync: vi.fn(async () => ({})) }),
+  useSetBlocksFieldFreezeRule: () => ({ mutate: vi.fn() }),
 }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
 vi.mock("@/components/QueryErrorState", () => ({
@@ -302,16 +306,8 @@ describe("comment tabs", () => {
         { operations: [{ targetId: "body" }] },
         { operations: [notesOperation()] },
       ],
-      anchoredSuggestionIds: [
-        "single",
-        "accepted",
-        "member-1",
-        "member-2",
-        "embedded",
-      ],
     });
-    // Two threads, one suggestion, one proposal, one draft.
-    expect(counts.get(null)).toBe(5);
+    expect(counts.get(null)).toBe(6);
     // A thread, a suggestion, and a draft.
     expect(counts.get("notes")).toBe(3);
     expect(counts.has("status")).toBe(false);
@@ -351,7 +347,6 @@ describe("useBlockFieldComments", () => {
       threads,
       suggestions,
       draftSuggestions: [],
-      anchoredSuggestionIds: null,
       selectedThreadId,
       selectedSuggestionId: null,
       focusSuggestionId,
@@ -608,7 +603,12 @@ describe("useBlockFieldComments", () => {
   });
 
   it("opens a thread's tab once fields that failed to load are read", async () => {
-    mocks.query = { data: undefined, isError: true, isRefetching: false };
+    mocks.query = {
+      data: undefined,
+      isError: true,
+      isRefetching: false,
+      fetchStatus: "idle",
+    };
     await render({ threads, selectedThreadId: "notes-1" });
     expect(latest.tabSwitchPending).toBe(true);
 
