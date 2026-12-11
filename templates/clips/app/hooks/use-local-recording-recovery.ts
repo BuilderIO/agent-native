@@ -13,6 +13,7 @@ import {
   claimRecordingBackupLock,
   claimRecordingBackupOwner,
   deleteRecordingBackup,
+  getRecordingBackupMeta,
   listRecordingBackupMetas,
   liveRecordingBackupIds,
   recordingBackupAvailable,
@@ -135,17 +136,48 @@ export async function findLocalRecordingsToFinish(
             : proof === "mismatch"
               ? "mismatch"
               : "unverified";
-        const keptAfterUploadAt =
-          meta.keptAfterUpload === kept && meta.keptAfterUploadAt
-            ? meta.keptAfterUploadAt
-            : new Date(nowMs).toISOString();
-        pending.push(
-          await updateRecordingBackupMeta(meta.recordingId, {
-            state: "uploaded",
-            keptAfterUpload: kept,
-            keptAfterUploadAt,
-          }),
-        );
+        const claim = await claimRecordingBackupLock(meta.recordingId);
+        if (claim.status !== "held") {
+          if (claim.status === "busy") waitingOnServer += 1;
+          else pending.push(meta);
+          continue;
+        }
+        try {
+          const current = await getRecordingBackupMeta(meta.recordingId);
+          if (!current) continue;
+          if (
+            current.state !== meta.state ||
+            current.serverRecordingId !== meta.serverRecordingId ||
+            current.keptAfterUpload !== meta.keptAfterUpload ||
+            current.keptAfterUploadAt !== meta.keptAfterUploadAt ||
+            current.uploadedAt !== meta.uploadedAt ||
+            current.bytes !== meta.bytes ||
+            current.chunkCount !== meta.chunkCount ||
+            current.durationMs !== meta.durationMs ||
+            current.completedAt !== meta.completedAt ||
+            current.incomplete !== meta.incomplete
+          ) {
+            pending.push(current);
+            waitingOnServer += 1;
+            continue;
+          }
+          const keptAfterUploadAt =
+            current.keptAfterUpload === kept
+              ? (current.keptAfterUploadAt ??
+                current.uploadedAt ??
+                current.completedAt ??
+                current.savedAt)
+              : new Date(nowMs).toISOString();
+          pending.push(
+            await updateRecordingBackupMeta(meta.recordingId, {
+              state: "uploaded",
+              keptAfterUpload: kept,
+              keptAfterUploadAt,
+            }),
+          );
+        } finally {
+          claim.release();
+        }
         continue;
       }
       if (server?.found && !meta.ownerEmail) {
@@ -361,7 +393,10 @@ export function useLocalRecordingRecovery(
         },
         onResult: ({ pending }) => {
           const newest = pending.length > 0 ? pending[0] : undefined;
-          if (newest === undefined) return;
+          if (newest === undefined) {
+            toast.dismiss(RECOVERY_TOAST_ID);
+            return;
+          }
           offerLocalRecording({
             meta: newest,
             t,

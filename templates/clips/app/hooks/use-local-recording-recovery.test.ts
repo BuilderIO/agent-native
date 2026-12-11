@@ -284,7 +284,13 @@ describe("findLocalRecordingsToFinish", () => {
         keptAfterUpload: "unverified",
       }),
     );
-    mocks.fetchServerUploadStatus.mockResolvedValue(ready(null));
+    mocks.fetchServerUploadStatus.mockResolvedValue({
+      found: true,
+      status: "failed",
+      verificationPending: false,
+      sourceSizeBytes: null,
+      durationMs: null,
+    });
 
     const scan = await findLocalRecordingsToFinish(
       "me@example.com",

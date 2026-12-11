@@ -16,6 +16,7 @@ import {
   getRecordingBackupMeta,
   putRecordingBackupChunk,
   putRecordingBackupMeta,
+  updateRecordingBackupMeta,
 } from "@/lib/recording-backup";
 import { FakeLockManager } from "@/lib/testing/fake-lock-manager";
 
@@ -63,6 +64,41 @@ afterEach(() => {
 });
 
 describe("reconciling ready local copies", () => {
+  it("does not overwrite a retry completed during the server status lookup", async () => {
+    await saveCopy();
+    mocks.fetchServerUploadStatus.mockImplementationOnce(async () => {
+      await updateRecordingBackupMeta("reconciled", {
+        state: "recorded-local",
+        keptAfterUpload: null,
+        keptAfterUploadAt: null,
+        serverRecordingId: "retry-server-id",
+      });
+      return {
+        found: true,
+        status: "ready",
+        verificationPending: false,
+        sourceSizeBytes: null,
+        durationMs: 4_000,
+      };
+    });
+
+    const scan = await findLocalRecordingsToFinish("me@example.com");
+
+    expect(scan.pending[0]).toMatchObject({
+      state: "recorded-local",
+      keptAfterUpload: null,
+      keptAfterUploadAt: null,
+      serverRecordingId: "retry-server-id",
+    });
+    expect(scan.waitingOnServer).toBe(1);
+    expect(await getRecordingBackupMeta("reconciled")).toMatchObject({
+      state: "recorded-local",
+      keptAfterUpload: null,
+      keptAfterUploadAt: null,
+      serverRecordingId: "retry-server-id",
+    });
+  });
+
   it("starts reminder age when a processing copy becomes unverified", async () => {
     await saveCopy();
     const retainedAtMs = Date.parse("2026-12-10T10:00:00.000Z");

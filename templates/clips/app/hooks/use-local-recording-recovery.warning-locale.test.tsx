@@ -24,6 +24,32 @@ import {
 describe("recovery warning localization", () => {
   const { mount, switchToSpanish, getContainer } = setupRecoveryLocale();
 
+  it("dismisses the active reminder when its retained copy ages out", async () => {
+    await mount();
+    const oldDate = "2026-10-01T10:00:00.000Z";
+    await updateRecordingBackupMeta("unfinished", {
+      completedAt: oldDate,
+      uploadedAt: oldDate,
+      state: "uploaded",
+      localOnly: false,
+      serverRecordingId: "server-recording",
+      keptAfterUpload: "unverified",
+    });
+    vi.spyOn(upload, "fetchServerUploadStatus").mockResolvedValue({
+      found: true,
+      status: "ready",
+      verificationPending: false,
+      sourceSizeBytes: null,
+      durationMs: 4_000,
+    });
+
+    await act(async () =>
+      document.dispatchEvent(new Event("visibilitychange")),
+    );
+
+    await vi.waitFor(() => expect(renderedToast()).toBeNull());
+  });
+
   it("updates title and controls when the interface language changes", async () => {
     const release = await mount();
     await switchToSpanish(release);
