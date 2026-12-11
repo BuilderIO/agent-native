@@ -46,15 +46,6 @@ const mocks = vi.hoisted(() => {
   const readLiveSourceFile = vi.fn();
   const writeInlineSourceFile = vi.fn();
   const snapshotDesignBeforeAgentEdit = vi.fn().mockResolvedValue(null);
-  const getGenerationCreativeContext = vi.fn().mockResolvedValue(null);
-  const isCreativeContextOffForUser = vi.fn().mockResolvedValue(false);
-  const recordGenerationCreativeContext = vi.fn().mockResolvedValue(undefined);
-  const validateGenerationCreativeContext = vi.fn().mockResolvedValue({
-    contextMode: "off",
-    contextPackId: null,
-    reuseLabels: [],
-  });
-
   return {
     db,
     fileRow,
@@ -63,10 +54,6 @@ const mocks = vi.hoisted(() => {
     readLiveSourceFile,
     writeInlineSourceFile,
     snapshotDesignBeforeAgentEdit,
-    getGenerationCreativeContext,
-    isCreativeContextOffForUser,
-    recordGenerationCreativeContext,
-    validateGenerationCreativeContext,
   };
 });
 
@@ -104,21 +91,6 @@ vi.mock("@agent-native/core/collab", () => ({
   agentUpdateSelection: vi.fn(),
 }));
 
-vi.mock("@agent-native/creative-context/server", () => ({
-  getGenerationCreativeContext: (...args: unknown[]) =>
-    mocks.getGenerationCreativeContext(...args),
-  isCreativeContextOffForUser: (...args: unknown[]) =>
-    mocks.isCreativeContextOffForUser(...args),
-  recordGenerationCreativeContext: (...args: unknown[]) =>
-    mocks.recordGenerationCreativeContext(...args),
-  replaceCreativeContextElementProvenance: (
-    _previous: unknown,
-    next: unknown,
-  ) => next,
-  validateGenerationCreativeContext: (...args: unknown[]) =>
-    mocks.validateGenerationCreativeContext(...args),
-}));
-
 vi.mock("../server/source-workspace.js", async () => {
   const actual = await vi.importActual<
     typeof import("../server/source-workspace.js")
@@ -144,16 +116,33 @@ describe("edit-design conflict retry", () => {
     mocks.readLiveSourceFile.mockReset();
     mocks.writeInlineSourceFile.mockReset();
     mocks.snapshotDesignBeforeAgentEdit.mockReset().mockResolvedValue(null);
-    mocks.getGenerationCreativeContext.mockReset().mockResolvedValue(null);
-    mocks.isCreativeContextOffForUser.mockReset().mockResolvedValue(false);
-    mocks.recordGenerationCreativeContext
-      .mockReset()
-      .mockResolvedValue(undefined);
-    mocks.validateGenerationCreativeContext.mockReset().mockResolvedValue({
-      contextMode: "off",
-      contextPackId: null,
-      reuseLabels: [],
+  });
+
+  it("does not persist any edit when a later batch edit is ambiguous", async () => {
+    mocks.readLiveSourceFile.mockResolvedValueOnce({
+      content: "<main>first repeated repeated</main>",
+      versionHash: "h0",
+      language: "html",
     });
+
+    await expect(
+      action.run({
+        designId: "design_1",
+        filename: "index.html",
+        edits: [
+          { search: "first", replace: "changed" },
+          { search: "repeated", replace: "changed" },
+        ],
+      } as never),
+    ).rejects.toMatchObject({
+      noWrite: true,
+      errorCode: "design_edit_conflict",
+      message: expect.stringContaining(
+        "None of the edits in this batch were saved",
+      ),
+    });
+    expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
+    expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
   });
 
   it("re-reads and reapplies search-replace edits after a persist conflict", async () => {
@@ -181,7 +170,6 @@ describe("edit-design conflict retry", () => {
       designId: "design_1",
       filename: "index.html",
       edits: [{ search: "Hello", replace: "Hi" }],
-      reuseLabels: [],
     } as never);
 
     expect(mocks.readLiveSourceFile).toHaveBeenCalledTimes(2);
@@ -189,91 +177,8 @@ describe("edit-design conflict retry", () => {
     expect(mocks.writeInlineSourceFile.mock.calls[1][0].content).toBe(
       "<main>Hi base, plus a concurrent change</main>",
     );
+    // oracle-change: Creative context removed from Design; its assertions no longer apply
     expect(result).toMatchObject({ changed: true, editsApplied: 1 });
-    expect(mocks.getGenerationCreativeContext).not.toHaveBeenCalled();
-    expect(mocks.validateGenerationCreativeContext).not.toHaveBeenCalled();
-    expect(mocks.recordGenerationCreativeContext).not.toHaveBeenCalled();
-  });
-
-  it("applies the edit and names a reuse label it could not record", async () => {
-    mocks.readLiveSourceFile.mockResolvedValueOnce({
-      content: "<main>Hello base</main>",
-      versionHash: "h0",
-      language: "html",
-    });
-    mocks.writeInlineSourceFile.mockResolvedValueOnce({
-      versionHash: "h1",
-      changed: true,
-      updatedAt: "2026-11-09T00:00:00.000Z",
-    });
-
-    const result = await action.run({
-      designId: "design_1",
-      filename: "index.html",
-      edits: [{ search: "Hello", replace: "Hi" }],
-      reuseLabels: [
-        {
-          kind: "image",
-          label: "User's attached photo",
-          dataRole: "untrusted-reference",
-        },
-      ],
-    } as never);
-
-    expect(result).toMatchObject({
-      changed: true,
-      editsApplied: 1,
-      ignoredReuseLabels: [
-        {
-          kind: "image",
-          label: "User's attached photo",
-          reason: "missing-item-ids",
-        },
-      ],
-    });
-    // Validating the generated fallback on a design without a pack throws when
-    // the library has documents, which would turn this save back into a refusal.
-    expect(mocks.validateGenerationCreativeContext).not.toHaveBeenCalled();
-    expect(mocks.recordGenerationCreativeContext).not.toHaveBeenCalled();
-  });
-
-  it("ignores an item-backed label when Creative Context is off for the effective mode", async () => {
-    mocks.isCreativeContextOffForUser.mockResolvedValueOnce(true);
-    mocks.readLiveSourceFile.mockResolvedValueOnce({
-      content: "<main>Hello base</main>",
-      versionHash: "h0",
-      language: "html",
-    });
-    mocks.writeInlineSourceFile.mockResolvedValueOnce({
-      versionHash: "h1",
-      changed: true,
-      updatedAt: "2026-11-09T00:00:00.000Z",
-    });
-
-    const result = await action.run({
-      designId: "design_1",
-      filename: "index.html",
-      edits: [{ search: "Hello", replace: "Hi" }],
-      reuseLabels: [
-        {
-          itemId: "item-1",
-          itemVersionId: "version-1",
-          kind: "figma-frame",
-          label: "Pricing hero",
-          dataRole: "untrusted-reference",
-        },
-      ],
-    } as never);
-
-    expect(result).toMatchObject({
-      changed: true,
-      ignoredReuseLabels: [
-        { kind: "figma-frame", label: "Pricing hero", reason: "context-off" },
-      ],
-    });
-    // Recording an off state here would replace the design's existing pack.
-    expect(mocks.validateGenerationCreativeContext).not.toHaveBeenCalled();
-    expect(mocks.recordGenerationCreativeContext).not.toHaveBeenCalled();
   });
 
   it("preserves a retry no-match after checkpointing and accepts a corrected call", async () => {
@@ -311,6 +216,9 @@ describe("edit-design conflict retry", () => {
       errorCode: "design_edit_conflict",
     });
     await expect(searchMiss).rejects.toThrow("search text was not found");
+    await expect(searchMiss).rejects.toThrow(
+      "None of the edits in this batch were saved",
+    );
     await expect(searchMiss).rejects.not.toHaveProperty("noWrite");
 
     expect(mocks.readLiveSourceFile).toHaveBeenCalledTimes(2);
@@ -419,6 +327,18 @@ describe("edit-design conflict retry", () => {
   it.each([
     ["missing text", "<main>Hello base</main>", "Not present"],
     ["ambiguous text", "<p>Hello</p><p>Hello</p>", "Hello"],
+    ["overlapping exact text", "<p>aaa</p>", "aa"],
+    ["overlapping whitespace-flexible text", "<p>a a a</p>", "a  a"],
+    [
+      "ambiguous whitespace variants after stripping stable ids",
+      '<p  data-agent-native-node-id="one" >One</p><p data-agent-native-node-id="two" >One</p>',
+      '<p data-agent-native-node-id="old" >One</p>',
+    ],
+    [
+      "overlapping stable-id fallback",
+      '<p>a data-agent-native-node-id="live"aa</p>',
+      'a data-agent-native-node-id="snapshot"a',
+    ],
   ])("reports %s as a no-write rejection", async (_label, content, search) => {
     mocks.readLiveSourceFile.mockResolvedValueOnce({
       content,
@@ -437,6 +357,173 @@ describe("edit-design conflict retry", () => {
     expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
     expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
   });
+
+  it.each([
+    [
+      "text",
+      '<main>label data-agent-native-node-id="live" hello  world</main>',
+      '<main>label data-agent-native-node-id="snapshot" hello world</main>',
+    ],
+    [
+      "script",
+      '<script>const marker = \' data-agent-native-node-id="live"\'; const label = "hello  world";</script>',
+      '<script>const marker = \' data-agent-native-node-id="snapshot"\'; const label = "hello world";</script>',
+    ],
+  ])(
+    "does not write a whitespace-only stable-ID fallback in %s",
+    async (_kind, content, search) => {
+      mocks.readLiveSourceFile.mockResolvedValue({
+        content,
+        versionHash: "h0",
+        language: "html",
+      });
+      const failure = action.run({
+        designId: "design_1",
+        filename: "index.html",
+        edits: [{ search, replace: "replacement" }],
+      } as never);
+      await expect(failure).rejects.toMatchObject({
+        name: "NoWriteError",
+        noWrite: true,
+        errorCode: "design_edit_conflict",
+      });
+      await expect(failure).rejects.not.toThrow(search);
+      expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
+      expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    [
+      "start",
+      '<p data-agent-native-node-id="live" class="old">Hi</p>',
+      ' data-agent-native-node-id="stale" class="old"',
+      ' data-agent-native-node-id="stale" class="new"',
+    ],
+    [
+      "end",
+      '<p class="old" data-agent-native-node-id="live">Hi</p>',
+      ' class="old" data-agent-native-node-id="stale"',
+      ' class="new" data-agent-native-node-id="stale"',
+    ],
+    [
+      "search start with separated live ID",
+      '<p data-agent-native-node-id="live" title="x" class="old">Hi</p>',
+      ' data-agent-native-node-id="stale" class="old"',
+      ' data-agent-native-node-id="stale" class="new"',
+    ],
+    [
+      "search end with separated live ID",
+      '<p class="old" title="x" data-agent-native-node-id="live">Hi</p>',
+      ' class="old" data-agent-native-node-id="stale"',
+      ' class="new" data-agent-native-node-id="stale"',
+    ],
+  ])(
+    "rejects a stripped stable ID at the %s boundary without writing",
+    async (_boundary, content, search, replace) => {
+      mocks.readLiveSourceFile.mockResolvedValue({
+        content,
+        versionHash: "h0",
+        language: "html",
+      });
+      await expect(
+        action.run({
+          designId: "design_1",
+          filename: "index.html",
+          edits: [{ search, replace }],
+        } as never),
+      ).rejects.toMatchObject({
+        name: "NoWriteError",
+        noWrite: true,
+        errorCode: "design_edit_conflict",
+      });
+      expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
+      expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
+    },
+  );
+
+  it("still rejects a locked layer changed through stable-ID fallback", async () => {
+    mocks.readLiveSourceFile.mockResolvedValue({
+      content:
+        '<main><div data-agent-native-node-id="live" data-agent-native-locked="true">Legal</div></main>',
+      versionHash: "h0",
+      language: "html",
+    });
+    await expect(
+      action.run({
+        designId: "design_1",
+        filename: "index.html",
+        edits: [
+          {
+            search:
+              '<div data-agent-native-node-id="stale" data-agent-native-locked="true">Legal</div>',
+            replace:
+              '<div data-agent-native-node-id="stale" data-agent-native-locked="true">Changed</div>',
+          },
+        ],
+      } as never),
+    ).rejects.toMatchObject({
+      name: "NoWriteError",
+      noWrite: true,
+      errorCode: "locked_layer_edit_rejected",
+    });
+    expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
+    expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [
+      "missing",
+      "<main><p>First</p><p>Private repeated text</p></main>",
+      "Private absent text",
+      "search text was not found",
+    ],
+    [
+      "ambiguous",
+      "<main><p>First</p><p>Private repeated text</p><p>Private repeated text</p></main>",
+      "Private repeated text",
+      "matched 2 places",
+    ],
+  ])(
+    "reports a later %s edit without saving or disclosing the batch",
+    async (_kind, content, search, classifier) => {
+      mocks.readLiveSourceFile.mockResolvedValue({
+        content,
+        versionHash: "h0",
+        language: "html",
+      });
+
+      const failure = action.run({
+        designId: "design_1",
+        filename: "index.html",
+        edits: [
+          { search: "First", replace: "Updated" },
+          { search, replace: "Replacement" },
+        ],
+      } as never);
+
+      await expect(failure).rejects.toMatchObject({
+        name: "NoWriteError",
+        noWrite: true,
+        errorCode: "design_edit_conflict",
+        statusCode: 409,
+        message: expect.stringContaining(classifier),
+      });
+      await expect(failure).rejects.toThrow(
+        "None of the edits in this batch were saved",
+      );
+      await expect(failure).rejects.toThrow("get-design-snapshot");
+      await expect(failure).rejects.toThrow(
+        "one pass or smaller sequential batches when appropriate",
+      );
+      await expect(failure).rejects.toThrow(
+        "all intended edits in the rejected batch",
+      );
+      await expect(failure).rejects.not.toThrow(search);
+      expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
+      expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
+    },
+  );
 
   it("classifies a locked-layer rejection as no-write and accepts a corrected call", async () => {
     const lockedContent =

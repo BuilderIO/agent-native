@@ -6,7 +6,7 @@ name: "Personal and organization contexts"
 user_promise: "One identity can hold personal Content plus several workspaces without account switching"
 primary_user_job: "Work in Personal and organization contexts under one identity without confusing their ownership, authority, or source of truth."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.access.page-database"]
@@ -23,9 +23,14 @@ proof_requirements:
     "Explicit cross-context retrieval, opt-out, access, provenance, and audit coverage",
     "Revoked membership, unavailable context, agent context, reload, and recovery workflows",
   ]
-evidence: []
+evidence:
+  [
+    "../../../actions/content-spaces.db.test.ts",
+    "../../../actions/content-space-provisioning.db.test.ts",
+    "../../../actions/query-content-database-items.navigation.db.test.ts",
+  ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Personal and organization contexts
@@ -66,8 +71,9 @@ longer appears in navigation, Home, agent context, or session restoration.
 
 ## Current evidence
 
-The architecture establishes the required distinction; no complete multi-scope interface,
-policy, provenance, and recovery proof is recorded. This remains `approved_shape`.
+Personal and organization contexts are now distinct Content spaces under one sign-in. Every current organization membership gets its own space, its Files stay visible to the organization, a newly granted membership is reported until its space is set up, and a stale reference to a space grants a former member nothing. The sidebar selects one space without changing the active organization, and its navigation reads only that space's Files, refusing a space the person isn't a member of and never revealing a restricted ancestor. Pages and collections move between spaces only under the destination's access, with a warning first.
+
+Missing: no surface retrieves across contexts on purpose with origin shown on each result, there is no policy or audit for cross-context reads, and an unavailable context has no recovery proof. This Capability is `in_progress`.
 
 ## Proof plan
 

@@ -52,7 +52,11 @@ async function frameLabelTexts(
   }
 }
 
-async function dragFrameByLabel(browser: Browser, interact = false) {
+async function dragFrameByLabel(
+  browser: Browser,
+  interact = false,
+  selectedChild = false,
+) {
   const page = await browser.newPage();
   try {
     await page.setContent(content);
@@ -74,8 +78,23 @@ async function dragFrameByLabel(browser: Browser, interact = false) {
     }
     const frame = page.locator('[data-agent-native-node-id="draft-frame-1"]');
     const before = await frame.boundingBox();
+    if (!before) throw new Error("frame not rendered");
+    if (selectedChild) {
+      await page.evaluate(() =>
+        window.postMessage(
+          {
+            type: "select-element",
+            selector: '[data-agent-native-node-id="rect-1"]',
+          },
+          "*",
+        ),
+      );
+      await page
+        .locator('[data-agent-native-edit-overlay="selection"]')
+        .waitFor({ state: "visible" });
+    }
     const box = await label.boundingBox();
-    if (!before || !box) throw new Error("frame or label not rendered");
+    if (!box) throw new Error("label not rendered");
     const start = { x: box.x + 8, y: box.y + box.height / 2 };
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
@@ -123,6 +142,16 @@ describe("editor chrome frame name labels", () => {
     try {
       await page.setContent(content);
       await page.evaluate(() => {
+        Object.assign(window, {
+          __anEditorBridgeThemeVars: {
+            "--canvas-field-background": "rgb(12, 34, 56)",
+            "--canvas-field-foreground": "rgb(231, 205, 189)",
+          },
+        });
+        document.documentElement.style.setProperty(
+          "--background",
+          "transparent",
+        );
         window.addEventListener("message", (event) => {
           if (event.data?.type === "frame-label-rename")
             (window as any).renamed = event.data;
@@ -134,6 +163,12 @@ describe("editor chrome frame name labels", () => {
       await page.locator("[data-agent-native-frame-label]").dblclick();
       const input = page.locator("[data-agent-native-frame-label-input]");
       expect(await input.count()).toBe(1);
+      expect(
+        await input.evaluate((field) => {
+          const style = getComputedStyle(field);
+          return [style.backgroundColor, style.color];
+        }),
+      ).toEqual(["rgb(12, 34, 56)", "rgb(231, 205, 189)"]);
       await input.fill("Workspace");
       await input.press("Enter");
       await page.waitForFunction(() => Boolean((window as any).renamed));
@@ -161,17 +196,26 @@ describe("editor chrome frame name labels", () => {
     },
   );
 
-  it("drags a board frame by its name label", { timeout: 60_000 }, async () => {
-    const browser = await launchBrowser();
-    try {
-      const { before, during } = await dragFrameByLabel(browser);
-      expect(during).not.toBeNull();
-      expect(Math.round(during!.x - before.x)).toBe(60);
-      expect(Math.round(during!.y - before.y)).toBe(30);
-    } finally {
-      await browser.close();
-    }
-  });
+  it.each([false, true])(
+    "drags a board frame by its name label with a selected child: %s",
+    { timeout: 60_000 },
+    async (selectedChild) => {
+      const browser = await launchBrowser();
+      try {
+        const { before, during } = await dragFrameByLabel(
+          browser,
+          false,
+          selectedChild,
+        );
+        expect(during).not.toBeNull();
+        if (!during) throw new Error("frame disappeared during label drag");
+        expect(Math.round(during.x - before.x)).toBe(60);
+        expect(Math.round(during.y - before.y)).toBe(30);
+      } finally {
+        await browser.close();
+      }
+    },
+  );
 
   it(
     "leaves a board frame in place when its label is dragged in interaction mode",

@@ -1175,11 +1175,46 @@ function isLocalRecordingBlob(videoUrl: string): boolean {
   );
 }
 
+async function fetchOwnStorageMediaAsOwner(
+  videoUrl: string,
+  owner: {
+    recordingId: string;
+    ownerEmail: string;
+    orgId: string | null | undefined;
+  },
+): Promise<Response | null> {
+  try {
+    const response = await runWithRequestContext(
+      {
+        userEmail: owner.ownerEmail,
+        ...(owner.orgId ? { orgId: owner.orgId } : {}),
+      },
+      () =>
+        fetchS3ObjectByUrl(videoUrl, {
+          recordingId: owner.recordingId,
+          storageMode: "own",
+          timeoutMs: 30_000,
+        }),
+    );
+    if (response?.ok) return response;
+    await response?.body?.cancel().catch(() => {});
+    return null;
+  } catch (error) {
+    console.warn("[public-agent-context] signed own-storage read failed", {
+      recordingId: owner.recordingId,
+      error: sanitizeRecordingMediaError(error).message,
+    });
+    return null;
+  }
+}
+
 export async function fetchRecordingMediaResponse(
   videoUrl: string,
   options: {
     recordingId?: string;
     storageMode?: "own" | "hosted" | null;
+    ownerEmail?: string;
+    orgId?: string | null;
     /**
      * A whole-transfer budget for callers that stream the full body, which
      * the default 30-second timeout would cut off. Pair it with `signal` for
@@ -1225,6 +1260,19 @@ export async function fetchRecordingMediaResponse(
       );
     }
     return response;
+  }
+
+  if (
+    options.storageMode === "own" &&
+    options.recordingId &&
+    options.ownerEmail
+  ) {
+    const signed = await fetchOwnStorageMediaAsOwner(videoUrl, {
+      recordingId: options.recordingId,
+      ownerEmail: options.ownerEmail,
+      orgId: options.orgId,
+    });
+    if (signed) return signed;
   }
 
   let resolvedVideoUrl = videoUrl;
@@ -1323,6 +1371,8 @@ export async function loadRecordingMediaBytes(
   const response = await fetchRecordingMediaResponse(videoUrl, {
     recordingId: recording.id,
     storageMode: recording.storageMode,
+    ownerEmail: recording.ownerEmail,
+    orgId: recording.orgId,
   });
 
   const bytes = await readResponseBytesWithLimit(response);
@@ -1459,6 +1509,8 @@ export async function loadRecordingMediaFile(
     const response = await fetchRecordingMediaResponse(videoUrl, {
       recordingId: recording.id,
       storageMode: recording.storageMode,
+      ownerEmail: recording.ownerEmail,
+      orgId: recording.orgId,
     });
     await writeResponseBodyToFileWithLimit(response, path);
     return {

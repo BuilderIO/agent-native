@@ -14,6 +14,7 @@ function resolveScope() {
 }
 
 export default defineAction({
+  requiresSignedInBrowser: true,
   description:
     "Revoke a first-party analytics public write key. Future /track calls with that key will be rejected.",
   schema: z.object({
@@ -23,6 +24,7 @@ export default defineAction({
   // call needs the user's approval, and "always allow" is not offered.
   needsApproval: true,
   allowPersistentApproval: false,
+  mcpTool: false,
   run: async (args) => {
     return revokeAnalyticsPublicKey(resolveScope(), args.id);
   },

@@ -2,6 +2,7 @@ import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
 const mocks = vi.hoisted(() => ({
   listWorkspaceConnectionsForApp: vi.fn(),
@@ -277,6 +278,71 @@ describe("query-dbt-semantic-metric", () => {
       { sql: "{{ TimeDimension('metric_time', 'day') }} >= '2026-07-01'" },
       { sql: "{{ TimeDimension('metric_time', 'day') }} <= '2026-07-31'" },
     ]);
+    expect(action.outputSchema.parse(result)).toEqual(result);
+  });
+
+  it("groups a cumulative metric by metric_time so a scalar date-range question resolves", async () => {
+    const timeRange = { startDate: "2026-12-03", endDate: "2026-12-09" };
+    mocks.executeProviderApiRequest
+      .mockResolvedValueOnce(
+        providerResult({
+          data: {
+            metricsPaginated: {
+              items: [
+                {
+                  name: "weekly_active_builders",
+                  type: "CUMULATIVE",
+                  dimensions: [],
+                  queryableGranularities: ["DAY", "WEEK"],
+                },
+              ],
+              totalItems: 1,
+              totalPages: 1,
+            },
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        providerResult({
+          data: { createQuery: { queryId: "fake_cumulative_query" } },
+        }),
+      )
+      .mockResolvedValueOnce(
+        providerResult({
+          data: {
+            query: {
+              status: "SUCCESSFUL",
+              totalPages: 1,
+              jsonResult: JSON.stringify({
+                schema: {
+                  fields: [
+                    { name: "metric_time__day" },
+                    { name: "weekly_active_builders" },
+                  ],
+                },
+                data: [["2026-12-09T00:00:00.000", 4450]],
+              }),
+            },
+          },
+        }),
+      );
+
+    const result = await runAction({
+      metricName: "weekly_active_builders",
+      timeRange,
+      limit: 20,
+    });
+
+    expect(
+      mocks.executeProviderApiRequest.mock.calls[1]?.[0].body.variables.groupBy,
+    ).toEqual([{ name: "metric_time", grain: "DAY" }]);
+    expect(result).toMatchObject({
+      status: "success",
+      querySpec: {
+        groupBy: [{ name: "metric_time", grain: "DAY" }],
+        timeRange,
+      },
+    });
     expect(action.outputSchema.parse(result)).toEqual(result);
   });
 
@@ -847,6 +913,28 @@ describe("query-dbt-semantic-metric", () => {
         }).success,
       ).toBe(false);
     }
+  });
+
+  it("keeps large minimum repeat counts out of the schema sent to OpenAI strict mode", () => {
+    const patterns: string[] = [];
+    const collect = (node: unknown) => {
+      if (Array.isArray(node)) return node.forEach(collect);
+      if (!node || typeof node !== "object") return;
+      for (const [key, value] of Object.entries(node)) {
+        if (key === "pattern" && typeof value === "string")
+          patterns.push(value);
+        else collect(value);
+      }
+    };
+    collect(z.toJSONSchema(action.schema));
+
+    expect(patterns.length).toBeGreaterThan(0);
+    const largeRepeats = patterns.filter((pattern) =>
+      [...pattern.matchAll(/\{(\d+)(?:,\d*)?\}/g)].some(
+        ([, min]) => Number(min) >= 32,
+      ),
+    );
+    expect(largeRepeats).toEqual([]);
   });
 
   it("reports truncated metric dimensions and granularity metadata", async () => {

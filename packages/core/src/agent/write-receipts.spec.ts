@@ -563,6 +563,32 @@ describe("mergeFinalResponseGuards", () => {
     expect(merged.fallbackMessage).toContain("Query first.");
   });
 
+  it("names the write check only while it is the one retrying", () => {
+    const appGuard = {
+      retryMessage: "Ground the number.",
+      retryNotice: "Checking the numbers against the data.",
+    };
+    const spentReceiptGuard = writeReceiptGuard(
+      [receipt({ verified: false })],
+      true,
+    );
+    if (!spentReceiptGuard) throw new Error("expected a spent receipt guard");
+    const notice = (
+      receiptResult: typeof receiptGuard,
+      app: Parameters<typeof mergeFinalResponseGuards>[1],
+    ) =>
+      (mergeFinalResponseGuards(receiptResult, app) as { retryNotice?: string })
+        .retryNotice;
+
+    expect(notice(receiptGuard, appGuard)).toBe(
+      "Checking that the changes were saved.",
+    );
+    expect(notice(spentReceiptGuard, appGuard)).toBe(
+      "Checking the numbers against the data.",
+    );
+    expect(notice(spentReceiptGuard, "Query first.")).toBeUndefined();
+  });
+
   it("stacks the app's draft prefix under the receipt prefix", () => {
     const merged = mergeFinalResponseGuards(receiptGuard, {
       retryMessage: "Ground the number.",

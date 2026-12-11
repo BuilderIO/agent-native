@@ -89,22 +89,32 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, params?: { title?: string }) =>
     params?.title ? key + ":" + params.title : key,
 }));
-vi.mock("@agent-native/toolkit/app/sharing", () => ({
-  ShareButton: ({
-    resourceId,
-    allowedRoles,
-  }: {
-    resourceId: string;
-    allowedRoles: string[];
-  }) => (
-    <button
-      data-share-id={resourceId}
-      data-allowed-roles={allowedRoles.join(",")}
-    >
-      Share fixture
-    </button>
-  ),
-}));
+vi.mock("../components/design/share/DesignShare", async () => {
+  const React = await import("react");
+  return {
+    DesignShare: ({
+      resourceId,
+      allowedRoles,
+      actionRef,
+    }: {
+      resourceId: string;
+      allowedRoles: string[];
+      actionRef: React.Ref<{ open: () => void }>;
+    }) => {
+      const [opened, setOpened] = React.useState(false);
+      React.useImperativeHandle(actionRef, () => ({
+        open: () => setOpened(true),
+      }));
+      return (
+        <i
+          data-share-id={resourceId}
+          data-allowed-roles={allowedRoles.join(",")}
+          data-opened={opened}
+        />
+      );
+    },
+  };
+});
 vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/toolkit/app-shell")>()),
   useSetPageTitle: () => {},
@@ -116,9 +126,14 @@ vi.mock("react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-router")>()),
   useNavigate: () => mocks.navigate,
 }));
-vi.mock("sonner", () => ({
-  toast: { error: mocks.toastError, success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: mocks.toastError, success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@/components/templates/TemplatePreview", () => ({
   TemplatePreview: ({
     title,
@@ -210,11 +225,7 @@ async function openMenu(index = 0) {
     "button",
     "templatesPage.templateActions:" + mocks.templates[index].title,
   );
-  await act(async () =>
-    trigger.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-    ),
-  );
+  await act(async () => trigger.click());
 }
 async function preview(index = 0) {
   await click(get("button", mocks.templates[index].title));
@@ -279,8 +290,9 @@ describe("Design template library", () => {
       named("button", "templatesPage.templateActions:Starter template"),
     ).toHaveLength(0);
     expect(container.querySelector("main")).toBeNull();
+    // oracle-change(header-chrome): the floating header leaves the page top clear, so the root pads 4rem above
     expect(container.firstElementChild?.className).toBe(
-      "mx-auto grid w-full max-w-370 gap-6 px-4 py-6 sm:px-6 lg:px-8",
+      "mx-auto grid w-full max-w-370 gap-6 px-4 pb-6 pt-16 sm:px-6 lg:px-8",
     );
   });
   it("guards double activation and every menu while showing copy progress", async () => {
@@ -378,7 +390,10 @@ describe("Design template library", () => {
   it("restores focus and clears only preview URL state via Escape", async () => {
     await render(<Templates />, "/templates?search=template&keep=fixture");
     const trigger = get("button", "Saved template");
+    expect(trigger.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
     await preview();
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector("[data-location]")?.textContent).toBe(
       "?search=template&keep=fixture&templateId=saved",
     );
@@ -388,6 +403,7 @@ describe("Design template library", () => {
       );
     });
     expect(named("dialog")).toHaveLength(0);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(container.querySelector("[data-location]")?.textContent).toBe(
       "?search=template&keep=fixture",
     );
@@ -396,12 +412,16 @@ describe("Design template library", () => {
   });
   it("retains saved-owner sharing roles and delete only in the menu", async () => {
     await render();
-    expect(named("button", "Share fixture")).toHaveLength(0);
     await openMenu();
-    expect(
-      get("button", "Share fixture").getAttribute("data-allowed-roles"),
-    ).toBe("viewer,editor,admin");
-    await click(get("menuitem", "home.delete"));
+    const share = () => document.querySelector("[data-share-id]");
+    expect(share()?.getAttribute("data-allowed-roles")).toBe(
+      "viewer,editor,admin",
+    );
+    expect(share()?.getAttribute("data-opened")).toBe("false");
+    await click(get("menuitem", "designEditor.share…"));
+    expect(share()?.getAttribute("data-opened")).toBe("true");
+    await openMenu();
+    await click(get("menuitem", "home.delete…"));
     expect(get("alertdialog")).toBeTruthy();
     await click(get("button", "home.cancel"));
     expect(mocks.remove).not.toHaveBeenCalled();

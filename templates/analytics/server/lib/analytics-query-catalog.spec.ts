@@ -156,6 +156,82 @@ describe("analytics query catalog", () => {
     });
   });
 
+  it("keeps each source's best matches on the first page when one source has many hits", () => {
+    const dashboards = Array.from({ length: 8 }, (_, index) => ({
+      id: `pod-${index}`,
+      title: `Pod ${index} Key Levers`,
+      origin: "saved-dashboard" as const,
+      config: {
+        panels: [
+          {
+            id: `wab-${index}`,
+            title: `Weekly Active Builders (WAU) for pod ${index}`,
+            source: "bigquery",
+            chartType: "line",
+            sql: "select week, count(distinct user_id) as wau from fact_builder_activity group by 1",
+          },
+        ],
+      },
+    }));
+    const dictionaryEntries = [
+      {
+        id: "active-users-weekly",
+        metric: "Weekly Active Users",
+        definition: "Distinct active users per week.",
+        semanticScope: "product_activity",
+        approved: true,
+        aiGenerated: false,
+      },
+      {
+        id: "dbt-live-weekly_active_builders",
+        metric: "weekly_active_builders",
+        definition:
+          "Distinct real users who built in the trailing 7 days with a content edit or a code edit.",
+        source: "dbt Semantic Layer",
+        action: "query-dbt-semantic-metric",
+        sourceKind: "dbt",
+        entryType: "metric",
+        status: "active",
+        liveDbtMetric: true,
+        dbtSemanticLayer: {
+          metricName: "weekly_active_builders",
+          dimensions: ["metric_time"],
+          granularities: ["DAY", "WEEK"],
+          connections: [],
+        },
+      },
+    ];
+    const rank = (search: string) =>
+      rankAnalyticsQueryCatalog({
+        search,
+        limit: 8,
+        dashboards,
+        dictionaryEntries,
+      });
+
+    const sources = (search: string) =>
+      rank(search).map((candidate) =>
+        candidate.kind === "dashboard-panel" ? "panel" : candidate.origin,
+      );
+
+    expect(sources("how many builders were active last week")).toEqual([
+      "panel",
+      "panel",
+      "data-dictionary",
+      "dbt-semantic-layer",
+      "panel",
+      "panel",
+      "panel",
+      "panel",
+    ]);
+    expect(rank("weekly active builders (WAU)")).toContainEqual(
+      expect.objectContaining({
+        origin: "dbt-semantic-layer",
+        metric: "weekly_active_builders",
+      }),
+    );
+  });
+
   it("keeps stale source-index grain searchable without trusting it as current", () => {
     const search = "workspace user membership";
     const results = rankAnalyticsQueryCatalog({

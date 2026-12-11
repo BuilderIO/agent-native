@@ -53,6 +53,7 @@ import {
   AGENTKIT_CLIENT_REQUEST_ID_METADATA_KEY,
   agentKitClientRequestId,
   agentKitPendingSubmissions,
+  createClientRequestId,
   visiblePendingSubmissions,
   type AgentKitPendingSubmission,
   type AgentKitPendingSubmissionDraft,
@@ -249,6 +250,9 @@ export interface AgentKitLabels {
     other: string;
   };
   working: string;
+  resolveToolStepLabel?:
+    | ((tool: AgentToolCall) => string | undefined)
+    | undefined;
   workingFor: string;
   worked: string;
   workedFor: string;
@@ -299,6 +303,26 @@ export interface AgentKitLabels {
   workStepEditing: string;
   workStepRunningCommands: string;
   workStepRunningActions: string;
+  workStepSourcesUsed: string;
+  workStepSourcesSeparator: string;
+  workStepSourcesDocumentsOne: string;
+  workStepSourcesDocumentsOther: string;
+  workStepSourcesWebOne: string;
+  workStepSourcesWebOther: string;
+  workStepSourcesFilesOne: string;
+  workStepSourcesFilesOther: string;
+  workStepSourcesSearchesOne: string;
+  workStepSourcesSearchesOther: string;
+  workStepSourceRead: string;
+  workStepSourceOpened: string;
+  workStepSourceSearched: string;
+  workStepSourceFailedRead: string;
+  workStepSourceFailedOpen: string;
+  workStepSourceFailedSearch: string;
+  workStepSourceFailedPage: string;
+  workStepSourceFailedFile: string;
+  workStepSourceFailedWeb: string;
+  workStepSourceFailedSearchAny: string;
   durationHourShort: string;
   durationMinuteShort: string;
   durationSecondShort: string;
@@ -311,6 +335,7 @@ export interface AgentKitLabels {
   questionOwnResponse: string;
   questionAnswer: string;
   questionSkip: string;
+  questionBack?: string;
   questionNext: string;
   questionSend: string;
   questionRecommended: string;
@@ -445,6 +470,11 @@ export interface AgentKitLabels {
   codeBlockLanguage: string;
   table: string;
   runStopped: string;
+  runPeerBlocked: string;
+  runPeerBlockedHint: string;
+  runFailureDetails: string;
+  callPeerTool: string;
+  toolNotRun: string;
   responseReady: string;
   responseFailed: string;
   waitingForApproval: string;
@@ -538,6 +568,26 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   workStepEditing: "Editing files",
   workStepRunningCommands: "Running commands",
   workStepRunningActions: "Running actions",
+  workStepSourcesUsed: "Used {{sources}}",
+  workStepSourcesSeparator: ", ",
+  workStepSourcesDocumentsOne: "1 page",
+  workStepSourcesDocumentsOther: "{{count}} pages",
+  workStepSourcesWebOne: "1 web page",
+  workStepSourcesWebOther: "{{count}} web pages",
+  workStepSourcesFilesOne: "1 file",
+  workStepSourcesFilesOther: "{{count}} files",
+  workStepSourcesSearchesOne: "1 search",
+  workStepSourcesSearchesOther: "{{count}} searches",
+  workStepSourceRead: "Read",
+  workStepSourceOpened: "Opened",
+  workStepSourceSearched: "Searched",
+  workStepSourceFailedRead: "Couldn't read {{name}}",
+  workStepSourceFailedOpen: "Couldn't open {{name}}",
+  workStepSourceFailedSearch: "Couldn't search for {{name}}",
+  workStepSourceFailedPage: "Couldn't read a page",
+  workStepSourceFailedFile: "Couldn't read a file",
+  workStepSourceFailedWeb: "Couldn't open a web page",
+  workStepSourceFailedSearchAny: "Couldn't search",
   durationHourShort: "h",
   durationMinuteShort: "m",
   durationSecondShort: "s",
@@ -550,6 +600,7 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   questionOwnResponse: "Or write your own response",
   questionAnswer: "Write your answer",
   questionSkip: "Skip",
+  questionBack: "Back",
   questionNext: "Next",
   questionSend: "Send",
   questionRecommended: "Recommended",
@@ -679,6 +730,12 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   codeBlockLanguage: "{{language}} code",
   table: "Table",
   runStopped: "Stopped",
+  runPeerBlocked: "Peer connection blocked",
+  runPeerBlockedHint:
+    "Network policy blocked the peer agent’s configured address. A workspace administrator can review the connection.",
+  runFailureDetails: "Details",
+  callPeerTool: "Call {{agent}}",
+  toolNotRun: "Not run",
   responseReady: "Response ready",
   responseFailed: "Response failed",
   waitingForApproval: "Waiting for approval",
@@ -761,6 +818,12 @@ export interface AgentKitProviderProps {
   buildFeedbackReport?: AgentKitFeedbackReportBuilder;
   loadRunUsage?: AgentKitRunUsageLoader;
   /**
+   * Whether run details show the run's Builder credits. Defaults to true; a
+   * host that ships no credits passes false, and the run's provider dollar
+   * cost, tool-call and model rows still show.
+   */
+  showRunCredits?: boolean;
+  /**
    * Resolves a provider identifier through host-owned connection setup. The
    * callback, never the agent-authored request, owns OAuth URLs and scopes.
    */
@@ -806,6 +869,7 @@ export interface AgentKitThreadLoadState {
 }
 
 export interface ResolvedAgentKitLabels extends AgentKitLabels {
+  questionBack: string;
   toolInput: string;
   toolResult: string;
   queueSendNow: string;
@@ -829,6 +893,7 @@ export interface AgentKitContextValue {
   onCopyMessage?: AgentKitCopyMessageHandler;
   buildFeedbackReport?: AgentKitFeedbackReportBuilder;
   loadRunUsage?: AgentKitRunUsageLoader;
+  showRunCredits: boolean;
   onConnectionRequest?: AgentKitProviderProps["onConnectionRequest"];
   onRenderError?: (failure: AgentKitRenderFailure) => void;
   resolveMessageContentOrder?: AgentMessageContentOrderResolver;
@@ -920,6 +985,7 @@ export function AgentKitProvider({
   onCopyMessage: onCopyMessageInput,
   buildFeedbackReport: buildFeedbackReportInput,
   loadRunUsage: loadRunUsageInput,
+  showRunCredits = true,
   onConnectionRequest: onConnectionRequestInput,
   onRenderError: onRenderErrorInput,
   resolveMessageContentOrder,
@@ -986,6 +1052,7 @@ export function AgentKitProvider({
     () => ({
       ...defaultAgentKitLabels,
       ...labels,
+      questionBack: labels?.questionBack ?? defaultAgentKitLabels.questionBack,
       toolInput: labels?.toolInput ?? defaultAgentKitLabels.toolInput,
       toolResult: labels?.toolResult ?? defaultAgentKitLabels.toolResult,
       queueSteer:
@@ -1036,6 +1103,7 @@ export function AgentKitProvider({
       onCopyMessage,
       buildFeedbackReport,
       loadRunUsage,
+      showRunCredits,
       onConnectionRequest,
       onRenderError,
       resolveMessageContentOrder,
@@ -1060,6 +1128,7 @@ export function AgentKitProvider({
       onCopyMessage,
       buildFeedbackReport,
       loadRunUsage,
+      showRunCredits,
       onConnectionRequest,
       onRenderError,
       resolveMessageContentOrder,
@@ -1526,13 +1595,14 @@ export function useAgentKitPendingSubmissions(
 /** A send on the thread was accepted and its run is not registered yet. */
 export function useAgentKitSubmissionStarting(
   requestedThreadId?: ThreadId,
+  requestId?: string,
 ): boolean {
   const { controller, threadId: contextThreadId } = useAgentKit();
   const threadId = requestedThreadId ?? contextThreadId;
   const store = agentKitPendingSubmissions(controller);
   const getStarting = useCallback(
-    () => store.starting(threadId),
-    [store, threadId],
+    () => store.starting(threadId, requestId),
+    [store, threadId, requestId],
   );
   return useSyncExternalStore(store.subscribe, getStarting, getStarting);
 }
@@ -1573,11 +1643,13 @@ async function sendWithPendingSubmission(
   input: SendMessageInput,
 ): ReturnType<AgentKitController["sendMessage"]> {
   const store = agentKitPendingSubmissions(controller);
-  const showsMessage =
+  const visible =
     input.metadata?.hideUserMessage !== true &&
-    !input.queuedMessageReservationId &&
-    !hasActiveAgentRuns(controller.getThread(input.threadId)) &&
     (input.text.trim().length > 0 || Boolean(input.attachments?.length));
+  const showsMessage =
+    visible &&
+    !input.queuedMessageReservationId &&
+    !hasActiveAgentRuns(controller.getThread(input.threadId));
   const requestId =
     agentKitClientRequestId(input.metadata) ??
     (showsMessage ? store.adopt(input.threadId) : undefined);
@@ -1596,7 +1668,8 @@ async function sendWithPendingSubmission(
       input.queuedMessageReservationId || input.queuedWhileRunActive,
     ),
   };
-  if (store.hasAhead(input.threadId, ahead)) {
+  const waitsForPredecessor = store.hasAhead(input.threadId, ahead);
+  if (waitsForPredecessor) {
     // The client cannot queue behind a turn it has no run id for yet, and
     // sending now would race that turn's start. The row shows at once and
     // the send follows once the turn's run is registered.
@@ -1613,11 +1686,34 @@ async function sendWithPendingSubmission(
           ).id
         : undefined);
     await store.settled(input.threadId, ahead);
-    return controller.sendMessage(
-      queuedMessageReservationId
-        ? { ...input, queuedMessageReservationId }
-        : input,
+    if (queuedMessageReservationId)
+      input = { ...input, queuedMessageReservationId };
+  }
+  if (waitsForPredecessor || input.queuedMessageReservationId) {
+    if (!visible) return controller.sendMessage(input);
+    const id = requestId ?? createClientRequestId();
+    let pending: AgentKitPendingSubmission | undefined;
+    const send = Promise.resolve().then(() =>
+      controller.sendMessage({
+        ...withRequestId(id),
+        onImmediateMessageAppended: () => {
+          if (!store.has(id)) {
+            pending = store.begin(
+              input.threadId,
+              {
+                text: input.text,
+                attachments: input.attachments,
+                metadata: input.metadata,
+              },
+              { id },
+            );
+          }
+          void store.track(id, send);
+          input.onImmediateMessageAppended?.();
+        },
+      }),
     );
+    return send.finally(() => pending?.end());
   }
   if (requestId && store.has(requestId)) {
     return store.track(

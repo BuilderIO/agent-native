@@ -14,6 +14,8 @@ const state = vi.hoisted(() => ({
   secrets: {} as Record<string, string>,
   orgVoiceProvider: null as string | null,
   orgVoiceProviderError: null as Error | null,
+  transcript: null as string | null,
+  parts: null as Array<{ name: string; data: Buffer; type?: string }> | null,
 }));
 const getSession = vi.hoisted(() =>
   vi.fn(async (..._args: unknown[]) => null as { email: string } | null),
@@ -27,9 +29,12 @@ vi.mock("h3", () => ({
     // Node's IncomingMessage emits `close` as soon as its body is fully
     // read, while the client is still waiting for the response.
     event?.node?.req?.emit?.("close");
+    if (state.parts) return state.parts;
     return [
       { name: "provider", data: Buffer.from(state.provider) },
-      { name: "audio", data: Buffer.from([1, 2, 3]), type: "audio/webm" },
+      state.transcript === null
+        ? { name: "audio", data: Buffer.from([1, 2, 3]), type: "audio/webm" }
+        : { name: "text", data: Buffer.from(state.transcript) },
     ];
   }),
   setResponseStatus: (_event: unknown, status: number) => {
@@ -82,7 +87,8 @@ vi.mock("../transcription/builder-transcription.js", () => ({
   transcribeWithBuilder,
 }));
 
-const { createTranscribeVoiceHandler } = await import("./transcribe-voice.js");
+const { createTranscribeVoiceHandler, localTranscribeBaseUrl } =
+  await import("./transcribe-voice.js");
 
 async function post(event: unknown = { node: {} }) {
   const handler = createTranscribeVoiceHandler() as unknown as (
@@ -323,6 +329,60 @@ describe("transcribe-voice Gemini key", () => {
   });
 });
 
+describe("transcribe-voice text cleanup", () => {
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    state.status = 0;
+    state.hasGatewayCredential = false;
+    state.secrets = { OPENAI_API_KEY: "sk-test", GROQ_API_KEY: "gsk-test" };
+    fetchMock.mockReset();
+    fetchMock.mockImplementation(
+      async () =>
+        new Response(
+          JSON.stringify({ choices: [{ message: { content: "Cleaned." } }] }),
+          { status: 200 },
+        ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(() => {
+    state.parts = null;
+    vi.unstubAllGlobals();
+  });
+
+  function cleanupRequest(provider: string) {
+    state.parts = [
+      { name: "provider", data: Buffer.from(provider) },
+      { name: "text", data: Buffer.from("uh cleaned") },
+    ];
+  }
+
+  function sentBody(): Record<string, unknown> {
+    const init = fetchMock.mock.calls[0]?.[1] as RequestInit | undefined;
+    return JSON.parse(String(init?.body));
+  }
+
+  it("asks OpenAI without temperature, which its cleanup model refuses", async () => {
+    cleanupRequest("openai");
+
+    await expect(post()).resolves.toEqual({ text: "Cleaned." });
+    const body = sentBody();
+    expect(body).not.toHaveProperty("temperature");
+    expect(body.reasoning_effort).toBe("none");
+  });
+
+  it("keeps temperature 0 for Groq", async () => {
+    cleanupRequest("groq");
+
+    await expect(post()).resolves.toEqual({ text: "Cleaned." });
+    const body = sentBody();
+    expect(body.temperature).toBe(0);
+    expect(body.reasoning_effort).toBe("low");
+  });
+});
+
 describe("transcribe-voice organization Voice input choice", () => {
   const fetchMock = vi.fn();
 
@@ -422,6 +482,64 @@ describe("transcribe-voice organization Voice input choice", () => {
   });
 });
 
+describe("transcribe-voice transcript cleanup request", () => {
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    state.status = 0;
+    state.transcript = "um hello there";
+    state.hasGatewayCredential = false;
+    state.secrets = {
+      GROQ_API_KEY: "gsk-test-key",
+      OPENAI_API_KEY: "sk-test-key",
+    };
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [{ message: { content: "Hello there." } }],
+        }),
+        { status: 200 },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(() => {
+    state.transcript = null;
+    state.secrets = {};
+    vi.unstubAllGlobals();
+  });
+
+  function sentRequest() {
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] ?? [];
+    const body: Record<string, unknown> = JSON.parse(
+      String((init as RequestInit).body),
+    );
+    return { url: String(url), body };
+  }
+
+  it("asks Groq's gpt-oss model for low reasoning effort", async () => {
+    state.provider = "groq";
+
+    await expect(post()).resolves.toEqual({ text: "Hello there." });
+    const { url, body } = sentRequest();
+    expect(url).toBe("https://api.groq.com/openai/v1/chat/completions");
+    expect(body.model).toBe("openai/gpt-oss-120b");
+    expect(body.reasoning_effort).toBe("low");
+  });
+
+  it("asks OpenAI's cleanup model for no reasoning effort", async () => {
+    state.provider = "openai";
+
+    await expect(post()).resolves.toEqual({ text: "Hello there." });
+    const { url, body } = sentRequest();
+    expect(url).toBe("https://api.openai.com/v1/chat/completions");
+    expect(body.reasoning_effort).toBe("none");
+  });
+});
+
 describe("transcribe-voice client disconnect signal", () => {
   beforeEach(() => {
     state.status = 0;
@@ -478,5 +596,119 @@ describe("transcribe-voice client disconnect signal", () => {
 
     expect(signals).toHaveLength(1);
     expect(signals[0]!.aborted).toBe(true);
+  });
+});
+
+describe("transcribe-voice local loopback engine", () => {
+  const ENV = "AGENT_NATIVE_LOCAL_TRANSCRIBE_URL";
+
+  beforeEach(() => {
+    state.status = 0;
+    state.provider = "auto";
+    state.secrets = {};
+    state.hasGatewayCredential = false;
+    delete process.env[ENV];
+  });
+
+  afterEach(() => {
+    delete process.env[ENV];
+    vi.unstubAllGlobals();
+  });
+
+  it("uses the local engine when configured on loopback", async () => {
+    process.env[ENV] = "http://127.0.0.1:8787";
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        urls.push(String(url));
+        return new Response(JSON.stringify({ text: "local hello" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }),
+    );
+
+    await expect(post()).resolves.toEqual({ text: "local hello" });
+    expect(urls).toEqual(["http://127.0.0.1:8787/transcribe"]);
+  });
+
+  it("ignores a non-loopback URL and never contacts it", async () => {
+    process.env[ENV] = "https://engine.example.com";
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        urls.push(String(url));
+        throw new Error("unexpected fetch");
+      }),
+    );
+
+    const result = await post();
+    expect(urls.some((url) => url.includes("engine.example.com"))).toBe(false);
+    expect(result.error).toBeTruthy();
+  });
+
+  it("falls through to the provider chain when the local engine fails", async () => {
+    process.env[ENV] = "http://127.0.0.1:8787";
+    state.provider = "gemini";
+    state.secrets = { GOOGLE_GENERATIVE_AI_API_KEY: "test-gemini-key" };
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        urls.push(String(url));
+        if (String(url).startsWith("http://127.0.0.1:8787")) {
+          return new Response("engine down", { status: 502 });
+        }
+        return new Response(
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: "gemini hello" }] } }],
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }),
+    );
+
+    await expect(post()).resolves.toEqual({ text: "gemini hello" });
+    expect(urls[0]).toBe("http://127.0.0.1:8787/transcribe");
+    expect(urls.some((url) => url.includes("generativelanguage"))).toBe(true);
+  });
+});
+
+describe("localTranscribeBaseUrl loopback boundary", () => {
+  const ENV = "AGENT_NATIVE_LOCAL_TRANSCRIBE_URL";
+  afterEach(() => {
+    delete process.env[ENV];
+  });
+
+  it("accepts loopback hosts and strips the trailing slash", () => {
+    for (const value of [
+      "http://localhost:8787/",
+      "http://127.0.0.1:8787",
+      "http://[::1]:8787/engine/",
+    ]) {
+      process.env[ENV] = value;
+      expect(localTranscribeBaseUrl()).toBeTruthy();
+    }
+    process.env[ENV] = "http://127.0.0.1:8787/";
+    expect(localTranscribeBaseUrl()).toBe("http://127.0.0.1:8787");
+  });
+
+  it("refuses remote hosts, non-http schemes and invalid values", () => {
+    for (const value of [
+      "https://engine.example.com",
+      "http://192.168.1.5:8787",
+      "http://10.0.0.1:8787",
+      "file:///tmp/engine",
+      "not a url",
+      "",
+      "   ",
+    ]) {
+      process.env[ENV] = value;
+      expect(localTranscribeBaseUrl()).toBeNull();
+    }
+    delete process.env[ENV];
+    expect(localTranscribeBaseUrl()).toBeNull();
   });
 });

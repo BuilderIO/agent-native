@@ -1,4 +1,4 @@
-import { rgbaToLinearSrgb } from "@shared/color-spaces";
+import { rgbaToLinearSrgb } from "@agent-native/toolkit/ui/base-ui/color-spaces";
 import { describe, expect, it } from "vitest";
 
 import {

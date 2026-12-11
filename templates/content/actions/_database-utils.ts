@@ -21,12 +21,17 @@ import {
   inArray,
   isNotNull,
   isNull,
+  ne,
   or,
   sql,
 } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  pagesAboveLeftOut,
+  pagesAboveLeftOutFor,
+} from "../server/lib/agent-leave-out.js";
 import { getDocumentContextPath } from "../server/lib/document-context.js";
 import {
   documentDiscoveryFilter,
@@ -58,6 +63,7 @@ import {
 } from "../shared/og-description.js";
 import {
   evaluatePropertyFormula,
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   isPrimaryBlocksField,
@@ -79,6 +85,7 @@ import {
 } from "./_content-space-access.js";
 import { readOpenCommentSummaries } from "./_database-comment-summary.js";
 import {
+  CLOSED_KEY_OPERATION,
   databaseRowRevision,
   getDatabaseMutationContract,
 } from "./_database-row-mutation.js";
@@ -113,9 +120,11 @@ import {
 export { getDocumentContextPath };
 
 export const CONTENT_DATABASE_MAX_READ_LIMIT = 5_000;
+/** Most rows one read loads page text for, since each page's text can be long. */
+export const CONTENT_DATABASE_PAGE_TEXT_READ_LIMIT = 25;
 
 const QUERY_PROJECTION_UNSUPPORTED_PROPERTY_TYPES =
-  new Set<DocumentPropertyType>(["rollup"]);
+  new Set<DocumentPropertyType>(["rollup", "form_response"]);
 
 function boundedTableQueryProjectionPropertyIds(
   query: ContentDatabaseTableQuery,
@@ -195,23 +204,33 @@ export const contentDatabaseTableQuerySchema = z
   .optional();
 
 /** A read's opt-in to compact rows; see `compactContentDatabaseRowsFor`. */
-export const contentDatabaseCompactRowsSchema = z
-  .preprocess(
-    // GET actions receive it as a query string. Other strings stay strings,
-    // so a typo fails validation instead of reading as false.
-    (value) => (value === "true" ? true : value === "false" ? false : value),
-    z.boolean(),
-  )
-  .optional()
-  .describe(
-    "Name each row's property values by propertyId instead of repeating the definition (name, type, options) in every row; the definitions are in the top-level properties. Much smaller for collections whose select properties have many options.",
-  );
+export const contentDatabaseQueryBooleanSchema = z.preprocess(
+  // GET actions receive it as a query string. Other strings stay strings,
+  // so a typo fails validation instead of reading as false.
+  (value) => (value === "true" ? true : value === "false" ? false : value),
+  z.boolean(),
+);
+
+export const contentDatabaseCompactRowsSchema =
+  contentDatabaseQueryBooleanSchema
+    .optional()
+    .describe(
+      "Name each row's property values by propertyId instead of repeating the definition (name, type, options) in every row; the definitions are in the top-level properties. Much smaller for collections whose select properties have many options.",
+    );
 
 function contentDatabaseTableQueryMode(
   query: ContentDatabaseTableQuery | undefined,
   sourceFields: DatabasePropertySchema["sourceFields"],
+  derivedPropertyIds: ReadonlySet<string>,
 ) {
   if (!query) return undefined;
+  if (
+    [...query.filters, ...query.sorts].some((constraint) =>
+      derivedPropertyIds.has(constraint.key),
+    )
+  ) {
+    return "client-required";
+  }
   const secondaryPropertyIds = new Set<string>();
   for (const field of sourceFields) {
     let role: unknown = null;
@@ -271,6 +290,7 @@ type DocumentListRow = Omit<
   | "updatedBy"
   | "creationRequestDigest"
   | "creationCreativeContext"
+  | "fullWidth"
 >;
 
 export const contentDatabaseListDocumentSelection = {
@@ -578,11 +598,22 @@ export async function resolveContentDatabaseRead(args: {
     try {
       await resolveContentSpaceAccess(database.spaceId);
       canRead = true;
-    } catch {
-      canRead = false;
+    } catch (error) {
+      // Only the space's refusal means no access. Any other failure, such as
+      // the database being briefly unreachable, stays a server error, so the
+      // browser keeps what it showed instead of treating it as a refusal.
+      const status = (error as { statusCode?: unknown } | null)?.statusCode;
+      if (status !== 401 && status !== 403 && status !== 404) throw error;
     }
   }
-  if (!canRead) throw new Error(`Database "${databaseId}" not found`);
+  // A reader without access gets the same typed 404 as a missing database, so
+  // the browser treats it as a refusal and drops what it showed.
+  if (!canRead) {
+    fail(`Database "${databaseId}" not found`, {
+      errorCode: "DATABASE_NOT_FOUND",
+      statusCode: 404,
+    });
+  }
 
   if (database.deletedAt) {
     return {
@@ -644,6 +675,13 @@ export async function getContentDatabasePageResponse(
     sidebarOrder?: ContentSidebarViewOrder;
     database?: typeof schema.contentDatabases.$inferSelect;
     propertySchema?: DatabasePropertySchema;
+    /**
+     * The primary Content field of each returned row. A list read leaves page
+     * bodies out, so without this the field reads "". "include" reads the text
+     * of each returned row the reader can view; "omit" sends null, so a caller
+     * can't mistake an unread page for an empty one.
+     */
+    pageText?: "include" | "omit";
   } = {},
 ): Promise<ContentDatabasePageBuild> {
   const db = getDb();
@@ -803,17 +841,21 @@ export async function getContentDatabasePageResponse(
       `Table constraints support up to ${CONTENT_DATABASE_MAX_READ_LIMIT} rows; this database has ${totalVisibleItems}.`,
     );
   }
-  const tableQueryMode = contentDatabaseTableQueryMode(
-    tableQuery,
-    propertySchema.sourceFields,
-  );
-  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
-
   const databaseProperties = await listPropertiesForDatabase(
     databaseId,
     undefined,
     { propertySchema },
   );
+  const tableQueryMode = contentDatabaseTableQueryMode(
+    tableQuery,
+    propertySchema.sourceFields,
+    new Set(
+      databaseProperties
+        .filter((property) => isBlockingProperty(property.definition))
+        .map((property) => property.definition.id),
+    ),
+  );
+  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
   const boundedProjectionPropertyIds =
     serverTableQuery && !database.systemRole
       ? boundedTableQueryProjectionPropertyIds(
@@ -1033,7 +1075,7 @@ export async function getContentDatabasePageResponse(
       candidateItems,
       databaseProperties,
       serverTableQuery,
-      { timeZone: getRequestTimezone() },
+      { timeZone: getRequestTimezone(), viewerEmail: getRequestUserEmail() },
     );
     boundedTableQueryTotal = constrainedCandidates.length;
     const pageItemIds = new Set(
@@ -1270,7 +1312,8 @@ export async function getContentDatabasePageResponse(
           .filter(
             (property) =>
               !isBlocksPropertyType(property.definition.type) &&
-              !isComputedPropertyType(property.definition.type),
+              !isComputedPropertyType(property.definition.type) &&
+              !isBlockingProperty(property.definition),
           )
           .map((property) => ({
             propertyId: property.definition.id,
@@ -1286,7 +1329,10 @@ export async function getContentDatabasePageResponse(
           serializedCandidateItems,
           responseProperties,
           serverTableQuery,
-          { timeZone: getRequestTimezone() },
+          {
+            timeZone: getRequestTimezone(),
+            viewerEmail: getRequestUserEmail(),
+          },
         )
       : serializedCandidateItems;
   const serializedItems =
@@ -1332,7 +1378,7 @@ export async function getContentDatabasePageResponse(
           )
       : new Map<string, string>(),
   ]);
-  const pageItems = includeExcerpts
+  const excerptItems = includeExcerpts
     ? serializedItems.map((item) => ({
         ...item,
         excerpt: item.document.canView
@@ -1343,6 +1389,46 @@ export async function getContentDatabasePageResponse(
           : "",
       }))
     : serializedItems;
+  const primaryBlocksPropertyId = options.pageText
+    ? responseProperties.find(
+        (property) =>
+          isBlocksPropertyType(property.definition.type) &&
+          isPrimaryBlocksField(property.definition.options),
+      )?.definition.id
+    : undefined;
+  const pageTextDocumentIds =
+    primaryBlocksPropertyId && options.pageText === "include"
+      ? serializedItems
+          .filter((item) => item.document.canView)
+          .map((item) => item.document.id)
+      : [];
+  const bodyByDocumentId =
+    pageTextDocumentIds.length > 0
+      ? new Map(
+          (
+            await db
+              .select({
+                id: schema.documents.id,
+                content: schema.documents.content,
+              })
+              .from(schema.documents)
+              .where(inArray(schema.documents.id, pageTextDocumentIds))
+          ).map((row) => [row.id, row.content]),
+        )
+      : new Map<string, string>();
+  const pageItems = primaryBlocksPropertyId
+    ? excerptItems.map((item) => ({
+        ...item,
+        properties: item.properties.map((property) =>
+          property.definition.id === primaryBlocksPropertyId
+            ? {
+                ...property,
+                value: bodyByDocumentId.get(item.document.id) ?? null,
+              }
+            : property,
+        ),
+      }))
+    : excerptItems;
   const organizationVisibleDocumentIds =
     organizationFilesItemFilter && sourceSnapshots.length > 0
       ? new Set(
@@ -1431,6 +1517,9 @@ export async function getContentDatabaseResponse(
     database?: typeof schema.contentDatabases.$inferSelect;
     /** The caller's role on the database page, when it already resolved it. */
     accessRole?: ResolvedAccess["role"] | null;
+    /** See `getContentDatabasePageResponse`. */
+    pageText?: "include" | "omit";
+    onScreen?: boolean;
   } = {},
 ): Promise<ContentDatabaseResponse> {
   const db = getDb();
@@ -1464,7 +1553,7 @@ export async function getContentDatabaseResponse(
         ),
       ),
   ]);
-  const [page, contextPath, contracts] = await Promise.all([
+  const [page, contextPath, contracts, contextPathLeftOut] = await Promise.all([
     getContentDatabasePageResponse(database.id, {
       ...options,
       database,
@@ -1487,6 +1576,8 @@ export async function getContentDatabaseResponse(
               database,
               definitions: propertySchema.definitions,
               sourceManagedPropertyIds: propertySchema.sourceManagedPropertyIds,
+              sourceWritebackPropertyIds:
+                propertySchema.sourceWritebackPropertyIds,
             },
           },
         ).then(async (mutationContract) => ({
@@ -1498,10 +1589,13 @@ export async function getContentDatabaseResponse(
           ),
         }))
       : undefined,
+    options.onScreen
+      ? pagesAboveLeftOut()
+      : pagesAboveLeftOutFor(database.documentId),
   ]);
   return {
     database: serializeDatabase(database, databaseDocument?.description ?? ""),
-    contextPath,
+    contextPath: contextPathLeftOut ? [] : contextPath,
     properties: page.properties,
     items: page.items,
     source: page.source,
@@ -1574,7 +1668,7 @@ export async function getDatabaseByDocumentId(
   documentId: string,
   options: { includeDeleted?: boolean } = {},
   db = getDb(),
-) {
+): Promise<typeof schema.contentDatabases.$inferSelect | null> {
   const clauses = [eq(schema.contentDatabases.documentId, documentId)];
   if (!options.includeDeleted) {
     clauses.push(isNull(schema.contentDatabases.deletedAt));
@@ -1843,7 +1937,13 @@ export async function deleteDatabaseDataForDocument(
     await db
       .delete(schema.contentDatabaseRowMutationReceipts)
       .where(
-        eq(schema.contentDatabaseRowMutationReceipts.databaseId, database.id),
+        and(
+          eq(schema.contentDatabaseRowMutationReceipts.databaseId, database.id),
+          ne(
+            schema.contentDatabaseRowMutationReceipts.operation,
+            CLOSED_KEY_OPERATION,
+          ),
+        ),
       );
     await db
       .delete(schema.documentPropertyDefinitions)

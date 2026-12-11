@@ -122,6 +122,17 @@ describe("parseSkillFrontmatter", () => {
     expect(meta.scope).toBeUndefined();
   });
 
+  it("reads disable-model-invocation and when_to_use", () => {
+    expect(
+      parseSkillFrontmatter(
+        "---\nname: foo\ndescription: hello\nwhen_to_use: When asked.\ndisable-model-invocation: yes\n---\nbody",
+      ),
+    ).toMatchObject({
+      whenToUse: "When asked.",
+      disableModelInvocation: true,
+    });
+  });
+
   it("marks an unknown scope value invalid rather than defaulting to both", () => {
     const meta = parseSkillFrontmatter(
       "---\nname: foo\ndescription: hello\nscope: production\n---\nbody",
@@ -369,6 +380,28 @@ describe("generateSkillsPromptBlock scope filtering", () => {
     const hints = block.match(/before starting a task it applies to/g) ?? [];
     expect(hints).toHaveLength(1);
     expect(block).toContain("Do not repeat an equivalent lookup");
+  });
+
+  it("leaves out skills with disable-model-invocation and appends when_to_use", () => {
+    const manual = skill("manual-one", "both");
+    const listed = skill("listed-one", "both");
+    const bundle = bundleWith([
+      { ...manual, meta: { ...manual.meta, disableModelInvocation: true } },
+      {
+        ...listed,
+        meta: {
+          ...listed.meta,
+          description: "Does a thing.",
+          whenToUse: "When asked to.",
+        },
+      },
+    ]);
+    const block = generateSkillsPromptBlock(bundle);
+    expect(block).not.toContain("manual-one");
+    expect(block).toContain("Does a thing. When asked to.");
+    expect(generateDevelopmentSkillsPromptBlock(bundle)).toContain(
+      "manual-one",
+    );
   });
 
   it("returns empty string when every skill is dev-scoped", () => {
@@ -724,7 +757,7 @@ describe("readAgentsBundleFromFs", () => {
     const runtimeSkills = getRuntimeSkills(bundle);
     const expected = [
       "design-generation",
-      "design-systems",
+      "design-tokens",
       "export-handoff",
       "hubspot-email",
       "hubspot-email-review",

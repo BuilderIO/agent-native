@@ -15,6 +15,7 @@ export default defineAction({
   schema: z.object({}),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async () => {
     const scope = resolveRequestScope();
     const all = await listScopedSettingRecords(scope, KEY_PREFIX);

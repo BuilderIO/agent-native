@@ -254,6 +254,41 @@ async function addToCollection(id: string, systemRole?: string) {
     .values({ id: `item-${id}`, ownerEmail, databaseId, documentId: id });
 }
 
+const unfinishedMigrationStates = ["applying", "applied", "verified"];
+
+async function addMigrationReceipt(
+  id: string,
+  state: string,
+  { databaseId = `database-${id}`, key = "first" } = {},
+) {
+  await getDb()
+    .insert(schema.contentDatabaseMigrationReceipts)
+    .values({
+      id: `migration-${databaseId}-${key}`,
+      ownerEmail,
+      databaseId,
+      databaseDocumentId: `database-page-${id}`,
+      idempotencyKey: `migration-${key}`,
+      planHash: "plan",
+      state,
+      preDigest: "before",
+      postDigest: "after",
+    });
+}
+
+async function makeCollectionPage(id: string) {
+  const databaseId = `backed-database-${id}`;
+  await getDb()
+    .insert(schema.contentDatabases)
+    .values({
+      id: databaseId,
+      spaceId: `space-${id}`,
+      ownerEmail,
+      documentId: id,
+    });
+  return databaseId;
+}
+
 async function page(id: string) {
   const rows = await getDb()
     .select()
@@ -498,6 +533,7 @@ describe("an editor's open", () => {
 describe("which pages can be switched", () => {
   const cases: Array<{
     blocker: string;
+    name?: string;
     setUp: (id: string) => Promise<void> | void;
     page?: Partial<
       typeof import("../db/index.js").schema.documents.$inferInsert
@@ -541,11 +577,75 @@ describe("which pages can be switched", () => {
           });
       },
     },
-    { blocker: "database_row", setUp: (id) => addToCollection(id) },
+    {
+      blocker: "database_row",
+      name: "a row of a missing collection",
+      setUp: async (id) => {
+        await getDb()
+          .insert(schema.contentDatabaseItems)
+          .values({
+            id: `item-${id}`,
+            ownerEmail,
+            databaseId: `missing-database-${id}`,
+            documentId: id,
+          });
+      },
+    },
+    ...unfinishedMigrationStates.map((state) => ({
+      blocker: "database_row",
+      name: `a row of a collection with a migration still ${state}`,
+      setUp: async (id: string) => {
+        await addToCollection(id);
+        await addMigrationReceipt(id, state);
+      },
+    })),
+    {
+      blocker: "database_row",
+      name: "a row of a collection with a finalized migration and a newer one still applied",
+      setUp: async (id) => {
+        await addToCollection(id);
+        await addMigrationReceipt(id, "finalized");
+        await addMigrationReceipt(id, "applied", { key: "second" });
+      },
+    },
+    {
+      blocker: "database_row",
+      name: "a row of two collections, one with a migration still applied",
+      setUp: async (id) => {
+        await addToCollection(id);
+        await addMigrationReceipt(id, "finalized");
+        const databaseId = `second-database-${id}`;
+        await getDb()
+          .insert(schema.contentDatabases)
+          .values({
+            id: databaseId,
+            spaceId: `space-${id}`,
+            ownerEmail,
+            documentId: `second-database-page-${id}`,
+          });
+        await getDb()
+          .insert(schema.contentDatabaseItems)
+          .values({
+            id: `second-item-${id}`,
+            ownerEmail,
+            databaseId,
+            documentId: id,
+          });
+        await addMigrationReceipt(id, "applied", { databaseId });
+      },
+    },
+    ...unfinishedMigrationStates.map((state) => ({
+      blocker: "database_row",
+      name: `a collection's own page while its migration is still ${state}`,
+      setUp: async (id: string) => {
+        const databaseId = await makeCollectionPage(id);
+        await addMigrationReceipt(id, state, { databaseId });
+      },
+    })),
   ];
 
-  for (const { blocker, setUp, page: columns } of cases) {
-    it(`refuses a page a writer reaches without a live-copy route (${blocker}), and commits nothing`, async () => {
+  for (const { blocker, name, setUp, page: columns } of cases) {
+    it(`refuses a page a writer reaches without a live-copy route (${name ?? blocker}), and commits nothing`, async () => {
       const id = await insertPage(stored, columns);
       await setUp(id);
 
@@ -602,6 +702,40 @@ describe("which pages can be switched", () => {
     expect(await historyOperations(id)).toEqual([]);
   });
 
+  it("switches a row of a collection people made", async () => {
+    const id = await insertPage(stored);
+    await addToCollection(id);
+
+    await expect(
+      as(ownerEmail, () => backfill.convertPageToLiveCopyIfDue(id, { ctx })),
+    ).resolves.toEqual({ status: "converted" });
+    expect((await page(id)).liveBodySwitchedAt).not.toBeNull();
+  });
+
+  for (const state of ["finalized", "rolled_back"]) {
+    it(`switches a row of a collection whose migration was ${state}`, async () => {
+      const id = await insertPage(stored);
+      await addToCollection(id);
+      await addMigrationReceipt(id, state);
+
+      await expect(
+        as(ownerEmail, () => backfill.convertPageToLiveCopyIfDue(id, { ctx })),
+      ).resolves.toEqual({ status: "converted" });
+      expect((await page(id)).liveBodySwitchedAt).not.toBeNull();
+    });
+  }
+
+  it("switches a collection's own page once its migration is finalized", async () => {
+    const id = await insertPage(stored);
+    const databaseId = await makeCollectionPage(id);
+    await addMigrationReceipt(id, "finalized", { databaseId });
+
+    await expect(
+      as(ownerEmail, () => backfill.convertPageToLiveCopyIfDue(id, { ctx })),
+    ).resolves.toEqual({ status: "converted" });
+    expect((await page(id)).liveBodySwitchedAt).not.toBeNull();
+  });
+
   it("switches a page that is a row only of its space's Files collection, as every page is", async () => {
     const id = await insertPage(stored);
     await addToCollection(id, "files");
@@ -630,6 +764,30 @@ describe("which pages can be switched", () => {
     expect(blockerRace.cleanChecks).toBe(0);
     expect(refusal).toBeInstanceOf(persist.LiveBodyConversionError);
     expect(refusal).toMatchObject({ code: "ineligible", blockers: ["notion"] });
+    expect(await page(id)).toMatchObject({
+      content: stored,
+      bodyRevision: 1,
+      liveBodySwitchedAt: null,
+    });
+    expect(await collabVersion(id)).toBeUndefined();
+  });
+
+  it("refuses, under the page lock, a row whose collection began a migration after the switch checked", async () => {
+    const id = await insertPage(stored);
+    await addToCollection(id);
+    await addMigrationReceipt(id, "applied");
+    blockerRace.cleanChecks = 1;
+
+    const refusal = await as(ownerEmail, () =>
+      switching.switchPageToLiveCopy(id, { ctx }),
+    ).catch((error: unknown) => error);
+
+    expect(blockerRace.cleanChecks).toBe(0);
+    expect(refusal).toBeInstanceOf(persist.LiveBodyConversionError);
+    expect(refusal).toMatchObject({
+      code: "ineligible",
+      blockers: ["database_row"],
+    });
     expect(await page(id)).toMatchObject({
       content: stored,
       bodyRevision: 1,

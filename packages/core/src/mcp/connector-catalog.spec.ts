@@ -128,6 +128,7 @@ vi.mock("../server/embed-route.js", () => ({
 vi.mock("./oauth-store.js", () => ({
   MCP_OAUTH_ACCESS_TOKEN_TTL: "30d",
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS: 30 * 86400,
+  getOAuthGrantStanding: vi.fn(async () => "active"),
   getOAuthClient: vi.fn(async () => null),
 }));
 
@@ -412,6 +413,7 @@ describe("connector-catalog tier", () => {
         "open_app",
         "ask_app",
         "ask_app_status",
+        "create_embed_session",
       ].sort();
 
       expect(names).toEqual(expected);
@@ -434,6 +436,7 @@ describe("connector-catalog tier", () => {
           "open_app",
           "ask_app",
           "ask_app_status",
+          "create_embed_session",
         ].sort(),
       );
 
@@ -966,6 +969,37 @@ describe("connector-catalog tier", () => {
       });
       expect(out.result?.content?.[0]?.text ?? "").not.toMatch(/Unknown tool/);
     });
+
+    it("keeps writes behind the app's agent when the app asks for that", async () => {
+      const token = await signA2AToken("alice@example.com", {
+        catalog_scope: "full",
+      });
+      const mcpConfig = {
+        ...connectorConfig,
+        externalAgents: { writes: "ask_app_only" as const },
+      };
+      const listed = await call(
+        { jsonrpc: "2.0", id: 8, method: "tools/list", params: {} },
+        { headers: { authorization: `Bearer ${token}` }, mcpConfig },
+      );
+      const names: string[] = listed.result.tools.map((t: any) => t.name);
+      expect(names).toContain("public-read");
+      expect(names).toContain("ask_app");
+      expect(names).not.toContain("create-plan");
+      expect(names).not.toContain("public-write");
+
+      const called = await call(
+        {
+          jsonrpc: "2.0",
+          id: 9,
+          method: "tools/call",
+          params: { name: "create-plan", arguments: {} },
+        },
+        { headers: { authorization: `Bearer ${token}` }, mcpConfig },
+      );
+      expect(called.result.isError).toBe(true);
+      expect(called.result.content[0].text).toMatch(/Unknown tool/);
+    });
   });
 
   describe("per-token opt-up: catalog_scope: 'full' in OAuth token", () => {
@@ -1083,6 +1117,7 @@ describe("connector-catalog tier — env flag not required", () => {
         "open_app",
         "ask_app",
         "ask_app_status",
+        "create_embed_session",
       ].sort(),
     );
     expect(names).not.toContain("db-exec");
@@ -1134,7 +1169,10 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
       run: async () => ({ ok: true }),
     };
     const actions = {
-      "set-resource-visibility": setResourceVisibility,
+      "set-resource-visibility": {
+        ...setResourceVisibility,
+        mcpTool: undefined,
+      },
       "declared-read": read,
       "declared-write": write,
       "unrelated-read": read,
@@ -1164,6 +1202,7 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
     expect(before).toEqual([
       "ask_app",
       "ask_app_status",
+      "create_embed_session",
       "list_apps",
       "open_app",
       "set-resource-visibility",
@@ -1225,6 +1264,7 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
     expect(names).toEqual([
       "ask_app",
       "ask_app_status",
+      "create_embed_session",
       "list_apps",
       "open_app",
     ]);

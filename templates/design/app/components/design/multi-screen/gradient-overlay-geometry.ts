@@ -1,4 +1,8 @@
-import type { GradientLinePoint, Point } from "./types";
+import type { CanvasPoint as Point } from "../../../../shared/canvas-math";
+
+export interface GradientLinePoint extends Point {
+  position: number;
+}
 
 export function gradientLineEndpoints(
   angleDeg: number,
@@ -23,14 +27,57 @@ export function gradientStopPoints(
   stops: ReadonlyArray<{ position: number }>,
 ): GradientLinePoint[] {
   const { start, end } = gradientLineEndpoints(angleDeg, width, height);
-  return stops.map((stop) => {
-    const t = clampGradientT(stop.position / 100);
-    return {
-      x: start.x + (end.x - start.x) * t,
-      y: start.y + (end.y - start.y) * t,
-      position: stop.position,
-    };
-  });
+  return stops.map((stop) => gradientStopPoint(start, end, stop.position));
+}
+
+export function gradientStopPoint(
+  start: Point,
+  end: Point,
+  position: number,
+): GradientLinePoint {
+  const t = clampGradientT(position / 100);
+  return {
+    x: start.x + (end.x - start.x) * t,
+    y: start.y + (end.y - start.y) * t,
+    position,
+  };
+}
+
+export function gradientStopHandlePoint(
+  point: Point,
+  angleDeg: number,
+  chromeScale: number,
+): Point {
+  const rad = (angleDeg * Math.PI) / 180;
+  const offset = 14 * chromeScale;
+  return {
+    x: point.x + Math.cos(rad) * offset,
+    y: point.y + Math.sin(rad) * offset,
+  };
+}
+
+export function gradientOverlayLocalPoint(
+  pointer: Point,
+  bounds: { left: number; top: number; width: number; height: number },
+  width: number,
+  height: number,
+  rotationDeg: number,
+): Point {
+  const rad = (rotationDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const rotatedWidth = Math.abs(width * cos) + Math.abs(height * sin);
+  const rotatedHeight = Math.abs(width * sin) + Math.abs(height * cos);
+  const scaleX =
+    rotatedWidth > 0 && bounds.width > 0 ? bounds.width / rotatedWidth : 1;
+  const scaleY =
+    rotatedHeight > 0 && bounds.height > 0 ? bounds.height / rotatedHeight : 1;
+  const x = (pointer.x - bounds.left - bounds.width / 2) / scaleX;
+  const y = (pointer.y - bounds.top - bounds.height / 2) / scaleY;
+  return {
+    x: width / 2 + x * cos + y * sin,
+    y: height / 2 - x * sin + y * cos,
+  };
 }
 
 function clampGradientT(t: number): number {

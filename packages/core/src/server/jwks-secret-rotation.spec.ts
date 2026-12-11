@@ -21,6 +21,7 @@ let executeCalls: number;
 let currentSecret: string;
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({
     execute: async (query: { sql: string; args: unknown[] }) => {
       executeCalls += 1;
@@ -69,7 +70,7 @@ async function activeKeyCount(): Promise<number> {
 }
 
 beforeEach(async () => {
-  db = await createTestPglite();
+  db = await createTestPglite({ reuseEmptyBootstrap: true });
   await db.exec(
     `CREATE TABLE jwks (
        id TEXT PRIMARY KEY,

@@ -140,6 +140,47 @@ describe("password sign-up on a one-connection Neon pool", () => {
     expect(stats.maxWaiting).toBe(0);
   });
 
+  it("asks the app's signup policy inside the transaction, and creates nothing for a person it refuses", async () => {
+    const { auth, pglite, stats } = await bootSignUp({
+      AUTH_REQUIRE_EMAIL_VERIFICATION: "0",
+      AUTH_SIGNUP: "app",
+    });
+    await pglite.exec(`CREATE TABLE paid_customers (email TEXT PRIMARY KEY)`);
+    await pglite.exec(
+      `INSERT INTO paid_customers VALUES ('paid@example.test')`,
+    );
+    const { getDbExec } = await import("../db/client.js");
+    const { clearSignupPoliciesForTests, registerSignupAdmission } =
+      await import("../org/signup-policies.js");
+    onTestFinished(() => clearSignupPoliciesForTests());
+    registerSignupAdmission({
+      id: "paid-customers",
+      admit: async ({ email }) => {
+        const { rows } = await getDbExec().execute({
+          sql: `SELECT 1 FROM paid_customers WHERE email = ?`,
+          args: [email],
+        });
+        return { status: rows.length > 0 ? "admitted" : "refused" };
+      },
+    });
+    const signUp = (email: string) =>
+      auth.api.signUpEmail({
+        body: { email, password: "correct-horse-battery", name: "customer" },
+      });
+
+    await expect(signUp("stranger@example.test")).rejects.toMatchObject({
+      message: "INVITE_ONLY",
+    });
+    await expect(signUp("paid@example.test")).resolves.toMatchObject({
+      user: { email: "paid@example.test" },
+    });
+
+    expect((await pglite.query(`SELECT email FROM "user"`)).rows).toEqual([
+      { email: "paid@example.test" },
+    ]);
+    expect(stats.maxWaiting).toBe(0);
+  });
+
   it.each(["provider rejection", "network failure"])(
     "rejects verification signup on %s and permits a successful retry",
     async (failure) => {

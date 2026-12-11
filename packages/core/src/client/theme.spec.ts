@@ -3,10 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getThemeFamilyInitScript } from "../appearance/theme-family.js";
 import {
+  THEME_STORAGE_KEY_ATTRIBUTE,
   applyEmbeddedThemeUpdate,
   buildEmbeddedThemeUpdate,
   getThemeInitScript,
+  getUrlColorSchemeOverride,
+  isTrustedEmbeddedThemeMessage,
   parseEmbeddedThemeUpdate,
+  themeStorageKeyForApp,
 } from "./theme.js";
 
 function setPrefersDark(prefersDark: boolean) {
@@ -29,6 +33,69 @@ function runThemeScript(script: string) {
 }
 
 describe("getThemeInitScript", () => {
+  it("consumes a legacy theme override into the namespaced preference", () => {
+    setPrefersDark(false);
+    window.localStorage.setItem("crm:theme", "dark");
+    window.localStorage.setItem("theme", "light");
+
+    runThemeScript(
+      getThemeInitScript("system", true, "crm", {
+        storageKey: "crm:theme",
+        legacyStorageKey: "theme",
+      }),
+    );
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(window.localStorage.getItem("crm:theme")).toBe("light");
+    expect(window.localStorage.getItem("theme")).toBeNull();
+  });
+
+  it("adopts the legacy preference once, then keeps the app's own choice", () => {
+    setPrefersDark(false);
+    window.localStorage.setItem("theme", "dark");
+    const script = getThemeInitScript("system", true, "crm");
+
+    runThemeScript(script);
+    expect(window.localStorage.getItem("crm:theme")).toBe("dark");
+    expect(window.localStorage.getItem("theme")).toBeNull();
+
+    window.localStorage.setItem("crm:theme", "light");
+    runThemeScript(script);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+  });
+
+  it("derives per-app keys and migrates only the first app to visit", () => {
+    setPrefersDark(false);
+    expect(themeStorageKeyForApp(" CRM ")).toBe("crm:theme");
+    expect(themeStorageKeyForApp(null)).toBe("theme");
+    window.localStorage.setItem("theme", "dark");
+
+    runThemeScript(getThemeInitScript("system", true, "crm"));
+    expect(window.localStorage.getItem("crm:theme")).toBe("dark");
+
+    runThemeScript(getThemeInitScript("system", true, "calendar"));
+    expect(window.localStorage.getItem("calendar:theme")).toBeNull();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+  });
+
+  it("names the key it read on the root so the app can keep it in step", () => {
+    setPrefersDark(false);
+
+    runThemeScript(getThemeInitScript("system", true, "crm"));
+    expect(
+      document.documentElement.getAttribute(THEME_STORAGE_KEY_ATTRIBUTE),
+    ).toBe("crm:theme");
+
+    runThemeScript(
+      getThemeInitScript("system", true, undefined, {
+        storageKey: "theme",
+      }),
+    );
+    expect(
+      document.documentElement.getAttribute(THEME_STORAGE_KEY_ATTRIBUTE),
+    ).toBe("theme");
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });
@@ -39,6 +106,7 @@ describe("getThemeInitScript", () => {
     window.localStorage.clear();
     document.documentElement.classList.remove("light", "dark");
     document.documentElement.removeAttribute("data-theme");
+    document.documentElement.removeAttribute(THEME_STORAGE_KEY_ATTRIBUTE);
     document.documentElement.removeAttribute("data-appearance");
     document.documentElement.removeAttribute("data-theme-family");
     document.documentElement.removeAttribute("data-theme-family-status");
@@ -315,6 +383,52 @@ describe("getThemeInitScript", () => {
     }
   });
 
+  it("honors ?colorScheme=dark on frame 0 without mutating stored theme", () => {
+    setPrefersDark(false);
+    window.localStorage.setItem("theme", "light");
+    window.localStorage.setItem("calendar:theme", "light");
+    window.history.replaceState(
+      null,
+      "",
+      "/?embedded=1&inline=1&inlineCard=1&colorScheme=dark",
+    );
+
+    runThemeScript(getThemeInitScript("system", true, "calendar"));
+
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.classList.contains("light")).toBe(false);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(document.documentElement.style.colorScheme).toBe("dark");
+    expect(window.localStorage.getItem("theme")).toBe("light");
+    expect(window.localStorage.getItem("calendar:theme")).toBe("light");
+  });
+
+  it("honors ?colorScheme=light on frame 0 without mutating stored dark theme", () => {
+    setPrefersDark(true);
+    window.localStorage.setItem("theme", "dark");
+    window.history.replaceState(null, "", "/?colorScheme=light");
+
+    runThemeScript(getThemeInitScript());
+
+    expect(document.documentElement.classList.contains("light")).toBe(true);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(document.documentElement.style.colorScheme).toBe("light");
+    expect(window.localStorage.getItem("theme")).toBe("dark");
+  });
+
+  it("ignores invalid colorScheme query values and falls back to stored theme", () => {
+    setPrefersDark(false);
+    window.localStorage.setItem("theme", "dark");
+    window.history.replaceState(null, "", "/?colorScheme=sepia");
+
+    runThemeScript(getThemeInitScript());
+
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(window.localStorage.getItem("theme")).toBe("dark");
+  });
+
   it("installs memory storage fallbacks in sandboxed frames", () => {
     const localStorageDescriptor = Object.getOwnPropertyDescriptor(
       window,
@@ -405,5 +519,76 @@ describe("embedded theme updates", () => {
     expect(
       parseEmbeddedThemeUpdate({ type: "agent-native-theme-update" }),
     ).toBe(null);
+  });
+
+  it("parses valid colorScheme query overrides only", () => {
+    expect(
+      getUrlColorSchemeOverride(
+        "?embedded=1&inline=1&inlineCard=1&colorScheme=dark",
+      ),
+    ).toBe("dark");
+    expect(getUrlColorSchemeOverride("?colorScheme=light")).toBe("light");
+    expect(getUrlColorSchemeOverride("?colorScheme=system")).toBe(null);
+    expect(getUrlColorSchemeOverride("")).toBe(null);
+  });
+
+  it("validates embedded theme message sources for parent iframes and webviews", () => {
+    const parent = {} as Window;
+    const foreign = {} as Window;
+    const framedWin = {
+      parent,
+      location: { origin: "https://app.example.com" } as Location,
+    } as Window;
+    const topLevelWin = {
+      location: { origin: "https://app.example.com" } as Location,
+    } as Window;
+    Object.defineProperty(topLevelWin, "parent", { value: topLevelWin });
+    const opaqueWin = {
+      location: { origin: "null" } as Location,
+    } as Window;
+    Object.defineProperty(opaqueWin, "parent", { value: opaqueWin });
+
+    expect(
+      isTrustedEmbeddedThemeMessage(
+        { source: parent, origin: "https://host.example.com" },
+        framedWin,
+      ),
+    ).toBe(true);
+    expect(
+      isTrustedEmbeddedThemeMessage(
+        { source: foreign, origin: "https://app.example.com" },
+        framedWin,
+      ),
+    ).toBe(false);
+    expect(
+      isTrustedEmbeddedThemeMessage(
+        { source: topLevelWin, origin: "https://app.example.com" },
+        topLevelWin,
+      ),
+    ).toBe(true);
+    expect(
+      isTrustedEmbeddedThemeMessage(
+        { source: topLevelWin, origin: "https://evil.example.com" },
+        topLevelWin,
+      ),
+    ).toBe(false);
+    expect(
+      isTrustedEmbeddedThemeMessage(
+        { source: foreign, origin: "https://app.example.com" },
+        topLevelWin,
+      ),
+    ).toBe(false);
+    expect(
+      isTrustedEmbeddedThemeMessage(
+        { source: opaqueWin, origin: "null" },
+        opaqueWin,
+      ),
+    ).toBe(true);
+    expect(
+      isTrustedEmbeddedThemeMessage(
+        { source: foreign, origin: "null" },
+        opaqueWin,
+      ),
+    ).toBe(false);
   });
 });

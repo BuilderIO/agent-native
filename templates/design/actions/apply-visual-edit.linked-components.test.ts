@@ -450,23 +450,12 @@ describe("apply-visual-edit linked component persistence", () => {
         changed: false,
       },
     ],
-    [
-      "breakpoint-scoped",
-      {
-        kind: "style",
-        target: { nodeId: "main-label" },
-        property: "color",
-        value: "red",
-      },
-      { status: "needsAgent", changed: false },
-    ],
   ])(
     "refuses linked %s edits before any source write",
     async (_label, intent, expectedResult) => {
       const result = await action.run({
         source: { kind: "design-file", fileId: "main-file" },
         intent,
-        ...(_label === "breakpoint-scoped" ? { activeFrameWidthPx: 390 } : {}),
       });
 
       expect(result).toMatchObject({

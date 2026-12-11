@@ -98,6 +98,7 @@ export default defineAction({
     description:
       "Unlink local-file entries from Content without deleting local Markdown or MDX files.",
   },
+  mcpTool: false,
   run: async ({ sourceRootPath }) => {
     const result = await unlinkImportedLocalSourceDocuments(sourceRootPath);
 
