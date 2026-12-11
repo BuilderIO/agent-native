@@ -50,7 +50,10 @@ vi.mock("../org/context.js", async (importOriginal) => ({
   resolveOrgIdForEmail: vi.fn(async () => null),
 }));
 
-vi.mock("../server/credential-provider.js", () => ({
+vi.mock("../server/credential-provider.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/credential-provider.js")
+  >()),
   canUseDeployCredentialFallbackForRequest:
     canUseDeployCredentialFallbackForRequestMock,
   getProviderCredentialAuthFailure: getProviderCredentialAuthFailureMock,
@@ -67,6 +70,7 @@ vi.mock(
   }),
 );
 
+import { CredentialStoreUnavailableError } from "../server/credential-provider.js";
 import {
   getOwnerApiKey,
   getOwnerApiKeyForEngine,
@@ -184,6 +188,23 @@ describe("resolveOwnerEngineApiKey", () => {
         source: "app_secrets",
       },
     });
+  });
+
+  it("surfaces an unreadable credential store instead of a missing key", async () => {
+    const unavailable = new CredentialStoreUnavailableError(
+      new Error("secret store unavailable"),
+    );
+    readAppSecretMock.mockRejectedValue(unavailable);
+    readDeployCredentialEnvMock.mockReturnValue("deploy-provider-key");
+
+    await expect(
+      resolveOwnerEngineApiKey({
+        engineOption: "ai-sdk:openai",
+        ownerEmail: "owner@example.com",
+        anthropicFallback: "plugin-api-key",
+      }),
+    ).rejects.toBe(unavailable);
+    expect(readDeployCredentialEnvMock).not.toHaveBeenCalled();
   });
 
   it("never returns another provider's key for an engine the owner has no key for", async () => {
