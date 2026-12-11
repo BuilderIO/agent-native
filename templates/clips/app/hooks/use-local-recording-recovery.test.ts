@@ -279,6 +279,8 @@ describe("findLocalRecordingsToFinish", () => {
   it("keeps a retained copy with an invalid upload date visible", async () => {
     await saveCopy(
       meta("invalid-upload-date", {
+        savedAt: "not-a-date",
+        completedAt: "not-a-date",
         uploadedAt: "not-a-date",
         state: "uploaded",
         keptAfterUpload: "unverified",
