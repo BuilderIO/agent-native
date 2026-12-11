@@ -50,6 +50,7 @@ export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
 function footerColumns(
   t: (key: string) => string,
   localizedPath: (path: string) => string,
+  apps: typeof FOOTER_APPS,
   showLaunchApps: boolean,
 ): FooterColumn[] {
   return [
@@ -87,7 +88,7 @@ function footerColumns(
               label: t(`templatesPage.launchApps.${slug}.name`),
               href: appsDomainUrl(slug),
             }))
-          : FOOTER_APPS.map(({ slug, name }) => ({
+          : apps.map(({ slug, name }) => ({
               label: name,
               href: localizedPath(`/apps/${slug}`),
             }))),
@@ -184,7 +185,11 @@ export function Footer() {
   const appsCutover = useAppsDomainCutover();
   const appsIndex = useMatch(localizedPath("/apps"));
   const showLaunchApps = Boolean(appsIndex) && appsCutover;
-  const columns = footerColumns(t, localizedPath, showLaunchApps);
+  const downloadPage = useMatch(localizedPath("/download"));
+  const apps = downloadPage
+    ? FOOTER_APPS.filter(({ slug }) => slug !== "dispatch")
+    : FOOTER_APPS;
+  const columns = footerColumns(t, localizedPath, apps, showLaunchApps);
   const legalTitle = t("homepage.footer.legal");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 

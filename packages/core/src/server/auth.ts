@@ -48,6 +48,7 @@ import {
   EMBED_TRANSPLANT_HEADER,
   isExplicitCorsAllowedOrigin,
   isMcpEmbedCorsOrigin,
+  AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   MCP_EMBED_CORS_ALLOW_HEADERS,
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
@@ -3628,11 +3629,17 @@ function applyCorsHeaders(
             "X-Content-Save-Origin",
             "X-Agent-Native-CSRF",
             "X-User-Timezone",
+            "X-User-Locale",
             "X-Agent-Native-Desktop-Verifier",
             "X-Agent-Native-Test-Traffic",
             EMBED_TARGET_HEADER,
           ].join(","),
     ),
+  );
+  setResponseHeader(
+    event,
+    "Access-Control-Expose-Headers",
+    AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   );
   return { hasOrigin: true, allowed: true };
 }

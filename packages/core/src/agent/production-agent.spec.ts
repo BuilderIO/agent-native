@@ -9590,6 +9590,8 @@ describe("createProductionAgentHandler", () => {
           userEmail: "alice@example.com",
           browserSessionId: "origin-session",
           requestOrigin: "http://127.0.0.1:8080",
+          timezone: "America/Los_Angeles",
+          locale: "de-DE",
           isLoopbackRequest: true,
           isDirectLoopbackRequest: true,
           run: {},
@@ -9616,6 +9618,8 @@ describe("createProductionAgentHandler", () => {
         JSON.parse(dispatchPayload)[AGENT_CHAT_REQUEST_CONTEXT_FIELD],
       ).toEqual({
         requestOrigin: "http://127.0.0.1:8080",
+        timezone: "America/Los_Angeles",
+        locale: "de-DE",
         isLoopbackRequest: false,
         isDirectLoopbackRequest: false,
       });

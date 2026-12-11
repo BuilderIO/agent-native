@@ -1577,7 +1577,7 @@ function isLocalWorkspaceTemplate(
   if (!fs.existsSync(registry)) return false;
   const data = JSON.parse(fs.readFileSync(registry, "utf8"));
   if (
-    !Array.isArray(data.templates) ||
+    !Array.isArray(data?.templates) ||
     !data.templates.every((entry: unknown) => typeof entry === "string")
   ) {
     throw new Error(`Invalid local template registry: ${registry}`);

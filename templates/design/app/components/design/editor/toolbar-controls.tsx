@@ -228,9 +228,11 @@ export function DesignToolbarTool({
   description,
   disabled,
   disabledReason,
+  grouped,
 }: {
   groupId: string;
   active: boolean;
+  grouped?: boolean;
   label: string;
   icon: ReactNode;
   /** Accessible name of the chevron; the group's name, not the armed variant's. */
@@ -252,7 +254,8 @@ export function DesignToolbarTool({
       aria-label={label}
       render={
         <Toggle
-          pressed={active}
+          value={groupId}
+          {...(grouped ? {} : { pressed: active })}
           onPressedChange={onPrimary}
           variant={active ? "solid" : "ghost"}
           color={active ? "accent" : "gray"}

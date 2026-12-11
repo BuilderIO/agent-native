@@ -27,7 +27,7 @@ import {
   setResponseStatus,
   getMethod,
 } from "h3";
-import type { EventHandler as H3EventHandler } from "h3";
+import type { H3Event, EventHandler as H3EventHandler } from "h3";
 
 import { parseA2AAgentActivityPart } from "../a2a/activity.js";
 import "../authorization/check-action.js";
@@ -101,6 +101,7 @@ import {
 } from "../credentials/index.js";
 import { getDbExec, isTransientDatabaseError } from "../db/client.js";
 import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
+import { readDatabaseRequestTelemetry } from "../db/request-telemetry.js";
 import { extensionIdFromPathname } from "../extensions/path.js";
 import {
   describeAttachmentBytesVerdict,
@@ -189,6 +190,7 @@ import { finalizeClaimedAgentChatProcessRunFailure } from "../server/agent-chat/
 import {
   COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS,
   preloadJevContextWithStatus,
+  startPromptAppDiscovery,
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
@@ -229,12 +231,14 @@ import {
   getRequestRunContext,
   ensureRequestRunContext,
   getRequestContext,
+  getRequestLocale,
   getRequestAuthCapability,
   getRequestOrgId,
   getRequestUserEmail,
   runWithRequestContext,
   type RequestRunContext,
 } from "../server/request-context.js";
+import { createRequestMemo } from "../server/request-memo.js";
 import { secretKeyNames } from "../server/secret-key-aliases.js";
 import { fireInternalDispatch } from "../server/self-dispatch.js";
 import { reportUnusableToolSchema } from "../server/unusable-tool-schema.js";
@@ -410,7 +414,6 @@ import {
   buildRecentUserRequestContext,
   buildJevRequestContext,
   buildWorkspaceAppRequestContext,
-  preloadJevTools,
 } from "./jev-tool-prefetch.js";
 import {
   type AgentLoopSettings,
@@ -456,6 +459,10 @@ import {
   type Processor,
 } from "./processors.js";
 import { applyUncheckedDefaultModelReplacement } from "./provider-model-selection.js";
+import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "./run-context.js";
 import {
   IncompleteAgentRunError,
   incompleteAgentRunFailure,
@@ -2354,14 +2361,16 @@ export interface ProductionAgentOptions {
     internalContinuation: boolean;
   }) => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>;
   systemPrompt: string | ((event: any) => string | Promise<string>);
-  apiKey?: string;
+  apiKey?: string | undefined;
   engine?:
     | AgentEngine
     | string
     | { name: string; config: Record<string, unknown> };
-  model?: string;
-  appId?: string;
-  hostedHarnessConfig?: AgentNativeHarnessSetting;
+  model?: string | undefined;
+  appId?: string | undefined;
+  /** Whether the prompt lists reachable workspace apps; discovery then starts with the run. */
+  workspaceAppDiscovery?: boolean;
+  hostedHarnessConfig?: AgentNativeHarnessSetting | undefined;
   reasoningEffort?: ReasoningEffort;
   providerOptions?: EngineMessage extends never ? never : any;
   onRunComplete?: (
@@ -2402,28 +2411,30 @@ export interface ProductionAgentOptions {
     retryContext: RefusedTurnRetryContext;
     failure: { code: string; message: string };
   }) => Promise<void>;
-  prepareRequest?: (details: {
-    event: any;
-    ownerEmail: string | null;
-    message: string;
-    displayMessage?: string;
-    attachments: AgentChatAttachment[];
-    structuredHistory?: AgentChatStructuredMessage[];
-    references: AgentChatReference[];
-    threadId?: string;
-    requestContext: string;
-    contextPrefetchDeadlineAt: number;
-    internalContinuation?: boolean;
-    dispatchToBackground: boolean;
-    isBackgroundWorker?: boolean;
-    mode: AgentExecutionMode;
-  }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>;
+  prepareRequest?:
+    | undefined
+    | ((details: {
+        event: unknown;
+        ownerEmail: string | null;
+        message: string;
+        displayMessage?: string;
+        attachments: AgentChatAttachment[];
+        structuredHistory?: AgentChatStructuredMessage[];
+        references: AgentChatReference[];
+        threadId?: string;
+        requestContext: string;
+        contextPrefetchDeadlineAt: number;
+        internalContinuation?: boolean;
+        dispatchToBackground: boolean;
+        isBackgroundWorker?: boolean;
+        mode: AgentExecutionMode;
+      }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>);
   resolveActionSurface?: (
     details: AgentActionSurfaceDetails,
   ) => AgentActionSurfaceResolution | Promise<AgentActionSurfaceResolution>;
-  runSoftTimeoutMs?: number;
-  runNoProgressTimeoutMs?: number;
-  durableBackgroundRuns?: boolean;
+  runSoftTimeoutMs?: number | undefined;
+  runNoProgressTimeoutMs?: number | undefined;
+  durableBackgroundRuns?: boolean | undefined;
   onRunStart?: (
     send: (event: AgentChatEvent) => void,
     threadId: string,
@@ -2440,8 +2451,10 @@ export interface ProductionAgentOptions {
     model: string,
     reasoningEffort: ReasoningEffort | undefined,
   ) => void;
-  resolveOwnerEmail?: (event: any) => string | Promise<string>;
-  finalResponseGuard?: AgentLoopFinalResponseGuard;
+  resolveOwnerEmail?:
+    | ((event: H3Event) => string | Promise<string>)
+    | undefined;
+  finalResponseGuard?: AgentLoopFinalResponseGuard | undefined;
   skipFilesContext?: boolean;
   jevContextCompact?: boolean;
   /**
@@ -2657,6 +2670,7 @@ export function resolveSourceSweepToolCallThreshold(): number {
 }
 const EXPANDED_TOOL_SCHEMA_WARN_BYTES = 32_000;
 const MAX_TOOL_SEARCH_OVERFLOW_NAMES_SHOWN = 5;
+const MAX_DEFERRED_PROVIDER_TOOLS = 10_000;
 const PROVIDER_CORE_TOOL_NAMES = [
   TOOL_SEARCH_ACTION_NAME,
   FOLLOW_UP_SUGGESTIONS_TOOL_NAME,
@@ -5382,6 +5396,7 @@ async function applyObservationalMemoryToContext(
 type CachedReadOnlyToolResult = {
   content: string;
   images?: EngineToolResultPart["images"];
+  toolReferences?: string[];
 };
 
 /**
@@ -5572,6 +5587,9 @@ function seedReadOnlyToolResultsFromHistory(
     cache.set(call.key, {
       content: part.content,
       ...(part.images?.length ? { images: part.images } : {}),
+      ...(part.toolReferences?.length
+        ? { toolReferences: part.toolReferences }
+        : {}),
     });
   }
 
@@ -7126,6 +7144,28 @@ function sourceSweepDelegationGuardMessage(action: string): string {
   );
 }
 
+function withoutToolReferences(
+  messages: EngineMessage[],
+  keep: (toolName: string) => boolean = () => false,
+): EngineMessage[] {
+  const dangling = (part: EngineContentPart) =>
+    part.type === "tool-result" &&
+    part.toolReferences?.some((name) => !keep(name));
+  return messages.map((message) =>
+    message.content.some(dangling)
+      ? {
+          ...message,
+          content: message.content.map((part) => {
+            if (part.type !== "tool-result" || !dangling(part)) return part;
+            const { toolReferences = [], ...rest } = part;
+            const kept = toolReferences.filter(keep);
+            return kept.length > 0 ? { ...rest, toolReferences: kept } : rest;
+          }),
+        }
+      : message,
+  );
+}
+
 function restrictAgentTeamsAfterSourceSweep(tools: EngineTool[]): EngineTool[] {
   return tools.map((tool) => {
     if (tool.name !== "agent-teams") return tool;
@@ -8136,6 +8176,12 @@ async function runAgentLoopInternal(opts: {
   const noteToolNeeded = (name: string) => {
     if (loadedToolNames.delete(name)) loadedToolNames.add(name);
   };
+  let providerToolCatalog: EngineTool[] | undefined;
+  let providerToolsByName = new Map<string, EngineTool>();
+  const setProviderToolCatalog = (catalog: EngineTool[]) => {
+    providerToolCatalog = catalog;
+    providerToolsByName = new Map(catalog.map((tool) => [tool.name, tool]));
+  };
   // `names` lead with what the model needs most. Below MAX_PROVIDER_TOOLS they
   // append in registry order, so the tools prefix of the prompt cache survives.
   // Past it the request keeps, in this order: tool-search and the follow-up
@@ -8145,23 +8191,46 @@ async function runAgentLoopInternal(opts: {
   // that still does not fit is returned as overflow and never becomes active,
   // so `activeTools` is exactly what the engine sends and nothing it dropped is
   // reported as loaded.
+  const deferredLoadedNames = new Set<string>();
   const expandActiveTools = (
     names: string[],
     pinned: ReadonlySet<string> = new Set(),
+    promote = false,
   ): { added: string[]; overflow: string[] } => {
     const requested = new Set(names);
     for (const name of requested) noteToolNeeded(name);
-    const wanted = [...requested].flatMap((name) => {
-      const tool = availableToolMap.get(name);
-      return tool &&
-        !activeToolNames.has(name) &&
-        !isUnavailableActionEntry(actions[name])
-        ? [tool]
-        : [];
-    });
     const added: string[] = [];
     const overflow: string[] = [];
-    if (wanted.length > 0) {
+    const deferLoads = providerToolCatalog !== undefined && !promote;
+    const loadedNames = deferLoads
+      ? activeToolNames
+      : providerToolCatalog
+        ? new Set(activeTools.map((tool) => tool.name))
+        : activeToolNames;
+    const wanted = [...requested].flatMap((name) => {
+      const tool = availableToolMap.get(name);
+      if (
+        !tool ||
+        loadedNames.has(name) ||
+        isUnavailableActionEntry(actions[name])
+      ) {
+        return [];
+      }
+      if (providerToolCatalog && !providerToolsByName.has(name)) {
+        overflow.push(name);
+        return [];
+      }
+      return [tool];
+    });
+    if (deferLoads) {
+      for (const tool of wanted) {
+        activeToolNames.add(tool.name);
+        deferredLoadedNames.add(tool.name);
+        loadedToolNames.add(tool.name);
+        added.push(tool.name);
+        expandedToolSchemaBytes += JSON.stringify(tool).length;
+      }
+    } else if (wanted.length > 0) {
       if (activeTools.length + wanted.length <= MAX_PROVIDER_TOOLS) {
         const wantedNames = new Set(wanted.map((tool) => tool.name));
         activeTools = [
@@ -8189,6 +8258,7 @@ async function runAgentLoopInternal(opts: {
       }
       activeToolNames.clear();
       for (const tool of activeTools) activeToolNames.add(tool.name);
+      for (const name of deferredLoadedNames) activeToolNames.add(name);
       for (const name of loadedToolNames) {
         if (!activeToolNames.has(name)) loadedToolNames.delete(name);
       }
@@ -8232,6 +8302,23 @@ async function runAgentLoopInternal(opts: {
         ". Load the ones you still need with tool-search `names`.",
       ),
     );
+  }
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => {
+    const eagerNames = new Set(activeTools.map((tool) => tool.name));
+    return [
+      ...activeTools,
+      ...candidates
+        .filter(
+          (tool) =>
+            !eagerNames.has(tool.name) &&
+            !isUnavailableActionEntry(actions[tool.name]),
+        )
+        .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
+        .map((tool) => ({ ...tool, deferLoading: true })),
+    ];
+  };
+  if (engine.name === "anthropic" && engine.supportedModels.includes(model)) {
+    setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
   // Each run resolves the caller's current tools, so a tool the conversation
   // already used or loaded can be gone now. Calls to it are told so rather
@@ -8963,12 +9050,22 @@ async function runAgentLoopInternal(opts: {
             providerOptions.anthropic;
           providerOptions = { ...providerOptions, anthropic };
         }
-        const engineMessages = isAgentModelVisionCapable(
+        const visionMessages = isAgentModelVisionCapable(
           model,
           engine.capabilities.vision === true,
         )
           ? contextMessages
           : replaceImagesForModelWithoutVision(contextMessages, model);
+        const engineMessages =
+          loopBreakerCloseout || completingFollowUpSuggestions
+            ? withoutToolReferences(visionMessages)
+            : providerToolCatalog
+              ? withoutToolReferences(
+                  visionMessages,
+                  (name) =>
+                    providerToolsByName.get(name)?.deferLoading === true,
+                )
+              : visionMessages;
         const reasoningEffort = completingFollowUpSuggestions
           ? ("none" as const)
           : effectiveReasoningEffort;
@@ -8983,8 +9080,10 @@ async function runAgentLoopInternal(opts: {
             : completingFollowUpSuggestions
               ? [followUpSuggestionsTool]
               : sourceSweepDelegationGuardActive
-                ? restrictAgentTeamsAfterSourceSweep(activeTools)
-                : activeTools,
+                ? restrictAgentTeamsAfterSourceSweep(
+                    providerToolCatalog ?? activeTools,
+                  )
+                : (providerToolCatalog ?? activeTools),
           abortSignal: signal,
           maxOutputTokens: resolveMaxOutputTokensForEngine(
             engine.name,
@@ -9918,7 +10017,16 @@ async function runAgentLoopInternal(opts: {
             : Math.max(0, Math.min(3, Math.trunc(guard.maxRetries ?? 1)));
         if (finalGuardRetries < maxGuardRetries) {
           if (typeof guard !== "string" && guard.expandToolSurface) {
-            expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
+            expandActiveTools(
+              [...activeToolNames, ...availableToolMap.keys()],
+              undefined,
+              true,
+            );
+            if (providerToolCatalog) {
+              setProviderToolCatalog(
+                buildProviderToolCatalog(providerToolCatalog),
+              );
+            }
           }
           if (receiptGuard && receiptGuard.maxRetries > 0) {
             receiptGuardRetried = true;
@@ -11646,6 +11754,9 @@ async function runAgentLoopInternal(opts: {
             ...(cachedResult.images?.length
               ? { images: cachedResult.images }
               : {}),
+            ...(providerToolCatalog && cachedResult.toolReferences?.length
+              ? { toolReferences: cachedResult.toolReferences }
+              : {}),
           };
         }
 
@@ -11697,6 +11808,7 @@ async function runAgentLoopInternal(opts: {
         let mcpApp:
           | import("../mcp-client/app-result.js").AgentMcpAppPayload
           | undefined;
+        let toolReferences: string[] | undefined;
         let toolResultImages:
           | import("./engine/types.js").EngineToolResultImagePart[]
           | undefined;
@@ -11841,6 +11953,7 @@ async function runAgentLoopInternal(opts: {
                 ...(actionUserEmail ? { userEmail: actionUserEmail } : {}),
                 ...(actionOrgId ? { orgId: actionOrgId } : {}),
                 ...(requestContext?.run ? { run: requestContext.run } : {}),
+                requestMemo: createRequestMemo(),
               },
               () =>
                 runWithDurableTurnToolScope(
@@ -12112,6 +12225,12 @@ async function runAgentLoopInternal(opts: {
               toolNamesLoadedThisStep.has(name),
             );
             toolSearch = { matched, overflow, loadedThisStep };
+            if (providerToolCatalog) {
+              const referenced = [...new Set(matched)].filter(
+                (name) => providerToolsByName.get(name)?.deferLoading === true,
+              );
+              if (referenced.length > 0) toolReferences = referenced;
+            }
             if (matched.length > 0) {
               resultForAgent = withLoadedToolNames(
                 rawForAgent as Record<string, unknown>,
@@ -12189,7 +12308,7 @@ async function runAgentLoopInternal(opts: {
                 overflow.length > shown.length
                   ? `, and ${overflow.length - shown.length} more`
                   : "";
-              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
+              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${providerToolCatalog ? MAX_DEFERRED_PROVIDER_TOOLS : MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
               // A repeated search's own message says its matches are
               // available, which these are not.
               result =
@@ -12456,6 +12575,7 @@ async function runAgentLoopInternal(opts: {
             readOnlyToolResultCache.set(cacheKey, {
               content: result,
               ...(toolResultImages?.length ? { images: toolResultImages } : {}),
+              ...(toolReferences ? { toolReferences } : {}),
             });
           }
         }
@@ -12469,6 +12589,7 @@ async function runAgentLoopInternal(opts: {
           ...(!isError && toolResultImages && toolResultImages.length > 0
             ? { images: toolResultImages }
             : {}),
+          ...(!isError && toolReferences ? { toolReferences } : {}),
         };
       } finally {
         lateOutcomeDecision.abort();
@@ -15048,8 +15169,15 @@ export function createProductionAgentHandler(
       : undefined;
     const setupT0 = Date.now();
     const setupMarks: Record<string, number> = {};
+    const setupDb: string[] = [];
     const setupMark = (k: string) => {
       setupMarks[k] = Date.now() - setupT0;
+      const db = readDatabaseRequestTelemetry();
+      if (db) {
+        setupDb.push(
+          `${k}=q${db.queryCount}/${Math.round(db.operationWallMs)}ms`,
+        );
+      }
     };
     if (getMethod(event) !== "POST") {
       setResponseStatus(event, 405);
@@ -15416,11 +15544,13 @@ export function createProductionAgentHandler(
       mutableBody[AGENT_CHAT_BROWSER_SESSION_ID_FIELD] =
         getRequestContext()?.browserSessionId ?? null;
       const requestContext = getRequestContext();
+      const locale = getRequestLocale();
       mutableBody[AGENT_CHAT_REQUEST_CONTEXT_FIELD] = {
         requestOrigin: requestContext?.requestOrigin ?? null,
         ...(requestContext?.timezone
           ? { timezone: requestContext.timezone }
           : {}),
+        ...(locale ? { locale } : {}),
         isLoopbackRequest:
           !dispatchToBackground && requestContext?.isLoopbackRequest === true,
         isDirectLoopbackRequest:
@@ -15568,13 +15698,10 @@ export function createProductionAgentHandler(
           retryable: true,
         };
       }
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -15793,13 +15920,10 @@ export function createProductionAgentHandler(
         return null;
       }
 
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -16493,6 +16617,13 @@ export function createProductionAgentHandler(
       },
     );
     let contextPrefetchDeadlineAt = Date.now() + 1_300;
+    const prefetchRunContext = ensureRequestRunContext();
+    if (prefetchRunContext) {
+      prefetchRunContext.contextPrefetchDeadlineAt = contextPrefetchDeadlineAt;
+    }
+    if (options.workspaceAppDiscovery) {
+      startPromptAppDiscovery(options.appId, ownerEmail ?? undefined);
+    }
     const preparedRequest = await options.prepareRequest?.({
       event,
       ownerEmail,
@@ -16511,6 +16642,7 @@ export function createProductionAgentHandler(
       isBackgroundWorker,
       mode: requestMode,
     });
+    setupMark("prepareReq");
     let jevPromptCandidates: JevPromptContextCandidate[] = [];
     let jevFallbackCandidateIds: string[] = [];
     const preparedReferenceStatus = readReportedContextStatus(preparedRequest);
@@ -16659,6 +16791,7 @@ export function createProductionAgentHandler(
                 : {}),
               availableActionNames: Object.keys(availableRequestActions),
             });
+      setupMark("actionSurface");
       const normalizedSurface = normalizeAgentActionSurfaceResolution(surface);
       shouldFilterInitialRequestTools =
         normalizedSurface.mode === "default" || !normalizedSurface.actionScope;
@@ -16833,6 +16966,7 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    setupMark("engine");
     if (isAnStudioChatEngine(engine) && ownerEmail) {
       await getAnStudioChatHooks()?.assertWithinLimits({
         email: ownerEmail,
@@ -16875,6 +17009,7 @@ export function createProductionAgentHandler(
     if (engine.name === "builder") {
       await ensureBuilderModelKnown(modelSelection.model);
     }
+    setupMark("model");
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -17175,6 +17310,10 @@ export function createProductionAgentHandler(
         return dispatchResult.earlyResponse;
       }
       contextPrefetchDeadlineAt = Date.now() + 1_300;
+      if (prefetchRunContext) {
+        prefetchRunContext.contextPrefetchDeadlineAt =
+          contextPrefetchDeadlineAt;
+      }
     }
 
     attachmentHydrationBudget ??= createOwnedAttachmentHydrationBudget();
@@ -17752,7 +17891,7 @@ export function createProductionAgentHandler(
           options.initialToolNames,
         )
       : availableRequestTools;
-    const curatedRequestTools =
+    const requestTools =
       requestMode === "plan"
         ? preloadPlanModeEngineTools({
             request: requestMessage,
@@ -17770,41 +17909,26 @@ export function createProductionAgentHandler(
     const effectiveDispatchToBackground = backgroundDispatchAttempted
       ? false
       : dispatchToBackground;
-    const [requestTools, jevPreload] = await Promise.all([
-      preloadJevTools({
-        request: jevRequestContext,
-        skip: Boolean(internalContinuation || effectiveDispatchToBackground),
-        deadlineAt: contextPrefetchDeadlineAt,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        registry: requestActions,
-        initialTools: curatedRequestTools,
-        availableTools: availableRequestTools,
-        readOnlyOnly: requestMode === "plan",
-      }),
-      preloadJevContextWithStatus({
-        request: jevRequestContext,
-        appRequest: workspaceAppRequest,
-        appId: options.appId,
-        selfAppId: options.appId,
-        workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
-        owner: ownerEmail ?? undefined,
-        orgId: getRequestOrgId() ?? null,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        compact: options.jevContextCompact,
-        maxChars: jevContextMaxChars,
-        contextPrefetchDeadlineAt,
-        dispatchToBackground: effectiveDispatchToBackground,
-        internalContinuation: Boolean(internalContinuation),
-        candidates: jevPromptCandidates,
-        fallbackCandidateIds: jevFallbackCandidateIds,
-      }),
-    ]);
+    const jevPreload = await preloadJevContextWithStatus({
+      request: jevRequestContext,
+      appRequest: workspaceAppRequest,
+      appId: options.appId,
+      selfAppId: options.appId,
+      workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
+      owner: ownerEmail ?? undefined,
+      orgId: getRequestOrgId() ?? null,
+      apiKey: jevContextCredentials.apiKey,
+      personalApiKey: jevContextCredentials.personalApiKey,
+      directApiKey: jevContextCredentials.directApiKey,
+      builderAuth: jevContextCredentials.builderAuth,
+      compact: options.jevContextCompact,
+      maxChars: jevContextMaxChars,
+      contextPrefetchDeadlineAt,
+      dispatchToBackground: effectiveDispatchToBackground,
+      internalContinuation: Boolean(internalContinuation),
+      candidates: jevPromptCandidates,
+      fallbackCandidateIds: jevFallbackCandidateIds,
+    });
     const jevContext = jevPreload.context;
     if (jevContext) systemPrompt = `${systemPrompt}\n\n${jevContext}`;
     if (jevPreload.relevantAppsContext) {
@@ -18283,10 +18407,9 @@ export function createProductionAgentHandler(
       historyMessages.length === 0
     ) {
       try {
-        const { getThread } = await import("../chat-threads/store.js");
         const { recoverThreadHistoryForRequest } =
           await import("./thread-data-builder.js");
-        const threadData = (await getThread(threadId))?.threadData;
+        const threadData = (await readThreadAtTurnStart(threadId))?.threadData;
         const recovered = recoverThreadHistoryForRequest(
           threadData,
           backgroundDispatchAttempted
@@ -18868,6 +18991,7 @@ export function createProductionAgentHandler(
         .map(([k, v]) => `${k}=${v}`)
         .join(" ") +
       ` total=${Date.now() - setupT0}` +
+      (setupDb.length > 0 ? ` db[${setupDb.join(" ")}]` : "") +
       (backgroundRuntimeDetail ? ` ${backgroundRuntimeDetail}` : "") +
       firstRequestPayloadDetail;
     // Only slow setups are logged: the reported delay is seconds, and the
@@ -19030,7 +19154,12 @@ export function createProductionAgentHandler(
           return;
         }
 
-        await setRunModel(runId, effectiveModel);
+        await setRunModel(runId, effectiveModel, {
+          stage: isBackgroundWorker
+            ? RUN_DIAG_STAGE.workerStarted
+            : RUN_DIAG_STAGE.setupTimings,
+          detail: setupDetail,
+        });
         await rawSend({
           type: "rich_event",
           event: {
@@ -19045,22 +19174,6 @@ export function createProductionAgentHandler(
           id: `agentkit:internal:${runId}:starting-agent`,
           label: "Starting agent",
         });
-
-        if (isBackgroundWorker) {
-          await recordRunDiagnostic(
-            runId,
-            RUN_DIAG_STAGE.workerStarted,
-            setupDetail,
-          ).catch(() => {});
-        } else {
-          void retainRequestDbPoolScope(
-            recordRunDiagnostic(
-              runId,
-              RUN_DIAG_STAGE.setupTimings,
-              setupDetail,
-            ).catch(() => {}),
-          ).catch(() => {});
-        }
 
         if (options.onRunStart) {
           await options.onRunStart(

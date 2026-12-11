@@ -65,6 +65,8 @@ npx @agent-native/actions skill --force
 npx @agent-native/actions skill --print
 ```
 
+Claude Code loads project skills from `.claude/skills/`, not `.agents/skills/`, so copy the skill there (`mkdir -p .claude/skills && cp -R .agents/skills/agent-native-actions .claude/skills/`, and again after each `skill --force`) or name it in your prompt.
+
 `init` and `skill` leave an existing `SKILL.md` alone, so after you upgrade `@agent-native/actions`, run `skill --force` to replace the copy an older version installed. The skill tracks these docs, and an old copy teaches agents the problems they describe.
 
 ## MCP Server (`@agent-native/actions/mcp`) {#mcp}
@@ -80,6 +82,8 @@ Point any Streamable HTTP MCP client at:
 ```text
 https://your-app.com/api/agent-native/mcp
 ```
+
+Once an action checks sign-in, a client without a key gets `forbidden`. Send a key as `Authorization: Bearer <key>` (in Claude Code, `claude mcp add --header`); [API keys](/docs/actions-package-auth-migration#api-keys) and [API keys for your own sign-in](/docs/actions-package-auth-migration#own-session-api-keys) show how to issue and check them. On your own machine, the `stdio` server below can run as a dev user instead ([Quickstart → MCP](/docs/actions-package-quickstart#call-from-mcp)).
 
 In production, pass `mcp: { authenticate, include }` to restrict remote discovery and invocation:
 

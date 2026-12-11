@@ -572,6 +572,7 @@ describe("DatabaseView UI regressions", () => {
   let container: HTMLDivElement;
   let root: Root;
   let queryClient: QueryClientType;
+  let cleanupRowsVisibleListener: (() => void) | null = null;
 
   beforeEach(async () => {
     (
@@ -641,6 +642,8 @@ describe("DatabaseView UI regressions", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    cleanupRowsVisibleListener?.();
+    cleanupRowsVisibleListener = null;
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
@@ -2173,8 +2176,57 @@ describe("DatabaseView UI regressions", () => {
 
   // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone, so the toolbar's Filter menu is what opens and closes
   it("opens and closes the Filter menu without re-rendering the table", async () => {
+    let resolveRowsVisible!: () => void;
+    const rowsVisible = new Promise<void>((resolve) => {
+      resolveRowsVisible = resolve;
+    });
+    const handleRowsVisible = (event: Event) => {
+      if (
+        (event as CustomEvent<{ documentId: string }>).detail.documentId !==
+        "document-1"
+      )
+        return;
+      window.removeEventListener(
+        "content-database-rows-visible",
+        handleRowsVisible,
+      );
+      cleanupRowsVisibleListener = null;
+      resolveRowsVisible();
+    };
+    document.documentElement.removeAttribute(
+      "data-content-database-rows-visible-document-id",
+    );
+    window.addEventListener("content-database-rows-visible", handleRowsVisible);
+    cleanupRowsVisibleListener = () =>
+      window.removeEventListener(
+        "content-database-rows-visible",
+        handleRowsVisible,
+      );
+
+    tableGridRenders.count = 0;
     const { filterButton } = await renderStatusFilteredTable();
+    await act(async () => {
+      await rowsVisible;
+    });
     expect(tableGridRenders.count).toBeGreaterThan(0);
+
+    const settle = async () => {
+      let seen = -1;
+      let quietTicks = 0;
+      await vi.waitFor(
+        async () => {
+          await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+          quietTicks = tableGridRenders.count === seen ? quietTicks + 1 : 0;
+          seen = tableGridRenders.count;
+          expect(quietTicks).toBeGreaterThanOrEqual(3);
+        },
+        { timeout: 15_000, interval: 0 },
+      );
+    };
+    await settle();
+    await press(filterButton);
+    await pressEscape();
+    await settle();
 
     tableGridRenders.count = 0;
     await press(filterButton);

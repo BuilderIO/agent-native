@@ -12,6 +12,7 @@ vi.mock("../secrets/storage.js", () => ({
   readAppSecret,
   deleteAppSecret,
   isMissingAppSecretsTableError,
+  prefetchAppSecrets: async () => {},
   listAppSecretSummaries: async (scope: string) =>
     scope === "user" ? personalRows.keys.map((key) => ({ key })) : [],
 }));

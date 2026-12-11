@@ -126,3 +126,20 @@ it("says when tokens are loading or failed", async () => {
     screen.getByRole("option", { name: "Couldn't load tokens." }),
   ).toBeTruthy();
 });
+
+it("lists no tokens row, and no separator, when the design has no weight tokens", async () => {
+  await openPicker({ tokens: { status: "ready", tokens: [] } });
+  expect(optionNames()).toEqual(["Regular 400", "Bold 700"]);
+  expect(document.querySelectorAll(".select-separator")).toHaveLength(0);
+});
+
+it("draws a separator above an option that starts a section", async () => {
+  await openPicker({
+    tokens: undefined,
+    options: [
+      { value: "400", label: "Regular" },
+      { value: "400 italic", label: "Regular Italic", separatorBefore: true },
+    ],
+  });
+  expect(document.querySelectorAll(".select-separator")).toHaveLength(1);
+});

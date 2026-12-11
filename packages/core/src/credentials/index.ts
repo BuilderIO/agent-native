@@ -9,6 +9,7 @@ import { AppSecretDecryptionError } from "../secrets/errors.js";
 import {
   deleteAppSecret,
   isMissingAppSecretsTableError,
+  prefetchAppSecrets,
   readAppSecret,
   type SecretRef,
 } from "../secrets/storage.js";
@@ -293,6 +294,21 @@ async function readCredentialDetailed(
     assertCredentialStoreReadable(orgLookup);
   }
   const { orgId } = orgLookup;
+  await prefetchAppSecrets({
+    keys: [key],
+    scopes: [
+      ...(ctx.credentialScope === "org"
+        ? []
+        : [{ scope: "user" as const, scopeId: ctx.userEmail }]),
+      ...(orgId
+        ? [
+            { scope: "org" as const, scopeId: orgId },
+            { scope: "workspace" as const, scopeId: orgId },
+          ]
+        : []),
+      { scope: "workspace", scopeId: `solo:${ctx.userEmail}` },
+    ],
+  }).catch(() => undefined);
 
   // Stored but unused while the org restricts a member's provider keys.
   let personalRestricted = false;

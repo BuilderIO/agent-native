@@ -4,6 +4,7 @@ import type {
   SourceAnchor,
 } from "../../../../shared/app-frames";
 import { itemAt } from "../../../../shared/item-at";
+import type { LivePatch, LivePatchState } from "../../../../shared/live-patch";
 import {
   buildSourceEquivalentSelector,
   resolveSourceEquivalentSelectorResult,
@@ -45,6 +46,10 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var PIN_FOCUS = "agent-native:interact-pin-focus";
   var PIN_RECTS = "agent-native:interact-pin-rects";
   var MARK_STYLE = "agent-native:interact-mark-style";
+  var LIVE_PATCH_SET = "agent-native:live-patch-set";
+  var LIVE_PATCH_RESULT = "agent-native:live-patch-result";
+  var PATCH_ATTRIBUTE = "data-an-patch";
+  var LIVE_PATCH_SHEET = "data-an-live-patch-sheet";
   var PIN_STYLE_PROPERTIES = [
     "fontFamily",
     "fontWeight",
@@ -81,9 +86,23 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var pinRectsFrame = 0;
   var pinObserver: MutationObserver | null = null;
   var editing: { pin: string; el: HTMLElement; before: string } | null = null;
+  var livePatches: LivePatch[] = [];
+  var livePatchCounts = "";
+  var livePatchRun = 0;
+  var livePatchFrame = 0;
+  var livePatchMarked: { el: Element; state: LivePatchState }[] = [];
+  var livePatchMarkLayer: HTMLElement | null = null;
+  var livePatchStyleElement = document.createElement("style");
+  livePatchStyleElement.setAttribute(LIVE_PATCH_SHEET, "");
+  document.head.appendChild(livePatchStyleElement);
+  var livePatchSheet = livePatchStyleElement.sheet as CSSStyleSheet;
 
   function post(message: Record<string, unknown>): void {
     window.parent.postMessage(message, "*");
+  }
+
+  function postReady(): void {
+    post({ type: READY, route: location.pathname + location.search });
   }
 
   function rectOf(el: Element) {
@@ -128,6 +147,10 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function isOverlay(el: Element): boolean {
     return Boolean(el.closest("[" + OVERLAY + "]"));
+  }
+
+  function isBridgeOwned(el: Element): boolean {
+    return isOverlay(el) || el === livePatchStyleElement;
   }
 
   function pickTarget(event: Event): Element | null {
@@ -475,7 +498,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     ) {
       var parent: Element | null = node.parentElement;
       var position = parent
-        ? Array.prototype.indexOf.call(parent.children, node)
+        ? Array.from(parent.children)
+            .filter(function (sibling) {
+              return !isBridgeOwned(sibling);
+            })
+            .indexOf(node)
         : 0;
       parts.unshift(node.tagName.toLowerCase() + ":" + position);
     }
@@ -814,6 +841,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }[] {
     var out: { selector: string; refs: Record<string, string> }[] = [];
     Array.from(document.styleSheets).forEach(function (sheet) {
+      if (sheet === livePatchSheet) return;
       if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
         return;
       }
@@ -962,8 +990,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
                 if (!part || part.contains(source)) sources.set(nodeId, source);
               }
             : undefined,
-          isBridgeHeadStyle: function () {
-            return false;
+          isBridgeHeadStyle: function (style) {
+            return style === livePatchStyleElement;
           },
         });
         if (part) {
@@ -1026,6 +1054,178 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
   }
 
+  function scheduleLivePatchApply(): void {
+    if (livePatchFrame) return;
+    livePatchFrame = requestAnimationFrame(function () {
+      livePatchFrame = 0;
+      void applyLivePatches();
+    });
+  }
+
+  async function applyLivePatches(): Promise<void> {
+    var run = ++livePatchRun;
+    var nodeIds = new Set<string>();
+    livePatches.forEach(function (patch) {
+      patch.nodeIds.forEach(function (id) {
+        nodeIds.add(id);
+      });
+    });
+    var byId = new Map(Object.entries(reviewElementsById(Array.from(nodeIds))));
+    var sources = new Map<string, Element>();
+    livePatches.forEach(function (patch, index) {
+      patch.nodeIds.forEach(function (id, k) {
+        var el = byId.get(id);
+        if (
+          el &&
+          (patch.text === undefined ||
+            el.textContent.trim() === patch.text.trim())
+        ) {
+          sources.set(index + ":" + k, el);
+        }
+      });
+    });
+    var located: Partial<Record<string, CapturedElement>> =
+      await codeLocations(sources);
+    if (run !== livePatchRun) return;
+    var matches = livePatches.map(function (patch, index) {
+      return patch.nodeIds.flatMap(function (id, k) {
+        var el = byId.get(id);
+        var entry = located[index + ":" + k];
+        return el &&
+          entry &&
+          entry.anchor.file === patch.anchor.file &&
+          entry.anchor.line === patch.anchor.line &&
+          entry.anchor.column === patch.anchor.column
+          ? [el]
+          : [];
+      });
+    });
+
+    document
+      .querySelectorAll("[" + PATCH_ATTRIBUTE + "]")
+      .forEach(function (el) {
+        el.removeAttribute(PATCH_ATTRIBUTE);
+      });
+    while (livePatchSheet.cssRules.length) livePatchSheet.deleteRule(0);
+    var tokens = new Map<Element, string[]>();
+    var marked: { el: Element; state: LivePatchState }[] = [];
+    livePatches.forEach(function (patch, index) {
+      var elements = matches[index];
+      if (!elements.length) return;
+      livePatchSheet.insertRule(
+        "[" + PATCH_ATTRIBUTE + "~=" + CSS.escape(patch.id) + "] {}",
+        livePatchSheet.cssRules.length,
+      );
+      var rule = livePatchSheet.cssRules[
+        livePatchSheet.cssRules.length - 1
+      ] as CSSStyleRule;
+      rule.style.setProperty(patch.property, patch.value, "important");
+      elements.forEach(function (el) {
+        tokens.set(el, (tokens.get(el) ?? []).concat(patch.id));
+        marked.push({ el: el, state: patch.state });
+      });
+    });
+    tokens.forEach(function (ids, el) {
+      el.setAttribute(PATCH_ATTRIBUTE, ids.join(" "));
+    });
+    livePatchMarked = marked.filter(function (entry) {
+      return entry.state !== "missed";
+    });
+    drawLivePatchMarks();
+    var results = livePatches.map(function (patch, index) {
+      return { id: patch.id, matched: matches[index].length };
+    });
+    var counts = JSON.stringify(results);
+    if (counts !== livePatchCounts) {
+      livePatchCounts = counts;
+      post({ type: LIVE_PATCH_RESULT, results: results });
+    }
+  }
+
+  function drawLivePatchMarks(): void {
+    if (!livePatchMarkLayer) {
+      if (!livePatchMarked.length) return;
+      livePatchMarkLayer = createLivePatchOverlay();
+    }
+    livePatchMarkLayer.replaceChildren(...livePatchMarked.map(livePatchMark));
+  }
+
+  function createLivePatchOverlay(): HTMLElement {
+    var overlay = document.createElement("div");
+    overlay.setAttribute(OVERLAY, "");
+    overlay.style.cssText =
+      "position:fixed;inset:0;pointer-events:none;z-index:2147483646";
+    var keyframes = document.createElement("style");
+    keyframes.textContent =
+      "@keyframes an-live-patch-spin{to{transform:rotate(360deg)}}";
+    overlay.appendChild(keyframes);
+    var marks = document.createElement("div");
+    overlay.appendChild(marks);
+    document.body.appendChild(overlay);
+    return marks;
+  }
+
+  function livePatchMark(entry: {
+    el: Element;
+    state: LivePatchState;
+  }): HTMLElement {
+    var rect = rectOf(entry.el);
+    var mark = document.createElement("div");
+    mark.setAttribute("data-an-live-patch-state", entry.state);
+    mark.style.cssText =
+      "position:fixed;box-sizing:border-box;border:1.5px " +
+      (entry.state === "building" ? "dashed" : "dotted") +
+      " currentColor;left:" +
+      rect.left +
+      "px;top:" +
+      rect.top +
+      "px;width:" +
+      rect.width +
+      "px;height:" +
+      rect.height +
+      "px";
+    if (entry.state === "building") {
+      var spinner = document.createElement("span");
+      spinner.style.cssText =
+        "position:absolute;top:-8px;right:-8px;width:12px;height:12px;box-sizing:border-box;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:an-live-patch-spin .8s linear infinite";
+      mark.appendChild(spinner);
+    }
+    return mark;
+  }
+
+  var livePatchWatching = false;
+  function watchLivePatches(): void {
+    if (livePatchWatching) return;
+    livePatchWatching = true;
+    window.addEventListener("scroll", drawLivePatchMarks, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("resize", drawLivePatchMarks, { passive: true });
+    window.addEventListener("popstate", scheduleLivePatchApply);
+    var pushState = history.pushState;
+    var replaceState = history.replaceState;
+    history.pushState = function (data, unused, url) {
+      pushState.call(history, data, unused, url);
+      scheduleLivePatchApply();
+    };
+    history.replaceState = function (data, unused, url) {
+      replaceState.call(history, data, unused, url);
+      scheduleLivePatchApply();
+    };
+    new MutationObserver(function (records) {
+      if (
+        records.some(function (record) {
+          return !(
+            record.target instanceof Element && isOverlay(record.target)
+          );
+        })
+      ) {
+        scheduleLivePatchApply();
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   window.addEventListener("message", function (event: MessageEvent) {
     if (event.source !== window.parent) return;
     var data = event.data as {
@@ -1040,6 +1240,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       pins?: unknown;
       selector?: unknown;
       styles?: unknown;
+      patches?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
     if (data.type.indexOf("agent-native:review-") === 0) {
@@ -1051,7 +1252,15 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       return;
     }
     if (data.type === PING) {
-      post({ type: READY });
+      postReady();
+      return;
+    }
+    if (data.type === LIVE_PATCH_SET) {
+      if (!Array.isArray(data.patches)) return;
+      watchLivePatches();
+      livePatches = data.patches as LivePatch[];
+      livePatchCounts = "";
+      void applyLivePatches();
       return;
     }
     if (data.type === SELECT) {
@@ -1090,5 +1299,5 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
   });
 
-  post({ type: READY });
+  postReady();
 })();

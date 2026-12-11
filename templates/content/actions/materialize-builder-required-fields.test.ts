@@ -7,6 +7,7 @@ import {
 import {
   isRequiredEditableBuilderField,
   isBuilderReferenceModelField,
+  keepSavedReferenceNames,
   propertyTypeForRequiredBuilderField,
   readBuilderReferenceSnapshot,
   referenceItemValues,
@@ -76,6 +77,7 @@ describe("safe Builder required-field materialization", () => {
       entries: [
         {
           id: "article-1",
+          title: "First article",
           sourceValues: { "data.author": "Apoorva" },
           rawEntry: {
             data: {
@@ -89,6 +91,7 @@ describe("safe Builder required-field materialization", () => {
         },
         {
           id: "article-2",
+          title: "Second article",
           sourceValues: { "data.author": "Apoorva" },
           rawEntry: {
             data: {
@@ -144,6 +147,173 @@ describe("safe Builder required-field materialization", () => {
     ]);
   });
 
+  const articleWithAuthor = (articleId: string, authorId: string) => ({
+    id: articleId,
+    sourceValues: { "data.author": `blog-author:${authorId.slice(0, 8)}` },
+    rawEntry: {
+      data: {
+        author: {
+          "@type": "@builder.io/core:Reference",
+          id: authorId,
+          model: "blog-author",
+        },
+      },
+    },
+  });
+  const authorField = {
+    name: "author",
+    label: "Author",
+    type: "reference",
+    model: "blog-author",
+    required: true,
+  };
+
+  it("names author choices after the referenced Builder entries", async () => {
+    const readEntries = vi.fn(async (args: { model: string }) =>
+      args.model === "blog-author"
+        ? {
+            state: "live" as const,
+            entries: [
+              { id: "724dd11feeb549f0", title: "Alice Moore" },
+              { id: "e5984d6174094e29", title: "Steve Sewell" },
+              { id: "unused-author-id", title: "Not On Any Article" },
+            ],
+            progress: { partial: false, hasMore: false },
+          }
+        : {
+            state: "live" as const,
+            entries: [
+              articleWithAuthor("article-1", "724dd11feeb549f0"),
+              articleWithAuthor("article-2", "e5984d6174094e29"),
+            ],
+            progress: { partial: false, hasMore: false },
+          },
+    );
+
+    const snapshot = await readBuilderReferenceSnapshot({
+      sourceTable: "blog-article",
+      ...BINDING,
+      field: authorField,
+      readEntries: readEntries as never,
+    });
+
+    expect(readEntries).toHaveBeenCalledWith(
+      expect.objectContaining({
+        model: "blog-author",
+        ...BINDING,
+        requireBoundOAuth: true,
+        fieldPaths: ["data.name"],
+      }),
+    );
+    expect(snapshot.options.options).toEqual([
+      expect.objectContaining({ id: "724dd11feeb549f0", name: "Alice Moore" }),
+      expect.objectContaining({ id: "e5984d6174094e29", name: "Steve Sewell" }),
+    ]);
+    expect(snapshot.bySourceRowId.get("article-1")?.label).toBe("Alice Moore");
+  });
+
+  it("keeps the short code for a choice whose name can't be read", async () => {
+    for (const nameRead of [
+      async () => ({
+        state: "error" as const,
+        entries: [],
+        progress: { partial: false, hasMore: false },
+      }),
+      async () => {
+        throw new Error("Builder is unavailable");
+      },
+      async () => ({
+        state: "live" as const,
+        entries: [{ id: "724dd11feeb549f0", title: "724dd11feeb549f0" }],
+        progress: { partial: false, hasMore: false },
+      }),
+    ]) {
+      const snapshot = await readBuilderReferenceSnapshot({
+        sourceTable: "blog-article",
+        ...BINDING,
+        field: authorField,
+        readEntries: (async (args: { model: string }) =>
+          args.model === "blog-author"
+            ? nameRead()
+            : {
+                state: "live" as const,
+                entries: [articleWithAuthor("article-1", "724dd11feeb549f0")],
+                progress: { partial: false, hasMore: false },
+              }) as never,
+      });
+
+      expect(snapshot.options.options).toEqual([
+        expect.objectContaining({
+          id: "724dd11feeb549f0",
+          name: "blog-author:724dd11f",
+        }),
+      ]);
+      expect(snapshot.unnamedIds).toEqual(new Set(["724dd11feeb549f0"]));
+    }
+  });
+
+  it("keeps a saved author name when a later name read comes back without it", () => {
+    expect(
+      keepSavedReferenceNames({
+        options: [
+          {
+            id: "724dd11feeb549f0",
+            name: "blog-author:724dd11f",
+            color: "blue" as const,
+          },
+          {
+            id: "e5984d6174094e29",
+            name: "Steve Sewell",
+            color: "blue" as const,
+          },
+        ],
+        saved: [
+          {
+            id: "724dd11feeb549f0",
+            name: "Alice Moore",
+            color: "blue" as const,
+          },
+          { id: "e5984d6174094e29", name: "Steve S.", color: "blue" as const },
+        ],
+        unnamedIds: new Set(["724dd11feeb549f0"]),
+      }),
+    ).toEqual([
+      { id: "724dd11feeb549f0", name: "Alice Moore", color: "blue" as const },
+      { id: "e5984d6174094e29", name: "Steve Sewell", color: "blue" as const },
+    ]);
+  });
+
+  it("tells apart two Builder authors with the same name", async () => {
+    const snapshot = await readBuilderReferenceSnapshot({
+      sourceTable: "blog-article",
+      ...BINDING,
+      field: authorField,
+      readEntries: (async (args: { model: string }) =>
+        args.model === "blog-author"
+          ? {
+              state: "live" as const,
+              entries: [
+                { id: "aaaaaaaa-author", title: "Sam Lee" },
+                { id: "bbbbbbbb-author", title: "Sam Lee" },
+              ],
+              progress: { partial: false, hasMore: false },
+            }
+          : {
+              state: "live" as const,
+              entries: [
+                articleWithAuthor("article-1", "aaaaaaaa-author"),
+                articleWithAuthor("article-2", "bbbbbbbb-author"),
+              ],
+              progress: { partial: false, hasMore: false },
+            }) as never,
+    });
+
+    expect(snapshot.options.options?.map((option) => option.name)).toEqual([
+      "Sam Lee · aaaaaaaa",
+      "Sam Lee · bbbbbbbb",
+    ]);
+  });
+
   it("fails closed when the author reference inventory is incomplete", async () => {
     await expect(
       readBuilderReferenceSnapshot({
@@ -184,6 +354,7 @@ describe("safe Builder required-field materialization", () => {
         entries: [
           {
             id: "article-ai-shell",
+            title: "AI shell",
             sourceValues: {
               "data.author": "blog-author:e5984d61",
             },
@@ -199,6 +370,7 @@ describe("safe Builder required-field materialization", () => {
           },
           {
             id: "article-quiet-comet",
+            title: "Quiet comet",
             sourceValues: {
               "data.author": "blog-author:quiet",
             },

@@ -211,6 +211,32 @@ describe("useChatModels", () => {
     });
   });
 
+  it("shares one engine-list read between pickers loading at once", async () => {
+    stubCatalog({ engines: [] });
+    actionMocks.callAction.mockClear();
+
+    await Promise.all([loadChatModelCatalog(), loadChatModelCatalog()]);
+
+    expect(actionMocks.callAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads the engine list again after a configuration change", async () => {
+    stubCatalog({ engines: [] });
+    actionMocks.callAction.mockClear();
+    let answer: (value: unknown) => void = () => {};
+    actionMocks.callAction.mockImplementationOnce(
+      () => new Promise((resolve) => (answer = resolve)),
+    );
+
+    const before = loadChatModelCatalog();
+    window.dispatchEvent(new Event("agent-engine:configured-changed"));
+    const after = loadChatModelCatalog();
+    answer({ engines: [] });
+    await Promise.all([before, after]);
+
+    expect(actionMocks.callAction).toHaveBeenCalledTimes(2);
+  });
+
   it("does not probe framework model endpoints when disabled", async () => {
     await act(async () => {
       root.render(<ChatModelsProbe enabled={false} />);

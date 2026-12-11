@@ -12564,6 +12564,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
   var frameLabelRenderKey = "";
   var editingFrameLabel = false;
+  var finishFrameLabelEdit: ((commit: boolean) => void) | null = null;
   var frameLabelButtons = new Map<Element, HTMLElement>();
 
   function frameLabelRectAbove(frame: Element | null): DOMRect | null {
@@ -12617,7 +12618,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (editingFrameLabel) return;
     var frames = outermostFrameElements();
     var line = chromeLineScale();
-    var fontSize = 11 * line;
+    var fontSize = 13 * line;
     var labelHeight = 16 * line;
     var placements: {
       frame: Element;
@@ -12678,7 +12679,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "max-width:" +
         placement.maxWidth +
         "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" +
-        "pointer-events:auto;cursor:default;text-align:left;" +
+        "pointer-events:auto;cursor:default;text-align:left;font-weight:450;" +
         "font-size:" +
         fontSize +
         "px;line-height:" +
@@ -12716,13 +12717,36 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         input.setAttribute("data-agent-native-frame-label-input", "");
         input.setAttribute("aria-label", placement.text);
         input.value = placement.text;
+        var labelWidth = label.getBoundingClientRect().width;
+        var fieldInset = 6;
+        if (
+          !document.querySelector("style[data-agent-native-frame-label-style]")
+        ) {
+          var labelStyle = document.createElement("style");
+          labelStyle.setAttribute("data-agent-native-frame-label-style", "");
+          labelStyle.textContent =
+            "[data-agent-native-frame-label-input]::selection{background:color-mix(in srgb,var(--canvas-accent) 16%,transparent);color:inherit;}";
+          document.head.appendChild(labelStyle);
+        }
         input.style.cssText =
           label.style.cssText +
-          ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
+          ";font-family:var(--font-family-sans);font-weight:450;box-sizing:border-box;" +
+          "left:" +
+          (placement.left - fieldInset - 2) +
+          "px;width:" +
+          (labelWidth + fieldInset * 2 + 4) +
+          "px;field-sizing:content;min-width:" +
+          (labelWidth + fieldInset * 2 + 4) +
+          "px;padding:0 " +
+          fieldInset +
+          "px;border-radius:6px;" +
+          "border:2px solid var(--canvas-field-border);" +
+          "background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
         var finished = false;
         function finish(commit: boolean): void {
           if (finished) return;
           finished = true;
+          finishFrameLabelEdit = null;
           var name = input.value.trim();
           editingFrameLabel = false;
           frameLabelRenderKey = "";
@@ -12761,6 +12785,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         input.addEventListener("blur", function () {
           finish(true);
         });
+        finishFrameLabelEdit = finish;
         label.replaceWith(input);
         input.focus();
         input.select();
@@ -30649,6 +30674,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           );
         }
       }
+      return;
+    }
+    if (e.data.type === "agent-native:commit-frame-label-edit") {
+      if (finishFrameLabelEdit) finishFrameLabelEdit(true);
       return;
     }
     if (e.data.type === "agent-native:cancel-text-edit") {

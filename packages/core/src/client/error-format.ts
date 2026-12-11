@@ -326,8 +326,12 @@ function normalizeErrorCode(errorCode?: string): string {
     .toLowerCase();
 }
 
+const GATEWAY_OWN_LIMIT_PATTERN =
+  /gateway request cap|concurrent gateway requests/i;
+
 function isProviderRateLimit(text: string, errorCode?: string): boolean {
   const code = normalizeErrorCode(errorCode);
+  if (GATEWAY_OWN_LIMIT_PATTERN.test(text)) return false;
   return (
     code === "provider_rate_limited" ||
     code === "http_429" ||

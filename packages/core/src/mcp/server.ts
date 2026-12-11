@@ -504,6 +504,7 @@ async function handleMcpRequestInternal(
     }
   }
 
+  await loadAllLazyActions();
   const body = method === "POST" ? await readBody(event) : undefined;
   onMcpMethod?.(directoryLogMethod(body) ?? method);
 
@@ -567,7 +568,6 @@ export async function handleMcpRequest(
   let status = 500;
 
   try {
-    await loadAllLazyActions();
     const result = await handleMcpRequestInternal(
       event,
       config,

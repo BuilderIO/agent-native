@@ -657,6 +657,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "interact-capture.bridge.ts": [
     "../../../../shared/app-frames",
     "../../../../shared/item-at",
+    "../../../../shared/live-patch",
     "../../../../shared/source-equivalent-selector",
     "./data-bound-text",
     "./debug-provenance",
