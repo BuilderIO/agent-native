@@ -1348,8 +1348,6 @@ export default function Index() {
               onFocusCapture={bounceSetupCard}
               onPointerDownCapture={bounceSetupCard}
             >
-              {/* The draft scope changes when the session resolves, which drops
-                  any attachment added before then. */}
               {suggestionSessionLoading ? (
                 <Skeleton className="h-28 w-full rounded-2xl" />
               ) : (
