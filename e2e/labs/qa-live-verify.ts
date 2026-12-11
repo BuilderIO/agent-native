@@ -25,6 +25,11 @@ import {
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
 import {
+  MAIL_SNIPPETS_LAB_KEY,
+  needsMailSnippetsLab,
+  planSnippetsLab,
+} from "./qa-mail-snippets-lab.ts";
+import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
@@ -784,6 +789,24 @@ async function main() {
     await timed(signInLabel, () => signIn(page));
     identityVerified = true;
     signingIn = false;
+    if (needsMailSnippetsLab(target)) {
+      await timed(`enable lab ${MAIL_SNIPPETS_LAB_KEY}`, async () => {
+        const plan = planSnippetsLab(
+          await callAction(page, "get-lab-states", {}, "GET"),
+        );
+        if (!plan.enable) return;
+        cleanups.push(async () => {
+          await callAction(page, "set-lab", {
+            key: MAIL_SNIPPETS_LAB_KEY,
+            enabled: plan.restore,
+          });
+        });
+        await callAction(page, "set-lab", {
+          key: MAIL_SNIPPETS_LAB_KEY,
+          enabled: true,
+        });
+      });
+    }
     await timed("open app", async () => {
       await page.goto(`${appBase}${target.path ?? "/"}`, {
         waitUntil: "domcontentloaded",
