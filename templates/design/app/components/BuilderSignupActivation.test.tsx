@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, type ReactNode } from "react";
+import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 
@@ -10,9 +10,6 @@ vi.mock("@agent-native/core/client/analytics", () => ({ track: vi.fn() }));
 vi.mock("@agent-native/core/client/auth/builder-signup", () => ({
   activateBuilderSignupAssignment: mocks.activate,
   startBuilderSignupActivation: mocks.status,
-}));
-vi.mock("@/components/ui/skeleton", () => ({
-  Skeleton: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
 
 import {

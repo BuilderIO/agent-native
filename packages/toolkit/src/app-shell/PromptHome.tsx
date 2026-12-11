@@ -1,6 +1,7 @@
 import { Tabs } from "@agent-native/toolkit/design-system";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
+import { ConnectToYourAgentPill } from "../app/chat/ConnectToYourAgent.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../app/onboarding/first-run-startup-gate.js";
 
 export interface PromptHomeProps {
@@ -10,6 +11,8 @@ export interface PromptHomeProps {
   connection?: ReactNode;
   connectionAttached?: boolean;
   quickActions?: ReactNode;
+  /** Draws the "Connect to your agent" pill above the title instead of below the actions. */
+  connectPillAbove?: boolean;
   focusComposer?: () => void;
   children?: ReactNode;
 }
@@ -21,6 +24,7 @@ export function PromptHome({
   connection,
   connectionAttached,
   quickActions,
+  connectPillAbove = false,
   focusComposer,
   children,
 }: PromptHomeProps) {
@@ -83,6 +87,12 @@ export function PromptHome({
         </div>
       ) : null}
       <section className="agent-prompt-home-hero" aria-labelledby={titleId}>
+        {connectPillAbove ? (
+          <ConnectToYourAgentPill
+            variant="hero"
+            className="agent-prompt-home-composer mb-5 mt-0"
+          />
+        ) : null}
         <h2
           id={titleId}
           className="text-2xl font-semibold tracking-tight text-foreground"
@@ -109,6 +119,12 @@ export function PromptHome({
             {quickActions}
           </div>
         ) : null}
+        {connectPillAbove ? null : (
+          <ConnectToYourAgentPill
+            variant="hero"
+            className="agent-prompt-home-composer"
+          />
+        )}
       </section>
       {children}
     </div>

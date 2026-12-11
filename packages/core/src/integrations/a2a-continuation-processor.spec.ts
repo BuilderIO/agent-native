@@ -4,6 +4,7 @@ import {
   appendA2AArtifactLinks,
   buildA2ARecoverableArtifactMessage,
 } from "../a2a/artifact-response.js";
+import { dispatchA2AContinuation } from "./a2a-continuation-processor.js";
 import type { A2AContinuation } from "./a2a-continuations-store.js";
 import type { PlatformAdapter, PlatformDeliveryOptions } from "./types.js";
 
@@ -313,38 +314,32 @@ describe("A2A continuation processor", () => {
     process.env = originalEnv;
   });
 
-  it(
-    "dispatches without aborting a long-running processor request",
-    { timeout: 15000 },
-    async () => {
-      vi.useFakeTimers();
-      vi.stubGlobal(
-        "fetch",
-        vi.fn(() => new Promise<Response>(() => {})),
-      );
-      const { dispatchA2AContinuation } =
-        await import("./a2a-continuation-processor.js");
+  it("dispatches without aborting a long-running processor request", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => {})),
+    );
 
-      const dispatch = dispatchA2AContinuation(
-        "cont-long",
-        "https://dispatch.agent-native.test",
-      );
+    const dispatch = dispatchA2AContinuation(
+      "cont-long",
+      "https://dispatch.agent-native.test",
+    );
 
-      expect(fetch).toHaveBeenCalledWith(
-        "https://dispatch.agent-native.test/_agent-native/integrations/process-a2a-continuation",
-        expect.objectContaining({
-          method: "POST",
-          body: JSON.stringify({ continuationId: "cont-long" }),
-        }),
-      );
-      expect((vi.mocked(fetch).mock.calls[0]?.[1] as RequestInit).signal).toBe(
-        undefined,
-      );
+    expect(fetch).toHaveBeenCalledWith(
+      "https://dispatch.agent-native.test/_agent-native/integrations/process-a2a-continuation",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ continuationId: "cont-long" }),
+      }),
+    );
+    expect((vi.mocked(fetch).mock.calls[0]?.[1] as RequestInit).signal).toBe(
+      undefined,
+    );
 
-      await vi.advanceTimersByTimeAsync(2_000);
-      await dispatch;
-    },
-  );
+    vi.advanceTimersByTime(2_000);
+    await dispatch;
+  });
 
   it("self-dispatches to this deploy, not production, on a deploy preview", async () => {
     vi.stubEnv("NODE_ENV", "production");
@@ -2347,7 +2342,7 @@ describe("A2A continuation processor", () => {
 
     const sentText = vi.mocked(sendResponse).mock.calls[0]?.[0].text ?? "";
     expect(sentText).toContain("needs an LLM connection");
-    expect(sentText).toContain("Settings > Agent > AI providers");
+    expect(sentText).toContain("connect prompt");
     expect(sentText).not.toContain("ANTHROPIC_API_KEY");
     expect(sentText).toContain("Error code: `missing_credentials`");
     expect(sentText).toContain("Request ID: `task-1`");

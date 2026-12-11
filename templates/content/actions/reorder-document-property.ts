@@ -29,6 +29,7 @@ export default defineAction({
       .default("before")
       .describe("Place the moved property before or after the target"),
   }),
+  mcpTool: "search",
   run: async ({
     documentId,
     databaseId,

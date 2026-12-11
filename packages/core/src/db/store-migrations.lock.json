@@ -157,6 +157,10 @@
     {
       "name": "thread-projection-retry-order-backfill-repair",
       "checksum": null
+    },
+    {
+      "name": "effective-model",
+      "checksum": "83e257c5538bfce2"
     }
   ],
   "agent_team_run_queue": [
@@ -202,6 +206,12 @@
     },
     {
       "name": "arguments-hash",
+      "checksum": null
+    }
+  ],
+  "an_studio_spaces": [
+    {
+      "name": "baseline",
       "checksum": null
     }
   ],
@@ -449,6 +459,14 @@
     {
       "name": "chat-thread-inbox-runtime-schema",
       "checksum": null
+    },
+    {
+      "name": "edit-lineage",
+      "checksum": "eccb140e27fc907b"
+    },
+    {
+      "name": "automation-thread-source-app-backfill",
+      "checksum": "4259bccc177a284e"
     }
   ],
   "checkpoints": [
@@ -511,6 +529,10 @@
     {
       "name": "v1203",
       "checksum": "5995dc62534cdd11"
+    },
+    {
+      "name": "context-directives-widen-millisecond-timestamps",
+      "checksum": "ed4780b43c9bf15e"
     }
   ],
   "conversation_scopes": [
@@ -532,6 +554,14 @@
   "data_programs": [
     {
       "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "data-program-runs-credential-uses",
+      "checksum": null
+    },
+    {
+      "name": "data-programs-scheduled-refresh",
       "checksum": null
     }
   ],
@@ -591,6 +621,12 @@
       "checksum": null
     }
   ],
+  "framework_cache": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "identity_links": [
     {
       "name": "baseline",
@@ -641,6 +677,12 @@
       "checksum": null
     }
   ],
+  "integration_user_grants": [
+    {
+      "name": "baseline",
+      "checksum": "30431cda7738c73b"
+    }
+  ],
   "mcp_approvals": [
     {
       "name": "baseline",
@@ -649,6 +691,24 @@
     {
       "name": "review-page-columns",
       "checksum": "5219a7b9642c4847"
+    },
+    {
+      "name": "approval-notice",
+      "checksum": "e0e1c1d2c5df1bb3"
+    }
+  ],
+  "mcp_chat_turns": [
+    {
+      "name": "baseline",
+      "checksum": "a02324dc63f8bc43"
+    },
+    {
+      "name": "admissions",
+      "checksum": "a5bc553b1278195c"
+    },
+    {
+      "name": "admissions-expiry-index",
+      "checksum": "b2db0a68585f45ec"
     }
   ],
   "mcp_connect": [
@@ -671,9 +731,43 @@
       "checksum": "4b5d5edf48a0f71b"
     }
   ],
+  "mcp_script_approvals": [
+    {
+      "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "sweep-indexes",
+      "checksum": "1b7bc834ab2b5dbb"
+    }
+  ],
+  "mcp_script_ledger": [
+    {
+      "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "sweep-indexes",
+      "checksum": "33eb15c1e6b15f71"
+    }
+  ],
+  "mcp_turn_grants": [
+    {
+      "name": "baseline",
+      "checksum": "03228922a3cb9608"
+    },
+    {
+      "name": "expiry-index",
+      "checksum": "49e51b43de935222"
+    }
+  ],
   "notifications": [
     {
       "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "notification-archive",
       "checksum": null
     }
   ],
@@ -917,6 +1011,10 @@
     {
       "name": "baseline",
       "checksum": null
+    },
+    {
+      "name": "source-app-provenance",
+      "checksum": null
     }
   ],
   "provider_corpus_jobs": [
@@ -937,6 +1035,36 @@
     {
       "name": "baseline",
       "checksum": null
+    }
+  ],
+  "provider_work": [
+    {
+      "name": "connection-budget-cache-queue",
+      "checksum": "9d276230b659ce06"
+    },
+    {
+      "name": "write-claim-phase",
+      "checksum": "05c569ed5d7658e4"
+    },
+    {
+      "name": "write-completion-notification",
+      "checksum": "2529a5955cdfbe42"
+    },
+    {
+      "name": "write-server-context",
+      "checksum": "6fc177c8e0a65cc3"
+    }
+  ],
+  "provider_write_enqueue": [
+    {
+      "name": "caller-lock",
+      "checksum": "91c10bbefd6b7c42"
+    }
+  ],
+  "provider_write_scheduler": [
+    {
+      "name": "scope-cursor",
+      "checksum": "5718690235204a74"
     }
   ],
   "recap_images": [
@@ -1011,6 +1139,10 @@
     {
       "name": "storage-contract",
       "checksum": "ed0e701a19ad1c15"
+    },
+    {
+      "name": "thread-read-at",
+      "checksum": "d34a0e9d5d3a3af8"
     }
   ],
   "review_suggestions": [
@@ -1023,9 +1155,23 @@
       "checksum": null
     }
   ],
+  "runner_session_nonces": [
+    {
+      "name": "baseline",
+      "checksum": "c74da203e8c1aa11"
+    },
+    {
+      "name": "expiry-index",
+      "checksum": "8331ca3a62dda83d"
+    }
+  ],
   "sandbox_executions": [
     {
       "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "sandbox-executions-origin-caller",
       "checksum": null
     }
   ],
@@ -1041,6 +1187,12 @@
     {
       "name": "automation-scheduler-health-lease",
       "checksum": "d6a4998c3d5b4fd1"
+    }
+  ],
+  "search_embeddings": [
+    {
+      "name": "baseline",
+      "checksum": null
     }
   ],
   "search_resources": [
@@ -1084,6 +1236,16 @@
     },
     {
       "name": "removed-markers",
+      "checksum": null
+    },
+    {
+      "name": "source-completeness",
+      "checksum": null
+    }
+  ],
+  "staged_uploads": [
+    {
+      "name": "baseline",
       "checksum": null
     }
   ],
@@ -1217,6 +1379,10 @@
     {
       "name": "v14",
       "checksum": "75d25dd8c52ada33"
+    },
+    {
+      "name": "v15",
+      "checksum": "614ef3f9d1834088"
     }
   ]
 }

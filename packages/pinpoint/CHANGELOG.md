@@ -1,5 +1,122 @@
 # @agent-native/pinpoint
 
+## 0.1.134
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.133
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.132
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.131
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.130
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.129
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.128
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 605687b: Requires zod ^4.6.7, which builds schemas about 2.5x faster at server startup. Provider tool schemas still send tuples open (zod 4.6 closes them with `items: false` and `maxItems`), and action input errors still name the field that failed inside a union, which zod 4.6 otherwise reports as "Invalid input". `flattenUnionIssues` is exported from `@agent-native/core/action` for apps that report zod issues themselves.
+
+## 0.1.127
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.126
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.125
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.124
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.123
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+
+## 0.1.122
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.121
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.120
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.119
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.118
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.117
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.116
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.115
 
 ### Patch Changes
@@ -488,138 +605,5 @@
 ### Patch Changes
 
 - Release all public npm packages with a patch version bump.
-
-## 0.1.34
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.33
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.32
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.31
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-
-## 0.1.30
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.29
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.28
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.27
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.26
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.25
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.24
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.23
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.22
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.21
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.20
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.19
-
-### Patch Changes
-
-- f499dff: Add `@agent-native/core/vitest-config`, a base vitest config that caps a suite's
-  worker pool so concurrent test runs no longer oversubscribe the CPU. Defaults to
-  25% of cores; override with `VITEST_CONCURRENCY`. Every template and package
-  config merges it in.
-
-## 0.1.18
-
-### Patch Changes
-
-- 0aada94: Serve the stateless MCP 2026-07-28 protocol natively while preserving stateless
-  legacy clients, automatically negotiate the newest supported protocol from
-  outbound clients and stdio bridges, and harden MCP OAuth issuer, client type,
-  scope, credential binding, and Client ID Metadata Document behavior. Require
-  durable, single-use MCP 2026 approval elicitation before running actions marked
-  `needsApproval`.
-
-  Update the Pinpoint MCP server example to use the stable split MCP v2 packages.
-
-## 0.1.17
-
-### Patch Changes
-
-- 22e9951: Test-only: the `FileStore.update()` spec now drives the clock with fake timers instead of assuming wall-clock advances between two back-to-back writes, which made it flake when both landed in the same millisecond. No runtime behavior change.
-
-## 0.1.16
-
-### Patch Changes
-
-- 52cce19: Shrink the dispatch and pinpoint install footprint by removing code and
-  dependencies nothing could reach. Dispatch drops the unused pre-auth routing
-  helper — `rootDispatchRedirect` had no callers and was not re-exported from
-  `./server` or any other published subpath — along with the database client and
-  `h3` dependencies, which had no imports in the package but were still installed
-  for every consumer. Pinpoint drops the `HistoryDropdown` and `SettingsPanel`
-  overlay components, which were never rendered by the overlay and were not
-  reachable from any of its `.`, `./react`, `./primitives`, `./server`, or
-  `./types` entry points. No exported API changes.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -30,6 +30,7 @@ export default defineAction({
       ),
   }),
   needsApproval: ({ dryRun }) => !dryRun,
+  mcpTool: false,
   run: async ({ dryRun, confirm }, ctx) => {
     const userEmail = getRequestUserEmail() || ctx?.userEmail;
     const orgId = getRequestOrgId() || ctx?.orgId || null;

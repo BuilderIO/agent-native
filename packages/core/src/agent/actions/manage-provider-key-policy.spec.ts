@@ -88,7 +88,7 @@ function ctx(userEmail: string) {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`CREATE TABLE org_members (
     org_id TEXT NOT NULL,
     email TEXT NOT NULL,
@@ -298,4 +298,9 @@ describe("manage-provider-key-policy", () => {
       action.run({}, { caller: "tool", userEmail: MEMBER }),
     ).rejects.toMatchObject({ statusCode: 400 });
   });
+});
+
+it("keeps manage-provider-key-policy in the app, off MCP", async () => {
+  const { default: action } = await import("./manage-provider-key-policy.js");
+  expect(action.mcpTool).toBe(false);
 });

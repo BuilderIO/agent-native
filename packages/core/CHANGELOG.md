@@ -51,6 +51,903 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.241.1
+
+### Patch Changes
+
+- dd5a301: Record a failed action's typed error code as `failure_code` on `action_failed`. A code is kept as written when it is up to 64 characters of letters, digits, `_` and `-` in one case, or mixed-case letters without digits (`DOCUMENT_NOT_FOUND`, `stale_revision`, `DeviceNotRegistered`); anything else, including token-shaped strings, is recorded as `other`. Private actions and failures with no code of their own record none.
+- 8b2f71f: Add `useLaunchDarklyFlagStatus`, which reports whether a LaunchDarkly flag is still loading or failed to load, so callers can hold off on flag-dependent actions instead of reading a default `false`.
+- 644f813: Builder credit usage now returns 409 instead of 502 when Builder answers with a 4xx (other than 429), so the sidebar poll stops paging the 5xx alert.
+- Release all public npm packages with a patch version bump.
+- dc2167b: Re-read the session after creating, joining, accepting an invitation to, or deleting an organization, so later requests use the newly active organization instead of the previous one.
+- Updated dependencies
+  - @agent-native/actions@0.1.11
+  - @agent-native/agentkit@0.241.1
+  - @agent-native/recap-cli@0.5.122
+
+## 0.241.0
+
+### Minor Changes
+
+- ee07bd2: Add `@agent-native/core/cache`, one caching API for the framework and apps. `defineCache({ name, ttlMs, maxEntries })` gives a bounded TTL cache with `get`, `set`, `getOrLoad`, `delete`, and `clear`. It never caches a failed load, and a load that overlaps an invalidation is not cached either. `requestScopedMap()` covers reads repeated within one request. A cache marked `shared: true` stores its entries through the driver set in `defineAppConfig({ cache: { driver } })`, so an app can plug in Redis, Valkey, or another store. Without one, every cache stays in its own process, as before. Core's own TTL and per-request caches now use this API.
+- c1d3378: Add GitHub App sign-in (`@agent-native/core/provider-api/github-app`) and branch, commit and pull request writes through the Git data API (`@agent-native/core/provider-api/github-git`).
+- 49cb6a1: Add Sign in with ChatGPT (OpenAI OIDC) support via `OPENAI_CLIENT_ID` / `OPENAI_CLIENT_SECRET`, including Better Auth `genericOAuth` OIDC integration, localized sign-in button with `data-oai-siwc-button` attributes, and organization sign-in method reporting.
+
+### Patch Changes
+
+- f495559: Agent discovery reads every connected agent manifest in one database query instead of one list per owner and prefix plus one read per manifest, so agent chat turns spend far fewer round trips on the `resources` table.
+- 9318164: Link an existing Builder connection to AN Studio in the background instead of asking the user to connect Builder again.
+- 7b3baa8: Turn gates now receive an AbortSignal, so a waiting gate can be cancelled without hanging the composer.
+- 4465cdf: Keeps the Anthropic tools list fixed for the whole run: tool-search results load deferred tool schemas through `tool_reference` blocks instead of growing the tools array, so the prompt cache is no longer invalidated by a search.
+- f9b2812: Agent chat starts workspace-app discovery once when a run begins and shares it between the system prompt and the context preload, so building the system prompt no longer waits up to 1.3 s on a second directory read after reference prefetch. Analytics references no longer carry an embedding similarity, so the high-similarity override for unranked references is removed.
+- a6ee298: Requests the UI sends to an API server on another origin now carry the CSRF marker, so state-changing calls such as reconnecting an MCP server no longer fail the same-origin check.
+- e17272c: Keep `agent-native build` from failing with an unexpected EPIPE error when its stdout reader closes while build output is being relayed.
+- a6e63e2: Route the agent-chat endpoint through `createChatRunHandler`, the seam a faster run pipeline will replace the current handler behind, request type by request type. Behavior is unchanged.
+- edcf7e9: Collaboration routes now answer a transient database failure during access checks with a retryable 503 (`database_unavailable`) instead of an unhandled 500.
+- 9ba9819: Apps that copy their comments into the Comments & Review Kit can pass when each reaction was made, so people are listed in the order they reacted. Deleting a copied comment now deletes its reactions too, as deleting one in the kit does.
+- 29c10bd: Expose the run, turn, and request headers the chat client reads on cross-origin responses, so a UI served from another origin than its server (for example Netlify in front of Cloud Run) keys live replies by the real run id and stops showing each answer twice.
+- 9357270: Add Cursor's official circular light and dark avatars to the MCP integration logo set.
+- 48cccb9: The generated action registry that dev servers and tests import now serves each action the way a deploy build does: an entry built from its metadata after a JSON round trip, whose module (already imported) is handed back on first use. Code that only works with eager modules now fails in tests instead of only on deployed apps. `preloadedActionModuleSource` returns the module behind an entry for tests that inspect raw definitions, and pending lazy actions are shared across duplicate copies of core.
+- 34a7abf: Style the desktop email sign-in confirmation page. It now reuses the branded, localized email-link landing page instead of an unstyled raw HTML form.
+- dd6b083: The first page load keeps at most 4 of the app's own server requests in flight at once, with the page's own reads first, so a fresh serverless deploy wakes a few instances instead of one per request. Background reads (status checks, the runs tray, the model list, credit status and similar) are sent with `priority: "low"`, which `callAction` and `useActionQuery` now accept. The MCP connect identity is shared only while its request is in flight.
+- dd6b083: Send one request on first load for the model picker's engine list, the MCP connect identity and the Builder connection status, instead of one per mounted component.
+- 9409071: Chat now shows Builder gateway limit messages as written instead of blaming the model provider for rate limiting.
+- dd6b083: `AGENT_NATIVE_KEEP_WARM_CONCURRENCY` now works for single-app Netlify deploys too: keep-warm sends that many overlapping health requests each run, so that many server instances stay warm for a page load's burst of requests.
+- 511c0ce: Return a conflict response when a queued submission wins a late message ID race.
+- 90d8b97: Wait for LaunchDarkly to initialize before evaluating flags, so a cold server no longer reads every flag as off.
+- dd6b083: Deploy builds no longer fall back to loading every action at startup without saying so. The build fails when actions can't be loaded at build time, or when the lazy registry was built but nothing in the server imports it; set `AGENT_NATIVE_LAZY_ACTIONS=off` to keep the eager registry on purpose. Actions that import a `?bounded-task` source now load at build time, so those apps get lazy loading too. MCP requests load the action modules only after authentication.
+- 159ef6f: Report a `null` local template registry as an invalid registry instead of failing with a TypeError during template scaffolding.
+- Release all public npm packages with a patch version bump.
+- 9e3e5cd: Keep idle Neon pool connections for four minutes on long-running servers instead of pg-pool's 10-second default, so chats on Cloud Run or Node stop reopening database connections.
+- aab0871: Recognize numbered Mailosaur QA accounts in the shared test-identity checks so their events stay out of production analytics and product metrics.
+- f394559: Drop `assets/open-asset-picker` from the read-only app views baseline now that the action declares itself as a write.
+- a6e63e2: Concurrent org directory reads for the same caller now share one request to Dispatch instead of each sending their own. Dispatch's org app directory also reads workspace apps in place instead of calling its own deployment over HTTP, which cost a second function invocation on every cache miss and sometimes timed out with a 503.
+- a6e63e2: Workspace app discovery no longer waits on the org directory once it has an answer: after the 60-second cache lapses, a turn gets the last directory list (up to 5 minutes old) at once while a single background request refreshes it. A refused caller stops getting the old list. Slow run setup and late discovery now log where their time went.
+- e5f4ea0: Show plain-language tool approval questions and hide expandable tool arguments while an action is awaiting approval.
+- a6e63e2: Caches defined with `shared: true` now default to a Postgres driver on the app's own database (an UNLOGGED `_framework_cache` table; writes delete expired entries in the background, at most once every five minutes per process) when no `cache.driver` is configured.
+- a6e63e2: Load a chat turn's prompt resources in three statements instead of about seventeen: one owner snapshot serves the index, instruction and memory reads, and `resourceGetMany` / `resourceGetManySettled` fetch resource bodies in one batched query.
+- 5bce311: A messaging request whose first run died before saving anything (a Slack request that stalled, say) now sends the user's question again when the retry job picks it back up. Before, the retry counted as a later chunk and only told the model to continue, so the model had no question and could answer a different one.
+- 3e8de9c: Expose the resolved model ID in the replayable agent chat stream and latest run status.
+- 6ed3020: Stop ranking tools with Jev before each chat turn's first model call. The turn starts with its curated tools and loads others through `tool-search`, which already ranks with Jev, so a warm turn no longer waits about half a second before the model starts.
+- 79a72aa: Status routes and credential lookups run far fewer database queries. Per-request memos for secrets, settings, org memberships, and org roles now survive nested `runWithRequestContext` calls within one request (they used to start empty each time, so `prefetchSecrets` did nothing), and a credential's user, org, workspace, and solo scopes are read in one statement instead of four. Measured warm against the analytics template: `/env-status` 59 → 8 queries, `/voice-providers/status` 39 → 9, `/onboarding/steps` 94 → 31.
+- a6e63e2: Add `agent.runPipeline` (`AGENT_RUN_PIPELINE`). Set to `resolved`, a chat turn loads the settings it reads before the model call in one statement and shares one read of the thread, its editor access and its context directives between the steps that check them. Every turn also skips the thread-source update once the source is set, and the access re-read when persisting the user's message.
+- a6e63e2: Cut the SQL statements a chat run spends on durability before the model call: a run claim locks continuation order once and binds its initiator in one statement, each persisted event batch is one statement under the fence, the setup diagnostic is written with the run's model, and a streamed event batch advances the run's `last_progress_at` in its own statement instead of a separate fenced write. A running run's periodic abort check reads its status in the same query as its abort state, and `getRunAbortState` now returns that `status`.
+- e376052: Use a localized headline for shared Agent-Native sign-in and show release badges only on app-branded sign-in pages.
+- a707390: Report stuck and deferred stale-run projections separately from sweep failures, and resolve orphaned tail prompts without expiring projections still waiting for a queued or running turn.
+- 9cff999: Keep the optional LaunchDarkly server SDK visible to SSR bundlers so serverless app builds include it when configured.
+- 1402ffa: Add an optional app scope for consumers running the shared template inventory tests.
+- 4a109a8: Server-written agent messages now follow the language the UI resolved from the browser when the language preference is "system", instead of always using English.
+- Updated dependencies [98cab7a]
+- Updated dependencies [8a36f2b]
+- Updated dependencies [5f4ad36]
+- Updated dependencies [8a36f2b]
+- Updated dependencies
+  - @agent-native/actions@0.1.10
+  - @agent-native/agentkit@0.241.0
+  - @agent-native/recap-cli@0.5.121
+
+## 0.240.2
+
+### Patch Changes
+
+- a364b69: The chat Builder card offers Connect while an AN Studio link is pending.
+- 8381a40: A freshly created chat app passes typecheck again, the chat panel retries a failed model list before showing "Couldn't load models", and fresh installs no longer print a Vite warning about `style-to-js` on first start. The chat page now shows "Couldn't load models" with a retry instead of "Connect agent" when the model list can't be read, and a Builder.io connection made through the pop-up counts as connected. `/_agent-native/builder/status` reads each secret scope once instead of once per key, which cuts its database round trips from 36 to 16. The runtime config notice shows only in dev or to signed-in users, and the public `/ping` probe no longer reports weak secrets. With a custom `getSession`, the built-in login route returns 501 instead of a success that signs no one in. `create` run from npm now says to run `corepack enable` before `pnpm install`.
+- Release all public npm packages with a patch version bump.
+- b306e46: Use the monochrome Agent-Native mark in shared branding and application sidebars.
+- f07263f: `useAgentRouteState` no longer crashes with react-router 8.4 or later. It reads `navigation` and `revalidation` from `UNSAFE_DataRouterNavigationContext` when react-router exports it, and falls back to the data router state context on older versions.
+- a364b69: Stop naming a Builder user on AN Studio key calls so the Builder gateway accepts them.
+- Updated dependencies
+  - @agent-native/actions@0.1.9
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/recap-cli@0.5.120
+
+## 0.240.1
+
+### Patch Changes
+
+- 3c74129: Report a Builder sign-in that lacks content and project write access as its own Studio link error instead of a setup failure.
+- 26dabb9: Link an existing Builder account into an Agent-Native Studio space on the next Builder connect instead of saving OAuth credentials.
+- 3c67906: Keep a Builder connect waiting for a pending Studio link instead of finishing on an older Builder connection.
+- b70c9f1: Let a member link Agent-Native Studio while personal Builder API keys are restricted.
+- 4ff11c6: Send the member's agent-native user id when removing them from a Studio space, and refuse a Studio link for someone who has left the organization, so offboarding can't race a link.
+- 828f040: Return Google account sign-in to the desktop app after consent in the system browser.
+- 34a6dc7: Sync inline webview themes via `?colorScheme=dark|light` on frame 0 and same-window `agent-native-theme-update` messages without overwriting the user's saved theme preference.
+- baf3edf: Bundle the LaunchDarkly server SDK into deployed server functions so flag reads, and the agent engine status that depends on them, stop failing in production.
+- f6cf18c: Sign-up now logs why a verification email failed to send (provider, status and response body, with email addresses redacted) and logs the resolved email/password sign-up policy when auth starts, so a sign-up that rolls back over a bad email setup shows its cause in the server logs.
+- Release all public npm packages with a patch version bump.
+- 53e1566: MCP `tools/list` now marks each tool with `agent-native/declaresApproval`, so clients can tell a tool that declares its approval rule from one that only sets `destructiveHint`.
+- 52cc010: Let a restarted Nitro dev worker reopen its PGlite database when the previous worker thread was terminated while holding the lock, instead of looping on "already owned by process".
+- 60a1384: Slack replies that stream progress now show the finished answer once instead of twice, and the Cancel button is swapped out when the run ends.
+- c7dc7fc: Keep the desktop sign-in form in place while the rest of the page loads.
+- 93187b8: Pin minimatch for React Router file-based routes in newly generated standalone apps.
+- ba0c098: Keep authorized list results on screen while compatible views load, and let apps delay loading indicators for quick requests.
+- 266dc83: Pause automations after uncertain writes, including manual runs and terminal failures or recovery, and block manual and queued runs while preserving the warning until the owner explicitly resumes them. Blocked queued runs are recorded as skipped in run history, even if their instructions were cleared after enqueueing.
+- 266dc83: Allow a later web request after a pre-dispatch rejection while keeping dispatched write failures guarded. Warn when the outcome is unknown in completed no-work background automations without exposing unknown provider results.
+- Updated dependencies
+  - @agent-native/actions@0.1.8
+  - @agent-native/agentkit@0.240.1
+  - @agent-native/recap-cli@0.5.119
+
+## 0.240.0
+
+### Minor Changes
+
+- 32df8de: `createCollabPlugin` takes `seedUnwritten`, which builds the first state of a document nothing has written yet when an editor reads it, so the editor opens on that state instead of building a seed and sending it back before it can type. Viewers' reads and clients that bring a saved copy of the document never call it. `seedXmlFragmentIfEmpty` takes `onlyIfUnwritten`, which also refuses a document holding any write, even one cleared since or one still waiting on an earlier write. An editor whose early state read fails or can't be read reads again instead of opening read-only.
+- 339a394: Dispatch now lists a deployment's apps for people outside the organization that first set them up. Each app's access record belongs to that first organization, so the sharing lookup alone hid every app from everyone else, while the apps themselves let them in. When the sharing lookup denies an app whose record belongs to another organization, Dispatch now decides from the same access rows the app's own check reads, so its app list, and the apps its MCP server reaches, match what each person can open. The first organization's owner and creator aren't shown on those entries, and its switch that turns an app off for itself no longer hides the app from other organizations.
+
+  `checkWorkspaceAppAccessFromRows` (from `@agent-native/core/org`) decides access to a workspace app from the deployment's own app, member and share rows, as `checkWorkspaceAppAccess` does, without asking a hosted directory and without registering or claiming an app.
+
+### Patch Changes
+
+- 49d6f5f: Label every app Alpha except Clips and Design, in app headers, sign-in pages and Dispatch app lists.
+- 95e8e27: Sign-in no longer fails when the browser also sends a cookie, such as one shared from a parent domain, whose decoded value holds a character above U+00FF, a NUL, a CR or an LF. That cookie is passed to Better Auth still percent-encoded, and session cookies decode as before.
+- 66c08f3: Propagate verified direct loopback context across in-process `get-actions-batch` item dispatches so batched GET actions (such as `get-chatgpt-subscription-status` and `list-model-providers`) retain direct loopback access on `http://127.0.0.1`.
+- 01221ae: Replace the Groq models that Groq shut down. Groq's default model is now `openai/gpt-oss-120b`, the models offered are `openai/gpt-oss-120b` and `openai/gpt-oss-20b`, and voice cleanup through Groq uses `openai/gpt-oss-120b` with low reasoning effort so it stays inside its timeout.
+- Release all public npm packages with a patch version bump.
+- cbf9c0f: Fall back to raw text when HTML extraction fails, search the saved plain-text corpus on text saves, and label fallback files and notices as extracted text, raw HTML, or unavailable links. Markdown mode says when it shows raw HTML, and links and metadata responses keep to those fields when a page parses but has no visible text.
+- 9db99da: Fix schema discovery on Windows so the doctor reports database scoping and unscoped query findings.
+- Updated dependencies
+  - @agent-native/actions@0.1.7
+  - @agent-native/agentkit@0.240.0
+  - @agent-native/recap-cli@0.5.118
+
+## 0.239.0
+
+### Minor Changes
+
+- 2a3b0ac: AN Studio now gives each user their own Builder key in their organization's Studio space instead of sharing one service account. Adds `getAnStudioKey`, `removeAnStudioMember` and `registerOffboardPrepareHook`, and removes the `anStudioBuilderAccount` setting.
+- 07f8a63: `isEmbedCopyDue` and `EMBED_COPY_REFRESH_INTERVAL_MS` (from `@agent-native/core/shared`) say when a page should ask a source app again for a fresh copy of a resource it keeps, such as an Analytics chart: once the copy is an hour old, and at most once an hour, counting asks that left the copy unchanged.
+- 415eb9b: Add `get-mod-data` and `set-mod-data` actions for host app mods. Store preferences in an `options` collection and record metadata under a collection such as `app.document`, keyed by the record ID. Values default to private user scope within the active workspace. Organization members can read shared values, and organization admins and owners can write them.
+
+### Patch Changes
+
+- 1acc077: Deploy builds no longer import an action's module for preflight, wrong-method or unauthorized requests to its route. One action module that fails to import no longer fails every agent, MCP and A2A request; that action's own calls fail with the import error. Helpers that fall back when an action's code throws now rethrow when the action has not loaded, instead of answering with a fallback.
+- 4dd6229: Make actions a deploy build loads on first use behave like the actions they stand in for. A lazy entry, and any copy of it, now resolves its execution key and schema through the action it loaded, and its manifest carries the input-schema verdict. A clean refusal such as `NoWriteError` or an error thrown before any write no longer reads as an unknown write that blocks every later call of the action in the turn, refused calls are recorded in audit and tracking again, prepared arguments are validated once, and an action whose schema cannot be advertised stays out of tool lists. Preparing or running a call loads a lazy entry's action first (a module that fails to load throws, and a run it stops reads as one that never started), recording a refused call never throws, and a synchronous read of an unloaded entry's identity throws `LazyActionNotLoadedError` instead of treating it as an action with no identity. MCP script-write recovery now loads the action its reconcile or fence needs, and the lazy manifest refuses symbol properties it would drop, on objects and functions alike, so such an action (for example one whose `needsApproval` carries the inline-approval marker) stays eager.
+- Release all public npm packages with a patch version bump.
+- 6bd3faa: Opening an app from an outside agent no longer reads as if the app were on screen. The result says when the client cannot display apps, how to open the link, and to give the user the link when that fails. The `an` skill now covers reading mail and calendar, picks a panel, a browser tool or a link in the reply by what the host has, finds app actions with `list_app_actions`, and also installs as `/agent-native`. The result offers a browser link when one is available.
+- d5fe041: The Twitter/X provider in the provider API catalog calls TwitterAPI.io (`https://api.twitterapi.io`) again, sending `TWITTER_BEARER_TOKEN` in its `X-API-Key` header, since the Analytics data source now saves a TwitterAPI.io API key under that name. Key placeholders for `TWITTER_BEARER_TOKEN` now go only to `https://api.twitterapi.io`, not X's own API.
+- cd0d30d: Add workspace app status labels and update Rewind setup guidance for existing Clips Desktop installations.
+- 21a0abf: New Builder Code starter apps include the toolkit's Base UI components (`@/components/ui/base-ui`) and an app-owned `app/tokens/tokens.css` for color, type, spacing, radius and shadow, and the starter's frontend-design skill tells the agent to build from them.
+- Updated dependencies
+  - @agent-native/actions@0.1.6
+  - @agent-native/agentkit@0.239.0
+  - @agent-native/recap-cli@0.5.117
+
+## 0.238.0
+
+### Minor Changes
+
+- 97fc66d: Add a per-chat Leave out for what goes with each message. `context-leave-out-set` and `context-leave-out-list` (user-only actions, kept in Context X-Ray's directives table) record what a chat leaves out; the agent then sends that chat's later messages without your personal instructions or your memory index and memory preload when they are left out. Apps can honour their own items through `isContextLeftOut` from `@agent-native/core/server`. A new chat starts with nothing left out.
+- e3462f8: Apps embedded in a host chat (the Agent-Native desktop pane, or Claude and Codex as an MCP App) now have no chat of their own. `useHostChat()` / `getHostChat()` report the host; the shared sidebar, toggle button, and chat shortcuts render nothing; `PromptComposer` drops its model picker and AI connection gate because the host owns the model; and `sendToAgentChat` sends every prompt to the host with `submitToHostChat`, showing a visible error when the host does not take it.
+- 864c2f0: Add an opt-in policy for who may invite organization members. Apps keep owner/admin-only invitations by default; server code can set `access.memberInvitations` to `members` or `org-setting` (members invite until an admin turns on only-admins-can-invite through `PUT /_agent-native/org/invitation-policy`). The invitation route, batch invites, and the `invite-organization-member` action share one org-scoped authorizer; members can never grant admin or app roles, delegated peer-app identities cannot invite as members, a corrupt stored setting fails closed while `/org/me` still reports it so admins can reset it from the new Members toggle, and `OrgInfo.canInviteMembers` carries the resolved permission to `useOrgRole()` and the Members UI.
+
+  Add an optional `onAgentShareHandoff` callback to `ShareButton`, `AgentPanel`, and `AgentSidebar` so an app can receive the Send to menu's agent prompt instead of launching a native app.
+
+- 791f295: Add a `reopen-resource-suggestion` action, and its `useReopenResourceSuggestion` hook, that undoes accepting a suggestion: it puts back the words the accept replaced, makes the suggestion pending again as its next revision and reopens its comment thread. As after an amendment, a later accept or reject must send that new revision as `observedRevision`. It refuses with 409 `suggestion_stale`, changing nothing, when those words have been edited since. Pass the revision you saw accepted as its optional `observedRevision`, and it refuses with 409 `suggestion_not_accepted` when the suggestion has been reopened or accepted again since, as it does for a suggestion that isn't accepted. Adapters opt in by returning the undoing operations from the new `reopenOperations`; core then writes them through `coordinateDecision` and `apply` as an accept, with `reopening` set. A retry of the undone accept's own idempotency key now fails with 409 `suggestion_conflict` instead of reporting the suggestion accepted without writing it.
+- 9e48499: Add staged uploads: `stageUpload` in `@agent-native/core/client/staged-upload` sends a file larger than one request body in chunks under the host's request ceiling, and `readStagedUpload` in `@agent-native/core/staged-upload` reads it back by an owner-bound handle that expires after an hour. Server code can store its own output the same way with `stageServerBytes` and hand out a direct storage link with `getStagedUploadReadUrl`. `@agent-native/core/file-upload` now also exports `hydrateOwnedImageUrl` and its result types.
+
+### Patch Changes
+
+- 30e742c: Chat thread links now write `?agentThread=<id>`, exported as `AGENT_THREAD_QUERY_PARAM`. Share links, failure reports and observability links use it. Legacy `?thread=` and `?threadId=` chat links still open their thread, unless the app lists that param in the new `appQueryParams` config: an app that uses `thread` for its own state (a Slack thread, a Mail conversation) sets `appQueryParams: ["thread"]` and keeps its param, without the agent sidebar opening or the param being removed when you switch chats. Chats with `threadUrlSync` keep their configured param and also accept `?agentThread=`.
+- 325cb85: Allow mobile users to zoom in on sign-in, password reset, and browser connection pages.
+- eccbdcd: With AN Studio on, chat now fails with a clear error instead of falling back to the signed-in user's own Builder key when the service account is missing or disconnected.
+- eccbdcd: Add AN Studio support behind the `an-studio` LaunchDarkly flag, off by default. With the flag on, chat and Design's Fusion calls run on one Builder service account (`anStudioBuilderAccount`), and apps get Fusion project, draft-branch, merge, delete and abort helpers. Also adds `registerBeforeAgentTurnGate`, `grantResourceAccess` `actorMinRole`, `creditsBilled` on branch status, pinned-commit `createFusionBranch`, and the toolkit `VARIANTS` export.
+- 8c49562: The provider corpus-job and GitHub repository-files actions built by `createProviderCorpusJobAction` and `createGitHubRepoFilesAction` are now `mcpTool: false`: they stay with the app's own agent and are not served to outside agents over MCP.
+- 015a56d: Give the question on an approval card the full width and keep its line breaks, so an action can list several items. Leave out the raw action name when the action writes its own question with `approvalLabel`.
+- 98823be: Settings has an Approvals page again, in the Agent group (`/settings/approvals`; old `/agent#approvals` links land there). The redesigned Settings had dropped the Agent page's Approvals tab, so the No approvals switch could not be reached. The page now also lists the actions the app's own agent can ask about before running, each with its plain name, what it does, and whether it asks. A switch on each row sets or undoes the same "Always allow" the approval card saves. Actions declared with `allowPersistentApproval: false` show as locked, and their switch stays on. No approvals no longer skips their approval, in the app's agent or over MCP, and the page says which actions it covers. A new `list-tool-approval-policies` action, callable only from the app's own signed-in page, backs the list.
+- 10d67c2: Send "Waiting for your approval to run X." before a paused tool's approval card instead of after it, so the note no longer shows up after the reply that follows the approval, live or in the next turn's history. The note starts a new paragraph when the turn has already shown text, and it is sent once when the same tool pauses more than once in one step.
+- f753496: Default `apps.agent-native.com` hosts to the `agent-native` house theme family while keeping `labs.agent-native.com` and localhost on the `original` theme family unless overridden.
+- 21437af: Add the per-user `ask-before-reversible-writes` setting, off by default. The reversible-write approval rule (`reversibleWriteNeedsApproval`, `createReversibleWriteApprovalPolicy`) now asks only when it is on and no-approvals mode is off, instead of when `no-approvals` was turned on and then off again. The Agent settings Approvals tab gets an "Ask before agents change rows" switch for it, shown only in apps with an action that uses the rule (reported by the agent-chat capabilities route as `x-agent-native-ask-before-row-changes`) or while the setting is on.
+- d30a932: Link automation creation cards directly to the accessible automation details.
+- d3fcb88: Allow BigQuery workspace connections to request Google read-only scopes explicitly.
+- aedd9d6: Context token counting no longer spends seconds of CPU on a tool result with a very long run of text without spaces, such as a 70,000-character string: it now counts such a run in slices, which keeps the work linear. Text without such a run counts exactly as before.
+- eccbdcd: `readBuilderBranchFiles` accepts `appPath: "."` to read a repo-root app, with higher size limits, and reports symlinks and oversized files in a `skipped` list instead of failing. The `apps/<id>` behavior is unchanged.
+- 00769e3: `BUILDER_GATEWAY_BASE_URL` is now the `agent.builderGatewayBaseUrl` app-config field, and the Builder model list no longer depends on the server credential code. The desktop app's code-agent picker now lists the models the Builder.io gateway serves instead of the bundled list.
+- 300ad8c: Add `agent-native builder-import`, which ZIPs an app (leaving out `.env` and git-ignored files) and creates a Builder project from it through Builder's project import. It signs in to Builder in the browser, where the person picks the space, and revokes the sign-in when it's done; a Builder personal access token with `--space` still works where no browser can open. It prints the project link; `--as-is` skips the port to the agent-native starter, and `--dry-run` lists what would be sent.
+- 8af2e00: Builder no longer swaps a model id it doesn't list for an older model or the default; it still upgrades a retired id to its newer version, and the gateway rejects an unknown one itself. Model labels show such an id as it will run, and the "Builder fallback" label is removed (Builder no longer falls back): `getModelOptionLabel` and `getBuilderModelOptionLabel` drop their fallback-label argument, and `ResourceEditor` drops its `builderFallbackLabel` prop. Saving a Builder model (the app model default, saved model selections, `set-agent-engine` and `manage-agent-engine set-app-default`) now fails with "doesn't offer" when the gateway's list lacks it, and with "can't be read right now" (503) when that list can't be read, instead of judging it against the bundled list. Saved selections keep their Builder ids while the list can't be read. The `BUILDER_SUPPORTED_MODELS` export is removed: use `engine.supportedModels` for the live list, or `BUILDER_MODEL_CONFIG.supportedModels` for the bundled one.
+- d097ade: In a source checkout, the `agent-native` CLI now runs its built output after any successful build. Before, a build that had nothing to recompile, such as one after restoring a build cache onto a fresh checkout, left the built files older than the source, so every command took the slower on-the-fly TypeScript path until a source file changed.
+- a1b174e: Permission or read-only filesystem errors while writing Code agent run records, transcripts, or the command allowlist now fail with an error that names the affected directory, includes the original error message, points at `AGENT_NATIVE_CODE_AGENTS_HOME`, and keeps the original error as its cause. The CLI reports these errors as `cli.crash` instead of `cli.scaffold.import_error`.
+- 2031cbc: Let final-response guards recover empty turns after tool results and show a single missing-response notice in chat.
+- 36f3c53: Add shared conversation and composer parts for AgentKit. Keep guided answers readable after submission, distinguish failed and skipped work, and wrap long structured answers on narrow screens.
+- 688da8e: Copy the `undici` version resolved from `@agent-native/core`'s dependencies into the server output for `node`, `node-server`, `koyeb`, and `render_com` builds under a dedicated `@agent-native/core-undici` path, so Core's SSRF protection keeps a compatible undici even when the app traced a different version into `node_modules/undici`. Serverless presets keep the existing external SSR package copy and pruning order.
+- 1682692: `@agent-native/core/db` now exports `isTransientDatabaseError`, so an app can tell a database timeout or dropped connection, worth trying again, from a failure that will repeat.
+- 20de625: Teach the Design visual-edit skill that `open-visual-edit` takes a `pageId` to place localhost frames on a specific page.
+- 91210e2: Resolve the design system dependency when adding Design to a workspace so the generated app can install without a local copy of the package.
+- 51dfa57: Desktop identity exchanges now return the session expiry so the desktop identity partition can persist its session cookie for the same lifetime.
+- 2f92d73: Let a Desktop code-agent run on the built-in engine connect to the MCP servers Desktop hands it, including its loopback computer bridge, without a signed-in principal.
+- 667d870: Let the Agent-Native desktop app run Google connection consent in the system browser and finish it in the app's own session.
+- 2a6115e: Add `useChatTitleGenerations` to `@agent-native/core/client/agent-chat`: the chats this page is asking the AI to name, and each generated title for a few seconds after it arrives, so a chat list can show a naming state and the new title before its next refresh. Chat-first Dispatch uses it: a new chat reads "New chat" in the faint color with a soft shimmer, in the sidebar and the chat header, until its title fades in (no shimmer with reduced motion). The chat header shows the chat's title as the sidebar does and gains New chat just before Close chat, which starts a new chat in place and keeps the open app; a chat started beside an app shows that app as its icon from the first message.
+- 9e998e5: Show notifications in a Notifications row in the Dispatch sidebar, and archive dismissed notifications through a new `archive-notification` action (also available to the agent) instead of deleting them. `NotificationsBell` now shows its text in the reader's language, which changes its English empty state to "No notifications yet." and its accessible name to "Notifications, N unread", and accepts `variant="sidebar"`, `collapsed` and `side`.
+- e3b2378: Chat dispatch now waits for the full 15-second AI readiness probe window before returning an unavailable result, so slow valid status responses can still start the requested prompt.
+- 69684d7: Preserve uploaded images when their idempotency receipts expire, and show a reconnect error when an OAuth provider rejects a token exchange.
+- a657409: `embedApp()` and `embedRoute()` take `display: "inline"` for one piece of an app, such as a clip's player or one chart. A piece leaves out the `preferredDisplayMode: "fullscreen"` hint, so Claude keeps it in the chat instead of opening its side panel, and a ChatGPT directory host sizes it to its content instead of showing the launcher that fills the pane. `"fullscreen"`, the whole app, stays the default. `EmbedAppDisplay` is exported.
+- 6c862d4: When a final-response guard withdraws a draft and retries, the chat now shows a short status explaining why instead of going blank. Guards can set `retryNotice` to a plain one-sentence reason; otherwise the status reads "Rechecking this answer before finishing." The write-receipt check uses "Checking that the changes were saved."
+- 156aafa: File storage setup: `FileStorageSetupContent` is the connect-storage prompt without a popover around it, for a toast or any other surface. `FileStorageSetupPopover` renders it when the design system opts into Base UI AgentKit controls, with "Set up storage" (the new `onboarding.fileStorage.setUp` message) before the primary Connect Builder.io button. Every other app keeps the existing popover, button order and copy.
+- 3b409d4: Make the copyable external-agent setup prompt available by default in chat and in MCP settings.
+- 85badcb: Match connector searches regardless of case and distinguish sign-in and signup mode tabs from their form submit buttons.
+- 35b211e: Send GPT-6 Sol and Astra models to the Responses API on a custom OpenAI base URL. Chat Completions rejects function tools for them whether `reasoning_effort` is `none` or unset, so every tool turn failed with HTTP 400 before a tool ran. Other GPT models keep Chat Completions with `reasoning_effort: "none"`.
+- 8f23bdc: Ask Google once more for access a first consent left unticked, instead of returning to an app that says the service is not connected.
+- 36f3c53: Allow the chat question tool to request a written answer directly with an empty options array so custom titles and names appear in a single text field.
+- c85553a: Host chat helpers (`useHostChat`, `getHostChat`, `isEmbeddedInHostChat`, `submitToHostChat`, and the host chat events) now import from `@agent-native/core/client/host-chat` instead of `@agent-native/core/client/agent-chat`.
+- 57f0414: Reloading a chat after approving an action no longer drops the reply the agent wrote after the approval. The reply now stays in the thread, after the work it did before asking, and the agent sees it on the next turn.
+- 8a8ed63: Keep a saved model choice when a reload's model catalog briefly lacks it, instead of overwriting it with the default.
+- 605687b: Deploy builds now load each app action's module on first use instead of at server startup. Action metadata (tool schema, HTTP config, flags) is captured at build time, so listings and route mounting work without loading actions; HTTP action routes load their one action, and agent turns, MCP, and A2A load all actions before running.
+- Release all public npm packages with a patch version bump.
+- 92d46f0: Preserve and validate credential issue time across first-party deployment-secret delegation, and enforce OAuth write scopes in Dispatch.
+- 5f5cc73: MCP OAuth access tokens now last 365 days by default instead of 30, so clients stop hitting a refresh cliff at the first expiry. A revoked OAuth grant is now refused on every request, so the longer lifetime cannot outlive revocation. The token endpoint and refused MCP bearer tokens emit `$mcp_token_grant` and `$mcp_auth_refused` events with reason and client kind.
+- 21437af: A script write whose approval rule asks can now opt into `run-script` with `mcpScriptApproval` on `defineAction`. Its calls pause instead of being refused: the server keeps the script's continuation and a batch of the waiting changes, asks the MCP client once with a form that has one approve-or-deny field per change, and resumes the script with the answers. Denied changes never run, an approved change runs only with the exact arguments that were approved, and a script gets at most two approval rounds of up to 25 changes each. Actions without `mcpScriptApproval` behave as before, and no first-party app opts in yet. In an app with script writes on, a script may now start up to 96 calls at once instead of 8; the server still runs 8 at a time and queues the rest.
+- 7030ba8: On an OpenAI-compatible base URL (the Chat Completions lane), GPT reasoning models with tools attached now always send `reasoning_effort: "none"`. Before, a request with no chosen effort (or `"none"`) sent no `reasoning_effort` at all, so OpenAI applied the model's default effort and rejected the call with "Function tools with reasoning_effort are not supported".
+- 6acd1d8: Chat titles and other temperature-setting calls work on OpenAI reasoning models such as `gpt-6-luna`, which reject `temperature`.
+- 22fbd60: Point social sign-in setup to deployment environment variables instead of storing credentials that sign-in cannot read.
+- 36f3c53: Use Base UI controls throughout AgentKit chat and the composer. Keep earlier run failures compact and make recovery actions easier to find.
+- 5bb9d2d: Preserve cross-origin fetch rejection stacks in the embed auth interceptor so third-party request failures are not attributed to app code.
+- 9d557c2: Scheduler lease and health writes are now single upserts, and workspace MCP server loading checks that the Dispatch resource tables exist before querying them. Apps without Dispatch and apps starting several isolates at once no longer fill the Postgres error log with duplicate key and missing relation errors on every start.
+- 05fe9f3: Finalize failed execution lease claims without requiring a worker fence, while protecting runs that already have a worker generation.
+- 36f3c53: Deliver full written answers for realtime voice requests for code, JSON, and tables in the current chat, with a brief spoken acknowledgment.
+- 017d137: Stop repeated Builder gateway timeout continuations after three consecutive attempts and surface a clear timeout failure.
+- 953719d: Include Required organization and workspace skill instructions directly in the agent system prompt and identify each injected skill in context x-ray.
+- fdaa4e8: Return pending organization invitations only to owners and admins.
+- 6ca6d76: Return explicitly authored 4xx refusal messages from `actionErrorMessage()`, including the next free name suggested by `nameTaken()`, while withholding text from framework denials and unexpected server failures.
+- 156aafa: Review comment emails honor a per-person `commentNotifications` mode (`all`, `mentions` or `none`) in the shared activity notification preferences, and `@agent-native/core/review` exports the mode list and parser.
+- 156aafa: A reviewable resource can opt in to `unreadFromOthers`, which counts a thread as unread for a person until they mark it read, when someone else or an agent has written in it. Their own comments never count. Other resources keep reading only the stored unread flag. Adds a nullable `read_at` column to review thread preferences (`thread-read-at` migration).
+- 605687b: Serverless builds put all statically imported server code in one `server-initial` chunk, so a cold instance opens a few files instead of hundreds before answering. Route warmup no longer prefetches `.data` for routes with a `clientLoader`, matching React Router.
+- 833a4f9: The Settings docs list Agent › Approvals (`approvals`) in their page tables, in English and every translated locale.
+- efac2b4: Use the shared Design System sign-in form, grid backdrop, and loading screen for hosted sign-in, with light and dark palettes and the existing sign-in methods and translations.
+- 48133d4: Omit unsupported reasoning-effort parameters from tool requests, and return 503 when private icon storage is unavailable.
+- 0685a1f: Resolve `use-sync-external-store` to the ESM shim during server rendering too, so Base UI stores no longer load a second React copy and crash production SSR.
+- 0fe6442: Fix a React hydration mismatch on the MCP app widget first-paint script in workspace runtimes by embedding a fixed resolver source instead of `Function.prototype.toString()`, so server and client bundles render identical script text.
+- 5912421: Retry lease renewals after a hung heartbeat attempt while bounding unsettled renewal requests per run.
+- a367a63: `buildStreamingFrameDocument` accepts app-owned `headMarkup` for the streaming preview frame's head, so an app can add its own size-reporting bridge.
+- 1ae12c3: App tests can import the generated action registry: the shared Vitest config now writes `.generated/actions-registry.ts` for apps with an `actions/` folder before tests run, as dev, build and `agent-native typecheck` already do.
+- f62e6bf: Workspace dev no longer piles up readiness probes on a slow-starting app: requests waiting for a cold app share its one probe and stop waiting when their client disconnects, and each probe attempt may take up to `WORKSPACE_PROXY_PROBE_TIMEOUT_MS` (default 10 seconds) instead of one second.
+- 605687b: Requires zod ^4.6.7, which builds schemas about 2.5x faster at server startup. Provider tool schemas still send tuples open (zod 4.6 closes them with `items: false` and `maxItems`), and action input errors still name the field that failed inside a union, which zod 4.6 otherwise reports as "Invalid input". `flattenUnionIssues` is exported from `@agent-native/core/action` for apps that report zod issues themselves.
+- Updated dependencies [36f3c53]
+- Updated dependencies
+- Updated dependencies [76b2b6b]
+  - @agent-native/agentkit@0.238.0
+  - @agent-native/actions@0.1.5
+  - @agent-native/recap-cli@0.5.116
+
+## 0.237.2
+
+### Patch Changes
+
+- 533f6ed: Read the Builder LLM gateway's live `/discover` model list at runtime (1h TTL cache, falling back to the bundled catalog when unreachable) so newly launched gateway models appear in the Builder model picker and work without a core release.
+- c003319: The Builder.io model picker now offers the models the Builder gateway serves: GPT-6.2 Sol and Gemini 4 Hydrogen, Neon, Argon and Carbon. It no longer lists ids the gateway had retired and silently rerouted (Gemini 3.1 Pro ran Gemini 4 Argon, Gemini 3.8 Flash ran Gemini 4 Hydrogen, GPT-6.1 Sol, GPT-6 Sol, GPT-5.6 Terra and GPT-5.1 Codex Mini); saved selections of those ids move to the model the gateway was already running. Bring-your-own-key pickers add GPT-6.2 Sol and GPT-6.2 Astra (OpenAI and OpenRouter), Claude Fable 5.2 (Anthropic and OpenRouter) and Gemini 4 (OpenRouter).
+
+  Usage cost estimates now use the providers' rates for Gemini 4, GPT-6.2 Sol and Astra, GPT-6.1 Terra, GPT-6 Luna and Claude Fable 5.2, instead of the catch-all rate.
+
+- Release all public npm packages with a patch version bump.
+- 2452408: Workspace app links now resolve correctly on every deploy shape. The registry `url` is always the app's own address (never a Dispatch page), and one resolver (`@agent-native/core/shared/workspace-links`) builds app, MCP and Dispatch links from it. On a hosted workspace, Settings › Apps › Browse apps and the org switcher open the right page instead of `/dispatch/apps/dispatch/apps`, and org switcher app links open the app directly.
+- Updated dependencies [7e18934]
+- Updated dependencies
+  - @agent-native/actions@0.1.4
+  - @agent-native/agentkit@0.237.2
+  - @agent-native/recap-cli@0.5.115
+
+## 0.237.1
+
+### Patch Changes
+
+- c8cc164: Share scoped action query descriptors between mounted reads and prefetches. Resolve affected resource types from successful action mutations for targeted cache refreshes.
+- b3da817: Find the closing head and body tags of large HTML documents roughly twice as fast, with identical results.
+- Release all public npm packages with a patch version bump.
+- 7ec3179: Replace the backtracking JWT regex in `redactSecretsInText` with a linear scanner so repeated `eyJ-` inputs stay O(n).
+- Updated dependencies
+  - @agent-native/actions@0.1.3
+  - @agent-native/agentkit@0.237.1
+  - @agent-native/recap-cli@0.5.114
+
+## 0.237.0
+
+### Minor Changes
+
+- 2583c3a: Add current Gemini 4 models to the direct Google model picker and require the compatible Google AI SDK 3.x provider version.
+
+### Patch Changes
+
+- b2684e1: An app's automation event gate (`setAutomationEventGate`) now also receives the queued event's `eventName` and `payload`, so it can decide from the event itself, such as which record or collection it names. Gates that read only `automationId`, `orgId` and `eventOwner` keep working.
+- 42d4504: Preserve gateway request IDs and detail messages on streamed invalid-request errors, and retain message-based attachment classification when provider messages are masked.
+- 496f077: Retry the Builder upload gateway's signed-URL and finish calls on a 500 as well as a 502, 503 or 504, so a brief Builder server error no longer fails a recording on the first attempt.
+- 79faf9a: Drop Clips' `save-browser-transcript` from the list of older MCP tools still marked destructive, since Clips no longer serves it over MCP.
+- c770674: Send browser analytics events with a cookieless keepalive `fetch` (`credentials: "omit"`) instead of `navigator.sendBeacon`, so visitors' session cookies no longer reach the analytics service and signed-in visitors' events stop failing the CSRF check. Events still deliver while the page hides or unloads. Keepalive analytics bodies share the page's 64 KiB keepalive budget with action calls and application state writes, behind actions; a payload that does not fit goes without keepalive. Browsers without keepalive `fetch` fall back to `sendBeacon`.
+- 8fc9b6b: Add `registerCsrfExemptPath` so an app can exempt one exact `/api/*` path from the CSRF check, for routes that authenticate on the request itself, such as public analytics ingestion. Requests to an exempt path reach the handler with no cookies; a runtime that cannot remove them answers 403.
+- b2684e1: `currentActionAutomation()` from `@agent-native/core/action` returns the automation run the current action call belongs to, or undefined outside one. It reads the outermost call, so code deep inside a run, including an MCP-managed automation's calls whose caller is `"mcp"`, can tell that it was started by an automation.
+- 69e2298: Let Design's Interact mode use Select and Capture on localhost apps connected through `design connect`.
+- 6ad3f7a: Remove breakpoint authoring from the design inspector. `DesignSelectionProperties` no longer renders a Responsive rule section, `DesignLayerGeometry` drops its `responsive` field, `DesignPropertyInspector` drops the `responsive` section slot, and the design system drops the `responsive-rule` part and `--inspector-rule-width`. Core's Design action lists drop the retired breakpoint actions.
+- 839a2ee: Allow generated HTML markup to target an existing closing tag while preserving fragments that lack that tag.
+- 28f803a: Expose the query client factory through a focused client entry point so apps do not need to load the full hooks barrel for startup.
+- 7d14c2a: Reduce the work needed to insert generated markup into large HTML documents.
+- Release all public npm packages with a patch version bump.
+- 75904e1: Block attributes written as multi-line template literals keep their indentation. remark-mdx drops up to two leading spaces from every line after the first inside a JSX expression, so code samples in `<CodeTabs>` and `<TabsBlock>` lost their nesting; the new `restoreMdxExpressionSource(tree, source)` in `@agent-native/core/blocks/server` reads those lines back from the source, and the docs site, Content and Plan now call it after parsing.
+- 91eea85: Add GPT-6 Sol and GPT-6.1 Terra to the model picker and provider catalogs.
+- 82fa8bb: `readBoundedResponseBytes` now throws an exported `RemoteArtifactTooLargeError` when a remote response is over the byte limit, so callers can tell "too large" from a failed read without matching on the message.
+- 4465d33: Core's search index ranks a title the query completes just below an exact match: "task prio" puts "Task Priorities" above "Task Priorities board", whichever is newer. Exact title matches are now tier 6 in `matchTier`, completions 5, and the lower tiers keep their numbers. The shared command menu keeps the selected row in view as results change, and moves the highlight to the first result when results reorder without changing how many there are, unless the person has moved the selection themselves.
+- f5f7949: Preserve already-settled interrupted action outcomes before releasing the run lease when their fenced persistence completes in time.
+- 25d183c: Avoid allocating a UTF-8 copy of action requests that are already too large for implicit browser keepalive.
+- 28528c9: A Slack bot token that comes from the server's environment, on a deployment that isn't a trusted self-hosted one, now counts as shared. When Slack rejects a shared token, the Slack status no longer counts it as this workspace's: the channel isn't configured unless a managed Slack workspace is connected, `details.botTokenShared` is set, and the error says the server's token was rejected and how to connect instead. Dispatch's Messaging page then shows the ordinary unfinished setup ("Not configured", "Finish setup to connect") instead of "Token rejected" and advice to reinstall an app the workspace never installed, and the legacy token row shows the token as not set. The note points to Add to Slack, since a hosted deployment verifies inbound Slack messages with its owner's credentials. The panel also rereads the channel status after a managed Slack workspace is tested or disconnected, so it no longer shows "Connected" for a workspace it just disconnected. "Connected" now needs the channel both enabled and configured, so a channel enabled for the whole deployment without credentials that work here no longer shows "Connected" or "Messages are flowing".
+- Updated dependencies [a28474e]
+- Updated dependencies
+  - @agent-native/actions@0.1.2
+  - @agent-native/agentkit@0.237.0
+  - @agent-native/recap-cli@0.5.113
+
+## 0.236.0
+
+### Minor Changes
+
+- 378cc07: A worker whose lease ran out can no longer overwrite the work of the worker that took over. `@agent-native/core/db` adds leases over a table the app owns (`lease_key`, `holder`, `expires_at` in epoch milliseconds), so no migration is needed:
+  - `claimLease`, `renewLease`, `releaseLease`, `isLeaseHeld` and `holdsLease`.
+  - `leaseHeld(lease)`, a condition to put in a write's own WHERE. It is true only while the lease is still held by this token and hasn't expired, and it locks the lease row, so a takeover waits for that write to finish.
+  - `writeUnderLease(lease, write)`, which runs one such write and throws `LeaseLostError` (`code: "lease_lost"`, checked with `isLeaseLost`) when the write changed nothing because the lease ran out. An empty result while the lease is still held means the write's own conditions didn't match.
+
+  `compareAndSetAppState` and `appStateCompareAndSet` take an optional `lease`: the write applies only while the lease is held, and throws `LeaseLostError` when it changed nothing because the lease ran out.
+
+  Clips' thumbnail worker and track finalize write under their leases, including the application state they keep. A renew only shows nobody has taken over yet, so their storage deletes are fenced by state instead: a track finalize first marks the upload's session as discarded under its lease, and no finalize keeps a marked upload. Thumbnail and manifest files at a URL storage can hand out again (Builder and other shared providers) are left in storage; only uploads private to the run (`s3`, `clips-hosted`) are deleted when a write fails or a thumbnail is replaced. A hosted track's bytes are charged in the same transaction that marks its session counted. A thumbnail run renews its lease before it uploads. A run that lost its lease returns `skipped-lease`, which the post-finalize worker neither retries nor counts toward giving up. A thumbnail failure is recorded only while no other run holds the recording and its thumbnail status is still what the failing run read. A track finalize whose lease ran out answers its existing 409, or the finalized recording when the finalize that took over finished it.
+
+- ffa5724: Connect one Google account once for Mail, Calendar, and Drive. A personal Gmail, Google Calendar, or Google Drive connect now asks for the other Google services in the same consent and records a connection for every service the account's token holds, so a second sign-in is no longer needed. Gated by the on-by-default `google-suite-connect` lab; the provider OAuth start also accepts an explicit `suite` list. Adds the read-only `list-google-accounts` action, which reports each account's per-service state without returning tokens.
+- 6c84762: Add the opt-in "Connect to your agent" UX flow (`connect-to-your-agent` feature flag + Core Lab toggle), public app-aware `/mcp/connect/llms.txt` instructions endpoint covering desktop side-browser, CLI, and ChatGPT/Claude Web MCP App side-view modes, and one-click prompt copy surfaces under full-page prompt composers, in the empty chat sidebar, and in the chat header overflow menu.
+- a1af52d: Finish connecting Google once. Mail's and Calendar's own Google sign-in now records a connection for every Google service the account's token holds, so connecting in either app makes both ready, and Calendar's connect flow asks for Gmail in the same consent. Adds the `GoogleServicesCard` toolkit component, which shows each Google service as ready or needing access with an incremental request for the missing one, and the idempotent `sync-google-connections` action that records accounts connected before this change. All behind the `google-suite-connect` lab.
+- 4ed2641: Add server-only prompt skill limits with maxEntries (1–500, including supporting files when enabled) and maxDescriptionChars (1–1000), preserving the defaults of 40 entries and 180 description characters.
+
+### Patch Changes
+
+- 9506dbd: Share recursive action file scanning (`@agent-native/actions/files`) and gateway stringified-argument coercion (`@agent-native/actions/contract`) between `@agent-native/actions` and `@agent-native/core`, fix real reactivity in Vue 3 and Svelte 5 action bindings, improve `init` next-step hints, and expand cross-framework test coverage.
+- 7fb3c47: Add standalone `@agent-native/actions` package and share its portable action contract (`@agent-native/actions/contract`) with `@agent-native/core`.
+- 5b4dafb: Speed up client-side route navigation by preloading route JS and CSS modules aggressively without blocking initial render: emit low-priority `modulepreload` links immediately on non-WebKit browsers (keeping WebKit's unused-preload hold), warm near-viewport links (`300px` margin), warm on `pointerdown` and `[data-an-prefetch-href]`, trickle-warm interactive manifest routes during browser idle, export `warmRoute`, and enable viewport warmup by default for workspace child apps with strict basename scoping.
+- 4916392: Reloading a page while the agent is replying no longer leaves the saved part of the reply as a second copy above the full reply, and the reply no longer reappears starting mid-sentence. The "Connect AI to chat" notice is no longer hidden behind the attached Connect AI card.
+- ef3cfe6: Let Mail, Calendar, and Brain list IDs from a scoped Dispatch Google grant through server-side actions.
+- c874ba0: Ensure Dispatch's "Open in new tab" always opens the standalone app URL (never Dispatch's `/apps/<id>` iframe host), add "Open in new tab" to the sidebar app context menu, and auto-detect iframes and embedded desktop/chat browsers (Electron, T3 Code, ChatGPT/Codex, Claude Desktop, Cursor, Windsurf, Tauri) so opening an app navigates directly to the standalone app at its root URL instead of loading inside Dispatch's iframe.
+- 876f962: Add `createDragGesture` / `useDragGesture` to `@agent-native/core/client/drag-gesture` and `@agent-native/core/client/use-drag-gesture`: a zero-render, rAF-coalesced finger-tracking drag primitive for mobile WebViews with axis locking, iOS edge-back guarding, velocity flick commit, rubber banding, once-per-crossing threshold callbacks, and ghost-click suppression.
+- ac6021e: Allow `Access-Control-Request-Headers: authorization` preflights from verified MCP embed origins (`claudemcpcontent.com` and `web-sandbox.oaiusercontent.com`), and refine the Connect-to-your-agent copied prompt and `llms.txt` copy so Claude Web and ChatGPT Web open the app directly without triggering prompt-injection confirmation pauses.
+- 8df34ec: Route authenticated MCP embed sessions targeting `/` directly to the app's configured home path (e.g. `/home`) so transplanted Claude Web embeds do not load the public sign-in page and trigger a `window.location.replace` blocked by `frame-src blob: data:`, and omit `Authorization` / `X-Agent-Native-Embed-Target` headers on static `/assets/*` fetches so CDN-served JS/CSS bundles do not fail CORS preflights.
+- 44df68a: Google Calendar connections no longer ask for the calendar list scope. Google hasn't verified that scope for Builder's sign-in app, so asking for it made Google refuse new Google Calendar connections with `Error 401: disabled_client`. Calendar colors changed in an app stay in that app until the scope is verified and requested again.
+- dd0b659: Stop a tab re-reading its own agent chat context writes. Persisting the context now names the tab as the writer, so the sync echo is ignored instead of triggering a read-back on every edit.
+- 21d839a: Keep the Desktop app's chat sidebar open or closed state in sync across every app, so a closed sidebar stays closed after relaunch.
+- Release all public npm packages with a patch version bump.
+- 30026a8: Voice transcript cleanup with OpenAI works again: the cleanup model refuses `temperature: 0`, so every OpenAI cleanup failed with a 400. It now sends `reasoning_effort: "none"` instead, which answers in about a second. Groq keeps `temperature: 0`.
+- 5a4163d: Update parse5 to 8.1.1 and entities to 9.0.0 so parse5's `entities/decode` import resolves.
+- 7b3b58c: Promoting a trace to an eval dataset no longer fails on Postgres with "could not determine data type of parameter".
+- 040332c: Stop the react-i18next "pass in an i18next instance" warning when first-paint chrome calls `useT()` before the i18n provider mounts, and render the runtime configuration notice and environment badge inside the app's locale.
+- 8cda728: Encode the 10% subtraction rule and native UX parity bar in synced `frontend-design` template skills.
+- d92bb25: Slack's channel status now asks Slack whether the saved bot token still works. It asks at most once every five minutes per token, or 30 seconds after a check that couldn't reach Slack. When Slack refuses the token (`invalid_auth`, `token_revoked`, `token_expired` or `account_inactive`), the status reports the token as rejected with Slack's reason. Dispatch's Messaging page then shows "Token rejected" with what to do, instead of "Connected" and "Messages are flowing". When a managed Slack workspace is connected, its status stands and only the legacy token row shows "Rejected".
+- b1e9f0e: Add the T3 Code agents Lab: with it on, Settings › Model has a T3 Code row under ChatGPT plan access that signs in to a person's own T3 Code through T3 Connect, shows the computer, access level and agents, and disconnects. New actions `get-t3-code-status`, `check-t3-code-address`, `disconnect-t3-code` and `search-t3-code-threads` back the row and let an app list that person's T3 threads.
+- bc41fc8: Classify Telegram webhook setup failures with appropriate status semantics: 422 for client/validation rejections, 429 for provider rate limits, and 424 (Failed Dependency) for upstream provider outages (5xx), request timeouts (408), non-JSON upstream responses, or network failures. Forward `upstreamStatus` and rate-limit `retryAfterSeconds` hints across both HTTP routes and action error details, setting the `Retry-After` header on 429 responses. Also validate that `TELEGRAM_WEBHOOK_SECRET` matches allowed characters (`^[A-Za-z0-9_-]{1,256}$`) when saving credentials and registering webhooks.
+- 8dcf062: Allow custom OpenAI-compatible endpoints that resolve to CGNAT addresses in trusted self-hosted runtimes, keeping SSRF validation elsewhere.
+- 88b36c0: Let the Windows launch of npm and pnpm shims accept a path that contains `%NAME%`. `shimSpawnTarget` now passes such an argument in a private environment variable instead of refusing it, and every caller adds that variable to the environment it spawns with.
+- Updated dependencies [9506dbd]
+- Updated dependencies [7fb3c47]
+- Updated dependencies
+  - @agent-native/actions@0.1.1
+  - @agent-native/agentkit@0.236.0
+  - @agent-native/recap-cli@0.5.112
+
+## 0.235.1
+
+### Patch Changes
+
+- ccbd078: Run a cross-app A2A call that carries no workspace claim in the workspace the person sees in the receiving app (saved choice, else first membership), so a person in several workspaces no longer gets "no LLM provider is connected" from a peer whose provider is configured. The missing-provider message now deep links to the peer's LLM settings.
+- b0dbd8b: Allow scoping Core MCP catalog contract tests to changed template slugs via `CATALOG_CONTRACT_APPS`.
+- 67fbc39: Fix authenticated dynamic imports with comments before literal paths, preserve local resource URLs with spaces, and avoid adding preview tokens to escaped, control-bearing, or entity-encoded external URLs. Anchor runtime preview authentication to the bridge origin when the document base changes, and avoid credentialing ambiguous resource URLs.
+- 6c648b3: Sync updated `storing-data`, `portability`, `review-prs`, and `review-latest-feedback` (including 1–5 QA report value grading) skills into bundled templates.
+- Release all public npm packages with a patch version bump.
+- c1b7403: Let agents change an organization member's role and cancel a pending invitation through approval-gated actions that share the Settings route logic, and include invitation ids in `list-organization-members`.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- b29387a: The Twitter/X provider in the provider API catalog now calls the official X API (`https://api.x.com/2`) with `TWITTER_BEARER_TOKEN` as a Bearer token, matching the X Bearer token the Analytics data source asks for, instead of sending that token to twitterapi.io.
+- c34a832: Keep a saved language choice after a hard refresh: the pre-hydration locale script now prefers the stored explicit preference over the locale guessed from Accept-Language when the server did not supply one.
+- d74c9e8: `@agent-native/core/client/session-replay-privacy` now exports session replay's default block, ignore and mask selectors, so a recorder outside session replay can hide the same parts of a page.
+- c5ea04e: When an agent run stops with work unfinished after exhausting its continuations, end the thread with a message naming the completed and failed tools and what was not done, instead of a bare error banner.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+- Updated dependencies
+- Updated dependencies [d70dc40]
+  - @agent-native/agentkit@0.235.1
+  - @agent-native/recap-cli@0.5.111
+
+## 0.235.0
+
+### Minor Changes
+
+- 415f03e: A created file and an upload with the same name no longer become two files. Uploads used to store `/notes.md` while "Create file" stored `notes.md`, so the Resources panel listed two files named notes.md.
+  - Uploads, "Create file", and renames now store the name without a leading "/". An upload whose path is only slashes is refused with a 400.
+  - `notes.md` and `/notes.md` (with any number of leading slashes) count as one name when a name is claimed: creating a file only if the name is free, finding the next free name for an upload or a new skill, renaming or moving a file, and restoring a deleted file. In an organization, a shared file from before organizations that it can see counts too. If any spelling of the name is already stored, the claim is refused, returns the file already there, or moves on to the next free name. An upload resent with the same content returns the file already holding it under either spelling.
+  - `POST /_agent-native/resources` takes `uniquePath: true`. It always creates a new file, at the next free name if the name is taken, even when the file already there is empty. A `uniquePath` create whose path is only slashes is refused with a 400. The Resources panel and the resource settings "Create file" now send it, so creating a file never replaces one. Without `uniquePath`, a create still replaces the file at that exact path. `useCreateResource` throws the server's message, `errorCode` and `details`.
+  - The MCP `resources` read tool accepts a path with a leading "/" and finds the file under either spelling, trying the one asked for first. Skills are the exception: a skill read matches the exact path, so a skill's manifest and its files always come from one stored folder, and a skill path with a leading "/" is refused, as before.
+
+  Known limits. Nothing changes files already stored as `/notes.md`. Ordinary reads, writes and deletes by path still match the stored path exactly, as before: `notes.md` doesn't reach a file stored as `/notes.md`. A name already stored in both spellings stays two files. When a shared file from before organizations is first saved in an organization that already has the other spelling of its name, the save is refused. Automations, default files seeded for a new user, and the compatibility moves of older files still claim a name by its exact path, as before; none of them writes a path with a leading "/". Two claims of different spellings of one name at the same moment can both succeed, because the database's unique key is on the stored path, not the name.
+
+### Patch Changes
+
+- 0a08ec4: Add `publicAgent.directWrite` so an app can let a sibling app call one named, owner-scoped write action directly over A2A as the verified signed-in user. Direct A2A calls stay read-only otherwise; the opt-in requires `readOnly: false` and `requiresAuth: true`, is refused for consequential actions and actions that need approval, and keeps the action off the agent card. Such a write runs only for a caller verified as the user; organization credentials, including ones that assert a member, are refused.
+- 4ce600d: A2A requires `A2A_SECRET` outside local development. Without a configured secret, the A2A JSON-RPC endpoint and its async task processor accept unauthenticated calls only from the same machine and return 401 to other hosts, including a development server on a public preview URL. The Agent Teams, background chat-run, sandbox execution, integration task and A2A continuation processors apply the same local-only check to unsigned dispatches. Without a secret, a self-dispatch whose target is not a loopback URL now fails before it is sent, so background work fails visibly instead of being refused by its processor. Async `message/send` returns that error instead of a task that never starts. With a secret configured, a call without a valid token from another host is now refused in development as well as production. Set `A2A_SECRET` on any app that receives A2A calls from another host.
+- a3032a6: The `an` skill that `skills add an` installs now names the jobs it covers (decks, docs, designs, email, calendar events, forms, dashboards and screen recordings), so hosts load it from a plain request. It picks the app from the request using what `list_apps` returns and says why an app may be missing from that list, tells a new user that one connector authorization covers every app and that each app signs in on its own, with Continue with Agent-Native where its sign-in page offers it, and names the one reconnect step per host for a dropped connection instead of a reinstall.
+- e2b0256: Log an error at startup when `AUTH_DISABLED` is set on a production or hosted server, or on a dev server published on a public preview URL. The Vite dev server now binds to `127.0.0.1` by default while `AUTH_DISABLED` is on, unless the app sets `server.host`. Every reader of `AUTH_DISABLED` now accepts the same values (`1` or `true`), and the docs describe it as local development on loopback only.
+- 4c03a31: Don't issue MCP or connect credentials to the `AUTH_DISABLED` dev identity outside local development. MCP OAuth consent, connect token minting and device approval now refuse the `dev@local.test` session unless the request comes from this machine over loopback, and MCP and connect credentials owned by that identity are accepted only on loopback requests.
+- 9a8fff4: Builder.io "Create and activate" now reports why account creation failed. Timeouts, an unreachable Builder host, a rejected signature (401/403), rate limiting, invalid account details, Builder server errors, and malformed responses each return their own typed code and message instead of the generic "Couldn't create your Builder.io account" for every failure.
+- 581bf53: Chat history lists now drop a thread's project or resource scope when a refetch reports it unscoped, so a chat moved out of a project reappears in the general list without a reload.
+- f0dadea: An app-skill manifest's ChatGPT listing may now leave out `chatgpt.review.iframeJustification` when the app's directory listing serves no widget.
+- 8c8475a: The composable-mini-apps skill now names the three ways an app saves to Content as the signed-in person (a page, a page in a Collection, and a row added or updated by key), with what to send and the receipt Content's reply ends with for each.
+- 3cf91b8: Resolve an app's `aliases` before the framework's own, so an app can point one `@/` module, such as `@/design-system`, at another file for a build.
+- dbbbd2d: Let signed-in members on a hosted deploy connect GitHub through the deploy's `GITHUB_INTEGRATION_CLIENT_ID` and `GITHUB_INTEGRATION_CLIENT_SECRET`, and resolve each workspace OAuth client ID and secret as a pair so a connect flow never mixes two apps' keys.
+- 890321f: Refuse to mint an organization service token for the local development identity (`dev@local.test`, the `AUTH_DISABLED` session) unless the request comes from this machine over localhost. With no request, such as a background run, the identity alone is refused.
+- 5a5160b: Document that saving or pushing a Content page into a file already in a local folder keeps the file's own frontmatter and Markdown.
+- Release all public npm packages with a patch version bump.
+- fbb491e: A peer app's "no LLM provider" failure no longer sends the reader to a settings path that may not exist in that app. The message points to the peer's own origin and its connect prompt instead. Delegated A2A runs now resolve the engine with the verified caller's email and org, like interactive chat.
+- 4827e48: The Comments & Review Kit exports `setReviewCommentReaction`, so an app whose own actions write the kit's comments can take reactions under its own locks.
+- 4827e48: Comments & Review Kit: a registration can set `email.send(comment)` to send a new comment's emails itself, with the app's own recipients and settings. What it returns is the comment's `notified`; returning `null` means the app sends them after the write answers. A keyed comment calls it once, so a retried or duplicate write never sends its emails again. `listReviewCommentReactors(ids)` names who reacted with what on each comment. A keyed write saves its comment as `reviewCommentIdForClientOperation(clientOperationId)`, and resending the key with anything else changed now throws `ReviewCommentSubmissionConflictError` (409 `submission_conflict`) instead of a plain error. `moveMirroredReviewAnchors(resource, moves)` moves comments' anchors when an app changes the resource under them, inside the app's transaction and without its write hook. `listReviewThreadParticipantEmails` is exported. Clips now reads and writes its comments through the kit.
+- 4827e48: Comments & Review Kit: `deleteOrphanedMirroredReplies(resource, ids)` deletes the comments among `ids` whose thread's first comment the kit has deleted or never held, and returns their IDs. An app's startup copy passes the comments only the kit holds, so a reply written through the kit's own actions in a thread the app deleted only in its own table goes, as it would have had the delete gone through the kit. Plan and Clips copy their comments into the kit once more, in a release after every server writes both stores, and delete such replies as they copy.
+- e792a5e: Route every local development identity credential check through one gate in `server/local-dev-identity.ts`, shared by route handlers and actions.
+- Updated dependencies
+  - @agent-native/agentkit@0.235.0
+  - @agent-native/recap-cli@0.5.110
+
+## 0.234.0
+
+### Minor Changes
+
+- bf2d0b4: Generalize the MCP Skills extension (`io.modelcontextprotocol/skills`, SEP-2640) so any app can opt in via `mcp.skills` to serve reviewed, exported skills and optional `references/...` files alongside `ui://` MCP App resources with unified caller identity, org, OAuth scope, and revocation checks.
+- f7de4d5: Actions can live in subfolders of `actions/`; the name is the relative path joined with `-` (`billing/create-invoice.ts` is `billing-create-invoice`), and two files resolving to one name fail boot. `tool-search` returns exactly the tools named when a query is only known action names, and its description no longer pushes `includeSchemas`. Saved automations now apply the app's `resolveActionSurface`, so excluded tools are neither discoverable nor callable from them (`details.automation` is set and `details.event` is undefined for those runs).
+
+### Patch Changes
+
+- 4a34f01: The `an` skill now describes when a live app view helps, carries the user's selection into follow-ups, updates the same view after a change and reads back what was saved. Dispatch's MCP server serves the skill through the MCP Skills extension, so hosts that support Skills over MCP get it with the connector.
+- 33e0e8c: Persist a run's terminal reason atomically with its terminal status so a successor lease cannot leave the completed run without a reason.
+- 7210d1c: Tag existing trigger and scheduled-job chat threads with the app that ran them (from automation run history) so they stop appearing in every app's chat history. Threads whose run history names no app, or more than one, stay untagged.
+- 1c54a03: A Builder.io sign-in no longer needs re-authorizing after a temporary failure to refresh its access token during a chat turn. Only a refresh Builder rejects outright (a revoked or invalid grant) asks the user to sign in again; a network or server error is retried on the next request.
+- f3976d7: Starting an app branch for an email Builder does not recognize now retries with the connected account's user id whatever status Builder answers with. When there is no account to fall back to, the failure says the email is not a member of the connected Builder space instead of calling it temporary.
+- e466d90: Keep a chat alive when it reconnects after its run moved on: the client and event stream now skip events from a run other than the subscribed one, and reconnecting from a sequence the server already pruned resumes from the earliest retained event instead of failing with `run_stream_failed`.
+- feadc42: An app pane in ChatGPT now tells the host it is ready as soon as ChatGPT's bridge is read, instead of after a five second wait for the host handshake, so the pane stays open. The open-app tool description now asks the model to open the pane for show, open, draft, chart, calendar, and dashboard requests.
+- 2573f75: Make agent run limits configurable: `toolLimits.maxSameErrorAcrossArguments`, `maxIdenticalErrors` and `maxFailureStreak` for the repeated-error stops, `historyLimits` (`maxToolCalls`, `maxBytes`, `maxValueBytes`) on the chat runtime for follow-up history, and `agent.hostedRunSoftTimeoutCeilingMs` / `agent.maxAutoContinuesPerTurn` for hosted run chunks. Defaults are unchanged.
+- 135e0a3: Workspace guidance now lists Content among the hosted first-party apps and tells app agents to save pages or Collection rows by asking Content to do it as the signed-in person over A2A, never by asking for a Content token or keeping one in an environment variable.
+- 1419c5a: Retry transient `lock_timeout` DDL failures with bounded backoff, fail loudly when a table with a framework table's name lacks its required columns, add `notified_at` to app-owned shares tables at release (plus `sharesTableMigrationSql` for app migrations), and add `configurePgliteExtensions` for registering PGlite extensions.
+- 14b0089: Stop losing the first dev database cleanup request after a dev server restart. A new Nitro worker now reports when its database close and resume listeners are ready, and the Vite plugin waits for that before sending a request, so an `.env` restart no longer waits out a 5 s timeout or logs that cleanup is "still waiting for active PGlite operations". A worker that never reports ready still fails after the same three bounded attempts, with an error that says it never became ready.
+- fa3a0fd: Refine local dev server defaults:
+  - The dev action discovery file now lives under `~/.agent-native/dev-servers/`, and Vite no longer serves files under `.agent-native/`.
+  - Local request detection also considers the `Host` and forwarding headers.
+  - In Builder cloud dev containers, local development conveniences are off by default; set `AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV=1` to enable them.
+
+- fe85161: Inline `open_app` embeds in claude.ai and Claude Desktop now load. When the host sandbox blocks the transplanted document's `<base>` element, link, script and image URLs resolve against the app origin instead of the sandbox origin.
+- Release all public npm packages with a patch version bump.
+- 7f630e8: Rewrite Dispatch and core cross-app MCP tool descriptions as neutral, factual capability descriptions so hosts like ChatGPT do not flag prescriptive cross-tool instructions as suspicious.
+- e023573: Workspace invitations no longer report the email as sent when it was not. `emailSent` is true only when the email transport accepted the message; a suppressed send, or a deployment with no email delivery configured, now returns `emailSent: false` with an `emailError`, so the invite form says the invitation was saved instead of claiming it was emailed. `sendOrgInvitationEmail` now returns the transport result.
+- d1f5fae: Add `postgres` to the Analytics panel capture source list so PostgreSQL-backed dashboard panels can be captured.
+- 309bd05: Keep an active background chat run running when a duplicate processor request fails before entering the agent handler.
+- d114e46: Preserve fixed framework termination reasons in private run history while continuing to omit private error content and metadata.
+- 8b8f1a3: `spawnTask` can now be called from app server code with no chat waiting on it. `parentSend`, `systemPrompt` and `actions` are optional, `scope` sets the task thread's scope so an app can keep it out of chat history, `allowedActionNames` limits which actions the sub-agent may call (it's required when `parentSend` is omitted, and inside a run with its own allowlist only names in that allowlist are kept), and `quiet` keeps the task out of the runs tray, the background task list and completion notifications.
+- 0315ffa: Show readable chat errors for HTTP-prefixed service failures and announce the failed state to assistive technology.
+- 124141d: Show a localized uncertain-write warning in live chat and saved history while retaining technical details for diagnosis.
+- e11a707: Fence application state during session verification and isolate initial action batches by scope and read type.
+- 559944d: Keep lazy store initialization on the active transaction and support reconciling federated membership before a consistent snapshot read.
+- 343d243: Fix email change in multi-app workspaces: Dispatch's identity policies now ship in core, so any app sharing the database can rekey. Workspace apps no longer answer 503 `org-domain-missing` for an org without an allowed domain; the registry token names the org by id instead. Add `setupDispatch({ hostedCatalog: false })` to hide Builder-hosted apps from Dispatch lists.
+- 2a4c4f5: Keep startup application state writes ordered as the initial session resolves, and batch concurrent lab and feature flag reads.
+- a07c17a: A write that names no resources no longer refetches the theme-family read, so a second write can't cancel that refetch mid-flight (the browser reported it as an aborted get-theme-family request). The theme read still refreshes through its own app-state subscription.
+- 971ad70: Anthropic turns with adaptive thinking no longer fail with "Invalid signature in thinking block" when the tool list changes mid-turn: requests ask the API to drop a mismatched thinking block. A pending approval in the agent sidebar is no longer replaced by the "no longer running" banner. `createAgentChatPlugin` gains `onAgentRunNotStarted`, and `onAgentRunComplete` now receives the thread projection outcome.
+- Updated dependencies [e466d90]
+- Updated dependencies
+  - @agent-native/agentkit@0.234.0
+  - @agent-native/recap-cli@0.5.109
+
+## 0.233.0
+
+### Minor Changes
+
+- 40a841b: Link summaries cover Content pages: `content` is a link summary app, its links are `/page/:id`, and its kind is `page`. `isLinkSummaryApp` is removed; a surface that shows only some apps' links lists them itself.
+- 3f67b62: Add a shared link summary call between apps. `readPeerLinkSummaries` asks the app that owns a link what it is, as the signed-in reader, and `answerLinkSummaries` gives the owning app its side: the item's title only when that reader can open it, otherwise a bare `unavailable` that looks the same for a private, missing, or malformed link. A signed-out reader makes no call, and a refusal or a timeout (5 seconds by default) comes back as `unavailable` rather than an error. The owning app reads a few items at a time, and a link whose query or hash may carry a token or key has no summary. The shared types and link parsing are in `@agent-native/core/shared`.
+- 6e1e604: Offer the MCP script catalog only to organizations listed in `mcp.scriptOrgs` (`AGENT_NATIVE_MCP_SCRIPT_ORGS`), checked against each request's own organization when tools are listed and when they are called. Turning on `mcp.scriptTools` alone now offers it to no one. Connections from a listed organization are told, in the server's instructions, that bulk work can run as a script on that catalog.
+
+  Keep an action's `mcpScript: "write"` and its `mcpScriptWrite` contract when the action is loaded from an app's registry or the dev scan. Until now only reads survived loading, so scripts could not call any app's writes.
+
+### Patch Changes
+
+- b049c7c: Retry a database connection the server refused before any statement ran (cold start, refused connect, DNS hiccup) inside the existing bounded database retry, so one transient failure no longer fails an agent chat with a 503. Errors Drizzle wraps are now classified by the driver error they carry, so a constraint, permission, or query error whose SQL or params mention a connection is never reported as "database unavailable".
+- c71955a: Connect Builder.io from browsers that refuse blank popups: when the host refuses the blank sign-in window, the connect flow opens its waiting page in the same click instead of reporting that popups are blocked. The app's own redirect to Builder no longer cuts off a popup that started on that page, which the app took for a closed window and reported as a failed setup 20 seconds into the sign-in.
+- b71c09c: Chat no longer shows a cut-off assistant reply as complete. When a finished run's events could not be read to its terminal event, the client completes the reply from the server's saved copy, or ends the run with the "lost track of the agent" notice instead of a silent success.
+- 77579d5: Add a reusable action conformance harness for UI, MCP, A2A and hosted connectors. Preserve output schemas during action discovery, retain resolved editor paths when opening deep links, and flush pending navigation and selection writes before starting an agent turn.
+- 05c5e64: When a provider key is saved in another organization the person also belongs to, the missing-key error now opens with its two fixes (save the key in this organization, or switch to the one holding it) and explains after, with the organization's name after both fixes. Neither that explanation nor the one for a key saved only as someone's Personal key names the key before its fixes any more (when a provider accepts several keys, each ends by naming the one it found), and a provider that needs one specific key now words an explained miss the way the any-key error does, "<provider> credential not configured. <explanation> Tried: <key>". Together these keep the fixes in a stop's one-line reason however long the key and organization names are. When that organization's name can't be read, the message no longer says "the another organization".
+- a20bef8: A background data program's still-fresh rows now come back marked stale while a newer run of it is queued or running, as after a forced refresh. Results also carry `refreshPending: true` whenever such a run is queued or running, and only then, so a panel can tell new rows are on the way and read again.
+- c862f58: Core now exports the read side of `list-data-programs` and `get-data-program` from `@agent-native/core/data-programs` as `listDataProgramSummaries` and `getDataProgramDetails`, for apps that define their own same-named actions. Analytics' two actions now use them, so its MCP tools return `scheduledRefresh` and `orgSharedRun` like the framework's actions; before, a program saved with a scheduled refresh showed neither there.
+- 42b7e78: Reduce first-message latency for background agent chats by deferring execution setup and loading prompt resources concurrently.
+- b9ad2ba: Preserve canonical attachment submission identity while binding trusted durable references across background workers and successor runs.
+- 39871df: Propagate feature flag database connection failures instead of retrying every flag separately, and fail closed when a flag refresh fails despite cached values.
+- c541b37: Hide chat tool cells for calls to tools that do not exist instead of showing the raw tool name and dispatch error.
+- Release all public npm packages with a patch version bump.
+- 380b147: Add `agent-native design matched-check`, a validated source-versus-destination capture that confirms viewport, device pixel ratio, crop, pinned time, and alpha before it reports any fidelity metric, and labels unpinnable clocks unverified instead of passing them.
+- acad739: `$mcp_tool_call` now records how big each result is: `$mcp_response_text_chars` counts the characters in its text blocks, and `$mcp_response_structured_chars` its structured content as JSON, when it has any. MCP hosts cut or move a result past about 40,000 characters, and Claude Code and OpenCode show the model only the structured content while Codex shows both, so the two are counted apart. Only the numbers are sent; the result's text stays out of analytics.
+- 244edec: Answer a request for a missing file with `Cache-Control: no-store`, so a browser behind Cloudflare no longer keeps the 404 for four hours and asks for the file again on the next load.
+- 7550059: Add `hasOwnStoredBuilderOAuthGrantForUse`, which reports whether a user has their own usable Builder sign-in, and record who signed in when saving organization grants.
+- c1f6efc: Each sync event a poll skips as unreadable is now counted in the `agent_native.sync.unreadable_events` metric, by cause, next to the existing server log, so a feed that keeps skipping events shows up on dashboards and alerts.
+- 99ab0f0: PowerPoint import now keeps a picture's alt text. `parsePptxPresentation` reads the description PowerPoint stores on each picture (`<p:cNvPr descr="…">`) into a new optional `altText` on the parsed image, on both the slide's `images` and the image element. Pictures with no description, or a blank one, have no `altText`.
+- 6f96822: Answer a queued-message claim or send-now for a message the server already promoted with its run, instead of a 409 conflict.
+- ca51135: Display the readable message from generic provider error responses while retaining the response body as diagnostic details.
+- 7789e80: Keep a live agent run from losing its execution lease. A chat run's 15s stale window matched its 15s lease, so the stale reaper ended a run the instant one renewal ran late, and the still-working run then stopped with `execution_lease_lost`. The reaper now leaves a run alone while its lease lapsed on its own less than one lease ago, the same rule the worker already uses to reclaim it. A run that stays silent past that window, or whose lease was revoked, is still reaped.
+- 8604fbb: Record a queued chat message whose turn is refused for a missing AI credential in its thread, the way a refused direct send is recorded: the prompt with its retry, and a failed run carrying the refusal. The refused-turn hook now carries the queued message's promotion claim, so saving the refusal passes the queue's claim check and the message leaves the queue instead of failing to save.
+- 70a4b3f: Restore explicitly redacted historical chat events and omit private tool projections with no retained name.
+- 9128163: A request the provider read none of (`request_not_read`, usually too many or too complex tool definitions) is now treated as a rejected request: it is not resent, a kept guard draft is shown alone, and the chat explains that the request was too large or complex. The empty-response error no longer claims the output-token budget was the cause.
+- 15a226b: Restore saved application state when the initial session resolves during a read.
+- 98e4444: Restore conversations containing deliberately redacted event payloads while preserving validation of corrupt history and keeping private content omitted.
+- 0998ade: Comments & Review Kit: `deleteOrphanedMirroredReplies(resource, ids)` deletes the comments among `ids` whose thread's first comment the kit has deleted or never held, and returns their IDs. An app's startup copy passes the comments only the kit holds, so a reply written through the kit's own actions in a thread the app deleted only in its own table goes, as it would have had the delete gone through the kit. Plan and Clips copy their comments into the kit once more, in a release after every server writes both stores, and delete such replies as they copy.
+- b7b1029: When an embedding provider refuses a request, its error now carries the provider's error code as `code`, and search's log lines print it. Builder's gateway answers 429 for several causes, and only its code says which. Only a code that is a plain identifier is kept, and the provider's message is left out, so no page text can reach the logs. The error's message is unchanged. A refusal whose reply stalls past the timeout or the caller's signal now still reports its status and Retry-After.
+- 3ecdd02: The `session status` event now says what made the tab read the session in a new `trigger` property: `load` for the page's first read, `focus` for a return to a tab whose answer was stale, `expired`, `auth_change`, `unauthorized`, or `transport_change`; `trackSessionStatus` takes it as an optional second argument. Actions can declare `automatic` (or a predicate of the input and the call's context) for writes the app makes with no user gesture, such as on load, on a timer, or for experiment bookkeeping (only a call from the app's own UI counts, so an agent's, MCP client's, or CLI call stays a write); their `action_started`, `action_completed`, and `action_failed` events then carry `action_kind: "automatic"`, and a call an action's `planMode` declares a read carries `action_kind: "read"`. Other writes keep `"write"`.
+- 48793f1: The `shadcn-ui` skill in the chat, default and workspace-core starter templates now names Tabler Icons for UI icons, with Design using Radix Icons, in place of "use the icon package already installed by the app."
+- 4b68858: Settings → Appearance now has a Theme row in every app, with System, Light and Dark, so people can see and change whether an app follows their computer. The early head script and the running app now keep the same saved theme, and a theme sent by a host app (the desktop app, an embedding page) shows without being saved as the person's own choice.
+- 70a4b3f: Restore stored chat messages that omit their parts and safely verify folded private-run history.
+- b755252: Add `@agent-native/toolkit/craft` primitives (`ResourceStateBoundary`, `useCommandRegistry`, `SafeDestructiveAction`, `useOptimisticAction`), `craft-tokens.css` semantic/elevation/density/motion tokens, and updated `build-an-app` template skill guidance.
+- b1197d4: Fix A2A browser tab and viewport mode propagation, add turn-scoped foreground viewport lock and early open_app pane commit, upgrade AppCapabilityManifest to v2 with route template validation, and add rendered screen verification receipts.
+- f011519: Actions sent while the page's first UI capability is still being established now wait for it instead of failing.
+- 8787418: A UI action call waiting on another session's capability mint now stays bound to the session scope it started in, and removes its abort listener once aborted.
+- 0c35897: Request Zoom meeting and transcript permissions for workspace connections.
+- Updated dependencies
+  - @agent-native/agentkit@0.233.0
+  - @agent-native/recap-cli@0.5.108
+
+## 0.232.0
+
+### Minor Changes
+
+- bf07e40: The agent's resource writes can now refuse to write over a newer save. An agent's resource read starts with a `[revision …, scope …]` line, and the `resources` write action, `write-resource` and `pnpm action resource-write --expected-revision` take that revision back: when someone saved the file after the read, nothing is written and the write fails with `save_conflict` and the revision there now. Writes report the new revision, and a write without one still replaces what's there. `POST /_agent-native/resources` returns the `revision` too, and with `ifNotExists` it now creates only where no file is, so of two creates at once the second gets the first one's file instead of writing over it, and a shared create in an organization gets the organization's file from before organizations instead of hiding it behind a new copy. `useCreateResource` accepts `ifNotExists`, and `resourcePutIfSnapshot` takes `visibility`, `threadId`, `runId` and `expiresAt`. Toolkit's personalization settings save their instructions over the version each edit started from, merging onto a newer save and asking which version to keep when both changed the text.
+- 089091b: Publish app capability manifests and standardize tab-scoped navigation. Enable realtime sync by default, acknowledge settled screens, and let embedded app frames handle view tools.
+- 41c2b0e: Add extension points a deployment can register its own policy through, with no change until something registers:
+  - `fetchWithProviderCallGate` (from `@agent-native/core/provider-api` and `@agent-native/core/provider-api/call-gates`) sends a request made with a package's own client through the registered provider call gates, so a gate refuses, debits or rate-limits it exactly as it would a provider-api request. `precheckProviderCall` takes the request URL when known, so a gate that claims requests by URL is prechecked too, and a caller that must precheck before its own work (such as a token refresh) calls `precheckGatedProviderCall`, which bounds the precheck by the same admission deadline (`ProviderCallGateAdmissionTimeoutError`), and passes the receipt as `prechecked` so it runs once. The scheduling Google Calendar provider sends every request through it as provider `google_calendar`, takes an optional `getAccountIdentity(credentialId)` that gates receive as the request's `accountId` (a lookup that misses the admission deadline arrives as `ProviderAccountLookupTimeoutError` in `accountIdError`), and an optional `appId` (default `"scheduling"`) that gates receive as the consuming app.
+  - `registerA2AActionCallHook` (from `@agent-native/core/a2a`) lets a hook add JSON-RPC params to outgoing `actions/invoke` calls and, on the receiving app, refuse an incoming call or admit it as foreground work (`isA2AForegroundCall()`), optionally in a verified organization. A refusal reaches the caller as `A2ACallRefusedError`.
+  - `registerMcpTurnGrantAdmitter` (from `@agent-native/core/mcp`) admits a turn grant the framework's own store does not recognize, such as one another service minted for the user's current turn. An admitted decision names the grant's `ownerEmail` and `appId`, and the framework refuses it unless both match the call. An admitter that does not answer within 5 seconds refuses the grant.
+  - `defineConfig` client options take `buildId` and `commitSha`, so one build process can compile apps that report different builds.
+  - `agent-native.json` `doctor.testEnvKeys` lists non-secret env keys an app's tests may read without the `no-env-credentials` guard flagging them; credential-like names (including `*_URI` connection strings, webhooks, passphrases and `JWT`) are refused.
+
+- f67e71b: Add `userTurn: "direct"` for actions that write on the user's own behalf. Over MCP the call needs an admitted user-turn grant, then runs immediately when the action's per-call `needsApproval` predicate returns exactly `false`; any other answer, including a throw, sends it to the app's review page. Existing `read` and `approval` actions behave as before.
+- 0a90ec1: Add shared connection budgets, explicit stale reads, and a durable provider write queue with scoped progress and reconciliation.
+- c8d851d: Automatic Builder setup at signup can now be enabled for exact hosted hostnames with `onboarding.builderSignupHostedHosts`, so an app copied from a template does not switch it on for its own domain. The sign-in page asks for an assignment only when the server has enabled the experiment for the request host, and the framework default stays off.
+- 75c90a5: Add `agent.interactiveChatTurns` (`AGENT_INTERACTIVE_CHAT_TURNS`). When enabled, a chat turn its signed-in owner sends from the app's own page runs as interactive provider work, and a durable run it hands off to carries a turn grant signed for that run, so its own tool calls stay interactive and `isProviderInteractiveScope` reports them as interactive to provider call gates; a recovery successor run does not inherit the grant. Off by default.
+- 554a6aa: Turn MCP Apps cards on by default. A chat app signed in as a person through the app's own OAuth sign-in (as Claude and ChatGPT are) or a connect token, with write access, now gets cards without turning anything on, and the "App cards in chat apps" lab is gone from Settings → Labs. A card can open the whole app, so other connections get plain results with links: a read-only connection, a shared `ACCESS_TOKEN` (even with `AGENT_NATIVE_OWNER_EMAIL` set), an A2A token, a standalone stdio server, or a service principal. The ChatGPT app-directory catalog and first-party clients are unchanged. A chat app connected while the lab was off may keep its old tool list until it is reconnected. The retired `AGENT_NATIVE_MCP_APPS_INLINE` and `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` variables still do nothing; a mounted MCP server logs one warning at startup if either is set.
+- efcefaa: Scripts on the MCP script catalog can now call actions that change data, once an app turns on `AGENT_NATIVE_MCP_SCRIPT_WRITES`. An action opts in with `mcpScript: "write"` and an `mcpScriptWrite` contract in `defineAction`: an upper bound on the rows one call can change, the receipt it commits with its change, a `reconcile` function that says whether that receipt exists, and a `fence` function that closes the receipt's key unless the write already committed. Before a write runs, its rows are reserved against the script's budget (`AGENT_NATIVE_MCP_SCRIPT_WRITE_ROW_BUDGET`, 200 by default) and a row is written to a new script ledger; a write whose ledger row cannot be written does not run. Each write is then settled as committed, not applied, or unknown, and a recurring sweep settles the unclear ones from their receipts. From 2 minutes after a write starts (`AGENT_NATIVE_MCP_SCRIPT_WRITE_RECOVERY_MS`), the sweep fences a write that left no receipt, so it can never commit, and records it as not applied. Audit rows and change markers for committed writes are delivered through the ledger's outbox and retried until they land. A new `get-script-run` tool shows a run's writes and refused calls to the person who ran it, and to an admin of their organization without their arguments, and `run-script` is no longer marked read-only where writes are on.
+- 2308970: Add a user-level no-approvals mode (`no-approvals` setting and `AGENT_NATIVE_NO_APPROVALS_EMAILS` default-on env list) checked at `preparedCallNeedsApproval` in `@agent-native/core`, plus the Agent settings Approvals toggle in `@agent-native/toolkit`.
+- 08abf8f: Resource uploads and workspace file appends no longer write over another save. `POST /_agent-native/resources/upload` used to replace whatever was at the path; now an upload onto a taken name is stored under the next free one (`notes.md` becomes `notes-2.md`), and the response is the resource it made, with its `revision` for text files. Resending a text file that's already there unchanged, at its own path or at the numbered name it was given, counts as done (200, that resource). In an organization, a shared file from before organizations at the path counts as taken. Free names also skip the names that shared files from before organizations hold, counting only the ones the organization can see. When no name comes free the upload is refused with `name_taken` and a suggested name, and `useUploadResource` now throws the server's message, `errorCode` and `details` instead of only the status. The workspace files `append` adds its text onto the version it read and writes only if nothing changed since, reading again when another save landed first, so two appends at once both land; an append onto an organization file from before organizations that changed meanwhile takes its write back and starts over, and after five tries it fails with nothing appended.
+- 708b59e: Comments & Review Kit: a registration can now set `comments.resolveRole`, the lowest role that may resolve and reopen threads (default `editor`), and `resolveTitle`, `resolveUrl(resourceId, comment)` and `email: { preferenceKey, settingsName }` for the comment email, which then names the resource, links to the thread's slide or page and reads the app's own email setting. The agent's reactions are kept as its own, apart from the person it works for, reactions match whatever the case of the email, and `react-to-review-comment` toggles under the comment's row lock when `active` is left out. `reviewActorKindFromContext()` and `reviewReactionActor()` are exported. `mirrorReviewComments(resource, copies, { onlyMissing: true })` adds only the comments the kit lacks, for an app's last copy once it has switched, `lockMirroredReviewThreads(resource)` lets an app deleting a resource lock its threads in the order comment writes do, and `linkMirroredReviewReplies(resource, links)` gives replies an app once saved with no parent their thread's first comment as parent, so deleting one no longer deletes the thread. `delete-review-comment` takes `onlyOwnComments`, which refuses a delete that would take anyone else's comment, checked as the thread locks, for an agent deleting without approval. A registration can also set `comments.agentDeleteApproval`, so that `delete-review-comment` asks an agent's person before it deletes anyone else's comment and, without that approval, keeps the agent to its own. `queryReviewComments` can list one thread (`threadId`) and skip a number of comments (`offset`). Slides now reads and writes its comments through the kit.
+- 3c2c2f1: Add an optional signed sign-in route for automated test runners.
+- aabbdba: Breaking: replace standalone manifest discovery (`get_app_manifest`, `app://manifest`, `GET /_agent-native/manifest.json`, `deriveAppManifest`, `resolveScreenPath`, and `navigate` `screen`/`params` inputs) with optional, versioned `agent-native/app-capabilities` metadata in the grant-filtered `tools/list` `_meta` catalog (`resolveAppCapabilities(discovery, mount)`). Legacy manifest inputs passed to `defineAppManifest` or `defineAppConfig({ manifest })` are adapted to v1 automatically. Correlate rendered navigation receipts to their target tab and keep background sync opt-in.
+- 68cd6e5: Meaning search's pgvector table can be made at release, since hosted request functions refuse every schema statement. `semanticVectorStoreMigration({ version, name })` is a named migration that installs `vector` and makes the meaning lane's table at 1,024 dimensions (`DEFAULT_EMBEDDING_DIMENSIONS`, which every built-in embedding family uses; pass `dimensions` for another size), and `pgVectorIndexMigration({ version, name, namespace, dimensions })` does the same for any namespace, and refuses an empty `dimensions` list, a bad size, a size above the 2,000 dimensions pgvector's HNSW index takes, or a bad namespace when it's built, before a release makes any table. A database without pgvector defers either one to a later release, as does a server migrating at boot whose database role may not install the extension or make the table; a release fails instead. `ensurePgVectorIndex` now checks that the table its name finds has its `audience_ids` column and both indexes before sending any schema statement, so a request can use a table the release made. A migration entry can set `changesSchema: true` so a `run` callback that makes tables uses the migration connection, as SQL migrations do, rather than the app's, and a failing `run` callback is logged with its migration's name. `searchNamespaceIdentifiers` refuses a namespace too long for its vector table names, which Postgres would cut short at 63 characters.
+- 66de1ad: Add opt-in sharing, members and credential options: `ShareButton` takes `autoFocusInvite` (focus the add-people field on open and return focus to the opener on close), `confirmOrganization` (skips only the organization prompt; `confirmVisibility` still asks, and `useShareButtonController` takes the same opt-out as `confirmOrgVisibility: false`) and `onLinkCopied`; `MembersSection` takes `showDisabledInviteForMembers` and `onInvite`; workspace credential services take `allowDraftEdits` so an app can save a disabled, unvalidated draft and activate it after validation; an update that omits `draft` keeps a draft a draft. Defaults are unchanged.
+
+### Patch Changes
+
+- be7b76a: Replies that link a Content database row `add-database-item` just created are no longer replaced with "I could not verify the document URL…". The artifact detector and the A2A reply check now read the created row from the action's mutation receipt, as they already did for `upsert-database-item-by-key` and `mutate-content-database-block`, so Slack and `ask_app` answers that name the new row go through. Both now keep a receipt link only when it names that row.
+- dd11f68: A delegated call from an app with no workspace domain now runs in the person's one workspace in the receiving app, with that workspace's connections, and saves what it makes there, unless they have picked their personal space there. With no workspace or several, it stays in their personal scope. If the receiving app can't read its workspace list, the call stops with a "try again" error instead of running in the wrong place.
+- 43c82f1: A2A calls no longer carry the caller's Google access token, and the receiving agent takes the run's user only from a verified A2A token, never from a Google token in message metadata.
+- 0f4643c: The persisted action query cache no longer scans every localStorage key for each query cache notification while a write is already queued. Epoch and clear-intent checks still run before each storage write and each new queue.
+- 7d73a2e: Save the pending action query cache write as soon as a mutation succeeds or the page is hidden, so a reload right after a write no longer restores the state from before it.
+- 2d3661c: `currentActionOriginCaller()` from `@agent-native/core/action` names the caller that started the action calls running now, such as `"mcp"` for an outside agent's tool call, so server code deep inside an action can tell who started it without trusting anything the request sent.
+- 3a185b9: When a run ends with an empty reply right after a tool call was refused as no longer available, it now fails as `tool_unavailable` naming the tool instead of blaming the model's output-token budget.
+- 4502521: Agent calls from the built-in chat, MCP, WebMCP, and A2A now share one `isAgentCaller` check. Read-only actions, write actions, and detail opens keep the user's current view by default across `createNavigateAction()` and the application-state store unless `intent: "open"` (or `allowsAgentNavigation: true` on an explicit UI-opening action) is set, and `navigateAfterWrite` skips post-write navigation for agents without an open intent.
+- abf512f: The agent's framework prompt now says that `<current-url>` shows a query value only for keys the app declares through `urlQueryKeys`, and `<redacted>` for the rest.
+- 062955d: Agent replies in toolkit chat now open with a line counting the pages, web pages, files and searches the agent read, which opens to list them with links. Reads and searches that still failed show above it in amber with their reason, and stay when the chat is reopened. Core's recover rule now asks the agent to name a needed read or search that still fails and say what the answer may lack.
+- abf512f: The agent's `__url__` page state now redacts every query value except the keys an app declares, attribution parameters (`utm_*`, `gclid`, `ref` and the rest) included: pass `urlQueryKeys` (exact names and `prefix*` patterns) to the toolkit's `AgentSidebar`. `scrubLocationState` and `scrubUrl`'s `keepParams` and `keepAttribution` options are exported from `@agent-native/core/client/url-scrub`.
+- 85b37f1: Allow app role descriptors with identical values to be registered again during server reloads while still rejecting conflicting descriptors.
+- 44e3803: `update-resource-suggestion` takes an optional `baseRevision`: the resource revision the amendment's operations were written against. The adapter validates it as it does a new suggestion's, and the suggestion moves onto it, so an author can keep amending a suggestion after the resource changed elsewhere. An amendment's operations must target what the suggestion already targets.
+- 43c82f1: Approving a paused tool call now requires the call's pending ask id (`approvedToolCallAskIds`) alongside its key, and `agentNative.submitChat` carries `approvedToolCalls` only when the message comes from the app's own origin.
+- 0c77205: When `ask_app_status` rejects a task handle as invalid or expired, the error now tells the caller how to keep polling the same task: call `ask_app_status` with the `app` and `taskId` from the `ask_app` result and no `taskHandle`, and don't resubmit `ask_app`, which can duplicate work. Before, the error gave no way forward once a handle expired, an hour after `ask_app` returned it. The MCP docs describe the same fallback, and a new report (`tools-list-size.perf.spec.ts`, run by hand) measures how many tokens each app's `tools/list` costs a connected model under read-only and read-and-write scopes.
+- 2d3661c: Background `run-code` executions now run as the caller that queued them, over the same network protocol, and a background data-program run that an outside caller started keeps that caller. Before, both ran as the app's own agent, so an outside agent's tool calls in them skipped the limits and approvals of a foreground run.
+- 43c82f1: Durable background chat runs now carry a signed copy of the initiator they resume as, and the worker refuses to start when the stored initiator differs from it or when that person is no longer a member of the run's organization.
+- 75c90a5: Refresh active action queries after explicit host refresh requests without requiring realtime sync.
+- ac21d0b: Retry empty Builder.io GPT responses with lower reasoning effort while retaining the larger retry token budget. Include request size and token-budget details in gateway failure diagnostics.
+- ac21d0b: Use the socket protocol for Builder connect links on loopback when no forwarded protocol is provided, so HTTP links work in production builds.
+- 5be6e23: Fixes automatic Builder.io account setup reliability across signup paths: a cold-start request to the Builder signup route now waits for the route instead of falling through, and signup callbacks during bootstrap no longer skip setup; Google signup from the login view and mobile/desktop Google exchanges are enrolled; cross-browser magic-link signups keep consent through a single-use landing disclosure; first-run onboarding sends users with an existing Builder account straight to sign-in; and provisioning failures keep a stable `provision_failed` code.
+- 1314760: New Builder starter apps now tell their coding agent to style with Tailwind utilities, or to write any custom CSS before or alongside the markup that uses it. The preview reloads on every file write, so an agent that wrote the page markup first and its stylesheet later showed users a fully unstyled page while it worked.
+- 962e79d: Google Calendar connections made before the calendar list scope was added stay connected; the scope is still requested on new connections.
+- 4f80390: Keep a user's Google Calendar connection available after switching workspaces, while preserving owner and app-grant isolation.
+- a6affb8: Let an open tab's change feed catch up when the change log is busy with other people's resources. A poll checked access to them one at a time and stopped at the first unchecked one, so on a busy deployment a tab fell minutes behind and missed new changes, such as an agent's suggested edit, until a reload. A poll now starts the checks its changes need together, as one batch per resource type.
+- 43c82f1: A messaging channel's configuration now records the organization that set it up, so changing the owner's active organization no longer changes who can replace it. Signed-out OAuth callbacks name the starting account only for a desktop flow bound to its browser.
+- 862e5bf: Inbound messages on a channel set up by an organization run only for members of that organization. Deployment admins can take over a channel's setup from any organization.
+- 205f078: When two apps share an origin, a link opens the app whose base path matches it most closely instead of the first one listed.
+- b578994: Chat-first Dispatch asks its app route which app a sent message is about while the agent's turn starts, and opens that app's pane as soon as the route answers instead of waiting for the agent to open it. It starts the app's embed session right away. If the agent then opens the same app, that pane moves to the agent's page; if it opens a different app, that app replaces it. Nothing opens for a chat-only, failed, unconfigured or late answer. Nothing opens either when the answer arrives after a newer message, after a send was rejected, after the agent or the person changed the pane, or after the person left that chat. `@agent-native/core/client/agent-chat` exports `reportAgentChatComposerSubmit`, `withdrawAgentChatComposerSubmit`, `subscribeAgentChatComposerSubmit` and `agentChatPreviousTurnText`; the toolkit chat reports each visible send through them.
+- 6363906: An app can now keep the chats of quiet background runs out of the person's chat history. Pass `historyHiddenScopeTypes` to `createAgentChatPlugin` with the scope types those runs use, and the chat list and chat search leave them out unless a request asks for that scope. Opening one of those chats by id still works, so a "show in chat" link keeps working. The thread store's `listThreads` and `searchThreads` take the matching `excludeScopeTypes` option.
+- 56c5a76: `useChatModels` now returns `defaultSelection`, the model and engine a picker starts on before anyone chooses. A host that keeps an unavailable saved choice, such as Content's comment AI, can offer the same default the other pickers use.
+- ac21d0b: Open the new thread as soon as an edited message starts its reply. Preserve work duration after reload, display model refusals as replies, and show each failed run with a single recovery card.
+- 75c90a5: Prevent a saved chat snapshot from recreating a previously persisted thread after it has been deleted.
+- ac21d0b: Show invalid model requests as request rejections in chat and retain the gateway request ID in Details.
+- ccb0316: Adding the same connected account again now refreshes its saved sign-in instead of listing it twice, including when the email differs only in capitalization or spacing. Accounts that were already listed twice now show once, and disconnecting an account removes every copy of it.
+- ac21d0b: Use the configured Builder.io model for new chats across provider groups, and preserve explicit model selections.
+- d4e0116: `agent-native create` with `AGENT_NATIVE_CREATE_USE_LOCAL_CORE=1` now packs the local `@agent-native/design-system` along with toolkit and agentkit, so a generated app installs the workspace's design system instead of the published one.
+- 9508ba0: When a provider key is saved only as teammates' Personal keys, the missing-key error no longer blames an integration, job or automation, which was wrong in a person's own chat. Every run now gets the same shared-key fix, then a short explanation, both ahead of the list of keys tried, so the fix stays in a stop's one-line reason even for the longest key names; and a request on a selected workspace connection no longer gets shared-key advice that can't fix it. A stop's one-line reason now ends on a whole sentence or word, never mid-word, and fits in 240 characters with its closing punctuation.
+- ba8ddd5: Avoid classifying unrelated credential store failures as database credential errors in error reporting.
+- 43c82f1: The same-origin check on cookie-bearing writes compares the request's media type exactly and now also covers template `/api/*` routes. Form-style bodies (`text/plain`, `multipart/form-data`, `application/x-www-form-urlencoded`) need `Sec-Fetch-Site: same-origin` or the `X-Agent-Native-CSRF` header.
+- 793d773: A foreground data program now shares one run with everyone in the org who can open it, when the run used only the org's own credentials. On a cache miss in an org it first runs with org credentials only and records every credential it reads. It keeps that run for the org only if every credential was the org's own stored secret or setting, no provider lookup failed, and its only tool calls were provider API requests that read. A provider write, staged dataset or saved file is refused in that run before it's sent, and so is any other tool call; a person's OAuth account isn't even looked up. A viewer is served the shared run only when each of those credentials, and each provider it called, resolves the same way for them. Anyone with their own key or connection for one of them gets their own run, as before, within what's left of the same time limit. Runs that read a personal credential, a workspace connection or app data stay per viewer. Background programs are unchanged.
+- 22cc51c: Let data programs emit their documented 4 MiB result in background runs and in the production sandbox, and report a cut-off result as result_too_large instead of a parse error.
+- fa3c6d2: A foreground data program in an org can now have a scheduled refresh. Saved with `scheduledRefresh: true`, the server reruns it with its default params every `refreshTtlMs` from the framework's once-a-minute recurring sweep, so the org's shared run is fresh before anyone opens a panel and no browser has to be open. The scheduled run is the org-shared run with all its rules: org credentials only, reads only, and served to a viewer only when their own run would read the same credentials. A run that isn't shareable is saved as a refusal and tried again a day later, never followed by a run with someone's own key. It runs as the program's owner, checked first the way automations check theirs; an owner who has left the org gets a failed `schedule_owner_invalid` run, checked again after `refreshTtlMs`. A run is refreshed three minutes before it would go stale, and a failed refresh is tried again five minutes later. A scheduled run gets only what's left of the sweep, so one that runs out of time is saved as `schedule_timed_out`, which doesn't hold back viewers' shared runs, and is tried again after `refreshTtlMs`. `get-data-program` now returns `scheduledRefresh` and an `orgSharedRun` summary with no rows or row count. The setting needs an org, `refreshMode: "ttl"` and a `refreshTtlMs` of at least 15 minutes, and background programs can't have it yet.
+- cf35296: The shared external-agents skill no longer tells authors to expose `get-design-system` and `list-design-systems`, and the MCP baselines no longer list the Design actions removed with the Creative context and Design Systems features.
+- 6d231e9: Add the Design screen capture contract and link parser, for keeping a picture of a Design screen in another app's page: the request and the capture Design answers with (the screen's picture as a PNG at one width, its fingerprint and its design's sharing), the status read that reports each screen's fingerprint and open comments, and `parseDesignScreenLink`, which reads a screen's copied link (`/design/<designId>?screen=<fileId>`) and tells a whole board's link apart.
+
+  `SourceEmbedFrame`'s header now wraps on a narrow page: its actions move under the title instead of squeezing it, and the source line wraps instead of being cut off.
+
+- 8629141: Remove the Code panel from the bundled Design visual-edit skill, since Design no longer has a code editor.
+- a6d83c7: Prevent editor startup failures in browsers without native Object.hasOwn by installing a compatible method before client modules load.
+- 2848774: Targeted text edits now say why a find missed when the find has `\n`-style escapes where the stored text has real line breaks, and export `findEditThatRemovedText` and `editRemovedTextMessage` so ordered edit batches can name the earlier edit that changed a later edit's text.
+- 43c82f1: Inbound email now counts a sender as verified only when the provider's DKIM result passes for a domain aligned with the From address; a bare SPF pass or an Authentication-Results header carried in the message no longer does.
+- 93ee658: In-app navigation keeps the router history position in step when an embedded app navigates without a reload.
+- 20cd8b7: Embedded app navigation no longer triggers a full page reload when the desktop app switches apps or opens a draft.
+- 43c82f1: The extension render route now serves its document under a header `sandbox` policy (`allow-scripts allow-forms allow-downloads`) and answers 403 when loaded as a top-level page; extensions continue to render inside the app's frames.
+- a6c569c: Fix source-copy eject dry runs on Windows while rejecting unsafe manifest paths.
+- ca81d31: Register workspace OAuth start and callback routes for every supported provider.
+- 43c82f1: An embedded app now accepts the `agentNative.frameOrigin` handshake only from its own origin, Builder, first-party agent-native hosts, the MCP hosts that frame apps, loopback hosts during local development, and the origins listed in `CORS_ALLOWED_ORIGINS` or the app and workspace URLs. Any other parent, including an opaque sandbox, is accepted only while the app runs on an embed session that the server resolves.
+- 43c82f1: The frame host handshake from an unlisted parent now needs a signed-in embed session, OAuth callbacks refuse a session that differs from the account that started the flow, and the Slack workspace install keeps a configuration owned by another organization.
+- 30a7e14: Preserve caller-provided headers on keepalive action requests.
+- 67b4202: Google Calendar connections request the calendar list scope so calendar colors can be changed.
+- 43c82f1: Signing in with Google for an address that only had an unverified password ends the sessions that password had started.
+- 862e5bf: Scheduling a job on a paired computer, editing job files, and sending web requests other than GET or HEAD from chat ask for approval first.
+- ac21d0b: Hide Remove for inherited app defaults and show the server’s reason when a resource cannot be removed.
+- 43c82f1: Builder connect pages escape every value written into their inline scripts, and raw or downloaded resources are served as sandboxed documents.
+- 43c82f1: A messaging channel's settings can only be changed from inside the organization that configured it, and inbound webhook verification reads workspace or deployment credentials only.
+- 43c82f1: Scheduled jobs run as their resource owner: a personal job's creator must match its owner, and an organization or deployment job's declared organization must match where it is stored.
+- 0956607: Keep the model's original draft when a final-response guard's retry fails. A guard that sets `exhaustedDraftPrefix` now shows the earlier draft with that label when the retry returns an empty response, throws a provider error, or ends with an empty draft. After a provider error the normal error still follows the draft, except for a rejected request (`invalid_request`), which ends with the draft alone. An error the turn continues from (timeouts, 5xx, throttling) shows no draft, so the continuation does not repeat it. The failure is recorded on the run as an `agent-native.response-guard` rich event. `read-attachment` failures now also return an `errorCode` (`attachment_not_stored`, `attachment_reread_failed`, `attachment_read_failed`); the `error` text is unchanged.
+- 642f2a0: Record bounded lease-renewal timing and outcomes in local agent-run traces, including pending and overdue attempts, without adding database work to the heartbeat path.
+- ac21d0b: Allow loopback authentication URLs in explicitly local production builds and name the configured URL setting when validation fails. Let apps limit automatic cookie consent prompts to public pages while retaining visitor-initiated cookie settings.
+- Release all public npm packages with a patch version bump.
+- 0341d35: MCP catalog conformance now registers `tool-search` like the production server, so the default catalog check counts only tools a host actually sees listed.
+- 2ed6bcf: `mcpServerUrlMatchesProvider` and `callMcpTool`'s `providerId` now know `content`: a connected MCP server on `content.agent-native.com` (and its subdomains, such as beta) is Agent-Native Content's.
+- 3c8b439: Initialize the standard MCP Apps bridge alongside ChatGPT bridge support in embedded app widgets.
+- 3c8b439: Connect embedded app widgets to the ChatGPT bridge when it is provided by a same-origin ancestor frame.
+- f63105f: Honor the `x-agent-native-browser-tab` header on authenticated MCP tool calls when resolving the call's `browserTabTarget` for tab-scoped application state (`navigation`, `navigate`, and tab selection), falling back to the user's most recently used tab when the header is absent or malformed. `getCurrentRequestBrowserTabId()` remains `null` for MCP calls so editor-origin checks stay enforced.
+- f2b5851: Ensure MCP review gates resolve no-approvals mode from verified MCP user identity when request-context email is absent, and ensure `window` `agent-native:tool-done` events reliably refetch active `useActionQuery` queries in place across multi-subscriber `useDbSync` trees and apps without `useDbSync`.
+- 798b8b1: Actions can ask for MCP approval from server state and say why. `mcpNeedsApproval` asks over MCP only, through the same grants, prompt and review page as `needsApproval`, without changing the action's listing, annotations or A2A exposure. `approvalNotice` adds server-computed facts, such as a cost and when an allowance expires, to the prompt, the review link and the review page; it runs with `ctx.askedAt`, the time the grant records as when the person was asked, and a notice over 2,000 characters fails the call. `approvalProof: "review-page"` accepts only the person's approval on the review page: a client's form answer never approves the call, and no-approvals mode does not skip it. `defineAction` refuses it on a reversible-write inline approval, which never links to the review page. An identical call uses the person's approval even after server state stops asking. `currentActionApproval()` from `@agent-native/core/action` tells a running action whether the review page or the client's prompt approved it, and `currentActionApprovalAskedAt()` when the person was asked for a review-page approval, so an allowance that expires at a set time can be recorded for the day they were asked.
+- 862e5bf: Apps opened from an MCP app sandbox confirm their embed session before they accept the host frame.
+- 35ff895: MCP `tool-search` now names the closest actions an app's own agent can run that the connection can't call. They come back under `notServed`, up to three with a short description each, with a message to hand the task to `ask_app`, so a capability kept off MCP no longer reads as one the app lacks. Only a signed-in person who may call `ask_app` gets them, and never for a menu search or a `readOnlyOnly` one. Denied, framework and turn-ending actions stay unnamed, as does anything the caller's OAuth scope or the app's discovery checks hide. When those checks fail or run past the search's deadline, the search comes back without `notServed`. `externalAgents.writes: "ask_app_only"`, set or implied by `authenticatedReads: "auto"`, is deprecated and warns once at startup: decide each write on its action instead, with `mcpTool: false` to keep it in the app.
+- eff1145: Add `mcpTool: "search"`, a third MCP decision for an action: outside agents can use it, but it stays out of their tool list on the default catalogs, so a long catalog stays short. `tool-search` finds it and marks it `callWith: "call-tool"`, and a new `call-tool` tool (listed only when an app has such actions) runs it with the same deny list, grants, scopes and approvals as a direct call. Clients that can call tools by name may call it directly. Full catalogs list it as usual, as does an app with its own `call-tool` action or one that denies `tool-search` or `call-tool`, and when writes go through `ask_app` only its reads are served. Its MCP App widget can be read like a listed tool's. `tool-search` finds unlisted tools only inside a service principal's grant, as it does listed ones.
+- 7cfc978: Two fixes for loading more people in `useShareOrgMemberSearch`. When a later page fails to load, the hook keeps the people already found and its place in the list, so `loadMore` tries that page again; before, the failure dropped the place, and the people after it couldn't be reached without changing the search. And when the search changes while a later page is still loading, the new search can load more; before, the old page's loading flag stayed on and blocked it.
+- 13bd13e: The review-prs skill shipped with new apps now says to bring a PR up to date with main only when GitHub reports a conflict, not just because the branch is behind.
+- 02a4f47: Record content-free request sizes and stream milestones for each main-loop model attempt in local traces, including failed attempts and retry waits. Keep unreported usage and absent first-event timestamps distinguishable from measured zero values.
+- 26622ed: Fix mounted app landing redirects so client navigation does not duplicate the app path.
+- 36e3dcd: Keep workspace connection OAuth callbacks under the mounted app path.
+- bbb1fc4: Return a successful, typed `{ kept: true, navigated: false, reason, currentView, message }` result instead of throwing `AgentNavigationRefusedError` when an agent `navigate` call would move the user off their current view without `intent: "open"` (for detail views or during/after agent writes). Direct `navigate` writes from read-only actions and non-navigate write actions remain refused so reads and writes never move the user's view.
+- c42b10b: Let a standalone Netlify app's scale-to-zero database sleep while the app is idle. The minute recurring-jobs function now skips the sweep, without touching the database, until a visitor arrives or something the sweep handles falls due, and sweeps at least once an hour (`AGENT_NATIVE_IDLE_SWEEP_MAX_MINUTES`; `0` restores the every-minute sweep). Sweep handlers can report when their work is next due through `registerRecurringSweepHandler`'s `nextDueAt`.
+
+  The Netlify guide adds the `A2A_SECRET` and make-it-public steps that automations need, deploy commands that work on Windows, and a section on automations and an idle database.
+
+- adb8282: Apply no-approvals mode across direct-write and turn-grant MCP approval gates.
+- 75c90a5: Include the SSRF dispatcher's runtime dependency in Node production output.
+- 91c224a: When a signed-in user connects a workspace OAuth account already linked to another user, the callback now returns them to the in-app return URL with `oauth_error=account_already_linked` and `oauth_account` instead of a dead-end error page. Added `OAUTH_ACCOUNT_ALREADY_LINKED_ERROR` and `readConnectionOAuthCallbackError` (from `@agent-native/core/connections/oauth-callback-error`) to read it.
+- 43c82f1: OAuth state now expires after 30 minutes, and a browser OAuth callback connects the account to the session it arrives with. `oauthCallbackOwner` is exported for app callbacks, and `resolveOAuthOwner` takes the flow's desktop and mobile flags.
+- 9a59177: Keep the app on screen when a route chunk fails to load while the browser is offline, and retry the clicked route once the connection returns instead of treating the failure as a stale deploy.
+- abf512f: Scrub URLs with one allowlist: only attribution parameters (`ref`, `via`, `utm_*`, click ids) keep their values in a query or hash, and analytics, Sentry and error reports send the route template (`/share/:shareId`) instead of the raw path. `scrubUrl` is also exported from `@agent-native/core/client/url-scrub` with a `routePath` option. `configureTracking` takes `routeTemplates: false` for a public content site that needs its real page paths.
+- 43c82f1: Deployment-wide resources and messaging channels without an active organization are now managed only by bootstrap admins or on a local self-hosted runtime.
+- d09e703: Restored action results now show a value the user just changed. The cache adopts its own tab's mutation epoch once the refetch settles, and still ignores epochs bumped by other tabs.
+- ba3ef91: Accept personal OAuth grants containing additional scopes while recording only the requested scopes.
+- 658a9f5: Continue delivering sync changes when individual events cannot be read, and refresh clients for those entries.
+- ac21d0b: Keep the HTTP status of a private action failure and give forms a code for an unavailable browser session while protecting response bodies, including validation errors from actions it calls.
+- 05e6e34: Saving a chat that ran a private action (such as an import) no longer fails with a server error. Redacting the private run now keeps how far each omitted event range reaches, so the saved events still validate and the "Save failed" notice no longer appears.
+- d855c8a: Stop auto-continuing a private turn into a continuation that cannot resume it, so saving a draft no longer ends with "Private content omitted", and keep the real framework error code on failed private runs.
+- 32e2797: Stop private agent turns that already wrote their final reply from being auto-continued into a failed run.
+- 2e43eec: Resume a private turn after a continuation instead of failing it: completed private tool steps are recovered from their redacted ledger entries, later writes in that turn are refused rather than repeated, and an unresumable private turn now reports a clear "send the request again" message instead of "Private content omitted".
+- 8d3ea4f: Allow turn continuations to resume completed private tool pairs without persisting private content, and preserve safe user-facing messages for allowlisted private framework error codes.
+- 4537c00: Reading a workspace credential profile no longer refuses with `forbidden` when a concurrent successful use only updated the connection's or grant's last-used time. Label, config, grant, credential-reference and updated-at changes still refuse.
+- 8815d89: Clarify and localize recovery guidance when an AI provider requires email verification, and distinguish the app account verification email action.
+- a46cbdd: Retain server-owned execution context for queued provider writes and reconciliation without changing retry identities.
+- 4afd461: Stop reporting a stale-chunk recovery failure when several chunks fail while the page's own recovery reload is still unloading.
+- ac21d0b: Keep HTTP action execution errors readable and machine-identifiable. Allow private action rejections to finish streaming and expose schema-validated error metadata to callers that opt in.
+- 72e02ef: Reconnecting a provider account now updates the existing workspace connection for that owner, scope, provider, and account instead of inserting a duplicate row.
+- abf512f: Redact secrets in server `track()` properties, browser and server Sentry events and spans (by key name, in text, and in request URLs and query strings), and drop Sentry request headers named for a secret, token or signature. A `token`, `distinct_id` or `time` property can no longer replace Mixpanel's project token, user or event time.
+- abf512f: Make the credential redaction used on error messages and stack traces run in linear time, so a long run of repeated key-like text can no longer stall the process that redacts it.
+- 4701235: Keep "please remember this" requests across chats by saving them to shared memory.
+- ac21d0b: Compose resource metadata and content queries with typed SQL fragments and bound values.
+- 1995091: Restore replies when a chat run finishes while its saved thread snapshot is still catching up.
+- 0acd938: Add shared reversible-write approval policy helpers (`reversibleWriteNeedsApproval`, `createReversibleWriteApprovalPolicy`, `isReversibleWriteNoApprovalsMode`, `isReversibleWriteInlineApprovalAction`) that clear review at the default setting and ask inline in an MCP form (never a review-page link) when approvals are turned on. Scope `allowsAgentNavigation: true` to the outermost write action so nested actions cannot bypass a parent write guard, and replace hardcoded `/admin` and `/integrations` path checks in `isDefaultDetailNavigation` with declared per-app `agent.detailRoutes`.
+- 2d92e7d: Comments & Review Kit: a comment copied with `mirrorReviewComments` can carry its `kind`, `resolutionTarget` and `consumedAt`, for an app that keeps them, and `compareMirroredReviewComments` checks each one a copy names. A copy that leaves one out keeps the kit's value, as before. Plan now mirrors every comment write into the kit and copies its existing comments once at startup.
+- d471c42: Comments & Review Kit: `resolve-review-thread` now refuses a resource registered with `commentsWrittenByApp`, whatever its resolve role, so a thread can't be resolved, reopened or given a resolution note through the kit while the app still writes its comments. Before, a resource that let viewers resolve could still take a resolution note on an already-resolved thread. Clips now mirrors every comment write into the kit and copies its existing comments once at startup.
+- ac21d0b: Keep recovery of an unscoped scheduled run with the app that started it so other schedulers cannot overwrite its status, until that app misses the run's deadline.
+- 675a614: A fresh database now installs the framework schema snapshot in one statement instead of one round trip per statement. On hosted Postgres the per-statement install took about 26s of a first publish.
+- 032c910: Shared personal memories deleted in one app no longer survive as files, and reading a memory another app wrote now returns the saved row so edits save against the right revision.
+- cb3d88c: Scrub the query and hash of every URL in a browser session's registered context, not only the top-level `url`. `route.search`, `route.hash`, `session.url`, `screen.url`, and `screen.route.search` and `.hash` went to the server and on to the agent as the page had them, so a token in the page's query or hash reached `view-browser-session`. They now go through the same allowlist as the page URL: attribution parameters keep their values and everything else is redacted.
+- abf512f: `scrubUrl` rebuilds the query and hash parameters in one pass, so a URL with thousands of distinct keys is scrubbed in milliseconds instead of seconds or minutes.
+- abf512f: Scrub the other places a page URL leaves the app: the hash of the `__url__` state the agent reads, the page URL sent with the Builder waitlist form, and the URL registered by browser-session and WebMCP sessions, so a token in a query or fragment no longer travels to the model, to Builder, or to an external agent host.
+- abf512f: `scrubUrl` drops `user:password@` from a URL it cannot parse, so a malformed address no longer keeps its credentials when the query and hash are removed.
+- 384bcc5: Meaning-search indexing stops retrying pages every few minutes when the embedding provider refuses its credentials. Indexing now treats a 401 or 403 as a refusal of the credentials: the pages in the refused call wait two hours and are then retried one at a time, and the same owner's other pages wait an hour with no attempt counted. Owners sharing the credentials each learn of the refusal from one call of their own, and with a `documentBudget` the hour holds all indexing with those credentials on every server. If a refusal is about one page's content, the other pages still index, though with a `documentBudget` each retry of that page holds them back for an hour.
+- eea5c17: Meaning search gets headroom under an embedding provider's rate limit. Indexing with Builder's gateway makes at most two calls a minute per key, counted across every server, which leaves searches room under the limit the gateway gave a free space. A search refused for the rate limit holds back indexing for two minutes, and an indexing refusal holds back indexing on every server instead of each drain meeting it. An embedding family sets `documentBudget` to pace its indexing this way.
+- bc7c1b3: Show labeled "Testing…" progress and a persistent, honest result when testing a stored or candidate secret in Settings.
+- e037d08: Update the default scaffold's Vite pin to 8.3.8 to fix GHSA-p4f5-76q4-ffq7.
+- 862e5bf: Two-factor, integration settings, and channel enable, disable and setup requests need the same-origin marker, like other cookie-authenticated writes. Setting an organization's auto-join domain needs a verified email.
+- 1a0a9db: Every action core shares with all apps now decides its MCP exposure. Review comments, suggestions, version history, sharing reads, Creative Context, user groups, `upload-image`, `manage-automations`, `navigate` (in Dispatch too) and `view-screen` are served to outside agents with `mcpTool: "search"`: `tool-search` finds them and `call-tool` runs them, but they stay out of `tools/list`. Credential, account-connection, workspace-settings, staged-dataset, personal-preference and admin-review actions are `mcpTool: false`, and so is Dispatch's `view-screen`, which summarizes its run-debugging, vault and audit screens. It and the `view-screen`s of Calendar, Clips, Content and Forms now declare `readOnly: true`. Deleting someone else's review comment, deciding a suggestion or proposal, restoring a version, unsharing, Creative Context imports, purges, memberships and governance, archiving a context pack, and user-group writes now ask outside agents (MCP, HTTP, CLI, A2A and automation calls) for approval through `isOutsideAgentCall`, which `@agent-native/core/action` now re-exports. The app's UI and its own agent don't ask, though the agent calls those actions directly rather than from sandbox code or parallel batches. An action marked `"search"` stays listed where an app's `mcp.connectorCatalog` or `mcpApp.compactCatalog` already lists it.
+- 99491ba: Surface catalog-backed typed action errors and explicit failed read states with retry. Restore focus to state-driven popover openers while preserving native keyboard and modal focus behavior.
+- abf512f: Redact secrets in error text, tool errors, audit rows, trace captures and desktop logs with one shared redactor (`@agent-native/core/shared/secret-redaction`). It now also covers JSON keys, `?key=` and `?code=` style query values, database connection strings, bare provider keys, JWTs, PEM blocks, webhook URLs and Bearer tokens that some of those sinks used to let through.
+- 862e5bf: Production sign-in returns only to the app's own origins.
+- e01adee: The sign-in page now shows the cookie banner to visitors in the consent region, under the sign-in card and in the page's language, so a visitor can accept before signing up and have their signup attributed. Accept all, Reject all and Manage settings work as in the app. A visitor sent to the sign-in page from an app page keeps that page's `utm_*` and other source fields: `captureAttribution` takes a `landingSearch`, read when the sign-in URL has no source of its own. The server `signup` event now says why it carries no attribution: `attribution_consent` when `targeting` was not allowed and `analytics_consent` when `performance` was not, each `"withheld"` (the visitor said no, or their country needs a choice they hadn't made) or `"unknown"` (no choice and no usable country). Core now exports the banner copy as `@agent-native/core/localization/privacy-choice-messages`.
+- ac21d0b: Let apps open a chat from a skill description and opt into recoverable skill removal. Open Skills settings without writing default files.
+- 862e5bf: `agent-native skills` now starts `npx` through the same quoted Windows command-line handling as the other CLI commands, and the unused delegated-call metadata object in `call-agent` is removed.
+- 43c82f1: The default Slack identity resolver now applies the same member checks to channel mentions as to DMs: guests, external members, and senders whose Slack identity could not be confirmed are declined.
+- 43c82f1: Organization SSO signs an address in only when the provider's verified domain covers it or the provider's organization already has that address as a member, and SCIM attaches existing users to an organization on the same terms.
+- 88dad0f: Keep a stopped chat reply's text the same live and after reload: Stop tells the server the last part of the reply the browser showed, the server saves the reply only up to there, and a run whose Stop reached another server still saves its reply.
+- ac21d0b: Allow apps to schedule durable chat queue admission and manage sharing for their own conversations. A fork the app keeps unshared is refused with 403 rather than reported missing, and queue admission inside an app's transaction commits or rolls back with it under an execution lease.
+- 25164d9: Stop one sync event for another app's resource type from making every poll fail with a 409 and re-reading data in a loop.
+- bbc14e5: `useDbSync` no longer re-polls and invalidates every query on each repeated `SYNC_EVENT_READ_UNAVAILABLE` response. Only the first one of an outage resyncs; repeats take the backed-off failure path, and the next successful poll recovers.
+- 4ddc78e: Improve targeted edit failure diagnostics with relevant bounded excerpts and occurrence context for safe retries.
+- 6f7869b: Add a privacy-safe diagnostic distinguishing stale execution fences from unclassified terminal status persistence errors, and redact private execution lease release errors.
+- c7fcaf0: Restore stored chat messages that omit their parts and safely verify folded private-run history.
+- 8599a50: Find TypeScript compilers and tsx in ancestor node_modules directories, delegate PATH lookup to the process launcher, and preserve execution errors with a neutral hint when a compiler cannot be started.
+- b91cb5a: Report actionable permission diagnostics when the TypeScript compiler cannot be executed.
+- dc0b85b: Fix "submissionPayload does not match this message" when sending several image attachments whose bytes were not stored.
+- ddbb81e: A Vercel workspace deploy with Content or another app of a few hundred assets now deploys. Each app's long-lived cache headers come from one short pattern route that applies only to files Vercel serves, instead of one route listing every asset, which Vercel rejected as longer than 4096 characters.
+- 55925c6: Allow the workspace app chat capability to read `GET /runs/list`, so Dispatch's embedded app panes stop getting a 401 when they list background runs.
+- 0cc6bb3: Allow active organization members to open deployment-configured workspace apps before an administrator first visits, while reserving organization claims for owners and admins.
+
+  Give shared Vitest setup and teardown hooks the same 30-second budget as test bodies so PGlite initialization can finish under parallel test load.
+
+- d799e8b: Add shared preview and interaction checks for generated workspace apps and extensions, and improve workspace app creation guidance.
+- Updated dependencies [6facea0]
+- Updated dependencies [4163448]
+- Updated dependencies
+- Updated dependencies [88dad0f]
+  - @agent-native/agentkit@0.232.0
+  - @agent-native/recap-cli@0.5.107
+
+## 0.231.0
+
+### Minor Changes
+
+- 2755d62: Add `billing.commercialSurfaces` to `agent-native.json` (env `AGENT_NATIVE_CONFIG_BILLING_COMMERCIAL_SURFACES`). It defaults to `"show"`, which changes nothing. `"hide"` removes credit units and amounts, plan upgrades, free-credit offers and referral rewards: usage reads as dollars and tokens (a run reports its provider cost and no credits), existing credit alerts can't be listed, changed or delivered and new ones can't be created, stored credit-alert notices drop out of the inbox, the credit notice, credit-limit email and run-details credits row are left out, a credits-limit error offers only Retry in the card and the transcript, the referral action returns nothing, and the Builder connect popover, model picker and first-run setup drop the free-credit pitch. A composer host sets the Builder choice's caption with the `builder.creditsOffered` adapter. `commercialSurfacesHidden()` (from `@agent-native/core/client/app-config`) and `deploymentUsageBilling()` let an app follow the same setting, and `AgentKitRoot` takes `showRunCredits`. With `notifications.usageLimitNotices: false`, usage-limit alerts are no longer evaluated or sent on any channel.
+- 3d92e2e: Settings › Labs has a "Show all Labs features" switch that turns on every Lab the person hasn't chosen for. `set-labs-show-all` lets the agent flip it, the on/off state of each Lab is mirrored into the `labs` application state, and `assertLabEnabled` lets an action used only by a Lab refuse callers who haven't turned it on.
+
+### Patch Changes
+
+- 9f49abc: Apps in a workspace with no domain can now delegate to each other. When both apps share `A2A_SECRET`, the caller sends the person's own signed identity with no workspace claim, and the peer runs the call in that person's personal scope instead of rejecting an unsigned request. When a peer pauses the delegated task for approval, the chat shows a card that opens the peer's approval page, then continues the same task once the person approves it there. The card stays in the chat after a reload and closes once that task finishes.
+- d863c6a: `setAgentChatContextItemAndPersist()` and `removeAgentChatContextItemAndPersist()` hold their change when a synchronous `setAgentChatContextItem()` publishes while their write is in flight. Before, the newer synchronous state hid the persisted change, so a composer prefill staged as the agent panel opened could vanish, and a removed one could stay. The change is now applied to that newer state, saved before the next queued write starts, and shown once saved, unless the synchronous change set the same key, or removed it or cleared the context. `setAgentChatContextItem()` and the other synchronous changes now save through the ordered app-state writer, so an earlier save can't reach the server after a later one and replace it.
+
+  `writeClientAppState()` takes a new `ownRequest` option, which sends the value in a request of its own, as a write with an abort `signal` already is. Without it, a write still waiting behind an earlier one takes the value of a later write to the same key. The persisted context functions use it, so a synchronous save made while their write waits can no longer replace what they save. A keepalive write sent this way still goes out when the page hides or the tab is hidden, or at once when it's made while the page is hidden, unless a compare-and-set or a signalled write made before it hasn't settled.
+
+- 270fe47: Tell Design's agent how to discard pending visual edits without applying them to app source.
+- ad4194c: The Design remix skill now tells screens that Interact knobs are local to their frame and never save; only the inspector's Tweaks section saves a tweak.
+- 50f7168: Dispatch can now run a granted workspace app's actions directly. Set `dispatch.directAppActions` (env `DISPATCH_DIRECT_APP_ACTIONS=true`) to add `list_app_actions`, `call_app_action`, and `read_view` to Dispatch's agent and MCP tools; they call the target app as the signed-in user, only for apps that user has granted, and return in about a second instead of running the app's agent through `ask_app`. The setting is off by default, and with it off Dispatch's tools and `ask_app` are unchanged.
+
+  Dispatch app discovery now honors the workspace's `deployment.workspace.appsDirectory` and `appInclude` settings, and shows the `icon` set for an app in the deployment manifest or in `.agent-native/workspace-apps.json`. Apps listed without a description no longer break MCP task discovery.
+
+  `setDispatchAppActionHeaderProvider` (from `@agent-native/dispatch/server`) lets a deployment add headers to each direct app action connection, such as a per-turn grant the target app's MCP turn grant admitter recognizes. It can't replace `Authorization`.
+
+  A full MCP catalog (`catalog_scope: "full"`) now honors `externalAgents.writes: "ask_app_only"`: only reads and the compact builtins stay directly callable, and writes still go through `ask_app`. `mcpToolCallWasNotSent` (from `@agent-native/core/mcp-client`) tells a refusal `callTool` raised before sending apart from a failure after the call may have run.
+
+- 290db53: `useCollaborativeDoc`'s `flushUpdates({ editsSoFar: true })` waits only for the edits made before the call. A save that took its text first can send once those reach the server, even while someone keeps typing on a slow connection; plain `flushUpdates()` still waits until no edit is outstanding.
+- Release all public npm packages with a patch version bump.
+- eaa852f: Organization MCP server URLs are masked for members who are not owners or admins: they see the origin and path, with userinfo, the query and key-shaped path segments hidden, so a key embedded in a URL is no longer shown to every member. Owners and admins, and a person's own servers, still see the full URL.
+- f3980e1: The remix and visual-edit skills now pass `devServerUrl` when opening a signed-out board, which `open-visual-edit` requires even without a bridge.
+- Updated dependencies
+  - @agent-native/agentkit@0.231.0
+  - @agent-native/recap-cli@0.5.106
+
+## 0.230.0
+
+### Minor Changes
+
+- dce0894: Served documents name their release: SSR pages and the hand-built auth, reset-password, desktop sign-in and deploy-settings pages carry `<meta name="agent-native-build-sha">`, preferring the baked workspace commit (or `observability.buildSha` / `AGENT_NATIVE_BUILD_SHA`) over a per-app content build id. Workspace deploys can be split across machines with the new `deployCache.onlyApps` (`AGENT_NATIVE_DEPLOY_ONLY_APPS`) and `deployCache.prebuiltApps` (`AGENT_NATIVE_DEPLOY_PREBUILT_APPS`) settings; a split leg records its build id in `.agent-native-app-build-id`, and neither the selectors nor that file change an app's build cache key. The Netlify build check accepts a bare ingestion import that resolves to a file shipped inside the server bundle. Also: `ssrfSafeFetch` takes a synchronous `beforeDispatch(url)` hook that runs before every dispatch, including redirects; `resourceMoveIfCurrent(resource, newPath)` moves a resource only while it is unchanged and its destination is free; the profile display name accepts up to 256 characters; completing first-run onboarding refreshes the session before navigation continues; and the shared Vitest config passes `--no-experimental-webstorage` on Node versions that support it so jsdom keeps `localStorage`.
+- 0794eec: Add extension points for deployment-owned provider admission. `registerProviderCallGate` (from `@agent-native/core/provider-api`) lets an app or module claim provider requests by provider id or URL and refuse, debit or rate-limit them before dispatch, with a shared interactive scope (`runWithProviderInteractiveScope`, `isProviderInteractiveScope`) for foreground-only modes. App config section fields can declare their own environment parser with `.meta({ env, envParse })`, and `.catch()` fields resolve env aliases. `registerProviderPausedErrorCodes` (from `@agent-native/core/client`) makes the action failure circuit hold automatic refetches on a provider pause while letting a visible surface read through. `assertProviderPauseOperator` and the `PROVIDER_PAUSE_OPERATOR_EMAILS` / `PROVIDER_PAUSE_OPERATOR_ORG` settings decide who may flip a deployment-wide provider pause. Nothing changes until something registers.
+- 675f590: Search can find pages by meaning as well as by words. A search index registered with `semantic: true` and an `audience` keeps page-chunk embeddings fresh (a resource returned with `semantic: false`, such as a trashed or hidden page, isn't embedded) through a second change-feed consumer, `search-embeddings`, which an app adds with `semanticSearchMigration()`; its backfill runs in the next drain, not at boot, and adding another later embeds every page again, as a new model version needs, since an `EmbeddingFamily`'s `version` is part of its embedding set. `searchSemanticIndex()` returns the nearest pages the searcher's audiences may match, or says why it couldn't (`off`, or `unavailable` with `no-provider`, `no-vector-store` or `error`), and never throws. It drops matches below the model's `minSimilarity`, a new optional `EmbeddingFamily` field: 0.30 for Builder's model and voyage-multimodal-3.5, so a question no page answers finds nothing by meaning. Embeddings use the organization's embedding provider and record usage for every call. Meaning search is on by default; an organization admin can turn it off in Settings → Infrastructure or with `manage-service-providers` `{ semanticSearch: false }`, which deletes the organization's vectors and those of its members' pages with no organization, which its provider embeds, and turning it back on queues every page again. Vectors live in pgvector by default; `configureSemanticSearch({ vectorStore })` swaps the store, and `createMemorySearchVectorStore()` from `@agent-native/core/testing` runs the whole path in tests without pgvector. The drain stores pages after each embedding call (one page a call for a provider whose new optional `EmbeddingFamily.inputsPerRequest` is 1, as Gemini's is), and when a provider answers 429, that owner's pages not yet embedded wait out its `Retry-After` (60 seconds to 15 minutes) with no attempt counted and no more calls for them that drain, instead of being retried one page at a time, while other owners' pages carry on; embedding failures from a provider now throw `EmbeddingProviderError` with the HTTP `status` and `retryAfterMs`.
+- 438dcd8: MCP connections can opt into a script catalog that offers only `search-actions` and `run-script`. `run-script` runs model-written JavaScript in a QuickJS sandbox whose only capability is calling the app's read-only actions as `api` functions, so a model can look things up, loop and join results in one tool call. An action becomes callable from scripts by declaring `mcpScript: "read"` in `defineAction`, which throws on an action that can write or asks for approval. Each call goes through the same scope, service-grant and redaction checks as a direct tool call, refused calls are recorded in the audit log, and scripts have limits on time, memory, calls, result size and concurrent runs. The catalog is off unless the app sets `AGENT_NATIVE_MCP_SCRIPT_TOOLS`; a connection opts in with `?catalog=script` or the `x-agent-native-mcp-catalog: script` header.
+- 2e1e77e: Saving a resource no longer silently overwrites someone else's newer save. Resource reads and writes now carry a `revision`; a `PUT /_agent-native/resources/:id` that sends it back as `expectedRevision` with new `content` is refused with a typed `save_conflict` carrying what's there now when someone saved other content after that read, and `useUpdateResource` accepts `expectedRevision`. A `PUT` without it still writes over whatever is there. Toolkit's `ResourceEditor` takes a new `saveContent` prop that saves this way, asks which version to keep on a conflict and offers the other back, and the Resources panel uses it.
+- 99e6f1d: Comments & Review Kit: apps moving their own comments onto the kit can write both stores for a release. `mirrorReviewComments(resource, copies)` makes the kit's rows match the app's comments, joining the app's transaction when called inside one; `deleteMirroredReviewComments(resource, ids | "all")` marks the app's deleted comments deleted; and `compareMirroredReviewComments(resource, copies)` lists what's missing, extra or different, so the app switches only once the two agree. A copied comment whose ID the kit holds on another resource is refused with the new `ReviewCommentResourceConflictError`. `listMirroredResourceIds(type, page)` finds resources with comments only the kit still has. A resource registered with `commentsWrittenByApp` is read-only through the kit's actions while the app still writes its comments, and the new `getEnclosingTransactionDbExec()` returns the handle of the transaction code runs in, PGlite's included, so it can join rather than open its own. Slides now mirrors every comment write into the kit and copies its existing comments once at startup.
+
+### Patch Changes
+
+- f6464e1: Add the shared pieces for keeping a copy of another app's resource in a page: the Analytics panel capture contract and link parser, the embed audience check, and the `SourceEmbedFrame` that frames such a copy. A capture carries the columns a panel's chart draws, its data source and time range, and the chart settings and key dates its dashboard draws them with, so the other app draws it with toolkit's `DashboardPanelChart`. `DashboardPanelChart` takes `asOf`, so a copy dashes the day its rows were read as unfinished, and fills a pivot's time range up to that day, instead of today. Share controls take a `confirmVisibility` check so a resource can ask before going public, with detail for the visibility it would save.
+- 98fe7e4: An action's `approvalLabel` now survives the action registry, so the approval card asks its question ("Make 5 recordings public?") in apps that load actions from a built registry or mount the core sharing actions, instead of the generic "Approve this tool call?".
+- 816c571: An action can set `approvalLabel` to word its approval card's question for the arguments that will run, and `set-resource-visibility` uses it to ask with the count ("Make 5 recordings public?"). A batch change's result card repeats the count in its detail line, where a long first title can't cut it off, and a live chat draws an action's result card once, as it does after a reload.
+- 34ab03a: Fix browser tab ID initialization in environments without `URL.canParse`.
+- 1036aaf: Add `agent-native capture-evidence`, a bounded single-session browser capture that writes an evidence manifest for a page effect: actual viewport and DPR, selection geometry and styles, CSS animation and timed motion facts, WebGL uniform and draw facts with a visible static-fallback status, and hashed relevant source slices, each with per-operation and total timeouts and explicit partial or failed outcomes.
+- fedd657: Document retrySafe on defineAction and how a failed write is classified: observed writes, noteExternalWrite for writes the framework cannot see, NoWriteError as an override, turn-scoped unknown outcomes, and idempotency, MCP approval, and crash-recovery behavior.
+- f6bff31: Fix cold database handles returning unusable aliased select subqueries and CTEs, including set operations, preserve Drizzle field-order validation in nested set helpers, and clarify how to construct unsupported write CTEs after the database is ready.
+- 6d0b54c: The agent's raw database tools (`db-query`, `db-exec`, `db-patch`) refuse `sandbox_executions`, `automation_runs`, `agent_trace_spans`, `agent_trace_summaries`, `agent_feedback` and `agent_instruction_updates`. The BI migration claim table (`bi_migration_external_dashboards`) is blocked too, because its actions check the migrator and claim token that raw SQL would skip.
+- 6d0b54c: The agent's raw database tools (`db-query`, `db-exec`, `db-patch`) now scope a table that has `org_id` and no `owner_email` by its `owner` or `user_id` column when it has one. A framework table with `org_id` and no owner column at all is hidden, unless it is on a short list of org-shared framework tables (`app_permission_overrides`). Rows are scoped to their owner. A table your app defines itself with `org_id` and no owner column keeps the org-wide view it always had.
+- 0741e05: Register the toolkit dialog focus-return module as a workspace UI leaf so the dialog stays a valid leaf.
+- 3fc2440: Chat turns send the browser's time zone, and durable background runs keep it, so actions no longer quote UTC. An agent navigation command is picked up on the next data refresh instead of waiting for polling. Hashed static assets allow cross-origin reads so MCP host panels can load app chunks, an MCP host panel reads its session under its own app mount, lazy-route stylesheets load inside the panel, and `read_view` reports the panel's load errors and failed requests. Resource uploads decode non-ASCII paths, and user-scoped settings notifications stay private to their owner.
+- dce0894: Organizations: a member can leave the active organization (`POST /_agent-native/org/leave`, `useLeaveOrg`), and removing a member with `deactivate` keeps a Deactivated record that `GET /_agent-native/org/members/deactivated` and `useOrgDeactivatedMembers` list. `sendOrgInvitationEmail` is exported. Apps can veto an event automation per event owner with `setAutomationEventGate`. A sharing `assertSharingChange` hook now receives the grant's `principalType` and `principalId`, and the share controller's `handleAdd` accepts an email to share directly.
+- dce0894: `useActionQuery` gains `foregroundRefetch`, so explicit refetches are sent as foreground reads. A visible first read that holds cached data counts as foreground, and a failing visible read stops claiming foreground after three retries. `invalidateForegroundActionQueries` is exported from the client hooks.
+
+  A plain Google workspace connect no longer pins the signed-in email as `login_hint`, so a second Google account can be chosen. Whether token rows are scoped per owner is now a per-provider setting instead of a hard-coded provider list.
+
+  The theme preference is stored per app: `themeStorageKeyForApp()` names the key, and `getThemeInitScript()` takes an optional `{ storageKey, legacyStorageKey }`. An existing shared `theme` choice is adopted once into the app's own key.
+
+- 3fc2440: `McpClientManager` accepts an `AbortSignal` option that abandons in-flight server connects and closes their transports when it aborts.
+- 0794eec: MCP user-turn grants: an action can declare `userTurn: "read" | "approval"` so a verified MCP user's call that carries a grant minted by the signed-in app page (`mint-turn-grant`, sent in the `x-agent-native-turn-grant` header) runs as that person's foreground turn. Declared kinds are advertised as `_meta["agent-native/userTurn"]` in the tool listing; `"approval"` writes are approved on the app's own review page, and `requiresUserTurn: true` refuses an MCP call that carries no grant. `registerMcpChatTurnApps()` lets `ask_app` attach a signed chat-turn proof for the named apps. Apps that declare none of these behave as before.
+- 6d0b54c: The extension SQL routes refuse `sandbox_executions`, `automation_runs` and `agent_instruction_updates` with a 403, as they already did for the other trace and feedback tables. Before, the request reached the raw database tools, which refuse these tables but report that as output text with a 200 response.
+- adfa327: Keep an explicit dev server shutdown final. A restart that Vite requested while the shutdown was still closing the database, such as a second change event from one `.env` save, cleared the shutdown and brought the closed server back a few seconds later.
+- e0a5b1c: Turn Claude skill links that older `agent-native upgrade` runs wrote as absolute paths back into copies, and copy linked folders as files when installing or bundling skills.
+- ba7c2f9: Let the Netlify preview Google OAuth relay accept Labs workspace deploys and their `c-<12 hex>` branch-alias hosts, so Google sign-in works there. Identity SSO is unchanged.
+- 01e4cc6: A saved Lab choice can be cleared: `set-lab` takes `enabled: null` (and `setUserLabStates` takes `null`), so the Lab follows its legacy flags or its default again, and any later rollout with them. `useLab` with a bare key now reads as off once the Lab states fail to load, instead of staying on; a definition still reads as its `defaultEnabled`. `@agent-native/core/feature-flags` exports `evaluateFeatureFlagStrict`, for gates that must tell an unreadable flag apart from Off.
+- Release all public npm packages with a patch version bump.
+- 8360101: Add an Add to Claude button to the Claude MCP setup guide that opens Claude's add-connector dialog with the app name and MCP URL filled in, with the manual steps kept under Manual setup. The Claude Code command now adds the server with `--scope user` so it works in every project, and the VS Code fallback points to Chat: Open Customizations → MCP Servers. The setup pages' connection details and test prompt use the same outlined cards as the rest of Settings, their copy buttons are icon-only with a tooltip, and long commands wrap instead of clipping.
+- 2f65a06: MCP Apps outside a directory listing now open embed tools as the full app in the host's side panel: the server keeps the session an action minted, or mints a full-app session for the page the result links to, instead of falling back to a plain link. Directory listings still mount only scoped widgets.
+
+  A full-app panel acts as its verified owner, as a signed-in browser does: it runs actions, including UI-only ones, through the app's own UI, in deployed workers as on the server. Its session token in the request header is that proof, since the panel runs on the host's origin and cannot keep the UI capability cookie a signed-in browser uses; a session carried only by cookie still needs a same-origin request. It cannot reach MCP or A2A approvals, sign-in and account changes, connections, OAuth starts, stored secrets and provider keys, developer routes, the app's own agent chat or automations, which it can read but not change, the public `/mcp` endpoint, the embed start route, an app's own `auth` routes, or any OAuth start, callback, connect or disconnect route, on GET too; it can read but not write app routes that store credentials by name, such as a template's `PUT /api/pylon/key`. Those still need a browser login. Actions declare the same with `requiresSignedInBrowser: true`, which the framework sets on its credential, member, service-token and key-policy actions and Dispatch sets on its vault, grant, app-access and linked-identity actions and on creating a browser chat session. A panel's signed token refuses those actions even after it expires or is revoked.
+
+  A panel opened by `create_embed_session`, by an app's own `open_app`, or by Dispatch for its own pages gets that full-app session unless the caller asks for `chrome: "minimal"`, which stays a read-only view. Before, those panels got a read-only session, so the app's approval-gated actions, such as moving an issue to trash, failed from inside the panel.
+
+  Dispatch's `open_app` asks the target app for an embed session whenever an MCP host calls it, so the full app opens in the host's side panel without the caller passing `embed: true`, and passes an explicit `embed: false` on so no panel opens.
+
+  An action that returns another app's embed start URL, such as `open_app`, declares `opensAnotherAppEmbed: true` so the MCP server keeps that URL, whether the app runs on its own origin or under another mount on this one. Other actions keep only a session this app minted for the caller.
+
+  When `open_app` cannot get a session from the target app, its result says why in `embedUnavailable` instead of looking like a plain link, and it waits at most 15 seconds for the target before answering with the link, stopping the target request when it gives up.
+
+  In a workspace that shares one sign-in across apps, a page open in an MCP host's side panel reads its session under its own app mount, which the panel session covers, instead of the shared origin route, so the panel no longer reports that it couldn't reach the server.
+
+  `read_view` reports load errors and failed requests from the app open beside the chat in `errors`, including whether a failed request carried the panel session (or a different one) and the server's reason for refusing it, so a blank or stuck panel says why instead of returning empty text.
+
+  Hashed build assets are served with `Access-Control-Allow-Origin: *`, so an app opened in an MCP host's side panel can load its code from the host's sandbox instead of rendering blank.
+
+  A full-app panel's reads that carry its session in the URL, as the app's own requests do, now count as the panel's own, so it can get the UI capability its approval-gated actions need. Only a session cookie still needs same-origin proof.
+
+  `open_app` given only an app id opens that app's home page instead of refusing the call for a missing view or path.
+
+  An app open in an MCP host's panel no longer sends its first-touch attribution to the server, which refused that cookieless request and reported it as a failed request in `read_view`.
+
+- 39d9a53: The scaffolded actions skill now tells agents that an action its app's agent can call needs an MCP decision: `mcpTool: true` serves it to outside agents, and `mcpTool: false` keeps it in the app, with a comment saying why.
+- 2e8e783: Personal automations now reach models through the organization's Builder.io connection when their creator has none of their own, instead of failing with `missing_credentials`. The org's sign-in comes first, then its key pair. It is the last resort: the creator's own sign-in (even one that needs reconnecting), their own key pair, and the deployment's credits pair still come first. Only model calls use it; the run's other Builder calls, and lookups that ask for no organization, stay personal.
+- 2e8e783: Personal automations now run on the organization's AI provider key when their creator has no key of their own, as the creator's chat does, instead of failing with `missing_credentials`. The org key is the last resort: a personal key, a pre-org key, the deployment's key and the vault key still come first. The run stays personal for everything else, and "Restrict personal API keys" now applies to personal automations as it does to chat. Builder.io credentials are unchanged. When the org's key pays for a run, its usage is saved with the org, so owners and admins see it in workspace usage and the creator still sees it in their own.
+- d7645b9: Tighten the durable change feed's owner and public matching, and keep a newer access check registered when an older one settles.
+- f53f27f: A shareable resource type can name resources that go public with it and leave public with it, such as a page's sub-pages (`publicFollowers`, which returns the ones that are public or the ones that aren't, as asked). `set-resource-visibility` changes them in the same all-or-nothing call, up to 500 in one call, checks again after its writes for one created meanwhile, and reports `followersChanged`. A widget ticket, pinned to one resource, can take them back from public but not carry them public or give the organization more than view access to them; `list-resource-shares` returns `publicFollowers` to managers, with `publicFollowersMore` past 500, and `ShareButton` shows it through `publicFollowersLabel`.
+- 485f84a: Open remix boards in minimal UI by default and return their Apply handoff in inline agent hosts.
+- 485f84a: The remix skill now finishes every remix on a Design board: the original, the remix, and a row of small "How it works" explainer frames whose knobs are the same Design tweaks as the remix, so turning one updates both. Each explainer is an exploded view of one step of the remix screen: its real layers as thin planes pulled apart in depth (dashed outlines for clip and empty layers, labels beside each plane, the composited result in front), with an explode toggle, hover highlight, drag tilt, a small paper-style panel of the step's real knobs and at most one handwritten note, its readout and motion read from those shared knobs; each part a knob drives is its own selectable layer that shows just that knob. The board is annotated on the canvas in an editorial style: paper regions with hairlines, section titles with serif-italic indices, margin notes and thin connectors. Saying no Design, headless, or just the code keeps the image-based repo finish.
+- aa71167: The remix skill opens Design in the host's browser when no Design connector is connected, and asks for a Design sign-in before giving up on the remix board.
+- 485f84a: Tell Remix frames to show their in-figure controls only in Interact or standalone mode.
+- d1de438: A visual-edit design capability can now build its own board (create, update and rename screens, update design data, apply tweaks) and nothing else, from one explicit, tested allowlist. A shareable resource registration can declare `capabilityAccessRole`, the role a request's scoped capability grants on that resource whatever its visibility, so a capability can edit a private resource without making it public. `clearEmbedAuthToken()` from `@agent-native/core/client/host` drops a tab's embed credential once the tab signs in to an account. The remix and visual-edit skills build a remix board signed out and ask for sign-in only to share or save it.
+- 8743f5d: The remix skill opens its board as soon as the behavior spec exists, builds the explainer frames in parallel subagents, and moves extra verification to a background pass, so a remix shows on the canvas within minutes.
+- aa71167: Remix explainer frames never animate knob values on their own: every frame follows the shared tweaks, and a value changes only when the user changes it.
+- 428b8b9: Route generic review agent comments through host chat with their thread context.
+- Updated dependencies [dce0894]
+- Updated dependencies
+  - @agent-native/agentkit@0.230.0
+  - @agent-native/recap-cli@0.5.105
+
+## 0.229.0
+
+### Minor Changes
+
+- 9af0433: Add `defineAppConfigSection(key, schema)` so an app can register its own typed server config section. Its fields resolve like the framework's (declared default, `.meta({ env })` aliases, then `defineAppConfig()`), and `getAppConfig()[key]` or the returned `read()` reads it. Declare the section's type by augmenting `AppConfigSections`. Keys that collide with framework sections and env aliases another field already reads are refused at registration.
+- 62bbf91: Two files created under one name at the same moment no longer collide. Core adds `nextFreeName` in `@agent-native/core/free-name`, which gives `name.html`, then `name-2.html`, `name-3.html` and so on, and `nameTaken` in `@agent-native/core/free-name/server`, one typed `name_taken` refusal that carries a free name to use instead. Design uses them first: copies made at once each save under their own name, a rename onto a taken name says so and suggests a free one, and older files that already share a name are given free names so Design's unique filename index can hold.
+- f152dfe: Framework reliability improvements: agent runs, run recovery and tool approvals report failures instead of settling as empty successes; actions, the action query cache and session hooks handle cold starts, retries and mounted base paths; sign-in, organization context and workspace connections resolve the right org and credential; provider API calls are metered per app and operation; deploy builds bundle the installed optional ingestion parsers; and MCP `tool-search` can recommend tools for a short task summary.
+- dd24195: Add `agent-native netlify-deploy`, which zips workspace functions deterministically with the installed Netlify CLI's bundler and runs `netlify deploy` in the same command, so unchanged functions keep their digest and are not re-uploaded. It fails with a `manifest-expired` line instead of silently deploying unstable ZIPs.
+- e79c1ae: Comments & Review Kit: the comment box formats. Select text for a bar with bold, italic, strikethrough, code and links, use their shortcuts, or type Markdown as you go, including lists, quotes and code blocks. The box saves Markdown that shows the way it looked, opens a saved comment the way it shows, and reads pasted text as Markdown. `@agent-native/core/review/markdown` converts between a comment's Markdown and the box's document, and `findCommentMentions` in `@agent-native/core/review/plain-text` finds a comment's mentions the way the renderer chips them. Cmd/Ctrl+K in the box opens its link field even in apps whose command menu takes the shortcut from editable text: the command menu now leaves it to any field inside `data-command-menu-shortcut="own"`. The box shows its placeholder again once a comment is sent.
+- a6ccc79: Comments & Review Kit: the comment box keeps drafts and takes images. `useReviewCommentDraft()` keeps a box's unsent text, mentions and images in the browser per thread, reply or edit, so a reload doesn't lose them. Give `ReviewCommentComposer` `images` and `onImagesChange` and it uploads pasted, dropped or picked images, up to five, and sends a comment that's only an image; a paste with text in it still pastes as text. Give the box the draft's `target` as `imageTarget`, so an image still uploading when the box moves to another draft isn't added to it. `create-review-comment` and `reply-review-comment` take an empty body when the comment keeps an image, and refuse one with neither as `empty_comment`. `update-review-comment` takes `attachments` to change an author's images, checked as a new comment's are; sent without `expectedRevision`, an image edit is refused as `revision_conflict` if the comment changes before it saves.
+- 88c2e4b: Include email verification status on signup analytics and record completed email verification.
+- 453ecb4: Workspace deploys now cache each app's build. An app whose source, built workspace-package outputs, lockfile, Node major, preset and build environment are unchanged restores its previous build output and function bundle instead of rebuilding. Cache problems always rebuild with a typed miss reason, never ship a partial restore, and `AGENT_NATIVE_DEPLOY_CACHE_VERIFY` rebuilds a sample of cached apps and fails on any output difference. Turn it off with `AGENT_NATIVE_DEPLOY_CACHE=false`.
+
+### Patch Changes
+
+- e04e57c: Give hand-written action queries the read rules `useActionQuery` applies. `useActionQueryCanFetch` says whether a read may start: never while the app's API is off, and, while the browser's saved results are still being tied to the signed-in user, only for a query already fetching or holding data. `runActionQueryRead` runs one read so a 401, 403 or 404 drops the rows it showed and the saved copy, and a success joins the saved results only for the binding active when it began. `useActionQuery` now uses both.
+- cdf52f4: Report unexpected late action failures separately from late outcome persistence errors, while avoiding false reports for expected action rejections.
+- a4a4f9e: Background tasks started with `agent-teams` now finish in Chat's task list once the agent reads their result, keep their name and description after a reload, and no longer repeat as separate status cards. The answers summary after guided questions is given once. An `@`-mentioned agent's reply shows as one message in its step instead of one row per streamed piece.
+- fd79105: Expose `assertIdentityColumnsRegistered(db)` from `@agent-native/core/org` so apps can test their migrated schema against the same identity policies used for email changes and offboarding.
+- aa0f567: Preserve allowlisted provider classifications in no-detail Builder gateway error diagnostics without capturing unknown provider codes.
+- 4ec7533: The npm README now includes the CLI telemetry notice and the section on private action results. Both had been added to a generated copy of the README that publishing overwrote, so they never appeared on npm.
+- 4a2b64d: Add `measureCpuMs` at `@agent-native/core/testing/cpu-time`: the CPU milliseconds the current thread spends running a function, for tests that need a performance budget. Unlike `Date.now()` or `performance.now()`, it does not count time a loaded machine spends on other work, so a correct run does not fail its budget on a busy CI runner.
+- dfe5aa0: Return a typed 409 instead of a 500 when the organization changes during a Builder credit check, and send explicit personal scope from the shared notice.
+- 31c3b35: Export `declaredLinkOrigin` from `@agent-native/core/server`, so an app can build an absolute link only on an origin it trusts. A request keeps its own origin only when the app declares it; otherwise the link uses the app's declared origin, so a forwarded host can't send it elsewhere.
+- b2d106b: Workspace deploy build cache ignores per-run GitHub Actions environment variables, so CI runs can reuse cached app builds.
+- 5d8c5a6: Let the workspace deploy build cache hit across commits for apps whose inputs did not change. When a workspace sets `AGENT_NATIVE_BUILD_ID` to a full commit SHA and the cache is on, each app is built with a build id derived from its own cache key instead, so an unchanged app restores byte-identical output. The commit is still stamped on Netlify responses as `x-agent-native-build-sha`, next to a new `x-agent-native-app-build-id` header that carries the app's baked id. The deploy writes the expected ids to `.netlify/agent-native-served-builds.json`, and `@agent-native/core/deploy/served-build` exports `checkServedAppBuild` to verify a live response against them. Any other `AGENT_NATIVE_BUILD_ID` value is baked and keyed as before. The client commit-SHA define still records the commit each app was built at, and every Netlify response carries `x-agent-native-app-build-id`, including deploys that name no full commit.
+- 232c492: Workspace deploy build cache names the environment variable that changed when an app misses.
+- 6e21c72: Workspace deploy build cache ignores the per-run GitHub artifact and systemd process variables, so a restored CI cache can hit.
+- 2a5ad45: Workspace deploy build cache ignores login-shell and terminal session variables (such as `MANPATH`, `INFOPATH`, `LESS*`, `TMUX*`, `XDG_RUNTIME_DIR`, and `__CF*`) and Markdown files at the workspace root, so a deploy loop started from different shells, or a docs-only commit, reuses cached app builds.
+- 3420968: Let `toDesktopOpenUrl` target the nightly desktop scheme and export `DESKTOP_DEEP_LINK_PROTOCOLS`.
+- 3420968: Support Design visual-edit launch destinations, safe local reference copies, and shared live-preview tunnel mappings with snapshot fallbacks.
+- 3420968: Export `isNonPublicHostname` from `@agent-native/core/shared/public-host` so browser-loaded URLs share one private-network hostname check.
+- d9515da: Scope settings change events to their owner.
+- Release all public npm packages with a patch version bump.
+- fd05133: Open embedded apps in Claude's side panel, give MCP hosts `read_view` and `navigate_view` tools on the open app view, and answer the RFC 9728 path-inserted OAuth metadata URL for apps mounted under a base path.
+- 59a97ba: Use a valid MCP caller location timezone for relative dates, with a UTC fallback.
+- 65eafd8: Let the MCP endpoint trust the local owner hint when an app runs under `agent-native dev`. The dev server serves the app from a worker behind the Vite proxy, so the request's `Host` port never matched the worker's own socket port and every local MCP call with `x-agent-native-owner-email` got a 401. The port check is now skipped for MCP requests when `NODE_ENV` is `development`; every other check (literal `127.0.0.1` Host, loopback peer and socket, no forwarded headers, same-origin) still applies, and production builds are unchanged.
+- 9af0433: Add the `notifications.usageLimitNotices` server config (env `AGENT_NATIVE_NOTIFICATIONS_USAGE_LIMIT_NOTICES`, default `true`). When `false`, usage-limit alerts are left out of the notifications inbox, its unread count, and bulk archiving.
+- 9cbe92b: `open_app` now embeds another workspace app mounted on the MCP server's origin, such as Mail opened from Dispatch, instead of returning a link. The caller signs a short, single-use handoff with the workspace `A2A_SECRET`, and the target app's embed start route exchanges it for its own embed ticket. Apps on another origin, or a workspace without `A2A_SECRET`, still get a link.
+- 7e17b65: Correct the documented redirect order for `/_agent-native/open` links in the `external-agents` skill and the external agents docs: a template's `resolveOpenPath` is tried before the `/<view>` fallback.
+- 9af0433: Add personal integration grants. `beginUserIntegrationGrant`, `completeUserIntegrationGrant`, `getUserIntegrationGrant`, `resolveUserIntegrationGrant` and `revokeUserIntegrationGrant` store one user's own provider authorization in the new `integration_user_grants` table, keyed to the signed-in account and active organization. The token bundle lives only in the encrypted vault, each new authorization starts a new generation so a stale callback cannot overwrite a newer one, and another user's grant reads as absent. Identity re-keying now covers the table's owner column.
+- d6b72f4: An open tab no longer falls behind when the change feed fills with other accounts' events. When a poll comes back at its 1,000-row limit with more changes waiting, the tab reads the next page at once instead of waiting its usual interval, for up to 20 more pages in a row while it's visible, and those pages no longer count as idle ones that slow its polling down. A collaborative document's own poll reads a backlog the same way.
+- cd02f94: Preserve upstream HTTP status when a provider error response cannot be saved as text.
+- 58b52d0: Provider API requests accept WebDAV `PROPFIND` and `REPORT` methods. A runtime created with `unsafeRequestPolicy: "single-attempt"` sends each non-GET/HEAD request at most once (no quota retries, no unsafe pagination) and advertises this as `requestCapabilities.singleAttemptUnsafeRequests`. Google service-account tokens honor the request's abort signal and timeout, never cache a cancelled exchange, and are bound to the selected workspace connection: an explicit `connectionId` whose credential is missing or revoked fails instead of falling back to another credential. Every provider request is now recorded in the per-app provider call census.
+- 3420968: Proxy reference-copy subresources through the SSRF-safe design bridge.
+- 79bc394: Refresh AI readiness after automatic Builder account setup succeeds.
+- 5e5c149: Add the exported `remix` Design skill, so `npx @agent-native/core skills add remix` installs it with the hosted Design connector.
+- 3069c20: Return a retryable service-unavailable status when a Builder OAuth refresh fails temporarily during readiness checks.
+- c7d628a: Keep `drizzle-orm` in one server chunk on Netlify, Vercel, Node and Amplify builds. Split across chunks that import each other in a cycle, its query builders crashed some apps at module load with "Class extends value undefined is not a constructor or null".
+- 9af0433: Add a user-only Slack install. `/_agent-native/integrations/slack/oauth/install?mode=user` requests read-only Slack user scopes with no bot scope, and the callback stores the returned user token as a personal integration grant instead of a bot installation. It is off by default: set `integrations.slackInternalTeamIds` (env `SLACK_INTERNAL_TEAM_IDS`) to the workspaces allowed to use it, or turn on `integrations.slackUserInstallBootstrap` (env `SLACK_USER_INSTALL_BOOTSTRAP`) for the first install while the workspace id is still unknown. The bot install path is unchanged.
+- 9af0433: Production client bundles no longer carry the Vite dev-server recovery script. `getThemeInitScript()` now gates it on a static `import.meta.env?.DEV` read that the bundler folds away, so apps stop shipping it to every visitor. Pages a dev server renders still inline it, and server rendering where core loads unbundled still works.
+- 5e5c149: Support repo-only remix workflows and specify clean-room implementation with exact behavior.
+- cd02f94: Reject binary responses when saving web-request and provider responses to text workspace files, allow empty provider responses, and preserve safe rate-limit details in save errors.
+- 77bf28a: The CLI starts npm and pnpm through a shell on Windows, where they are `.cmd` shims that Node will not start directly. `agent-native add` can inspect a package that isn't installed yet (it failed with `spawnSync npm ENOENT`), `add --apply` and `eject --apply` can run the install, and `agent-native create` from a local framework checkout (`AGENT_NATIVE_CREATE_USE_LOCAL_CORE=1`) can pack local packages again (it failed with `spawnSync npm.cmd EINVAL`).
+- 7b2d487: Netlify workspace deploys now honor `AGENT_NATIVE_ENABLE_KEEP_WARM`: they emit one scheduled function that keeps every app's server function warm, and `AGENT_NATIVE_KEEP_WARM_CONCURRENCY` sets how many instances each app keeps warm, so opening a quiet app no longer cold-starts every request of its first page load.
+- Updated dependencies [f152dfe]
+- Updated dependencies
+  - @agent-native/agentkit@0.229.0
+  - @agent-native/recap-cli@0.5.104
+
 ## 0.228.2
 
 ### Patch Changes
@@ -4080,625 +4977,5 @@
 - Updated dependencies [0566ce9]
   - @agent-native/recap-cli@0.5.24
   - @agent-native/toolkit@0.19.2
-
-## 0.176.3
-
-### Patch Changes
-
-- 453cb52: Accept Builder personal access tokens when saving credentials returned by account activation.
-- b734fd1: Let actions declare `endsTurn`, and unwrap a JSON-encoded tool argument on its container type.
-
-  `endsTurn` already stopped the agent loop for core's own `ask-question`, but
-  `defineAction` never exposed it, so a template action that puts a question or
-  form on screen could not say the turn was over. The loop asked the model for
-  another step and a completion guard scored the paused turn as a failure.
-
-  `coerceStringifiedJsonToolValues` also required a stringified argument's parsed
-  contents to fully validate before unwrapping it. A model that JSON-encoded an
-  array whose items were missing a property was told only "must be array" — never
-  the per-item defect — so it re-encoded the same payload until its retry budget
-  ran out.
-
-- 4d86bff: Update shared auth pages with per-app product previews and learn-more links.
-- aa826fc: Prevent optional Better Auth JWT response headers from breaking valid session checks.
-- f83b944: Add the /an Agent-Native app skill with Dispatch MCP and inline app workflows.
-- ab2d987: Offer the Builder.io models in the chat and prompt-box model pickers on the gateway lane, so an AI-enabled app in a Fusion preview or a Builder-credits deploy no longer needs a connect step before a model can be selected
-- 17740f6: Allow apps to configure their authenticated home route while defaulting every app to `/home`; set `homePath: "/"` to keep an app at the root.
-- e32b034: Allow workspace credential lookups to skip last-used recording for read-only readiness checks.
-- 8a151f8: Keep the hydrated auth client aligned with the cacheable SSR auth shell.
-- 2b38c4d: Fix Clips share loading and mobile viewport behavior.
-- 1fc5184: Add friendly automation schedules and webhook triggers.
-- ad860e5: Keep framework SSE connections alive through idle edge timeouts.
-- bbbac69: Keep pending Builder app reservations visible for 30 days.
-- dc10e35: Keep delegated objectives on their already-selected receiver's bounded local action surface without requiring an app-specific rollout flag.
-- 4b83a0d: Fix magic-link sign-in dropping the session after verify. Better Auth's `set-auth-token` is a signed `token.signature`, which is not the session table row. `getSession` now tries the unsigned token, decodes percent-encoded cookies before asking Better Auth, and persists that unsigned token as the framework session cookie.
-- Release all public npm packages with a patch version bump.
-- b67ffff: Dont include the template migrate-production script as something that can be auto-discovered by the actions framework
-- 2e531c9: Preserve verified artifact receipts across truncated tool results and interrupted-run recovery.
-- aa826fc: Keep the first-run onboarding surface available until its explicit completion succeeds.
-- b302bcf: Hold the root auth document until the auth routes finish mounting during a cold start.
-- 4deb8a1: Suppress synthetic signup identities that were reaching production analytics.
-  `isQaTestEmail` only matched plus-addressed `+qa-test-bot-…@`, so bare
-  `qa-test-bot-…@`, `an-e2e-probe-…@e2e.agent-native.test` and `e2e-…@example.com`
-  were tracked as real users. Matching now covers those shapes plus the RFC 2606
-  reserved TLDs, and stays narrow enough that ordinary addresses — including bare
-  `example.com` fixtures and plus-addresses — remain trackable.
-- 067307e: Improve desktop chat surfaces, terminal failure reporting, and scrollbar contrast.
-- 4deb8a1: Make hosted ask_app submissions retry-safe and return before the MCP transport deadline.
-- d8cd1c4: Make macOS Electron PTY spawning resilient to packaged helper paths and reliably clean up terminal processes.
-- 1355b35: Use direct Neon endpoints for serverless runtime database clients when the configured pooler stalls.
-- Updated dependencies [e74593d]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.1
-  - @agent-native/recap-cli@0.5.23
-
-## 0.176.2
-
-### Patch Changes
-
-- d7d12c0: Add owner-scoped app adoption metrics to the Dispatch admin.
-- 84c74f9: Keep synthetic beta E2E traffic out of analytics, prevent provider-key fallback, and preserve authenticated failure semantics across background runs.
-- ab839c1: Keep synthetic beta E2E credentials isolated to the test user's validated key.
-- 657658c: keep synthetic beta E2E OpenAI turns on the validated direct endpoint
-- 215308c: Enforce byte limits for response bodies without a readable stream.
-- 3de12aa: Bound Builder design-system status polling to one lightweight docs page.
-- 1350263: Use the canonical app URL for integration thread links.
-- b7e1cc9: Add chat-side revert controls for supported app history.
-- 443ce1a: Keep shared agent chat scrollers inside their flex boundaries.
-- 46abef1: Declare managed Google OAuth capability in app health contracts so deploy verification checks only apps that own the managed connection.
-- 790f15a: Keep side app surfaces from stealing the active chat while desktop terminal and app tabs are open.
-- e2a65ed: Allow trusted desktop hosts to add CLI launch arguments to PTY sessions.
-- d0d8721: fix: keep authentication email links on their canonical HTTPS origin
-- 7c26a81: Resume agent runs that end while an action input is still being prepared instead of reporting a completed turn.
-- 6be8173: Fix Nitro AWS Amplify SSR startup and preserve framework email runtime variables.
-- 383e1f6: Fix Builder desktop OAuth handoff and mounted preview auth routes.
-- 7836ff8: Keep recovery-card fork snapshots compact when chats contain uploaded attachments.
-- 2e03d60: Fix provider-aware model selection, shared Builder reconnect access, and provider tool limits.
-- d142c4f: Fix `mergeThreadDataForClientSave` pairing two structurally identical messages (same role/content/attachments, different ids) by whichever incoming entry a content fingerprint happened to hit first. A strong identity key (id/runId/turnId) now always wins over a fingerprint-only match, and a fingerprint tie is resolved deterministically by array position instead of silently keeping the first candidate — a wrong pairing could rewrite parent links onto the wrong message id.
-- 43f0da1: Read agent engine status from the current request instead of sharing stale serverless lookups across credential writes.
-- 1350263: Fix Google Drive Docs push authentication to use native channel tokens.
-- 3de12aa: Keep active assistant work grouped behind the work disclosure while a response is running.
-- 7d8e14d: Use build-time package evidence when detecting agent engines bundled into serverless functions.
-- b0c24e4: Invalidate stale in-flight agent engine status lookups after provider credential writes.
-- b0c24e4: Invalidate agent engine status lookups after every successful provider credential mutation.
-- 77ab9e9: Self-heal Better Auth JWKS keys orphaned by a `BETTER_AUTH_SECRET` rotation. The JWT plugin decrypts the persisted signing key on every `get-session`, so a rotated secret used to 500 every session check and sign the whole deployment out. The key is now verified against the live secret when that failure appears, stale rows are expired so a fresh key is minted, and the optional `set-auth-jwt` header is skipped (loudly) rather than failing the session response if recovery cannot help.
-- 28fd3ea: Keep a signed-in visitor from being stranded on the login form when the session
-  endpoint is briefly unreachable. The login document's probe read any non-ok
-  status, unparseable body, or failed fetch as "signed out" — the signed-out
-  answer is a 200 carrying `{ error }`, so those all mean the question went
-  unanswered — and nothing retried it.
-- Release all public npm packages with a patch version bump.
-- 9902c3b: Render the shared integrations catalog immediately while saved connections load.
-- ae94b70: Treat Netlify function bundles as having their inlined agent-engine packages when resolving runtime availability.
-- 786418b: Use Netlify's runtime site marker when detecting bundled agent-engine packages.
-- 0b8d452: Persist onboarding roles through Better Auth's user adapter.
-- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
-- 01d2112: Preserve typed HTTP status codes when formatting MCP connection errors.
-- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
-- 99609ee: Suppress synthetic signup identities that were reaching production analytics.
-  `isQaTestEmail` only matched plus-addressed `+qa-test-bot-…@`, so bare
-  `qa-test-bot-…@`, `an-e2e-probe-…@e2e.agent-native.test` and `e2e-…@example.com`
-  were tracked as real users. Matching now covers those shapes plus the RFC 2606
-  reserved TLDs, and stays narrow enough that ordinary addresses — including bare
-  `example.com` fixtures and plus-addresses — remain trackable.
-- b953ef6: Keep desktop chat tab creation aligned with the selected UI or CLI mode.
-- a1869cc: Render the shared authentication surface with hydratable React and reuse its marketing composition for SSR app entry pages.
-- 7c1565b: Register the workspace connection catalog action in Dispatch's server action surface.
-- b7e1cc9: Fail a `CONTEXT=production` release migration whose database URL is local or
-  unconnectable, instead of silently migrating a throwaway file. Netlify hands the
-  CLI a masked secret outside its own build infra, so the prebuilt deploy lane
-  applied the whole schema to a local database in the build container, logged
-  `Applied migration ...`, exited 0, and published green while the deployed
-  functions kept using a remote database that never received the schema. A masked
-  value is neither empty nor a `file:` URL, so a local-database check alone does
-  not see it — the guard now also requires a real URL scheme. Scoped to the
-  production context so the beta lane, which builds under branch-deploy against
-  masked secrets and is migrated by its production twin, is unaffected.
-- ed97046: Retry transient Builder design-system indexing gateway failures.
-- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
-- 050fffb: Make the shared skeleton loading shine more subtle.
-- 6d0d1d7: Soften the contrast of the shared skeleton loading shine.
-- 03711a6: Keep app launch loaders animated across remounts, randomize their labels, and smoothly resize the centered label.
-- 8c198b8: Add regression coverage for recovery card action spacing.
-- 75253cc: Support AWS Amplify Hosting with Nitro's `aws_amplify` deployment preset.
-- a120516: fix: suppress analytics for reserved signup canary addresses
-- 07452a5: Allow synthetic browser checks to verify a user-scoped engine when the deploy-selected engine is intentionally unavailable to synthetic traffic.
-- d0d8721: fix: use deployment email credentials for scheduled dashboard reports
-- 56beef0: Use the registered root callback for managed Google OAuth and fail closed when template OAuth code has no redirect URI.
-- ff39391: Prefetch internal route data and JavaScript for links entering the viewport by default.
-- Updated dependencies
-- Updated dependencies [349ce5c]
-- Updated dependencies [353f95a]
-- Updated dependencies [a1869cc]
-- Updated dependencies [f0fb6c5]
-- Updated dependencies [03711a6]
-  - @agent-native/recap-cli@0.5.22
-  - @agent-native/toolkit@0.19.0
-
-## 0.176.1
-
-### Patch Changes
-
-- 6621544: Emit `$ai_http_status` on `$ai_generation` events. A model call that streamed to completion reports 200; the call a run died in reports the provider status the engine named. A failure that carried no status omits the field rather than defaulting it, so a transport drop is never reported as a healthy call or an invented rejection.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.20
-  - @agent-native/toolkit@0.17.6
-
-## 0.176.0
-
-### Minor Changes
-
-- f445b44: Make the read-only source/search convergence budget configurable as `agent.sourceSweepToolCallThreshold` (env `AGENT_SOURCE_SWEEP_TOOL_CALL_THRESHOLD`), and raise its default from 12 to 24 tool calls per turn. Research-shaped apps that legitimately inspect many records were hitting the guard mid-task; a deployment can now tune the budget instead of living with a hardcoded constant.
-- f445b44: Add `agent.builtInEngines` so a deployment can choose which built-in agent engines are registered. Unset registers every built-in, as before; setting it (in `defineAppConfig()` or via `AGENT_BUILT_IN_ENGINES`) registers only the named ones, so the rest never appear in the model picker and never resolve by name. An unknown name is a configuration error rather than a silently ignored entry.
-
-### Patch Changes
-
-- 3d10cb0: Use Agent-Native branding in Drizzle migration docs and comments
-- 2ee0e37: Preserve a trailing slash in advertised agent-web page URLs. `normalizePagePath` stripped it from every page path, so a site whose canonical URLs carry a trailing slash had every sitemap entry, `llms.txt` link, and JSON-LD `url` pointing at a redirect instead of the page. Bare page paths are unchanged, and Markdown twin paths still drop the route's trailing slash (`/about/` → `/about.md`). JSON-LD breadcrumb items now follow the page's own URL shape.
-
-  Add an optional `localizeHref` to `BlockRenderContext`. Block fields such as a card `href` go straight to the router without passing through `renderMarkdown`, so a host that canonicalizes its URLs had no way to reach them.
-
-- e37c195: Expose Builder gateway credential availability to server consumers.
-- a29c7ef: Expose MCP connection setup in searchable standard Settings, with the canonical
-  `/mcp` URL and host-specific guidance shared with the connect page.
-- 55b7b6f: Ask for a user's role during shared first-run onboarding and persist the preference for personalization.
-- 5203369: Publish restored composer drafts to host affordances.
-- ca7360e: Clarify the email sign-in action and keep magic-link onboarding as the default entry view.
-- 04b27f9: Use custom app names and optional logos in social OG images while preserving Agent-Native branding for first-party templates.
-- 46e4ada: Refuse to save failed provider and web responses as durable workspace exports.
-- 841c741: Improve Design file conversion. The import paths now retain additional layout, transform, text, image, vector, gradient, opacity, and effect data. Unsupported constructs use the conversion fallbacks, and the import report records omissions and approximations.
-
-- 841c741: `fingerprintMedia` no longer imports `node:crypto`. It is re-exported from the `ingestion` barrel, so browser builds can load the converters. It now uses `@noble/hashes`, verified to produce the same SHA-256 digest.
-
-- 0705e7f: fix Builder OAuth callbacks for apps hosted on Builder Cloud origins
-- 9f31e60: fix password actions for framework sessions without a Better Auth session
-- 5f9ca21: Keep completed chat responses static when a new run starts and keep stopped-response actions available.
-- 0d69102: Fix Google Drive Docs push authentication to use native channel tokens.
-- 7abab10: Create or reuse a verified Builder account during first-run onboarding.
-- 6e59cdd: Keep Builder editing detection active after SPA navigation removes preview URL markers.
-- 313909c: Keep managed Drizzle app migrations separate from framework release migrations in generated and hosted projects.
-- 56f7bab: Wait for lazy MCP initialization before app-visible MCP actions read the shared manager.
-- Release all public npm packages with a patch version bump.
-- b8bc6bf: Show a readable error page when a workspace OAuth connection cannot start, instead of replacing the page with a raw JSON body
-- 5c66e51: Keep password authentication available when deployed apps do not configure an email provider, and document email delivery as optional but recommended.
-- 292a1ac: Preserve exact visible prompt text when hidden agent context is attached.
-- 387de2d: Stop telling readers their own provider key was rejected when it was not theirs
-
-  A 401 proves the credential a request carried was refused. It does not prove
-  whose credential it was, and the reader is often someone with no saved key to
-  fix — the rejected credential can be a workspace or deployment one they cannot
-  see. The copy named "the saved provider key" as the cause and sent everyone to
-  Settings, which is why one shared credential cost two days of chasing key
-  configuration.
-
-  The message now says only what the 401 proves, and the rejected-credential card
-  offers a retry alongside the setup flow. That retry used to be withheld because
-  it would "replay the same rejected credential and loop"; that stopped being true
-  once a 401 began fingerprinting the credential and skipping it for a backing-off
-  window, so the next attempt reaches for a different one or fails closed as
-  missing credentials. Previously this rendered a setup panel for a connection
-  already marked good, with no action available at all.
-
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-- d2b314b: Keep uploaded files and pasted text visible in chat history without importing new-deck references.
-- a3d0e47: Expose atomic user-scoped settings mutation alongside the existing read and write helpers.
-- 2dc4b25: Fix magic-link startup and Builder credit signup handoff.
-- d5ddd8c: Use connected Google profile names and avatars across shared identity surfaces.
-- 4f7f661: Export scope-aware Builder upload authorization checks from `@agent-native/core/server`.
-- 510eb32: Keep Slides agent generation context and chat history reliable across attachments, follow-ups, and queued sends.
-- 7d89861: Smooth out the skeleton loading animation. Tailwind's stock `animate-pulse`
-  swings opacity 1 → 0.5 and eases hard into both ends, and skeletons that mount
-  at different moments never line up — at that amplitude a screen of placeholders
-  strobes. The shared stylesheet now defines `--animate-pulse` as a calmer
-  1 → 0.72 breathe, honours `prefers-reduced-motion` globally, and the two
-  hand-rolled skeleton keyframes reuse it.
-- 0a0956d: Keep intentionally stopped chat runs from reappearing as missing final responses.
-- 709f807: Track Agent-Native auth, onboarding, activation, and sharing funnel events.
-- e714047: Keep chat response streams available during JSON checks and reject unexpected successful JSON responses explicitly.
-- Updated dependencies [ac1ecfc]
-- Updated dependencies [4776e61]
-- Updated dependencies
-- Updated dependencies [5a12f71]
-- Updated dependencies [d2b314b]
-- Updated dependencies [5c96078]
-  - @agent-native/toolkit@0.17.5
-  - @agent-native/recap-cli@0.5.19
-
-## 0.175.5
-
-### Patch Changes
-
-- 330eedf: restore markdown list markers and open durable chat streams while workers finish setup
-- c4f89b2: Handle coded Builder gateway internal errors consistently across streamed and HTTP responses.
-- 37d360e: Standardize Agent-Native branding in the migration runner documentation.
-- 3b19335: Use custom app names and optional logos in transactional emails while preserving Agent-Native branding for first-party templates.
-- Release all public npm packages with a patch version bump.
-- 24348cb: Prevent auth and password-reset fields from auto-focusing on initial load, avoiding an unexpected mobile keyboard.
-- bda7ef3: Improve shared-resource notification emails with sender context, a resource-name block, and a focused call to action.
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.18
-  - @agent-native/toolkit@0.17.4
-
-## 0.175.4
-
-### Patch Changes
-
-- 20be465: Keep ordinary cross-app todo requests in chat and make oversized provider tool names safe for A2A handoffs.
-- 9426034: Stop a rejected provider credential from re-breaking the first prompt on a fixed cadence
-
-  A 401 pins the rejected credential so the next lane serves everyone after it, but
-  two things kept unpinning it and making the next person's first prompt pay to
-  rediscover the same rejection:
-  - `ai-sdk-engine` cleared the auth-failure marker after every stream, error or
-    not, so one unrelated failure (a 500, an overload) re-admitted a credential a
-    401 had just pinned. Clearing asserts the credential works, so only a turn
-    that actually completed does it now.
-  - Both auth-failure markers released on a flat 15-minute TTL. The marker is
-    fingerprinted on the credential value, so a rotated credential never matched
-    the old marker anyway — the TTL only ever re-tested a credential that was
-    still wrong. Repeat failures on the same fingerprint now back off
-    exponentially from that base up to 24h, while a first, genuinely transient
-    401 still releases on the original TTL.
-
-- Release all public npm packages with a patch version bump.
-- db91905: Allow hosted deployments to resolve their Notion OAuth client credentials for signed-in users.
-- 5ef18e1: Let agents inspect successful public image responses from web-request as vision context.
-- 557e694: Polish the agent recovery card action spacing.
-- 318819b: Give the Dispatch workspace embed handshake a cold-boot connect budget so opening an app whose server is still starting no longer fails as unreachable. `McpClientManager` now accepts a `connectTimeoutMs` option, and the embed session mint spends up to 90s per attempt within a 95s total budget instead of the 5s interactive default, matching the dev gateway's own readiness wait.
-- Updated dependencies [db91905]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.3
-  - @agent-native/recap-cli@0.5.17
-
-## 0.175.3
-
-### Patch Changes
-
-- c30393d: Rework Chat's docs (Overview, Your First Feature, Developer Guide) into the same focused format used by the Calendar docs rework: a "Try it out now" card linking to the live chat.agent-native.com app, a What ships Comparison with explicit accent colors, and a Developer Guide quick start plus action inventory and customizing section. Also updates the ar-SA, de-DE, es-ES, fr-FR, hi-IN, ja-JP, ko-KR, pt-BR, zh-CN, and zh-TW locale translations of template-chat.mdx and template-chat-first-edits.mdx to match. template-chat-developers.mdx still has no locale mirrors at all — that gap is pre-existing and already tracked in the i18n coverage baseline.
-
-## 0.175.2
-
-### Patch Changes
-
-- 96d0181: Keep a same-origin Referer on validated embed responses so an embedded Dispatch can open workspace apps. Embed responses previously used `Referrer-Policy: no-referrer`, which stripped the Referer from every same-origin request the page made for the life of the document, so `create-workspace-app-embed-session` rejected Dispatch itself with "Workspace app sessions must be requested by Dispatch." Cross-origin referrers stay fully suppressed.
-- 462f53c: Preserve Builder OAuth state when Builder omits it from the callback query.
-- Release all public npm packages with a patch version bump.
-- 84ab540: Fix mouse-wheel zoom running at trackpad-pinch sensitivity in `usePinchZoom`.
-
-  A single wheel notch saturated the hook's ±50px delta clamp and landed on
-  `exp(0.5)`, so every detent multiplied zoom by ~1.65× regardless of how far the
-  wheel actually turned. Wheel and pinch now run through separate curves — a
-  notch is a 1.1× step, finger separation keeps the exponential — and
-  the device is latched per gesture rather than guessed per event, because macOS
-  ramps an accelerated wheel up from pinch-sized deltas.
-
-  Adds `@agent-native/core/client/zoom-gesture` exporting the shared
-  classification and curves (`resolveZoomGestureDevice`, `zoomFactorForWheelDelta`,
-  `clampZoomFactor`, `accumulateZoomFactor`) so canvases stop re-deriving them.
-
-  `preventDefault` on wheel and touch-pinch is now guarded by `event.cancelable`,
-  which stops the browser Intervention warning Chrome logs per event during a
-  fling.
-
-  Line- and page-mode wheel deltas are converted to pixels before the curve is
-  applied. The curve is calibrated in pixels, so a Firefox line-mode notch
-  (`deltaY: 3`) was being read as three pixels of travel and moved zoom by well
-  under a percent. Classification still reads the raw delta and its real mode —
-  normalising first would push a line tick into the trackpad band.
-
-- Updated dependencies [65a3b88]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.2
-  - @agent-native/recap-cli@0.5.16
-
-## 0.175.1
-
-### Patch Changes
-
-- 5a045bf: Fix file uploads for Builder connections made through OAuth. New connections
-  store only an OAuth grant, but the upload provider and the storage capability
-  gates still looked for a legacy `bpk-` private key, so uploads failed for every
-  newly connected user.
-
-  Builder OAuth now also requests `builder:assets:write`, the scope its
-  `/api/v1/upload/*` endpoints enforce, and the upload provider sends the OAuth
-  token when the request's owner has a grant — falling back to a private key only
-  when there is no grant at all.
-
-  Already-connected users must authorize Builder once more to pick up the new
-  scope.
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.15
-  - @agent-native/toolkit@0.17.1
-
-## 0.175.0
-
-### Minor Changes
-
-- da836e2: Use the hardened Run QuickJS evaluator for production sandboxed code execution.
-- cf473dc: Allow mention providers to show custom text or images with optional background
-  colors, or to omit leading media, while preserving the existing icon fallback.
-- 6c71a21: Add opt-in WebMCP producer and browser-session consumer support.
-
-### Patch Changes
-
-- 73ff8c5: Allow apps to configure approval requirements for individual MCP tools and require a fresh approval on every call when persistent approval is disabled.
-- Release all public npm packages with a patch version bump.
-- de5ba2d: Keep shared managed MCP OAuth clients from being overridden by stale personal secrets.
-- Updated dependencies
-- Updated dependencies [cf473dc]
-  - @agent-native/recap-cli@0.5.14
-  - @agent-native/toolkit@0.17.0
-
-## 0.174.2
-
-### Patch Changes
-
-- bb282b1: Removed the FAQ docs page and folded its content into What Is Agent-Native and the docs pages each answer actually belonged to (deployment, environment variables, writing agent instructions, templates, key concepts, syncing template changes).
-- a9aa623: Reset Google sign-in state when an Electron OAuth popup closes and keep Nitro dev startup errors behind the recovery page until the server is ready.
-- Release all public npm packages with a patch version bump.
-- 615c5d5: Skip `git init` when `create` scaffolds into a directory that is already inside a git repository, instead of only when the target directory itself is one. Discovery is delegated to git, so symlinked paths, filesystem boundaries, and `GIT_CEILING_DIRECTORIES` behave exactly as they do everywhere else.
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.13
-  - @agent-native/toolkit@0.16.16
-
-## 0.174.1
-
-### Patch Changes
-
-- 5e57bc6: fix fresh chats to use a configured provider instead of an unavailable deployment default
-- 7d90274: Preserve shared OAuth flow cookies across redirects.
-- 7d5cce0: Use the configured Google OAuth client for official Google Workspace MCP servers.
-- a63c4b3: Support Google Workspace MCP OAuth clients that use Google's fixed OAuth endpoints instead of MCP discovery.
-- Release all public npm packages with a patch version bump.
-- a026821: keep provider-auth recovery visible while an agent run is still active
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.12
-  - @agent-native/toolkit@0.16.15
-
-## 0.174.0
-
-### Minor Changes
-
-- b4c3864: Collapse the core-routes `mcpConnect*` options into one `mcp` object, and fix the MCP server name on multi-label hosts.
-
-  `createCoreRoutesPlugin({ mcp: { connect, serverName } })` replaces the four flat keys `disableMcpConnect`, `mcpConnectServerName`, `mcpConnectAppId`, and `mcpConnectAppName` — the same shape `AgentChatMcpOptions` already uses for the protocol mount. All four stay accepted for one minor; setting both forms to disagreeing values throws at plugin init rather than booting with a connect surface nobody chose.
-
-  The two identity keys are deprecated outright rather than carried over: `app.id` and `app.name` are declared config fields, so a per-surface option for them is a third spelling of one thing. Unset, they now resolve from config — the same value the runtime config report already read.
-
-  An explicit `serverName` is returned verbatim, prefix and all — it pins an id clients already hold in their config, which is why Plan publishes the bare `plan` rather than the derived `agent-native-plan`.
-
-  Fixes the server name on hosts with more than one leading label. `serverName` fell back to the first hostname label, and every beta deployment is `beta.<app>.agent-native.com`, so all of them advertised themselves as `agent-native-beta`. Clients key their MCP config by that name, so connecting a second beta app replaced the first. Identity now resolves from `app.id` / `app.template` / `app.slug` before the hostname, which covers every first-party template with no configuration.
-
-- b4c3864: Resolve the app's name, slug, and description once, through app config.
-
-  `server/app-name.ts` is removed. `getAppName()`, `getAppSlug()`, and `getAppDescription()` become `getAppConfig().app.name` / `.slug` / `.description`, and the first-party-template lookup they performed now runs over the resolved config, keyed on `app.packageName` (`npm_package_name`). It fills only what is still unset, so `APP_NAME` or a `defineAppConfig()` value always wins.
-
-  **`getAppConfig()` no longer touches the filesystem.** `getAppName()` read package.json from `process.cwd()` on every resolution path; the repo already treats that as a development-only fallback (`server/cookie-namespace.ts` uses one solely in its non-production branch). A deployment where `npm_package_name` does not reach the runtime should set `app.name` in `server/plugins/config.ts` or `APP_NAME`.
-
-  This removes a second resolver for a declared field: `getAppName()` read `process.env.APP_NAME` directly while `app.name` already declared that alias, so the two disagreed. `core-routes-plugin.ts` resolved the same app name both ways, thirty lines apart — the runtime config report got `undefined` for every first-party template while the MCP connect page got "Mail". Both now read one value.
-
-  `app.slug` and `app.description` are new fields with no env alias: the slug selects the per-app transactional email sender on agent-native.com, so a name the first-party template table already contains is its only source. `app.packageName` and `app.template` are deliberately still env-only — both are read as app-id fallbacks when matching stored workspace connection grants, and filling them from package.json would repoint those lookups.
-
-  A package.json that exists but cannot be read or parsed now throws and names the file, instead of being silently indistinguishable from having none — which previously branded the app "Agent-Native" and sent from the generic mailbox with nothing in the log.
-
-- b4c3864: Deprecate `createAgentChatPlugin({ model })` and `({ durableBackgroundRuns })` in favour of the declared `agent.*` config surface.
-
-  `agent.model` (`AGENT_MODEL`) was declared but no agent-chat path read it — every model resolution site read the plugin option directly, so the field was inert. It is now the layer beneath the option, resolved through one helper instead of eight raw reads.
-
-  Fixes two delegated-run gates (A2A and MCP) that tested `durableBackgroundRuns === true` on the raw option instead of calling `isAgentChatDurableBackgroundEnabled`. On Netlify, where durable background is default-on, a mount that did not pass the option was capping delegated turns at the 40s foreground chunk budget while running inside the 13-minute background function.
-
-- b4c3864: Move observability settings out of the settings table and into `defineAppConfig()`.
-
-  `observability` is now a declared config domain. The `observability-config` settings row is no longer read: nothing in core ever wrote it, so its only "UI" was a documented `putSetting(...)` snippet an app author pasted into their own code — which makes it deployment configuration, not a runtime preference. Deployments that wrote that row must move those values into `defineAppConfig({ observability: { … } })`; every field also has a deployment environment variable alias.
-
-  This also takes a database round-trip off the agent hot path. `getObservabilityConfig()` read the settings row on every instrumented run inside a bare `catch {}`, so a database outage was indistinguishable from "never configured" and silently served defaults.
-
-  `defineAppConfig()` now returns a Nitro plugin, so its canonical home is `server/plugins/config.ts` with `export default defineAppConfig({ … })` — the same shape as every other framework plugin. The config layer is still applied at module load, before any plugin reads it. Existing callers that ignore the return value are unaffected.
-
-  **Removed:** `ObservabilityConfig.exporters` and `ObservabilityExporterConfig`. Nothing ever read them — `observability/tracing.ts` states that core deliberately registers no OpenTelemetry provider or exporter — so the documented OTLP export never sent anything, and the docs recommended putting a backend bearer token into the settings table to configure it. Export now happens by registering a `TracerProvider` in the app, which keeps the credential in the app's own wiring and the vault.
-
-  **Removed:** `DEFAULT_OBSERVABILITY_CONFIG`. The schema's declared defaults are the single source now.
-
-### Patch Changes
-
-- d9e978f: Expose model-produced tool inputs to eval scorers so argument-level agent behavior can be verified.
-- 536e193: Compile oversized PostHog transcript bounding against ES2022 by walking the last user message instead of using `Array.findLast`.
-- Release all public npm packages with a patch version bump.
-- f22b29b: Validate OpenRouter keys before saving them and preserve actionable provider setup errors.
-- eae6742: Stop SQL-replayed provider authentication failures from self-continuing.
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.11
-  - @agent-native/toolkit@0.16.14
-
-## 0.173.1
-
-### Patch Changes
-
-- 1417ba5: Give UI and agents the parts of a `fail()` failure they were missing.
-
-  Action errors now carry `actionMessage`, the text the action wrote with no
-  `Action <name> failed:` framing, plus an `actionErrorMessage()` helper exported
-  from `@agent-native/core/client/hooks`. Templates render `error.message`
-  directly, so a refusal surfaced as "Action update-brand-kit failed: That name
-  is taken." The helper returns `undefined` when nothing authored a message (a
-  network drop, a proxy's HTML error page, a bare status line), so a UI cannot
-  mistake transport noise for copy.
-
-  Tool results now include the `errorCode` an action chose, as
-  `Error running get-meeting: No such meeting (errorCode: not_found)`, on both
-  the in-app agent loop and MCP. The model can branch on the code without parsing
-  prose. `fail()`'s default `action_failed` is omitted, since it says only "it
-  failed", which the word "Error" already said.
-
-- 191f4d3: Keep the Google account chooser when connecting a managed workspace connection and preselect the signed-in identity.
-- Release all public npm packages with a patch version bump.
-- a4b36e0: Stop billing cached prompt tokens twice, and normalize what `inputTokens` means
-  across every engine.
-
-  Providers disagree: OpenAI's `prompt_tokens` includes cached tokens, Anthropic's
-  `input_tokens` excludes them. The `usage` event never said which it carried, so
-  both conventions reached `calculateCost`, which charged `inputTokens` at the
-  full input rate and then added `cacheReadTokens` / `cacheWriteTokens` on top.
-  On a long cached conversation the cache is nearly the whole prompt, so a turn
-  that cost $0.0054 was reported as $0.0478 — and every `token_usage` row for an
-  OpenAI-family model was inflated the same way.
-  - The `usage` event now documents one convention: `inputTokens` is the whole
-    prompt and INCLUDES both cache counts, which are a slice of it rather than an
-    addition. This matches the AI SDK's own `inputTokens.total` / `noCache` /
-    `cacheRead` / `cacheWrite` normalization, and the Builder gateway.
-  - `anthropic-engine` was the only ENGINE reporting the exclusive form. It now
-    adds the cache counts back, which also fixes its prompt size: a fully cached
-    turn used to report ~3 input tokens instead of the real 42,438.
-  - `calculateCost` treats the three counts as a partition and prices each token
-    exactly once. Callers with no prompt caching pass zeroes and are unaffected.
-
-  The recap CLI carried all three conventions at once and now shares this one:
-  `parseClaudeUsage` adds Anthropic's cache counts back into the prompt,
-  `parseCodexUsage` no longer strips OpenAI's cached tokens out of it (it did that
-  to compensate for the old pricing formula, so keeping both would have swung the
-  error the other way), and `parseOpenAiCompatibleUsage` was already correct.
-
-- a4b36e0: Correct the GPT-5.6 pricing rates, which matched no published tier.
-
-  The `sol` / `terra` / `luna` entries carried input and output rates that appear
-  in neither column of OpenAI's table (luna was $1.00/$6.00 per MTok against a
-  real $0.20/$1.20), and set `cacheWrite: 0` on the belief that OpenAI does not
-  bill cache writes — it does, at above the full input rate. All three now track
-  the published short-context rates:
-
-  |       | input | cached | cache write | output |
-  | ----- | ----- | ------ | ----------- | ------ |
-  | sol   | $4.00 | $0.40  | $5.00       | $20.00 |
-  | terra | $2.00 | $0.20  | $2.50       | $12.00 |
-  | luna  | $0.20 | $0.02  | $0.25       | $1.20  |
-
-  Short context on purpose: each model has a long-context tier at roughly 2x, and
-  a usage row does not preserve the request's context size, so the tier cannot be
-  recovered at pricing time.
-
-  Together with the cached-token double-billing fix, a real 11-call run drops from
-  a reported $0.8524 to $0.0358 — 24x. Pricing that run's cache writes at the
-  input rate instead reproduces PostHog's independently derived $0.0328 to the
-  cent, which is what confirms the rates.
-
-- a4b36e0: Fix tool calls rendering without their output in PostHog LLM analytics.
-
-  Engine messages shipped verbatim as `$ai_input`, in a shape PostHog does not
-  read: `tool-call` / `tool-result` parts with camelCase ids, and tool results
-  carried inside a `user` message because `EngineMessage` has no `tool` role.
-  PostHog dumps raw JSON for shapes it does not recognize, so a tool call rendered
-  as an escaped blob with its result nowhere in sight. Messages now normalize to
-  the OpenAI/Anthropic conventions PostHog reads, and attachment bodies become a
-  marker naming the media type and size instead of inlining base64.
-  - `tool_calls[].id` now carries the id the model issued rather than our span id,
-    so a call and its result actually pair. Span id remains the fallback for
-    emitters that report no call id.
-  - The byte-ceiling rescue in `boundAiContent` keeps "the last user message",
-    which in engine shape was the last tool result — so the user's question was
-    dropped from every oversized generation. Normalizing first fixes it.
-  - A tool span with `captureToolResults` off now carries an explicit "withheld"
-    marker in `$ai_output_state` instead of omitting it, matching what the error
-    path already did. An absent output state reads as a tool that returned
-    nothing, and the tool did answer.
-
-- 7265794: Prevent background chat recovery from reporting completed runs as lost.
-- 1417ba5: Make `fail()` reach the caller, and stop retrying deterministic action failures.
-
-  `fail()` threw a bare `Error`, which the action HTTP route cannot distinguish
-  from a driver or upstream blowup. Every refusal written for a person became a
-  500 `"Internal server error"` with the real message dropped and an
-  error-tracking report filed. It now raises an `ActionContractError` with a
-  default 400, so the message, `errorCode`, and `details` survive the transport,
-  and it accepts an explicit `statusCode` for causes like 404 or 409. `fail()`
-  now lives beside that error in `action.ts` and is exported from
-  `@agent-native/core/action` as well as the package root.
-
-  `defaultActionQueryRetry` retried by exclusion, so every status nobody had
-  added to its deny list was retried three times. A `useActionQuery()` read
-  refused with 400, 404, or 409 cost four executions, and a 500 cost four
-  duplicate error reports. It now retries by exception: `429`, `502`, `503`, and
-  `504`, plus one retry for status-less network failures. A 500 is an action's
-  own unhandled throw, so it is treated as deterministic and surfaces on the
-  first response.
-
-- Updated dependencies
-- Updated dependencies [a4b36e0]
-  - @agent-native/recap-cli@0.5.10
-  - @agent-native/toolkit@0.16.13
-
-## 0.173.0
-
-### Minor Changes
-
-- 460080b: Give chat readers control over how much model reasoning is shown, and make
-  reasoning collapsible everywhere it appears.
-
-  Reasoning inside the "Worked for…" summary used to render as flat prose with no
-  disclosure of its own, so opening that summary dumped the full chain of thought
-  between the tool calls with no way to fold it back. It now keeps its own
-  "Thought for Xs" row, collapsible exactly like the tool calls it sits between,
-  and renders its markdown instead of showing `**source characters**` — OpenAI
-  reasoning summaries arrive pre-formatted.
-
-  A new browser-local preference picks between three modes, reachable from the
-  chat panel's ⋮ menu:
-  - **Expanded** — the previous behaviour: the live cell opens itself.
-  - **Collapsed** — the new default. The label and its timing stay visible, the
-    text is one click away, and a live turn no longer pushes the answer out of
-    the viewport.
-  - **Hidden** — no reasoning cells at all.
-
-  Hosts can pin the mode with the `thinkingDisplay` prop on `AgentSidebar`,
-  `AgentPanel`, `AgentChatSurface`, and `AssistantChat`; when pinned, the in-chat
-  control is not offered rather than left as a dead menu item. The preference is
-  presentation only — it never changes what the engine requests or what is
-  persisted, so switching back reveals the same text on the same turns.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 460080b: Send `$ai_generation` and `$ai_span` to PostHog stamped at the moment the operation ended, which is the convention it reads them by: its timeline derives an operation's start as `timestamp - $ai_latency`, so stamping the start drew every bar one full latency too early — model calls overlapped each other by a growing margin, a call's tool spans appeared underneath the _next_ call, and a 35s run rendered as 31.2s. The shift is applied inside the PostHog provider, so the shared event keeps the operation's start for Mixpanel, Amplitude, webhooks, and Agent-Native Analytics, which read the timestamp verbatim. Events with no `$ai_latency` — a trace, an exception — are unshifted.
-- Updated dependencies
-  - @agent-native/recap-cli@0.5.9
-  - @agent-native/toolkit@0.16.12
-
-## 0.172.10
-
-### Patch Changes
-
-- 200e63b: Make the harness-session generation migration idempotent on Postgres.
-
-## 0.172.9
-
-### Patch Changes
-
-- 36c79f9: Use the authenticated workspace app registry for hosted Dispatch app lists so inaccessible apps do not get an Open app action.
-
-## 0.172.8
-
-### Patch Changes
-
-- e248449: Emit the `signup` event once per real account creation, and stop emitting it for user rows that are not signups.
-
-  Better Auth runs its `user.create.after` hook on every `user` row insert, and the hook treated all of them as a person signing up. Two production paths create rows through `internalAdapter` outside any endpoint, where Better Auth's context — and therefore the request, the browser, and its `an_aid` / `an_ft` cookies — is `null`: `ensureCanonicalUserForLegacySession` (backfilling a canonical row for someone who signed up months ago) and `ensureGoogleAuthIdentity` (provisioning the canonical row during the Google callback). Both emitted an unattributable `signup` recorded as `referral_source: "direct"`, which is why ~94% of `better-auth` signups carried no `anonymous_id` and one person provisioned across sibling apps counted as a dozen acquisitions.
-
-  Google sign-in was also losing its real event: because `ensureGoogleAuthIdentity` writes the canonical row _before_ `createOAuthSession` runs, the `hasBetterAuthUserEmail` probe there concluded the person was an existing user and skipped the one emitter that carries the browser's anonymous id. Callers now pass the `isNewUser` answer they already hold, and the event carries the canonical Better Auth user id rather than the Google profile id, so it still joins to `referrer_user` in the virality panels.
-  - A row insert with no request behind it emits nothing at all.
-  - Emitted events carry `signup_origin` (`browser_signup` / `google_oauth` / `sso_jit`) so acquisitions are selectable from sibling-app provisioning.
-  - `referral_source: "direct"` is no longer fabricated when no browser context was present — "we never saw a visitor" and "a visitor arrived with no campaign" are now different values.
-  - The internal `x-agent-native-signup-attribution` handoff header is stripped from every inbound request instead of only being overwritten on email signup. It is unsigned and outranks the request cookie, so an inbound copy let any client write the `anonymous_id` and campaign onto someone else's signup row.
-  - The `webhook` tracking provider now sends `anonymousId`, which it silently dropped.
-
-  Signup counts will fall to the real number. The removed rows were duplicate and backfilled events, not lost users.
-
-## 0.172.7
-
-### Patch Changes
-
-- be8c373: Fix Analytics chat composer drafts to prefer the stable tab identity over a late-arriving thread identity, preventing typed text from disappearing when the draft scope changes.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -1,7 +1,8 @@
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import { NATIVE_EFFECT_BUILTIN_VERSIONS } from "@shared/native-effect-presets";
 import { hashEffectDefinition } from "@shared/native-effect-trust";
 import type { EffectDefinition, EffectInstance } from "@shared/native-effects";
-import { IconAlertTriangle } from "@tabler/icons-react";
 import {
   createContext,
   useContext,
@@ -10,9 +11,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
-import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 
 import {
   nativeCatalogPreviewKey,
@@ -159,33 +157,24 @@ export function NativeShaderCatalogPreviewProvider({
 
 export function NativeShaderCatalogPreview({
   definition,
-  className,
 }: {
   definition: EffectDefinition;
-  className?: string;
 }) {
-  const preview = useContext(PreviewContext).get(
-    nativeCatalogPreviewKey(definition),
-  );
-  return (
-    <div
-      aria-hidden="true"
-      data-native-shader-preview={nativeCatalogPreviewKey(definition)}
-      data-native-shader-preview-status={preview?.status ?? "pending"}
-      className={cn("relative overflow-hidden bg-muted", className)}
-    >
-      {preview?.status === "ready" ? (
-        <img src={preview.url} alt="" className="size-full object-cover" />
-      ) : preview?.status === "error" ? (
-        <div
-          className="flex size-full items-center justify-center text-muted-foreground"
-          data-native-shader-preview-error={preview.code}
-        >
-          <IconAlertTriangle className="size-4" />
-        </div>
-      ) : (
-        <Skeleton className="size-full rounded-none" />
-      )}
-    </div>
-  );
+  const key = nativeCatalogPreviewKey(definition);
+  const preview = useContext(PreviewContext).get(key);
+  const marks = {
+    "aria-hidden": true as const,
+    "data-native-shader-preview": key,
+    "data-native-shader-preview-status": preview?.status ?? "pending",
+  };
+  if (preview?.status === "ready")
+    return <img {...marks} src={preview.url} alt="" />;
+  if (preview?.status === "error")
+    return (
+      <ExclamationTriangleIcon
+        {...marks}
+        data-native-shader-preview-error={preview.code}
+      />
+    );
+  return <Skeleton {...marks} />;
 }

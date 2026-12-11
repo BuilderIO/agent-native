@@ -1,4 +1,5 @@
 import { defineAction, fail } from "@agent-native/core/action";
+import { navigationIntentSchema } from "@agent-native/core/application-state";
 import { z } from "zod";
 
 import {
@@ -44,11 +45,14 @@ export default defineAction({
       .describe(
         "Deprecated/internal zero-based slide index. Prefer slideNumber for user-visible slide references.",
       ),
+    intent: navigationIntentSchema,
   }),
   http: false,
   run: async (args) => {
     if (!args.view && !args.deckId) {
-      throw new Error("At least --view or --deckId is required.");
+      fail("At least --view or --deckId is required.", {
+        errorCode: "action_invalid_parameters",
+      });
     }
     if (
       args.view === "templates" &&

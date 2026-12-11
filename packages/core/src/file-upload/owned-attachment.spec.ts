@@ -221,6 +221,84 @@ describe("hydrateOwnedImageUrl", () => {
     expect(budget.remainingBytes).toBe(4);
   });
 
+  it("cancels the ownership provider check when the request aborts", async () => {
+    const controller = new AbortController();
+    let notifyOwnershipCheckStarted!: () => void;
+    const ownershipCheckStarted = new Promise<void>((resolve) => {
+      notifyOwnershipCheckStarted = resolve;
+    });
+    let ownershipSignal: AbortSignal | undefined;
+    findProviderMock.mockImplementation(
+      (_url: string, signal?: AbortSignal) =>
+        new Promise((resolve) => {
+          ownershipSignal = signal;
+          notifyOwnershipCheckStarted();
+          signal?.addEventListener("abort", () => resolve(null), {
+            once: true,
+          });
+        }),
+    );
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const pending = hydrateOwnedImageUrl(
+      "https://storage.example/image.png",
+      "image/png",
+      undefined,
+      controller.signal,
+    );
+    await ownershipCheckStarted;
+    controller.abort();
+
+    await expect(pending).resolves.toEqual({
+      kind: "failed",
+      code: "request-time-limit",
+    });
+    expect(ownershipSignal?.aborted).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("cancels a body reader when its signal aborts before listener registration", async () => {
+    const controller = new AbortController();
+    const cancelReader = vi.fn(async () => {});
+    const releaseReader = vi.fn();
+    const body = {
+      cancel: vi.fn(async () => {}),
+      getReader: () => {
+        controller.abort();
+        return {
+          cancel: cancelReader,
+          read: vi.fn(),
+          releaseLock: releaseReader,
+        };
+      },
+    };
+    findProviderMock.mockResolvedValue({ id: "owned-storage" });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          ({
+            ok: true,
+            status: 200,
+            headers: new Headers(),
+            body,
+          }) as unknown as Response,
+      ),
+    );
+
+    await expect(
+      hydrateOwnedImageUrl(
+        "https://storage.example/image.png",
+        "image/png",
+        undefined,
+        controller.signal,
+      ),
+    ).resolves.toEqual({ kind: "failed", code: "request-time-limit" });
+    expect(cancelReader).toHaveBeenCalledOnce();
+    expect(releaseReader).toHaveBeenCalledOnce();
+  });
+
   it("uses one absolute deadline across successive image reads", async () => {
     vi.useFakeTimers();
     findProviderMock.mockResolvedValue({ id: "owned-storage" });

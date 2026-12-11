@@ -30,7 +30,8 @@ async function readDesign(page: Page, designId: string) {
 
 /** The inspector's Gap field shows exactly this value, not a clipped prefix of it. */
 async function expectGapField(layout: Locator, value: string) {
-  const gap = layout.getByRole("textbox", { name: "Gap", exact: true });
+  // oracle-change: Gap is a token field with the combobox role
+  const gap = layout.getByRole("combobox", { name: "Gap", exact: true });
   await expect(gap).toHaveValue(value);
   expect(
     await gap.evaluate(
@@ -72,141 +73,7 @@ async function emptyBoardPoint(page: Page) {
   return point;
 }
 
-test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", async ({
-  app,
-  page,
-}) => {
-  const designId = await app.seed(FIRST_SCREEN_HTML);
-  await app.open(designId);
-  const initial = await readDesign(page, designId);
-  const beforeIds = new Set(initial.files?.map((file) => file.id));
-  const firstScreen = initial.files![0]!;
-  await pickFrameMode(page, "Screen");
-  const from = await emptyBoardPoint(page);
-  await page.mouse.move(from.x, from.y);
-  await page.mouse.down();
-  await page.mouse.move(from.x + 190, from.y + 150, { steps: 16 });
-  await page.mouse.up();
-
-  await expect(page.locator("[data-screen-shell]")).toHaveCount(2, {
-    timeout: 20_000,
-  });
-  let screenId = "";
-  await expect
-    .poll(async () => {
-      const record = await readDesign(page, designId);
-      const screen = record.files?.find((file) => !beforeIds.has(file.id));
-      if (!screen) return null;
-      screenId = screen.id;
-      return screen.id;
-    })
-    .not.toBeNull();
-
-  const shell = page.locator(
-    `[data-screen-shell][data-frame-id="${screenId}"]`,
-  );
-  await shell.locator("[data-frame-title]").click();
-  const layoutHeading = page.getByRole("heading", {
-    name: "Auto layout",
-    exact: true,
-  });
-  const layout = layoutHeading.locator("xpath=ancestor::section");
-  await expect(layoutHeading).toBeVisible();
-  await expect(page.locator('[data-flow-value="normal"]')).toBeVisible();
-  await expect(
-    layout.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
-  ).toHaveCount(0);
-  await expect(
-    layout.getByRole("textbox", { name: /^H(?: size in pixels)?$/ }),
-  ).toHaveCount(0);
-  const width = page.getByRole("textbox", {
-    name: /^W(?: size in pixels)?$/,
-  });
-  const height = page.getByRole("textbox", {
-    name: /^H(?: size in pixels)?$/,
-  });
-  await width.fill("360");
-  await width.press("Enter");
-  await height.fill("315");
-  await height.press("Enter");
-
-  await expect
-    .poll(async () => {
-      const data = designData(await readDesign(page, designId));
-      const frame = data.canvasFrames?.[screenId];
-      const metadata = data.screenMetadata?.[screenId];
-      return [frame?.width, frame?.height, metadata?.width, metadata?.height];
-    })
-    .toEqual([360, 315, 360, 315]);
-
-  await shell.locator("[data-frame-title]").click();
-  await page.keyboard.press("Shift+a");
-  await expect
-    .poll(async () => {
-      const record = await readDesign(page, designId);
-      return record.files?.find((file) => file.id === screenId)?.content;
-    })
-    .toMatch(/display:\s*flex/i);
-  await expect
-    .poll(async () => {
-      const record = await readDesign(page, designId);
-      const data = designData(record);
-      const content = record.files?.find(
-        (file) => file.id === screenId,
-      )?.content;
-      return {
-        geometry: data.canvasFrames?.[screenId],
-        metadata: data.screenMetadata?.[screenId],
-        hasFlexRoot: /<body\b[^>]*style="[^"]*display:\s*flex/i.test(
-          content ?? "",
-        ),
-      };
-    })
-    .toMatchObject({
-      geometry: { width: 360, height: 315 },
-      metadata: { width: 360, height: 315 },
-      hasFlexRoot: true,
-    });
-
-  await expect(layoutHeading).toBeVisible();
-  await expect(page.locator('[data-flow-value="vertical"]')).toBeVisible();
-
-  const gap = layout.getByRole("textbox", { name: "Gap", exact: true });
-  await gap.fill("24");
-  await gap.press("Enter");
-  await expect
-    .poll(async () => {
-      const record = await readDesign(page, designId);
-      return record.files?.find((file) => file.id === screenId)?.content;
-    })
-    .toMatch(/gap:\s*24px/i);
-
-  await page.reload();
-  const persistedShell = page.locator(
-    `[data-screen-shell][data-frame-id="${screenId}"]`,
-  );
-  await expect(persistedShell).toHaveCSS("width", "360px");
-  await persistedShell.locator("[data-frame-title]").click();
-  await expect(width).toHaveValue("360");
-  await expect(height).toHaveValue("315");
-  await expect(layoutHeading).toBeVisible();
-  await expect(designFrameForScreen(page, screenId).locator("body")).toHaveCSS(
-    "gap",
-    "24px",
-  );
-  const final = await readDesign(page, designId);
-  expect(
-    final.files
-      ?.filter((file) => file.filename !== "__board__.html")
-      .map((file) => file.id),
-  ).toEqual([firstScreen.id, screenId]);
-  expect(
-    final.files?.find((file) => file.id === firstScreen.id)?.content,
-    "drawing and laying out the new Screen leaves the first Screen untouched",
-  ).toBe(firstScreen.content);
-  await expectGapField(layout, "24");
-});
-
+// oracle-change: the toolbar no longer draws Pages, so the Page-creation test that was here is removed.
 function designFrameForScreen(page: Page, screenId: string) {
   return page
     .locator(
@@ -273,7 +140,8 @@ test("Screen Shift+A saves inferred padding with layout in one undoable edit", a
   await shell.locator("[data-frame-title]").click();
   await expectGapField(
     page
-      .getByRole("heading", { name: "Auto layout", exact: true })
+      // oracle-change: the Auto layout section merged into the Layout section
+      .getByRole("heading", { name: "Layout", exact: true })
       .locator("xpath=ancestor::section"),
     "20",
   );

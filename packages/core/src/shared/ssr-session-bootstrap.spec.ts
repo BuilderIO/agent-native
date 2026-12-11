@@ -252,4 +252,16 @@ describe("hasSessionHint", () => {
   it("is false where there is no document", () => {
     expect(hasSessionHint()).toBe(false);
   });
+
+  it("is false in a sandboxed frame that may not read cookies", () => {
+    vi.stubGlobal("document", {
+      get cookie(): string {
+        throw new DOMException(
+          "The document is sandboxed and lacks the allow-same-origin flag.",
+          "SecurityError",
+        );
+      },
+    });
+    expect(hasSessionHint()).toBe(false);
+  });
 });

@@ -32,7 +32,7 @@ import {
   useState,
 } from "react";
 
-import { Skeleton } from "../../../ui/skeleton.js";
+import { Skeleton } from "../../agentkit/react/controls.js";
 import {
   SESSION_REPLAY_BLOCK_PROPS,
   SESSION_REPLAY_MASK_PROPS,
@@ -853,23 +853,19 @@ function buildHostContext(app: AgentMcpAppPayload, maxHeight: number) {
     },
     styles: {
       variables: {
-        "--color-background-primary": hslVar(cssVar("--background")),
-        "--color-background-secondary": hslVar(cssVar("--muted")),
-        "--color-text-primary": hslVar(cssVar("--foreground")),
-        "--color-text-secondary": hslVar(cssVar("--muted-foreground")),
-        "--color-border-primary": hslVar(cssVar("--border")),
+        "--color-background-primary": cssVar("--surface-canvas") || undefined,
+        "--color-background-secondary": cssVar("--surface-sunken") || undefined,
+        "--color-text-primary": cssVar("--fg-default") || undefined,
+        "--color-text-secondary": cssVar("--fg-muted") || undefined,
+        "--color-border-primary": cssVar("--line-default") || undefined,
         "--font-sans": cssVar("--font-sans") || "ui-sans-serif, system-ui",
         "--font-mono":
           cssVar("--font-mono") ||
           "ui-monospace, SFMono-Regular, Menlo, monospace",
-        "--border-radius-md": cssVar("--radius") || "8px",
+        "--border-radius-md": cssVar("--shape-panel") || undefined,
       },
     },
   };
-}
-
-function hslVar(value: string): string | undefined {
-  return value ? `hsl(${value})` : undefined;
 }
 
 function normalizeSameServerToolName(

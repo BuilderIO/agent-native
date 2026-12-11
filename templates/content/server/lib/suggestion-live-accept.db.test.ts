@@ -108,6 +108,7 @@ let createSuggestion: typeof import("@agent-native/core/review/suggestions/actio
 let createProposal: typeof import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal").default;
 let decideSuggestion: typeof import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion").default;
 let decideProposal: typeof import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal").default;
+let reopenSuggestion: typeof import("@agent-native/core/review/suggestions/actions/reopen-resource-suggestion").default;
 const previousSyncEventsEnabled =
   process.env.AGENT_NATIVE_SYNC_EVENTS_ENABLE_IN_TESTS;
 
@@ -149,6 +150,9 @@ beforeAll(async () => {
   decideProposal = (
     await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal")
   ).default;
+  reopenSuggestion = (
+    await import("@agent-native/core/review/suggestions/actions/reopen-resource-suggestion")
+  ).default;
   const plugin = (await import("../plugins/db.js")).default;
   await plugin(undefined as never);
   await (await import("../plugins/suggested-edits.js")).default();
@@ -186,21 +190,22 @@ const page = [
   "A closing paragraph sits here.",
 ].join("\n");
 
-async function insertPage(markdown: string) {
+async function insertPage(
+  markdown: string,
+  content = canonicalizeNfm(markdown),
+) {
   sequence += 1;
   const id = `live-accept-${sequence}`;
   const now = new Date().toISOString();
-  await getDb()
-    .insert(schema.documents)
-    .values({
-      id,
-      title: "Live page",
-      content: canonicalizeNfm(markdown),
-      ownerEmail,
-      bodyRevision: 1,
-      createdAt: now,
-      updatedAt: now,
-    });
+  await getDb().insert(schema.documents).values({
+    id,
+    title: "Live page",
+    content,
+    ownerEmail,
+    bodyRevision: 1,
+    createdAt: now,
+    updatedAt: now,
+  });
   return id;
 }
 
@@ -298,6 +303,31 @@ function decide(
   );
 }
 
+function reopen(suggestion: ResourceSuggestion, idempotencyKey?: string) {
+  return reopenSuggestion.run(
+    {
+      id: suggestion.id,
+      idempotencyKey: idempotencyKey ?? `reopen-${suggestion.id}`,
+    },
+    ctx,
+  );
+}
+
+async function editSince(documentId: string, find: string, replace: string) {
+  sequence += 1;
+  await editDocumentAction.run(
+    {
+      id: documentId,
+      baseRevision: (await getDocumentAction.run({ id: documentId }, ctx))
+        .revision,
+      idempotencyKey: `edit-since-${sequence}`,
+      find,
+      replace,
+    },
+    ctx,
+  );
+}
+
 function ownerIt(name: string, run: () => Promise<void>) {
   it(name, () => runWithRequestContext({ userEmail: ownerEmail }, run));
 }
@@ -362,12 +392,13 @@ async function proposeSplitEdit(
 /** Accepts every piece of an agent's edit in one decision. */
 async function acceptWhole(
   proposed: Awaited<ReturnType<typeof proposeSplitEdit>>,
+  idempotencyKey = `decide-${proposed.proposal.id}`,
 ) {
   await decideProposal.run(
     {
       proposalId: proposed.proposal.id,
       decision: "accepted",
-      idempotencyKey: `decide-${proposed.proposal.id}`,
+      idempotencyKey,
       members: proposed.suggestions.map((suggestion) => ({
         id: suggestion.id,
         observedRevision: suggestion.revision,
@@ -660,6 +691,224 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
     expect((await stored(documentId)).content).toBe(after.text);
   });
 
+  describe("a member that joined its proposal after some of it was accepted", () => {
+    const pages = {
+      "one paragraph each":
+        "# Town\n\nThe coastal town wakes early.\n\nGulls circle overhead.\n\nBoats leave at dawn.",
+      "one paragraph":
+        "# Town\n\nThe coastal town wakes early as gulls circle overhead and boats leave at dawn.",
+    };
+    const edits = [
+      ["coastal", "seaside"],
+      ["early", "slowly"],
+      ["dawn", "sunrise"],
+    ] as const;
+
+    function operationsFor(markdown: string, find: string, replace: string) {
+      const operations = markdownSuggestionOperationsForFindReplace({
+        before: markdown,
+        find,
+        replace,
+        start: markdown.indexOf(find),
+      });
+      expect(operations).toHaveLength(1);
+      return operations;
+    }
+
+    function memberFor(suggestions: ResourceSuggestion[], find: string) {
+      const member = suggestions.find(({ summary }) =>
+        summary.startsWith(`${find} to `),
+      );
+      if (!member) throw new Error(`No member changes ${find}`);
+      return member;
+    }
+
+    async function proposeLateMember(documentId: string) {
+      const document = await getDocumentAction.run({ id: documentId }, ctx);
+      sequence += 1;
+      const created = await createProposal.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind,
+          baseRevision: document.revision,
+          summary: "Town edits",
+          idempotencyKey: `live-accept-late-${sequence}`,
+          suggestions: edits.map(([find, replace]) => ({
+            summary: `${find} to ${replace}`,
+            operations: operationsFor(document.content, find, replace),
+          })),
+        },
+        ctx,
+      );
+      await decide(memberFor(created.suggestions, "coastal"), "accepted");
+      const later = await getDocumentAction.run({ id: documentId }, ctx);
+      sequence += 1;
+      const added = await createProposal.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind,
+          baseRevision: later.revision,
+          summary: "Town edits",
+          idempotencyKey: `live-accept-late-${sequence}`,
+          proposalId: created.proposal.id,
+          suggestions: [
+            {
+              summary: "circle to wheel",
+              operations: operationsFor(later.content, "circle", "wheel"),
+            },
+          ],
+        },
+        ctx,
+      );
+      const wheel = memberFor(added.suggestions, "circle");
+      expect(wheel.proposalId).toBe(created.proposal.id);
+      return {
+        proposalId: created.proposal.id,
+        slowly: memberFor(created.suggestions, "early"),
+        sunrise: memberFor(created.suggestions, "dawn"),
+        wheel,
+      };
+    }
+
+    const accepted = (markdown: string) =>
+      canonicalizeNfm(
+        [...edits, ["circle", "wheel"] as const].reduce(
+          (text, [find, replace]) => text.replace(find, replace),
+          markdown,
+        ),
+      );
+
+    for (const [shape, markdown] of Object.entries(pages)) {
+      for (const order of ["late member last", "late member first"] as const)
+        ownerIt(`accepts the rest with it, ${order}, on ${shape}`, async () => {
+          const documentId = await seedPage(markdown);
+          const { proposalId, slowly, sunrise, wheel } =
+            await proposeLateMember(documentId);
+          const members =
+            order === "late member last"
+              ? [slowly, sunrise, wheel]
+              : [wheel, slowly, sunrise];
+
+          const result = await decideProposal.run(
+            {
+              proposalId,
+              decision: "accepted",
+              idempotencyKey: `decide-late-${documentId}`,
+              members: members.map((member) => ({
+                id: member.id,
+                observedRevision: member.revision,
+                observedBase: member.baseRevision,
+              })),
+            },
+            ctx,
+          );
+
+          expect(result.suggestions.map(({ status }) => status)).toEqual([
+            "accepted",
+            "accepted",
+            "accepted",
+          ]);
+          expect((await liveCopy(documentId)).text).toBe(accepted(markdown));
+          expect((await stored(documentId)).content).toBe(accepted(markdown));
+        });
+
+      ownerIt(`accepts it alone once the rest is, on ${shape}`, async () => {
+        const documentId = await seedPage(markdown);
+        const { slowly, sunrise, wheel } = await proposeLateMember(documentId);
+        await decide(slowly, "accepted");
+        await decide(sunrise, "accepted");
+
+        await expect(decide(wheel, "accepted")).resolves.toMatchObject({
+          suggestion: { status: "accepted" },
+        });
+        expect((await liveCopy(documentId)).text).toBe(accepted(markdown));
+      });
+    }
+
+    async function suggestLateMemberAsAgent(documentId: string) {
+      const { getSuggestion } = await import("@agent-native/core/review");
+      const suggestDocumentEdit = (
+        await import("../../actions/suggest-document-edit.js")
+      ).default;
+      const save = async (
+        find: string,
+        replace: string,
+        proposalId?: string,
+      ) => {
+        sequence += 1;
+        const saved = (await suggestDocumentEdit.run(
+          {
+            id: documentId,
+            find,
+            replace,
+            summary: "Town edits",
+            idempotencyKey: `live-accept-agent-${sequence}`,
+            ...(proposalId ? { proposalId } : {}),
+          },
+          ctx,
+        )) as { suggestionId: string; proposalId: string };
+        const suggestion = await getSuggestion(saved.suggestionId);
+        if (!suggestion) throw new Error(`No suggestion ${saved.suggestionId}`);
+        return suggestion;
+      };
+      const seaside = await save("coastal", "seaside");
+      const { proposalId } = seaside;
+      if (!proposalId) throw new Error("The first edit has no proposal");
+      const slowly = await save("wakes early", "wakes slowly", proposalId);
+      const sunrise = await save("at dawn", "at sunrise", proposalId);
+      await decide(seaside, "accepted");
+      const wheel = await save("circle", "wheel", proposalId);
+      expect(wheel.baseRevision).not.toBe(slowly.baseRevision);
+      return { proposalId, slowly, sunrise, wheel };
+    }
+
+    for (const [writer, body] of [
+      ["live copy", "canonical"],
+      ["legacy writer", "canonical"],
+      ["legacy writer", "as written"],
+    ] as const)
+      ownerIt(
+        `accepts the rest with it as an agent saved them, through the ${writer}, on a body stored ${body}`,
+        async () => {
+          const markdown = pages["one paragraph each"];
+          const documentId =
+            writer === "live copy"
+              ? await seedPage(markdown)
+              : await insertPage(
+                  markdown,
+                  body === "as written" ? markdown : undefined,
+                );
+          const { proposalId, slowly, sunrise, wheel } =
+            await suggestLateMemberAsAgent(documentId);
+
+          const result = await decideProposal.run(
+            {
+              proposalId,
+              decision: "accepted",
+              idempotencyKey: `decide-late-agent-${documentId}`,
+              members: [slowly, sunrise, wheel].map((member) => ({
+                id: member.id,
+                observedRevision: member.revision,
+                observedBase: member.baseRevision,
+              })),
+            },
+            ctx,
+          );
+
+          expect(result.suggestions.map(({ status }) => status)).toEqual([
+            "accepted",
+            "accepted",
+            "accepted",
+          ]);
+          expect(canonicalizeNfm((await stored(documentId)).content)).toBe(
+            accepted(markdown),
+          );
+        },
+      );
+  });
+
   /**
    * A proposal of a whole-page member and a ranged one, in `order`. With
    * `changedText`, the whole-page member names the whole page as its change.
@@ -825,6 +1074,10 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
       };
       await getDb().insert(schema.documentComments).values(comment);
       const { commentThreadDigest } = await import("./comment-ai.js");
+      const { copyDocumentComments } =
+        await import("./document-comment-mirror.js");
+      const { commentCopyDifferences } =
+        await import("./document-comment-mirror.test-fixture.js");
       const requestId = `ai-request-${documentId}`;
       await getDb()
         .insert(schema.commentAiRequests)
@@ -849,6 +1102,7 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         commentAiRequestId: requestId,
         sourceThreadId: comment.threadId,
       });
+      await copyDocumentComments(documentId);
       await decide(suggestion, "accepted");
 
       const after = commentAnchorText((await stored(documentId)).content);
@@ -858,6 +1112,7 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         .where(eq(schema.documentComments.id, comment.id));
       expect(anchored!.quotedText).toBe("opens");
       expect(anchored!.anchorStartOffset).toBe(after.indexOf("opens"));
+      expect(await commentCopyDifferences(documentId)).toEqual([]);
     },
   );
 });
@@ -967,4 +1222,111 @@ describe("accepting a suggestion on a Page its legacy writer still writes", () =
     expect((await stored(documentId)).content).toBe(expected);
     expect(await browsersBody(documentId)).toBe(expected);
   });
+});
+
+describe("undoing an accepted suggestion", () => {
+  for (const writer of ["live copy", "legacy writer"] as const) {
+    const pageFor = (markdown: string) =>
+      writer === "live copy" ? seedPage(markdown) : insertPage(markdown);
+
+    ownerIt(
+      `puts its words back through the ${writer}, keeps a later edit, and can accept it again`,
+      async () => {
+        const documentId = await pageFor(page);
+        const suggestion = await suggest(documentId, "sets the scene", "opens");
+        await decide(suggestion, "accepted");
+        await editSince(documentId, "A closing paragraph", "A final paragraph");
+
+        const reopened = (await reopen(suggestion)).suggestion;
+        expect(reopened).toMatchObject({
+          status: "pending",
+          revision: suggestion.revision + 1,
+        });
+        const restored = canonicalizeNfm(
+          page.replace("A closing paragraph", "A final paragraph"),
+        );
+        expect((await stored(documentId)).content).toBe(restored);
+        const browsers = await browsersBody(documentId);
+        expect(browsers).toContain("sets the scene");
+        expect(browsers).not.toContain("opens");
+
+        const revision = (await stored(documentId)).bodyRevision;
+        expect((await reopen(suggestion)).suggestion.status).toBe("pending");
+        expect((await stored(documentId)).bodyRevision).toBe(revision);
+
+        await expect(decide(suggestion, "accepted")).rejects.toMatchObject({
+          errorCode: "suggestion_conflict",
+        });
+        expect(
+          (
+            await decide(reopened, "accepted", {
+              idempotencyKey: `accept-again-${suggestion.id}`,
+            })
+          ).suggestion.status,
+        ).toBe("accepted");
+        expect((await stored(documentId)).content).toBe(
+          canonicalizeNfm(
+            page
+              .replace("sets the scene", "opens")
+              .replace("A closing paragraph", "A final paragraph"),
+          ),
+        );
+        expect(
+          (await reopen(suggestion, `reopen-again-${suggestion.id}`)).suggestion
+            .status,
+        ).toBe("pending");
+        expect((await stored(documentId)).content).toBe(restored);
+      },
+    );
+
+    ownerIt(
+      `keeps it accepted through the ${writer} when its words were edited since`,
+      async () => {
+        const documentId = await pageFor(page);
+        const suggestion = await suggest(documentId, "sets the scene", "opens");
+        await decide(suggestion, "accepted");
+        await editSince(documentId, "opens", "begins");
+        const edited = await stored(documentId);
+
+        await expect(reopen(suggestion)).rejects.toMatchObject({
+          errorCode: "suggestion_stale",
+        });
+        expect(await stored(documentId)).toMatchObject({
+          content: edited.content,
+          bodyRevision: edited.bodyRevision,
+        });
+        const { getSuggestion } = await import("@agent-native/core/review");
+        expect((await getSuggestion(suggestion.id))?.status).toBe("accepted");
+      },
+    );
+
+    ownerIt(
+      `undoes an agent's edit piece by piece, last first, through the ${writer}, and accepts it whole again`,
+      async () => {
+        const documentId = await pageFor(listPage);
+        const original = (await stored(documentId)).content;
+        const proposed = await proposeSplitEdit(documentId, listEdits[0]);
+        await acceptWhole(proposed);
+        const accepted = (await stored(documentId)).content;
+        expect(accepted).not.toBe(original);
+
+        const reopened: ResourceSuggestion[] = [];
+        for (const piece of [...proposed.suggestions].reverse()) {
+          const { suggestion } = await reopen(piece);
+          expect(suggestion).toMatchObject({
+            status: "pending",
+            revision: piece.revision + 1,
+          });
+          reopened.unshift(suggestion);
+        }
+        expect((await stored(documentId)).content).toBe(original);
+
+        await acceptWhole(
+          { ...proposed, suggestions: reopened },
+          `accept-again-${proposed.proposal.id}`,
+        );
+        expect((await stored(documentId)).content).toBe(accepted);
+      },
+    );
+  }
 });

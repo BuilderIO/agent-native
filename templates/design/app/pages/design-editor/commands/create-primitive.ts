@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type {
   CanvasPrimitiveInsert,
@@ -281,7 +281,10 @@ export function runCreatePrimitive(
       },
     );
     if (!temporaryDocument) {
-      toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.primitiveInsertFailed"),
+      });
       return false;
     }
     const enrichedDocument =
@@ -301,7 +304,10 @@ export function runCreatePrimitive(
         : temporaryDocument;
     const insertedHtml = extractCanvasPrimitiveHtml(enrichedDocument, nodeId);
     if (!insertedHtml) {
-      toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.primitiveInsertFailed"),
+      });
       return false;
     }
     pendingTextEditNodeIdRef.current =
@@ -326,7 +332,10 @@ export function runCreatePrimitive(
     primitive: insertionPrimitive,
   });
   if (hostLayout.status === "stale") {
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+    });
     return false;
   }
   const insertedContent = appendCanvasPrimitiveToHtml(
@@ -359,7 +368,10 @@ export function runCreatePrimitive(
     },
   );
   if (!insertedContent) {
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+    });
     return false;
   }
   const rawNextContent =
@@ -386,7 +398,10 @@ export function runCreatePrimitive(
       fileType: targetFile.fileType,
     });
   } catch {
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+    });
     return false;
   }
   const nextContent = canonicalPreparation.content;

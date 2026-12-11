@@ -167,7 +167,7 @@ export function AgentComposerFrame({
           data-agent-composer-variant={layoutVariant}
           data-agent-composer-slot="root"
           className={cn(
-            "agent-composer-root flex min-w-0 flex-col border transition-colors",
+            "composer agent-composer-root flex min-w-0 flex-col",
             layoutVariant !== "default" &&
               `agent-composer-root--${layoutVariant}`,
             rootClassName,

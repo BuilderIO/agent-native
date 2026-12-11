@@ -1,6 +1,7 @@
 import { emailToName } from "@agent-native/core/client/collab";
 import { useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLabState } from "@agent-native/core/client/labs";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
@@ -28,7 +29,11 @@ import type {
   DocumentProperty,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
+import { databaseOptionsInRoom } from "@shared/database-table-column-sizing";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
+import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
+  CONTENT_FORM_RESPONSE_ANONYMOUS,
   CREATABLE_DOCUMENT_PROPERTY_TYPES,
   DOCUMENT_PROPERTY_TYPE_LABELS,
   DOCUMENT_PROPERTY_VISIBILITIES,
@@ -38,11 +43,15 @@ import {
   documentPropertyDatePart,
   isAppLinkUrl,
   isEmptyPropertyValue,
+  dependencyRole,
   isComputedPropertyType,
   isOnlyBlocksFieldDeletion,
+  isSubItemsParentProperty,
   isUrlPropertyValue,
   MAX_RELATION_TARGETS,
   normalizeDatePropertyValue,
+  readContentFormResponse,
+  type ContentFormResponse,
   type DocumentPropertyDateValue,
   type DocumentPropertyOption,
   type DocumentPropertyOptionColor,
@@ -63,6 +72,7 @@ import {
   IconDatabase,
   IconEdit,
   IconFileText,
+  IconForms,
   IconGripVertical,
   IconHash,
   IconLink,
@@ -76,6 +86,7 @@ import {
   IconPlus,
   IconPlugConnected,
   IconSearch,
+  IconSparkles,
   IconSquareCheck,
   IconUpload,
   IconX,
@@ -89,6 +100,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
@@ -152,18 +164,32 @@ import {
 import {
   documentPropertiesReadFailed,
   documentPropertiesResponseMatchesScope,
+  useCollectionAddablePropertyTypes,
   useConfigureDocumentProperty,
   useContentDatabaseRowSearch,
   useDeleteDocumentProperty,
   useDocumentProperties,
   useDuplicateDocumentProperty,
+  propertyReadPrecondition,
   useSetBuilderEntryStatus,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
+import {
+  isStalePropertyRead,
+  optionRemovalErrorMessage,
+} from "@/lib/content-action-errors";
 import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
+import { BuilderArticleAutosavePanel } from "./database-sources/BuilderArticleAutosave";
+import { useShownChoice } from "./database/after-next-paint";
+import {
+  ColumnFillCellActions,
+  columnFillCellLabel,
+  useColumnFillCell,
+} from "./database/column-fill";
 import { ColumnPresentationMenuItems } from "./database/DatabaseColumnPresentation";
+import { withDependencyColumnsForLab } from "./database/dependencies";
 import {
   clearDatabaseFiltersForColumn,
   clearDatabaseSort,
@@ -176,7 +202,14 @@ import {
   databaseRowPropertyLayout,
 } from "./database/row-view-layout";
 import { databaseSortDirectionLabel } from "./database/sort-direction";
-import type { DatabaseFilter, DatabaseSort } from "./database/types";
+import { measureDatabaseLabel } from "./database/table-column-widths";
+import type {
+  DatabaseFilter,
+  DatabaseFiltersChange,
+  DatabaseSort,
+  DatabaseSortsChange,
+} from "./database/types";
+import { DocumentSubItems } from "./DocumentSubItems";
 import { EmojiPicker } from "./EmojiPicker";
 import { imageUploadErrorMessage, uploadImageFile } from "./image-upload";
 import {
@@ -221,6 +254,11 @@ interface DocumentPropertiesProps {
   leaveReadFailureToPage?: boolean;
   popoversPortalled?: boolean;
   popoverContainer?: HTMLElement | null;
+  /**
+   * Show each value in full, wrapping beside its name, as Info does. Rows on
+   * the page itself keep values to one line.
+   */
+  wrapValues?: boolean;
 }
 
 export const TYPE_ICONS: Record<DocumentPropertyType, Icon> = {
@@ -246,6 +284,7 @@ export const TYPE_ICONS: Record<DocumentPropertyType, Icon> = {
   created_by: IconUserCircle,
   last_edited_time: IconClockFilled,
   last_edited_by: IconUserCircle,
+  form_response: IconForms,
 };
 
 function PropertyDefinitionIcon({
@@ -411,6 +450,7 @@ export function displayValue(
   displayOptions: {
     interactiveRelations?: boolean;
     interactiveUrls?: boolean;
+    optionsRoom?: number | undefined;
   } = {},
 ) {
   const value = property.value;
@@ -460,6 +500,19 @@ export function displayValue(
     return <PersonPill value={propertyText(value)} />;
   }
 
+  if (type === "form_response") {
+    const response = readContentFormResponse(value);
+    return response ? (
+      <FormResponsePill
+        response={response}
+        t={t}
+        wrap={presentation === "wrapped"}
+      />
+    ) : (
+      <span className="text-muted-foreground/70">{empty}</span>
+    );
+  }
+
   if (type === "place") {
     return <PlacePill value={propertyText(value)} />;
   }
@@ -479,7 +532,8 @@ export function displayValue(
   }
 
   if (type === "relation") {
-    const ids = relationItems(value);
+    const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+    const ids = relationItems(value).filter((id) => !inTrash.has(id));
     if (ids.length === 0) {
       return <span className="text-muted-foreground/70">{empty}</span>;
     }
@@ -526,6 +580,19 @@ export function displayValue(
   if (type === "multi_select" && Array.isArray(value)) {
     if (value.length === 0)
       return <span className="text-muted-foreground/70">{empty}</span>;
+    if (
+      presentation === "compact" &&
+      displayOptions.optionsRoom !== undefined
+    ) {
+      return (
+        <CountedOptionPills
+          options={value
+            .map((id) => optionById(property, id))
+            .filter((option) => option != null)}
+          room={displayOptions.optionsRoom}
+        />
+      );
+    }
     return (
       <span
         className={cn(
@@ -602,6 +669,41 @@ function OptionPill({
   );
 }
 
+function CountedOptionPills({
+  options,
+  room,
+}: {
+  options: readonly DocumentPropertyOption[];
+  room: number;
+}) {
+  const { shown, fullWidth } = databaseOptionsInRoom(
+    options.map((option) => option.name),
+    room,
+    measureDatabaseLabel,
+  );
+  const hidden = options.filter((_, index) => !shown.includes(index));
+  return (
+    <span
+      className="inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1 overflow-hidden"
+      data-fit-width={fullWidth}
+    >
+      {options
+        .filter((_, index) => shown.includes(index))
+        .map((option) => (
+          <OptionPill key={option.id} option={option} />
+        ))}
+      {hidden.length > 0 ? (
+        <span
+          className="shrink-0 text-xs font-medium text-muted-foreground"
+          title={hidden.map((option) => option.name).join(", ")}
+        >
+          +{hidden.length}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 export function personLabel(value: string) {
   const trimmed = value.trim();
   if (!trimmed) return "Empty";
@@ -652,6 +754,43 @@ export function PersonPill({ value }: { value: string }) {
 
 export function placeLabel(value: string) {
   return value.trim() || "Empty";
+}
+
+function FormResponsePill({
+  response,
+  t,
+  wrap,
+}: {
+  response: ContentFormResponse;
+  t?: TFunction | undefined;
+  wrap: boolean;
+}) {
+  const form =
+    response.form.trim() ||
+    tWithFallback(t, "formInline.removedForm", "Removed form");
+  const sender =
+    response.sender === CONTENT_FORM_RESPONSE_ANONYMOUS
+      ? tWithFallback(t, "formInline.anonymous", "anonymous")
+      : response.sender;
+  return (
+    <span
+      className={cn(
+        "inline-flex min-w-0 max-w-full items-center gap-x-1.5 gap-y-0.5",
+        wrap && "flex-wrap",
+      )}
+    >
+      <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">
+        <IconForms
+          aria-hidden
+          className="size-3.5 shrink-0 text-muted-foreground"
+        />
+        <span className="truncate">{form}</span>
+      </span>
+      <span className="min-w-0 max-w-full truncate text-xs text-muted-foreground">
+        {sender}
+      </span>
+    </span>
+  );
 }
 
 function PlacePill({ value }: { value: string }) {
@@ -705,6 +844,8 @@ export function mergeFilesMediaItems(items: string[], pendingLink: string) {
 export function filesMediaLabel(value: string) {
   const trimmed = value.trim();
   if (!trimmed) return "File";
+  // A private upload's link ends in its ID, which says nothing to a reader.
+  if (privateMediaIdFromSrc(trimmed)) return "Image";
   try {
     const url = new URL(trimmed);
     const pathParts = url.pathname.split("/").filter(Boolean);
@@ -716,6 +857,7 @@ export function filesMediaLabel(value: string) {
 }
 
 export function filesMediaKind(value: string) {
+  if (privateMediaIdFromSrc(value.trim())) return "Image";
   const label = filesMediaLabel(value).toLowerCase();
   if (/\.(png|jpe?g|gif|webp|svg|avif)$/.test(label)) return "Image";
   if (/\.(mp4|mov|webm|m4v)$/.test(label)) return "Video";
@@ -926,7 +1068,10 @@ type PropertyMetadataSnapshot = Pick<
 
 export function createPropertyMetadataUpdateQueue(
   initialMetadata: PropertyMetadataSnapshot,
-  persist: (metadata: PropertyMetadataSnapshot) => Promise<unknown>,
+  persist: (
+    metadata: PropertyMetadataSnapshot,
+    base: PropertyMetadataSnapshot,
+  ) => Promise<unknown>,
 ) {
   let current = initialMetadata;
   let tail: Promise<unknown> = Promise.resolve();
@@ -935,12 +1080,18 @@ export function createPropertyMetadataUpdateQueue(
     replace(metadata: PropertyMetadataSnapshot) {
       current = metadata;
     },
-    enqueue(
+    amend(
       update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
     ) {
       current = update(current);
+    },
+    enqueue(
+      update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
+    ) {
+      const base = current;
+      current = update(current);
       const snapshot = current;
-      tail = tail.catch(() => undefined).then(() => persist(snapshot));
+      tail = tail.catch(() => undefined).then(() => persist(snapshot, base));
       return tail;
     },
   };
@@ -952,6 +1103,15 @@ export function removePropertyOption(
 ) {
   const nextOptions = options.filter((option) => option.id !== optionId);
   return nextOptions.length === options.length ? options : nextOptions;
+}
+
+export function restorePropertyOption(
+  options: DocumentPropertyOption[],
+  option: DocumentPropertyOption,
+  index: number,
+) {
+  if (options.some((candidate) => candidate.id === option.id)) return options;
+  return [...options.slice(0, index), option, ...options.slice(index)];
 }
 
 export function formatPropertyDateInputValue(value: DocumentProperty["value"]) {
@@ -1023,6 +1183,7 @@ export function DocumentProperties({
   leaveReadFailureToPage = false,
   popoversPortalled = true,
   popoverContainer,
+  wrapValues = false,
 }: DocumentPropertiesProps) {
   const t = useT();
   const propertiesQuery = useDocumentProperties(documentId, databaseId);
@@ -1053,9 +1214,21 @@ export function DocumentProperties({
     (schemaRowsExpected &&
       ((!dataUpdatedAt && !isError) ||
         (loaded && data.canManageSchema === true)));
-  const properties = (loaded ? data.properties : []).filter(
-    (property) => property.definition.type !== "blocks",
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
+  const properties = withDependencyColumnsForLab(
+    (loaded ? data.properties : []).filter(
+      (property) => property.definition.type !== "blocks",
+    ),
+    dependenciesLab,
   );
+  const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
+  const subItemsProperty = subItemsLab
+    ? (properties.find(
+        (property) =>
+          isSubItemsParentProperty(property.definition) &&
+          property.subItems !== undefined,
+      ) ?? null)
+    : null;
   const layout = databaseRowPropertyLayout(properties, rowView);
   const emptyWhenOpened = useEmptyWhenOpened(
     `${documentId}\n${databaseId}`,
@@ -1077,7 +1250,37 @@ export function DocumentProperties({
         (property) => property.definition.visibility === "always_hide",
       )
     : [];
-  const moreProperties = [...hiddenInViewProperties, ...emptyProperties];
+  // Someone who can't manage the schema still finds a hidden Property while a
+  // Comment on it is written or its threads are open, so it has a row there.
+  const comments = usePropertyComments();
+  const commentedIds = [
+    comments?.pendingPropertyId,
+    comments?.selectedPropertyId,
+    comments?.inline?.openPropertyId,
+  ];
+  const commentedHiddenProperties = canManageSchema
+    ? []
+    : orderedProperties.filter(
+        (property) =>
+          !isListable(property) &&
+          commentedIds.includes(property.definition.id),
+      );
+  const moreProperties = [
+    ...hiddenInViewProperties,
+    ...emptyProperties,
+    ...commentedHiddenProperties,
+  ];
+  // A new Comment waiting under a Property in Info stays in reach when the
+  // rows give way to a failed read, named by the row's early copy, so its
+  // words are neither lost nor in the way of another Comment.
+  const waitingPropertyId = comments?.inline
+    ? comments.pendingPropertyId
+    : null;
+  const waitingPropertyName = loaded
+    ? data.properties.find(
+        (property) => property.definition.id === waitingPropertyId,
+      )?.definition.name
+    : undefined;
   const collapsedCount = moreProperties.length + alwaysHiddenProperties.length;
   const propertyRow = (property: DocumentProperty) => (
     <PropertyRow
@@ -1089,6 +1292,7 @@ export function DocumentProperties({
       canManageSchema={canManageSchema}
       popoversPortalled={popoversPortalled}
       popoverContainer={popoverContainer}
+      wrapValues={wrapValues}
       t={t}
     />
   );
@@ -1096,10 +1300,24 @@ export function DocumentProperties({
   return (
     <div className="mt-5 border-y border-transparent py-1">
       {readFailed && !leaveReadFailureToPage ? (
-        <QueryErrorState
-          compact
-          onRetry={() => void propertiesQuery.refetch()}
-        />
+        <>
+          <QueryErrorState
+            compact
+            onRetry={() => void propertiesQuery.refetch()}
+          />
+          {waitingPropertyId && comments?.inline ? (
+            <div className="mt-2" data-property-waiting-comment>
+              {waitingPropertyName ? (
+                <p className="px-2 pb-0.5 text-sm text-muted-foreground">
+                  {waitingPropertyName}
+                </p>
+              ) : null}
+              <PropertyThreadsBox propertyId={waitingPropertyId}>
+                {comments.inline.renderThreads(waitingPropertyId)}
+              </PropertyThreadsBox>
+            </div>
+          ) : null}
+        </>
       ) : readFailed && !loaded ? null : isLoading ||
         !loaded ||
         rowViewPending ? (
@@ -1142,15 +1360,33 @@ export function DocumentProperties({
         </CollapsedProperties>
       ) : null}
 
-      {showSchemaRows && databaseId ? (
+      {subItemsProperty &&
+      databaseId &&
+      databaseDocumentId &&
+      !rowViewPending &&
+      (!readFailed || leaveReadFailureToPage) ? (
+        <DocumentSubItems
+          key={documentId}
+          property={subItemsProperty}
+          documentId={documentId}
+          databaseId={databaseId}
+          databaseDocumentId={databaseDocumentId}
+          canAdd={canEditValues}
+        />
+      ) : null}
+
+      {showSchemaRows &&
+      databaseId &&
+      !(loaded && data.canAddProperties === false) ? (
         // Add property, drawn on expectation, holds its place even before any
         // Property answer, and can't be used until this viewer's rights are
-        // confirmed.
+        // confirmed. A collection that refuses new properties drops it.
         <div className="contents" inert={!canManageSchema || undefined}>
           <AddProperty
             databaseDocumentId={databaseDocumentId ?? documentId}
             documentId={documentId}
             databaseId={databaseId}
+            propertyTypes={loaded ? data.addablePropertyTypes : undefined}
             popoversPortalled={popoversPortalled}
             popoverContainer={popoverContainer}
           />
@@ -1219,16 +1455,18 @@ function CollapsedProperties({
   const [open, setOpen] = useState(false);
   if (withoutLine && !open) setOpen(true);
   // Keyed on which Property holds the Comment, so a different one opens a line
-  // that was closed by hand.
+  // that was closed by hand, as does Info asking back the new Comment in it.
   const heldHere = (id: string | null | undefined) =>
     id && opensForProperties.some((property) => property.definition.id === id)
       ? id
       : null;
   const pendingHere = heldHere(comments?.pendingPropertyId);
   const selectedHere = heldHere(comments?.selectedPropertyId);
+  const inlineHere = heldHere(comments?.inline?.openPropertyId);
+  const revealKey = comments?.inline?.revealKey;
   useEffect(() => {
-    if (pendingHere || selectedHere) setOpen(true);
-  }, [pendingHere, selectedHere]);
+    if (pendingHere || selectedHere || inlineHere) setOpen(true);
+  }, [pendingHere, selectedHere, inlineHere, revealKey]);
   const Chevron = open ? IconChevronDown : IconChevronRight;
 
   return (
@@ -1270,6 +1508,7 @@ function PropertyRow({
   canManageSchema,
   popoversPortalled,
   popoverContainer,
+  wrapValues,
   t,
 }: {
   property: DocumentProperty;
@@ -1279,31 +1518,32 @@ function PropertyRow({
   canManageSchema: boolean;
   popoversPortalled: boolean;
   popoverContainer?: HTMLElement | null | undefined;
+  wrapValues: boolean;
   t: TFunction;
 }) {
   const Icon = TYPE_ICONS[property.definition.type];
   const commentState = usePropertyCommentRowState(property.definition.id);
   const editable = canEditValues && property.editable;
   const value = (
-    <div className="min-w-0 flex-1 whitespace-normal break-words text-left text-sm max-sm:[&_.truncate]:whitespace-normal max-sm:[&_.truncate]:break-words sm:truncate">
-      {displayValue(property, t, "compact", {
+    <div
+      className={cn(
+        "min-w-0 flex-1 whitespace-normal break-words text-left text-sm",
+        wrapValues
+          ? "[&_.truncate]:whitespace-normal [&_.truncate]:break-words"
+          : "max-sm:[&_.truncate]:whitespace-normal max-sm:[&_.truncate]:break-words sm:truncate",
+      )}
+    >
+      {displayValue(property, t, wrapValues ? "wrapped" : "compact", {
         interactiveRelations: true,
         interactiveUrls: true,
       })}
     </div>
   );
 
-  return (
+  const row = (
     <div
       className={cn(
         "group/property relative grid min-h-8 grid-cols-[120px_minmax(0,1fr)] sm:grid-cols-[calc(160px-var(--property-name-inset,0px))_minmax(0,1fr)] items-start gap-3 rounded px-1 py-1 text-sm transition-colors hover:bg-muted/40",
-        // The Comment control floats at the right edge; room is kept for
-        // it only while it stays visible, so narrow panels keep their values,
-        // or where it would cover the edit button beside a value's links.
-        commentState.enabled &&
-          (commentState.shown ||
-            (editable && propertyValueHasLinks(property))) &&
-          "pr-10",
         commentState.enabled &&
           commentState.pending &&
           "comment-highlight--pending comment-property-row--pending",
@@ -1313,40 +1553,48 @@ function PropertyRow({
       )}
       data-property-row={property.definition.id}
     >
-      {canManageSchema && !property.definition.systemRole ? (
-        <PropertyManagementPopover
-          databaseDocumentId={databaseDocumentId}
-          property={property}
-          documentId={documentId}
-          databaseId={property.definition.databaseId!}
-          icon={Icon}
-          popoverContainer={popoverContainer}
-        />
-      ) : (
-        <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
-          <PropertyDefinitionIcon
+      {/* The name column ends with the row's Comment count or button. */}
+      <div className="flex min-w-0 items-center gap-1">
+        {canManageSchema &&
+        !property.definition.systemRole &&
+        property.definition.databaseId ? (
+          <PropertyManagementPopover
+            databaseDocumentId={databaseDocumentId}
             property={property}
-            className="size-4 shrink-0"
+            documentId={documentId}
+            databaseId={property.definition.databaseId}
+            icon={Icon}
+            popoverContainer={popoverContainer}
           />
-          {property.definition.description ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  className="truncate text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {property.definition.name}
-                </button>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-64">
-                {property.definition.description}
-              </TooltipContent>
-            </Tooltip>
-          ) : (
-            <span className="truncate">{property.definition.name}</span>
-          )}
-        </div>
-      )}
+        ) : (
+          <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
+            <PropertyDefinitionIcon
+              property={property}
+              className="size-4 shrink-0"
+            />
+            {property.definition.description ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    className="truncate text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {property.definition.name}
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-64">
+                  {property.definition.description}
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <span className="truncate">{property.definition.name}</span>
+            )}
+          </div>
+        )}
+        {commentState.enabled ? (
+          <PropertyCommentControl property={property} />
+        ) : null}
+      </div>
       {canEditValues &&
       property.builderStatusChoices &&
       property.definition.databaseId ? (
@@ -1372,9 +1620,51 @@ function PropertyRow({
       ) : (
         value
       )}
-      {commentState.enabled ? (
-        <PropertyCommentControl property={property} />
-      ) : null}
+    </div>
+  );
+  const builderAutosave =
+    property.definition.systemRole === "builder_status" ? (
+      <BuilderArticleAutosavePanel
+        documentId={documentId}
+        databaseId={property.definition.databaseId}
+        canEdit={canEditValues}
+      />
+    ) : null;
+  if (!commentState.enabled || !commentState.inlineThreads) {
+    return builderAutosave ? (
+      <>
+        {row}
+        {builderAutosave}
+      </>
+    ) : (
+      row
+    );
+  }
+  return (
+    <>
+      {row}
+      {builderAutosave}
+      <PropertyThreadsBox propertyId={property.definition.id}>
+        {commentState.inlineThreads}
+      </PropertyThreadsBox>
+    </>
+  );
+}
+
+/** The box in Info holding a Property's threads and new Comment. */
+function PropertyThreadsBox({
+  propertyId,
+  children,
+}: {
+  propertyId: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className="mx-1 mb-2 mt-0.5 overflow-hidden rounded-lg border border-border"
+      data-property-threads={propertyId}
+    >
+      {children}
     </div>
   );
 }
@@ -1501,6 +1791,7 @@ export function PropertyManagementPopover({
   icon: Icon,
   triggerClassName,
   iconClassName,
+  labelClassName,
   triggerTrailing,
   sourceField,
   sourceAttached = false,
@@ -1513,6 +1804,7 @@ export function PropertyManagementPopover({
   onMoveRight,
   onHide,
   hideDisabled,
+  onFillWithAi,
   popoverContainer,
 }: {
   property: DocumentProperty;
@@ -1522,19 +1814,21 @@ export function PropertyManagementPopover({
   icon: Icon;
   triggerClassName?: string;
   iconClassName?: string;
+  labelClassName?: string;
   triggerTrailing?: ReactNode;
   sourceField?: ContentDatabaseSource["fields"][number] | null;
   sourceAttached?: boolean;
   sources?: ContentDatabaseSource[];
   sorts?: DatabaseSort[];
   filters?: DatabaseFilter[];
-  onSortsChange?: (sorts: DatabaseSort[]) => void;
-  onFiltersChange?: (filters: DatabaseFilter[]) => void;
+  onSortsChange?: DatabaseSortsChange;
+  onFiltersChange?: DatabaseFiltersChange;
   onMoveLeft?: () => void | Promise<void>;
   onMoveRight?: () => void | Promise<void>;
   onHide?: () => void | Promise<void>;
   hideDisabled?: boolean;
-  popoverContainer?: HTMLElement | null;
+  onFillWithAi?: (() => void) | undefined;
+  popoverContainer?: HTMLElement | null | undefined;
 }) {
   const t = useT();
   const visibilityScopeId = useId();
@@ -1544,10 +1838,21 @@ export function PropertyManagementPopover({
     onSortsChange &&
     onFiltersChange
   );
+  const [shownSorts, showSorts] = useShownChoice(sorts ?? []);
+  const [shownFilters, showFilters] = useShownChoice(filters ?? []);
+  const chooseSorts = (change: (current: DatabaseSort[]) => DatabaseSort[]) => {
+    onSortsChange?.(change);
+    showSorts(change(shownSorts));
+  };
+  const chooseFilters = (
+    change: (current: DatabaseFilter[]) => DatabaseFilter[],
+  ) => {
+    onFiltersChange?.(change);
+    showFilters(change(shownFilters));
+  };
   const columnKey = property.definition.id;
-  const columnSort =
-    (sorts ?? []).find((sort) => sort.key === columnKey) ?? null;
-  const columnFilterCount = (filters ?? []).filter(
+  const columnSort = shownSorts.find((sort) => sort.key === columnKey) ?? null;
+  const columnFilterCount = shownFilters.filter(
     (filter) => filter.key === columnKey,
   ).length;
   const quickFilters = databaseQuickFilterOptionsForColumn(
@@ -1563,6 +1868,11 @@ export function PropertyManagementPopover({
   const { data: propertiesData } = useDocumentProperties(
     documentId,
     databaseId,
+  );
+  const addableTypes = useCollectionAddablePropertyTypes(
+    databaseDocumentId,
+    databaseId,
+    propertiesData?.addablePropertyTypes,
   );
   const bindSourceField = useContentActionMutation<
     ContentDatabaseResponsePayload,
@@ -1631,7 +1941,10 @@ export function PropertyManagementPopover({
     property.definition.options.options ?? [],
   );
   const persistMetadataSnapshotRef = useRef<
-    (metadata: PropertyMetadataSnapshot) => Promise<unknown>
+    (
+      metadata: PropertyMetadataSnapshot,
+      base: PropertyMetadataSnapshot,
+    ) => Promise<unknown>
   >(async () => undefined);
   const metadataUpdateQueueRef = useRef(
     createPropertyMetadataUpdateQueue(
@@ -1643,7 +1956,7 @@ export function PropertyManagementPopover({
         options: property.definition.options,
         icon: property.definition.icon ?? null,
       },
-      (metadata) => persistMetadataSnapshotRef.current(metadata),
+      (metadata, base) => persistMetadataSnapshotRef.current(metadata, base),
     ),
   );
   const propertyNameInputRef = useRef<HTMLInputElement>(null);
@@ -1716,11 +2029,12 @@ export function PropertyManagementPopover({
     }));
   }
 
-  persistMetadataSnapshotRef.current = (metadata) =>
+  persistMetadataSnapshotRef.current = (metadata, base) =>
     configure.mutateAsync({
       id: property.definition.id,
       documentId,
       ...metadata,
+      ...propertyReadPrecondition(base),
     });
 
   const optionDragSensors = useSensors(
@@ -1753,13 +2067,10 @@ export function PropertyManagementPopover({
     await configureProperty({ description: nextDescription });
   }
 
-  async function updateType(nextType: DocumentPropertyType) {
+  function updateType(nextType: DocumentPropertyType) {
     if (nextType === property.definition.type) return;
-    await configureProperty({
-      type: nextType,
-      options: defaultPropertyOptions(nextType),
-    });
-    setOpen(false);
+    const label = t("editor.properties.typeChangeUnavailable");
+    reportWriteFailure(new Error(label), { label });
   }
 
   async function updateVisibility(nextVisibility: DocumentPropertyVisibility) {
@@ -1805,9 +2116,32 @@ export function PropertyManagementPopover({
   }
 
   async function removeOption(id: string) {
-    await updateOptions((options) =>
-      options.filter((option) => option.id !== id),
-    );
+    const removed = optionsDraft.find((option) => option.id === id);
+    if (!removed) return;
+    const index = optionsDraft.indexOf(removed);
+    const restore = (options: DocumentPropertyOption[]) =>
+      restorePropertyOption(options, removed, index);
+    try {
+      await updateOptions((options) => removePropertyOption(options, id));
+    } catch (error) {
+      setOptionsDraft(restore);
+      metadataUpdateQueueRef.current.amend((current) => ({
+        ...current,
+        options: {
+          ...current.options,
+          options: restore(current.options.options ?? []),
+        },
+      }));
+      if (isStalePropertyRead(error)) return;
+      reportWriteFailure(error, {
+        label: optionRemovalErrorMessage(error, {
+          inUse: t("editor.properties.optionInUse", { name: removed.name }),
+          keptByRule: t("editor.properties.optionKeptByRule", {
+            name: removed.name,
+          }),
+        }),
+      });
+    }
   }
 
   async function renameOption(id: string, optionName: string) {
@@ -1858,7 +2192,10 @@ export function PropertyManagementPopover({
               property={property}
               className={cn("size-4 shrink-0", iconClassName)}
             />
-            <span className="truncate" data-property-label="">
+            <span
+              className={cn("truncate", labelClassName)}
+              data-property-label=""
+            >
               {property.definition.name}
             </span>
             {triggerTrailing}
@@ -1885,6 +2222,17 @@ export function PropertyManagementPopover({
               >
                 {t("editor.properties.editField")}
               </DropdownMenuItem>
+              {onFillWithAi ? (
+                <DropdownMenuItem
+                  data-column-fill-menu-item
+                  onSelect={() => {
+                    requestAnimationFrame(() => onFillWithAi());
+                  }}
+                >
+                  <IconSparkles className="size-4" aria-hidden="true" />
+                  {t("database.fillWithAi")}
+                </DropdownMenuItem>
+              ) : null}
               <DropdownMenuSeparator />
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
@@ -1899,9 +2247,9 @@ export function PropertyManagementPopover({
                       key={quickFilter.operator}
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
+                        chooseFilters((current) =>
                           upsertDatabaseQuickFilter(
-                            filters ?? [],
+                            current,
                             columnKey,
                             property.definition.name,
                             quickFilter.operator,
@@ -1916,11 +2264,8 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
-                          clearDatabaseFiltersForColumn(
-                            filters ?? [],
-                            columnKey,
-                          ),
+                        chooseFilters((current) =>
+                          clearDatabaseFiltersForColumn(current, columnKey),
                         );
                       }}
                     >
@@ -1942,9 +2287,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts((current) =>
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          current,
                           columnKey,
                           property.definition.name,
                           "asc",
@@ -1966,9 +2311,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts((current) =>
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          current,
                           columnKey,
                           property.definition.name,
                           "desc",
@@ -1991,8 +2336,8 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onSortsChange?.(
-                          clearDatabaseSort(sorts ?? [], columnKey),
+                        chooseSorts((current) =>
+                          clearDatabaseSort(current, columnKey),
                         );
                       }}
                     >
@@ -2108,8 +2453,9 @@ export function PropertyManagementPopover({
                     // Converting into a relation needs a target database;
                     // relations are added from "Add property" instead.
                     (propertyType) =>
-                      propertyType !== "relation" ||
-                      property.definition.type === "relation",
+                      propertyType === property.definition.type ||
+                      (propertyType !== "relation" &&
+                        addableTypes.includes(propertyType)),
                   ).map((propertyType) => {
                     const selected = property.definition.type === propertyType;
                     const disabled = typeIsLocked && !selected;
@@ -2119,7 +2465,7 @@ export function PropertyManagementPopover({
                         disabled={disabled}
                         onSelect={(event) => {
                           event.preventDefault();
-                          void updateType(propertyType);
+                          updateType(propertyType);
                         }}
                       >
                         <span className="flex-1">
@@ -2588,6 +2934,13 @@ function PropertyOptionSettingsRow({
   );
 }
 
+const PROPERTY_VALUE_LINKS_ROW_CLASS =
+  "group flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1 rounded px-1 hover:bg-accent";
+const PROPERTY_VALUE_LINKS_EDIT_CLASS =
+  "shrink-0 rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100";
+const PROPERTY_VALUE_TRIGGER_CLASS =
+  "flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
 export function PropertyValuePopover({
   property,
   documentId,
@@ -2605,10 +2958,16 @@ export function PropertyValuePopover({
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const fillStatusId = useId();
+  const fillCell = useColumnFillCell(property.definition.id, documentId);
+  const fillStatus = fillCell
+    ? columnFillCellLabel(t, fillCell.cell.status)
+    : null;
 
   const editLabel = t("editor.properties.editProperty", {
     name: property.definition.name,
   });
+  const describedBy = fillStatus ? fillStatusId : undefined;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -2618,7 +2977,7 @@ export function PropertyValuePopover({
         // button semantics.
         <PopoverAnchor asChild>
           <div
-            className="group flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1 rounded px-1 hover:bg-accent"
+            className={PROPERTY_VALUE_LINKS_ROW_CLASS}
             onClick={(event) => {
               // Mouse convenience only: keyboard and assistive tech use the
               // trigger button, and the links keep their own behaviour.
@@ -2631,7 +2990,8 @@ export function PropertyValuePopover({
               <button
                 type="button"
                 aria-label={editLabel}
-                className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100"
+                aria-describedby={describedBy}
+                className={PROPERTY_VALUE_LINKS_EDIT_CLASS}
               >
                 <IconEdit className="size-3.5" />
               </button>
@@ -2643,12 +3003,18 @@ export function PropertyValuePopover({
           <button
             type="button"
             aria-label={editLabel}
-            className="flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-describedby={describedBy}
+            className={PROPERTY_VALUE_TRIGGER_CLASS}
           >
             {children}
           </button>
         </PopoverTrigger>
       )}
+      {fillStatus ? (
+        <span id={fillStatusId} className="sr-only">
+          {fillStatus}
+        </span>
+      ) : null}
       <PopoverContent
         align="start"
         portalled={portalled}
@@ -2661,8 +3027,72 @@ export function PropertyValuePopover({
           databaseDocumentId={databaseDocumentId}
           onDone={() => setOpen(false)}
         />
+        <ColumnFillCellActions
+          propertyId={property.definition.id}
+          documentId={documentId}
+          onDone={() => setOpen(false)}
+        />
       </PopoverContent>
     </Popover>
+  );
+}
+
+export function PropertyValueTrigger({
+  property,
+  documentId,
+  t,
+  children,
+}: {
+  property: DocumentProperty;
+  documentId: string;
+  t: ReturnType<typeof useT>;
+  children: React.ReactNode;
+}) {
+  const fillStatusId = useId();
+  const fillCell = useColumnFillCell(property.definition.id, documentId);
+  const fillStatus = fillCell
+    ? columnFillCellLabel(t, fillCell.cell.status)
+    : null;
+  const button = {
+    type: "button",
+    "aria-label": t("editor.properties.editProperty", {
+      name: property.definition.name,
+    }),
+    "aria-describedby": fillStatus ? fillStatusId : undefined,
+    "aria-haspopup": "dialog",
+    "aria-expanded": false,
+    "data-state": "closed",
+    "data-database-light-control": "",
+  } as const;
+
+  return (
+    <>
+      {propertyValueHasLinks(property) ? (
+        <div
+          className={PROPERTY_VALUE_LINKS_ROW_CLASS}
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a, button")) return;
+            event.currentTarget
+              .querySelector<HTMLElement>(":scope > button")
+              ?.click();
+          }}
+        >
+          <div className="min-w-0 flex-1">{children}</div>
+          <button {...button} className={PROPERTY_VALUE_LINKS_EDIT_CLASS}>
+            <IconEdit className="size-3.5" />
+          </button>
+        </div>
+      ) : (
+        <button {...button} className={PROPERTY_VALUE_TRIGGER_CLASS}>
+          {children}
+        </button>
+      )}
+      {fillStatus ? (
+        <span id={fillStatusId} className="sr-only">
+          {fillStatus}
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -2974,6 +3404,9 @@ function RelationValueEditor({
     databaseDocumentId,
   );
   const targetDatabaseId = property.definition.options.relation?.databaseId;
+  const parentRelation = isSubItemsParentProperty(property.definition);
+  const dependencyRelation = dependencyRole(property.definition) !== null;
+  const derivedOrder = dependencyRole(property.definition) === "blocking";
   // Every pick and removal saves at once. Saves run one at a time and always
   // send the latest list, so a slow or failed save can't undo a newer one.
   // `savedRef` is the last value the server accepted, for rolling back.
@@ -3115,7 +3548,15 @@ function RelationValueEditor({
 
   function add(id: string) {
     const current = selectedRef.current;
-    if (current.includes(id) || current.length >= MAX_RELATION_TARGETS) {
+    if (parentRelation) {
+      if (id !== documentId && current[0] !== id) commit([id]);
+      return;
+    }
+    if (
+      current.includes(id) ||
+      current.length >= MAX_RELATION_TARGETS ||
+      (dependencyRelation && id === documentId)
+    ) {
       return;
     }
     commit([...current, id]);
@@ -3165,16 +3606,23 @@ function RelationValueEditor({
   }
 
   const unselectedRows = rows.filter(
-    (row) => !selected.includes(row.documentId),
+    (row) =>
+      !selected.includes(row.documentId) &&
+      !(
+        (parentRelation || dependencyRelation) &&
+        row.documentId === documentId
+      ),
   );
   const needle = query.trim().toLowerCase();
   const canCreate =
     searchIsCurrent &&
     !!firstPage?.rowCreation &&
     !!needle &&
-    selected.length < MAX_RELATION_TARGETS &&
+    (parentRelation || selected.length < MAX_RELATION_TARGETS) &&
     !rows.some((row) => row.title.trim().toLowerCase() === needle);
-  const visibleSelected = selected.filter((id) => {
+  const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+  const shownSelected = selected.filter((id) => !inTrash.has(id));
+  const visibleSelected = shownSelected.filter((id) => {
     if (!needle) return true;
     const title = known.get(id)?.title ?? "";
     return title.toLowerCase().includes(needle);
@@ -3214,7 +3662,7 @@ function RelationValueEditor({
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
               {t("editor.properties.selectedCount", {
-                count: selected.length,
+                count: shownSelected.length,
               })}
             </div>
             <DndContext
@@ -3237,7 +3685,7 @@ function RelationValueEditor({
                       }
                       icon={row?.icon ?? null}
                       // Reordering a filtered list would be ambiguous.
-                      dragDisabled={!!needle}
+                      dragDisabled={!!needle || derivedOrder}
                       onRemove={() => remove(id)}
                     />
                   );
@@ -3246,13 +3694,13 @@ function RelationValueEditor({
             </DndContext>
           </>
         ) : null}
-        {selected.length > 0 &&
+        {shownSelected.length > 0 &&
         !needle &&
         !search.isLoading &&
         unselectedRows.length === 0 ? null : (
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
-              {selected.length > 0
+              {shownSelected.length > 0 && !parentRelation
                 ? t("editor.properties.selectMore")
                 : t("editor.properties.selectAPage")}
             </div>
@@ -3290,7 +3738,8 @@ function RelationValueEditor({
                   key={row.documentId}
                   className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent disabled:opacity-50"
                   disabled={
-                    !searchIsCurrent || selected.length >= MAX_RELATION_TARGETS
+                    !searchIsCurrent ||
+                    (!parentRelation && selected.length >= MAX_RELATION_TARGETS)
                   }
                   onClick={() => add(row.documentId)}
                 >
@@ -3417,9 +3866,13 @@ function FilesMediaValueEditor({
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  const singleLink = property.sourceWriteback === true;
+
   function addItem(value: string) {
     if (!isValidFilesMediaLink(value)) return;
-    setItems((current) => mergeFilesMediaItems(current, value));
+    setItems((current) =>
+      mergeFilesMediaItems(singleLink ? [] : current, value),
+    );
     setLinkValue("");
   }
 
@@ -3455,10 +3908,11 @@ function FilesMediaValueEditor({
         return;
       }
       setUploading(true);
+      const uploadedUrls: string[] = [];
       try {
-        const uploadedUrls: string[] = [];
+        // Uploads are private to this page: only its readers can load them.
         for (const file of selectedFiles) {
-          uploadedUrls.push(await uploadImageFile(file));
+          uploadedUrls.push(await uploadImageFile(file, { documentId }));
         }
         setItems((current) => [...current, ...uploadedUrls]);
         toast.success(
@@ -3470,13 +3924,17 @@ function FilesMediaValueEditor({
           ),
         );
       } catch (error) {
+        // Images uploaded before the failure stay in the list.
+        if (uploadedUrls.length > 0) {
+          setItems((current) => [...current, ...uploadedUrls]);
+        }
         toast.error(imageUploadErrorMessage(error));
       } finally {
         setUploading(false);
         if (fileInputRef.current) fileInputRef.current.value = "";
       }
     },
-    [fileStorageConfigured, t],
+    [documentId, fileStorageConfigured, t],
   );
 
   useEffect(() => {
@@ -3496,7 +3954,12 @@ function FilesMediaValueEditor({
           linkInputRef.current?.reportValidity();
           return;
         }
-        void save(mergeFilesMediaItems(items, linkValue));
+        void save(
+          mergeFilesMediaItems(
+            singleLink && linkValue.trim() ? [] : items,
+            linkValue,
+          ),
+        );
       }}
     >
       <div className="grid max-h-48 gap-1 overflow-auto">
@@ -3567,15 +4030,17 @@ function FilesMediaValueEditor({
           {t("editor.properties.add")}
         </Button>
       </div>
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        multiple
-        disabled={!fileStorageConfigured}
-        className="sr-only"
-        onChange={(event) => void uploadFiles(event.currentTarget.files)}
-      />
+      {singleLink ? null : (
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          disabled={!fileStorageConfigured}
+          className="sr-only"
+          onChange={(event) => void uploadFiles(event.currentTarget.files)}
+        />
+      )}
       <FileStorageStatusGate
         status={fileUploadStatus}
         open={storageSetupOpen}
@@ -3587,22 +4052,24 @@ function FilesMediaValueEditor({
         }}
       />
       <div className="flex justify-end gap-2">
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            if (fileStorageConfigured) {
-              fileInputRef.current?.click();
-            } else {
-              setStorageSetupOpen(true);
-            }
-          }}
-          disabled={mutation.isPending || uploading}
-        >
-          <IconUpload className="size-3.5" />
-          {t("editor.properties.upload")}
-        </Button>
+        {singleLink ? null : (
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              if (fileStorageConfigured) {
+                fileInputRef.current?.click();
+              } else {
+                setStorageSetupOpen(true);
+              }
+            }}
+            disabled={mutation.isPending || uploading}
+          >
+            <IconUpload className="size-3.5" />
+            {t("editor.properties.upload")}
+          </Button>
+        )}
         <Button
           type="button"
           variant="ghost"
@@ -3869,18 +4336,24 @@ function DateValueEditor({
           onSelect={(_selected, day) => pickDay(day)}
         />
       )}
-      <div className="grid grid-cols-2 gap-2">
-        <label className="flex items-center gap-2 rounded-md border px-2.5 py-2 text-sm">
-          <input
-            type="checkbox"
-            checked={showEnd}
-            onChange={(event) => {
-              setShowEnd(event.target.checked);
-              if (!event.target.checked) setEndValue("");
-            }}
-          />
-          {t("database.endDate")}
-        </label>
+      <div
+        className={
+          property.sourceWriteback ? "grid gap-2" : "grid grid-cols-2 gap-2"
+        }
+      >
+        {property.sourceWriteback ? null : (
+          <label className="flex items-center gap-2 rounded-md border px-2.5 py-2 text-sm">
+            <input
+              type="checkbox"
+              checked={showEnd}
+              onChange={(event) => {
+                setShowEnd(event.target.checked);
+                if (!event.target.checked) setEndValue("");
+              }}
+            />
+            {t("database.endDate")}
+          </label>
+        )}
         <label className="flex items-center gap-2 rounded-md border px-2.5 py-2 text-sm">
           <input
             name="property-include-time"
@@ -4188,7 +4661,8 @@ function OptionValueEditor({
   const [optionQuery, setOptionQuery] = useState("");
   const filteredOptions = filterPropertyOptions(options, optionQuery);
   const firstFilteredOption = firstMatchingPropertyOption(options, optionQuery);
-  const canCreateOption = canCreatePropertyOption(options, optionQuery);
+  const canCreateOption =
+    !property.sourceWriteback && canCreatePropertyOption(options, optionQuery);
   const optionSearchInputRef = useRef<HTMLInputElement>(null);
   const currentSelectedIds = useMemo(() => {
     if (property.definition.type === "multi_select") {
@@ -4232,6 +4706,7 @@ function OptionValueEditor({
       name: property.definition.name,
       type: property.definition.type,
       options: { options: nextOptions },
+      ...propertyReadPrecondition(property.definition),
     });
     setOptionQuery("");
     if (property.definition.type === "multi_select") {
@@ -4347,6 +4822,26 @@ function OptionValueEditor({
 }
 
 export function AddProperty({
+  propertyTypes,
+  ...props
+}: ComponentProps<typeof AddPropertyPicker>) {
+  const types = useCollectionAddablePropertyTypes(
+    props.databaseDocumentId ?? props.documentId,
+    props.databaseId,
+    propertyTypes,
+  );
+  if (types.length === 0) return null;
+  const partial = types.length < CREATABLE_DOCUMENT_PROPERTY_TYPES.length;
+  return (
+    <AddPropertyPicker
+      {...props}
+      {...(partial ? { source: null, sources: [] } : {})}
+      propertyTypes={types}
+    />
+  );
+}
+
+function AddPropertyPicker({
   documentId,
   databaseDocumentId = documentId,
   databaseId,
@@ -4359,6 +4854,7 @@ export function AddProperty({
   onConnectSource,
   openRequestId = 0,
   onOpenRequestHandled,
+  propertyTypes,
 }: {
   documentId: string;
   databaseDocumentId?: string;
@@ -4372,6 +4868,7 @@ export function AddProperty({
   onConnectSource?: () => void;
   openRequestId?: number;
   onOpenRequestHandled?: (requestId: number) => void;
+  propertyTypes?: readonly DocumentPropertyType[];
 }) {
   const t = useT();
   const configure = useConfigureDocumentProperty(
@@ -4385,7 +4882,10 @@ export function AddProperty({
   const [sourceHandoffClosing, setSourceHandoffClosing] = useState(false);
   const handledOpenRequestId = useRef(0);
   const [typeQuery, setTypeQuery] = useState("");
-  const filteredPropertyTypes = filterDocumentPropertyTypes(typeQuery);
+  const filteredPropertyTypes = filterDocumentPropertyTypes(
+    typeQuery,
+    propertyTypes,
+  );
   const firstFilteredPropertyType = filteredPropertyTypes[0] ?? null;
   const allSources =
     sources && sources.length > 0 ? sources : source ? [source] : [];
@@ -4509,7 +5009,16 @@ export function AddProperty({
       setRelationDatabaseQuery("");
       setOpen(false);
     } catch (error) {
-      setAddPropertyError(error instanceof Error ? error.message : "");
+      setAddPropertyError(
+        (error as { errorCode?: unknown } | null)?.errorCode ===
+          "SYSTEM_DATABASE_UNSUPPORTED"
+          ? t("editor.properties.addPropertyTypeUnsupported", {
+              type: t(`editor.propertyTypes.${type}`),
+            })
+          : error instanceof Error
+            ? error.message
+            : "",
+      );
     } finally {
       setPendingPropertyType(null);
     }

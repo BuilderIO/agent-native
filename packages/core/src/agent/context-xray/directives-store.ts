@@ -7,7 +7,9 @@ import {
   type ContextDirectiveCreator,
   type ContextManifest,
 } from "../../shared/context-xray.js";
+import { contextLeaveOutItem, contextLeaveOutSegmentId } from "./leave-out.js";
 import { updateManifestSegmentStatus } from "./manifest.js";
+import { contextXrayStore } from "./schema-store.js";
 
 function directiveId(): string {
   return `ctxdir-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
@@ -36,6 +38,7 @@ export async function loadContextDirectives(
   threadId: string,
   opts: { ownerEmail?: string | null } = {},
 ): Promise<Map<string, ContextDirective>> {
+  await contextXrayStore.ready();
   const client = getDbExec();
   const ownerClause = opts.ownerEmail ? " AND owner_email = ?" : "";
   const args: unknown[] = [threadId, 1];
@@ -62,6 +65,7 @@ export async function upsertContextDirective(input: {
   ownerEmail: string;
   orgId?: string | null;
 }): Promise<ContextDirective> {
+  await contextXrayStore.ready();
   const client = getDbExec();
   const now = Date.now();
   const existing = await client.execute({
@@ -138,11 +142,59 @@ export async function deactivateContextDirective(input: {
   segmentId: string;
   ownerEmail: string;
 }): Promise<number> {
+  await contextXrayStore.ready();
   const result = await getDbExec().execute({
     sql: `UPDATE context_directives SET active = ?, updated_at = ? WHERE thread_id = ? AND segment_id = ? AND owner_email = ?`,
     args: [0, Date.now(), input.threadId, input.segmentId, input.ownerEmail],
   });
   return result.rowsAffected;
+}
+
+export async function loadContextLeaveOut(
+  threadId: string,
+  ownerEmail: string,
+): Promise<Set<string>> {
+  return contextLeaveOutFromDirectives(
+    await loadContextDirectives(threadId, { ownerEmail }),
+  );
+}
+
+/** The leave-out items a thread's directives evict. */
+export function contextLeaveOutFromDirectives(
+  directives: ReadonlyMap<string, ContextDirective>,
+): Set<string> {
+  const items = new Set<string>();
+  for (const directive of directives.values()) {
+    const item = contextLeaveOutItem(directive.segmentId);
+    if (item && directive.action === "evict") items.add(item);
+  }
+  return items;
+}
+
+export async function setContextLeaveOut(input: {
+  threadId: string;
+  item: string;
+  leftOut: boolean;
+  ownerEmail: string;
+  orgId?: string | null;
+}): Promise<Set<string>> {
+  const segmentId = contextLeaveOutSegmentId(input.item);
+  if (input.leftOut) {
+    await upsertContextDirective({
+      threadId: input.threadId,
+      segmentId,
+      action: "evict",
+      ownerEmail: input.ownerEmail,
+      orgId: input.orgId ?? null,
+    });
+  } else {
+    await deactivateContextDirective({
+      threadId: input.threadId,
+      segmentId,
+      ownerEmail: input.ownerEmail,
+    });
+  }
+  return loadContextLeaveOut(input.threadId, input.ownerEmail);
 }
 
 export async function readContextManifest(

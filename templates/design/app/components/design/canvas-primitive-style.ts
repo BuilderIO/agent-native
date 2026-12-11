@@ -14,10 +14,6 @@ export interface CanvasPrimitiveVisual {
   color?: string;
 }
 
-// ---------------------------------------------------------------------------
-// Canonical tokens
-// ---------------------------------------------------------------------------
-
 /** Default fill — a soft neutral gray. */
 // guard:allow-raw-color — a drawn shape must not retint with the document theme.
 export const DEFAULT_SHAPE_FILL = "rgb(217 217 217)";
@@ -32,7 +28,7 @@ const TEXT_BORDER = "0 solid transparent";
 
 const FRAME_BORDER = `${DEFAULT_STROKE_WIDTH_PX}px dashed ${DEFAULT_STROKE}`;
 
-const FRAME_FILL = "hsl(var(--primary) / 0.05)";
+const FRAME_FILL = "color-mix(in srgb, var(--canvas-accent) 5%, transparent)";
 
 const RECT_RADIUS = "0px";
 

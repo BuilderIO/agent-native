@@ -182,6 +182,7 @@ describe("isFrameworkGroupedAction", () => {
 describe("group membership resolves by name, not only by tag", () => {
   it("keeps suggestion amendments in the review group", () => {
     expect(CORE_ACTION_GROUPS["update-resource-suggestion"]).toBe("review");
+    expect(CORE_ACTION_GROUPS["reopen-resource-suggestion"]).toBe("review");
     expect(
       filterFrameworkToolGroups(
         { "update-resource-suggestion": {} },
