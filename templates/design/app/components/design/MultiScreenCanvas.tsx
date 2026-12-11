@@ -21,7 +21,6 @@ import {
   GradientStop,
   GradientTrack,
 } from "@agent-native/toolkit/ui/base-ui/paint-editor";
-import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { CopyIcon } from "@radix-ui/react-icons";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
