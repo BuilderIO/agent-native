@@ -1353,7 +1353,7 @@ describe("getOrgContext", () => {
       });
       expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(true);
       expect(mockPutUserSetting).not.toHaveBeenCalled();
-    }, 7000);
+    });
 
     it("keeps a matching-domain creation deferral distinct from lookup failure", async () => {
       process.env.AUTO_CREATE_DEFAULT_ORG = "1";
