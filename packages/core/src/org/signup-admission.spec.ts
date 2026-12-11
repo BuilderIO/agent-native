@@ -152,9 +152,6 @@ describe("app signup policies", () => {
   it.each([
     ["a refusal", { status: "refused" }],
     ["no opinion", undefined],
-    ["null", null],
-    ["a bare true", true],
-    ["an unknown status", { status: "allowed" }],
   ])("refuses on %s", async (_label, decision) => {
     policy("app", () => decision);
     await expect(enforceSignupAdmission(person)).rejects.toMatchObject({
@@ -162,33 +159,29 @@ describe("app signup policies", () => {
     });
   });
 
-  it("refuses when the policy throws", async () => {
-    policy("app", () => {
-      throw new Error("enrollment store is down");
-    });
-    await expect(isSignupAdmitted(person)).resolves.toBe(false);
-  });
-
-  it("refuses when the policy throws before returning a promise", async () => {
-    registerSignupAdmission({
-      id: "app",
-      admit: () => {
+  it.each<[string, () => unknown]>([
+    ["returns null", () => null],
+    ["returns a bare true", () => true],
+    ["returns an unknown status", () => ({ status: "allowed" })],
+    ["rejects", () => Promise.reject(new Error("enrollment store is down"))],
+    [
+      "throws",
+      () => {
         throw new Error("enrollment store is down");
       },
-    });
-    await expect(isSignupAdmitted(person)).resolves.toBe(false);
-  });
-
-  it.each([null, true, {}, { status: "maybe" }])(
-    "refuses when the policy returns %j, which is not a decision",
-    async (decision) => {
-      registerSignupAdmission({ id: "app", admit: () => decision as never });
+    ],
+  ])(
+    "refuses when a policy %s, whatever another says",
+    async (_label, admit) => {
+      policy("admits", () => ({ status: "admitted" }));
+      registerSignupAdmission({ id: "app", admit: admit as () => undefined });
       await expect(isSignupAdmitted(person)).resolves.toBe(false);
     },
   );
 
-  it("refuses when the policy does not answer in five seconds", async () => {
+  it("refuses when a policy does not answer in five seconds, whatever another says", async () => {
     vi.useFakeTimers();
+    policy("admits", () => ({ status: "admitted" }));
     registerSignupAdmission({ id: "app", admit: () => new Promise(() => {}) });
     const admitted = isSignupAdmitted(person);
     await vi.advanceTimersByTimeAsync(5_000);
@@ -310,10 +303,12 @@ describe("app signup policies", () => {
     const mine = { id: "app", admit };
     const remove = registerSignupAdmission(mine);
     registerSignupAdmission(mine);
-    vi.stubEnv("NODE_ENV", "production");
-    expect(() => registerSignupAdmission({ id: "app", admit })).toThrow(
-      /already registered/,
-    );
+    for (const env of ["production", undefined]) {
+      vi.stubEnv("NODE_ENV", env);
+      expect(() => registerSignupAdmission({ id: "app", admit })).toThrow(
+        /already registered/,
+      );
+    }
     vi.unstubAllEnvs();
     expect(() => registerSignupAdmission({ id: "", admit })).toThrow(/id/);
 
@@ -325,8 +320,16 @@ describe("app signup policies", () => {
   });
 
   it("takes the newer policy when a dev reload registers it again", async () => {
-    policy("app", () => ({ status: "admitted" }));
-    policy("app", () => ({ status: "refused" }));
-    await expect(isSignupAdmitted(person)).resolves.toBe(false);
+    vi.stubEnv("NODE_ENV", "development");
+    const older = vi.fn(() => ({ status: "refused" as const }));
+    const newer = vi.fn(() => ({ status: "admitted" as const }));
+    const removeOlder = registerSignupAdmission({ id: "app", admit: older });
+    registerSignupAdmission({ id: "app", admit: newer });
+    vi.unstubAllEnvs();
+    removeOlder();
+
+    await expect(isSignupAdmitted(person)).resolves.toBe(true);
+    expect(older).not.toHaveBeenCalled();
+    expect(newer).toHaveBeenCalledTimes(1);
   });
 });

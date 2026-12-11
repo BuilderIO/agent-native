@@ -26,7 +26,7 @@ export type SignupAdmissionDecision =
   | { status: "refused" };
 
 export interface SignupAdmissionPolicy {
-  /** Stable id; registering a different policy under it throws in production. */
+  /** Stable id; registering a different policy under it throws. */
   id: string;
   /**
    * Admit or refuse a new account. Return undefined for no opinion. A throw,
@@ -44,51 +44,44 @@ export interface SignupAdmissionPolicy {
 /** How long one policy may take before the sign-up is refused. */
 export const SIGNUP_POLICY_TIMEOUT_MS = 5_000;
 
-interface SignupPolicyRegistry {
-  policies: SignupAdmissionPolicy[];
-}
-
 const globals = globalThis as typeof globalThis & {
-  __agentNativeSignupPolicies?: SignupPolicyRegistry;
+  __agentNativeSignupPolicies?: Map<string, SignupAdmissionPolicy>;
 };
-const registry: SignupPolicyRegistry = (globals.__agentNativeSignupPolicies ??=
-  { policies: [] });
+const policies: Map<string, SignupAdmissionPolicy> =
+  (globals.__agentNativeSignupPolicies ??= new Map());
 
 /**
  * Register a signup policy. Every registered policy is asked, and one refusal
- * refuses the account. A different policy under an id already taken throws in
- * production; elsewhere it replaces the first, as a dev reload needs. Returns a
- * function that removes the policy.
+ * refuses the account. A different policy under an id already taken throws,
+ * except in development, where a reload replaces the first. Returns a function
+ * that removes the policy.
  */
 export function registerSignupAdmission(
   policy: SignupAdmissionPolicy,
 ): () => void {
   if (!policy.id) throw new Error("A signup policy needs an id.");
-  const existing = registry.policies.findIndex(
-    (entry) => entry.id === policy.id,
-  );
-  if (existing < 0) {
-    registry.policies.push(policy);
-  } else if (registry.policies[existing] !== policy) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error(
-        `Signup policy "${policy.id}" is already registered by another module.`,
-      );
-    }
-    registry.policies[existing] = policy;
+  const existing = policies.get(policy.id);
+  if (
+    existing &&
+    existing !== policy &&
+    process.env.NODE_ENV !== "development"
+  ) {
+    throw new Error(
+      `Signup policy "${policy.id}" is already registered by another module.`,
+    );
   }
+  policies.set(policy.id, policy);
   return () => {
-    const index = registry.policies.indexOf(policy);
-    if (index >= 0) registry.policies.splice(index, 1);
+    if (policies.get(policy.id) === policy) policies.delete(policy.id);
   };
 }
 
 export function hasSignupPolicies(): boolean {
-  return registry.policies.length > 0;
+  return policies.size > 0;
 }
 
 export function clearSignupPoliciesForTests(): void {
-  registry.policies.length = 0;
+  policies.clear();
 }
 
 const POLICY_TIMED_OUT = Symbol("signup-policy-timed-out");
@@ -135,7 +128,7 @@ export async function askSignupPolicies(
   request: SignupAdmissionRequest,
 ): Promise<"admitted" | "refused" | undefined> {
   let admitted = false;
-  for (const policy of [...registry.policies]) {
+  for (const policy of [...policies.values()]) {
     const answer = await askSignupPolicy(policy, request);
     if (answer === "refused") return "refused";
     if (answer === "admitted") admitted = true;

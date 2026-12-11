@@ -63,14 +63,16 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-An account is created only if a policy returns `admitted`. Returning
-`undefined` means no opinion. An error, or no answer within five seconds, counts
-as a refusal. If you register several policies, one refusal is enough.
+Apart from the exceptions below, an account is created only if a policy returns
+`admitted`. Returning `undefined` means no opinion. An error, or no answer within
+five seconds, counts as a refusal. If you register several policies, one refusal
+is enough.
 
 - **Unproven addresses:** `emailVerified` is `false` for a password signup,
   because the policy runs before the person confirms their address. It's also
   `false` for enterprise SSO and for sign-in through another app. Keep
-  `AUTH_REQUIRE_EMAIL_VERIFICATION=1` so nobody can use an address they don't own.
+  `AUTH_REQUIRE_EMAIL_VERIFICATION=1` so a password account can't be used until
+  its address is confirmed.
 - **Invitations:** in this mode an invitation doesn't admit anyone by itself.
   Check `hasPendingInvitation`, as the example does.
 - **Who isn't asked about:** addresses in `AUTH_BOOTSTRAP_ADMINS` and accounts

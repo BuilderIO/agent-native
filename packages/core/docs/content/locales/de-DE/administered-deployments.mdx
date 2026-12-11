@@ -48,9 +48,9 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Ein Konto wird nur erstellt, wenn eine Richtlinie `admitted` zurückgibt. `undefined` bedeutet keine Meinung. Ein Fehler oder keine Antwort innerhalb von fünf Sekunden gilt als Ablehnung. Bei mehreren Richtlinien genügt eine Ablehnung.
+Abgesehen von den Ausnahmen unten wird ein Konto nur erstellt, wenn eine Richtlinie `admitted` zurückgibt. `undefined` bedeutet keine Meinung. Ein Fehler oder keine Antwort innerhalb von fünf Sekunden gilt als Ablehnung. Bei mehreren Richtlinien genügt eine Ablehnung.
 
-- **Unbestätigte Adressen:** `emailVerified` ist bei einer Passwort-Registrierung `false`, weil die Richtlinie läuft, bevor die Person ihre Adresse bestätigt. Auch bei Unternehmens-SSO und bei der Anmeldung über eine andere App ist der Wert `false`. Lassen Sie `AUTH_REQUIRE_EMAIL_VERIFICATION=1` gesetzt, damit niemand eine fremde Adresse verwenden kann.
+- **Unbestätigte Adressen:** `emailVerified` ist bei einer Passwort-Registrierung `false`, weil die Richtlinie läuft, bevor die Person ihre Adresse bestätigt. Auch bei Unternehmens-SSO und bei der Anmeldung über eine andere App ist der Wert `false`. Lassen Sie `AUTH_REQUIRE_EMAIL_VERIFICATION=1` gesetzt, damit ein Passwortkonto erst nach Bestätigung seiner Adresse nutzbar ist.
 - **Einladungen:** In diesem Modus lässt eine Einladung allein niemanden zu. Prüfen Sie `hasPendingInvitation`, wie im Beispiel.
 - **Wer nicht geprüft wird:** Adressen in `AUTH_BOOTSTRAP_ADMINS` und über SCIM erstellte Konten. `AUTH_ALLOWED_EMAIL_DOMAINS` gilt weiterhin zuerst.
 - **Nebenwirkungen:** Eine Registrierung kann die Richtlinie mehrmals befragen, daher sollte sie keine Daten ändern.

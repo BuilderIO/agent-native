@@ -48,9 +48,9 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Account तभी बनता है जब कोई policy `admitted` लौटाए। `undefined` लौटाने का मतलब है कि उसकी कोई राय नहीं। Error आना या पाँच सेकंड में जवाब न मिलना इनकार माना जाता है। कई policies हों तो एक का इनकार काफ़ी है।
+नीचे दिए अपवादों को छोड़कर, account तभी बनता है जब कोई policy `admitted` लौटाए। `undefined` लौटाने का मतलब है कि उसकी कोई राय नहीं। Error आना या पाँच सेकंड में जवाब न मिलना इनकार माना जाता है। कई policies हों तो एक का इनकार काफ़ी है।
 
-- **बिना पुष्टि के पते:** password signup में `emailVerified` का मान `false` होता है, क्योंकि policy व्यक्ति के पता confirm करने से पहले चलती है। Enterprise SSO और किसी दूसरे app से sign in करने पर भी यह `false` होता है। `AUTH_REQUIRE_EMAIL_VERIFICATION=1` रखें ताकि कोई दूसरे का पता इस्तेमाल न कर सके।
+- **बिना पुष्टि के पते:** password signup में `emailVerified` का मान `false` होता है, क्योंकि policy व्यक्ति के पता confirm करने से पहले चलती है। Enterprise SSO और किसी दूसरे app से sign in करने पर भी यह `false` होता है। `AUTH_REQUIRE_EMAIL_VERIFICATION=1` रखें ताकि पता confirm होने तक password वाला account इस्तेमाल न हो सके।
 - **Invitations:** इस mode में सिर्फ़ invitation से किसी को प्रवेश नहीं मिलता। उदाहरण की तरह `hasPendingInvitation` जाँचें।
 - **किनके बारे में नहीं पूछा जाता:** `AUTH_BOOTSTRAP_ADMINS` के पते और SCIM से बने accounts। `AUTH_ALLOWED_EMAIL_DOMAINS` अब भी पहले लागू होता है।
 - **Side effects:** एक ही signup में policy से एक से ज़्यादा बार पूछा जा सकता है, इसलिए उसे कोई data नहीं बदलना चाहिए।

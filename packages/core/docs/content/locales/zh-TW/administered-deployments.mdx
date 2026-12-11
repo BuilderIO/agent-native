@@ -48,9 +48,9 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-只有當政策傳回 `admitted` 時才會建立帳戶。傳回 `undefined` 表示沒有意見。發生錯誤或五秒內沒有回應則視為拒絕。註冊多個政策時，只要有一個拒絕就會被拒絕。
+除下述例外情況外，只有當政策傳回 `admitted` 時才會建立帳戶。傳回 `undefined` 表示沒有意見。發生錯誤或五秒內沒有回應則視為拒絕。註冊多個政策時，只要有一個拒絕就會被拒絕。
 
-- **未確認的電子郵件：** 使用密碼註冊時，政策會在使用者確認電子郵件之前執行，因此 `emailVerified` 為 `false`。使用企業 SSO 或透過其他應用程式登入時也為 `false`。請保留 `AUTH_REQUIRE_EMAIL_VERIFICATION=1`，避免有人使用他人的電子郵件。
+- **未確認的電子郵件：** 使用密碼註冊時，政策會在使用者確認電子郵件之前執行，因此 `emailVerified` 為 `false`。使用企業 SSO 或透過其他應用程式登入時也為 `false`。請保留 `AUTH_REQUIRE_EMAIL_VERIFICATION=1`，這樣在電子郵件確認之前無法使用密碼帳戶。
 - **邀請：** 在此模式下，僅有邀請不會獲准註冊。請如範例檢查 `hasPendingInvitation`。
 - **不經過政策的帳戶：** `AUTH_BOOTSTRAP_ADMINS` 中的地址，以及透過 SCIM 建立的帳戶。`AUTH_ALLOWED_EMAIL_DOMAINS` 仍會先行檢查。
 - **副作用：** 一次註冊可能多次詢問政策，因此政策不應變更任何資料。

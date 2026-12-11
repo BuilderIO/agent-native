@@ -48,9 +48,9 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Una cuenta se crea solo si una política devuelve `admitted`. Devolver `undefined` significa que no opina. Un error, o no responder en cinco segundos, cuenta como rechazo. Si registras varias, basta con que una rechace.
+Salvo las excepciones de abajo, una cuenta se crea solo si una política devuelve `admitted`. Devolver `undefined` significa que no opina. Un error, o no responder en cinco segundos, cuenta como rechazo. Si registras varias, basta con que una rechace.
 
-- **Direcciones sin confirmar:** `emailVerified` es `false` en un registro con contraseña, porque la política se ejecuta antes de que la persona confirme su dirección. También es `false` con el SSO de empresa y al iniciar sesión a través de otra aplicación. Mantén `AUTH_REQUIRE_EMAIL_VERIFICATION=1` para que nadie use una dirección ajena.
+- **Direcciones sin confirmar:** `emailVerified` es `false` en un registro con contraseña, porque la política se ejecuta antes de que la persona confirme su dirección. También es `false` con el SSO de empresa y al iniciar sesión a través de otra aplicación. Mantén `AUTH_REQUIRE_EMAIL_VERIFICATION=1` para que una cuenta con contraseña no pueda usarse hasta confirmar su dirección.
 - **Invitaciones:** en este modo, una invitación por sí sola no admite a nadie. Comprueba `hasPendingInvitation`, como en el ejemplo.
 - **Por quién no se pregunta:** las direcciones de `AUTH_BOOTSTRAP_ADMINS` y las cuentas creadas mediante SCIM. `AUTH_ALLOWED_EMAIL_DOMAINS` se sigue aplicando primero.
 - **Efectos secundarios:** un mismo registro puede consultar la política más de una vez, así que no debería modificar datos.

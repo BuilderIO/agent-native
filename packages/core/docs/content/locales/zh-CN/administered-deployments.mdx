@@ -48,9 +48,9 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-只有当策略返回 `admitted` 时才会创建账户。返回 `undefined` 表示没有意见。出错或五秒内没有响应则视为拒绝。注册多个策略时，只要有一个拒绝就会被拒绝。
+除下述例外情况外，只有当策略返回 `admitted` 时才会创建账户。返回 `undefined` 表示没有意见。出错或五秒内没有响应则视为拒绝。注册多个策略时，只要有一个拒绝就会被拒绝。
 
-- **未确认的邮箱：** 使用密码注册时，策略会在用户确认邮箱之前运行，因此 `emailVerified` 为 `false`。使用企业 SSO 或通过其他应用登录时也为 `false`。请保留 `AUTH_REQUIRE_EMAIL_VERIFICATION=1`，防止有人使用他人的邮箱。
+- **未确认的邮箱：** 使用密码注册时，策略会在用户确认邮箱之前运行，因此 `emailVerified` 为 `false`。使用企业 SSO 或通过其他应用登录时也为 `false`。请保留 `AUTH_REQUIRE_EMAIL_VERIFICATION=1`，这样在邮箱确认之前无法使用密码账户。
 - **邀请：** 在此模式下，仅有邀请不会获准注册。请像示例那样检查 `hasPendingInvitation`。
 - **不经过策略的账户：** `AUTH_BOOTSTRAP_ADMINS` 中的邮箱以及通过 SCIM 创建的账户。`AUTH_ALLOWED_EMAIL_DOMAINS` 仍会先行检查。
 - **副作用：** 一次注册可能多次询问策略，因此策略不应更改任何数据。
