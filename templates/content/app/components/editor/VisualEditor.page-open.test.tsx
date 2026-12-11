@@ -780,7 +780,8 @@ describe("opening a page", () => {
       expect(opened.editor.state.doc.textContent).toBe(merged.join(""));
       await vi.waitFor(
         () => {
-          const payload: string | undefined = opened.onChange.mock.lastCall?.[0];
+          const payload: string | undefined =
+            opened.onChange.mock.lastCall?.[0];
           for (const text of merged) expect(payload).toContain(text);
         },
         { timeout: 5_000 },
