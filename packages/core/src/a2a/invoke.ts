@@ -304,7 +304,7 @@ export async function invokeAgent(
           },
         ),
     });
-    const managedTaskId = options.contextId ?? randomUUID();
+    const managedTaskId = randomUUID();
     const invokeHandler = async (): Promise<A2AHandlerResult> =>
       (await handler(
         {

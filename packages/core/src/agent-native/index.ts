@@ -26,6 +26,7 @@ export interface AgentNativeClientOptions {
   async?: boolean;
   timeoutMs?: number;
   pollIntervalMs?: number;
+  returnRecoverableArtifactsOnTimeout?: boolean;
   includeInvocationHint?: boolean;
   env?: Record<string, string | undefined>;
   runtime?: AgentNativeRuntime;
@@ -108,6 +109,8 @@ export function createAgentNativeClient(
       async: merged.async,
       timeoutMs: merged.timeoutMs,
       pollIntervalMs: merged.pollIntervalMs,
+      returnRecoverableArtifactsOnTimeout:
+        merged.returnRecoverableArtifactsOnTimeout,
       includeInvocationHint: merged.includeInvocationHint,
       runtime,
     });

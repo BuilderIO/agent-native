@@ -231,7 +231,7 @@ describe("invokeAgent", () => {
         parts: [{ type: "text" as const, text: "managed result" }],
       },
     }));
-    managedHandlerFactoryMock.mockReturnValueOnce(handler);
+    managedHandlerFactoryMock.mockReturnValue(handler);
     const rt = runtime({
       findAgent: vi.fn(async () => ({
         id: "anthropic-research",
@@ -256,9 +256,17 @@ describe("invokeAgent", () => {
       contextId: "context_fixture",
       runtime: rt,
     });
+    const nextResult = await invokeAgent({
+      target: "anthropic-research",
+      prompt: "Continue this research",
+      userEmail: "alice@example.test",
+      contextId: "context_fixture",
+      runtime: rt,
+    });
 
     expect(result.responseText).toBe("managed result");
-    expect(result.taskId).toBe("context_fixture");
+    expect(result.taskId).not.toBe("context_fixture");
+    expect(nextResult.taskId).not.toBe(result.taskId);
     expect(rt.callAgent).not.toHaveBeenCalled();
     expect(managedHandlerFactoryMock).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -274,7 +282,14 @@ describe("invokeAgent", () => {
         parts: [{ type: "text", text: "Research this repository" }],
       },
       expect.objectContaining({
-        taskId: "context_fixture",
+        taskId: result.taskId,
+        contextId: "context_fixture",
+      }),
+    );
+    expect(handler).toHaveBeenCalledTimes(2);
+    expect(handler.mock.calls[1]?.[1]).toEqual(
+      expect.objectContaining({
+        taskId: nextResult.taskId,
         contextId: "context_fixture",
       }),
     );
