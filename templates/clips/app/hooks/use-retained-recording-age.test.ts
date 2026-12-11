@@ -80,5 +80,4 @@ describe("retained recording reminder age", () => {
     ]);
     expect(await getRecordingBackupMeta("recently-kept")).not.toBeNull();
   });
-
 });

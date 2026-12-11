@@ -94,6 +94,7 @@ export async function findLocalRecordingsToFinish(
     liveRecordingBackupIds().catch(() => null),
   ]);
   const pending: RecordingBackupMeta[] = [];
+  const readyRetainedIds = new Set<string>();
   let waitingOnServer = 0;
   for (const meta of selectRecoverableRecordingBackups(metas, {
     liveIds,
@@ -130,12 +131,11 @@ export async function findLocalRecordingsToFinish(
           if (deleted === "busy") waitingOnServer += 1;
           continue;
         }
-        const kept =
-          !whole
-            ? "partial"
-            : proof === "mismatch"
-              ? "mismatch"
-              : "unverified";
+        const kept = !whole
+          ? "partial"
+          : proof === "mismatch"
+            ? "mismatch"
+            : "unverified";
         const claim = await claimRecordingBackupLock(meta.recordingId);
         if (claim.status !== "held") {
           if (claim.status === "busy") waitingOnServer += 1;
@@ -161,6 +161,7 @@ export async function findLocalRecordingsToFinish(
             waitingOnServer += 1;
             continue;
           }
+          readyRetainedIds.add(current.recordingId);
           const keptAfterUploadAt =
             current.keptAfterUpload === kept
               ? (current.keptAfterUploadAt ??
@@ -202,6 +203,7 @@ export async function findLocalRecordingsToFinish(
       if (Date.parse(meta.remindAfter ?? "") > nowMs) return false;
       if (
         includeOldRetainedCopies ||
+        !readyRetainedIds.has(meta.recordingId) ||
         (meta.keptAfterUpload !== "unverified" &&
           meta.keptAfterUpload !== "mismatch")
       ) {

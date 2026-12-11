@@ -464,8 +464,8 @@ export async function uploadLocalRecording(
     await persist({
       state: "recorded-local",
       lastError: failure?.message ?? null,
-      keptAfterUpload: meta.keptAfterUpload ?? null,
-      keptAfterUploadAt: meta.keptAfterUploadAt ?? null,
+      keptAfterUpload: null,
+      keptAfterUploadAt: null,
     });
     const failedAbortUrl = (error as { abortUrl?: string } | null)?.abortUrl;
     if (failure && failedAbortUrl) {

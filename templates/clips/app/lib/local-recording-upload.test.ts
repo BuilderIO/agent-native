@@ -333,8 +333,8 @@ describe("uploadLocalRecording", () => {
       "local-1",
       expect.objectContaining({
         state: "recorded-local",
-        keptAfterUpload: "mismatch",
-        keptAfterUploadAt: oldDate,
+        keptAfterUpload: null,
+        keptAfterUploadAt: null,
       }),
     );
   });
