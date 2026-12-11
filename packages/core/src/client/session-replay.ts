@@ -32,7 +32,6 @@ import {
 } from "./session-replay-privacy.js";
 import {
   decideReplayQuotaResponse,
-  MAX_REPLAY_QUOTA_PAUSE_MS,
   parseRetryAfterSeconds,
 } from "./session-replay-quota.js";
 import { scrubUrl } from "./url-scrub.js";
@@ -1317,6 +1316,13 @@ function enqueueReplayEvent(
   if (!state.options) return;
   const eventType = typeof event.type === "number" ? event.type : null;
   const nowMs = Date.now();
+  const serverRetryPause = getServerRetryPauses(state).get(
+    state.options.publicKey,
+  );
+  if (serverRetryPause) {
+    replayServerUploadsParked(state, nowMs);
+    return;
+  }
   if (state.pendingReplayUpload || replayUploadsParked(state, nowMs)) {
     if (eventType !== RRWEB_FULL_SNAPSHOT_EVENT_TYPE) return;
     state.queue = [];
@@ -1802,11 +1808,26 @@ function replayServerUploadsParked(
   if (!pause) return false;
   if (nowMs >= pause.untilMs) {
     clearReplayServerRetry(state, publicKey);
+    state.awaitingFullSnapshot = true;
+    const previousInternal = replayCaptureInternal;
+    replayCaptureInternal = true;
+    try {
+      state.takeFullSnapshot?.(true);
+    } catch (error) {
+      console.warn(
+        "[session-replay] could not re-anchor after server retry pause",
+        error,
+      );
+    } finally {
+      replayCaptureInternal = previousInternal;
+    }
     return false;
   }
-  if (reason && isFinalFlushReason(reason) && reason !== "auth-cleared") {
-    pause.reason = reason;
+  if (reason === "auth-cleared") {
+    clearReplayServerRetry(state, publicKey);
+    return false;
   }
+  if (reason && isFinalFlushReason(reason)) pause.reason = reason;
   return true;
 }
 
@@ -1825,10 +1846,9 @@ function scheduleReplayServerRetry(
         return;
       }
       if (state.options?.publicKey !== publicKey) return;
-      clearReplayServerRetry(state, publicKey);
       void flushSessionReplay(pause.reason);
     },
-    Math.max(0, pause.untilMs - Date.now()),
+    Math.min(2_147_483_647, Math.max(0, pause.untilMs - Date.now())),
   );
 }
 
@@ -2393,18 +2413,17 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
         rejectedStatus === 503 &&
         error instanceof ReplayUploadHttpError &&
         !isTerminalReplayFlushReason(reason) &&
-        reason !== "auth-cleared"
+        reason !== "auth-cleared" &&
+        state.pendingFlushReason !== "auth-cleared"
       ) {
         const retryAfterMs = Math.min(
+          Number.MAX_SAFE_INTEGER,
           Math.max(
             1,
             error.retryAfterSeconds ??
               DEFAULT_TRANSIENT_REPLAY_RETRY_AFTER_SECONDS,
           ) * 1000,
-          MAX_REPLAY_QUOTA_PAUSE_MS,
         );
-        state.queue = [];
-        state.queuedBytes = 0;
         state.awaitingFullSnapshot = true;
         const existingPause = getServerRetryPauses(state).get(
           payload.publicKey,
@@ -2457,6 +2476,14 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
         !isUnsplittableOversizedBatch;
       if (consentGeneration !== replayConsentGeneration) {
         // Withdrawn while in flight; nothing goes back on the queue.
+      } else if (
+        rejectedStatus === 503 &&
+        (reason === "auth-cleared" ||
+          state.pendingFlushReason === "auth-cleared")
+      ) {
+        state.retryBatches = [];
+        state.queue = [];
+        state.queuedBytes = 0;
       } else if (splitBatch) {
         state.retryBatches.unshift(...splitBatch);
         splitRejectedBatch = true;
@@ -4126,7 +4153,14 @@ async function startSessionReplayRecorder(
 export async function stopSessionReplay(reason = "manual"): Promise<void> {
   const state = getState();
   if (reason === "auth-cleared" && state.options?.publicKey) {
-    clearReplayServerRetry(state, state.options.publicKey);
+    const publicKey = state.options.publicKey;
+    const hadServerRetryPause = getServerRetryPauses(state).has(publicKey);
+    clearReplayServerRetry(state, publicKey);
+    if (hadServerRetryPause) {
+      state.retryBatches = [];
+      state.queue = [];
+      state.queuedBytes = 0;
+    }
   }
   const authClearedReplayId =
     reason === "auth-cleared"

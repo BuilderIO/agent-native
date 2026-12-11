@@ -302,6 +302,8 @@ describe("session replay", () => {
     recordMock.mockReset();
     delete (recordMock as typeof recordMock & { addCustomEvent?: unknown })
       .addCustomEvent;
+    delete (recordMock as typeof recordMock & { takeFullSnapshot?: unknown })
+      .takeFullSnapshot;
     sentryMock.init.mockReset();
     sentryMock.setTag.mockReset();
     sentryMock.setUser.mockReset();
@@ -4462,15 +4464,207 @@ describe("session replay", () => {
 
       vi.setSystemTime(nowMs + 120_000);
       await flushSessionReplay("retry");
-      expect(fetchMock).toHaveBeenCalledTimes(4);
+      expect(fetchMock).toHaveBeenCalledTimes(3);
       const requestBodies = await Promise.all(
         fetchMock.mock.calls.map(([, init]) =>
           parseReplayUpload(init as RequestInit),
         ),
       );
       expect(requestBodies[2].events[0].data.href).toBe("/transient");
-      expect(requestBodies[3].events[0].data.href).toBe("/later");
       await stopSessionReplay();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("retains events queued during a failed replay upload", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchMock } = installBrowser(
+        "https://app.agent-native.com/inbox",
+      );
+      const firstResponse = deferred<Response>();
+      fetchMock
+        .mockReturnValueOnce(firstResponse.promise)
+        .mockResolvedValueOnce(new Response("{}"))
+        .mockResolvedValueOnce(new Response("{}"));
+      type ReplayTestEvent = { type: number; data: { href: string } };
+      let emitReplayEvent = (_event: ReplayTestEvent) => {};
+      recordMock.mockImplementation(
+        (options: { emit: (event: ReplayTestEvent) => void }) => {
+          emitReplayEvent = options.emit;
+          return vi.fn();
+        },
+      );
+      const replay = await freshSessionReplay();
+      await replay.startSessionReplay({
+        publicKey: "anpk_test",
+        endpoint: "https://analytics.example.test/session-replay",
+        maxEventsPerBatch: 1,
+        flushIntervalMs: 100_000,
+      });
+
+      emitReplayEvent({ type: 3, data: { href: "/first" } });
+      await vi.advanceTimersByTimeAsync(0);
+      emitReplayEvent({ type: 3, data: { href: "/during-upload" } });
+      firstResponse.resolve(
+        new Response("service unavailable", {
+          status: 503,
+          headers: { "Retry-After": "60" },
+        }),
+      );
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(60_000);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      const bodies = await Promise.all(
+        fetchMock.mock.calls.map(([, init]) =>
+          parseReplayUpload(init as RequestInit),
+        ),
+      );
+      expect(bodies[1].events[0].data.href).toBe("/first");
+      expect(bodies[2].events[0].data.href).toBe("/during-upload");
+      await replay.stopSessionReplay();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("drops retained replay batches when auth clears during a 503 upload", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchMock } = installBrowser(
+        "https://app.agent-native.com/inbox",
+      );
+      const firstResponse = deferred<Response>();
+      fetchMock.mockReturnValueOnce(firstResponse.promise);
+      type ReplayTestEvent = { type: number; data: { href: string } };
+      let emitReplayEvent = (_event: ReplayTestEvent) => {};
+      recordMock.mockImplementation(
+        (options: { emit: (event: ReplayTestEvent) => void }) => {
+          emitReplayEvent = options.emit;
+          return vi.fn();
+        },
+      );
+      const replay = await freshSessionReplay();
+      await replay.startSessionReplay({
+        publicKey: "anpk_test",
+        endpoint: "https://analytics.example.test/session-replay",
+        maxEventsPerBatch: 1,
+        flushIntervalMs: 100_000,
+      });
+
+      emitReplayEvent({ type: 3, data: { href: "/private" } });
+      await vi.advanceTimersByTimeAsync(0);
+      const stop = replay.stopSessionReplay("auth-cleared");
+      firstResponse.resolve(
+        new Response("service unavailable", {
+          status: 503,
+          headers: { "Retry-After": "60" },
+        }),
+      );
+      await vi.advanceTimersByTimeAsync(0);
+      await stop;
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("honors Retry-After values longer than five minutes", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchMock } = installBrowser(
+        "https://app.agent-native.com/inbox",
+      );
+      fetchMock
+        .mockResolvedValueOnce(
+          new Response("service unavailable", {
+            status: 503,
+            headers: { "Retry-After": "360" },
+          }),
+        )
+        .mockResolvedValue(new Response("{}"));
+      type ReplayTestEvent = { type: number; data: { href: string } };
+      let emitReplayEvent = (_event: ReplayTestEvent) => {};
+      recordMock.mockImplementation(
+        (options: { emit: (event: ReplayTestEvent) => void }) => {
+          emitReplayEvent = options.emit;
+          return vi.fn();
+        },
+      );
+      const replay = await freshSessionReplay();
+      await replay.startSessionReplay({
+        publicKey: "anpk_test",
+        endpoint: "https://analytics.example.test/session-replay",
+        maxEventsPerBatch: 1,
+        flushIntervalMs: 100_000,
+      });
+
+      emitReplayEvent({ type: 3, data: { href: "/long-retry-after" } });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(300_000);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      await replay.stopSessionReplay();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("re-anchors the active recording when a server retry pause expires", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchMock } = installBrowser(
+        "https://app.agent-native.com/inbox",
+      );
+      fetchMock
+        .mockResolvedValueOnce(
+          new Response("service unavailable", {
+            status: 503,
+            headers: { "Retry-After": "60" },
+          }),
+        )
+        .mockResolvedValue(new Response("{}"));
+      type ReplayTestEvent = { type: number; data: { href: string } };
+      let emitReplayEvent = (_event: ReplayTestEvent) => {};
+      recordMock.mockImplementation(
+        (options: { emit: (event: ReplayTestEvent) => void }) => {
+          emitReplayEvent = options.emit;
+          return vi.fn();
+        },
+      );
+      const takeFullSnapshot = vi.fn(() => {
+        emitReplayEvent({ type: 2, data: { href: "/re-anchored" } });
+      });
+      Object.assign(recordMock, { takeFullSnapshot });
+      const replay = await freshSessionReplay();
+      await replay.startSessionReplay({
+        publicKey: "anpk_test",
+        endpoint: "https://analytics.example.test/session-replay",
+        maxEventsPerBatch: 1,
+        flushIntervalMs: 100_000,
+      });
+
+      emitReplayEvent({ type: 3, data: { href: "/before-pause" } });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      emitReplayEvent({ type: 3, data: { href: "/during-pause" } });
+      expect((globalThis as any)[replayStateKey].queue).toHaveLength(0);
+      await vi.advanceTimersByTimeAsync(60_000);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(takeFullSnapshot).toHaveBeenCalledWith(true);
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      const snapshot = await parseReplayUpload(
+        fetchMock.mock.calls[2]?.[1] as RequestInit,
+      );
+      expect(snapshot.events[0].type).toBe(2);
+      await replay.stopSessionReplay();
     } finally {
       vi.useRealTimers();
     }
