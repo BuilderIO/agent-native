@@ -35,6 +35,10 @@ export interface CalendarAccountForEvents {
   refreshTokenSecretRef?: string | null;
 }
 
+export type CalendarAccess =
+  | { ok: true; accessToken: string }
+  | { ok: false; reason: string };
+
 export interface CalendarFetchError {
   accountId: string;
   error: string;
@@ -88,8 +92,28 @@ export function shouldMarkNeedsReauth(message: string): boolean {
 export async function resolveCalendarAccessToken(
   account: CalendarAccountForEvents,
 ): Promise<string | null> {
+  const access = await resolveCalendarAccess(account);
+  return access.ok ? access.accessToken : null;
+}
+
+function unavailable(reason: string): CalendarAccess {
+  return { ok: false, reason };
+}
+
+export async function resolveCalendarAccess(
+  account: CalendarAccountForEvents,
+): Promise<CalendarAccess> {
   const credentialCandidates = await resolveGoogleOAuthCredentialCandidates();
-  if (!credentialCandidates.length || !account.ownerEmail) return null;
+  if (!credentialCandidates.length) {
+    return unavailable(
+      "Clips has no Google OAuth client configured, so it can't read this calendar.",
+    );
+  }
+  if (!account.ownerEmail) {
+    return unavailable(
+      "This calendar account has no owner, so Clips can't read its saved Google tokens.",
+    );
+  }
 
   let bundle: AccessTokenBundle | null = null;
   if (account.accessTokenSecretRef) {
@@ -106,19 +130,27 @@ export async function resolveCalendarAccessToken(
     bundle.expiresAt &&
     Date.now() < bundle.expiresAt - 5 * 60 * 1000
   ) {
-    return bundle.accessToken;
+    return { ok: true, accessToken: bundle.accessToken };
   }
   if (bundle?.accessToken && !bundle.expiresAt) {
-    return bundle.accessToken;
+    return { ok: true, accessToken: bundle.accessToken };
   }
 
-  if (!account.refreshTokenSecretRef) return null;
+  if (!account.refreshTokenSecretRef) {
+    return unavailable(
+      "Google gave Clips no refresh token when this account was connected, so the access token couldn't be renewed once it expired.",
+    );
+  }
   const refreshSecret = await readAppSecret({
     key: account.refreshTokenSecretRef,
     scope: "user",
     scopeId: account.ownerEmail,
   });
-  if (!refreshSecret?.value) return null;
+  if (!refreshSecret?.value) {
+    return unavailable(
+      "Clips' saved Google refresh token for this account is missing.",
+    );
+  }
 
   let refreshed;
   try {
@@ -127,17 +159,25 @@ export async function resolveCalendarAccessToken(
       credentials: credentialCandidates,
     });
   } catch (err) {
-    if (isPermanentRefreshFailure(err)) return null;
+    if (isPermanentRefreshFailure(err)) {
+      return unavailable(
+        `Google refused to renew the access token. ${errorMessage(err)}`,
+      );
+    }
     if (
       bundle?.accessToken &&
       bundle.expiresAt &&
       bundle.expiresAt > Date.now() + CALENDAR_REQUEST_SAFETY_MARGIN_MS
     ) {
-      return bundle.accessToken;
+      return { ok: true, accessToken: bundle.accessToken };
     }
     throw err;
   }
-  if (!refreshed.access_token) return null;
+  if (!refreshed.access_token) {
+    return unavailable(
+      "Google answered the token renewal without an access token.",
+    );
+  }
   if (account.accessTokenSecretRef) {
     await writeAppSecret({
       key: account.accessTokenSecretRef,
@@ -153,7 +193,23 @@ export async function resolveCalendarAccessToken(
       scopeId: account.ownerEmail,
     });
   }
-  return refreshed.access_token;
+  return { ok: true, accessToken: refreshed.access_token };
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error
+    ? error.message
+    : typeof error === "string"
+      ? error || "Calendar failed"
+      : "Calendar failed";
+}
+
+function needsReconnectError(reason: string, at: string): string {
+  const oneLine = reason.replace(/\s+/g, " ").trim();
+  return `Google Calendar needs to be reconnected (since ${at}). ${oneLine}`.slice(
+    0,
+    500,
+  );
 }
 
 export async function recordCalendarFetchSuccess(
@@ -183,25 +239,19 @@ export async function recordCalendarFetchError(
   error: unknown,
   options: { needsReauth?: boolean } = {},
 ): Promise<CalendarFetchError> {
-  const message =
-    error instanceof Error
-      ? error.message
-      : typeof error === "string"
-        ? error || "Calendar failed"
-        : "Calendar failed";
+  const message = errorMessage(error);
   const needsReauth = options.needsReauth ?? shouldMarkNeedsReauth(message);
   if (!account.ownerEmail) {
     return { accountId: account.id, error: message, needsReauth };
   }
   const db = getDb();
+  const now = new Date().toISOString();
   await db
     .update(schema.calendarAccounts)
     .set({
       ...(needsReauth ? { status: "needs-reauth" as const } : {}),
-      lastSyncError: needsReauth
-        ? "Google Calendar needs to be reconnected."
-        : message,
-      updatedAt: new Date().toISOString(),
+      lastSyncError: needsReauth ? needsReconnectError(message, now) : message,
+      updatedAt: now,
     })
     .where(
       and(
@@ -345,9 +395,9 @@ export async function fetchLiveCalendarEventFromId(virtualId: string) {
   if (!account || account.provider !== "google") return null;
   if (!isCalendarEnabled(account, parsed.calendarId)) return null;
 
-  let accessToken: string | null;
+  let access: CalendarAccess;
   try {
-    accessToken = await resolveCalendarAccessToken(account);
+    access = await resolveCalendarAccess(account);
   } catch (err) {
     await recordCalendarFetchError(account, err);
     throw new CalendarEventUnavailableError(
@@ -355,14 +405,15 @@ export async function fetchLiveCalendarEventFromId(virtualId: string) {
       { cause: err },
     );
   }
-  if (!accessToken) {
-    await recordCalendarFetchError(account, new Error("Token refresh failed"), {
+  if (!access.ok) {
+    await recordCalendarFetchError(account, new Error(access.reason), {
       needsReauth: true,
     });
     throw new CalendarEventUnavailableError(
       "Google Calendar needs to be reconnected before this event can load.",
     );
   }
+  const accessToken = access.accessToken;
 
   try {
     const event = await getEvent({

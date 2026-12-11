@@ -30,7 +30,7 @@ import {
   isTimedCalendarEvent,
   recordCalendarFetchError,
   recordCalendarFetchSuccess,
-  resolveCalendarAccessToken,
+  resolveCalendarAccess,
   type CalendarFetchError,
 } from "../server/lib/calendar-event-meetings.js";
 import { listEnabledCalendarEvents } from "../server/lib/calendar-sources.js";
@@ -291,17 +291,18 @@ export default defineAction({
         if (account.provider !== "google") continue;
 
         try {
-          const accessToken = await resolveCalendarAccessToken(account);
-          if (!accessToken) {
+          const access = await resolveCalendarAccess(account);
+          if (!access.ok) {
             calendarErrors.push(
               await recordCalendarFetchError(
                 account,
-                new Error("Token refresh failed"),
+                new Error(access.reason),
                 { needsReauth: true },
               ),
             );
             continue;
           }
+          const accessToken = access.accessToken;
 
           const timeMin =
             args.view === "past"

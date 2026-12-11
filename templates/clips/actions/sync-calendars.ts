@@ -25,7 +25,7 @@ import { getDb, schema } from "../server/db/index.js";
 import {
   recordCalendarFetchError,
   recordCalendarFetchSuccess,
-  resolveCalendarAccessToken,
+  resolveCalendarAccess,
   shouldMarkNeedsReauth,
   storedCalendarId,
 } from "../server/lib/calendar-event-meetings.js";
@@ -87,19 +87,18 @@ export default defineAction({
       let perAccountEvents = 0;
       let perAccountMeetings = 0;
       try {
-        const accessToken = await resolveCalendarAccessToken(account);
-        if (!accessToken) {
-          await recordCalendarFetchError(
-            account,
-            new Error("Token refresh failed"),
-            { needsReauth: true },
-          );
+        const access = await resolveCalendarAccess(account);
+        if (!access.ok) {
+          await recordCalendarFetchError(account, new Error(access.reason), {
+            needsReauth: true,
+          });
           errors.push({
             accountId: account.id,
             error: "needs-reauth",
           });
           continue;
         }
+        const accessToken = access.accessToken;
 
         const { items, error: calendarError } = await listEnabledCalendarEvents(
           {

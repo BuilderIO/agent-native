@@ -78,6 +78,7 @@ import {
   parseCalendarMeetingId,
   recordCalendarFetchError,
   recordCalendarFetchSuccess,
+  resolveCalendarAccess,
   resolveCalendarAccessToken,
   shouldMarkNeedsReauth,
 } from "./calendar-event-meetings";
@@ -257,25 +258,50 @@ describe("calendar fetch status recording", () => {
   });
 
   it("persists and returns an explicit reauthentication decision", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-07-09T16:05:00.000Z"));
     const { set } = mockAccountUpdate();
 
-    const result = await recordCalendarFetchError(
+    try {
+      const result = await recordCalendarFetchError(
+        calendarAccount,
+        new Error("Token refresh failed"),
+        { needsReauth: true },
+      );
+
+      expect(set).toHaveBeenCalledWith(
+        expect.objectContaining({
+          status: "needs-reauth",
+          lastSyncError:
+            "Google Calendar needs to be reconnected (since 2026-07-09T16:05:00.000Z). Token refresh failed",
+        }),
+      );
+      expect(result).toEqual({
+        accountId: "calendar_1",
+        error: "Token refresh failed",
+        needsReauth: true,
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps a reconnect reason on one line and within 500 characters", async () => {
+    const { set } = mockAccountUpdate();
+
+    await recordCalendarFetchError(
       calendarAccount,
-      new Error("Token refresh failed"),
+      new Error(
+        `Google Calendar list failed (401): {\n  "error": "${"x".repeat(600)}"\n}`,
+      ),
       { needsReauth: true },
     );
 
-    expect(set).toHaveBeenCalledWith(
-      expect.objectContaining({
-        status: "needs-reauth",
-        lastSyncError: "Google Calendar needs to be reconnected.",
-      }),
+    const stored = String(set.mock.calls[0][0].lastSyncError);
+    expect(stored).toMatch(
+      /^Google Calendar needs to be reconnected \(since .+\)\. Google Calendar list failed \(401\): \{ "error": "x+$/,
     );
-    expect(result).toEqual({
-      accountId: "calendar_1",
-      error: "Token refresh failed",
-      needsReauth: true,
-    });
+    expect(stored).toHaveLength(500);
   });
 
   it("records success only while the account remains connected", async () => {
@@ -368,6 +394,84 @@ describe("calendar access token refresh", () => {
     await expect(
       resolveCalendarAccessToken(calendarAccount),
     ).resolves.toBeNull();
+  });
+
+  it("gives Google's refusal as the reason a refresh can't continue", async () => {
+    mockStoredTokens(Date.now() - 1);
+    calendarMocks.refreshAccessTokenWithFallback.mockRejectedValue(
+      new Error(
+        "Google token refresh failed (400): invalid_grant (Token has been expired or revoked.)",
+      ),
+    );
+
+    await expect(resolveCalendarAccess(calendarAccount)).resolves.toEqual({
+      ok: false,
+      reason:
+        "Google refused to renew the access token. Google token refresh failed (400): invalid_grant (Token has been expired or revoked.)",
+    });
+  });
+
+  it("says when the account was connected without a refresh token", async () => {
+    calendarMocks.readAppSecret.mockResolvedValueOnce({
+      value: JSON.stringify({
+        accessToken: "existing-access-token",
+        expiresAt: Date.now() - 1,
+      }),
+    });
+
+    await expect(
+      resolveCalendarAccess({ ...calendarAccount, refreshTokenSecretRef: null }),
+    ).resolves.toEqual({
+      ok: false,
+      reason:
+        "Google gave Clips no refresh token when this account was connected, so the access token couldn't be renewed once it expired.",
+    });
+    expect(calendarMocks.refreshAccessTokenWithFallback).not.toHaveBeenCalled();
+  });
+
+  it("says when the saved refresh token is missing", async () => {
+    calendarMocks.readAppSecret
+      .mockResolvedValueOnce({
+        value: JSON.stringify({
+          accessToken: "existing-access-token",
+          expiresAt: Date.now() - 1,
+        }),
+      })
+      .mockResolvedValueOnce(null);
+
+    await expect(resolveCalendarAccess(calendarAccount)).resolves.toEqual({
+      ok: false,
+      reason: "Clips' saved Google refresh token for this account is missing.",
+    });
+  });
+
+  it("says when Google answers a renewal without an access token", async () => {
+    mockStoredTokens(Date.now() - 1);
+    calendarMocks.refreshAccessTokenWithFallback.mockResolvedValue({});
+
+    await expect(resolveCalendarAccess(calendarAccount)).resolves.toEqual({
+      ok: false,
+      reason: "Google answered the token renewal without an access token.",
+    });
+  });
+
+  it("returns a renewed access token and saves it", async () => {
+    mockStoredTokens(Date.now() - 1);
+    calendarMocks.refreshAccessTokenWithFallback.mockResolvedValue({
+      access_token: "renewed-access-token",
+      expires_in: 3600,
+    });
+
+    await expect(resolveCalendarAccess(calendarAccount)).resolves.toEqual({
+      ok: true,
+      accessToken: "renewed-access-token",
+    });
+    expect(calendarMocks.writeAppSecret).toHaveBeenCalledWith(
+      expect.objectContaining({
+        key: "calendar-access-token",
+        scopeId: "user@example.com",
+      }),
+    );
   });
 });
 

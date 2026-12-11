@@ -107,6 +107,28 @@ export async function resolveGoogleOAuthCredentialCandidates(): Promise<
   });
 }
 
+function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+export function describeGoogleOAuthError(body: string): string {
+  const parsed = parseJson(body) as {
+    error?: unknown;
+    error_description?: unknown;
+  } | null;
+  if (parsed && typeof parsed.error === "string") {
+    return typeof parsed.error_description === "string" &&
+      parsed.error_description
+      ? `${parsed.error} (${parsed.error_description})`
+      : parsed.error;
+  }
+  return body.replace(/\s+/g, " ").trim().slice(0, 300);
+}
+
 export async function exchangeCode(
   args: ExchangeCodeArgs,
 ): Promise<GoogleTokenResponse> {
@@ -124,7 +146,9 @@ export async function exchangeCode(
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Google token exchange failed (${res.status}): ${text}`);
+    throw new Error(
+      `Google token exchange failed (${res.status}): ${describeGoogleOAuthError(text)}`,
+    );
   }
   return (await res.json()) as GoogleTokenResponse;
 }
@@ -147,7 +171,9 @@ export async function refreshAccessToken(args: {
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Google token refresh failed (${res.status}): ${text}`);
+    throw new Error(
+      `Google token refresh failed (${res.status}): ${describeGoogleOAuthError(text)}`,
+    );
   }
   return (await res.json()) as GoogleTokenResponse;
 }
