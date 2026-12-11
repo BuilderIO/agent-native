@@ -787,6 +787,7 @@ describe("the release that stops copying", () => {
       .then(() => {
         stopped = true;
       });
+    // fixed-sleep-ok: gives the stop several polls, to show it keeps waiting while the lease is live
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(stopped).toBe(false);
     const meanwhile = await getSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY);
