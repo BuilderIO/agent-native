@@ -728,8 +728,7 @@ export function useEditorModes({
     { designId: id ?? "", frameId: capturedFrameAtPage ?? "" },
     {
       enabled: Boolean(id) && Boolean(capturedFrameAtPage),
-      refetchInterval: (query) =>
-        query.state.data?.batch || query.state.data?.running ? 2000 : false,
+      refetchInterval: (query) => (query.state.data?.running ? 2000 : false),
     },
   );
   const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);

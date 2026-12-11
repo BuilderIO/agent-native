@@ -14,19 +14,28 @@ const change = (nodeId: string): PendingChange => ({
 });
 
 describe("buildStatusView", () => {
-  it("maps sent rows to building, missed rows to missed, and failed frames to build-failed", () => {
+  it("shows building only while a run is in flight, and failed frames as build-failed", () => {
     const sent = change("a");
     const missed = change("b");
     const failed = { ...change("c"), frameId: "f3" };
-    const view = buildStatusView([
-      { key: changeKey(sent), frameId: "f1", status: "sent" },
-      { key: changeKey(missed), frameId: "f1", status: "missed" },
-      { key: changeKey(failed), frameId: "f3", status: "error" },
-      { key: changeKey(change("d")), frameId: "f4", status: "unconfirmed" },
-    ]);
+    const rows = [
+      { key: changeKey(sent), frameId: "f1", status: "sent" as const },
+      { key: changeKey(missed), frameId: "f1", status: "missed" as const },
+      { key: changeKey(failed), frameId: "f3", status: "error" as const },
+      {
+        key: changeKey(change("d")),
+        frameId: "f4",
+        status: "unconfirmed" as const,
+      },
+    ];
+    const view = buildStatusView(rows, false);
     expect(view.stateOf(sent)).toBe("building");
     expect(view.stateOf(missed)).toBe("missed");
     expect(view.stateOf(change("unbuilt"))).toBe("queued");
-    expect(view.frameBadge).toEqual({ f1: "building", f3: "build-failed" });
+    expect(view.frameBadge).toEqual({ f3: "build-failed" });
+    expect(buildStatusView(rows, true).frameBadge).toEqual({
+      f3: "build-failed",
+      f4: "building",
+    });
   });
 });

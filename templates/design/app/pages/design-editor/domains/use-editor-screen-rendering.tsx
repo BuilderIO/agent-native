@@ -2,6 +2,7 @@ import { useActionMutation } from "@agent-native/core/client/hooks";
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
+import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
 import { JUST_THIS_ONE_ATTRIBUTE } from "@shared/code-layer";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
 import { isRunningAppSourceType } from "@shared/source-mode";
@@ -324,7 +325,9 @@ export function useEditorScreenRendering({
     editorSourceAndSync;
 
   const [applyToSourcePending, setApplyToSourcePending] = useState(false);
-  const buildFrames = useActionMutation("build-frame-changes");
+  const buildFrames = useActionMutation("build-frame-changes", {
+    mutationKey: BUILD_FRAME_CHANGES_KEY,
+  });
   const retryBuildFrame = useCallback(
     (frameId: string) =>
       buildFrames.mutate(

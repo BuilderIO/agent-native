@@ -11,6 +11,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/popover";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { Cross2Icon } from "@radix-ui/react-icons";
+import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
 import { changeKey, type PendingChange } from "@shared/pending-changes";
 
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
@@ -33,7 +34,9 @@ export function BuildMenu({
 }: BuildMenuProps) {
   const t = useT();
   const reportLimit = useReportAnStudioLimit();
-  const build = useActionMutation("build-frame-changes");
+  const build = useActionMutation("build-frame-changes", {
+    mutationKey: BUILD_FRAME_CHANGES_KEY,
+  });
   const retry = useActionMutation("retry-frame-change");
   const runBuild = () =>
     build.mutate(

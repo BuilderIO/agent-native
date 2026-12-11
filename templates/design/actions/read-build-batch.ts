@@ -1,10 +1,11 @@
 import { defineAction } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, desc, eq, isNotNull, type SQL } from "drizzle-orm";
+import { and, desc, eq, gt, isNotNull, type SQL } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
+import { APP_RUN_MAX_WAIT_MS } from "../server/lib/app-runs.js";
 import { itemAt } from "../shared/item-at.js";
 import { changeKey, type PendingChange } from "../shared/pending-changes.js";
 
@@ -68,6 +69,10 @@ export default defineAction({
             eq(schema.designAppRuns.designId, designId),
             eq(schema.designAppRuns.kind, "build"),
             eq(schema.designAppRuns.outcome, "running"),
+            gt(
+              schema.designAppRuns.startedAt,
+              new Date(Date.now() - APP_RUN_MAX_WAIT_MS).toISOString(),
+            ),
           ),
         )
         .limit(1),
