@@ -704,7 +704,11 @@ describe("uploadLocalRecording", () => {
     expect(mocks.deleteRecordingBackup).not.toHaveBeenCalled();
     expect(mocks.updateRecordingBackupMeta).toHaveBeenLastCalledWith(
       "local-1",
-      { state: "uploaded", keptAfterUpload: "mismatch" },
+      expect.objectContaining({
+        state: "uploaded",
+        keptAfterUpload: "mismatch",
+        keptAfterUploadAt: expect.any(String),
+      }),
     );
   });
 
@@ -717,6 +721,13 @@ describe("uploadLocalRecording", () => {
     const result = await uploadLocalRecording("local-1", ME);
 
     expect(result.kept).toBe("unverified");
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenLastCalledWith(
+      "local-1",
+      expect.objectContaining({
+        keptAfterUpload: "unverified",
+        keptAfterUploadAt: expect.any(String),
+      }),
+    );
     expect(mocks.deleteRecordingBackup).not.toHaveBeenCalled();
   });
 

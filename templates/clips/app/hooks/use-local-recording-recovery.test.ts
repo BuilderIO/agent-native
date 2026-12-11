@@ -276,6 +276,30 @@ describe("findLocalRecordingsToFinish", () => {
     expect(await getRecordingBackupChunks("old-unverified")).toHaveLength(2);
   });
 
+  it("uses the retention time for an old recording kept after upload", async () => {
+    const now = Date.parse("2026-12-10T10:00:00.000Z");
+    await saveCopy(
+      meta("recently-kept", {
+        savedAt: "2026-10-01T10:00:00.000Z",
+        completedAt: "2026-10-01T10:00:04.000Z",
+        uploadedAt: "2026-10-01T10:00:05.000Z",
+        keptAfterUploadAt: "2026-12-10T09:00:00.000Z",
+        state: "uploaded",
+        keptAfterUpload: "unverified",
+        serverRecordingId: "srv-recently-kept",
+        localOnly: false,
+      }),
+    );
+    mocks.fetchServerUploadStatus.mockResolvedValue(ready(null));
+
+    const scan = await findLocalRecordingsToFinish("me@example.com", now);
+
+    expect(scan.pending.map((copy) => copy.recordingId)).toEqual([
+      "recently-kept",
+    ]);
+    expect(await getRecordingBackupMeta("recently-kept")).not.toBeNull();
+  });
+
   it("keeps a retained copy with an invalid upload date visible", async () => {
     await saveCopy(
       meta("invalid-upload-date", {
