@@ -2176,6 +2176,9 @@ const overrides = {
     labDependencies: "Abhängigkeiten",
     labDependenciesDescription:
       "Gibt einer Sammlung die Spalten „Blockiert durch“ und „Blockiert“, damit eine Zeile angeben kann, auf welche Zeilen sie wartet.",
+    labSaveCheck: "Prüfung des Speicherns",
+    labSaveCheckDescription:
+      "Vergleicht beim Schreiben, was Content speichert, mit dem, was die neue Art zu speichern speichern würde. Deine Seiten werden wie gewohnt gespeichert, und die Ergebnisse enthalten nie deine Texte.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",

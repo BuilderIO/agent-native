@@ -1,5 +1,5 @@
 import { defineAction } from "@agent-native/core/action";
-import { isFeatureFlagEnabled } from "@agent-native/core/feature-flags";
+import { getUserLabEnabled } from "@agent-native/core/labs/server";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -7,7 +7,7 @@ import {
 import { countOutcome } from "@agent-native/core/tracking";
 import { z } from "zod";
 
-import { LIVE_BODY_SHADOW_FLAG } from "../shared/feature-flags.js";
+import { CONTENT_SAVE_CHECK } from "../shared/labs.js";
 import { LIVE_BODY_PARITY_OUTCOMES } from "../shared/live-body.js";
 import { assertDocumentMutationAccess } from "./_document-mutation-access.js";
 
@@ -44,10 +44,12 @@ export default defineAction({
   }),
   run: async (args) => {
     await assertDocumentMutationAccess(args.id, "editor", "id");
-    const enabled = await isFeatureFlagEnabled(LIVE_BODY_SHADOW_FLAG, {
-      userEmail: getRequestUserEmail(),
-      orgId: getRequestOrgId(),
-    });
+    const email = getRequestUserEmail();
+    const enabled =
+      email !== undefined &&
+      (await getUserLabEnabled(email, CONTENT_SAVE_CHECK, {
+        orgId: getRequestOrgId(),
+      }));
     if (!enabled) return { recorded: false as const };
     countOutcome("content_live_body_parity_counts", {
       outcome: args.outcome,

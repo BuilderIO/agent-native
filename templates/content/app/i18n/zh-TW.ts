@@ -380,6 +380,9 @@ const overrides = {
     labDependencies: "相依性",
     labDependenciesDescription:
       "為集合加入「受阻於」和「阻擋」欄，讓每一行都能標示它在等待哪些行。",
+    labSaveCheck: "頁面儲存檢查",
+    labSaveCheckDescription:
+      "比較您輸入時 Content 儲存的內容與新儲存方式會儲存的內容。頁面照常儲存，結果中絕不包含您寫的內容。",
     labSlashAdvancedCode: "進階程式碼區塊",
     labSlashAdvancedCodeDescription: "在斜線選單中加入程式碼和程式碼分頁區塊。",
     labSlashLayouts: "版面配置區塊",

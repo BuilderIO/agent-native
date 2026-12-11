@@ -2407,6 +2407,9 @@ const overrides = {
     labDependencies: "Dependencias",
     labDependenciesDescription:
       "Añade a una colección las columnas «Bloqueado por» y «Bloquea a», para que una fila pueda indicar qué filas espera.",
+    labSaveCheck: "Comprobación del guardado",
+    labSaveCheckDescription:
+      "Compara lo que Content guarda mientras escribes con lo que guardaría su nueva forma de guardar. Tus páginas se guardan como siempre y los resultados nunca incluyen lo que escribes.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",

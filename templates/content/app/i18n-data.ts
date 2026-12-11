@@ -1729,6 +1729,9 @@ const enUS = {
     labDependencies: "Dependencies",
     labDependenciesDescription:
       "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
+    labSaveCheck: "Page saving check",
+    labSaveCheckDescription:
+      "Compare what Content saves as you type with what its new way of saving would save. Your pages save as usual, and the results never include your writing.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",

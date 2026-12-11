@@ -2107,6 +2107,9 @@ const overrides = {
     labDependencies: "依赖关系",
     labDependenciesDescription:
       "为集合添加“受阻于”和“阻止”列，让每一行都能标明它在等待哪些行。",
+    labSaveCheck: "页面保存检查",
+    labSaveCheckDescription:
+      "比较您输入时 Content 保存的内容与新保存方式会保存的内容。页面照常保存，结果中绝不包含您写的内容。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",

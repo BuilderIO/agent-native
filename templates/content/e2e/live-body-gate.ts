@@ -8,7 +8,7 @@ export { GATE_ARM, type GateArm };
 
 // Decision D2 of the stored-form rebuild: a page takes the new body paths only
 // when both flags are on for the person and the page itself is switched.
-// Turning the shadow flag on alone measures parity and must not switch anyone.
+// Turning the shadow flag on alone must not switch anyone.
 export const SHADOW_FLAG = "content.live-body-shadow";
 export const WRITER_FLAG = "content.live-body-writer";
 

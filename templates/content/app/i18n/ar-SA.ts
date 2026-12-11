@@ -2079,6 +2079,9 @@ const overrides = {
     labDependencies: "التبعيات",
     labDependenciesDescription:
       "يضيف إلى المجموعة عمودي «محجوب بواسطة» و«يحجب»، ليتمكن كل صف من تحديد الصفوف التي ينتظرها.",
+    labSaveCheck: "فحص حفظ الصفحات",
+    labSaveCheckDescription:
+      "يقارن ما يحفظه Content أثناء الكتابة بما ستحفظه طريقة الحفظ الجديدة. تُحفظ صفحاتك كالمعتاد، ولا تتضمن النتائج كتاباتك أبدًا.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",
