@@ -20,9 +20,9 @@ import {
 import { getDb, schema } from "../../../../db/index.js";
 import { isMediaVerificationPending } from "../../../../lib/media-verification-state.js";
 import { reconcileMeetingOnRecordingFailed } from "../../../../lib/reconcile-meeting-on-finalize.js";
-import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { trackRecordingFailure } from "../../../../lib/recording-failures.js";
 import { snapshotUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { deleteRecordingChunks } from "../../../../lib/recording-upload-state.js";
 import {
   getEventOwnerContext,
@@ -170,7 +170,11 @@ export async function handleResetRecordingChunks(
           authUserId,
         }),
       );
-  const orgId = await recordingStateOrgId(recordingId, ownerEmail, requestOrgId);
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    requestOrgId,
+  );
   const body = (await readBody(event).catch(() => null)) as {
     compression?: CompressionMeta | null;
     requestStreaming?: boolean;

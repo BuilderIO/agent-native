@@ -27,6 +27,8 @@ vi.mock("@agent-native/core/db", () => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   readAppState: (...args: unknown[]) => mockReadAppState(...args),
   compareAndSetManyAppState: (...args: unknown[]) =>
     mockCompareAndSetManyAppState(...args),
@@ -96,7 +98,7 @@ function queueMarker(value: string) {
   mockExecute.mockResolvedValue({
     rows: [
       {
-        session_id: "owner@example.com",
+        session_id: "scope:org-1:owner@example.com",
         key: "recording-media-verification-rec-1",
         value,
       },
@@ -137,7 +139,7 @@ describe("media verification recovery sweep", () => {
     mockExecute.mockResolvedValue({
       rows: [
         {
-          session_id: "owner@example.com",
+          session_id: "scope:org-1:owner@example.com",
           key: "recording-media-verification-rec-1",
           value: marker({
             ownerEmail: "spoofed@example.com",
@@ -149,10 +151,6 @@ describe("media verification recovery sweep", () => {
 
     await runMediaVerificationSweepOnce();
 
-    expect(mockOwnerEmailMatches).toHaveBeenCalledWith(
-      "recordings.ownerEmail",
-      "owner@example.com",
-    );
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
       { userEmail: "owner@example.com", orgId: "org-1" },
       expect.any(Function),
@@ -166,11 +164,22 @@ describe("media verification recovery sweep", () => {
   });
 
   it("does not invoke recovery when the session does not own the recording", async () => {
-    mockRecordingRows.rows = [];
     mockExecute.mockResolvedValue({
       rows: [
         {
-          session_id: "attacker@example.com",
+          session_id: "scope:org-1:attacker@example.com",
+          key: "recording-media-verification-rec-1",
+          value: marker(),
+        },
+        // Same owner and recording id, but another org's (or a legacy
+        // unscoped) session: never the recording's persisted org.
+        {
+          session_id: "scope:org-2:owner@example.com",
+          key: "recording-media-verification-rec-1",
+          value: marker(),
+        },
+        {
+          session_id: "owner@example.com",
           key: "recording-media-verification-rec-1",
           value: marker(),
         },
@@ -186,7 +195,7 @@ describe("media verification recovery sweep", () => {
     mockExecute.mockResolvedValue({
       rows: [
         {
-          session_id: "owner@example.com",
+          session_id: "scope:org-1:owner@example.com",
           key: "recording-media-verification-rec-1",
           value: marker({
             completedAttempts: 1,
@@ -206,7 +215,7 @@ describe("media verification recovery sweep", () => {
     mockExecute.mockResolvedValue({
       rows: [
         {
-          session_id: "owner@example.com",
+          session_id: "scope:org-1:owner@example.com",
           key: "recording-media-verification-rec-1",
           value: marker({
             status: "leased",
@@ -230,7 +239,7 @@ describe("media verification recovery sweep", () => {
     mockExecute.mockResolvedValue({
       rows: [
         {
-          session_id: "owner@example.com",
+          session_id: "scope:org-1:owner@example.com",
           key: "recording-media-verification-rec-1",
           value: marker({
             uploadAttemptId: "attempt-old",
@@ -362,7 +371,7 @@ describe("media verification recovery sweep", () => {
     mockExecute.mockResolvedValue({
       rows: [
         {
-          session_id: "owner@example.com",
+          session_id: "scope:org-1:owner@example.com",
           key: "recording-media-verification-rec-2",
           value: marker(),
         },

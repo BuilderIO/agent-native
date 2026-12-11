@@ -1,6 +1,6 @@
-import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { createHash, randomUUID } from "node:crypto";
 
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import type { FileUploadResult } from "@agent-native/core/file-upload";
 import type { PrivateBlobHandle } from "@agent-native/core/private-blob";
 import {
@@ -614,10 +614,7 @@ export async function removeCapturedAppState(
     await tx
       .delete(stateTable)
       .where(
-        and(
-          eq(stateTable.sessionId, sessionId),
-          inArray(stateTable.key, keys),
-        ),
+        and(eq(stateTable.sessionId, sessionId), inArray(stateTable.key, keys)),
       );
   await tx
     .delete(stateTable)

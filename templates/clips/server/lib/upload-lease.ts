@@ -52,6 +52,7 @@ const MEETING_FINALIZATION_RETRY_BASE_MS = 5 * 60 * 1000;
 const MEETING_FINALIZATION_RETRY_MAX_MS = 15 * 60 * 1000;
 const MAX_MEETING_FINALIZATION_DISPATCHES_PER_SWEEP = 8;
 const MEETING_FINALIZATION_DISPATCH_CONCURRENCY = 4;
+const MEETING_FINALIZATION_CANDIDATE_BATCH = 50;
 
 type MeetingFinalizationRetryState = {
   recordingId: string;
@@ -319,6 +320,51 @@ function meetingFinalizationRetryDelayMs(attempt: number): number {
     MEETING_FINALIZATION_RETRY_MAX_MS,
     MEETING_FINALIZATION_RETRY_BASE_MS * 2 ** Math.max(0, attempt - 1),
   );
+}
+
+async function backedOffMeetingFinalizationIds(
+  exec: ReturnType<typeof getDbExec>,
+  rows: Array<Record<string, unknown>>,
+  now: number,
+): Promise<Set<string>> {
+  const sessionByKey = new Map<string, string>();
+  for (const row of rows) {
+    if (typeof row.owner_email !== "string") continue;
+    sessionByKey.set(
+      meetingFinalizationRetryKey(String(row.id)),
+      appStateSessionIdForUser(
+        row.owner_email,
+        typeof row.org_id === "string" ? row.org_id : null,
+      ),
+    );
+  }
+  if (sessionByKey.size === 0) return new Set();
+  const keys = [...sessionByKey.keys()];
+  const { rows: stateRows } = await exec.execute({
+    sql: `SELECT session_id, key, value FROM application_state
+          WHERE key IN (${keys.map((_, i) => `$${i + 1}`).join(", ")})`,
+    args: keys,
+  });
+  const backedOff = new Set<string>();
+  for (const stateRow of stateRows as Array<Record<string, unknown>>) {
+    const key = String(stateRow.key);
+    if (sessionByKey.get(key) !== stateRow.session_id) continue;
+    let state: Partial<MeetingFinalizationRetryState>;
+    try {
+      state = JSON.parse(String(stateRow.value));
+    } catch {
+      // An unreadable row is left to the claim, which fails loudly on it.
+      continue;
+    }
+    if (
+      state.status === "exhausted" ||
+      (state.status === "scheduled" &&
+        Date.parse(state.nextAttemptAt ?? "") > now)
+    ) {
+      backedOff.add(key.slice(MEETING_FINALIZATION_RETRY_STATE_PREFIX.length));
+    }
+  }
+  return backedOff;
 }
 
 async function claimMeetingFinalizationDispatch(params: {
@@ -998,54 +1044,51 @@ export async function reapExpiredUploads(
     const stalePendingBefore = new Date(
       now - PENDING_MEETING_FINALIZATION_STALE_MS,
     ).toISOString();
-    const retryableMeetingFinalizations = await exec.execute({
-      sql: `SELECT DISTINCT r.id, r.owner_email, r.org_id
-            FROM recordings r
-            WHERE r.status IN ('ready', 'failed')
-              AND EXISTS (
-                SELECT 1
-                FROM clips_meetings m
-                JOIN recording_transcripts t ON t.recording_id = m.recording_id
-                WHERE m.recording_id = r.id
-                  AND m.owner_email = r.owner_email
-                  AND m.actual_end IS NOT NULL
-                  AND (
-                    m.transcript_status IN ('ready', 'failed')
-                    OR (
-                      m.transcript_status = 'pending'
-                      AND m.updated_at < $3
-                    )
-                  )
-                  AND m.summary_md = ''
-                  AND m.trashed_at IS NULL
-                  AND t.status = 'ready'
-                  AND BTRIM(t.full_text) <> ''
-              )
-              AND NOT EXISTS (
-                SELECT 1
-                FROM application_state retry_state
-                WHERE retry_state.key = $1 || r.id
-                  AND (
-                    retry_state.value::jsonb ->> 'status' = 'exhausted'
-                    OR (
-                      retry_state.value::jsonb ->> 'status' = 'scheduled'
-                      AND (retry_state.value::jsonb ->> 'nextAttemptAt')::timestamptz > $2
-                    )
-                  )
-              )
-            ORDER BY r.id
-            LIMIT ${candidateLimit}`,
-      args: [
-        MEETING_FINALIZATION_RETRY_STATE_PREFIX,
-        nowIso,
-        stalePendingBefore,
-      ],
-    });
+    // Backed-off retry state is checked per row against the exact owner+org
+    // session, so no other session's row can hide a recording from the sweep.
     const dispatchCandidates = new Map<string, Record<string, unknown>>();
-    for (const row of (retryableMeetingFinalizations.rows as Array<
-      Record<string, unknown>
-    >) ?? []) {
-      dispatchCandidates.set(String(row.id), row);
+    let afterId = "";
+    while (dispatchCandidates.size < candidateLimit) {
+      const batch = (
+        await exec.execute({
+          sql: `SELECT DISTINCT r.id, r.owner_email, r.org_id
+                FROM recordings r
+                WHERE r.status IN ('ready', 'failed')
+                  AND r.id > $2
+                  AND EXISTS (
+                    SELECT 1
+                    FROM clips_meetings m
+                    JOIN recording_transcripts t ON t.recording_id = m.recording_id
+                    WHERE m.recording_id = r.id
+                      AND m.owner_email = r.owner_email
+                      AND m.actual_end IS NOT NULL
+                      AND (
+                        m.transcript_status IN ('ready', 'failed')
+                        OR (
+                          m.transcript_status = 'pending'
+                          AND m.updated_at < $1
+                        )
+                      )
+                      AND m.summary_md = ''
+                      AND m.trashed_at IS NULL
+                      AND t.status = 'ready'
+                      AND BTRIM(t.full_text) <> ''
+                  )
+                ORDER BY r.id
+                LIMIT ${MEETING_FINALIZATION_CANDIDATE_BATCH}`,
+          args: [stalePendingBefore, afterId],
+        })
+      ).rows as Array<Record<string, unknown>>;
+      if (batch.length === 0) break;
+      afterId = String(batch[batch.length - 1]!.id);
+      const backedOff = await backedOffMeetingFinalizationIds(exec, batch, now);
+      for (const row of batch) {
+        if (dispatchCandidates.size >= candidateLimit) break;
+        if (!backedOff.has(String(row.id))) {
+          dispatchCandidates.set(String(row.id), row);
+        }
+      }
+      if (batch.length < MEETING_FINALIZATION_CANDIDATE_BATCH) break;
     }
     const terminatedIds = terminatedRows.map((row) => String(row.id));
     const terminatedCandidateLimit = candidateLimit - dispatchCandidates.size;

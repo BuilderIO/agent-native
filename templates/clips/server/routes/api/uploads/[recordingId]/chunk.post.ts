@@ -31,7 +31,6 @@ import { getDb, schema } from "../../../../db/index.js";
 import { refuseContentUploadChunk } from "../../../../lib/content-uploads.js";
 import { debugLog } from "../../../../lib/debug.js";
 import { mediaVerificationStateKey } from "../../../../lib/media-verification-state.js";
-import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { reconcileMeetingOnRecordingFailedBestEffort } from "../../../../lib/reconcile-meeting-on-finalize.js";
 import {
   finalizeFailureTracking,
@@ -39,6 +38,7 @@ import {
   recordingTrackingSource,
   trackRecordingFailure,
 } from "../../../../lib/recording-failures.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import {
   deleteRecordingChunks,
   recordingUploadBrowserSessionId,

@@ -2,6 +2,7 @@ import { SignJWT } from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import type { DbExec } from "../db/client.js";
 import { withMcpCredentialIssuance } from "../mcp/credential-issuance.js";
 import {
@@ -794,6 +795,11 @@ describe("rekeyIdentity", () => {
     const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
+      for (const orgId of ["org-1", "org-2", null]) {
+        await pg
+          .prepare("INSERT INTO application_state VALUES (?, 'navigation', '{}', 0)")
+          .run(scopeAppStateSessionId("old@example.test", orgId));
+      }
       const calls: Array<{ sql: string; args: unknown[] }> = [];
       await pg.exec(`
         CREATE TABLE discovered_owned_rows (id TEXT PRIMARY KEY, owner_email TEXT);
@@ -838,13 +844,21 @@ describe("rekeyIdentity", () => {
       expect(
         await pg.prepare('SELECT count(*)::int AS count FROM "session"').get(),
       ).toEqual({ count: 0 });
+      expect(result.counts["application_state.session_id"]).toBe(4);
       expect(
         await pg
-          .prepare(
-            "SELECT count(*)::int AS count FROM application_state WHERE session_id = 'new@example.test'",
-          )
-          .get(),
-      ).toEqual({ count: 1 });
+          .prepare("SELECT session_id FROM application_state ORDER BY session_id")
+          .all(),
+      ).toEqual(
+        [
+          scopeAppStateSessionId("new@example.test", "org-1"),
+          scopeAppStateSessionId("new@example.test", "org-2"),
+          scopeAppStateSessionId("new@example.test", null),
+          "new@example.test",
+        ]
+          .sort()
+          .map((session_id) => ({ session_id })),
+      );
       const audit = await pg
         .prepare("SELECT action, input FROM agent_audit_log")
         .get();

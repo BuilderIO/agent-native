@@ -54,7 +54,11 @@ export default defineEventHandler(async (event: H3Event) => {
     orgId: requestOrgId,
     authUserId,
   } = await getEventOwnerContext(event);
-  const orgId = await recordingStateOrgId(recordingId, ownerEmail, requestOrgId);
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    requestOrgId,
+  );
   if (!(await getUploadRecoveryPolicy(ownerEmail, orgId, recordingId))) {
     return abortUpload(event);
   }

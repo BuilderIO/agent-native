@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({
   source: "choice" as "choice" | "legacy" | "default",
   saved: null as Record<string, unknown> | null,
   contexts: [] as unknown[],
+  puts: [] as Array<{ session: string; key: string }>,
 }));
 
 vi.mock("@agent-native/core/labs/server", () => ({
@@ -30,6 +31,16 @@ vi.mock("@agent-native/core/server", () => ({
   },
 }));
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
+  appStatePut: async (
+    session: string,
+    key: string,
+    value: Record<string, unknown>,
+  ) => {
+    state.puts.push({ session, key });
+    state.saved = value;
+  },
   readAppState: async () => state.saved,
   writeAppState: async (_key: string, value: Record<string, unknown>) => {
     state.saved = value;
@@ -44,6 +55,8 @@ vi.mock("@agent-native/core/application-state", () => ({
     return true;
   },
 }));
+
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 
 import {
   getUploadRecoveryPolicy,
@@ -63,11 +76,16 @@ describe("richRecordingStopped", () => {
       const db = drizzle(client);
       const stopped = () =>
         db.transaction((tx) =>
-          richRecordingStopped(tx as never, "Owner@example.com", "rec-1"),
+          richRecordingStopped(
+            tx as never,
+            "Owner@example.com",
+            "org-1",
+            "rec-1",
+          ),
         );
       expect(await stopped()).toBe(false);
       await client.query("INSERT INTO application_state VALUES ($1,$2,$3,0)", [
-        "owner@example.com",
+        appStateSessionIdForUser("owner@example.com", "org-1"),
         "recording-rich-policy-rec-1",
         JSON.stringify({ version: 1, rich: true }),
       ]);
@@ -77,10 +95,26 @@ describe("richRecordingStopped", () => {
         [JSON.stringify({ version: 1, rich: false })],
       );
       expect(await stopped()).toBe(true);
+      // Another org's stop for the same owner and recording never counts.
+      expect(
+        await db.transaction((tx) =>
+          richRecordingStopped(
+            tx as never,
+            "owner@example.com",
+            "org-2",
+            "rec-1",
+          ),
+        ),
+      ).toBe(false);
       // Only the owner's saved state counts.
       expect(
         await db.transaction((tx) =>
-          richRecordingStopped(tx as never, "other@example.com", "rec-1"),
+          richRecordingStopped(
+            tx as never,
+            "other@example.com",
+            "org-1",
+            "rec-1",
+          ),
         ),
       ).toBe(false);
     } finally {
@@ -94,6 +128,7 @@ describe("recording upload policy snapshot", () => {
     state.labEnabled = true;
     state.source = "choice";
     state.saved = null;
+    state.puts = [];
   });
 
   it("keeps an active upload recoverable after Labs is switched Off", async () => {
@@ -174,11 +209,14 @@ describe("rich recording policy snapshot", () => {
       await snapshotRichRecordingPolicy("owner@example.com", "org-1", "rec-3"),
     ).toBe(true);
 
-    await stopRichRecording(" Owner@Example.com ", "rec-3");
+    await stopRichRecording(" Owner@Example.com ", "org-1", "rec-3");
 
-    expect(state.contexts[state.contexts.length - 1]).toEqual({
-      userEmail: "owner@example.com",
-    });
+    expect(state.puts).toEqual([
+      {
+        session: "scope:org-1:owner@example.com",
+        key: "recording-rich-policy-rec-3",
+      },
+    ]);
     expect(
       await snapshotRichRecordingPolicy("owner@example.com", "org-1", "rec-3"),
     ).toBe(false);

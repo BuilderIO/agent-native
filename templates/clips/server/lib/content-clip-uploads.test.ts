@@ -530,9 +530,13 @@ async function rows(table: string) {
 }
 
 /** Application state as the editor's own requests read and write it. */
-async function asEditor<T>(editor: string, run: () => Promise<T>): Promise<T> {
+async function asEditor<T>(
+  editor: string,
+  run: () => Promise<T>,
+  orgId?: string,
+): Promise<T> {
   return await withDbExec(coreDb(), () =>
-    runWithRequestContext({ userEmail: editor }, run),
+    runWithRequestContext({ userEmail: editor, orgId }, run),
   );
 }
 
@@ -1688,12 +1692,16 @@ describe("a page's final chunk and its cancel", () => {
   it("refuses a final chunk once a cancel has claimed the upload", async () => {
     const upload = await started();
     // A cancel between claiming the upload state and failing the recording.
-    await asEditor(upload.editor, () =>
-      writeAppState(`recording-upload-${upload.recordingId}`, {
-        recordingId: upload.recordingId,
-        status: "failed",
-        aborted: true,
-      }),
+    // The recording's state lives in its own org, where the upload route runs.
+    await asEditor(
+      upload.editor,
+      () =>
+        writeAppState(`recording-upload-${upload.recordingId}`, {
+          recordingId: upload.recordingId,
+          status: "failed",
+          aborted: true,
+        }),
+      createdOrgId(),
     );
     state.finalChunkOutcome = "finish";
 
@@ -2073,11 +2081,14 @@ describe("an upload the editor's page gives up", () => {
   it("asks Content to try again while a final chunk holds the upload, and changes nothing", async () => {
     const upload = await started();
     const claimedAt = new Date().toISOString();
-    await asEditor(upload.editor, () =>
-      writeAppState(`recording-upload-final-chunk-${upload.recordingId}`, {
-        claimId: "claim-held",
-        claimedAt,
-      }),
+    await asEditor(
+      upload.editor,
+      () =>
+        writeAppState(`recording-upload-final-chunk-${upload.recordingId}`, {
+          claimId: "claim-held",
+          claimedAt,
+        }),
+      createdOrgId(),
     );
     const result = await postCancel(upload.cancelUrl, pairedOrigin());
 

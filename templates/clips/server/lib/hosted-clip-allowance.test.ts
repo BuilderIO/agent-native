@@ -1,5 +1,7 @@
 import { createRequire } from "node:module";
 
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
+
 const { PGlite } = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
 )("@electric-sql/pglite");
@@ -83,6 +85,9 @@ function reserve(input: {
   });
 }
 
+// Recordings here have no org, so their state sits in the personal scope.
+const OWNER_SESSION = appStateSessionIdForUser("owner@example.com", null);
+
 beforeAll(async () => {
   client = await PGlite.create("memory://");
   state.db = drizzle(client);
@@ -92,7 +97,8 @@ beforeAll(async () => {
       status TEXT NOT NULL,
       storage_mode TEXT,
       failure_code TEXT,
-      owner_email TEXT
+      owner_email TEXT,
+      org_id TEXT
     );
     CREATE TABLE application_state (
       session_id TEXT NOT NULL,
@@ -645,7 +651,7 @@ describe("hosted clip allowance", () => {
     await client.query(
       `INSERT INTO application_state (session_id, key, value, updated_at) VALUES ($1, $2, $3, $4)`,
       [
-        "owner@example.com",
+        OWNER_SESSION,
         allowance.hostedCleanupConfirmedKey("hosted-retry"),
         "old-marker",
         NOW.getTime(),
@@ -726,7 +732,7 @@ describe("hosted clip allowance", () => {
     await client.query(
       `INSERT INTO application_state (session_id, key, value, updated_at) VALUES ($1, $2, $3, $4)`,
       [
-        "owner@example.com",
+        OWNER_SESSION,
         allowance.hostedCleanupConfirmedKey("hosted-cleanup"),
         "marker-v1",
         NOW.getTime(),
@@ -797,7 +803,7 @@ describe("hosted clip allowance", () => {
       `INSERT INTO application_state (session_id, key, value, updated_at)
        VALUES ($1, $2, $3, $4)`,
       [
-        "owner@example.com",
+        OWNER_SESSION,
         allowance.hostedCleanupConfirmedKey("hosted-mixed-case-session"),
         "marker-v1",
         NOW.getTime(),
@@ -807,7 +813,7 @@ describe("hosted clip allowance", () => {
       `INSERT INTO application_state (session_id, key, value, updated_at)
        VALUES ($1, $2, $3, $4), ($5, $2, $6, $4)`,
       [
-        "OWNER@example.com",
+        appStateSessionIdForUser("OWNER@example.com", null),
         sessionKey,
         "legacy-session",
         NOW.getTime(),
@@ -834,6 +840,47 @@ describe("hosted clip allowance", () => {
     expect(rows).toEqual([
       { session_id: "other@example.com", value: "other-owner-session" },
     ]);
+  });
+
+  it("keeps cleanup markers in the recording's own org session", async () => {
+    await client.query(
+      `INSERT INTO recordings (id, status, storage_mode, owner_email, org_id) VALUES ($1, 'failed', 'hosted', 'owner@example.com', 'org-a')`,
+      ["hosted-cross-org"],
+    );
+    await reserve({ recordingId: "hosted-cross-org" });
+    const key = allowance.hostedCleanupConfirmedKey("hosted-cross-org");
+    const orgASession = appStateSessionIdForUser("owner@example.com", "org-a");
+    const orgBSession = appStateSessionIdForUser("owner@example.com", "org-b");
+    await client.query(
+      `INSERT INTO application_state (session_id, key, value, updated_at) VALUES ($1, $2, 'org-b-marker', $3)`,
+      [orgBSession, key, NOW.getTime()],
+    );
+
+    // Another org's marker never satisfies this recording's cleanup proof.
+    await expect(
+      allowance.releaseHostedClipAllowanceAfterCleanup({
+        recordingId: "hosted-cross-org",
+        ownerEmail: "owner@example.com",
+        expectedUpdatedAt: NOW.toISOString(),
+        cleanupMarkerValue: "org-b-marker",
+        now: NOW,
+      }),
+    ).resolves.toBe(false);
+
+    const written = await allowance.writeHostedCleanupConfirmedMarker({
+      recordingId: "hosted-cross-org",
+      ownerEmail: "owner@example.com",
+    });
+    const { rows } = await client.query(
+      `SELECT session_id, value FROM application_state WHERE key = $1 ORDER BY session_id`,
+      [key],
+    );
+    expect(rows).toEqual(
+      [
+        { session_id: orgASession, value: written },
+        { session_id: orgBSession, value: "org-b-marker" },
+      ].sort((a, b) => a.session_id.localeCompare(b.session_id)),
+    );
   });
 
   it("allows deletion accounting to release bytes without deleting consumed history", async () => {
@@ -1243,7 +1290,7 @@ describe("hosted clip allowance", () => {
     await client.query(
       `INSERT INTO application_state (session_id, key, value, updated_at) VALUES ($1, $2, $3, $4)`,
       [
-        "retry@example.com",
+        appStateSessionIdForUser("retry@example.com", null),
         allowance.hostedCleanupConfirmedKey("uncapped-cleanup"),
         "marker",
         NOW.getTime(),

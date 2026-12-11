@@ -888,71 +888,77 @@ export async function queueBuilderMediaCompression(args: {
   return runWithRequestContext(
     { userEmail: args.ownerEmail, orgId: recording.orgId ?? undefined },
     async () => {
-  const mediaWorkerConfig = await resolveMediaWorkerConfig();
-  if (mediaWorkerConfig.enabled) {
-    if (!mediaWorkerConfig.ready) {
-      await writeAppState(builderMediaCompressionStateKey(args.recordingId), {
-        ...state,
-        status: "failed",
-        detail: mediaWorkerConfig.reason,
-        nextAttemptAt: null,
-      } as unknown as Record<string, unknown>);
-      return { queued: false, reason: "media-worker-not-configured" };
-    }
-    try {
-      await enqueueWorkerCompression(state, mediaWorkerConfig, 1);
+      const mediaWorkerConfig = await resolveMediaWorkerConfig();
+      if (mediaWorkerConfig.enabled) {
+        if (!mediaWorkerConfig.ready) {
+          await writeAppState(
+            builderMediaCompressionStateKey(args.recordingId),
+            {
+              ...state,
+              status: "failed",
+              detail: mediaWorkerConfig.reason,
+              nextAttemptAt: null,
+            } as unknown as Record<string, unknown>,
+          );
+          return { queued: false, reason: "media-worker-not-configured" };
+        }
+        try {
+          await enqueueWorkerCompression(state, mediaWorkerConfig, 1);
+          return { queued: true, compressedUrl: target.compressedUrl };
+        } catch (err) {
+          await writeAppState(
+            builderMediaCompressionStateKey(args.recordingId),
+            {
+              ...state,
+              status: "retry",
+              attempts: 1,
+              detail: errorMessage(err),
+              nextAttemptAt: isoAfter(retryDelayMs(1)),
+              mediaWorker: {
+                jobId: mediaWorkerCompressionJobId(args.recordingId),
+                outputUrl: target.compressedUrl,
+                callbackUrl: mediaWorkerConfig.callbackUrl,
+                attempts: 1,
+              },
+            } as unknown as Record<string, unknown>,
+          );
+          return { queued: true, compressedUrl: target.compressedUrl };
+        }
+      }
+
+      const sourceBytes = sourceSizeBytes ?? undefined;
+      const compressionMaxBytes = maxSourceBytes();
+      if (sourceBytes && sourceBytes > compressionMaxBytes) {
+        await writeAppState(builderMediaCompressionStateKey(args.recordingId), {
+          ...state,
+          status: "skipped-too-large",
+          detail: `Source media is larger than the background compression limit (${sourceBytes} > ${compressionMaxBytes})`,
+          nextAttemptAt: null,
+        } as unknown as Record<string, unknown>);
+        return {
+          queued: false,
+          reason: "too-large",
+          compressedUrl: target.compressedUrl,
+        };
+      }
+
+      await writeAppState(
+        builderMediaCompressionStateKey(args.recordingId),
+        state as unknown as Record<string, unknown>,
+      );
+
+      void runBuilderMediaCompressionForRecording({
+        recordingId: args.recordingId,
+        ownerEmail: args.ownerEmail,
+        orgId: state.orgId,
+      }).catch((err) => {
+        console.warn("[builder-media-compression] background run failed", {
+          recordingId: args.recordingId,
+          error: errorMessage(err),
+        });
+      });
+
       return { queued: true, compressedUrl: target.compressedUrl };
-    } catch (err) {
-      await writeAppState(builderMediaCompressionStateKey(args.recordingId), {
-        ...state,
-        status: "retry",
-        attempts: 1,
-        detail: errorMessage(err),
-        nextAttemptAt: isoAfter(retryDelayMs(1)),
-        mediaWorker: {
-          jobId: mediaWorkerCompressionJobId(args.recordingId),
-          outputUrl: target.compressedUrl,
-          callbackUrl: mediaWorkerConfig.callbackUrl,
-          attempts: 1,
-        },
-      } as unknown as Record<string, unknown>);
-      return { queued: true, compressedUrl: target.compressedUrl };
-    }
-  }
-
-  const sourceBytes = sourceSizeBytes ?? undefined;
-  const compressionMaxBytes = maxSourceBytes();
-  if (sourceBytes && sourceBytes > compressionMaxBytes) {
-    await writeAppState(builderMediaCompressionStateKey(args.recordingId), {
-      ...state,
-      status: "skipped-too-large",
-      detail: `Source media is larger than the background compression limit (${sourceBytes} > ${compressionMaxBytes})`,
-      nextAttemptAt: null,
-    } as unknown as Record<string, unknown>);
-    return {
-      queued: false,
-      reason: "too-large",
-      compressedUrl: target.compressedUrl,
-    };
-  }
-
-  await writeAppState(
-    builderMediaCompressionStateKey(args.recordingId),
-    state as unknown as Record<string, unknown>,
-  );
-
-  void runBuilderMediaCompressionForRecording({
-    recordingId: args.recordingId,
-    ownerEmail: args.ownerEmail,
-    orgId: state.orgId,
-  }).catch((err) => {
-    console.warn("[builder-media-compression] background run failed", {
-      recordingId: args.recordingId,
-      error: errorMessage(err),
-    });
-  });
-
-  return { queued: true, compressedUrl: target.compressedUrl };
     },
   );
 }

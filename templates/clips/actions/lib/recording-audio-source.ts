@@ -6,7 +6,10 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as NodeReadableStream } from "node:stream/web";
 
-import { readAppState } from "@agent-native/core/application-state";
+import {
+  appStateGet,
+  appStateSessionIdForUser,
+} from "@agent-native/core/application-state";
 import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 import { formatUploadBytes, MAX_UPLOAD_BYTES } from "@shared/upload-limits.js";
 
@@ -174,6 +177,8 @@ async function writeResponseToFile(
 
 export async function prepareRecordingTranscriptionAudio({
   recordingId,
+  ownerEmail,
+  orgId,
   videoUrl,
   storageMode,
   timeouts,
@@ -182,6 +187,8 @@ export async function prepareRecordingTranscriptionAudio({
   freeSpace = readFreeSpace,
 }: {
   recordingId: string;
+  ownerEmail: string;
+  orgId: string | null;
   videoUrl: string;
   storageMode?: "own" | "hosted" | null;
   timeouts: RecordingAudioTimeouts;
@@ -228,7 +235,10 @@ export async function prepareRecordingTranscriptionAudio({
   switch (target.kind) {
     case "local-blob":
       return extractFromFile(async (path) => {
-        const stash = await readAppState(`recording-blob-${recordingId}`);
+        const stash = await appStateGet(
+          appStateSessionIdForUser(ownerEmail, orgId),
+          `recording-blob-${recordingId}`,
+        );
         const b64 = typeof stash?.data === "string" ? stash.data : null;
         // guard:allow-bare-error — invariant: request-transcript catches media preparation errors and records them as a failed transcript.
         if (!b64) throw new Error("recording-blob app-state missing");

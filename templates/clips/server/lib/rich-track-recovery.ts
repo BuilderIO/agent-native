@@ -111,20 +111,20 @@ async function selectIdleTrackRecordings(params: {
         ),
     )
     .map((row) => ({
-    id: String(row.id),
-    ownerEmail: String(row.owner_email).trim().toLowerCase(),
-    orgId: typeof row.org_id === "string" ? row.org_id : null,
-    status: String(row.status),
-    mediaFormat: String(row.media_format),
-    storageMode:
-      row.storage_mode === "own" || row.storage_mode === "hosted"
-        ? row.storage_mode
-        : null,
-    uploadGenerationId:
-      typeof row.upload_generation_id === "string"
-        ? row.upload_generation_id
-        : null,
-  }));
+      id: String(row.id),
+      ownerEmail: String(row.owner_email).trim().toLowerCase(),
+      orgId: typeof row.org_id === "string" ? row.org_id : null,
+      status: String(row.status),
+      mediaFormat: String(row.media_format),
+      storageMode:
+        row.storage_mode === "own" || row.storage_mode === "hosted"
+          ? row.storage_mode
+          : null,
+      uploadGenerationId:
+        typeof row.upload_generation_id === "string"
+          ? row.upload_generation_id
+          : null,
+    }));
 }
 
 async function selectIdleTrackRecording(
@@ -232,7 +232,7 @@ export async function recoverIdleTrackUploads(
     let outcome: keyof TrackRecoveryResult | null;
     try {
       outcome = await runWithRequestContext(
-        { userEmail: candidate.ownerEmail },
+        { userEmail: candidate.ownerEmail, orgId: candidate.orgId },
         () => settleIdleTracks(candidate.id, cutoff),
       );
     } catch (error) {

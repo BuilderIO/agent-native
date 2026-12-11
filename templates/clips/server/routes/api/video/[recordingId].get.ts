@@ -38,12 +38,14 @@
  *
  * Route: GET /api/video/:recordingId
  */
-import { readAppState } from "@agent-native/core/application-state";
+import {
+  appStateGet,
+  appStateSessionIdForUser,
+} from "@agent-native/core/application-state";
 import { getOrgContext } from "@agent-native/core/org";
 import {
   captureRouteError,
   getSession,
-  runWithRequestContext,
   signShortLivedToken,
   verifyShortLivedToken,
 } from "@agent-native/core/server";
@@ -111,6 +113,7 @@ interface RecordingRow {
   expiresAt?: string | null;
   organizationId?: string | null;
   ownerEmail?: string | null;
+  orgId?: string | null;
   password?: string | null;
   sharePasswordVersion?: string | null;
   trashedAt?: string | null;
@@ -494,18 +497,12 @@ export default defineEventHandler(async (event: H3Event) => {
 
       // Without an upload provider the file sits in the owner's application
       // state, which a download link (no session) has to read as the owner.
-      const readBlob = () =>
-        // coercion-ok: unchanged playback fallback; an unreadable blob is treated like a missing one and served from videoUrl below
-        readAppState(`recording-blob-${recordingId}`).catch(() => null);
-      const blob = download
-        ? await runWithRequestContext<Awaited<ReturnType<typeof readBlob>>>(
-            {
-              userEmail: download.recording.ownerEmail,
-              orgId: download.recording.organizationId,
-            },
-            readBlob,
+      const blob = rec.ownerEmail
+        ? await appStateGet(
+            appStateSessionIdForUser(rec.ownerEmail, rec.orgId ?? null),
+            `recording-blob-${recordingId}`,
           )
-        : await readBlob();
+        : null;
       const b64 = typeof blob?.data === "string" ? blob.data : null;
       const rangeHeader = getRequestHeader(event, "range");
 

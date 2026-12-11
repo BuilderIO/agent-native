@@ -177,7 +177,10 @@ export async function richRecordingStopped(
     .from(appStateTable)
     .where(
       and(
-        eq(appStateTable.sessionId, appStateSessionIdForUser(ownerEmail, orgId)),
+        eq(
+          appStateTable.sessionId,
+          appStateSessionIdForUser(ownerEmail, orgId),
+        ),
         eq(appStateTable.key, richPolicyKey(recordingId)),
       ),
     )

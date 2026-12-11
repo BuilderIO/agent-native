@@ -569,8 +569,7 @@ export async function ensureRecordingSeekable(params: {
           eq(schema.recordings.id, params.recordingId),
           ownerEmailMatches(schema.recordings.ownerEmail, params.ownerEmail),
         ),
-      )
-      .limit(1);
+      );
     if (!owned) return result;
     await clearSeekableRepairPending({
       ownerEmail: params.ownerEmail,

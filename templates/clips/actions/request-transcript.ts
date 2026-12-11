@@ -82,6 +82,7 @@ import regenerateTitle from "./regenerate-title.js";
 
 type RecordingMediaRow = {
   mediaUpdatedAt?: string;
+  orgId?: string | null;
   videoUrl: string | null;
   storageMode?: "own" | "hosted" | null;
   videoFormat?: "webm" | "mp4" | null;
@@ -1156,6 +1157,8 @@ const requestTranscriptAction = defineAction({
       }
       audioMediaPromise ??= prepareRecordingTranscriptionAudio({
         recordingId: args.recordingId,
+        ownerEmail,
+        orgId: rec.orgId ?? null,
         videoUrl,
         storageMode: rec.storageMode,
         timeouts: {
@@ -1314,6 +1317,7 @@ const requestTranscriptAction = defineAction({
       const [rec] = await db
         .select({
           mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
+          orgId: schema.recordings.orgId,
           videoUrl: schema.recordings.videoUrl,
           storageMode: schema.recordings.storageMode,
           videoFormat: schema.recordings.videoFormat,

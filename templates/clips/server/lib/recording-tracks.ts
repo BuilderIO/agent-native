@@ -342,6 +342,7 @@ export async function discardTrackUploads(
   recording: {
     id: string;
     ownerEmail: string;
+    orgId?: string | null;
     storageMode: "own" | "hosted" | null;
   },
   options: { lease?: RecordingLease; stillHeld?: () => Promise<boolean> } = {},
@@ -350,7 +351,10 @@ export async function discardTrackUploads(
   // and an editor can run a burn.
   const asOwner = async <T>(run: () => Promise<T>): Promise<T> =>
     runWithRequestContext(
-      { userEmail: recording.ownerEmail.trim().toLowerCase() },
+      {
+        userEmail: recording.ownerEmail.trim().toLowerCase(),
+        orgId: recording.orgId ?? null,
+      },
       run,
     );
   const sessions = await asOwner(() => listTrackSessions(recording.id));
@@ -401,6 +405,7 @@ export async function discardTrackUploads(
 export async function deleteStoredRecordingTracks(recording: {
   id: string;
   ownerEmail: string;
+  orgId?: string | null;
   storageMode: "own" | "hosted" | null;
 }): Promise<string[]> {
   const db = getDb();

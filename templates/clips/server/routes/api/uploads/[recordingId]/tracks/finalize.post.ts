@@ -29,7 +29,6 @@ import {
 import type { RichTrackId } from "../../../../../../shared/rich-recording.js";
 import { isRetryableUploadInterruption } from "../../../../../../shared/upload-interruption.js";
 import { getDb, schema } from "../../../../../db/index.js";
-import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   hasBurnedRedactions,
   isHeldForRedaction,
@@ -48,6 +47,7 @@ import {
   richRecordingStopped,
   snapshotRichRecordingPolicy,
 } from "../../../../../lib/recording-policy.js";
+import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   compareAndSetTrackSession,
   completeClosedTrackUpload,
@@ -649,7 +649,14 @@ export async function finalizeRecordingTracks(params: {
             if (!unchanged.length) return "changed" as const;
             // A burn saves its stop before it changes this row, so the stop
             // shows here even once the owner clears the marks again.
-            if (await richRecordingStopped(tx, ownerKey, existing.orgId, recordingId)) {
+            if (
+              await richRecordingStopped(
+                tx,
+                ownerKey,
+                existing.orgId,
+                recordingId,
+              )
+            ) {
               return "stopped" as const;
             }
             // A row another finalize wrote first is left alone, file and all.
@@ -761,7 +768,14 @@ export async function finalizeRecordingTracks(params: {
             .for("update")
             .limit(1);
           if (!unchanged.length) return "changed" as const;
-          if (await richRecordingStopped(tx, ownerKey, existing.orgId, recordingId)) {
+          if (
+            await richRecordingStopped(
+              tx,
+              ownerKey,
+              existing.orgId,
+              recordingId,
+            )
+          ) {
             return "stopped" as const;
           }
           await tx

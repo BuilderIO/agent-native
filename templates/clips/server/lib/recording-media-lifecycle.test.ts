@@ -1,4 +1,5 @@
 // guard:allow-unscoped — isolated PostgreSQL-compatible fixtures.
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -300,7 +301,7 @@ describe("durable permanent media removal", () => {
   });
   it("rolls the cleanup intent back with row removal and preserves app-state-only URLs", async () => {
     await client.query("INSERT INTO application_state VALUES ($1,$2,$3,0)", [
-      recording.ownerEmail,
+      appStateSessionIdForUser(recording.ownerEmail, recording.orgId),
       "recording-thumbnail-asset-rec-1",
       JSON.stringify({
         url: "https://cdn.builder.io/o/assets%2Ffake-space%2F1123456789abcdef0123456789abcdef?token=fake-thumbnail",
@@ -336,7 +337,7 @@ describe("durable permanent media removal", () => {
   it("captures a completed upload's file from its saved session", async () => {
     // A finished track upload whose file nothing else points to yet.
     await client.query("INSERT INTO application_state VALUES ($1,$2,$3,0)", [
-      recording.ownerEmail,
+      appStateSessionIdForUser(recording.ownerEmail, recording.orgId),
       "resumable-session-rec-1-track-screen",
       JSON.stringify({
         providerId: "s3",

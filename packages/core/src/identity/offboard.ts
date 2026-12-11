@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { ensureAuditTables } from "../audit/store.js";
 import type { DbExec } from "../db/client.js";
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import {
   resolveIdentityColumns,
   sessionUserColumn,
@@ -290,6 +291,18 @@ export async function offboardMember(
       if (!columns?.has(entry.column)) continue;
       const action = offboardAction(entry);
       if (action === "retain" || action === "separate") continue;
+      if (entry.mode === "state-session" && action === "delete") {
+        const sessionId = scopeAppStateSessionId(oldEmail, orgId);
+        const result = await tx.execute({
+          sql: `DELETE FROM application_state WHERE session_id = ?${
+            orgId ? "" : " OR LOWER(session_id) = ?"
+          }`,
+          args: orgId ? [sessionId] : [sessionId, oldEmail],
+        });
+        if (result.rowsAffected > 0)
+          cleanupCounts[`${entry.table}.${entry.column}`] = result.rowsAffected;
+        continue;
+      }
       const scope = orgPredicate(entry, columns);
       if (!scope) continue;
       const column = quote(entry.column);

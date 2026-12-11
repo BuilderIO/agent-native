@@ -893,7 +893,7 @@ export async function reacquireHostedClipAllowanceForRetry(input: {
         .delete(applicationState)
         .where(
           and(
-  eq(
+            eq(
               applicationState.sessionId,
               appStateSessionIdForUser(input.ownerEmail, recording.orgId),
             ),

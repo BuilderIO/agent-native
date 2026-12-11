@@ -554,7 +554,9 @@ export default defineAction({
     console.log(
       `[burn] started ${args.recordingId}: ${pending.length} redaction(s)`,
     );
-    void runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    void runWithRequestContext(
+      { userEmail: ownerEmail, orgId: existing.orgId },
+      async () => {
       try {
         await burnRedactionsFor({ recordingId: args.recordingId, ownerEmail });
         finishBurn(args.recordingId);

@@ -1740,7 +1740,9 @@ async function runFinalizeRecording(args: FinalizeRecordingArgs) {
     () => finalizeRecordingInCurrentOrg(args),
   );
   if (second instanceof ReenterInRecordingOrg) {
-    throw new Error(`Recording ${args.id} changed organization during finalize`);
+    throw new Error(
+      `Recording ${args.id} changed organization during finalize`,
+    );
   }
   return second;
 }
@@ -1822,10 +1824,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             eq(schema.recordings.status, "uploading"),
             existing.uploadAttemptId === null
               ? isNull(schema.recordings.uploadAttemptId)
-              : eq(
-                  schema.recordings.uploadAttemptId,
-                  existing.uploadAttemptId,
-                ),
+              : eq(schema.recordings.uploadAttemptId, existing.uploadAttemptId),
             eq(schema.recordings.uploadGenerationId, generationId),
           ),
         )
@@ -1895,9 +1894,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
     let verificationExpectedUploadState = uploadState;
     const mimeType =
       args.mimeType ||
-      (typeof uploadState?.mimeType === "string"
-        ? uploadState.mimeType
-        : "") ||
+      (typeof uploadState?.mimeType === "string" ? uploadState.mimeType : "") ||
       "video/webm";
     const videoFormat: "webm" | "mp4" =
       mimeType.includes("mp4") || mimeType.includes("quicktime")
@@ -1911,10 +1908,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
     const finalWidth =
       args.width ?? stateNumber(uploadState, "width") ?? existing.width ?? 0;
     const finalHeight =
-      args.height ??
-      stateNumber(uploadState, "height") ??
-      existing.height ??
-      0;
+      args.height ?? stateNumber(uploadState, "height") ?? existing.height ?? 0;
     const finalHasAudio =
       typeof args.hasAudio === "boolean"
         ? args.hasAudio
@@ -2067,19 +2061,16 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           failureCode: null,
           updatedAt: recoveryStartedAt,
         };
-        const recoveredStateWritten =
-          await compareAndSetProcessingUploadState({
-            id,
-            ownerEmail,
-            uploadAttemptId: existing.uploadAttemptId ?? null,
-            uploadGenerationId: generationId,
-            expectedState: uploadState,
-            nextState: recoveredUploadState,
-          });
+        const recoveredStateWritten = await compareAndSetProcessingUploadState({
+          id,
+          ownerEmail,
+          uploadAttemptId: existing.uploadAttemptId ?? null,
+          uploadGenerationId: generationId,
+          expectedState: uploadState,
+          nextState: recoveredUploadState,
+        });
         if (!recoveredStateWritten) {
-          throw new Error(
-            "Upload changed before finalize state was published",
-          );
+          throw new Error("Upload changed before finalize state was published");
         }
         verificationExpectedUploadState = recoveredUploadState;
       }
@@ -2254,8 +2245,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           existing.storageMode,
         );
       } catch (err) {
-        const failureReason =
-          err instanceof Error ? err.message : String(err);
+        const failureReason = err instanceof Error ? err.message : String(err);
         const pending = await leaveRecordingProcessingForMediaVerification({
           id,
           ownerEmail,
@@ -2420,10 +2410,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
             eq(schema.recordings.status, "processing"),
             existing.uploadAttemptId
-              ? eq(
-                  schema.recordings.uploadAttemptId,
-                  existing.uploadAttemptId,
-                )
+              ? eq(schema.recordings.uploadAttemptId, existing.uploadAttemptId)
               : isNull(schema.recordings.uploadAttemptId),
             generationId
               ? eq(schema.recordings.uploadGenerationId, generationId)
@@ -2500,10 +2487,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
 
     let chunkSequence: ReturnType<typeof validateRecordingChunkKeys>;
     try {
-      chunkSequence = validateRecordingChunkKeys(
-        chunkKeys,
-        expectedDataChunks,
-      );
+      chunkSequence = validateRecordingChunkKeys(chunkKeys, expectedDataChunks);
     } catch (err) {
       await failChunkAssembly(
         err instanceof Error
@@ -2814,9 +2798,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
               durationMs: finalDurationMs,
             };
           }
-          throw new Error(
-            "Recording changed before storage failure was saved",
-          );
+          throw new Error("Recording changed before storage failure was saved");
         }
         trackUploadBlockingFailure({
           id,
@@ -2878,10 +2860,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             eq(schema.recordings.status, "processing"),
             existing.uploadAttemptId === null
               ? isNull(schema.recordings.uploadAttemptId)
-              : eq(
-                  schema.recordings.uploadAttemptId,
-                  existing.uploadAttemptId,
-                ),
+              : eq(schema.recordings.uploadAttemptId, existing.uploadAttemptId),
             generationId === null
               ? isNull(schema.recordings.uploadGenerationId)
               : eq(schema.recordings.uploadGenerationId, generationId),
@@ -2919,10 +2898,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           ? [
               {
                 key: mediaVerificationStateKey(id),
-                expectedValue: verificationStateRaw as Record<
-                  string,
-                  unknown
-                >,
+                expectedValue: verificationStateRaw as Record<string, unknown>,
                 nextValue: null,
               },
             ]

@@ -31,6 +31,8 @@ const mockUpdateSet = vi.hoisted(() =>
 vi.mock("@agent-native/core/application-state", () => ({
   appStateGet: (...args: unknown[]) => mockAppStateGet(...args),
   appStatePut: (...args: unknown[]) => mockAppStatePut(...args),
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   readAppState: (...args: unknown[]) => mockReadAppState(...args),
   writeAppState: (...args: unknown[]) => mockWriteAppState(...args),
 }));
@@ -518,6 +520,7 @@ describe("builder-media-compression", () => {
     const recording = {
       id: "rec-1",
       ownerEmail: "owner@example.com",
+      orgId: "org-test",
       videoUrl: compressedUrl,
     };
 
@@ -527,7 +530,7 @@ describe("builder-media-compression", () => {
       sizeBytes: 9_000,
     });
     expect(mockAppStateGet).toHaveBeenCalledWith(
-      "owner@example.com",
+      "scope:org-test:owner@example.com",
       "recording-builder-compression-rec-1",
     );
 
@@ -571,12 +574,13 @@ describe("builder-media-compression", () => {
       noteCompressedCopyRewritten({
         recordingId: "rec-1",
         ownerEmail: "owner@example.com",
+        orgId: "org-test",
         fromUrl: compressedUrl,
         toUrl: repairedUrl,
       }),
     ).resolves.toBe(true);
     expect(mockAppStatePut).toHaveBeenCalledWith(
-      "owner@example.com",
+      "scope:org-test:owner@example.com",
       "recording-builder-compression-rec-1",
       expect.objectContaining({
         compressedUrl,
@@ -590,6 +594,7 @@ describe("builder-media-compression", () => {
       preCompressionSourceMedia({
         id: "rec-1",
         ownerEmail: "owner@example.com",
+        orgId: "org-test",
         videoUrl: repairedUrl,
       }),
     ).resolves.toEqual({
@@ -602,6 +607,7 @@ describe("builder-media-compression", () => {
       preCompressionSourceMedia({
         id: "rec-1",
         ownerEmail: "owner@example.com",
+        orgId: "org-test",
         videoUrl: "https://example.com/redactions-burned-in.mp4",
       }),
     ).resolves.toBeNull();
@@ -611,6 +617,7 @@ describe("builder-media-compression", () => {
       noteCompressedCopyRewritten({
         recordingId: "rec-1",
         ownerEmail: "owner@example.com",
+        orgId: "org-test",
         fromUrl: "https://example.com/replaced-by-an-edit.mp4",
         toUrl: "https://example.com/repaired-edit.mp4",
       }),
@@ -679,7 +686,7 @@ describe("builder-media-compression", () => {
     mockDbExecute.mockResolvedValue({
       rows: [
         {
-          session_id: "owner@example.com",
+          session_id: "scope:org-test:owner@example.com",
           key: "recording-builder-compression-rec-1",
           value: JSON.stringify({
             recordingId: "rec-1",
@@ -708,10 +715,6 @@ describe("builder-media-compression", () => {
 
     await runBuilderMediaCompressionSweepOnce();
 
-    expect(mockOwnerEmailMatches).toHaveBeenCalledWith(
-      "recordings.ownerEmail",
-      "owner@example.com",
-    );
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
       { userEmail: "owner@example.com", orgId: "org-test" },
       expect.any(Function),
@@ -793,5 +796,63 @@ describe("builder-media-compression", () => {
 
     expect(mockOwnerEmailMatches).not.toHaveBeenCalled();
     expect(mockRunWithRequestContext).not.toHaveBeenCalled();
+  });
+
+  it("never runs another org's compression state for the same owner and recording", async () => {
+    mockDbExecute.mockResolvedValue({
+      rows: [
+        {
+          session_id: "scope:org-other:owner@example.com",
+          key: "recording-builder-compression-rec-1",
+          value: JSON.stringify({
+            recordingId: "rec-1",
+            ownerEmail: "owner@example.com",
+            orgId: "org-other",
+            sourceUrl: mockRecordingRow.videoUrl,
+            compressedUrl: "https://attacker.example.com/output.mp4",
+            objectPath: "assets/org-probe/asset-worker",
+            origin: "https://cdn.builder.io",
+            apiKey: "org-probe",
+            assetId: "asset-worker",
+            status: "retry",
+            attempts: 1,
+            queuedAt: "2026-07-06T00:00:00.000Z",
+            updatedAt: "2026-07-06T00:00:00.000Z",
+            nextAttemptAt: "2026-07-06T00:00:00.000Z",
+          }),
+        },
+      ],
+    });
+    mockRecordingSelectResults.push([mockRecordingRow]);
+    vi.stubGlobal("fetch", vi.fn());
+
+    await runBuilderMediaCompressionSweepOnce();
+
+    expect(mockRunWithRequestContext).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("reads and rewrites compression state only in the recording's org session", async () => {
+    mockAppStateGet.mockResolvedValue(null);
+
+    await preCompressionSourceMedia({
+      id: "rec-1",
+      ownerEmail: "Owner@example.com",
+      orgId: "org-b",
+      videoUrl: "https://cdn.example.com/video.mp4",
+    });
+    await noteCompressedCopyRewritten({
+      recordingId: "rec-1",
+      ownerEmail: "owner@example.com",
+      orgId: "org-b",
+      fromUrl: "https://cdn.example.com/a.mp4",
+      toUrl: "https://cdn.example.com/b.mp4",
+    });
+
+    expect(mockAppStateGet.mock.calls.map(([session]) => session)).toEqual([
+      "scope:org-b:owner@example.com",
+      "scope:org-b:owner@example.com",
+    ]);
+    expect(mockAppStatePut).not.toHaveBeenCalled();
   });
 });

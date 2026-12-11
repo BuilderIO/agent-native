@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import type { DbExec } from "../db/client.js";
 import { __resetSchemaSnapshotForTests } from "../db/ddl-guard.js";
 import {
@@ -492,6 +493,7 @@ describe("offboardMember", () => {
         federation_removal_pending_at BIGINT
       );
       CREATE TABLE app_member_roles (id TEXT PRIMARY KEY, org_id TEXT, email TEXT);
+      CREATE TABLE application_state (session_id TEXT, key TEXT, value TEXT);
       CREATE TABLE workspace_connection_grants (
         id TEXT PRIMARY KEY, org_id TEXT, owner_email TEXT, granted_by_email TEXT
       );
@@ -508,6 +510,16 @@ describe("offboardMember", () => {
         ('member-2', 'org-1', 'new@example.test', NULL),
         ('member-3', 'org-2', 'old@example.test', NULL);
     `);
+    for (const sessionId of [
+      scopeAppStateSessionId("old@example.test", "org-1"),
+      scopeAppStateSessionId("old@example.test", "org-2"),
+      scopeAppStateSessionId("old@example.test", null),
+      "old@example.test",
+    ]) {
+      await pglite
+        .prepare("INSERT INTO application_state VALUES (?, 'navigation', '{}')")
+        .run(sessionId);
+    }
 
     const result = await offboardMember(dbExec(pglite), "old@example.test", {
       transferTo: "new@example.test",
@@ -520,6 +532,19 @@ describe("offboardMember", () => {
         .prepare('SELECT COUNT(*)::int AS count FROM "session"')
         .get(),
     ).toEqual({ count: 2 });
+    expect(
+      await pglite
+        .prepare("SELECT session_id FROM application_state ORDER BY session_id")
+        .all(),
+    ).toEqual(
+      [
+        scopeAppStateSessionId("old@example.test", "org-2"),
+        scopeAppStateSessionId("old@example.test", null),
+        "old@example.test",
+      ]
+        .sort()
+        .map((session_id) => ({ session_id })),
+    );
   }, 30_000);
 
   it("uses the shared identity registry for account-wide cleanup", async () => {

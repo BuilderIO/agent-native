@@ -37,6 +37,7 @@ const LEASE_MS = 2 * 60 * 1000;
 const RECORDING = {
   id: "rec-1",
   ownerEmail: OWNER,
+  orgId: "org-1",
   storageMode: "own" as const,
 };
 const SESSION_KEY = trackSessionKey("rec-1", "screen");
@@ -65,7 +66,7 @@ function createTable(table: PgTable): string {
 }
 
 async function asOwner<T>(run: () => Promise<T>): Promise<T> {
-  return runWithRequestContext({ userEmail: OWNER }, run);
+  return runWithRequestContext({ userEmail: OWNER, orgId: "org-1" }, run);
 }
 
 async function store(key: string, value: object): Promise<void> {

@@ -48,6 +48,8 @@ const mockDb = vi.hoisted(() => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   readAppState: (...args: unknown[]) => mockReadAppState(...args),
   writeAppState: (...args: unknown[]) => mockWriteAppState(...args),
 }));
@@ -261,7 +263,11 @@ describe("ensureRecordingSeekable timeline normalization", () => {
       changed: true,
       videoUrl: "https://cdn.example.com/repaired.mp4",
     });
-    expect(mockClearSeekableRepairPending).toHaveBeenCalledWith(recording.id);
+    expect(mockClearSeekableRepairPending).toHaveBeenCalledWith({
+      ownerEmail: expect.any(String),
+      orgId: undefined,
+      recordingId: recording.id,
+    });
   });
 
   it("deletes the superseded hosted video once the repaired one is linked", async () => {
