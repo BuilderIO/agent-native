@@ -48,7 +48,10 @@ export async function readLaunchDarklyFlag(
     buildLaunchDarklyContext(actor),
     defaultValue,
   );
-  if (detail.reason?.kind === "ERROR")
+  if (
+    detail.reason?.kind === "ERROR" &&
+    detail.reason.errorKind !== "FLAG_NOT_FOUND"
+  )
     throw new Error(
       `LaunchDarkly could not evaluate "${flagKey}": ${detail.reason.errorKind}`,
     );
