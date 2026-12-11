@@ -6,6 +6,7 @@ export interface WordDiffSegment {
 }
 
 const TOKEN = /[\p{L}\p{M}\p{N}](?:\S*[\p{L}\p{M}\p{N}])?\s*|\S\s*|\s+/gu;
+const CODE_TOKEN = /[\p{L}\p{M}\p{N}_$]+\s*|\S\s*|\s+/gu;
 /** Above this many token pairs, show the middle as one replacement. */
 const MAX_TABLE_CELLS = 40_000;
 
@@ -44,10 +45,19 @@ function pushSame(
   }
 }
 
-/** Word-level diff of an applied edit, for a compact before → after view. */
-export function wordDiff(before: string, after: string): WordDiffSegment[] {
-  const a = before.match(TOKEN) ?? [];
-  const b = after.match(TOKEN) ?? [];
+/**
+ * Word-level diff of an applied edit, for a compact before → after view. In
+ * code, a word is a name, so `log(total)` is three, and each change keeps its
+ * own mark: a rename on several lines is not a rewritten sentence.
+ */
+export function wordDiff(
+  before: string,
+  after: string,
+  { code = false }: { code?: boolean } = {},
+): WordDiffSegment[] {
+  const token = code ? CODE_TOKEN : TOKEN;
+  const a = before.match(token) ?? [];
+  const b = after.match(token) ?? [];
   const same = (x: string, y: string) => x.trimEnd() === y.trimEnd();
   let start = 0;
   while (start < a.length && start < b.length && same(a[start], b[start]))
@@ -94,6 +104,7 @@ export function wordDiff(before: string, after: string): WordDiffSegment[] {
     push(segments, "added", midB.slice(j).join(""));
   }
   pushSame(segments, a.slice(endA), b.slice(endB));
+  if (code) return keepMovedSpace(segments);
   return consolidateBusyChanges(joinRewrittenLines(keepMovedSpace(segments)));
 }
 
