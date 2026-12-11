@@ -621,7 +621,7 @@ export const editorChromeBridgeScript: string = `"use strict";
   var editorChromePartStyles = \`@scope ([data-agent-native-editor-chrome-host]) {
   :scope {
     --canvas-selection-object-ink: var(--fill-brand, var(--canvas-accent, currentColor));
-    --canvas-selection-object-contrast: var(--fg-on-brand, var(--canvas-accent-contrast));
+    --canvas-selection-object-contrast: var(--fg-on-brand, var(--canvas-accent-contrast, white));
     --canvas-selection-hover-ink: var(--fill-brand-hover, var(--canvas-accent-hover, var(--canvas-accent, currentColor)));
     --canvas-selection-component-ink: var(--canvas-component-line, var(--canvas-component, currentColor));
     --canvas-selection-instance-ink: var(--canvas-instance-line, var(--canvas-component, currentColor));
@@ -662,7 +662,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     --_selection-tone: initial;
     --_selection-tone-fill: initial;
     --_selection-tone-contrast: initial;
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: initial;
   }
 
@@ -678,7 +677,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-component-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -697,7 +695,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-instance-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: dashed;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -716,7 +713,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-variant-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-variant-label,
       var(--_selection-tone)
@@ -755,19 +751,12 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-outline {
+    --_outline-ink: var(--_selection-ink);
+
     box-sizing: border-box;
     pointer-events: none;
-    border-width: 1px;
-    border-style: var(--_selection-tone-stroke, solid);
-    border-color: var(--_selection-ink);
-  }
-
-  .canvas-selection-outline[data-inset] {
-    border: none;
-    outline-width: 1px;
-    outline-style: var(--_selection-tone-stroke, solid);
-    outline-color: var(--_selection-ink);
-    outline-offset: -1px;
+    border: 0;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
   }
 
   .canvas-selection-outline[data-hovered]:not(
@@ -775,37 +764,91 @@ export const editorChromeBridgeScript: string = `"use strict";
       [data-dragging],
       [data-focused]
     ) {
-    border-color: var(--_selection-hover);
-    outline-color: var(--_selection-hover);
+    --_outline-ink: var(--_selection-hover);
   }
 
   .canvas-selection-outline[data-soft] {
-    border-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    outline-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    background: color-mix(in oklab, var(--_selection-ink) 5%, transparent);
+    --_outline-ink: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
   }
 
-  .canvas-selection-outline:not([data-inset]):where(
+  .canvas-selection-outline:where(
+    [data-locked],
+    [data-dashed],
+    [data-tone="instance"]
+  ) {
+    box-shadow: none;
+  }
+
+  .canvas-selection-outline:where(
       [data-locked],
-      [data-dashed]
-    ) {
-    border-style: dashed;
+      [data-dashed],
+      [data-tone="instance"]
+    )::before,
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    --_dash: calc(var(--_chrome-line, 1px) * 3);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
+    mask-composite: intersect;
   }
 
-  .canvas-selection-outline[data-inset]:where([data-locked], [data-dashed]) {
-    outline-style: dashed;
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::before {
+    mask-image:
+      repeating-linear-gradient(
+        180deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        currentColor 0 var(--_chrome-line, 1px),
+        transparent 0 calc(100% - var(--_chrome-line, 1px)),
+        currentColor 0
+      );
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    mask-image:
+      repeating-linear-gradient(
+        90deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        transparent 0 var(--_chrome-line, 1px),
+        currentColor 0 calc(100% - var(--_chrome-line, 1px)),
+        transparent 0
+      );
   }
 
   .canvas-selection-handle {
+    --_handle-fill: var(--_selection-on-ink);
+
     box-sizing: border-box;
     inline-size: var(--space-2);
     block-size: var(--space-2);
-    border-width: 1px;
-    border-style: solid;
-    border-radius: var(--radius-1, 2px);
-    border-color: var(--_selection-ink);
-    background: var(--_selection-on-ink);
-    box-shadow: var(--shadow-1);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow:
+      inset 0 0 0 var(--_chrome-line, 1px) var(--_selection-ink),
+      inset 0 0 0 calc(var(--_chrome-line, 1px) * 8) var(--_handle-fill);
   }
 
   .canvas-selection-handle:where([data-kind="rotate"], [data-kind="radius"]) {
@@ -813,7 +856,7 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-handle:where([data-hovered], [data-dragging]) {
-    background: var(--_selection-ink);
+    --_handle-fill: var(--_selection-ink);
   }
 
   .canvas-selection-handle[data-locked] {
@@ -4315,7 +4358,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       // restyles the whole document, deferred into the next time it scrolls in.
       '@property --agent-native-editor-chrome-scale-x{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-scale-y{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-line-scale{syntax:"<number>";inherits:false;initial-value:1}' + // A clipped root is a hidden viewport: the wheel reaches a live page in
       // Interact and moves nothing. Interact owns scrolling, so it is released.
-      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{outline-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
+      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{outline-color:transparent!important;box-shadow:none!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-corner-mark],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
       (document.head || document.documentElement).appendChild(
         chromeTransitionStyle
       );
@@ -4506,6 +4549,20 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function chromeLineScale() {
       return 1 / Math.max(0.05, Math.max(editorChromeScaleX, editorChromeScaleY));
+    }
+    function appendCornerMark(parent, pos) {
+      var mark = document.createElement("span");
+      mark.className = "canvas-selection-handle";
+      mark.setAttribute("data-agent-native-corner-mark", pos);
+      mark.style.cssText = "position:absolute;z-index:5;pointer-events:none;width:0;height:0;";
+      mark.style[pos.indexOf("n") !== -1 ? "top" : "bottom"] = "0";
+      mark.style[pos.indexOf("w") !== -1 ? "left" : "right"] = "0";
+      parent.appendChild(mark);
+    }
+    function paintCornerMark(mark, line) {
+      var pos = mark.getAttribute("data-agent-native-corner-mark") || "";
+      var offset = (pos.indexOf("w") !== -1 ? 0.5 : -0.5) * line + "px " + (pos.indexOf("n") !== -1 ? 0.5 : -0.5) * line + "px 0 ";
+      mark.style.boxShadow = offset + 3 * line + "px var(--_handle-fill), " + offset + 4 * line + "px var(--_selection-ink)";
     }
     function syncEditorChromeScaleVar(name, value) {
       var style = document.documentElement.style;
@@ -8276,7 +8333,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(shieldOverlay);
     var highlightOverlay = document.createElement("div");
     highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
-    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;border-width:1.5px;display:none;";
+    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;display:none;";
     highlightOverlay.className = "canvas-selection-outline";
     highlightOverlay.setAttribute("data-hovered", "");
     appendEditorChromeNode(highlightOverlay);
@@ -8285,7 +8342,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "data-agent-native-edit-overlay",
       "marquee-selection"
     );
-    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
+    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;box-shadow:inset 0 0 0 var(--_chrome-line,1px) var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
     appendEditorChromeNode(marqueeSelectionOverlay);
     var parentAutoLayoutOverlay = document.createElement("div");
     parentAutoLayoutOverlay.setAttribute(
@@ -8336,11 +8393,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       handle.setAttribute("data-agent-native-edit-handle", pos);
       handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
       handle.style.cursor = pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
-      var mark = document.createElement("span");
-      mark.className = "canvas-selection-handle";
-      mark.style.cssText = "position:absolute;pointer-events:none;";
-      handle.appendChild(mark);
       selectionOverlay.appendChild(handle);
+      appendCornerMark(selectionOverlay, pos);
     });
     (function() {
       var baseAngles = { nw: 270, ne: 0, se: 90, sw: 180 };
@@ -8376,8 +8430,64 @@ export const editorChromeBridgeScript: string = `"use strict";
     ["start", "end"].forEach(function(end) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-line-endpoint-handle", end);
-      handle.style.cssText = "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+      handle.style.cssText = "position:absolute;z-index:4;width:8px;height:8px;pointer-events:auto;cursor:crosshair;";
       selectionOverlay.appendChild(handle);
+    });
+    var knobLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    knobLayer.setAttribute("data-agent-native-knob-layer", "");
+    knobLayer.setAttribute("aria-hidden", "true");
+    knobLayer.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5;";
+    selectionOverlay.appendChild(knobLayer);
+    function paintKnobs() {
+      var line = chromeLineScale();
+      var knobs = selectionOverlay.querySelectorAll(
+        "[data-agent-native-radius-handle],[data-agent-native-line-endpoint-handle]"
+      );
+      while (knobLayer.children.length > knobs.length) {
+        knobLayer.lastElementChild?.remove();
+      }
+      knobs.forEach(function(knob, index) {
+        var shape = knobLayer.children[index];
+        if (!shape) {
+          shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          shape.style.fill = "var(--_selection-on-ink)";
+          shape.style.stroke = "var(--_selection-ink)";
+          knobLayer.appendChild(shape);
+        }
+        var style = window.getComputedStyle(knob);
+        if (style.display === "none" || style.visibility === "hidden") {
+          shape.setAttribute("display", "none");
+          return;
+        }
+        var round = knob.hasAttribute("data-agent-native-radius-handle");
+        var ring = (round ? 1.5 : 1) * line;
+        var size = parseFloat(knob.style.width) || 0;
+        shape.removeAttribute("display");
+        shape.setAttribute(
+          "x",
+          String((parseFloat(knob.style.left) || 0) + ring / 2)
+        );
+        shape.setAttribute(
+          "y",
+          String((parseFloat(knob.style.top) || 0) + ring / 2)
+        );
+        shape.setAttribute("width", String(Math.max(0, size - ring)));
+        shape.setAttribute("height", String(Math.max(0, size - ring)));
+        shape.setAttribute("rx", String(round ? size / 2 : 0));
+        shape.style.strokeWidth = ring + "px";
+      });
+    }
+    new MutationObserver(function(records) {
+      if (records.some(function(record) {
+        return record.target !== selectionOverlay || record.attributeName === "data-agent-native-line-endpoints";
+      })) {
+        paintKnobs();
+      }
+    }).observe(selectionOverlay, {
+      attributes: true,
+      subtree: true,
+      childList: true,
+      attributeFilter: ["style", "data-agent-native-line-endpoints"]
     });
     var spacingOverlay = document.createElement("div");
     spacingOverlay.setAttribute("data-agent-native-spacing-overlay", "");
@@ -8411,12 +8521,11 @@ export const editorChromeBridgeScript: string = `"use strict";
             return false;
         }
         return !!(hit && !Array.from(
-          selectionOverlay.querySelectorAll(
-            "[data-agent-native-edit-handle] > span"
-          )
+          selectionOverlay.querySelectorAll("[data-agent-native-corner-mark]")
         ).some(function(mark) {
           var rect = mark.getBoundingClientRect();
-          return point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom;
+          var reach = 4 * chromeLineScale();
+          return Math.abs(point.x - rect.left) < reach && Math.abs(point.y - rect.top) < reach;
         }) && !isDocumentRootElement(hit) && !isLayerInteractionBlocked(hit));
       }
     );
@@ -8491,11 +8600,33 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     constraintGuideLayer.style.cssText = "position:fixed;inset:0;z-index:99999;display:none;pointer-events:none;";
     appendEditorChromeNode(constraintGuideLayer);
-    var sizeBadge = document.createElement("div");
+    var sizeBadgeLayer = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+    sizeBadgeLayer.setAttribute("aria-hidden", "true");
+    sizeBadgeLayer.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:100000;pointer-events:none;";
+    var sizeBadge = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "g"
+    );
     sizeBadge.setAttribute("data-agent-native-edit-overlay", "size-badge");
-    sizeBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;";
-    sizeBadge.className = "canvas-selection-label";
-    appendEditorChromeNode(sizeBadge);
+    sizeBadge.setAttribute("class", "canvas-selection-label");
+    sizeBadge.style.display = "none";
+    var sizeBadgeBox = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "rect"
+    );
+    sizeBadgeBox.style.fill = "var(--_selection-fill)";
+    var sizeBadgeText = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "text"
+    );
+    sizeBadgeText.setAttribute("text-anchor", "middle");
+    sizeBadgeText.style.fill = "var(--_selection-on-ink)";
+    sizeBadge.append(sizeBadgeBox, sizeBadgeText);
+    sizeBadgeLayer.appendChild(sizeBadge);
+    appendEditorChromeNode(sizeBadgeLayer);
     var textBaselineLayer = document.createElement("div");
     textBaselineLayer.setAttribute(
       "data-agent-native-edit-overlay",
@@ -8595,10 +8726,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var tagTop = rect.top - tagHeight - 6 * line;
       if (tagTop < 4 * line) tagTop = rect.bottom + 40 * line;
       componentTagOverlay.style.display = "block";
-      componentTagOverlay.style.fontSize = 11 * line + "px";
-      componentTagOverlay.style.padding = 2 * line + "px " + 6 * line + "px";
-      componentTagOverlay.style.borderRadius = 4 * line + "px";
-      componentTagOverlay.style.borderWidth = 1 * line + "px";
+      componentTagOverlay.style.fontSize = "11px";
+      componentTagOverlay.style.lineHeight = "16px";
+      componentTagOverlay.style.padding = "2px 6px";
+      componentTagOverlay.style.borderRadius = "4px";
+      componentTagOverlay.style.transformOrigin = "0 0";
+      componentTagOverlay.style.transform = "scale(" + line + ")";
       componentTagOverlay.style.left = rect.left + "px";
       componentTagOverlay.style.top = tagTop + "px";
     }
@@ -9133,13 +9266,13 @@ export const editorChromeBridgeScript: string = `"use strict";
           "multi-selection-handle"
         );
         handle.setAttribute("data-corner", pos);
-        handle.className = "canvas-selection-handle";
         handle.style.cssText = "position:absolute;z-index:1;width:7px;height:7px;pointer-events:auto;cursor:" + (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") + ";";
         if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
         if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
         if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
         if (pos.indexOf("e") !== -1) handle.style.right = "-4px";
         overlay.appendChild(handle);
+        appendCornerMark(overlay, pos);
       });
       scalePassiveSelectionOverlay(overlay);
     }
@@ -9176,7 +9309,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       siblings.forEach(function(instance, index) {
         var overlay = repeatInstanceOverlays[index];
-        overlay.style.borderWidth = line + "px";
+        overlay.style.setProperty("--_chrome-line", line + "px");
         positionOverlay(overlay, instance);
       });
     }
@@ -9197,20 +9330,21 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sx = chromeScaleX();
       var sy = chromeScaleY();
       var line = chromeLineScale();
-      var softChrome = overlay.getAttribute("data-agent-native-soft-chrome") === "true";
-      overlay.style.borderWidth = (softChrome ? 1 : 1.5) * line + "px";
+      overlay.style.setProperty("--_chrome-line", line + "px");
       overlay.querySelectorAll(
         "[data-agent-native-edit-overlay='multi-selection-handle']"
       ).forEach(function(handle) {
         var pos = handle.getAttribute("data-corner") || "";
         handle.style.pointerEvents = readOnly ? "none" : "auto";
-        handle.style.width = 7 * sx + "px";
-        handle.style.height = 7 * sy + "px";
-        handle.style.borderWidth = 1 * line + "px";
+        handle.style.width = 8 * sx + "px";
+        handle.style.height = 8 * sy + "px";
         if (pos.indexOf("n") !== -1) handle.style.top = -4 * sy + "px";
         if (pos.indexOf("s") !== -1) handle.style.bottom = -4 * sy + "px";
         if (pos.indexOf("w") !== -1) handle.style.left = -4 * sx + "px";
         if (pos.indexOf("e") !== -1) handle.style.right = -4 * sx + "px";
+      });
+      overlay.querySelectorAll("[data-agent-native-corner-mark]").forEach(function(mark) {
+        paintCornerMark(mark, line);
       });
     }
     var passiveSelectionOverlayPoolStyle = "default";
@@ -11505,7 +11639,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       keys.forEach(function(key) {
         var handle = document.createElement("span");
         handle.setAttribute("data-agent-native-radius-handle", key);
-        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;pointer-events:auto;cursor:pointer;display:none;";
         selectionOverlay.appendChild(handle);
       });
     }
@@ -11711,11 +11845,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style.height = hit.height + "px";
         handle.style[horizontal] = -hit.outwardX + "px";
         handle.style[vertical] = -hit.outwardY + "px";
-        var mark = handle.firstElementChild;
-        mark.style.width = mark.style.height = 7 * line + "px";
-        mark.style.borderWidth = line + "px";
-        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
-        mark.style[vertical] = hit.outwardY - 4 * line + "px";
+      });
+      selectionOverlay.querySelectorAll("[data-agent-native-corner-mark]").forEach(function(mark) {
+        paintCornerMark(mark, line);
       });
       var radiusHandleKeys = cornerRadiusHandleKeys(el);
       ensureCornerRadiusHandles(radiusHandleKeys);
@@ -11739,7 +11871,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style.zIndex = isRadiusHandleVisible ? "5" : "2";
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.borderWidth = 1.5 * line + "px";
         handle.style.removeProperty("left");
         handle.style.removeProperty("right");
         handle.style.removeProperty("top");
@@ -11934,11 +12065,16 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sx = chromeScaleX();
       var sy = chromeScaleY();
       var line = chromeLineScale();
-      highlightOverlay.style.borderWidth = (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px";
+      highlightOverlay.style.setProperty(
+        "--_chrome-line",
+        (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px"
+      );
       parentAutoLayoutOverlay.style.borderWidth = 1 * line + "px";
-      selectionOverlay.style.outlineWidth = 1.5 * line + "px";
-      selectionOverlay.style.outlineOffset = -1.5 * line + "px";
-      marqueeSelectionOverlay.style.borderWidth = 1 * line + "px";
+      selectionOverlay.style.setProperty("--_chrome-line", 1 * line + "px");
+      marqueeSelectionOverlay.style.setProperty(
+        "--_chrome-line",
+        1 * line + "px"
+      );
       passiveSelectionOverlays.forEach(scalePassiveSelectionOverlay);
       if (selectedEl) updateSpacingOverlay(selectedEl);
       applySelectionHandleHitGeometry(selectedEl);
@@ -13712,7 +13848,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function setSelectionOverlayResizeChromeVisible(visible) {
       selectionOverlay.querySelectorAll(
-        "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle],[data-agent-native-radius-handle]"
+        "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-corner-mark],[data-agent-native-rotate-handle],[data-agent-native-radius-handle]"
       ).forEach(function(node) {
         if (!(node instanceof HTMLElement)) return;
         node.style.display = visible ? "" : "none";
@@ -15385,14 +15521,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       var insetX = readPx(overlayStyle.borderLeftWidth);
       var insetY = readPx(overlayStyle.borderTopWidth);
       var line = chromeLineScale();
-      var size = 7 * line;
+      var size = 8 * line;
       var ends = { start, end };
       selectionOverlay.querySelectorAll("[data-agent-native-line-endpoint-handle]").forEach(function(handle) {
         var point = ends[handle.getAttribute("data-agent-native-line-endpoint-handle")];
         if (!point || !(handle instanceof HTMLElement)) return;
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.borderWidth = 1 * line + "px";
         handle.style.left = point.x - insetX - size / 2 + "px";
         handle.style.top = point.y - insetY - size / 2 + "px";
       });
@@ -17610,10 +17745,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       transformBadge.textContent = text;
       transformBadge.style.display = "block";
-      transformBadge.style.fontSize = 11 * line + "px";
-      transformBadge.style.padding = 3 * line + "px " + 5 * line + "px";
-      transformBadge.style.borderRadius = 4 * line + "px";
-      transformBadge.style.borderWidth = 1 * line + "px";
+      transformBadge.style.fontSize = "11px";
+      transformBadge.style.padding = "3px 5px";
+      transformBadge.style.borderRadius = "4px";
+      transformBadge.style.borderWidth = "1px";
+      transformBadge.style.transformOrigin = "0 0";
+      transformBadge.style.transform = "scale(" + line + ")";
       transformBadge.style.left = clientX + 12 * line + "px";
       transformBadge.style.top = clientY + 12 * line + "px";
     }
@@ -20904,15 +21041,22 @@ export const editorChromeBridgeScript: string = `"use strict";
       var key = rect.left + "|" + rect.bottom + "|" + rect.width + "|" + rect.height + "|" + scale + "|" + text;
       if (key === sizeBadgeKey && sizeBadge.style.display === "block") return;
       sizeBadgeKey = key;
-      if (!sizeBadge.isConnected) appendEditorChromeNode(sizeBadge);
-      sizeBadge.textContent = text;
+      if (!sizeBadgeLayer.isConnected) appendEditorChromeNode(sizeBadgeLayer);
+      var dpr = window.devicePixelRatio || 1;
+      var centerX = (Math.round(rect.left * dpr) + Math.round(rect.right * dpr)) / dpr / 2;
+      var top = Math.round(rect.bottom * dpr) / dpr + 6 * scale;
+      var height = 16 * scale;
+      sizeBadgeText.textContent = text;
+      sizeBadgeText.style.fontSize = 10 * scale + "px";
       sizeBadge.style.display = "block";
-      sizeBadge.style.borderRadius = 3 * scale + "px";
-      sizeBadge.style.padding = 2 * scale + "px " + 4 * scale + "px";
-      sizeBadge.style.fontSize = 10 * scale + "px";
-      sizeBadge.style.left = rect.left + rect.width / 2 + "px";
-      sizeBadge.style.top = rect.bottom + 6 * scale + "px";
-      sizeBadge.style.transform = "translateX(-50%)";
+      var width = sizeBadgeText.getComputedTextLength() + 8 * scale;
+      sizeBadgeText.setAttribute("x", String(centerX));
+      sizeBadgeText.setAttribute("y", String(top + height / 2 + 3.64 * scale));
+      sizeBadgeBox.setAttribute("x", String(centerX - width / 2));
+      sizeBadgeBox.setAttribute("y", String(top));
+      sizeBadgeBox.setAttribute("width", String(width));
+      sizeBadgeBox.setAttribute("height", String(height));
+      sizeBadgeBox.setAttribute("rx", String(2 * scale));
     }
     var textBaselineCanvas = null;
     function hideTextBaselines() {
@@ -20956,8 +21100,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         node.style.left = lines[i].left + "px";
         node.style.width = Math.max(0, lines[i].right - lines[i].left) + "px";
-        node.style.top = lines[i].y - scale / 2 + "px";
-        node.style.height = scale + "px";
+        node.style.top = lines[i].y - 0.5 + "px";
+        node.style.height = "1px";
+        node.style.transform = "scaleY(" + scale + ")";
       }
     }
     function hideSizeBadge() {

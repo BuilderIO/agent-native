@@ -358,12 +358,18 @@ it("the size badge measures visible selection members and returns to the primary
     });
     const badge = page.locator('[data-agent-native-edit-overlay="size-badge"]');
     await expect.poll(() => badge.textContent()).toBe("120 × 240");
+    // oracle-change: The badge is an SVG rect, so its centre and top are read from the rect's geometry.
     await expect(
-      badge.evaluate((element) => ({
-        left: (element as HTMLElement).style.left,
-        top: (element as HTMLElement).style.top,
-      })),
-    ).resolves.toEqual({ left: "100px", top: "286px" });
+      badge.evaluate((element) => {
+        const rect = element.querySelector("rect");
+        return {
+          centerX:
+            Number(rect?.getAttribute("x")) +
+            Number(rect?.getAttribute("width")) / 2,
+          top: Number(rect?.getAttribute("y")),
+        };
+      }),
+    ).resolves.toEqual({ centerX: 100, top: 286 });
     await page.evaluate(() =>
       window.postMessage({ type: "select-elements", selectorGroups: [] }, "*"),
     );

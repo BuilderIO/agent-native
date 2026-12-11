@@ -76,9 +76,12 @@ describe("selection handle hit geometry", () => {
       const corner = page.locator('[data-agent-native-edit-handle="nw"]');
       const background = (el: Element) => getComputedStyle(el).backgroundColor;
       expect(await corner.evaluate(background)).toBe("rgba(0, 0, 0, 0)");
-      expect(await corner.locator("span").evaluate(background)).toBe(
-        "rgb(255, 255, 255)",
-      );
+      // oracle-change: The corner mark paints its white fill as a box-shadow so it stays an exact square at any zoom.
+      expect(
+        await page
+          .locator('[data-agent-native-corner-mark="nw"]')
+          .evaluate((el) => getComputedStyle(el).boxShadow),
+      ).toMatch(/^rgb\(255, 255, 255\) /);
       const badge = page.locator("[data-agent-native-spacing-badge]");
       await page.mouse.move(168, 99);
       expect(await badge.textContent()).toBe("6");

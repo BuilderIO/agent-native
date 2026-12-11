@@ -130,6 +130,13 @@
         0px,
         calc(var(--design-file-panel-inset, var(--space-4)) - var(--space-1))
       );
+    padding-inline-start: calc(
+      max(
+          0px,
+          calc(var(--design-file-panel-inset, var(--space-4)) - var(--space-1))
+        ) +
+        var(--control-height-1) + var(--space-2)
+    );
     border: 0;
     font: inherit;
     text-align: start;
