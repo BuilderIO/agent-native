@@ -5,9 +5,10 @@ import { closeDbExec, getDbExec } from "../db/client.js";
 import { defineCache } from "./define-cache.js";
 import {
   POSTGRES_CACHE_MAX_VALUE_BYTES,
+  _resetCachePurgeForTests,
+  _settleCachePurge,
   createPostgresCacheDriver,
   frameworkCacheStore,
-  purgeExpiredCacheEntries,
 } from "./postgres-driver.js";
 
 let previousDatabaseUrl: string | undefined;
@@ -58,26 +59,32 @@ it("shares an entry across instances through the database when no driver is conf
   expect(await reader.get("owner@example.com")).toBeUndefined();
 });
 
-it("serves an expired entry as a miss and leaves its row for the sweep to delete", async () => {
+it("serves an expired entry as a miss and deletes it on a write five minutes later", async () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-12-10T12:00:00Z"));
+  _resetCachePurgeForTests();
   const driver = createPostgresCacheDriver();
+  const keys = async () => {
+    const { rows } = await getDbExec().execute({
+      sql: "SELECT key FROM _framework_cache WHERE namespace = ? ORDER BY key",
+      args: ["expiry"],
+    });
+    return rows.map((row) => row.key);
+  };
   await driver.set("expiry", "stale", { answer: 1 }, 1_000);
-  await driver.set("expiry", "fresh", { answer: 2 }, 60_000);
+  await _settleCachePurge();
 
   vi.setSystemTime(new Date("2026-12-10T12:00:05Z"));
   expect(await driver.get("expiry", "stale")).toBeUndefined();
-  expect(await driver.get("expiry", "fresh")).toEqual({ answer: 2 });
+  await driver.set("expiry", "fresh", { answer: 2 }, 60 * 60_000);
+  await _settleCachePurge();
+  expect(await keys()).toEqual(["fresh", "stale"]);
 
-  const purged = await purgeExpiredCacheEntries({
-    deadlineAt: Date.now() + 30_000,
-  });
-  expect(purged).toBe(1);
-  const { rows } = await getDbExec().execute({
-    sql: "SELECT key FROM _framework_cache WHERE namespace = ? ORDER BY key",
-    args: ["expiry"],
-  });
-  expect(rows.map((row) => row.key)).toEqual(["fresh"]);
+  vi.setSystemTime(new Date("2026-12-10T12:05:01Z"));
+  await driver.set("expiry", "fresh", { answer: 3 }, 60 * 60_000);
+  await _settleCachePurge();
+  expect(await keys()).toEqual(["fresh"]);
+  expect(await driver.get("expiry", "fresh")).toEqual({ answer: 3 });
 });
 
 it("refuses a value larger than the cap instead of storing a payload", async () => {

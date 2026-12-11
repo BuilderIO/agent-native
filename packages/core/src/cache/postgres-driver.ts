@@ -1,11 +1,7 @@
 import { getDbExec, type DbExec, type DbExecQuery } from "../db/client.js";
 import { ensureIndexExists, ensureTableExists } from "../db/ddl-guard.js";
+import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
 import { defineStore } from "../db/store-registry.js";
-import {
-  hasRecurringSweepHandler,
-  registerRecurringSweepHandler,
-  type RecurringSweepContext,
-} from "../jobs/sweep-hooks.js";
 import type { CacheDriver } from "./types.js";
 
 /**
@@ -15,8 +11,11 @@ import type { CacheDriver } from "./types.js";
 export const POSTGRES_CACHE_MAX_VALUE_BYTES = 64 * 1024;
 
 const PURGE_BATCH_SIZE = 500;
-const CACHE_EXPIRY_SWEEP_ID = "framework-cache-expiry";
-const PURGE_SWEEP_FINALIZATION_MS = 1_000;
+const PURGE_WRITE_INTERVAL_MS = 5 * 60_000;
+const PURGE_WRITE_BUDGET_MS = 3_000;
+
+let lastPurgeAt = 0;
+let purgeInFlight: Promise<void> | undefined;
 
 /**
  * UNLOGGED: entries skip the WAL, so a write costs about what a read does,
@@ -50,16 +49,12 @@ export const frameworkCacheStore = defineStore({
 /**
  * Shared cache driver on the app's own database, for deployments with no
  * Redis or Valkey. One indexed statement per call; expired rows are filtered
- * on read and deleted by a recurring sweep, never on the request path.
+ * on read, and a write starts a bounded background purge of them at most once
+ * every five minutes per process.
  */
 export function createPostgresCacheDriver(
   options: { db?: () => DbExec } = {},
 ): CacheDriver {
-  if (!hasRecurringSweepHandler(CACHE_EXPIRY_SWEEP_ID)) {
-    registerRecurringSweepHandler(CACHE_EXPIRY_SWEEP_ID, async (context) => {
-      await purgeExpiredCacheEntries(context);
-    });
-  }
   const db = options.db ?? getDbExec;
   const execute = async (query: DbExecQuery) => {
     await frameworkCacheStore.ready();
@@ -99,6 +94,7 @@ export function createPostgresCacheDriver(
          DO UPDATE SET value = EXCLUDED.value, expires_at = EXCLUDED.expires_at`,
         args: [namespace, key, serialized, Date.now() + ttlMs],
       });
+      purgeAfterWrite(db);
     },
     async delete(namespace, key) {
       await execute({
@@ -115,21 +111,30 @@ export function createPostgresCacheDriver(
   };
 }
 
-/** Deletes expired entries in batches until none are left or the sweep's deadline nears. */
+function purgeAfterWrite(db: () => DbExec): void {
+  const now = Date.now();
+  if (purgeInFlight || now - lastPurgeAt < PURGE_WRITE_INTERVAL_MS) return;
+  lastPurgeAt = now;
+  const run = retainRequestDbPoolScope(
+    purgeExpiredCacheEntries(db(), now + PURGE_WRITE_BUDGET_MS),
+  )
+    .then(() => undefined)
+    .catch((error: unknown) => {
+      console.error("[cache] _framework_cache purge failed:", error);
+    })
+    .finally(() => {
+      if (purgeInFlight === run) purgeInFlight = undefined;
+    });
+  purgeInFlight = run;
+}
+
+/** Deletes expired entries in batches until none are left or the deadline passes. */
 export async function purgeExpiredCacheEntries(
-  context: RecurringSweepContext,
-  db: DbExec = getDbExec(),
+  db: DbExec,
+  deadlineAt: number,
 ): Promise<number> {
-  const { rows } = await db.execute({
-    sql: `SELECT to_regclass('_framework_cache') IS NOT NULL AS present`,
-    args: [],
-  });
-  if (rows[0]?.present !== true) return 0;
   let purged = 0;
-  while (
-    !context.signal?.aborted &&
-    Date.now() < context.deadlineAt - PURGE_SWEEP_FINALIZATION_MS
-  ) {
+  do {
     const { rowsAffected } = await db.execute({
       sql: `WITH batch AS MATERIALIZED (
               SELECT namespace, key
@@ -147,6 +152,15 @@ export async function purgeExpiredCacheEntries(
     });
     purged += rowsAffected;
     if (rowsAffected < PURGE_BATCH_SIZE) break;
-  }
+  } while (Date.now() < deadlineAt);
   return purged;
+}
+
+export function _settleCachePurge(): Promise<void> {
+  return purgeInFlight ?? Promise.resolve();
+}
+
+export function _resetCachePurgeForTests(): void {
+  lastPurgeAt = 0;
+  purgeInFlight = undefined;
 }
