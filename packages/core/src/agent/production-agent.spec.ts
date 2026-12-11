@@ -1996,7 +1996,7 @@ describe("buildUserContentWithAttachments", () => {
           .map((part) => part.text)
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally {
       findProvider.mockRestore();
@@ -3210,7 +3210,7 @@ describe("buildUserContentWithAttachments", () => {
           ],
         },
       ]);
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(history)).not.toContain(PNG_BASE64);
     } finally {
