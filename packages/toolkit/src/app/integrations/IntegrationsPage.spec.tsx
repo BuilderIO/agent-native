@@ -425,111 +425,144 @@ describe("IntegrationsPage", () => {
     });
   });
 
-  it.each([true, false])(
-    "offers reconnect for a connected server (partial failure: %s)",
-    async (hasError) => {
-      const mutateAsync = vi.fn().mockResolvedValue(undefined);
-      mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
-      mcpMocks.useMcpServers.mockReturnValue({
-        data: {
-          user: [],
-          org: [
-            {
-              id: "shared-docs",
-              scope: "org",
-              name: "Shared docs",
-              url: "https://mcp.example.com/mcp",
-              authMode: "oauth",
-              createdAt: 1,
-              status: {
-                state: "connected",
-                toolCount: 2,
-                ...(hasError ? { error: 'Tool "broken" is unavailable.' } : {}),
-              },
+  it("starts OAuth reconnect for a connected server with a status error", async () => {
+    const mutateAsync = vi.fn().mockResolvedValue(undefined);
+    mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: {
+        user: [],
+        org: [
+          {
+            id: "shared-docs",
+            scope: "org",
+            name: "Shared docs",
+            url: "https://mcp.example.com/mcp",
+            authMode: "oauth",
+            createdAt: 1,
+            status: {
+              state: "connected",
+              toolCount: 2,
+              error: 'Tool "broken" is unavailable.',
             },
-          ],
-          orgId: "acme",
-          role: "member",
-        },
-        isError: false,
-        isSuccess: true,
-        isLoading: false,
-      });
-      await render();
+          },
+        ],
+        orgId: "acme",
+        role: "member",
+      },
+      isError: false,
+      isSuccess: true,
+      isLoading: false,
+    });
+    await render();
 
-      const tile = container.querySelector(
-        '[data-connected-server="Shared docs"]',
-      );
-      if (hasError) {
-        expect(tile?.textContent).toContain(
-          'Reason: Tool "broken" is unavailable.',
-        );
-        const inlineReconnect = Array.from(
-          tile?.querySelectorAll("button") ?? [],
-        ).find((button) => button.textContent === "Reconnect");
-        expect(inlineReconnect).toBeDefined();
-        await act(async () => inlineReconnect!.click());
-        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
-        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
-          expect.objectContaining({ id: "shared-docs", scope: "org" }),
-        );
-        expect(mutateAsync).not.toHaveBeenCalled();
-      }
-      const trigger = tile!.querySelector<HTMLButtonElement>(
-        'button[aria-label="More actions for Shared docs"]',
-      );
-      expect(trigger).not.toBeNull();
-      await act(async () => {
-        trigger!.dispatchEvent(
-          new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-        );
-      });
-      const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
-      expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
-      await act(async () => (items[0] as HTMLElement).click());
-      if (hasError) {
-        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(2);
-        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
-          expect.objectContaining({ id: "shared-docs", scope: "org" }),
-        );
-        expect(mutateAsync).not.toHaveBeenCalled();
-      } else {
-        expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
-        expect(mutateAsync).toHaveBeenCalledWith({
-          id: "shared-docs",
-          scope: "org",
-        });
-      }
-      if (!hasError) {
-        mutateAsync.mockRejectedValueOnce(
-          new Error("Reconnect service unavailable"),
-        );
-        await act(async () => {
-          trigger?.dispatchEvent(
-            new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-          );
-        });
-        const reconnect =
-          document.querySelector<HTMLElement>('[role="menuitem"]');
-        await act(async () => reconnect?.click());
-        expect(tile?.textContent).toContain(
-          "Reconnect failed: Reconnect service unavailable",
-        );
+    const tile = container.querySelector(
+      '[data-connected-server="Shared docs"]',
+    );
+    expect(tile?.textContent).toContain(
+      'Reason: Tool "broken" is unavailable.',
+    );
+    const inlineReconnect = Array.from(
+      tile?.querySelectorAll("button") ?? [],
+    ).find((button) => button.textContent === "Reconnect");
+    expect(inlineReconnect).toBeDefined();
+    await act(async () => inlineReconnect?.click());
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "shared-docs", scope: "org" }),
+    );
+    expect(mutateAsync).not.toHaveBeenCalled();
 
-        const mutationCalls = mutateAsync.mock.calls.length;
-        const inlineReconnect = Array.from(
-          tile?.querySelectorAll("button") ?? [],
-        ).find((button) => button.textContent === "Reconnect");
-        expect(inlineReconnect).toBeDefined();
-        await act(async () => inlineReconnect!.click());
-        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
-        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
-          expect.objectContaining({ id: "shared-docs", scope: "org" }),
-        );
-        expect(mutateAsync).toHaveBeenCalledTimes(mutationCalls);
-      }
-    },
-  );
+    const trigger = tile?.querySelector<HTMLButtonElement>(
+      'button[aria-label="More actions for Shared docs"]',
+    );
+    expect(trigger).not.toBeNull();
+    await act(async () => {
+      trigger?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
+    expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
+    await act(async () => (items[0] as HTMLElement).click());
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(2);
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "shared-docs", scope: "org" }),
+    );
+    expect(mutateAsync).not.toHaveBeenCalled();
+  });
+
+  it("starts OAuth reconnect after a healthy server's reconnect fails", async () => {
+    const mutateAsync = vi.fn().mockResolvedValue(undefined);
+    mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: {
+        user: [],
+        org: [
+          {
+            id: "shared-docs",
+            scope: "org",
+            name: "Shared docs",
+            url: "https://mcp.example.com/mcp",
+            authMode: "oauth",
+            createdAt: 1,
+            status: { state: "connected", toolCount: 2 },
+          },
+        ],
+        orgId: "acme",
+        role: "member",
+      },
+      isError: false,
+      isSuccess: true,
+      isLoading: false,
+    });
+    await render();
+
+    const tile = container.querySelector(
+      '[data-connected-server="Shared docs"]',
+    );
+    const trigger = tile?.querySelector<HTMLButtonElement>(
+      'button[aria-label="More actions for Shared docs"]',
+    );
+    expect(trigger).not.toBeNull();
+    await act(async () => {
+      trigger?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
+    expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
+    await act(async () => (items[0] as HTMLElement).click());
+    expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+    expect(mutateAsync).toHaveBeenCalledWith({
+      id: "shared-docs",
+      scope: "org",
+    });
+
+    mutateAsync.mockRejectedValueOnce(
+      new Error("Reconnect service unavailable"),
+    );
+    await act(async () => {
+      trigger?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    const retryItem = document.querySelector<HTMLElement>('[role="menuitem"]');
+    await act(async () => retryItem?.click());
+    expect(tile?.textContent).toContain(
+      "Reconnect failed: Reconnect service unavailable",
+    );
+
+    const inlineReconnect = Array.from(
+      tile?.querySelectorAll("button") ?? [],
+    ).find((button) => button.textContent === "Reconnect");
+    expect(inlineReconnect).toBeDefined();
+    await act(async () => inlineReconnect?.click());
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
+    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "shared-docs", scope: "org" }),
+    );
+    expect(mutateAsync).toHaveBeenCalledTimes(2);
+  });
 
   it("opens the connected row's own page, the way its catalog tile does", async () => {
     mcpMocks.useMcpServers.mockReturnValue({

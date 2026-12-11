@@ -612,9 +612,6 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
           mcp.reconnectError?.key === key ? mcp.reconnectError.message : null
         }
         onReconnect={() =>
-          // A healthy connected server is already authorized; list its tools
-          // again. The tile also offers Reconnect for a status error or a
-          // failed retry, so OAuth servers re-authorize then too.
           server.authMode === "oauth" &&
           (server.status.state === "error" ||
             (server.status.state === "connected" &&
