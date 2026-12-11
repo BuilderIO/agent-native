@@ -5,6 +5,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ## 2026-12-11
 
+### Improved
+
+- Minimal layout shows a page menu under the file name and docks the inspector while something is selected
+
 ### Fixed
 
 - Switch organizations or create a new one from your profile menu at the top of the sidebar.
