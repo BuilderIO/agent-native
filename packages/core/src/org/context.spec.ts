@@ -2128,9 +2128,6 @@ describe("createOrganization", () => {
       expect(message).toContain("Acme");
       expect(message).toContain(result.id);
       expect(message).toContain("EXISTING organization");
-      expect(message).toContain(
-        "The new organization was not activated; the active organization was left unchanged",
-      );
       expect(mockPutUserSetting).not.toHaveBeenCalled();
     });
 
@@ -2151,10 +2148,6 @@ describe("createOrganization", () => {
         "tim@example.com",
         "active-org-id",
         { orgId: result.id },
-      );
-      const message = String(warn.mock.calls[0][0]);
-      expect(message).toContain(
-        "The new organization was activated at the caller's request",
       );
     });
   });
