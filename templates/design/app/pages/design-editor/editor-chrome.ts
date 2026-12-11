@@ -34,16 +34,11 @@ export function resolveEditorChrome({
   };
 }
 
-/**
- * Minimal UI floats the inspector over the canvas at every width. Only the
- * docked rail falls back to the sheet on a phone.
- */
+/** Below md the docked rail is hidden and a sheet carries the inspector. */
 export function inspectorFitsViewport({
-  minimalUi,
   isMobileViewport,
 }: {
-  minimalUi: boolean;
   isMobileViewport: boolean;
 }): boolean {
-  return minimalUi || !isMobileViewport;
+  return !isMobileViewport;
 }

@@ -1291,6 +1291,7 @@ export default {
       hideFilePanel: "Ocultar painel de arquivos",
       showFilePanel: "Mostrar painel de arquivos",
       switchPage: "Trocar de página",
+      newPage: "Nova página",
     },
     responsiveInteract: {
       deviceCustom: "Personalizado · {{width}}×{{height}}",

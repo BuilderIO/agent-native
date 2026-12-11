@@ -73,21 +73,8 @@ describe("resolveEditorChrome", () => {
 });
 
 describe("inspectorFitsViewport", () => {
-  it.each([true, false])(
-    "floats the minimal-UI inspector at every width (mobile viewport: %s)",
-    (isMobileViewport) => {
-      expect(inspectorFitsViewport({ minimalUi: true, isMobileViewport })).toBe(
-        true,
-      );
-    },
-  );
-
   it("hands the docked rail's narrow-screen fallback to the sheet", () => {
-    expect(
-      inspectorFitsViewport({ minimalUi: false, isMobileViewport: true }),
-    ).toBe(false);
-    expect(
-      inspectorFitsViewport({ minimalUi: false, isMobileViewport: false }),
-    ).toBe(true);
+    expect(inspectorFitsViewport({ isMobileViewport: true })).toBe(false);
+    expect(inspectorFitsViewport({ isMobileViewport: false })).toBe(true);
   });
 });

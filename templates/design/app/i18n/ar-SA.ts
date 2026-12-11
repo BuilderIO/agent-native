@@ -1277,6 +1277,7 @@ export default {
       hideFilePanel: "إخفاء لوحة الملفات",
       showFilePanel: "إظهار لوحة الملفات",
       switchPage: "تبديل الصفحة",
+      newPage: "صفحة جديدة",
     },
     responsiveInteract: {
       deviceCustom: "مخصص · {{width}}×{{height}}",

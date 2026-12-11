@@ -1256,6 +1256,7 @@ export default {
       hideFilePanel: "隐藏文件面板",
       showFilePanel: "显示文件面板",
       switchPage: "切换页面",
+      newPage: "新建页面",
     },
     responsiveInteract: {
       deviceCustom: "自定义 · {{width}}×{{height}}",

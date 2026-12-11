@@ -1623,6 +1623,7 @@ export default {
       hideFilePanel: "隱藏檔案面板",
       showFilePanel: "顯示檔案面板",
       switchPage: "切換頁面",
+      newPage: "新增頁面",
     },
     tokens: {
       newToken: "新增權杖",
