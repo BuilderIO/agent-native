@@ -8,6 +8,7 @@ interface GetLaunchDarklyFlagsResult {
 export interface LaunchDarklyFlagStatus {
   value: boolean;
   status: "loading" | "ready" | "error";
+  refetch: () => void;
 }
 
 export function useLaunchDarklyFlagStatus(
@@ -20,15 +21,20 @@ export function useLaunchDarklyFlagStatus(
     { keys: [key], defaultValue } as never,
     { enabled: session === "authenticated" },
   );
-  if (session === "loading") return { value: defaultValue, status: "loading" };
-  if (session !== "authenticated")
-    return { value: defaultValue, status: "ready" };
-  if (query.isError) return { value: defaultValue, status: "error" };
-  if (query.isPending) return { value: defaultValue, status: "loading" };
+  const refetch = () => void query.refetch();
+  if (session === "loading")
+    return { value: defaultValue, status: "loading", refetch };
+  if (session === "unauthenticated")
+    return { value: defaultValue, status: "ready", refetch };
+  if (session !== "authenticated" || query.isError)
+    return { value: defaultValue, status: "error", refetch };
+  if (query.isPending)
+    return { value: defaultValue, status: "loading", refetch };
   const value = query.data?.flags?.[key];
   return {
     value: typeof value === "boolean" ? value : defaultValue,
     status: "ready",
+    refetch,
   };
 }
 

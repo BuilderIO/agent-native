@@ -164,9 +164,22 @@ describe("useLaunchDarklyFlag / useLaunchDarklyFlags session gating", () => {
     }
 
     await mountProbe(Probe);
-    expect(seen[0]).toEqual({ value: false, status: "loading" });
+    expect(seen[0]).toMatchObject({ value: false, status: "loading" });
 
     await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
-    expect(seen.at(-1)).toEqual({ value: true, status: "ready" });
+    expect(seen.at(-1)).toMatchObject({ value: true, status: "ready" });
+  });
+
+  it("useLaunchDarklyFlagStatus fails closed when the session is unavailable", async () => {
+    sessionMocks.useSession.mockReturnValue({ status: "unavailable" });
+    const seen: LaunchDarklyFlagStatus[] = [];
+    function Probe() {
+      seen.push(useLaunchDarklyFlagStatus("an-studio"));
+      return null;
+    }
+
+    await mountProbe(Probe);
+
+    expect(seen.at(-1)).toMatchObject({ value: false, status: "error" });
   });
 });

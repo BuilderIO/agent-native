@@ -567,6 +567,7 @@ export default function Index() {
       !firstPaintPrompt.text.trim() ||
       !quickActionsEnabled ||
       firstRunOwnsSurface ||
+      anStudioFlag.status === "loading" ||
       firstPaintSubmitRevisionRef.current === firstPaintPrompt.revision
     ) {
       return;
@@ -599,6 +600,7 @@ export default function Index() {
     firstPaintPrompt?.text,
     firstPaintPrompt?.files,
     firstRunOwnsSurface,
+    anStudioFlag.status,
     quickActionsEnabled,
     t,
   ]);
@@ -958,8 +960,10 @@ export default function Index() {
       options: PromptComposerSubmitOptions,
       pendingOptions?: { skipQuestions?: boolean; fromSkip?: boolean },
     ) => {
-      if (anStudioFlag.status !== "ready")
+      if (anStudioFlag.status !== "ready") {
+        anStudioFlag.refetch();
         throw new Error(t("home.anStudioFlagUnavailable"));
+      }
       const promptSource = homeSuggestionPromptSourceRef.current
         ? "home_suggestion"
         : "composer";
