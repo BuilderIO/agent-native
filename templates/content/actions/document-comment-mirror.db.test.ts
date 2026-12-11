@@ -368,6 +368,24 @@ describe("each comment write", () => {
     expect(await kitReactors(id)).toEqual([COMMENTER, OWNER]);
   });
 
+  it("refuses a comment whose ID only the old table holds, on another Page", async () => {
+    const elsewhere = await createPage();
+    const id = await commentFromBeforeCopies(elsewhere, {
+      content: "Never copied",
+    });
+    const documentId = await createPage();
+
+    await expect(
+      comment(documentId, COMMENTER, {
+        content: "Somewhere else",
+        clientOperationId: id,
+      }),
+    ).rejects.toMatchObject({ errorCode: "comment_submission_conflict" });
+
+    expect(await fixture.kitComment(id)).toBeUndefined();
+    await oldTableUntouched(documentId);
+  });
+
   it("refuses a comment whose ID a comment on another Page has", async () => {
     const elsewhere = await createPage();
     const { id } = await comment(elsewhere, OWNER, { content: "Here first" });
@@ -749,24 +767,72 @@ describe("the release that stops copying", () => {
     });
   });
 
-  it("stops a copy that's still running, waits out its lease and keeps what it found", async () => {
-    const found = {
-      stage: "kit",
-      after: "mirror-page-3",
-      differences: ["mirror-page-2 c1 changed body"],
-      failed: ["mirror-page-1"],
-    };
-    const leaseUntil = Date.now() + 400;
-    await putSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY, {
+  const found = {
+    stage: "kit",
+    after: "mirror-page-3",
+    differences: ["mirror-page-2 c1 changed body"],
+    failed: ["mirror-page-1"],
+  };
+  const leased = (leaseUntil: number) =>
+    putSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY, {
       ...found,
       run: { id: "running", leaseUntil: new Date(leaseUntil).toISOString() },
     });
 
-    await copy.stopDocumentCommentCopy(0);
+  it("waits for a copy that's still running to finish, then keeps what it found", async () => {
+    await leased(Date.now() + 60_000);
+    let stopped = false;
+    const stopping = copy
+      .stopDocumentCommentCopy({ graceMs: 0, pollMs: 10 })
+      .then(() => {
+        stopped = true;
+      });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(stopped).toBe(false);
+    const meanwhile = await getSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY);
+    expect(meanwhile).toMatchObject({ run: { id: "running" } });
+
+    await putSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY, {
+      ...found,
+      run: null,
+    });
+    await stopping;
+
+    expect(await getSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY)).toEqual({
+      ...found,
+      stage: "done",
+      run: null,
+    });
+  });
+
+  it("stops a copy whose lease ran out without it finishing", async () => {
+    const leaseUntil = Date.now() + 300;
+    await leased(leaseUntil);
+
+    await copy.stopDocumentCommentCopy({ graceMs: 0, pollMs: 10 });
 
     expect(Date.now()).toBeGreaterThanOrEqual(leaseUntil);
     expect(await getSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY)).toEqual({
       ...found,
+      stage: "done",
+      run: null,
+    });
+  });
+
+  it("fails the release, and leaves the copy alone, when it keeps running", async () => {
+    await leased(Date.now() + 60_000);
+
+    await expect(
+      copy.stopDocumentCommentCopy({
+        graceMs: 0,
+        pollMs: 10,
+        longestWaitMs: 50,
+      }),
+    ).rejects.toThrow(/still running/);
+
+    const left = await getSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY);
+    expect(left).toMatchObject({ stage: "kit", run: { id: "running" } });
+    await putSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY, {
       stage: "done",
       run: null,
     });
@@ -787,7 +853,8 @@ describe("the release that stops copying", () => {
     });
     await oldReaction(documentId, missing, COMMENTER);
 
-    expect(await copy.stopDocumentCommentCopy(0)).toBeUndefined();
+    const result = await copy.stopDocumentCommentCopy({ graceMs: 0 });
+    expect(result).toBeUndefined();
 
     expect((await fixture.kitComment(kept))?.body).toBe("Edited since");
     expect(await fixture.kitComment(missing)).toMatchObject({

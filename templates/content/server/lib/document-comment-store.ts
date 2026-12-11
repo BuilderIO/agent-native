@@ -4,7 +4,7 @@ import {
   mirrorReviewComments,
   ReviewCommentResourceConflictError,
 } from "@agent-native/core/review";
-import { and, asc, eq, inArray, notExists, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, ne, notExists, sql } from "drizzle-orm";
 
 import { serializeStoredCommentImages } from "../../shared/comment-images.js";
 import { serializeStoredCommentMentions } from "../../shared/comment-mentions.js";
@@ -115,7 +115,10 @@ function uncopiedComments(db: DocumentCommentReader, documentId: string) {
         ),
       ),
     )
-    .orderBy(asc(schema.documentComments.id));
+    .orderBy(
+      asc(schema.documentComments.createdAt),
+      asc(schema.documentComments.id),
+    );
 }
 
 export async function prepareDocumentComments(
@@ -154,7 +157,10 @@ async function lockCopies(
           : eq(schema.documentComments.threadId, threadId),
       ),
     )
-    .orderBy(asc(schema.documentComments.id))
+    .orderBy(
+      asc(schema.documentComments.createdAt),
+      asc(schema.documentComments.id),
+    )
     .for("update", LOCK_CONFIG[lock]);
 }
 
@@ -184,7 +190,7 @@ export async function readDocumentCommentRows(
       .select({ id: reviewComments.id })
       .from(reviewComments)
       .where(selectedComments(selection))
-      .orderBy(asc(reviewComments.id))
+      .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id))
       .for("update", LOCK_CONFIG[lock]);
   }
   // guard:allow-unscoped — the caller checks access to the Page, which its comments follow, before it shows or changes one.
@@ -236,6 +242,24 @@ async function isDeletedComment(
   return rows.some(({ deletedAt }) => deletedAt !== null);
 }
 
+async function heldByAnotherPage(
+  tx: DocumentCommentReader,
+  { id, documentId }: NewDocumentComment,
+): Promise<boolean> {
+  // guard:allow-unscoped — reads only whether another Page's comment holds this ID.
+  const rows = await tx
+    .select({ id: schema.documentComments.id })
+    .from(schema.documentComments)
+    .where(
+      and(
+        eq(schema.documentComments.id, id),
+        ne(schema.documentComments.documentId, documentId),
+      ),
+    )
+    .limit(1);
+  return rows.length > 0;
+}
+
 export async function addDocumentComment(
   tx: DocumentCommentWriter,
   comment: NewDocumentComment,
@@ -247,6 +271,7 @@ export async function addDocumentComment(
       errorCode: "not_found",
     });
   const row = newCommentRow(comment);
+  if (await heldByAnotherPage(tx, row)) return false;
   const copies = [documentCommentCopy(row, [])];
   try {
     const { written } = await mirrorReviewComments(resource, copies, {
