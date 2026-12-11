@@ -1383,6 +1383,11 @@ export default {
       tooLarge:
         "هذه الصفحة كبيرة جدًا على الالتقاط. جرّب What's on screen أو Pick a part.",
       nothingPicked: "اختر جزءًا من الصفحة أولًا.",
+      liveMenu: {
+        selectForAgent: "اختيار للوكيل",
+        comment: "تعليق",
+        copyToDesign: "نسخ إلى التصميم",
+      },
       unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
       failed: "تعذّر الالتقاط إلى اللوحة.",
       refreshed: "تم تحديث {{name}} من التطبيق",
@@ -1395,6 +1400,8 @@ export default {
       codeChangedHint:
         "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
       statusUnknown: "الحالة غير معروفة",
+      notInPreview: "غير معروض في المعاينة",
+      notInPreviewAtWidth: "غير معروض في المعاينة بهذا العرض",
       statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
       origin: "تم الالتقاط من",
       originWidth: "بعرض {{width}} بكسل",

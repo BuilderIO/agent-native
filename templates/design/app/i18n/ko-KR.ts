@@ -1363,6 +1363,11 @@ export default {
       tooLarge:
         "이 페이지는 너무 커서 캡처할 수 없습니다. What's on screen 또는 Pick a part를 사용해 보세요.",
       nothingPicked: "먼저 페이지의 일부를 선택하세요.",
+      liveMenu: {
+        selectForAgent: "에이전트용으로 선택",
+        comment: "댓글",
+        copyToDesign: "디자인으로 복사",
+      },
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
       refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
@@ -1375,6 +1380,8 @@ export default {
       codeChangedHint:
         "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
       statusUnknown: "상태 알 수 없음",
+      notInPreview: "미리보기에 없음",
+      notInPreviewAtWidth: "이 너비에서는 미리보기에 없음",
       statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
       origin: "캡처 위치",
       originWidth: "너비 {{width}}px",

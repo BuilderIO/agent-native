@@ -1304,6 +1304,11 @@ export default {
       tooLarge:
         "This page is too large to capture. Try What's on screen or Pick a part.",
       nothingPicked: "Pick a part of the page first.",
+      liveMenu: {
+        selectForAgent: "Select for agent",
+        comment: "Comment",
+        copyToDesign: "Copy to design",
+      },
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
       refreshed: "Refreshed {{name}} from the app",
@@ -1316,6 +1321,8 @@ export default {
       codeChangedHint:
         "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
       statusUnknown: "Status unknown",
+      notInPreview: "Not in preview",
+      notInPreviewAtWidth: "Not in preview at this width",
       statusUnknownHint: "Couldn't check whether this frame's code changed.",
       origin: "Captured from",
       originWidth: "{{width}} px wide",

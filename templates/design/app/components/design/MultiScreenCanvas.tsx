@@ -55,6 +55,7 @@ import {
 } from "@shared/canvas-math";
 import { parseCssColorExtended } from "@shared/color-utils";
 import { resolveLayoutGridSnapStep } from "@shared/layout-grid";
+import type { AppFramePreview } from "@shared/live-patch";
 import { memoizeByContent } from "@shared/memoize-by-content";
 import {
   appendPenNode,
@@ -13782,6 +13783,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               onReviewPendingScreen={onReviewPendingScreen}
               appFramePage={appFrameLabels?.[screen.id]?.page}
               appFrameBadge={appFrameLabels?.[screen.id]?.badge}
+              appFramePreview={appFrameLabels?.[screen.id]?.preview}
               appFramePending={
                 appFrameLabels?.[screen.id] && pendingCountsByScreenId
                   ? pendingCountsByScreenId === "unknown"
@@ -15332,6 +15334,7 @@ interface ScreenProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFramePage?: string | undefined;
   appFrameBadge?: AppFrameLabel["badge"];
+  appFramePreview?: AppFramePreview | undefined;
   appFramePending?: number | "unknown" | undefined;
   onOpenAppFrame?: ((screenId: string) => void) | undefined;
   readOnly: boolean;
@@ -15428,6 +15431,7 @@ const Screen = memo(function Screen({
   onReviewPendingScreen,
   appFramePage,
   appFrameBadge,
+  appFramePreview,
   appFramePending,
   onOpenAppFrame,
   readOnly,
@@ -15835,6 +15839,16 @@ const Screen = memo(function Screen({
                   title={appFramePage}
                 >
                   {appFramePage}
+                </span>
+              ) : null}
+              {appFramePreview ? (
+                <span
+                  data-frame-preview-badge
+                  className="shrink-0 rounded-full border border-border px-1.5 type-label-small text-muted-foreground"
+                >
+                  {appFramePreview === "not-in-preview-width"
+                    ? t("designEditor.interactCapture.notInPreviewAtWidth")
+                    : t("designEditor.interactCapture.notInPreview")}
                 </span>
               ) : null}
               {typeof appFramePending === "number" && appFramePending > 0 ? (

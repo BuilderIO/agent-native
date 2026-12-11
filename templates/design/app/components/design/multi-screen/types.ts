@@ -7,6 +7,7 @@ import type {
 } from "@shared/canvas-math";
 import type { CodeLayerProjection, CodeLayerSource } from "@shared/code-layer";
 import type { LayoutGridById } from "@shared/layout-grid";
+import type { AppFramePreview } from "@shared/live-patch";
 import type { PenCuspLatch, PenPath } from "@shared/pen-path";
 import type { SourceNodeProvenance } from "@shared/preview-source-provenance";
 import type { VectorEndpointStyle } from "@shared/vector-endpoints";
@@ -1110,6 +1111,7 @@ export type PendingCounts = Readonly<Record<string, number>> | "unknown";
 export interface AppFrameLabel {
   page: string;
   badge: "code-changed" | "status-unknown" | undefined;
+  preview?: AppFramePreview;
 }
 
 export interface ResolvedScreenMetadata {

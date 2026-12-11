@@ -1341,6 +1341,11 @@ export default {
       tooLarge:
         "此页面过大，无法捕获。请尝试 What's on screen 或 Pick a part。",
       nothingPicked: "请先选择页面的一部分。",
+      liveMenu: {
+        selectForAgent: "为智能体选择",
+        comment: "评论",
+        copyToDesign: "复制到设计",
+      },
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
       refreshed: "已从应用刷新 {{name}}",
@@ -1352,6 +1357,8 @@ export default {
       codeChangedHint:
         "智能体更改了此画框的代码。在此页面打开应用，然后在捕获中选择刷新。",
       statusUnknown: "状态未知",
+      notInPreview: "不在预览中",
+      notInPreviewAtWidth: "此宽度下不在预览中",
       statusUnknownHint: "无法检查此画框的代码是否已更改。",
       origin: "捕获来源",
       originWidth: "宽 {{width}} px",

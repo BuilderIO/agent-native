@@ -2081,6 +2081,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var READY = "agent-native:interact-capture-ready";
     var PING = "agent-native:interact-capture-ping";
     var PICK = "agent-native:interact-pick";
+    var ALT_STATE = "agent-native:alt-state";
+    var LIVE_CONTEXTMENU = "agent-native:live-contextmenu";
     var MARK_RECT = "agent-native:interact-mark-rect";
     var CANCEL = "agent-native:interact-select-cancel";
     var CAPTURE_RESULT = "agent-native:interact-capture-result";
@@ -2116,6 +2118,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var SOURCE_MAP_WAIT_MS = 3e3;
     var STATE_PARAM = "an-state";
     var selecting = false;
+    var altPickOn = false;
+    var altHeld = false;
     var capturing = false;
     var hoverBox = null;
     var markBox = null;
@@ -2200,28 +2204,75 @@ export const interactCaptureBridgeScript: string = `"use strict";
       event.preventDefault();
       event.stopImmediatePropagation();
     }
+    function syncHover() {
+      var wanted = selecting || altHeld;
+      if (wanted && !hoverBox) {
+        hoverBox = box("hover");
+        window.addEventListener("pointermove", onPointerMove, true);
+      } else if (!wanted && hoverBox) {
+        window.removeEventListener("pointermove", onPointerMove, true);
+        hoverBox.remove();
+        hoverBox = null;
+      }
+    }
+    function setAltHeld(down) {
+      altHeld = down;
+      syncHover();
+    }
+    function onAltKey(event) {
+      if (!altPickOn || event.key !== "Alt") return;
+      setAltHeld(event.type === "keydown");
+    }
+    function onAltPointer(event) {
+      if (selecting || altPickOn && event.altKey)
+        swallow(event);
+    }
     function onClick(event) {
+      var alt = altPickOn && event.altKey;
+      if (!selecting && !alt) return;
       swallow(event);
       var target = pickTarget(event);
       if (!target) return;
-      pickElement(target);
+      pickElement(target, alt ? "alt" : "select");
     }
-    function pickElement(target) {
-      chain = [];
-      for (var node = target; node && node !== document.body && node !== document.documentElement && chain.length < MAX_CHAIN; node = node.parentElement) {
-        chain.push(node);
+    function onContextMenu(event) {
+      if (!altPickOn || event.shiftKey) return;
+      swallow(event);
+      var target = pickTarget(event);
+      if (!target) return;
+      post({
+        type: LIVE_CONTEXTMENU,
+        x: event.clientX,
+        y: event.clientY,
+        chain: chainPayload(chainFrom(target)),
+        route: frameLocation().route
+      });
+    }
+    function chainFrom(target) {
+      var nodes = [];
+      for (var node = target; node && node !== document.body && node !== document.documentElement && nodes.length < MAX_CHAIN; node = node.parentElement) {
+        nodes.push(node);
       }
+      return nodes;
+    }
+    function chainPayload(nodes) {
+      return nodes.map(function(el) {
+        return {
+          sourceId: nodeIdFor(el),
+          selector: buildSourceEquivalentSelector(el),
+          tag: el.tagName.toLowerCase(),
+          rect: rectOf(el)
+        };
+      });
+    }
+    function pickElement(target, via) {
+      chain = chainFrom(target);
       setMark(0);
       post({
         type: PICK,
-        chain: chain.map(function(el) {
-          return {
-            sourceId: nodeIdFor(el),
-            selector: buildSourceEquivalentSelector(el),
-            tag: el.tagName.toLowerCase(),
-            rect: rectOf(el)
-          };
-        })
+        via,
+        chain: chainPayload(chain),
+        route: frameLocation().route
       });
     }
     function onKeyDown(event) {
@@ -2405,7 +2456,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var el = pinElement(pin, selector);
       if (!el) return;
       el.scrollIntoView({ block: "center", inline: "nearest" });
-      pickElement(el);
+      pickElement(el, "select");
     }
     function schedulePinRects() {
       if (pinRectsFrame) return;
@@ -2455,28 +2506,30 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function startSelecting() {
       if (selecting) return;
       selecting = true;
-      hoverBox = box("hover");
-      window.addEventListener("pointermove", onPointerMove, true);
-      window.addEventListener("click", onClick, true);
       window.addEventListener("keydown", onKeyDown, true);
-      POINTER_EVENTS.forEach(function(type) {
-        window.addEventListener(type, swallow, true);
-      });
+      syncHover();
     }
     function stopSelecting() {
       if (!selecting) return;
       finishTextEdit(true);
       selecting = false;
-      window.removeEventListener("pointermove", onPointerMove, true);
-      window.removeEventListener("click", onClick, true);
       window.removeEventListener("keydown", onKeyDown, true);
-      POINTER_EVENTS.forEach(function(type) {
-        window.removeEventListener(type, swallow, true);
-      });
-      hoverBox?.remove();
-      hoverBox = null;
+      syncHover();
       clearMark();
     }
+    window.addEventListener("click", onClick, true);
+    window.addEventListener("contextmenu", onContextMenu, true);
+    POINTER_EVENTS.forEach(function(type) {
+      window.addEventListener(type, onAltPointer, true);
+    });
+    window.addEventListener("keydown", onAltKey, true);
+    window.addEventListener("keyup", onAltKey, true);
+    window.addEventListener("blur", function() {
+      setAltHeld(false);
+    });
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden) setAltHeld(false);
+    });
     function structuralPath(el) {
       var parts = [];
       for (var node = el; node && node !== document.documentElement; node = node.parentElement) {
@@ -2780,6 +2833,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var source = el;
         var variant = source.getAttribute("data-variant");
         if (variant) entry.variant = variant;
+        var text = source.textContent.trim().slice(0, 80);
+        if (text) entry.text = text;
         var tokens = {};
         rules.forEach(function(rule) {
           if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
@@ -2952,7 +3007,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     async function livePatchMatches(patch, el) {
       if (patch.text !== void 0) {
-        if (el.textContent.trim() !== patch.text.trim()) return false;
+        if (el.textContent.trim().slice(0, 80) !== patch.text) return false;
       }
       var anchor = await anchorFor(el);
       return anchor !== null && anchor.file === patch.anchor.file && anchor.line === patch.anchor.line && anchor.column === patch.anchor.column;
@@ -3106,6 +3161,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
       if (data.type === SELECT) {
         if (data.active === true) startSelecting();
         else stopSelecting();
+        return;
+      }
+      if (data.type === ALT_STATE) {
+        altPickOn = true;
+        setAltHeld(data.down === true);
         return;
       }
       if (data.type === MARK) {

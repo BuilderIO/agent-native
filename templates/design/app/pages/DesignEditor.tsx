@@ -56,6 +56,7 @@ import type { EditorMode } from "./design-editor/types";
 import { useAppEvents } from "./design-editor/use-app-events";
 import { useBackgroundBuild } from "./design-editor/use-background-build";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
+import { useLivePatches } from "./design-editor/use-live-patches";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
 
 const NO_FRAME_ELEMENTS = {};
@@ -324,6 +325,14 @@ function DesignEditor() {
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
   useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
+  const appFramePreview = useLivePatches({
+    enabled: editorLiveEditsAndPresence.anStudioEnabled,
+    files: editorFilesAndSaving.files,
+    changes: pendingChanges.changes,
+    elementsByFrame: pendingChanges.elementsByFrame,
+    captureByFrame: pendingChanges.captureByFrame,
+    liveRoutePaths: editorCore.liveRoutePathsByScreenId,
+  });
   const sourceChipScreenId =
     editorLiveEditsAndPresence.anStudioEnabled &&
     editorLiveEditsAndPresence.fullAppBuildingEnabled &&
@@ -378,6 +387,7 @@ function DesignEditor() {
     canvasImagesReady,
     bootLoading: boot.loading,
     pendingChanges,
+    appFramePreview,
     switchTarget,
     setSwitchTarget,
     editorCore,

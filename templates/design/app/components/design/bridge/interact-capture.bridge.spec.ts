@@ -241,6 +241,7 @@ describe("interact capture bridge", () => {
     });
     expect(Object.values(app.elements)).toContainEqual({
       anchor: { file: "src/Card.tsx", line: 12, column: 5 },
+      text: "Card",
     });
     await post(page, { type: INTERACT_CAPTURE, requestId: 6, mode: "page" });
     await page.waitForFunction(() =>
@@ -294,6 +295,7 @@ describe("interact capture bridge", () => {
     const app = result.app as { elements: Record<string, unknown> };
     expect(Object.values(app.elements)).toContainEqual({
       anchor: { file: "src/Part.tsx", line: 3, column: 1 },
+      text: "Part",
       variant: "soft",
       tokens: { "background-color": "--brand-9" },
     });

@@ -1398,6 +1398,11 @@ export default {
       tooLarge:
         "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      liveMenu: {
+        selectForAgent: "Sélectionner pour l’agent",
+        comment: "Commenter",
+        copyToDesign: "Copier dans Design",
+      },
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
@@ -1410,6 +1415,8 @@ export default {
       codeChangedHint:
         "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
       statusUnknown: "Statut inconnu",
+      notInPreview: "Absent de l'aperçu",
+      notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",
       origin: "Capturé depuis",

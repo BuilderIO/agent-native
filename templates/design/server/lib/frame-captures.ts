@@ -58,6 +58,7 @@ export async function readFrameCapture(
       capturedAt: current.capturedAt,
       capturedAfterRunId: current.capturedAfterRunId,
       elements: current.elements,
+      sourceScreenId: current.sourceScreenId ?? undefined,
       currentCaptureId: current.id,
       earlierCaptureIds: earlier.map((row) => row.id),
     },
@@ -118,6 +119,7 @@ export async function saveFrameCapture(input: {
   location: FrameLocation;
   scope: FrameCaptureScope;
   capturedBy: string;
+  sourceScreenId?: string;
 }): Promise<AppFrameCapture> {
   const row = {
     ...input,

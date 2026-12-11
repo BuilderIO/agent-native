@@ -1541,6 +1541,11 @@ export default {
       tooLarge:
         "此頁面過大，無法擷取。請嘗試 What's on screen 或 Pick a part。",
       nothingPicked: "請先選取頁面的一部分。",
+      liveMenu: {
+        selectForAgent: "為智慧代理選取",
+        comment: "留言",
+        copyToDesign: "複製到設計",
+      },
       unreadable: "無法讀取頁面以進行擷取。",
       failed: "無法擷取到畫布。",
       refreshed: "已從應用程式重新整理 {{name}}",
@@ -1552,6 +1557,8 @@ export default {
       codeChangedHint:
         "代理程式變更了此畫框的程式碼。在此頁面開啟應用程式，然後在擷取中選擇重新整理。",
       statusUnknown: "狀態不明",
+      notInPreview: "不在預覽中",
+      notInPreviewAtWidth: "此寬度下不在預覽中",
       statusUnknownHint: "無法確認此畫框的程式碼是否已變更。",
       origin: "擷取來源",
       originWidth: "寬 {{width}} px",

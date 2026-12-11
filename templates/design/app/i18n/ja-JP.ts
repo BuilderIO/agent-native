@@ -1379,6 +1379,11 @@ export default {
       tooLarge:
         "このページは大きすぎてキャプチャできません。What's on screen または Pick a part を試してください。",
       nothingPicked: "先にページの一部を選択してください。",
+      liveMenu: {
+        selectForAgent: "エージェント用に選択",
+        comment: "コメント",
+        copyToDesign: "デザインにコピー",
+      },
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
       refreshed: "{{name}} をアプリから更新しました",
@@ -1391,6 +1396,8 @@ export default {
       codeChangedHint:
         "エージェントがこのフレームのコードを変更しました。このページでアプリを開き、キャプチャから更新を選んでください。",
       statusUnknown: "状態不明",
+      notInPreview: "プレビューにありません",
+      notInPreviewAtWidth: "この幅ではプレビューにありません",
       statusUnknownHint:
         "このフレームのコードが変更されたか確認できませんでした。",
       origin: "キャプチャ元",

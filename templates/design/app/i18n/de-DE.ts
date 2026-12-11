@@ -1397,6 +1397,11 @@ export default {
       tooLarge:
         "Diese Seite ist zu groß zum Erfassen. Probiere What's on screen oder Pick a part.",
       nothingPicked: "Wähle zuerst einen Teil der Seite aus.",
+      liveMenu: {
+        selectForAgent: "Für Agent auswählen",
+        comment: "Kommentar",
+        copyToDesign: "In Design kopieren",
+      },
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
       refreshed: "{{name}} aus der App aktualisiert",
@@ -1409,6 +1414,8 @@ export default {
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
       statusUnknown: "Status unbekannt",
+      notInPreview: "Nicht in der Vorschau",
+      notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
       statusUnknownHint:
         "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
       origin: "Erfasst von",
