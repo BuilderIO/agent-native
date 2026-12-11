@@ -76,6 +76,7 @@ import {
   CHAT_THREAD_SHARES_CREATE_SQL,
   CHAT_THREAD_SHARES_RESOURCE_INDEX_SQL,
 } from "./schema.js";
+import { threadReads } from "./thread-reads.js";
 
 /**
  * Per-thread async mutex. Read-modify-write on the `thread_data` JSON blob
@@ -351,7 +352,11 @@ function ensureTable(): Promise<void> {
  * serverless isolates would each scan the full `thread_data` blob column on
  * cold start. Operators may invoke it once when upgrading an old database.
  */
-export async function repairLegacyChatThreadMessageCounts(
+export const repairLegacyChatThreadMessageCounts = threadReads.invalidatedBy(
+  repairLegacyChatThreadMessageCountsImpl,
+);
+
+async function repairLegacyChatThreadMessageCountsImpl(
   options: {
     batchSize?: number;
   } = {},
@@ -1359,7 +1364,9 @@ function rowToSummary(r: Record<string, unknown>): ChatThreadListRow | null {
   };
 }
 
-export async function createThread(
+export const createThread = threadReads.invalidatedBy(createThreadImpl);
+
+async function createThreadImpl(
   ownerEmail: string,
   opts?: {
     id?: string;
@@ -1614,7 +1621,11 @@ export async function resolveThreadsAccess(
   return threads;
 }
 
-export async function getThread(id: string): Promise<ChatThread | null> {
+export function getThread(id: string): Promise<ChatThread | null> {
+  return threadReads.read(id, () => readThread(id));
+}
+
+async function readThread(id: string): Promise<ChatThread | null> {
   await ensureTable();
   const client = getDbExec();
   // guard:allow-unscoped — internal lookup; request handlers validate owner/share access before returning or mutating data
@@ -1631,7 +1642,11 @@ export async function getThread(id: string): Promise<ChatThread | null> {
  * Integration retries and long-lived mapped conversations both pass through
  * this path, so the first source remains the source shown in chat history.
  */
-export async function setThreadSourceIfMissing(
+export const setThreadSourceIfMissing = threadReads.invalidatedBy(
+  setThreadSourceIfMissingImpl,
+);
+
+async function setThreadSourceIfMissingImpl(
   id: string,
   ownerEmail: string,
   source: ChatThreadSource | null | undefined,
@@ -1675,7 +1690,9 @@ async function lockEditRoot(
   return result.rows.length === 1;
 }
 
-export async function forkThread(
+export const forkThread = threadReads.invalidatedBy(forkThreadImpl);
+
+async function forkThreadImpl(
   sourceId: string,
   ownerEmail: string,
   opts?: {
@@ -1693,7 +1710,7 @@ export async function forkThread(
     throw new TypeError("Invalid fork purpose");
   if (opts?.forkPurpose === "edit" && !snapshot?.beforeMessageId)
     throw new ForkThreadBoundaryError();
-  let source = await getThread(sourceId);
+  let source = await readThread(sourceId);
   if (
     source &&
     !(await permitsThreadSharing(source.id, source.source?.appId))
@@ -1713,7 +1730,7 @@ export async function forkThread(
       } catch {
         // The agent run may have created the row while the user clicked Fork.
       }
-      const created = await getThread(sourceId);
+      const created = await readThread(sourceId);
       if (created?.ownerEmail === ownerEmail) {
         await updateThreadData(
           sourceId,
@@ -1728,7 +1745,7 @@ export async function forkThread(
           }
           await setThreadScope(sourceId, ownerEmail, snapshot.scope);
         }
-        source = await getThread(sourceId);
+        source = await readThread(sourceId);
       }
     }
   } else if (
@@ -2204,7 +2221,11 @@ export function resolveRunThreadScope(
  * both read the same unscoped row; the `scope_type IS NULL` guard makes the
  * first writer win and the loser reports the winner instead of retagging.
  */
-export async function adoptThreadScopeIfUnscoped(
+export const adoptThreadScopeIfUnscoped = threadReads.invalidatedBy(
+  adoptThreadScopeIfUnscopedImpl,
+);
+
+async function adoptThreadScopeIfUnscopedImpl(
   id: string,
   ownerEmail: string,
   scope: ChatThreadScope,
@@ -2226,7 +2247,8 @@ export async function adoptThreadScopeIfUnscoped(
     emitChatThreadChange(id);
     return scope;
   }
-  return (await getThread(id))?.scope ?? null;
+  // coercion-ok: a thread deleted after the conditional update has no scope to report, as on main
+  return (await readThread(id))?.scope ?? null;
 }
 
 /**
@@ -2234,7 +2256,9 @@ export async function adoptThreadScopeIfUnscoped(
  * action and by templates that need to retag a chat after a rename. Pass
  * `null` to clear the scope (chat becomes general).
  */
-export async function setThreadScope(
+export const setThreadScope = threadReads.invalidatedBy(setThreadScopeImpl);
+
+async function setThreadScopeImpl(
   id: string,
   ownerEmail: string,
   scope: ChatThreadScope | null,
@@ -2271,12 +2295,14 @@ async function getOwnedThread(
   id: string,
   ownerEmail: string,
 ): Promise<ChatThread | null> {
-  const thread = await getThread(id);
+  const thread = await readThread(id);
   if (thread) assertThreadOwner(thread, ownerEmail);
   return thread;
 }
 
-export async function renameThread(
+export const renameThread = threadReads.invalidatedBy(renameThreadImpl);
+
+async function renameThreadImpl(
   id: string,
   title: string,
   options: {
@@ -2418,7 +2444,7 @@ async function editLineageIds(
   ownerEmail: string,
   orgId?: string | null,
 ): Promise<string[]> {
-  const source = await getThread(id);
+  const source = await readThread(id);
   if (!source) return [];
   const isOwner =
     normalizeAccessEmail(source.ownerEmail) ===
@@ -2455,7 +2481,9 @@ async function editLineageIds(
   return result;
 }
 
-export async function setThreadPinned(
+export const setThreadPinned = threadReads.invalidatedBy(setThreadPinnedImpl);
+
+async function setThreadPinnedImpl(
   id: string,
   pinned: boolean,
   options: {
@@ -2519,7 +2547,11 @@ export async function setThreadHidden(
   return setThreadViewerState(id, "hidden_at", hidden, options);
 }
 
-export async function setThreadArchived(
+export const setThreadArchived = threadReads.invalidatedBy(
+  setThreadArchivedImpl,
+);
+
+async function setThreadArchivedImpl(
   id: string,
   archived: boolean,
   options: {
@@ -2622,7 +2654,11 @@ function parseThreadData(value: string): any {
  * whole next document, or null to leave the thread untouched. Conflicts retry
  * against a fresh read, so a concurrent append is never lost.
  */
-export async function replaceThreadData(
+export const replaceThreadData = threadReads.invalidatedBy(
+  replaceThreadDataImpl,
+);
+
+async function replaceThreadDataImpl(
   id: string,
   ownerEmail: string,
   transform: (
@@ -2636,7 +2672,7 @@ export async function replaceThreadData(
   const client = getDbExec();
   const attempts = Math.max(1, options.maxAttempts ?? 12);
   for (let attempt = 0; attempt < attempts; attempt++) {
-    const thread = await getThread(id);
+    const thread = await readThread(id);
     if (
       !thread ||
       thread.ownerEmail.toLowerCase() !== ownerEmail.toLowerCase()
@@ -2694,7 +2730,9 @@ export async function replaceThreadData(
   return false;
 }
 
-export async function updateThreadData(
+export const updateThreadData = threadReads.invalidatedBy(updateThreadDataImpl);
+
+async function updateThreadDataImpl(
   id: string,
   threadData: string,
   title: string,
@@ -2715,7 +2753,7 @@ export async function updateThreadData(
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
-      const current = await getThread(id);
+      const current = await readThread(id);
       if (!current) return false;
 
       const safeCurrentThreadData = stripInlineBytes(
@@ -2894,7 +2932,7 @@ export interface ThreadEngineMeta {
 export async function getThreadEngineMeta(
   threadId: string,
 ): Promise<ThreadEngineMeta | null> {
-  const thread = await getThread(threadId);
+  const thread = await readThread(threadId);
   if (!thread?.threadData) return null;
   try {
     const data = JSON.parse(thread.threadData);
@@ -2912,7 +2950,7 @@ export async function setThreadEngineMeta(
   meta: ThreadEngineMeta,
 ): Promise<void> {
   return withThreadDataLock(threadId, async () => {
-    const thread = await getThread(threadId);
+    const thread = await readThread(threadId);
     if (!thread) return;
     let data: Record<string, unknown> = {};
     try {
@@ -3273,7 +3311,6 @@ export async function hasPendingQueuedSubmissionReceipt(
   tx: DbExec,
   threadId: string,
 ): Promise<boolean> {
-  await ensureTable();
   const { rows } = await tx.execute({
     sql: `SELECT message_id, payload_json FROM agent_chat_submission_inbox
           WHERE thread_id = ? AND state = 'queued'
@@ -3545,7 +3582,7 @@ async function hasQueuedDelivery(
   threadId: string,
   deliveries: readonly QueuedMessageDelivery[],
 ): Promise<boolean> {
-  const thread = await getThread(threadId);
+  const thread = await readThread(threadId);
   if (!thread) return false;
   const queued = parseThreadData(thread.threadData || "{}")?.queuedMessages;
   return (
@@ -4840,7 +4877,7 @@ export async function mutateThreadQueuedMessages(
         error.code === "queued_message_already_submitted" &&
         mutation.type === "append"
       ) {
-        const thread = await getThread(threadId);
+        const thread = await readThread(threadId);
         let queuedMessages: QueuedMessage[] = [];
         try {
           const repository = JSON.parse(thread?.threadData ?? "{}") as Record<
@@ -4945,7 +4982,7 @@ export async function getThreadShareState(
   threadId: string,
   options: { ownerEmail?: string } = {},
 ): Promise<ChatThreadShareState | null> {
-  const thread = await getThread(threadId);
+  const thread = await readThread(threadId);
   if (!thread) return null;
   if (options.ownerEmail && thread.ownerEmail !== options.ownerEmail) {
     return null;
@@ -4958,7 +4995,7 @@ export async function createThreadShareLink(
   options: { ownerEmail?: string } = {},
 ): Promise<ChatThreadShareLink | null> {
   return withThreadDataLock(threadId, async () => {
-    const thread = await getThread(threadId);
+    const thread = await readThread(threadId);
     if (!thread) return null;
     if (options.ownerEmail && thread.ownerEmail !== options.ownerEmail) {
       return null;
@@ -5000,7 +5037,11 @@ export async function createThreadShareLink(
   });
 }
 
-async function setThreadShareTokenHashColumn(
+const setThreadShareTokenHashColumn = threadReads.invalidatedBy(
+  setThreadShareTokenHashColumnImpl,
+);
+
+async function setThreadShareTokenHashColumnImpl(
   threadId: string,
   ownerEmail: string,
   tokenHash: string | null,
@@ -5017,7 +5058,7 @@ export async function revokeThreadShareLink(
   options: { ownerEmail?: string } = {},
 ): Promise<ChatThreadShareState | null> {
   return withThreadDataLock(threadId, async () => {
-    const thread = await getThread(threadId);
+    const thread = await readThread(threadId);
     if (!thread) return null;
     if (options.ownerEmail && thread.ownerEmail !== options.ownerEmail) {
       return null;
@@ -5124,7 +5165,7 @@ export async function grantThreadUserShare(
   const normalizedEmail = userEmail.trim().toLowerCase();
   if (!threadId || !normalizedEmail.includes("@")) return;
   await ensureTable();
-  const thread = await getThread(threadId);
+  const thread = await readThread(threadId);
   if (!thread) return;
   if (!(await permitsThreadSharing(thread.id, thread.source?.appId))) {
     throw new ForbiddenError("This app manages conversation sharing.");
@@ -5156,7 +5197,9 @@ export async function grantThreadUserShare(
   });
 }
 
-export async function deleteThread(
+export const deleteThread = threadReads.invalidatedBy(deleteThreadImpl);
+
+async function deleteThreadImpl(
   id: string,
   ownerEmail: string,
   options: { orgId?: string | null; collapseEdits?: boolean } = {},

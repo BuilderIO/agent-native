@@ -1765,11 +1765,14 @@ export async function insertRun(
         "Atomic turn initiator binding requires transaction support",
       );
     }
-    await lockContinuationOrder(client, threadId, logicalTurnId);
+    const orderLock = await lockContinuationOrder(
+      client,
+      threadId,
+      logicalTurnId,
+    );
     await insert(
       client,
-      explicitContinuationOrder ??
-        (await nextContinuationOrder(client, threadId, logicalTurnId)),
+      explicitContinuationOrder ?? (await nextContinuationOrder(orderLock)),
     );
     return;
   }
@@ -1785,11 +1788,10 @@ export async function insertRun(
       });
       if (denied) return denied;
     }
-    await lockContinuationOrder(tx, threadId, logicalTurnId);
+    const orderLock = await lockContinuationOrder(tx, threadId, logicalTurnId);
     await insert(
       tx,
-      explicitContinuationOrder ??
-        (await nextContinuationOrder(tx, threadId, logicalTurnId)),
+      explicitContinuationOrder ?? (await nextContinuationOrder(orderLock)),
     );
     return undefined;
   });
@@ -1820,23 +1822,29 @@ function continuationOrderLockKey(threadId: string, turnId: string): string {
   return `agent-native:run-order:${threadId}:${turnId}`;
 }
 
+interface ContinuationOrderLock {
+  db: DbExec;
+  threadId: string;
+  turnId: string;
+}
+
 async function lockContinuationOrder(
   db: DbExec,
   threadId: string,
   turnId: string,
-): Promise<void> {
+): Promise<ContinuationOrderLock> {
   await db.execute({
     sql: "SELECT pg_advisory_xact_lock(hashtextextended(?, 0::bigint))",
     args: [continuationOrderLockKey(threadId, turnId)],
   });
+  return { db, threadId, turnId };
 }
 
-async function nextContinuationOrder(
-  db: DbExec,
-  threadId: string,
-  turnId: string,
-): Promise<number> {
-  await lockContinuationOrder(db, threadId, turnId);
+async function nextContinuationOrder({
+  db,
+  threadId,
+  turnId,
+}: ContinuationOrderLock): Promise<number> {
   const { rows } = await db.execute({
     sql: `SELECT MAX(COALESCE(continuation_order, 0)) AS max_order
           FROM agent_runs
@@ -2222,40 +2230,23 @@ async function bindTurnInitiator(
   const email = initiator.email.trim();
   if (!email) throw new Error("Agent turn initiator email is required");
 
-  const existing = await db.execute({
-    sql: `SELECT principal_email, auth_user_id, org_id, org_scope, is_anonymous
-          FROM agent_turn_initiators WHERE thread_id = ? AND turn_id = ? LIMIT 1`,
-    args: [threadId, turnId],
-  });
-  const row = existing.rows?.[0] as
-    | {
-        principal_email?: unknown;
-        auth_user_id?: unknown;
-        org_id?: unknown;
-        org_scope?: unknown;
-        is_anonymous?: unknown;
-      }
-    | undefined;
-  if (row) {
-    assertTurnInitiatorMatches(row, initiator, threadId, turnId);
-    return;
-  }
-
-  const priorRun = await db.execute({
-    sql: `SELECT id FROM agent_runs
-          WHERE thread_id = ? AND COALESCE(turn_id, id) = ? AND id <> ?
+  const bound = await db.execute({
+    sql: `WITH inserted AS (
+            INSERT INTO agent_turn_initiators
+              (thread_id, turn_id, principal_email, auth_user_id, org_id, org_scope, is_anonymous, first_run_id, created_at)
+            SELECT CAST(? AS TEXT), CAST(? AS TEXT), CAST(? AS TEXT), CAST(? AS TEXT), CAST(? AS TEXT), CAST(? AS TEXT), CAST(? AS BOOLEAN), CAST(? AS TEXT), CAST(? AS BIGINT)
+            WHERE NOT EXISTS (
+              SELECT 1 FROM agent_runs
+              WHERE thread_id = ? AND COALESCE(turn_id, id) = ? AND id <> ?
+            )
+            ON CONFLICT (thread_id, turn_id) DO NOTHING
+            RETURNING principal_email, auth_user_id, org_id, org_scope, is_anonymous
+          )
+          SELECT principal_email, auth_user_id, org_id, org_scope, is_anonymous FROM inserted /* guard:allow-unbounded-read — at most the one row this statement inserted */
+          UNION ALL
+          SELECT principal_email, auth_user_id, org_id, org_scope, is_anonymous
+          FROM agent_turn_initiators WHERE thread_id = ? AND turn_id = ?
           LIMIT 1`,
-    args: [threadId, turnId, runId],
-  });
-  if (priorRun.rows.length > 0) {
-    throw new AgentTurnInitiatorUnavailableError(threadId, turnId);
-  }
-
-  await db.execute({
-    sql: `INSERT INTO agent_turn_initiators
-          (thread_id, turn_id, principal_email, auth_user_id, org_id, org_scope, is_anonymous, first_run_id, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-          ON CONFLICT (thread_id, turn_id) DO NOTHING`,
     args: [
       threadId,
       turnId,
@@ -2266,34 +2257,51 @@ async function bindTurnInitiator(
       initiator.anonymous,
       runId,
       Date.now(),
+      threadId,
+      turnId,
+      runId,
+      threadId,
+      turnId,
     ],
   });
-  const insertedOrConcurrent = await db.execute({
+  const row = bound.rows[0] as TurnInitiatorRow | undefined;
+  if (row) {
+    assertTurnInitiatorMatches(row, initiator, threadId, turnId);
+    return;
+  }
+
+  const concurrent = await db.execute({
     sql: `SELECT principal_email, auth_user_id, org_id, org_scope, is_anonymous
           FROM agent_turn_initiators WHERE thread_id = ? AND turn_id = ? LIMIT 1`,
     args: [threadId, turnId],
   });
-  const bound = insertedOrConcurrent.rows?.[0] as
-    | {
-        principal_email?: unknown;
-        auth_user_id?: unknown;
-        org_id?: unknown;
-        org_scope?: unknown;
-        is_anonymous?: unknown;
-      }
-    | undefined;
-  if (!bound) throw new Error(`Agent turn ${turnId} initiator was not stored`);
-  assertTurnInitiatorMatches(bound, initiator, threadId, turnId);
+  const concurrentRow = concurrent.rows[0] as TurnInitiatorRow | undefined;
+  if (concurrentRow) {
+    assertTurnInitiatorMatches(concurrentRow, initiator, threadId, turnId);
+    return;
+  }
+  const priorRun = await db.execute({
+    sql: `SELECT id FROM agent_runs
+          WHERE thread_id = ? AND COALESCE(turn_id, id) = ? AND id <> ?
+          LIMIT 1`,
+    args: [threadId, turnId, runId],
+  });
+  if (priorRun.rows.length > 0) {
+    throw new AgentTurnInitiatorUnavailableError(threadId, turnId);
+  }
+  throw new Error(`Agent turn ${turnId} initiator was not stored`);
+}
+
+interface TurnInitiatorRow {
+  principal_email?: unknown;
+  auth_user_id?: unknown;
+  org_id?: unknown;
+  org_scope?: unknown;
+  is_anonymous?: unknown;
 }
 
 function assertTurnInitiatorMatches(
-  row: {
-    principal_email?: unknown;
-    auth_user_id?: unknown;
-    org_id?: unknown;
-    org_scope?: unknown;
-    is_anonymous?: unknown;
-  },
+  row: TurnInitiatorRow,
   initiator: AgentTurnInitiator,
   threadId: string,
   turnId: string,
@@ -2407,7 +2415,7 @@ export async function tryClaimRunSlot(
     }
     await lockThreadRunSlot(tx, threadId);
     await lockAndAssertCurrentExecutionFences(tx);
-    await lockContinuationOrder(tx, threadId, turnId);
+    const orderLock = await lockContinuationOrder(tx, threadId, turnId);
     const abortMarker = await tx.execute({
       sql: `SELECT id FROM agent_runs WHERE thread_id = ? AND turn_id = ? AND dispatch_mode = 'turn-abort' AND status = 'aborted' LIMIT 1`,
       args: [threadId, turnId],
@@ -2575,7 +2583,7 @@ export async function tryClaimRunSlot(
 
     const continuationOrder =
       normalizeContinuationOrder(options?.continuationOrder) ??
-      (await nextContinuationOrder(tx, threadId, turnId));
+      (await nextContinuationOrder(orderLock));
     const inserted = await tx.execute({
       sql: `INSERT INTO agent_runs (id, thread_id, status, started_at, heartbeat_at, last_progress_at, turn_id, dispatch_mode, dispatch_payload, continuation_order, auto_continue_of) VALUES (?, ?, 'running', ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`,
       args: [
@@ -3223,7 +3231,7 @@ async function attemptStaleRunRecovery(
   });
   if (abortMarker.rows.length > 0) return { outcome: "turn_aborted" };
 
-  await lockContinuationOrder(db, threadId, turnId);
+  const orderLock = await lockContinuationOrder(db, threadId, turnId);
 
   const { rows: newerRows } = await db.execute({
     sql: `SELECT id FROM agent_runs WHERE thread_id = ? AND COALESCE(turn_id, id) = ? AND id != ? AND started_at > ? LIMIT 1`,
@@ -3285,7 +3293,7 @@ async function attemptStaleRunRecovery(
 
   const successorRunId = generateRecoveryRunId();
   const now = Date.now();
-  const continuationOrder = await nextContinuationOrder(db, threadId, turnId);
+  const continuationOrder = await nextContinuationOrder(orderLock);
   assertNoInlineImageBytes(
     recoveryPayload.payload,
     "stale recovery dispatch_payload",

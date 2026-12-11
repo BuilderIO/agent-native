@@ -69,6 +69,7 @@ vi.mock("../db/ddl-guard.js", () => ({
 }));
 vi.mock("./emitter.js", () => ({ emitChatThreadChange: vi.fn() }));
 vi.mock("../server/request-context.js", () => ({
+  getRequestContext: () => undefined,
   getRequestOrgId: () => "qa-org",
 }));
 vi.mock("../client/use-agent-chat-running-threads.js", () => ({

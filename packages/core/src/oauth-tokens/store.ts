@@ -12,6 +12,7 @@ import {
   OAUTH_TOKEN_MIGRATIONS,
   OAUTH_TOKEN_MIGRATIONS_TABLE,
 } from "./migrations.js";
+import { oauthTokenReads } from "./token-reads.js";
 
 function serializeTokens(tokens: Record<string, unknown>): string {
   return encryptSecretValue(JSON.stringify(tokens));
@@ -119,7 +120,18 @@ export function ensureTable(): Promise<void> {
   return oauthTokensStore.ready();
 }
 
-export async function getOAuthTokens(
+export function getOAuthTokens(
+  provider: string,
+  accountId: string,
+  owner?: string,
+): Promise<Record<string, unknown> | null> {
+  return oauthTokenReads.read(
+    JSON.stringify([provider, accountId, owner ?? null]),
+    () => readOAuthTokens(provider, accountId, owner),
+  );
+}
+
+async function readOAuthTokens(
   provider: string,
   accountId: string,
   owner?: string,
@@ -194,7 +206,11 @@ export async function getOAuthTokenSnapshotForUserOwner(
  * revision it read. This prevents a slow refresh/revoke flow from overwriting
  * a newer authorization completed in another process.
  */
-export async function replaceOAuthTokensIfRevision(
+export const replaceOAuthTokensIfRevision = oauthTokenReads.invalidatedBy(
+  replaceOAuthTokensIfRevisionImpl,
+);
+
+async function replaceOAuthTokensIfRevisionImpl(
   provider: string,
   accountId: string,
   owner: string,
@@ -225,7 +241,11 @@ export async function replaceOAuthTokensIfRevision(
   return replaced;
 }
 
-export async function deleteOAuthTokensIfRevision(
+export const deleteOAuthTokensIfRevision = oauthTokenReads.invalidatedBy(
+  deleteOAuthTokensIfRevisionImpl,
+);
+
+async function deleteOAuthTokensIfRevisionImpl(
   provider: string,
   accountId: string,
   owner: string,
@@ -322,7 +342,10 @@ async function resolveExistingAccountId(
   return String((exact ?? candidates[0])?.account_id ?? accountId);
 }
 
-export async function saveOAuthTokens(
+export const saveOAuthTokens =
+  oauthTokenReads.invalidatedBy(saveOAuthTokensImpl);
+
+async function saveOAuthTokensImpl(
   provider: string,
   incomingAccountId: string,
   tokens: Record<string, unknown>,
@@ -406,7 +429,11 @@ export async function saveOAuthTokens(
   throw new Error(`OAuth account ${provider}:${accountId} was not saved.`);
 }
 
-export async function deleteOAuthTokens(
+export const deleteOAuthTokens = oauthTokenReads.invalidatedBy(
+  deleteOAuthTokensImpl,
+);
+
+async function deleteOAuthTokensImpl(
   provider: string,
   accountId?: string,
   owner?: string,

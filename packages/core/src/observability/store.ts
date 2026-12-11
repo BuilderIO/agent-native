@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { threadReads } from "../chat-threads/thread-reads.js";
 import { getDbExec } from "../db/client.js";
 import {
   ensureTableExists,
@@ -928,7 +929,11 @@ export async function getTraceSummary(
  * summary is invisible to it. A thread unassigned for spanning orgs can
  * therefore be re-adopted once the other org's summaries age out.
  */
-export async function adoptTraceOrgForThread(
+export const adoptTraceOrgForThread = threadReads.invalidatedBy(
+  adoptTraceOrgForThreadImpl,
+);
+
+async function adoptTraceOrgForThreadImpl(
   summary: Pick<TraceSummary, "threadId" | "userId" | "orgId">,
 ): Promise<void> {
   if (!summary.orgId || !summary.threadId || !summary.userId) return;

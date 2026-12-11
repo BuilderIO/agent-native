@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { ensureAuditTables } from "../audit/store.js";
 import type { DbExec } from "../db/client.js";
+import { oauthTokenReads } from "../oauth-tokens/token-reads.js";
 import {
   resolveIdentityColumns,
   sessionUserColumn,
@@ -98,7 +99,9 @@ function offboardAction(
   }
 }
 
-export async function offboardMember(
+export const offboardMember = oauthTokenReads.invalidatedBy(offboardMemberImpl);
+
+async function offboardMemberImpl(
   db: DbExec,
   email: string,
   options: OffboardMemberOptions,
