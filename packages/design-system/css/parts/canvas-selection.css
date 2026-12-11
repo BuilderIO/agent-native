@@ -147,8 +147,65 @@
     [data-dashed],
     [data-tone="instance"]
   ) {
-    border: var(--_chrome-line, 1px) dashed var(--_outline-ink);
     box-shadow: none;
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::before,
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    --_dash: calc(var(--_chrome-line, 1px) * 3);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
+    mask-composite: intersect;
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::before {
+    mask-image:
+      repeating-linear-gradient(
+        180deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        currentColor 0 var(--_chrome-line, 1px),
+        transparent 0 calc(100% - var(--_chrome-line, 1px)),
+        currentColor 0
+      );
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    mask-image:
+      repeating-linear-gradient(
+        90deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        transparent 0 var(--_chrome-line, 1px),
+        currentColor 0 calc(100% - var(--_chrome-line, 1px)),
+        transparent 0
+      );
   }
 
   .canvas-selection-handle {

@@ -1031,7 +1031,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}" +
       // A selected line is its two ends: no box, no box handles.
       "[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}" +
-      "[data-agent-native-line-endpoints]{outline-color:transparent!important}" +
+      "[data-agent-native-line-endpoints]{outline-color:transparent!important;box-shadow:none!important}" +
       "[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-corner-mark],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}" +
       "[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}" +
       // guard:allow-raw-color — renders inside the design document, which has no app theme tokens.
@@ -6592,8 +6592,70 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var handle = document.createElement("span");
     handle.setAttribute("data-agent-native-line-endpoint-handle", end);
     handle.style.cssText =
-      "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+      "position:absolute;z-index:4;width:8px;height:8px;pointer-events:auto;cursor:crosshair;";
     selectionOverlay.appendChild(handle);
+  });
+  var knobLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  knobLayer.setAttribute("data-agent-native-knob-layer", "");
+  knobLayer.setAttribute("aria-hidden", "true");
+  knobLayer.style.cssText =
+    "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5;";
+  selectionOverlay.appendChild(knobLayer);
+  function paintKnobs(): void {
+    var line = chromeLineScale();
+    var knobs = selectionOverlay.querySelectorAll<HTMLElement>(
+      "[data-agent-native-radius-handle],[data-agent-native-line-endpoint-handle]",
+    );
+    while (knobLayer.children.length > knobs.length) {
+      knobLayer.lastElementChild?.remove();
+    }
+    knobs.forEach(function (knob, index) {
+      var shape = knobLayer.children[index] as SVGRectElement | undefined;
+      if (!shape) {
+        shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        shape.style.fill = "var(--_selection-on-ink)";
+        shape.style.stroke = "var(--_selection-ink)";
+        knobLayer.appendChild(shape);
+      }
+      var style = window.getComputedStyle(knob);
+      if (style.display === "none" || style.visibility === "hidden") {
+        shape.setAttribute("display", "none");
+        return;
+      }
+      var round = knob.hasAttribute("data-agent-native-radius-handle");
+      var ring = (round ? 1.5 : 1) * line;
+      var size = parseFloat(knob.style.width) || 0;
+      shape.removeAttribute("display");
+      shape.setAttribute(
+        "x",
+        String((parseFloat(knob.style.left) || 0) + ring / 2),
+      );
+      shape.setAttribute(
+        "y",
+        String((parseFloat(knob.style.top) || 0) + ring / 2),
+      );
+      shape.setAttribute("width", String(Math.max(0, size - ring)));
+      shape.setAttribute("height", String(Math.max(0, size - ring)));
+      shape.setAttribute("rx", String(round ? size / 2 : 0));
+      shape.style.strokeWidth = ring + "px";
+    });
+  }
+  new MutationObserver(function (records) {
+    if (
+      records.some(function (record) {
+        return (
+          record.target !== selectionOverlay ||
+          record.attributeName === "data-agent-native-line-endpoints"
+        );
+      })
+    ) {
+      paintKnobs();
+    }
+  }).observe(selectionOverlay, {
+    attributes: true,
+    subtree: true,
+    childList: true,
+    attributeFilter: ["style", "data-agent-native-line-endpoints"],
   });
   var spacingOverlay = document.createElement("div");
   spacingOverlay.setAttribute("data-agent-native-spacing-overlay", "");
@@ -11083,7 +11145,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-radius-handle", key);
       handle.style.cssText =
-        "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        "position:absolute;z-index:2;width:9px;height:9px;pointer-events:auto;cursor:pointer;display:none;";
       selectionOverlay.appendChild(handle);
     });
   }
@@ -11366,7 +11428,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         handle.style.zIndex = isRadiusHandleVisible ? "5" : "2";
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.setProperty("--_chrome-line", 1.5 * line + "px");
         handle.style.removeProperty("left");
         handle.style.removeProperty("right");
         handle.style.removeProperty("top");
@@ -16081,7 +16142,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (!point || !(handle instanceof HTMLElement)) return;
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.setProperty("--_chrome-line", line + "px");
         handle.style.left = point.x - insetX - size / 2 + "px";
         handle.style.top = point.y - insetY - size / 2 + "px";
       });

@@ -61,7 +61,7 @@ it("uses component metadata for selection and scopes the shared paint to editor 
     await page.addScriptTag({ content: hydrated() });
 
     for (const [id, expectedPaint] of [
-      // oracle-change: The stroke is an inset box-shadow, or a dashed border for instances, so it stays a hairline at any zoom.
+      // oracle-change: The stroke is an inset box-shadow, dashed for instances by a masked pseudo-element, so it stays a hairline at any zoom.
       ["component", [COMPONENT, "solid", "none"]],
       ["instance", [INSTANCE, "dashed", "none"]],
       ["variant", [VARIANT, "solid", "none"]],
@@ -77,9 +77,18 @@ it("uses component metadata for selection and scopes the shared paint to editor 
         await outline.evaluate((element) => {
           const style = getComputedStyle(element);
           const ring = /^(rgba?\([^)]*\)).* inset$/.exec(style.boxShadow);
+          const dash = /^(rgba?\([^)]*\)).* inset$/.exec(
+            getComputedStyle(element, "::before").boxShadow,
+          );
           return ring
             ? [ring[1], "solid", style.outlineStyle]
-            : [style.borderTopColor, style.borderTopStyle, style.outlineStyle];
+            : dash
+              ? [dash[1], "dashed", style.outlineStyle]
+              : [
+                  style.borderTopColor,
+                  style.borderTopStyle,
+                  style.outlineStyle,
+                ];
         }),
       ).toEqual(expectedPaint);
     }

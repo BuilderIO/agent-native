@@ -776,8 +776,65 @@ export const editorChromeBridgeScript: string = `"use strict";
     [data-dashed],
     [data-tone="instance"]
   ) {
-    border: var(--_chrome-line, 1px) dashed var(--_outline-ink);
     box-shadow: none;
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::before,
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    --_dash: calc(var(--_chrome-line, 1px) * 3);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
+    mask-composite: intersect;
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::before {
+    mask-image:
+      repeating-linear-gradient(
+        180deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        currentColor 0 var(--_chrome-line, 1px),
+        transparent 0 calc(100% - var(--_chrome-line, 1px)),
+        currentColor 0
+      );
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    mask-image:
+      repeating-linear-gradient(
+        90deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        transparent 0 var(--_chrome-line, 1px),
+        currentColor 0 calc(100% - var(--_chrome-line, 1px)),
+        transparent 0
+      );
   }
 
   .canvas-selection-handle {
@@ -4278,7 +4335,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       // restyles the whole document, deferred into the next time it scrolls in.
       '@property --agent-native-editor-chrome-scale-x{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-scale-y{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-line-scale{syntax:"<number>";inherits:false;initial-value:1}' + // A clipped root is a hidden viewport: the wheel reaches a live page in
       // Interact and moves nothing. Interact owns scrolling, so it is released.
-      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{outline-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-corner-mark],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
+      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{outline-color:transparent!important;box-shadow:none!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-corner-mark],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
       (document.head || document.documentElement).appendChild(
         chromeTransitionStyle
       );
@@ -8340,8 +8397,64 @@ export const editorChromeBridgeScript: string = `"use strict";
     ["start", "end"].forEach(function(end) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-line-endpoint-handle", end);
-      handle.style.cssText = "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+      handle.style.cssText = "position:absolute;z-index:4;width:8px;height:8px;pointer-events:auto;cursor:crosshair;";
       selectionOverlay.appendChild(handle);
+    });
+    var knobLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    knobLayer.setAttribute("data-agent-native-knob-layer", "");
+    knobLayer.setAttribute("aria-hidden", "true");
+    knobLayer.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5;";
+    selectionOverlay.appendChild(knobLayer);
+    function paintKnobs() {
+      var line = chromeLineScale();
+      var knobs = selectionOverlay.querySelectorAll(
+        "[data-agent-native-radius-handle],[data-agent-native-line-endpoint-handle]"
+      );
+      while (knobLayer.children.length > knobs.length) {
+        knobLayer.lastElementChild?.remove();
+      }
+      knobs.forEach(function(knob, index) {
+        var shape = knobLayer.children[index];
+        if (!shape) {
+          shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          shape.style.fill = "var(--_selection-on-ink)";
+          shape.style.stroke = "var(--_selection-ink)";
+          knobLayer.appendChild(shape);
+        }
+        var style = window.getComputedStyle(knob);
+        if (style.display === "none" || style.visibility === "hidden") {
+          shape.setAttribute("display", "none");
+          return;
+        }
+        var round = knob.hasAttribute("data-agent-native-radius-handle");
+        var ring = (round ? 1.5 : 1) * line;
+        var size = parseFloat(knob.style.width) || 0;
+        shape.removeAttribute("display");
+        shape.setAttribute(
+          "x",
+          String((parseFloat(knob.style.left) || 0) + ring / 2)
+        );
+        shape.setAttribute(
+          "y",
+          String((parseFloat(knob.style.top) || 0) + ring / 2)
+        );
+        shape.setAttribute("width", String(Math.max(0, size - ring)));
+        shape.setAttribute("height", String(Math.max(0, size - ring)));
+        shape.setAttribute("rx", String(round ? size / 2 : 0));
+        shape.style.strokeWidth = ring + "px";
+      });
+    }
+    new MutationObserver(function(records) {
+      if (records.some(function(record) {
+        return record.target !== selectionOverlay || record.attributeName === "data-agent-native-line-endpoints";
+      })) {
+        paintKnobs();
+      }
+    }).observe(selectionOverlay, {
+      attributes: true,
+      subtree: true,
+      childList: true,
+      attributeFilter: ["style", "data-agent-native-line-endpoints"]
     });
     var spacingOverlay = document.createElement("div");
     spacingOverlay.setAttribute("data-agent-native-spacing-overlay", "");
@@ -11493,7 +11606,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       keys.forEach(function(key) {
         var handle = document.createElement("span");
         handle.setAttribute("data-agent-native-radius-handle", key);
-        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;pointer-events:auto;cursor:pointer;display:none;";
         selectionOverlay.appendChild(handle);
       });
     }
@@ -11725,7 +11838,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style.zIndex = isRadiusHandleVisible ? "5" : "2";
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.setProperty("--_chrome-line", 1.5 * line + "px");
         handle.style.removeProperty("left");
         handle.style.removeProperty("right");
         handle.style.removeProperty("top");
@@ -15383,7 +15495,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (!point || !(handle instanceof HTMLElement)) return;
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.setProperty("--_chrome-line", line + "px");
         handle.style.left = point.x - insetX - size / 2 + "px";
         handle.style.top = point.y - insetY - size / 2 + "px";
       });
