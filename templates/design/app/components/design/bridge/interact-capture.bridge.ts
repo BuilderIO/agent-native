@@ -790,13 +790,13 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
               mapped?.method === "debug-stack-remapped"
                 ? anchorOf(mapped)
                 : null;
-            if (!remapped) return;
             if (settled) scheduleLivePatchApply();
-            else found[nodeId] = { anchor: remapped };
+            else if (remapped) found[nodeId] = { anchor: remapped };
           },
           function () {
             pending.delete(nodeId);
-            unavailable?.add(nodeId);
+            if (settled) scheduleLivePatchApply();
+            else unavailable?.add(nodeId);
           },
         ),
       );

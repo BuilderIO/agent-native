@@ -2760,13 +2760,13 @@ export const interactCaptureBridgeScript: string = `"use strict";
             function(mapped) {
               pending.delete(nodeId);
               var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-              if (!remapped) return;
               if (settled) scheduleLivePatchApply();
-              else found2[nodeId] = { anchor: remapped };
+              else if (remapped) found2[nodeId] = { anchor: remapped };
             },
             function() {
               pending.delete(nodeId);
-              unavailable?.add(nodeId);
+              if (settled) scheduleLivePatchApply();
+              else unavailable?.add(nodeId);
             }
           )
         );
