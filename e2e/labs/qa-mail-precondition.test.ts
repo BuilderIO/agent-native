@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  mailContentAssertion,
+  mailContentTarget,
+  MailPreconditionStateUnreadableError,
   mailDisconnectedPreconditionError,
 } from "./qa-mail-precondition.ts";
 
@@ -12,35 +13,29 @@ test("mail-2 row selectors, conversation text and Inbox label are guarded", () =
     "[data-inbox-thread-id]",
     "[data-mail-thread-id]",
   ])
-    assert.equal(
-      mailContentAssertion({ expectVisible }, "mail-2"),
-      expectVisible,
-    );
+    assert.equal(mailContentTarget({ expectVisible }, "mail-2"), expectVisible);
   assert.equal(
-    mailContentAssertion({ expectText: "QA conversation 1" }, "mail-2"),
+    mailContentTarget({ expectText: "QA conversation 1" }, "mail-2"),
     "QA conversation 1",
   );
   assert.equal(
-    mailContentAssertion({ expectText: "QA conversation 3" }, "mail-2"),
+    mailContentTarget({ expectText: "QA conversation 3" }, "mail-2"),
     "QA conversation 3",
   );
-  assert.equal(
-    mailContentAssertion({ expectText: "Inbox" }, "mail-2"),
-    "Inbox",
-  );
+  assert.equal(mailContentTarget({ expectText: "Inbox" }, "mail-2"), "Inbox");
 });
 
 test("explicit disconnected assertion and other apps/selectors are left alone", () => {
   assert.equal(
-    mailContentAssertion({ expectText: "Gmail is not connected" }, "mail-2"),
+    mailContentTarget({ expectText: "Gmail is not connected" }, "mail-2"),
     null,
   );
   assert.equal(
-    mailContentAssertion({ expectVisible: "[data-mail-row-index]" }, "forms-2"),
+    mailContentTarget({ expectVisible: "[data-mail-row-index]" }, "forms-2"),
     null,
   );
   assert.equal(
-    mailContentAssertion({ expectVisible: ".compose-button" }, "mail-2"),
+    mailContentTarget({ expectVisible: ".compose-button" }, "mail-2"),
     null,
   );
 });
@@ -53,9 +48,9 @@ test("click steps on rows and QA conversations are guarded", () => {
     "[data-inbox-thread-id]",
     "[data-mail-thread-id]",
   ])
-    assert.equal(mailContentAssertion({ click }, "mail-2"), click);
+    assert.equal(mailContentTarget({ click }, "mail-2"), click);
   assert.equal(
-    mailContentAssertion({ click: "text=QA conversation 1" }, "forms-2"),
+    mailContentTarget({ click: "text=QA conversation 1" }, "forms-2"),
     null,
   );
 });
@@ -68,11 +63,8 @@ test("clicks and assertions that address the disconnected state are exempt", () 
     { expectVisible: "[data-mail-row-index], text=Gmail is not connected" },
     { expectText: "Gmail is not connected" },
   ])
-    assert.equal(mailContentAssertion(step, "mail-2"), null);
-  assert.equal(
-    mailContentAssertion({ click: ".compose-button" }, "mail-2"),
-    null,
-  );
+    assert.equal(mailContentTarget(step, "mail-2"), null);
+  assert.equal(mailContentTarget({ click: ".compose-button" }, "mail-2"), null);
 });
 
 test("conditional row and QA conversation targets are guarded", () => {
@@ -83,9 +75,9 @@ test("conditional row and QA conversation targets are guarded", () => {
     "text=QA conversation 1",
     'role=button[name="QA conversation 3"]',
   ])
-    assert.equal(mailContentAssertion({ ifVisible }, "mail-2"), ifVisible);
+    assert.equal(mailContentTarget({ ifVisible }, "mail-2"), ifVisible);
   assert.equal(
-    mailContentAssertion({ ifVisible: "[data-mail-row-index]" }, "forms-2"),
+    mailContentTarget({ ifVisible: "[data-mail-row-index]" }, "forms-2"),
     null,
   );
 });
@@ -98,11 +90,20 @@ test("conditional disconnected-state targets are exempt", () => {
     "text=QA conversation 1, text=Connect Gmail",
     ".compose-button",
   ])
-    assert.equal(mailContentAssertion({ ifVisible }, "mail-2"), null);
+    assert.equal(mailContentTarget({ ifVisible }, "mail-2"), null);
 });
 
-test("precondition error carries the QA precondition prefix and no page content", () => {
-  const message = mailDisconnectedPreconditionError("Inbox").message;
-  assert.match(message, /^QA precondition: /);
-  assert.match(message, /"Inbox" cannot be satisfied/);
+test("disconnected error is generic and never echoes a target", () => {
+  const error = mailDisconnectedPreconditionError();
+  assert.match(error.message, /^QA precondition: /);
+  assert.equal(mailDisconnectedPreconditionError.length, 0);
+  assert.doesNotMatch(error.message, /QA conversation|data-mail|Inbox/);
+});
+
+test("unreadable state is a distinct typed error, not a precondition", () => {
+  const error = new MailPreconditionStateUnreadableError();
+  assert.ok(error instanceof MailPreconditionStateUnreadableError);
+  assert.equal(error.name, "MailPreconditionStateUnreadableError");
+  assert.match(error.message, /^QA precondition state unreadable: /);
+  assert.notEqual(error.message, mailDisconnectedPreconditionError().message);
 });

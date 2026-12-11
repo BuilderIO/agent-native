@@ -15,7 +15,7 @@ const DISCONNECTED_STATE_TARGETS = [MAIL_DISCONNECTED_TEXT, "Connect Gmail"];
  * disconnected state. Returns the target to pre-check, or null when the step
  * does not need mailbox content or addresses the disconnected state itself.
  */
-export function mailContentAssertion(
+export function mailContentTarget(
   step: {
     expectText?: string;
     expectVisible?: string;
@@ -33,8 +33,18 @@ export function mailContentAssertion(
   return target === "Inbox" || /QA conversation\b/.test(target) ? target : null;
 }
 
-export function mailDisconnectedPreconditionError(assertion: string): Error {
+// Static wording on purpose: QA_TARGET text must never reach the receipt.
+export function mailDisconnectedPreconditionError(): Error {
   return new Error(
-    `QA precondition: Mail-2 shows "${MAIL_DISCONNECTED_TEXT}" so "${assertion}" cannot be satisfied; the QA user needs a connected mailbox with rows.`,
+    `QA precondition: Mail-2 shows "${MAIL_DISCONNECTED_TEXT}"; the QA user needs a connected mailbox with rows.`,
   );
+}
+
+export class MailPreconditionStateUnreadableError extends Error {
+  constructor() {
+    super(
+      "QA precondition state unreadable: Mail-2 showed neither the step target nor the disconnected state before the wait expired.",
+    );
+    this.name = "MailPreconditionStateUnreadableError";
+  }
 }

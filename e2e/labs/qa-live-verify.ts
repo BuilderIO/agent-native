@@ -26,7 +26,8 @@ import {
 } from "./qa-history-navigation.ts";
 import {
   MAIL_DISCONNECTED_TEXT,
-  mailContentAssertion,
+  mailContentTarget,
+  MailPreconditionStateUnreadableError,
   mailDisconnectedPreconditionError,
 } from "./qa-mail-precondition.ts";
 import {
@@ -508,11 +509,14 @@ async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
 
 // Races the step's own target against the disconnected message so a slow
 // render is not misread as disconnected. Browser-only: no actions, no writes.
+// Neither appearing is an unreadable state, never a pass or a skipped step.
 async function assertMailConnected(page: Page, step: Step): Promise<void> {
-  const assertion = mailContentAssertion(step, target.app);
-  if (assertion === null) return;
+  const mailTarget = mailContentTarget(step, target.app);
+  if (mailTarget === null) return;
   const stepTarget =
-    "expectText" in step ? page.getByText(assertion) : page.locator(assertion);
+    "expectText" in step
+      ? page.getByText(mailTarget)
+      : page.locator(mailTarget);
   const disconnected = page.getByText(MAIL_DISCONNECTED_TEXT, { exact: true });
   await stepTarget
     .or(disconnected)
@@ -521,9 +525,11 @@ async function assertMailConnected(page: Page, step: Step): Promise<void> {
       state: "visible",
       timeout: "ifVisible" in step ? 5_000 : 20_000,
     })
-    .catch(() => undefined);
+    .catch(() => {
+      throw new MailPreconditionStateUnreadableError();
+    });
   if (await disconnected.first().isVisible())
-    throw mailDisconnectedPreconditionError(assertion);
+    throw mailDisconnectedPreconditionError();
 }
 
 async function runStep(page: Page, step: Step): Promise<void> {
