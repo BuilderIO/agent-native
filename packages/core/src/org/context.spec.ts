@@ -2128,11 +2128,17 @@ describe("createOrganization", () => {
       expect(message).toContain("Acme");
       expect(message).toContain(result.id);
       expect(message).toContain("EXISTING organization");
+      expect(message).toContain(
+        "The new organization was not activated; the active organization was left unchanged",
+      );
       expect(mockPutUserSetting).not.toHaveBeenCalled();
     });
 
-    it("activates the new org when the caller explicitly requests it", async () => {
-      queueSelect([], [], [{ 1: 1 }]);
+    it("activates the new org at the caller's request despite an unreadable membership check", async () => {
+      queueSelect([], []);
+      mockExecute.mockRejectedValueOnce(
+        new Error('relation "org_members" does not exist'),
+      );
 
       const result = await createOrganization(
         "Coach",
@@ -2145,6 +2151,10 @@ describe("createOrganization", () => {
         "tim@example.com",
         "active-org-id",
         { orgId: result.id },
+      );
+      const message = String(warn.mock.calls[0][0]);
+      expect(message).toContain(
+        "The new organization was activated at the caller's request",
       );
     });
   });

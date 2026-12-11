@@ -966,6 +966,7 @@ export async function createOrganization(
     email,
     id,
     trimmedName,
+    options.activate === true,
   );
   if (options.activate ?? hasOtherMembership === false) {
     await setActiveOrgId(
@@ -1096,6 +1097,7 @@ async function warnOnAdditionalOrganization(
   email: string,
   newOrgId: string,
   newOrgName: string,
+  activate: boolean,
 ): Promise<boolean | null> {
   try {
     const { rows } = await withDatabaseErrorProvenance(async () =>
@@ -1114,8 +1116,11 @@ async function warnOnAdditionalOrganization(
       code: "org-additional-org-membership-unreadable",
       message:
         `Created an organization "${newOrgName}" (${newOrgId}) but could not read whether that account ` +
-        `already belonged to another organization. Confirm the account's memberships before continuing; ` +
-        `if this came from a roster, identity, or user-list ` +
+        `already belonged to another organization. ${
+          activate
+            ? "The new organization was activated at the caller's request despite the unreadable membership check. "
+            : "The new organization was not activated; the active organization was left unchanged. "
+        }Confirm the account's memberships before continuing; if this came from a roster, identity, or user-list ` +
         `migration, add the members to the EXISTING organization instead.`,
     });
     return null;
