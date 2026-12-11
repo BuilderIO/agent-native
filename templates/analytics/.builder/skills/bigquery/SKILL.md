@@ -51,7 +51,6 @@ description: >
 - Use `dbt_mart.*` for business-level queries (deals, contracts, subscriptions, customers)
 - Use `dbt_staging_bigquery.*` for raw event data (pageviews, signups)
 - Use `dbt_analytics.*` for reporting views
-- **Avoid `dbt_dev.*`** - development schema excluded globally
 
 ## Table Map
 
