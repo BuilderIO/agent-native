@@ -1146,7 +1146,11 @@ export function installDesktopVoiceDictation(
             "complete_voice_dictation",
             { text },
           );
-          if (insertionResult !== "inserted" && insertionResult !== "copied") {
+          if (
+            insertionResult !== "inserted" &&
+            insertionResult !== "inserted-and-copied" &&
+            insertionResult !== "copied"
+          ) {
             throw new Error("The insertion action returned an unknown result.");
           }
           try {
@@ -1252,7 +1256,7 @@ export function installDesktopVoiceDictation(
           backtrackFailed: result.backtrackFailed,
           engineFallback: target.engineFallback,
         },
-        result.insertion === "copied" || target.engineFallback ? 1_800 : 1_200,
+        result.insertion !== "inserted" || target.engineFallback ? 1_800 : 1_200,
       );
       return result;
     })();
@@ -2659,7 +2663,7 @@ export function installDesktopVoiceDictation(
             });
             dismissRunAfter(
               target.runId,
-              target.insertionOutcome === "copied" ? 1_800 : 1_200,
+              target.insertionOutcome === "inserted" ? 1_200 : 1_800,
             );
             return;
           }

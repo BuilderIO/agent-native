@@ -218,9 +218,29 @@ pub fn focused_text_field_state() -> Option<bool> {
     }
 }
 
-/// Paste unless Accessibility positively says the focus is not a text field.
-pub fn should_paste(state: Option<bool>) -> bool {
-    state.unwrap_or(true)
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DictationDelivery {
+    Paste,
+    PasteAndKeepOnClipboard,
+    Copy,
+}
+
+impl DictationDelivery {
+    /// Paste unless Accessibility positively says the focus is not a text field.
+    pub fn from_focus(state: Option<bool>) -> Self {
+        match state {
+            Some(true) => Self::Paste,
+            None => Self::PasteAndKeepOnClipboard,
+            Some(false) => Self::Copy,
+        }
+    }
+
+    pub fn clipboard_to_restore(self, prior: Option<String>) -> Option<String> {
+        match self {
+            Self::PasteAndKeepOnClipboard => None,
+            Self::Paste | Self::Copy => prior,
+        }
+    }
 }
 
 /// Result of one Accessibility attribute read, keeping apart "the app said
@@ -302,8 +322,8 @@ pub fn classify_focused_element(
     all_known(&[is_editable, has_content])
 }
 
-pub fn focused_text_field_available() -> bool {
-    should_paste(focused_text_field_state())
+pub fn focused_dictation_delivery() -> DictationDelivery {
+    DictationDelivery::from_focus(focused_text_field_state())
 }
 
 #[cfg(feature = "tauri-host")]
@@ -350,7 +370,10 @@ mod tests {
             &AxRead::Absent,
         );
         assert_eq!(state, Some(false));
-        assert!(!should_paste(state));
+        assert_eq!(
+            DictationDelivery::from_focus(state),
+            DictationDelivery::Copy
+        );
     }
 
     #[test]
@@ -362,7 +385,10 @@ mod tests {
             &AxRead::Absent,
         );
         assert_eq!(state, None);
-        assert!(should_paste(state));
+        assert_eq!(
+            DictationDelivery::from_focus(state),
+            DictationDelivery::PasteAndKeepOnClipboard
+        );
     }
 
     #[test]
@@ -399,7 +425,10 @@ mod tests {
             &AxRead::Absent,
         );
         assert_eq!(state, None);
-        assert!(should_paste(state));
+        assert_eq!(
+            DictationDelivery::from_focus(state),
+            DictationDelivery::PasteAndKeepOnClipboard
+        );
 
         // Editable, the selection-range read timed out, no value.
         let state = classify_focused_element(
@@ -409,7 +438,10 @@ mod tests {
             &AxRead::Absent,
         );
         assert_eq!(state, None);
-        assert!(should_paste(state));
+        assert_eq!(
+            DictationDelivery::from_focus(state),
+            DictationDelivery::PasteAndKeepOnClipboard
+        );
 
         // A timeout that does not matter: the other read already says yes.
         assert_eq!(
@@ -470,9 +502,31 @@ mod tests {
 
     #[test]
     fn pastes_unless_accessibility_says_no_text_field() {
-        assert!(should_paste(Some(true)));
-        assert!(should_paste(None));
-        assert!(!should_paste(Some(false)));
+        assert_eq!(
+            DictationDelivery::from_focus(Some(true)),
+            DictationDelivery::Paste
+        );
+        assert_eq!(
+            DictationDelivery::from_focus(None),
+            DictationDelivery::PasteAndKeepOnClipboard
+        );
+        assert_eq!(
+            DictationDelivery::from_focus(Some(false)),
+            DictationDelivery::Copy
+        );
+    }
+
+    #[test]
+    fn keeps_transcript_on_clipboard_when_accessibility_does_not_answer() {
+        let prior = Some("what was on the clipboard".to_string());
+        assert_eq!(
+            DictationDelivery::from_focus(None).clipboard_to_restore(prior.clone()),
+            None
+        );
+        assert_eq!(
+            DictationDelivery::from_focus(Some(true)).clipboard_to_restore(prior.clone()),
+            prior
+        );
     }
 
     #[test]

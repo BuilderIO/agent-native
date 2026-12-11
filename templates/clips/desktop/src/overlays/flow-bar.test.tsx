@@ -187,4 +187,35 @@ describe("FlowBar", () => {
       host.querySelector(".flow-bar-result-copy")?.textContent,
     ).not.toContain("AppleSpeech");
   });
+
+  it("says the transcript stayed on the clipboard after a paste it could not confirm", async () => {
+    const onStateChange = mocks.listeners.get("voice:state-change");
+    await act(async () => {
+      onStateChange?.({
+        payload: {
+          state: "complete",
+          runId: 128,
+          insertion: "inserted-and-copied",
+          historySaved: true,
+        },
+      });
+      await Promise.resolve();
+    });
+    expect(
+      host.querySelector(".flow-bar-result-copy strong")?.textContent,
+    ).toBe("dictateRoute.flowPasted");
+    expect(
+      host.querySelector(".flow-bar-result-copy")?.textContent,
+    ).toContain("dictateRoute.flowAlsoOnClipboard");
+
+    await act(async () => {
+      onStateChange?.({
+        payload: { state: "complete", runId: 129, insertion: "inserted" },
+      });
+      await Promise.resolve();
+    });
+    expect(
+      host.querySelector(".flow-bar-result-copy")?.textContent,
+    ).not.toContain("flowAlsoOnClipboard");
+  });
 });

@@ -2297,6 +2297,7 @@ const messages = {
     flowSavingHistory: "Wird im Verlauf gespeichert…",
     flowPasted: "Eingefügt",
     flowCopied: "In die Zwischenablage kopiert",
+    flowAlsoOnClipboard: "Auch in die Zwischenablage kopiert, falls das Einfügen nicht geklappt hat",
     flowPastedHistoryFailed: "Eingefügt, aber nicht im Verlauf gespeichert",
     flowCopiedHistoryFailed: "Kopiert, aber nicht im Verlauf gespeichert",
     flowHistoryNotSaved: "Diktat wurde nicht im Verlauf gespeichert",

@@ -2307,6 +2307,7 @@ const messages = {
     flowSavingHistory: "Enregistrement dans l’historique…",
     flowPasted: "Collé",
     flowCopied: "Copié dans le presse-papiers",
+    flowAlsoOnClipboard: "Aussi copié dans le presse-papiers, au cas où le collage aurait échoué",
     flowPastedHistoryFailed: "Collé, mais non enregistré dans l’historique",
     flowCopiedHistoryFailed: "Copié, mais non enregistré dans l’historique",
     flowHistoryNotSaved: "La dictée n’a pas été enregistrée dans l’historique",

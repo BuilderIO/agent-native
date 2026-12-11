@@ -24,7 +24,10 @@ export type DictationEmptyFailure = Exclude<
   "paste" | "history-save" | "meeting-capture-active"
 >;
 
-export type DictationInsertion = "inserted" | "copied";
+export type DictationInsertion =
+  | "inserted"
+  | "inserted-and-copied"
+  | "copied";
 export type DictationFinalizationStage =
   | "cleaning"
   | "pasting"

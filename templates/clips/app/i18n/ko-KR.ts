@@ -2228,6 +2228,7 @@ const messages = {
     flowSavingHistory: "기록에 저장하는 중…",
     flowPasted: "붙여넣음",
     flowCopied: "클립보드에 복사됨",
+    flowAlsoOnClipboard: "붙여넣기가 안 됐을 경우를 대비해 클립보드에도 복사했습니다",
     flowPastedHistoryFailed: "붙여넣었지만 기록에 저장되지 않았습니다",
     flowCopiedHistoryFailed: "복사했지만 기록에 저장되지 않았습니다",
     flowHistoryNotSaved: "받아쓰기가 기록에 저장되지 않았습니다",

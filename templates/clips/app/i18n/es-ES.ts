@@ -2294,6 +2294,7 @@ const messages = {
     flowSavingHistory: "Guardando en el historial…",
     flowPasted: "Pegado",
     flowCopied: "Copiado al portapapeles",
+    flowAlsoOnClipboard: "También se copió al portapapeles por si no se pegó",
     flowPastedHistoryFailed: "Pegado, pero no se guardó en el historial",
     flowCopiedHistoryFailed: "Copiado, pero no se guardó en el historial",
     flowHistoryNotSaved: "El dictado no se guardó en el historial",

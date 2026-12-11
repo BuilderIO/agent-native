@@ -35,7 +35,7 @@ type FlowFailure =
   | "provider"
   | "paste"
   | "history-save";
-type FlowInsertion = "inserted" | "copied";
+type FlowInsertion = "inserted" | "inserted-and-copied" | "copied";
 type FlowEngineFallback =
   | "missing"
   | "downloading"
@@ -286,6 +286,9 @@ export function FlowBar() {
             <IconCheck size={14} stroke={2.25} aria-hidden="true" />
             <div className="flow-bar-result-copy">
               <strong>{stateLabel}</strong>
+              {payload.insertion === "inserted-and-copied" ? (
+                <span>{t("dictateRoute.flowAlsoOnClipboard")}</span>
+              ) : null}
               {payload.historySaved ? (
                 <span>{t("dictateRoute.dictationSaved")}</span>
               ) : null}

@@ -2260,6 +2260,7 @@ const messages = {
     flowSavingHistory: "履歴に保存しています…",
     flowPasted: "貼り付けました",
     flowCopied: "クリップボードにコピーしました",
+    flowAlsoOnClipboard: "貼り付けに失敗した場合に備えて、クリップボードにもコピーしました",
     flowPastedHistoryFailed: "貼り付けましたが、履歴に保存できませんでした",
     flowCopiedHistoryFailed: "コピーしましたが、履歴に保存できませんでした",
     flowHistoryNotSaved: "音声入力を履歴に保存できませんでした",

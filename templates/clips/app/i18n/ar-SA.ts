@@ -2230,6 +2230,7 @@ const messages = {
     flowSavingHistory: "جارٍ الحفظ في السجل…",
     flowPasted: "تم اللصق",
     flowCopied: "تم النسخ إلى الحافظة",
+    flowAlsoOnClipboard: "ونُسخ أيضًا إلى الحافظة تحسبًا لفشل اللصق",
     flowPastedHistoryFailed: "تم اللصق، لكن لم يُحفظ في السجل",
     flowCopiedHistoryFailed: "تم النسخ، لكن لم يُحفظ في السجل",
     flowHistoryNotSaved: "لم يُحفظ الإملاء في السجل",

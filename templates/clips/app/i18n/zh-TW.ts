@@ -2114,6 +2114,7 @@ const messages = {
     flowSavingHistory: "正在儲存至歷史記錄…",
     flowPasted: "已貼上",
     flowCopied: "已複製到剪貼簿",
+    flowAlsoOnClipboard: "為防貼上未成功，也已複製到剪貼簿",
     flowPastedHistoryFailed: "已貼上，但未儲存至歷史記錄",
     flowCopiedHistoryFailed: "已複製，但未儲存至歷史記錄",
     flowHistoryNotSaved: "聽寫未儲存至歷史記錄",

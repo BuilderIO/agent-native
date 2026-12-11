@@ -2201,6 +2201,7 @@ const messages = {
     flowSavingHistory: "इतिहास में सेव हो रहा है…",
     flowPasted: "पेस्ट हो गया",
     flowCopied: "क्लिपबोर्ड पर कॉपी हो गया",
+    flowAlsoOnClipboard: "पेस्ट न हुआ हो, इसलिए क्लिपबोर्ड पर भी कॉपी किया गया",
     flowPastedHistoryFailed: "पेस्ट हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowCopiedHistoryFailed: "कॉपी हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowHistoryNotSaved: "डिक्टेशन इतिहास में सेव नहीं हुआ",
