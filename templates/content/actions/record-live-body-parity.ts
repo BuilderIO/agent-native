@@ -45,11 +45,14 @@ export default defineAction({
   run: async (args) => {
     await assertDocumentMutationAccess(args.id, "editor", "id");
     const email = getRequestUserEmail();
+    const orgId = getRequestOrgId();
     const enabled =
       email !== undefined &&
-      (await getUserLabEnabled(email, CONTENT_SAVE_CHECK, {
-        orgId: getRequestOrgId(),
-      }));
+      (await getUserLabEnabled(
+        email,
+        CONTENT_SAVE_CHECK,
+        orgId ? { orgId } : {},
+      ));
     if (!enabled) return { recorded: false as const };
     countOutcome("content_live_body_parity_counts", {
       outcome: args.outcome,
