@@ -223,6 +223,36 @@ export function recordInputSchemaVerdict(
   unusableInputSchemas().set(tool, verdict);
 }
 
+/** A recorded verdict as data a build manifest can carry. */
+export type InputSchemaVerdictData =
+  | { path: string; reason: string }
+  | { dialect: unknown };
+
+/** The verdict recorded against `tool`, as data. */
+export function inputSchemaVerdictData(
+  tool: object,
+): InputSchemaVerdictData | undefined {
+  void (tool as { parameters?: unknown }).parameters;
+  const recorded = unusableInputSchemas().get(tool);
+  if (!recorded) return undefined;
+  return "reason" in recorded
+    ? { path: recorded.path, reason: recorded.reason }
+    : { dialect: recorded.dialect };
+}
+
+/** Records against `tool` a verdict `inputSchemaVerdictData` read. */
+export function recordInputSchemaVerdictData(
+  tool: object,
+  data: InputSchemaVerdictData,
+): void {
+  recordInputSchemaVerdict(
+    tool,
+    "reason" in data
+      ? new UnusableSchemaError(data.path, data.reason)
+      : new UninterpretedSchema({}, data.dialect),
+  );
+}
+
 /** `to`, a tool built from `from`, with any verdict recorded against `from`. */
 export function derivedTool<T extends object>(from: object, to: T): T {
   // `defineAction` records the verdict when `parameters` is first read.

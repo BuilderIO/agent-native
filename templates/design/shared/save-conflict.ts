@@ -8,6 +8,8 @@ export const SOURCE_VERSION_CONFLICT_ERROR_CODE = "source_version_conflict";
 export const SOURCE_VERSION_UNVERIFIABLE_ERROR_CODE =
   "source_version_unverifiable";
 
+export const SAVE_ACTOR_CHANGED_ERROR_CODE = "save_actor_changed";
+
 /** The file a save or read targets no longer exists. */
 export const SOURCE_FILE_NOT_FOUND_ERROR_CODE = "source_file_not_found";
 
@@ -26,5 +28,26 @@ export function saveErrorCode(error: unknown): string | undefined {
       ? (candidate.data as Record<string, unknown>)
       : undefined;
   const code = candidate.errorCode ?? candidate.code ?? data?.errorCode;
-  return typeof code === "string" ? code : undefined;
+  if (typeof code !== "string" || TRANSPORT_ERROR_CODES.has(code))
+    return undefined;
+  return code;
+}
+
+const TRANSPORT_ERROR_CODES = new Set([
+  "request_failed",
+  "network_error",
+  "timeout",
+]);
+
+export function saveErrorDiagnostic(error: unknown): string {
+  if (!error || typeof error !== "object") return "";
+  const { name, message, cause } = error as {
+    name?: unknown;
+    message?: unknown;
+    cause?: unknown;
+  };
+  const own = typeof message === "string" ? message : "";
+  if (name !== "ActionError" || !cause || typeof cause !== "object") return own;
+  const raw = (cause as { message?: unknown }).message;
+  return typeof raw === "string" && raw ? `${own}\n${raw}` : own;
 }

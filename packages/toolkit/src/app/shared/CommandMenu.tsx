@@ -1,4 +1,5 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
+import { isLocalRuntimeEngine } from "@agent-native/core/client/agent-engine-readiness";
 import {
   getChangelogLatestId,
   useChangelogSeen,
@@ -17,7 +18,6 @@ import {
   getSettingsShortcutHint,
   openSettingsPage,
 } from "@agent-native/core/client/use-settings-shortcut";
-import { isLocalRuntimeEngine } from "@agent-native/toolkit/composer";
 import {
   Command as CommandPrimitive,
   CommandGroup as CommandGroupPrimitive,
@@ -33,13 +33,22 @@ import {
   DialogTitle,
 } from "@agent-native/toolkit/ui/dialog";
 import { cn } from "@agent-native/toolkit/utils";
-import { IconExternalLink, IconSearch } from "@tabler/icons-react";
+import {
+  IconExternalLink,
+  IconInfoCircle,
+  IconLogout,
+  IconSearch,
+  IconSettings,
+  IconSparkles,
+  IconSpeakerphone,
+} from "@tabler/icons-react";
 import { useCommandState } from "cmdk";
 import React, {
   createContext,
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   lazy,
@@ -47,10 +56,10 @@ import React, {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import { AboutAgentNativeDialog } from "./AboutAgentNativeDialog.js";
 import { LazyChunkErrorBoundary } from "./LazyChunkErrorBoundary.js";
+import { toast } from "./toast.js";
 
 const LazyChangelogDialog = lazy(async () => {
   const { ChangelogDialog } =
@@ -81,11 +90,13 @@ function CommandSelectionTracker({
 function FirstResultPromoter({
   enabled,
   navigatedRef,
+  containerRef,
   getFirstValue,
   onPromote,
 }: {
   enabled: boolean;
   navigatedRef: { current: boolean };
+  containerRef: { current: HTMLElement | null };
   getFirstValue: () => string | null | undefined;
   onPromote: (value: string) => void;
 }) {
@@ -96,6 +107,44 @@ function FirstResultPromoter({
     const first = getFirstValue();
     if (first) onPromote(first);
   }, [count, enabled, getFirstValue, navigatedRef, onPromote]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!enabled || !container) return;
+    const observer = new MutationObserver(() => {
+      if (navigatedRef.current) return;
+      const first = getFirstValue();
+      if (first) flushSync(() => onPromote(first));
+    });
+    observer.observe(container, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [containerRef, enabled, getFirstValue, navigatedRef, onPromote]);
+  return null;
+}
+
+function SelectedRowScroller({
+  containerRef,
+  hoveredValueRef,
+}: {
+  containerRef: { current: HTMLElement | null };
+  hoveredValueRef: { current: string | null };
+}) {
+  const value = useCommandState((state) => state.value);
+
+  useLayoutEffect(() => {
+    if (!value || value === hoveredValueRef.current) return;
+    const item = Array.from(
+      containerRef.current?.querySelectorAll("[cmdk-item]") ?? [],
+    ).find((row) => row.getAttribute("data-value") === value);
+    if (!item) return;
+    if (item.parentElement?.firstChild === item) {
+      item
+        .closest("[cmdk-group]")
+        ?.querySelector("[cmdk-group-heading]")
+        ?.scrollIntoView({ block: "nearest" });
+    }
+    item.scrollIntoView({ block: "nearest" });
+  }, [containerRef, hoveredValueRef, value]);
   return null;
 }
 
@@ -265,7 +314,12 @@ function CommandShortcut({ children, className }: CommandShortcutProps) {
 }
 
 function CommandSeparator({ className }: { className?: string }) {
-  return <CommandSeparatorPrimitive className={cn("my-1", className)} />;
+  return (
+    <CommandSeparatorPrimitive
+      aria-hidden="true"
+      className={cn("my-1", className)}
+    />
+  );
 }
 
 export interface CommandMenuDoc {
@@ -295,6 +349,8 @@ export interface AppCommandContext<TAppContext = unknown> {
 export interface AppCommandPage<TAppContext = unknown> {
   id: string;
   title: string;
+  /** Search prompt while this page is active; otherwise the root prompt is used. */
+  placeholder?: string;
   groups: AppCommandGroup<TAppContext>[];
 }
 
@@ -557,6 +613,8 @@ export interface CommandMenuProps<TAppContext = unknown> {
   changelogKey?: string;
   showAbout?: boolean;
   showSettingsCommand?: boolean;
+  /** Replaces the platform Settings chord, for an app with its own key sequence. */
+  settingsShortcutHint?: ReactNode;
   showSignOutCommand?: boolean;
   /** App-owned entries are additive; shortcut hints are display-only. */
   appCommandGroups?: AppCommandGroup<TAppContext>[];
@@ -602,6 +660,7 @@ export function CommandMenu<TAppContext = unknown>({
   changelogKey,
   showAbout: showAboutProp,
   showSettingsCommand = true,
+  settingsShortcutHint,
   showSignOutCommand = true,
   appCommandGroups,
   commandContext,
@@ -617,6 +676,7 @@ export function CommandMenu<TAppContext = unknown>({
   const [selectedCommandValue, setSelectedCommandValue] = useState("");
   const [promotedValue, setPromotedValue] = useState<string>();
   const navigatedRef = useRef(false);
+  const hoveredValueRef = useRef<string | null>(null);
   const models = useChatModels({
     enabled: open && showAgentFallback,
     storageKey: chatModelSelectionStorageKey(chatStorageKey),
@@ -646,6 +706,7 @@ export function CommandMenu<TAppContext = unknown>({
     if (searchValueRef.current === value) return;
     searchValueRef.current = value;
     navigatedRef.current = false;
+    hoveredValueRef.current = null;
     setSearch(value);
     onSearchChangeRef.current?.(value);
   }, []);
@@ -991,10 +1052,13 @@ export function CommandMenu<TAppContext = unknown>({
         ? (renderResultsHasItems?.(search) ?? hasCommandItems(renderedResults))
         : hasCommandItems(renderedResults));
     const hasResults = hasCommandResults || hasDynamicItems;
+    const hasSystemResults =
+      !activeAppPage &&
+      (showSettingsRow || showChangelogRow || showAboutRow || showSignOutRow);
     const noMatchSuggestions =
       !hasResults && search.trim() ? noMatchSuggestionsSlot?.(search) : null;
-    const list = (
-      <CommandListPrimitive>
+    const optionsList = (
+      <CommandListPrimitive className="max-h-[min(420px,60vh)]">
         {activeAppPage ? (
           <CommandGroup heading={activeAppPage.title}>
             <button
@@ -1075,7 +1139,144 @@ export function CommandMenu<TAppContext = unknown>({
 
         {renderResultsPosition === "after" ? renderedResults : null}
 
-        {!hasResults && (emptyState != null || noMatchSuggestions != null) ? (
+        {!activeAppPage && (hasSystemResults || showAgentFallback) ? (
+          <>
+            {hasResults ? <CommandSeparator /> : null}
+            {/* One group, one heading, an icon on every row, and the same row rhythm as the app command groups above. */}
+            <CommandGroup heading={t("agentChat.commandMenu.systemGroup")}>
+              {showSettingsRow ? (
+                <CommandItemPrimitive
+                  className="min-h-8 cursor-pointer gap-2"
+                  disabled={initialSelection === "none" && !selectionEnabled}
+                  onSelect={handleOpenSettings}
+                >
+                  <IconSettings
+                    className="size-4 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span>{settingsLabel}</span>
+                  <CommandShortcutPrimitive>
+                    {settingsShortcutHint ??
+                      getSettingsShortcutHint(isApplePlatform())}
+                  </CommandShortcutPrimitive>
+                </CommandItemPrimitive>
+              ) : null}
+
+              {showChangelogRow ? (
+                <CommandItemPrimitive
+                  className="min-h-8 cursor-pointer gap-2"
+                  disabled={initialSelection === "none" && !selectionEnabled}
+                  onSelect={openChangelog}
+                >
+                  <IconSpeakerphone
+                    className="size-4 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span>{changelogLabel}</span>
+                  {changelogUnseen ? (
+                    <span
+                      className="ms-auto h-2 w-2 rounded-full bg-primary"
+                      aria-label="New updates available"
+                    />
+                  ) : null}
+                </CommandItemPrimitive>
+              ) : null}
+
+              {showAboutRow ? (
+                <CommandItemPrimitive
+                  className="min-h-8 cursor-pointer gap-2"
+                  disabled={initialSelection === "none" && !selectionEnabled}
+                  onSelect={openAbout}
+                >
+                  <IconInfoCircle
+                    className="size-4 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span>{aboutLabel}</span>
+                </CommandItemPrimitive>
+              ) : null}
+
+              {showSignOutRow ? (
+                <CommandItemPrimitive
+                  className="min-h-8 cursor-pointer gap-2"
+                  disabled={initialSelection === "none" && !selectionEnabled}
+                  onSelect={handleSignOut}
+                >
+                  <IconLogout
+                    className="size-4 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span>{signOutLabel}</span>
+                </CommandItemPrimitive>
+              ) : null}
+
+              {showAgentFallback ? (
+                <CommandItemPrimitive
+                  className={cn(
+                    "min-h-8 gap-2",
+                    chatReady
+                      ? "cursor-pointer"
+                      : "cursor-not-allowed opacity-50",
+                  )}
+                  disabled={
+                    !chatReady ||
+                    (initialSelection === "none" && !selectionEnabled)
+                  }
+                  onSelect={handleSubmitToAgent}
+                >
+                  <IconSparkles
+                    className="size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span className="min-w-0 flex-1">
+                    {search.trim() ? (
+                      <>
+                        Ask AI:{" "}
+                        <span className="text-muted-foreground">
+                          "{search}"
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-muted-foreground">
+                        Ask AI anything...
+                      </span>
+                    )}
+                  </span>
+                  {search.trim() ? (
+                    <span className="ms-auto text-xs text-muted-foreground">
+                      ↵
+                    </span>
+                  ) : null}
+                </CommandItemPrimitive>
+              ) : null}
+            </CommandGroup>
+
+            {showAgentFallback && providerStatus === "unavailable" ? (
+              <div className="px-2 pb-1">
+                <div
+                  className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground"
+                  role="status"
+                >
+                  <span>{t("agentChat.setup.providerStatusUnavailable")}</span>
+                  <button
+                    type="button"
+                    className="shrink-0 font-medium text-foreground underline-offset-4 hover:underline"
+                    onClick={retryProviderStatus}
+                  >
+                    {t("agentChat.common.retry")}
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+      </CommandListPrimitive>
+    );
+    const list = (
+      <>
+        {!hasResults &&
+        !(search.trim() && hasSystemResults) &&
+        (emptyState != null || noMatchSuggestions != null) ? (
           <div
             role="status"
             aria-live="polite"
@@ -1088,148 +1289,8 @@ export function CommandMenu<TAppContext = unknown>({
           </div>
         ) : null}
 
-        {!activeAppPage && (
-          <>
-            {showSettingsRow && (
-              <>
-                {hasResults && <CommandSeparator />}
-                <div className="p-1">
-                  <CommandItemPrimitive
-                    className="min-h-8 cursor-pointer gap-2"
-                    disabled={initialSelection === "none" && !selectionEnabled}
-                    onSelect={handleOpenSettings}
-                  >
-                    <span>{settingsLabel}</span>
-                    <CommandShortcutPrimitive>
-                      {getSettingsShortcutHint(isApplePlatform())}
-                    </CommandShortcutPrimitive>
-                  </CommandItemPrimitive>
-                </div>
-              </>
-            )}
-
-            {showChangelogRow && (
-              <>
-                {(hasResults || showSettingsRow) && <CommandSeparator />}
-                <div className="p-1">
-                  <CommandItemPrimitive
-                    className="min-h-8 cursor-pointer gap-2"
-                    disabled={initialSelection === "none" && !selectionEnabled}
-                    onSelect={openChangelog}
-                  >
-                    <span>{changelogLabel}</span>
-                    {changelogUnseen && (
-                      <span
-                        className="ms-auto h-2 w-2 rounded-full bg-primary"
-                        aria-label="New updates available"
-                      />
-                    )}
-                  </CommandItemPrimitive>
-                </div>
-              </>
-            )}
-
-            {showAboutRow && (
-              <>
-                {(hasResults || showSettingsRow || showChangelogRow) && (
-                  <CommandSeparator />
-                )}
-                <div className="p-1">
-                  <CommandItemPrimitive
-                    className="min-h-8 cursor-pointer gap-2"
-                    disabled={initialSelection === "none" && !selectionEnabled}
-                    onSelect={openAbout}
-                  >
-                    <span>{aboutLabel}</span>
-                  </CommandItemPrimitive>
-                </div>
-              </>
-            )}
-
-            {showSignOutRow && (
-              <>
-                {(hasResults ||
-                  showSettingsRow ||
-                  showChangelogRow ||
-                  showAboutRow) && <CommandSeparator />}
-                <div className="p-1">
-                  <CommandItemPrimitive
-                    className="min-h-8 cursor-pointer gap-2"
-                    disabled={initialSelection === "none" && !selectionEnabled}
-                    onSelect={handleSignOut}
-                  >
-                    <span>{signOutLabel}</span>
-                  </CommandItemPrimitive>
-                </div>
-              </>
-            )}
-
-            {showAgentFallback && (
-              <>
-                {(hasResults ||
-                  showSettingsRow ||
-                  showChangelogRow ||
-                  showAboutRow ||
-                  showSignOutRow) && <CommandSeparator />}
-                <div className="p-1">
-                  {providerStatus === "unavailable" ? (
-                    <div
-                      className="mb-1 flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground"
-                      role="status"
-                    >
-                      <span>
-                        {t("agentChat.setup.providerStatusUnavailable")}
-                      </span>
-                      {providerStatus === "unavailable" ? (
-                        <button
-                          type="button"
-                          className="shrink-0 font-medium text-foreground underline-offset-4 hover:underline"
-                          onClick={retryProviderStatus}
-                        >
-                          {t("agentChat.common.retry")}
-                        </button>
-                      ) : null}
-                    </div>
-                  ) : null}
-                  <CommandItemPrimitive
-                    className={cn(
-                      "min-h-8 gap-2",
-                      chatReady
-                        ? "cursor-pointer"
-                        : "cursor-not-allowed opacity-50",
-                    )}
-                    disabled={
-                      !chatReady ||
-                      (initialSelection === "none" && !selectionEnabled)
-                    }
-                    onSelect={handleSubmitToAgent}
-                  >
-                    <span>
-                      {search.trim() ? (
-                        <>
-                          Ask AI:{" "}
-                          <span className="text-muted-foreground">
-                            "{search}"
-                          </span>
-                        </>
-                      ) : (
-                        <span className="text-muted-foreground">
-                          Ask AI anything...
-                        </span>
-                      )}
-                    </span>
-                    {search.trim() && (
-                      <span className="ms-auto text-xs text-muted-foreground">
-                        ↵
-                      </span>
-                    )}
-                  </CommandItemPrimitive>
-                </div>
-              </>
-            )}
-          </>
-        )}
-      </CommandListPrimitive>
+        {optionsList}
+      </>
     );
 
     if (!activeAppPage && appCommandGroups === undefined && !embeddedChatSlot) {
@@ -1291,14 +1352,17 @@ export function CommandMenu<TAppContext = unknown>({
               (event.ctrlKey && ["n", "j", "p", "k"].includes(event.key))
             ) {
               navigatedRef.current = true;
+              hoveredValueRef.current = null;
             }
           }}
           onPointerMoveCapture={(event) => {
-            if (
-              event.target instanceof Element &&
-              event.target.closest("[cmdk-item]")
-            ) {
+            const hoveredRow =
+              event.target instanceof Element
+                ? event.target.closest("[cmdk-item]")
+                : null;
+            if (hoveredRow) {
               navigatedRef.current = true;
+              hoveredValueRef.current = hoveredRow.getAttribute("data-value");
             }
             if (
               initialSelection === "none" &&
@@ -1366,8 +1430,13 @@ export function CommandMenu<TAppContext = unknown>({
               <FirstResultPromoter
                 enabled={open && commandMenuValue === undefined}
                 navigatedRef={navigatedRef}
+                containerRef={containerRef}
                 getFirstValue={getFirstCommandValue}
                 onPromote={setPromotedValue}
+              />
+              <SelectedRowScroller
+                containerRef={containerRef}
+                hoveredValueRef={hoveredValueRef}
               />
               {(appCommandGroups !== undefined ||
                 embeddedChatSlot ||
@@ -1390,7 +1459,10 @@ export function CommandMenu<TAppContext = unknown>({
                 leading={
                   inputAdornment != null ? (
                     <>
-                      <IconSearch className="me-2 h-4 w-4 shrink-0 opacity-50" />
+                      <IconSearch
+                        aria-hidden="true"
+                        className="me-2 h-4 w-4 shrink-0 opacity-50"
+                      />
                       {inputAdornment}
                     </>
                   ) : undefined
@@ -1405,7 +1477,7 @@ export function CommandMenu<TAppContext = unknown>({
                     enableSelection();
                   }
                 }}
-                placeholder={placeholder}
+                placeholder={activeAppPage?.placeholder ?? placeholder}
                 aria-label={inputLabel}
               />
 

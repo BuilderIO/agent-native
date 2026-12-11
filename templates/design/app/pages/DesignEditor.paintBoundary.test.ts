@@ -104,7 +104,7 @@ function assertBackdropBoundary(viewport: ts.JsxElement) {
   expect(values.get("willChange")).toBe("opacity");
   expect(values.get("isolation")).toBe("isolate");
   expect([...values.keys()].sort()).toEqual([
-    "--design-editor-canvas-bg",
+    "--surface-canvas",
     "isolation",
     "willChange",
   ]);
@@ -114,7 +114,7 @@ function assertBackdropBoundary(viewport: ts.JsxElement) {
       ts.isJsxAttribute(attribute) && attribute.name.getText() === "className",
   );
   expect(className?.getText()).toBe(
-    'className="relative min-w-0 flex-1 overflow-hidden bg-[var(--design-editor-canvas-bg)]"',
+    'className="relative min-w-0 flex-1 overflow-hidden bg-surface-canvas"',
   );
 }
 

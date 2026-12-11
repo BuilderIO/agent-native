@@ -13,6 +13,7 @@ export interface DesktopContentFilesFolder {
     databaseId?: string;
   };
   sourcePrefix?: string;
+  createdAt?: string;
   updatedAt?: string;
 }
 
@@ -49,6 +50,7 @@ export type DesktopContentFilesResult =
       sources?: Record<string, string>;
       revisions?: Record<string, DesktopContentFileRevision>;
       identities?: Record<string, string>;
+      skipped?: string[];
       controlResources?: Record<string, string>;
     }
   | {
@@ -57,7 +59,12 @@ export type DesktopContentFilesResult =
       canceled?: boolean;
       folder?: DesktopContentFilesFolder;
       folders?: DesktopContentFilesFolder[];
-      code?: "conflict" | "unavailable" | "invalid-request";
+      code?:
+        | "conflict"
+        | "unavailable"
+        | "invalid-request"
+        | "not-found"
+        | "denied";
       conflict?: DesktopContentFileConflict;
     };
 

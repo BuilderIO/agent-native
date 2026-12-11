@@ -281,6 +281,17 @@ export async function deleteAccessRequest(
   });
 }
 
+export async function deleteAccessRequestsForResource(
+  resourceType: string,
+  resourceId: string,
+): Promise<void> {
+  await ensureTable();
+  await getDbExec().execute({
+    sql: "DELETE FROM resource_access_requests WHERE resource_type = ? AND resource_id = ?",
+    args: [resourceType, resourceId],
+  });
+}
+
 export async function recordAccessRequestDelivery(
   id: string,
   generation: number,

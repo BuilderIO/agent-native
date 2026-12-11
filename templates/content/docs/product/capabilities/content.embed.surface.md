@@ -14,6 +14,7 @@ related_features:
   [
     "content.feature.work-on-content-inside-another-application",
     "content.feature.build-living-dashboards",
+    "content.feature.use-content-from-chatgpt",
   ]
 roadmap_boundary: "feature"
 acceptance_summary: "A stable mount contract renders a selected canonical Content surface responsively and routes its allowed interactions through shared Actions, current access, history, and application state without cloning the object."
@@ -30,7 +31,7 @@ evidence:
     "packages/core/src/mcp/embed-app.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-10-12"
+last_reviewed: "2026-12-01"
 ---
 
 # Embedded Content surface
@@ -66,7 +67,7 @@ Given a host requests a surface mode that is not supported by the mount contract
 
 ## Current evidence
 
-The ChatGPT widget now opens an editable canonical Content document through scoped reads and artifact-bound writes, with the app's document layout and controls (#6856, #6909, #6913, #6918, #6923, #6945, #7149, #7257, #7317). This is `in_progress`: a general Page/View mount lifecycle, cross-host state, responsive and concurrent-update parity, and real-host proof remain open.
+The ChatGPT widget opens an editable canonical Content document through scoped reads and artifact-bound writes, with the app's document layout and controls, and read-only widgets skip the Property read. Content app views also open in Claude's side panel, and each embed session is scoped to its embed. This is `in_progress`: a general Page and View mount lifecycle, cross-host state, responsive and concurrent-update parity, and real-host proof remain open.
 
 ## Proof plan
 

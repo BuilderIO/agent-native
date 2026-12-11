@@ -250,6 +250,25 @@ describe("readBuilderGitBundle", () => {
     ]);
   });
 
+  it("reads the whole repo in root mode and reports oversize files as skipped", async () => {
+    const { sha, bundle } = await fixture({
+      "src/index.ts": "export {};\n",
+      "big.txt": "x".repeat(130 * 1024),
+    });
+
+    const result = await readBuilderGitBundle({
+      bundle,
+      commitSha: sha,
+      appPath: ".",
+    });
+
+    expect(result.files.map((file) => file.path)).toEqual(["src/index.ts"]);
+    expect(result.skipped).toEqual([{ path: "big.txt", reason: "too_large" }]);
+    await expect(
+      readBuilderGitBundle({ bundle, commitSha: sha, appPath: "apps/example" }),
+    ).rejects.toMatchObject({ code: "target_missing" });
+  });
+
   it("reads a multi-file pack only once after indexing", async () => {
     const files = Object.fromEntries(
       Array.from({ length: 12 }, (_, index) => [

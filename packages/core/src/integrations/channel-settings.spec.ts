@@ -17,6 +17,7 @@ const isUnreadable = (args: { key: string; scope: string; scopeId: string }) =>
   unreadable.has(args.key) ||
   unreadable.has(`${args.scope}:${args.scopeId}:${args.key}`);
 const roleRef = vi.hoisted(() => ({ role: "owner" as string | null }));
+const trustedRuntimeRef = vi.hoisted(() => ({ value: true }));
 const readErrorRef = vi.hoisted(() => ({ error: null as Error | null }));
 const { AppSecretDecryptionError, CredentialStoreUnavailableError } =
   vi.hoisted(() => ({
@@ -120,6 +121,7 @@ vi.mock("../server/personal-provider-key-policy.js", () => ({
 
 vi.mock("../server/credential-provider.js", () => ({
   CredentialStoreUnavailableError,
+  isTrustedSelfHostedRuntime: () => trustedRuntimeRef.value,
   prefetchSecrets: (keys: readonly string[]) => prefetchSecretsMock(keys),
   resolveSecretDetailed: async (key: string) => {
     if (readErrorRef.error) throw readErrorRef.error;
@@ -220,6 +222,13 @@ function fakeAdapter(platform: string, keys: EnvKeyConfig[]): PlatformAdapter {
     platform,
     label: platform === "telegram" ? "Telegram" : "Google Docs",
     getRequiredEnvKeys: () => keys,
+    validateCredential: (key: string, value: string) => {
+      if (key === "TELEGRAM_WEBHOOK_SECRET") {
+        if (!/^[A-Za-z0-9_-]{1,256}$/.test(value)) {
+          return "Telegram webhook secret must be 1–256 characters and contain only letters, digits, '_' and '-'. Generate one with 'openssl rand -hex 32'.";
+        }
+      }
+    },
     getStatus: async () => ({
       platform,
       label: platform === "telegram" ? "Telegram" : "Google Docs",
@@ -272,6 +281,7 @@ describe("channel settings", () => {
     prefetchSecretsMock.mockReset().mockResolvedValue(undefined);
     readErrorRef.error = null;
     roleRef.role = "owner";
+    trustedRuntimeRef.value = true;
     mounted = {
       adapters: [
         fakeAdapter("telegram", TELEGRAM_KEYS),
@@ -664,6 +674,22 @@ describe("channel settings", () => {
     ).toBe("fake-bot-token");
   });
 
+  it("refuses a caller with no organization on a hosted deployment", async () => {
+    trustedRuntimeRef.value = false;
+    await expect(
+      saveMessagingChannelCredentials({ ...OWNER, orgId: null }, "telegram", {
+        TELEGRAM_BOT_TOKEN: "fake-bot-token",
+      }),
+    ).rejects.toMatchObject({ statusCode: 403, errorCode: "forbidden" });
+    await expect(
+      setMessagingChannelEnabled({ ...OWNER, orgId: null }, "telegram", true),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    expect(mounted.setEnabled).not.toHaveBeenCalled();
+    expect(
+      store.get("workspace:solo:owner@example.com:TELEGRAM_BOT_TOKEN"),
+    ).toBeUndefined();
+  });
+
   it("refuses members, unknown keys, and deployment-only keys", async () => {
     await expect(
       saveMessagingChannelCredentials(OWNER, "telegram", {
@@ -680,6 +706,15 @@ describe("channel settings", () => {
         TELEGRAM_BOT_TOKEN: "   ",
       }),
     ).rejects.toMatchObject({ errorCode: "invalid_channel_credentials" });
+    await expect(
+      saveMessagingChannelCredentials(OWNER, "telegram", {
+        TELEGRAM_WEBHOOK_SECRET: "invalid<secret>,",
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "invalid_channel_credentials",
+      message:
+        "Telegram webhook secret must be 1–256 characters and contain only letters, digits, '_' and '-'. Generate one with 'openssl rand -hex 32'.",
+    });
 
     roleRef.role = "member";
     await expect(
@@ -916,14 +951,57 @@ describe("channel settings", () => {
 
     mounted.registerWebhook.mockResolvedValueOnce({
       ok: false,
-      statusCode: 502,
+      statusCode: 422,
       error: "Telegram setWebhook failed: Unauthorized",
     });
     await expect(
       registerMessagingChannelWebhook(OWNER, "telegram"),
     ).rejects.toMatchObject({
-      statusCode: 502,
+      statusCode: 422,
       message: "Telegram setWebhook failed: Unauthorized",
+    });
+
+    mounted.registerWebhook.mockResolvedValueOnce({
+      ok: false,
+      statusCode: 424,
+      error: "Telegram setWebhook failed: HTTP 502",
+      upstreamStatus: 502,
+    });
+    await expect(
+      registerMessagingChannelWebhook(OWNER, "telegram"),
+    ).rejects.toMatchObject({
+      statusCode: 424,
+      message: "Telegram setWebhook failed: HTTP 502",
+      details: { upstreamStatus: 502 },
+    });
+
+    mounted.registerWebhook.mockResolvedValueOnce({
+      ok: false,
+      statusCode: 429,
+      error: "Telegram setWebhook failed: Too Many Requests: retry after 30",
+      upstreamStatus: 429,
+      retryAfterSeconds: 30,
+    });
+    await expect(
+      registerMessagingChannelWebhook(OWNER, "telegram"),
+    ).rejects.toMatchObject({
+      statusCode: 429,
+      message: "Telegram setWebhook failed: Too Many Requests: retry after 30",
+      details: { upstreamStatus: 429, retryAfterSeconds: 30 },
+    });
+
+    mounted.registerWebhook.mockResolvedValueOnce({
+      ok: false,
+      statusCode: 424,
+      error: "Telegram setWebhook failed: HTTP 408",
+      upstreamStatus: 408,
+    });
+    await expect(
+      registerMessagingChannelWebhook(OWNER, "telegram"),
+    ).rejects.toMatchObject({
+      statusCode: 424,
+      message: "Telegram setWebhook failed: HTTP 408",
+      details: { upstreamStatus: 408 },
     });
   });
 

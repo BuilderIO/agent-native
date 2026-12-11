@@ -255,19 +255,14 @@ it("uses an accurate translated refusal for the UI", () => {
   );
 });
 
-it.each(["copy-label", "label", "mixed", "copy", "main", "lower-bound-only"])(
+// oracle-change: Delete no longer has a lower-bound-only edit scope, so that case was removed
+it.each(["copy-label", "label", "mixed", "copy", "main"])(
   "routes Delete safely: %s",
   (selection) => {
     let content =
       main + instance + '<div data-agent-native-node-id="outside">Other</div>';
     const projection = buildCodeLayerProjection(content, { source });
-    const lowerBoundOnly = selection === "lower-bound-only";
-    const ids =
-      selection === "mixed"
-        ? ["copy-label", "outside"]
-        : lowerBoundOnly
-          ? ["copy-label"]
-          : [selection];
+    const ids = selection === "mixed" ? ["copy-label", "outside"] : [selection];
     const nodes = projection.nodes.filter((node) =>
       ids.includes(node.dataAttributes["data-agent-native-node-id"]!),
     );
@@ -315,10 +310,6 @@ it.each(["copy-label", "label", "mixed", "copy", "main", "lower-bound-only"])(
       files: [{ id: "copy-file" }],
       activeCanvasSourceType: "inline",
       canEditDesign: true,
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: {
-        current: lowerBoundOnly ? 1200 : undefined,
-      },
       applyLinkedComponentEdit,
       applyFileContentUpdate,
       applyLocalContentUpdate,
@@ -334,18 +325,12 @@ it.each(["copy-label", "label", "mixed", "copy", "main", "lower-bound-only"])(
       selectedLayerIdsState: nodes.map((node) => node.id),
       selectedElement: null,
       liveScreenSnapshotsById: {},
-      previousMotionFileIdRef: { current: null },
-      pruneMotionTracksByNodeId: vi.fn(),
       undoManagerRef: { current: null },
-      responsiveEditScopeRef: {
-        current: lowerBoundOnly ? "only" : "cascade-smaller",
-      },
       viewModeRef: { current: "single" },
       setSelectedElement: vi.fn(),
       setSelectedLayerIdsState: vi.fn(),
       setOverviewSelectedScreenIds: vi.fn(),
       deleteRuntimeElement: vi.fn(),
-      syncLiveScreenSnapshotPreview: vi.fn(),
       updateLiveScreenSnapshotContent: vi.fn(),
       recordPendingLiveStructureEdit: vi.fn(),
       t,
@@ -390,9 +375,7 @@ it.each(["copy-label", "label", "mixed", "copy", "main", "lower-bound-only"])(
       expect(applyLocalContentUpdate).not.toHaveBeenCalled();
       expect(applyFileContentUpdate).not.toHaveBeenCalled();
       expect(t).toHaveBeenCalledWith(
-        lowerBoundOnly
-          ? "designEditor.componentInstances.linkedEditScopeUnsupported"
-          : "designEditor.componentInstances.linkedStructureUnsupported",
+        "designEditor.componentInstances.linkedStructureUnsupported",
       );
     }
   },

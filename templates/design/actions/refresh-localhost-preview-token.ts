@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { resolveLocalhostConnectionScope } from "../server/lib/localhost-connection.js";
+import { assertVisualEditCapabilityConnections } from "../server/lib/visual-edit-capability.js";
 import { isLocalVisualEditPrincipal } from "../shared/local-visual-edit-principal.js";
 import { designConnectionIdsFromData } from "../shared/source-mode.js";
 import {
@@ -42,6 +43,7 @@ export default defineAction({
   requiresAuth: false,
   http: { method: "GET" },
   capabilityScopes: ["visual-edit"],
+  mcpTool: false,
   run: async ({ designId, connectionId, connectionIds, publicVisualEdit }) => {
     const access = await assertAccess("design", designId, "viewer");
     const designData = (access.resource as { data?: unknown }).data;
@@ -116,6 +118,7 @@ export default defineAction({
         ),
       };
     }
+    await assertVisualEditCapabilityConnections(requestedConnectionIds);
     const connectionScope = await resolveLocalhostConnectionScope({ designId });
     const { ownerEmail, orgId } = connectionScope;
     const connections = await getDb()

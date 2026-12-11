@@ -47,6 +47,7 @@ export interface EngineTool {
   };
   providerOptions?: Record<string, unknown>;
   eagerInputStreaming?: boolean;
+  deferLoading?: boolean;
 }
 
 export interface EngineTextPart {
@@ -100,6 +101,7 @@ export interface EngineToolResultPart {
   /** With `outcome`: what its event recorded left it unknown. */
   unknownCause?: UnknownWriteCause;
   images?: EngineToolResultImagePart[];
+  toolReferences?: string[];
   omitFromPersistedHistory?: true;
 }
 
@@ -172,14 +174,17 @@ export type EngineEvent =
         | "tool_use"
         | "max_tokens"
         | "stop_sequence"
+        | "refusal"
         | "error";
       error?: string;
       errorCode?: string;
+      provider?: string;
       upgradeUrl?: string;
       statusCode?: number;
       providerRetryable?: boolean;
       requestId?: string;
       contextOverflow?: boolean;
+      attachmentRejection?: boolean;
       requestShape?: EngineRequestShape;
       retryAfterMs?: number;
     };
@@ -189,6 +194,10 @@ export interface EngineRequestShape {
   payloadBytes: number;
   toolCount: number;
   messageCount: number;
+  toolBytes?: number;
+  systemBytes?: number;
+  maxOutputTokens?: number;
+  reasoningEffort?: ReasoningEffort | null;
 }
 
 export interface EngineCapabilities {
@@ -214,6 +223,7 @@ export interface EngineStreamOptions {
   messages: EngineMessage[];
   tools: EngineTool[];
   abortSignal: AbortSignal;
+  privateContent?: boolean;
   maxOutputTokens?: number;
   temperature?: number;
   reasoningEffort?: ReasoningEffort;
@@ -252,7 +262,9 @@ export interface AgentEngine {
   readonly supportedModels: readonly string[];
   readonly acceptsCustomModels?: boolean;
   readonly preserveCustomModels?: boolean;
+  readonly keepsUnlistedModels?: boolean;
   readonly capabilities: EngineCapabilities;
+  readonly supportsPrivateContent?: boolean;
 
   stream(opts: EngineStreamOptions): AsyncIterable<EngineEvent>;
 }

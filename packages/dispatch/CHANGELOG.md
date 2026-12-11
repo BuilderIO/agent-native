@@ -1,5 +1,598 @@
 # @agent-native/dispatch
 
+## 0.43.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.241.1
+  - @agent-native/design-system@0.241.1
+  - @agent-native/toolkit@0.241.1
+
+## 0.43.14
+
+### Patch Changes
+
+- e5e0dee: Return a conflict response when the workspace organization domain is unavailable.
+- 2d97711: Show a retry when Messaging setup cannot load, and offer Add to Slack when saved Slack app credentials are ready for a workspace installation.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [7b3baa8]
+- Updated dependencies [cb86b70]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [4ca645e]
+- Updated dependencies [7b3baa8]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [d680a08]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [dd6b083]
+- Updated dependencies [dd6b083]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [760efbd]
+- Updated dependencies [9357270]
+- Updated dependencies [d77cee5]
+- Updated dependencies [9357270]
+- Updated dependencies
+- Updated dependencies [0f0a321]
+- Updated dependencies [9357270]
+- Updated dependencies [e5f4ea0]
+- Updated dependencies [d77cee5]
+- Updated dependencies [e376052]
+- Updated dependencies [9357270]
+- Updated dependencies [49cb6a1]
+- Updated dependencies [10fc029]
+- Updated dependencies [1402ffa]
+- Updated dependencies [7d49bf4]
+- Updated dependencies [9357270]
+  - @agent-native/toolkit@0.241.0
+  - @agent-native/design-system@0.241.0
+  - @agent-native/agentkit@0.241.0
+
+## 0.43.13
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8381a40]
+- Updated dependencies
+- Updated dependencies [b306e46]
+  - @agent-native/toolkit@0.240.2
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/design-system@0.240.2
+
+## 0.43.12
+
+### Patch Changes
+
+- 2851d06: Open workspace apps at their own address from `/apps/<id>` in a normal browser tab instead of embedding them inside Dispatch.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [26dabb9]
+- Updated dependencies [3c67906]
+- Updated dependencies [34a6dc7]
+- Updated dependencies
+  - @agent-native/toolkit@0.240.1
+  - @agent-native/agentkit@0.240.1
+  - @agent-native/design-system@0.240.1
+
+## 0.43.11
+
+### Patch Changes
+
+- 49d6f5f: Label every app Alpha except Clips and Design, in app headers, sign-in pages and Dispatch app lists.
+- 339a394: Dispatch now lists a deployment's apps for people outside the organization that first set them up. Each app's access record belongs to that first organization, so the sharing lookup alone hid every app from everyone else, while the apps themselves let them in. When the sharing lookup denies an app whose record belongs to another organization, Dispatch now decides from the same access rows the app's own check reads, so its app list, and the apps its MCP server reaches, match what each person can open. The first organization's owner and creator aren't shown on those entries, and its switch that turns an app off for itself no longer hides the app from other organizations.
+
+  `checkWorkspaceAppAccessFromRows` (from `@agent-native/core/org`) decides access to a workspace app from the deployment's own app, member and share rows, as `checkWorkspaceAppAccess` does, without asking a hosted directory and without registering or claiming an app.
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [498421d]
+- Updated dependencies [49d6f5f]
+- Updated dependencies [f9abd2d]
+- Updated dependencies [498f623]
+- Updated dependencies [cdd4309]
+- Updated dependencies
+- Updated dependencies [768e8bd]
+- Updated dependencies [cdd4309]
+  - @agent-native/toolkit@0.240.0
+  - @agent-native/design-system@0.240.0
+  - @agent-native/agentkit@0.240.0
+
+## 0.43.10
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [4c80c18]
+- Updated dependencies [9cddece]
+- Updated dependencies
+- Updated dependencies [9cddece]
+  - @agent-native/design-system@0.239.0
+  - @agent-native/toolkit@0.239.0
+  - @agent-native/agentkit@0.239.0
+
+## 0.43.9
+
+### Patch Changes
+
+- 435c556: The chat-first shell's account menu now lists the app's utility links, such as the desktop app download, like the standard shell does.
+- 11352a0: Let a Dispatch app list app-owned downloads in its account menu through `extensions.utilityLinks`.
+- 2a6115e: Let a chat host shape @ mentions without changing the default for other apps. `AgentChatHome` and the agent panel take `composerMentionItems`, `composerIncludeDefaultMentionSearch` and `composerMentionPopoverOptions` (host sections first, a row cap per section, move / tag / close key hints, a fixed width, `matchItems` to rank the host's items for a query, and `hideDefaultItem` to drop default-search items the host already lists); `renderMentionMedia` draws mention icons in the popover, composer chips and sent messages; and `userMessageMentionPlacement: "above"` moves a sent message's mentions into a chip row above its text, with `renderUserMessageMentions` to replace that row. Chat titles leave out app tags (`@[Name|app:<id>]`), or use the app names when a message is only tags. Dispatch uses these to tag apps with @: Apps is the first @ section, ranked by names starting with the query and then names holding its letters in order, tagged apps and the apps the reply used show as chips on the sent message, the first tagged app becomes the chat's icon, and the agent reads a tag as the user referring to that app.
+
+  The @ and / popovers pick their side once when they open, from their max height (above the composer when it fits, else below it), so results arriving while open no longer flip them across the composer. With a fixed `width`, the @ popover starts at the @ character, clamped to the viewport. Dispatch hides a Connected Agents row when the same app is already in the Apps list.
+
+- 2a6115e: Add `useChatTitleGenerations` to `@agent-native/core/client/agent-chat`: the chats this page is asking the AI to name, and each generated title for a few seconds after it arrives, so a chat list can show a naming state and the new title before its next refresh. Chat-first Dispatch uses it: a new chat reads "New chat" in the faint color with a soft shimmer, in the sidebar and the chat header, until its title fades in (no shimmer with reduced motion). The chat header shows the chat's title as the sidebar does and gains New chat just before Close chat, which starts a new chat in place and keeps the open app; a chat started beside an app shows that app as its icon from the first message.
+- 2a6115e: Add the shared pieces for the Dispatch MVP shell: `AppMark` (an app's tinted tile in five sizes), `buildAppGroups` (Pinned, workspace and Agent-Native hosted groups with empty reasons, one source for every surface), and `useChatAppMarks` / `recordChatAppMark` for the app a chat shows as its icon. `dispatch.css` gains `bg-dispatch-hover`-style utilities for the new theme tokens and a `.dispatch-shell` scope with 13px base type and 1.25 icon strokes.
+
+  Chat-first Dispatch gets its own sidebar: a search field that filters chats and apps, Chats and Apps sections that fold, chat rows with each chat's app mark, run and unread state and a right-click menu (pin, rename, copy, watch, archive, delete), app groups with pins, and a 56px rail when collapsed.
+
+- 9e998e5: Show notifications in a Notifications row in the Dispatch sidebar, and archive dismissed notifications through a new `archive-notification` action (also available to the agent) instead of deleting them. `NotificationsBell` now shows its text in the reader's language, which changes its English empty state to "No notifications yet." and its accessible name to "Notifications, N unread", and accepts `variant="sidebar"`, `collapsed` and `side`.
+- 557f003: Dispatch sidebar matches the MVP prototype more closely: back and forward buttons beside the collapse button, a Cmd/Ctrl+K chip on the search field (the shortcut focuses the search), no extra icons on the Chats and Apps headers, and Integrations, Automations and Admin reached from Settings instead of the footer.
+- Release all public npm packages with a patch version bump.
+- 92d46f0: Preserve and validate credential issue time across first-party deployment-secret delegation, and enforce OAuth write scopes in Dispatch.
+- 768ed20: Show recovery states for failed Dispatch loads, identify the workspace profile being edited, and roll back app pins when saving fails.
+- Updated dependencies [30e742c]
+- Updated dependencies [156aafa]
+- Updated dependencies [521bee0]
+- Updated dependencies [156aafa]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [015a56d]
+- Updated dependencies [98823be]
+- Updated dependencies [21437af]
+- Updated dependencies [d30a932]
+- Updated dependencies [156aafa]
+- Updated dependencies [6396072]
+- Updated dependencies [b9fefec]
+- Updated dependencies [8af2e00]
+- Updated dependencies [156aafa]
+- Updated dependencies [91210e2]
+- Updated dependencies [9f8c305]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [861a448]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [7109f51]
+- Updated dependencies [2031cbc]
+- Updated dependencies [4729740]
+- Updated dependencies [4aca7ce]
+- Updated dependencies [36f3c53]
+- Updated dependencies [a6a7286]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [bb0799b]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [2a6115e]
+- Updated dependencies [2a6115e]
+- Updated dependencies [9e998e5]
+- Updated dependencies [4729740]
+- Updated dependencies [4729740]
+- Updated dependencies [6396072]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [3b409d4]
+- Updated dependencies [85badcb]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [63781fc]
+- Updated dependencies [e3462f8]
+- Updated dependencies [c85553a]
+- Updated dependencies [156aafa]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies
+- Updated dependencies [864c2f0]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [76b2b6b]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [22fbd60]
+- Updated dependencies [156aafa]
+- Updated dependencies [4729740]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [72fa7bb]
+- Updated dependencies [156aafa]
+- Updated dependencies [36f3c53]
+- Updated dependencies [1a1d7a4]
+- Updated dependencies [36f3c53]
+- Updated dependencies [f248dca]
+- Updated dependencies [ecef7f0]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [efac2b4]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [e2b2b67]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [a367a63]
+- Updated dependencies [156aafa]
+  - @agent-native/toolkit@0.238.0
+  - @agent-native/design-system@0.238.0
+  - @agent-native/agentkit@0.238.0
+
+## 0.43.8
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 2452408: Workspace app links now resolve correctly on every deploy shape. The registry `url` is always the app's own address (never a Dispatch page), and one resolver (`@agent-native/core/shared/workspace-links`) builds app, MCP and Dispatch links from it. On a hosted workspace, Settings › Apps › Browse apps and the org switcher open the right page instead of `/dispatch/apps/dispatch/apps`, and org switcher app links open the app directly.
+- Updated dependencies [c003319]
+- Updated dependencies
+- Updated dependencies [2452408]
+  - @agent-native/toolkit@0.237.2
+  - @agent-native/agentkit@0.237.2
+
+## 0.43.7
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [b3da817]
+- Updated dependencies
+  - @agent-native/toolkit@0.237.1
+  - @agent-native/agentkit@0.237.1
+
+## 0.43.6
+
+### Patch Changes
+
+- cb47fca: Guide workspace app builders to scope user data and safely manage synthetic samples in the shared database.
+- Release all public npm packages with a patch version bump.
+- 28528c9: A Slack bot token that comes from the server's environment, on a deployment that isn't a trusted self-hosted one, now counts as shared. When Slack rejects a shared token, the Slack status no longer counts it as this workspace's: the channel isn't configured unless a managed Slack workspace is connected, `details.botTokenShared` is set, and the error says the server's token was rejected and how to connect instead. Dispatch's Messaging page then shows the ordinary unfinished setup ("Not configured", "Finish setup to connect") instead of "Token rejected" and advice to reinstall an app the workspace never installed, and the legacy token row shows the token as not set. The note points to Add to Slack, since a hosted deployment verifies inbound Slack messages with its owner's credentials. The panel also rereads the channel status after a managed Slack workspace is tested or disconnected, so it no longer shows "Connected" for a workspace it just disconnected. "Connected" now needs the channel both enabled and configured, so a channel enabled for the whole deployment without credentials that work here no longer shows "Connected" or "Messages are flowing".
+- Updated dependencies [146f471]
+- Updated dependencies [9cfb56a]
+- Updated dependencies [c78129f]
+- Updated dependencies [c770674]
+- Updated dependencies [6ad3f7a]
+- Updated dependencies [ea5b112]
+- Updated dependencies [a026ff7]
+- Updated dependencies
+- Updated dependencies [b36a38c]
+- Updated dependencies [0de29d0]
+- Updated dependencies [45c40e2]
+- Updated dependencies [4465d33]
+- Updated dependencies [532732b]
+- Updated dependencies [2214716]
+- Updated dependencies [24227f2]
+  - @agent-native/toolkit@0.237.0
+  - @agent-native/agentkit@0.237.0
+
+## 0.43.5
+
+### Patch Changes
+
+- c874ba0: Ensure Dispatch's "Open in new tab" always opens the standalone app URL (never Dispatch's `/apps/<id>` iframe host), add "Open in new tab" to the sidebar app context menu, and auto-detect iframes and embedded desktop/chat browsers (Electron, T3 Code, ChatGPT/Codex, Claude Desktop, Cursor, Windsurf, Tauri) so opening an app navigates directly to the standalone app at its root URL instead of loading inside Dispatch's iframe.
+- Release all public npm packages with a patch version bump.
+- d92bb25: Slack's channel status now asks Slack whether the saved bot token still works. It asks at most once every five minutes per token, or 30 seconds after a check that couldn't reach Slack. When Slack refuses the token (`invalid_auth`, `token_revoked`, `token_expired` or `account_inactive`), the status reports the token as rejected with Slack's reason. Dispatch's Messaging page then shows "Token rejected" with what to do, instead of "Connected" and "Messages are flowing". When a managed Slack workspace is connected, its status stands and only the legacy token row shows "Rejected".
+- 6599a26: Let Dispatch issue and securely deliver revocable app grants for Google services behind the Cross-app Google access Lab.
+- Updated dependencies [1094e57]
+- Updated dependencies [4916392]
+- Updated dependencies [6c84762]
+- Updated dependencies [d1b2511]
+- Updated dependencies [086321b]
+- Updated dependencies [c874ba0]
+- Updated dependencies [f8ad67d]
+- Updated dependencies [3812bcb]
+- Updated dependencies [a1af52d]
+- Updated dependencies [21d839a]
+- Updated dependencies
+- Updated dependencies [040332c]
+- Updated dependencies [d6190e4]
+- Updated dependencies [0d32852]
+- Updated dependencies [004a270]
+- Updated dependencies [b1e9f0e]
+  - @agent-native/toolkit@0.236.0
+  - @agent-native/agentkit@0.236.0
+
+## 0.43.4
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+- Updated dependencies [409e04a]
+- Updated dependencies
+- Updated dependencies [d70dc40]
+- Updated dependencies [1f5e3fe]
+- Updated dependencies [52757ad]
+  - @agent-native/toolkit@0.235.1
+  - @agent-native/agentkit@0.235.1
+
+## 0.43.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8959acb]
+- Updated dependencies [3cf91b8]
+- Updated dependencies [6409765]
+- Updated dependencies [3b2114d]
+- Updated dependencies
+- Updated dependencies [415f03e]
+- Updated dependencies [a37f935]
+- Updated dependencies [4827e48]
+- Updated dependencies [4827e48]
+- Updated dependencies [4827e48]
+- Updated dependencies [0a08ec4]
+- Updated dependencies [3e81b56]
+  - @agent-native/toolkit@0.235.0
+  - @agent-native/agentkit@0.235.0
+
+## 0.43.2
+
+### Patch Changes
+
+- 4a34f01: The `an` skill now describes when a live app view helps, carries the user's selection into follow-ups, updates the same view after a change and reads back what was saved. Dispatch's MCP server serves the skill through the MCP Skills extension, so hosts that support Skills over MCP get it with the connector.
+- f3976d7: Starting an app branch for an email Builder does not recognize now retries with the connected account's user id whatever status Builder answers with. When there is no account to fall back to, the failure says the email is not a member of the connected Builder space instead of calling it temporary.
+- feadc42: An app pane in ChatGPT now tells the host it is ready as soon as ChatGPT's bridge is read, instead of after a five second wait for the host handshake, so the pane stays open. The open-app tool description now asks the model to open the pane for show, open, draft, chart, calendar, and dashboard requests.
+- 969463c: Hosted apps on the Dispatch chat home open in place and no longer show an external-link arrow on the Open button.
+- Release all public npm packages with a patch version bump.
+- 7f630e8: Rewrite Dispatch and core cross-app MCP tool descriptions as neutral, factual capability descriptions so hosts like ChatGPT do not flag prescriptive cross-tool instructions as suspicious.
+- ccf8c31: Restore the last app pane after a reload when its saved state is valid. The pane read no longer gets dropped when the first mount is discarded, and a saved pane that is malformed is reported as unreadable instead of being treated as never saved.
+- 11f193e: Route requests about GitHub issues and pull requests to Tasks even when they mention messages, while email and inbox requests still go to Mail.
+- 343d243: Fix email change in multi-app workspaces: Dispatch's identity policies now ship in core, so any app sharing the database can rekey. Workspace apps no longer answer 503 `org-domain-missing` for an org without an allowed domain; the registry token names the org by id instead. Add `setupDispatch({ hostedCatalog: false })` to hide Builder-hosted apps from Dispatch lists.
+- aecb9db: Show suggested actions as a labeled summary, and open the existing target instead of failing when it already exists.
+- Updated dependencies [0f7bf06]
+- Updated dependencies [e466d90]
+- Updated dependencies
+- Updated dependencies [459726e]
+- Updated dependencies [0315ffa]
+- Updated dependencies [124141d]
+- Updated dependencies [4ad86d5]
+- Updated dependencies [f037abc]
+- Updated dependencies [971ad70]
+- Updated dependencies [631ee7c]
+  - @agent-native/toolkit@0.234.0
+  - @agent-native/agentkit@0.234.0
+
+## 0.43.1
+
+### Patch Changes
+
+- 969523d: Show readable suggested action details and open an existing workspace app when creation finds it.
+- 88e0754: Take the sidebar toggle from the visible workspace app after another app was kept alive, so a retained app's hidden frame no longer shadows the one on screen.
+- 7188162: Make an embedded app's chat rail on `/dispatch/apps/:appId` send the app frame's own browser tab id instead of Dispatch's, so asking the app chat to open something navigates the app frame instead of bouncing Dispatch to its overview.
+- f3ff142: Fix workspace app chat session routing for cross-origin mounted apps.
+- 98cd62f: Use a caller's scoped remote MCP OAuth connection for app actions and provide an authorization link when a target requires a connection.
+- 6cd1113: Allow embedded workspace apps and browser pages to request fullscreen.
+- df6374d: Route email and message requests to Mail before matching service pointers, while routing GitHub issues and pull requests to Tasks.
+- Release all public npm packages with a patch version bump.
+- b1197d4: Fix A2A browser tab and viewport mode propagation, add turn-scoped foreground viewport lock and early open_app pane commit, upgrade AppCapabilityManifest to v2 with route template validation, and add rendered screen verification receipts.
+- Updated dependencies [6f4b56e]
+- Updated dependencies [a57a58f]
+- Updated dependencies [c71955a]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [7c866e8]
+- Updated dependencies [6f84c01]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [c541b37]
+- Updated dependencies
+- Updated dependencies [a57a58f]
+- Updated dependencies [c3bcccd]
+- Updated dependencies [bb20dd7]
+- Updated dependencies [2a7cf8c]
+- Updated dependencies [4b68858]
+- Updated dependencies [b755252]
+- Updated dependencies [87dfdb6]
+- Updated dependencies [a57a58f]
+  - @agent-native/toolkit@0.233.0
+  - @agent-native/agentkit@0.233.0
+
+## 0.43.0
+
+### Minor Changes
+
+- f76439b: Add saved pointers: remember-pointer stores a name for an object in a workspace app (for example "todo list" for a doc), resolve-pointer looks one up over MCP, and route-app-intent opens a matching pointer's object before it asks the model. The route-app-intent cache key moves to v2 because pointers are now part of its input.
+
+### Patch Changes
+
+- 3a066b3: Open the app pane for a new chat's first message as soon as the send names its thread, instead of waiting for the chat URL to settle. The routed app now appears at route latency rather than after the chat route's loader returns.
+- 8ed972b: Skip restoring a previous session's saved app pane on a new chat so routed prompts do not flash an old app before opening the routed pane.
+- b578994: Chat-first Dispatch asks its app route which app a sent message is about while the agent's turn starts, and opens that app's pane as soon as the route answers instead of waiting for the agent to open it. It starts the app's embed session right away. If the agent then opens the same app, that pane moves to the agent's page; if it opens a different app, that app replaces it. Nothing opens for a chat-only, failed, unconfigured or late answer. Nothing opens either when the answer arrives after a newer message, after a send was rejected, after the agent or the person changed the pane, or after the person left that chat. `@agent-native/core/client/agent-chat` exports `reportAgentChatComposerSubmit`, `withdrawAgentChatComposerSubmit`, `subscribeAgentChatComposerSubmit` and `agentChatPreviousTurnText`; the toolkit chat reports each visible send through them.
+- 205f078: Open apps connected from another workspace beside the chat, the same way first-party hosted apps open.
+- 6454dfb: Keep requests about the current app's data in context when choosing a workspace app, including when a saved pointer matches another app.
+- 563035a: A Dispatch app action that the app refuses before running (invalid parameters, an action the app doesn't have, a call that was never sent) now reports that nothing was changed, instead of "write outcome may be unknown". One mistyped call no longer stops the rest of the turn's app actions, reads included, in every app.
+- 1faef32: Dispatch now shows the app beside the chat when the agent works in it. An app opened beside a chat is visible instead of sitting in a hidden panel, the panel keeps its width when the width utility is missing, an open requested before a new chat has an id is kept until it has one, and delegating to an app's agent opens that app. The agent is told to open the screen for show and open requests and to send follow-ups on an open app to that app's own agent.
+- 7279520: Expose enabled direct app action tools in the Dispatch MCP connector catalog.
+- 032c910: A saved Dream memory proposal is now marked applied and audited even when copying it to the shared memory directory falls behind; the delay is reported afterwards.
+- 505f39c: Include verified first-party MCP claims when minting document embed sessions for canonical and SSO-registered workspace targets.
+- baf0f51: `open_app` takes an `intent` in the user's words and picks the app itself when `app` is not given. An explicit `app` still wins, and a request that routes to no app returns a clear error instead of opening anything.
+- 4163448: Require confident chat-first routing and disambiguate workspace apps by installation identity.
+- b2299d0: Dispatch now prefers the workspace app that owns a domain over a connected third-party tool for the same domain, sends requests to create or draft something to the owning app's agent so the item opens beside the chat as an unsaved draft, and opens its own screens with navigate before summarizing them.
+- b2299d0: An app opened beside a Dispatch chat now fills the side panel. The app's own chat rail is only added when the app takes the main area; beside the chat it took the whole panel and left the app frame 0 pixels wide.
+- bac2e7e: Allow new Slack channel scopes to retry after temporary sender or conversation lookup failures without changing existing scope policies.
+- f7bcd0f: Prevent a late thread snapshot save or stale thread URL sync from navigating back to `/chat/<threadId>` after the user or agent has already navigated away from `/chat` (for example to `/apps`).
+- Release all public npm packages with a patch version bump.
+- 862e5bf: Starting or continuing a coding run on a paired computer asks for approval each time.
+- 1a0a9db: Every action core shares with all apps now decides its MCP exposure. Review comments, suggestions, version history, sharing reads, Creative Context, user groups, `upload-image`, `manage-automations`, `navigate` (in Dispatch too) and `view-screen` are served to outside agents with `mcpTool: "search"`: `tool-search` finds them and `call-tool` runs them, but they stay out of `tools/list`. Credential, account-connection, workspace-settings, staged-dataset, personal-preference and admin-review actions are `mcpTool: false`, and so is Dispatch's `view-screen`, which summarizes its run-debugging, vault and audit screens. It and the `view-screen`s of Calendar, Clips, Content and Forms now declare `readOnly: true`. Deleting someone else's review comment, deciding a suggestion or proposal, restoring a version, unsharing, Creative Context imports, purges, memberships and governance, archiving a context pack, and user-group writes now ask outside agents (MCP, HTTP, CLI, A2A and automation calls) for approval through `isOutsideAgentCall`, which `@agent-native/core/action` now re-exports. The app's UI and its own agent don't ask, though the agent calls those actions directly rather than from sandbox code or parallel batches. An action marked `"search"` stays listed where an app's `mcp.connectorCatalog` or `mcpApp.compactCatalog` already lists it.
+- d799e8b: Add shared preview and interaction checks for generated workspace apps and extensions, and improve workspace app creation guidance.
+- Updated dependencies [bfea22b]
+- Updated dependencies [bf07e40]
+- Updated dependencies [062955d]
+- Updated dependencies [05d86d4]
+- Updated dependencies [ac21d0b]
+- Updated dependencies [5be6e23]
+- Updated dependencies [830feff]
+- Updated dependencies [b578994]
+- Updated dependencies [ac21d0b]
+- Updated dependencies [6facea0]
+- Updated dependencies [234a3ba]
+- Updated dependencies [ac21d0b]
+- Updated dependencies [fbab2ca]
+- Updated dependencies [ac21d0b]
+- Updated dependencies [7e639f5]
+- Updated dependencies [6d231e9]
+- Updated dependencies [d4e0116]
+- Updated dependencies [226913b]
+- Updated dependencies [4163448]
+- Updated dependencies [1faef32]
+- Updated dependencies [f7bcd0f]
+- Updated dependencies [0eeea8c]
+- Updated dependencies [e0eaf3f]
+- Updated dependencies [75c90a5]
+- Updated dependencies [c8d851d]
+- Updated dependencies [ac21d0b]
+- Updated dependencies [ac21d0b]
+- Updated dependencies
+- Updated dependencies [554a6aa]
+- Updated dependencies [798b8b1]
+- Updated dependencies [75c90a5]
+- Updated dependencies [ca69494]
+- Updated dependencies [2308970]
+- Updated dependencies [56ca9e7]
+- Updated dependencies [8815d89]
+- Updated dependencies [786235c]
+- Updated dependencies [caec4be]
+- Updated dependencies [b879e94]
+- Updated dependencies [626773e]
+- Updated dependencies [e675278]
+- Updated dependencies [bc7c1b3]
+- Updated dependencies [4b67d85]
+- Updated dependencies [862e5bf]
+- Updated dependencies [6938e7c]
+- Updated dependencies [eb5c241]
+- Updated dependencies [66de1ad]
+- Updated dependencies [99491ba]
+- Updated dependencies [e01adee]
+- Updated dependencies [ac21d0b]
+- Updated dependencies [88dad0f]
+- Updated dependencies [3ed4a65]
+- Updated dependencies [5f3dacf]
+- Updated dependencies [d7de14c]
+- Updated dependencies [a911ca6]
+- Updated dependencies [bb6eb2c]
+  - @agent-native/toolkit@0.232.0
+  - @agent-native/agentkit@0.232.0
+
+## 0.42.10
+
+### Patch Changes
+
+- 2755d62: Add `billing.commercialSurfaces` to `agent-native.json` (env `AGENT_NATIVE_CONFIG_BILLING_COMMERCIAL_SURFACES`). It defaults to `"show"`, which changes nothing. `"hide"` removes credit units and amounts, plan upgrades, free-credit offers and referral rewards: usage reads as dollars and tokens (a run reports its provider cost and no credits), existing credit alerts can't be listed, changed or delivered and new ones can't be created, stored credit-alert notices drop out of the inbox, the credit notice, credit-limit email and run-details credits row are left out, a credits-limit error offers only Retry in the card and the transcript, the referral action returns nothing, and the Builder connect popover, model picker and first-run setup drop the free-credit pitch. A composer host sets the Builder choice's caption with the `builder.creditsOffered` adapter. `commercialSurfacesHidden()` (from `@agent-native/core/client/app-config`) and `deploymentUsageBilling()` let an app follow the same setting, and `AgentKitRoot` takes `showRunCredits`. With `notifications.usageLimitNotices: false`, usage-limit alerts are no longer evaluated or sent on any channel.
+- 50f7168: Dispatch can now run a granted workspace app's actions directly. Set `dispatch.directAppActions` (env `DISPATCH_DIRECT_APP_ACTIONS=true`) to add `list_app_actions`, `call_app_action`, and `read_view` to Dispatch's agent and MCP tools; they call the target app as the signed-in user, only for apps that user has granted, and return in about a second instead of running the app's agent through `ask_app`. The setting is off by default, and with it off Dispatch's tools and `ask_app` are unchanged.
+
+  Dispatch app discovery now honors the workspace's `deployment.workspace.appsDirectory` and `appInclude` settings, and shows the `icon` set for an app in the deployment manifest or in `.agent-native/workspace-apps.json`. Apps listed without a description no longer break MCP task discovery.
+
+  `setDispatchAppActionHeaderProvider` (from `@agent-native/dispatch/server`) lets a deployment add headers to each direct app action connection, such as a per-turn grant the target app's MCP turn grant admitter recognizes. It can't replace `Authorization`.
+
+  A full MCP catalog (`catalog_scope: "full"`) now honors `externalAgents.writes: "ask_app_only"`: only reads and the compact builtins stay directly callable, and writes still go through `ask_app`. `mcpToolCallWasNotSent` (from `@agent-native/core/mcp-client`) tells a refusal `callTool` raised before sending apart from a failure after the call may have run.
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [9f49abc]
+- Updated dependencies [2755d62]
+- Updated dependencies [d863c6a]
+- Updated dependencies [3d92e2e]
+- Updated dependencies
+  - @agent-native/toolkit@0.231.0
+
+## 0.42.9
+
+### Patch Changes
+
+- 3fc2440: Add the MCP-only `route-app-intent` action, which picks the granted app that should be on screen for a chat request using Decisions. `open_app` now waits at most 15s for a target's embed session and stops the target request when it gives up.
+- Release all public npm packages with a patch version bump.
+- 2f65a06: MCP Apps outside a directory listing now open embed tools as the full app in the host's side panel: the server keeps the session an action minted, or mints a full-app session for the page the result links to, instead of falling back to a plain link. Directory listings still mount only scoped widgets.
+
+  A full-app panel acts as its verified owner, as a signed-in browser does: it runs actions, including UI-only ones, through the app's own UI, in deployed workers as on the server. Its session token in the request header is that proof, since the panel runs on the host's origin and cannot keep the UI capability cookie a signed-in browser uses; a session carried only by cookie still needs a same-origin request. It cannot reach MCP or A2A approvals, sign-in and account changes, connections, OAuth starts, stored secrets and provider keys, developer routes, the app's own agent chat or automations, which it can read but not change, the public `/mcp` endpoint, the embed start route, an app's own `auth` routes, or any OAuth start, callback, connect or disconnect route, on GET too; it can read but not write app routes that store credentials by name, such as a template's `PUT /api/pylon/key`. Those still need a browser login. Actions declare the same with `requiresSignedInBrowser: true`, which the framework sets on its credential, member, service-token and key-policy actions and Dispatch sets on its vault, grant, app-access and linked-identity actions and on creating a browser chat session. A panel's signed token refuses those actions even after it expires or is revoked.
+
+  A panel opened by `create_embed_session`, by an app's own `open_app`, or by Dispatch for its own pages gets that full-app session unless the caller asks for `chrome: "minimal"`, which stays a read-only view. Before, those panels got a read-only session, so the app's approval-gated actions, such as moving an issue to trash, failed from inside the panel.
+
+  Dispatch's `open_app` asks the target app for an embed session whenever an MCP host calls it, so the full app opens in the host's side panel without the caller passing `embed: true`, and passes an explicit `embed: false` on so no panel opens.
+
+  An action that returns another app's embed start URL, such as `open_app`, declares `opensAnotherAppEmbed: true` so the MCP server keeps that URL, whether the app runs on its own origin or under another mount on this one. Other actions keep only a session this app minted for the caller.
+
+  When `open_app` cannot get a session from the target app, its result says why in `embedUnavailable` instead of looking like a plain link, and it waits at most 15 seconds for the target before answering with the link, stopping the target request when it gives up.
+
+  In a workspace that shares one sign-in across apps, a page open in an MCP host's side panel reads its session under its own app mount, which the panel session covers, instead of the shared origin route, so the panel no longer reports that it couldn't reach the server.
+
+  `read_view` reports load errors and failed requests from the app open beside the chat in `errors`, including whether a failed request carried the panel session (or a different one) and the server's reason for refusing it, so a blank or stuck panel says why instead of returning empty text.
+
+  Hashed build assets are served with `Access-Control-Allow-Origin: *`, so an app opened in an MCP host's side panel can load its code from the host's sandbox instead of rendering blank.
+
+  A full-app panel's reads that carry its session in the URL, as the app's own requests do, now count as the panel's own, so it can get the UI capability its approval-gated actions need. Only a session cookie still needs same-origin proof.
+
+  `open_app` given only an app id opens that app's home page instead of refusing the call for a missing view or path.
+
+  An app open in an MCP host's panel no longer sends its first-touch attribution to the server, which refused that cookieless request and reported it as a failed request in `read_view`.
+
+- 428b8b9: Relay authenticated cross-origin workspace frame chat submits into the active Dispatch chat.
+- Updated dependencies [f6464e1]
+- Updated dependencies [816c571]
+- Updated dependencies [3fc2440]
+- Updated dependencies [dce0894]
+- Updated dependencies [dce0894]
+- Updated dependencies [dce0894]
+- Updated dependencies [0794eec]
+- Updated dependencies [817593c]
+- Updated dependencies [675f590]
+- Updated dependencies [6c6a245]
+- Updated dependencies [01e4cc6]
+- Updated dependencies
+- Updated dependencies [8360101]
+- Updated dependencies [f53f27f]
+- Updated dependencies [d8c2381]
+- Updated dependencies [2e1e77e]
+- Updated dependencies [428b8b9]
+- Updated dependencies [5c2d0ab]
+  - @agent-native/toolkit@0.230.0
+
+## 0.42.8
+
+### Patch Changes
+
+- c28f853: A fresh Dispatch install no longer creates the retired, unused `vault_secrets` table. Databases that already have it keep it untouched, and the Vault keeps its keys in `app_secrets`.
+- d9515da: Scope app creation settings writes to their owner.
+- f152dfe: The MCP gateway and workspace app chat proxy forward app context and errors more reliably, and workspace app routes and cards handle mounted app paths.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [a4a4f9e]
+- Updated dependencies [988cdee]
+- Updated dependencies [dfe5aa0]
+- Updated dependencies [f152dfe]
+- Updated dependencies [fceb6b5]
+- Updated dependencies [425c9ac]
+- Updated dependencies
+- Updated dependencies [9af0433]
+- Updated dependencies [79bc394]
+- Updated dependencies [e79c1ae]
+- Updated dependencies [a6ccc79]
+- Updated dependencies [cf9ff10]
+  - @agent-native/toolkit@0.229.0
+
 ## 0.42.7
 
 ### Patch Changes
@@ -1349,203 +1942,5 @@
 - Updated dependencies [e74593d]
 - Updated dependencies
   - @agent-native/toolkit@0.19.1
-
-## 0.32.0
-
-### Minor Changes
-
-- d7d12c0: Add owner-scoped app adoption metrics to the Dispatch admin.
-
-### Patch Changes
-
-- 46abef1: Declare managed Google OAuth capability in app health contracts so deploy verification checks only apps that own the managed connection.
-- d142c4f: Fix workspace app embed session mint returning a 500 for apps whose discovered agent URL is a deep link (e.g. Clips share links). The target MCP connection and A2A audience now resolve through the app's home origin instead of the raw discovered URL.
-- b89ceb2: Hide empty optional sidebar slots when organization controls are unavailable.
-- Release all public npm packages with a patch version bump.
-- 307bd64: Match the Dispatch sidebar mark to its text color and tighten its size.
-- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
-- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
-- 7c1565b: Register the workspace connection catalog action in Dispatch's server action surface.
-- 01d2112: Retry transient 502–504 gateway responses from workspace app MCP hosts, including HTML error pages.
-- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
-- Updated dependencies
-- Updated dependencies [349ce5c]
-- Updated dependencies [353f95a]
-- Updated dependencies [a1869cc]
-- Updated dependencies [f0fb6c5]
-- Updated dependencies [03711a6]
-  - @agent-native/toolkit@0.19.0
-
-## 0.31.29
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 5820376: Use a monochrome Agent-Native mark in app sidebars.
-- ea6123a: Remove the legacy settings view from agent chat surfaces.
-- 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
-- Updated dependencies [844fa10]
-- Updated dependencies [4af2889]
-- Updated dependencies
-- Updated dependencies [dcc9f89]
-- Updated dependencies [163dd55]
-- Updated dependencies [5b7a8ea]
-  - @agent-native/toolkit@0.18.0
-
-## 0.31.28
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.6
-
-## 0.31.27
-
-### Patch Changes
-
-- 4ef1d8c: Route one-pager integration requests to Content or inline responses instead of Plan.
-- Release all public npm packages with a patch version bump.
-- 3e18636: Fix transactional email previews to render the canonical Agent-Native logo.
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-- dd834e7: Prevent vault actions and the Dispatch UI from exposing stored secret values.
-- Updated dependencies [ac1ecfc]
-- Updated dependencies
-- Updated dependencies [5a12f71]
-- Updated dependencies [d2b314b]
-- Updated dependencies [5c96078]
-  - @agent-native/toolkit@0.17.5
-
-## 0.31.26
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.4
-
-## 0.31.25
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- 32b49a8: Keep Dispatch page scrolling inside the viewport and replace the global header with a sticky agent-chat control.
-- Release all public npm packages with a patch version bump.
-- 318819b: Give the Dispatch workspace embed handshake a cold-boot connect budget so opening an app whose server is still starting no longer fails as unreachable. `McpClientManager` now accepts a `connectTimeoutMs` option, and the embed session mint spends up to 90s per attempt within a 95s total budget instead of the 5s interactive default, matching the dev gateway's own readiness wait.
-- Updated dependencies [db91905]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.3
-
-## 0.31.24
-
-### Patch Changes
-
-- 65a3b88: Keep shared feedback controls clear of the environment badge and editor chrome.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [65a3b88]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.2
-
-## 0.31.23
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.1
-
-## 0.31.22
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [cf473dc]
-  - @agent-native/toolkit@0.17.0
-
-## 0.31.21
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.16
-
-## 0.31.20
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.15
-
-## 0.31.19
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.14
-
-## 0.31.18
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- eff9004: Include available and connected apps in Dispatch app search results.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.13
-
-## 0.31.17
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.12
-
-## 0.31.16
-
-### Patch Changes
-
-- 36c79f9: Use the authenticated workspace app registry for hosted Dispatch app lists so inaccessible apps do not get an Open app action.
-
-## 0.31.15
-
-### Patch Changes
-
-- c595519: Automations page now writes the selected automation into a `?automationId=` URL param instead of untracked local state, so a selected row can be linked, reloaded, and reached with browser Back on both `/automations` and `/admin/automations`.
-- c595519: Fix a workspace app opened from Dispatch chat-first mode on a narrow viewport mounting its own full-screen agent chat rail on top of the already full-screen side surface panel.
-- c595519: Fix the chat-first side surface panel's close toggle being stacked beneath the panel it controls on viewports at or below 767px, which made the panel undismissable.
-- d74aff9: Keep Dispatch's Feedback, Search, and Collapse controls flush with the bottom of the left sidebar.
-- af1b3bb: Derive the chat model selection localStorage key through one exported helper, `chatModelSelectionStorageKey`. `useChatModels` takes the raw key while `MultiTabAssistantChat` takes only the namespace suffix, so a hero composer that passed the same string to both wrote to a different key than the chat beside it and never saw its model picks.
-- Updated dependencies [6c2e431]
-- Updated dependencies [af1b3bb]
-- Updated dependencies [c595519]
-- Updated dependencies [9735e4d]
-- Updated dependencies [15b86eb]
-  - @agent-native/toolkit@0.16.11
-
-## 0.31.14
-
-### Patch Changes
-
-- 4de4af3: Expose workspace monthly per-user credit usage and workspace app creation breakdowns through the Dispatch agent action.
-- 4de4af3: Keep Dispatch workspace-app URLs shareable by seeding embedded apps from deep links and reflecting child route changes in the Dispatch URL.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.10
-
-## 0.31.13
-
-### Patch Changes
-
-- f2f60b9: Move the environment badge to the bottom-left, show a truthful dev badge during configured local development, raise Dispatch controls above it, and give default notifications enough clearance to avoid overlap.
-
-## 0.31.12
-
-### Patch Changes
-
-- dc0978d: Fix action request context to use the forwarded workspace gateway origin instead of the internal dev proxy host.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

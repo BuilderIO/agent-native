@@ -107,11 +107,101 @@ export function applyMarkdownSuggestionOperation(
   return `${currentMarkdown.slice(0, placed.from)}${placed.changedText}${currentMarkdown.slice(placed.to)}`;
 }
 
+function reopeningKind(kind: string, restored: string): string {
+  if (kind === "insert_text" || kind === "add_text_block") return "delete_text";
+  if (kind === "delete_text")
+    return restored.includes("\n") ? "add_text_block" : "insert_text";
+  return kind;
+}
+
+export function reopenMarkdownSuggestionOperation<
+  T extends MarkdownSuggestionOperationLike,
+>(operation: T): T | null {
+  const before = markdownPayload(operation.before, "before");
+  const after = markdownPayload(operation.after, "after");
+  const kind = reopeningKind(operation.kind, before.changedText ?? "");
+  if (operation.anchor == null)
+    return { ...operation, kind, before: after, after: before };
+  if (
+    typeof before.changedText !== "string" ||
+    typeof after.changedText !== "string"
+  )
+    return null;
+  const { siblingRanges: _siblings, ...anchor } = operationAnchor(operation);
+  if (
+    before.markdown.slice(anchor.from, anchor.to) !== before.changedText ||
+    `${before.markdown.slice(0, anchor.from)}${after.changedText}${before.markdown.slice(anchor.to)}` !==
+      after.markdown
+  )
+    return null;
+  return {
+    ...operation,
+    kind,
+    before: after,
+    after: before,
+    anchor: { ...anchor, to: anchor.from + after.changedText.length },
+  };
+}
+
 /**
  * An accepted suggestion's range of the shared before-text, and the text it
  * wrote there when known.
  */
 export type AcceptedSiblingRange = MarkdownRange & { text?: string };
+
+export function rangeOnText<T extends MarkdownRange>(
+  text: string,
+  onto: string,
+  range: T,
+): T | null {
+  if (text === onto) return range;
+  const moved = resolveOutsideChange(text, onto, range);
+  return moved &&
+    onto.slice(moved.from, moved.to) === text.slice(range.from, range.to)
+    ? { ...range, from: moved.from, to: moved.to }
+    : null;
+}
+
+export function operationOnText<T extends MarkdownSuggestionOperationLike>(
+  operation: T,
+  onto: string,
+): T | null {
+  const before = markdownPayload(operation.before, "before");
+  if (before.markdown === onto) return operation;
+  const after = markdownPayload(operation.after, "after");
+  if (
+    operation.anchor == null ||
+    typeof before.changedText !== "string" ||
+    typeof after.changedText !== "string"
+  )
+    return null;
+  const anchor = operationAnchor(operation);
+  const range = rangeOnText(before.markdown, onto, anchor);
+  if (!range) return null;
+  const siblingRanges = anchor.siblingRanges?.flatMap((sibling) => {
+    const moved = rangeOnText(before.markdown, onto, sibling);
+    return moved ? [{ from: moved.from, to: moved.to }] : [];
+  });
+  return {
+    ...operation,
+    before: { ...before, markdown: onto },
+    after: {
+      ...after,
+      markdown: `${onto.slice(0, range.from)}${after.changedText}${onto.slice(range.to)}`,
+    },
+    anchor: {
+      ...anchor,
+      from: range.from,
+      to: range.to,
+      prefix: onto.slice(
+        Math.max(0, range.from - anchor.prefix.length),
+        range.from,
+      ),
+      suffix: onto.slice(range.to, range.to + anchor.suffix.length),
+      ...(siblingRanges && { siblingRanges }),
+    },
+  };
+}
 
 export function withSiblingRanges<T extends MarkdownSuggestionOperationLike>(
   operation: T,

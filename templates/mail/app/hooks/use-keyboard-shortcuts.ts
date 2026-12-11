@@ -18,7 +18,30 @@ const INTERACTIVE_TARGET_SELECTOR = [
   '[role="tab"]',
 ].join(",");
 
-export function isKeyboardShortcutTarget(target: EventTarget | null): boolean {
+const CHARACTER_TARGET_SELECTOR = [
+  "input",
+  "textarea",
+  "select",
+  '[contenteditable="true"]',
+  '[role="combobox"]',
+  '[role="textbox"]',
+  '[role="searchbox"]',
+  '[role="menu"]',
+  '[role="menubar"]',
+  '[role="listbox"]',
+  '[role="dialog"]',
+  '[role="alertdialog"]',
+  "[data-radix-popper-content-wrapper]",
+].join(",");
+
+function isKeyButtonsIgnore(key: string): boolean {
+  return (key.length === 1 && key !== " ") || key === "Escape";
+}
+
+export function isKeyboardShortcutTarget(
+  target: EventTarget | null,
+  key?: string,
+): boolean {
   const element =
     target instanceof Element
       ? target
@@ -26,10 +49,12 @@ export function isKeyboardShortcutTarget(target: EventTarget | null): boolean {
         ? target.parentElement
         : null;
   if (!element) return false;
-  return (
-    (element instanceof HTMLElement && element.isContentEditable) ||
-    element.closest(INTERACTIVE_TARGET_SELECTOR) !== null
-  );
+  if (element instanceof HTMLElement && element.isContentEditable) return true;
+  const selector =
+    key !== undefined && isKeyButtonsIgnore(key)
+      ? CHARACTER_TARGET_SELECTOR
+      : INTERACTIVE_TARGET_SELECTOR;
+  return element.closest(selector) !== null;
 }
 
 export function shouldCycleMailTab(target: EventTarget | null): boolean {
@@ -63,6 +88,8 @@ export function isMailSearchActive(): boolean {
   return Boolean(search?.value || document.activeElement === search);
 }
 
+let sequenceNextKeys = new Set<string>();
+
 interface Shortcut {
   key: string;
   meta?: boolean;
@@ -82,10 +109,18 @@ export function useKeyboardShortcuts(shortcuts: Shortcut[], enabled = true) {
     (e: KeyboardEvent) => {
       if (!enabled) return;
       if (e.defaultPrevented) return;
+      if (
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        sequenceNextKeys.has(e.key.toLowerCase())
+      ) {
+        return;
+      }
 
       for (const shortcut of shortcutsRef.current) {
         if (shortcut.skipInInput !== false) {
-          if (isKeyboardShortcutTarget(e.target)) continue;
+          if (isKeyboardShortcutTarget(e.target, e.key)) continue;
         }
 
         const keyMatch = e.key.toLowerCase() === shortcut.key.toLowerCase();
@@ -125,7 +160,9 @@ export function useSequenceShortcuts(
     if (!enabled) return;
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || isKeyboardShortcutTarget(e.target)) return;
+      if (e.defaultPrevented || isKeyboardShortcutTarget(e.target, e.key)) {
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       clearTimeout(timerRef.current);
@@ -140,13 +177,25 @@ export function useSequenceShortcuts(
             e.preventDefault();
             seq.handler();
             bufferRef.current = [];
+            sequenceNextKeys = new Set();
             return;
           }
         }
       }
 
+      const next = new Set<string>();
+      for (const { keys } of sequencesRef.current) {
+        for (const [length, key] of keys.entries()) {
+          if (length === 0 || length > bufferRef.current.length) continue;
+          const tail = bufferRef.current.slice(-length);
+          if (tail.every((k, i) => k === keys[i])) next.add(key);
+        }
+      }
+      sequenceNextKeys = next;
+
       timerRef.current = setTimeout(() => {
         bufferRef.current = [];
+        sequenceNextKeys = new Set();
       }, 1000);
     };
 
@@ -155,6 +204,7 @@ export function useSequenceShortcuts(
       window.removeEventListener("keydown", handleKey);
       clearTimeout(timerRef.current);
       bufferRef.current = [];
+      sequenceNextKeys = new Set();
     };
   }, [enabled]);
 }

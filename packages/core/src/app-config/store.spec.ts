@@ -93,7 +93,9 @@ describe("app config store", () => {
     });
 
     expect(getAppConfig().access).toEqual({
+      allowedEmailDomains: [],
       signup: "invited",
+      memberInvitations: "admins",
       orgCreation: "closed",
       autoCreateDefaultOrg: false,
       bootstrapAdmins: ["Admin@example.com", "owner@example.com"],
@@ -111,6 +113,7 @@ describe("app config store", () => {
       adminEmails: ["admin@example.com", "ops@example.com"],
       workspaceOwnerEmails: ["owner@example.com"],
       defaultOwnerEmail: "default@example.com",
+      directAppActions: false,
     });
   });
 

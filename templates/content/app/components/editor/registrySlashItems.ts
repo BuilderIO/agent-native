@@ -8,7 +8,6 @@ import {
   getRegistryBlockSlashSearchText,
 } from "@agent-native/toolkit/editor";
 import { serializeRegistryBlockToMdx } from "@shared/nfm-registry";
-import { IconComponents } from "@tabler/icons-react";
 
 import { createContentBlockId } from "./extensions/registryBlocks";
 
@@ -16,7 +15,6 @@ export interface RegistrySlashItem {
   title: string;
   description: string;
   searchText?: string;
-  icon: React.ElementType;
   action: (editor: RegistrySlashEditor) => void;
 }
 
@@ -34,7 +32,13 @@ const ALWAYS_HIDDEN_BLOCK_TYPES = new Set([
   "question-form",
   "visual-questions",
   "inline-database",
+  "linked-collection",
   "clip-embed",
+  "analytics-chart",
+  "link-card",
+  "design-screen",
+  "form-question",
+  "content-form",
   "callout",
   "source-component",
   "builder-text",
@@ -107,7 +111,6 @@ export function buildRegistrySlashItems(
       title: spec.label,
       description: getRegistryBlockSlashDescription(spec),
       searchText: getRegistryBlockSlashSearchText(spec),
-      icon: (spec.icon ?? IconComponents) as React.ElementType,
       action: insert,
     }),
     insertBlock: (editor, spec) => {

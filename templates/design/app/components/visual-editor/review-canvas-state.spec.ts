@@ -3,9 +3,12 @@ import { describe, expect, it } from "vitest";
 import {
   getReviewPinPosition,
   getReviewPopoverBox,
+  getReviewPopoverOverflow,
   getReviewPopoverPlacement,
   isReviewPointVisible,
   placeReviewDraftPin,
+  reviewPinCardFitsAfter,
+  reviewPlaneClipPath,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewVisibleRegion,
@@ -208,6 +211,48 @@ describe("review visible region", () => {
     ).toMatchObject({ left: -12 - 360, width: 360 });
   });
 
+  it("keeps a locked side and its leading corner as the card grows", () => {
+    const anchor = { x: 400, y: 200 };
+    const aboveStart = { horizontal: "start", vertical: "above" } as const;
+    const peek = getReviewPopoverBox(anchor, region, aboveStart, 90, true);
+    const thread = getReviewPopoverBox(anchor, region, aboveStart, 300, true);
+    expect(getReviewPopoverBox(anchor, region, aboveStart, 300).vertical).toBe(
+      "below",
+    );
+    expect(thread.vertical).toBe("above");
+    expect(thread.left).toBe(peek.left);
+    expect(peek.top + 90).toBe(thread.top + Math.min(300, thread.maxHeight));
+    const below = { horizontal: "start", vertical: "below" } as const;
+    expect(getReviewPopoverBox(anchor, region, below, 90, true).top).toBe(
+      getReviewPopoverBox(anchor, region, below, 300, true).top,
+    );
+  });
+
+  it("measures how far a pin's card hangs past the region, for the canvas to pan by", () => {
+    expect(
+      getReviewPopoverOverflow({ x: 620, y: 200 }, region, below, 300),
+    ).toEqual({ x: 0, y: 0 });
+    expect(
+      getReviewPopoverOverflow({ x: 700, y: 200 }, region, below, 400),
+    ).toEqual({ x: 80, y: 32 });
+    expect(
+      getReviewPopoverOverflow({ x: 400, y: 300 }, region, below, 700),
+    ).toEqual({ x: 0, y: 248 });
+    expect(
+      getReviewPopoverOverflow(
+        { x: 320, y: 200 },
+        region,
+        { horizontal: "end", vertical: "below" },
+        100,
+      ),
+    ).toEqual({ x: -360, y: 0 });
+  });
+
+  it("fits a full pin card past the pin only while the region has room for it", () => {
+    expect(reviewPinCardFitsAfter({ x: 620, y: 200 }, region)).toBe(true);
+    expect(reviewPinCardFitsAfter({ x: 621, y: 200 }, region)).toBe(false);
+  });
+
   it("narrows a popover that cannot fit the region", () => {
     const narrow = { ...region, width: 200 };
     const box = getReviewPopoverBox({ x: 400, y: 200 }, narrow, below, 100);
@@ -331,5 +376,49 @@ describe("review visible region", () => {
         }
       }
     }
+  });
+});
+
+describe("pin placement plane safe spaces", () => {
+  const plane = { left: 100, top: 50, width: 800, height: 600 };
+
+  it("clips nothing when no chrome sits over the plane", () => {
+    expect(reviewPlaneClipPath(plane, [])).toBeUndefined();
+    expect(
+      reviewPlaneClipPath(plane, [{ left: 0, top: 0, right: 40, bottom: 20 }]),
+    ).toBeUndefined();
+  });
+
+  it("cuts a hole for a message sitting inside the plane", () => {
+    expect(
+      reviewPlaneClipPath(plane, [
+        { left: 300, top: 60, right: 700, bottom: 120 },
+      ]),
+    ).toBe('path(evenodd, "M0 0H800V600H0ZM200 10H600V70H200Z")');
+  });
+
+  it("extends bottom chrome to the plane's bottom edge", () => {
+    expect(
+      reviewPlaneClipPath(plane, [
+        { left: 400, top: 600, right: 600, bottom: 640, toBottom: true },
+      ]),
+    ).toBe('path(evenodd, "M0 0H800V600H0ZM300 550H500V600H300Z")');
+  });
+
+  it("merges overlapping chrome into one hole so it is not cancelled out", () => {
+    const path = reviewPlaneClipPath(plane, [
+      { left: 300, top: 500, right: 500, bottom: 540 },
+      { left: 400, top: 520, right: 600, bottom: 580, toBottom: true },
+    ]);
+    expect(path?.match(/M/g)).toHaveLength(2);
+    expect(path).toBe('path(evenodd, "M0 0H800V600H0ZM200 450H500V600H200Z")');
+  });
+
+  it("keeps separate holes for chrome that does not touch", () => {
+    const path = reviewPlaneClipPath(plane, [
+      { left: 300, top: 60, right: 500, bottom: 100 },
+      { left: 300, top: 600, right: 500, bottom: 640, toBottom: true },
+    ]);
+    expect(path?.match(/M/g)).toHaveLength(3);
   });
 });

@@ -7,6 +7,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, useState, type Dispatch, type SetStateAction } from "react";
 import { createRoot as createReactRoot, type Root } from "react-dom/client";
 
+import { TooltipProvider } from "@/components/ui/tooltip";
+
 import { CommentDraftProvider } from "./comment-drafts";
 
 function createRoot(container: Parameters<typeof createReactRoot>[0]) {
@@ -18,7 +20,7 @@ function createRoot(container: Parameters<typeof createReactRoot>[0]) {
     render(
       <QueryClientProvider client={queryClient}>
         <CommentDraftProvider documentId="test-page">
-          {children}
+          <TooltipProvider>{children}</TooltipProvider>
         </CommentDraftProvider>
       </QueryClientProvider>,
     );
@@ -130,12 +132,14 @@ describe("new comment responsive draft", () => {
       setPendingComment,
       changePendingComment,
       completePendingComment,
+      prefillPendingComment,
     } = usePendingCommentDraft(documentId);
     owner = {
       pendingComment,
       setPendingComment,
       changePendingComment,
       completePendingComment,
+      prefillPendingComment,
     };
     start = setPendingComment;
     const replyDrafts = useCommentReplyDrafts(documentId);
@@ -664,12 +668,28 @@ describe("new comment responsive draft", () => {
     await show(390);
     await open();
     await type("Keep this draft");
-    await act(async () => root.render(<Owner width={1280} />));
-    const outside =
-      container.querySelector<HTMLButtonElement>("[data-outside]")!;
-    outside.focus();
-    await settle();
-    expect(document.activeElement).toBe(outside);
+    vi.useFakeTimers({
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+      ],
+    });
+    try {
+      await act(async () => root.render(<Owner width={1280} />));
+      const outside =
+        container.querySelector<HTMLButtonElement>("[data-outside]");
+      if (!outside) throw new Error("Outside focus target was not rendered");
+      outside.focus();
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(50);
+        vi.advanceTimersToNextFrame();
+      });
+      expect(document.activeElement).toBe(outside);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("wires the production document owner through every responsive sidebar", () => {

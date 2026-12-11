@@ -1,0 +1,64 @@
+{
+  "spec": "RapidMergeGate.tla",
+  "checks": [
+    {
+      "config": "RapidMergeGate.cfg",
+      "tier": "quick"
+    }
+  ],
+  "mutations": [
+    {
+      "config": "mutations/NoMatchHead.cfg",
+      "invariant": "NeverMergeUncheckedHead",
+      "breaks": "--match-head-commit on the merge"
+    },
+    {
+      "config": "mutations/ZeroCiIsPass.cfg",
+      "invariant": "NeverMergeZeroCi",
+      "breaks": "treating a required check that never reported as pending"
+    },
+    {
+      "config": "mutations/NoOpenGuard.cfg",
+      "invariant": "NoDuplicateMerge",
+      "breaks": "a merged PR refusing a second merge"
+    }
+  ],
+  "findings": [
+    {
+      "config": "findings/ShipNowSkipsRemoteCi.cfg",
+      "invariant": "NeverMergeZeroCi",
+      "finding": "/ship-now admin-merges on local prep:urgent without waiting for remote CI, by design"
+    },
+    {
+      "config": "findings/RerunAfterVerify.cfg",
+      "invariant": "NeverMergeRedRequiredCheck",
+      "finding": "a required check re-run on the pinned head between the final verify and the admin merge is not re-read; --admin bypasses branch protection"
+    }
+  ],
+  "coverage": {
+    "syncCommit": "d6190e4945133539a51a4533a86e64fe01174376",
+    "code": [
+      {
+        "file": "scripts/release-required-checks.ts",
+        "name": "evaluateRequiredChecks",
+        "sha256": "f34e4d01d9aae26d695d83b04125905445f7c9018284ce5c15d2ed5adaef2e8a"
+      },
+      {
+        "file": "scripts/release-required-checks.ts",
+        "name": "waitForRequiredChecks",
+        "sha256": "8f2a1791ec39ca7b6e3ce0ee3434cb9ba60e1a71e4ad20fad0a1361b03a22bae"
+      },
+      {
+        "file": "scripts/release-required-checks.ts",
+        "name": "evaluateExactReleaseHead",
+        "sha256": "29f466ab32f43950ebe14bbc05de5850a580569e235864ae1774351a95115957"
+      },
+      {
+        "file": ".github/workflows/auto-merge-version-packages.yml",
+        "from": "scripts/release-required-checks.ts wait \"$PR_NUMBER\"",
+        "to": "--match-head-commit \"$HEAD_SHA\"",
+        "sha256": "20537f1a9e057cf0fd8f183472152f692d3b09086494663c2782652d3a93c170"
+      }
+    ]
+  }
+}

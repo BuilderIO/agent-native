@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   AgentNativeI18nProvider,
@@ -16,6 +16,19 @@ function EnvironmentBadgeProbe() {
     t("environmentBadge.betaTitle", { label: "Beta" }),
   );
 }
+
+describe("useT before any provider registers a global i18n instance", () => {
+  it("renders source-locale copy without a react-i18next warning", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const html = renderToString(React.createElement(EnvironmentBadgeProbe));
+      expect(html).toContain("Beta");
+      expect(String(warn.mock.calls)).not.toContain("i18next instance");
+    } finally {
+      warn.mockRestore();
+    }
+  });
+});
 
 describe("createAgentNativeI18nCatalog", () => {
   it("renders the selected locale's environment badge on the first pass", () => {

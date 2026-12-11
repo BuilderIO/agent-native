@@ -6,22 +6,23 @@ import {
   SETTINGS_SECTION_ALIASES,
 } from "@agent-native/core/navigation";
 import type { AgentRun } from "@agent-native/core/progress";
+import { AGENT_THREAD_QUERY_PARAM } from "@agent-native/core/shared";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
-import { Tooltip as DesignSystemTooltip } from "@agent-native/toolkit/design-system";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
-import { normalizeTooltipText } from "@agent-native/toolkit/ui/tooltip";
+  Menu,
+  MenuPopup,
+  MenuItem,
+  MenuLinkItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import {
   IconMessageCircle,
   IconTerminal2,
   IconLayoutGrid,
   IconCheck,
+  IconHistory,
   IconPlus,
   IconX,
   IconDotsVertical,
@@ -37,18 +38,21 @@ import React, {
   Suspense,
   startTransition,
 } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 
-import { Skeleton } from "../../ui/skeleton.js";
+import { Tooltip as DesignSystemTooltip } from "../../design-system/agentkit-base-ui.js";
+import { DESKTOP_DOWNLOAD_URL } from "../desktop-download.js";
 import { resolveFeedbackUrl } from "../feedback/FeedbackButton.js";
 import { ErrorReportActions, FeedbackButton } from "../feedback/index.js";
 import { RunsTrayMenuItem } from "../progress/index.js";
-import { ShareButton } from "../sharing/index.js";
+import { ShareButton, type ShareButtonProps } from "../sharing/index.js";
 import {
   AGENT_PANEL_OPEN_SETTINGS_EVENT,
   AGENT_PANEL_SET_MODE_EVENT,
 } from "./agent-sidebar-events.js";
 import type { AgentChatSurfaceKind } from "./chat/surface-types.js";
+import { ConnectToYourAgentMenuItem } from "./ConnectToYourAgent.js";
 import {
   MultiTabAssistantChat,
   type MultiTabAssistantChatHeaderCallbackProps,
@@ -84,6 +88,8 @@ import { useOnboardingPreviewMode } from "@agent-native/core/client/onboarding";
 import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";
 import { cn } from "@agent-native/toolkit/utils";
 
+import { Button, ButtonLink, IconButton } from "../../ui/base-ui/button.js";
+import { Skeleton } from "../../ui/base-ui/skeleton.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import {
   BuilderConnectPopover,
@@ -102,6 +108,7 @@ import {
   AgentPanelTab,
   AgentPanelTabList,
   AgentPanelThreadNav,
+  AgentPanelThreadSwitcher,
   resolveAgentPanelTabLayout,
   useElementInlineSize,
   type AgentPanelThreadItem,
@@ -300,15 +307,14 @@ export function deferAgentPanelOverlayOpen(
   closeMenu();
 }
 
-export function consumeAgentPanelOverlayFocusRestore(
-  pendingOverlayRef: { current: (() => void) | null },
-  event: { preventDefault: () => void },
-): void {
+export function consumeAgentPanelOverlayFocusRestore(pendingOverlayRef: {
+  current: (() => void) | null;
+}): boolean {
   const openOverlay = pendingOverlayRef.current;
-  if (!openOverlay) return;
+  if (!openOverlay) return true;
   pendingOverlayRef.current = null;
-  event.preventDefault();
   openOverlay();
+  return false;
 }
 
 const NO_CLIS: AvailableCli[] = [];
@@ -369,11 +375,51 @@ function IconTooltip({
   return (
     <DesignSystemTooltip
       trigger={children}
-      content={normalizeTooltipText(content)}
+      content={content}
       placement="bottom"
       delayMs={250}
-      className="z-[300] overflow-hidden rounded-md border border-border bg-popover px-2 py-1 text-[11px] text-foreground shadow-md"
     />
+  );
+}
+
+function AgentPanelHistoryToggle({
+  open,
+  onToggle,
+  label,
+  size,
+}: {
+  open: boolean;
+  onToggle: () => void;
+  label: string;
+  size: "sm" | "md";
+}) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(open);
+  useEffect(() => {
+    const closed = wasOpenRef.current && !open;
+    wasOpenRef.current = open;
+    if (!closed) return;
+    const active = document.activeElement;
+    if (!active || active === document.body) {
+      buttonRef.current?.focus({ preventScroll: true });
+    }
+  }, [open]);
+  return (
+    <IconTooltip content={label}>
+      <IconButton
+        size={size}
+        variant={open ? "soft" : "ghost"}
+        color="gray"
+        ref={buttonRef}
+        type="button"
+        onClick={onToggle}
+        aria-label={label}
+        aria-expanded={open}
+        data-agent-panel-history-toggle=""
+      >
+        <IconHistory size={16} aria-hidden="true" />
+      </IconButton>
+    </IconTooltip>
   );
 }
 
@@ -505,12 +551,12 @@ export function AgentPanelFullViewMenuItem({
   label: string;
 }) {
   return (
-    <DropdownMenuItem
-      onSelect={() => onFullViewRequest(activeTabId || undefined)}
+    <MenuItem
+      onClick={() => onFullViewRequest(activeTabId || undefined)}
       aria-label={label}
     >
       {label}
-    </DropdownMenuItem>
+    </MenuItem>
   );
 }
 
@@ -577,6 +623,8 @@ export interface AgentPanelProps extends Omit<
   "onSwitchToCli"
 > {
   onReadyChange?: (ready: boolean) => void;
+  /** Receives the chat share menu's agent destinations instead of a native launch. */
+  onAgentShareHandoff?: ShareButtonProps["onAgentShareHandoff"];
   defaultMode?: "chat" | "cli";
   onReferenceTargetChange?: MultiTabAssistantChatProps["onReferenceTargetChange"];
   onNavigationChange?: MultiTabAssistantChatProps["onNavigationChange"];
@@ -610,12 +658,24 @@ export interface AgentPanelProps extends Omit<
     | null
     | undefined;
   isolateHistoryByScope?: boolean;
+  /** Offer a New chat action inside the chat-history switcher popover. */
+  historyShowNewChat?: boolean;
+  /** Group the switcher's chats under date headings (Today, Yesterday, …). */
+  historyGroupByDate?: boolean;
+  /** Show one history entry per edited chat lineage. Defaults to false. */
+  collapseHistoryEdits?: boolean;
   composerAutoFocus?: MultiTabAssistantChatProps["composerAutoFocus"];
   /** @deprecated Scope context now appears inside the composer. */
   showScopeBadge?: MultiTabAssistantChatProps["showScopeBadge"];
   browserTabId?: string | undefined;
   threadUrlSync?: MultiTabAssistantChatProps["threadUrlSync"];
   chatNotice?: React.ReactNode;
+  /**
+   * The host's own panel head. The chat picker, New chat, Chat history and
+   * the options menu render there, in place of the panel's header and chat
+   * tabs.
+   */
+  headerHost?: HTMLElement | null | undefined;
   showTabBar?: boolean;
   showPageNewChatButton?: boolean;
   showPageHeader?: boolean;
@@ -720,22 +780,22 @@ function CodeAccessUnavailablePanel({
   return (
     <div
       className={cn(
-        "rounded-lg border border-border bg-muted/35 text-center",
+        "rounded-lg border border-line bg-fill-neutral/35 text-center",
         compact ? "mx-3 mt-2 px-3 py-2.5" : "max-w-[300px] px-4 py-4",
       )}
     >
       <div
         className={cn(
-          "mx-auto flex items-center justify-center rounded-full bg-background text-muted-foreground",
+          "mx-auto flex items-center justify-center rounded-full bg-surface-canvas text-fg-muted",
           compact ? "mb-2 h-8 w-8" : "mb-3 h-10 w-10",
         )}
       >
         <IconTerminal2 className={compact ? "h-4 w-4" : "h-5 w-5"} />
       </div>
-      <p className="text-sm font-medium text-foreground">{title}</p>
+      <p className="text-sm font-medium text-fg">{title}</p>
       <p
         className={cn(
-          "mt-1 text-muted-foreground",
+          "mt-1 text-fg-muted",
           compact ? "text-[11px] leading-snug" : "text-xs leading-relaxed",
         )}
       >
@@ -743,34 +803,35 @@ function CodeAccessUnavailablePanel({
       </p>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
         {ctaHref ? (
-          <a
+          <ButtonLink
+            size="sm"
             href={ctaHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background hover:opacity-90"
+            color="accent"
+            variant="solid"
           >
             {ctaLabel}
             <IconExternalLink className="h-3 w-3" />
-          </a>
+          </ButtonLink>
         ) : null}
         {secondaryHref ? (
-          <a
+          <ButtonLink
+            size="sm"
             href={secondaryHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent"
+            color="gray"
+            variant="outline"
           >
             {secondaryCtaLabel}
             <IconExternalLink className="h-3 w-3" />
-          </a>
+          </ButtonLink>
         ) : (
           <BuilderConnectPopover flow={builderFlow}>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent"
-            >
+            <Button size="sm" type="button" color="gray" variant="outline">
               {secondaryCtaLabel}
-            </button>
+            </Button>
           </BuilderConnectPopover>
         )}
       </div>
@@ -814,11 +875,15 @@ function AgentPanelInner({
   restoreActiveThread = true,
   scope,
   isolateHistoryByScope = false,
+  historyShowNewChat = false,
+  historyGroupByDate = false,
+  collapseHistoryEdits = false,
   composerAutoFocus,
   showScopeBadge,
   browserTabId,
   threadUrlSync,
   chatNotice,
+  headerHost,
   showTabBar = true,
   showPageNewChatButton = false,
   showPageHeader = false,
@@ -829,6 +894,7 @@ function AgentPanelInner({
   pageToolbarSlot,
   onPageHeaderVisibilityChange,
   chatOnly = false,
+  onAgentShareHandoff,
   agentPageHref,
   codeAccess,
   builderConnectTransport,
@@ -1033,9 +1099,17 @@ function AgentPanelInner({
     setActiveCliTab(id);
   }, []);
 
+  const panelRootRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code !== "KeyW" || e.metaKey || e.shiftKey) return;
+      if (
+        !(e.target instanceof Node) ||
+        !panelRootRef.current?.contains(e.target)
+      ) {
+        return;
+      }
       const isCloseAll = e.ctrlKey && e.altKey;
       const isCloseOne = isMac
         ? e.ctrlKey && !e.altKey
@@ -1082,7 +1156,7 @@ function AgentPanelInner({
   const codeUnavailableCtaLabel =
     codeAccess?.unavailableCtaLabel ?? t("agentPanel.downloadDesktop");
   const codeUnavailableCtaHref =
-    codeAccess?.unavailableCtaHref ?? "https://www.agent-native.com/download";
+    codeAccess?.unavailableCtaHref ?? DESKTOP_DOWNLOAD_URL;
   const codeUnavailableSecondaryCtaLabel =
     codeAccess?.unavailableSecondaryCtaLabel ??
     t("agentPanel.connectBuilderIo");
@@ -1120,19 +1194,18 @@ function AgentPanelInner({
       <div className="flex shrink-0 items-center gap-1">
         <DesignSystemTooltip
           trigger={
-            <button
+            <Button
+              size="sm"
+              color="gray"
+              type="button"
               onClick={() => switchMode("chat")}
               aria-label={t("agentPanel.chatMode")}
-              className={cn(
-                "flex h-6 items-center gap-1 rounded-md px-2 text-xs",
-                activeMode === "chat"
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}
+              variant={activeMode === "chat" ? "soft" : "ghost"}
+              aria-pressed={activeMode === "chat"}
             >
               <IconMessageCircle size={16} />
               {t("agentPanel.chat")}
-            </button>
+            </Button>
           }
           content={t("agentPanel.chatMode")}
           delayMs={200}
@@ -1140,19 +1213,18 @@ function AgentPanelInner({
         {showCliMode && (
           <DesignSystemTooltip
             trigger={
-              <button
+              <Button
+                size="sm"
+                color="gray"
+                type="button"
                 onClick={() => switchMode("cli")}
                 aria-label={t("agentPanel.cliTerminalMode")}
-                className={cn(
-                  "flex h-6 items-center gap-1 rounded-md px-2 text-xs",
-                  activeMode === "cli"
-                    ? "bg-accent text-foreground"
-                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-                )}
+                variant={activeMode === "cli" ? "soft" : "ghost"}
+                aria-pressed={activeMode === "cli"}
               >
                 <IconTerminal2 size={16} />
                 {t("agentPanel.cli")}
-              </button>
+              </Button>
             }
             content={
               codeAccessEnabled
@@ -1165,19 +1237,18 @@ function AgentPanelInner({
         )}
         <DesignSystemTooltip
           trigger={
-            <button
+            <Button
+              size="sm"
+              color="gray"
+              type="button"
               onClick={() => switchMode("resources")}
               aria-label={t("agentPanel.workspaceMode")}
-              className={cn(
-                "flex h-6 items-center gap-1 rounded-md px-2 text-xs",
-                activeMode === "resources"
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}
+              variant={activeMode === "resources" ? "soft" : "ghost"}
+              aria-pressed={activeMode === "resources"}
             >
               <IconLayoutGrid size={16} />
               {t("agentPanel.workspace")}
-            </button>
+            </Button>
           }
           content={t("agentPanel.workspaceMode")}
           delayMs={200}
@@ -1188,12 +1259,14 @@ function AgentPanelInner({
   );
 
   const [headerMenuOpen, setHeaderMenuOpen] = useState(false);
-  const panelRootRef = useRef<HTMLDivElement>(null);
   const panelWidth = useElementInlineSize(panelRootRef);
   // Only the docked sidebar trades its tabs for a switcher; full-page chat keeps them.
-  const sidebarTabLayout = onCollapse
-    ? resolveAgentPanelTabLayout(panelWidth)
-    : "tabs";
+  const sidebarTabLayout = headerHost
+    ? "switcher"
+    : onCollapse
+      ? resolveAgentPanelTabLayout(panelWidth)
+      : "tabs";
+  const headerButtonSize = headerHost ? "md" : "sm";
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [shareFromMenuOpen, setShareFromMenuOpen] = useState(false);
   const pendingHeaderOverlayRef = useRef<(() => void) | null>(null);
@@ -1215,7 +1288,7 @@ function AgentPanelInner({
         ).toString();
       }
       const url = new URL(window.location.href);
-      url.searchParams.set("thread", threadId);
+      url.searchParams.set(AGENT_THREAD_QUERY_PARAM, threadId);
       return url.toString();
     },
     [threadUrlSync],
@@ -1266,11 +1339,12 @@ function AgentPanelInner({
   // overflow menu drop theirs instead of offering it twice.
   const isThreadSwitcherShown = useCallback(
     (tabs: MultiTabAssistantChatHeaderProps["tabs"]) =>
+      !headerHost &&
       Boolean(onCollapse) &&
       sidebarTabLayout === "switcher" &&
       (Boolean(renderCliTab && showTabBar) ||
         (mode === "chat" && shouldShowAgentPanelSidebarChatTabs(tabs))),
-    [mode, onCollapse, renderCliTab, showTabBar, sidebarTabLayout],
+    [headerHost, mode, onCollapse, renderCliTab, showTabBar, sidebarTabLayout],
   );
 
   const renderHeaderActions = useCallback(
@@ -1324,6 +1398,7 @@ function AgentPanelInner({
                 allowedRoles={["viewer", "editor", "admin"]}
                 resourceTitle={activeTab.label || t("agentPanel.chat")}
                 shareUrl={getChatThreadShareUrl(activeTab.id)}
+                onAgentShareHandoff={onAgentShareHandoff}
                 defaultOpen={onCollapse && shareFromMenuOpen}
                 onOpenChange={onCollapse ? setShareFromMenuOpen : undefined}
               />
@@ -1356,71 +1431,84 @@ function AgentPanelInner({
                 : (newUiTabLabel ?? t("agentPanel.newChat"))
             }
           >
-            <button
+            <IconButton
+              color="gray"
+              variant="ghost"
               onClick={newTabMode === "cli" ? openNewCliTab : addTab}
               aria-label={
                 newTabMode === "cli" && newCliTabLabel
                   ? newCliTabLabel
                   : (newUiTabLabel ?? t("agentPanel.newChat"))
               }
-              className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent/50"
+              size={headerButtonSize}
             >
               <IconPlus size={16} />
-            </button>
+            </IconButton>
           </IconTooltip>
         )}
+        {headerHost && mode === "chat" && toggleHistory ? (
+          <AgentPanelHistoryToggle
+            open={Boolean(showHistory)}
+            onToggle={toggleHistory}
+            label={t("agentChat.tabs.allChats")}
+            size={headerButtonSize}
+          />
+        ) : null}
         {mode === "cli" &&
           (canUseCodeTools || renderCliTab) &&
           !isThreadSwitcherShown(tabs) && (
             <IconTooltip content={t("agentPanel.newTerminal")}>
-              <button
+              <IconButton
+                color="gray"
+                variant="ghost"
                 onClick={openNewCliTab}
                 aria-label={t("agentPanel.newTerminal")}
-                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                size="sm"
               >
                 <IconPlus size={16} />
-              </button>
+              </IconButton>
             </IconTooltip>
           )}
-        <DropdownMenu open={headerMenuOpen} onOpenChange={setHeaderMenuOpen}>
-          <DropdownMenuTrigger asChild>
-            <button
-              className={cn(
-                "flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent/50",
-                headerMenuOpen && "bg-accent text-foreground",
-              )}
-              aria-label={t("agentPanel.panelOptions")}
-            >
-              <IconDotsVertical size={16} />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
+        <Menu open={headerMenuOpen} onOpenChange={setHeaderMenuOpen}>
+          <MenuTrigger
+            render={
+              <IconButton
+                type="button"
+                color="gray"
+                size={headerButtonSize}
+                variant={headerMenuOpen ? "soft" : "ghost"}
+              />
+            }
+            aria-label={t("agentPanel.panelOptions")}
+          >
+            <IconDotsVertical size={16} />
+          </MenuTrigger>
+          <MenuPopup
             align="end"
             sideOffset={6}
-            className="max-h-[var(--radix-dropdown-menu-content-available-height)] w-48 overflow-y-auto"
-            onCloseAutoFocus={(event) => {
-              consumeAgentPanelOverlayFocusRestore(
-                pendingHeaderOverlayRef,
-                event,
-              );
-            }}
+            className="max-h-[var(--available-height)] w-48 overflow-y-auto"
+            finalFocus={() =>
+              consumeAgentPanelOverlayFocusRestore(pendingHeaderOverlayRef)
+            }
           >
-            {onCollapse && (
+            {onCollapse && !headerHost && (
               <>
-                <DropdownMenuItem onSelect={onCollapse}>
+                <MenuItem
+                  onClick={onCollapse}
+                  trailing={<MenuShortcut>{toggleSidebarHint}</MenuShortcut>}
+                >
                   {t("agentPanel.collapseSidebar")}
-                  <DropdownMenuShortcut>
-                    {toggleSidebarHint}
-                  </DropdownMenuShortcut>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
+                </MenuItem>
+                <MenuSeparator />
               </>
             )}
             {onCollapse && mode === "chat" && wideDrawerAction ? (
-              <DropdownMenuItem onSelect={wideDrawerAction}>
+              <MenuItem
+                onClick={wideDrawerAction}
+                trailing={<MenuShortcut>{widenChatHint}</MenuShortcut>}
+              >
                 {wideDrawerLabel}
-                <DropdownMenuShortcut>{widenChatHint}</DropdownMenuShortcut>
-              </DropdownMenuItem>
+              </MenuItem>
             ) : null}
             {fullViewAction?.kind === "callback" && onFullViewRequest ? (
               <AgentPanelFullViewMenuItem
@@ -1429,62 +1517,62 @@ function AgentPanelInner({
                 label={t("agentPanel.openFullView")}
               />
             ) : fullViewAction?.kind === "link" ? (
-              <DropdownMenuItem asChild>
-                <RouterSidebarLink
-                  to={fullViewAction.href}
-                  aria-label={t("agentPanel.openFullView")}
-                >
-                  {t("agentPanel.openFullView")}
-                </RouterSidebarLink>
-              </DropdownMenuItem>
+              <MenuLinkItem
+                render={
+                  <RouterSidebarLink
+                    to={fullViewAction.href}
+                    aria-label={t("agentPanel.openFullView")}
+                  />
+                }
+              >
+                {t("agentPanel.openFullView")}
+              </MenuLinkItem>
             ) : null}
             {integrationsHref ? (
-              <DropdownMenuItem asChild>
-                <RouterSidebarLink to={integrationsHref}>
-                  {t("agentPanel.integrations")}
-                </RouterSidebarLink>
-              </DropdownMenuItem>
+              <MenuLinkItem
+                render={<RouterSidebarLink to={integrationsHref} />}
+              >
+                {t("agentPanel.integrations")}
+              </MenuLinkItem>
             ) : null}
             {(onCollapse && mode === "chat" && wideDrawerAction) ||
             fullViewAction ||
             integrationsHref ? (
-              <DropdownMenuSeparator />
+              <MenuSeparator />
             ) : null}
             {onCollapse &&
               (newTabMode === "cli" || (mode === "cli" && renderCliTab)) && (
                 <>
-                  <DropdownMenuItem onSelect={() => openNewUiTab(addTab)}>
+                  <MenuItem onClick={() => openNewUiTab(addTab)}>
                     {newUiTabLabel ?? t("agentPanel.newChat")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onSelect={openNewCliTab}>
+                  </MenuItem>
+                  <MenuItem onClick={openNewCliTab}>
                     {newCliTabLabel ?? t("agentPanel.newTerminal")}
-                  </DropdownMenuItem>
-                  {mode === "chat" ? <DropdownMenuSeparator /> : null}
+                  </MenuItem>
+                  {mode === "chat" ? <MenuSeparator /> : null}
                 </>
               )}
             {onCollapse &&
               mode === "chat" &&
               newTabMode !== "cli" &&
               !isThreadSwitcherShown(tabs) && (
-                <DropdownMenuItem onSelect={() => openNewUiTab(addTab)}>
+                <MenuItem onClick={() => openNewUiTab(addTab)}>
                   {newUiTabLabel ?? t("agentPanel.newChat")}
-                </DropdownMenuItem>
+                </MenuItem>
               )}
             {onCollapse &&
             mode === "chat" &&
             renderCliTab &&
             newTabMode !== "cli" ? (
-              <DropdownMenuItem onSelect={openNewCliTab}>
+              <MenuItem onClick={openNewCliTab}>
                 {newCliTabLabel ?? t("agentPanel.newTerminal")}
-              </DropdownMenuItem>
+              </MenuItem>
             ) : null}
             {mode === "chat" &&
             newTabMode !== "cli" &&
             onNewCliTab &&
             newCliTabLabel ? (
-              <DropdownMenuItem onSelect={onNewCliTab}>
-                {newCliTabLabel}
-              </DropdownMenuItem>
+              <MenuItem onClick={onNewCliTab}>{newCliTabLabel}</MenuItem>
             ) : null}
             {onCollapse &&
               mode === "chat" &&
@@ -1499,8 +1587,8 @@ function AgentPanelInner({
                   return null;
                 }
                 return (
-                  <DropdownMenuItem
-                    onSelect={(event) =>
+                  <MenuItem
+                    onClick={(event) =>
                       deferAgentPanelOverlayOpen(
                         event,
                         closeHeaderMenuForOverlay,
@@ -1510,12 +1598,12 @@ function AgentPanelInner({
                     }
                   >
                     {t("agentChat.share.share", { defaultValue: "Share" })}
-                  </DropdownMenuItem>
+                  </MenuItem>
                 );
               })()}
-            {mode === "chat" && toggleHistory && (
-              <DropdownMenuItem
-                onSelect={(event) =>
+            {mode === "chat" && toggleHistory && !headerHost && (
+              <MenuItem
+                onClick={(event) =>
                   deferAgentPanelOverlayOpen(
                     event,
                     closeHeaderMenuForOverlay,
@@ -1527,7 +1615,7 @@ function AgentPanelInner({
                 {showHistory
                   ? t("agentPanel.hideChats")
                   : t("agentPanel.allChats")}
-              </DropdownMenuItem>
+              </MenuItem>
             )}
             {mode === "chat" && (
               <RunsTrayMenuItem
@@ -1537,34 +1625,32 @@ function AgentPanelInner({
                 onOpenThread={openRunThread}
               />
             )}
-            {mode === "chat" && <DropdownMenuSeparator />}
+            {mode === "chat" && <MenuSeparator />}
             {mode === "cli" && availableClisState.status === "error" ? (
               <>
-                <DropdownMenuItem
-                  onSelect={(event) => {
-                    event.preventDefault();
-                    retryAvailableClis();
-                  }}
-                  className="text-muted-foreground"
+                <MenuItem
+                  closeOnClick={false}
+                  onClick={retryAvailableClis}
+                  className="text-fg-muted"
                 >
                   {t("agentChat.agentPanel.clisLoadFailed")}
-                  <span className="ms-auto text-foreground">
+                  <span className="ms-auto text-fg">
                     {t("agentChat.common.retry")}
                   </span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
+                </MenuItem>
+                <MenuSeparator />
               </>
             ) : null}
             {mode === "cli" && availableClis.length > 0 && (
               <>
                 {availableClis.map((cli) => (
-                  <DropdownMenuItem
+                  <MenuItem
                     key={cli.command}
-                    onSelect={() => selectCli(cli.command)}
+                    onClick={() => selectCli(cli.command)}
                     className={cn(
                       cli.command === selectedCli
                         ? "font-medium"
-                        : "text-muted-foreground",
+                        : "text-fg-muted",
                     )}
                   >
                     {cli.command === selectedCli ? (
@@ -1573,14 +1659,15 @@ function AgentPanelInner({
                       <span className="w-3" />
                     )}
                     {cli.label}
-                  </DropdownMenuItem>
+                  </MenuItem>
                 ))}
-                <DropdownMenuSeparator />
+                <MenuSeparator />
               </>
             )}
+            {mode === "chat" ? <ConnectToYourAgentMenuItem /> : null}
             {feedbackEnabled ? (
-              <DropdownMenuItem
-                onSelect={(event) =>
+              <MenuItem
+                onClick={(event) =>
                   deferAgentPanelOverlayOpen(
                     event,
                     closeHeaderMenuForOverlay,
@@ -1590,77 +1677,75 @@ function AgentPanelInner({
                 }
               >
                 {t("agentPanel.feedback")}
-              </DropdownMenuItem>
+              </MenuItem>
             ) : null}
             {((mode === "chat" && activeTabId) ||
               (mode === "cli" &&
                 (canUseCodeTools || renderCliTab) &&
                 activeCliTab)) && (
               <>
-                <DropdownMenuSeparator />
+                <MenuSeparator />
                 {mode === "chat" ? (
                   shouldShowAgentPanelChatTabBar(tabs, activeTabId) ? (
                     <>
-                      <DropdownMenuItem onSelect={() => closeTab(activeTabId)}>
-                        {t("agentPanel.closeTab")}
-                        <DropdownMenuShortcut>
-                          {closeTabHint}
-                        </DropdownMenuShortcut>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onSelect={() => closeOtherTabs(activeTabId)}
+                      <MenuItem
+                        onClick={() => closeTab(activeTabId)}
+                        trailing={<MenuShortcut>{closeTabHint}</MenuShortcut>}
                       >
+                        {t("agentPanel.closeTab")}
+                      </MenuItem>
+                      <MenuItem onClick={() => closeOtherTabs(activeTabId)}>
                         {t("agentPanel.closeOtherTabs")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => closeAllTabs()}>
+                      </MenuItem>
+                      <MenuItem
+                        onClick={() => closeAllTabs()}
+                        trailing={
+                          <MenuShortcut>{closeAllTabsHint}</MenuShortcut>
+                        }
+                      >
                         {t("agentPanel.closeAllTabs")}
-                        <DropdownMenuShortcut>
-                          {closeAllTabsHint}
-                        </DropdownMenuShortcut>
-                      </DropdownMenuItem>
+                      </MenuItem>
                     </>
                   ) : (
-                    <DropdownMenuItem onSelect={clearActiveTab}>
+                    <MenuItem onClick={clearActiveTab}>
                       {t("agentPanel.clearChat")}
-                    </DropdownMenuItem>
+                    </MenuItem>
                   )
                 ) : (
                   <>
-                    <DropdownMenuItem
-                      onSelect={() => closeCliTab(activeCliTab)}
+                    <MenuItem
+                      onClick={() => closeCliTab(activeCliTab)}
+                      trailing={<MenuShortcut>{closeTabHint}</MenuShortcut>}
                     >
                       {t("agentPanel.closeTab")}
-                      <DropdownMenuShortcut>
-                        {closeTabHint}
-                      </DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onSelect={() => closeOtherCliTabs(activeCliTab)}
-                    >
+                    </MenuItem>
+                    <MenuItem onClick={() => closeOtherCliTabs(activeCliTab)}>
                       {t("agentPanel.closeOtherTabs")}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => closeAllCliTabs()}>
+                    </MenuItem>
+                    <MenuItem
+                      onClick={() => closeAllCliTabs()}
+                      trailing={<MenuShortcut>{closeAllTabsHint}</MenuShortcut>}
+                    >
                       {t("agentPanel.closeAllTabs")}
-                      <DropdownMenuShortcut>
-                        {closeAllTabsHint}
-                      </DropdownMenuShortcut>
-                    </DropdownMenuItem>
+                    </MenuItem>
                   </>
                 )}
               </>
             )}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        {onCollapse && showCollapseButton && (
+          </MenuPopup>
+        </Menu>
+        {onCollapse && showCollapseButton && !headerHost && (
           <IconTooltip content={t("agentPanel.collapseSidebar")}>
-            <button
+            <IconButton
+              color="gray"
+              variant="ghost"
               type="button"
               onClick={onCollapse}
               aria-label={t("agentPanel.collapseSidebar")}
-              className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent/50"
+              size="sm"
             >
               <IconX size={16} />
-            </button>
+            </IconButton>
           </IconTooltip>
         )}
       </div>
@@ -1680,6 +1765,8 @@ function AgentPanelInner({
       feedbackOpen,
       feedbackEnabled,
       getChatThreadShareUrl,
+      headerButtonSize,
+      headerHost,
       headerMenuOpen,
       isWideDrawer,
       mode,
@@ -1708,6 +1795,7 @@ function AgentPanelInner({
       t,
       wideDrawerAction,
       wideDrawerLabel,
+      onAgentShareHandoff,
       widenChatHint,
     ],
   );
@@ -1726,6 +1814,8 @@ function AgentPanelInner({
       const activeTab = activeTabId
         ? tabs.find((tab) => tab.id === activeTabId)
         : undefined;
+      const pageTitle =
+        activeTab?.label || (newUiTabLabel ?? t("agentPanel.newChat"));
       const pageHeaderVisible = shouldShowAgentPanelPageHeader(
         tabs,
         activeTabId,
@@ -1769,46 +1859,52 @@ function AgentPanelInner({
               <div
                 aria-hidden="true"
                 data-agent-page-chat-fade=""
-                className="agent-kit-page-fade pointer-events-none absolute inset-x-0 h-5 bg-gradient-to-b from-background/80 to-transparent"
+                className="agent-kit-page-fade pointer-events-none absolute inset-x-0 h-5 bg-gradient-to-b from-surface-canvas/80 to-transparent"
               />
               <header
                 data-agent-page-chat-header=""
-                className="agent-kit-page-header absolute inset-x-0 top-0 flex items-center gap-3 border-b border-border/70 px-3 sm:px-4"
+                className="agent-kit-page-header absolute inset-x-0 top-0 flex items-center gap-3 border-b border-line/70 px-3 sm:px-4"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   {pageHeaderLeadingSlot}
-                  <h1 className="truncate text-xs font-medium text-foreground">
-                    {activeTab?.label || t("agentPanel.newChat")}
+                  <h1
+                    className="truncate text-xs font-medium text-fg"
+                    title={pageTitle}
+                  >
+                    {pageTitle}
                   </h1>
                   {pageHeaderActions.showPageTitleMenu ? (
-                    <DropdownMenu
+                    <Menu
                       open={headerMenuOpen}
                       onOpenChange={setHeaderMenuOpen}
                     >
-                      <DropdownMenuTrigger asChild>
-                        <button
-                          type="button"
-                          data-agent-page-title-menu=""
-                          aria-label={t("agentPanel.panelOptions")}
-                          className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground"
-                        >
-                          <IconDotsVertical size={16} />
-                        </button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent
+                      <MenuTrigger
+                        type="button"
+                        data-agent-page-title-menu=""
+                        aria-label={t("agentPanel.panelOptions")}
+                        render={
+                          <IconButton
+                            size="sm"
+                            color="gray"
+                            variant={headerMenuOpen ? "soft" : "ghost"}
+                          />
+                        }
+                      >
+                        <IconDotsVertical size={16} />
+                      </MenuTrigger>
+                      <MenuPopup
                         align="start"
                         sideOffset={5}
                         className="w-44"
-                        onCloseAutoFocus={(event) => {
+                        finalFocus={() =>
                           consumeAgentPanelOverlayFocusRestore(
                             pendingHeaderOverlayRef,
-                            event,
-                          );
-                        }}
+                          )
+                        }
                       >
                         {toggleHistory ? (
-                          <DropdownMenuItem
-                            onSelect={(event) =>
+                          <MenuItem
+                            onClick={(event) =>
                               deferAgentPanelOverlayOpen(
                                 event,
                                 closeHeaderMenuForOverlay,
@@ -1820,18 +1916,18 @@ function AgentPanelInner({
                             {showHistory
                               ? t("agentPanel.hideChats")
                               : t("agentPanel.allChats")}
-                          </DropdownMenuItem>
+                          </MenuItem>
                         ) : null}
                         {activeTabMessageCount > 0 ? (
-                          <DropdownMenuItem onSelect={clearActiveTab}>
+                          <MenuItem onClick={clearActiveTab}>
                             {t("agentPanel.clearChat")}
-                          </DropdownMenuItem>
+                          </MenuItem>
                         ) : null}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                      </MenuPopup>
+                    </Menu>
                   ) : null}
                   {activeTab?.status === "running" ? (
-                    <span className="size-1.5 shrink-0 rounded-full bg-muted-foreground/55 animate-pulse motion-reduce:animate-none" />
+                    <span className="size-1.5 shrink-0 rounded-full bg-fg-muted/55 animate-pulse motion-reduce:animate-none" />
                   ) : null}
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
@@ -1842,23 +1938,26 @@ function AgentPanelInner({
                       allowedRoles={["viewer", "editor", "admin"]}
                       resourceTitle={activeTab.label || t("agentPanel.chat")}
                       shareUrl={getChatThreadShareUrl(activeTab.id)}
+                      onAgentShareHandoff={onAgentShareHandoff}
                       triggerContent={pageHeaderShareTriggerContent}
                     />
                   ) : null}
                   {toolbarSlot}
                   {showNewChatAction ? (
                     <IconTooltip content={t("agentPanel.newChat")}>
-                      <button
+                      <IconButton
+                        color="gray"
+                        variant="ghost"
                         type="button"
                         data-agent-page-new-chat=""
                         aria-label={t("agentPanel.newChat")}
                         onClick={() => {
                           addTab();
                         }}
-                        className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        size="sm"
                       >
                         <IconPlus size={16} aria-hidden="true" />
-                      </button>
+                      </IconButton>
                     </IconTooltip>
                   ) : null}
                 </div>
@@ -1872,6 +1971,8 @@ function AgentPanelInner({
       getChatThreadShareUrl,
       closeHeaderMenuForOverlay,
       headerMenuOpen,
+      newUiTabLabel,
+      onAgentShareHandoff,
       onPageHeaderVisibilityChange,
       pageHeaderLeadingSlot,
       pageHeaderShareTriggerContent,
@@ -1948,15 +2049,50 @@ function AgentPanelInner({
       const chatThreadItems = (): AgentPanelThreadItem[] =>
         mainTabs.map((tab) => ({
           id: tab.id,
-          label: tab.label || t("agentPanel.newChat"),
+          label: tab.label || (newUiTabLabel ?? t("agentPanel.newChat")),
           active: isActiveMainTab(tab),
           running: tab.status === "running",
         }));
       const newChatLabel = newUiTabLabel ?? t("agentPanel.newChat");
-      const renderUnifiedSurfaceTabs = () =>
+      const renderSubAgentTabs = (bordered: boolean) => (
+        <div
+          className={cn(
+            "flex items-center px-2 py-0.5 gap-0.5 bg-fill-neutral/30",
+            bordered && "border-b border-line",
+          )}
+        >
+          <AgentPanelTabList label={t("agentChat.agentPanel.subAgentTabs")}>
+            <AgentPanelTab
+              size="compact"
+              label={t("agentChat.agentPanel.mainThread")}
+              active={activeTabId === focusParentId}
+              tabRef={
+                activeTabId === focusParentId ? activeTabRefCb : undefined
+              }
+              onSelect={() => setActiveTabId(focusParentId)}
+              closeLabel={t("agentPanel.closeTab")}
+            />
+            {childTabs.map((tab) => (
+              <AgentPanelTab
+                key={tab.id}
+                size="compact"
+                label={tab.subAgentName || tab.label}
+                active={tab.id === activeTabId}
+                running={tab.status === "running"}
+                tabRef={tab.id === activeTabId ? activeTabRefCb : undefined}
+                onSelect={() => setActiveTabId(tab.id)}
+                onClose={() => closeTab(tab.id)}
+                closeLabel={t("agentPanel.closeTab")}
+              />
+            ))}
+          </AgentPanelTabList>
+        </div>
+      );
+      const renderUnifiedSurfaceTabs = (triggerSize?: "sm" | "md") =>
         mode === "cli" ? (
           <AgentPanelThreadNav
             layout={sidebarTabLayout}
+            triggerSize={triggerSize}
             tabListLabel={t("agentChat.agentPanel.terminalTabs")}
             items={cliTabs.map((id, index) => ({
               id,
@@ -1978,6 +2114,7 @@ function AgentPanelInner({
         ) : (
           <AgentPanelThreadNav
             layout={sidebarTabLayout}
+            triggerSize={triggerSize}
             tabListLabel={t("agentChat.agentPanel.chatTabs")}
             items={chatThreadItems()}
             activeTabRef={activeTabRefCb}
@@ -1992,6 +2129,54 @@ function AgentPanelInner({
           />
         );
 
+      if (headerHost) {
+        const headerActions = renderHeaderActions({
+          activeChatSessionId: activeTabId,
+          activeTabId,
+          activeTabMessageCount,
+          addTab,
+          clearActiveTab,
+          closeAllTabs,
+          closeOtherTabs,
+          closeTab,
+          showHistory,
+          tabs,
+          toggleHistory,
+        });
+        return (
+          <div className="agent-sidebar-chat-header flex shrink-0 flex-col">
+            {createPortal(
+              <div
+                className="flex min-w-0 flex-1 items-center gap-0.5"
+                data-agent-panel-head=""
+              >
+                <div className="flex min-w-0 flex-1 items-center">
+                  {mode === "chat" ? (
+                    <AgentPanelThreadSwitcher
+                      tabListLabel={t("agentChat.agentPanel.chatTabs")}
+                      items={chatThreadItems()}
+                      onSelect={setActiveTabId}
+                      onClose={closeTab}
+                      newLabel={newChatLabel}
+                      closeLabel={t("agentPanel.closeTab")}
+                      triggerSize="md"
+                    />
+                  ) : (
+                    renderUnifiedSurfaceTabs("md")
+                  )}
+                </div>
+                {headerActions}
+              </div>,
+              headerHost,
+            )}
+            {mode === "chat" && chatNotice ? (
+              <div className="border-b border-line">{chatNotice}</div>
+            ) : null}
+            {mode === "chat" && hasSubTabs ? renderSubAgentTabs(true) : null}
+          </div>
+        );
+      }
+
       return (
         <div
           className="agent-sidebar-chat-header flex flex-col shrink-0"
@@ -2004,7 +2189,7 @@ function AgentPanelInner({
           <div
             className={cn(
               AGENT_PANEL_HEADER_CLASS,
-              !onCollapse && "border-b border-border",
+              !onCollapse && "border-b border-line",
             )}
             style={AGENT_PANEL_HEADER_STYLE}
           >
@@ -2047,7 +2232,7 @@ function AgentPanelInner({
             </div>
           </div>
           {mode === "chat" && chatNotice ? (
-            <div className="border-b border-border">{chatNotice}</div>
+            <div className="border-b border-line">{chatNotice}</div>
           ) : null}
           {/* Tab bar: only visible when there is actually more than one tab to switch between. */}
           {showTabBar &&
@@ -2068,7 +2253,7 @@ function AgentPanelInner({
               return (
                 <>
                   {!showSidebarChatTabs && (
-                    <div className="flex items-center px-2 py-1 border-b border-border gap-0.5">
+                    <div className="flex items-center px-2 py-1 border-b border-line gap-0.5">
                       <AgentPanelTabList
                         label={
                           mode === "chat"
@@ -2115,49 +2300,9 @@ function AgentPanelInner({
                       </AgentPanelTabList>
                     </div>
                   )}
-                  {/* Sub-agent tab row — shown when the active context has children */}
-                  {mode === "chat" && hasSubTabs && (
-                    <div
-                      className={cn(
-                        "flex items-center px-2 py-0.5 gap-0.5 bg-muted/30",
-                        !showSidebarChatTabs && "border-b border-border",
-                      )}
-                    >
-                      <AgentPanelTabList
-                        label={t("agentChat.agentPanel.subAgentTabs")}
-                      >
-                        <AgentPanelTab
-                          size="compact"
-                          label={t("agentChat.agentPanel.mainThread")}
-                          active={activeTabId === focusParentId}
-                          tabRef={
-                            activeTabId === focusParentId
-                              ? activeTabRefCb
-                              : undefined
-                          }
-                          onSelect={() => setActiveTabId(focusParentId)}
-                          closeLabel={t("agentPanel.closeTab")}
-                        />
-                        {childTabs.map((tab) => (
-                          <AgentPanelTab
-                            key={tab.id}
-                            size="compact"
-                            label={tab.subAgentName || tab.label}
-                            active={tab.id === activeTabId}
-                            running={tab.status === "running"}
-                            tabRef={
-                              tab.id === activeTabId
-                                ? activeTabRefCb
-                                : undefined
-                            }
-                            onSelect={() => setActiveTabId(tab.id)}
-                            onClose={() => closeTab(tab.id)}
-                            closeLabel={t("agentPanel.closeTab")}
-                          />
-                        ))}
-                      </AgentPanelTabList>
-                    </div>
-                  )}
+                  {mode === "chat" && hasSubTabs
+                    ? renderSubAgentTabs(!showSidebarChatTabs)
+                    : null}
                 </>
               );
             })()}
@@ -2169,6 +2314,7 @@ function AgentPanelInner({
       renderHeaderActions,
       renderModeButtons,
       chatNotice,
+      headerHost,
       canUseCodeTools,
       feedbackOpen,
       headerMenuOpen,
@@ -2245,6 +2391,7 @@ function AgentPanelInner({
               agentChatSurface={effectiveAgentChatSurface}
               apiUrl={apiUrl}
               showHeader={false}
+              newChatTitle={newUiTabLabel}
               renderHeader={showHeader ? renderChatHeader : undefined}
               showTabBar={showTabBar}
               renderOverlay={
@@ -2268,6 +2415,9 @@ function AgentPanelInner({
               restoreActiveThread={restoreActiveThread}
               scope={scope}
               isolateHistoryByScope={isolateHistoryByScope}
+              historyShowNewChat={historyShowNewChat}
+              historyGroupByDate={historyGroupByDate}
+              collapseHistoryEdits={collapseHistoryEdits}
               composerAutoFocus={composerAutoFocus}
               showScopeBadge={showScopeBadge}
               browserTabId={browserTabId}
@@ -2344,7 +2494,7 @@ function AgentPanelInner({
             <Suspense
               fallback={
                 <div className="flex h-full flex-col min-h-0" aria-hidden>
-                  <div className="flex shrink-0 items-center justify-between border-b border-border px-2 py-1.5">
+                  <div className="flex shrink-0 items-center justify-between border-b border-line px-2 py-1.5">
                     <div className="flex items-center gap-1">
                       <Skeleton className="h-5 w-16 rounded" />
                       <Skeleton className="h-5 w-14 rounded" />
@@ -2506,7 +2656,7 @@ class AgentPanelErrorBoundary extends React.Component<
 function AgentPanelReloadingNotice() {
   const t = useT();
   return (
-    <div className="flex h-full items-center justify-center p-6 text-center text-xs text-muted-foreground">
+    <div className="flex h-full items-center justify-center p-6 text-center text-xs text-fg-muted">
       {t("agentPanel.uiError.reloading")}
     </div>
   );
@@ -2523,20 +2673,22 @@ function AgentPanelErrorFallback({
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
       <div className="max-w-[260px] space-y-1">
-        <p className="text-sm font-medium text-foreground">
+        <p className="text-sm font-medium text-fg">
           {t("agentPanel.uiError.title")}
         </p>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-fg-muted">
           {t("agentPanel.uiError.description")}
         </p>
       </div>
-      <button
+      <Button
+        color="gray"
+        size="sm"
+        variant="outline"
         type="button"
-        className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent"
         onClick={onReset}
       >
         {t("agentPanel.uiError.reset")}
-      </button>
+      </Button>
       <ErrorReportActions
         appName="Agent panel"
         title={t("agentPanel.uiError.title")}
@@ -2629,7 +2781,7 @@ export function AgentChatSurface({
         showPageHeader ?? shouldDefaultAgentChatSurfacePageHeader(mode)
       }
       className={cn(
-        pageMode && "h-full min-h-0 w-full overflow-hidden bg-background",
+        pageMode && "h-full min-h-0 w-full overflow-hidden bg-surface-canvas",
         chatViewTransition && AGENT_CHAT_VIEW_TRANSITION_CLASS,
         className,
       )}

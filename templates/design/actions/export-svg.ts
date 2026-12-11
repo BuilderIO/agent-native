@@ -1,9 +1,8 @@
 import { defineAction } from "@agent-native/core/action";
 import { resolveAccess } from "@agent-native/core/sharing";
-import { eq } from "drizzle-orm";
 import { z } from "zod";
 
-import { getDb, schema } from "../server/db/index.js";
+import { getDb } from "../server/db/index.js";
 import {
   trackDesignExported,
   withDesignExportFailureTracking,
@@ -14,6 +13,8 @@ import {
   exportFilename,
   trySaveExportFile,
 } from "../server/lib/design-export.js";
+import { readDesignFilesInEditorOrder } from "../server/lib/design-file-order.js";
+import { savedTweakCssVars } from "../server/lib/export-tweaks.js";
 import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
@@ -45,6 +46,7 @@ export default defineAction({
       .describe("SVG viewport height in pixels"),
   }),
   readOnly: true,
+  mcpTool: "search",
   run: trackSvgExportFailures(async ({ id, width, height }, ctx, facts) => {
     const access = await resolveAccess("design", id);
     if (!access) throw new Error(`Design not found: ${id}`);
@@ -53,10 +55,7 @@ export default defineAction({
     const row = access.resource;
     const db = getDb();
 
-    const files = await db
-      .select()
-      .from(schema.designFiles)
-      .where(eq(schema.designFiles.designId, id));
+    const files = await readDesignFilesInEditorOrder(db, id);
     const exportFiles = files.filter((file) => !isBoardFile(file.filename));
     facts.fileCount = exportFiles.length;
 
@@ -64,6 +63,7 @@ export default defineAction({
       title: row.title,
       files: exportFiles,
       screenLayout: "merged",
+      tweakCssVars: savedTweakCssVars(row.data),
     });
     const svg = buildSvgForeignObject({
       html,

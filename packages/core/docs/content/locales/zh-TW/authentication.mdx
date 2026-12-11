@@ -93,12 +93,12 @@ Auth 是透過 auth 伺服器外掛中的 `autoMountAuth(app)` 自動設定的�
 一些標誌對此進行了調整；完整詳細資訊位於 [Environment Variables](#environment-variables) 表中：
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — 使用本機開發中的普通註冊頁面而不是自動開發帳戶。
-- `AUTH_DISABLED=true` — 完全跳過登入/註冊，並以一個共用使用者身分執行每個請求（僅限本機開發/預覽/示範，切勿與真實使用者一起進行正式環境）。
+- `AUTH_DISABLED=true` — 完全跳過登入/註冊，並以一個共用使用者身分執行每個請求。僅限在迴路（`localhost`）伺服器上進行本機開發；切勿在託管預覽、示範或正式環境中設定。
 - `AUTH_MODE=local` — 僅影響 CLI/代理身分（開發使用者 `pnpm action` 執行時的身分）；它**不是**瀏覽器登入繞過。
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+`AUTH_DISABLED=true` 會讓**每個請求都以同一個共用使用者身分登入**，因此任何能連到該伺服器的人都擁有完整存取權。僅在迴路（`localhost`）伺服器上進行本機開發時使用。託管預覽、示範和正式環境需要真正的登入；對於 QA 預覽，`AUTH_SKIP_EMAIL_VERIFICATION=1` 可以免去等待郵件，而不必關閉驗證。
 
 </Callout>
 
@@ -340,6 +340,74 @@ export default createAuthPlugin({
 
 自訂驗證也必須設定選用回呼 `AuthOptions.getBrowserSession`，供 UI 功能和瀏覽器核准使用。它接受 `H3Event` 並傳回 `AuthSession | null`，與 `getSession` 相同，但只能讀取瀏覽器 Cookie，絕不可讀取 bearer token、查詢 token 或其他標頭。沒有這個明確的 hook 時，這些僅限瀏覽器的操作會傳回 `401`。
 
+使用自訂 `getSession` 時，框架沒有自己的登入表單。`POST /_agent-native/auth/login` 會回傳 `501`，`/_agent-native/auth/logout` 只清除框架自己的 Cookie，因此使用者透過驗證提供者的瀏覽器 SDK 登入與登出。以下兩個選項控制登入文件：
+
+- `loginHtml`：一份完整的 HTML 文件，在 `/sign-in`、`/login`、`/signup` 和舊版 `/_agent-native/sign-in` 上提供；訪客未登入時，MCP Connect 和 OAuth 授權等框架頁面也會回傳它。所有訪客拿到的都是 CDN 快取的同一份副本，所以請保持靜態，並在瀏覽器 JavaScript 中檢查工作階段。匿名訪客造訪私人頁面時，會帶著編碼在查詢參數中的目的地抵達 `/sign-in`；`@agent-native/core/shared` 中的 `signInJourneyInlineScript()` 負責解碼並驗證它，用法見下方範例。未設定 `loginHtml` 時，這些路徑會顯示 "Sign in is not configured" 頁面。
+- `rootAuth`：同時在 `/` 上提供登入文件，並附上一段指令碼，把已登入的訪客帶到應用程式的首頁路徑。設定 `loginHtml` 時預設為 `true`；首頁路徑為 `/` 或位於共用驗證的工作區時不會生效。
+
+這兩個選項也適用於 Better Auth：此時 `loginHtml` 會取代內建登入頁，設定 `marketing` 時 `rootAuth` 也預設為 `true`。
+
+### Clerk 範例 {#byoa-clerk}
+
+Clerk 的瀏覽器 SDK 負責讓使用者登入，並把 Clerk 的 `__session` Cookie 保留在你的應用程式網域上。伺服器端 `getSession` 會在 API 與框架請求中用 `@clerk/backend` 驗證這個 Cookie；SSR 從不呼叫它。請先把電子郵件加入 Clerk 的工作階段權杖（Clerk Dashboard，**Sessions**，**Customize session token**），值為 `{"primaryEmail": "{{user.primary_email_address}}"}`，這樣每個請求的驗證都不需要額外呼叫 Clerk API。
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+設定 `CLERK_SECRET_KEY`、`CLERK_PUBLISHABLE_KEY` 和 `CLERK_FRONTEND_API`（Clerk Dashboard 中的 Frontend API 主機），並把 `authorizedParties` 換成你的應用程式來源。`__anCreateSignInJourney` 的兩個參數是應用程式的基礎路徑與首頁路徑。`getBrowserSession` 只傳遞 cookie 標頭，因此 Bearer 權杖無法冒充瀏覽器工作階段。登出請使用 `Clerk.signOut()`。
+
 ## 公開工作區應用 {#public-workspace-apps}
 
 工作區應用程式預設為內部應用程式。讓匿名訪客載入公開
@@ -459,10 +527,10 @@ const state = encodeOAuthState({
 
 | 變數                                    | 目的                                                                                                                 |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`                    | 更好的驗證簽名金鑰（如果未設定，則自動生成）                                                                         |
+| `BETTER_AUTH_SECRET`                    | 用於工作階段與 Builder.io 連線權杖的簽名金鑰。正式環境必須設定，包括使用自訂驗證時；本機開發未設定時會自動產生       |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | 在 QA/預覽環境中設定為 `1`，讓電子郵件/密碼註冊無需驗證即可繼續進行；預設情況下跳過本機開發/測試                     |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | 設定為 `0` 或 `1` 可為任何環境（包括正式環境）宣告密碼註冊的驗證政策；優先於 `AUTH_SKIP_EMAIL_VERIFICATION`          |
-| `AUTH_DISABLED`                         | 設定為`true`或`1`跳過登入/註冊；所有請求都作為一個共用使用者執行（僅限本機開發/預覽 - 不適用於真實使用者的正式環境） |
+| `AUTH_DISABLED`                         | 設定為`true`或`1`跳過登入/註冊；所有請求都作為一個共用使用者執行（僅限 localhost 本機開發 - 不適用於託管或正式環境） |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | 設定為 `1` 以在新的開發資料庫上停用本機主機自動登入                                                                  |
 | `AUTH_MODE`                             | `local` 僅解析 CLI/代理身分（開發使用者 `pnpm action` 作為其執行）；絕不繞過瀏覽器登入                               |
 | `COOKIE_DOMAIN`                         | 選取跨同一資料庫子域共用工作階段 Cookie（請參閱 [Cookie Realms](#cookie-realms)）                                    |

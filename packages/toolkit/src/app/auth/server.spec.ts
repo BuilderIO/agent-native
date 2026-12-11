@@ -1,6 +1,5 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
   getOnboardingHtml,
@@ -8,19 +7,19 @@ import {
 } from "@agent-native/core/server/onboarding-html";
 import { beforeAll, describe, expect, it } from "vitest";
 
+import { readTemplateScope } from "../../../../core/vitest.template-scope.js";
+import { workspaceRoot as repoRoot } from "../../../../core/vitest.workspace-root.js";
 import {
   loadAuthPageRenderers,
   renderAuthPage,
   renderAuthResetPasswordPage,
 } from "./server.js";
 
-const repoRoot = fileURLToPath(new URL("../../../../../", import.meta.url));
+const scope = readTemplateScope();
 const templatesRoot = join(repoRoot, "templates");
-const templateAuthPlugins = readdirSync(templatesRoot, {
-  withFileTypes: true,
-})
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => join(templatesRoot, entry.name, "server/plugins/auth.ts"))
+const templateAuthPlugins = scope
+  .list(() => true, { directoriesOnly: true })
+  .map((name) => join(templatesRoot, name, "server/plugins/auth.ts"))
   .filter((path) => {
     try {
       readFileSync(path);
@@ -32,7 +31,9 @@ const templateAuthPlugins = readdirSync(templatesRoot, {
 const firstPartyAuthPlugins = [
   ...templateAuthPlugins,
   join(repoRoot, "packages/docs/server/plugins/auth.ts"),
-  join(repoRoot, "packages/dispatch/src/server/plugins/auth.ts"),
+  ...(scope.includes("dispatch")
+    ? [join(repoRoot, "packages/dispatch/src/server/plugins/auth.ts")]
+    : []),
   join(repoRoot, "packages/core/src/templates/default/server/plugins/auth.ts"),
 ];
 

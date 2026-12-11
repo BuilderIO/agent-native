@@ -9,10 +9,10 @@ import {
 describe("failure report", () => {
   it("builds the canonical thread deep link and encodes the id", () => {
     expect(chatThreadUrl("https://mail.agent-native.com/", "thr_1")).toBe(
-      "https://mail.agent-native.com/?thread=thr_1",
+      "https://mail.agent-native.com/?agentThread=thr_1",
     );
     expect(chatThreadUrl("https://agent-native.com/mail", "a b&c")).toBe(
-      "https://agent-native.com/mail/?thread=a%20b%26c",
+      "https://agent-native.com/mail/?agentThread=a%20b%26c",
     );
   });
 
@@ -31,7 +31,7 @@ describe("failure report", () => {
       {
         appId: "mail",
         threadId: "thr_1",
-        threadUrl: "https://mail.agent-native.com/?thread=thr_1",
+        threadUrl: "https://mail.agent-native.com/?agentThread=thr_1",
         runId: "run_1",
         errorCode: "credential_rejected",
         occurredAt: "2026-10-01T12:00:00.000Z",
@@ -44,7 +44,7 @@ describe("failure report", () => {
       "Agent-Native failure report",
       "error: The provider rejected the credential",
       "app: mail",
-      "thread: https://mail.agent-native.com/?thread=thr_1",
+      "thread: https://mail.agent-native.com/?agentThread=thr_1",
       "run: run_1",
       "code: credential_rejected",
       "time: 2026-10-01T12:00:00.000Z",

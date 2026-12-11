@@ -42,7 +42,7 @@ const { AGENT_NATIVE_ANALYTICS_PROVIDER } =
   await import("../tracking/providers.js");
 
 beforeAll(async () => {
-  database = await createTestPglite();
+  database = await createTestPglite({ reuseEmptyBootstrap: true });
   await database.exec(
     "CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at BIGINT NOT NULL)",
   );

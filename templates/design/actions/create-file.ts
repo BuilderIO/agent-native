@@ -10,13 +10,17 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { designChangeResource } from "../server/lib/design-change-resource.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { ensureDesignPages } from "../server/lib/design-pages.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
-import {
-  checkpointSkippedResultField,
-  snapshotDesignBeforeAgentEdit,
-} from "../server/lib/design-versions.js";
+import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { readDesignDataForUpdate } from "../server/lib/screen-frame-type-store.js";
 import { screenRestoreContentHashes } from "../server/lib/screen-restore-claims.js";
+import {
+  assertVisualEditBoardDataSize,
+  assertVisualEditBoardFileCount,
+  assertVisualEditBoardFileSize,
+  assertVisualEditCapabilityDesign,
+} from "../server/lib/visual-edit-capability.js";
 import { withDesignSourceMutationTransaction } from "../server/source-workspace.js";
 import {
   mergeCanvasFramePlacements,
@@ -130,6 +134,14 @@ export default defineAction({
       .describe(
         "Screen in this design to copy metadata from while duplicating.",
       ),
+    pageId: z
+      .string()
+      .min(1)
+      .max(256)
+      .optional()
+      .describe(
+        "Page (list-design-pages) to add the frame to. Omit for the first page.",
+      ),
     ifNameTaken: z
       .enum(["fail", "next-free"])
       .optional()
@@ -149,6 +161,7 @@ export default defineAction({
         'Set "hubspot-email" only for a HubSpot marketing email HTML frame: it is placed 600px wide with no device variants and keeps email authoring rules on later edits. "web" keeps a copied screen ordinary when its HTML still carries a legacy email marker. Omit for every other screen.',
       ),
   }),
+  capabilityScopes: ["visual-edit"],
   run: async (
     {
       designId,
@@ -158,6 +171,7 @@ export default defineAction({
       frameType,
       restoreClaimId,
       duplicateSourceFileId,
+      pageId,
       ifNameTaken,
     },
     context,
@@ -189,6 +203,14 @@ export default defineAction({
     }
 
     await assertAccess("design", designId, "editor");
+    assertVisualEditCapabilityDesign(designId);
+    assertVisualEditBoardFileSize(content);
+    if (
+      pageId &&
+      !(await ensureDesignPages(designId)).some((page) => page.id === pageId)
+    ) {
+      fail("Page not found", { errorCode: "not_found", statusCode: 404 });
+    }
 
     assertHubSpotEmailFileType({
       fileType,
@@ -200,10 +222,9 @@ export default defineAction({
           : frameTypeFromStored(frameType),
     });
     const annotatedContent = annotateScreenHtmlForPersist(content, fileType);
-    const restoredContentHashes = screenRestoreContentHashes(
-      annotatedContent,
-      fileType,
-    );
+    const restoredContentHashes = restoreClaimId
+      ? screenRestoreContentHashes(annotatedContent, fileType)
+      : [];
 
     const advisory = assertDesignHtmlCreateIntegrity({
       content: annotatedContent,
@@ -211,10 +232,7 @@ export default defineAction({
       filename,
     });
 
-    const checkpoint = await snapshotDesignBeforeAgentEdit(designId, context, {
-      allowCheckpointFailureSkip: true,
-    });
-    const checkpointField = checkpointSkippedResultField(checkpoint);
+    await snapshotDesignBeforeAgentEdit(designId, context);
 
     const requestedId = nanoid();
     const now = new Date().toISOString();
@@ -497,12 +515,16 @@ export default defineAction({
 
         const createdAt =
           restoreCreatedAt === undefined ? now : restoreCreatedAt;
+        // Counted under the design's source-mutation lock, so concurrent
+        // creates cannot all see room for one more file.
+        await assertVisualEditBoardFileCount(designId, tx);
         await tx.insert(schema.designFiles).values({
           id,
           designId,
           filename: savedFilename,
           fileType: fileType ?? "html",
           content: annotatedContent,
+          pageId: pageId ?? null,
           createdAt,
           updatedAt: now,
         });
@@ -528,6 +550,9 @@ export default defineAction({
           }
         }
 
+        if (duplicateDesignData !== undefined) {
+          assertVisualEditBoardDataSize(duplicateDesignData);
+        }
         await tx
           .update(schema.designs)
           .set({
@@ -719,7 +744,6 @@ export default defineAction({
       ...(advisory.length > 0
         ? { warnings: advisory.map(describeDesignHtmlIntegrityIssue) }
         : {}),
-      ...checkpointField,
     };
   },
   changeResource: (p, result) => designChangeResource(p.designId, result),

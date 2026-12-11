@@ -4,10 +4,7 @@ import {
   appBasePath,
   appPath,
 } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
 import {
   getLocaleInitScript,
@@ -16,7 +13,8 @@ import {
   type LocalizationPreference,
   useT,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useSession } from "@agent-native/core/client/use-session";
 import { resolveLocaleFromRequest } from "@agent-native/core/server";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
@@ -50,6 +48,10 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
 
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "../shared/builder-signup.js";
 import { ContentCommandMenu } from "./components/ContentCommandMenu";
 import { ContentErrorBoundaryBody } from "./components/ContentErrorBoundary";
 import { CONTENT_STARTUP_SIDEBAR_SCRIPT } from "./components/layout/content-layout";
@@ -61,17 +63,21 @@ import { i18nCatalog } from "./i18n";
 import { CONTENT_COMMAND_MENU_OPEN_EVENT } from "./lib/content-command-menu";
 import { registerContentDatabaseQueryDefaults } from "./lib/content-database-query-cache";
 import { startLoadReads } from "./lib/content-landing";
+import { shouldCaptureContentPath } from "./lib/content-tracking";
 import { CONTENT_STARTUP_PAGE_ICON_ROW_SCRIPT } from "./lib/page-icon-row-hint";
 import { startupPageReadScript } from "./lib/page-open-reads";
 import { CONTENT_STARTUP_PAGE_HINTS_SCRIPT } from "./lib/page-startup-hints";
+import { installWorkingCopyOpenRequests } from "./lib/working-copies";
 
 import stylesheet from "./global.css?url";
 import katexStylesheet from "katex/dist/katex.min.css?url";
+installWorkingCopyOpenRequests();
 configureTracking({
   getDefaultProps: (_name, properties) => ({
     ...properties,
     app: "agent-native-content",
   }),
+  contentCaptureForPath: shouldCaptureContentPath,
 });
 
 export const links: LinksFunction = () => [
@@ -351,7 +357,8 @@ export default function Root() {
     target.focus();
   }, []);
 
-  const isPublicPath = location.pathname.startsWith("/p/");
+  const isFormLinkPath = location.pathname.startsWith("/form/");
+  const isPublicPath = location.pathname.startsWith("/p/") || isFormLinkPath;
 
   const contentToaster = <Sonner closeButton position="bottom-left" />;
 
@@ -372,12 +379,12 @@ export default function Root() {
           }}
         >
           <Toaster />
-          {isPublicPath ? (
+          {isFormLinkPath ? (
+            <Outlet />
+          ) : (
             <PublicAgentShell>
               <Outlet />
             </PublicAgentShell>
-          ) : (
-            <Outlet />
           )}
         </AppProviders>
       </AppToolkitProvider>
@@ -387,6 +394,8 @@ export default function Root() {
   return (
     <AppToolkitProvider>
       <AppProviders
+        builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
+        builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
         queryClient={queryClient}
         sessionBypass={computeSessionBypass(location.pathname)}
         signedOutHref={signedOutPublicViewHref}

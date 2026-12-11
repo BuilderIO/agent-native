@@ -1,12 +1,10 @@
 ---
-description: Open and operate a granted Agent-Native app through Dispatch MCP.
-argument-hint: <app> [request]
+description: Show and work with your Agent-Native apps, such as Mail and Calendar.
+argument-hint: [app] [request]
 ---
 
-Use the an skill. Treat the first argument as the Agent-Native Dispatch app id.
-For `/an slides`, call `open_app` with app `slides`, path "/", embed
-true, and chrome `full`. Keep the returned link if the host cannot render
-the inline MCP App. Any remaining arguments are the user's request after the
-app opens:
+Use the an skill for this request. If the first word is an app id, such as
+`slides`, open that app and treat the rest as the request. Otherwise the whole
+text is the request, as in "what's in my inbox?":
 
 $ARGUMENTS

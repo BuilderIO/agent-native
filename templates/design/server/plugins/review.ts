@@ -5,5 +5,6 @@ export default defineNitroPlugin(() => {
   registerReviewableResource({
     type: "design",
     displayName: "Design",
+    unreadFromOthers: true,
   });
 });

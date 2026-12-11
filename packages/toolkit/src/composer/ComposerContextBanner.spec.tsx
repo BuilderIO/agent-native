@@ -58,7 +58,8 @@ describe("ComposerContextBanner", () => {
     const addContextButton = Array.from(
       container.querySelectorAll<HTMLButtonElement>("button"),
     ).find((button) => button.textContent?.includes("Add context"))!;
-    expect(addContextButton.classList).toContain("px-1.5");
+    expect(addContextButton.dataset.size).toBe("sm");
+    expect(addContextButton.dataset.variant).toBe("outline");
 
     await act(async () => addContextButton.click());
     await act(async () =>
@@ -93,7 +94,8 @@ describe("ComposerContextBanner", () => {
     )!;
 
     expect(button.textContent).toBe("Add context");
-    expect(button.classList).toContain("px-1.5");
+    expect(button.dataset.size).toBe("sm");
+    expect(button.dataset.variant).toBe("outline");
     expect(Array.from(button.querySelectorAll("svg"))).toEqual([actionIcon]);
     expect(actionIcon.parentElement?.getAttribute("aria-hidden")).toBe("true");
   });

@@ -30,7 +30,7 @@ function readPullRequestContext(
   eventName: string | undefined,
   event: unknown,
 ): PullRequestContext | GuardResult {
-  if (eventName !== "pull_request" && eventName !== "pull_request_target") {
+  if (eventName !== "pull_request") {
     return failure(
       2,
       `expected a pull request event, received ${eventName ?? "no event name"}`,
@@ -151,7 +151,7 @@ export function runTestTitleGuard(
   event: unknown,
   readDiff: DiffReader,
 ): GuardResult {
-  if (eventName !== "pull_request" && eventName !== "pull_request_target") {
+  if (eventName !== "pull_request") {
     return {
       exitCode: 0,
       message:
@@ -221,10 +221,7 @@ function readGitDiff(baseSha: string, headSha: string, cwd: string): string {
 }
 
 function main(): void {
-  if (
-    process.env.GITHUB_EVENT_NAME !== "pull_request" &&
-    process.env.GITHUB_EVENT_NAME !== "pull_request_target"
-  ) {
+  if (process.env.GITHUB_EVENT_NAME !== "pull_request") {
     const result = runTestTitleGuard(
       process.env.GITHUB_EVENT_NAME,
       undefined,

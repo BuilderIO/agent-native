@@ -29,6 +29,7 @@ const rawClient = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
 }));
 
@@ -41,7 +42,7 @@ vi.mock("../db/ddl-guard.js", () => ({
 const policy = await import("./service-principal-policy.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 });
 
 beforeEach(async () => {
