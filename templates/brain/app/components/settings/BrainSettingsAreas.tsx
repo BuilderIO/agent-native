@@ -99,8 +99,7 @@ function useBrainSettingsState(): {
     {} as any,
   );
   const adminQuery = useActionQuery<{ isAdmin: boolean }>(
-    "get-brain-admin-status" as any,
-    {} as any,
+    "get-brain-admin-status" as never,
   );
   const mutation = useActionMutation<unknown, Partial<BrainSettings>>(
     "update-brain-settings" as any,
