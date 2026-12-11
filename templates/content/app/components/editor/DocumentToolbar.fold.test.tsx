@@ -166,6 +166,19 @@ describe("DocumentToolbar at narrow widths", () => {
     );
   }
 
+  function pageActionGroups() {
+    const groups: (string | undefined)[][] = [[]];
+    document.body
+      .querySelectorAll<HTMLElement>(
+        '[role="menu"] [role^="menuitem"], [role="menu"] [role="separator"]',
+      )
+      .forEach((row) => {
+        if (row.getAttribute("role") === "separator") groups.push([]);
+        else groups.at(-1)?.push(row.textContent?.trim());
+      });
+    return groups;
+  }
+
   function menuItem(items: HTMLElement[], label: string) {
     return items.find((item) => item.textContent?.includes(label));
   }
@@ -392,6 +405,52 @@ describe("DocumentToolbar at narrow widths", () => {
     expect(trash.previousElementSibling?.getAttribute("role")).toBe(
       "separator",
     );
+  });
+
+  it("groups page actions into the page, its copies, Undo and Redo, and Move to Trash", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => {})),
+    );
+    await renderToolbar(1000, {
+      canDelete: true,
+      canSuggest: true,
+      fullWidth: false,
+      onDelete: vi.fn(),
+      onImport: vi.fn(),
+      onToggleFavorite: vi.fn(),
+    });
+    await openPageActions();
+
+    expect(pageActionGroups()).toEqual([
+      [
+        "editor.toolbar.suggestEdits",
+        "editor.toolbar.fullWidth",
+        "editor.toolbar.pin",
+        "editor.toolbar.versionHistory",
+      ],
+      [
+        "editor.toolbar.export",
+        "contentImport.menuItem",
+        "editor.toolbar.notionSync",
+      ],
+      ["editor.toolbar.undo", "editor.toolbar.redo"],
+      ["sidebar.moveToTrash"],
+    ]);
+  });
+
+  it("leaves no page action alone in its group for someone who can only read", async () => {
+    await renderToolbar(1000, { canEdit: false, onToggleFavorite: vi.fn() });
+    await openPageActions();
+
+    expect(pageActionGroups()).toEqual([
+      [
+        "editor.toolbar.pin",
+        "editor.toolbar.versionHistory",
+        "editor.toolbar.export",
+      ],
+      ["editor.toolbar.undo", "editor.toolbar.redo"],
+    ]);
   });
 
   it("restores focus to Page actions after closing folded Share", async () => {
