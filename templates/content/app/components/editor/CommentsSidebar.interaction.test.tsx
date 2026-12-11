@@ -1723,6 +1723,8 @@ describe("comment review interactions", () => {
 
     getSelection()?.selectAllChildren(card("one"));
     act(() => card("one").click());
+    getSelection()?.setBaseAndExtent(container, 0, card("one"), 1);
+    act(() => card("one").click());
     expect(onActivateThread).not.toHaveBeenCalled();
 
     getSelection()?.selectAllChildren(card("two"));

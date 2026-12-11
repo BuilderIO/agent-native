@@ -6013,10 +6013,12 @@ function ThreadView({
           )
         )
           return;
+        const card = event.currentTarget;
         const selection = globalThis.getSelection();
         if (
           selection?.toString() &&
-          event.currentTarget.contains(selection.anchorNode)
+          (card.contains(selection.anchorNode) ||
+            card.contains(selection.focusNode))
         )
           return;
         if (!isSubmitting && canExpand) {

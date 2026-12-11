@@ -287,14 +287,14 @@ describe("comment formatting", () => {
     const [pill] = render("ask @Sam", sam);
 
     expect(render("please ask @Sam", sam)[0]).toBe(pill);
-    expect(
-      render(
-        "please ask @Sam",
-        JSON.stringify([
-          { kind: "person", email: "another-sam@example.com", name: "Sam" },
-        ]),
-      )[0],
-    ).not.toBe(pill);
+    const [another] = render(
+      "please ask @Sam",
+      JSON.stringify([
+        { kind: "person", email: "another-sam@example.com", name: "Sam" },
+      ]),
+    );
+    expect(another).toBeDefined();
+    expect(another).not.toBe(pill);
   });
 
   it("flattens to one run of text for a compact preview", () => {
