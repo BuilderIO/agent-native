@@ -2180,6 +2180,7 @@ export async function loadResourcesForPrompt(
     runtimeToolHints?: boolean;
     /** Absolute deadline for optional app discovery shared with prompt preload. */
     promptPreloadDeadlineAt?: number;
+    disableAutomaticContextPrefetch?: boolean;
   },
 ): Promise<string> {
   const promptSkills = getAppConfig().agent.promptSkills;
@@ -2525,7 +2526,7 @@ export async function loadResourcesForPrompt(
       });
       addSection(block);
     }
-    if (runtimeToolHints)
+    if (runtimeToolHints && opts?.disableAutomaticContextPrefetch !== true)
       addSection(
         `<context-note>\`save-memory\` writes personal memory (memory/MEMORY.md) immediately without extra approval; \`resources\` reads personal memory and organization learnings. Keep setup findings personal; shared LEARNINGS.md or organization-memory writes require approval. "Remember this" alone is not approval for shared writes.</context-note>`,
         "required",

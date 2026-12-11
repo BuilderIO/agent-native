@@ -56,6 +56,8 @@ const queueDrainHarness = vi.hoisted(() => ({
 const handlerHarness = vi.hoisted(() => ({
   options: [] as Array<{
     actions: Record<string, unknown>;
+    disableAutomaticContextPrefetch?: boolean;
+    initialToolNames?: string[];
     reasoningEffort?: string;
     systemPrompt: (event: unknown) => Promise<string>;
   }>,
@@ -3025,6 +3027,22 @@ describe("loadResourcesForPrompt", () => {
     expect(prompt).toContain("is not approval for shared writes");
   });
 
+  it("omits the compact memory note when automatic context prefetch is disabled", async () => {
+    const prompt = await loadResourcesForPrompt(
+      "user@example.test",
+      true,
+      undefined,
+      null,
+      {
+        runtimeToolHints: true,
+        disableAutomaticContextPrefetch: true,
+      },
+    );
+
+    expect(prompt).not.toContain("save-memory` writes personal memory");
+    expect(prompt).toContain("# Workspace Instructions");
+  });
+
   it("fails the prompt build when Lab-gated skill state cannot be read", async () => {
     const failure = new Error("Labs settings unavailable");
     mocks.getRuntimeSkillsForUser.mockRejectedValueOnce(failure);
@@ -3697,7 +3715,10 @@ describe("compact skills summary and the request registry", () => {
     frameworkTools: AgentChatPluginOptions["frameworkTools"],
     pluginOptions: Pick<
       AgentChatPluginOptions,
-      "validateDataWidget" | "reasoningEffort"
+      | "validateDataWidget"
+      | "reasoningEffort"
+      | "disableAutomaticContextPrefetch"
+      | "initialToolNames"
     > = {},
   ) {
     createAgentChatPlugin({
@@ -3745,6 +3766,20 @@ describe("compact skills summary and the request registry", () => {
     // The lean prompt omits the compact framework prompt, so it carries the
     // batching rule itself.
     expect(systemPrompt).toContain("emit them in the same step");
+  });
+
+  it("forwards the context opt-out and keeps configured starter tools", async () => {
+    const { handler } = await mountLeanHandler(
+      { preset: "minimal", docs: true },
+      {
+        disableAutomaticContextPrefetch: true,
+        initialToolNames: ["starter-action"],
+      },
+    );
+
+    expect(handler.disableAutomaticContextPrefetch).toBe(true);
+    expect(handler.initialToolNames).toContain("starter-action");
+    expect(handler.actions).toHaveProperty("tool-search");
   });
 
   it("forwards the widget validator and configured reasoning effort to the runtime handler", async () => {

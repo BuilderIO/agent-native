@@ -2632,6 +2632,9 @@ export function createAgentChatPlugin(
           ...Object.keys(hostedBuilderHandoff),
         ]),
       ];
+      const chatInitialToolNames = options?.disableAutomaticContextPrefetch
+        ? templateInitialToolNames
+        : effectiveInitialToolNames;
 
       const resolveExtraContext = async (
         event: any,
@@ -3670,6 +3673,12 @@ export function createAgentChatPlugin(
           "tool",
           lazyContext ? effectiveInitialToolNames : undefined,
         ) + corpusToolsPrompt;
+      const chatProdActionsPrompt =
+        generateActionsPrompt(
+          templateScripts,
+          "tool",
+          lazyContext ? chatInitialToolNames : undefined,
+        ) + corpusToolsPrompt;
       // The CLI listing reads every action's parameters, which converts each
       // schema, so it waits for the first dev prompt that asks for it.
       let devActionsPromptText: string | undefined;
@@ -3692,7 +3701,7 @@ export function createAgentChatPlugin(
       const resolveRequestActionsPrompt = (mode: "tool" | "cli"): string => {
         const allowedNames = getRequestRunContext()?.allowedActionNames;
         if (!allowedNames) {
-          return mode === "tool" ? prodActionsPrompt : devActionsPrompt();
+          return mode === "tool" ? chatProdActionsPrompt : devActionsPrompt();
         }
         const promptActions = filterPromptActionsForRequest(
           mode === "tool"
@@ -3702,7 +3711,11 @@ export function createAgentChatPlugin(
         const promptCorpus =
           filterPromptActionsForRequest(corpusPromptRegistry);
         return (
-          generateActionsPrompt(promptActions, mode) +
+          generateActionsPrompt(
+            promptActions,
+            mode,
+            mode === "tool" && lazyContext ? chatInitialToolNames : undefined,
+          ) +
           (loadCorpusToolsInitially
             ? generateCorpusToolsPrompt(promptCorpus)
             : "")
@@ -3710,7 +3723,7 @@ export function createAgentChatPlugin(
       };
 
       const leanActionsPrompt =
-        prodActionsPrompt +
+        chatProdActionsPrompt +
         (a2aAgentDelegationEnabled
           ? generateActionsPrompt(callAgentScript, "tool")
           : "");
@@ -5609,7 +5622,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               true,
               options?.appId,
               undefined,
-              { disabledFrameworkGroups, skillReadTool },
+              {
+                disabledFrameworkGroups,
+                skillReadTool,
+                disableAutomaticContextPrefetch:
+                  options?.disableAutomaticContextPrefetch,
+              },
             );
             await emitContextXraySystemSections(event, {
               frameworkPrompt: requestLeanPrompt.slice(
@@ -5741,7 +5759,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           ),
         skipFilesContext,
         jevContextCompact: leanPrompt || lazyContext,
-        initialToolNames: effectiveInitialToolNames,
+        disableAutomaticContextPrefetch:
+          options?.disableAutomaticContextPrefetch,
+        initialToolNames: chatInitialToolNames,
         ...(options?.toolLimits ? { toolLimits: options.toolLimits } : {}),
         onEngineResolved: (engine, model, reasoningEffort) => {
           const runCtx = ensureRequestRunContext();
@@ -5820,6 +5840,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               apiKey: options?.apiKey,
               ...resolveInteractiveAgentRunOptions(options),
               jevContextCompact: true,
+              disableAutomaticContextPrefetch:
+                options?.disableAutomaticContextPrefetch,
               finalResponseGuard: options?.finalResponseGuard,
               prepareRequest: options?.prepareRequest,
               resolveActionSurface: (details) =>
@@ -5828,7 +5850,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   options?.resolveActionSurface,
                 ),
               skipFilesContext: true,
-              initialToolNames: effectiveInitialToolNames,
+              initialToolNames: chatInitialToolNames,
               onEngineResolved: (engine, model, reasoningEffort) => {
                 const runCtx = ensureRequestRunContext();
                 if (runCtx) {
@@ -6010,7 +6032,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 true,
                 options?.appId,
                 undefined,
-                { disabledFrameworkGroups, skillReadTool },
+                {
+                  disabledFrameworkGroups,
+                  skillReadTool,
+                  disableAutomaticContextPrefetch:
+                    options?.disableAutomaticContextPrefetch,
+                },
               );
               await emitContextXraySystemSections(event, {
                 frameworkPrompt: requestLeanPrompt.slice(
@@ -6041,7 +6068,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               lazyContext,
               options?.appId,
               undefined,
-              { disabledFrameworkGroups, skillReadTool },
+              {
+                disabledFrameworkGroups,
+                skillReadTool,
+                disableAutomaticContextPrefetch:
+                  options?.disableAutomaticContextPrefetch,
+              },
             );
             const schemaBlock =
               lazyContext || !databaseToolsEnabled
@@ -6080,6 +6112,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,
+          disableAutomaticContextPrefetch:
+            options?.disableAutomaticContextPrefetch,
           finalResponseGuard: options?.finalResponseGuard,
           prepareRequest: async (details) => {
             const prepared = await options?.prepareRequest?.(details);
@@ -6087,7 +6121,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           },
           resolveActionSurface: resolveDevActionSurface,
           skipFilesContext,
-          initialToolNames: effectiveInitialToolNames,
+          initialToolNames: chatInitialToolNames,
           ...(options?.toolLimits ? { toolLimits: options.toolLimits } : {}),
           onEngineResolved: (engine, model, reasoningEffort) => {
             const runCtx = ensureRequestRunContext();
