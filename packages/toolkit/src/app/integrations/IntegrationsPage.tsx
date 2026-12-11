@@ -81,6 +81,7 @@ import { settingsPageHref } from "../settings/shell/routing.js";
 import { useBuilderStatus } from "../settings/useBuilderStatus.js";
 import { connectedServerIntegrationId } from "./connected-server-id.js";
 import {
+  shouldStartMcpOAuthReconnect,
   startMcpOAuthReconnect,
   useMcpIntegrationsController,
 } from "./IntegrationsPanel.js";
@@ -579,11 +580,7 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
     normalizedQuery.length > 0 && matchesMcpConnectHost(normalizedQuery);
 
   const serverKey = (server: McpServer) => `${server.scope}:${server.id}`;
-  const requiresOAuthReauthorization = (message?: string | null) =>
-    /^HTTP 401:/i.test(message ?? "");
   const serverTiles = matchingServers.map((server) => {
-    const statusError =
-      server.status.state === "unknown" ? null : server.status.error;
     const integration = catalog.find((item) =>
       isMcpIntegrationUrl(item, server.url),
     );
@@ -616,10 +613,10 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
           mcp.reconnectError?.key === key ? mcp.reconnectError.message : null
         }
         onReconnect={() =>
-          server.authMode === "oauth" &&
-          (requiresOAuthReauthorization(statusError) ||
-            (mcp.reconnectError?.key === key &&
-              requiresOAuthReauthorization(mcp.reconnectError.message)))
+          shouldStartMcpOAuthReconnect(
+            server,
+            mcp.reconnectError?.key === key ? mcp.reconnectError.message : null,
+          )
             ? startMcpOAuthReconnect(server)
             : void mcp.reconnect(server)
         }

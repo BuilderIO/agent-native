@@ -277,6 +277,39 @@ describe("IntegrationsPanel MCP connection errors", () => {
     });
   });
 
+  it("uses generic reconnect for OAuth rows with non-401 errors", async () => {
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: {
+        user: [],
+        org: [
+          {
+            id: "shared-docs",
+            scope: "org",
+            name: "Shared docs",
+            url: "https://mcp.example.com/mcp",
+            authMode: "oauth",
+            createdAt: 1,
+            status: { state: "error", error: "HTTP 403: Forbidden" },
+          },
+        ],
+        orgId: "acme",
+        role: "member",
+      },
+      isError: false,
+      isLoading: false,
+    });
+    const reconnect = vi.fn().mockResolvedValue(undefined);
+    mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync: reconnect });
+
+    await act(async () => root.render(<IntegrationsPanel />));
+    const reconnectButton = Array.from(
+      container.querySelectorAll("button"),
+    ).find((button) => button.textContent.trim() === "Reconnect");
+    await act(async () => reconnectButton?.click());
+
+    expect(reconnect).toHaveBeenCalledWith({ id: "shared-docs", scope: "org" });
+  });
+
   it("renders the catalog while saved connections are still loading", async () => {
     mcpMocks.useMcpServers.mockReturnValue({
       data: undefined,
