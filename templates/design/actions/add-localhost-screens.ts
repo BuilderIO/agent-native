@@ -606,9 +606,9 @@ export default defineAction({
           (candidate) => candidate.id === input.connectionId,
         );
         if (!target) {
-          throw new Error(
-            `No localhost connection found for ${input.connectionId}.`,
-          );
+          fail(`No localhost connection found for ${input.connectionId}.`, {
+            errorCode: "localhost_connection_required",
+          });
         }
         if (
           urlHint &&
@@ -617,8 +617,9 @@ export default defineAction({
             normalizeBaseUrl(target.devServerUrl),
           )
         ) {
-          throw new Error(
+          fail(
             `Route URL ${urlHint} does not match localhost connection ${input.connectionId} (${target.devServerUrl}).`,
+            { errorCode: "localhost_connection_mismatch" },
           );
         }
         return target;
@@ -634,13 +635,15 @@ export default defineAction({
           ),
       );
       if (matchingConnections.length === 0) {
-        throw new Error(
+        fail(
           `No localhost connection is registered for ${new URL(urlHint).origin}. Connect that local app first, then add its URL again.`,
+          { errorCode: "localhost_connection_required" },
         );
       }
       if (matchingConnections.length > 1) {
-        throw new Error(
+        fail(
           `Multiple localhost connections are registered for ${new URL(urlHint).origin}. Pass the route's connectionId to choose the app with the correct root.`,
+          { errorCode: "localhost_connection_ambiguous" },
         );
       }
       return matchingConnections[0]!;
@@ -858,8 +861,9 @@ export default defineAction({
           primaryRouteForSelectedConnection?.url,
       });
       if (!connectionOriginMatches(routeDevServerUrl, url)) {
-        throw new Error(
+        fail(
           `Route URL ${url} does not match localhost connection ${routeConnection.id} (${routeConnection.devServerUrl}).`,
+          { errorCode: "localhost_connection_mismatch" },
         );
       }
       const path = pathFromUrl(
