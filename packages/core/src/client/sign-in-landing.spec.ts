@@ -113,6 +113,17 @@ describe("signInLandingLoader", () => {
     ).toBe("/home");
   });
 
+  it("drops the router's _routes param from the home handoff", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/sample");
+    const response = signInLandingLoader({
+      request: new Request(
+        "https://workspace.example/sample.data?_routes=routes%2F_index&filter=unread",
+      ),
+    });
+    expect(response!.headers.get("location")).toBe("/home?filter=unread");
+  });
+
   it("preserves workspace entry queries and fragments in the direct home handoff", () => {
     vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
     vi.stubEnv("VITE_APP_BASE_PATH", "/sample");
