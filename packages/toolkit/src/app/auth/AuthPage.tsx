@@ -49,7 +49,6 @@ import {
 import * as React from "react";
 
 import { Button } from "../../ui/base-ui/button.js";
-import { GridBackdrop } from "../../ui/base-ui/grid-backdrop.js";
 import { LoadingScreen } from "../../ui/base-ui/loading-screen.js";
 import {
   SignInForm,
@@ -3503,7 +3502,6 @@ export function AuthPage(props: AuthPageProps) {
       data-app-theme="baseline"
       data-auth-marketing={marketingCopy && !initialPrompt ? "true" : undefined}
     >
-      <GridBackdrop pattern="grid" />
       <div className="auth-page-content">
         {localePicker}
         {initialPrompt ? (
