@@ -230,6 +230,7 @@ describe("record route lifecycle shell", () => {
       releaseClaim = resolve;
     });
     let claimRequested = false;
+    let claimReleased = false;
     const previousLocks = Object.getOwnPropertyDescriptor(navigator, "locks");
     Object.defineProperty(navigator, "locks", {
       configurable: true,
@@ -241,7 +242,11 @@ describe("record route lifecycle shell", () => {
         ) => {
           claimRequested = true;
           await claimGate;
-          return callback({ name });
+          try {
+            return await callback({ name });
+          } finally {
+            claimReleased = true;
+          }
         },
       },
     });
@@ -274,6 +279,7 @@ describe("record route lifecycle shell", () => {
         await Promise.resolve();
       });
       releaseClaim();
+      await vi.waitFor(() => expect(claimReleased).toBe(true));
 
       await vi.waitFor(() => {
         expect(container.textContent).toContain(
