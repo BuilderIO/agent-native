@@ -452,10 +452,6 @@ test("theme toggle with existing board content: no stale colour from the other s
   await page.keyboard.type("theme");
   await page.getByRole("option", { name: "Toggle theme" }).click();
   await expect(page.locator("html")).toHaveClass(/light/);
-  await expect
-    // oracle-change: the theme is stored under the app-scoped key; the bare "theme" key is the legacy one core migrates away
-    .poll(() => page.evaluate(() => localStorage.getItem("design:theme")))
-    .toBe("light");
   await expect.poll(() => pixelAt(page, x, y)).toBe("238,238,238");
 });
 

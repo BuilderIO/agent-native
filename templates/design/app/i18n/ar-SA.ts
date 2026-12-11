@@ -2927,7 +2927,7 @@ export default {
     designNextPromptTitle: "ما الذي تريد تصميمه بعد ذلك؟",
     designSomethingNewPromptTitle: "لنبتكر شيئًا جديدًا",
     designTodayPromptTitle: "ماذا سنصمم اليوم؟",
-    designGreeting: "ماذا سنصمم يا {{name}}؟",
+    designGreeting: "ماذا سنبني يا {{name}}؟",
     presenceActive_zero: "{{count}} نشط",
     presenceActive_one: "{{count}} شخص نشط",
     presenceActive_two: "{{count}} شخصان نشطان",

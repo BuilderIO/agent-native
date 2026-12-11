@@ -417,8 +417,12 @@ html[data-design-quick-actions] div:has(+ .design-command-menu) {
   --_toolbar-icon-size: 20px;
 }
 
+[data-design-bottom-toolbar] svg[viewBox="0 0 15 15"] {
+  padding: 0;
+}
+
 /* A separator needs more room than the 4px between buttons, or it reads as a gap rather than a divider. */
-[data-design-bottom-toolbar] > [data-design-toolbar-separator] {
+[data-design-bottom-toolbar] [data-design-toolbar-separator] {
   margin-inline: var(--space-1);
 }
 
@@ -495,4 +499,29 @@ html[data-app-theme="design"] {
     var(--fg-brand) 55%,
     var(--accent-solid)
   );
+}
+
+html[data-app-theme="design"]
+  .agent-template-preview-dialog[data-starting-style],
+html[data-app-theme="design"]
+  .agent-template-preview-dialog[data-ending-style] {
+  opacity: 1;
+  scale: 1;
+  transition: none;
+}
+
+html[data-app-theme="design"]
+  .agent-template-preview-dialog[data-size="large"] {
+  width: min(60rem, calc(100vw - 3rem));
+  max-width: min(60rem, calc(100vw - 3rem)) !important;
+  height: min(72dvh, 40rem);
+}
+
+/* guard:allow-part-class the template preview dims and blurs the page more than the default backdrop */
+html[data-app-theme="design"]
+  :has(> .agent-template-preview-dialog)
+  > .dialog-backdrop {
+  background-color: color-mix(in oklab, var(--gray-12) 42%, transparent);
+  backdrop-filter: blur(4px);
+  transition: none;
 }

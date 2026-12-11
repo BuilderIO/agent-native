@@ -2850,7 +2850,7 @@ export default {
     designNextPromptTitle: "What do you want to design next?",
     designSomethingNewPromptTitle: "Let's create something new",
     designTodayPromptTitle: "What are we creating today?",
-    designGreeting: "What are we designing, {{name}}?",
+    designGreeting: "What are we building, {{name}}?",
     presenceActive_one: "{{count}} person active",
     presenceActive_other: "{{count}} people active",
     designNextAppPromptTitle: "Let's bring your next app to life",

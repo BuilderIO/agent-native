@@ -2992,7 +2992,7 @@ export default {
     designNextPromptTitle: "Was möchtest du als Nächstes entwerfen?",
     designSomethingNewPromptTitle: "Lass uns etwas Neues gestalten",
     designTodayPromptTitle: "Was gestalten wir heute?",
-    designGreeting: "Was entwerfen wir, {{name}}?",
+    designGreeting: "Was bauen wir, {{name}}?",
     presenceActive_one: "{{count}} Person aktiv",
     presenceActive_other: "{{count}} Personen aktiv",
     designNextAppPromptTitle: "Erwecken wir deine nächste App zum Leben",

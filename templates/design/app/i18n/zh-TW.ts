@@ -3009,7 +3009,7 @@ export default {
     designNextPromptTitle: "接下來想設計什麼？",
     designSomethingNewPromptTitle: "讓我們創作點新東西",
     designTodayPromptTitle: "今天要創作什麼？",
-    designGreeting: "{{name}}，我們要設計什麼？",
+    designGreeting: "{{name}}，我們要打造什麼？",
     presenceActive_one: "{{count}} 人正在活動",
     presenceActive_other: "{{count}} 人正在活動",
     designNextAppPromptTitle: "讓你的下一個應用程式成為現實",

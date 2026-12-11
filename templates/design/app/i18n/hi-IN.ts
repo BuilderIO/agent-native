@@ -2888,7 +2888,7 @@ export default {
     designNextPromptTitle: "अब आप क्या डिज़ाइन करना चाहते हैं?",
     designSomethingNewPromptTitle: "आइए कुछ नया बनाएं",
     designTodayPromptTitle: "आज हम क्या बना रहे हैं?",
-    designGreeting: "{{name}}, हम क्या डिज़ाइन करें?",
+    designGreeting: "{{name}}, हम क्या बनाएँ?",
     presenceActive_one: "{{count}} व्यक्ति सक्रिय",
     presenceActive_other: "{{count}} व्यक्ति सक्रिय",
     designNextAppPromptTitle: "आइए आपके अगले ऐप को साकार करें",

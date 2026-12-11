@@ -2990,7 +2990,7 @@ export default {
     designNextPromptTitle: "Que veux-tu concevoir ensuite ?",
     designSomethingNewPromptTitle: "Créons quelque chose de nouveau",
     designTodayPromptTitle: "Que créons-nous aujourd’hui ?",
-    designGreeting: "Que concevons-nous, {{name}} ?",
+    designGreeting: "Que construisons-nous, {{name}} ?",
     presenceActive_one: "{{count}} personne active",
     presenceActive_many: "{{count}} personnes actives",
     presenceActive_other: "{{count}} personnes actives",

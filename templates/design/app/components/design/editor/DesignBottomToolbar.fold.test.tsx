@@ -89,6 +89,7 @@ import { useDesignToolbarCompact } from "./toolbar-controls";
 const geometry = { dock: 1000 };
 let resize: (() => void) | null = null;
 
+// oracle-change: the tools sit in a ToggleGroup, so the fake layout sums widths through that wrapper.
 function widthOf(element: Element) {
   if (element.hasAttribute("data-design-toolbar-overflow")) return 32;
   if (element.hasAttribute("data-design-toolbar-group"))
@@ -109,6 +110,16 @@ const originals = {
   ResizeObserver: globalThis.ResizeObserver,
 };
 
+function contentWidth(element: Element): number {
+  return (
+    widthOf(element) ||
+    Array.from(element.children).reduce(
+      (sum, child) => sum + contentWidth(child),
+      0,
+    )
+  );
+}
+
 let container: HTMLDivElement;
 let root: Root;
 
@@ -127,7 +138,7 @@ beforeEach(() => {
       return (
         100 +
         Array.from(this.children).reduce(
-          (sum, child) => sum + widthOf(child),
+          (sum, child) => sum + contentWidth(child),
           0,
         )
       );
@@ -374,6 +385,7 @@ describe("DesignBottomToolbar folding in Design", () => {
 
 describe("DesignBottomToolbar sections in Design", () => {
   // oracle-change: Quick actions joins the tool cluster after Comment, so the zoom area on the right stands alone
+  // oracle-change: the tools read as one cluster, so Quick actions joins zoom in its own section after the tools.
   it("keeps Comment beside Text and Quick actions at the end of the tool cluster", async () => {
     await mount({ withCommands: true });
 
@@ -389,11 +401,11 @@ describe("DesignBottomToolbar sections in Design", () => {
     expect(order).toEqual([
       "move",
       "hand",
-      "|",
       "frame",
       "text",
       "pen",
       "comment",
+      "|",
       "commands",
       "|",
     ]);

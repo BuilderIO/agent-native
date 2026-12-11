@@ -2963,7 +2963,7 @@ export default {
     designNextPromptTitle: "O que você quer criar agora?",
     designSomethingNewPromptTitle: "Vamos criar algo novo",
     designTodayPromptTitle: "O que vamos criar hoje?",
-    designGreeting: "O que vamos projetar, {{name}}?",
+    designGreeting: "O que vamos construir, {{name}}?",
     presenceActive_one: "{{count}} pessoa ativa",
     presenceActive_many: "{{count}} pessoas ativas",
     presenceActive_other: "{{count}} pessoas ativas",

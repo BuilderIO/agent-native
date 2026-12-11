@@ -317,26 +317,9 @@ test("position toggle persists for a child of a Screen body", async ({
   );
   app.adopt(designId);
   await gotoEditor(page, designId);
-  const initial = await readDesign(page, designId);
-  const beforeIds = new Set(initial.files?.map((file) => file.id));
-
-  await pickFrameMode(page, "Page");
-  const point = await emptyBoardPoint(page);
-  await page.mouse.move(point.x, point.y);
-  await page.mouse.down();
-  await page.mouse.move(point.x + 190, point.y + 150, { steps: 12 });
-  await page.mouse.up();
-
-  let screenId = "";
-  await expect
-    .poll(async () => {
-      const record = await readDesign(page, designId);
-      const screen = record.files?.find((file) => !beforeIds.has(file.id));
-      if (!screen) return null;
-      screenId = screen.id;
-      return screen.id;
-    })
-    .not.toBeNull();
+  // oracle-change: the toolbar no longer draws Pages, so the design's own Screen is used.
+  const screenId = (await readDesign(page, designId)).files?.[0]?.id;
+  if (!screenId) throw new Error("Fixture design has no Screen");
 
   const shell = page.locator(
     `[data-screen-shell][data-frame-id="${screenId}"]`,

@@ -2819,7 +2819,7 @@ export default {
     designNextPromptTitle: "接下来想设计什么？",
     designSomethingNewPromptTitle: "让我们创作点新东西",
     designTodayPromptTitle: "今天要创作什么？",
-    designGreeting: "{{name}}，我们要设计什么？",
+    designGreeting: "{{name}}，我们要构建什么？",
     presenceActive_one: "{{count}} 人正在活动",
     presenceActive_other: "{{count}} 人正在活动",
     designNextAppPromptTitle: "让你的下一个应用成为现实",

@@ -3,6 +3,7 @@ import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupContent } from "@agent-native/toolkit/app/chat/FileStorageSetupContent";
 import { SegmentedControl } from "@agent-native/toolkit/ui/base-ui/segmented-control";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { ToggleGroup } from "@agent-native/toolkit/ui/base-ui/toggle-group";
 import {
   Toolbar,
   ToolbarSeparator,
@@ -123,9 +124,13 @@ function naturalWidth(toolbar: HTMLElement) {
   return toolbar.scrollWidth + (toolbar.offsetWidth - toolbar.clientWidth);
 }
 
-function itemWidth(toolbar: HTMLElement, selector: string, gap: number) {
-  const element = toolbar.querySelector<HTMLElement>(`:scope > ${selector}`);
-  return element ? element.getBoundingClientRect().width + gap : null;
+function itemWidth(toolbar: HTMLElement, selector: string) {
+  const element = toolbar.querySelector<HTMLElement>(selector);
+  if (!element) return null;
+  const gap =
+    parseFloat(getComputedStyle(element.parentElement ?? toolbar).columnGap) ||
+    0;
+  return element.getBoundingClientRect().width + gap;
 }
 
 function useToolbarFold({
@@ -193,24 +198,15 @@ function useToolbarFold({
   const remeasure = useCallback(
     (toolbar: HTMLElement, current: ToolbarFold) => {
       if (current.compact) return;
-      const gap = parseFloat(getComputedStyle(toolbar).columnGap) || 0;
       const { itemIds: ids } = latest.current;
       let foldable = 0;
       for (const id of ids.slice(0, ids.length - current.folded)) {
-        const width = itemWidth(
-          toolbar,
-          `[data-design-toolbar-group="${id}"]`,
-          gap,
-        );
+        const width = itemWidth(toolbar, `[data-design-toolbar-group="${id}"]`);
         if (width !== null) metrics.current.items.set(id, width);
         foldable += metrics.current.items.get(id) ?? 0;
       }
       if (current.folded > 0) {
-        const overflow = itemWidth(
-          toolbar,
-          "[data-design-toolbar-overflow]",
-          gap,
-        );
+        const overflow = itemWidth(toolbar, "[data-design-toolbar-overflow]");
         if (overflow !== null) metrics.current.overflow = overflow;
         foldable += metrics.current.overflow;
       }
@@ -412,7 +408,7 @@ export function DesignBottomToolbar({
     active: activeTool === "move" && mode === "edit",
     label: t("designEditor.tools.move"),
     groupLabel: t("designEditor.tools.move"),
-    icon: <CursorArrowIcon />,
+    icon: <CursorArrowIcon className="-translate-x-[0.67px]" />,
     primaryShortcut: MOVE_GROUP_TOOL_PRESENTATIONS.move.shortcut,
     description: t("designEditor.toolHelp.move"),
     onClick: onMove,
@@ -474,7 +470,7 @@ export function DesignBottomToolbar({
     active: activeTool === "comment" && mode === "comment" && pinMode,
     label: t("designEditor.modes.comment"),
     groupLabel: t("designEditor.modes.comment"),
-    icon: <ChatBubbleIcon />,
+    icon: <ChatBubbleIcon className="-translate-y-[1.33px]" />,
     primaryShortcut: "C",
     description: t("designEditor.toolHelp.comment"),
     onClick: onCommentPin,
@@ -508,6 +504,7 @@ export function DesignBottomToolbar({
       key={group.id}
       groupId={group.id}
       active={group.active}
+      grouped
       label={group.label}
       icon={group.icon}
       optionsLabel={optionsLabel(group.groupLabel)}
@@ -669,7 +666,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "select",
                 label: t("designEditor.responsiveInteract.selectToEdit"),
-                icon: <CursorArrowIcon />,
+                icon: <CursorArrowIcon className="-translate-x-[0.67px]" />,
                 binding: "V",
                 description: t(
                   "designEditor.responsiveInteract.selectToEditHint",
@@ -683,7 +680,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "comment",
                 label: t("designEditor.modes.comment"),
-                icon: <ChatBubbleIcon />,
+                icon: <ChatBubbleIcon className="-translate-y-[1.33px]" />,
                 binding: "C",
                 description: t("designEditor.toolHelp.comment"),
                 disabledReason: selectCaptureReason,
@@ -722,16 +719,37 @@ export function DesignBottomToolbar({
   const foldedEntries = foldableItems
     .slice(shownCount)
     .map((item) => item.entry);
+  const shownItems = foldableItems.slice(0, shownCount);
+  const toolItems = interact
+    ? []
+    : shownItems.filter((item) => item.id !== "commands");
+  const trailingItems = interact
+    ? shownItems
+    : shownItems.filter((item) => item.id === "commands");
+  const armedTool = groups.find((group) => group.active)?.id;
   const toolControls = (
     <>
-      {interact ? interactControls : leadingGroups.map(renderGroup)}
-      {(interact ? interactControls : leadingGroups.length > 0) &&
-      shownCount > 0
+      {interact ? (
+        interactControls
+      ) : (
+        <ToggleGroup
+          aria-label={t("designEditor.designTools")}
+          value={armedTool ? [armedTool] : []}
+        >
+          {leadingGroups.map(renderGroup)}
+          {toolItems.map((item) => (
+            <Fragment key={item.id}>{item.node}</Fragment>
+          ))}
+        </ToggleGroup>
+      )}
+      {interact && interactControls && trailingItems.length > 0
         ? separator
         : null}
-      {foldableItems.slice(0, shownCount).map((item) => (
-        <Fragment key={item.id}>{item.node}</Fragment>
-      ))}
+      {interact
+        ? trailingItems.map((item) => (
+            <Fragment key={item.id}>{item.node}</Fragment>
+          ))
+        : null}
       {foldedEntries.length > 0 ? (
         <DesignToolbarOverflowMenu
           label={t("designEditor.tools.more")}
@@ -754,7 +772,7 @@ export function DesignBottomToolbar({
       active: mode === "interact",
       label: t("designEditor.modes.interact"),
       description: t("designEditor.toolHelp.interact"),
-      icon: <PlayIcon />,
+      icon: <PlayIcon className="-translate-x-[0.5px]" />,
       onClick: () => onModeChange("interact"),
     },
     {
@@ -762,7 +780,9 @@ export function DesignBottomToolbar({
       active: mode === "edit" || mode === "comment",
       label: t("designEditor.topBar.modeDesign"),
       description: t("designEditor.toolHelp.design"),
-      icon: <Pencil1Icon />,
+      icon: (
+        <Pencil1Icon className="-translate-x-[0.53px] translate-y-[0.53px]" />
+      ),
       onClick: () => onModeChange("edit"),
     },
   ];
@@ -785,12 +805,19 @@ export function DesignBottomToolbar({
       ))}
     </SegmentedControl>
   ) : null;
-  const zoom = zoomControl ? (
+  const utilityItems = interact ? [] : trailingItems;
+  const hasUtility = utilityItems.length > 0 || Boolean(zoomControl);
+  const utility = hasUtility ? (
     <>
       {hasToolControls ? separator : null}
-      <div data-design-toolbar-zoom className="flex shrink-0 items-center">
-        {zoomControl}
-      </div>
+      {utilityItems.map((item) => (
+        <Fragment key={item.id}>{item.node}</Fragment>
+      ))}
+      {zoomControl ? (
+        <div data-design-toolbar-zoom className="flex shrink-0 items-center">
+          {zoomControl}
+        </div>
+      ) : null}
     </>
   ) : null;
   if (!hasToolControls && !showModeTabs && !zoomControl) return null;
@@ -829,11 +856,10 @@ export function DesignBottomToolbar({
             )}
           >
             {toolControls}
-
-            {zoom}
+            {utility}
             {modeTabs ? (
               <>
-                {hasToolControls || zoom ? separator : null}
+                {hasToolControls || hasUtility ? separator : null}
                 {modeTabs}
               </>
             ) : null}

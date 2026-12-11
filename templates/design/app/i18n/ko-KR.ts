@@ -2909,7 +2909,7 @@ export default {
     designNextPromptTitle: "다음에는 무엇을 디자인하고 싶으세요?",
     designSomethingNewPromptTitle: "새로운 것을 만들어 봐요",
     designTodayPromptTitle: "오늘은 무엇을 만들어 볼까요?",
-    designGreeting: "{{name}}님, 무엇을 디자인할까요?",
+    designGreeting: "{{name}}님, 무엇을 만들까요?",
     presenceActive_one: "{{count}}명 활동 중",
     presenceActive_other: "{{count}}명 활동 중",
     designNextAppPromptTitle: "다음 앱을 현실로 만들어 봐요",

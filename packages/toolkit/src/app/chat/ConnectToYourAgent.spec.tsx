@@ -121,12 +121,16 @@ describe("ConnectToYourAgent", () => {
     // oracle-change: the pill now reads "Connect all your agents"; the menu item keeps its own label
     expect(button?.textContent).toContain("Connect all your agents");
     expect(button?.getAttribute("data-copy-status")).toBe("idle");
+    const status = container.querySelector('[role="status"]');
+    expect(status?.textContent).toBe("");
 
     await act(async () => {
       button?.click();
       await Promise.resolve();
     });
 
+    expect(status?.textContent).toBe("Copied prompt");
+    expect(button?.textContent).toContain("Connect all your agents");
     expect(writeClipboardTextMock).toHaveBeenCalledTimes(1);
     const copiedPrompt = writeClipboardTextMock.mock.calls[0]?.[0];
     expect(copiedPrompt).toContain("Community");

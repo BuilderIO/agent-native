@@ -243,20 +243,32 @@ function ConnectToYourAgentPillInner({
             </Avatar>
           ))}
         </AvatarGroup>
-        <Text
-          as="span"
-          textStyle="label-large-strong"
-          className="button-label"
-          aria-live="polite"
-        >
-          {label}
-        </Text>
+        <span className="grid">
+          <Text
+            as="span"
+            textStyle="label-large-strong"
+            className="button-label invisible col-start-1 row-start-1"
+            aria-hidden="true"
+          >
+            {t("agentChat.connectAgent.pillLabel")}
+          </Text>
+          <Text
+            as="span"
+            textStyle="label-large-strong"
+            className="button-label col-start-1 row-start-1"
+          >
+            {label}
+          </Text>
+        </span>
         {status === "copied" ? (
           <IconCheck aria-hidden="true" />
         ) : (
           <IconCopy aria-hidden="true" />
         )}
       </Button>
+      <span role="status" className="sr-only">
+        {status === "idle" ? "" : label}
+      </span>
     </div>
   );
 }

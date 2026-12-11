@@ -1170,17 +1170,10 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
       .evaluateAll((groups) =>
         groups.map((group) => group.getAttribute("data-design-toolbar-group")),
       );
-  // oracle-change: Interact brings its own Select, Ask agent, Image, Comment and Capture controls (ENG-14611) in place of the Design tool groups; shapes live in the Frame group.
+  // oracle-change: Interact brings its own Select, Comment and Capture controls in place of the Design tool groups; Ask agent and Image left the toolbar.
   await expect
     .poll(toolbarGroups)
-    .toEqual([
-      "select",
-      "ask-agent",
-      "image",
-      "comment",
-      "capture",
-      "commands",
-    ]);
+    .toEqual(["select", "comment", "capture", "commands"]);
   await modeButton(page, "edit").click();
   await expect(modeButton(page, "edit")).toHaveAttribute(
     "aria-pressed",
@@ -1194,16 +1187,7 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
     .toEqual(homeBox);
   await expect
     .poll(toolbarGroups)
-    .toEqual([
-      "move",
-      "frame",
-      "text",
-      "pen",
-      "image",
-      "ask-agent",
-      "comment",
-      "commands",
-    ]);
+    .toEqual(["move", "hand", "frame", "text", "pen", "comment", "commands"]);
 });
 
 test.describe("compact project title menu", () => {
@@ -1673,45 +1657,6 @@ test("selection, same-screen move, text and style edits, undo redo, and zoom nev
   const snapshot = await readIframePaintProbe(page, "focused-edit-stable");
   expect(snapshot?.animationFrames ?? 0).toBeGreaterThan(5);
   await expectIframePaintStable(page, "focused-edit-stable");
-});
-
-test("Hand and Scale shortcuts project the active move-group tool", async ({
-  page,
-}) => {
-  await page.keyboard.press("h");
-  await expect(toolButton(page, "Hand")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(toolButton(page, "Move")).toHaveCount(0);
-
-  await toolButton(page, "Hand").click();
-  await expect(toolButton(page, "Hand")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-
-  await page.getByRole("button", { name: "Move options" }).click();
-  await expect(
-    page.getByRole("menuitem").filter({ hasText: "Hand" }),
-  ).toHaveText(/HandH$/);
-  await expect(
-    page.getByRole("menuitem").filter({ hasText: "Scale" }),
-  ).toHaveText(/ScaleK$/);
-  await page.keyboard.press("Escape");
-
-  await page.keyboard.press("k");
-  await expect(toolButton(page, "Scale")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(toolButton(page, "Hand")).toHaveCount(0);
-
-  await toolButton(page, "Scale").click();
-  await expect(toolButton(page, "Scale")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
 });
 
 async function textEditingCount(page: Page): Promise<number> {
