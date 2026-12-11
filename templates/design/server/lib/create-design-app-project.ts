@@ -142,6 +142,7 @@ export async function sendPendingFirstPrompt(
     Parameters<typeof runFusionAgent>[1],
     "projectId" | "branchName" | "prompt"
   >,
+  ctx?: Parameters<typeof runFusionAgent>[0]["ctx"],
 ): Promise<Awaited<ReturnType<typeof runFusionAgent>> | null> {
   const prompt = app.pendingPrompt;
   const claim = { won: false };
@@ -177,7 +178,7 @@ export async function sendPendingFirstPrompt(
   let sent: Awaited<ReturnType<typeof runFusionAgent>>;
   try {
     sent = await runFusionAgent(
-      { designId, kind: "prompt" },
+      { designId, kind: "prompt", ctx },
       { ...send, projectId: app.projectId, branchName: app.branchName, prompt },
     );
   } catch (error) {
