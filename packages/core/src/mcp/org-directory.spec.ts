@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runWithRequestContext } from "../server/request-context.js";
 import {
   _resetOrgDirectoryCache,
+  _settleOrgDirectoryRefreshes,
   fetchOrgApps,
   fetchOrgAppsResult,
   resolveOrgDirectoryOrigin,
@@ -1119,8 +1120,8 @@ describe("fetchOrgApps", () => {
     await fetchOrgAppsResult({ selfId: "mail" });
     vi.setSystemTime(Date.now() + 61_000);
     await fetchOrgAppsResult({ selfId: "mail" });
-    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await _settleOrgDirectoryRefreshes();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
 
     const result = await fetchOrgAppsResult({ selfId: "mail" });
     expect(result).toMatchObject({
@@ -1129,6 +1130,40 @@ describe("fetchOrgApps", () => {
     });
     expect(fetchSpy).toHaveBeenCalledTimes(2);
     vi.useRealTimers();
+  });
+
+  it("sends one request for concurrent reads of the same directory", async () => {
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockImplementation(
+        async () =>
+          new Response(
+            JSON.stringify({
+              apps: [
+                { id: "calendar", name: "Cal", url: "https://c.acme.com" },
+                { id: "mail", name: "Mail", url: "https://m.acme.com" },
+              ],
+            }),
+            { status: 200 },
+          ),
+      );
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const [fromMail, fromCalendar] = await Promise.all([
+      fetchOrgAppsResult({ selfId: "mail" }),
+      fetchOrgAppsResult({ selfId: "calendar" }),
+    ]);
+
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(fromMail).toMatchObject({
+      status: "available",
+      apps: [{ id: "calendar" }],
+    });
+    expect(fromCalendar).toMatchObject({
+      status: "available",
+      apps: [{ id: "mail" }],
+    });
   });
 
   it("stops answering from the last directory five minutes after it was fetched", async () => {

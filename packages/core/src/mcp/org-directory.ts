@@ -88,6 +88,7 @@ export type OrgDirectoryFetchResult =
 const cache = new Map<string, CacheEntry>();
 const lastAvailable = new Map<string, { apps: OrgApp[]; staleUntil: number }>();
 const refreshing = new Map<string, Promise<unknown>>();
+const inFlight = new Map<string, Promise<OrgDirectoryFetchResult>>();
 
 export function resolveOrgDirectoryOrigin(
   env: NodeJS.ProcessEnv = process.env,
@@ -439,6 +440,68 @@ async function fetchOrgAppsAtBaseUrl(
       if (cached) return cached;
     }
 
+    const key = cacheKey;
+    let request = inFlight.get(key);
+    if (!request) {
+      request = requestOrgApps(
+        directoryUrl,
+        attempts,
+        key,
+        opts?.includeDirectoryApp,
+        strictValidation,
+      ).finally(() => inFlight.delete(key));
+      inFlight.set(key, request);
+    }
+    const result = await request;
+    return result.status === "available"
+      ? { status: "available", apps: stripSelf(result.apps) }
+      : result;
+  } catch (error) {
+    return rememberUnavailable(cacheKey, classifyFetchError(error));
+  }
+}
+
+function classifyFetchError(
+  error: unknown,
+): Extract<OrgDirectoryFetchResult, { status: "unavailable" }> {
+  return {
+    status: "unavailable",
+    reason:
+      error instanceof Error &&
+      (error.name === "TimeoutError" || error.name === "AbortError")
+        ? "timeout"
+        : error instanceof Error && error.message.startsWith("SSRF blocked:")
+          ? "ssrf-blocked"
+          : error instanceof SyntaxError
+            ? "invalid-response"
+            : "network",
+  };
+}
+
+function rememberUnavailable(
+  cacheKey: string | null,
+  unavailable: Extract<OrgDirectoryFetchResult, { status: "unavailable" }>,
+): OrgDirectoryFetchResult {
+  if (
+    cacheKey &&
+    (unavailable.reason === "timeout" || unavailable.reason === "network")
+  ) {
+    cache.set(cacheKey, {
+      result: unavailable,
+      expiresAt: Date.now() + UNAVAILABLE_TTL_MS,
+    });
+  }
+  return unavailable;
+}
+
+async function requestOrgApps(
+  directoryUrl: string,
+  attempts: string[],
+  cacheKey: string,
+  includeDirectoryApp: boolean | undefined,
+  strictValidation: boolean,
+): Promise<OrgDirectoryFetchResult> {
+  try {
     const [{ resolveVercelDeploymentProtectionHeaders }, { ssrfSafeFetch }] =
       await Promise.all([
         import("../server/credential-provider.js"),
@@ -456,7 +519,7 @@ async function fetchOrgAppsAtBaseUrl(
             Authorization: `Bearer ${attempts[i]}`,
             Accept: "application/json",
             ...protectionHeaders,
-            ...(opts?.includeDirectoryApp
+            ...(includeDirectoryApp
               ? { "X-Agent-Native-Include-Directory-App": "1" }
               : {}),
           },
@@ -478,17 +541,15 @@ async function fetchOrgAppsAtBaseUrl(
           return { status: "unavailable", reason: "invalid-response" };
         }
         const apps = normalizedApps.filter((a): a is OrgApp => a !== null);
-        if (cacheKey) {
-          cache.set(cacheKey, {
-            result: { status: "available", apps },
-            expiresAt: Date.now() + SUCCESS_TTL_MS,
-          });
-          lastAvailable.set(cacheKey, {
-            apps,
-            staleUntil: Date.now() + STALE_SUCCESS_TTL_MS,
-          });
-        }
-        return { status: "available", apps: stripSelf(apps) };
+        cache.set(cacheKey, {
+          result: { status: "available", apps },
+          expiresAt: Date.now() + SUCCESS_TTL_MS,
+        });
+        lastAvailable.set(cacheKey, {
+          apps,
+          staleUntil: Date.now() + STALE_SUCCESS_TTL_MS,
+        });
+        return { status: "available", apps };
       }
       if (res.status === 401 && i < attempts.length - 1) continue;
       const unavailable: OrgDirectoryFetchResult = {
@@ -505,13 +566,12 @@ async function fetchOrgAppsAtBaseUrl(
                   : "http-error",
       };
       if (
-        cacheKey &&
-        (unavailable.reason === "unauthorized" ||
-          unavailable.reason === "authorization")
+        unavailable.reason === "unauthorized" ||
+        unavailable.reason === "authorization"
       ) {
         lastAvailable.delete(cacheKey);
       }
-      if (cacheKey && unavailable.reason === "server-error") {
+      if (unavailable.reason === "server-error") {
         cache.set(cacheKey, {
           result: unavailable,
           expiresAt: Date.now() + UNAVAILABLE_TTL_MS,
@@ -520,28 +580,7 @@ async function fetchOrgAppsAtBaseUrl(
       return unavailable;
     }
   } catch (error) {
-    const unavailable: OrgDirectoryFetchResult = {
-      status: "unavailable",
-      reason:
-        error instanceof Error &&
-        (error.name === "TimeoutError" || error.name === "AbortError")
-          ? "timeout"
-          : error instanceof Error && error.message.startsWith("SSRF blocked:")
-            ? "ssrf-blocked"
-            : error instanceof SyntaxError
-              ? "invalid-response"
-              : "network",
-    };
-    if (
-      cacheKey &&
-      (unavailable.reason === "timeout" || unavailable.reason === "network")
-    ) {
-      cache.set(cacheKey, {
-        result: unavailable,
-        expiresAt: Date.now() + UNAVAILABLE_TTL_MS,
-      });
-    }
-    return unavailable;
+    return rememberUnavailable(cacheKey, classifyFetchError(error));
   }
   return { status: "unavailable", reason: "authorization" };
 }
@@ -580,10 +619,15 @@ export async function fetchOrgApps(
   return result.status === "available" ? result.apps : [];
 }
 
+export async function _settleOrgDirectoryRefreshes(): Promise<void> {
+  await Promise.all(refreshing.values());
+}
+
 export function _resetOrgDirectoryCache(): void {
   cache.clear();
   lastAvailable.clear();
   refreshing.clear();
+  inFlight.clear();
 }
 
 async function resolveOrgDirectoryCallerAuth(audience: string): Promise<{
