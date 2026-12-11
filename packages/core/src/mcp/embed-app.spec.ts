@@ -3088,11 +3088,6 @@ async function mountRestoredWidget(
   callTool: (name: string, args: Record<string, unknown>) => Promise<unknown>,
   catalogMode: "directory" | "app" = "directory",
   nested = false,
-  shapeFrames?: (frames: {
-    win: { parent: unknown };
-    bridgeWindow: Record<string, unknown>;
-    bridge: Record<string, unknown>;
-  }) => void,
 ) {
   const resource = embedApp({ title: "Slides" });
   const html =
@@ -3168,7 +3163,6 @@ async function mountRestoredWidget(
     requestAnimationFrame: (run: () => void) => setTimeout(run, 0),
     visualViewport: null,
   };
-  shapeFrames?.({ win, bridgeWindow, bridge });
   const dispatch = (type: string, event: Record<string, unknown> = {}) => {
     for (const listener of listeners.get(type) ?? []) listener(event);
   };
@@ -3357,26 +3351,30 @@ describe("ChatGPT bridge listener migration across cross-origin ancestors", () =
     expect(() => shell.fireBridgeGlobals()).toThrow("unrelated");
   });
 
-  it("removes the listener from the previous window when it is still accessible", async () => {
+  it("moves the listener to the outer bridge window and removes it from the same-origin previous window", async () => {
     const shell = await mountRestoredWidget(
       async () => ({}),
       "directory",
       true,
     );
-    shell.bridgeWindow.parent = {
+    const [handler] = shell.bridgeListeners;
+    const outer = {
       openai: shell.bridge,
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
     };
-    blockCrossOrigin(shell.bridgeWindow, ["openai"]);
+    shell.bridgeWindow.parent = outer;
+    shell.bridgeWindow.openai = undefined;
     const bridgeRemove = vi.fn();
     shell.bridgeWindow.removeEventListener = bridgeRemove;
 
     shell.fireBridgeGlobals();
-    expect(bridgeRemove).toHaveBeenCalledWith(
+    expect(outer.addEventListener).toHaveBeenCalledWith(
       "openai:set_globals",
-      shell.bridgeListeners[0],
+      handler,
+      { passive: true },
     );
+    expect(bridgeRemove).toHaveBeenCalledWith("openai:set_globals", handler);
   });
 });
 

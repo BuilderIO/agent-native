@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Fix embedded app widgets throwing a SecurityError when the ChatGPT host frame navigates cross-origin while the widget switches its bridge listener to another frame.
+Prevent embedded app widgets from throwing when a previously bridged window becomes cross-origin during listener migration.
