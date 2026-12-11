@@ -24,6 +24,7 @@ import {
   createEmailVerificationToken,
 } from "better-auth/api";
 import { bearer } from "better-auth/plugins/bearer";
+import { genericOAuth } from "better-auth/plugins/generic-oauth";
 import { jwt } from "better-auth/plugins/jwt";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { twoFactor } from "better-auth/plugins/two-factor";
@@ -158,7 +159,11 @@ import {
   hasContinuationLocalRequestContext,
 } from "./request-context.js";
 import { keepRunnerSessionExpiry } from "./runner-session-label.js";
-import { recordActiveSocialSignInProviders } from "./social-sign-in-providers.js";
+import {
+  buildChatGptOAuthProviderConfig,
+  recordActiveSocialSignInProviders,
+  resolveChatGptSignInCredentials,
+} from "./social-sign-in-providers.js";
 import { persistUserFirstTouchAttribution } from "./user-first-touch-attribution.js";
 
 function identityRekeyDbFromExec(
@@ -2245,11 +2250,20 @@ async function createBetterAuthInstance(
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
     };
   }
-  recordActiveSocialSignInProviders(
-    Object.entries(socialProviders)
+  const chatgptCredentials = resolveChatGptSignInCredentials();
+  const chatgptPlugins: BetterAuthPlugin[] = chatgptCredentials
+    ? [
+        genericOAuth({
+          config: [buildChatGptOAuthProviderConfig(chatgptCredentials)],
+        }),
+      ]
+    : [];
+  const configuredSocialProviderIds = [
+    ...Object.entries(socialProviders)
       .filter(([, provider]) => Boolean(provider))
       .map(([id]) => id),
-  );
+    ...(chatgptCredentials ? ["chatgpt"] : []),
+  ];
 
   const database = await buildDatabaseConfig();
 
@@ -2911,6 +2925,7 @@ async function createBetterAuthInstance(
               accountLockout: { enabled: true },
             }),
           ]),
+      ...chatgptPlugins,
       ...enterprisePlugins,
       ...configuredPlugins,
       {
@@ -2933,6 +2948,7 @@ async function createBetterAuthInstance(
     ],
   });
 
+  recordActiveSocialSignInProviders(configuredSocialProviderIds);
   return auth as unknown as BetterAuthInstance;
 }
 
