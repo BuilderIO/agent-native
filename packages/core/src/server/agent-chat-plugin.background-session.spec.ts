@@ -440,9 +440,9 @@ describe("background agent sessions through the agent-chat plugin", () => {
       }),
     },
     {
-      name: "keeps the default resource hints without an action list",
+      name: "drops runtime tool hints without an action list",
       allowed: undefined,
-      expected: expect.not.objectContaining({ runtimeToolHints: false }),
+      expected: expect.objectContaining({ runtimeToolHints: false }),
     },
   ])("$name for a queued sub-agent run", async ({ allowed, expected }) => {
     const previousA2ASecret = process.env.A2A_SECRET;

@@ -6309,20 +6309,15 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     lazyContext,
                     options?.appId,
                     orgId,
-                    payload.allowedActionNames
-                      ? {
-                          disabledFrameworkGroups: subAgentDisabledGroups,
-                          skillReadTool: payload.allowedActionNames.includes(
-                            "docs-search",
-                          )
-                            ? skillReadTool
-                            : null,
-                          runtimeToolHints: false,
-                        }
-                      : {
-                          disabledFrameworkGroups: subAgentDisabledGroups,
-                          skillReadTool,
-                        },
+                    {
+                      disabledFrameworkGroups: subAgentDisabledGroups,
+                      skillReadTool:
+                        !payload.allowedActionNames ||
+                        payload.allowedActionNames.includes("docs-search")
+                          ? skillReadTool
+                          : null,
+                      runtimeToolHints: false,
+                    },
                   ),
                   actions: buildSubAgentActions(),
                   engine,
