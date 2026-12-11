@@ -1,11 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { buildSettingsRoute } from "@agent-native/core/navigation";
 import { DevDatabaseLink } from "@agent-native/toolkit/app/db-admin";
 import {
   AgentNativeIcon,
   EnvironmentBadge,
 } from "@agent-native/toolkit/app/shared";
-import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import {
   NavigationMenu,
@@ -103,13 +101,6 @@ export function Sidebar() {
       <SidebarFooter>
         <Stack gap={2} className="flex-1">
           <Inline wrap gap={0}>
-            <ButtonLink
-              variant="ghost"
-              color="gray"
-              render={<Link to={buildSettingsRoute("whats-new")} />}
-            >
-              {t("navigation.whatsNew")}
-            </ButtonLink>
             <DesignFeedbackButton variant="text" side="top" align="start" />
           </Inline>
           <DevDatabaseLink />

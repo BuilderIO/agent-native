@@ -27,7 +27,7 @@ import {
   setResponseStatus,
   getMethod,
 } from "h3";
-import type { EventHandler as H3EventHandler } from "h3";
+import type { H3Event, EventHandler as H3EventHandler } from "h3";
 
 import { parseA2AAgentActivityPart } from "../a2a/activity.js";
 import "../authorization/check-action.js";
@@ -101,6 +101,7 @@ import {
 } from "../credentials/index.js";
 import { getDbExec, isTransientDatabaseError } from "../db/client.js";
 import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
+import { readDatabaseRequestTelemetry } from "../db/request-telemetry.js";
 import { extensionIdFromPathname } from "../extensions/path.js";
 import {
   describeAttachmentBytesVerdict,
@@ -413,7 +414,6 @@ import {
   buildRecentUserRequestContext,
   buildJevRequestContext,
   buildWorkspaceAppRequestContext,
-  preloadJevTools,
 } from "./jev-tool-prefetch.js";
 import {
   type AgentLoopSettings,
@@ -459,6 +459,10 @@ import {
   type Processor,
 } from "./processors.js";
 import { applyUncheckedDefaultModelReplacement } from "./provider-model-selection.js";
+import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "./run-context.js";
 import {
   IncompleteAgentRunError,
   incompleteAgentRunFailure,
@@ -2352,16 +2356,16 @@ export interface ProductionAgentOptions {
     internalContinuation: boolean;
   }) => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>;
   systemPrompt: string | ((event: any) => string | Promise<string>);
-  apiKey?: string;
+  apiKey?: string | undefined;
   engine?:
     | AgentEngine
     | string
     | { name: string; config: Record<string, unknown> };
-  model?: string;
-  appId?: string;
+  model?: string | undefined;
+  appId?: string | undefined;
   /** Whether the prompt lists reachable workspace apps; discovery then starts with the run. */
   workspaceAppDiscovery?: boolean;
-  hostedHarnessConfig?: AgentNativeHarnessSetting;
+  hostedHarnessConfig?: AgentNativeHarnessSetting | undefined;
   reasoningEffort?: ReasoningEffort;
   providerOptions?: EngineMessage extends never ? never : any;
   onRunComplete?: (
@@ -2402,28 +2406,30 @@ export interface ProductionAgentOptions {
     retryContext: RefusedTurnRetryContext;
     failure: { code: string; message: string };
   }) => Promise<void>;
-  prepareRequest?: (details: {
-    event: any;
-    ownerEmail: string | null;
-    message: string;
-    displayMessage?: string;
-    attachments: AgentChatAttachment[];
-    structuredHistory?: AgentChatStructuredMessage[];
-    references: AgentChatReference[];
-    threadId?: string;
-    requestContext: string;
-    contextPrefetchDeadlineAt: number;
-    internalContinuation?: boolean;
-    dispatchToBackground: boolean;
-    isBackgroundWorker?: boolean;
-    mode: AgentExecutionMode;
-  }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>;
+  prepareRequest?:
+    | undefined
+    | ((details: {
+        event: unknown;
+        ownerEmail: string | null;
+        message: string;
+        displayMessage?: string;
+        attachments: AgentChatAttachment[];
+        structuredHistory?: AgentChatStructuredMessage[];
+        references: AgentChatReference[];
+        threadId?: string;
+        requestContext: string;
+        contextPrefetchDeadlineAt: number;
+        internalContinuation?: boolean;
+        dispatchToBackground: boolean;
+        isBackgroundWorker?: boolean;
+        mode: AgentExecutionMode;
+      }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>);
   resolveActionSurface?: (
     details: AgentActionSurfaceDetails,
   ) => AgentActionSurfaceResolution | Promise<AgentActionSurfaceResolution>;
-  runSoftTimeoutMs?: number;
-  runNoProgressTimeoutMs?: number;
-  durableBackgroundRuns?: boolean;
+  runSoftTimeoutMs?: number | undefined;
+  runNoProgressTimeoutMs?: number | undefined;
+  durableBackgroundRuns?: boolean | undefined;
   onRunStart?: (
     send: (event: AgentChatEvent) => void,
     threadId: string,
@@ -2440,8 +2446,10 @@ export interface ProductionAgentOptions {
     model: string,
     reasoningEffort: ReasoningEffort | undefined,
   ) => void;
-  resolveOwnerEmail?: (event: any) => string | Promise<string>;
-  finalResponseGuard?: AgentLoopFinalResponseGuard;
+  resolveOwnerEmail?:
+    | ((event: H3Event) => string | Promise<string>)
+    | undefined;
+  finalResponseGuard?: AgentLoopFinalResponseGuard | undefined;
   skipFilesContext?: boolean;
   jevContextCompact?: boolean;
   /**
@@ -15156,8 +15164,15 @@ export function createProductionAgentHandler(
       : undefined;
     const setupT0 = Date.now();
     const setupMarks: Record<string, number> = {};
+    const setupDb: string[] = [];
     const setupMark = (k: string) => {
       setupMarks[k] = Date.now() - setupT0;
+      const db = readDatabaseRequestTelemetry();
+      if (db) {
+        setupDb.push(
+          `${k}=q${db.queryCount}/${Math.round(db.operationWallMs)}ms`,
+        );
+      }
     };
     if (getMethod(event) !== "POST") {
       setResponseStatus(event, 405);
@@ -15678,13 +15693,10 @@ export function createProductionAgentHandler(
           retryable: true,
         };
       }
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -15903,13 +15915,10 @@ export function createProductionAgentHandler(
         return null;
       }
 
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -16628,6 +16637,7 @@ export function createProductionAgentHandler(
       isBackgroundWorker,
       mode: requestMode,
     });
+    setupMark("prepareReq");
     let jevPromptCandidates: JevPromptContextCandidate[] = [];
     let jevFallbackCandidateIds: string[] = [];
     const preparedReferenceStatus = readReportedContextStatus(preparedRequest);
@@ -16776,6 +16786,7 @@ export function createProductionAgentHandler(
                 : {}),
               availableActionNames: Object.keys(availableRequestActions),
             });
+      setupMark("actionSurface");
       const normalizedSurface = normalizeAgentActionSurfaceResolution(surface);
       shouldFilterInitialRequestTools =
         normalizedSurface.mode === "default" || !normalizedSurface.actionScope;
@@ -16950,6 +16961,7 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    setupMark("engine");
     if (isAnStudioChatEngine(engine) && ownerEmail) {
       await getAnStudioChatHooks()?.assertWithinLimits({
         email: ownerEmail,
@@ -16992,6 +17004,7 @@ export function createProductionAgentHandler(
     if (engine.name === "builder") {
       await ensureBuilderModelKnown(modelSelection.model);
     }
+    setupMark("model");
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -17873,7 +17886,7 @@ export function createProductionAgentHandler(
           options.initialToolNames,
         )
       : availableRequestTools;
-    const curatedRequestTools =
+    const requestTools =
       requestMode === "plan"
         ? preloadPlanModeEngineTools({
             request: requestMessage,
@@ -17891,41 +17904,26 @@ export function createProductionAgentHandler(
     const effectiveDispatchToBackground = backgroundDispatchAttempted
       ? false
       : dispatchToBackground;
-    const [requestTools, jevPreload] = await Promise.all([
-      preloadJevTools({
-        request: jevRequestContext,
-        skip: Boolean(internalContinuation || effectiveDispatchToBackground),
-        deadlineAt: contextPrefetchDeadlineAt,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        registry: requestActions,
-        initialTools: curatedRequestTools,
-        availableTools: availableRequestTools,
-        readOnlyOnly: requestMode === "plan",
-      }),
-      preloadJevContextWithStatus({
-        request: jevRequestContext,
-        appRequest: workspaceAppRequest,
-        appId: options.appId,
-        selfAppId: options.appId,
-        workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
-        owner: ownerEmail ?? undefined,
-        orgId: getRequestOrgId() ?? null,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        compact: options.jevContextCompact,
-        maxChars: jevContextMaxChars,
-        contextPrefetchDeadlineAt,
-        dispatchToBackground: effectiveDispatchToBackground,
-        internalContinuation: Boolean(internalContinuation),
-        candidates: jevPromptCandidates,
-        fallbackCandidateIds: jevFallbackCandidateIds,
-      }),
-    ]);
+    const jevPreload = await preloadJevContextWithStatus({
+      request: jevRequestContext,
+      appRequest: workspaceAppRequest,
+      appId: options.appId,
+      selfAppId: options.appId,
+      workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
+      owner: ownerEmail ?? undefined,
+      orgId: getRequestOrgId() ?? null,
+      apiKey: jevContextCredentials.apiKey,
+      personalApiKey: jevContextCredentials.personalApiKey,
+      directApiKey: jevContextCredentials.directApiKey,
+      builderAuth: jevContextCredentials.builderAuth,
+      compact: options.jevContextCompact,
+      maxChars: jevContextMaxChars,
+      contextPrefetchDeadlineAt,
+      dispatchToBackground: effectiveDispatchToBackground,
+      internalContinuation: Boolean(internalContinuation),
+      candidates: jevPromptCandidates,
+      fallbackCandidateIds: jevFallbackCandidateIds,
+    });
     const jevContext = jevPreload.context;
     if (jevContext) systemPrompt = `${systemPrompt}\n\n${jevContext}`;
     if (jevPreload.relevantAppsContext) {
@@ -18404,10 +18402,9 @@ export function createProductionAgentHandler(
       historyMessages.length === 0
     ) {
       try {
-        const { getThread } = await import("../chat-threads/store.js");
         const { recoverThreadHistoryForRequest } =
           await import("./thread-data-builder.js");
-        const threadData = (await getThread(threadId))?.threadData;
+        const threadData = (await readThreadAtTurnStart(threadId))?.threadData;
         const recovered = recoverThreadHistoryForRequest(
           threadData,
           backgroundDispatchAttempted
@@ -18989,6 +18986,7 @@ export function createProductionAgentHandler(
         .map(([k, v]) => `${k}=${v}`)
         .join(" ") +
       ` total=${Date.now() - setupT0}` +
+      (setupDb.length > 0 ? ` db[${setupDb.join(" ")}]` : "") +
       (backgroundRuntimeDetail ? ` ${backgroundRuntimeDetail}` : "") +
       firstRequestPayloadDetail;
     // Only slow setups are logged: the reported delay is seconds, and the
@@ -19151,7 +19149,12 @@ export function createProductionAgentHandler(
           return;
         }
 
-        await setRunModel(runId, effectiveModel);
+        await setRunModel(runId, effectiveModel, {
+          stage: isBackgroundWorker
+            ? RUN_DIAG_STAGE.workerStarted
+            : RUN_DIAG_STAGE.setupTimings,
+          detail: setupDetail,
+        });
         await rawSend({
           type: "rich_event",
           event: {
@@ -19166,22 +19169,6 @@ export function createProductionAgentHandler(
           id: `agentkit:internal:${runId}:starting-agent`,
           label: "Starting agent",
         });
-
-        if (isBackgroundWorker) {
-          await recordRunDiagnostic(
-            runId,
-            RUN_DIAG_STAGE.workerStarted,
-            setupDetail,
-          ).catch(() => {});
-        } else {
-          void retainRequestDbPoolScope(
-            recordRunDiagnostic(
-              runId,
-              RUN_DIAG_STAGE.setupTimings,
-              setupDetail,
-            ).catch(() => {}),
-          ).catch(() => {});
-        }
 
         if (options.onRunStart) {
           await options.onRunStart(

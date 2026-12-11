@@ -62,7 +62,6 @@ import {
   type DesignLeftPanel,
   SHOW_DESIGN_SECONDARY_LEFT_PANELS,
 } from "../types";
-import { WhatsNewPopover } from "./whats-new-popover";
 
 export const INITIAL_GENERATION_DISABLED_LEFT_PANELS = new Set<DesignLeftPanel>(
   ["file", "library"],
@@ -223,8 +222,6 @@ export function renderLeftSidebar({
     file: t("designEditor.leftTabs.file"),
     library: t("designEditor.leftTabs.library"),
   };
-  const whatsNewLabel = t("designEditor.columnHead.whatsNew");
-  const whatsNewViewAllLabel = t("designEditor.columnHead.viewAllUpdates");
 
   return (
     <>
@@ -528,16 +525,6 @@ export function renderLeftSidebar({
                 data-design-left-footer
                 className="flex h-[var(--design-section-height)] shrink-0 items-center gap-[var(--design-baseline-half)] px-[var(--design-baseline-unit)]"
               >
-                <WhatsNewPopover
-                  label={whatsNewLabel}
-                  viewAllLabel={whatsNewViewAllLabel}
-                />
-                <span
-                  aria-hidden="true"
-                  className="type-body-small text-fg-muted"
-                >
-                  ·
-                </span>
                 <DesignFeedbackButton variant="text" side="top" align="start" />
               </div>
             )}

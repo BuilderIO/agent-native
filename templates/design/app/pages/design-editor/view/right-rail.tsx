@@ -116,7 +116,7 @@ export function renderRightRail({
             onReset={() => setRightSidebarWidth(DEFAULT_INSPECTOR_WIDTH)}
           />
           {rightSidebarActions}
-          {mode === "edit" ? (
+          {mode !== "interact" ? (
             <div className="min-h-0 flex-1">
               <EditPanel {...editPanelProps} width={rightSidebarWidth} />
             </div>

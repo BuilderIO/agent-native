@@ -6,6 +6,7 @@ import {
   writeContextManifest,
 } from "../context-xray/manifest.js";
 import { computeProtectedSegmentIds } from "../context-xray/segments.js";
+import { takeContextDirectivesAtTurnStart } from "../run-context.js";
 import type { EngineMessage } from "./types.js";
 
 export async function applyContextXrayTransformForIteration(opts: {
@@ -19,9 +20,10 @@ export async function applyContextXrayTransformForIteration(opts: {
   const { threadId, ownerEmail, turnId, model, messages, systemSections } =
     opts;
   try {
-    const directives = await loadContextDirectives(threadId, {
-      ownerEmail: ownerEmail ?? null,
-    });
+    const directives = await ((ownerEmail
+      ? takeContextDirectivesAtTurnStart(threadId, ownerEmail)
+      : undefined) ??
+      loadContextDirectives(threadId, { ownerEmail: ownerEmail ?? null }));
     const protectedSegmentIds = computeProtectedSegmentIds(messages);
     const { messages: transformedMessages, appliedStatus } =
       applyContextDirectives(messages, directives, {

@@ -32,6 +32,24 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
+vi.mock("@/hooks/use-view-settings", async () => {
+  const { useState } = await import("react");
+  return {
+    useViewSettings: () => {
+      const [showResolvedComments, setShowResolvedComments] = useState(false);
+      return {
+        settings: { showResolvedComments },
+        update: (patch: { showResolvedComments?: boolean }) => {
+          if (patch.showResolvedComments !== undefined) {
+            setShowResolvedComments(patch.showResolvedComments);
+          }
+        },
+        toggle: vi.fn(),
+      };
+    },
+  };
+});
+
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionQuery: () => ({ data: { mode: mocks.notificationMode } }),
   useActionMutation: () => ({ mutate: mocks.notificationMutate }),
