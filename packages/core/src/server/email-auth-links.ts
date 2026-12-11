@@ -1,7 +1,6 @@
 import { randomBytes } from "node:crypto";
 
 import { documentBuildIdMetaTag } from "./document-build-id.js";
-
 import {
   canonicalFrameworkPathname,
   publicFrameworkPath,
