@@ -7,6 +7,7 @@ import type {
 } from "@shared/canvas-math";
 import type { CodeLayerProjection, CodeLayerSource } from "@shared/code-layer";
 import type { LayoutGridById } from "@shared/layout-grid";
+import type { AppFramePreview } from "@shared/live-patch";
 import type { PenCuspLatch, PenPath } from "@shared/pen-path";
 import type { SourceNodeProvenance } from "@shared/preview-source-provenance";
 import type { VectorEndpointStyle } from "@shared/vector-endpoints";
@@ -185,6 +186,8 @@ export interface MultiScreenCanvasProps {
     inView: readonly string[];
   }) => void;
   onSourceRetry?: (screenId: string) => void;
+  onRetryBuild?: (frameId: string) => void;
+  buildRetryPending?: boolean;
   zoom: number;
   activeId?: string | null;
   selectedScreenIds?: string[];
@@ -1110,7 +1113,13 @@ export type PendingCounts = Readonly<Record<string, number>> | "unknown";
 
 export interface AppFrameLabel {
   page: string;
-  badge: "code-changed" | "status-unknown" | undefined;
+  badge:
+    | "code-changed"
+    | "status-unknown"
+    | "building"
+    | "build-failed"
+    | undefined;
+  preview?: AppFramePreview;
 }
 
 export interface ResolvedScreenMetadata {

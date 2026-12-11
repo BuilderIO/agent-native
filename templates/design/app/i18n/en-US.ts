@@ -1324,7 +1324,11 @@ export default {
       codeChanged: "Code changed",
       codeChangedHint:
         "An agent changed this frame's code. Open it in Interact, or refresh the canvas copy.",
+      building: "Building",
+      buildFailed: "Build failed",
       statusUnknown: "Status unknown",
+      notInPreview: "Not in preview",
+      notInPreviewAtWidth: "Not in preview at this width",
       statusUnknownHint: "Couldn't check whether this frame's code changed.",
       origin: "Captured from",
       originWidth: "{{width}} px wide",
@@ -1672,6 +1676,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Dismiss change",
+      retry: "Retry",
       text: "Text",
       loadError: "Couldn't load your changes",
       truncated: "Only the first 50 frames are checked for changes",
@@ -1688,7 +1693,7 @@ export default {
       files: "Changed files: {{files}}",
       filesUnknown: "Which files changed isn't known",
       statusLanded: "Landed",
-      statusMissed: "Missed",
+      statusMissed: "Didn't land",
       statusSent: "Waiting for refresh",
       statusFailed: "Not applied",
       switchTitle: "Leave with unbuilt changes?",

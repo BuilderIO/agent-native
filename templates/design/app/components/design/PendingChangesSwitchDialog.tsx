@@ -11,6 +11,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
 
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
@@ -31,7 +32,9 @@ export function PendingChangesSwitchDialog({
 }) {
   const t = useT();
   const reportLimit = useReportAnStudioLimit();
-  const build = useActionMutation("build-frame-changes");
+  const build = useActionMutation("build-frame-changes", {
+    mutationKey: BUILD_FRAME_CHANGES_KEY,
+  });
   return (
     <AlertDialog open={open}>
       <AlertDialogPopup>

@@ -1407,7 +1407,11 @@ export default {
       codeChanged: "Código alterado",
       codeChangedHint:
         "Um agente alterou o código deste quadro. Abra-o no Interact ou atualize a cópia do canvas.",
+      building: "Compilando",
+      buildFailed: "Falha na compilação",
       statusUnknown: "Status desconhecido",
+      notInPreview: "Não está na prévia",
+      notInPreviewAtWidth: "Não está na prévia nesta largura",
       statusUnknownHint:
         "Não foi possível verificar se o código deste quadro mudou.",
       origin: "Capturado de",
@@ -1759,6 +1763,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Descartar alteração",
+      retry: "Tentar novamente",
       text: "Texto",
       loadError: "Não foi possível carregar suas alterações",
       truncated: "Somente os primeiros 50 frames são verificados",
@@ -1775,7 +1780,7 @@ export default {
       files: "Arquivos alterados: {{files}}",
       filesUnknown: "Não se sabe quais arquivos mudaram",
       statusLanded: "Aplicada",
-      statusMissed: "Perdida",
+      statusMissed: "Não chegou",
       statusSent: "Aguardando atualização",
       statusFailed: "Não aplicada",
       switchTitle: "Sair com alterações não construídas?",

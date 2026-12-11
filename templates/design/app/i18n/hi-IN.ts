@@ -1383,7 +1383,11 @@ export default {
       codeChanged: "कोड बदला",
       codeChangedHint:
         "एजेंट ने इस फ़्रेम का कोड बदल दिया। इसे Interact में खोलें या कैनवास कॉपी रीफ़्रेश करें।",
+      building: "बन रहा है",
+      buildFailed: "बिल्ड विफल",
       statusUnknown: "स्थिति अज्ञात",
+      notInPreview: "पूर्वावलोकन में नहीं",
+      notInPreviewAtWidth: "इस चौड़ाई पर पूर्वावलोकन में नहीं",
       statusUnknownHint: "यह जाँचा नहीं जा सका कि इस फ़्रेम का कोड बदला या नहीं।",
       origin: "यहाँ से कैप्चर किया गया",
       originWidth: "{{width}} px चौड़ा",
@@ -1723,6 +1727,7 @@ export default {
     build: {
       trigger: "बिल्ड",
       dismiss: "बदलाव हटाएं",
+      retry: "फिर से कोशिश करें",
       text: "टेक्स्ट",
       loadError: "आपके बदलाव लोड नहीं हो सके",
       truncated: "बदलावों के लिए केवल पहले 50 फ़्रेम जाँचे जाते हैं",
@@ -1739,7 +1744,7 @@ export default {
       files: "बदली गई फ़ाइलें: {{files}}",
       filesUnknown: "कौन-सी फ़ाइलें बदलीं, यह पता नहीं है",
       statusLanded: "लागू हुआ",
-      statusMissed: "छूटा",
+      statusMissed: "पहुँचा नहीं",
       statusSent: "रीफ़्रेश की प्रतीक्षा में",
       statusFailed: "लागू नहीं हुआ",
       switchTitle: "बिना बिल्ड किए बदलावों के साथ छोड़ें?",

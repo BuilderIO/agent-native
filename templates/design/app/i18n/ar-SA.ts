@@ -1403,7 +1403,11 @@ export default {
       codeChanged: "تغيّر الكود",
       codeChangedHint:
         "غيّر وكيل شيفرة هذا الإطار. افتحه في Interact أو حدّث نسخة اللوحة.",
+      building: "جارٍ البناء",
+      buildFailed: "فشل البناء",
       statusUnknown: "الحالة غير معروفة",
+      notInPreview: "غير معروض في المعاينة",
+      notInPreviewAtWidth: "غير معروض في المعاينة بهذا العرض",
       statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
       origin: "تم الالتقاط من",
       originWidth: "بعرض {{width}} بكسل",
@@ -1740,6 +1744,7 @@ export default {
     build: {
       trigger: "تنفيذ",
       dismiss: "تجاهل التغيير",
+      retry: "إعادة المحاولة",
       text: "النص",
       loadError: "تعذّر تحميل تغييراتك",
       truncated: "يتم فحص أول 50 إطارًا فقط بحثًا عن التغييرات",
@@ -1756,7 +1761,7 @@ export default {
       files: "الملفات المتغيرة: {{files}}",
       filesUnknown: "الملفات التي تغيرت غير معروفة",
       statusLanded: "تم التطبيق",
-      statusMissed: "لم يُطبَّق",
+      statusMissed: "لم يصل",
       statusSent: "بانتظار التحديث",
       statusFailed: "لم يُطبَّق",
       switchTitle: "المغادرة مع تغييرات غير مبنية؟",

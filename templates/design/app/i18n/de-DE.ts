@@ -1417,7 +1417,11 @@ export default {
       codeChanged: "Code geändert",
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne ihn in Interact oder aktualisiere die Canvas-Kopie.",
+      building: "Wird erstellt",
+      buildFailed: "Build fehlgeschlagen",
       statusUnknown: "Status unbekannt",
+      notInPreview: "Nicht in der Vorschau",
+      notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
       statusUnknownHint:
         "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
       origin: "Erfasst von",
@@ -1771,6 +1775,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Änderung verwerfen",
+      retry: "Erneut versuchen",
       text: "Text",
       loadError: "Deine Änderungen konnten nicht geladen werden",
       truncated: "Nur die ersten 50 Frames werden auf Änderungen geprüft",
@@ -1787,7 +1792,7 @@ export default {
       files: "Geänderte Dateien: {{files}}",
       filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
       statusLanded: "Übernommen",
-      statusMissed: "Verfehlt",
+      statusMissed: "Nicht angekommen",
       statusSent: "Wartet auf Aktualisierung",
       statusFailed: "Nicht angewendet",
       switchTitle: "Mit nicht gebauten Änderungen verlassen?",
