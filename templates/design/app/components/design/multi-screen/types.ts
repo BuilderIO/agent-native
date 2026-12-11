@@ -186,6 +186,8 @@ export interface MultiScreenCanvasProps {
     inView: readonly string[];
   }) => void;
   onSourceRetry?: (screenId: string) => void;
+  onRetryBuild?: (frameId: string) => void;
+  buildRetryPending?: boolean;
   zoom: number;
   activeId?: string | null;
   selectedScreenIds?: string[];
@@ -1110,7 +1112,12 @@ export type PendingCounts = Readonly<Record<string, number>> | "unknown";
 
 export interface AppFrameLabel {
   page: string;
-  badge: "code-changed" | "status-unknown" | undefined;
+  badge:
+    | "code-changed"
+    | "status-unknown"
+    | "building"
+    | "build-failed"
+    | undefined;
   preview?: AppFramePreview;
 }
 

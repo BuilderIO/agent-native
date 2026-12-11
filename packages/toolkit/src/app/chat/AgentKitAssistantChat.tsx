@@ -6544,7 +6544,12 @@ function AgentKitComposerSurface({
           contextButtonTooltipDisabled={fileStoragePromptOpen}
           onAttachmentError={setComposerError}
           onAttachmentsChange={props.onComposerAttachmentsChange}
-          {...(hasTurnGate ? { onBeforeSubmit: runBeforeAgentTurnGates } : {})}
+          {...(hasTurnGate
+            ? {
+                onBeforeSubmit: (_draft, signal) =>
+                  runBeforeAgentTurnGates(signal),
+              }
+            : {})}
           onSubmit={submitComposer}
           composerRef={composerRef}
           stopButton={stopButton}

@@ -873,6 +873,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   screens,
   onSourceDemandChange,
   onSourceRetry,
+  onRetryBuild,
+  buildRetryPending,
   zoom,
   activeId,
   selection: {
@@ -13732,6 +13734,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               layoutGridBoardSize={layoutGridBoardSizeById[screen.id] ?? 0}
               screen={screen}
               onSourceRetry={onSourceRetry}
+              onRetryBuild={onRetryBuild}
+              buildRetryPending={buildRetryPending}
               metadata={metadata}
               screenRootComputedStylesById={screenRootComputedStylesById}
               screenRootComputedStyles={
@@ -15316,6 +15320,8 @@ type StaticPreviewHandoff = "over-editor" | "under-editor";
 interface ScreenProps {
   screen: ScreenFile;
   onSourceRetry?: (screenId: string) => void;
+  onRetryBuild?: (screenId: string) => void;
+  buildRetryPending?: boolean;
   metadata: ResolvedScreenMetadata;
   screenRootComputedStylesById?: Record<string, Record<string, string>>;
   screenRootComputedStyles?: Record<string, string>;
@@ -15413,6 +15419,8 @@ const Screen = memo(function Screen({
   layoutGridBoardSize = 0,
   screen,
   onSourceRetry,
+  onRetryBuild,
+  buildRetryPending = false,
   metadata,
   screenRootComputedStylesById,
   screenRootComputedStyles,
@@ -15851,7 +15859,40 @@ const Screen = memo(function Screen({
                     : t("designEditor.interactCapture.notInPreview")}
                 </span>
               ) : null}
-              {typeof appFramePending === "number" && appFramePending > 0 ? (
+              {appFrameBadge === "building" ? (
+                <span
+                  data-frame-building-badge
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 type-label-small text-foreground shadow-sm"
+                >
+                  <span className="size-1.5 animate-pulse rounded-full bg-primary" />
+                  {t("designEditor.interactCapture.building")}
+                </span>
+              ) : appFrameBadge === "build-failed" && designId ? (
+                <span
+                  data-frame-build-failed-badge
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-destructive/40 bg-background/95 pl-1.5 type-label-small text-destructive shadow-sm"
+                >
+                  {t("designEditor.interactCapture.buildFailed")}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    radius="full"
+                    loading={buildRetryPending}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      onRetryBuild?.(screen.id);
+                    }}
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                    }}
+                  >
+                    {t("designEditor.build.retry")}
+                  </Button>
+                </span>
+              ) : typeof appFramePending === "number" && appFramePending > 0 ? (
                 <span
                   data-frame-pending-badge
                   className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 type-label-small text-foreground shadow-sm"
@@ -16326,6 +16367,8 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
       next.measuredIframeHeights,
     ) &&
     prev.onSourceRetry === next.onSourceRetry &&
+    prev.onRetryBuild === next.onRetryBuild &&
+    prev.buildRetryPending === next.buildRetryPending &&
     prev.screenContent === next.screenContent &&
     prev.bootDeferred === next.bootDeferred &&
     prev.staticPreview === next.staticPreview &&

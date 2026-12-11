@@ -1,3 +1,4 @@
+import { useActionMutation } from "@agent-native/core/client/hooks";
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
@@ -323,6 +324,18 @@ export function useEditorScreenRendering({
     editorSourceAndSync;
 
   const [applyToSourcePending, setApplyToSourcePending] = useState(false);
+  const buildFrames = useActionMutation("build-frame-changes");
+  const retryBuildFrame = useCallback(
+    (frameId: string) =>
+      buildFrames.mutate(
+        { designId: editorCore.id ?? "", frameId },
+        {
+          onError: (error) =>
+            toast.add({ type: "error", title: error.message }),
+        },
+      ),
+    [buildFrames.mutate, editorCore.id],
+  );
 
   const handleScreenElementClear = useCallback(
     (screenId: string, breakpointWidthPx?: number) => {
@@ -1393,6 +1406,8 @@ export function useEditorScreenRendering({
 
   return {
     applyToSourcePending,
+    retryBuildFrame,
+    buildRetryPending: buildFrames.isPending,
     handleIframeHotkey,
     handleKScaleStyleBatchChange,
     handleApplyToSource,

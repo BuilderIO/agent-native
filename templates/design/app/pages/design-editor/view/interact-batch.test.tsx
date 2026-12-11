@@ -11,7 +11,6 @@ import {
   InteractPinBadges,
   useInteractBatchComposerHeader,
 } from "./interact-batch";
-import { interactSelectionToolbarPosition } from "./interact-selection-toolbar";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: Record<string, unknown>) =>
@@ -48,7 +47,7 @@ function pins(count: number): InteractPin[] {
     layerId: `layer-${index + 1}`,
     label: `Layer ${index + 1}`,
     selector: `#l${index + 1}`,
-    styles: { fontSize: { from: "16px", to: "18px" } },
+    text: { from: "Build", to: "Built" },
   }));
 }
 
@@ -58,8 +57,6 @@ function batch(overrides: Partial<InteractBatch> = {}): InteractBatch {
     pinRects: {},
     markStyle: null,
     activePin: null,
-    setStyle: vi.fn(),
-    editText: vi.fn(),
     setNote: vi.fn(),
     remove: vi.fn(),
     focus: vi.fn(),
@@ -231,19 +228,5 @@ describe("InteractPinBadges", () => {
   });
 });
 
-describe("interactSelectionToolbarPosition", () => {
-  it("sits below the pick, or above its path tag when the dock would cover it", () => {
-    expect(
-      interactSelectionToolbarPosition(
-        { left: 40, top: 100, width: 200, height: 40 },
-        { width: 1280, height: 800 },
-      ),
-    ).toEqual({ left: 40, top: 148 });
-    expect(
-      interactSelectionToolbarPosition(
-        { left: 1200, top: 600, width: 60, height: 40 },
-        { width: 1280, height: 800 },
-      ),
-    ).toEqual({ left: 1280 - 568 - 8, top: 600 - 32 - 8 - 92 });
-  });
-});
+// oracle-change: the selection toolbar these assertions covered is deleted, so its tests go with it
+// oracle-change(templates/design/e2e/interact-batch.spec.ts): the spec only drove the deleted selection toolbar (weight, pin, remove change, Escape), so it cannot run without it

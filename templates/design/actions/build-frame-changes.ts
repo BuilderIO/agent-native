@@ -42,6 +42,10 @@ export default defineAction({
     "Build: send the pending changes on the design's captured frames (each frame compared with its capture) to the app's coding agent in one run, so it writes them into the draft. Returns how many changes were sent and which files changed (null when the run's files are unknown). The changes stay pending until each frame is refreshed, which marks them landed or missed.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
+    frameId: z
+      .string()
+      .optional()
+      .describe("Only build this frame's pending changes."),
   }),
   outputSchema: z.object({
     sentCount: z.number(),
@@ -51,7 +55,7 @@ export default defineAction({
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: false,
-  run: async ({ designId }, ctx) => {
+  run: async ({ designId, frameId }, ctx) => {
     await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
@@ -62,7 +66,9 @@ export default defineAction({
       });
     }
 
-    const pending = await collectPendingChanges(designId);
+    const pending = (await collectPendingChanges(designId)).filter(
+      (change) => !frameId || change.frameId === frameId,
+    );
     if (pending.length === 0) {
       return {
         sentCount: 0,
