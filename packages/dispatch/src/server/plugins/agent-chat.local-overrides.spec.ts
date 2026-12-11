@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { ActionEntry } from "@agent-native/core/agent";
 import {
@@ -17,6 +17,10 @@ const require = createRequire(import.meta.url);
 const coreActionUrl = pathToFileURL(
   require.resolve("@agent-native/core/action"),
 ).href;
+const dispatchTemplateDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../../../../templates/dispatch",
+);
 
 type CapturedOptions = {
   actions: () =>
@@ -26,15 +30,28 @@ type CapturedOptions = {
 
 const captured = vi.hoisted(() => ({
   options: undefined as CapturedOptions | undefined,
+  autoDiscoverOverride: undefined as
+    | ((from: string) => Promise<Record<string, ActionEntry>>)
+    | undefined,
 }));
 
-vi.mock("@agent-native/core/server", async (importOriginal) => ({
-  ...(await importOriginal<Record<string, unknown>>()),
-  createAgentChatPlugin: (options: CapturedOptions) => {
-    captured.options = options;
-    return () => {};
-  },
-}));
+vi.mock("@agent-native/core/server", async (importOriginal) => {
+  const actual = await importOriginal<Record<string, unknown>>();
+  const realAutoDiscover = actual.autoDiscoverActions as (
+    from: string,
+  ) => Promise<Record<string, ActionEntry>>;
+  return {
+    ...actual,
+    autoDiscoverActions: (from: string) =>
+      captured.autoDiscoverOverride
+        ? captured.autoDiscoverOverride(from)
+        : realAutoDiscover(from),
+    createAgentChatPlugin: (options: CapturedOptions) => {
+      captured.options = options;
+      return () => {};
+    },
+  };
+});
 
 const tempDirs: string[] = [];
 const originalCwd = process.cwd();
@@ -59,6 +76,7 @@ async function resolvePluginActions(): Promise<Record<string, ActionEntry>> {
 
 describe("dispatchAgentChatPlugin local action overrides", () => {
   afterEach(() => {
+    captured.autoDiscoverOverride = undefined;
     process.chdir(originalCwd);
     resetAppConfigForTests();
     for (const dir of tempDirs.splice(0)) {
@@ -66,7 +84,7 @@ describe("dispatchAgentChatPlugin local action overrides", () => {
     }
   });
 
-  it("lets a same-named local action in actions/ override a package action", async () => {
+  it("lets a same-named local action override a package action without exposing template-only actions", async () => {
     const appDir = makeTempApp({
       "actions/view-screen.js": `
         import { defineAction } from ${JSON.stringify(coreActionUrl)};
@@ -96,9 +114,7 @@ describe("dispatchAgentChatPlugin local action overrides", () => {
     await expect(actions["view-screen"].run({})).rejects.toThrow(
       /not authorized/i,
     );
-    expect(actions["custom-local-action"]?.tool.description).toBe(
-      "App-only local action",
-    );
+    expect(actions["custom-local-action"]).toBeUndefined();
     expect(actions["navigate"]).toBe(dispatchActions["navigate"]);
   });
 
@@ -161,5 +177,59 @@ describe("dispatchAgentChatPlugin local action overrides", () => {
 
     expect(actions["view-screen"]).toBe(dispatchActions["view-screen"]);
     expect(actions["call_app_action"]).toBeUndefined();
+  });
+
+  it("falls back only on filesystem-unavailable errors and rethrows unexpected discovery failures", async () => {
+    captured.autoDiscoverOverride = async () => {
+      const err = new Error("Cannot find module 'node:fs'") as Error & {
+        code?: string;
+      };
+      err.code = "ERR_MODULE_NOT_FOUND";
+      throw err;
+    };
+
+    const fallbackActions = await resolvePluginActions();
+    expect(fallbackActions["view-screen"]).toBe(dispatchActions["view-screen"]);
+
+    captured.autoDiscoverOverride = async () => {
+      throw new Error("unexpected discovery crash");
+    };
+
+    await expect(resolvePluginActions()).rejects.toThrow(
+      "unexpected discovery crash",
+    );
+  });
+
+  it("keeps templates/dispatch overrides aligned with package contracts and custom providers", async () => {
+    process.chdir(dispatchTemplateDir);
+
+    const actions = await resolvePluginActions();
+
+    expect(actions["apply-workspace-connection-setup"]).toBeUndefined();
+    expect(actions["upsert-workspace-user-group"]).toBeUndefined();
+
+    const requestProps = actions["provider-api-request"].tool.parameters
+      ?.properties as
+      | Record<string, { type?: string; enum?: unknown[] } | undefined>
+      | undefined;
+    expect(requestProps?.provider?.type).toBe("string");
+    expect(requestProps?.provider?.enum).toBeUndefined();
+    expect(actions["provider-api-request"].toolCallable).not.toBe(false);
+
+    const catalogProps = actions["provider-api-catalog"].tool.parameters
+      ?.properties as
+      | Record<string, { type?: string; enum?: unknown[] } | undefined>
+      | undefined;
+    expect(catalogProps?.provider?.enum).toBeUndefined();
+
+    const docsProps = actions["provider-api-docs"].tool.parameters
+      ?.properties as
+      | Record<string, { type?: string; enum?: unknown[] } | undefined>
+      | undefined;
+    expect(docsProps?.provider?.type).toBe("string");
+    expect(docsProps?.provider?.enum).toBeUndefined();
+
+    expect(actions["view-screen"].readOnly).toBe(true);
+    expect(actions["view-screen"].mcpTool).toBe(true);
   });
 });

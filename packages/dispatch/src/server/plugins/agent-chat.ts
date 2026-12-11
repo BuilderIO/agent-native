@@ -53,6 +53,19 @@ const INITIAL_TOOL_NAMES = [
   "navigate",
 ];
 
+const FS_UNAVAILABLE_CODES = new Set([
+  "ENOENT",
+  "ENOSYS",
+  "ERR_MODULE_NOT_FOUND",
+  "MODULE_NOT_FOUND",
+]);
+
+function isFilesystemUnavailableError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" && FS_UNAVAILABLE_CODES.has(code);
+}
+
 async function resolveDispatchPluginActions(): Promise<
   Record<string, ActionEntry>
 > {
@@ -61,13 +74,19 @@ async function resolveDispatchPluginActions(): Promise<
   try {
     discovered = await autoDiscoverActions("auto");
   } catch (error) {
-    if (isActionDefinitionError(error)) throw error;
-    // coercion-ok: filesystem discovery is unavailable in some bundled deployments
+    if (
+      isActionDefinitionError(error) ||
+      !isFilesystemUnavailableError(error)
+    ) {
+      throw error;
+    }
+    // coercion-ok: edge/bundled runtimes without node:fs or cwd fall back to package actions
     return packageActions;
   }
 
   const merged: Record<string, ActionEntry> = { ...packageActions };
   for (const [name, entry] of Object.entries(discovered)) {
+    if (!Object.prototype.hasOwnProperty.call(packageActions, name)) continue;
     if (entry === dispatchActions[name]) continue;
     merged[name] = entry;
   }

@@ -96,12 +96,6 @@ export const ALLOWED_REFERENCES: readonly AllowedReference[] = [
       "The name of a field in what the agent sees on the Vault screen, not the table.",
   },
   {
-    file: "templates/dispatch/actions/view-screen.ts",
-    tokens: ["vaultSecrets"],
-    reason:
-      "The name of a field in what the agent sees on the Vault screen, not the table.",
-  },
-  {
     file: "scripts/guard-no-vault-secrets-table.ts",
     reason: "This guard names what it forbids.",
   },
