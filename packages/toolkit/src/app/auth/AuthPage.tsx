@@ -24,7 +24,6 @@ import { navigateForSession } from "@agent-native/core/client/use-session";
 import { consentBannerMessagesForLocale } from "@agent-native/core/localization/privacy-choice-messages";
 import { normalizeLocaleCode } from "@agent-native/core/localization/shared";
 import { canonicalTrackingEvent } from "@agent-native/core/shared/analytics-events";
-import { getAppStatus } from "@agent-native/core/shared/app-status";
 import { AUTH_SIGNUP_INVITE_ONLY_CODE } from "@agent-native/core/shared/auth-copy";
 import type {
   AuthLocaleOption,
@@ -711,9 +710,6 @@ export function AuthPage(props: AuthPageProps) {
     localeOptions,
     marketing,
     marketingLocales,
-    brandMarkSrc,
-    brandMarkLightSrc,
-    githubUrl,
     appName,
     showGoogle,
     showChatgpt = false,
@@ -2593,10 +2589,6 @@ export function AuthPage(props: AuthPageProps) {
     : undefined;
   const marketingAppName =
     marketingCopy?.appName.replace(/^Agent-Native\s+/i, "") ?? "";
-  const isSharedAccount = marketingCopy?.appName === "Agent-Native";
-  const marketingStatus = isSharedAccount
-    ? undefined
-    : getAppStatus(trackingApp || marketingAppName);
   const usesMarketingWelcome =
     !!marketingCopy &&
     (view === "signup" ||
@@ -3420,11 +3412,11 @@ export function AuthPage(props: AuthPageProps) {
     </SignInForm>
   );
   const belowCardLegalNote =
-    view === "magicLink"
-      ? legalNote
-      : googleOnly && builderLegalNote
-        ? <p className="legal-note">{builderLegalNote}</p>
-        : null;
+    view === "magicLink" ? (
+      legalNote
+    ) : googleOnly && builderLegalNote ? (
+      <p className="legal-note">{builderLegalNote}</p>
+    ) : null;
   const consentBanner = (
     <ConsentBannerPanel messages={consentBannerMessagesForLocale(locale)} />
   );

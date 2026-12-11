@@ -121,7 +121,9 @@ body:has(.hosted-sign-in) {
   gap: var(--space-2);
 }
 
-.hosted-sign-in .social-signin-providers > :is(.google-signin, .chatgpt-signin) {
+.hosted-sign-in
+  .social-signin-providers
+  > :is(.google-signin, .chatgpt-signin) {
   margin-top: 0;
 }
 
