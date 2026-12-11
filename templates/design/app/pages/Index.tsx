@@ -476,8 +476,12 @@ export default function Index() {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
   }, []);
   const quickActionsEnabled = agentEngineConfigured;
-  const { session: suggestionSession, isLoading: suggestionSessionLoading } =
-    useSession();
+  const {
+    session: suggestionSession,
+    isLoading: suggestionSessionLoading,
+    status: suggestionSessionStatus,
+  } = useSession();
+  const homeComposerMounted = suggestionSessionStatus !== "loading";
   const greetingName = homeGreetingName(suggestionSession?.name);
   const homeSuggestionsIdentity = [
     suggestionSession?.authUserId ??
@@ -570,6 +574,7 @@ export default function Index() {
       !firstPaintPrompt.text.trim() ||
       !quickActionsEnabled ||
       firstRunOwnsSurface ||
+      !homeComposerMounted ||
       anStudioFlag.status === "loading" ||
       firstPaintSubmitRevisionRef.current === firstPaintPrompt.revision
     ) {
@@ -1388,7 +1393,7 @@ export default function Index() {
               onFocusCapture={bounceSetupCard}
               onPointerDownCapture={bounceSetupCard}
             >
-              {suggestionSessionLoading ? (
+              {!homeComposerMounted ? (
                 <Skeleton className="h-28 w-full rounded-2xl" />
               ) : (
                 <PromptPopover
