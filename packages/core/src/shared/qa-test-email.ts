@@ -99,18 +99,19 @@ function sqlLiteral(value: string): string {
 
 /**
  * `isTestIdentityEmail` as one boolean SQL expression over `column`, using
- * only functions PostgreSQL and BigQuery share. `column` is trusted SQL from
+ * the selected SQL dialect. `column` is trusted SQL from
  * the caller; every literal is checked.
  */
 export function testIdentityEmailSql(
   column: string,
   extraEmails: readonly string[] = [],
+  dialect: "postgres" | "bigquery" = "postgres",
 ): string {
-  return compileTestIdentityEmailSql(column, extraEmails, true);
+  return compileTestIdentityEmailSql(column, extraEmails, dialect);
 }
 
 export function legacyStoredTestIdentityEmailSql(column: string): string {
-  return compileTestIdentityEmailSql(column, [], false);
+  return compileTestIdentityEmailSql(column, [], "legacy");
 }
 
 function numberedQaEmailSql(email: string): string {
@@ -134,7 +135,7 @@ function numberedQaEmailSql(email: string): string {
 function compileTestIdentityEmailSql(
   column: string,
   extraEmails: readonly string[],
-  includeNumberedQa: boolean,
+  dialect: "postgres" | "bigquery" | "legacy",
 ): string {
   const email = `lower(trim(coalesce(${column}, '')))`;
   const startsWith = (prefix: string) =>
@@ -143,7 +144,13 @@ function compileTestIdentityEmailSql(
     `right(${email}, ${suffix.length}) = ${sqlLiteral(suffix)}`;
   const extras = normalizedExtras(extraEmails);
   const clauses = [
-    ...(includeNumberedQa ? [numberedQaEmailSql(email)] : []),
+    ...(dialect === "bigquery"
+      ? [
+          `regexp_contains(trim(lower(coalesce(${column}, '')), ${ECMA_TRIM_SQL}), '${NUMBERED_QA_EMAIL_PATTERN.source}')`,
+        ]
+      : dialect === "postgres"
+        ? [numberedQaEmailSql(email)]
+        : []),
     ...LOCAL_PART_MARKERS.map(
       (marker) => `strpos(${email}, ${sqlLiteral(marker)}) > 0`,
     ),

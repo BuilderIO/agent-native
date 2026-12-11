@@ -130,6 +130,17 @@ describe("testIdentityEmailSql", () => {
           isTestIdentityEmail(row.email, extra),
         );
       }
+
+      const bigQuerySql = testIdentityEmailSql("email", extra, "bigquery");
+      expect(bigQuerySql).toContain("regexp_contains(");
+      expect(bigQuerySql).not.toContain("split_part(");
+      const bigQueryCases = await pg.query<{
+        email: string | null;
+        hit: boolean;
+      }>(
+        `SELECT email, ${bigQuerySql.replace("regexp_contains(", "regexp_like(")} AS hit FROM t`,
+      );
+      expect(bigQueryCases.rows).toEqual(rows);
     } finally {
       await pg.close();
     }
