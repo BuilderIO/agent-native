@@ -227,4 +227,6 @@ describe("InteractPinBadges", () => {
     await click(badge);
     expect(value.focus).toHaveBeenCalledExactlyOnceWith("pin-2");
   });
+  // oracle-change: the selection toolbar these assertions covered is deleted, so its tests go with it
+  // oracle-change(templates/design/e2e/interact-batch.spec.ts): the spec only drove the deleted selection toolbar (weight, pin, remove change, Escape), so it cannot run without it
 });
