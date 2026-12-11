@@ -454,7 +454,11 @@ function titleFromRoutePath(routePath: string): string {
       .replace(/[-_/]+/g, " ")
       .replace(/\s+/g, " ")
       .trim()
-      .replace(/\b\w/g, (char) => char.toUpperCase()) || "Screen"
+      .replace(
+        /(^|[^\p{L}\p{M}\p{N}])(\p{L})/gu,
+        (_, before: string, letter: string) =>
+          `${before}${letter.toUpperCase()}`,
+      ) || "Screen"
   );
 }
 

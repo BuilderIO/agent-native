@@ -57,7 +57,7 @@ describe("buildShellScreens", () => {
 
   it("keeps a combining mark inside its word", () => {
     const { screens } = build(["/e\u0301lan-vital"]);
-    expect(screens[0].title).toBe("E\u0301lan Vital");
+    expect(screens.map((s) => s.title)).toEqual(["E\u0301lan Vital"]);
   });
 
   it("keeps ids stable across rebuilds so selection survives a remount", () => {
