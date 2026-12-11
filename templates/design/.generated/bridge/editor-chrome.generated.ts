@@ -2548,9 +2548,6 @@ export const editorChromeBridgeScript: string = `"use strict";
   function unavailableProvenanceValue() {
     return null;
   }
-  function sourceMapRequestFailure(_error) {
-    return void 0;
-  }
   function isSourceMap(value) {
     return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
@@ -2573,13 +2570,16 @@ export const editorChromeBridgeScript: string = `"use strict";
     if (cached) return cached;
     var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
       if (response.status === 404) return null;
-      return response.ok ? response.json() : void 0;
-    }).catch(sourceMapRequestFailure).then(function(map) {
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
       if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
       if (sourceMapPromiseCache?.get(mapUrl) === request) {
         sourceMapPromiseCache.delete(mapUrl);
       }
-      return null;
     });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
@@ -4689,7 +4689,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       elements.forEach(function(element) {
         var provenance = frameworkDebugProvenance(element);
         if (provenance.framework === "react" && (provenance.method === "debug-stack" || provenance.ownerMethod === "debug-stack")) {
-          pending.push(remapReactElementProvenance(element, provenance));
+          pending.push(
+            remapReactElementProvenance(element, provenance).catch(
+              function(error) {
+                console.warn("[design:bridge] React source remap failed", error);
+                return null;
+              }
+            )
+          );
         }
       });
       if (pending.length === 0) return;
@@ -8126,7 +8133,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       window.parent.postMessage(message, "*");
       var framework = frameworkDebugProvenance(el);
       if (framework.framework === "react" && (framework.method === "debug-stack" || framework.ownerMethod === "debug-stack")) {
-        void remapReactElementProvenance(el, framework).then(function(mapped) {
+        void remapReactElementProvenance(el, framework).catch(function(error) {
+          console.warn("[design:bridge] React source remap failed", error);
+          return null;
+        }).then(function(mapped) {
           if (!mapped || el.isConnected === false || selectedEl !== el || selectionGeneration !== selectionGenerationAtPost) {
             return;
           }

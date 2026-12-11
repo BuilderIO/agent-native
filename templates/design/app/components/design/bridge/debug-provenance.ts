@@ -337,10 +337,6 @@ function unavailableProvenanceValue(): null {
   return null;
 }
 
-function sourceMapRequestFailure(_error: unknown): undefined {
-  return undefined;
-}
-
 function isSourceMap(value: unknown): boolean {
   return (
     typeof value === "object" &&
@@ -374,16 +370,18 @@ function loadProvenanceSourceMap(
   var request: Promise<unknown> = fetch(mapUrl, { credentials: "same-origin" })
     .then(function (response) {
       if (response.status === 404) return null;
-      return response.ok ? (response.json() as Promise<unknown>) : undefined;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json() as Promise<unknown>;
     })
-    .catch(sourceMapRequestFailure)
     .then(function (map) {
       if (map === null || isSourceMap(map)) return map;
-      if (sourceMapPromiseCache?.get(mapUrl) === request) {
-        sourceMapPromiseCache.delete(mapUrl);
-      }
-      return null;
+      throw new Error("source map is not usable");
     });
+  request.catch(function () {
+    if (sourceMapPromiseCache?.get(mapUrl) === request) {
+      sourceMapPromiseCache.delete(mapUrl);
+    }
+  });
   sourceMapPromiseCache?.set(mapUrl, request);
   return request;
 }

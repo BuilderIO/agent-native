@@ -767,6 +767,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   async function codeLocations(
     sources: Map<string, Element>,
+    unavailable?: Set<string>,
   ): Promise<Record<string, CapturedElement>> {
     var found: Record<string, CapturedElement> = {};
     var remaps: Promise<void>[] = [];
@@ -780,11 +781,18 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         return;
       }
       remaps.push(
-        remapReactElementProvenance(el, provenance).then(function (mapped) {
-          var remapped =
-            mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-          if (remapped && !settled) found[nodeId] = { anchor: remapped };
-        }),
+        remapReactElementProvenance(el, provenance).then(
+          function (mapped) {
+            var remapped =
+              mapped?.method === "debug-stack-remapped"
+                ? anchorOf(mapped)
+                : null;
+            if (remapped && !settled) found[nodeId] = { anchor: remapped };
+          },
+          function () {
+            if (!settled) unavailable?.add(nodeId);
+          },
+        ),
       );
     });
     await Promise.race([
@@ -1084,8 +1092,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         }
       });
     });
-    var located: Partial<Record<string, CapturedElement>> =
-      await codeLocations(sources);
+    var unavailable = new Set<string>();
+    var located: Partial<Record<string, CapturedElement>> = await codeLocations(
+      sources,
+      unavailable,
+    );
     if (run !== livePatchRun) return;
     var matches = livePatches.map(function (patch, index) {
       return patch.nodeIds.flatMap(function (id, k) {
@@ -1133,7 +1144,16 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     });
     drawLivePatchMarks();
     var results = livePatches.map(function (patch, index) {
-      return { id: patch.id, matched: matches[index].length };
+      var lookupFailed = patch.nodeIds.filter(function (_id, k) {
+        return unavailable.has(index + ":" + k);
+      }).length;
+      return lookupFailed
+        ? {
+            id: patch.id,
+            matched: matches[index].length,
+            unavailable: lookupFailed,
+          }
+        : { id: patch.id, matched: matches[index].length };
     });
     var counts = JSON.stringify(results);
     if (counts !== livePatchCounts) {

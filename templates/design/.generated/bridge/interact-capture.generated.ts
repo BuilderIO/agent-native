@@ -844,9 +844,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
   function unavailableProvenanceValue() {
     return null;
   }
-  function sourceMapRequestFailure(_error) {
-    return void 0;
-  }
   function isSourceMap(value) {
     return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
@@ -869,13 +866,16 @@ export const interactCaptureBridgeScript: string = `"use strict";
     if (cached) return cached;
     var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
       if (response.status === 404) return null;
-      return response.ok ? response.json() : void 0;
-    }).catch(sourceMapRequestFailure).then(function(map) {
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
       if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
       if (sourceMapPromiseCache?.get(mapUrl) === request) {
         sourceMapPromiseCache.delete(mapUrl);
       }
-      return null;
     });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
@@ -2728,7 +2728,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         column: provenance.column ?? 0
       } : null;
     }
-    async function codeLocations(sources) {
+    async function codeLocations(sources, unavailable) {
       var found2 = {};
       var remaps = [];
       var settled = false;
@@ -2741,10 +2741,15 @@ export const interactCaptureBridgeScript: string = `"use strict";
           return;
         }
         remaps.push(
-          remapReactElementProvenance(el, provenance).then(function(mapped) {
-            var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-            if (remapped && !settled) found2[nodeId] = { anchor: remapped };
-          })
+          remapReactElementProvenance(el, provenance).then(
+            function(mapped) {
+              var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
+              if (remapped && !settled) found2[nodeId] = { anchor: remapped };
+            },
+            function() {
+              if (!settled) unavailable?.add(nodeId);
+            }
+          )
         );
       });
       await Promise.race([
@@ -2982,7 +2987,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
           }
         });
       });
-      var located = await codeLocations(sources);
+      var unavailable = /* @__PURE__ */ new Set();
+      var located = await codeLocations(
+        sources,
+        unavailable
+      );
       if (run !== livePatchRun) return;
       var matches = livePatches.map(function(patch, index) {
         return patch.nodeIds.flatMap(function(id, k) {
@@ -3019,7 +3028,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
       });
       drawLivePatchMarks();
       var results = livePatches.map(function(patch, index) {
-        return { id: patch.id, matched: matches[index].length };
+        var lookupFailed = patch.nodeIds.filter(function(_id, k) {
+          return unavailable.has(index + ":" + k);
+        }).length;
+        return lookupFailed ? {
+          id: patch.id,
+          matched: matches[index].length,
+          unavailable: lookupFailed
+        } : { id: patch.id, matched: matches[index].length };
       });
       var counts = JSON.stringify(results);
       if (counts !== livePatchCounts) {
