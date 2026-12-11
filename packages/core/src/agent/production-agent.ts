@@ -189,6 +189,7 @@ import { finalizeClaimedAgentChatProcessRunFailure } from "../server/agent-chat/
 import {
   COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS,
   preloadJevContextWithStatus,
+  startPromptAppDiscovery,
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
@@ -2358,6 +2359,8 @@ export interface ProductionAgentOptions {
     | { name: string; config: Record<string, unknown> };
   model?: string;
   appId?: string;
+  /** Whether the prompt lists reachable workspace apps; discovery then starts with the run. */
+  workspaceAppDiscovery?: boolean;
   hostedHarnessConfig?: AgentNativeHarnessSetting;
   reasoningEffort?: ReasoningEffort;
   providerOptions?: EngineMessage extends never ? never : any;
@@ -16600,6 +16603,13 @@ export function createProductionAgentHandler(
       },
     );
     let contextPrefetchDeadlineAt = Date.now() + 1_300;
+    const prefetchRunContext = ensureRequestRunContext();
+    if (prefetchRunContext) {
+      prefetchRunContext.contextPrefetchDeadlineAt = contextPrefetchDeadlineAt;
+    }
+    if (options.workspaceAppDiscovery) {
+      startPromptAppDiscovery(options.appId, ownerEmail ?? undefined);
+    }
     const preparedRequest = await options.prepareRequest?.({
       event,
       ownerEmail,
@@ -17282,6 +17292,10 @@ export function createProductionAgentHandler(
         return dispatchResult.earlyResponse;
       }
       contextPrefetchDeadlineAt = Date.now() + 1_300;
+      if (prefetchRunContext) {
+        prefetchRunContext.contextPrefetchDeadlineAt =
+          contextPrefetchDeadlineAt;
+      }
     }
 
     attachmentHydrationBudget ??= createOwnedAttachmentHydrationBudget();
