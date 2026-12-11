@@ -1,4 +1,7 @@
-import type { OrgSignInMethods } from "../org/sign-in-methods.js";
+import {
+  SIGN_IN_METHOD_ENV_VARS,
+  type OrgSignInMethods,
+} from "../org/sign-in-methods.js";
 import { hasGoogleSignInCredentials } from "./google-oauth-credentials.js";
 
 let activeProviders: readonly string[] | null = null;
@@ -30,17 +33,19 @@ export interface ChatGptSignInCredentials {
   clientSecret?: string;
 }
 
+const [OPENAI_CLIENT_ID_ENV, OPENAI_CLIENT_SECRET_ENV] =
+  SIGN_IN_METHOD_ENV_VARS.chatgpt;
+
 /**
  * Resolve OpenAI Sign in with ChatGPT OIDC credentials from the deployment
  * environment. Supports both confidential clients (OPENAI_CLIENT_ID +
  * OPENAI_CLIENT_SECRET) and PKCE public clients (OPENAI_CLIENT_ID only).
  */
 export function resolveChatGptSignInCredentials(): ChatGptSignInCredentials | null {
-  // config-ok: OAuth client credentials are deployment-scoped secrets read alongside GOOGLE_CLIENT_ID / GITHUB_CLIENT_ID
-  const clientId = process.env.OPENAI_CLIENT_ID?.trim();
+  const clientId = process.env[OPENAI_CLIENT_ID_ENV]?.trim();
   if (!clientId) return null;
-  // config-ok: OAuth client credentials are deployment-scoped secrets read alongside GOOGLE_CLIENT_SECRET / GITHUB_CLIENT_SECRET
-  const clientSecret = process.env.OPENAI_CLIENT_SECRET?.trim() || undefined;
+  const clientSecret =
+    process.env[OPENAI_CLIENT_SECRET_ENV]?.trim() || undefined;
   return clientSecret ? { clientId, clientSecret } : { clientId };
 }
 
