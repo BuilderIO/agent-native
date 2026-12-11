@@ -70,6 +70,8 @@ export interface DiscoverAgentsOptions {
   includePersonalAgents?: boolean;
   /** Reuse a previously loaded manifest for consistent workspace discovery. */
   workspaceAppsManifest?: WorkspaceAppManifestEntry[] | null;
+  /** Called as discovery enters each source, for slow-discovery diagnostics. */
+  onPhase?: (phase: "remote-manifests" | "org-directory" | "workspace") => void;
 }
 
 export interface DiscoverOrgDirectoryAgentsOptions {
@@ -568,6 +570,7 @@ export async function discoverAgentsWithDirectoryStatus(
     mergeDiscoveredAgent(agentsById, agent);
   }
 
+  options?.onPhase?.("remote-manifests");
   try {
     const { parseRemoteAgentManifest } =
       await import("../resources/metadata.js");
@@ -639,6 +642,7 @@ export async function discoverAgentsWithDirectoryStatus(
     // Resources not available — use built-ins only
   }
 
+  options?.onPhase?.("org-directory");
   const orgDirectory = await discoverOrgDirectoryApps(selfAppId);
   if (orgDirectory.status === "available") {
     for (const app of orgDirectory.apps) {
@@ -672,6 +676,7 @@ export async function discoverAgentsWithDirectoryStatus(
     }
   }
 
+  options?.onPhase?.("workspace");
   for (const agent of await discoverWorkspaceAgents(
     selfAppId,
     options,
