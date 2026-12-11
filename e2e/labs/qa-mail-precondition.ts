@@ -48,3 +48,53 @@ export class MailPreconditionStateUnreadableError extends Error {
     this.name = "MailPreconditionStateUnreadableError";
   }
 }
+
+interface MailLocator {
+  or(other: MailLocator): MailLocator;
+  first(): MailLocator;
+  waitFor(options: { state: "visible"; timeout: number }): Promise<unknown>;
+  isVisible(): Promise<boolean>;
+}
+
+interface MailPage {
+  locator(selector: string): MailLocator;
+  getByText(text: string, options?: { exact?: boolean }): MailLocator;
+}
+
+/**
+ * Races a Mail-2 content step's own target against the disconnected message so
+ * a slow render is not misread as disconnected. Browser-only: no actions, no
+ * writes. Returns undefined when the step is not a mail-content target, true
+ * when the target is visible, and false when an optional `ifVisible` target is
+ * absent. Throws the static disconnected error when the banner is visible, and
+ * the unreadable error when a required target and the banner are both absent.
+ */
+export async function assertMailConnected(
+  page: MailPage,
+  app: string,
+  step: Parameters<typeof mailContentTarget>[0],
+  timeout: number,
+): Promise<boolean | undefined> {
+  const mailTarget = mailContentTarget(step, app);
+  if (mailTarget === null) return undefined;
+  const stepTarget =
+    step.expectText !== undefined
+      ? page.getByText(mailTarget)
+      : page.locator(mailTarget);
+  const disconnected = page.getByText(MAIL_DISCONNECTED_TEXT, { exact: true });
+  const appeared = await stepTarget
+    .or(disconnected)
+    .first()
+    .waitFor({ state: "visible", timeout })
+    .then(
+      () => true,
+      () => false,
+    );
+  if (!appeared) {
+    if (step.ifVisible !== undefined) return false;
+    throw new MailPreconditionStateUnreadableError();
+  }
+  if (await disconnected.first().isVisible())
+    throw mailDisconnectedPreconditionError();
+  return true;
+}

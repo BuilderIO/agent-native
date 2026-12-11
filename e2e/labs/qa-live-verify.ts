@@ -24,12 +24,7 @@ import {
   runQaHistoryNavigation,
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
-import {
-  MAIL_DISCONNECTED_TEXT,
-  mailContentTarget,
-  MailPreconditionStateUnreadableError,
-  mailDisconnectedPreconditionError,
-} from "./qa-mail-precondition.ts";
+import { assertMailConnected } from "./qa-mail-precondition.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
@@ -507,47 +502,15 @@ async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
   return (page) => signInThroughUi(page, email, password);
 }
 
-// Races the step's own target against the disconnected message so a slow
-// render is not misread as disconnected. Browser-only: no actions, no writes.
-// Returns true when the target is visible, false when an optional (ifVisible)
-// target is absent, undefined when the step is not Mail-targeted. A required
-// step that sees neither the target nor the banner fails closed.
-async function assertMailConnected(
-  page: Page,
-  step: Step,
-): Promise<boolean | undefined> {
-  const mailTarget = mailContentTarget(step, target.app);
-  if (mailTarget === null) return undefined;
-  const optional = "ifVisible" in step;
-  const stepTarget =
-    "expectText" in step
-      ? page.getByText(mailTarget)
-      : page.locator(mailTarget);
-  const disconnected = page.getByText(MAIL_DISCONNECTED_TEXT, { exact: true });
-  const appeared = await stepTarget
-    .or(disconnected)
-    .first()
-    .waitFor({ state: "visible", timeout: optional ? 5_000 : 20_000 })
-    .then(
-      () => true,
-      () => false,
-    );
-  if (!appeared) {
-    if (optional) return false;
-    throw new MailPreconditionStateUnreadableError();
-  }
-  if (await disconnected.first().isVisible())
-    throw mailDisconnectedPreconditionError();
-  return true;
-}
-
 async function runStep(page: Page, step: Step): Promise<void> {
   if ("ifVisible" in step) {
     const condition = interpolate(step.ifVisible);
-    const present = await assertMailConnected(page, {
-      ifVisible: condition,
-      then: [],
-    });
+    const present = await assertMailConnected(
+      page,
+      target.app,
+      { ifVisible: condition },
+      5_000,
+    );
     if (present === false) return;
     const shown = await page
       .locator(condition)
@@ -570,7 +533,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
       },
     );
   } else if ("click" in s) {
-    await assertMailConnected(page, s);
+    await assertMailConnected(page, target.app, s, 20_000);
     await page.locator(s.click).first().click({ timeout: 20_000 });
   } else if ("press" in s) await page.keyboard.press(s.press);
   else if ("history" in s) await runQaHistoryNavigation(page, s.history);
@@ -584,13 +547,13 @@ async function runStep(page: Page, step: Step): Promise<void> {
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s) {
-    await assertMailConnected(page, s);
+    await assertMailConnected(page, target.app, s, 20_000);
     await page
       .getByText(s.expectText)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
   } else if ("expectVisible" in s) {
-    await assertMailConnected(page, s);
+    await assertMailConnected(page, target.app, s, 20_000);
     await page
       .locator(s.expectVisible)
       .first()
