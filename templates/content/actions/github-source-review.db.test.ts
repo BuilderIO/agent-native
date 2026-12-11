@@ -108,7 +108,7 @@ vi.mock("../server/lib/github-source-client.js", async (importOriginal) => {
       github.state.blobReads += 1;
       const content = findBlob(target.sha);
       if (content === null) {
-        throw new GitHubSourceError("unavailable", "No blob.");
+        throw new GitHubSourceError("repository_not_found", "No blob.", 404);
       }
       return new TextEncoder().encode(content);
     },
@@ -313,6 +313,33 @@ async function rowState(documentId: string) {
   const row = rows.at(0);
   assert(row?.values);
   return JSON.parse(row.values).$github as Record<string, unknown>;
+}
+
+async function columnNames(databaseId: string) {
+  const rows = await getDb()
+    .select({ name: schema.documentPropertyDefinitions.name })
+    .from(schema.documentPropertyDefinitions)
+    .where(eq(schema.documentPropertyDefinitions.databaseId, databaseId));
+  return rows.map((row) => row.name);
+}
+
+async function markTakeFile(documentId: string) {
+  const rows = await getDb()
+    .select({
+      id: schema.contentDatabaseSourceRows.id,
+      values: schema.contentDatabaseSourceRows.sourceValuesJson,
+    })
+    .from(schema.contentDatabaseSourceRows)
+    .where(eq(schema.contentDatabaseSourceRows.documentId, documentId));
+  const row = rows.at(0);
+  assert(row?.values);
+  const values = JSON.parse(row.values);
+  delete values.$github.conflict;
+  values.$github.takeFile = true;
+  await getDb()
+    .update(schema.contentDatabaseSourceRows)
+    .set({ sourceValuesJson: JSON.stringify(values) })
+    .where(eq(schema.contentDatabaseSourceRows.id, row.id));
 }
 
 async function history(documentId: string) {
@@ -587,6 +614,160 @@ describe("a GitHub folder linked for review", () => {
     expect(merged.content).toContain("First, edited.");
     expect(merged.content).toContain("Third, from GitHub.");
     expect(merged.content).toContain(`/page/${glossary.documentId}`);
+  });
+
+  it("follows the file's icon, removal included, unless both sides changed it", async () => {
+    const withIcon = GUIDE.replace(
+      "title: Getting started",
+      "title: Getting started\nicon: 📘",
+    );
+    const untouched = await linkForReview({
+      ...FILES,
+      "docs/guide.md": withIcon,
+    });
+    github.commit(FILES);
+    expect(await sync(untouched.database.id)).toMatchObject({ conflicted: 0 });
+    expect(await pageIcon(untouched.guide.documentId)).toBeNull();
+
+    const edited = await linkForReview({ ...FILES, "docs/guide.md": withIcon });
+    await as(() =>
+      updateDocument.run({ id: edited.guide.documentId, icon: "🚀" }),
+    );
+    const icon = await pageIcon(edited.guide.documentId);
+    github.commit(FILES);
+    expect(await sync(edited.database.id)).toMatchObject({ conflicted: 1 });
+    expect(await pageIcon(edited.guide.documentId)).toBe(icon);
+  });
+
+  it("widens a column for a push without holding pages nobody edited", async () => {
+    const tagged = (tags: string) =>
+      GUIDE.replace("order: 1", `order: 1\ntags: ${tags}`);
+    const { database, guide } = await linkForReview({
+      ...FILES,
+      "docs/guide.md": tagged("[alpha, beta]"),
+    });
+    github.commit({ ...FILES, "docs/guide.md": tagged("{group: alpha}") });
+
+    expect(await sync(database.id)).toMatchObject({
+      updated: 1,
+      conflicted: 0,
+    });
+    expect(await rowState(guide.documentId)).not.toHaveProperty("conflict");
+  });
+
+  it("writes nothing from a file it holds back, not even a new column", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
+    github.commit(
+      guideWith((text) =>
+        text
+          .replace("order: 1", "order: 1\nowner: Sam")
+          .replace("Second paragraph.", "Second, as GitHub has it."),
+      ),
+    );
+
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+    expect(await columnNames(database.id)).not.toContain("owner");
+  });
+
+  it("lets a held row through once someone clears the cell the push removed", async () => {
+    const { database, guide } = await linkForReview();
+    const order = await column(database.id, "order");
+    await setOrder(database.id, guide.documentId, 5);
+    const withoutOrder = guideWith((text) => text.replace("order: 1\n", ""));
+    github.commit(withoutOrder);
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    await as(() =>
+      setProperty.run({
+        documentId: guide.documentId,
+        databaseId: database.id,
+        propertyId: order,
+        value: null,
+      }),
+    );
+    github.commit({
+      ...withoutOrder,
+      "docs/faq.md": "# Questions\n\nAsk us anything.\n",
+    });
+    expect(await sync(database.id)).toMatchObject({ conflicted: 0 });
+    expect(await rowState(guide.documentId)).not.toHaveProperty("conflict");
+  });
+
+  it("holds a page back when GitHub no longer has the version it last took", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "First paragraph.", "First, edited.");
+    github.state.commits.clear();
+    github.commit(
+      guideWith((text) =>
+        text.replace("Third paragraph.", "Third, from GitHub."),
+      ),
+    );
+
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+    expect((await guidePage(database.id)).content).toContain("First, edited.");
+  });
+
+  it("keeps a renamed page's own title when its held file is renamed and retitled", async () => {
+    const NOTES = "---\nid: notes-1\n---\n\nJust text.\n";
+    const { database } = await linkForReview({
+      ...FILES,
+      "docs/notes.md": NOTES,
+    });
+    const notes = await pageAt(database.id, "docs/notes.md");
+    await as(() =>
+      updateDocument.run({ id: notes.documentId, title: "Handbook" }),
+    );
+    const retitled = (title: string) =>
+      NOTES.replace("id: notes-1", `id: notes-1\ntitle: ${title}`);
+
+    github.commit({ ...FILES, "docs/handbook.md": retitled("v2") });
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+    github.commit({ ...FILES, "docs/handbook.md": retitled("v3") });
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    const rows = await getDb()
+      .select({ title: schema.documents.title })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, notes.documentId));
+    expect(rows.at(0)?.title).toBe("Handbook");
+  });
+
+  it("takes GitHub's version for a waiting request, even without a new push", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
+    github.commit(
+      guideWith((text) =>
+        text.replace("Second paragraph.", "Second, as GitHub has it."),
+      ),
+    );
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    await markTakeFile(guide.documentId);
+    expect(await sync(database.id)).toMatchObject({ updated: 1 });
+    expect((await guidePage(database.id)).content).toContain(
+      "Second, as GitHub has it.",
+    );
+    expect(await rowState(guide.documentId)).not.toHaveProperty("takeFile");
+  });
+
+  it("lets someone ask again for GitHub's version while a request waits", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
+    github.commit(
+      guideWith((text) =>
+        text.replace("Second paragraph.", "Second, as GitHub has it."),
+      ),
+    );
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    await markTakeFile(guide.documentId);
+    expect(
+      await as(() => resolveConflict.run({ documentId: guide.documentId })),
+    ).toMatchObject({ applied: true });
+    expect((await guidePage(database.id)).content).toContain(
+      "Second, as GitHub has it.",
+    );
   });
 
   it("tries a held page again at the next push after someone edits it", async () => {

@@ -851,6 +851,8 @@ interface RowState {
   storedHash?: string;
   conflict?: { blobSha: string; at: string };
   takeFile?: true;
+  basePath?: string;
+  links?: Record<string, string>;
 }
 
 function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
@@ -899,7 +901,18 @@ function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
       : {}),
     ...conflictState(value.conflict),
     ...(value.takeFile === true ? { takeFile: true as const } : {}),
+    ...(typeof value.basePath === "string" ? { basePath: value.basePath } : {}),
+    ...linksState(value.links),
   };
+}
+
+function linksState(value: unknown): Pick<RowState, "links"> {
+  if (!value || typeof value !== "object") return {};
+  const links: Record<string, string> = {};
+  for (const [path, documentId] of Object.entries(value)) {
+    if (typeof documentId === "string") links[path] = documentId;
+  }
+  return { links };
 }
 
 function conflictState(value: unknown): Pick<RowState, "conflict"> {
@@ -1440,7 +1453,14 @@ async function buildPage(run: SyncRun, relativePath: string, text: string) {
     urls.set(key, uploaded.url);
     if (request.kind === "file") assets[request.path] = uploaded;
   }
-  const page = finishPage(run, draft, (key) => urls.get(key));
+  const links: Record<string, string> = {};
+  const page = finishPage(
+    run,
+    draft,
+    (key) => urls.get(key),
+    run.documentIdByPath,
+    links,
+  );
   // Only images this collection's syncs stored, in this run or an earlier
   // one, bind to the page: a link the file itself spells out to some other
   // private image never gains readers this way.
@@ -1461,6 +1481,7 @@ async function buildPage(run: SyncRun, relativePath: string, text: string) {
     imagesWaiting,
     imagesFailed,
     urls,
+    links,
   };
 }
 
@@ -1468,7 +1489,8 @@ function finishPage(
   run: SyncRun,
   draft: MarkdownImportDraft,
   url: (key: string) => string | undefined,
-  pages: Map<string, string> = run.documentIdByPath,
+  pages: ReadonlyMap<string, string> = run.documentIdByPath,
+  resolved: Record<string, string> = {},
 ) {
   return finalizeMarkdownImport(
     draft,
@@ -1486,7 +1508,9 @@ function finishPage(
       },
       link: (path) => {
         const documentId = pages.get(path);
-        return documentId ? `/page/${documentId}` : null;
+        if (!documentId) return null;
+        resolved[path] = documentId;
+        return `/page/${documentId}`;
       },
     },
     "apply",
@@ -1522,7 +1546,7 @@ async function readMergeBase(
   const text = decodeText(bytes);
   if (text === null) return null;
   const draft = parseMarkdownImport({
-    sourcePath: folderRelative(run, previous.path),
+    sourcePath: folderRelative(run, previous.basePath ?? previous.path),
     text,
     tablePadding: newTablePaddingBudget(),
   });
@@ -1531,11 +1555,19 @@ async function readMergeBase(
     run,
     draft,
     (key) =>
-      (key.startsWith("file:")
+      key.startsWith("file:")
         ? assets.get(key.slice("file:".length))?.url
-        : undefined) ?? linked.urls.get(key),
-    run.previousDocumentIdByPath,
+        : linked.urls.get(key),
+    previous.links
+      ? new Map(Object.entries(previous.links))
+      : run.previousDocumentIdByPath,
   );
+  if (
+    hash(page.content) !== previous.contentHash ||
+    metaHash(page) !== previous.metaHash
+  ) {
+    return null;
+  }
   return {
     content: page.content,
     title: page.title,
@@ -1636,42 +1668,55 @@ async function storedColumnValues(
   return new Map(stored.map((row) => [row.propertyId, row] as const));
 }
 
-function columnTarget(
-  column: GitHubColumn,
-  values: Record<string, unknown>,
-  previous: Record<string, unknown> | null,
-  existing: string | null,
-) {
-  const incoming = columnValueJson(column, values[column.key]);
-  if (!previous) return { value: incoming };
-  return mergeValue(
-    columnValueJson(column, previous[column.key]),
-    existing,
-    incoming,
-  );
+const EMPTY_VALUES = new Set(["null", '""', "[]"]);
+
+function emptyAsNull(valueJson: string | null | undefined) {
+  return valueJson === null ||
+    valueJson === undefined ||
+    EMPTY_VALUES.has(valueJson)
+    ? null
+    : valueJson;
 }
 
-async function propertyConflict(
+function sameRawValue(a: unknown, b: unknown) {
+  return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+}
+
+async function keysFromFile(
   tx: Db,
   run: SyncRun,
   documentId: string,
   linked: LinkedFile,
-): Promise<boolean> {
+): Promise<Set<string> | "conflict" | null> {
   const previous = previousValues(run, linked.row);
-  if (!previous) return false;
-  await fitColumns(tx, run, linked.values);
+  if (!previous) return null;
   const columns = [...run.columns.values()];
-  if (columns.length === 0) return false;
-  const stored = await storedColumnValues(tx, documentId, columns);
-  return columns.some(
-    (column) =>
-      !columnTarget(
-        column,
-        linked.values,
-        previous,
-        stored.get(column.propertyId)?.valueJson ?? null,
-      ),
-  );
+  const stored: ReadonlyMap<string, { valueJson: string }> =
+    columns.length > 0
+      ? await storedColumnValues(tx, documentId, columns)
+      : new Map();
+  const keys = new Set<string>();
+  for (const key of new Set([
+    ...Object.keys(previous),
+    ...Object.keys(linked.values),
+  ])) {
+    if (run.removedKeys.has(key)) continue;
+    if (sameRawValue(previous[key], linked.values[key])) continue;
+    const column = run.columns.get(key);
+    if (!column) {
+      keys.add(key);
+      continue;
+    }
+    const existing = emptyAsNull(stored.get(column.propertyId)?.valueJson);
+    if (emptyAsNull(columnValueJson(column, previous[key])) === existing) {
+      keys.add(key);
+    } else if (
+      emptyAsNull(columnValueJson(column, linked.values[key])) !== existing
+    ) {
+      return "conflict";
+    }
+  }
+  return keys;
 }
 
 async function writePropertyValues(
@@ -1679,7 +1724,7 @@ async function writePropertyValues(
   run: SyncRun,
   documentId: string,
   values: Record<string, unknown>,
-  previous: Record<string, unknown> | null = null,
+  keys: ReadonlySet<string> | null,
 ): Promise<boolean> {
   await fitColumns(tx, run, values);
 
@@ -1688,15 +1733,9 @@ async function writePropertyValues(
   const storedByProperty = await storedColumnValues(tx, documentId, columns);
   let changed = false;
   for (const column of columns) {
+    if (keys && !keys.has(column.key)) continue;
     const existing = storedByProperty.get(column.propertyId);
-    const target = columnTarget(
-      column,
-      values,
-      previous,
-      existing?.valueJson ?? null,
-    );
-    if (!target) continue;
-    const valueJson = target.value;
+    const valueJson = columnValueJson(column, values[column.key]);
     if (valueJson === null) {
       // A key removed from the file clears its value.
       if (existing) {
@@ -1871,6 +1910,7 @@ async function buildFile(
     imagesWaiting,
     imagesFailed,
     urls,
+    links,
   } = await buildPage(run, file.entry.path, text);
   if (page.content.length > MAX_IMPORT_PAGE_CHARACTERS) {
     return { skipped: "too-large" };
@@ -1898,6 +1938,7 @@ async function buildFile(
           ? { imagesFailedAt: previous.imagesFailedAt }
           : {}),
       ...(Object.keys(imagesLeftOut).length > 0 ? { imagesLeftOut } : {}),
+      ...(run.state.mode === GITHUB_REVIEW_WRITE_MODE ? { links } : {}),
     },
   };
 }
@@ -2030,7 +2071,7 @@ function planMeta(
   const incoming: PageMeta = {
     title: page.title,
     description: page.description ?? "",
-    icon: page.icon ?? document.icon,
+    icon: page.icon,
   };
   const current: PageMeta = {
     title: document.title,
@@ -2046,10 +2087,7 @@ function planMeta(
     current.description,
     incoming.description,
   );
-  const icon =
-    page.icon === base.icon
-      ? { value: current.icon }
-      : mergeValue(base.icon, current.icon, incoming.icon);
+  const icon = mergeValue(base.icon, current.icon, incoming.icon);
   if (!title || !description || !icon) return "conflict";
   return {
     title: title.value,
@@ -2134,12 +2172,14 @@ async function saveFileRecord(
   linked: LinkedFile,
 ): Promise<FileOutcome> {
   const { file, row, values, state } = linked;
+  const keys = await keysFromFile(tx, run, row.documentId, linked);
+  if (keys === "conflict") throw new HeldConflictError();
   const valuesChanged = await writePropertyValues(
     tx,
     run,
     row.documentId,
     values,
-    previousValues(run, row),
+    keys,
   );
   await upsertSourceRow(tx, run, {
     rowId: row.id,
@@ -2162,6 +2202,7 @@ async function holdRow(tx: Db, run: SyncRun, linked: LinkedFile) {
     state: {
       ...previous,
       path: linked.state.path,
+      basePath: previous.basePath ?? previous.path,
       conflict: { blobSha: linked.state.blobSha, at: run.now },
     },
     values: rowValues(linked.row),
@@ -2174,7 +2215,7 @@ async function holdConflict(
 ): Promise<FileOutcome> {
   return run.db.transaction(async (tx: Db) => {
     await lockLinkedCollection(tx, run);
-    if (!(await recordUnmoved(tx, linked.row))) return "unchanged";
+    if (!(await recordUnmoved(tx, linked.row))) throw new PageReleasedError();
     await holdRow(tx, run, linked);
     return "conflicted";
   });
@@ -2249,7 +2290,9 @@ async function saveFileThroughLiveCopy(
       const planned = pageMeta(run, linked, document, base);
       if (planned === "needs-base") throw new NeedsMergeBaseError();
       if (planned === "conflict") throw new HeldConflictError();
-      if (await propertyConflict(tx, run, row.documentId, linked)) {
+      if (
+        (await keysFromFile(tx, run, row.documentId, linked)) === "conflict"
+      ) {
         throw new HeldConflictError();
       }
       meta = planned;
@@ -2332,17 +2375,15 @@ async function saveFileInTransaction(
           .where(eq(schema.documents.id, linkedRow.documentId))
           .for("update");
         if (document) {
-          if (await propertyConflict(tx, run, document.id, linked)) {
-            await holdRow(tx, run, linked);
-            return { outcome: "conflicted" as const, created: [] };
+          if (
+            (await keysFromFile(tx, run, document.id, linked)) === "conflict"
+          ) {
+            throw new HeldConflictError();
           }
           if (pageChanged(linked)) {
             const plan = planPage(run, linked, document, base);
             if (plan === "needs-base") throw new NeedsMergeBaseError();
-            if (plan === "conflict") {
-              await holdRow(tx, run, linked);
-              return { outcome: "conflicted" as const, created: [] };
-            }
+            if (plan === "conflict") throw new HeldConflictError();
             const content =
               plan.body.kind === "replace"
                 ? linked.page.content
@@ -2464,7 +2505,12 @@ async function saveFile(
   const resetColumns = () => {
     run.columns = structuredClone(columns);
   };
-  for (let attempt = 1; ; attempt += 1) {
+  let retries = 0;
+  const retry = () => {
+    retries += 1;
+    return retries < FILE_SAVE_ATTEMPTS;
+  };
+  for (;;) {
     resetColumns();
     delete built.state.storedHash;
     const linked = row ? { ...built, row } : null;
@@ -2500,9 +2546,10 @@ async function saveFile(
     } catch (error) {
       if (error instanceof PageReleasedError) {
         row = null;
+        hold = false;
         continue;
       }
-      if (error instanceof RowMovedError && attempt < FILE_SAVE_ATTEMPTS) {
+      if (error instanceof RowMovedError && retry()) {
         row = error.row;
         base = null;
         baseRead = false;
@@ -2525,7 +2572,7 @@ async function saveFile(
       }
       const moved = pageMovedUnderWrite(error);
       const retryable = moved || liveCopyWorkerFailed(error);
-      if (retryable && attempt < FILE_SAVE_ATTEMPTS) continue;
+      if (retryable && retry()) continue;
       if (moved || !isLiveCopyRefusal(error)) throw error;
       console.warn(
         `[github-source] page ${row?.documentId} left its live copy, which couldn't take its file:`,
@@ -3183,7 +3230,11 @@ export async function syncGitHubSource(
       !options.force &&
       !retryImages &&
       !!state.syncedCommitSha &&
-      !state.pendingCommitSha;
+      !state.pendingCommitSha &&
+      !(
+        state.mode === GITHUB_REVIEW_WRITE_MODE &&
+        (await fileTakePending(options.sourceId))
+      );
     const head = await asLinker(state, database.orgId, () =>
       readGitHubBranchHead(
         {
@@ -3993,7 +4044,9 @@ export async function takeGitHubFileVersion(documentId: string) {
     const locked = await linked();
     const state = locked ? rowState(locked.row) : null;
     if (!locked || !state) return { status: "not-linked" as const };
-    if (!state.conflict) return { status: "no-conflict" as const };
+    if (!state.conflict && !state.takeFile) {
+      return { status: "no-conflict" as const };
+    }
     const next: RowState = { ...state, takeFile: true };
     delete next.conflict;
     await tx
@@ -4030,6 +4083,20 @@ export async function readLinkedGitHubSource(databaseId: string) {
     )
     .limit(1);
   return source ?? null;
+}
+
+async function fileTakePending(sourceId: string) {
+  const rows = await getDb()
+    .select({ id: schema.contentDatabaseSourceRows.id })
+    .from(schema.contentDatabaseSourceRows)
+    .where(
+      and(
+        eq(schema.contentDatabaseSourceRows.sourceId, sourceId),
+        sql`${schema.contentDatabaseSourceRows.sourceValuesJson} LIKE ${'%"takeFile":true%'}`,
+      ),
+    )
+    .limit(1);
+  return rows.length > 0;
 }
 
 export async function readGitHubRowStatus(documentId: string) {
