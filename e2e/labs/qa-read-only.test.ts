@@ -290,22 +290,17 @@ await test("read-only targets pass only when the lab is already enabled", () => 
   }
 });
 
-await test("refuses to migrate unrelated legacy labs for default snippets", () => {
-  assert.deepEqual(
-    planSnippetsLab({
-      [key]: { enabled: false, source: "choice" },
-      "mail-2.other": { enabled: true, source: "legacy" },
-    }),
-    { enable: true, restore: false },
-  );
-  assert.throws(
-    () =>
-      planSnippetsLab({
-        [key]: { enabled: false, source: "default" },
-        "mail-2.other": { enabled: true, source: "legacy" },
-      }),
-    /cannot be enabled while lab mail-2\.other uses a legacy state/,
-  );
+await test("refuses to migrate unrelated legacy labs when enabling snippets", () => {
+  for (const source of ["choice", "default"]) {
+    assert.throws(
+      () =>
+        planSnippetsLab({
+          [key]: { enabled: false, source },
+          "mail-2.other": { enabled: true, source: "legacy" },
+        }),
+      /cannot be enabled while lab mail-2\.other uses a legacy state/,
+    );
+  }
 });
 
 await test("plans enable and exact restore by source", () => {

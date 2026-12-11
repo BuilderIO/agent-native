@@ -40,25 +40,24 @@ export function planSnippetsLab(
       `lab ${MAIL_SNIPPETS_LAB_KEY} is disabled and a read-only target cannot enable it; enable it first or use a write target`,
     );
   }
+  const legacyLab = Object.entries(labStates).find(
+    ([key, value]) =>
+      key !== MAIL_SNIPPETS_LAB_KEY &&
+      value !== null &&
+      typeof value === "object" &&
+      "source" in value &&
+      value.source === "legacy",
+  );
+  if (legacyLab) {
+    throw new Error(
+      `lab ${MAIL_SNIPPETS_LAB_KEY} cannot be enabled while lab ${legacyLab[0]} uses a legacy state`,
+    );
+  }
   switch (state.source) {
     case "choice":
       return { enable: true, restore: false };
-    case "default": {
-      const legacyLab = Object.entries(labStates).find(
-        ([key, value]) =>
-          key !== MAIL_SNIPPETS_LAB_KEY &&
-          value !== null &&
-          typeof value === "object" &&
-          "source" in value &&
-          value.source === "legacy",
-      );
-      if (legacyLab) {
-        throw new Error(
-          `lab ${MAIL_SNIPPETS_LAB_KEY} cannot be enabled while lab ${legacyLab[0]} uses a legacy state`,
-        );
-      }
+    case "default":
       return { enable: true, restore: null };
-    }
     default:
       throw new Error(
         `lab ${MAIL_SNIPPETS_LAB_KEY} is disabled by source "${String(state.source)}" and cannot be enabled and restored safely`,
