@@ -116,6 +116,32 @@ await test("matches workspace-mounted expectations with a reused global RegExp",
   assert.equal(matchesQaUrlExpectation(url, "content-2", expectation), true);
 });
 
+await test("preserves negated app-relative expectations", () => {
+  assert.equal(
+    matchesQaUrlExpectation(
+      new URL("https://labs.agent-native.com/calendar-2/settings"),
+      "calendar-2",
+      String.raw`^/(?!settings$)`,
+    ),
+    false,
+  );
+});
+
+await test("preserves sticky regex semantics and resets state", () => {
+  const expectation = /^\/settings$/y;
+  const url = new URL("https://labs.agent-native.com/content-2/settings");
+  assert.equal(matchesQaUrlExpectation(url, "content-2", expectation), true);
+  assert.equal(matchesQaUrlExpectation(url, "content-2", expectation), true);
+  assert.equal(
+    matchesQaUrlExpectation(
+      new URL("https://labs.agent-native.com/content-2/forms/form-123"),
+      "content-2",
+      /settings/y,
+    ),
+    false,
+  );
+});
+
 await test("matches exact query-string constraints", () => {
   assert.equal(
     matchesQaUrlExpectation(

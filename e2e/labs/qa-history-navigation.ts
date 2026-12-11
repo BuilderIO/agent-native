@@ -8,7 +8,7 @@ export function matchesQaUrlExpectation(
   const pattern =
     typeof expectation === "string"
       ? new RegExp(expectation)
-      : new RegExp(expectation.source, expectation.flags.replace(/[gy]/g, ""));
+      : new RegExp(expectation.source, expectation.flags);
   const appPath = `/${app}`;
   const pathname =
     url.pathname === appPath
@@ -17,11 +17,13 @@ export function matchesQaUrlExpectation(
         ? url.pathname.slice(appPath.length)
         : null;
   if (pathname === null) return false;
-  // Expectations may be app-relative (`/settings`) or workspace-mounted
-  // (`/content-2/settings`); accept either form of the same URL.
-  return [pathname, url.pathname].some((path) =>
-    pattern.test(path + url.search),
-  );
+  // A mounted expectation must name this app; otherwise a negated relative
+  // expectation could accidentally match the mount prefix instead.
+  const paths = pattern.source.includes(appPath) ? [url.pathname] : [pathname];
+  return paths.some((path) => {
+    pattern.lastIndex = 0;
+    return pattern.test(path + url.search);
+  });
 }
 
 export function waitForQaUrl(
