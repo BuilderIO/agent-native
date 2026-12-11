@@ -42,11 +42,12 @@ function titleFromPath(path: string): string {
   if (!trimmed) return "Home";
   const last = trimmed.split("/").pop() ?? trimmed;
   // Capitalize the first letter of each word. `\b\w` only knows ASCII letters,
-  // so it turned "über" into "üBer" and left "élan" lower case.
+  // so it turned "über" into "üBer" and left "élan" lower case. A combining
+  // mark (\p{M}) belongs to its word, so a decomposed "e\u0301lan" stays one word.
   return last
     .replace(/[-_]+/g, " ")
     .replace(
-      /(^|[^\p{L}\p{N}])(\p{L})/gu,
+      /(^|[^\p{L}\p{M}\p{N}])(\p{L})/gu,
       (_, before: string, letter: string) => `${before}${letter.toUpperCase()}`,
     );
 }
