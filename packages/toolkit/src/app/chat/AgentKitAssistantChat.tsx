@@ -1949,6 +1949,7 @@ export const AgentKitAssistantChat = forwardRef<
       get scope() {
         return scopeRef.current;
       },
+      historyLimits: props.historyLimits,
     };
     const builtTransport = withSerializedThreadSnapshotPersistence(
       createAgentNativeAgentKitTransport({
@@ -2006,6 +2007,9 @@ export const AgentKitAssistantChat = forwardRef<
     props.createTransport,
     props.streamingUrl,
     props.tabId,
+    props.historyLimits?.maxToolCalls,
+    props.historyLimits?.maxBytes,
+    props.historyLimits?.maxValueBytes,
     props.createTransport ? threadId : undefined,
   ]);
   const agentKitLoad =

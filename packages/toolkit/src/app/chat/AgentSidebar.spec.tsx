@@ -45,6 +45,7 @@ const mockPanel = vi.hoisted(() => {
     hostedHarness: undefined as boolean | undefined,
     emptyStateText: null as string | null | undefined,
     onAgentShareHandoff: undefined as unknown,
+    historyLimits: undefined as unknown,
     composerAutoFocus: undefined as boolean | undefined,
     headerHost: undefined as HTMLElement | null | undefined,
     suggestionLayout: undefined as string | undefined,
@@ -74,6 +75,7 @@ vi.mock("./AgentSidebarPanel.js", async () => {
       suggestionLayout,
       onSettledChange,
       onAgentShareHandoff,
+      historyLimits,
     }: {
       onReadyChange?: (ready: boolean) => void;
       onReferenceTargetChange?: MultiTabAssistantChatProps["onReferenceTargetChange"];
@@ -86,6 +88,7 @@ vi.mock("./AgentSidebarPanel.js", async () => {
       suggestionLayout?: string;
       onSettledChange?: (settled: boolean) => void;
       onAgentShareHandoff?: unknown;
+      historyLimits?: unknown;
     }) => {
       if (mockPanel.loading) React.use(mockPanel.loading);
       mockPanel.mcpSuggestionExcludedIntegrationIds =
@@ -103,6 +106,7 @@ vi.mock("./AgentSidebarPanel.js", async () => {
           )
         : null;
       mockPanel.onAgentShareHandoff = onAgentShareHandoff;
+      mockPanel.historyLimits = historyLimits;
       React.useEffect(() => {
         mockPanel.onNavigationChange = onNavigationChange;
         const record = (event: Event) => {
@@ -570,6 +574,22 @@ describe("AgentSidebar panel", () => {
       expect(mockPanel.onAgentShareHandoff).toBe(onAgentShareHandoff);
     } finally {
       extraSidebarProps = {};
+    }
+  });
+
+  it("forwards history limits to the panel", async () => {
+    const historyLimits = { maxToolCalls: 8, maxBytes: 4096 };
+    extraSidebarProps = { historyLimits };
+    try {
+      mockPanel.resolveImport();
+      renderSidebar(true);
+      await act(async () => {
+        await mockPanel.importGate;
+      });
+      expect(mockPanel.historyLimits).toBe(historyLimits);
+    } finally {
+      extraSidebarProps = {};
+      mockPanel.historyLimits = undefined;
     }
   });
 
