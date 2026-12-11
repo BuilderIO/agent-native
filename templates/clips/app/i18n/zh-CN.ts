@@ -2137,7 +2137,7 @@ const messages = {
     flowCancelled: "听写已取消",
     flowRetryHistory: "重试保存历史记录",
     flowDismiss: "关闭",
-    flowLearnWordQuestion: "记住这个更正？",
+    flowLearnWordQuestion: "学习这个词？",
     flowLearnWordAdd: "添加",
     flowLearnWordIgnore: "忽略",
     flowLearnWordSaving: "正在保存…",

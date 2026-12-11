@@ -2319,7 +2319,7 @@ const messages = {
     flowCancelled: "Dictée annulée",
     flowRetryHistory: "Réessayer l’enregistrement dans l’historique",
     flowDismiss: "Fermer",
-    flowLearnWordQuestion: "Mémoriser cette correction ?",
+    flowLearnWordQuestion: "Retenir ce mot ?",
     flowLearnWordAdd: "Ajouter",
     flowLearnWordIgnore: "Ignorer",
     flowLearnWordSaving: "Enregistrement…",

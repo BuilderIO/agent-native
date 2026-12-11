@@ -2306,7 +2306,7 @@ const messages = {
     flowCancelled: "Dictado cancelado",
     flowRetryHistory: "Reintentar guardar el historial",
     flowDismiss: "Cerrar",
-    flowLearnWordQuestion: "¿Recordar esta corrección?",
+    flowLearnWordQuestion: "¿Aprender?",
     flowLearnWordAdd: "Añadir",
     flowLearnWordIgnore: "Ignorar",
     flowLearnWordSaving: "Guardando…",

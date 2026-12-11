@@ -2241,7 +2241,7 @@ const messages = {
     flowCancelled: "تم إلغاء الإملاء",
     flowRetryHistory: "إعادة محاولة الحفظ في السجل",
     flowDismiss: "إغلاق",
-    flowLearnWordQuestion: "هل تريد تذكر هذا التصحيح؟",
+    flowLearnWordQuestion: "تعلّم هذه الكلمة؟",
     flowLearnWordAdd: "إضافة",
     flowLearnWordIgnore: "تجاهل",
     flowLearnWordSaving: "جارٍ الحفظ…",

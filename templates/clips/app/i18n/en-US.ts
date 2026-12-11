@@ -2228,7 +2228,7 @@ const messages = {
     flowCancelled: "Dictation canceled",
     flowRetryHistory: "Retry saving history",
     flowDismiss: "Dismiss",
-    flowLearnWordQuestion: "Remember this correction?",
+    flowLearnWordQuestion: "Learn this word?",
     flowLearnWordAdd: "Add",
     flowLearnWordIgnore: "Ignore",
     flowLearnWordSaving: "Saving…",

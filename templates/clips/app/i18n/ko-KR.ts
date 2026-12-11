@@ -2239,7 +2239,7 @@ const messages = {
     flowCancelled: "받아쓰기가 취소되었습니다",
     flowRetryHistory: "기록 저장 재시도",
     flowDismiss: "닫기",
-    flowLearnWordQuestion: "이 수정 내용을 기억할까요?",
+    flowLearnWordQuestion: "이 단어를 학습할까요?",
     flowLearnWordAdd: "추가",
     flowLearnWordIgnore: "무시",
     flowLearnWordSaving: "저장 중…",

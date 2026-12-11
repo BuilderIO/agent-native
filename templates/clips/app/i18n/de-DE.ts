@@ -2308,7 +2308,7 @@ const messages = {
     flowCancelled: "Diktat abgebrochen",
     flowRetryHistory: "Verlauf erneut speichern",
     flowDismiss: "Schließen",
-    flowLearnWordQuestion: "Diese Korrektur merken?",
+    flowLearnWordQuestion: "Merken?",
     flowLearnWordAdd: "Hinzufügen",
     flowLearnWordIgnore: "Ignorieren",
     flowLearnWordSaving: "Wird gespeichert…",

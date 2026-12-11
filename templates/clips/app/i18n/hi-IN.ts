@@ -2212,7 +2212,7 @@ const messages = {
     flowCancelled: "डिक्टेशन रद्द किया गया",
     flowRetryHistory: "इतिहास सेव करने की फिर कोशिश करें",
     flowDismiss: "बंद करें",
-    flowLearnWordQuestion: "क्या यह सुधार याद रखें?",
+    flowLearnWordQuestion: "यह शब्द सीखें?",
     flowLearnWordAdd: "जोड़ें",
     flowLearnWordIgnore: "अनदेखा करें",
     flowLearnWordSaving: "सहेजा जा रहा है…",

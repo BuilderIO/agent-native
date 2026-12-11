@@ -2272,7 +2272,7 @@ const messages = {
     flowCancelled: "音声入力をキャンセルしました",
     flowRetryHistory: "履歴の保存を再試行",
     flowDismiss: "閉じる",
-    flowLearnWordQuestion: "この修正を記憶しますか？",
+    flowLearnWordQuestion: "単語を覚えますか？",
     flowLearnWordAdd: "追加",
     flowLearnWordIgnore: "無視",
     flowLearnWordSaving: "保存中…",
