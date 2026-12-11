@@ -6004,6 +6004,12 @@ function ThreadView({
           )
         )
           return;
+        const selection = globalThis.getSelection();
+        if (
+          selection?.toString() &&
+          event.currentTarget.contains(selection.anchorNode)
+        )
+          return;
         if (!isSubmitting && canExpand) {
           if (isExpanded && !canComment) onCollapse();
           else onExpand();

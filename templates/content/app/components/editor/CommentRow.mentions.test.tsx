@@ -283,6 +283,20 @@ describe("comment formatting", () => {
     ).toEqual(["ask @Sam"]);
   });
 
+  it("keeps a person's pill when the comment draws again, but not for someone else", () => {
+    const [pill] = render("ask @Sam", sam);
+
+    expect(render("please ask @Sam", sam)[0]).toBe(pill);
+    expect(
+      render(
+        "please ask @Sam",
+        JSON.stringify([
+          { kind: "person", email: "another-sam@example.com", name: "Sam" },
+        ]),
+      )[0],
+    ).not.toBe(pill);
+  });
+
   it("flattens to one run of text for a compact preview", () => {
     act(() =>
       root.render(
