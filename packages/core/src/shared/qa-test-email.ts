@@ -1,6 +1,7 @@
 const AUTOZ_QA_EMAIL_PATTERN = /\+autoz[^@\s]*@/i;
-const NUMBERED_QA_EMAIL_PATTERN =
-  /^qa-fleet-[1-9][0-9]*@[a-z0-9][a-z0-9-]{1,62}[.]mailosaur[.]net$/;
+const NUMBERED_QA_EMAIL =
+  "qa-fleet-[0-9]+@[a-z0-9][a-z0-9-]{1,62}[.]mailosaur[.]net";
+const NUMBERED_QA_EMAIL_PATTERN = new RegExp(`^${NUMBERED_QA_EMAIL}$`);
 
 /**
  * The convention every QA harness account follows, including the beta E2E
@@ -106,7 +107,7 @@ export function testIdentityEmailSql(
     `right(${email}, ${suffix.length}) = ${sqlLiteral(suffix)}`;
   const extras = normalizedExtras(extraEmails);
   const clauses = [
-    `regexp_replace(${email}, '${NUMBERED_QA_EMAIL_PATTERN.source}', '') = ''`,
+    `regexp_replace(${email}, '^[[:space:]]*${NUMBERED_QA_EMAIL}[[:space:]]*$', '') = ''`,
     ...LOCAL_PART_MARKERS.map(
       (marker) => `strpos(${email}, ${sqlLiteral(marker)}) > 0`,
     ),
