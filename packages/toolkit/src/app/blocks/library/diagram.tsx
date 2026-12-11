@@ -73,6 +73,43 @@ import {
 /* HTML/SVG diagram path                                                       */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Wrapping rules for what sits inside a diagram box or pill, where the author
+ * may mark the box only by a class name fragment (`class="status-pill"`).
+ *
+ * They render with each diagram instead of living in blocks.css. A selector
+ * that tests a class fragment and then styles descendants, such as
+ * `[class*="pill"] > *`, tells the browser that any change to any element's
+ * class can restyle that element's whole subtree, on every page, whether or
+ * not it shows a diagram. Here they only load where a diagram is.
+ */
+export const DIAGRAM_DESCENDANT_CSS = `
+.plan-diagram-frame
+  :is(
+    .diagram-panel,
+    .diagram-card,
+    .diagram-node,
+    .diagram-box,
+    [class*="card"],
+    [class*="panel"],
+    [class*="box"]
+  )
+  :is(h1, h2, h3, p, small, strong, span, li) {
+  max-width: 100%;
+  overflow-wrap: anywhere !important;
+  word-break: break-word;
+  white-space: normal !important;
+}
+.plan-diagram-frame
+  :is(.diagram-pill, [class*="pill"], [class*="badge"], [class*="chip"])
+  > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+}
+`;
+
 /** The rough-overlay selector for diagram bordered boxes (mirrors the plan). */
 const DIAGRAM_ROUGH_SELECTOR =
   "[data-rough],.diagram-panel,.diagram-node,.diagram-box,.diagram-pill,.diagram-card,.diagram-arrow[data-arrow],[class*='card'],[class*='box'],[class*='panel'],[class*='pill'],[class*='chip'],[class*='badge'],hr";
@@ -117,6 +154,7 @@ function HtmlDiagram({
         data-text-direction={ctx.textDirection}
         data-plan-diagram-scope={scopeId}
       >
+        <style>{DIAGRAM_DESCENDANT_CSS}</style>
         {scopedCss && <style>{scopedCss}</style>}
         <div
           className="plan-diagram-frame-content"
