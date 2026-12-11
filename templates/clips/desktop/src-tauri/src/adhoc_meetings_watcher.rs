@@ -657,7 +657,7 @@ impl AdhocMeetingsWatcherInner {
         // where that microphone started: the next call from this browser
         // needs a fresh off-to-on transition with its site in front.
         for key in unreadable_processes {
-            self.forget_browser_mic_origin(key);
+            self.forget_browser_mic_origin(key, now);
         }
         updates
     }
@@ -678,9 +678,10 @@ impl AdhocMeetingsWatcherInner {
         })
     }
 
-    fn forget_browser_mic_origin(&mut self, key: BrowserProcessKey) {
+    fn forget_browser_mic_origin(&mut self, key: BrowserProcessKey, now: Instant) {
         self.browser_mic_started_on.remove(&key);
         self.browser_mic_off_at.remove(&key);
+        self.browser_mic_read_at.insert(key, now);
     }
 }
 
@@ -1783,7 +1784,10 @@ mod tests {
         let off = browser_mic(meet.pid, Some(false));
         let mut secs = 6;
         while state.browser_associations.contains_key("meet") {
-            assert!(secs <= 6 + CALL_END.as_secs() + POLL_SECS, "meet never ended");
+            assert!(
+                secs <= 6 + CALL_END.as_secs() + POLL_SECS,
+                "meet never ended"
+            );
             state.observe_browser_calls(start + Duration::from_secs(secs), None, &off);
             secs += POLL_SECS;
         }
@@ -1833,8 +1837,15 @@ mod tests {
                     Some(candidate),
                     &mic,
                 );
-                assert!(updates.ended_platforms.is_empty(), "{candidate:?} after {secs}s");
-                assert_eq!(updates.live_platforms, vec!["zoom"], "{candidate:?} after {secs}s");
+                assert!(
+                    updates.ended_platforms.is_empty(),
+                    "{candidate:?} after {secs}s"
+                );
+                assert_eq!(
+                    updates.live_platforms,
+                    vec!["zoom"],
+                    "{candidate:?} after {secs}s"
+                );
             }
             assert_eq!(state.browser_associations.len(), 1);
             assert_eq!(state.browser_associations["zoom"].pid, zoom.pid);
