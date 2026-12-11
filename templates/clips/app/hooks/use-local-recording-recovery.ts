@@ -129,7 +129,23 @@ export async function findLocalRecordingsToFinish(
           if (deleted === "busy") waitingOnServer += 1;
           continue;
         }
-        pending.push(meta);
+        const kept =
+          !whole
+            ? "partial"
+            : proof === "mismatch"
+              ? "mismatch"
+              : "unverified";
+        const keptAfterUploadAt =
+          meta.keptAfterUpload === kept && meta.keptAfterUploadAt
+            ? meta.keptAfterUploadAt
+            : new Date(nowMs).toISOString();
+        pending.push(
+          await updateRecordingBackupMeta(meta.recordingId, {
+            state: "uploaded",
+            keptAfterUpload: kept,
+            keptAfterUploadAt,
+          }),
+        );
         continue;
       }
       if (server?.found && !meta.ownerEmail) {
