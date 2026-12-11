@@ -579,7 +579,14 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
     normalizedQuery.length > 0 && matchesMcpConnectHost(normalizedQuery);
 
   const serverKey = (server: McpServer) => `${server.scope}:${server.id}`;
+  const requiresOAuthReauthorization = (message?: string | null) =>
+    message?.startsWith("HTTP 401: The MCP server rejected the request.") ===
+      true ||
+    message === "MCP OAuth refresh is unavailable." ||
+    message === "MCP OAuth refresh issuer binding is invalid.";
   const serverTiles = matchingServers.map((server) => {
+    const statusError =
+      server.status.state === "unknown" ? null : server.status.error;
     const integration = catalog.find((item) =>
       isMcpIntegrationUrl(item, server.url),
     );
@@ -613,10 +620,9 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
         }
         onReconnect={() =>
           server.authMode === "oauth" &&
-          (server.status.state === "error" ||
-            (server.status.state === "connected" &&
-              Boolean(server.status.error)) ||
-            mcp.reconnectError?.key === key)
+          (requiresOAuthReauthorization(statusError) ||
+            (mcp.reconnectError?.key === key &&
+              requiresOAuthReauthorization(mcp.reconnectError.message)))
             ? startMcpOAuthReconnect(server)
             : void mcp.reconnect(server)
         }

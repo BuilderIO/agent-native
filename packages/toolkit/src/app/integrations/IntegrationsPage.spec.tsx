@@ -425,7 +425,107 @@ describe("IntegrationsPage", () => {
     });
   });
 
-  it("starts OAuth reconnect for a connected server with a status error", async () => {
+  it.each([
+    [
+      "a connected server with an unusable tool",
+      {
+        state: "connected",
+        toolCount: 2,
+        error: 'Tool "broken" is unavailable.',
+      },
+    ],
+    [
+      "a disconnected server with a network error",
+      {
+        state: "error",
+        error: "Could not reach that MCP server.",
+      },
+    ],
+    [
+      "a server with an HTTP permission denial",
+      {
+        state: "error",
+        error:
+          "HTTP 403: The MCP server rejected the request. Reconnect or update the required Authorization header.",
+      },
+    ],
+    [
+      "a server with an unreadable saved connection",
+      {
+        state: "error",
+        error: "A saved connection could not be decrypted.",
+      },
+    ],
+  ] as const)(
+    "uses generic reconnect for OAuth servers with %s",
+    async (_description, status) => {
+      const mutateAsync = vi.fn().mockResolvedValue(undefined);
+      mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
+      mcpMocks.useMcpServers.mockReturnValue({
+        data: {
+          user: [],
+          org: [
+            {
+              id: "shared-docs",
+              scope: "org",
+              name: "Shared docs",
+              url: "https://mcp.example.com/mcp",
+              authMode: "oauth",
+              createdAt: 1,
+              status,
+            },
+          ],
+          orgId: "acme",
+          role: "member",
+        },
+        isError: false,
+        isSuccess: true,
+        isLoading: false,
+      });
+      await render();
+
+      const tile = container.querySelector(
+        '[data-connected-server="Shared docs"]',
+      );
+      const inlineReconnect = Array.from(
+        tile?.querySelectorAll("button") ?? [],
+      ).find((button) => button.textContent === "Reconnect");
+      expect(inlineReconnect).toBeDefined();
+      await act(async () => inlineReconnect?.click());
+      expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+      expect(mutateAsync).toHaveBeenCalledWith({
+        id: "shared-docs",
+        scope: "org",
+      });
+
+      const trigger = tile?.querySelector<HTMLButtonElement>(
+        'button[aria-label="More actions for Shared docs"]',
+      );
+      expect(trigger).not.toBeNull();
+      await act(async () => {
+        trigger?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+        );
+      });
+      const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
+      expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
+      await act(async () => (items[0] as HTMLElement).click());
+      expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+      expect(mutateAsync).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it.each([
+    [
+      "an HTTP authorization refusal",
+      "HTTP 401: The MCP server rejected the request. Reconnect or update the required Authorization header.",
+    ],
+    ["missing OAuth refresh credentials", "MCP OAuth refresh is unavailable."],
+    [
+      "an invalid OAuth issuer binding",
+      "MCP OAuth refresh issuer binding is invalid.",
+    ],
+  ])("starts OAuth reconnect for %s", async (_description, error) => {
     const mutateAsync = vi.fn().mockResolvedValue(undefined);
     mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
     mcpMocks.useMcpServers.mockReturnValue({
@@ -442,7 +542,7 @@ describe("IntegrationsPage", () => {
             status: {
               state: "connected",
               toolCount: 2,
-              error: 'Tool "broken" is unavailable.',
+              error,
             },
           },
         ],
@@ -457,9 +557,6 @@ describe("IntegrationsPage", () => {
 
     const tile = container.querySelector(
       '[data-connected-server="Shared docs"]',
-    );
-    expect(tile?.textContent).toContain(
-      'Reason: Tool "broken" is unavailable.',
     );
     const inlineReconnect = Array.from(
       tile?.querySelectorAll("button") ?? [],
@@ -491,7 +588,7 @@ describe("IntegrationsPage", () => {
     expect(mutateAsync).not.toHaveBeenCalled();
   });
 
-  it("starts OAuth reconnect after a healthy server's reconnect fails", async () => {
+  it("keeps generic reconnect after a transient OAuth reconnect failure", async () => {
     const mutateAsync = vi.fn().mockResolvedValue(undefined);
     mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
     mcpMocks.useMcpServers.mockReturnValue({
@@ -533,10 +630,7 @@ describe("IntegrationsPage", () => {
     expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
     await act(async () => (items[0] as HTMLElement).click());
     expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
-    expect(mutateAsync).toHaveBeenCalledWith({
-      id: "shared-docs",
-      scope: "org",
-    });
+    expect(mutateAsync).toHaveBeenCalledTimes(1);
 
     mutateAsync.mockRejectedValueOnce(
       new Error("Reconnect service unavailable"),
@@ -557,11 +651,8 @@ describe("IntegrationsPage", () => {
     ).find((button) => button.textContent === "Reconnect");
     expect(inlineReconnect).toBeDefined();
     await act(async () => inlineReconnect?.click());
-    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
-    expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: "shared-docs", scope: "org" }),
-    );
-    expect(mutateAsync).toHaveBeenCalledTimes(2);
+    expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+    expect(mutateAsync).toHaveBeenCalledTimes(3);
   });
 
   it("opens the connected row's own page, the way its catalog tile does", async () => {
@@ -652,7 +743,7 @@ describe("IntegrationsPage", () => {
       status: {
         state: "error",
         error:
-          "The MCP server rejected the request. Reconnect or update the required Authorization header.",
+          "HTTP 401: The MCP server rejected the request. Reconnect or update the required Authorization header.",
       },
     };
     mcpMocks.useMcpServers.mockReturnValue({
