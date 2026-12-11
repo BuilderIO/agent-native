@@ -1,6 +1,10 @@
 import { randomUUID } from "node:crypto";
 
-import { getDbExec, type DbExec } from "../db/client.js";
+import {
+  getDbExec,
+  getEnclosingTransactionDbExec,
+  type DbExec,
+} from "../db/client.js";
 import { ensureTableExists } from "../db/ddl-guard.js";
 import { sql, type SqlFragment } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
@@ -107,8 +111,9 @@ export function userScopeId(email: string): SqlFragment {
  * sees a subject whose user's older secrets are still keyed by email. Creation
  * takes the identity credential lock, as rekey and offboarding do, and refuses
  * an address a rekey retired until an account holds it again; a new holder
- * adopts nothing left under it. Callers must have ensured the `app_secrets`
- * table.
+ * adopts nothing left under it. A caller's open transaction is used as is: a
+ * handle that cannot open a transaction is one. Callers must have ensured the
+ * `app_secrets` table.
  */
 export async function resolveSubjectId(email: string): Promise<string> {
   const normalized = normalizeSubjectEmail(email);
@@ -116,43 +121,46 @@ export async function resolveSubjectId(email: string): Promise<string> {
   await ensureIdentitySubjectsTable();
   const existing = await readSubjectId(getDbExec(), normalized);
   if (existing) return existing;
-  const db = getDbExec();
-  if (!db.transaction)
-    throw new Error("Interactive transactions are unavailable");
-  return db.transaction(async (tx) => {
-    await tx.execute({
-      sql: "SELECT pg_advisory_xact_lock(hashtextextended(?, 0::bigint))",
-      args: [identityCredentialLockKey(normalized)],
-    });
-    const raced = await readSubjectId(tx, normalized);
-    if (raced) return raced;
-    const retired = (await readEmailRetiredAt(tx, normalized)) !== null;
-    if (retired) {
-      const { rows } = await tx.execute({
-        sql: `SELECT 1 FROM "user" WHERE LOWER("email") = ? LIMIT 1`,
-        args: [normalized],
-      });
-      if (!rows.length)
-        throw new Error(
-          "This address moved to another account and has no account of its own.",
-        );
-    }
-    const subjectId = randomUUID();
-    await tx.execute({
-      sql: `INSERT INTO identity_subjects (email, subject_id, created_at) VALUES (?, ?, ?)`,
-      args: [normalized, subjectId, Date.now()],
-    });
-    if (!retired)
-      await tx.execute({
-        sql: `UPDATE app_secrets SET scope_id = ?
-               WHERE id IN (
-                 SELECT DISTINCT ON (key) id FROM app_secrets
-                  WHERE scope = 'user' AND LOWER(scope_id) = ?
-                  ORDER BY key, updated_at DESC)`, // guard:allow-unbounded-read — one row per key of this user
-        args: [subjectId, normalized],
-      });
-    return subjectId;
+  const db =
+    getEnclosingTransactionDbExec({ allowUnscoped: true }) ?? getDbExec();
+  return db.transaction
+    ? db.transaction((tx) => createSubject(tx, normalized))
+    : createSubject(db, normalized);
+}
+
+async function createSubject(tx: DbExec, normalized: string): Promise<string> {
+  await tx.execute({
+    sql: "SELECT pg_advisory_xact_lock(hashtextextended(?, 0::bigint))",
+    args: [identityCredentialLockKey(normalized)],
   });
+  const raced = await readSubjectId(tx, normalized);
+  if (raced) return raced;
+  const retired = (await readEmailRetiredAt(tx, normalized)) !== null;
+  if (retired) {
+    const { rows } = await tx.execute({
+      sql: `SELECT 1 FROM "user" WHERE LOWER("email") = ? LIMIT 1`,
+      args: [normalized],
+    });
+    if (!rows.length)
+      throw new Error(
+        "This address moved to another account and has no account of its own.",
+      );
+  }
+  const subjectId = randomUUID();
+  await tx.execute({
+    sql: `INSERT INTO identity_subjects (email, subject_id, created_at) VALUES (?, ?, ?)`,
+    args: [normalized, subjectId, Date.now()],
+  });
+  if (!retired)
+    await tx.execute({
+      sql: `UPDATE app_secrets SET scope_id = ?
+             WHERE id IN (
+               SELECT DISTINCT ON (key) id FROM app_secrets
+                WHERE scope = 'user' AND LOWER(scope_id) = ?
+                ORDER BY key, updated_at DESC)`, // guard:allow-unbounded-read — one row per key of this user
+      args: [subjectId, normalized],
+    });
+  return subjectId;
 }
 
 /** The user's `subject_id`, or null when they have none yet. */

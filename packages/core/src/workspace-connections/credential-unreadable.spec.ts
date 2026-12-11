@@ -144,7 +144,7 @@ function resetAppSecretSelects(): void {
 function recordAppSecretSelect(sql: string, args: readonly unknown[]): void {
   if (!/^\s*select/i.test(sql) || !/\bfrom\s+app_secrets\b/i.test(sql)) return;
   if (/\bfrom\s+identity_subjects\b/i.test(sql))
-    args = [args[0], ...args.slice(2)];
+    args = [args[0], args[2], ...args.slice(4)];
   appSecretSelects.push({
     scope: args[0] == null ? "" : String(args[0]),
     scopeId: args[1] == null ? "" : String(args[1]),

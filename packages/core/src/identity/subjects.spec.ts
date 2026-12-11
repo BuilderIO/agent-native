@@ -245,11 +245,14 @@ describe("resolveSubjectId", () => {
     expect(await scopeIdOf(id)).toBe("old@example.test");
   });
 
-  it("refuses to run without interactive transactions", async () => {
-    db.exec = { execute: exec.execute };
-    await expect(mod.resolveSubjectId("alice@example.test")).rejects.toThrow(
-      "Interactive transactions are unavailable",
-    );
+  it("creates the subject inside a transaction handle it is given", async () => {
+    await pglite.transaction(async (tx) => {
+      db.exec = tx;
+      const subjectId = await mod.resolveSubjectId("alice@example.test");
+      expect(await mod.findSubjectId("alice@example.test")).toBe(subjectId);
+    });
+    db.exec = exec;
+    expect((await subjects()).length).toBe(1);
   });
 });
 
