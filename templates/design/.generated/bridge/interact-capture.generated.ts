@@ -2087,8 +2087,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var CANCEL = "agent-native:interact-select-cancel";
     var CAPTURE_RESULT = "agent-native:interact-capture-result";
     var REVIEW_WATCH = "agent-native:interact-review-watch";
-    var PIN_TEXT = "agent-native:interact-pin-text";
-    var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
     var PIN_CLEAR = "agent-native:interact-pin-clear";
     var PIN_FOCUS = "agent-native:interact-pin-focus";
     var PIN_RECTS = "agent-native:interact-pin-rects";
@@ -2118,7 +2116,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var pins = /* @__PURE__ */ new Map();
     var pinRectsFrame = 0;
     var pinObserver = null;
-    var editing = null;
     var livePatches = [];
     var livePatchCounts = "";
     var livePatchRun = 0;
@@ -2263,17 +2260,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
       });
     }
     function onKeyDown(event) {
-      if (editing) {
-        if (event.key === "Escape") {
-          swallow(event);
-          editing.el.textContent = editing.before;
-          finishTextEdit(false);
-        } else if (event.key === "Enter" && !event.shiftKey) {
-          swallow(event);
-          finishTextEdit(true);
-        }
-        return;
-      }
       if (event.key !== "Escape") return;
       swallow(event);
       stopSelecting();
@@ -2340,42 +2326,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
         watchPins();
       }
       return entry;
-    }
-    function startTextEdit(pin, selector) {
-      if (typeof pin !== "string" || editing) return;
-      var el = pinElement(pin, selector);
-      if (!(el instanceof HTMLElement) || leafText(el) === null) return;
-      var entry = bindPin(pin, el);
-      if (entry.text === null) entry.text = el.textContent;
-      editing = { pin, el, before: el.textContent };
-      el.setAttribute("contenteditable", "plaintext-only");
-      el.addEventListener("blur", onEditBlur);
-      el.focus();
-      var range = document.createRange();
-      range.selectNodeContents(el);
-      var selection = window.getSelection();
-      selection?.removeAllRanges();
-      selection?.addRange(range);
-    }
-    function onEditBlur() {
-      finishTextEdit(true);
-    }
-    function finishTextEdit(commit) {
-      var current = editing;
-      if (!current) return;
-      editing = null;
-      current.el.removeEventListener("blur", onEditBlur);
-      current.el.removeAttribute("contenteditable");
-      window.getSelection()?.removeAllRanges();
-      if (commit) {
-        post({
-          type: PIN_TEXT_RESULT,
-          pin: current.pin,
-          text: current.el.textContent
-        });
-      }
-      if (current.el === marked) postMarkText();
-      schedulePinRects();
     }
     function clearPins(ids) {
       var wanted = Array.isArray(ids) ? ids : Array.from(pins.keys());
@@ -2451,7 +2401,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     function stopSelecting() {
       if (!selecting) return;
-      finishTextEdit(true);
       selecting = false;
       window.removeEventListener("keydown", onKeyDown, true);
       syncHover();
@@ -3110,10 +3059,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       if (data.type === MARK) {
         if (typeof data.index === "number") setMark(data.index);
-        return;
-      }
-      if (data.type === PIN_TEXT) {
-        startTextEdit(data.pin, data.selector);
         return;
       }
       if (data.type === PIN_CLEAR) {

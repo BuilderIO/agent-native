@@ -1,7 +1,5 @@
 import { parseInteractRect, type InteractRect } from "./interact-capture.js";
 
-export const INTERACT_PIN_TEXT = "agent-native:interact-pin-text";
-export const INTERACT_PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
 export const INTERACT_PIN_CLEAR = "agent-native:interact-pin-clear";
 export const INTERACT_PIN_FOCUS = "agent-native:interact-pin-focus";
 export const INTERACT_PIN_RECTS = "agent-native:interact-pin-rects";
@@ -51,16 +49,6 @@ export function interactPinHasEdits(pin: InteractPin): boolean {
 
 export function interactPinIsEmpty(pin: InteractPin): boolean {
   return !interactPinHasEdits(pin) && !pin.note?.trim();
-}
-
-export function withInteractPinText(
-  pin: InteractPin,
-  from: string,
-  to: string,
-): InteractPin {
-  const start = pin.text?.from ?? from;
-  const { text: _previous, ...rest } = pin;
-  return start === to ? rest : { ...rest, text: { from: start, to } };
 }
 
 export function nextInteractPinId(pins: readonly InteractPin[]): string {

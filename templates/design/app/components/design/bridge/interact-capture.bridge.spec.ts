@@ -16,8 +16,6 @@ import {
   INTERACT_PIN_CLEAR,
   INTERACT_PIN_FOCUS,
   INTERACT_PIN_RECTS,
-  INTERACT_PIN_TEXT,
-  INTERACT_PIN_TEXT_RESULT,
 } from "../../../../shared/interact-pins";
 import { itemAt } from "../../../../shared/item-at";
 import {
@@ -537,32 +535,14 @@ describe("interact capture bridge", () => {
     await page.close();
   });
 
-  // oracle-change: pin-style assertions removed with the pin-style path; text-edit assertions unchanged
-  it("edits a leaf's text in place and reports it on Enter, and re-picks a pin it is asked to focus", async () => {
+  // oracle-change: pin-style and text-edit assertions removed with the pin-style path and the pin-text producer; the focus and clear assertions are unchanged
+  it("re-picks a pin it is asked to focus, and clears pins on request", async () => {
     const page = await browser.newPage();
     const frame = await openInteractFrame(page);
     await waitForMessage(page, INTERACT_READY);
     await post(page, { type: INTERACT_SELECT, active: true });
     await frame.click("#card");
     await waitForMessage(page, INTERACT_MARK_STYLE);
-
-    await post(page, {
-      type: INTERACT_PIN_TEXT,
-      pin: "pin-1",
-      selector: "#card",
-    });
-    await frame.waitForSelector("#card[contenteditable]");
-    await page.keyboard.type("Hello");
-    await page.keyboard.press("Enter");
-    expect(await waitForMessage(page, INTERACT_PIN_TEXT_RESULT)).toMatchObject({
-      pin: "pin-1",
-      text: "Hello",
-    });
-    expect(
-      await frame.evaluate(() =>
-        document.querySelector("#card")?.hasAttribute("contenteditable"),
-      ),
-    ).toBe(false);
 
     await frame.click("nav a");
     const before = (await messages(page, INTERACT_PICK)).length;

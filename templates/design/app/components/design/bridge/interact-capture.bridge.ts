@@ -41,8 +41,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
   var REVIEW_WATCH = "agent-native:interact-review-watch";
-  var PIN_TEXT = "agent-native:interact-pin-text";
-  var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
   var PIN_CLEAR = "agent-native:interact-pin-clear";
   var PIN_FOCUS = "agent-native:interact-pin-focus";
   var PIN_RECTS = "agent-native:interact-pin-rects";
@@ -73,7 +71,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var pins = new Map<string, { el: Element; text: string | null }>();
   var pinRectsFrame = 0;
   var pinObserver: MutationObserver | null = null;
-  var editing: { pin: string; el: HTMLElement; before: string } | null = null;
   var livePatches: LivePatch[] = [];
   var livePatchCounts = "";
   var livePatchRun = 0;
@@ -245,17 +242,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }
 
   function onKeyDown(event: KeyboardEvent): void {
-    if (editing) {
-      if (event.key === "Escape") {
-        swallow(event);
-        editing.el.textContent = editing.before;
-        finishTextEdit(false);
-      } else if (event.key === "Enter" && !event.shiftKey) {
-        swallow(event);
-        finishTextEdit(true);
-      }
-      return;
-    }
     if (event.key !== "Escape") return;
     swallow(event);
     stopSelecting();
@@ -329,45 +315,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       watchPins();
     }
     return entry;
-  }
-
-  function startTextEdit(pin: unknown, selector: unknown): void {
-    if (typeof pin !== "string" || editing) return;
-    var el = pinElement(pin, selector);
-    if (!(el instanceof HTMLElement) || leafText(el) === null) return;
-    var entry = bindPin(pin, el);
-    if (entry.text === null) entry.text = el.textContent;
-    editing = { pin: pin, el: el, before: el.textContent };
-    el.setAttribute("contenteditable", "plaintext-only");
-    el.addEventListener("blur", onEditBlur);
-    el.focus();
-    var range = document.createRange();
-    range.selectNodeContents(el);
-    var selection = window.getSelection();
-    selection?.removeAllRanges();
-    selection?.addRange(range);
-  }
-
-  function onEditBlur(): void {
-    finishTextEdit(true);
-  }
-
-  function finishTextEdit(commit: boolean): void {
-    var current = editing;
-    if (!current) return;
-    editing = null;
-    current.el.removeEventListener("blur", onEditBlur);
-    current.el.removeAttribute("contenteditable");
-    window.getSelection()?.removeAllRanges();
-    if (commit) {
-      post({
-        type: PIN_TEXT_RESULT,
-        pin: current.pin,
-        text: current.el.textContent,
-      });
-    }
-    if (current.el === marked) postMarkText();
-    schedulePinRects();
   }
 
   function clearPins(ids: unknown): void {
@@ -453,7 +400,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function stopSelecting(): void {
     if (!selecting) return;
-    finishTextEdit(true);
     selecting = false;
     window.removeEventListener("keydown", onKeyDown, true);
     syncHover();
@@ -1269,10 +1215,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     if (data.type === MARK) {
       if (typeof data.index === "number") setMark(data.index);
-      return;
-    }
-    if (data.type === PIN_TEXT) {
-      startTextEdit(data.pin, data.selector);
       return;
     }
     if (data.type === PIN_CLEAR) {

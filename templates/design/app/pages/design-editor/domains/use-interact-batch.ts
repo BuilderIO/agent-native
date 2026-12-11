@@ -11,13 +11,11 @@ import {
   INTERACT_PIN_CLEAR,
   INTERACT_PIN_FOCUS,
   INTERACT_PIN_RECTS,
-  INTERACT_PIN_TEXT_RESULT,
   interactPinHasEdits,
   interactPinIsEmpty,
   nextInteractPinId,
   parseInteractMarkStyle,
   parseInteractPinRects,
-  withInteractPinText,
   type InteractMarkStyle,
   type InteractPin,
 } from "@shared/interact-pins";
@@ -186,8 +184,7 @@ export function useInteractBatch({
       if (!data || typeof data.type !== "string") return;
       if (
         data.type !== INTERACT_MARK_STYLE &&
-        data.type !== INTERACT_PIN_RECTS &&
-        data.type !== INTERACT_PIN_TEXT_RESULT
+        data.type !== INTERACT_PIN_RECTS
       ) {
         return;
       }
@@ -213,17 +210,10 @@ export function useInteractBatch({
         });
         return;
       }
-      const pinId = typeof data.pin === "string" ? data.pin : null;
-      const text = typeof data.text === "string" ? data.text : null;
-      if (!pinId || text === null) return;
-      const from = markStyle?.text ?? "";
-      updatePin((base) =>
-        withInteractPinText({ ...base, id: pinId }, from, text),
-      );
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [interactActive, markStyle, updatePin]);
+  }, [interactActive]);
 
   useEffect(() => {
     if (!pick) setMarkStyle(null);

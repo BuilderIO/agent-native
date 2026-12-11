@@ -5,7 +5,6 @@ import {
   interactPinIsEmpty,
   nextInteractPinId,
   parseInteractMarkStyle,
-  withInteractPinText,
   type InteractPin,
 } from "./interact-pins";
 
@@ -19,13 +18,8 @@ const pin = (overrides: Partial<InteractPin> = {}): InteractPin => ({
 });
 
 describe("interact pins", () => {
-  // oracle-change: style cases removed with the pin-style path; text-edit and note cases unchanged
-  it("records a text edit from its original text, and a note keeps a pin", () => {
-    const edited = withInteractPinText(pin(), "Product", "Products");
-    expect(edited.text).toEqual({ from: "Product", to: "Products" });
-    expect(withInteractPinText(edited, "Products", "Product").text).toBe(
-      undefined,
-    );
+  // oracle-change: style and text-edit cases removed with the pin-style path and the pin-text producer; the note case is unchanged
+  it("a note keeps a pin", () => {
     expect(interactPinIsEmpty(pin({ note: "make it pop" }))).toBe(false);
   });
 
