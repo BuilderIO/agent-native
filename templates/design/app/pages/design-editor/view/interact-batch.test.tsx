@@ -48,7 +48,7 @@ function pins(count: number): InteractPin[] {
     layerId: `layer-${index + 1}`,
     label: `Layer ${index + 1}`,
     selector: `#l${index + 1}`,
-    styles: { fontSize: { from: "16px", to: "18px" } },
+    text: { from: "Build", to: "Built" },
   }));
 }
 
@@ -58,7 +58,6 @@ function batch(overrides: Partial<InteractBatch> = {}): InteractBatch {
     pinRects: {},
     markStyle: null,
     activePin: null,
-    setStyle: vi.fn(),
     editText: vi.fn(),
     setNote: vi.fn(),
     remove: vi.fn(),

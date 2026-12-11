@@ -11,7 +11,6 @@ import {
   INTERACT_PIN_CLEAR,
   INTERACT_PIN_FOCUS,
   INTERACT_PIN_RECTS,
-  INTERACT_PIN_STYLE,
   INTERACT_PIN_TEXT,
   INTERACT_PIN_TEXT_RESULT,
   interactPinHasEdits,
@@ -19,11 +18,9 @@ import {
   nextInteractPinId,
   parseInteractMarkStyle,
   parseInteractPinRects,
-  withInteractPinStyle,
   withInteractPinText,
   type InteractMarkStyle,
   type InteractPin,
-  type InteractPinStyleProperty,
 } from "@shared/interact-pins";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -50,7 +47,6 @@ export interface InteractBatch {
   pinRects: Readonly<Record<string, InteractRect>>;
   markStyle: InteractMarkStyle | null;
   activePin: InteractPin | null;
-  setStyle: (property: InteractPinStyleProperty, value: string) => void;
   editText: () => void;
   setNote: (note: string) => void;
   remove: (pinId: string) => void;
@@ -124,7 +120,6 @@ export function useInteractBatch({
         layerId: current.activeLayerId,
         label,
         selector: current.selector,
-        styles: {},
       };
       const next = update(base);
       if (interactPinIsEmpty(next)) {
@@ -134,30 +129,6 @@ export function useInteractBatch({
       return [...list, next];
     });
   }, []);
-
-  const setStyle = useCallback(
-    (property: InteractPinStyleProperty, value: string) => {
-      const current = pickRef.current;
-      if (!current) return;
-      const from = markStyle?.styles[property] ?? "";
-      const pin =
-        pinsRef.current.find((entry) => samePin(entry, current)) ?? null;
-      const pinId = pin?.id ?? nextInteractPinId(pinsRef.current);
-      updatePin((base) =>
-        withInteractPinStyle({ ...base, id: pinId }, property, from, value),
-      );
-      const frame = interactFrameForScreen(current.fileId);
-      if (frame) {
-        postToInteractFrame(frame, {
-          type: INTERACT_PIN_STYLE,
-          pin: pinId,
-          selector: current.selector,
-          styles: { [property]: value },
-        });
-      }
-    },
-    [markStyle, updatePin],
-  );
 
   const editText = useCallback(() => {
     const current = pickRef.current;
@@ -383,14 +354,8 @@ export function useInteractBatch({
       applyEditRef
         .current({
           source: { kind: "design-file", designId, fileId: screenId },
-          intent: screenPins.flatMap((pin) => [
-            ...Object.entries(pin.styles).map(([property, change]) => ({
-              kind: "style" as const,
-              target: { nodeId: pin.layerId },
-              property,
-              value: change.to,
-            })),
-            ...(pin.text
+          intent: screenPins.flatMap((pin) =>
+            pin.text
               ? [
                   {
                     kind: "textContent" as const,
@@ -398,8 +363,8 @@ export function useInteractBatch({
                     value: pin.text.to,
                   },
                 ]
-              : []),
-          ]),
+              : [],
+          ),
         })
         .then(() => screenPins.map((pin) => pin.id)),
     );
@@ -447,7 +412,6 @@ export function useInteractBatch({
     pinRects,
     markStyle,
     activePin,
-    setStyle,
     editText,
     setNote,
     remove,

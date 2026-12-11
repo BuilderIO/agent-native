@@ -3,7 +3,7 @@
 import {
   INTERACT_MARK_STYLE,
   INTERACT_PIN_CLEAR,
-  INTERACT_PIN_STYLE,
+  INTERACT_PIN_TEXT_RESULT,
 } from "@shared/interact-pins";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -97,18 +97,26 @@ async function mount(options: { runningApp?: boolean } = {}) {
   return latest;
 }
 
-function markStyle(frame: HTMLIFrameElement) {
+function postFromFrame(frame: HTMLIFrameElement, data: object) {
   window.dispatchEvent(
     new MessageEvent("message", {
-      data: {
-        type: INTERACT_MARK_STYLE,
-        styles: { fontSize: "16px", fontWeight: "600" },
-        text: "Build",
-        layout: "block",
-      },
+      data,
       source: frame.contentWindow as MessageEventSource,
+      origin: frame.src ? new URL(frame.src).origin : "",
     }),
   );
+}
+
+function markStyle(frame: HTMLIFrameElement) {
+  postFromFrame(frame, { type: INTERACT_MARK_STYLE, text: "Build" });
+}
+
+function editedText(frame: HTMLIFrameElement, text: string) {
+  postFromFrame(frame, {
+    type: INTERACT_PIN_TEXT_RESULT,
+    pin: "pin-1",
+    text,
+  });
 }
 
 const must = <T,>(value: T | null): T => {
@@ -117,30 +125,21 @@ const must = <T,>(value: T | null): T => {
 };
 
 describe("useInteractBatch", () => {
-  it("previews a change on the page as a numbered pin from the value it had", async () => {
+  it("tracks a text edit as a numbered pin from the text it had", async () => {
     const frame = interactFrame("home");
-    const post = vi.spyOn(frame.contentWindow as Window, "postMessage");
     const latest = await mount();
     await act(async () => markStyle(frame));
-    await act(async () => must(latest.current).setStyle("fontSize", "18px"));
-    expect(post).toHaveBeenCalledWith(
-      {
-        type: INTERACT_PIN_STYLE,
-        pin: "pin-1",
-        selector: "#title",
-        styles: { fontSize: "18px" },
-      },
-      "*",
-    );
+    await act(async () => editedText(frame, "Built"));
+    // oracle-change: the style-preview assertions were replaced by this text-edit test; the pin shape it checks is unchanged
     expect(must(latest.current).pins).toEqual([
       expect.objectContaining({
         id: "pin-1",
         layerId: "title",
         label: "Hero title",
-        styles: { fontSize: { from: "16px", to: "18px" } },
+        text: { from: "Build", to: "Built" },
       }),
     ]);
-    await act(async () => must(latest.current).setStyle("fontSize", "16px"));
+    await act(async () => editedText(frame, "Build"));
     expect(must(latest.current).pins).toEqual([]);
   });
 
@@ -149,16 +148,15 @@ describe("useInteractBatch", () => {
     const post = vi.spyOn(frame.contentWindow as Window, "postMessage");
     const latest = await mount();
     await act(async () => markStyle(frame));
-    await act(async () => must(latest.current).setStyle("fontWeight", "700"));
+    await act(async () => editedText(frame, "Built"));
     await act(async () => must(latest.current).save());
     expect(mocks.mutateAsync).toHaveBeenCalledExactlyOnceWith({
       source: { kind: "design-file", designId: "design-1", fileId: "home" },
       intent: [
         {
-          kind: "style",
+          kind: "textContent",
           target: { nodeId: "title" },
-          property: "fontWeight",
-          value: "700",
+          value: "Built",
         },
       ],
     });
@@ -174,7 +172,7 @@ describe("useInteractBatch", () => {
     const frame = interactFrame("home", true);
     const latest = await mount({ runningApp: true });
     await act(async () => markStyle(frame));
-    await act(async () => must(latest.current).setStyle("fontWeight", "700"));
+    await act(async () => editedText(frame, "Built"));
     mocks.send.mockResolvedValueOnce({ delivered: false });
     await act(async () => must(latest.current).save());
     expect(mocks.mutateAsync).not.toHaveBeenCalled();

@@ -41,7 +41,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
   var REVIEW_WATCH = "agent-native:interact-review-watch";
-  var PIN_STYLE = "agent-native:interact-pin-style";
   var PIN_TEXT = "agent-native:interact-pin-text";
   var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
   var PIN_CLEAR = "agent-native:interact-pin-clear";
@@ -52,18 +51,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var LIVE_PATCH_RESULT = "agent-native:live-patch-result";
   var PATCH_ATTRIBUTE = "data-an-patch";
   var LIVE_PATCH_SHEET = "data-an-live-patch-sheet";
-  var PIN_STYLE_PROPERTIES = [
-    "fontFamily",
-    "fontWeight",
-    "fontSize",
-    "textAlign",
-    "color",
-    "lineHeight",
-    "letterSpacing",
-    "backgroundColor",
-    "borderRadius",
-    "gap",
-  ];
   var NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
   var CAPTURE_ROOT = "data-agent-native-capture-root";
   var OVERLAY = "data-agent-native-interact-capture-overlay";
@@ -83,10 +70,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var reviewWatching = false;
   var reviewLayoutFrame = 0;
   var reviewObserver: MutationObserver | null = null;
-  var pins = new Map<
-    string,
-    { el: Element; styles: Record<string, string>; text: string | null }
-  >();
+  var pins = new Map<string, { el: Element; text: string | null }>();
   var pinRectsFrame = 0;
   var pinObserver: MutationObserver | null = null;
   var editing: { pin: string; el: HTMLElement; before: string } | null = null;
@@ -308,13 +292,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     marked = next;
     markBox = markBox ?? box("mark");
     onViewportChange();
-    postMarkStyle();
-  }
-
-  function kebab(property: string): string {
-    return property.replace(/[A-Z]/g, function (letter) {
-      return "-" + letter.toLowerCase();
-    });
+    postMarkText();
   }
 
   function leafText(el: Element): string | null {
@@ -323,24 +301,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return text.trim() ? text : null;
   }
 
-  function postMarkStyle(): void {
+  function postMarkText(): void {
     if (!marked) return;
-    var computed = window.getComputedStyle(marked);
-    var styles: Record<string, string> = {};
-    PIN_STYLE_PROPERTIES.forEach(function (property) {
-      styles[property] = computed.getPropertyValue(kebab(property));
-    });
-    var display = computed.display;
-    post({
-      type: MARK_STYLE,
-      styles: styles,
-      text: leafText(marked),
-      layout: /grid/.test(display)
-        ? "grid"
-        : /flex/.test(display)
-          ? "flex"
-          : "block",
-    });
+    post({ type: MARK_STYLE, text: leafText(marked) });
   }
 
   function pinElement(pin: string, selector: unknown): Element | null {
@@ -361,41 +324,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   function bindPin(pin: string, el: Element) {
     var entry = pins.get(pin);
     if (!entry || entry.el !== el) {
-      entry = { el: el, styles: {}, text: null };
+      entry = { el: el, text: null };
       pins.set(pin, entry);
       watchPins();
     }
     return entry;
-  }
-
-  function applyPinStyle(
-    pin: string,
-    selector: unknown,
-    styles: unknown,
-  ): void {
-    if (typeof pin !== "string" || !styles || typeof styles !== "object")
-      return;
-    var found = pinElement(pin, selector);
-    if (!(found instanceof HTMLElement)) return;
-    var el: HTMLElement = found;
-    var entry = bindPin(pin, el);
-    Object.entries(styles as Record<string, unknown>).forEach(function ([
-      property,
-      value,
-    ]) {
-      if (PIN_STYLE_PROPERTIES.indexOf(property) === -1) return;
-      var name = kebab(property);
-      if (!(property in entry.styles)) {
-        entry.styles[property] = el.style.getPropertyValue(name);
-      }
-      if (typeof value === "string" && value) {
-        el.style.setProperty(name, value);
-      } else {
-        el.style.setProperty(name, entry.styles[property] ?? "");
-      }
-    });
-    if (el === marked) postMarkStyle();
-    schedulePinRects();
   }
 
   function startTextEdit(pin: unknown, selector: unknown): void {
@@ -433,7 +366,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         text: current.el.textContent,
       });
     }
-    if (current.el === marked) postMarkStyle();
+    if (current.el === marked) postMarkText();
     schedulePinRects();
   }
 
@@ -443,17 +376,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       var entry = typeof id === "string" ? pins.get(id) : undefined;
       if (!entry) return;
       if (entry.el instanceof HTMLElement) {
-        var el = entry.el;
-        Object.entries(entry.styles).forEach(function ([property, before]) {
-          if (before) el.style.setProperty(kebab(property), before);
-          else el.style.removeProperty(kebab(property));
-        });
-        if (!el.getAttribute("style")) el.removeAttribute("style");
-        if (entry.text !== null) el.textContent = entry.text;
+        if (entry.text !== null) entry.el.textContent = entry.text;
       }
       pins.delete(id as string);
     });
-    if (marked) postMarkStyle();
+    if (marked) postMarkText();
     watchPins();
     schedulePinRects();
   }
@@ -1307,7 +1234,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       pin?: unknown;
       pins?: unknown;
       selector?: unknown;
-      styles?: unknown;
       patches?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
@@ -1343,10 +1269,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     if (data.type === MARK) {
       if (typeof data.index === "number") setMark(data.index);
-      return;
-    }
-    if (data.type === PIN_STYLE) {
-      applyPinStyle(data.pin as string, data.selector, data.styles);
       return;
     }
     if (data.type === PIN_TEXT) {

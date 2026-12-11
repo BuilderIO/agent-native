@@ -2087,7 +2087,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var CANCEL = "agent-native:interact-select-cancel";
     var CAPTURE_RESULT = "agent-native:interact-capture-result";
     var REVIEW_WATCH = "agent-native:interact-review-watch";
-    var PIN_STYLE = "agent-native:interact-pin-style";
     var PIN_TEXT = "agent-native:interact-pin-text";
     var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
     var PIN_CLEAR = "agent-native:interact-pin-clear";
@@ -2098,18 +2097,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var LIVE_PATCH_RESULT = "agent-native:live-patch-result";
     var PATCH_ATTRIBUTE = "data-an-patch";
     var LIVE_PATCH_SHEET = "data-an-live-patch-sheet";
-    var PIN_STYLE_PROPERTIES = [
-      "fontFamily",
-      "fontWeight",
-      "fontSize",
-      "textAlign",
-      "color",
-      "lineHeight",
-      "letterSpacing",
-      "backgroundColor",
-      "borderRadius",
-      "gap"
-    ];
     var NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
     var CAPTURE_ROOT = "data-agent-native-capture-root";
     var OVERLAY = "data-agent-native-interact-capture-overlay";
@@ -2320,32 +2307,16 @@ export const interactCaptureBridgeScript: string = `"use strict";
       marked = next;
       markBox = markBox ?? box("mark");
       onViewportChange();
-      postMarkStyle();
-    }
-    function kebab(property) {
-      return property.replace(/[A-Z]/g, function(letter) {
-        return "-" + letter.toLowerCase();
-      });
+      postMarkText();
     }
     function leafText(el) {
       if (el.children.length > 0) return null;
       var text = el.textContent;
       return text.trim() ? text : null;
     }
-    function postMarkStyle() {
+    function postMarkText() {
       if (!marked) return;
-      var computed = window.getComputedStyle(marked);
-      var styles = {};
-      PIN_STYLE_PROPERTIES.forEach(function(property) {
-        styles[property] = computed.getPropertyValue(kebab(property));
-      });
-      var display = computed.display;
-      post({
-        type: MARK_STYLE,
-        styles,
-        text: leafText(marked),
-        layout: /grid/.test(display) ? "grid" : /flex/.test(display) ? "flex" : "block"
-      });
+      post({ type: MARK_STYLE, text: leafText(marked) });
     }
     function pinElement(pin, selector) {
       var bound = pins.get(pin);
@@ -2364,36 +2335,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function bindPin(pin, el) {
       var entry = pins.get(pin);
       if (!entry || entry.el !== el) {
-        entry = { el, styles: {}, text: null };
+        entry = { el, text: null };
         pins.set(pin, entry);
         watchPins();
       }
       return entry;
-    }
-    function applyPinStyle(pin, selector, styles) {
-      if (typeof pin !== "string" || !styles || typeof styles !== "object")
-        return;
-      var found2 = pinElement(pin, selector);
-      if (!(found2 instanceof HTMLElement)) return;
-      var el = found2;
-      var entry = bindPin(pin, el);
-      Object.entries(styles).forEach(function([
-        property,
-        value
-      ]) {
-        if (PIN_STYLE_PROPERTIES.indexOf(property) === -1) return;
-        var name = kebab(property);
-        if (!(property in entry.styles)) {
-          entry.styles[property] = el.style.getPropertyValue(name);
-        }
-        if (typeof value === "string" && value) {
-          el.style.setProperty(name, value);
-        } else {
-          el.style.setProperty(name, entry.styles[property] ?? "");
-        }
-      });
-      if (el === marked) postMarkStyle();
-      schedulePinRects();
     }
     function startTextEdit(pin, selector) {
       if (typeof pin !== "string" || editing) return;
@@ -2428,7 +2374,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
           text: current.el.textContent
         });
       }
-      if (current.el === marked) postMarkStyle();
+      if (current.el === marked) postMarkText();
       schedulePinRects();
     }
     function clearPins(ids) {
@@ -2437,17 +2383,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var entry = typeof id === "string" ? pins.get(id) : void 0;
         if (!entry) return;
         if (entry.el instanceof HTMLElement) {
-          var el = entry.el;
-          Object.entries(entry.styles).forEach(function([property, before]) {
-            if (before) el.style.setProperty(kebab(property), before);
-            else el.style.removeProperty(kebab(property));
-          });
-          if (!el.getAttribute("style")) el.removeAttribute("style");
-          if (entry.text !== null) el.textContent = entry.text;
+          if (entry.text !== null) entry.el.textContent = entry.text;
         }
         pins.delete(id);
       });
-      if (marked) postMarkStyle();
+      if (marked) postMarkText();
       watchPins();
       schedulePinRects();
     }
@@ -3170,10 +3110,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       if (data.type === MARK) {
         if (typeof data.index === "number") setMark(data.index);
-        return;
-      }
-      if (data.type === PIN_STYLE) {
-        applyPinStyle(data.pin, data.selector, data.styles);
         return;
       }
       if (data.type === PIN_TEXT) {
