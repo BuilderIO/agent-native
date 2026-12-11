@@ -1886,11 +1886,9 @@ mod tests {
             state.observe_browser_calls(start + Duration::from_secs(18), Some(safari_zoom), &mic);
         assert_eq!(replaced.ended_platforms, vec!["zoom"]);
         assert_eq!(state.browser_associations["zoom"].pid, safari_zoom.pid);
-        let confirmed = state.observe_browser_calls(
-            start + Duration::from_secs(22),
-            None,
-            &browser_mic(safari_zoom.pid, Some(true)),
-        );
+        let safari_on = HashMap::from([((safari_zoom.pid, safari_zoom.bundle_id), Some(true))]);
+        let confirmed =
+            state.observe_browser_calls(start + Duration::from_secs(22), None, &safari_on);
         assert_eq!(confirmed.live_platforms, vec!["zoom"]);
     }
 
