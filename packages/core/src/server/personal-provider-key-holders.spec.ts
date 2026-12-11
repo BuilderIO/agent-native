@@ -41,6 +41,7 @@ describe("listPersonalProviderKeyHolders", () => {
         const info = await db.prepare(input.sql).run(...args);
         return { rows: [], rowsAffected: info.changes };
       },
+      transaction: db.transaction,
     };
     vi.doMock("../db/client.js", async (importOriginal) => ({
       ...(await importOriginal<typeof import("../db/client.js")>()),

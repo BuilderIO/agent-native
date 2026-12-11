@@ -2,10 +2,10 @@
 "@agent-native/core": patch
 ---
 
-Key user-scoped secrets by a random per-user `subject_id` instead of the user's email, so a new account that later holds an old address starts with no secrets. A data migration gives every existing user a subject and moves their email-keyed secrets onto it. Email changes move the subject, and leaving the whole workspace deletes it with the user's secrets.
+Key user-scoped secrets by a random per-user `subject_id` instead of the user's email, so a new account that later holds an old address starts with no secrets. A data migration gives every existing user a subject and moves their email-keyed secrets onto it. Email changes move the subject, and the address they leave behind can't get a new subject until an account holds it again; that account doesn't see rows left under the address. Offboarding a member from the whole workspace deletes their subject and secrets. Personal secrets of users who left before this release aren't deleted: the migration gives their address a subject like any other, so an account that later holds that address still sees them, as it did before.
 
 **Upgrading:** the migration runs once, during release migrations or on first start for apps without them. No code changes are needed, unless your code queries `app_secrets` directly with the user's email as `scope_id`. User-scoped rows are now keyed by `subject_id`; read them through core's secrets functions.
 
 **Don't roll back by downgrading.** Older versions read user secrets by email. After this migration they find none, so users' personal secrets look gone. The rows are intact and upgrading again brings them back, but fix forward rather than downgrade.
 
-**Deploy in one step.** In a gradual rollout, instances still on the old version can write email-keyed secrets after the migration has run. On apps that migrate during release, reads then miss those secrets until the user saves them again. Avoid long rolling or canary deploys for this release.
+**Deploy in one step.** In a gradual rollout, instances still on the old version can write email-keyed secrets after the migration has run, and new instances don't read them. A secret saved for the first time that way is missing until the user saves it again. A secret updated that way is worse: new instances keep returning the previous value, so a rotated or revoked key stays in use without any error. Avoid rolling or canary deploys for this release, and re-save any personal secret rotated during the deploy.

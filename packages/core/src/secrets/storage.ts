@@ -507,7 +507,9 @@ async function executeAppSecretsRead(query: AppSecretsReadQuery) {
   try {
     return await client.execute(query);
   } catch (error) {
-    const subjectsMissing = isMissingRelationError(error, "identity_subjects");
+    const subjectsMissing =
+      isMissingRelationError(error, "identity_subjects") ||
+      isMissingRelationError(error, "identity_retired_emails");
     if (!subjectsMissing && !isMissingAppSecretsTableError(error)) throw error;
     await ensureTable();
     if (subjectsMissing || query.sql.includes("identity_subjects"))

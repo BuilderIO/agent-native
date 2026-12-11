@@ -11,6 +11,7 @@ type Exec = {
   execute(
     input: string | { sql: string; args?: readonly unknown[] },
   ): Promise<{ rows: Record<string, unknown>[]; rowsAffected: number }>;
+  transaction?: Pglite["transaction"];
 };
 
 const db = vi.hoisted(() => ({ exec: undefined as unknown }));
@@ -39,7 +40,24 @@ function pgliteExec(target: Pglite): Exec {
         rowsAffected: result.affectedRows ?? 0,
       };
     },
+    transaction: target.transaction,
   };
+}
+
+async function retire(email: string, heldByNewAccount: boolean) {
+  await mod.ensureIdentitySubjectsTable();
+  await pglite.query(
+    "INSERT INTO identity_retired_emails (email, retired_at) VALUES (?, ?)",
+    [email, 1],
+  );
+  await pglite.exec(
+    'CREATE TABLE IF NOT EXISTS "user" (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL, updated_at TIMESTAMPTZ NOT NULL)',
+  );
+  if (heldByNewAccount)
+    await pglite.query(
+      "INSERT INTO \"user\" (id, name, email, created_at, updated_at) VALUES (?, '', ?, now(), now())",
+      ["user-new", email],
+    );
 }
 
 async function ensureAppSecrets(): Promise<void> {
@@ -109,6 +127,14 @@ describe("userScopeId", () => {
     const subjectId = await mod.resolveSubjectId("alice@example.test");
     expect(await scopeOf(" Alice@Example.test ")).toBe(subjectId);
   });
+
+  it("has no email fallback for a retired address", async () => {
+    await retire("old@example.test", true);
+    const { rows } = await exec.execute(
+      sql`SELECT ${mod.userScopeId("Old@example.test")} AS id`,
+    );
+    expect(rows[0]?.id).toBeNull();
+  });
 });
 
 describe("resolveSubjectId", () => {
@@ -175,26 +201,55 @@ describe("resolveSubjectId", () => {
 
   it("returns the subject a concurrent writer created first", async () => {
     const raced = "subject-from-another-writer";
-    let reads = 0;
     const racing: Exec = {
+      ...exec,
       async execute(input) {
+        const result = await exec.execute(input);
         const text = typeof input === "string" ? input : input.sql;
-        if (/^SELECT subject_id FROM identity_subjects/.test(text.trim())) {
-          reads += 1;
-          if (reads === 1) return { rows: [], rowsAffected: 0 };
-        }
-        if (/^WITH created AS/.test(text.trim())) {
+        if (/^SELECT subject_id FROM identity_subjects/.test(text.trim()))
           await pglite.query(
-            "INSERT INTO identity_subjects (email, subject_id, created_at) VALUES ('alice@example.test', ?, 0)",
+            "INSERT INTO identity_subjects (email, subject_id, created_at) VALUES ('alice@example.test', ?, 0) ON CONFLICT DO NOTHING",
             [raced],
           );
-        }
-        return exec.execute(input);
+        return result;
       },
     };
     db.exec = racing;
 
     expect(await mod.resolveSubjectId("alice@example.test")).toBe(raced);
+    expect(await subjects()).toEqual([
+      { email: "alice@example.test", subject_id: raced },
+    ]);
+  });
+
+  it("refuses a retired address that no account holds", async () => {
+    await retire("old@example.test", false);
+    const id = await insertSecret("old@example.test", "API_KEY", 1);
+
+    await expect(mod.resolveSubjectId("old@example.test")).rejects.toThrow(
+      "moved to another account",
+    );
+    expect(await subjects()).toEqual([]);
+    expect(await scopeIdOf(id)).toBe("old@example.test");
+  });
+
+  it("gives a new holder of a retired address a subject without the rows left under it", async () => {
+    await retire("old@example.test", true);
+    const id = await insertSecret("old@example.test", "API_KEY", 1);
+
+    const subjectId = await mod.resolveSubjectId("old@example.test");
+
+    expect(await subjects()).toEqual([
+      { email: "old@example.test", subject_id: subjectId },
+    ]);
+    expect(await scopeIdOf(id)).toBe("old@example.test");
+  });
+
+  it("refuses to run without interactive transactions", async () => {
+    db.exec = { execute: exec.execute };
+    await expect(mod.resolveSubjectId("alice@example.test")).rejects.toThrow(
+      "Interactive transactions are unavailable",
+    );
   });
 });
 

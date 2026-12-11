@@ -4,6 +4,11 @@ import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureTableExists } from "../db/ddl-guard.js";
 import { sql, type SqlFragment } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
+import {
+  ensureTable as ensureRetiredEmailsTable,
+  identityCredentialLockKey,
+  readEmailRetiredAt,
+} from "./retired-emails.js";
 
 export const IDENTITY_SUBJECTS_CREATE_SQL = `CREATE TABLE IF NOT EXISTS identity_subjects (
   email TEXT PRIMARY KEY,
@@ -74,8 +79,11 @@ export async function backfillUserSecretSubjects(exec: DbExec): Promise<void> {
   });
 }
 
-export function ensureIdentitySubjectsTable(): Promise<void> {
-  return identitySubjectsStore.ready();
+export async function ensureIdentitySubjectsTable(): Promise<void> {
+  await Promise.all([
+    identitySubjectsStore.ready(),
+    ensureRetiredEmailsTable(),
+  ]);
 }
 
 export function normalizeSubjectEmail(email: string): string {
@@ -84,57 +92,79 @@ export function normalizeSubjectEmail(email: string): string {
 
 /**
  * The `scope_id` the user's rows are under: their `subject_id` once they have
- * one, else their email, which keys rows written before subjects existed.
- * Reads never create a subject.
+ * one, else their email, which keys rows written before subjects existed. A
+ * retired address has no email fallback, so whoever holds it next never reads
+ * rows left under it. Reads never create a subject.
  */
 export function userScopeId(email: string): SqlFragment {
-  return sql`COALESCE((SELECT subject_id FROM identity_subjects WHERE email = ${sql.value(normalizeSubjectEmail(email))}), ${sql.value(email)})`;
+  const normalized = normalizeSubjectEmail(email);
+  return sql`COALESCE((SELECT subject_id FROM identity_subjects WHERE email = ${sql.value(normalized)}), (SELECT CAST(${sql.value(email)} AS TEXT) WHERE NOT EXISTS (SELECT 1 FROM identity_retired_emails WHERE email = ${sql.value(normalized)})))`;
 }
 
 /**
  * The user's `subject_id`, created on first use. One statement creates it and
  * moves the user's email-keyed `app_secrets` rows onto it, so no reader ever
- * sees a subject whose user's older secrets are still keyed by email. Callers
- * must have ensured the `app_secrets` table.
+ * sees a subject whose user's older secrets are still keyed by email. Creation
+ * takes the identity credential lock, as rekey and offboarding do, and refuses
+ * an address a rekey retired until an account holds it again; a new holder
+ * adopts nothing left under it. Callers must have ensured the `app_secrets`
+ * table.
  */
 export async function resolveSubjectId(email: string): Promise<string> {
   const normalized = normalizeSubjectEmail(email);
   if (!normalized) throw new Error("resolveSubjectId requires an email");
   await ensureIdentitySubjectsTable();
-  const db = getDbExec();
-  const existing = await readSubjectId(normalized);
+  const existing = await readSubjectId(getDbExec(), normalized);
   if (existing) return existing;
-  const { rows } = await db.execute({
-    sql: `WITH created AS (
-            INSERT INTO identity_subjects (email, subject_id, created_at)
-            VALUES (?, ?, ?)
-            ON CONFLICT (email) DO NOTHING
-            RETURNING subject_id
-          ), adopted AS (
-            UPDATE app_secrets SET scope_id = (SELECT subject_id FROM created)
-             WHERE EXISTS (SELECT 1 FROM created) AND id IN (
-               SELECT DISTINCT ON (key) id FROM app_secrets
-                WHERE scope = 'user' AND LOWER(scope_id) = ?
-                ORDER BY key, updated_at DESC)
-            RETURNING id
-          )
-          SELECT subject_id FROM created`, // guard:allow-unbounded-read — the one row this statement inserted
-    args: [normalized, randomUUID(), Date.now(), normalized],
+  const db = getDbExec();
+  if (!db.transaction)
+    throw new Error("Interactive transactions are unavailable");
+  return db.transaction(async (tx) => {
+    await tx.execute({
+      sql: "SELECT pg_advisory_xact_lock(hashtextextended(?, 0::bigint))",
+      args: [identityCredentialLockKey(normalized)],
+    });
+    const raced = await readSubjectId(tx, normalized);
+    if (raced) return raced;
+    const retired = (await readEmailRetiredAt(tx, normalized)) !== null;
+    if (retired) {
+      const { rows } = await tx.execute({
+        sql: `SELECT 1 FROM "user" WHERE LOWER("email") = ? LIMIT 1`,
+        args: [normalized],
+      });
+      if (!rows.length)
+        throw new Error(
+          "This address moved to another account and has no account of its own.",
+        );
+    }
+    const subjectId = randomUUID();
+    await tx.execute({
+      sql: `INSERT INTO identity_subjects (email, subject_id, created_at) VALUES (?, ?, ?)`,
+      args: [normalized, subjectId, Date.now()],
+    });
+    if (!retired)
+      await tx.execute({
+        sql: `UPDATE app_secrets SET scope_id = ?
+               WHERE id IN (
+                 SELECT DISTINCT ON (key) id FROM app_secrets
+                  WHERE scope = 'user' AND LOWER(scope_id) = ?
+                  ORDER BY key, updated_at DESC)`, // guard:allow-unbounded-read — one row per key of this user
+        args: [subjectId, normalized],
+      });
+    return subjectId;
   });
-  const created = rows[0]?.subject_id;
-  if (typeof created === "string" && created) return created;
-  const raced = await readSubjectId(normalized);
-  if (raced) return raced;
-  throw new Error("identity_subjects has no row after creating one.");
 }
 
 /** The user's `subject_id`, or null when they have none yet. */
 export function findSubjectId(email: string): Promise<string | null> {
-  return readSubjectId(normalizeSubjectEmail(email));
+  return readSubjectId(getDbExec(), normalizeSubjectEmail(email));
 }
 
-async function readSubjectId(email: string): Promise<string | null> {
-  const { rows } = await getDbExec().execute({
+async function readSubjectId(
+  exec: DbExec,
+  email: string,
+): Promise<string | null> {
+  const { rows } = await exec.execute({
     sql: `SELECT subject_id FROM identity_subjects WHERE email = ?`,
     args: [email],
   });

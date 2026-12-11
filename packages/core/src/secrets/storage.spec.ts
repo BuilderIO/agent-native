@@ -1142,6 +1142,7 @@ describe("per-request read memo", () => {
           const info = await pglite.prepare(sql).run(...args);
           return { rows: [], rowsAffected: info.changes };
         },
+        transaction: pglite.transaction,
       }),
     }));
     mod = await import("./storage.js");

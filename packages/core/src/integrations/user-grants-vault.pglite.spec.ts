@@ -58,15 +58,16 @@ beforeAll(async () => {
       const r = await pg.query(input.sql, input.args ?? []);
       return { rows: r.rows, rowsAffected: r.affectedRows ?? 0 };
     },
+    transaction: pg.transaction,
   };
   await ensureUserIntegrationGrantsTable();
   await pg.exec(
-    'CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS "user" (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL, updated_at TIMESTAMPTZ NOT NULL)',
   );
-  await pg.query('INSERT INTO "user" (id, email) VALUES (?, ?)', [
-    owner.authUserId,
-    owner.userEmail,
-  ]);
+  await pg.query(
+    "INSERT INTO \"user\" (id, name, email, created_at, updated_at) VALUES (?, '', ?, now(), now())",
+    [owner.authUserId, owner.userEmail],
+  );
 }, 30_000);
 
 afterAll(async () => {
