@@ -156,7 +156,10 @@ function raceWithDeadline<T>(
   value: Promise<T>,
   signal: AbortSignal,
 ): Promise<T> {
-  if (signal.aborted) return Promise.reject(new RequestDeadlineError());
+  if (signal.aborted) {
+    void value.catch(() => {});
+    return Promise.reject(new RequestDeadlineError());
+  }
 
   return new Promise<T>((resolve, reject) => {
     const onAbort = () => reject(new RequestDeadlineError());
@@ -225,6 +228,7 @@ async function readResponseBytes(
   };
   signal.addEventListener("abort", cancelOnAbort, { once: true });
   try {
+    if (signal.aborted) cancelOnAbort();
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -312,7 +316,9 @@ async function readOwnedUrlBytes<
     : ownershipController.signal;
   try {
     provider = await raceWithDeadline(
-      Promise.resolve().then(() => findFileUploadProviderOwningUrl(url.href)),
+      Promise.resolve().then(() =>
+        findFileUploadProviderOwningUrl(url.href, ownershipSignal),
+      ),
       ownershipSignal,
     );
   } catch (error) {

@@ -717,14 +717,21 @@ describe("localizeKnownChatErrorText", () => {
       "provider detail",
       "invalid_attachment",
     );
+    const translate = (key: string, options?: Record<string, unknown>) =>
+      key === "agentChat.errorMessages.invalidAttachment"
+        ? "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format."
+        : interpolate(key, options);
+
+    expect(localizeKnownChatErrorText(normalized.message, translate)).toBe(
+      "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
+    );
     expect(
-      localizeKnownChatErrorText(normalized.message, (key, options) =>
-        key === "agentChat.errorMessages.invalidAttachment"
-          ? "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format."
-          : interpolate(key, options),
+      localizeKnownChatErrorText(
+        "Error: The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+        translate,
       ),
     ).toBe(
-      "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format.",
+      "Fehler: Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
     );
   });
 
