@@ -1,5 +1,15 @@
 # @agent-native/actions
 
+## 0.1.10
+
+### Patch Changes
+
+- 98cab7a: Fix the `actions` CLI exiting silently when launched through a package-manager bin symlink such as `pnpm exec actions`.
+- 8a36f2b: The agent skill that `actions init` installs now covers what a Next.js app with Better Auth and an approval flow ran into: a `needsApproval` action can only be approved in the UI through a `verifyApproval` on the registry (which then ignores the CLI's `--approved`), an agent that gets `approval_required` should tell its user where to approve rather than retry, plain GET query values arrive as strings, `init` names the config change without printing the code, and a CLI command that exits 0 with no output is the bin-link bug, with a two-line `runActionCli` runner as the workaround.
+- 5f4ad36: The agent skill that `actions init` installs now tells coding agents what a run on 0.1.6 tripped over: once `actions/context.ts` exists, say that an MCP client needs a key, or on the developer's machine the stdio server as `DEV_USER_ID` from `.env.local`; read the session from `headers` and let only request-less CLI and stdio callers through as the dev user; move `init`'s `actions/hello.ts` to the context's builder instead of making `user` optional; and use `pnpm --silent`, spelled out, with `--token`.
+- 8a36f2b: The agent skill that `actions init` installs now tells coding agents what the runs on 0.1.4 tripped over: set both `http: { method: "GET" }` and `readOnly: true` on reads, use relative imports in actions so the CLI can load them, import hooks from a typed `createActionHooks<AppActions>()` module, install and provide TanStack Query for the React hooks, add `init`'s config line to the existing config instead of replacing it, and lock the app down before deploying (`authorize` on every action, `mcp.authenticate` on the route, no unguarded `hello` action).
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.9
 
 ### Patch Changes
