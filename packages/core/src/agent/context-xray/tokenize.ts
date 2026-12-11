@@ -21,7 +21,10 @@ async function loadTokenizer(): Promise<TokenCounter | null> {
           const encoder = mod.getTokenizer() as {
             encode(text: string, allowedSpecial: "all"): ArrayLike<number>;
           };
-          return (text) => encoder.encode(text.normalize("NFKC"), "all").length;
+          return (text) =>
+            countInBoundedRuns(text.normalize("NFKC"), (piece) =>
+              piece ? encoder.encode(piece, "all").length : 0,
+            );
         }
         return typeof mod.countTokens === "function"
           ? (mod.countTokens as TokenCounter)
@@ -30,6 +33,37 @@ async function loadTokenizer(): Promise<TokenCounter | null> {
       .catch(() => null);
   }
   return tokenizerPromise;
+}
+
+const MAX_ENCODED_RUN_CHARS = 1024;
+const NON_SPACE_RUN = /\S+/g;
+
+/**
+ * Counts `text` with `encode`, slicing each whitespace-free run longer than
+ * 1024 characters. BPE merging is quadratic in the length of one run, so a
+ * 70,000-character run cost seconds of CPU per count. Text without such a run
+ * counts exactly; a sliced run can differ by about one token per slice.
+ */
+export function countInBoundedRuns(
+  text: string,
+  encode: (piece: string) => number,
+): number {
+  let tokens = 0;
+  let cursor = 0;
+  for (const match of text.matchAll(NON_SPACE_RUN)) {
+    const run = match[0];
+    if (run.length <= MAX_ENCODED_RUN_CHARS) continue;
+    tokens += encode(text.slice(cursor, match.index));
+    for (let start = 0; start < run.length; ) {
+      let end = Math.min(run.length, start + MAX_ENCODED_RUN_CHARS);
+      const last = run.charCodeAt(end - 1);
+      if (end < run.length && last >= 0xd800 && last <= 0xdbff) end -= 1;
+      tokens += encode(run.slice(start, end));
+      start = end;
+    }
+    cursor = match.index + run.length;
+  }
+  return tokens + encode(text.slice(cursor));
 }
 
 function estimateTextTokens(text: string): number {

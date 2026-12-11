@@ -38,7 +38,6 @@ export const GOOGLE_CALENDAR_SCOPES = [
   "email",
   "profile",
   "https://www.googleapis.com/auth/calendar.readonly",
-  "https://www.googleapis.com/auth/calendar.events.readonly",
 ];
 
 export interface GoogleTokenResponse {
@@ -108,6 +107,15 @@ export async function resolveGoogleOAuthCredentialCandidates(): Promise<
   });
 }
 
+export function describeGoogleOAuthError(body: string): string {
+  const code = /"error"\s*:\s*"([^"]+)"/.exec(body)?.[1];
+  if (code) {
+    const description = /"error_description"\s*:\s*"([^"]*)"/.exec(body)?.[1];
+    return description ? `${code} (${description})` : code;
+  }
+  return body.replace(/\s+/g, " ").trim().slice(0, 300);
+}
+
 export async function exchangeCode(
   args: ExchangeCodeArgs,
 ): Promise<GoogleTokenResponse> {
@@ -125,7 +133,9 @@ export async function exchangeCode(
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Google token exchange failed (${res.status}): ${text}`);
+    throw new Error(
+      `Google token exchange failed (${res.status}): ${describeGoogleOAuthError(text)}`,
+    );
   }
   return (await res.json()) as GoogleTokenResponse;
 }
@@ -148,7 +158,9 @@ export async function refreshAccessToken(args: {
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Google token refresh failed (${res.status}): ${text}`);
+    throw new Error(
+      `Google token refresh failed (${res.status}): ${describeGoogleOAuthError(text)}`,
+    );
   }
   return (await res.json()) as GoogleTokenResponse;
 }

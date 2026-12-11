@@ -192,7 +192,7 @@ import {
 describe("Analytics prompt-reference preparation", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("skips catalog and embedding retrieval before background dispatch", async () => {
+  it("skips catalog retrieval before background dispatch", async () => {
     const prepareRequest = agentChatPluginOptions[0]?.prepareRequest as (
       details: Record<string, unknown>,
     ) => Promise<unknown>;
@@ -5494,6 +5494,164 @@ describe("realDataFinalGuard", () => {
     });
   });
 
+  it("accepts a cumulative metric's end-day value as the trailing period it covers", () => {
+    const userText =
+      "Break down weekly active builders for the 7 days ending 2026-12-09 by organization tier (builder_activity__organization_tier).";
+    const draftText =
+      "Weekly active builders for the 7 days ending 2026-12-09 by organization tier: enterprise 2,252, free 1,515, self_serve 718.";
+    const tierGroup = { name: "builder_activity__organization_tier" };
+    const metric = (type?: string) => ({
+      name: "weekly_active_builders",
+      ...(type ? { type } : {}),
+      queryableGranularities: ["DAY", "WEEK"],
+      dimensionsCount: 2,
+      dimensions: [
+        {
+          name: "builder_activity__organization_tier",
+          type: "CATEGORICAL",
+          queryableGranularities: [],
+        },
+        { name: "metric_time", queryableGranularities: ["DAY", "WEEK"] },
+      ],
+    });
+    const guardFor = (
+      timeRange: { startDate: string; endDate: string },
+      type?: string,
+    ) =>
+      realDataFinalGuard(
+        guardContext({
+          userText,
+          draftText,
+          runStartedAt: Date.parse("2026-12-10T20:00:00.000Z"),
+          toolCalls: [
+            dbtMetricCall(
+              timeRange,
+              [tierGroup],
+              undefined,
+              "weekly_active_builders",
+            ),
+          ],
+          toolResults: [
+            dbtMetricResult(
+              {
+                groupBy: [tierGroup, { name: "metric_time", grain: "DAY" }],
+                timeRange,
+              },
+              [
+                {
+                  builder_activity__organization_tier: "enterprise",
+                  metric_time__day: `${timeRange.endDate}T00:00:00.000`,
+                  weekly_active_builders: 2252,
+                },
+              ],
+              { metric: metric(type) },
+              undefined,
+              "weekly_active_builders",
+            ),
+          ],
+        }),
+      );
+    const endDay = { startDate: "2026-12-09", endDate: "2026-12-09" };
+
+    expect(guardFor(endDay, "CUMULATIVE")).toBeNull();
+    expect(
+      guardFor(
+        { startDate: "2026-12-03", endDate: "2026-12-09" },
+        "CUMULATIVE",
+      ),
+    ).toBeNull();
+    expect(
+      guardFor(
+        { startDate: "2026-12-08", endDate: "2026-12-08" },
+        "CUMULATIVE",
+      ),
+    ).toMatchObject({
+      retryMessage: expect.stringContaining("same bounded date range"),
+    });
+    expect(guardFor(endDay)).toMatchObject({
+      retryMessage: expect.stringContaining("same bounded date range"),
+    });
+  });
+
+  it("tells the user in plain words what a retried check is doing", () => {
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "How many signups did we get last week?",
+          draftText: "We got 480 signups last week.",
+        }),
+      ),
+    ).toMatchObject({ retryNotice: "Checking the numbers against the data." });
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "How many customers churned last month?",
+          draftText: "No customers churned last month.",
+          toolResults: [
+            {
+              name: "query-agent-native-analytics",
+              isError: false,
+              content: JSON.stringify({
+                rows: [{ churned: 0 }],
+                truncated: true,
+              }),
+            },
+          ],
+        }),
+      ),
+    ).toMatchObject({
+      retryNotice: "Making sure the answer covers everything you asked.",
+    });
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "Build a Sales dashboard",
+          draftText: "The report is ready.",
+        }),
+      ),
+    ).toMatchObject({
+      retryNotice: "Checking the dashboard before finishing.",
+    });
+  });
+
+  it("leaves dbt date checks out of turns that ran no dbt query", () => {
+    const runStartedAt = Date.parse("2026-11-30T19:00:00.000Z");
+    const firstPartyCall = {
+      name: "query-agent-native-analytics",
+      input: { sql: "SELECT event_date, COUNT(*) AS n FROM analytics_events" },
+    };
+    const firstPartyResult = {
+      name: "query-agent-native-analytics",
+      isError: false,
+      content: JSON.stringify({
+        rows: [{ event_date: "2026-11-01", n: 120 }],
+        schema: [
+          { name: "event_date", type: "STRING" },
+          { name: "n", type: "INTEGER" },
+        ],
+        backend: "bigquery",
+      }),
+    };
+    const result = realDataFinalGuard(
+      guardContext({
+        userText: [
+          "1a. Per day from 1 Nov to today: count of pageview events and",
+          "    distinct sessions with a pageview.",
+          "1b. Give hourly pageview counts for 22–26 Nov.",
+          "1c. Over the same period, count pageviews by `app` and by hostname.",
+          "1d. Before vs after 24 Nov: the share of pageviews by `navigation_type`.",
+          "1e. Show pageviews per day for 20–27 Nov.",
+          "1f. From 10 Dec 2025 to today: list the date ranges with no pageviews.",
+        ].join("\n"),
+        draftText: "There were 120 pageviews on 1 Nov.",
+        runStartedAt,
+        toolCalls: [firstPartyCall],
+        toolResults: [firstPartyResult],
+      }),
+    );
+    expect(result).toBeNull();
+  });
+
   it("requires the dbt result range to match its query input and explicit dates", () => {
     const requestedRange = {
       startDate: "2026-10-05",
@@ -6420,19 +6578,52 @@ describe("realDataFinalGuard", () => {
   });
 
   it("fails closed on invalid explicit dates in a year-ago comparison", () => {
-    const result = realDataFinalGuard(
-      guardContext({
-        userText:
-          "Compare activation rate from 2026-13-01 to 2026-13-07 vs the equivalent period one year ago.",
-        draftText: "The activation rate was 42%.",
-        runStartedAt: Date.UTC(2026, 9, 1, 23, 59),
-        toolCalls: [],
-        toolResults: [],
-      }),
-    );
+    const evaluate = (
+      toolCalls: AgentLoopFinalResponseGuardContext["toolCalls"],
+      toolResults: AgentLoopFinalResponseGuardContext["toolResults"],
+    ) =>
+      realDataFinalGuard(
+        guardContext({
+          userText:
+            "Compare activation rate from 2026-13-01 to 2026-13-07 vs the equivalent period one year ago.",
+          draftText: "The activation rate was 42%.",
+          runStartedAt: Date.UTC(2026, 9, 1, 23, 59),
+          toolCalls,
+          toolResults,
+        }),
+      );
+    const rolledOver = { startDate: "2027-01-01", endDate: "2027-01-07" };
+    const rolledOverYearAgo = {
+      startDate: "2026-01-01",
+      endDate: "2026-01-07",
+    };
 
-    expect(result).toMatchObject({
+    expect(
+      evaluate(
+        [
+          dbtMetricCall(rolledOver, [], "current"),
+          dbtMetricCall(rolledOverYearAgo, [], "year-ago"),
+        ],
+        [
+          dbtMetricResult(
+            { groupBy: [], timeRange: rolledOver },
+            undefined,
+            {},
+            "current",
+          ),
+          dbtMetricResult(
+            { groupBy: [], timeRange: rolledOverYearAgo },
+            undefined,
+            {},
+            "year-ago",
+          ),
+        ],
+      ),
+    ).toMatchObject({
       retryMessage: expect.stringContaining("same bounded date range"),
+    });
+    expect(evaluate([], [])).toMatchObject({
+      retryMessage: expect.stringContaining("no real source query ran"),
     });
   });
 

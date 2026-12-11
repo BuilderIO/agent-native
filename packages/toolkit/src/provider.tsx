@@ -8,6 +8,7 @@ import {
   type ComponentType,
 } from "react";
 
+import { setAgentKitControlsRoute } from "./design-system/agentkit-controls-route.js";
 import {
   DesignSystemContext,
   LegacyButtonRenderContext,
@@ -119,6 +120,11 @@ export function ToolkitProvider({
     () => ({ definition: mergedDefinition, legacyActionButton }),
     [legacyActionButton, mergedDefinition],
   );
+
+  const agentKitControls = mergedDefinition?.agentKit?.controls;
+  useEffect(() => {
+    setAgentKitControlsRoute(agentKitControls);
+  }, [agentKitControls]);
 
   useEffect(() => {
     if (!mergedDefinition?.components?.ActionButton || !value.Button) return;

@@ -69,6 +69,10 @@ import {
 } from "./identity-sso-store.js";
 import { getPublicOAuthOrigin } from "./oauth-public-origin.js";
 import { getWorkspaceGatewayReturnOrigin } from "./oauth-return-url.js";
+import {
+  getChatGptSignInClientId,
+  hasChatGptSignInCredentials,
+} from "./social-sign-in-providers.js";
 function hasGoogleOAuth(): boolean {
   return hasGoogleSignInCredentials();
 }
@@ -107,8 +111,6 @@ function withAppBasePath(path: string, explicitBasePath?: string): string {
 
 const AGENT_NATIVE_TERMS_URL = "https://www.agent-native.com/terms";
 const AGENT_NATIVE_PRIVACY_URL = "https://www.agent-native.com/privacy";
-const BUILDER_PREVIEW_LOCAL_DEV_ENV =
-  "AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV";
 declare const __AGENT_NATIVE_BUILD_ID__: string | undefined;
 
 function authClientBuildId(): string {
@@ -140,10 +142,7 @@ function isBuilderPreviewLocalDevEnabled(): boolean {
   ) {
     return false;
   }
-  const value = process.env[BUILDER_PREVIEW_LOCAL_DEV_ENV]
-    ?.trim()
-    .toLowerCase();
-  return value === "1" || value === "true";
+  return getAppConfig().auth.allowBuilderPreviewLocalDev;
 }
 
 const EN_AUTH_COPY = {
@@ -1203,6 +1202,8 @@ function serializeAuthPageData(value: unknown): string {
 
 export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   const showGoogle = hasGoogleOAuth();
+  const showChatgpt = hasChatGptSignInCredentials();
+  const chatgptClientId = getChatGptSignInClientId();
   const googleOnly = !!opts.googleOnly;
   const authMode = opts.authMode ?? "password";
   const simplifiedAuth = opts.initialPrompt === true;
@@ -1424,6 +1425,8 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     githubUrl: "https://github.com/BuilderIO/agent-native",
     appName: hasMarketing ? marketing?.appName : undefined,
     showGoogle,
+    showChatgpt,
+    ...(chatgptClientId ? { chatgptClientId } : {}),
     organizationSsoEnabled: getAppConfig().access.sso.enabled,
     signupLegalNotice,
     signupLocalModeNote,
@@ -1484,7 +1487,9 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     : "";
 
   const authDocumentStyles = `\n
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  @layer auth-reset {
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  }
   .sr-only {
     position: absolute;
     width: 1px;
@@ -1678,7 +1683,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     cursor: pointer;
   }
   .environment-hide-badge:hover { opacity: 1; }
-  .card {
+  .card:not(.sign-in-form) {
     width: 100%;
     max-width: 400px;
     padding: 2rem;
@@ -1689,7 +1694,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   h1 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; color: #fff; }
   .subtitle { font-size: 0.8125rem; color: #888; margin-bottom: 1.5rem; }
   .local-dev-available .subtitle { margin-bottom: 0.75rem; }
-  .tabs {
+  :is(.tabs, .auth-tabs) {
     display: inline-flex;
     width: 100%;
     padding: 4px;
@@ -1697,7 +1702,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     background: rgba(255,255,255,0.06);
     border-radius: 8px;
   }
-  .tabs[hidden] { display: none; }
+  :is(.tabs, .auth-tabs)[hidden] { display: none; }
   .tab {
     flex: 1;
     padding: 0.5rem 0.75rem;
@@ -1715,18 +1720,20 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     box-shadow: 0 1px 2px rgba(0,0,0,0.3);
   }
   .tab:hover:not(.active) { color: #bbb; }
-  .form { display: none; }
+  .form:not(.auth-fields) { display: none; }
   .form.active { display: block; }
-  .card.verifying .tabs,
+  .card.verifying :is(.tabs, .auth-tabs),
   .card.verifying #google-btn,
+  .card.verifying #chatgpt-btn,
   .card.verifying #google-err,
   .card.verifying #auth-divider,
   .card.verifying #identity-sso-entry,
   .card.verifying #upgrade-note {
     display: none;
   }
-  label { display: block; font-size: 0.8125rem; color: #888; margin-bottom: 0.375rem; }
-  input {
+  /* guard:allow-raw-color — existing palette for standalone legacy auth markup */
+  label:not(.field-label) { display: block; font-size: 0.8125rem; color: #888; margin-bottom: 0.375rem; }
+  input:not(.input-control) {
     width: 100%;
     padding: 0.5rem 0.75rem;
     background: transparent;
@@ -1737,10 +1744,11 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     outline: none;
     margin-bottom: 0.875rem;
   }
-  input:focus { border-color: rgba(255,255,255,0.3); box-shadow: 0 0 0 1px rgba(255,255,255,0.1); }
+  /* guard:allow-raw-color — existing palette for standalone legacy auth markup */
+  input:not(.input-control):focus { border-color: rgba(255,255,255,0.3); box-shadow: 0 0 0 1px rgba(255,255,255,0.1); }
   /* guard:allow-raw-color - standalone auth page: #555 measured 2.47:1 on the #141414 card; this is 6.6:1 */
-  input::placeholder { color: #9a9997; }
-  button[type="submit"], .btn-primary {
+  input:not(.input-control)::placeholder { color: #9a9997; }
+  button[type="submit"]:not(.button), .btn-primary {
     width: 100%;
     margin-top: 0.25rem;
     padding: 0.5rem;
@@ -1752,8 +1760,9 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     font-weight: 500;
     cursor: pointer;
   }
-  button[type="submit"]:hover, .btn-primary:hover { background: #e5e5e5; }
-  button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
+  /* guard:allow-raw-color — existing palette for standalone legacy auth markup */
+  button[type="submit"]:not(.button):hover, .btn-primary:hover { background: #e5e5e5; }
+  button[type="submit"]:not(.button):disabled { opacity: 0.5; cursor: not-allowed; }
   .btn-secondary {
     width: 100%;
     margin-top: 0.75rem;
@@ -2021,6 +2030,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   }
   .card.magic-link-complete .subtitle,
   .card.magic-link-complete #google-signin,
+  .card.magic-link-complete #chatgpt-signin,
   .card.magic-link-complete #auth-divider,
   .card.magic-link-complete #auth-tabs,
   .card.magic-link-complete #identity-sso-entry,
@@ -2078,9 +2088,13 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   @media (prefers-reduced-motion: reduce) {
     .animate-spin { animation: none; }
   }
-  .google-signin {
+  .google-signin,
+  .chatgpt-signin {
     position: relative;
     width: 100%;
+  }
+  .google-signin + .chatgpt-signin {
+    margin-top: 0.625rem;
   }
   .google-error { margin-top: 0.5rem; font-size: 0.8125rem; color: #f87171; display: none; }
   .google-error.show { display: block; }
@@ -2096,7 +2110,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   /* guard:allow-raw-color - standalone auth HTML has no app theme token layer */
   ${marketingStyles}
   body.simplified-auth { background: #141414; }
-  body.simplified-auth .card { border-color: transparent; box-shadow: none; }
+  body.simplified-auth .card:not(.sign-in-form) { border-color: transparent; box-shadow: none; }
 `;
   const authPageLayoutStyles = `
   .auth-root { width: 100%; }
@@ -2272,13 +2286,13 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   .auth-marketing-learn-more { font-size: 0.8rem; }
   .auth-marketing-home .auth-marketing-layout {
     min-height: 100vh;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
   .auth-marketing-home .split { width: 100%; max-width: none; margin: 0; }
   .auth-marketing-home .marketing-panel {
-    order: 1;
-    flex: 1 1 50%;
+    grid-area: 1 / 1;
     max-width: none;
     min-width: 0;
     min-height: 100vh;
@@ -2306,8 +2320,8 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   }
   .auth-marketing-visual .marketing-copy { margin-top: auto; }
   .auth-marketing-home .form-panel {
-    order: 2;
-    flex: 1 1 50%;
+    grid-area: 1 / 2;
+    justify-self: stretch;
     width: auto;
     max-width: none;
     min-width: 0;
@@ -2316,7 +2330,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     background: color-mix(in srgb, CanvasText 4%, Canvas);
     border-inline-start: 1px solid color-mix(in srgb, CanvasText 10%, transparent);
   }
-  .auth-marketing-home .form-panel > .card { margin-block: auto; }
+  .auth-marketing-home .form-panel > .card:not(.sign-in-form) { margin-block: auto; }
   @media not all and (min-width: 901px) {
     body.has-marketing {
       align-items: flex-start;
@@ -2472,7 +2486,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     z-index: 1;
     backdrop-filter: blur(10px);
   }
-  .auth-marketing-home .form-panel > .card {
+  .auth-marketing-home .form-panel > .card:not(.sign-in-form) {
     width: min(27.5rem, 100%);
     max-width: 27.5rem;
     padding: 0;
@@ -2539,21 +2553,21 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     .auth-marketing-home .form-panel {
       background: transparent;
     }
-    .auth-marketing-home .card input {
+    .auth-marketing-home .card input:not(.input-control) {
       color: var(--auth-marketing-foreground);
       border-color: var(--auth-marketing-border);
     }
-    .auth-marketing-home .card input:focus {
+    .auth-marketing-home .card input:not(.input-control):focus {
       border-color: color-mix(in srgb, var(--auth-marketing-foreground) 45%, transparent);
       box-shadow: 0 0 0 1px color-mix(in srgb, var(--auth-marketing-foreground) 15%, transparent);
     }
-    .auth-marketing-home .card input::placeholder {
+    .auth-marketing-home .card input:not(.input-control)::placeholder {
       color: var(--auth-marketing-muted);
       opacity: 1;
     }
     .auth-marketing-home .card .btn-google,
     .auth-marketing-home .card .btn-primary,
-    .auth-marketing-home .card button[type="submit"] {
+    .auth-marketing-home .card button[type="submit"]:not(.button) {
       border: 1px solid var(--auth-marketing-border);
     }
   }
@@ -2569,6 +2583,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
       display: none;
     }
     .auth-marketing-home .auth-marketing-layout {
+      display: flex;
       flex-direction: column;
     }
     .auth-marketing-home .auth-marketing-visual {
@@ -2600,15 +2615,15 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     }
     .auth-marketing-home .card .divider { margin: 1rem 0; }
     .auth-marketing-home .card .legal-note { margin-top: 1.5rem; }
-    .auth-marketing-home .card input,
-    .auth-marketing-home .card button {
+    .auth-marketing-home .card input:not(.input-control),
+    .auth-marketing-home .card button:not(.button) {
       min-height: 2.75rem;
     }
     body.has-marketing .locale-trigger {
       min-width: 2.75rem;
       min-height: 2.75rem;
     }
-    .auth-marketing-home .card input { font-size: 1rem; }
+    .auth-marketing-home .card input:not(.input-control) { font-size: 1rem; }
   }
 `;
   const authClientScriptPath = authClientAssetPath(appBasePath);
@@ -2657,7 +2672,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     : hasMarketing
       ? "has-marketing"
       : "";
-  return `<!DOCTYPE html><html lang="${DEFAULT_LOCALE}" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<script data-agent-native-locale-init="">${localeInitScript}</script><script data-agent-native-embedded-init="">${embeddedAuthInitScript}</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>${fontLinks}<title>${escapeHtml(title)}</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/>${marketingMeta}<style>${authDocumentStyles + authPageLayoutStyles}</style>${opts.authHeadHtml ?? ""}<script type="module" src="${escapeHtml(authClientScriptPath)}"></script></head><body${bodyClass ? ` class="${bodyClass}"` : ""}><div id="agent-native-auth-root" class="auth-root"${authPageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${pageMarkup}</div><script type="application/json" id="agent-native-auth-data">${authPageData}</script></body></html>`;
+  return `<!DOCTYPE html><html lang="${DEFAULT_LOCALE}" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<script data-agent-native-locale-init="">${localeInitScript}</script><script data-agent-native-embedded-init="">${embeddedAuthInitScript}</script><meta name="viewport" content="width=device-width, initial-scale=1"/>${fontLinks}<title>${escapeHtml(title)}</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/>${marketingMeta}<style>${authDocumentStyles + authPageLayoutStyles}</style>${opts.authHeadHtml ?? ""}<script type="module" src="${escapeHtml(authClientScriptPath)}"></script></head><body${bodyClass ? ` class="${bodyClass}"` : ""}><div id="agent-native-auth-root" class="auth-root"${authPageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${pageMarkup}</div><script type="application/json" id="agent-native-auth-data">${authPageData}</script></body></html>`;
 }
 
 const RESET_PASSWORD_STYLES = `
@@ -2702,7 +2717,7 @@ export function getResetPasswordHtml(
   const resetMarkup =
     pageMarkup ??
     '<main class="card"><h1>Reset password</h1><p class="subtitle">Reset your password</p></main>';
-  return `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/><title>Reset password</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/><style>${RESET_PASSWORD_STYLES}</style><script type="module" src="${escapeHtml(authClientAssetPath(appBasePath))}"></script></head><body><div id="agent-native-auth-root"${pageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${resetMarkup}</div><script type="application/json" id="agent-native-auth-data">${serializeAuthPageData(resetPageProps)}</script></body></html>`;
+  return `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<meta name="viewport" content="width=device-width, initial-scale=1"/><title>Reset password</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/><style>${RESET_PASSWORD_STYLES}</style><script type="module" src="${escapeHtml(authClientAssetPath(appBasePath))}"></script></head><body><div id="agent-native-auth-root"${pageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${resetMarkup}</div><script type="application/json" id="agent-native-auth-data">${serializeAuthPageData(resetPageProps)}</script></body></html>`;
 }
 
 // Read only by the server-rendered setup page, so it stays out of the auth

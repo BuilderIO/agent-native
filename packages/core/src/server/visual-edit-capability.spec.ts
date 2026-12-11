@@ -12,7 +12,6 @@ describe("visual-edit capability allowlist", () => {
   it("is exactly the board and handoff actions", () => {
     expect(Object.keys(VISUAL_EDIT_CAPABILITY_ACTIONS).sort()).toEqual([
       "acknowledge-visual-edit-pending",
-      "add-breakpoint",
       "add-localhost-screens",
       "apply-tweaks",
       "clear-edits",
@@ -32,10 +31,8 @@ describe("visual-edit capability allowlist", () => {
       "publish-visual-edit-pending",
       "read-local-file",
       "refresh-localhost-preview-token",
-      "remove-breakpoint",
       "rename-screen",
       "request-localhost-write-consent",
-      "update-breakpoint",
       "update-design",
       "update-file",
       "update-screen-source",

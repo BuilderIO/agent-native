@@ -471,6 +471,31 @@ describe("DocumentBlockFields tabs", () => {
       ).not.toBeNull();
       expect(container.querySelector("[data-primary-editor]")).not.toBeNull();
     });
+
+    it("lets every layout's column shrink below its widest line", async () => {
+      const layouts: [string, () => void][] = [
+        ["multi", () => setFields([content(), notes()])],
+        ["solo", () => setFields([content()])],
+        ["empty", () => setFields([])],
+        [
+          "loading",
+          () => {
+            mocks.query = { data: undefined, isError: false };
+          },
+        ],
+      ];
+      for (const [layout, arrange] of layouts) {
+        arrange();
+        await render();
+        const state = container.querySelector(
+          `[data-block-fields-state="${layout}"]`,
+        );
+        expect({
+          layout,
+          shrinks: state?.classList.contains("grid-cols-[minmax(0,1fr)]"),
+        }).toEqual({ layout, shrinks: true });
+      }
+    });
   });
 
   describe("switching", () => {
@@ -1222,6 +1247,7 @@ describe("DocumentBlockFields tabs", () => {
         documentId: "doc-1",
         name: "Margins",
         type: "blocks",
+        expectedType: "blocks",
       });
       // The tab shows the new name before the next read carries it.
       expect(nameInput()).toBeNull();
@@ -1254,6 +1280,7 @@ describe("DocumentBlockFields tabs", () => {
         documentId: "doc-1",
         name: "Poem",
         type: "blocks",
+        expectedType: "blocks",
       });
       // Clicking away leaves focus where the click put it.
       expect(document.activeElement).toBe(elsewhere);
@@ -1282,6 +1309,25 @@ describe("DocumentBlockFields tabs", () => {
         "editor.renameBlockFieldFailed",
         { description: "Offline" },
       );
+    });
+
+    it("leaves a field someone changed to another type since the read as it is", async () => {
+      mocks.configure.mockRejectedValueOnce(
+        Object.assign(new Error('"Notes" changed since it was read.'), {
+          errorCode: "PROPERTY_CHANGED",
+        }),
+      );
+      await render();
+      await key(tab("notes"), "F2");
+      await typeName("Margins");
+      const input = nameInput();
+      if (!input) throw new Error("The name input isn't open.");
+      await key(input, "Enter");
+      expect(mocks.configure).toHaveBeenCalledWith(
+        expect.objectContaining({ id: "notes", expectedType: "blocks" }),
+      );
+      expect(tab("notes").textContent).toContain("Notes");
+      expect(mocks.toastError).not.toHaveBeenCalled();
     });
 
     it("deletes a field only after confirming (TABS-12)", async () => {

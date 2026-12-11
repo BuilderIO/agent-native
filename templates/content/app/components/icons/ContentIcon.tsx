@@ -2,7 +2,12 @@ import { safeParseIconValue, type IconValue } from "@agent-native/core/icons";
 import { ResourceIcon } from "@agent-native/toolkit/icons";
 import type { ReactNode } from "react";
 
-import { contentImageIconUrl } from "./private-icon-assets";
+import { useWorkingCopyEditor } from "@/lib/working-copies";
+
+import {
+  contentImageIconUrl,
+  workingCopyImageIconUrl,
+} from "./private-icon-assets";
 
 interface ContentIconProps {
   value: IconValue | string | null | undefined;
@@ -20,6 +25,13 @@ export function contentIconValue(
   return parsed.success ? parsed.data : null;
 }
 
+export function workingCopyIconValue(
+  value: IconValue | string | null | undefined,
+): IconValue | null {
+  const icon = contentIconValue(value);
+  return icon?.kind === "image" && !workingCopyImageIconUrl(icon) ? null : icon;
+}
+
 export function ContentIcon({
   value,
   size,
@@ -27,6 +39,7 @@ export function ContentIcon({
   fallback,
   label,
 }: ContentIconProps) {
+  const workingCopyEditor = useWorkingCopyEditor();
   return (
     <ResourceIcon
       value={contentIconValue(value)}
@@ -34,7 +47,9 @@ export function ContentIcon({
       className={className}
       fallback={fallback}
       label={label}
-      resolveImageUrl={contentImageIconUrl}
+      resolveImageUrl={
+        workingCopyEditor ? workingCopyImageIconUrl : contentImageIconUrl
+      }
     />
   );
 }

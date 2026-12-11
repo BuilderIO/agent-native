@@ -2,7 +2,11 @@ import { useT } from "@agent-native/core/client/i18n";
 import { mcpConnectHostLabel } from "@agent-native/core/shared/mcp-connect-content";
 import type { TiptapComposerHandle } from "@agent-native/toolkit/composer";
 import { isCommentAnchorBlockType } from "@shared/comment-block-anchor";
-import { commentMentionsForText } from "@shared/comment-mentions";
+import {
+  commentMentionsForText,
+  isT3AgentMention,
+  t3AgentName,
+} from "@shared/comment-mentions";
 import { IconDots } from "@tabler/icons-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -35,10 +39,12 @@ import {
   CommentAgentBadge,
   CommentAvatar,
   CommentIconButton,
+  CommentQuietActions,
   CommentRow,
   renderCommentBody,
   useCommentTimestamp,
 } from "./CommentRow";
+import { T3AgentRequestLine } from "./T3AgentRequestLine";
 
 /** Why delete-comment refused, by its error code. */
 const DELETE_REFUSALS: Record<string, string> = {
@@ -76,8 +82,10 @@ function focusAfterDelete(
 
 export function getAiCommentSource(
   submissionSource: string | null | undefined,
-): "mcp" | "agent" | null {
-  return submissionSource === "mcp" || submissionSource === "agent"
+): "mcp" | "agent" | "t3-code" | null {
+  return submissionSource === "mcp" ||
+    submissionSource === "agent" ||
+    submissionSource === "t3-code"
     ? submissionSource
     : null;
 }
@@ -94,7 +102,7 @@ export function AgentAttributionBadge({
   client,
   model,
 }: {
-  source: "mcp" | "agent";
+  source: "mcp" | "agent" | "t3-code";
   authorName: string;
   /** The MCP host id the agent's client reported, such as `claude-code`. */
   client?: string | null | undefined;
@@ -103,10 +111,18 @@ export function AgentAttributionBadge({
   const t = useT();
   const attribution = t("comments.aiAttribution", { name: authorName });
   const sourceLabel = t(
-    source === "mcp" ? "comments.aiSourceMcp" : "comments.aiSourceAgent",
+    source === "mcp"
+      ? "comments.aiSourceMcp"
+      : source === "t3-code"
+        ? "comments.aiSourceT3Code"
+        : "comments.aiSourceAgent",
   );
   const clientLabel =
-    source === "mcp" ? (mcpConnectHostLabel(client) ?? null) : null;
+    source === "t3-code"
+      ? (t3AgentName(client) ?? mcpConnectHostLabel(client) ?? null)
+      : source === "mcp"
+        ? (mcpConnectHostLabel(client) ?? null)
+        : null;
   const modelLabel = model ? modelDisplayName(model) : null;
   const title = modelLabel ?? clientLabel;
 
@@ -148,6 +164,10 @@ export function CommentAttributionBadge({ comment }: { comment: Comment }) {
   );
 }
 
+function isT3Tagging(comment: Comment) {
+  return comment.mentions.some(isT3AgentMention);
+}
+
 export function CommentEntry({
   comment,
   documentId,
@@ -163,6 +183,7 @@ export function CommentEntry({
   keepsAppliedAiChange = false,
   onOpenAiConversation,
   onCreatedCommentConfirmed,
+  onDeletingThread,
 }: {
   comment: Comment;
   documentId: string;
@@ -193,6 +214,7 @@ export function CommentEntry({
   body?: ReactNode;
   onOpenAiConversation?: () => void;
   onCreatedCommentConfirmed?: (operationId: string) => void;
+  onDeletingThread?: () => () => void;
 }) {
   const t = useT();
   const timestamp = useCommentTimestamp();
@@ -229,7 +251,7 @@ export function CommentEntry({
       // Focus was in the row or its dialog, so it fell to the page with them.
       const fell =
         !document.activeElement || document.activeElement === document.body;
-      if (target?.isConnected && fell) target.focus();
+      if (target?.isConnected && fell) target.focus({ preventScroll: true });
     },
     [],
   );
@@ -237,10 +259,23 @@ export function CommentEntry({
   const showMutationStatus =
     comment.mutation?.kind !== "resolve" || !comment.parent_id;
   const aiAuthored = comment.actorKind === "agent" && !!comment.author_model;
-  const visibleAuthor = aiAuthored
-    ? modelDisplayName(comment.author_model)
-    : (comment.author_name ?? comment.author_email.split("@")[0]);
+  const t3Line = isT3Tagging(comment) ? (
+    <T3AgentRequestLine commentId={comment.id} />
+  ) : null;
   const aiSource = getAiCommentSource(comment.submission_source);
+  const personName = comment.author_name ?? comment.author_email.split("@")[0];
+  const visibleAuthor =
+    aiAuthored && aiSource === "t3-code"
+      ? t("comments.t3AgentAuthor", {
+          agent:
+            t3AgentName(comment.author_client) ??
+            mcpConnectHostLabel(comment.author_client) ??
+            modelDisplayName(comment.author_model),
+          name: personName,
+        })
+      : aiAuthored
+        ? modelDisplayName(comment.author_model)
+        : personName;
   const identity: CommentIdentity = aiAuthored
     ? {
         kind: "agent",
@@ -248,7 +283,10 @@ export function CommentEntry({
         run: {
           effort: comment.author_effort ?? null,
           ranAt: comment.created_at,
-          threadId: comment.submission_thread_id ?? null,
+          threadId:
+            aiSource === "t3-code"
+              ? null
+              : (comment.submission_thread_id ?? null),
           canOpen:
             !!currentUserEmail &&
             currentUserEmail.toLowerCase() ===
@@ -288,6 +326,7 @@ export function CommentEntry({
   const confirmDelete = async () => {
     // Found now, while this row is still here to start from.
     const nextFocus = focusAfterDelete(menuRef.current, deletesThread);
+    const deleteFailed = deletesThread ? onDeletingThread?.() : undefined;
     try {
       await remove.mutateAsync({ id: comment.id, documentId });
       // The dialog hands focus back to this row's menu, which the delete
@@ -295,6 +334,7 @@ export function CommentEntry({
       focusAfterDeleteRef.current = nextFocus;
       setConfirmingDelete(false);
     } catch (error) {
+      deleteFailed?.();
       const reason =
         DELETE_REFUSALS[
           String((error as { errorCode?: unknown } | null)?.errorCode)
@@ -457,12 +497,11 @@ export function CommentEntry({
   const feedLayout = replyAction !== undefined && revealActions === "always";
   const hoverOnly =
     "opacity-0 group-hover/comment:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100";
+  const reactionIsQuiet = !feedLayout && revealActions === "always";
   const addReaction =
     canReact && !editing ? (
       <AddReactionButton
-        className={
-          feedLayout || revealActions === "hover" ? undefined : hoverOnly
-        }
+        className={reactionIsQuiet ? hoverOnly : undefined}
         onSelect={(reaction) =>
           toggleReaction(
             reaction,
@@ -618,7 +657,12 @@ export function CommentEntry({
       actions={
         (!feedLayout && addReaction) || menu || headerActions ? (
           <>
-            {feedLayout ? null : addReaction}
+            {reactionIsQuiet && addReaction ? (
+              <CommentQuietActions overlay={!!(menu || headerActions)}>
+                {addReaction}
+              </CommentQuietActions>
+            ) : null}
+            {revealActions === "hover" ? addReaction : null}
             {menu}
             {deleteDialog}
             {headerActions}
@@ -627,9 +671,10 @@ export function CommentEntry({
       }
       revealActions={revealActions}
       footer={
-        hasSaveStatus || footer || reactions.length || feedLayout ? (
+        hasSaveStatus || footer || reactions.length || feedLayout || t3Line ? (
           <div className="grid gap-1.5">
             {saveStatus}
+            {t3Line}
             {feedLayout ? (
               <div
                 className="flex flex-wrap items-center gap-1"
@@ -660,6 +705,7 @@ export function CommentEntry({
           <CommentComposer
             ref={inputRef}
             ariaLabel={t("comments.edit")}
+            t3Agents={false}
             value={draft.draft.text}
             onChange={draft.setText}
             mentions={draft.draft.mentions}

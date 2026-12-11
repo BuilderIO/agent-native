@@ -3,6 +3,7 @@ import {
   getAnalyticsAnonymousId,
   getAnalyticsSessionId,
 } from "@agent-native/core/client/analytics";
+import { postAnalyticsBeacon } from "@agent-native/core/client/analytics-beacon";
 import { frameworkRoutePrefix } from "@agent-native/core/client/api-path";
 import {
   identityBootstrapCallbackHref,
@@ -41,12 +42,23 @@ import {
   type SignInJourney,
 } from "@agent-native/core/shared/sign-in-journey";
 import { isSyntheticTrafficValue } from "@agent-native/core/shared/test-traffic";
-import { AuthForm } from "@agent-native/toolkit/onboarding";
-import { IconLoader2 } from "@tabler/icons-react";
+import {
+  AuthForm,
+  PreHydrationFieldset,
+} from "@agent-native/toolkit/onboarding";
 import * as React from "react";
 
+import { Button } from "../../ui/base-ui/button.js";
+import { GridBackdrop } from "../../ui/base-ui/grid-backdrop.js";
+import { LoadingScreen } from "../../ui/base-ui/loading-screen.js";
+import {
+  SignInForm,
+  SignInFormDivider,
+  SignInFormField,
+  SignInFormProvider,
+} from "../../ui/base-ui/sign-in-form.js";
+import { AgentNativeIcon } from "../shared/AgentNativeIcon.js";
 import { ConsentBannerPanel } from "../shared/ConsentBanner.js";
-import { WaveBackground } from "../shared/WaveBackground.js";
 
 export type {
   AuthLegalNotice,
@@ -338,13 +350,7 @@ function trackAuth(
           sessionId,
           timestamp,
         });
-        if (navigator.sendBeacon?.(endpoint, body)) continue;
-        void fetch(endpoint, {
-          method: "POST",
-          body,
-          keepalive: true,
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        }).catch(() => undefined);
+        postAnalyticsBeacon(endpoint, body);
       }
     });
   } catch {
@@ -519,6 +525,25 @@ export function oauthReturnTarget(
   return origin ? origin + path : path;
 }
 
+export function buildChatGptSignInRequestBody(
+  callbackURL: string,
+  currentHref: string,
+): {
+  provider: "chatgpt";
+  callbackURL: string;
+  errorCallbackURL: string;
+} {
+  const errorUrl = new URL(currentHref);
+  errorUrl.searchParams.delete("error");
+  errorUrl.searchParams.delete("error_description");
+  errorUrl.searchParams.set("chatgpt_error", "1");
+  return {
+    provider: "chatgpt",
+    callbackURL,
+    errorCallbackURL: errorUrl.toString(),
+  };
+}
+
 export function resolveGoogleAuthUrlPath(input: {
   builderPreview: boolean;
   currentOrigin: string;
@@ -615,6 +640,14 @@ function googleSvg(): React.ReactNode {
   );
 }
 
+function chatgptSvg(): React.ReactNode {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+    </svg>
+  );
+}
+
 function headingKeys(view: AuthView): { heading: string; subtitle: string } {
   if (view === "login") {
     return { heading: "welcomeBackTitle", subtitle: "signInSubtitle" };
@@ -684,6 +717,8 @@ export function AuthPage(props: AuthPageProps) {
     githubUrl,
     appName,
     showGoogle,
+    showChatgpt = false,
+    chatgptClientId,
     organizationSsoEnabled = false,
     googleViaIdentitySso = false,
     signupLegalNotice,
@@ -729,10 +764,11 @@ export function AuthPage(props: AuthPageProps) {
   }, [builderSignupEnabled, trackingApp]);
   const [localePreference, setLocalePreference] = React.useState("system");
   const [locale, setLocale] = React.useState(defaultLocale);
-  const [browserLocationReady, setBrowserLocationReady] = React.useState(false);
-  React.useEffect(() => setBrowserLocationReady(true), []);
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
   const [localeMenuOpen, setLocaleMenuOpen] = React.useState(false);
   const [view, setView] = React.useState<AuthView>(props.initialView);
+  const loginTabSelected = view === "login" || view === "forgot";
   const builderSignupExposure = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (
@@ -783,6 +819,7 @@ export function AuthPage(props: AuthPageProps) {
     );
   }, []);
   const [googleBusy, setGoogleBusy] = React.useState(false);
+  const [chatgptBusy, setChatgptBusy] = React.useState(false);
   const [magicLinkBusy, setMagicLinkBusy] = React.useState(false);
   const [ssoEmail, setSsoEmail] = React.useState("");
   const [ssoBusy, setSsoBusy] = React.useState(false);
@@ -836,7 +873,7 @@ export function AuthPage(props: AuthPageProps) {
     [apiPath],
   );
   const journey = React.useCallback((): SignInJourney => {
-    if (typeof window === "undefined" || !browserLocationReady) {
+    if (typeof window === "undefined" || !mounted) {
       return signInJourney({
         at: initialResumeHref ?? `${runtimeAppBasePath}/`,
         basePath: runtimeAppBasePath,
@@ -853,7 +890,7 @@ export function AuthPage(props: AuthPageProps) {
       basePath: runtimeAppBasePath,
       homePath,
     });
-  }, [browserLocationReady, homePath, initialResumeHref, runtimeAppBasePath]);
+  }, [mounted, homePath, initialResumeHref, runtimeAppBasePath]);
   const resumeHref = React.useCallback(() => journey().resumeHref, [journey]);
   const identityLoginHref = React.useMemo(
     () =>
@@ -1808,6 +1845,70 @@ export function AuthPage(props: AuthPageProps) {
     workspaceGatewayReturnOrigin,
   ]);
 
+  React.useEffect(() => {
+    if (!showChatgpt || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("chatgpt_error") === "1" && params.get("error")) {
+      setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+    }
+  }, [setNotice, showChatgpt, t]);
+
+  const startChatgpt = React.useCallback(async () => {
+    if (!showChatgpt || chatgptBusy || !builderSignup) return;
+    setChatgptBusy(true);
+    setNotice("chatgpt", null);
+    try {
+      window.sessionStorage.setItem("__an_signin", "1");
+    } catch {
+      // coercion-ok: analytics session storage is optional.
+    }
+    const target = resumeHref();
+    const oauthTarget = oauthReturnTarget(
+      identityBootstrapHref(target),
+      workspaceGatewayReturnOrigin,
+    );
+    try {
+      const res = await fetch(
+        apiPath("/_agent-native/auth/ba/sign-in/social"),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(
+            buildChatGptSignInRequestBody(oauthTarget, window.location.href),
+          ),
+        },
+      );
+      if (!res.ok) {
+        setChatgptBusy(false);
+        setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+        return;
+      }
+      const data = (await res.json()) as {
+        url?: unknown;
+      } | null;
+      if (typeof data?.url !== "string" || !data.url) {
+        setChatgptBusy(false);
+        setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+        return;
+      }
+      window.location.assign(data.url);
+    } catch {
+      setChatgptBusy(false);
+      setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+    }
+  }, [
+    apiPath,
+    builderSignup,
+    chatgptBusy,
+    identityBootstrapHref,
+    resumeHref,
+    setNotice,
+    showChatgpt,
+    t,
+    workspaceGatewayReturnOrigin,
+  ]);
+
   const handleLocalDev = React.useCallback(async () => {
     if (localDevBusy) return;
     setLocalDevBusy(true);
@@ -2493,7 +2594,10 @@ export function AuthPage(props: AuthPageProps) {
     : undefined;
   const marketingAppName =
     marketingCopy?.appName.replace(/^Agent-Native\s+/i, "") ?? "";
-  const marketingStatus = getAppStatus(trackingApp || marketingAppName);
+  const isSharedAccount = marketingCopy?.appName === "Agent-Native";
+  const marketingStatus = isSharedAccount
+    ? undefined
+    : getAppStatus(trackingApp || marketingAppName);
   const usesMarketingWelcome =
     !!marketingCopy &&
     (view === "signup" ||
@@ -2501,7 +2605,7 @@ export function AuthPage(props: AuthPageProps) {
       view === "magicLink" ||
       view === "googleOnly");
   const cardClassName = [
-    "card",
+    "hosted-sign-in-card",
     localDevAvailable ? "local-dev-available" : "",
     view === "verification" ? "verifying" : "",
     view === "magicLinkSent" ? "magic-link-complete" : "",
@@ -2589,81 +2693,88 @@ export function AuthPage(props: AuthPageProps) {
     <p className="legal-note">{builderLegalNote}</p>
   ) : null;
   const signupForm = (
-    <AuthForm
-      id="signup-form"
-      className={view === "signup" ? "active" : undefined}
-      onSubmit={handleSignup}
-      fields={[
-        {
-          id: "s-email",
-          label: t("email"),
-          labelProps: { "data-i18n": "email" },
-          inputProps: {
-            type: "email",
-            autoComplete: "email",
-            placeholder: t("emailPlaceholder"),
-            required: true,
-            value: signupEmail,
-            onChange: (event) => setSignupEmail(event.currentTarget.value),
+    <PreHydrationFieldset ready={mounted}>
+      <AuthForm
+        id="signup-form"
+        className={`auth-legacy-form ${view === "signup" ? "active" : ""}`}
+        onSubmit={(event) => void handleSignup(event)}
+        fields={[
+          {
+            id: "s-email",
+            label: t("email"),
+            labelProps: { "data-i18n": "email" },
+            inputProps: {
+              type: "email",
+              autoComplete: "email",
+              placeholder: t("emailPlaceholder"),
+              required: true,
+              value: signupEmail,
+              onChange: (event) => setSignupEmail(event.currentTarget.value),
+            },
           },
-        },
-        {
-          id: "s-pass",
-          label: t("password"),
-          labelProps: { "data-i18n": "password" },
-          inputProps: {
-            type: "password",
-            autoComplete: "new-password",
-            placeholder: t("passwordMinPlaceholder"),
-            "data-i18n-placeholder": "passwordMinPlaceholder",
-            required: true,
-            minLength: props.passwordMinLength,
-            maxLength: props.passwordMaxLength,
-            value: signupPassword,
-            onChange: (event) => setSignupPassword(event.currentTarget.value),
-            onInvalid: handlePasswordInvalid,
-            onInput: clearPasswordValidity,
+          {
+            id: "s-pass",
+            label: t("password"),
+            labelProps: { "data-i18n": "password" },
+            inputProps: {
+              type: "password",
+              autoComplete: "new-password",
+              placeholder: t("passwordMinPlaceholder"),
+              "data-i18n-placeholder": "passwordMinPlaceholder",
+              required: true,
+              minLength: props.passwordMinLength,
+              maxLength: props.passwordMaxLength,
+              value: signupPassword,
+              onChange: (event) => setSignupPassword(event.currentTarget.value),
+              onInvalid: handlePasswordInvalid,
+              onInput: clearPasswordValidity,
+            },
           },
-        },
-        {
-          id: "s-pass2",
-          label: t("confirmPassword"),
-          labelProps: { "data-i18n": "confirmPassword" },
-          inputProps: {
-            type: "password",
-            autoComplete: "new-password",
-            placeholder: t("confirmPasswordPlaceholder"),
-            "data-i18n-placeholder": "confirmPasswordPlaceholder",
-            required: true,
-            minLength: props.passwordMinLength,
-            maxLength: props.passwordMaxLength,
-            value: signupPasswordConfirmation,
-            onChange: (event) =>
-              setSignupPasswordConfirmation(event.currentTarget.value),
-            onInvalid: handlePasswordInvalid,
-            onInput: clearPasswordValidity,
+          {
+            id: "s-pass2",
+            label: t("confirmPassword"),
+            labelProps: { "data-i18n": "confirmPassword" },
+            inputProps: {
+              type: "password",
+              autoComplete: "new-password",
+              placeholder: t("confirmPasswordPlaceholder"),
+              "data-i18n-placeholder": "confirmPasswordPlaceholder",
+              required: true,
+              minLength: props.passwordMinLength,
+              maxLength: props.passwordMaxLength,
+              value: signupPasswordConfirmation,
+              onChange: (event) =>
+                setSignupPasswordConfirmation(event.currentTarget.value),
+              onInvalid: handlePasswordInvalid,
+              onInput: clearPasswordValidity,
+            },
           },
-        },
-      ]}
-      submitLabel={t("createAccount")}
-      submitProps={{
-        "data-i18n": "createAccount",
-        disabled: submitting === "signup" || !builderSignup,
-      }}
-      footer={
-        <>
-          {legalNote}
+        ]}
+        submitLabel={t("createAccount")}
+        submitProps={{
+          "data-i18n": "createAccount",
+          disabled: submitting === "signup" || !builderSignup,
+        }}
+        footer={
+          <>
+            {legalNote}
 
-          {localModeNote}
-        </>
-      }
-      messageId="s-msg"
-      messageClassName={`msg ${messages.signup ? `${messages.signup.kind} show` : ""}`}
-      message={messages.signup?.text}
-    />
+            {localModeNote}
+          </>
+        }
+        messageId="s-msg"
+        messageClassName={`msg ${messages.signup ? `${messages.signup.kind} show` : ""}`}
+        message={messages.signup?.text}
+      />
+    </PreHydrationFieldset>
   );
   const authCard = (
-    <div className={cardClassName}>
+    <SignInForm className={cardClassName}>
+      <AgentNativeIcon
+        className="hosted-sign-in-mark"
+        size={40}
+        aria-hidden="true"
+      />
       <h1
         id="heading"
         data-i18n={usesMarketingWelcome ? "welcomeToApp" : keys.heading}
@@ -2789,103 +2900,70 @@ export function AuthPage(props: AuthPageProps) {
             {t("googleNotConfigured")}
           </p>
         ) : null}
-        {showGoogle ? (
-          <div className="google-signin" id="google-signin">
-            <button
-              className={`btn-google ${view === "magicLink" && isValidEmail(magicLinkEmail) ? "magic-link-secondary" : ""}`}
-              id="google-btn"
-              type="button"
-              disabled={googleBusy || !builderSignup}
-              aria-busy={googleBusy}
-              onClick={() => void startGoogle()}
-            >
-              {googleBusy ? (
-                <IconLoader2 className="animate-spin" aria-hidden="true" />
-              ) : (
-                googleSvg()
-              )}
-              <span data-i18n="googleButton">{t("googleButton")}</span>
-            </button>
-            {notice("google")}
-            <p className="google-debug" id="google-debug" />
-          </div>
-        ) : null}
         {organizationSsoEnabled && !googleOnly ? (
           <form
             id="organization-sso-form"
-            className="sso-signin"
+            className="sso-signin auth-legacy-form"
             onSubmit={handleOrganizationSso}
           >
-            <label htmlFor="sso-email" data-i18n="email">
-              {t("email")}
-            </label>
-            <input
-              id="sso-email"
-              type="email"
-              autoComplete="email"
-              placeholder={t("ssoEmailPlaceholder")}
-              required
-              value={ssoEmail}
-              onChange={(event) => setSsoEmail(event.currentTarget.value)}
-            />
-            <button
-              type="submit"
-              id="organization-sso-submit"
-              disabled={!builderSignup || ssoBusy || !isValidEmail(ssoEmail)}
-              data-i18n="ssoButton"
-            >
-              {ssoBusy ? t("checking") : t("ssoButton")}
-            </button>
-            {notice("sso")}
+            <PreHydrationFieldset ready={mounted}>
+              <label htmlFor="sso-email" data-i18n="email">
+                {t("email")}
+              </label>
+              <input
+                id="sso-email"
+                type="email"
+                autoComplete="email"
+                placeholder={t("ssoEmailPlaceholder")}
+                required
+                value={ssoEmail}
+                onChange={(event) => setSsoEmail(event.currentTarget.value)}
+              />
+              <button
+                type="submit"
+                id="organization-sso-submit"
+                disabled={!builderSignup || ssoBusy || !isValidEmail(ssoEmail)}
+                data-i18n="ssoButton"
+              >
+                {ssoBusy ? t("checking") : t("ssoButton")}
+              </button>
+              {notice("sso")}
+            </PreHydrationFieldset>
           </form>
-        ) : null}
-        {!googleOnly && showGoogle ? (
-          <div className="divider" id="auth-divider" data-i18n="dividerOr">
-            {t("dividerOr")}
-          </div>
         ) : null}
         {!googleOnly && authMode === "magic-link" ? (
           <form
             id="magic-link-form"
-            className={`form ${view === "magicLink" ? "active" : ""}`}
+            className="form auth-fields"
+            hidden={view !== "magicLink"}
             onSubmit={handleMagicLink}
           >
-            <label htmlFor="m-email" data-i18n="email">
-              {t("email")}
-            </label>
-            <input
-              id="m-email"
-              type="email"
-              autoComplete="email"
-              placeholder={t("emailPlaceholder")}
-              required
-              value={magicLinkEmail}
-              onChange={(event) => setMagicLinkEmail(event.currentTarget.value)}
-            />
-            <button
-              type="submit"
-              id="magic-link-submit"
-              className="magic-link-submit"
-              disabled={
-                !builderSignup || magicLinkBusy || !isValidEmail(magicLinkEmail)
-              }
-              data-i18n="sendMagicLink"
-            >
-              {magicLinkBusy ? t("sending") : t("sendMagicLink")}
-            </button>
-            {notice("magic-link")}
-            <p className="auth-mode-switch">
-              <button
-                type="button"
-                className="link-button auth-mode-link"
-                id="use-password-link"
-                data-i18n="usePasswordInstead"
-                onClick={() => setView("login")}
+            <PreHydrationFieldset ready={mounted}>
+              <SignInFormField
+                label={t("email")}
+                id="m-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder={t("emailPlaceholder")}
+                required
+                value={magicLinkEmail}
+                onChange={(event) =>
+                  setMagicLinkEmail(event.currentTarget.value)
+                }
+              />
+              <Button
+                type="submit"
+                size="lg"
+                id="magic-link-submit"
+                loading={magicLinkBusy}
+                disabled={!builderSignup || !isValidEmail(magicLinkEmail)}
+                data-i18n="sendMagicLink"
               >
-                {t("usePasswordInstead")}
-              </button>
-            </p>
-            {legalNote}
+                {magicLinkBusy ? t("sending") : t("sendMagicLink")}
+              </Button>
+              {notice("magic-link")}
+            </PreHydrationFieldset>
           </form>
         ) : null}
         {authMode === "magic-link" ? (
@@ -2917,8 +2995,36 @@ export function AuthPage(props: AuthPageProps) {
         ) : null}
         {!googleOnly ? (
           <div
-            className="tabs"
+            className="auth-tabs"
             id="auth-tabs"
+            role="tablist"
+            onKeyDown={(event) => {
+              const tabs = Array.from(
+                event.currentTarget.querySelectorAll<HTMLButtonElement>(
+                  '[role="tab"]',
+                ),
+              );
+              const focused = tabs.findIndex((tab) => tab === event.target);
+              if (focused < 0) return;
+              let next: number;
+              switch (event.key) {
+                case "ArrowLeft":
+                case "ArrowRight":
+                  next = (focused + 1) % tabs.length;
+                  break;
+                case "Home":
+                  next = 0;
+                  break;
+                case "End":
+                  next = tabs.length - 1;
+                  break;
+                default:
+                  return;
+              }
+              event.preventDefault();
+              tabs[next]?.click();
+              tabs[next]?.focus();
+            }}
             hidden={
               view === "magicLink" ||
               view === "magicLinkSent" ||
@@ -2928,6 +3034,12 @@ export function AuthPage(props: AuthPageProps) {
             <button
               className={`tab ${view === "signup" ? "active" : ""}`}
               type="button"
+              id="auth-signup-tab"
+              disabled={!mounted}
+              role="tab"
+              aria-selected={view === "signup"}
+              aria-controls="auth-signup-panel"
+              tabIndex={view === "signup" ? 0 : -1}
               data-tab="signup"
               data-i18n="createAccount"
               onClick={() => {
@@ -2940,6 +3052,12 @@ export function AuthPage(props: AuthPageProps) {
             <button
               className={`tab ${view === "login" || view === "forgot" ? "active" : ""}`}
               type="button"
+              id="auth-login-tab"
+              disabled={!mounted}
+              role="tab"
+              aria-selected={loginTabSelected}
+              aria-controls={view === "forgot" ? "forgot-form" : "login-form"}
+              tabIndex={loginTabSelected ? 0 : -1}
               data-tab="login"
               data-i18n="signIn"
               onClick={() => {
@@ -2952,9 +3070,14 @@ export function AuthPage(props: AuthPageProps) {
           </div>
         ) : null}
         {!googleOnly ? (
-          signupForm
-        ) : builderLegalNote ? (
-          <p className="legal-note">{builderLegalNote}</p>
+          <div
+            id="auth-signup-panel"
+            role="tabpanel"
+            aria-labelledby="auth-signup-tab"
+            hidden={view !== "signup"}
+          >
+            {signupForm}
+          </div>
         ) : null}
         <div
           id="verification-step"
@@ -3035,113 +3158,174 @@ export function AuthPage(props: AuthPageProps) {
         </div>
         <form
           id="two-factor-form"
-          className={`form ${view === "twoFactor" ? "active" : ""}`}
+          className={`form auth-legacy-form ${view === "twoFactor" ? "active" : ""}`}
           onSubmit={handleTwoFactor}
         >
-          <label htmlFor="two-factor-code" data-i18n="twoFactorCodeLabel">
-            {t("twoFactorCodeLabel")}
-          </label>
-          <input
-            id="two-factor-code"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            pattern="[0-9]{6,8}"
-            maxLength={8}
-            placeholder={t("twoFactorCodePlaceholder")}
-            value={twoFactorCode}
-            onChange={(event) =>
-              setTwoFactorCode(event.currentTarget.value.replace(/\D/g, ""))
-            }
-            required
-          />
-          <button
-            type="submit"
-            data-i18n="twoFactorVerify"
-            disabled={submitting === "twoFactor"}
-          >
-            {submitting === "twoFactor"
-              ? t("twoFactorVerifying")
-              : t("twoFactorVerify")}
-          </button>
-          {notice("twoFactor")}
-          <button
-            type="button"
-            className="link-button"
-            data-i18n="twoFactorBack"
-            onClick={() => {
-              setTwoFactorCode("");
-              setNotice("twoFactor", null);
-              setView("login");
-            }}
-          >
-            {t("twoFactorBack")}
-          </button>
+          <PreHydrationFieldset ready={mounted}>
+            <label htmlFor="two-factor-code" data-i18n="twoFactorCodeLabel">
+              {t("twoFactorCodeLabel")}
+            </label>
+            <input
+              id="two-factor-code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6,8}"
+              maxLength={8}
+              placeholder={t("twoFactorCodePlaceholder")}
+              value={twoFactorCode}
+              onChange={(event) =>
+                setTwoFactorCode(event.currentTarget.value.replace(/\D/g, ""))
+              }
+              required
+            />
+            <button
+              type="submit"
+              data-i18n="twoFactorVerify"
+              disabled={submitting === "twoFactor"}
+            >
+              {submitting === "twoFactor"
+                ? t("twoFactorVerifying")
+                : t("twoFactorVerify")}
+            </button>
+            {notice("twoFactor")}
+            <button
+              type="button"
+              className="link-button"
+              data-i18n="twoFactorBack"
+              onClick={() => {
+                setTwoFactorCode("");
+                setNotice("twoFactor", null);
+                setView("login");
+              }}
+            >
+              {t("twoFactorBack")}
+            </button>
+          </PreHydrationFieldset>
         </form>
         <form
           id="login-form"
-          className={`form ${view === "login" ? "active" : ""}`}
+          role={googleOnly ? undefined : "tabpanel"}
+          aria-labelledby={googleOnly ? undefined : "auth-login-tab"}
+          hidden={view !== "login"}
+          className="form auth-fields"
           onSubmit={handleLogin}
         >
-          <label htmlFor="l-email" data-i18n="email">
-            {t("email")}
-          </label>
-          <input
-            id="l-email"
-            type="email"
-            autoComplete="email"
-            placeholder={t("emailPlaceholder")}
-            required
-            value={loginEmail}
-            onChange={(event) => setLoginEmail(event.currentTarget.value)}
-          />
-          <label htmlFor="l-pass" data-i18n="password">
-            {t("password")}
-          </label>
-          <input
-            id="l-pass"
-            type="password"
-            autoComplete="current-password"
-            placeholder={t("enterPasswordPlaceholder")}
-            data-i18n-placeholder="enterPasswordPlaceholder"
-            required
-            value={loginPassword}
-            onChange={(event) => setLoginPassword(event.currentTarget.value)}
-            onInvalid={handlePasswordInvalid}
-            onInput={clearPasswordValidity}
-          />
-          <button
-            type="submit"
-            data-i18n="signIn"
-            disabled={submitting === "login"}
-          >
-            {submitting === "login" ? t("signingIn") : t("signIn")}
-          </button>
-          {notice("login")}
-          <p
-            style={{
-              marginTop: "0.75rem",
-              fontSize: "0.75rem",
-              textAlign: "right",
-            }}
-          >
-            <button
-              type="button"
-              id="forgot-link"
-              className="link-button"
-              data-i18n="forgotPassword"
-              onClick={() => {
-                setForgotEmail(loginEmail);
-                setView("forgot");
-              }}
+          <PreHydrationFieldset ready={mounted}>
+            <SignInFormField
+              label={t("email")}
+              id="l-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder={t("emailPlaceholder")}
+              required
+              value={loginEmail}
+              onChange={(event) => setLoginEmail(event.currentTarget.value)}
+            />
+            <SignInFormField
+              label={t("password")}
+              id="l-pass"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              placeholder={t("enterPasswordPlaceholder")}
+              data-i18n-placeholder="enterPasswordPlaceholder"
+              required
+              value={loginPassword}
+              onChange={(event) => setLoginPassword(event.currentTarget.value)}
+              onInvalid={handlePasswordInvalid}
+              onInput={clearPasswordValidity}
+            />
+            <Button
+              type="submit"
+              size="lg"
+              data-i18n="signIn"
+              loading={submitting === "login"}
             >
-              {t("forgotPassword")}
-            </button>
-          </p>
-          {authMode === "magic-link" ? (
+              {submitting === "login" ? t("signingIn") : t("signIn")}
+            </Button>
+            {notice("login")}
             <p
               style={{
-                marginTop: "0.5rem",
+                marginTop: "0.75rem",
+                fontSize: "0.75rem",
+                textAlign: "right",
+              }}
+            >
+              <button
+                type="button"
+                id="forgot-link"
+                className="link-button"
+                data-i18n="forgotPassword"
+                onClick={() => {
+                  setForgotEmail(loginEmail);
+                  setView("forgot");
+                }}
+              >
+                {t("forgotPassword")}
+              </button>
+            </p>
+            {authMode === "magic-link" ? (
+              <p
+                style={{
+                  marginTop: "0.5rem",
+                  fontSize: "0.75rem",
+                  textAlign: "center",
+                }}
+              >
+                <button
+                  type="button"
+                  className="link-button"
+                  id="back-to-magic-link"
+                  data-i18n="backToMagicLink"
+                  onClick={() => setView("magicLink")}
+                >
+                  {t("backToMagicLink")}
+                </button>
+              </p>
+            ) : null}
+            {view === "login" && showGoogle && builderLegalNote ? (
+              <p className="legal-note">{builderLegalNote}</p>
+            ) : null}
+          </PreHydrationFieldset>
+        </form>
+        <form
+          id="forgot-form"
+          role={googleOnly ? undefined : "tabpanel"}
+          aria-labelledby={googleOnly ? undefined : "auth-login-tab"}
+          hidden={view !== "forgot"}
+          className={`form auth-legacy-form ${view === "forgot" ? "active" : ""}`}
+          onSubmit={handleForgot}
+        >
+          <PreHydrationFieldset ready={mounted}>
+            <label htmlFor="f-email" data-i18n="email">
+              {t("email")}
+            </label>
+            <input
+              id="f-email"
+              type="email"
+              autoComplete="email"
+              placeholder={t("emailPlaceholder")}
+              required
+              value={forgotEmail}
+              onChange={(event) => setForgotEmail(event.currentTarget.value)}
+            />
+            <button
+              type="submit"
+              data-i18n="sendResetLink"
+              disabled={forgotSent || submitting === "forgot"}
+            >
+              {forgotSent
+                ? t("sent")
+                : submitting === "forgot"
+                  ? t("sending")
+                  : t("sendResetLink")}
+            </button>
+            {notice("forgot")}
+            <p
+              style={{
+                marginTop: "0.75rem",
                 fontSize: "0.75rem",
                 textAlign: "center",
               }}
@@ -3149,67 +3333,90 @@ export function AuthPage(props: AuthPageProps) {
               <button
                 type="button"
                 className="link-button"
-                id="back-to-magic-link"
-                data-i18n="backToMagicLink"
-                onClick={() => setView("magicLink")}
+                id="back-to-login"
+                data-i18n="backToSignIn"
+                onClick={() => setView("login")}
               >
-                {t("backToMagicLink")}
+                {t("backToSignIn")}
               </button>
             </p>
-          ) : null}
-          {view === "login" && showGoogle && builderLegalNote ? (
-            <p className="legal-note">{builderLegalNote}</p>
-          ) : null}
+          </PreHydrationFieldset>
         </form>
-        <form
-          id="forgot-form"
-          className={`form ${view === "forgot" ? "active" : ""}`}
-          onSubmit={handleForgot}
-        >
-          <label htmlFor="f-email" data-i18n="email">
-            {t("email")}
-          </label>
-          <input
-            id="f-email"
-            type="email"
-            autoComplete="email"
-            placeholder={t("emailPlaceholder")}
-            required
-            value={forgotEmail}
-            onChange={(event) => setForgotEmail(event.currentTarget.value)}
-          />
-          <button
-            type="submit"
-            data-i18n="sendResetLink"
-            disabled={forgotSent || submitting === "forgot"}
-          >
-            {forgotSent
-              ? t("sent")
-              : submitting === "forgot"
-                ? t("sending")
-                : t("sendResetLink")}
-          </button>
-          {notice("forgot")}
-          <p
-            style={{
-              marginTop: "0.75rem",
-              fontSize: "0.75rem",
-              textAlign: "center",
-            }}
-          >
-            <button
-              type="button"
-              className="link-button"
-              id="back-to-login"
-              data-i18n="backToSignIn"
-              onClick={() => setView("login")}
+        {!googleOnly &&
+        (showGoogle || showChatgpt) &&
+        view !== "verification" &&
+        view !== "magicLinkSent" ? (
+          <SignInFormDivider id="auth-divider" data-i18n="dividerOr">
+            {t("dividerOr")}
+          </SignInFormDivider>
+        ) : null}
+        {showGoogle ? (
+          <div className="google-signin" id="google-signin">
+            <SignInFormProvider
+              id="google-btn"
+              disabled={!builderSignup || !mounted}
+              loading={googleBusy}
+              aria-busy={googleBusy}
+              data-i18n="googleButton"
+              onClick={() => void startGoogle()}
             >
-              {t("backToSignIn")}
-            </button>
-          </p>
-        </form>
+              {googleSvg()}
+              {t("googleButton")}
+            </SignInFormProvider>
+            {notice("google")}
+            <p className="google-debug" id="google-debug" />
+          </div>
+        ) : null}
+        {!googleOnly && showChatgpt ? (
+          <div className="chatgpt-signin" id="chatgpt-signin">
+            <SignInFormProvider
+              id="chatgpt-btn"
+              disabled={!builderSignup || !mounted}
+              loading={chatgptBusy}
+              aria-busy={chatgptBusy}
+              data-i18n="chatgptButton"
+              data-oai-siwc-button=""
+              data-oai-siwc-button-client={chatgptClientId || undefined}
+              onClick={() => void startChatgpt()}
+            >
+              {chatgptSvg()}
+              {t("chatgptButton")}
+            </SignInFormProvider>
+            {notice("chatgpt")}
+          </div>
+        ) : null}
+        {googleOnly && builderLegalNote ? (
+          <p className="legal-note">{builderLegalNote}</p>
+        ) : null}
+        {view === "magicLink" ? (
+          <>
+            <p className="auth-mode-switch">
+              <button
+                type="button"
+                className="link-button auth-mode-link"
+                id="use-password-link"
+                disabled={!mounted}
+                data-i18n="usePasswordInstead"
+                onClick={() => setView("login")}
+              >
+                {t("usePasswordInstead")}
+              </button>
+            </p>
+            {legalNote}
+          </>
+        ) : null}
+        {mounted &&
+        !builderSignup &&
+        (view === "signup" || view === "magicLink" || view === "googleOnly") ? (
+          <LoadingScreen
+            className="hosted-sign-in-pending"
+            label={t("checking")}
+          >
+            <AgentNativeIcon />
+          </LoadingScreen>
+        ) : null}
       </div>
-    </div>
+    </SignInForm>
   );
   const marketingContent = marketingCopy ? (
     <div className="marketing-content">
@@ -3229,11 +3436,15 @@ export function AuthPage(props: AuthPageProps) {
           />
         </picture>
         <span className="app-name-label">{marketingAppName}</span>
-        <span className="app-status-badge">{marketingStatus}</span>
+        {marketingStatus === "alpha" ? (
+          <span className="app-status-badge">{marketingStatus}</span>
+        ) : null}
       </h2>
       <div className="marketing-copy">
         <p className="auth-marketing-headline" data-marketing-field="headline">
-          {marketingCopy.authHeadline ?? marketingCopy.tagline}
+          {isSharedAccount
+            ? t("sharedAccountHeadline")
+            : (marketingCopy.authHeadline ?? marketingCopy.tagline)}
         </p>
         {(marketingCopy.authDescription ?? marketingCopy.description) ||
         marketingCopy.learnMoreUrl ? (
@@ -3371,10 +3582,11 @@ export function AuthPage(props: AuthPageProps) {
   );
   return (
     <div
-      className="auth-page"
+      className="auth-page hosted-sign-in"
+      data-app-theme="baseline"
       data-auth-marketing={marketingCopy && !initialPrompt ? "true" : undefined}
     >
-      <WaveBackground className="auth-wave-background" />
+      <GridBackdrop pattern="grid" />
       <div className="auth-page-content">
         {localePicker}
         {initialPrompt ? (

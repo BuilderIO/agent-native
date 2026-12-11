@@ -113,13 +113,22 @@ export const MixedSelection: Story = {
   render: function Example(args) {
     const [pressed, setPressed] = useState<boolean | "mixed">("mixed");
     return (
-      <Toggle
-        {...args}
-        aria-label="Bold"
-        aria-pressed={pressed}
-        pressed={pressed === true}
-        onPressedChange={setPressed}
-      />
+      <div className="flex items-center gap-3">
+        <Toggle
+          {...args}
+          aria-label="Bold"
+          aria-pressed={pressed}
+          pressed={pressed === true}
+          onPressedChange={setPressed}
+        />
+        <span className="text-xs text-fg-muted">
+          {pressed === "mixed"
+            ? "Mixed formatting"
+            : pressed
+              ? "Bold"
+              : "Regular"}
+        </span>
+      </div>
     );
   },
   play: async ({ canvas, userEvent }) => {

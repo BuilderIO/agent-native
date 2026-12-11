@@ -16,6 +16,10 @@ import {
   isRejectedRequestErrorCode,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "../agent/engine/error-detail.js";
+import {
+  PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE,
+  WRITE_TOOL_OUTCOME_UNKNOWN_ERROR_CODE,
+} from "../agent/run-errors.js";
 import { commercialSurfacesHidden } from "./app-config.js";
 import {
   RUN_FAILED_MESSAGE,
@@ -86,11 +90,15 @@ const CREDITS_LIMIT_REACHED_MESSAGE = "You've reached your AI credits limit.";
 const ATTACHMENT_PASSWORD_PROTECTED_MESSAGE =
   "This PDF is password-protected, so it can't be read. Remove the password protection or paste the relevant text, then retry.";
 const INVALID_ATTACHMENT_MESSAGE =
+  "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.";
+const LEGACY_INVALID_ATTACHMENT_MESSAGE =
   "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.";
 const MALFORMED_REQUEST_ATTACHMENT_MESSAGE =
   "The model rejected an attached file, so this message was never sent. Remove the attachment and retry — a PDF, a plain-text file, or a JPEG, PNG, GIF, or WebP image is read directly; other formats have to be uploaded and linked instead.";
 const MALFORMED_REQUEST_MESSAGE =
   "The model provider rejected this request as malformed, so it was not retried. Retry, or start a new chat if it keeps happening.";
+const REQUEST_NOT_READ_MESSAGE =
+  "The model could not read this request because it was too large or complex, for example too many tools, so it was not retried. Start a new chat or pick a different model.";
 export const CHAT_REQUEST_TOO_LARGE_MESSAGE =
   "This request exceeded the server's size limit (HTTP 413). Start a new chat or remove large attachments or references, then retry.";
 export const CHAT_CAPABILITY_UNAVAILABLE_MESSAGE =
@@ -161,6 +169,10 @@ type ErrorTranslate = (
 
 const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
   [
+    PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE,
+    "agentChat.errorMessages.writeOutcomeUnknown",
+  ],
+  [
     CREDITS_LIMIT_REACHED_MESSAGE,
     "agentChat.errorMessages.creditsLimitReached",
   ],
@@ -169,6 +181,10 @@ const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
     "agentChat.errorMessages.attachmentPasswordProtected",
   ],
   [INVALID_ATTACHMENT_MESSAGE, "agentChat.errorMessages.invalidAttachment"],
+  [
+    LEGACY_INVALID_ATTACHMENT_MESSAGE,
+    "agentChat.errorMessages.invalidAttachment",
+  ],
   [CHAT_REQUEST_TOO_LARGE_MESSAGE, "agentChat.errorMessages.requestTooLarge"],
   [
     CHAT_CAPABILITY_UNAVAILABLE_MESSAGE,
@@ -263,6 +279,7 @@ const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
     "agentChat.errorMessages.malformedRequestAttachment",
   ],
   [MALFORMED_REQUEST_MESSAGE, "agentChat.errorMessages.malformedRequest"],
+  [REQUEST_NOT_READ_MESSAGE, "agentChat.errorMessages.requestNotRead"],
   [RUN_INTERRUPTED_MESSAGE, "agentChat.errorMessages.runInterrupted"],
   [RUN_FAILED_MESSAGE, "agentChat.errorMessages.runFailed"],
   [RUN_UNVERIFIED_MESSAGE, "agentChat.errorMessages.runUnverified"],
@@ -315,8 +332,12 @@ function normalizeErrorCode(errorCode?: string): string {
     .toLowerCase();
 }
 
+const GATEWAY_OWN_LIMIT_PATTERN =
+  /gateway request cap|concurrent gateway requests/i;
+
 function isProviderRateLimit(text: string, errorCode?: string): boolean {
   const code = normalizeErrorCode(errorCode);
+  if (GATEWAY_OWN_LIMIT_PATTERN.test(text)) return false;
   return (
     code === "provider_rate_limited" ||
     code === "http_429" ||
@@ -340,7 +361,9 @@ function parseProviderErrorPayload(
   raw: string,
 ): ParsedProviderErrorPayload | null {
   try {
-    const parsed: unknown = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(
+      raw.replace(/^(?:Error:\s*)?(?:HTTP\s+)?[45]\d{2}\s+(?=\{)/i, ""),
+    );
     if (!parsed || typeof parsed !== "object") return null;
     const record = parsed as Record<string, unknown>;
     const error = record.error;
@@ -443,6 +466,15 @@ export function normalizeChatError(
   const providerPayload = looksHtml ? null : parseProviderErrorPayload(text);
   const code = normalizeErrorCode(errorCode ?? providerPayload?.errorCode);
   const credential = chatCredentialState(text, code);
+
+  if (code === WRITE_TOOL_OUTCOME_UNKNOWN_ERROR_CODE) {
+    return {
+      message: PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE,
+      ...(text !== PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE
+        ? { details: text }
+        : {}),
+    };
+  }
   const rejectedRequest = isRejectedRequestErrorCode(code);
 
   if (credential?.kind === "exhausted") {
@@ -516,7 +548,10 @@ export function normalizeChatError(
     };
   }
 
-  if (isProviderRateLimit(text, code)) {
+  if (
+    isProviderRateLimit(text, code) ||
+    providerPayload?.errorCode === "overloaded_error"
+  ) {
     return {
       message:
         providerMessage ??
@@ -560,6 +595,10 @@ export function normalizeChatError(
     };
   }
 
+  if (code === "request_not_read") {
+    return { message: REQUEST_NOT_READ_MESSAGE, details: text };
+  }
+
   if (rejectedRequest && !isContextOverflowMessage(text)) {
     return {
       message: ATTACHMENT_REJECTION_PATTERN.test(text)
@@ -576,6 +615,8 @@ export function normalizeChatError(
       details: text,
     };
   }
+
+  if (providerMessage) return { message: providerMessage, details: text };
 
   if (looksHtml) {
     return {

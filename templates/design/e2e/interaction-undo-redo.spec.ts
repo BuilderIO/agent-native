@@ -376,12 +376,7 @@ test("renaming a layer then one undo restores its previous name", async ({
       "data-agent-native-layer-name"
     ];
 
-  await layers
-    .filter({ hasText: "Box B" })
-    .first()
-    .locator("[data-layer-row-button]")
-    .first()
-    .dblclick();
+  await layers.filter({ hasText: "Box B" }).first().dblclick();
   const input = page.locator('input[aria-label="Rename layer"]');
   await input.fill("Renamed Box");
   await input.press("Enter");

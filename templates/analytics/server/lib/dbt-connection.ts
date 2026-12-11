@@ -18,6 +18,17 @@ export function hasDbtTokenRef(connection: {
   );
 }
 
+export function safeDbtMessage(value: unknown): string {
+  return (typeof value === "string" ? value : "")
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted email]")
+    .replace(
+      /\b(?:bearer|api[_ -]?key|secret|password|token)\s*[:=]\s*\S+/gi,
+      "[redacted credential]",
+    )
+    .replace(/https?:\/\/\S+/gi, "[redacted URL]")
+    .slice(0, 600);
+}
+
 const DBT_HOST_SUFFIXES = ["dbt.com", "getdbt.com"] as const;
 
 export type DbtConnectionCheck<T> =

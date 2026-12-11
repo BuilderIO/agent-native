@@ -12,10 +12,14 @@ import {
   RadioCardsItem,
 } from "@agent-native/toolkit/ui/base-ui/radio-cards";
 
-<RadioCards aria-label="Plan" defaultValue="starter">
-  <RadioCardsItem value="starter">Starter · 1 workspace</RadioCardsItem>
-  <RadioCardsItem value="team">Team · shared workspaces</RadioCardsItem>
-</RadioCards>;
+export function Example() {
+  return (
+    <RadioCards aria-label="Plan" defaultValue="starter">
+      <RadioCardsItem value="starter">Starter · 1 workspace</RadioCardsItem>
+      <RadioCardsItem value="team">Team · shared workspaces</RadioCardsItem>
+    </RadioCards>
+  );
+}
 ```
 
 [Radix Themes design reference](https://www.radix-ui.com/themes/docs/components/radio-cards)

@@ -1,4 +1,5 @@
 // oracle-change: diagnostics now live in ActionError.cause; message is catalog copy.
+import i18next from "i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const analyticsMocks = vi.hoisted(() => ({
@@ -12,6 +13,7 @@ const sessionMocks = vi.hoisted(() => ({
 vi.mock("./use-session.js", () => sessionMocks);
 
 import {
+  ActionCircuitOpenError,
   recordActionFailure,
   resetActionFailureCircuits,
 } from "./action-failure-circuit.js";
@@ -104,6 +106,45 @@ describe("serializeActionQueryParams", () => {
 });
 
 describe("callAction", () => {
+  it("sends a large write without encoding its body to check keepalive", async () => {
+    const content = "x".repeat(700 * 1024);
+    const body = JSON.stringify({ content });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+    const encode = vi.spyOn(TextEncoder.prototype, "encode");
+
+    await expect(callAction("update-file", { content })).resolves.toEqual({
+      ok: true,
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/_agent-native/actions/update-file",
+      expect.objectContaining({ body, keepalive: undefined }),
+    );
+    expect(encode).not.toHaveBeenCalledWith(body);
+  });
+
+  it.each([
+    ["small", "😀", true],
+    ["over budget in UTF-8", "界".repeat(32 * 1024), undefined],
+  ])(
+    "uses the byte budget for a %s Unicode write",
+    async (_label, content, keepalive) => {
+      const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(callAction("update-file", { content })).resolves.toEqual({
+        ok: true,
+      });
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/_agent-native/actions/update-file",
+        expect.objectContaining({
+          body: JSON.stringify({ content }),
+          keepalive,
+        }),
+      );
+    },
+  );
+
   it("does not commit a response whose signal was aborted while its body was reading", async () => {
     let resolveBody!: (body: string) => void;
     const body = new Promise<string>((resolve) => {
@@ -241,6 +282,30 @@ describe("callAction", () => {
     });
     expect(replace).toHaveBeenCalledWith(
       "https://content.example/page/one?__an_build=server-build",
+    );
+  });
+
+  it("sends the browser's locale with an action call", async () => {
+    vi.stubGlobal("navigator", { languages: ["fr", "en-US"] });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await callAction("list-files", {}, { method: "GET" });
+
+    expect(fetchMock.mock.calls[0]?.[1]?.headers).toMatchObject({
+      "x-user-locale": "fr-FR",
+    });
+  });
+
+  it("sends no locale header when the browser reports no language", async () => {
+    vi.stubGlobal("navigator", { languages: [] });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await callAction("list-files", {}, { method: "GET" });
+
+    expect(fetchMock.mock.calls[0]?.[1]?.headers).not.toHaveProperty(
+      "x-user-locale",
     );
   });
 
@@ -1506,11 +1571,32 @@ describe("tryCallActionKeepalive", () => {
 });
 
 describe("actionErrorMessage", () => {
-  it("returns catalog text while preserving the diagnostic cause", async () => {
+  async function catalogInstance(codes: Record<string, string>) {
+    const instance = i18next.createInstance();
+    await instance.init({
+      lng: "en",
+      initAsync: false,
+      resources: {
+        en: { translation: { actionErrors: { failed: "Generic.", codes } } },
+      },
+    });
+    return instance;
+  }
+
+  const unmarkedActionHeaders = {
+    "Content-Type": "application/json",
+    "X-Agent-Native-Request-Id": "req_action",
+  };
+  const actionServerHeaders = {
+    ...unmarkedActionHeaders,
+    "X-Agent-Native-Action-Message": "1",
+  };
+
+  it("returns authored 4xx text while preserving the diagnostic cause", async () => {
     vi.stubGlobal("fetch", async () =>
       jsonResponse(
         { error: "No such meeting", errorCode: "not_found" },
-        { status: 404 },
+        { status: 404, headers: actionServerHeaders },
       ),
     );
 
@@ -1520,11 +1606,185 @@ describe("actionErrorMessage", () => {
       "Action get-meeting failed: No such meeting",
     );
     expect(error.message).toBe("Something went wrong. Try again.");
-    expect(actionErrorMessage(error)).toBeUndefined();
+    expect(actionErrorMessage(error)).toBe("No such meeting");
     expect(error.errorCode).toBe("not_found");
   });
 
-  it("returns catalog text when nothing authored a message", async () => {
+  it("returns the authored text of a 4xx refusal", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error)).toBe(
+      "A room with that name already exists.",
+    );
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+    expect(error.message).toBe("Something went wrong. Try again.");
+  });
+
+  it.each([403, 405])(
+    "returns marked %i text without an error code or request ID",
+    async (status) => {
+      vi.stubGlobal("fetch", async () =>
+        jsonResponse(
+          { error: "No access to this resource." },
+          { status, headers: { "X-Agent-Native-Action-Message": "1" } },
+        ),
+      );
+
+      const error = await callAction("get-meeting").catch((err) => err);
+
+      expect(actionErrorMessage(error, "fallback")).toBe(
+        "No access to this resource.",
+      );
+    },
+  );
+
+  it("prefers trusted authored 4xx text over a mapped catalog message", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(error.catalogMessage).toBe("Name unavailable.");
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+  });
+
+  it("returns the catalog message for an unmarked 4xx with a request id", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(error.cause.actionMessage).toBeUndefined();
+    expect(actionErrorMessage(error, "fallback")).toBe("Name unavailable.");
+  });
+
+  it("falls back for an unmarked 4xx refusal with no catalog entry", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { error: "Rejected by upstream", errorCode: "upstream_rejected" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("returns the authored 4xx text through a circuit-open error", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const last: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+    const error = new ActionCircuitOpenError(last);
+
+    expect(error.actionMessage).toBe("Name unavailable.");
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+    expect(actionErrorMessage(error)).toBe(
+      "A room with that name already exists.",
+    );
+  });
+
+  it("falls back through a circuit-open error wrapping an unmarked 4xx with no catalog entry", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { error: "Rejected by upstream", errorCode: "upstream_rejected" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const last: any = await callAction("create-room").catch((err) => err);
+    const error = new ActionCircuitOpenError(last);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("falls back for an unexpected server failure", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "Internal server error",
+          errorCode: "action_execution_failed",
+        },
+        { status: 500, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error)).toBeUndefined();
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+  });
+
+  it("withholds a framework-style 4xx body that is not an action refusal", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { statusCode: 400, message: "Invalid payload for upstream route" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("returns undefined for a non-JSON proxy error", async () => {
     vi.stubGlobal(
       "fetch",
       async () =>
@@ -1540,7 +1800,7 @@ describe("actionErrorMessage", () => {
     expect(error.status).toBe(502);
   });
 
-  it("returns catalog text for a network failure and undefined for a non-error value", async () => {
+  it("returns undefined for a network failure and a non-error value", async () => {
     vi.stubGlobal("fetch", async () => {
       throw new TypeError("Failed to fetch");
     });

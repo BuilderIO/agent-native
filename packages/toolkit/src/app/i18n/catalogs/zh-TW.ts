@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理員可以邀請其他人。請向管理員尋求邀請協助，或請管理員也將你設為管理員。",
+  "settingsOrg.onlyAdminsCanInvite": "僅管理員可以邀請成員",
+  "settingsOrg.invitationPolicyInvalid":
+    "已儲存的邀請設定無效，因此只有管理員可以邀請。請選擇一個設定來修復。",
   "settingsApiKeys.approvedOrigins": "已核准的來源",
   "settingsApiKeys.originsHint":
     "每行填寫一個確切的 HTTPS 來源。留空會封鎖轉送。允許本機 HTTP。",
@@ -28,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "無法載入內容脈絡。",
   "composer.contextLinkRequired": "請輸入連結。",
   "composer.submitFailed": "無法提交。請重試。",
+  "composer.buildingDesignChanges": "正在建置設計變更",
+  "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "訊息已送出，但仍有附件。請先移除附件再傳送下一則訊息。",
   "composer.addContext": "新增上下文",
@@ -66,6 +71,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出時限",
   "agent.failureReason.response": "沒有可用的結果",
   "agent.closed": "已關閉",
+  "approvals.noApprovals": "無需核准",
+  "approvals.noApprovalsDescription":
+    "在此應用程式的聊天中，以及你從外部連接的代理中，不經詢問即可執行動作。已鎖定的動作仍會詢問；若動作要求，外部代理仍需經過審查頁面。",
+  "approvals.actionsTitle": "可能詢問的動作",
+  "approvals.actionsDescription":
+    "選擇哪些動作在此應用程式的聊天中執行前詢問。你從外部連接的代理（例如 Claude Code）仍會詢問，除非已開啟「無需核准」。",
+  "approvals.ask": "詢問",
+  "approvals.dontAsk": "不詢問",
+  "approvals.someCalls": "部分呼叫時詢問",
+  "approvals.locked": "已鎖定",
+  "approvals.lockedReason":
+    "此應用程式不允許關閉此項。每當此動作需要核准時都會詢問。",
+  "approvals.coveredByNoApprovals": "「無需核准」開啟期間不詢問。",
+  "approvals.saveError": "無法儲存此選擇。請再試一次。",
+  "approvals.loadError": "無法載入動作。",
+  "approvals.retry": "重試",
+  "approvals.empty": "此應用程式中沒有需要核准的動作。",
+  "approvals.askLabel": "執行 {{action}} 前詢問",
   "approval.alwaysAllow": "一律允許",
   "approval.alwaysAllowHint": "核准並一律允許這個完全相同的命令",
   "approval.alwaysAllowAction": "一律允許此動作",
@@ -131,6 +154,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "摘要尚未顯示。你可以重試，但代理程式可能仍在處理。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主機上設定社群登入",
+  "onboarding.authSocialSignInDescription":
+    "為 Google 登入設定 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或設定 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。為 GitHub 登入設定 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "選擇你的角色",
   "onboarding.customizeRole": "讓我們為你客製化。",
   "onboarding.roleQuestion": "哪一項最符合你的角色？",
@@ -233,6 +259,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免費）或設定自己的相容 S3 物件儲存空間。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自訂金鑰",
+  "onboarding.fileStorage.setUp": "設定儲存空間",
   "onboarding.fileStorage.customDescription":
     "設定具有穩定公開 URL 的相容 S3 儲存桶。",
   "onboarding.capability.voiceInput.label": "語音輸入",
@@ -276,6 +303,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "代理",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "無法傳送到聊天。請再試一次。",
+  "agentPanel.hostChatDraft": "此聊天無法保留草稿。請在聊天中輸入你的請求。",
+  "agentPanel.hostChatAttachments": "此聊天無法接收這些附件。",
+  "agentPanel.hostChatTextOnly": "僅傳送了文字。此聊天無法接收附件。",
   "agentPanel.uiMode": "介面",
   "agentPanel.keyScope": "金鑰範圍",
   "agentPanel.personalKeyScope": "個人",
@@ -574,6 +605,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已連線的代理",
   "mentions.sections.files": "檔案",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 關閉",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ 標記",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "輸入以搜尋...",
   "pastedText.characters": "{{formattedCount}} 個字元",
@@ -675,6 +709,8 @@ const messages: ToolkitAgentChatTranslation = {
     "工具結構描述無效，因此模型在要求開始前便拒絕了要求。您可以略過無效工具並重試要求。",
   "errorMessages.malformedRequest":
     "模型供應商認為此要求格式有誤而予以拒絕，因此未重試。請重試，若問題持續發生，請開始新的對話。",
+  "errorMessages.requestNotRead":
+    "此要求過大或過於複雜（例如工具過多），模型無法讀取，因此未重試。請開始新的對話或選擇其他模型。",
   "errorMessages.requestTooLarge":
     "此要求超過伺服器大小限制（HTTP 413）。請開始新的聊天，或移除較大的附件或參照後再試一次。",
   "errorMessages.capabilityUnavailable": "目前無法傳送你的訊息。請稍後再試。",
@@ -682,6 +718,8 @@ const messages: ToolkitAgentChatTranslation = {
     "此應用程式目前無法安全地重試已儲存的提示。請先更新應用程式，再試一次。",
   "errorMessages.runInterrupted": "代理在完成前停止了。",
   "errorMessages.runFailed": "代理執行失敗。",
+  "errorMessages.writeOutcomeUnknown":
+    "由於先前的嘗試可能已經儲存了變更，而我無法確認結果，因此我在再次執行寫入操作前停止了。請先檢查已儲存的內容，再重試。",
   "errorMessages.runUnverified":
     "此對話已無法追蹤代理，它可能仍在執行。請重新載入以查看進度。",
   "errorMessages.runSignedOut":
@@ -689,7 +727,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "模型拒絕了一個附加檔案，因此這則訊息並未送出。請移除附件後重試：PDF、純文字檔案以及 JPEG、PNG、GIF、WebP 圖片可直接讀取；其他格式需要先上傳再以連結引用。",
   "errorMessages.invalidAttachment":
-    "模型供應商因附件格式或大小不受支援而拒絕了該附件。圖片請匯出為較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的檔案格式，或貼上相關文字，然後重新附加。",
+    "模型供應商無法讀取此附件。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
   "errorMessages.noProviderConnected":
     "尚未連線 LLM 供應商。開啟設定 > 代理 > AI 供應商，然後連線 Builder.io 或新增供應商金鑰。",
   "errorMessages.openBuilderSpaceSettings": "開啟 Builder 空間設定",
@@ -1196,7 +1234,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "複製失敗",
   "recovery.continueUnavailable": "此執行已無法繼續。傳送訊息以繼續。",
   "errorMessages.invalidAttachmentNamed":
-    "模型供應商拒絕了 {{name}}，因為其格式或大小不受支援。圖片請匯出為較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字後重試。",
+    "模型供應商無法讀取 {{name}}。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
   "recovery.resendVerificationEmail": "重新傳送應用程式帳戶驗證郵件",
   "recovery.sendingVerificationEmail": "正在傳送...",
   "recovery.verificationEmailRequested":
@@ -1217,6 +1255,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在建立分支...",
   "recovery.newChatHint":
     "如果重試後仍出現相同錯誤，請開始新的聊天工作階段，並從已完成的變更繼續。",
+  "recovery.peerEndpointBlocked": "與其他代理的連線遭到封鎖",
+  "recovery.peerEndpointBlockedHint":
+    "網路原則封鎖了為其他代理設定的位址。工作區管理員可以檢查此連線。",
+  "recovery.timeoutHistory": "逾時記錄",
   "recovery.backgroundTimeout":
     "上一次代理背景執行在完成前達到時間限制。部分工作已保留；請繼續或重試以從這裡接續。",
   "recovery.noProgress":
@@ -2059,6 +2101,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.languageAndRegion": "語言和地區",
   "settingsShell.account.languageDescription": "套用至您的所有裝置。",
   "settingsShell.account.appearance": "外觀",
+  "settingsShell.account.theme": "主題",
+  "settingsShell.account.themeSystem": "跟隨系統",
+  "settingsShell.account.themeLight": "淺色",
+  "settingsShell.account.themeDark": "深色",
   "settingsShell.account.themeFamily": "主題樣式",
   "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
   "settingsShell.account.themeFamilyOriginal": "原始應用程式配色",
@@ -2604,6 +2650,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "開啟設定選單",
   "settingsShell.page.apiKeys": "API 金鑰",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "核准",
   "settingsShell.page.apps": "應用程式",
   "settingsShell.page.audit": "稽核記錄",
   "settingsShell.page.auth": "驗證",
@@ -2980,6 +3027,43 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptReconnect": "重新連線",
   "settingsModel.chatgptSelectAccount": "ChatGPT 帳戶",
   "settingsModel.chatgptUsageLimit": "已達到您的 ChatGPT 方案使用上限。",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "在留言中標記 Claude Code 和 Codex。它們透過 T3 Code 在你的電腦上、以你自己的方案執行。",
+  "settingsModel.t3CodeConnect": "連線",
+  "settingsModel.t3CodeReadOnly": "唯讀",
+  "settingsModel.t3CodeCanStart": "可以開始對話串",
+  "settingsModel.t3CodeReadOnlyHint":
+    "唯讀無法開始對話串。請重新連線並選擇 Supervised 或更高等級，你的代理程式才能回覆。",
+  "settingsModel.t3CodeNoAgents": "T3 Code 中沒有登入 Claude Code 或 Codex。",
+  "settingsModel.t3CodeSignInAgain": "T3 會在 {{date}} 要求你重新登入。",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code 已結束這次登入。重新連線後即可再次標記你的代理程式。",
+  "settingsModel.t3CodeUnreachable":
+    "無法連上 T3 Code。請確認它正在執行，且這台電腦已開啟 T3 Connect。",
+  "settingsModel.t3CodeDialogTitle": "連線 T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "你的標記會傳到你電腦上的 T3 Code。你的 Claude Code 和 Codex 登入資訊留在那裡，這個應用程式永遠看不到。",
+  "settingsModel.t3CodeDialogStep1":
+    "在執行代理的電腦上，開啟 T3 Code 的 Settings › Sharing & access，選擇 Use in another app (MCP)，再選 Something else…，然後複製網址。",
+  "settingsModel.t3CodeDialogStep2":
+    "貼到這裡。必須開啟 T3 Connect，這個應用程式才能連到你的電腦。",
+  "settingsModel.t3CodeAddressLabel": "T3 Code 的 MCP 網址",
+  "settingsModel.t3CodeAccessHint":
+    "接下來 T3 Code 會詢問這個應用程式可以做什麼。請選擇 Supervised 或更高等級，你的代理程式才能回覆。",
+  "settingsModel.t3CodeContinue": "繼續前往 T3 Code",
+  "settingsModel.t3CodeChecking": "檢查中…",
+  "settingsModel.t3CodeAddressHttp":
+    "請使用 T3 Connect 提供的 https 位址。一般 http 位址無法完成登入。",
+  "settingsModel.t3CodeAddressInvalid":
+    "這不是網址。請在 T3 Code 中用 Copy MCP URL 複製。",
+  "settingsModel.t3CodeAddressNotMcp":
+    "位址應以 /mcp 結尾。請在 T3 Code 中用 Copy MCP URL 複製。",
+  "settingsModel.t3CodeAddressUnreachable":
+    "無法透過該位址連上 T3 Code。請在 T3 Code 中為這台電腦開啟 T3 Connect，並使用 Copy MCP URL 提供的位址。",
+  "settingsModel.t3CodeDisconnectTitle": "要中斷 T3 Code 的連線嗎？",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code 和 Codex 會從你的 @ 選單移除，並請 T3 Code 結束這次登入。你可以隨時重新連線。",
   "settingsModel.checkAgain": "重新檢查",
   "settingsModel.checkedJustNow": "剛剛已檢查。",
   "settingsModel.checkedOn": "已於 {{date}} 檢查。",
@@ -3230,6 +3314,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpApps.openInNewTab": "在新分頁中開啟",
   "mcpApps.initFailed": "無法初始化 MCP 應用。",
   "mcpApps.readOnly": "此已儲存的 MCP 應用為唯讀。",
+  "markdown.opensInNewTab": "(在新分頁中開啟)",
   "iframeEmbed.blocked": "內嵌已遭封鎖",
   "iframeEmbed.missingSrc": "缺少來源",
   "iframeEmbed.crossOrigin": "不允許跨來源 URL",
@@ -3239,6 +3324,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "顯示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再顯示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "呼叫 {{agent}}",
+  "toolCells.notRun": "未執行",
   "toolCells.timedOut": "已逾時",
   "toolCells.exitCode": "結束代碼 {{code}}",
   "toolCells.copyOutput": "複製輸出",
@@ -3376,8 +3463,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用預設模型",
   "composer.modelDescription.claude-opus-5-5":
     "最強的 Claude 模型，適合複雜工作",
-  "composer.modelDescription.gpt-6-1-sol": "最強的 GPT 模型，適合複雜推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最強的 GPT 模型，適合複雜推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最強的 Gemini 模型，適合複雜工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度與能力均衡，適合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3386,7 +3473,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，適合快速任務",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，適合日常任務",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，適合日常任務",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3683,6 +3770,90 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "你的檢視",
   "filters.views.team": "與所有人共用的檢視",
   "filters.views.menu": "{{name}} 的選項",
+  "filters.menu.title": "篩選",
+  "filters.menu.where": "條件",
+  "filters.menu.either": "任一",
+  "filters.menu.both": "兩者都",
+  "filters.menu.allOf": "全部",
+  "filters.menu.wholeGroup": "套用至整個群組",
+  "filters.menu.everyLine": "套用至每一行",
+  "filters.menu.joinLabel": "{{line}} 前的「{{word}}」。變更",
+  "filters.menu.theGroup": "該群組",
+  "filters.menu.nowWord": "現在為「{{word}}」",
+  "filters.menu.nowWordWhole": "現在為「{{word}}」，{{scope}}",
+  "filters.menu.boxEither": "群組：符合任一條件即可",
+  "filters.menu.boxAll": "群組：每一行都必須符合",
+  "filters.menu.addFilter": "新增篩選條件",
+  "filters.menu.addGroup": "新增群組",
+  "filters.menu.addToGroup": "新增至群組",
+  "filters.menu.already": "{{field}} 已是篩選條件",
+  "filters.menu.closeLine": "關閉此篩選條件",
+  "filters.menu.removeLine": "移除篩選條件：{{line}}",
+  "filters.menu.removed": "已移除 {{line}}",
+  "filters.menu.cleared": "已清除篩選條件",
+  "filters.menu.moreFor": "{{line}} 的更多操作",
+  "filters.menu.moreForGroup": "此群組的更多操作",
+  "filters.menu.turnIntoGroup": "轉為群組",
+  "filters.menu.groupWith": "將 {{line}} 與以下項目分組",
+  "filters.menu.takeOut": "移出群組",
+  "filters.menu.takenOut": "已移出群組",
+  "filters.menu.ungroup": "取消群組",
+  "filters.menu.ungrouped": "已取消群組",
+  "filters.menu.removeGroup": "移除群組",
+  "filters.menu.duplicated": "已建立副本",
+  "filters.menu.dragHandle": "拖曳 {{line}}",
+  "filters.menu.dragStart": "已拿起 {{line}}",
+  "filters.menu.dragOver": "{{line}}：{{place}}",
+  "filters.menu.dragBefore": "在 {{line}} 之前",
+  "filters.menu.dragEndOfList": "在最後",
+  "filters.menu.dragEndOfGroup": "在群組的最後",
+  "filters.menu.dragEnd": "已放下 {{line}}",
+  "filters.menu.dragCancel": "已將 {{line}} 放回原處",
+  "filters.menu.cantMoveThere": "群組最多只能有兩層，所以不能放到那裡",
+  "filters.menu.clear": "清除篩選器",
+  "filters.menu.remove": "移除",
+  "filters.menu.duplicate": "建立副本",
+  "filters.menu.none": "沒有篩選條件。",
+  "settingsShell.appGroup.connectToYourAgent": "連線到你的代理程式",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "顯示一鍵提示詞，以便從 Claude、ChatGPT、Codex、Cursor 或 CLI 代理程式開啟並操作此應用程式。",
+  "settingsShell.appGroup.googleBrokerRevoke": "撤銷",
+  "settingsShell.appGroup.googleBrokerAccount": "選擇 Google 帳戶",
+  "settingsShell.appGroup.googleBrokerAllow": "允許列出 ID",
+  "settingsShell.appGroup.googleBroker": "跨應用程式存取 Google",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "允許已獲核准的應用程式透過 Dispatch 使用 Google 服務。",
+  "settingsShell.appGroup.googleSuiteConnect": "只需連結一次 Google",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "連結 Gmail 或日曆時會同時要求兩項權限，同一個 Google 帳號即可在郵件與日曆中使用，無需再次登入。",
+  "googleServices.ready": "已就緒",
+  "googleServices.allow": "允許",
+  "googleServices.reconnect": "重新連線",
+  "googleServices.retry": "重試",
+  "googleServices.loadFailed": "無法檢查 Google 存取權。",
+  "connectAgent.pillLabel": "連線你的所有代理程式",
+  "connectAgent.copiedLabel": "已複製提示詞",
+  "connectAgent.copyFailed": "無法複製提示詞",
+  "connectAgent.menuItem": "連線到你的代理程式",
+  "connectAgent.copiedToast":
+    "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
+  "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
+  "approvalsTab.askBeforeRowChanges": "代理程式變更資料列前先詢問",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理程式在變更集合中的資料列之前會先詢問你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「無需核准」已開啟，因此代理程式不會詢問。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部標為已讀",
+  "notifications.empty": "尚無通知。",
+  "notifications.browserPrompt": "有新通知時顯示系統提醒。",
+  "notifications.enableBrowser": "啟用",
+  "notifications.dismiss": "關閉通知",
+  "notifications.unread_one": "{{count}} 則未讀",
+  "notifications.unread_other": "{{count}} 則未讀",
+  "notifications.severity.info": "資訊",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "嚴重",
 };
 
 export default messages;

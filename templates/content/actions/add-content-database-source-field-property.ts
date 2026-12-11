@@ -346,6 +346,7 @@ export default defineAction({
       .optional()
       .describe("Stable source field key for stale field ID fallback"),
   }),
+  mcpTool: "search",
   run: async (
     args: AddContentDatabaseSourceFieldPropertyRequest,
   ): Promise<ContentDatabaseSourceFieldPropertyResponse> => {

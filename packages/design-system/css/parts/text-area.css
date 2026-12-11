@@ -21,7 +21,7 @@
     --control-line-height: var(--control-line-height-3);
     --_height: var(--control-height-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
     --_padding-y: calc((var(--_height) - var(--control-line-height)) / 2);
 
     display: block;
@@ -54,7 +54,6 @@
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
     --_padding-y: var(--space-1);
-    --_radius: var(--radius-2);
   }
 
   .text-area[data-resize="none"] {
@@ -72,8 +71,9 @@
   /* ---- variants ---- */
 
   .text-area[data-variant="surface"] {
-    background-color: var(--fill-field);
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+    background-color: var(--text-area-background, var(--fill-field));
+    box-shadow: inset 0 0 0 var(--text-area-outline-width, 1px)
+      var(--text-area-outline-color, var(--line-strong));
     color: var(--fg-default);
   }
 
@@ -99,7 +99,7 @@
 
   .text-area:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
-    outline-offset: var(--focus-ring-offset);
+    outline-offset: -1px;
   }
 
   /* ---- invalid and disabled ---- */

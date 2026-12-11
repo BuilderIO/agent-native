@@ -1,5 +1,93 @@
 # @agent-native/agentkit
 
+## 0.241.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.239.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.238.0
+
+### Patch Changes
+
+- 36f3c53: Add shared conversation and composer parts for AgentKit. Keep guided answers readable after submission, distinguish failed and skipped work, and wrap long structured answers on narrow screens.
+- Release all public npm packages with a patch version bump.
+- 76b2b6b: Keep one hidden context block when a host and the composer both attach context, so the markup no longer shows up in chat titles or reaches the model as message text.
+
+## 0.237.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.237.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.237.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.236.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.235.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+
+## 0.235.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.234.0
+
+### Patch Changes
+
+- e466d90: Keep a chat alive when it reconnects after its run moved on: the client and event stream now skip events from a run other than the subscribed one, and reconnecting from a sequence the server already pruned resumes from the earliest retained event instead of failing with `run_stream_failed`.
+- Release all public npm packages with a patch version bump.
+
+## 0.233.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.232.0
 
 ### Patch Changes

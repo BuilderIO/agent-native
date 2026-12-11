@@ -88,6 +88,9 @@ vi.mock("../../../chat/index.js", () => ({
     </button>
   ),
 }));
+vi.mock("@agent-native/core/client/mcp-connect-identity", () => ({
+  useMcpConnectIdentity: () => ({ status: "loading" }),
+}));
 vi.mock("../../../resources/McpAccessSettings.js", () => ({
   McpHostMark: () => <span />,
   McpAccessSettings: ({
@@ -841,7 +844,11 @@ describe("app group pages", () => {
       );
       expect(mcp?.getAttribute("data-guide")).toBeNull();
       expect(header).toBeNull();
-      act(() => container.querySelector<HTMLButtonElement>("button")?.click());
+      // oracle-change: the agent connect pill no longer renders on the MCP server page
+      expect(
+        container.querySelector("[data-connect-to-your-agent-pill]"),
+      ).toBeNull();
+      act(() => mcp?.querySelector("button")?.click());
       expect(navigate).toHaveBeenCalledWith("mcp", "cursor");
     });
 

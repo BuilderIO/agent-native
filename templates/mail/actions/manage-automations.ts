@@ -1,4 +1,8 @@
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import {
   ACTION_CHAT_UI_RECORD_CHANGE_RENDERER,
   normalizeActionChangeResult,
@@ -43,7 +47,9 @@ function actionsForAgentMode(
   existingActions: readonly AutomationAction[] = [],
 ): AutomationAction[] {
   if (mode === "tag" && !tagName?.trim()) {
-    throw new Error("--tagName is required for tag mode");
+    fail("--tagName is required for tag mode", {
+      errorCode: "action_invalid_parameters",
+    });
   }
   return aiFilterRuleActionsForMode(
     mode === "filter" ? "filtered" : mode,
@@ -53,7 +59,7 @@ function actionsForAgentMode(
 }
 
 function ruleNameForMode(mode: AgentRuleMode, sentence: string): string {
-  const prefix = mode === "filter" ? "spam" : mode;
+  const prefix = mode === "filter" ? "spam" : mode === "tag" ? "label" : mode;
   return `AI ${prefix}: ${sentence.slice(0, 72)}`;
 }
 
@@ -277,13 +283,16 @@ export const createManageEmailRulesAction = (agentTool: boolean) =>
           let actions: AutomationAction[];
           if (args.mode) {
             if (!condition)
-              throw new Error("--sentence is required for a rule");
+              fail("--sentence is required for a rule", {
+                errorCode: "action_invalid_parameters",
+              });
             actions = actionsForAgentMode(args.mode, args.tagName);
             name ??= ruleNameForMode(args.mode, condition);
           } else {
             if (!name || !condition || !args.actions) {
-              throw new Error(
+              fail(
                 "--name, --condition, and --actions are required for create",
+                { errorCode: "action_invalid_parameters" },
               );
             }
             actions = actionsInput.parse(args.actions);
@@ -311,7 +320,10 @@ export const createManageEmailRulesAction = (agentTool: boolean) =>
         }
 
         case "update": {
-          if (!args.id) throw new Error("--id is required for update");
+          if (!args.id)
+            fail("--id is required for update", {
+              errorCode: "action_invalid_parameters",
+            });
 
           const existing = (await listAutomationRules(ownerEmail)).find(
             (rule) => rule.id === args.id,
@@ -327,7 +339,10 @@ export const createManageEmailRulesAction = (agentTool: boolean) =>
           if (args.mode !== undefined) {
             const sentence =
               args.sentence ?? args.condition ?? existing?.condition;
-            if (!sentence) throw new Error("--sentence is required for a rule");
+            if (!sentence)
+              fail("--sentence is required for a rule", {
+                errorCode: "action_invalid_parameters",
+              });
             const tagName =
               args.tagName ??
               (existing ? aiFilterRuleLabelName(existing) : undefined);
@@ -366,7 +381,10 @@ export const createManageEmailRulesAction = (agentTool: boolean) =>
         }
 
         case "delete": {
-          if (!args.id) throw new Error("--id is required for delete");
+          if (!args.id)
+            fail("--id is required for delete", {
+              errorCode: "action_invalid_parameters",
+            });
           const existing = (await listAutomationRules(ownerEmail)).find(
             (rule) => rule.id === args.id,
           );
@@ -380,7 +398,10 @@ export const createManageEmailRulesAction = (agentTool: boolean) =>
 
         case "enable":
         case "disable": {
-          if (!args.id) throw new Error(`--id is required for ${args.action}`);
+          if (!args.id)
+            fail(`--id is required for ${args.action}`, {
+              errorCode: "action_invalid_parameters",
+            });
           const existing = agentTool
             ? (await listAutomationRules(ownerEmail)).find(
                 (rule) => rule.id === args.id,

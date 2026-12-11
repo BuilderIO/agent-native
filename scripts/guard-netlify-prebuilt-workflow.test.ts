@@ -16,6 +16,7 @@ import {
   PRODUCTION_SITE_GROUP,
   validateGoogleCallbackVerificationWorkflow,
   validateNetlifyApiRateLimitHandling,
+  validateNetlifyPrPreviewSweep,
   validateNetlifyPrPreviewWorkflow,
   validatePublishedCachePurgeCondition,
   validateReusableCallerPermissions,
@@ -842,7 +843,7 @@ describe("Netlify PR preview workflow guard", () => {
       "netlify-pr-preview-43-authorized-content",
     );
     for (const change of [
-      { event_name: "pull_request_target" },
+      { event_name: "pull_request" },
       {
         event: {
           action: "edited",
@@ -905,8 +906,8 @@ describe("Netlify PR preview workflow guard", () => {
     assert.equal(previewJobs.fork, undefined);
     assert.equal(previewJobs.comment, undefined);
     assert.deepEqual(
-      (preview.on as Workflow).pull_request_target &&
-        ((preview.on as Workflow).pull_request_target as Workflow).types,
+      (preview.on as Workflow).pull_request &&
+        ((preview.on as Workflow).pull_request as Workflow).types,
       ["closed"],
     );
     assert.deepEqual(
@@ -1107,6 +1108,14 @@ describe("Netlify PR preview workflow guard", () => {
       ],
       ["created: `>=${recentSince}`,", ""],
       ["types: [closed]", "types: [opened]"],
+      [
+        "  pull_request:\n    branches: [main]",
+        "  pull_request_target:\n    branches: [main]",
+      ],
+      [
+        "  pull_request:\n    branches: [main]\n    types: [closed]",
+        "  pull_request:\n    branches: [main]\n    types: [closed]\n  pull_request_target:\n    types: [closed]",
+      ],
       [
         "      pull-requests: read\n    steps:\n      - name: Confirm the authorized PR head is still current",
         "      pull-requests: write\n    steps:\n      - name: Confirm the authorized PR head is still current",
@@ -3329,11 +3338,15 @@ describe("production Netlify site concurrency guard", () => {
     const runLiveCheck = async ({
       responses,
       compareStatus = "ahead",
+      compareError,
+      sourceExists = true,
       eventName = "push",
       failOnStale = true,
     }: {
       responses: Array<Error | { status: number; body?: unknown }>;
       compareStatus?: string;
+      compareError?: Error & { status?: number };
+      sourceExists?: boolean;
       eventName?: string;
       failOnStale?: boolean;
     }) => {
@@ -3341,8 +3354,10 @@ describe("production Netlify site concurrency guard", () => {
       const failures: string[] = [];
       const notices: string[] = [];
       const infos: string[] = [];
+      const warnings: string[] = [];
       const fetched: Array<{ url: string; authorization: string }> = [];
       const compared: unknown[] = [];
+      const readCommits: unknown[] = [];
       const fetch = async (
         url: string,
         init: { headers: Record<string, string> },
@@ -3366,7 +3381,17 @@ describe("production Netlify site concurrency guard", () => {
           repos: {
             compareCommits: async (args: unknown) => {
               compared.push(args);
+              if (compareError) throw compareError;
               return { data: { status: compareStatus } };
+            },
+            getCommit: async (args: unknown) => {
+              readCommits.push(args);
+              if (!sourceExists) {
+                throw Object.assign(new Error("No commit found"), {
+                  status: 422,
+                });
+              }
+              return { data: {} };
             },
           },
         },
@@ -3390,6 +3415,7 @@ describe("production Netlify site concurrency guard", () => {
           setFailed: (message: string) => failures.push(message),
           notice: (message: string) => notices.push(message),
           info: (message: string) => infos.push(message),
+          warning: (message: string) => warnings.push(message),
         },
         {
           env: {
@@ -3402,7 +3428,16 @@ describe("production Netlify site concurrency guard", () => {
         fetch,
         (resolve: () => void) => resolve(),
       );
-      return { outputs, failures, notices, infos, fetched, compared };
+      return {
+        outputs,
+        failures,
+        notices,
+        infos,
+        warnings,
+        fetched,
+        compared,
+        readCommits,
+      };
     };
     const liveDeploy = (title: string) => ({
       status: 200,
@@ -3479,6 +3514,38 @@ describe("production Netlify site concurrency guard", () => {
     });
     assert.equal(untitled.outputs.current, "true");
     assert.match(untitled.infos[0] ?? "", /names no source commit/);
+
+    const notFound = () =>
+      Object.assign(new Error("Not Found"), { status: 404 });
+    const unknownLiveCommit = await runLiveCheck({
+      responses: [liveDeploy(liveTitle)],
+      compareError: notFound(),
+    });
+    assert.equal(unknownLiveCommit.outputs.current, "true");
+    assert.deepEqual(unknownLiveCommit.failures, []);
+    assert.deepEqual(unknownLiveCommit.readCommits, [
+      { owner: "BuilderIO", repo: "agent-native", ref: "a".repeat(40) },
+    ]);
+    assert.deepEqual(unknownLiveCommit.warnings, [
+      `Live deploy deploy-1 names commit ${liveSource}, which GitHub can't find; nothing to regress against.`,
+    ]);
+    await assert.rejects(
+      runLiveCheck({
+        responses: [liveDeploy(liveTitle)],
+        compareError: notFound(),
+        sourceExists: false,
+      }),
+      /No commit found/,
+    );
+    await assert.rejects(
+      runLiveCheck({
+        responses: [liveDeploy(liveTitle)],
+        compareError: Object.assign(new Error("Server Error"), {
+          status: 500,
+        }),
+      }),
+      /Server Error/,
+    );
 
     const nothingLive = await runLiveCheck({
       responses: [{ status: 200, body: { published_deploy: null } }],
@@ -4327,7 +4394,7 @@ describe("production Netlify site concurrency guard", () => {
     const postWith = post!.with as Workflow;
     assert.equal(
       post!.uses,
-      "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+      "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
     );
     assert.equal(post!.if, "${{ steps.change.outputs.text != '' }}");
     assert.equal(postWith.token, "${{ secrets.QA_SLACK_BOT_TOKEN }}");
@@ -4627,6 +4694,39 @@ describe("production Netlify site concurrency guard", () => {
           "promote-netlify-deploy.yml promote job concurrency.queue must be max",
         ),
       ),
+    );
+  });
+});
+
+describe("Netlify PR preview sweep guard", () => {
+  it("requires a scheduled sweep of closed PRs' previews", () => {
+    const sweep = {
+      on: { schedule: [{ cron: "17 6 * * *" }], workflow_dispatch: null },
+      jobs: {
+        sweep: {
+          steps: [
+            {
+              run: "node --experimental-strip-types scripts/cleanup-netlify-pr-previews.ts --sweep-closed",
+            },
+          ],
+        },
+      },
+    };
+    assert.deepEqual(validateNetlifyPrPreviewSweep(sweep), []);
+    assert.equal(validateNetlifyPrPreviewSweep(undefined).length, 1);
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        on: { workflow_dispatch: null },
+      }).length,
+      1,
+    );
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        jobs: { sweep: { steps: [] } },
+      }).length,
+      1,
     );
   });
 });

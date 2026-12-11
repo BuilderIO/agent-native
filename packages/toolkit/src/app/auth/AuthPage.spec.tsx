@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   AuthPage,
+  buildChatGptSignInRequestBody,
   hasInvalidVerificationLinkInSearch,
   isAuthenticatedAuthSession,
   isConfirmedAnonymousAuthSession,
@@ -297,6 +298,21 @@ describe("AuthPage", () => {
     expect(html).not.toContain("data-agent-native-marketing-background");
   });
 
+  it("renders shared account branding without the host app's release badge", () => {
+    const props = propsFromHtml(
+      getOnboardingHtml({
+        authMode: "magic-link",
+        requestPath: "/dispatch/apps",
+        marketing: { appName: "Agent-Native", tagline: "" },
+      }),
+    );
+    const html = renderToString(<AuthPage {...props} trackingApp="dispatch" />);
+
+    expect(html).toContain("Welcome to Agent-Native");
+    expect(html).toContain("One account for your Agent-Native apps.");
+    expect(html).not.toContain('class="app-status-badge"');
+  });
+
   it("keeps the auth background empty in server HTML for login and signup", () => {
     const props = propsFromHtml(
       getOnboardingHtml({ requestHost: "slides.agent-native.com" }),
@@ -336,6 +352,57 @@ describe("AuthPage", () => {
     expect(html).toContain('id="magic-link-success"');
     expect(html).toContain('id="magic-link-success-email"');
     expect(html).toContain('id="use-password-link"');
+  });
+
+  it("renders every selector the live QA harness drives to sign in", async () => {
+    const { QA_SIGN_IN_PATH, QA_SIGN_IN_SELECTORS } =
+      await import("../../../../../e2e/labs/qa-sign-in-selectors.ts");
+    const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
+    const html = renderToString(<AuthPage {...props} />);
+
+    expect(QA_SIGN_IN_PATH).toBe("/sign-in");
+    for (const selector of Object.values(QA_SIGN_IN_SELECTORS)) {
+      expect(selector).toMatch(/^#[\w-]+$/);
+      expect(html).toContain(`id="${selector.slice(1)}"`);
+    }
+    expect(html).toMatch(
+      new RegExp(`<input[^>]*id="${QA_SIGN_IN_SELECTORS.email.slice(1)}"`),
+    );
+    expect(html).toMatch(
+      new RegExp(`<button[^>]*id="${QA_SIGN_IN_SELECTORS.submit.slice(1)}"`),
+    );
+  });
+
+  it("renders every sign-in form and tab disabled until the page hydrates", () => {
+    for (const authMode of ["magic-link", "password"] as const) {
+      const props = propsFromHtml(getOnboardingHtml({ authMode }));
+      const html = renderToString(<AuthPage {...props} />);
+      const disabledFieldset = '<fieldset[^>]*\\sdisabled=""[^>]*>';
+      const forms = [
+        ...html.matchAll(
+          new RegExp(
+            `(${disabledFieldset})?<form\\b[^>]*>(${disabledFieldset})?`,
+            "g",
+          ),
+        ),
+      ];
+
+      expect(forms.length).toBeGreaterThan(0);
+      for (const [, before, inside] of forms) {
+        expect(before || inside).toBeTruthy();
+      }
+    }
+
+    const html = renderToString(
+      <AuthPage
+        {...propsFromHtml(getOnboardingHtml({ authMode: "password" }))}
+      />,
+    );
+    for (const id of ["auth-signup-tab", "auth-login-tab"]) {
+      expect(html).toMatch(
+        new RegExp(`<button[^>]*id="${id}"[^>]*\\sdisabled=""`),
+      );
+    }
   });
 
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
@@ -433,5 +500,45 @@ describe("AuthPage", () => {
         runtimeAppBasePath: "/dispatch",
       }),
     ).toBe("/dispatch/_agent-native/google/auth-url");
+  });
+
+  it("renders the Sign in with ChatGPT button with OpenAI verification attributes when OPENAI_CLIENT_ID is set", () => {
+    const prevId = process.env.OPENAI_CLIENT_ID;
+    try {
+      delete process.env.OPENAI_CLIENT_ID;
+      const withoutChatgpt = getOnboardingHtml();
+      expect(propsFromHtml(withoutChatgpt).showChatgpt).toBe(false);
+      expect(withoutChatgpt).not.toContain('id="chatgpt-btn"');
+
+      process.env.OPENAI_CLIENT_ID = "oaiapp_test123";
+      const withChatgpt = getOnboardingHtml();
+      const props = propsFromHtml(withChatgpt);
+      expect(props.showChatgpt).toBe(true);
+      expect(props.chatgptClientId).toBe("oaiapp_test123");
+      expect(withChatgpt).toContain('id="chatgpt-btn"');
+      expect(withChatgpt).toContain("data-oai-siwc-button");
+      expect(withChatgpt).toContain(
+        'data-oai-siwc-button-client="oaiapp_test123"',
+      );
+      expect(withChatgpt).toContain("Continue with ChatGPT");
+
+      const googleOnlyHtml = getOnboardingHtml({ googleOnly: true });
+      expect(googleOnlyHtml).not.toContain('id="chatgpt-btn"');
+
+      expect(
+        buildChatGptSignInRequestBody(
+          "https://apps.agent-native.com/dispatch/",
+          "https://apps.agent-native.com/dispatch/login?c=abc&error=access_denied",
+        ),
+      ).toEqual({
+        provider: "chatgpt",
+        callbackURL: "https://apps.agent-native.com/dispatch/",
+        errorCallbackURL:
+          "https://apps.agent-native.com/dispatch/login?c=abc&chatgpt_error=1",
+      });
+    } finally {
+      if (prevId === undefined) delete process.env.OPENAI_CLIENT_ID;
+      else process.env.OPENAI_CLIENT_ID = prevId;
+    }
   });
 });

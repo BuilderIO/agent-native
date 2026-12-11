@@ -2,18 +2,59 @@ import { type BuiltinLocaleCode as LocaleCode } from "@agent-native/core/client/
 import { creativeContextMessagesByLocale } from "@agent-native/creative-context/messages";
 
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
+import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
+import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
+import { contentRulesMessagesByLocale } from "./content-rules-messages";
+import { databaseWebhookMessagesByLocale } from "./database-webhook-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
   discussionMessagesByLocale,
 } from "./discussion-messages";
+import { formCanvasMessagesByLocale } from "./form-canvas-messages";
+import { formInlineMessagesByLocale } from "./form-inline-messages";
+import { formShareMessagesByLocale } from "./form-share-messages";
 import { importMessagesByLocale } from "./import-messages";
+import { linkCardMessagesByLocale } from "./link-card-messages";
+import { pageCheckMessagesByLocale } from "./page-check-messages";
 import { trashMessagesByLocale } from "./trash-messages";
+import { trashRetentionMessagesByLocale } from "./trash-retention-messages";
 
 const databaseMessages = {
+  subItems: "Sub-items",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Add sub-item",
+  newSubItemTitle: "New sub-item title",
+  openSubItemsOf: "Show sub-items of {{title}}",
+  closeSubItemsOf: "Hide sub-items of {{title}}",
+  subItemsContextRow: "Shown because a sub-item matches",
+  failedToAddSubItem: "Couldn’t add the sub-item",
+  subItemAddedAtTopLevel: "The row was added, but not as a sub-item",
+  subItemLoop:
+    "A row can't be nested under itself or under one of its own sub-items.",
+  subItemOneParent: "A row can have only one parent.",
+  failedToTurnOnSubItems: "Couldn’t turn on sub-items",
+  searchForAParent: "Search for a parent",
+  removeParent: "Remove parent",
+  dependencies: "Dependencies",
+  dependenciesBlockedByColumnName: "Blocked by",
+  dependenciesBlockingColumnName: "Blocking",
+  dependencyLoop:
+    "A row can't be blocked by itself, or by a row it already blocks directly or through other rows.",
+  dependencyRowNotEditable:
+    "You can’t edit one of those rows, so its Blocked by can’t change.",
+  dependencyChanged: "Those rows changed while this was saving. Try again.",
+  failedToTurnOnDependencies: "Couldn’t turn on Dependencies",
+  turnOffDependenciesQuestion: "Turn off Dependencies?",
+  turnOffDependenciesDescription:
+    "This deletes the Blocked by and Blocking columns and every link in them. It can’t be undone.",
+  turnOff: "Turn off",
+  failedToTurnOffDependencies: "Couldn’t turn off Dependencies",
+  searchForABlocker: "Search for a row that blocks these",
+  clearBlockedBy: "Clear Blocked by",
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
@@ -115,31 +156,91 @@ const databaseMessages = {
   githubDetailFolder: "Folder",
   githubDetailBranch: "Branch",
   githubDetailVersion: "Version",
-  githubDetailUpdated: "Updated",
-  githubCheckForUpdates: "Check for updates",
+  sourceDetailUpdated: "Updated",
   githubOpenFolder: "Open in GitHub",
-  githubUnlinkFolder: "Unlink folder…",
   githubUnlinkTitle: "Unlink this GitHub folder?",
   githubUnlinkBodyOne:
     "The 1 page stays here and becomes a normal page you can edit. Changes on GitHub won’t come in anymore. To link this folder again later, you’ll use a new collection.",
   githubUnlinkBody:
     "The {{count}} pages stay here and become normal pages you can edit. Changes on GitHub won’t come in anymore. To link this folder again later, you’ll use a new collection.",
-  githubUnlink: "Unlink",
-  githubUnlinking: "Unlinking…",
-  githubUnlinkedToast:
+  sourceUnlinkConfirm: "Unlink",
+  sourceUnlinking: "Unlinking…",
+  sourceUnlinkedToast:
     "Unlinked. Your pages are kept and you can edit them now.",
-  githubUnlinkFailed: "Couldn’t unlink the folder",
+  sourceSyncNow: "Sync now",
+  sourceUnlink: "Unlink…",
+  sourceUnlinkFailed: "Couldn’t unlink",
+  sourceFromBuilderModel: "From the {{name}} model in Builder",
+  sourceDetailsFromBuilderModel: "Details from the {{name}} model in Builder",
+  sourceDetailsFromNotionDatabase:
+    "Details from the {{name}} database in Notion",
+  sourceDetailModel: "Model",
+  sourceDetailDatabase: "Database",
+  sourceUnlinkBuilderTitle: "Unlink this Builder model?",
+  sourceUnlinkBuilderBodyOne:
+    "The 1 page stays here and becomes a normal page you can edit. Changes in Builder won’t come in anymore.",
+  sourceUnlinkBuilderBody:
+    "The {{count}} pages stay here and become normal pages you can edit. Changes in Builder won’t come in anymore.",
+  sourceUnlinkNotionTitle: "Unlink this Notion database?",
+  sourceUnlinkNotionBodyOne:
+    "The 1 page stays here and stays yours to edit. Details from Notion won’t come in anymore.",
+  sourceUnlinkNotionBody:
+    "The {{count}} pages stay here and stay yours to edit. Details from Notion won’t come in anymore.",
+  sourceProblemNotion: "Couldn’t update from Notion.",
+  sourceProblemBuilder: "Couldn’t update from Builder.",
+  sourceShowingDetailsAsOf: "Showing details as of {{time}}.",
+  notionSyncedToast: "Updated from Notion.",
   githubFromFolder: "From the {{folder}} folder on GitHub",
   githubFromRepo: "From {{repo}} on GitHub",
-  githubUpdatedAgo: "Updated {{time}}",
-  githubJustNow: "just now",
-  githubNotUpdatedYet: "Not updated yet",
+  sourceUpdatedAgo: "Updated {{time}}",
+  sourceJustNow: "just now",
+  sourceNotUpdatedYet: "Not updated yet",
   githubEditOnGitHub: "Edit on GitHub",
-  githubDetails: "Details",
+  sourceDetails: "Details",
   githubNotShownOne: "1 file not shown",
   githubNotShown: "{{count}} files not shown",
   githubNotShownHeading: "Not shown",
-  githubShowingAsOf: "Showing pages as of {{time}}.",
+  sourceShowingPagesAsOf: "Showing pages as of {{time}}.",
+  sourcePanelFromGitHubFolder:
+    "Pages come from the {{folder}} folder in {{repo}}.",
+  sourcePanelFromGitHubRepo: "Pages come from {{repo}}.",
+  sourcePanelFromBuilderModel: "Pages come from the {{name}} model.",
+  sourcePanelDetailsFromBuilderModel:
+    "Details come from the {{name}} model, added to matching pages here.",
+  sourcePanelDetailsFromNotionDatabase:
+    "Details come from the {{name}} database, added to matching pages here.",
+  sourceUpToDate: "Up to date · checked {{time}}",
+  sourceNoDetailsChosen: "No details chosen yet.",
+  sourceLoadingPageContent: "Loading page content, {{done}} of {{total}}",
+  sourceEditingGitHub: "You can’t edit these pages here. Edit them on GitHub.",
+  sourceEditingNotion:
+    "You can’t edit Notion’s details here. Edit them in Notion.",
+  sourceEditingBuilderDetails:
+    "You can’t edit Builder’s details here. Edit them in Builder.",
+  sourceEditingBuilderReadOnly: "Edits here aren’t sent to Builder.",
+  sourceEditingBuilderStageOnly:
+    "Edits here are saved to Builder for review, not published.",
+  sourceEditingBuilderPublish: "Edits here change the live site after review.",
+  sourceNoChangesWaiting: "No changes waiting",
+  sourcePagesChangedOne: "1 page changed",
+  sourcePagesChanged: "{{count}} pages changed",
+  sourceChangesCheckFailed: "Couldn’t check for changes.",
+  sourceReviewAndSend: "Review and send",
+  sourceMore: "More",
+  sourceBuilderEditsHeading: "What happens to my edits",
+  sourceBuilderEditsDontSend: "Don’t send",
+  sourceBuilderEditsSaveForReview: "Save to Builder for review",
+  sourceBuilderEditsPublish: "Publish to the live site",
+  sourceBuilderPublishConfirmTitle: "Publish edits to the live site?",
+  sourceBuilderPublishConfirmBody:
+    "Edits you send from here after review will change the live site right away.",
+  sourceMatchedOn: "Pages are matched on {{field}}.",
+  sourceMatchedOnIgnoringCase:
+    "Pages are matched on {{field}}, ignoring capitals.",
+  sourceMatchedOnCustom: "Pages are matched on {{field}} with a custom rule.",
+  sourceUnlinkKeepsPages: "The pages stay here and become yours to edit.",
+  sourceUnlinkKeepsDetailPages: "The pages stay here and stay yours to edit.",
+  sourceChooseDetails: "Choose details",
   githubSyncingProgress: "Bringing in changes: {{done}} of {{total}} files",
   githubPicturesWaiting:
     "Some pictures won’t show until a workspace admin sets up file storage.",
@@ -203,7 +304,6 @@ const databaseMessages = {
   bestWhenSameKindAdditionalRows:
     "Best when this collection has the same kind of records and should appear as additional rows.",
   builderSpace: "Builder space",
-  connectNotionFirst: "Connect Notion first",
   connected: "Connected",
   builderBulkUpdateNotStaged: "Builder bulk update not staged",
   builderBulkUpdateStaged: "Builder bulk update staged",
@@ -265,14 +365,11 @@ const databaseMessages = {
   builderRowsFinishingUp: "Builder rows are finishing up.",
   builderRowsLoadingBackground:
     "Builder is still loading rows in the background.",
-  builderRowsLoadingHitSnag: "Builder row loading hit a snag.",
   checkingForMatchingFields: "Checking for matching fields...",
   checkingHowTheseRecordsMatch: "Checking how these records match...",
   chooseFields: "Choose fields",
   closeDatabaseSettings: "Close collection settings",
   closeSearch: "Close search",
-  databaseRowsAndLocalPropertiesWereKeptIntact:
-    "Collection rows and local properties were kept intact.",
   failedToAttachSource: "Failed to attach source",
   failedToCreateRow: "Failed to create row",
   pageCreatedCollectionRefreshFailed:
@@ -342,6 +439,7 @@ const databaseMessages = {
   newProperty: "New property",
   newViewName: "New view name",
   nextDatabasePage: "Next collection page",
+  previewPosition: "{{index}} of {{total}}",
   nextMonth: "Next month",
   nextTimelineRange: "Next timeline range",
   noRowsMatchThisView: "No rows match this view",
@@ -362,6 +460,25 @@ const databaseMessages = {
   rowOptions: "Row options",
   search: "Search",
   saveForEveryone: "Save for everyone",
+  notSaved: "Not saved",
+  notSavedNote: "Only you see these changes.",
+  resetToSavedView: "Reset to saved view",
+  savedForEveryone: "Saved for everyone",
+  undo: "Undo",
+  undoSaveSavedSince:
+    "Someone saved this view since, so it stays as they left it.",
+  sortedBy: "Sorted by",
+  sortDragHandle: "Drag {{sort}}",
+  removeSortLine: "Remove sort: {{sort}}",
+  filterShowingWhere: "Showing rows where",
+  filterRowShown: "{{count}} row shown",
+  filterRowsShown: "{{count}} rows shown",
+  filterNone: "No filters. Every row shows.",
+  filterAnd: "and",
+  filterNoRowsMatchSearch: "No rows in this view match “{{search}}”",
+  filterRowHiddenBy: "“{{row}}” does, but a filter hides it:",
+  filterAGroup: "a group of filters",
+  filterAndMore: "and {{count}} more",
   filterRows: "rows",
   searchBuilderModels: "Search Builder models",
   searchGroupProperties: "Search group properties",
@@ -371,8 +488,6 @@ const databaseMessages = {
   searchProperties: "Search properties",
   somethingWentWrong: "Something went wrong",
   sort: "Sort",
-  sourceDisconnected: "Source disconnected",
-  sourceWasNotDisconnected: "Source was not disconnected",
   sources: "Sources",
   table: "Table",
   tableColumnHandle: "Click or drag table column handle",
@@ -415,7 +530,6 @@ const databaseMessages = {
   checkingBuilderConnection: "Checking Builder connection",
   clear: "Clear",
   clearAll: "Clear all",
-  clearFilters: "Clear filters",
   clearSearchAndFilters: "Clear search and filters",
   clearSort: "Clear sort",
   clearSorts: "Clear sorts",
@@ -668,6 +782,8 @@ const databaseMessages = {
   currentBody: "Current body",
   proposedBody: "Proposed body",
   whereItWillGo: "Where it will go",
+  openFullScreen: "Open full screen",
+  closeFullScreen: "Close full screen",
   openAsFullPage: "Open as full page",
   pick: "& Pick",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -742,6 +858,70 @@ const databaseMessages = {
   needsAFreshReview: "Needs a fresh review",
   working: "Working…",
   ready: "Ready",
+  fillWithAi: "Fill with AI",
+  fillWithAiTitle: "Fill {{name}} with AI",
+  fillWithAiDescription:
+    "Each row gets its own AI run, which reads that row's page and writes only that row's cell.",
+  fillWithAiDescriptionOptions:
+    "Each row gets its own AI run, which reads that row's page and picks from this column's options.",
+  fillWithAiInstructionLabel: "What should go in each cell?",
+  fillWithAiInstructionPlaceholder:
+    "For example: a one-sentence description of the page for search results",
+  fillWithAiRewrite: "Also rewrite cells that have a value",
+  fillWithAiCount_zero: "Fills {{count}} empty cells in this view",
+  fillWithAiCount_one: "Fills {{count}} empty cell in this view",
+  fillWithAiCount_two: "Fills {{count}} empty cells in this view",
+  fillWithAiCount_few: "Fills {{count}} empty cells in this view",
+  fillWithAiCount_many: "Fills {{count}} empty cells in this view",
+  fillWithAiCount_other: "Fills {{count}} empty cells in this view",
+  fillWithAiRewriteCount_zero: "Fills {{count}} cells in this view",
+  fillWithAiRewriteCount_one: "Fills {{count}} cell in this view",
+  fillWithAiRewriteCount_two: "Fills {{count}} cells in this view",
+  fillWithAiRewriteCount_few: "Fills {{count}} cells in this view",
+  fillWithAiRewriteCount_many: "Fills {{count}} cells in this view",
+  fillWithAiRewriteCount_other: "Fills {{count}} cells in this view",
+  fillWithAiNothingEmpty: "Every cell in this view already has a value.",
+  fillWithAiNoRows: "There are no rows to fill in this view.",
+  fillWithAiTooMany:
+    "Fill with AI fills up to {{max}} cells at a time. Filter the view to fewer rows.",
+  fillWithAiLoadedOnly: "Only the rows loaded so far are included.",
+  fillWithAiAlreadyRunning: "This column is already filling.",
+  fillWithAiNeedsSetup: "Set up AI to fill cells.",
+  fillWithAiSetUp: "Set up AI",
+  fillWithAiStart: "Fill",
+  fillWithAiStartFailed: "Couldn't start the fill.",
+  fillProgress: "Filling {{done}} of {{total}}",
+  fillStopping: "Stopping…",
+  fillStop: "Stop",
+  fillStopLabel: "Stop filling {{name}}",
+  fillStopFailed: "Couldn't stop the fill.",
+  fillCellWaiting: "Waiting",
+  fillCellRunning: "Filling…",
+  fillCellFailed: "Couldn't fill",
+  fillTryAgain: "Try again",
+  fillRetryFailed: "Couldn't try again.",
+  fillOpenChat: "Open chat",
+  fillEditInChat: "Edit in chat",
+  fillStarted_zero: "Filling {{count}} cells in {{name}}.",
+  fillStarted_one: "Filling {{count}} cell in {{name}}.",
+  fillStarted_two: "Filling {{count}} cells in {{name}}.",
+  fillStarted_few: "Filling {{count}} cells in {{name}}.",
+  fillStarted_many: "Filling {{count}} cells in {{name}}.",
+  fillStarted_other: "Filling {{count}} cells in {{name}}.",
+  fillFinished: "Finished filling {{name}}.",
+  fillFinishedWithFailures_zero:
+    "Finished filling {{name}}. {{count}} cells couldn't be filled.",
+  fillFinishedWithFailures_one:
+    "Finished filling {{name}}. {{count}} cell couldn't be filled.",
+  fillFinishedWithFailures_two:
+    "Finished filling {{name}}. {{count}} cells couldn't be filled.",
+  fillFinishedWithFailures_few:
+    "Finished filling {{name}}. {{count}} cells couldn't be filled.",
+  fillFinishedWithFailures_many:
+    "Finished filling {{name}}. {{count}} cells couldn't be filled.",
+  fillFinishedWithFailures_other:
+    "Finished filling {{name}}. {{count}} cells couldn't be filled.",
+  fillStoppedAnnouncement: "Stopped filling {{name}}.",
 };
 
 const editorPropertiesMessages = {
@@ -831,6 +1011,8 @@ const editorPropertiesMessages = {
   noMatchingPropertyTypes: "No matching property types",
   typeChangeUnavailable:
     "Property type changes are unavailable to protect existing values.",
+  propertyChangedElsewhere:
+    "This property changed somewhere else, so your change wasn't saved. Its latest settings are showing now.",
   notMappedToBuilder: "Not mapped to Builder.",
   onlyBlocksPropertyWarning:
     "This is the only blocks property present in this object type. This will delete the main content (body) for all objects of this type.",
@@ -883,6 +1065,10 @@ const editorPropertiesMessages = {
   remove: "Remove",
   removeFileOrMedia: "Remove {{name}}",
   removeOption: "Remove option {{name}}",
+  optionInUse:
+    "{{name}} is still in use. Move its rows to another option and take it out of view filters, then remove it.",
+  optionKeptByRule:
+    "A rule depends on {{name}}, so it can't be removed until the rule changes.",
   removePerson: "Remove {{name}}",
   renameOption: "Rename option {{name}}",
   reorderOption: "Reorder option {{name}}",
@@ -976,6 +1162,9 @@ const editorMediaMessages = {
   imageUploadFailed: "Couldn’t upload this image",
   imageUploadsFailed: "{{failed}} of {{total}} image uploads failed.",
   imageView: "Image view",
+  imagePosition: "{{current}} of {{total}}",
+  nextImage: "Next image",
+  previousImage: "Previous image",
   keptYourAltText: "Kept your alt text.",
   link: "Link",
   loadingAssetsPicker: "Loading Assets picker",
@@ -1176,6 +1365,8 @@ const editorToolbarMessages = {
   pageBreadcrumb: "Page breadcrumb",
   pin: "Pin",
   unpin: "Unpin",
+  fullWidth: "Full width",
+  fullWidthUpdateFailed: "Couldn't change the page width.",
   printDialogOpened: "Print dialog opened",
   printDialogOpenedDescription: "Choose Save as PDF to finish the export.",
   pulledFromNotion: "Pulled from Notion.",
@@ -1213,6 +1404,7 @@ const editorToolbarMessages = {
 };
 
 const editorSlashMessages = {
+  ai: "AI",
   audio: "Audio",
   audioDescription: "Upload or embed audio",
   basicBlocks: "Basic blocks",
@@ -1229,9 +1421,17 @@ const editorSlashMessages = {
   fourColumns: "4 columns",
   codeBlock: "Code Block",
   codeBlockDescription: "Code snippet",
+  interactiveHtml: "Interactive HTML",
+  interactiveHtmlDescription: "HTML that runs on the page",
   collapsibleBlockDescription: "Collapsible block",
   database: "Collection",
   databaseDescription: "Inline collection in this page",
+  linkedView: "Linked view of collection",
+  linkedViewDescription: "Show an existing collection here with its own tabs",
+  linkedViewSearch: "Search collections…",
+  linkedViewLoading: "Loading collections…",
+  linkedViewLoadFailed: "Couldn't load collections",
+  linkedViewEmpty: "No collections found",
   collectionInline: "Collection — inline",
   collectionInlineDescription: "Add a collection inside this page",
   collectionFullPage: "Collection — full page",
@@ -1284,6 +1484,21 @@ const editorSlashMessages = {
   turnInto: "Turn into",
   video: "Video",
   videoDescription: "Upload or embed video",
+};
+
+const interactiveHtmlMessages = {
+  untitled: "Interactive HTML",
+  showSource: "Show source",
+  hideSource: "Hide source",
+  copyHtml: "Copy HTML",
+  copied: "HTML copied",
+  copyFailed: "Could not copy the HTML",
+  copyLink: "Copy link to this block",
+  fullScreen: "Full screen",
+  closeFullScreen: "Close full screen",
+  run: "Run",
+  runHint: "This block runs its own code in a sealed frame.",
+  runsOnPage: "Run on the page",
 };
 
 const mermaidMessages = {
@@ -1358,6 +1573,13 @@ const localFilesMessages = {
   lastSync: "Last sync",
   localFolders: "Folders",
   mainFolder: "Main folder",
+  localWorkingCopies: "Local working copies",
+  workingCopyAdded: "Added {{time}}",
+  workingCopyUnavailable: "Working copy no longer available",
+  workingCopyMediaUnavailable:
+    "Images and media can't be added to a working copy page.",
+  workingCopyLocalMediaHidden: "Local media isn't shown in a working copy.",
+  workingCopyBlockHidden: "This block isn't shown in a working copy.",
   metaTitle: "Local files - Content",
   noFoldersLinked: "No folders linked",
   previewReady: "Preview ready",
@@ -1498,6 +1720,15 @@ const enUS = {
     labCreativeContext: "Creative Context",
     labCreativeContextDescription:
       "Connect and reuse governed reference context in Content.",
+    labRules: "Rules",
+    labRulesDescription:
+      "Set a collection column automatically when a row is added or another column changes.",
+    labSubItems: "Sub-items",
+    labSubItemsDescription:
+      "Nest a collection’s rows under a parent row in Table and List views, and list each row’s sub-items on its page.",
+    labDependencies: "Dependencies",
+    labDependenciesDescription:
+      "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -1532,6 +1763,9 @@ const enUS = {
     pageMissing: "This page doesn't exist",
     pageInTrash: "This page is in the trash",
     pageInTrashAskOwner: "Ask the owner to restore it.",
+    pageInTrashFileDeleted:
+      "Its file was deleted or moved out of the folder, so this page moved to Trash. Restoring it won't recreate the file.",
+    localFileGone: "File no longer available",
     openTrash: "Open Trash",
     goToMyPages: "Go to my pages",
     documentNotFound: "Document not found",
@@ -1558,6 +1792,11 @@ const enUS = {
     suggestionRejectFailed: "Couldn't reject this suggestion",
     proposalAcceptFailed: "Couldn't accept these suggestions",
     proposalRejectFailed: "Couldn't reject these suggestions",
+    suggestionUndoAcceptFailed: "Couldn't undo accepting this suggestion",
+    suggestionUndoAcceptEdited:
+      "Its words were edited after you accepted it, so it's still accepted. Edit the text back yourself.",
+    suggestionUndoAcceptDecidedAgain:
+      "It was reopened or accepted again since, so it's left as it is.",
     suggestionDecisionReverted:
       "It's back to pending. Anything you typed since is kept.",
     proposalDecisionReverted:
@@ -1567,6 +1806,7 @@ const enUS = {
       "This suggestion changed elsewhere. Your unsaved draft is still here.",
     discardSuggestionDraft: "Discard draft",
     mermaid: mermaidMessages,
+    interactiveHtml: interactiveHtmlMessages,
     bold: "Bold",
     underline: "Underline",
     italic: "Italic",
@@ -1634,6 +1874,14 @@ const enUS = {
       moveChanged: "The block changed before it could move, so nothing moved.",
       moveFailed: "Couldn’t move the block to {{title}}",
       openPage: "Open",
+      copyLink: "Copy link",
+      linkCopied: "Link copied",
+      copyLinkFailed: "Couldn’t copy the link",
+      linkNotReady: "This block’s link isn’t ready yet. Try again in a moment.",
+      linkedBlockDeleted: "The block this link points to was deleted.",
+      linkedBlockMissing: "Couldn’t find the block this link points to.",
+      linkedBlockLookupFailed:
+        "Couldn’t open the block this link points to. Reload the page to try again.",
     },
     heading1: "Heading 1",
     heading2: "Heading 2",
@@ -1676,9 +1924,21 @@ const enUS = {
       "The file changed on disk while this page had unsaved edits.",
     localFileReadOnlySnapshot:
       "Read-only snapshot · Last synced from {{device}} at {{date}}",
+    localFileMissing:
+      "File no longer available. It was moved or deleted on disk, so this page can't be edited.",
     githubSourceReadOnly:
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
+    syncedPageBuilder: "This page comes from the {{name}} model in Builder.",
+    syncedPageBuilderReadOnly: "Edits here aren’t sent to Builder.",
+    syncedPageBuilderStageOnly:
+      "Edits here can be saved to Builder after review, never published.",
+    syncedPageBuilderPublish:
+      "Edits here can be published to Builder after review.",
+    syncedPageNotion:
+      "Some details on this page come from the {{name}} database in Notion and are view only here.",
+    syncedPageSourceUnreadable: "Couldn’t check where this page comes from.",
+    syncedPageCheckAgain: "Try again",
     copyUnsavedText: "Copy my unsaved text",
     unsavedTextCopied: "Unsaved text copied",
     useDiskVersion: "Use disk version",
@@ -1843,6 +2103,46 @@ const enUS = {
     historyGroupGitHub: "Synced from GitHub",
     historyGroupOperation: "Operation",
     historyGroupRestore: "Restore",
+    historyGroupNamed: "Named version",
+    historyAllChanges: "All changes",
+    historyCompareIdentical: "This version matches the current page.",
+    historyCompareLabel: "Changes from this version to the current page",
+    historyCompareLoadError: "Could not compare with the current page.",
+    historyCompareTitle: "Title",
+    historyCompareWithCurrent: "Compare with current",
+    historyNameCurrentVersion: "Name current version",
+    historyNameVersion: "Name this version",
+    historyNamedVersions: "Named versions",
+    historyPreview: "Preview",
+    historyRemoveVersionName: "Remove name",
+    historyRenameVersion: "Rename",
+    historySaveVersionName: "Save name",
+    historyVersionNameFailed: "Could not name this version.",
+    historyVersionNameLabel: "Version name",
+    historyVersionNameRemoved: "Name removed.",
+    historyVersionNameTaken:
+      "Another version of this page is already named “{{name}}”.",
+    historyVersionNamed: "Saved as “{{name}}”.",
+    historyViewMode: "Show",
+    historyGroupUndo: "Undo",
+    historyGroupAgentUndo: "Agent undo",
+    historyViewChanges: "View changes",
+    historyChangesLoadError: "Could not load these changes.",
+    historyChangesNone: "No changes to show here.",
+    historyChangesInParts:
+      "Someone else edited the page in between, so these changes show in parts.",
+    historyChangesMore: "Showing the first 100 changes.",
+    historyUndoChanges: "Undo these changes",
+    historyUndoingChanges: "Undoing…",
+    historyUndoTooMany:
+      "Too many changes to undo in one step. Restore a checkpoint instead.",
+    historyUndoFailed: "Could not undo these changes.",
+    historyChangesUndone: "Changes undone.",
+    historyUndoAlreadyDone: "These changes are already undone.",
+    historyUndoPartly:
+      "Undone, except blocks someone edited since, which stay as they are. Here’s what these changes did to them.",
+    historyUndoNothing:
+      "Nothing undone: someone edited every changed block since, so they stay as they are. Here’s what these changes did to them.",
     historyLoadError: "Could not load version history.",
     historyLoadMore: "Load more",
     historyLinkedLocalRestoreUnavailable:
@@ -1976,6 +2276,26 @@ const enUS = {
     mentionPeople: "People",
     mentionPeopleLoadFailed: "Couldn't load people.",
     mentionAgents: "Agents",
+    mentionYourAgents: "Your agents",
+    t3AgentDescription: "Your plan, through T3 Code",
+    t3AgentAuthor: "{{agent}}, for {{name}}",
+    t3PickThread: "Choose the thread {{agent}} answers in",
+    t3SearchThreads: "Search {{agent}} threads",
+    t3NewThread: "New thread",
+    t3PickedThread: "Picked thread",
+    t3LastAnsweredHere: "Last answered on this page",
+    t3AnsweringThisDiscussion: "Answering this discussion",
+    t3OtherThreads: "Recent threads",
+    t3NoThreads: "No threads match.",
+    t3ThreadsLoadFailed: "Couldn't reach T3 Code to list threads.",
+    t3Sending: "Sending to {{agent}}…",
+    t3Working: "{{agent}} is working in {{thread}}…",
+    t3NeedsYou: "{{agent}} is waiting on you in T3 Code.",
+    t3OpenInT3: "Open in T3 Code",
+    t3Failed: "{{agent}} couldn't answer: {{reason}}",
+    t3FailedUnknown: "something went wrong.",
+    t3Unreachable:
+      "Can't reach T3 Code right now. Content keeps trying while this page is open.",
     identityPerson: "Person",
     identityEffort: "Effort",
     identityRan: "Ran",
@@ -2034,11 +2354,28 @@ const enUS = {
     aiCancelled: "AI request stopped",
     aiStop: "Stop",
     aiStopping: "Stopping…",
+    aiSuggestionReady: "Suggested an edit",
+    aiBusyInThread:
+      "AI is still working in this thread. Wait for its answer or stop it, then send again.",
+    aiFailedNoReason: "The AI stopped without saying why.",
+    aiStoppedEarly: "The AI stopped before finishing.",
+    aiStoppedRateLimited:
+      "The AI provider is limiting requests right now. Wait a minute, then retry.",
+    aiStoppedTimeLimit: "The AI reached its time limit before finishing.",
+    aiSignInToUse: "Sign in to use",
     aiReplyToAi: "Reply to AI",
     aiReplyingToAi: "Replying to AI",
     aiOpenConversation: "Open AI conversation",
     aiConversationPrefill: "Continue this comment conversation…",
     aiConversationUnavailable: "This AI conversation is unavailable.",
+    aiRetryRefusedNewer:
+      "AI is already answering a newer message in this thread.",
+    aiRetryRefusedStarted: "This AI request has already started again.",
+    aiRetryRefusedResolved: "Reopen the thread to retry.",
+    aiRetryRefusedEditApplied:
+      "AI already edited the page for this message. Check the edit instead of retrying.",
+    aiRetryRefusedViewOnly:
+      "Agents can only view this page, so AI can't answer comments on it.",
     aiFollowUpYou: "You",
     aiFollowUpIncomplete: "This response ended before it finished.",
     aiRequestCouldNotBeConfirmed: "The AI request could not be confirmed",
@@ -2116,10 +2453,18 @@ const enUS = {
     reply: "Reply...",
     reopen: "Reopen",
     suggestions: "Suggestions",
-    suggestionAdd: "Add",
-    suggestionDelete: "Delete",
-    suggestionWith: "with",
-    suggestionReplace: "Replace",
+    suggestionReplaceWith: "Replace “{{old}}” with “{{new}}”",
+    suggestionAddText: "Add “{{text}}”",
+    suggestionRemoveText: "Remove “{{text}}”",
+    suggestionAddParagraph: "Add paragraph “{{text}}”",
+    suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
+    suggestionFormat: "Format “{{text}}”: {{formats}}",
+    suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
+    suggestionAddLineBreak: "Add a line break after “{{text}}”",
+    suggestionRemoveLineBreak: "Remove the line break after “{{text}}”",
+    suggestionAddParagraphBreak: "Add a paragraph break after “{{text}}”",
+    suggestionRemoveParagraphBreak:
+      "Remove the paragraph break after “{{text}}”",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",
@@ -2180,6 +2525,7 @@ const enUS = {
     pinned: "Pinned",
     recent: "Recent",
     customizeSidebar: "Customize sidebar",
+    sections: "Sidebar sections",
     noRecentVisits: "No recent visits",
     noPinnedItems: "No pinned items",
     showMore: "Show more",
@@ -2362,11 +2708,21 @@ const enUS = {
     workspaces: "Workspaces",
   },
   trash: trashMessagesByLocale["en-US"],
+  trashRetention: trashRetentionMessagesByLocale["en-US"],
   contentImport: importMessagesByLocale["en-US"],
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
+  linkCard: linkCardMessagesByLocale["en-US"],
+  formCanvas: formCanvasMessagesByLocale["en-US"],
+  formShare: formShareMessagesByLocale["en-US"],
+  formInline: formInlineMessagesByLocale["en-US"],
+  pageChecks: pageCheckMessagesByLocale["en-US"],
+  contentRules: contentRulesMessagesByLocale["en-US"],
+  backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
+  agentContext: agentContextMessagesByLocale["en-US"],
+  databaseWebhooks: databaseWebhookMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -2429,11 +2785,21 @@ function mergeMessages(overrides: PartialMessages): Messages {
     localFiles: { ...enUS.localFiles, ...overrides.localFiles },
     sidebar: { ...enUS.sidebar, ...overrides.sidebar },
     trash: enUS.trash,
+    trashRetention: enUS.trashRetention,
     contentImport: enUS.contentImport,
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
+    linkCard: enUS.linkCard,
+    formCanvas: enUS.formCanvas,
+    formShare: enUS.formShare,
+    formInline: enUS.formInline,
+    pageChecks: enUS.pageChecks,
+    contentRules: enUS.contentRules,
+    backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
+    agentContext: enUS.agentContext,
+    databaseWebhooks: enUS.databaseWebhooks,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,
@@ -2939,6 +3305,7 @@ function mergeMessagesForLocale(
         suggestionFormattingMessagesByLocale[locale][1]!,
       removeLink: removeLinkMessagesByLocale[locale],
       mermaid: { ...base.editor.mermaid },
+      interactiveHtml: { ...base.editor.interactiveHtml },
       media: { ...base.editor.media, ...rawLiteralOverrides.editor?.media },
       properties: base.editor.properties,
       reference: {
@@ -2953,11 +3320,21 @@ function mergeMessagesForLocale(
     },
     sidebar: { ...base.sidebar, ...rawLiteralOverrides.sidebar },
     trash: trashMessagesByLocale[locale],
+    trashRetention: trashRetentionMessagesByLocale[locale],
     contentImport: importMessagesByLocale[locale],
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
+    linkCard: linkCardMessagesByLocale[locale],
+    formCanvas: formCanvasMessagesByLocale[locale],
+    formShare: formShareMessagesByLocale[locale],
+    formInline: formInlineMessagesByLocale[locale],
+    pageChecks: pageCheckMessagesByLocale[locale],
+    contentRules: contentRulesMessagesByLocale[locale],
+    backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
+    agentContext: agentContextMessagesByLocale[locale],
+    databaseWebhooks: databaseWebhookMessagesByLocale[locale],
   };
 }
 

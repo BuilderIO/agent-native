@@ -35,6 +35,10 @@ export async function loader({ request }: LoaderFunctionArgs) {
   });
 }
 
+export function clientLoader() {
+  return { resource: null, origin: "", basePath: "" };
+}
+
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>
   designResourceMeta(
     loaderData,

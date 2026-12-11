@@ -405,6 +405,42 @@ board is grouped by status, select, or multi-select, users can add a new
 board group from the board itself; this appends a new option to the grouped
 property definition.
 
+## Linked views
+
+A linked view shows an existing collection on another page, the way a
+dashboard page shows several slices of one board. Its rows stay in the
+collection, so editing a row in a linked view edits the collection. Insert one
+from the slash menu ("Linked view of collection") or write the block into the
+page body with `edit-document`:
+
+```mdx
+<LinkedCollection
+  id="linked-collection-1"
+  databaseId="db_123"
+  databaseDocumentId="doc_456"
+/>
+```
+
+`databaseId` and `databaseDocumentId` come from `list-content-databases` or
+`get-content-database`. A block without `views` shows the collection's own
+tabs. Once someone changes a tab in the block, the block keeps its own copy in
+`views`, the same view objects as the collection's view config (`id`, `name`,
+`type`, `sorts`, `filters`, `columnWidths`, `hiddenPropertyIds`,
+`groupByPropertyId` and the rest), plus `activeViewId`, the tab it opens on.
+Changing those tabs never changes the collection's own tabs or any other
+linked view. To build a dashboard, write one block per slice, each with its
+own `views` filtered to that slice, under a heading per slice.
+
+The tab a reader picks stays in the URL
+(`databaseViewId:<databaseId>:<block id>`), so a copied tab link opens that
+tab. The block's full-screen button opens the same tabs in a full-window
+dialog, linkable with `?linkedView=<block id>`. Deleting a linked view block
+never deletes the collection. The block's tabs are part of the page body, so
+anyone who can edit the page can change them with `edit-document`; they only
+choose which of the collection's rows to show, and a reader still needs access
+to the collection to see any. In the app, changing them also needs edit access
+to the collection. Form tabs don't take answers in a linked view.
+
 ## Actions
 
 Use `create-content-database`, `create-inline-content-database`,
@@ -454,8 +490,10 @@ payload replays the durable receipt; reusing it with a different payload fails.
 Configure at most one ordinary text property as the collection's natural key,
 then use `upsert-database-item-by-key` with that property. Natural-key upsert
 never accepts an arbitrary property name or silently chooses a field. Blocks,
-computed, system, source-managed, unknown, and relation properties are not
-writable through these actions; use their owning surfaces instead.
+computed, system, unknown, and relation properties are not writable through
+these actions; use their owning surfaces instead. A source-managed property is
+writable only when the mutation contract marks it `writable`, as it does for a
+Builder test-model field whose edits Content saves back to Builder.
 
 For a bounded migration that must rewrite every existing row body while adding
 new property definitions and values, use `migrate-content-database-rows` rather
@@ -478,7 +516,15 @@ rows different values, such as a distinct rank per row, call
 `patch-database-items` once with up to 250 rows, each carrying its own item ID,
 document ID, row revision, and sparse patch from the same fresh read. The batch
 writes every row or none; after a conflict, reread only the rows its error
-lists. Do not loop `update-database-item` for multi-row edits. Removing a row from a
+lists. Do not loop `update-database-item` for multi-row edits. An external MCP
+connection whose server instructions offer the script catalog can do bulk work
+that spans calls, such as reading several collections and patching rows from
+what they return, as one script on that catalog: it calls `get-document`,
+`get-content-database`, `list-content-databases`, `search-documents`,
+`search-content-database-rows` and `patch-database-items` as functions. Each
+patch still carries its own idempotency key, and one script's patches share a
+row budget (200 rows unless the deployment sets another): a patch past it is
+refused, and the script's earlier patches stay committed. Removing a row from a
 collection preserves its Page, descendants, other collection memberships, and
 unrelated property values.
 

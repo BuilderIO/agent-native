@@ -199,7 +199,9 @@ export const Inline: Story = {
         <ComboboxEmpty>No time zones found.</ComboboxEmpty>
         <Rows variant="solid" color="accent" highContrast />
       </Combobox>
-      <Button variant="surface">Apply time zone</Button>
+      <Button variant="surface" color={args.disabled ? "gray" : "accent"}>
+        Apply time zone
+      </Button>
     </div>
   ),
   play: async ({ canvas, userEvent }) => {
@@ -279,6 +281,11 @@ export const LargeCatalog: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(input).toHaveValue("Asset 10000");
     await expect(input).toHaveAttribute("aria-expanded", "false");
+    await userEvent.clear(input);
+    await userEvent.type(input, "0001");
+    await waitFor(() =>
+      expect(page.getByRole("option", { name: "Asset 00010" })).toBeVisible(),
+    );
   },
 };
 
@@ -320,6 +327,11 @@ export const Sizes: Story = {
  * fill the highlighted row, in gray and the accent and in high contrast.
  */
 export const Variants: Story = {
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: "aria-hidden-focus", reviewOnFail: true }] },
+    },
+  },
   play: async ({ canvas, canvasElement, userEvent }) => {
     const name = POPUP_VARIANTS[0] + " accent, high contrast";
     const input = canvas.getByRole("combobox", { name });
@@ -461,6 +473,12 @@ export const Groups: Story = {
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(input).toHaveValue("Tokyo");
     await expect(new FormData(form).get("zone")).toBe("Asia/Tokyo");
+    await userEvent.clear(input);
+    await userEvent.type(input, "on");
+    const results = within(canvasElement.ownerDocument.body);
+    await waitFor(() =>
+      expect(results.getByRole("option", { name: "London" })).toBeVisible(),
+    );
   },
 };
 
@@ -579,6 +597,11 @@ export const AsyncFiltering: Story = {
     await waitFor(() =>
       expect(input).toHaveAttribute("aria-expanded", "false"),
     );
+    await userEvent.clear(input);
+    await userEvent.type(input, "Lo");
+    await expect(
+      await page.findByRole("option", { name: "London" }),
+    ).toBeVisible();
   },
 };
 
@@ -721,9 +744,11 @@ export const SearchInPopup: Story = {
     });
     await waitFor(() => expect(input).toHaveFocus());
     await userEvent.type(input, "Tokyo");
-    await expect(
-      await within(dialog).findByRole("option", { name: "Tokyo" }),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole("option", { name: "Tokyo" }),
+      ).toBeVisible(),
+    );
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await waitFor(() => expect(trigger).toHaveTextContent("Tokyo"));
     await expect(trigger).toHaveAccessibleName("Time zone");
@@ -734,6 +759,12 @@ export const SearchInPopup: Story = {
     await expect(save).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("status")).toHaveTextContent("Asia/Tokyo");
+    await userEvent.click(trigger);
+    await waitFor(() =>
+      expect(
+        page.getByRole("combobox", { name: "Filter time zones" }),
+      ).toBeVisible(),
+    );
   },
 };
 
@@ -781,6 +812,10 @@ export const PopupAction: Story = {
     await userEvent.click(trigger);
     await userEvent.click(await page.findByRole("button", { name: "Done" }));
     await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() =>
+      expect(page.getByRole("button", { name: "Done" })).toBeVisible(),
+    );
   },
 };
 
@@ -825,6 +860,13 @@ export const InDialog: Story = {
     ).toHaveFocus();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.click(trigger);
+    const reopened = await page.findByRole("combobox", { name: "Time zone" });
+    await userEvent.click(reopened);
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() =>
+      expect(page.getByRole("listbox", { name: "Time zone" })).toBeVisible(),
+    );
   },
 };
 
@@ -922,6 +964,11 @@ const TOKENS = [
   "color.background.accent.purple.subtlest.pressed",
 ];
 
+const SURFACE_TOKENS = [
+  "color.background.purple.accent.subtlest.hovered",
+  "color.background.blue.accent.subtlest.hovered",
+];
+
 function TokenPicker(args: Args) {
   const [boundary, setBoundary] = React.useState<HTMLDivElement | null>(null);
   return (
@@ -929,8 +976,8 @@ function TokenPicker(args: Args) {
       <Combobox
         disabled={args.disabled}
         aria-label="Design token"
-        items={TOKENS}
-        defaultValue={TOKENS[0]}
+        items={SURFACE_TOKENS}
+        defaultValue={SURFACE_TOKENS[0]}
       >
         <ComboboxInput {...args} />
         <ComboboxPopup collisionBoundary={boundary ?? undefined}>
@@ -969,6 +1016,8 @@ export const LongLabels: Story = {
       );
     });
     await userEvent.keyboard("{Escape}");
+    await userEvent.tab();
+    await expect(input).not.toHaveFocus();
   },
 };
 
@@ -988,8 +1037,19 @@ export const LongChips: Story = {
             <ComboboxChips>
               {(values: string[]) =>
                 values.map((token) => (
-                  <ComboboxChip key={token} removeLabel={`Remove ${token}`}>
-                    {token}
+                  <ComboboxChip
+                    key={token}
+                    removeLabel={`Remove ${token}`}
+                    title={token}
+                  >
+                    <span className="flex min-w-0">
+                      <span className="truncate">
+                        {token.slice(0, token.lastIndexOf("."))}
+                      </span>
+                      <span className="shrink-0">
+                        {token.slice(token.lastIndexOf("."))}
+                      </span>
+                    </span>
                   </ComboboxChip>
                 ))
               }

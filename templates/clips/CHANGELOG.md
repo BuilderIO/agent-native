@@ -3,6 +3,78 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-08
+
+### Improved
+
+- Clips links to the Agent-Native desktop app for macOS.
+
+### Fixed
+
+- When the network drops while you record, live upload keeps retrying until it's back instead of giving up after a few tries, and if it still can't finish after you press Stop, the clip is kept so you can retry it from the Clips menu.
+
+### Changed
+
+- Asking for access to a private clip now works the way it does in Content. A link you can't open says whether you don't have access, the clip doesn't exist, or it's in the trash. Signed in, you can request access with an optional note; signed out, you sign in first and come back to the link. The owner gets one notification and one email, and approves from the email, the notification or the Share dialog; your open page then turns into the clip. Approval links from emails sent before this change open the clip instead.
+
+## 2026-12-03
+
+### Fixed
+
+- Capture hosts no longer report an error when disarmed during an in-flight poll.
+
+## 2026-11-30
+
+### Improved
+
+- Comment boxes in Clips now format Markdown as you type, so _italic_, **bold**, lists and code show formatted before you post, and a bar over selected text adds bold, italic, strikethrough, code and links.
+
+### Fixed
+
+- A brief server error from the upload service at the start or end of an upload is now retried instead of failing the recording.
+
+## 2026-11-28
+
+### Improved
+
+- The Mac desktop app records at up to 1080p, instead of 720p, when your Clips server keeps recordings in its own storage, and captures regions and scaled displays at the pixels the screen draws them with, so small text stays sharp.
+
+### Fixed
+
+- Fixed browser recordings on self-hosted private storage never getting their seek index, which made them stall in Firefox-based browsers
+- The editor's playhead follows playback again, and the chosen speed applies from the start.
+
+## 2026-11-27
+
+### Improved
+
+- Moving a recording to trash now removes it from the library right away instead of after a few seconds.
+
+## 2026-11-26
+
+### Improved
+
+- Library's filters now live in the Filter menu, where each filter reads as a line joined by "and" or "or", and lines can be grouped and dragged into order. The Filter button counts your filters and lists them when you hover it, in place of the row of chips under the toolbar.
+
+## 2026-11-24
+
+### Added
+
+- Organization admins can enforce the organization default recording visibility so members can't set a personal default.
+- Turn off the 3-2-1 countdown before recording in the desktop app's Settings.
+
+## 2026-11-23
+
+### Fixed
+
+- You can now pick and record from a microphone named after an iPhone or iPad, such as a virtual iPad mic. Clips still never switches to one on its own.
+
+## 2026-11-22
+
+### Improved
+
+- Deleting a reply deletes only that reply. The replies under it stay in the thread.
+
 ## 2026-11-20
 
 ### Added
@@ -123,6 +195,11 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Added
 
 - Agents connected to Clips over MCP can see a recording's frames as images
+
+### Fixed
+
+- The recording timer no longer jumps ahead by the length of the pause when you resume.
+- When saving part of a clip is slow after a pause or during a recording longer than five minutes, Clips now waits up to two minutes for it to finish instead of giving up after ten seconds.
 
 ## 2026-11-03
 
@@ -1238,145 +1315,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Agent views now show the agent's name from the link it was given, and unidentified agents are labeled Unknown agent with their user-agent on hover.
 - Clip cards and the watch/share page header now show agent views next to human views without opening view details.
 - The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
-
-## 2026-07-30
-
-### Fixed
-
-- Meeting microphone transcription works reliably from the first start.
-- Workflow generation now stops retrying after repeated failures instead of remaining active indefinitely.
-
-## 2026-07-29
-
-### Added
-
-- Comments can now be edited after posting.
-
-### Improved
-
-- Clip share emails now open with who shared the clip, add a Summarize with AI button, and include a copyable agent link with reply-to the sender.
-- Download actions now use a shorter, clearer label.
-- Embedded bug reports now return a temporary agent-readable link with transcript, timestamped frames, and diagnostics.
-- Finished meeting pills now have a clear close button.
-- Organization name, logo, brand color, and default visibility now live in Settings → Organization alongside members, and the duplicate Profile box was removed from General.
-- Sidebar footers now keep Feedback, Search, and Collapse together without a separate language shortcut.
-- When a meeting wraps up, the recording pill now shows a green 'Meeting finished' banner with a button to open the meeting notes.
-
-### Fixed
-
-- Clearing all recording edits no longer leaves the editor unresponsive.
-- Edited clips now start after trimmed intros and recover instead of getting stuck when a browser cannot start the video.
-- Fixed system-audio recordings picking up your microphone in their transcript.
-- Meeting cards no longer flicker or disappear when hovered in Chrome.
-- Meeting notes no longer transcribe the other side twice when you are on speakers instead of headphones
-- The desktop camera preview now closes after a recording finishes instead of lingering as a black circle.
-- Transcript lines on the meeting page no longer jump to the recording when clicked.
-
-## 2026-07-28
-
-### Improved
-
-- Copied share links no longer leave an unnecessary confirmation banner in the desktop popover.
-- Public Clips share buttons now use a clean text-only label
-
-### Fixed
-
-- Browser recordings no longer save a truncated transcript as complete when speech recognition stops early
-- Browser recordings no longer stop transcribing partway through; a partial live transcript is now flagged instead of saved as the finished one.
-- Desktop full-screen clips now get an instant local transcript (and a real title) instead of waiting on cloud transcription
-- Long transcriptions no longer show a false 'transcription stopped' error while they are still running
-- Playback skip controls no longer show overlapping numbers.
-- Profile avatars now appear in viewer and share-access lists.
-- Restarting for an update now installs the newest release instead of a stale download that immediately asks you to restart again.
-- The meeting recording pill now anchors to the right edge of the screen, shows a live waveform that reacts to both you and other speakers, and reads as a proper pill.
-
-## 2026-07-27
-
-### Added
-
-- Share notification emails now include a clickable recording thumbnail that opens the clip
-
-### Fixed
-
-- Organization brand logos now upload to configured file storage so they persist and render in share emails
-- Saved Clips now resume from the last uploaded byte after an interruption and promptly show when another retry is needed.
-- Stopped agent runs no longer leave generated workflow cards spinning indefinitely.
-
-## 2026-07-26
-
-### Fixed
-
-- Long agent chat turns now finish instead of stopping partway — they run on the durable background worker rather than being cut off by the hosting request limit.
-- Recordings no longer get stuck on 'Uploading' — uploads now hold a renewable lease, can resume after a dropped connection, and stalled uploads report a clear failure instead of spinning.
-
-## 2026-07-25
-
-### Improved
-
-- App branding now uses the product name without the Agent-Native prefix.
-- Settings navigation now keeps Manage agent as a dedicated linked destination at the bottom.
-- Two-Clip emails now include a concise summary generated securely through your Agent Chat.
-
-## 2026-07-24
-
-### Added
-
-- Clip pages now show a view count with viewer avatars next to the title, and owners can click through to see who watched and how far they got.
-- Clip view counts now separate human views from agent views, showing which AI agents (Claude, ChatGPT, Perplexity) read a clip through its agent APIs
-- Clips actions can now be called by org service tokens, so external systems like a support desk can import recordings automatically.
-- The desktop app now copies a new clip's public share link to your clipboard the moment a recording finishes and shows a notification confirming it, so it's ready to paste straight into Slack
-
-### Improved
-
-- Secondary controls and dashboard surfaces now use quieter borderless styling.
-- Clip summaries read like a description you'd write yourself instead of narrating "the speaker", and the share page no longer repeats the title under the player
-- Meeting and note recordings now start as a compact pill on the right edge with a live waveform that moves with the room, and the transcript view is grayscale with an Ask anything bar built in.
-- Opening a share link as the clip's owner now goes straight to the full clip page instead of showing a near-identical page with an "Open dashboard" button.
-- Permissions and Rewind controls now use compact, consistent hover states
-- Sidebar utility controls now follow a consistent footer order.
-
-### Fixed
-
-- Clips no longer briefly shows a Dock icon while launching
-- Fixed owner and editor share links redirecting to the recording dashboard
-- New clips now copy a shareable link instead of the owner-only link, so the link auto-copied by the web recorder, desktop app, and Chrome extension works for everyone you paste it to
-- Quitting the desktop app no longer shows a false macOS crash report
-- Screen recording permission errors now name the exact app to allow in macOS System Settings, instead of pointing at an entry Clips never appears under
-- The recording toolbar now stays above other apps, including on fullscreen and other Spaces
-- Transcript captions now use real speech timings instead of an estimated even spread
-- Video playback no longer stutters and replays the last moment during a clip
-
-## 2026-07-23
-
-### Improved
-
-- Agent settings are clearly labeled Manage agent in the sidebar.
-
-### Fixed
-
-- Fixed recordings failing to save with a "cancelled" or "cleanup window" error during upload
-- Meeting recording meters now use thin, responsive audio bars, and dismissed reminders stay dismissed.
-
-## 2026-07-22
-
-### Improved
-
-- Ready clip transcripts now keep an export receipt and retry Brain delivery after temporary failures.
-- Manage agent navigation now uses the connected-nodes icon.
-- Permissions and Rewind controls are now grouped with clearer aligned actions.
-- Permissions and Rewind now use quieter expandable rows with clearer setup guidance.
-
-### Fixed
-
-- Builder-connected recordings now start their resumable upload session reliably.
-- Clip thumbnails now come from the recording instead of the post-stop screen
-- Clips emails now render the Agent-Native logo in Gmail and other clients.
-- Dismissed Zoom and Teams meeting-note prompts now stay dismissed when you switch windows.
-- Fixed an intermittent hydration error on the download page
-- Fixed transcript generation when native speech capture returns empty text.
-- Fixed Windows recordings aborting during the countdown
-- German umlauts and other non-ASCII characters now paste correctly from macOS dictation
-- The desktop popover opens centered under the menu bar icon on first launch
-- Native browser/OS transcripts now remain primary, with Builder transcribing the original recording only when native speech capture is unavailable.
 
 For the full list of updates, see the [changelog folder](./changelog/).

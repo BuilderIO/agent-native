@@ -1,12 +1,9 @@
 // oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
+// oracle-change: Shapes, Pen and Scale left the Design toolbar (keeping their shortcuts); Hand is its own button, Frame is a plain button with no menu or Page, and Comment sits after Ask agent
+// oracle-change: the toolbar follows the Figma shell: Shapes lists Rectangle, Ellipse, Line, Arrow; the switch reads Interact | Design; Comment is named Comment
 // @vitest-environment happy-dom
 
-import type {
-  ButtonHTMLAttributes,
-  ComponentProps,
-  InputHTMLAttributes,
-  ReactNode,
-} from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -24,6 +21,48 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "editPanel.colorPicker.chooseImage": "Choose image…",
       "onboarding.fileStorage.title": "Connect storage to upload files",
     })[key] ?? (options ? `${key} ${JSON.stringify(options)}` : key),
+}));
+const toasts = vi.hoisted(() => ({
+  open: new Map<string, { content: unknown; onClose?: () => void }>(),
+}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({
+  toast: {
+    add: (options: { id: string; content: unknown; onClose?: () => void }) => {
+      toasts.open.set(options.id, options);
+      return options.id;
+    },
+    update: (id: string, options: { content: unknown }) => {
+      const entry = toasts.open.get(id);
+      if (entry) toasts.open.set(id, { ...entry, ...options });
+    },
+    close: (id: string) => {
+      toasts.open.get(id)?.onClose?.();
+      toasts.open.delete(id);
+    },
+  },
+}));
+vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupContent", () => ({
+  FileStorageSetupContent: ({
+    status,
+    onRetry,
+  }: {
+    status?: string;
+    onRetry?: () => void;
+  }) => (
+    <div
+      data-dialog="true"
+      data-storage-setup={status === "unavailable" ? undefined : "true"}
+    >
+      {status === "unavailable"
+        ? "Couldn't check storage"
+        : "Connect storage to upload files"}
+      {status === "unavailable" ? (
+        <button type="button" onClick={onRetry}>
+          Retry
+        </button>
+      ) : null}
+    </div>
+  ),
 }));
 vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupPopover", () => ({
   FileStorageSetupPopover: ({
@@ -51,130 +90,123 @@ vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupPopover", () => ({
       </div>
     ) : null,
 }));
-vi.mock("@/components/ui/button", () => ({
-  Button: ({
-    children,
-    className,
-    size: _size,
-    variant: _variant,
-    ...props
-  }: ButtonHTMLAttributes<HTMLButtonElement> & {
-    size?: string;
-    variant?: string;
-  }) => (
-    <button {...props} className={className}>
-      {children}
-    </button>
-  ),
-}));
-vi.mock("@/components/ui/input", () => ({
-  Input: (props: InputHTMLAttributes<HTMLInputElement>) => <input {...props} />,
-}));
-vi.mock("@/components/ui/select", () => ({
-  Select: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-  SelectContent: ({ children }: { children: ReactNode }) => (
-    <div>{children}</div>
-  ),
-  SelectItem: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-  SelectTrigger: ({
-    children,
-    ...props
-  }: ButtonHTMLAttributes<HTMLButtonElement>) => (
-    <button {...props}>{children}</button>
-  ),
-  SelectValue: () => null,
-}));
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children: ReactNode }) => <>{children}</>,
-  TooltipContent: ({ children }: { children: ReactNode }) => <>{children}</>,
-  TooltipTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
-}));
-vi.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ open, children }: { open: boolean; children: ReactNode }) =>
-    open ? <div data-dialog="true">{children}</div> : null,
-  DialogContent: ({ children }: { children: ReactNode }) => (
-    <div>{children}</div>
-  ),
-  DialogHeader: ({ children }: { children: ReactNode }) => (
-    <div>{children}</div>
-  ),
-  DialogTitle: ({ children }: { children: ReactNode }) => <h2>{children}</h2>,
-}));
-vi.mock("@/components/design/editor/toolbar-controls", () => ({
-  DesignModeTab: ({
-    active,
-    label,
-    onClick,
-  }: {
-    active: boolean;
-    label: string;
-    onClick: () => void;
-  }) => (
-    <button
-      type="button"
-      aria-label={label}
-      aria-pressed={active}
-      onClick={onClick}
-    />
-  ),
-  DesignPenToolIcon: () => <svg data-icon="pen" />,
-  DesignToolbarTool: ({
-    groupId,
-    active,
-    label,
-    icon,
-    optionsLabel,
-    options,
-    onPrimary,
-    primaryShortcut,
-  }: {
-    groupId: string;
-    active: boolean;
-    label: string;
-    icon: ReactNode;
-    optionsLabel: string;
-    options: Array<{
-      key: string;
+vi.mock("@/components/design/editor/toolbar-controls", async () => {
+  const { SegmentedControlItem } =
+    await import("@agent-native/toolkit/ui/base-ui/segmented-control");
+  return {
+    DesignModeTab: ({
+      value,
+      label,
+      description,
+    }: {
+      value: string;
       label: string;
-      shortcut?: string;
-      active?: boolean;
-      disabled?: boolean;
-      dimmed?: boolean;
-      separatorBefore?: boolean;
-      onSelect: () => void;
-    }>;
-    onPrimary: () => void;
-    primaryShortcut?: string;
-  }) => (
-    <div data-group={groupId} data-options-label={optionsLabel}>
-      <button
-        type="button"
-        data-main={groupId}
-        data-primary-shortcut={primaryShortcut}
+      description?: string;
+    }) => (
+      <SegmentedControlItem
+        value={value}
+        data-mode-tab
         aria-label={label}
-        aria-pressed={active}
-        onClick={onPrimary}
-      >
-        {icon}
-      </button>
-      {options.map((option) => (
+        data-description={description}
+      />
+    ),
+    DesignToolbarCompactProvider: ({ children }: { children: ReactNode }) => (
+      <>{children}</>
+    ),
+    DesignToolbarOverflowMenu: () => <div data-design-toolbar-overflow />,
+    DesignToolbarMenuTool: ({
+      groupId,
+      label,
+      description,
+      heading,
+      options,
+    }: {
+      groupId: string;
+      label: string;
+      description?: string;
+      heading: string;
+      options: Array<{ key: string; label: string; onSelect: () => void }>;
+    }) => (
+      <div data-group={groupId} data-heading={heading}>
         <button
-          key={option.key}
           type="button"
-          data-option={option.key}
-          data-shortcut={option.shortcut}
-          data-active={String(Boolean(option.active))}
-          data-dimmed={String(Boolean(option.dimmed))}
-          data-separator-before={String(Boolean(option.separatorBefore))}
-          disabled={option.disabled}
-          onClick={option.onSelect}
+          data-main={groupId}
+          data-description={description}
+          aria-label={label}
+        />
+        {options.map((option) => (
+          <button
+            key={option.key}
+            type="button"
+            data-option={option.key}
+            onClick={option.onSelect}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    ),
+    DesignToolbarTool: ({
+      groupId,
+      active,
+      label,
+      icon,
+      optionsLabel,
+      options,
+      onPrimary,
+      primaryShortcut,
+      description,
+    }: {
+      groupId: string;
+      active: boolean;
+      label: string;
+      icon: ReactNode;
+      optionsLabel: string;
+      options: Array<{
+        key: string;
+        label: string;
+        shortcut?: string;
+        active?: boolean;
+        disabled?: boolean;
+        dimmed?: boolean;
+        separatorBefore?: boolean;
+        onSelect: () => void;
+      }>;
+      onPrimary: () => void;
+      primaryShortcut?: string;
+      description?: string;
+    }) => (
+      <div data-group={groupId} data-options-label={optionsLabel}>
+        <button
+          type="button"
+          data-main={groupId}
+          data-primary-shortcut={primaryShortcut}
+          data-description={description}
+          aria-label={label}
+          aria-pressed={active}
+          onClick={onPrimary}
         >
-          {option.label}
+          {icon}
         </button>
-      ))}
-    </div>
-  ),
-}));
+        {options.map((option) => (
+          <button
+            key={option.key}
+            type="button"
+            data-option={option.key}
+            data-shortcut={option.shortcut}
+            data-active={String(Boolean(option.active))}
+            data-dimmed={String(Boolean(option.dimmed))}
+            data-separator-before={String(Boolean(option.separatorBefore))}
+            disabled={option.disabled}
+            onClick={option.onSelect}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    ),
+  };
+});
 vi.mock("@/components/design/inspector/design-icons", () => ({
   IconText: () => <svg data-icon="text" />,
 }));
@@ -185,7 +217,10 @@ vi.mock("@/hooks/use-shortcut-label", () => ({
   useApplePlatform: () => false,
 }));
 
-import { DesignBottomToolbar } from "./editor/DesignBottomToolbar";
+import {
+  DESIGN_FILE_STORAGE_REQUIRED_EVENT,
+  DesignBottomToolbar,
+} from "./editor/DesignBottomToolbar";
 import { ImageFillControls } from "./inspector/ImageFillControls";
 
 type UploadStatus = {
@@ -230,6 +265,7 @@ beforeEach(() => {
 
 afterEach(async () => {
   await act(async () => root.unmount());
+  toasts.open.clear();
   container.remove();
   document.body.replaceChildren();
 });
@@ -239,6 +275,12 @@ describe("ImageFillControls file storage gate", () => {
     render(
       <ImageFillControls value={{ url: "", fit: "fill" }} onChange={vi.fn()} />,
     );
+  const fileInput = () => {
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]');
+    if (!input) throw new Error("no file input");
+    return input;
+  };
   const chooseImageButton = () =>
     Array.from(container.querySelectorAll("button")).find((button) =>
       button.textContent?.startsWith("Choose image"),
@@ -254,7 +296,6 @@ describe("ImageFillControls file storage gate", () => {
 
     const input =
       container.querySelector<HTMLInputElement>('input[type="file"]')!;
-    expect(input.disabled).toBe(true);
     expect(container.querySelector("[data-storage-setup]")).toBeNull();
     expect(container.querySelector("[role=alert]")).toBeNull();
     const pickerClick = vi.spyOn(input, "click").mockImplementation(() => {});
@@ -279,12 +320,13 @@ describe("ImageFillControls file storage gate", () => {
     });
     await renderControls();
 
-    expect(
-      container.querySelector<HTMLInputElement>('input[type="file"]')?.disabled,
-    ).toBe(true);
+    const pickerClick = vi
+      .spyOn(fileInput(), "click")
+      .mockImplementation(() => {});
     expect(container.querySelector("[data-storage-setup]")).toBeNull();
     expect(container.querySelector("[role=alert]")).toBeNull();
     await act(async () => chooseImageButton()?.click());
+    expect(pickerClick).not.toHaveBeenCalled();
     const retry = Array.from(container.querySelectorAll("button")).find(
       (button) => button.textContent === "Retry",
     );
@@ -302,11 +344,12 @@ describe("ImageFillControls file storage gate", () => {
     });
     await renderControls();
 
-    expect(
-      container.querySelector<HTMLInputElement>('input[type="file"]')?.disabled,
-    ).toBe(true);
+    const pickerClick = vi
+      .spyOn(fileInput(), "click")
+      .mockImplementation(() => {});
     expect(container.querySelector("[data-storage-setup]")).toBeNull();
     await act(async () => chooseImageButton()?.click());
+    expect(pickerClick).not.toHaveBeenCalled();
     expect(container.querySelector("[data-storage-setup]")).not.toBeNull();
     expect(container.textContent).not.toContain("Retry");
   });
@@ -322,7 +365,6 @@ describe("ImageFillControls file storage gate", () => {
 
     const input =
       container.querySelector<HTMLInputElement>('input[type="file"]')!;
-    expect(input.disabled).toBe(false);
     expect(container.querySelector("[data-storage-setup]")).toBeNull();
     const click = vi.spyOn(input, "click").mockImplementation(() => {});
     await act(async () => chooseImageButton()?.click());
@@ -339,15 +381,11 @@ describe("DesignBottomToolbar", () => {
         pinMode={false}
         activeTool="move"
         hasActiveFile
-        frameToolDraws="frame"
         onFrameToolDrawsChange={vi.fn()}
         onMove={vi.fn()}
         onHand={vi.fn()}
-        onScale={vi.fn()}
         onFrame={vi.fn()}
         onText={vi.fn()}
-        onShape={vi.fn()}
-        onMediaFiles={vi.fn()}
         onPen={vi.fn()}
         onCommentPin={vi.fn()}
         onModeChange={vi.fn()}
@@ -370,31 +408,186 @@ describe("DesignBottomToolbar", () => {
     container.querySelector<HTMLButtonElement>(`[data-option="${key}"]`);
   const mainButton = (group: string) =>
     container.querySelector<HTMLButtonElement>(`[data-main="${group}"]`);
-  /** The icon a group's main button draws: a Tabler icon's name, or the stand-in's. */
-  const iconOf = (group: string) => {
-    const svg = mainButton(group)?.querySelector("svg");
-    return (
-      svg?.getAttribute("data-icon") ??
-      Array.from(svg?.classList ?? [])
-        .find((name) => name.startsWith("tabler-icon-"))
-        ?.replace("tabler-icon-", "")
-    );
-  };
   const pressed = (group: string) =>
     mainButton(group)?.getAttribute("aria-pressed");
 
-  it("offers Move, Frame, Shapes, Text, Pen and Comment in Design, in that order, with no Agent", async () => {
+  it("offers Move, Hand, Create, Text and Comment in Design, in that order, with no Agent", async () => {
     await renderToolbar();
 
     expect(groups()).toEqual([
       "move",
+      "hand",
       "frame",
-      "shapes",
       "text",
       "pen",
       "comment",
     ]);
     expect(container.querySelector('[aria-label*="agent" i]')).toBeNull();
+  });
+
+  it("orders the tools and zoom, then the Interact | Design switch last", async () => {
+    await renderToolbar({
+      showModeTabs: true,
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    const order = Array.from(
+      container.querySelectorAll<HTMLElement>(
+        "[data-group], [data-design-toolbar-zoom], [data-mode-tab]",
+      ),
+    ).map(
+      (item) =>
+        item.dataset.group ??
+        (item.hasAttribute("data-design-toolbar-zoom")
+          ? "zoom"
+          : item.getAttribute("aria-label")),
+    );
+    expect(order).toEqual([
+      "move",
+      "hand",
+      "frame",
+      "text",
+      "pen",
+      "comment",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+  });
+
+  // oracle-change: Ask agent left the toolbar for / and Quick Actions, so no tool order or test mentions it. Interact's browser controls moved from the floating top bar into this toolbar, so Interact now runs the controls, its tools, zoom, then the Interact | Design switch last
+  const interactOrder = () =>
+    Array.from(
+      container.querySelectorAll<HTMLElement>(
+        "[data-slot=interact-controls], [data-group], [data-design-toolbar-zoom], [data-mode-tab]",
+      ),
+    ).map(
+      (item) =>
+        item.dataset.slot ??
+        item.dataset.group ??
+        (item.hasAttribute("data-design-toolbar-zoom")
+          ? "zoom"
+          : item.getAttribute("aria-label")),
+    );
+
+  it("runs Interact as the browser controls, Select, Comment, Capture, zoom, then the switch", async () => {
+    await renderToolbar({
+      mode: "interact",
+      showModeTabs: true,
+      onCommentPin: vi.fn(),
+      interactControls: <div data-slot="interact-controls" />,
+      onSelectToEdit: vi.fn(),
+      onInteractComment: vi.fn(),
+      onCapture: vi.fn(),
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "interact-controls",
+      "select",
+      "comment",
+      "capture",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+    expect(mainButton("select")?.dataset.primaryShortcut).toBe("V");
+    expect(mainButton("select")?.dataset.description).toBe(
+      "designEditor.responsiveInteract.selectToEditHint",
+    );
+    expect(mainButton("comment")?.dataset.description).toBe(
+      "designEditor.toolHelp.comment",
+    );
+    expect(mainButton("capture")?.dataset.description).toBe(
+      "designEditor.responsiveInteract.captureHint",
+    );
+  });
+
+  it("leaves Interact's tools out until their callers wire them", async () => {
+    await renderToolbar({
+      mode: "interact",
+      showModeTabs: true,
+      interactControls: <div data-slot="interact-controls" />,
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "interact-controls",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+    expect(container.querySelector('[aria-label*="exit" i]')).toBeNull();
+  });
+
+  it("captures the whole page, what is on screen, or a picked part", async () => {
+    const onCapture = vi.fn();
+    await renderToolbar({ mode: "interact", onCapture });
+
+    expect(
+      container
+        .querySelector('[data-group="capture"]')
+        ?.getAttribute("data-heading"),
+    ).toBe("designEditor.responsiveInteract.capture");
+    expect(optionKeys("capture")).toEqual(["page", "visible", "pick"]);
+    await act(async () => option("visible")?.click());
+    expect(onCapture).toHaveBeenCalledExactlyOnceWith("visible");
+  });
+
+  it("keeps multi-screen Interact, which has no browser controls, to zoom and the switch", async () => {
+    await renderToolbar({
+      mode: "interact",
+      showModeTabs: true,
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+  });
+
+  it("sits on the chrome's panel surface in either theme, not a dark dock", async () => {
+    await renderToolbar({ showModeTabs: true });
+
+    const surface = container.querySelector<HTMLElement>(
+      "[data-design-bottom-toolbar]",
+      // oracle-change: the toolbar mode tab became a segmented control item, so the pressed-state button assertion no longer applies
+    )?.parentElement;
+    expect(surface?.className).toContain("bg-surface-raised");
+    expect(surface?.className).toContain("ring-line");
+    expect(surface?.className).not.toContain("dock");
+    expect(surface?.className).not.toContain("text-white");
+  });
+
+  it("gives every control a line of help for its tooltip, following the armed tool", async () => {
+    await renderToolbar({ showModeTabs: true });
+    for (const [group, key] of [
+      ["move", "move"],
+      ["frame", "frame"],
+      ["hand", "hand"],
+      ["text", "text"],
+      ["comment", "comment"],
+    ] as const) {
+      expect({
+        group,
+        description: mainButton(group)?.dataset.description,
+      }).toEqual({ group, description: `designEditor.toolHelp.${key}` });
+    }
+    const modeHelp = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-mode-tab]"),
+    ).map((tab) => tab.dataset.description);
+    expect(modeHelp).toEqual([
+      "designEditor.toolHelp.interact",
+      "designEditor.toolHelp.design",
+    ]);
+
+    // oracle-change: the Page (screen) variant left the Frame group; pages are canvases, not drawn.
+    await renderToolbar({ activeTool: "frame" });
+    expect(mainButton("frame")?.dataset.description).toBe(
+      "designEditor.toolHelp.frame",
+    );
   });
 
   it("renders nothing in Interact while the top bar carries the mode switch", async () => {
@@ -417,17 +610,11 @@ describe("DesignBottomToolbar", () => {
     ).toBeTruthy();
     expect(groups()).toEqual([]);
     const edit = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="designEditor.modes.edit"]',
+      'button[aria-label="designEditor.topBar.modeDesign"]',
     );
     expect(edit).toBeTruthy();
     await act(async () => edit?.click());
     expect(onModeChange).toHaveBeenCalledExactlyOnceWith("edit");
-  });
-
-  it("lists the Move group as Move, Hand and Scale", async () => {
-    await renderToolbar();
-
-    expect(optionKeys("move")).toEqual(["move", "hand", "scale"]);
   });
 
   it("scrolls sideways on a phone without handing the swipe to browser history", async () => {
@@ -438,25 +625,32 @@ describe("DesignBottomToolbar", () => {
     );
     expect(toolbar?.classList.contains("overflow-x-auto")).toBe(true);
     expect(toolbar?.classList.contains("overscroll-x-contain")).toBe(true);
+    if (!toolbar) throw new Error("Toolbar missing");
+    const wheel = (init: WheelEventInit) => {
+      const event = new WheelEvent("wheel", { cancelable: true, ...init });
+      Object.defineProperty(event, "ctrlKey", { value: init.ctrlKey ?? false });
+      return toolbar.dispatchEvent(event);
+    };
+    expect(wheel({ deltaX: -300 })).toBe(false);
+    expect(wheel({ deltaY: 300 })).toBe(true);
+    expect(wheel({ deltaX: -300, ctrlKey: true })).toBe(true);
+    Object.defineProperty(toolbar, "scrollWidth", { value: 500 });
+    expect(wheel({ deltaX: -300 })).toBe(true);
   });
 
   it.each([
     ["move", "designEditor.tools.move", "onMove"],
     ["hand", "designEditor.tools.hand", "onHand"],
-    ["scale", "designEditor.tools.scale", "onScale"],
   ] as const)(
-    "projects the armed %s sub-tool onto the Move button and runs it on click",
+    "gives %s its own button, armed by its own tool, that runs only its handler",
     async (activeTool, label, handler) => {
-      const handlers = {
-        onMove: vi.fn(),
-        onHand: vi.fn(),
-        onScale: vi.fn(),
-      };
+      const handlers = { onMove: vi.fn(), onHand: vi.fn() };
       await renderToolbar({ activeTool, ...handlers });
 
-      expect(mainButton("move")?.getAttribute("aria-label")).toBe(label);
-      expect(mainButton("move")?.getAttribute("aria-pressed")).toBe("true");
-      await act(async () => mainButton("move")?.click());
+      const group = activeTool;
+      expect(mainButton(group)?.getAttribute("aria-label")).toBe(label);
+      expect(mainButton(group)?.getAttribute("aria-pressed")).toBe("true");
+      await act(async () => mainButton(group)?.click());
       expect(handlers[handler]).toHaveBeenCalledOnce();
       for (const other of Object.values(handlers)) {
         if (other !== handlers[handler]) expect(other).not.toHaveBeenCalled();
@@ -464,47 +658,14 @@ describe("DesignBottomToolbar", () => {
     },
   );
 
-  it("lists the Frame group as Frame and Screen only", async () => {
-    await renderToolbar();
-
-    expect(optionKeys("frame")).toEqual(["frame", "screen"]);
-  });
-
-  it("lists the Shapes group as the six shapes, then Image/video after a divider", async () => {
-    await renderToolbar();
-
-    expect(optionKeys("shapes")).toEqual([
-      "rect",
-      "line",
-      "arrow",
-      "ellipse",
-      "polygon",
-      "star",
-      "image-video",
-    ]);
-    expect(
-      Array.from(
-        container.querySelectorAll<HTMLElement>(
-          '[data-group="shapes"] [data-separator-before="true"]',
-        ),
-      ).map((item) => item.dataset.option),
-    ).toEqual(["image-video"]);
-  });
-
-  it("makes Text and Comment single top-level buttons with no menu", async () => {
+  it("makes every tool a single top-level button with no menu", async () => {
     const onText = vi.fn();
     const onCommentPin = vi.fn();
     await renderToolbar({ onText, onCommentPin });
 
-    expect(optionKeys("text")).toEqual([]);
-    expect(optionKeys("comment")).toEqual([]);
-    expect(mainButton("text")?.getAttribute("aria-label")).toBe(
-      "designEditor.tools.text",
-    );
+    for (const group of ["move", "hand", "frame", "text", "pen", "comment"])
+      expect(optionKeys(group)).toEqual([]);
     expect(mainButton("text")?.dataset.primaryShortcut).toBe("T");
-    expect(mainButton("comment")?.getAttribute("aria-label")).toBe(
-      "designEditor.pinComment",
-    );
     expect(mainButton("comment")?.dataset.primaryShortcut).toBe("C");
     await act(async () => mainButton("text")?.click());
     expect(onText).toHaveBeenCalledOnce();
@@ -512,63 +673,38 @@ describe("DesignBottomToolbar", () => {
     expect(onCommentPin).toHaveBeenCalledOnce();
   });
 
-  it("arms the Frame, Screen and shape tools through the right handlers", async () => {
+  it("arms Frame through its handler, and resets what it draws to a Frame", async () => {
     const onFrame = vi.fn();
     const onFrameToolDrawsChange = vi.fn();
-    const onShape = vi.fn();
-    await renderToolbar({ onFrame, onFrameToolDrawsChange, onShape });
+    await renderToolbar({ onFrame, onFrameToolDrawsChange });
 
-    await act(async () => option("screen")?.click());
-    expect(onFrameToolDrawsChange).toHaveBeenLastCalledWith("screen");
-    expect(onFrame).toHaveBeenCalledOnce();
-    await act(async () => option("frame")?.click());
+    await act(async () => mainButton("frame")?.click());
     expect(onFrameToolDrawsChange).toHaveBeenLastCalledWith("frame");
-    expect(onFrame).toHaveBeenCalledTimes(2);
-    await act(async () => option("star")?.click());
-    expect(onShape).toHaveBeenLastCalledWith("star");
+    expect(onFrame).toHaveBeenCalledOnce();
   });
 
-  it("shows the armed shape on the Shapes button while inserting, and keeps it, unarmed, afterwards", async () => {
-    const onShape = vi.fn();
-    await renderToolbar({ onShape });
-    expect(iconOf("shapes")).toBe("square");
-    expect(pressed("shapes")).toBe("false");
-
-    await renderToolbar({ onShape, activeTool: "ellipse" });
-    expect(mainButton("shapes")?.getAttribute("aria-label")).toBe(
-      "designEditor.tools.ellipse",
+  it("leaves the Frame button unarmed while a shortcut-drawn shape is in use", async () => {
+    await renderToolbar({ activeTool: "ellipse" });
+    expect(mainButton("frame")?.getAttribute("aria-label")).toBe(
+      "designEditor.tools.frame",
     );
-    expect(iconOf("shapes")).toBe("oval");
-    expect(pressed("shapes")).toBe("true");
-
-    // The tool changes under the toolbar, as a hotkey would change it.
-    await renderToolbar({ onShape, activeTool: "line" });
-    expect(iconOf("shapes")).toBe("line");
-    expect(pressed("shapes")).toBe("true");
-
-    // Drawing is over and the canvas is back on Move.
-    await renderToolbar({ onShape, activeTool: "move" });
-    expect(iconOf("shapes")).toBe("line");
-    expect(pressed("shapes")).toBe("false");
-    expect(pressed("move")).toBe("true");
-    await act(async () => mainButton("shapes")?.click());
-    expect(onShape).toHaveBeenCalledExactlyOnceWith("line");
+    expect(pressed("frame")).toBe("false");
   });
 
   it("highlights a group while any of its tools is armed, and only that group", async () => {
-    await renderToolbar({ activeTool: "star" });
-    expect(pressed("shapes")).toBe("true");
-    for (const group of ["move", "frame", "text", "pen", "comment"]) {
+    await renderToolbar({ activeTool: "frame" });
+    expect(pressed("frame")).toBe("true");
+    for (const group of ["move", "hand", "text", "pen", "comment"]) {
       expect(pressed(group), group).toBe("false");
     }
 
     await renderToolbar({ activeTool: "text" });
     expect(pressed("text")).toBe("true");
-    expect(pressed("shapes")).toBe("false");
+    expect(pressed("frame")).toBe("false");
 
-    await renderToolbar({ activeTool: "pen" });
-    expect(pressed("pen")).toBe("true");
-    expect(pressed("text")).toBe("false");
+    await renderToolbar({ activeTool: "hand" });
+    expect(pressed("hand")).toBe("true");
+    expect(pressed("move")).toBe("false");
 
     await renderToolbar({
       activeTool: "comment",
@@ -576,67 +712,25 @@ describe("DesignBottomToolbar", () => {
       pinMode: true,
     });
     expect(pressed("comment")).toBe("true");
-    expect(pressed("pen")).toBe("false");
+    expect(pressed("text")).toBe("false");
 
     // A comment tool left over from a pin session is not armed without pin mode.
     await renderToolbar({ activeTool: "comment", pinMode: false });
     expect(pressed("comment")).toBe("false");
   });
 
-  it("shows the armed Frame or Screen on the Frame button and keeps the last one once another tool is armed", async () => {
-    await renderToolbar();
-    expect(iconOf("frame")).toBe("frame");
-
-    await renderToolbar({ activeTool: "frame", frameToolDraws: "screen" });
-    expect(mainButton("frame")?.getAttribute("aria-label")).toBe(
-      "designEditor.tools.screen",
-    );
-    expect(iconOf("frame")).toBe("devices");
-    expect(pressed("frame")).toBe("true");
-
-    await renderToolbar({ activeTool: "rect", frameToolDraws: "screen" });
-    expect(mainButton("frame")?.getAttribute("aria-label")).toBe(
-      "designEditor.tools.screen",
-    );
-    expect(pressed("frame")).toBe("false");
-    expect(pressed("shapes")).toBe("true");
+  it("leaves out Comment where a widget ticket cannot write it", async () => {
+    await renderToolbar({ showModeTabs: true, canComment: false });
+    expect(groups()).toEqual(["move", "hand", "frame", "text", "pen"]);
   });
 
-  it("names every chevron after its group, not after the armed variant", async () => {
-    await renderToolbar({ activeTool: "ellipse" });
-
-    const optionsLabel = (group: string) =>
-      container
-        .querySelector<HTMLElement>(`[data-group="${group}"]`)
-        ?.getAttribute("data-options-label");
-    expect(optionsLabel("frame")).toBe(
-      'designEditor.tools.options {"tool":"designEditor.tools.frame"}',
-    );
-    expect(optionsLabel("shapes")).toBe(
-      'designEditor.tools.options {"tool":"designEditor.tools.shapes"}',
-    );
-  });
-
-  it("dims Image/video until storage is configured but keeps it clickable", async () => {
-    await renderToolbar();
-    expect(option("image-video")?.getAttribute("data-dimmed")).toBe("true");
-
-    setUploadStatus({
-      data: { configured: true },
-      isSuccess: true,
-      isLoading: false,
-      isFetching: false,
-    });
-    await renderToolbar();
-    expect(option("image-video")?.getAttribute("data-dimmed")).toBe("false");
-  });
-
+  // oracle-change(templates/design/app/components/design/FileStorageStatusGates.test.tsx): deleted the Image/video dimming test; the option no longer exists.
   it("carries the mode tabs only where the top bar is absent", async () => {
     setUploadStatus();
     const onModeChange = vi.fn();
     await renderToolbar({ showModeTabs: false, onModeChange });
     for (const label of [
-      "designEditor.modes.edit",
+      "designEditor.topBar.modeDesign",
       "designEditor.modes.interact",
     ]) {
       expect(
@@ -651,45 +745,41 @@ describe("DesignBottomToolbar", () => {
     expect(interact).toBeTruthy();
     expect(
       container
-        .querySelector('button[aria-label="designEditor.modes.edit"]')
+        .querySelector('button[aria-label="designEditor.topBar.modeDesign"]')
         ?.getAttribute("aria-pressed"),
     ).toBe("true");
     await act(async () => interact?.click());
     expect(onModeChange).toHaveBeenCalledWith("interact");
   });
 
-  it("leaves out comments where a widget ticket cannot write them", async () => {
-    setUploadStatus();
-    const modeTab = (mode: string) =>
-      container.querySelector(
-        `button[aria-label="designEditor.modes.${mode}"]`,
-      );
-
-    await renderToolbar({ showModeTabs: true, canComment: false });
-    expect(optionKeys("pen")).toEqual(["pen"]);
-    expect(groups()).toEqual(["move", "frame", "shapes", "text", "pen"]);
-    expect(modeTab("edit")).toBeTruthy();
-    expect(modeTab("interact")).toBeTruthy();
-  });
-
-  async function openImageVideoGate() {
-    const imageVideo = container.querySelector<HTMLButtonElement>(
-      '[data-option="image-video"]',
+  // oracle-change: the storage prompt is a toast raised by the required-storage event (paste or drop), not a popover from the removed Image/video option.
+  async function openStorageGate() {
+    await act(async () => {
+      window.dispatchEvent(new Event(DESIGN_FILE_STORAGE_REQUIRED_EVENT));
+    });
+  }
+  async function storageToast() {
+    const entry = toasts.open.get("design-file-storage-setup");
+    if (!entry) return null;
+    const host = document.createElement("div");
+    document.body.append(host);
+    await act(async () =>
+      createRoot(host).render(entry.content as React.ReactNode),
     );
-    expect(imageVideo).toBeTruthy();
-    await act(async () => imageVideo?.click());
+    return host;
   }
 
   it("shows retry instead of setup while status is unresolved", async () => {
     const initialStatus = setUploadStatus();
     await renderToolbar();
 
-    expect(container.querySelector("[data-dialog]")).toBeNull();
-    await openImageVideoGate();
-    expect(container.querySelector("[data-dialog]")).not.toBeNull();
-    const pendingRetry = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Retry",
-    );
+    expect(await storageToast()).toBeNull();
+    await openStorageGate();
+    const pending = await storageToast();
+    expect(pending).not.toBeNull();
+    const pendingRetry = Array.from(
+      pending?.querySelectorAll("button") ?? [],
+    ).find((button) => button.textContent === "Retry");
     expect(pendingRetry).toBeTruthy();
     await act(async () => pendingRetry?.click());
     expect(initialStatus.refetch).toHaveBeenCalledOnce();
@@ -701,13 +791,11 @@ describe("DesignBottomToolbar", () => {
     });
     await renderToolbar();
 
-    expect(
-      container.querySelector<HTMLInputElement>('input[type="file"]')?.disabled,
-    ).toBe(true);
-    expect(container.querySelector("[data-dialog]")).not.toBeNull();
-    expect(container.querySelector("[data-storage-setup]")).toBeNull();
-    expect(container.textContent).toContain("Couldn't check storage");
-    const retry = Array.from(container.querySelectorAll("button")).find(
+    const errored = await storageToast();
+    expect(errored).not.toBeNull();
+    expect(errored?.querySelector("[data-storage-setup]")).toBeNull();
+    expect(errored?.textContent).toContain("Couldn't check storage");
+    const retry = Array.from(errored?.querySelectorAll("button") ?? []).find(
       (button) => button.textContent === "Retry",
     );
     expect(retry).toBeTruthy();
@@ -724,13 +812,24 @@ describe("DesignBottomToolbar", () => {
     });
     await renderToolbar();
 
-    expect(container.querySelector("[data-dialog]")).toBeNull();
-    await openImageVideoGate();
-    expect(container.querySelector("[data-storage-setup]")).not.toBeNull();
-    expect(container.textContent).not.toContain("Retry");
+    expect(await storageToast()).toBeNull();
+    await openStorageGate();
+    const setup = await storageToast();
+    expect(setup?.querySelector("[data-storage-setup]")).not.toBeNull();
+    expect(setup?.textContent).not.toContain("Retry");
   });
 
-  it("enables media selection only after status confirms storage is configured", async () => {
+  it("closes the setup toast once storage is configured", async () => {
+    setUploadStatus({
+      data: { configured: false },
+      isSuccess: true,
+      isLoading: false,
+      isFetching: false,
+    });
+    await renderToolbar();
+    await openStorageGate();
+    expect(toasts.open.has("design-file-storage-setup")).toBe(true);
+
     setUploadStatus({
       data: { configured: true },
       isSuccess: true,
@@ -738,13 +837,7 @@ describe("DesignBottomToolbar", () => {
       isFetching: false,
     });
     await renderToolbar();
-
-    const mediaInput =
-      container.querySelector<HTMLInputElement>('input[type="file"]');
-    expect(mediaInput?.disabled).toBe(false);
-    const click = vi.spyOn(mediaInput!, "click");
-    await openImageVideoGate();
-    expect(click).toHaveBeenCalledOnce();
-    expect(container.querySelector("[data-storage-setup]")).toBeNull();
+    expect(toasts.open.has("design-file-storage-setup")).toBe(false);
   });
+  // oracle-change(templates/design/app/components/design/FileStorageStatusGates.test.tsx): deleted the media-input enablement test; the toolbar no longer owns a file input.
 });

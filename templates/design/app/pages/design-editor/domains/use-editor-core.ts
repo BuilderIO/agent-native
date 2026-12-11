@@ -1,9 +1,6 @@
-import {
-  isAssistantChatHistoryVersion,
-  type AssistantChatHistoryVersion,
-} from "@agent-native/core/client/agent-chat";
 import { useSession } from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   useIsMcpAppWidgetEmbed,
@@ -11,7 +8,7 @@ import {
 } from "@agent-native/core/client/mcp-app-host";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { useExternalAgentHost } from "@agent-native/toolkit/app/chat";
-import { type AssistantChatHistoryConfig } from "@agent-native/toolkit/app/chat/chat/history-types";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useState,
@@ -23,7 +20,6 @@ import {
   type SetStateAction,
 } from "react";
 import { useParams, useLocation } from "react-router";
-import { toast } from "sonner";
 
 import type { PreviewThemeStatus } from "@/components/design/design-canvas/preview-theme";
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
@@ -42,6 +38,7 @@ import {
 import { isBuilderHostEmbed } from "@/lib/builder-host-origin";
 import { leaveCanvasOutcomeDesign } from "@/lib/canvas-load-outcome";
 import { setCanvasOutcomeContext } from "@/lib/canvas-outcome-tracking";
+import { createDesignChatHistory } from "@/lib/design-chat-history";
 import { isEmbedChromeRequested } from "@/lib/embed-chrome";
 import { SHELL_DESIGN_ID } from "@/lib/shell-design";
 
@@ -82,6 +79,7 @@ export function useEditorCore() {
   const t = useT();
   const fileUploadStatus = useFileUploadStatus();
   const externalAgentHost = useExternalAgentHost();
+  const hostChat = useHostChat() !== null;
   const applePlatform = useApplePlatform();
   const shortcut = (binding: string) =>
     formatShortcutLabel(binding, applePlatform);
@@ -194,38 +192,10 @@ export function useEditorCore() {
     () => (id ? ({ type: "design" as const, id } as const) : null),
     [id],
   );
-  const designChatHistory = useMemo<
-    AssistantChatHistoryConfig | undefined
-  >(() => {
-    if (!designChatScope) return undefined;
-    const designId = designChatScope.id;
-    return {
-      list: {
-        action: "list-design-versions",
-        args: (threadId) => ({
-          designId,
-          limit: 100,
-          ...(threadId ? { threadId } : {}),
-        }),
-        getVersions: (result: unknown) => {
-          const versions =
-            result && typeof result === "object"
-              ? (result as { versions?: unknown }).versions
-              : undefined;
-          return Array.isArray(versions)
-            ? versions.filter(isAssistantChatHistoryVersion)
-            : null;
-        },
-      },
-      restore: {
-        action: "restore-design-version",
-        args: (version: AssistantChatHistoryVersion) => ({
-          designId,
-          versionId: version.id,
-        }),
-      },
-    };
-  }, [designChatScope]);
+  const designChatHistory = useMemo(
+    () => (id ? createDesignChatHistory(id) : undefined),
+    [id],
+  );
   const {
     link: detectedFigmaComposerLink,
     onComposerTextChange: handleComposerTextChange,
@@ -388,8 +358,10 @@ export function useEditorCore() {
             requestTransactionId: next.transactionId ?? null,
           });
         }
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return;
       }
@@ -446,6 +418,7 @@ export function useEditorCore() {
           (status.kind === "unavailable" ||
             (previous.kind === "ready" &&
               previous.scheme === status.scheme &&
+              previous.authored === status.authored &&
               previous.darkStyles === status.darkStyles))
         ) {
           return current;
@@ -752,6 +725,7 @@ export function useEditorCore() {
     t,
     fileUploadStatus,
     externalAgentHost,
+    hostChat,
     shortcut,
     id,
     session,

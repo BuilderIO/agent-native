@@ -2,6 +2,36 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "하위 항목",
+  subItemsParentColumnName: "상위 항목",
+  addSubItem: "하위 항목 추가",
+  newSubItemTitle: "새 하위 항목 제목",
+  openSubItemsOf: "{{title}}의 하위 항목 펼치기",
+  closeSubItemsOf: "{{title}}의 하위 항목 접기",
+  subItemsContextRow: "일치하는 하위 항목이 있어 표시됨",
+  failedToAddSubItem: "하위 항목을 추가하지 못했습니다",
+  subItemAddedAtTopLevel: "행이 추가되었지만 하위 항목으로 추가되지 않았습니다",
+  subItemLoop: "행을 자기 자신이나 자신의 하위 항목 아래에 중첩할 수 없습니다.",
+  subItemOneParent: "행에는 상위 항목을 하나만 지정할 수 있습니다.",
+  failedToTurnOnSubItems: "하위 항목을 켜지 못했습니다",
+  searchForAParent: "상위 항목 검색",
+  removeParent: "상위 항목 제거",
+  dependencies: "종속성",
+  dependenciesBlockedByColumnName: "차단 원인",
+  dependenciesBlockingColumnName: "차단 대상",
+  dependencyLoop:
+    "행은 자기 자신이나, 이미 직접 또는 다른 행을 거쳐 차단하고 있는 행에 의해 차단될 수 없습니다.",
+  dependencyRowNotEditable:
+    "이 행 중 하나를 편집할 수 없어 해당 행의 ‘차단 원인’을 바꿀 수 없습니다.",
+  dependencyChanged: "저장하는 동안 이 행들이 변경되었습니다. 다시 시도하세요.",
+  failedToTurnOnDependencies: "종속성을 켜지 못했습니다",
+  turnOffDependenciesQuestion: "종속성을 끌까요?",
+  turnOffDependenciesDescription:
+    "‘차단 원인’ 및 ‘차단 대상’ 열과 그 안의 모든 링크가 삭제됩니다. 되돌릴 수 없습니다.",
+  turnOff: "끄기",
+  failedToTurnOffDependencies: "종속성을 끄지 못했습니다",
+  searchForABlocker: "이 행들을 차단하는 행 검색",
+  clearBlockedBy: "‘차단 원인’ 비우기",
   fitToWidth: "너비에 맞추기",
   githubLinkTitle: "GitHub 폴더 연결",
   githubNewCollectionTitle: "GitHub 폴더로 새 컬렉션 만들기",
@@ -106,31 +136,95 @@ const database = {
   githubDetailFolder: "폴더",
   githubDetailBranch: "브랜치",
   githubDetailVersion: "버전",
-  githubDetailUpdated: "마지막 업데이트",
-  githubCheckForUpdates: "업데이트 확인",
+  sourceDetailUpdated: "마지막 업데이트",
   githubOpenFolder: "GitHub에서 열기",
-  githubUnlinkFolder: "폴더 연결 해제…",
   githubUnlinkTitle: "이 GitHub 폴더의 연결을 해제할까요?",
   githubUnlinkBodyOne:
     "페이지 1개는 여기에 남아 편집할 수 있는 일반 페이지가 됩니다. GitHub의 변경 사항은 더 이상 들어오지 않습니다. 나중에 이 폴더를 다시 연결하려면 새 컬렉션을 사용해야 합니다.",
   githubUnlinkBody:
     "페이지 {{count}}개는 여기에 남아 편집할 수 있는 일반 페이지가 됩니다. GitHub의 변경 사항은 더 이상 들어오지 않습니다. 나중에 이 폴더를 다시 연결하려면 새 컬렉션을 사용해야 합니다.",
-  githubUnlink: "연결 해제",
-  githubUnlinking: "연결 해제하는 중…",
-  githubUnlinkedToast:
+  sourceUnlinkConfirm: "연결 해제",
+  sourceUnlinking: "연결 해제하는 중…",
+  sourceUnlinkedToast:
     "연결을 해제했습니다. 페이지는 그대로 남아 있으며 이제 편집할 수 있습니다.",
-  githubUnlinkFailed: "폴더 연결을 해제하지 못했습니다",
+  sourceSyncNow: "지금 동기화",
+  sourceUnlink: "연결 해제…",
+  sourceUnlinkFailed: "연결을 해제하지 못했습니다",
+  sourceFromBuilderModel: "Builder의 {{name}} 모델에서 가져옴",
+  sourceDetailsFromBuilderModel: "Builder의 {{name}} 모델에서 가져온 세부 정보",
+  sourceDetailsFromNotionDatabase:
+    "Notion의 {{name}} 데이터베이스에서 가져온 세부 정보",
+  sourceDetailModel: "모델",
+  sourceDetailDatabase: "데이터베이스",
+  sourceUnlinkBuilderTitle: "이 Builder 모델의 연결을 해제할까요?",
+  sourceUnlinkBuilderBodyOne:
+    "페이지 1개는 여기에 남아 편집할 수 있는 일반 페이지가 됩니다. Builder의 변경 사항은 더 이상 들어오지 않습니다.",
+  sourceUnlinkBuilderBody:
+    "페이지 {{count}}개는 여기에 남아 편집할 수 있는 일반 페이지가 됩니다. Builder의 변경 사항은 더 이상 들어오지 않습니다.",
+  sourceUnlinkNotionTitle: "이 Notion 데이터베이스의 연결을 해제할까요?",
+  sourceUnlinkNotionBodyOne:
+    "페이지 1개는 여기에 남고 계속 편집할 수 있습니다. Notion의 세부 정보는 더 이상 들어오지 않습니다.",
+  sourceUnlinkNotionBody:
+    "페이지 {{count}}개는 여기에 남고 계속 편집할 수 있습니다. Notion의 세부 정보는 더 이상 들어오지 않습니다.",
+  sourceProblemNotion: "Notion에서 업데이트하지 못했습니다.",
+  sourceProblemBuilder: "Builder에서 업데이트하지 못했습니다.",
+  sourceShowingDetailsAsOf: "{{time}} 기준 세부 정보를 표시하고 있습니다.",
+  notionSyncedToast: "Notion에서 업데이트했습니다.",
   githubFromFolder: "GitHub의 {{folder}} 폴더에서 가져옴",
   githubFromRepo: "GitHub의 {{repo}}에서 가져옴",
-  githubUpdatedAgo: "{{time}} 업데이트됨",
-  githubJustNow: "방금",
-  githubNotUpdatedYet: "아직 업데이트되지 않음",
+  sourceUpdatedAgo: "{{time}} 업데이트됨",
+  sourceJustNow: "방금",
+  sourceNotUpdatedYet: "아직 업데이트되지 않음",
   githubEditOnGitHub: "GitHub에서 편집",
-  githubDetails: "세부 정보",
+  sourceDetails: "세부 정보",
   githubNotShownOne: "파일 1개 표시 안 됨",
   githubNotShown: "파일 {{count}}개 표시 안 됨",
   githubNotShownHeading: "표시되지 않음",
-  githubShowingAsOf: "{{time}} 기준 페이지를 표시하고 있습니다.",
+  sourceShowingPagesAsOf: "{{time}} 기준 페이지를 표시하고 있습니다.",
+  sourcePanelFromGitHubFolder:
+    "페이지는 {{repo}}의 {{folder}} 폴더에서 가져옵니다.",
+  sourcePanelFromGitHubRepo: "페이지는 {{repo}}에서 가져옵니다.",
+  sourcePanelFromBuilderModel: "페이지는 {{name}} 모델에서 가져옵니다.",
+  sourcePanelDetailsFromBuilderModel:
+    "세부 정보는 {{name}} 모델에서 가져와 여기의 일치하는 페이지에 추가됩니다.",
+  sourcePanelDetailsFromNotionDatabase:
+    "세부 정보는 {{name}} 데이터베이스에서 가져와 여기의 일치하는 페이지에 추가됩니다.",
+  sourceUpToDate: "최신 상태 · {{time}} 확인",
+  sourceNoDetailsChosen: "아직 선택한 세부 정보가 없습니다.",
+  sourceLoadingPageContent:
+    "페이지 내용 불러오는 중: {{total}}개 중 {{done}}개",
+  sourceEditingGitHub:
+    "이 페이지는 여기서 편집할 수 없습니다. GitHub에서 편집하세요.",
+  sourceEditingNotion:
+    "Notion의 세부 정보는 여기서 편집할 수 없습니다. Notion에서 편집하세요.",
+  sourceEditingBuilderDetails:
+    "Builder의 세부 정보는 여기서 편집할 수 없습니다. Builder에서 편집하세요.",
+  sourceEditingBuilderReadOnly: "여기서 한 편집은 Builder로 보내지지 않습니다.",
+  sourceEditingBuilderStageOnly:
+    "여기서 한 편집은 검토용으로 Builder에 저장되며 게시되지 않습니다.",
+  sourceEditingBuilderPublish:
+    "여기서 한 편집은 검토 후 라이브 사이트에 반영됩니다.",
+  sourceNoChangesWaiting: "대기 중인 변경 사항 없음",
+  sourcePagesChangedOne: "페이지 1개 변경됨",
+  sourcePagesChanged: "페이지 {{count}}개 변경됨",
+  sourceChangesCheckFailed: "변경 사항을 확인하지 못했습니다.",
+  sourceReviewAndSend: "검토 후 보내기",
+  sourceMore: "더 보기",
+  sourceBuilderEditsHeading: "내 편집 내용 처리 방식",
+  sourceBuilderEditsDontSend: "보내지 않기",
+  sourceBuilderEditsSaveForReview: "검토용으로 Builder에 저장",
+  sourceBuilderEditsPublish: "라이브 사이트에 게시",
+  sourceBuilderPublishConfirmTitle: "편집 내용을 라이브 사이트에 게시할까요?",
+  sourceBuilderPublishConfirmBody:
+    "검토 후 여기서 보낸 편집 내용은 바로 라이브 사이트에 반영됩니다.",
+  sourceMatchedOn: "페이지는 {{field}} 기준으로 연결됩니다.",
+  sourceMatchedOnIgnoringCase:
+    "페이지는 {{field}} 기준으로 연결되며, 대소문자는 무시합니다.",
+  sourceMatchedOnCustom:
+    "페이지는 사용자 지정 규칙에 따라 {{field}} 기준으로 연결됩니다.",
+  sourceUnlinkKeepsPages: "페이지는 여기에 남고 직접 편집할 수 있게 됩니다.",
+  sourceUnlinkKeepsDetailPages: "페이지는 여기에 남고 계속 편집할 수 있습니다.",
+  sourceChooseDetails: "세부 정보 선택",
   githubSyncingProgress:
     "변경 사항을 가져오는 중: 파일 {{total}}개 중 {{done}}개",
   githubPicturesWaiting:
@@ -345,6 +439,8 @@ const database = {
   checksOnly: "검사만",
   pushed: "푸시됨",
   ready: "준비됨",
+  openFullScreen: "전체 화면으로 열기",
+  closeFullScreen: "전체 화면 닫기",
   openAsFullPage: "전체 페이지로 열기",
   pick: "및 선택",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -358,7 +454,6 @@ const database = {
   addProperty: "속성 추가",
   back: "뒤로",
   builderSpace: "Builder 공간",
-  connectNotionFirst: "먼저 Notion 연결",
   connected: "연결됨",
   builderBulkUpdateNotStaged: "Builder 대량 업데이트가 스테이징되지 않음",
   builderBulkUpdateStaged: "Builder 대량 업데이트가 스테이징됨",
@@ -366,8 +461,6 @@ const database = {
   builderWriteModeWasNotChanged: "Builder 쓰기 모드가 변경되지 않았습니다",
   closeDatabaseSettings: "컬렉션 설정 닫기",
   closeSearch: "검색 닫기",
-  databaseRowsAndLocalPropertiesWereKeptIntact:
-    "컬렉션 행과 로컬 속성은 유지되었습니다.",
   failedToAttachSource: "소스를 연결하지 못했습니다",
   failedToCreateRow: "행을 생성하지 못했습니다",
   pageCreatedCollectionRefreshFailed:
@@ -424,6 +517,7 @@ const database = {
   newProperty: "새 속성",
   newViewName: "새 보기 이름",
   nextDatabasePage: "다음 컬렉션 페이지",
+  previewPosition: "{{index}} / {{total}}",
   nextMonth: "다음 달",
   nextTimelineRange: "다음 타임라인 범위",
   noRowsMatchThisView: "이 보기에 일치하는 행이 없습니다",
@@ -439,6 +533,25 @@ const database = {
   resizeNameColumn: "이름 열 크기 조정",
   search: "검색",
   saveForEveryone: "모두에게 저장",
+  notSaved: "저장 안 됨",
+  notSavedNote: "이 변경 사항은 나만 볼 수 있습니다.",
+  resetToSavedView: "저장된 보기로 재설정",
+  savedForEveryone: "모두에게 저장됨",
+  undo: "실행 취소",
+  undoSaveSavedSince:
+    "그 후 다른 사람이 이 보기를 저장했으므로 그 사람이 남긴 상태로 유지됩니다.",
+  sortedBy: "정렬 기준",
+  sortDragHandle: "{{sort}} 끌기",
+  removeSortLine: "정렬 제거: {{sort}}",
+  filterShowingWhere: "다음 조건의 행 표시",
+  filterRowShown: "{{count}}개 행 표시됨",
+  filterRowsShown: "{{count}}개 행 표시됨",
+  filterNone: "필터가 없습니다. 모든 행이 표시됩니다.",
+  filterAnd: "그리고",
+  filterNoRowsMatchSearch: "이 보기에서 “{{search}}”와 일치하는 행이 없습니다",
+  filterRowHiddenBy: "“{{row}}”은(는) 일치하지만 필터가 숨기고 있습니다:",
+  filterAGroup: "필터 그룹",
+  filterAndMore: "외 {{count}}개",
   filterRows: "행",
   searchBuilderModels: "Builder 모델 검색",
   searchGroupProperties: "그룹 속성 검색",
@@ -448,8 +561,6 @@ const database = {
   searchProperties: "속성 검색",
   somethingWentWrong: "문제가 발생했습니다",
   sort: "정렬",
-  sourceDisconnected: "소스 연결 해제됨",
-  sourceWasNotDisconnected: "소스 연결이 해제되지 않았습니다",
   sources: "소스",
   table: "표",
   tryAgain: "다시 시도하세요.",
@@ -463,6 +574,69 @@ const database = {
   unfreezeColumns: "열 고정 해제",
   selectAllLoadedRows: "불러온 모든 행 선택",
   clearSelectedRows: "행 선택 해제",
+  fillWithAi: "AI로 채우기",
+  fillWithAiTitle: "AI로 {{name}} 채우기",
+  fillWithAiDescription:
+    "행마다 AI가 따로 실행되어 해당 행의 페이지를 읽고 그 행의 셀에만 씁니다.",
+  fillWithAiDescriptionOptions:
+    "행마다 AI가 따로 실행되어 해당 행의 페이지를 읽고 이 열의 옵션 중에서 고릅니다.",
+  fillWithAiInstructionLabel: "각 셀에 무엇을 넣을까요?",
+  fillWithAiInstructionPlaceholder: "예: 검색 결과에 쓸 페이지 한 문장 설명",
+  fillWithAiRewrite: "값이 있는 셀도 다시 쓰기",
+  fillWithAiCount_zero: "이 보기의 빈 셀 {{count}}개를 채웁니다",
+  fillWithAiCount_one: "이 보기의 빈 셀 {{count}}개를 채웁니다",
+  fillWithAiCount_two: "이 보기의 빈 셀 {{count}}개를 채웁니다",
+  fillWithAiCount_few: "이 보기의 빈 셀 {{count}}개를 채웁니다",
+  fillWithAiCount_many: "이 보기의 빈 셀 {{count}}개를 채웁니다",
+  fillWithAiCount_other: "이 보기의 빈 셀 {{count}}개를 채웁니다",
+  fillWithAiRewriteCount_zero: "이 보기의 셀 {{count}}개를 채웁니다",
+  fillWithAiRewriteCount_one: "이 보기의 셀 {{count}}개를 채웁니다",
+  fillWithAiRewriteCount_two: "이 보기의 셀 {{count}}개를 채웁니다",
+  fillWithAiRewriteCount_few: "이 보기의 셀 {{count}}개를 채웁니다",
+  fillWithAiRewriteCount_many: "이 보기의 셀 {{count}}개를 채웁니다",
+  fillWithAiRewriteCount_other: "이 보기의 셀 {{count}}개를 채웁니다",
+  fillWithAiNothingEmpty: "이 보기의 모든 셀에 이미 값이 있습니다.",
+  fillWithAiNoRows: "이 보기에는 채울 행이 없습니다.",
+  fillWithAiTooMany:
+    "AI로 채우기는 한 번에 최대 {{max}}개 셀까지 채웁니다. 보기를 필터링해 행 수를 줄이세요.",
+  fillWithAiLoadedOnly: "지금까지 불러온 행만 포함됩니다.",
+  fillWithAiAlreadyRunning: "이 열은 이미 채우는 중입니다.",
+  fillWithAiNeedsSetup: "셀을 채우려면 AI를 설정하세요.",
+  fillWithAiSetUp: "AI 설정",
+  fillWithAiStart: "채우기",
+  fillWithAiStartFailed: "채우기를 시작하지 못했습니다.",
+  fillProgress: "{{total}}개 중 {{done}}개 채우는 중",
+  fillStopping: "중지하는 중…",
+  fillStop: "중지",
+  fillStopLabel: "{{name}} 채우기 중지",
+  fillStopFailed: "채우기를 중지하지 못했습니다.",
+  fillCellWaiting: "대기 중",
+  fillCellRunning: "채우는 중…",
+  fillCellFailed: "채우지 못함",
+  fillTryAgain: "다시 시도",
+  fillRetryFailed: "다시 시도하지 못했습니다.",
+  fillOpenChat: "채팅 열기",
+  fillEditInChat: "채팅에서 편집",
+  fillStarted_zero: "{{name}}의 셀 {{count}}개를 채우는 중입니다.",
+  fillStarted_one: "{{name}}의 셀 {{count}}개를 채우는 중입니다.",
+  fillStarted_two: "{{name}}의 셀 {{count}}개를 채우는 중입니다.",
+  fillStarted_few: "{{name}}의 셀 {{count}}개를 채우는 중입니다.",
+  fillStarted_many: "{{name}}의 셀 {{count}}개를 채우는 중입니다.",
+  fillStarted_other: "{{name}}의 셀 {{count}}개를 채우는 중입니다.",
+  fillFinished: "{{name}} 채우기를 마쳤습니다.",
+  fillFinishedWithFailures_zero:
+    "{{name}} 채우기를 마쳤습니다. 셀 {{count}}개를 채우지 못했습니다.",
+  fillFinishedWithFailures_one:
+    "{{name}} 채우기를 마쳤습니다. 셀 {{count}}개를 채우지 못했습니다.",
+  fillFinishedWithFailures_two:
+    "{{name}} 채우기를 마쳤습니다. 셀 {{count}}개를 채우지 못했습니다.",
+  fillFinishedWithFailures_few:
+    "{{name}} 채우기를 마쳤습니다. 셀 {{count}}개를 채우지 못했습니다.",
+  fillFinishedWithFailures_many:
+    "{{name}} 채우기를 마쳤습니다. 셀 {{count}}개를 채우지 못했습니다.",
+  fillFinishedWithFailures_other:
+    "{{name}} 채우기를 마쳤습니다. 셀 {{count}}개를 채우지 못했습니다.",
+  fillStoppedAnnouncement: "{{name}} 채우기를 중지했습니다.",
 };
 
 const databaseExactEnglish = {
@@ -482,7 +656,6 @@ const databaseExactEnglish = {
   calendarBy: "日历依据",
   checkingBuilderConnection: "正在检查 Builder 连接",
   clearAll: "全部清除",
-  clearFilters: "清除筛选器",
   clearSearchAndFilters: "清除搜索和筛选器",
   clearSorts: "清除排序",
   clearSort: "清除排序",
@@ -587,6 +760,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "로컬 작업 사본",
+  workingCopyAdded: "{{time}} 추가됨",
+  workingCopyUnavailable: "작업 사본을 더 이상 사용할 수 없습니다",
+  workingCopyMediaUnavailable:
+    "작업 사본 페이지에는 이미지와 미디어를 추가할 수 없습니다.",
+  workingCopyLocalMediaHidden:
+    "작업 사본에서는 로컬 미디어가 표시되지 않습니다.",
+  workingCopyBlockHidden: "이 블록은 작업 사본에서 표시되지 않습니다.",
   interruptedPicker:
     "지난번에 폴더 선택기가 완료되지 않아 이 브라우저 프로필에서 비활성화되었습니다. Agent-Native Desktop, Chrome, Edge 또는 다른 Chromium 브라우저를 사용하세요.",
   unsupportedElectron:
@@ -640,6 +821,19 @@ const editor = {
   githubSourceReadOnly:
     "보기 전용. 이 페이지는 GitHub의 파일을 따르며 푸시할 때마다 업데이트됩니다.",
   githubSourceOpenFile: "GitHub에서 열기",
+  syncedPageBuilder: "이 페이지는 Builder의 {{name}} 모델에서 가져왔습니다.",
+  syncedPageBuilderReadOnly:
+    "여기서 편집한 내용은 Builder로 보내지지 않습니다.",
+  syncedPageBuilderStageOnly:
+    "여기서 편집한 내용은 검토 후 Builder에 저장할 수 있지만 게시되지는 않습니다.",
+  syncedPageBuilderPublish:
+    "여기서 편집한 내용은 검토 후 Builder에 게시할 수 있습니다.",
+  syncedPageNotion:
+    "이 페이지의 일부 세부 정보는 Notion의 {{name}} 데이터베이스에서 가져오며 여기서는 보기 전용입니다.",
+  syncedPageSourceUnreadable: "이 페이지의 출처를 확인하지 못했습니다.",
+  syncedPageCheckAgain: "다시 시도",
+  localFileMissing:
+    "파일을 더 이상 사용할 수 없습니다. 디스크에서 이동되거나 삭제되어 이 페이지를 편집할 수 없습니다.",
   textColor: "텍스트 색상",
   resizeColumns: "열 너비 조절",
   backgroundColor: "배경색",
@@ -703,6 +897,15 @@ const editor = {
     moveChanged: "이동하기 전에 블록이 바뀌어 아무것도 이동하지 않았습니다.",
     moveFailed: "블록을 {{title}}(으)로 이동할 수 없습니다",
     openPage: "열기",
+    copyLink: "링크 복사",
+    linkCopied: "링크를 복사했습니다",
+    copyLinkFailed: "링크를 복사하지 못했습니다",
+    linkNotReady:
+      "이 블록의 링크가 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.",
+    linkedBlockDeleted: "이 링크가 가리키는 블록이 삭제되었습니다.",
+    linkedBlockMissing: "이 링크가 가리키는 블록을 찾을 수 없습니다.",
+    linkedBlockLookupFailed:
+      "이 링크가 가리키는 블록을 열 수 없습니다. 페이지를 새로고침한 뒤 다시 시도하세요.",
   },
   noDocumentSelected: "선택한 문서가 없습니다.",
   registryBlockLoadError: "{{type}} 블록을 불러올 수 없습니다: {{message}}",
@@ -833,6 +1036,9 @@ const editor = {
     imageUploadsFailed:
       "이미지 {{total}}개 중 {{failed}}개를 업로드할 수 없습니다.",
     imageView: "이미지 보기",
+    imagePosition: "{{current}} / {{total}}",
+    nextImage: "다음 이미지",
+    previousImage: "이전 이미지",
     keptYourAltText: "입력한 대체 텍스트를 유지했습니다.",
     link: "링크",
     loadingAssetsPicker: "자산 선택기 로드 중",
@@ -974,6 +1180,8 @@ const editor = {
     noMatchingPropertyTypes: "일치하는 속성 유형이 없습니다.",
     typeChangeUnavailable:
       "기존 값을 보호하기 위해 속성 유형을 변경할 수 없습니다.",
+    propertyChangedElsewhere:
+      "이 속성이 다른 곳에서 변경되어 변경 내용이 저장되지 않았습니다. 지금은 최신 설정이 표시됩니다.",
     notMappedToBuilder: "빌더에 매핑되지 않았습니다.",
     onlyBlocksPropertyWarning:
       "이는 이 객체 유형에 존재하는 유일한 블록 특성입니다. 이 유형의 모든 개체에 대한 기본 콘텐츠(본문)가 삭제됩니다.",
@@ -1026,6 +1234,10 @@ const editor = {
     remove: "제거",
     removeFileOrMedia: "{{name}} 제거",
     removeOption: "{{name}} 옵션 제거",
+    optionInUse:
+      "{{name}} 옵션이 아직 사용 중입니다. 해당 행을 다른 옵션으로 옮기고 보기 필터에서 뺀 다음 제거하세요.",
+    optionKeptByRule:
+      "규칙이 {{name}} 옵션을 사용하고 있어 규칙을 변경하기 전에는 제거할 수 없습니다.",
     removePerson: "{{name}} 제거",
     renameOption: "옵션 {{name}} 이름 바꾸기",
     reorderOption: "옵션 {{name}} 순서 변경",
@@ -1052,6 +1264,7 @@ const editor = {
       "모든 행, 모든 사용자에게 적용됩니다. 보기에서는 여전히 숨길 수 있습니다.",
   },
   slash: {
+    ai: "AI",
     audio: "오디오",
     audioDescription: "오디오 업로드 또는 삽입",
     basicBlocks: "기본 블록",
@@ -1066,6 +1279,8 @@ const editor = {
     fourColumns: "4열",
     codeBlock: "코드 블록",
     codeBlockDescription: "코드 조각",
+    interactiveHtml: "대화형 HTML",
+    interactiveHtmlDescription: "페이지에서 실행되는 HTML",
     toggleHeading1: "토글 제목 1",
     toggleHeading2: "토글 제목 2",
     toggleHeading3: "토글 제목 3",
@@ -1073,6 +1288,12 @@ const editor = {
     collapsibleBlockDescription: "접이식 블록",
     database: "컬렉션",
     databaseDescription: "이 페이지 안의 인라인 컬렉션",
+    linkedView: "컬렉션의 연결된 보기",
+    linkedViewDescription: "기존 컬렉션을 자체 탭과 함께 여기에 표시",
+    linkedViewSearch: "컬렉션 검색…",
+    linkedViewLoading: "컬렉션 불러오는 중…",
+    linkedViewLoadFailed: "컬렉션을 불러올 수 없습니다",
+    linkedViewEmpty: "컬렉션을 찾을 수 없습니다",
     collectionInline: "컬렉션 — 인라인",
     collectionInlineDescription: "이 페이지 안에 컬렉션 추가",
     collectionFullPage: "컬렉션 — 전체 페이지",
@@ -1185,6 +1406,8 @@ const editor = {
     orgLinkCanView: "링크가 있는 조직의 모든 사용자가 볼 수 있습니다.",
     pin: "고정",
     unpin: "고정 해제",
+    fullWidth: "전체 너비",
+    fullWidthUpdateFailed: "페이지 너비를 변경할 수 없습니다.",
     printDialogOpened: "인쇄 대화상자가 열렸습니다.",
     printDialogOpenedDescription:
       "PDF로 저장을 선택하여 내보내기를 완료합니다.",
@@ -1378,10 +1601,17 @@ const comments = {
   openRowComments_other: "{{title}}의 열린 댓글 {{count}}개",
   openRow: "행 열기",
   suggestions: "제안",
-  suggestionAdd: "추가",
-  suggestionDelete: "삭제",
-  suggestionWith: "변경 후",
-  suggestionReplace: "변경 전",
+  suggestionReplaceWith: "“{{old}}”을(를) “{{new}}”(으)로 바꾸기",
+  suggestionAddText: "“{{text}}” 추가",
+  suggestionRemoveText: "“{{text}}” 삭제",
+  suggestionAddParagraph: "단락 “{{text}}” 추가",
+  suggestionRemoveParagraph: "단락 “{{text}}” 삭제",
+  suggestionFormat: "“{{text}}” 서식 지정: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” 서식 제거: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” 뒤에 줄바꿈 추가",
+  suggestionRemoveLineBreak: "“{{text}}” 뒤의 줄바꿈 제거",
+  suggestionAddParagraphBreak: "“{{text}}” 뒤에 단락 나누기 추가",
+  suggestionRemoveParagraphBreak: "“{{text}}” 뒤의 단락 나누기 제거",
   suggestionDetails: "제안 세부정보",
   proposalEditCount_other: "편집 {{count}}개",
   acceptRemaining: "나머지 수락",
@@ -1439,6 +1669,7 @@ const reference = {
 const sidebarPinned = {
   recent: "최근 방문",
   customizeSidebar: "사이드바 사용자 지정",
+  sections: "사이드바 섹션",
   noRecentVisits: "최근 방문 기록 없음",
   noPinnedItems: "고정된 항목 없음",
   showMore: "더 보기",
@@ -1491,6 +1722,11 @@ const exactEnglish = {
     suggestionRejectFailed: "제안을 거부하지 못했습니다",
     proposalAcceptFailed: "이 제안들을 수락하지 못했습니다",
     proposalRejectFailed: "이 제안들을 거부하지 못했습니다",
+    suggestionUndoAcceptFailed: "이 제안의 수락을 취소하지 못했습니다",
+    suggestionUndoAcceptEdited:
+      "수락한 뒤 해당 텍스트가 수정되어 수락 상태로 유지됩니다. 텍스트를 직접 되돌려 주세요.",
+    suggestionUndoAcceptDecidedAgain:
+      "그 이후 다시 열리거나 다시 수락되어 현재 상태 그대로 유지됩니다.",
     suggestionDecisionReverted:
       "다시 대기 중입니다. 그 이후에 입력한 내용은 유지됩니다.",
     proposalDecisionReverted:
@@ -1505,6 +1741,20 @@ const exactEnglish = {
       doneShortcut: "소스 닫기 (Esc)",
       editDiagram: "다이어그램 편집",
       cantDraw: "이 다이어그램을 그릴 수 없습니다",
+    },
+    interactiveHtml: {
+      untitled: "대화형 HTML",
+      showSource: "소스 표시",
+      hideSource: "소스 숨기기",
+      copyHtml: "HTML 복사",
+      copied: "HTML을 복사했습니다",
+      copyFailed: "HTML을 복사할 수 없습니다",
+      copyLink: "이 블록의 링크 복사",
+      fullScreen: "전체 화면",
+      closeFullScreen: "전체 화면 닫기",
+      run: "실행",
+      runHint: "이 블록은 격리된 프레임에서 자체 코드를 실행합니다.",
+      runsOnPage: "페이지에서 실행",
     },
     failedToCreatePage: "페이지를 만들지 못했습니다",
     slash: {
@@ -1611,6 +1861,46 @@ const history = {
   historyGroupGitHub: "GitHub에서 동기화됨",
   historyGroupOperation: "작업",
   historyGroupRestore: "복원",
+  historyGroupNamed: "이름 있는 버전",
+  historyAllChanges: "모든 변경 사항",
+  historyCompareIdentical: "이 버전은 현재 페이지와 같습니다.",
+  historyCompareLabel: "이 버전에서 현재 페이지까지의 변경 사항",
+  historyCompareLoadError: "현재 페이지와 비교할 수 없습니다.",
+  historyCompareTitle: "제목",
+  historyCompareWithCurrent: "현재와 비교",
+  historyNameCurrentVersion: "현재 버전 이름 지정",
+  historyNameVersion: "이 버전 이름 지정",
+  historyNamedVersions: "이름 있는 버전",
+  historyPreview: "미리 보기",
+  historyRemoveVersionName: "이름 제거",
+  historyRenameVersion: "이름 변경",
+  historySaveVersionName: "이름 저장",
+  historyVersionNameFailed: "이 버전에 이름을 지정할 수 없습니다.",
+  historyVersionNameLabel: "버전 이름",
+  historyVersionNameRemoved: "이름을 제거했습니다.",
+  historyVersionNameTaken:
+    "이 페이지의 다른 버전에 이미 “{{name}}” 이름이 붙어 있습니다.",
+  historyVersionNamed: "“{{name}}”(으)로 저장했습니다.",
+  historyViewMode: "보기",
+  historyGroupUndo: "실행 취소",
+  historyGroupAgentUndo: "에이전트 실행 취소",
+  historyViewChanges: "변경 사항 보기",
+  historyChangesLoadError: "이 변경 사항을 불러오지 못했습니다.",
+  historyChangesNone: "표시할 변경 사항이 없습니다.",
+  historyChangesInParts:
+    "중간에 다른 사람이 페이지를 편집해서 이 변경 사항은 나뉘어 표시됩니다.",
+  historyChangesMore: "처음 100개의 변경 사항을 표시합니다.",
+  historyUndoChanges: "이 변경 사항 실행 취소",
+  historyUndoingChanges: "실행 취소하는 중…",
+  historyUndoTooMany:
+    "변경 사항이 너무 많아 한 번에 실행 취소할 수 없습니다. 대신 체크포인트를 복원하세요.",
+  historyUndoFailed: "이 변경 사항을 실행 취소하지 못했습니다.",
+  historyChangesUndone: "변경 사항을 실행 취소했습니다.",
+  historyUndoAlreadyDone: "이 변경 사항은 이미 실행 취소되었습니다.",
+  historyUndoPartly:
+    "실행 취소했습니다. 단, 그 뒤에 누군가 편집한 블록은 그대로 둡니다. 이 변경 사항이 그 블록을 어떻게 바꿨는지는 아래와 같습니다.",
+  historyUndoNothing:
+    "아무것도 실행 취소하지 않았습니다. 변경된 블록이 모두 그 뒤에 편집되어 그대로 둡니다. 이 변경 사항이 바꾼 내용은 아래와 같습니다.",
   historyLoadError: "버전 기록을 불러오지 못했습니다.",
   historyLoadMore: "더 불러오기",
   historyLinkedLocalRestoreUnavailable:
@@ -1697,7 +1987,6 @@ const overrides = {
     builderRowsLoadingBackground:
       "Builder가 백그라운드에서 행을 계속 로드하고 있습니다.",
     attachingReadOnly: "연결 중 · 읽기 전용",
-    builderRowsLoadingHitSnag: "Builder 행 로드 중 문제가 발생했습니다.",
     opening: "여는 중...",
   },
   localFiles: localFiles,
@@ -1797,6 +2086,15 @@ const overrides = {
     labCreativeContext: "크리에이티브 컨텍스트",
     labCreativeContextDescription:
       "Content에서 제어된 참조 컨텍스트를 연결하고 재사용합니다.",
+    labRules: "규칙",
+    labRulesDescription:
+      "행이 추가되거나 다른 열이 바뀌면 컬렉션의 열을 자동으로 설정합니다.",
+    labSubItems: "하위 항목",
+    labSubItemsDescription:
+      "표 보기와 목록 보기에서 컬렉션의 행을 상위 행 아래에 중첩하고, 각 행의 페이지에 하위 항목을 나열합니다.",
+    labDependencies: "종속성",
+    labDependenciesDescription:
+      "컬렉션에 ‘차단 원인’과 ‘차단 대상’ 열을 추가해 각 행이 어떤 행을 기다리는지 표시할 수 있게 합니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",
@@ -1826,6 +2124,9 @@ const overrides = {
     pageMissing: "이 페이지는 존재하지 않습니다",
     pageInTrash: "이 페이지는 휴지통에 있습니다",
     pageInTrashAskOwner: "소유자에게 복원을 요청하세요.",
+    pageInTrashFileDeleted:
+      "파일이 삭제되었거나 폴더 밖으로 이동되어 이 페이지가 휴지통으로 이동했습니다. 복원해도 파일은 다시 만들어지지 않습니다.",
+    localFileGone: "파일을 더 이상 사용할 수 없습니다",
     openTrash: "휴지통 열기",
     goToMyPages: "내 페이지로 이동",
     noPageDescription: "사이드바에서 페이지를 선택하거나 새로 만드세요.",
@@ -1954,6 +2255,27 @@ const overrides = {
     mentionPeople: "사람",
     mentionPeopleLoadFailed: "사람 목록을 불러오지 못했습니다.",
     mentionAgents: "에이전트",
+    mentionYourAgents: "내 에이전트",
+    t3AgentDescription: "내 요금제로, T3 Code를 통해",
+    t3AgentAuthor: "{{agent}}, {{name}} 님 대신",
+    t3PickThread: "{{agent}}이(가) 답할 스레드 선택",
+    t3SearchThreads: "{{agent}} 스레드 검색",
+    t3NewThread: "새 스레드",
+    t3PickedThread: "선택한 스레드",
+    t3LastAnsweredHere: "이 페이지에서 마지막으로 답한 스레드",
+    t3AnsweringThisDiscussion: "이 토론에 답하고 있는 스레드",
+    t3OtherThreads: "최근 스레드",
+    t3NoThreads: "일치하는 스레드가 없습니다.",
+    t3ThreadsLoadFailed:
+      "스레드를 불러오려 했지만 T3 Code에 연결할 수 없습니다.",
+    t3Sending: "{{agent}}에 보내는 중…",
+    t3Working: "{{agent}}이(가) {{thread}}에서 작업 중…",
+    t3NeedsYou: "{{agent}}이(가) T3 Code에서 회원님을 기다리고 있습니다.",
+    t3OpenInT3: "T3 Code에서 열기",
+    t3Failed: "{{agent}}이(가) 답하지 못했습니다: {{reason}}",
+    t3FailedUnknown: "문제가 발생했습니다.",
+    t3Unreachable:
+      "지금은 T3 Code에 연결할 수 없습니다. 이 페이지가 열려 있는 동안 Content가 계속 시도합니다.",
     identityPerson: "사용자",
     identityEffort: "추론 강도",
     acceptEdits_other: "편집 {{count}}개 수락",
@@ -2027,11 +2349,28 @@ const overrides = {
     aiCancelled: "AI 요청이 중지됨",
     aiStop: "중지",
     aiStopping: "중지 중…",
+    aiSuggestionReady: "수정을 제안했습니다",
+    aiBusyInThread:
+      "AI가 아직 이 스레드에서 작업 중입니다. 답변을 기다리거나 중지한 다음 다시 보내세요.",
+    aiFailedNoReason: "AI가 이유를 밝히지 않고 멈췄습니다.",
+    aiStoppedEarly: "AI가 끝내기 전에 멈췄습니다.",
+    aiStoppedRateLimited:
+      "AI 제공업체가 지금 요청을 제한하고 있습니다. 1분 기다린 후 다시 시도하세요.",
+    aiStoppedTimeLimit: "AI가 끝내기 전에 시간 제한에 도달했습니다.",
+    aiSignInToUse: "로그인하여 사용",
     aiReplyToAi: "AI에게 답글",
     aiReplyingToAi: "AI에게 답글 작성 중",
     aiOpenConversation: "AI 대화 열기",
     aiConversationPrefill: "이 댓글 대화 계속하기…",
     aiConversationUnavailable: "이 AI 대화를 사용할 수 없습니다.",
+    aiRetryRefusedNewer:
+      "AI가 이 스레드의 더 최근 메시지에 이미 답하고 있습니다.",
+    aiRetryRefusedStarted: "이 AI 요청은 이미 다시 시작되었습니다.",
+    aiRetryRefusedResolved: "다시 시도하려면 스레드를 다시 여세요.",
+    aiRetryRefusedEditApplied:
+      "AI가 이 메시지를 위해 이미 페이지를 수정했습니다. 다시 시도하는 대신 변경 사항을 확인하세요.",
+    aiRetryRefusedViewOnly:
+      "에이전트는 이 페이지를 보기만 할 수 있어 AI가 여기서 댓글에 답할 수 없습니다.",
     aiFollowUpYou: "나",
     aiFollowUpIncomplete: "이 답변은 완료되기 전에 종료되었습니다.",
     aiRequestCouldNotBeConfirmed: "AI 요청을 확인할 수 없습니다",

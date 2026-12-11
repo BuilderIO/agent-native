@@ -11,11 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { typeRichEditorText } from "./comment-composer-test-utils";
 import type { MentionEntry } from "./comment-drafts";
-import {
-  CommentComposer,
-  type CommentAiDraft,
-  type CommentDiscardKind,
-} from "./CommentComposer";
+import type { CommentAiDraft, CommentDiscardKind } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 const mentionMembers = vi.hoisted(() => ({
   current: {
@@ -104,7 +101,7 @@ describe("CommentComposer rich recipient", () => {
     const composer = useRef<TiptapComposerHandle>(null);
     handle = composer.current;
     return (
-      <CommentComposer
+      <TestCommentComposer
         ref={(next) => {
           composer.current = next;
           handle = next;
@@ -296,7 +293,9 @@ describe("CommentComposer rich recipient", () => {
         '[data-agent-native-composer-popover="true"] [role="alert"] button',
       );
       expect(retry?.getAttribute("data-mention-index")).toBe("-1");
-      expect(retry?.className).toContain("bg-muted");
+      // oracle-change: the selected Retry button uses the soft variant and is the active descendant.
+      expect(retry?.getAttribute("data-variant")).toBe("soft");
+      expect(editor().getAttribute("aria-activedescendant")).toBe(retry?.id);
 
       await press("Enter");
       expect(refetch).toHaveBeenCalledTimes(1);
@@ -376,7 +375,7 @@ describe("CommentComposer rich recipient", () => {
     function ControlledOwner({ value }: { value: string }) {
       const [aiDraft, setAiDraft] = useState<CommentAiDraft | null>(initialAi);
       return (
-        <CommentComposer
+        <TestCommentComposer
           value={value}
           onChange={vi.fn()}
           onSubmit={submit}

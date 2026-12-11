@@ -1,4 +1,4 @@
-import { IconCheck, IconChevronDown } from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import {
   useEffect,
   useRef,
@@ -556,7 +556,7 @@ export function FontSizeField({
                 disabled={disabled}
                 className="size-5 text-muted-foreground [&_svg]:size-3"
               >
-                <IconChevronDown className="size-3" />
+                <ChevronDownIcon className="size-3" />
               </InputGroupButton>
             </PopoverTrigger>
           </InputGroupAddon>
@@ -596,7 +596,7 @@ export function FontSizeField({
                   className="cursor-pointer gap-2 py-1 ps-1.5 text-[11px] font-medium tabular-nums"
                 >
                   <span className="flex size-3.5 shrink-0 items-center justify-center">
-                    <IconCheck className="size-3.5" aria-hidden="true" />
+                    <CheckIcon className="size-3.5" aria-hidden="true" />
                   </span>
                   {formatFontSize(value)}
                 </CommandItem>
@@ -617,7 +617,7 @@ export function FontSizeField({
                 >
                   <span className="flex size-3.5 shrink-0 items-center justify-center">
                     {currentKey === scaleSizeKey(size) ? (
-                      <IconCheck className="size-3.5" aria-hidden="true" />
+                      <CheckIcon className="size-3.5" aria-hidden="true" />
                     ) : null}
                   </span>
                   {formatFontSize(size)}

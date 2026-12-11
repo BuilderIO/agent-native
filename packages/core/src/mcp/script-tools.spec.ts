@@ -265,6 +265,167 @@ describe("mcpScript on defineAction", () => {
   });
 });
 
+const writeContract = {
+  rowBound: () => 1,
+  receiptLocator: (args: { key: string }) => ({
+    scope: "rows",
+    idempotencyKey: args.key,
+    payloadDigest: `digest-${args.key}`,
+  }),
+  reconcile: async () => ({ status: "absent" as const }),
+  fence: async () => ({ status: "fenced" as const }),
+  destructive: false,
+};
+
+const approvalContract = {
+  preview: (args: { key: string }) => [
+    { target: `Row ${args.key}`, field: "Owner", now: "Ada", after: "Grace" },
+  ],
+  freshness: {
+    reads: { "get-row": () => [] },
+    recheck: async () => [],
+  },
+};
+
+function approvalAction(fields: Record<string, unknown> = {}) {
+  return defineAction({
+    description: "Set a row's owner",
+    schema: z.object({ key: z.string() }),
+    needsApproval: true,
+    mcpScript: "write",
+    mcpScriptWrite: writeContract,
+    mcpScriptApproval: approvalContract,
+    run: async () => ({}),
+    ...fields,
+  } as never);
+}
+
+describe("mcpScriptApproval on defineAction", () => {
+  it("lets a write that asks for approval into scripts only with a preview and freshness notes", () => {
+    const action = approvalAction();
+    expect(action.mcpScript).toBe("write");
+    expect(typeof action.mcpScriptApproval?.preview).toBe("function");
+    expect(() => approvalAction({ mcpScriptApproval: undefined })).toThrow(
+      /asks for approval or is consequential/,
+    );
+    expect(() =>
+      approvalAction({
+        mcpScriptApproval: { preview: approvalContract.preview },
+      }),
+    ).toThrow(/preview function and freshness/);
+  });
+
+  it("refuses the opt-in without an approval rule, on a read, or with a user turn or the review page", () => {
+    expect(() => approvalAction({ needsApproval: undefined })).toThrow(
+      /for an action that asks for approval/,
+    );
+    expect(
+      approvalAction({ needsApproval: undefined, mcpNeedsApproval: () => true })
+        .mcpScriptApproval,
+    ).toBeDefined();
+    expect(() =>
+      defineAction({
+        description: "Read",
+        schema: z.object({}),
+        readOnly: true,
+        needsApproval: true,
+        mcpScript: "read",
+        mcpScriptApproval: approvalContract,
+        run: async () => ({}),
+      } as never),
+    ).toThrow(/needs mcpScript: "write"/);
+    expect(() =>
+      defineAction({
+        description: "Not scriptable",
+        schema: z.object({}),
+        mcpScriptApproval: approvalContract,
+        run: async () => ({}),
+      } as never),
+    ).toThrow(/needs mcpScript: "write"/);
+    expect(() => approvalAction({ approvalProof: "review-page" })).toThrow(
+      /user turn or the review page/,
+    );
+    expect(() =>
+      approvalAction({ publicAgent: { isConsequential: true } }),
+    ).toThrow(/consequential/);
+  });
+});
+
+describe("the approval opt-in in the script catalog", () => {
+  const read = entry();
+  const asks = approvalAction() as unknown as ActionEntry;
+  const unopted = entry({
+    readOnly: false,
+    needsApproval: true,
+    mcpScript: "write",
+    mcpScriptWrite: writeContract,
+  });
+
+  it("keeps an action that asks for approval out unless it opts in and the connection can ask", () => {
+    expect(mcpScriptCallPolicy("set-owner", asks, { writes: true })).toEqual({
+      allowed: false,
+      reason: "needs-approval",
+    });
+    expect(
+      mcpScriptCallPolicy("set-owner", asks, { writes: true, approvals: true }),
+    ).toEqual({ allowed: true });
+    expect(mcpScriptCallPolicy("set-owner", asks, { approvals: true })).toEqual(
+      { allowed: false, reason: "mutating" },
+    );
+    expect(
+      mcpScriptCallPolicy("raw-write", unopted, {
+        writes: true,
+        approvals: true,
+      }),
+    ).toEqual({ allowed: false, reason: "needs-approval" });
+    expect(
+      mcpScriptCallPolicy(
+        "set-owner",
+        { ...asks, requiresUserTurn: true } as ActionEntry,
+        { writes: true, approvals: true },
+      ),
+    ).toEqual({ allowed: false, reason: "needs-approval" });
+  });
+
+  it("changes nothing in the catalog or its descriptions until an action opts in", () => {
+    const without = { "get-row": read };
+    const before = mcpScriptToolDescriptors(
+      buildMcpScriptCatalog(without, { writes: true }),
+    );
+    const after = mcpScriptToolDescriptors(
+      buildMcpScriptCatalog(without, { writes: true, approvals: true }),
+    );
+    expect(after).toEqual(before);
+    expect(before[0]?.description).not.toContain("Promise.all");
+    expect(before[0]?.description).toContain(
+      `${MCP_SCRIPT_LIMITS.inFlightCalls} at once`,
+    );
+  });
+
+  it("tells models to start approval writes together, and declares which functions ask", () => {
+    const catalog = buildMcpScriptCatalog(
+      { "get-row": read, "set-owner": asks },
+      { writes: true, approvals: true },
+    );
+    expect(catalog.approvals).toBe(true);
+    expect([...catalog.byFunction.keys()]).toEqual(["getRow", "setOwner"]);
+    const run = mcpScriptToolDescriptors(catalog)[0];
+    expect(run.description).toContain("Promise.all");
+    expect(run.description).toContain(
+      `Limits: ${MCP_SCRIPT_LIMITS.calls} calls, any number of them started at once (the server runs ${MCP_SCRIPT_LIMITS.inFlightCalls} at a time),`,
+    );
+    expect(mcpScriptDeclaration("set-owner", asks)).toContain(
+      "may ask the person to approve it: start these calls together with Promise.all",
+    );
+    expect(
+      buildMcpScriptCatalog(
+        { "set-owner": asks },
+        { writes: true, approvals: false },
+      ).byFunction.size,
+    ).toBe(0);
+  });
+});
+
 describe("the script catalog", () => {
   it("names functions in camelCase and leaves both sides of a collision out", () => {
     expect(mcpScriptFunctionName("get-document")).toBe("getDocument");
@@ -362,6 +523,19 @@ describe("the script catalog", () => {
     expect(run!.description).toContain("- api.getDocument: Read one document");
     expect(search!.name).toBe("search-actions");
     expect(search!.annotations.readOnlyHint).toBe(true);
+  });
+
+  it("tells run-script's callers how much of a returned value comes back", () => {
+    const run = mcpScriptToolDescriptors(
+      buildMcpScriptCatalog({ "get-document": entry() }),
+    ).find((tool) => tool.name === "run-script");
+    expect(run?.description).toContain(
+      "Limits: 64 calls, 8 at once, 8 MB of results read, 30 s, 64 KB of code.",
+    );
+    expect(run?.description).toContain(
+      "The returned value comes back in a reply of at most 30,000 characters",
+    );
+    expect(run?.description).toContain("Return the fields you will use");
   });
 
   it("lists a bounded number of functions in run-script's description", () => {
@@ -519,9 +693,7 @@ describe("script types", () => {
       " ",
     );
     expect(declaration).toContain("n: 1 | 2;");
-    // zod's JSON Schema for a tuple sets neither `minItems` nor `items`, so
-    // the declaration says what that schema allows.
-    expect(declaration).toContain("pair: [string?, number?, ...unknown[]];");
+    expect(declaration).toContain("pair: [string, number];");
     expect(declaration).toContain('kind?: "a" | "b";');
   });
 
@@ -2083,6 +2255,13 @@ describe("script writes", () => {
       expect.objectContaining({ readOnlyHint: false, destructiveHint: false }),
     );
     expect(saving[0]?.description).toContain("write budget");
+    const savingRun = saving.find((tool) => tool.name === "run-script");
+    expect(savingRun?.description).toContain(
+      "Limits: 64 calls, 8 at once, 8 MB of results read, 30 s, 64 KB of code.",
+    );
+    expect(savingRun?.description).toContain(
+      "The returned value comes back in a reply of at most 30,000 characters",
+    );
 
     const deleting = mcpScriptToolDescriptors(
       buildMcpScriptCatalog(

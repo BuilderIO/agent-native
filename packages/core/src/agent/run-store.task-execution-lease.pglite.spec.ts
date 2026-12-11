@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import type { DbExec } from "../db/client.js";
+import { finalizeClaimedAgentChatProcessRunFailure } from "../server/agent-chat/process-run-failure.js";
 import {
   currentExecutionFence,
   withExecutionFence,
@@ -74,6 +75,7 @@ vi.mock("../db/ddl-guard.js", () => ({
 }));
 
 const {
+  abortRunAfterExecutionLeaseClaimFailure,
   AgentRunEventNotPersistedError,
   beginAgentExecutionStep,
   privateExecutionStepInputJson,
@@ -85,6 +87,7 @@ const {
   completeAgentExecutionStep,
   finalizeClaimedBackgroundRunFailure,
   getRunById,
+  getRunStatus,
   getLastTerminalRunEvent,
   CHECKPOINT_TERMINAL_EVENT_SEQ,
   ensureTerminalRunEvent,
@@ -197,7 +200,7 @@ describe("task execution leases", () => {
     await insertRun(retryRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
         WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -698,6 +701,55 @@ describe("task execution leases", () => {
     ).rejects.toMatchObject({ code: "missing_execution_fence" });
   });
 
+  it.each([false, true])(
+    "only aborts failed lease startup before a generation exists (claimed=%s)",
+    async (claimed) => {
+      const runId = `run-failed-lease-startup-${claimed}`;
+      const threadId = `thread-failed-lease-startup-${claimed}`;
+      await insertRun(runId, threadId, runId);
+      if (claimed) await claimTurnExecutionLease(threadId, runId, runId);
+
+      await expect(
+        withExecutionLeaseRequested(() =>
+          abortRunAfterExecutionLeaseClaimFailure(
+            runId,
+            "execution-lease-claim-failed",
+          ),
+        ),
+      ).resolves.toBe(!claimed);
+      await expect(getRunStatus(runId)).resolves.toBe(
+        claimed ? "running" : "aborted",
+      );
+      const terminal = await getLastTerminalRunEvent(runId);
+      const errorCode =
+        terminal?.event.type === "error" ? terminal.event.errorCode : undefined;
+      expect(errorCode).toBe(
+        claimed ? undefined : "aborted_execution-lease-claim-failed",
+      );
+    },
+  );
+
+  it("finalizes a claimed background request that fails before a fence is active", async () => {
+    const runId = "run-process-failure-before-fence";
+    await insertRun(runId, "thread-process-failure-before-fence", runId, {
+      dispatchMode: "background",
+    });
+    expect(await claimBackgroundRun(runId)).toBe(true);
+
+    await expect(
+      withExecutionLeaseRequested(() =>
+        finalizeClaimedAgentChatProcessRunFailure(
+          runId,
+          new Error("database timeout during lease claim"),
+        ),
+      ),
+    ).resolves.toBe(true);
+    await expect(getRunStatus(runId)).resolves.toBe("errored");
+    await expect(getLastTerminalRunEvent(runId)).resolves.toMatchObject({
+      event: { type: "error", errorCode: "background_worker_failed" },
+    });
+  });
+
   it("rejects execution-lease fence reads when the fence is missing", () => {
     expect(() =>
       withExecutionLeaseRequested(() => currentExecutionFence()),
@@ -755,7 +807,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
         WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -817,6 +869,98 @@ describe("task execution leases", () => {
       [threadId, turnId],
     );
     expect(lease.rows[0]?.live).toBe(true);
+  });
+
+  it("does not reap a foreground worker whose lease just lapsed on its own", async () => {
+    const threadId = "thread-reap-lapsed-lease";
+    const turnId = "turn-reap-lapsed-lease";
+    const runId = "run-reap-lapsed-lease";
+    await insertRun(runId, threadId, turnId, { dispatchMode: "foreground" });
+    const fence = await claimTurnExecutionLease(threadId, turnId, runId);
+    const lastRenewalAt = Date.now() - 16_000;
+    await pglite.query(
+      `UPDATE agent_runs
+          SET started_at = ?, heartbeat_at = ?, last_progress_at = ?
+        WHERE id = ?`,
+      [lastRenewalAt, lastRenewalAt, lastRenewalAt, runId],
+    );
+    await pglite.query(
+      `UPDATE agent_execution_leases
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 second',
+              updated_at = clock_timestamp() - INTERVAL '16 seconds'
+        WHERE thread_id = ? AND turn_id = ?`,
+      [threadId, turnId],
+    );
+
+    await expect(reapIfStale(runId)).resolves.toBe(false);
+    await expect(getRunById(runId)).resolves.toMatchObject({
+      status: "running",
+    });
+    await expect(renewTurnExecutionLease(fence)).resolves.toBeUndefined();
+    await pglite.query(
+      `UPDATE agent_execution_leases
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 second',
+              updated_at = clock_timestamp() - INTERVAL '16 seconds'
+        WHERE thread_id = ? AND turn_id = ?`,
+      [threadId, turnId],
+    );
+    await expect(reapIfStale(runId, 0)).resolves.toBe(true);
+    await expect(getRunById(runId)).resolves.toMatchObject({
+      status: "errored",
+      errorCode: "stale_run",
+    });
+  });
+
+  it("still reaps a worker whose lease lapsed long ago or was revoked", async () => {
+    const lapsedLongAgo = {
+      threadId: "thread-reap-long-lapsed-lease",
+      turnId: "turn-reap-long-lapsed-lease",
+      runId: "run-reap-long-lapsed-lease",
+      expiredAgo: "16 seconds",
+      renewedAgo: "31 seconds",
+    };
+    const revoked = {
+      threadId: "thread-reap-revoked-lease",
+      turnId: "turn-reap-revoked-lease",
+      runId: "run-reap-revoked-lease",
+      expiredAgo: "16 seconds",
+      renewedAgo: "16 seconds",
+    };
+    for (const scenario of [lapsedLongAgo, revoked]) {
+      await insertRun(scenario.runId, scenario.threadId, scenario.turnId, {
+        dispatchMode: "foreground",
+      });
+      await claimTurnExecutionLease(
+        scenario.threadId,
+        scenario.turnId,
+        scenario.runId,
+      );
+      const lastRenewalAt = Date.now() - 31_000;
+      await pglite.query(
+        `UPDATE agent_runs
+            SET started_at = ?, heartbeat_at = ?, last_progress_at = ?
+          WHERE id = ?`,
+        [lastRenewalAt, lastRenewalAt, lastRenewalAt, scenario.runId],
+      );
+      await pglite.query(
+        `UPDATE agent_execution_leases
+            SET lease_expires_at = clock_timestamp() - CAST(? AS INTERVAL),
+                updated_at = clock_timestamp() - CAST(? AS INTERVAL)
+          WHERE thread_id = ? AND turn_id = ?`,
+        [
+          scenario.expiredAgo,
+          scenario.renewedAgo,
+          scenario.threadId,
+          scenario.turnId,
+        ],
+      );
+
+      await expect(reapIfStale(scenario.runId)).resolves.toBe(true);
+      await expect(getRunById(scenario.runId)).resolves.toMatchObject({
+        status: "errored",
+        errorCode: "stale_run",
+      });
+    }
   });
 
   it("fences a lapsed lease out once it was revoked, its run ended, or a worker replaced it", async () => {
@@ -885,7 +1029,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
         WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -933,7 +1077,7 @@ describe("task execution leases", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -988,7 +1132,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1026,7 +1170,7 @@ describe("task execution leases", () => {
     const firstFence = await claimTurnExecutionLease(threadId, turnId, runId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1077,7 +1221,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1148,7 +1292,7 @@ describe("task execution leases", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [taskThreadId, taskTurnId],
     );
@@ -1191,7 +1335,7 @@ describe("task execution leases", () => {
     );
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [taskThreadId, taskTurnId],
     );
@@ -1278,7 +1422,7 @@ describe("task execution leases", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, turnId);
@@ -1521,7 +1665,7 @@ describe("task execution leases", () => {
     );
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ? AND generation = CAST(? AS BIGINT)`,
       [threadId, turnId, fence.generation],
     );
@@ -1616,7 +1760,7 @@ describe("task execution leases", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1657,7 +1801,7 @@ describe("run event batches", () => {
     const staleFence = await claimTurnExecutionLease(threadId, turnId, runId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );

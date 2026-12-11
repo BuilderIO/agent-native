@@ -121,7 +121,10 @@ it.each(seedScenarios)(
         updated_at TEXT NOT NULL DEFAULT NOW()::text
       )
     `);
-      vi.doMock("../db/client.js", () => ({ getDbExec: () => exec }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => exec,
+      }));
       vi.doMock("../db/ddl-guard.js", () => ({
         ensureColumnExists: vi.fn().mockResolvedValue(undefined),
         ensureTableExists: vi.fn().mockResolvedValue(undefined),
@@ -210,7 +213,10 @@ it.each([
         paused: false,
         onMissingRead: async () => {},
       });
-      vi.doMock("../db/client.js", () => ({ getDbExec: () => exec }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => exec,
+      }));
       vi.doMock("../db/ddl-guard.js", () => ({
         ensureColumnExists: vi.fn().mockResolvedValue(undefined),
         ensureTableExists: vi.fn().mockResolvedValue(undefined),
@@ -267,7 +273,10 @@ it("invalidates a cached empty doc after a client-backed seed before a write", a
       paused: false,
       onMissingRead: async () => {},
     });
-    vi.doMock("../db/client.js", () => ({ getDbExec: () => exec }));
+    vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
+      getDbExec: () => exec,
+    }));
     vi.doMock("../db/ddl-guard.js", () => ({
       ensureColumnExists: vi.fn().mockResolvedValue(undefined),
       ensureTableExists: vi.fn().mockResolvedValue(undefined),
@@ -319,7 +328,10 @@ it("accepts one initial XmlFragment seed across independent manager instances", 
         updated_at TEXT NOT NULL DEFAULT NOW()::text
       )
     `);
-    vi.doMock("../db/client.js", () => ({ getDbExec: () => exec }));
+    vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
+      getDbExec: () => exec,
+    }));
     vi.doMock("../db/ddl-guard.js", () => ({
       ensureColumnExists: vi.fn().mockResolvedValue(undefined),
       ensureTableExists: vi.fn().mockResolvedValue(undefined),
@@ -401,7 +413,10 @@ it.each([
         paused: false,
         onMissingRead: async () => {},
       });
-      vi.doMock("../db/client.js", () => ({ getDbExec: () => exec }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => exec,
+      }));
       vi.doMock("../db/ddl-guard.js", () => ({
         ensureColumnExists: vi.fn().mockResolvedValue(undefined),
         ensureTableExists: vi.fn().mockResolvedValue(undefined),
@@ -480,7 +495,10 @@ it("replaces only an empty paragraph filler and broadcasts its removal", async (
       paused: false,
       onMissingRead: async () => {},
     });
-    vi.doMock("../db/client.js", () => ({ getDbExec: () => exec }));
+    vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
+      getDbExec: () => exec,
+    }));
     vi.doMock("../db/ddl-guard.js", () => ({
       ensureColumnExists: vi.fn().mockResolvedValue(undefined),
       ensureTableExists: vi.fn().mockResolvedValue(undefined),
@@ -537,6 +555,83 @@ it("replaces only an empty paragraph filler and broadcasts its removal", async (
   } finally {
     manager?.releaseDoc(docId);
     filler.destroy();
+    await pglite.close();
+  }
+});
+
+it("leaves a doc holding any write when asked for an unwritten one", async () => {
+  const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+  const docId = "xml-seed:waiting-write";
+  const writer = new Y.Doc();
+  let manager: typeof import("./ydoc-manager.js") | null = null;
+  try {
+    await pglite.exec(`
+      CREATE TABLE _collab_docs (
+        doc_id TEXT PRIMARY KEY,
+        yjs_state TEXT NOT NULL,
+        text_snapshot TEXT NOT NULL DEFAULT '',
+        version INTEGER NOT NULL DEFAULT 0,
+        updated_at TEXT NOT NULL DEFAULT NOW()::text
+      )
+    `);
+    const exec = createPgliteExec(pglite, {
+      armed: false,
+      paused: false,
+      onMissingRead: async () => {},
+    });
+    vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
+      getDbExec: () => exec,
+    }));
+    vi.doMock("../db/ddl-guard.js", () => ({
+      ensureColumnExists: vi.fn().mockResolvedValue(undefined),
+      ensureTableExists: vi.fn().mockResolvedValue(undefined),
+    }));
+    vi.doMock("./emitter.js", () => ({ emitCollabUpdate: vi.fn() }));
+    manager = await import("./ydoc-manager.js");
+
+    const paragraph = new Y.XmlElement("paragraph");
+    writer.getXmlFragment("default").insert(0, [paragraph]);
+    const earlier = Y.encodeStateAsUpdate(writer);
+    const typed = new Y.XmlText();
+    paragraph.insert(0, [typed]);
+    typed.insert(0, "typed body");
+    const later = Y.encodeStateAsUpdate(
+      writer,
+      Y.encodeStateVectorFromUpdate(earlier),
+    );
+    await manager.applyUpdate(docId, later, "late-tab");
+
+    const waiting = await manager.seedXmlFragmentIfEmpty(
+      docId,
+      xmlSeedUpdate("saved body"),
+      "server-seed",
+      { onlyIfUnwritten: true },
+    );
+    expect(waiting.seeded).toBe(false);
+
+    await manager.applyUpdate(docId, earlier, "late-tab");
+    const body = xmlBody(await manager.getState(docId));
+    expect(body).toContain("typed body");
+    expect(body).not.toContain("saved body");
+
+    writer.getXmlFragment("default").delete(0, 1);
+    await manager.applyUpdate(
+      docId,
+      Y.encodeStateAsUpdate(writer, Y.encodeStateVectorFromUpdate(earlier)),
+      "late-tab",
+    );
+    const cleared = await manager.seedXmlFragmentIfEmpty(
+      docId,
+      xmlSeedUpdate("saved body"),
+      "server-seed",
+      { onlyIfUnwritten: true },
+    );
+    expect(cleared.seeded).toBe(false);
+    expect(xmlBody(await manager.getState(docId))).toBe("");
+  } finally {
+    manager?.releaseDoc(docId);
+    writer.destroy();
     await pglite.close();
   }
 });

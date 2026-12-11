@@ -10,9 +10,10 @@ import {
   BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
   isTerminalRecoveryErrorCode,
 } from "../agent/engine/error-detail.js";
-import type {
-  A2APeerApproval,
-  AgentChatRichEventEnvelope,
+import {
+  UNKNOWN_TOOL_ERROR_CODE,
+  type A2APeerApproval,
+  type AgentChatRichEventEnvelope,
 } from "../agent/types.js";
 import type { ArtifactReceipt } from "../artifacts/detect.js";
 import type { AgentMcpAppPayload } from "../mcp-client/app-result.js";
@@ -54,6 +55,12 @@ export type ContentPart =
       args: Record<string, string>;
       result?: string;
       isError?: boolean;
+      /**
+       * Machine-readable reason from `tool_done`. `unknown_tool` marks a call
+       * that never ran because the model invented the tool name; chat UIs hide
+       * those cells rather than show the raw identifier.
+       */
+      errorCode?: string;
       approvalPause?: true;
       approvalPauseCandidate?: true;
       approvalResumeCandidate?: true;
@@ -83,6 +90,7 @@ export type ContentPart =
        */
       approval?: {
         approvalKey: string;
+        label?: string;
         dismissed?: boolean;
         askId?: string;
         allowPersistentApproval?: false;
@@ -124,6 +132,7 @@ export interface SSEEvent {
   result?: string;
   isError?: boolean;
   completedSideEffect?: boolean;
+  notExecuted?: boolean;
   approvalPause?: boolean;
   artifacts?: ArtifactReceipt[];
   mcpApp?: AgentMcpAppPayload;
@@ -2055,6 +2064,7 @@ export function processEvent(
         if (part.type === "tool-call") {
           part.approval = {
             approvalKey,
+            ...(ev.label ? { label: ev.label } : {}),
             ...(ev.askId ? { askId: ev.askId } : {}),
             ...(ev.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
@@ -2154,6 +2164,12 @@ export function processEvent(
         delete part.approvalPauseCandidate;
         delete part.approvalResumeCandidate;
         if (ev.isError !== undefined) part.isError = ev.isError;
+        if (ev.notExecuted) {
+          part.structuredMeta = { ...part.structuredMeta, notExecuted: true };
+        }
+        if (ev.errorCode === UNKNOWN_TOOL_ERROR_CODE) {
+          part.errorCode = ev.errorCode;
+        }
         if (ev.completedSideEffect !== undefined) {
           part.completedSideEffect = ev.completedSideEffect;
         }
@@ -2165,7 +2181,11 @@ export function processEvent(
         if (ev.chatUIResult !== undefined) {
           part.chatUIResult = ev.chatUIResult;
         }
-        if (part.activity !== true && part.isError !== true) {
+        if (
+          part.activity !== true &&
+          part.isError !== true &&
+          !ev.notExecuted
+        ) {
           markCompletedToolAfterAssistantText(state, part.toolName);
         }
         // Journal/ledger replay merge first (may splice the card at doneIdx —

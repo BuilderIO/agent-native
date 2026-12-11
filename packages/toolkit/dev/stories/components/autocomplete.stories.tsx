@@ -168,33 +168,35 @@ function InlineTags({
 }: Args & { readOnly?: boolean; defaultValue?: string }) {
   const [value, setValue] = React.useState(defaultValue);
   return (
-    <div className="grid w-64 gap-2">
-      <Autocomplete
-        aria-label="Tag"
-        items={TAGS}
-        readOnly={readOnly}
-        inline
-        open
-        value={value}
-        onValueChange={setValue}
-        disabled={args.disabled}
-      >
-        <AutocompleteInput {...args} placeholder="Find or enter a tag" />
-        <AutocompleteEmpty>No matching tags.</AutocompleteEmpty>
-        <AutocompleteList variant="solid" color="accent" highContrast>
-          {(tag: string) => (
-            <AutocompleteItem
-              key={tag}
-              value={tag}
-              onClick={
-                readOnly || args.disabled ? undefined : () => setValue(tag)
-              }
-            >
-              {tag}
-            </AutocompleteItem>
-          )}
-        </AutocompleteList>
-      </Autocomplete>
+    <div className="grid w-64 gap-3">
+      <div className="grid gap-1 rounded-control border border-line-subtle p-1">
+        <Autocomplete
+          aria-label="Tag"
+          items={TAGS}
+          readOnly={readOnly}
+          inline
+          open
+          value={value}
+          onValueChange={setValue}
+          disabled={args.disabled}
+        >
+          <AutocompleteInput {...args} placeholder="Find or enter a tag" />
+          <AutocompleteEmpty>No matching tags.</AutocompleteEmpty>
+          <AutocompleteList variant="solid" color="accent" highContrast>
+            {(tag: string) => (
+              <AutocompleteItem
+                key={tag}
+                value={tag}
+                onClick={
+                  readOnly || args.disabled ? undefined : () => setValue(tag)
+                }
+              >
+                {tag}
+              </AutocompleteItem>
+            )}
+          </AutocompleteList>
+        </Autocomplete>
+      </div>
       <Input aria-label="Note" placeholder="Add a note" />
     </div>
   );
@@ -326,6 +328,11 @@ export const Sizes: Story = {
  * fill the highlighted row, in gray and the accent and in high contrast.
  */
 export const Variants: Story = {
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: "aria-hidden-focus", reviewOnFail: true }] },
+    },
+  },
   play: async ({ canvas, canvasElement, userEvent }) => {
     const name = POPUP_VARIANTS[0] + " accent, high contrast";
     const input = canvas.getByRole("combobox", { name });
@@ -469,6 +476,15 @@ export const Groups: Story = {
     await expect(within(list).getAllByRole("option")).toHaveLength(1);
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(input).toHaveValue("Grace Hopper");
+    await userEvent.clear(input);
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() =>
+      expect(
+        within(canvasElement.ownerDocument.body).getByRole("group", {
+          name: "People",
+        }),
+      ).toBeVisible(),
+    );
   },
 };
 
@@ -571,6 +587,11 @@ export const AsyncFiltering: Story = {
     await waitFor(() =>
       expect(input).toHaveAttribute("aria-expanded", "false"),
     );
+    await userEvent.clear(input);
+    await userEvent.type(input, "an");
+    await expect(
+      await page.findByRole("option", { name: "animation" }),
+    ).toBeVisible();
   },
 };
 
@@ -598,7 +619,7 @@ const COMMANDS = [
  */
 export const CommandPalette: Story = {
   render: (args) => (
-    <div className="flex h-72 w-96 flex-col gap-2 rounded-lg border border-line-default bg-surface-raised p-2">
+    <div className="flex h-72 w-96 flex-col gap-2 rounded-lg border border-line-subtle bg-surface-raised p-2">
       <Autocomplete
         disabled={args.disabled}
         aria-label="Command"

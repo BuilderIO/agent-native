@@ -20,6 +20,10 @@ import {
 import { notifyEditedCommentMentions } from "../server/lib/comment-notifications.js";
 import { commentSubmissionSource } from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import { firstRow } from "../server/lib/first-row.js";
 import {
   MAX_COMMENT_IMAGES,
@@ -161,6 +165,7 @@ export default defineAction({
       images !== undefined;
 
     let webhookEvents = 0;
+    await prepareDocumentCommentMirror();
     if (args.resolved !== undefined) {
       await db.transaction(async (tx) => {
         const root = firstRow(
@@ -192,7 +197,7 @@ export default defineAction({
               ),
             );
         }
-        await tx
+        const thread = await tx
           .update(schema.documentComments)
           .set({ resolved: args.resolved ? 1 : 0, updatedAt })
           .where(
@@ -200,7 +205,8 @@ export default defineAction({
               eq(schema.documentComments.documentId, comment.documentId),
               eq(schema.documentComments.threadId, comment.threadId),
             ),
-          );
+          )
+          .returning({ id: schema.documentComments.id });
         if (args.resolved && root && !root.resolved) {
           webhookEvents = await enqueueCommentWebhooks(
             tx as unknown as ReturnType<typeof getDb>,
@@ -223,18 +229,31 @@ export default defineAction({
             },
           );
         }
+        await mirrorDocumentComments(
+          tx,
+          comment.documentId,
+          thread.map(({ id }) => id),
+        );
       });
       if (webhookEvents) scheduleContentWebhookDelivery();
     } else {
-      await db
-        .update(schema.documentComments)
-        .set(contentUpdates)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.id),
-            eq(schema.documentComments.documentId, comment.documentId),
-          ),
+      await db.transaction(async (tx) => {
+        const edited = await tx
+          .update(schema.documentComments)
+          .set(contentUpdates)
+          .where(
+            and(
+              eq(schema.documentComments.id, args.id),
+              eq(schema.documentComments.documentId, comment.documentId),
+            ),
+          )
+          .returning({ id: schema.documentComments.id });
+        await mirrorDocumentComments(
+          tx,
+          comment.documentId,
+          edited.map(({ id }) => id),
         );
+      });
     }
 
     await writeAppState("refresh-signal", { ts: Date.now() });

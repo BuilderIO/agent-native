@@ -1364,6 +1364,62 @@ describe("normalizeAnalyticsTimestamp", () => {
 });
 
 describe("scopedAnalyticsSql", () => {
+  it("widens legacy saved filters for qualified and unqualified identity columns", async () => {
+    const storedPredicate = [
+      "(strpos(lower(trim(coalesce(stored_email, ''))), '@') > 1 AND (strpos(lower(trim(coalesce(stored_email, ''))), '+autoz') > 0",
+      "strpos(lower(trim(coalesce(stored_email, ''))), '+qa-test-bot-') > 0",
+      "left(lower(trim(coalesce(stored_email, ''))), 12) = 'qa-test-bot-'",
+      "left(lower(trim(coalesce(stored_email, ''))), 13) = 'an-e2e-probe-'",
+      "(left(lower(trim(coalesce(stored_email, ''))), 4) = 'e2e-' AND right(lower(trim(coalesce(stored_email, ''))), 12) = '@example.com')",
+      "(left(lower(trim(coalesce(stored_email, ''))), 4) = 'e2e-' AND right(lower(trim(coalesce(stored_email, ''))), 12) = '@example.net')",
+      "(left(lower(trim(coalesce(stored_email, ''))), 4) = 'e2e-' AND right(lower(trim(coalesce(stored_email, ''))), 12) = '@example.org')",
+      "right(lower(trim(coalesce(stored_email, ''))), 5) = '@test'",
+      "right(lower(trim(coalesce(stored_email, ''))), 5) = '.test'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '@invalid'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '.invalid'",
+      "right(lower(trim(coalesce(stored_email, ''))), 10) = '@localhost'",
+      "right(lower(trim(coalesce(stored_email, ''))), 10) = '.localhost'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '@example'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '.example'))",
+    ].join(" OR ");
+    const client = await PGlite.create("memory://");
+    vi.stubEnv("AGENT_NATIVE_TEST_IDENTITY_EMAILS", "configured@example.org");
+    resetAppConfigForTests();
+    try {
+      await client.query(
+        "CREATE TABLE analytics_events (org_id text, owner_email text, event_date text, timestamp text, user_id text)",
+      );
+      await client.query(
+        "INSERT INTO analytics_events SELECT NULL, 'owner@example.org', '2026-07-01', '2026-07-01T00:00:00Z', email FROM unnest($1::text[]) AS fixture(email)",
+        [
+          [
+            "configured@example.org",
+            "qa-fleet-02@fixture-host.mailosaur.net",
+            "qa+autoz@example.org",
+            "ordinary@fixture-host.mailosaur.net",
+          ],
+        ],
+      );
+      for (const column of ["user_id", "event.user_id"]) {
+        const sql = `SELECT user_id FROM analytics_events AS event WHERE NOT ${storedPredicate.replace(/stored_email/g, column)}`;
+        const scoped = scopedAnalyticsSql(
+          sql,
+          { userEmail: "owner@example.org", orgId: null },
+          "2026-07-01",
+          { includeTestIdentities: true },
+        );
+        const { rows } = await client.query(scoped.sql, scoped.args);
+        expect(rows).toEqual([
+          { user_id: "ordinary@fixture-host.mailosaur.net" },
+        ]);
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      resetAppConfigForTests();
+      await client.close();
+    }
+  });
+
   it.each([{ orgId: null }, { orgId: "org_123" }])(
     "keeps a string the dialects read differently out of the scoped source ($orgId)",
     async ({ orgId }) => {
@@ -2302,7 +2358,10 @@ describe("queryFirstPartyAnalytics", () => {
       lexAgentSql(scoped.sql, { dialect: "postgres" }).length,
     ).toBeLessThan(50_000);
     expect(rendered.length).toBeLessThan(1_000_000);
-    expect(rendered).toContain("JSON_VALUE(terminal_row.member_payload");
+    expect(rendered).toContain("JSON_VALUE(cohort_row.member_payload");
+    expect(rendered.match(/ AS member_payload\b/g)).toHaveLength(1);
+    expect(rendered.match(/\bFROM cohort_rows\b/g)).toHaveLength(1);
+    expect(rendered.match(/\bFROM cohort_keys\b/g)).toHaveLength(1);
   });
 
   it("rejects event and session replay joins after the cutover", async () => {

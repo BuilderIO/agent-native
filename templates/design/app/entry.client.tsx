@@ -4,9 +4,18 @@ import { installRouteChunkRecovery } from "@agent-native/core/client/route-chunk
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
 
+import { warmDesignOpenFromLocation } from "./lib/design-open-prefetch";
+
 installRouteChunkRecovery();
 
 configureClientRouterBasename();
+
+warmDesignOpenFromLocation();
+if (window.location.pathname.includes("/design/")) {
+  void import("./components/design/design-canvas/canvas-image-sources").then(
+    (module) => module.primeCanvasImageToken(),
+  );
+}
 
 hydrateRoot(document, <HydratedRouter />, {
   onRecoverableError(error, info) {

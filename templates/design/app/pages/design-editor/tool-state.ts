@@ -13,6 +13,7 @@ export function normalizeDesignLeftPanel(
   if (value === "extensions") {
     return isDesignLeftPanelEnabled("tools") ? "tools" : undefined;
   }
+  if (value === "tokens") return "library";
   return isDesignLeftPanelEnabled(value) ? value : undefined;
 }
 
@@ -23,7 +24,7 @@ export const MOVE_GROUP_TOOL_PRESENTATIONS = {
   },
   hand: {
     labelKey: "designEditor.tools.hand",
-    shortcut: "H",
+    shortcut: "Space",
   },
   scale: {
     labelKey: "designEditor.tools.scale",

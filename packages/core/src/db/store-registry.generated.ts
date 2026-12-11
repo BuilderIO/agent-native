@@ -49,6 +49,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "an_studio_spaces",
+    () =>
+      import("../server/an-studio-account.js").then(
+        (m) => m.anStudioSpacesStore,
+      ),
+  ],
+  [
     "app_resource_changes",
     () =>
       import("../resource-changes/store.js").then(
@@ -188,6 +195,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () => import("../extensions/store.js").then((m) => m.extensionsStore),
   ],
   [
+    "framework_cache",
+    () =>
+      import("../cache/postgres-driver.js").then((m) => m.frameworkCacheStore),
+  ],
+  [
     "identity_links",
     () =>
       import("../integrations/identity-links-store.js").then(
@@ -256,6 +268,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
   [
     "mcp_oauth",
     () => import("../mcp/oauth-store.js").then((m) => m.mcpOauthStore),
+  ],
+  [
+    "mcp_script_approvals",
+    () =>
+      import("../mcp/script-approval-store.js").then(
+        (m) => m.mcpScriptApprovalStore,
+      ),
   ],
   [
     "mcp_script_ledger",
@@ -436,6 +455,10 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       import("../provider-api/staged-datasets-store.js").then(
         (m) => m.stagedDatasetsStore,
       ),
+  ],
+  [
+    "staged_uploads",
+    () => import("../staged-upload/store.js").then((m) => m.stagedUploadsStore),
   ],
   [
     "sync_events",

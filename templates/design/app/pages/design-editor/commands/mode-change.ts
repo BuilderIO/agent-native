@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ElementInfo } from "@/components/design/types";
 import { resolveInteractEntry } from "@/pages/design-editor/interact-entry";
@@ -113,13 +113,14 @@ export function runModeChange(
       ? files.find((file) => file.id === options.targetFileId)
       : activeFile;
   if (interactEntry && !nextActiveFile) {
-    toast.error(
-      t(
+    toast.add({
+      type: "error",
+      title: t(
         interactEntry.kind === "none" && interactEntry.reason === "no-pages"
           ? "designEditor.responsiveInteract.noScreens"
           : "designEditor.responsiveInteract.unknownScreen",
       ),
-    );
+    });
     return false;
   }
   if (
@@ -129,7 +130,10 @@ export function runModeChange(
     !options?.pendingLiveEditsAlreadyHandled
   ) {
     onPendingVisualEditsBlocked();
-    toast.error(t("designEditor.pendingVisualStyles.interactBlocked"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.pendingVisualStyles.interactBlocked"),
+    });
     return false;
   }
   if (options?.discardPendingLiveEdits) {

@@ -1061,6 +1061,23 @@ describe("collab local copies", () => {
     expect(stateRequests).toHaveLength(1);
   });
 
+  it.each(["server-error", "offline", "unreadable"] as const)(
+    "reads again when a boot read made without a saved copy fails (%s)",
+    async (failure) => {
+      stateRequests = [];
+      stateResponses.push(failure);
+      prefetchCollabState(DOC, { baseUrl: BASE_URL });
+      await advance(0);
+      expect(stateRequests).toHaveLength(1);
+
+      mount();
+      await advance(50);
+      expect(stateRequests).toHaveLength(2);
+      expect(current().initialization).toEqual({ status: "ready" });
+      expect(text()).toBe("hello");
+    },
+  );
+
   it("never opens a doc from a boot read made for another account", async () => {
     // At boot the tab has not read its session yet.
     recordSessionIdentity(undefined);

@@ -3,6 +3,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { isActionContractError, isAgentActionStopError } from "../action.js";
+import {
+  permanentPreconditionReason,
+  permanentPreconditionRemedy,
+} from "../agent/production-agent.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { encryptSecretValue } from "../secrets/crypto.js";
 import { runWithRequestContext } from "../server/request-context.js";
@@ -560,8 +564,6 @@ describe("what ends the turn", () => {
   it.each(FAILURES.filter((f) => isAttachmentArgumentFailure(f)))(
     "keeps the run alive for $status/$reason so the model can pass the listed reference",
     async (failure) => {
-      const { permanentPreconditionRemedy } =
-        await import("../agent/production-agent.js");
       const error = attachmentFailureToError(failure);
 
       expect(isAgentActionStopError(error)).toBe(false);
@@ -612,9 +614,6 @@ describe("what ends the turn", () => {
   );
 
   it("never lets the agent's message heuristics turn an outage into a permanent stop", async () => {
-    const { permanentPreconditionRemedy, permanentPreconditionReason } =
-      await import("../agent/production-agent.js");
-
     for (const failure of FAILURES) {
       const description = describeAttachmentFailure(failure);
       const error = attachmentFailureToError(failure);
