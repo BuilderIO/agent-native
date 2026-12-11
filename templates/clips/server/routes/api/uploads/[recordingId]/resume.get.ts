@@ -34,6 +34,7 @@ import { isRetryableUploadInterruption } from "../../../../../shared/upload-inte
 import { getDb, schema } from "../../../../db/index.js";
 import { withoutFinalChunkOutcome } from "../../../../lib/final-chunk-claim.js";
 import { getUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import {
   listRecordingChunkKeys,
   recordingChunkIndexFromKey,
@@ -102,6 +103,7 @@ export default defineEventHandler(async (event: H3Event) => {
   } catch {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }
+  orgId = await recordingStateOrgId(recordingId, ownerEmail, orgId);
 
   const recoveryEnabled = await getUploadRecoveryPolicy(
     ownerEmail,

@@ -316,7 +316,11 @@ export async function burnRedactionsFor(args: {
     );
     // Before the swap, so a track this burn can't delete below can't be
     // finalized again once the owner clears the marks that hold the clip.
-    await stopRichRecording(existing.ownerEmail, args.recordingId);
+    await stopRichRecording(
+      existing.ownerEmail,
+      existing.orgId,
+      args.recordingId,
+    );
   } catch (error) {
     await discardUpload();
     throw error;

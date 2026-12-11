@@ -11,7 +11,10 @@ const mocks = vi.hoisted(() => ({
   pageIds: vi.fn(),
   titleRow: vi.fn(),
 }));
-vi.mock("@agent-native/core/application-state", () => ({
+vi.mock("@agent-native/core/application-state", async (original) => ({
+  appStateSessionIdForUser: (
+    await original<typeof import("@agent-native/core/application-state")>()
+  ).appStateSessionIdForUser,
   appStateGet: mocks.get,
   appStateGetManyEntries: mocks.many,
   appStateCompareAndSet: mocks.cas,
@@ -44,6 +47,8 @@ vi.mock("../server/lib/live-body-writer.js", () => ({
   liveBodyWriterPageIds: mocks.pageIds,
 }));
 
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
+
 import {
   documentContentHash,
   documentRevisionToken,
@@ -57,6 +62,9 @@ import {
   flushOpenDocumentEditorToSql,
   saveOpenEditorTitles,
 } from "./_document-flush";
+
+const sessionOf = (email: string, orgId: string | null = null) =>
+  appStateSessionIdForUser(email, orgId);
 
 const SQL_ROW = {
   kind: "document",
@@ -91,6 +99,7 @@ function editorRow(
       user: { email },
       documentFlushProtocol: 2,
       editorSessionId: `editor-${clientId}`,
+      activeOrgId: null,
       ...fields,
     }),
     lastSeen: Date.now(),
@@ -198,7 +207,8 @@ describe("flushOpenDocumentEditorToSql", () => {
         // The pre-repair session-level protocol answers only the first session.
         if (
           legacyReplies &&
-          (email === "first@example.com" || email === "owner@example.com")
+          (email === sessionOf("first@example.com") ||
+            email === sessionOf("owner@example.com"))
         )
           store.set(address(email, key), { ...next, status: "success" });
       }
@@ -387,7 +397,10 @@ describe("flushOpenDocumentEditorToSql", () => {
       expiresAt: Date.now() + 20_000,
       status: "success",
     };
-    store.set(address("owner@example.com", "flush-request-doc-1"), occupied);
+    store.set(
+      address(sessionOf("owner@example.com"), "flush-request-doc-1"),
+      occupied,
+    );
     const result = flushOpenDocumentEditorToSql({ documentId: "doc-1" }).then(
       (value) => ({ value }),
       (error) => ({ error }),
@@ -401,7 +414,7 @@ describe("flushOpenDocumentEditorToSql", () => {
       "open_editor_flush_timeout",
     );
     expect(
-      store.get(address("owner@example.com", "flush-request-doc-1")),
+      store.get(address(sessionOf("owner@example.com"), "flush-request-doc-1")),
     ).toEqual(occupied);
   });
 
@@ -411,10 +424,13 @@ describe("flushOpenDocumentEditorToSql", () => {
       expiresAt: Date.now() - 1,
       status: "success",
     };
-    store.set(address("owner@example.com", "flush-request-doc-1"), occupied);
+    store.set(
+      address(sessionOf("owner@example.com"), "flush-request-doc-1"),
+      occupied,
+    );
     expect(await settle()).toHaveProperty("value.status", "flushed");
     expect(mocks.cas).toHaveBeenCalledWith(
-      "owner@example.com",
+      sessionOf("owner@example.com"),
       "flush-request-doc-1",
       occupied,
       expect.objectContaining({ protocol: 2, phase: "prepare" }),
@@ -432,7 +448,10 @@ describe("flushOpenDocumentEditorToSql", () => {
         ts: Date.now() - 20_001,
         status,
       };
-      store.set(address("owner@example.com", "flush-request-doc-1"), occupied);
+      store.set(
+        address(sessionOf("owner@example.com"), "flush-request-doc-1"),
+        occupied,
+      );
       expect(await settle()).toMatchObject({
         value: {
           status: "flushed",
@@ -441,7 +460,7 @@ describe("flushOpenDocumentEditorToSql", () => {
         },
       });
       expect(mocks.cas).toHaveBeenCalledWith(
-        "owner@example.com",
+        sessionOf("owner@example.com"),
         "flush-request-doc-1",
         occupied,
         expect.objectContaining({ protocol: 2, phase: "prepare" }),
@@ -469,7 +488,10 @@ describe("flushOpenDocumentEditorToSql", () => {
         ts: Date.now() - (status === "pending" ? 20_001 : 0),
         status,
       };
-      store.set(address("owner@example.com", "flush-request-doc-1"), occupied);
+      store.set(
+        address(sessionOf("owner@example.com"), "flush-request-doc-1"),
+        occupied,
+      );
       const reading = flushOpenDocumentEditorToSql({
         documentId: "doc-1",
       }).then(
@@ -485,7 +507,9 @@ describe("flushOpenDocumentEditorToSql", () => {
         "open_editor_flush_timeout",
       );
       expect(
-        store.get(address("owner@example.com", "flush-request-doc-1")),
+        store.get(
+          address(sessionOf("owner@example.com"), "flush-request-doc-1"),
+        ),
       ).toBe(occupied);
     },
   );
@@ -501,7 +525,7 @@ describe("flushOpenDocumentEditorToSql", () => {
       ts: Date.now(),
       status: "pending",
     };
-    const key = address("owner@example.com", "flush-request-doc-1");
+    const key = address(sessionOf("owner@example.com"), "flush-request-doc-1");
     store.set(key, occupied);
     const compare = mocks.cas.getMockImplementation()!;
     mocks.cas.mockImplementation(
@@ -515,7 +539,7 @@ describe("flushOpenDocumentEditorToSql", () => {
       "open_editor_flush_timeout",
     );
     expect(mocks.cas).toHaveBeenCalledWith(
-      "owner@example.com",
+      sessionOf("owner@example.com"),
       "flush-request-doc-1",
       occupied,
       expect.objectContaining({ protocol: 2, phase: "prepare" }),
@@ -566,7 +590,7 @@ describe("flushOpenDocumentEditorToSql", () => {
       error: { errorCode: "open_editor_flush_timeout" },
     });
     expect(mocks.cas).toHaveBeenCalledWith(
-      "owner@example.com",
+      sessionOf("owner@example.com"),
       "flush-request-doc-1",
       null,
       expect.objectContaining({
@@ -849,7 +873,7 @@ describe("flushOpenDocumentEditorToSql", () => {
     );
     expect(await settle()).toHaveProperty("value.status", "flushed");
     expect(
-      store.get(address("owner@example.com", "flush-request-doc-1")),
+      store.get(address(sessionOf("owner@example.com"), "flush-request-doc-1")),
     ).toEqual(successor);
   });
 
@@ -918,7 +942,7 @@ describe("flushOpenDocumentEditorToSql", () => {
   );
 
   it("bounds mailbox acquisition and preparation by the same twenty-second deadline", async () => {
-    store.set(address("owner@example.com", "flush-request-doc-1"), {
+    store.set(address(sessionOf("owner@example.com"), "flush-request-doc-1"), {
       requestId: "occupied",
       expiresAt: Date.now() + 12_000,
     });
@@ -1105,6 +1129,124 @@ describe("flushOpenDocumentEditorToSql", () => {
     expect(await settle()).toEqual({ value: { status: "no_open_editor" } });
   });
 
+  describe("organization scope", () => {
+    const OWNER = "owner@example.com";
+    const sessionsTouched = () =>
+      new Set(
+        [
+          ...mocks.get.mock.calls,
+          ...mocks.many.mock.calls,
+          ...mocks.cas.mock.calls,
+        ].map(([session]) => session as string),
+      );
+
+    it("asks the same email's tab in each org through that org's mailbox only", async () => {
+      mocks.awareness.mockResolvedValue([
+        editorRow(123, OWNER, { activeOrgId: "org-a" }),
+        editorRow(456, OWNER, { activeOrgId: "org-b" }),
+      ]);
+      const asked = new Map<string, number[]>();
+      requestHook = (request, session) => {
+        if (request.phase === "prepare")
+          asked.set(
+            session,
+            request.targets.map((target) => target.clientId),
+          );
+      };
+      respond = (request, target, session) =>
+        session ===
+        sessionOf(OWNER, target.clientId === 123 ? "org-a" : "org-b")
+          ? ack(request, target)
+          : null;
+
+      expect(await settle()).toHaveProperty("value.status", "flushed");
+
+      expect(asked).toEqual(
+        new Map([
+          [sessionOf(OWNER, "org-a"), [123]],
+          [sessionOf(OWNER, "org-b"), [456]],
+        ]),
+      );
+      expect(sessionsTouched()).toEqual(
+        new Set([sessionOf(OWNER, "org-a"), sessionOf(OWNER, "org-b")]),
+      );
+      expect(store.size).toBe(0);
+    });
+
+    it("never reads, replaces or clears the same email's mailbox in another org", async () => {
+      mocks.awareness.mockResolvedValue([
+        editorRow(123, OWNER, { activeOrgId: "org-a" }),
+      ]);
+      const other = {
+        id: "doc-1",
+        requestId: "org-b-request",
+        expiresAt: Date.now() + 60_000,
+        phase: "prepare",
+      };
+      const otherKey = address(
+        sessionOf(OWNER, "org-b"),
+        "flush-request-doc-1",
+      );
+      const otherAck = address(
+        sessionOf(OWNER, "org-b"),
+        "flush-ack-doc-1-org-b-request-token-123",
+      );
+      store.set(otherKey, other);
+      store.set(otherAck, { requestId: "org-b-request" });
+
+      expect(await settle()).toHaveProperty("value.status", "flushed");
+
+      expect(sessionsTouched()).toEqual(new Set([sessionOf(OWNER, "org-a")]));
+      expect(store.get(otherKey)).toEqual(other);
+      expect(store.get(otherAck)).toEqual({ requestId: "org-b-request" });
+    });
+
+    it("writes a best-effort legacy request only to the mailbox of the org the tab named", async () => {
+      mocks.awareness.mockResolvedValue([
+        editorRow(123, OWNER, {
+          canFlushDocument: undefined,
+          activeOrgId: "org-a",
+        }),
+      ]);
+      legacyReplies = false;
+      const result = flushOpenDocumentEditorToSql({ documentId: "doc-1" });
+      await vi.advanceTimersByTimeAsync(4_200);
+      await result;
+
+      expect(sessionsTouched()).toEqual(new Set([sessionOf(OWNER, "org-a")]));
+      expect(store.size).toBe(0);
+    });
+
+    it("writes no mailbox for a tab that didn't name its org, whatever the caller's org", async () => {
+      mocks.awareness.mockResolvedValue([
+        editorRow(123, OWNER, {
+          canFlushDocument: undefined,
+          activeOrgId: undefined,
+        }),
+      ]);
+      expect(await settle()).toEqual({
+        value: {
+          status: "flushed",
+          editors: [
+            { clientId: 123, flush: "unconfirmed", reason: "legacy_editor" },
+          ],
+        },
+      });
+      expect(sessionsTouched().size).toBe(0);
+    });
+
+    it("refuses a flush-capable tab that didn't name its org instead of guessing one", async () => {
+      mocks.awareness.mockResolvedValue([
+        editorRow(123, OWNER, { activeOrgId: undefined }),
+      ]);
+      expect(await settle()).toHaveProperty(
+        "error.errorCode",
+        "open_editor_unidentified",
+      );
+      expect(sessionsTouched().size).toBe(0);
+    });
+  });
+
   it("reports legacy-only presence as explicitly unconfirmed", async () => {
     mocks.awareness.mockResolvedValue([
       editorRow(123, "owner@example.com", { canFlushDocument: undefined }),
@@ -1133,7 +1275,7 @@ describe("flushOpenDocumentEditorToSql", () => {
     );
     await vi.advanceTimersByTimeAsync(200);
     expect(mocks.cas).toHaveBeenCalledWith(
-      "owner@example.com",
+      sessionOf("owner@example.com"),
       "flush-request-doc-1",
       null,
       expect.objectContaining({ id: "doc-1", status: "pending", ts: started }),
@@ -1185,7 +1327,7 @@ describe("flushOpenDocumentEditorToSql", () => {
     ]);
     const read = mocks.get.getMockImplementation()!;
     mocks.get.mockImplementation((email, key) =>
-      email === "second@example.com"
+      email === sessionOf("second@example.com")
         ? Promise.reject(new Error("legacy mailbox read failed"))
         : read(email, key),
     );
@@ -1193,7 +1335,10 @@ describe("flushOpenDocumentEditorToSql", () => {
     let release!: () => void;
     mocks.cas.mockImplementation(
       async (email, key, expected, next, options) => {
-        if (email === "first@example.com" && next?.status === "pending")
+        if (
+          email === sessionOf("first@example.com") &&
+          next?.status === "pending"
+        )
           await new Promise<void>((resolve) => {
             release = resolve;
           });
@@ -1244,7 +1389,7 @@ describe("flushOpenDocumentEditorToSql", () => {
       let failed = false;
       mocks.get.mockImplementation(async (email, key) => {
         if (
-          email === "first@example.com" &&
+          email === sessionOf("first@example.com") &&
           (operation === "acquisition-read" ||
             (operation === "answer-read" &&
               !failed &&
@@ -1257,7 +1402,11 @@ describe("flushOpenDocumentEditorToSql", () => {
       });
       mocks.cas.mockImplementation(
         async (email, key, expected, next, options) => {
-          if (email === "first@example.com" && operation === "write" && next) {
+          if (
+            email === sessionOf("first@example.com") &&
+            operation === "write" &&
+            next
+          ) {
             failed = true;
             throw new Error("legacy session write unavailable");
           }
@@ -1575,14 +1724,19 @@ describe("flushOpenDocumentEditorToSql", () => {
         editorRow(123, "owner@example.com", TITLE_EDITOR),
       ]);
       const occupied = { requestId: "earlier", expiresAt: Date.now() + 30_000 };
-      store.set(address("owner@example.com", "flush-request-doc-1"), occupied);
+      store.set(
+        address(sessionOf("owner@example.com"), "flush-request-doc-1"),
+        occupied,
+      );
 
       expect(await settle()).toMatchObject({
         error: { details: { reason: "request_not_delivered" } },
       });
       expect(mocks.cas).not.toHaveBeenCalled();
       expect(
-        store.get(address("owner@example.com", "flush-request-doc-1")),
+        store.get(
+          address(sessionOf("owner@example.com"), "flush-request-doc-1"),
+        ),
       ).toBe(occupied);
     });
 

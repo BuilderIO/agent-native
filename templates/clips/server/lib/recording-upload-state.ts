@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 
 export interface RecordingUploadAttempt {
@@ -118,14 +119,20 @@ function likePrefix(prefix: string): string {
   return `${escapeLike(prefix)}%`;
 }
 
+/** Who holds the scratch rows: the owner inside the recording's persisted org. */
+export interface RecordingStateOwner {
+  ownerEmail: string;
+  orgId: string | null | undefined;
+}
+
 function exactChunkKeyArgs(
-  ownerEmail: string,
+  owner: RecordingStateOwner,
   recordingId: string,
   generationId?: string | null,
 ): [string, string, number, string, string] {
   const prefix = chunkPrefix(recordingId, generationId);
   return [
-    ownerEmail,
+    appStateSessionIdForUser(owner.ownerEmail, owner.orgId),
     likePrefix(prefix),
     prefix.length + 6,
     `${prefix}000000`,
@@ -212,13 +219,13 @@ export function validateRecordingChunkKeys(
 }
 
 export async function listRecordingChunkKeys(
-  ownerEmail: string,
+  owner: RecordingStateOwner,
   recordingId: string,
   generationId?: string | null,
 ): Promise<string[]> {
   const { rows } = await getDbExec().execute({
     sql: `SELECT key FROM application_state WHERE ${exactChunkKeyWhere}`,
-    args: exactChunkKeyArgs(ownerEmail, recordingId, generationId),
+    args: exactChunkKeyArgs(owner, recordingId, generationId),
   });
   return rows
     .map((row) => String(row.key))
@@ -226,26 +233,26 @@ export async function listRecordingChunkKeys(
 }
 
 export async function deleteRecordingChunks(
-  ownerEmail: string,
+  owner: RecordingStateOwner,
   recordingId: string,
   generationId?: string | null,
 ): Promise<number> {
   const result = await getDbExec().execute({
     sql: `DELETE FROM application_state WHERE ${exactChunkKeyWhere}`,
-    args: exactChunkKeyArgs(ownerEmail, recordingId, generationId),
+    args: exactChunkKeyArgs(owner, recordingId, generationId),
   });
   return result.rowsAffected ?? 0;
 }
 
 export async function sumRecordingChunkBytes(
-  ownerEmail: string,
+  owner: RecordingStateOwner,
   recordingId: string,
   generationId?: string | null,
 ): Promise<number> {
   const bytesExpression = `COALESCE(SUM((value::jsonb ->> 'bytes')::bigint), 0)`;
   const { rows } = await getDbExec().execute({
     sql: `SELECT ${bytesExpression} AS bytes FROM application_state WHERE ${exactChunkKeyWhere}`,
-    args: exactChunkKeyArgs(ownerEmail, recordingId, generationId),
+    args: exactChunkKeyArgs(owner, recordingId, generationId),
   });
   return numberFromRowValue(rows[0]?.bytes);
 }

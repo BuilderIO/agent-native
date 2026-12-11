@@ -31,6 +31,7 @@ import { getDb, schema } from "../../../../db/index.js";
 import { refuseContentUploadChunk } from "../../../../lib/content-uploads.js";
 import { debugLog } from "../../../../lib/debug.js";
 import { mediaVerificationStateKey } from "../../../../lib/media-verification-state.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { reconcileMeetingOnRecordingFailedBestEffort } from "../../../../lib/reconcile-meeting-on-finalize.js";
 import {
   finalizeFailureTracking,
@@ -598,6 +599,7 @@ export async function handleRecordingChunk(
       throw createError({ statusCode: 401, message: "Unauthorized" });
     }
   }
+  orgId = await recordingStateOrgId(recordingId, ownerEmail, orgId);
   debugLog("[chunk] resolved owner:", ownerEmail);
 
   const browserSessionId = readBrowserSessionIdHeader(event);

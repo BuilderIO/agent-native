@@ -17,6 +17,7 @@ import {
 import { getDb, schema } from "../../../../db/index.js";
 import { readUploadPhase } from "../../../../lib/final-chunk-claim.js";
 import { mediaVerificationStateKey } from "../../../../lib/media-verification-state.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { reconcileMeetingOnRecordingFailed } from "../../../../lib/reconcile-meeting-on-finalize.js";
 import {
   normalizeRecorderStage,
@@ -100,7 +101,11 @@ export async function handleAbortRecordingUpload(
     return { error: "Missing recordingId" };
   }
 
-  const { ownerEmail, orgId, authUserId } = override?.ownerEmail
+  const {
+    ownerEmail,
+    orgId: requestOrgId,
+    authUserId,
+  } = override?.ownerEmail
     ? {
         ownerEmail: override.ownerEmail,
         orgId: override.orgId,
@@ -111,6 +116,7 @@ export async function handleAbortRecordingUpload(
         orgId: context.orgId,
         authUserId: context.authUserId,
       }));
+  const orgId = await recordingStateOrgId(recordingId, ownerEmail, requestOrgId);
   const body = (override?.body ??
     // coercion-ok: an unreadable abort report still aborts, with its reason recorded as unknown.
     (await readBody(event).catch(() => null))) as {

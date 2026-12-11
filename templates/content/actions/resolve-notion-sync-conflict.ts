@@ -30,7 +30,7 @@ export default defineAction({
       // Pulling writes Notion's text into the page. Pushing leaves the page alone.
       await assertAgentsMayEditPagesText(getDb(), [documentId], ctx);
     }
-    await flushNotionDocumentEditor(documentId, owner);
+    await flushNotionDocumentEditor(documentId);
     return resolveDocumentSyncConflict(owner, documentId, args.direction, ctx);
   },
 });

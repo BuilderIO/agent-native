@@ -20,6 +20,7 @@ import {
 import { getDb, schema } from "../../../../db/index.js";
 import { isMediaVerificationPending } from "../../../../lib/media-verification-state.js";
 import { reconcileMeetingOnRecordingFailed } from "../../../../lib/reconcile-meeting-on-finalize.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import { trackRecordingFailure } from "../../../../lib/recording-failures.js";
 import { snapshotUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
 import { deleteRecordingChunks } from "../../../../lib/recording-upload-state.js";
@@ -152,7 +153,11 @@ export async function handleResetRecordingChunks(
     return { error: "Missing recordingId" };
   }
 
-  const { ownerEmail, orgId, authUserId } = override?.ownerEmail
+  const {
+    ownerEmail,
+    orgId: requestOrgId,
+    authUserId,
+  } = override?.ownerEmail
     ? {
         ownerEmail: override.ownerEmail,
         orgId: override.orgId,
@@ -165,6 +170,7 @@ export async function handleResetRecordingChunks(
           authUserId,
         }),
       );
+  const orgId = await recordingStateOrgId(recordingId, ownerEmail, requestOrgId);
   const body = (await readBody(event).catch(() => null)) as {
     compression?: CompressionMeta | null;
     requestStreaming?: boolean;
@@ -205,6 +211,7 @@ export async function handleResetRecordingChunks(
         uploadAttemptId: schema.recordings.uploadAttemptId,
         uploadGenerationId: schema.recordings.uploadGenerationId,
         recordingPlatform: schema.recordings.recordingPlatform,
+        orgId: schema.recordings.orgId,
       })
       .from(schema.recordings)
       .where(
@@ -286,6 +293,7 @@ export async function handleResetRecordingChunks(
     if (
       await isMediaVerificationPending({
         ownerEmail,
+        orgId: existing.orgId,
         recordingId,
         recordingStatus: existing.status,
       })

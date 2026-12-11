@@ -1,7 +1,8 @@
 import {
+  appStatePut,
+  appStateSessionIdForUser,
   compareAndSetAppState,
   readAppState,
-  writeAppState,
 } from "@agent-native/core/application-state";
 import { getUserLabState } from "@agent-native/core/labs/server";
 import { runWithRequestContext } from "@agent-native/core/server";
@@ -140,13 +141,16 @@ export async function snapshotRichRecordingPolicy(
  */
 export async function stopRichRecording(
   ownerEmail: string,
+  orgId: string | null | undefined,
   recordingId: string,
 ): Promise<void> {
-  // Saved as the owner, whose uploads read it; an editor can run the burn.
-  await runWithRequestContext(
-    { userEmail: ownerEmail.trim().toLowerCase() },
-    () =>
-      writeAppState(richPolicyKey(recordingId), { version: 1, rich: false }),
+  // Saved as the owner inside the recording's persisted org, whose uploads
+  // read it; an editor in any org can run the burn.
+  await appStatePut(
+    appStateSessionIdForUser(ownerEmail, orgId),
+    richPolicyKey(recordingId),
+    { version: 1, rich: false },
+    { requestSource: "agent" },
   );
 }
 
@@ -165,6 +169,7 @@ const appStateTable = pgTable("application_state", {
 export async function richRecordingStopped(
   tx: CleanupTransaction,
   ownerEmail: string,
+  orgId: string | null | undefined,
   recordingId: string,
 ): Promise<boolean> {
   const rows = await tx
@@ -172,7 +177,7 @@ export async function richRecordingStopped(
     .from(appStateTable)
     .where(
       and(
-        eq(appStateTable.sessionId, ownerEmail.trim().toLowerCase()),
+        eq(appStateTable.sessionId, appStateSessionIdForUser(ownerEmail, orgId)),
         eq(appStateTable.key, richPolicyKey(recordingId)),
       ),
     )

@@ -3166,7 +3166,7 @@ describe("a version restore on a switched page", () => {
     });
     const { flushOpenDocumentEditorToSql } =
       await import("../../actions/_document-flush.js");
-    const { appStateGet } =
+    const { appStateGet, appStateSessionIdForUser } =
       await import("@agent-native/core/application-state");
     const started = performance.now();
 
@@ -3174,13 +3174,17 @@ describe("a version restore on a switched page", () => {
       asOwner(() =>
         flushOpenDocumentEditorToSql({
           documentId: "flush-open",
-          ownerEmail: OWNER,
         }),
       ),
     ).resolves.toEqual({ status: "live_copy" });
 
     expect(performance.now() - started).toBeLessThan(2_000);
-    expect(await appStateGet(OWNER, "flush-request-flush-open")).toBeNull();
+    expect(
+      await appStateGet(
+        appStateSessionIdForUser(OWNER, null),
+        "flush-request-flush-open",
+      ),
+    ).toBeNull();
   });
 
   it("restores with a tab open without waiting on the tab to save (SF-03)", async () => {
@@ -3204,7 +3208,6 @@ describe("a version restore on a switched page", () => {
     await asOwner(() =>
       flushOpenDocumentEditorToSql({
         documentId: "restore-open",
-        ownerEmail: OWNER,
       }),
     );
     const restored = await restore(

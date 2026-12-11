@@ -20,6 +20,9 @@ const sendEmail = vi.hoisted(() =>
 const fireIntegrations = vi.hoisted(() => vi.fn());
 const buildIntegrationDeliverySnapshots = vi.hoisted(() => vi.fn());
 const deliverIntegrationDelivery = vi.hoisted(() => vi.fn());
+const appStatePut = vi.hoisted(() =>
+  vi.fn(async (_session: string, _key: string, _value: unknown) => {}),
+);
 const setResponseHeader = vi.hoisted(() => vi.fn());
 const parseBody = vi.hoisted(() => vi.fn(async () => state.body));
 
@@ -33,6 +36,7 @@ const publishedForm = {
   settings: JSON.stringify({}),
   status: "published",
   ownerEmail: "owner@example.com",
+  orgId: null as string | null,
   deletedAt: null as string | null,
 };
 
@@ -72,8 +76,11 @@ vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: vi.fn(),
 }));
 
-vi.mock("@agent-native/core/application-state", () => ({
-  appStatePut: async () => {},
+vi.mock("@agent-native/core/application-state", async (original) => ({
+  appStatePut,
+  appStateSessionIdForUser: (
+    await original<typeof import("@agent-native/core/application-state")>()
+  ).appStateSessionIdForUser,
 }));
 
 vi.mock("../lib/integrations.js", () => ({
@@ -279,6 +286,9 @@ vi.mock("../db/index.js", async () => {
 
 const { reconcileResponseDeliveries, submitForm } =
   await import("./submissions.js");
+const { appStateSessionIdForUser } = await vi.importActual<
+  typeof import("@agent-native/core/application-state")
+>("@agent-native/core/application-state");
 
 async function submit(body: unknown) {
   state.body = body;
@@ -311,6 +321,8 @@ describe("submitForm pageUrl pass-through", () => {
     parseBody.mockClear();
     publishedForm.status = "published";
     publishedForm.deletedAt = null;
+    publishedForm.orgId = null;
+    appStatePut.mockClear();
     publishedForm.fields = JSON.stringify([
       { id: "msg", type: "textarea", label: "Feedback", required: false },
     ]);
@@ -848,6 +860,93 @@ describe("submitForm pageUrl pass-through", () => {
       | { text?: string }
       | undefined;
     expect(emailArgs?.text).toContain("Please call me");
+  });
+
+  describe("new-submission signal organization scope", () => {
+    const OWNER = "owner@example.com";
+    const sessionsWritten = () =>
+      appStatePut.mock.calls.map(([session]) => session);
+
+    it("signals the same owner in each org through that form's org only, without a queue", async () => {
+      // The caller's own org is a third scope that must never be used.
+      state.session = { email: "someone@example.com", orgId: "org-ambient" };
+      publishedForm.orgId = "org-a";
+      await submit({ data: { msg: "for a" } });
+      publishedForm.orgId = "org-b";
+      await submit({ data: { msg: "for b" } });
+      publishedForm.orgId = null;
+      await submit({ data: { msg: "for none" } });
+
+      expect(sessionsWritten()).toEqual([
+        appStateSessionIdForUser(OWNER, "org-a"),
+        appStateSessionIdForUser(OWNER, "org-b"),
+        appStateSessionIdForUser(OWNER, null),
+      ]);
+      expect(new Set(sessionsWritten()).size).toBe(3);
+      expect(sessionsWritten()).not.toContain(
+        appStateSessionIdForUser(OWNER, "org-ambient"),
+      );
+    });
+
+    it("persists the form's org in the queued payload and writes the signal to it", async () => {
+      state.headers["idempotency-key"] = "queued-signal";
+      publishedForm.orgId = "org-a";
+      await submit({ data: { msg: "queued" } });
+
+      const queued = JSON.parse(
+        String(
+          state.deliveries.find(
+            (row) => row.destination === "application-state",
+          )?.payload,
+        ),
+      );
+      expect(queued).toMatchObject({ ownerEmail: OWNER, orgId: "org-a" });
+      expect(sessionsWritten()).toEqual([
+        appStateSessionIdForUser(OWNER, "org-a"),
+      ]);
+    });
+
+    async function queueLegacyPayload(snapshotOverride: object = {}) {
+      state.headers["idempotency-key"] = "legacy-queued-signal";
+      publishedForm.orgId = "org-a";
+      await submit({ data: { msg: "legacy" } });
+      const delivery = state.deliveries.find(
+        (row) => row.destination === "application-state",
+      )!;
+      const { orgId: _orgId, ...legacy } = JSON.parse(String(delivery.payload));
+      delivery.payload = JSON.stringify(legacy);
+      delivery.status = "pending";
+      const response = state.responses[0]!;
+      response.deliverySnapshot = JSON.stringify({
+        ...JSON.parse(String(response.deliverySnapshot)),
+        ...snapshotOverride,
+      });
+      appStatePut.mockClear();
+      return response;
+    }
+
+    it("recovers the org of a payload queued without one from its response's delivery snapshot", async () => {
+      const response = await queueLegacyPayload();
+      // A later change of the form's org must not move a queued signal.
+      publishedForm.orgId = "org-b";
+
+      await reconcileResponseDeliveries(String(response.id));
+
+      expect(sessionsWritten()).toEqual([
+        appStateSessionIdForUser(OWNER, "org-a"),
+      ]);
+    });
+
+    it("writes nothing for a payload queued without an org when its snapshot is for another owner", async () => {
+      const response = await queueLegacyPayload({
+        ownerEmail: "other-owner@example.com",
+      });
+
+      const result = await reconcileResponseDeliveries(String(response.id));
+
+      expect(appStatePut).not.toHaveBeenCalled();
+      expect(result).toMatchObject({ success: false, retryable: true });
+    });
   });
 
   it("does not email the owner by default", async () => {

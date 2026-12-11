@@ -967,10 +967,7 @@ async function getDocumentMdxSource(
   if (!access || !canEditRole(access.role)) {
     throw new Error(`Requires editor access to document "${documentId}".`);
   }
-  await flushOpenDocumentEditorToSql({
-    documentId,
-    ownerEmail: (access.resource.ownerEmail as string | undefined) || null,
-  });
+  await flushOpenDocumentEditorToSql({ documentId });
   const freshAccess = await resolveAccess("document", documentId);
   if (!freshAccess || !canEditRole(freshAccess.role)) {
     throw new Error(`Requires editor access to document "${documentId}".`);

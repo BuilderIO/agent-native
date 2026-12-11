@@ -93,6 +93,8 @@ type StoredDeliveryPayload =
   | {
       kind: "application-state";
       ownerEmail: string;
+      // Undefined is a payload queued before it carried the org.
+      orgId?: string | null;
       value: { formId: string; responseId: string; timestamp: string };
     }
   | { kind: "email"; args: NewResponseEmailArgs; orgId: string | null }
@@ -327,6 +329,7 @@ function buildResponseDeliveryRows(
     add(APPLICATION_STATE_DESTINATION, "application-state", {
       kind: "application-state",
       ownerEmail: snapshot.ownerEmail,
+      orgId: snapshot.orgId,
       value: {
         formId: snapshot.formId,
         responseId,
@@ -523,6 +526,9 @@ function parseStoredDeliveryPayload(value: string): StoredDeliveryPayload {
   if (
     parsed.kind === "application-state" &&
     typeof parsed.ownerEmail === "string" &&
+    (parsed.orgId === undefined ||
+      parsed.orgId === null ||
+      typeof parsed.orgId === "string") &&
     isObjectRecord(parsed.value) &&
     typeof parsed.value.formId === "string" &&
     typeof parsed.value.responseId === "string" &&
@@ -531,6 +537,7 @@ function parseStoredDeliveryPayload(value: string): StoredDeliveryPayload {
     return {
       kind: "application-state",
       ownerEmail: parsed.ownerEmail,
+      orgId: parsed.orgId,
       value: {
         formId: parsed.value.formId,
         responseId: parsed.value.responseId,
@@ -573,15 +580,43 @@ function deliveryErrorMessage(error: unknown): string {
   return (error instanceof Error ? error.message : String(error)).slice(0, 500);
 }
 
+// The org the owner's browser reads "new-submission" in is the form's org, not
+// the worker's. A payload queued before it carried the org takes it from the
+// response's own delivery snapshot, and only when that snapshot is for the same
+// form and owner.
+function applicationStateOrgId(
+  payload: Extract<StoredDeliveryPayload, { kind: "application-state" }>,
+  snapshot: DeliverySnapshot,
+): string | null {
+  if (payload.orgId !== undefined) return payload.orgId;
+  if (
+    snapshot.formId !== payload.value.formId ||
+    snapshot.ownerEmail !== payload.ownerEmail
+  ) {
+    throw new Error(
+      "Cannot tell which organization a queued new-submission signal belongs to",
+    );
+  }
+  return snapshot.orgId;
+}
+
 async function deliverStoredResponseDelivery(
   row: typeof schema.responseDeliveries.$inferSelect,
+  snapshot: DeliverySnapshot,
 ): Promise<void> {
   const payload = parseStoredDeliveryPayload(row.payload);
   switch (payload.kind) {
     case "application-state": {
-      const { appStatePut } =
+      const { appStatePut, appStateSessionIdForUser } =
         await import("@agent-native/core/application-state");
-      await appStatePut(payload.ownerEmail, "new-submission", payload.value);
+      await appStatePut(
+        appStateSessionIdForUser(
+          payload.ownerEmail,
+          applicationStateOrgId(payload, snapshot),
+        ),
+        "new-submission",
+        payload.value,
+      );
       return;
     }
     case "email":
@@ -617,7 +652,7 @@ async function deliverStoredResponseDeliveries(
         claimToken,
       );
       try {
-        await deliverStoredResponseDelivery(row);
+        await deliverStoredResponseDelivery(row, snapshot);
         await heartbeat.stop();
         heartbeat.assertHealthy();
         await markResponseDelivery(db, row.id, claimToken, "succeeded");
@@ -743,13 +778,13 @@ async function deliverBestEffortResponseSideEffects({
   };
   if (form.ownerEmail) {
     await run("application state", async () => {
-      const { appStatePut } =
+      const { appStatePut, appStateSessionIdForUser } =
         await import("@agent-native/core/application-state");
-      await appStatePut(form.ownerEmail!, "new-submission", {
-        formId: form.id,
-        responseId,
-        timestamp: submittedAt,
-      });
+      await appStatePut(
+        appStateSessionIdForUser(form.ownerEmail!, form.orgId ?? null),
+        "new-submission",
+        { formId: form.id, responseId, timestamp: submittedAt },
+      );
     });
   }
   if (settings.emailOnNewResponses === true && form.ownerEmail) {

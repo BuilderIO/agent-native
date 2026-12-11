@@ -5,12 +5,12 @@ import {
   appStateCompareAndSet,
   appStateGet,
   appStateGetManyEntries,
+  appStateSessionIdForUser,
 } from "@agent-native/core/application-state";
 import {
   AGENT_CLIENT_ID,
   loadAwarenessRowsStrict,
 } from "@agent-native/core/collab";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 
 import { parseDocumentRevisionToken } from "../server/lib/document-revision.js";
 import {
@@ -87,9 +87,19 @@ type Candidate = {
   required: boolean;
   canFlushTitle: boolean;
   email: string | null;
+  // The org the tab's browser session is in. Null is a tab with no org; undefined
+  // is a tab that didn't say, which has no mailbox this server can name.
+  orgId: string | null | undefined;
   editorSessionId: string | null;
   protocol: unknown;
 };
+
+/** The application-state session this tab's browser reads its mailbox from. */
+function mailboxSession(editor: Candidate): string | null {
+  return editor.email && editor.orgId !== undefined
+    ? appStateSessionIdForUser(editor.email, editor.orgId)
+    : null;
+}
 
 function candidate(entry: {
   clientId: number;
@@ -122,6 +132,12 @@ function candidate(entry: {
     required,
     canFlushTitle: state.canFlushTitle === true,
     email: typeof email === "string" && email.trim() ? email.trim() : null,
+    orgId:
+      state.activeOrgId === null
+        ? null
+        : typeof state.activeOrgId === "string" && state.activeOrgId
+          ? state.activeOrgId
+          : undefined,
     editorSessionId:
       typeof state.editorSessionId === "string" && state.editorSessionId
         ? state.editorSessionId
@@ -303,7 +319,7 @@ function editorIdentity(editor: Candidate): FlushEditorIdentity {
 
 /**
  * Runs the prepare and verify handshake with `editors`, each of which has an
- * email, an editor session and protocol 2, until every one has a claim that
+ * mailbox session, an editor session and protocol 2, until every one has a claim that
  * the snapshot `capture` reads holds and has stayed unchanged across it.
  */
 async function confirmEditors<S>(args: {
@@ -318,10 +334,14 @@ async function confirmEditors<S>(args: {
 }): Promise<{ snapshot: S; prepareToken: string; verifyToken: string }> {
   const { documentId, propertyId, scope, editors: required, state } = args;
   const { deadline, timeout, bounded, pause, finishCleanup } = args.budget;
-  const sessions = [...new Set(required.map((editor) => editor.email!))].sort();
+  const sessions = [
+    ...new Set(required.map((editor) => mailboxSession(editor)!)),
+  ].sort();
   state.waitingEditors = required.map(editorIdentity);
-  const targetsFor = (email: string) =>
-    required.filter((editor) => editor.email === email).map(editorIdentity);
+  const targetsFor = (session: string) =>
+    required
+      .filter((editor) => mailboxSession(editor) === session)
+      .map(editorIdentity);
   const requestId = randomUUID();
   const mailbox = `flush-request-${documentId}`;
   const owned = new Map<string, DocumentFlushRequest>();
@@ -332,7 +352,7 @@ async function confirmEditors<S>(args: {
     prepareToken: string,
   ): Map<string, DocumentFlushRequest> =>
     new Map(
-      sessions.map((email) => {
+      sessions.map((session) => {
         const request: DocumentFlushRequest = {
           protocol: DOCUMENT_FLUSH_PROTOCOL,
           id: documentId,
@@ -341,31 +361,31 @@ async function confirmEditors<S>(args: {
           phaseToken,
           prepareToken,
           expiresAt: deadline,
-          targets: targetsFor(email),
+          targets: targetsFor(session),
           ...(propertyId ? { propertyId } : {}),
           ...(scope ? { scope } : {}),
         };
-        const known = leaves.get(email) ?? new Set<string>();
+        const known = leaves.get(session) ?? new Set<string>();
         request.targets.forEach((target) =>
           known.add(flushAckKey(request, target.clientId)),
         );
-        leaves.set(email, known);
-        return [email, request];
+        leaves.set(session, known);
+        return [session, request];
       }),
     );
   async function cas(
-    email: string,
+    session: string,
     expected: DocumentFlushRequest | Record<string, unknown> | null,
     next: DocumentFlushRequest,
   ) {
-    const operation = appStateCompareAndSet(email, mailbox, expected, next, {
+    const operation = appStateCompareAndSet(session, mailbox, expected, next, {
       requestSource: "agent",
     });
     // A database operation can finish after our deadline. It may only release its own value.
     void operation
       .then((changed) => {
         if (changed && Date.now() >= deadline)
-          return appStateCompareAndSet(email, mailbox, next, null, {
+          return appStateCompareAndSet(session, mailbox, next, null, {
             requestSource: "agent",
           });
       })
@@ -376,17 +396,17 @@ async function confirmEditors<S>(args: {
         }),
       );
     const changed = await bounded(operation);
-    if (changed) owned.set(email, next);
+    if (changed) owned.set(session, next);
     return changed;
   }
   async function publish(
     next: Map<string, DocumentFlushRequest>,
     acquire: boolean,
   ) {
-    for (const email of sessions) {
-      const request = next.get(email)!;
+    for (const session of sessions) {
+      const request = next.get(session)!;
       if (!acquire) {
-        if (!(await cas(email, owned.get(email)!, request)))
+        if (!(await cas(session, owned.get(session)!, request)))
           throw failure(
             "open_editor_flush_contention",
             "The open editor flush request changed before confirmation.",
@@ -394,24 +414,24 @@ async function confirmEditors<S>(args: {
         continue;
       }
       while (true) {
-        const occupied = await bounded(appStateGet(email, mailbox));
+        const occupied = await bounded(appStateGet(session, mailbox));
         // Expiry permits mailbox acquisition, never save confirmation.
         // Legacy terminal values use ts and the same twenty-second budget.
         const expired = expiredMailbox(occupied);
-        if ((!occupied || expired) && (await cas(email, occupied, request)))
+        if ((!occupied || expired) && (await cas(session, occupied, request)))
           break;
         await pause();
       }
     }
   }
   async function acknowledgments(
-    requestsByEmail: Map<string, DocumentFlushRequest>,
+    requestsBySession: Map<string, DocumentFlushRequest>,
   ): Promise<Map<number, DocumentFlushAck>> {
     const answers = new Map<number, DocumentFlushAck>();
     state.waitingEditors = required.map(editorIdentity);
     while (true) {
       let reads: Array<{
-        email: string;
+        session: string;
         entries: Awaited<ReturnType<typeof appStateGetManyEntries>>;
       }>;
       // Past the deadline no read starts, so one running when it passes was
@@ -421,17 +441,17 @@ async function confirmEditors<S>(args: {
       try {
         reads = await bounded(
           Promise.all(
-            sessions.map(async (email) => {
-              const request = requestsByEmail.get(email)!;
+            sessions.map(async (session) => {
+              const request = requestsBySession.get(session)!;
               const keys = request.targets.map((target) =>
                 flushAckKey(request, target.clientId),
               );
-              const known = leaves.get(email) ?? new Set<string>();
+              const known = leaves.get(session) ?? new Set<string>();
               keys.forEach((key) => known.add(key));
-              leaves.set(email, known);
+              leaves.set(session, known);
               return {
-                email,
-                entries: await appStateGetManyEntries(email, keys),
+                session,
+                entries: await appStateGetManyEntries(session, keys),
               };
             }),
           ),
@@ -455,8 +475,8 @@ async function confirmEditors<S>(args: {
       state.readingAcknowledgements = false;
       state.unreadAcknowledgements = undefined;
       let retry = false;
-      for (const { email, entries } of reads) {
-        const request = requestsByEmail.get(email)!;
+      for (const { session, entries } of reads) {
+        const request = requestsBySession.get(session)!;
         for (const { key, value } of entries) {
           if (value === null) continue;
           const target = request.targets.find(
@@ -595,19 +615,19 @@ async function confirmEditors<S>(args: {
     }
   } finally {
     const cleanup = Promise.all(
-      sessions.map(async (email) => {
-        const own = owned.get(email);
+      sessions.map(async (session) => {
+        const own = owned.get(session);
         if (own)
-          await appStateCompareAndSet(email, mailbox, own, null, {
+          await appStateCompareAndSet(session, mailbox, own, null, {
             requestSource: "agent",
           });
-        const keys = [...(leaves.get(email) ?? [])];
+        const keys = [...(leaves.get(session) ?? [])];
         for (const { key, value } of await appStateGetManyEntries(
-          email,
+          session,
           keys,
         )) {
           if (value?.requestId === requestId)
-            await appStateCompareAndSet(email, key, value, null, {
+            await appStateCompareAndSet(session, key, value, null, {
               requestSource: "agent",
             });
         }
@@ -682,7 +702,7 @@ async function saveEditorTitle(
     if (
       asked.some(
         (editor) =>
-          !editor.email ||
+          !mailboxSession(editor) ||
           !editor.editorSessionId ||
           editor.protocol !== DOCUMENT_FLUSH_PROTOCOL,
       )
@@ -842,7 +862,6 @@ export async function saveOpenEditorTitles(
 
 export async function flushOpenDocumentEditorToSql(args: {
   documentId: string;
-  ownerEmail?: string | null;
   propertyId?: string;
 }): Promise<OpenEditorFlushResult> {
   const deadline = Date.now() + FLUSH_TIMEOUT_MS;
@@ -867,7 +886,7 @@ export async function flushOpenDocumentEditorToSql(args: {
       candidates.length > 0 &&
       (candidates.length !== 1 ||
         !candidates[0]!.required ||
-        !candidates[0]!.email)
+        !mailboxSession(candidates[0]!))
     ) {
       throw failure(
         "open_editor_field_ambiguous",
@@ -897,15 +916,13 @@ export async function flushOpenDocumentEditorToSql(args: {
       };
     }
     if (required.length === 0) {
+      // Only a tab that named its org has a mailbox to write. The document's
+      // owner and the caller can be in another org than the tab.
       const sessions = [
         ...new Set(
-          [
-            ...candidates.map((editor) => editor.email),
-            args.ownerEmail,
-            getRequestUserEmail(),
-          ].filter(
-            (email): email is string => typeof email === "string" && !!email,
-          ),
+          candidates
+            .map(mailboxSession)
+            .filter((session): session is string => session !== null),
         ),
       ];
       const mailbox = `flush-request-${args.documentId}`;
@@ -919,12 +936,12 @@ export async function flushOpenDocumentEditorToSql(args: {
       try {
         const acquireUntil = Date.now() + BEST_EFFORT_FLUSH_TIMEOUT_MS;
         await Promise.allSettled(
-          sessions.map(async (email) => {
+          sessions.map(async (session) => {
             while (Date.now() < acquireUntil) {
-              const occupied = await bounded(appStateGet(email, mailbox));
+              const occupied = await bounded(appStateGet(session, mailbox));
               if (!occupied || expiredMailbox(occupied)) {
                 const operation = appStateCompareAndSet(
-                  email,
+                  session,
                   mailbox,
                   occupied,
                   request,
@@ -934,7 +951,7 @@ export async function flushOpenDocumentEditorToSql(args: {
                   .then((changed) => {
                     if (changed && Date.now() >= deadline)
                       return appStateCompareAndSet(
-                        email,
+                        session,
                         mailbox,
                         request,
                         null,
@@ -948,7 +965,7 @@ export async function flushOpenDocumentEditorToSql(args: {
                     ),
                   );
                 if (await bounded(operation)) {
-                  written.add(email);
+                  written.add(session);
                   return;
                 }
               }
@@ -961,7 +978,7 @@ export async function flushOpenDocumentEditorToSql(args: {
           await pause();
           const answers = await bounded(
             Promise.allSettled(
-              [...written].map((email) => appStateGet(email, mailbox)),
+              [...written].map((session) => appStateGet(session, mailbox)),
             ),
           );
           const ownAnswers = answers
@@ -981,10 +998,10 @@ export async function flushOpenDocumentEditorToSql(args: {
       } finally {
         await finishCleanup(
           Promise.all(
-            [...written].map(async (email) => {
-              const value = await appStateGet(email, mailbox);
+            [...written].map(async (session) => {
+              const value = await appStateGet(session, mailbox);
               if (value?.requestId === request.requestId)
-                await appStateCompareAndSet(email, mailbox, value, null, {
+                await appStateCompareAndSet(session, mailbox, value, null, {
                   requestSource: "agent",
                 });
             }),
@@ -1002,7 +1019,7 @@ export async function flushOpenDocumentEditorToSql(args: {
       };
     }
     for (const editor of required) {
-      if (!editor.email || !editor.editorSessionId)
+      if (!mailboxSession(editor) || !editor.editorSessionId)
         throw failure(
           "open_editor_unidentified",
           "Could not identify the open document editor to flush.",

@@ -1,6 +1,7 @@
 import {
   appStateGet,
   appStatePut,
+  appStateSessionIdForUser,
   readAppState,
   writeAppState,
 } from "@agent-native/core/application-state";
@@ -8,7 +9,6 @@ import { getDbExec } from "@agent-native/core/db";
 import {
   BUILDER_ASSETS_WRITE_SCOPE,
   captureRouteError,
-  getRequestOrgId,
   resolveBuilderApiAuthorization,
   runWithRequestContext,
 } from "@agent-native/core/server";
@@ -743,15 +743,25 @@ export async function runBuilderMediaCompressionForRecording(args: {
   );
 }
 
+// Compression state lives in the recording's persisted org, never the ambient
+// one: a caller acting in org A must not read or rewrite org B's state.
+function compressionStateSessionId(
+  ownerEmail: string,
+  orgId: string | null | undefined,
+): string {
+  return appStateSessionIdForUser(ownerEmail, orgId);
+}
+
 export async function preCompressionSourceMedia(recording: {
   id: string;
   ownerEmail: string;
+  orgId: string | null | undefined;
   videoUrl: string | null;
 }): Promise<{ videoUrl: string; sizeBytes: number | null } | null> {
   if (!recording.videoUrl) return null;
   const state = parseState(
     await appStateGet(
-      recording.ownerEmail,
+      compressionStateSessionId(recording.ownerEmail, recording.orgId),
       builderMediaCompressionStateKey(recording.id),
     ),
   );
@@ -779,11 +789,13 @@ const MAX_REWRITTEN_COMPRESSED_URLS = 8;
 export async function noteCompressedCopyRewritten(args: {
   recordingId: string;
   ownerEmail: string;
+  orgId: string | null | undefined;
   fromUrl: string;
   toUrl: string;
 }): Promise<boolean> {
   const key = builderMediaCompressionStateKey(args.recordingId);
-  const state = parseState(await appStateGet(args.ownerEmail, key));
+  const sessionId = compressionStateSessionId(args.ownerEmail, args.orgId);
+  const state = parseState(await appStateGet(sessionId, key));
   if (
     !state ||
     state.recordingId !== args.recordingId ||
@@ -793,7 +805,7 @@ export async function noteCompressedCopyRewritten(args: {
   ) {
     return false;
   }
-  await appStatePut(args.ownerEmail, key, {
+  await appStatePut(sessionId, key, {
     ...state,
     rewrittenCompressedUrls: [
       ...(state.rewrittenCompressedUrls ?? []),
@@ -833,8 +845,11 @@ export async function queueBuilderMediaCompression(args: {
   if (!target) {
     return { queued: false, reason: "non-builder-media" };
   }
-  const rows = await getDb()
-    .select({ captureMetadataJson: schema.recordings.captureMetadataJson })
+  const [recording] = await getDb()
+    .select({
+      captureMetadataJson: schema.recordings.captureMetadataJson,
+      orgId: schema.recordings.orgId,
+    })
     .from(schema.recordings)
     .where(
       and(
@@ -843,9 +858,12 @@ export async function queueBuilderMediaCompression(args: {
       ),
     )
     .limit(1);
-  if (
-    rows.some((row) => isMotionCaptureMetadataJson(row.captureMetadataJson))
-  ) {
+  // The state row is keyed by the recording's org; without the row there is no
+  // org to key it by, and guessing from the request would cross orgs.
+  if (!recording) {
+    return { queued: false, reason: "recording-not-found" };
+  }
+  if (isMotionCaptureMetadataJson(recording.captureMetadataJson)) {
     return { queued: false, reason: "source-timeline-preserved" };
   }
 
@@ -855,7 +873,7 @@ export async function queueBuilderMediaCompression(args: {
     ...target,
     recordingId: args.recordingId,
     ownerEmail: args.ownerEmail,
-    orgId: getRequestOrgId() ?? null,
+    orgId: recording.orgId ?? null,
     providerId: args.providerId ?? null,
     assetDbId: args.assetDbId ?? null,
     mimeType: args.mimeType ?? null,
@@ -867,6 +885,9 @@ export async function queueBuilderMediaCompression(args: {
     nextAttemptAt: now,
   };
 
+  return runWithRequestContext(
+    { userEmail: args.ownerEmail, orgId: recording.orgId ?? undefined },
+    async () => {
   const mediaWorkerConfig = await resolveMediaWorkerConfig();
   if (mediaWorkerConfig.enabled) {
     if (!mediaWorkerConfig.ready) {
@@ -932,6 +953,8 @@ export async function queueBuilderMediaCompression(args: {
   });
 
   return { queued: true, compressedUrl: target.compressedUrl };
+    },
+  );
 }
 
 export async function applyMediaWorkerCallback(
@@ -1094,17 +1117,24 @@ export async function runBuilderMediaCompressionSweepOnce(): Promise<void> {
         .where(
           and(
             eq(schema.recordings.id, recordingId),
-            ownerEmailMatches(schema.recordings.ownerEmail, sessionId),
             eq(schema.recordings.status, "ready"),
             isNull(schema.recordings.trashedAt),
           ),
         )
         .limit(1);
-      const expectedTarget = extractBuilderMediaTarget(
-        recording?.videoUrl ?? "",
-      );
+      // The row must live in exactly the owner+org session that holds this
+      // state; any other session is another org's state, never ours to run.
       if (
         !recording ||
+        sessionId !==
+          compressionStateSessionId(recording.ownerEmail, recording.orgId)
+      ) {
+        continue;
+      }
+      const expectedTarget = extractBuilderMediaTarget(
+        recording.videoUrl ?? "",
+      );
+      if (
         !expectedTarget ||
         state.sourceUrl !== expectedTarget.sourceUrl ||
         (state.mediaWorker &&

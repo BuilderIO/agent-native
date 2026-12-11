@@ -12,6 +12,8 @@ import {
   captureError,
   captureRouteError,
   getAppConfig,
+  getRequestOrgId,
+  runWithRequestContext,
 } from "@agent-native/core/server";
 import { getRequestContext } from "@agent-native/core/server/request-context";
 import { track } from "@agent-native/core/tracking";
@@ -888,6 +890,7 @@ async function queueReadyRecordingThumbnail(
 async function completeReadyRecordingBookkeeping(params: {
   id: string;
   ownerEmail: string;
+  orgId: string | null | undefined;
   videoUrl: string;
   videoSizeBytes: number;
   sourceSizeBytes?: number;
@@ -1016,7 +1019,11 @@ async function completeReadyRecordingBookkeeping(params: {
   await writeAppState("refresh-signal", { ts: Date.now() });
 
   if (seekableApplied) {
-    await clearSeekableRepairPending(params.id).catch((err) => {
+    await clearSeekableRepairPending({
+      ownerEmail: params.ownerEmail,
+      orgId: params.orgId,
+      recordingId: params.id,
+    }).catch((err) => {
       console.warn("[finalize] failed to clear seekable repair marker", {
         id: params.id,
         error: err instanceof Error ? err.message : String(err),
@@ -1031,6 +1038,8 @@ async function completeReadyRecordingBookkeeping(params: {
   } else {
     if (isRemoteProviderUrl(params.videoUrl)) {
       await markSeekableRepairPending({
+        ownerEmail: params.ownerEmail,
+        orgId: params.orgId,
         recordingId: params.id,
         videoUrl: params.videoUrl,
       }).catch((err) => {
@@ -1104,6 +1113,7 @@ async function compareAndSetProcessingUploadState(params: {
 async function markRecordingReady(params: {
   id: string;
   ownerEmail: string;
+  orgId: string | null | undefined;
   videoUrl: string;
   videoSizeBytes: number;
   sourceSizeBytes: number;
@@ -1124,6 +1134,7 @@ async function markRecordingReady(params: {
   const {
     id,
     ownerEmail,
+    orgId,
     videoUrl,
     videoSizeBytes,
     sourceSizeBytes,
@@ -1221,6 +1232,7 @@ async function markRecordingReady(params: {
       readySourceSizeBytes = await completeReadyRecordingBookkeeping({
         id,
         ownerEmail,
+        orgId,
         uploadAttemptId: recordingAttemptId,
         uploadGenerationId: recordingGenerationId,
         browserSessionId,
@@ -1276,6 +1288,7 @@ async function markRecordingReady(params: {
   const readySourceSizeBytes = await completeReadyRecordingBookkeeping({
     id,
     ownerEmail,
+    orgId,
     uploadAttemptId: recordingAttemptId,
     uploadGenerationId: recordingGenerationId,
     browserSessionId,
@@ -1525,6 +1538,7 @@ async function retryPendingMediaVerification(params: {
     const result = await markRecordingReady({
       id,
       ownerEmail,
+      orgId: existing.orgId,
       existingTitle,
       videoUrl: candidate.videoUrl,
       videoSizeBytes: servedBytes ?? candidate.videoSizeBytes,
@@ -1668,709 +1682,1080 @@ async function retryPendingMediaVerification(params: {
   }
 }
 
-export default defineAction({
-  description:
-    "Assemble recorded chunks into a final video blob, upload it to the configured storage provider, update the recording row (videoUrl, durationMs, width/height/hasAudio/hasCamera), flip status to 'ready', and trigger the agent to produce a title, summary, transcript, and chapters in the background.",
-  schema: z.object({
-    id: z.string().describe("Recording ID to finalize"),
-    durationMs: z
-      .number()
-      .optional()
-      .describe("Final recorded duration in milliseconds"),
-    width: z.number().optional().describe("Video width in pixels"),
-    height: z.number().optional().describe("Video height in pixels"),
-    hasAudio: z
-      .union([z.boolean(), cliBoolean])
-      .optional()
-      .describe("Whether the recording contains audio"),
-    hasCamera: z
-      .union([z.boolean(), cliBoolean])
-      .optional()
-      .describe("Whether the recording contains a camera feed"),
-    mimeType: z
-      .string()
-      .optional()
-      .describe("MIME type of the assembled blob (e.g. video/webm)"),
-    locallyTranscoded: cliBoolean
-      .optional()
-      .describe(
-        "Whether the uploaded video bytes were already locally transcoded/compressed before upload",
-      ),
-    mediaVerificationRetryAttempt: z.number().int().min(1).max(10).optional(),
-    uploadAttemptId: z.string().min(1).max(128).nullable().optional(),
-    uploadGenerationId: z
-      .string()
-      .min(1)
-      .max(128)
-      .nullable()
-      .optional()
-      .describe("Upload generation that owns the scratch data being finalized"),
-    captureMetadata: recordingCaptureMetadataSchema
-      .optional()
-      .describe(
-        "Final capture-side metadata. Requested and track-reported cadence are claims; observed cadence is populated only by media measurement.",
-      ),
-  }),
-  mcpTool: "search",
-  run: async (args) => {
-    const db = getDb();
-    const ownerEmail = getCurrentOwnerEmail();
-    const id = args.id;
-    debugLog("[finalize] starting", { id, ownerEmail });
+const finalizeRecordingSchema = z.object({
+  id: z.string().describe("Recording ID to finalize"),
+  durationMs: z
+    .number()
+    .optional()
+    .describe("Final recorded duration in milliseconds"),
+  width: z.number().optional().describe("Video width in pixels"),
+  height: z.number().optional().describe("Video height in pixels"),
+  hasAudio: z
+    .union([z.boolean(), cliBoolean])
+    .optional()
+    .describe("Whether the recording contains audio"),
+  hasCamera: z
+    .union([z.boolean(), cliBoolean])
+    .optional()
+    .describe("Whether the recording contains a camera feed"),
+  mimeType: z
+    .string()
+    .optional()
+    .describe("MIME type of the assembled blob (e.g. video/webm)"),
+  locallyTranscoded: cliBoolean
+    .optional()
+    .describe(
+      "Whether the uploaded video bytes were already locally transcoded/compressed before upload",
+    ),
+  mediaVerificationRetryAttempt: z.number().int().min(1).max(10).optional(),
+  uploadAttemptId: z.string().min(1).max(128).nullable().optional(),
+  uploadGenerationId: z
+    .string()
+    .min(1)
+    .max(128)
+    .nullable()
+    .optional()
+    .describe("Upload generation that owns the scratch data being finalized"),
+  captureMetadata: recordingCaptureMetadataSchema
+    .optional()
+    .describe(
+      "Final capture-side metadata. Requested and track-reported cadence are claims; observed cadence is populated only by media measurement.",
+    ),
+});
 
-    let chunkKeysToPurge: string[] = [];
-    let storageMode: "own" | "hosted" | null = null;
-    let uploadAttemptId: string | null = null;
-    let uploadGenerationId: string | null = null;
-    let mediaActivity: string | null = null;
-    try {
-      let [existing] = await db
-        .select()
-        .from(schema.recordings)
-        .where(
-          and(
-            eq(schema.recordings.id, id),
-            ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-          ),
-        );
+type FinalizeRecordingArgs = z.infer<typeof finalizeRecordingSchema>;
 
-      if (!existing) {
-        console.warn("[finalize] recording not found", { id, ownerEmail });
-        chunkKeysToPurge = await listRecordingChunkKeys(ownerEmail, id);
-        throw new Error(`Recording not found: ${id}`);
-      }
-      mediaActivity = await beginMediaProduction({
+async function runFinalizeRecording(args: FinalizeRecordingArgs) {
+  const db = getDb();
+  const ownerEmail = getCurrentOwnerEmail();
+  const id = args.id;
+  debugLog("[finalize] starting", { id, ownerEmail });
+
+  let chunkKeysToPurge: string[] = [];
+  let storageMode: "own" | "hosted" | null = null;
+  let uploadAttemptId: string | null = null;
+  let uploadGenerationId: string | null = null;
+  let mediaActivity: string | null = null;
+  try {
+    let [existing] = await db
+      .select()
+      .from(schema.recordings)
+      .where(
+        and(
+          eq(schema.recordings.id, id),
+          ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+        ),
+      );
+
+    if (!existing) {
+      console.warn("[finalize] recording not found", { id, ownerEmail });
+      throw new Error(`Recording not found: ${id}`);
+    }
+    // Every marker below is keyed by the recording's persisted org. Re-enter in
+    // that org so the ambient state helpers address the same session.
+    if ((existing.orgId ?? undefined) !== getRequestOrgId()) {
+      return await runWithRequestContext(
+        {
+          ...getRequestContext(),
+          userEmail: ownerEmail,
+          orgId: existing.orgId ?? undefined,
+        },
+        () => runFinalizeRecording(args),
+      );
+    }
+    mediaActivity = await beginMediaProduction({
+      recordingId: id,
+      ownerEmail,
+    });
+    storageMode = existing.storageMode ?? null;
+    uploadAttemptId = existing.uploadAttemptId ?? null;
+    uploadGenerationId = existing.uploadGenerationId ?? null;
+    if (existing.failureCode === "taken_down") {
+      fail("Recording is no longer available", {
+        errorCode: "recording_taken_down",
+        statusCode: 409,
+      });
+    }
+
+    if (existing.status === "failed") {
+      await reconcileMeetingOnRecordingFailed({
         recordingId: id,
         ownerEmail,
       });
-      storageMode = existing.storageMode ?? null;
-      uploadAttemptId = existing.uploadAttemptId ?? null;
-      uploadGenerationId = existing.uploadGenerationId ?? null;
-      if (existing.failureCode === "taken_down") {
-        fail("Recording is no longer available", {
-          errorCode: "recording_taken_down",
-          statusCode: 409,
-        });
-      }
+    }
 
-      if (existing.status === "failed") {
-        await reconcileMeetingOnRecordingFailed({
-          recordingId: id,
-          ownerEmail,
-        });
-      }
-
-      const generationId = args.uploadGenerationId ?? null;
-      if ((existing.uploadGenerationId ?? null) !== generationId) {
-        throw new Error("Upload generation changed before finalization");
-      }
-      if (
-        args.uploadAttemptId !== undefined &&
-        (existing.uploadAttemptId ?? null) !== args.uploadAttemptId
-      ) {
-        throw new Error("Upload attempt changed before finalization");
-      }
-      if (generationId !== null && existing.status === "uploading") {
-        const claimed = await db
-          .update(schema.recordings)
-          .set({
-            status: "processing",
-            uploadLeaseExpiresAt: uploadLeaseExpiry(),
-            updatedAt: new Date().toISOString(),
-          })
-          .where(
-            and(
-              eq(schema.recordings.id, id),
-              ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-              eq(schema.recordings.status, "uploading"),
-              existing.uploadAttemptId === null
-                ? isNull(schema.recordings.uploadAttemptId)
-                : eq(
-                    schema.recordings.uploadAttemptId,
-                    existing.uploadAttemptId,
-                  ),
-              eq(schema.recordings.uploadGenerationId, generationId),
-            ),
-          )
-          .returning();
-        if (claimed.length !== 1) {
-          throw new Error("Upload changed before finalization could claim it");
-        }
-        existing = claimed[0]!;
-      }
-
-      if (existing.status === "ready" && existing.videoUrl) {
-        debugLog("[finalize] already finalized, returning existing", { id });
-        if (
-          !(await consumeHostedAllowanceIfNeeded({
-            id,
-            ownerEmail,
-            storageMode: existing.storageMode,
-            videoUrl: existing.videoUrl,
-            videoSizeBytes: existing.videoSizeBytes ?? 0,
-          }))
-        ) {
-          return {
-            id,
-            status: "failed" as const,
-            failureCode: "global_storage_cap",
-          };
-        }
-        await queueReadyRecordingThumbnail(id);
-        await deleteResumableSession(id, generationId).catch((err) =>
-          console.warn("[finalize] failed to delete resumable session:", err),
-        );
-        const sourceSizeBytes = await completeReadyRecordingBookkeeping({
-          id,
-          ownerEmail,
-          uploadAttemptId: existing.uploadAttemptId ?? null,
-          uploadGenerationId: existing.uploadGenerationId ?? null,
-          videoUrl: existing.videoUrl,
-          videoSizeBytes: existing.videoSizeBytes ?? 0,
-          durationMs: existing.durationMs ?? 0,
-        });
-        await reconcileMeetingOnRecordingReady({
-          recordingId: id,
-          ownerEmail,
-          endedAtIso: new Date().toISOString(),
-        });
-        return {
-          id,
-          status: "ready" as const,
-          videoUrl: existing.videoUrl,
-          videoSizeBytes: existing.videoSizeBytes ?? 0,
-          // The received bytes, never the served size: a client compares this
-          // with its local copy, and 0 reads as "unverified", not a mismatch.
-          sourceSizeBytes,
-          durationMs: existing.durationMs ?? 0,
-        };
-      }
-
-      const uploadStateRaw = await readAppState(`recording-upload-${id}`);
-      const uploadState =
-        uploadStateRaw && typeof uploadStateRaw === "object"
-          ? (uploadStateRaw as Record<string, unknown>)
-          : null;
-      const verificationStateRaw = await readAppState(
-        mediaVerificationStateKey(id),
-      );
-      let verificationExpectedUploadState = uploadState;
-      const mimeType =
-        args.mimeType ||
-        (typeof uploadState?.mimeType === "string"
-          ? uploadState.mimeType
-          : "") ||
-        "video/webm";
-      const videoFormat: "webm" | "mp4" =
-        mimeType.includes("mp4") || mimeType.includes("quicktime")
-          ? "mp4"
-          : "webm";
-      const finalDurationMs =
-        args.durationMs ??
-        stateNumber(uploadState, "durationMs") ??
-        existing.durationMs ??
-        0;
-      const finalWidth =
-        args.width ?? stateNumber(uploadState, "width") ?? existing.width ?? 0;
-      const finalHeight =
-        args.height ??
-        stateNumber(uploadState, "height") ??
-        existing.height ??
-        0;
-      const finalHasAudio =
-        typeof args.hasAudio === "boolean"
-          ? args.hasAudio
-          : (stateBoolean(uploadState, "hasAudio") ?? existing.hasAudio);
-      const finalHasCamera =
-        typeof args.hasCamera === "boolean"
-          ? args.hasCamera
-          : (stateBoolean(uploadState, "hasCamera") ?? existing.hasCamera);
-
-      const captureMetadataJson = captureMetadataJsonToStore(
-        args.captureMetadata,
-        existing.captureMetadataJson,
-      );
-      const preserveSourceTimeline =
-        args.captureMetadata?.captureMode === "motion" ||
-        isMotionCaptureMetadataJson(existing.captureMetadataJson);
-      const readyParams = {
-        captureMetadataJson,
-        id,
-        ownerEmail,
-        videoFormat,
-        finalDurationMs,
-        finalWidth,
-        finalHeight,
-        finalHasAudio,
-        finalHasCamera,
-        recordingAttemptId:
-          args.uploadAttemptId !== undefined
-            ? args.uploadAttemptId
-            : (existing.uploadAttemptId ?? null),
-        recordingGenerationId: generationId,
-        storageMode: existing.storageMode,
-        existingTitle: existing.title,
-        browserSessionId:
-          recordingUploadBrowserSessionId(uploadState, {
-            recordingId: id,
-            uploadAttemptId:
-              args.uploadAttemptId !== undefined
-                ? args.uploadAttemptId
-                : (existing.uploadAttemptId ?? null),
-            uploadGenerationId: generationId,
-          }) ?? getRequestContext()?.browserSessionId,
-      };
-
-      const pendingMedia = pendingMediaVerificationFromState(uploadState);
-      if (existing.status === "processing" && pendingMedia) {
-        const retryAttempt =
-          args.mediaVerificationRetryAttempt ??
-          stateNumber(uploadState, "mediaVerificationAttempt") ??
-          1;
-        const claimed = await claimPendingMediaVerification({
-          id,
-          retryAttempt,
-          uploadAttemptId: existing.uploadAttemptId ?? null,
-          uploadGenerationId: generationId,
-          expectedState:
-            verificationStateRaw && typeof verificationStateRaw === "object"
-              ? (verificationStateRaw as Record<string, unknown>)
-              : null,
-        });
-        if (!claimed) {
-          return {
-            id,
-            status: "processing" as const,
-            verificationPending: true,
-            videoUrl: pendingMedia.videoUrl,
-            videoSizeBytes: pendingMedia.videoSizeBytes,
-            sourceSizeBytes: pendingMedia.sourceSizeBytes,
-            durationMs: pendingMedia.finalDurationMs,
-          };
-        }
-        return retryPendingMediaVerification({
-          id,
-          ownerEmail,
-          existingTitle: existing.title,
-          media: pendingMedia,
-          retryAttempt,
-          uploadAttemptId: existing.uploadAttemptId ?? null,
-          uploadGenerationId: generationId,
-          storageMode: existing.storageMode,
-          expectedUploadState: uploadState,
-          expectedVerificationState: claimed,
-          browserSessionId:
-            stateString(claimed, "browserSessionId") ??
-            recordingUploadBrowserSessionId(uploadState, {
-              recordingId: id,
-              uploadAttemptId: existing.uploadAttemptId ?? null,
-              uploadGenerationId: generationId,
-            }) ??
-            getRequestContext()?.browserSessionId,
-        });
-      }
-
-      const resumableSession = await getResumableSession(id, generationId);
-      if (resumableSession && isStreamingUploadDisabled()) {
-        console.warn(
-          `[finalize] streaming uploads are disabled, but completing existing resumable session for in-flight recording: ${id}`,
-        );
-      }
-      if (resumableSession) {
-        debugLog("[finalize] resumable session found, completing upload", {
-          id,
-          providerId: resumableSession.providerId,
-        });
-        if (
-          existing.status === "failed" &&
-          typeof existing.failureReason === "string" &&
-          isStoredButUnservableFinalizeError(existing.failureReason)
-        ) {
-          const recoveryStartedAt = new Date().toISOString();
-          const [recoveredRecording] = await db
-            .update(schema.recordings)
-            .set({
-              status: "processing",
-              failureReason: null,
-              failureCode: null,
-              updatedAt: recoveryStartedAt,
-            })
-            .where(
-              and(
-                eq(schema.recordings.id, id),
-                ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-                eq(schema.recordings.status, "failed"),
-                notTakenDown(),
-                eq(schema.recordings.failureReason, existing.failureReason),
-                existing.uploadAttemptId
-                  ? eq(
-                      schema.recordings.uploadAttemptId,
-                      existing.uploadAttemptId,
-                    )
-                  : isNull(schema.recordings.uploadAttemptId),
-                generationId
-                  ? eq(schema.recordings.uploadGenerationId, generationId)
-                  : isNull(schema.recordings.uploadGenerationId),
-              ),
-            )
-            .returning({ id: schema.recordings.id });
-          if (!recoveredRecording) {
-            throw new Error("Recording changed before finalize recovery");
-          }
-          const recoveredUploadState = {
-            ...(uploadState ?? {}),
-            recordingId: id,
-            status: "processing",
-            uploadAttemptId: existing.uploadAttemptId ?? null,
-            uploadGenerationId: generationId,
-            failureReason: null,
-            failureCode: null,
-            updatedAt: recoveryStartedAt,
-          };
-          const recoveredStateWritten =
-            await compareAndSetProcessingUploadState({
-              id,
-              ownerEmail,
-              uploadAttemptId: existing.uploadAttemptId ?? null,
-              uploadGenerationId: generationId,
-              expectedState: uploadState,
-              nextState: recoveredUploadState,
-            });
-          if (!recoveredStateWritten) {
-            throw new Error(
-              "Upload changed before finalize state was published",
-            );
-          }
-          verificationExpectedUploadState = recoveredUploadState;
-        }
-        if (existing.status !== "processing" && existing.status !== "failed") {
-          const processingStartedAt = new Date().toISOString();
-          await db
-            .update(schema.recordings)
-            .set({
-              status: "processing",
-              failureReason: null,
-              failureCode: null,
-              uploadProgress: 100,
-              updatedAt: processingStartedAt,
-            })
-            .where(
-              and(
-                eq(schema.recordings.id, id),
-                ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-                eq(schema.recordings.status, existing.status),
-                notTakenDown(),
-              ),
-            );
-        }
-        const uploadProvider = await resolveResumableUploadProvider(
-          resumableSession.providerId,
-        );
-        if (!uploadProvider?.resumable) {
-          throw new Error(
-            "Upload completion failed: No resumable upload provider configured",
-          );
-        }
-        if (resumableSession.bytesUploaded <= 0) {
-          const cleaned = await abortResumableUploadSession(resumableSession, {
-            provider: uploadProvider,
-            label: `finalize-${id}`,
-          });
-          if (cleaned) {
-            await deleteResumableSession(id, generationId).catch((deleteErr) =>
-              console.warn(
-                "[finalize] failed to retire empty resumable session:",
-                deleteErr,
-              ),
-            );
-            if (existing.storageMode === "hosted") {
-              const now = new Date().toISOString();
-              const failureReason = retryableUploadInterruptionReason(
-                "Recording upload contained no video bytes",
-              );
-              const [failed] = await db
-                .update(schema.recordings)
-                .set({
-                  status: "failed",
-                  failureCode: "empty_upload",
-                  failureReason,
-                  uploadProgress: 0,
-                  updatedAt: now,
-                })
-                .where(
-                  and(
-                    eq(schema.recordings.id, id),
-                    ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-                    eq(schema.recordings.status, existing.status),
-                    notTakenDown(),
-                    existing.uploadAttemptId
-                      ? eq(
-                          schema.recordings.uploadAttemptId,
-                          existing.uploadAttemptId,
-                        )
-                      : isNull(schema.recordings.uploadAttemptId),
-                    generationId
-                      ? eq(schema.recordings.uploadGenerationId, generationId)
-                      : isNull(schema.recordings.uploadGenerationId),
-                  ),
-                )
-                .returning({ id: schema.recordings.id });
-              if (failed) {
-                const failedUploadState = {
-                  ...(uploadState ?? {}),
-                  recordingId: id,
-                  status: "failed",
-                  failureCode: "empty_upload",
-                  failureReason,
-                  retryableInterruption: true,
-                  updatedAt: now,
-                };
-                const statePublished = await compareAndSetAppState(
-                  `recording-upload-${id}`,
-                  uploadState,
-                  failedUploadState,
-                );
-                if (statePublished) {
-                  await markHostedCleanupConfirmed(id, ownerEmail);
-                  await releaseHostedClipRecording({
-                    recordingId: id,
-                    ownerEmail,
-                    reason: "finalize_failed",
-                  });
-                }
-                await reconcileMeetingOnRecordingFailed({
-                  recordingId: id,
-                  ownerEmail,
-                });
-              }
-            }
-          }
-          throw new Error(
-            "Upload completion failed: Recording upload contained no video bytes",
-          );
-        }
-
-        let videoUrl: string;
-        try {
-          const completeSession = uploadProvider.resumable.completeSession.bind(
-            uploadProvider.resumable,
-          );
-          const produced = await withRecordingMediaProduction(
-            {
-              recordingId: id,
-              ownerEmail,
-              ...(resumableSession.meta.clipsHiddenUpload === true
-                ? { recordAsset: false }
-                : {}),
-            },
-            async () => ({
-              provider: uploadProvider.id,
-              url: await completeSession(
-                {
-                  sessionId: resumableSession.sessionId,
-                  meta: resumableSession.meta,
-                },
-                typeof resumableSession.meta.filename === "string"
-                  ? resumableSession.meta.filename
-                  : "",
-                { stableUrl: true, recordAsset: false },
-              ),
-            }),
-          );
-          videoUrl = produced.url;
-        } catch (err) {
-          const cleaned = await abortResumableUploadSession(resumableSession, {
-            provider: uploadProvider,
-            label: `finalize-${id}`,
-          });
-          if (cleaned && existing.storageMode !== "hosted") {
-            await deleteResumableSession(id, generationId).catch((deleteErr) =>
-              console.warn(
-                "[finalize] failed to retire aborted resumable session:",
-                deleteErr,
-              ),
-            );
-          } else if (existing.storageMode === "hosted") {
-            console.error(
-              "[finalize] hosted completion outcome is ambiguous; keeping its reservation and session state",
-              { id, sessionCleanupConfirmed: cleaned },
-            );
-          }
-          console.error("[finalize] resumable complete failed:", err);
-          const wrapped = new Error(
-            `Upload completion failed: ${err instanceof Error ? err.message : String(err)}`,
-          );
-          Object.assign(wrapped, { cause: err });
-          throw wrapped;
-        }
-
-        debugLog("[finalize] resumable upload completed", { id, videoUrl });
-        let servedBytes: number | null;
-        try {
-          servedBytes = await verifyServedMediaUrl(
-            id,
-            videoUrl,
-            true,
-            existing.storageMode,
-          );
-        } catch (err) {
-          const failureReason =
-            err instanceof Error ? err.message : String(err);
-          const pending = await leaveRecordingProcessingForMediaVerification({
-            id,
-            ownerEmail,
-            uploadAttemptId: existing.uploadAttemptId ?? null,
-            uploadGenerationId: generationId,
-            expectedUploadState: verificationExpectedUploadState,
-            expectedVerificationState:
-              verificationStateRaw && typeof verificationStateRaw === "object"
-                ? (verificationStateRaw as Record<string, unknown>)
-                : null,
-            failureReason,
-            media: {
-              videoUrl,
-              videoSizeBytes: resumableSession.bytesUploaded,
-              sourceSizeBytes: resumableSession.bytesUploaded,
-              videoFormat,
-              finalDurationMs,
-              finalWidth,
-              finalHeight,
-              finalHasAudio,
-              finalHasCamera,
-              seekableApplied: false,
-              mimeType,
-              providerId: resumableSession.providerId,
-              locallyTranscoded: args.locallyTranscoded === true,
-              preserveSourceTimeline,
-              captureMetadataJson,
-            },
-          });
-          await deleteResumableSession(id, generationId).catch((deleteErr) =>
-            console.warn(
-              "[finalize] failed to retire pending resumable session:",
-              deleteErr,
-            ),
-          );
-          return pending;
-        }
-        const result = await markRecordingReady({
-          ...readyParams,
-          videoUrl,
-          videoSizeBytes: servedBytes ?? resumableSession.bytesUploaded,
-          sourceSizeBytes: resumableSession.bytesUploaded,
-          seekableApplied: false,
-        });
-        if (result.status === "ready" && result.transitionedToReady) {
-          queueBackgroundBuilderCompression({
-            recordingId: id,
-            ownerEmail,
-            videoUrl,
-            mimeType,
-            providerId: resumableSession.providerId,
-            sourceSizeBytes: resumableSession.bytesUploaded,
-            locallyTranscoded: args.locallyTranscoded === true,
-            preserveSourceTimeline,
-          });
-        }
-        deleteResumableSession(id, generationId).catch((err) =>
-          console.warn("[finalize] failed to delete resumable session:", err),
-        );
-        return result;
-      }
-
-      const compressionRaw = await readAppState(`recording-compression-${id}`);
-      const compressionMeta: {
-        originalBytes?: number;
-        compressedBytes?: number;
-        ratio?: number;
-        elapsedMs?: number;
-        outputMimeType?: string;
-      } | null =
-        compressionRaw && typeof compressionRaw === "object"
-          ? (compressionRaw as {
-              originalBytes?: number;
-              compressedBytes?: number;
-              ratio?: number;
-              elapsedMs?: number;
-              outputMimeType?: string;
-            })
-          : null;
-
-      const [processingRecording] = await db
+    const generationId = args.uploadGenerationId ?? null;
+    if ((existing.uploadGenerationId ?? null) !== generationId) {
+      throw new Error("Upload generation changed before finalization");
+    }
+    if (
+      args.uploadAttemptId !== undefined &&
+      (existing.uploadAttemptId ?? null) !== args.uploadAttemptId
+    ) {
+      throw new Error("Upload attempt changed before finalization");
+    }
+    if (generationId !== null && existing.status === "uploading") {
+      const claimed = await db
         .update(schema.recordings)
         .set({
           status: "processing",
-          uploadProgress: 100,
-          ...(captureMetadataJson ? { captureMetadataJson } : {}),
-          mediaUpdatedAt: new Date().toISOString(),
+          uploadLeaseExpiresAt: uploadLeaseExpiry(),
           updatedAt: new Date().toISOString(),
         })
         .where(
           and(
             eq(schema.recordings.id, id),
             ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-            eq(schema.recordings.status, existing.status),
-            notTakenDown(),
+            eq(schema.recordings.status, "uploading"),
+            existing.uploadAttemptId === null
+              ? isNull(schema.recordings.uploadAttemptId)
+              : eq(
+                  schema.recordings.uploadAttemptId,
+                  existing.uploadAttemptId,
+                ),
+            eq(schema.recordings.uploadGenerationId, generationId),
+          ),
+        )
+        .returning();
+      if (claimed.length !== 1) {
+        throw new Error("Upload changed before finalization could claim it");
+      }
+      existing = claimed[0]!;
+    }
+
+    if (existing.status === "ready" && existing.videoUrl) {
+      debugLog("[finalize] already finalized, returning existing", { id });
+      if (
+        !(await consumeHostedAllowanceIfNeeded({
+          id,
+          ownerEmail,
+          storageMode: existing.storageMode,
+          videoUrl: existing.videoUrl,
+          videoSizeBytes: existing.videoSizeBytes ?? 0,
+        }))
+      ) {
+        return {
+          id,
+          status: "failed" as const,
+          failureCode: "global_storage_cap",
+        };
+      }
+      await queueReadyRecordingThumbnail(id);
+      await deleteResumableSession(id, generationId).catch((err) =>
+        console.warn("[finalize] failed to delete resumable session:", err),
+      );
+      const sourceSizeBytes = await completeReadyRecordingBookkeeping({
+        id,
+        ownerEmail,
+        orgId: existing.orgId,
+        uploadAttemptId: existing.uploadAttemptId ?? null,
+        uploadGenerationId: existing.uploadGenerationId ?? null,
+        videoUrl: existing.videoUrl,
+        videoSizeBytes: existing.videoSizeBytes ?? 0,
+        durationMs: existing.durationMs ?? 0,
+      });
+      await reconcileMeetingOnRecordingReady({
+        recordingId: id,
+        ownerEmail,
+        endedAtIso: new Date().toISOString(),
+      });
+      return {
+        id,
+        status: "ready" as const,
+        videoUrl: existing.videoUrl,
+        videoSizeBytes: existing.videoSizeBytes ?? 0,
+        // The received bytes, never the served size: a client compares this
+        // with its local copy, and 0 reads as "unverified", not a mismatch.
+        sourceSizeBytes,
+        durationMs: existing.durationMs ?? 0,
+      };
+    }
+
+    const uploadStateRaw = await readAppState(`recording-upload-${id}`);
+    const uploadState =
+      uploadStateRaw && typeof uploadStateRaw === "object"
+        ? (uploadStateRaw as Record<string, unknown>)
+        : null;
+    const verificationStateRaw = await readAppState(
+      mediaVerificationStateKey(id),
+    );
+    let verificationExpectedUploadState = uploadState;
+    const mimeType =
+      args.mimeType ||
+      (typeof uploadState?.mimeType === "string"
+        ? uploadState.mimeType
+        : "") ||
+      "video/webm";
+    const videoFormat: "webm" | "mp4" =
+      mimeType.includes("mp4") || mimeType.includes("quicktime")
+        ? "mp4"
+        : "webm";
+    const finalDurationMs =
+      args.durationMs ??
+      stateNumber(uploadState, "durationMs") ??
+      existing.durationMs ??
+      0;
+    const finalWidth =
+      args.width ?? stateNumber(uploadState, "width") ?? existing.width ?? 0;
+    const finalHeight =
+      args.height ??
+      stateNumber(uploadState, "height") ??
+      existing.height ??
+      0;
+    const finalHasAudio =
+      typeof args.hasAudio === "boolean"
+        ? args.hasAudio
+        : (stateBoolean(uploadState, "hasAudio") ?? existing.hasAudio);
+    const finalHasCamera =
+      typeof args.hasCamera === "boolean"
+        ? args.hasCamera
+        : (stateBoolean(uploadState, "hasCamera") ?? existing.hasCamera);
+
+    const captureMetadataJson = captureMetadataJsonToStore(
+      args.captureMetadata,
+      existing.captureMetadataJson,
+    );
+    const preserveSourceTimeline =
+      args.captureMetadata?.captureMode === "motion" ||
+      isMotionCaptureMetadataJson(existing.captureMetadataJson);
+    const readyParams = {
+      captureMetadataJson,
+      id,
+      ownerEmail,
+      videoFormat,
+      finalDurationMs,
+      finalWidth,
+      finalHeight,
+      finalHasAudio,
+      finalHasCamera,
+      recordingAttemptId:
+        args.uploadAttemptId !== undefined
+          ? args.uploadAttemptId
+          : (existing.uploadAttemptId ?? null),
+      recordingGenerationId: generationId,
+      storageMode: existing.storageMode,
+      existingTitle: existing.title,
+      browserSessionId:
+        recordingUploadBrowserSessionId(uploadState, {
+          recordingId: id,
+          uploadAttemptId:
+            args.uploadAttemptId !== undefined
+              ? args.uploadAttemptId
+              : (existing.uploadAttemptId ?? null),
+          uploadGenerationId: generationId,
+        }) ?? getRequestContext()?.browserSessionId,
+    };
+
+    const pendingMedia = pendingMediaVerificationFromState(uploadState);
+    if (existing.status === "processing" && pendingMedia) {
+      const retryAttempt =
+        args.mediaVerificationRetryAttempt ??
+        stateNumber(uploadState, "mediaVerificationAttempt") ??
+        1;
+      const claimed = await claimPendingMediaVerification({
+        id,
+        retryAttempt,
+        uploadAttemptId: existing.uploadAttemptId ?? null,
+        uploadGenerationId: generationId,
+        expectedState:
+          verificationStateRaw && typeof verificationStateRaw === "object"
+            ? (verificationStateRaw as Record<string, unknown>)
+            : null,
+      });
+      if (!claimed) {
+        return {
+          id,
+          status: "processing" as const,
+          verificationPending: true,
+          videoUrl: pendingMedia.videoUrl,
+          videoSizeBytes: pendingMedia.videoSizeBytes,
+          sourceSizeBytes: pendingMedia.sourceSizeBytes,
+          durationMs: pendingMedia.finalDurationMs,
+        };
+      }
+      return retryPendingMediaVerification({
+        id,
+        ownerEmail,
+        existingTitle: existing.title,
+        media: pendingMedia,
+        retryAttempt,
+        uploadAttemptId: existing.uploadAttemptId ?? null,
+        uploadGenerationId: generationId,
+        storageMode: existing.storageMode,
+        expectedUploadState: uploadState,
+        expectedVerificationState: claimed,
+        browserSessionId:
+          stateString(claimed, "browserSessionId") ??
+          recordingUploadBrowserSessionId(uploadState, {
+            recordingId: id,
+            uploadAttemptId: existing.uploadAttemptId ?? null,
+            uploadGenerationId: generationId,
+          }) ??
+          getRequestContext()?.browserSessionId,
+      });
+    }
+
+    const resumableSession = await getResumableSession(id, generationId);
+    if (resumableSession && isStreamingUploadDisabled()) {
+      console.warn(
+        `[finalize] streaming uploads are disabled, but completing existing resumable session for in-flight recording: ${id}`,
+      );
+    }
+    if (resumableSession) {
+      debugLog("[finalize] resumable session found, completing upload", {
+        id,
+        providerId: resumableSession.providerId,
+      });
+      if (
+        existing.status === "failed" &&
+        typeof existing.failureReason === "string" &&
+        isStoredButUnservableFinalizeError(existing.failureReason)
+      ) {
+        const recoveryStartedAt = new Date().toISOString();
+        const [recoveredRecording] = await db
+          .update(schema.recordings)
+          .set({
+            status: "processing",
+            failureReason: null,
+            failureCode: null,
+            updatedAt: recoveryStartedAt,
+          })
+          .where(
+            and(
+              eq(schema.recordings.id, id),
+              ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+              eq(schema.recordings.status, "failed"),
+              notTakenDown(),
+              eq(schema.recordings.failureReason, existing.failureReason),
+              existing.uploadAttemptId
+                ? eq(
+                    schema.recordings.uploadAttemptId,
+                    existing.uploadAttemptId,
+                  )
+                : isNull(schema.recordings.uploadAttemptId),
+              generationId
+                ? eq(schema.recordings.uploadGenerationId, generationId)
+                : isNull(schema.recordings.uploadGenerationId),
+            ),
+          )
+          .returning({ id: schema.recordings.id });
+        if (!recoveredRecording) {
+          throw new Error("Recording changed before finalize recovery");
+        }
+        const recoveredUploadState = {
+          ...(uploadState ?? {}),
+          recordingId: id,
+          status: "processing",
+          uploadAttemptId: existing.uploadAttemptId ?? null,
+          uploadGenerationId: generationId,
+          failureReason: null,
+          failureCode: null,
+          updatedAt: recoveryStartedAt,
+        };
+        const recoveredStateWritten =
+          await compareAndSetProcessingUploadState({
+            id,
+            ownerEmail,
+            uploadAttemptId: existing.uploadAttemptId ?? null,
+            uploadGenerationId: generationId,
+            expectedState: uploadState,
+            nextState: recoveredUploadState,
+          });
+        if (!recoveredStateWritten) {
+          throw new Error(
+            "Upload changed before finalize state was published",
+          );
+        }
+        verificationExpectedUploadState = recoveredUploadState;
+      }
+      if (existing.status !== "processing" && existing.status !== "failed") {
+        const processingStartedAt = new Date().toISOString();
+        await db
+          .update(schema.recordings)
+          .set({
+            status: "processing",
+            failureReason: null,
+            failureCode: null,
+            uploadProgress: 100,
+            updatedAt: processingStartedAt,
+          })
+          .where(
+            and(
+              eq(schema.recordings.id, id),
+              ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+              eq(schema.recordings.status, existing.status),
+              notTakenDown(),
+            ),
+          );
+      }
+      const uploadProvider = await resolveResumableUploadProvider(
+        resumableSession.providerId,
+      );
+      if (!uploadProvider?.resumable) {
+        throw new Error(
+          "Upload completion failed: No resumable upload provider configured",
+        );
+      }
+      if (resumableSession.bytesUploaded <= 0) {
+        const cleaned = await abortResumableUploadSession(resumableSession, {
+          provider: uploadProvider,
+          label: `finalize-${id}`,
+        });
+        if (cleaned) {
+          await deleteResumableSession(id, generationId).catch((deleteErr) =>
+            console.warn(
+              "[finalize] failed to retire empty resumable session:",
+              deleteErr,
+            ),
+          );
+          if (existing.storageMode === "hosted") {
+            const now = new Date().toISOString();
+            const failureReason = retryableUploadInterruptionReason(
+              "Recording upload contained no video bytes",
+            );
+            const [failed] = await db
+              .update(schema.recordings)
+              .set({
+                status: "failed",
+                failureCode: "empty_upload",
+                failureReason,
+                uploadProgress: 0,
+                updatedAt: now,
+              })
+              .where(
+                and(
+                  eq(schema.recordings.id, id),
+                  ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+                  eq(schema.recordings.status, existing.status),
+                  notTakenDown(),
+                  existing.uploadAttemptId
+                    ? eq(
+                        schema.recordings.uploadAttemptId,
+                        existing.uploadAttemptId,
+                      )
+                    : isNull(schema.recordings.uploadAttemptId),
+                  generationId
+                    ? eq(schema.recordings.uploadGenerationId, generationId)
+                    : isNull(schema.recordings.uploadGenerationId),
+                ),
+              )
+              .returning({ id: schema.recordings.id });
+            if (failed) {
+              const failedUploadState = {
+                ...(uploadState ?? {}),
+                recordingId: id,
+                status: "failed",
+                failureCode: "empty_upload",
+                failureReason,
+                retryableInterruption: true,
+                updatedAt: now,
+              };
+              const statePublished = await compareAndSetAppState(
+                `recording-upload-${id}`,
+                uploadState,
+                failedUploadState,
+              );
+              if (statePublished) {
+                await markHostedCleanupConfirmed(id, ownerEmail);
+                await releaseHostedClipRecording({
+                  recordingId: id,
+                  ownerEmail,
+                  reason: "finalize_failed",
+                });
+              }
+              await reconcileMeetingOnRecordingFailed({
+                recordingId: id,
+                ownerEmail,
+              });
+            }
+          }
+        }
+        throw new Error(
+          "Upload completion failed: Recording upload contained no video bytes",
+        );
+      }
+
+      let videoUrl: string;
+      try {
+        const completeSession = uploadProvider.resumable.completeSession.bind(
+          uploadProvider.resumable,
+        );
+        const produced = await withRecordingMediaProduction(
+          {
+            recordingId: id,
+            ownerEmail,
+            ...(resumableSession.meta.clipsHiddenUpload === true
+              ? { recordAsset: false }
+              : {}),
+          },
+          async () => ({
+            provider: uploadProvider.id,
+            url: await completeSession(
+              {
+                sessionId: resumableSession.sessionId,
+                meta: resumableSession.meta,
+              },
+              typeof resumableSession.meta.filename === "string"
+                ? resumableSession.meta.filename
+                : "",
+              { stableUrl: true, recordAsset: false },
+            ),
+          }),
+        );
+        videoUrl = produced.url;
+      } catch (err) {
+        const cleaned = await abortResumableUploadSession(resumableSession, {
+          provider: uploadProvider,
+          label: `finalize-${id}`,
+        });
+        if (cleaned && existing.storageMode !== "hosted") {
+          await deleteResumableSession(id, generationId).catch((deleteErr) =>
+            console.warn(
+              "[finalize] failed to retire aborted resumable session:",
+              deleteErr,
+            ),
+          );
+        } else if (existing.storageMode === "hosted") {
+          console.error(
+            "[finalize] hosted completion outcome is ambiguous; keeping its reservation and session state",
+            { id, sessionCleanupConfirmed: cleaned },
+          );
+        }
+        console.error("[finalize] resumable complete failed:", err);
+        const wrapped = new Error(
+          `Upload completion failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
+        Object.assign(wrapped, { cause: err });
+        throw wrapped;
+      }
+
+      debugLog("[finalize] resumable upload completed", { id, videoUrl });
+      let servedBytes: number | null;
+      try {
+        servedBytes = await verifyServedMediaUrl(
+          id,
+          videoUrl,
+          true,
+          existing.storageMode,
+        );
+      } catch (err) {
+        const failureReason =
+          err instanceof Error ? err.message : String(err);
+        const pending = await leaveRecordingProcessingForMediaVerification({
+          id,
+          ownerEmail,
+          uploadAttemptId: existing.uploadAttemptId ?? null,
+          uploadGenerationId: generationId,
+          expectedUploadState: verificationExpectedUploadState,
+          expectedVerificationState:
+            verificationStateRaw && typeof verificationStateRaw === "object"
+              ? (verificationStateRaw as Record<string, unknown>)
+              : null,
+          failureReason,
+          media: {
+            videoUrl,
+            videoSizeBytes: resumableSession.bytesUploaded,
+            sourceSizeBytes: resumableSession.bytesUploaded,
+            videoFormat,
+            finalDurationMs,
+            finalWidth,
+            finalHeight,
+            finalHasAudio,
+            finalHasCamera,
+            seekableApplied: false,
+            mimeType,
+            providerId: resumableSession.providerId,
+            locallyTranscoded: args.locallyTranscoded === true,
+            preserveSourceTimeline,
+            captureMetadataJson,
+          },
+        });
+        await deleteResumableSession(id, generationId).catch((deleteErr) =>
+          console.warn(
+            "[finalize] failed to retire pending resumable session:",
+            deleteErr,
+          ),
+        );
+        return pending;
+      }
+      const result = await markRecordingReady({
+        ...readyParams,
+        videoUrl,
+        videoSizeBytes: servedBytes ?? resumableSession.bytesUploaded,
+        sourceSizeBytes: resumableSession.bytesUploaded,
+        seekableApplied: false,
+      });
+      if (result.status === "ready" && result.transitionedToReady) {
+        queueBackgroundBuilderCompression({
+          recordingId: id,
+          ownerEmail,
+          videoUrl,
+          mimeType,
+          providerId: resumableSession.providerId,
+          sourceSizeBytes: resumableSession.bytesUploaded,
+          locallyTranscoded: args.locallyTranscoded === true,
+          preserveSourceTimeline,
+        });
+      }
+      deleteResumableSession(id, generationId).catch((err) =>
+        console.warn("[finalize] failed to delete resumable session:", err),
+      );
+      return result;
+    }
+
+    const compressionRaw = await readAppState(`recording-compression-${id}`);
+    const compressionMeta: {
+      originalBytes?: number;
+      compressedBytes?: number;
+      ratio?: number;
+      elapsedMs?: number;
+      outputMimeType?: string;
+    } | null =
+      compressionRaw && typeof compressionRaw === "object"
+        ? (compressionRaw as {
+            originalBytes?: number;
+            compressedBytes?: number;
+            ratio?: number;
+            elapsedMs?: number;
+            outputMimeType?: string;
+          })
+        : null;
+
+    const [processingRecording] = await db
+      .update(schema.recordings)
+      .set({
+        status: "processing",
+        uploadProgress: 100,
+        ...(captureMetadataJson ? { captureMetadataJson } : {}),
+        mediaUpdatedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+      .where(
+        and(
+          eq(schema.recordings.id, id),
+          ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+          eq(schema.recordings.status, existing.status),
+          notTakenDown(),
+          existing.uploadAttemptId
+            ? eq(schema.recordings.uploadAttemptId, existing.uploadAttemptId)
+            : isNull(schema.recordings.uploadAttemptId),
+          generationId
+            ? eq(schema.recordings.uploadGenerationId, generationId)
+            : isNull(schema.recordings.uploadGenerationId),
+        ),
+      )
+      .returning({ id: schema.recordings.id });
+    if (!processingRecording) {
+      throw new Error(
+        "Upload changed before buffered chunks could be assembled",
+      );
+    }
+
+    const uploadBrowserSessionId = recordingUploadBrowserSessionId(
+      uploadState,
+      {
+        recordingId: id,
+        uploadAttemptId: existing.uploadAttemptId ?? null,
+        uploadGenerationId: generationId,
+      },
+    );
+    const processingUploadState = {
+      recordingId: id,
+      status: "processing",
+      progress: 100,
+      uploadAttemptId: existing.uploadAttemptId ?? null,
+      uploadGenerationId: generationId,
+      ...(uploadBrowserSessionId
+        ? { browserSessionId: uploadBrowserSessionId }
+        : {}),
+      updatedAt: new Date().toISOString(),
+    };
+    const processingStateWritten = await compareAndSetProcessingUploadState({
+      id,
+      ownerEmail,
+      uploadAttemptId: existing.uploadAttemptId ?? null,
+      uploadGenerationId: generationId,
+      expectedState: uploadState,
+      nextState: processingUploadState,
+    });
+    if (!processingStateWritten) {
+      throw new Error("Upload changed before buffered state was published");
+    }
+    verificationExpectedUploadState = processingUploadState;
+
+    const failChunkAssembly = async (
+      failureReason: string,
+      failureCode:
+        | "chunk_assembly_failed"
+        | "recording_too_large" = "chunk_assembly_failed",
+    ): Promise<never> => {
+      const now = new Date().toISOString();
+      const [failedRecording] = await db
+        .update(schema.recordings)
+        .set({
+          status: "failed",
+          failureCode,
+          failureReason,
+          mediaUpdatedAt: now,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(schema.recordings.id, id),
+            ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+            eq(schema.recordings.status, "processing"),
             existing.uploadAttemptId
-              ? eq(schema.recordings.uploadAttemptId, existing.uploadAttemptId)
+              ? eq(
+                  schema.recordings.uploadAttemptId,
+                  existing.uploadAttemptId,
+                )
               : isNull(schema.recordings.uploadAttemptId),
             generationId
               ? eq(schema.recordings.uploadGenerationId, generationId)
               : isNull(schema.recordings.uploadGenerationId),
           ),
         )
-        .returning({ id: schema.recordings.id });
-      if (!processingRecording) {
-        throw new Error(
-          "Upload changed before buffered chunks could be assembled",
+        .returning({
+          uploadAttemptId: schema.recordings.uploadAttemptId,
+          recordingPlatform: schema.recordings.recordingPlatform,
+        });
+      if (failedRecording)
+        trackUploadBlockingFailure({
+          id,
+          ownerEmail,
+          uploadAttemptId: failedRecording.uploadAttemptId,
+          recordingPlatform: failedRecording.recordingPlatform,
+          failureCode,
+          failureType:
+            failureCode === "recording_too_large"
+              ? "size_limit"
+              : "finalize_error",
+        });
+      if (failedRecording)
+        trackRecordingFailure({
+          recordingId: id,
+          userId: ownerEmail,
+          uploadAttemptId: failedRecording?.uploadAttemptId,
+          platform: failedRecording?.recordingPlatform,
+          failureCode,
+        });
+      if (failedRecording && existing.storageMode === "hosted") {
+        await markHostedCleanupConfirmed(id, ownerEmail);
+        await releaseHostedClipRecording({
+          recordingId: id,
+          ownerEmail,
+          reason: "finalize_failed",
+        });
+      }
+      if (failedRecording)
+        await compareAndSetAppState(
+          `recording-upload-${id}`,
+          processingUploadState,
+          {
+            ...processingUploadState,
+            status: "failed",
+            failureReason,
+            updatedAt: now,
+          },
+        );
+      if (failedRecording)
+        await reconcileMeetingOnRecordingFailed({
+          recordingId: id,
+          ownerEmail,
+        });
+      throw new Error(failureReason);
+    };
+
+    const chunkKeys = await listRecordingChunkKeys(
+      ownerEmail,
+      id,
+      generationId,
+    );
+    const expectedDataChunks = stateNumber(uploadState, "expectedDataChunks");
+    debugLog("[finalize] chunks found", {
+      id,
+      count: chunkKeys.length,
+      expectedDataChunks,
+    });
+    chunkKeysToPurge = chunkKeys;
+
+    if (chunkKeys.length === 0) {
+      await failChunkAssembly(`No chunks found for recording ${id}`);
+    }
+
+    let chunkSequence: ReturnType<typeof validateRecordingChunkKeys>;
+    try {
+      chunkSequence = validateRecordingChunkKeys(
+        chunkKeys,
+        expectedDataChunks,
+      );
+    } catch (err) {
+      await failChunkAssembly(
+        err instanceof Error
+          ? err.message
+          : "Recording upload is incomplete. Please retry the recording.",
+      );
+      throw new Error("Unreachable chunk validation failure");
+    }
+
+    const parts: Uint8Array[] = [];
+    for (const { key, index } of chunkSequence) {
+      const entry = await readAppState(key);
+      const b64 = typeof entry?.data === "string" ? entry.data : null;
+      if (!b64) {
+        await failChunkAssembly(
+          `Recording chunk ${index} is missing upload data. Please retry the recording.`,
         );
       }
 
-      const uploadBrowserSessionId = recordingUploadBrowserSessionId(
-        uploadState,
-        {
-          recordingId: id,
-          uploadAttemptId: existing.uploadAttemptId ?? null,
-          uploadGenerationId: generationId,
-        },
-      );
-      const processingUploadState = {
-        recordingId: id,
-        status: "processing",
-        progress: 100,
-        uploadAttemptId: existing.uploadAttemptId ?? null,
-        uploadGenerationId: generationId,
-        ...(uploadBrowserSessionId
-          ? { browserSessionId: uploadBrowserSessionId }
-          : {}),
-        updatedAt: new Date().toISOString(),
-      };
-      const processingStateWritten = await compareAndSetProcessingUploadState({
-        id,
-        ownerEmail,
-        uploadAttemptId: existing.uploadAttemptId ?? null,
-        uploadGenerationId: generationId,
-        expectedState: uploadState,
-        nextState: processingUploadState,
-      });
-      if (!processingStateWritten) {
-        throw new Error("Upload changed before buffered state was published");
+      const entryIndex = stateNumber(entry, "index");
+      if (entryIndex !== undefined && entryIndex !== index) {
+        await failChunkAssembly(
+          `Recording chunk metadata mismatch for chunk ${index}. Please retry the recording.`,
+        );
       }
-      verificationExpectedUploadState = processingUploadState;
 
-      const failChunkAssembly = async (
-        failureReason: string,
-        failureCode:
-          | "chunk_assembly_failed"
-          | "recording_too_large" = "chunk_assembly_failed",
-      ): Promise<never> => {
-        const now = new Date().toISOString();
+      const bytes = b64ToBytes(b64!);
+      const expectedBytes = stateNumber(entry, "bytes");
+      if (
+        typeof expectedBytes === "number" &&
+        bytes.byteLength !== expectedBytes
+      ) {
+        await failChunkAssembly(
+          `Recording chunk ${index} is incomplete (${bytes.byteLength} of ${expectedBytes} bytes). Please retry the recording.`,
+        );
+      }
+      parts.push(bytes);
+    }
+    const assembled = concatBytes(parts);
+    const maxUploadBytes =
+      existing.storageMode === "hosted"
+        ? getAppConfig().clips.hostedStorage.maxClipBytes
+        : MAX_RECORDING_UPLOAD_BYTES;
+    if (assembled.byteLength > maxUploadBytes) {
+      await failChunkAssembly(
+        existing.storageMode === "hosted"
+          ? recordingTooLargeReason(maxUploadBytes)
+          : RECORDING_TOO_LARGE_REASON,
+        "recording_too_large",
+      );
+    }
+    parts.length = 0;
+
+    let uploadData = assembled;
+    let seekableApplied = false;
+    if (videoFormat === "mp4") {
+      try {
+        uploadData = applyFaststart(assembled);
+        if (uploadData !== assembled) {
+          debugLog("[finalize] faststart applied", { id });
+        }
+      } catch (err) {
+        console.warn("[finalize] faststart failed, uploading as-is", {
+          id,
+          err: err instanceof Error ? err.message : String(err),
+        });
+        uploadData = assembled;
+      }
+
+      if (!hasPlayableMp4Metadata(uploadData)) {
+        const err = new Error(
+          "Recorded MP4 is corrupted or incomplete and cannot be recovered. Please record again.",
+        );
+        try {
+          captureRouteError(err, {
+            route: "finalize-recording",
+            tags: {
+              uploadStep: "mp4-validation",
+              videoFormat,
+            },
+            extra: {
+              recordingId: id,
+              dataBytes: uploadData.byteLength,
+              mimeType,
+              ownerEmail,
+            },
+          });
+        } catch {
+          // Sentry must never mask the real validation error.
+        }
+        throw err;
+      }
+      seekableApplied = true;
+    } else if (videoFormat === "webm") {
+      if (assembled.byteLength <= inlineRemuxMaxBytes()) {
+        try {
+          const seekable = await remuxWebmToSeekable(uploadData, {
+            preserveTimestamps: preserveSourceTimeline,
+          });
+          if (seekable.changed) {
+            uploadData = seekable.bytes;
+            seekableApplied = true;
+            debugLog("[finalize] webm remux applied", {
+              id,
+              bytes: uploadData.byteLength,
+            });
+          }
+        } catch (err) {
+          console.warn("[finalize] webm remux failed, uploading as-is", {
+            id,
+            err: err instanceof Error ? err.message : String(err),
+          });
+        }
+      }
+    }
+
+    const givenMedia = {
+      durationMs: finalDurationMs,
+      width: finalWidth,
+      height: finalHeight,
+    };
+    // Measured from the bytes being saved: a browser's WebM often has no
+    // length until the seekable rewrite above adds one.
+    const measuredMedia = fillMediaFacts(
+      givenMedia,
+      isMissingMediaFacts(givenMedia)
+        ? await probeMediaInfo(uploadData, videoFormat).catch((err) => {
+            console.warn("[finalize] measuring media failed", {
+              id,
+              err: err instanceof Error ? err.message : String(err),
+            });
+            return null;
+          })
+        : null,
+    );
+
+    let correctedHasAudio = finalHasAudio;
+    if (finalHasAudio) {
+      const assembledHasAudio = await probeHasAudioStream(
+        assembled,
+        videoFormat,
+      ).catch(() => null);
+
+      if (assembledHasAudio === false) {
+        console.warn(
+          "[finalize] recording claimed audio but assembled bytes have none; correcting hasAudio",
+          { id, videoFormat },
+        );
+        try {
+          captureRouteError(
+            new Error(
+              "Recording was reported to have audio, but the assembled upload has no audio track.",
+            ),
+            {
+              route: "finalize-recording",
+              tags: {
+                uploadStep: "audio-claimed-but-missing",
+                videoFormat,
+              },
+              extra: {
+                recordingId: id,
+                dataBytes: assembled.byteLength,
+                mimeType,
+                ownerEmail,
+              },
+            },
+          );
+        } catch {
+          // Sentry must never mask the real capture-side issue.
+        }
+        correctedHasAudio = false;
+      } else if (assembledHasAudio === true && uploadData !== assembled) {
+        const uploadHasAudio = await probeHasAudioStream(
+          uploadData,
+          videoFormat,
+        ).catch(() => null);
+        if (uploadHasAudio === false) {
+          const err = new Error(
+            "Recording had an audio track before the seekable rewrite, but the rewritten video has no audio track. Please record again.",
+          );
+          try {
+            captureRouteError(err, {
+              route: "finalize-recording",
+              tags: {
+                uploadStep: "audio-dropped-by-remux",
+                videoFormat,
+              },
+              extra: {
+                recordingId: id,
+                dataBytes: uploadData.byteLength,
+                mimeType,
+                ownerEmail,
+              },
+            });
+          } catch {
+            // Sentry must never mask the real validation error.
+          }
+          await failChunkAssembly(err.message);
+        }
+      }
+    }
+
+    let upload: Awaited<ReturnType<typeof uploadFile>>;
+    try {
+      const uploadInput = {
+        data: uploadData,
+        filename: `${id}.${videoFormat}`,
+        mimeType,
+        ownerEmail,
+        stableUrl: true,
+        recordAsset: false,
+      };
+      upload = await withRecordingMediaProduction(
+        { recordingId: id, ownerEmail, recordAsset: false },
+        () =>
+          existing.storageMode === "hosted"
+            ? clipsHostedFileUploadProvider.upload(uploadInput)
+            : uploadFile(uploadInput),
+      );
+    } catch (err) {
+      if (
+        !(existing.storageMode === "hosted" && hostedStorageAuthFailure(err))
+      ) {
+        try {
+          captureRouteError(err, {
+            route: "finalize-recording",
+            tags: {
+              uploadStep: "finalize-upload",
+              videoFormat,
+            },
+            extra: {
+              recordingId: id,
+              dataBytes: uploadData.byteLength,
+              mimeType,
+              videoFormat,
+              ownerEmail,
+              originalBytes:
+                compressionMeta?.originalBytes ?? assembled.byteLength,
+              compressedBytes: compressionMeta?.compressedBytes,
+              compressionRatio: compressionMeta?.ratio,
+              compressionElapsedMs: compressionMeta?.elapsedMs,
+              compressionOutputMimeType: compressionMeta?.outputMimeType,
+              compressionRan: !!compressionMeta,
+            },
+          });
+        } catch {
+          // Sentry must never mask the real upload error.
+        }
+      }
+      throw err;
+    }
+
+    if (upload === null) {
+      const now = new Date().toISOString();
+      if (requiresConfiguredVideoStorage()) {
         const [failedRecording] = await db
           .update(schema.recordings)
           .set({
             status: "failed",
-            failureCode,
-            failureReason,
+            failureCode: "storage_setup_required",
+            failureReason: STORAGE_SETUP_REQUIRED_REASON,
+            durationMs: finalDurationMs,
+            width: finalWidth,
+            height: finalHeight,
+            hasAudio: finalHasAudio,
+            hasCamera: finalHasCamera,
+            uploadProgress: 0,
             mediaUpdatedAt: now,
             updatedAt: now,
           })
@@ -2394,708 +2779,355 @@ export default defineAction({
             uploadAttemptId: schema.recordings.uploadAttemptId,
             recordingPlatform: schema.recordings.recordingPlatform,
           });
-        if (failedRecording)
-          trackUploadBlockingFailure({
-            id,
-            ownerEmail,
-            uploadAttemptId: failedRecording.uploadAttemptId,
-            recordingPlatform: failedRecording.recordingPlatform,
-            failureCode,
-            failureType:
-              failureCode === "recording_too_large"
-                ? "size_limit"
-                : "finalize_error",
-          });
-        if (failedRecording)
-          trackRecordingFailure({
-            recordingId: id,
-            userId: ownerEmail,
-            uploadAttemptId: failedRecording?.uploadAttemptId,
-            platform: failedRecording?.recordingPlatform,
-            failureCode,
-          });
-        if (failedRecording && existing.storageMode === "hosted") {
-          await markHostedCleanupConfirmed(id, ownerEmail);
-          await releaseHostedClipRecording({
-            recordingId: id,
-            ownerEmail,
-            reason: "finalize_failed",
-          });
-        }
-        if (failedRecording)
-          await compareAndSetAppState(
-            `recording-upload-${id}`,
-            processingUploadState,
-            {
-              ...processingUploadState,
-              status: "failed",
-              failureReason,
-              updatedAt: now,
-            },
-          );
-        if (failedRecording)
-          await reconcileMeetingOnRecordingFailed({
-            recordingId: id,
-            ownerEmail,
-          });
-        throw new Error(failureReason);
-      };
-
-      const chunkKeys = await listRecordingChunkKeys(
-        ownerEmail,
-        id,
-        generationId,
-      );
-      const expectedDataChunks = stateNumber(uploadState, "expectedDataChunks");
-      debugLog("[finalize] chunks found", {
-        id,
-        count: chunkKeys.length,
-        expectedDataChunks,
-      });
-      chunkKeysToPurge = chunkKeys;
-
-      if (chunkKeys.length === 0) {
-        await failChunkAssembly(`No chunks found for recording ${id}`);
-      }
-
-      let chunkSequence: ReturnType<typeof validateRecordingChunkKeys>;
-      try {
-        chunkSequence = validateRecordingChunkKeys(
-          chunkKeys,
-          expectedDataChunks,
-        );
-      } catch (err) {
-        await failChunkAssembly(
-          err instanceof Error
-            ? err.message
-            : "Recording upload is incomplete. Please retry the recording.",
-        );
-        throw new Error("Unreachable chunk validation failure");
-      }
-
-      const parts: Uint8Array[] = [];
-      for (const { key, index } of chunkSequence) {
-        const entry = await readAppState(key);
-        const b64 = typeof entry?.data === "string" ? entry.data : null;
-        if (!b64) {
-          await failChunkAssembly(
-            `Recording chunk ${index} is missing upload data. Please retry the recording.`,
-          );
-        }
-
-        const entryIndex = stateNumber(entry, "index");
-        if (entryIndex !== undefined && entryIndex !== index) {
-          await failChunkAssembly(
-            `Recording chunk metadata mismatch for chunk ${index}. Please retry the recording.`,
-          );
-        }
-
-        const bytes = b64ToBytes(b64!);
-        const expectedBytes = stateNumber(entry, "bytes");
-        if (
-          typeof expectedBytes === "number" &&
-          bytes.byteLength !== expectedBytes
-        ) {
-          await failChunkAssembly(
-            `Recording chunk ${index} is incomplete (${bytes.byteLength} of ${expectedBytes} bytes). Please retry the recording.`,
-          );
-        }
-        parts.push(bytes);
-      }
-      const assembled = concatBytes(parts);
-      const maxUploadBytes =
-        existing.storageMode === "hosted"
-          ? getAppConfig().clips.hostedStorage.maxClipBytes
-          : MAX_RECORDING_UPLOAD_BYTES;
-      if (assembled.byteLength > maxUploadBytes) {
-        await failChunkAssembly(
-          existing.storageMode === "hosted"
-            ? recordingTooLargeReason(maxUploadBytes)
-            : RECORDING_TOO_LARGE_REASON,
-          "recording_too_large",
-        );
-      }
-      parts.length = 0;
-
-      let uploadData = assembled;
-      let seekableApplied = false;
-      if (videoFormat === "mp4") {
-        try {
-          uploadData = applyFaststart(assembled);
-          if (uploadData !== assembled) {
-            debugLog("[finalize] faststart applied", { id });
-          }
-        } catch (err) {
-          console.warn("[finalize] faststart failed, uploading as-is", {
-            id,
-            err: err instanceof Error ? err.message : String(err),
-          });
-          uploadData = assembled;
-        }
-
-        if (!hasPlayableMp4Metadata(uploadData)) {
-          const err = new Error(
-            "Recorded MP4 is corrupted or incomplete and cannot be recovered. Please record again.",
-          );
-          try {
-            captureRouteError(err, {
-              route: "finalize-recording",
-              tags: {
-                uploadStep: "mp4-validation",
-                videoFormat,
-              },
-              extra: {
-                recordingId: id,
-                dataBytes: uploadData.byteLength,
-                mimeType,
-                ownerEmail,
-              },
-            });
-          } catch {
-            // Sentry must never mask the real validation error.
-          }
-          throw err;
-        }
-        seekableApplied = true;
-      } else if (videoFormat === "webm") {
-        if (assembled.byteLength <= inlineRemuxMaxBytes()) {
-          try {
-            const seekable = await remuxWebmToSeekable(uploadData, {
-              preserveTimestamps: preserveSourceTimeline,
-            });
-            if (seekable.changed) {
-              uploadData = seekable.bytes;
-              seekableApplied = true;
-              debugLog("[finalize] webm remux applied", {
-                id,
-                bytes: uploadData.byteLength,
-              });
-            }
-          } catch (err) {
-            console.warn("[finalize] webm remux failed, uploading as-is", {
-              id,
-              err: err instanceof Error ? err.message : String(err),
-            });
-          }
-        }
-      }
-
-      const givenMedia = {
-        durationMs: finalDurationMs,
-        width: finalWidth,
-        height: finalHeight,
-      };
-      // Measured from the bytes being saved: a browser's WebM often has no
-      // length until the seekable rewrite above adds one.
-      const measuredMedia = fillMediaFacts(
-        givenMedia,
-        isMissingMediaFacts(givenMedia)
-          ? await probeMediaInfo(uploadData, videoFormat).catch((err) => {
-              console.warn("[finalize] measuring media failed", {
-                id,
-                err: err instanceof Error ? err.message : String(err),
-              });
-              return null;
-            })
-          : null,
-      );
-
-      let correctedHasAudio = finalHasAudio;
-      if (finalHasAudio) {
-        const assembledHasAudio = await probeHasAudioStream(
-          assembled,
-          videoFormat,
-        ).catch(() => null);
-
-        if (assembledHasAudio === false) {
-          console.warn(
-            "[finalize] recording claimed audio but assembled bytes have none; correcting hasAudio",
-            { id, videoFormat },
-          );
-          try {
-            captureRouteError(
-              new Error(
-                "Recording was reported to have audio, but the assembled upload has no audio track.",
-              ),
-              {
-                route: "finalize-recording",
-                tags: {
-                  uploadStep: "audio-claimed-but-missing",
-                  videoFormat,
-                },
-                extra: {
-                  recordingId: id,
-                  dataBytes: assembled.byteLength,
-                  mimeType,
-                  ownerEmail,
-                },
-              },
-            );
-          } catch {
-            // Sentry must never mask the real capture-side issue.
-          }
-          correctedHasAudio = false;
-        } else if (assembledHasAudio === true && uploadData !== assembled) {
-          const uploadHasAudio = await probeHasAudioStream(
-            uploadData,
-            videoFormat,
-          ).catch(() => null);
-          if (uploadHasAudio === false) {
-            const err = new Error(
-              "Recording had an audio track before the seekable rewrite, but the rewritten video has no audio track. Please record again.",
-            );
-            try {
-              captureRouteError(err, {
-                route: "finalize-recording",
-                tags: {
-                  uploadStep: "audio-dropped-by-remux",
-                  videoFormat,
-                },
-                extra: {
-                  recordingId: id,
-                  dataBytes: uploadData.byteLength,
-                  mimeType,
-                  ownerEmail,
-                },
-              });
-            } catch {
-              // Sentry must never mask the real validation error.
-            }
-            await failChunkAssembly(err.message);
-          }
-        }
-      }
-
-      let upload: Awaited<ReturnType<typeof uploadFile>>;
-      try {
-        const uploadInput = {
-          data: uploadData,
-          filename: `${id}.${videoFormat}`,
-          mimeType,
-          ownerEmail,
-          stableUrl: true,
-          recordAsset: false,
-        };
-        upload = await withRecordingMediaProduction(
-          { recordingId: id, ownerEmail, recordAsset: false },
-          () =>
-            existing.storageMode === "hosted"
-              ? clipsHostedFileUploadProvider.upload(uploadInput)
-              : uploadFile(uploadInput),
-        );
-      } catch (err) {
-        if (
-          !(existing.storageMode === "hosted" && hostedStorageAuthFailure(err))
-        ) {
-          try {
-            captureRouteError(err, {
-              route: "finalize-recording",
-              tags: {
-                uploadStep: "finalize-upload",
-                videoFormat,
-              },
-              extra: {
-                recordingId: id,
-                dataBytes: uploadData.byteLength,
-                mimeType,
-                videoFormat,
-                ownerEmail,
-                originalBytes:
-                  compressionMeta?.originalBytes ?? assembled.byteLength,
-                compressedBytes: compressionMeta?.compressedBytes,
-                compressionRatio: compressionMeta?.ratio,
-                compressionElapsedMs: compressionMeta?.elapsedMs,
-                compressionOutputMimeType: compressionMeta?.outputMimeType,
-                compressionRan: !!compressionMeta,
-              },
-            });
-          } catch {
-            // Sentry must never mask the real upload error.
-          }
-        }
-        throw err;
-      }
-
-      if (upload === null) {
-        const now = new Date().toISOString();
-        if (requiresConfiguredVideoStorage()) {
-          const [failedRecording] = await db
-            .update(schema.recordings)
-            .set({
-              status: "failed",
-              failureCode: "storage_setup_required",
-              failureReason: STORAGE_SETUP_REQUIRED_REASON,
-              durationMs: finalDurationMs,
-              width: finalWidth,
-              height: finalHeight,
-              hasAudio: finalHasAudio,
-              hasCamera: finalHasCamera,
-              uploadProgress: 0,
-              mediaUpdatedAt: now,
-              updatedAt: now,
-            })
+        if (!failedRecording) {
+          const [current] = await db
+            .select({ failureCode: schema.recordings.failureCode })
+            .from(schema.recordings)
             .where(
               and(
                 eq(schema.recordings.id, id),
                 ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-                eq(schema.recordings.status, "processing"),
-                existing.uploadAttemptId
-                  ? eq(
-                      schema.recordings.uploadAttemptId,
-                      existing.uploadAttemptId,
-                    )
-                  : isNull(schema.recordings.uploadAttemptId),
-                generationId
-                  ? eq(schema.recordings.uploadGenerationId, generationId)
-                  : isNull(schema.recordings.uploadGenerationId),
               ),
-            )
-            .returning({
-              uploadAttemptId: schema.recordings.uploadAttemptId,
-              recordingPlatform: schema.recordings.recordingPlatform,
-            });
-          if (!failedRecording) {
-            const [current] = await db
-              .select({ failureCode: schema.recordings.failureCode })
-              .from(schema.recordings)
-              .where(
-                and(
-                  eq(schema.recordings.id, id),
-                  ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-                ),
-              );
-            if (current?.failureCode === "user_cancelled") {
-              return {
-                id,
-                status: "failed" as const,
-                aborted: true,
-                storageSetupRequired: false,
-                failureReason: "Recording cancelled by user",
-                durationMs: finalDurationMs,
-              };
-            }
-            throw new Error(
-              "Recording changed before storage failure was saved",
             );
+          if (current?.failureCode === "user_cancelled") {
+            return {
+              id,
+              status: "failed" as const,
+              aborted: true,
+              storageSetupRequired: false,
+              failureReason: "Recording cancelled by user",
+              durationMs: finalDurationMs,
+            };
           }
-          trackUploadBlockingFailure({
-            id,
-            ownerEmail,
-            uploadAttemptId: failedRecording.uploadAttemptId,
-            recordingPlatform: failedRecording.recordingPlatform,
-            failureCode: "storage_setup_required",
-            failureType: "storage_error",
-          });
-          trackRecordingFailure({
-            recordingId: id,
-            userId: ownerEmail,
-            uploadAttemptId: failedRecording?.uploadAttemptId,
-            platform: failedRecording?.recordingPlatform,
-            failureCode: "storage_setup_required",
-          });
-
-          await writeAppState(`recording-upload-${id}`, {
-            recordingId: id,
-            status: "failed",
-            failureReason: STORAGE_SETUP_REQUIRED_REASON,
-            storageSetupRequired: true,
-            progress: 0,
-            updatedAt: now,
-          });
-          await writeAppState("refresh-signal", { ts: Date.now() });
-          await reconcileMeetingOnRecordingFailed({
-            recordingId: id,
-            ownerEmail,
-          });
-          return {
-            id,
-            status: "failed" as const,
-            storageSetupRequired: true,
-            failureReason: STORAGE_SETUP_REQUIRED_REASON,
-            durationMs: finalDurationMs,
-          };
+          throw new Error(
+            "Recording changed before storage failure was saved",
+          );
         }
+        trackUploadBlockingFailure({
+          id,
+          ownerEmail,
+          uploadAttemptId: failedRecording.uploadAttemptId,
+          recordingPlatform: failedRecording.recordingPlatform,
+          failureCode: "storage_setup_required",
+          failureType: "storage_error",
+        });
+        trackRecordingFailure({
+          recordingId: id,
+          userId: ownerEmail,
+          uploadAttemptId: failedRecording?.uploadAttemptId,
+          platform: failedRecording?.recordingPlatform,
+          failureCode: "storage_setup_required",
+        });
 
-        const [waitingStorageRecording] = await db
-          .update(schema.recordings)
-          .set({
-            status: "uploading",
-            failureReason: STORAGE_SETUP_REQUIRED_REASON,
-            uploadLeaseExpiresAt: waitingStorageLeaseExpiry(),
-            durationMs: finalDurationMs,
-            width: finalWidth,
-            height: finalHeight,
-            hasAudio: finalHasAudio,
-            hasCamera: finalHasCamera,
-            uploadProgress: 100,
-            mediaUpdatedAt: now,
-            updatedAt: now,
-          })
-          .where(
-            and(
-              eq(schema.recordings.id, id),
-              ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-              eq(schema.recordings.status, "processing"),
-              existing.uploadAttemptId === null
-                ? isNull(schema.recordings.uploadAttemptId)
-                : eq(
-                    schema.recordings.uploadAttemptId,
-                    existing.uploadAttemptId,
-                  ),
-              generationId === null
-                ? isNull(schema.recordings.uploadGenerationId)
-                : eq(schema.recordings.uploadGenerationId, generationId),
-            ),
-          )
-          .returning({ id: schema.recordings.id });
-        if (!waitingStorageRecording) {
-          throw new Error("Recording changed before waiting storage was saved");
-        }
-
-        const waitingStorageState = {
-          ...processingUploadState,
-          status: "waiting_storage",
+        await writeAppState(`recording-upload-${id}`, {
+          recordingId: id,
+          status: "failed",
           failureReason: STORAGE_SETUP_REQUIRED_REASON,
           storageSetupRequired: true,
-          pendingMediaVerification: false,
-          progress: 100,
-          chunksReceived: chunkKeys.length,
-          totalChunks: chunkKeys.length,
-          mimeType,
+          progress: 0,
+          updatedAt: now,
+        });
+        await writeAppState("refresh-signal", { ts: Date.now() });
+        await reconcileMeetingOnRecordingFailed({
+          recordingId: id,
+          ownerEmail,
+        });
+        return {
+          id,
+          status: "failed" as const,
+          storageSetupRequired: true,
+          failureReason: STORAGE_SETUP_REQUIRED_REASON,
+          durationMs: finalDurationMs,
+        };
+      }
+
+      const [waitingStorageRecording] = await db
+        .update(schema.recordings)
+        .set({
+          status: "uploading",
+          failureReason: STORAGE_SETUP_REQUIRED_REASON,
+          uploadLeaseExpiresAt: waitingStorageLeaseExpiry(),
           durationMs: finalDurationMs,
           width: finalWidth,
           height: finalHeight,
           hasAudio: finalHasAudio,
           hasCamera: finalHasCamera,
+          uploadProgress: 100,
+          mediaUpdatedAt: now,
           updatedAt: now,
-        };
-        const waitingStoragePublished = await compareAndSetManyAppState([
-          {
-            key: `recording-upload-${id}`,
-            expectedValue: processingUploadState,
-            nextValue: waitingStorageState,
-          },
-          ...(verificationStateRaw && typeof verificationStateRaw === "object"
-            ? [
-                {
-                  key: mediaVerificationStateKey(id),
-                  expectedValue: verificationStateRaw as Record<
-                    string,
-                    unknown
-                  >,
-                  nextValue: null,
-                },
-              ]
-            : []),
-        ]);
-        if (!waitingStoragePublished) {
-          throw new Error(
-            "Upload changed before waiting storage state was published",
-          );
-        }
-        await writeAppState("refresh-signal", { ts: Date.now() });
-
-        chunkKeysToPurge = [];
-
-        return {
-          id,
-          status: "waiting_storage" as const,
-          storageSetupRequired: true,
-          failureReason: STORAGE_SETUP_REQUIRED_REASON,
-          durationMs: finalDurationMs,
-        };
+        })
+        .where(
+          and(
+            eq(schema.recordings.id, id),
+            ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+            eq(schema.recordings.status, "processing"),
+            existing.uploadAttemptId === null
+              ? isNull(schema.recordings.uploadAttemptId)
+              : eq(
+                  schema.recordings.uploadAttemptId,
+                  existing.uploadAttemptId,
+                ),
+            generationId === null
+              ? isNull(schema.recordings.uploadGenerationId)
+              : eq(schema.recordings.uploadGenerationId, generationId),
+          ),
+        )
+        .returning({ id: schema.recordings.id });
+      if (!waitingStorageRecording) {
+        throw new Error("Recording changed before waiting storage was saved");
       }
 
-      if (!upload?.url) {
-        const err = new Error(
-          "File upload returned no URL. Check your storage provider configuration.",
+      const waitingStorageState = {
+        ...processingUploadState,
+        status: "waiting_storage",
+        failureReason: STORAGE_SETUP_REQUIRED_REASON,
+        storageSetupRequired: true,
+        pendingMediaVerification: false,
+        progress: 100,
+        chunksReceived: chunkKeys.length,
+        totalChunks: chunkKeys.length,
+        mimeType,
+        durationMs: finalDurationMs,
+        width: finalWidth,
+        height: finalHeight,
+        hasAudio: finalHasAudio,
+        hasCamera: finalHasCamera,
+        updatedAt: now,
+      };
+      const waitingStoragePublished = await compareAndSetManyAppState([
+        {
+          key: `recording-upload-${id}`,
+          expectedValue: processingUploadState,
+          nextValue: waitingStorageState,
+        },
+        ...(verificationStateRaw && typeof verificationStateRaw === "object"
+          ? [
+              {
+                key: mediaVerificationStateKey(id),
+                expectedValue: verificationStateRaw as Record<
+                  string,
+                  unknown
+                >,
+                nextValue: null,
+              },
+            ]
+          : []),
+      ]);
+      if (!waitingStoragePublished) {
+        throw new Error(
+          "Upload changed before waiting storage state was published",
         );
-        try {
-          captureRouteError(err, {
-            route: "finalize-recording",
-            tags: {
-              uploadStep: "finalize-upload",
-              videoFormat,
-              uploadResult: "no-url",
-            },
-            extra: {
-              recordingId: id,
-              dataBytes: uploadData.byteLength,
-              mimeType,
-              videoFormat,
-              ownerEmail,
-              uploadShape: "object-without-url",
-            },
-          });
-        } catch {
-          // Sentry must never mask the real error.
-        }
-        throw err;
       }
+      await writeAppState("refresh-signal", { ts: Date.now() });
 
-      debugLog("[finalize] done", {
+      chunkKeysToPurge = [];
+
+      return {
         id,
-        videoUrl: upload.url,
-        bytes: uploadData.byteLength,
-      });
-      let servedBytes: number | null;
+        status: "waiting_storage" as const,
+        storageSetupRequired: true,
+        failureReason: STORAGE_SETUP_REQUIRED_REASON,
+        durationMs: finalDurationMs,
+      };
+    }
+
+    if (!upload?.url) {
+      const err = new Error(
+        "File upload returned no URL. Check your storage provider configuration.",
+      );
       try {
-        servedBytes = await verifyServedMediaUrl(
-          id,
-          upload.url,
-          true,
-          existing.storageMode,
-        );
-      } catch (err) {
-        const failureReason = err instanceof Error ? err.message : String(err);
-        return await leaveRecordingProcessingForMediaVerification({
-          id,
-          ownerEmail,
-          uploadAttemptId: readyParams.recordingAttemptId,
-          uploadGenerationId: readyParams.recordingGenerationId,
-          expectedUploadState: verificationExpectedUploadState,
-          expectedVerificationState:
-            verificationStateRaw && typeof verificationStateRaw === "object"
-              ? (verificationStateRaw as Record<string, unknown>)
-              : null,
-          failureReason,
-          media: {
-            videoUrl: upload.url,
-            videoSizeBytes: uploadData.byteLength,
-            sourceSizeBytes: assembled.byteLength,
+        captureRouteError(err, {
+          route: "finalize-recording",
+          tags: {
+            uploadStep: "finalize-upload",
             videoFormat,
-            finalDurationMs: measuredMedia.durationMs,
-            finalWidth: measuredMedia.width,
-            finalHeight: measuredMedia.height,
-            finalHasAudio: correctedHasAudio,
-            finalHasCamera,
-            seekableApplied,
+            uploadResult: "no-url",
+          },
+          extra: {
+            recordingId: id,
+            dataBytes: uploadData.byteLength,
             mimeType,
-            providerId: upload.provider,
-            assetDbId: upload.id,
-            locallyTranscoded:
-              args.locallyTranscoded === true || Boolean(compressionMeta),
-            preserveSourceTimeline,
-            captureMetadataJson,
+            videoFormat,
+            ownerEmail,
+            uploadShape: "object-without-url",
           },
         });
+      } catch {
+        // Sentry must never mask the real error.
       }
-      const result = await markRecordingReady({
-        ...readyParams,
-        finalDurationMs: measuredMedia.durationMs,
-        finalWidth: measuredMedia.width,
-        finalHeight: measuredMedia.height,
-        finalHasAudio: correctedHasAudio,
-        videoUrl: upload.url,
-        videoSizeBytes: servedBytes ?? uploadData.byteLength,
-        sourceSizeBytes: assembled.byteLength,
-        seekableApplied,
-      });
-      if (result.status === "ready" && result.transitionedToReady) {
-        queueBackgroundBuilderCompression({
-          recordingId: id,
-          ownerEmail,
+      throw err;
+    }
+
+    debugLog("[finalize] done", {
+      id,
+      videoUrl: upload.url,
+      bytes: uploadData.byteLength,
+    });
+    let servedBytes: number | null;
+    try {
+      servedBytes = await verifyServedMediaUrl(
+        id,
+        upload.url,
+        true,
+        existing.storageMode,
+      );
+    } catch (err) {
+      const failureReason = err instanceof Error ? err.message : String(err);
+      return await leaveRecordingProcessingForMediaVerification({
+        id,
+        ownerEmail,
+        uploadAttemptId: readyParams.recordingAttemptId,
+        uploadGenerationId: readyParams.recordingGenerationId,
+        expectedUploadState: verificationExpectedUploadState,
+        expectedVerificationState:
+          verificationStateRaw && typeof verificationStateRaw === "object"
+            ? (verificationStateRaw as Record<string, unknown>)
+            : null,
+        failureReason,
+        media: {
           videoUrl: upload.url,
+          videoSizeBytes: uploadData.byteLength,
+          sourceSizeBytes: assembled.byteLength,
+          videoFormat,
+          finalDurationMs: measuredMedia.durationMs,
+          finalWidth: measuredMedia.width,
+          finalHeight: measuredMedia.height,
+          finalHasAudio: correctedHasAudio,
+          finalHasCamera,
+          seekableApplied,
           mimeType,
           providerId: upload.provider,
           assetDbId: upload.id,
-          sourceSizeBytes: uploadData.byteLength,
           locallyTranscoded:
             args.locallyTranscoded === true || Boolean(compressionMeta),
           preserveSourceTimeline,
-        });
-      }
-      return result;
-    } catch (error) {
-      const authFailure =
-        storageMode === "hosted" ? hostedStorageAuthFailure(error) : null;
-      if (!authFailure) throw error;
-
-      const failedAt = new Date().toISOString();
-      try {
-        captureError(error, {
-          route: "/_agent-native/actions/finalize-recording",
-          errorMessagePolicy: "omit",
-          tags: {
-            area: "clips-storage",
-            source: "clips-hosted-storage",
-            storageMode: "hosted",
-            errorCode: "hosted_storage_unavailable",
-            reportExpected: "true",
-            ...(authFailure.status
-              ? { providerStatus: String(authFailure.status) }
-              : {}),
-          },
-          extra: { recordingId: id },
-        });
-      } catch {
-        // Error reporting must never change the upload result.
-      }
-      try {
-        await db
-          .update(schema.recordings)
-          .set({
-            failureCode: "hosted_storage_unavailable",
-            failureReason: HOSTED_STORAGE_UNAVAILABLE_REASON,
-            updatedAt: failedAt,
-          })
-          .where(
-            and(
-              eq(schema.recordings.id, id),
-              ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-              inArray(schema.recordings.status, ["uploading", "processing"]),
-              uploadAttemptId === null
-                ? isNull(schema.recordings.uploadAttemptId)
-                : eq(schema.recordings.uploadAttemptId, uploadAttemptId),
-              uploadGenerationId === null
-                ? isNull(schema.recordings.uploadGenerationId)
-                : eq(schema.recordings.uploadGenerationId, uploadGenerationId),
-            ),
-          );
-      } catch (persistError) {
-        console.error("[finalize] hosted storage failure could not be saved", {
-          id,
-          error:
-            persistError instanceof Error
-              ? persistError.message
-              : String(persistError),
-        });
-      }
-
-      throw Object.assign(new Error(HOSTED_STORAGE_UNAVAILABLE_REASON), {
-        cause: error,
-        errorCode: "hosted_storage_unavailable",
-        statusCode: 503,
+          captureMetadataJson,
+        },
       });
-    } finally {
-      if (chunkKeysToPurge.length > 0) {
-        let purged = 0;
-        for (const key of chunkKeysToPurge) {
-          try {
-            await deleteAppState(key);
-            purged += 1;
-          } catch (err) {
-            console.warn("[finalize] chunk delete failed", {
-              key,
-              err: err instanceof Error ? err.message : String(err),
-            });
-          }
-        }
-        debugLog("[finalize] chunks purged", {
-          id,
-          purged,
-          attempted: chunkKeysToPurge.length,
-        });
-      }
-      try {
-        await deleteAppState(`recording-compression-${id}`);
-      } catch (err) {
-        console.warn("[finalize] compression key delete failed", {
-          id,
-          err: err instanceof Error ? err.message : String(err),
-        });
-      }
-      if (mediaActivity) await finishMediaProduction(mediaActivity, null);
     }
-  },
+    const result = await markRecordingReady({
+      ...readyParams,
+      finalDurationMs: measuredMedia.durationMs,
+      finalWidth: measuredMedia.width,
+      finalHeight: measuredMedia.height,
+      finalHasAudio: correctedHasAudio,
+      videoUrl: upload.url,
+      videoSizeBytes: servedBytes ?? uploadData.byteLength,
+      sourceSizeBytes: assembled.byteLength,
+      seekableApplied,
+    });
+    if (result.status === "ready" && result.transitionedToReady) {
+      queueBackgroundBuilderCompression({
+        recordingId: id,
+        ownerEmail,
+        videoUrl: upload.url,
+        mimeType,
+        providerId: upload.provider,
+        assetDbId: upload.id,
+        sourceSizeBytes: uploadData.byteLength,
+        locallyTranscoded:
+          args.locallyTranscoded === true || Boolean(compressionMeta),
+        preserveSourceTimeline,
+      });
+    }
+    return result;
+  } catch (error) {
+    const authFailure =
+      storageMode === "hosted" ? hostedStorageAuthFailure(error) : null;
+    if (!authFailure) throw error;
+
+    const failedAt = new Date().toISOString();
+    try {
+      captureError(error, {
+        route: "/_agent-native/actions/finalize-recording",
+        errorMessagePolicy: "omit",
+        tags: {
+          area: "clips-storage",
+          source: "clips-hosted-storage",
+          storageMode: "hosted",
+          errorCode: "hosted_storage_unavailable",
+          reportExpected: "true",
+          ...(authFailure.status
+            ? { providerStatus: String(authFailure.status) }
+            : {}),
+        },
+        extra: { recordingId: id },
+      });
+    } catch {
+      // Error reporting must never change the upload result.
+    }
+    try {
+      await db
+        .update(schema.recordings)
+        .set({
+          failureCode: "hosted_storage_unavailable",
+          failureReason: HOSTED_STORAGE_UNAVAILABLE_REASON,
+          updatedAt: failedAt,
+        })
+        .where(
+          and(
+            eq(schema.recordings.id, id),
+            ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+            inArray(schema.recordings.status, ["uploading", "processing"]),
+            uploadAttemptId === null
+              ? isNull(schema.recordings.uploadAttemptId)
+              : eq(schema.recordings.uploadAttemptId, uploadAttemptId),
+            uploadGenerationId === null
+              ? isNull(schema.recordings.uploadGenerationId)
+              : eq(schema.recordings.uploadGenerationId, uploadGenerationId),
+          ),
+        );
+    } catch (persistError) {
+      console.error("[finalize] hosted storage failure could not be saved", {
+        id,
+        error:
+          persistError instanceof Error
+            ? persistError.message
+            : String(persistError),
+      });
+    }
+
+    throw Object.assign(new Error(HOSTED_STORAGE_UNAVAILABLE_REASON), {
+      cause: error,
+      errorCode: "hosted_storage_unavailable",
+      statusCode: 503,
+    });
+  } finally {
+    if (chunkKeysToPurge.length > 0) {
+      let purged = 0;
+      for (const key of chunkKeysToPurge) {
+        try {
+          await deleteAppState(key);
+          purged += 1;
+        } catch (err) {
+          console.warn("[finalize] chunk delete failed", {
+            key,
+            err: err instanceof Error ? err.message : String(err),
+          });
+        }
+      }
+      debugLog("[finalize] chunks purged", {
+        id,
+        purged,
+        attempted: chunkKeysToPurge.length,
+      });
+    }
+    try {
+      await deleteAppState(`recording-compression-${id}`);
+    } catch (err) {
+      console.warn("[finalize] compression key delete failed", {
+        id,
+        err: err instanceof Error ? err.message : String(err),
+      });
+    }
+    if (mediaActivity) await finishMediaProduction(mediaActivity, null);
+  }
+}
+
+export default defineAction({
+  description:
+    "Assemble recorded chunks into a final video blob, upload it to the configured storage provider, update the recording row (videoUrl, durationMs, width/height/hasAudio/hasCamera), flip status to 'ready', and trigger the agent to produce a title, summary, transcript, and chapters in the background.",
+  schema: finalizeRecordingSchema,
+  mcpTool: "search",
+  run: runFinalizeRecording,
 });

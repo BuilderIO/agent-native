@@ -1,4 +1,7 @@
-import { appStateGet } from "@agent-native/core/application-state";
+import {
+  appStateGet,
+  appStateSessionIdForUser,
+} from "@agent-native/core/application-state";
 
 export const MEDIA_VERIFICATION_STATE_PREFIX = "recording-media-verification-";
 
@@ -70,13 +73,14 @@ export function parseMediaVerificationMarker(
 
 export async function isMediaVerificationPending(args: {
   ownerEmail: string;
+  orgId: string | null | undefined;
   recordingId: string;
   recordingStatus: string;
 }): Promise<boolean> {
   if (args.recordingStatus !== "processing") return false;
 
   const value = await appStateGet(
-    args.ownerEmail,
+    appStateSessionIdForUser(args.ownerEmail, args.orgId),
     mediaVerificationStateKey(args.recordingId),
   ).catch(() => null);
   const marker = parseMediaVerificationMarker(value);

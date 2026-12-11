@@ -1,7 +1,8 @@
 import {
+  appStateDelete,
   appStateGet,
-  deleteAppState,
-  writeAppState,
+  appStatePut,
+  appStateSessionIdForUser,
 } from "@agent-native/core/application-state";
 
 export const SEEKABLE_REPAIR_STATE_PREFIX = "recording-seekable-repair-";
@@ -40,30 +41,46 @@ export function parseSeekableRepairMarker(
   return state as SeekableRepairMarker;
 }
 
+// Markers live in the recording's persisted org, never the ambient one, so a
+// caller acting in org A cannot see or clear org B's marker for the same owner.
 export async function markSeekableRepairPending(params: {
+  ownerEmail: string;
+  orgId: string | null | undefined;
   recordingId: string;
   videoUrl: string;
 }): Promise<void> {
   const startedAt = Date.now();
-  await writeAppState(seekableRepairStateKey(params.recordingId), {
-    recordingId: params.recordingId,
-    status: "pending",
-    videoUrl: params.videoUrl,
-    startedAt: new Date(startedAt).toISOString(),
-    expiresAt: new Date(
-      startedAt + SEEKABLE_REPAIR_PENDING_TTL_MS,
-    ).toISOString(),
-  });
+  await appStatePut(
+    appStateSessionIdForUser(params.ownerEmail, params.orgId),
+    seekableRepairStateKey(params.recordingId),
+    {
+      recordingId: params.recordingId,
+      status: "pending",
+      videoUrl: params.videoUrl,
+      startedAt: new Date(startedAt).toISOString(),
+      expiresAt: new Date(
+        startedAt + SEEKABLE_REPAIR_PENDING_TTL_MS,
+      ).toISOString(),
+    },
+    { requestSource: "agent" },
+  );
 }
 
-export async function clearSeekableRepairPending(
-  recordingId: string,
-): Promise<void> {
-  await deleteAppState(seekableRepairStateKey(recordingId));
+export async function clearSeekableRepairPending(params: {
+  ownerEmail: string;
+  orgId: string | null | undefined;
+  recordingId: string;
+}): Promise<void> {
+  await appStateDelete(
+    appStateSessionIdForUser(params.ownerEmail, params.orgId),
+    seekableRepairStateKey(params.recordingId),
+    { requestSource: "agent" },
+  );
 }
 
 export async function isSeekableRepairPending(args: {
   ownerEmail: string;
+  orgId: string | null | undefined;
   recordingId: string;
   recordingStatus: string;
   videoUrl?: string | null;
@@ -71,7 +88,7 @@ export async function isSeekableRepairPending(args: {
   if (args.recordingStatus !== "ready") return false;
 
   const value = await appStateGet(
-    args.ownerEmail,
+    appStateSessionIdForUser(args.ownerEmail, args.orgId),
     seekableRepairStateKey(args.recordingId),
   );
   if (value === null) return false;
