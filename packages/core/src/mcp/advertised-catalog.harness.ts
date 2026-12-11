@@ -1,25 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { createApp } from "h3";
 import { vi } from "vitest";
 
+import { readTemplateScope } from "../../vitest.template-scope.js";
+import { workspaceRoot } from "../../vitest.workspace-root.js";
+import { isActionExposedToExternalAgents } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import {
   coreActionLoaderEntries,
   loadActionsFromStaticRegistry,
 } from "../server/action-discovery.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import { generateActionRegistryForProject } from "../vite/action-types-plugin.js";
 import { createMCPServerForRequest, type MCPConfig } from "./build-server.js";
 import { getBuiltinCrossAppTools } from "./builtin-tools.js";
 
-export const repoRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../../../",
-);
+export const repoRoot = workspaceRoot;
 
 export const LOAD_TIMEOUT_MS = 600_000;
 
@@ -112,23 +113,117 @@ export function defaultProductionTools(app: AppCatalog): AdvertisedTool[] {
   return app.surfaces[0]!.catalogs.default;
 }
 
-export function templateIdsWithAgentChat(): string[] {
-  return fs
-    .readdirSync(path.join(repoRoot, "templates"), { withFileTypes: true })
+/**
+ * Where a checked-in baseline keys an action: under the app for the template's
+ * own actions and the files its dev server discovers under the app, under
+ * "core" for everything the framework composes, which every app shares.
+ */
+export function baselineSection(app: AppCatalog, name: string): string {
+  return app.templateActionNames.has(name) || app.devDiscoveredTools.has(name)
+    ? app.appId
+    : "core";
+}
+
+/**
+ * Actions the app's own agent can call that only a missing decision keeps off
+ * a plain production deployment's default MCP catalog: not served there, no
+ * `mcpTool` decision (`true`, `"search"` or `false`), not ending the in-app
+ * agent's turn, and allowed on the full catalog, so no framework rule rules
+ * them out either.
+ */
+export function undecidedMcpActions(app: AppCatalog): string[] {
+  const production = app.surfaces.find(
+    ({ surface }) => !surface.dev && surface.codeExecution === "off",
+  );
+  if (!production) {
+    throw new Error(`${app.appId} has no plain production catalog to check.`);
+  }
+  const { config, catalogs } = production;
+  const served = new Set(catalogs.default.map((tool) => tool.name));
+  const allowed = new Set(catalogs.full.map((tool) => tool.name));
+  return Object.entries(config.actions)
     .filter(
-      (entry) =>
-        entry.isDirectory() &&
+      ([name, entry]) =>
+        entry.uiOnly !== true &&
+        entry.agentTool !== false &&
+        entry.mcpTool === undefined &&
+        isActionExposedToExternalAgents(entry) &&
+        !served.has(name) &&
+        allowed.has(name),
+    )
+    .map(([name]) => name)
+    .sort();
+}
+
+/**
+ * The template's own read-only actions that outside agents can call and whose
+ * MCP App view asks the host for the side panel, which is how `embedApp()`
+ * opens the whole app (`display: "fullscreen"`, its default). A read answers in
+ * text with a link, or shows one piece of the app (`display: "inline"`).
+ * Framework tools such as `open_app` are left out: opening the app when the
+ * user asks is their job.
+ */
+export function readActionsOpeningWholeApp(app: AppCatalog): string[] {
+  const production = app.surfaces.find(
+    ({ surface }) => !surface.dev && surface.codeExecution === "off",
+  );
+  if (!production) {
+    throw new Error(`${app.appId} has no plain production catalog to check.`);
+  }
+  const { config, catalogs } = production;
+  const allowed = new Set(catalogs.full.map((tool) => tool.name));
+  return Object.entries(config.actions)
+    .filter(
+      ([name, entry]) =>
+        app.templateActionNames.has(name) &&
+        allowed.has(name) &&
+        entry.readOnly === true &&
+        asksForSidePanel(entry),
+    )
+    .map(([name]) => name)
+    .sort();
+}
+
+function asksForSidePanel(entry: ActionEntry): boolean {
+  const ui = entry.mcpApp?.resource?._meta?.ui;
+  return (
+    typeof ui === "object" &&
+    ui !== null &&
+    (ui as { preferredDisplayMode?: unknown }).preferredDisplayMode ===
+      "fullscreen"
+  );
+}
+
+export const catalogTemplateScope = readTemplateScope();
+
+export function templateIdsWithAgentChat(only?: readonly string[]): string[] {
+  return catalogTemplateScope
+    .list(
+      (appId) =>
+        (!only || only.includes(appId)) &&
         fs.existsSync(
           path.join(
             repoRoot,
             "templates",
-            entry.name,
+            appId,
             "server/plugins/agent-chat.ts",
           ),
         ),
+      { directoriesOnly: true },
     )
-    .map((entry) => entry.name)
     .sort();
+}
+
+export function catalogBaselineForApps(
+  baseline: Record<string, string[]>,
+  appIds: Iterable<string>,
+  scoped = catalogTemplateScope.isScoped,
+): Record<string, string[]> {
+  if (!scoped) return baseline;
+  const appSet = new Set(appIds);
+  return Object.fromEntries(
+    Object.entries(baseline).filter(([section]) => appSet.has(section)),
+  );
 }
 
 /**
@@ -290,25 +385,31 @@ export async function listAdvertised(
   }));
 }
 
+const CATALOG_ORIGIN = "https://catalog.agent-native.test";
+
 export async function withCatalogClient<T>(
   config: MCPConfig,
   request: {
     fullCatalog: boolean;
     fullSurface: boolean;
     inlineMcpApps?: boolean;
+    oauthScopes?: string[];
   },
   inspect: (client: Client) => Promise<T>,
 ): Promise<T> {
+  await loadAllLazyActions();
   const server = await createMCPServerForRequest(
     config,
     {
       userEmail: "catalog-contract@example.com",
       orgDomain: undefined,
       orgId: null,
-      oauthScopes: ["mcp:read", "mcp:write"],
+      oauthScopes: request.oauthScopes ?? ["mcp:read", "mcp:write"],
     },
     {
       transport: "http",
+      // A hosted request always carries its origin; full-app cards need it.
+      origin: CATALOG_ORIGIN,
       inlineMcpApps: request.inlineMcpApps ?? false,
       ...(request.fullCatalog ? { fullCatalog: true } : {}),
       ...(request.fullSurface ? { fullSurface: true } : {}),
@@ -417,19 +518,48 @@ function devDiscoveredTools(
 export async function loadAppCatalogs(
   only?: readonly string[],
 ): Promise<AppCatalog[]> {
+  const appIds = templateIdsWithAgentChat(only);
+  if (appIds.length === 0 && catalogTemplateScope.isScoped) return [];
   await assertCoreActionLoadersAreValid();
   stubPluginSideEffects();
   // Each mount's default-plugin bootstrap runs unawaited, so they overlap, and
   // overlapping first imports of a mocked module can resolve the real one. The
   // real integrations plugin starts retry timers that outlive each app's
   // database, so resolve its mock once before any plugin runs.
+  await import("../server/framework-request-handler.js");
+  await import("../mcp-client/index.js");
+  await import("../jobs/scheduler.js");
   await import("../integrations/plugin.js");
+  await import("../triggers/dispatcher.js");
+  await import("../chat-threads/migrations.js");
+  await import("../server/social-og-image.js");
+  await import("@agent-native/core/labs/server");
+  await import("@agent-native/core/mcp");
+  await import("../mcp/server.js");
+  await import("@agent-native/core/server");
+  for (const appId of appIds) {
+    generateActionRegistryForProject(path.join(repoRoot, "templates", appId));
+  }
+  await Promise.all(
+    appIds.flatMap((appId) => {
+      const projectRoot = path.join(repoRoot, "templates", appId);
+      return [
+        import(
+          pathToFileURL(
+            path.join(projectRoot, ".generated/actions-registry.ts"),
+          ).href
+        ),
+        import(
+          pathToFileURL(path.join(projectRoot, "server/plugins/agent-chat.ts"))
+            .href
+        ),
+      ];
+    }),
+  );
   const results: AppCatalog[] = [];
   try {
-    for (const appId of templateIdsWithAgentChat()) {
-      if (only && !only.includes(appId)) continue;
+    for (const appId of appIds) {
       const projectRoot = path.join(repoRoot, "templates", appId);
-      generateActionRegistryForProject(projectRoot);
       const registry = await import(
         pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts"))
           .href

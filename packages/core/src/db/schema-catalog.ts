@@ -41,7 +41,8 @@ const COLUMNS_SQL = `
   SELECT c.relname AS table_name, a.attname AS column_name,
          format_type(a.atttypid, a.atttypmod) AS type,
          a.attnotnull AS not_null, a.attidentity AS identity,
-         pg_get_expr(d.adbin, d.adrelid) AS default_expr
+         pg_get_expr(d.adbin, d.adrelid) AS default_expr,
+         c.relpersistence AS persistence
     FROM pg_attribute a
     JOIN pg_class c ON c.oid = a.attrelid
     JOIN pg_namespace n ON n.oid = c.relnamespace
@@ -128,9 +129,11 @@ export async function dumpSchemaStatements(
     out.push(`CREATE SEQUENCE IF NOT EXISTS ${quoteIdent(String(seq.name))};`);
   }
   const byTable = new Map<string, string[]>();
+  const unlogged = new Set<string>();
   for (const col of await rows(exec, COLUMNS_SQL)) {
     if (!keep(col.table_name)) continue;
     const table = String(col.table_name);
+    if (col.persistence === "u") unlogged.add(table);
     const parts = [quoteIdent(String(col.column_name)), String(col.type)];
     if (col.identity === "a") parts.push("GENERATED ALWAYS AS IDENTITY");
     else if (col.identity === "d") {
@@ -145,7 +148,7 @@ export async function dumpSchemaStatements(
   }
   for (const [table, columns] of byTable) {
     out.push(
-      `CREATE TABLE ${quoteIdent(table)} (\n  ${columns.join(",\n  ")}\n);`,
+      `CREATE ${unlogged.has(table) ? "UNLOGGED " : ""}TABLE ${quoteIdent(table)} (\n  ${columns.join(",\n  ")}\n);`,
     );
   }
   const constraints = (await rows(exec, CONSTRAINTS_SQL)).filter((con) =>

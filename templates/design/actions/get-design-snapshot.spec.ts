@@ -38,7 +38,6 @@ describe("get-design-snapshot", () => {
         title: "Todo app",
         description: null,
         projectType: "web",
-        designSystemId: null,
         updatedAt: "2026-07-01T00:00:00.000Z",
         data: "{}",
       },
@@ -90,12 +89,12 @@ describe("get-design-snapshot", () => {
       fileId: "file-b",
       filename: "variant-b.html",
     });
-    expect(result.nextRequiredAction).toContain(
-      "Call edit-design exactly once",
-    );
+    expect(result.nextRequiredAction).toContain("call edit-design");
     expect(result.nextRequiredAction).toContain("fileId file-b");
+    expect(result.nextRequiredAction).toContain("none of its edits were saved");
+    expect(result.nextRequiredAction).toContain("re-read the current file");
     expect(result.nextRequiredAction).toContain(
-      "Do not call delete-file or get-design-snapshot again",
+      "Do not call delete-file unless",
     );
   });
 
@@ -158,6 +157,123 @@ describe("get-design-snapshot", () => {
     ).rejects.toMatchObject({
       message: "Multiple design files match filename; pass fileId instead",
       statusCode: 409,
+    });
+  });
+
+  it("returns every screen whole when the design fits the result limit", async () => {
+    const result = await action.run({ designId: "design_123" });
+
+    expect(result.fileCount).toBe(2);
+    expect(result.totalFileCount).toBe(2);
+    expect(result.files.map((file) => file.content)).toEqual([
+      "<html>A</html>",
+      "<html>B</html>",
+    ]);
+    expect(result).not.toHaveProperty("omittedFiles");
+    expect(result).not.toHaveProperty("omittedFilesNote");
+  });
+
+  describe("large designs", () => {
+    const screen = (id: string, chars: number) => ({
+      id,
+      filename: `${id}.html`,
+      fileType: "html",
+      content: "x".repeat(chars),
+      source: "stored",
+    });
+    const snapshotWith = (files: ReturnType<typeof screen>[]) => ({
+      designId: "design_123",
+      files,
+      tweaks: [],
+      appliedTweaks: {},
+      resolvedCssVars: {},
+    });
+
+    it("returns whole screens in order up to the result limit and lists the rest", async () => {
+      mocks.buildDesignSnapshot.mockResolvedValue(
+        snapshotWith([
+          screen("home", 20_000),
+          screen("pricing", 20_000),
+          screen("about", 20_000),
+          screen("blog", 300),
+        ]),
+      );
+
+      const result = await action.run(
+        { designId: "design_123" },
+        { maxResultChars: 50_000 },
+      );
+
+      expect(JSON.stringify(result, null, 2).length).toBeLessThanOrEqual(
+        50_000,
+      );
+      expect(result.files.map((file) => file.id)).toEqual(["home", "pricing"]);
+      expect(result.files[0]?.content).toHaveLength(20_000);
+      expect(result.fileCount).toBe(2);
+      expect(result.totalFileCount).toBe(4);
+      expect(result.omittedFiles).toEqual([
+        {
+          id: "about",
+          filename: "about.html",
+          fileType: "html",
+          frameType: null,
+          contentChars: 20_000,
+        },
+        {
+          id: "blog",
+          filename: "blog.html",
+          fileType: "html",
+          frameType: null,
+          contentChars: 300,
+        },
+      ]);
+      expect(result.omittedFilesNote).toContain("first 2 of 4 screens");
+      expect(result.omittedFilesNote).toContain(
+        "Call get-design-snapshot with designId design_123 and a fileId from omittedFiles",
+      );
+    });
+
+    it("uses the default result limit outside the agent loop", async () => {
+      mocks.buildDesignSnapshot.mockResolvedValue(
+        snapshotWith([screen("home", 30_000), screen("pricing", 30_000)]),
+      );
+
+      const result = await action.run({ designId: "design_123" });
+
+      expect(result.files.map((file) => file.id)).toEqual(["home"]);
+      expect(result.omittedFiles?.map((file) => file.id)).toEqual(["pricing"]);
+      expect(result.omittedFilesNote).toContain("within 50000 characters");
+    });
+
+    it("keeps the first screen whole when it alone passes the limit", async () => {
+      mocks.buildDesignSnapshot.mockResolvedValue(
+        snapshotWith([screen("home", 60_000), screen("pricing", 300)]),
+      );
+
+      const result = await action.run(
+        { designId: "design_123" },
+        { maxResultChars: 50_000 },
+      );
+
+      expect(result.files.map((file) => file.id)).toEqual(["home"]);
+      expect(result.files[0]?.content).toHaveLength(60_000);
+      expect(result.omittedFiles?.map((file) => file.id)).toEqual(["pricing"]);
+    });
+
+    it("returns a requested screen whole even when it passes the limit", async () => {
+      mocks.buildDesignSnapshot.mockResolvedValue(
+        snapshotWith([screen("home", 300), screen("pricing", 60_000)]),
+      );
+
+      const result = await action.run(
+        { designId: "design_123", fileId: "pricing" },
+        { maxResultChars: 50_000 },
+      );
+
+      expect(result.files.map((file) => file.id)).toEqual(["pricing"]);
+      expect(result.files[0]?.content).toHaveLength(60_000);
+      expect(result.totalFileCount).toBe(2);
+      expect(result).not.toHaveProperty("omittedFiles");
     });
   });
 

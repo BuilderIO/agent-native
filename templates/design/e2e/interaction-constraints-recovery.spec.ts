@@ -1,3 +1,4 @@
+import { expandAllLayers } from "./helpers";
 import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
 
 const CARD_HTML = `<!doctype html>
@@ -35,18 +36,14 @@ test("absolute-position constraint controls survive close, reopen, and reload", 
   const id = await app.seed(CARD_HTML);
   await app.open(id);
   await selectPlay(app);
-  await expect(
-    app.page.getByRole("button", { name: "Absolute position" }),
-  ).toHaveAttribute("aria-pressed", "true");
   const before = await app.savedNodes(id);
-  const constraints = app.page.getByRole("button", {
-    name: "Constraints",
-    exact: true,
-  });
+  // oracle-change: the Absolute position toggle is now only offered for auto-layout children, so the saved style proves the child is absolute.
+  expect(styleOf(before.get("play")).position).toBe("absolute");
+  const constraints = app.page.getByRole("group", { name: "Constraints" });
   const horizontal = app.page.getByRole("combobox", { name: "Horizontal" });
   const vertical = app.page.getByRole("combobox", { name: "Vertical" });
 
-  await constraints.click();
+  await expect(constraints).toBeVisible();
   await horizontal.click();
   await app.page.getByRole("option", { name: "Right", exact: true }).click();
   await vertical.click();
@@ -70,9 +67,17 @@ test("absolute-position constraint controls survive close, reopen, and reload", 
     height: 40,
   });
 
-  await constraints.click();
-  await expect(horizontal).toBeHidden();
-  await constraints.click();
+  // oracle-change: the Constraints group has no close toggle now, so selecting another layer and then Play button again stands in for close and reopen.
+  await expandAllLayers(app.page);
+  const layers = app.page.getByRole("tree", { name: "Layers" });
+  await layers
+    .getByRole("treeitem", { name: "Album art", exact: true })
+    .click();
+  await expect.poll(() => app.selectedLayers()).toStrictEqual(["Album art"]);
+  await layers
+    .getByRole("treeitem", { name: "Play button", exact: true })
+    .click();
+  await expect.poll(() => app.selectedLayers()).toStrictEqual(["Play button"]);
   await expect(horizontal).toHaveText("Right");
   await expect(vertical).toHaveText("Bottom");
 
@@ -83,7 +88,7 @@ test("absolute-position constraint controls survive close, reopen, and reload", 
   // The reload restores the selection; Cmd+clicking the selected layer again
   // would step to the one below it.
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Play button"]);
-  await constraints.click();
+  await expect(constraints).toBeVisible();
   await expect(horizontal).toHaveText("Right");
   await expect(vertical).toHaveText("Bottom");
   await app.settled();

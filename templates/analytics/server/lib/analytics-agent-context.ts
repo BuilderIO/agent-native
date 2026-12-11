@@ -1,27 +1,23 @@
-import { createHash } from "node:crypto";
-
 import {
-  availableEmbeddingFamilies,
-  defaultEmbeddingFamily,
-  type EmbeddingFamily,
-} from "@agent-native/core/embeddings";
-import { getActiveEmbeddingSet } from "@agent-native/creative-context/store";
-
-import {
-  candidateQueryPriority,
   relevanceTerms,
   searchAnalyticsDictionaryCatalog,
   searchTerms,
   type AnalyticsQueryCatalogCandidate,
+  type DbtSemanticLayerSearchStatus,
 } from "./analytics-query-catalog";
+import { withSourceLeadersFirst } from "./analytics-sources";
 import { renderDataDictionary } from "./data-dictionary-context";
+import {
+  loadDbtMetricCatalog,
+  type DbtSemanticLayerFacts,
+} from "./dbt-metric-catalog";
 
 const CATALOG_CANDIDATE_LIMIT = 24;
 const PROMPT_CANDIDATE_LIMIT = 8;
 const FALLBACK_CANDIDATE_LIMIT = 2;
 const MAX_REFERENCE_CONTENT_CHARS = 4_000;
-const MAX_EMBEDDING_CACHE_ENTRIES = 256;
-const MAX_EMBEDDING_SUMMARY_CHARS = 400;
+const MAX_SUMMARY_CHARS = 400;
+const DBT_PREFETCH_WAIT_MS = 600;
 
 export interface AnalyticsPromptCandidate {
   id: string;
@@ -44,6 +40,7 @@ export interface AnalyticsPromptReferences {
   jevPromptCandidates: AnalyticsPromptCandidate[];
   jevFallbackCandidateIds: string[];
   prefetchStatus: AnalyticsPrefetchStatus;
+  contextNote?: string;
 }
 
 const CATALOG_TOOL_NAMES = new Set([
@@ -61,6 +58,7 @@ const QUERY_TOOL_NAMES = new Set([
   "bigquery",
   "query-agent-native-analytics",
   "query-dashboard-panel",
+  "query-postgres",
   "query-staged-dataset",
 ]);
 const NON_QUERY_GROUNDING_ACTION_NAMES = new Set([
@@ -156,8 +154,6 @@ export function summarizeAnalyticsRun(input: {
   return properties;
 }
 
-const documentEmbeddingCache = new Map<string, number[]>();
-
 function jsonText(value: unknown): string {
   if (typeof value === "string") return value.trim();
   if (!value || typeof value !== "object") return "";
@@ -182,7 +178,29 @@ function candidateContent(candidate: AnalyticsQueryCatalogCandidate): string {
       : []),
   ];
   if (candidate.kind === "data-dictionary") {
+    const repository = candidate.dbtRepository;
     lines.push(
+      candidate.dbtSemanticLayer
+        ? `${dbtSemanticLayerLabel(candidate.dbtSemanticLayer)}.`
+        : "",
+      candidate.dbtSemanticLayer
+        ? [
+            candidate.dbtSemanticLayer.metricType
+              ? `Metric type: ${candidate.dbtSemanticLayer.metricType}.`
+              : "",
+            candidate.dbtSemanticLayer.dimensions.length
+              ? `Dimensions: ${candidate.dbtSemanticLayer.dimensions.join(", ")}.`
+              : "",
+            candidate.dbtSemanticLayer.granularities.length
+              ? `Time granularities: ${candidate.dbtSemanticLayer.granularities.join(", ")}.`
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" ")
+        : "",
+      repository
+        ? `Also in the dbt repository index (source ${repository.source ?? "not recorded"}; path ${repository.sourcePath ?? "not recorded"}; revision ${repository.sourceRevision ?? "not recorded"}; repository metadata ${repository.stale ? "stale" : "within refresh window or unreported"}).`
+        : "",
       renderDataDictionary([
         {
           metric: candidate.metric,
@@ -216,7 +234,11 @@ function candidateContent(candidate: AnalyticsQueryCatalogCandidate): string {
           : `Subject scope: ${candidate.semanticScope}.`
         : "",
       candidate.origin === "source-index"
-        ? `Source metadata freshness timestamp: ${candidate.sourceIndexGeneratedAt ?? "unknown time"}; age: ${candidate.sourceIndexAgeDays ?? "unknown"} days; freshness: ${staleSourceIndex ? "stale" : "within refresh window or unreported"}; source revisions: ${candidate.sourceIndexSources ?? "not recorded"}; source path: ${candidate.sourcePath ?? "not recorded"}; entry revision: ${candidate.sourceRevision ?? "not recorded"}. Static metadata is a search aid, not proof of runtime behavior; verify model grain, lineage, and current live schema before SQL.`
+        ? `${candidate.sourceKind === "dbt" ? "Parsed from the dbt repository. " : ""}Source metadata freshness timestamp: ${candidate.sourceIndexGeneratedAt ?? "unknown time"}; age: ${candidate.sourceIndexAgeDays ?? "unknown"} days; freshness: ${staleSourceIndex ? "stale" : "within refresh window or unreported"}; source revisions: ${candidate.sourceIndexSources ?? "not recorded"}; source path: ${candidate.sourcePath ?? "not recorded"}; entry revision: ${candidate.sourceRevision ?? "not recorded"}. ${
+            candidate.sourceKind === "dbt" && candidate.entryType === "metric"
+              ? "Repository metadata is not proof the metric is deployed; query it with `query-dbt-semantic-metric`, which reports when it is not."
+              : "Static metadata is a search aid, not proof of runtime behavior; verify model grain, lineage, and current live schema before SQL."
+          }`
         : "",
       candidate.source?.toLowerCase().includes("bigquery")
         ? "Source dialect: BigQuery GoogleSQL; use STRING, not TEXT, and avoid ILIKE."
@@ -243,9 +265,7 @@ function candidateContent(candidate: AnalyticsQueryCatalogCandidate): string {
   return lines.filter(Boolean).join("\n").slice(0, MAX_REFERENCE_CONTENT_CHARS);
 }
 
-function candidateEmbeddingSummary(
-  candidate: AnalyticsQueryCatalogCandidate,
-): string {
+function candidateSummary(candidate: AnalyticsQueryCatalogCandidate): string {
   const fields =
     candidate.kind === "data-dictionary"
       ? [
@@ -280,201 +300,64 @@ function candidateEmbeddingSummary(
     .filter(Boolean)
     .join(". ")
     .replace(/\s+/g, " ")
-    .slice(0, MAX_EMBEDDING_SUMMARY_CHARS);
+    .slice(0, MAX_SUMMARY_CHARS);
+}
+
+function dbtSemanticLayerLabel(facts: DbtSemanticLayerFacts): string {
+  const connections = facts.connections
+    .map((connection) => `${connection.label} (connectionId=${connection.id})`)
+    .join(", ");
+  return `dbt Semantic Layer metric (live, ${facts.connections.length === 1 ? "connection" : "connections"} ${connections}); query with \`query-dbt-semantic-metric\` metricName=${facts.metricName}${facts.connections.length === 1 ? "" : " and one connectionId"}`;
+}
+
+function dataDictionaryOriginLabel(
+  candidate: Extract<
+    AnalyticsQueryCatalogCandidate,
+    { kind: "data-dictionary" }
+  >,
+): string {
+  if (candidate.origin === "dbt-semantic-layer") return "dbt Semantic Layer";
+  if (candidate.origin === "source-index") {
+    return candidate.sourceKind === "dbt"
+      ? "dbt repository index"
+      : "Source index";
+  }
+  return "Data dictionary";
 }
 
 function candidateName(candidate: AnalyticsQueryCatalogCandidate): string {
   return candidate.kind === "data-dictionary"
-    ? `${candidate.origin === "source-index" ? "Source index" : "Data dictionary"}: ${candidate.metric}`
+    ? `${dataDictionaryOriginLabel(candidate)}: ${candidate.metric}`
     : `${candidate.dashboardTitle}: ${candidate.panelTitle}`;
-}
-
-function candidateStableKey(candidate: AnalyticsQueryCatalogCandidate): string {
-  return candidate.kind === "data-dictionary"
-    ? `dict:${candidate.origin}:${candidate.id}`
-    : `panel:${candidate.origin}:${candidate.dashboardId}:${candidate.panelId}`;
-}
-
-function compareStableKeys(left: string, right: string): number {
-  return left < right ? -1 : left > right ? 1 : 0;
-}
-
-function candidateEmbeddingKey(
-  family: EmbeddingFamily,
-  content: string,
-): string {
-  const digest = createHash("sha256").update(content).digest("hex");
-  return `${family.id}:${family.model}:${family.version}:${digest}`;
-}
-
-function validVector(value: unknown, dimensions: number): value is number[] {
-  return (
-    Array.isArray(value) &&
-    value.length === dimensions &&
-    value.every((item) => typeof item === "number" && Number.isFinite(item))
-  );
-}
-
-function cosineSimilarity(left: number[], right: number[]): number | null {
-  if (left.length !== right.length || left.length === 0) return null;
-  let dot = 0;
-  let leftNorm = 0;
-  let rightNorm = 0;
-  for (let index = 0; index < left.length; index += 1) {
-    const a = left[index]!;
-    const b = right[index]!;
-    dot += a * b;
-    leftNorm += a * a;
-    rightNorm += b * b;
-  }
-  if (leftNorm === 0 || rightNorm === 0) return null;
-  return dot / Math.sqrt(leftNorm * rightNorm);
-}
-
-async function resolveEmbeddingFamily(
-  deadlineAt: number,
-): Promise<EmbeddingFamily | null> {
-  const families = await availableEmbeddingFamilies();
-  if (Date.now() >= deadlineAt || families.length === 0) return null;
-  const activeSet = await getActiveEmbeddingSet();
-  if (Date.now() >= deadlineAt) return null;
-  if (!activeSet) return defaultEmbeddingFamily(families);
-  return (
-    families.find(
-      (family) =>
-        family.id === activeSet.family &&
-        family.model === activeSet.model &&
-        family.version === activeSet.version &&
-        family.dimensions === activeSet.dimensions,
-    ) ?? null
-  );
-}
-
-async function embedDocuments(
-  family: EmbeddingFamily,
-  documents: string[],
-  shouldCache: () => boolean,
-  signal: AbortSignal,
-): Promise<number[][]> {
-  const vectors = new Array<number[] | undefined>(documents.length);
-  const missing = new Map<string, string>();
-  const newlyEmbedded = new Map<string, number[]>();
-  const keys = documents.map((content, index) => {
-    const key = candidateEmbeddingKey(family, content);
-    const cached = documentEmbeddingCache.get(key);
-    if (cached) vectors[index] = cached;
-    else missing.set(key, content);
-    return key;
-  });
-
-  if (missing.size > 0) {
-    const entries = [...missing.entries()];
-    const embedded = await family.embed(
-      entries.map(([, text]) => ({ text })),
-      "document",
-      { signal },
-    );
-    if (
-      embedded.length !== entries.length ||
-      embedded.some((vector) => !validVector(vector, family.dimensions))
-    ) {
-      throw new Error("Embedding provider returned invalid Analytics vectors.");
-    }
-    entries.forEach(([key], index) => {
-      const vector = embedded[index]!;
-      newlyEmbedded.set(key, vector);
-      if (!shouldCache()) return;
-      // ponytail: Keep this 256-vector FIFO process-local; use templates/brain/server/lib/hybrid-search.ts for pgvector + FTS + RRF when cold-start misses justify persistent embeddings.
-      if (documentEmbeddingCache.size >= MAX_EMBEDDING_CACHE_ENTRIES) {
-        const oldest = documentEmbeddingCache.keys().next().value;
-        if (oldest !== undefined) documentEmbeddingCache.delete(oldest);
-      }
-      documentEmbeddingCache.set(key, vector);
-    });
-  }
-
-  for (let index = 0; index < keys.length; index += 1) {
-    vectors[index] ??=
-      newlyEmbedded.get(keys[index]!) ??
-      documentEmbeddingCache.get(keys[index]!);
-  }
-  if (vectors.some((vector) => !vector)) {
-    throw new Error("Analytics document embeddings were not returned.");
-  }
-  return vectors as number[][];
-}
-
-async function rankWithEmbeddings(
-  request: string,
-  candidates: AnalyticsQueryCatalogCandidate[],
-  shouldCache: () => boolean,
-  deadlineAt: number,
-  signal: AbortSignal,
-): Promise<RankedCandidate[]> {
-  const family = await resolveEmbeddingFamily(deadlineAt);
-  signal.throwIfAborted();
-  if (Date.now() >= deadlineAt || !family || candidates.length === 0) {
-    return candidates.map((candidate) => ({ candidate }));
-  }
-  const contents = candidates.map(candidateEmbeddingSummary);
-  const [queryVectors, documentVectors] = await Promise.all([
-    family.embed([{ text: request }], "query", { signal }),
-    embedDocuments(family, contents, shouldCache, signal),
-  ]);
-  signal.throwIfAborted();
-  const queryVector = queryVectors[0];
-  if (!validVector(queryVector, family.dimensions)) {
-    throw new Error(
-      "Embedding provider returned an invalid Analytics query vector.",
-    );
-  }
-  const scores = documentVectors.map((vector) =>
-    cosineSimilarity(queryVector, vector),
-  );
-  if (scores.some((score) => score === null || !Number.isFinite(score))) {
-    throw new Error("Analytics embedding similarity could not be calculated.");
-  }
-  return candidates
-    .map((candidate, index) => ({
-      candidate,
-      similarity: scores[index]!,
-      lexicalScore: candidate.score,
-      ...candidateQueryPriority(candidate, request),
-      stableKey: candidateStableKey(candidate),
-    }))
-    .sort((left, right) => {
-      return (
-        right.rosterSpecificity - left.rosterSpecificity ||
-        right.membershipRowSpecificity - left.membershipRowSpecificity ||
-        right.rankingTier - left.rankingTier ||
-        right.trust - left.trust ||
-        right.activeSubsetSpecificity - left.activeSubsetSpecificity ||
-        right.scope - left.scope ||
-        right.similarity - left.similarity ||
-        right.lexicalScore - left.lexicalScore ||
-        compareStableKeys(left.stableKey, right.stableKey)
-      );
-    });
 }
 
 function jevDescription(
   candidate: AnalyticsQueryCatalogCandidate,
   retrievalRank: number,
-  similarity?: number,
 ): string {
+  if (candidate.kind === "data-dictionary" && candidate.dbtSemanticLayer) {
+    return `Analytics ${dbtSemanticLayerLabel(candidate.dbtSemanticLayer)}${candidate.dbtRepository ? "; also in the dbt repository index" : ""}; retrieval rank ${retrievalRank}. ${candidateSummary(candidate)}`.slice(
+      0,
+      MAX_SUMMARY_CHARS,
+    );
+  }
   const kind =
     candidate.kind === "data-dictionary"
       ? candidate.origin === "source-index"
-        ? "generated source-index entry"
+        ? candidate.sourceKind === "dbt"
+          ? "dbt repository index entry"
+          : "generated source-index entry"
         : "dictionary entry"
       : "dashboard panel";
   const trust =
     candidate.kind === "data-dictionary"
       ? candidate.approved
         ? "approved"
-        : candidate.aiGenerated
-          ? "AI generated and unapproved"
-          : "unreviewed"
+        : candidate.origin === "source-index" && candidate.sourceKind === "dbt"
+          ? "parsed from the dbt repository, not approved in Analytics"
+          : candidate.aiGenerated
+            ? "AI generated and unapproved"
+            : "unreviewed"
       : candidate.dashboardCertified
         ? "certified"
         : "not certified";
@@ -482,36 +365,39 @@ function jevDescription(
     candidate.kind === "data-dictionary" && candidate.semanticScope
       ? `; subject scope ${candidate.semanticScope}`
       : "";
-  const similarityText =
-    similarity === undefined
-      ? ""
-      : `; embedding similarity ${similarity.toFixed(3)}`;
-  return `Analytics ${kind}; retrieval rank ${retrievalRank}${similarityText}; ${trust}${scope}. ${candidateEmbeddingSummary(candidate)}`.slice(
+  return `Analytics ${kind}; retrieval rank ${retrievalRank}; ${trust}${scope}. ${candidateSummary(candidate)}`.slice(
     0,
-    MAX_EMBEDDING_SUMMARY_CHARS,
+    MAX_SUMMARY_CHARS,
   );
 }
 
-type RankedCandidate = {
-  candidate: AnalyticsQueryCatalogCandidate;
-  similarity?: number;
-  lexicalScore?: number;
-  rosterSpecificity?: number;
-  membershipRowSpecificity?: number;
-  rankingTier?: number;
-  trust?: number;
-  activeSubsetSpecificity?: number;
-  scope?: number;
-};
-
 function noPromptReferences(
   prefetchStatus: AnalyticsPrefetchStatus,
+  contextNote?: string,
 ): AnalyticsPromptReferences {
   return {
     jevPromptCandidates: [],
     jevFallbackCandidateIds: [],
     prefetchStatus,
+    ...(contextNote ? { contextNote } : {}),
   };
+}
+
+function dbtMetricDirectoryNote(
+  dbt: DbtSemanticLayerSearchStatus | null | undefined,
+): string | undefined {
+  if (!dbt?.metrics?.length) return undefined;
+  const connections = dbt.connections
+    .filter((connection) => connection.status !== "failed")
+    .map(({ label, id }) => `${label} (\`${id}\`)`)
+    .join(", ");
+  return [
+    `Live dbt Semantic Layer metrics${dbt.status === "partial" ? " (catalog partly unreadable; more may exist)" : ""}. These are owner-defined: when one measures what the user asks, query it with \`query-dbt-semantic-metric\`${connections ? ` on ${connections}` : ""}.`,
+    ...dbt.metrics.map(
+      ({ name, type, summary }) =>
+        `- ${name}${type ? ` (${type.toLowerCase()})` : ""}${summary ? `: ${summary}` : ""}`,
+    ),
+  ].join("\n");
 }
 
 /** Core frames recent turns with these labels; they are not part of the ask,
@@ -524,25 +410,16 @@ function retrievalQuery(request: string): string {
     .trim();
 }
 
-// Core injects an unranked reference only at this similarity
-// (MIN_ANALYTICS_REFERENCE_SIMILARITY in prompt-resources.ts); the fallback
-// ids this file hands over must clear the same bar.
-const MIN_REFERENCE_SIMILARITY = 0.35;
-
 function candidateTitle(candidate: AnalyticsQueryCatalogCandidate): string {
   return candidate.kind === "data-dictionary"
     ? candidate.metric
     : candidate.panelTitle;
 }
 
-/** Without embeddings, a reference is relevant when it matched two distinct
- *  terms of the ask. An ask with one term ("what's our NRR") has no second term
- *  to match, so the reference must be named for it. */
 function clearsRelevanceBar(
-  { candidate, similarity }: RankedCandidate,
+  candidate: AnalyticsQueryCatalogCandidate,
   terms: ReadonlySet<string>,
 ): boolean {
-  if (similarity !== undefined) return similarity >= MIN_REFERENCE_SIMILARITY;
   const matched = candidate.matchedTerms.filter((term) => terms.has(term));
   if (matched.length >= 2) return true;
   return (
@@ -583,12 +460,18 @@ export async function retrieveAnalyticsPromptReferences(input: {
 }): Promise<AnalyticsPromptReferences> {
   const deadlineAt = input.deadlineAt ?? Date.now() + 1_300;
   const request = retrievalQuery(input.request);
-  let cacheAllowed = true;
+  const dbtLookup = loadDbtMetricCatalog({
+    orgId: input.orgId,
+    waitUntil: deadlineAt,
+    maxWaitMs: DBT_PREFETCH_WAIT_MS,
+  });
   let searchResults: AnalyticsQueryCatalogCandidate[];
   // A source that is unavailable, partial, or truncated can hide references
   // the other source's hits cannot stand in for, so neither "empty" nor "ok"
   // holds even when this lookup found candidates.
   let catalogComplete: boolean;
+  let dbtStatus: "complete" | "pending" | "failed";
+  let contextNote: string | undefined;
   try {
     const search = await beforeDeadline(
       (signal) =>
@@ -598,6 +481,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
           orgId: input.orgId,
           limit: CATALOG_CANDIDATE_LIMIT,
           signal,
+          liveDbtMetrics: dbtLookup,
         }),
       deadlineAt,
     );
@@ -612,6 +496,14 @@ export async function retrieveAnalyticsPromptReferences(input: {
       search.value.dictionarySearchStatus === "available" &&
       !search.value.truncated &&
       !search.value.dictionarySearchTruncated;
+    contextNote = dbtMetricDirectoryNote(search.value.dbtSemanticLayer);
+    const dbt = search.value.dbtSemanticLayer?.status;
+    dbtStatus =
+      dbt === "pending"
+        ? "pending"
+        : dbt === "partial" || dbt === "unavailable"
+          ? "failed"
+          : "complete";
   } catch (error) {
     console.warn(
       "[analytics] Reference catalog unavailable; continuing without preload.",
@@ -619,62 +511,35 @@ export async function retrieveAnalyticsPromptReferences(input: {
     );
     return noPromptReferences("failed");
   }
+  const completeStatus = (found: "ok" | "empty"): AnalyticsPrefetchStatus =>
+    !catalogComplete || dbtStatus === "failed"
+      ? "failed"
+      : dbtStatus === "pending"
+        ? "timed_out"
+        : found;
   if (searchResults.length === 0) {
-    return noPromptReferences(catalogComplete ? "empty" : "failed");
+    return noPromptReferences(completeStatus("empty"), contextNote);
   }
 
-  let ranked: RankedCandidate[] = searchResults.map((candidate) => ({
-    candidate,
-  }));
-  try {
-    const semanticRanking = await beforeDeadline(
-      (signal) =>
-        rankWithEmbeddings(
-          request,
-          searchResults,
-          () => cacheAllowed,
-          deadlineAt,
-          signal,
-        ),
-      deadlineAt,
-    );
-    if (semanticRanking.status === "completed") {
-      ranked = semanticRanking.value;
-    } else {
-      cacheAllowed = false;
-      console.warn(
-        "[analytics] Embedding ranking exceeded the context budget; keeping catalog order.",
-      );
-    }
-  } catch (error) {
-    cacheAllowed = false;
-    console.warn(
-      "[analytics] Semantic reference ranking unavailable; keeping catalog ranking.",
-      error instanceof Error ? error.message : "unknown error",
-    );
-  }
-
-  const shortlisted = ranked.slice(0, PROMPT_CANDIDATE_LIMIT);
-  const jevPromptCandidates = shortlisted.map(
-    ({ candidate, similarity }, index) => {
-      const id = `analytics-reference-${index + 1}`;
-      return {
-        id,
-        description: jevDescription(candidate, index + 1, similarity),
-        metadata: {
-          kind: "analytics-reference",
-          referenceType: candidate.kind,
-          retrievalRank: String(index + 1),
-          ...(similarity === undefined
-            ? {}
-            : { similarity: similarity.toFixed(3) }),
-        },
-        name: candidateName(candidate),
-        scope: "analytics-catalog",
-        content: candidateContent(candidate),
-      };
-    },
-  );
+  const shortlisted = withSourceLeadersFirst(
+    searchResults,
+    (candidate) => candidate,
+  ).slice(0, PROMPT_CANDIDATE_LIMIT);
+  const jevPromptCandidates = shortlisted.map((candidate, index) => {
+    const id = `analytics-reference-${index + 1}`;
+    return {
+      id,
+      description: jevDescription(candidate, index + 1),
+      metadata: {
+        kind: "analytics-reference",
+        referenceType: candidate.kind,
+        retrievalRank: String(index + 1),
+      },
+      name: candidateName(candidate),
+      scope: "analytics-catalog",
+      content: candidateContent(candidate),
+    };
+  });
 
   const terms = new Set(relevanceTerms(request));
   return {
@@ -683,6 +548,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
       .filter((_, index) => clearsRelevanceBar(shortlisted[index]!, terms))
       .slice(0, FALLBACK_CANDIDATE_LIMIT)
       .map((candidate) => candidate.id),
-    prefetchStatus: catalogComplete ? "ok" : "failed",
+    prefetchStatus: completeStatus("ok"),
+    ...(contextNote ? { contextNote } : {}),
   };
 }

@@ -41,6 +41,7 @@ describe("Builder status reauthorization", () => {
 });
 
 const getBuilderOAuthSessionMock = vi.hoisted(() => vi.fn());
+const getRequestContextMock = vi.hoisted(() => vi.fn());
 const hasBuilderOAuthSessionMock = vi.hoisted(() => vi.fn());
 const hasStoredBuilderOAuthGrantForUseMock = vi.hoisted(() => vi.fn());
 const resolveBuilderCredentialMock = vi.hoisted(() => vi.fn());
@@ -82,6 +83,7 @@ vi.mock("../mcp-client/oauth-client.js", () => ({
   readMcpOAuthCredentials: readMcpOAuthCredentialsMock,
 }));
 vi.mock("./request-context.js", () => ({
+  getRequestContext: getRequestContextMock,
   getRequestUserEmail: getRequestUserEmailMock,
   getRequestOrgId: getRequestOrgIdMock,
   getRequestBuilderStorageCredentialOrgId:
@@ -215,6 +217,24 @@ describe("resolveBuilderApiAuthorization", () => {
     ).rejects.toBeInstanceOf(CredentialStoreUnavailableErrorMock);
   });
 
+  it.each(["ECONNREFUSED", "EAI_AGAIN", "CONNECT_TIMEOUT", "ETIMEDOUT"])(
+    "classifies stored custody transport %s without reclassifying provider refresh",
+    async (code) => {
+      const cause = Object.assign(new Error("Fake transport failure"), {
+        code,
+      });
+      hasBuilderOAuthSessionMock.mockRejectedValue(cause);
+      await expect(
+        resolveBuilderApiAuthorization(ASSETS_WRITE),
+      ).rejects.toBeInstanceOf(CredentialStoreUnavailableErrorMock);
+      hasBuilderOAuthSessionMock.mockResolvedValue(true);
+      getBuilderOAuthSessionMock.mockRejectedValue(cause);
+      await expect(resolveBuilderApiAuthorization(ASSETS_WRITE)).rejects.toBe(
+        cause,
+      );
+    },
+  );
+
   it("reports a retryable error when the OAuth custody read is unavailable", async () => {
     hasBuilderOAuthSessionMock.mockRejectedValue({
       code: "ECHECKOUTTIMEOUT",
@@ -286,6 +306,25 @@ describe("resolveBuilderApiAuthorization", () => {
 });
 
 describe("resolveBuilderRequestAuthorization", () => {
+  it("uses the Studio key without naming a Builder user", async () => {
+    getRequestContextMock.mockReturnValueOnce({
+      anStudio: {
+        key: {
+          privateKey: "studio-private-key",
+          spaceId: "studio-space",
+          builderUserId: "builder-user",
+        },
+      },
+    });
+
+    await expect(resolveBuilderRequestAuthorization()).resolves.toEqual({
+      token: "studio-private-key",
+      authorization: "Bearer studio-private-key",
+      source: "legacy",
+      legacyPublicKey: "studio-space",
+    });
+  });
+
   it("uses the org-scoped Publish MCP grant for database reads", async () => {
     getRequestOrgIdMock.mockReturnValue("org-1");
     listRemoteServersMock.mockImplementation(async (scope, scopeId) =>

@@ -1,10 +1,11 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { deleteBlocksFieldIdentity } from "./_blocks-field-identity.js";
+import { assertNoFrozenTabsOnRemovedRows } from "./_column-rules.js";
 import {
   lockContentDatabaseMutation,
   touchContentDatabase,
@@ -50,6 +51,8 @@ export default defineAction({
   description:
     "Remove one or more page memberships from a content collection in one atomic batch without deleting the pages. Use this once for two or more selected or named rows instead of looping page operations.",
   schema: databaseRowBatchSchema,
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, context) => {
     const db = getDb();
     const { database, rows } = await resolveDatabaseRowsForBatch(args, {
@@ -148,6 +151,11 @@ export default defineAction({
               "Source-backed rows cannot be removed from this database.",
             );
           }
+          // Removal deletes the rows' tab text, so a tab a rule froze keeps its row.
+          await assertNoFrozenTabsOnRemovedRows(
+            tx as unknown as ReturnType<typeof getDb>,
+            { databaseId: database.id, documentIds: removedDocumentIds },
+          );
         }
         const propertyIds = (
           await tx

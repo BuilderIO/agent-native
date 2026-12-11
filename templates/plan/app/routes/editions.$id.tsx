@@ -16,6 +16,10 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { planMeta };
 }
 
+export function clientLoader() {
+  return { planMeta: null };
+}
+
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const planMeta = loaderData?.planMeta;
   if (!planMeta) {

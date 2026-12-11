@@ -9,7 +9,7 @@ import {
   rgbaToLinearSrgb,
   srgbTripleToLinear,
   type WideColor,
-} from "./color-spaces";
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
 
 export interface RgbaColor {
   r: number;

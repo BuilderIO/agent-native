@@ -16,6 +16,7 @@ vi.mock("../db/client.js", async () => {
     transaction: transactionMock,
   };
   return {
+    getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => db,
     getScopedDbExec: () => undefined,
     getScopedTransactionDbExec: () => undefined,
@@ -349,6 +350,63 @@ describe("automation run history", () => {
     expect(run.status).toBe("running");
   });
 
+  it("keeps a queued run running after a late worker claim", async () => {
+    executeMock.mockResolvedValue({
+      rows: [
+        row({
+          started_at: Date.now() - 60 * MINUTE,
+          dispatch_pending: 1,
+          claimed_at: Date.now() - 2 * MINUTE,
+        }),
+      ],
+    });
+
+    const [run] = await listAutomationRuns({
+      owners: ["alice@example.com"],
+      automation: "digest",
+    });
+
+    expect(run.status).toBe("running");
+  });
+
+  it("reports a queued run nobody claimed past the liveness ceiling as interrupted", async () => {
+    executeMock.mockResolvedValue({
+      rows: [
+        row({
+          started_at: Date.now() - 60 * MINUTE,
+          dispatch_pending: 1,
+          claimed_at: null,
+        }),
+      ],
+    });
+
+    const [run] = await listAutomationRuns({
+      owners: ["alice@example.com"],
+      automation: "digest",
+    });
+
+    expect(run.status).toBe("interrupted");
+  });
+
+  it("reports a queued run as interrupted once its claim lease expires", async () => {
+    executeMock.mockResolvedValue({
+      rows: [
+        row({
+          started_at: Date.now() - 60 * MINUTE,
+          dispatch_pending: 1,
+          claimed_at: Date.now() - 30 * MINUTE,
+        }),
+      ],
+    });
+
+    const [run] = await listAutomationRuns({
+      owners: ["alice@example.com"],
+      automation: "digest",
+    });
+
+    expect(run.status).toBe("interrupted");
+  });
+
   it("guards the terminal write on the claim snapshot it read", async () => {
     executeMock
       .mockResolvedValueOnce({ rows: [row({ claimed_at: 1000 })] })
@@ -373,7 +431,7 @@ describe("automation run history", () => {
     });
     const update = executeMock.mock.calls[1]?.[0] as DbExecStatement;
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY,
@@ -416,7 +474,7 @@ describe("automation run history", () => {
       expectedRunId: "old-worker",
     });
     const attach = executeMock.mock.calls[2]![0] as DbExecStatement;
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY, status TEXT NOT NULL, run_id TEXT, thread_id TEXT,
@@ -728,7 +786,7 @@ describe("automation run history", () => {
   });
 
   it("keeps failure alerts suppressed across skipped runs", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT, owner TEXT, automation TEXT, path TEXT, app_id TEXT,
@@ -941,7 +999,7 @@ describe("automation run history", () => {
     await processPendingAutomationFailureAlerts();
 
     const recovery = executeMock.mock.calls[0]?.[0] as DbExecStatement;
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         failure_alert_state TEXT NOT NULL,
@@ -1288,7 +1346,7 @@ describe("automation run history", () => {
       .map((call) => call[0] as DbExecStatement)
       .find((statement) => statement.sql.startsWith("DELETE FROM"))!;
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY, owner TEXT NOT NULL, automation TEXT NOT NULL,
@@ -1350,7 +1408,7 @@ describe("automation run history", () => {
       .map((call) => call[0] as DbExecStatement)
       .find((statement) => statement.sql.startsWith("DELETE FROM"))!;
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`CREATE TABLE automation_runs (
         id TEXT PRIMARY KEY, owner TEXT NOT NULL, automation TEXT NOT NULL,

@@ -1,4 +1,22 @@
 const messages = {
+  "settingsOrg.inviteAdminExplanation":
+    "Only admins can invite others. Ask your admin for help inviting others, or have them make you an admin too.",
+  "settingsOrg.onlyAdminsCanInvite": "Only admins can invite members",
+  "settingsOrg.invitationPolicyInvalid":
+    "The saved invitation setting is invalid, so only admins can invite. Choose a setting to repair it.",
+  "settingsApiKeys.approvedOrigins": "Approved origins",
+  "settingsApiKeys.originsHint":
+    "One exact HTTPS origin per line. Empty blocks forwarding. Local loopback HTTP is allowed.",
+  "settingsApiKeys.invalidOrigins": "Enter exact HTTPS origins, one per line.",
+  "settingsApiKeys.editOrigins": "Edit origins",
+  "settingsApiKeys.originsSaved": "Origins saved",
+  "settingsApiKeys.originsCount_one": "{{count}} approved origin",
+  "settingsApiKeys.originsCount_other": "{{count}} approved origins",
+  "settingsApiKeys.noApprovedOrigins": "No approved origins",
+  "extensions.cancel": "Cancel",
+  "extensions.context": "Context",
+  "extensions.confirmAgentMessage": "Send extension message to agent?",
+  "extensions.sendToAgent": "Send to agent",
   "auth.logOutFailed": "Log out failed",
   "block.renderUnavailable": "This block is temporarily unavailable.",
   "block.loading": "Loading block.",
@@ -11,6 +29,8 @@ const messages = {
   "composer.contextLoadFailed": "Could not load context.",
   "composer.contextLinkRequired": "Enter a link.",
   "composer.submitFailed": "Could not submit. Try again.",
+  "composer.buildingDesignChanges": "Building design changes",
+  "composer.cancelSend": "Cancel",
   "composer.attachmentsRemainAfterSubmit":
     "The message was sent, but some attachments remain. Remove them before sending again.",
   "composer.addContext": "Add context",
@@ -31,10 +51,13 @@ const messages = {
   "activity.groupLabel": "Agent activity",
   "activity.agents": "Agent collaboration",
   "activity.tasks": "Agent tasks",
+  "activity.tasksProgress": "{{completed}} of {{total}} done",
   "agent.started": "started working",
   "agent.resumed": "resumed working",
   "agent.messaged": "sent a message",
   "agent.delegated": "delegated work",
+  "agent.working": "working",
+  "agent.workedFor": "worked for {{duration}}",
   "agent.paused": "paused",
   "agent.queued": "queued",
   "agent.completed": "finished",
@@ -46,6 +69,24 @@ const messages = {
   "agent.failureReason.budget": "Ran out of time",
   "agent.failureReason.response": "No usable result",
   "agent.closed": "closed",
+  "approvals.noApprovals": "No approvals",
+  "approvals.noApprovalsDescription":
+    "Run actions without asking, in this app's chat and for agents you connect from outside. Locked actions still ask, and outside agents still go through the review page where an action requires it.",
+  "approvals.actionsTitle": "Actions that can ask",
+  "approvals.actionsDescription":
+    "Choose which actions ask before they run in this app's chat. Agents you connect from outside, like Claude Code, still ask unless No approvals is on.",
+  "approvals.ask": "Ask",
+  "approvals.dontAsk": "Don't ask",
+  "approvals.someCalls": "Asks for some calls",
+  "approvals.locked": "Locked",
+  "approvals.lockedReason":
+    "The app doesn't let you turn this off. It asks whenever this action needs approval.",
+  "approvals.coveredByNoApprovals": "Not asking while No approvals is on.",
+  "approvals.saveError": "Couldn't save this choice. Try again.",
+  "approvals.loadError": "Couldn't load the actions.",
+  "approvals.retry": "Retry",
+  "approvals.empty": "No action in this app asks for approval.",
+  "approvals.askLabel": "Ask before {{action}} runs",
   "approval.alwaysAllow": "Always allow",
   "approval.alwaysAllowHint": "Approve and always allow this exact command",
   "approval.alwaysAllowAction": "Always allow this action",
@@ -115,6 +156,9 @@ const messages = {
   "observability.summaryExpired":
     "No summary has appeared yet. You can retry, but the agent may still be working.",
   "onboarding.back": "Back",
+  "onboarding.authSocialSignInLabel": "Configure social sign-in on the host",
+  "onboarding.authSocialSignInDescription":
+    "Set GOOGLE_SIGN_IN_CLIENT_ID and GOOGLE_SIGN_IN_CLIENT_SECRET, or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, for Google sign-in. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for GitHub sign-in.",
   "onboarding.chooseRole": "Choose your role",
   "onboarding.customizeRole": "Let’s customize this for you.",
   "onboarding.roleQuestion": "What best describes your role?",
@@ -144,7 +188,7 @@ const messages = {
   "onboarding.builderCredits": "Included with Builder.io free credits",
   "onboarding.builderIncludedFreeWithAccount":
     "Included free with a Builder.io account",
-  "onboarding.builderMonthlyCredits": "60 monthly Agent Credits",
+  "onboarding.builderMonthlyCredits": "15 free credits a day, up to 60 a month",
   "onboarding.builderIncludedFree": "Included free",
   "onboarding.builderMoreServices": "+ {{count}} more services",
   "onboarding.builderLlmCredits": "LLM credits",
@@ -178,9 +222,10 @@ const messages = {
   "onboarding.builderPrivacy": "Privacy Policy",
   "onboarding.builderConsentAnd": "and",
   "onboarding.builderExistingAccount": "I have a Builder.io account",
-  "onboarding.creditsTitle": "Try it with 60 free Agent Credits a month",
+  "onboarding.creditsTitle":
+    "Try it with 15 free credits a day, up to 60 a month",
   "onboarding.creditsTitleClips":
-    "Try it with free video storage and 60 Agent Credits a month",
+    "Try it with free video storage and 15 credits a day, up to 60 a month",
   "onboarding.creditsActivate": "Activate free credits",
   "onboarding.creditsFinePrint":
     "This will create a free Builder.io account. By continuing, you agree to our",
@@ -224,6 +269,7 @@ const messages = {
     "Use Builder.io (free) or configure your own S3-compatible object storage.",
   "onboarding.fileStorage.reconnectBuilder": "Use Builder.io",
   "onboarding.fileStorage.custom": "Use custom keys",
+  "onboarding.fileStorage.setUp": "Set up storage",
   "onboarding.fileStorage.customDescription":
     "Configure an S3-compatible bucket with a stable public URL.",
   "onboarding.capability.voiceInput.label": "Voice input",
@@ -268,6 +314,13 @@ const messages = {
   "common.agent": "Agent",
   "common.you": "You",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Couldn't send this to the chat. Try again.",
+  "agentPanel.hostChatDraft":
+    "This chat can't hold a draft. Type your request in the chat.",
+  "agentPanel.hostChatAttachments":
+    "This chat can't receive these attachments.",
+  "agentPanel.hostChatTextOnly":
+    "Sent the text only. This chat can't receive attachments.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "Key scope",
   "agentPanel.personalKeyScope": "Personal",
@@ -429,6 +482,7 @@ const messages = {
   "composer.attachmentTooLarge": "File is over 8 MB",
   "composer.attachmentNotUtf8": "File isn't UTF-8 text",
   "composer.scrollToBottom": "Scroll to bottom",
+  "composer.skipToMessageBox": "Skip to message box",
   "composer.suggestedPrompts": "Suggested prompts",
   "composer.stopResponse": "Stop response",
   "composer.subAgentReadOnly":
@@ -588,6 +642,9 @@ const messages = {
   "mentions.sections.connectedAgents": "Connected Agents",
   "mentions.sections.files": "Files",
   "mentions.sections.other": "Other",
+  "mentions.keyHintClose": "esc close",
+  "mentions.keyHintMove": "↑↓ move",
+  "mentions.keyHintPick": "↵ tag",
   "mentions.skills": "Skills",
   "mentions.typeToSearch": "Type to search...",
   "pastedText.characters": "{{formattedCount}} chars",
@@ -600,6 +657,7 @@ const messages = {
   "pastedText.remove": "Remove pasted text",
   "pastedText.title": "Pasted text",
   "voice.dictation.start": "Dictate ({{shortcut}})",
+  "voice.dictation.startPlain": "Dictate",
   "voice.dictation.stopRecording": "Stop recording",
   "voice.dictation.transcribing": "Transcribing…",
   "voiceMode.errors.channelDisconnected":
@@ -687,6 +745,8 @@ const messages = {
   "errorMessages.errorPrefix": "Error: {{message}}",
   "errorMessages.gatewayInternalError":
     "The model gateway hit an internal error before the agent could answer. Retry in a moment, and quote the error id below if it keeps happening.",
+  "errorMessages.modelRefusal":
+    "I can’t help with that request. I can help with a different question.",
   "errorMessages.gatewayNoDetails":
     "The model gateway returned no error details and the chat couldn't recover. Wait a moment and retry, or start a new chat if it keeps happening.",
   "errorMessages.creditsLimitReached": "You've reached your AI credits limit.",
@@ -696,6 +756,8 @@ const messages = {
     "A tool schema was invalid, so the model rejected the request before it started. The invalid tool can be skipped and the request retried.",
   "errorMessages.malformedRequest":
     "The model provider rejected this request as malformed, so it was not retried. Retry, or start a new chat if it keeps happening.",
+  "errorMessages.requestNotRead":
+    "The model could not read this request because it was too large or complex, for example too many tools, so it was not retried. Start a new chat or pick a different model.",
   "errorMessages.requestTooLarge":
     "This request exceeded the server's size limit (HTTP 413). Start a new chat or remove large attachments or references, then retry.",
   "errorMessages.capabilityUnavailable":
@@ -704,6 +766,8 @@ const messages = {
     "This app can't safely retry your saved prompt yet. Update the app, then try again.",
   "errorMessages.runInterrupted": "The agent stopped before finishing.",
   "errorMessages.runFailed": "The agent run failed.",
+  "errorMessages.writeOutcomeUnknown":
+    "I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.",
   "errorMessages.runUnverified":
     "This chat lost track of the agent, which may still be running. Reload to see its progress.",
   "errorMessages.runSignedOut":
@@ -711,9 +775,9 @@ const messages = {
   "errorMessages.malformedRequestAttachment":
     "The model rejected an attached file, so this message was never sent. Remove the attachment and retry — a PDF, a plain-text file, or a JPEG, PNG, GIF, or WebP image is read directly; other formats have to be uploaded and linked instead.",
   "errorMessages.invalidAttachment":
-    "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+    "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "errorMessages.noProviderConnected":
-    "No LLM provider is connected. Open Settings > Agent > AI providers, then use Builder.io (free tier available) or add a provider key.",
+    "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
   "errorMessages.openBuilderSpaceSettings": "Open Builder space settings",
   "errorMessages.providerAuthentication":
     "The model provider rejected the saved API key. Update the key in Settings → Integrations → API keys, then retry.",
@@ -722,6 +786,8 @@ const messages = {
   "errorMessages.providerHtml": "The provider returned an HTML error page.",
   "errorMessages.providerNetwork":
     "The model provider could not be reached. Check your connection and retry.",
+  "errorMessages.emailVerificationRequired":
+    "Verify an eligible email address with the connected AI provider account or space, then retry.",
   "errorMessages.providerRateLimit":
     "The model provider is rate-limiting this chat right now. Wait a moment, then retry.",
   "errorMessages.providerTransientRejection":
@@ -754,6 +820,10 @@ const messages = {
   "history.searching": "Searching...",
   "history.untitledChat": "Chat",
   "history.yesterday": "Yesterday",
+  "history.today": "Today",
+  "commandMenu.systemGroup": "Application",
+  "share.alreadyInvited": "Already invited",
+  "share.notInvitedToPage": "Not invited to page",
   "history.mine": "My chats",
   "history.sharedWithYou": "Shared with you",
   "history.showAll": "Show all",
@@ -1247,8 +1317,8 @@ const messages = {
   "recovery.continueUnavailable":
     "This run can't be continued anymore. Send a message to keep going.",
   "errorMessages.invalidAttachmentNamed":
-    "The model provider rejected {{name}} because its format or size is unsupported. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text, then retry.",
-  "recovery.resendVerificationEmail": "Resend verification email",
+    "The model provider couldn't read {{name}}. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
+  "recovery.resendVerificationEmail": "Resend app account verification email",
   "recovery.sendingVerificationEmail": "Sending...",
   "recovery.verificationEmailRequested":
     "Verification email requested. Check your inbox and spam folder.",
@@ -1270,6 +1340,10 @@ const messages = {
   "recovery.forking": "Forking...",
   "recovery.newChatHint":
     "If retry lands on the same error, start a new chat session and continue from what already changed.",
+  "recovery.peerEndpointBlocked": "Peer connection blocked",
+  "recovery.peerEndpointBlockedHint":
+    "Network policy blocked the peer agent’s configured address. A workspace administrator can review the connection.",
+  "recovery.timeoutHistory": "Timeout history",
   "recovery.backgroundTimeout":
     "The previous background agent run reached its time limit before finishing. The partial work was preserved; continue or retry to pick up from here.",
   "recovery.noProgress":
@@ -1322,6 +1396,8 @@ const messages = {
   "secrets.required": "Required",
   "secrets.searchKeys": "Search keys...",
   "secrets.usePersonalKey": "Use a personal key instead",
+  "secrets.testing": "Testing…",
+  "secrets.cannotCheckAlone": "This key can't be checked on its own",
   "selection.attached": "{{formattedCount}} characters of selection attached",
   "selection.attached_one":
     "{{formattedCount}} character of selection attached",
@@ -1478,6 +1554,7 @@ const messages = {
   "share.public": "Public",
   "share.publicDescription": "Anyone with the link can view",
   "share.remove": "Remove",
+  "share.removeInvitee": "Remove {{email}}",
   "share.role": "Role",
   "share.searching": "Searching...",
   "share.share": "Share",
@@ -1501,6 +1578,10 @@ const messages = {
     "Everyone in {{organization}}, including new members, will be able to open this and see everything in it, including any messages, files, and other content. You can change this later.",
   "share.confirmOrganizationAction": "Share with organization",
   "share.confirmOrganizationSharing": "Sharing...",
+  "share.confirmPublicTitle": "Share with anyone who has the link?",
+  "share.confirmPublicDescription":
+    "Anyone with the link, including people outside your organization, will be able to open this and see everything in it. You can change this later.",
+  "share.confirmPublicAction": "Share publicly",
   "status.resuming": "Resuming",
   "status.stillWorking": "Still working",
   "status.thinking": "Thinking",
@@ -1524,6 +1605,11 @@ const messages = {
   "tool.askingAgent": "Asking {{agent}}...",
   "tool.elapsed": "{{duration}} elapsed",
   "tool.askingAgentFailed": "Error asking {{agent}}",
+  "tool.agentApprovalTitle": "{{agent}} needs your approval",
+  "tool.agentApprovalReview": "Review in {{agent}}",
+  "tool.agentApprovalReturn": "Approve it in {{agent}}, then continue here.",
+  "tool.agentApprovalContinueMessage":
+    "I approved it in {{agent}}. Please continue.",
   "tool.failedWithoutDetails": "No error details are available.",
   "tool.input": "Input",
   "tool.inputWithLabel": "Input - {{label}}",
@@ -1615,6 +1701,32 @@ const messages = {
   "featureFlags.builderCreditReferrals.name": "Builder credit referrals",
   "featureFlags.builderCreditReferrals.description":
     "Show connected Builder workspace referral details in Usage.",
+  "featureFlags.scope.appliesTo": "Applies to",
+  "featureFlags.scope.org": "This organization",
+  "featureFlags.scope.global": "All organizations",
+  "featureFlags.scope.setForOrg": "Set for this organization",
+  "featureFlags.scope.setForGlobal": "Set for all organizations",
+  "featureFlags.scope.overridesGlobal":
+    "Overrides the rule for all organizations",
+  "featureFlags.scope.overridesGlobalTooltip":
+    "This organization's own rule replaces the rule for all organizations, which is: {{audience}}.",
+  "featureFlags.scope.unreadable": "Couldn't be read",
+  "featureFlags.scope.enableForMeOrg": "Adds you to this organization's rule",
+  "featureFlags.scope.enableForMeGlobal":
+    "Adds you to the rule for all organizations",
+  "featureFlags.scope.turnOffOrg": "Turn off for this organization",
+  "featureFlags.scope.turnOffGlobal": "Turn off for all organizations",
+  "featureFlags.scope.turnOffOrgTitle":
+    "Turn off {{name}} for this organization?",
+  "featureFlags.scope.turnOffGlobalTitle":
+    "Turn off {{name}} for all organizations?",
+  "featureFlags.scope.turnOffOrgDescription":
+    "This immediately removes access for everyone in this organization. You can configure a new rollout later.",
+  "featureFlags.scope.turnOffGlobalDescription":
+    "This immediately removes access in every organization that doesn't have its own rule. You can configure a new rollout later.",
+  "featureFlags.scope.summaryOrg": "In this organization: {{audience}}.",
+  "featureFlags.scope.summaryGlobal": "In all organizations: {{audience}}.",
+  "featureFlags.scope.orgKeepsOwnRule": "This organization keeps its own rule.",
   "usage.inviteFriends": "Invite friends",
   "usage.inviteCredits":
     "Earn {{amount}} Builder credits when a friend subscribes.",
@@ -1954,6 +2066,7 @@ const messages = {
     "Storage credentials cleared. New uploads go to Builder.io.",
   "settings.storage.saveFailed": "Could not save file storage.",
   "settings.storage.clearFailed": "Could not clear storage credentials.",
+  "settings.timezoneLoadFailed": "Couldn't load your timezone.",
   "settings.storage.loadFailed": "Could not load file storage settings.",
   "settings.storage.retry": "Retry",
   "settings.storage.unreadable":
@@ -2148,6 +2261,10 @@ const messages = {
   "settingsShell.account.languageAndRegion": "Language and region",
   "settingsShell.account.languageDescription": "Applies on all your devices.",
   "settingsShell.account.appearance": "Appearance",
+  "settingsShell.account.theme": "Theme",
+  "settingsShell.account.themeSystem": "System",
+  "settingsShell.account.themeLight": "Light",
+  "settingsShell.account.themeDark": "Dark",
   "settingsShell.account.themeFamily": "Theme family",
   "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
   "settingsShell.account.themeFamilyOriginal": "Original app colors",
@@ -2174,6 +2291,10 @@ const messages = {
   "settingsShell.account.passwordSaved": "Password updated",
   "settingsShell.account.photoError": "Could not update photo.",
   "settingsShell.account.photoUpdated": "Photo updated",
+  "settingsShell.account.photoRemoved": "Photo removed",
+  "settingsShell.account.removePhoto": "Remove photo",
+  "settingsShell.account.emailDeliveryUnavailable":
+    "Email delivery is not set up here",
   "settingsShell.account.profilePhoto": "Profile photo",
   "settingsShell.account.requestCopyDescription":
     "An administrator verifies your identity and follows up.",
@@ -2244,15 +2365,16 @@ const messages = {
     "Use sample data in this browser for presentations.",
   "settingsShell.appGroup.labsFootnote":
     "These new, unstable features may have bugs.",
+  "settingsShell.appGroup.labsHostDecided":
+    "This one is set for you, so it can't be changed here.",
   "settingsShell.appGroup.labsLoadError": "Couldn't load your labs.",
   "settingsShell.appGroup.labsReadError":
     "Couldn't read this saved choice. Choose On or Off to set it again.",
   "settingsShell.appGroup.labsSaveError": "Couldn't change {{lab}}. Try again.",
+  "settingsShell.appGroup.labsShowAll": "Show all Labs features",
+  "settingsShell.appGroup.labsUseDefault": "Use default",
   "settingsShell.appGroup.mcpAbout":
     "Connect {{app}} to Claude, ChatGPT, Cursor, or any AI app that supports MCP. That app can then work in {{app}} for you. It sees only what you can see.",
-  "settingsShell.appGroup.mcpAppCards": "App cards in chat apps",
-  "settingsShell.appGroup.mcpAppCardsDescription":
-    "Tools show interactive cards, such as an email draft you can edit and send, in chat apps that support MCP Apps, like Claude and ChatGPT. After you change this, reconnect this app in your chat app.",
   "settingsShell.appGroup.mcpFootnote":
     "For tools the agent itself uses, see {{integrations}}.",
   "settingsShell.appGroup.newAutomation": "New automation",
@@ -2781,6 +2903,7 @@ const messages = {
   "settingsShell.openNav": "Open settings menu",
   "settingsShell.page.apiKeys": "API keys",
   "settingsShell.page.appGeneral": "General",
+  "settingsShell.page.approvals": "Approvals",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit log",
   "settingsShell.page.auth": "Authentication",
@@ -2877,6 +3000,77 @@ const messages = {
   "settingsResources.skills.upload": "Upload a skill file",
   "settingsResources.skills.describePlaceholder":
     "A skill that reviews pull requests for security issues",
+  "settingsResources.skills.personalHint": "Only you have these.",
+  "settingsResources.skills.orgHint":
+    "Shared with everyone at {{org}}. Your switches are just for you.",
+  "settingsResources.skills.orgAdminHint":
+    "Shared with everyone at {{org}}. You're an admin, so you choose how each one starts for people.",
+  "settingsResources.skills.dispatchHint":
+    "Dispatch is where your workspace keeps skills that every app shares. Switching one off here only changes {{app}}.",
+  "settingsResources.skills.thisApp": "this app",
+  "settingsResources.skills.forEveryone": "For everyone",
+  "settingsResources.skills.forYou": "For you",
+  "settingsResources.skills.markRecommended": "Recommended",
+  "settingsResources.skills.markRecommendedHint":
+    "On unless someone switches it off.",
+  "settingsResources.skills.markOptional": "Optional",
+  "settingsResources.skills.markOptionalHint":
+    "Off unless someone switches it on.",
+  "settingsResources.skills.markRequired": "Required",
+  "settingsResources.skills.markRequiredHint":
+    "On for everyone. Nobody can switch it off or use their own version.",
+  "settingsResources.skills.recommendedBy": "Recommended by {{org}}",
+  "settingsResources.skills.requiredBy": "Required by {{org}}",
+  "settingsResources.skills.requiredHidesOwn":
+    "Not used: {{org}} requires everyone to use the shared one",
+  "settingsResources.skills.optionalOff":
+    "Optional: off until you switch it on",
+  "settingsResources.skills.optionalOn": "Optional: you switched it on",
+  "settingsResources.skills.switchedOffOn": "You switched it off on {{date}}",
+  "settingsResources.skills.alwaysOn": "Always on",
+  "settingsResources.skills.requiredLockHint":
+    "Required by {{org}}, so it's always on",
+  "settingsResources.skills.dispatchClash":
+    "Dispatch also has a {{name}}. The agent uses this one and skips Dispatch's. Rename one to use both.",
+  "settingsResources.skills.dispatchClashRequired":
+    "Dispatch's {{name}} is Required, so the agent uses it and skips this one. Rename one to use both.",
+  "settingsResources.skills.choicesLoadFailed":
+    "Couldn't load which skills are on for you, so the switches are hidden. Reload the page to try again.",
+  "settingsResources.skills.requireChecking": "Checking who this changes…",
+  "settingsResources.skills.requireCountsFailed":
+    "Couldn't check who this changes.",
+  "settingsResources.skills.requireTitle": "Make {{name}} required?",
+  "settingsResources.skills.makeRequired": "Make required",
+  "settingsResources.skills.switchFailed":
+    "Couldn't save your choice for {{name}}.",
+  "settingsResources.skills.markFailed":
+    "Couldn't change how {{name}} starts for people.",
+  "settingsResources.skills.addForMe": "Add for me",
+  "settingsResources.skills.addForEveryone": "Add for everyone",
+  "settingsResources.skills.offFor_one": "Off for {{off}} of {{count}} person",
+  "settingsResources.skills.offFor_other":
+    "Off for {{off}} of {{count}} people",
+  "settingsResources.skills.onFor_one": "On for {{on}} of {{count}} person",
+  "settingsResources.skills.onFor_other": "On for {{on}} of {{count}} people",
+  "settingsResources.skills.ownVersions_one": "{{count}} has their own version",
+  "settingsResources.skills.ownVersions_other":
+    "{{count}} have their own version",
+  "settingsResources.skills.requireTurnsBackOn_one":
+    "It turns back on for the {{count}} person who switched it off.",
+  "settingsResources.skills.requireTurnsBackOn_other":
+    "It turns back on for the {{count}} people who switched it off.",
+  "settingsResources.skills.requireTurnsOn_one":
+    "It turns on for the {{count}} person who hadn't switched it on.",
+  "settingsResources.skills.requireTurnsOn_other":
+    "It turns on for the {{count}} people who hadn't switched it on.",
+  "settingsResources.skills.requireOwnVersions_one":
+    "The {{count}} person with their own version gets {{org}}'s text instead. Their version is kept, and comes back if you change this later.",
+  "settingsResources.skills.requireOwnVersions_other":
+    "The {{count}} people with their own version get {{org}}'s text instead. Their versions are kept, and come back if you change this later.",
+  "settingsResources.skills.requireOwnVersionsDispatch_one":
+    "The {{count}} person with their own version gets Dispatch's text instead. Their version is kept, and comes back if you change this later.",
+  "settingsResources.skills.requireOwnVersionsDispatch_other":
+    "The {{count}} people with their own version get Dispatch's text instead. Their versions are kept, and come back if you change this later.",
   "settingsResources.files.empty":
     "Add a file to give your agent more context.",
   "settingsResources.files.emptyTitle": "No files yet",
@@ -2939,6 +3133,18 @@ const messages = {
   "settingsInfra.whyImages": "Generates images for slides and designs.",
   "settingsInfra.whyEmbeddings":
     "Improves semantic search. Keyword search still works without it.",
+  "settingsInfra.semanticSearch": "Semantic search",
+  "settingsInfra.semanticSearchOn":
+    "Finds pages by meaning as well as words. Page text and searches go to the Embeddings provider.",
+  "settingsInfra.semanticSearchOff":
+    "Off. Search matches words only, and no page text goes to the Embeddings provider.",
+  "settingsInfra.semanticSearchUnknown":
+    "Couldn't read whether semantic search is on.",
+  "settingsInfra.semanticSearchTurnedOn":
+    "Semantic search is on. Existing pages are indexed in the background.",
+  "settingsInfra.semanticSearchTurnedOff":
+    "Semantic search is off. Stored page vectors were deleted.",
+  "settingsInfra.semanticSearchSaveFailed": "Couldn't change semantic search.",
   "settingsInfra.designSystem": "Design system intelligence",
   "settingsInfra.whyDesignSystem":
     "Keeps generated slides and designs on brand.",
@@ -3114,6 +3320,45 @@ const messages = {
   "settingsModel.chatgptSelectAccount": "ChatGPT account",
   "settingsModel.chatgptUsageLimit":
     "Your ChatGPT plan usage limit has been reached.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "Tag Claude Code and Codex in comments. They run on your own plans, on your computer, through T3 Code.",
+  "settingsModel.t3CodeConnect": "Connect",
+  "settingsModel.t3CodeReadOnly": "Read only",
+  "settingsModel.t3CodeCanStart": "Can start threads",
+  "settingsModel.t3CodeReadOnlyHint":
+    "Read only can't start threads. Reconnect and choose Supervised or higher so your agents can reply.",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code has no Claude Code or Codex signed in.",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 asks you to sign in again on {{date}}.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code ended this sign-in. Reconnect to tag your agents again.",
+  "settingsModel.t3CodeUnreachable":
+    "Can't reach T3 Code. Check that it's running and T3 Connect is on for this computer.",
+  "settingsModel.t3CodeDialogTitle": "Connect T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "Your tags go to T3 Code on your computer. Your Claude Code and Codex sign-ins stay there; this app never sees them.",
+  "settingsModel.t3CodeDialogStep1":
+    "On the computer your agents will run on, open T3 Code's Settings › Sharing & access, choose Use in another app (MCP), then Something else…, and copy the URL.",
+  "settingsModel.t3CodeDialogStep2":
+    "Paste it here. T3 Connect has to be on, so this app can reach your computer.",
+  "settingsModel.t3CodeAddressLabel": "T3 Code MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "Next, T3 Code asks what this app may do. Choose Supervised or higher so your agents can reply.",
+  "settingsModel.t3CodeContinue": "Continue to T3 Code",
+  "settingsModel.t3CodeChecking": "Checking…",
+  "settingsModel.t3CodeAddressHttp":
+    "Use the https address T3 Connect gives you. A plain http address can't finish signing in.",
+  "settingsModel.t3CodeAddressInvalid":
+    "That isn't a web address. Copy it with Copy MCP URL in T3 Code.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "The address should end in /mcp. Copy it with Copy MCP URL in T3 Code.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "Can't reach T3 Code at that address. Turn on T3 Connect for this computer in T3 Code, and use the address Copy MCP URL gives you.",
+  "settingsModel.t3CodeDisconnectTitle": "Disconnect T3 Code?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code and Codex leave your @ menu, and T3 Code is asked to end this sign-in. You can connect again anytime.",
   "settingsModel.checkAgain": "Check again",
   "settingsModel.checkedJustNow": "Checked just now.",
   "settingsModel.checkedOn": "Checked {{date}}.",
@@ -3318,7 +3563,7 @@ const messages = {
   "message.responseFailed": "Response failed",
   "message.waitingForApproval": "Waiting for approval",
   "message.waitingForInput": "Waiting for input",
-  "message.workSummaryFailedCount": "{{summary}}, {{count}} failed",
+  "message.workSummaryFailedCount": "{{summary}}, failed attempts: {{count}}",
   "message.taskStatusPending": "Pending",
   "message.taskStatusRunning": "Running",
   "message.taskStatusCompleted": "Done",
@@ -3355,6 +3600,14 @@ const messages = {
   "guided.other": "Other…",
   "guided.otherDescription": "Tell the agent exactly what you mean.",
   "guided.recommended": "Recommended",
+  "guided.question": "Question",
+  "guided.questionProgress": "{{current}}/{{total}}",
+  "guided.questionProgressLabel": "{{current}} of {{total}}",
+  "guided.ownResponse": "Or write your own response",
+  "guided.next": "Next",
+  "guided.send": "Send",
+  "guided.dismiss": "Dismiss questions",
+  "guided.chooseFiles": "Choose files…",
   "guided.typeAnswer": "Type your answer…",
   "guided.typeCustomAnswer": "Type a custom answer…",
   "guided.dropFiles": "Drag files here or",
@@ -3382,6 +3635,7 @@ const messages = {
   "mcpApps.openInNewTab": "Open in new tab",
   "mcpApps.initFailed": "Failed to initialize MCP App.",
   "mcpApps.readOnly": "This saved MCP App is read-only.",
+  "markdown.opensInNewTab": "(opens in a new tab)",
   "iframeEmbed.blocked": "Embed blocked",
   "iframeEmbed.missingSrc": "Missing source",
   "iframeEmbed.crossOrigin": "Cross-origin URL not allowed",
@@ -3391,7 +3645,13 @@ const messages = {
   "toolCells.showEarlierLines": "Show {{count}} earlier lines",
   "toolCells.showMoreLines": "Show {{count}} more lines",
   "toolCells.partial": "Partial",
+  "toolCells.callPeer": "Call {{agent}}",
+  "toolCells.notRun": "Not run",
   "toolCells.timedOut": "Timed out",
+  "toolCells.exitCode": "Exit code {{code}}",
+  "toolCells.copyOutput": "Copy output",
+  "toolCells.lineAdded": "Added",
+  "toolCells.lineRemoved": "Removed",
   "codeRequired.requestFailed": "Request failed ({{status}})",
   "chatFirst.chats": "Chats",
   "chatFirst.noChats": "No chats yet.",
@@ -3506,6 +3766,7 @@ const messages = {
   "mentions.noCommands": "No commands",
   "mentions.noMatches": "No matches",
   "queue.dragToReorder": "Drag to reorder",
+  "queue.attachedImage": "Attached image",
   "queue.moveUp": "Move up",
   "queue.moveDown": "Move down",
   "queue.movedToPosition": "Moved to position {{position}} of {{count}}",
@@ -3524,9 +3785,9 @@ const messages = {
   "composer.modelDescription.auto": "Uses the default model",
   "composer.modelDescription.claude-opus-5-5":
     "Most capable Claude model for complex work",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Most capable GPT model for complex reasoning",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Most capable Gemini model for complex work",
   "composer.modelDescription.claude-sonnet-5-5":
     "Balanced speed and capability for everyday work",
@@ -3536,7 +3797,7 @@ const messages = {
     "Fastest Claude model for quick tasks",
   "composer.modelDescription.gpt-6-luna":
     "Fast, lower-cost GPT model for everyday tasks",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Fast Gemini model for everyday tasks",
   "composer.modelDescription.gpt-5-4-mini": "Small, low-cost GPT model",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3563,6 +3824,10 @@ const messages = {
   "workSteps.readPagesOther": "Read {{count}} pages",
   "workSteps.fetchedOne": "Fetched 1 URL",
   "workSteps.fetchedOther": "Fetched {{count}} URLs",
+  "workSteps.sourcesOne": "Used 1 source",
+  "workSteps.sourcesOther": "Used {{count}} sources",
+  "workSteps.frameworkFrames": "{{count}} framework frames",
+  "workSteps.copyStackTrace": "Copy stack trace",
   "workSteps.readFilesOne": "Read 1 file",
   "workSteps.readFilesOther": "Read {{count}} files",
   "workSteps.editedOne": "Edited 1 file",
@@ -3580,6 +3845,26 @@ const messages = {
   "workSteps.editing": "Editing files",
   "workSteps.runningCommands": "Running commands",
   "workSteps.runningActions": "Running actions",
+  "workSteps.sourcesUsed": "Used {{sources}}",
+  "workSteps.sourcesSeparator": ", ",
+  "workSteps.sourcesDocumentsOne": "1 page",
+  "workSteps.sourcesDocumentsOther": "{{count}} pages",
+  "workSteps.sourcesWebOne": "1 web page",
+  "workSteps.sourcesWebOther": "{{count}} web pages",
+  "workSteps.sourcesFilesOne": "1 file",
+  "workSteps.sourcesFilesOther": "{{count}} files",
+  "workSteps.sourcesSearchesOne": "1 search",
+  "workSteps.sourcesSearchesOther": "{{count}} searches",
+  "workSteps.sourceRead": "Read",
+  "workSteps.sourceOpened": "Opened",
+  "workSteps.sourceSearched": "Searched",
+  "workSteps.sourceFailedRead": "Couldn't read {{name}}",
+  "workSteps.sourceFailedOpen": "Couldn't open {{name}}",
+  "workSteps.sourceFailedSearch": "Couldn't search for {{name}}",
+  "workSteps.sourceFailedPage": "Couldn't read a page",
+  "workSteps.sourceFailedFile": "Couldn't read a file",
+  "workSteps.sourceFailedWeb": "Couldn't open a web page",
+  "workSteps.sourceFailedSearchAny": "Couldn't search",
   "composer.effortDefaultBadge": "Recommended",
   "queue.itemBusy": "This message sends after this reply.",
   "queue.itemBlocked":
@@ -3651,6 +3936,260 @@ const messages = {
   "settingsShell.account.voiceChatSaveError":
     "Could not save your voice chat settings.",
   "voice.dictation.cancelTranscription": "Cancel transcription",
+  "common.noData": "No data",
+  "common.rowsPerPage": "Rows per page:",
+  "dashboardMode.columnResizePersonal":
+    "Drag to resize for you only. Double-click to reset.",
+  "dashboardMode.columnResizeShared": "Drag to resize for everyone",
+  "sessions.watchReplay": "Watch replay",
+  "sqlDashboard.calloutSeverityCritical": "Critical",
+  "sqlDashboard.calloutSeverityInfo": "Info",
+  "sqlDashboard.calloutSeverityWarning": "Warning",
+  "sqlDashboard.chartPointLimitFirst":
+    "Showing the first {{shown}} of {{total}} points",
+  "sqlDashboard.chartPointLimitLast":
+    "Showing the last {{shown}} of {{total}} points",
+  "sqlDashboard.chartPointLimitNewest":
+    "Showing the newest {{shown}} of {{total}} points",
+  "sqlDashboard.collapseDescription": "Collapse description",
+  "sqlDashboard.columnFormat": "Format",
+  "sqlDashboard.columnFormatCurrency": "Currency",
+  "sqlDashboard.columnFormatDate": "Date",
+  "sqlDashboard.columnFormatDuration": "Duration (seconds)",
+  "sqlDashboard.columnFormatNumber": "Number",
+  "sqlDashboard.columnFormatPercent": "Percent",
+  "sqlDashboard.columnFormatText": "Plain text",
+  "sqlDashboard.columnHide": "Hide column",
+  "sqlDashboard.columnName": "Column name",
+  "sqlDashboard.columnRename": "Rename column",
+  "sqlDashboard.columnResize": "Resize column",
+  "sqlDashboard.columnShow": 'Show "{{name}}"',
+  "sqlDashboard.columnShowHidden": "Show hidden columns",
+  "sqlDashboard.drilldownChartPoints": "Chart points",
+  "sqlDashboard.drilldownNextPage": "Next page of chart points",
+  "sqlDashboard.drilldownPageRange": "Showing {{start}}–{{end}} of {{total}}",
+  "sqlDashboard.drilldownPreviousPage": "Previous page of chart points",
+  "sqlDashboard.expandDescription": "Expand description",
+  "sqlDashboard.filterSeries": "Filter",
+  "sqlDashboard.funnelCompleted": "Completed",
+  "sqlDashboard.funnelLeft": "Left the app",
+  "sqlDashboard.funnelLeftHere": "Left the app here",
+  "sqlDashboard.funnelMovedOn": "Moved on without either",
+  "sqlDashboard.funnelOptional": "Optional",
+  "sqlDashboard.funnelShown": "{{count}} shown",
+  "sqlDashboard.funnelShownLabel": "Shown",
+  "sqlDashboard.funnelSkipped": "Skipped",
+  "sqlDashboard.hide": "Hide",
+  "sqlDashboard.metricComparisonBetter": "{{comparison}} (better)",
+  "sqlDashboard.metricComparisonDown":
+    "Down {{change}} from {{previous}}, {{period}}",
+  "sqlDashboard.metricComparisonFlat":
+    "No change from {{previous}}, {{period}}",
+  "sqlDashboard.metricComparisonNoChange": "No change",
+  "sqlDashboard.metricComparisonPoints": "{{value}} pts",
+  "sqlDashboard.metricComparisonPreviousPeriod": "the period before",
+  "sqlDashboard.metricComparisonUp":
+    "Up {{change}} from {{previous}}, {{period}}",
+  "sqlDashboard.metricComparisonVs": "vs {{period}}",
+  "sqlDashboard.metricComparisonWorse": "{{comparison}} (worse)",
+  "sqlDashboard.multiColumnSortHelp":
+    "Click to sort. Shift-click to add another sort.",
+  "sqlDashboard.noXValue": "No value",
+  "filters.filter": "Filter",
+  "filters.toolbar": "Filters",
+  "filters.clear": "Clear",
+  "filters.done": "Done",
+  "filters.back": "Back",
+  "filters.apply": "Apply",
+  "filters.copyLink": "Copy link",
+  "filters.linkCopied": "Link copied",
+  "filters.copyFailed": "Couldn't copy the link",
+  "filters.activeRules": "Rules in use: {{number}}",
+  "filters.matchSentence": "Show {{items}} that match {{mode}} of these rules",
+  "filters.modeAll": "all",
+  "filters.modeAny": "any",
+  "filters.and": "and",
+  "filters.or": "or",
+  "filters.modeAllDescription": "Every rule has to match (AND)",
+  "filters.modeAnyDescription": "One matching rule is enough (OR)",
+  "filters.switchMode": "Change how rules combine",
+  "filters.groupSentence": "Match {{mode}} of these rules:",
+  "filters.addRule": "Add rule",
+  "filters.addGroup": "Add group",
+  "filters.removeRule": "Remove rule",
+  "filters.removeGroup": "Remove group",
+  "filters.removeChip": "Remove {{label}}",
+  "filters.groupChip": "({{rules}})",
+  "filters.noRules": "No rules yet. Add one to narrow the list.",
+  "filters.fieldValue": "{{field}}: {{value}}",
+  "filters.quoted": "“{{value}}”",
+  "filters.chipNot": "not {{value}}",
+  "filters.chipOperator": "{{operator}} {{value}}",
+  "filters.chooseValue": "Choose a value",
+  "filters.pickField": "Choose a field",
+  "filters.searchFieldsAndValues": "Search fields and values…",
+  "filters.search": "Search…",
+  "filters.fields": "Fields",
+  "filters.values": "Values",
+  "filters.noFieldMatch": "Nothing matches “{{query}}”.",
+  "filters.noValueMatch":
+    "Nothing called “{{query}}”. Filters only use values that already exist.",
+  "filters.noValueMatchNoun":
+    "No {{noun}} called “{{query}}”. Filters only use {{nouns}} that already exist.",
+  "filters.noOptions": "Nothing to choose from yet.",
+  "filters.nobody": "Nobody",
+  "filters.yes": "Yes",
+  "filters.no": "No",
+  "filters.typeValue": "Type a value",
+  "filters.enterNumber": "Enter a number",
+  "filters.exactDate": "Exact date",
+  "filters.relativeRange": "Relative range",
+  "filters.startDate": "Start date",
+  "filters.endDate": "End date",
+  "filters.dateBetween": "{{start}} – {{end}}",
+  "filters.dateTimeFormat": "YYYY-MM-DD or YYYY-MM-DD HH:MM",
+  "filters.op.is": "is",
+  "filters.op.isNot": "is not",
+  "filters.op.isAnyOf": "is any of",
+  "filters.op.isNoneOf": "is none of",
+  "filters.op.isEmpty": "is empty",
+  "filters.op.isNotEmpty": "is not empty",
+  "filters.op.hasAnyOf": "has any of",
+  "filters.op.hasNoneOf": "has none of",
+  "filters.op.hasNone": "has none",
+  "filters.op.hasSome": "has some",
+  "filters.op.contains": "contains",
+  "filters.op.doesNotContain": "does not contain",
+  "filters.op.startsWith": "starts with",
+  "filters.op.endsWith": "ends with",
+  "filters.op.isOn": "is on",
+  "filters.op.isNotOn": "is not on",
+  "filters.op.isBefore": "is before",
+  "filters.op.isAfter": "is after",
+  "filters.op.isOnOrBefore": "is on or before",
+  "filters.op.isOnOrAfter": "is on or after",
+  "filters.op.isWithin": "is within",
+  "filters.op.isBetween": "is between",
+  "filters.op.isMoreThan": "is more than",
+  "filters.op.isLessThan": "is less than",
+  "filters.op.isAtLeast": "is at least",
+  "filters.op.isAtMost": "is at most",
+  "filters.date.today": "Today",
+  "filters.date.yesterday": "Yesterday",
+  "filters.date.tomorrow": "Tomorrow",
+  "filters.date.this.day": "Today",
+  "filters.date.this.week": "This week",
+  "filters.date.this.month": "This month",
+  "filters.date.this.year": "This year",
+  "filters.date.past": "Past {{duration}}",
+  "filters.date.next": "Next {{duration}}",
+  "filters.date.direction.past": "Past",
+  "filters.date.direction.next": "Next",
+  "filters.views.notSaved": "Not saved",
+  "filters.views.save": "Save",
+  "filters.views.saveForMe": "Save for me",
+  "filters.views.saveForEveryone": "Save for everyone",
+  "filters.views.onlyYou": "Only you see this view.",
+  "filters.views.everyoneSees": "Everyone in the workspace sees this view.",
+  "filters.views.update": "Update",
+  "filters.views.updateNamed": "Update “{{name}}”",
+  "filters.views.shareWithEveryone": "Share with everyone",
+  "filters.views.rename": "Rename",
+  "filters.views.delete": "Delete",
+  "filters.views.deleteConfirm": "Delete “{{name}}”? This can't be undone.",
+  "filters.views.cancel": "Cancel",
+  "filters.views.name": "Name",
+  "filters.views.nameTaken": "A view called “{{name}}” already exists.",
+  "filters.views.nameRequired": "Give the view a name.",
+  "filters.views.byAuthor": "by {{name}}",
+  "filters.views.yours": "Your views",
+  "filters.views.team": "Shared with everyone",
+  "filters.views.menu": "Options for {{name}}",
+  "filters.menu.title": "Filter",
+  "filters.menu.where": "Where",
+  "filters.menu.either": "either",
+  "filters.menu.both": "both",
+  "filters.menu.allOf": "all of",
+  "filters.menu.wholeGroup": "for the whole group",
+  "filters.menu.everyLine": "for every line",
+  "filters.menu.joinLabel": "“{{word}}” before {{line}}. Change",
+  "filters.menu.theGroup": "the group",
+  "filters.menu.nowWord": "Now “{{word}}”",
+  "filters.menu.nowWordWhole": "Now “{{word}}” {{scope}}",
+  "filters.menu.boxEither": "Group: either is enough",
+  "filters.menu.boxAll": "Group: every line must be true",
+  "filters.menu.addFilter": "Add filter",
+  "filters.menu.addGroup": "Add group",
+  "filters.menu.addToGroup": "Add to group",
+  "filters.menu.already": "{{field}} is already a filter",
+  "filters.menu.closeLine": "Close this filter",
+  "filters.menu.removeLine": "Remove filter: {{line}}",
+  "filters.menu.removed": "Removed {{line}}",
+  "filters.menu.cleared": "Filters cleared",
+  "filters.menu.moreFor": "More for {{line}}",
+  "filters.menu.moreForGroup": "More for this group",
+  "filters.menu.turnIntoGroup": "Turn into group",
+  "filters.menu.groupWith": "Group {{line}} with",
+  "filters.menu.takeOut": "Take out of group",
+  "filters.menu.takenOut": "Taken out of the group",
+  "filters.menu.ungroup": "Ungroup",
+  "filters.menu.ungrouped": "Ungrouped",
+  "filters.menu.removeGroup": "Remove group",
+  "filters.menu.duplicated": "Duplicated",
+  "filters.menu.dragHandle": "Drag {{line}}",
+  "filters.menu.dragStart": "Picked up {{line}}",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "before {{line}}",
+  "filters.menu.dragEndOfList": "at the end",
+  "filters.menu.dragEndOfGroup": "at the end of the group",
+  "filters.menu.dragEnd": "Dropped {{line}}",
+  "filters.menu.dragCancel": "Put {{line}} back",
+  "filters.menu.cantMoveThere":
+    "Groups go two deep at most, so it can't go there",
+  "filters.menu.clear": "Clear filters",
+  "filters.menu.remove": "Remove",
+  "filters.menu.duplicate": "Duplicate",
+  "filters.menu.none": "No filters.",
+  "settingsShell.appGroup.connectToYourAgent": "Connect to your agent",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Show a one-click prompt to open and drive this app from Claude, ChatGPT, Codex, Cursor, or CLI agents.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Revoke",
+  "settingsShell.appGroup.googleBrokerAccount": "Choose Google account",
+  "settingsShell.appGroup.googleBrokerAllow": "Allow listing IDs",
+  "settingsShell.appGroup.googleBroker": "Cross-app Google access",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Allow approved apps to use Google services through Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect": "Connect Google once",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Connecting Gmail or Calendar asks for both together, so the same Google account works in Mail and Calendar without a second sign-in.",
+  "googleServices.ready": "Ready",
+  "googleServices.allow": "Allow",
+  "googleServices.reconnect": "Reconnect",
+  "googleServices.retry": "Retry",
+  "googleServices.loadFailed": "Couldn't check Google access.",
+  "connectAgent.pillLabel": "Connect all your agents",
+  "connectAgent.copiedLabel": "Copied prompt",
+  "connectAgent.copyFailed": "Could not copy prompt",
+  "connectAgent.menuItem": "Connect to your agent",
+  "connectAgent.copiedToast":
+    "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
+  "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
+  "approvalsTab.askBeforeRowChanges": "Ask before agents change rows",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Agents ask you before they change rows in a collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "No approvals is on, so agents don't ask.",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Mark all read",
+  "notifications.empty": "No notifications yet.",
+  "notifications.browserPrompt": "Get a system popup for new notifications.",
+  "notifications.enableBrowser": "Enable",
+  "notifications.dismiss": "Dismiss notification",
+  "notifications.unread_one": "{{count}} unread",
+  "notifications.unread_other": "{{count}} unread",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warning",
+  "notifications.severity.critical": "Critical",
 } as const;
 
 export default messages;

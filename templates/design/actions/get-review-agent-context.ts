@@ -15,6 +15,10 @@ import { readLiveSourceFile } from "../server/source-workspace.js";
 import { resolveCodeLayerTarget } from "../shared/code-layer.js";
 import { REVIEW_AGENT_LIMITS } from "../shared/review-agent.js";
 import { parseReviewAnchor } from "../shared/review-anchor.js";
+import {
+  reviewNodeReference,
+  type ReviewNodeStatus,
+} from "../shared/review-node-reference.js";
 
 const ANCHOR_HTML_CHARS = 6_000;
 
@@ -159,6 +163,20 @@ export default defineAction({
       })
       .nullable(),
     anchorNode: anchorNodeSchema,
+    target: z
+      .object({
+        targetNodeId: z.string().nullable(),
+        nodeName: z.string().nullable(),
+        nodeType: z.string().nullable(),
+        screenId: z.string().nullable(),
+        lastKnownPoint: z
+          .object({ xPct: z.number(), yPct: z.number() })
+          .nullable(),
+        nodeStatus: z.enum(["present", "missing", "unknown"]),
+      })
+      .describe(
+        "The canvas object this thread is attached to. Act on it by passing targetNodeId to the edit actions; missing means the node was deleted.",
+      ),
     thread: z.object({
       comments: z.array(
         z.object({
@@ -188,6 +206,18 @@ export default defineAction({
       reviewAgentScreenFacts(design, row.screenId),
     ]);
     const anchor = parseReviewAnchor(root.anchor);
+    const anchorNode = await readAnchorNode(
+      row.designId,
+      row.screenId,
+      anchor,
+      facts,
+    );
+    const nodeStatus: ReviewNodeStatus =
+      anchorNode.status === "found"
+        ? "present"
+        : anchorNode.status === "not_found"
+          ? "missing"
+          : "unknown";
     const bounded = boundedComments(comments, root.id);
     return {
       request: {
@@ -212,12 +242,8 @@ export default defineAction({
               ...(anchor.selector ? { selector: anchor.selector } : {}),
             }
           : null,
-      anchorNode: await readAnchorNode(
-        row.designId,
-        row.screenId,
-        anchor,
-        facts,
-      ),
+      anchorNode,
+      target: reviewNodeReference(root, nodeStatus),
       thread: {
         comments: bounded.comments.map((comment) => ({
           id: comment.id,

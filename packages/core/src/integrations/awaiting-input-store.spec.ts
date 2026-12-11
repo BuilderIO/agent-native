@@ -30,6 +30,7 @@ async function executePglite(
 const db = { execute: vi.fn(executePglite) };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => db,
   isProductionServerlessFunctionRuntime: () => false,
 }));
@@ -37,7 +38,7 @@ vi.mock("../db/client.js", () => ({
 const awaitingInputs = await import("./awaiting-input-store.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 });
 
 beforeEach(async () => {

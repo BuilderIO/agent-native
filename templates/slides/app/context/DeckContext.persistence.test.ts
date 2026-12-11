@@ -7043,6 +7043,38 @@ describe("DeckContext deck creation persistence", () => {
     expect(result.current.getDeck(created.id)).toBeUndefined();
   });
 
+  it("undoes a deck title typed across pauses in one step", async () => {
+    const deckId = "title-undo-pause-deck";
+    window.history.pushState({}, "", `/deck/${deckId}`);
+    const { setAccessibleDeck } = setupFetch();
+    const { result } = renderHook(() => useDecks(), { wrapper });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    setAccessibleDeck({
+      id: deckId,
+      title: "Original",
+      createdAt: "2026-05-12T00:00:00.000Z",
+      updatedAt: "2026-05-12T00:00:00.000Z",
+      slides: [],
+    });
+    await act(async () => {
+      await result.current.reloadDecks();
+    });
+
+    const now = vi.spyOn(Date, "now");
+    const base = Date.now();
+    now.mockReturnValue(base);
+    act(() => result.current.updateDeck(deckId, { title: "Ne" }));
+    now.mockReturnValue(base + 2000);
+    act(() => result.current.updateDeck(deckId, { title: "New tit" }));
+    now.mockReturnValue(base + 4000);
+    act(() => result.current.updateDeck(deckId, { title: "New title" }));
+    now.mockRestore();
+
+    act(() => result.current.undo(deckId));
+
+    expect(result.current.getDeck(deckId)?.title).toBe("Original");
+  });
+
   it("applies consecutive undo calls against the latest local deck state", async () => {
     const deckId = "consecutive-undo-latest-deck";
     window.history.pushState({}, "", `/deck/${deckId}`);

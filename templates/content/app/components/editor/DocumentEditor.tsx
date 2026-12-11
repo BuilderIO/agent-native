@@ -1,4 +1,5 @@
 import { generateTabId } from "@agent-native/core/client/agent-chat";
+import { trackEvent } from "@agent-native/core/client/analytics";
 import { readClientAppState } from "@agent-native/core/client/application-state";
 import {
   isReconcileLeadClient,
@@ -26,6 +27,7 @@ import {
   useCreateResourceSuggestionProposal,
   useDecideResourceSuggestion,
   useDecideResourceSuggestionProposal,
+  useReopenResourceSuggestion,
   useResourceSuggestions,
   useUpdateResourceSuggestion,
 } from "@agent-native/core/client/review";
@@ -36,12 +38,15 @@ import type {
 import { normalizeDocumentTitle } from "@agent-native/core/shared";
 import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
+import type { TiptapComposerHandle } from "@agent-native/toolkit/composer";
 import type {
   ContentNavigationPathEntry,
   Document,
   DocumentProperty,
   DocumentSyncStatus,
 } from "@shared/api";
+import type { EditorBlockIds } from "@shared/block-identity-ids";
+import { readBlockLink, withoutBlockLink } from "@shared/block-link";
 import { suggestionBlocksFieldId } from "@shared/blocks-field-suggestions";
 import type { CommentAiRequest } from "@shared/comment-ai";
 import { commentPropertyTarget } from "@shared/comment-property-target";
@@ -55,9 +60,12 @@ import {
   LIVE_BODY_BACKFILL_FLAG,
   LIVE_BODY_SHADOW_FLAG,
 } from "@shared/feature-flags";
+import { isLocalSourceDirectoryId } from "@shared/local-source-directory";
 import { canonicalizeNfm, docToNfm } from "@shared/nfm";
+import { sameSourceMarkdown } from "@shared/source-markdown";
 import {
   joinRewrittenParagraphs,
+  listNumberDifferences,
   markdownSuggestionOperations,
 } from "@shared/suggestion-diff";
 import {
@@ -65,7 +73,7 @@ import {
   suggestionMarkedSourceRanges,
 } from "@shared/suggestion-formatting";
 import { resolveMarkdownSuggestionRange } from "@shared/suggestion-rebase";
-import { IconDatabase, IconLoader2, IconX } from "@tabler/icons-react";
+import { IconDatabase, IconLoader2 } from "@tabler/icons-react";
 import { IconLock } from "@tabler/icons-react";
 import {
   hashKey,
@@ -96,30 +104,34 @@ import {
   contentBlockRegistry,
   createContentBlockRenderContext,
 } from "@/blocks/contentBlockRegistry";
+import { FormPageProvider } from "@/components/editor/form-canvas/FormPageProvider";
+import { useAgentPanelSlot } from "@/components/layout/agent-panel-host";
 import {
   type ContentCommentSurfaces,
+  type ContentPanelLayout,
   resolveCommentSurfaces,
+  resolveContentPanel,
   sameContentCommentSurfaces,
+  sameContentPanelLayout,
 } from "@/components/layout/content-layout";
 import { useSidebarTrigger } from "@/components/layout/sidebar-trigger";
-import {
-  useContentLayout,
-  useContentUtilityRail,
-} from "@/components/layout/use-content-layout";
+import { useContentLayout } from "@/components/layout/use-content-layout";
 import { QueryErrorState } from "@/components/QueryErrorState";
+import {
+  remainingPageAfterDelete,
+  stillOnPageOpenedForDelete,
+} from "@/components/sidebar/document-sidebar-actions";
 import {
   createContentSpaceSelectionQueue,
   SELECTED_CONTENT_SPACE_STORAGE_KEY,
   selectContentSpace,
 } from "@/components/sidebar/select-content-space";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { flushDocumentPropertyWrites } from "@/hooks/document-property-persistence";
+import {
+  documentPropertyUndo,
+  documentPropertyUndoKey,
+} from "@/hooks/document-property-undo";
 import { useComments, type CommentThread } from "@/hooks/use-comments";
 import {
   useContentDatabaseRowView,
@@ -167,6 +179,8 @@ import {
   refreshLandingTitleHintCache,
 } from "@/hooks/use-optimistic-document-title";
 import { usePageTabTitle } from "@/hooks/use-page-tab-title";
+import { usePendingTrash } from "@/hooks/use-pending-trash";
+import { workspaceReferenceErrorMessage } from "@/lib/content-action-errors";
 import { rememberContentLandingDocument } from "@/lib/content-landing";
 import { withContentSaveOrigin } from "@/lib/content-save-telemetry";
 import type { DesktopContentFileRevision } from "@/lib/desktop-content-files";
@@ -174,6 +188,10 @@ import { documentContentHash } from "@/lib/document-content-hash";
 import { registerDocumentHistoryRestoreController } from "@/lib/document-history-restore-controller";
 import { documentReadFailure } from "@/lib/document-read-failures";
 import { rememberLandingTitleHint } from "@/lib/document-title-hint";
+import {
+  cachedFilesRootDocumentIds,
+  cachedFilesSiblingDocumentIds,
+} from "@/lib/files-navigation";
 import { filesRootHintScope } from "@/lib/files-root-hint";
 import { rememberLastLocationHint } from "@/lib/last-location-hint";
 import {
@@ -244,6 +262,7 @@ import {
   commentThreadAt,
   commentThreadHoverHandlers,
   commentThreadMarkSelector,
+  commentThreadQuote,
   type CommentBlockTarget,
 } from "./comment-block-anchors";
 import {
@@ -261,6 +280,7 @@ import { ContentImportDialog } from "./ContentImportDialog";
 import { convergedContentNeedsSave } from "./converged-remote-save";
 import { creationSaveBarrierIsSettled } from "./creation-save-barrier";
 import { prepareInitialCreationSave } from "./creation-save-baseline";
+import { BuilderArticleRowAutosaveRunner } from "./database-sources/BuilderArticleAutosave";
 import type { DatabaseExportContext } from "./database/DatabaseExportDialog";
 import {
   type DatabaseRowView,
@@ -271,19 +291,27 @@ import {
   type DatabaseItemPreviewRow,
 } from "./DatabaseItemPreviewPlaceholder";
 import { directoryWidgetEditability } from "./directory-widget-editability";
-import { isPageCommentThread } from "./discussion-panel";
+import {
+  DiscussionPeekBar,
+  discussionPeekThread,
+  isPageCommentThread,
+  pageCommentMarks,
+  pulseShownSubject,
+} from "./discussion-panel";
 import {
   displacedTypingMarkdown,
   keepDisplacedTyping,
 } from "./displaced-typing";
 import { shouldUseLiveDocumentCollaboration } from "./document-collaboration";
 import {
+  DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
   DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
   DOCUMENT_EDITOR_DATABASE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_TITLE_CLASS_NAME,
   documentEditorBodyClassName,
   documentEditorDatabaseRegionClassName,
+  documentEditorIconRowClassName,
   documentEditorTitleRegionClassName,
   type DocumentEditorIconRow,
 } from "./document-editor-layout";
@@ -294,6 +322,17 @@ import {
 } from "./document-flush-participant";
 import { createHistorySession } from "./document-history-session";
 import {
+  type DocumentPagePanelTab,
+  keepFocusInPagePanel,
+  pagePanelEscapeCloses,
+  returnFocusFromPagePanel,
+  sendPagePanelAgentCommand,
+  useAgentPanelState,
+  usePagePanelEscape,
+  usePagePanelMotion,
+  usePagePanelShortcuts,
+} from "./document-page-panel-state";
+import {
   saveDocumentWithRebase,
   type DocumentContentBase,
 } from "./document-save-rebase";
@@ -302,10 +341,12 @@ import {
   pendingSaveRetrySnapshot,
 } from "./document-save-retry";
 import { DocumentAccessScreen } from "./DocumentAccessScreen";
+import { BacklinkCount } from "./DocumentBacklinks";
 import { DocumentBlockFields } from "./DocumentBlockFields";
 import { DocumentDatabase } from "./DocumentDatabase";
 import { DocumentEditorSkeleton } from "./DocumentEditorSkeleton";
 import { DocumentInfoPanel } from "./DocumentInfoPanel";
+import { DocumentPagePanel } from "./DocumentPagePanel";
 import { DocumentProperties } from "./DocumentProperties";
 import { DocumentReconcileRecovery } from "./DocumentReconcileRecovery";
 import {
@@ -325,7 +366,18 @@ import {
   localSourceRevisionForSave,
   type PendingLocalSourceWrite,
 } from "./local-source-write-state";
+import { NewPageStartingPoints } from "./NewPageStartingPoints";
 import { NotionConflictBanner } from "./NotionConflictBanner";
+import {
+  PageChecksProvider,
+  usePageChecks,
+} from "./page-checks/page-checks-context";
+import { PageCheckDialog } from "./page-checks/PageCheckDialog";
+import {
+  PageChecksPill,
+  pageChecksToLookAt,
+  PageChecksSection,
+} from "./page-checks/PageChecksSection";
 import {
   clearPageDraftJournalGeneration,
   listPageDraftJournal,
@@ -347,10 +399,12 @@ import {
   trackPendingDocumentPersistence,
   type DocumentPersistenceFailure,
 } from "./pending-document-persistence";
+import { usePreviewControls } from "./preview-controls";
 import {
   bodyCommentThreads,
   openThreadsByProperty,
   PropertyCommentsContext,
+  revealPendingComment,
   threadPropertyId,
   type PropertyCommentsValue,
 } from "./property-comments";
@@ -367,6 +421,7 @@ import {
   useSuggestionDecisionView,
   type QueuedSuggestionDecision,
 } from "./suggestion-decision-queue";
+import { scrollSuggestionIntoPageView } from "./suggestion-page-view";
 import {
   createSuggestionAutosave,
   markSuggestionAutosaveSaved,
@@ -399,6 +454,8 @@ import {
 import { suggestedEditorIsolation } from "./suggestions/editor-isolation";
 import { useRememberedEditorMode } from "./suggestions/editor-mode-memory";
 import {
+  carryOwnSuggestions,
+  laterPage,
   readPageOnLiveCopyChange,
   suggestionPageFollow,
 } from "./suggestions/follow-page";
@@ -416,6 +473,18 @@ import {
   type SuggestionPresentationTransitions,
 } from "./suggestions/presentation-rebase";
 import {
+  acceptedPieces,
+  forgetAccept,
+  rememberAccept,
+  reopenFailureIsFinal,
+  settleAccept,
+  undoAfterAccept,
+  type UndoableAccept,
+  type UndoAfterAccept,
+} from "./suggestions/undo-accept";
+import { SyncedPageBanner } from "./SyncedPageBanner";
+import { T3AgentRequestSync } from "./T3AgentRequestSync";
+import {
   refreshedProposalMembers,
   reviewedAsOne,
   reviewedInThread,
@@ -431,6 +500,7 @@ import {
   type DocumentReconcileRecoveryState,
   type ReconcileRecoveryDraft,
   type ReconcileSaveBase,
+  type UnsentReconcileSave,
 } from "./useDocumentReconcileRecovery";
 import {
   canProjectAcceptedSuggestion,
@@ -444,8 +514,10 @@ import type {
   VisualEditorHistoryState,
   VisualEditorPersistenceController,
   VisualEditorSelectionController,
+  VisualEditorExternalContent,
   VisualEditorSelectionSnapshot,
   VisualEditorSuggestionPlacements,
+  VisualEditorTextSelection,
 } from "./VisualEditor";
 import { WidgetVisualEditorBoundary } from "./WidgetLoadDiagnostic";
 
@@ -486,8 +558,9 @@ export function observeAcceptedCanonicalSettlement(args: {
 
 export function shouldResumeSelectedSuggestionFromPageActions(
   capturedSelection: VisualEditorSelectionSnapshot | null,
+  fromSelectionToolbar = false,
 ) {
-  return capturedSelection == null;
+  return capturedSelection == null && !fromSelectionToolbar;
 }
 
 export function restoreCapturedEditorSelection(
@@ -510,7 +583,10 @@ const TAB_ID = generateTabId();
 export function applyHistoryToDocumentBody(
   hasDatabase: boolean,
   controller: VisualEditorHistoryController | null,
-  restored: Pick<Document, "content" | "updatedAt" | "revision">,
+  restored: Pick<
+    Document,
+    "content" | "updatedAt" | "revision" | "collabContentRevision"
+  >,
 ) {
   if (hasDatabase) return true;
   return (
@@ -518,6 +594,9 @@ export function applyHistoryToDocumentBody(
       content: restored.content,
       contentUpdatedAt: restored.updatedAt,
       contentRevision: restored.revision ?? null,
+      ...(restored.collabContentRevision !== undefined
+        ? { collabContentRevision: restored.collabContentRevision }
+        : {}),
     }) ?? false
   );
 }
@@ -550,14 +629,16 @@ export interface PageEditorSession {
 
 /**
  * Opens the Page with its Comments showing: one thread when `threadId` is
- * set, a new comment on the Property `propertyId` names, otherwise the list.
- * A new `key` asks again.
+ * set, a new comment on the Property `propertyId` names, a new comment on the
+ * whole Page when `pageComment` is set, otherwise the list. A new `key` asks
+ * again.
  */
 export interface PageCommentIntent {
   key: number;
   documentId: string;
   threadId?: string | null;
   propertyId?: string;
+  pageComment?: true;
 }
 
 export interface PageEditorSurfaceProps extends DocumentEditorProps {
@@ -985,21 +1066,34 @@ export function documentEditorSuggestionPresentations(args: {
     };
     const beforeMarkdown = (operation.before as { markdown: string }).markdown;
     const operationAnchor = operation.anchor as { from: number; to: number };
+    const shownText = args.currentMarkdown.slice(
+      suggestion.anchor.from,
+      suggestion.anchor.to,
+    );
+    const renumbered =
+      shownText !== after.changedText &&
+      listNumberDifferences(after.changedText, shownText) !== null;
     draftPresentations.push({
       id: suggestion.id,
       kind: operation.kind as VisualEditorSuggestion["kind"],
       beforeText: before.changedText,
-      afterText: after.changedText,
+      afterText: renumbered ? shownText : after.changedText,
       beforePresentation: {
         source: beforeMarkdown,
         from: operationAnchor.from,
         to: operationAnchor.to,
       },
-      afterPresentation: {
-        source: after.markdown,
-        from: operationAnchor.from,
-        to: operationAnchor.from + after.changedText.length,
-      },
+      afterPresentation: renumbered
+        ? {
+            source: args.currentMarkdown,
+            from: suggestion.anchor.from,
+            to: suggestion.anchor.to,
+          }
+        : {
+            source: after.markdown,
+            from: operationAnchor.from,
+            to: operationAnchor.from + after.changedText.length,
+          },
       anchor: suggestion.anchor,
       presentation: "draft",
     });
@@ -1143,6 +1237,87 @@ export function queuedAcceptedPresentations(
             settlementReadbackContent: null,
           }));
         }),
+  );
+}
+
+export type ReopenedSuggestions = {
+  ids: readonly string[];
+  pageWhenUndoFinished: string | null;
+};
+
+export function reopenedSuggestionPresentations(
+  presentations: VisualEditorSuggestion[],
+  suggestions: readonly Pick<
+    ResourceSuggestion,
+    "id" | "status" | "operations"
+  >[],
+  reopened: ReopenedSuggestions | null,
+  page: string,
+): VisualEditorSuggestion[] {
+  if (
+    !reopened ||
+    (reopened.pageWhenUndoFinished !== null &&
+      reopened.pageWhenUndoFinished !== page)
+  )
+    return presentations;
+  const placed = new Set(presentations.map((presentation) => presentation.id));
+  const drawn = suggestions.flatMap((suggestion) => {
+    if (!reopened.ids.includes(suggestion.id) || placed.has(suggestion.id))
+      return [];
+    const before = suggestion.operations[0]?.before as
+      | { markdown?: unknown }
+      | undefined;
+    return typeof before?.markdown === "string"
+      ? suggestionPresentations(suggestion, before.markdown)
+      : [];
+  });
+  return drawn.length ? [...presentations, ...drawn] : presentations;
+}
+
+export function reopenedSuggestionsAtUndoStart(
+  current: ReopenedSuggestions | null,
+  page: string,
+): ReopenedSuggestions {
+  return {
+    ids: current?.pageWhenUndoFinished === page ? current.ids : [],
+    pageWhenUndoFinished: null,
+  };
+}
+
+export function reopenedSuggestionsAwaitingHighlight(
+  reopened: ReopenedSuggestions | null,
+  anchoredIds: readonly string[] | null,
+): ReadonlySet<string> {
+  return new Set(
+    reopened && reopened.pageWhenUndoFinished === null
+      ? reopened.ids.filter((id) => !anchoredIds?.includes(id))
+      : [],
+  );
+}
+
+export function suggestionsAsAcceptedUntilDrawn(
+  suggestions: ResourceSuggestion[],
+  awaitingHighlight: ReadonlySet<string>,
+): ResourceSuggestion[] {
+  if (awaitingHighlight.size === 0) return suggestions;
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      awaitingHighlight.has(suggestion.id) && suggestion.status === "pending"
+        ? { ...suggestion, status: "accepted" }
+        : suggestion,
+  );
+}
+
+export function suggestionsWithPieceReopening(
+  suggestions: ResourceSuggestion[],
+  reopeningId: string | null,
+): ResourceSuggestion[] {
+  if (reopeningId === null) return suggestions;
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      suggestion.id === reopeningId && suggestion.status === "accepted"
+        ? { ...suggestion, status: "pending" }
+        : suggestion,
   );
 }
 
@@ -1295,16 +1470,99 @@ export function metadataUpdatesWithPendingTitle<
   return { ...updates, title: currentTitle };
 }
 
+// Typing writes each unsaved title into the cached page, and it stays there
+// until a save carrying it answers. A cached title this editor wrote is no sign
+// the server has it, however new the cached page is: a save of any other field
+// moves its updatedAt too.
 export function titleMatchConfirmsSave(args: {
   serverTitle: string;
   localTitle: string;
   lastSavedTitle: string;
   pendingTitle: string | null;
+  unansweredTitle: string | null;
 }) {
   if (args.serverTitle !== args.localTitle) return false;
-  return !(
-    args.pendingTitle === args.localTitle &&
-    args.localTitle !== args.lastSavedTitle
+  if (args.localTitle === args.lastSavedTitle) return true;
+  return (
+    args.pendingTitle !== args.localTitle &&
+    args.unansweredTitle !== args.localTitle
+  );
+}
+
+export function shouldAdoptServerTitle(args: {
+  serverTitle: string;
+  localTitle: string;
+  lastSavedTitle: string;
+  serverIsNewer: boolean;
+  titleFocused: boolean;
+  unansweredTitle: string | null;
+}) {
+  if (args.localTitle === args.lastSavedTitle) return true;
+  return (
+    args.serverIsNewer &&
+    !args.titleFocused &&
+    args.serverTitle !== args.unansweredTitle
+  );
+}
+
+// Each typed title gets its own mark, so a save can tell the title it carried
+// from the same text typed again after it was sent.
+export type UnansweredTitle = { readonly title: string };
+
+// A save settles the typed title it was sent with (`sent`) when the server
+// accepts it or the request fails (`answer` is null). A conflict, superseded
+// or preservation answer leaves it unanswered: the save behind it may send the
+// title again, and that attempt writes it back into the cached page before its
+// own answer.
+export function unansweredTitleAfterSave(args: {
+  unanswered: UnansweredTitle | null;
+  sent: UnansweredTitle | null;
+  answer: DocumentUpdateResult | null;
+}) {
+  if (args.sent === null || args.sent !== args.unanswered)
+    return args.unanswered;
+  if (
+    args.answer &&
+    (isDocumentUpdateConflict(args.answer) ||
+      isDocumentUpdateSuperseded(args.answer) ||
+      isDocumentUpdatePreservationRequired(args.answer))
+  )
+    return args.unanswered;
+  return null;
+}
+
+// Saves are not queued behind each other, so an icon or other metadata save can
+// carry the typed title while the title's own save is still out. A failed save
+// answers for the title only when it is the last save carrying it; otherwise
+// the one still out settles it.
+export function createTitleMarkCarriers() {
+  const carrying = new Map<UnansweredTitle, number>();
+  return {
+    send(mark: UnansweredTitle | null) {
+      if (mark) carrying.set(mark, (carrying.get(mark) ?? 0) + 1);
+    },
+    /** Lets go of `mark` and returns the mark this save's answer settles. */
+    settle(mark: UnansweredTitle | null, failed: boolean) {
+      if (!mark) return null;
+      const left = (carrying.get(mark) ?? 1) - 1;
+      if (left > 0) carrying.set(mark, left);
+      else carrying.delete(mark);
+      return failed && left > 0 ? null : mark;
+    },
+  };
+}
+
+// A failed save puts the last saved title back into the cached page, unless a
+// title typed after it was sent is waiting for its own save, whose answer
+// settles it.
+export function failedSaveRestoresSavedTitle(args: {
+  sentTitle: string | undefined;
+  unanswered: UnansweredTitle | null;
+  sent: UnansweredTitle | null;
+}) {
+  return (
+    args.sentTitle !== undefined &&
+    (args.unanswered === null || args.unanswered === args.sent)
   );
 }
 
@@ -1499,6 +1757,18 @@ export function loadedUpdatedAtForSave(
   return contentBase?.updatedAt ?? documentUpdatedAt ?? undefined;
 }
 
+function readOnPageReturn(read: () => void) {
+  const readIfShown = () => {
+    if (window.document.visibilityState === "visible") read();
+  };
+  window.addEventListener("focus", read);
+  window.document.addEventListener("visibilitychange", readIfShown);
+  return () => {
+    window.removeEventListener("focus", read);
+    window.document.removeEventListener("visibilitychange", readIfShown);
+  };
+}
+
 function adoptConfirmedSaveWatermarks({
   saved,
   savedAt,
@@ -1611,6 +1881,24 @@ export function pageEditorSessionKey({
   "documentId" | "databaseId" | "databaseDocumentId"
 >) {
   return `${documentId}:${databaseId ?? ""}:${databaseDocumentId ?? ""}`;
+}
+
+// A link to a named view opens on the collection's own page. Links the
+// agent's view and setup actions return carry only `viewId`, so a missing
+// `databaseId` means the page's own collection; one naming another collection
+// is a stale link.
+export function namedViewLinkMatchesPage({
+  viewId,
+  databaseId,
+  pageDatabaseId,
+}: {
+  viewId: string | null | undefined;
+  databaseId: string | null | undefined;
+  pageDatabaseId: string | null | undefined;
+}) {
+  if (!viewId) return true;
+  if (!pageDatabaseId) return false;
+  return !databaseId || databaseId === pageDatabaseId;
 }
 
 export function suggestionModeCapability(args: {
@@ -1839,9 +2127,12 @@ export function PageEditorSurface({
   }
 
   if (
-    viewId &&
     document &&
-    (!document.database || document.database.id !== databaseId)
+    !namedViewLinkMatchesPage({
+      viewId,
+      databaseId,
+      pageDatabaseId: document.database?.id,
+    })
   ) {
     return host === "page" ? (
       <Navigate to="/home" replace />
@@ -2215,6 +2506,13 @@ export function isSavedContentLocalEcho(
   return sentContent !== undefined && sentContent === savedContent;
 }
 
+export function newerMergedLocalSave<T extends { sequence: number }>(
+  current: T | null,
+  next: T,
+): T {
+  return current && current.sequence > next.sequence ? current : next;
+}
+
 export function resolveAcknowledgedDocumentSnapshot<
   T extends { id: string; updatedAt: string },
 >(args: {
@@ -2351,6 +2649,12 @@ type PendingDocumentSave = {
   timeout: ReturnType<typeof setTimeout>;
 };
 
+type PendingLocalSourceVersion = {
+  request: VisualEditorExternalContent;
+  document: Document;
+  revision: DesktopContentFileRevision | undefined;
+};
+
 type DocumentSaveOptions = {
   persistenceSequence?: number;
   telemetryOrigin?: "recovery";
@@ -2359,6 +2663,7 @@ type DocumentSaveOptions = {
   allowQueuedSave?: boolean;
   requireActiveEditorSession?: boolean;
   expectedLocalSourceRevision?: string | null;
+  writtenLocalSourceRevision?: DesktopContentFileRevision | undefined;
   contentBase?: DocumentContentBase;
   titleBase?: string;
   contentEditVersion?: number;
@@ -2394,6 +2699,7 @@ type DocumentUpdates = {
  */
 export function liveCopyBodySaveResult(args: {
   titleSaved: boolean;
+  writtenTitle?: string;
   bodyAcknowledged: boolean;
   writePathConfirmed: boolean;
   stillWritesThroughLiveCopy: boolean;
@@ -2403,8 +2709,25 @@ export function liveCopyBodySaveResult(args: {
   if (!args.stillWritesThroughLiveCopy)
     return { contentPersisted: false, outcome: "superseded" };
   if (!args.bodyAcknowledged || !args.writePathConfirmed)
-    return { contentPersisted: false, outcome: "pending_collaboration_flush" };
+    return {
+      contentPersisted: false,
+      outcome: "pending_collaboration_flush",
+      ...(args.writtenTitle !== undefined
+        ? { writtenTitle: args.writtenTitle }
+        : {}),
+      ...(!args.titleSaved ? { titleRefused: true as const } : {}),
+    };
   return { contentPersisted: args.titleSaved };
+}
+
+export function reconcileSaveOutcome(
+  result: DocumentSaveResult,
+): boolean | UnsentReconcileSave {
+  if (result.outcome !== "pending_collaboration_flush" || result.titleRefused)
+    return result.contentPersisted;
+  return result.writtenTitle === undefined
+    ? { unsent: true }
+    : { unsent: true, writtenTitle: result.writtenTitle };
 }
 
 /**
@@ -2598,10 +2921,17 @@ function commentSurfacesForEditorWidth(
 ) {
   const next = resolveCommentSurfaces({
     pageWidth: width,
-    viewportWidth: window.innerWidth,
     previous: current,
   });
   return sameContentCommentSurfaces(next, current) ? current : next;
+}
+
+function panelLayoutForEditorWidth(width: number, current: ContentPanelLayout) {
+  const next = resolveContentPanel({
+    rowWidth: width,
+    viewportWidth: window.innerWidth,
+  });
+  return sameContentPanelLayout(next, current) ? current : next;
 }
 
 export function positionAnchoredCommentCard({
@@ -2686,6 +3016,19 @@ export function pendingCommentTargetMatches(
   );
 }
 
+export function commentCardBoundaryRect(
+  scrollerRect: Pick<DOMRect, "top" | "bottom">,
+  floatingControlsRect?: Pick<DOMRect, "bottom"> | null,
+) {
+  return {
+    top: Math.max(
+      scrollerRect.top,
+      floatingControlsRect?.bottom ?? scrollerRect.top,
+    ),
+    bottom: scrollerRect.bottom,
+  };
+}
+
 export function positionUnanchoredCommentCard({
   containerRect,
   boundaryRect,
@@ -2711,22 +3054,111 @@ export function positionUnanchoredCommentCard({
 
 export function documentEditorShowsInlineComments(args: {
   showIndicators: boolean;
-  hasUtilityRailSpace: boolean;
-  commentsHistoryDrawerOpen: boolean;
-  utilityPanel: DocumentUtilityPanel;
+  hasInlineCommentSpace: boolean;
   hasOpenCommentThreads: boolean;
   hasSelectedCommentThread: boolean;
   hasPendingComment: boolean;
 }) {
   return (
     args.showIndicators &&
-    args.hasUtilityRailSpace &&
-    !args.commentsHistoryDrawerOpen &&
-    args.utilityPanel !== "info" &&
+    args.hasInlineCommentSpace &&
     (args.hasOpenCommentThreads ||
       args.hasSelectedCommentThread ||
       args.hasPendingComment)
   );
+}
+
+/**
+ * Whether the margin still shows a thread AI just resolved. Its Resolved by
+ * AI mark holds the margin open until it fades, even when AI resolved the
+ * page's last open thread. Only the open tab's threads count: another tab's
+ * mark isn't on screen to fade, so it would hold an empty margin.
+ */
+export function documentEditorHasFreshAiResolution(
+  threads: readonly CommentThread[] | null | undefined,
+  openFieldId: string | null,
+  freshResolutions: ReadonlyMap<string, unknown>,
+) {
+  if (!threads || freshResolutions.size === 0) return false;
+  return commentRailThreads(threads, openFieldId).some(
+    (thread) =>
+      thread.resolved &&
+      freshResolutions.has(thread.threadId) &&
+      !isPageCommentThread(thread),
+  );
+}
+
+/**
+ * What the page panel shows. `utilityPanel === "comments"` alone only means a
+ * comment is in focus, which the margin or a card on the text shows; the panel
+ * takes it when Discussion was asked for, or for a suggestion with no margin to
+ * open beside.
+ */
+export function documentPagePanelTab(args: {
+  agentInPanel: boolean;
+  commentsHistoryDrawerOpen: boolean;
+  utilityPanel: DocumentUtilityPanel;
+  selectedSuggestionId: string | null;
+  hasInlineCommentSpace: boolean;
+}): DocumentPagePanelTab | null {
+  if (args.agentInPanel) return "agent";
+  if (args.commentsHistoryDrawerOpen) return "comments";
+  if (args.utilityPanel === "info") return "info";
+  return args.utilityPanel === "comments" &&
+    args.selectedSuggestionId &&
+    !args.hasInlineCommentSpace
+    ? "comments"
+    : null;
+}
+
+/**
+ * What Comment on a Property in Info does with the new Comment already
+ * started. One is written at a time, and its words aren't dropped for another:
+ * Comment goes back to them, under their Property in Info or beside the Page's
+ * text. One started on this Property opens again as it was.
+ */
+export function infoPropertyCommentStart(
+  pending: { propertyId?: string | undefined; written: boolean } | null,
+  propertyId: string,
+): "start" | "reopen" | "returnToProperty" | "returnToPage" {
+  if (pending?.propertyId === propertyId) return "reopen";
+  if (!pending?.written) return "start";
+  return pending.propertyId ? "returnToProperty" : "returnToPage";
+}
+
+/**
+ * Whether the new Comment being written keeps its place when another starts:
+ * it has words in it, and its Property, if any, is still on the Page. Info
+ * shows it under that Property even when it's hidden, and under its error when
+ * the Properties can't be read, but one whose Property was deleted can't be
+ * posted, so another Comment replaces it. Properties not yet read keep it.
+ */
+export function pendingCommentHeld(
+  pending: { propertyId?: string | undefined; written: boolean },
+  properties: readonly { definition: { id: string } }[] | undefined,
+): boolean {
+  if (!pending.written) return false;
+  if (!pending.propertyId || !properties) return true;
+  return properties.some(
+    ({ definition }) => definition.id === pending.propertyId,
+  );
+}
+
+/** The page editor an event belongs to, by its path or else by focus. */
+function documentEditorEventOwner(event: KeyboardEvent) {
+  const pathOwner = event
+    .composedPath()
+    .find(
+      (node): node is HTMLElement =>
+        node instanceof HTMLElement && !!node.dataset.pageEditorOwner,
+    );
+  const activeElement = window.document.activeElement;
+  const owner =
+    pathOwner ??
+    (activeElement instanceof HTMLElement
+      ? activeElement.closest<HTMLElement>("[data-page-editor-owner]")
+      : null);
+  return owner?.dataset.pageEditorOwner ?? null;
 }
 
 export function utilityPanelAfterCommentFocusDismissal(
@@ -2737,16 +3169,11 @@ export function utilityPanelAfterCommentFocusDismissal(
 
 type DocumentCommentSurfaceLayout = {
   commentsHistoryDrawerOpen: boolean;
-  hasUtilityRailSpace: boolean;
   hasInlineCommentSpace: boolean;
 };
 
-function documentEditorHasDesktopCommentSurface(
-  args: DocumentCommentSurfaceLayout,
-) {
-  return args.commentsHistoryDrawerOpen
-    ? args.hasUtilityRailSpace
-    : args.hasInlineCommentSpace;
+function documentEditorHasCommentSurface(args: DocumentCommentSurfaceLayout) {
+  return args.commentsHistoryDrawerOpen || args.hasInlineCommentSpace;
 }
 
 export function dismissDocumentCommentFocus(
@@ -2758,34 +3185,7 @@ export function dismissDocumentCommentFocus(
 ) {
   args.closeReply();
   args.clearFocus();
-  if (!documentEditorHasDesktopCommentSurface(args)) args.closePanel();
-}
-
-export function documentEditorShowsUtilityPanelSheet(
-  args: DocumentCommentSurfaceLayout & {
-    utilityPanel: DocumentUtilityPanel;
-    selectedSuggestionId: string | null;
-    agentPanelOverlay?: boolean;
-  },
-) {
-  if (args.utilityPanel === "comments") {
-    return (
-      args.agentPanelOverlay ||
-      (!documentEditorHasDesktopCommentSurface(args) &&
-        (args.commentsHistoryDrawerOpen || !!args.selectedSuggestionId))
-    );
-  }
-  return args.utilityPanel === "info" && !args.hasUtilityRailSpace;
-}
-
-export function utilityPanelRegionShouldReceiveFocus({
-  openerConnected,
-  focusOnBody,
-}: {
-  openerConnected: boolean;
-  focusOnBody: boolean;
-}) {
-  return !openerConnected || focusOnBody;
+  if (!documentEditorHasCommentSurface(args)) args.closePanel();
 }
 
 export {
@@ -2827,20 +3227,29 @@ export function documentEditorBreadcrumbItems(
   documents: Pick<Document, "id" | "parentId" | "title" | "icon">[], // i18n-ignore type expression
 ) {
   const byId = new Map(documents.map((doc) => [doc.id, doc]));
-  const parents: { id: string; title: string; icon: Document["icon"] }[] = [];
+  const parents: ToolbarBreadcrumbItem[] = [];
   const seen = new Set<string>([document.id]);
-  let parentId = document.parentId;
+  const pathParentId = byId.get(document.id)?.parentId;
+  let parentId =
+    document.parentId ??
+    (pathParentId && isLocalSourceDirectoryId(pathParentId)
+      ? pathParentId
+      : null);
 
   while (parentId) {
     if (seen.has(parentId)) break;
     seen.add(parentId);
     const parent = byId.get(parentId);
     if (!parent) break;
-    parents.unshift({
-      id: parent.id,
-      title: parent.title,
-      icon: parent.icon,
-    });
+    parents.unshift(
+      isLocalSourceDirectoryId(parent.id)
+        ? { title: parent.title, icon: null, iconKind: "folder" }
+        : {
+            id: parent.id,
+            title: parent.title,
+            icon: parent.icon,
+          },
+    );
     parentId = parent.parentId;
   }
 
@@ -3089,11 +3498,24 @@ function PageEditorSessionBody({
   );
   const deleteContentDatabase = useDeleteContentDatabase();
   const deleteDocument = useDeleteDocument();
+  const pendingTrash = usePendingTrash();
   const processBuilderBodies = useProcessBuilderBodyHydration(
     document.bodyHydration?.databaseDocumentId ?? documentId,
   );
   const navigate = useNavigate();
   const location = useLocation();
+  const blockLink = useMemo(
+    () => readBlockLink(location.search),
+    [location.search],
+  );
+  const runInteractiveHtml = document.accessRole === "owner";
+  const closeBlockLink = useCallback(() => {
+    if (!blockLink.fullScreen) return;
+    void navigate(
+      { search: withoutBlockLink(location.search), hash: location.hash },
+      { replace: true, preventScrollReset: true },
+    );
+  }, [blockLink.fullScreen, location.hash, location.search, navigate]);
   const mcpDirectoryWidgetReadOnly =
     document.mcpDirectoryWidgetReadOnly === true;
   const widgetEditability = directoryWidgetEditability(document);
@@ -3132,6 +3554,9 @@ function PageEditorSessionBody({
   const isLocalFileDocument = document.source?.mode === "local-files";
   // Pages that follow a GitHub file are written by sync; edit the file instead.
   const isGitHubSourceDocument = document.source?.mode === "github";
+  // Local files write the body back out, so their images stay public. GitHub
+  // pages can't be edited here; sync stores their images privately.
+  const privateImageUploads = !isLocalFileDocument && !isGitHubSourceDocument;
   useConvertPageToLiveCopyOnOpen(
     documentId,
     backfillLiveCopy &&
@@ -3151,6 +3576,7 @@ function PageEditorSessionBody({
   const updateSuggestion = useUpdateResourceSuggestion();
   const decideSuggestion = useDecideResourceSuggestion();
   const decideSuggestionProposal = useDecideResourceSuggestionProposal();
+  const reopenSuggestion = useReopenResourceSuggestion();
   const suggestionsQuery = useResourceSuggestions(
     { resourceType: "document", resourceId: documentId },
     { enabled: !isLocalFileDocument && !mcpDirectoryWidgetReadOnly },
@@ -3209,8 +3635,9 @@ function PageEditorSessionBody({
       createContentBlockRenderContext({
         documentId,
         canEdit: documentCanonicalMutationsEnabled(canEdit, isSuggesting),
+        privateImageUploads,
       }),
-    [documentId, canEdit, isSuggesting],
+    [documentId, canEdit, isSuggesting, privateImageUploads],
   );
   const [isSubmittingSuggestions, setIsSubmittingSuggestions] = useState(false);
   const [suggestionDraftSaveFailed, setSuggestionDraftSaveFailed] =
@@ -3235,6 +3662,11 @@ function PageEditorSessionBody({
   const [selectedSuggestionId, setSelectedSuggestionId] = useState<
     string | null
   >(null);
+  const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
+  const [steppedSuggestion, setSteppedSuggestion] = useState<{
+    threadId: string;
+    suggestionId: string;
+  } | null>(null);
   const [unplaceableSuggestionRevisions, setUnplaceableSuggestionRevisions] =
     useState<ReadonlyMap<string, number>>(() => new Map());
   const [hoveredSuggestionId, setHoveredSuggestionId] = useState<string | null>(
@@ -3282,6 +3714,11 @@ function PageEditorSessionBody({
   const suggestionDraftChangedAtRef = useRef<number | null>(null);
   const suggestionDraftSaveFailedRef = useRef(suggestionDraftSaveFailed);
   suggestionDraftSaveFailedRef.current = suggestionDraftSaveFailed;
+  const refusedForOlderPageRef = useRef<{
+    page: Pick<Document, "content" | "revision" | "updatedAt">;
+    sentRevision: string;
+    refuse: () => void;
+  } | null>(null);
   const suggestionFlushRef = useRef<Promise<Map<
     string,
     ResourceSuggestion
@@ -3312,12 +3749,18 @@ function PageEditorSessionBody({
   const [locallyCreatedSuggestions, setLocallyCreatedSuggestions] = useState<
     ResourceSuggestion[]
   >([]);
+  const [reopenedSuggestions, setReopenedSuggestions] =
+    useState<ReopenedSuggestions | null>(null);
+  const [reopeningPieceId, setReopeningPieceId] = useState<string | null>(null);
   const [utilityPanel, setUtilityPanel] = useState<DocumentUtilityPanel>(null);
-  const [lastUtilityPanel, setLastUtilityPanel] =
-    useState<Exclude<DocumentUtilityPanel, null>>("comments");
   const [commentsBrowseOpen, setCommentsBrowseOpen] = useState(false);
-  const [commentsHistoryRailMounted, setCommentsHistoryRailMounted] =
-    useState(false);
+  // The thread whose text Show uncovered by moving Discussion aside, on a
+  // window where the panel covers the page. Whatever opens Discussion for
+  // something else clears it; a suggested edit selected there would
+  // otherwise sit in the hidden panel behind the bar.
+  const [discussionPeekThreadId, setDiscussionPeekThreadId] = useState<
+    string | null
+  >(null);
   const [showCommentIndicators, setShowCommentIndicators] = useState(true);
   const [primaryFieldAvailability, setPrimaryFieldAvailability] = useState<{
     scope: string;
@@ -3437,13 +3880,15 @@ function PageEditorSessionBody({
     diskRevision?: DesktopContentFileRevision;
     unsavedText: string;
   } | null>(null);
+  const localSourceConflictRef = useRef(localSourceConflict);
+  localSourceConflictRef.current = localSourceConflict;
   const reconcileRecoveryStateRef =
     useRef<DocumentReconcileRecoveryState | null>(null);
   const reconcileSaveRef = useRef<
     (
       draft: ReconcileRecoveryDraft,
       base?: ReconcileSaveBase,
-    ) => Promise<boolean>
+    ) => Promise<boolean | UnsentReconcileSave>
   >(async () => false);
   const reconcileRetainRef = useRef<
     (draft: ReconcileRecoveryDraft) => Promise<void>
@@ -3456,13 +3901,51 @@ function PageEditorSessionBody({
     "checking" | "available" | "unavailable"
   >("checking");
   const [localFileSyncRevision, setLocalFileSyncRevision] = useState(0);
+  const [localSourceText, setLocalSourceText] =
+    useState<VisualEditorExternalContent | null>(null);
+  const pendingLocalSourceRef = useRef<PendingLocalSourceVersion | null>(null);
+  const localSourceRequestCountRef = useRef(0);
+  const localSourceReadCountRef = useRef(0);
+  const queueTitleSaveRef = useRef<(title: string) => void>(() => {});
   const editorHistoryControllerDocumentIdRef = useRef<string | null>(null);
   const [editorHistoryControllerReady, setEditorHistoryControllerReady] =
     useState(false);
   const editorHistoryControllerRef =
     useRef<VisualEditorHistoryController | null>(null);
+  const undoableAcceptsRef = useRef<UndoableAccept[]>([]);
+  const reopeningAcceptRef = useRef(false);
+  const [reopeningAccept, setReopeningAccept] = useState(false);
+  const focusAfterReopenRef = useRef<VisualEditorTextSelection | null>(null);
+  const undoBeforeHistoryRef = useRef<() => boolean>(() => false);
+  const handleUndoBeforeHistory = useCallback(
+    () => undoBeforeHistoryRef.current(),
+    [],
+  );
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const owner = documentEditorEventOwner(event);
+      if (
+        event.defaultPrevented ||
+        (owner ? owner !== pageEditorOwner : host !== "page") ||
+        documentPropertyUndoKey(event) !== "undo" ||
+        documentPropertyUndo(queryClient).canUndo()
+      )
+        return;
+      if (undoBeforeHistoryRef.current()) event.preventDefault();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [host, pageEditorOwner, queryClient]);
   const editorSelectionControllerRef =
     useRef<VisualEditorSelectionController | null>(null);
+  useEffect(() => {
+    const kept = focusAfterReopenRef.current;
+    if (reopeningAccept || !kept) return;
+    focusAfterReopenRef.current = null;
+    const active = window.document.activeElement;
+    if (!active || active === window.document.body)
+      editorSelectionControllerRef.current?.focus(kept);
+  }, [reopeningAccept]);
   const pageActionsSelectionRef = useRef<VisualEditorSelectionSnapshot | null>(
     null,
   );
@@ -3493,6 +3976,7 @@ function PageEditorSessionBody({
       editorHistoryControllerDocumentIdRef.current = controller
         ? documentId
         : null;
+      undoableAcceptsRef.current = [];
       setEditorHistoryControllerReady(controller !== null);
     },
     [documentId],
@@ -3504,6 +3988,32 @@ function PageEditorSessionBody({
     [],
   );
   const handleDeleteDocument = useCallback(async () => {
+    // An open page leaves for a remaining page with the click and comes back
+    // if the move to Trash fails. Knowing none, it waits for the move and
+    // opens Home.
+    const remainingPageId =
+      onDelete || host !== "page"
+        ? null
+        : remainingPageAfterDelete(documentId, {
+            activePath: navigationPath,
+            siblingDocumentIds: cachedFilesSiblingDocumentIds(
+              queryClient,
+              documentId,
+              navigationPath,
+            ),
+            filesRootDocumentIds: cachedFilesRootDocumentIds(
+              queryClient,
+              documentId,
+            ),
+            pendingTrashIds: pendingTrash.documentIds,
+          });
+    const previousPath = `${location.pathname}${location.search}${location.hash}`;
+    if (remainingPageId) {
+      void navigate(`/page/${remainingPageId}`, {
+        replace: true,
+        flushSync: true,
+      });
+    }
     try {
       if (onDelete) {
         await onDelete();
@@ -3516,11 +4026,22 @@ function PageEditorSessionBody({
       } else {
         await deleteDocument.mutateAsync({ id: documentId });
       }
-      void navigate("/home", { replace: true, flushSync: true });
+      if (!remainingPageId) {
+        void navigate("/home", { replace: true, flushSync: true });
+      }
     } catch (error) {
+      if (
+        stillOnPageOpenedForDelete(window.location.pathname, remainingPageId)
+      ) {
+        void navigate(previousPath, { replace: true, flushSync: true });
+      }
       toast.error(t("sidebar.failedDeletePage"), {
         description:
-          error instanceof Error ? error.message : t("empty.genericError"),
+          workspaceReferenceErrorMessage(
+            error,
+            t("sidebar.workspaceReferenceProtected"),
+          ) ??
+          (error instanceof Error ? error.message : t("empty.genericError")),
       });
     }
   }, [
@@ -3528,8 +4049,15 @@ function PageEditorSessionBody({
     deleteDocument,
     document.database,
     documentId,
+    host,
+    location.hash,
+    location.pathname,
+    location.search,
     navigate,
+    navigationPath,
     onDelete,
+    pendingTrash.documentIds,
+    queryClient,
     t,
   ]);
 
@@ -3590,11 +4118,25 @@ function PageEditorSessionBody({
   const lastSavedTitleRef = useRef<{ title: string; updatedAt: string | null }>(
     { title: "", updatedAt: null },
   );
+  // The newest title this editor typed into the cached page that no save
+  // carrying it has settled yet.
+  const unansweredTitleRef = useRef<UnansweredTitle | null>(null);
+  const titleMarkCarriersRef = useRef(createTitleMarkCarriers());
   const lastSavedContentRef = useRef<ContentSaveWatermark>({
     content: "",
     updatedAt: null,
     revision: undefined,
   });
+  const editorBlockIdsRef = useRef<{
+    markdown: string;
+    ids: EditorBlockIds;
+  } | null>(null);
+  const handleBlockIdentityIds = useCallback(
+    (markdown: string, ids: EditorBlockIds) => {
+      editorBlockIdsRef.current = { markdown, ids };
+    },
+    [],
+  );
   const isInitializedRef = useRef(false);
   const prevDocIdRef = useRef<string | null>(null);
   const localSnapshotEpochRef = useRef(0);
@@ -3619,6 +4161,37 @@ function PageEditorSessionBody({
   const authoredContentBase = useCallback(
     () => authoredContentBaseRef.current.base(lastSavedContentRef.current),
     [],
+  );
+  // Whether a body is the saved one. Another writer's body can spell the same
+  // page differently, as an agent's write keeps a blank line between blocks,
+  // and the editor holds what it adopts one block per line.
+  const savedBodySpellingRef = useRef<{ saved: string; held: string } | null>(
+    null,
+  );
+  const bodyMatchesSaved = useCallback(
+    (body: string) => {
+      const saved = lastSavedContentRef.current.content;
+      if (body === saved) return true;
+      let spelling = savedBodySpellingRef.current;
+      if (spelling?.saved !== saved) {
+        spelling = { saved, held: canonicalizeNfm(saved) };
+        savedBodySpellingRef.current = spelling;
+      }
+      return (
+        body === spelling.held ||
+        (isLinkedLocalSourceDocument && sameSourceMarkdown(body, saved))
+      );
+    },
+    [isLinkedLocalSourceDocument],
+  );
+  // The body a save sends: the saved one when the editor holds it in its own
+  // spelling, so saving an unedited page asks for no body change. The server
+  // refuses a browser save that replaces another writer's body with an
+  // unedited copy of it.
+  const bodyToSave = useCallback(
+    (body: string) =>
+      bodyMatchesSaved(body) ? lastSavedContentRef.current.content : body,
+    [bodyMatchesSaved],
   );
   const ownContentSaveLineageRef = useRef<OwnContentSaveLineage>(new Map());
   const editorSessionIdRef = useRef<string | null>(null);
@@ -3659,6 +4232,12 @@ function PageEditorSessionBody({
     sequence: number;
   } | null>(null);
   const acknowledgedLocalSnapshotSequenceRef = useRef(0);
+  const [mergedLocalSave, setMergedLocalSave] = useState<{
+    sent: string;
+    value: string;
+    revision: string;
+    sequence: number;
+  } | null>(null);
   const getLinkedLocalEditorSnapshot = useCallback(
     () => ({
       title: localTitleRef.current,
@@ -3851,6 +4430,9 @@ function PageEditorSessionBody({
       if (bodyWritesThroughLiveCopyRef.current) return;
       const scope = journalScope();
       if (!scope) return;
+      // Recovery compares a journaled body with the stored one exactly, so the
+      // editor's spelling of an unedited body would come back as a body edit.
+      content = bodyToSave(content);
       const authored =
         prepared?.authoredContentIntent ??
         (authoredContentIntentRef.current?.editGeneration === editGeneration
@@ -3897,7 +4479,13 @@ function PageEditorSessionBody({
         }
       }
     },
-    [isLinkedLocalSourceDocument, isLocalFileDocument, journalScope, t],
+    [
+      bodyToSave,
+      isLinkedLocalSourceDocument,
+      isLocalFileDocument,
+      journalScope,
+      t,
+    ],
   );
   const clearConfirmedDraftJournal = useCallback(
     (editGeneration: number) => {
@@ -4118,6 +4706,7 @@ function PageEditorSessionBody({
       historySessionRef.current.reset();
       ownContentSaveLineageRef.current.clear();
       authoredContentBaseRef.current.reset();
+      unansweredTitleRef.current = null;
       prevDocIdRef.current = documentId;
       isInitializedRef.current = false;
       if (saveTimeoutRef.current) {
@@ -4129,6 +4718,8 @@ function PageEditorSessionBody({
       setLocalSourceMissing(false);
       setLocalSourceAccess("checking");
       setLocalFileSyncRevision(0);
+      pendingLocalSourceRef.current = null;
+      setLocalSourceText(null);
     }
     if (!isInitializedRef.current) {
       setLocalTitle(document.title);
@@ -4164,9 +4755,14 @@ function PageEditorSessionBody({
       });
       return;
     }
-    const adopt =
-      localTitle === lastSaved.title ||
-      (titleExternalIsNewer && !titleFocusedRef.current);
+    const adopt = shouldAdoptServerTitle({
+      serverTitle,
+      localTitle,
+      lastSavedTitle: lastSaved.title,
+      serverIsNewer: titleExternalIsNewer,
+      titleFocused: titleFocusedRef.current,
+      unansweredTitle: unansweredTitleRef.current?.title ?? null,
+    });
     if (adopt) {
       localTitleRef.current = serverTitle;
       setLocalTitle(serverTitle);
@@ -4233,6 +4829,7 @@ function PageEditorSessionBody({
       localTitle,
       lastSavedTitle: lastSavedTitleRef.current.title,
       pendingTitle: pendingDocumentSaveRef.current?.title ?? null,
+      unansweredTitle: unansweredTitleRef.current?.title ?? null,
     });
     const contentMatchesLocal = document.content === localContent;
 
@@ -4250,6 +4847,32 @@ function PageEditorSessionBody({
       };
     }
   }, [document, isLinkedLocalSourceDocument, localTitle, localContent]);
+
+  useEffect(() => {
+    if (!isInitializedRef.current) return;
+    if (!isLinkedLocalSourceDocument || localSourceAccess !== "unavailable")
+      return;
+    if (document.title !== lastSavedTitleRef.current.title) {
+      localTitleRef.current = document.title;
+      setLocalTitle(document.title);
+      lastSavedTitleRef.current = {
+        title: document.title,
+        updatedAt: document.updatedAt,
+      };
+    }
+    if (document.content === lastSavedContentRef.current.content) return;
+    localContentRef.current = document.content;
+    setLocalContent(document.content);
+    setLocalContentUpdatedAt(document.updatedAt);
+    lastSavedContentRef.current = {
+      content: document.content,
+      updatedAt: document.updatedAt,
+      ...(document.revision !== undefined
+        ? { revision: document.revision }
+        : {}),
+    };
+    setLocalFileSyncRevision((revision) => revision + 1);
+  }, [document, isLinkedLocalSourceDocument, localSourceAccess]);
 
   const pendingPersistenceRef = useRef(new Set<Promise<unknown>>());
   const persistenceSequenceRef = useRef(0);
@@ -4289,7 +4912,9 @@ function PageEditorSessionBody({
         source: localSource,
       };
 
+      let writtenLocalSourceRevision: string | undefined;
       if (isLinkedLocalSource) {
+        const conflictBeforeWrite = localSourceConflictRef.current;
         let expectedLocalSourceRevision = localSourceRevisionForSave(
           options.expectedLocalSourceRevision,
           localSourceRevisionRef.current,
@@ -4303,8 +4928,10 @@ function PageEditorSessionBody({
           if (!baseline.ok) throw new Error(baseline.error);
           if (
             baseline.revision &&
-            (baseline.document.content !==
-              lastSavedContentRef.current.content ||
+            (!sameSourceMarkdown(
+              baseline.document.content,
+              lastSavedContentRef.current.content,
+            ) ||
               baseline.document.title !== lastSavedTitleRef.current.title)
           ) {
             setLocalSourceConflict({
@@ -4329,7 +4956,10 @@ function PageEditorSessionBody({
           result = await writeDocumentToLinkedLocalSource(
             fileFirstDocument,
             localSource,
-            { expectedRevision: expectedLocalSourceRevision },
+            {
+              expectedRevision: expectedLocalSourceRevision,
+              changed: updates,
+            },
           );
         } catch (error) {
           if (pendingLocalSourceWriteRef.current === pendingLocalWrite) {
@@ -4363,6 +4993,8 @@ function PageEditorSessionBody({
           throw new Error(result.error);
         }
         localSourceRevisionRef.current = result.revision;
+        writtenLocalSourceRevision = result.revision;
+        options.writtenLocalSourceRevision = result.revision;
         lastSavedTitleRef.current = {
           ...lastSavedTitleRef.current,
           title: fileFirstDocument.title,
@@ -4374,11 +5006,21 @@ function PageEditorSessionBody({
         if (pendingLocalSourceWriteRef.current === pendingLocalWrite) {
           pendingLocalSourceWriteRef.current = null;
         }
-        setLocalSourceConflict(null);
+        setLocalSourceConflict((current) =>
+          current === conflictBeforeWrite ? null : current,
+        );
         localSourceWriteErrorShownRef.current = false;
         setLocalContentUpdatedAt(nextSavedAt);
       }
 
+      const sentTitleMark =
+        updates.title !== undefined &&
+        unansweredTitleRef.current?.title === updates.title
+          ? unansweredTitleRef.current
+          : null;
+      titleMarkCarriersRef.current.send(sentTitleMark);
+      let settledTitleMark: UnansweredTitle | null | undefined;
+      let answer: DocumentUpdateResult | null = null;
       try {
         if (!isLinkedLocalSource) requireActiveEditorSession();
         const baseUpdatedAt =
@@ -4390,7 +5032,7 @@ function PageEditorSessionBody({
           updates.content !== undefined
             ? (options.contentBase ?? lastSavedContentRef.current).revision
             : undefined;
-        return await updateDocument.mutateAsync(
+        answer = await updateDocument.mutateAsync(
           withContentSaveOrigin(
             {
               id: documentId,
@@ -4406,6 +5048,10 @@ function PageEditorSessionBody({
                     )
                   : undefined,
               ...updates,
+              ...(updates.content !== undefined &&
+              editorBlockIdsRef.current?.markdown === updates.content
+                ? { editorBlockIds: editorBlockIdsRef.current.ids }
+                : {}),
               historySessionId:
                 options.historySessionId ??
                 historySessionRef.current.activity(documentId),
@@ -4430,6 +5076,9 @@ function PageEditorSessionBody({
               editorSnapshotTitle: options.editorSnapshotTitle,
               editorSnapshotTitleBase: options.editorSnapshotTitleBase,
               editorSnapshotContent: options.editorSnapshotContent,
+              ...(writtenLocalSourceRevision
+                ? { localSourceRevision: writtenLocalSourceRevision }
+                : {}),
               ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
               ...(baseRevision !== undefined ? { baseRevision } : {}),
               ...(updates.title !== undefined
@@ -4442,8 +5091,19 @@ function PageEditorSessionBody({
             options.telemetryOrigin,
           ),
         );
+        return answer;
       } catch (error) {
-        if (updates.title !== undefined) {
+        settledTitleMark = titleMarkCarriersRef.current.settle(
+          sentTitleMark,
+          true,
+        );
+        if (
+          failedSaveRestoresSavedTitle({
+            sentTitle: updates.title,
+            unanswered: unansweredTitleRef.current,
+            sent: settledTitleMark,
+          })
+        ) {
           patchDocumentCaches(queryClient, documentId, {
             title: lastSavedTitleRef.current.title,
           });
@@ -4460,13 +5120,26 @@ function PageEditorSessionBody({
           queryKey: ["action", "list-documents"],
         });
         return fileFirstDocument;
+      } finally {
+        if (settledTitleMark === undefined) {
+          settledTitleMark = titleMarkCarriersRef.current.settle(
+            sentTitleMark,
+            answer === null,
+          );
+        }
+        unansweredTitleRef.current = unansweredTitleAfterSave({
+          unanswered: unansweredTitleRef.current,
+          sent: settledTitleMark,
+          answer,
+        });
       }
     },
     [document, documentId, queryClient, updateDocument],
   );
   const persistDocumentUpdates = useCallback(
     (updates: DocumentUpdates, options: DocumentSaveOptions = {}) => {
-      options.persistenceSequence = ++persistenceSequenceRef.current;
+      const persistenceSequence = ++persistenceSequenceRef.current;
+      options.persistenceSequence = persistenceSequence;
       const persistenceIdentity = {
         editorSessionId: options.editorSessionId ?? editorSessionIdRef.current!,
         editGeneration:
@@ -4512,6 +5185,16 @@ function PageEditorSessionBody({
                   ? snapshot
                   : current,
               );
+            } else if (updates.content !== undefined && result.revision) {
+              const merged = {
+                sent: updates.content,
+                value: result.content,
+                revision: result.revision,
+                sequence: persistenceSequence,
+              };
+              setMergedLocalSave((current) =>
+                newerMergedLocalSave(current, merged),
+              );
             }
             if (
               result.updatedAt &&
@@ -4556,16 +5239,74 @@ function PageEditorSessionBody({
   const persistDocumentUpdatesRef = useRef(persistDocumentUpdates);
   persistDocumentUpdatesRef.current = persistDocumentUpdates;
 
+  const showLocalSourceVersion = useCallback(
+    (
+      diskDocument: Document,
+      diskRevision: DesktopContentFileRevision | undefined,
+      adopt: () => void,
+    ) => {
+      const base = localContentRef.current;
+      localSourceRequestCountRef.current += 1;
+      const request: VisualEditorExternalContent = {
+        key: String(localSourceRequestCountRef.current),
+        merge: (live, canHold) => {
+          const pending = pendingLocalSourceRef.current;
+          if (pending?.request !== request) return null;
+          pendingLocalSourceRef.current = null;
+          const held = live ?? localContentRef.current;
+          const savedTitle = lastSavedTitleRef.current.title;
+          const diskTitle = pending.document.title;
+          const ownTitle =
+            localTitleRef.current === savedTitle ? null : localTitleRef.current;
+          if (
+            !sameSourceMarkdown(held, base) ||
+            !sameSourceMarkdown(localContentRef.current, base) ||
+            (ownTitle !== null &&
+              diskTitle !== savedTitle &&
+              diskTitle !== ownTitle) ||
+            !canHold(pending.document.content)
+          ) {
+            setLocalSourceConflict({
+              diskDocument: pending.document,
+              ...(pending.revision !== undefined
+                ? { diskRevision: pending.revision }
+                : {}),
+              unsavedText: held,
+            });
+            return null;
+          }
+          localSourceRevisionRef.current = pending.revision;
+          adopt();
+          if (ownTitle !== null && ownTitle !== diskTitle) {
+            localTitleRef.current = ownTitle;
+            setLocalTitle(ownTitle);
+            queueTitleSaveRef.current(ownTitle);
+          }
+          return pending.document.content;
+        },
+      };
+      pendingLocalSourceRef.current = {
+        request,
+        document: diskDocument,
+        revision: diskRevision,
+      };
+      setLocalSourceText(request);
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!isLinkedLocalSourceDocument) return;
     let active = true;
 
     const adoptDisk = async () => {
+      const read = ++localSourceReadCountRef.current;
       const result = await readDocumentFromLinkedLocalSource(document);
-      if (!active) return;
+      if (!active || read !== localSourceReadCountRef.current) return;
       if (!result.ok) {
+        pendingLocalSourceRef.current = null;
         setLocalSourceAccess("unavailable");
-        if (result.error.includes("was not found")) {
+        if (result.missing) {
           if (saveTimeoutRef.current) {
             clearTimeout(saveTimeoutRef.current);
             saveTimeoutRef.current = null;
@@ -4579,6 +5320,15 @@ function PageEditorSessionBody({
       setLocalSourceAccess("available");
       setLocalSourceMissing(false);
       const diskContent = result.document.content;
+      const pending = pendingLocalSourceRef.current;
+      if (
+        pending?.document.title === result.document.title &&
+        sameSourceMarkdown(pending.document.content, diskContent)
+      ) {
+        pending.revision = result.revision;
+        return;
+      }
+      pendingLocalSourceRef.current = null;
       const disposition = classifyLocalSourceRead({
         diskTitle: result.document.title,
         diskContent,
@@ -4600,28 +5350,31 @@ function PageEditorSessionBody({
         });
         return;
       }
-      localSourceRevisionRef.current = result.revision;
-      if (disposition === "unchanged") return;
-      if (saveTimeoutRef.current) {
-        clearTimeout(saveTimeoutRef.current);
-        saveTimeoutRef.current = null;
-        pendingDocumentSaveRef.current = null;
+      if (disposition === "unchanged") {
+        localSourceRevisionRef.current = result.revision;
+        return;
       }
-      localTitleRef.current = result.document.title;
-      localContentRef.current = diskContent;
-      setLocalTitle(result.document.title);
-      setLocalContent(diskContent);
-      setLocalContentUpdatedAt(result.updatedAt);
-      lastSavedTitleRef.current = {
-        title: result.document.title,
-        updatedAt: result.updatedAt,
-      };
-      lastSavedContentRef.current = {
-        content: diskContent,
-        updatedAt: result.updatedAt,
-      };
-      setLocalFileSyncRevision((revision) => revision + 1);
-      setLocalSourceConflict(null);
+      showLocalSourceVersion(result.document, result.revision, () => {
+        if (saveTimeoutRef.current) {
+          clearTimeout(saveTimeoutRef.current);
+          saveTimeoutRef.current = null;
+          pendingDocumentSaveRef.current = null;
+        }
+        localTitleRef.current = result.document.title;
+        localContentRef.current = diskContent;
+        setLocalTitle(result.document.title);
+        setLocalContent(diskContent);
+        setLocalContentUpdatedAt(result.updatedAt);
+        lastSavedTitleRef.current = {
+          title: result.document.title,
+          updatedAt: result.updatedAt,
+        };
+        lastSavedContentRef.current = {
+          content: diskContent,
+          updatedAt: result.updatedAt,
+        };
+        setLocalSourceConflict(null);
+      });
     };
 
     void adoptDisk();
@@ -4632,33 +5385,41 @@ function PageEditorSessionBody({
           if (result.ok) result.unsubscribe();
           return;
         }
-        if (result.ok) stop = () => result.unsubscribe();
+        stop = result.ok
+          ? () => result.unsubscribe()
+          : readOnPageReturn(() => void adoptDisk());
       },
     );
     return () => {
       active = false;
       stop?.();
     };
-  }, [document.id, document.source, isLinkedLocalSourceDocument]);
+  }, [
+    document.id,
+    document.source,
+    isLinkedLocalSourceDocument,
+    showLocalSourceVersion,
+  ]);
 
   const handleLinkedLocalAgentPersistence = useCallback(
     (persisted: Document, revision?: DesktopContentFileRevision) => {
-      localSourceRevisionRef.current = revision;
-      localTitleRef.current = persisted.title;
-      localContentRef.current = persisted.content;
-      setLocalTitle(persisted.title);
-      setLocalContent(persisted.content);
-      setLocalContentUpdatedAt(persisted.updatedAt ?? new Date().toISOString());
-      lastSavedTitleRef.current = {
-        title: persisted.title,
-        updatedAt: lastSavedTitleRef.current.updatedAt,
-      };
-      lastSavedContentRef.current = {
-        content: persisted.content,
-        updatedAt: lastSavedContentRef.current.updatedAt,
-      };
-      setLocalFileSyncRevision((revision) => revision + 1);
-      setLocalSourceConflict(null);
+      localSourceReadCountRef.current += 1;
+      showLocalSourceVersion(persisted, revision, () => {
+        localTitleRef.current = persisted.title;
+        localContentRef.current = persisted.content;
+        setLocalTitle(persisted.title);
+        setLocalContent(persisted.content);
+        setLocalContentUpdatedAt(persisted.updatedAt);
+        lastSavedTitleRef.current = {
+          title: persisted.title,
+          updatedAt: lastSavedTitleRef.current.updatedAt,
+        };
+        lastSavedContentRef.current = {
+          ...lastSavedContentRef.current,
+          content: persisted.content,
+        };
+        setLocalSourceConflict(null);
+      });
       const sqlUpdatedAt = documentUpdatedAtRef.current;
       queryClient.setQueriesData(documentQueryFilter(documentId), (old) =>
         mergeDocumentIntoDocumentCache(old, {
@@ -4667,14 +5428,14 @@ function PageEditorSessionBody({
         }),
       );
     },
-    [documentId, queryClient],
+    [documentId, queryClient, showLocalSourceVersion],
   );
 
   useEffect(() => {
     if (
       !isLinkedLocalSourceDocument ||
       document.title !== localTitleRef.current ||
-      document.content !== localContentRef.current ||
+      !sameSourceMarkdown(document.content, localContentRef.current) ||
       !document.updatedAt
     ) {
       return;
@@ -4705,6 +5466,7 @@ function PageEditorSessionBody({
       options: DocumentSaveOptions,
     ): Promise<DocumentSaveResult> => {
       let titleSaved = true;
+      let writtenTitle: string | undefined;
       const titleSave = liveCopyTitleSave({
         title,
         lastSavedTitle: lastSavedTitleRef.current.title,
@@ -4742,6 +5504,7 @@ function PageEditorSessionBody({
         ) {
           titleSaved = false;
         } else {
+          writtenTitle = title;
           adoptConfirmedSaveWatermarks({
             saved,
             savedAt: saved.updatedAt,
@@ -4759,6 +5522,7 @@ function PageEditorSessionBody({
       const writePathConfirmed = await liveCopyWritePath.confirmed();
       return liveCopyBodySaveResult({
         titleSaved,
+        ...(writtenTitle !== undefined ? { writtenTitle } : {}),
         bodyAcknowledged,
         writePathConfirmed,
         stillWritesThroughLiveCopy: bodyWritesThroughLiveCopyRef.current,
@@ -4776,6 +5540,7 @@ function PageEditorSessionBody({
         return { contentPersisted: false, outcome: "abandoned" };
       if (bodyWritesThroughLiveCopyRef.current)
         return saveWithLiveCopyBody(title, options);
+      content = bodyToSave(content);
       options = {
         ...options,
         editorSnapshotTitle: title,
@@ -4897,6 +5662,7 @@ function PageEditorSessionBody({
       }
 
       let saved: Document | DocumentUpdateResult;
+      let adoptedDisplacedWinner = false;
       if (
         updates.content !== undefined &&
         !isLinkedLocalSourceDocument &&
@@ -4907,9 +5673,15 @@ function PageEditorSessionBody({
         activeContentSavesRef.current += 1;
         let result;
         try {
+          // This save took its text already, so later typing doesn't hold it
+          // back. On a slow connection steady typing never empties the queue,
+          // and a merged agent edit would come back as a changed-elsewhere
+          // notice instead of saving.
           const collaborationFlushed =
             canEditWithoutCollaboration ||
-            (await flushBeforeSave(flushCollabUpdates));
+            (await flushBeforeSave(() =>
+              flushCollabUpdates({ editsSoFar: true }),
+            ));
           if (
             options.requireActiveEditorSession &&
             !editorSessionActiveRef.current
@@ -5028,6 +5800,25 @@ function PageEditorSessionBody({
         if (result.status === "superseded") {
           return { contentPersisted: false, outcome: "superseded" };
         }
+        if (result.status === "displaced-preserved") {
+          // The server kept another writer's version of a block this typing
+          // changed too and filed the typing in History. The editor still
+          // holds it: the page says so and lets the person choose what the
+          // page keeps, and edits wait in the recovery draft until then.
+          reportReconcileRef.current("conflict", localContentRef.current);
+          return {
+            contentPersisted: false,
+            recoveryDraft: {
+              title,
+              content: result.localDraft,
+              baseContent: result.document.content,
+              baseUpdatedAt: result.document.updatedAt,
+              ...(result.document.revision !== undefined
+                ? { baseRevision: result.document.revision }
+                : {}),
+            },
+          };
+        }
         if (result.status === "displaced") {
           const adopted = await retainThenAdoptDisplacedWinner({
             ownerVersion: contentEditVersion,
@@ -5047,6 +5838,7 @@ function PageEditorSessionBody({
           if (!adopted) {
             return { contentPersisted: false, outcome: "superseded" };
           }
+          adoptedDisplacedWinner = true;
           saved = result.document;
           content = result.document.content;
           updates.content = content;
@@ -5062,7 +5854,9 @@ function PageEditorSessionBody({
           (updates.title === undefined ||
             saved.document.title === updates.title) &&
           (updates.content === undefined ||
-            saved.document.content === updates.content)
+            saved.document.content === updates.content ||
+            (isLinkedLocalSourceDocument &&
+              sameSourceMarkdown(saved.document.content, updates.content)))
         )
           saved = saved.document;
       }
@@ -5079,15 +5873,20 @@ function PageEditorSessionBody({
         Object.keys(updates) as (keyof DocumentUpdates)[],
         options,
       );
-      adoptConfirmedSaveWatermarks({
-        saved,
-        savedAt,
-        title,
-        content,
-        updates,
-        lastSavedTitleRef,
-        lastSavedContentRef,
-      });
+      if (
+        !isLinkedLocalSourceDocument ||
+        options.writtenLocalSourceRevision === localSourceRevisionRef.current
+      ) {
+        adoptConfirmedSaveWatermarks({
+          saved,
+          savedAt,
+          title,
+          content,
+          updates,
+          lastSavedTitleRef,
+          lastSavedContentRef,
+        });
+      }
       if (
         updates.content !== undefined &&
         saved.revision &&
@@ -5114,6 +5913,9 @@ function PageEditorSessionBody({
       }
       settleConfirmedEdit();
 
+      if (adoptedDisplacedWinner)
+        return { contentPersisted: false, outcome: "displaced" };
+
       if (autoSync) {
         const status = queryClient.getQueryData<DocumentSyncStatus>(
           documentSyncStatusQueryKey(documentId),
@@ -5138,6 +5940,7 @@ function PageEditorSessionBody({
       };
     },
     [
+      bodyToSave,
       documentId,
       autoSync,
       canEditWithoutCollaboration,
@@ -5643,8 +6446,8 @@ function PageEditorSessionBody({
     const fieldsMatchingSaved: (keyof DocumentUpdates)[] = [];
     if (localTitleRef.current === lastSavedTitleRef.current.title)
       fieldsMatchingSaved.push("title");
-    if (localContentRef.current === lastSavedContentRef.current.content)
-      fieldsMatchingSaved.push("content");
+    const bodySaved = bodyMatchesSaved(localContentRef.current);
+    if (bodySaved) fieldsMatchingSaved.push("content");
     settleRevertedDocumentPersistence(
       persistenceErrorsRef.current,
       fieldsMatchingSaved,
@@ -5669,11 +6472,13 @@ function PageEditorSessionBody({
         recoveryDraftRef.current !== null ||
         readPrimaryPersistenceError() !== undefined,
       localTitle: localTitleRef.current,
-      localContent: localContentRef.current,
+      localContent: bodySaved
+        ? lastSavedContentRef.current.content
+        : localContentRef.current,
       savedTitle: lastSavedTitleRef.current,
       savedContent: lastSavedContentRef.current,
     });
-  }, [readPrimaryPersistenceError]);
+  }, [bodyMatchesSaved, readPrimaryPersistenceError]);
   publishEditorSaveStateRef.current = () => {
     const awareness = collabAwarenessRef.current;
     if (!awareness || isLocalFileDocument || isLinkedLocalSourceDocument)
@@ -6058,7 +6863,7 @@ function PageEditorSessionBody({
         historySessionId: historySessionRef.current.activity(documentId),
         editorSessionId: editorSessionIdRef.current!,
         title,
-        content,
+        content: bodyToSave(content),
         save: queueDocumentSave,
         canEditWhenQueued: canEditRef.current,
         contentEditVersion: contentEditVersionRef.current,
@@ -6098,6 +6903,7 @@ function PageEditorSessionBody({
       publishEditorSaveStateRef.current();
     },
     [
+      bodyToSave,
       flushPendingDocumentSave,
       isLinkedLocalSourceDocument,
       journalCurrentDraft,
@@ -6105,6 +6911,14 @@ function PageEditorSessionBody({
       queueDocumentSave,
     ],
   );
+  queueTitleSaveRef.current = (title) => {
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+      saveTimeoutRef.current = null;
+    }
+    pendingDocumentSaveRef.current = null;
+    debouncedSave(title, localContentRef.current);
+  };
 
   useEffect(() => {
     return () => {
@@ -6396,6 +7210,13 @@ function PageEditorSessionBody({
       if (error !== undefined) throw error.error;
     },
   };
+  const flushParticipantMountedRef = useRef(false);
+  useEffect(() => {
+    flushParticipantMountedRef.current = true;
+    return () => {
+      flushParticipantMountedRef.current = false;
+    };
+  }, []);
   const flushParticipantRef = useRef<ReturnType<
     typeof createDocumentFlushParticipant
   > | null>(null);
@@ -6403,6 +7224,7 @@ function PageEditorSessionBody({
     flushParticipantRef.current = createDocumentFlushParticipant({
       documentId: () => currentDocumentRef.current.id,
       identity: () =>
+        !flushParticipantMountedRef.current ||
         collabClientIdRef.current === null
           ? null
           : {
@@ -6464,15 +7286,20 @@ function PageEditorSessionBody({
         return;
       }
       patchDocumentCaches(queryClient, documentId, { title: newTitle });
+      unansweredTitleRef.current = { title: newTitle };
       if (host === "page") {
         refreshLandingTitleHintCache(queryClient, documentId, newTitle);
-        void rememberContentLandingDocument(documentId, newTitle).catch(
-          () => {},
-        );
+        void rememberContentLandingDocument({
+          documentId,
+          ...(newTitle.trim() ? { title: newTitle } : {}),
+          ...(databaseId ? { databaseId } : {}),
+          ...(viewId ? { viewId } : {}),
+        }).catch(() => {});
       }
       debouncedSave(newTitle, localContentRef.current);
     },
     [
+      databaseId,
       debouncedSave,
       documentId,
       editorCanEdit,
@@ -6482,6 +7309,7 @@ function PageEditorSessionBody({
       queryClient,
       retainActiveRecoveryDraft,
       updateReconcileDraft,
+      viewId,
     ],
   );
 
@@ -6502,6 +7330,8 @@ function PageEditorSessionBody({
       ),
     [allSavedSuggestions],
   );
+  const savedSuggestionsRef = useRef(savedSuggestions);
+  savedSuggestionsRef.current = savedSuggestions;
   const rememberFieldSuggestions = useCallback(
     (saved: ResourceSuggestion[]) => {
       setLocallyCreatedSuggestions((current) => {
@@ -6588,7 +7418,13 @@ function PageEditorSessionBody({
     [documentId, savedSuggestions],
   );
   const activeSuggestionOnPage =
-    hoveredSuggestionId ?? editingSuggestionId ?? selectedSuggestionId;
+    hoveredSuggestionId ??
+    editingSuggestionId ??
+    selectedSuggestionId ??
+    (steppedSuggestion &&
+    (!selectedThreadId || selectedThreadId === steppedSuggestion.threadId)
+      ? steppedSuggestion.suggestionId
+      : null);
   // Whichever word of a unit is active, all of its words light up.
   const activeUnitIds = useMemo(
     () =>
@@ -6616,7 +7452,7 @@ function PageEditorSessionBody({
     // Accept or Reject remaining shows its outcome on every member at once,
     // in the same render that projects the Page, until the server answers.
     const queuedSuggestions = suggestionsWithQueuedDecisions(
-      savedSuggestions,
+      suggestionsWithPieceReopening(savedSuggestions, reopeningPieceId),
       queuedDecisions,
     );
     const proposalMembers = pendingProposalDecision
@@ -6642,6 +7478,7 @@ function PageEditorSessionBody({
     pendingProposalDecision,
     pendingSuggestionDecision,
     queuedDecisions,
+    reopeningPieceId,
     savedSuggestions,
   ]);
   const pendingSuggestionDecisionContent =
@@ -6722,6 +7559,70 @@ function PageEditorSessionBody({
     resetSuggestionAutosave(suggestionAutosaveRef.current);
   }, []);
 
+  const refuseUnlessDraftFollowsPage = useCallback(
+    async (base: SuggestionDraftSession, refuse: () => void) => {
+      const editorClosed = () => suggestionAutosaveRef.current.disposed;
+      if (editorClosed()) {
+        refuse();
+        return;
+      }
+      const readPage = () =>
+        callAction(
+          "get-document",
+          {
+            id: documentId,
+            ...(databaseId ? { databaseId } : {}),
+            ...(databaseDocumentId ? { databaseDocumentId } : {}),
+          },
+          { method: "GET" },
+        );
+      let refreshedDocument: Awaited<ReturnType<typeof readPage>>;
+      try {
+        const [readDocument, readSuggestions] = await Promise.all([
+          readPage(),
+          suggestionsQuery.refetch(),
+        ]);
+        if (readSuggestions.isError) throw readSuggestions.error;
+        refreshedDocument = readDocument;
+      } catch {
+        refuse();
+        return;
+      }
+      if (editorClosed() || suggestionBaseRef.current?.id !== base.id) {
+        refuse();
+        return;
+      }
+      const newestPage = [
+        currentDocumentRef.current,
+        ...queryClient
+          .getQueriesData<Pick<Document, "content" | "revision" | "updatedAt">>(
+            documentQueryFilter(documentId),
+          )
+          .flatMap(([, cached]) => (cached ? [cached] : [])),
+      ].reduce<Pick<Document, "content" | "revision" | "updatedAt">>(
+        (newest, held) => laterPage(held, newest),
+        refreshedDocument,
+      );
+      if (newestPage === refreshedDocument)
+        patchDocumentCaches(queryClient, documentId, {
+          content: refreshedDocument.content,
+          revision: refreshedDocument.revision,
+          updatedAt: refreshedDocument.updatedAt,
+          bodyRevision: refreshedDocument.bodyRevision,
+          contentHash: refreshedDocument.contentHash,
+        });
+      refusedForOlderPageRef.current = {
+        page: newestPage,
+        sentRevision: base.baseRevision,
+        refuse,
+      };
+      suggestionDraftSaveFailedRef.current = false;
+      setSuggestionDraftSaveFailed(false);
+      setSuggestionPersistenceRevision((revision) => revision + 1);
+    },
+    [databaseDocumentId, databaseId, documentId, queryClient, suggestionsQuery],
+  );
+
   const persistSuggestionDraft = useCallback(
     async ({
       keepMode,
@@ -6731,12 +7632,13 @@ function PageEditorSessionBody({
       autosave: boolean;
     }): Promise<Map<string, ResourceSuggestion> | null> => {
       const base = suggestionBaseRef.current;
-      if (!base) return null;
+      if (!base || (autosave && refusedForOlderPageRef.current)) return null;
       const draft = suggestionDraftRef.current;
       const endSession = () => {
         clearSuggestionAutosave();
         setIsSuggesting(false);
         suggestionBaseRef.current = null;
+        refusedForOlderPageRef.current = null;
         setEditingSuggestionId(null);
         setSuggestionInitialSelection(null);
         setSuggestionAmendmentConflict(false);
@@ -6748,6 +7650,7 @@ function PageEditorSessionBody({
           suggestionAutosaveRef.current,
           suggestionDraftRef.current === draft,
         );
+        refusedForOlderPageRef.current = null;
         setSuggestionDraftSaveFailed(false);
         if (!keepMode) endSession();
         return persisted;
@@ -6903,6 +7806,7 @@ function PageEditorSessionBody({
         // amended elsewhere: writing this draft over it would discard that
         // change, so the author resolves the draft from the conflict banner.
         let changedElsewhere = false;
+        let amendmentRefused = false;
         for (const { key, suggestion } of plan.withdraw) {
           const withdrawn = await saveUnlessSuggestionChanged(
             suggestion,
@@ -6941,16 +7845,23 @@ function PageEditorSessionBody({
           const amended = await saveUnlessSuggestionChanged(
             target,
             async () => {
+              const baseRevision =
+                target.baseRevision === base.baseRevision
+                  ? undefined
+                  : base.baseRevision;
               const idempotencyKey = suggestionAmendmentIdempotencyKey(
                 suggestionAmendmentKeysRef.current,
                 target,
-                amendment.key,
+                baseRevision === undefined
+                  ? amendment.key
+                  : JSON.stringify([amendment.key, baseRevision]),
               );
               const suggestion = await updateSuggestion.mutateAsync({
                 id: target.id,
                 observedRevision: target.revision,
                 idempotencyKey,
                 operations: [amendment.operation],
+                ...(baseRevision === undefined ? {} : { baseRevision }),
               });
               return { idempotencyKey, suggestion };
             },
@@ -6958,6 +7869,7 @@ function PageEditorSessionBody({
           );
           if (amended.status === "changed") {
             changedElsewhere = true;
+            amendmentRefused = true;
             break;
           }
           entries.delete(amendment.previousKey);
@@ -6975,8 +7887,19 @@ function PageEditorSessionBody({
         }
         if (changedElsewhere) {
           adoptConfirmedSuggestions();
-          setSuggestionAmendmentConflict(true);
-          void queryClient.invalidateQueries(documentQueryFilter(documentId));
+          const conflict = () => {
+            if (suggestionAutosaveRef.current.disposed) {
+              if (!suggestionDraftSaveFailedRef.current)
+                toast.error(t("editor.suggestionAmendmentFailed"));
+              suggestionDraftSaveFailedRef.current = true;
+              return;
+            }
+            setSuggestionAmendmentConflict(true);
+            void queryClient.invalidateQueries(documentQueryFilter(documentId));
+          };
+          if (amendmentRefused && autosave)
+            await refuseUnlessDraftFollowsPage(base, conflict);
+          else conflict();
           return null;
         }
         if (create.length > 0) {
@@ -7055,25 +7978,35 @@ function PageEditorSessionBody({
           void queryClient.invalidateQueries(documentQueryFilter(documentId));
           return null;
         }
-        const alreadyFailed = suggestionDraftSaveFailedRef.current;
-        setSuggestionDraftSaveFailed(true);
-        if (autosave && !clientError) {
-          retrySuggestionAutosave(
-            suggestionAutosaveRef.current,
-            autosaveSuggestionDraft,
+        const refuse = () => {
+          const alreadyFailed = suggestionDraftSaveFailedRef.current;
+          suggestionDraftSaveFailedRef.current = true;
+          setSuggestionDraftSaveFailed(true);
+          if (autosave && !clientError) {
+            retrySuggestionAutosave(
+              suggestionAutosaveRef.current,
+              autosaveSuggestionDraft,
+            );
+          }
+          if (autosave && alreadyFailed) return;
+          toast.error(
+            t(
+              base.existingSuggestion
+                ? "editor.suggestionAmendmentFailed"
+                : "editor.suggestionCreateFailed",
+            ),
+            {
+              description: actionErrorMessage(error) ?? t("empty.genericError"),
+            },
           );
-        }
-        if (autosave && alreadyFailed) return null;
-        toast.error(
-          t(
-            base.existingSuggestion
-              ? "editor.suggestionAmendmentFailed"
-              : "editor.suggestionCreateFailed",
-          ),
-          {
-            description: actionErrorMessage(error) ?? t("empty.genericError"),
-          },
-        );
+        };
+        if (
+          autosave &&
+          !base.existingSuggestion &&
+          isSuggestionConflictActionError(error)
+        )
+          await refuseUnlessDraftFollowsPage(base, refuse);
+        else refuse();
         return null;
       } finally {
         if (!autosave) setIsSubmittingSuggestions(false);
@@ -7089,6 +8022,7 @@ function PageEditorSessionBody({
       documentId,
       amendmentTargetIsResolved,
       queryClient,
+      refuseUnlessDraftFollowsPage,
       suggestionAmendmentConflict,
       suggestionsQuery,
       t,
@@ -7189,9 +8123,12 @@ function PageEditorSessionBody({
     autosave.disposed = false;
     return () => {
       const unsaved = autosave.dirtySince !== null;
+      const refused = refusedForOlderPageRef.current;
+      refusedForOlderPageRef.current = null;
       clearSuggestionAutosave();
       autosave.disposed = true;
-      if (unsaved)
+      if (refused) refused.refuse();
+      else if (unsaved)
         void flushSuggestionDraftRef.current({
           keepMode: true,
           autosave: true,
@@ -7226,6 +8163,7 @@ function PageEditorSessionBody({
         : null;
       if (suggestion && !existing) return false;
       clearSuggestionAutosave();
+      refusedForOlderPageRef.current = null;
       createdSuggestionOperationsRef.current.clear();
       suggestionAmendmentKeysRef.current.clear();
       setSuggestionAmendmentConflict(false);
@@ -7318,18 +8256,44 @@ function PageEditorSessionBody({
   ]);
 
   const continueSuggestionModeFrom = useCallback(
-    (nextDocument: Document) => {
-      clearSuggestionAutosave();
-      createdSuggestionOperationsRef.current.clear();
-      suggestionAmendmentKeysRef.current.clear();
+    (
+      nextDocument: Pick<Document, "content" | "revision" | "updatedAt">,
+      options?: { keepOwnSuggestions?: boolean },
+    ) => {
+      const refused = refusedForOlderPageRef.current;
+      refusedForOlderPageRef.current = null;
       const initial = createDocumentSuggestionDraftSession({
         id: globalThis.crypto.randomUUID(),
         baseContent: nextDocument.content,
         baseRevision: canonicalSuggestionRevision(nextDocument),
         startedAt: new Date().toISOString(),
       });
+      const previous = suggestionBaseRef.current;
+      const carried =
+        options?.keepOwnSuggestions && previous
+          ? carryOwnSuggestions({
+              session: previous,
+              draft: suggestionDraftRef.current,
+              next: initial.session,
+              entries: createdSuggestionOperationsRef.current,
+              latest: (id) =>
+                savedSuggestionsRef.current.find(
+                  (suggestion) => suggestion.id === id,
+                ),
+              unsaved: refused !== null,
+            })
+          : null;
+      if (refused && options?.keepOwnSuggestions && !carried) {
+        refused.refuse();
+        return;
+      }
+      clearSuggestionAutosave();
+      createdSuggestionOperationsRef.current.clear();
+      for (const [key, entry] of carried?.entries ?? [])
+        createdSuggestionOperationsRef.current.set(key, entry);
+      suggestionAmendmentKeysRef.current.clear();
       suggestionBaseRef.current = initial.session;
-      setSuggestionDraft(initial.content);
+      setSuggestionDraft(carried?.content ?? initial.content);
       setSuggestionDraftUpdatedAt(nextDocument.updatedAt);
       setEditingSuggestionId(null);
       setSuggestionInitialSelection(null);
@@ -7337,8 +8301,9 @@ function PageEditorSessionBody({
       setCreationCollaborationSelection(null);
       setIsSuggesting(true);
       setSuggestionPersistenceRevision((revision) => revision + 1);
+      if (refused && carried) scheduleSuggestionAutosave();
     },
-    [clearSuggestionAutosave],
+    [clearSuggestionAutosave, scheduleSuggestionAutosave],
   );
 
   // Someone else's change moves the Page past the draft's start, and the
@@ -7359,16 +8324,24 @@ function PageEditorSessionBody({
     const check = () => {
       timer = null;
       const session = suggestionBaseRef.current;
+      const refused = refusedForOlderPageRef.current;
+      const page = refused
+        ? laterPage<Pick<Document, "content" | "revision" | "updatedAt">>(
+            document,
+            refused.page,
+          )
+        : document;
       const follow = suggestionPageFollow({
         session,
         page: {
-          content: document.content,
-          revision: canonicalSuggestionRevision(document),
-          updatedAt: document.updatedAt,
+          content: page.content,
+          revision: canonicalSuggestionRevision(page),
+          updatedAt: page.updatedAt,
         },
         draftUpdatedAt: suggestionDraftUpdatedAt,
         settled:
-          suggestionAutosaveRef.current.dirtySince === null &&
+          (suggestionAutosaveRef.current.dirtySince === null ||
+            refused !== null) &&
           !suggestionFlushRef.current &&
           !unresolvedProposalCreationRef.current &&
           !suggestionDecisionInFlightRef.current &&
@@ -7378,12 +8351,22 @@ function PageEditorSessionBody({
         now: Date.now(),
       });
       if (follow.kind === "wait") timer = setTimeout(check, follow.ms);
-      else if (follow.kind === "rebase" && session)
+      else if (follow.kind === "stay" && refused) {
+        refusedForOlderPageRef.current = null;
+        const movedToSameText =
+          session !== null && session.baseRevision !== refused.sentRevision;
+        if (movedToSameText) scheduleSuggestionAutosave();
+        else refused.refuse();
+      } else if (follow.kind === "rebase" && session) {
         suggestionBaseRef.current = {
           ...session,
           baseRevision: follow.baseRevision,
         };
-      else if (follow.kind === "restart") {
+        if (refused) {
+          refusedForOlderPageRef.current = null;
+          scheduleSuggestionAutosave();
+        }
+      } else if (follow.kind === "restart") {
         // The editor reports typing to the draft on its next task, so a key
         // pressed just before this check hasn't arrived yet. Move only after
         // that report has had its turn and changed nothing.
@@ -7391,7 +8374,7 @@ function PageEditorSessionBody({
         timer = setTimeout(() => {
           timer = null;
           if (suggestionDraftChangedAtRef.current === changedAt)
-            continueSuggestionModeFrom(document);
+            continueSuggestionModeFrom(page, { keepOwnSuggestions: true });
           else check();
         }, 0);
       }
@@ -7407,6 +8390,7 @@ function PageEditorSessionBody({
     isSuggesting,
     pendingProposalDecision,
     pendingSuggestionDecision,
+    scheduleSuggestionAutosave,
     suggestionAmendmentConflict,
     suggestionDraftSaveFailed,
     suggestionDraftUpdatedAt,
@@ -7718,7 +8702,7 @@ function PageEditorSessionBody({
   ]);
 
   const handleSuggestionModeChange = useCallback(
-    async (next: boolean) => {
+    async (next: boolean, { fromSelectionToolbar = false } = {}) => {
       if (next) {
         if (!canSuggest || startingSuggestionRef.current) return;
         const initialSelection = pageActionsSelectionRef.current;
@@ -7759,7 +8743,10 @@ function PageEditorSessionBody({
             return;
           }
           if (
-            !shouldResumeSelectedSuggestionFromPageActions(initialSelection)
+            !shouldResumeSelectedSuggestionFromPageActions(
+              initialSelection,
+              fromSelectionToolbar,
+            )
           ) {
             if (
               !startSuggestionDraft(readyDocument, undefined, initialSelection)
@@ -7813,6 +8800,14 @@ function PageEditorSessionBody({
     canResume: documentFresh && canSuggest && (!canEdit || editorCanEdit),
     resume: resumeSuggestionMode,
   });
+
+  const handleSuggestEdit = useCallback(
+    (selection: VisualEditorSelectionSnapshot | null) => {
+      pageActionsSelectionRef.current = selection;
+      void handleSuggestionModeChange(true, { fromSelectionToolbar: true });
+    },
+    [handleSuggestionModeChange],
+  );
 
   const capturePageActionsSelection = useCallback(
     (includeRemembered = false) => {
@@ -7980,10 +8975,15 @@ function PageEditorSessionBody({
     suggestionPersistenceRevision,
   ]);
 
+  const suggestionMarkdown =
+    pendingSuggestionDecisionContent ??
+    (isSuggesting ? suggestionDraft : document.content);
+  const suggestionMarkdownRef = useRef(suggestionMarkdown);
+  useLayoutEffect(() => {
+    suggestionMarkdownRef.current = suggestionMarkdown;
+  }, [suggestionMarkdown]);
   const visualSuggestions = useMemo<VisualEditorSuggestion[]>(() => {
-    const currentMarkdown =
-      pendingSuggestionDecisionContent ??
-      (isSuggesting ? suggestionDraft : document.content);
+    const currentMarkdown = suggestionMarkdown;
     const observedTransition =
       observedSuggestionDecisionTransition(
         pendingSuggestionDecision,
@@ -8026,7 +9026,14 @@ function PageEditorSessionBody({
       }
     }
     const presentations = replaceAcceptedSuggestionPresentations(
-      ordinaryPresentations,
+      reopenedSuggestionPresentations(
+        ordinaryPresentations,
+        displaySavedSuggestions.filter(
+          (suggestion) => suggestion.id !== editingSuggestionId,
+        ),
+        reopenedSuggestions,
+        currentMarkdown,
+      ),
       [
         ...acceptedPresentations,
         ...queuedAcceptedPresentations(queuedDecisions),
@@ -8038,29 +9045,44 @@ function PageEditorSessionBody({
     );
   }, [
     decidingSuggestionIds,
-    document.content,
     editingSuggestionId,
-    isSuggesting,
     pendingSuggestionDecision,
     pendingProposalDecision,
     pendingSuggestionDecisionContent,
     displaySavedSuggestions,
     queuedDecisions,
     sessionSuggestionVisuals,
-    suggestionDraft,
     documentId,
     renderedSuggestionTransitions,
+    reopenedSuggestions,
+    suggestionMarkdown,
   ]);
+  const reopenedAwaitingHighlight = useMemo(
+    () =>
+      reopenedSuggestionsAwaitingHighlight(
+        reopenedSuggestions,
+        anchoredSuggestionIds,
+      ),
+    [anchoredSuggestionIds, reopenedSuggestions],
+  );
   const sidebarSuggestions = useMemo(() => {
-    if (sessionSuggestionVisuals.length === 0) return displaySavedSuggestions;
+    const shown = suggestionsAsAcceptedUntilDrawn(
+      displaySavedSuggestions,
+      reopenedAwaitingHighlight,
+    );
+    if (sessionSuggestionVisuals.length === 0) return shown;
     const editing = new Map(
       sessionSuggestionVisuals.map((visual) => [visual.id, visual.operations]),
     );
-    return displaySavedSuggestions.map((suggestion) => {
+    return shown.map((suggestion) => {
       const operations = editing.get(suggestion.id);
       return operations ? { ...suggestion, operations } : suggestion;
     });
-  }, [displaySavedSuggestions, sessionSuggestionVisuals]);
+  }, [
+    displaySavedSuggestions,
+    reopenedAwaitingHighlight,
+    sessionSuggestionVisuals,
+  ]);
 
   useEffect(() => {
     void setClientAppState(
@@ -8093,11 +9115,16 @@ function PageEditorSessionBody({
       recovery: ReconcileRecoveryDraft,
       reconcileBase?: ReconcileSaveBase,
       telemetryOrigin?: "recovery",
-    ) => {
-      if (!editorCanEdit) return false;
+    ): Promise<DocumentSaveResult> => {
+      if (!editorCanEdit) return { contentPersisted: false };
       contentEditVersionRef.current += 1;
       editorEditGenerationRef.current += 1;
-      const authoredBase = authoredContentBase();
+      // A draft saved against a reviewed body was written over that body:
+      // keeping it is the choice, so the server isn't asked to merge it with
+      // what the draft replaces.
+      const authoredBase = reconcileBase
+        ? { revision: reconcileBase.revision, content: reconcileBase.content }
+        : authoredContentBase();
       authoredContentIntentRef.current = {
         editGeneration: editorEditGenerationRef.current,
         baseRevision: authoredBase.revision,
@@ -8141,7 +9168,7 @@ function PageEditorSessionBody({
           telemetryOrigin,
         },
       );
-      return result.contentPersisted;
+      return result;
     },
     [
       authoredContentBase,
@@ -8150,8 +9177,8 @@ function PageEditorSessionBody({
       queueDocumentSave,
     ],
   );
-  reconcileSaveRef.current = (draft, base) =>
-    handleContentSaveNow(draft, base, "recovery");
+  reconcileSaveRef.current = async (draft, base) =>
+    reconcileSaveOutcome(await handleContentSaveNow(draft, base, "recovery"));
   reconcileRetainRef.current = ({ localTitle, localDraft }) =>
     queueRecoveryDraftRetention(
       localTitle,
@@ -8342,19 +9369,23 @@ function PageEditorSessionBody({
         return "retained";
       }
       if (
-        newContent === localContentRef.current &&
+        (newContent === localContentRef.current ||
+          bodyMatchesSaved(newContent)) &&
         !readEditorSaveState().unsavedEdits
       )
         return "unchanged";
       authoredContentBaseRef.current.edited(newContent);
-      return (await handleContentSaveNow({
-        localTitle: localTitleRef.current,
-        localDraft: newContent,
-      }))
+      return (
+        await handleContentSaveNow({
+          localTitle: localTitleRef.current,
+          localDraft: newContent,
+        })
+      ).contentPersisted
         ? "persisted"
         : "failed";
     },
     [
+      bodyMatchesSaved,
       editorCanEdit,
       handleContentChange,
       handleContentSaveNow,
@@ -8516,6 +9547,8 @@ function PageEditorSessionBody({
       saveTimeoutRef.current = null;
       pendingDocumentSaveRef.current = null;
     }
+    pendingLocalSourceRef.current = null;
+    setLocalSourceText(null);
     localSourceRevisionRef.current = localSourceConflict.diskRevision;
     localTitleRef.current = next.title;
     localContentRef.current = next.content;
@@ -8539,18 +9572,51 @@ function PageEditorSessionBody({
     setPendingComment,
     changePendingComment,
     completePendingComment,
+    prefillPendingComment,
   } = usePendingCommentDraft(documentId);
-  const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
+  // The page shows Properties only in a Collection's peek. Elsewhere a new
+  // Comment on one is written, and waits, under its row in Info, so the
+  // page's margin and Discussion leave it out.
+  const propertiesOnPage =
+    host === "preview" && !!document.databaseMembership && !isLocalFileDocument;
+  const pagePendingComment =
+    pendingComment?.property && !propertiesOnPage ? null : pendingComment;
+  const hasPendingComment = !!pendingComment;
+  const pendingPropertyId = pendingComment?.property?.propertyId;
+  const pendingWritten =
+    !!pendingComment &&
+    (pendingComment.submitting ||
+      !!pendingComment.text.trim() ||
+      pendingComment.mentions.length > 0 ||
+      !!pendingComment.aiDraft);
   const [hoveredThreadId, setHoveredThreadId] = useState<string | null>(null);
-  const [utilityPanelSheetContainer, setUtilityPanelSheetContainer] =
-    useState<HTMLElement | null>(null);
-  const utilityPanelSheetCloseRef = useRef<HTMLButtonElement>(null);
-  const utilityPanelRegionRef = useRef<HTMLElement>(null);
-  const utilityPanelSheetTriggerRef = useRef<HTMLElement | null>(null);
+  // The Property whose threads, or new Comment, Info shows under its row.
+  const [infoPropertyId, setInfoPropertyId] = useState<string | null>(null);
+  // A new Comment with words in it, asked back: under its Property in Info,
+  // where a folded line holding it opens, or beside the Page's text. It then
+  // comes into view with the caret in it.
+  const [pendingReveal, setPendingReveal] = useState<{
+    propertyId: string | null;
+    key: number;
+  } | null>(null);
+  const pagePanelRef = useRef<HTMLElement>(null);
+  const pagePanelSpacerRef = useRef<HTMLDivElement>(null);
+  const pagePanelHeadingRef = useRef<HTMLHeadingElement>(null);
+  const agentSlotRef = useRef<HTMLDivElement>(null);
+  const agentHeadSlotRef = useRef<HTMLDivElement>(null);
+  // The panel head's tool slot; Discussion portals its controls there.
+  const [pagePanelHeadTools, setPagePanelHeadTools] =
+    useState<HTMLDivElement | null>(null);
+  const pagePanelOpenRef = useRef(false);
+  const pagePanelLastTabRef = useRef<DocumentPagePanelTab | null>(null);
+  const pagePanelReturnFocusRef = useRef<HTMLElement | null>(null);
+  const pagePanelFocusInsideRef = useRef<boolean | "heading">(false);
+  // A row preview's panel sits in the same document as its collection's.
+  const pagePanelId = host === "page" ? undefined : "document-row-panel";
+  const pagePanelComposerRef = useRef<TiptapComposerHandle>(null);
+  const pagePanelEscapeRef = useRef(false);
   const commentsHistoryTriggerRef = useRef<HTMLButtonElement>(null);
   const utilityPanelFocusFallbackRef = useRef<HTMLButtonElement>(null);
-  const utilityPanelFocusGenerationRef = useRef(0);
-  const utilityPanelRegionWasOpenRef = useRef(false);
   const activeThreadId = hoveredThreadId ?? selectedThreadId;
   const replyDrafts = useCommentReplyDrafts(documentId, session?.email);
   const [pendingCommentTargetValid, setPendingCommentTargetValid] =
@@ -8603,6 +9669,7 @@ function PageEditorSessionBody({
   const [focusSuggestionId, setFocusSuggestionId] = useState<string | null>(
     null,
   );
+  const [focusPageComposer, setFocusPageComposer] = useState(false);
   const appliedSuggestionLinkRef = useRef<string | null>(null);
   const {
     data: threads,
@@ -8612,6 +9679,7 @@ function PageEditorSessionBody({
     refetch: refetchComments,
   } = useComments(
     !isLocalFileDocument && !mcpDirectoryWidgetReadOnly ? documentId : null,
+    session?.email,
   );
   // The Clips placed in the page show their own comments, saved in Clips,
   // in the margin beside the page's.
@@ -8777,7 +9845,18 @@ function PageEditorSessionBody({
     ? pagePropertiesQuery.data
     : undefined;
   const pageProperties = pagePropertiesInScope?.properties;
+  const builderArticleRow = pageProperties?.find(
+    (property) => property.definition.systemRole === "builder_status",
+  );
   const pagePropertiesFailed = !pageProperties && pagePropertiesQuery.isError;
+  const pendingHeld = pendingCommentHeld(
+    { propertyId: pendingPropertyId, written: pendingWritten },
+    pageProperties,
+  );
+  // A Property's new Comment with words in it, waiting in Info and out of
+  // sight once Info closes.
+  const heldPropertyCommentId =
+    pendingHeld && !propertiesOnPage ? pendingPropertyId : undefined;
   const addressRowView = useContentDatabaseRowView(
     pagePropertiesDatabaseId,
     databaseDocumentId ??
@@ -8793,6 +9872,7 @@ function PageEditorSessionBody({
   const documentLayoutRef = useRef<HTMLDivElement>(null);
   const commentLaneRef = useRef<HTMLElement>(null);
   const anchoredCommentRef = useRef<HTMLElement>(null);
+  const previewControlsSlot = usePreviewControls()?.slot ?? null;
   const [anchoredCommentPosition, setAnchoredCommentPosition] =
     useState<AnchoredCommentPosition | null>(null);
   const [commentLaneOffset, setCommentLaneOffset] = useState(0);
@@ -8805,24 +9885,35 @@ function PageEditorSessionBody({
   const measuredCommentSurfaces = useElementWidthValue(
     documentLayoutRef,
     commentSurfacesForEditorWidth,
-    resolveCommentSurfaces({ pageWidth: 0, viewportWidth: window.innerWidth }),
+    resolveCommentSurfaces({ pageWidth: 0 }),
     !shellCommentSurfaces,
   );
   const commentSurfaces = shellCommentSurfaces ?? measuredCommentSurfaces;
-  const hasUtilityRailSpace = commentSurfaces.list === "rail";
   const hasInlineCommentSpace = commentSurfaces.margin === "lane";
   const showCommentsHistoryDrawer =
     utilityPanel === "comments" && commentsBrowseOpen;
-  useContentUtilityRail(
-    host === "page" && (showCommentsHistoryDrawer || utilityPanel === "info"),
+  const pagePanelLayout = useElementWidthValue(
+    documentLayoutRef,
+    panelLayoutForEditorWidth,
+    resolveContentPanel({ rowWidth: 0, viewportWidth: window.innerWidth }),
   );
-  const showDesktopCommentsHistory =
-    showCommentsHistoryDrawer &&
-    documentEditorHasDesktopCommentSurface({
-      commentsHistoryDrawerOpen: showCommentsHistoryDrawer,
-      hasUtilityRailSpace,
-      hasInlineCommentSpace,
-    });
+  // A row preview's sheet covers the page's panel, so the agent stays there
+  // and the preview's own panel holds Discussion and Info.
+  const agent = useAgentPanelState();
+  const showAgentTab = useAgentPanelSlot(
+    agentSlotRef,
+    host === "page",
+    agentHeadSlotRef,
+  );
+  const agentInPanel = showAgentTab && agent.inPanel;
+  const utilityPanelTab = documentPagePanelTab({
+    agentInPanel: false,
+    commentsHistoryDrawerOpen: showCommentsHistoryDrawer,
+    utilityPanel,
+    selectedSuggestionId,
+    hasInlineCommentSpace,
+  });
+  const requestedPanelTab = agentInPanel ? "agent" : utilityPanelTab;
   // A comment on the whole page lives in Discussion, not the margin, so it
   // must not hold open an otherwise empty margin either.
   const hasOpenCommentThreads =
@@ -8831,14 +9922,9 @@ function PageEditorSessionBody({
       (thread) => !thread.resolved && !isPageCommentThread(thread),
     ) ??
       false);
-  // A suggestion whose text is gone lives in the comments panel only, so it
-  // must not hold open an otherwise empty margin.
   const hasOpenSuggestions =
     presentedSuggestions.some(
-      (suggestion) =>
-        suggestion.status === "pending" &&
-        (!anchoredSuggestionIds ||
-          anchoredSuggestionIds.includes(suggestion.id)),
+      (suggestion) => suggestion.status === "pending",
     ) ||
     draftSuggestions.length > 0 ||
     fieldSuggestions.hasOpen;
@@ -8850,15 +9936,6 @@ function PageEditorSessionBody({
           thread.threadId === selectedThreadId && !isPageCommentThread(thread),
       ) ??
         false));
-  const showInlineComments = documentEditorShowsInlineComments({
-    showIndicators: showCommentIndicators,
-    hasUtilityRailSpace: hasInlineCommentSpace,
-    commentsHistoryDrawerOpen: showCommentsHistoryDrawer,
-    utilityPanel,
-    hasOpenCommentThreads: hasOpenCommentThreads || hasOpenSuggestions,
-    hasSelectedCommentThread,
-    hasPendingComment: !!pendingComment,
-  });
   // A failed read says nothing about whether the page still has open review,
   // so the remembered margin holds until both reads answer.
   const reviewReadsSettled = documentEditorReviewReadsSettled({
@@ -8873,23 +9950,6 @@ function PageEditorSessionBody({
   const pageHadOpenReview = useMemo(
     () => host === "page" && readPageShapeHint(documentId) === "review",
     [documentId, host],
-  );
-  const reserveInlineReviewSpace = documentEditorReservesInlineReviewSpace({
-    showInlineComments,
-    preserveInlineReviewSpace:
-      preserveInlineReviewSpace || (pageHadOpenReview && !reviewReadsSettled),
-    hasInlineCommentSpace,
-    isDatabasePage: Boolean(document.database),
-  });
-  const scrollContentRef = useRef<HTMLDivElement>(null);
-  const pageColumnRef = useRef<HTMLDivElement>(null);
-  useReviewMarginSlide(
-    {
-      scroller: scrollContainerRef,
-      content: scrollContentRef,
-      column: pageColumnRef,
-    },
-    reserveInlineReviewSpace,
   );
   const hasOpenReview = hasOpenCommentThreads || hasOpenSuggestions;
   useEffect(() => {
@@ -8928,11 +9988,33 @@ function PageEditorSessionBody({
       setPendingComment(null, { keepWritten: true });
       setHoveredThreadId(null);
       setSelectedThreadId(threadId);
-      setCommentsBrowseOpen(preserveBrowseContext || !!pageThread);
+      setDiscussionPeekThreadId(null);
+      // With the panel open there is no margin to open beside.
+      setCommentsBrowseOpen(
+        preserveBrowseContext || !!pageThread || pagePanelOpenRef.current,
+      );
       setUtilityPanel("comments");
     },
     [],
   );
+
+  // One new Comment at a time: starting one on the Page's text, a block or a
+  // Clip brings back the words waiting under a Property in Info instead of
+  // replacing them.
+  const returnToHeldPropertyComment = useCallback(() => {
+    if (!heldPropertyCommentId) return false;
+    setSelectedSuggestionId(null);
+    setSelectedThreadId(null);
+    setHoveredThreadId(null);
+    setCommentsBrowseOpen(false);
+    setDiscussionPeekThreadId(null);
+    setUtilityPanel("info");
+    setPendingReveal((current) => ({
+      propertyId: heldPropertyCommentId,
+      key: (current?.key ?? 0) + 1,
+    }));
+    return true;
+  }, [heldPropertyCommentId]);
 
   // Text in another Blocks field's tab is commented in that tab.
   const handleFieldComment = useCallback(
@@ -8943,18 +10025,21 @@ function PageEditorSessionBody({
       anchor?: CommentTextAnchor,
       range?: { from: number; to: number },
     ) => {
+      if (returnToHeldPropertyComment()) return;
       setPendingComment({ quotedText, offsetTop, anchor, range, fieldId });
       setCommentsBrowseOpen(false);
+      setDiscussionPeekThreadId(null);
       setUtilityPanel("comments");
       setSelectedThreadId(null);
       setHoveredThreadId(null);
     },
-    [setPendingComment],
+    [returnToHeldPropertyComment, setPendingComment],
   );
   // A comment on a whole block, such as a video, in the body or in the
   // Blocks field tab `fieldId`.
   const handleBlockComment = useCallback(
     (target: CommentBlockTarget, offsetTop: number, fieldId?: string) => {
+      if (returnToHeldPropertyComment()) return;
       setPendingComment({
         quotedText: "",
         offsetTop,
@@ -8963,11 +10048,12 @@ function PageEditorSessionBody({
         ...(fieldId ? { fieldId } : {}),
       });
       setCommentsBrowseOpen(false);
+      setDiscussionPeekThreadId(null);
       setUtilityPanel("comments");
       setSelectedThreadId(null);
       setHoveredThreadId(null);
     },
-    [setPendingComment],
+    [returnToHeldPropertyComment, setPendingComment],
   );
   const clipCommentSourcesRef = useRef(clipCommentSources);
   clipCommentSourcesRef.current = clipCommentSources;
@@ -8980,6 +10066,7 @@ function PageEditorSessionBody({
         : {
             canCompose: canComment,
             compose: (recordingId, ms) => {
+              if (returnToHeldPropertyComment()) return;
               const fieldId =
                 clipCommentSourcesRef.current.find(
                   (source) => source.recordingId === recordingId,
@@ -8991,6 +10078,7 @@ function PageEditorSessionBody({
                 ...(fieldId ? { fieldId } : {}),
               });
               setCommentsBrowseOpen(false);
+              setDiscussionPeekThreadId(null);
               setUtilityPanel("comments");
               setSelectedThreadId(null);
               setHoveredThreadId(null);
@@ -9002,6 +10090,7 @@ function PageEditorSessionBody({
       canComment,
       isLocalFileDocument,
       mcpDirectoryWidgetReadOnly,
+      returnToHeldPropertyComment,
       setPendingComment,
     ],
   );
@@ -9053,12 +10142,11 @@ function PageEditorSessionBody({
     threads,
     suggestions: reviewSuggestions,
     draftSuggestions: reviewDraftSuggestions,
-    anchoredSuggestionIds: reviewAnchoredSuggestionIds,
     selectedThreadId,
     selectedSuggestionId,
     focusSuggestionId,
     hoveredThreadId,
-    pendingComment,
+    pendingComment: pagePendingComment,
     showCommentIndicators,
     onComment: canComment ? handleFieldComment : undefined,
     onBlockComment: canComment ? handleFieldBlockComment : undefined,
@@ -9069,81 +10157,207 @@ function PageEditorSessionBody({
     () => commentRailThreads(clipThreads, blockFieldComments.openFieldId),
     [blockFieldComments.openFieldId, clipThreads],
   );
-  const showDesktopInfoPanel = utilityPanel === "info" && hasUtilityRailSpace;
-  const showDesktopRightRail = showInlineComments || showDesktopInfoPanel;
+  const marginWanted = documentEditorShowsInlineComments({
+    showIndicators: showCommentIndicators,
+    hasInlineCommentSpace,
+    hasOpenCommentThreads:
+      hasOpenCommentThreads ||
+      hasOpenSuggestions ||
+      documentEditorHasFreshAiResolution(
+        threads,
+        blockFieldComments.openFieldId,
+        commentAi.freshResolutions,
+      ),
+    hasSelectedCommentThread,
+    hasPendingComment: !!pagePendingComment,
+  });
+  const pagePanel = usePagePanelMotion(requestedPanelTab, marginWanted);
+  // The margin gives its space back with the panel's arrival and takes it again
+  // as the panel leaves, so the page moves once; its comments wait until the
+  // panel has gone.
+  const marginReserved = marginWanted && !pagePanel.tab;
+  const showInlineComments = marginReserved && !pagePanel.closing;
+  if (pagePanel.tab) pagePanelLastTabRef.current = pagePanel.tab;
+  const reserveInlineReviewSpace = documentEditorReservesInlineReviewSpace({
+    showInlineComments: marginReserved,
+    preserveInlineReviewSpace:
+      preserveInlineReviewSpace || (pageHadOpenReview && !reviewReadsSettled),
+    hasInlineCommentSpace: hasInlineCommentSpace && !pagePanel.tab,
+    isDatabasePage: Boolean(document.database),
+  });
+  const scrollContentRef = useRef<HTMLDivElement>(null);
+  const pageColumnRef = useRef<HTMLDivElement>(null);
+  useReviewMarginSlide(
+    {
+      scroller: scrollContainerRef,
+      content: scrollContentRef,
+      column: pageColumnRef,
+      panelSpacer: pagePanelSpacerRef,
+    },
+    reserveInlineReviewSpace,
+    !!pagePanel.tab && pagePanelLayout.mode === "dock",
+  );
   const showAnchoredCommentPopover =
     !showCommentsHistoryDrawer &&
     utilityPanel === "comments" &&
-    !hasInlineCommentSpace &&
+    (!hasInlineCommentSpace || !!pagePanel.tab) &&
     !blockFieldComments.tabSwitchPending &&
-    ((!!pendingComment && blockFieldComments.pendingVisible) ||
+    ((!!pagePendingComment && blockFieldComments.pendingVisible) ||
       !!selectedThreadId);
-  // A panel without a docked rail opens over the page. Only a phone gets
-  // the modal Sheet: wider, the Sheet would cover a docked agent panel.
-  const showUtilityPanelOffColumn = documentEditorShowsUtilityPanelSheet({
-    utilityPanel,
-    commentsHistoryDrawerOpen: showCommentsHistoryDrawer,
-    hasUtilityRailSpace,
-    hasInlineCommentSpace,
-    selectedSuggestionId,
-  });
-  const showUtilityPanelSheet =
-    showUtilityPanelOffColumn &&
-    (commentSurfaces.list === "sheet" ||
-      (utilityPanel === "comments" && shellLayout?.agentPanel === "overlay"));
-  const showUtilityPanelRegion =
-    showUtilityPanelOffColumn && commentSurfaces.list === "region-list";
-  const hasFocusedCommentReply =
-    replyDrafts.focus.current?.documentId === documentId;
-
+  // Discussion steps aside only where it covers the page, and comes back once
+  // the window has room for it beside the page, or once its thread resolves
+  // or goes away.
+  const peekThread = discussionPeekThread(
+    threads,
+    discussionPeekThreadId,
+    pagePanel.tab === "comments" && pagePanelLayout.mode !== "dock",
+  );
+  const peeking = !!peekThread;
   useEffect(() => {
-    if (showUtilityPanelRegion) {
-      if (
-        !utilityPanelRegionWasOpenRef.current &&
-        utilityPanelRegionShouldReceiveFocus({
-          openerConnected: !!utilityPanelSheetTriggerRef.current?.isConnected,
-          focusOnBody:
-            globalThis.document.activeElement === globalThis.document.body,
-        })
-      ) {
-        utilityPanelRegionRef.current?.focus();
-      }
-      utilityPanelRegionWasOpenRef.current = true;
+    if (!discussionPeekThreadId || peeking) return;
+    const threadId = discussionPeekThreadId;
+    setDiscussionPeekThreadId(null);
+    // Ended on its own while Discussion stays open: focus that went with the
+    // bar's button lands on the thread's Show, or on the tab once the thread
+    // is gone. Focus somewhere else stays where it is.
+    if (pagePanel.tab !== "comments") return;
+    const active = globalThis.document.activeElement;
+    if (active && active !== globalThis.document.body) return;
+    requestAnimationFrame(() => {
+      const target =
+        pagePanelRef.current?.querySelector(
+          `[data-thread-card="${CSS.escape(threadId)}"] button[data-discussion-subject]`,
+        ) ??
+        globalThis.document.querySelector(
+          `[data-page-editor-owner="${CSS.escape(pageEditorOwner)}"] [data-document-panel-tab="comments"]`,
+        );
+      if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+    });
+  }, [discussionPeekThreadId, pageEditorOwner, pagePanel.tab, peeking]);
+
+  // Escape closes what is innermost, so a reply box or a card goes first. A
+  // reply left open in Discussion doesn't show behind another tab, or while
+  // Discussion has stepped aside, so it doesn't hold Escape then.
+  const { openReply } = replyDrafts;
+  pagePanelEscapeRef.current = pagePanelEscapeCloses({
+    tab: pagePanel.tab,
+    replyOpen: !peeking && !!(openReply?.threadId || openReply?.suggestionId),
+    commentCardOpen: showAnchoredCommentPopover,
+  });
+
+  // A phone's sheet covers the page under the header, so nothing behind it
+  // takes focus; the header's tabs stay live above it to switch or close.
+  const pageUnderSheet =
+    !!pagePanel.tab && pagePanelLayout.mode === "sheet" && !peeking;
+
+  const pagePanelModeRef = useRef(pagePanelLayout.mode);
+  pagePanelModeRef.current = pagePanelLayout.mode;
+  // Discussion's Show. A Property opens in Info, its row marked as the
+  // thread's; text, which the sidebar has scrolled to, rings once and, where
+  // the panel covers it, has Discussion step aside.
+  const showThreadSubject = useCallback((thread: CommentThread) => {
+    const propertyId = thread.property?.propertyId;
+    if (propertyId) {
+      setDiscussionPeekThreadId(null);
+      setSelectedSuggestionId(null);
+      setHoveredThreadId(null);
+      // Info lists a resolved thread only while it's the selected one.
+      setSelectedThreadId(thread.resolved ? thread.threadId : null);
+      setInfoPropertyId(propertyId);
+      setCommentsBrowseOpen(false);
+      setUtilityPanel("info");
+      // Info draws in the panel's next frame.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const row = pagePanelRef.current?.querySelector<HTMLElement>(
+            `[data-property-row="${CSS.escape(propertyId)}"]`,
+          );
+          if (!row) return;
+          row.scrollIntoView({
+            block: "center",
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+          });
+          pulseShownSubject([row]);
+          // The row's count, which closes its threads again, or with none
+          // open, its way to start one.
+          row
+            .querySelector<HTMLElement>(
+              "[data-property-comment-marker], [data-property-comment-start]",
+            )
+            ?.focus({ preventScroll: true });
+        }),
+      );
       return;
     }
-    if (!utilityPanelRegionWasOpenRef.current) return;
+    // The highlight redraws as the thread becomes the selected one, so the
+    // ring waits for it.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        pulseShownSubject(
+          pageCommentMarks(scrollContainerRef.current, thread.threadId),
+        ),
+      ),
+    );
+    if (pagePanelModeRef.current !== "dock") {
+      setDiscussionPeekThreadId(thread.threadId);
+    }
+  }, []);
+  const leaveDiscussionPeek = useCallback(() => {
+    const threadId = discussionPeekThreadId;
+    setDiscussionPeekThreadId(null);
+    if (!threadId) return;
+    // Back where Show was pressed, on the thread's Show.
+    requestAnimationFrame(() => {
+      const show = pagePanelRef.current?.querySelector(
+        `[data-thread-card="${CSS.escape(threadId)}"] [data-discussion-subject]`,
+      );
+      if (show instanceof HTMLElement) show.focus({ preventScroll: true });
+    });
+  }, [discussionPeekThreadId]);
 
-    const transferredToRail =
-      showDesktopCommentsHistory || showDesktopInfoPanel;
-    if (utilityPanel && !transferredToRail) return;
-    utilityPanelRegionWasOpenRef.current = false;
-
-    const focusGeneration = utilityPanelFocusGenerationRef.current;
-    const restoreTarget = utilityPanelSheetTriggerRef.current;
-    const fallbackTarget =
-      utilityPanel === "comments" &&
-      commentsHistoryTriggerRef.current?.isConnected
-        ? commentsHistoryTriggerRef.current
-        : utilityPanelFocusFallbackRef.current;
-    globalThis.setTimeout(() => {
-      if (utilityPanelFocusGenerationRef.current !== focusGeneration) return;
-      (restoreTarget?.isConnected ? restoreTarget : fallbackTarget)?.focus();
-      utilityPanelSheetTriggerRef.current = null;
-    }, 0);
-  }, [
-    showDesktopCommentsHistory,
-    showDesktopInfoPanel,
-    showUtilityPanelRegion,
-    utilityPanel,
-  ]);
-
+  const pagePanelTab = pagePanel.tab;
   useEffect(() => {
-    if (utilityPanel) setLastUtilityPanel(utilityPanel);
-  }, [utilityPanel]);
-
-  useEffect(() => {
-    if (showDesktopCommentsHistory) setCommentsHistoryRailMounted(true);
-  }, [showDesktopCommentsHistory]);
+    const wasOpen = pagePanelOpenRef.current;
+    pagePanelOpenRef.current = !!pagePanelTab;
+    const panel = pagePanelRef.current;
+    if (pagePanelTab) {
+      if (!pagePanelFocusInsideRef.current) return;
+      const focusHeading = pagePanelFocusInsideRef.current === "heading";
+      pagePanelFocusInsideRef.current = false;
+      const composer =
+        pagePanelTab === "comments" && !focusHeading
+          ? pagePanelComposerRef.current
+          : null;
+      if (composer) {
+        composer.focus();
+        return;
+      }
+      // The agent's own open event moves on to its composer once the chat
+      // loads, and the heading takes focus back if that box then switches off.
+      if (pagePanelTab === "agent") {
+        if (!panel?.contains(globalThis.document.activeElement)) {
+          pagePanelHeadingRef.current?.focus({ preventScroll: true });
+        }
+        return keepFocusInPagePanel(() => pagePanelHeadingRef.current);
+      }
+      pagePanelHeadingRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (!wasOpen) return;
+    const target = pagePanelReturnFocusRef.current;
+    pagePanelReturnFocusRef.current = null;
+    returnFocusFromPagePanel({
+      panel,
+      target,
+      tab: globalThis.document.querySelector<HTMLElement>(
+        `[data-page-editor-owner="${CSS.escape(pageEditorOwner)}"] [data-document-panel-tab="${pagePanelLastTabRef.current}"]`,
+      ),
+      fallback: utilityPanelFocusFallbackRef.current,
+    });
+  }, [pageEditorOwner, pagePanelTab]);
 
   useLayoutEffect(() => {
     if (!showInlineComments) {
@@ -9161,12 +10375,12 @@ function PageEditorSessionBody({
     setHoveredThreadId(null);
     setSelectedSuggestionId(null);
     setHoveredSuggestionId(null);
+    setSteppedSuggestion(null);
   }, []);
 
   const dismissCommentFocus = useCallback(() => {
     dismissDocumentCommentFocus({
       commentsHistoryDrawerOpen: showCommentsHistoryDrawer,
-      hasUtilityRailSpace,
       hasInlineCommentSpace,
       closeReply: () => replyDrafts.setOpenReply(null),
       clearFocus: clearCommentFocus,
@@ -9178,45 +10392,40 @@ function PageEditorSessionBody({
   }, [
     clearCommentFocus,
     hasInlineCommentSpace,
-    hasUtilityRailSpace,
     replyDrafts.setOpenReply,
     showCommentsHistoryDrawer,
   ]);
 
-  const handleEditorEscape = useCallback(() => {
-    dismissCommentFocus();
-    editorEscapeTargetRef.current?.focus({ preventScroll: true });
-  }, [dismissCommentFocus]);
-
-  const activateSuggestion = useCallback((suggestionId: string) => {
-    setPendingComment(null);
-    setHoveredThreadId(null);
-    setSelectedThreadId(null);
-    setSelectedSuggestionId(suggestionId);
-    setCommentsBrowseOpen(false);
-    setUtilityPanel("comments");
-    requestAnimationFrame(() => {
-      const escaped = globalThis.CSS?.escape
-        ? globalThis.CSS.escape(suggestionId)
-        : suggestionId.replace(/["\\]/g, "\\$&");
-      const targets = globalThis.document.querySelectorAll<HTMLElement>(
-        `[data-suggestion-id="${escaped}"]`,
-      );
-      const pageTarget = Array.from(targets).find((target) =>
-        target.closest(".content-editor"),
-      );
-      if (pageTarget) {
-        const rect = pageTarget.getBoundingClientRect();
-        const viewport = scrollContainerRef.current?.getBoundingClientRect();
-        if (
-          viewport &&
-          (rect.top < viewport.top || rect.bottom > viewport.bottom)
-        ) {
-          pageTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      }
-    });
+  const revealSuggestionOnPage = useCallback((suggestionId: string) => {
+    requestAnimationFrame(() =>
+      scrollSuggestionIntoPageView(suggestionId, scrollContainerRef.current),
+    );
   }, []);
+
+  const holdsPropertyComment = !!heldPropertyCommentId;
+  const activateSuggestion = useCallback(
+    (suggestionId: string) => {
+      // Words waiting under a Property in Info stay there.
+      setPendingComment(null, { keepWritten: holdsPropertyComment });
+      setHoveredThreadId(null);
+      setSelectedThreadId(null);
+      setSelectedSuggestionId(suggestionId);
+      setCommentsBrowseOpen(false);
+      setDiscussionPeekThreadId(null);
+      setUtilityPanel("comments");
+      revealSuggestionOnPage(suggestionId);
+    },
+    [holdsPropertyComment, revealSuggestionOnPage, setPendingComment],
+  );
+
+  const stepThreadSuggestion = useCallback(
+    (threadId: string, suggestionId: string) => {
+      setSteppedSuggestion({ threadId, suggestionId });
+      setSelectedSuggestionId((current) => (current ? suggestionId : current));
+      revealSuggestionOnPage(suggestionId);
+    },
+    [revealSuggestionOnPage],
+  );
 
   // An AI suggestion asked for from a comment is reviewed inside that thread.
   const suggestionThreadOnPage = useCallback(
@@ -9274,8 +10483,10 @@ function PageEditorSessionBody({
           return;
         }
       }
+      if (returnToHeldPropertyComment()) return;
       setPendingComment({ quotedText, offsetTop, anchor, range });
       setCommentsBrowseOpen(false);
+      setDiscussionPeekThreadId(null);
       setUtilityPanel("comments");
       setSelectedThreadId(null);
       setHoveredThreadId(null);
@@ -9286,6 +10497,7 @@ function PageEditorSessionBody({
       draftSuggestions,
       flushSuggestionDraft,
       replyDrafts.setOpenReply,
+      returnToHeldPropertyComment,
       sidebarSuggestions,
       suggestionThreadOnPage,
     ],
@@ -9324,7 +10536,7 @@ function PageEditorSessionBody({
             readyDocument &&
             startSuggestionDraft(readyDocument, suggestion)
           ) {
-            setPendingComment(null);
+            setPendingComment(null, { keepWritten: holdsPropertyComment });
             setHoveredThreadId(null);
             setSelectedThreadId(null);
             setSelectedSuggestionId(null);
@@ -9343,6 +10555,7 @@ function PageEditorSessionBody({
       activateCommentThread,
       activateSuggestion,
       documentId,
+      holdsPropertyComment,
       isSuggesting,
       prepareSuggestionDraftDocument,
       savedSuggestions,
@@ -9352,25 +10565,25 @@ function PageEditorSessionBody({
   );
   const handledCommentDeepLinkRef = useRef<string | null>(null);
   const handledPropertyCommentLinkRef = useRef<string | null>(null);
+  const handledPageCommentLinkRef = useRef<string | null>(null);
 
   const startPropertyComment = useCallback(
     (property: DocumentProperty) => {
       setPendingComment({
         quotedText: "",
-        // Beside the Property in a peek; on a full page the Properties sit
-        // in Info, which Comments replaces, so the card opens in view.
-        offsetTop:
-          host === "preview" ? 0 : (scrollContainerRef.current?.scrollTop ?? 0),
+        // Beside the Property, in a Collection's peek.
+        offsetTop: 0,
         property: commentPropertyTarget(property),
         databaseId: pagePropertiesDatabaseId,
       });
       setSelectedSuggestionId(null);
       setCommentsBrowseOpen(false);
+      setDiscussionPeekThreadId(null);
       setUtilityPanel("comments");
       setSelectedThreadId(null);
       setHoveredThreadId(null);
     },
-    [host, pagePropertiesDatabaseId, setPendingComment],
+    [pagePropertiesDatabaseId, setPendingComment],
   );
   const propertyComments = useMemo<PropertyCommentsValue>(
     () => ({
@@ -9395,16 +10608,8 @@ function PageEditorSessionBody({
 
   const handleUtilityPanelChange = useCallback(
     (nextPanel: DocumentUtilityPanel) => {
-      ++utilityPanelFocusGenerationRef.current;
-      const activeElement = globalThis.document.activeElement;
-      if (
-        nextPanel &&
-        activeElement instanceof HTMLElement &&
-        activeElement !== globalThis.document.body
-      ) {
-        utilityPanelSheetTriggerRef.current = activeElement;
-      }
       if (!nextPanel) replyDrafts.setOpenReply(null);
+      setDiscussionPeekThreadId(null);
       setUtilityPanel(nextPanel);
       if (nextPanel === "comments") {
         setCommentsBrowseOpen(true);
@@ -9418,12 +10623,264 @@ function PageEditorSessionBody({
   );
 
   useEffect(() => {
+    if (!pendingReveal) return;
+    const { propertyId } = pendingReveal;
+    let stopWaiting: (() => void) | undefined;
+    // The line opens, or the panel changes, a render later.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        stopWaiting = revealPendingComment(
+          propertyId === null ? globalThis.document : pagePanelRef.current,
+          propertyId === null
+            ? "[data-comment-pending]"
+            : `[data-property-threads="${CSS.escape(propertyId)}"] [data-comment-pending]`,
+          (composer) => {
+            composer.scrollIntoView({ block: "nearest" });
+            pulseShownSubject([composer]);
+            composer
+              .querySelector<HTMLElement>('[contenteditable="true"]')
+              ?.focus({ preventScroll: true });
+          },
+        );
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      stopWaiting?.();
+    };
+  }, [pendingReveal]);
+  // Info keeps a Property's Comments under its row, so starting one, opening
+  // its threads, or replying leaves Info open.
+  const startInfoPropertyComment = useCallback(
+    (property: DocumentProperty) => {
+      const propertyId = property.definition.id;
+      const start = infoPropertyCommentStart(
+        hasPendingComment
+          ? { propertyId: pendingPropertyId, written: pendingHeld }
+          : null,
+        propertyId,
+      );
+      if (start === "returnToPage") {
+        // Its words wait beside the Page's text, in their Blocks field's tab,
+        // so Info gives way to them.
+        blockFieldComments.showPendingField();
+        setCommentsBrowseOpen(false);
+        setDiscussionPeekThreadId(null);
+        setUtilityPanel("comments");
+        setSelectedSuggestionId(null);
+        setSelectedThreadId(null);
+        setHoveredThreadId(null);
+      }
+      if (start === "returnToPage" || start === "returnToProperty") {
+        setPendingReveal((current) => ({
+          propertyId: pendingPropertyId ?? null,
+          key: (current?.key ?? 0) + 1,
+        }));
+        return;
+      }
+      if (start === "start") {
+        setPendingComment({
+          quotedText: "",
+          offsetTop: 0,
+          property: commentPropertyTarget(property),
+          databaseId: pagePropertiesDatabaseId,
+        });
+      }
+      setInfoPropertyId(propertyId);
+      setSelectedSuggestionId(null);
+      setSelectedThreadId(null);
+      setHoveredThreadId(null);
+    },
+    [
+      blockFieldComments.showPendingField,
+      hasPendingComment,
+      pagePropertiesDatabaseId,
+      pendingHeld,
+      pendingPropertyId,
+      setPendingComment,
+    ],
+  );
+  const toggleInfoProperty = useCallback(
+    (propertyId: string) => {
+      // A new Comment with nothing written closes; one with words in it stays
+      // under its own row.
+      setPendingComment(null, { keepWritten: true });
+      replyDrafts.setOpenReply(null);
+      setSelectedThreadId(null);
+      setHoveredThreadId(null);
+      setInfoPropertyId((current) =>
+        current === propertyId ? null : propertyId,
+      );
+    },
+    [replyDrafts.setOpenReply, setPendingComment],
+  );
+  const selectInfoThread = useCallback(
+    (threadId: string) => {
+      setSelectedSuggestionId(null);
+      setPendingComment(null, { keepWritten: true });
+      setHoveredThreadId(null);
+      setSelectedThreadId(threadId);
+    },
+    [setPendingComment],
+  );
+  // Once a new Comment in Info is posted or dropped, focus goes back to its
+  // row's Comment control.
+  const focusInfoPropertyControl = useCallback((propertyId: string) => {
+    requestAnimationFrame(() => {
+      const control = pagePanelRef.current?.querySelector<HTMLElement>(
+        `[data-property-row="${CSS.escape(propertyId)}"] :is([data-property-comment-marker], [data-property-comment-start])`,
+      );
+      control?.focus({ preventScroll: true });
+    });
+  }, []);
+  // Leaving Info closes the open Property's threads, and a new Comment on any
+  // Property with nothing written. One with words in it waits under its row
+  // for Info. Info counts as shown from when it's asked for, while the agent
+  // is still giving up the panel.
+  const infoShown = utilityPanelTab === "info";
+  const infoPendingComment = !!pendingComment?.property && !propertiesOnPage;
+  useEffect(() => {
+    if (infoShown) return;
+    if (infoPropertyId) setInfoPropertyId(null);
+    if (infoPendingComment) setPendingComment(null, { keepWritten: true });
+  }, [infoShown, infoPendingComment, infoPropertyId, setPendingComment]);
+
+  // A link or a row's command to comment on one Property starts it where the
+  // Page shows its Properties: beside it in a peek, or under its row in Info.
+  const startLinkedPropertyComment = useCallback(
+    (property: DocumentProperty) => {
+      if (propertiesOnPage) {
+        startPropertyComment(property);
+        return;
+      }
+      setDiscussionPeekThreadId(null);
+      setCommentsBrowseOpen(false);
+      setUtilityPanel("info");
+      startInfoPropertyComment(property);
+    },
+    [propertiesOnPage, startInfoPropertyComment, startPropertyComment],
+  );
+
+  const handlePagePanelChange = useCallback(
+    (next: DocumentPagePanelTab | null, focusInside = false) => {
+      // Discussion's tab or key brings back the Discussion that stepped aside.
+      if (next === "comments" && peeking) {
+        leaveDiscussionPeek();
+        return;
+      }
+      if (focusInside) {
+        pagePanelFocusInsideRef.current = next === null ? false : "heading";
+      }
+      const activeElement = globalThis.document.activeElement;
+      if (
+        next &&
+        activeElement instanceof HTMLElement &&
+        activeElement !== globalThis.document.body &&
+        !pagePanelRef.current?.contains(activeElement)
+      ) {
+        pagePanelReturnFocusRef.current = activeElement;
+      }
+      if (next) {
+        trackEvent("document_utility_panel_opened", {
+          app_name: "content",
+          template_name: "content",
+          panel: next,
+        });
+      }
+      // One panel: the side that opens closes the other, in the effect below,
+      // so the panel stays open across a switch between the agent and the rest.
+      if (
+        sendPagePanelAgentCommand(next, {
+          ownsAgent: showAgentTab,
+          focus: pagePanelFocusInsideRef.current !== false,
+        })
+      ) {
+        return;
+      }
+      handleUtilityPanelChange(next);
+    },
+    [handleUtilityPanelChange, leaveDiscussionPeek, peeking, showAgentTab],
+  );
+
+  // The page's text takes Escape before the window does, so it closes an open
+  // panel the same way and leaves focus in the text; with no panel to close,
+  // Escape moves focus out of the text.
+  const handleEditorEscape = useCallback(() => {
+    const closePanel = pagePanelEscapeRef.current;
+    dismissCommentFocus();
+    if (closePanel) {
+      handlePagePanelChange(null);
+      return;
+    }
+    editorEscapeTargetRef.current?.focus({ preventScroll: true });
+  }, [dismissCommentFocus, handlePagePanelChange]);
+
+  const pagePanelClaims = useRef({
+    agent: agentInPanel,
+    utility: !!utilityPanelTab,
+  });
+  useEffect(() => {
+    const claims = pagePanelClaims.current;
+    pagePanelClaims.current = {
+      agent: agentInPanel,
+      utility: !!utilityPanelTab,
+    };
+    if (agentInPanel && !claims.agent && utilityPanelTab) {
+      handleUtilityPanelChange(null);
+    } else if (utilityPanelTab && !claims.utility && agentInPanel) {
+      window.dispatchEvent(new CustomEvent("agent-panel:close"));
+    }
+  }, [agentInPanel, handleUtilityPanelChange, utilityPanelTab]);
+
+  // Discussion stepped aside shows as closed, so its tab and key bring it back.
+  const openPanelTab = peeking
+    ? null
+    : showAgentTab && agent.open
+      ? "agent"
+      : requestedPanelTab;
+  const showCommentsTab = canComment && !isLocalFileDocument;
+  const ownsPageEvent = (event: KeyboardEvent) => {
+    const owner = documentEditorEventOwner(event);
+    return owner ? owner === pageEditorOwner : host === "page";
+  };
+  usePagePanelShortcuts((shortcut, event) => {
+    if (!ownsPageEvent(event)) return;
+    const tab =
+      shortcut === "last"
+        ? (pagePanelLastTabRef.current ??
+          (showAgentTab ? "agent" : showCommentsTab ? "comments" : "info"))
+        : shortcut;
+    if (
+      (tab === "agent" && !showAgentTab) ||
+      (tab === "comments" && !showCommentsTab)
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const closing = shortcut === "last" ? !!openPanelTab : openPanelTab === tab;
+    pagePanelFocusInsideRef.current = !closing;
+    handlePagePanelChange(closing ? null : tab);
+  });
+
+  useEffect(() => {
     setPendingComment(null);
     setCommentsBrowseOpen(false);
     setUtilityPanel(null);
     clearCommentFocus();
     setSelectedSuggestionId(null);
   }, [clearCommentFocus, documentId]);
+
+  // A comment on the whole Page is written in Discussion's own composer.
+  const startPageComment = useCallback(() => {
+    handleUtilityPanelChange("comments");
+    if (canComment) setFocusPageComposer(true);
+  }, [canComment, handleUtilityPanelChange]);
+
+  // A request the composer never took lapses when Discussion closes, so it
+  // can't take focus the next time Discussion opens.
+  useEffect(() => {
+    if (utilityPanel !== "comments") setFocusPageComposer(false);
+  }, [utilityPanel]);
 
   useEffect(() => {
     const suggestionId = new URLSearchParams(location.search).get("suggestion");
@@ -9449,12 +10906,14 @@ function PageEditorSessionBody({
     }
     const sourceThreadId = suggestionThreadOnPage(suggestion.id);
     if (sourceThreadId) {
+      replyDrafts.markLinkedThread(sourceThreadId);
       activateCommentThread(sourceThreadId);
       return;
     }
     clearCommentFocus();
-    setPendingComment(null);
+    setPendingComment(null, { keepWritten: holdsPropertyComment });
     setSelectedSuggestionId(suggestion.id);
+    setDiscussionPeekThreadId(null);
     setUtilityPanel("comments");
     setCommentsBrowseOpen(true);
     replyDrafts.setOpenReply(suggestion.threadId, suggestion.id, false);
@@ -9466,7 +10925,9 @@ function PageEditorSessionBody({
     suggestionsQuery.data,
     allSavedSuggestions,
     clearCommentFocus,
+    holdsPropertyComment,
     replyDrafts.setOpenReply,
+    replyDrafts.markLinkedThread,
     activateCommentThread,
     suggestionThreadOnPage,
     commentsLoading,
@@ -9487,8 +10948,15 @@ function PageEditorSessionBody({
       return;
     }
     handledCommentDeepLinkRef.current = deepLinkKey;
+    replyDrafts.markLinkedThread(threadId);
     activateCommentThread(threadId, true);
-  }, [activateCommentThread, documentId, location.search, threads]);
+  }, [
+    activateCommentThread,
+    documentId,
+    location.search,
+    replyDrafts.markLinkedThread,
+    threads,
+  ]);
 
   // A Collection that opens rows as full pages links here to start a comment
   // on one Property, as the row's peek does on a touch screen.
@@ -9512,7 +10980,7 @@ function PageEditorSessionBody({
     const property = pageProperties?.find(
       (candidate) => candidate.definition.id === propertyId,
     );
-    if (property && canComment) startPropertyComment(property);
+    if (property && canComment) startLinkedPropertyComment(property);
     else handleUtilityPanelChange("comments");
   }, [
     canComment,
@@ -9521,8 +10989,21 @@ function PageEditorSessionBody({
     location.search,
     pageProperties,
     pagePropertiesFailed,
-    startPropertyComment,
+    startLinkedPropertyComment,
   ]);
+
+  // ...and on the whole Page, as a row's Comment command does. The address is
+  // the routed Page's, so a row previewed beside it leaves it alone.
+  useEffect(() => {
+    if (host === "preview") return;
+    if (!new URLSearchParams(location.search).has("commentPage")) {
+      handledPageCommentLinkRef.current = null;
+      return;
+    }
+    if (handledPageCommentLinkRef.current === documentId) return;
+    handledPageCommentLinkRef.current = documentId;
+    startPageComment();
+  }, [documentId, host, location.search, startPageComment]);
 
   const handledCommentIntentRef = useRef<number | null>(null);
   useEffect(() => {
@@ -9531,7 +11012,12 @@ function PageEditorSessionBody({
       handledCommentIntentRef.current === commentIntent.key
     )
       return;
-    const { threadId, propertyId } = commentIntent;
+    const { threadId, propertyId, pageComment } = commentIntent;
+    if (pageComment) {
+      handledCommentIntentRef.current = commentIntent.key;
+      startPageComment();
+      return;
+    }
     if (threadId) {
       // Wait for the thread; a thread that is gone opens the list instead.
       if (!threads) return;
@@ -9549,7 +11035,7 @@ function PageEditorSessionBody({
         (candidate) => candidate.definition.id === propertyId,
       );
       if (property && canComment) {
-        startPropertyComment(property);
+        startLinkedPropertyComment(property);
         return;
       }
     }
@@ -9563,30 +11049,18 @@ function PageEditorSessionBody({
     handleUtilityPanelChange,
     pageProperties,
     pagePropertiesFailed,
-    startPropertyComment,
+    startLinkedPropertyComment,
+    startPageComment,
     threads,
   ]);
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      const path = event.composedPath();
-      const pathOwner = path.find(
-        (node) => node instanceof HTMLElement && node.dataset.pageEditorOwner,
-      );
-      const activeElement = window.document.activeElement;
-      const activeOwner =
-        activeElement instanceof HTMLElement
-          ? activeElement.closest<HTMLElement>("[data-page-editor-owner]")
-          : null;
-      const eventOwner =
-        pathOwner instanceof HTMLElement ? pathOwner : activeOwner;
-      const ownsEvent = eventOwner?.dataset.pageEditorOwner === pageEditorOwner;
-      if (ownsEvent) dismissCommentFocus();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [dismissCommentFocus, pageEditorOwner]);
+  usePagePanelEscape({
+    belongs: ownsPageEvent,
+    closes: () => pagePanelEscapeRef.current,
+    keeps: preserveCommentComposerEscape,
+    onDismiss: dismissCommentFocus,
+    onClose: () => handlePagePanelChange(null),
+  });
 
   useEffect(() => {
     if (!showAnchoredCommentPopover) {
@@ -9598,6 +11072,9 @@ function PageEditorSessionBody({
       "[data-document-scroll-content]",
     ) as HTMLElement | null;
     if (!scrollContainer || !scrollContent) return;
+    const floatingControls = previewControlsSlot?.closest(
+      "[data-database-preview-controls]",
+    );
     let frame = 0;
     const commit = (next: AnchoredCommentPosition) =>
       setAnchoredCommentPosition((previous) =>
@@ -9618,11 +11095,15 @@ function PageEditorSessionBody({
               ? `[data-suggestion-id="${escapedSuggestionId}"]`
               : ".comment-highlight--pending",
         ) as HTMLElement | null;
+        const boundaryRect = commentCardBoundaryRect(
+          scrollContainer.getBoundingClientRect(),
+          floatingControls?.getBoundingClientRect(),
+        );
         if (!marked) {
           commit(
             positionUnanchoredCommentCard({
               containerRect: scrollContent.getBoundingClientRect(),
-              boundaryRect: scrollContainer.getBoundingClientRect(),
+              boundaryRect,
             }),
           );
           return;
@@ -9632,7 +11113,6 @@ function PageEditorSessionBody({
         );
         const anchorRect = (paragraph ?? marked).getBoundingClientRect();
         const containerRect = scrollContent.getBoundingClientRect();
-        const boundaryRect = scrollContainer.getBoundingClientRect();
         const cardHeight =
           anchoredCommentRef.current?.getBoundingClientRect().height ?? 180;
         commit(
@@ -9655,6 +11135,7 @@ function PageEditorSessionBody({
       attributes: true,
       attributeFilter: [
         "data-comment-thread",
+        "data-comment-threads",
         "data-comment-block-threads",
         "data-clip-comment-threads",
         "data-suggestion-id",
@@ -9675,6 +11156,7 @@ function PageEditorSessionBody({
       scrollContainer.removeEventListener("scroll", update);
     };
   }, [
+    previewControlsSlot,
     selectedSuggestionId,
     selectedThreadId,
     showAnchoredCommentPopover,
@@ -9713,11 +11195,11 @@ function PageEditorSessionBody({
     }
 
     const title = localTitleRef.current;
-    const content = localContentRef.current;
+    const content = bodyToSave(localContentRef.current);
     const savesThroughLiveCopy = bodyWritesThroughLiveCopyRef.current;
     const contentUnsaved = () =>
       !bodyWritesThroughLiveCopyRef.current &&
-      localContentRef.current !== lastSavedContentRef.current.content;
+      !bodyMatchesSaved(localContentRef.current);
     const hasUnsavedPrimaryEdit =
       title !== lastSavedTitleRef.current.title || contentUnsaved();
     if (!canEditRef.current && hasUnsavedPrimaryEdit) {
@@ -9777,6 +11259,8 @@ function PageEditorSessionBody({
       throw new Error(t("editor.pageSaveBeforeNavigationFailed"));
     }
   }, [
+    bodyMatchesSaved,
+    bodyToSave,
     documentId,
     documentReconcileConflict,
     flushSuggestionDraft,
@@ -9952,16 +11436,47 @@ function PageEditorSessionBody({
       return next;
     });
     setSelectedSuggestionId(first.id);
+    setDiscussionPeekThreadId(null);
     setUtilityPanel("comments");
     setCommentsBrowseOpen(true);
   };
+  const rememberAcceptInEditor = (
+    key: string,
+    saved?: readonly ResourceSuggestion[],
+  ) => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return;
+    const pieces = acceptedPieces(saved ?? []);
+    if (saved && !pieces.length) return;
+    undoableAcceptsRef.current = rememberAccept(undoableAcceptsRef.current, {
+      key,
+      documentId,
+      pieces,
+      marker: controller.undoMarker(),
+      saving: !saved,
+    });
+  };
   useSuggestionDecisionView(documentId, {
     failed: (entry, error) => {
+      undoableAcceptsRef.current = forgetAccept(
+        undoableAcceptsRef.current,
+        entry.key,
+      );
       void suggestionsQuery.refetch();
       if (isSuggestionStaleActionError(error))
         showUnplaceableEdit(entry.members);
     },
     decided: (entry, decided) => {
+      if (entry.decision === "accepted")
+        undoableAcceptsRef.current = settleAccept(
+          undoableAcceptsRef.current,
+          entry.key,
+          acceptedPieces(decided),
+        );
       if (
         entry.decision === "accepted" &&
         decided.every((suggestion) => suggestion.status === "accepted")
@@ -10099,10 +11614,12 @@ function PageEditorSessionBody({
     members: ResourceSuggestion[],
   ) => {
     if (showInlineComments) setPreserveInlineReviewSpace(true);
+    const key = globalThis.crypto.randomUUID();
+    if (decision === "accepted") rememberAcceptInEditor(key);
     enqueueSuggestionDecision(
       documentId,
       {
-        key: globalThis.crypto.randomUUID(),
+        key,
         proposalId,
         decision,
         members,
@@ -10110,6 +11627,119 @@ function PageEditorSessionBody({
       },
       runQueuedDecision(documentId),
     );
+  };
+  const reopenAcceptInEditor = async (accept: UndoableAccept) => {
+    focusAfterReopenRef.current =
+      editorSelectionControllerRef.current?.captureTextSelection() ?? null;
+    reopeningAcceptRef.current = true;
+    setReopeningAccept(true);
+    setReopenedSuggestions((current) =>
+      reopenedSuggestionsAtUndoStart(current, suggestionMarkdownRef.current),
+    );
+    try {
+      const left = [...accept.pieces];
+      const reopened: ResourceSuggestion[] = [];
+      let failure: { error: unknown } | null = null;
+      for (let piece = left.pop(); piece; piece = left.pop()) {
+        const pieceId = piece.id;
+        setReopeningPieceId(pieceId);
+        setReopenedSuggestions((current) => ({
+          ids: [...new Set([...(current?.ids ?? []), pieceId])],
+          pageWhenUndoFinished: null,
+        }));
+        try {
+          const result = await reopenSuggestion.mutateAsync({
+            id: pieceId,
+            observedRevision: piece.revision,
+            idempotencyKey: `${accept.key}:${pieceId}`,
+          });
+          reopened.push(result.suggestion);
+        } catch (error) {
+          left.push(piece);
+          failure = { error };
+          setReopeningPieceId(null);
+          setReopenedSuggestions(
+            (current) =>
+              current && {
+                ...current,
+                ids: current.ids.filter((id) => id !== pieceId),
+              },
+          );
+          break;
+        }
+        const reopenedSoFar = [...reopened];
+        setLocallyCreatedSuggestions((current) => {
+          const byId = new Map(current.map((item) => [item.id, item]));
+          for (const suggestion of reopenedSoFar)
+            byId.set(suggestion.id, suggestion);
+          return [...byId.values()];
+        });
+      }
+      undoableAcceptsRef.current = settleAccept(
+        undoableAcceptsRef.current,
+        accept.key,
+        failure && reopenFailureIsFinal(failure.error) ? [] : left,
+      );
+      if (failure)
+        toast.error(t("editor.suggestionUndoAcceptFailed"), {
+          description: isSuggestionStaleActionError(failure.error)
+            ? t("editor.suggestionUndoAcceptEdited")
+            : (failure.error as { errorCode?: unknown } | null)?.errorCode ===
+                "suggestion_not_accepted"
+              ? t("editor.suggestionUndoAcceptDecidedAgain")
+              : (actionErrorMessage(failure.error) ?? t("empty.genericError")),
+        });
+      void suggestionsQuery.refetch();
+      void queryClient.invalidateQueries({
+        queryKey: [
+          "action",
+          "list-comments",
+          { documentId: accept.documentId },
+        ],
+      });
+      if (!reopened.length || accept.documentId !== documentId) return;
+      if (isSuggesting) {
+        suggestionDecisionGenerationRef.current += 1;
+        await refreshSuggestionDecisionDocument(true, "single-other");
+      } else if ((await requestCollabSync()).status !== "synced")
+        void queryClient.invalidateQueries(documentQueryFilter(documentId));
+    } finally {
+      reopeningAcceptRef.current = false;
+      setReopeningAccept(false);
+      setReopeningPieceId(null);
+      const pageWhenUndoFinished = suggestionMarkdownRef.current;
+      setReopenedSuggestions(
+        (current) => current && { ...current, pageWhenUndoFinished },
+      );
+    }
+  };
+  const nextAcceptUndo = (): UndoAfterAccept => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return { kind: "history" };
+    return undoAfterAccept(
+      undoableAcceptsRef.current,
+      documentId,
+      controller.currentUndoMarker(),
+    );
+  };
+  const canUndoAccept =
+    reopeningAcceptRef.current || nextAcceptUndo().kind !== "history";
+  undoBeforeHistoryRef.current = () => {
+    if (reopeningAcceptRef.current) return true;
+    const next = nextAcceptUndo();
+    if (next.kind === "history") return false;
+    if (
+      next.kind === "reopen" &&
+      !suggestionDecisionInFlightRef.current &&
+      !proposalDecisionInFlightRef.current &&
+      queuedSuggestionDecisions(documentId).length === 0
+    )
+      void reopenAcceptInEditor(next.accept);
+    return true;
   };
   const suggestionDecisionQueued = (suggestionId: string) =>
     queuedSuggestionDecisions(documentId).some((entry) =>
@@ -10286,6 +11916,10 @@ function PageEditorSessionBody({
         ? "single-accepted"
         : "single-other",
     );
+    if (decision === "accepted")
+      rememberAcceptInEditor(globalThis.crypto.randomUUID(), [
+        result.suggestion,
+      ]);
   };
 
   const renderCommentsSidebar = (
@@ -10293,34 +11927,54 @@ function PageEditorSessionBody({
     alignToAnchors = hasInlineCommentSpace,
     presentation: "inline" | "history" = "inline",
     surface?: "rail" | "popover" | "panel",
+    /** Just this Property's threads and new Comment, under its row in Info. */
+    infoProperty?: string,
   ) => (
     <CommentsSidebar
       compact={!hasInlineCommentSpace}
       replyDrafts={replyDrafts}
+      pageComposerRef={pagePanelComposerRef}
       documentId={documentId}
       highlightsVisible={showCommentIndicators}
       onHighlightsVisibleChange={
         presentation === "history" ? setShowCommentIndicators : undefined
       }
+      headToolsContainer={
+        presentation === "history" ? pagePanelHeadTools : undefined
+      }
       threads={
-        presentation === "history"
-          ? documentEditorCommentThreads(threads)
-          : clipRailThreads.length
-            ? [...blockFieldComments.railThreads, ...clipRailThreads]
-            : blockFieldComments.railThreads
+        infoProperty
+          ? infoPropertyId === infoProperty
+            ? (threads ?? []).filter(
+                (thread) => thread.property?.propertyId === infoProperty,
+              )
+            : []
+          : presentation === "history"
+            ? documentEditorCommentThreads(threads)
+            : clipRailThreads.length
+              ? [...blockFieldComments.railThreads, ...clipRailThreads]
+              : blockFieldComments.railThreads
       }
       documentProperties={discussionProperties}
       isLoading={commentsLoading}
       pendingComment={
-        presentation === "history" || blockFieldComments.pendingVisible
-          ? pendingComment
-          : null
+        infoProperty
+          ? pendingComment?.property?.propertyId === infoProperty
+            ? pendingComment
+            : null
+          : presentation === "history" || blockFieldComments.pendingVisible
+            ? pagePendingComment
+            : null
       }
       pendingTargetValid={pendingCommentTargetValid}
       onPendingChange={changePendingComment}
       onPendingDone={(id, threadId) => {
         if (!completePendingComment(id)) return;
-        if (threadId) {
+        if (infoProperty) {
+          // Info stays, a posted thread joining the others under the row.
+          if (threadId) setInfoPropertyId(infoProperty);
+          focusInfoPropertyControl(infoProperty);
+        } else if (threadId) {
           setSelectedThreadId(threadId);
         } else if (!hasInlineCommentSpace) {
           setUtilityPanel(null);
@@ -10328,18 +11982,31 @@ function PageEditorSessionBody({
       }}
       scrollContainerRef={scrollContainerRef}
       activeThreadId={activeThreadId}
-      selectedThreadId={selectedThreadId}
+      // A new Comment waiting under another Property leaves the open one's
+      // selected thread, and the reply open on it, alone.
+      selectedThreadId={
+        infoProperty && infoPropertyId !== infoProperty
+          ? null
+          : selectedThreadId
+      }
       onActivateThread={(threadId) =>
-        activateCommentThread(threadId, presentation === "history")
+        infoProperty
+          ? selectInfoThread(threadId)
+          : activateCommentThread(threadId, presentation === "history")
       }
       activeSuggestionId={editingSuggestionId ?? selectedSuggestionId}
       unplaceableSuggestionRevisions={unplaceableSuggestionRevisions}
       focusSuggestionId={focusSuggestionId}
       onSuggestionFocused={() => setFocusSuggestionId(null)}
+      focusPageComposer={presentation === "history" && focusPageComposer}
+      onPageComposerFocused={() => setFocusPageComposer(false)}
       hoveredSuggestionId={hoveredSuggestionId ?? editingSuggestionId}
       anchoredSuggestionIds={reviewAnchoredSuggestionIds}
       onActivateSuggestion={activateSuggestionOrThread}
       onSelectedThreadChange={setSelectedThreadId}
+      onShowThreadSubject={
+        presentation === "history" ? showThreadSubject : undefined
+      }
       onHoveredThreadChange={setHoveredThreadId}
       hoveredThreadId={hoveredThreadId}
       currentUserEmail={session?.email}
@@ -10378,7 +12045,7 @@ function PageEditorSessionBody({
       // Accepting a tab's suggestion writes the Collection's field.
       canDecideFieldSuggestions={pagePropertiesInScope?.canEditValues === true}
       decidingSuggestion={(suggestionId) =>
-        fieldSuggestions.deciding ||
+        fieldSuggestions.decidingSuggestion(suggestionId) ||
         isSubmittingSuggestions ||
         isStartingSuggestion ||
         !!pendingSuggestionDecision ||
@@ -10391,6 +12058,7 @@ function PageEditorSessionBody({
             decideSuggestionProposal.isPending ||
             queuedDecisions.length > 0)
       }
+      onStepThreadSuggestion={stepThreadSuggestion}
       onDecideSuggestionProposal={async (
         proposalId,
         decision,
@@ -10553,6 +12221,11 @@ function PageEditorSessionBody({
                 : current,
             );
           }
+          if (decision === "accepted")
+            rememberAcceptInEditor(
+              globalThis.crypto.randomUUID(),
+              result.suggestions,
+            );
         } catch (error) {
           if (
             decisionGeneration !== suggestionDecisionGenerationRef.current ||
@@ -10603,11 +12276,25 @@ function PageEditorSessionBody({
       visibleThreadId={visibleThreadId}
       presentation={presentation}
       surface={surface}
+      underSubject={!!infoProperty}
       onClose={surface === "popover" ? handleEditorEscape : undefined}
     />
   );
   const defaultIconKind = documentEditorDefaultIconKind(document);
   const isDatabasePage = Boolean(document.database);
+  const pageFullWidth =
+    host === "page" && !isDatabasePage && Boolean(document.fullWidth);
+  const showNewPageStartingPoints =
+    host === "page" &&
+    !isDatabasePage &&
+    editorCanEdit &&
+    !isSuggesting &&
+    !isStartingSuggestion &&
+    !mcpDirectoryWidgetReadOnly &&
+    !bodyHydrationError &&
+    !awaitingLiveCopy &&
+    isEffectivelyEmptyDocumentContent(localContent) &&
+    isEffectivelyEmptyDocumentContent(document.content);
   const iconRow: DocumentEditorIconRow = document.icon
     ? "icon"
     : canEdit && !isSuggesting
@@ -10626,88 +12313,86 @@ function PageEditorSessionBody({
   const exportContent = isInitializedRef.current
     ? localContent
     : document.content;
-  const renderUtilityPanelContent = (
-    panel: Exclude<DocumentUtilityPanel, null>,
-    inSheet = false,
-    popoverContainer?: HTMLElement | null,
-  ) => {
-    const utilityPanelTitle =
-      panel === "info" ? t("editor.toolbar.info") : t("comments.discussion");
-    return (
-      <div
-        className="flex min-h-full w-full min-w-0 flex-col bg-background"
-        data-document-utility-panel
-        data-page-editor-owner={pageEditorOwner}
-      >
-        <div className="sticky top-0 z-10 flex h-12 items-center border-b border-border bg-background px-4">
-          <h2 className="sr-only" aria-hidden={inSheet || undefined}>
-            {utilityPanelTitle}
-          </h2>
-          <div
-            role="tablist"
-            aria-label={t("comments.panelTabs")}
-            className="flex h-full items-stretch gap-5"
-            data-utility-panel-tabs
-          >
-            {(["comments", "info"] as const).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={panel === tab}
-                onClick={() => {
-                  if (panel !== tab) handleUtilityPanelChange(tab);
-                }}
-                className={cn(
-                  "relative inline-flex items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-                  "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-full",
-                  panel === tab && "text-foreground after:bg-foreground",
-                )}
-              >
-                {tab === "comments"
-                  ? t("comments.discussion")
-                  : t("editor.toolbar.info")}
-              </button>
-            ))}
-          </div>
-          <button
-            ref={inSheet ? utilityPanelSheetCloseRef : undefined}
-            type="button"
-            className="ms-auto flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={t("editor.toolbar.closeUtilityPanel")}
-            onClick={() => handleUtilityPanelChange(null)}
-          >
-            <IconX size={16} />
-          </button>
-        </div>
-        {panel === "info" ? (
-          <PropertyCommentsContext.Provider value={propertyComments}>
-            <DocumentInfoPanel
-              document={document}
-              documentContent={exportContent}
-              additionalBlockContents={additionalBlockContents}
-              databaseId={databaseId}
-              databaseDocumentId={databaseDocumentId}
-              rowView={rowView}
-              rowViewPending={addressRowView.pending}
-              canEdit={editorCanEdit}
-              popoverContainer={popoverContainer}
-              onSaveDescription={(description) =>
-                persistDocumentUpdates({ description })
-              }
-            />
-          </PropertyCommentsContext.Provider>
-        ) : (
-          renderCommentsSidebar(undefined, false, "history")
-        )}
-      </div>
+  const openPanelTabRef = useRef(openPanelTab);
+  openPanelTabRef.current = openPanelTab;
+  const pageChecks = usePageChecks({
+    documentId,
+    enabled: canComment && host === "page",
+    canEdit,
+    markdown: exportContent,
+    isSaved: () =>
+      lastSavedContentRef.current.content === localContentRef.current,
+    openInfo: () => {
+      if (openPanelTabRef.current !== "info") handlePagePanelChange("info");
+    },
+    prefillComment: prefillPendingComment,
+  });
+  const showBacklinks = useCallback(() => {
+    if (openPanelTabRef.current !== "info") handlePagePanelChange("info");
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const section = pagePanelRef.current?.querySelector<HTMLElement>(
+          "[data-document-backlinks]",
+        );
+        if (!section) return;
+        section.scrollIntoView({
+          block: "start",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        });
+        section
+          .querySelector<HTMLElement>("[data-document-backlink]")
+          ?.focus({ preventScroll: true });
+      }),
     );
-  };
-  const utilityPanelContent = utilityPanel
-    ? renderUtilityPanelContent(utilityPanel)
-    : null;
+  }, [handlePagePanelChange]);
+  const pagePanelBody =
+    pagePanel.rendered === "info" ? (
+      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
+        <PropertyCommentsContext.Provider
+          value={{
+            ...propertyComments,
+            startComment: startInfoPropertyComment,
+            inline: {
+              openPropertyId: infoPropertyId,
+              revealKey: pendingReveal?.key,
+              toggle: toggleInfoProperty,
+              renderThreads: (propertyId) =>
+                renderCommentsSidebar(
+                  undefined,
+                  false,
+                  "inline",
+                  "panel",
+                  propertyId,
+                ),
+            },
+          }}
+        >
+          <DocumentInfoPanel
+            document={document}
+            documentContent={exportContent}
+            additionalBlockContents={additionalBlockContents}
+            databaseId={databaseId}
+            databaseDocumentId={databaseDocumentId}
+            rowView={rowView}
+            rowViewPending={addressRowView.pending}
+            canEdit={editorCanEdit}
+            onSaveDescription={(description) =>
+              persistDocumentUpdates({ description })
+            }
+            checks={<PageChecksSection />}
+          />
+        </PropertyCommentsContext.Provider>
+      </div>
+    ) : pagePanel.rendered === "comments" ? (
+      <CommentHistoryScrollContainer className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
+        {renderCommentsSidebar(undefined, false, "history")}
+      </CommentHistoryScrollContainer>
+    ) : null;
 
-  return (
+  const page = (
     <BlockRegistryProvider
       registry={contentBlockRegistry}
       ctx={blockRenderContext}
@@ -10719,9 +12404,10 @@ function PageEditorSessionBody({
           onPersisted={handleLinkedLocalAgentPersistence}
         />
       ) : null}
+      <T3AgentRequestSync documentId={documentId} />
       <div
         ref={documentLayoutRef}
-        className="relative flex min-h-0 min-w-0 flex-1"
+        className="relative grid min-h-0 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] overflow-hidden"
         data-document-print-root
         data-page-editor-owner={pageEditorOwner}
         onClickCapture={(event) => {
@@ -10740,7 +12426,7 @@ function PageEditorSessionBody({
           }
           if (
             target?.closest(
-              "[data-comments-sidebar], [data-comments-history], [data-comment-menu], [data-document-utility-panel]",
+              "[data-comments-sidebar], [data-comments-history], [data-comment-menu], [data-document-utility-panel], [data-discussion-peek]",
             )
           ) {
             return;
@@ -10752,9 +12438,10 @@ function PageEditorSessionBody({
           setHoveredThreadId,
         )}
       >
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="col-span-2 min-w-0">
           <DocumentToolbar
             compact={host === "preview"}
+            pageEditorOwner={pageEditorOwner}
             documentId={documentId}
             documentTitle={exportTitle}
             documentContent={exportContent}
@@ -10788,7 +12475,10 @@ function PageEditorSessionBody({
             canShare={!mcpDirectoryWidgetReadOnly || canEdit}
             readOnly={mcpDirectoryWidgetReadOnly}
             hideFromSearch={document.hideFromSearch}
-            agentTextLocked={Boolean(document.agentTextLocked)}
+            agentLevel={
+              document.agentLevel ??
+              (document.agentTextLocked ? "comment" : "edit")
+            }
             canManageAgentTextLock={Boolean(document.canManage)}
             source={document.source}
             canDelete={canDelete}
@@ -10798,28 +12488,54 @@ function PageEditorSessionBody({
             onDelete={handleDeleteDocument}
             isFavorite={document.isFavorite}
             onToggleFavorite={handleToggleFavorite}
-            utilityPanel={utilityPanel}
-            commentsHistoryOpen={showCommentsHistoryDrawer}
+            fullWidth={
+              host === "page" &&
+              !isDatabasePage &&
+              canEdit &&
+              !mcpDirectoryWidgetReadOnly
+                ? pageFullWidth
+                : undefined
+            }
+            utilityPanel={openPanelTab}
+            pageChecksCount={<PageChecksPill />}
+            checksToLookAt={
+              pageChecks.actions.enabled
+                ? pageChecksToLookAt(
+                    pageChecks.state.checks,
+                    pageChecks.state.live,
+                  )
+                : 0
+            }
             openCommentCount={openCommentCount}
-            onUtilityPanelChange={handleUtilityPanelChange}
-            showCommentsControl={canComment && !isLocalFileDocument}
+            onUtilityPanelChange={handlePagePanelChange}
+            showAgentTab={showAgentTab}
+            panelId={pagePanelId}
+            showCommentsControl={showCommentsTab}
             commentsTriggerRef={commentsHistoryTriggerRef}
             utilityPanelFocusFallbackRef={utilityPanelFocusFallbackRef}
             onOpenBreadcrumbItem={
               host === "page" ? handleOpenToolbarBreadcrumb : undefined
             }
             canUndo={
-              isSuggesting
+              canUndoAccept ||
+              (isSuggesting
                 ? editorHistoryStateRef.current.canUndo
-                : editorHistoryState.canUndo
+                : editorHistoryState.canUndo)
             }
             canRedo={
-              isSuggesting
+              !reopeningAccept &&
+              (isSuggesting
                 ? editorHistoryStateRef.current.canRedo
-                : editorHistoryState.canRedo
+                : editorHistoryState.canRedo)
             }
-            onUndo={() => editorHistoryControllerRef.current?.undo()}
-            onRedo={() => editorHistoryControllerRef.current?.redo()}
+            onUndo={() => {
+              if (!undoBeforeHistoryRef.current())
+                editorHistoryControllerRef.current?.undo();
+            }}
+            onRedo={() => {
+              if (!reopeningAcceptRef.current)
+                editorHistoryControllerRef.current?.redo();
+            }}
             canSuggest={canSuggest}
             suggesting={isSuggesting}
             editorEscapeTargetRef={editorEscapeTargetRef}
@@ -10831,6 +12547,15 @@ function PageEditorSessionBody({
             }}
             onImport={canImportPages ? openImport : undefined}
           />
+        </div>
+        <div
+          className={cn(
+            "col-start-1 row-start-2 flex min-h-0 min-w-0 flex-col",
+            host === "preview" &&
+              "[&>:first-child:not([data-document-print-scroll])]:mt-16 sm:[&>:first-child:not([data-document-print-scroll])]:mt-14",
+          )}
+          inert={pageUnderSheet || undefined}
+        >
           <ContentImportDialog
             request={importRequest}
             parentId={documentId}
@@ -10990,7 +12715,7 @@ function PageEditorSessionBody({
               role="alert"
               data-local-source-missing
             >
-              {t("empty.documentNotFound")}
+              {t("editor.localFileMissing")}
             </div>
           ) : null}
 
@@ -11009,32 +12734,15 @@ function PageEditorSessionBody({
             </div>
           ) : null}
 
-          {isGitHubSourceDocument ? (
-            <div
-              className="border-b bg-muted/20 px-4 py-1.5 text-xs text-muted-foreground"
-              role="status"
-              data-github-source-read-only
-            >
-              {t("editor.githubSourceReadOnly")}
-              {document.source?.url ? (
-                <>
-                  {" "}
-                  <a
-                    href={document.source.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline underline-offset-2 hover:text-foreground"
-                  >
-                    {t("editor.githubSourceOpenFile")}
-                  </a>
-                </>
-              ) : null}
-            </div>
-          ) : null}
+          <SyncedPageBanner document={document} />
 
+          {/* isolate makes the scroller its own stacking context. Safari
+              misorders the layers inside a scroller that isn't one, so the
+              Blocks field's sticky tab row could paint across the comment
+              card even with the card on its own layer. */}
           <div
             ref={scrollContainerRef}
-            className="flex-1 min-h-0 min-w-0 overflow-auto flex flex-col"
+            className="isolate flex-1 min-h-0 min-w-0 overflow-auto flex flex-col"
             data-document-print-scroll
             onKeyDownCapture={cancelPaddingScrollRestore}
             onPointerDownCapture={cancelPaddingScrollRestore}
@@ -11042,17 +12750,13 @@ function PageEditorSessionBody({
           >
             <div
               ref={scrollContentRef}
-              className={cn(
-                "relative flex min-h-full w-full min-w-0",
-                showDesktopInfoPanel ? "justify-center" : "flex-col",
-              )}
+              className="relative flex min-h-full w-full min-w-0 flex-col"
               data-document-scroll-content
             >
               <div
                 ref={pageColumnRef}
                 className={cn(
-                  "min-w-0",
-                  showDesktopInfoPanel ? "flex-1" : "w-full",
+                  "w-full min-w-0",
                   reserveInlineReviewSpace && "pr-80",
                   !isDatabasePage &&
                     DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
@@ -11062,9 +12766,18 @@ function PageEditorSessionBody({
                   className={documentEditorTitleRegionClassName(
                     Boolean(document.database),
                     host,
+                    pageFullWidth,
                   )}
                 >
-                  <div className="mb-1">
+                  <div
+                    className={cn(
+                      documentEditorIconRowClassName(host),
+                      "flex items-end justify-between gap-2",
+                      iconRow === "add" &&
+                        !defaultIcon &&
+                        DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
+                    )}
+                  >
                     {documentCanonicalMutationsEnabled(
                       editorCanEdit,
                       isSuggesting,
@@ -11129,6 +12842,12 @@ function PageEditorSessionBody({
                       // syncs; its row is held so the title does not move.
                       <div className="h-7" aria-hidden="true" />
                     ) : null}
+                    {host === "page" ? (
+                      <BacklinkCount
+                        documentId={documentId}
+                        onOpen={showBacklinks}
+                      />
+                    ) : null}
                   </div>
                   <textarea
                     {...(host === "page" ? startupAnchor("title") : {})}
@@ -11170,6 +12889,13 @@ function PageEditorSessionBody({
                     )}
                   />
                 </div>
+                {builderArticleRow ? (
+                  <BuilderArticleRowAutosaveRunner
+                    documentId={documentId}
+                    databaseId={builderArticleRow.definition.databaseId}
+                    canEdit={editorCanEdit}
+                  />
+                ) : null}
                 {host === "preview" &&
                 document.databaseMembership &&
                 !isLocalFileDocument ? (
@@ -11198,6 +12924,14 @@ function PageEditorSessionBody({
                           !isGitHubSourceDocument &&
                           !collabInitializationFailed
                         }
+                        // A syncing body, or a collection's own page, has no
+                        // fields on screen to report it.
+                        leaveReadFailureToPage={
+                          !isDatabasePage &&
+                          !mcpDirectoryWidgetReadOnly &&
+                          !bodyHydrationPending &&
+                          !bodyHydrationError
+                        }
                         popoversPortalled={false}
                       />
                     </PropertyCommentsContext.Provider>
@@ -11219,7 +12953,17 @@ function PageEditorSessionBody({
                 {!isDatabasePage ? (
                   <div
                     {...(host === "page" ? startupAnchor("body") : {})}
-                    className={documentEditorBodyClassName(host)}
+                    data-content-page-body={host === "page" ? "" : undefined}
+                    data-full-width={pageFullWidth ? "" : undefined}
+                    data-review-margin={
+                      host === "page" && reserveInlineReviewSpace
+                        ? ""
+                        : undefined
+                    }
+                    className={cn(
+                      documentEditorBodyClassName(host, pageFullWidth),
+                      showNewPageStartingPoints && "content-new-page-body",
+                    )}
                     onClick={(e) => {
                       if (e.target === e.currentTarget) {
                         cancelPaddingScrollRestore();
@@ -11242,6 +12986,13 @@ function PageEditorSessionBody({
                       }
                     }}
                   >
+                    {showNewPageStartingPoints ? (
+                      <NewPageStartingPoints
+                        documentId={documentId}
+                        title={localTitle}
+                        onImport={canImportPages ? openImport : undefined}
+                      />
+                    ) : null}
                     {(() => {
                       if (bodyHydrationPending) {
                         return (
@@ -11355,6 +13106,7 @@ function PageEditorSessionBody({
                                 schema={getContentEditorSchema()}
                                 content={visualEditorContent}
                                 documentId={documentId}
+                                runInteractiveHtml={runInteractiveHtml}
                               />
                             </div>
                           ) : (
@@ -11453,6 +13205,9 @@ function PageEditorSessionBody({
                                           ? localContent
                                           : document.content))
                                 }
+                                externalContent={
+                                  isLocalFileDocument ? localSourceText : null
+                                }
                                 contentUpdatedAt={
                                   isLocalFileDocument || showLocalCreationDraft
                                     ? (localContentUpdatedAt ??
@@ -11469,6 +13224,7 @@ function PageEditorSessionBody({
                                 acknowledgedLocalSnapshot={
                                   acknowledgedLocalSnapshot
                                 }
+                                mergedLocalSave={mergedLocalSave}
                                 onBaseAwareReconcile={
                                   suggestionEditorIsolation.reconcileCanonical
                                     ? handleBaseAwareReconcile
@@ -11486,6 +13242,7 @@ function PageEditorSessionBody({
                                     : document.collabContentRevision
                                 }
                                 requestCollabSync={requestCollabSync}
+                                flushCollabUpdates={flushCollabUpdates}
                                 onChange={
                                   isSuggesting
                                     ? handleSuggestionDraftChange
@@ -11516,7 +13273,8 @@ function PageEditorSessionBody({
                                   !isStartingSuggestion &&
                                   !isSubmittingSuggestions &&
                                   !pendingSuggestionDecision &&
-                                  !pendingProposalDecision
+                                  !pendingProposalDecision &&
+                                  !reopeningAccept
                                 }
                                 directoryWidgetEditing={
                                   mcpDirectoryWidgetReadOnly &&
@@ -11524,10 +13282,7 @@ function PageEditorSessionBody({
                                 }
                                 suggesting={isSuggesting}
                                 localFileMode={isLocalFileDocument}
-                                privateImageUploads={
-                                  !isLocalFileDocument &&
-                                  !isGitHubSourceDocument
-                                }
+                                privateImageUploads={privateImageUploads}
                                 localFilePath={
                                   isLocalFileDocument
                                     ? document.source?.path
@@ -11536,9 +13291,15 @@ function PageEditorSessionBody({
                                 onComment={
                                   canComment ? handleComment : undefined
                                 }
+                                onSuggestEdit={
+                                  canSuggest && !mcpDirectoryWidgetReadOnly
+                                    ? handleSuggestEdit
+                                    : undefined
+                                }
                                 onBlockComment={
                                   canComment ? handleBlockComment : undefined
                                 }
+                                pageCheckMarks
                                 commentThreads={editorCommentThreads}
                                 activeThreadId={selectedThreadId}
                                 hoveredThreadId={hoveredThreadId}
@@ -11568,6 +13329,11 @@ function PageEditorSessionBody({
                                   handleSuggestionAnchorsChange
                                 }
                                 showCommentIndicators={showCommentIndicators}
+                                emptyDocumentPlaceholder={
+                                  showNewPageStartingPoints
+                                    ? t("editor.newPagePlaceholder")
+                                    : null
+                                }
                                 onJoinTitle={joinFirstBodyBlockToTitle}
                                 onOpenNotionPageLink={handleOpenNotionPageLink}
                                 notionPageId={document.notionPageId}
@@ -11575,6 +13341,7 @@ function PageEditorSessionBody({
                                   handleHistoryControllerChange
                                 }
                                 onHistoryStateChange={handleHistoryStateChange}
+                                onUndoBeforeHistory={handleUndoBeforeHistory}
                                 onSelectionControllerChange={
                                   handleSelectionControllerChange
                                 }
@@ -11583,6 +13350,19 @@ function PageEditorSessionBody({
                                 }
                                 onSuggestionPlacementsChange={
                                   handleSuggestionPlacementsChange
+                                }
+                                blockLinks={
+                                  !isLocalFileDocument &&
+                                  !mcpDirectoryWidgetReadOnly
+                                }
+                                linkedBlockId={blockLink.blockId}
+                                linkedBlockFullScreen={blockLink.fullScreen}
+                                onFullScreenClosed={closeBlockLink}
+                                runInteractiveHtml={runInteractiveHtml}
+                                onBlockIdentityIds={
+                                  isSuggesting
+                                    ? undefined
+                                    : handleBlockIdentityIds
                                 }
                               />
                             </WidgetVisualEditorBoundary>
@@ -11622,6 +13402,8 @@ function PageEditorSessionBody({
                                 }
                                 primaryEditor={primaryEditor}
                                 primaryContent={exportContent}
+                                privateImageUploads={privateImageUploads}
+                                runInteractiveHtml={runInteractiveHtml}
                                 onFieldTabChange={
                                   blockFieldComments.onFieldTabChange
                                 }
@@ -11654,37 +13436,38 @@ function PageEditorSessionBody({
                 ) : null}
               </div>
 
-              {showDesktopRightRail ? (
-                showInlineComments ? (
-                  blockFieldComments.tabSwitchPending ? null : (
-                    <aside
-                      ref={commentLaneRef}
-                      className="absolute right-0 top-0 w-80"
-                      aria-label={t("comments.title")}
-                      data-comments-flow-lane
-                    >
-                      <div
-                        style={{
-                          transform: `translateX(${commentLaneOffset}px)`,
-                        }}
-                      >
-                        <div className="relative min-h-full translate-x-4">
-                          {renderCommentsSidebar()}
-                        </div>
-                      </div>
-                    </aside>
-                  )
-                ) : (
-                  <aside className="w-80 shrink-0 border-s border-border">
-                    {utilityPanelContent}
-                  </aside>
-                )
+              {showInlineComments && !blockFieldComments.tabSwitchPending ? (
+                <aside
+                  ref={commentLaneRef}
+                  className={cn(
+                    "absolute right-0 top-0 w-80 transition-opacity duration-[80ms] motion-reduce:transition-none",
+                    pagePanel.marginFading && "opacity-0",
+                  )}
+                  aria-label={t("comments.title")}
+                  data-comments-flow-lane
+                >
+                  <div
+                    style={{
+                      transform: `translateX(${commentLaneOffset}px)`,
+                    }}
+                  >
+                    <div className="relative min-h-full translate-x-4">
+                      {renderCommentsSidebar()}
+                    </div>
+                  </div>
+                </aside>
               ) : null}
 
+              {/* translateZ(0) gives the card its own layer, so Safari can't
+                  leave it under the Blocks field's sticky tab row (z-10) when
+                  it misses their overlap; the scroller's isolate orders the
+                  two layers. compositing-ok: it mounts only while a thread is
+                  open. Its menus portal to the body, so the new containing
+                  block for fixed children moves nothing. */}
               {showAnchoredCommentPopover ? (
                 <aside
                   ref={anchoredCommentRef}
-                  className="pointer-events-none absolute z-30"
+                  className="pointer-events-none absolute z-30 [transform:translateZ(0)]"
                   aria-label={t("comments.title")}
                   data-comments-anchored-popover
                   data-placement={anchoredCommentPosition?.placement}
@@ -11703,7 +13486,7 @@ function PageEditorSessionBody({
                     {renderCommentsSidebar(
                       // A thread opened while a new comment waits shows first.
                       !selectedThreadId &&
-                        pendingComment &&
+                        pagePendingComment &&
                         blockFieldComments.pendingVisible
                         ? "__pending-only__"
                         : selectedThreadId,
@@ -11718,156 +13501,48 @@ function PageEditorSessionBody({
           </div>
         </div>
 
-        <aside
-          className={cn(
-            "min-h-0 shrink-0 overflow-hidden border-s bg-background transition-[width] duration-[260ms] ease-[var(--ease-drawer)]",
-            showDesktopCommentsHistory
-              ? "w-80 border-border"
-              : "pointer-events-none w-0 border-transparent",
-          )}
-          aria-hidden={!showDesktopCommentsHistory || undefined}
-          inert={!showDesktopCommentsHistory || undefined}
-          data-comments-history-rail
-          onTransitionEnd={(event) => {
-            if (event.propertyName === "width" && !showDesktopCommentsHistory) {
-              setCommentsHistoryRailMounted(false);
-            }
-          }}
+        <DocumentPagePanel
+          open={!!pagePanel.tab && !peeking}
+          tab={pagePanel.rendered}
+          layout={pagePanelLayout}
+          panelId={pagePanelId}
+          pageEditorOwner={pageEditorOwner}
+          panelRef={pagePanelRef}
+          spacerRef={pagePanelSpacerRef}
+          headingRef={pagePanelHeadingRef}
+          agentSlotRef={host === "page" ? agentSlotRef : undefined}
+          agentHeadSlotRef={host === "page" ? agentHeadSlotRef : undefined}
+          headToolsRef={setPagePanelHeadTools}
+          belowFloatingControls={host === "preview"}
+          onClose={() => handlePagePanelChange(null)}
         >
-          <CommentHistoryScrollContainer className="h-full w-80 overflow-x-hidden overflow-y-auto">
-            {commentsHistoryRailMounted
-              ? renderUtilityPanelContent("comments")
-              : null}
-          </CommentHistoryScrollContainer>
-        </aside>
-
-        {showUtilityPanelRegion && utilityPanel ? (
-          <aside
-            ref={utilityPanelRegionRef}
-            tabIndex={-1}
-            className="absolute inset-y-0 end-0 z-40 flex w-80 max-w-full flex-col border-s border-border bg-background shadow-[var(--agent-kit-drawer-elevation)] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-right-8 motion-safe:duration-[260ms] motion-safe:ease-[var(--ease-drawer)]"
-            aria-label={
-              utilityPanel === "info"
-                ? t("editor.toolbar.info")
-                : t("comments.discussion")
-            }
-            data-document-utility-region
-          >
-            {utilityPanel === "comments" ? (
-              <CommentHistoryScrollContainer className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
-                {renderUtilityPanelContent(utilityPanel)}
-              </CommentHistoryScrollContainer>
-            ) : (
-              <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
-                {renderUtilityPanelContent(utilityPanel)}
-              </div>
-            )}
-          </aside>
+          {pagePanelBody}
+        </DocumentPagePanel>
+        {peekThread ? (
+          <DiscussionPeekBar
+            key={peekThread.threadId}
+            thread={peekThread}
+            quote={commentThreadQuote(peekThread, t)}
+            sheet={pagePanelLayout.mode === "sheet"}
+            onBack={leaveDiscussionPeek}
+          />
         ) : null}
-
-        <Sheet
-          modal
-          open={showUtilityPanelSheet}
-          onOpenChange={(open) => {
-            if (!open) handleUtilityPanelChange(null);
-          }}
-        >
-          <SheetContent
-            ref={setUtilityPanelSheetContainer}
-            side="right"
-            inert={!showUtilityPanelSheet || undefined}
-            onOpenAutoFocus={(event) => {
-              const activeElement = globalThis.document.activeElement;
-              if (
-                !utilityPanelSheetTriggerRef.current &&
-                activeElement instanceof HTMLElement &&
-                activeElement !== globalThis.document.body &&
-                !utilityPanelSheetContainer?.contains(activeElement)
-              ) {
-                utilityPanelSheetTriggerRef.current = activeElement;
-              }
-              event.preventDefault();
-              const focusedReply = hasFocusedCommentReply
-                ? utilityPanelSheetContainer?.querySelector<HTMLElement>(
-                    "[data-comment-reply-composer] [contenteditable=true]",
-                  )
-                : null;
-              (focusedReply ?? utilityPanelSheetCloseRef.current)?.focus();
-            }}
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              if (hasInlineCommentSpace && hasFocusedCommentReply) return;
-              const focusGeneration = utilityPanelFocusGenerationRef.current;
-              const restoreTarget = utilityPanelSheetTriggerRef.current;
-              const fallbackTarget = commentsHistoryTriggerRef.current
-                ?.isConnected
-                ? commentsHistoryTriggerRef.current
-                : utilityPanelFocusFallbackRef.current;
-              globalThis.setTimeout(() => {
-                if (utilityPanelFocusGenerationRef.current !== focusGeneration)
-                  return;
-                (restoreTarget?.isConnected
-                  ? restoreTarget
-                  : fallbackTarget
-                )?.focus();
-                utilityPanelSheetTriggerRef.current = null;
-              }, 0);
-            }}
-            overlayClassName={
-              shellLayout?.agentPanel === "overlay" ? "z-[79]" : undefined
-            }
-            className={cn(
-              "flex min-h-0 w-[min(26rem,calc(100vw-1rem))] flex-col overflow-hidden p-0 data-[state=closed]:duration-[260ms] data-[state=open]:duration-[260ms] data-[state=closed]:ease-[var(--ease-drawer)] data-[state=open]:ease-[var(--ease-drawer)]",
-              shellLayout?.agentPanel === "overlay" && "z-[80]",
-            )}
-            aria-describedby={undefined}
-            onEscapeKeyDown={(event) => {
-              preserveCommentComposerEscape(event);
-              if (event.defaultPrevented) return;
-              const target = event.target;
-              const nestedPopper =
-                target instanceof Element
-                  ? target.closest("[data-radix-popper-content-wrapper]")
-                  : null;
-              if (
-                nestedPopper &&
-                utilityPanelSheetContainer?.contains(nestedPopper)
-              ) {
-                event.preventDefault();
-              }
-            }}
-          >
-            <SheetHeader className="sr-only">
-              <SheetTitle>
-                {lastUtilityPanel === "info"
-                  ? t("editor.toolbar.info")
-                  : t("comments.discussion")}
-              </SheetTitle>
-            </SheetHeader>
-            {lastUtilityPanel === "comments" ? (
-              <CommentHistoryScrollContainer className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
-                {showUtilityPanelSheet
-                  ? renderUtilityPanelContent(
-                      lastUtilityPanel,
-                      true,
-                      utilityPanelSheetContainer,
-                    )
-                  : null}
-              </CommentHistoryScrollContainer>
-            ) : (
-              <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
-                {showUtilityPanelSheet
-                  ? renderUtilityPanelContent(
-                      lastUtilityPanel,
-                      true,
-                      utilityPanelSheetContainer,
-                    )
-                  : null}
-              </div>
-            )}
-          </SheetContent>
-        </Sheet>
       </div>
+      <PageCheckDialog />
     </BlockRegistryProvider>
+  );
+
+  return (
+    <PageChecksProvider value={pageChecks}>
+      <FormPageProvider
+        document={document}
+        canEdit={
+          editorCanEdit &&
+          documentCanonicalMutationsEnabled(canEdit, isSuggesting)
+        }
+      >
+        {page}
+      </FormPageProvider>
+    </PageChecksProvider>
   );
 }

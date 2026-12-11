@@ -14,16 +14,6 @@ export const CHECKER_A = "#e5e5e5";
 export const CHECKER_B = "#ffffff";
 export const CHECKERBOARD_IMAGE = `conic-gradient(${CHECKER_A} 25%, ${CHECKER_B} 0 50%, ${CHECKER_A} 0 75%, ${CHECKER_B} 0)`;
 
-// guard:allow-raw-color — the hue strip shows the hue wheel's fixed primaries.
-export const HUE_TRACK_BACKGROUND = `linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)`;
-
-/**
- * A swatch for a color that cannot be shown (a token that is not defined, or
- * not loaded): diagonal hatching, never a stand-in color.
- */
-export const UNRESOLVED_SWATCH_CLASS =
-  "bg-[repeating-linear-gradient(135deg,transparent_0_3px,hsl(var(--foreground)/0.25)_3px_4px)]";
-
 export type SwatchStyle = Pick<
   CSSProperties,
   | "backgroundColor"
@@ -108,4 +98,22 @@ export function alphaTrackBackgroundFor(
   opaque: string,
 ): string {
   return `linear-gradient(90deg, ${transparent}, ${opaque}), ${CHECKERBOARD_IMAGE}`;
+}
+
+export function colorSwatchPaint(style: SwatchStyle) {
+  return {
+    value: style.backgroundColor ?? "transparent",
+    paint: style,
+  };
+}
+
+export function colorSwatchPaintFor(value: string | undefined) {
+  const css = value?.trim();
+  if (!css || css === "none") return { value: "transparent" };
+  if (looksLikeImageOrGradient(css))
+    return {
+      value: "transparent",
+      paint: { backgroundImage: css },
+    };
+  return { value: css };
 }

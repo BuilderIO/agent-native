@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runWithRequestContext } from "../server/request-context.js";
 import {
   _resetOrgDirectoryCache,
+  _settleOrgDirectoryRefreshes,
   fetchOrgApps,
   fetchOrgAppsResult,
   resolveOrgDirectoryOrigin,
@@ -12,6 +13,15 @@ const getOrgDomainMock = vi.hoisted(() => vi.fn());
 const getOrgA2ASecretMock = vi.hoisted(() => vi.fn());
 const getOrgWorkspaceUrlMock = vi.hoisted(() => vi.fn());
 const signA2AOrganizationTokenMock = vi.hoisted(() => vi.fn());
+
+vi.mock("node:dns/promises", () => ({
+  lookup: vi.fn(async (hostname: string) => {
+    if (hostname.endsWith(".example") || hostname.endsWith(".acme.com")) {
+      return [{ address: "93.184.216.34", family: 4 }];
+    }
+    throw new Error(`Unexpected DNS lookup for ${hostname}`);
+  }),
+}));
 
 const ORIGINAL_ENV = { ...process.env };
 
@@ -1050,6 +1060,171 @@ describe("fetchOrgApps", () => {
       expect.objectContaining({ id: "calendar" }),
     ]);
     expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("answers from the last directory once its cache expires and refreshes behind it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const directory = (id: string) =>
+      new Response(
+        JSON.stringify({
+          apps: [{ id, name: id, url: `https://${id}.acme.com` }],
+        }),
+        { status: 200 },
+      );
+    let releaseRefresh: (response: Response) => void = () => {};
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(directory("calendar"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<Response>((resolve) => {
+            releaseRefresh = resolve;
+          }),
+      );
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgApps({ selfId: "mail" });
+    vi.setSystemTime(Date.now() + 61_000);
+
+    const stale = await fetchOrgApps({ selfId: "mail" });
+    expect(stale.map((app) => app.id)).toEqual(["calendar"]);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+
+    releaseRefresh(directory("slides"));
+    await vi.waitFor(async () =>
+      expect(
+        (await fetchOrgApps({ selfId: "mail" })).map((app) => app.id),
+      ).toEqual(["slides"]),
+    );
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("keeps answering from the last directory while a failed refresh is held back", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(new Response("down", { status: 503 }));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgAppsResult({ selfId: "mail" });
+    vi.setSystemTime(Date.now() + 61_000);
+    await fetchOrgAppsResult({ selfId: "mail" });
+    await _settleOrgDirectoryRefreshes();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+
+    const result = await fetchOrgAppsResult({ selfId: "mail" });
+    expect(result).toMatchObject({
+      status: "available",
+      apps: [expect.objectContaining({ id: "calendar" })],
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("sends one request for concurrent reads of the same directory", async () => {
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockImplementation(
+        async () =>
+          new Response(
+            JSON.stringify({
+              apps: [
+                { id: "calendar", name: "Cal", url: "https://c.acme.com" },
+                { id: "mail", name: "Mail", url: "https://m.acme.com" },
+              ],
+            }),
+            { status: 200 },
+          ),
+      );
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const [fromMail, fromCalendar] = await Promise.all([
+      fetchOrgAppsResult({ selfId: "mail" }),
+      fetchOrgAppsResult({ selfId: "calendar" }),
+    ]);
+
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(fromMail).toMatchObject({
+      status: "available",
+      apps: [{ id: "calendar" }],
+    });
+    expect(fromCalendar).toMatchObject({
+      status: "available",
+      apps: [{ id: "mail" }],
+    });
+  });
+
+  it("stops answering from the last directory five minutes after it was fetched", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(new Response("down", { status: 503 }));
+    vi.stubGlobal("fetch", fetchSpy);
+    const fetchedAt = Date.now();
+
+    await fetchOrgAppsResult({ selfId: "mail" });
+    vi.setSystemTime(fetchedAt + 4 * 60_000);
+    await expect(fetchOrgAppsResult({ selfId: "mail" })).resolves.toMatchObject(
+      { status: "available" },
+    );
+
+    vi.setSystemTime(fetchedAt + 5 * 60_000 + 1);
+    await expect(fetchOrgAppsResult({ selfId: "mail" })).resolves.toEqual({
+      status: "unavailable",
+      reason: "server-error",
+    });
+    vi.useRealTimers();
+  });
+
+  it("stops answering from the last directory once the caller is refused", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(new Response("forbidden", { status: 403 }));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgAppsResult({ selfId: "mail" });
+    vi.setSystemTime(Date.now() + 61_000);
+    await fetchOrgAppsResult({ selfId: "mail" });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+
+    await vi.waitFor(async () =>
+      expect(await fetchOrgAppsResult({ selfId: "mail" })).toEqual({
+        status: "unavailable",
+        reason: "authorization",
+      }),
+    );
+    vi.useRealTimers();
   });
 
   it("caches transient failures for 30 seconds, scoped by principal", async () => {

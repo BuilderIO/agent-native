@@ -1,9 +1,18 @@
 import type { AgentActionScope } from "../agent/types.js";
+import { registerViewportModeProbe } from "../application-state/navigate-write-guard.js";
 import type { TrackingEventScope } from "../observability/tracing.js";
+import { registerBackgroundWorkerProbe } from "../provider-api/interactive-scope.js";
 import type { ContextStatus } from "../shared/context-status.js";
 import type { FirstRunBuilderCreditsV2RequestAssignment } from "../shared/first-run-builder-credits-experiment.js";
 import type { ReasoningEffort } from "../shared/reasoning-effort.js";
+import {
+  normalizeViewportMode,
+  type ViewportMode,
+} from "../shared/viewport-mode.js";
 import type { SignupAttributionContext } from "./attribution.js";
+import type { RequestMemo } from "./request-memo.js";
+
+export { normalizeViewportMode, type ViewportMode };
 
 type AsyncLocalStorageLike<T> = {
   getStore(): T | undefined;
@@ -61,10 +70,40 @@ function processEnv(name: string): string | undefined {
   return process.env?.[name];
 }
 
+/**
+ * The tab a request from no browser tab acts on for tab-scoped app state:
+ * a tab explicitly requested by `x-agent-native-browser-tab`, the tab of this
+ * app the user used last, or none used recently.
+ */
+export type BrowserTabTarget =
+  | { kind: "requested"; tabId: string }
+  | { kind: "last-used"; tabId: string; usedAt: number }
+  | { kind: "unavailable" };
+
+export interface BrowserTabTargetSlot {
+  /** Looks the tab up once; later calls get the same answer. */
+  resolve(): Promise<BrowserTabTarget>;
+  /** Set once something in the request has asked for the tab. */
+  resolved?: BrowserTabTarget;
+}
+
 export interface RequestRunContext {
   waitUntil?: (promise: Promise<unknown>) => void;
   requestOrigin?: string;
+  /** The browser tab the request came from. */
   browserTabId?: string;
+  /**
+   * For an MCP or A2A call from no tab: the tab whose tab-scoped app state
+   * (navigation, navigate commands, selection) the call reads and writes.
+   * Unlike `browserTabId`, it doesn't make the call that tab's own, so the tab
+   * still sees the call's changes as someone else's.
+   */
+  browserTabTarget?: BrowserTabTargetSlot;
+  /**
+   * Whether a cross-app request is acting on the visible foreground viewport
+   * or running a background lookup that must not hijack foreground navigation.
+   */
+  viewportMode?: ViewportMode;
   chatScope?: {
     type: string;
     id: string;
@@ -74,6 +113,7 @@ export interface RequestRunContext {
   userApiKey?: string;
   userApiKeyEnvVar?: string;
   threadId?: string;
+  contextLeaveOut?: ReadonlySet<string>;
   runId?: string;
   systemPrompt?: string;
   engine?: import("../agent/engine/types.js").AgentEngine;
@@ -96,6 +136,8 @@ export interface RequestRunContext {
   contextStatus?: { prefetch?: ContextStatus; screen?: ContextStatus };
   /** Current user text used to rank reachable workspace apps for this turn. */
   appDiscoveryQuery?: string;
+  /** When optional pre-model context (references, app discovery) stops being awaited. */
+  contextPrefetchDeadlineAt?: number;
   /** Privacy-safe app discovery result diagnostics for the current run. */
   appDiscoverySelection?: {
     status: "selected" | "no-match" | "unavailable" | "failed" | "timed_out";
@@ -125,7 +167,32 @@ export interface RequestRunContext {
   excludedActionNames?: readonly string[];
 }
 
+export interface AnStudioOwner {
+  email: string;
+  orgId: string | null;
+}
+
+export interface AnStudioKey {
+  privateKey: string;
+  spaceId: string;
+  builderUserId: string;
+}
+
+export interface AnStudioRequestContext {
+  owner: AnStudioOwner;
+  anUserId: string;
+  /** Replaced in place when Builder refuses the key as inactive. */
+  key: AnStudioKey;
+}
+
 export interface RequestContext {
+  /** Set by the action HTTP boundary after cookie-session and UI-capability proof. */
+  provenUiRequest?: boolean;
+  /**
+   * Set by the action HTTP boundary when the app's own page sent the request,
+   * proven or not. For analytics labels only; it never authorizes anything.
+   */
+  appPageRequest?: boolean;
   /**
    * The id the server stamps on this request's response, so a failure captured
    * anywhere in the request names the id the person sees on screen.
@@ -140,13 +207,32 @@ export interface RequestContext {
   credentialScope?: "org";
   /** Storage-only org selection; null prevents an active-org fallback. */
   builderStorageCredentialOrgId?: string | null;
+  /**
+   * Personal runs only: the org whose AI provider keys back `userEmail` alone
+   * when they have none. `orgId` must stay unset so data and sharing stay personal.
+   */
+  providerKeyOrg?: { orgId: string; userEmail: string };
   /** Provenance set only after a stored org service token is verified. */
   verifiedServiceIdentity?: { userEmail: string; orgId: string };
+  /**
+   * Set only after the receiver confirmed that the person who tagged a chat
+   * bot in a channel is a member of `orgId`. The channel's shared account
+   * (`userEmail`) then gets member-level access in that org and no more.
+   */
+  verifiedChannelMember?: {
+    userEmail: string;
+    orgId: string;
+    requesterEmail: string;
+  };
   identityAuthenticatedAtMs?: number;
   identitySessionToken?: string;
   /** Signed MCP credential issue time, used to revoke derived widget grants. */
   mcpCredentialIssuedAtMs?: number | null;
+  /** OAuth scopes of the MCP caller, preserved for forwarded Dispatch actions. */
+  mcpOAuthScopes?: string[] | null;
   authUserId?: string;
+  /** The design owner whose Studio key every Builder call in this context uses. */
+  anStudio?: AnStudioRequestContext;
   agentRunAnonymous?: boolean;
   userName?: string;
   orgId?: string;
@@ -159,7 +245,13 @@ export interface RequestContext {
    * not satisfy account-backed auth or inherit the ticket owner's privileges.
    */
   authCapability?: string;
+  /** Ticket identity for a signed embed capability; never a user identity. */
+  capabilitySessionId?: string;
   timezone?: string;
+  /** The locale the requesting UI resolved; a supported locale code only. */
+  locale?: string;
+  /** Date calculation default, not a detected or persistable user preference. */
+  dateTimezoneFallback?: "UTC";
   /**
    * The caller's browser analytics session id, when the request came from a
    * page. Emitted as PostHog's `$session_id` so agent traces join to session
@@ -167,6 +259,8 @@ export interface RequestContext {
    */
   browserSessionId?: string;
   trackingScope?: TrackingEventScope;
+  /** Shared by every context nested in one request; see `requestMemoKey`. */
+  requestMemo?: RequestMemo;
   /**
    * Browser attribution captured before a Better Auth signup crosses into its
    * async user-create hook. Analytics-only; never used for authorization.
@@ -199,6 +293,12 @@ export interface RequestContext {
   /** True only when this server received the request directly on 127.0.0.1. */
   isDirectLoopbackRequest?: boolean;
   isIntegrationCaller?: boolean;
+  /**
+   * Inbound webhook verification runs as the channel config owner, but a
+   * signing secret must come from the deployment or the owner's workspace,
+   * never from a row the owner can write for themselves alone.
+   */
+  skipUserScopeSecrets?: boolean;
   integration?: {
     taskId: string;
     attempts?: number;
@@ -457,6 +557,12 @@ export function runWithRequestContext<T>(
     context = { ...context, trackingScope: inheritedContext.trackingScope };
   }
   if (
+    context.requestMemo === undefined &&
+    inheritedContext?.requestMemo !== undefined
+  ) {
+    context = { ...context, requestMemo: inheritedContext.requestMemo };
+  }
+  if (
     context.a2aIdentityAssurance === undefined &&
     inheritedContext?.a2aIdentityAssurance !== undefined
   ) {
@@ -464,6 +570,16 @@ export function runWithRequestContext<T>(
       ...context,
       a2aIdentityAssurance: inheritedContext.a2aIdentityAssurance,
     };
+  }
+  const inheritedChannelMember = inheritedContext?.verifiedChannelMember;
+  if (
+    context.verifiedChannelMember === undefined &&
+    inheritedChannelMember &&
+    context.userEmail?.trim().toLowerCase() ===
+      inheritedChannelMember.userEmail &&
+    context.orgId === inheritedChannelMember.orgId
+  ) {
+    context = { ...context, verifiedChannelMember: inheritedChannelMember };
   }
   const contextUserEmail = context.userEmail?.trim().toLowerCase();
   if (contextUserEmail) {
@@ -647,14 +763,32 @@ export function getRequestAuthCapability(): string | undefined {
   return store.authCapability;
 }
 
+export function getRequestCapabilitySessionId(): string | undefined {
+  const store = als.getStore();
+  if (!store) return undefined;
+  if (store.capabilitySessionId) markAuthContextAccess(store);
+  return store.capabilitySessionId;
+}
+
 export function getRequestIsLoopback(): boolean {
   return als.getStore()?.isLoopbackRequest === true;
 }
 
 function markAuthContextAccess(ctx: RequestContext | undefined) {
   if (!ctx) return;
-  if (ctx.userEmail || ctx.userName || ctx.orgId || ctx.authCapability) {
-    ctx.authContextAccessed = true;
+  // Recording context access must not execute identity accessors. Count a
+  // present accessor conservatively as an auth read, without evaluating it.
+  for (const key of [
+    "userEmail",
+    "userName",
+    "orgId",
+    "authCapability",
+  ] as const) {
+    const descriptor = Object.getOwnPropertyDescriptor(ctx, key);
+    if (descriptor && (!("value" in descriptor) || descriptor.value)) {
+      ctx.authContextAccessed = true;
+      return;
+    }
   }
 }
 
@@ -666,6 +800,14 @@ export function getRequestTimezone(): string | undefined {
   const store = als.getStore();
   if (store !== undefined) return store.timezone;
   return processEnv("AGENT_USER_TIMEZONE");
+}
+
+export function getRequestLocale(): string | undefined {
+  return als.getStore()?.locale;
+}
+
+export function getRequestDateTimezone(): string | undefined {
+  return getRequestTimezone() ?? als.getStore()?.dateTimezoneFallback;
 }
 
 export function isIntegrationCallerRequest(): boolean {
@@ -705,3 +847,8 @@ export function ensureRequestRunContext(): RequestRunContext | undefined {
   if (!store.run) store.run = {};
   return store.run;
 }
+
+registerBackgroundWorkerProbe(
+  () => getRequestRunContext()?.isBackgroundWorker === true,
+);
+registerViewportModeProbe(() => getRequestRunContext()?.viewportMode);

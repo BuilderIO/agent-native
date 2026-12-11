@@ -37,8 +37,10 @@ import type {
 } from "../shared/api.js";
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
+import { resolveProvisionedContentSpaceAccess } from "./_content-space-target.js";
 import {
   organizationContentSpaceId,
+  personalContentSpaceId,
   provisionContentSpaces,
 } from "./_content-spaces.js";
 import { loadContext } from "./_database-row-mutation.js";
@@ -137,6 +139,20 @@ const createDatabaseReliableSchema = createDatabaseAgentSchema.extend({
   parentId: z.string().min(1).nullish(),
 });
 
+const createDatabaseInputSchema = createContentDatabaseSchema.superRefine(
+  (args, context) => {
+    if (args.idempotencyKey === undefined) return;
+    const reliable = createDatabaseReliableSchema.safeParse(args);
+    for (const issue of reliable.error?.issues ?? []) {
+      context.addIssue({
+        code: "custom",
+        path: issue.path,
+        message: issue.message,
+      });
+    }
+  },
+);
+
 export default defineAction({
   description:
     "Create one ordinary Content collection in an exact authorized space with a default table and verified receipt. Retry a lost response with the same payload and idempotency key.",
@@ -152,7 +168,7 @@ export default defineAction({
     summary: (_args, result) =>
       setupAuditSummary(result, "Created Content database"),
   },
-  schema: createContentDatabaseSchema,
+  schema: createDatabaseInputSchema,
   mcpApp: {
     structuredContent: true,
     compactCatalog: true,
@@ -357,9 +373,13 @@ export async function resolveContentDatabaseSpace(
   }
   const userEmail = getRequestUserEmail();
   if (!userEmail) throw new Error("no authenticated user");
-  const provisioned = await provisionContentSpaces(db, userEmail);
-  const spaceId = args.spaceId ?? provisioned.personalSpaceId;
-  await resolveContentSpaceAccess(spaceId, "contributor");
+  const spaceId = args.spaceId ?? personalContentSpaceId(userEmail);
+  await resolveProvisionedContentSpaceAccess({
+    db,
+    userEmail,
+    spaceId,
+    requiredRole: "contributor",
+  });
   return spaceId;
 }
 

@@ -12,9 +12,22 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import type { ContentNavigationContext } from "../shared/api.js";
+import {
+  localSourceDirectoryId,
+  localSourceDirectoryTitle,
+  localSourceFileDirectory,
+} from "../shared/local-source-directory.js";
+import { readPersonalDatabaseViewOverrides } from "./_content-database-personal-view.js";
 import { favoriteDocumentIds } from "./_content-favorites.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
-import { serializeDocumentSource } from "./_document-source.js";
+import {
+  filesNavigationParentsWithChildren,
+  localFolderDirectoryOfDocument,
+} from "./_database-navigation.js";
+import {
+  linkedNestedLocalFile,
+  serializeDocumentSource,
+} from "./_document-source.js";
 import {
   getContentSourceMode,
   getLocalFileDocument,
@@ -127,6 +140,55 @@ async function resolveNavigationFilesContext(
   return authorized[0];
 }
 
+/**
+ * Whether each Files page on the path has children in the Files tree, by the
+ * rule its own navigation row follows, so the sidebar can draw the row before
+ * that row's page loads. A view the tree cannot read fails its own page; its
+ * pages are left out here.
+ */
+async function filesChildrenOnPath(
+  db: ReturnType<typeof getDb>,
+  userEmail: string | undefined,
+  memberships: ReadonlyArray<{ documentId: string; databaseId: string }>,
+): Promise<Map<string, boolean>> {
+  const hasChildren = new Map<string, boolean>();
+  if (!userEmail) return hasChildren;
+  const documentIdsByDatabase = new Map<string, string[]>();
+  for (const membership of memberships) {
+    documentIdsByDatabase.set(membership.databaseId, [
+      ...(documentIdsByDatabase.get(membership.databaseId) ?? []),
+      membership.documentId,
+    ]);
+  }
+  for (const [databaseId, documentIds] of documentIdsByDatabase) {
+    const [[database = null], overrides] = await Promise.all([
+      db
+        .select()
+        .from(schema.contentDatabases)
+        .where(eq(schema.contentDatabases.id, databaseId))
+        .limit(1),
+      readPersonalDatabaseViewOverrides(userEmail, databaseId),
+    ]);
+    if (!database) continue;
+    let parents: Set<string>;
+    try {
+      parents = await filesNavigationParentsWithChildren({
+        database,
+        userEmail,
+        overrides,
+        documentIds,
+      });
+    } catch (error) {
+      if (error instanceof ActionContractError) continue;
+      throw error;
+    }
+    for (const documentId of documentIds) {
+      hasChildren.set(documentId, parents.has(documentId));
+    }
+  }
+  return hasChildren;
+}
+
 function permissions(role: string) {
   return {
     accessRole: role as "owner" | "admin" | "editor" | "commenter" | "viewer",
@@ -230,6 +292,7 @@ export default defineAction({
         sourcePath: schema.documents.sourcePath,
         sourceRootPath: schema.documents.sourceRootPath,
         sourceUpdatedAt: schema.documents.sourceUpdatedAt,
+        linkedNestedLocalFile: linkedNestedLocalFile(db),
         createdAt: schema.documents.createdAt,
         updatedAt: schema.documents.updatedAt,
       })
@@ -260,7 +323,8 @@ export default defineAction({
         schema.documents,
         eq(schema.documents.id, sql`navigation_chain.id`),
       )
-      .orderBy(sql`navigation_chain.depth`);
+      .orderBy(sql`navigation_chain.depth`)
+      .limit(MAX_ANCESTORS + 1);
     if (!chain.length)
       throw Object.assign(new Error(`Document "${id}" not found`), {
         statusCode: 404,
@@ -339,6 +403,11 @@ export default defineAction({
         ? favoriteDocumentIds(db, userEmail, chainIds)
         : new Set<string>(),
     ]);
+    const childrenOnPath = await filesChildrenOnPath(
+      db,
+      userEmail,
+      membershipRows,
+    );
 
     let activeRow: (typeof chain)[number] | undefined;
     let activeMembership:
@@ -382,7 +451,11 @@ export default defineAction({
         icon: row.icon,
         databaseId: navigationMembership?.databaseId ?? null,
         databaseDocumentId: navigationMembership?.databaseDocumentId ?? null,
+        ...(row.linkedNestedLocalFile ? { canMove: false } : {}),
         isFavorite: favorites.has(row.id),
+        ...(childrenOnPath.has(row.id)
+          ? { hasChildren: childrenOnPath.get(row.id) }
+          : {}),
         visibility: row.visibility as "private" | "org" | "public",
         ...permissions(role),
         source: serializeDocumentSource(row),
@@ -397,6 +470,58 @@ export default defineAction({
         activeRow = row;
         activeMembership = navigationMembership;
       }
+    }
+    const top = chain.length > 0 ? chain[chain.length - 1] : undefined;
+    const topEntry = path.length > 0 ? path[0] : undefined;
+    const directory =
+      top &&
+      topEntry?.databaseId &&
+      top.parentId === null &&
+      top.sourceMode === "local-files" &&
+      top.sourceKind === "file" &&
+      localSourceFileDirectory(top.sourcePath)
+        ? await localFolderDirectoryOfDocument({
+            databaseId: topEntry.databaseId,
+            documentId: top.id,
+            accessContext,
+          })
+        : null;
+    if (directory && topEntry) {
+      const segments = directory.path.split("/");
+      const folders = segments.map((_, index) => {
+        const folderPath = segments.slice(0, index + 1).join("/");
+        return {
+          id: localSourceDirectoryId({
+            rootPath: directory.rootPath,
+            path: folderPath,
+          }),
+          parentId:
+            index === 0
+              ? null
+              : localSourceDirectoryId({
+                  rootPath: directory.rootPath,
+                  path: segments.slice(0, index).join("/"),
+                }),
+          title: localSourceDirectoryTitle(folderPath),
+          icon: null,
+          databaseId: topEntry.databaseId,
+          databaseDocumentId: topEntry.databaseDocumentId,
+          isFavorite: false,
+          hasChildren: true,
+          ...(topEntry.visibility ? { visibility: topEntry.visibility } : {}),
+          ...permissions("viewer"),
+          source: {
+            mode: "local-files" as const,
+            kind: "folder",
+            path: folderPath,
+            rootPath: directory.rootPath,
+          },
+          createdAt: topEntry.createdAt,
+          updatedAt: topEntry.updatedAt,
+        };
+      });
+      topEntry.parentId = folders[folders.length - 1]?.id ?? null;
+      path.unshift(...folders);
     }
     return {
       mode,

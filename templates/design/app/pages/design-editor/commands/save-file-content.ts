@@ -1,11 +1,15 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  SAVE_ACTOR_CHANGED_ERROR_CODE,
+  saveErrorCode,
+} from "@shared/save-conflict";
 import {
   sourceContentHash,
   sourceContentPatch,
 } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import {
   recordCanvasOutcome,
@@ -31,15 +35,9 @@ import {
   patchProofStatusAfterPersistedSave,
   type DesignSaveFailureKind,
 } from "@/pages/design-editor/save-failure";
-import { threeWayMergeContent } from "@/pages/design-editor/three-way-merge";
+import { mergeQueuedEdit } from "@/pages/design-editor/three-way-merge";
 
 import { designMetadataQueryKey } from "../design-query-key";
-
-const warnedVersionHistoryDesigns = new Set<string>();
-
-export function __clearVersionHistoryWarningsForTests(): void {
-  warnedVersionHistoryDesigns.clear();
-}
 
 const MAX_CONFLICT_MERGES = 3;
 const KNOWN_SAVE_CONTENT_LIMIT = 24;
@@ -59,6 +57,14 @@ function rememberSaveContent(fileId: string, content: string): void {
   if (knownSaveContents.size > KNOWN_SAVE_CONTENT_LIMIT) {
     knownSaveContents.delete(knownSaveContents.keys().next().value!);
   }
+}
+
+/** Content this tab sent or merged against, by the hash a later save expects. */
+export function knownSaveContentForHash(
+  fileId: string,
+  versionHash: string,
+): string | undefined {
+  return knownSaveContents.get(`${fileId}\0${versionHash}`);
 }
 
 export function __clearKnownSaveContentsForTests(): void {
@@ -94,11 +100,16 @@ export interface SaveFileContentArgs {
   getPendingBaseContent?: (fileId: string) => string | undefined;
   /** Reads the file's current live content, the version a CAS write must match. */
   readLiveFileContent?: (fileId: string) => Promise<string>;
+  onPersistedFileVersion?: (
+    fileId: string,
+    file: { content: string; updatedAt: string },
+  ) => void;
   queryClient: QueryClient;
   setPatchProof: Dispatch<SetStateAction<PatchProofState | null>>;
   t: (key: string, options?: Record<string, unknown>) => string;
-  updateFileMutation: ReturnType<
-    typeof useActionMutation<undefined, undefined, "update-file">
+  updateFileMutation: Pick<
+    ReturnType<typeof useActionMutation<undefined, undefined, "update-file">>,
+    "mutateAsync"
   >;
   warnChangesWillRetry: () => void;
 }
@@ -123,6 +134,7 @@ export interface QueueFileContentSaveArgs {
     deferCollabReconcile?: boolean,
   ) => void;
   operationSource: string;
+  saveScope?: FileContentSaveRequest["saveScope"];
   pendingFileSavesRef: RefObject<Record<string, FileContentSaveRequest>>;
   saveFileContent: (
     pending: FileContentSaveRequest,
@@ -168,6 +180,7 @@ export function runQueueFileContentSave(
     latestFileSaveForUnloadRef,
     markPendingLocalFileContent,
     operationSource,
+    saveScope,
     pendingFileSavesRef,
     saveFileContent,
     setTimer,
@@ -195,6 +208,7 @@ export function runQueueFileContentSave(
       operationSource,
       operationRevision,
       expectedVersionHash,
+      saveScope,
       identityMigrationSourceContent: options.identityMigrationSourceContent,
       deferCollabReconcile: options.deferCollabReconcile,
     },
@@ -248,7 +262,7 @@ export function runQueueFileContentSave(
     delete pendingFileSavesRef.current[fileId];
     delete fileSaveTimersRef.current[fileId];
     if (!queued) return;
-    saveFileContent(
+    void saveFileContent(
       queued,
       fileSaveOutboxJournalPromisesRef.current.get(queued),
     );
@@ -339,6 +353,7 @@ const SAVE_FAILURE_REASONS: Record<DesignSaveFailureKind, CanvasOutcomeReason> =
     "intentional-abort": "aborted",
     "invalid-html": "invalid_html",
     offline: "offline",
+    unverified: "unverified",
     other: "error",
   };
 
@@ -356,6 +371,7 @@ export function runSaveFileContent(
     markPendingLocalFileContent,
     getPendingBaseContent,
     readLiveFileContent,
+    onPersistedFileVersion,
     queryClient,
     setPatchProof,
     t,
@@ -417,12 +433,7 @@ export function runSaveFileContent(
     }
     rememberSaveContent(request.id, base);
     rememberSaveContent(request.id, theirs);
-    const merged = threeWayMergeContent({
-      base,
-      mine: request.content,
-      theirs,
-      keepBothInsertionsAtSamePoint: true,
-    });
+    const merged = mergeQueuedEdit({ base, mine: request.content, theirs });
     if (merged === null) return null;
     const theirsHash = sourceContentHash(theirs);
     const mergedRequest: FileContentSaveRequest = {
@@ -477,6 +488,7 @@ export function runSaveFileContent(
       rememberSaveContent(pending.id, pending.content);
       const request = {
         id: pending.id,
+        expectedActorEmail: pending.saveScope?.actorEmail,
         syncCollab: pending.syncCollab,
         operationSource: pending.operationSource,
         operationRevision: pending.operationRevision,
@@ -523,13 +535,43 @@ export function runSaveFileContent(
       }
       const resultInfo = result as
         | {
+            updated?: unknown;
             skippedStaleMirror?: boolean;
             skippedStaleOperation?: boolean;
+            operationAlreadyApplied?: boolean;
             versionHash?: string;
-            checkpoint?: { skipped: true; reason: string };
             updatedAt?: unknown;
           }
         | undefined;
+      // The file took this save earlier and has moved on since, so its hash is
+      // not this content's. Nothing was lost; the editor drops its stale copy
+      // and shows the file as it is now, with no conflict to report.
+      if (
+        resultInfo?.updated === true &&
+        resultInfo.operationAlreadyApplied === true
+      ) {
+        if (outboxEntry)
+          void acknowledgeOutboxEntry(outboxEntry).catch(() => {});
+        rollbackPendingLocalFileContent(pending.id, pending.content);
+        if (
+          shouldClearLatestUnloadSave(
+            latestFileSaveForUnloadRef.current[pending.id],
+            pending,
+          )
+        ) {
+          delete latestFileSaveForUnloadRef.current[pending.id];
+        }
+        void queryClient.invalidateQueries({
+          queryKey: ["action", "get-design"],
+        });
+        setPatchProof((prev) =>
+          prev && prev.fileId === pending.id && prev.status === "queued"
+            ? { ...prev, status: patchProofStatusAfterPersistedSave(true) }
+            : prev,
+        );
+        op.succeed();
+        return "persisted";
+      }
       const persistedContentMatches = updateFileResultPersistedContent(
         resultInfo,
         pending.content,
@@ -564,6 +606,12 @@ export function runSaveFileContent(
           typeof resultInfo?.updatedAt === "string"
             ? resultInfo.updatedAt
             : undefined;
+        if (persistedUpdatedAt !== undefined) {
+          onPersistedFileVersion?.(pending.id, {
+            content: pending.content,
+            updatedAt: persistedUpdatedAt,
+          });
+        }
         queryClient.setQueryData(designQueryKey, (old: any) => {
           if (!old || typeof old !== "object" || !Array.isArray(old.files)) {
             return old;
@@ -585,15 +633,6 @@ export function runSaveFileContent(
           };
         });
         if (
-          resultInfo?.checkpoint?.skipped &&
-          !warnedVersionHistoryDesigns.has(designId)
-        ) {
-          warnedVersionHistoryDesigns.add(designId);
-          toast.warning(t("designEditor.toasts.versionHistoryUnavailable"), {
-            id: `design-version-history-unavailable:${designId}`,
-          });
-        }
-        if (
           persistedUpdatedAt === undefined ||
           queryClient.isFetching({ queryKey: designQueryKey }) > 0
         ) {
@@ -608,9 +647,11 @@ export function runSaveFileContent(
         });
       }
       if (isDesignSaveSuccessConflict(persistedContentMatches)) {
-        toast.error(t("designEditor.toasts.saveConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
           id: `design-save-conflict:${pending.id}`,
-          duration: 4000,
+          timeout: 4000,
         });
       }
       if (
@@ -651,6 +692,10 @@ export function runSaveFileContent(
       else op.fail("stale_mirror");
       return persistedContentMatches ? "persisted" : "conflict";
     } catch (error) {
+      if (saveErrorCode(error) === SAVE_ACTOR_CHANGED_ERROR_CODE) {
+        op.skip("aborted");
+        return outboxEntryJournaled ? "retryable" : "failed";
+      }
       if (
         pending.identityMigrationSourceContent !== undefined &&
         latestFileSaveForUnloadRef.current[pending.id] !== pending
@@ -708,16 +753,28 @@ export function runSaveFileContent(
       });
       if (failureKind === "offline" && outboxEntryJournaled) {
         warnChangesWillRetry();
+      } else if (failureKind === "unverified" && outboxEntryJournaled) {
+        toast.add({
+          color: "warning",
+          title: t("visualEditor.saveRetrying"),
+          id: "design-save-outbox-warning",
+        });
       } else if (failureKind === "offline") {
-        toast.error(t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: t("common.genericError"),
           id: `design-save-error:${pending.id}`,
         });
       } else if (failureKind === "conflict") {
-        toast.error(t("designEditor.toasts.saveConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
           id: `design-save-conflict:${pending.id}`,
         });
       } else if (failureKind !== "intentional-abort") {
-        toast.error(designSaveErrorMessage(error) ?? t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: designSaveErrorMessage(error) ?? t("common.genericError"),
           id: `design-save-error:${pending.id}`,
         });
       }
@@ -733,11 +790,16 @@ export function runSaveFileContent(
             }
           : prev,
       );
+      const keptForRetry =
+        outboxEntryJournaled &&
+        (failureKind === "offline" || failureKind === "unverified");
       if (failureKind === "intentional-abort") op.skip("aborted");
-      else if (failureKind === "offline" && outboxEntryJournaled) {
-        op.defer("offline_queued");
+      else if (keptForRetry) {
+        op.defer(
+          failureKind === "unverified" ? "unverified" : "offline_queued",
+        );
       } else op.fail(SAVE_FAILURE_REASONS[failureKind]);
-      return failureKind === "offline" && outboxEntryJournaled
+      return keptForRetry
         ? "retryable"
         : failureKind === "conflict"
           ? "conflict"

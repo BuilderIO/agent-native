@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => {
   function makeWhereResult(rows: unknown[]) {
@@ -273,47 +273,7 @@ describe("apply-visual-edit", () => {
       persisted: false,
     });
   });
-
-  it("refuses breakpoint-scoped style removal without changing base or breakpoint CSS", async () => {
-    const content =
-      '<style>.card{color:tomato}@media(max-width:809px){.card{color:purple}}</style><div class="card" style="color:blue!important;color:green;width:10px"></div>';
-    setFiles([
-      {
-        id: "file_123",
-        designId: "design_123",
-        filename: "index.html",
-        fileType: "html",
-        content,
-        designData: JSON.stringify({
-          breakpointSet: {
-            breakpoints: [{ widthPx: 390 }, { widthPx: 810 }],
-          },
-          screenMetadata: { file_123: { width: 1280 } },
-        }),
-      },
-    ]);
-
-    const result = await action.run({
-      source: { kind: "design-file", fileId: "file_123" },
-      intent: {
-        kind: "style",
-        operation: "remove",
-        target: { selector: ".card" },
-        property: "color",
-      },
-      activeFrameWidthPx: 390,
-      includeContent: true,
-      persist: true,
-    });
-
-    expect(result).toMatchObject({
-      result: { status: "needsAgent", changed: false },
-      persisted: false,
-      patchedContent: content,
-    });
-    expect(mocks.applyVisualEdit).not.toHaveBeenCalled();
-    expect(mocks.updateChain.set).not.toHaveBeenCalled();
-  });
+  // oracle-change: width-scoped style removal and breakpoint-frame deletes were retired with the scope params
 
   it("fails fast when fileId and designId disagree", async () => {
     await expect(
@@ -556,6 +516,186 @@ describe("apply-visual-edit", () => {
       ).rejects.toThrow(
         "Source file changed since it was read. Re-read the file and retry.",
       );
+      expect(mocks.updateChain.set).not.toHaveBeenCalled();
+    });
+  });
+});
+
+describe("apply-visual-edit deleteNode and font-family on design files (real code-layer engine)", () => {
+  const page = [
+    "<!doctype html>",
+    "<html>",
+    "<head><title>Card</title></head>",
+    "<body>",
+    '<section id="hero"><h1 id="title" class="text-xl">Title</h1><button id="cta">Buy</button></section>',
+    "</body>",
+    "</html>",
+  ].join("\n");
+  const withBreakpoints = JSON.stringify({
+    breakpointSet: { breakpoints: [{ widthPx: 390 }, { widthPx: 810 }] },
+    screenMetadata: { file_123: { width: 1280 } },
+  });
+  const source = { kind: "design-file" as const, fileId: "file_123" };
+  function setPage(designData: string | null, content = page) {
+    setFiles([
+      {
+        id: "file_123",
+        designId: "design_123",
+        filename: "index.html",
+        fileType: "html",
+        content,
+        designData,
+      },
+    ]);
+  }
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    mocks.seededCollabText.clear();
+    mocks.assertAccess.mockResolvedValue(undefined);
+    mocks.updateChain.where.mockResolvedValue({ rowsAffected: 1 });
+    mocks.hasCollabState.mockResolvedValue(false);
+    const actual = await vi.importActual<
+      typeof import("../shared/code-layer.js")
+    >("../shared/code-layer.js");
+    mocks.applyVisualEdit.mockImplementation(actual.applyVisualEdit);
+    setPage(withBreakpoints);
+  });
+
+  afterEach(() => {
+    mocks.applyVisualEdit.mockReset();
+  });
+
+  describe("font-family links the Google font", () => {
+    const setFont = (value: string, extra: Record<string, unknown> = {}) =>
+      action.run({
+        source,
+        intent: {
+          kind: "style",
+          target: { selector: "#title" },
+          property: "font-family",
+          value,
+        },
+        ...extra,
+      });
+
+    it("adds the stylesheet link to <head> with the style edit, in one write", async () => {
+      const result = await setFont("'Playfair Display', serif");
+
+      expect(result.persisted).toBe(true);
+      expect(result).toMatchObject({
+        fontLinks: [
+          {
+            fontFamily: "'Playfair Display', serif",
+            status: "added",
+            family: "Playfair Display",
+          },
+        ],
+      });
+      expect(result.result.message).toContain(
+        "Added the Google Fonts link for Playfair Display.",
+      );
+      expect(
+        mocks.updateChain.set.mock.calls.filter(
+          (call) => call[0] && "content" in call[0],
+        ),
+      ).toHaveLength(1);
+      const saved = lastSavedContent();
+      expect(saved).toContain("font-family: 'Playfair Display', serif");
+      const head = saved.slice(
+        saved.indexOf("<head>"),
+        saved.indexOf("</head>"),
+      );
+      expect(head).toContain(
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display',
+      );
+    });
+
+    it("is idempotent: repeating the edit on the saved document writes nothing", async () => {
+      await setFont("'Playfair Display', serif");
+      const saved = lastSavedContent();
+      mocks.updateChain.set.mockClear();
+      setPage(withBreakpoints, saved);
+
+      const result = await setFont("'Playfair Display', serif");
+
+      expect(result.persisted).toBe(false);
+      expect(result).toMatchObject({
+        fontLinks: [
+          {
+            fontFamily: "'Playfair Display', serif",
+            status: "already-linked",
+            family: "Playfair Display",
+          },
+        ],
+      });
+      expect(mocks.updateChain.set).not.toHaveBeenCalled();
+    });
+
+    it("repairs a missing link even when the style value is already set", async () => {
+      await setFont("'Playfair Display', serif");
+      const withoutLink = lastSavedContent().replace(/<link [^>]*>\s*/g, "");
+      mocks.updateChain.set.mockClear();
+      setPage(withBreakpoints, withoutLink);
+
+      const result = await setFont("'Playfair Display', serif");
+
+      expect(result.persisted).toBe(true);
+      expect(result.result.changed).toBe(true);
+      expect(lastSavedContent()).toContain("fonts.googleapis.com/css2");
+    });
+
+    it("leaves the head alone and reports system fonts as unlisted", async () => {
+      const result = await setFont("system-ui, sans-serif");
+
+      expect(result).toMatchObject({
+        fontLinks: [
+          { fontFamily: "system-ui, sans-serif", status: "unlisted" },
+        ],
+      });
+      expect(lastSavedContent()).not.toContain("fonts.googleapis.com");
+    });
+
+    it("keeps the style edit but reports a family outside the built-in list as unlisted", async () => {
+      const result = await setFont("'Buda', sans-serif");
+
+      expect(result.persisted).toBe(true);
+      expect(lastSavedContent()).toContain("font-family: 'Buda', sans-serif");
+      expect(lastSavedContent()).not.toContain("fonts.googleapis.com");
+      expect(result).toMatchObject({
+        fontLinks: [{ fontFamily: "'Buda', sans-serif", status: "unlisted" }],
+      });
+      expect(result.result.message).not.toContain("Google Fonts link");
+    });
+
+    it("does nothing font-related for other properties, removals, or a failed batch", async () => {
+      const color = await action.run({
+        source,
+        intent: {
+          kind: "style",
+          target: { selector: "#title" },
+          property: "color",
+          value: "red",
+        },
+      });
+      expect(color).not.toHaveProperty("fontLinks");
+
+      mocks.updateChain.set.mockClear();
+      setPage(withBreakpoints);
+      const failed = await action.run({
+        source,
+        intent: [
+          {
+            kind: "style",
+            target: { selector: "#title" },
+            property: "font-family",
+            value: "'Playfair Display', serif",
+          },
+          { kind: "deleteNode", target: { selector: "#missing" } },
+        ],
+      });
+      expect(failed.persisted).toBe(false);
+      expect(failed).not.toHaveProperty("fontLinks");
       expect(mocks.updateChain.set).not.toHaveBeenCalled();
     });
   });

@@ -182,6 +182,7 @@ import {
   type FloatingToolbarMoveTool,
   type FloatingToolbarTransition,
 } from "./FloatingToolbar";
+import { SLIDE_FONT_SIZE_MIN, SLIDE_FONT_SIZE_MAX } from "./font-size-scale";
 import { HandPanLayer } from "./HandPanLayer";
 import ImageCropOverlay, {
   writeImageCropPercentGeometry,
@@ -205,6 +206,8 @@ import {
 } from "./list-editing";
 import {
   applyInlineTextStyle,
+  applyInlineFontSizeDelta,
+  applyObjectFontSizeDelta,
   getInlineTextStyleSnapshot,
   getInlineTextStyleSnapshotForRange,
   normalizeSlideClipboardHtml,
@@ -2173,6 +2176,7 @@ export default function SlideEditor({
   const [selectionRect, setSelectionRect] = useState<DOMRect | null>(null);
   const [selectionViewportRect, setSelectionViewportRect] =
     useState<DOMRect | null>(null);
+  const selectionViewportRectRef = useRef<DOMRect | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   // Mounted for Excalidraw and HTML slides alike, so the once-run listener
   // effect below finds it whichever kind of slide the editor opened on.
@@ -2428,6 +2432,23 @@ export default function SlideEditor({
     max: MAX_CANVAS_ZOOM,
   });
 
+  const updateSelectionViewportRect = useCallback(() => {
+    const scrollContainer = scrollContainerRef.current;
+    if (!scrollContainer) return;
+    const next = scrollContainer.getBoundingClientRect();
+    const previous = selectionViewportRectRef.current;
+    if (
+      previous?.top === next.top &&
+      previous.right === next.right &&
+      previous.bottom === next.bottom &&
+      previous.left === next.left
+    ) {
+      return;
+    }
+    selectionViewportRectRef.current = next;
+    setSelectionViewportRect(next);
+  }, []);
+
   // Selection outlines are portaled to the document so their viewport
   // coordinates stay aligned with the zoomed/scrolling slide. Keep a live
   // viewport rect so that portal can clip itself to the central canvas when
@@ -2436,25 +2457,31 @@ export default function SlideEditor({
     const scrollContainer = scrollContainerRef.current;
     if (!scrollContainer) return;
 
-    const updateViewportRect = () => {
-      setSelectionViewportRect(scrollContainer.getBoundingClientRect());
+    let frame: number | null = null;
+    const scheduleViewportRect = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        updateSelectionViewportRect();
+      });
     };
 
-    updateViewportRect();
+    updateSelectionViewportRect();
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(updateViewportRect);
+        : new ResizeObserver(updateSelectionViewportRect);
     observer?.observe(scrollContainer);
-    window.addEventListener("resize", updateViewportRect);
-    window.addEventListener("scroll", updateViewportRect, true);
+    window.addEventListener("resize", updateSelectionViewportRect);
+    window.addEventListener("scroll", scheduleViewportRect, true);
 
     return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
       observer?.disconnect();
-      window.removeEventListener("resize", updateViewportRect);
-      window.removeEventListener("scroll", updateViewportRect, true);
+      window.removeEventListener("resize", updateSelectionViewportRect);
+      window.removeEventListener("scroll", scheduleViewportRect, true);
     };
-  }, []);
+  }, [updateSelectionViewportRect]);
 
   useEffect(() => {
     const scrollContainer = scrollContainerRef.current;
@@ -5297,7 +5324,7 @@ export default function SlideEditor({
     if (!scrollContainer) return;
 
     const update = () => {
-      setSelectionViewportRect(scrollContainer.getBoundingClientRect());
+      updateSelectionViewportRect();
       if (selectedImg) setSelectionRect(selectedImg.getBoundingClientRect());
       if (multiSelection.size > 0) {
         refreshMultiSelectionRects(
@@ -5348,6 +5375,7 @@ export default function SlideEditor({
     selectedElementPath,
     selectedElementSelector,
     selectedImg,
+    updateSelectionViewportRect,
   ]);
 
   // Keep cached rects fresh on scroll/resize so outlines + chip stay aligned.
@@ -5384,6 +5412,7 @@ export default function SlideEditor({
     (resolvedSelection?: readonly HTMLElement[]) => {
       const slideContent = getSlideContent();
       if (!slideContent) return false;
+      if (textSessionRef.current) exitInlineEditRef.current();
       // The objects taken off the canvas; their stored paths pick the reveals to drop.
       const removed: HTMLElement[] = [];
 
@@ -6220,6 +6249,7 @@ export default function SlideEditor({
   }, [getClipboardSelection, pasteSlideObjects, storedFormOfCopy]);
 
   const cutSelectedObjects = useCallback(() => {
+    if (textSessionRef.current) exitInlineEditRef.current();
     const selection = getClipboardSelection();
     if (!selection) return false;
     storeCopiedObjects(selection);
@@ -10658,7 +10688,8 @@ export default function SlideEditor({
   }, [getRichTextEditorSurface]);
 
   const applySelectedStylePatch = useCallback(
-    (patch: SlideStylePatch) => {
+    (patch: SlideStylePatch, fontSizeStep?: number) => {
+      const sizeBounds = { min: SLIDE_FONT_SIZE_MIN, max: SLIDE_FONT_SIZE_MAX };
       if (multiSelection.size > 0) {
         const targets = getStyleTargets();
         const currentSnapshot = mergeSlideStyleSnapshots(
@@ -10680,8 +10711,12 @@ export default function SlideEditor({
               );
         let rotationApplied = true;
         for (const target of targets) {
-          const result = applyStylePatchToElement(target, patch);
-          rotationApplied &&= result.rotationApplied;
+          if (fontSizeStep !== undefined) {
+            applyObjectFontSizeDelta(target, fontSizeStep, sizeBounds);
+          } else {
+            const result = applyStylePatchToElement(target, patch);
+            rotationApplied &&= result.rotationApplied;
+          }
         }
         if (patch.rotation !== undefined) {
           rotationApplied &&= targets.every((target) =>
@@ -10724,7 +10759,36 @@ export default function SlideEditor({
         (editing
           ? snapshotEditableTextRange(getRichTextEditorSurface() ?? editing)
           : null);
-      const result = applyStylePatchToElement(element, patch, savedRange);
+      let result: { styledRange: Range | null; rotationApplied: boolean };
+      if (fontSizeStep !== undefined) {
+        let styledRange: Range | null = null;
+        const applyDelta = () => {
+          if (savedRange) {
+            const applied = applyInlineFontSizeDelta(
+              element,
+              fontSizeStep,
+              sizeBounds,
+              null,
+              savedRange,
+            );
+            if (applied.scope === "selection") {
+              styledRange = applied.range ?? null;
+              return applied.changed;
+            }
+          }
+          return applyObjectFontSizeDelta(element, fontSizeStep, sizeBounds)
+            .changed;
+        };
+        const session =
+          textSessionRef.current?.text.element === element
+            ? textSessionRef.current.text
+            : null;
+        const changed = session ? session.apply(applyDelta) : applyDelta();
+        if (!changed) return;
+        result = { styledRange, rotationApplied: true };
+      } else {
+        result = applyStylePatchToElement(element, patch, savedRange);
+      }
       const nextRange = result.styledRange;
       if (editing && nextRange) {
         richTextSelectionRef.current = nextRange.cloneRange();
@@ -12305,7 +12369,6 @@ export default function SlideEditor({
         key={slideId || slide.id}
         active={!!pinMode}
         canComment={canComment}
-        canEdit={!readOnly}
         comments={comments}
         deckId={deckId ?? null}
         slideId={slideId || slide.id}

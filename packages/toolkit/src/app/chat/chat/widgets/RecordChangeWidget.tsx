@@ -2,6 +2,7 @@ import {
   normalizeActionChangeResult,
   type ActionChange,
 } from "@agent-native/core/action-ui";
+import { appBasePath } from "@agent-native/core/client/api-path";
 import {
   compareAndSetClientAppState,
   readClientAppState,
@@ -9,7 +10,7 @@ import {
 } from "@agent-native/core/client/application-state";
 import { callAction } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { cn } from "@agent-native/toolkit/utils";
+import { Button, ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   IconCalendarEvent,
   IconCheck,
@@ -19,7 +20,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
-import { compactOutlineButtonClassName } from "../../components/ui/button-classes.js";
+import { useReaderLocale } from "../../../shared/reader-locale.js";
 import type { ToolRendererProps } from "../tool-render-registry.js";
 import { ActionCard } from "./ActionCard.js";
 
@@ -110,11 +111,14 @@ function undoStateKey(widgetId: string | undefined): string | undefined {
     : undefined;
 }
 
-function formatScheduledDate(value: string | undefined): string | undefined {
+export function formatScheduledDate(
+  value: string | undefined,
+  locale: string,
+): string | undefined {
   if (!value) return undefined;
   const timestamp = Date.parse(value);
   if (!Number.isFinite(timestamp)) return value;
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(timestamp);
@@ -125,15 +129,15 @@ export function ActionCardSkeleton() {
   return (
     <div
       aria-label={t("agentChat.widget.loadingToolResult")}
-      className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-3 shadow-sm"
+      className="flex min-w-0 items-center gap-3 rounded-lg border border-line bg-surface-raised p-3 shadow-sm"
     >
-      <span className="size-9 shrink-0 animate-pulse rounded-md bg-muted" />
+      <span className="size-9 shrink-0 animate-pulse rounded-md bg-fill-neutral" />
       <span className="min-w-0 flex-1 space-y-2">
-        <span className="block h-3 w-2/3 animate-pulse rounded bg-muted" />
-        <span className="block h-2.5 w-1/2 animate-pulse rounded bg-muted" />
+        <span className="block h-3 w-2/3 animate-pulse rounded bg-fill-neutral" />
+        <span className="block h-2.5 w-1/2 animate-pulse rounded bg-fill-neutral" />
       </span>
-      <span className="h-5 w-14 shrink-0 animate-pulse rounded-full bg-muted" />
-      <span className="h-8 w-16 shrink-0 animate-pulse rounded-md bg-muted" />
+      <span className="h-5 w-14 shrink-0 animate-pulse rounded-full bg-fill-neutral" />
+      <span className="h-8 w-16 shrink-0 animate-pulse rounded-md bg-fill-neutral" />
     </div>
   );
 }
@@ -150,6 +154,8 @@ function ActionChangeCard({
   grouped?: boolean;
 }) {
   const t = useT();
+  // A scheduled time reads in the locale the reader picked in the app, not the machine's.
+  const readerLocale = useReaderLocale();
   const undo = change.undo?.action === toolName ? change.undo : undefined;
   const stateKey = undo ? undoStateKey(widgetId) : undefined;
   const [undoState, setUndoState] = useState<
@@ -164,7 +170,12 @@ function ActionChangeCard({
         : change.kind === "email-draft" && change.verb === "created"
           ? t("agentChat.widget.actionStatus.draftReview")
           : t(`agentChat.widget.actionStatus.${change.verb}`);
-  const href = safeActionUrl(change.url);
+  const safeUrl = safeActionUrl(change.url);
+  const href =
+    change.kind === "automation" &&
+    safeUrl?.startsWith("/settings/automations?")
+      ? `${appBasePath()}${safeUrl}`
+      : safeUrl;
   const preferenceTitle =
     change.kind === "preference"
       ? change.title
@@ -202,7 +213,7 @@ function ActionChangeCard({
         : change.detail;
   const formattedDetail =
     change.kind === "scheduled-email"
-      ? formatScheduledDate(change.detail)
+      ? formatScheduledDate(change.detail, readerLocale)
       : change.kind === "booking-link" &&
           change.detail &&
           /^\d+$/.test(change.detail)
@@ -269,10 +280,12 @@ function ActionChangeCard({
 
   const action =
     stateKey && undoState !== "ready" && undoState !== "undone" ? (
-      <button
+      <Button
+        variant="outline"
+        color="gray"
+        size="md"
         type="button"
         disabled
-        className={compactOutlineButtonClassName}
         aria-live="polite"
       >
         {t(
@@ -280,24 +293,25 @@ function ActionChangeCard({
             ? "agentChat.widget.actionUndoing"
             : "agentChat.widget.actionUndoUnknown",
         )}
-      </button>
+      </Button>
     ) : stateKey && undoState === "ready" ? (
-      <button
+      <Button
+        variant="outline"
+        color="gray"
+        size="md"
         type="button"
-        className={compactOutlineButtonClassName}
         onClick={() => void runUndo()}
       >
         {t("agentChat.widget.actionUndo")}
-      </button>
+      </Button>
     ) : href ? (
-      <a
+      <ButtonLink
+        variant="outline"
+        color="gray"
+        size="md"
         href={href}
         target={href.startsWith("https://") ? "_blank" : undefined}
         rel={href.startsWith("https://") ? "noopener noreferrer" : undefined}
-        className={cn(
-          compactOutlineButtonClassName,
-          "no-underline hover:no-underline",
-        )}
       >
         {t(
           change.kind === "calendar-time-choice"
@@ -306,7 +320,7 @@ function ActionChangeCard({
               ? "agentChat.widget.actionReview"
               : "agentChat.widget.actionOpen",
         )}
-      </a>
+      </ButtonLink>
     ) : null;
 
   return (
@@ -316,9 +330,7 @@ function ActionChangeCard({
       detail={formattedDetail}
       status={status}
       action={action}
-      className={
-        grouped ? "rounded-none border-0 bg-transparent px-0 shadow-none" : ""
-      }
+      embedded={grouped}
     />
   );
 }
@@ -375,12 +387,12 @@ export function RecordChangeGroup({
       aria-label={t("agentChat.widget.actionChanges", {
         count: changes.length,
       })}
-      className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-sm"
+      className="overflow-hidden rounded-lg border border-line bg-surface-raised text-fg shadow-sm"
     >
-      <p className="px-3 pt-3 text-xs font-medium text-muted-foreground">
+      <p className="px-3 pt-3 text-xs font-medium text-fg-muted">
         {t("agentChat.widget.actionChanges", { count: changes.length })}
       </p>
-      <div className="divide-y divide-border px-3 pb-2">
+      <div className="divide-y divide-line px-3 pb-2">
         {changes.map(({ change, widgetId, toolName }, index) => (
           <ActionChangeCard
             key={`${widgetId}:${change.kind}:${index}`}

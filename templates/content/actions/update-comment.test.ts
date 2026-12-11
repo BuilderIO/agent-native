@@ -20,6 +20,7 @@ const mockGetUserName = vi.hoisted(() =>
 );
 const mockWriteAppState = vi.hoisted(() => vi.fn());
 const mockNotifyMentions = vi.hoisted(() => vi.fn());
+const mockMirrorComments = vi.hoisted(() => vi.fn());
 
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: (...args: unknown[]) => mockAssertAccess(...args),
@@ -34,6 +35,11 @@ vi.mock("@agent-native/core/application-state", () => ({
   writeAppState: (...args: unknown[]) => mockWriteAppState(...args),
 }));
 
+vi.mock("../server/lib/document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: (...args: unknown[]) => mockMirrorComments(...args),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 vi.mock("./_content-webhooks.js", () => ({
   contentChangeActor: () => ({ kind: "human", email: "author@example.com" }),
   enqueueCommentWebhooks: vi.fn(async () => 0),
@@ -109,10 +115,11 @@ vi.mock("../server/db/index.js", () => {
     update: () => ({
       set: (patch: Partial<Row>) => ({
         where: (cond: any) => {
-          for (const row of state.rows) {
-            if (matches(row, cond)) Object.assign(row, patch);
-          }
-          return Promise.resolve();
+          const updated = state.rows.filter((row) => matches(row, cond));
+          for (const row of updated) Object.assign(row, patch);
+          return Object.assign(Promise.resolve(), {
+            returning: async () => updated.map(({ id }) => ({ id })),
+          });
         },
       }),
     }),
@@ -184,9 +191,12 @@ beforeEach(() => {
 
 describe("update-comment (action) — reopen permission", () => {
   it("rejects an update without a mutation", async () => {
-    await expect(run({ id: "c-1" })).rejects.toThrow(
-      "Provide content, mentions, or resolved to update a comment",
-    );
+    await expect(run({ id: "c-1" })).rejects.toMatchObject({
+      message:
+        "Provide content, mentions, attachments, or resolved to update a comment",
+      statusCode: 400,
+      errorCode: "comment_update_empty",
+    });
     expect(mockAssertAccess).not.toHaveBeenCalled();
   });
 
@@ -257,6 +267,10 @@ describe("update-comment (action) — reopen permission", () => {
     expect(state.rows[1].content).toBe("A reply");
     expect(state.rows[1].resolved).toBe(1);
     expect(state.rows[2].resolved).toBe(0);
+    expect(mockMirrorComments.mock.lastCall?.slice(1)).toEqual([
+      "doc-1",
+      ["c-1", "c-2"],
+    ]);
   });
 
   it("returns the same resolved state when an already-resolved thread is resolved again", async () => {

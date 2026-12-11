@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  builderBlocksHash,
+  builderBlocksHashWithEditorDefaults,
+} from "../shared/builder-mdx";
+import {
   BUILDER_CMS_BODY_BLOCK_COUNT_KEY,
   BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
   BUILDER_CMS_BODY_CONTENT_KEY,
@@ -447,6 +451,56 @@ describe("Builder unpublished changes", () => {
     expect(read(2000)[BUILDER_CMS_BODY_CONTENT_KEY]).toBe("Live body");
   });
 
+  it("keeps a saved body over one recorded with the editor's empty isRSC fields, and records its new hash", () => {
+    const publishedBody = (text: string) => [
+      {
+        "@type": "@builder.io/sdk:Element",
+        id: "intro",
+        component: { name: "Text", options: { text }, isRSC: null },
+      },
+    ];
+    const live = publishedBody("<p>Published body</p>");
+    const existing = saved(
+      {
+        published: "published",
+        [BUILDER_CMS_BODY_CONTENT_KEY]: "Saved body",
+        [BUILDER_CMS_BODY_BLOCKS_HASH_KEY]: "saved-hash",
+      },
+      {
+        liveValues: {},
+        liveBlocksHash: builderBlocksHashWithEditorDefaults(live),
+        liveBodyLastUpdated: 1000,
+      },
+    );
+    const read = (blocks: unknown[], lastUpdated: number) =>
+      builderSourceValuesKeepingUnpublishedChanges({
+        incoming: {
+          published: "published",
+          lastUpdated,
+          [BUILDER_CMS_HAS_AUTOSAVES_KEY]: true,
+          [BUILDER_CMS_BODY_CONTENT_KEY]: "Published body",
+          [BUILDER_CMS_BODY_BLOCKS_HASH_KEY]: builderBlocksHash(blocks),
+        },
+        existing,
+        builderRawEntry: { id: "entry", model: "blog", data: { blocks } },
+      });
+
+    const expectKept = (kept: ReturnType<typeof read>) => {
+      expect(kept[BUILDER_CMS_BODY_CONTENT_KEY]).toBe("Saved body");
+      expect(readBuilderCmsUnpublishedChanges(kept)).toMatchObject({
+        state: "pending",
+        changes: { liveBlocksHash: builderBlocksHash(live) },
+      });
+    };
+    expectKept(read(live, 1000));
+    expectKept(read(live, 2000));
+
+    const edited = publishedBody("<p>Published body, edited in Builder</p>");
+    expect(read(edited, 2000)[BUILDER_CMS_BODY_CONTENT_KEY]).toBe(
+      "Published body",
+    );
+  });
+
   it("checks the body against Builder's values when the stored body was put back", () => {
     const existing = saved(
       {
@@ -513,6 +567,40 @@ describe("Builder unpublished changes", () => {
       },
       liveLastUpdated: 2000,
       liveBlocksHash: "live-hash",
+      liveBodyLastUpdated: 1000,
+    });
+  });
+
+  it("starts a new record once Builder has published the saves it holds", () => {
+    const existing = withBuilderCmsUnpublishedChanges(
+      { published: "published" },
+      {
+        liveValues: { "data.blurb": "Live blurb" },
+        liveLastUpdated: 1000,
+        liveBodyLastUpdated: 1000,
+      },
+    );
+    const write = (lastUpdated: number) =>
+      builderCmsUnpublishedChangesAfterWrite({
+        existing,
+        effect: "autosave",
+        writtenFieldKeys: ["data.title"],
+        wroteBody: false,
+        live: {
+          values: { "data.title": "Live title" },
+          blocksHash: null,
+          hasAutosaves: false,
+          lastUpdated,
+        },
+      });
+
+    expect(write(2000)).toEqual({
+      liveValues: { "data.title": "Live title" },
+      liveLastUpdated: 2000,
+    });
+    expect(write(1000)).toEqual({
+      liveValues: { "data.blurb": "Live blurb", "data.title": "Live title" },
+      liveLastUpdated: 1000,
       liveBodyLastUpdated: 1000,
     });
   });

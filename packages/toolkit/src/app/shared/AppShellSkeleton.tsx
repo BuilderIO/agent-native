@@ -15,6 +15,7 @@ import { AgentSuggestionBar } from "../../composer/AgentSuggestionBar.js";
 import type { PromptComposerProps } from "../../composer/index.js";
 import type { TiptapComposerHandle } from "../../composer/TiptapComposer.js";
 import { Button } from "../../ui/button.js";
+import { FIRST_RUN_PENDING_ATTRIBUTE } from "../onboarding/first-run-first-paint.js";
 import { AppSidebar, AppSidebarFooter } from "./AppSidebar.js";
 import { ClientOnly } from "./ClientOnly.js";
 
@@ -42,7 +43,7 @@ export interface AppShellFirstPaintHome {
   pageTitle: string;
   headerHeight?: number;
   headerActionWidths?: readonly number[];
-  promptTitle: string;
+  promptTitle: ReactNode;
   promptPlaceholder: string;
   suggestedPromptsLabel: string;
   sidebarItems: readonly {
@@ -55,6 +56,14 @@ export interface AppShellFirstPaintHome {
   browseAllLabel: string;
   library?: ReactNode;
   skipPromptLabel?: string;
+  /**
+   * The app's own frame (sidebar, canvas) around the first-paint main content,
+   * in place of the default sidebar and page header, so the swap to the real
+   * shell does not move anything.
+   */
+  frame?: (main: ReactNode) => ReactNode;
+  /** Painted until the real composer mounts, in place of the muted block. */
+  composerFallback?: ReactNode;
   suggestionRole?: string;
   suggestionSeed?: number;
   promptDraftScope?: string;
@@ -385,6 +394,15 @@ function PromptLibraryLayout({
 }: {
   firstPaintHome?: AppShellFirstPaintHome;
 } = {}) {
+  if (firstPaintHome?.frame) {
+    return (
+      <>
+        {firstPaintHome.frame(
+          <FirstPaintPromptLibrary config={firstPaintHome} />,
+        )}
+      </>
+    );
+  }
   return (
     <>
       <Sidebar {...(firstPaintHome ? { firstPaintHome } : {})} />
@@ -495,7 +513,9 @@ function FirstPaintPromptLibrary({
   const composer = (
     <ClientOnly
       fallback={
-        <Block style={{ width: "100%", height: 112, borderRadius: 16 }} />
+        config.composerFallback ?? (
+          <Block style={{ width: "100%", height: 112, borderRadius: 16 }} />
+        )
       }
     >
       {composerElement}
@@ -1598,7 +1618,30 @@ export function AppShellSkeleton({
     ),
     welcome: <WelcomeLayout />,
   };
-  const content = layout ? layouts[layout] : null;
+  const layoutContent = layout ? layouts[layout] : null;
+  // A first-paint home is the app's real home. When first run may start, the
+  // role question comes next, so the plain skeleton stands in for it.
+  const content =
+    firstPaintHome && layout === "prompt-library" ? (
+      <>
+        <div
+          data-agent-native-first-paint-home=""
+          style={{ display: "contents" }}
+        >
+          {layoutContent}
+        </div>
+        <div
+          data-agent-native-first-run-skeleton=""
+          role="status"
+          aria-label={ariaLabel}
+          style={{ display: "none" }}
+        >
+          <PromptLibraryLayout />
+        </div>
+      </>
+    ) : (
+      layoutContent
+    );
 
   return (
     <div
@@ -1618,6 +1661,12 @@ export function AppShellSkeleton({
       <style>{`
         html[${MCP_APP_WIDGET_EMBED_ATTRIBUTE}] [data-agent-native-app-skeleton] > :not(style) {
           display: none !important;
+        }
+        html[${FIRST_RUN_PENDING_ATTRIBUTE}] [data-agent-native-first-paint-home] {
+          display: none !important;
+        }
+        html[${FIRST_RUN_PENDING_ATTRIBUTE}] [data-agent-native-first-run-skeleton] {
+          display: contents !important;
         }
         [data-agent-native-skeleton-block] {
           animation: an-app-shell-skeleton-pulse 1.2s ease-in-out infinite;

@@ -13,9 +13,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setAgentNativeApiDisabled } from "../api-surface.js";
 import { notifySessionInvalidated } from "../use-session.js";
 import {
+  useAcceptInvitation,
+  useCreateOrg,
+  useDeleteOrg,
+  useJoinByDomain,
   useOrg,
   useOrgInvitations,
   useOrgMembers,
+  useOrgRole,
   useSwitchOrg,
 } from "./hooks.js";
 
@@ -303,6 +308,58 @@ describe("useOrgMembers", () => {
     expect(invalidate).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ["useCreateOrg", () => useCreateOrg().mutateAsync, "New team"],
+    ["useAcceptInvitation", () => useAcceptInvitation().mutateAsync, "inv-1"],
+    ["useJoinByDomain", () => useJoinByDomain().mutateAsync, "org-2"],
+    ["useDeleteOrg", () => useDeleteOrg().mutateAsync, "Example team"],
+  ] as const)(
+    "%s re-reads the session before refetching, since the server changed the active org",
+    async (_name, useMutate, arg) => {
+      vi.mocked(notifySessionInvalidated).mockClear();
+      let finishSessionRead!: () => void;
+      vi.mocked(notifySessionInvalidated).mockReturnValueOnce(
+        new Promise<void>((resolve) => {
+          finishSessionRead = resolve;
+        }),
+      );
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => Response.json({ success: true })),
+      );
+      const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+      let mutate!: (value: string) => Promise<unknown>;
+
+      function Probe() {
+        mutate = useMutate();
+        return null;
+      }
+
+      await act(async () => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <Probe />
+          </QueryClientProvider>,
+        );
+      });
+
+      let running!: Promise<unknown>;
+      await act(async () => {
+        running = mutate(arg);
+        await vi.waitFor(() =>
+          expect(notifySessionInvalidated).toHaveBeenCalledTimes(1),
+        );
+      });
+      expect(invalidate).not.toHaveBeenCalled();
+
+      await act(async () => {
+        finishSessionRead();
+        await running;
+      });
+      expect(invalidate).toHaveBeenCalledTimes(1);
+    },
+  );
+
   it("runs the persisted callback before ordered refresh without skipping refresh on callback errors", async () => {
     const order: string[] = [];
     let finishSessionRead!: () => void;
@@ -435,5 +492,69 @@ describe("useOrg while the action cache restore holds queries", () => {
       isInitialLoading: false,
       orgId: "org-1",
     });
+  });
+});
+
+describe("useOrgRole invite permission", () => {
+  let container: HTMLDivElement;
+  let queryClient: QueryClient;
+  let root: Root;
+
+  beforeEach(() => {
+    setAgentNativeApiDisabled(null);
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    queryClient.clear();
+    container.remove();
+    vi.unstubAllGlobals();
+  });
+
+  async function readCanInvite(info: OrgInfo): Promise<boolean> {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json(info)),
+    );
+    const seen: Array<boolean | undefined> = [];
+    function Probe() {
+      const result = useOrgRole();
+      seen.push(result.org ? result.canInviteMembers : undefined);
+      return null;
+    }
+    await act(async () =>
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <Probe />
+        </QueryClientProvider>,
+      ),
+    );
+    await vi.waitFor(() => expect(seen.at(-1)).not.toBeUndefined());
+    return seen.at(-1) as boolean;
+  }
+
+  it("matches the server-resolved permission for a member", async () => {
+    expect(
+      await readCanInvite({ ...org, role: "member", canInviteMembers: true }),
+    ).toBe(true);
+  });
+
+  it("matches a server denial even for an admin-looking role", async () => {
+    expect(
+      await readCanInvite({ ...org, role: "admin", canInviteMembers: false }),
+    ).toBe(false);
+  });
+
+  it("falls back to admin-only when the server sent no resolved value", async () => {
+    expect(await readCanInvite({ ...org, role: "member" })).toBe(false);
+    queryClient.clear();
+    expect(await readCanInvite({ ...org, role: "admin" })).toBe(true);
   });
 });

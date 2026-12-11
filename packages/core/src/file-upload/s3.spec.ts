@@ -84,6 +84,29 @@ describe("s3FileUploadProvider", () => {
     vi.unstubAllGlobals();
   });
 
+  it("stops ownership lookup when aborted during secret prefetch", async () => {
+    let notifyPrefetchStarted!: () => void;
+    const prefetchStarted = new Promise<void>((resolve) => {
+      notifyPrefetchStarted = resolve;
+    });
+    prefetchSecretsMock.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          notifyPrefetchStarted();
+        }),
+    );
+    const controller = new AbortController();
+    const pending = s3FileUploadProvider.isOwnedUrl?.(
+      "https://storage.example/image.png",
+      controller.signal,
+    );
+    await prefetchStarted;
+    controller.abort();
+
+    await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+    expect(resolveSecretDetailedMock).not.toHaveBeenCalled();
+  });
+
   it("batches every storage key into one prefetch before resolving them", async () => {
     const order: string[] = [];
     prefetchSecretsMock.mockImplementation(async () => {
@@ -224,6 +247,38 @@ describe("s3FileUploadProvider", () => {
         id: "uploads/missing.mp4",
       }),
     ).resolves.toBe(true);
+  });
+
+  it("reports the status a refused upload came back with", async () => {
+    useSecrets({
+      S3_ENDPOINT: "https://s3.example.com",
+      S3_BUCKET: "uploads-example",
+      S3_ACCESS_KEY_ID: "access-example",
+      S3_SECRET_ACCESS_KEY: "secret-example",
+      S3_REGION: "us-east-1",
+      S3_PUBLIC_BASE_URL: "https://cdn.example.com/assets",
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 403,
+        statusText: "Forbidden",
+        text: async () => "AccessDenied",
+      })),
+    );
+
+    await expect(
+      s3FileUploadProvider.upload({
+        data: new Uint8Array([1, 2, 3]),
+        filename: "report.pdf",
+      }),
+    ).rejects.toMatchObject({
+      name: "S3RequestError",
+      provider: "s3",
+      status: 403,
+      message: expect.stringContaining("S3 PutObject failed (403)"),
+    });
   });
 
   it("never mixes a workspace's saved storage with the deployment's", async () => {

@@ -7,6 +7,10 @@ interface ActionQuery {
 interface ActionEvent {
   source?: string;
   key?: string;
+  // The record the change was made to, when its action names one
+  // (`changeResource`).
+  resourceType?: unknown;
+  resourceId?: unknown;
 }
 
 const COMMENT_MUTATIONS = new Set([
@@ -24,9 +28,12 @@ const COMMENT_COUNT_MUTATIONS = new Set([
 ]);
 
 const DOCUMENT_MUTATIONS = new Set([
+  "add-github-pull-requests",
+  "append-to-document",
   "create-and-link-notion-page",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "delete-document",
   "delete-document-property",
   "delete-content-database",
@@ -35,9 +42,12 @@ const DOCUMENT_MUTATIONS = new Set([
   "permanently-delete-document",
   "duplicate-document-property",
   "edit-document",
+  "edit-table",
   "execute-builder-source-batch",
   "execute-builder-source-execution",
+  "fill-column-cell",
   "create-github-collection",
+  "create-github-pull-request-collection",
   "import-content-source",
   "link-github-folder",
   "migrate-content-database-rows",
@@ -51,6 +61,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "push-builder-doc",
   "push-notion-page",
   "refresh-content-database-source",
+  "run-builder-article-autosave",
   "reorder-document-property",
   "resolve-local-folder-conflict",
   "resolve-notion-sync-conflict",
@@ -58,6 +69,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "restore-content-database",
   "restore-document-version",
   "set-document-discoverability",
+  "set-document-full-width",
   "set-document-property",
   "set-image-alt-text",
   "sync-github-folder",
@@ -65,11 +77,17 @@ const DOCUMENT_MUTATIONS = new Set([
   "sync-manifest-local-folder-source",
   "transcribe-media",
   "undo-content-import",
+  "undo-document-change",
+  // Row writes edit the row's page, which may be open.
+  "update-database-item",
+  "update-database-items",
   "update-document",
+  "upsert-database-item-by-key",
 ]);
 
-const DATABASE_RESULT_MUTATIONS = new Set([
+export const DATABASE_RESULT_MUTATIONS = new Set([
   "add-database-item",
+  "add-github-pull-requests",
   "configure-document-property",
   "delete-content-database",
   "delete-document",
@@ -79,9 +97,12 @@ const DATABASE_RESULT_MUTATIONS = new Set([
   "duplicate-database-items",
   "duplicate-document-property",
   "edit-document",
+  "edit-table",
   "execute-builder-source-batch",
   "execute-builder-source-execution",
+  "fill-column-cell",
   "create-github-collection",
+  "create-github-pull-request-collection",
   "import-content-source",
   "link-github-folder",
   "migrate-content-database-rows",
@@ -92,6 +113,7 @@ const DATABASE_RESULT_MUTATIONS = new Set([
   "reorder-document-property",
   "restore-content-database",
   "restore-document",
+  "run-builder-article-autosave",
   "set-document-property",
   "submit-content-database-form",
   "sync-github-folder",
@@ -110,6 +132,7 @@ const DATABASE_PRESENTATION_MUTATIONS = new Set([
 
 const DATABASE_LIFECYCLE_MUTATIONS = new Set([
   "create-github-collection",
+  "create-github-pull-request-collection",
   "delete-content-database",
   "execute-content-trash-purge",
   "permanently-delete-document",
@@ -121,17 +144,104 @@ const DATABASE_LIFECYCLE_MUTATIONS = new Set([
 ]);
 
 const DOCUMENT_DISCOVERY_MUTATIONS = new Set([
+  "add-github-pull-requests",
   "create-document",
   "create-github-collection",
+  "create-github-pull-request-collection",
   "import-content",
   "link-github-folder",
   "refresh-content-database-source",
   "sync-github-folder",
 ]);
 
+// A path entry's `hasChildren` reads the same rows and view as the Files tree,
+// and any document write can add, move, or trash the pages a path counts.
+const NAVIGATION_CONTEXT_MUTATIONS = new Set([
+  ...DOCUMENT_MUTATIONS,
+  ...DATABASE_RESULT_MUTATIONS,
+  ...DATABASE_PRESENTATION_MUTATIONS,
+  ...DATABASE_LIFECYCLE_MUTATIONS,
+  ...DOCUMENT_DISCOVERY_MUTATIONS,
+  // These add or trash a page under a parent, and no list above names them.
+  "clone-creative-context-document",
+  "create-content-database",
+  "create-inline-content-database",
+  "duplicate-page",
+  "rollback-created-slash-document",
+  // `hasChildren` counts only the pages the caller can see.
+  "set-resource-visibility",
+  "share-resource",
+  "unshare-resource",
+]);
+
+/**
+ * Writes from another tab or an agent that change which pages search can find,
+ * or where they sit. They reload the title list even while the menu is open.
+ */
+const SEARCH_PLACEMENT_MUTATIONS = new Set([
+  ...DOCUMENT_DISCOVERY_MUTATIONS,
+  ...DATABASE_LIFECYCLE_MUTATIONS,
+  "add-database-item",
+  "delete-content-database",
+  "delete-document",
+  "duplicate-database-item",
+  "duplicate-database-items",
+  "duplicate-page",
+  "migrate-content-database-rows",
+  "move-document",
+  "remove-database-items",
+  // A restored version can bring back or drop a page's inline collections.
+  "restore-document-version",
+  "set-document-discoverability",
+  // The title list holds only pages the caller can see.
+  "set-resource-visibility",
+  "share-resource",
+  "submit-content-database-form",
+  "undo-content-import",
+  "undo-document-change",
+  "unshare-resource",
+  "upsert-database-item-by-key",
+]);
+
+/**
+ * Those, plus writes that can rename a page. Body saves arrive as the same
+ * writes, so these only mark a closed menu's titles stale: reloading every
+ * title per keystroke in another tab would cost more than it shows.
+ */
+const SEARCH_TITLE_MUTATIONS = new Set([
+  ...SEARCH_PLACEMENT_MUTATIONS,
+  "patch-database-items",
+  "update-database-item",
+  "update-database-items",
+  "update-document",
+]);
+
 const PREVIEW_DRAFT_MUTATIONS = new Set([
   "resolve-preview-document-draft",
   "update-preview-document-draft",
+]);
+
+// Changes to one page's comments, which no other page's reads carry.
+const PAGE_COMMENT_MUTATIONS = new Set([
+  "add-comment",
+  "delete-comment",
+  "sync-t3-agent-requests",
+  "update-comment",
+]);
+
+const PAGE_CHECK_MUTATIONS = new Set([
+  "add-page-check",
+  "delete-page-check",
+  "run-page-checks",
+  "skip-page-check",
+  "update-page-check",
+]);
+
+// Reads of one page's comments alone.
+const PAGE_COMMENT_QUERIES = new Set([
+  "list-comments",
+  "list-comment-ai-requests",
+  "list-t3-agent-requests",
 ]);
 
 const DATABASE_LIFECYCLE_QUERIES = new Set([
@@ -147,13 +257,14 @@ const CONTENT_MUTATIONS = new Set([
   ...DOCUMENT_MUTATIONS,
 ]);
 
-const SUGGESTION_MUTATIONS = new Set([
+export const SUGGESTION_MUTATIONS = new Set([
   "create-resource-suggestion",
   "create-resource-suggestion-proposal",
   "suggest-document-edit",
   "update-resource-suggestion",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
 ]);
 
 const REVIEW_MUTATIONS = new Set([
@@ -162,6 +273,7 @@ const REVIEW_MUTATIONS = new Set([
   "suggest-document-edit",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "create-review-comment",
   "reply-review-comment",
   "resolve-review-thread",
@@ -174,11 +286,20 @@ const REVIEW_MUTATIONS = new Set([
   "set-review-thread-muted",
 ]);
 
-const COMMENT_AI_MUTATIONS = new Set([
+const PAGE_COMMENT_AI_MUTATIONS = new Set([
   "start-comment-ai-request",
+  "retry-comment-ai-request",
+  "submit-comment-ai-classification",
+  "get-comment-ai-context",
+  "reconcile-comment-ai-session",
   "reply-to-comment-ai-request",
   "create-comment-ai-suggestion",
+]);
+
+export const COMMENT_AI_MUTATIONS = new Set([
+  ...PAGE_COMMENT_AI_MUTATIONS,
   "apply-comment-ai-request",
+  "undo-comment-ai-request",
 ]);
 
 function queryTargetsDocument(query: ActionQuery, documentId: string): boolean {
@@ -187,6 +308,7 @@ function queryTargetsDocument(query: ActionQuery, documentId: string): boolean {
     query.queryKey[1] !== "get-document" &&
     query.queryKey[1] !== "list-comments" &&
     query.queryKey[1] !== "list-comment-ai-requests" &&
+    query.queryKey[1] !== "list-t3-agent-requests" &&
     query.queryKey[1] !== "list-document-properties"
   ) {
     return false;
@@ -230,20 +352,44 @@ function eventsIncludeMutation(
   );
 }
 
+function eventsIncludePageMutation(
+  events: readonly ActionEvent[],
+  mutations: ReadonlySet<string>,
+  documentId: string,
+): boolean {
+  return events.some(
+    (event) =>
+      event.source === "action" &&
+      typeof event.key === "string" &&
+      mutations.has(event.key) &&
+      !(
+        event.resourceType === "document" &&
+        typeof event.resourceId === "string" &&
+        event.resourceId !== "" &&
+        event.resourceId !== documentId
+      ),
+  );
+}
+
 function eventRefreshesDocumentQuery(eventKey: string, queryName: unknown) {
-  if (eventKey === "start-comment-ai-request") return false;
   if (
     eventKey === "reply-to-comment-ai-request" ||
-    eventKey === "create-comment-ai-suggestion"
+    eventKey === "create-comment-ai-suggestion" ||
+    eventKey === "sync-t3-agent-requests"
   )
     return queryName === "list-comments";
-  if (eventKey === "apply-comment-ai-request")
+  if (PAGE_COMMENT_AI_MUTATIONS.has(eventKey)) return false;
+  if (
+    eventKey === "apply-comment-ai-request" ||
+    eventKey === "undo-comment-ai-request"
+  )
     return queryName === "get-document" || queryName === "list-comments";
   // Accepting a suggestion writes the Page body, or the Blocks field tab it
   // was made on.
   if (
     eventKey === "decide-resource-suggestion" ||
-    eventKey === "decide-resource-suggestion-proposal"
+    eventKey === "decide-resource-suggestion-proposal" ||
+    eventKey === "reopen-resource-suggestion"
   )
     return (
       queryName === "get-document" || queryName === "list-document-properties"
@@ -251,9 +397,58 @@ function eventRefreshesDocumentQuery(eventKey: string, queryName: unknown) {
   return CONTENT_MUTATIONS.has(eventKey);
 }
 
+// Whether a change named for another page can't alter what this read of
+// `documentId` returns. Another page's comments never show here. Its body
+// does through a rollup, which can read a related page's body or when it was
+// last edited, so a body change elsewhere passes only this page's comments.
+// A rename, a property change or a move can show here too, in the
+// breadcrumb, a relation or a rollup, and a change that names no page may
+// have touched this one: those reach it.
+function eventChangesOnlyAnotherPage(
+  event: ActionEvent,
+  queryName: unknown,
+  documentId: unknown,
+): boolean {
+  if (
+    typeof event.key !== "string" ||
+    event.resourceType !== "document" ||
+    typeof event.resourceId !== "string" ||
+    event.resourceId === "" ||
+    typeof documentId !== "string" ||
+    event.resourceId === documentId
+  ) {
+    return false;
+  }
+  if (
+    PAGE_COMMENT_MUTATIONS.has(event.key) ||
+    PAGE_COMMENT_AI_MUTATIONS.has(event.key)
+  )
+    return true;
+  return (
+    (event.key === "edit-document" ||
+      event.key === "edit-table" ||
+      event.key === "apply-comment-ai-request" ||
+      event.key === "undo-comment-ai-request") &&
+    typeof queryName === "string" &&
+    PAGE_COMMENT_QUERIES.has(queryName)
+  );
+}
+
+function queryDocumentId(query: ActionQuery): unknown {
+  const args = query.queryKey[2];
+  return args && typeof args === "object"
+    ? "id" in args
+      ? args.id
+      : "documentId" in args
+        ? args.documentId
+        : undefined
+    : undefined;
+}
+
 // A read started for a page open has no observer until the page mounts, so
 // the active-query rules below never reach it. Any change that could alter
-// what it read spoils it, whichever page the change touched.
+// what it read spoils it, whichever page the change touched, unless the change
+// is to another page's comments.
 function eventSpoilsPageOpenRead(eventKey: string, queryName: unknown) {
   if (queryName === "get-preview-document-draft") {
     return PREVIEW_DRAFT_MUTATIONS.has(eventKey);
@@ -303,6 +498,14 @@ function queryReadsFilesNavigation(query: ActionQuery): boolean {
   return !!args && typeof args === "object" && "navigation" in args;
 }
 
+function queryIsActiveNavigationContext(query: ActionQuery): boolean {
+  return (
+    query.queryKey[0] === "action" &&
+    query.queryKey[1] === "get-content-navigation-context" &&
+    query.isActive?.() === true
+  );
+}
+
 function queryTargetsActiveNavigationOrRecent(query: ActionQuery): boolean {
   if (query.queryKey[0] !== "action" || query.isActive?.() !== true)
     return false;
@@ -329,11 +532,14 @@ function isDocumentListQuery(query: ActionQuery): boolean {
   );
 }
 
+// The Files tree and its breadcrumb menus carry no role: they read Files pages
+// by navigation, which only the Files collection answers.
 function isActiveFilesDatabaseQuery(query: ActionQuery): boolean {
   return (
     isDatabaseQuery(query) &&
     query.isActive?.() === true &&
-    query.meta?.contentDatabaseSystemRole === "files"
+    (query.meta?.contentDatabaseSystemRole === "files" ||
+      queryReadsFilesNavigation(query))
   );
 }
 
@@ -359,10 +565,27 @@ export function contentActionInvalidatePredicate(
         (event) =>
           event.source === "action" &&
           typeof event.key === "string" &&
-          eventSpoilsPageOpenRead(event.key, query.queryKey[1]),
+          eventSpoilsPageOpenRead(event.key, query.queryKey[1]) &&
+          !eventChangesOnlyAnotherPage(
+            event,
+            query.queryKey[1],
+            queryDocumentId(query),
+          ),
       )
     ) {
       return true;
+    }
+    if (
+      query.queryKey[0] === "action" &&
+      (query.queryKey[1] === "list-document-titles" ||
+        query.queryKey[1] === "search-documents")
+    ) {
+      return eventsIncludeMutation(
+        events,
+        query.isActive?.() === true
+          ? SEARCH_PLACEMENT_MUTATIONS
+          : SEARCH_TITLE_MUTATIONS,
+      );
     }
     if (
       query.queryKey[0] === "action" &&
@@ -382,15 +605,7 @@ export function contentActionInvalidatePredicate(
     ) {
       return true;
     }
-    const args = query.queryKey[2];
-    const targetId =
-      args && typeof args === "object"
-        ? "id" in args
-          ? args.id
-          : "documentId" in args
-            ? args.documentId
-            : undefined
-        : undefined;
+    const targetId = queryDocumentId(query);
     if (
       eventsIncludeMutation(events, DOCUMENT_DISCOVERY_MUTATIONS) &&
       (isDocumentListQuery(query) || isActiveFilesDatabaseQuery(query))
@@ -409,6 +624,31 @@ export function contentActionInvalidatePredicate(
     ) {
       return true;
     }
+    if (
+      query.queryKey[0] === "action" &&
+      query.queryKey[1] === "list-page-checks"
+    ) {
+      return (
+        typeof targetId === "string" &&
+        eventsIncludePageMutation(events, PAGE_CHECK_MUTATIONS, targetId)
+      );
+    }
+    if (
+      query.queryKey[0] === "action" &&
+      query.queryKey[1] === "list-backlinks"
+    ) {
+      return (
+        typeof targetId === "string" &&
+        query.isActive?.() === true &&
+        events.some(
+          (event) =>
+            event.source === "action" &&
+            typeof event.key === "string" &&
+            NAVIGATION_CONTEXT_MUTATIONS.has(event.key) &&
+            event.resourceId !== targetId,
+        )
+      );
+    }
     if (documentId === undefined) {
       return false;
     }
@@ -417,7 +657,11 @@ export function contentActionInvalidatePredicate(
       typeof targetId === "string" &&
       targetId === documentId
     ) {
-      return eventsIncludeMutation(events, COMMENT_AI_MUTATIONS);
+      return eventsIncludePageMutation(
+        events,
+        COMMENT_AI_MUTATIONS,
+        documentId,
+      );
     }
     if (
       queryTargetsDocumentReviewResource(
@@ -428,7 +672,7 @@ export function contentActionInvalidatePredicate(
     ) {
       return (
         eventsIncludeMutation(events, SUGGESTION_MUTATIONS) ||
-        eventsIncludeMutation(events, COMMENT_AI_MUTATIONS)
+        eventsIncludePageMutation(events, COMMENT_AI_MUTATIONS, documentId)
       );
     }
     if (
@@ -445,16 +689,25 @@ export function contentActionInvalidatePredicate(
       queryTargetsDocument(query, targetId) &&
       (query.isActive ? query.isActive() : targetId === documentId)
     ) {
+      // A page's own read is still out when the page mounts, so this rule
+      // decides whether a change spoils it as much as the page-open one does.
       return events.some(
         (event) =>
           event.source === "action" &&
           typeof event.key === "string" &&
-          eventRefreshesDocumentQuery(event.key, query.queryKey[1]),
+          eventRefreshesDocumentQuery(event.key, query.queryKey[1]) &&
+          !eventChangesOnlyAnotherPage(event, query.queryKey[1], targetId),
       );
     }
     if (
       queryTargetsActiveDatabasePresentation(query) &&
       eventsIncludeMutation(events, DATABASE_PRESENTATION_MUTATIONS)
+    ) {
+      return true;
+    }
+    if (
+      queryIsActiveNavigationContext(query) &&
+      eventsIncludeMutation(events, NAVIGATION_CONTEXT_MUTATIONS)
     ) {
       return true;
     }

@@ -1,4 +1,4 @@
-import { defineAction, embedApp } from "@agent-native/core";
+import { defineAction } from "@agent-native/core";
 import { readAppState } from "@agent-native/core/application-state";
 import { buildDeepLink, signShortLivedToken } from "@agent-native/core/server";
 import { resolveAccess, ForbiddenError } from "@agent-native/core/sharing";
@@ -9,7 +9,7 @@ import {
   recordingEmbedProvider,
 } from "@shared/embed-provider";
 import { isImageRecording, resolveRecordingKind } from "@shared/recording-kind";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { trimsRevisionOf } from "../app/lib/timestamp-mapping.js";
@@ -62,10 +62,12 @@ import {
 } from "../server/lib/pending-redactions.js";
 import { resolvePlayerThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
 import { resolvePlayerVideoUrl } from "../server/lib/player-video-url.js";
+import { listRecordingComments } from "../server/lib/recording-comments.js";
 import {
   canOpenDirectRecordingPage,
   isRecordingExpiredForViewer,
   isRecordingTrashedForViewer,
+  recordingUsesSharePassword,
 } from "../server/lib/recording-page-access.js";
 import { hasExplicitRecordingShare } from "../server/lib/recording-share-grant.js";
 import {
@@ -77,6 +79,7 @@ import {
   viewerScreenshotEditsJson,
 } from "../server/lib/screenshot-edits.js";
 import { isSeekableRepairPending } from "../server/lib/seekable-media-state.js";
+import { getRecordingAccessTokenResourceId } from "../server/lib/share-password.js";
 import { listTranscriptVersions } from "../server/lib/transcript-versions.js";
 import { hydrateCommentAuthorNames } from "../server/lib/user-identities.js";
 import { parseAppActivitySummary } from "../shared/app-activity.js";
@@ -90,6 +93,7 @@ import { parseStoredChapters } from "../shared/stored-chapters.js";
 import {
   normalizeTranscriptSegments,
   parseTranscriptSegments,
+  storedSegmentsUnreadable,
 } from "../shared/transcript-segments.js";
 import { resolveTranscriptPresentation } from "../shared/transcript-status.js";
 import { boundTranscriptForAgent } from "./lib/transcript-preview.js";
@@ -143,17 +147,9 @@ export default defineAction({
     recordingId: z.string().describe("Recording ID"),
     transcriptOffset: z.coerce.number().int().min(0).optional(),
   }),
-  mcpApp: {
-    compactCatalog: true,
-    resource: embedApp({
-      title: "Clip player",
-      description: "Open this recording in the real Clips player.",
-      iframeTitle: "Agent-Native Clips",
-      openLabel: "Open clip",
-      height: 680,
-    }),
-  },
+  mcpApp: { compactCatalog: true },
   http: { method: "GET" },
+  mcpScript: "read",
   run: async (args, ctx) => {
     const access = await resolveAccess("recording", args.recordingId);
     if (!access) {
@@ -202,11 +198,14 @@ export default defineAction({
       );
     }
 
-    const [transcript] = await db
+    const transcriptRows = await db
       .select()
       .from(schema.recordingTranscripts)
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
       .limit(1);
+    // A recording can have no transcript row, which indexing alone wouldn't type.
+    const transcript =
+      transcriptRows.length > 0 ? transcriptRows[0] : undefined;
     const canEditRecording =
       access.role === "owner" ||
       access.role === "admin" ||
@@ -254,16 +253,38 @@ export default defineAction({
 
     const comments =
       rec.enableComments || access.role === "owner"
-        ? await db
-            .select()
-            .from(schema.recordingComments)
-            .where(eq(schema.recordingComments.recordingId, args.recordingId))
-            .orderBy(
-              asc(schema.recordingComments.videoTimestampMs),
-              asc(schema.recordingComments.createdAt),
-            )
+        ? await listRecordingComments(args.recordingId)
         : [];
     const hydratedComments = await hydrateCommentAuthorNames(comments);
+
+    const captureMarkerRows =
+      access.role === "owner"
+        ? await db
+            .select({
+              id: schema.captureMarkers.id,
+              label: schema.captureMarkers.label,
+              kind: schema.captureMarkers.kind,
+              requestedAt: schema.captureMarkers.requestedAt,
+              mediaTimeMs: schema.captureMarkers.mediaTimeMs,
+              uncertaintyMs: schema.captureMarkers.uncertaintyMs,
+            })
+            .from(schema.captureMarkers)
+            .innerJoin(
+              schema.captureSessions,
+              eq(schema.captureMarkers.sessionId, schema.captureSessions.id),
+            )
+            .where(
+              and(
+                eq(schema.captureSessions.recordingId, args.recordingId),
+                eq(schema.captureSessions.ownerEmail, rec.ownerEmail),
+              ),
+            )
+            .orderBy(
+              asc(schema.captureMarkers.requestedAt),
+              asc(schema.captureMarkers.id),
+            )
+            .limit(200)
+        : [];
 
     const reactions = await db
       .select()
@@ -331,8 +352,14 @@ export default defineAction({
       fullText: transcript?.fullText,
       durationMs: rec.durationMs,
     });
+    const segmentsUnreadable = storedSegmentsUnreadable(
+      transcript?.segmentsJson,
+    );
+    // Saved lines that can't be read aren't "no speech": the panel says the
+    // transcript couldn't be read instead.
     const transcriptReadyButEmpty =
       transcript?.status === "ready" &&
+      !segmentsUnreadable &&
       !transcript.fullText?.trim() &&
       transcriptSegments.length === 0;
     const transcriptPresentation = resolveTranscriptPresentation(transcript);
@@ -359,9 +386,17 @@ export default defineAction({
     // it is part of the <img> URL, and a token minted fresh on every refetch
     // would make the browser download the whole picture again each time.
     const imageAccessToken =
-      isImageRecording(rec) && rec.password && access.role !== "owner"
+      isImageRecording(rec) &&
+      recordingUsesSharePassword(rec.visibility) &&
+      rec.password &&
+      access.role !== "owner"
         ? signShortLivedToken({
-            resourceId: rec.id,
+            resourceId: getRecordingAccessTokenResourceId(
+              rec.id,
+              rec.password,
+              rec.sharePasswordVersion,
+              "public",
+            ),
             ttlSeconds: steppedTokenTtlSeconds(),
           })
         : null;
@@ -450,6 +485,7 @@ export default defineAction({
         mediaUpdatedAt: rec.mediaUpdatedAt ?? null,
         width: rec.width,
         height: rec.height,
+        captureMetadata: safeJsonObject(rec.captureMetadataJson),
         hasAudio: Boolean(rec.hasAudio),
         hasCamera: Boolean(rec.hasCamera),
         status: rec.status,
@@ -502,6 +538,9 @@ export default defineAction({
               ? "No speech was detected by transcription. Check microphone and speech permissions, then retry transcription."
               : transcriptPresentation.failureReason,
             segments: agentTranscript?.segments ?? transcriptSegments,
+            ...(segmentsUnreadable
+              ? { segmentsUnreadable: true as const }
+              : {}),
             ...(transcriptVersions ? { versions: transcriptVersions } : {}),
             cleanup: cleanupState
               ? {
@@ -526,6 +565,14 @@ export default defineAction({
           }
         : null,
       builderCredits,
+      captureMarkers: captureMarkerRows.map((marker) => ({
+        id: marker.id,
+        label: marker.label,
+        kind: marker.kind,
+        requestedAt: marker.requestedAt,
+        mediaTimeMs: marker.mediaTimeMs,
+        uncertaintyMs: marker.uncertaintyMs,
+      })),
       comments: hydratedComments.map((c) => ({
         id: c.id,
         recordingId: c.recordingId,
@@ -534,7 +581,7 @@ export default defineAction({
         authorEmail: c.authorEmail,
         authorName: c.authorName,
         content: c.content,
-        mentions: displayCommentMentions(c.mentionsJson),
+        mentions: displayCommentMentions(c.mentions),
         videoTimestampMs: c.videoTimestampMs,
         ...(isAgentCall
           ? {
@@ -545,7 +592,7 @@ export default defineAction({
             }
           : {}),
         emojiReactionsJson: c.emojiReactionsJson,
-        resolved: Boolean(c.resolved),
+        resolved: c.resolved,
         createdAt: c.createdAt,
         updatedAt: c.updatedAt,
       })),

@@ -16,6 +16,7 @@ export {
   type UseSemanticNavigationStateResult,
   type WorkspaceAppRouteTarget,
 } from "../route-state.js";
+export { useBrowserTabUse } from "../browser-tab-use.js";
 export {
   AGENT_NATIVE_WORKSPACE_APP_ROUTE_MESSAGE_TYPE,
   postAgentNativeWorkspaceAppRoute,
@@ -66,3 +67,28 @@ export {
   AGENT_NAVIGATE_MESSAGE_TYPE,
   type AgentNavigateMessage,
 } from "../embed.js";
+
+export {
+  registerBeforeAgentTurnFlush,
+  registerBeforeAgentTurnGate,
+  registerBeforeAgentTurnStateKeys,
+  flushClientAppStateBeforeAgentTurn,
+} from "../application-state.js";
+export {
+  SCREEN_SETTLED_EVENT,
+  UPDATE_MODEL_CONTEXT_MESSAGE_TYPE,
+  getCurrentRenderedScreen,
+  getLastUserInteractedEntity,
+  getLastUserInteractedEntityId,
+  postScreenSettled,
+  reportRenderedScreen,
+  reportUserInteraction,
+  useReportRenderedScreen,
+  verifyScreenSettledReceipt,
+  type ExpectedRenderedScreen,
+  type LastUserInteractedEntity,
+  type RenderedScreenReport,
+  type ScreenSettledReceipt,
+  type ScreenSettledVerificationResult,
+  type UserInteractionReport,
+} from "../screen-settled.js";

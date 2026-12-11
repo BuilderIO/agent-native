@@ -5,6 +5,7 @@ import { resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
+import { isCalendarEnabled, PRIMARY_CALENDAR_ID } from "./calendar-sources.js";
 import {
   detectPlatform,
   getEvent,
@@ -34,6 +35,10 @@ export interface CalendarAccountForEvents {
   refreshTokenSecretRef?: string | null;
 }
 
+export type CalendarAccess =
+  | { ok: true; accessToken: string }
+  | { ok: false; reason: string };
+
 export interface CalendarFetchError {
   accountId: string;
   error: string;
@@ -55,6 +60,10 @@ function parseAccessBundle(raw: string): AccessTokenBundle {
     // Older shape: raw token string.
   }
   return { accessToken: raw };
+}
+
+export function storedCalendarId(calendarId?: string | null): string | null {
+  return calendarId && calendarId !== PRIMARY_CALENDAR_ID ? calendarId : null;
 }
 
 export function eventStartIso(event: CalendarEvent): string | null {
@@ -83,8 +92,28 @@ export function shouldMarkNeedsReauth(message: string): boolean {
 export async function resolveCalendarAccessToken(
   account: CalendarAccountForEvents,
 ): Promise<string | null> {
+  const tokenAccess = await resolveCalendarAccess(account);
+  return tokenAccess.ok ? tokenAccess.accessToken : null;
+}
+
+function unavailable(reason: string): CalendarAccess {
+  return { ok: false, reason };
+}
+
+export async function resolveCalendarAccess(
+  account: CalendarAccountForEvents,
+): Promise<CalendarAccess> {
   const credentialCandidates = await resolveGoogleOAuthCredentialCandidates();
-  if (!credentialCandidates.length || !account.ownerEmail) return null;
+  if (!credentialCandidates.length) {
+    return unavailable(
+      "Clips has no Google OAuth client configured, so it can't read this calendar.",
+    );
+  }
+  if (!account.ownerEmail) {
+    return unavailable(
+      "This calendar account has no owner, so Clips can't read its saved Google tokens.",
+    );
+  }
 
   let bundle: AccessTokenBundle | null = null;
   if (account.accessTokenSecretRef) {
@@ -101,19 +130,27 @@ export async function resolveCalendarAccessToken(
     bundle.expiresAt &&
     Date.now() < bundle.expiresAt - 5 * 60 * 1000
   ) {
-    return bundle.accessToken;
+    return { ok: true, accessToken: bundle.accessToken };
   }
   if (bundle?.accessToken && !bundle.expiresAt) {
-    return bundle.accessToken;
+    return { ok: true, accessToken: bundle.accessToken };
   }
 
-  if (!account.refreshTokenSecretRef) return null;
+  if (!account.refreshTokenSecretRef) {
+    return unavailable(
+      "Google gave Clips no refresh token when this account was connected, so the access token couldn't be renewed once it expired.",
+    );
+  }
   const refreshSecret = await readAppSecret({
     key: account.refreshTokenSecretRef,
     scope: "user",
     scopeId: account.ownerEmail,
   });
-  if (!refreshSecret?.value) return null;
+  if (!refreshSecret?.value) {
+    return unavailable(
+      "Clips' saved Google refresh token for this account is missing.",
+    );
+  }
 
   let refreshed;
   try {
@@ -122,17 +159,25 @@ export async function resolveCalendarAccessToken(
       credentials: credentialCandidates,
     });
   } catch (err) {
-    if (isPermanentRefreshFailure(err)) return null;
+    if (isPermanentRefreshFailure(err)) {
+      return unavailable(
+        `Google refused to renew the access token. ${errorMessage(err)}`,
+      );
+    }
     if (
       bundle?.accessToken &&
       bundle.expiresAt &&
       bundle.expiresAt > Date.now() + CALENDAR_REQUEST_SAFETY_MARGIN_MS
     ) {
-      return bundle.accessToken;
+      return { ok: true, accessToken: bundle.accessToken };
     }
     throw err;
   }
-  if (!refreshed.access_token) return null;
+  if (!refreshed.access_token) {
+    return unavailable(
+      "Google answered the token renewal without an access token.",
+    );
+  }
   if (account.accessTokenSecretRef) {
     await writeAppSecret({
       key: account.accessTokenSecretRef,
@@ -148,7 +193,23 @@ export async function resolveCalendarAccessToken(
       scopeId: account.ownerEmail,
     });
   }
-  return refreshed.access_token;
+  return { ok: true, accessToken: refreshed.access_token };
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error
+    ? error.message
+    : typeof error === "string"
+      ? error || "Calendar failed"
+      : "Calendar failed";
+}
+
+function needsReconnectError(reason: string, at: string): string {
+  const oneLine = reason.replace(/\s+/g, " ").trim();
+  return `Google Calendar needs to be reconnected (since ${at}). ${oneLine}`.slice(
+    0,
+    500,
+  );
 }
 
 export async function recordCalendarFetchSuccess(
@@ -178,25 +239,19 @@ export async function recordCalendarFetchError(
   error: unknown,
   options: { needsReauth?: boolean } = {},
 ): Promise<CalendarFetchError> {
-  const message =
-    error instanceof Error
-      ? error.message
-      : typeof error === "string"
-        ? error || "Calendar failed"
-        : "Calendar failed";
+  const message = errorMessage(error);
   const needsReauth = options.needsReauth ?? shouldMarkNeedsReauth(message);
   if (!account.ownerEmail) {
     return { accountId: account.id, error: message, needsReauth };
   }
   const db = getDb();
+  const now = new Date().toISOString();
   await db
     .update(schema.calendarAccounts)
     .set({
       ...(needsReauth ? { status: "needs-reauth" as const } : {}),
-      lastSyncError: needsReauth
-        ? "Google Calendar needs to be reconnected."
-        : message,
-      updatedAt: new Date().toISOString(),
+      lastSyncError: needsReauth ? needsReconnectError(message, now) : message,
+      updatedAt: now,
     })
     .where(
       and(
@@ -216,22 +271,29 @@ export async function recordCalendarFetchError(
 export function encodeCalendarMeetingId(
   accountId: string,
   externalId: string,
+  calendarId: string = PRIMARY_CALENDAR_ID,
 ): string {
   const encoded = Buffer.from(externalId, "utf8").toString("base64url");
-  return `${CALENDAR_MEETING_ID_PREFIX}_${accountId}_${encoded}`;
+  const id = `${CALENDAR_MEETING_ID_PREFIX}_${accountId}_${encoded}`;
+  if (calendarId === PRIMARY_CALENDAR_ID) return id;
+  return `${id}.${Buffer.from(calendarId, "utf8").toString("base64url")}`;
 }
 
 export function parseCalendarMeetingId(
   id: string,
-): { accountId: string; externalId: string } | null {
-  const match = new RegExp(`^${CALENDAR_MEETING_ID_PREFIX}_([^_]+)_(.+)$`).exec(
-    id,
-  );
+): { accountId: string; externalId: string; calendarId: string } | null {
+  const match = new RegExp(
+    `^${CALENDAR_MEETING_ID_PREFIX}_([^_]+)_([^.]+)(?:[.](.+))?$`,
+  ).exec(id);
   if (!match) return null;
   try {
     return {
       accountId: match[1],
       externalId: Buffer.from(match[2], "base64url").toString("utf8"),
+      calendarId: match[3]
+        ? Buffer.from(match[3], "base64url").toString("utf8") ||
+          PRIMARY_CALENDAR_ID
+        : PRIMARY_CALENDAR_ID,
     };
   } catch {
     return null;
@@ -252,6 +314,7 @@ export function calendarEventParticipants(event: CalendarEvent) {
 export function calendarEventToMeetingView(args: {
   account: CalendarAccountForEvents;
   event: CalendarEvent;
+  calendarId?: string;
   meeting?: any;
 }) {
   const startIso = eventStartIso(args.event);
@@ -262,7 +325,9 @@ export function calendarEventToMeetingView(args: {
   const summary = (meeting?.summaryMd ?? "").trim();
   return {
     ...(meeting ?? {}),
-    id: meeting?.id ?? encodeCalendarMeetingId(args.account.id, args.event.id),
+    id:
+      meeting?.id ??
+      encodeCalendarMeetingId(args.account.id, args.event.id, args.calendarId),
     title: meeting?.title || args.event.summary || "Untitled event",
     scheduledStart: startIso,
     scheduledEnd: endIso,
@@ -328,10 +393,11 @@ export async function fetchLiveCalendarEventFromId(virtualId: string) {
     .where(eq(schema.calendarAccounts.id, parsed.accountId))
     .limit(1);
   if (!account || account.provider !== "google") return null;
+  if (!isCalendarEnabled(account, parsed.calendarId)) return null;
 
-  let accessToken: string | null;
+  let tokenAccess: CalendarAccess;
   try {
-    accessToken = await resolveCalendarAccessToken(account);
+    tokenAccess = await resolveCalendarAccess(account);
   } catch (err) {
     await recordCalendarFetchError(account, err);
     throw new CalendarEventUnavailableError(
@@ -339,24 +405,25 @@ export async function fetchLiveCalendarEventFromId(virtualId: string) {
       { cause: err },
     );
   }
-  if (!accessToken) {
-    await recordCalendarFetchError(account, new Error("Token refresh failed"), {
+  if (!tokenAccess.ok) {
+    await recordCalendarFetchError(account, new Error(tokenAccess.reason), {
       needsReauth: true,
     });
     throw new CalendarEventUnavailableError(
       "Google Calendar needs to be reconnected before this event can load.",
     );
   }
+  const accessToken = tokenAccess.accessToken;
 
   try {
     const event = await getEvent({
       accessToken,
-      calendarId: "primary",
+      calendarId: parsed.calendarId,
       eventId: parsed.externalId,
     });
     if (event.status === "cancelled") return null;
     await recordCalendarFetchSuccess(account).catch(() => {});
-    return { account, event };
+    return { account, event, calendarId: parsed.calendarId };
   } catch (err) {
     await recordCalendarFetchError(account, err);
     throw new CalendarEventUnavailableError(
@@ -370,6 +437,7 @@ export async function upsertCalendarEventSnapshot(
   args: {
     account: CalendarAccountForEvents;
     event: CalendarEvent;
+    calendarId?: string;
   },
   database: any = getDb(),
 ) {
@@ -381,6 +449,7 @@ export async function upsertCalendarEventSnapshot(
   }
   const attendees = calendarEventParticipants(args.event);
   const joinUrl = pickJoinUrl(args.event);
+  const calendarId = storedCalendarId(args.calendarId);
   const nowIso = new Date().toISOString();
   const [existing] = await db
     .select()
@@ -397,6 +466,7 @@ export async function upsertCalendarEventSnapshot(
     await db
       .update(schema.calendarEvents)
       .set({
+        calendarId,
         title: args.event.summary ?? "",
         description: args.event.description ?? "",
         start: startIso,
@@ -417,6 +487,7 @@ export async function upsertCalendarEventSnapshot(
     id,
     calendarAccountId: args.account.id,
     externalId: args.event.id,
+    calendarId,
     title: args.event.summary ?? "",
     description: args.event.description ?? "",
     start: startIso,

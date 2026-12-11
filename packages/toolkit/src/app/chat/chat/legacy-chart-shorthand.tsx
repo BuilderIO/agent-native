@@ -285,13 +285,11 @@ export function LegacyChartShorthandChart({
     s.color || LEGACY_CHART_PALETTE[si % LEGACY_CHART_PALETTE.length];
 
   return (
-    <div className="my-4 rounded-lg border border-border bg-muted/20 p-3">
-      {title && (
-        <div className="mb-1 text-sm font-medium text-foreground">{title}</div>
-      )}
+    <div className="my-4 rounded-lg border border-line bg-fill-neutral/20 p-3">
+      {title && <div className="mb-1 text-sm font-medium text-fg">{title}</div>}
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full text-muted-foreground"
+        className="w-full text-fg-muted"
         role="img"
         aria-label={title || "Chart"}
       >
@@ -409,7 +407,7 @@ export function LegacyChartShorthandChart({
         })}
       </svg>
       {series.length > 1 && (
-        <div className="mt-2 flex flex-wrap gap-3 text-xs text-muted-foreground">
+        <div className="mt-2 flex flex-wrap gap-3 text-xs text-fg-muted">
           {series.map((s, si) => (
             <span key={si} className="inline-flex items-center gap-1">
               <span

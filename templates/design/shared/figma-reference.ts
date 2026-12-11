@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { MAX_FIG_FRAME_HTML_BYTES } from "./fig-to-frames.js";
+import { MAX_FIG_FRAME_HTML_BYTES } from "./import-limits.js";
 
 /** One frame's HTML: the bound Design's HTML importer already applies. */
 export const MAX_FIGMA_REFERENCE_FRAME_HTML_CHARS = MAX_FIG_FRAME_HTML_BYTES;

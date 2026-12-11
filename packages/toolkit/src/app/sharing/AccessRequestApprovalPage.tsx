@@ -15,8 +15,8 @@ import {
 import { cn } from "@agent-native/toolkit/utils";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { ResourceAccessScreen } from "./ResourceAccessScreen.js";
 
 export interface AccessRequestApprovalPageProps {

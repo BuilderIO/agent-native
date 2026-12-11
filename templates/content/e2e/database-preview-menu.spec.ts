@@ -2,12 +2,13 @@ import {
   expect,
   test,
   type APIResponse,
+  type BrowserContext,
   type Locator,
   type Page,
   type Request,
 } from "@playwright/test";
 
-import { postAction, presentUiCapability } from "./helpers";
+import { EDITOR, gotoEditor, postAction, presentUiCapability } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 
@@ -54,7 +55,8 @@ async function runAction(
 ): Promise<ActionResult> {
   const response = await page.request.post(`/_agent-native/actions/${name}`, {
     data,
-    headers: ACTION_HEADERS,
+    // Destructive actions such as the fixture cleanup need same-origin proof.
+    headers: { ...ACTION_HEADERS, Origin: new URL(page.url()).origin },
   });
   const result = await readJson(response);
   expect(
@@ -164,9 +166,18 @@ async function createDatabaseFixture(
     };
     // Marked as the editor's, a body write without the editor's session answers
     // 200 and is held back, so this one isn't marked and is read back.
+    const unwritten = await readAction(page, "get-document", {
+      id: rowFixture.documentId,
+    });
     const bodyWrite = await page.request.post(
       "/_agent-native/actions/update-document",
-      { data: { id: rowFixture.documentId, content: rowFixture.body } },
+      {
+        data: {
+          id: rowFixture.documentId,
+          content: rowFixture.body,
+          baseRevision: unwritten.revision,
+        },
+      },
     );
     expect(bodyWrite.ok(), await bodyWrite.text()).toBeTruthy();
     const written = await readAction(page, "get-document", {
@@ -227,12 +238,20 @@ async function expectCanonicalPageControls(
   await expect(
     preview.getByRole("button", { name: "Share", exact: true }),
   ).toBeVisible();
+  const pageActions = preview.getByRole("button", {
+    name: "More page actions",
+  });
+  await expect(pageActions).toBeVisible();
+  const discussion = preview.getByRole("tab", {
+    name: "Discussion",
+    exact: true,
+  });
+  if (await discussion.isVisible()) return;
+  await pageActions.click();
   await expect(
-    preview.getByRole("button", { name: "Discussion", exact: true }),
+    preview.page().getByRole("menuitem", { name: /^Discussion/ }),
   ).toBeVisible();
-  await expect(
-    preview.getByRole("button", { name: "More page actions" }),
-  ).toBeVisible();
+  await preview.page().keyboard.press("Escape");
 }
 
 for (const theme of ["light", "dark"] as const) {
@@ -257,25 +276,6 @@ for (const theme of ["light", "dark"] as const) {
       await expect(preview.locator(".ProseMirror")).toContainText(row.body);
       await expectCanonicalPageControls(preview);
 
-      const rowActions = preview.getByRole("button", {
-        name: `Preview actions for ${row.title}`,
-      });
-      await rowActions.click();
-      const rowMenu = page.getByRole("menu").filter({
-        has: page.getByRole("menuitem", { name: "Duplicate row" }),
-      });
-      await expect(rowMenu).toBeVisible();
-      await page.keyboard.press("Escape");
-      await expect(rowActions).toBeFocused();
-      await expect(preview).toBeVisible();
-
-      await rowActions.press("Enter");
-      await expect(
-        rowMenu.getByRole("menuitem", { name: "Duplicate row" }),
-      ).toBeFocused();
-      await page.keyboard.press("Escape");
-      await expect(rowActions).toBeFocused();
-
       const pageActions = preview.getByRole("button", {
         name: "More page actions",
       });
@@ -283,7 +283,27 @@ for (const theme of ["light", "dark"] as const) {
       const pageMenu = page.getByRole("menu").filter({
         has: page.getByRole("menuitem", { name: "Version history" }),
       });
-      for (const name of ["Info", "Version history", "Export", "Delete"]) {
+      await expect(
+        pageMenu.getByRole("menuitem", { name: "Duplicate row" }),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(pageActions).toBeFocused();
+      await expect(preview).toBeVisible();
+
+      await pageActions.press("Enter");
+      await expect(
+        pageMenu.getByRole("menuitem", { name: "Duplicate row" }),
+      ).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(pageActions).toBeFocused();
+
+      await pageActions.click();
+      for (const name of [
+        "Info",
+        "Version history",
+        "Export",
+        "Move to Trash",
+      ]) {
         await expect(
           pageMenu.getByRole("menuitem", { name, exact: true }),
         ).toBeVisible();
@@ -366,7 +386,7 @@ test("database Page preview preserves controls, row identity, and dirty handoff"
     });
     await pageActions.click();
     await page.getByRole("menuitem", { name: "Info", exact: true }).click();
-    const infoDialog = page.getByRole("complementary", { name: "Info" });
+    const infoDialog = page.getByRole("tabpanel", { name: "Info" });
     const info = infoDialog.locator("[data-document-info-panel]");
     await expect(info).toBeVisible();
     await expect(info.getByLabel("Description")).toBeVisible();
@@ -396,10 +416,8 @@ test("database Page preview preserves controls, row identity, and dirty handoff"
     await infoDialog.getByRole("button", { name: "Close panel" }).click();
     await expect(infoDialog).toBeHidden();
 
-    await preview
-      .getByRole("button", { name: "Discussion", exact: true })
-      .click();
-    const commentsDialog = page.getByRole("complementary", {
+    await preview.getByRole("tab", { name: "Discussion", exact: true }).click();
+    const commentsDialog = page.getByRole("tabpanel", {
       name: "Discussion",
     });
     await expect(commentsDialog).toBeVisible();
@@ -419,15 +437,17 @@ test("database Page preview preserves controls, row identity, and dirty handoff"
     const dirtyTitle = `${rowA.title} dirty handoff`;
     const dirtyBody = `${rowA.body}\n\nImmediate preview edit`;
     await preview.getByLabel("Document title").fill(dirtyTitle);
-    await preview.locator(".ProseMirror").fill(dirtyBody);
+    await preview.locator(".content-editor.ProseMirror").fill(dirtyBody);
     await preview.getByRole("button", { name: "Next collection page" }).click();
 
     preview = previewDialog(page);
     await expect(preview.getByLabel("Document title")).toHaveValue(rowB.title);
-    await expect(preview.locator(".ProseMirror")).toContainText(rowB.body);
-    await expect(preview.locator(".ProseMirror")).not.toContainText(
-      "Immediate preview edit",
+    await expect(preview.locator(".content-editor.ProseMirror")).toContainText(
+      rowB.body,
     );
+    await expect(
+      preview.locator(".content-editor.ProseMirror"),
+    ).not.toContainText("Immediate preview edit");
     await expect(
       preview.getByRole("button", { name: "Next collection page" }),
     ).toBeDisabled();
@@ -435,20 +455,19 @@ test("database Page preview preserves controls, row identity, and dirty handoff"
       .getByRole("button", { name: "Previous collection page" })
       .click();
     await expect(preview.getByLabel("Document title")).toHaveValue(dirtyTitle);
-    await expect(preview.locator(".ProseMirror")).toContainText(
+    await expect(preview.locator(".content-editor.ProseMirror")).toContainText(
       "Immediate preview edit",
     );
-    await expect(preview.locator(".ProseMirror")).toHaveAttribute(
-      "contenteditable",
-      "true",
-    );
+    await expect(
+      preview.locator(".content-editor.ProseMirror"),
+    ).toHaveAttribute("contenteditable", "true");
 
     const dirtyCloseMarker = `Dirty close ${Date.now()}`;
     const rowATrigger = page.getByRole("button", {
       name: `Open ${dirtyTitle} preview`,
     });
     await preview
-      .locator(".ProseMirror")
+      .locator(".content-editor.ProseMirror")
       .fill(`${dirtyBody}\n\n${dirtyCloseMarker}`);
     await preview.getByRole("button", { name: "Close", exact: true }).click();
     await expect(preview).toBeHidden();
@@ -464,7 +483,7 @@ test("database Page preview preserves controls, row identity, and dirty handoff"
       })
       .toBe(true);
     preview = await openPreview(page, dirtyTitle);
-    await expect(preview.locator(".ProseMirror")).toContainText(
+    await expect(preview.locator(".content-editor.ProseMirror")).toContainText(
       dirtyCloseMarker,
     );
 
@@ -483,7 +502,9 @@ test("database Page preview preserves controls, row identity, and dirty handoff"
     });
     await expect(preview).toBeHidden();
     await expect(page.getByLabel("Document title")).toHaveValue(fullPageTitle);
-    await expect(page.locator(".ProseMirror")).toContainText(dirtyCloseMarker);
+    await expect(page.locator(".content-editor.ProseMirror")).toContainText(
+      dirtyCloseMarker,
+    );
 
     await expect
       .poll(async () => {
@@ -604,7 +625,7 @@ test("database Page preview reflects mocked Page role capabilities and unavailab
         String(role.canEdit),
       );
 
-      const comments = preview.getByRole("button", {
+      const comments = preview.getByRole("tab", {
         name: "Discussion",
         exact: true,
       });
@@ -622,7 +643,7 @@ test("database Page preview reflects mocked Page role capabilities and unavailab
         has: page.getByRole("menuitem", { name: "Version history" }),
       });
       const deleteAction = pageMenu.getByRole("menuitem", {
-        name: "Delete",
+        name: "Move to Trash",
         exact: true,
       });
       if (role.canManage) {
@@ -690,7 +711,9 @@ async function startPreviewFrameLog(page: Page) {
       const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
         (candidate) =>
           [...candidate.querySelectorAll("button")].some((button) =>
-            button.textContent?.includes("Open page"),
+            (button.getAttribute("aria-label") ?? button.textContent).includes(
+              "Open page",
+            ),
           ),
       );
       const share = [...(dialog?.querySelectorAll("button") ?? [])].find(
@@ -841,7 +864,11 @@ test("a preview draws the next row while its slow page read finishes", async ({
       "[data-database-item-preview-placeholder]",
     );
     await expect(placeholder).toContainText(rowB.title);
-    await expect(placeholder.getByText("Share", { exact: true })).toBeVisible();
+    await expect(
+      preview
+        .locator("[data-database-preview-controls] [inert]")
+        .getByText("Share", { exact: true }),
+    ).toBeVisible();
     await expect(preview.getByLabel("Document title")).toHaveCount(0);
     await expect(
       preview.getByRole("button", { name: "Next collection page" }),
@@ -860,7 +887,7 @@ test("a preview draws the next row while its slow page read finishes", async ({
   }
 });
 
-test("a preview's Row menu holds its place, and Duplicate waits for the page's read", async ({
+test("a preview's page actions, Duplicate among them, wait for the page's read", async ({
   page,
 }) => {
   test.setTimeout(240_000);
@@ -890,17 +917,16 @@ test("a preview's Row menu holds its place, and Duplicate waits for the page's r
       preview.locator("[data-database-item-preview-placeholder]"),
     ).toContainText(rowB.title);
 
-    const rowActions = preview.getByRole("button", {
-      name: `Preview actions for ${rowB.title}`,
-    });
-    const duplicate = page.getByRole("menuitem", { name: "Duplicate row" });
-    await rowActions.click();
-    await expect(duplicate).toHaveAttribute("aria-disabled", "true");
-    await page.keyboard.press("Escape");
+    const controls = preview.locator("[data-database-preview-controls]");
+    await expect(
+      controls.locator("[inert]").getByText("Share", { exact: true }),
+    ).toBeVisible();
 
     releaseRead();
     await expect(preview.getByLabel("Document title")).toHaveValue(rowB.title);
-    await rowActions.click();
+    await expect(controls.locator("[inert]")).toHaveCount(0);
+    const duplicate = page.getByRole("menuitem", { name: "Duplicate row" });
+    await controls.getByRole("button", { name: "More page actions" }).click();
     await expect(duplicate).toBeVisible();
     await expect(duplicate).not.toHaveAttribute("aria-disabled", "true");
     await page.keyboard.press("Escape");
@@ -1147,11 +1173,15 @@ test("an arrow pressed while a switch waits on its save steps on from that switc
     const next = preview.getByRole("button", { name: "Next collection page" });
     await next.click();
     await save.saveStarted();
+    const openRow = page.locator("[data-database-row-preview-open]");
+    await expect(openRow).toContainText(rowA.title);
     await next.click();
+    await expect(openRow).toContainText(rowA.title);
     release();
 
     await expect(preview.getByLabel("Document title")).toHaveValue(rowC.title);
     await expect(preview.locator(".ProseMirror")).toContainText(rowC.body);
+    await expect(openRow).toContainText(rowC.title);
   } finally {
     release();
     await page.unroute("**/_agent-native/actions/update-document**");
@@ -1259,4 +1289,355 @@ test("a failed preview metadata save keeps the Page editor and draft mounted", a
   } finally {
     if (fixture) await cleanupDatabaseFixture(page, fixture);
   }
+});
+
+async function clipboardText(page: Page) {
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+
+function discussionComposer(page: Page) {
+  return page.locator("[data-discussion-composer] [contenteditable='true']");
+}
+
+test("a collection row's menu copies its link and starts a comment on its page", async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(240_000);
+  let fixture: DatabaseFixture | null = null;
+  try {
+    await ensureAuthenticatedLocalSession(page);
+    const origin = new URL(page.url()).origin;
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+      origin,
+    });
+    fixture = await createDatabaseFixture(page);
+    const row = fixture.rows[0]!;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/page/${fixture.databaseDocumentId}`, {
+      waitUntil: "domcontentloaded",
+    });
+
+    const rowActions = page.getByRole("button", {
+      name: `Row actions for ${row.title}`,
+    });
+    const rowMenu = page.getByRole("menu").filter({
+      has: page.getByRole("menuitem", { name: "Open page" }),
+    });
+    await rowActions.click();
+    await rowMenu
+      .getByRole("menuitem", { name: "Copy link", exact: true })
+      .click();
+    await expect(page.getByText("Copied page link")).toBeVisible();
+    await expect(rowMenu).toHaveCount(0);
+    expect(await clipboardText(page)).toBe(`${origin}/p/${row.documentId}`);
+
+    await rowActions.focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      rowMenu.getByRole("menuitem", { name: "Open page" }),
+    ).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(
+      rowMenu.getByRole("menuitem", { name: "Copy link", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    const comment = rowMenu.getByRole("menuitem", {
+      name: "Comment",
+      exact: true,
+    });
+    await expect(comment).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    const preview = previewDialog(page);
+    await expect(preview).toBeVisible();
+    await expect(preview.getByLabel("Document title")).toHaveValue(row.title);
+    await expect(discussionComposer(page)).toBeFocused();
+    const text = `Row menu comment ${Date.now()}`;
+    await page.keyboard.type(text);
+    await page
+      .locator("[data-discussion-composer]")
+      .getByRole("button", { name: "Comment", exact: true })
+      .click();
+    await expect
+      .poll(async () => {
+        const listed = await readAction(page, "list-comments", {
+          documentId: row.documentId,
+        });
+        return (listed.comments as ActionResult[]).map(
+          (entry) => entry.content,
+        );
+      })
+      .toContain(text);
+
+    // A full-page row opens the same way from its link, comment kept.
+    await page.goto(`/page/${row.documentId}?commentPage=1`, {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(discussionComposer(page)).toBeFocused();
+    await expect(page.getByText(text)).toBeVisible();
+  } finally {
+    if (fixture) await cleanupDatabaseFixture(page, fixture);
+  }
+});
+
+async function registerUser(
+  context: BrowserContext,
+  origin: string,
+  email: string,
+): Promise<Page> {
+  const page = await context.newPage();
+  await page.goto(`${origin}/sign-in`, { waitUntil: "domcontentloaded" });
+  const password = "example-content-row-menu-pw";
+  const headers = { Origin: origin, Referer: `${origin}/sign-in` };
+  await page.request.post("/_agent-native/auth/register", {
+    data: { email, password, name: "Row menu reader", callbackURL: "/" },
+    headers,
+  });
+  const login = await page.request.post("/_agent-native/auth/login", {
+    data: { email, password },
+    headers,
+  });
+  expect(login.ok()).toBe(true);
+  return page;
+}
+
+test("a collection's viewers and commenters get the row menu without its edit items", async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(300_000);
+  let fixture: DatabaseFixture | null = null;
+  const contexts: BrowserContext[] = [];
+  try {
+    await ensureAuthenticatedLocalSession(page);
+    const origin = new URL(page.url()).origin;
+    fixture = await createDatabaseFixture(page, 2);
+    const row = fixture.rows[0]!;
+    // Shared with the collection only, so the reader can't open its page.
+    const closedRow = fixture.rows[1]!;
+    const stamp = Date.now();
+
+    for (const role of ["viewer", "commenter"] as const) {
+      const email = `row-menu-${role}+autoz-${stamp}@content.test`;
+      const context = await browser.newContext();
+      contexts.push(context);
+      await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+        origin,
+      });
+      const reader = await registerUser(context, origin, email);
+      // A page doesn't pass its shares to rows that already exist.
+      for (const resourceId of [fixture.databaseDocumentId, row.documentId]) {
+        await presentUiCapability(page);
+        await runAction(page, "share-resource", {
+          resourceType: "document",
+          resourceId,
+          principalType: "user",
+          principalId: email,
+          role,
+          notify: false,
+        });
+      }
+      await reader.setViewportSize({ width: 1440, height: 900 });
+      await reader.goto(`/page/${fixture.databaseDocumentId}`, {
+        waitUntil: "domcontentloaded",
+        timeout: 120_000,
+      });
+
+      const rowActions = reader.getByRole("button", {
+        name: `Row actions for ${row.title}`,
+      });
+      const rowMenu = reader.getByRole("menu").filter({
+        has: reader.getByRole("menuitem", { name: "Open page" }),
+      });
+      await rowActions.click();
+      await expect(
+        reader.getByRole("button", {
+          name: `Row actions for ${closedRow.title}`,
+        }),
+      ).toHaveCount(0);
+      await expect(rowMenu.getByRole("menuitem")).toHaveText(
+        role === "commenter"
+          ? ["Open page", "Copy link", "Comment"]
+          : ["Open page", "Copy link"],
+      );
+      await rowMenu
+        .getByRole("menuitem", { name: "Copy link", exact: true })
+        .click();
+      await expect(reader.getByText("Copied page link")).toBeVisible();
+      expect(await clipboardText(reader)).toBe(`${origin}/p/${row.documentId}`);
+
+      if (role === "commenter") {
+        await rowActions.click();
+        await rowMenu
+          .getByRole("menuitem", { name: "Comment", exact: true })
+          .click();
+        await expect(previewDialog(reader)).toBeVisible();
+        await expect(discussionComposer(reader)).toBeFocused();
+        const text = `Commenter row menu comment ${stamp}`;
+        await reader.keyboard.type(text);
+        await reader
+          .locator("[data-discussion-composer]")
+          .getByRole("button", { name: "Comment", exact: true })
+          .click();
+        await expect
+          .poll(async () => {
+            const listed = await readAction(page, "list-comments", {
+              documentId: row.documentId,
+            });
+            return (listed.comments as ActionResult[]).map(
+              (entry) => entry.content,
+            );
+          })
+          .toContain(text);
+      }
+    }
+  } finally {
+    for (const context of contexts) await context.close();
+    if (fixture) await cleanupDatabaseFixture(page, fixture);
+  }
+});
+
+test("a collection view's menu copies a link that opens that view", async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(240_000);
+  let fixture: DatabaseFixture | null = null;
+  try {
+    await ensureAuthenticatedLocalSession(page);
+    const origin = new URL(page.url()).origin;
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+      origin,
+    });
+    fixture = await createDatabaseFixture(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/page/${fixture.databaseDocumentId}`, {
+      waitUntil: "domcontentloaded",
+    });
+
+    await page.getByRole("button", { name: "Add collection view" }).click();
+    await page.getByLabel("New view name").fill("Second");
+    await page.keyboard.press("Enter");
+    const second = page.getByRole("button", { name: "Second view menu" });
+    await expect(second).toBeVisible();
+
+    await second.click();
+    await page.getByRole("menuitem", { name: "Copy link to view" }).click();
+    await expect(page.getByText("Copied view link")).toBeVisible();
+    const link = new URL(await clipboardText(page));
+    expect(link.origin).toBe(origin);
+    expect(link.pathname).toBe(`/page/${fixture.databaseDocumentId}`);
+    expect(link.searchParams.get("databaseId")).toBe(fixture.databaseId);
+    expect(link.searchParams.get("viewId")).toBeTruthy();
+
+    await page.getByRole("button", { name: "Table", exact: true }).click();
+    await expect(
+      page.getByRole("button", { name: "Table view menu" }),
+    ).toBeVisible();
+    await page.goto(link.href, { waitUntil: "domcontentloaded" });
+    await expect(
+      page.getByRole("button", { name: "Second view menu" }),
+    ).toBeVisible();
+  } finally {
+    if (fixture) await cleanupDatabaseFixture(page, fixture);
+  }
+});
+
+test("an inline collection's view link opens the collection as its own page", async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(240_000);
+  let hostId: string | null = null;
+  try {
+    await ensureAuthenticatedLocalSession(page);
+    const origin = new URL(page.url()).origin;
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+      origin,
+    });
+    const host = await runAction(page, "create-document", {
+      title: `Inline view link ${Date.now()}`,
+      content: "Intro paragraph.",
+    });
+    hostId = host.id as string;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await gotoEditor(page, hostId);
+    await page.locator(`${EDITOR} > *`).first().click();
+    await page.keyboard.press("End");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("/collection inline");
+    await expect(page.locator(".slash-command-menu")).toBeVisible();
+    await page.keyboard.press("Enter");
+
+    await page.getByRole("button", { name: "Add collection view" }).click();
+    await page.getByLabel("New view name").fill("Second");
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Second view menu" }).click();
+    await page.getByRole("menuitem", { name: "Copy link to view" }).click();
+    await expect(page.getByText("Copied view link")).toBeVisible();
+    const link = new URL(await clipboardText(page));
+    expect(link.pathname).not.toBe(`/page/${hostId}`);
+
+    await page.goto(link.href, { waitUntil: "domcontentloaded" });
+    await expect(page.getByLabel("Document title").first()).toHaveValue(
+      "Untitled collection",
+    );
+    await expect(
+      page.getByRole("button", { name: "Second view menu" }),
+    ).toBeVisible();
+    await expect(page.getByText("Intro paragraph.")).toHaveCount(0);
+  } finally {
+    if (hostId) {
+      await runAction(page, "delete-document", { id: hostId });
+      const plan = await runAction(page, "plan-content-trash-purge", {
+        mode: "selection",
+        documentIds: [hostId],
+      });
+      await presentUiCapability(page);
+      await postAction(page, "permanently-delete-document", {
+        id: hostId,
+        planId: plan.planId,
+        scopeToken: plan.scopeToken,
+      });
+    }
+  }
+});
+
+test.describe("collection menus on a touch screen", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("shows a row's menu and Add view without hover, and taps a row's Comment", async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    let fixture: DatabaseFixture | null = null;
+    try {
+      await ensureAuthenticatedLocalSession(page);
+      fixture = await createDatabaseFixture(page);
+      const row = fixture.rows[0]!;
+      await page.goto(`/page/${fixture.databaseDocumentId}`, {
+        waitUntil: "domcontentloaded",
+      });
+      expect(
+        await page.evaluate(() => matchMedia("(any-hover: none)").matches),
+      ).toBe(true);
+
+      const rowActions = page.getByRole("button", {
+        name: `Row actions for ${row.title}`,
+      });
+      await rowActions.scrollIntoViewIfNeeded();
+      await expect(rowActions).toHaveCSS("opacity", "1");
+      await expect(
+        page.getByRole("button", { name: "Add collection view" }),
+      ).toHaveCSS("opacity", "1");
+
+      await rowActions.tap();
+      await page.getByRole("menuitem", { name: "Comment", exact: true }).tap();
+      await expect(previewDialog(page)).toBeVisible();
+      await expect(discussionComposer(page)).toBeFocused();
+    } finally {
+      if (fixture) await cleanupDatabaseFixture(page, fixture);
+    }
+  });
 });

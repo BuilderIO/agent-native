@@ -96,6 +96,19 @@ chat surface, not just the input — see [Drop-in Agent](/docs/drop-in-agent).
 - Approval prompts should name the action, data, and risk before proceeding.
 - Recovered runs should be visible and explain what happened.
 
+## Embedded In A Host Chat {#host-chat}
+
+An app shown inside a host chat (the Agent-Native desktop pane, or Claude or
+Codex as an MCP App) has one chat: the host's. `useHostChat()` from
+`@agent-native/core/client/host-chat` returns
+`"desktop"` or `"mcp-app"` there. `<AgentSidebar>`, `AgentToggleButton`, and
+the chat shortcuts render nothing, and `sendToAgentChat()` passes each prompt
+to `submitToHostChat()`, which posts it to the host and submits it. If the host
+does not take it, the app shows an error instead of opening its own chat. MCP
+Apps has no draft API, so `submit: false` is reported as an error there.
+`PromptComposer` hides its model picker and skips the AI connection check,
+since the host owns the model.
+
 ## What's next
 
 - [**Using Your Agent**](/docs/using-your-agent) — the end-user model/composer

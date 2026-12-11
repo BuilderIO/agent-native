@@ -73,7 +73,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: { name?: string }) =>
     options?.name === undefined ? key : `${key}:${options.name}`,
 }));
-vi.mock("@agent-native/toolkit/app/review", () => ({
+vi.mock("@agent-native/toolkit/app/review", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/toolkit/app/review")
+  >()),
   CommentBody: ({ body }: { body: string }) => body,
 }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
@@ -307,6 +310,9 @@ describe("comments across Blocks field tabs", () => {
       if (child.hasAttribute("data-comments-tab-group")) {
         return `# ${child.textContent}`;
       }
+      if (child.hasAttribute("data-discussion-section")) {
+        return `§ ${child.textContent}`;
+      }
       const card = child.matches("[data-thread-card], [data-suggestion-id]")
         ? child
         : child.querySelector("[data-thread-card], [data-suggestion-id]");
@@ -322,7 +328,12 @@ describe("comments across Blocks field tabs", () => {
     const trigger = container.querySelector<HTMLButtonElement>(
       "[data-discussion-filter-trigger]",
     )!;
-    await act(async () => trigger.click());
+    // Content's menus open on a press or Enter, not a bare click().
+    await act(async () => {
+      trigger.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
   }
 
   const tabOptions = () => [
@@ -380,7 +391,8 @@ describe("comments across Blocks field tabs", () => {
     );
     expect(feed()).toEqual(["# Notes", "notes-1"]);
     expect(
-      tabOptions().map((option) => option.getAttribute("aria-pressed")),
+      // oracle-change: the options are menu items now, checked rather than pressed.
+      tabOptions().map((option) => option.getAttribute("aria-checked")),
     ).toEqual(["false", "false", "true", "false"]);
 
     act(() => replies.setHistoryFilters({ tab: "" }));
@@ -454,7 +466,7 @@ describe("comments across Blocks field tabs", () => {
     render([thread("body-1", null), thread("body-22", null)], {
       documentProperties: oneField,
     });
-    expect(feed()).toEqual(["body-1", "body-22"]);
+    expect(feed()).toEqual(["§ comments.sectionText", "body-1", "body-22"]);
     await openFilterMenu();
     expect(
       document.querySelector('[data-discussion-filter-group="person"]'),
@@ -491,7 +503,7 @@ describe("comments across Blocks field tabs", () => {
 
     // Until the page's fields are read, nothing is known to be deleted.
     render(threads, { documentProperties: undefined });
-    expect(feed()).toEqual(["body-1", "gone-1"]);
+    expect(feed()).toEqual(["§ comments.sectionText", "body-1", "gone-1"]);
   });
 
   it("starts a new comment in the tab its text is in (CMT-1)", async () => {
@@ -537,15 +549,15 @@ describe("comments across Blocks field tabs", () => {
     expect(actions.create.mock.calls[0]?.[0]).not.toHaveProperty("fieldId");
   });
 
-  it("offers Ask AI only on the page body's threads", () => {
+  it("offers Ask AI on a tab's threads, as on the page body's", () => {
     render([thread("notes-1", "notes", "Notes")], {
       presentation: "inline",
       selected: "notes-1",
       commentAi,
     });
     expect(richEditor(container)).not.toBeNull();
-    expect(actions.aiEnabled.length).toBeGreaterThan(0);
-    expect(actions.aiEnabled.every((enabled) => !enabled)).toBe(true);
+    // oracle-change: a tab's thread now offers Ask AI, so it is enabled rather than disabled everywhere.
+    expect(actions.aiEnabled).toContain(true);
 
     actions.aiEnabled.length = 0;
     render([thread("body-1", null)], {
@@ -556,14 +568,14 @@ describe("comments across Blocks field tabs", () => {
     expect(actions.aiEnabled).toContain(true);
   });
 
-  it("offers Ask AI only on new comments in the page body", () => {
+  it("offers Ask AI on new comments in a tab, as in the page body", () => {
     render([], {
       presentation: "inline",
       pending: { quotedText: "Notes", offsetTop: 0, fieldId: "notes" },
       commentAi,
     });
     expect(richEditor(container)).not.toBeNull();
-    expect(actions.aiEnabled.every((enabled) => !enabled)).toBe(true);
+    expect(actions.aiEnabled).toContain(true);
 
     actions.aiEnabled.length = 0;
     render([], {

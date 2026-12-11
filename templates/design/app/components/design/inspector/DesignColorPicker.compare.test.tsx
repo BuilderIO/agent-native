@@ -1,9 +1,14 @@
 // @vitest-environment happy-dom
 
 import {
+  gamutFallbacks,
+  readPickerColor,
+} from "@agent-native/toolkit/ui/base-ui/color-picker-model";
+import {
   rgbaToLinearSrgb,
   linearToRgbaGamutMapped,
-} from "@shared/color-spaces";
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { parseCssColor, rgbaToHex } from "@shared/color-utils";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -17,10 +22,9 @@ import {
   type Mock,
 } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
-
 import enUS from "../../../i18n/en-US";
-import { gamutFallbacks, readWideColor } from "./color-picker-model";
+
+const readWideColor = (css: string) => readPickerColor(css)?.wide ?? null;
 import type {
   DesignColorToken,
   DesignColorTokens,
@@ -54,6 +58,7 @@ afterEach(() => {
   act(() => root.unmount());
   container.remove();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const TOKENS: DesignColorTokens = {
@@ -237,15 +242,28 @@ describe("Previous and New swatches", () => {
     showCustom();
     expect(previousSwatch().disabled).toBe(true);
     expect(previousSwatch().style.backgroundColor).toBe("");
-    expect(previousSwatch().className).toContain("repeating-linear-gradient");
+    // oracle-change(templates/design/app/components/design/inspector/DesignColorPicker.compare.test.tsx): the hatching is the color-picker part's CSS, keyed by data-unresolved
+    expect(previousSwatch().hasAttribute("data-unresolved")).toBe(true);
     act(() => previousSwatch().click());
     expect(spies.onChange).not.toHaveBeenCalled();
     expect(spies.onChangeComplete).not.toHaveBeenCalled();
   });
 });
 
+function focusFromKeyboard(element: HTMLElement) {
+  const matches = Element.prototype.matches;
+  vi.spyOn(Element.prototype, "matches").mockImplementation(function (
+    this: Element,
+    selector: string,
+  ) {
+    if (selector === ":focus-visible") return this === document.activeElement;
+    return matches.call(this, selector);
+  });
+  act(() => element.focus());
+}
+
 function tooltipText() {
-  return Array.from(document.querySelectorAll('[role="tooltip"]'))
+  return Array.from(document.querySelectorAll("[data-agent-native-tooltip]"))
     .map((node) => node.textContent)
     .join("|");
 }
@@ -253,7 +271,7 @@ function tooltipText() {
 describe("New swatch tooltip", () => {
   it("only names the swatch for a color inside sRGB", () => {
     mountPicker({ value: "#ff0000" });
-    act(() => newSwatch().focus());
+    focusFromKeyboard(newSwatch());
     expect(tooltipText()).toBe("New");
   });
 
@@ -266,7 +284,7 @@ describe("New swatch tooltip", () => {
     ).toUpperCase();
     expect(gamutFallbacks(wide.linear)).toEqual({ srgbHex: expectedHex });
 
-    act(() => newSwatch().focus());
+    focusFromKeyboard(newSwatch());
 
     expect(tooltipText()).toBe(
       `NewOutside sRGB. Falls back to ${expectedHex} there.`,
@@ -279,7 +297,7 @@ describe("New swatch tooltip", () => {
     const fallbacks = gamutFallbacks(readWideColor(value)!.linear)!;
     expect(fallbacks.p3Css).toBeDefined();
 
-    act(() => newSwatch().focus());
+    focusFromKeyboard(newSwatch());
 
     expect(tooltipText()).toContain("Outside sRGB. Falls back to #");
     expect(tooltipText()).toContain(

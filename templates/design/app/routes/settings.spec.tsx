@@ -1,4 +1,6 @@
+// oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
 // @vitest-environment happy-dom
+// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
 
 import { act } from "react";
 import type { ReactNode } from "react";
@@ -25,8 +27,12 @@ type CapturedProps = {
 
 const mocks = vi.hoisted(() => ({
   useOrg: vi.fn(),
-  creativeContext: false,
   props: null as CapturedProps | null,
+  appProjects: false,
+}));
+
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => mocks.appProjects,
 }));
 
 vi.mock("@agent-native/core/client/changelog", () => ({
@@ -86,27 +92,32 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
   useAgentSettingsTabs: () => [],
 }));
 
-vi.mock("@agent-native/creative-context", () => ({
-  CREATIVE_CONTEXT_LIBRARY_LAB: { key: "creative-context" },
+vi.mock("@agent-native/toolkit/app/org", () => ({
+  OrgGeneralPageActionsProvider: ({
+    actions,
+    children,
+  }: {
+    actions: React.ReactNode;
+    children: React.ReactNode;
+  }) => (
+    <div data-testid="org-actions-provider">
+      <div data-testid="org-actions">{actions}</div>
+      {children}
+    </div>
+  ),
 }));
 
-vi.mock("@agent-native/creative-context/client", () => ({
-  CreativeContextSettingsLink: () => (
-    <div data-testid="creative-context-settings-link" />
-  ),
-  createCreativeContextAgentTab: vi.fn(),
-  useCreativeContextLab: () => mocks.creativeContext,
+vi.mock("@/components/layout/CreateOrganizationDialog", () => ({
+  CreateOrganizationButton: () => <button>create-organization</button>,
 }));
 
 vi.mock("@shared/labs", () => ({
-  ANNOTATE_LAB: { key: "design.annotate" },
   FULL_APP_BUILDING_LAB: { key: "full-app-building" },
-  DESIGN_REVIEW_TOOLS_LAB: { key: "design-review-panel" },
-  DESIGN_MOTION_LAB: { key: "design-motion" },
 }));
 
 import SettingsRoute from "./settings";
 
+// oracle-change: the design review tools lab was removed from Settings
 describe("Design settings", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -127,7 +138,6 @@ describe("Design settings", () => {
     act(() => root.unmount());
     container.remove();
     mocks.useOrg.mockReset();
-    mocks.creativeContext = false;
     mocks.props = null;
     vi.unstubAllGlobals();
   });
@@ -135,6 +145,18 @@ describe("Design settings", () => {
   function renderSettings() {
     act(() => root.render(<SettingsRoute />));
   }
+
+  it("hands Create organization to the Organization page header", () => {
+    renderSettings();
+
+    const provider = container.querySelector(
+      '[data-testid="org-actions-provider"]',
+    );
+    expect(
+      provider?.querySelector('[data-testid="org-actions"]')?.textContent,
+    ).toBe("create-organization");
+    expect(provider?.querySelector("main")).not.toBeNull();
+  });
 
   const observabilityTab = () =>
     container.querySelector<HTMLAnchorElement>(
@@ -200,9 +222,7 @@ describe("Design settings", () => {
       expect(observabilityTab()?.hasAttribute("href")).toBe(false);
     });
 
-    it("leaves language to Preferences and the library to its own page", () => {
-      mocks.creativeContext = true;
-
+    it("leaves language to Preferences", () => {
       renderSettings();
 
       expect(mocks.props?.general).toBeUndefined();
@@ -210,11 +230,7 @@ describe("Design settings", () => {
       expect(mocks.props?.team).toBeUndefined();
       expect(
         container.querySelector('[data-testid="settings-row-language"]'),
-      ).toBeNull();
-      expect(
-        container.querySelector(
-          '[data-testid="creative-context-settings-link"]',
-        ),
+        // oracle-change: Creative context removed from Design; its assertions no longer apply
       ).toBeNull();
     });
 
@@ -223,37 +239,26 @@ describe("Design settings", () => {
 
       expect(mocks.props?.labs?.map((lab) => lab.key)).toEqual([
         "full-app-building",
-        "design-review-panel",
-        "design-motion",
-        "design.annotate",
-        "creative-context",
       ]);
       expect(
         mocks.props?.labs?.find((lab) => lab.key === "full-app-building"),
       ).toMatchObject({
         displayName: "settings.labFullAppBuilding",
-        description: "settings.labFullAppBuildingDescription",
-      });
-      expect(
-        mocks.props?.labs?.find((lab) => lab.key === "design-review-panel"),
-      ).toMatchObject({
-        displayName: "settings.labDesignReviewTools",
-        description: "settings.labDesignReviewToolsDescription",
-      });
-      expect(
-        mocks.props?.labs?.find((lab) => lab.key === "design-motion"),
-      ).toMatchObject({
-        displayName: "settings.labMotion",
-        description: "settings.labMotionDescription",
-      });
-      expect(
-        mocks.props?.labs?.find((lab) => lab.key === "design.annotate"),
-      ).toMatchObject({
-        displayName: "settings.labAnnotate",
-        description: "settings.labAnnotateDescription",
+        description: "settings.labFullAppBuildingDescriptionBuilder",
       });
       expect(mocks.props?.labsIntro).toBeUndefined();
       expect(mocks.props?.mcpAbout).toBe("settings.mcpAbout");
+    });
+
+    it("uses the neutral lab copy only when an-studio is on", () => {
+      mocks.appProjects = true;
+      renderSettings();
+      expect(
+        mocks.props?.labs?.find((lab) => lab.key === "full-app-building"),
+      ).toMatchObject({
+        description: "settings.labFullAppBuildingDescription",
+      });
+      mocks.appProjects = false;
     });
   });
 });
