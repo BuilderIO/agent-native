@@ -788,6 +788,12 @@ describe("opening a page", () => {
       );
       const saved: string = opened.onChange.mock.lastCall?.[0];
       expect(saved).toBe(docToNfm(opened.editor.getJSON() as PMDoc));
+      expect(
+        nfmToDoc(saved).content.map((node) => ({
+          type: node.type,
+          text: node.content?.map((part) => part.text ?? "").join(""),
+        })),
+      ).toEqual(merged.map((text) => ({ type: "paragraph", text })));
 
       const liveCopy = Y.encodeStateAsUpdate(ydoc);
       await act(async () => root.unmount());
