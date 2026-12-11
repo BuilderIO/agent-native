@@ -204,6 +204,7 @@ export function useEditorToolsAndVectors({
     hostOwnsChrome,
     hostEmbeddedEditor,
     isVisualEditSurface,
+    hostChat,
   } = editorCore;
   const {
     activeLeftPanel,
@@ -1694,6 +1695,7 @@ export function useEditorToolsAndVectors({
       isVisualEditSurface,
       canChatWithAgent,
     }),
+    hostChat,
   );
   const commentsPanelShown = isCommentsPanelShown({
     commentsPanelOpen,

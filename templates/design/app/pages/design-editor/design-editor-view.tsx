@@ -210,6 +210,7 @@ export function useDesignEditorView(editor: {
     minimalUiLocked,
     hostOwnsChrome,
     hostEmbeddedEditor,
+    hostChat,
     liveRoutePathsByScreenId,
     mode,
     activeTool,
@@ -1382,6 +1383,7 @@ export function useDesignEditorView(editor: {
                   isSignedIn &&
                   !hostEmbeddedEditor &&
                   !widgetEmbed &&
+                  !hostChat &&
                   !isDesignHostChatEmbed()
                 }
                 selectedLayers={editorLayerModels.selectedLayerTargets}
@@ -1629,7 +1631,7 @@ export function useDesignEditorView(editor: {
       <DesignFirstOutputNextStep
         key={id}
         outputId={id}
-        actionsAvailable={firstOutputActionsAvailable}
+        actionsAvailable={firstOutputActionsAvailable && !hostChat}
         {...(session && (session.userId ?? session.email)
           ? { userScope: session.userId ?? session.email }
           : {})}
