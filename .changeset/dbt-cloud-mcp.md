@@ -2,4 +2,4 @@
 "@agent-native/core": minor
 ---
 
-An organization's dbt Cloud workspace connection now provides dbt's remote MCP server automatically, with the Discovery and LSP toolsets on and the Semantic Layer, Admin API and SQL toolsets off. `dbtCloudHosts` derives the account's MCP and Discovery API URLs from its Semantic Layer URL, and `resolveProviderApiBearerToken` resolves a provider's bearer credential for a workspace connection.
+Apps can now derive a remote MCP server from their own workspace connection providers with `registerWorkspaceConnectionMcpProvider`. A `WorkspaceConnectionMcpProvider` says which connections qualify, the MCP URL and headers for each, how the token is sent, and an optional `credentialProblem` check that turns a missing credential into a visible error instead of a silent drop. Bearer tokens are only sent while the connection still points at the endpoint the server was built for. `resolveProviderApiBearerToken` resolves a provider's bearer credential for a workspace connection.

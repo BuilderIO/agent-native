@@ -100,7 +100,6 @@ export {
   runWithProviderInteractiveScope,
   type ProviderTurnGrant,
 } from "./interactive-scope.js";
-export { dbtCloudHosts, type DbtCloudHosts } from "./dbt-cloud.js";
 export type {
   CustomProviderConfig,
   CustomProviderScope,

@@ -2320,6 +2320,8 @@ export default {
     dbtMcpNeedsConnection: "正常に動作する Semantic Layer 接続が必要です。",
     dbtMcpUnsupportedHost:
       "Semantic Layer の URL が dbt Cloud のアカウントホストを示していません。",
+    dbtMcpSeveralConnections:
+      "Analytics に複数の dbt 接続が許可されているため、エージェントはどのアカウントの MCP を使うか判断できません。1 つだけ残してください。",
     dbtEnvironmentId: "環境 ID",
     dbtEnvironmentPlaceholder: "例: 123456",
     dbtSemanticLayerUrl: "Semantic Layer のベース URL",

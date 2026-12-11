@@ -2171,6 +2171,8 @@ export default {
     dbtMcpUnavailable: "無法使用",
     dbtMcpNeedsConnection: "需要可正常運作的 Semantic Layer 連線。",
     dbtMcpUnsupportedHost: "Semantic Layer URL 未指向 dbt Cloud 帳戶主機。",
+    dbtMcpSeveralConnections:
+      "Analytics 已獲授權多個 dbt 連線，代理無法判斷要使用哪個帳戶的 MCP。請只保留一個。",
     dbtEnvironmentId: "環境 ID",
     dbtEnvironmentPlaceholder: "範例：123456",
     dbtSemanticLayerUrl: "Semantic Layer 基礎 URL",

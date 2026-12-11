@@ -1,9 +1,9 @@
-import { dbtCloudHosts } from "@agent-native/core/provider-api";
 import { resolveWorkspaceConnectionsForApp } from "@agent-native/core/workspace-connections";
 
 import {
   DBT_BASE_URL_CONFIG_KEY,
   DBT_ENVIRONMENT_CONFIG_KEY,
+  dbtCloudHosts,
   dbtConnectionReadinessReason,
   safeDbtMessage,
   type DbtConnectionReadiness,
@@ -19,6 +19,9 @@ const FAILED_CATALOG_TTL_MS = 60_000;
 const CATALOG_FETCH_TIMEOUT_MS = 30_000;
 const CATALOG_PAGE_TIMEOUT_MS = 10_000;
 const PAGE_SIZE = 100;
+// A page over the response cap is asked again this many times smaller.
+const PAGE_SHRINK_FACTOR = 4;
+const MIN_PAGE_SIZE = 5;
 const MAX_CATALOG_PAGES = 40;
 const MAX_CACHED_CATALOGS = 32;
 const MAX_DESCRIPTION_CHARS = 600;
@@ -156,8 +159,12 @@ async function readModelPage(
   discoveryUrl: string,
   environmentId: string,
   after: string | null,
+  first: number,
   signal: AbortSignal,
-): Promise<{ models: DbtModel[]; endCursor: string | null }> {
+): Promise<
+  | { status: "page"; models: DbtModel[]; endCursor: string | null }
+  | { status: "too-large" }
+> {
   const result = record(
     await executeProviderApiRequest({
       provider: "dbt",
@@ -165,7 +172,7 @@ async function readModelPage(
       path: discoveryUrl,
       body: {
         query: LIST_MODELS,
-        variables: { environmentId, first: PAGE_SIZE, after },
+        variables: { environmentId, first, after },
       },
       connectionId,
       timeoutMs: CATALOG_PAGE_TIMEOUT_MS,
@@ -183,9 +190,7 @@ async function readModelPage(
       `The dbt Discovery API request failed${typeof response.status === "number" ? ` with HTTP ${response.status}` : ""}${errors.length ? `: ${safeDbtMessage(errors.join("; "))}` : ""}.`,
     );
   }
-  if (response.truncated === true) {
-    throw new Error("The dbt Discovery API truncated a model page at 4 MB.");
-  }
+  if (response.truncated === true) return { status: "too-large" };
   if (errors.length) {
     throw new Error(
       `The dbt Discovery API returned a GraphQL error: ${safeDbtMessage(errors.join("; "))}`,
@@ -208,6 +213,7 @@ async function readModelPage(
     );
   }
   return {
+    status: "page",
     models: models.edges.flatMap((edge) => parseModel(edge) ?? []),
     endCursor: pageInfo.hasNextPage ? endCursor : null,
   };
@@ -221,21 +227,33 @@ async function fetchModelCatalog(
   const signal = AbortSignal.timeout(CATALOG_FETCH_TIMEOUT_MS);
   const models: DbtModel[] = [];
   let after: string | null = null;
+  let first = PAGE_SIZE;
   try {
-    for (let page = 0; page < MAX_CATALOG_PAGES; page += 1) {
+    for (let request = 0; request < MAX_CATALOG_PAGES; request += 1) {
       const next = await readModelPage(
         connectionId,
         discoveryUrl,
         environmentId,
         after,
+        first,
         signal,
       );
+      if (next.status === "too-large") {
+        // Heavily documented models can overflow a page; what was read stays.
+        if (first <= MIN_PAGE_SIZE) return { status: "truncated", models };
+        first = Math.max(MIN_PAGE_SIZE, Math.floor(first / PAGE_SHRINK_FACTOR));
+        continue;
+      }
       models.push(...next.models);
       if (next.endCursor === null) return { status: "ready", models };
       after = next.endCursor;
     }
     return { status: "truncated", models };
   } catch (error) {
+    // Past the shared deadline, the pages already read are a partial catalog.
+    if (signal.aborted && models.length > 0) {
+      return { status: "truncated", models };
+    }
     const message = error instanceof Error ? safeDbtMessage(error.message) : "";
     console.warn("[analytics] dbt model catalog read failed", {
       errorName: error instanceof Error ? error.name : "UnknownError",

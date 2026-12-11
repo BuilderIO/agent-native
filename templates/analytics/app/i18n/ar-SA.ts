@@ -2260,6 +2260,8 @@ export default {
     dbtMcpNeedsConnection: "يتطلب اتصالًا عاملًا بـ Semantic Layer.",
     dbtMcpUnsupportedHost:
       "لا يحدد عنوان URL الخاص بـ Semantic Layer مضيف حساب dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "تم منح Analytics عدة اتصالات dbt، لذا لا يستطيع الوكيل تحديد MCP أي حساب يستخدم. أبقِ اتصالًا واحدًا.",
     dbtEnvironmentId: "معرّف البيئة",
     dbtEnvironmentPlaceholder: "مثال: 123456",
     dbtSemanticLayerUrl: "عنوان URL الأساسي لـ Semantic Layer",

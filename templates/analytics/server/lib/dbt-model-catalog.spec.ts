@@ -315,4 +315,50 @@ describe("loadDbtModelCatalog", () => {
       }),
     ]);
   });
+
+  it("asks again with a smaller page when one is over the response cap", async () => {
+    mocks.executeProviderApiRequest
+      .mockResolvedValueOnce({
+        response: { ok: true, status: 200, json: {}, truncated: true },
+      })
+      .mockResolvedValueOnce(
+        modelPage(
+          [{ uniqueId: "model.shop.fct_orders", name: "fct_orders" }],
+          null,
+        ),
+      );
+
+    const lookup = await loadDbtModelCatalog({ orgId: "org-1" });
+
+    expect(
+      mocks.executeProviderApiRequest.mock.calls.map(
+        ([args]) => args.body.variables.first,
+      ),
+    ).toEqual([100, 25]);
+    expect(lookup).toMatchObject({
+      catalogs: [{ status: "ready", models: [{ name: "fct_orders" }] }],
+    });
+  });
+
+  it("keeps the models it read when the catalog deadline passes", async () => {
+    const deadline = new AbortController();
+    vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(deadline.signal);
+    mocks.executeProviderApiRequest
+      .mockResolvedValueOnce(
+        modelPage(
+          [{ uniqueId: "model.shop.fct_orders", name: "fct_orders" }],
+          "cursor-1",
+        ),
+      )
+      .mockImplementationOnce(async () => {
+        deadline.abort();
+        throw new DOMException("The operation timed out.", "TimeoutError");
+      });
+
+    const lookup = await loadDbtModelCatalog({ orgId: "org-1" });
+
+    expect(lookup).toMatchObject({
+      catalogs: [{ status: "truncated", models: [{ name: "fct_orders" }] }],
+    });
+  });
 });

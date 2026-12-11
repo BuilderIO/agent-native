@@ -2238,6 +2238,8 @@ export default {
     dbtMcpNeedsConnection: "एक काम करने वाला Semantic Layer कनेक्शन चाहिए।",
     dbtMcpUnsupportedHost:
       "Semantic Layer URL किसी dbt Cloud खाता होस्ट का नाम नहीं देता।",
+    dbtMcpSeveralConnections:
+      "Analytics को कई dbt कनेक्शन दिए गए हैं, इसलिए एजेंट तय नहीं कर सकता कि किस खाते का MCP इस्तेमाल करे। केवल एक रखें।",
     dbtEnvironmentId: "एनवायरनमेंट ID",
     dbtEnvironmentPlaceholder: "उदाहरण: 123456",
     dbtSemanticLayerUrl: "Semantic Layer बेस URL",

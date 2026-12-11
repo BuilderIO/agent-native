@@ -2262,6 +2262,8 @@ export default {
     dbtMcpNeedsConnection: "Needs a working Semantic Layer connection.",
     dbtMcpUnsupportedHost:
       "The Semantic Layer URL doesn’t name a dbt Cloud account host.",
+    dbtMcpSeveralConnections:
+      "Several dbt connections are granted to Analytics, so the agent can’t tell which account’s MCP to use. Keep one.",
     dbtEnvironmentId: "Environment ID",
     dbtEnvironmentPlaceholder: "Example: 123456",
     dbtSemanticLayerUrl: "Semantic Layer base URL",

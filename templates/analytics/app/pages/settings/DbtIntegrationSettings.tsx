@@ -368,11 +368,14 @@ function DbtMcpGroup() {
 
   // The server adds the MCP only for one ready connection on a dbt host.
   const available = connection.connected && connection.mcpUrl !== null;
+  // With several granted rows the server reports the MCP as ambiguous.
   const reason = available
     ? undefined
-    : connection.connected
-      ? t("indexPanel.dbtMcpUnsupportedHost")
-      : t("indexPanel.dbtMcpNeedsConnection");
+    : connection.connections.length > 1
+      ? t("indexPanel.dbtMcpSeveralConnections")
+      : connection.connected
+        ? t("indexPanel.dbtMcpUnsupportedHost")
+        : t("indexPanel.dbtMcpNeedsConnection");
 
   return (
     <SettingsGroup title={title}>
