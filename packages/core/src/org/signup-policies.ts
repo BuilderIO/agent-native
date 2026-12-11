@@ -12,8 +12,9 @@ export interface SignupAdmissionRequest {
   /** Lowercased and trimmed. Not proof of ownership: see `emailVerified`. */
   email: string;
   /**
-   * Whether the signer has proved they own `email`. A password sign-up is
-   * asked about before its verification email is sent, so this is false there.
+   * Whether the signer has proved they own `email`. False for a password
+   * sign-up, which is asked about before its verification email is sent, and
+   * for enterprise SSO and cross-app sign-in, which don't report it here.
    */
   emailVerified: boolean;
   /** Whether an organization has invited `email` and is waiting for an answer. */
@@ -25,7 +26,7 @@ export type SignupAdmissionDecision =
   | { status: "refused" };
 
 export interface SignupAdmissionPolicy {
-  /** Stable id; registering a different policy under the same id throws. */
+  /** Stable id; registering a different policy under it throws in production. */
   id: string;
   /**
    * Admit or refuse a new account. Return undefined for no opinion. A throw,
@@ -62,13 +63,21 @@ export function registerSignupAdmission(
   policy: SignupAdmissionPolicy,
 ): () => void {
   if (!policy.id) throw new Error("A signup policy needs an id.");
-  const existing = registry.policies.find((entry) => entry.id === policy.id);
-  if (existing && existing !== policy) {
-    throw new Error(
-      `Signup policy "${policy.id}" is already registered by another module.`,
-    );
+  const existing = registry.policies.findIndex(
+    (entry) => entry.id === policy.id,
+  );
+  if (existing < 0) {
+    registry.policies.push(policy);
+  } else if (registry.policies[existing] !== policy) {
+    // A dev reload runs the app's plugin again in the same process, with a new
+    // policy object. In production, two modules claimed one id.
+    if (process.env.NODE_ENV === "production") {
+      throw new Error(
+        `Signup policy "${policy.id}" is already registered by another module.`,
+      );
+    }
+    registry.policies[existing] = policy;
   }
-  if (!existing) registry.policies.push(policy);
   return () => {
     const index = registry.policies.indexOf(policy);
     if (index >= 0) registry.policies.splice(index, 1);

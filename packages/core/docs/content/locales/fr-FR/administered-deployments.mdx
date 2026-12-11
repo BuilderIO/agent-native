@@ -48,12 +48,13 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Personne n’obtient de compte si aucune politique n’est enregistrée, ou si la politique renvoie `undefined`, lève une erreur ou met plus de cinq secondes. Si vous en enregistrez plusieurs, un seul refus suffit.
+Un compte n’est créé que si une politique renvoie `admitted`. Renvoyer `undefined` signifie qu’elle n’a pas d’avis. Une erreur, ou l’absence de réponse au bout de cinq secondes, compte comme un refus. Si vous en enregistrez plusieurs, un seul refus suffit.
 
-- **Adresses non confirmées :** `emailVerified` vaut `false` pour une inscription par mot de passe, car la politique s’exécute avant que la personne confirme son adresse. Gardez `AUTH_REQUIRE_EMAIL_VERIFICATION=1` pour que personne n’utilise l’adresse d’autrui.
+- **Adresses non confirmées :** `emailVerified` vaut `false` pour une inscription par mot de passe, car la politique s’exécute avant que la personne confirme son adresse. C’est aussi `false` avec le SSO d’entreprise et lors d’une connexion via une autre application. Gardez `AUTH_REQUIRE_EMAIL_VERIFICATION=1` pour que personne n’utilise l’adresse d’autrui.
 - **Invitations :** dans ce mode, une invitation seule n’admet personne. Vérifiez `hasPendingInvitation`, comme dans l’exemple.
 - **Comptes non soumis à la politique :** les adresses de `AUTH_BOOTSTRAP_ADMINS` et les comptes créés via SCIM. `AUTH_ALLOWED_EMAIL_DOMAINS` s’applique toujours en premier.
 - **Effets de bord :** une même inscription peut interroger la politique plusieurs fois, elle ne doit donc modifier aucune donnée.
+- **Ce que voit une personne refusée :** un message indiquant que l’espace de travail est accessible sur invitation uniquement. Si les inscriptions par mot de passe doivent vérifier l’e-mail, elle est invitée à consulter sa boîte de réception, pour que la page ne révèle pas quelles adresses ont un compte.
 - **Développement local :** le compte automatique `dev@local.test` passe aussi par la politique.
 
 Avec `open` ou `invited`, une politique enregistrée peut refuser une personne que ce réglage admettrait. Elle ne peut pas admettre une personne qu’il refuserait.

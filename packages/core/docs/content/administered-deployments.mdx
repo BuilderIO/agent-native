@@ -63,12 +63,13 @@ export default defineNitroPlugin(() => {
 });
 ```
 
-Nobody gets an account if no policy is registered, or if the policy returns
-`undefined`, throws, or takes longer than five seconds. If you register several
-policies, one refusal is enough.
+An account is created only if a policy returns `admitted`. Returning
+`undefined` means no opinion. An error, or no answer within five seconds, counts
+as a refusal. If you register several policies, one refusal is enough.
 
 - **Unproven addresses:** `emailVerified` is `false` for a password signup,
-  because the policy runs before the person confirms their address. Keep
+  because the policy runs before the person confirms their address. It's also
+  `false` for enterprise SSO and for sign-in through another app. Keep
   `AUTH_REQUIRE_EMAIL_VERIFICATION=1` so nobody can use an address they don't own.
 - **Invitations:** in this mode an invitation doesn't admit anyone by itself.
   Check `hasPendingInvitation`, as the example does.
@@ -76,6 +77,9 @@ policies, one refusal is enough.
   created through SCIM. `AUTH_ALLOWED_EMAIL_DOMAINS` still applies first.
 - **Side effects:** one signup can ask the policy more than once, so it shouldn't
   change any data.
+- **What a refused person sees:** a message that the workspace is invite-only. If
+  password signups must verify their email, they're asked to check their inbox
+  instead, so the page doesn't reveal which addresses have accounts.
 - **Local development:** the automatic `dev@local.test` account goes through the
   policy too.
 

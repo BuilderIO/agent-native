@@ -16,7 +16,6 @@ import {
 import {
   clearSignupPoliciesForTests,
   registerSignupAdmission,
-  SIGNUP_POLICY_TIMEOUT_MS,
   type SignupAdmissionDecision,
 } from "./signup-policies.js";
 
@@ -170,11 +169,29 @@ describe("app signup policies", () => {
     await expect(isSignupAdmitted(person)).resolves.toBe(false);
   });
 
-  it("refuses when the policy does not answer in time", async () => {
+  it("refuses when the policy throws before returning a promise", async () => {
+    registerSignupAdmission({
+      id: "app",
+      admit: () => {
+        throw new Error("enrollment store is down");
+      },
+    });
+    await expect(isSignupAdmitted(person)).resolves.toBe(false);
+  });
+
+  it.each([null, true, {}, { status: "maybe" }])(
+    "refuses when the policy returns %j, which is not a decision",
+    async (decision) => {
+      registerSignupAdmission({ id: "app", admit: () => decision as never });
+      await expect(isSignupAdmitted(person)).resolves.toBe(false);
+    },
+  );
+
+  it("refuses when the policy does not answer in five seconds", async () => {
     vi.useFakeTimers();
     registerSignupAdmission({ id: "app", admit: () => new Promise(() => {}) });
     const admitted = isSignupAdmitted(person);
-    await vi.advanceTimersByTimeAsync(SIGNUP_POLICY_TIMEOUT_MS);
+    await vi.advanceTimersByTimeAsync(5_000);
     await expect(admitted).resolves.toBe(false);
   });
 
@@ -239,6 +256,12 @@ describe("app signup policies", () => {
   });
 
   describe("outside app mode", () => {
+    it("open signup: no policy means no database read", async () => {
+      process.env.AUTH_SIGNUP = "open";
+      await expect(isSignupAdmitted(person)).resolves.toBe(true);
+      expect(mockExecute).not.toHaveBeenCalled();
+    });
+
     it.each([
       ["has no opinion", undefined, true],
       ["admits", { status: "admitted" }, true],
@@ -264,6 +287,13 @@ describe("app signup policies", () => {
       expect(admit).not.toHaveBeenCalled();
     });
 
+    it("invited signup: a policy with no opinion leaves an invitation standing", async () => {
+      process.env.AUTH_SIGNUP = "invited";
+      invitation([{ 1: 1 }]);
+      policy("app", () => undefined);
+      await expect(isSignupAdmitted(person)).resolves.toBe(true);
+    });
+
     it("invited signup: a policy can refuse someone who was", async () => {
       process.env.AUTH_SIGNUP = "invited";
       invitation([{ 1: 1 }]);
@@ -280,15 +310,23 @@ describe("app signup policies", () => {
     const mine = { id: "app", admit };
     const remove = registerSignupAdmission(mine);
     registerSignupAdmission(mine);
+    vi.stubEnv("NODE_ENV", "production");
     expect(() => registerSignupAdmission({ id: "app", admit })).toThrow(
       /already registered/,
     );
+    vi.unstubAllEnvs();
     expect(() => registerSignupAdmission({ id: "", admit })).toThrow(/id/);
 
     await expect(isSignupAdmitted(person)).resolves.toBe(true);
     expect(admit).toHaveBeenCalledTimes(1);
 
     remove();
+    await expect(isSignupAdmitted(person)).resolves.toBe(false);
+  });
+
+  it("takes the newer policy when a dev reload registers it again", async () => {
+    policy("app", () => ({ status: "admitted" }));
+    policy("app", () => ({ status: "refused" }));
     await expect(isSignupAdmitted(person)).resolves.toBe(false);
   });
 });
