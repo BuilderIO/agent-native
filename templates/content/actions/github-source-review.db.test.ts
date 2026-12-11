@@ -231,6 +231,10 @@ function guideWith(change: (text: string) => string) {
 }
 
 async function guidePage(databaseId: string) {
+  return pageAt(databaseId, "docs/guide.md");
+}
+
+async function pageAt(databaseId: string, sourcePath: string) {
   const [row] = await getDb()
     .select({
       documentId: schema.documents.id,
@@ -246,11 +250,19 @@ async function guidePage(databaseId: string) {
     .where(
       and(
         eq(schema.contentDatabaseItems.databaseId, databaseId),
-        eq(schema.documents.sourcePath, "docs/guide.md"),
+        eq(schema.documents.sourcePath, sourcePath),
       ),
     );
   assert(row);
   return row;
+}
+
+async function pageIcon(documentId: string) {
+  const rows = await getDb()
+    .select({ icon: schema.documents.icon })
+    .from(schema.documents)
+    .where(eq(schema.documents.id, documentId));
+  return rows.at(0)?.icon;
 }
 
 async function writeModes(databaseId: string) {
@@ -310,8 +322,8 @@ async function history(documentId: string) {
     .where(eq(schema.documentVersions.documentId, documentId));
 }
 
-async function linkForReview() {
-  github.commit(FILES);
+async function linkForReview(files: Record<string, string> = FILES) {
+  github.commit(files);
   const database = await newCollection();
   await as(() =>
     linkFolder.run({
@@ -473,7 +485,7 @@ describe("a GitHub folder linked for review", () => {
     const resolved = await as(() =>
       resolveConflict.run({ documentId: guide.documentId }),
     );
-    expect(resolved.syncState).toBe("synced");
+    expect(resolved).toMatchObject({ syncState: "synced", applied: true });
     const taken = await guidePage(database.id);
     expect(taken.content).toContain("Second, as GitHub has it.");
     expect(taken.content).not.toContain("Second, as we like it.");
@@ -507,6 +519,74 @@ describe("a GitHub folder linked for review", () => {
     expect((await guidePage(database.id)).content).not.toContain(
       "Third, from GitHub.",
     );
+  });
+
+  it("holds a page back when a push changes only a column people changed", async () => {
+    const { database, guide } = await linkForReview();
+    const order = await column(database.id, "order");
+    await setOrder(database.id, guide.documentId, 5);
+    github.commit(guideWith((text) => text.replace("order: 1", "order: 2")));
+
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+    expect(await value(guide.documentId, order)).toBe(5);
+    const held = await rowState(guide.documentId);
+    expect(held.blobSha).toBe(github.blobSha(GUIDE));
+    expect(held).toHaveProperty("conflict");
+  });
+
+  it("keeps a page's own icon unless a push changes the icon too", async () => {
+    const { database, guide } = await linkForReview();
+    await as(() => updateDocument.run({ id: guide.documentId, icon: "🚀" }));
+    const icon = await pageIcon(guide.documentId);
+    expect(icon).toBeTruthy();
+    const retitled = (text: string) =>
+      text.replace("title: Getting started", "title: Start here");
+
+    github.commit(guideWith(retitled));
+    expect(await sync(database.id)).toMatchObject({
+      updated: 1,
+      conflicted: 0,
+    });
+    expect((await guidePage(database.id)).title).toBe("Start here");
+    expect(await pageIcon(guide.documentId)).toBe(icon);
+
+    github.commit(
+      guideWith((text) =>
+        retitled(text).replace(
+          "title: Start here",
+          "title: Start here\nicon: 📘",
+        ),
+      ),
+    );
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+    expect(await pageIcon(guide.documentId)).toBe(icon);
+  });
+
+  it("links to a page the same push adds while merging people's edits", async () => {
+    const linking = GUIDE.replace(
+      "Second paragraph.",
+      "See [the glossary](glossary.md).",
+    );
+    const { database, guide } = await linkForReview({
+      ...FILES,
+      "docs/guide.md": linking,
+    });
+    await edit(guide.documentId, "First paragraph.", "First, edited.");
+    github.commit({
+      ...FILES,
+      "docs/guide.md": linking.replace(
+        "Third paragraph.",
+        "Third, from GitHub.",
+      ),
+      "docs/glossary.md": "# Glossary\n\nWords.\n",
+    });
+
+    expect(await sync(database.id)).toMatchObject({ conflicted: 0 });
+    const glossary = await pageAt(database.id, "docs/glossary.md");
+    const merged = await guidePage(database.id);
+    expect(merged.content).toContain("First, edited.");
+    expect(merged.content).toContain("Third, from GitHub.");
+    expect(merged.content).toContain(`/page/${glossary.documentId}`);
   });
 
   it("tries a held page again at the next push after someone edits it", async () => {

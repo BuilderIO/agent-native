@@ -1,6 +1,5 @@
 import {
   createGitHubAppClient,
-  GitHubAppError,
   readGitHubAppSettings,
 } from "@agent-native/core/provider-api/github-app";
 
@@ -24,8 +23,10 @@ export async function readGitHubBotStatus(repository: {
     if (installation.status === "suspended") return { status: "suspended" };
     return { status: "not-installed", installUrl: client.installUrl() };
   } catch (error) {
-    if (!(error instanceof GitHubAppError)) throw error;
-    console.warn(`[github-bot] ${error.message}`);
+    console.warn(
+      "[github-bot] couldn't look up the bot's installation:",
+      error instanceof Error ? error.message : String(error),
+    );
     return { status: "unreachable" };
   }
 }
