@@ -288,7 +288,9 @@ export function DesignAccountMenu({
   const [signingOut, setSigningOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [createOrgOpen, setCreateOrgOpen] = useState(false);
-  const switchOrg = useSwitchOrg();
+  const switchOrg = useSwitchOrg({
+    onPersisted: () => setMenuOpen(false),
+  });
   const email = session?.email ?? org?.email ?? null;
   const profileQuery = useActionQuery<UserProfile>(
     "get-user-profile",
@@ -312,7 +314,6 @@ export function DesignAccountMenu({
   const selectOrg = (orgId: string) => {
     if (orgId === org?.orgId || switchOrg.isPending) return;
     switchOrg.mutate(orgId, {
-      onSuccess: () => setMenuOpen(false),
       onError: (error) =>
         toast.add({
           type: "error",
