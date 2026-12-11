@@ -1856,6 +1856,17 @@ export async function recordSessionReplayChunks(
     Number(recording.eventCount ?? 0) === 0 &&
     existingChunks.length === 0;
   const associationsReady = await sessionRecordingAssociationsReady(db);
+  if (
+    !associationsReady &&
+    !wasEmptyRecording &&
+    clampedInput.sessionId !== recording.sessionId
+  ) {
+    throw replayError(
+      "Replay storage is temporarily unavailable; retry this chunk",
+      503,
+      60,
+    );
+  }
 
   const ingestId = replayId("sri");
   const cleanUpFailedIngest = async () => {

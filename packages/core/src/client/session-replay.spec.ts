@@ -4395,14 +4395,22 @@ describe("session replay", () => {
     await stalePage.stopSessionReplay();
   });
 
-  it("retries a transient 503 response", async () => {
+  it("backs off transient 503 retries using Retry-After or the default delay", async () => {
     const { fetchMock } = installBrowser("https://app.agent-native.com/inbox");
     fetchMock
+      .mockResolvedValueOnce(
+        new Response("service unavailable", {
+          status: 503,
+          headers: { "Retry-After": "60" },
+        }),
+      )
       .mockResolvedValueOnce(
         new Response("service unavailable", { status: 503 }),
       )
       .mockResolvedValue(new Response("{}"));
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const nowMs = Date.now();
+    const now = vi.spyOn(Date, "now").mockReturnValue(nowMs);
     let recordOptions: any;
     recordMock.mockImplementation((options) => {
       recordOptions = options;
@@ -4426,7 +4434,24 @@ describe("session replay", () => {
       expect.any(Error),
     );
     await flushSessionReplay("retry");
+    now.mockReturnValue(nowMs + 59_999);
+    await flushSessionReplay("retry");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    now.mockReturnValue(nowMs + 60_000);
+    await flushSessionReplay("retry");
     await waitForAssertion(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    await tick();
+    await flushSessionReplay("retry");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    now.mockReturnValue(nowMs + 119_999);
+    await flushSessionReplay("retry");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    now.mockReturnValue(nowMs + 120_000);
+    await flushSessionReplay("retry");
+    await waitForAssertion(() => expect(fetchMock).toHaveBeenCalledTimes(3));
     const [, lastInit] = fetchMock.mock.calls[
       fetchMock.mock.calls.length - 1
     ] as [string, RequestInit];

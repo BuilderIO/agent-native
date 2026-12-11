@@ -32,6 +32,7 @@ import {
 } from "./session-replay-privacy.js";
 import {
   decideReplayQuotaResponse,
+  MAX_REPLAY_QUOTA_PAUSE_MS,
   parseRetryAfterSeconds,
 } from "./session-replay-quota.js";
 import { scrubUrl } from "./url-scrub.js";
@@ -112,6 +113,7 @@ interface SessionReplayState {
   retryBatches: QueuedReplayEvent[][];
   transientClientErrorFailures: number;
   quotaPause: { publicKey: string; untilMs: number } | null;
+  serverRetryPause: { publicKey: string; untilMs: number } | null;
   flushTimer: number | null;
   maxDurationTimer: number | null;
   flushing: boolean;
@@ -430,6 +432,7 @@ function getState(): SessionReplayState {
       retryBatches: [],
       transientClientErrorFailures: 0,
       quotaPause: null,
+      serverRetryPause: null,
       flushTimer: null,
       maxDurationTimer: null,
       flushing: false,
@@ -462,6 +465,7 @@ function getState(): SessionReplayState {
   const state = g[SESSION_REPLAY_STATE_KEY]!;
   state.resourceNodes ??= new Map();
   state.transientClientErrorFailures ??= 0;
+  state.serverRetryPause ??= null;
   state.restoreIframeBridge ??= null;
   state.pendingFlushReason ??= null;
   state.pendingFlushWaiters ??= [];
@@ -1707,6 +1711,7 @@ function isDefinitiveReplayUploadClientError(status: number): boolean {
 }
 
 const MAX_TRANSIENT_REPLAY_CLIENT_FAILURES = 3;
+const DEFAULT_TRANSIENT_REPLAY_RETRY_AFTER_SECONDS = 60;
 const REPLAY_UPLOAD_TIMEOUT_MS = 15_000;
 
 // Uploads in flight, so a consent reject can abort them.
@@ -1755,6 +1760,14 @@ function replayUploadsParked(
   state: SessionReplayState,
   nowMs: number,
 ): boolean {
+  const serverRetryPause = state.serverRetryPause;
+  if (
+    serverRetryPause &&
+    state.options?.publicKey === serverRetryPause.publicKey
+  ) {
+    if (nowMs < serverRetryPause.untilMs) return true;
+    state.serverRetryPause = null;
+  }
   const pause = state.quotaPause;
   if (!pause) return false;
   if (state.options?.publicKey !== pause.publicKey) return false;
@@ -2318,6 +2331,20 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
         rejectedStatus === 429 && error instanceof ReplayUploadHttpError
           ? decideReplayQuotaResponse(error.retryAfterSeconds, Date.now())
           : null;
+      if (rejectedStatus === 503 && error instanceof ReplayUploadHttpError) {
+        const retryAfterMs = Math.min(
+          Math.max(
+            1,
+            error.retryAfterSeconds ??
+              DEFAULT_TRANSIENT_REPLAY_RETRY_AFTER_SECONDS,
+          ) * 1000,
+          MAX_REPLAY_QUOTA_PAUSE_MS,
+        );
+        state.serverRetryPause = {
+          publicKey: payload.publicKey,
+          untilMs: Date.now() + retryAfterMs,
+        };
+      }
       if (rejectedStatus === 429 && error instanceof ReplayUploadHttpError) {
         quotaRetryAfterSeconds = error.retryAfterSeconds;
       }
