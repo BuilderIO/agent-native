@@ -232,7 +232,7 @@ export function DashboardPanelChart({
               yKeys={yKeys}
               colors={seriesColors}
               yFormatter={yFormatter}
-              stacked={isStackedConfig(panel.config)}
+              stacked={isStackedConfig(panel.config, chartType)}
               panel={panel}
               onDatumClick={onDatumClick}
             />,
@@ -247,7 +247,7 @@ export function DashboardPanelChart({
             yKeys={yKeys}
             colors={seriesColors}
             yFormatter={yFormatter}
-            stacked={isStackedConfig(panel.config)}
+            stacked={isStackedConfig(panel.config, chartType)}
             panel={panel}
             onDatumClick={onDatumClick}
           />,
@@ -307,7 +307,7 @@ export function DashboardPanelChart({
             colors={seriesColors}
             yFormatter={yFormatter}
             chartType={chartType}
-            stacked={isStackedConfig(panel.config)}
+            stacked={isStackedConfig(panel.config, chartType)}
             panel={panel}
             onDatumClick={onDatumClick}
             todayKey={asOfDate ? sqlChartLocalDateKey(asOfDate) : undefined}

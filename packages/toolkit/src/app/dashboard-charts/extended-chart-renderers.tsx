@@ -29,6 +29,7 @@ import type {
   SkippedRows,
   WaterfallStep,
 } from "../../dashboard/extended-charts.js";
+import { percentStackApplies } from "../../dashboard/panel-render-contract.js";
 import type {
   ChartValueFormatter,
   ExtendedChartType,
@@ -55,6 +56,7 @@ import {
   useChartXValue,
   useSeriesVisibility,
   Y_AXIS_BASE_PROPS,
+  type ChartDatum,
   type DatumClickHandler,
 } from "./panel-chart.js";
 
@@ -211,7 +213,7 @@ export function HorizontalBarRenderer({
   panel: SqlPanel;
   onDatumClick?: DatumClickHandler | undefined;
 }) {
-  const percent = panel.config?.stackMode === "percent";
+  const percent = percentStackApplies("bar", panel.config, rows, yKeys);
   const brush = panel.config?.brush === true;
   const brushWindow = useBrushWindow(rows, brush);
   const xValue = useChartXValue(xKey);
@@ -655,15 +657,58 @@ function RadialBarRenderer({
 interface ColoredNode {
   [key: string]: unknown;
   name: string;
+  isNull?: true;
   value: number;
   fill: string;
   children?: ColoredNode[];
+}
+
+function hierarchyDatum(node: {
+  name?: unknown;
+  value?: unknown;
+  isNull?: unknown;
+}): ChartDatum {
+  return node.isNull === true
+    ? { x: "", xIsNull: true, value: node.value }
+    : { x: stringifyValue(node.name), value: node.value };
+}
+
+/** The keyboard list for a one-level hierarchy, whose nodes are its rows. */
+function useHierarchyDrilldown(
+  nodes: HierarchyNode[],
+  nodeName: (node: HierarchyNode) => string,
+  valueFormatter: (value: number) => string,
+) {
+  return useCallback(
+    (offset: number, limit: number) => ({
+      total: nodes.length,
+      items: nodes.slice(offset, offset + limit).map((node) => ({
+        datum: hierarchyDatum(node),
+        label: nodeName(node),
+        valueLabel: valueFormatter(node.value),
+      })),
+    }),
+    [nodes, nodeName, valueFormatter],
+  );
+}
+
+/** A node's display name: a null category reads as "No value", not blank. */
+function useHierarchyNodeName(panel: SqlPanel) {
+  const t = useT();
+  const seriesName = useSeriesName(panel);
+  const noValue = t("sqlDashboard.noXValue");
+  return useCallback(
+    (node: { name: string; isNull?: true }) =>
+      node.isNull ? noValue : seriesName(node.name),
+    [noValue, seriesName],
+  );
 }
 
 /** Top-level nodes take the palette; their descendants fade by depth. */
 function colorHierarchy(
   nodes: HierarchyNode[],
   colors: string[],
+  nodeName: (node: HierarchyNode) => string,
   inherited?: string,
   depth = 0,
 ): ColoredNode[] {
@@ -674,12 +719,19 @@ function colorHierarchy(
         ? base
         : `color-mix(in srgb, ${base} ${Math.max(40, 100 - depth * 20)}%, hsl(var(--card)))`;
     return {
-      name: node.name,
+      name: nodeName(node),
       value: node.value,
       fill,
+      ...(node.isNull ? { isNull: true as const } : {}),
       ...(node.children
         ? {
-            children: colorHierarchy(node.children, colors, base, depth + 1),
+            children: colorHierarchy(
+              node.children,
+              colors,
+              nodeName,
+              base,
+              depth + 1,
+            ),
           }
         : {}),
     };
@@ -745,10 +797,15 @@ function TreemapRenderer({
   onDatumClick,
 }: ExtendedChartRendererProps & { nodes: HierarchyNode[] }) {
   const seriesName = useSeriesName(panel);
+  const nodeName = useHierarchyNodeName(panel);
   const valueFormatter = useValueFormatter(panel.config?.yFormatter);
-  const data = useMemo(() => colorHierarchy(nodes, colors), [nodes, colors]);
+  const data = useMemo(
+    () => colorHierarchy(nodes, colors, nodeName),
+    [nodes, colors, nodeName],
+  );
   const legendKeys = useMemo(() => nodes.map((node) => node.name), [nodes]);
   const nested = nodes.some((node) => node.children?.length);
+  const drilldownItems = useHierarchyDrilldown(nodes, nodeName, valueFormatter);
 
   return (
     <ChartFrame
@@ -756,6 +813,8 @@ function TreemapRenderer({
       legendKeys={legendKeys}
       colors={colors}
       showCustomLegend={nested && shouldShowLegend(panel, nodes.length)}
+      drilldownItems={onDatumClick ? drilldownItems : undefined}
+      onDatumClick={onDatumClick}
     >
       <ChartResponsiveContainer>
         <Treemap
@@ -768,11 +827,11 @@ function TreemapRenderer({
           {...(onDatumClick
             ? {
                 style: { cursor: "pointer" },
-                onClick: (node: { name?: unknown; value?: unknown }) =>
-                  onDatumClick({
-                    x: stringifyValue(node.name),
-                    value: node.value,
-                  }),
+                onClick: (node: {
+                  name?: unknown;
+                  value?: unknown;
+                  isNull?: unknown;
+                }) => onDatumClick(hierarchyDatum(node)),
               }
             : {})}
         >
@@ -798,17 +857,19 @@ function SunburstRenderer({
   onDatumClick,
 }: ExtendedChartRendererProps & { nodes: HierarchyNode[] }) {
   const seriesName = useSeriesName(panel);
+  const nodeName = useHierarchyNodeName(panel);
   const valueFormatter = useValueFormatter(panel.config?.yFormatter);
   const data = useMemo(
     () => ({
       name: "",
       value: nodes.reduce((sum, node) => sum + node.value, 0),
       fill: "transparent",
-      children: colorHierarchy(nodes, colors),
+      children: colorHierarchy(nodes, colors, nodeName),
     }),
-    [nodes, colors],
+    [nodes, colors, nodeName],
   );
   const legendKeys = useMemo(() => nodes.map((node) => node.name), [nodes]);
+  const drilldownItems = useHierarchyDrilldown(nodes, nodeName, valueFormatter);
 
   return (
     <ChartFrame
@@ -816,6 +877,8 @@ function SunburstRenderer({
       legendKeys={legendKeys}
       colors={colors}
       showCustomLegend={shouldShowLegend(panel, nodes.length)}
+      drilldownItems={onDatumClick ? drilldownItems : undefined}
+      onDatumClick={onDatumClick}
     >
       <ChartResponsiveContainer>
         <SunburstChart
@@ -832,11 +895,11 @@ function SunburstRenderer({
           {...(onDatumClick
             ? {
                 style: { cursor: "pointer" },
-                onClick: (node: { name?: unknown; value?: unknown }) =>
-                  onDatumClick({
-                    x: stringifyValue(node.name),
-                    value: node.value,
-                  }),
+                onClick: (node: {
+                  name?: unknown;
+                  value?: unknown;
+                  isNull?: unknown;
+                }) => onDatumClick(hierarchyDatum(node)),
               }
             : {})}
         >

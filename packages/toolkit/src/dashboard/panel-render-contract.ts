@@ -11,6 +11,7 @@ import {
   buildExtendedChartData,
   describeSkippedRows,
   isExtendedChartEmpty,
+  toNumber,
   type ExtendedChartData,
 } from "./extended-charts.js";
 import {
@@ -983,9 +984,37 @@ export function limitChartRows<T extends Record<string, unknown>>(
 
 const STACKABLE_CHART_TYPES: readonly string[] = ["bar", "area"];
 
-/** `stacked: true` or `stackMode: "percent"`; a percent stack is a stack. */
-export function isStackedConfig(config: SqlPanelConfig | undefined): boolean {
-  return config?.stacked === true || config?.stackMode === "percent";
+/**
+ * `stacked: true`, or `stackMode: "percent"` on a bar or area chart: a percent
+ * stack is a stack, and no other chart type reads stackMode.
+ */
+export function isStackedConfig(
+  config: SqlPanelConfig | undefined,
+  chartType: string,
+): boolean {
+  const type = LEGACY_CHART_TYPE_ALIASES[chartType] ?? chartType;
+  return (
+    config?.stacked === true ||
+    (config?.stackMode === "percent" && STACKABLE_CHART_TYPES.includes(type))
+  );
+}
+
+/**
+ * Whether a bar or area chart draws its stack as shares of 100%. A negative
+ * value has no share of a 0–100% axis, so those rows draw as a normal stack.
+ */
+export function percentStackApplies(
+  chartType: string,
+  config: SqlPanelConfig | undefined,
+  rows: Record<string, unknown>[],
+  yKeys: string[],
+): boolean {
+  const type = LEGACY_CHART_TYPE_ALIASES[chartType] ?? chartType;
+  return (
+    config?.stackMode === "percent" &&
+    STACKABLE_CHART_TYPES.includes(type) &&
+    !rows.some((row) => yKeys.some((key) => (toNumber(row[key]) ?? 0) < 0))
+  );
 }
 
 // "Other" and "unknown" buckets go on top of a stack, whatever their size.
@@ -1098,7 +1127,7 @@ export function orderPanelSeries(
   const chartType =
     LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType;
   if (
-    !isStackedConfig(config) ||
+    !isStackedConfig(config, chartType) ||
     !STACKABLE_CHART_TYPES.includes(chartType) ||
     rest.length < 2
   ) {
@@ -1236,7 +1265,10 @@ export function planPanelRender(
     noRows ||
     (funnel !== null && funnel.items.length === 0) ||
     (heatmap !== null && !heatmap.valueKey) ||
-    (extended !== null && isExtendedChartEmpty(extended));
+    (extended !== null && isExtendedChartEmpty(extended)) ||
+    // Radar and radial-bar draw their rows as they are: no number, nothing drawn.
+    ((panel.chartType === "radar" || panel.chartType === "radial-bar") &&
+      !rows.some((row) => yKeys.some((key) => toNumber(row[key]) !== null)));
 
   // No raw rows means no columns to bind against: unknown, not missing.
   const missingKeys =
@@ -1250,6 +1282,20 @@ export function planPanelRender(
   const ignoredConfig = noRows
     ? []
     : collectIgnoredConfig(panel, yKeys, pivoted?.seriesKeys, missingKeys);
+  const stackType =
+    LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType;
+  if (
+    !noRows &&
+    config?.stackMode === "percent" &&
+    STACKABLE_CHART_TYPES.includes(stackType) &&
+    !percentStackApplies(panel.chartType, config, rows, yKeys)
+  ) {
+    ignoredConfig.push({
+      key: "stackMode",
+      reason:
+        'a negative value has no share of 100%, so stackMode "percent" draws as a normal stack.',
+    });
+  }
   // A missing outcome column is already in missingKeys.
   const outcomeProblems =
     funnel?.outcomes && funnel.outcomes.missingColumns.length === 0

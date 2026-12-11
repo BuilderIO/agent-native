@@ -1137,7 +1137,9 @@ async function renderChartBlock(args: {
       height: CHART_HEIGHT,
       events: input.events,
       bands: input.bands,
-      ...(isStackedConfig(panel.config) ? { stacked: true } : {}),
+      ...(isStackedConfig(panel.config, panel.chartType)
+        ? { stacked: true }
+        : {}),
     });
     const png = await rasterizeChartPng(svg, CHART_WIDTH * CHART_RASTER_SCALE);
     const slug =

@@ -87,10 +87,10 @@ describe("buildScatterData", () => {
     ]);
   });
 
-  it("types a column by its first value, not its first row", () => {
+  it("types a column by its first value, past any leading nulls", () => {
     const data = buildScatterData(
       [
-        { spend: null, revenue: 12 },
+        ...Array.from({ length: 25 }, () => ({ spend: null, revenue: 12 })),
         { spend: 10, revenue: 40 },
         { spend: 20, revenue: 90 },
       ],
@@ -98,11 +98,35 @@ describe("buildScatterData", () => {
     );
     if (data.kind !== "scatter") throw new Error("expected scatter data");
     expect([data.xKey, data.yKey]).toEqual(["spend", "revenue"]);
-    expect(data.skipped).toEqual([{ reason: "non-numeric-point", count: 1 }]);
+    expect(data.skipped).toEqual([{ reason: "non-numeric-point", count: 25 }]);
   });
 });
 
 describe("buildHierarchyData", () => {
+  it("keeps a null category apart from an empty one, and says why rows drop", () => {
+    const data = buildHierarchyData(
+      [
+        { region: null, revenue: 4 },
+        { region: "", revenue: 3 },
+        { region: "EU", revenue: "n/a" },
+        { region: "EU", revenue: 0 },
+      ],
+      { pathKeys: ["region"], yKey: "revenue" },
+      "region",
+    );
+    if (data.kind !== "hierarchy") throw new Error("expected hierarchy data");
+    expect(data.nodes).toEqual([
+      { name: "", isNull: true, value: 4 },
+      { name: "", value: 3 },
+    ]);
+    expect(data.skipped).toEqual(
+      expect.arrayContaining([
+        { reason: "non-numeric-value", count: 1 },
+        { reason: "non-positive-value", count: 1 },
+      ]),
+    );
+  });
+
   it("nests by pathKeys and sums every level", () => {
     const data = buildHierarchyData(
       [

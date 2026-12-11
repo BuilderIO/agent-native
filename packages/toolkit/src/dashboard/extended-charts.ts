@@ -40,6 +40,8 @@ export interface ScatterData {
 
 export interface HierarchyNode {
   name: string;
+  /** The category was SQL null, which `name` alone can't tell from ''. */
+  isNull?: true;
   value: number;
   children?: HierarchyNode[];
 }
@@ -90,13 +92,24 @@ export type ExtendedChartData = (
   skipped: SkippedRows[];
 };
 
-function toNumber(value: unknown): number | null {
+export function toNumber(value: unknown): number | null {
   if (typeof value === "number") return Number.isFinite(value) ? value : null;
   if (typeof value === "string" && value.trim() !== "") {
     const parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : null;
   }
   return null;
+}
+
+/** Why a size value can't be drawn: text that isn't a number, or a missing or non-positive one. */
+function sizeProblem(
+  value: unknown,
+): "non-numeric-value" | "non-positive-value" | null {
+  const number = toNumber(value);
+  if (number !== null) return number > 0 ? null : "non-positive-value";
+  return value == null || value === ""
+    ? "non-positive-value"
+    : "non-numeric-value";
 }
 
 function label(value: unknown): string {
@@ -109,14 +122,16 @@ function columns(rows: Record<string, unknown>[]): string[] {
   return first ? Object.keys(first) : [];
 }
 
-const TYPE_SAMPLE_ROWS = 20;
-
-/** A column's first non-blank value, so a leading null doesn't decide its type. */
+/**
+ * A column's first non-blank value, so leading nulls (a result sorted with
+ * nulls first) don't decide its type. Rows are already point-limited.
+ */
 function sampleValue(rows: Record<string, unknown>[], key: string): unknown {
-  return rows
-    .slice(0, TYPE_SAMPLE_ROWS)
-    .map((row) => row[key])
-    .find((value) => value != null && value !== "");
+  for (const row of rows) {
+    const value = row[key];
+    if (value != null && value !== "") return value;
+  }
+  return undefined;
 }
 
 function numericColumns(rows: Record<string, unknown>[]): string[] {
@@ -169,7 +184,7 @@ export function buildScatterData(
   config: SqlPanelConfig | undefined,
 ): ExtendedChartData {
   const dateColumns = columns(rows).filter((key) =>
-    isDateAxis(rows.slice(0, TYPE_SAMPLE_ROWS).map((row) => row[key])),
+    isDateAxis(rows.map((row) => row[key])),
   );
   // `20260101` parses as a number too; a date column is never a measure.
   const measures = numericColumns(rows).filter(
@@ -248,21 +263,26 @@ export function buildHierarchyData(
   const valueKey = configuredValueKey(rows, config, pathKeys);
 
   const root: HierarchyNode = { name: "", value: 0, children: [] };
-  let nonPositive = 0;
+  const counts: Partial<Record<SkippedRows["reason"], number>> = {};
   for (const row of rows) {
+    const problem = sizeProblem(row[valueKey]);
     const value = toNumber(row[valueKey]);
-    if (value === null || value <= 0) {
-      nonPositive += 1;
+    if (problem || value === null) {
+      const reason = problem ?? "non-numeric-value";
+      counts[reason] = (counts[reason] ?? 0) + 1;
       continue;
     }
     let node = root;
     node.value += value;
     for (const key of pathKeys) {
+      const isNull = row[key] == null;
       const name = label(row[key]);
       node.children ??= [];
-      let child = node.children.find((item) => item.name === name);
+      let child = node.children.find(
+        (item) => item.name === name && (item.isNull === true) === isNull,
+      );
       if (!child) {
-        child = { name, value: 0 };
+        child = isNull ? { name, isNull: true, value: 0 } : { name, value: 0 };
         node.children.push(child);
       }
       child.value += value;
@@ -275,7 +295,7 @@ export function buildHierarchyData(
     pathKeys,
     valueKey,
     nodes: root.children ?? [],
-    skipped: skippedList({ "non-positive-value": nonPositive }),
+    skipped: skippedList(counts),
   };
 }
 
@@ -328,9 +348,10 @@ export function buildSankeyData(
     { source: number; target: number; value: number; rows: number }
   >();
   for (const row of rows) {
+    const problem = sizeProblem(row[valueKey]);
     const value = toNumber(row[valueKey]);
-    if (value === null || value <= 0) {
-      skip("non-positive-value");
+    if (problem || value === null) {
+      skip(problem ?? "non-numeric-value");
       continue;
     }
     const sourceName = label(row[sourceKey]).trim();

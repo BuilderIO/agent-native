@@ -749,7 +749,7 @@ function SqlChartContent({
           yKeys={yKeys}
           colors={seriesColors}
           yFormatter={yFormatter}
-          stacked={isStackedConfig(panel.config)}
+          stacked={isStackedConfig(panel.config, chartType)}
           panel={panel}
           onDatumClick={onDatumClick}
         />,
@@ -766,7 +766,7 @@ function SqlChartContent({
           yKeys={yKeys}
           colors={seriesColors}
           yFormatter={yFormatter}
-          stacked={isStackedConfig(panel.config)}
+          stacked={isStackedConfig(panel.config, chartType)}
           panel={panel}
           onDatumClick={onDatumClick}
         />,
@@ -832,7 +832,7 @@ function SqlChartContent({
         colors={seriesColors}
         yFormatter={yFormatter}
         chartType={chartType}
-        stacked={isStackedConfig(panel.config)}
+        stacked={isStackedConfig(panel.config, chartType)}
         panel={panel}
         onDatumClick={onDatumClick}
       />,

@@ -6,9 +6,11 @@ import {
   duplicatePanelIds,
   editDistance,
   isNumericLikeValue,
+  isStackedConfig,
   limitChartRows,
   missingKeysFromColumns,
   orderPanelSeries,
+  percentStackApplies,
   planPanelRender,
   resolveSeriesColors,
   stableStringify,
@@ -1513,6 +1515,39 @@ describe("chart types beyond line, bar and pie", () => {
         ({ key }) => key,
       ),
     ).toEqual(expect.arrayContaining(["rightYKeys", "errorKeys"]));
+  });
+
+  it("draws a percent stack with a negative value as a normal stack, and says so", () => {
+    const rows = [
+      { day: "2026-09-01", gain: 4, loss: -2 },
+      { day: "2026-09-02", gain: 5, loss: 1 },
+    ];
+    const config = { stackMode: "percent" as const };
+    expect(percentStackApplies("bar", config, rows, ["gain", "loss"])).toBe(
+      false,
+    );
+    expect(isStackedConfig(config, "bar")).toBe(true);
+    expect(
+      planPanelRender(rows, { chartType: "bar", config }).ignoredConfig,
+    ).toEqual([expect.objectContaining({ key: "stackMode" })]);
+  });
+
+  it("leaves a line chart unstacked whatever its stackMode", () => {
+    expect(isStackedConfig({ stackMode: "percent" }, "line")).toBe(false);
+    expect(percentStackApplies("line", { stackMode: "percent" }, [], [])).toBe(
+      false,
+    );
+  });
+
+  it("is empty when a radar has no number to draw", () => {
+    const plan = planPanelRender(
+      [
+        { axis: "Speed", score: "n/a" },
+        { axis: "Docs", score: null },
+      ],
+      { chartType: "radar", config: { xKey: "axis", yKeys: ["score"] } },
+    );
+    expect(plan).toMatchObject({ empty: true, renderedRowCount: 0 });
   });
 
   it("leaves the plan of an existing chart type unchanged", () => {

@@ -99,6 +99,7 @@ import {
 } from "../../dashboard/metric-comparison.js";
 import {
   isNumericLikeValue,
+  percentStackApplies,
   type ChartPointLimit,
   type HeatmapKeys,
 } from "../../dashboard/panel-render-contract.js";
@@ -421,13 +422,14 @@ function seriesCurve(panel: SqlPanel) {
   return SERIES_CURVES[panel.config?.curve ?? "smooth"];
 }
 
-function isPercentStack(panel: SqlPanel): boolean {
-  return panel.config?.stackMode === "percent";
+/** `stackMode: "percent"` on a chart that reads it, whatever its rows hold. */
+function requestsPercentStack(panel: SqlPanel): boolean {
+  return percentStackApplies(panel.chartType, panel.config, [], []);
 }
 
 /** A percent stack has one share axis, so it never splits series across two. */
 function valueAxisConfig(panel: SqlPanel): SqlPanelConfig | undefined {
-  if (!isPercentStack(panel) || !panel.config) return panel.config;
+  if (!requestsPercentStack(panel) || !panel.config) return panel.config;
   const config = { ...panel.config };
   delete config.rightYKeys;
   return config;
@@ -447,7 +449,7 @@ export function errorBar(panel: SqlPanel, key: string, direction?: "x" | "y") {
   const errorKey = panel.config?.errorKeys?.[key];
   if (typeof errorKey !== "string" || !errorKey) return null;
   // Error columns are in the series' units; a percent stack plots shares.
-  if (panel.config?.stackMode === "percent") return null;
+  if (requestsPercentStack(panel)) return null;
   return (
     <ErrorBar
       dataKey={errorKey}
@@ -3226,7 +3228,12 @@ export function BarRenderer({
   const chartMargin = useDataNoteChartMargin(dataNoteLayout.shaded);
   const xPadding = useEventMarkerAxisPadding(eventGroups, rows, xKey);
   const { hiddenKeys, toggleSeries, filterSeries } = useSeriesVisibility(yKeys);
-  const percent = isPercentStack(panel);
+  const percent = percentStackApplies(
+    panel.chartType,
+    panel.config,
+    rows,
+    yKeys,
+  );
   const brush = panel.config?.brush === true;
   const brushWindow = useBrushWindow(rows, brush);
   const drilldownSeriesKeys = useMemo(
@@ -3293,7 +3300,7 @@ export function BarRenderer({
             />
           ) : (
             <EvenlySpacedXAxis
-              rows={rows}
+              rows={brushWindow.visibleRows}
               dataKey={xValue}
               formatLabel={xLabelFormatter}
               padding={xPadding}
@@ -3629,7 +3636,9 @@ export function TimeSeriesRenderer({
   const dataNotes = usePanelDataNotes(panel);
   const { hiddenKeys, visibleKeys, toggleSeries, filterSeries } =
     useSeriesVisibility(yKeys);
-  const percent = chartType === "area" && isPercentStack(panel);
+  const percent =
+    chartType === "area" &&
+    percentStackApplies(chartType, panel.config, rows, yKeys);
   const curve = seriesCurve(panel);
   const brush = panel.config?.brush === true;
   const drilldownSeriesKeys = useMemo(
@@ -3714,7 +3723,7 @@ export function TimeSeriesRenderer({
           >
             {chartClick.locator}
             <EvenlySpacedXAxis
-              rows={chartRows}
+              rows={brushWindow.visibleRows}
               dataKey={xValue}
               formatLabel={xLabelFormatter}
               padding={xPadding}
@@ -3864,7 +3873,7 @@ export function TimeSeriesRenderer({
             </defs>
           )}
           <EvenlySpacedXAxis
-            rows={chartRows}
+            rows={brushWindow.visibleRows}
             dataKey={xValue}
             formatLabel={xLabelFormatter}
             padding={xPadding}
