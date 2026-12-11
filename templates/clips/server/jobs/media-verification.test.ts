@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mockExecute = vi.hoisted(() => vi.fn());
 const mockFinalizeRun = vi.hoisted(() => vi.fn());
 const mockReadAppState = vi.hoisted(() => vi.fn());
+const mockAppStateCompareAndSet = vi.hoisted(() => vi.fn());
+const mockAppStateGet = vi.hoisted(() => vi.fn());
 const mockCompareAndSetManyAppState = vi.hoisted(() => vi.fn());
 const mockRunWithRequestContext = vi.hoisted(() =>
   vi.fn((_context: unknown, fn: () => unknown) => fn()),
@@ -27,6 +29,9 @@ vi.mock("@agent-native/core/db", () => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateCompareAndSet: (...args: unknown[]) =>
+    mockAppStateCompareAndSet(...args),
+  appStateGet: (...args: unknown[]) => mockAppStateGet(...args),
   appStateSessionIdForUser: (email: string, orgId?: string | null) =>
     `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   readAppState: (...args: unknown[]) => mockReadAppState(...args),
@@ -122,6 +127,8 @@ describe("media verification recovery sweep", () => {
     vi.clearAllMocks();
     mockFinalizeRun.mockResolvedValue({ status: "processing" });
     mockReadAppState.mockResolvedValue(null);
+    mockAppStateCompareAndSet.mockResolvedValue(true);
+    mockAppStateGet.mockResolvedValue(null);
     mockCompareAndSetManyAppState.mockResolvedValue(true);
     mockOwnerEmailMatches.mockReturnValue("owner-match");
     mockRecordingRows.rows = [
@@ -163,7 +170,39 @@ describe("media verification recovery sweep", () => {
     });
   });
 
+  it("moves a verified legacy marker into the recording's persisted organization", async () => {
+    const markerValue = marker();
+    mockExecute.mockResolvedValue({
+      rows: [
+        {
+          session_id: "owner@example.com",
+          key: "recording-media-verification-rec-1",
+          value: markerValue,
+        },
+      ],
+    });
+
+    await runMediaVerificationSweepOnce();
+
+    expect(mockAppStateCompareAndSet).toHaveBeenNthCalledWith(
+      1,
+      "scope:org-1:owner@example.com",
+      "recording-media-verification-rec-1",
+      null,
+      JSON.parse(markerValue),
+    );
+    expect(mockAppStateCompareAndSet).toHaveBeenNthCalledWith(
+      2,
+      "owner@example.com",
+      "recording-media-verification-rec-1",
+      JSON.parse(markerValue),
+      null,
+    );
+    expect(mockFinalizeRun).not.toHaveBeenCalled();
+  });
+
   it("does not invoke recovery when the session does not own the recording", async () => {
+    const legacyMarkerValue = marker();
     mockExecute.mockResolvedValue({
       rows: [
         {
@@ -181,7 +220,7 @@ describe("media verification recovery sweep", () => {
         {
           session_id: "owner@example.com",
           key: "recording-media-verification-rec-1",
-          value: marker(),
+          value: legacyMarkerValue,
         },
       ],
     });
@@ -189,6 +228,21 @@ describe("media verification recovery sweep", () => {
     await runMediaVerificationSweepOnce();
 
     expect(mockFinalizeRun).not.toHaveBeenCalled();
+    expect(mockAppStateCompareAndSet).toHaveBeenCalledTimes(2);
+    expect(mockAppStateCompareAndSet).toHaveBeenNthCalledWith(
+      1,
+      "scope:org-1:owner@example.com",
+      "recording-media-verification-rec-1",
+      null,
+      JSON.parse(legacyMarkerValue),
+    );
+    expect(mockAppStateCompareAndSet).toHaveBeenNthCalledWith(
+      2,
+      "owner@example.com",
+      "recording-media-verification-rec-1",
+      JSON.parse(legacyMarkerValue),
+      null,
+    );
   });
 
   it("leaves a newly dispatched verification alone", async () => {

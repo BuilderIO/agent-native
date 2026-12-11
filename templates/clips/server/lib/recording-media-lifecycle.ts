@@ -386,7 +386,7 @@ export async function captureRecordingMediaCleanup(
   await tx.insert(schema.recordingMediaCleanups).values({
     id: recording.id,
     ownerEmail,
-    orgId: recording.orgId ?? recording.organizationId,
+    orgId: recording.orgId,
     storageMode: recording.storageMode,
     allowanceUserId: allowance?.userId,
     manifest: sealCleanupPayload(manifest),

@@ -1,4 +1,6 @@
 import {
+  appStateCompareAndSet,
+  appStateGet,
   appStateSessionIdForUser,
   compareAndSetManyAppState,
   readAppState,
@@ -86,15 +88,11 @@ export async function runMediaVerificationSweepOnce(): Promise<void> {
           ),
         )
         .limit(1);
-      // The marker must sit in exactly the owner+org session of the recording's
-      // persisted org; another org's marker is never ours to dispatch.
-      if (
-        !recording ||
-        sessionId !==
-          appStateSessionIdForUser(recording.ownerEmail, recording.orgId)
-      ) {
-        continue;
-      }
+      if (!recording) continue;
+      const recordingSessionId = appStateSessionIdForUser(
+        recording.ownerEmail,
+        recording.orgId,
+      );
       const uploadAttemptId = recording.uploadAttemptId ?? null;
       const uploadGenerationId = recording.uploadGenerationId ?? null;
       const hasAttemptIdentity = marker.uploadAttemptId !== undefined;
@@ -108,6 +106,37 @@ export async function runMediaVerificationSweepOnce(): Promise<void> {
             uploadGenerationId,
           ))
       ) {
+        continue;
+      }
+      if (sessionId !== recordingSessionId) {
+        if (sessionId.toLowerCase() === recording.ownerEmail.toLowerCase()) {
+          const markerValue = marker as unknown as Record<string, unknown>;
+          if (
+            await appStateCompareAndSet(
+              recordingSessionId,
+              key,
+              null,
+              markerValue,
+            )
+          ) {
+            await appStateCompareAndSet(sessionId, key, markerValue, null);
+          } else {
+            const current = parseMediaVerificationMarker(
+              await appStateGet(recordingSessionId, key),
+            );
+            if (
+              current &&
+              current.recordingId === recordingId &&
+              mediaVerificationMarkerMatchesUpload(
+                current,
+                uploadAttemptId,
+                uploadGenerationId,
+              )
+            ) {
+              await appStateCompareAndSet(sessionId, key, markerValue, null);
+            }
+          }
+        }
         continue;
       }
 

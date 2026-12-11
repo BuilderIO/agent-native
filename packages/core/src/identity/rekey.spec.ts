@@ -797,7 +797,7 @@ describe("rekeyIdentity", () => {
       await seed(pg);
       for (const orgId of ["org-1", "org-2", null]) {
         await pg
-          .prepare("INSERT INTO application_state VALUES (?, 'navigation', '{}', 0)")
+          .prepare("INSERT INTO application_state VALUES (?, 'navigation', '{}')")
           .run(scopeAppStateSessionId("old@example.test", orgId));
       }
       const calls: Array<{ sql: string; args: unknown[] }> = [];

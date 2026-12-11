@@ -575,6 +575,15 @@ describe("offboardMember", () => {
       INSERT INTO chat_thread_shares VALUES ('share-1', 'user', 'old@example.test');
       INSERT INTO oauth_tokens VALUES ('github', 'account-1', 'user:old@example.test');
     `);
+    for (const sessionId of [
+      scopeAppStateSessionId("old@example.test", "org-1"),
+      scopeAppStateSessionId("old@example.test", "org-2"),
+      scopeAppStateSessionId("old@example.test", null),
+    ]) {
+      await pglite
+        .prepare("INSERT INTO application_state VALUES (?, 'navigation', '{}')")
+        .run(sessionId);
+    }
 
     const result = await offboardMember(dbExec(pglite), "old@example.test", {
       transferTo: "new@example.test",
@@ -582,6 +591,11 @@ describe("offboardMember", () => {
     });
 
     expect(result.transferredRows).toBe(1);
+    expect(
+      await pglite
+        .prepare("SELECT COUNT(*)::int AS count FROM application_state")
+        .get(),
+    ).toEqual({ count: 0 });
     expect(
       await pglite
         .prepare("SELECT owner_email FROM workspace_connections")

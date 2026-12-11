@@ -1195,6 +1195,24 @@ describe("staged dataset organization isolation on Postgres", () => {
     expect(await storedRows("legacy_calls")).toEqual([SEED_ROW]);
   });
 
+  it("removes expired legacy rows during a scoped write", async () => {
+    await seed(
+      "expired_legacy",
+      ADA,
+      MB,
+      Date.now() - STAGED_DATASET_MAX_AGE_MS - DAY,
+      { orgScope: STAGED_DATASET_LEGACY_SCOPE },
+    );
+
+    await stageIn(ORG_A, "fresh", [{ value: 1 }]);
+
+    expect(await storedRows("expired_legacy")).toEqual([]);
+    const { rows } = await pglite.query(
+      "SELECT COUNT(*)::int AS count FROM staged_datasets WHERE id = 'expired_legacy'",
+    );
+    expect(rows).toEqual([{ count: 0 }]);
+  });
+
   it("refuses organization ids that collide with the reserved scope sentinels", async () => {
     for (const orgId of [
       STAGED_DATASET_LEGACY_SCOPE,

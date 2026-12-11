@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Export `appStateSessionIdForUser(email, orgId)` from `@agent-native/core/application-state` so templates can derive the org-scoped per-user application-state session id.
+Scope per-user application state and staged provider data by organization, and export `appStateSessionIdForUser(email, orgId)` for template state access.

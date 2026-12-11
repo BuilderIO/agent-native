@@ -350,7 +350,7 @@ export async function requireUploadTicketOwnerForToken(
   const [recording] = await getDb()
     .select({
       status: schema.recordings.status,
-      organizationId: schema.recordings.organizationId,
+      orgId: schema.recordings.orgId,
     })
     .from(schema.recordings)
     .where(
@@ -378,7 +378,7 @@ export async function requireUploadTicketOwnerForToken(
   return {
     recordingId,
     ownerEmail: verified.ownerEmail,
-    orgId: recording.organizationId,
+    orgId: recording.orgId ?? undefined,
     ...(typeof verified.ticket.authUserId === "string"
       ? { authUserId: verified.ticket.authUserId }
       : {}),

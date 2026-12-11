@@ -1025,12 +1025,12 @@
       "checksum": null
     },
     {
-      "name": "org-scope-indexes",
+      "name": "org-scope-column",
       "checksum": null
     },
     {
-      "name": "org-scope-backfill-legacy",
-      "checksum": "a62c03a082470887"
+      "name": "org-scope-indexes",
+      "checksum": null
     }
   ],
   "provider_quota_cooldowns": [
@@ -1245,12 +1245,12 @@
       "checksum": null
     },
     {
-      "name": "org-scope-indexes",
+      "name": "org-scope-column",
       "checksum": null
     },
     {
-      "name": "org-scope-backfill-legacy",
-      "checksum": "7712219c8c286d84"
+      "name": "org-scope-indexes",
+      "checksum": null
     }
   ],
   "staged_uploads": [

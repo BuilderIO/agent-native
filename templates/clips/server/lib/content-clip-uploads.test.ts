@@ -148,6 +148,7 @@ vi.mock("../../actions/create-recording.js", () => ({
       await state.db.insert(schema.recordings).values({
         id: required(args.id, "a recording id"),
         organizationId: required(context?.orgId, "an org"),
+        orgId: required(context?.orgId, "an org"),
         ownerEmail: required(context?.userEmail, "an owner"),
         visibility: args.visibility,
         title: args.title,

@@ -914,7 +914,7 @@ async function giveUp(
 ): Promise<Response> {
   const [recording = null] = await getDb()
     .select({
-      organizationId: schema.recordings.organizationId,
+      orgId: schema.recordings.orgId,
       uploadAttemptId: schema.recordings.uploadAttemptId,
       uploadGenerationId: schema.recordings.uploadGenerationId,
     })
@@ -930,7 +930,7 @@ async function giveUp(
     runWithRequestContext(
       {
         userEmail: ownerEmail,
-        orgId: recording.organizationId,
+        orgId: recording.orgId ?? undefined,
         ...(authUserId === undefined ? {} : { authUserId }),
       },
       () => readUploadPhase(recordingId, ownerEmail),
@@ -941,7 +941,7 @@ async function giveUp(
   const result = (await handleAbortRecordingUpload(event, {
     recordingId,
     ownerEmail,
-    orgId: recording.organizationId,
+    orgId: recording.orgId ?? undefined,
     ...(authUserId === undefined ? {} : { authUserId }),
     onlyWhileUploading: true,
     body: {

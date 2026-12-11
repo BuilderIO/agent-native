@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
+  appStateCompareAndSet: vi.fn(),
+  appStateGet: vi.fn(),
   exportRun: vi.fn(),
   runWithRequestContext: vi.fn(),
   select: vi.fn(),
@@ -9,6 +11,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateCompareAndSet: mocks.appStateCompareAndSet,
+  appStateGet: mocks.appStateGet,
   appStateSessionIdForUser: (email: string, orgId?: string | null) =>
     `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   writeAppState: mocks.writeAppState,
@@ -73,6 +77,7 @@ describe("Brain export recovery sweep", () => {
     mocks.runWithRequestContext.mockImplementation(
       async (_context, callback: () => Promise<unknown>) => callback(),
     );
+    mocks.appStateCompareAndSet.mockResolvedValue(true);
   });
 
   it("bounds pending work and records an attempt when an item throws", async () => {
@@ -141,6 +146,46 @@ describe("Brain export recovery sweep", () => {
         reason: "brain-export-worker-failed",
         nextAttemptAt: expect.any(String),
       }),
+    );
+  });
+
+  it("moves a verified legacy marker into its owner's persisted organization", async () => {
+    const pending = {
+      recordingId: "recording-1",
+      status: "pending",
+      attempts: 0,
+      updatedAt: "2026-07-22T00:00:00.000Z",
+      nextAttemptAt: "2026-07-22T00:00:00.000Z",
+    };
+    mocks.execute.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({
+      rows: [
+        {
+          session_id: "person@example.com",
+          key: "clips-brain-export-recording-1",
+          value: JSON.stringify(pending),
+        },
+      ],
+    });
+    mocks.select.mockReturnValue(
+      queryResult([{ ownerEmail: "person@example.com", orgId: "org-example" }]),
+    );
+
+    await runBrainExportSweepOnce();
+
+    expect(mocks.exportRun).not.toHaveBeenCalled();
+    expect(mocks.appStateCompareAndSet).toHaveBeenNthCalledWith(
+      1,
+      "scope:org-example:person@example.com",
+      "clips-brain-export-recording-1",
+      null,
+      pending,
+    );
+    expect(mocks.appStateCompareAndSet).toHaveBeenNthCalledWith(
+      2,
+      "person@example.com",
+      "clips-brain-export-recording-1",
+      pending,
+      null,
     );
   });
 

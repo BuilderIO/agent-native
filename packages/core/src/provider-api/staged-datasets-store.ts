@@ -323,6 +323,16 @@ async function removeStaleStagedDatasets(
     sql: `DELETE FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at < ? AND id <> ?`,
     args: [appId, orgScope, staleBefore, writingId],
   });
+  await tx.execute({
+    sql: `DELETE FROM staged_dataset_rows WHERE dataset_id IN (
+      SELECT id FROM staged_datasets WHERE app_id = ? AND org_id = ? AND updated_at < ?
+    )`,
+    args: [appId, STAGED_DATASET_LEGACY_SCOPE, staleBefore],
+  });
+  await tx.execute({
+    sql: `DELETE FROM staged_datasets WHERE app_id = ? AND org_id = ? AND updated_at < ?`,
+    args: [appId, STAGED_DATASET_LEGACY_SCOPE, staleBefore],
+  });
 }
 
 async function backfillLegacyByteSizes(

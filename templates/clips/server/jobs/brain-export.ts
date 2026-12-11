@@ -1,4 +1,8 @@
-import { appStateSessionIdForUser } from "@agent-native/core/application-state";
+import {
+  appStateCompareAndSet,
+  appStateGet,
+  appStateSessionIdForUser,
+} from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, isNull } from "drizzle-orm";
@@ -20,6 +24,37 @@ const DISCOVERY_LIMIT = 20;
 const BACKFILL_DAYS = 7;
 let skippingLogged = false;
 let running = false;
+
+async function moveLegacyBrainExportState(
+  sourceSessionId: string,
+  targetSessionId: string,
+  key: string,
+  state: NonNullable<ReturnType<typeof parseBrainExportState>>,
+): Promise<void> {
+  const stateValue = state as unknown as Record<string, unknown>;
+  if (await appStateCompareAndSet(targetSessionId, key, null, stateValue)) {
+    await appStateCompareAndSet(sourceSessionId, key, stateValue, null);
+    return;
+  }
+  const current = parseBrainExportState(
+    await appStateGet(targetSessionId, key),
+  );
+  if (!current) return;
+  if (Date.parse(current.updatedAt) < Date.parse(state.updatedAt)) {
+    const currentValue = current as unknown as Record<string, unknown>;
+    if (
+      !(await appStateCompareAndSet(
+        targetSessionId,
+        key,
+        currentValue,
+        stateValue,
+      ))
+    ) {
+      return;
+    }
+  }
+  await appStateCompareAndSet(sourceSessionId, key, stateValue, null);
+}
 
 async function seedRecentBrainExports(): Promise<void> {
   const now = new Date();
@@ -128,11 +163,20 @@ export async function runBrainExportSweepOnce(): Promise<void> {
         .limit(1);
       // The state row must sit in the owner's session inside the recording's
       // persisted org; any other session is another org's state.
-      if (
-        !recording ||
-        row.session_id !==
-          appStateSessionIdForUser(recording.ownerEmail, recording.orgId)
-      ) {
+      if (!recording) continue;
+      const recordingSessionId = appStateSessionIdForUser(
+        recording.ownerEmail,
+        recording.orgId,
+      );
+      if (row.session_id !== recordingSessionId) {
+        if (ownerEmail.toLowerCase() === recording.ownerEmail.toLowerCase()) {
+          await moveLegacyBrainExportState(
+            ownerEmail,
+            recordingSessionId,
+            key,
+            state,
+          );
+        }
         continue;
       }
       owned = recording;
