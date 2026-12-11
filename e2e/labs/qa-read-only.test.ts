@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
+import { expectQaText } from "./qa-fixture-title.ts";
 import {
   matchesQaUrlExpectation,
   waitForQaUrl,
@@ -236,5 +237,76 @@ await test("read-only Mail QA blocks the actions that write mailbox mirrors, rem
     "list-mail-for-chat",
   ]) {
     assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
+  }
+});
+
+const fixtureTitle = `QA board demo content-2 ${"a1".repeat(16)} web content`;
+const contentHome = "https://labs.agent-native.com/content-2/home";
+
+async function runExpectQaText(
+  app: string,
+  url: string,
+  text: string,
+  searchResult: unknown | Error = { results: [] },
+) {
+  const calls = { visible: 0, search: [] as unknown[] };
+  const outcome = await expectQaText(
+    app,
+    url,
+    text,
+    async () => {
+      calls.visible++;
+    },
+    async (input) => {
+      calls.search.push(input);
+      if (searchResult instanceof Error) throw searchResult;
+      return searchResult;
+    },
+  ).then(
+    () => "passed",
+    (error: Error) => error.message,
+  );
+  return { calls, outcome };
+}
+
+await test("Content-2 fixture titles on home are verified by exact-title search, not Recents text", async () => {
+  const found = await runExpectQaText("content-2", contentHome, fixtureTitle, {
+    results: [{ title: "other" }, { title: fixtureTitle }],
+  });
+  assert.equal(found.outcome, "passed");
+  assert.equal(found.calls.visible, 0);
+  assert.deepEqual(found.calls.search, [
+    { query: fixtureTitle, titleOnly: true },
+  ]);
+
+  for (const bad of [
+    { results: [] },
+    { results: [{ title: `${fixtureTitle} copy` }] },
+    {},
+    null,
+    new Error("HTTP 500"),
+  ]) {
+    const failed = await runExpectQaText(
+      "content-2",
+      `${contentHome}?x=1`,
+      fixtureTitle,
+      bad,
+    );
+    assert.notEqual(failed.outcome, "passed");
+    assert.equal(failed.calls.visible, 0);
+  }
+});
+
+await test("other expectText steps keep visible-text semantics and never search", async () => {
+  for (const [app, url, text] of [
+    ["content-2", contentHome, "Recents"],
+    ["content-2", contentHome, `${fixtureTitle} extra`],
+    ["content-2", "https://labs.agent-native.com/content-2/p/1", fixtureTitle],
+    ["forms-2", contentHome, fixtureTitle],
+  ]) {
+    const run = await runExpectQaText(app, url, text);
+    assert.equal(run.outcome, "passed", text);
+    assert.equal(run.calls.visible, 1, text);
+    assert.deepEqual(run.calls.search, [], text);
   }
 });

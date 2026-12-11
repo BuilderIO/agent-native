@@ -20,10 +20,7 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import {
-  expectContent2FixtureTitleSearchable,
-  isContent2FixtureTitleOnHome,
-} from "./qa-fixture-title.ts";
+import { expectQaText } from "./qa-fixture-title.ts";
 import {
   runQaHistoryNavigation,
   waitForQaUrl,
@@ -540,19 +537,18 @@ async function runStep(page: Page, step: Step): Promise<void> {
   else if ("expectUrl" in s) await waitForQaUrl(page, target.app, s.expectUrl);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
-  else if (
-    "expectText" in s &&
-    isContent2FixtureTitleOnHome(target.app, page.url(), s.expectText)
-  )
-    await expectContent2FixtureTitleSearchable(
-      (input) => callAction(page, "search-content-pages", input, "GET"),
-      s.expectText,
-    );
   else if ("expectText" in s)
-    await page
-      .getByText(s.expectText)
-      .first()
-      .waitFor({ state: "visible", timeout: 20_000 });
+    await expectQaText(
+      target.app,
+      page.url(),
+      s.expectText,
+      () =>
+        page
+          .getByText(s.expectText)
+          .first()
+          .waitFor({ state: "visible", timeout: 20_000 }),
+      (input) => callAction(page, "search-content-pages", input, "GET"),
+    );
   else if ("expectVisible" in s)
     await page
       .locator(s.expectVisible)
