@@ -386,7 +386,11 @@ export function useLocalRecordingRecovery(
   onFinishRef.current = onFinish;
 
   useEffect(() => {
-    if (!enabled || !ownerEmail || !recordingBackupAvailable()) return;
+    if (!enabled) {
+      toast.dismiss(RECOVERY_TOAST_ID);
+      return;
+    }
+    if (!ownerEmail || !recordingBackupAvailable()) return;
     const stop = watchLocalRecordings(
       ownerEmail,
       {

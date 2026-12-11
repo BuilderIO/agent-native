@@ -3186,6 +3186,7 @@ export default function RecordRoute() {
   // one that another tab owns is never uploaded or deleted from here.
   const openRecoveredCopy = useCallback(
     async (recordingId: string): Promise<boolean> => {
+      if (uiState !== "idle") return false;
       const status = await holdLocalCopy(recordingId);
       if (status === "busy") {
         toast.info(t("recordRoute.localRecordingOpenElsewhere"));
@@ -3194,7 +3195,7 @@ export default function RecordRoute() {
       enterPendingUploadRef.current(recordingId);
       return true;
     },
-    [holdLocalCopy, t],
+    [holdLocalCopy, t, uiState],
   );
   const openRecoveredCopyRef = useRef(openRecoveredCopy);
   openRecoveredCopyRef.current = openRecoveredCopy;

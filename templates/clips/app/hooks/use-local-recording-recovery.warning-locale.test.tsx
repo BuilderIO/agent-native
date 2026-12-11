@@ -50,6 +50,18 @@ describe("recovery warning localization", () => {
     await vi.waitFor(() => expect(renderedToast()).toBeNull());
   });
 
+  it("dismisses the active reminder when recovery is disabled", async () => {
+    await mount();
+
+    await act(async () =>
+      [...getContainer().querySelectorAll("button")]
+        .find((button) => button.textContent === "Disable recovery")
+        ?.click(),
+    );
+
+    await vi.waitFor(() => expect(renderedToast()).toBeNull());
+  });
+
   it("updates title and controls when the interface language changes", async () => {
     const release = await mount();
     await switchToSpanish(release);
