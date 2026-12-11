@@ -1357,8 +1357,12 @@ export default {
       pending: "{{count}} 项待处理",
       pendingHint: "此画框中尚未写入代码的编辑。请从 Build 菜单中构建。",
       codeChanged: "代码已更改",
-      codeChangedHint:
-        "智能体更改了此画框的代码。在此页面打开应用，然后在捕获中选择刷新。",
+      codeChangedHint: "点击后将根据当前应用代码刷新此画框。",
+      refreshTitle: "刷新此画框?",
+      refreshDescription:
+        "此画框捕获之后,应用代码已发生变化。刷新会从当前应用重新捕获并替换画框,你在画布上对它所做的编辑可能会丢失。",
+      refreshCancel: "取消",
+      refreshConfirm: "刷新画框",
       statusUnknown: "状态未知",
       statusUnknownHint: "无法检查此画框的代码是否已更改。",
       origin: "捕获来源",

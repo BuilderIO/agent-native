@@ -1557,8 +1557,12 @@ export default {
       pending: "{{count}} 項待處理",
       pendingHint: "此畫框中尚未寫入程式碼的編輯。請從 Build 選單中建置。",
       codeChanged: "程式碼已變更",
-      codeChangedHint:
-        "代理程式變更了此畫框的程式碼。在此頁面開啟應用程式，然後在擷取中選擇重新整理。",
+      codeChangedHint: "點擊後會根據目前的應用程式程式碼重新整理此畫框。",
+      refreshTitle: "重新整理此畫框?",
+      refreshDescription:
+        "此畫框擷取之後,應用程式程式碼已變更。重新整理會從目前的應用程式重新擷取並取代畫框,你在畫布上對它所做的編輯可能會遺失。",
+      refreshCancel: "取消",
+      refreshConfirm: "重新整理畫框",
       statusUnknown: "狀態不明",
       statusUnknownHint: "無法確認此畫框的程式碼是否已變更。",
       origin: "擷取來源",

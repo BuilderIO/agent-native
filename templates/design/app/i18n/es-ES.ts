@@ -1412,7 +1412,12 @@ export default {
         "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
       codeChanged: "Código cambiado",
       codeChangedHint:
-        "Un agente cambió el código de este marco. Abre la app en esta página y elige Actualizar en Capturar.",
+        "Haz clic para actualizar este frame desde el código actual de la app.",
+      refreshTitle: "¿Actualizar este frame?",
+      refreshDescription:
+        "El código de la app cambió después de capturar este frame. Al actualizar, se vuelve a capturar desde la app actual y se reemplaza el frame, por lo que los cambios que hayas hecho en él en el lienzo podrían perderse.",
+      refreshCancel: "Cancelar",
+      refreshConfirm: "Actualizar frame",
       statusUnknown: "Estado desconocido",
       statusUnknownHint:
         "No se pudo comprobar si el código de este marco cambió.",

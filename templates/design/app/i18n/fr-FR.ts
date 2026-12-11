@@ -1417,7 +1417,12 @@ export default {
         "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
       codeChanged: "Code modifié",
       codeChangedHint:
-        "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+        "Cliquez pour actualiser ce cadre à partir du code actuel de l'app.",
+      refreshTitle: "Actualiser ce cadre ?",
+      refreshDescription:
+        "Le code de l'app a changé depuis la capture de ce cadre. L'actualisation le recapture depuis l'app actuelle et le remplace, donc les modifications que vous y avez faites sur le canevas risquent d'être perdues.",
+      refreshCancel: "Annuler",
+      refreshConfirm: "Actualiser le cadre",
       statusUnknown: "Statut inconnu",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",

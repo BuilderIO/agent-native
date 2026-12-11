@@ -1415,7 +1415,12 @@ export default {
         "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
       codeChanged: "Code geändert",
       codeChangedHint:
-        "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
+        "Klicke, um diesen Frame aus dem aktuellen App-Code zu aktualisieren.",
+      refreshTitle: "Diesen Frame aktualisieren?",
+      refreshDescription:
+        "Der Code der App hat sich geändert, seit dieser Frame erfasst wurde. Beim Aktualisieren wird er aus der aktuellen App neu erfasst und ersetzt. Deine Änderungen daran auf der Canvas gehen eventuell verloren.",
+      refreshCancel: "Abbrechen",
+      refreshConfirm: "Frame aktualisieren",
       statusUnknown: "Status unbekannt",
       statusUnknownHint:
         "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",

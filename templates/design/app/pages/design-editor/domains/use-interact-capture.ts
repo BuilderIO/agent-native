@@ -213,7 +213,11 @@ export function useInteractCapture({
   onRuntimeLayerSnapshot,
   showOnCanvas,
   refreshFrame = null,
+  refreshRequestId = null,
+  clearRefreshRequest,
 }: {
+  refreshRequestId?: string | null;
+  clearRefreshRequest?: () => void;
   refreshFrame?: {
     id: string;
     name: string;
@@ -529,6 +533,29 @@ export function useInteractCapture({
       t,
     ],
   );
+
+  // A badge-initiated refresh has to wait for the app iframe to load at the
+  // frame's page before the capture can read it.
+  useEffect(() => {
+    if (
+      !refreshRequestId ||
+      !interactActive ||
+      refreshFrame?.id !== refreshRequestId ||
+      selectCaptureDisabledReason ||
+      capturing
+    )
+      return;
+    clearRefreshRequest?.();
+    capture("refresh");
+  }, [
+    capture,
+    capturing,
+    clearRefreshRequest,
+    interactActive,
+    refreshFrame?.id,
+    refreshRequestId,
+    selectCaptureDisabledReason,
+  ]);
 
   const resolvePick = useCallback(
     async (

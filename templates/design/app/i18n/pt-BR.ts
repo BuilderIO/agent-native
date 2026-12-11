@@ -1405,7 +1405,12 @@ export default {
         "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
       codeChanged: "Código alterado",
       codeChangedHint:
-        "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
+        "Clique para atualizar este frame a partir do código atual do app.",
+      refreshTitle: "Atualizar este frame?",
+      refreshDescription:
+        "O código do app mudou depois que este frame foi capturado. Atualizar o captura de novo a partir do app atual e substitui o frame, então as edições que você fez nele na tela podem ser perdidas.",
+      refreshCancel: "Cancelar",
+      refreshConfirm: "Atualizar frame",
       statusUnknown: "Status desconhecido",
       statusUnknownHint:
         "Não foi possível verificar se o código deste quadro mudou.",

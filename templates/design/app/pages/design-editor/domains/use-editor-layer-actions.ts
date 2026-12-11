@@ -1711,6 +1711,8 @@ export function useEditorLayerActions({
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
     showOnCanvas: editorModes.showScreenOnCanvas,
     refreshFrame: editorModes.appFrameRefresh,
+    refreshRequestId: editorModes.refreshRequestId,
+    clearRefreshRequest: editorModes.clearRefreshRequest,
   });
   const interactBatchScreens = useMemo(
     () =>

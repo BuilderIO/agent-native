@@ -158,12 +158,14 @@ async function mount(
     getFileModel?: (fileId: string) => typeof model | null;
     canComment?: boolean;
     commentsHidden?: boolean;
+    refreshRequestId?: string;
   } = {},
 ) {
   const selectLayer = vi.fn();
   const onRuntimeLayerSnapshot = vi.fn();
   const showComments = vi.fn();
   const showOnCanvas = vi.fn();
+  const clearRefreshRequest = vi.fn();
   const latest: { current: Controls | null } = { current: null };
   function Harness() {
     latest.current = useInteractCapture({
@@ -190,6 +192,9 @@ async function mount(
       setActiveFileId: vi.fn(),
       onRuntimeLayerSnapshot,
       showOnCanvas,
+      refreshFrame: { id: "frame-1", name: "Home", mode: "page" },
+      refreshRequestId: options.refreshRequestId ?? null,
+      clearRefreshRequest,
     });
     return null;
   }
@@ -206,6 +211,7 @@ async function mount(
     onRuntimeLayerSnapshot,
     showComments,
     showOnCanvas,
+    clearRefreshRequest,
   };
 }
 
@@ -685,6 +691,26 @@ describe("useInteractCapture", () => {
     ];
     act(() => options.action.onClick());
     expect(showOnCanvas).toHaveBeenCalledExactlyOnceWith("capture-1");
+  });
+
+  it("runs a badge-requested refresh only once the app frame is ready", async () => {
+    const frame = await runningAppFrame("fusion");
+    const post = vi.spyOn(
+      must(frame.contentWindow, "frame window"),
+      "postMessage",
+    );
+    const { clearRefreshRequest } = await mount({
+      sourceType: "fusion",
+      refreshRequestId: "frame-1",
+    });
+    expect(clearRefreshRequest).not.toHaveBeenCalled();
+    expect(capturePosted(post)).toBeUndefined();
+
+    await act(async () =>
+      fromFrame(frame, { type: INTERACT_READY }, PROXY_ORIGIN),
+    );
+    expect(clearRefreshRequest).toHaveBeenCalledTimes(1);
+    expect(must(capturePosted(post), "capture request")[0].mode).toBe("page");
   });
 
   it("captures the top of a page taller than the size cap and says so", async () => {

@@ -1321,8 +1321,12 @@ export default {
       pendingHint:
         "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
       codeChanged: "Code changed",
-      codeChangedHint:
-        "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
+      codeChangedHint: "Click to refresh this frame from the current app code.",
+      refreshTitle: "Refresh this frame?",
+      refreshDescription:
+        "The app's code changed after this frame was captured. Refreshing re-captures it from the current app and replaces the frame, so any edits you made to it on the canvas may be lost.",
+      refreshCancel: "Cancel",
+      refreshConfirm: "Refresh frame",
       statusUnknown: "Status unknown",
       statusUnknownHint: "Couldn't check whether this frame's code changed.",
       origin: "Captured from",

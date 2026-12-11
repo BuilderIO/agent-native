@@ -1380,8 +1380,12 @@ export default {
       pendingHint:
         "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
       codeChanged: "코드 변경됨",
-      codeChangedHint:
-        "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
+      codeChangedHint: "클릭하면 현재 앱 코드로 이 프레임을 새로 고칩니다.",
+      refreshTitle: "이 프레임을 새로 고칠까요?",
+      refreshDescription:
+        "이 프레임을 캡처한 이후 앱 코드가 변경되었습니다. 새로 고치면 현재 앱에서 다시 캡처해 프레임을 교체하므로 캔버스에서 이 프레임에 한 편집이 사라질 수 있습니다.",
+      refreshCancel: "취소",
+      refreshConfirm: "프레임 새로 고침",
       statusUnknown: "상태 알 수 없음",
       statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
       origin: "캡처 위치",

@@ -322,7 +322,7 @@ export function renderOverviewCanvas({
         lockedScreenIds={lockedLayerIds}
         appFrameLabels={editorModes.appFrameLabels}
         pendingCountsByScreenId={pendingCounts}
-        onOpenAppFrame={editorModes.openAppFrameInInteract}
+        onRefreshAppFrame={editorModes.requestAppFrameRefresh}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
         showRulers={rulers}

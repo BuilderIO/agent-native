@@ -6,6 +6,15 @@ import { useT } from "@agent-native/core/client/i18n";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { selectionOutlineProps } from "@agent-native/design-system";
 import { constrainCanvasDragDelta } from "@agent-native/toolkit/canvas-interactions";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
@@ -894,7 +903,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
   pendingCountsByScreenId,
-  onOpenAppFrame,
+  onRefreshAppFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
     onReviewPendingScreen,
@@ -13791,7 +13800,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                     : (pendingCountsByScreenId[screen.id] ?? "unknown")
                   : undefined
               }
-              onOpenAppFrame={onOpenAppFrame}
+              onRefreshAppFrame={onRefreshAppFrame}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={
                 fileDragOverFrameId !== null &&
@@ -15341,7 +15350,7 @@ interface ScreenProps {
   appFramePage?: string | undefined;
   appFrameBadge?: AppFrameLabel["badge"];
   appFramePending?: number | "unknown" | undefined;
-  onOpenAppFrame?: ((screenId: string) => void) | undefined;
+  onRefreshAppFrame?: ((screenId: string) => void) | undefined;
   readOnly: boolean;
   isDirectlyHovered: boolean;
   isFileDragOver: boolean;
@@ -15438,7 +15447,7 @@ const Screen = memo(function Screen({
   appFramePage,
   appFrameBadge,
   appFramePending,
-  onOpenAppFrame,
+  onRefreshAppFrame,
   readOnly,
   isDirectlyHovered,
   isFileDragOver,
@@ -15480,6 +15489,7 @@ const Screen = memo(function Screen({
   onEditBreakpoint,
 }: ScreenProps) {
   const t = useT();
+  const [refreshConfirmOpen, setRefreshConfirmOpen] = useState(false);
   const browserOrigin = useBrowserOrigin();
   const lastStaticPreviewSourceRef = useRef<{
     designId: typeof designId;
@@ -15857,28 +15867,58 @@ const Screen = memo(function Screen({
                     count: appFramePending,
                   })}
                 </span>
-              ) : appFrameBadge === "code-changed" && onOpenAppFrame ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  radius="full"
-                  data-frame-code-changed-badge
+              ) : appFrameBadge === "code-changed" && onRefreshAppFrame ? (
+                // The dialog portals out of the frame but React events still bubble
+                // through it into the canvas drag handlers.
+                <span
                   className="shrink-0"
-                  title={t("designEditor.interactCapture.codeChangedHint")}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    onOpenAppFrame(screen.id);
-                  }}
-                  onMouseDown={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                  }}
+                  onClick={(event) => event.stopPropagation()}
+                  onMouseDown={(event) => event.stopPropagation()}
+                  onPointerDown={(event) => event.stopPropagation()}
                 >
-                  <span className="size-1.5 rounded-full bg-primary" />
-                  {t("designEditor.interactCapture.codeChanged")}
-                </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    radius="full"
+                    data-frame-code-changed-badge
+                    title={t("designEditor.interactCapture.codeChangedHint")}
+                    onClick={() => setRefreshConfirmOpen(true)}
+                    onMouseDown={(event) => event.preventDefault()}
+                  >
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    {t("designEditor.interactCapture.codeChanged")}
+                  </Button>
+                  <AlertDialog
+                    open={refreshConfirmOpen}
+                    onOpenChange={setRefreshConfirmOpen}
+                  >
+                    <AlertDialogPopup>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>
+                          {t("designEditor.interactCapture.refreshTitle")}
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                          {t("designEditor.interactCapture.refreshDescription")}
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>
+                          {t("designEditor.interactCapture.refreshCancel")}
+                        </AlertDialogCancel>
+                        <Button
+                          data-frame-refresh-confirm
+                          onClick={() => {
+                            setRefreshConfirmOpen(false);
+                            onRefreshAppFrame(screen.id);
+                          }}
+                        >
+                          {t("designEditor.interactCapture.refreshConfirm")}
+                        </Button>
+                      </AlertDialogFooter>
+                    </AlertDialogPopup>
+                  </AlertDialog>
+                </span>
               ) : appFrameBadge === "status-unknown" ||
                 appFramePending === "unknown" ? (
                 <span

@@ -678,6 +678,14 @@ export function useEditorModes({
       navigateInteractToScreen,
     ],
   );
+  const [refreshRequestId, setRefreshRequestId] = useState<string | null>(null);
+  const requestAppFrameRefresh = useCallback(
+    (frameId: string) => {
+      setRefreshRequestId(frameId);
+      openAppFrameInInteract(frameId);
+    },
+    [openAppFrameInInteract],
+  );
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -1536,6 +1544,9 @@ export function useEditorModes({
     interactLocationEnabled,
     interactRoutePathFor,
     openAppFrameInInteract,
+    requestAppFrameRefresh,
+    refreshRequestId,
+    clearRefreshRequest: () => setRefreshRequestId(null),
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,
