@@ -15421,7 +15421,7 @@ const Screen = memo(function Screen({
   screen,
   onSourceRetry,
   onRetryBuild,
-  buildRetryPending,
+  buildRetryPending = false,
   metadata,
   screenRootComputedStylesById,
   screenRootComputedStyles,
