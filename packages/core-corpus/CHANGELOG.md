@@ -1,5 +1,35 @@
 # @agent-native/core-corpus
 
+## 0.240.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.239.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.238.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.237.2
 
 ### Patch Changes

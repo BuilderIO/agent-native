@@ -74,7 +74,8 @@ import {
   stripInjectedAnalyticsGuardContext,
 } from "../lib/real-data-actions";
 
-const GROUNDING_ACTION_NAMES = deriveGroundingActionNames(actionsRegistry);
+const ANALYTICS_ACTIONS = loadActionsFromStaticRegistry(actionsRegistry);
+const GROUNDING_ACTION_NAMES = deriveGroundingActionNames(ANALYTICS_ACTIONS);
 registerGroundingActions(GROUNDING_ACTION_NAMES);
 
 const ANALYTICS_BACKGROUND_RUN_SOFT_TIMEOUT_MS = 13 * 60_000;
@@ -312,11 +313,11 @@ export const ANALYTICS_PROMPT_RULES: readonly AnalyticsPromptRule[] = [
   },
   {
     id: "references",
-    text: 'REFERENCES — The system may preload bounded dictionary entries and saved dashboard panels in `<resource scope="analytics-catalog">`. They supply definitions and query examples, never current values. Approved entries are canonical, unreviewed human entries unverified, AI-generated unapproved entries suggestions. If nothing fits, call `find-data` once for ranked definitions, saved query examples, and generated source metadata; only dbt routing searches again. Call `search-bigquery-schema` next only when exact live columns or partition metadata are still needed. The words all, total, or exact do not by themselves make a question a corpus investigation.',
+    text: 'REFERENCES — Sources: owner-defined dbt metrics (authoritative), the data dictionary (approved entries canonical), dashboard panels (query examples, not definitions), and the source index (leads to verify). Pick a listed live dbt metric by meaning, not wording. Preloaded `<resource scope="analytics-catalog">` references hold no current values. If nothing fits, call `find-data` once; `sources` shows what each source matched; only dbt routing searches again. Call `search-bigquery-schema` next only when exact live columns or partition metadata are still needed. The words all, total, or exact do not by themselves make a question a corpus investigation.',
   },
   {
     id: "failed-calls",
-    text: "FAILED CALLS — Correct invalid arguments once; never repeat an identical failed call. For credential, permission, quota, network, or repeated schema failures, stop using that source for the turn and surface the actual error rather than trying unrelated providers. `find-data` searches definitions, saved query examples, and generated source metadata together; `search-bigquery-schema` checks exact live warehouse metadata.",
+    text: "FAILED CALLS — Correct invalid arguments once; never repeat an identical failed call. For credential, permission, quota, network, or repeated schema failures, stop using that source for the turn and surface the actual error rather than trying unrelated providers. `find-data` searches definitions, live dbt metrics, saved query examples, and generated source metadata together; `search-bigquery-schema` checks exact live warehouse metadata.",
   },
   {
     id: "understand-the-ask",
@@ -3766,6 +3767,23 @@ function requestedExplicitDateRanges(
         : [];
     }),
     ...requestedNamedDateRanges(userText, now),
+    ...[
+      ...userText.matchAll(
+        /\b(?:(\d+)\s+(day|week)s?|week)\s+(?:ending|ended|through|to)\s+(\d{4}-\d{2}-\d{2})\b/gi,
+      ),
+    ].flatMap((match) => {
+      const [, countText = "1", unit = "week", endDate = ""] = match;
+      const end = parseUtcDateOnly(endDate);
+      const count = Number(countText);
+      if (!end || !Number.isSafeInteger(count) || count < 1) return [];
+      const days = count * (unit.toLowerCase() === "week" ? 7 : 1);
+      return [
+        {
+          index: match.index,
+          range: dateRange(addUtcDays(end, 1 - days), end),
+        },
+      ];
+    }),
   ];
   return matches
     .sort((left, right) => left.index - right.index)
@@ -4249,6 +4267,29 @@ function requestedComparisonCalendarRanges(
   return null;
 }
 
+function isCumulativeDbtMetric(
+  metric: Record<string, unknown> | null | undefined,
+): boolean {
+  return (
+    typeof metric?.type === "string" &&
+    metric.type.toUpperCase() === "CUMULATIVE"
+  );
+}
+
+function dbtRangeAnswersRequest(
+  range: DbtMetricTimeRange,
+  expected: DbtMetricTimeRange,
+  cumulative: boolean,
+): boolean {
+  return (
+    range.endDate === expected.endDate &&
+    (cumulative
+      ? range.startDate >= expected.startDate &&
+        range.startDate <= range.endDate
+      : range.startDate === expected.startDate)
+  );
+}
+
 function dbtMetricTimeScopeMismatch(
   userText: string,
   context: AgentLoopFinalResponseGuardContext,
@@ -4580,7 +4621,14 @@ function dbtMetricTimeScopeMismatch(
     const inputRange = metricTimeRange(effectiveInput.timeRange);
     const outputRange = metricTimeRange(querySpec.timeRange);
     const inputGroupBy = normalizedGroupBy(effectiveInput.groupBy ?? []);
-    const outputGroupBy = normalizedGroupBy(querySpec.groupBy);
+    const returnedGroupBy = normalizedGroupBy(querySpec.groupBy);
+    const outputGroupBy =
+      returnedGroupBy &&
+      inputGroupBy &&
+      isCumulativeDbtMetric(metricDefinition) &&
+      !inputGroupBy.some((group) => group.startsWith("metric_time:"))
+        ? returnedGroupBy.filter((group) => !group.startsWith("metric_time:"))
+        : returnedGroupBy;
     if (
       (effectiveInput.allTime === true) !== (querySpec.allTime === true) ||
       inputRange?.startDate !== outputRange?.startDate ||
@@ -4634,8 +4682,11 @@ function dbtMetricTimeScopeMismatch(
     if (
       expectedRange &&
       !expectedComparisonRanges &&
-      (range.startDate !== expectedRange.startDate ||
-        range.endDate !== expectedRange.endDate)
+      !dbtRangeAnswersRequest(
+        range,
+        expectedRange,
+        isCumulativeDbtMetric(evidence.metricDefinition),
+      )
     ) {
       return true;
     }
@@ -4728,8 +4779,11 @@ function dbtMetricTimeScopeMismatch(
   if (
     expectedRange &&
     !expectedComparisonRanges &&
-    (resultRange.startDate !== expectedRange.startDate ||
-      resultRange.endDate !== expectedRange.endDate)
+    !dbtRangeAnswersRequest(
+      resultRange,
+      expectedRange,
+      isCumulativeDbtMetric(evidence.metricDefinition),
+    )
   ) {
     return true;
   }
@@ -5455,7 +5509,7 @@ export default createAgentChatPlugin({
     return { ...references, status: prefetchStatus };
   },
   leanPrompt: isProductionServerlessRuntime(),
-  actions: loadActionsFromStaticRegistry(actionsRegistry),
+  actions: ANALYTICS_ACTIONS,
   initialToolNames: INITIAL_TOOL_NAMES,
   corpusTools: "lazy",
   finalResponseGuard: dbtFinalResponseGuard,

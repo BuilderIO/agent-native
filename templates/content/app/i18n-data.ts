@@ -8,6 +8,7 @@ import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
 import { contentRulesMessagesByLocale } from "./content-rules-messages";
+import { databaseWebhookMessagesByLocale } from "./database-webhook-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
@@ -2283,6 +2284,7 @@ const enUS = {
     t3NewThread: "New thread",
     t3PickedThread: "Picked thread",
     t3LastAnsweredHere: "Last answered on this page",
+    t3AnsweringThisDiscussion: "Answering this discussion",
     t3OtherThreads: "Recent threads",
     t3NoThreads: "No threads match.",
     t3ThreadsLoadFailed: "Couldn't reach T3 Code to list threads.",
@@ -2458,6 +2460,11 @@ const enUS = {
     suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
     suggestionFormat: "Format “{{text}}”: {{formats}}",
     suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
+    suggestionAddLineBreak: "Add a line break after “{{text}}”",
+    suggestionRemoveLineBreak: "Remove the line break after “{{text}}”",
+    suggestionAddParagraphBreak: "Add a paragraph break after “{{text}}”",
+    suggestionRemoveParagraphBreak:
+      "Remove the paragraph break after “{{text}}”",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",
@@ -2715,6 +2722,7 @@ const enUS = {
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
   agentContext: agentContextMessagesByLocale["en-US"],
+  databaseWebhooks: databaseWebhookMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -2791,6 +2799,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
     agentContext: enUS.agentContext,
+    databaseWebhooks: enUS.databaseWebhooks,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,
@@ -3325,6 +3334,7 @@ function mergeMessagesForLocale(
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
     agentContext: agentContextMessagesByLocale[locale],
+    databaseWebhooks: databaseWebhookMessagesByLocale[locale],
   };
 }
 

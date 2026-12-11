@@ -8,6 +8,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, desc, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
+import { readFusionApp, writeFusionApp } from "../../shared/full-app.js";
 import { getDb, schema } from "../db/index.js";
 import {
   assertWithinCreditLimits,
@@ -15,6 +16,7 @@ import {
   type LimitOwner,
 } from "./an-studio-limits.js";
 import { isAnStudioEnabled } from "./an-studio.js";
+import { mutateDesignData } from "./design-data-mutation.js";
 import { withOwnerBuilderAccess } from "./owner-access.js";
 
 export type AppRunKind = "prompt" | "build" | "interact-chat" | "reject";
@@ -112,7 +114,38 @@ export async function runFusionAgent(
   },
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
-  if (!(await isAnStudioEnabled())) return sendFusionBranchMessage(args);
+  const result = await sendWithRunLog(run, args);
+  if (result.completed) await markRunFinished(run.designId);
+  return result;
+}
+
+async function markRunFinished(designId: string): Promise<void> {
+  const at = new Date().toISOString();
+  try {
+    await mutateDesignData({
+      designId,
+      mutate: (current) => {
+        const app = readFusionApp(current);
+        return app
+          ? writeFusionApp(current, { ...app, lastRunFinishedAt: at })
+          : current;
+      },
+      isApplied: (current) => {
+        const app = readFusionApp(current);
+        return !app || (app.lastRunFinishedAt ?? "") >= at;
+      },
+    });
+  } catch (error) {
+    console.error("[design:app-runs] could not mark the run finished", error);
+  }
+}
+
+async function sendWithRunLog(
+  run: Parameters<typeof runFusionAgent>[0],
+  args: SendArgs,
+): Promise<SendFusionMessageResult> {
+  if (!(await isAnStudioEnabled(run.designId)))
+    return sendFusionBranchMessage(args);
   const owner = await readDesignOwner(run.designId);
   return withOwnerBuilderAccess(run.designId, async (requestedBy) => {
     if (!requestedBy) {
@@ -205,7 +238,7 @@ async function logFusionRun(
       onEvent,
     });
   } catch (error) {
-    await finishRun(id, {
+    await finishRun(id, run.buildBatchId, {
       outcome: "failed",
       summary: error instanceof Error ? error.message : String(error),
       changedFiles: null,
@@ -215,7 +248,7 @@ async function logFusionRun(
 
   const outcome = outcomeForResult(result, fireAndForget);
   const streamSeen = !fireAndForget && !result.unconfirmed && !result.timedOut;
-  await finishRun(id, {
+  await finishRun(id, run.buildBatchId, {
     outcome,
     summary: (result.response ?? result.error)?.slice(0, MAX_SUMMARY_LENGTH),
     changedFiles: streamSeen && unlistedTools.size === 0 ? [...changed] : null,
@@ -225,6 +258,7 @@ async function logFusionRun(
 
 async function finishRun(
   id: string,
+  buildBatchId: string | undefined,
   update: Pick<AppRun, "outcome" | "changedFiles"> & {
     summary: string | null | undefined;
   },
@@ -244,6 +278,17 @@ async function finishRun(
           eq(schema.designAppRuns.outcome, "running"),
         ),
       );
+    if (buildBatchId && update.outcome !== "completed") {
+      await getDb()
+        .update(schema.designFusionEdits)
+        .set({ status: "error", updatedAt: new Date().toISOString() })
+        .where(
+          and(
+            eq(schema.designFusionEdits.batchId, buildBatchId),
+            eq(schema.designFusionEdits.status, "sent"),
+          ),
+        );
+    }
   } catch (error) {
     console.error("[design:app-runs] could not record the run's end", error);
   }

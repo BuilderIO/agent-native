@@ -26,12 +26,15 @@ async function render(anchorTop: number) {
       <InteractPickTag
         pick={{
           fileId: "home",
+          route: null,
+          tag: "div",
           steps: [
             { layerId: "nav", label: "Nav", chainIndex: 2 },
             { layerId: "logo", label: "Logo", chainIndex: 1 },
             { layerId: "mark", label: "Mark", chainIndex: 0 },
           ],
           activeLayerId: "mark",
+          selector: "#x",
           anchor: { left: 100, top: anchorTop, width: 40, height: 20 },
         }}
         onSelectStep={onSelectStep}

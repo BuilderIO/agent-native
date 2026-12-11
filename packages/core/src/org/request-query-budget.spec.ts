@@ -181,7 +181,7 @@ const harnessFetch = vi.hoisted(() => ({ appEnabled: true }));
 let pg: Awaited<ReturnType<typeof createTestPglite>>;
 
 beforeAll(async () => {
-  pg = await createTestPglite();
+  pg = await createTestPglite({ reuseEmptyBootstrap: true });
   await seed(pg);
   harness.exec = countingExec(pg);
 }, 60_000);

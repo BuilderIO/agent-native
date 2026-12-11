@@ -32,6 +32,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "컨텍스트를 불러올 수 없습니다.",
   "composer.contextLinkRequired": "링크를 입력하세요.",
   "composer.submitFailed": "제출하지 못했습니다. 다시 시도하세요.",
+  "composer.buildingDesignChanges": "디자인 변경 사항 빌드 중",
+  "composer.cancelSend": "취소",
   "composer.attachmentsRemainAfterSubmit":
     "메시지는 전송되었지만 첨부 파일이 남아 있습니다. 다시 보내기 전에 삭제하세요.",
   "composer.addContext": "컨텍스트 추가",
@@ -4093,7 +4095,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "다시 연결",
   "googleServices.retry": "다시 시도",
   "googleServices.loadFailed": "Google 액세스를 확인하지 못했습니다.",
-  "connectAgent.pillLabel": "에이전트에 연결",
+  "connectAgent.pillLabel": "모든 에이전트 연결",
   "connectAgent.copiedLabel": "프롬프트 복사됨",
   "connectAgent.copyFailed": "프롬프트를 복사할 수 없습니다",
   "connectAgent.menuItem": "에이전트에 연결",

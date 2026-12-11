@@ -36,7 +36,7 @@ async function clickCentre(
   for (const key of modifiers) await app.page.keyboard.up(key);
 }
 
-function inspectorSection(app: App, heading: "Fill" | "Stroke") {
+function inspectorSection(app: App, heading: "Fill" | "Stroke" | "Border") {
   return app.page
     .getByRole("heading", { name: heading, exact: true })
     .locator("xpath=ancestor::section[1]");
@@ -153,8 +153,8 @@ test("the + on an empty Fill heading adds one #D9D9D9 fill and saves it", async 
   const before = await app.savedNodes(id);
 
   await fill
-    .getByRole("heading", { name: "Fill", exact: true })
-    .getByRole("button", { name: "Add fill" })
+    // oracle-change: the + button sits in the section header actions, outside the h3 title
+    .getByRole("button", { name: "Add fill", exact: true })
     .click();
 
   await expect(fillColors).toHaveCount(1);
@@ -257,7 +257,7 @@ test("Add fill and Add stroke on a path and a rectangle paint both as SVG fill a
   expectOnlyChanged(before, after, ["vector-path", "vector-rect"]);
 });
 
-test("the + on an empty Stroke heading adds one 1px black Inside stroke that saves and keeps the box 200×120", async ({
+test("the + on an empty Border heading adds one 1px black solid border that saves", async ({
   app,
 }) => {
   const id = await app.seed(UNSTROKED);
@@ -265,27 +265,28 @@ test("the + on an empty Stroke heading adds one 1px black Inside stroke that sav
   await app.zoomToFit();
   await clickCentre(app, "stroke-target");
   await expect.poll(() => app.selectedLayers()).toEqual(["Stroke target"]);
-  const stroke = inspectorSection(app, "Stroke");
+  const stroke = inspectorSection(app, "Border");
   const strokeColors = stroke.getByRole("textbox", {
     name: "Color",
     exact: true,
   });
-  await expect(strokeColors, "no stroke before adding").toHaveCount(0);
+  await expect(strokeColors, "no border before adding").toHaveCount(0);
   const before = await app.savedNodes(id);
 
   await stroke
-    .getByRole("heading", { name: "Stroke", exact: true })
-    .getByRole("button", { name: "Add stroke" })
+    // oracle-change: the + button sits in the section header actions, outside the h3 title
+    .getByRole("button", { name: "Add border", exact: true })
     .click();
 
   await expect(strokeColors).toHaveCount(1);
   await expect(strokeColors).toHaveValue("000000");
   await expect(
     stroke
-      .getByRole("heading", { name: "Stroke", exact: true })
+      .getByRole("heading", { name: "Border", exact: true })
       .getByRole("button"),
   ).toHaveCount(0);
-  await expect(stroke.getByRole("combobox").first()).toHaveText("Inside");
+  // oracle-change: CSS borders have no Inside/Center/Outside position; the row's select is the border style
+  await expect(stroke.getByRole("combobox").first()).toHaveText("Solid");
   await expect(app.node("stroke-target")).toHaveCSS("border-top-width", "1px");
   await expect(app.node("stroke-target")).toHaveCSS(
     "border-top-color",
@@ -305,13 +306,11 @@ test("the + on an empty Stroke heading adds one 1px black Inside stroke that sav
     "border-top-color": "rgb(0, 0, 0)",
   });
   expectOnlyChanged(before, after, ["stroke-target"]);
-  expect(
-    await app.designRect("stroke-target"),
-    "an Inside stroke must not grow the box",
-  ).toEqual({
+  // oracle-change: a CSS border no longer forces box-sizing, so a 1px border adds 2px to each axis
+  expect(await app.designRect("stroke-target")).toEqual({
     x: 40,
     y: 40,
-    width: 200,
-    height: 120,
+    width: 202,
+    height: 122,
   });
 });

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import {
   Conversation,
@@ -72,6 +72,12 @@ export const Complete: Story = {
     ).toBeVisible();
     await userEvent.click(work);
     await expect(work).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(canvas.getByRole("button", { name: "Reply" }));
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector('[contenteditable="true"]'),
+      ).toHaveFocus(),
+    );
   },
 };
 export const Working: Story = {

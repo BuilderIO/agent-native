@@ -58,6 +58,12 @@
     line-height: 1;
     font-weight: var(--font-weight-medium);
     text-transform: uppercase;
+    /* Initials have no descenders, so the line box centers them high; this drops the capitals onto the circle's center. */
+    padding-block-start: 0.08em;
+  }
+
+  .avatar-fallback:has(img, svg) {
+    padding-block-start: 0;
   }
 
   .avatar[data-size="lg"] .avatar-fallback {
@@ -105,6 +111,6 @@
   }
 
   .avatar-group > * + * {
-    margin-inline-start: calc(var(--space-2) * -1);
+    margin-inline-start: var(--avatar-group-overlap, calc(var(--space-1) * -1));
   }
 }

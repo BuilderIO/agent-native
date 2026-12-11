@@ -5,12 +5,12 @@ import {
   GridSizePicker,
   type GridSize,
 } from "@agent-native/toolkit/ui/base-ui/grid-size-picker";
-import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  InspectorField,
+  InspectorGrid,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
   Menu,
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuGroupLabel,
   MenuItem,
   MenuPopup,
   MenuSeparator,
@@ -28,20 +28,21 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconArrowForwardUp,
-  IconBorderBottom,
-  IconBorderLeft,
-  IconBorderRight,
-  IconBorderTop,
-  IconBoxModel2,
-  IconBoxPadding,
-  IconCheck,
-  IconChevronDown,
-} from "@tabler/icons-react";
+  BorderBottomIcon,
+  BorderLeftIcon,
+  BorderRightIcon,
+  BorderTopIcon,
+  BoxModelIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  PaddingIcon,
+} from "@radix-ui/react-icons";
+import { IconArrowBack } from "@tabler/icons-react";
 import {
   Fragment,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
+  useId,
   useState,
 } from "react";
 
@@ -73,23 +74,18 @@ import {
   IconGapVertical,
   IconPaddingHorizontal,
   IconPaddingVertical,
-  IconSizingMax,
-  IconSizingMin,
-  IconSizingRemove,
 } from "./design-icons";
-import {
-  ScrubInput,
-  type ScrubInputChangeMeta,
-  type ScrubInputProps,
-} from "./ScrubInput";
+import { ScrubInput, type ScrubInputChangeMeta } from "./ScrubInput";
 import {
   postSpacingPreview,
   type SpacingPreviewKind,
 } from "./spacing-canvas-preview";
 import {
+  TokenMenuItems,
   TokenScrubInput,
   useTokenFieldMenu,
   type TokenFieldBinding,
+  type TokenFieldExtraGroup,
 } from "./TokenScrubInput";
 
 export type AutoLayoutDirection = "horizontal" | "vertical";
@@ -227,6 +223,7 @@ export interface AutoLayoutMatrixValue {
     vertical?: { min?: number | null; max?: number | null };
   };
   display?: "flex" | "grid" | "block" | "freeform";
+  blockAvailable?: boolean | undefined;
   flowMixed?: boolean;
   crossGap?: number;
   crossGapMixed?: boolean;
@@ -274,6 +271,16 @@ export interface AutoLayoutMatrixLabels {
   maxWidth: string;
   minHeight: string;
   maxHeight: string;
+  minWidthShort: string;
+  maxWidthShort: string;
+  minHeightShort: string;
+  maxHeightShort: string;
+  setToCurrentWidth: string;
+  setToCurrentHeight: string;
+  removeMinWidth: string;
+  removeMaxWidth: string;
+  removeMinHeight: string;
+  removeMaxHeight: string;
   applyVariable: string;
   removeConstraint: string;
 }
@@ -310,6 +317,7 @@ export interface AutoLayoutMatrixProps {
   onSettingsChange?: (patch: FlowSettingsPatch) => void;
   onDistributeStretch?: () => void;
   showChildLayoutControls?: boolean;
+  sizeRows?: ReactNode;
   labels?: Partial<AutoLayoutMatrixLabels>;
   disabled?: boolean;
   className?: string;
@@ -354,6 +362,16 @@ export const DEFAULT_AUTO_LAYOUT_LABELS: AutoLayoutMatrixLabels = {
   maxWidth: "Max width", // i18n-ignore fallback component label
   minHeight: "Min height", // i18n-ignore fallback component label
   maxHeight: "Max height", // i18n-ignore fallback component label
+  minWidthShort: "Min W",
+  maxWidthShort: "Max W",
+  minHeightShort: "Min H",
+  maxHeightShort: "Max H",
+  setToCurrentWidth: "Set to current width",
+  setToCurrentHeight: "Set to current height",
+  removeMinWidth: "Remove min width",
+  removeMaxWidth: "Remove max width",
+  removeMinHeight: "Remove min height",
+  removeMaxHeight: "Remove max height",
   applyVariable: "Apply variable…", // i18n-ignore fallback component label
   removeConstraint: "Remove", // i18n-ignore fallback component label
 };
@@ -390,6 +408,7 @@ export function AutoLayoutMatrix({
   onSettingsChange,
   onDistributeStretch,
   showChildLayoutControls = true,
+  sizeRows,
   labels,
   disabled = false,
   className,
@@ -404,6 +423,7 @@ export function AutoLayoutMatrix({
   const isFlex = activeFlow === "flex";
 
   const selectFlow = (flow: AutoLayoutFlow) => {
+    if (flow === "block" && value.blockAvailable === false && !isBlock) return;
     if (onFlowChange) {
       onFlowChange(flow);
       return;
@@ -453,7 +473,7 @@ export function AutoLayoutMatrix({
 
   return (
     <TooltipProvider delay={250}>
-      <div className={cn("space-y-2", className)}>
+      <div className={cn("flex flex-col gap-2", className)}>
         {showChildLayoutControls ? (
           <InspectorGrid className="items-center">
             {value.flowMixed ? (
@@ -485,6 +505,11 @@ export function AutoLayoutMatrix({
                 <FlowItem
                   value="block"
                   label={t("editPanel.flowSettings.block")}
+                  unavailableReason={
+                    value.blockAvailable === false && !isBlock
+                      ? t("editPanel.flowSettings.blockUnavailable")
+                      : undefined
+                  }
                 >
                   <IconFlowBlock />
                 </FlowItem>
@@ -493,6 +518,8 @@ export function AutoLayoutMatrix({
             <div className="flex justify-center">{settingsAction}</div>
           </InspectorGrid>
         ) : null}
+
+        {sizeRows}
 
         {showChildLayoutControls && isGridFlow && value.grid ? (
           <GridControls
@@ -566,7 +593,7 @@ export function AutoLayoutMatrix({
                   onWrapChange(value.wrap === "wrap" ? "nowrap" : "wrap")
                 }
               >
-                <IconArrowForwardUp />
+                <IconArrowBack />
               </SectionIconToggle>
             </div>
             <div className="col-start-2 min-w-0">
@@ -739,7 +766,7 @@ function GridTrackMatrix({
   onChange: (columns: number, rows: number, meta: ScrubInputChangeMeta) => void;
 }) {
   return (
-    <div className="space-y-1">
+    <div className="flex flex-col gap-1">
       <GridSizePicker
         fill
         disabled={disabled}
@@ -832,7 +859,7 @@ function CompactAlignmentMatrix({
   const mainAxisSpent =
     (spaceBetween && onDistribute != null) || mainAxisFilled;
   return (
-    <div className="space-y-1">
+    <div className="flex flex-col gap-1">
       {mixed ? <Text color="gray">{MIXED_VALUE}</Text> : null}
       <AlignmentPicker
         fill
@@ -862,20 +889,33 @@ function CompactAlignmentMatrix({
 function FlowItem({
   value,
   label,
+  unavailableReason,
   children,
 }: {
   value: string;
   label: string;
+  unavailableReason?: string | undefined;
   children: ReactNode;
 }) {
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<SegmentedControlItem value={value} aria-label={label} />}
+        render={
+          <SegmentedControlItem
+            value={value}
+            aria-label={label}
+            {...(unavailableReason !== undefined
+              ? {
+                  "aria-disabled": true,
+                  className: "text-fg-disabled cursor-not-allowed",
+                }
+              : {})}
+          />
+        }
       >
         {children}
       </TooltipTrigger>
-      <TooltipPopup>{label}</TooltipPopup>
+      <TooltipPopup>{unavailableReason ?? label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -931,7 +971,39 @@ function GapField({
 
   return (
     <div onKeyDown={handleShortcut} className="min-w-0">
-      <ScrubInput
+      <TokenScrubInput
+        tokenBinding={
+          onDistribute != null
+            ? {
+                ...NO_FIELD_TOKENS,
+                extraGroups: [
+                  {
+                    key: "gap-mode",
+                    items: [
+                      {
+                        key: "fixed",
+                        label: "Fixed",
+                        active: !gapModeMixed && gapMode !== "auto",
+                        onSelect: () => onGapModeChange?.("fixed", direction),
+                      },
+                      {
+                        key: "auto",
+                        label: "Auto",
+                        active: !gapModeMixed && gapMode === "auto",
+                        onSelect: () => {
+                          if (onGapModeChange) {
+                            onGapModeChange("auto", direction);
+                            return;
+                          }
+                          onDistribute(direction);
+                        },
+                      },
+                    ],
+                  },
+                ],
+              }
+            : undefined
+        }
         label={label}
         ariaLabel={label}
         tooltipLabel={label}
@@ -949,58 +1021,22 @@ function GapField({
         step={1}
         precision={1}
         disabled={disabled}
-        trailing={
-          onDistribute != null ? (
-            <Menu>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <MenuTrigger
-                      render={
-                        <IconButton
-                          type="button"
-                          variant="ghost"
-                          color="gray"
-                          size="sm"
-                          aria-label={
-                            gapModeMixed ? "Gap mode: Mixed" : "Gap mode"
-                          }
-                          disabled={disabled}
-                        />
-                      }
-                    />
-                  }
-                >
-                  <IconChevronDown />
-                </TooltipTrigger>
-                <TooltipPopup>{"Gap mode"}</TooltipPopup>
-              </Tooltip>
-              <MenuPopup size="sm" align="end" sideOffset={4}>
-                <MenuCheckboxItem
-                  checked={!gapModeMixed && gapMode !== "auto"}
-                  onCheckedChange={() => onGapModeChange?.("fixed", direction)}
-                >
-                  {"Fixed"}
-                </MenuCheckboxItem>
-                <MenuCheckboxItem
-                  checked={!gapModeMixed && gapMode === "auto"}
-                  onCheckedChange={() => {
-                    if (onGapModeChange) {
-                      onGapModeChange("auto", direction);
-                      return;
-                    }
-                    onDistribute(direction);
-                  }}
-                >
-                  {"Auto"}
-                </MenuCheckboxItem>
-              </MenuPopup>
-            </Menu>
-          ) : undefined
-        }
       />
     </div>
   );
+}
+
+export function pairedSpacingText(
+  first: number,
+  second: number,
+  firstAuthored: string | undefined,
+  secondAuthored: string | undefined,
+): string | undefined {
+  const show = (value: number, authored: string | undefined) =>
+    authored ?? String(Math.round(value * 10) / 10);
+  const a = show(first, firstAuthored);
+  const b = show(second, secondAuthored);
+  return a === b ? firstAuthored : `${a}, ${b}`;
 }
 
 interface FourSideSpacingPropertiesProps {
@@ -1052,6 +1088,18 @@ function FourSideSpacingProperties({
   const verticalValue = value.top;
   const horizontalMixed = Boolean(mixed?.left || mixed?.right);
   const verticalMixed = Boolean(mixed?.top || mixed?.bottom);
+  const horizontalText = pairedSpacingText(
+    value.left,
+    value.right,
+    textValues?.left,
+    textValues?.right,
+  );
+  const verticalText = pairedSpacingText(
+    value.top,
+    value.bottom,
+    textValues?.top,
+    textValues?.bottom,
+  );
 
   const update = (
     side: keyof AutoLayoutPadding,
@@ -1069,109 +1117,113 @@ function FourSideSpacingProperties({
     );
   };
 
+  const captionId = useId();
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="flex min-w-0 flex-col gap-1"
-      onPointerEnter={() => postSpacingPreview(previewKind)}
-      onPointerLeave={(event) => {
-        if (!event.currentTarget.contains(document.activeElement))
-          postSpacingPreview("");
-      }}
-      onFocus={() => postSpacingPreview(previewKind)}
-      onBlur={(event) => {
-        if (
-          !event.currentTarget.contains(event.relatedTarget) &&
-          !event.currentTarget.matches(":hover")
-        )
-          postSpacingPreview("");
-      }}
-    >
-      {linked ? (
-        <InspectorGrid className={gridClass}>
-          <div className="min-w-0">
-            <SpacingField
-              groupLabel={label}
-              icon={IconPaddingHorizontal}
-              ariaLabel={sideLabels.left + " / " + sideLabels.right}
-              value={horizontalValue}
-              textValue={textValues?.left}
-              mixed={horizontalMixed}
-              min={min}
-              onChange={(next, meta) =>
-                update("left", { ...value, left: next, right: next }, meta)
-              }
-              disabled={disabled}
-            />
-          </div>
-          <div className="min-w-0">
-            <SpacingField
-              groupLabel={label}
-              icon={IconPaddingVertical}
-              ariaLabel={sideLabels.top + " / " + sideLabels.bottom}
-              value={verticalValue}
-              textValue={textValues?.top}
-              mixed={verticalMixed}
-              min={min}
-              onChange={(next, meta) =>
-                update("top", { ...value, top: next, bottom: next }, meta)
-              }
-              disabled={disabled}
-            />
-          </div>
-          <div className={actionClass}>
-            <SpacingLinkButton
-              linked
-              disabled={disabled}
-              linkLabel={linkLabel}
-              unlinkLabel={unlinkLabel}
-              onToggle={() => onLinkedChange(false)}
-            />
-          </div>
-        </InspectorGrid>
-      ) : (
-        <InspectorGrid className={gridClass}>
-          {(
-            [
-              ["top", IconBorderTop],
-              ["right", IconBorderRight],
-              ["bottom", IconBorderBottom],
-              ["left", IconBorderLeft],
-            ] as const
-          ).map(([side, icon], index) => (
-            <Fragment key={side}>
-              <div className="min-w-0">
-                <SpacingField
-                  groupLabel={label}
-                  icon={icon}
-                  ariaLabel={sideLabels[side]}
-                  value={value[side]}
-                  textValue={textValues?.[side]}
-                  mixed={mixed?.[side]}
-                  min={min}
-                  onChange={(next, meta) =>
-                    update(side, { ...value, [side]: next }, meta)
-                  }
-                  disabled={disabled}
-                />
-              </div>
-              {index === 1 ? (
-                <div className={actionClass}>
-                  <SpacingLinkButton
-                    linked={false}
+    <InspectorField>
+      <span id={captionId}>{label}</span>
+      <div
+        role="group"
+        aria-labelledby={captionId}
+        className="flex min-w-0 flex-col gap-1"
+        onPointerEnter={() => postSpacingPreview(previewKind)}
+        onPointerLeave={(event) => {
+          if (!event.currentTarget.contains(document.activeElement))
+            postSpacingPreview("");
+        }}
+        onFocus={() => postSpacingPreview(previewKind)}
+        onBlur={(event) => {
+          if (
+            !event.currentTarget.contains(event.relatedTarget) &&
+            !event.currentTarget.matches(":hover")
+          )
+            postSpacingPreview("");
+        }}
+      >
+        {linked ? (
+          <InspectorGrid className={gridClass}>
+            <div className="min-w-0">
+              <SpacingField
+                groupLabel={label}
+                icon={IconPaddingHorizontal}
+                ariaLabel={sideLabels.left + " / " + sideLabels.right}
+                value={horizontalValue}
+                textValue={horizontalText}
+                mixed={horizontalMixed}
+                min={min}
+                onChange={(next, meta) =>
+                  update("left", { ...value, left: next, right: next }, meta)
+                }
+                disabled={disabled}
+              />
+            </div>
+            <div className="min-w-0">
+              <SpacingField
+                groupLabel={label}
+                icon={IconPaddingVertical}
+                ariaLabel={sideLabels.top + " / " + sideLabels.bottom}
+                value={verticalValue}
+                textValue={verticalText}
+                mixed={verticalMixed}
+                min={min}
+                onChange={(next, meta) =>
+                  update("top", { ...value, top: next, bottom: next }, meta)
+                }
+                disabled={disabled}
+              />
+            </div>
+            <div className={actionClass}>
+              <SpacingLinkButton
+                linked
+                disabled={disabled}
+                linkLabel={linkLabel}
+                unlinkLabel={unlinkLabel}
+                onToggle={() => onLinkedChange(false)}
+              />
+            </div>
+          </InspectorGrid>
+        ) : (
+          <InspectorGrid className={gridClass}>
+            {(
+              [
+                ["top", BorderTopIcon],
+                ["right", BorderRightIcon],
+                ["bottom", BorderBottomIcon],
+                ["left", BorderLeftIcon],
+              ] as const
+            ).map(([side, icon], index) => (
+              <Fragment key={side}>
+                <div className="min-w-0">
+                  <SpacingField
+                    groupLabel={label}
+                    icon={icon}
+                    ariaLabel={sideLabels[side]}
+                    value={value[side]}
+                    textValue={textValues?.[side]}
+                    mixed={mixed?.[side]}
+                    min={min}
+                    onChange={(next, meta) =>
+                      update(side, { ...value, [side]: next }, meta)
+                    }
                     disabled={disabled}
-                    linkLabel={linkLabel}
-                    unlinkLabel={unlinkLabel}
-                    onToggle={() => onLinkedChange(true)}
                   />
                 </div>
-              ) : null}
-            </Fragment>
-          ))}
-        </InspectorGrid>
-      )}
-    </div>
+                {index === 1 ? (
+                  <div className={actionClass}>
+                    <SpacingLinkButton
+                      linked={false}
+                      disabled={disabled}
+                      linkLabel={linkLabel}
+                      unlinkLabel={unlinkLabel}
+                      onToggle={() => onLinkedChange(true)}
+                    />
+                  </div>
+                ) : null}
+              </Fragment>
+            ))}
+          </InspectorGrid>
+        )}
+      </div>
+    </InspectorField>
   );
 }
 
@@ -1297,14 +1349,14 @@ function SpacingLinkButton({
           <IconButton
             type="button"
             variant="ghost"
-            color={linked ? "accent" : "gray"}
+            color="gray"
             disabled={disabled}
             aria-label={linked ? unlinkLabel : linkLabel}
             onClick={onToggle}
           />
         }
       >
-        {linked ? <IconBoxPadding /> : <IconBoxModel2 />}
+        {linked ? <PaddingIcon /> : <BoxModelIcon />}
       </TooltipTrigger>
       <TooltipPopup>{linked ? unlinkLabel : linkLabel}</TooltipPopup>
     </Tooltip>
@@ -1330,11 +1382,9 @@ export interface SizingFieldProps {
   disabled: boolean;
   onChange: (value: AutoLayoutSizing) => void;
   onSizeChange?: (px: number, meta?: ScrubInputChangeMeta) => void;
-  onMinMaxChange?: (
+  onAddConstraint?: (
     axis: AutoLayoutSizingAxis,
-    kind: "min" | "max",
-    value: number | null,
-    meta?: ScrubInputChangeMeta,
+    kind: SizingConstraintKind,
   ) => void;
   onApplyVariable?: (axis: AutoLayoutSizingAxis) => void;
   tokenBinding?: Omit<TokenFieldBinding, "extraGroups">;
@@ -1354,12 +1404,11 @@ export function SizingField({
   disabled,
   onChange,
   onSizeChange,
-  onMinMaxChange,
+  onAddConstraint,
   onApplyVariable,
   tokenBinding,
 }: SizingFieldProps) {
   const labels = { ...DEFAULT_AUTO_LAYOUT_LABELS, ...labelOverrides };
-  const t = useT();
   const tokenMenu = useTokenFieldMenu(tokenBinding);
   const isWidth = sizingAxis === "horizontal";
 
@@ -1381,10 +1430,13 @@ export function SizingField({
 
   const addMinLabel = isWidth ? labels.addMinWidth : labels.addMinHeight;
   const addMaxLabel = isWidth ? labels.addMaxWidth : labels.addMaxHeight;
-  const minLabel = isWidth ? labels.minWidth : labels.minHeight;
-  const maxLabel = isWidth ? labels.maxWidth : labels.maxHeight;
 
-  const editableSizeChange = value === "fixed" ? onSizeChange : undefined;
+  const editableSizeChange = onSizeChange
+    ? (px: number, meta?: ScrubInputChangeMeta) => {
+        if (showWord) onChange("fixed");
+        onSizeChange(px, meta);
+      }
+    : undefined;
 
   const handleShortcut = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (
@@ -1406,166 +1458,138 @@ export function SizingField({
     onChange(next);
   };
 
-  const openEditor = (kind: "min" | "max") => {
-    const seed = Math.max(0, roundToOneDecimal(resolvedSize ?? 0));
-    const seedValue = kind === "min" ? seed : seed || 1;
-    onMinMaxChange?.(sizingAxis, kind, seedValue);
-  };
+  const sizingGroups: TokenFieldExtraGroup[] = [
+    {
+      key: "mode",
+      items: [
+        {
+          key: "fixed",
+          label: labels.fixed,
+          active: !autoMode?.active && value === "fixed",
+          onSelect: () => onChange("fixed"),
+        },
+        ...(canHug
+          ? [
+              {
+                key: "hug",
+                label: labels.hugContents,
+                active: !autoMode?.active && value === "hug",
+                onSelect: () => onChange("hug"),
+              },
+            ]
+          : []),
+        ...(canFill
+          ? [
+              {
+                key: "fill",
+                label: labels.fillContainer,
+                active: !autoMode?.active && value === "fill",
+                onSelect: () => onChange("fill"),
+              },
+            ]
+          : []),
+        ...(autoMode
+          ? [
+              {
+                key: "auto",
+                label: autoMode.label,
+                active: autoMode.active,
+                onSelect: autoMode.onSelect,
+              },
+            ]
+          : []),
+      ],
+    },
+    ...(showAdvancedOptions && onAddConstraint
+      ? [
+          {
+            key: "constraints",
+            items: [
+              {
+                key: "min",
+                label: addMinLabel,
+                disabled: hasMin,
+                onSelect: () => onAddConstraint(sizingAxis, "min"),
+              },
+              {
+                key: "max",
+                label: addMaxLabel,
+                disabled: hasMax,
+                onSelect: () => onAddConstraint(sizingAxis, "max"),
+              },
+            ],
+          },
+        ]
+      : []),
+    ...(showAdvancedOptions && !tokenBinding
+      ? [
+          {
+            key: "variable",
+            items: [
+              {
+                key: "apply",
+                label: labels.applyVariable,
+                disabled: !onApplyVariable,
+                onSelect: () => onApplyVariable?.(sizingAxis),
+              },
+            ],
+          },
+        ]
+      : []),
+  ];
 
   const dropdownContent = (
     <MenuPopup size="sm" align="start" sideOffset={4}>
-      {tokenBinding && tokenMenu.boundVar ? (
-        <>
-          <SizingMenuItem
-            label={t("designEditor.tokens.field.detach")}
-            onSelect={() => tokenBinding.onDetach(tokenMenu.boundResolved)}
-          />
-          <MenuSeparator />
-        </>
+      {tokenBinding ? (
+        <TokenMenuItems
+          binding={tokenBinding}
+          menu={tokenMenu}
+          trailingSeparator
+        />
       ) : null}
-      {tokenBinding &&
-      (tokenMenu.status === "loading" || tokenMenu.status === "error") ? (
-        <>
-          <MenuGroupLabel>
-            {tokenMenu.status === "loading"
-              ? t("designEditor.tokens.field.loading")
-              : t("editPanel.colorPicker.tokensFailed")}
-          </MenuGroupLabel>
-          <MenuSeparator />
-        </>
-      ) : null}
-      {tokenBinding && tokenMenu.groups.length > 0 ? (
-        <>
-          {tokenMenu.groups.map((group) => (
-            <MenuGroup key={group.key}>
-              {group.label ? (
-                <MenuGroupLabel>{group.label}</MenuGroupLabel>
-              ) : null}
-              {group.options.map((option) => (
-                <MenuItem
-                  key={option.cssVar}
-                  data-token-field-option={option.name}
-                  onClick={() =>
-                    tokenBinding.onBind(option.cssVar, option.resolved)
-                  }
-                >
-                  <span className="min-w-0 flex-1 truncate">{option.name}</span>
-                  <Text color="gray" className="shrink-0 tabular-nums">
-                    {option.value}
-                  </Text>
-                </MenuItem>
-              ))}
-            </MenuGroup>
+      {sizingGroups.map((group, index) => (
+        <Fragment key={group.key}>
+          {index ? <MenuSeparator /> : null}
+          {group.items.map((item) => (
+            <SizingMenuItem
+              key={item.key}
+              label={item.label}
+              active={item.active ?? false}
+              disabled={item.disabled ?? false}
+              onSelect={item.onSelect}
+            />
           ))}
-          <MenuSeparator />
-        </>
-      ) : null}
-      <SizingMenuItem
-        label={labels.fixed}
-        active={!autoMode?.active && value === "fixed"}
-        onSelect={() => onChange("fixed")}
-      />
-      {canHug ? (
-        <SizingMenuItem
-          label={labels.hugContents}
-          active={!autoMode?.active && value === "hug"}
-          onSelect={() => onChange("hug")}
-        />
-      ) : null}
-      {canFill ? (
-        <SizingMenuItem
-          label={labels.fillContainer}
-          active={!autoMode?.active && value === "fill"}
-          onSelect={() => onChange("fill")}
-        />
-      ) : null}
-      {autoMode ? (
-        <SizingMenuItem
-          label={autoMode.label}
-          active={autoMode.active}
-          onSelect={autoMode.onSelect}
-        />
-      ) : null}
-
-      {showAdvancedOptions && onMinMaxChange ? (
-        <>
-          <MenuSeparator />
-          <SizingMenuItem
-            label={addMinLabel}
-            active={hasMin}
-            disabled={hasMin}
-            onSelect={() => openEditor("min")}
-          />
-          <SizingMenuItem
-            label={addMaxLabel}
-            active={hasMax}
-            disabled={hasMax}
-            onSelect={() => openEditor("max")}
-          />
-        </>
-      ) : null}
-
-      {showAdvancedOptions && !tokenBinding ? (
-        <>
-          <MenuSeparator />
-          <SizingMenuItem
-            label={labels.applyVariable}
-            disabled={!onApplyVariable}
-            onSelect={() => onApplyVariable?.(sizingAxis)}
-          />
-        </>
-      ) : null}
+        </Fragment>
+      ))}
     </MenuPopup>
   );
 
   return (
     <div className="flex min-w-0 flex-col gap-1" onKeyDown={handleShortcut}>
-      <Menu onOpenChange={(open) => open && tokenMenu.request()}>
-        {editableSizeChange ? (
-          <TokenScrubInput
-            tokenBinding={tokenBinding}
-            showChevron={false}
-            label={axis}
-            ariaLabel={`${axis} size in pixels`}
-            tooltipLabel={`${axis} size`}
-            icon={null}
-            value={mixed ? 0 : Math.round(resolvedSize ?? 0)}
-            onChange={(next, meta) =>
-              editableSizeChange(Math.max(0, Math.round(next)), meta)
-            }
-            mixed={mixed}
-            unit="px"
-            min={0}
-            step={1}
-            precision={0}
-            disabled={disabled}
-            trailing={
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <MenuTrigger
-                      render={
-                        <IconButton
-                          type="button"
-                          variant="ghost"
-                          color="gray"
-                          size="sm"
-                          aria-label={`${axis} sizing mode — ${modeLabel}`}
-                          disabled={disabled}
-                        />
-                      }
-                    />
-                  }
-                >
-                  <IconChevronDown />
-                </TooltipTrigger>
-                <TooltipPopup>
-                  {`${axis} · ${modeLabel} — click to change sizing mode`}
-                </TooltipPopup>
-              </Tooltip>
-            }
-          />
-        ) : (
+      {editableSizeChange ? (
+        <TokenScrubInput
+          tokenBinding={{
+            ...(tokenBinding ?? NO_FIELD_TOKENS),
+            extraGroups: sizingGroups,
+          }}
+          label={axis}
+          ariaLabel={`${axis} size in pixels`}
+          tooltipLabel={`${axis} size`}
+          icon={null}
+          value={mixed ? 0 : Math.round(resolvedSize ?? 0)}
+          {...(showWord && !mixed && { textValue: modeLabel })}
+          onChange={(next, meta) =>
+            editableSizeChange(Math.max(0, Math.round(next)), meta)
+          }
+          mixed={mixed}
+          unit="px"
+          min={0}
+          step={1}
+          precision={0}
+          disabled={disabled}
+        />
+      ) : (
+        <Menu onOpenChange={(open) => open && tokenMenu.request()}>
           <Tooltip>
             <TooltipTrigger
               render={
@@ -1584,48 +1608,16 @@ export function SizingField({
               }
             >
               <span>{axis}</span>
-              <span className="shrink-0 grow text-left">{sizeText}</span>
-              {showWord ? (
-                <span className="min-w-0 truncate">{modeLabel}</span>
-              ) : null}
-              <IconChevronDown />
+              <span className="min-w-0 grow truncate text-left">
+                {showWord ? modeLabel : sizeText}
+              </span>
+              <ChevronDownIcon />
             </TooltipTrigger>
             <TooltipPopup>{`${axis} · ${modeLabel} — click to change sizing mode`}</TooltipPopup>
           </Tooltip>
-        )}
-        {dropdownContent}
-      </Menu>
-
-      {hasMin ? (
-        <ConstraintSubRow
-          label={minLabel}
-          icon={IconSizingMin}
-          value={minValue ?? 0}
-          disabled={disabled}
-          removeLabel={labels.removeConstraint}
-          onChange={(next, meta) =>
-            onMinMaxChange?.(sizingAxis, "min", next, meta)
-          }
-          onRemove={() => {
-            onMinMaxChange?.(sizingAxis, "min", null);
-          }}
-        />
-      ) : null}
-      {hasMax ? (
-        <ConstraintSubRow
-          label={maxLabel}
-          icon={IconSizingMax}
-          value={maxValue ?? 0}
-          disabled={disabled}
-          removeLabel={labels.removeConstraint}
-          onChange={(next, meta) =>
-            onMinMaxChange?.(sizingAxis, "max", next, meta)
-          }
-          onRemove={() => {
-            onMinMaxChange?.(sizingAxis, "max", null);
-          }}
-        />
-      ) : null}
+          {dropdownContent}
+        </Menu>
+      )}
     </div>
   );
 }
@@ -1646,65 +1638,193 @@ function SizingMenuItem({
       data-design-sizing-menu-item={label}
       disabled={disabled}
       onClick={onSelect}
-      trailing={active ? <IconCheck /> : null}
+      trailing={active ? <CheckIcon /> : null}
     >
       <span className="min-w-0 flex-1 truncate">{label}</span>
     </MenuItem>
   );
 }
 
-function ConstraintSubRow({
+export type SizingConstraintKind = "min" | "max";
+
+export type SizingConstraintSlot =
+  `${SizingConstraintKind}-${AutoLayoutSizingAxis}`;
+
+export function useOpenSizingConstraints(resetKey: string) {
+  const [state, setState] = useState<{
+    key: string;
+    slots: SizingConstraintSlot[];
+  }>({ key: resetKey, slots: [] });
+  const slots = state.key === resetKey ? state.slots : [];
+  return {
+    slots,
+    open: (axis: AutoLayoutSizingAxis, kind: SizingConstraintKind) =>
+      setState({
+        key: resetKey,
+        slots: [...new Set([...slots, `${kind}-${axis}` as const])],
+      }),
+    close: (slot: SizingConstraintSlot) =>
+      setState({ key: resetKey, slots: slots.filter((s) => s !== slot) }),
+  };
+}
+
+export function SizingConstraintRows({
+  width,
+  height,
+  currentSize,
+  openSlots,
+  onClose,
+  disabled = false,
+  labels: labelOverrides,
+  tokenBinding,
+  onChange,
+}: {
+  width?: SizingFieldMinMax | undefined;
+  height?: SizingFieldMinMax | undefined;
+  currentSize?: Partial<Record<AutoLayoutSizingAxis, number | null>>;
+  openSlots: SizingConstraintSlot[];
+  onClose: (slot: SizingConstraintSlot) => void;
+  disabled?: boolean;
+  labels?: Partial<AutoLayoutMatrixLabels>;
+  tokenBinding?: (
+    axis: AutoLayoutSizingAxis,
+    kind: SizingConstraintKind,
+  ) => Omit<TokenFieldBinding, "extraGroups"> | undefined;
+  onChange: (
+    axis: AutoLayoutSizingAxis,
+    kind: SizingConstraintKind,
+    value: number | null,
+    meta?: ScrubInputChangeMeta,
+  ) => void;
+}) {
+  const labels = { ...DEFAULT_AUTO_LAYOUT_LABELS, ...labelOverrides };
+  const valueOf = (axis: AutoLayoutSizingAxis, kind: SizingConstraintKind) =>
+    (axis === "horizontal" ? width : height)?.[kind] ?? null;
+  const column = (axis: AutoLayoutSizingAxis) =>
+    (["min", "max"] as const).filter(
+      (kind) =>
+        valueOf(axis, kind) != null || openSlots.includes(`${kind}-${axis}`),
+    );
+  const columns = {
+    horizontal: column("horizontal"),
+    vertical: column("vertical"),
+  };
+  const rowCount = Math.max(columns.horizontal.length, columns.vertical.length);
+  const cellKinds = (axis: AutoLayoutSizingAxis) =>
+    rowCount === 2 ? (["min", "max"] as const) : columns[axis];
+
+  const field = (axis: AutoLayoutSizingAxis, kind: SizingConstraintKind) => {
+    const horizontal = axis === "horizontal";
+    const [label, shortLabel, removeLabel] = horizontal
+      ? kind === "min"
+        ? [labels.minWidth, labels.minWidthShort, labels.removeMinWidth]
+        : [labels.maxWidth, labels.maxWidthShort, labels.removeMaxWidth]
+      : kind === "min"
+        ? [labels.minHeight, labels.minHeightShort, labels.removeMinHeight]
+        : [labels.maxHeight, labels.maxHeightShort, labels.removeMaxHeight];
+    const value = valueOf(axis, kind);
+    const current = currentSize?.[axis];
+    return (
+      <SizingConstraintField
+        key={`${kind}-${axis}`}
+        label={label}
+        shortLabel={shortLabel}
+        value={value}
+        disabled={disabled}
+        tokenBinding={tokenBinding?.(axis, kind)}
+        currentLabel={
+          horizontal ? labels.setToCurrentWidth : labels.setToCurrentHeight
+        }
+        removeLabel={removeLabel}
+        onSetToCurrent={
+          current == null
+            ? undefined
+            : () => onChange(axis, kind, roundToOneDecimal(current))
+        }
+        onRemove={() => {
+          if (value != null) onChange(axis, kind, null);
+          onClose(`${kind}-${axis}`);
+        }}
+        onChange={(next, meta) =>
+          onChange(axis, kind, Math.max(0, roundToOneDecimal(next)), meta)
+        }
+      />
+    );
+  };
+
+  return Array.from({ length: rowCount }, (_, row) => (
+    <Fragment key={row}>
+      {(["horizontal", "vertical"] as const).map((axis) => {
+        const kind = cellKinds(axis).find((_, index) => index === row);
+        return kind ? field(axis, kind) : <div key={axis} />;
+      })}
+      <div />
+    </Fragment>
+  ));
+}
+
+function SizingConstraintField({
   label,
-  icon,
+  shortLabel,
   value,
   disabled,
+  tokenBinding,
+  currentLabel,
   removeLabel,
-  onChange,
+  onSetToCurrent,
   onRemove,
+  onChange,
 }: {
   label: string;
-  icon: NonNullable<ScrubInputProps["icon"]>;
-  value: number;
+  shortLabel: string;
+  value: number | null;
   disabled: boolean;
+  tokenBinding: Omit<TokenFieldBinding, "extraGroups"> | undefined;
+  currentLabel: string;
   removeLabel: string;
-  onChange: (value: number, meta?: ScrubInputChangeMeta) => void;
+  onSetToCurrent: (() => void) | undefined;
   onRemove: () => void;
+  onChange: (value: number, meta?: ScrubInputChangeMeta) => void;
 }) {
   return (
-    <ScrubInput
-      label={label}
-      ariaLabel={label}
-      icon={icon}
-      prefix="icon"
-      value={value}
-      onChange={(next, meta) =>
-        onChange(Math.max(0, roundToOneDecimal(next)), meta)
-      }
-      unit="px"
-      min={0}
-      step={1}
-      precision={1}
-      disabled={disabled}
-      trailing={
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <IconButton
-                type="button"
-                variant="ghost"
-                color="gray"
-                size="sm"
-                aria-label={removeLabel}
-                disabled={disabled}
-                onClick={onRemove}
-              />
-            }
-          >
-            <IconSizingRemove />
-          </TooltipTrigger>
-          <TooltipPopup>{removeLabel}</TooltipPopup>
-        </Tooltip>
-      }
-    />
+    <div className="min-w-0">
+      <TokenScrubInput
+        tokenBinding={{
+          ...(tokenBinding ?? NO_FIELD_TOKENS),
+          extraGroups: [
+            {
+              key: "constraint",
+              items: [
+                {
+                  key: "current",
+                  label: currentLabel,
+                  disabled: !onSetToCurrent,
+                  onSelect: () => onSetToCurrent?.(),
+                },
+                { key: "remove", label: removeLabel, onSelect: onRemove },
+              ],
+            },
+          ],
+        }}
+        label={shortLabel}
+        ariaLabel={label}
+        value={value ?? 0}
+        mixed={value == null}
+        mixedLabel=""
+        onChange={onChange}
+        unit="px"
+        min={0}
+        step={1}
+        precision={1}
+        disabled={disabled}
+      />
+    </div>
   );
 }
+
+const NO_FIELD_TOKENS: Omit<TokenFieldBinding, "extraGroups"> = {
+  accepts: [],
+  authored: undefined,
+  onBind: () => {},
+  onDetach: () => {},
+};

@@ -64,8 +64,11 @@ standard control; keep product-specific layout and visual decisions here.
 Hold every new or customized surface to the host app's native UX bar: reuse its
 sheets, menus, composers, focus states, and motion rather than raw styled
 elements or hardcoded colors; ship zero duplicate or unwired controls; blend
-adjacent surface edges seamlessly; and respect native scroll/swipe gesture
-ownership. Use imagery only when it clarifies the subject, never as filler.
+adjacent surface edges seamlessly; give swipe, drag, and hover-menu boundaries
+forgiving coyote time; keep next-click affordances legible (clear information
+scent); degrade gracefully on offline or error states instead of breaking or
+faking success; and respect native scroll/swipe gesture ownership. Use imagery
+only when it clarifies the subject, never as filler.
 
 ## Coordinate the UI with the agent
 

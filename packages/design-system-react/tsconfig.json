@@ -5,6 +5,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -14,9 +15,12 @@
     "types": ["node"]
   },
   "include": [
+    "benchmark/**/*.ts",
     "examples/**/*.tsx",
     "scripts/**/*.ts",
     "src/**/*.ts",
-    "dist/**/*.d.ts"
+    "dist/**/*.d.ts",
+    "recipes/**/*.tsx",
+    "tools/**/*.ts"
   ]
 }

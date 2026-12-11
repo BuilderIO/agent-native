@@ -1489,11 +1489,12 @@ export class BrowserControlService {
       );
     }
     const observationId = crypto.randomUUID();
-    const cleanedNodes = (tree.nodes ?? []).slice(0, maxNodes).map(cleanAxNode);
+    const visibleNodes = (tree.nodes ?? []).slice(0, maxNodes);
+    const cleanedNodes = visibleNodes.map(cleanAxNode);
     session.observation = {
       id: observationId,
       targets: new Map(
-        (tree.nodes ?? []).flatMap((node) =>
+        visibleNodes.flatMap((node) =>
           typeof node.backendDOMNodeId === "number"
             ? [
                 [

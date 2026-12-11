@@ -81,7 +81,13 @@ import { actions } from "../../../.generated/actions";
 export default createNitroHandler(actions);
 ```
 
+In Nuxt, run `npx @agent-native/actions generate` after you add an action, so the types know about it.
+
+If `vue-tsc` crashes on type-checking, check your TypeScript version: `pnpm add -D typescript` now installs TypeScript 7, which `vue-tsc` 3.3 can't run on. Pin `typescript@<7` until `vue-tsc` supports it.
+
 ## Usage {#usage}
+
+The example imports the package's default composables for brevity. They aren't typed per action yet, so in your app build a typed module with `createVueActionHooks<AppActions>()` (with `AppActions` from `.generated/actions`) and import `useActionQuery` and `useActionMutation` from it.
 
 Pass a reactive getter `() => input` to `useActionQuery` so changes to refs refetch automatically:
 
@@ -110,7 +116,7 @@ const createTodo = useActionMutation("create-todo", {
 
 ### SSR Cookie Forwarding in Nuxt {#custom-client}
 
-Pass Nuxt's `useRequestFetch()` into `createVueActionHooks<AppActions>()` to forward cookies during SSR:
+To forward the visitor's cookies during SSR, pass the request event's `fetch` into `createVueActionHooks<AppActions>()`. Don't pass `useRequestFetch()`: it returns parsed bodies rather than `Response` objects, so every action call fails. On the client, `useRequestEvent()` is undefined and the hooks use the global `fetch`:
 
 ```ts
 import { createVueActionHooks } from "@agent-native/actions/vue";
@@ -119,7 +125,7 @@ import type { AppActions } from "../.generated/actions";
 export function useAppActions() {
   return createVueActionHooks<AppActions>({
     baseUrl: "/api/agent-native/actions",
-    fetch: useRequestFetch() as typeof fetch,
+    fetch: useRequestEvent()?.fetch as typeof fetch | undefined,
   });
 }
 ```

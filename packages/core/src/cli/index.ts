@@ -452,6 +452,14 @@ function inferFirstPartyTemplate(cwd: string): string | undefined {
 
 // What `build` was doing when it ended, for its finished event.
 let buildStep = "doctor";
+let buildStdoutClosed = false;
+
+function tolerateClosedBuildStdout(): void {
+  process.stdout.on("error", (err: NodeJS.ErrnoException) => {
+    if (err.code !== "EPIPE") throw err;
+    buildStdoutClosed = true;
+  });
+}
 
 function runBuildStep(
   cmd: string,
@@ -466,7 +474,7 @@ function runBuildStep(
     });
 
     child.stdout?.on("data", (chunk: Buffer) => {
-      process.stdout.write(chunk);
+      if (!buildStdoutClosed) process.stdout.write(chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
       process.stderr.write(chunk);
@@ -597,6 +605,7 @@ switch (command) {
         }),
       );
     }
+    tolerateClosedBuildStdout();
     (async () => {
       try {
         const { runDoctorBuildHook } = await import("./doctor.js");

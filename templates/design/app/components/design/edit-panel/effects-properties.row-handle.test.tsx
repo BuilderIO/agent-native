@@ -107,10 +107,10 @@ describe("EffectsProperties shadow row", () => {
           </QueryClientProvider>,
         ),
       );
-      const trigger = Array.from(container.querySelectorAll("button")).find(
-        (button) => button.textContent === "editPanel.labels.dropShadow",
+      const trigger = container.querySelector<HTMLButtonElement>(
+        'button[aria-label="editPanel.labels.dropShadow"]',
       );
-      expect(trigger).toBeDefined();
+      expect(trigger).not.toBeNull();
       await act(async () => trigger?.click());
     }
 

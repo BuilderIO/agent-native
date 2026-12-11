@@ -1,10 +1,12 @@
 import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import { TokenChip } from "@agent-native/toolkit/ui/base-ui/token-chip";
 import type { ReactElement, ReactNode, Ref } from "react";
 
 import { InlinePaintField } from "./color-picker-fields";
 import {
   fillFieldEditText,
   parseFillFieldDraft,
+  readFillField,
   type FillFieldReading,
 } from "./fill-field-reading";
 
@@ -78,7 +80,7 @@ export function PaintField({
     opacity !== null || trailing ? (
       <InputSlot side="right">
         {opacity !== null ? (
-          <div className="w-16">
+          <div className="w-12">
             <InlinePaintField
               variant="ghost"
               className="text-right"
@@ -116,6 +118,10 @@ export function PaintField({
           uppercase={reading.kind === "hex"}
           {...(reading.kind === "hex" ? { className: "uppercase" } : {})}
           parse={(draft) => parseFillFieldDraft(draft, alpha)}
+          display={(css) =>
+            fillFieldEditText(readFillField({ paint: "solid", value: css })) ??
+            css
+          }
           onCommit={onCommitText}
         >
           <InputSlot>{trigger}</InputSlot>
@@ -133,8 +139,14 @@ export function PaintField({
         title={title}
         disabled={disabled}
         value={readOnlyText(reading, mixedLabel)}
+        data-token-chip={reading.kind === "token" ? "" : undefined}
       >
         <InputSlot>{trigger}</InputSlot>
+        {reading.kind === "token" ? (
+          <InputSlot side="left" className="property-token-chip" aria-hidden>
+            <TokenChip>{reading.name}</TokenChip>
+          </InputSlot>
+        ) : null}
         {tail}
       </Input>
     </div>

@@ -5,7 +5,7 @@ Give the region a height or width constraint on the scrolling axis. Select horiz
 ```tsx
 import { ScrollArea } from "@agent-native/toolkit/ui/base-ui/scroll-area";
 
-function ProjectActivity({
+export function ProjectActivity({
   entries,
 }: {
   entries: { id: string; title: string }[];

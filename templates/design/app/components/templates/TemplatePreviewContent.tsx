@@ -1,5 +1,5 @@
 import { SESSION_REPLAY_IFRAME_ATTRIBUTE } from "@agent-native/core/client/host";
-import { IconTemplate } from "@tabler/icons-react";
+import { LayoutIcon } from "@radix-ui/react-icons";
 import {
   useCallback,
   useEffect,
@@ -254,7 +254,7 @@ export function TemplatePreviewContent({
           className,
         )}
       >
-        <IconTemplate className="text-fg-subtle" />
+        <LayoutIcon className="text-fg-subtle" />
       </div>
     );
   }

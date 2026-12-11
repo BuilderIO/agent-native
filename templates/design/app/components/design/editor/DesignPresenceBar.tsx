@@ -36,7 +36,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
+import {
+  ChevronDownIcon,
+  Cross2Icon,
+  MagnifyingGlassIcon,
+} from "@radix-ui/react-icons";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
 
@@ -295,7 +299,7 @@ export function DesignPresenceBar({
           onClick={() => toggle(followed)}
         >
           {t("presence.followingName", { name: followed.name })}
-          <IconX aria-hidden />
+          <Cross2Icon aria-hidden />
         </Button>
       ) : null}
       <Popover onOpenChange={(open) => (open ? undefined : setQuery(""))}>
@@ -329,7 +333,7 @@ export function DesignPresenceBar({
                 </Avatar>
               ) : null}
             </AvatarGroup>
-            <IconChevronDown aria-hidden />
+            <ChevronDownIcon aria-hidden />
           </TooltipTrigger>
           <TooltipPopup side="bottom">{names.join(", ")}</TooltipPopup>
         </Tooltip>
@@ -397,7 +401,7 @@ export function DesignPresenceBar({
                 data-presence-nav
               >
                 <InputSlot>
-                  <IconSearch aria-hidden />
+                  <MagnifyingGlassIcon aria-hidden />
                 </InputSlot>
               </Input>
             </div>

@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "无法加载上下文。",
   "composer.contextLinkRequired": "请输入链接。",
   "composer.submitFailed": "无法提交。请重试。",
+  "composer.buildingDesignChanges": "正在构建设计更改",
+  "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "消息已发送，但仍有附件。请先移除附件再发送下一条消息。",
   "composer.addContext": "添加上下文",
@@ -3810,7 +3812,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新连接",
   "googleServices.retry": "重试",
   "googleServices.loadFailed": "无法检查 Google 访问权限。",
-  "connectAgent.pillLabel": "连接到你的代理",
+  "connectAgent.pillLabel": "连接你的所有代理",
   "connectAgent.copiedLabel": "已复制提示词",
   "connectAgent.copyFailed": "无法复制提示词",
   "connectAgent.menuItem": "连接到你的代理",

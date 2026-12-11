@@ -177,6 +177,16 @@ export const TwoApplications: StoryObj = {
 };
 export const NestedOverlays: StoryObj = {
   ...TwoApplications,
+  decorators: [
+    (Story) => (
+      <div className="grid gap-3">
+        <Story />
+        <p className="text-xs text-fg-muted">
+          Open Frame settings on either side to preview the local overlay theme.
+        </p>
+      </div>
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     const region = canvas.getByTestId("library");
     const themed = within(region);

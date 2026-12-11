@@ -5,26 +5,27 @@ import {
   ThreadRowList,
   ThreadRow,
   ThreadRowHeader,
-  ThreadRowMedia,
   ThreadRowIndicator,
   ThreadRowMeta,
   ThreadRowBody,
-  ThreadRowFooter,
 } from "@agent-native/toolkit/ui/base-ui/thread-row";
 
-<ThreadRowList>
-  <li>
-    <ThreadRow unread onClick={open}>
-      <ThreadRowHeader>
-        <ThreadRowMedia>{avatars}</ThreadRowMedia>
-        <ThreadRowIndicator dot />
-      </ThreadRowHeader>
-      <ThreadRowMeta>
-        <span>Ana</span>
-        <span>Yesterday</span>
-      </ThreadRowMeta>
-      <ThreadRowBody>Copy button needs a copied state.</ThreadRowBody>
-    </ThreadRow>
-  </li>
-</ThreadRowList>;
+export function ThreadPreview({ onOpen }: { onOpen: () => void }) {
+  return (
+    <ThreadRowList>
+      <li>
+        <ThreadRow unread selected onClick={onOpen}>
+          <ThreadRowHeader>
+            <ThreadRowIndicator dot />
+          </ThreadRowHeader>
+          <ThreadRowMeta>
+            <span>Ana</span>
+            <span>Yesterday</span>
+          </ThreadRowMeta>
+          <ThreadRowBody>Copy button needs a copied state.</ThreadRowBody>
+        </ThreadRow>
+      </li>
+    </ThreadRowList>
+  );
+}
 ```

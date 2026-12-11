@@ -923,6 +923,53 @@ function pendingSuggestion(id: string) {
   });
 }
 
+it.each([
+  { presentation: "inline", compact: false, decidable: true, overlays: true },
+  { presentation: "inline", compact: false, decidable: false, overlays: false },
+  { presentation: "inline", compact: true, decidable: true, overlays: false },
+  { presentation: "history", compact: false, decidable: true, overlays: false },
+] as const)(
+  "draws a suggestion's reactions and menu before its Accept ($presentation, compact $compact, decidable $decidable)",
+  async ({ presentation, compact, decidable, overlays }) => {
+    const suggestion = pendingSuggestion("pending-pointer-decision");
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    function Harness() {
+      const drafts = useCommentReplyDrafts("document-quiet-actions");
+      return (
+        <CommentsSidebar
+          replyDrafts={drafts}
+          documentId="document-quiet-actions"
+          suggestions={[suggestion]}
+          presentation={presentation}
+          compact={compact}
+          canComment
+          canDecideSuggestions={decidable}
+          onDecideSuggestion={vi.fn()}
+          forceVisible
+        />
+      );
+    }
+    try {
+      await act(async () => root.render(<Harness />));
+      const quiet = container.querySelector(
+        `[data-suggestion-id="${suggestion.id}"] [data-comment-quiet-actions]`,
+      );
+      const classes = quiet?.className.split(" ") ?? [];
+      expect(classes).toContain("order-first");
+      expect(classes.includes("absolute")).toBe(overlays);
+      expect(
+        quiet?.querySelector('[aria-label="comments.moreActions"]'),
+      ).not.toBeNull();
+      expect(quiet?.querySelector("[data-suggestion-decision]")).toBeNull();
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+    }
+  },
+);
+
 it("reaches a suggestion's Accept before its reactions and menu, with no stop on the card itself", async () => {
   const suggestion = pendingSuggestion("pending-pointer-decision");
   const container = document.createElement("div");

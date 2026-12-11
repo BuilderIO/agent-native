@@ -32,25 +32,24 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
   await expect.poll(() => app.selectedLayers()).toEqual(["Hero Frame"]);
   const before = await app.savedNodes(id);
 
-  // oracle-change: the Flow chooser only appears after Add auto layout, and Grid is a toggle button inside it.
-  await app.page.getByRole("button", { name: "Add auto layout" }).click();
+  // oracle-change: there is no Add auto layout button; choosing Flex in the Layout section's Flow row adds auto layout
+  const flow = app.page.getByRole("group", { name: "Flow", exact: true });
+  await flow.getByRole("button", { name: "Flex", exact: true }).click();
   await expect(app.node("gf-frame")).toHaveCSS("display", "flex");
   const rowOrder = ["gf-a", "gf-c", "gf-b", "gf-nested"];
   await app.settled();
   expect(childrenOf(await app.savedNodes(id), "gf-frame")).toStrictEqual(
     rowOrder,
   );
-  await app.page.getByRole("button", { name: "Grid", exact: true }).click();
+  // oracle-change: Grid is a button in the Flow row
+  await flow.getByRole("button", { name: "Grid", exact: true }).click();
 
   await expect(app.node("gf-frame")).toHaveCSS("display", "grid");
   await app.settled();
   const after = await app.savedNodes(id);
-  // oracle-change: Add auto layout runs first (layout-section addAutoLayout row) and hugs the frame to its children with flex gap and padding before Grid is picked.
+  // oracle-change: Add auto layout runs first and keeps the frame's size: the room around the children is free space, not padding, so no padding or size is written before Grid is picked.
   expect(styleOf(after.get("gf-frame"))).toEqual({
     ...styleOf(before.get("gf-frame")),
-    width: "384px",
-    height: "264px",
-    padding: "12px 80px 44px 16px",
     gap: "62px",
     "flex-direction": "row",
     display: "grid",
@@ -88,29 +87,29 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
     "gf-nested",
   ]);
 
-  // oracle-change: the row insets, 161px columns and 62px gap move the cells within the unchanged frame.
+  // oracle-change: with no padding, the 209px columns and 62px gap lay the cells out from the frame's own corner.
   expect(await app.designRect("gf-frame")).toEqual(frame);
   expect(await app.designRect("gf-a")).toEqual({
-    x: 96,
-    y: 152,
+    x: 80,
+    y: 140,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-b")).toEqual({
-    x: 96,
-    y: 294,
+    x: 80,
+    y: 282,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-c")).toEqual({
-    x: 319,
-    y: 152,
+    x: 351,
+    y: 140,
     width: 120,
     height: 80,
   });
   expect(await app.designRect("gf-nested")).toEqual({
-    x: 319,
-    y: 294,
+    x: 351,
+    y: 282,
     width: 140,
     height: 100,
   });

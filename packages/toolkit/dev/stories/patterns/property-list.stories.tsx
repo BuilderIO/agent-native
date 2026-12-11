@@ -16,7 +16,8 @@ import guide from "./property-list.docs.md?raw";
 
 function Fields() {
   const name = useId(),
-    size = useId();
+    size = useId(),
+    opacity = useId();
   return (
     <PropertyList>
       <PropertyRow>
@@ -36,6 +37,18 @@ function Fields() {
           <NumberField aria-label="Height" defaultValue={160} min={1}>
             <NumberFieldScrubArea>H</NumberFieldScrubArea>
           </NumberField>
+        </PropertyValue>
+      </PropertyRow>
+      <PropertyRow>
+        <PropertyLabel htmlFor={opacity}>Opacity</PropertyLabel>
+        <PropertyValue>
+          <NumberField
+            id={opacity}
+            placeholder="Mixed"
+            min={0}
+            max={100}
+            unit="percent"
+          />
         </PropertyValue>
       </PropertyRow>
     </PropertyList>

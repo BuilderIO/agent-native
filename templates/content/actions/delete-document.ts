@@ -14,6 +14,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import { deleteMirroredDocumentComments } from "../server/lib/document-comment-mirror.js";
 import { deleteDocumentImports } from "../server/lib/document-imports.js";
 import { clearPageLinks, clearPageNames } from "../server/lib/page-links.js";
 import { LOCAL_FOLDER_TRASH_ORIGIN } from "../shared/content-trash.js";
@@ -1278,14 +1279,20 @@ async function deleteCollectedDocuments(
           eq(schema.builderDocSidecars.ownerEmail, ownerEmail),
         ),
       );
-    await db
+    const deletedComments = await db
       .delete(schema.documentComments)
       .where(
         and(
           inArray(schema.documentComments.documentId, documentIdBatch),
           eq(schema.documentComments.ownerEmail, ownerEmail),
         ),
-      );
+      )
+      .returning({ documentId: schema.documentComments.documentId });
+    for (const documentId of new Set(
+      deletedComments.map((comment) => comment.documentId),
+    )) {
+      await deleteMirroredDocumentComments(documentId, "all");
+    }
     await db
       .delete(schema.documentShares)
       .where(inArray(schema.documentShares.resourceId, documentIdBatch));

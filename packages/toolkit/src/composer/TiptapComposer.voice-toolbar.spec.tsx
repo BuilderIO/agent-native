@@ -401,6 +401,29 @@ describe("TiptapComposer dictation", () => {
     );
   });
 
+  it("settles a live preview into one sentence that submits once", async () => {
+    const onSubmit = vi.fn();
+    voice.state = "recording";
+    await act(async () => root.render(<Harness onSubmit={onSubmit} />));
+
+    await act(async () => {
+      voice.options?.onLiveUpdate?.("make the header", " blue");
+    });
+    expect(slot("editor")?.textContent).toBe("make the header blue");
+
+    voice.state = "idle";
+    await act(async () => {
+      voice.options?.onTranscript("make the header blue");
+      root.render(<Harness onSubmit={onSubmit} />);
+    });
+    expect(slot("editor")?.textContent).toBe("make the header blue. ");
+
+    await act(async () => slot<HTMLButtonElement>("send-button")?.click());
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0][0]).toBe("make the header blue.");
+  });
+
   it("cancels dictation on Escape without inserting anything", async () => {
     voice.state = "recording";
     await act(async () => root.render(<Harness />));

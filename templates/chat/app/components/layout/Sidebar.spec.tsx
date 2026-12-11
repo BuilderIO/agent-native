@@ -39,6 +39,7 @@ vi.mock(
 );
 vi.mock("@agent-native/toolkit/app/org", () => ({ OrgSwitcher: () => null }));
 vi.mock("@agent-native/toolkit/app/shared", () => ({
+  EnvironmentBadge: () => null,
   openCommandMenu: vi.fn(),
 }));
 vi.mock("@agent-native/toolkit/app/shared/AgentNativeIcon", () => ({

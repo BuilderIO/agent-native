@@ -7,6 +7,8 @@ import { describe, expect, it } from "vitest";
 import {
   AutoLayoutMatrix,
   mirrorPaddingChange,
+  pairedSpacingText,
+  SizingConstraintRows,
   type AutoLayoutMatrixValue,
 } from "./AutoLayoutMatrix";
 
@@ -143,6 +145,53 @@ describe("AutoLayoutMatrix", () => {
     expect(markup).toContain("Mixed");
   });
 
+  it("shows both values in a collapsed padding pair that holds two different values", () => {
+    const markup = renderToStaticMarkup(
+      createElement(AutoLayoutMatrix, {
+        value: {
+          ...value,
+          padding: { top: 0, right: 122, bottom: 122, left: 0 },
+        },
+        onDirectionChange: noop,
+        onWrapChange: noop,
+        onAlignmentChange: noop,
+        onGapChange: noop,
+        onPaddingChange: noop,
+        onPaddingLinkedChange: noop,
+      }),
+    );
+
+    expect(markup.match(/value="0, 122"/g)).toHaveLength(2);
+  });
+
+  it("pairs only differing values and keeps an authored keyword for equal ones", () => {
+    expect(pairedSpacingText(0, 122, undefined, undefined)).toBe("0, 122");
+    expect(pairedSpacingText(4, 4, undefined, undefined)).toBeUndefined();
+    expect(pairedSpacingText(0, 0, "auto", "auto")).toBe("auto");
+    expect(pairedSpacingText(-4, 8.25, undefined, undefined)).toBe("-4, 8.3");
+    expect(pairedSpacingText(0, 10, "auto", undefined)).toBe("auto, 10");
+    expect(pairedSpacingText(0, 0, "auto", undefined)).toBe("auto, 0");
+  });
+
+  it("does not tint the padding link button with the accent colour", () => {
+    for (const paddingLinked of [true, false]) {
+      const markup = renderToStaticMarkup(
+        createElement(AutoLayoutMatrix, {
+          value: { ...value, paddingLinked },
+          onDirectionChange: noop,
+          onWrapChange: noop,
+          onAlignmentChange: noop,
+          onGapChange: noop,
+          onPaddingChange: noop,
+          onPaddingLinkedChange: noop,
+        }),
+      );
+      const button = markup.match(/<button[^>]*(?:Unlink|Link) padding[^>]*>/);
+      expect(button?.[0]).toBeDefined();
+      expect(button?.[0]).not.toContain('data-color="accent"');
+    }
+  });
+
   it("shows Mixed for a single unlinked padding side without affecting the other sides", () => {
     const markup = renderToStaticMarkup(
       createElement(AutoLayoutMatrix, {
@@ -205,7 +254,7 @@ describe("AutoLayoutMatrix", () => {
       }),
     );
 
-    expect(markup).toContain("Gap mode: Mixed");
+    // oracle-change: gap mode moved into the gap field's list (no separate chevron button to name it), so the mixed field itself carries Mixed
     expect(markup).toContain('data-mixed=""');
     expect(markup).toContain("Mixed");
   });
@@ -227,5 +276,64 @@ describe("AutoLayoutMatrix", () => {
     expect(markup).not.toContain("data-inspector-");
     expect(markup).toContain("col-span-2");
     expect(markup).toContain("alignment-picker");
+  });
+  it("soft-disables Block when no child flows, unless Block is already the mode", () => {
+    const render = (patch: Partial<AutoLayoutMatrixValue>) =>
+      renderToStaticMarkup(
+        createElement(AutoLayoutMatrix, {
+          value: { ...value, ...patch },
+          onFlowChange: noop,
+          onDirectionChange: noop,
+          onWrapChange: noop,
+          onAlignmentChange: noop,
+          onGapChange: noop,
+          onPaddingChange: noop,
+          onPaddingLinkedChange: noop,
+        }),
+      );
+    const blockItem = (markup: string) =>
+      markup.match(/<button[^>]*aria-label="[^"]*[Bb]lock[^"]*"[^>]*>/)?.[0] ??
+      "";
+
+    expect(
+      blockItem(render({ display: "freeform", blockAvailable: false })),
+    ).toContain('aria-disabled="true"');
+    expect(
+      blockItem(render({ display: "freeform", blockAvailable: true })),
+    ).not.toContain('aria-disabled="true"');
+    expect(blockItem(render({ display: "freeform" }))).not.toContain(
+      'aria-disabled="true"',
+    );
+    expect(
+      blockItem(render({ display: "block", blockAvailable: false })),
+    ).not.toContain('aria-disabled="true"');
+  });
+});
+
+describe("SizingConstraintRows", () => {
+  it("labels each min and max field with its own axis, in grid order", () => {
+    const markup = renderToStaticMarkup(
+      createElement(SizingConstraintRows, {
+        width: { min: 1, max: 2 },
+        height: { min: 3, max: 4 },
+        openSlots: [],
+        onClose: noop,
+        onChange: noop,
+      }),
+    );
+    const order = [
+      ...markup.matchAll(/aria-label="((?:Min|Max) (?:width|height))"/g),
+    ].map((match) => match[1]);
+
+    expect(order).toEqual([
+      "Min width",
+      "Min height",
+      "Max width",
+      "Max height",
+    ]);
+    for (const short of ["Min W", "Min H", "Max W", "Max H"]) {
+      expect(markup).toContain(short);
+    }
+    expect(markup).not.toContain("tabler-icon");
   });
 });

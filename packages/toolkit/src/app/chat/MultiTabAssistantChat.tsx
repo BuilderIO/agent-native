@@ -794,6 +794,7 @@ function chatTabStatusFromAgentTeamStatus(
 const STALE_THREAD_THRESHOLD_MS = 12 * 60 * 60 * 1000;
 const DEFAULT_AGENT_TEAM_POLL_MS = 3000;
 const DEFAULT_THREAD_URL_PARAM = "thread";
+const MODEL_CATALOG_RETRY_DELAYS_MS = [250, 1_000] as const;
 const THREAD_URL_CHANGED_EVENT = "agent-chat:url-thread-changed";
 
 // A duplicated id in `openTabIds` makes two tab-bar entries share one
@@ -1830,7 +1831,23 @@ export function MultiTabAssistantChat({
     );
     setModelListLoading(true);
     setDiscoveredModelsError(false);
-    loadChatModelCatalog()
+    const loadCatalogWithRetry = async () => {
+      for (let attempt = 0; ; attempt++) {
+        const catalog = await loadChatModelCatalog();
+        if (
+          catalog.state === "available" ||
+          attempt >= MODEL_CATALOG_RETRY_DELAYS_MS.length
+        ) {
+          return catalog;
+        }
+        if (isCurrentRequest()) setModelListLoading(false);
+        await new Promise((resolve) =>
+          setTimeout(resolve, MODEL_CATALOG_RETRY_DELAYS_MS[attempt]),
+        );
+        if (!isCurrentRequest()) return catalog;
+      }
+    };
+    loadCatalogWithRetry()
       .then((catalog) => {
         if (!isCurrentRequest()) return;
         if (catalog.state !== "available") {
@@ -3920,7 +3937,13 @@ export function MultiTabAssistantChat({
             : (newChatTitle ?? translate("agentChat.tabs.newChat"))),
         status:
           chatTabStatusFromAgentTeamStatus(subAgentStatuses[id]) ??
-          ("running" as const),
+          (parentMap[id]
+            ? ("running" as const)
+            : runningThreads.has(id)
+              ? ("running" as const)
+              : (messageCounts[id] ?? 0) > 0
+                ? ("completed" as const)
+                : ("idle" as const)),
         parentThreadId: parentMap[id],
         subAgentName: subAgentNames[id],
       });
@@ -4015,6 +4038,7 @@ export function MultiTabAssistantChat({
                               aria-selected={isActive}
                               tabIndex={isActive ? 0 : -1}
                               aria-keyshortcuts="Delete Backspace"
+                              title={tab.label}
                               onClick={() => switchThread(tab.id)}
                               onKeyDown={(event) =>
                                 closeAgentPanelTabOnKey(event, () =>
@@ -4123,6 +4147,7 @@ export function MultiTabAssistantChat({
                                 aria-selected={isActive}
                                 tabIndex={isActive ? 0 : -1}
                                 aria-keyshortcuts="Delete Backspace"
+                                title={tab.subAgentName || tab.label}
                                 onClick={() => switchThread(tab.id)}
                                 onKeyDown={(event) =>
                                   closeAgentPanelTabOnKey(event, () =>

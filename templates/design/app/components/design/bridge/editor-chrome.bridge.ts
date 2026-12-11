@@ -3673,6 +3673,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "outlineStyle",
     "outlineWidth",
     "overflow",
+    "overflowWrap",
     "overflowX",
     "overflowY",
     "padding",
@@ -3691,6 +3692,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "textDecorationStyle",
     "textShadow",
     "textTransform",
+    "textWrap",
     "transform",
     "transformOrigin",
     "verticalAlign",
@@ -4562,8 +4564,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     textDecorationStyle: true,
     textShadow: true,
     textTransform: true,
+    textWrap: true,
     whiteSpace: true,
     wordBreak: true,
+    overflowWrap: true,
   };
 
   function portableBorderSidePaints(
@@ -5065,6 +5069,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "lineHeight",
     "letterSpacing",
     "fontSize",
+    "fontFamily",
+    "fontWeight",
     "opacity",
     "gridTemplateColumns",
     "gridTemplateRows",
@@ -5097,6 +5103,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "--an-vector-stroke-gradient",
     "--an-css-border-gradient",
     "--an-css-border-solid-color",
+    "--an-layout-guides",
     "border",
     "borderWidth",
     "borderStyle",
@@ -5406,6 +5413,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       textAlign: cs.textAlign,
       textTransform: cs.textTransform,
       textDecorationLine: cs.textDecorationLine,
+      textWrap: cs.getPropertyValue("text-wrap"),
+      wordBreak: cs.wordBreak,
+      overflowWrap: cs.overflowWrap,
       display: cs.display,
       overflow: cs.overflow,
       flexDirection: cs.flexDirection,
@@ -6857,7 +6867,98 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     componentTagOverlay.style.display = "none";
     componentTagOverlay.removeAttribute("data-component-node-id");
     componentTagOverlay.removeAttribute("data-component-name");
+    sourceChipOverlay.style.display = "none";
   }
+
+  var sourceChipText: string | null = null;
+  var sourceChipAltHeld = false;
+  var sourceChipOverlay = document.createElement("div");
+  sourceChipOverlay.setAttribute("role", "button");
+  sourceChipOverlay.setAttribute(
+    "data-agent-native-edit-overlay",
+    "source-chip",
+  );
+  sourceChipOverlay.className = "canvas-selection-label";
+  sourceChipOverlay.style.cssText =
+    "position:fixed;z-index:100002;display:none;pointer-events:auto;cursor:pointer;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;";
+  appendEditorChromeNode(sourceChipOverlay);
+  sourceChipOverlay.addEventListener("mousedown", function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+  });
+  sourceChipOverlay.addEventListener("click", function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    window.parent.postMessage(
+      { type: "agent-native:selection-source-chip-click" },
+      "*",
+    );
+  });
+
+  function updateSourceChip(el: Element | null, knownRect?: DOMRect): void {
+    if (!el || !sourceChipText || !sourceChipAltHeld) {
+      sourceChipOverlay.style.display = "none";
+      return;
+    }
+    var rect = knownRect || el.getBoundingClientRect();
+    var line = chromeLineScale();
+    var chipHeight = 20 * line;
+    var top = rect.top - chipHeight - 6 * line;
+    if (top < 4 * line) top = rect.bottom + 6 * line;
+    var left = rect.left;
+    if (componentTagOverlay.style.display !== "none") {
+      left = componentTagOverlay.getBoundingClientRect().right + 4 * line;
+    }
+    sourceChipOverlay.textContent = sourceChipText;
+    applySelectionTone(sourceChipOverlay, el);
+    sourceChipOverlay.style.display = "block";
+    sourceChipOverlay.style.fontSize = 11 * line + "px";
+    sourceChipOverlay.style.lineHeight = chipHeight + "px";
+    sourceChipOverlay.style.height = chipHeight + "px";
+    sourceChipOverlay.style.padding = "0 " + 6 * line + "px";
+    sourceChipOverlay.style.borderRadius = 4 * line + "px";
+    sourceChipOverlay.style.left = left + "px";
+    sourceChipOverlay.style.top = top + "px";
+  }
+
+  function setSourceChipAlt(held: boolean): void {
+    if (held === sourceChipAltHeld) return;
+    sourceChipAltHeld = held;
+    updateSourceChip(selectedEl);
+  }
+
+  window.addEventListener(
+    "keydown",
+    function (e) {
+      if (e.key === "Alt") setSourceChipAlt(true);
+    },
+    true,
+  );
+  window.addEventListener(
+    "keyup",
+    function (e) {
+      if (e.key === "Alt") setSourceChipAlt(false);
+    },
+    true,
+  );
+  window.addEventListener("blur", function () {
+    setSourceChipAlt(false);
+  });
+  window.addEventListener("message", function (e) {
+    if (e.source !== window.parent) return;
+    var data = (e.data ?? {}) as {
+      type?: unknown;
+      text?: unknown;
+      held?: unknown;
+    };
+    if (data.type === "agent-native:selection-source-chip") {
+      sourceChipText =
+        typeof data.text === "string" && data.text ? data.text : null;
+      updateSourceChip(selectedEl);
+    } else if (data.type === "agent-native:selection-source-alt") {
+      setSourceChipAlt(data.held === true);
+    }
+  });
 
   function applyElementOverlayChrome(
     overlay: HTMLElement,
@@ -11741,6 +11842,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       if (!moving) {
         updateComponentTag(el, rect);
+        updateSourceChip(el, rect);
         updateParentAutoLayoutOverlay(el);
         showSizeBadge(el);
         syncTextBaselines(el);
@@ -12462,6 +12564,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
   var frameLabelRenderKey = "";
   var editingFrameLabel = false;
+  var finishFrameLabelEdit: ((commit: boolean) => void) | null = null;
   var frameLabelButtons = new Map<Element, HTMLElement>();
 
   function frameLabelRectAbove(frame: Element | null): DOMRect | null {
@@ -12515,7 +12618,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (editingFrameLabel) return;
     var frames = outermostFrameElements();
     var line = chromeLineScale();
-    var fontSize = 11 * line;
+    var fontSize = 13 * line;
     var labelHeight = 16 * line;
     var placements: {
       frame: Element;
@@ -12576,7 +12679,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "max-width:" +
         placement.maxWidth +
         "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" +
-        "pointer-events:auto;cursor:default;text-align:left;" +
+        "pointer-events:auto;cursor:default;text-align:left;font-weight:450;" +
         "font-size:" +
         fontSize +
         "px;line-height:" +
@@ -12614,13 +12717,36 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         input.setAttribute("data-agent-native-frame-label-input", "");
         input.setAttribute("aria-label", placement.text);
         input.value = placement.text;
+        var labelWidth = label.getBoundingClientRect().width;
+        var fieldInset = 6;
+        if (
+          !document.querySelector("style[data-agent-native-frame-label-style]")
+        ) {
+          var labelStyle = document.createElement("style");
+          labelStyle.setAttribute("data-agent-native-frame-label-style", "");
+          labelStyle.textContent =
+            "[data-agent-native-frame-label-input]::selection{background:color-mix(in srgb,var(--canvas-accent) 16%,transparent);color:inherit;}";
+          document.head.appendChild(labelStyle);
+        }
         input.style.cssText =
           label.style.cssText +
-          ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
+          ";font-family:var(--font-family-sans);font-weight:450;box-sizing:border-box;" +
+          "left:" +
+          (placement.left - fieldInset - 2) +
+          "px;width:" +
+          (labelWidth + fieldInset * 2 + 4) +
+          "px;field-sizing:content;min-width:" +
+          (labelWidth + fieldInset * 2 + 4) +
+          "px;padding:0 " +
+          fieldInset +
+          "px;border-radius:6px;" +
+          "border:2px solid var(--canvas-field-border);" +
+          "background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
         var finished = false;
         function finish(commit: boolean): void {
           if (finished) return;
           finished = true;
+          finishFrameLabelEdit = null;
           var name = input.value.trim();
           editingFrameLabel = false;
           frameLabelRenderKey = "";
@@ -12659,6 +12785,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         input.addEventListener("blur", function () {
           finish(true);
         });
+        finishFrameLabelEdit = finish;
         label.replaceWith(input);
         input.focus();
         input.select();
@@ -30547,6 +30674,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           );
         }
       }
+      return;
+    }
+    if (e.data.type === "agent-native:commit-frame-label-edit") {
+      if (finishFrameLabelEdit) finishFrameLabelEdit(true);
       return;
     }
     if (e.data.type === "agent-native:cancel-text-edit") {

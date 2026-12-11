@@ -13,14 +13,9 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { Cross2Icon, ExternalLinkIcon, Link2Icon } from "@radix-ui/react-icons";
 import { maxPenCornerRadius } from "@shared/pen-path";
-import {
-  IconX,
-  IconLayoutSidebar,
-  IconDeviceFloppy,
-  IconExternalLink,
-  IconLink,
-} from "@tabler/icons-react";
+import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
 import { BuildMenu } from "@/components/design/BuildMenu";
 import { CodeViewButton } from "@/components/design/CodeViewDialog";
@@ -34,7 +29,6 @@ import {
   DesignToolHintDock,
   resolveDesignToolHintTool,
 } from "@/components/design/editor/DesignToolHint";
-import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
@@ -42,13 +36,14 @@ import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import type { LayersPanelNode } from "@/components/design/LayersPanel";
+import { LiveContextMenu } from "@/components/design/LiveContextMenu";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
 import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
 import { TurnSelectionNotice } from "@/components/design/TurnSelectionNotice";
-import { DesignAccessState } from "@/components/DesignAccessState";
+import { DesignAccessScreen } from "@/components/DesignAccessScreen";
 import { DesignCommandMenu } from "@/components/DesignCommandMenu";
 import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
 import { useDesignViewers } from "@/hooks/use-design-viewers";
@@ -90,10 +85,7 @@ import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
 } from "./editor-constants";
-import {
-  buildSignInHrefForComment,
-  buildSignInHrefForDesignIntent,
-} from "./editor-helpers";
+import { buildSignInHrefForDesignIntent } from "./editor-helpers";
 import { resolveLocalhostSourceWriteContent } from "./editor-state";
 import { resolveScreenRoute } from "./interact-routes";
 import { resolveLeftSidebarWidth } from "./left-sidebar-width";
@@ -112,7 +104,12 @@ import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { editorCommands } from "./view/editor-commands";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
+import {
+  InteractPinBadges,
+  useInteractBatchComposerHeader,
+} from "./view/interact-batch";
 import { InteractPickTag } from "./view/interact-pick-tag";
+import { InteractSelectionToolbar } from "./view/interact-selection-toolbar";
 import { renderLeftSidebar } from "./view/left-sidebar";
 import { renderMinimalPageSwitcher } from "./view/minimal-page-switcher";
 import {
@@ -171,8 +168,6 @@ export function useDesignEditorView(editor: {
   pendingChanges: PendingChangesState;
   switchTarget: EditorMode | null;
   setSwitchTarget: (next: EditorMode | null) => void;
-  turnResolver: ((go: boolean) => void) | null;
-  setTurnResolver: (next: ((go: boolean) => void) | null) => void;
   bootLoading: boolean;
 }) {
   const {
@@ -201,8 +196,6 @@ export function useDesignEditorView(editor: {
     pendingChanges,
     switchTarget,
     setSwitchTarget,
-    turnResolver,
-    setTurnResolver,
     bootLoading,
   } = editor;
   const {
@@ -254,14 +247,11 @@ export function useDesignEditorView(editor: {
     pendingGenerationActive,
     generating,
     designLoading,
+    designFetching,
     refetchDesign,
     designAccessStatus,
     designAccessStatusLoading,
     designAccessStatusError,
-    refetchDesignAccessStatus,
-    requestDesignAccessMutation,
-    designAccessRequestSent,
-    handleRequestDesignAccess,
     design,
     canShareDesign,
     canEditDesign,
@@ -294,13 +284,10 @@ export function useDesignEditorView(editor: {
     unsavedChangeCount,
     retryUnsavedChanges,
     tweakMutationsEnabled,
+    handleTokensApplied,
   } = editorFilesAndSaving;
-  const {
-    activeFile,
-    activeScreenSnapshotOnly,
-    activeOverviewScreen,
-    activeCanvasSourceType,
-  } = editorActiveScreenAndGeometry;
+  const { activeFile, activeScreenSnapshotOnly, activeOverviewScreen } =
+    editorActiveScreenAndGeometry;
   const {
     currentUser,
     runtimeLayerSnapshotReadiness,
@@ -351,7 +338,6 @@ export function useDesignEditorView(editor: {
     handleVectorEditExit,
     handleVectorCornerRadiusChange,
     handleMoveTool,
-    handleShapeTool,
     scaleToolControls,
   } = editorToolsAndVectors;
   const {
@@ -359,7 +345,7 @@ export function useDesignEditorView(editor: {
     applyLinkedComponentEdit,
     handleStyleChange,
     handleStylesChange,
-    handleFontUploaded,
+    commitStylesByTarget,
   } = editorSelectionAndStyles;
   const { breakpointContext } = editorScreenChangeHandlers;
   const {
@@ -382,10 +368,8 @@ export function useDesignEditorView(editor: {
     handleModeChange,
     handlePinToolToggle,
     handleScreenReload,
-    interactZoom,
-    interactZoomChoice,
-    handleInteractZoomChange,
     handleCloseKeyboardShortcuts,
+    trackUndoableEdit,
   } = editorModes;
   const {
     pngExporting,
@@ -435,15 +419,15 @@ export function useDesignEditorView(editor: {
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
     interactCapture,
+    interactBatch,
+    interactPickSource,
   } = editorLayerActions;
   const {
-    frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,
     handleTextTool,
     handlePenTool,
     handleHandTool,
-    handleScaleTool,
     pendingVisualStyleNavigationBlocker,
     activeLocalhostConnectionId,
     activeLocalhostConnectionResult,
@@ -572,6 +556,11 @@ export function useDesignEditorView(editor: {
       : null,
   );
 
+  const interactComposerHeader = useInteractBatchComposerHeader(
+    mode === "interact",
+    interactBatch,
+  );
+
   if (!id) return null;
 
   if (
@@ -594,23 +583,11 @@ export function useDesignEditorView(editor: {
 
   if (!design) {
     return (
-      <DesignAccessState
-        accessStatus={designAccessStatus}
-        accessStatusError={
-          designAccessStatusError ||
-          !designAccessStatus ||
-          designAccessStatus.hasAccess
-        }
-        readFailed={
-          !designAccessStatusError && Boolean(designAccessStatus?.hasAccess)
-        }
-        accessRequestPending={requestDesignAccessMutation.isPending}
-        accessRequestSent={designAccessRequestSent}
-        signInHref={buildSignInHrefForComment()}
-        onRequestAccess={() => void handleRequestDesignAccess()}
-        onRetryAccessCheck={() => {
-          void Promise.all([refetchDesign(), refetchDesignAccessStatus()]);
-        }}
+      <DesignAccessScreen
+        designId={id}
+        reloading={designFetching}
+        onReload={() => void refetchDesign()}
+        loading={<DesignEditorSkeleton embedded={embedded} />}
       />
     );
   }
@@ -853,11 +830,11 @@ export function useDesignEditorView(editor: {
           aria-label={"Open local preview" /* i18n-ignore */}
           title={activeScreenPreviewUrl}
         >
-          <IconLink />
+          <Link2Icon />
           <span className="type-code min-w-0 flex-1 truncate">
             {activeScreenPreviewUrl}
           </span>
-          <IconExternalLink />
+          <ExternalLinkIcon />
         </ButtonLink>
         {(activeLocalhostRouteIsWritable ||
           activeLocalhostRouteIsCompiledSource) &&
@@ -958,24 +935,14 @@ export function useDesignEditorView(editor: {
     }
     handleModeChange(next);
   };
-  const answerTurn = (go: boolean) => {
-    turnResolver?.(go);
-    setTurnResolver(null);
-  };
   const leaveForSwitchTarget = () => {
     if (switchTarget) handleModeChange(switchTarget);
     setSwitchTarget(null);
   };
   const toolbarZoomControl =
-    !chromeControlsVisible ? null : responsiveInteractActive ? (
-      <InteractZoomControl
-        zoom={interactZoom}
-        choice={interactZoomChoice}
-        onChange={handleInteractZoomChange}
-      />
-    ) : (
-      renderZoomControl("toolbar")
-    );
+    !chromeControlsVisible || responsiveInteractActive
+      ? null
+      : renderZoomControl("toolbar");
 
   const interactBrowserControls = responsiveInteractActive
     ? renderInteractBrowserControls({
@@ -1108,8 +1075,16 @@ export function useDesignEditorView(editor: {
     selectedLayerIds.length === 1
       ? findLayerPanelNodeName(activeLayerPanelNodes, selectedLayerIds[0])
       : undefined;
+  const selectedSourceAnchor =
+    anStudioEnabled && fullAppBuildingEnabled && copiesFrameId && copiesNodeId
+      ? pendingChanges.anchorOf(copiesFrameId, copiesNodeId)
+      : null;
   const editPanelProps = {
     designSystem,
+    codeSource:
+      id && selectedSourceAnchor
+        ? { designId: id, anchor: selectedSourceAnchor }
+        : undefined,
     appFrameOrigin: appFrameOriginFor({
       designId: id,
       selectedScreenId: selectedScreenGeometry?.id,
@@ -1253,12 +1228,11 @@ export function useDesignEditorView(editor: {
     onComponentPropApplied: handleComponentPropApplied,
     onShaderSourceApplied: handleShaderSourceApplied,
     onShaderSourceEdit: handleShaderSourceEdit,
-    onFontUploaded:
-      canEditActiveVisualScreen && activeCanvasSourceType === "inline"
-        ? handleFontUploaded
-        : undefined,
     onStyleChange: handleStyleChange,
     onStylesChange: handleStylesChange,
+    onStylesChangeByTarget: commitStylesByTarget,
+    trackUndoableEdit,
+    onTokensApplied: handleTokensApplied,
     breakpointContext,
     onExport: handleInspectorExport,
     onRenderExportPreview: handleRenderExportPreview,
@@ -1322,8 +1296,9 @@ export function useDesignEditorView(editor: {
       className="relative flex h-full flex-col overflow-hidden bg-surface-canvas"
     >
       <DesignCommandMenu
-        editorCommands={() =>
+        editorCommands={(quick) =>
           editorCommands(editor, {
+            quick,
             alignDisabledReason,
             changeMode: handleToolbarModeChange,
             share: firstOutputActionsAvailable ? openShare : undefined,
@@ -1353,7 +1328,7 @@ export function useDesignEditorView(editor: {
                 getDesignHostChannel().send({ type: "design:close" });
               }}
             >
-              <IconX />
+              <Cross2Icon />
             </IconButton>
           </div>
           <iframe
@@ -1393,6 +1368,7 @@ export function useDesignEditorView(editor: {
           minimalUiToggle,
           leftContentWidth,
           leftSidebarVisible,
+          agentComposerHeader: interactComposerHeader,
         })}
 
         {!hostOwnsChrome &&
@@ -1436,14 +1412,11 @@ export function useDesignEditorView(editor: {
                     pinMode={pinMode}
                     activeTool={activeTool}
                     hasActiveFile={Boolean(activeFile)}
-                    frameToolDraws={frameToolDraws}
                     onFrameToolDrawsChange={setFrameToolDraws}
                     onMove={announcingToolArmed(handleMoveTool)}
                     onHand={announcingToolArmed(handleHandTool)}
-                    onScale={announcingToolArmed(handleScaleTool)}
                     onFrame={announcingToolArmed(handleFrameTool)}
                     onText={announcingToolArmed(handleTextTool)}
-                    onShape={announcingToolArmed(handleShapeTool)}
                     onPen={announcingToolArmed(handlePenTool)}
                     onCommentPin={announcingToolArmed(handlePinToolToggle)}
                     canComment={canCommentDesign}
@@ -1452,9 +1425,6 @@ export function useDesignEditorView(editor: {
                         ? openCommandMenu
                         : undefined
                     }
-                    onAskAgent={askAgent.onAskAgent}
-                    askAgentActive={askAgent.askAgentActive}
-                    onImage={askAgent.onImage}
                     imageActive={askAgent.imageActive}
                     interactControls={interactBrowserControls}
                     onSelectToEdit={interactCapture.toggleSelect}
@@ -1520,11 +1490,48 @@ export function useDesignEditorView(editor: {
           </DesignToolHintDock>
         ) : null}
 
-        {mode === "interact" && interactCapture.pick ? (
-          <InteractPickTag
-            pick={interactCapture.pick}
-            onSelectStep={interactCapture.selectPickStep}
+        {mode === "interact" ? (
+          <InteractPinBadges batch={interactBatch} />
+        ) : null}
+        {interactCapture.liveMenu ? (
+          <LiveContextMenu
+            menu={interactCapture.liveMenu}
+            labels={{
+              selectForAgent: t(
+                "designEditor.interactCapture.liveMenu.selectForAgent",
+              ),
+              comment: t("designEditor.interactCapture.liveMenu.comment"),
+              copyToDesign: t(
+                "designEditor.interactCapture.liveMenu.copyToDesign",
+              ),
+            }}
+            canComment={interactCapture.commentAvailable}
+            canCopyToDesign={canEditDesign}
+            onSelectForAgent={interactCapture.pickLiveMenu}
+            onComment={() => {
+              if (!interactCapture.commentActive)
+                interactCapture.toggleComment();
+            }}
+            onCopyToDesign={interactCapture.copyLiveMenuToDesign}
+            onClose={interactCapture.closeLiveMenu}
           />
+        ) : null}
+        {mode === "interact" && interactCapture.pick ? (
+          <>
+            <InteractPickTag
+              pick={interactCapture.pick}
+              onSelectStep={interactCapture.selectPickStep}
+            />
+            {canEditDesign ? (
+              <InteractSelectionToolbar
+                pick={interactCapture.pick}
+                batch={interactBatch}
+                source={interactPickSource}
+                onEditInDesign={() => handleToolbarModeChange("edit")}
+                onClose={interactCapture.stopSelect}
+              />
+            ) : null}
+          </>
         ) : null}
 
         {!hostOwnsChrome ? (
@@ -1716,26 +1723,6 @@ export function useDesignEditorView(editor: {
             leaveForSwitchTarget();
           }}
           onBuilt={leaveForSwitchTarget}
-        />
-      ) : null}
-      {anStudioEnabled ? (
-        <PendingChangesSwitchDialog
-          beforeTurn
-          open={turnResolver !== null}
-          designId={id}
-          count={pendingChanges.changes.length}
-          onStay={() => answerTurn(false)}
-          onDiscard={() => {
-            if (!pendingChanges.dismissAll()) {
-              toast.add({
-                type: "error",
-                title: t("designEditor.build.cannotDismiss"),
-              });
-              return;
-            }
-            answerTurn(true);
-          }}
-          onBuilt={() => answerTurn(true)}
         />
       ) : null}
 

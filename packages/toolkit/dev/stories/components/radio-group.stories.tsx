@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Field, FieldLabel } from "../../../src/ui/base-ui/field.js";
+import { Fieldset, FieldsetLegend } from "../../../src/ui/base-ui/fieldset.js";
 import {
   Radio,
   RadioGroup,
@@ -43,7 +44,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The group with the props from the controls, which its radios draw with. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: (args) => (
+    <Fieldset>
+      <FieldsetLegend>Workspace plan</FieldsetLegend>
+      <Plans {...args} />
+    </Fieldset>
+  ),
+};
 
 /** Each variant in every color, then in high contrast. */
 export const Variants: Story = {
@@ -78,24 +86,27 @@ export const Variants: Story = {
 /** A disabled option, an invalid group, and a disabled group. */
 export const States: Story = {
   render: (args) => (
-    <div className="flex items-start gap-8">
-      <RadioGroup {...args} defaultValue="pro" aria-label="Plan">
-        <Field>
-          <FieldLabel>
-            <Radio value="pro" /> Pro
-          </FieldLabel>
+    <Fieldset>
+      <FieldsetLegend>Workspace plan</FieldsetLegend>
+      <div className="flex flex-wrap items-start gap-8">
+        <RadioGroup {...args} defaultValue="pro" aria-label="Plan">
+          <Field>
+            <FieldLabel>
+              <Radio value="pro" /> Pro
+            </FieldLabel>
+          </Field>
+          <Field disabled>
+            <FieldLabel>
+              <Radio value="enterprise" disabled /> Enterprise
+            </FieldLabel>
+          </Field>
+        </RadioGroup>
+        <Field invalid>
+          <Plans {...args} defaultValue={null} aria-label="Plan, invalid" />
         </Field>
-        <Field disabled>
-          <FieldLabel>
-            <Radio value="enterprise" disabled /> Enterprise
-          </FieldLabel>
-        </Field>
-      </RadioGroup>
-      <Field invalid>
-        <Plans {...args} defaultValue={null} aria-label="Plan, invalid" />
-      </Field>
-      <Plans {...args} disabled aria-label="Plan, disabled" />
-    </div>
+        <Plans {...args} disabled aria-label="Plan, disabled" />
+      </div>
+    </Fieldset>
   ),
 };
 
@@ -108,19 +119,23 @@ export const ItemOverrides: Story = {
       variant="soft"
       highContrast
     >
-      <label>
-        <Radio value="automatic" />
-        Automatic
-      </label>
-      <label>
-        <Radio
-          value="manual"
-          variant="surface"
-          highContrast={false}
-          color="accent"
-        />
-        Manual approval
-      </label>
+      <Field>
+        <FieldLabel>
+          <Radio value="automatic" />
+          Automatic
+        </FieldLabel>
+      </Field>
+      <Field>
+        <FieldLabel>
+          <Radio
+            value="manual"
+            variant="surface"
+            highContrast={false}
+            color="accent"
+          />
+          Manual approval
+        </FieldLabel>
+      </Field>
     </RadioGroup>
   ),
   play: async ({ canvas, userEvent }) => {

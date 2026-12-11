@@ -3,18 +3,10 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-function workspaceRoot(): string {
-  let current = process.cwd();
-  while (current !== path.dirname(current)) {
-    if (fs.existsSync(path.join(current, "pnpm-workspace.yaml"))) {
-      return current;
-    }
-    current = path.dirname(current);
-  }
-  throw new Error("Could not locate workspace root (pnpm-workspace.yaml).");
-}
+import { readTemplateScope } from "../../vitest.template-scope.js";
+import { workspaceRoot as ROOT } from "../../vitest.workspace-root.js";
 
-const ROOT = workspaceRoot();
+const scope = readTemplateScope();
 
 const PAGE_CHAT_TEMPLATES = [
   "assets",
@@ -46,9 +38,10 @@ function readTemplateFile(template: string, relativePath: string): string {
 }
 
 describe("page-chat handoff defaults", () => {
-  it.each(PAGE_CHAT_TEMPLATES)(
+  it.for(PAGE_CHAT_TEMPLATES)(
     "%s keeps full-page chat and AgentSidebar on the shared morph contract",
-    (template) => {
+    (template, { skip }) => {
+      scope.skipExcluded(template, skip);
       const layout = readTemplateFile(
         template,
         template === "crm"
@@ -67,7 +60,10 @@ describe("page-chat handoff defaults", () => {
     },
   );
 
-  it("route-controls the Assets chat thread: create is blank, thread routes own their id", () => {
+  it("route-controls the Assets chat thread: create is blank, thread routes own their id", ({
+    skip,
+  }) => {
+    scope.skipExcluded("assets", skip);
     const route = readTemplateFile("assets", "app/routes/home.tsx");
     expect(route).toContain("routeThreadId: threadId ?? null");
     expect(route).toContain("getPath: chatThreadPath");
@@ -75,7 +71,10 @@ describe("page-chat handoff defaults", () => {
     expect(route).not.toContain("const threadUrlSync = threadId");
   });
 
-  it("keeps the starter home and routes the new-chat entry to AgentKit Chat", () => {
+  it("keeps the starter home and routes the new-chat entry to AgentKit Chat", ({
+    skip,
+  }) => {
+    scope.skipExcluded("chat", skip);
     const route = readTemplateFile("chat", "app/routes/home.tsx");
     // source-read-ok: verifies the exported template keeps the new-chat route wired to its durable handoff.
     const newChatRoute = readTemplateFile("chat", "app/routes/chat._index.tsx");
@@ -122,7 +121,8 @@ describe("page-chat handoff defaults", () => {
     expect(chatSurface).toContain("AgentKitChat");
   });
 
-  it("does not force Plan's page chat to start a fresh thread", () => {
+  it("does not force Plan's page chat to start a fresh thread", ({ skip }) => {
+    scope.skipExcluded("plan", skip);
     const page = readTemplateFile("plan", "app/pages/PlanChatPage.tsx");
     expect(page).not.toContain("restoreActiveThread={false}");
   });

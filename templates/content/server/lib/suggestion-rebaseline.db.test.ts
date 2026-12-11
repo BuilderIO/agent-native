@@ -321,11 +321,17 @@ describe("rebaselinePageForCanonicalBody", () => {
       previousText,
       "__bold words__ here",
     );
+    const { copyDocumentComments } =
+      await import("./document-comment-mirror.js");
+    const { commentCopyDifferences } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await copyDocumentComments(documentId);
     const report = await convert(documentId, previousText);
     expect(report).toMatchObject({
       status: "rebaselined",
       comments: [{ id: commentId, outcome: "rebased" }],
     });
+    expect(await commentCopyDifferences(documentId)).toEqual([]);
     const [comment] = await getDb()
       .select()
       .from(schema.documentComments)

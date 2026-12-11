@@ -1,6 +1,8 @@
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
+import { sendToDesignAgentChat } from "@/lib/agent-chat";
+
 const AN_STUDIO_LIMIT_CODE = "an_studio_limit_reached";
 
 export function anStudioLimitNotice(
@@ -31,12 +33,38 @@ export function anStudioLimitNotice(
   );
 }
 
+export const isAnStudioAppLimit = (error: unknown): boolean =>
+  (error as { errorCode?: unknown } | null)?.errorCode ===
+    AN_STUDIO_LIMIT_CODE &&
+  (error as { details?: { kind?: unknown } }).details?.kind === "apps";
+
+export const DELETE_OLD_APP_CONTEXT =
+  "The user is at their app limit. Offer to delete one of their older apps " +
+  "(list-designs, then delete-design once they pick one). Do not offer an upgrade.";
+
 export function useReportAnStudioLimit(): (error: unknown) => boolean {
   const t = useT();
   const { formatDate } = useFormatters();
   return (error) => {
     const notice = anStudioLimitNotice(error, t, formatDate);
-    if (notice) toast.add({ type: "error", title: notice });
-    return notice !== null;
+    if (!notice) return false;
+    toast.add({
+      id: "an-studio-limit",
+      type: "error",
+      title: notice,
+      timeout: 0,
+      ...(isAnStudioAppLimit(error) && {
+        actionProps: {
+          children: t("anStudioLimit.deleteApp"),
+          onClick: () =>
+            sendToDesignAgentChat({
+              message: t("anStudioLimit.deleteApp"),
+              context: DELETE_OLD_APP_CONTEXT,
+              submit: true,
+            }),
+        },
+      }),
+    });
+    return true;
   };
 }

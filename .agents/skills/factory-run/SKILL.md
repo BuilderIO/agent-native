@@ -141,6 +141,7 @@ mode forbids. Record it as a note and move on.
 | `factory-branch attach <branchName> --report "<key>"… [--note "<what's new>"]` | Join recorded reports to a branch already fixing the same thing; `--note` saves new information for a running branch, delivered with its `worker` item |
 | `factory-branch message <branchName> --prompt-file <file>` | Follow up with a stopped branch's agent; its next reply comes back as a new `worker` item |
 | `factory-branch status <branchName>` / `factory-branch list` | One branch's state, or every branch on record |
+| `factory-branch batch --report "<key>" --app <app>-2 --note "<what differs>" --issue <n>` | Hand a Labs replica report to the fleet. `--issue` numbers each distinct problem in that one post (1, 2, ...); it is not a GitHub issue number |
 | `factory-slack react "<key>" <eyes\|white_check_mark\|ticket>` | React on a report's root (live only) |
 | `factory-slack reply "<key>" --file <file> [--again \| --pending]` | Reply in a report's thread (live only); refuses a second outcome reply without `--again`. `--pending` posts an interim reply (a branch is working, you'll follow up) that doesn't use up the outcome reply |
 | `factory-slack files <permalink>` | Download a thread's screenshots and files to local paths (works in dry mode) |
@@ -151,6 +152,11 @@ mode forbids. Record it as a note and move on.
 | `factory-board read <n\|alias>` | A problem thread on Fleet Board: its steps, sources and posts (board mode). `<n>` is the thread number; an alias is a source key such as `slack:<permalink>` or `github:<url>` |
 | `factory-board post <n> --file <file> [--task <id>]` | Post in a problem thread, as the factory (board mode). `--task` attaches the post to one step, by the step id `read` prints |
 | `factory-board discuss "<title>" --file <file>` | Open a discussion thread in `factory/discuss` for talk that isn't one problem's (board mode) |
+
+When a factory command fails, read its error: it says what was wrong and
+prints the corrected command or an example to run. If that isn't enough, run
+`<command> --help` and retry. Never read factory-runner source or search
+GitHub to work out a command's flags.
 
 The digest channel holds one thread per issue: the report's card is its root,
 and everything later about the report or its PR goes in that thread. Never

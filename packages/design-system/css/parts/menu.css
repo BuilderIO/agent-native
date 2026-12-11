@@ -21,8 +21,8 @@
  * Menu actions follow the system’s 32px row grid, or 24px at `size="sm"`,
  * the compact list the select popup shares. The variant decides how
  * the highlighted row fills:
- * soft (the default, in gray) is the scale's a3 tint under the row's own
- * text, solid is the scale's solid fill under its contrast text. The scale
+ * solid (the default, in the accent) is the scale's solid fill under its
+ * contrast text, soft is the scale's a3 tint under the row's own text. The scale
  * is the popup's `data-color`; an item's own `data-color` re-binds it for
  * that row, so a destructive row (`data-color="danger"`) reads in the danger
  * text at rest and highlights in danger. A submenu's popup repeats its
@@ -128,9 +128,8 @@
     -webkit-user-select: none;
     user-select: none;
     outline-style: none;
-    transition-property: color, background-color;
-    transition-duration: var(--duration-2);
-    transition-timing-function: var(--ease-standard);
+    /* No transition: the highlight follows the pointer at once, since a fade
+       on every row it crosses reads as flashing. */
   }
 
   a.menu-item {

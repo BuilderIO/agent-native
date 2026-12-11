@@ -18,12 +18,13 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/select";
 import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconEye, IconEyeOff } from "@tabler/icons-react";
+import { EyeClosedIcon, EyeOpenIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
 import { ScrubInput } from "../inspector";
+import { useInspectorEdgeAnchor } from "../inspector/inspector-edge-anchor";
 import type { ElementInfo } from "../types";
 import { commitStylePatch } from "./field-primitives";
 import {
@@ -217,6 +218,7 @@ export function ImageElementFill({
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
 }) {
+  const edge = useInspectorEdgeAnchor();
   const t = useT();
   const styles = element.computedStyles;
   const mode = imageScaleModeFromStyles(styles);
@@ -299,13 +301,15 @@ export function ImageElementFill({
             />
           </div>
           <PopoverPopup
+            id={edge.id}
+            anchor={edge.anchor}
             side="left"
             align="start"
-            sideOffset={8}
+            sideOffset={0}
             data-design-chrome-region="right-panel"
           >
             <PopoverTitle>{t("editPanel.labels.image")}</PopoverTitle>
-            <div className="w-63 space-y-2">
+            <div className="w-63 flex flex-col gap-2">
               <Select
                 aria-label={t("editPanel.labels.imageScaleMode")}
                 value={mode}
@@ -369,9 +373,9 @@ export function ImageElementFill({
         activateOnPointerDown
       >
         {hidden ? (
-          <IconEyeOff className="size-3.5" />
+          <EyeClosedIcon className="size-3.5" />
         ) : (
-          <IconEye className="size-3.5" />
+          <EyeOpenIcon className="size-3.5" />
         )}
       </SectionIconButton>
     </div>

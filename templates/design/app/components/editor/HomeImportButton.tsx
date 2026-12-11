@@ -10,10 +10,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconUpload } from "@tabler/icons-react";
+import { UploadIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   MAX_BROWSER_FIG_BYTES,
   validateFigUploadFile,
@@ -40,7 +41,7 @@ import {
 
 const HOME_IMPORT_FORMATS = [FIGMA_IMPORT_FORMAT];
 
-export function HomeImportButton() {
+export function useHomeImport() {
   const t = useT();
   const navigate = useNavigate();
   const create = useActionMutation("create-design");
@@ -134,7 +135,7 @@ export function HomeImportButton() {
       if (!result.id) throw new Error(t("home.failedToCreateDesign"));
       setPendingDesignImport(result.id, { kind: "file", file, prepared });
       prepared = undefined;
-      void navigate(`/design/${result.id}`);
+      openDesignPath(navigate, `/design/${result.id}`);
     } catch (cause) {
       releaseFigImportToast(toastOwner);
       const actionMessage = actionErrorMessage(cause);
@@ -165,35 +166,50 @@ export function HomeImportButton() {
       setBusy(false);
     }
   };
+  const input = (
+    <input
+      ref={fileInput}
+      type="file"
+      accept={importFormatsAccept(HOME_IMPORT_FORMATS)}
+      hidden
+      aria-label={t("home.figmaFile")}
+      onChange={(event) => {
+        const file = event.currentTarget.files?.[0];
+        event.currentTarget.value = "";
+        void importFile(file);
+      }}
+    />
+  );
+  return { pickFile, busy, input };
+}
+
+export function HomeImportButton({
+  variant = "surface",
+  size = "md",
+}: {
+  variant?: "surface" | "outline";
+  size?: "sm" | "md";
+} = {}) {
+  const t = useT();
+  const { pickFile, busy, input } = useHomeImport();
   return (
     <>
-      <input
-        ref={fileInput}
-        type="file"
-        accept={importFormatsAccept(HOME_IMPORT_FORMATS)}
-        hidden
-        aria-label={t("home.figmaFile")}
-        onChange={(event) => {
-          const file = event.currentTarget.files?.[0];
-          event.currentTarget.value = "";
-          void importFile(file);
-        }}
-      />
+      {input}
       <Tooltip>
         <TooltipTrigger
           render={
             <Button
               type="button"
-              variant="surface"
+              variant={variant}
               color="gray"
-              size="md"
+              size={size}
               disabled={busy}
               aria-label={t("home.import")}
               onClick={pickFile}
             />
           }
         >
-          <IconUpload />
+          <UploadIcon />
           <span className="design-home-import-label">{t("home.import")}</span>
         </TooltipTrigger>
         <TooltipPopup>{t("home.figmaFile")}</TooltipPopup>

@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "संदर्भ लोड नहीं हो सका।",
   "composer.contextLinkRequired": "लिंक दर्ज करें।",
   "composer.submitFailed": "भेजा नहीं जा सका। फिर से प्रयास करें।",
+  "composer.buildingDesignChanges": "डिज़ाइन बदलाव बनाए जा रहे हैं",
+  "composer.cancelSend": "रद्द करें",
   "composer.attachmentsRemainAfterSubmit":
     "संदेश भेज दिया गया, लेकिन कुछ अटैचमेंट अभी भी मौजूद हैं। दोबारा भेजने से पहले उन्हें हटाएँ।",
   "composer.addContext": "संदर्भ जोड़ें",
@@ -4079,7 +4081,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "फिर से कनेक्ट करें",
   "googleServices.retry": "फिर कोशिश करें",
   "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
-  "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.pillLabel": "अपने सभी एजेंट कनेक्ट करें",
   "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
   "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",
   "connectAgent.menuItem": "अपने एजेंट से कनेक्ट करें",
