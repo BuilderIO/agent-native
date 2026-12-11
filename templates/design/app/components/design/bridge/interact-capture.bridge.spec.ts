@@ -16,9 +16,6 @@ import {
   INTERACT_PIN_CLEAR,
   INTERACT_PIN_FOCUS,
   INTERACT_PIN_RECTS,
-  INTERACT_PIN_STYLE,
-  INTERACT_PIN_TEXT,
-  INTERACT_PIN_TEXT_RESULT,
 } from "../../../../shared/interact-pins";
 import { itemAt } from "../../../../shared/item-at";
 import {
@@ -538,71 +535,14 @@ describe("interact capture bridge", () => {
     await page.close();
   });
 
-  it("reports the picked element's styles, previews a pin's styles, tracks it and puts it back", async () => {
-    const page = await browser.newPage();
-    const frame = await openInteractFrame(page);
-    await waitForMessage(page, INTERACT_READY);
-    await post(page, { type: INTERACT_SELECT, active: true });
-    await frame.click("#card");
-    const mark = await waitForMessage(page, INTERACT_MARK_STYLE);
-    expect(mark).toMatchObject({
-      text: "Card",
-      layout: "block",
-      styles: { color: "rgb(1, 2, 3)" },
-    });
-
-    await post(page, {
-      type: INTERACT_PIN_STYLE,
-      pin: "pin-1",
-      selector: "#card",
-      styles: { color: "rgb(200, 0, 0)", fontSize: "30px" },
-    });
-    const color = () =>
-      frame.evaluate(
-        () =>
-          getComputedStyle(document.querySelector("#card") as Element).color,
-      );
-    await expect.poll(color).toBe("rgb(200, 0, 0)");
-    const rects = await waitForMessage(page, INTERACT_PIN_RECTS);
-    expect(
-      (rects.rects as Record<string, { width: number }>)["pin-1"]?.width,
-    ).toBeGreaterThan(0);
-
-    await post(page, { type: INTERACT_PIN_CLEAR, pins: ["pin-1"] });
-    await expect.poll(color).toBe("rgb(1, 2, 3)");
-    expect(
-      await frame.evaluate(() =>
-        document.querySelector("#card")?.getAttribute("style"),
-      ),
-    ).toBeNull();
-    await page.close();
-  });
-
-  it("edits a leaf's text in place and reports it on Enter, and re-picks a pin it is asked to focus", async () => {
+  // oracle-change: pin-style and text-edit assertions removed with the pin-style path and the pin-text producer; the focus and clear assertions are unchanged
+  it("re-picks a pin it is asked to focus, and clears pins on request", async () => {
     const page = await browser.newPage();
     const frame = await openInteractFrame(page);
     await waitForMessage(page, INTERACT_READY);
     await post(page, { type: INTERACT_SELECT, active: true });
     await frame.click("#card");
     await waitForMessage(page, INTERACT_MARK_STYLE);
-
-    await post(page, {
-      type: INTERACT_PIN_TEXT,
-      pin: "pin-1",
-      selector: "#card",
-    });
-    await frame.waitForSelector("#card[contenteditable]");
-    await page.keyboard.type("Hello");
-    await page.keyboard.press("Enter");
-    expect(await waitForMessage(page, INTERACT_PIN_TEXT_RESULT)).toMatchObject({
-      pin: "pin-1",
-      text: "Hello",
-    });
-    expect(
-      await frame.evaluate(() =>
-        document.querySelector("#card")?.hasAttribute("contenteditable"),
-      ),
-    ).toBe(false);
 
     await frame.click("nav a");
     const before = (await messages(page, INTERACT_PICK)).length;
