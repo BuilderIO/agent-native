@@ -2068,8 +2068,14 @@ describe("AgentKitAssistantChat host behavior", () => {
       "agentkit-work-steps",
     );
     // The host's tool cell renders each call inside the shared step model.
-    const group = container.querySelector<HTMLElement>(
-      '.agentkit-work-steps .agentkit-work-group[data-verb="searched"]',
+    const workStep = container.querySelector<HTMLElement>(
+      ".agentkit-work-steps .agentkit-work-step",
+    );
+    expect(
+      workStep?.querySelector(".agentkit-work-step-label")?.textContent,
+    ).toBe("Searching the docs");
+    const group = workStep?.querySelector<HTMLElement>(
+      '.agentkit-work-group[data-verb="searched"]',
     );
     expect(
       group?.querySelector(".agentkit-work-group-label")?.textContent,
@@ -2078,9 +2084,6 @@ describe("AgentKitAssistantChat host behavior", () => {
       group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
     ).toBeTruthy();
     expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
-    expect(
-      container.querySelector(".agentkit-work-step-label")?.textContent,
-    ).toBe("Searching the docs");
     expect(chatMocks.reasoningProps).toMatchObject({
       inline: true,
       text: "**Searching the docs**\n\nLooking for the page.",
