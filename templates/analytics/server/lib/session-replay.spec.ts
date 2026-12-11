@@ -2911,63 +2911,39 @@ describe("session replay ingest parsing", () => {
     ).toEqual(["legacy-session", "new-session"]);
   });
 
-  it("defers a changed-session append until association storage is available", async () => {
+  it("accepts a changed-session append before association storage is ready", async () => {
     sessionRecordingAssociationsReadyMock.mockResolvedValue(false);
     const { recording, oldChunk, input } = replayAppendFixture();
     const keyResults = replayIngestKeyDbResults(null);
-    const deferred = createReplayDbMock([
+    const db = createReplayDbMock([
       ...keyResults.slice(0, 3),
       [recording],
       [oldChunk],
     ]);
-    const update = vi.fn();
-    getDbMock.mockReturnValue({ ...deferred.db, update });
+    getDbMock.mockReturnValue(db.db);
 
     await expect(
       recordSessionReplayChunks(input, {
         origin: "https://app.example.com",
         requestBytes: 100,
       }),
-    ).rejects.toMatchObject({ statusCode: 503 });
+    ).resolves.toMatchObject({ acceptedChunks: 1, sessionId: "new-session" });
 
-    expect(deferred.inserts).toEqual([]);
-    expect(deferred.deletes).toEqual([]);
-    expect(update).not.toHaveBeenCalled();
-
-    sessionRecordingAssociationsReadyMock.mockResolvedValue(true);
-    const retry = createReplayDbMock(
-      [...keyResults.slice(0, 3), [recording], [oldChunk]],
-      [[]],
-    );
-    const retryUpdate = vi.fn((_table: unknown) => ({
-      set: vi.fn(() => ({ where: vi.fn(() => replaySignalCountQuery()) })),
-    }));
-    getDbMock.mockReturnValue({ ...retry.db, update: retryUpdate });
-
-    await expect(
-      recordSessionReplayChunks(input, {
-        origin: "https://app.example.com",
-        requestBytes: 100,
-      }),
-    ).resolves.toMatchObject({ acceptedChunks: 1 });
-
-    const associationInsert = retry.inserts.find(
-      (entry) => entry.table === schema.sessionRecordingSessionAssociations,
+    expect(
+      db.inserts.some((entry) => entry.table === schema.sessionReplayChunks),
+    ).toBe(true);
+    expect(db.selectedTables).not.toContain(
+      schema.sessionRecordingSessionAssociations,
     );
     expect(
-      (associationInsert?.values as Array<{ sessionId: string }>)
-        .map((row) => row.sessionId)
-        .sort(),
-    ).toEqual(["legacy-session", "new-session"]);
-    expect(
-      retryUpdate.mock.calls.map(
-        ([table]) => getTableConfig(table as PgTable).name,
+      db.inserts.some(
+        (entry) => entry.table === schema.sessionRecordingSessionAssociations,
       ),
-    ).toEqual([
-      "session_recordings",
-      "session_replay_ingests",
-      "analytics_public_keys",
-    ]);
+    ).toBe(false);
+    expect(
+      db.updates.find((entry) => entry.table === schema.sessionRecordings)
+        ?.values,
+    ).toMatchObject({ sessionId: "legacy-session" });
   });
 
   it("rolls back chunks when association persistence fails so a retry can repair it", async () => {
