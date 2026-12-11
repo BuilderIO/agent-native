@@ -3964,6 +3964,8 @@ const messages = {
     "Rows not drawn (would close a loop): {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "Rows not drawn (non-numeric value): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Rows not drawn (no source and target columns): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Collapse description",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Currency",

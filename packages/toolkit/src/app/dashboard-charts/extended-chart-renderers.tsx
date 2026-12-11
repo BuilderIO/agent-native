@@ -83,6 +83,7 @@ const SKIPPED_REASON_KEYS: Record<SkippedRows["reason"], string> = {
   "self-link": "sqlDashboard.rowsNotDrawnSelfLink",
   "cycle-link": "sqlDashboard.rowsNotDrawnCycleLink",
   "non-numeric-value": "sqlDashboard.rowsNotDrawnNonNumericValue",
+  "missing-endpoint": "sqlDashboard.rowsNotDrawnMissingEndpoint",
 };
 
 function colorAt(colors: readonly string[], index: number): string {
@@ -341,6 +342,8 @@ function ScatterRenderer({
             month: "short",
             day: "numeric",
             year: "numeric",
+            // Dates plot as UTC instants; local time would show the day before.
+            timeZone: "UTC",
           })
         : value.toLocaleString(),
     [data.xIsDate, formatters],
@@ -354,24 +357,38 @@ function ScatterRenderer({
           : value.toLocaleString(),
     [data.xKey, data.yKey, xValue, yValue],
   );
-  const pointRows = useMemo(
+  const points = useMemo(
     () =>
       data.series.flatMap((series) =>
-        series.points.flatMap((point) => {
-          const row = rows.at(point.rowIndex);
-          return row ? [row] : [];
-        }),
+        series.points.map((point) => ({ name: series.name, point })),
       ),
-    [data, rows],
+    [data],
   );
-  const drilldownItems = useChartDrilldownItems(
-    pointRows,
-    data.xKey,
-    EMPTY_DRILLDOWN_SERIES,
-    (value) => stringifyValue(value),
-    seriesName,
-    [data.yKey],
-    yValue,
+  // Built from the points, not the rows, so a keyboard pick carries the same
+  // series group a click does.
+  const drilldownItems = useCallback(
+    (offset: number, limit: number) => ({
+      total: points.length,
+      items: points.slice(offset, offset + limit).flatMap(({ name, point }) => {
+        const datum = rowDatum(
+          rows,
+          point.rowIndex,
+          data.xKey,
+          data.seriesKey ? name : undefined,
+          data.yKey,
+        );
+        if (!datum) return [];
+        const x = xValue(point.x);
+        return [
+          {
+            datum,
+            label: data.seriesKey ? `${x} · ${seriesName(name)}` : x,
+            valueLabel: yValue(point.y),
+          },
+        ];
+      }),
+    }),
+    [data, points, rows, seriesName, xValue, yValue],
   );
   const showLegend = data.series.length > 1;
 
@@ -384,7 +401,7 @@ function ScatterRenderer({
       onToggleLegendKey={toggleSeries}
       onFilterLegendKey={filterSeries}
       showCustomLegend={showLegend}
-      drilldownItems={pointRows.length > 0 ? drilldownItems : undefined}
+      drilldownItems={points.length > 0 ? drilldownItems : undefined}
       onDatumClick={onDatumClick}
     >
       <ChartResponsiveContainer>

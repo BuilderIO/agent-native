@@ -3960,6 +3960,8 @@ const messages: ToolkitAgentChatTranslation = {
     "描画されなかった行（ループになる）: {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "描画されなかった行（値が数値ではない）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "描画されなかった行（ソース列とターゲット列がない）: {{formattedCount}}",
   "sqlDashboard.collapseDescription": "説明を折りたたむ",
   "sqlDashboard.columnFormat": "形式",
   "sqlDashboard.columnFormatCurrency": "通貨",

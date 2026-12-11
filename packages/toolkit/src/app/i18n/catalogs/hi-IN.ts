@@ -3876,6 +3876,8 @@ const messages: ToolkitAgentChatTranslation = {
     "पंक्तियाँ नहीं बनाई गईं (लूप बन जाता): {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "पंक्तियाँ नहीं बनाई गईं (मान संख्यात्मक नहीं): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "पंक्तियाँ नहीं बनाई गईं (स्रोत और लक्ष्य कॉलम नहीं): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "विवरण संक्षिप्त करें",
   "sqlDashboard.columnFormat": "प्रारूप",
   "sqlDashboard.columnFormatCurrency": "मुद्रा",

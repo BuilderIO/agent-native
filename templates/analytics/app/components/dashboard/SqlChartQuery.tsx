@@ -4,6 +4,7 @@ import { DashboardPanelDescription } from "@agent-native/toolkit/app/dashboard-c
 import {
   ExtendedChartRenderer,
   HorizontalBarRenderer,
+  SkippedRowsNote,
 } from "@agent-native/toolkit/app/dashboard-charts/extended-chart-renderers";
 import {
   DEFAULT_COLORS,
@@ -666,7 +667,12 @@ function SqlChartContent({
     // "No data".
     return plan.rows.length === 0
       ? withNotice(noData)
-      : withConfigWarning(noData);
+      : withConfigWarning(
+          <>
+            {noData}
+            <SkippedRowsNote skipped={plan.extended?.skipped ?? []} />
+          </>,
+        );
   }
 
   if (chartType === "metric") {

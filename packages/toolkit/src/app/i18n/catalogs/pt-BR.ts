@@ -4172,6 +4172,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Linhas não desenhadas (fechariam um ciclo): {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "Linhas não desenhadas (valor não numérico): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Linhas não desenhadas (sem colunas de origem e destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Recolher descrição",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moeda",

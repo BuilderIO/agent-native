@@ -1251,7 +1251,10 @@ export function planPanelRender(
   const skippedRows = extended ? describeSkippedRows(extended.skipped) : null;
   if (skippedRows) {
     const linkProblem = extended?.skipped.some(
-      (item) => item.reason === "self-link" || item.reason === "cycle-link",
+      (item) =>
+        item.reason === "self-link" ||
+        item.reason === "cycle-link" ||
+        item.reason === "missing-endpoint",
     );
     ignoredConfig.push({
       key: linkProblem ? "targetKey" : "yKey",

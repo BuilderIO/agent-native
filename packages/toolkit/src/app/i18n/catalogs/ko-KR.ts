@@ -3891,6 +3891,8 @@ const messages: ToolkitAgentChatTranslation = {
     "그려지지 않은 행(순환이 생김): {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "그려지지 않은 행(값이 숫자가 아님): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "그려지지 않은 행(소스 및 대상 열 없음): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "설명 접기",
   "sqlDashboard.columnFormat": "형식",
   "sqlDashboard.columnFormatCurrency": "통화",

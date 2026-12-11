@@ -4151,6 +4151,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Nicht gezeichnete Zeilen (würden eine Schleife bilden): {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "Nicht gezeichnete Zeilen (Wert nicht numerisch): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Nicht gezeichnete Zeilen (keine Quell- und Zielspalten): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Beschreibung einklappen",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Währung",

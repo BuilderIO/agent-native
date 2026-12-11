@@ -16,6 +16,7 @@ import { DashboardPanelDescription } from "./DashboardPanelDescription.js";
 import {
   ExtendedChartRenderer,
   HorizontalBarRenderer,
+  SkippedRowsNote,
 } from "./extended-chart-renderers.js";
 import {
   BarRenderer,
@@ -172,9 +173,17 @@ export function DashboardPanelChart({
         </p>
       </div>
     );
-    // A funnel or heatmap with rows that draws nothing keeps the warning that
-    // says why; a result with no rows to plot is a bare "No data".
-    return plan.rows.length === 0 ? noData : withConfigWarning(noData);
+    // A funnel, heatmap or reshaped chart with rows that draws nothing keeps
+    // the warning that says why; a result with no rows to plot is a bare
+    // "No data".
+    return plan.rows.length === 0
+      ? noData
+      : withConfigWarning(
+          <>
+            {noData}
+            <SkippedRowsNote skipped={plan.extended?.skipped ?? []} />
+          </>,
+        );
   }
 
   if (isExtendedChartType(chartType)) {

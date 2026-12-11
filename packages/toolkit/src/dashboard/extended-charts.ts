@@ -1,4 +1,4 @@
-import { isDateAxis } from "./chart-axis-labels.js";
+import { dateInstant, isDateAxis } from "./chart-axis-labels.js";
 import type {
   ExtendedChartType,
   SqlPanelConfig,
@@ -15,7 +15,8 @@ export interface SkippedRows {
     | "non-positive-value"
     | "self-link"
     | "cycle-link"
-    | "non-numeric-value";
+    | "non-numeric-value"
+    | "missing-endpoint";
 }
 
 export interface ScatterPoint {
@@ -106,16 +107,27 @@ function columns(rows: Record<string, unknown>[]): string[] {
   return first ? Object.keys(first) : [];
 }
 
+const TYPE_SAMPLE_ROWS = 20;
+
+/** A column's first non-blank value, so a leading null doesn't decide its type. */
+function sampleValue(rows: Record<string, unknown>[], key: string): unknown {
+  return rows
+    .slice(0, TYPE_SAMPLE_ROWS)
+    .map((row) => row[key])
+    .find((value) => value != null && value !== "");
+}
+
 function numericColumns(rows: Record<string, unknown>[]): string[] {
-  const sample = rows.at(0) ?? {};
-  return columns(rows).filter((key) => toNumber(sample[key]) !== null);
+  return columns(rows).filter(
+    (key) => toNumber(sampleValue(rows, key)) !== null,
+  );
 }
 
 function textColumns(rows: Record<string, unknown>[]): string[] {
-  const sample = rows.at(0) ?? {};
-  return columns(rows).filter(
-    (key) => typeof sample[key] === "string" && toNumber(sample[key]) === null,
-  );
+  return columns(rows).filter((key) => {
+    const value = sampleValue(rows, key);
+    return typeof value === "string" && toNumber(value) === null;
+  });
 }
 
 function present(rows: Record<string, unknown>[], key: string | undefined) {
@@ -154,31 +166,38 @@ export function buildScatterData(
   rows: Record<string, unknown>[],
   config: SqlPanelConfig | undefined,
 ): ExtendedChartData {
-  const numeric = numericColumns(rows);
   const dateColumns = columns(rows).filter((key) =>
-    isDateAxis(rows.slice(0, 20).map((row) => row[key])),
+    isDateAxis(rows.slice(0, TYPE_SAMPLE_ROWS).map((row) => row[key])),
   );
-  // Two number columns plot against each other; one number plots over time.
+  // `20260101` parses as a number too; a date column is never a measure.
+  const measures = numericColumns(rows).filter(
+    (key) => !dateColumns.includes(key),
+  );
+  const configuredY =
+    present(rows, config?.yKey) ??
+    present(rows, Array.isArray(config?.yKeys) ? config.yKeys.at(0) : undefined);
+  // x is never the y column. Two measures plot against each other; one plots
+  // over time.
+  const xCandidates = measures.filter((key) => key !== configuredY);
+  const pairsMeasures = xCandidates.length >= (configuredY ? 1 : 2);
   const xKey =
     present(rows, config?.xKey) ??
-    (numeric.length >= 2
-      ? numeric.at(0)
-      : (dateColumns.at(0) ?? numeric.at(0))) ??
+    (pairsMeasures
+      ? xCandidates.at(0)
+      : (dateColumns.at(0) ?? xCandidates.at(0))) ??
     "";
-  const yKey = configuredValueKey(rows, config, [xKey]);
+  const yKey =
+    configuredY ?? configuredValueKey(rows, config, [xKey, ...dateColumns]);
   const sizeKey = present(rows, config?.sizeKey);
   const seriesKey = present(rows, config?.seriesKey);
-  const xIsDate =
-    xKey !== "" &&
-    toNumber(rows.at(0)?.[xKey]) === null &&
-    isDateAxis(rows.map((row) => row[xKey]));
+  const xIsDate = dateColumns.includes(xKey);
 
   const groups = new Map<string, ScatterPoint[]>();
   let nonNumeric = 0;
   rows.forEach((row, rowIndex) => {
-    const x = xIsDate ? Date.parse(label(row[xKey])) : toNumber(row[xKey]);
+    const x = xIsDate ? dateInstant(row[xKey]) : toNumber(row[xKey]);
     const y = toNumber(row[yKey]);
-    if (x === null || Number.isNaN(x) || y === null) {
+    if (x === null || y === null) {
       nonNumeric += 1;
       return;
     }
@@ -270,6 +289,18 @@ export function buildSankeyData(
     text.find((key) => key !== sourceKey) ??
     "";
   const valueKey = configuredValueKey(rows, config, [sourceKey, targetKey]);
+  if (!sourceKey || !targetKey || sourceKey === targetKey) {
+    // Without two endpoint columns every flow would end at a blank node.
+    return {
+      kind: "sankey",
+      sourceKey,
+      targetKey,
+      valueKey,
+      nodes: [],
+      links: [],
+      skipped: skippedList({ "missing-endpoint": rows.length }),
+    };
+  }
 
   const nodeIndex = new Map<string, number>();
   const nodes: { name: string }[] = [];
@@ -453,6 +484,8 @@ const SKIPPED_REASON_TEXT: Record<SkippedRows["reason"], string> = {
   "cycle-link":
     "flow that would close a loop, which a Sankey chart cannot draw",
   "non-numeric-value": "non-numeric value",
+  "missing-endpoint":
+    "no source and target text columns; set sourceKey and targetKey",
 };
 
 /** Plain-English reasons for the agent's panel verification. */

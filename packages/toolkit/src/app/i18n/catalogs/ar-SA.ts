@@ -4134,6 +4134,8 @@ const messages: ToolkitAgentChatTranslation = {
     "صفوف لم تُرسم (ستُغلق حلقة): {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "صفوف لم تُرسم (قيمة غير رقمية): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "صفوف لم تُرسم (لا توجد أعمدة للمصدر والهدف): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "طي الوصف",
   "sqlDashboard.columnFormat": "التنسيق",
   "sqlDashboard.columnFormatCurrency": "عملة",

@@ -3611,6 +3611,8 @@ const messages: ToolkitAgentChatTranslation = {
     "未绘制的行（会形成循环）：{{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "未绘制的行（值不是数字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "未绘制的行（没有来源列和目标列）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折叠说明",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "货币",

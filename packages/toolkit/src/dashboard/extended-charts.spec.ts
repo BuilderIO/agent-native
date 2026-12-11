@@ -48,6 +48,57 @@ describe("buildScatterData", () => {
       Date.parse("2026-09-02"),
     ]);
   });
+
+  it("never picks the configured y column as x", () => {
+    const data = buildScatterData(
+      [
+        { revenue: 40, spend: 10 },
+        { revenue: 90, spend: 20 },
+      ],
+      { yKey: "revenue" },
+    );
+    if (data.kind !== "scatter") throw new Error("expected scatter data");
+    expect([data.xKey, data.yKey]).toEqual(["spend", "revenue"]);
+  });
+
+  it("reads compact dates, weeks and quarters as UTC dates", () => {
+    const xs = (values: string[]) => {
+      const data = buildScatterData(
+        values.map((when, index) => ({ when, value: index + 1 })),
+        undefined,
+      );
+      if (data.kind !== "scatter") throw new Error("expected scatter data");
+      expect([data.xIsDate, data.skipped]).toEqual([true, []]);
+      return data.series[0].points.map((point) => point.x);
+    };
+    expect(xs(["20260930", "20261001"])).toEqual([
+      Date.UTC(2026, 8, 30),
+      Date.UTC(2026, 9, 1),
+    ]);
+    // ISO week 1 of 2026 starts on Monday 29 December 2025.
+    expect(xs(["2026-W01", "2026-W02"])).toEqual([
+      Date.UTC(2025, 11, 29),
+      Date.UTC(2026, 0, 5),
+    ]);
+    expect(xs(["2026-Q1", "Q3 2026"])).toEqual([
+      Date.UTC(2026, 0, 1),
+      Date.UTC(2026, 6, 1),
+    ]);
+  });
+
+  it("types a column by its first value, not its first row", () => {
+    const data = buildScatterData(
+      [
+        { spend: null, revenue: 12 },
+        { spend: 10, revenue: 40 },
+        { spend: 20, revenue: 90 },
+      ],
+      undefined,
+    );
+    if (data.kind !== "scatter") throw new Error("expected scatter data");
+    expect([data.xKey, data.yKey]).toEqual(["spend", "revenue"]);
+    expect(data.skipped).toEqual([{ reason: "non-numeric-point", count: 1 }]);
+  });
 });
 
 describe("buildHierarchyData", () => {
@@ -107,6 +158,19 @@ describe("buildSankeyData", () => {
         { reason: "self-link", count: 1 },
       ]),
     );
+  });
+
+  it("draws no flow to a blank node when there is no target column", () => {
+    const data = buildSankeyData(
+      [
+        { stage: "Visit", people: 50 },
+        { stage: "Signup", people: 20 },
+      ],
+      undefined,
+    );
+    if (data.kind !== "sankey") throw new Error("expected sankey data");
+    expect([data.nodes, data.links]).toEqual([[], []]);
+    expect(data.skipped).toEqual([{ reason: "missing-endpoint", count: 2 }]);
   });
 });
 

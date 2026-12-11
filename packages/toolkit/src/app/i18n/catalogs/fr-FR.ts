@@ -4223,6 +4223,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Lignes non tracées (fermeraient une boucle) : {{formattedCount}}",
   "sqlDashboard.rowsNotDrawnNonNumericValue":
     "Lignes non tracées (valeur non numérique) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Lignes non tracées (aucune colonne source et cible) : {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Réduire la description",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Devise",
