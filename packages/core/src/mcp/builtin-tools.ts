@@ -903,7 +903,7 @@ function openAppTool(config: MCPConfig, inlineMcpApps: boolean): ActionEntry {
             type: "string",
             description:
               `App id. Omit it to open this app ("${currentAppId(config)}"); ` +
-              "call list_apps for other apps' ids.",
+              "call list_apps, if available, for other apps' ids.",
           },
           view: {
             type: "string",
@@ -1025,7 +1025,7 @@ function openAppTool(config: MCPConfig, inlineMcpApps: boolean): ActionEntry {
         throw new Error(
           `Unknown or unavailable app "${requestedApp}". This app is ` +
             `"${currentAppId(config)}": omit app to open it, or call ` +
-            "list_apps for other apps' ids.",
+            "list_apps, if available, for other apps' ids.",
         );
       }
       const appUrl = targetApp

@@ -199,10 +199,10 @@ describe("open_app — same-app / standalone keeps a relative deep link", () => 
       properties: { app: { description: string } };
     };
     expect(schema.properties.app.description).toBe(
-      'App id. Omit it to open this app ("mail-2"); call list_apps for other apps\' ids.',
+      'App id. Omit it to open this app ("mail-2"); call list_apps, if available, for other apps\' ids.',
     );
     await expect(tools.open_app.run({ app: "mail" })).rejects.toThrow(
-      'Unknown or unavailable app "mail". This app is "mail-2": omit app to open it, or call list_apps for other apps\' ids.',
+      'Unknown or unavailable app "mail". This app is "mail-2": omit app to open it, or call list_apps, if available, for other apps\' ids.',
     );
   });
 
