@@ -7,8 +7,10 @@ import { applyBacktrack } from "./backtrack";
 import {
   configureVocabularyClient,
   currentVocabulary,
+  dismissVocabularySuggestion,
   hasPendingVocabularySuggestion,
   loadVocabulary,
+  onVocabularySuggestionSettled,
   recordPasteForLearn,
 } from "./personal-vocabulary";
 import { isMacPlatform } from "./platform";
@@ -340,6 +342,7 @@ function setFlowState(
     ...details,
   };
   latestFlowStatePayload = payload;
+  if (state === "recording") dismissVocabularySuggestion();
   emit("voice:state-change", payload).catch(() => {});
 }
 
@@ -646,6 +649,13 @@ export function installDesktopVoiceDictation(
       })
       .catch(() => {});
   };
+  unlistens.push(
+    onVocabularySuggestionSettled(() => {
+      if (disposed || lifecycle.isBusy()) return;
+      if (latestFlowStatePayload.state !== "idle") return;
+      invoke("hide_flow_bar").catch(() => {});
+    }),
+  );
 
   // A hold shows nothing (flow bar, states, start sound) until it outlasts a
   // stray tap, so a tap leaves no trace. Capture starts at once regardless.
@@ -730,7 +740,6 @@ export function installDesktopVoiceDictation(
     window.setTimeout(() => {
       if (disposed || !lifecycle.isLatest(runId) || lifecycle.isBusy()) return;
       setFlowState("idle", undefined, { runId });
-      // A learned-word suggestion is waiting for an answer in the bar.
       if (hasPendingVocabularySuggestion()) return;
       invoke("hide_flow_bar").catch(() => {});
     }, delayMs);

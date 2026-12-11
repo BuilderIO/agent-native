@@ -109,27 +109,25 @@ function invalidateVocabulary(): void {
 }
 
 function editDistance(a: string, b: string): number {
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
-    for (let j = 1; j <= b.length; j++) {
-      cur[j] = Math.min(
-        prev[j] + 1,
-        cur[j - 1] + 1,
-        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
-      );
+  const charsB = [...b];
+  let prev = Array.from({ length: charsB.length + 1 }, (_, j) => j);
+  let distance = charsB.length;
+  for (const [i, charA] of [...a].entries()) {
+    let diagonal = i;
+    let left = i + 1;
+    const cur = [left];
+    for (const [j, up] of prev.slice(1).entries()) {
+      const cost = charA === charsB[j] ? 0 : 1;
+      left = Math.min(up + 1, left + 1, diagonal + cost);
+      diagonal = up;
+      cur.push(left);
     }
     prev = cur;
+    distance = left;
   }
-  return prev[b.length];
+  return distance;
 }
 
-/**
- * True when `replacement` reads as a spelling fix of `term` ("kublectl" ->
- * "kubectl"), not a different word. Any single-word change in the field
- * within the watch window used to be learned, which taught rules like
- * "Test -> He" that then rewrote every later dictation.
- */
 export function isPlausibleCorrection(
   term: string,
   replacement: string,
@@ -137,20 +135,11 @@ export function isPlausibleCorrection(
   if (term.length < 3 || replacement.length < 3) return false;
   const a = term.toLowerCase();
   const b = replacement.toLowerCase();
-  // One word inside the other ("staan" -> "staanbu", "niets" -> "niet") is
-  // a typing slip next to the word or a grammar edit, not a spelling the
-  // speech engine got wrong.
   if (a.includes(b) || b.includes(a)) return false;
   const allowed = Math.max(1, Math.floor(Math.max(a.length, b.length) / 3));
   return editDistance(a, b) <= allowed;
 }
 
-/**
- * Token-level diff between two short strings. Returns the first
- * `{term, replacement}` pair where a single word changed and length didn't
- * shift (keeps signal high). For multi-word edits we return null — too
- * noisy to learn from.
- */
 export function diffSingleWord(
   before: string,
   after: string,
@@ -185,34 +174,48 @@ async function readFocusedFieldText(): Promise<string | null> {
 
 let activeMonitorId = 0;
 
-/** A correction Clips noticed, waiting for the user to accept or ignore it. */
 export interface VocabularySuggestion {
   id: number;
   term: string;
   replacement: string;
+  expiresAt: number;
 }
 
-/** Event the flow bar listens to, to show the suggestion. */
 export const VOCAB_SUGGESTION_EVENT = "voice:vocab-suggestion";
-/** Event the flow bar sends back with the user's answer. */
 export const VOCAB_SUGGESTION_ANSWER_EVENT = "voice:vocab-suggestion-answer";
-/** The flow bar sends this once its suggestion listener is live. */
 export const VOCAB_SUGGESTION_READY_EVENT = "voice:vocab-suggestion-ready";
-/** Sent back to the flow bar after an accepted suggestion was saved or not. */
 export const VOCAB_SUGGESTION_SAVED_EVENT = "voice:vocab-suggestion-saved";
-/** How long a suggestion waits for an answer; no answer means ignore. */
 export const VOCAB_SUGGESTION_TIMEOUT_MS = 12_000;
+export const VOCAB_SUGGESTION_ANSWER_GRACE_MS = 1_000;
+export const VOCAB_SAVE_TIMEOUT_MS = 8_000;
+export const VOCAB_SAVE_RESULT_MS = { saved: 1_500, failed: 4_000 } as const;
 
-const pendingSuggestions = new Map<number, VocabularySuggestion>();
+let pendingSuggestion: VocabularySuggestion | null = null;
+let shownSaveId: number | null = null;
 let nextSuggestionId = 0;
-let answerListener: Promise<unknown> | null = null;
+let answerListener: Promise<boolean> | null = null;
+const settledListeners = new Set<() => void>();
 
-/** True while a suggestion waits for the user, so the flow bar stays up. */
 export function hasPendingVocabularySuggestion(): boolean {
-  return pendingSuggestions.size > 0;
+  return pendingSuggestion !== null || shownSaveId !== null;
 }
 
-/** Saves a term; true only when the server accepted it. */
+export function onVocabularySuggestionSettled(listener: () => void) {
+  settledListeners.add(listener);
+  return () => {
+    settledListeners.delete(listener);
+  };
+}
+
+function settleSuggestion(): void {
+  for (const listener of settledListeners) listener();
+}
+
+export function dismissVocabularySuggestion(): void {
+  pendingSuggestion = null;
+  shownSaveId = null;
+}
+
 async function saveVocabularyTerm(
   term: string,
   replacement: string,
@@ -226,6 +229,7 @@ async function saveVocabularyTerm(
         credentials: "include",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ term, replacement, confidence: 0.7 }),
+        signal: AbortSignal.timeout(VOCAB_SAVE_TIMEOUT_MS),
       },
     );
     if (!res.ok) {
@@ -240,65 +244,86 @@ async function saveVocabularyTerm(
   }
 }
 
-/**
- * Handles the flow bar's answer. Only an explicit accept saves the term, and
- * the flow bar hears back whether the save landed.
- */
 export async function answerVocabularySuggestion(
   id: number,
   accept: boolean,
 ): Promise<void> {
-  const suggestion = pendingSuggestions.get(id);
-  if (!suggestion) return;
-  pendingSuggestions.delete(id);
-  if (!accept) return;
+  const suggestion = pendingSuggestion;
+  if (suggestion?.id !== id) {
+    if (accept) {
+      void emit(VOCAB_SUGGESTION_SAVED_EVENT, { id, saved: false }).catch(
+        () => {},
+      );
+    }
+    return;
+  }
+  pendingSuggestion = null;
+  if (!accept) {
+    settleSuggestion();
+    return;
+  }
+  shownSaveId = id;
   const saved = await saveVocabularyTerm(
     suggestion.term,
     suggestion.replacement,
   );
   void emit(VOCAB_SUGGESTION_SAVED_EVENT, { id, saved }).catch(() => {});
+  if (shownSaveId !== id) return;
+  window.setTimeout(
+    () => {
+      if (shownSaveId !== id) return;
+      shownSaveId = null;
+      settleSuggestion();
+    },
+    saved ? VOCAB_SAVE_RESULT_MS.saved : VOCAB_SAVE_RESULT_MS.failed,
+  );
 }
 
-function ensureAnswerListener(): void {
+function ensureAnswerListener(): Promise<boolean> {
   answerListener ??= Promise.all([
-    listen<{ id: number; accept: boolean }>(
+    listen<{ id?: unknown; accept?: unknown } | undefined>(
       VOCAB_SUGGESTION_ANSWER_EVENT,
       (event) => {
-        const { id, accept } = event.payload ?? {};
-        if (Number.isSafeInteger(id)) {
-          void answerVocabularySuggestion(id, accept === true);
+        const id = event.payload?.id;
+        if (typeof id === "number" && Number.isSafeInteger(id)) {
+          void answerVocabularySuggestion(id, event.payload?.accept === true);
         }
       },
     ),
-    // A flow bar that was just created may miss the first emit: send the
-    // waiting suggestion again once its listener is live.
     listen(VOCAB_SUGGESTION_READY_EVENT, () => {
-      const all = [...pendingSuggestions.values()];
-      const waiting = all[all.length - 1];
-      if (waiting) void emit(VOCAB_SUGGESTION_EVENT, waiting).catch(() => {});
+      if (pendingSuggestion) {
+        void emit(VOCAB_SUGGESTION_EVENT, pendingSuggestion).catch(() => {});
+      }
     }),
-  ]).catch((err) => {
-    answerListener = null;
-    console.warn("[personal-vocabulary] suggestion listeners failed:", err);
-  });
+  ]).then(
+    () => true,
+    (err: unknown) => {
+      answerListener = null;
+      console.warn("[personal-vocabulary] suggestion listeners failed:", err);
+      return false;
+    },
+  );
+  return answerListener;
 }
 
-/**
- * Asks the user, in the flow bar, whether to remember a correction. Nothing
- * is saved until they accept; no answer within the timeout means ignore.
- */
-export function proposeVocabularySuggestion(
+export async function proposeVocabularySuggestion(
   term: string,
   replacement: string,
-): VocabularySuggestion {
-  ensureAnswerListener();
-  const suggestion = { id: ++nextSuggestionId, term, replacement };
-  // Only the newest suggestion is shown; an older one is dropped.
-  pendingSuggestions.clear();
-  pendingSuggestions.set(suggestion.id, suggestion);
+): Promise<VocabularySuggestion | null> {
+  if (!(await ensureAnswerListener())) return null;
+  const suggestion = {
+    id: ++nextSuggestionId,
+    term,
+    replacement,
+    expiresAt: Date.now() + VOCAB_SUGGESTION_TIMEOUT_MS,
+  };
+  pendingSuggestion = suggestion;
+  shownSaveId = null;
   window.setTimeout(() => {
-    pendingSuggestions.delete(suggestion.id);
-  }, VOCAB_SUGGESTION_TIMEOUT_MS);
+    if (pendingSuggestion?.id !== suggestion.id) return;
+    pendingSuggestion = null;
+    settleSuggestion();
+  }, VOCAB_SUGGESTION_TIMEOUT_MS + VOCAB_SUGGESTION_ANSWER_GRACE_MS);
   void invoke("show_flow_bar").catch(() => {});
   void emit(VOCAB_SUGGESTION_EVENT, suggestion).catch(() => {});
   return suggestion;
@@ -316,7 +341,7 @@ export function recordPasteForLearn(pastedText: string): void {
     if (current && current.trim() !== baseline) {
       const diff = diffSingleWord(baseline, current.trim());
       if (diff) {
-        proposeVocabularySuggestion(diff.term, diff.replacement);
+        void proposeVocabularySuggestion(diff.term, diff.replacement);
         return;
       }
     }

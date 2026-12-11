@@ -43,6 +43,20 @@ vi.mock("../components/live-waveform", () => ({ LiveWaveform: () => null }));
 
 import { FlowBar } from "./flow-bar";
 
+const addButton = () =>
+  [...document.querySelectorAll("button")].find((button) =>
+    button.textContent.includes("dictateRoute.flowLearnWordAdd"),
+  );
+
+async function fire(name: string, payload: unknown) {
+  const listener = mocks.listeners.get(name);
+  expect(listener).toBeDefined();
+  await act(async () => {
+    listener?.({ payload });
+    await Promise.resolve();
+  });
+}
+
 describe("FlowBar", () => {
   let host: HTMLDivElement;
   let root: Root;
@@ -82,6 +96,7 @@ describe("FlowBar", () => {
 
   afterEach(async () => {
     await act(async () => root.unmount());
+    vi.useRealTimers();
     host.remove();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
@@ -198,16 +213,19 @@ describe("FlowBar", () => {
     expect(onSuggestion).toBeDefined();
     await act(async () => {
       onSuggestion?.({
-        payload: { id: 7, term: "kublectl", replacement: "kubectl" },
+        payload: {
+          id: 7,
+          term: "kublectl",
+          replacement: "kubectl",
+          expiresAt: Date.now() + 12_000,
+        },
       });
       await Promise.resolve();
     });
     expect(host.textContent).toContain("dictateRoute.flowLearnWordQuestion");
     expect(host.textContent).toContain("kublectl → kubectl");
 
-    const add = [...host.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("dictateRoute.flowLearnWordAdd"),
-    );
+    const add = addButton();
     await act(async () => {
       add?.click();
       await Promise.resolve();
@@ -222,7 +240,6 @@ describe("FlowBar", () => {
     expect(host.textContent).toContain("dictateRoute.flowLearnWordSaving");
 
     const onSaved = mocks.listeners.get("voice:vocab-suggestion-saved");
-    // A result for another save does not change what the bar shows.
     await act(async () => {
       onSaved?.({ payload: { id: 6, saved: true } });
       await Promise.resolve();
@@ -234,10 +251,14 @@ describe("FlowBar", () => {
     });
     expect(host.textContent).toContain("dictateRoute.flowLearnWordFailed");
 
-    // A newer suggestion drops the earlier save: its late result is ignored.
     await act(async () => {
       onSuggestion?.({
-        payload: { id: 8, term: "Nevel", replacement: "Nevil" },
+        payload: {
+          id: 8,
+          term: "Nevel",
+          replacement: "Nevil",
+          expiresAt: Date.now() + 12_000,
+        },
       });
       await Promise.resolve();
     });
@@ -248,14 +269,73 @@ describe("FlowBar", () => {
     expect(host.textContent).toContain("Nevel → Nevil");
     expect(host.textContent).not.toContain("dictateRoute.flowLearnWordSaved");
 
-    // A late event for an older suggestion does not replace the current one.
     await act(async () => {
       onSuggestion?.({
-        payload: { id: 7, term: "kublectl", replacement: "kubectl" },
+        payload: {
+          id: 7,
+          term: "kublectl",
+          replacement: "kubectl",
+          expiresAt: Date.now() + 12_000,
+        },
       });
       await Promise.resolve();
     });
     expect(host.textContent).toContain("Nevel → Nevil");
+  });
+
+  it("takes Add away when the suggestion expires, also for a late replay", async () => {
+    vi.useFakeTimers();
+    await fire("voice:state-change", { state: "idle", runId: 130 });
+    await fire("voice:vocab-suggestion", {
+      id: 20,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() - 1,
+    });
+    expect(addButton()).toBeUndefined();
+
+    await fire("voice:vocab-suggestion", {
+      id: 21,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() + 2_000,
+    });
+    expect(addButton()).toBeDefined();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000);
+    });
+    expect(addButton()).toBeUndefined();
+    expect(mocks.invoke).toHaveBeenCalledWith("hide_flow_bar");
+  });
+
+  it("lets a new dictation's result replace a pending save", async () => {
+    await fire("voice:state-change", { state: "idle", runId: 131 });
+    await fire("voice:vocab-suggestion", {
+      id: 30,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() + 12_000,
+    });
+    await act(async () => {
+      addButton()?.click();
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain("dictateRoute.flowLearnWordSaving");
+
+    await fire("voice:state-change", { state: "recording", runId: 132 });
+    await fire("voice:vocab-suggestion-saved", { id: 30, saved: true });
+    await fire("voice:state-change", {
+      state: "complete",
+      runId: 132,
+      insertion: "inserted",
+    });
+
+    expect(host.textContent).not.toContain("dictateRoute.flowLearnWordSaved");
+    expect(
+      host.querySelector(
+        ".flow-bar-complete-content:not(.flow-bar-suggestion)",
+      ),
+    ).not.toBeNull();
   });
 
   it("tells a new flow bar's suggestion listener is ready", () => {

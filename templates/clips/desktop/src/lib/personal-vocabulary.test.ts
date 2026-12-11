@@ -9,9 +9,13 @@ const tauri = vi.hoisted(() => ({
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: tauri.invoke }));
 
+type Handler = (event: { payload: unknown }) => void;
+
 const events = vi.hoisted(() => ({
   emit: vi.fn((_event: string, _payload?: unknown) => Promise.resolve()),
-  listen: vi.fn(() => Promise.resolve(() => {})),
+  listen: vi.fn((_event: string, _handler: Handler) =>
+    Promise.resolve(() => {}),
+  ),
 }));
 vi.mock("@tauri-apps/api/event", () => ({
   emit: events.emit,
@@ -23,8 +27,28 @@ const proposed = () =>
     .filter(([name]) => name === "voice:vocab-suggestion")
     .map(
       ([, payload]) =>
-        payload as { id: number; term: string; replacement: string },
+        payload as {
+          id: number;
+          term: string;
+          replacement: string;
+          expiresAt: number;
+        },
     );
+
+const flush = async () => {
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+};
+
+async function suggest(vocabulary: {
+  recordPasteForLearn: (text: string) => void;
+}) {
+  vocabulary.recordPasteForLearn("run kublectl now");
+  await vi.advanceTimersByTimeAsync(400);
+  await flush();
+  const suggestion = proposed().pop();
+  if (!suggestion) throw new Error("no suggestion was shown");
+  return suggestion;
+}
 
 const entry = (id: string) => ({
   id,
@@ -79,6 +103,8 @@ describe("personal vocabulary", () => {
     vi.useFakeTimers();
     vi.resetModules();
     tauri.invoke.mockReset().mockResolvedValue("");
+    events.emit.mockReset().mockResolvedValue(undefined);
+    events.listen.mockReset().mockResolvedValue(() => {});
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
 
@@ -155,23 +181,17 @@ describe("personal vocabulary", () => {
 
   it("drops a list fetched before a correction was learned", async () => {
     const { pending, listCalls, learnCalls } = deferredLists();
-    // A one-letter spelling fix: our filter (isPlausibleCorrection) does not
-    // learn a swapped word or a transposition like "tpyo" -> "typo".
     tauri.invoke.mockResolvedValue("run kubectl now");
     const vocabulary = await client();
 
     const stale = vocabulary.loadVocabulary();
-    vocabulary.recordPasteForLearn("run kublectl now");
-    await vi.advanceTimersByTimeAsync(400);
-    // Nothing is saved until the user accepts the suggestion.
+    const suggestion = await suggest(vocabulary);
     expect(learnCalls()).toHaveLength(0);
-    const suggestion = proposed().at(-1)!;
     expect(suggestion).toMatchObject({
       term: "kublectl",
       replacement: "kubectl",
     });
-    vocabulary.answerVocabularySuggestion(suggestion.id, true);
-    await vi.advanceTimersByTimeAsync(0);
+    await vocabulary.answerVocabularySuggestion(suggestion.id, true);
     expect(learnCalls()).toHaveLength(1);
 
     const fresh = vocabulary.loadVocabulary();
@@ -189,20 +209,126 @@ describe("personal vocabulary", () => {
     tauri.invoke.mockResolvedValue("run kubectl now");
     const vocabulary = await client();
 
-    vocabulary.recordPasteForLearn("run kublectl now");
-    await vi.advanceTimersByTimeAsync(400);
-    const ignored = proposed().at(-1)!;
-    vocabulary.answerVocabularySuggestion(ignored.id, false);
+    const ignored = await suggest(vocabulary);
+    await vocabulary.answerVocabularySuggestion(ignored.id, false);
 
-    vocabulary.recordPasteForLearn("run kublectl now");
-    await vi.advanceTimersByTimeAsync(400);
-    const expired = proposed().at(-1)!;
-    expect(vocabulary.hasPendingVocabularySuggestion()).toBe(true);
-    await vi.advanceTimersByTimeAsync(vocabulary.VOCAB_SUGGESTION_TIMEOUT_MS);
+    const expired = await suggest(vocabulary);
+    expect(expired.expiresAt).toBe(
+      Date.now() + vocabulary.VOCAB_SUGGESTION_TIMEOUT_MS,
+    );
+    await vi.advanceTimersByTimeAsync(
+      vocabulary.VOCAB_SUGGESTION_TIMEOUT_MS +
+        vocabulary.VOCAB_SUGGESTION_ANSWER_GRACE_MS,
+    );
     expect(vocabulary.hasPendingVocabularySuggestion()).toBe(false);
-    vocabulary.answerVocabularySuggestion(expired.id, true);
-    await vi.advanceTimersByTimeAsync(0);
+    await vocabulary.answerVocabularySuggestion(expired.id, true);
 
+    expect(learnCalls()).toHaveLength(0);
+    expect(events.emit).toHaveBeenCalledWith("voice:vocab-suggestion-saved", {
+      id: expired.id,
+      saved: false,
+    });
+  });
+
+  it("still saves an Add clicked as the bar's countdown ends", async () => {
+    const { learnCalls } = deferredLists();
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    const suggestion = await suggest(vocabulary);
+    await vi.advanceTimersByTimeAsync(suggestion.expiresAt - Date.now());
+    await vocabulary.answerVocabularySuggestion(suggestion.id, true);
+
+    expect(learnCalls()).toHaveLength(1);
+  });
+
+  it("shows a suggestion to a flow bar that got ready before Clips listened", async () => {
+    deferredLists();
+    const bus = new Map<string, Set<Handler>>();
+    const registrations: Array<() => void> = [];
+    events.listen.mockImplementation(
+      (name, handler) =>
+        new Promise((resolve) => {
+          registrations.push(() => {
+            const handlers = bus.get(name) ?? new Set<Handler>();
+            handlers.add(handler);
+            bus.set(name, handlers);
+            resolve(() => handlers.delete(handler));
+          });
+        }),
+    );
+    events.emit.mockImplementation(async (name, payload) => {
+      for (const handler of bus.get(name) ?? []) handler({ payload });
+    });
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    vocabulary.recordPasteForLearn("run kublectl now");
+    await vi.advanceTimersByTimeAsync(400);
+    await flush();
+    const shown: unknown[] = [];
+    bus.set(
+      "voice:vocab-suggestion",
+      new Set<Handler>([
+        (event) => {
+          shown.push(event.payload);
+        },
+      ]),
+    );
+    await events.emit("voice:vocab-suggestion-ready");
+    for (const register of registrations) register();
+    await flush();
+
+    expect(shown).toMatchObject([{ term: "kublectl", replacement: "kubectl" }]);
+  });
+
+  it("keeps the bar up through an accepted save and its result", async () => {
+    let finishSave: (response: Response) => void = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL) =>
+        String(input).includes("add-vocabulary-term")
+          ? new Promise<Response>((resolve) => {
+              finishSave = resolve;
+            })
+          : Promise.resolve(listResponse([])),
+      ),
+    );
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+    const settled = vi.fn();
+    vocabulary.onVocabularySuggestionSettled(settled);
+
+    const suggestion = await suggest(vocabulary);
+    const answered = vocabulary.answerVocabularySuggestion(suggestion.id, true);
+    await flush();
+    expect(vocabulary.hasPendingVocabularySuggestion()).toBe(true);
+
+    finishSave({ ok: true, status: 200 } as Response);
+    await answered;
+    expect(events.emit).toHaveBeenCalledWith("voice:vocab-suggestion-saved", {
+      id: suggestion.id,
+      saved: true,
+    });
+    await vi.advanceTimersByTimeAsync(
+      vocabulary.VOCAB_SAVE_RESULT_MS.saved - 1,
+    );
+    expect(vocabulary.hasPendingVocabularySuggestion()).toBe(true);
+    expect(settled).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(vocabulary.hasPendingVocabularySuggestion()).toBe(false);
+    expect(settled).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets a new dictation drop a waiting suggestion", async () => {
+    const { learnCalls } = deferredLists();
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    const suggestion = await suggest(vocabulary);
+    vocabulary.dismissVocabularySuggestion();
+    expect(vocabulary.hasPendingVocabularySuggestion()).toBe(false);
+    await vocabulary.answerVocabularySuggestion(suggestion.id, true);
     expect(learnCalls()).toHaveLength(0);
   });
 
@@ -214,9 +340,7 @@ describe("personal vocabulary", () => {
     tauri.invoke.mockResolvedValue("run kubectl now");
     const vocabulary = await client();
 
-    vocabulary.recordPasteForLearn("run kublectl now");
-    await vi.advanceTimersByTimeAsync(400);
-    const suggestion = proposed().at(-1)!;
+    const suggestion = await suggest(vocabulary);
     await vocabulary.answerVocabularySuggestion(suggestion.id, true);
 
     expect(events.emit).toHaveBeenCalledWith("voice:vocab-suggestion-saved", {

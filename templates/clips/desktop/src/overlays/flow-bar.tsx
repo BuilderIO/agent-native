@@ -12,11 +12,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { LiveWaveform } from "../components/live-waveform";
 import {
+  VOCAB_SAVE_RESULT_MS,
+  VOCAB_SAVE_TIMEOUT_MS,
   VOCAB_SUGGESTION_ANSWER_EVENT,
+  VOCAB_SUGGESTION_ANSWER_GRACE_MS,
   VOCAB_SUGGESTION_EVENT,
   VOCAB_SUGGESTION_READY_EVENT,
   VOCAB_SUGGESTION_SAVED_EVENT,
-  VOCAB_SUGGESTION_TIMEOUT_MS,
   type VocabularySuggestion,
 } from "../lib/personal-vocabulary";
 
@@ -91,7 +93,6 @@ export function FlowBar() {
   const [suggestion, setSuggestion] = useState<VocabularySuggestion | null>(
     null,
   );
-  // After Add: waiting for the save, or its outcome shown briefly.
   const [saveStatus, setSaveStatus] = useState<
     "saving" | "saved" | "failed" | null
   >(null);
@@ -132,6 +133,8 @@ export function FlowBar() {
       if (next.state === "recording") {
         setStartedAtMs(next.startedAtMs ?? Date.now());
         setSuggestion(null);
+        setSaveStatus(null);
+        activeSaveIdRef.current = null;
       }
       if (
         next.state === "error" ||
@@ -160,39 +163,37 @@ export function FlowBar() {
     let disposed = false;
     let unlistenSaved: (() => void) | undefined;
     void Promise.allSettled([
-      listen<VocabularySuggestion>(VOCAB_SUGGESTION_EVENT, (event) => {
-        const next = event.payload;
-        if (!next || !Number.isSafeInteger(next.id)) return;
-        // Ids only grow: an older or repeated suggestion (a late event or a
-        // replay of one already shown) never replaces the current one.
-        if (next.id <= latestSuggestionIdRef.current) return;
-        latestSuggestionIdRef.current = next.id;
-        // A newer suggestion replaces any earlier save still in flight.
-        activeSaveIdRef.current = null;
-        setSaveStatus(null);
-        setSuggestion(next);
-      }),
-      listen<{ id: number; saved: boolean }>(
+      listen<VocabularySuggestion | undefined>(
+        VOCAB_SUGGESTION_EVENT,
+        (event) => {
+          const next = event.payload;
+          if (!next || !Number.isSafeInteger(next.id)) return;
+          if (next.id <= latestSuggestionIdRef.current) return;
+          if (next.expiresAt <= Date.now()) return;
+          latestSuggestionIdRef.current = next.id;
+          activeSaveIdRef.current = null;
+          setSaveStatus(null);
+          setSuggestion(next);
+        },
+      ),
+      listen<{ id: number; saved: boolean } | undefined>(
         VOCAB_SUGGESTION_SAVED_EVENT,
         (event) => {
-          // Only the save this bar is waiting for may change what it shows.
-          // A late result still lands, also after the bar gave up waiting.
-          if (event.payload?.id !== activeSaveIdRef.current) return;
+          const result = event.payload;
+          if (!result || result.id !== activeSaveIdRef.current) return;
           activeSaveIdRef.current = null;
-          setSaveStatus(event.payload.saved ? "saved" : "failed");
+          setSaveStatus(result.saved ? "saved" : "failed");
         },
       ),
     ]).then(([suggestionResult, savedResult]) => {
       const stops = [suggestionResult, savedResult].flatMap((result) =>
         result.status === "fulfilled" ? [result.value] : [],
       );
-      // A partial setup or an unmounted bar keeps no listener alive.
       if (disposed || stops.length < 2) {
         for (const stop of stops) stop();
         return;
       }
       [unlisten, unlistenSaved] = stops;
-      // Both listeners are live: a waiting suggestion can be sent again.
       void emit(VOCAB_SUGGESTION_READY_EVENT).catch(() => {});
     });
     return () => {
@@ -202,12 +203,12 @@ export function FlowBar() {
     };
   }, []);
 
-  // Show the save outcome briefly, then let the bar hide.
-  // A save that never reports back counts as failed, so "Saving…" can't stick.
   useEffect(() => {
     if (saveStatus !== "saving") return;
-    // The id stays tracked, so a late result can still correct this.
-    const timer = window.setTimeout(() => setSaveStatus("failed"), 10_000);
+    const timer = window.setTimeout(
+      () => setSaveStatus("failed"),
+      VOCAB_SAVE_TIMEOUT_MS + VOCAB_SUGGESTION_ANSWER_GRACE_MS,
+    );
     return () => window.clearTimeout(timer);
   }, [saveStatus]);
 
@@ -215,19 +216,21 @@ export function FlowBar() {
     if (saveStatus !== "saved" && saveStatus !== "failed") return;
     const timer = window.setTimeout(
       () => setSaveStatus(null),
-      saveStatus === "failed" ? 4_000 : 1_500,
+      VOCAB_SAVE_RESULT_MS[saveStatus],
     );
     return () => window.clearTimeout(timer);
   }, [saveStatus]);
 
-  // No answer in time means ignore: hide the bar unless a dictation took over.
   useEffect(() => {
     if (!suggestion) return;
-    const timer = window.setTimeout(() => {
-      setSuggestion((current) =>
-        current?.id === suggestion.id ? null : current,
-      );
-    }, VOCAB_SUGGESTION_TIMEOUT_MS);
+    const timer = window.setTimeout(
+      () => {
+        setSuggestion((current) =>
+          current?.id === suggestion.id ? null : current,
+        );
+      },
+      Math.max(0, suggestion.expiresAt - Date.now()),
+    );
     return () => window.clearTimeout(timer);
   }, [suggestion]);
 
@@ -236,7 +239,6 @@ export function FlowBar() {
     payload.state !== "recording" &&
     payload.state !== "processing";
 
-  // When an answered or expired suggestion leaves an idle bar, hide it.
   const hadSuggestionRef = useRef(false);
   useEffect(() => {
     if (suggestion !== null || saveStatus !== null) {
@@ -441,18 +443,18 @@ export function FlowBar() {
           </div>
         ) : null}
 
-        {!suggestionVisible &&
-          (payload.state === "recording" || payload.state === "idle") && (
-            <div className="flow-bar-recording">
-              <LiveWaveform
-                className="flow-bar-meter"
-                sources="mic"
-                runId={payload.runId}
-                bars={14}
-                barGap={3}
-              />
-            </div>
-          )}
+        {(payload.state === "recording" ||
+          (payload.state === "idle" && !suggestionVisible)) && (
+          <div className="flow-bar-recording">
+            <LiveWaveform
+              className="flow-bar-meter"
+              sources="mic"
+              runId={payload.runId}
+              bars={14}
+              barGap={3}
+            />
+          </div>
+        )}
 
         {payload.state === "processing" ? (
           <div className="flow-bar-processing" aria-label={processingLabel}>
