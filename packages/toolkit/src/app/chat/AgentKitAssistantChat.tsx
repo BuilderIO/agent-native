@@ -6596,11 +6596,9 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
-        <ConnectToYourAgentPill
-          variant={
-            props.composerLayoutVariant === "hero" ? "hero" : "sidebar-empty"
-          }
-        />
+        {props.composerLayoutVariant === "hero" && !hasRenderedMessages ? (
+          <ConnectToYourAgentPill variant="hero" />
+        ) : null}
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
