@@ -2991,6 +2991,8 @@ export default {
     openingDesign: "デザインを開いています...",
     skipToEditor: "エディターに移動",
     failedToCreateDesign: "デザインを作成できませんでした",
+    anStudioFlagUnavailable:
+      "デザイン設定を読み込めませんでした。しばらくしてから再試行してください。",
     describeBuild: "作成したいものを説明してください...",
     selected: "{{count}} が選択されました",
     clearVisibleSelection: "表示されている選択範囲をクリアします",

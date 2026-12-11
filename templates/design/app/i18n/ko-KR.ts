@@ -2958,6 +2958,8 @@ export default {
     openingDesign: "디자인을 여는 중...",
     skipToEditor: "편집기로 이동",
     failedToCreateDesign: "디자인을 만들지 못했습니다",
+    anStudioFlagUnavailable:
+      "디자인 설정을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
     describeBuild: "만들고 싶은 것을 설명하세요...",
     selected: "{{count}} 선택됨",
     clearVisibleSelection: "보이는 선택 항목 지우기",

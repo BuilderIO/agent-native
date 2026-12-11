@@ -2868,6 +2868,7 @@ export default {
     openingDesign: "正在打开设计...",
     skipToEditor: "直接进入编辑器",
     failedToCreateDesign: "无法创建设计",
+    anStudioFlagUnavailable: "无法加载设计设置，请稍后重试。",
     describeBuild: "描述您想要构建的内容...",
     selected: "已选择 {{count}}",
     clearVisibleSelection: "清晰可见的选择",

@@ -3058,6 +3058,7 @@ export default {
     openingDesign: "正在開啟設計...",
     skipToEditor: "直接進入編輯器",
     failedToCreateDesign: "無法建立設計",
+    anStudioFlagUnavailable: "無法載入設計設定，請稍後再試。",
     describeBuild: "描述您想要建置的內容...",
     selected: "已選取 {{count}}",
     clearVisibleSelection: "清晰可見的選取",
