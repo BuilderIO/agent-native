@@ -310,7 +310,8 @@ describe("AuthPage", () => {
     const html = renderToString(<AuthPage {...props} trackingApp="dispatch" />);
 
     expect(html).toContain("Welcome to Agent-Native");
-    expect(html).toContain("Sign in or create your account");
+    expect(html).not.toContain("Sign in or create your account");
+    expect(html).not.toContain('id="subtitle"');
     expect(html).toContain('class="hosted-sign-in-header"');
     expect(html).not.toContain('class="app-status-badge"');
     expect(html).not.toContain('class="marketing-panel"');
