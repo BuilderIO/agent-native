@@ -2132,7 +2132,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var livePatchCounts = "";
     var livePatchRun = 0;
     var livePatchFrame = 0;
-    var livePatchAnchors = /* @__PURE__ */ new WeakMap();
     var livePatchMarked = [];
     var livePatchMarkLayer = null;
     var livePatchStyleElement = document.createElement("style");
@@ -2183,6 +2182,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     function isOverlay(el) {
       return Boolean(el.closest("[" + OVERLAY + "]"));
+    }
+    function isBridgeOwned(el) {
+      return isOverlay(el) || el === livePatchStyleElement;
     }
     function pickTarget(event) {
       var target = event.target;
@@ -2481,7 +2483,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var parts = [];
       for (var node = el; node && node !== document.documentElement; node = node.parentElement) {
         var parent = node.parentElement;
-        var position = parent ? Array.prototype.indexOf.call(parent.children, node) : 0;
+        var position = parent ? Array.from(parent.children).filter(function(sibling) {
+          return !isBridgeOwned(sibling);
+        }).indexOf(node) : 0;
         parts.unshift(node.tagName.toLowerCase() + ":" + position);
       }
       return parts.join(">");
@@ -2765,6 +2769,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function readableTokenRules() {
       var out = [];
       Array.from(document.styleSheets).forEach(function(sheet) {
+        if (sheet === livePatchSheet) return;
         if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
           return;
         }
@@ -2937,26 +2942,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
         capturing = false;
       }
     }
-    async function anchorFor(el) {
-      var known = livePatchAnchors.get(el);
-      if (known) return known;
-      var located = codeLocations(/* @__PURE__ */ new Map([["patch", el]])).then(
-        function(found2) {
-          return itemAt(Object.values(found2), 0)?.anchor ?? null;
-        }
-      );
-      livePatchAnchors.set(el, located);
-      var anchor = await located;
-      if (!anchor) livePatchAnchors.delete(el);
-      return anchor;
-    }
-    async function livePatchMatches(patch, el) {
-      if (patch.text !== void 0) {
-        if (el.textContent.trim() !== patch.text.trim()) return false;
-      }
-      var anchor = await anchorFor(el);
-      return anchor !== null && anchor.file === patch.anchor.file && anchor.line === patch.anchor.line && anchor.column === patch.anchor.column;
-    }
     function scheduleLivePatchApply() {
       if (livePatchFrame) return;
       livePatchFrame = requestAnimationFrame(function() {
@@ -2967,52 +2952,59 @@ export const interactCaptureBridgeScript: string = `"use strict";
     async function applyLivePatches() {
       var run = ++livePatchRun;
       var nodeIds = /* @__PURE__ */ new Set();
-      livePatches.forEach(function(patch2) {
-        patch2.nodeIds.forEach(function(id) {
+      livePatches.forEach(function(patch) {
+        patch.nodeIds.forEach(function(id) {
           nodeIds.add(id);
         });
       });
       var byId = new Map(Object.entries(reviewElementsById(Array.from(nodeIds))));
-      var matches = [];
-      for (var index = 0; index < livePatches.length; index += 1) {
-        var patch = livePatches[index];
-        var found2 = [];
-        for (var k = 0; k < patch.nodeIds.length; k += 1) {
-          var el = byId.get(patch.nodeIds[k]);
-          if (el && await livePatchMatches(patch, el)) found2.push(el);
-        }
-        matches.push(found2);
-      }
+      var sources = /* @__PURE__ */ new Map();
+      livePatches.forEach(function(patch, index) {
+        patch.nodeIds.forEach(function(id, k) {
+          var el = byId.get(id);
+          if (el && (patch.text === void 0 || el.textContent.trim() === patch.text.trim())) {
+            sources.set(index + ":" + k, el);
+          }
+        });
+      });
+      var located = await codeLocations(sources);
       if (run !== livePatchRun) return;
-      document.querySelectorAll("[" + PATCH_ATTRIBUTE + "]").forEach(function(el2) {
-        el2.removeAttribute(PATCH_ATTRIBUTE);
+      var matches = livePatches.map(function(patch, index) {
+        return patch.nodeIds.flatMap(function(id, k) {
+          var el = byId.get(id);
+          var entry = located[index + ":" + k];
+          return el && entry && entry.anchor.file === patch.anchor.file && entry.anchor.line === patch.anchor.line && entry.anchor.column === patch.anchor.column ? [el] : [];
+        });
+      });
+      document.querySelectorAll("[" + PATCH_ATTRIBUTE + "]").forEach(function(el) {
+        el.removeAttribute(PATCH_ATTRIBUTE);
       });
       while (livePatchSheet.cssRules.length) livePatchSheet.deleteRule(0);
       var tokens = /* @__PURE__ */ new Map();
       var marked2 = [];
-      livePatches.forEach(function(patch2, index2) {
-        var elements = matches[index2];
+      livePatches.forEach(function(patch, index) {
+        var elements = matches[index];
         if (!elements.length) return;
         livePatchSheet.insertRule(
-          "[" + PATCH_ATTRIBUTE + "~=" + CSS.escape(patch2.id) + "] {}",
+          "[" + PATCH_ATTRIBUTE + "~=" + CSS.escape(patch.id) + "] {}",
           livePatchSheet.cssRules.length
         );
         var rule = livePatchSheet.cssRules[livePatchSheet.cssRules.length - 1];
-        rule.style.setProperty(patch2.property, patch2.value, "important");
-        elements.forEach(function(el2) {
-          tokens.set(el2, (tokens.get(el2) ?? []).concat(patch2.id));
-          marked2.push({ el: el2, state: patch2.state });
+        rule.style.setProperty(patch.property, patch.value, "important");
+        elements.forEach(function(el) {
+          tokens.set(el, (tokens.get(el) ?? []).concat(patch.id));
+          marked2.push({ el, state: patch.state });
         });
       });
-      tokens.forEach(function(ids, el2) {
-        el2.setAttribute(PATCH_ATTRIBUTE, ids.join(" "));
+      tokens.forEach(function(ids, el) {
+        el.setAttribute(PATCH_ATTRIBUTE, ids.join(" "));
       });
       livePatchMarked = marked2.filter(function(entry) {
         return entry.state !== "missed";
       });
       drawLivePatchMarks();
-      var results = livePatches.map(function(patch2, index2) {
-        return { id: patch2.id, matched: matches[index2].length };
+      var results = livePatches.map(function(patch, index) {
+        return { id: patch.id, matched: matches[index].length };
       });
       var counts = JSON.stringify(results);
       if (counts !== livePatchCounts) {
