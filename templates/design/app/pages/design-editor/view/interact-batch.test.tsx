@@ -57,7 +57,6 @@ function batch(overrides: Partial<InteractBatch> = {}): InteractBatch {
     pinRects: {},
     markStyle: null,
     activePin: null,
-    editText: vi.fn(),
     setNote: vi.fn(),
     remove: vi.fn(),
     focus: vi.fn(),
