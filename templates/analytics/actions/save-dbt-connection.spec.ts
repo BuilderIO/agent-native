@@ -235,4 +235,22 @@ describe("save-dbt-connection", () => {
       }),
     );
   });
+
+  it("checks a save without the token or a write, and still refuses an ambiguous one", async () => {
+    mocks.hasAppSecret.mockResolvedValue(false);
+
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).resolves.toEqual({ checked: true });
+    expect(mocks.hasAppSecret).not.toHaveBeenCalled();
+
+    mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([
+      existingRow,
+      { ...existingRow, id: "conn_dbt_2", label: "Staging dbt" },
+    ]);
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).rejects.toMatchObject({ errorCode: "dbt_connection_ambiguous" });
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+  });
 });

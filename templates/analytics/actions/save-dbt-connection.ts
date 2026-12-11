@@ -39,13 +39,22 @@ export default defineAction({
     semanticLayerBaseUrl: z
       .string()
       .describe("HTTPS Semantic Layer GraphQL URL on dbt.com or getdbt.com."),
+    checkOnly: z
+      .boolean()
+      .optional()
+      .describe(
+        "Run every check except the saved-token check and write nothing; returns { checked: true }.",
+      ),
   }),
-  outputSchema: z.object({
-    connectionId: z.string(),
-    status: z.string(),
-    environmentId: z.string(),
-    semanticLayerBaseUrl: z.string(),
-  }),
+  outputSchema: z.union([
+    z.object({ checked: z.literal(true) }),
+    z.object({
+      connectionId: z.string(),
+      status: z.string(),
+      environmentId: z.string(),
+      semanticLayerBaseUrl: z.string(),
+    }),
+  ]),
   mcpTool: false,
   run: async (input, ctx) => {
     const admin = await requireAnalyticsAdminContext({
@@ -66,18 +75,6 @@ export default defineAction({
         errorCode: "dbt_base_url_invalid",
         statusCode: 400,
       });
-    }
-
-    const tokenConfigured = await hasAppSecret({
-      key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-      scope: "org",
-      scopeId: admin.orgId,
-    });
-    if (!tokenConfigured) {
-      fail(
-        "Save the dbt Semantic Layer token in Settings before connecting dbt Cloud.",
-        { errorCode: "dbt_token_required", statusCode: 409 },
-      );
     }
 
     // Save only writes to a row this caller can use. With several such rows there
@@ -118,6 +115,22 @@ export default defineAction({
         { errorCode: "dbt_connection_ambiguous", statusCode: 409 },
       );
     }
+    // The UI writes the org token before saving, so it checks first: a save
+    // refused here after that write would leave a replaced token behind.
+    if (input.checkOnly) return { checked: true as const };
+
+    const tokenConfigured = await hasAppSecret({
+      key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+      scope: "org",
+      scopeId: admin.orgId,
+    });
+    if (!tokenConfigured) {
+      fail(
+        "Save the dbt Semantic Layer token in Settings before connecting dbt Cloud.",
+        { errorCode: "dbt_token_required", statusCode: 409 },
+      );
+    }
+
     const existing = visible[0];
 
     // upsertWorkspaceConnection replaces these lists and account fields

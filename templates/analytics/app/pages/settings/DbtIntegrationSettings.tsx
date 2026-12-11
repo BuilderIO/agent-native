@@ -53,7 +53,7 @@ interface DbtConnection {
   tokenConfigured: boolean;
   canManage: boolean;
   // Several granted rows make the top-level fields null, so the page must say so.
-  connections: Array<{ id: string }>;
+  connections: Array<{ id: string; readiness: string }>;
 }
 
 interface DbtConnectionFields {
@@ -72,8 +72,11 @@ function useDbtConnection() {
 export function useDbtSettingsIntegration(): SettingsAppIntegration {
   const query = useDbtConnection();
   const connection = query.data as DbtConnection | undefined;
-  // An unreadable lookup is unknown, not disconnected.
-  const connected = connection ? connection.connected : null;
+  // An unreadable lookup is unknown, not disconnected. With several rows the
+  // top-level flag is false, yet any ready row still serves queries.
+  const connected = connection
+    ? connection.connections.some((row) => row.readiness === "ready")
+    : null;
   return useMemo(
     () => ({
       id: DBT_INTEGRATION_ID,
@@ -220,8 +223,9 @@ function DbtConnectionGroup() {
 
   async function saveConnection() {
     setSaveError("");
-    // Checked before the token write: saveApiKeyValue overwrites the stored
-    // token, and a bad field would otherwise leave that new token in place.
+    // Checked before the token write (here and by the checkOnly save below):
+    // saveApiKeyValue overwrites the stored token, and a refused save would
+    // otherwise leave that new token in place.
     const environment = validateEnvironmentId(shown.environmentId);
     if (!environment.ok) {
       setSaveError(environment.message);
@@ -238,17 +242,19 @@ function DbtConnectionGroup() {
       // stays out of agent tool history. It must exist before the connection
       // is saved; save-dbt-connection rejects the save when it does not.
       const value = token.trim();
+      const fields = {
+        environmentId: environment.value,
+        semanticLayerBaseUrl: baseUrl.value,
+      };
       if (value) {
+        await save.mutateAsync({ ...fields, checkOnly: true });
         await saveApiKeyValue({
           name: DBT_SEMANTIC_LAYER_TOKEN_KEY,
           value,
           registered: true,
         });
       }
-      await save.mutateAsync({
-        environmentId: environment.value,
-        semanticLayerBaseUrl: baseUrl.value,
-      });
+      await save.mutateAsync(fields);
       setToken("");
       for (const name of [
         "get-dbt-connection",
