@@ -348,6 +348,10 @@ import {
 import { captureError } from "./capture-error.js";
 import { chatTitleRequestFromBody, generateChatTitle } from "./chat-title.js";
 import type { CliWrapperFlags } from "./cli-wrapper-flags.js";
+import {
+  CredentialStoreLookupError,
+  CredentialStoreUnavailableError,
+} from "./credential-provider.js";
 import { isWorkspaceRuntime } from "./derived-secret.js";
 import {
   discoveredActionMcpAnnotations,
@@ -6258,7 +6262,13 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     ownerEmail,
                     anthropicFallback: options?.apiKey,
                   });
-                } catch {
+                } catch (error) {
+                  if (
+                    error instanceof CredentialStoreUnavailableError ||
+                    error instanceof CredentialStoreLookupError
+                  ) {
+                    throw error;
+                  }
                   resolvedKey = { apiKey: undefined, apiKeyEnvVar: undefined };
                 }
                 // Use the same resolveEngine path as the A2A and MCP
