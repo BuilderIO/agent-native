@@ -245,6 +245,8 @@ describe("uploadLocalRecording", () => {
       serverRecordingId: "local-1",
       staleServerRecordingIds: [],
       lastError: null,
+      keptAfterUpload: null,
+      keptAfterUploadAt: null,
     });
     const urls = mocks.uploadChunkRequest.mock.calls.map(([arg]) => arg.url);
     expect(urls[0]).toContain("index=0");
@@ -746,7 +748,12 @@ describe("uploadLocalRecording", () => {
 
   it("does not upload again over a mismatched ready clip unless asked to", async () => {
     mocks.readRecoverableRecordingBackup.mockResolvedValue(
-      copy({ serverRecordingId: "srv-1", state: "uploaded" }),
+      copy({
+        serverRecordingId: "srv-1",
+        state: "uploaded",
+        keptAfterUpload: "mismatch",
+        keptAfterUploadAt: "2026-12-01T10:00:00.000Z",
+      }),
     );
     fetchMock.mockImplementation(async () =>
       json({
@@ -770,6 +777,14 @@ describe("uploadLocalRecording", () => {
     });
     expect(again.recordingId).not.toBe("srv-1");
     expect(again.kept).toBeUndefined();
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenNthCalledWith(
+      2,
+      "local-1",
+      expect.objectContaining({
+        keptAfterUpload: null,
+        keptAfterUploadAt: null,
+      }),
+    );
     expect(mocks.deleteRecordingBackup).toHaveBeenCalledWith("local-1");
   });
 

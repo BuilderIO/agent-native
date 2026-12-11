@@ -69,9 +69,10 @@ describe("retained recording reminder age", () => {
       localOnly: false,
     });
 
+    const retainedAtMs = Date.parse("2026-12-10T10:00:00.000Z");
     const scan = await findLocalRecordingsToFinish(
       "me@example.com",
-      Date.parse("2026-12-10T10:00:00.000Z"),
+      retainedAtMs,
     );
 
     expect(scan.pending.map((copy) => copy.recordingId)).toEqual([
@@ -79,4 +80,5 @@ describe("retained recording reminder age", () => {
     ]);
     expect(await getRecordingBackupMeta("recently-kept")).not.toBeNull();
   });
+
 });
