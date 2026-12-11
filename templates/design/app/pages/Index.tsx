@@ -575,13 +575,18 @@ export default function Index() {
       return;
     }
     firstPaintSubmitRevisionRef.current = firstPaintPrompt.revision;
-    if (anStudioFlag.status === "error") {
-      toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
-      return;
-    }
     const composer = composerRef.current;
     if (!composer) {
       firstPaintSubmitRevisionRef.current = null;
+      return;
+    }
+    if (anStudioFlag.status === "error") {
+      toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
+      void (async () => {
+        for (const file of firstPaintPrompt.files ?? []) {
+          await composer.addAttachment(file).catch(() => undefined);
+        }
+      })();
       return;
     }
     if (
@@ -745,7 +750,7 @@ export default function Index() {
       ]
     : [];
   const handleNewFile = () => {
-    void handleSkipToEditor().catch((error: unknown) => {
+    void startBlankDesign().catch((error: unknown) => {
       trace("persist", "skip-to-editor-failed", {
         message: error instanceof Error ? error.message : String(error),
       });
