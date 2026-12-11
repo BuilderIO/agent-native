@@ -26,7 +26,8 @@ no history in the body.
 1. **Entry** (`server/agent-chat-plugin.ts`, `invokeAgentChatHandler`):
    session, then org scope from `org_members` and `active-org-id`.
 2. **Seam** (`chat-run-handler.ts`): with `agent.runPipeline: "resolved"`,
-   `resolveRunContext` loads the turn's settings in one statement.
+   `resolveRunContext` loads the turn's settings in one statement and opens
+   the turn-start reads below.
 3. **Handler setup** (`production-agent.ts`, `handleAgentChatEvent`):
    - AI-setup readiness: `oauth_tokens`, `app_secrets`;
    - plugin `prepareRequest`: parent-completion injections, thread access;
@@ -63,16 +64,28 @@ no history in the body.
 
    Then `engine.stream`.
 
+## Turn-start reads
+
+In a resolved turn, these callers share one read through `run-context.ts`:
+- the thread row (`readThreadAtTurnStart`): the plugin's access check and
+  history recovery;
+- editor access (`resolveEditableThreadAtTurnStart`): the history branch,
+  busy-submission admission and the plugin;
+- context directives: leave-out and the loop's first iteration. Later
+  iterations read fresh, because a tool call can change them.
+
+A snapshot is only good until the turn writes the thread.
+`persistSubmittedUserMessage` and everything after it read with `getThread`.
+
 ## Known repeats
 
 These are still on the path:
-- `getThread` runs 4 times;
-- `resolveThreadAccess` runs twice;
 - the owner API key resolves twice (handler and `prepareRun`);
-- context directives are read twice;
-- `memory/MEMORY.md` is read twice.
+- `memory/MEMORY.md` is read twice;
+- the persist path reads the thread twice (its own read and
+  `updateThreadData`'s optimistic check).
 
-Each should come from `resolveRunContext` instead.
+The first two should come from `resolveRunContext`.
 
 Also still on the request path: after every run, `cleanupOldRuns`
 (`run-manager.ts`) and `runAutomatedEvals` (via the trace flush) run, and

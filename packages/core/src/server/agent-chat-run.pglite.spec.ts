@@ -151,7 +151,7 @@ import { runWithRequestContext } from "./request-context.js";
 import { createRequestMemo } from "./request-memo.js";
 
 const OWNER = "owner@example.test";
-const STATEMENTS_BEFORE_MODEL_CALL = 89;
+const STATEMENTS_BEFORE_MODEL_CALL = { firstTurn: 84, followUp: 90 };
 const APP_ID = "chat-run-spec";
 
 let h3App: ReturnType<typeof createApp>;
@@ -161,6 +161,7 @@ interface ChatTurn {
   events: unknown[];
   thread: unknown;
   statementsBeforeModelCall: number | undefined;
+  threadId: string;
 }
 
 const PLACEHOLDERS: Array<[RegExp, string]> = [
@@ -199,9 +200,16 @@ function sseEvents(body: string): unknown[] {
 async function chatTurn(
   pipeline: Pipeline,
   message: string,
+  followUp?: { threadId: string; history: string[] },
 ): Promise<ChatTurn> {
-  const threadId = randomUUID();
-  await createThread(OWNER, { id: threadId, source: { appId: APP_ID } });
+  const threadId = followUp?.threadId ?? randomUUID();
+  if (!followUp) {
+    await createThread(OWNER, { id: threadId, source: { appId: APP_ID } });
+  }
+  const structuredHistory = followUp?.history.map((text, index) => ({
+    role: index % 2 === 0 ? "user" : "assistant",
+    content: [{ type: "text", text }],
+  }));
   harness.pipeline = pipeline;
   harness.statementsAtModelCall = undefined;
   const telemetry = createDatabaseRequestTelemetry();
@@ -214,7 +222,12 @@ async function chatTurn(
           new Request("http://example.test/_agent-native/agent-chat", {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ message, threadId, turnId: randomUUID() }),
+            body: JSON.stringify({
+              message,
+              threadId,
+              turnId: randomUUID(),
+              ...(structuredHistory ? { structuredHistory } : {}),
+            }),
           }),
         ),
     ),
@@ -223,7 +236,7 @@ async function chatTurn(
   harness.telemetry = undefined;
   const saved = await vi.waitFor(async () => {
     const thread = await getThread(threadId);
-    expect(thread?.messageCount).toBe(2);
+    expect(thread?.messageCount).toBe(followUp ? 4 : 2);
     return thread;
   });
   return {
@@ -236,6 +249,7 @@ async function chatTurn(
       threadData: JSON.parse(saved?.threadData ?? "null"),
     }),
     statementsBeforeModelCall: harness.statementsAtModelCall,
+    threadId,
   };
 }
 
@@ -274,12 +288,35 @@ describe("agent-chat run pipeline", () => {
     expect(endpoint.thread).toEqual(current.thread);
   });
 
+  it("streams and saves the same follow-up turn as the current pipeline", async () => {
+    const history = ["Hello", "Hello back"];
+    const [current, endpoint] = [
+      await chatTurn("current", "Hello"),
+      await chatTurn("endpoint", "Hello"),
+    ];
+    const currentFollowUp = await chatTurn("current", "Again", {
+      threadId: current.threadId,
+      history,
+    });
+    const endpointFollowUp = await chatTurn("endpoint", "Again", {
+      threadId: endpoint.threadId,
+      history,
+    });
+
+    expect(currentFollowUp.status).toBe(200);
+    expect(endpointFollowUp.events).toEqual(currentFollowUp.events);
+    expect(endpointFollowUp.thread).toEqual(currentFollowUp.thread);
+    expect(endpointFollowUp.statementsBeforeModelCall).toBeLessThanOrEqual(
+      STATEMENTS_BEFORE_MODEL_CALL.followUp,
+    );
+  });
+
   it("stays within its SQL statement budget before the model call", async () => {
     const turn = await chatTurn("endpoint", "Hello");
 
     expect(turn.statementsBeforeModelCall).toBeGreaterThan(0);
     expect(turn.statementsBeforeModelCall).toBeLessThanOrEqual(
-      STATEMENTS_BEFORE_MODEL_CALL,
+      STATEMENTS_BEFORE_MODEL_CALL.firstTurn,
     );
   });
 });

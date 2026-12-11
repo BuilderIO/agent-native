@@ -459,6 +459,10 @@ import {
 } from "./processors.js";
 import { applyUncheckedDefaultModelReplacement } from "./provider-model-selection.js";
 import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "./run-context.js";
+import {
   IncompleteAgentRunError,
   incompleteAgentRunFailure,
   PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE,
@@ -15679,13 +15683,10 @@ export function createProductionAgentHandler(
           retryable: true,
         };
       }
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -15904,13 +15905,10 @@ export function createProductionAgentHandler(
         return null;
       }
 
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -18394,10 +18392,9 @@ export function createProductionAgentHandler(
       historyMessages.length === 0
     ) {
       try {
-        const { getThread } = await import("../chat-threads/store.js");
         const { recoverThreadHistoryForRequest } =
           await import("./thread-data-builder.js");
-        const threadData = (await getThread(threadId))?.threadData;
+        const threadData = (await readThreadAtTurnStart(threadId))?.threadData;
         const recovered = recoverThreadHistoryForRequest(
           threadData,
           backgroundDispatchAttempted

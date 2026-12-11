@@ -1518,10 +1518,14 @@ export async function resolveThreadAccess(
   threadId: string | null | undefined,
   minRole: ShareRole | "owner" = "viewer",
   ctx: Omit<AccessContext, "userEmail"> = {},
+  alreadyReadThread?: ChatThread,
 ): Promise<ChatThread | null> {
   if (!userEmail || !threadId) return null;
   if (!(await hasThreadAccess(userEmail, threadId, minRole, ctx))) return null;
-  const thread = await getThread(threadId);
+  const thread =
+    alreadyReadThread?.id === threadId
+      ? alreadyReadThread
+      : await getThread(threadId);
   if (!thread) return null;
   if (
     normalizeAccessEmail(thread.ownerEmail) === normalizeAccessEmail(userEmail)

@@ -138,6 +138,10 @@ import {
   resolveProviderModelSelectionAtScope,
   type EffectiveProviderModelSelection,
 } from "../agent/provider-model-selection.js";
+import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "../agent/run-context.js";
 import { isRunFailureRetryable } from "../agent/run-failure-retry.js";
 import { startRun, type ActiveRun } from "../agent/run-manager.js";
 import {
@@ -209,6 +213,7 @@ import {
   retryQueuedSubmissionReceipt,
   renewQueuedSubmissionClaim,
   resolveRunThreadScope,
+  hasThreadAccess,
   resolveThreadAccess,
   resolveThreadAppAccessScope,
   listThreads,
@@ -4691,12 +4696,12 @@ export function createAgentChatPlugin(
               });
             }
             const sourceAppId = pluginSourceAppId(options, getAppConfig());
-            if (sourceAppId) {
+            if (sourceAppId && !thread.source?.appId) {
               await setThreadSourceIfMissing(threadId, ownerEmail, {
                 appId: sourceAppId,
               });
             }
-            const access = await resolveThreadAccess(
+            const access = await hasThreadAccess(
               ownerEmail,
               threadId,
               "editor",
@@ -4943,7 +4948,7 @@ export function createAgentChatPlugin(
           });
         }
 
-        const existingThread = await getThread(details.threadId);
+        const existingThread = await readThreadAtTurnStart(details.threadId);
         if (!existingThread) return undefined;
         if (
           threadScopeMismatch(
@@ -4958,11 +4963,10 @@ export function createAgentChatPlugin(
         }
 
         const orgId = await getOrgIdFromEvent(details.event);
-        const thread = await resolveThreadAccess(
+        const thread = await resolveEditableThreadAtTurnStart(
           details.ownerEmail,
           details.threadId,
-          "editor",
-          { orgId },
+          orgId,
         );
         if (!thread)
           throw createError({
