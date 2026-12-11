@@ -1100,6 +1100,68 @@ describe("fetchOrgApps", () => {
     vi.useRealTimers();
   });
 
+  it("keeps answering from the last directory while a failed refresh is held back", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(new Response("down", { status: 503 }));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgAppsResult({ selfId: "mail" });
+    vi.setSystemTime(Date.now() + 61_000);
+    await fetchOrgAppsResult({ selfId: "mail" });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const result = await fetchOrgAppsResult({ selfId: "mail" });
+    expect(result).toMatchObject({
+      status: "available",
+      apps: [expect.objectContaining({ id: "calendar" })],
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("stops answering from the last directory five minutes after it was fetched", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(new Response("down", { status: 503 }));
+    vi.stubGlobal("fetch", fetchSpy);
+    const fetchedAt = Date.now();
+
+    await fetchOrgAppsResult({ selfId: "mail" });
+    vi.setSystemTime(fetchedAt + 4 * 60_000);
+    await expect(fetchOrgAppsResult({ selfId: "mail" })).resolves.toMatchObject(
+      { status: "available" },
+    );
+
+    vi.setSystemTime(fetchedAt + 5 * 60_000 + 1);
+    await expect(fetchOrgAppsResult({ selfId: "mail" })).resolves.toEqual({
+      status: "unavailable",
+      reason: "server-error",
+    });
+    vi.useRealTimers();
+  });
+
   it("stops answering from the last directory once the caller is refused", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";

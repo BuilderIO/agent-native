@@ -59,7 +59,7 @@ export interface OrgApp {
 
 const SUCCESS_TTL_MS = 60_000;
 const UNAVAILABLE_TTL_MS = 30_000;
-const STALE_SUCCESS_TTL_MS = 24 * 60 * 60_000;
+const STALE_SUCCESS_TTL_MS = 5 * 60_000;
 type CacheResult = OrgDirectoryFetchResult;
 interface CacheEntry {
   result: CacheResult;
@@ -380,11 +380,23 @@ async function fetchOrgAppsAtBaseUrl(
       return true;
     });
 
-  const staleResult = (key: string): OrgDirectoryFetchResult | undefined => {
+  const cachedResult = (key: string): OrgDirectoryFetchResult | undefined => {
+    const cached = cache.get(key);
+    const fresh =
+      cached && cached.expiresAt > Date.now() ? cached.result : undefined;
+    if (fresh?.status === "available") {
+      return { status: "available", apps: stripSelf(fresh.apps) };
+    }
+    return staleResult(key, fresh === undefined) ?? fresh;
+  };
+  const staleResult = (
+    key: string,
+    refresh: boolean,
+  ): OrgDirectoryFetchResult | undefined => {
     if (!serveStale) return undefined;
     const stale = lastAvailable.get(key);
     if (!stale || stale.staleUntil <= Date.now()) return undefined;
-    if (!refreshing.has(key)) {
+    if (refresh && !refreshing.has(key)) {
       const refresh = fetchOrgAppsAtBaseUrl(opts, strictValidation, false)
         .catch(() => undefined)
         .finally(() => refreshing.delete(key));
@@ -402,14 +414,8 @@ async function fetchOrgAppsAtBaseUrl(
       opts?.includeDirectoryApp,
       strictValidation,
     );
-    const cached = cache.get(serviceCacheKey);
-    if (cached && cached.expiresAt > Date.now()) {
-      return cached.result.status === "available"
-        ? { status: "available", apps: stripSelf(cached.result.apps) }
-        : cached.result;
-    }
-    const stale = staleResult(serviceCacheKey);
-    if (stale) return stale;
+    const cached = cachedResult(serviceCacheKey);
+    if (cached) return cached;
     cacheKey = serviceCacheKey;
   }
   try {
@@ -423,21 +429,14 @@ async function fetchOrgAppsAtBaseUrl(
       return { status: "unavailable", reason: "authentication" };
     }
     if (!cacheKey) {
-      const now = Date.now();
       cacheKey = scopedCacheKey(
         origin,
         auth,
         opts?.includeDirectoryApp,
         strictValidation,
       );
-      const cached = cache.get(cacheKey);
-      if (cached && cached.expiresAt > now) {
-        return cached.result.status === "available"
-          ? { status: "available", apps: stripSelf(cached.result.apps) }
-          : cached.result;
-      }
-      const stale = staleResult(cacheKey);
-      if (stale) return stale;
+      const cached = cachedResult(cacheKey);
+      if (cached) return cached;
     }
 
     const [{ resolveVercelDeploymentProtectionHeaders }, { ssrfSafeFetch }] =
