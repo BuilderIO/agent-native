@@ -204,9 +204,9 @@ describe("FlowBar", () => {
     expect(
       host.querySelector(".flow-bar-result-copy strong")?.textContent,
     ).toBe("dictateRoute.flowPasted");
-    expect(
-      host.querySelector(".flow-bar-result-copy")?.textContent,
-    ).toContain("dictateRoute.flowAlsoOnClipboard");
+    expect(host.querySelector(".flow-bar-result-copy")?.textContent).toContain(
+      "dictateRoute.flowAlsoOnClipboard",
+    );
 
     await act(async () => {
       onStateChange?.({

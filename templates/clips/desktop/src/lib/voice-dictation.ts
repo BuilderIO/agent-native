@@ -1256,7 +1256,9 @@ export function installDesktopVoiceDictation(
           backtrackFailed: result.backtrackFailed,
           engineFallback: target.engineFallback,
         },
-        result.insertion !== "inserted" || target.engineFallback ? 1_800 : 1_200,
+        result.insertion !== "inserted" || target.engineFallback
+          ? 1_800
+          : 1_200,
       );
       return result;
     })();
