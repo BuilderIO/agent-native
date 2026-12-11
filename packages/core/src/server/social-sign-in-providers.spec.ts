@@ -106,6 +106,9 @@ describe("resolveDeploymentSignInMethods", () => {
     expect(publicConfig.accountSubject({ profile: { sub: "sub_123" } })).toBe(
       "sub_123",
     );
+    expect(publicConfig.accountSubject({ profile: { id: "id_456" } })).toBe(
+      "id_456",
+    );
     expect(publicConfig.accountSubject({ profile: {} })).toBe("");
 
     vi.stubEnv("OPENAI_CLIENT_SECRET", "  oai_secret_value  ");
@@ -194,7 +197,7 @@ describe("resolveDeploymentSignInMethods", () => {
         JSON.stringify({
           sub: "user_456",
           email: "fallback@example.com",
-          email_verified: false,
+          email_verified: true,
           name: "Fallback User",
         }),
         { status: 200, headers: { "Content-Type": "application/json" } },
@@ -204,17 +207,35 @@ describe("resolveDeploymentSignInMethods", () => {
       { clientId: "oaiapp_verify" },
       { jwks, fetchFn },
     );
-    await expect(
-      fallbackConfig.getUserInfo({
-        idToken: noEmailToken,
-        accessToken: "at_123",
-      }),
-    ).resolves.toEqual({
+    const fallbackProfile = await fallbackConfig.getUserInfo({
+      idToken: noEmailToken,
+      accessToken: "at_123",
+    });
+    expect(fallbackProfile).toEqual({
       id: "user_456",
       email: "fallback@example.com",
-      emailVerified: false,
+      emailVerified: true,
       name: "Fallback User",
-      image: undefined,
     });
+    expect(
+      fallbackConfig.accountSubject({
+        profile: fallbackProfile as Record<string, unknown>,
+      }),
+    ).toBe("user_456");
+
+    const unverifiedToken = await new SignJWT({
+      sub: "user_789",
+      email: "unverified@example.com",
+      email_verified: false,
+    })
+      .setProtectedHeader({ alg: "RS256", kid: "test-kid" })
+      .setIssuer("https://auth.openai.com")
+      .setAudience("oaiapp_verify")
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(privateKey);
+    await expect(
+      config.getUserInfo({ idToken: unverifiedToken }),
+    ).resolves.toBeNull();
   });
 });

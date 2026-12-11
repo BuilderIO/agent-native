@@ -92,8 +92,15 @@ export function buildChatGptOAuthProviderConfig(
     scopes: ["openid", "profile", "email"],
     pkce: true,
     accountSubject: ({ profile }: { profile: Record<string, unknown> }) =>
-      typeof profile.sub === "string" ? profile.sub : "",
-    getUserInfo: async (tokens: { idToken?: string; accessToken?: string }) => {
+      typeof profile.sub === "string"
+        ? profile.sub
+        : typeof profile.id === "string"
+          ? profile.id
+          : "",
+    getUserInfo: async (tokens: {
+      idToken?: string | undefined;
+      accessToken?: string | undefined;
+    }) => {
       if (!tokens.idToken) return null;
       let payload: Record<string, unknown>;
       try {
@@ -144,13 +151,13 @@ export function buildChatGptOAuthProviderConfig(
         }
       }
 
-      if (!email) return null;
+      if (!email || !emailVerified) return null;
       return {
         id: sub,
         email,
-        emailVerified,
+        emailVerified: true,
         name: name || email,
-        image,
+        ...(image ? { image } : {}),
       };
     },
   };
