@@ -33,37 +33,8 @@ export function mailContentAssertion(
   return target === "Inbox" || /QA conversation\b/.test(target) ? target : null;
 }
 
-/**
- * Requires at least one connected account in a `get-mail-connection-state`
- * response. A malformed response throws a distinct error so an unreadable
- * state is never reported as "disconnected" or treated as success. Messages
- * never include account addresses or connection ids.
- */
-export function requireConnectedMailAccount(
-  response: unknown,
-  assertion: string,
-): void {
-  const accounts = (response as { accounts?: unknown } | null)?.accounts;
-  if (
-    !Array.isArray(accounts) ||
-    accounts.some(
-      (a) =>
-        typeof a !== "object" ||
-        a === null ||
-        typeof (a as { status?: unknown }).status !== "string",
-    )
-  )
-    throw new Error(
-      `QA mail connection state unreadable: get-mail-connection-state returned an unexpected shape while checking "${assertion}".`,
-    );
-  if (accounts.some((a) => (a as { status: string }).status === "connected"))
-    return;
-  const statuses = [
-    ...new Set(accounts.map((a) => (a as { status: string }).status)),
-  ];
-  throw new Error(
-    `QA precondition: Mail-2 has no connected Gmail account (${
-      statuses.length ? `statuses: ${statuses.join(", ")}` : "no accounts"
-    }) so "${assertion}" cannot be satisfied; the QA user needs a connected mailbox with rows.`,
+export function mailDisconnectedPreconditionError(assertion: string): Error {
+  return new Error(
+    `QA precondition: Mail-2 shows "${MAIL_DISCONNECTED_TEXT}" so "${assertion}" cannot be satisfied; the QA user needs a connected mailbox with rows.`,
   );
 }
