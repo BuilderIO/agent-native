@@ -25,7 +25,6 @@ await test("the integrate lane includes failure, settings and request guards and
     "request-storms",
     "no-legacy-config",
     "e2e-harness",
-    "new-prose-comments",
     "no-unobserved-writes",
     "no-new-mcp-parity-gaps",
   ])
