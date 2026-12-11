@@ -97,6 +97,10 @@ describe("SqlChart table column widths", () => {
     return nameHeader().style.minWidth;
   }
 
+  function pinned(width: string): string {
+    return `min(${width}, var(--table-pinned-max, ${width}))`;
+  }
+
   async function doubleClick(target: Element) {
     await act(async () => {
       target.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
@@ -238,7 +242,7 @@ describe("SqlChart table column widths", () => {
         />,
       );
     });
-    expect(nameWidth()).toBe("260px");
+    expect(nameWidth()).toBe(pinned("260px"));
   });
 
   it("lets a viewer size a dashboard table's columns but not rename, reorder, or format them", async () => {
@@ -254,9 +258,9 @@ describe("SqlChart table column widths", () => {
     const [handle] = separators();
     expect(handle?.title).toBe("dashboardMode.columnResizePersonal");
     await drag(handle!, 200);
-    expect(nameWidth()).toBe("200px");
+    expect(nameWidth()).toBe(pinned("200px"));
     await doubleClick(handle!);
-    expect(nameWidth()).toBe("96px");
+    expect(nameWidth()).toBe(pinned("96px"));
 
     expect(onSaveColumns).not.toHaveBeenCalled();
   });

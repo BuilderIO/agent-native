@@ -226,6 +226,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancelar",
     loading: "Cargando...",
     genericError: "algo salió mal",
     notifications: "Notificaciones",
@@ -1412,14 +1413,21 @@ export default {
         "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
       codeChanged: "Código cambiado",
       codeChangedHint:
-        "Un agente cambió el código de este marco. Abre la app en esta página y elige Actualizar en Capturar.",
+        "Un agente cambió el código de este marco. Ábrelo en Interact o actualiza la copia del lienzo.",
+      building: "Compilando",
+      buildFailed: "Error al compilar",
       statusUnknown: "Estado desconocido",
+      notInPreview: "No está en la vista previa",
+      notInPreviewAtWidth: "No está en la vista previa con este ancho",
       statusUnknownHint:
         "No se pudo comprobar si el código de este marco cambió.",
       origin: "Capturado de",
       originWidth: "{{width}} px de ancho",
       askAgent: "Preguntar al agente",
       openInInteract: "Abrir en Interact",
+      refreshFrame: "Actualizar desde la app",
+      refreshFrameWarning:
+        "Sustituye este marco por la página actual de la app. Es posible que se pierdan las ediciones hechas en la copia del lienzo.",
       deleteFrame: "Eliminar marco",
       captured: "Capturado en el lienzo como {{name}}",
       showOnCanvas: "Mostrar en el lienzo",
@@ -1762,6 +1770,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Descartar cambio",
+      retry: "Reintentar",
       text: "Texto",
       loadError: "No se pudieron cargar tus cambios",
       truncated: "Solo se revisan los primeros 50 frames en busca de cambios",
@@ -1778,7 +1787,7 @@ export default {
       files: "Archivos modificados: {{files}}",
       filesUnknown: "No se sabe qué archivos cambiaron",
       statusLanded: "Aplicado",
-      statusMissed: "Fallido",
+      statusMissed: "No llegó",
       statusSent: "Esperando actualización",
       statusFailed: "No aplicado",
       switchTitle: "¿Salir con cambios sin construir?",

@@ -30,11 +30,18 @@ vi.mock("@agent-native/core/server", () => ({
   getRequestUserEmail: () => "author@example.com",
   getRequestUserName: () => "Authenticated Profile Name",
 }));
-vi.mock("../server/lib/document-comment-mirror.js", () => ({
-  prepareDocumentCommentMirror: vi.fn(),
-  mirrorDocumentComments: vi.fn(),
-  deleteMirroredDocumentComments: vi.fn(),
-}));
+vi.mock("../server/lib/document-comment-store.js", async () => {
+  const { commentStoreInMemory } =
+    await import("../server/lib/document-comment-store.test-fixture.js");
+  return commentStoreInMemory({
+    rows: () => state.rows,
+    added: (comment) => state.inserted.push(comment),
+    locked: (ids) => {
+      state.locked.push(...ids);
+      state.afterRootLock?.();
+    },
+  });
+});
 vi.mock("./_content-webhooks.js", () => ({
   enqueueCommentWebhooks: vi.fn(async () => 0),
   scheduleContentWebhookDelivery: vi.fn(),
@@ -47,63 +54,12 @@ vi.mock("./_property-utils.js", () => ({
   listPropertiesForDocument: (...args: unknown[]) =>
     mockListProperties(...args),
 }));
-vi.mock("drizzle-orm", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("drizzle-orm")>()),
-  and: (...conditions: unknown[]) => ({ and: conditions }),
-  eq: (column: unknown, value: unknown) => ({ column, value }),
-}));
-
-function matches(row: CommentRow, condition: any): boolean {
-  if (condition.and) {
-    return condition.and.every((child: unknown) => matches(row, child));
-  }
-  const key = String(condition.column).split(".").pop() as keyof CommentRow;
-  return row[key] === condition.value;
-}
-
 vi.mock("../server/db/index.js", () => {
-  const column = (name: string) => `documentComments.${name}`;
-  const schema = {
-    documentComments: {
-      id: column("id"),
-      documentId: column("documentId"),
-      threadId: column("threadId"),
-      authorEmail: column("authorEmail"),
-    },
-  };
   const db = {
-    transaction: async (callback: (tx: any) => Promise<unknown>) =>
+    transaction: async (callback: (tx: unknown) => Promise<unknown>) =>
       callback(db),
-    select: () => ({
-      from: () => ({
-        where: (condition: unknown) => ({
-          limit: () => {
-            const result = state.rows.filter((row) => matches(row, condition));
-            return Object.assign(Promise.resolve(result), {
-              for: async () => {
-                state.locked.push(...result.map((row) => row.id));
-                state.afterRootLock?.();
-                return result;
-              },
-            });
-          },
-        }),
-      }),
-    }),
-    insert: () => ({
-      values: (value: Record<string, unknown>) => ({
-        onConflictDoNothing: () => ({
-          returning: async () => {
-            if (state.rows.some((row) => row.id === value.id)) return [];
-            state.inserted.push(value);
-            state.rows.push(value as CommentRow);
-            return [{ id: value.id }];
-          },
-        }),
-      }),
-    }),
   };
-  return { getDb: () => db, schema };
+  return { getDb: () => db, schema: {} };
 });
 
 import { notifyDocumentComment } from "../server/lib/comment-notifications.js";

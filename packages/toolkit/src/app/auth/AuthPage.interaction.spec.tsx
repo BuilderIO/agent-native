@@ -584,7 +584,7 @@ describe("AuthPage interactions", () => {
         ?.click();
     });
     const button = within(container).getByRole<HTMLButtonElement>("button", {
-      name: "Sign in with Google",
+      name: "Continue with Google",
     });
     expect(button.disabled).toBe(false);
     await act(async () => button.click());
@@ -679,7 +679,7 @@ describe("AuthPage interactions", () => {
 
     const page = within(container);
     const googleButton = page.getByRole<HTMLButtonElement>("button", {
-      name: "Sign in with Google",
+      name: "Continue with Google",
     });
     expect(googleButton.disabled).toBe(false);
 
@@ -688,7 +688,7 @@ describe("AuthPage interactions", () => {
     expect(googleButton.disabled).toBe(true);
     expect(googleButton.getAttribute("aria-busy")).toBe("true");
     expect(googleButton.hasAttribute("data-loading")).toBe(true);
-    expect(page.getByRole("button", { name: "Sign in with Google" })).toBe(
+    expect(page.getByRole("button", { name: "Continue with Google" })).toBe(
       googleButton,
     );
   });

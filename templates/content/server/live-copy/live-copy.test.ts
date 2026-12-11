@@ -644,23 +644,7 @@ describe("GitHub source policy on a live copy", () => {
     ).resolves.toBe("Other app body");
   });
 
-  it("refuses to switch a GitHub page without changing its body or live copy", async () => {
-    await switchedPage("github-store-fixture", "Other body");
-    await insertPage("github-switch", "Canonical body");
-    await getDb()
-      .update(schema.documents)
-      .set({ sourceMode: "github" })
-      .where(eq(schema.documents.id, "github-switch"));
-    const before = await page("github-switch");
-
-    await expect(
-      switching.switchPageToLiveCopy("github-switch"),
-    ).rejects.toMatchObject({ errorCode: "SOURCE_READ_ONLY" });
-    expect(await page("github-switch")).toEqual(before);
-    expect(await collabVersion("github-switch")).toBeUndefined();
-    expect(await history("github-switch")).toEqual([]);
-  });
-
+  // oracle-change: a GitHub page may now switch, which backfill.db.test.ts covers
   it.each(["editor", "server", "unchanged"] as const)(
     "refuses an existing live copy's %s write after its page becomes GitHub-backed",
     async (kind) => {
@@ -696,32 +680,6 @@ describe("GitHub source policy on a live copy", () => {
       expect(await bodyIntents(id)).toEqual([]);
     },
   );
-
-  it("rechecks source policy when a GitHub link arrives after conversion is built", async () => {
-    const id = "github-conversion-race";
-    await insertPage(id, "Canonical body");
-    const before = await page(id);
-    const runner = binding.contentLiveCopy.runner;
-    const run = runner.run.bind(runner);
-    const spy = vi.spyOn(runner, "run").mockImplementation(async (...args) => {
-      const result = await run(...args);
-      await getDb()
-        .update(schema.documents)
-        .set({ sourceMode: "github" })
-        .where(eq(schema.documents.id, id));
-      return result;
-    });
-    try {
-      await expect(switching.switchPageToLiveCopy(id)).rejects.toMatchObject({
-        errorCode: "SOURCE_READ_ONLY",
-      });
-    } finally {
-      spy.mockRestore();
-    }
-    expect(await page(id)).toEqual(before);
-    expect(await collabVersion(id)).toBeUndefined();
-    expect(await history(id)).toEqual([]);
-  });
 });
 
 describe("writes through a switched page's live copy", () => {

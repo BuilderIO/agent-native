@@ -228,6 +228,7 @@ export default {
     },
   },
   common: {
+    cancel: "Annuler",
     loading: "Chargement...",
     genericError: "Quelque chose s'est mal passé",
     notifications: "Notifications",
@@ -1417,14 +1418,21 @@ export default {
         "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
       codeChanged: "Code modifié",
       codeChangedHint:
-        "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+        "Un agent a modifié le code de ce cadre. Ouvrez-le dans Interact ou actualisez la copie du canevas.",
+      building: "Construction en cours",
+      buildFailed: "Échec de la construction",
       statusUnknown: "Statut inconnu",
+      notInPreview: "Absent de l'aperçu",
+      notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",
       origin: "Capturé depuis",
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
+      refreshFrame: "Actualiser depuis l'app",
+      refreshFrameWarning:
+        "Remplace ce cadre par la page actuelle de l'app. Les modifications faites sur la copie du canevas peuvent être perdues.",
       deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       showOnCanvas: "Afficher sur le canevas",
@@ -1768,6 +1776,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Ignorer la modification",
+      retry: "Réessayer",
       text: "Texte",
       loadError: "Impossible de charger vos modifications",
       truncated: "Seuls les 50 premiers frames sont vérifiés",
@@ -1784,7 +1793,7 @@ export default {
       files: "Fichiers modifiés : {{files}}",
       filesUnknown: "Les fichiers modifiés ne sont pas connus",
       statusLanded: "Appliqué",
-      statusMissed: "Manqué",
+      statusMissed: "Non reçu",
       statusSent: "En attente d'actualisation",
       statusFailed: "Non appliqué",
       switchTitle: "Quitter avec des modifications non construites ?",

@@ -42,6 +42,7 @@ import {
   liveBodyWriterFlagsOn,
   liveBodyWriterGateForRow,
 } from "../lib/live-body-writer.js";
+import { syncPageLinks } from "../lib/page-links.js";
 import { syncPrivateBodyReferences } from "../lib/private-icon-references.js";
 import {
   rebaselinePageForCanonicalBody,
@@ -392,14 +393,19 @@ function writePathChanged(documentId: string, reason: string): never {
 }
 
 // Live-copy commits bypass update-document's mutation checks.
-function assertEditablePage(page: PageRow): void {
+function assertEditablePage(page: PageRow, cause?: ContentBodyWriteCause) {
+  if (cause?.bySource) return;
+  assertNotTrashed(page);
+  assertSourceAllowsPageEdit(page);
+}
+
+function assertNotTrashed(page: PageRow): void {
   if (page.trashedAt) {
     throw new ActionContractError("Document not found.", {
       errorCode: "DOCUMENT_NOT_FOUND",
       statusCode: 404,
     });
   }
-  assertSourceAllowsPageEdit(page);
 }
 
 /**
@@ -503,6 +509,7 @@ function serverHistoryCause(
     // Without an action context, SQL attribution takes the request's user;
     // History must name the same actor.
     ...(cause.ctx ? {} : { actorEmail }),
+    ...(cause.bySource ? { actorKind: "source" as const } : {}),
     operation: cause.operation,
     ...(cause.origin ? { origin: cause.origin } : {}),
     ...(cause.historySessionId
@@ -578,7 +585,7 @@ async function writeBody(args: {
     ? nextDocumentUpdatedAt(page.updatedAt)
     : page.updatedAt;
   const title = changed ? (cause?.title ?? page.title) : page.title;
-  const actor = documentAttributionActor(cause?.ctx);
+  const actor = cause?.bySource ? null : documentAttributionActor(cause?.ctx);
   // guard:allow-unscoped — writes the page row this transaction locked, for a write already authorized.
   await db
     .update(schema.documents)
@@ -630,15 +637,18 @@ async function writeBody(args: {
         now: updatedAt,
       });
     }
-    await syncPrivateBodyReferences(db, {
-      documentId,
-      before: page.content,
-      after: text,
-      userEmail: actor ?? page.ownerEmail,
-      ownerEmail: page.ownerEmail,
-      orgId: page.orgId,
-      ...(cause?.calloutSource ? { source: cause.calloutSource } : {}),
-    });
+    const bodies = { documentId, before: page.content, after: text };
+    if (cause?.bySource) {
+      await syncPageLinks(db, bodies);
+    } else {
+      await syncPrivateBodyReferences(db, {
+        ...bodies,
+        userEmail: actor ?? page.ownerEmail,
+        ownerEmail: page.ownerEmail,
+        orgId: page.orgId,
+        ...(cause?.calloutSource ? { source: cause.calloutSource } : {}),
+      });
+    }
     const history: EditorHistory = cause
       ? { kind: "record", cause: serverHistoryCause(cause, actor) }
       : await editorHistory(db, page, documentId, actor, updatedAt);
@@ -735,7 +745,7 @@ export async function persistLiveBodyConversion(
       `The live-copy writer is off for page ${conversion.documentId}'s owner.`,
     );
   }
-  assertEditablePage(page);
+  assertNotTrashed(page);
   // Again under the page lock: a link or membership may have landed since the
   // switch checked.
   const blockers = await liveBodySwitchBlockers(tx, conversion.documentId);
@@ -744,6 +754,7 @@ export async function persistLiveBodyConversion(
   }
   const previousLiveText = await liveCopyAnchorText(tx, conversion.documentId);
   const now = new Date().toISOString();
+  const cause = currentContentBodyWriteCause();
   const committed = await writeBody({
     tx,
     db,
@@ -751,7 +762,10 @@ export async function persistLiveBodyConversion(
     locked,
     text,
     liveCopyVersion,
-    cause: currentContentBodyWriteCause(),
+    cause:
+      cause && page.sourceMode === "github"
+        ? { ...cause, ctx: undefined, bySource: true }
+        : cause,
     extraColumns: { liveBodySwitchedAt: now, liveBodyOptedOutAt: null },
     rebaselinesAnchors: true,
   });
@@ -842,7 +856,7 @@ export async function persistContentLiveCopy(
     // is converted again.
     return { derived: false, reason };
   }
-  assertEditablePage(locked.page);
+  assertEditablePage(locked.page, cause);
   await cause?.beforeWrite?.(tx);
   const editorIds =
     commit.text === locked.page.content
@@ -888,7 +902,7 @@ export async function persistUnchangedContentBodyEdit(
       gate.writePath === "legacy" ? gate.reason : "no_page",
     );
   }
-  assertEditablePage(locked.page);
+  assertEditablePage(locked.page, cause);
   await cause.beforeWrite?.(tx);
   const expected = cause.expectedBlocksFieldRevision;
   if (expected) {

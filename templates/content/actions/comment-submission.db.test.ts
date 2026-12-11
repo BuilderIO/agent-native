@@ -65,6 +65,11 @@ beforeAll(async () => {
   schema = module.schema;
   db = module.getDb();
   await (await import("../server/plugins/db.js")).default(undefined as any);
+  await db.insert(schema.documents).values({
+    id: "receipt-fixture",
+    ownerEmail: "owner@example.test",
+    title: "Fixture",
+  });
   add = (await import("./add-comment.js")).default;
   update = (await import("./update-comment.js")).default;
 }, 60000);

@@ -2836,20 +2836,20 @@ describe("Agents set to Can view on a page", () => {
   it("refuses an agent's Notion unlink, which deletes Notion's comments, not a person's", async () => {
     await asOwner(async () => {
       const page = await viewOnlyPage("Linked page");
+      const { seedDocumentComments } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
       const addNotionComment = async (id: string) =>
-        getDb()
-          .insert(schema.documentComments)
-          .values({
-            id,
-            ownerEmail: OWNER,
-            documentId: page.id,
-            threadId: id,
-            parentId: null,
-            content: "From Notion",
-            authorEmail: "notion@sync",
-            authorName: "Notion",
-            notionCommentId: `notion-${id}`,
-          });
+        seedDocumentComments({
+          id,
+          ownerEmail: OWNER,
+          documentId: page.id,
+          threadId: id,
+          parentId: null,
+          content: "From Notion",
+          authorEmail: "notion@sync",
+          authorName: "Notion",
+          notionCommentId: `notion-${id}`,
+        });
       const notionComments = async () =>
         (
           await getDb()
