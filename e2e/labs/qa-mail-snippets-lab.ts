@@ -1,9 +1,8 @@
 export const MAIL_SNIPPETS_LAB_KEY = "mail-2.snippets";
 
-const SNIPPETS_MARKERS = [
-  "/settings/mail-settings-snippets",
-  ".mail2-snippet-library",
-];
+const SNIPPETS_SETTINGS_PATH =
+  /\/settings\/mail-settings-snippets(?:\/|\?|["#]|$)/;
+const SNIPPETS_LIBRARY_SELECTOR = ".mail2-snippet-library";
 
 export function needsMailSnippetsLab(target: {
   app: string;
@@ -13,7 +12,10 @@ export function needsMailSnippetsLab(target: {
 }): boolean {
   if (target.app !== "mail-2") return false;
   const declared = JSON.stringify([target.path, target.steps, target.verify]);
-  return SNIPPETS_MARKERS.some((marker) => declared.includes(marker));
+  return (
+    SNIPPETS_SETTINGS_PATH.test(declared) ||
+    declared.includes(SNIPPETS_LIBRARY_SELECTOR)
+  );
 }
 
 export type SnippetsLabPlan =

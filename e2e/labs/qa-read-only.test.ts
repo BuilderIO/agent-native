@@ -266,6 +266,13 @@ await test("matches only explicit Mail-2 Snippets targets", () => {
     }),
     true,
   );
+  assert.equal(
+    needsMailSnippetsLab({
+      app: "mail-2",
+      path: "/settings/mail-settings-snippets-archive",
+    }),
+    false,
+  );
   assert.equal(needsMailSnippetsLab({ app: "mail-2" }), false);
   assert.equal(
     needsMailSnippetsLab({

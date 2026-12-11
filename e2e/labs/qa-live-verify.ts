@@ -791,10 +791,22 @@ async function main() {
     signingIn = false;
     if (needsMailSnippetsLab(target)) {
       await timed(`enable lab ${MAIL_SNIPPETS_LAB_KEY}`, async () => {
-        const plan = planSnippetsLab(
-          await callAction(page, "get-lab-states", {}, "GET"),
-          { readOnly: readOnlyMode },
-        );
+        const labStates = readOnlyMode
+          ? {
+              [MAIL_SNIPPETS_LAB_KEY]: {
+                enabled: (
+                  await callAction<Record<string, boolean>>(
+                    page,
+                    "get-labs",
+                    {},
+                    "GET",
+                  )
+                )[MAIL_SNIPPETS_LAB_KEY],
+                source: "read-only",
+              },
+            }
+          : await callAction(page, "get-lab-states", {}, "GET");
+        const plan = planSnippetsLab(labStates, { readOnly: readOnlyMode });
         if (!plan.enable) return;
         cleanups.push(async () => {
           await callAction(page, "set-lab", {
