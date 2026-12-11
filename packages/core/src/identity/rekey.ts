@@ -3,13 +3,13 @@ import { randomUUID } from "node:crypto";
 import { jwtVerify } from "jose";
 
 import { AGENT_AUDIT_LOG_CREATE_SQL } from "../audit/store.js";
+import { defineCache } from "../cache/index.js";
 import { sql } from "../db/sql.js";
 import {
   decryptSecretValue,
   encryptSecretValue,
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
-import { createTtlCache } from "../shared/ttl-cache.js";
 import {
   IDENTITY_RETIRED_EMAILS_CREATE_SQL,
   identityCredentialLockKey,
@@ -709,19 +709,18 @@ export interface IdentityRekeyResult {
  * retry of a rekey that already failed once.
  */
 const IDLE_REKEY_PROBE_TTL_MS = 15_000;
-const idleRekeyEmails = createTtlCache<true>({
+const idleRekeyEmails = defineCache<true>({
+  name: "identity.idle-rekey",
   ttlMs: IDLE_REKEY_PROBE_TTL_MS,
   maxEntries: 4_096,
 });
-let rekeyLedgerGeneration = 0;
 
 function markRekeyLedgerPending(): void {
-  rekeyLedgerGeneration += 1;
-  idleRekeyEmails.clear();
+  void idleRekeyEmails.clear();
 }
 
 export function __resetIdleIdentityRekeyProbeCacheForTests(): void {
-  idleRekeyEmails.clear();
+  void idleRekeyEmails.clear();
 }
 
 export type IdentityRekeyLedgerStatus = "pending" | "done";
@@ -907,11 +906,13 @@ export async function resumePendingIdentityRekeys(
   options: { ensureLedger?: boolean; cacheIdle?: boolean } = {},
 ): Promise<void> {
   const normalizedEmail = email.trim().toLowerCase();
-  if (options.cacheIdle && idleRekeyEmails.get(normalizedEmail)) return;
-  const generation = rekeyLedgerGeneration;
-  const rememberIdle = () => {
-    if (options.cacheIdle && generation === rekeyLedgerGeneration) {
-      idleRekeyEmails.set(normalizedEmail, true);
+  if (options.cacheIdle && (await idleRekeyEmails.get(normalizedEmail))) {
+    return;
+  }
+  const generation = idleRekeyEmails.generation;
+  const rememberIdle = async () => {
+    if (options.cacheIdle) {
+      await idleRekeyEmails.set(normalizedEmail, true, { generation });
     }
   };
   if (options.ensureLedger !== false) await ensureIdentityRekeyLedger(db);
@@ -934,13 +935,13 @@ export async function resumePendingIdentityRekeys(
           String((error as { message?: unknown }).message ?? error),
         ))
     ) {
-      rememberIdle();
+      await rememberIdle();
       return;
     }
     throw error;
   }
   if (rows.length === 0) {
-    rememberIdle();
+    await rememberIdle();
     return;
   }
   for (const row of rows) {

@@ -15,6 +15,7 @@ import {
   coreActionLoaderEntries,
   loadActionsFromStaticRegistry,
 } from "../server/action-discovery.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import { generateActionRegistryForProject } from "../vite/action-types-plugin.js";
 import { createMCPServerForRequest, type MCPConfig } from "./build-server.js";
 import { getBuiltinCrossAppTools } from "./builtin-tools.js";
@@ -396,6 +397,7 @@ export async function withCatalogClient<T>(
   },
   inspect: (client: Client) => Promise<T>,
 ): Promise<T> {
+  await loadAllLazyActions();
   const server = await createMCPServerForRequest(
     config,
     {

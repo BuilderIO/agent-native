@@ -7,25 +7,7 @@ import {
   type AgentSqlToken,
 } from "@agent-native/core/agent-sql";
 
-export const BIGQUERY_AGENT_SQL_POLICY_VERSION = "2026-11-22.2";
-
-export const BIGQUERY_AGENT_DATASET_ALLOWLIST: Readonly<
-  Partial<Record<string, readonly string[]>>
-> = Object.freeze({
-  "builder-3b0a2": Object.freeze([
-    "amplitude",
-    "dbt_analytics",
-    "dbt_mart",
-    "dbt_staging_bigquery",
-    "dbt_staging_firestore",
-    "finance",
-    "hubspot",
-    "metrics",
-    "sigma_materialized",
-  ]),
-});
-
-export const BIGQUERY_AGENT_REVIEWED_VIEWS: ReadonlySet<string> = new Set();
+export const BIGQUERY_AGENT_SQL_POLICY_VERSION = "2026-12-10.1";
 
 const SQL_MAX_CHARS = 100_000;
 
@@ -64,7 +46,7 @@ export class BigQueryAgentSqlRefusal extends Error {
 function feature(message: string): never {
   throw new BigQueryAgentSqlRefusal(
     "query_feature_not_allowed",
-    `${message} Outside agents can run one read-only SELECT over allowlisted tables; rewrite the query without it.`,
+    `${message} Outside agents can run one read-only SELECT; rewrite the query without it.`,
   );
 }
 
@@ -199,11 +181,6 @@ export function checkBigQueryAgentSql(
       `SQL longer than ${SQL_MAX_CHARS.toLocaleString("en-US")} characters is not allowed.`,
     );
   }
-  if (!BIGQUERY_AGENT_DATASET_ALLOWLIST[connectionProjectId.toLowerCase()]) {
-    table(
-      "This Analytics BigQuery connection has no datasets approved for outside agents, so no table can be read. Ask in the Analytics app instead.",
-    );
-  }
   let resolved: string;
   let query: ReturnType<typeof readAgentSqlQuery>;
   try {
@@ -228,19 +205,6 @@ export function checkBigQueryAgentSql(
       );
     }
     const [projectId, datasetId, tableId] = parts as [string, string, string];
-    const allowed = BIGQUERY_AGENT_DATASET_ALLOWLIST[projectId.toLowerCase()];
-    if (!allowed?.includes(datasetId)) {
-      table(
-        `Table \`${parts.join(".")}\` is outside the datasets approved for outside agents (${Object.entries(
-          BIGQUERY_AGENT_DATASET_ALLOWLIST,
-        )
-          .map(
-            ([project, datasets]) =>
-              `${project}: ${(datasets ?? []).join(", ")}`,
-          )
-          .join("; ")}).`,
-      );
-    }
     const ref = { projectId: projectId.toLowerCase(), datasetId, tableId };
     tables.set(bigQueryTableKey(ref), ref);
   }
@@ -271,33 +235,26 @@ export function checkBigQueryAgentTableKind(
       `\`${name}\` reads data stored outside BigQuery (an external table), which is not allowed.`,
     );
   }
-  if (type === "TABLE" || type === "SNAPSHOT") return;
   if (
-    (type === "VIEW" || type === "MATERIALIZED_VIEW") &&
-    BIGQUERY_AGENT_REVIEWED_VIEWS.has(name)
+    type === "TABLE" ||
+    type === "SNAPSHOT" ||
+    type === "VIEW" ||
+    type === "MATERIALIZED_VIEW"
   ) {
     return;
   }
   if (type === "EXTERNAL")
     feature(`\`${name}\` is an external table, which is not allowed.`);
-  if (type === "VIEW" || type === "MATERIALIZED_VIEW") {
-    table(
-      `\`${name}\` is a view that has not been reviewed for outside agents. Query its underlying tables instead.`,
-    );
-  }
   table(
     `\`${name}\` could not be confirmed as a table (type ${type ?? "unknown"}).`,
   );
 }
 
-export function crossCheckBigQueryAgentDryRun(
-  checked: CheckedBigQueryAgentSql,
-  dryRun: {
-    statementType?: string;
-    referencedTables?: readonly BigQueryAgentTableRef[] | "malformed";
-    referencedRoutines?: readonly unknown[] | "malformed";
-  },
-): void {
+export function crossCheckBigQueryAgentDryRun(dryRun: {
+  statementType?: string;
+  referencedTables?: readonly BigQueryAgentTableRef[] | "malformed";
+  referencedRoutines?: readonly unknown[] | "malformed";
+}): void {
   if (dryRun.statementType !== "SELECT") {
     statement(
       `BigQuery reads this as ${dryRun.statementType ? `a ${dryRun.statementType} statement` : "an unknown statement type"}, not one SELECT.`,
@@ -315,32 +272,5 @@ export function crossCheckBigQueryAgentDryRun(
     table(
       "BigQuery's list of tables this query reads could not be read, so it was not run.",
     );
-  }
-  for (const ref of dryRun.referencedTables ?? []) {
-    if (
-      !BIGQUERY_AGENT_DATASET_ALLOWLIST[ref.projectId.toLowerCase()]?.includes(
-        ref.datasetId,
-      )
-    ) {
-      table(
-        `BigQuery says this query reads \`${bigQueryTableKey(ref)}\`, outside the datasets approved for outside agents. It was not run.`,
-      );
-    }
-  }
-  const named = new Set(checked.tables.map(bigQueryTableKey));
-  const read = new Set((dryRun.referencedTables ?? []).map(bigQueryTableKey));
-  for (const key of read) {
-    if (!named.has(key)) {
-      table(
-        `BigQuery says this query also reads \`${key}\`, which the SQL does not name (a view or routine). It was not run.`,
-      );
-    }
-  }
-  for (const key of named) {
-    if (!read.has(key)) {
-      table(
-        `BigQuery does not list \`${key}\` among the tables this query reads, so it may be a view. It was not run.`,
-      );
-    }
   }
 }

@@ -4335,7 +4335,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "إعادة الربط",
   "googleServices.retry": "إعادة المحاولة",
   "googleServices.loadFailed": "تعذّر التحقق من وصول Google.",
-  "connectAgent.pillLabel": "الاتصال بوكيلك",
+  "connectAgent.pillLabel": "اربط جميع وكلائك",
   "connectAgent.copiedLabel": "تم نسخ المطالبة",
   "connectAgent.copyFailed": "تعذّر نسخ المطالبة",
   "connectAgent.menuItem": "الاتصال بوكيلك",

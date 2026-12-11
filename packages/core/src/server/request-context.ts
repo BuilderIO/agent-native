@@ -10,6 +10,7 @@ import {
   type ViewportMode,
 } from "../shared/viewport-mode.js";
 import type { SignupAttributionContext } from "./attribution.js";
+import type { RequestMemo } from "./request-memo.js";
 
 export { normalizeViewportMode, type ViewportMode };
 
@@ -135,6 +136,8 @@ export interface RequestRunContext {
   contextStatus?: { prefetch?: ContextStatus; screen?: ContextStatus };
   /** Current user text used to rank reachable workspace apps for this turn. */
   appDiscoveryQuery?: string;
+  /** When optional pre-model context (references, app discovery) stops being awaited. */
+  contextPrefetchDeadlineAt?: number;
   /** Privacy-safe app discovery result diagnostics for the current run. */
   appDiscoverySelection?: {
     status: "selected" | "no-match" | "unavailable" | "failed" | "timed_out";
@@ -245,6 +248,8 @@ export interface RequestContext {
   /** Ticket identity for a signed embed capability; never a user identity. */
   capabilitySessionId?: string;
   timezone?: string;
+  /** The locale the requesting UI resolved; a supported locale code only. */
+  locale?: string;
   /** Date calculation default, not a detected or persistable user preference. */
   dateTimezoneFallback?: "UTC";
   /**
@@ -254,6 +259,8 @@ export interface RequestContext {
    */
   browserSessionId?: string;
   trackingScope?: TrackingEventScope;
+  /** Shared by every context nested in one request; see `requestMemoKey`. */
+  requestMemo?: RequestMemo;
   /**
    * Browser attribution captured before a Better Auth signup crosses into its
    * async user-create hook. Analytics-only; never used for authorization.
@@ -550,6 +557,12 @@ export function runWithRequestContext<T>(
     context = { ...context, trackingScope: inheritedContext.trackingScope };
   }
   if (
+    context.requestMemo === undefined &&
+    inheritedContext?.requestMemo !== undefined
+  ) {
+    context = { ...context, requestMemo: inheritedContext.requestMemo };
+  }
+  if (
     context.a2aIdentityAssurance === undefined &&
     inheritedContext?.a2aIdentityAssurance !== undefined
   ) {
@@ -787,6 +800,10 @@ export function getRequestTimezone(): string | undefined {
   const store = als.getStore();
   if (store !== undefined) return store.timezone;
   return processEnv("AGENT_USER_TIMEZONE");
+}
+
+export function getRequestLocale(): string | undefined {
+  return als.getStore()?.locale;
 }
 
 export function getRequestDateTimezone(): string | undefined {

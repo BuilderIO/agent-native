@@ -5285,6 +5285,9 @@ function createAgentNativeConfig(
       __AGENT_NATIVE_LAZY_TOOLKIT_LOCALES__: JSON.stringify(
         process.env.AGENT_NATIVE_LAZY_TOOLKIT_LOCALES === "1",
       ),
+      __AGENT_NATIVE_FIRST_LOAD_REQUEST_CAP__: JSON.stringify(
+        isBuildCommand(command),
+      ),
       __AGENT_NATIVE_PACKAGE_VERSIONS__: JSON.stringify(packageVersions),
       __AGENT_NATIVE_CLIENT_COMPATIBILITY_VERSION__: JSON.stringify(
         options.clientCompatibilityVersion?.trim() || "",

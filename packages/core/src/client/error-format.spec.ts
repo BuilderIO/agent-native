@@ -223,6 +223,24 @@ describe("formatChatErrorText", () => {
   });
 
   it.each([
+    [
+      "rate_limit_exceeded",
+      "Daily gateway request cap reached (cap: 5000). Please try again tomorrow.",
+    ],
+    [
+      "too_many_concurrent_requests",
+      "Too many concurrent gateway requests for this organization (cap: 500).",
+    ],
+  ])(
+    "shows the gateway's own %s limit message instead of the provider copy",
+    (code, message) => {
+      const normalized = normalizeChatError(message, code);
+      expect(normalized.message).toBe(message);
+      expect(normalized.message).not.toContain("model provider");
+    },
+  );
+
+  it.each([
     "http_413",
     "rate_limit_exceeded",
     "invalid_request",

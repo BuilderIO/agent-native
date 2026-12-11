@@ -665,6 +665,27 @@ describe("db/client Postgres URL handling", () => {
     expect(neonPoolMax()).toBe(3);
   });
 
+  it("keeps idle Neon connections between requests on long-running servers", async () => {
+    vi.stubEnv("NETLIFY", "");
+    vi.stubEnv("NETLIFY_FUNCTION_NAME", "");
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("AWS_LAMBDA_FUNCTION_NAME", "");
+    vi.stubEnv("LAMBDA_TASK_ROOT", "");
+    vi.stubEnv("CF_PAGES", "");
+    const { neonPoolOptions } = await import("./client.js");
+
+    expect(neonPoolOptions()).toMatchObject({
+      idleTimeoutMillis: 240_000,
+      maxLifetimeSeconds: 1800,
+    });
+    expect(neonPoolOptions()).not.toHaveProperty(
+      "idle_in_transaction_session_timeout",
+    );
+
+    vi.stubEnv("NETLIFY", "true");
+    expect(neonPoolOptions()).not.toHaveProperty("idleTimeoutMillis");
+  });
+
   it("uses the runtime defaults when the database pool override is absent", async () => {
     vi.stubEnv("NETLIFY", "");
     vi.stubEnv("NETLIFY_FUNCTION_NAME", "");

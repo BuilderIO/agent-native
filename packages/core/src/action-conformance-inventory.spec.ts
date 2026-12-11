@@ -16,6 +16,7 @@ import {
   type ConformanceAdapter,
 } from "./action-conformance.js";
 import { loadActionsFromStaticRegistry } from "./server/action-discovery.js";
+import { loadAllLazyActions } from "./server/lazy-actions.js";
 import { generateActionRegistryForProject } from "./vite/action-types-plugin.js";
 
 const scope = readTemplateScope();
@@ -61,6 +62,7 @@ describe("template action contracts", () => {
         pathToFileURL(path.join(root, ".generated/actions-registry.ts")).href
       );
       const actions = loadActionsFromStaticRegistry(registry.default);
+      await loadAllLazyActions();
       const schemaFailures = actionContractFindings(app, actions);
       const fixturePath = path.join(
         root,

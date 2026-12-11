@@ -660,7 +660,8 @@ describe("background agent sessions through the agent-chat plugin", () => {
         OWNER,
         session.threadId,
         "editor",
-        { orgId: undefined },
+        {},
+        expect.objectContaining({ id: session.threadId }),
       );
     } finally {
       denyAccess.mockRestore();
