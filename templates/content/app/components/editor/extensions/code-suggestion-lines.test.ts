@@ -9,10 +9,13 @@ const code = [
 ].join("\n");
 
 const lineAt = (text: string, line: number) => {
-  const starts = [0];
-  for (const [index, character] of [...text].entries())
-    if (character === "\n") starts.push(index + 1);
-  return starts[line] ?? text.length;
+  let start = 0;
+  for (let index = 0; index < line; index++) {
+    const next = text.indexOf("\n", start);
+    if (next < 0) return text.length;
+    start = next + 1;
+  }
+  return start;
 };
 
 describe("codeSuggestionLines", () => {
