@@ -36,11 +36,6 @@ const DBT_SEMANTIC_LAYER_URL_PLACEHOLDER =
   "https://<your-host>.semantic-layer.<region>.dbt.com";
 const FIELD_CLASS = "w-80 max-w-full";
 
-interface DbtRepository {
-  owner: string;
-  repo: string;
-}
-
 interface DbtConnection {
   connected: boolean;
   connectionId: string | null;
@@ -53,6 +48,8 @@ interface DbtConnection {
     | null;
   environmentId: string | null;
   semanticLayerBaseUrl: string | null;
+  // dbt's MCP endpoint for the account; null when the URL names no dbt host.
+  mcpUrl: string | null;
   tokenConfigured: boolean;
   canManage: boolean;
   // Several granted rows make the top-level fields null, so the page must say so.
@@ -82,7 +79,7 @@ export function useDbtSettingsIntegration(): SettingsAppIntegration {
       id: DBT_INTEGRATION_ID,
       name: DBT_NAME,
       connected,
-      keywords: "dbt semantic layer metrics models github repository",
+      keywords: "dbt semantic layer metrics models lineage mcp discovery",
       content: <DbtIntegrationSettings />,
     }),
     [connected],
@@ -93,7 +90,7 @@ function DbtIntegrationSettings() {
   return (
     <>
       <DbtConnectionGroup />
-      <DbtRepositoryGroup />
+      <DbtMcpGroup />
     </>
   );
 }
@@ -348,133 +345,50 @@ function DbtConnectionGroup() {
   );
 }
 
-function DbtRepositoryGroup() {
+function DbtMcpGroup() {
   const t = useT();
-  const queryClient = useQueryClient();
-  const { canManageOrg } = useOrgRole();
-  const query = useActionQuery("get-dbt-repository", undefined, {
-    retry: false,
-    staleTime: 30_000,
-  });
-  const save = useActionMutation("set-dbt-repository", {
-    errorNotification: "caller",
-  });
-  const saved = query.data as DbtRepository | null | undefined;
-  // Keyed on the saved value so a save elsewhere does not drop this unsaved edit.
-  const savedKey = JSON.stringify(saved);
-  const [draft, setDraft] = useState<{
-    basedOn: string;
-    repository: DbtRepository;
-  } | null>(null);
-  const title = t("indexPanel.dbtRepository");
-  const ownerLabel = t("dataDictionary.owner");
-  const repoLabel = t("indexPanel.repository");
+  const query = useDbtConnection();
+  const connection = query.data as DbtConnection | undefined;
+  const title = t("indexPanel.dbtMcp");
 
-  if (saved === undefined) {
-    return (
+  if (!connection) {
+    // A failed read is already reported by the Semantic Layer group.
+    return query.isError ? null : (
       <SettingsGroup title={title}>
-        {query.isError ? (
-          <p
-            role="alert"
-            className="px-5 py-4 text-sm text-destructive sm:px-6"
-          >
-            {t("indexPanel.repositoryReadFailed")}
-          </p>
-        ) : (
-          <Skeleton className="m-5 h-10" />
-        )}
+        <Skeleton className="m-5 h-10" />
       </SettingsGroup>
     );
   }
 
-  const shown: DbtRepository = (draft && draft.basedOn === savedKey
-    ? draft.repository
-    : null) ??
-    saved ?? { owner: "", repo: "" };
-  const update = (patch: Partial<DbtRepository>) =>
-    setDraft({
-      basedOn: savedKey,
-      repository: { ...shown, ...patch },
-    });
-
-  if (!canManageOrg) {
-    return (
-      <SettingsGroup title={title}>
-        <SettingsRow
-          id="dbt-repository"
-          label={repoLabel}
-          control={
-            <ReadOnlyValue>
-              {shown.owner && shown.repo
-                ? `${shown.owner}/${shown.repo}`
-                : t("indexPanel.notSet")}
-            </ReadOnlyValue>
-          }
-        />
-      </SettingsGroup>
-    );
-  }
+  // The server adds the MCP only for one ready connection on a dbt host.
+  const available = connection.connected && connection.mcpUrl !== null;
+  const reason = available
+    ? undefined
+    : connection.connected
+      ? t("indexPanel.dbtMcpUnsupportedHost")
+      : t("indexPanel.dbtMcpNeedsConnection");
 
   return (
-    <div className="flex flex-col gap-3">
-      <SettingsGroup title={title}>
+    <SettingsGroup title={title}>
+      <SettingsRow
+        id="dbt-mcp-status"
+        label={t("indexPanel.dbtStatus")}
+        description={reason}
+        control={
+          <Badge variant="outline">
+            {available
+              ? t("indexPanel.dbtMcpAvailable")
+              : t("indexPanel.dbtMcpUnavailable")}
+          </Badge>
+        }
+      />
+      {connection.mcpUrl ? (
         <SettingsRow
-          id="dbt-repository-owner"
-          label={ownerLabel}
-          control={
-            <Input
-              aria-label={ownerLabel}
-              value={shown.owner}
-              disabled={save.isPending}
-              onChange={(e) => update({ owner: e.target.value })}
-              className={FIELD_CLASS}
-            />
-          }
+          id="dbt-mcp-endpoint"
+          label={t("indexPanel.dbtMcpEndpoint")}
+          control={<ReadOnlyValue>{connection.mcpUrl}</ReadOnlyValue>}
         />
-        <SettingsRow
-          id="dbt-repository"
-          label={repoLabel}
-          control={
-            <Input
-              aria-label={repoLabel}
-              value={shown.repo}
-              disabled={save.isPending}
-              onChange={(e) => update({ repo: e.target.value })}
-              className={FIELD_CLASS}
-            />
-          }
-        />
-      </SettingsGroup>
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        {save.isError ? (
-          <p role="alert" className="me-auto text-sm text-destructive">
-            {actionErrorMessage(save.error) ?? t("indexPanel.repositoryFailed")}
-          </p>
-        ) : null}
-        <Button
-          size="sm"
-          disabled={save.isPending}
-          onClick={() =>
-            save.mutate(
-              { owner: shown.owner.trim(), repo: shown.repo.trim() },
-              {
-                onSuccess: (next) => {
-                  // Write the saved repository into the cache now so the
-                  // previous value does not flash back during the refetch.
-                  queryClient.setQueriesData<DbtRepository | null>(
-                    { queryKey: ["action", "get-dbt-repository"] },
-                    next as DbtRepository,
-                  );
-                  setDraft(null);
-                },
-              },
-            )
-          }
-        >
-          {save.isPending ? <Spinner className="size-4" /> : null}
-          {t("indexPanel.saveRepository")}
-        </Button>
-      </div>
-    </div>
+      ) : null}
+    </SettingsGroup>
   );
 }

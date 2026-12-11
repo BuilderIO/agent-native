@@ -1,0 +1,515 @@
+import { dbtCloudHosts } from "@agent-native/core/provider-api";
+import { resolveWorkspaceConnectionsForApp } from "@agent-native/core/workspace-connections";
+
+import {
+  DBT_BASE_URL_CONFIG_KEY,
+  DBT_ENVIRONMENT_CONFIG_KEY,
+  dbtConnectionReadinessReason,
+  safeDbtMessage,
+  type DbtConnectionReadiness,
+} from "./dbt-connection.js";
+import type { DbtCatalogConnection } from "./dbt-metric-catalog.js";
+import { rowReadiness, tokenConfiguredFor } from "./dbt-readiness.js";
+import { executeProviderApiRequest } from "./provider-api.js";
+import { ANALYTICS_APP_ID } from "./provider-credentials.js";
+
+const CATALOG_TTL_MS = 10 * 60_000;
+const CATALOG_FETCH_TIMEOUT_MS = 30_000;
+const CATALOG_PAGE_TIMEOUT_MS = 10_000;
+const PAGE_SIZE = 100;
+const MAX_CATALOG_PAGES = 40;
+const MAX_CACHED_CATALOGS = 32;
+const MAX_DESCRIPTION_CHARS = 600;
+const MAX_COLUMN_DESCRIPTION_CHARS = 200;
+const MAX_COLUMNS_PER_MODEL = 400;
+const MAX_MATCHES = 6;
+const MAX_MATCHED_COLUMNS = 8;
+
+// The Discovery API reads the environment's applied (deployed) state.
+const LIST_MODELS = `query AnalyticsModelCatalog($environmentId: BigInt!, $first: Int!, $after: String) {
+  environment(id: $environmentId) {
+    applied {
+      models(first: $first, after: $after) {
+        edges { node { uniqueId name description database schema alias catalog { columns { name description type } } } }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+  }
+}`;
+
+const NOT_CONFIGURED = new Set<DbtConnectionReadiness>([
+  "not_connected",
+  "token_missing",
+  "environment_missing",
+  "disabled",
+]);
+
+const STOP_WORDS = new Set(
+  "the and for with from into what which who how many much per are was were does did show give list our over".split(
+    " ",
+  ),
+);
+
+export interface DbtModelColumn {
+  name: string;
+  description?: string;
+  type?: string;
+}
+
+export interface DbtModel {
+  uniqueId: string;
+  name: string;
+  description?: string;
+  relation?: string;
+  columns: DbtModelColumn[];
+}
+
+type FetchedCatalog =
+  | { status: "ready" | "truncated"; models: DbtModel[] }
+  | { status: "failed"; message: string };
+
+export type DbtConnectionModelCatalog = FetchedCatalog & {
+  connection: DbtCatalogConnection;
+};
+
+export type DbtModelLookup =
+  | { status: "no-connection" }
+  | { status: "not-configured" }
+  | { status: "unavailable"; message: string }
+  | { status: "pending" }
+  | { status: "loaded"; catalogs: DbtConnectionModelCatalog[] };
+
+const catalogCache = new Map<
+  string,
+  { expiresAt: number; catalog: FetchedCatalog }
+>();
+const pendingCatalogs = new Map<string, Promise<FetchedCatalog>>();
+
+export function clearDbtModelCatalogCache(): void {
+  catalogCache.clear();
+  pendingCatalogs.clear();
+}
+
+function record(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function text(value: unknown, max = Number.POSITIVE_INFINITY): string {
+  return typeof value === "string"
+    ? value.replace(/\s+/g, " ").trim().slice(0, max)
+    : "";
+}
+
+function parseModel(value: unknown): DbtModel | null {
+  const node = record(record(value).node);
+  const uniqueId = text(node.uniqueId);
+  const name = text(node.name);
+  if (!uniqueId || !name) return null;
+  const relation = [node.database, node.schema, node.alias || node.name]
+    .map((part) => text(part))
+    .filter(Boolean)
+    .join(".");
+  const description = text(node.description, MAX_DESCRIPTION_CHARS);
+  const columns = (
+    Array.isArray(record(node.catalog).columns)
+      ? (record(node.catalog).columns as unknown[])
+      : []
+  )
+    .slice(0, MAX_COLUMNS_PER_MODEL)
+    .flatMap((column): DbtModelColumn[] => {
+      const item = record(column);
+      const columnName = text(item.name);
+      if (!columnName) return [];
+      const columnDescription = text(
+        item.description,
+        MAX_COLUMN_DESCRIPTION_CHARS,
+      );
+      const type = text(item.type);
+      return [
+        {
+          name: columnName,
+          ...(columnDescription ? { description: columnDescription } : {}),
+          ...(type ? { type } : {}),
+        },
+      ];
+    });
+  return {
+    uniqueId,
+    name,
+    ...(description ? { description } : {}),
+    ...(relation ? { relation } : {}),
+    columns,
+  };
+}
+
+async function readModelPage(
+  connectionId: string,
+  discoveryUrl: string,
+  environmentId: string,
+  after: string | null,
+  signal: AbortSignal,
+): Promise<{ models: DbtModel[]; endCursor: string | null }> {
+  const result = record(
+    await executeProviderApiRequest({
+      provider: "dbt",
+      method: "POST",
+      path: discoveryUrl,
+      body: {
+        query: LIST_MODELS,
+        variables: { environmentId, first: PAGE_SIZE, after },
+      },
+      connectionId,
+      timeoutMs: CATALOG_PAGE_TIMEOUT_MS,
+      maxBytes: 4 * 1024 * 1024,
+      signal,
+    }),
+  );
+  const response = record(result.response);
+  const body = record(response.json);
+  const errors = (Array.isArray(body.errors) ? body.errors : [])
+    .map((error) => record(error).message)
+    .filter((message): message is string => typeof message === "string");
+  if (response.ok !== true) {
+    throw new Error(
+      `The dbt Discovery API request failed${typeof response.status === "number" ? ` with HTTP ${response.status}` : ""}${errors.length ? `: ${safeDbtMessage(errors.join("; "))}` : ""}.`,
+    );
+  }
+  if (response.truncated === true) {
+    throw new Error("The dbt Discovery API truncated a model page at 4 MB.");
+  }
+  if (errors.length) {
+    throw new Error(
+      `The dbt Discovery API returned a GraphQL error: ${safeDbtMessage(errors.join("; "))}`,
+    );
+  }
+  const models = record(
+    record(record(record(body.data).environment).applied).models,
+  );
+  const pageInfo = record(models.pageInfo);
+  if (
+    !Array.isArray(models.edges) ||
+    typeof pageInfo.hasNextPage !== "boolean"
+  ) {
+    throw new Error("The dbt Discovery API returned an incomplete model page.");
+  }
+  const endCursor = text(pageInfo.endCursor);
+  if (pageInfo.hasNextPage && !endCursor) {
+    throw new Error(
+      "The dbt Discovery API reported more models without a cursor.",
+    );
+  }
+  return {
+    models: models.edges.flatMap((edge) => parseModel(edge) ?? []),
+    endCursor: pageInfo.hasNextPage ? endCursor : null,
+  };
+}
+
+async function fetchModelCatalog(
+  connectionId: string,
+  discoveryUrl: string,
+  environmentId: string,
+): Promise<FetchedCatalog> {
+  const signal = AbortSignal.timeout(CATALOG_FETCH_TIMEOUT_MS);
+  const models: DbtModel[] = [];
+  let after: string | null = null;
+  try {
+    for (let page = 0; page < MAX_CATALOG_PAGES; page += 1) {
+      const next = await readModelPage(
+        connectionId,
+        discoveryUrl,
+        environmentId,
+        after,
+        signal,
+      );
+      models.push(...next.models);
+      if (next.endCursor === null) return { status: "ready", models };
+      after = next.endCursor;
+    }
+    return { status: "truncated", models };
+  } catch (error) {
+    const message = error instanceof Error ? safeDbtMessage(error.message) : "";
+    console.warn("[analytics] dbt model catalog read failed", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
+    return {
+      status: "failed",
+      message: message || "The dbt model catalog could not be read.",
+    };
+  }
+}
+
+function connectionCatalog(
+  connectionId: string,
+  discoveryUrl: string,
+  environmentId: string,
+): Promise<FetchedCatalog> {
+  const key = `${connectionId}:${discoveryUrl}:${environmentId}`;
+  const cached = catalogCache.get(key);
+  if (cached && cached.expiresAt > Date.now()) {
+    return Promise.resolve(cached.catalog);
+  }
+  const pending = pendingCatalogs.get(key);
+  if (pending) return pending;
+  const started = fetchModelCatalog(connectionId, discoveryUrl, environmentId)
+    .then((catalog) => {
+      if (pendingCatalogs.get(key) !== started) return catalog;
+      if (catalog.status !== "failed") {
+        catalogCache.delete(key);
+        if (catalogCache.size >= MAX_CACHED_CATALOGS) {
+          const oldest = catalogCache.keys().next().value;
+          if (oldest !== undefined) catalogCache.delete(oldest);
+        }
+        catalogCache.set(key, {
+          expiresAt: Date.now() + CATALOG_TTL_MS,
+          catalog,
+        });
+      }
+      return catalog;
+    })
+    .finally(() => {
+      if (pendingCatalogs.get(key) === started) pendingCatalogs.delete(key);
+    });
+  pendingCatalogs.set(key, started);
+  return started;
+}
+
+async function lookupDbtModelCatalog(
+  orgId: string | null,
+): Promise<DbtModelLookup> {
+  try {
+    const connections = await resolveWorkspaceConnectionsForApp({
+      appId: ANALYTICS_APP_ID,
+      provider: "dbt",
+      includeDisabled: true,
+    });
+    if (connections.length === 0) return { status: "no-connection" };
+    const tokenConfigured = await tokenConfiguredFor(orgId);
+    if (tokenConfigured === null) {
+      return {
+        status: "unavailable",
+        message: "The dbt token could not be checked.",
+      };
+    }
+    const catalogs: Promise<DbtConnectionModelCatalog>[] = [];
+    for (const connection of connections) {
+      const readiness = rowReadiness(connection, tokenConfigured);
+      const summary = { id: connection.id, label: connection.label };
+      if (readiness === "ready") {
+        const hosts = dbtCloudHosts(connection.config[DBT_BASE_URL_CONFIG_KEY]);
+        if (!hosts) {
+          catalogs.push(
+            Promise.resolve({
+              status: "failed",
+              message:
+                "The saved Semantic Layer URL does not name a dbt Cloud account host, so dbt models could not be read.",
+              connection: summary,
+            }),
+          );
+          continue;
+        }
+        const environmentId = String(
+          connection.config[DBT_ENVIRONMENT_CONFIG_KEY],
+        ).trim();
+        catalogs.push(
+          connectionCatalog(
+            connection.id,
+            hosts.discoveryUrl,
+            environmentId,
+          ).then((catalog) => ({ ...catalog, connection: summary })),
+        );
+      } else if (!NOT_CONFIGURED.has(readiness)) {
+        catalogs.push(
+          Promise.resolve({
+            status: "failed",
+            message:
+              dbtConnectionReadinessReason(readiness) ??
+              "The dbt connection is not ready.",
+            connection: summary,
+          }),
+        );
+      }
+    }
+    if (catalogs.length === 0) return { status: "not-configured" };
+    return { status: "loaded", catalogs: await Promise.all(catalogs) };
+  } catch (error) {
+    console.warn("[analytics] dbt model catalog lookup failed", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
+    return {
+      status: "unavailable",
+      message: "The dbt connections could not be resolved.",
+    };
+  }
+}
+
+/**
+ * The organization's deployed dbt models, read from each ready connection's
+ * Discovery API. Past `maxWaitMs` the read keeps filling the cache in the
+ * background and this resolves `pending`, never an empty catalog.
+ */
+export async function loadDbtModelCatalog(options: {
+  orgId: string | null;
+  maxWaitMs?: number;
+}): Promise<DbtModelLookup> {
+  const lookup = lookupDbtModelCatalog(options.orgId);
+  if (options.maxWaitMs === undefined) return lookup;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  const result = await Promise.race([
+    lookup,
+    new Promise<DbtModelLookup>((resolve) => {
+      timeout = setTimeout(
+        () => resolve({ status: "pending" }),
+        Math.max(0, options.maxWaitMs ?? 0),
+      );
+    }),
+  ]);
+  clearTimeout(timeout);
+  return result;
+}
+
+function searchTerms(question: string): string[] {
+  return [
+    ...new Set(
+      question
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((term) => term.length >= 3 && !STOP_WORDS.has(term))
+        // "orders" should find `fct_order_items`.
+        .map((term) =>
+          term.length > 4 && term.endsWith("s") ? term.slice(0, -1) : term,
+        ),
+    ),
+  ];
+}
+
+function hits(haystack: string | undefined, terms: string[]): number {
+  if (!haystack) return 0;
+  const value = haystack.toLowerCase();
+  return terms.filter((term) => value.includes(term)).length;
+}
+
+export interface DbtModelMatch {
+  uniqueId: string;
+  name: string;
+  description?: string;
+  relation?: string;
+  columnCount: number;
+  matchedColumns: DbtModelColumn[];
+  connections: DbtCatalogConnection[];
+}
+
+export interface DbtModelSearch {
+  status:
+    | "not-connected"
+    | "not-configured"
+    | "available"
+    | "partial"
+    | "unavailable"
+    | "pending";
+  message?: string;
+  modelCount: number;
+  matches: DbtModelMatch[];
+  connections: Array<
+    DbtCatalogConnection & {
+      status: "ready" | "truncated" | "failed";
+      message?: string;
+    }
+  >;
+}
+
+/** Ranks deployed dbt models against a question by name, description, and columns. */
+export function searchDbtModels(
+  lookup: DbtModelLookup,
+  question: string,
+): DbtModelSearch {
+  switch (lookup.status) {
+    case "no-connection":
+      return {
+        status: "not-connected",
+        modelCount: 0,
+        matches: [],
+        connections: [],
+      };
+    case "not-configured":
+    case "pending":
+      return {
+        status: lookup.status,
+        modelCount: 0,
+        matches: [],
+        connections: [],
+      };
+    case "unavailable":
+      return {
+        status: "unavailable",
+        message: lookup.message,
+        modelCount: 0,
+        matches: [],
+        connections: [],
+      };
+    case "loaded":
+      break;
+  }
+  const terms = searchTerms(question);
+  const byId = new Map<
+    string,
+    { model: DbtModel; connections: DbtCatalogConnection[] }
+  >();
+  for (const catalog of lookup.catalogs) {
+    if (catalog.status === "failed") continue;
+    for (const model of catalog.models) {
+      const existing = byId.get(model.uniqueId);
+      if (existing) existing.connections.push(catalog.connection);
+      else
+        byId.set(model.uniqueId, { model, connections: [catalog.connection] });
+    }
+  }
+  const scored = [...byId.values()].flatMap(({ model, connections }) => {
+    const matchedColumns = model.columns.filter(
+      (column) => hits(`${column.name} ${column.description ?? ""}`, terms) > 0,
+    );
+    const score =
+      hits(model.name, terms) * 4 +
+      hits(model.relation, terms) * 2 +
+      hits(model.description, terms) * 2 +
+      Math.min(matchedColumns.length, 4);
+    if (score === 0) return [];
+    return [{ model, connections, matchedColumns, score }];
+  });
+  scored.sort(
+    (left, right) =>
+      right.score - left.score ||
+      left.model.name.localeCompare(right.model.name),
+  );
+  const failedOrTruncated = lookup.catalogs.some(
+    (catalog) => catalog.status !== "ready",
+  );
+  const allFailed = lookup.catalogs.every(
+    (catalog) => catalog.status === "failed",
+  );
+  return {
+    status: allFailed
+      ? "unavailable"
+      : failedOrTruncated
+        ? "partial"
+        : "available",
+    modelCount: byId.size,
+    matches: scored
+      .slice(0, MAX_MATCHES)
+      .map(({ model, connections, matchedColumns }) => ({
+        uniqueId: model.uniqueId,
+        name: model.name,
+        ...(model.description ? { description: model.description } : {}),
+        ...(model.relation ? { relation: model.relation } : {}),
+        columnCount: model.columns.length,
+        matchedColumns: matchedColumns.slice(0, MAX_MATCHED_COLUMNS),
+        connections,
+      })),
+    connections: lookup.catalogs.map((catalog) => ({
+      ...catalog.connection,
+      status: catalog.status,
+      ...(catalog.status === "failed" ? { message: catalog.message } : {}),
+    })),
+  };
+}

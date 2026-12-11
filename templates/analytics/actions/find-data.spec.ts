@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   getRequestOrgId: vi.fn(() => "org_test"),
   getRequestUserEmail: vi.fn(() => "admin@example.test"),
   loadDbtMetricCatalog: vi.fn(),
+  loadDbtModelCatalog: vi.fn(async () => ({ status: "no-connection" })),
 }));
 
 vi.mock("@agent-native/core/action", () => ({
@@ -25,6 +26,13 @@ vi.mock("../server/lib/analytics-query-catalog.js", () => ({
 
 vi.mock("../server/lib/dbt-metric-catalog.js", () => ({
   loadDbtMetricCatalog: mocks.loadDbtMetricCatalog,
+}));
+
+vi.mock("../server/lib/dbt-model-catalog.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/lib/dbt-model-catalog.js")
+  >()),
+  loadDbtModelCatalog: mocks.loadDbtModelCatalog,
 }));
 
 const { default: action } = await import("./find-data");
@@ -389,6 +397,71 @@ describe("find-data scan coverage", () => {
     );
     expect(result.guidance).toContain(
       "query one with `query-dbt-semantic-metric`, passing its exact `metricName` and a listed connection id as `connectionId`",
+    );
+  });
+
+  it("returns deployed dbt models that match and says when their catalog is still loading", async () => {
+    const searchResult = {
+      sourceMatches: NO_SOURCE_MATCHES,
+      candidates: [],
+      searched: 0,
+      of: 0,
+      truncated: false,
+      nextPage: null,
+      sourceIndexStatus: "available",
+    };
+    mocks.searchAnalyticsQueryCatalog.mockResolvedValue(searchResult);
+    mocks.loadDbtModelCatalog.mockResolvedValueOnce({
+      status: "loaded",
+      catalogs: [
+        {
+          status: "ready",
+          connection: { id: "conn-prod", label: "Prod dbt" },
+          models: [
+            {
+              uniqueId: "model.shop.fct_orders",
+              name: "fct_orders",
+              relation: "analytics.marts.fct_orders",
+              columns: [{ name: "order_total", description: "Order value" }],
+            },
+            {
+              uniqueId: "model.shop.dim_users",
+              name: "dim_users",
+              columns: [],
+            },
+          ],
+        },
+      ],
+    });
+
+    const found = await action.run({ question: "orders by week" });
+
+    expect(mocks.loadDbtModelCatalog).toHaveBeenCalledWith({
+      orgId: "org_test",
+      maxWaitMs: expect.any(Number),
+    });
+    expect(found.dbtModels).toMatchObject({
+      status: "available",
+      modelCount: 2,
+      matches: [
+        {
+          name: "fct_orders",
+          relation: "analytics.marts.fct_orders",
+          matchedColumns: [{ name: "order_total" }],
+        },
+      ],
+    });
+    expect(found.dbtModels.matches).toHaveLength(1);
+    expect(found.guidance).toContain(
+      "`dbtModels.matches` are deployed dbt models",
+    );
+
+    mocks.loadDbtModelCatalog.mockResolvedValueOnce({ status: "pending" });
+    const loading = await action.run({ question: "orders by week" });
+
+    expect(loading.dbtModels).toMatchObject({ status: "pending", matches: [] });
+    expect(loading.guidance).toContain(
+      "The dbt model catalog was still loading, so a dbt model missing here may still exist",
     );
   });
 });

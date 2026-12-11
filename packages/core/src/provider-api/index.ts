@@ -100,6 +100,7 @@ export {
   runWithProviderInteractiveScope,
   type ProviderTurnGrant,
 } from "./interactive-scope.js";
+export { dbtCloudHosts, type DbtCloudHosts } from "./dbt-cloud.js";
 export type {
   CustomProviderConfig,
   CustomProviderScope,
@@ -2903,6 +2904,44 @@ export async function resolveProviderApiOAuthAccessToken(
     connectionId: credential.connectionId ?? null,
     connectionLabel: credential.connectionLabel ?? null,
   };
+}
+
+/**
+ * The token a `bearer` provider sends, for a caller that sets its own
+ * Authorization header, such as an MCP server behind the same connection.
+ */
+export async function resolveProviderApiBearerToken(
+  runtime: ProviderApiRuntime,
+  args: { provider: ProviderApiId; connectionId?: string | null },
+): Promise<string> {
+  const options = providerApiRuntimeOptions.get(runtime);
+  if (!options) {
+    throw new Error(
+      "resolveProviderApiBearerToken needs a runtime from createProviderApiRuntime.",
+    );
+  }
+  await assertProviderAllowedAsync(args.provider, options);
+  const config = getProviderApiConfig(args.provider, options.providerOverrides);
+  if (config.auth.type !== "bearer") {
+    throw new Error(
+      `Provider API ${args.provider} does not use a bearer token.`,
+    );
+  }
+  const ctx = requireRuntimeCredentialContext(
+    options,
+    config.credentialKeys[0] ?? config.id,
+  );
+  const credential = await resolveAnyCredential({
+    provider: config.id,
+    workspaceProvider: config.auth.workspaceProvider,
+    keys: config.auth.keys,
+    ctx,
+    runtime: options,
+    ...(args.connectionId !== undefined
+      ? { connectionId: args.connectionId }
+      : {}),
+  });
+  return credential.value;
 }
 
 const GITHUB_REPO_FILES_DEFAULT_MAX = 1_000;

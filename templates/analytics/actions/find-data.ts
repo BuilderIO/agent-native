@@ -15,6 +15,11 @@ import {
   type AnalyticsReferenceSource,
 } from "../server/lib/analytics-sources.js";
 import { loadDbtMetricCatalog } from "../server/lib/dbt-metric-catalog.js";
+import {
+  loadDbtModelCatalog,
+  searchDbtModels,
+  type DbtModelSearch,
+} from "../server/lib/dbt-model-catalog.js";
 import type {
   SourceIndexFreshness,
   SourceIndexScanCoverage,
@@ -22,6 +27,8 @@ import type {
 } from "../server/lib/source-index-store.js";
 
 const MAX_DASHBOARD_QUERY_PREVIEW_CHARS = 1_200;
+// A cold Discovery read keeps filling its cache after this; later calls hit it.
+const DBT_MODEL_WAIT_MS = 4_000;
 
 function compactDashboardQuery(candidate: unknown): {
   candidate: unknown;
@@ -138,9 +145,34 @@ function dbtSemanticLayerGuidance(
   }
 }
 
+function dbtModelGuidance(search: DbtModelSearch): string {
+  const missing = "so a dbt model missing here may still exist";
+  switch (search.status) {
+    case "available":
+    case "partial":
+      return [
+        search.matches.length > 0
+          ? "`dbtModels.matches` are deployed dbt models whose name, description, or columns match, read live from the dbt Discovery API. `relation` is the warehouse table and the descriptions are owner-written. Models are tables, not owner-defined metrics, so they never replace a matching dbt metric. For lineage or a model's full columns, use the dbt MCP tools when they are listed."
+          : "",
+        search.status === "partial"
+          ? `Some dbt model catalogs could not be read in full (see \`dbtModels.connections\`), ${missing}.`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+    case "unavailable":
+      return `The dbt model catalog could not be read, ${missing}.`;
+    case "pending":
+      return `The dbt model catalog was still loading, ${missing}; search again shortly.`;
+    case "not-connected":
+    case "not-configured":
+      return "";
+  }
+}
+
 export default defineAction({
   description:
-    "Find definitions, dashboard SQL previews, source-index references, and live dbt Semantic Layer metrics. Returns `sources` (role and match count per source), ranked metadata, freshness and coverage, not live values. For full panel SQL, call `get-sql-dashboard` with `id` set to the result's dashboardId and `panelIds` containing its panelId. dbt-sourced metrics are owner-defined: query them with `query-dbt-semantic-metric` before warehouse SQL. For rosters, use row-grain sources over aggregates. Stale generated entries are hints; use `search-bigquery-schema` for columns or partitions, then query live before reporting.",
+    "Find definitions, dashboard SQL previews, source-index references, live dbt Semantic Layer metrics, and deployed dbt models (`dbtModels`: table, description, matching columns). Returns `sources` (role and match count per source), ranked metadata, freshness and coverage, not live values. For full panel SQL, call `get-sql-dashboard` with `id` set to the result's dashboardId and `panelIds` containing its panelId. dbt-sourced metrics are owner-defined: query them with `query-dbt-semantic-metric` before warehouse SQL. For rosters, use row-grain sources over aggregates. Stale generated entries are hints; use `search-bigquery-schema` for columns or partitions, then query live before reporting.",
   schema: z.object({
     question: z
       .string()
@@ -161,6 +193,10 @@ export default defineAction({
       });
     }
     const orgId = getRequestOrgId() || null;
+    const dbtModels = loadDbtModelCatalog({
+      orgId,
+      maxWaitMs: DBT_MODEL_WAIT_MS,
+    });
     const result = await searchAnalyticsQueryCatalog({
       search: question,
       limit,
@@ -169,6 +205,7 @@ export default defineAction({
       orgId,
       liveDbtMetrics: loadDbtMetricCatalog({ orgId }),
     });
+    const modelSearch = searchDbtModels(await dbtModels, question);
     const { candidates, sourceMatches, ...paginationAndCoverage } = result;
     const returned = countBySource(candidates);
     const sourceStatus: Record<AnalyticsReferenceSource, string> = {
@@ -215,6 +252,7 @@ export default defineAction({
         ? { dashboardQueryPreviewsTruncated: true }
         : {}),
       ...paginationAndCoverage,
+      dbtModels: modelSearch,
       resultType: "reference-metadata",
       guidance: [
         "Use each source as its `sources[].about` describes. A related metric is a lead, not a substitute: match the requested measure, population, and grain exactly. If no exact definition is found, verify an authoritative schema or semantic metric and report the gap instead of using a nearby metric's value. Verify source scope, live schema, partitions, and current values before answering. For rosters, exclude aggregates and snapshots as member sources. An empty result does not establish that a row-grain source is absent: check index coverage and live schema first, then scope any absence claim to the source and schema you actually checked. If truncated is true and nextPage is present, continue with that cursor; if truncated is true and nextPage is null, refine the search or use an explicit dashboard/schema search because a source cap was reached.",
@@ -226,6 +264,7 @@ export default defineAction({
           : "",
         sourceIndexGuidance,
         dbtSemanticLayerGuidance(result.dbtSemanticLayer),
+        dbtModelGuidance(modelSearch),
         scanGuidance,
         freshnessGuidance,
         sourceFreshnessGuidance,

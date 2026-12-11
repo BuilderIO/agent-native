@@ -1,13 +1,16 @@
 /**
  * Remote MCP servers that authenticate with a workspace connection the user
  * already has, so one provider sign-in covers both its REST API and its MCP
- * server. HubSpot is the only verified provider: a token from the HubSpot app
- * behind the workspace connection is accepted by mcp.hubspot.com.
+ * server. HubSpot accepts the OAuth token behind a personal connection at
+ * mcp.hubspot.com; dbt Cloud accepts the token behind its connection at the
+ * account's own MCP host.
  */
 import { getAppConfig } from "../app-config/index.js";
+import { dbtCloudHosts } from "../provider-api/dbt-cloud.js";
 import type { ProviderApiId } from "../provider-api/index.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { normalizeMcpUrl } from "../shared/mcp-provider-hosts.js";
+import type { SerializedWorkspaceConnection } from "../workspace-connections/store.js";
 import type { McpHttpServerConfig, McpServerConfig } from "./config.js";
 import type { McpPrincipal } from "./principal.js";
 import { mergedConfigKey } from "./remote-store.js";
@@ -19,11 +22,76 @@ export interface McpWorkspaceConnectionAuth {
   ownerEmail: string;
   orgId: string | null;
   appId: string;
+  /** How the provider's token is read: an OAuth access token, or a stored bearer token. Absent means OAuth. */
+  token?: "oauth" | "bearer";
 }
 
-const WORKSPACE_CONNECTION_MCP_SERVERS: ReadonlyArray<
-  readonly [ProviderApiId, string]
-> = [["hubspot", "https://mcp.hubspot.com"]];
+interface WorkspaceConnectionMcpProvider {
+  provider: ProviderApiId;
+  token: "oauth" | "bearer";
+  /** Whether the connection's owner may act through it for this caller. */
+  qualifies: (
+    connection: SerializedWorkspaceConnection,
+    caller: string,
+  ) => boolean;
+  /** The endpoint this connection authorizes, or null when it names none. */
+  url: (connection: SerializedWorkspaceConnection) => string | null;
+  /** Set when the endpoint does not depend on the connection, so a failed connection read can still be reported on it. */
+  fixedUrl?: string;
+  headers?: (
+    connection: SerializedWorkspaceConnection,
+  ) => Record<string, string>;
+  description: string;
+  /** Names the qualifying connections in the ambiguity error. */
+  connectionNoun: string;
+}
+
+// The chat verifies dbt metric answers against Analytics'
+// query-dbt-semantic-metric results, so metrics stay on that action. Admin API
+// holds the job-run writes; SQL needs a personal token a service token lacks.
+export const DBT_MCP_DISABLED_TOOLSETS = "semantic_layer,admin_api,sql";
+const DBT_ENVIRONMENT_CONFIG_KEY = "semanticLayerEnvironmentId";
+const DBT_BASE_URL_CONFIG_KEY = "semanticLayerBaseUrl";
+
+function dbtEnvironmentId(connection: SerializedWorkspaceConnection): string {
+  const value = connection.config[DBT_ENVIRONMENT_CONFIG_KEY];
+  return typeof value === "string" ? value.trim() : "";
+}
+
+const WORKSPACE_CONNECTION_MCP_PROVIDERS: readonly WorkspaceConnectionMcpProvider[] =
+  [
+    {
+      provider: "hubspot",
+      token: "oauth",
+      // Organization- and app-scoped connections never qualify, even ones the
+      // principal created: they may have been authorized as another provider
+      // user, and a HubSpot MCP call must act as the caller.
+      qualifies: (connection, caller) =>
+        connection.ownerEmail.trim().toLowerCase() === caller &&
+        connection.config.workspaceConnectionScope === "user",
+      url: () => "https://mcp.hubspot.com",
+      fixedUrl: "https://mcp.hubspot.com",
+      description: "hubspot through your hubspot workspace connection",
+      connectionNoun: "personal hubspot",
+    },
+    {
+      provider: "dbt",
+      token: "bearer",
+      // The organization's read-only service token is shared by design, and
+      // the write toolsets are disabled below.
+      qualifies: (connection) => dbtEnvironmentId(connection) !== "",
+      url: (connection) =>
+        dbtCloudHosts(connection.config[DBT_BASE_URL_CONFIG_KEY])?.mcpUrl ??
+        null,
+      headers: (connection) => ({
+        "x-dbt-prod-environment-id": dbtEnvironmentId(connection),
+        "x-dbt-disable-toolsets": DBT_MCP_DISABLED_TOOLSETS,
+      }),
+      connectionNoun: "dbt",
+      description:
+        "dbt Cloud models, lineage, tests and freshness through the organization's dbt connection",
+    },
+  ];
 
 // Same order as the agent-chat runtime app id, so MCP sees the grants the
 // app's own actions see.
@@ -36,12 +104,10 @@ function currentAppId(): string | null {
 }
 
 /**
- * Add one MCP server per provider for which the principal has a connected
- * personal workspace connection granted to this app. Organization- and
- * app-scoped connections never qualify, even ones the principal created: they
- * may have been authorized as another provider user, and an MCP call must act
- * as the caller. A server already configured for the same endpoint wins, so
- * tools are not duplicated.
+ * Add one MCP server per provider for which the principal can use a connected
+ * workspace connection granted to this app (see each provider's `qualifies`).
+ * A server already configured for the same endpoint wins, so tools are not
+ * duplicated.
  */
 export async function addWorkspaceConnectionMcpServers(
   servers: Record<string, McpServerConfig>,
@@ -52,81 +118,94 @@ export async function addWorkspaceConnectionMcpServers(
   const { resolveWorkspaceConnectionsForApp } =
     await import("../workspace-connections/store.js");
   const caller = principal.userEmail.trim().toLowerCase();
-  for (const [provider, url] of WORKSPACE_CONNECTION_MCP_SERVERS) {
-    const alreadyConfigured = Object.values(servers).some(
+  const alreadyConfigured = (url: string) =>
+    Object.values(servers).some(
       (server) =>
         server.type === "http" &&
         normalizeMcpUrl(server.url) === normalizeMcpUrl(url),
     );
-    if (alreadyConfigured) continue;
-    const key = mergedConfigKey(
-      "user",
-      {
-        id: `workspace_connection_${provider}`,
-        name: provider,
-        url,
-        createdAt: 0,
-      },
-      principal.userEmail,
-    );
-    const description = `${provider} through your ${provider} workspace connection`;
-    let connectionIds: string[];
-    try {
-      const connections = await runWithRequestContext(
+  for (const entry of WORKSPACE_CONNECTION_MCP_PROVIDERS) {
+    const { provider, description } = entry;
+    const keyFor = (url: string) =>
+      mergedConfigKey(
+        "user",
         {
-          userEmail: principal.userEmail,
-          ...(principal.orgId ? { orgId: principal.orgId } : {}),
+          id: `workspace_connection_${provider}`,
+          name: provider,
+          url,
+          createdAt: 0,
         },
-        () => resolveWorkspaceConnectionsForApp({ appId, provider }),
+        principal.userEmail,
       );
-      connectionIds = connections
-        .filter(
-          (connection) =>
-            connection.status === "connected" &&
-            connection.ownerEmail.trim().toLowerCase() === caller &&
-            connection.config.workspaceConnectionScope === "user",
+    if (entry.fixedUrl && alreadyConfigured(entry.fixedUrl)) continue;
+    let connections: SerializedWorkspaceConnection[];
+    try {
+      connections = (
+        await runWithRequestContext(
+          {
+            userEmail: principal.userEmail,
+            ...(principal.orgId ? { orgId: principal.orgId } : {}),
+          },
+          () => resolveWorkspaceConnectionsForApp({ appId, provider }),
         )
-        .map((connection) => connection.id);
+      ).filter(
+        (connection) =>
+          connection.status === "connected" &&
+          entry.qualifies(connection, caller),
+      );
     } catch (error) {
       // Keep other MCP servers working, but report this one as unreadable
-      // rather than as an absent connection.
-      servers[key] = {
+      // rather than as an absent connection. An endpoint read from the
+      // connection is unknown here, so that failure can only be logged.
+      const url = entry.fixedUrl;
+      if (!url) {
+        console.error(
+          `[mcp] The ${provider} workspace connection could not be read, so its MCP server was not added`,
+          error,
+        );
+      } else if (!alreadyConfigured(url)) {
+        servers[keyFor(url)] = {
+          type: "http",
+          url,
+          description,
+          configurationError: new Error(
+            `The ${provider} workspace connection could not be read.`,
+            { cause: error },
+          ),
+        };
+      }
+      continue;
+    }
+    const connection = connections.at(0);
+    if (!connection) continue;
+    const url = entry.url(connection);
+    if (!url || alreadyConfigured(url)) continue;
+    // The server has no account selector, so with two connections (e.g. a
+    // sandbox and a production account) any pick could act on the wrong one.
+    if (connections.length > 1) {
+      servers[keyFor(url)] = {
         type: "http",
         url,
         description,
         configurationError: new Error(
-          `The ${provider} workspace connection could not be read.`,
-          { cause: error },
+          `You have ${connections.length} ${entry.connectionNoun} connections for this app, so the ${provider} MCP server can't tell which account to use. Disconnect the extra ones, or add the ${provider} MCP server yourself.`,
         ),
       };
       continue;
     }
-    // The server has no account selector, so with two personal connections
-    // (e.g. a sandbox and a production portal) any pick could write to the
-    // wrong account.
-    if (connectionIds.length > 1) {
-      servers[key] = {
-        type: "http",
-        url,
-        description,
-        configurationError: new Error(
-          `You have ${connectionIds.length} personal ${provider} connections for this app, so the ${provider} MCP server can't tell which account to use. Disconnect the extra ones, or add the ${provider} MCP server yourself.`,
-        ),
-      };
-      continue;
-    }
-    const connectionId = connectionIds[0];
-    if (!connectionId) continue;
-    servers[key] = {
+    const headers = entry.headers?.(connection);
+    servers[keyFor(url)] = {
       type: "http",
       url,
       description,
+      ...(headers ? { headers } : {}),
       workspaceConnection: {
         provider,
-        connectionId,
+        connectionId: connection.id,
         ownerEmail: principal.userEmail,
         orgId: principal.orgId,
         appId,
+        token: entry.token,
       },
     };
   }
@@ -134,27 +213,34 @@ export async function addWorkspaceConnectionMcpServers(
 
 /**
  * Resolve the bearer for one MCP request from the owner's workspace
- * connection, refreshing it through the connection's own refresh path. The
- * token is sent to the provider's MCP endpoint only; it is never persisted on
- * the server config or shown to the agent.
+ * connection, refreshing an OAuth token through the connection's own refresh
+ * path. The token is sent to the provider's MCP endpoint only; it is never
+ * persisted on the server config or shown to the agent.
  */
 export async function resolveWorkspaceConnectionMcpBearer(
   auth: McpWorkspaceConnectionAuth,
 ): Promise<string> {
-  const { createProviderApiRuntime } = await import("../provider-api/index.js");
+  const { createProviderApiRuntime, resolveProviderApiBearerToken } =
+    await import("../provider-api/index.js");
   const runtime = createProviderApiRuntime({ appId: auth.appId });
-  const token = await runWithRequestContext(
+  return runWithRequestContext(
     {
       userEmail: auth.ownerEmail,
       ...(auth.orgId ? { orgId: auth.orgId } : {}),
     },
-    () =>
-      runtime.resolveOAuthAccessToken({
-        provider: auth.provider,
-        connectionId: auth.connectionId,
-      }),
+    async () =>
+      auth.token === "bearer"
+        ? resolveProviderApiBearerToken(runtime, {
+            provider: auth.provider,
+            connectionId: auth.connectionId,
+          })
+        : (
+            await runtime.resolveOAuthAccessToken({
+              provider: auth.provider,
+              connectionId: auth.connectionId,
+            })
+          ).accessToken,
   );
-  return token.accessToken;
 }
 
 export function isWorkspaceConnectionMcpServer(
