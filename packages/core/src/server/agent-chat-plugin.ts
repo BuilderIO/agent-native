@@ -5104,8 +5104,6 @@ export function createAgentChatPlugin(
 
       const teamTools = createTeamTools({
         getOwner: () => requireCurrentRunOwner("spawn or manage sub-agents"),
-        getSystemPrompt: () =>
-          getRequestRunContext()?.systemPrompt ?? basePrompt,
         getActions: () => filterRuntimeActionsToSurface(buildSubAgentActions()),
         getEngine: () => {
           const runCtx = getRequestRunContext();
@@ -6243,7 +6241,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               mode,
               event,
               noProgressCount,
-              resolveConfig: async ({ payload, ownerEmail, orgId: _orgId }) => {
+              resolveConfig: async ({ payload, ownerEmail, orgId }) => {
                 // Resolve the owner's API key so BYO-key sub-agents use the
                 // same credentials as the parent chat.
                 let resolvedKey: ResolvedOwnerApiKey = {
@@ -6300,6 +6298,13 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     basePrompt,
                     prodActions,
                     payload.allowedActionNames,
+                  ),
+                  resourcePrompt: await loadResourcesForPrompt(
+                    ownerEmail,
+                    lazyContext,
+                    options?.appId,
+                    orgId,
+                    { disabledFrameworkGroups, skillReadTool },
                   ),
                   actions: buildSubAgentActions(),
                   engine,

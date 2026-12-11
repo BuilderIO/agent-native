@@ -133,13 +133,17 @@ describe("agent-teams delegation-depth guardrail", () => {
 
   it("persists the exact spawned action surface for durable execution", async () => {
     const { spawnTask } = await import("./agent-teams.js");
-    requestContextState.allowedActionNames = ["agent-teams"];
+    requestContextState.allowedActionNames = ["agent-teams", "allowed"];
 
     await spawnTask({
       ...baseSpawnOptions(),
       actions: {
         allowed: {
           tool: { description: "Allowed", parameters: {} },
+          run: async () => "ok",
+        },
+        outside: {
+          tool: { description: "Outside", parameters: {} },
           run: async () => "ok",
         },
       },
@@ -172,6 +176,65 @@ describe("agent-teams delegation-depth guardrail", () => {
     expect(JSON.parse(JSON.stringify(payload))).toMatchObject({
       systemPrompt: "spawn prompt",
       allowedActionNames: ["reader"],
+    });
+  });
+
+  describe("child action names under a parent allowlist", () => {
+    const entry = (name: string) => ({
+      tool: { description: name, parameters: {} },
+      run: async () => name,
+    });
+    const actionsOf = (...names: string[]) =>
+      Object.fromEntries(names.map((name) => [name, entry(name)]));
+    const persistedNames = async (
+      parent: readonly string[] | undefined,
+      options: {
+        actions?: Record<string, ReturnType<typeof entry>>;
+        allowedActionNames?: readonly string[];
+      },
+    ) => {
+      const { spawnTask } = await import("./agent-teams.js");
+      requestContextState.allowedActionNames = parent;
+      const { actions: _actions, ...base } = baseSpawnOptions();
+      await spawnTask({ ...base, ...options });
+      const { payload } = (enqueueAgentTeamRunMock.mock.calls[0] as any[])[0];
+      return payload.allowedActionNames;
+    };
+
+    it("drops declared actions the parent run cannot call", async () => {
+      expect(
+        await persistedNames(["allowed"], {
+          actions: actionsOf("allowed", "outside"),
+        }),
+      ).toEqual(["allowed"]);
+    });
+
+    it("narrows declared actions by allowedActionNames and the parent allowlist", async () => {
+      expect(
+        await persistedNames(["a", "b", "c"], {
+          actions: actionsOf("a", "b"),
+          allowedActionNames: ["b", "c"],
+        }),
+      ).toEqual(["b"]);
+    });
+
+    it("narrows declared actions by allowedActionNames without a parent allowlist", async () => {
+      expect(
+        await persistedNames(undefined, {
+          actions: actionsOf("a", "b"),
+          allowedActionNames: ["b", "z"],
+        }),
+      ).toEqual(["b"]);
+    });
+
+    it("never widens beyond the parent allowlist from allowedActionNames", async () => {
+      expect(
+        await persistedNames(["a"], { allowedActionNames: ["x"] }),
+      ).toEqual([]);
+    });
+
+    it("gives a parent-scoped spawn with no declared surface an empty one", async () => {
+      expect(await persistedNames(["a"], {})).toEqual([]);
     });
   });
 
