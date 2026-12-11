@@ -1387,9 +1387,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "جديد",
   "secrets.noKeysFound": "لم يتم العثور على مفاتيح.",
   "secrets.overridesVault":
-    "يتجاوز هذا المفتاح الشخصي قيمة Vault الخاصة بمساحة العمل. أزِله لاستخدام مفتاح Vault.",
+    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة Vault الخاصة بمساحة العمل.",
   "secrets.overridesWorkspace":
-    "يتجاوز هذا المفتاح الشخصي قيمة مساحة العمل. أزِله لاستخدام المفتاح المشترك.",
+    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة مساحة العمل.",
   "secrets.setForWorkspace": "مضبوط لجميع الأشخاص في مساحة العمل هذه.",
   "secrets.sourceEnvironment": "البيئة",
   "secrets.sourceVault": "Vault",
@@ -1398,6 +1398,15 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "مطلوب",
   "secrets.searchKeys": "البحث عن مفاتيح...",
   "secrets.usePersonalKey": "استخدام مفتاح شخصي بدلاً من ذلك",
+  "credentialChoice.useOrgs": "استخدام الخاص بالمؤسسة",
+  "credentialChoice.useMine": "استخدام الخاص بي",
+  "credentialChoice.mineInUse": "يُستخدم بدلًا من مفتاح المؤسسة",
+  "credentialChoice.orgsInUse": "يُستخدم مفتاح المؤسسة بدلًا منه",
+  "credentialChoice.orgRowInUse": "يُستخدم بدلًا من مفتاحك الخاص",
+  "credentialChoice.orgRowMineInUse": "يُستخدم مفتاحك الخاص بدلًا منه",
+  "credentialChoice.secretsOrgsInUse":
+    "مفتاحك الشخصي محفوظ، لكن تُستخدم قيمة مساحة العمل بدلًا منه.",
+  "credentialChoice.switchFailed": "تعذّر تبديل المفتاح",
   "secrets.testing": "جارٍ الاختبار…",
   "secrets.cannotCheckAlone": "لا يمكن التحقق من هذا المفتاح بمفرده",
   "selection.attached": "تم إرفاق {{formattedCount}} حرفًا من التحديد",
@@ -3445,6 +3454,7 @@ const messages: ToolkitAgentChatTranslation = {
     "متصل · {{space}}. يُستخدم بدلًا من اتصال المؤسسة.",
   "settingsModel.builderPersonalOverOrgPlain":
     "متصل. يُستخدم بدلًا من اتصال المؤسسة.",
+  "settingsModel.builderOrgOverPersonal": "متصل. يُستخدم اتصال المؤسسة بدلًا منه.",
   "settingsModel.builderUnknown": "تعذّر التحقق من اتصال Builder.io.",
   "settingsModel.cancel": "إلغاء",
   "settingsModel.change": "تغيير",

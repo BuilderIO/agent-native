@@ -1055,9 +1055,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "Neu",
   "secrets.noKeysFound": "Keine Schlüssel gefunden.",
   "secrets.overridesVault":
-    "Dieser persönliche Schlüssel überschreibt den Vault-Wert des Arbeitsbereichs. Entferne ihn, um den Vault-Schlüssel zu verwenden.",
+    "Dieser persönliche Schlüssel wird statt des Vault-Werts des Arbeitsbereichs verwendet.",
   "secrets.overridesWorkspace":
-    "Dieser persönliche Schlüssel überschreibt den Wert des Arbeitsbereichs. Entferne ihn, um den gemeinsamen Schlüssel zu verwenden.",
+    "Dieser persönliche Schlüssel wird statt des Werts des Arbeitsbereichs verwendet.",
   "secrets.setForWorkspace": "Für alle in diesem Arbeitsbereich festgelegt.",
   "secrets.sourceEnvironment": "Umgebung",
   "secrets.sourceVault": "Vault",
@@ -1067,6 +1067,19 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.searchKeys": "Schlüssel suchen...",
   "secrets.usePersonalKey":
     "Stattdessen einen persönlichen Schlüssel verwenden",
+  "credentialChoice.useOrgs": "Den der Organisation verwenden",
+  "credentialChoice.useMine": "Meinen verwenden",
+  "credentialChoice.mineInUse":
+    "Wird statt des Schlüssels der Organisation verwendet",
+  "credentialChoice.orgsInUse":
+    "Stattdessen wird der Schlüssel der Organisation verwendet",
+  "credentialChoice.orgRowInUse":
+    "Wird statt deines eigenen Schlüssels verwendet",
+  "credentialChoice.orgRowMineInUse":
+    "Stattdessen wird dein eigener Schlüssel verwendet",
+  "credentialChoice.secretsOrgsInUse":
+    "Dein persönlicher Schlüssel ist gespeichert, aber stattdessen wird der Wert des Arbeitsbereichs verwendet.",
+  "credentialChoice.switchFailed": "Schlüssel konnte nicht gewechselt werden",
   "secrets.testing": "Wird getestet…",
   "secrets.cannotCheckAlone":
     "Dieser Schlüssel lässt sich nicht einzeln prüfen",
@@ -3437,6 +3450,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Verbunden · {{space}}. Wird statt der Verbindung der Organisation verwendet.",
   "settingsModel.builderPersonalOverOrgPlain":
     "Verbunden. Wird statt der Verbindung der Organisation verwendet.",
+  "settingsModel.builderOrgOverPersonal":
+    "Verbunden. Stattdessen wird die Verbindung der Organisation verwendet.",
   "settingsModel.builderUnknown":
     "Die Builder.io-Verbindung konnte nicht geprüft werden.",
   "settingsModel.cancel": "Abbrechen",

@@ -159,6 +159,11 @@ export interface SecretStatusPayload {
   managedHere?: boolean;
   overrides?: Exclude<SecretSource, "personal">;
   overriddenScope?: Exclude<SecretScope, "user">;
+  /**
+   * The caller saved their own value, but chose the organization's, which
+   * answers instead (`set-credential-choice` switches back).
+   */
+  personalUnused?: true;
   /** Last 4 chars — for api-key kind when status is "set" or "invalid". */
   last4?: string;
   /** Timestamp (ms) of the last write — when status is "set" or "invalid". */
@@ -343,6 +348,15 @@ export function createListSecretsHandler() {
       base.updatedAt = meta?.updatedAt;
       base.source = secretSource(hit.scope, meta);
       base.managedHere = hit.scope === secret.scope && hit.scopeId === scopeId;
+      if (
+        !base.managedHere &&
+        secret.scope === "user" &&
+        scopeId &&
+        (hit.scope === "org" || hit.scope === "workspace") &&
+        (await readAppSecretMeta({ key: secret.key, scope: "user", scopeId }))
+      ) {
+        base.personalUnused = true;
+      }
       if (base.managedHere && secret.scope === "user") {
         const shared = await asRequestUser(
           event,

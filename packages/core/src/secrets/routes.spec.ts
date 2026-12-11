@@ -1079,6 +1079,54 @@ describe("secrets routes", () => {
     });
   });
 
+  it("reports a personal key that is saved while the org's answers", async () => {
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "GOOGLE_API_KEY",
+        label: "Google API key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockResolvedValue({
+      value: "org-value",
+      lookupFailed: false,
+      source: "org",
+      scopeId: "org-1",
+    });
+    mockReadAppSecretMeta.mockImplementation(
+      ({ scope, scopeId }: { scope: string; scopeId: string }) =>
+        Promise.resolve({
+          key: "GOOGLE_API_KEY",
+          scope,
+          scopeId,
+          last4: scope === "user" ? "pers" : "orgv",
+          description: null,
+          urlAllowlist: null,
+          createdAt: 1,
+          updatedAt: 2,
+        }),
+    );
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result).toEqual([
+      expect.objectContaining({
+        key: "GOOGLE_API_KEY",
+        effectiveScope: "org",
+        managedHere: false,
+        personalUnused: true,
+      }),
+    ]);
+    expect(mockReadAppSecretMeta).toHaveBeenCalledWith({
+      key: "GOOGLE_API_KEY",
+      scope: "user",
+      scopeId: "alice+qa@example.com",
+    });
+  });
+
   it("does not report deployment environment values as saved user keys", async () => {
     mockListRequiredSecrets.mockReturnValue([
       {

@@ -10,7 +10,14 @@ import {
   type AgentProviderId,
 } from "../client/agent-provider-catalog.js";
 import { canManageOrg } from "../org/permissions.js";
-import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
+import {
+  credentialChoiceName,
+  readSharedCredentialChoices,
+} from "../server/credential-read-order.js";
+import {
+  isPersonalProviderKeyUseRestricted,
+  readOrgMemberRole,
+} from "../server/personal-provider-key-policy.js";
 import { canonicalSecretKey, secretKeyNames } from "./key-aliases.js";
 import { resolveSecretManagedBy } from "./managed-keys.js";
 import {
@@ -64,6 +71,12 @@ export interface ApiKeyEntry {
   canDelete: boolean;
   /** A registered validator can check the stored value. */
   canTest: boolean;
+  /**
+   * Present when the caller has this key saved personally and the
+   * organization has one too: whether this row is the one their requests
+   * run on (`set-credential-choice` switches it).
+   */
+  inUse?: boolean;
 }
 
 export interface AddableApiKey {
@@ -218,7 +231,8 @@ async function callerRole(caller: ApiKeyCaller) {
 export async function listApiKeys(
   caller: ApiKeyCaller,
 ): Promise<ApiKeysListing> {
-  const manages = caller.orgId ? canManageOrg(await callerRole(caller)) : false;
+  const role = await callerRole(caller);
+  const manages = caller.orgId ? canManageOrg(role) : false;
   const sources = storedRowSources(caller);
   const reads = await Promise.all(
     sources.map((source) =>
@@ -229,6 +243,7 @@ export async function listApiKeys(
   const keys: ApiKeyEntry[] = [];
   const managed: ApiKeyEntry[] = [];
   const stored = new Set<string>();
+  const savedBy = { user: new Set<string>(), org: new Set<string>() };
   for (const [index, rows] of reads.entries()) {
     const { owner } = sources[index]!;
     for (const meta of rows) {
@@ -236,8 +251,35 @@ export async function listApiKeys(
       const entry = toEntry(caller, meta, owner, manages);
       if (entry.managedBy) {
         managed.push(entry);
-      } else if (owner === "user" || manages) {
-        keys.push(entry);
+        continue;
+      }
+      savedBy[owner].add(credentialChoiceName(meta.key));
+      if (owner === "user" || manages) keys.push(entry);
+    }
+  }
+  if (caller.orgId) {
+    const restricted = await isPersonalProviderKeyUseRestricted({
+      email: caller.email,
+      orgId: caller.orgId,
+      role,
+    });
+    const choosable = keys.filter((entry) => {
+      const name = credentialChoiceName(entry.name);
+      return (
+        savedBy.user.has(name) &&
+        savedBy.org.has(name) &&
+        !(restricted && entry.provider)
+      );
+    });
+    if (choosable.length > 0) {
+      const shared = await readSharedCredentialChoices(
+        caller.orgId,
+        caller.email,
+      );
+      for (const entry of choosable) {
+        entry.inUse =
+          shared.has(credentialChoiceName(entry.name)) ===
+          (entry.scope === "org");
       }
     }
   }

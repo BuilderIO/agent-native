@@ -1050,9 +1050,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "Nuevo",
   "secrets.noKeysFound": "No se encontraron claves.",
   "secrets.overridesVault":
-    "Esta clave personal reemplaza el valor del Vault del espacio de trabajo. Elimínala para usar la clave del Vault.",
+    "Esta clave personal se usa en lugar del valor del Vault del espacio de trabajo.",
   "secrets.overridesWorkspace":
-    "Esta clave personal reemplaza el valor del espacio de trabajo. Elimínala para usar la clave compartida.",
+    "Esta clave personal se usa en lugar del valor del espacio de trabajo.",
   "secrets.setForWorkspace":
     "Configurado para todos en este espacio de trabajo.",
   "secrets.sourceEnvironment": "Entorno",
@@ -1062,6 +1062,17 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "Obligatorio",
   "secrets.searchKeys": "Buscar claves...",
   "secrets.usePersonalKey": "Usar una clave personal en su lugar",
+  "credentialChoice.useOrgs": "Usar el de la organización",
+  "credentialChoice.useMine": "Usar el mío",
+  "credentialChoice.mineInUse":
+    "Se usa en lugar de la clave de la organización",
+  "credentialChoice.orgsInUse":
+    "Se usa la clave de la organización en su lugar",
+  "credentialChoice.orgRowInUse": "Se usa en lugar de tu propia clave",
+  "credentialChoice.orgRowMineInUse": "Se usa tu propia clave en su lugar",
+  "credentialChoice.secretsOrgsInUse":
+    "Tu clave personal está guardada, pero se usa el valor del espacio de trabajo en su lugar.",
+  "credentialChoice.switchFailed": "No se pudo cambiar de clave",
   "secrets.testing": "Probando…",
   "secrets.cannotCheckAlone": "Esta clave no se puede comprobar por sí sola",
   "selection.attached":
@@ -3475,6 +3486,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Conectado · {{space}}. Se usa en lugar de la conexión de la organización.",
   "settingsModel.builderPersonalOverOrgPlain":
     "Conectado. Se usa en lugar de la conexión de la organización.",
+  "settingsModel.builderOrgOverPersonal":
+    "Conectado. Se usa la conexión de la organización en su lugar.",
   "settingsModel.builderUnknown":
     "No se pudo comprobar la conexión de Builder.io.",
   "settingsModel.cancel": "Cancelar",

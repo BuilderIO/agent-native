@@ -1056,9 +1056,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "Nouveau",
   "secrets.noKeysFound": "Aucune clé trouvée.",
   "secrets.overridesVault":
-    "Cette clé personnelle remplace la valeur du Vault de l'espace de travail. Supprimez-la pour utiliser la clé du Vault.",
+    "Cette clé personnelle est utilisée à la place de la valeur du Vault de l'espace de travail.",
   "secrets.overridesWorkspace":
-    "Cette clé personnelle remplace la valeur de l'espace de travail. Supprimez-la pour utiliser la clé partagée.",
+    "Cette clé personnelle est utilisée à la place de la valeur de l'espace de travail.",
   "secrets.setForWorkspace":
     "Défini pour tout le monde dans cet espace de travail.",
   "secrets.sourceEnvironment": "Environnement",
@@ -1068,6 +1068,18 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "Obligatoire",
   "secrets.searchKeys": "Rechercher des clés...",
   "secrets.usePersonalKey": "Utiliser une clé personnelle à la place",
+  "credentialChoice.useOrgs": "Utiliser celle de l'organisation",
+  "credentialChoice.useMine": "Utiliser la mienne",
+  "credentialChoice.mineInUse":
+    "Utilisée à la place de la clé de l'organisation",
+  "credentialChoice.orgsInUse":
+    "La clé de l'organisation est utilisée à la place",
+  "credentialChoice.orgRowInUse": "Utilisée à la place de votre propre clé",
+  "credentialChoice.orgRowMineInUse":
+    "Votre propre clé est utilisée à la place",
+  "credentialChoice.secretsOrgsInUse":
+    "Votre clé personnelle est enregistrée, mais la valeur de l'espace de travail est utilisée à la place.",
+  "credentialChoice.switchFailed": "Impossible de changer de clé",
   "secrets.testing": "Test en cours…",
   "secrets.cannotCheckAlone": "Cette clé ne peut pas être vérifiée seule",
   "selection.attached": "{{formattedCount}} caractères de la sélection joints",
@@ -3509,6 +3521,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Connecté · {{space}}. Utilisé à la place de la connexion de l’organisation.",
   "settingsModel.builderPersonalOverOrgPlain":
     "Connecté. Utilisé à la place de la connexion de l’organisation.",
+  "settingsModel.builderOrgOverPersonal":
+    "Connecté. La connexion de l'organisation est utilisée à la place.",
   "settingsModel.builderUnknown":
     "Impossible de vérifier la connexion Builder.io.",
   "settingsModel.cancel": "Annuler",

@@ -22,6 +22,8 @@ export interface SecretStatus {
   source?: SecretSource;
   managedHere?: boolean;
   overrides?: "vault" | "workspace";
+  /** Saved personally, but the organization's value answers instead. */
+  personalUnused?: true;
   last4?: string;
   updatedAt?: number;
   oauthProvider?: string;

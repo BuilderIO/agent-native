@@ -476,6 +476,53 @@ describe("ModelSettingsPage", () => {
     expect(navigateMock).toHaveBeenCalledWith("integrations", "builder");
   });
 
+  it("says which of a member's two keys and connections chats run on, and switches", async () => {
+    state.listing = listing(
+      {},
+      {
+        anthropic: {
+          org: { scope: "org", updatedAt: 1 },
+          personal: { scope: "user", masked: "••••1234", updatedAt: 1 },
+          inUse: "org",
+        },
+      },
+    );
+    state.builder = builderFlow({
+      effective: "org",
+      grants: {
+        org: { connectedAt: 1, needsReconnect: false },
+        personal: { connectedAt: 2, needsReconnect: false },
+      },
+    });
+    callActionMock.mockResolvedValue({
+      key: "ANTHROPIC_API_KEY",
+      use: "personal",
+    });
+    await render();
+
+    const personal = row("provider-personal-anthropic");
+    expect(personal.textContent).toContain(
+      "The organization's key is used instead · Use mine",
+    );
+    expect(row("provider-org-anthropic").textContent).toContain(
+      "Used instead of your own key",
+    );
+    expect(row("provider-personal-builder").textContent).toContain(
+      "Connected. The organization's connection is used instead. Use mine",
+    );
+
+    const useMine = [...personal.querySelectorAll("button")].find(
+      (button) => button.textContent.trim() === "Use mine",
+    );
+    if (!useMine) throw new Error("No Use mine button");
+    await act(async () => useMine.click());
+    expect(callActionMock).toHaveBeenCalledWith(
+      "set-credential-choice",
+      { key: "ANTHROPIC_API_KEY", use: "personal" },
+      { method: "POST" },
+    );
+  });
+
   it("gives admins the organization key, the default select, and the restriction", async () => {
     state.listing = listing(
       { canManageOrg: true, canUpdateDefault: true },

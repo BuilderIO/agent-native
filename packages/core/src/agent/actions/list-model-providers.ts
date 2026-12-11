@@ -15,6 +15,10 @@ import {
 } from "../../secrets/storage.js";
 import { readProviderCredentialRejections } from "../../server/credential-provider.js";
 import {
+  credentialChoiceName,
+  readSharedCredentialChoices,
+} from "../../server/credential-read-order.js";
+import {
   isPersonalProviderKeyUseRestricted,
   readOrgMemberRole,
 } from "../../server/personal-provider-key-policy.js";
@@ -73,6 +77,12 @@ export interface ModelProviderEntry {
   org: ModelProviderKey | null;
   /** The caller's own key, or null when they have none. */
   personal: ModelProviderKey | null;
+  /**
+   * With both keys saved, the one the caller's chats run on
+   * (`set-credential-choice` switches it). Absent while personal keys are
+   * restricted for them.
+   */
+  inUse?: ModelProviderKeyScope;
 }
 
 export interface ModelProvidersListing {
@@ -344,7 +354,7 @@ async function readScopeKeys(
 
 export default defineAction({
   description:
-    "List the model providers on Settings › Model: for each provider (OpenRouter, Ollama, Anthropic, OpenAI, Google Gemini, Groq, Mistral, Cohere), the organization's key and the caller's personal key, masked, with the endpoint URL saved for Ollama or an OpenAI-compatible gateway and when the provider rejected the key (rejectedAt: chats that use it stop until someone replaces it). A key entry marked unreadable means saved provider data could not be decrypted; unreadableKey and unreadableEndpoint identify which value. Owners and admins can replace or clear the unreadable value from the row. Members see only that an organization key exists, not its mask. A key in a legacy workspace row (the organization's, or the caller's pre-organization solo row) lists at the scope chats resolve it as, marked legacyWorkspaceRow; removing the provider at that scope deletes it. Also returns whether the caller can manage organization providers, whether personal API keys are restricted for them (their personal keys are then stored but unused), and the stored default model. Builder.io connections come from the Builder.io status, not here. Never returns a key value. Related: get-provider-models and manage-provider-models (which models each provider shows), manage-agent-engine (the default model), manage-provider-key-policy (Restrict personal API keys), preview-secret-removal (what removing a key stops).",
+    "List the model providers on Settings › Model: for each provider (OpenRouter, Ollama, Anthropic, OpenAI, Google Gemini, Groq, Mistral, Cohere), the organization's key and the caller's personal key, masked, with the endpoint URL saved for Ollama or an OpenAI-compatible gateway and when the provider rejected the key (rejectedAt: chats that use it stop until someone replaces it). A key entry marked unreadable means saved provider data could not be decrypted; unreadableKey and unreadableEndpoint identify which value. Owners and admins can replace or clear the unreadable value from the row. Members see only that an organization key exists, not its mask. A key in a legacy workspace row (the organization's, or the caller's pre-organization solo row) lists at the scope chats resolve it as, marked legacyWorkspaceRow; removing the provider at that scope deletes it. With both keys saved, inUse says which one the caller's chats run on (\"user\" or \"org\"); set-credential-choice switches it. Also returns whether the caller can manage organization providers, whether personal API keys are restricted for them (their personal keys are then stored but unused), and the stored default model. Builder.io connections come from the Builder.io status, not here. Never returns a key value. Related: get-provider-models and manage-provider-models (which models each provider shows), manage-agent-engine (the default model), manage-provider-key-policy (Restrict personal API keys), preview-secret-removal (what removing a key stops).",
   schema: z.object({}),
   http: { method: "GET" },
   readOnly: true,
@@ -422,6 +432,16 @@ export default defineAction({
         ? stored.model.trim()
         : null;
 
+    const bothSaved = AGENT_PROVIDER_CATALOG.filter(
+      (option) => org.keys.has(option.id) && personal.keys.has(option.id),
+    );
+    const shared =
+      orgId && !restricted && bothSaved.length > 0
+        ? await readSharedCredentialChoices(orgId, email)
+        : null;
+    const choiceName = (option: (typeof AGENT_PROVIDER_CATALOG)[number]) =>
+      credentialChoiceName(option.key ?? option.endpointKey ?? option.id);
+
     return {
       providers: AGENT_PROVIDER_CATALOG.map((option) => ({
         provider: option.id,
@@ -429,6 +449,13 @@ export default defineAction({
         deploymentConfigured: deploymentConfigured.get(option.id) ?? false,
         org: org.keys.get(option.id) ?? null,
         personal: personal.keys.get(option.id) ?? null,
+        ...(shared && bothSaved.includes(option)
+          ? {
+              inUse: shared.has(choiceName(option))
+                ? ("org" as const)
+                : ("user" as const),
+            }
+          : {}),
       })),
       hasOrganization: !!orgId,
       canManageOrg: manages,

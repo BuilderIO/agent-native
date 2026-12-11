@@ -1359,9 +1359,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "नया",
   "secrets.noKeysFound": "कोई कुंजी नहीं मिली।",
   "secrets.overridesVault":
-    "यह पर्सनल कुंजी वर्कस्पेस के Vault वैल्यू को ओवरराइड करती है। Vault कुंजी उपयोग करने के लिए इसे हटाएं।",
-  "secrets.overridesWorkspace":
-    "यह पर्सनल कुंजी वर्कस्पेस वैल्यू को ओवरराइड करती है। शेयर की गई कुंजी उपयोग करने के लिए इसे हटाएं।",
+    "यह पर्सनल कुंजी वर्कस्पेस के Vault वैल्यू की जगह इस्तेमाल होती है।",
+  "secrets.overridesWorkspace": "यह पर्सनल कुंजी वर्कस्पेस वैल्यू की जगह इस्तेमाल होती है।",
   "secrets.setForWorkspace": "इस वर्कस्पेस में सभी के लिए सेट है।",
   "secrets.sourceEnvironment": "एनवायरनमेंट",
   "secrets.sourceVault": "Vault",
@@ -1370,6 +1369,15 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "आवश्यक",
   "secrets.searchKeys": "कुंजियां खोजें...",
   "secrets.usePersonalKey": "इसके बजाय पर्सनल कुंजी का उपयोग करें",
+  "credentialChoice.useOrgs": "संगठन वाला इस्तेमाल करें",
+  "credentialChoice.useMine": "मेरा इस्तेमाल करें",
+  "credentialChoice.mineInUse": "संगठन की कुंजी की जगह इस्तेमाल होती है",
+  "credentialChoice.orgsInUse": "इसकी जगह संगठन की कुंजी इस्तेमाल होती है",
+  "credentialChoice.orgRowInUse": "आपकी अपनी कुंजी की जगह इस्तेमाल होती है",
+  "credentialChoice.orgRowMineInUse": "इसकी जगह आपकी अपनी कुंजी इस्तेमाल होती है",
+  "credentialChoice.secretsOrgsInUse":
+    "आपकी पर्सनल कुंजी सेव है, लेकिन इसकी जगह वर्कस्पेस वैल्यू इस्तेमाल होती है।",
+  "credentialChoice.switchFailed": "कुंजी नहीं बदली जा सकी",
   "secrets.testing": "परीक्षण हो रहा है…",
   "secrets.cannotCheckAlone": "इस कुंजी की अकेले जाँच नहीं की जा सकती",
   "selection.attached": "चयन के {{formattedCount}} अक्षर अटैच हैं",
@@ -3209,6 +3217,8 @@ const messages: ToolkitAgentChatTranslation = {
     "कनेक्टेड · {{space}}। संगठन के कनेक्शन की जगह इस्तेमाल होता है।",
   "settingsModel.builderPersonalOverOrgPlain":
     "कनेक्टेड। संगठन के कनेक्शन की जगह इस्तेमाल होता है।",
+  "settingsModel.builderOrgOverPersonal":
+    "कनेक्टेड। इसकी जगह संगठन का कनेक्शन इस्तेमाल होता है।",
   "settingsModel.builderUnknown": "Builder.io कनेक्शन की जाँच नहीं हो सकी।",
   "settingsModel.cancel": "रद्द करें",
   "settingsModel.change": "बदलें",
