@@ -1388,6 +1388,11 @@ export default {
       tooLarge:
         "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
       nothingPicked: "Selecione primeiro uma parte da página.",
+      liveMenu: {
+        selectForAgent: "Selecionar para o agente",
+        comment: "Comentar",
+        copyToDesign: "Copiar para o Design",
+      },
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
       refreshed: "{{name}} atualizado a partir do app",
@@ -1774,10 +1779,6 @@ export default {
       discard: "Descartar",
       textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
       askAgent: "Perguntar ao agente",
-      turnTitle: "Executar o Build das alterações antes de falar com o agente?",
-      turnDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      cancel: "Cancelar",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:

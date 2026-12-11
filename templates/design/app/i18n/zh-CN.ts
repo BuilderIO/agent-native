@@ -1342,6 +1342,11 @@ export default {
       tooLarge:
         "此页面过大，无法捕获。请尝试 What's on screen 或 Pick a part。",
       nothingPicked: "请先选择页面的一部分。",
+      liveMenu: {
+        selectForAgent: "为智能体选择",
+        comment: "评论",
+        copyToDesign: "复制到设计",
+      },
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
       refreshed: "已从应用刷新 {{name}}",
@@ -1703,9 +1708,6 @@ export default {
       discard: "放弃",
       textFromData: "此文本来自数据。请让智能体来修改。",
       askAgent: "询问智能体",
-      turnTitle: "询问智能体之前先构建你的更改？",
-      turnDescription: "尚未进入应用代码的更改：{{count}} 项。",
-      cancel: "取消",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:

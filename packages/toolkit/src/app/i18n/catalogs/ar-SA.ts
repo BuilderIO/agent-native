@@ -35,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "تعذّر تحميل السياق.",
   "composer.contextLinkRequired": "أدخل رابطًا.",
   "composer.submitFailed": "تعذّر الإرسال. حاول مجددًا.",
+  "composer.buildingDesignChanges": "جارٍ إنشاء تغييرات التصميم",
+  "composer.cancelSend": "إلغاء",
   "composer.attachmentsRemainAfterSubmit":
     "تم إرسال الرسالة، لكن ما زالت هناك مرفقات. أزِلها قبل الإرسال مرة أخرى.",
   "composer.addContext": "إضافة سياق",

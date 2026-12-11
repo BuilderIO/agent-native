@@ -1543,6 +1543,11 @@ export default {
       tooLarge:
         "此頁面過大，無法擷取。請嘗試 What's on screen 或 Pick a part。",
       nothingPicked: "請先選取頁面的一部分。",
+      liveMenu: {
+        selectForAgent: "為智慧代理選取",
+        comment: "留言",
+        copyToDesign: "複製到設計",
+      },
       unreadable: "無法讀取頁面以進行擷取。",
       failed: "無法擷取到畫布。",
       refreshed: "已從應用程式重新整理 {{name}}",
@@ -1918,9 +1923,6 @@ export default {
       discard: "捨棄",
       textFromData: "此文字來自資料。請讓代理來修改。",
       askAgent: "詢問代理",
-      turnTitle: "詢問代理之前先建置你的變更？",
-      turnDescription: "尚未進入應用程式程式碼的變更：{{count}} 項。",
-      cancel: "取消",
     },
     signUpToSave: "註冊",
     signUpToSaveDescription: "登入即可儲存這個設計的可編輯副本。",

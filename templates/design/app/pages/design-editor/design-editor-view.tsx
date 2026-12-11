@@ -36,6 +36,7 @@ import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import type { LayersPanelNode } from "@/components/design/LayersPanel";
+import { LiveContextMenu } from "@/components/design/LiveContextMenu";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
 import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
@@ -167,8 +168,6 @@ export function useDesignEditorView(editor: {
   pendingChanges: PendingChangesState;
   switchTarget: EditorMode | null;
   setSwitchTarget: (next: EditorMode | null) => void;
-  turnResolver: ((go: boolean) => void) | null;
-  setTurnResolver: (next: ((go: boolean) => void) | null) => void;
   bootLoading: boolean;
 }) {
   const {
@@ -197,8 +196,6 @@ export function useDesignEditorView(editor: {
     pendingChanges,
     switchTarget,
     setSwitchTarget,
-    turnResolver,
-    setTurnResolver,
     bootLoading,
   } = editor;
   const {
@@ -938,10 +935,6 @@ export function useDesignEditorView(editor: {
     }
     handleModeChange(next);
   };
-  const answerTurn = (go: boolean) => {
-    turnResolver?.(go);
-    setTurnResolver(null);
-  };
   const leaveForSwitchTarget = () => {
     if (switchTarget) handleModeChange(switchTarget);
     setSwitchTarget(null);
@@ -1500,6 +1493,24 @@ export function useDesignEditorView(editor: {
         {mode === "interact" ? (
           <InteractPinBadges batch={interactBatch} />
         ) : null}
+        {interactCapture.liveMenu ? (
+          <LiveContextMenu
+            menu={interactCapture.liveMenu}
+            labels={{
+              selectForAgent: t(
+                "designEditor.interactCapture.liveMenu.selectForAgent",
+              ),
+              comment: t("designEditor.interactCapture.liveMenu.comment"),
+              copyToDesign: t(
+                "designEditor.interactCapture.liveMenu.copyToDesign",
+              ),
+            }}
+            onSelectForAgent={interactCapture.pickLiveMenu}
+            onComment={interactCapture.toggleComment}
+            onCopyToDesign={() => interactCapture.capture("page")}
+            onClose={interactCapture.closeLiveMenu}
+          />
+        ) : null}
         {mode === "interact" && interactCapture.pick ? (
           <>
             <InteractPickTag
@@ -1707,26 +1718,6 @@ export function useDesignEditorView(editor: {
             leaveForSwitchTarget();
           }}
           onBuilt={leaveForSwitchTarget}
-        />
-      ) : null}
-      {anStudioEnabled ? (
-        <PendingChangesSwitchDialog
-          beforeTurn
-          open={turnResolver !== null}
-          designId={id}
-          count={pendingChanges.changes.length}
-          onStay={() => answerTurn(false)}
-          onDiscard={() => {
-            if (!pendingChanges.dismissAll()) {
-              toast.add({
-                type: "error",
-                title: t("designEditor.build.cannotDismiss"),
-              });
-              return;
-            }
-            answerTurn(true);
-          }}
-          onBuilt={() => answerTurn(true)}
         />
       ) : null}
 
