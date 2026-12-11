@@ -569,14 +569,21 @@ export default function Index() {
       !firstPaintPrompt.text.trim() ||
       !quickActionsEnabled ||
       firstRunOwnsSurface ||
-      anStudioFlag.status !== "ready" ||
+      anStudioFlag.status === "loading" ||
       firstPaintSubmitRevisionRef.current === firstPaintPrompt.revision
     ) {
       return;
     }
-    const composer = composerRef.current;
-    if (!composer) return;
     firstPaintSubmitRevisionRef.current = firstPaintPrompt.revision;
+    if (anStudioFlag.status === "error") {
+      toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
+      return;
+    }
+    const composer = composerRef.current;
+    if (!composer) {
+      firstPaintSubmitRevisionRef.current = null;
+      return;
+    }
     if (
       homePromptTextRef.current !== null &&
       homePromptTextRef.current !== firstPaintPrompt.text
