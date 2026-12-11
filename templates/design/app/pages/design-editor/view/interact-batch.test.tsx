@@ -47,6 +47,7 @@ function pins(count: number): InteractPin[] {
     layerId: `layer-${index + 1}`,
     label: `Layer ${index + 1}`,
     selector: `#l${index + 1}`,
+    styles: {},
     text: { from: "Build", to: "Built" },
   }));
 }

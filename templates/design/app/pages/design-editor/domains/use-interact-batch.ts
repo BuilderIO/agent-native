@@ -116,6 +116,7 @@ export function useInteractBatch({
         layerId: current.activeLayerId,
         label,
         selector: current.selector,
+        styles: {},
       };
       const next = update(base);
       if (interactPinIsEmpty(next)) {
