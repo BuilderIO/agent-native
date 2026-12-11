@@ -191,13 +191,14 @@ describe("prepareRewindRecordingStart", () => {
     vi.useFakeTimers();
     try {
       const followUp = deferred();
+      const live = deferred();
       const hide = vi.fn(async () => {});
       const startPromise = prepareRewindRecordingStart({
         prepare: async () => "prepared",
         countdown: async () => {},
         cancelCountdown() {},
         activate: async (_prepared, captureLive) => {
-          await new Promise((resolve) => setTimeout(resolve, 2_000));
+          await live.promise;
           captureLive();
           await followUp.promise;
           return "started";
@@ -205,7 +206,9 @@ describe("prepareRewindRecordingStart", () => {
         preparing: { show: async () => {}, hide },
       });
 
-      await vi.advanceTimersByTimeAsync(2_000);
+      await vi.advanceTimersByTimeAsync(PREPARING_AFTER_COUNTDOWN_DELAY_MS);
+      live.resolve();
+      await vi.advanceTimersByTimeAsync(0);
       expect(hide).toHaveBeenCalledTimes(1);
       followUp.resolve();
       await expect(startPromise).resolves.toBe("started");

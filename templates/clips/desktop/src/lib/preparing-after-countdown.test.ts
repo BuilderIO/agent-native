@@ -35,7 +35,6 @@ describe("showPreparingAfterCountdown", () => {
     await vi.advanceTimersByTimeAsync(PREPARING_AFTER_COUNTDOWN_DELAY_MS);
     expect(options.show).toHaveBeenCalledTimes(1);
 
-    // A slow server, warm-up or begin keeps it up until the caller says live.
     await vi.advanceTimersByTimeAsync(8_000);
     expect(options.hide).not.toHaveBeenCalled();
     await preparing.done();
@@ -61,7 +60,6 @@ describe("showPreparingAfterCountdown", () => {
 
     countdown.resolve();
     await vi.advanceTimersByTimeAsync(PREPARING_AFTER_COUNTDOWN_DELAY_MS / 2);
-    // done() resolves without waiting for the rest of the delay.
     let finished = false;
     void preparing.done().then(() => {
       finished = true;
@@ -83,7 +81,6 @@ describe("showPreparingAfterCountdown", () => {
     await preparing.done();
     expect(options.show).toHaveBeenCalledTimes(1);
     expect(options.hide).toHaveBeenCalledTimes(1);
-    // A second done() (e.g. from an outer cleanup) does not hide twice.
     await preparing.done();
     expect(options.hide).toHaveBeenCalledTimes(1);
   });

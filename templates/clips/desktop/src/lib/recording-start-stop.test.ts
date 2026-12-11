@@ -19,11 +19,8 @@ describe("RecordingStartStopState", () => {
 
   it("finishes the normal stop with the resolved handle when Stop lands while begin is being acknowledged", () => {
     const state = new RecordingStartStopState();
-    // onCaptureStartAttempted: native begin / Rewind start has been sent.
     state.markCaptureMayBeLive();
-    // Stop arrives before the acknowledgement: it must not cancel the start.
     expect(state.requestStop()).toBe(false);
-    // The start resolves later: its handle goes through the normal stop.
     expect(state.outcomeForStarted(false)).toBe("finish-stop");
   });
 
@@ -69,9 +66,7 @@ describe("stopDuringStart (Stop event and record shortcut)", () => {
 describe("captureIdentityOnStartAttempt", () => {
   it("lets a Stop tagged with the recording id through while the start acknowledgement is pending", () => {
     const tagged = parseRecorderStopPayload({ recordingId: "rec-1" });
-    // Before: no identity yet (e.g. Rewind), so the tagged Stop was dropped.
     expect(recorderStopPayloadTargetsRecording(tagged, null)).toBe(false);
-    // onCaptureStartAttempted("rec-1") now sets the identity before the ack.
     const identity = captureIdentityOnStartAttempt(null, "rec-1");
     expect(recorderStopPayloadTargetsRecording(tagged, identity)).toBe(true);
     const state = new RecordingStartStopState();

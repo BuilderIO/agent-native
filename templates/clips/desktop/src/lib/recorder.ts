@@ -3256,8 +3256,6 @@ export function recorderWithCaptureSuspension(
       }
     })();
     stopPromise = attempt;
-    // Let a failed stop be retried: the wrapped handle decides whether a
-    // retry is possible (it replays the error once its stop was sent).
     attempt.catch(() => {
       if (stopPromise === attempt) stopPromise = null;
     });
@@ -3348,9 +3346,6 @@ function recorderWithRewindOriginLifecycle(
   return handle;
 }
 
-/** The "Preparing recording" overlay shown after the countdown until capture
- * is live. If it cannot be closed, a notification says the recording is
- * running and the screen closes when the recording stops. */
 function preparingOverlay(): PreparingOverlay {
   return {
     show: () => invoke("show_preparing"),
@@ -3376,7 +3371,6 @@ async function tryStartRewindFullscreenRecording(
   wantsAudio: boolean,
   audioCue: AudioCue,
 ): Promise<RecorderHandle | null> {
-  // Which capture session this start owns (see claimCaptureSession).
   let captureGeneration = 0;
   if (
     params.mode === "camera" ||
@@ -3538,18 +3532,12 @@ async function tryStartRewindFullscreenRecording(
         );
         const startPromise =
           invoke<RewindClipBackendStatus>("rewind_clip_start");
-        // Not raced against Stop: once the start is sent, Rewind may already
-        // be capturing. A Stop now lets the start finish and then stops and
-        // saves the take (see startRecording); only a failed or timed-out
-        // start cancels.
         await guardRecordingStart(startPromise);
         if (localOnly) {
           params.onCaptureStartRequested?.(null, preparedRecording.id || null);
         } else {
           params.onCaptureStartRequested?.(preparedRecording.id || null);
         }
-        // Capture is live: take Preparing down now, not after the timeline
-        // reset below.
         captureLive();
         console.log(
           `[rewind-latency] countdown completion to start acknowledgement ${Math.round(performance.now() - activationStarted)}ms`,
@@ -3597,7 +3585,6 @@ async function tryStartRewindFullscreenRecording(
 
   let stopped = false;
   let stopPromise: Promise<RecorderStopResult> | null = null;
-  // Set once the Rewind stop command has been sent (see stop()).
   let stopDispatched = false;
   let cancelPromise: Promise<void> | null = null;
   let discardPromise: Promise<RestartHandoff> | null = null;
@@ -3813,8 +3800,6 @@ async function tryStartRewindFullscreenRecording(
           await clearRecordingState();
         }
       })();
-      // A stop that failed before its Rewind command was sent left capture
-      // running: let a later stop() try again instead of replaying the error.
       const attempt = stopPromise;
       attempt.catch(() => {
         if (!stopDispatched && stopPromise === attempt) {
@@ -3929,7 +3914,6 @@ async function startNativeFullscreenRecording(
   audioCue: AudioCue,
 ): Promise<RecorderHandle> {
   console.log("[clips-recorder] using native macOS capture");
-  // Which capture session this start owns (see claimCaptureSession).
   let captureGeneration = 0;
   const localRecordingMode = params.localRecordingMode ?? "off";
   const localOnly = localRecordingMode !== "off";
@@ -4120,10 +4104,6 @@ async function startNativeFullscreenRecording(
     const clickStartedAt = Date.now();
     let beginStartedAt = 0;
     let beginInfo: NativeFullscreenStartInfo;
-    // Everything from here until capture is live sits inside one try/finally,
-    // so Preparing can show for any slow step after the countdown (server
-    // create, start cue, warm-up, native begin) and is hidden on every exit,
-    // including a cancellation between preparation and begin.
     const preparing = showPreparingAfterCountdown(
       countdownPromise,
       preparingOverlay(),
@@ -4217,7 +4197,6 @@ async function startNativeFullscreenRecording(
           throw err;
         }
         id = createRes.id;
-        // createServerRecording already maps a missing uploadMode to "buffered".
         uploadMode = createRes.uploadMode;
       }
 
@@ -4247,19 +4226,17 @@ async function startNativeFullscreenRecording(
               : undefined,
         },
       );
-      // Not raced against Stop: once begin is sent, capture may be live. A Stop
-      // now lets begin finish and then stops and saves the take (see
-      // startRecording); only a failed or timed-out begin cancels.
-      beginInfo = await guardRecordingStart(beginPromise);
-      // Report capture as started in the same tick begin succeeds: a stop that
-      // lands while Preparing is still closing must keep the take, not be
-      // treated as a startup cancellation.
+      beginInfo = await guardRecordingStart(
+        beginPromise,
+        params.maxDurationMs !== undefined && params.signal
+          ? { signal: params.signal }
+          : {},
+      );
       params.onCaptureStartRequested?.(
         localOnly ? null : id || null,
         id || null,
       );
     } finally {
-      // Never blocks the start: done() logs and retries a failed hide itself.
       void preparing.done();
     }
     console.log(
@@ -4273,9 +4250,6 @@ async function startNativeFullscreenRecording(
           err,
         );
       });
-    // No startup-abort check past this point: capture is live and the app was
-    // told so. A Stop that lands now must keep the take; the caller stops the
-    // returned handle instead of this path cancelling native capture.
     startedAt = beginInfo.startedAtMs;
     nativeStartUncertaintyMs = beginInfo.startUncertaintyMs;
     emit("clips:toolbar-enabled", true).catch(() => {});
@@ -4359,7 +4333,6 @@ async function startNativeFullscreenRecording(
 
   let stopped = false;
   let stopPromise: Promise<RecorderStopResult> | null = null;
-  // Set once the native stop command has been sent (see stop()).
   let stopDispatched = false;
   let cancelPromise: Promise<void> | null = null;
   let discardPromise: Promise<RestartHandoff> | null = null;
@@ -4570,10 +4543,6 @@ async function startNativeFullscreenRecording(
             ),
           );
         }
-        // The live-session machinery (timer, segment rotator, pause queue,
-        // state listeners) is torn down only once the stop command is sent:
-        // a stop that fails before that leaves capture running, and a retry
-        // needs it intact.
         const teardownLiveSession = () => {
           clearSegmentRotator();
           pauseQueue?.dispose();
@@ -4758,8 +4727,6 @@ async function startNativeFullscreenRecording(
           await clearRecordingState();
         }
       })();
-      // A stop that failed before its native command was sent left capture
-      // running: let a later stop() try again instead of replaying the error.
       const attempt = stopPromise;
       attempt.catch(() => {
         if (!stopDispatched && stopPromise === attempt) {
@@ -4991,22 +4958,9 @@ function bubbleSizeRatioForName(size: string | null | undefined): number {
   return size === "medium" ? 0.24 : 0.18;
 }
 
-/**
- * A start abandoned after its native begin / Rewind start was sent finishes in
- * the background and its take is then stopped and saved. The native and
- * Rewind stop commands finalize whatever session is active, not a specific
- * recording, so a new start must wait until that take's stop command has been
- * sent, or the late stop could end the new recording instead.
- */
 let abandonedCaptureSettling: Promise<void> | null = null;
 const captureStopListeners = new Set<() => void>();
 
-/**
- * Fences the shared native / Rewind capture session. Each start claims a new
- * generation the moment it sends its begin / Rewind start command; a stop
- * whose start has since been superseded is refused, so a late stop from an
- * abandoned start can never end a newer recording.
- */
 let captureSessionGeneration = 0;
 
 function claimCaptureSession(): number {
@@ -5021,9 +4975,6 @@ export class CaptureSessionSupersededError extends Error {
   }
 }
 
-/** Sends a native / Rewind stop command for the session `generation` owns,
- * and tells a waiting start that the active capture session is being
- * released. */
 function invokeCaptureStop<T>(
   command: string,
   args: Record<string, unknown>,
@@ -5063,12 +5014,8 @@ export class PreviousRecordingStillStoppingError extends Error {
   }
 }
 
-/** Set while an abandoned take's stop failed before it was sent: the next
- * start tries that stop again (once per start) before giving up. */
 let retryAbandonedStop: (() => Promise<void>) | null = null;
 
-/** Resolves once `stop` has sent its native / Rewind stop command; rejects
- * with PreviousRecordingStillStoppingError when it fails before that. */
 async function untilStopSent(
   stopSent: { promise: Promise<void> },
   stop: Promise<unknown>,
@@ -5089,12 +5036,6 @@ async function untilStopSent(
   ]);
 }
 
-/**
- * The one retry path for a native / Rewind stop that failed before its stop
- * command was sent (capture is still running): new starts are blocked, and
- * the next start retries that stop once before giving up. Used for an
- * abandoned start's late stop and for an ordinary stop alike.
- */
 function blockStartsUntilStopSent(
   stopTake: () => Promise<unknown>,
 ): Promise<void> {
@@ -5124,19 +5065,15 @@ function releaseStartBlock(blocked: Promise<void> | null): void {
   }
 }
 
-/** For a native / Rewind recording: if its stop fails before the stop command
- * is sent, block new starts until a retry sends it (see above). */
 function withStopRetryBarrier(handle: RecorderHandle): RecorderHandle {
   const stop = handle.stop.bind(handle);
   let block: Promise<void> | null = null;
   handle.stop = async () => {
     const sent = nextCaptureStopSent();
     let dispatched = false;
-    // Read through a function: the listener below sets `dispatched`.
     const wasDispatched = () => dispatched;
     void sent.promise.then(() => {
       dispatched = true;
-      // Stopped directly after all: lift the block this handle set.
       releaseStartBlock(block);
     });
     try {
@@ -5173,14 +5110,10 @@ async function waitForAbandonedCapture(signal?: AbortSignal): Promise<void> {
       const retry = retryAbandonedStop;
       if (!retry) throw err;
       console.warn("[clips-recorder] retrying the abandoned take's stop");
-      // Throws PreviousRecordingStillStoppingError again if it still fails.
       await retry();
       return;
     }
     if (!(err instanceof RecordingStartTimeoutError)) throw err;
-    // Never start over a take that has not been stopped: a new begin could
-    // replace that native session before it is saved. Fail visibly instead;
-    // a later retry starts once the old stop has been sent.
     console.error(
       "[clips-recorder] abandoned start's take is still not stopped; refusing to start",
     );
@@ -5211,14 +5144,7 @@ export async function startRecording(
     promise: Promise<RecorderStopResult>;
   } | null = null;
   const boundedTake = params.maxDurationMs !== undefined;
-  // "starting": nothing is captured yet, so a Stop cancels the startup.
-  // "capturing": the native begin / Rewind start command has been sent, so
-  // capture may already be live even before it is acknowledged. From then on
-  // a Stop never cancels capture here: the start is left to finish and the
-  // late-resolving handle is stopped and saved (onLateResolve). A start that
-  // then fails cleans up on its own failure path.
   let startupState: "starting" | "capturing" = "starting";
-  // Read through a function: callbacks change startupState.
   const captureMayBeLive = () => startupState === "capturing";
   let lateStop: Promise<unknown> | null = null;
   let lateHandle: RecorderHandle | null = null;
@@ -5228,10 +5154,6 @@ export async function startRecording(
       void emit("clips:countdown-cancel", {
         attemptId: countdownAttemptId,
       }).catch(() => {});
-      // Hold the next start until this take's stop command is sent, or the
-      // start itself failed (nothing to stop). If the stop fails before it
-      // was sent, the session may still be running: the barrier stays closed
-      // and the next start retries this stop (see waitForAbandonedCapture).
       const stopSent = nextCaptureStopSent();
       const settling: Promise<void> = startPromise
         .then(
@@ -5253,7 +5175,6 @@ export async function startRecording(
             err,
           );
           const handle = lateHandle;
-          // Without a handle there is nothing to retry: starts stay blocked.
           if (handle) void blockStartsUntilStopSent(() => handle.stop());
         },
       );

@@ -4571,14 +4571,13 @@ export function App({
             options?.onCaptureIdentity?.(captureIdentity);
           },
           onRecordingIdChosen: options?.onRecordingIdChosen,
-          // Native begin / Rewind start was sent: capture may already be live,
-          // so a Stop from here on finishes the take instead of cancelling.
           onCaptureStartAttempted: (recordingId) => {
-            startStop.markCaptureMayBeLive();
             sessionCaptureIdentityRef.current = captureIdentityOnStartAttempt(
               sessionCaptureIdentityRef.current,
               recordingId,
             );
+            if (options?.signal) return;
+            startStop.markCaptureMayBeLive();
             if (recordingStartAttemptRef.current === attempt) {
               captureStartedDuringStartRef.current = true;
             }
@@ -4632,7 +4631,6 @@ export function App({
         await boundedCleanup(started.cancel());
         attempt.ensureActive();
       }
-      // Capture already began: an abandoned start stops and keeps the take.
       if (startedOutcome === "finish-stop") {
         if (options?.signal) {
           await discardAgentTakeRef.current(started);
@@ -4871,8 +4869,6 @@ export function App({
 
   recordShortcutHandlerRef.current = () => {
     if (recordingStartAttemptRef.current || restartInFlightRef.current) {
-      // Same decision as the Stop event: once capture may be live, the start
-      // finishes and its take goes through the normal stop / finalize flow.
       stopDuringStart(
         recordingStartAttemptRef.current ? recordingStartStopRef.current : null,
         () => {
