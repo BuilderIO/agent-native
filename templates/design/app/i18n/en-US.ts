@@ -2899,6 +2899,8 @@ export default {
     openingDesign: "Opening design...",
     skipToEditor: "Skip to editor",
     failedToCreateDesign: "Failed to create design",
+    anStudioFlagUnavailable:
+      "Could not load design settings. Try again in a moment.",
     describeBuild: "Describe what you want to build...",
     selected: "{{count}} selected",
     clearVisibleSelection: "Clear visible selection",

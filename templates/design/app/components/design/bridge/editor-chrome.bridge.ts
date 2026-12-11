@@ -1560,7 +1560,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         (provenance.method === "debug-stack" ||
           provenance.ownerMethod === "debug-stack")
       ) {
-        pending.push(remapReactElementProvenance(element, provenance));
+        pending.push(
+          remapReactElementProvenance(element, provenance).catch(
+            function (error) {
+              console.warn("[design:bridge] React source remap failed", error);
+              return null;
+            },
+          ),
+        );
       }
     });
     if (pending.length === 0) return;
@@ -6252,31 +6259,36 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (framework.method === "debug-stack" ||
         framework.ownerMethod === "debug-stack")
     ) {
-      void remapReactElementProvenance(el, framework).then(function (mapped) {
-        if (
-          !mapped ||
-          el.isConnected === false ||
-          selectedEl !== el ||
-          selectionGeneration !== selectionGenerationAtPost
-        ) {
-          return;
-        }
-        var remapped = getElementInfo(el) as Record<string, unknown>;
-        remapped.effectCandidates = payload.effectCandidates;
-        if (payload.effectCandidatesTruncated) {
-          remapped.effectCandidatesTruncated = true;
-        }
-        (window.parent as Window).postMessage(
-          {
-            type: "element-select",
-            payload: remapped,
-            selectionGeneration: pointerGeneration,
-            hostEcho: hostEcho === true || undefined,
-          },
-          "*",
-        );
-        remapReactDocumentProvenance();
-      });
+      void remapReactElementProvenance(el, framework)
+        .catch(function (error) {
+          console.warn("[design:bridge] React source remap failed", error);
+          return null;
+        })
+        .then(function (mapped) {
+          if (
+            !mapped ||
+            el.isConnected === false ||
+            selectedEl !== el ||
+            selectionGeneration !== selectionGenerationAtPost
+          ) {
+            return;
+          }
+          var remapped = getElementInfo(el) as Record<string, unknown>;
+          remapped.effectCandidates = payload.effectCandidates;
+          if (payload.effectCandidatesTruncated) {
+            remapped.effectCandidatesTruncated = true;
+          }
+          (window.parent as Window).postMessage(
+            {
+              type: "element-select",
+              payload: remapped,
+              selectionGeneration: pointerGeneration,
+              hostEcho: hostEcho === true || undefined,
+            },
+            "*",
+          );
+          remapReactDocumentProvenance();
+        });
     }
   }
 

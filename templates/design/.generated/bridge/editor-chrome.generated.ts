@@ -2548,8 +2548,8 @@ export const editorChromeBridgeScript: string = `"use strict";
   function unavailableProvenanceValue() {
     return null;
   }
-  function sourceMapRequestFailure(_error) {
-    return unavailableProvenanceValue();
+  function isSourceMap(value) {
+    return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
   function sourceMapUrlForFrame(servedUrl) {
     if (!servedUrl) return null;
@@ -2563,14 +2563,28 @@ export const editorChromeBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var SOURCE_MAP_FETCH_TIMEOUT_MS = 1e4;
   function loadProvenanceSourceMap(servedUrl) {
-    var mapUrl = sourceMapUrlForFrame(servedUrl);
+    const mapUrl = sourceMapUrlForFrame(servedUrl);
     if (!mapUrl) return Promise.resolve(null);
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
-    var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-      return response.ok ? response.json() : null;
-    }).catch(sourceMapRequestFailure);
+    var request = fetch(mapUrl, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS)
+    }).then(function(response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
+      if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
+      if (sourceMapPromiseCache?.get(mapUrl) === request) {
+        sourceMapPromiseCache.delete(mapUrl);
+      }
+    });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
   }
@@ -2649,10 +2663,19 @@ export const editorChromeBridgeScript: string = `"use strict";
     var leafLocation = fiberDebugLocation(leafFiber);
     var componentFiber = enclosingComponentFiber(leafFiber);
     var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-    return Promise.all([
+    return Promise.allSettled([
       provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
       provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-    ]).then(function([mappedLeaf, mappedOwner]) {
+    ]).then(function([leaf, owner]) {
+      if (leaf.status === "rejected") throw leaf.reason;
+      if (owner.status === "rejected") {
+        console.warn(
+          "[design:bridge] React owner source remap failed",
+          owner.reason
+        );
+      }
+      const mappedLeaf = leaf.value;
+      const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
       if (!mappedLeaf && !mappedOwner) return null;
       var next = { ...provenance };
       if (mappedLeaf) {
@@ -4679,7 +4702,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       elements.forEach(function(element) {
         var provenance = frameworkDebugProvenance(element);
         if (provenance.framework === "react" && (provenance.method === "debug-stack" || provenance.ownerMethod === "debug-stack")) {
-          pending.push(remapReactElementProvenance(element, provenance));
+          pending.push(
+            remapReactElementProvenance(element, provenance).catch(
+              function(error) {
+                console.warn("[design:bridge] React source remap failed", error);
+                return null;
+              }
+            )
+          );
         }
       });
       if (pending.length === 0) return;
@@ -8116,7 +8146,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       window.parent.postMessage(message, "*");
       var framework = frameworkDebugProvenance(el);
       if (framework.framework === "react" && (framework.method === "debug-stack" || framework.ownerMethod === "debug-stack")) {
-        void remapReactElementProvenance(el, framework).then(function(mapped) {
+        void remapReactElementProvenance(el, framework).catch(function(error) {
+          console.warn("[design:bridge] React source remap failed", error);
+          return null;
+        }).then(function(mapped) {
           if (!mapped || el.isConnected === false || selectedEl !== el || selectionGeneration !== selectionGenerationAtPost) {
             return;
           }

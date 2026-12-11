@@ -837,12 +837,15 @@ export const interactCaptureBridgeScript: string = `"use strict";
     reactDebugProvenanceCache?.set(el, provenance);
     return provenance;
   }
+  function forgetReactDebugProvenance(el) {
+    reactDebugProvenanceCache?.delete(el);
+  }
   var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
   function unavailableProvenanceValue() {
     return null;
   }
-  function sourceMapRequestFailure(_error) {
-    return unavailableProvenanceValue();
+  function isSourceMap(value) {
+    return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
   function sourceMapUrlForFrame(servedUrl) {
     if (!servedUrl) return null;
@@ -856,14 +859,28 @@ export const interactCaptureBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var SOURCE_MAP_FETCH_TIMEOUT_MS = 1e4;
   function loadProvenanceSourceMap(servedUrl) {
-    var mapUrl = sourceMapUrlForFrame(servedUrl);
+    const mapUrl = sourceMapUrlForFrame(servedUrl);
     if (!mapUrl) return Promise.resolve(null);
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
-    var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-      return response.ok ? response.json() : null;
-    }).catch(sourceMapRequestFailure);
+    var request = fetch(mapUrl, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS)
+    }).then(function(response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
+      if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
+      if (sourceMapPromiseCache?.get(mapUrl) === request) {
+        sourceMapPromiseCache.delete(mapUrl);
+      }
+    });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
   }
@@ -942,10 +959,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var leafLocation = fiberDebugLocation(leafFiber);
     var componentFiber = enclosingComponentFiber(leafFiber);
     var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-    return Promise.all([
+    return Promise.allSettled([
       provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
       provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-    ]).then(function([mappedLeaf, mappedOwner]) {
+    ]).then(function([leaf, owner]) {
+      if (leaf.status === "rejected") throw leaf.reason;
+      if (owner.status === "rejected") {
+        console.warn(
+          "[design:bridge] React owner source remap failed",
+          owner.reason
+        );
+      }
+      const mappedLeaf = leaf.value;
+      const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
       if (!mappedLeaf && !mappedOwner) return null;
       var next = { ...provenance };
       if (mappedLeaf) {
@@ -2190,6 +2216,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function isBridgeOwned(el) {
       return isOverlay(el) || el === livePatchStyleElement;
     }
+    function positionalChildren(parent) {
+      return Array.from(parent.children).filter(function(child) {
+        return !isBridgeOwned(child);
+      });
+    }
     function pickTarget(event) {
       var target = event.target;
       if (!(target instanceof Element)) return null;
@@ -2537,9 +2568,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var parts = [];
       for (var node = el; node && node !== document.documentElement; node = node.parentElement) {
         var parent = node.parentElement;
-        var position = parent ? Array.from(parent.children).filter(function(sibling) {
-          return !isBridgeOwned(sibling);
-        }).indexOf(node) : 0;
+        var position = parent ? positionalChildren(parent).indexOf(node) : 0;
         parts.unshift(node.tagName.toLowerCase() + ":" + position);
       }
       return parts.join(">");
@@ -2642,11 +2671,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
           if (id in found2) repeated.add(id);
           else found2[id] = el;
         }
-        var children = el.children;
-        for (var index = 0; index < children.length; index += 1) {
-          var child = children[index];
+        positionalChildren(el).forEach(function(child, index) {
           visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
-        }
+        });
       }
       visit(document.body, structuralPath(document.body));
       repeated.forEach(function(id) {
@@ -2768,22 +2795,33 @@ export const interactCaptureBridgeScript: string = `"use strict";
         column: provenance.column ?? 0
       } : null;
     }
-    async function codeLocations(sources) {
+    async function codeLocations(sources, unavailable) {
       var found2 = {};
       var remaps = [];
       var settled = false;
+      var pending = /* @__PURE__ */ new Set();
       sources.forEach(function(el, nodeId) {
+        forgetReactDebugProvenance(el);
         var provenance = elementDebugProvenance(el);
         if (provenance.method !== "debug-stack") {
           var anchor = anchorOf(provenance);
           if (anchor) found2[nodeId] = { anchor };
           return;
         }
+        pending.add(nodeId);
         remaps.push(
-          remapReactElementProvenance(el, provenance).then(function(mapped) {
-            var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-            if (remapped && !settled) found2[nodeId] = { anchor: remapped };
-          })
+          remapReactElementProvenance(el, provenance).then(
+            function(mapped) {
+              pending.delete(nodeId);
+              var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
+              if (settled) scheduleLivePatchApply();
+              else if (remapped) found2[nodeId] = { anchor: remapped };
+            },
+            function() {
+              pending.delete(nodeId);
+              if (!settled) unavailable?.add(nodeId);
+            }
+          )
         );
       });
       await Promise.race([
@@ -2793,6 +2831,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
         })
       ]);
       settled = true;
+      pending.forEach(function(nodeId) {
+        unavailable?.add(nodeId);
+      });
       return found2;
     }
     function tokenRefs(declarations) {
@@ -3021,7 +3062,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
           }
         });
       });
-      var located = await codeLocations(sources);
+      var unavailable = /* @__PURE__ */ new Set();
+      var located = await codeLocations(
+        sources,
+        unavailable
+      );
       if (run !== livePatchRun) return;
       var matches = livePatches.map(function(patch, index) {
         return patch.nodeIds.flatMap(function(id, k) {
@@ -3058,7 +3103,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
       });
       drawLivePatchMarks();
       var results = livePatches.map(function(patch, index) {
-        return { id: patch.id, matched: matches[index].length };
+        var lookupFailed = patch.nodeIds.filter(function(_id, k) {
+          return unavailable.has(index + ":" + k);
+        }).length;
+        return lookupFailed ? {
+          id: patch.id,
+          matched: matches[index].length,
+          unavailable: lookupFailed
+        } : { id: patch.id, matched: matches[index].length };
       });
       var counts = JSON.stringify(results);
       if (counts !== livePatchCounts) {

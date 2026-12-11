@@ -150,7 +150,7 @@ import {
   subscribeToDesignHomeLibraryTab,
   writeHomeLibraryHasRecents,
 } from "../home-library-state";
-import { useAnStudioEnabled } from "../lib/an-studio";
+import { useAnStudioFlag } from "../lib/an-studio";
 
 type ProjectType = "prototype" | "other";
 interface Design {
@@ -245,7 +245,8 @@ export default function Index() {
   const composerRef = useRef<TiptapComposerHandle>(null);
   const focusComposer = useCallback(() => composerRef.current?.focus(), []);
   const submissionErrorRef = useRef(false);
-  const anStudioEnabled = useAnStudioEnabled();
+  const anStudioFlag = useAnStudioFlag();
+  const anStudioEnabled = anStudioFlag.value;
   const fullAppBuildingEnabled =
     useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
   const [newDesignHandoffPending, setNewDesignHandoffPending] = useState(false);
@@ -514,8 +515,10 @@ export default function Index() {
   );
   const { link: detectedFigmaLink, onComposerTextChange: detectFigmaLink } =
     useDetectedFigmaComposerLink();
+  const homePromptTextRef = useRef<string | null>(null);
   const handleHomePromptTextChange = useCallback(
     (text: string) => {
+      homePromptTextRef.current = text;
       detectFigmaLink(text);
       if (
         homeSuggestionPromptSourceRef.current &&
@@ -567,19 +570,38 @@ export default function Index() {
       !firstPaintPrompt.text.trim() ||
       !quickActionsEnabled ||
       firstRunOwnsSurface ||
+      anStudioFlag.status === "loading" ||
       firstPaintSubmitRevisionRef.current === firstPaintPrompt.revision
     ) {
       return;
     }
-    const composer = composerRef.current;
-    if (!composer) return;
     firstPaintSubmitRevisionRef.current = firstPaintPrompt.revision;
+    const composer = composerRef.current;
+    if (!composer) {
+      firstPaintSubmitRevisionRef.current = null;
+      return;
+    }
     submissionErrorRef.current = false;
     void (async () => {
       try {
         for (const file of firstPaintPrompt.files ?? []) {
           await composer.addAttachment(file);
         }
+      } catch {
+        toast.add({ type: "error", title: t("home.failedToCreateDesign") });
+        return;
+      }
+      if (anStudioFlag.status === "error") {
+        toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
+        return;
+      }
+      if (
+        homePromptTextRef.current !== null &&
+        homePromptTextRef.current !== firstPaintPrompt.text
+      ) {
+        return;
+      }
+      try {
         const accepted = await composer.submitWithText(firstPaintPrompt.text);
         if (!accepted && !submissionErrorRef.current) {
           toast.add({ type: "error", title: t("homeContext.notReady") });
@@ -599,6 +621,7 @@ export default function Index() {
     firstPaintPrompt?.text,
     firstPaintPrompt?.files,
     firstRunOwnsSurface,
+    anStudioFlag.status,
     quickActionsEnabled,
     t,
   ]);
@@ -728,7 +751,7 @@ export default function Index() {
       ]
     : [];
   const handleNewFile = () => {
-    void handleSkipToEditor().catch((error: unknown) => {
+    void startBlankDesign().catch((error: unknown) => {
       trace("persist", "skip-to-editor-failed", {
         message: error instanceof Error ? error.message : String(error),
       });
@@ -958,6 +981,10 @@ export default function Index() {
       options: PromptComposerSubmitOptions,
       pendingOptions?: { skipQuestions?: boolean; fromSkip?: boolean },
     ) => {
+      if (anStudioFlag.status !== "ready") {
+        anStudioFlag.refetch();
+        throw new Error(t("home.anStudioFlagUnavailable"));
+      }
       const promptSource = homeSuggestionPromptSourceRef.current
         ? "home_suggestion"
         : "composer";
@@ -1173,6 +1200,7 @@ export default function Index() {
     [
       createDesign,
       createFromTemplateMutation,
+      anStudioFlag.status,
       createFusionAppMutation,
       fullAppBuildingEnabled,
       handleGenerateDesignTitle,
@@ -1204,6 +1232,17 @@ export default function Index() {
 
   const handleSkipToEditor = useCallback(async () => {
     if (selectedTemplate && newDesignMode === "design") {
+      if (anStudioFlag.status !== "ready") {
+        if (anStudioFlag.status === "error") {
+          anStudioFlag.refetch();
+          toast.add({
+            type: "error",
+            title: t("home.anStudioFlagUnavailable"),
+          });
+          throw new Error(t("home.anStudioFlagUnavailable"));
+        }
+        return false;
+      }
       try {
         await requireAgentEngineConfiguredForDispatch();
       } catch {
@@ -1228,6 +1267,7 @@ export default function Index() {
     return false;
   }, [
     handleSubmitPrompt,
+    anStudioFlag,
     agentEngine.missing,
     homeContext.contextItems,
     newDesignMode,
@@ -1388,6 +1428,7 @@ export default function Index() {
                       ? t("templatesPage.useTemplate")
                       : t("promptDialog.goToCanvas")
                   }
+                  submissionDisabled={anStudioFlag.status === "loading"}
                   onSubmit={handleSubmitPrompt}
                   onSubmitError={() => {
                     submissionErrorRef.current = true;
