@@ -2083,9 +2083,8 @@ describe("createOrganization", () => {
       warn.mockRestore();
     });
 
-    it("warns and preserves the active org for an existing member", async () => {
+    it("warns without repointing the active org for an existing member", async () => {
       queueSelect([], [], [{ 1: 1 }]);
-      mockGetUserSetting.mockResolvedValue({ orgId: "org-existing" });
 
       const result = await createOrganization("Coach", "tim@example.com");
 

@@ -1114,8 +1114,8 @@ async function warnOnAdditionalOrganization(
       code: "org-additional-org-membership-unreadable",
       message:
         `Created an organization "${newOrgName}" (${newOrgId}) but could not read whether that account ` +
-        `already belonged to another organization. The active organization was not changed. Confirm the ` +
-        `account's memberships before continuing; if this came from a roster, identity, or user-list ` +
+        `already belonged to another organization. Confirm the account's memberships before continuing; ` +
+        `if this came from a roster, identity, or user-list ` +
         `migration, add the members to the EXISTING organization instead.`,
     });
     return null;
