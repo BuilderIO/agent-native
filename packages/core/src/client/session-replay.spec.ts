@@ -4416,7 +4416,7 @@ describe("session replay", () => {
       recordOptions = options;
       return vi.fn();
     });
-    const { startSessionReplay, flushSessionReplay } =
+    const { startSessionReplay, flushSessionReplay, stopSessionReplay } =
       await freshSessionReplay();
 
     await startSessionReplay({
@@ -4433,6 +4433,7 @@ describe("session replay", () => {
       "[session-replay] upload failed",
       expect.any(Error),
     );
+    recordOptions.emit({ type: 2, data: { href: "/later" } });
     await flushSessionReplay("retry");
     now.mockReturnValue(nowMs + 59_999);
     await flushSessionReplay("retry");
@@ -4442,6 +4443,7 @@ describe("session replay", () => {
     await flushSessionReplay("retry");
     await waitForAssertion(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     await tick();
+    recordOptions.emit({ type: 2, data: { href: "/later" } });
     await flushSessionReplay("retry");
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -4451,12 +4453,62 @@ describe("session replay", () => {
 
     now.mockReturnValue(nowMs + 120_000);
     await flushSessionReplay("retry");
-    await waitForAssertion(() => expect(fetchMock).toHaveBeenCalledTimes(3));
-    const [, lastInit] = fetchMock.mock.calls[
-      fetchMock.mock.calls.length - 1
-    ] as [string, RequestInit];
-    const lastBody = await parseReplayUpload(lastInit);
-    expect(lastBody.events[0].data.href).toBe("/transient");
+    await waitForAssertion(() => expect(fetchMock).toHaveBeenCalledTimes(4));
+    const requestBodies = await Promise.all(
+      fetchMock.mock.calls.map(([, init]) =>
+        parseReplayUpload(init as RequestInit),
+      ),
+    );
+    expect(requestBodies[2].events[0].data.href).toBe("/transient");
+    expect(requestBodies[3].events[0].data.href).toBe("/later");
+    await stopSessionReplay();
+  });
+
+  it("retries a stopped replay after a temporary server failure", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchMock } = installBrowser(
+        "https://app.agent-native.com/inbox",
+      );
+      fetchMock
+        .mockResolvedValueOnce(
+          new Response("service unavailable", {
+            status: 503,
+            headers: { "Retry-After": "60" },
+          }),
+        )
+        .mockResolvedValue(new Response("{}"));
+      let recordOptions: any;
+      recordMock.mockImplementation((options) => {
+        recordOptions = options;
+        return vi.fn();
+      });
+      const replay = await freshSessionReplay();
+      await replay.startSessionReplay({
+        publicKey: "anpk_test",
+        endpoint: "https://analytics.example.test/session-replay",
+        maxEventsPerBatch: 1,
+        flushIntervalMs: 100_000,
+      });
+
+      recordOptions.emit({ type: 3, data: { href: "/final" } });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      await replay.stopSessionReplay("manual");
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(59_999);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      const body = await parseReplayUpload(
+        fetchMock.mock.calls[1]?.[1] as RequestInit,
+      );
+      expect(body.events[0].data.href).toBe("/final");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it.each([401, 403, 404])(
