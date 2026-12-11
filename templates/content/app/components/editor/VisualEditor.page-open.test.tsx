@@ -3,10 +3,7 @@
 import { docToNfm, nfmToDoc, type PMDoc, type PMNode } from "@shared/nfm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type Editor, getSchema } from "@tiptap/core";
-import {
-  prosemirrorJSONToYXmlFragment,
-  yXmlFragmentToProsemirrorJSON,
-} from "@tiptap/y-tiptap";
+import { prosemirrorJSONToYXmlFragment } from "@tiptap/y-tiptap";
 import { act, type ComponentProps, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
@@ -767,9 +764,6 @@ describe("opening a page", () => {
         const text = (fragment.get(index) as Y.XmlElement).get(0) as Y.XmlText;
         text.insert(text.length, " Beta");
       }
-      const peerSaved = docToNfm(
-        yXmlFragmentToProsemirrorJSON(fragment) as PMDoc,
-      );
       act(() => {
         Y.applyUpdate(
           ydoc,
@@ -784,8 +778,13 @@ describe("opening a page", () => {
           `${index === 1 ? "New " : ""}${text}${peerParagraphs.includes(index) ? " Beta" : ""}`,
       );
       expect(opened.editor.state.doc.textContent).toBe(merged.join(""));
-      // Until this tab saves, the stored body is the other tab's save.
-      const saved = opened.onChange.mock.lastCall?.[0] ?? peerSaved;
+      // The save runs on a timer after settle(), so only this editor's own
+      // onChange payload can stand in for the saved body.
+      await vi.waitFor(() => {
+        const payload: string | undefined = opened.onChange.mock.lastCall?.[0];
+        for (const text of merged) expect(payload).toContain(text);
+      });
+      const saved: string = opened.onChange.mock.lastCall?.[0];
 
       const liveCopy = Y.encodeStateAsUpdate(ydoc);
       await act(async () => root.unmount());
@@ -800,8 +799,6 @@ describe("opening a page", () => {
         collabSynced: true,
       });
       expect(reopened.editor.state.doc.textContent).toBe(merged.join(""));
-      const stored = reopened.onChange.mock.lastCall?.[0] ?? saved;
-      for (const text of merged) expect(stored).toContain(text);
     },
   );
 
