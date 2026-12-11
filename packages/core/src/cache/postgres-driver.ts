@@ -2,6 +2,7 @@ import { getDbExec, type DbExec, type DbExecQuery } from "../db/client.js";
 import { ensureIndexExists, ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 import {
+  hasRecurringSweepHandler,
   registerRecurringSweepHandler,
   type RecurringSweepContext,
 } from "../jobs/sweep-hooks.js";
@@ -14,6 +15,7 @@ import type { CacheDriver } from "./types.js";
 export const POSTGRES_CACHE_MAX_VALUE_BYTES = 64 * 1024;
 
 const PURGE_BATCH_SIZE = 500;
+const CACHE_EXPIRY_SWEEP_ID = "framework-cache-expiry";
 const PURGE_SWEEP_FINALIZATION_MS = 1_000;
 
 /**
@@ -53,6 +55,11 @@ export const frameworkCacheStore = defineStore({
 export function createPostgresCacheDriver(
   options: { db?: () => DbExec } = {},
 ): CacheDriver {
+  if (!hasRecurringSweepHandler(CACHE_EXPIRY_SWEEP_ID)) {
+    registerRecurringSweepHandler(CACHE_EXPIRY_SWEEP_ID, async (context) => {
+      await purgeExpiredCacheEntries(context);
+    });
+  }
   const db = options.db ?? getDbExec;
   const execute = async (query: DbExecQuery) => {
     await frameworkCacheStore.ready();
@@ -143,7 +150,3 @@ export async function purgeExpiredCacheEntries(
   }
   return purged;
 }
-
-registerRecurringSweepHandler("framework-cache-expiry", async (context) => {
-  await purgeExpiredCacheEntries(context);
-});
