@@ -82,7 +82,10 @@ describe("hydratePriorThreadImages", () => {
       },
     ]);
     expect(result.contextNote).toBeUndefined();
-    expect(findProviderMock).toHaveBeenCalledWith(url);
+    expect(findProviderMock).toHaveBeenCalledWith(
+      url,
+      expect.any(AbortSignal),
+    );
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -123,7 +126,9 @@ describe("hydratePriorThreadImages", () => {
     expect(result.attachments.map((attachment) => attachment.name)).toEqual([
       "database-only.jpg",
     ]);
-    expect(findProviderMock.mock.calls).toEqual([[databaseOnlyUrl]]);
+    expect(findProviderMock.mock.calls.map(([url]) => url)).toEqual([
+      databaseOnlyUrl,
+    ]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -352,7 +357,10 @@ describe("hydratePriorThreadImages", () => {
       "not readable from configured upload storage",
     );
     expect(findProviderMock).toHaveBeenCalledTimes(1);
-    expect(findProviderMock).toHaveBeenCalledWith(deadlineUrl);
+    expect(findProviderMock).toHaveBeenCalledWith(
+      deadlineUrl,
+      expect.any(AbortSignal),
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -720,7 +728,9 @@ describe("hydratePriorThreadImages", () => {
     ]);
     expect(result.contextNote).toBeUndefined();
     expect(findProviderMock).toHaveBeenCalledTimes(6);
-    expect(findProviderMock).toHaveBeenCalledWith(repeatedUrl);
+    expect(findProviderMock.mock.calls.map(([url]) => url)).toContain(
+      repeatedUrl,
+    );
     expect(fetchMock).toHaveBeenCalledTimes(6);
   });
 
@@ -756,10 +766,10 @@ describe("hydratePriorThreadImages", () => {
       "fragment-new.jpg",
     ]);
     expect(result.contextNote).toBeUndefined();
-    expect(findProviderMock.mock.calls).toEqual([
-      [fragmentUrl],
-      [largeUrl],
-      [newestSmallUrl],
+    expect(findProviderMock.mock.calls.map(([url]) => url)).toEqual([
+      fragmentUrl,
+      largeUrl,
+      newestSmallUrl,
     ]);
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
@@ -792,7 +802,10 @@ describe("hydratePriorThreadImages", () => {
     ]);
     expect(result.contextNote).toBeUndefined();
     expect(findProviderMock).toHaveBeenCalledTimes(1);
-    expect(findProviderMock).toHaveBeenCalledWith(url);
+    expect(findProviderMock).toHaveBeenCalledWith(
+      url,
+      expect.any(AbortSignal),
+    );
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(budget.remainingCandidates).toBe(1);
     expect(budget.remainingBytes).toBe(0);
@@ -822,7 +835,10 @@ describe("hydratePriorThreadImages", () => {
     );
 
     expect(findProviderMock).toHaveBeenCalledTimes(1);
-    expect(findProviderMock).toHaveBeenCalledWith(urls[1]);
+    expect(findProviderMock).toHaveBeenCalledWith(
+      urls[1],
+      expect.any(AbortSignal),
+    );
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(result.attachments).toEqual([]);
     expect(result.contextNote).toContain(
@@ -860,7 +876,10 @@ describe("hydratePriorThreadImages", () => {
       { budget },
     );
 
-    expect(findProviderMock.mock.calls).toEqual([[urls[2]], [urls[1]]]);
+    expect(findProviderMock.mock.calls.map(([url]) => url)).toEqual([
+      urls[2],
+      urls[1],
+    ]);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(result.attachments.map((attachment) => attachment.name)).toEqual([
       "middle.jpg",
