@@ -486,6 +486,24 @@ describe("DashboardPanelChart", () => {
     expect(views.style.maxWidth).toBe("120px");
   });
 
+  it("ends a long pinned change value in an ellipsis", async () => {
+    await render(
+      <DashboardPanelChart
+        panel={panel("table", {
+          columns: [{ key: "change", format: "delta" }, { key: "views" }],
+        })}
+        rows={[{ change: 123456789.1, views: 30 }]}
+      />,
+    );
+    const text = [...container.querySelectorAll("tbody td span")].find(
+      (span) =>
+        span.childElementCount === 0 && span.textContent === "+123456789.1%",
+    );
+    expect(text?.className).toContain("truncate");
+    expect(text?.className).toContain("min-w-0");
+    expect(text?.parentElement?.className).toContain("max-w-full");
+  });
+
   it("keeps a focused cell clear of the pinned column", async () => {
     let measure = () => {};
     vi.stubGlobal(
@@ -510,7 +528,16 @@ describe("DashboardPanelChart", () => {
       pinned.getBoundingClientRect = () => ({ width: 180.4 }) as DOMRect;
     }
     await act(async () => measure());
-    expect(box?.style.scrollPaddingInlineStart).toBe("181px");
+    expect(box?.style.getPropertyValue("--table-pinned-width")).toBe("181px");
+    expect(box?.className).toContain("scroll-ps-(--table-pinned-width)");
+    expect(box?.className).toContain(
+      "has-[[data-table-pinned]_:focus]:scroll-ps-0",
+    );
+    expect(pinned?.hasAttribute("data-table-pinned")).toBe(true);
+    expect(
+      container.querySelector("tbody td")?.hasAttribute("data-table-pinned"),
+    ).toBe(true);
+    expect(container.querySelectorAll("[data-table-pinned]")).toHaveLength(2);
   });
 
   it("saves only a width the pinned column can show while a narrow box caps it", async () => {
@@ -528,11 +555,15 @@ describe("DashboardPanelChart", () => {
     if (!table || !pinned || !handle) throw new Error("table not rendered");
     pinned.getBoundingClientRect = () => ({ width: 171 }) as DOMRect;
     handle.setPointerCapture = () => {};
-    const drag = async (toX: number) => {
+    Object.defineProperty(table.parentElement, "clientWidth", {
+      configurable: true,
+      value: 342,
+    });
+    const drag = async (toX: number, upX = toX) => {
       for (const [type, clientX] of [
         ["pointerdown", 0],
         ["pointermove", toX],
-        ["pointerup", toX],
+        ["pointerup", upX],
       ] as const) {
         await act(async () => {
           handle.dispatchEvent(
@@ -547,6 +578,8 @@ describe("DashboardPanelChart", () => {
     expect(onColumnWidthChange).not.toHaveBeenCalled();
     await drag(-50);
     expect(onColumnWidthChange).toHaveBeenLastCalledWith("path", 121);
+    await drag(-6, 79);
+    expect(onColumnWidthChange).toHaveBeenCalledTimes(1);
 
     table.style.removeProperty("--table-pinned-max");
     await drag(200);

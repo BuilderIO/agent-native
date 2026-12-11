@@ -1932,11 +1932,11 @@ function renderDeltaCell(value: unknown): ReactNode {
   const critical = Math.abs(numeric) > 30;
   return (
     <span
-      className={`inline-flex items-center justify-end gap-1 ${colorClass}`}
+      className={`inline-flex max-w-full items-center justify-end gap-1 ${colorClass}`}
     >
-      {Arrow && <Arrow className="h-3.5 w-3.5" />}
-      <span>{text}</span>
-      {critical && <IconAlertTriangle className="h-3.5 w-3.5" />}
+      {Arrow && <Arrow className="h-3.5 w-3.5 shrink-0" />}
+      <span className="min-w-0 truncate">{text}</span>
+      {critical && <IconAlertTriangle className="h-3.5 w-3.5 shrink-0" />}
     </span>
   );
 }
@@ -2009,15 +2009,14 @@ function sizedColumnStyle(width: number | string | undefined) {
   return width ? { width, maxWidth: width } : undefined;
 }
 
-function pinnedColumnCap(handle: HTMLElement, liveWidth: number): number {
-  const header = handle.closest("th");
-  const table = header?.closest("table");
-  if (!header || !table) return Infinity;
+function pinnedColumnCap(handle: HTMLElement): number {
+  const table = handle.closest("table");
+  const boxWidth = table?.parentElement?.clientWidth;
+  if (!table || !boxWidth) return Infinity;
   if (!getComputedStyle(table).getPropertyValue(PINNED_COLUMN_MAX_VAR)) {
     return Infinity;
   }
-  const shown = Math.round(header.getBoundingClientRect().width);
-  return shown < liveWidth ? shown : Infinity;
+  return Math.round(boxWidth / 2);
 }
 
 export function TableRenderer({
@@ -2192,7 +2191,7 @@ export function TableRenderer({
     );
     const width =
       resize.key === pinnedKey
-        ? Math.min(dragged, pinnedColumnCap(event.currentTarget, resize.width))
+        ? Math.min(dragged, pinnedColumnCap(event.currentTarget))
         : dragged;
     if (width === resize.startWidth) return;
     if (personalResize) onColumnWidthChange(resize.key, width);
@@ -2208,6 +2207,7 @@ export function TableRenderer({
     const cell = (
       <th
         ref={col.key === pinnedKey ? setPinnedHeader : undefined}
+        data-table-pinned={col.key === pinnedKey || undefined}
         aria-sort={
           sort
             ? sort.direction === "asc"
@@ -2540,9 +2540,11 @@ export function TableRenderer({
   return (
     <div className="space-y-1">
       <div
-        className={`group/table @container relative isolate overflow-auto ${TABLE_SCROLL_MAX_HEIGHT_CLASS}`}
+        className={`group/table @container relative isolate overflow-auto scroll-ps-(--table-pinned-width) has-[[data-table-pinned]_:focus]:scroll-ps-0 ${TABLE_SCROLL_MAX_HEIGHT_CLASS}`}
         style={
-          pinnedWidth ? { scrollPaddingInlineStart: pinnedWidth } : undefined
+          pinnedWidth
+            ? ({ "--table-pinned-width": `${pinnedWidth}px` } as CSSProperties)
+            : undefined
         }
         onScroll={({ currentTarget }) =>
           currentTarget.toggleAttribute(
@@ -2657,6 +2659,7 @@ export function TableRenderer({
                         key={col.key}
                         className={bodyCellClass(col)}
                         style={bodyCellStyle(col)}
+                        data-table-pinned={col.key === pinnedKey || undefined}
                       >
                         {safeHref ? (
                           <a
@@ -2711,6 +2714,7 @@ export function TableRenderer({
                         numeric && "text-right tabular-nums",
                       )}
                       style={bodyCellStyle(col)}
+                      data-table-pinned={col.key === pinnedKey || undefined}
                       title={
                         numeric && col.key === pinnedKey ? formatted : undefined
                       }
