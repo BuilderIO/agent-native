@@ -717,6 +717,9 @@ describe("localizeKnownChatErrorText", () => {
       "provider detail",
       "invalid_attachment",
     );
+    expect(normalized.message).toContain(
+      "publicly accessible and hasn't expired",
+    );
 
     expect(
       localizeKnownChatErrorText(normalized.message, (key, options) =>
