@@ -45,6 +45,7 @@ function createArgs(
     id: "design-1",
     previousRunTabId: null,
     retryInFlightRef: { current: false },
+    shouldContinueRetry: () => true,
     trackActiveRun: vi.fn(),
     setGenerationChatTabId: vi.fn(),
     setGenerationIssue: vi.fn(),
@@ -155,6 +156,33 @@ describe("runStartRetryGeneration auto retry", () => {
     expect(args.trackActiveRun).not.toHaveBeenCalled();
     expect(mocks.patchPendingGeneration).not.toHaveBeenCalled();
     expect(args.setRetryablePrompt).not.toHaveBeenCalled();
+  });
+
+  it("does not resume an auto-retry after intake questions appear during the status lookup", async () => {
+    let finishRead: (value: {
+      ok: true;
+      status: string;
+      active: boolean;
+    }) => void = () => {};
+    let questionsVisible = false;
+    mocks.readAgentRunStatus.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishRead = resolve;
+      }),
+    );
+    const args = createArgs({
+      previousRunTabId: "question-tab",
+      shouldContinueRetry: () => !questionsVisible,
+    });
+
+    const retry = runStartRetryGeneration(args, promptState, 2, "auto");
+    questionsVisible = true;
+    finishRead({ ok: true, status: "idle", active: false });
+    await retry;
+
+    expect(args.agentSubmit).not.toHaveBeenCalled();
+    expect(mocks.patchPendingGeneration).not.toHaveBeenCalled();
+    expect(args.setHasPendingGeneration).not.toHaveBeenCalled();
   });
 
   it("does not submit when the server will not reveal the previous thread", async () => {

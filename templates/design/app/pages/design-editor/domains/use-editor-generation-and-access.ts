@@ -1867,6 +1867,7 @@ export function useEditorGenerationAndAccess({
           id,
           previousRunTabId: generationChatTabId,
           retryInFlightRef,
+          shouldContinueRetry: () => !pendingQuestionsVisibleRef.current,
           trackActiveRun: trackAgentGeneration,
           setGenerationChatTabId,
           setGenerationIssue,

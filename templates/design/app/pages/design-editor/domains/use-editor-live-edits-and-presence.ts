@@ -821,16 +821,21 @@ export function useEditorLiveEditsAndPresence({
     setFollowingEmail(null);
     stopFollowing();
   }, [stopFollowing]);
+  const hostOwnsChat = hostChat !== null;
   useEffect(() => {
+    if (hostOwnsChat) {
+      setActiveLeftPanel((current) => (current === "agent" ? "file" : current));
+      return;
+    }
     if (
       !shouldAutoOpenGenerationAgentPanel({
         initialGenerationChromeLimited,
-        hostOwnsChat: hostChat !== null,
+        hostOwnsChat,
       })
     )
       return;
     setActiveLeftPanel("agent");
-  }, [hostChat, initialGenerationChromeLimited]);
+  }, [hostOwnsChat, initialGenerationChromeLimited, setActiveLeftPanel]);
   const durableLockedLayerCount = useMemo(
     () =>
       saveTemplateOpen

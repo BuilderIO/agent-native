@@ -264,6 +264,7 @@ describe("runResumePendingGeneration", () => {
       clearAutoRetryTimer: vi.fn(),
       previousRunTabId: null,
       retryInFlightRef: { current: false },
+      shouldContinueRetry: () => true,
       trackActiveRun: vi.fn(),
       setRetryablePrompt: vi.fn(),
     };
@@ -293,6 +294,7 @@ describe("runResumePendingGeneration", () => {
       clearAutoRetryTimer: vi.fn(),
       previousRunTabId: null,
       retryInFlightRef: { current: false },
+      shouldContinueRetry: () => true,
       trackActiveRun: vi.fn(),
       setRetryablePrompt: vi.fn(),
     };
@@ -347,6 +349,7 @@ describe("runResumePendingGeneration", () => {
       clearAutoRetryTimer: vi.fn(),
       previousRunTabId: null,
       retryInFlightRef: { current: false },
+      shouldContinueRetry: () => true,
       trackActiveRun: vi.fn(),
       setRetryablePrompt: vi.fn(),
     };
