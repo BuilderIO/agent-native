@@ -32,6 +32,8 @@ export {
   A2AMissingJsonRpcResponseError,
   A2ANoJsonRpcInterfaceError,
   A2AProtocolError,
+  A2ATaskTerminalError,
+  A2ATaskTimeoutError,
   assertCredentialedA2AUrl,
   callAction,
   callAgent,
