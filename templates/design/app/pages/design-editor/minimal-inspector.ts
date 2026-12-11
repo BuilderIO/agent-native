@@ -60,11 +60,6 @@ export function isRightInspectorVisible({
   );
 }
 
-/**
- * Canvas width the right inspector reserves. Minimal UI shows the inspector
- * only while something is selected: reserving its width would refit the screen
- * narrower the moment something is selected.
- */
 export function rightInspectorCanvasInset({
   visible,
   width,

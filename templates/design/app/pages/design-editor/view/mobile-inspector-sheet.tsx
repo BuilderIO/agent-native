@@ -15,7 +15,6 @@ import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorHistory } from "../domains/use-editor-history";
 import type { EditorLiveEditsAndPresence } from "../domains/use-editor-live-edits-and-presence";
 
-/** The inspector on a phone, where the docked rail is hidden. */
 export function renderMobileInspectorSheet({
   editorCore,
   editorHistory,

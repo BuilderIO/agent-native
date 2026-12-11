@@ -990,9 +990,6 @@ export function useDesignEditorView(editor: {
     selectedLayerIds,
     selectedScreenGeometry,
   });
-  // Below md the docked inspector panel is display:none and the Sheet below
-  // carries it, so the panel must neither inset the canvas nor displace the
-  // toolbar.
   const rightSidebarVisible = isRightInspectorVisible({
     hostOwnsChrome,
     isMobileViewport,
@@ -1002,8 +999,6 @@ export function useDesignEditorView(editor: {
     minimalUi,
     minimalInspectorHasSelection,
   });
-  // The canvas keeps its width under the minimal-UI inspector (see
-  // rightInspectorCanvasInset), but the toolbar and hints must clear it.
   const dockedInspectorInset = rightSidebarVisible ? rightSidebarWidth : 0;
   const chromeInsetLeft = leftSidebarVisible ? leftContentWidth : 0;
   const toolHintTool = resolveDesignToolHintTool({

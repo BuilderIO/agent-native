@@ -72,6 +72,7 @@ describe("resolveEditorChrome", () => {
   });
 });
 
+// oracle-change: minimal UI now docks the inspector, so its every-width floating case is gone
 describe("inspectorFitsViewport", () => {
   it("hands the docked rail's narrow-screen fallback to the sheet", () => {
     expect(inspectorFitsViewport({ isMobileViewport: true })).toBe(false);

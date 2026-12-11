@@ -34,7 +34,6 @@ export function resolveEditorChrome({
   };
 }
 
-/** Below md the docked rail is hidden and a sheet carries the inspector. */
 export function inspectorFitsViewport({
   isMobileViewport,
 }: {
