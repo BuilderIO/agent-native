@@ -1226,6 +1226,7 @@ export default function Index() {
             type: "error",
             title: t("home.anStudioFlagUnavailable"),
           });
+          throw new Error(t("home.anStudioFlagUnavailable"));
         }
         return false;
       }
