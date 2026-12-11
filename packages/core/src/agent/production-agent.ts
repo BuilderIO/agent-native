@@ -27,7 +27,7 @@ import {
   setResponseStatus,
   getMethod,
 } from "h3";
-import type { EventHandler as H3EventHandler } from "h3";
+import type { H3Event, EventHandler as H3EventHandler } from "h3";
 
 import { parseA2AAgentActivityPart } from "../a2a/activity.js";
 import "../authorization/check-action.js";
@@ -2351,14 +2351,14 @@ export interface ProductionAgentOptions {
     internalContinuation: boolean;
   }) => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>;
   systemPrompt: string | ((event: any) => string | Promise<string>);
-  apiKey?: string;
+  apiKey?: string | undefined;
   engine?:
     | AgentEngine
     | string
     | { name: string; config: Record<string, unknown> };
-  model?: string;
-  appId?: string;
-  hostedHarnessConfig?: AgentNativeHarnessSetting;
+  model?: string | undefined;
+  appId?: string | undefined;
+  hostedHarnessConfig?: AgentNativeHarnessSetting | undefined;
   reasoningEffort?: ReasoningEffort;
   providerOptions?: EngineMessage extends never ? never : any;
   onRunComplete?: (
@@ -2399,28 +2399,30 @@ export interface ProductionAgentOptions {
     retryContext: RefusedTurnRetryContext;
     failure: { code: string; message: string };
   }) => Promise<void>;
-  prepareRequest?: (details: {
-    event: any;
-    ownerEmail: string | null;
-    message: string;
-    displayMessage?: string;
-    attachments: AgentChatAttachment[];
-    structuredHistory?: AgentChatStructuredMessage[];
-    references: AgentChatReference[];
-    threadId?: string;
-    requestContext: string;
-    contextPrefetchDeadlineAt: number;
-    internalContinuation?: boolean;
-    dispatchToBackground: boolean;
-    isBackgroundWorker?: boolean;
-    mode: AgentExecutionMode;
-  }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>;
+  prepareRequest?:
+    | undefined
+    | ((details: {
+        event: unknown;
+        ownerEmail: string | null;
+        message: string;
+        displayMessage?: string;
+        attachments: AgentChatAttachment[];
+        structuredHistory?: AgentChatStructuredMessage[];
+        references: AgentChatReference[];
+        threadId?: string;
+        requestContext: string;
+        contextPrefetchDeadlineAt: number;
+        internalContinuation?: boolean;
+        dispatchToBackground: boolean;
+        isBackgroundWorker?: boolean;
+        mode: AgentExecutionMode;
+      }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>);
   resolveActionSurface?: (
     details: AgentActionSurfaceDetails,
   ) => AgentActionSurfaceResolution | Promise<AgentActionSurfaceResolution>;
-  runSoftTimeoutMs?: number;
-  runNoProgressTimeoutMs?: number;
-  durableBackgroundRuns?: boolean;
+  runSoftTimeoutMs?: number | undefined;
+  runNoProgressTimeoutMs?: number | undefined;
+  durableBackgroundRuns?: boolean | undefined;
   onRunStart?: (
     send: (event: AgentChatEvent) => void,
     threadId: string,
@@ -2437,8 +2439,10 @@ export interface ProductionAgentOptions {
     model: string,
     reasoningEffort: ReasoningEffort | undefined,
   ) => void;
-  resolveOwnerEmail?: (event: any) => string | Promise<string>;
-  finalResponseGuard?: AgentLoopFinalResponseGuard;
+  resolveOwnerEmail?:
+    | ((event: H3Event) => string | Promise<string>)
+    | undefined;
+  finalResponseGuard?: AgentLoopFinalResponseGuard | undefined;
   skipFilesContext?: boolean;
   jevContextCompact?: boolean;
   /**
