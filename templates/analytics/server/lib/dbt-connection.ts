@@ -110,7 +110,7 @@ export function dbtConnectionReadinessReason(
     case "connection_selection_required":
       return "Several dbt connections are granted. Pass one connectionId from get-dbt-connection's connections list to query-dbt-semantic-metric.";
     case "environment_invalid":
-      return "The saved dbt environment ID must contain only digits. Re-save it on the Semantic Layer page.";
+      return "The saved dbt environment ID must contain only digits. Re-save it in Settings → Integrations → dbt.";
     case "needs_reauth":
       return "The dbt connection needs to be reconnected.";
     case "error":
