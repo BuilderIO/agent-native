@@ -2217,7 +2217,7 @@ async function holdConflict(
     await lockLinkedCollection(tx, run);
     if (!(await recordUnmoved(tx, linked.row))) throw new PageReleasedError();
     await holdRow(tx, run, linked);
-    return "conflicted";
+    return "conflicted" as const;
   });
 }
 
