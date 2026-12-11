@@ -187,7 +187,7 @@ class AnthropicEngine implements AgentEngine {
       toolNameMap,
     );
     const messages = engineMessagesToAnthropic(
-      await inlineOwnedToolResultImages(opts.messages),
+      await inlineOwnedToolResultImages(opts.messages, opts.abortSignal),
       toolNameMap,
     );
     const anthropicOpts = opts.providerOptions?.anthropic;

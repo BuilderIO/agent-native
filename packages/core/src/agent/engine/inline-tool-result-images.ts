@@ -78,7 +78,9 @@ function cacheInlineImage(url: string, image: InlineImage): void {
  */
 export async function inlineOwnedToolResultImages(
   messages: EngineMessage[],
+  signal?: AbortSignal,
 ): Promise<EngineMessage[]> {
+  if (signal?.aborted) return messages;
   const urls: string[] = [];
   for (const message of [...messages].reverse()) {
     for (const part of [...message.content].reverse()) {
@@ -107,7 +109,7 @@ export async function inlineOwnedToolResultImages(
   const budget = createOwnedAttachmentHydrationBudget();
   for (const url of uncached) {
     if (!claimOwnedAttachmentHydrationCandidate(budget)) break;
-    const image = await readOwnedImage(url, budget);
+    const image = await readOwnedImage(url, budget, signal);
     if (image) {
       inlined.set(url, image);
       cacheInlineImage(url, image);
@@ -139,8 +141,9 @@ export async function inlineOwnedToolResultImages(
 async function readOwnedImage(
   url: string,
   budget: OwnedAttachmentHydrationBudget,
+  signal?: AbortSignal,
 ): Promise<InlineImage | null> {
-  const result = await hydrateOwnedImageUrl(url, undefined, budget);
+  const result = await hydrateOwnedImageUrl(url, undefined, budget, signal);
   // Unowned and malformed URLs are rejected before any fetch, so they must not
   // spend a slot that an older owned screenshot needs.
   if (result.kind === "unowned") {

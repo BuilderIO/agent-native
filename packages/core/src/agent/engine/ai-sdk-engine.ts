@@ -457,7 +457,7 @@ class AISDKEngine implements AgentEngine {
         : undefined;
     const messages = engineMessagesToAISDK(
       this.capabilities.vision
-        ? await inlineOwnedToolResultImages(opts.messages)
+        ? await inlineOwnedToolResultImages(opts.messages, opts.abortSignal)
         : opts.messages,
       {
         toolResultImages: this.capabilities.vision,
