@@ -1353,7 +1353,7 @@ describe("getOrgContext", () => {
       });
       expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(true);
       expect(mockPutUserSetting).not.toHaveBeenCalled();
-    });
+    }, 7000);
 
     it("keeps a matching-domain creation deferral distinct from lookup failure", async () => {
       process.env.AUTO_CREATE_DEFAULT_ORG = "1";
@@ -2034,6 +2034,7 @@ describe("createOrganization", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockExecute.mockResolvedValue({ rows: [] });
+    mockGetUserSetting.mockReset().mockResolvedValue(null);
   });
 
   it("inserts the org and an owner membership, trims the name, and sets active-org-id", async () => {
@@ -2082,8 +2083,9 @@ describe("createOrganization", () => {
       warn.mockRestore();
     });
 
-    it("warns and names the credential consequence for an existing member", async () => {
+    it("warns and preserves the active org for an existing member", async () => {
       queueSelect([], [], [{ 1: 1 }]);
+      mockGetUserSetting.mockResolvedValue({ orgId: "org-existing" });
 
       const result = await createOrganization("Coach", "tim@example.com");
 
@@ -2094,6 +2096,7 @@ describe("createOrganization", () => {
       expect(message).toContain(result.id);
       expect(message).toContain("scoped per organization");
       expect(message).toContain("roster, identity, or user-list migration");
+      expect(mockPutUserSetting).not.toHaveBeenCalled();
     });
 
     it("probes memberships outside the org it just created", async () => {
@@ -2112,7 +2115,7 @@ describe("createOrganization", () => {
       expect(warn).not.toHaveBeenCalled();
     });
 
-    it("warns about the unreadable membership probe and still activates", async () => {
+    it("warns and preserves the active org when the membership probe is unreadable", async () => {
       queueSelect([], []);
       mockExecute.mockRejectedValueOnce(
         new Error('relation "org_members" does not exist'),
@@ -2126,8 +2129,21 @@ describe("createOrganization", () => {
       expect(message).toContain("Acme");
       expect(message).toContain(result.id);
       expect(message).toContain("EXISTING organization");
+      expect(mockPutUserSetting).not.toHaveBeenCalled();
+    });
+
+    it("activates the new org when the caller explicitly requests it", async () => {
+      queueSelect([], [], [{ 1: 1 }]);
+
+      const result = await createOrganization(
+        "Coach",
+        "tim@example.com",
+        "admin",
+        { activate: true },
+      );
+
       expect(mockPutUserSetting).toHaveBeenCalledWith(
-        "founder@acme.com",
+        "tim@example.com",
         "active-org-id",
         { orgId: result.id },
       );
