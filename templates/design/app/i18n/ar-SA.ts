@@ -1330,12 +1330,6 @@ export default {
       notInCode: "{{file}} غير موجود في كود هذا التطبيق.",
     },
     interactBatch: {
-      toolbar: "شريط التحديد",
-      editText: "تعديل النص",
-      source: "من {{source}}",
-      editInDesign: "تعديل في Design",
-      notePlaceholder: "صِف التغيير",
-      escHint: "Esc",
       pinLabel: "التغيير {{number}}: {{layer}}",
       changes_one: "{{count}} تغيير",
       changes_many: "{{count}} تغييرًا",

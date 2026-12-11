@@ -11,7 +11,6 @@ import {
   InteractPinBadges,
   useInteractBatchComposerHeader,
 } from "./interact-batch";
-import { interactSelectionToolbarPosition } from "./interact-selection-toolbar";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: Record<string, unknown>) =>
@@ -227,22 +226,5 @@ describe("InteractPinBadges", () => {
     expect(badge.style.left).toBe("100px");
     await click(badge);
     expect(value.focus).toHaveBeenCalledExactlyOnceWith("pin-2");
-  });
-});
-
-describe("interactSelectionToolbarPosition", () => {
-  it("sits below the pick, or above its path tag when the dock would cover it", () => {
-    expect(
-      interactSelectionToolbarPosition(
-        { left: 40, top: 100, width: 200, height: 40 },
-        { width: 1280, height: 800 },
-      ),
-    ).toEqual({ left: 40, top: 148 });
-    expect(
-      interactSelectionToolbarPosition(
-        { left: 1200, top: 600, width: 60, height: 40 },
-        { width: 1280, height: 800 },
-      ),
-    ).toEqual({ left: 1280 - 568 - 8, top: 600 - 32 - 8 - 92 });
   });
 });

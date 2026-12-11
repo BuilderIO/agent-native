@@ -1741,9 +1741,6 @@ export function useEditorLayerActions({
     screenId: interactPick?.fileId ?? null,
     pickRect: interactPick?.anchor ?? null,
   });
-  const interactPickSource = interactPickAnchor
-    ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
-    : null;
   const liveChipRef = useRef<{
     steps: InteractPick["steps"];
     layerId: string;
@@ -1787,7 +1784,6 @@ export function useEditorLayerActions({
   return {
     interactCapture,
     interactBatch,
-    interactPickSource,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

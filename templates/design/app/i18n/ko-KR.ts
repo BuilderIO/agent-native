@@ -1329,12 +1329,6 @@ export default {
       notInCode: "{{file}}은(는) 이 앱의 코드에 없습니다.",
     },
     interactBatch: {
-      toolbar: "선택 도구 모음",
-      editText: "텍스트 편집",
-      source: "{{source}}에서",
-      editInDesign: "Design에서 편집",
-      notePlaceholder: "변경 내용 설명",
-      escHint: "Esc",
       pinLabel: "변경 {{number}}: {{layer}}",
       changes_other: "변경 {{count}}개",
       more: "+{{count}}",

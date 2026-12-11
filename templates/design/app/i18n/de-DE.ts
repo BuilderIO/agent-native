@@ -1358,12 +1358,6 @@ export default {
       notInCode: "{{file}} ist nicht im Code dieser App.",
     },
     interactBatch: {
-      toolbar: "Auswahl-Werkzeugleiste",
-      editText: "Text bearbeiten",
-      source: "Aus {{source}}",
-      editInDesign: "In Design bearbeiten",
-      notePlaceholder: "Beschreibe eine Änderung",
-      escHint: "Esc",
       pinLabel: "Änderung {{number}}: {{layer}}",
       changes_one: "{{count}} Änderung",
       changes_other: "{{count}} Änderungen",

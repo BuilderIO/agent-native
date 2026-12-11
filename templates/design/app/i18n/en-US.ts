@@ -1266,12 +1266,6 @@ export default {
       notInCode: "{{file}} isn't in this app's code.",
     },
     interactBatch: {
-      toolbar: "Selection toolbar",
-      editText: "Edit text",
-      source: "From {{source}}",
-      editInDesign: "Edit in Design",
-      notePlaceholder: "Describe a change",
-      escHint: "esc",
       pinLabel: "Change {{number}}: {{layer}}",
       changes_one: "{{count}} change",
       changes_other: "{{count}} changes",

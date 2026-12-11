@@ -1508,12 +1508,6 @@ export default {
       notInCode: "{{file}} 不在此應用程式的程式碼中。",
     },
     interactBatch: {
-      toolbar: "選取工具列",
-      editText: "編輯文字",
-      source: "來自 {{source}}",
-      editInDesign: "在 Design 中編輯",
-      notePlaceholder: "描述變更",
-      escHint: "Esc",
       pinLabel: "變更 {{number}}: {{layer}}",
       changes_other: "{{count}} 項變更",
       more: "+{{count}}",

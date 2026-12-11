@@ -1328,12 +1328,6 @@ export default {
       notInCode: "{{file}} इस ऐप के कोड में नहीं है।",
     },
     interactBatch: {
-      toolbar: "चयन टूलबार",
-      editText: "टेक्स्ट संपादित करें",
-      source: "{{source}} से",
-      editInDesign: "Design में संपादित करें",
-      notePlaceholder: "एक बदलाव का वर्णन करें",
-      escHint: "Esc",
       pinLabel: "बदलाव {{number}}: {{layer}}",
       changes_one: "{{count}} बदलाव",
       changes_other: "{{count}} बदलाव",

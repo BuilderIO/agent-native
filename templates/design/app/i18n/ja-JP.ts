@@ -1344,12 +1344,6 @@ export default {
       notInCode: "{{file}} はこのアプリのコードにありません。",
     },
     interactBatch: {
-      toolbar: "選択ツールバー",
-      editText: "テキストを編集",
-      source: "{{source}} から",
-      editInDesign: "Design で編集",
-      notePlaceholder: "変更内容を入力",
-      escHint: "Esc",
       pinLabel: "変更 {{number}}: {{layer}}",
       changes_other: "{{count}} 件の変更",
       more: "+{{count}}",

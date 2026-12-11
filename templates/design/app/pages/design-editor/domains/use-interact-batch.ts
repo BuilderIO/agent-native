@@ -11,7 +11,6 @@ import {
   INTERACT_PIN_CLEAR,
   INTERACT_PIN_FOCUS,
   INTERACT_PIN_RECTS,
-  INTERACT_PIN_TEXT,
   INTERACT_PIN_TEXT_RESULT,
   interactPinHasEdits,
   interactPinIsEmpty,
@@ -47,7 +46,6 @@ export interface InteractBatch {
   pinRects: Readonly<Record<string, InteractRect>>;
   markStyle: InteractMarkStyle | null;
   activePin: InteractPin | null;
-  editText: () => void;
   setNote: (note: string) => void;
   remove: (pinId: string) => void;
   focus: (pinId: string) => void;
@@ -129,20 +127,6 @@ export function useInteractBatch({
       return [...list, next];
     });
   }, []);
-
-  const editText = useCallback(() => {
-    const current = pickRef.current;
-    if (!current || markStyle?.text == null) return;
-    const pin =
-      pinsRef.current.find((entry) => samePin(entry, current)) ?? null;
-    const frame = interactFrameForScreen(current.fileId);
-    if (!frame) return;
-    postToInteractFrame(frame, {
-      type: INTERACT_PIN_TEXT,
-      pin: pin?.id ?? nextInteractPinId(pinsRef.current),
-      selector: current.selector,
-    });
-  }, [markStyle]);
 
   const setNote = useCallback(
     (note: string) => {
@@ -412,7 +396,6 @@ export function useInteractBatch({
     pinRects,
     markStyle,
     activePin,
-    editText,
     setNote,
     remove,
     focus,
