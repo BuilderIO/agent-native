@@ -960,12 +960,13 @@ export function useEditorModes({
       return;
     }
     setActiveTool("comment");
-    setMode("comment");
+    if (!interactLocationEnabled) setMode("comment");
     setPinMode(true);
   }, [
     canCommentDesign,
     enterOverviewFromZoom,
     handleExitReviewCommentMode,
+    interactLocationEnabled,
     pinMode,
     showComments,
     viewMode,
@@ -1534,6 +1535,7 @@ export function useEditorModes({
     trackUndoableEdit,
     responsiveInteractActive,
     interactLocationEnabled,
+    anStudioCanvas: interactLocationEnabled,
     interactRoutePathFor,
     openAppFrameInInteract,
     appFrameRefresh,

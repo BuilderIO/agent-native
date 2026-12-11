@@ -1683,7 +1683,7 @@ export function useEditorLayerActions({
   const interactCapture = useInteractCapture({
     t,
     designId: id,
-    interactActive: mode === "interact",
+    interactActive: mode === "interact" || editorModes.anStudioCanvas,
     singleScreenView: viewMode === "single",
     activeScreen: activeOverviewScreen
       ? {
@@ -1727,7 +1727,7 @@ export function useEditorLayerActions({
     t,
     designId: id,
     designTitle: design?.title,
-    interactActive: mode === "interact",
+    interactActive: mode === "interact" || editorModes.anStudioCanvas,
     activeScreenId: activeOverviewScreen?.id ?? null,
     pick: interactCapture.pick,
     screens: interactBatchScreens,

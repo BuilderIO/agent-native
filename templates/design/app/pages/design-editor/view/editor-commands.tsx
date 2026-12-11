@@ -121,11 +121,13 @@ export function editorCommands(
   {
     quick,
     alignDisabledReason,
+    anStudioCanvas,
     changeMode,
     share,
   }: {
     quick: boolean;
     alignDisabledReason: string | undefined;
+    anStudioCanvas: boolean;
     changeMode: (mode: EditorMode) => void;
     share: (() => void) | undefined;
   },
@@ -451,20 +453,21 @@ export function editorCommands(
         }
       }
     }
-    add(
-      view,
-      "switch-mode",
-      interact
-        ? t("designEditor.topBar.modeDesign")
-        : t("designEditor.modes.interact"),
-      interact ? Icons.Pencil1Icon : Icons.PlayIcon,
-      () => changeMode(interact ? "edit" : "interact"),
-    );
+    if (!anStudioCanvas)
+      add(
+        view,
+        "switch-mode",
+        interact
+          ? t("designEditor.topBar.modeDesign")
+          : t("designEditor.modes.interact"),
+        interact ? Icons.Pencil1Icon : Icons.PlayIcon,
+        () => changeMode(interact ? "edit" : "interact"),
+      );
   }
   for (const item of DESIGN_SHORTCUTS) {
     if (item.appleOnly && !apple) continue;
     if (
-      (!hotkeys.enabled || mode === "interact") &&
+      (!hotkeys.enabled || (mode === "interact" && !anStudioCanvas)) &&
       item.category !== "view" &&
       item.id !== "show-shortcuts"
     )

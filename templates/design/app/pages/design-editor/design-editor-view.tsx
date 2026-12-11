@@ -370,6 +370,7 @@ export function useDesignEditorView(editor: {
     handleScreenReload,
     handleCloseKeyboardShortcuts,
     trackUndoableEdit,
+    anStudioCanvas,
   } = editorModes;
   const {
     pngExporting,
@@ -1300,6 +1301,7 @@ export function useDesignEditorView(editor: {
           editorCommands(editor, {
             quick,
             alignDisabledReason,
+            anStudioCanvas,
             changeMode: handleToolbarModeChange,
             share: firstOutputActionsAvailable ? openShare : undefined,
           })
@@ -1409,6 +1411,7 @@ export function useDesignEditorView(editor: {
                 {(askAgent) => (
                   <DesignBottomToolbar
                     mode={mode}
+                    hideModeSwitch={anStudioCanvas}
                     pinMode={pinMode}
                     activeTool={activeTool}
                     hasActiveFile={Boolean(activeFile)}

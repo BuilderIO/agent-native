@@ -309,6 +309,7 @@ export function DesignBottomToolbar({
   selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
+  hideModeSwitch,
   zoomControl,
 }: {
   mode: EditorMode;
@@ -336,6 +337,7 @@ export function DesignBottomToolbar({
   selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
+  hideModeSwitch?: boolean;
   zoomControl?: ReactNode;
 }) {
   const t = useT();
@@ -699,6 +701,7 @@ export function DesignBottomToolbar({
         ]
   ).filter((item): item is FoldableItem => item !== null);
   const canCompact = interact && Boolean(interactControls);
+  const showModes = showModeTabs && !hideModeSwitch;
   const hasToolControls = interact
     ? Boolean(interactControls) || foldableItems.length > 0
     : groups.length > 0;
@@ -707,7 +710,7 @@ export function DesignBottomToolbar({
       mode,
       interactControls ? "controls" : "",
       zoomControl ? "zoom" : "",
-      showModeTabs ? "tabs" : "",
+      showModes ? "tabs" : "",
       ...leadingGroups.map((group) => group.id),
       ...foldableItems.map((item) => item.id),
     ].join(" "),
@@ -786,7 +789,7 @@ export function DesignBottomToolbar({
       onClick: () => onModeChange("edit"),
     },
   ];
-  const modeTabs = showModeTabs ? (
+  const modeTabs = showModes ? (
     <SegmentedControl
       size="lg"
       value={modes.find((item) => item.active)?.key ?? ""}
@@ -820,7 +823,7 @@ export function DesignBottomToolbar({
       ) : null}
     </>
   ) : null;
-  if (!hasToolControls && !showModeTabs && !zoomControl) return null;
+  if (!hasToolControls && !showModes && !zoomControl) return null;
   return (
     <TooltipProvider delay={300} timeout={150}>
       <DesignToolbarCompactProvider value={fold.compact}>

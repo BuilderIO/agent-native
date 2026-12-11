@@ -40,6 +40,7 @@ import {
   runPrototypeNavigationTransition,
 } from "../prototype-navigation-transition";
 import { findInteractLinkTarget } from "../screen-command-utils";
+import { screenEditorMode } from "../screen-editor-mode";
 import {
   getContentSignature,
   getOverviewScreenContentKey,
@@ -299,6 +300,7 @@ export function useEditorScreenRendering({
     previewColorScheme,
     screenReloadNonces,
     handleModeChange,
+    anStudioCanvas,
   } = editorModes;
   const { exportPreviewScreenId } = editorExportAndHandoff;
   const {
@@ -667,6 +669,11 @@ export function useEditorScreenRendering({
         screen,
         metadata.source ?? designSourceType,
       );
+      const screenMode = screenEditorMode({
+        mode,
+        anStudioCanvas,
+        isRunningApp: isRunningAppSourceType(screenSourceType),
+      });
       const screenSnapshotOnly = Boolean(
         isLiveCanvasShareLink &&
         designAccessRole &&
@@ -919,7 +926,7 @@ export function useEditorScreenRendering({
           }
           onPreviewThemeStatus={handlePreviewThemeStatus}
           onPrototypeNavigate={
-            mode === "interact" && screenIsActive
+            screenMode === "interact" && screenIsActive
               ? handleInteractLinkNavigate
               : undefined
           }
@@ -952,7 +959,8 @@ export function useEditorScreenRendering({
           }
           blockPreviewInteraction={
             remoteVisualEditPending &&
-            (mode === "interact" || overviewInteractScreenId === screen.id)
+            (screenMode === "interact" ||
+              overviewInteractScreenId === screen.id)
           }
           onBootStart={renderOptions?.onBootStart}
           onBootReady={renderOptions?.onBootReady}
@@ -1024,11 +1032,12 @@ export function useEditorScreenRendering({
           editorChromeScaleY={overviewCanvasZoom / 100}
           editMode={
             screenSnapshotOnly ||
-            (mode === "edit" && overviewInteractScreenId !== screen.id)
+            (screenMode === "edit" && overviewInteractScreenId !== screen.id)
           }
           interactMode={
             !screenSnapshotOnly &&
-            (mode === "interact" || overviewInteractScreenId === screen.id)
+            (screenMode === "interact" ||
+              overviewInteractScreenId === screen.id)
           }
           readOnly={!canEditDesign && !canEditLiveScreen(screen.id)}
           scaleMode={screenIsActive && activeTool === "scale"}
@@ -1150,15 +1159,15 @@ export function useEditorScreenRendering({
           tweakValues={cssVarValues}
           pinMode={
             screenIsActive &&
-            (mode === "interact" ? interactCommentActive : pinMode)
+            (screenMode === "interact" ? interactCommentActive : pinMode)
           }
           commentPinsHidden={
-            mode === "interact"
+            screenMode === "interact"
               ? !(screenIsActive && interactCommentPinsShown)
               : commentPinsHidden || !screenIsActive
           }
           onExitPinMode={
-            mode === "interact"
+            screenMode === "interact"
               ? stopInteractComment
               : handleExitReviewCommentMode
           }
@@ -1230,6 +1239,7 @@ export function useEditorScreenRendering({
       getEmbeddedFrame,
       overviewCanvasZoom,
       mode,
+      anStudioCanvas,
       overviewInteractScreenId,
       remoteVisualEditPending,
       isVisualEditSurface,
