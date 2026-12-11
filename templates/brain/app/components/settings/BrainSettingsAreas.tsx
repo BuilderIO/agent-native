@@ -76,7 +76,13 @@ type SettingsState =
   | { status: "loading" }
   | { status: "error"; retry: () => void }
   | { status: "admin-error"; retry: () => void }
-  | { status: "ready"; settings: BrainSettings; isAdmin: boolean };
+  | {
+      status: "ready";
+      settings: BrainSettings;
+      isAdmin: boolean;
+      adminStatusError: boolean;
+      retryAdminStatus: () => void;
+    };
 
 /**
  * Brain's settings with every change saved as it's made: the cache updates
@@ -166,7 +172,7 @@ function useBrainSettingsState(): {
   const refetch = query.refetch;
   const refetchAdminStatus = adminQuery.refetch;
   const state = useMemo<SettingsState>(() => {
-    if (adminQuery.isError) {
+    if (adminQuery.isError && typeof adminQuery.data?.isAdmin !== "boolean") {
       return {
         status: "admin-error",
         retry: () => void refetchAdminStatus(),
@@ -177,6 +183,8 @@ function useBrainSettingsState(): {
         status: "ready",
         settings: { ...defaultSettings, ...(query.data.settings ?? {}) },
         isAdmin: adminQuery.data.isAdmin,
+        adminStatusError: adminQuery.isError,
+        retryAdminStatus: () => void refetchAdminStatus(),
       };
     }
     if (query.isError) return { status: "error", retry: () => void refetch() };
@@ -255,13 +263,28 @@ function AreaFrame({
   }
   return (
     <div className="flex flex-col gap-8">
-      {!state.isAdmin ? (
+      {state.adminStatusError ? (
+        <SettingsGroup>
+          <SettingsRow
+            label={t("settings.area.adminStatusFailed")}
+            control={
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={state.retryAdminStatus}
+              >
+                {t("settings.area.retry")}
+              </Button>
+            }
+          />
+        </SettingsGroup>
+      ) : !state.isAdmin ? (
         <p role="note" className="px-1 text-sm text-muted-foreground">
           {t("settings.area.adminOnly")}
         </p>
       ) : null}
       <fieldset
-        disabled={!state.isAdmin}
+        disabled={!state.isAdmin || state.adminStatusError}
         className="m-0 flex min-w-0 flex-col gap-8 border-0 p-0"
       >
         {children(state.settings)}
