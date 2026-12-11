@@ -82,6 +82,44 @@ vi.mock("../observability/experiments.js", async (importOriginal) => ({
   resolveActiveExperimentConfig: mockResolveActiveExperimentConfig,
 }));
 
+const jevStub = vi.hoisted(() => ({
+  enabled: false,
+  requested: [] as string[],
+}));
+vi.mock("../server/credential-provider.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../server/credential-provider.js")>();
+  return {
+    ...actual,
+    resolveBuilderGatewayAuth: (
+      ...args: Parameters<typeof actual.resolveBuilderGatewayAuth>
+    ) =>
+      jevStub.enabled
+        ? Promise.resolve({ accessToken: "test-token" } as never)
+        : actual.resolveBuilderGatewayAuth(...args),
+  };
+});
+vi.mock("../decisions/providers/jev.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../decisions/providers/jev.js")>();
+  return {
+    ...actual,
+    requestJev: async (options: Parameters<typeof actual.requestJev>[0]) => {
+      if (!jevStub.enabled) return actual.requestJev(options);
+      const answerKey = Object.keys(options.request.questions)[0] ?? "";
+      jevStub.requested.push(answerKey);
+      return {
+        answers: {
+          [answerKey]: {
+            choice: "__no_match__",
+            probabilities: { __no_match__: 1 },
+          },
+        },
+      };
+    },
+  };
+});
+
 const instrumented = vi.hoisted(
   () =>
     [] as Array<{
@@ -754,5 +792,51 @@ describe("turn id on run analytics", () => {
       runId: started[0].runId,
       turnId: "turn-analytics-1",
     });
+  });
+});
+
+describe("Jev tool routing", () => {
+  beforeEach(() => {
+    jevStub.enabled = true;
+    jevStub.requested = [];
+    onTestFinished(() => {
+      jevStub.enabled = false;
+    });
+  });
+
+  it("starts before the system prompt resolves, so the two overlap", async () => {
+    let resolveSystemPrompt!: (prompt: string) => void;
+    const systemPrompt = new Promise<string>((resolve) => {
+      resolveSystemPrompt = resolve;
+    });
+    const action = (description: string) =>
+      ({
+        tool: { description, parameters: { type: "object" } },
+        readOnly: true,
+        run: async () => "ok",
+      }) as ActionEntry;
+
+    await firstPrompt(
+      {
+        systemPrompt: () => systemPrompt,
+        jevContextCompact: true,
+        actions: {
+          "list-sessions": action("List recorded sessions"),
+          "count-sessions": action("Count sessions in a date range"),
+        },
+        initialToolNames: ["list-sessions"],
+      },
+      {},
+      {
+        during: async () => {
+          await vi.waitFor(() => {
+            expect(jevStub.requested).toContain("best_tool");
+          });
+          resolveSystemPrompt("Test");
+        },
+      },
+    );
+
+    expect(jevStub.requested).toContain("best_tool");
   });
 });

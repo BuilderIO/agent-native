@@ -17720,6 +17720,74 @@ export function createProductionAgentHandler(
     const systemPromptTimeoutError = new Error(
       "system prompt preparation timed out before the agent could start",
     );
+    const actionSurfacePromise = (async () => {
+      const surfacedActionRegistry =
+        requestMode === "plan"
+          ? createPlanModeActionRegistry(surfacedRequestActions)
+          : surfacedRequestActions;
+      const discoverableActions = await filterActionsForAgentDiscovery(
+        surfacedActionRegistry,
+        {
+          caller: "tool",
+          ...(ownerEmail ? { userEmail: ownerEmail } : {}),
+          orgId: getRequestOrgId() ?? null,
+          ...(options.appId ? { appId: options.appId } : {}),
+        },
+      );
+      const requestActions = withoutSkillDisallowedActions(
+        discoverableActions,
+        skillRunSettings.disallowedTools,
+      );
+      const availableRequestTools = getEngineTools(requestActions);
+      const initialRequestTools = shouldFilterInitialRequestTools
+        ? filterInitialEngineTools(
+            availableRequestTools,
+            options.initialToolNames,
+          )
+        : availableRequestTools;
+      const curatedRequestTools =
+        requestMode === "plan"
+          ? preloadPlanModeEngineTools({
+              request: requestMessage,
+              registry: requestActions,
+              initialTools: initialRequestTools,
+              availableTools: availableRequestTools,
+            })
+          : initialRequestTools;
+      return { requestActions, availableRequestTools, curatedRequestTools };
+    })();
+    const jevContextCredentialsPromise = presendCap(
+      "jevContextCredentials",
+      () => getJevContextCredentials(ownerEmail ?? getRequestUserEmail()),
+      { apiKey: undefined, personalApiKey: undefined, builderAuth: null },
+      9000,
+    );
+    const effectiveDispatchToBackground = backgroundDispatchAttempted
+      ? false
+      : dispatchToBackground;
+    const jevToolsPromise = Promise.all([
+      jevContextCredentialsPromise,
+      actionSurfacePromise,
+    ]).then(
+      ([
+        jevContextCredentials,
+        { requestActions, availableRequestTools, curatedRequestTools },
+      ]) =>
+        preloadJevTools({
+          request: jevRequestContext,
+          skip: Boolean(internalContinuation || effectiveDispatchToBackground),
+          deadlineAt: contextPrefetchDeadlineAt,
+          apiKey: jevContextCredentials.apiKey,
+          personalApiKey: jevContextCredentials.personalApiKey,
+          directApiKey: jevContextCredentials.directApiKey,
+          builderAuth: jevContextCredentials.builderAuth,
+          registry: requestActions,
+          initialTools: curatedRequestTools,
+          availableTools: availableRequestTools,
+          readOnlyOnly: requestMode === "plan",
+        }),
+    );
+    jevToolsPromise.catch(() => {});
     let [
       systemPrompt,
       timeBlock,
@@ -17729,7 +17797,6 @@ export function createProductionAgentHandler(
       filesContext,
       loopSettings,
       enrichedMessage,
-      jevContextCredentials,
       priorConnection,
     ] = await Promise.all([
       presendCap("systemPrompt", systemPromptThunk, "", 13000, () => {
@@ -17767,12 +17834,6 @@ export function createProductionAgentHandler(
         "enrichedMessage",
         enrichedMessageThunk,
         integrationMessage,
-        9000,
-      ),
-      presendCap(
-        "jevContextCredentials",
-        () => getJevContextCredentials(ownerEmail ?? getRequestUserEmail()),
-        { apiKey: undefined, personalApiKey: undefined, builderAuth: null },
         9000,
       ),
       presendCap(
@@ -17849,62 +17910,17 @@ export function createProductionAgentHandler(
       selectedObjectContext: withoutUnavailableNote(selectionBlock),
     });
     const screenStatus = worstContextStatus(...Object.values(screenStatuses));
-    const surfacedActionRegistry =
-      requestMode === "plan"
-        ? createPlanModeActionRegistry(surfacedRequestActions)
-        : surfacedRequestActions;
-    const discoverableActions = await filterActionsForAgentDiscovery(
-      surfacedActionRegistry,
-      {
-        caller: "tool",
-        userEmail: ownerEmail ?? undefined,
-        orgId: getRequestOrgId() ?? null,
-        appId: options.appId,
-      },
-    );
-    const requestActions = withoutSkillDisallowedActions(
-      discoverableActions,
-      skillRunSettings.disallowedTools,
-    );
-    const availableRequestTools = getEngineTools(requestActions);
-    const initialRequestTools = shouldFilterInitialRequestTools
-      ? filterInitialEngineTools(
-          availableRequestTools,
-          options.initialToolNames,
-        )
-      : availableRequestTools;
-    const curatedRequestTools =
-      requestMode === "plan"
-        ? preloadPlanModeEngineTools({
-            request: requestMessage,
-            registry: requestActions,
-            initialTools: initialRequestTools,
-            availableTools: availableRequestTools,
-          })
-        : initialRequestTools;
+    const { requestActions, availableRequestTools } =
+      await actionSurfacePromise;
     const jevContextMaxChars = options.jevContextCompact
       ? Math.max(
           0,
           COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS - systemPrompt.length - 2,
         )
       : undefined;
-    const effectiveDispatchToBackground = backgroundDispatchAttempted
-      ? false
-      : dispatchToBackground;
+    const jevContextCredentials = await jevContextCredentialsPromise;
     const [requestTools, jevPreload] = await Promise.all([
-      preloadJevTools({
-        request: jevRequestContext,
-        skip: Boolean(internalContinuation || effectiveDispatchToBackground),
-        deadlineAt: contextPrefetchDeadlineAt,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        registry: requestActions,
-        initialTools: curatedRequestTools,
-        availableTools: availableRequestTools,
-        readOnlyOnly: requestMode === "plan",
-      }),
+      jevToolsPromise,
       preloadJevContextWithStatus({
         request: jevRequestContext,
         appRequest: workspaceAppRequest,

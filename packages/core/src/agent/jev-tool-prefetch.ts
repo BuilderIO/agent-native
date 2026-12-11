@@ -371,9 +371,9 @@ export interface JevToolPrefetchOptions {
   request: string;
   skip?: boolean;
   deadlineAt?: number;
-  apiKey?: string;
-  personalApiKey?: string;
-  directApiKey?: string;
+  apiKey?: string | undefined;
+  personalApiKey?: string | undefined;
+  directApiKey?: string | undefined;
   builderAuth?: BuilderGatewayAuth | null;
   registry: Record<string, ActionEntry>;
   initialTools: EngineTool[];
