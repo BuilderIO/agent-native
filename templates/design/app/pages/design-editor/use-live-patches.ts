@@ -85,7 +85,9 @@ export function useLivePatches({
           routeWithState(capture.location) !== route
         ) {
           previews[frameId] = "not-in-preview";
-        } else if (capture.location.width !== iframe.clientWidth) {
+        } else if (
+          Math.abs(Math.round(iframe.clientWidth) - capture.location.width) > 1
+        ) {
           previews[frameId] = "not-in-preview-width";
         } else {
           const frames = framesByScreen.get(screenId) ?? new Set<string>();
