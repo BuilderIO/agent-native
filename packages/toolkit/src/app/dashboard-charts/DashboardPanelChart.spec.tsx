@@ -21,6 +21,7 @@ import {
   useDashboardPanelChartHost,
   type DashboardPanelChartHost,
 } from "./panel-chart-host.js";
+import { TableRenderer } from "./panel-chart.js";
 
 const CHART_SIZE = { width: 640, height: 320 };
 
@@ -410,6 +411,199 @@ describe("DashboardPanelChart", () => {
     );
     expect(container.textContent).toContain("/pricing");
     expect(container.textContent).toContain("/docs");
+  });
+
+  it.each([
+    ["text", "Pricing page"],
+    ["link", "https://example.com/pricing"],
+    ["number", 1234567890123456],
+  ] as const)(
+    "pins a table's first visible column when it holds a %s",
+    async (format, label) => {
+      await render(
+        <DashboardPanelChart
+          panel={panel("table", {
+            columns: [
+              { key: "id", hidden: true },
+              { key: "label", format, width: 280 },
+              { key: "views" },
+              { key: "signups" },
+            ],
+          })}
+          rows={[
+            { id: 1, label, views: 30, signups: 2 },
+            { id: 2, label, views: 12, signups: 1 },
+          ]}
+        />,
+      );
+      const placement = ["sticky", "start-0", "z-1", "z-2", "z-3"];
+      const rows = [...container.querySelectorAll("tr")].map((row) =>
+        [...row.children].map(({ classList }) =>
+          placement.filter((name) => classList.contains(name)).join(" "),
+        ),
+      );
+      expect(rows).toEqual([
+        ["sticky start-0 z-3", "sticky z-2", "sticky z-2"],
+        ["sticky start-0 z-1", "", ""],
+        ["sticky start-0 z-1", "", ""],
+      ]);
+
+      const cell = container.querySelector<HTMLElement>("tbody td");
+      expect(cell?.classList.contains("overflow-hidden")).toBe(true);
+      expect(cell?.classList.contains("text-ellipsis")).toBe(true);
+      const titled = cell?.hasAttribute("title")
+        ? cell
+        : cell?.querySelector("[title]");
+      expect(titled?.getAttribute("title")).toBe(
+        format === "number" ? "1,234,567,890,123,456" : label,
+      );
+      expect(cell?.querySelector("a")?.getAttribute("href") ?? null).toBe(
+        format === "link" ? label : null,
+      );
+    },
+  );
+
+  it("caps the pinned column only through the narrow-box variable", async () => {
+    await render(
+      <DashboardPanelChart
+        panel={panel("table", {
+          columns: [
+            { key: "day", format: "date", width: 360 },
+            { key: "views", width: 120 },
+          ],
+        })}
+        rows={[{ day: "2026-10-11", views: 30 }]}
+      />,
+    );
+    expect(container.querySelector("table")?.className).toContain(
+      "@max-sm:[--table-pinned-max:50cqi]",
+    );
+    const [day, views] = container.querySelectorAll<HTMLElement>("th");
+    expect(day.style.maxWidth).toBe(
+      "min(360px, var(--table-pinned-max, 360px))",
+    );
+    expect(views.style.width).toBe("120px");
+    expect(views.style.maxWidth).toBe("120px");
+  });
+
+  it("ends a long pinned change value in an ellipsis", async () => {
+    await render(
+      <DashboardPanelChart
+        panel={panel("table", {
+          columns: [{ key: "change", format: "delta" }, { key: "views" }],
+        })}
+        rows={[{ change: 123456789.1, views: 30 }]}
+      />,
+    );
+    const text = [...container.querySelectorAll("tbody td span")].find(
+      (span) =>
+        span.childElementCount === 0 && span.textContent === "+123456789.1%",
+    );
+    expect(text?.className).toContain("truncate");
+    expect(text?.className).toContain("min-w-0");
+    expect(text?.parentElement?.className).toContain("max-w-full");
+  });
+
+  it("keeps a focused cell clear of the pinned column", async () => {
+    let measure = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          measure = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    await render(
+      <DashboardPanelChart
+        panel={panel("table")}
+        rows={[{ path: "/pricing", views: 30 }]}
+      />,
+    );
+    const box = container.querySelector("table")?.parentElement;
+    const pinned = container.querySelector("th");
+    if (pinned) {
+      pinned.getBoundingClientRect = () => ({ width: 180.4 }) as DOMRect;
+    }
+    await act(async () => measure());
+    expect(box?.style.getPropertyValue("--table-pinned-width")).toBe("181px");
+    expect(box?.className).toContain("scroll-ps-(--table-pinned-width)");
+    expect(box?.className).toContain(
+      "has-[[data-table-pinned]_:focus]:scroll-ps-0",
+    );
+    expect(pinned?.hasAttribute("data-table-pinned")).toBe(true);
+    expect(
+      container.querySelector("tbody td")?.hasAttribute("data-table-pinned"),
+    ).toBe(true);
+    expect(container.querySelectorAll("[data-table-pinned]")).toHaveLength(2);
+  });
+
+  it("saves only a width the pinned column can show while a narrow box caps it", async () => {
+    const onColumnWidthChange = vi.fn();
+    await render(
+      <TableRenderer
+        panel={panel("table")}
+        rows={[{ path: "/pricing", views: 30 }]}
+        onColumnWidthChange={onColumnWidthChange}
+      />,
+    );
+    const table = container.querySelector("table");
+    const pinned = container.querySelector("th");
+    const handle = pinned?.querySelector<HTMLElement>('[role="separator"]');
+    if (!table || !pinned || !handle) throw new Error("table not rendered");
+    pinned.getBoundingClientRect = () => ({ width: 171 }) as DOMRect;
+    handle.setPointerCapture = () => {};
+    Object.defineProperty(table.parentElement, "clientWidth", {
+      configurable: true,
+      value: 342,
+    });
+    const drag = async (toX: number, upX = toX) => {
+      for (const [type, clientX] of [
+        ["pointerdown", 0],
+        ["pointermove", toX],
+        ["pointerup", upX],
+      ] as const) {
+        await act(async () => {
+          handle.dispatchEvent(
+            new PointerEvent(type, { bubbles: true, clientX }),
+          );
+        });
+      }
+    };
+
+    table.style.setProperty("--table-pinned-max", "171px");
+    await drag(200);
+    expect(onColumnWidthChange).not.toHaveBeenCalled();
+    await drag(-50);
+    expect(onColumnWidthChange).toHaveBeenLastCalledWith("path", 121);
+    await drag(-6, 79);
+    expect(onColumnWidthChange).toHaveBeenCalledTimes(1);
+
+    table.style.removeProperty("--table-pinned-max");
+    await drag(200);
+    expect(onColumnWidthChange).toHaveBeenLastCalledWith("path", 371);
+  });
+
+  it("marks a table while it is scrolled sideways", async () => {
+    await render(
+      <DashboardPanelChart
+        panel={panel("table")}
+        rows={[{ path: "/pricing", views: 30 }]}
+      />,
+    );
+    const box = container.querySelector("table")?.parentElement;
+    const scrollTo = (left: number) =>
+      act(() => {
+        if (box) box.scrollLeft = left;
+        box?.dispatchEvent(new Event("scroll"));
+      });
+    expect(box?.hasAttribute("data-scrolled")).toBe(false);
+    scrollTo(40);
+    expect(box?.hasAttribute("data-scrolled")).toBe(true);
+    scrollTo(0);
+    expect(box?.hasAttribute("data-scrolled")).toBe(false);
   });
 
   it("links session cells to replays only when the app turns them on", async () => {
