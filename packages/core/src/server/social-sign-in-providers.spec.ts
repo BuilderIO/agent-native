@@ -89,9 +89,10 @@ describe("resolveDeploymentSignInMethods", () => {
       clientId: "oaiapp_public",
     });
     expect(resolveDeploymentSignInMethods().chatgpt).toBe(true);
-    expect(
-      buildChatGptOAuthProviderConfig({ clientId: "oaiapp_public" }),
-    ).toEqual({
+    const publicConfig = buildChatGptOAuthProviderConfig({
+      clientId: "oaiapp_public",
+    });
+    expect(publicConfig).toMatchObject({
       providerId: "chatgpt",
       authorizationUrl: "https://auth.openai.com/api/accounts/authorize",
       tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
@@ -101,6 +102,10 @@ describe("resolveDeploymentSignInMethods", () => {
       scopes: ["openid", "profile", "email"],
       pkce: true,
     });
+    expect(publicConfig.accountSubject({ profile: { sub: "sub_123" } })).toBe(
+      "sub_123",
+    );
+    expect(publicConfig.accountSubject({ profile: {} })).toBe("");
 
     vi.stubEnv("OPENAI_CLIENT_SECRET", "  oai_secret_value  ");
     expect(resolveChatGptSignInCredentials()).toEqual({
@@ -112,7 +117,7 @@ describe("resolveDeploymentSignInMethods", () => {
         clientId: "oaiapp_public",
         clientSecret: "oai_secret_value",
       }),
-    ).toEqual({
+    ).toMatchObject({
       providerId: "chatgpt",
       authorizationUrl: "https://auth.openai.com/api/accounts/authorize",
       tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",

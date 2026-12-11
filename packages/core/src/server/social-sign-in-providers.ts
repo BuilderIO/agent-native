@@ -71,6 +71,8 @@ export function buildChatGptOAuthProviderConfig(
       : { tokenEndpointAuth: { method: "none" as const } }),
     scopes: ["openid", "profile", "email"],
     pkce: true,
+    accountSubject: ({ profile }: { profile: Record<string, unknown> }) =>
+      typeof profile.sub === "string" ? profile.sub : "",
   };
 }
 
