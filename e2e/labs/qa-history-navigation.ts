@@ -23,8 +23,7 @@ export function matchesQaUrlExpectation(
     pattern.source.startsWith(mountedPrefix) &&
     (remainder.startsWith(String.raw`\/`) ||
       remainder.startsWith(String.raw`\?`) ||
-      remainder === "$" ||
-      remainder.startsWith("("));
+      remainder === "$");
   const paths = isMountedExpectation ? [url.pathname] : [pathname];
   return paths.some((path) => {
     pattern.lastIndex = 0;
