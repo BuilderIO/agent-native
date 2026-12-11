@@ -15878,7 +15878,7 @@ const Screen = memo(function Screen({
                       event.preventDefault();
                       event.stopPropagation();
                       buildFrames.mutate(
-                        { designId },
+                        { designId, frameId: screen.id },
                         {
                           onError: (error) =>
                             toast.add({ type: "error", title: error.message }),

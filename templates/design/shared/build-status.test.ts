@@ -22,6 +22,7 @@ describe("buildStatusView", () => {
       { key: changeKey(sent), frameId: "f1", status: "sent" },
       { key: changeKey(missed), frameId: "f1", status: "missed" },
       { key: changeKey(failed), frameId: "f3", status: "error" },
+      { key: changeKey(change("d")), frameId: "f4", status: "unconfirmed" },
     ]);
     expect(view.stateOf(sent)).toBe("building");
     expect(view.stateOf(missed)).toBe("missed");

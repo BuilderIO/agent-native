@@ -8,6 +8,13 @@ import { requireAnStudio } from "../server/lib/an-studio.js";
 import { changeKey, type PendingChange } from "../shared/pending-changes.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
+  // Only the in-app build menu acts on a frame's missed changes; outside agents use build-frame-changes.
+  mcpTool: false,
   description:
     "Retry a change that Build missed on a frame: it goes back into the next Build's changes.",
   schema: z.object({

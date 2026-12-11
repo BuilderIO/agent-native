@@ -19,7 +19,7 @@ export function buildStatusView(rows: readonly BuildRow[]) {
     } else if (row.status === "missed") {
       stateByKey.set(row.key, "missed");
     } else if (
-      (row.status === "error" || row.status === "unconfirmed") &&
+      row.status === "error" &&
       frameBadge[row.frameId] !== "building"
     ) {
       frameBadge[row.frameId] = "build-failed";
