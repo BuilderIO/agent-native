@@ -12,6 +12,7 @@ import {
   ForbiddenError,
   registerHostAccessResolver,
   resolveAccess,
+  resolveAccessMany,
   resolveRegisteredAccessContext,
 } from "./access.js";
 import listResourceShares from "./actions/list-resource-shares.js";
@@ -663,6 +664,97 @@ describe("shareable resource access helpers", () => {
         },
       ],
     });
+  });
+
+  it("applies the org grant to a member of the resource's org while another org is active", async () => {
+    await insertDoc({
+      id: "doc-org-grant-other-active-org",
+      ownerEmail: outsiderEmail,
+      visibility: "org",
+    });
+    await db.insert(docShares).values({
+      id: "share-org-grant-other-active-org",
+      resourceId: "doc-org-grant-other-active-org",
+      principalType: "org",
+      principalId: orgId,
+      role: "editor",
+      createdBy: outsiderEmail,
+      createdAt: "2026-04-30T00:00:00.000Z",
+    });
+    await addOrgMember(orgId, viewerEmail);
+    await addOrgMember(otherOrgId, viewerEmail);
+
+    const roleIn = (activeOrgId: string, email = viewerEmail) =>
+      runWithRequestContext({ userEmail: email, orgId: activeOrgId }, () =>
+        resolveAccess(resourceType, "doc-org-grant-other-active-org"),
+      );
+
+    expect((await roleIn(orgId))?.role).toBe("editor");
+    expect((await roleIn(otherOrgId))?.role).toBe("editor");
+    const nonMemberEmail = "non-member+qa@example.com";
+    await addOrgMember(otherOrgId, nonMemberEmail);
+    expect(await roleIn(otherOrgId, nonMemberEmail)).toBeNull();
+  });
+
+  it("applies the resource-org grant per resource in a batch while another org is active", async () => {
+    for (const id of ["batch-granted", "batch-ungranted"]) {
+      await insertDoc({ id, ownerEmail: outsiderEmail, visibility: "org" });
+    }
+    await db.insert(docShares).values({
+      id: "share-batch-granted",
+      resourceId: "batch-granted",
+      principalType: "org",
+      principalId: orgId,
+      role: "editor",
+      createdBy: outsiderEmail,
+      createdAt: "2026-04-30T00:00:00.000Z",
+    });
+    await addOrgMember(orgId, viewerEmail);
+    await addOrgMember(otherOrgId, viewerEmail);
+
+    const access = await runWithRequestContext(
+      { userEmail: viewerEmail, orgId: otherOrgId },
+      () =>
+        resolveAccessMany(resourceType, ["batch-granted", "batch-ungranted"]),
+    );
+
+    expect(access.get("batch-granted")?.role).toBe("editor");
+    expect(access.get("batch-ungranted")?.role).toBe("viewer");
+  });
+
+  it("does not apply a third-org grant in a batch that the single path ignores", async () => {
+    const thirdOrgId = "org-third";
+    await insertDoc({ id: "batch-third-shared", ownerEmail: outsiderEmail });
+    await insertDoc({
+      id: "batch-third-org-doc",
+      ownerEmail: outsiderEmail,
+      orgId: thirdOrgId,
+    });
+    await db.insert(docShares).values({
+      id: "share-batch-third",
+      resourceId: "batch-third-shared",
+      principalType: "org",
+      principalId: thirdOrgId,
+      role: "editor",
+      createdBy: outsiderEmail,
+      createdAt: "2026-04-30T00:00:00.000Z",
+    });
+    await addOrgMember(thirdOrgId, viewerEmail);
+    await addOrgMember(otherOrgId, viewerEmail);
+
+    const ctx = { userEmail: viewerEmail, orgId: otherOrgId };
+    const single = await runWithRequestContext(ctx, () =>
+      resolveAccess(resourceType, "batch-third-shared"),
+    );
+    const batch = await runWithRequestContext(ctx, () =>
+      resolveAccessMany(resourceType, [
+        "batch-third-shared",
+        "batch-third-org-doc",
+      ]),
+    );
+
+    expect(single).toBeNull();
+    expect(batch.get("batch-third-shared") ?? null).toBeNull();
   });
 
   it("filters list access across owner, private, org, public, user share, org share, and anonymous contexts", async () => {
