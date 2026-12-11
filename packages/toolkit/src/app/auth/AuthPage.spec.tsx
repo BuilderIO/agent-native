@@ -284,9 +284,14 @@ describe("AuthPage", () => {
 
     expect(html).toContain('class="auth-centered"');
     expect(html).toContain('class="hosted-sign-in-header"');
+    expect(html).toContain('class="hosted-sign-in-mark"');
+    expect(html).toContain("hosted-sign-in-card");
     expect(html).toContain('id="login-form"');
     expect(html).toContain('data-i18n="welcomeToApp"');
     expect(html).toContain("Welcome to Slides");
+    expect(html.indexOf('class="hosted-sign-in-header"')).toBeLessThan(
+      html.indexOf("hosted-sign-in-card"),
+    );
     expect(html).not.toContain('data-agent-native-marketing-home="true"');
     expect(html).not.toContain('class="marketing-panel"');
     expect(html).not.toContain('data-agent-native-wave="true"');
@@ -306,8 +311,10 @@ describe("AuthPage", () => {
 
     expect(html).toContain("Welcome to Agent-Native");
     expect(html).toContain("Sign in or create your account");
+    expect(html).toContain('class="hosted-sign-in-header"');
     expect(html).not.toContain('class="app-status-badge"');
     expect(html).not.toContain('class="marketing-panel"');
+    expect(html).not.toContain("grid-backdrop");
   });
 
   it("keeps the auth background empty in server HTML for login and signup", () => {
