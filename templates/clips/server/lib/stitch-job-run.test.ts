@@ -94,6 +94,8 @@ import {
 } from "./stitch-job-store.js";
 import {
   downloadStitchSource,
+  loadOwnedStitchSources,
+  MAX_STITCH_SOURCES,
   recoverStitchJobs,
   resolveStitchDestinationProvider,
   runDurableStitchJob,
@@ -214,6 +216,43 @@ describe("source downloads", () => {
     );
   });
 
+  it("signs the read of an older own-storage source with no storage mode", async () => {
+    mocks.fetchMedia.mockResolvedValue(bodyResponse([new Uint8Array(4)]));
+    await downloadStitchSource(
+      { ...recording, storageMode: null },
+      join(dir, "a.mp4"),
+      { remaining: 100 },
+    );
+    expect(mocks.fetchMedia).toHaveBeenCalledWith(
+      recording.videoUrl,
+      expect.objectContaining({
+        storageMode: "own",
+        ownerEmail: "owner@example.com",
+      }),
+    );
+  });
+
+  it("caps the sources of a server stitch but not of one combined in the browser", async () => {
+    const ids = Array.from(
+      { length: MAX_STITCH_SOURCES + 1 },
+      (_, i) => `src-${i}`,
+    );
+    mocks.sources = ids.map((id) => ({
+      id,
+      title: id,
+      status: "ready",
+      videoUrl: `https://storage.example/clips/${id}.mp4`,
+      videoFormat: "mp4",
+      videoSizeBytes: 10,
+    }));
+    await expect(
+      loadOwnedStitchSources(ids, "owner@example.com"),
+    ).rejects.toThrow(`at most ${MAX_STITCH_SOURCES}`);
+    await expect(
+      loadOwnedStitchSources(ids, "owner@example.com", { checkSizes: false }),
+    ).resolves.toHaveLength(ids.length);
+  });
+
   it("refuses a source whose declared size is over its limit", async () => {
     mocks.fetchMedia.mockResolvedValue(
       bodyResponse([new Uint8Array(4)], { "content-length": "50" }),
@@ -330,6 +369,38 @@ describe("uploads", () => {
     ).rejects.toThrow(/did not accept part 1/);
     expect(abortSession).toHaveBeenCalledTimes(1);
     expect(provider.resumable.completeSession).not.toHaveBeenCalled();
+  });
+
+  it("leaves the abort of a failed upload to the caller when asked", async () => {
+    const path = join(dir, "out.mp4");
+    await writeFile(path, new Uint8Array(1024));
+    const abortSession = vi.fn(async () => {});
+    const provider = {
+      id: "s3",
+      name: "S3",
+      resumable: {
+        startSession: vi.fn(async () => ({ meta: {} })),
+        relayChunk: vi.fn(() => new Promise(() => {})),
+        completeSession: vi.fn(),
+        abortSession,
+      },
+    };
+    const deferred: Array<() => Promise<void>> = [];
+    await expect(
+      uploadStitchedFile({
+        recordingId: "dest",
+        ownerEmail: "owner@example.com",
+        path,
+        sizeBytes: 1024,
+        provider: provider as never,
+        partTimeoutMs: 30,
+        deferAbort: (abort) => deferred.push(abort),
+      }),
+    ).rejects.toThrow(/did not accept part 1/);
+    expect(abortSession).not.toHaveBeenCalled();
+    expect(deferred).toHaveLength(1);
+    await Promise.all(deferred.map((abort) => abort()));
+    expect(abortSession).toHaveBeenCalledTimes(1);
   });
 
   it("refuses to buffer a large video for a provider without multipart upload", async () => {

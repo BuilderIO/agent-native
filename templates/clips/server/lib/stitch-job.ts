@@ -125,6 +125,7 @@ export interface StitchVideoStream {
   width: number;
   height: number;
   pixFmt: string | null;
+  timeBase?: string | null;
   /** The stream's `start_time`; null when ffprobe does not report one. */
   startMs?: number | null;
 }
@@ -215,6 +216,7 @@ export function parseFfprobeOutput(raw: unknown): StitchSourceProbe {
           width,
           height,
           pixFmt: str(videoStream.pix_fmt),
+          timeBase: str(videoStream.time_base),
           startMs: startMsOf(videoStream),
         }
       : null;
@@ -298,10 +300,13 @@ export function planStitch(probes: readonly StitchSourceProbe[]): StitchPlan {
       v.profile !== first.profile ||
       v.width !== first.width ||
       v.height !== first.height ||
-      v.pixFmt !== first.pixFmt,
+      v.pixFmt !== first.pixFmt ||
+      (v.timeBase ?? null) !== (first.timeBase ?? null),
   );
   if (videoMismatch) {
-    return reencode("video codec, profile, size or pixel format differ");
+    return reencode(
+      "video codec, profile, size, pixel format or time base differ",
+    );
   }
   if (audio === "some") {
     return reencode("some sources have audio and some do not");
@@ -842,7 +847,7 @@ export async function loadOwnedStitchSources(
   if (ids.length < 2) {
     throw new Error("stitch-recordings needs at least 2 sourceRecordingIds");
   }
-  if (ids.length > MAX_STITCH_SOURCES) {
+  if (checkSizes && ids.length > MAX_STITCH_SOURCES) {
     throw new Error(
       `stitch-recordings accepts at most ${MAX_STITCH_SOURCES} sourceRecordingIds`,
     );
@@ -981,7 +986,7 @@ export async function downloadStitchSource(
   try {
     const response = await fetchRecordingMediaResponse(videoUrl, {
       recordingId: recording.id,
-      storageMode: recording.storageMode,
+      storageMode: recording.storageMode === "hosted" ? "hosted" : "own",
       ownerEmail: recording.ownerEmail,
       orgId: recording.orgId,
       timeoutMs: options.maxMs ?? STITCH_SOURCE_TRANSFER_MAX_MS,
@@ -1082,6 +1087,7 @@ export async function uploadStitchedFile(input: {
   provider: FileUploadProvider;
   signal?: AbortSignal;
   partTimeoutMs?: number;
+  deferAbort?: (abort: () => Promise<void>) => void;
 }): Promise<FileUploadResult> {
   const { recordingId, ownerEmail, path, sizeBytes, provider, signal } = input;
   const partTimeoutMs = input.partTimeoutMs ?? STITCH_UPLOAD_PART_TIMEOUT_MS;
@@ -1165,8 +1171,12 @@ export async function uploadStitchedFile(input: {
           );
           return { url, provider: provider.id };
         } catch (error) {
-          if (started && resumable.abortSession) {
-            await resumable.abortSession(started).catch((abortError) => {
+          const abortSession = resumable.abortSession;
+          if (started && abortSession && input.deferAbort) {
+            const session = started;
+            input.deferAbort(() => abortSession(session));
+          } else if (started && abortSession) {
+            await abortSession(started).catch((abortError) => {
               console.warn(
                 "[stitch-job] could not abort the multipart upload",
                 {
@@ -1443,6 +1453,7 @@ async function runStitchJob(
   const started = Date.now();
   let dir: string | null = null;
   let uploadedUrl: string | null = null;
+  const abandoned: { abort: (() => Promise<void>) | null } = { abort: null };
   try {
     // observed-write-ok: per-job temp dir, removed in finally
     dir = await mkdtemp(join(tmpdir(), "clips-stitch-"));
@@ -1504,6 +1515,9 @@ async function runStitchJob(
       sizeBytes: result.sizeBytes,
       provider,
       signal,
+      deferAbort: (abort) => {
+        abandoned.abort = abort;
+      },
     });
     uploadedUrl = upload.url;
     const bound = await isS3ObjectUrlBoundToRecording(upload.url, recordingId);
@@ -1554,6 +1568,17 @@ async function runStitchJob(
     } catch (failError) {
       if (isLeaseLost(failError)) return { status: "lost" };
       throw failError;
+    }
+    if (abandoned.abort) {
+      await abandoned.abort().catch((cleanupError: unknown) => {
+        console.warn("[stitch-job] could not abort the multipart upload", {
+          recordingId,
+          error:
+            cleanupError instanceof Error
+              ? cleanupError.message
+              : String(cleanupError),
+        });
+      });
     }
     if (uploadedUrl) {
       await deleteStoredMediaUrl(uploadedUrl, { recordingId }).catch(

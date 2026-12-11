@@ -46,6 +46,7 @@ describe("parseFfprobeOutput", () => {
           width: 1280,
           height: 720,
           pix_fmt: "yuv420p",
+          time_base: "1/1000",
           start_time: "0.000000",
         },
         {
@@ -66,6 +67,7 @@ describe("parseFfprobeOutput", () => {
         width: 1280,
         height: 720,
         pixFmt: "yuv420p",
+        timeBase: "1/1000",
         startMs: 0,
       },
       audio: {
@@ -261,6 +263,22 @@ describe("planStitch", () => {
             pixFmt: "yuv420p",
           },
         }),
+      ]).mode,
+    ).toBe("reencode");
+  });
+
+  it("re-encodes when the video time base differs", () => {
+    const video = {
+      codec: "h264",
+      profile: "High",
+      width: 1920,
+      height: 1080,
+      pixFmt: "yuv420p",
+    };
+    expect(
+      planStitch([
+        mp4({ video: { ...video, timeBase: "1/30000" } }),
+        mp4({ video: { ...video, timeBase: "1/15360" } }),
       ]).mode,
     ).toBe("reencode");
   });

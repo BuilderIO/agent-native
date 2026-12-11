@@ -160,6 +160,7 @@ export function StitchManager({
       // background. The new recording exists at once as "processing", so the
       // user can open it or close the tab.
       let result: unknown;
+      let inBrowser = false;
       try {
         result = await stitch.mutateAsync({
           title,
@@ -169,6 +170,7 @@ export function StitchManager({
         // Hosts without ffmpeg (or without long-running processes) cannot
         // stitch on the server: combine in the browser like before.
         if (!isServerStitchUnavailable(err)) throw err;
+        inBrowser = true;
         result = await stitchInBrowser();
       }
       const newRecordingId = (result as { id?: string } | null)?.id;
@@ -176,9 +178,13 @@ export function StitchManager({
         ? await copyFreshRecordingShareLink(newRecordingId, session)
         : false;
       toast.success(t("stitchManager.created"), {
-        description: copied
-          ? `${t("stitchManager.processingDescription")} ${t("recordRoute.linkCopied")}`
-          : t("stitchManager.processingDescription"),
+        description: inBrowser
+          ? copied
+            ? t("recordRoute.linkCopied")
+            : undefined
+          : copied
+            ? `${t("stitchManager.processingDescription")} ${t("recordRoute.linkCopied")}`
+            : t("stitchManager.processingDescription"),
         duration: 8_000,
         ...(newRecordingId && !copied
           ? {

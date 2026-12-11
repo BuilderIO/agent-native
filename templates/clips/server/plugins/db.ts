@@ -1514,7 +1514,7 @@ export const migrations = runMigrations(
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
     {
-      version: 114,
+      version: 115,
       name: "clips-stitch-jobs",
       // Mirrors `stitchJobs` in server/db/schema.ts.
       sql: `CREATE TABLE IF NOT EXISTS clips_stitch_jobs (
