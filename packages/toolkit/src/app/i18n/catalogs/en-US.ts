@@ -4165,7 +4165,7 @@ const messages = {
   "googleServices.reconnect": "Reconnect",
   "googleServices.retry": "Retry",
   "googleServices.loadFailed": "Couldn't check Google access.",
-  "connectAgent.pillLabel": "Connect to your agent",
+  "connectAgent.pillLabel": "Connect all your agents",
   "connectAgent.copiedLabel": "Copied prompt",
   "connectAgent.copyFailed": "Could not copy prompt",
   "connectAgent.menuItem": "Connect to your agent",

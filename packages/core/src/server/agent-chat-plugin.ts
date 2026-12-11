@@ -255,6 +255,7 @@ import {
 } from "../file-upload/thread-image-history.js";
 import {
   filterFrameworkToolGroups,
+  frameworkGroupEnabled,
   resolveFrameworkTools,
   type FrameworkToolGroup,
 } from "../framework-tools.js";
@@ -5685,6 +5686,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         },
         model: resolveConfiguredAgentModel(options),
         appId: options?.appId,
+        workspaceAppDiscovery: frameworkGroupEnabled(
+          disabledFrameworkGroups,
+          "workspaceApps",
+        ),
         hostedHarnessConfig,
         apiKey: options?.apiKey,
         ...resolveInteractiveAgentRunOptions(options),
@@ -6068,6 +6073,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           },
           model: resolveConfiguredAgentModel(options),
           appId: options?.appId,
+          workspaceAppDiscovery: frameworkGroupEnabled(
+            disabledFrameworkGroups,
+            "workspaceApps",
+          ),
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,
