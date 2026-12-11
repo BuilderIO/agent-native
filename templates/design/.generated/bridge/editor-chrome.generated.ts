@@ -662,7 +662,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     --_selection-tone: initial;
     --_selection-tone-fill: initial;
     --_selection-tone-contrast: initial;
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: initial;
   }
 
@@ -678,7 +677,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-component-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -697,7 +695,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-instance-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: dashed;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -716,7 +713,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-variant-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-variant-label,
       var(--_selection-tone)
@@ -755,19 +751,12 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-outline {
+    --_outline-ink: var(--_selection-ink);
+
     box-sizing: border-box;
     pointer-events: none;
-    border-width: 1px;
-    border-style: var(--_selection-tone-stroke, solid);
-    border-color: var(--_selection-ink);
-  }
-
-  .canvas-selection-outline[data-inset] {
-    border: none;
-    outline-width: 1px;
-    outline-style: var(--_selection-tone-stroke, solid);
-    outline-color: var(--_selection-ink);
-    outline-offset: -1px;
+    border: 0;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
   }
 
   .canvas-selection-outline[data-hovered]:not(
@@ -775,37 +764,33 @@ export const editorChromeBridgeScript: string = `"use strict";
       [data-dragging],
       [data-focused]
     ) {
-    border-color: var(--_selection-hover);
-    outline-color: var(--_selection-hover);
+    --_outline-ink: var(--_selection-hover);
   }
 
   .canvas-selection-outline[data-soft] {
-    border-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    outline-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    background: color-mix(in oklab, var(--_selection-ink) 5%, transparent);
+    --_outline-ink: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
   }
 
-  .canvas-selection-outline:not([data-inset]):where(
-      [data-locked],
-      [data-dashed]
-    ) {
-    border-style: dashed;
-  }
-
-  .canvas-selection-outline[data-inset]:where([data-locked], [data-dashed]) {
-    outline-style: dashed;
+  .canvas-selection-outline:where(
+    [data-locked],
+    [data-dashed],
+    [data-tone="instance"]
+  ) {
+    border: var(--_chrome-line, 1px) dashed var(--_outline-ink);
+    box-shadow: none;
   }
 
   .canvas-selection-handle {
     box-sizing: border-box;
     inline-size: var(--space-2);
     block-size: var(--space-2);
-    border-width: 1px;
-    border-style: solid;
+    border: 0;
     border-radius: var(--radius-1, 2px);
-    border-color: var(--_selection-ink);
     background: var(--_selection-on-ink);
-    box-shadow: var(--shadow-1);
+    box-shadow:
+      inset 0 0 0 var(--_chrome-line, 1px) var(--_selection-ink),
+      0 var(--_chrome-line, 1px) calc(var(--_chrome-line, 1px) * 2)
+        var(--gray-a5);
   }
 
   .canvas-selection-handle:where([data-kind="rotate"], [data-kind="radius"]) {
@@ -4483,6 +4468,12 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function chromeLineScale() {
       return 1 / Math.max(0.05, Math.max(editorChromeScaleX, editorChromeScaleY));
+    }
+    function scaleChromeBox(el, width, height, origin) {
+      el.style.width = width + "px";
+      el.style.height = height + "px";
+      el.style.transformOrigin = origin;
+      el.style.transform = "scale(" + chromeScaleX() + "," + chromeScaleY() + ")";
     }
     function syncEditorChromeScaleVar(name, value) {
       var style = document.documentElement.style;
@@ -8243,7 +8234,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(shieldOverlay);
     var highlightOverlay = document.createElement("div");
     highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
-    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;border-width:1.5px;display:none;";
+    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;display:none;";
     highlightOverlay.className = "canvas-selection-outline";
     highlightOverlay.setAttribute("data-hovered", "");
     appendEditorChromeNode(highlightOverlay);
@@ -8252,7 +8243,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "data-agent-native-edit-overlay",
       "marquee-selection"
     );
-    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
+    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;box-shadow:inset 0 0 0 var(--_chrome-line,1px) var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
     appendEditorChromeNode(marqueeSelectionOverlay);
     var parentAutoLayoutOverlay = document.createElement("div");
     parentAutoLayoutOverlay.setAttribute(
@@ -8562,11 +8553,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var tagTop = rect.top - tagHeight - 6 * line;
       if (tagTop < 4 * line) tagTop = rect.bottom + 40 * line;
       componentTagOverlay.style.display = "block";
-      componentTagOverlay.style.fontSize = 11 * line + "px";
-      componentTagOverlay.style.lineHeight = 16 * line + "px";
-      componentTagOverlay.style.padding = 2 * line + "px " + 6 * line + "px";
-      componentTagOverlay.style.borderRadius = 4 * line + "px";
-      componentTagOverlay.style.borderWidth = 1 * line + "px";
+      componentTagOverlay.style.fontSize = "11px";
+      componentTagOverlay.style.lineHeight = "16px";
+      componentTagOverlay.style.padding = "2px 6px";
+      componentTagOverlay.style.borderRadius = "4px";
+      componentTagOverlay.style.transformOrigin = "0 0";
+      componentTagOverlay.style.transform = "scale(" + line + ")";
       componentTagOverlay.style.left = rect.left + "px";
       componentTagOverlay.style.top = tagTop + "px";
     }
@@ -9144,7 +9136,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       siblings.forEach(function(instance, index) {
         var overlay = repeatInstanceOverlays[index];
-        overlay.style.borderWidth = line + "px";
+        overlay.style.setProperty("--_chrome-line", line + "px");
         positionOverlay(overlay, instance);
       });
     }
@@ -9166,19 +9158,25 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sy = chromeScaleY();
       var line = chromeLineScale();
       var softChrome = overlay.getAttribute("data-agent-native-soft-chrome") === "true";
-      overlay.style.borderWidth = (softChrome ? 1 : 1.5) * line + "px";
+      overlay.style.setProperty(
+        "--_chrome-line",
+        (softChrome ? 1 : 1.5) * line + "px"
+      );
       overlay.querySelectorAll(
         "[data-agent-native-edit-overlay='multi-selection-handle']"
       ).forEach(function(handle) {
         var pos = handle.getAttribute("data-corner") || "";
         handle.style.pointerEvents = readOnly ? "none" : "auto";
-        handle.style.width = 7 * sx + "px";
-        handle.style.height = 7 * sy + "px";
-        handle.style.borderWidth = 1 * line + "px";
-        if (pos.indexOf("n") !== -1) handle.style.top = -4 * sy + "px";
-        if (pos.indexOf("s") !== -1) handle.style.bottom = -4 * sy + "px";
-        if (pos.indexOf("w") !== -1) handle.style.left = -4 * sx + "px";
-        if (pos.indexOf("e") !== -1) handle.style.right = -4 * sx + "px";
+        scaleChromeBox(
+          handle,
+          7,
+          7,
+          (pos.indexOf("w") !== -1 ? "left" : "right") + " " + (pos.indexOf("n") !== -1 ? "top" : "bottom")
+        );
+        if (pos.indexOf("n") !== -1) handle.style.top = -2.75 * sy + "px";
+        if (pos.indexOf("s") !== -1) handle.style.bottom = -2.75 * sy + "px";
+        if (pos.indexOf("w") !== -1) handle.style.left = -2.75 * sx + "px";
+        if (pos.indexOf("e") !== -1) handle.style.right = -2.75 * sx + "px";
       });
     }
     var passiveSelectionOverlayPoolStyle = "default";
@@ -11680,10 +11678,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style[horizontal] = -hit.outwardX + "px";
         handle.style[vertical] = -hit.outwardY + "px";
         var mark = handle.firstElementChild;
-        mark.style.width = mark.style.height = 7 * line + "px";
-        mark.style.borderWidth = line + "px";
-        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
-        mark.style[vertical] = hit.outwardY - 4 * line + "px";
+        scaleChromeBox(mark, 7, 7, horizontal + " " + vertical);
+        mark.style[horizontal] = hit.outwardX - 2.75 * line + "px";
+        mark.style[vertical] = hit.outwardY - 2.75 * line + "px";
       });
       var radiusHandleKeys = cornerRadiusHandleKeys(el);
       ensureCornerRadiusHandles(radiusHandleKeys);
@@ -11705,9 +11702,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style.visibility = isRadiusHandleVisible ? "visible" : "hidden";
         handle.style.pointerEvents = isRadiusHandleVisible ? "auto" : "none";
         handle.style.zIndex = isRadiusHandleVisible ? "5" : "2";
-        handle.style.width = size + "px";
-        handle.style.height = size + "px";
-        handle.style.borderWidth = 1.5 * line + "px";
+        scaleChromeBox(handle, 9, 9, "0 0");
+        handle.style.setProperty("--_chrome-line", "1.5px");
         handle.style.removeProperty("left");
         handle.style.removeProperty("right");
         handle.style.removeProperty("top");
@@ -11902,11 +11898,16 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sx = chromeScaleX();
       var sy = chromeScaleY();
       var line = chromeLineScale();
-      highlightOverlay.style.borderWidth = (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px";
+      highlightOverlay.style.setProperty(
+        "--_chrome-line",
+        (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px"
+      );
       parentAutoLayoutOverlay.style.borderWidth = 1 * line + "px";
-      selectionOverlay.style.outlineWidth = 1.5 * line + "px";
-      selectionOverlay.style.outlineOffset = -1.5 * line + "px";
-      marqueeSelectionOverlay.style.borderWidth = 1 * line + "px";
+      selectionOverlay.style.setProperty("--_chrome-line", 1.5 * line + "px");
+      marqueeSelectionOverlay.style.setProperty(
+        "--_chrome-line",
+        1 * line + "px"
+      );
       passiveSelectionOverlays.forEach(scalePassiveSelectionOverlay);
       if (selectedEl) updateSpacingOverlay(selectedEl);
       applySelectionHandleHitGeometry(selectedEl);
@@ -15358,9 +15359,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       selectionOverlay.querySelectorAll("[data-agent-native-line-endpoint-handle]").forEach(function(handle) {
         var point = ends[handle.getAttribute("data-agent-native-line-endpoint-handle")];
         if (!point || !(handle instanceof HTMLElement)) return;
-        handle.style.width = size + "px";
-        handle.style.height = size + "px";
-        handle.style.borderWidth = 1 * line + "px";
+        scaleChromeBox(handle, 7, 7, "0 0");
         handle.style.left = point.x - insetX - size / 2 + "px";
         handle.style.top = point.y - insetY - size / 2 + "px";
       });
@@ -17578,10 +17577,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       transformBadge.textContent = text;
       transformBadge.style.display = "block";
-      transformBadge.style.fontSize = 11 * line + "px";
-      transformBadge.style.padding = 3 * line + "px " + 5 * line + "px";
-      transformBadge.style.borderRadius = 4 * line + "px";
-      transformBadge.style.borderWidth = 1 * line + "px";
+      transformBadge.style.fontSize = "11px";
+      transformBadge.style.padding = "3px 5px";
+      transformBadge.style.borderRadius = "4px";
+      transformBadge.style.borderWidth = "1px";
+      transformBadge.style.transformOrigin = "0 0";
+      transformBadge.style.transform = "scale(" + line + ")";
       transformBadge.style.left = clientX + 12 * line + "px";
       transformBadge.style.top = clientY + 12 * line + "px";
     }
@@ -20875,13 +20876,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!sizeBadge.isConnected) appendEditorChromeNode(sizeBadge);
       sizeBadge.textContent = text;
       sizeBadge.style.display = "block";
-      sizeBadge.style.borderRadius = 3 * scale + "px";
-      sizeBadge.style.padding = 2 * scale + "px " + 4 * scale + "px";
-      sizeBadge.style.fontSize = 10 * scale + "px";
-      sizeBadge.style.lineHeight = 16 * scale + "px";
+      sizeBadge.style.borderRadius = "3px";
+      sizeBadge.style.padding = "2px 4px";
+      sizeBadge.style.fontSize = "10px";
+      sizeBadge.style.lineHeight = "16px";
       sizeBadge.style.left = rect.left + rect.width / 2 + "px";
       sizeBadge.style.top = rect.bottom + 6 * scale + "px";
-      sizeBadge.style.transform = "translateX(-50%)";
+      sizeBadge.style.transformOrigin = "0 0";
+      sizeBadge.style.transform = "scale(" + scale + ") translateX(-50%)";
     }
     var textBaselineCanvas = null;
     function hideTextBaselines() {
@@ -20925,8 +20927,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         node.style.left = lines[i].left + "px";
         node.style.width = Math.max(0, lines[i].right - lines[i].left) + "px";
-        node.style.top = lines[i].y - scale / 2 + "px";
-        node.style.height = scale + "px";
+        node.style.top = lines[i].y - 0.5 + "px";
+        node.style.height = "1px";
+        node.style.transform = "scaleY(" + scale + ")";
       }
     }
     function hideSizeBadge() {

@@ -14140,6 +14140,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       {showPixelGrid && !focusedInteract ? (
         <div
           ref={pixelGridRef}
+          aria-hidden="true"
+          data-pixel-grid
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
             backgroundImage: PIXEL_GRID_BACKGROUND_IMAGE,
@@ -14487,7 +14489,7 @@ function DraftPrimitiveLayer({
         )}
         style={{
           inset: preview ? 0 : -SCREEN_CHROME_INSET * chromeScale,
-          borderWidth: 1.5 * chromeScale,
+          ...chromeLine(1.5 * chromeScale),
           transition: getChromeBorderTransition(chromeSettling),
         }}
       />
@@ -16208,7 +16210,7 @@ const Screen = memo(function Screen({
               showHoverChrome ? "opacity-100" : "opacity-0",
             )}
             style={{
-              borderWidth: chromeScale,
+              ...chromeLine(chromeScale),
               transition: getChromeBorderTransition(
                 chromeSettling && showHoverChrome,
               ),
@@ -16802,7 +16804,7 @@ function BreakpointPreviewRow({
                   "absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity",
                   "group-hover/artboard:opacity-100",
                 )}
-                style={{ borderWidth: chromeScale }}
+                style={chromeLine(chromeScale)}
                 aria-hidden="true"
               />
               <SelectionOutline
@@ -16812,7 +16814,7 @@ function BreakpointPreviewRow({
                   "absolute inset-0 rounded-[inherit] transition-colors",
                   !isActive && "border-line-subtle",
                 )}
-                style={{ borderWidth: isActive ? 1.5 * chromeScale : 1 }}
+                style={chromeLine(isActive ? 1.5 * chromeScale : 1)}
                 aria-hidden="true"
               />
             </SelectionSurface>
@@ -16927,6 +16929,10 @@ function GroupSelectionBox({
   );
 }
 
+function chromeLine(px: number): CSSProperties {
+  return { "--_chrome-line": `${px}px` } as CSSProperties;
+}
+
 function PassiveSelectionBox({
   geometry,
   dragging,
@@ -16951,7 +16957,7 @@ function PassiveSelectionBox({
         top: SURFACE_PADDING + geometry.y,
         width: geometry.width,
         height: geometry.height,
-        borderWidth: 1.5 * chromeScale,
+        ...chromeLine(1.5 * chromeScale),
         transition: getSelectionBoxTransition(chromeSettling),
         transform: geometry.rotation
           ? `rotate(${geometry.rotation}deg)`
@@ -17057,8 +17063,7 @@ function SelectionBox({
         top: SURFACE_PADDING + geometry.y,
         width: geometry.width,
         height: geometry.height,
-        outlineWidth: 1.5 * chromeScale,
-        outlineOffset: -1.5 * chromeScale,
+        ...chromeLine(1.5 * chromeScale),
         transition: getSelectionBoxTransition(chromeSettling),
         transform: geometry.rotation
           ? `rotate(${geometry.rotation}deg)`
@@ -17362,7 +17367,7 @@ function cornerHandleStyle(
     transition: getChromeHandleTransition(chromeSettling),
     width: size,
     height: size,
-    borderWidth: Math.max(1, 1.25 * chromeScale),
+    ...chromeLine(1.25 * chromeScale),
     ...(handle.includes("n") ? { top: offsetY } : { bottom: offsetY }),
     ...(handle.includes("w") ? { left: offsetX } : { right: offsetX }),
   };

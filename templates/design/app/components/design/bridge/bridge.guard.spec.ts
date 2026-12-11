@@ -3368,11 +3368,14 @@ it(
         document.documentElement.removeAttribute("style");
         return {
           hostAccent: host.style.getPropertyValue("--canvas-accent"),
-          outline: getComputedStyle(selection).outlineColor,
+          outline: getComputedStyle(selection).boxShadow,
         };
       });
       expect(outlineColorBeforeHydration.hostAccent).toBe("hsl(205 100% 53%)");
-      expect(outlineColorBeforeHydration.outline).toBe("rgb(15, 155, 255)");
+      // oracle-change: The selection stroke is an inset box-shadow, so its colour is read from there.
+      expect(outlineColorBeforeHydration.outline).toMatch(
+        /^rgb\(15, 155, 255\) /,
+      );
 
       await page.keyboard.down("Space");
       await page.waitForFunction(() =>
@@ -11361,8 +11364,10 @@ it(
             "[data-agent-native-spacing-badge]",
           )!;
           return {
-            selOutline: parseFloat(sel.style.outlineWidth),
-            handleW: parseFloat(handle ? handle.style.width : "0"),
+            selOutline: parseFloat(
+              sel.style.getPropertyValue("--_chrome-line"),
+            ),
+            handleW: handle ? handle.getBoundingClientRect().width : 0,
             badgeFont: parseFloat(window.getComputedStyle(badge).fontSize),
             badgeShown: window.getComputedStyle(badge).display === "block",
           };
