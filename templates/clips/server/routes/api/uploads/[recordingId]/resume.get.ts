@@ -404,8 +404,8 @@ export default defineEventHandler(async (event: H3Event) => {
 
     const stored = new Set(
       (generationId
-        ? await listRecordingChunkKeys(ownerEmail, recordingId, generationId)
-        : await listRecordingChunkKeys(ownerEmail, recordingId)
+        ? await listRecordingChunkKeys({ ownerEmail, orgId }, recordingId, generationId)
+        : await listRecordingChunkKeys({ ownerEmail, orgId }, recordingId)
       )
         .map(recordingChunkIndexFromKey)
         .filter((index): index is number => index !== null),
@@ -422,8 +422,8 @@ export default defineEventHandler(async (event: H3Event) => {
       attemptId,
       ...(generationId ? { uploadGenerationId: generationId } : {}),
       bytesReceived: generationId
-        ? await sumRecordingChunkBytes(ownerEmail, recordingId, generationId)
-        : await sumRecordingChunkBytes(ownerEmail, recordingId),
+        ? await sumRecordingChunkBytes({ ownerEmail, orgId }, recordingId, generationId)
+        : await sumRecordingChunkBytes({ ownerEmail, orgId }, recordingId),
       nextChunkIndex,
     };
   });

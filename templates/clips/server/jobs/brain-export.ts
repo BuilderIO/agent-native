@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, isNull } from "drizzle-orm";
@@ -9,7 +10,6 @@ import {
   parseBrainExportState,
   writeBrainExportState,
 } from "../lib/brain-export-state.js";
-import { ownerEmailMatches } from "../lib/recordings.js";
 import { recoverIdleTrackUploads } from "../lib/rich-track-recovery.js";
 import { reapExpiredUploads } from "../lib/upload-lease.js";
 
@@ -36,8 +36,7 @@ async function seedRecentBrainExports(): Promise<void> {
         AND LENGTH(TRIM(COALESCE(recording_transcripts.full_text, ''))) > 0
         AND NOT EXISTS (
           SELECT 1 FROM application_state
-          WHERE application_state.session_id = recordings.owner_email
-            AND application_state.key = $4 || recordings.id
+          WHERE application_state.key = $4 || recordings.id
         )
       ORDER BY recordings.created_at DESC
       LIMIT $5`,
@@ -111,6 +110,7 @@ export async function runBrainExportSweepOnce(): Promise<void> {
       Date.parse(state.nextAttemptAt ?? "") > now
     )
       continue;
+    let owned: { ownerEmail: string; orgId: string | null } | null = null;
     try {
       const [recording] = await getDb()
         .select({
@@ -121,13 +121,21 @@ export async function runBrainExportSweepOnce(): Promise<void> {
         .where(
           and(
             eq(schema.recordings.id, recordingId),
-            ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
             eq(schema.recordings.status, "ready"),
             isNull(schema.recordings.trashedAt),
           ),
         )
         .limit(1);
-      if (!recording) continue;
+      // The state row must sit in the owner's session inside the recording's
+      // persisted org; any other session is another org's state.
+      if (
+        !recording ||
+        row.session_id !==
+          appStateSessionIdForUser(recording.ownerEmail, recording.orgId)
+      ) {
+        continue;
+      }
+      owned = recording;
       await runWithRequestContext(
         {
           userEmail: recording.ownerEmail,
@@ -138,19 +146,27 @@ export async function runBrainExportSweepOnce(): Promise<void> {
       );
     } catch (error) {
       const attempts = state.attempts + 1;
-      await runWithRequestContext({ userEmail: ownerEmail }, () =>
-        writeBrainExportState({
-          recordingId,
-          status: "failed",
-          attempts,
-          reason: "brain-export-worker-failed",
-          updatedAt: new Date().toISOString(),
-          nextAttemptAt: new Date(
-            Date.now() +
-              Math.min(15 * 60_000, 30_000 * 2 ** Math.max(0, attempts - 1)),
-          ).toISOString(),
-        }),
-      );
+      // No owned row means no org to key the failure state by; log only.
+      if (owned) {
+        await runWithRequestContext(
+          { userEmail: owned.ownerEmail, orgId: owned.orgId ?? undefined },
+          () =>
+            writeBrainExportState({
+              recordingId,
+              status: "failed",
+              attempts,
+              reason: "brain-export-worker-failed",
+              updatedAt: new Date().toISOString(),
+              nextAttemptAt: new Date(
+                Date.now() +
+                  Math.min(
+                    15 * 60_000,
+                    30_000 * 2 ** Math.max(0, attempts - 1),
+                  ),
+              ).toISOString(),
+            }),
+        );
+      }
       console.warn("[brain-export] sweep item failed", {
         recordingId,
         error: error instanceof Error ? error.message : String(error),

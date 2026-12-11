@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 
@@ -53,12 +54,11 @@ async function selectIdleTrackRecordings(params: {
                    OR key LIKE 'recording-rich-draft-%')
               AND updated_at < $1
           )
-          SELECT DISTINCT r.id, r.owner_email, r.org_id, r.status,
+          SELECT DISTINCT idle.session_id, r.id, r.owner_email, r.org_id, r.status,
                  r.media_format, r.storage_mode, r.upload_generation_id
           FROM idle
           JOIN recordings r
             ON r.id = idle.recording_id
-           AND LOWER(r.owner_email) = LOWER(idle.session_id)
           WHERE r.trashed_at IS NULL
             AND COALESCE(r.failure_code, '') <> 'taken_down'
             AND (
@@ -99,7 +99,18 @@ async function selectIdleTrackRecordings(params: {
       params.limit,
     ],
   });
-  return (rows as Array<Record<string, unknown>>).map((row) => ({
+  // Only the owner's session inside the recording's persisted org counts as
+  // that recording's state; the join above matches on the recording id alone.
+  return (rows as Array<Record<string, unknown>>)
+    .filter(
+      (row) =>
+        row.session_id ===
+        appStateSessionIdForUser(
+          String(row.owner_email),
+          typeof row.org_id === "string" ? row.org_id : null,
+        ),
+    )
+    .map((row) => ({
     id: String(row.id),
     ownerEmail: String(row.owner_email).trim().toLowerCase(),
     orgId: typeof row.org_id === "string" ? row.org_id : null,

@@ -29,6 +29,7 @@ import {
 import type { RichTrackId } from "../../../../../../shared/rich-recording.js";
 import { isRetryableUploadInterruption } from "../../../../../../shared/upload-interruption.js";
 import { getDb, schema } from "../../../../../db/index.js";
+import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   hasBurnedRedactions,
   isHeldForRedaction,
@@ -241,8 +242,12 @@ export async function finalizeRecordingTracks(params: {
   authUserId?: string | undefined;
   setStatus: (status: number) => void;
 }) {
-  const { recordingId, input, ownerEmail, orgId, authUserId, setStatus } =
-    params;
+  const { recordingId, input, ownerEmail, authUserId, setStatus } = params;
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    params.orgId,
+  );
   return runWithRequestContext(
     {
       userEmail: ownerEmail,

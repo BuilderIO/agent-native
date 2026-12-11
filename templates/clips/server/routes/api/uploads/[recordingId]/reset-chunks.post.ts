@@ -446,7 +446,7 @@ export async function handleResetRecordingChunks(
       }
     }
     const cleared = await deleteRecordingChunks(
-      ownerEmail,
+      { ownerEmail, orgId },
       recordingId,
       discardedGenerationId,
     );

@@ -744,7 +744,7 @@ export async function handleRecordingChunk(
         };
       }
       await deleteRecordingChunks(
-        ownerEmail,
+        { ownerEmail, orgId },
         recordingId,
         uploadGenerationId,
       ).catch((err) => {
@@ -775,7 +775,7 @@ export async function handleRecordingChunk(
       });
       if (current.held) return null;
       await deleteRecordingChunks(
-        ownerEmail,
+        { ownerEmail, orgId },
         recordingId,
         uploadGenerationId,
       ).catch((err) => {
@@ -875,6 +875,8 @@ export async function handleRecordingChunk(
         existing.storageMode ?? null,
         authUserId,
         failCurrentUpload,
+        undefined,
+        orgId,
       );
     }
 
@@ -1057,7 +1059,7 @@ export async function handleRecordingChunk(
         });
       }
       await deleteRecordingChunks(
-        ownerEmail,
+        { ownerEmail, orgId },
         recordingId,
         uploadGenerationId,
       ).catch((err) => {
@@ -1085,7 +1087,7 @@ export async function handleRecordingChunk(
       const previousChunk = await readAppState(chunkKey);
       const previousBytes = stateNumber(previousChunk, "bytes") ?? 0;
       const persistedBytesBefore = await sumRecordingChunkBytes(
-        ownerEmail,
+        { ownerEmail, orgId },
         recordingId,
         uploadGenerationId,
       );
@@ -1107,7 +1109,7 @@ export async function handleRecordingChunk(
         createdAt: new Date().toISOString(),
       });
       bytesReceived = await sumRecordingChunkBytes(
-        ownerEmail,
+        { ownerEmail, orgId },
         recordingId,
         uploadGenerationId,
       );
@@ -1186,7 +1188,7 @@ export async function handleRecordingChunk(
       const leaseFailure = await rejectIfLeaseLost();
       if (leaseFailure) return leaseFailure;
       bytesReceived = await sumRecordingChunkBytes(
-        ownerEmail,
+        { ownerEmail, orgId },
         recordingId,
         uploadGenerationId,
       );
@@ -1560,6 +1562,7 @@ async function handleResumableChunk(
     failureReason: string,
   ) => Promise<boolean>,
   uploadStateAttribution?: Record<string, unknown> | null,
+  orgId?: string,
 ) {
   const uploadProvider = await resolveResumableUploadProvider(
     session.providerId,
@@ -1796,7 +1799,7 @@ async function handleResumableChunk(
       updatedAt: now,
     });
     await deleteRecordingChunks(
-      ownerEmail,
+      { ownerEmail, orgId },
       recordingId,
       uploadGenerationId,
     ).catch((error: unknown) => {

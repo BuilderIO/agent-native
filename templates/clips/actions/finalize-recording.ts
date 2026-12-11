@@ -1458,6 +1458,7 @@ async function consumeHostedAllowanceIfNeeded(params: {
 async function retryPendingMediaVerification(params: {
   id: string;
   ownerEmail: string;
+  orgId: string | null | undefined;
   existingTitle: string;
   media: PendingMediaVerification;
   retryAttempt: number;
@@ -1471,6 +1472,7 @@ async function retryPendingMediaVerification(params: {
   const {
     id,
     ownerEmail,
+    orgId,
     existingTitle,
     media,
     retryAttempt,
@@ -1538,7 +1540,7 @@ async function retryPendingMediaVerification(params: {
     const result = await markRecordingReady({
       id,
       ownerEmail,
-      orgId: existing.orgId,
+      orgId,
       existingTitle,
       videoUrl: candidate.videoUrl,
       videoSizeBytes: servedBytes ?? candidate.videoSizeBytes,
@@ -1725,7 +1727,25 @@ const finalizeRecordingSchema = z.object({
 
 type FinalizeRecordingArgs = z.infer<typeof finalizeRecordingSchema>;
 
+class ReenterInRecordingOrg {
+  constructor(readonly orgId: string | undefined) {}
+}
+
 async function runFinalizeRecording(args: FinalizeRecordingArgs) {
+  const first = await finalizeRecordingInCurrentOrg(args);
+  if (!(first instanceof ReenterInRecordingOrg)) return first;
+  const ownerEmail = getCurrentOwnerEmail();
+  const second = await runWithRequestContext(
+    { ...getRequestContext(), userEmail: ownerEmail, orgId: first.orgId },
+    () => finalizeRecordingInCurrentOrg(args),
+  );
+  if (second instanceof ReenterInRecordingOrg) {
+    throw new Error(`Recording ${args.id} changed organization during finalize`);
+  }
+  return second;
+}
+
+async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
   const db = getDb();
   const ownerEmail = getCurrentOwnerEmail();
   const id = args.id;
@@ -1754,14 +1774,7 @@ async function runFinalizeRecording(args: FinalizeRecordingArgs) {
     // Every marker below is keyed by the recording's persisted org. Re-enter in
     // that org so the ambient state helpers address the same session.
     if ((existing.orgId ?? undefined) !== getRequestOrgId()) {
-      return await runWithRequestContext(
-        {
-          ...getRequestContext(),
-          userEmail: ownerEmail,
-          orgId: existing.orgId ?? undefined,
-        },
-        () => runFinalizeRecording(args),
-      );
+      return new ReenterInRecordingOrg(existing.orgId ?? undefined);
     }
     mediaActivity = await beginMediaProduction({
       recordingId: id,
@@ -1922,6 +1935,7 @@ async function runFinalizeRecording(args: FinalizeRecordingArgs) {
       captureMetadataJson,
       id,
       ownerEmail,
+      orgId: existing.orgId,
       videoFormat,
       finalDurationMs,
       finalWidth,
@@ -1976,6 +1990,7 @@ async function runFinalizeRecording(args: FinalizeRecordingArgs) {
       return retryPendingMediaVerification({
         id,
         ownerEmail,
+        orgId: existing.orgId,
         existingTitle: existing.title,
         media: pendingMedia,
         retryAttempt,
@@ -2467,7 +2482,7 @@ async function runFinalizeRecording(args: FinalizeRecordingArgs) {
     };
 
     const chunkKeys = await listRecordingChunkKeys(
-      ownerEmail,
+      { ownerEmail, orgId: existing.orgId },
       id,
       generationId,
     );

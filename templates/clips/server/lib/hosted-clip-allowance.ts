@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { isIP } from "node:net";
 
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { bigint, table, text } from "@agent-native/core/db/schema";
 import { registerIdentityColumns } from "@agent-native/core/org";
 import { getAppConfig } from "@agent-native/core/server";
@@ -121,13 +122,29 @@ export async function writeHostedCleanupConfirmedMarker(input: {
   ownerEmail: string;
   videoUrl?: string | null;
 }): Promise<string> {
-  const sessionId = input.ownerEmail.trim().toLowerCase();
-  if (!sessionId) throw new Error("Hosted cleanup marker requires an owner.");
+  const ownerEmail = input.ownerEmail.trim();
+  if (!ownerEmail) throw new Error("Hosted cleanup marker requires an owner.");
   const value = JSON.stringify({
     videoUrl: input.videoUrl ?? null,
     cleanupId: randomUUID(),
   });
   await withAllowanceLock(async (tx) => {
+    // The marker lives in the recording's persisted org; without the row there
+    // is no org to key it by.
+    const [recording] = await tx
+      .select({ orgId: schema.recordings.orgId })
+      .from(schema.recordings)
+      .where(
+        and(
+          eq(schema.recordings.id, input.recordingId),
+          ilike(schema.recordings.ownerEmail, escapeLikeWildcards(ownerEmail)),
+        ),
+      )
+      .limit(1);
+    if (!recording) {
+      throw new Error("Hosted cleanup marker requires an existing recording.");
+    }
+    const sessionId = appStateSessionIdForUser(ownerEmail, recording.orgId);
     await tx
       .insert(applicationState)
       .values({
@@ -844,6 +861,7 @@ export async function reacquireHostedClipAllowanceForRetry(input: {
         status: schema.recordings.status,
         storageMode: schema.recordings.storageMode,
         failureCode: schema.recordings.failureCode,
+        orgId: schema.recordings.orgId,
       })
       .from(schema.recordings)
       .where(
@@ -875,9 +893,9 @@ export async function reacquireHostedClipAllowanceForRetry(input: {
         .delete(applicationState)
         .where(
           and(
-            eq(
+  eq(
               applicationState.sessionId,
-              input.ownerEmail.trim().toLowerCase(),
+              appStateSessionIdForUser(input.ownerEmail, recording.orgId),
             ),
             eq(
               applicationState.key,
@@ -983,7 +1001,10 @@ export async function reacquireHostedClipAllowanceForRetry(input: {
       .delete(applicationState)
       .where(
         and(
-          eq(applicationState.sessionId, input.ownerEmail.trim().toLowerCase()),
+          eq(
+            applicationState.sessionId,
+            appStateSessionIdForUser(input.ownerEmail, recording.orgId),
+          ),
           eq(
             applicationState.key,
             hostedCleanupConfirmedKey(input.recordingId),
@@ -1508,6 +1529,7 @@ export async function releaseHostedClipAllowanceAfterCleanup(input: {
         status: schema.recordings.status,
         storageMode: schema.recordings.storageMode,
         failureCode: schema.recordings.failureCode,
+        orgId: schema.recordings.orgId,
         allowanceStatus: allowanceTable.status,
         allowanceUpdatedAt: allowanceTable.updatedAt,
         allowanceUserId: allowanceTable.userId,
@@ -1536,12 +1558,13 @@ export async function releaseHostedClipAllowanceAfterCleanup(input: {
       return false;
     }
 
+    const markerSessionId = appStateSessionIdForUser(ownerEmail, row.orgId);
     const [marker] = await tx
       .select({ value: applicationState.value })
       .from(applicationState)
       .where(
         and(
-          eq(applicationState.sessionId, ownerEmail.toLowerCase()),
+          eq(applicationState.sessionId, markerSessionId),
           eq(
             applicationState.key,
             hostedCleanupConfirmedKey(input.recordingId),
@@ -1582,7 +1605,7 @@ export async function releaseHostedClipAllowanceAfterCleanup(input: {
       .delete(applicationState)
       .where(
         and(
-          eq(applicationState.sessionId, ownerEmail.toLowerCase()),
+          eq(applicationState.sessionId, markerSessionId),
           eq(
             applicationState.key,
             hostedCleanupConfirmedKey(input.recordingId),
@@ -1595,7 +1618,7 @@ export async function releaseHostedClipAllowanceAfterCleanup(input: {
         .delete(applicationState)
         .where(
           and(
-            sql`LOWER(${applicationState.sessionId}) = ${ownerEmail.toLowerCase()}`,
+            eq(applicationState.sessionId, markerSessionId),
             eq(applicationState.key, input.sessionKey),
           ),
         );

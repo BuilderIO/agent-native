@@ -22,7 +22,6 @@ export async function recordingStateOrgId(
         eq(schema.recordings.id, recordingId),
         ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
       ),
-    )
-    .limit(1);
+    );
   return row ? (row.orgId ?? undefined) : requestOrgId;
 }

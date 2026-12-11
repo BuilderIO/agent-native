@@ -610,7 +610,7 @@ export async function handleAbortRecordingUpload(
     const cleared = preserveRecoveryState
       ? 0
       : await deleteRecordingChunks(
-          ownerEmail,
+          { ownerEmail, orgId },
           recordingId,
           abortedGenerationId,
         );
