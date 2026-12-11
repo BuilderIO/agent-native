@@ -861,8 +861,9 @@ export default defineAction({
           primaryRouteForSelectedConnection?.url,
       });
       if (!connectionOriginMatches(routeDevServerUrl, url)) {
-        throw new Error(
+        fail(
           `Route URL ${url} does not match localhost connection ${routeConnection.id} (${routeConnection.devServerUrl}).`,
+          { errorCode: "localhost_connection_mismatch" },
         );
       }
       const path = pathFromUrl(
