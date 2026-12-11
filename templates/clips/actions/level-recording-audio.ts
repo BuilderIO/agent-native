@@ -35,6 +35,7 @@ const AUDIO_LEVEL_STATUSES = [
   "skipped-measure-failed",
   "skipped-boost-failed",
   "skipped-multiple-audio",
+  "skipped-authoritative-source",
   "skipped-upload-failed",
   "not-found",
 ] as const satisfies readonly AudioLevelResult["status"][];
@@ -207,11 +208,7 @@ export default defineAction({
       .describe("Measure again even on clips already checked."),
   }),
   outputSchema,
-  mcpAnnotations: {
-    readOnlyHint: false,
-    destructiveHint: true,
-    openWorldHint: false,
-  },
+  mcpTool: false,
   run: async (args) => {
     const db = getDb();
     const ownerEmail = getCurrentOwnerEmail();

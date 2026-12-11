@@ -64,6 +64,7 @@ describe("parseFfmpegInputInfo", () => {
       durationMs: 215_180,
       hasAudio: true,
       audioStreams: 1,
+      streamTypes: ["Video", "Audio"],
     });
   });
 
@@ -72,7 +73,26 @@ describe("parseFfmpegInputInfo", () => {
       parseFfmpegInputInfo(
         "Duration: N/A\n  Stream #0:0: Video: h264, yuv420p",
       ),
-    ).toEqual({ durationMs: null, hasAudio: false, audioStreams: 0 });
+    ).toEqual({
+      durationMs: null,
+      hasAudio: false,
+      audioStreams: 0,
+      streamTypes: ["Video"],
+    });
+  });
+
+  it("lists caption and data streams in order", () => {
+    const stderr = `  Duration: 00:00:04.00, start: 0.000000
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz
+  Stream #0:2[0x3](eng): Subtitle: mov_text (tx3g / 0x67337874), 0 kb/s
+  Stream #0:3[0x4](und): Data: none (tmcd / 0x64636D74)`;
+    expect(parseFfmpegInputInfo(stderr).streamTypes).toEqual([
+      "Video",
+      "Audio",
+      "Subtitle",
+      "Data",
+    ]);
   });
 });
 
@@ -120,7 +140,7 @@ describe("buildBoostArgs", () => {
       gainDb: 26.2,
       format: "mp4",
     });
-    expect(args).toContain("copy");
+    expect(args.join(" ")).toContain("-map 0 -c copy");
     expect(args.join(" ")).toContain(
       "volume=26.2dB,alimiter=limit=0.891:level=0",
     );
@@ -207,5 +227,53 @@ describe.skipIf(!hasFfmpeg)("boostQuietAudio (ffmpeg)", () => {
       format: "mp4",
     });
     expect(again).toMatchObject({ changed: false, reason: "already-normal" });
+  }, 60_000);
+
+  it("keeps a caption track through the boost", async () => {
+    const { writeFile } = await import("node:fs/promises");
+    const quietPath = join(dir, "quiet.mp4");
+    const captionsPath = join(dir, "captions.srt");
+    const captionedPath = join(dir, "captioned.mp4");
+    await writeFile(captionsPath, "1\n00:00:00,500 --> 00:00:03,500\nhello\n");
+    const made = spawnSync(resolveFfmpegCommand(), [
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      quietPath,
+      "-i",
+      captionsPath,
+      "-map",
+      "0",
+      "-map",
+      "1",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      captionedPath,
+    ]);
+    expect(made.status).toBe(0);
+
+    const boosted = await boostQuietAudio({
+      mediaBytes: new Uint8Array(await readFile(captionedPath)),
+      format: "mp4",
+    });
+    expect(boosted).toMatchObject({ changed: true });
+    if (!boosted.changed) return;
+
+    const outPath = join(dir, "captioned-boosted.mp4");
+    await writeFile(outPath, boosted.bytes);
+    const probe = spawnSync(resolveFfmpegCommand(), [
+      "-hide_banner",
+      "-i",
+      outPath,
+    ]);
+    expect(parseFfmpegInputInfo(probe.stderr.toString()).streamTypes).toEqual([
+      "Video",
+      "Audio",
+      "Subtitle",
+    ]);
   }, 60_000);
 });

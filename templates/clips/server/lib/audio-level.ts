@@ -29,9 +29,11 @@ import {
   isRemoteProviderUrl,
 } from "../../actions/lib/ensure-seekable-video.js";
 import { isLoomRecordingSource } from "../../shared/loom.js";
+import { isMotionCaptureMetadataJson } from "../../shared/recording-capture.js";
 import { isYouTubeEmbedBackedRecording } from "../../shared/youtube.js";
 import { getDb, schema } from "../db/index.js";
 import { clearAudioLevelRepairPending } from "./audio-level-repair-state.js";
+import { allowsLegacyS3ObjectForPersistedMedia } from "./media-storage-provenance.js";
 import {
   deleteRecordingMediaObjects,
   deleteStoredMediaUrl,
@@ -88,6 +90,7 @@ export type AudioLevelStatus =
   | "skipped-measure-failed"
   | "skipped-boost-failed"
   | "skipped-multiple-audio"
+  | "skipped-authoritative-source"
   | "skipped-upload-failed"
   | "not-found";
 
@@ -210,10 +213,8 @@ export function buildBoostArgs(input: {
     "-i",
     input.inputPath,
     "-map",
-    "0:v?",
-    "-map",
-    "0:a:0",
-    "-c:v",
+    "0",
+    "-c",
     "copy",
     "-af",
     filter,
@@ -259,6 +260,7 @@ export interface ProbedFile {
   durationMs: number | null;
   hasAudio: boolean;
   audioStreams: number;
+  streamTypes: string[];
 }
 
 /** Read duration and audio presence from `ffmpeg -i` output. */
@@ -275,6 +277,10 @@ export function parseFfmpegInputInfo(stderr: string): ProbedFile {
     durationMs: Number.isFinite(durationMs) ? durationMs : null,
     hasAudio: /Stream #\d+:\d+[^\n]*: Audio:/.test(stderr),
     audioStreams: (stderr.match(/Stream #\d+:\d+[^\n]*: Audio:/g) ?? []).length,
+    streamTypes: Array.from(
+      stderr.matchAll(/Stream #\d+:\d+[^\n]*?: (\w+):/g),
+      (match) => match[1] ?? "",
+    ),
   };
 }
 
@@ -388,8 +394,11 @@ export async function boostQuietAudio(input: {
       before.durationMs !== null && after.durationMs !== null
         ? Math.abs(before.durationMs - after.durationMs)
         : null;
+    const keptStreams =
+      after.streamTypes.join(",") === before.streamTypes.join(",");
     if (
       !after.hasAudio ||
+      !keptStreams ||
       // Unknown duration (WebM can report N/A) is not a failure; audio
       // presence stays the hard check.
       (durationDrift !== null && durationDrift > DURATION_TOLERANCE_MS)
@@ -398,7 +407,7 @@ export async function boostQuietAudio(input: {
         changed: false,
         measurement,
         reason: "boost-failed",
-        detail: `Boosted file failed verification (audio=${String(after.hasAudio)}, durationDriftMs=${String(durationDrift)}).`,
+        detail: `Boosted file failed verification (audio=${String(after.hasAudio)}, streams=${after.streamTypes.join(",")} of ${before.streamTypes.join(",")}, durationDriftMs=${String(durationDrift)}).`,
       };
     }
     const bytes: Uint8Array = await readFile(outputPath);
@@ -585,6 +594,8 @@ async function levelRecordingAudioOnce(params: {
       sourceAppName: schema.recordings.sourceAppName,
       mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
       videoSizeBytes: schema.recordings.videoSizeBytes,
+      editsJson: schema.recordings.editsJson,
+      captureMetadataJson: schema.recordings.captureMetadataJson,
     })
     .from(schema.recordings)
     .where(
@@ -607,6 +618,13 @@ async function levelRecordingAudioOnce(params: {
   }
   if (!rec.videoUrl) {
     return { recordingId, status: "skipped-no-media", changed: false };
+  }
+  if (isMotionCaptureMetadataJson(rec.captureMetadataJson)) {
+    return {
+      recordingId,
+      status: "skipped-authoritative-source",
+      changed: false,
+    };
   }
   if (!isRemoteProviderUrl(rec.videoUrl)) {
     return { recordingId, status: "skipped-local-media", changed: false };
@@ -633,6 +651,11 @@ async function levelRecordingAudioOnce(params: {
   const fetched = await fetchProviderBytes(rec.videoUrl, {
     recordingId,
     storageMode: rec.storageMode,
+    allowLegacyObjectKey: allowsLegacyS3ObjectForPersistedMedia({
+      requestedUrl: rec.videoUrl,
+      persistedUrl: rec.videoUrl,
+      editsJson: rec.editsJson,
+    }),
     maxBytes: AUDIO_LEVEL_MAX_BYTES,
   });
   if (!fetched.ok) {

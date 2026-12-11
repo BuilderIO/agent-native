@@ -1,3 +1,4 @@
+import { isActionExposedToExternalAgents } from "@agent-native/core/action";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockEnsure = vi.hoisted(() => vi.fn());
@@ -74,6 +75,10 @@ describe("level-recording-audio", () => {
       status: "already-normal",
       changed: false,
     }));
+  });
+
+  it("is offered to the app's own agent only, not to outside agents", () => {
+    expect(isActionExposedToExternalAgents(levelRecordingAudio)).toBe(false);
   });
 
   it("refuses more explicit ids than one call processes", async () => {
