@@ -14,15 +14,16 @@
  * - **Persistence:** stores the returned branch metadata into the design's `data`
  *   JSON blob under a `branches` key, keyed by `branchName`.  This is additive —
  *   existing data is preserved.
- * - **Design version snapshot:** creates a `design_versions` row capturing the
- *   pre-branch HTML state so the branch can be diffed/rolled back via
- *   `get-design-branch-diff`.
  *
  * Per DESIGN-STUDIO-PLAN.md §3.3, the original inline design is never dropped;
  * migration is preview-only until the user approves cutover.
  */
 
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import {
   runBuilderAgent,
   resolveBuilderBranchProjectId,
@@ -33,6 +34,7 @@ import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { createDesignVersionSnapshotWithSourceMutationLock } from "../server/lib/design-versions.js";
 import {
@@ -83,8 +85,8 @@ export default defineAction({
     "For inline/localhost designs without Builder, returns a ctaRequired response " +
     "with a 'Make it real' upgrade message — never fakes a branch call. " +
     "On success, persists branch metadata (branchName, url, status, projectId) " +
-    "into the design's data blob and creates a design_versions snapshot so the " +
-    "pre-branch state can be diffed/rolled back via get-design-branch-diff.",
+    "into the design's data blob and creates a design_versions snapshot of " +
+    "the pre-branch state.",
   schema: z.object({
     designId: z.string().describe("Design project ID to create a branch for"),
     branchName: z
@@ -102,6 +104,8 @@ export default defineAction({
           "Builder cloud agent as context).",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ designId, branchName, purpose }) => {
     await assertAccess("design", designId, "editor");
     const access = await resolveAccess("design", designId);
@@ -122,7 +126,10 @@ export default defineAction({
         : false;
     const caps =
       sourceType === "fusion"
-        ? resolveFusionCapabilities(builderEnabled)
+        ? resolveFusionCapabilities(
+            builderEnabled,
+            await isAnStudioEnabled(designId),
+          )
         : resolveSourceCapabilities(sourceType);
 
     if (!hasCapability(caps, "branch")) {
@@ -220,8 +227,7 @@ export default defineAction({
       versionId,
       note:
         "The design source has been upgraded to 'fusion'. The pre-branch state " +
-        "is captured in the design version snapshot so you can diff/rollback via " +
-        "get-design-branch-diff.",
+        "is captured in the design version snapshot.",
     };
   },
 });

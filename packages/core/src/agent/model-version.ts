@@ -81,6 +81,8 @@ export interface ModelEngineConfig {
   selectableModels?: readonly string[];
   acceptsCustomModels?: boolean;
   preserveCustomModels?: boolean;
+  /** Upgrade an id outside `supportedModels` but never downgrade or default it: the provider rejects unknown ids itself. */
+  keepsUnlistedModels?: boolean;
 }
 
 function parseVersionedModelId(model: string): ParsedVersionedModelId | null {
@@ -256,6 +258,8 @@ export function normalizeModelForEngine(
     return versionMatch;
   }
 
+  if (engine.keepsUnlistedModels) return candidate;
+
   if (versionMatch) return versionMatch;
 
   return engine.defaultModel;
@@ -322,7 +326,6 @@ function displayModelName(model: string): string {
 export function getModelOptionLabel(
   model: string,
   engine?: ModelEngineConfig,
-  builderFallbackLabel?: string,
 ): string {
   if (!engine) return displayModelName(model);
 
@@ -330,25 +333,16 @@ export function getModelOptionLabel(
   const effectiveLabel = displayModelName(effectiveModel);
   if (effectiveModel === model) return effectiveLabel;
   const engineLabel =
-    engine.name === "builder"
-      ? builderFallbackLabel
-      : (engine.label ?? engine.name);
+    engine.name === "builder" ? undefined : (engine.label ?? engine.name);
   return engineLabel
     ? `${displayModelName(model)} → ${effectiveLabel} · ${engineLabel}`
     : `${displayModelName(model)} → ${effectiveLabel}`;
 }
 
-export function getBuilderModelOptionLabel(
-  model: string,
-  builderFallbackLabel?: string,
-): string {
-  return getModelOptionLabel(
-    model,
-    {
-      name: "builder",
-      label: "Builder",
-      ...BUILDER_MODEL_CONFIG,
-    },
-    builderFallbackLabel,
-  );
+export function getBuilderModelOptionLabel(model: string): string {
+  return getModelOptionLabel(model, {
+    name: "builder",
+    label: "Builder",
+    ...BUILDER_MODEL_CONFIG,
+  });
 }

@@ -19,7 +19,12 @@ import { PDFParse } from "pdf-parse";
 
 import { comparePngs } from "../scripts/design-export-validation/lib/compare";
 import { redactExportDiagnostic } from "../scripts/design-export-validation/lib/redact-diagnostic";
-import { openAppMenuSubmenu } from "./helpers";
+import {
+  openAppMenuSubmenu,
+  postUiAction,
+  TOAST_SELECTOR,
+  toastLocator,
+} from "./helpers";
 import { expect, test } from "./rails";
 
 // PNG preparation and rendering can take about 74s. The two PDF pages can each
@@ -296,7 +301,7 @@ async function downloadAllScreensPdf(
   await expect(exportMenu).toBeVisible();
   await exportMenu.hover();
   const pdfMenuItem = page.getByRole("menuitem", {
-    name: "Download PDF (all screens)",
+    name: "Download PDF (all pages)",
   });
   await expect(pdfMenuItem).toBeVisible();
   return downloadFromMenuItem(
@@ -825,7 +830,7 @@ async function runStaticDesignExportCase(
         recordDiagnostic(`console error: ${safeError(message.text()).message}`);
       }
     });
-    await exportPage.addInitScript(() => {
+    await exportPage.addInitScript((toastSelector: string) => {
       const toasts: string[] = [];
       const traceWindow = window as ExportTraceWindow;
       const timeline: ExportTimelineState = {
@@ -865,7 +870,7 @@ async function runStaticDesignExportCase(
         true,
       );
       const toastObserver = new MutationObserver(() => {
-        document.querySelectorAll("[data-sonner-toast]").forEach((toast) => {
+        document.querySelectorAll(toastSelector).forEach((toast) => {
           const message = (toast.textContent || "").trim().slice(0, 180);
           if (message && observedToastMessages.get(toast) !== message) {
             observedToastMessages.set(toast, message);
@@ -881,7 +886,7 @@ async function runStaticDesignExportCase(
         subtree: true,
         characterData: true,
       });
-    });
+    }, TOAST_SELECTOR);
     const cdpSession = await browserContext.newCDPSession(exportPage);
     cdp = cdpSession;
     await cdpSession.send("Browser.grantPermissions", {
@@ -1039,9 +1044,7 @@ async function runStaticDesignExportCase(
           .count();
         if (unsupportedMediaCount > 0 && exportMode === "png") {
           stage.name = "visible export rejection";
-          const toastCount = await exportPage
-            .locator("[data-sonner-toast]")
-            .count();
+          const toastCount = await toastLocator(exportPage).count();
           let downloadStarted = false;
           const onDownload = () => {
             downloadStarted = true;
@@ -1051,7 +1054,7 @@ async function runStaticDesignExportCase(
             const pngMenuItem = await openPngExport(exportPage);
             await pngMenuItem.click();
             await expect
-              .poll(() => exportPage.locator("[data-sonner-toast]").count())
+              .poll(() => toastLocator(exportPage).count())
               .toBeGreaterThan(toastCount);
             expect(downloadStarted).toBe(false);
           } finally {
@@ -1065,7 +1068,9 @@ async function runStaticDesignExportCase(
             downloadStarted,
           });
           stage.name = "design cleanup";
-          await postAction(request, baseURL, "delete-design", { id: designId });
+          await postUiAction(request, baseURL, "delete-design", {
+            id: designId,
+          });
           designIds.splice(designIds.indexOf(designId), 1);
           activeDiagnostics = null;
           continue;
@@ -1277,14 +1282,13 @@ async function runStaticDesignExportCase(
           );
         }
         stage.name = "design cleanup";
-        await postAction(request, baseURL, "delete-design", { id: designId });
+        await postUiAction(request, baseURL, "delete-design", { id: designId });
         designIds.splice(designIds.indexOf(designId), 1);
         activeDiagnostics = null;
       } catch (error) {
         const safe = safeError(error);
         caseFailures.push(`${entry.name}: ${stage.name} failed`);
-        const toast = await exportPage
-          .locator("[data-sonner-toast]")
+        const toast = await toastLocator(exportPage)
           .allInnerTexts()
           .catch(() => [] as string[]);
         const toastHistory = await exportPage
@@ -1310,7 +1314,7 @@ async function runStaticDesignExportCase(
         });
         if (designId) {
           try {
-            await postAction(request, baseURL, "delete-design", {
+            await postUiAction(request, baseURL, "delete-design", {
               id: designId,
             });
             const designIndex = designIds.indexOf(designId);
@@ -1432,7 +1436,7 @@ async function runStaticDesignExportCase(
     ).toBe(true);
   } finally {
     for (const designId of designIds) {
-      await postAction(request, baseURL, "delete-design", {
+      await postUiAction(request, baseURL, "delete-design", {
         id: designId,
       }).catch(() => undefined);
     }

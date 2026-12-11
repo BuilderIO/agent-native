@@ -68,6 +68,7 @@ export default defineAction({
       parentId: z.string().min(1).describe("Page where slash creation began"),
     })
     .strict(),
+  mcpTool: false,
   run: async ({ id, parentId }, context) => {
     const actor = requireDocumentRequestActor(context);
     const parentAccess = await assertDocumentMutationAccess(

@@ -3,6 +3,7 @@ import {
   applyText,
   seedFromText,
 } from "@agent-native/core/collab";
+import { nextFreeName } from "@agent-native/core/free-name";
 import { resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, or } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -67,19 +68,12 @@ function legacyScreenFilename(path: string): string {
  * own authored file with the same name (a user's "home.html"); sync must
  * never adopt and overwrite that, so it gets a unique name instead.
  */
-function isAppScreenFile(file: { content: string | null }): boolean {
+export function isAppScreenFile(file: { content: string | null }): boolean {
   return /^(?:https?:\/\/\S+|\/\S*)$/.test((file.content ?? "").trim());
 }
 
 function uniqueFilename(path: string, used: Set<string>): string {
-  const base = screenFilename(path);
-  const [stem, extension = "html"] = base.split(/\.(?=[^.]+$)/);
-  let filename = `${stem}.${extension}`;
-  let suffix = 2;
-  while (used.has(filename)) {
-    filename = `${stem}-${suffix}.${extension}`;
-    suffix += 1;
-  }
+  const filename = nextFreeName(screenFilename(path), used);
   used.add(filename);
   return filename;
 }

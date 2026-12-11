@@ -3,34 +3,43 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import {
-  IconCamera,
-  IconChevronRight,
-  IconDeviceDesktop,
-  IconDeviceMobile,
-  IconDeviceTablet,
-  IconDots,
-  IconPlus,
-  IconRefresh,
-  IconTrash,
-} from "@tabler/icons-react";
-import { useState } from "react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
+  Item,
+  ItemContent,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  CameraIcon,
+  DesktopIcon,
+  DotsHorizontalIcon,
+  MobileIcon,
+  PlusIcon,
+  ReloadIcon,
+} from "@radix-ui/react-icons";
+import { IconDeviceTablet } from "@tabler/icons-react";
+import { useState } from "react";
 
 import type {
   DesignStateBreakpoint,
@@ -60,24 +69,13 @@ export interface StatesPanelProps {
   canCapture?: boolean;
   onStateSelect: (stateId: string | null, row?: DesignStateRow) => void;
   onBreakpointSelect: (breakpointId: string) => void;
-  onAddBreakpoint?: () => void;
   onCapture?: () => void;
 }
 
-function BreakpointIcon({
-  widthPx,
-  className,
-}: {
-  widthPx: number;
-  className?: string;
-}) {
-  if (widthPx >= 1024) {
-    return <IconDeviceDesktop className={cn("size-3.5", className)} />;
-  }
-  if (widthPx >= 600) {
-    return <IconDeviceTablet className={cn("size-3.5", className)} />;
-  }
-  return <IconDeviceMobile className={cn("size-3.5", className)} />;
+function BreakpointIcon({ widthPx }: { widthPx: number }) {
+  if (widthPx >= 1024) return <DesktopIcon aria-hidden="true" />;
+  if (widthPx >= 600) return <IconDeviceTablet aria-hidden="true" />;
+  return <MobileIcon aria-hidden="true" />;
 }
 
 const KIND_LABELS: Record<DesignStateKind, string> = {
@@ -86,22 +84,17 @@ const KIND_LABELS: Record<DesignStateKind, string> = {
   capture: "Capture",
 };
 
-const KIND_COLORS: Record<DesignStateKind, string> = {
-  state: "bg-primary/10 text-primary",
-  fixture: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  capture: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-};
+const KIND_COLORS = {
+  state: "accent",
+  fixture: "warning",
+  capture: "success",
+} as const satisfies Record<DesignStateKind, "accent" | "warning" | "success">;
 
 function KindBadge({ kind }: { kind: DesignStateKind }) {
   return (
-    <span
-      className={cn(
-        "rounded px-1 py-0.5 text-[9px] font-semibold uppercase leading-none tracking-wide",
-        KIND_COLORS[kind],
-      )}
-    >
+    <Badge variant="soft" color={KIND_COLORS[kind]}>
       {KIND_LABELS[kind]}
-    </span>
+    </Badge>
   );
 }
 
@@ -117,68 +110,42 @@ function StateRow({
   onDelete: () => void;
 }) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") onSelect();
-      }}
-      className={cn(
-        "group flex h-7 cursor-pointer items-center gap-2 rounded-[5px] px-2 outline-none transition-colors focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]",
-        isActive
-          ? "bg-[var(--design-editor-active-row-color)] text-foreground"
-          : "text-muted-foreground hover:bg-[var(--design-editor-layer-hover-color)] hover:text-foreground",
-      )}
-    >
-      {/* Active indicator */}
-      <div
-        className={cn(
-          "size-1.5 shrink-0 rounded-full",
-          isActive ? "bg-primary" : "bg-muted-foreground/30",
-        )}
-      />
-
-      {/* Name */}
-      <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">
-        {row.name}
-      </span>
-
-      {/* Kind badge */}
-      <KindBadge kind={row.kind} />
-
-      {/* Overflow menu */}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-5 shrink-0 cursor-pointer text-muted-foreground/50 opacity-0 hover:text-foreground group-hover:opacity-100"
-            onClick={(e) => e.stopPropagation()}
-            aria-label={`Options for ${row.name}`}
-          >
-            <IconDots className="size-3" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-40">
-          <DropdownMenuItem onClick={onSelect}>
-            <IconChevronRight className="mr-2 size-3.5" />
-            Apply state
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={(e) => {
-              e.stopPropagation();
-              onDelete();
-            }}
-            className="text-destructive focus:text-destructive"
-          >
-            <IconTrash className="mr-2 size-3.5" />
+    <div className="flex items-center gap-1">
+      <Item
+        render={<button type="button" />}
+        variant={isActive ? "soft" : "ghost"}
+        aria-current={isActive ? "true" : undefined}
+        onClick={onSelect}
+        className="min-w-0 flex-1"
+      >
+        <ItemContent>
+          <ItemTitle>{row.name}</ItemTitle>
+        </ItemContent>
+        <KindBadge kind={row.kind} />
+      </Item>
+      <Menu>
+        <MenuTrigger
+          render={
+            <IconButton
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="shrink-0"
+              aria-label={`Options for ${row.name}`}
+              color="gray"
+            />
+          }
+        >
+          <DotsHorizontalIcon />
+        </MenuTrigger>
+        <MenuPopup size="sm" align="end">
+          <MenuItem onClick={onSelect}>Apply state</MenuItem>
+          <MenuSeparator />
+          <MenuItem onClick={onDelete} color="danger">
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuPopup>
+      </Menu>
     </div>
   );
 }
@@ -191,7 +158,6 @@ export function StatesPanel({
   canCapture = false,
   onStateSelect,
   onBreakpointSelect,
-  onAddBreakpoint,
   onCapture,
 }: StatesPanelProps) {
   const [isAdding, setIsAdding] = useState(false);
@@ -221,11 +187,13 @@ export function StatesPanel({
     } catch (error) {
       setIsAdding(true);
       setNewStateName(name);
-      toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : `Could not create state "${name}".`,
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error && error.message
+            ? error.message
+            : `Could not create state "${name}".`,
+      });
       return;
     }
     await refetch();
@@ -235,11 +203,13 @@ export function StatesPanel({
     try {
       await deleteState.mutateAsync({ id, designId });
     } catch (error) {
-      toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : "Could not delete the state.",
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error && error.message
+            ? error.message
+            : "Could not delete the state.",
+      });
       return;
     }
     if (activeStateId === id) onStateSelect(null);
@@ -248,40 +218,18 @@ export function StatesPanel({
 
   return (
     <div className="flex flex-col gap-2">
-      {/* ── Responsive breakpoints ── */}
       <section aria-label="Breakpoints">
         <div className="mb-1 flex items-center justify-between">
-          <span className="!text-[11px] font-medium text-muted-foreground">
-            Responsive
-          </span>
-          {onAddBreakpoint && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="size-6 cursor-pointer rounded-md text-muted-foreground hover:text-foreground"
-                  onClick={onAddBreakpoint}
-                  aria-label="Add breakpoint"
-                >
-                  <IconPlus className="size-3.5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Add breakpoint</TooltipContent>
-            </Tooltip>
-          )}
+          <span className="type-label text-fg-muted">Responsive</span>
         </div>
 
-        {/* Segmented control */}
-        <div className="flex h-7 min-w-0 overflow-hidden rounded-md bg-[var(--design-editor-control-bg)] p-0.5">
-          {/* Auto = single-frame, all breakpoints */}
-          <BreakpointButton
-            id="auto"
-            label="Auto"
-            isActive={activeBreakpointId === "auto"}
-            onClick={() => handleBreakpointClick("auto")}
-          />
+        <SegmentedControl
+          size="sm"
+          className="w-full"
+          value={activeBreakpointId}
+          onValueChange={handleBreakpointClick}
+        >
+          <BreakpointButton id="auto" label="Auto" />
 
           {breakpoints.map((bp) => (
             <BreakpointButton
@@ -289,130 +237,93 @@ export function StatesPanel({
               id={bp.id}
               label={bp.label}
               widthPx={bp.widthPx}
-              isActive={activeBreakpointId === bp.id}
-              onClick={() => handleBreakpointClick(bp.id)}
             />
           ))}
 
-          {/* Default device shortcuts when no custom breakpoints are configured */}
           {breakpoints.length === 0 && (
             <>
-              <BreakpointButton
-                id="bp-mobile"
-                label="Mobile"
-                widthPx={390}
-                isActive={activeBreakpointId === "bp-mobile"}
-                onClick={() => handleBreakpointClick("bp-mobile")}
-              />
-              <BreakpointButton
-                id="bp-tablet"
-                label="Tablet"
-                widthPx={768}
-                isActive={activeBreakpointId === "bp-tablet"}
-                onClick={() => handleBreakpointClick("bp-tablet")}
-              />
+              <BreakpointButton id="bp-mobile" label="Mobile" widthPx={390} />
+              <BreakpointButton id="bp-tablet" label="Tablet" widthPx={768} />
               <BreakpointButton
                 id="bp-desktop"
                 label="Desktop"
                 widthPx={1280}
-                isActive={activeBreakpointId === "bp-desktop"}
-                onClick={() => handleBreakpointClick("bp-desktop")}
               />
             </>
           )}
-        </div>
+        </SegmentedControl>
       </section>
 
-      {/* ── Design states ── */}
       <section aria-label="Design states">
         <div className="mb-1 flex items-center justify-between">
-          <span className="!text-[11px] font-medium text-muted-foreground">
-            States
-          </span>
+          <span className="type-label text-fg-muted">States</span>
           <div className="flex items-center gap-0.5">
             {canCapture && onCapture && (
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-6 cursor-pointer rounded-md text-muted-foreground hover:text-foreground"
-                    onClick={onCapture}
-                    aria-label="Capture from running app"
-                  >
-                    <IconCamera className="size-3.5" />
-                  </Button>
+                <TooltipTrigger
+                  render={
+                    <IconButton
+                      type="button"
+                      variant="ghost"
+                      onClick={onCapture}
+                      aria-label="Capture from running app"
+                      color="gray"
+                    />
+                  }
+                >
+                  <CameraIcon />
                 </TooltipTrigger>
-                <TooltipContent>Capture from running app</TooltipContent>
+                <TooltipPopup>Capture from running app</TooltipPopup>
               </Tooltip>
             )}
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
+              <TooltipTrigger render={<span />}>
+                <IconButton
                   type="button"
                   variant="ghost"
-                  size="icon"
-                  className="size-6 cursor-pointer rounded-md text-muted-foreground hover:text-foreground"
                   onClick={() => refetch()}
                   aria-label="Refresh states"
                   disabled={isLoading}
+                  color="gray"
                 >
-                  <IconRefresh
-                    className={cn("size-3.5", isLoading && "animate-spin")}
-                  />
-                </Button>
+                  {isLoading ? <Spinner /> : <ReloadIcon />}
+                </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Refresh</TooltipContent>
+              <TooltipPopup>Refresh</TooltipPopup>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="size-6 cursor-pointer rounded-md text-muted-foreground hover:text-foreground"
-                  onClick={() => setIsAdding(true)}
-                  aria-label="Add state"
-                >
-                  <IconPlus className="size-3.5" />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    onClick={() => setIsAdding(true)}
+                    aria-label="Add state"
+                    color="gray"
+                  />
+                }
+              >
+                <PlusIcon />
               </TooltipTrigger>
-              <TooltipContent>Add state</TooltipContent>
+              <TooltipPopup>Add state</TooltipPopup>
             </Tooltip>
           </div>
         </div>
 
-        {/* Default row (always present) */}
-        <div
-          role="button"
-          tabIndex={0}
+        <Item
+          render={<button type="button" />}
+          variant={activeStateId === null ? "soft" : "ghost"}
+          aria-current={activeStateId === null ? "true" : undefined}
           onClick={() => onStateSelect(null)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") onStateSelect(null);
-          }}
-          className={cn(
-            "flex h-7 cursor-pointer items-center gap-2 rounded-[5px] px-2 outline-none transition-colors focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]",
-            activeStateId === null
-              ? "bg-[var(--design-editor-active-row-color)] text-foreground"
-              : "text-muted-foreground hover:bg-[var(--design-editor-layer-hover-color)] hover:text-foreground",
-          )}
         >
-          <div
-            className={cn(
-              "size-1.5 shrink-0 rounded-full",
-              activeStateId === null ? "bg-primary" : "bg-muted-foreground/30",
-            )}
-          />
-          <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">
-            Default
-          </span>
-          <span className="ml-auto text-[10px] text-muted-foreground/40">
+          <ItemContent>
+            <ItemTitle>Default</ItemTitle>
+          </ItemContent>
+          <Badge variant="soft" color="gray">
             Live
-          </span>
-        </div>
+          </Badge>
+        </Item>
 
-        {/* Named states */}
         {states.length > 0 && (
           <div className="mt-0.5 flex flex-col gap-0.5">
             {states.map((row) => (
@@ -427,26 +338,22 @@ export function StatesPanel({
           </div>
         )}
 
-        {/* Loading placeholder */}
         {isLoading && states.length === 0 && (
-          <div className="mt-2 space-y-1">
+          <div className="mt-2 flex flex-col gap-1">
             {[1, 2].map((i) => (
-              <div
-                key={i}
-                className="h-7 animate-pulse rounded-md bg-accent/60"
-              />
+              <div key={i} className="h-6">
+                <Skeleton />
+              </div>
             ))}
           </div>
         )}
 
-        {/* Empty state (no user-created states yet) */}
         {!isLoading && states.length === 0 && !isAdding && (
-          <div className="mt-1 flex h-7 items-center rounded-[5px] px-2 !text-[11px] text-muted-foreground/55">
+          <p className="type-caption mt-1 px-2 text-fg-subtle">
             No saved states
-          </div>
+          </p>
         )}
 
-        {/* Inline add-state form */}
         {isAdding && (
           <form
             className="mt-1 flex items-center gap-1"
@@ -455,12 +362,13 @@ export function StatesPanel({
               void handleCreateState();
             }}
           >
-            <input
+            <Input
               autoFocus
+              size="sm"
+              className="min-w-0 flex-1"
               value={newStateName}
               onChange={(e) => setNewStateName(e.target.value)}
               placeholder="State name…"
-              className="h-6 min-w-0 flex-1 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
               onKeyDown={(e) => {
                 if (e.key === "Escape") {
                   setIsAdding(false);
@@ -471,7 +379,6 @@ export function StatesPanel({
             <Button
               type="submit"
               size="sm"
-              className="h-6 cursor-pointer px-2 !text-[11px]"
               disabled={!newStateName.trim() || createState.isPending}
             >
               Add
@@ -480,11 +387,11 @@ export function StatesPanel({
               type="button"
               variant="ghost"
               size="sm"
-              className="h-6 cursor-pointer px-2 !text-[11px]"
               onClick={() => {
                 setIsAdding(false);
                 setNewStateName("");
               }}
+              color="gray"
             >
               Cancel
             </Button>
@@ -499,32 +406,18 @@ function BreakpointButton({
   id,
   label,
   widthPx,
-  isActive,
-  onClick,
 }: {
   id: string;
   label: string;
   widthPx?: number;
-  isActive: boolean;
-  onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={isActive}
-      className={cn(
-        "flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-[4px] px-1 text-[10px] font-semibold transition-colors",
-        isActive
-          ? "bg-[var(--design-editor-panel-bg)] text-foreground shadow-[0_0_0_1px_var(--design-editor-control-border),0_1px_2px_rgba(0,0,0,0.18)]"
-          : "text-muted-foreground hover:bg-[var(--design-editor-panel-raised-bg)] hover:text-foreground",
-      )}
+    <SegmentedControlItem
+      value={id}
       title={widthPx ? `${label} (${widthPx}px)` : label}
     >
-      {widthPx != null && (
-        <BreakpointIcon widthPx={widthPx} className="shrink-0" />
-      )}
-      <span className="min-w-0 truncate">{label}</span>
-    </button>
+      {widthPx != null && <BreakpointIcon widthPx={widthPx} />}
+      {label}
+    </SegmentedControlItem>
   );
 }

@@ -1,7 +1,7 @@
 import { createError } from "h3";
 
 const RELEASES_URL_BASE =
-  "https://api.github.com/repos/BuilderIO/agent-native/releases";
+  "https://api.github.com/repos/BuilderIO/agent-native-desktop-releases/releases";
 const PER_PAGE = 100;
 const MAX_RELEASE_PAGES = 10;
 const CACHE_FRESH_MS = 5 * 60_000;
@@ -123,17 +123,20 @@ export function isDesktopUpdateMetadataAsset(name: string): boolean {
   return DESKTOP_UPDATE_METADATA.has(name);
 }
 
-function isDesktopMacUpdateZipAsset(name: string): boolean {
-  const n = name.toLowerCase();
-  return isAgentNativeAsset(name) && n.endsWith("-mac.zip");
-}
-
 export function isDesktopUpdaterAsset(name: string): boolean {
+  const n = name.toLowerCase();
+  const archiveName = n.replace(/\.blockmap$/, "");
+  if (archiveName.endsWith(".zip")) {
+    return (
+      isAgentNativeAsset(name) &&
+      /-(?:arm64|x64|universal|mac)\.zip$/.test(archiveName)
+    );
+  }
+
   return (
     classifyDesktopAsset(name) !== "unknown" ||
     isDesktopUpdateMetadataAsset(name) ||
-    isDesktopMacUpdateZipAsset(name) ||
-    (isAgentNativeAsset(name) && name.toLowerCase().endsWith(".blockmap"))
+    (isAgentNativeAsset(name) && n.endsWith(".blockmap"))
   );
 }
 

@@ -51,6 +51,8 @@
       "@agent-native/toolkit/conformance": ["./src/conformance/index.ts"],
       "@agent-native/toolkit/conformance/*": ["./src/conformance/*"],
       "@agent-native/toolkit/context-ui": ["./src/context-ui/index.ts"],
+      "@agent-native/toolkit/craft": ["./src/craft/index.ts"],
+      "@agent-native/toolkit/craft/*": ["./src/craft/*"],
       "@agent-native/toolkit/design-tweaks": ["./src/design-tweaks/index.ts"],
       "@agent-native/toolkit/design-system": ["./src/design-system/index.ts"],
       "@agent-native/toolkit/design-system/*": ["./src/design-system/*"],
@@ -72,6 +74,9 @@
       ],
       "@agent-native/toolkit/markdown-block-split": [
         "./src/markdown-block-split.ts"
+      ],
+      "@agent-native/toolkit/markdown-splice": [
+        "./src/markdown-splice/index.ts"
       ],
       "@agent-native/toolkit/app/auth": ["./src/app/auth/index.ts"],
       "@agent-native/toolkit/app/auth/server": ["./src/app/auth/server.ts"],
@@ -787,6 +792,9 @@
       "@agent-native/core/review/suggestions/actions/decide-resource-suggestion": [
         "./../core/src/review/suggestions/actions/decide-resource-suggestion.ts"
       ],
+      "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion": [
+        "./../core/src/review/suggestions/actions/reopen-resource-suggestion.ts"
+      ],
       "@agent-native/core/comments-review/actions/list-review-comments": [
         "./../core/src/review/actions/list-review-comments.ts"
       ],
@@ -1157,6 +1165,9 @@
       "@agent-native/core/client/host-bridge": [
         "./../core/src/client/host-bridge.ts"
       ],
+      "@agent-native/core/client/host-chat": [
+        "./../core/src/client/host-chat.ts"
+      ],
       "@agent-native/core/client/integrations/brand/integration-brands": [
         "./../core/src/client/integrations/brand/integration-brands.ts"
       ],
@@ -1328,6 +1339,9 @@
       "@agent-native/core/labs/core-labs": ["./../core/src/labs/core-labs.ts"],
       "@agent-native/core/localization/mcp-settings-messages": [
         "./../core/src/localization/mcp-settings-messages.ts"
+      ],
+      "@agent-native/core/localization/privacy-choice-messages": [
+        "./../core/src/localization/privacy-choice-messages.ts"
       ],
       "@agent-native/core/localization/shared": [
         "./../core/src/localization/shared.ts"

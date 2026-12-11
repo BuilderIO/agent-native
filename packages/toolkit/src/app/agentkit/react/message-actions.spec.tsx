@@ -111,6 +111,7 @@ async function renderChat(
   options: {
     submitFeedback?: AgentTransport["submitFeedback"];
     loadRunUsage?: AgentKitRunUsageLoader;
+    showRunCredits?: boolean;
     events?: AgentEvent[];
     toolCalls?: AgentToolCall[];
     transport?: Partial<AgentTransport>;
@@ -208,6 +209,7 @@ async function renderChat(
         }
         onThreadForked={options.onThreadForked ?? (() => undefined)}
         loadRunUsage={options.loadRunUsage}
+        showRunCredits={options.showRunCredits}
         formatModelName={options.formatModelName}
       >
         <AgentKitChat composer={false} />
@@ -365,7 +367,7 @@ describe("assistant reply toolbar", () => {
     expect(latest.dataset.latest).toBe("true");
     expect(older.dataset.latest).toBeUndefined();
     expect(footer("assistant-latest").dataset.placement).toBe("inline");
-    expect(latest.getAttribute("role")).toBe("group");
+    expect(latest.getAttribute("role")).toBe("toolbar");
     expect(labelsOf(set(latest, "primary"))).toEqual([
       "Copy message",
       "Good response",
@@ -404,22 +406,13 @@ describe("assistant reply toolbar", () => {
       vi.useFakeTimers();
       try {
         await act(async () => {
-          button.dispatchEvent(
-            new PointerEvent("pointermove", {
-              bubbles: true,
-              pointerType: "mouse",
-            }),
-          );
+          button.dispatchEvent(new MouseEvent("mouseenter"));
+          button.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
           vi.advanceTimersByTime(1000);
         });
         const name = document.querySelector('[role="tooltip"]')?.textContent;
         await act(async () => {
-          button.dispatchEvent(
-            new PointerEvent("pointerleave", {
-              bubbles: true,
-              pointerType: "mouse",
-            }),
-          );
+          button.dispatchEvent(new MouseEvent("mouseleave"));
           vi.advanceTimersByTime(1000);
         });
         return name;
@@ -483,12 +476,8 @@ describe("assistant reply toolbar", () => {
     vi.useFakeTimers();
     try {
       await act(async () => {
-        good.dispatchEvent(
-          new PointerEvent("pointermove", {
-            bubbles: true,
-            pointerType: "mouse",
-          }),
-        );
+        good.dispatchEvent(new MouseEvent("mouseenter"));
+        good.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
         vi.advanceTimersByTime(1000);
       });
     } finally {
@@ -502,16 +491,12 @@ describe("assistant reply toolbar", () => {
   it("shows More as pressed while its actions are open, past its hover fill", async () => {
     const { toolbar } = await renderChat();
     const more = toggle(toolbar("assistant-latest"));
-    const classes = () => more.className.split(/\s+/);
-
-    // The open fill is the toolkit's full accent, the hover fill a lighter one.
-    expect(classes()).toEqual(
-      expect.arrayContaining(["aria-expanded:bg-accent", "hover:bg-accent/60"]),
-    );
-    expect(classes()).not.toContain("hover:bg-accent");
+    expect(more.classList.contains("icon-button")).toBe(true);
+    expect(more.dataset.variant).toBe("ghost");
     expect(more.getAttribute("aria-expanded")).toBe("false");
     await press(more);
     expect(more.getAttribute("aria-expanded")).toBe("true");
+    expect(more.dataset.variant).toBe("soft");
   });
 
   it("swaps the primary set for the secondary set in place and reverts on toggle, Esc, outside press and blur", async () => {
@@ -823,6 +808,60 @@ describe("assistant reply toolbar", () => {
   });
 });
 
+describe("assistant reply toolbar keyboard", () => {
+  it("costs one tab stop per reply and moves between actions with the arrow keys", async () => {
+    const { toolbar } = await renderChat();
+    const latest = toolbar("assistant-latest");
+    const stops = () =>
+      Array.from(latest.querySelectorAll("button")).filter(
+        (button) => button.tabIndex === 0,
+      );
+    expect(stops().map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Copy message",
+    ]);
+
+    await act(async () => stops()[0]?.focus());
+    await act(async () => {
+      document.activeElement?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      );
+    });
+    expect(document.activeElement?.getAttribute("aria-label")).toBe(
+      "Good response",
+    );
+    expect(stops()).toEqual([document.activeElement]);
+  });
+
+  it("keeps Retry focused and enabled while its fork is in flight", async () => {
+    const fork = Promise.withResolvers<{
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    }>();
+    const { toolbar } = await renderChat({
+      transport: {
+        forkThread: vi.fn(() => fork.promise),
+        assertAiSetupReady: vi.fn(async () => undefined),
+      },
+    });
+    const latest = toolbar("assistant-latest");
+    await press(toggle(latest));
+    const retry = latest.querySelector<HTMLButtonElement>(
+      'button[aria-label="Retry"]',
+    );
+    await act(async () => retry?.focus());
+    await press(retry);
+
+    expect(retry?.disabled).toBe(false);
+    expect(retry?.getAttribute("aria-busy")).toBe("true");
+    expect(document.activeElement).toBe(retry);
+    await act(async () => {
+      fork.reject(new Error("offline"));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+  });
+});
+
 describe("assistant reply toolbar placement", () => {
   it("sits under the reply, not on the Worked for row above it", async () => {
     const { container, footer, toolbar } = await renderChat({
@@ -907,6 +946,68 @@ describe("Worked for run details", () => {
       summary.querySelector(".agentkit-activities-label")?.textContent,
     );
     expect(summary.textContent).not.toContain("credits");
+  });
+
+  it("shows provider cost but no credits when the host turns credits off", async () => {
+    const { container } = await renderChat({
+      showRunCredits: false,
+      loadRunUsage: async () => ({
+        durationMs: 1_000,
+        billing: {
+          providerCostUsd: 0.02,
+          providerCostSource: "reported",
+          builderCredits: 2.5,
+          builderCreditsSource: "estimated",
+          incomplete: false,
+        },
+      }),
+      events: runEvents("run-latest", [...toolWork], latestAnswer),
+    });
+    const work = container.querySelector<HTMLElement>(".agentkit-activities")!;
+    await press(
+      work.querySelector<HTMLButtonElement>(".agentkit-activities-summary")!,
+    );
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const details = work.querySelector<HTMLElement>(".agentkit-run-details")!;
+    const rows = Array.from(
+      details.querySelectorAll(".agentkit-run-details-row"),
+      (row) => row.querySelector("dt")?.textContent,
+    );
+    expect(rows).toEqual(["Cost", "Tool calls", "Model used"]);
+    expect(details.textContent).toContain("$0.02");
+    expect(details.textContent).not.toContain("2.5");
+  });
+
+  it("shows no amount row for a credits-only run when the host turns credits off", async () => {
+    const { container } = await renderChat({
+      showRunCredits: false,
+      loadRunUsage: async () => ({
+        durationMs: 1_000,
+        billing: {
+          providerCostUsd: null,
+          providerCostSource: null,
+          builderCredits: 2.5,
+          builderCreditsSource: "estimated",
+          incomplete: false,
+        },
+      }),
+      events: runEvents("run-latest", [...toolWork], latestAnswer),
+    });
+    const work = container.querySelector<HTMLElement>(".agentkit-activities")!;
+    await press(
+      work.querySelector<HTMLButtonElement>(".agentkit-activities-summary")!,
+    );
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const details = work.querySelector<HTMLElement>(".agentkit-run-details")!;
+    const rows = Array.from(
+      details.querySelectorAll(".agentkit-run-details-row"),
+      (row) => row.querySelector("dt")?.textContent,
+    );
+    expect(rows).toEqual(["Tool calls", "Model used"]);
   });
 
   it("shows Unavailable when usage fails to load and the cost when only cost is known", async () => {

@@ -10,9 +10,13 @@ function extractInvitationId(event: H3Event): string | undefined {
   const fromRouter = getRouterParam(event, "id");
   if (fromRouter) return fromRouter;
   const path = getRequestURL(event).pathname;
+  // Inside the mounted org plugin the path is already stripped to its own tail
+  // (`/<id>`, `/<id>/accept`); un-mounted callers see the whole path.
   const match =
     path.match(/^\/([^/]+)\/accept\/?$/) ??
-    path.match(/\/org\/invitations\/([^/]+)\/accept\/?$/);
+    path.match(/\/org\/invitations\/([^/]+)\/accept\/?$/) ??
+    path.match(/\/org\/invitations\/([^/]+)\/?$/) ??
+    path.match(/^\/([^/]+)\/?$/);
   return match?.[1] ? decodeURIComponent(match[1]) : undefined;
 }
 
@@ -51,7 +55,11 @@ import {
   isTrustedSelfHostedRuntime,
   resolveVercelDeploymentProtectionHeaders,
 } from "../server/credential-provider.js";
-import { sendEmail, isEmailConfigured } from "../server/email.js";
+import {
+  sendEmail,
+  isEmailConfigured,
+  type SendEmailResult,
+} from "../server/email.js";
 import { readBody } from "../server/h3-helpers.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import { getRequestContext } from "../server/request-context.js";
@@ -77,7 +85,17 @@ import {
   syncOrganizationToIdentityHub,
 } from "./federation.js";
 import { isFreeEmailProvider } from "./free-email-providers.js";
-import { canManageOrgA2ASecret, canManageOrgDomain } from "./permissions.js";
+import {
+  canRoleInviteInOrg,
+  ORG_INVITE_DENIED_MESSAGE,
+  ORG_ONLY_ADMINS_CAN_INVITE_KEY,
+  readOrgInvitationPolicyForDisplay,
+} from "./invitation-policy.js";
+import {
+  canInviteOrgMembersUnderPolicy,
+  canManageOrgA2ASecret,
+  canManageOrgDomain,
+} from "./permissions.js";
 import {
   assertOwnedLocalWorkspaceIcon,
   requirePrivateWorkspaceIconId,
@@ -89,6 +107,7 @@ import {
   trackInviteAccepted,
 } from "./track-invite-accepted.js";
 import type {
+  OrgDeactivatedMember,
   OrgRole,
   RequiredAuthProvider,
   WorkspaceAppDefaultVisibility,
@@ -379,6 +398,14 @@ export const getMyOrgHandler = defineEventHandler(async (event: H3Event) => {
     );
   }
 
+  const invitationPolicy = visibleOrgId
+    ? await readOrgInvitationPolicyForDisplay(visibleOrgId)
+    : null;
+  const canInviteMembers =
+    !delegatedOrgMember &&
+    invitationPolicy !== null &&
+    canInviteOrgMembersUnderPolicy(visibleRole, invitationPolicy);
+
   const invitesRes = emailVerified
     ? await e.execute({
         sql: `SELECT i.id AS id, i.org_id AS "orgId", o.name AS "orgName", i.invited_by AS "invitedBy"
@@ -421,6 +448,8 @@ export const getMyOrgHandler = defineEventHandler(async (event: H3Event) => {
     workspaceUrl,
     requiredAuthProvider,
     workspaceAppDefaultVisibility,
+    canInviteMembers,
+    memberInvitations: invitationPolicy ?? undefined,
     // Deployment configuration, so only the people who manage sign-in see it.
     signInMethods: isOwnerOrAdmin
       ? resolveDeploymentSignInMethods()
@@ -476,85 +505,174 @@ export const retryPendingFederatedRemovalHandler = defineEventHandler(
       });
     }
 
-    let transferTo = requestedTransferTo;
-    if (!transferTo) {
-      const successor = await e.execute({
-        sql: `SELECT email FROM org_members
-              WHERE org_id = ? AND LOWER(email) <> ?
-                AND federation_removal_pending_at IS NULL
-                AND role IN ('owner', 'admin', 'member')
-              ORDER BY CASE WHEN role = 'owner' THEN 0
-                            WHEN role = 'admin' THEN 1 ELSE 2 END,
-                       joined_at ASC, LOWER(email) ASC
-              LIMIT 1`,
-        args: [orgId, email],
-      });
-      transferTo = String((successor.rows[0] as any)?.email ?? "").trim();
-    }
-    if (!transferTo) {
-      throw createError({
-        statusCode: 409,
-        message: "An active organization member is required as a successor",
-      });
-    }
-
-    try {
-      await revokeFederatedOrganizationMember(event, {
-        orgId,
-        actorEmail: email,
-        actorRole: role,
-        memberEmail: email,
-      });
-    } catch (error) {
-      console.error("[org] leave: identity authority revoke failed", error);
-      throw createError({
-        statusCode: 503,
-        message:
-          "Could not confirm removal with the identity authority; local cleanup remains pending.",
-      });
-    }
-
-    try {
-      await offboardMember(e, email, {
-        transferTo,
-        orgId,
-        actorEmail: email,
-      });
-    } catch (error) {
-      console.error("[org] leave: local offboard cleanup failed", error);
-      throw createError({
-        statusCode: 503,
-        message: "Identity removal succeeded but local cleanup is pending.",
-      });
-    } finally {
-      // Also on failure: a commit whose reply is lost has already removed the
-      // membership rows, and cached memberships would keep granting access.
-      invalidateMemberOrgCaches();
-    }
-
-    const nextOrg = await e.execute({
-      sql: `SELECT org_id AS "orgId" FROM org_members
-            WHERE LOWER(email) = ?
-              AND federation_removal_pending_at IS NULL
-            ORDER BY joined_at ASC, org_id ASC
-            LIMIT 1`,
-      args: [email],
-    });
-    const nextOrgId = nextOrg.rows[0]
-      ? String(
-          (nextOrg.rows[0] as any).orgId ?? (nextOrg.rows[0] as any).org_id,
-        )
-      : null;
-    await setActiveOrgId(
+    await completeSelfRemoval(event, {
       email,
-      nextOrgId,
-      "completed pending organization removal",
-      event,
-    );
-
+      orgId,
+      role,
+      requestedTransferTo,
+      reason: "completed pending organization removal",
+    });
     return { success: true, orgId };
   },
 );
+
+async function findSelfRemovalSuccessor(
+  e: Awaited<ReturnType<typeof exec>>,
+  orgId: string,
+  email: string,
+): Promise<string> {
+  const successor = await e.execute({
+    sql: `SELECT email FROM org_members
+          WHERE org_id = ? AND LOWER(email) <> ?
+            AND federation_removal_pending_at IS NULL
+            AND role IN ('owner', 'admin', 'member')
+          ORDER BY CASE WHEN role = 'owner' THEN 0
+                        WHEN role = 'admin' THEN 1 ELSE 2 END,
+                   joined_at ASC, LOWER(email) ASC
+          LIMIT 1`,
+    args: [orgId, email],
+  });
+  return String(successor.rows[0]?.email ?? "").trim();
+}
+
+/**
+ * Ends the caller's own membership, whose row is already marked
+ * `federation_removal_pending_at`, and moves only the caller's active org.
+ */
+async function completeSelfRemoval(
+  event: H3Event,
+  input: {
+    email: string;
+    orgId: string;
+    role: OrgRole;
+    requestedTransferTo: string;
+    reason: string;
+  },
+): Promise<string | null> {
+  const { email, orgId, role, requestedTransferTo } = input;
+  const e = await exec();
+  const transferTo =
+    requestedTransferTo || (await findSelfRemovalSuccessor(e, orgId, email));
+  if (!transferTo) {
+    throw createError({
+      statusCode: 409,
+      message: "An active organization member is required as a successor",
+    });
+  }
+
+  try {
+    await revokeFederatedOrganizationMember(event, {
+      orgId,
+      actorEmail: email,
+      actorRole: role,
+      memberEmail: email,
+    });
+  } catch (error) {
+    console.error("[org] leave: identity authority revoke failed", error);
+    throw createError({
+      statusCode: 503,
+      message:
+        "Could not confirm removal with the identity authority; local cleanup remains pending.",
+    });
+  }
+
+  try {
+    await offboardMember(e, email, {
+      transferTo,
+      orgId,
+      actorEmail: email,
+    });
+  } catch (error) {
+    console.error("[org] leave: local offboard cleanup failed", error);
+    throw createError({
+      statusCode: 503,
+      message: "Identity removal succeeded but local cleanup is pending.",
+    });
+  } finally {
+    // Also on failure: a commit whose reply is lost has already removed the
+    // membership rows, and cached memberships would keep granting access.
+    invalidateMemberOrgCaches();
+  }
+
+  const nextOrg = await e.execute({
+    sql: `SELECT org_id AS "orgId" FROM org_members
+          WHERE LOWER(email) = ?
+            AND federation_removal_pending_at IS NULL
+          ORDER BY joined_at ASC, org_id ASC
+          LIMIT 1`,
+    args: [email],
+  });
+  const nextOrgRow: { orgId?: string; org_id?: string } | undefined =
+    nextOrg.rows[0];
+  const nextOrgId = nextOrgRow
+    ? String(nextOrgRow.orgId ?? nextOrgRow.org_id)
+    : null;
+  await setActiveOrgId(email, nextOrgId, input.reason, event);
+  return nextOrgId;
+}
+
+export const leaveOrgHandler = defineEventHandler(async (event: H3Event) => {
+  const ctx = await getOrgContext(event);
+  if (!ctx.orgId) {
+    throw createError({ statusCode: 400, message: "No active organization" });
+  }
+  const email = ctx.email.trim().toLowerCase();
+  const e = await exec();
+  const membership = await e.execute({
+    sql: `SELECT role FROM org_members
+          WHERE org_id = ? AND LOWER(email) = ?
+            AND federation_removal_pending_at IS NULL
+          LIMIT 1`,
+    args: [ctx.orgId, email],
+  });
+  const role: OrgRole | undefined = membership.rows[0]?.role;
+  if (!role) {
+    throw createError({ statusCode: 404, message: "Membership not found" });
+  }
+  if (role === "owner") {
+    throw createError({
+      statusCode: 403,
+      message: "The organization owner cannot leave it",
+    });
+  }
+  const otherMembership = await e.execute({
+    sql: `SELECT 1 FROM org_members
+          WHERE LOWER(email) = ? AND org_id <> ?
+            AND federation_removal_pending_at IS NULL
+          LIMIT 1`,
+    args: [email, ctx.orgId],
+  });
+  if (otherMembership.rows.length === 0) {
+    throw createError({
+      statusCode: 409,
+      message: "You can't leave your only organization",
+    });
+  }
+
+  // Resolved before the row is marked pending: a 409 afterwards would leave
+  // the caller locked out of an org they never left.
+  const successor = await findSelfRemovalSuccessor(e, ctx.orgId, email);
+  if (!successor) {
+    throw createError({
+      statusCode: 409,
+      message: "An active organization member is required as a successor",
+    });
+  }
+  await e.execute({
+    sql: `UPDATE org_members SET federation_removal_pending_at = ?
+          WHERE org_id = ? AND LOWER(email) = ?
+            AND federation_removal_pending_at IS NULL`,
+    args: [Date.now(), ctx.orgId, email],
+  });
+  const nextOrgId = await completeSelfRemoval(event, {
+    email,
+    orgId: ctx.orgId,
+    role,
+    requestedTransferTo: successor,
+    reason: "left organization",
+  });
+  return { success: true, orgId: ctx.orgId, nextOrgId };
+});
 
 export const setWorkspaceAppDefaultVisibilityHandler = defineEventHandler(
   async (event: H3Event) => {
@@ -583,6 +701,55 @@ export const setWorkspaceAppDefaultVisibilityHandler = defineEventHandler(
       visibility,
     });
     return { visibility };
+  },
+);
+
+export const setOrgInvitationPolicyHandler = defineEventHandler(
+  async (event: H3Event) => {
+    const ctx = await getOrgContext(event);
+    if (ctx.role !== "owner" && ctx.role !== "admin") {
+      throw createError({
+        statusCode: 403,
+        message: "Only organization admins can change who may invite.",
+      });
+    }
+    if (!ctx.orgId) {
+      throw createError({
+        statusCode: 400,
+        message: "Join an organization before changing who may invite.",
+      });
+    }
+    if (getAppConfig().access.memberInvitations !== "org-setting") {
+      throw createError({
+        statusCode: 409,
+        message:
+          "This app does not have an admin-controlled invitation setting.",
+      });
+    }
+    const body = await readBody(event);
+    if (typeof body?.onlyAdminsCanInvite !== "boolean") {
+      throw createError({
+        statusCode: 400,
+        message: "onlyAdminsCanInvite must be a boolean.",
+      });
+    }
+    const onlyAdminsCanInvite: boolean = body.onlyAdminsCanInvite;
+    await putOrgSetting(ctx.orgId, ORG_ONLY_ADMINS_CAN_INVITE_KEY, {
+      onlyAdminsCanInvite,
+    });
+    await recordOrgAdminAuditEvent({
+      action: "set-organization-invitation-policy",
+      targetType: "org-invitation-policy",
+      targetId: ctx.orgId,
+      summary: onlyAdminsCanInvite
+        ? "Restricted invitations to owners and admins"
+        : "Allowed members to invite",
+      userEmail: ctx.email,
+      orgId: ctx.orgId,
+      args: { onlyAdminsCanInvite },
+      attribution: routeAuditAttribution(event),
+    });
+    return { onlyAdminsCanInvite };
   },
 );
 
@@ -755,13 +922,135 @@ export const listMembersHandler = defineEventHandler(async (event: H3Event) => {
       image: profile?.image ?? null,
     };
   });
+  // When each member was last active, from the usage ledger the app already
+  // writes. The members list is the one place a workspace admin looks this up,
+  // and it used to show name/email/role only.
+  const lastActive = await memberLastActive(
+    ctx.orgId,
+    membersWithProfiles.map((member) => member.email),
+  );
   return {
-    members: membersWithProfiles,
+    members: membersWithProfiles.map((member) => ({
+      ...member,
+      lastActiveAt: lastActive.get(member.email.toLowerCase()) ?? null,
+    })),
     totalCount,
     hasMore,
     nextOffset: hasMore ? offset + membersWithProfiles.length : null,
   };
 });
+
+/**
+ * Email → last usage timestamp for the given members, in one query.
+ *
+ * The usage ledger is created on first write, so a workspace that has not run
+ * anything yet answers with no rows at all: that is "never active", not an
+ * error, and it must not make the members list fail.
+ */
+async function memberLastActive(
+  orgId: string,
+  emails: readonly string[],
+): Promise<Map<string, number>> {
+  const wanted = [...new Set(emails.map((email) => email.trim().toLowerCase()))]
+    .filter(Boolean)
+    .slice(0, 500);
+  if (wanted.length === 0) return new Map();
+  try {
+    const e = await exec();
+    // raw-sql-ok: interpolates only a generated ? placeholder list; emails are bound
+    const { rows } = await e.execute({
+      sql: `SELECT LOWER(owner_email) AS email, MAX(created_at) AS lastActiveAt
+            FROM token_usage
+            WHERE org_id = ? AND LOWER(owner_email) IN (${wanted.map(() => "?").join(", ")})
+            GROUP BY LOWER(owner_email)`,
+      args: [orgId, ...wanted],
+    });
+    const result = new Map<string, number>();
+    for (const row of rows as Record<string, unknown>[]) {
+      const email = String(row.email ?? "").toLowerCase();
+      const at = Number(row.lastActiveAt ?? row.last_active_at);
+      if (email && Number.isFinite(at) && at > 0) result.set(email, at);
+    }
+    // The token ledger only sees members who used the agent. A workspace whose
+    // people use the app itself still has sign-in activity, and the reference
+    // states when each member was last active regardless, so fall back to the
+    // last time their session was touched.
+    const missing = wanted.filter((email) => !result.has(email));
+    if (missing.length > 0) {
+      await fillFromSessions(missing, result);
+    }
+    return result;
+  } catch {
+    return new Map();
+  }
+}
+
+/**
+ * Last session activity per member, as epoch ms, for members the token ledger
+ * has never seen. Split out so the merge rule is testable without a database.
+ */
+export function mergeLastActive(
+  target: Map<string, number>,
+  rows: readonly unknown[],
+): Map<string, number> {
+  for (const row of rows as Record<string, unknown>[]) {
+    const email = String(row.email ?? "").toLowerCase();
+    const at = Number(row.lastActiveAt ?? row.last_active_at);
+    if (!email || !Number.isFinite(at) || at <= 0) continue;
+    const current = target.get(email);
+    target.set(email, current === undefined ? at : Math.max(current, at));
+  }
+  return target;
+}
+
+async function fillFromSessions(
+  missing: readonly string[],
+  result: Map<string, number>,
+): Promise<void> {
+  // Two auth layouts exist across deployments: the current session table with a
+  // user_id join, and the older token/email table. Neither is guaranteed, so
+  // each is tried on its own and a failure just leaves that source silent.
+  const marks = missing.map(() => "?").join(", ");
+  // raw-sql-ok: interpolates only a generated ? placeholder list; emails are bound
+  const queries: { sql: string; args: unknown[] }[] = [
+    {
+      sql: `SELECT LOWER(u.email) AS email,
+                   MAX(EXTRACT(EPOCH FROM s.updated_at) * 1000) AS lastActiveAt
+            FROM session s
+            JOIN "user" u ON u.id = s.user_id
+            WHERE LOWER(u.email) IN (${marks})
+            GROUP BY LOWER(u.email)`,
+      args: [...missing],
+    },
+    {
+      sql: `SELECT LOWER("email") AS email, MAX(created_at) AS lastActiveAt
+            FROM sessions
+            WHERE LOWER("email") IN (${marks})
+            GROUP BY LOWER("email")`,
+      args: [...missing],
+    },
+    // A per-app schema can hide the shared auth tables from an unqualified name.
+    {
+      sql: `SELECT LOWER(u.email) AS email,
+                   MAX(EXTRACT(EPOCH FROM s.updated_at) * 1000) AS lastActiveAt
+            FROM public.session s
+            JOIN public."user" u ON u.id = s.user_id
+            WHERE LOWER(u.email) IN (${marks})
+            GROUP BY LOWER(u.email)`,
+      args: [...missing],
+    },
+  ];
+  for (const query of queries) {
+    try {
+      const e = await exec();
+      const { rows } = await e.execute(query);
+      mergeLastActive(result, rows as unknown[]);
+      // coercion-ok: probing optional auth table layouts; a missing table is no source
+    } catch {
+      // A deployment without this auth table simply has no source here.
+    }
+  }
+}
 
 function clampInteger(
   input: string | null,
@@ -785,11 +1074,22 @@ function normalizeInviteRole(input: unknown): "member" | "admin" {
 function assertCanInviteRole(
   inviterRole: OrgRole | null,
   role: "member" | "admin",
+  appAccess: { appId?: unknown; appRoles?: unknown } = {},
 ): void {
   if (role === "admin" && inviterRole !== "owner") {
     throw createError({
       statusCode: 403,
       message: "Only the organization owner can invite admins",
+    });
+  }
+  if (
+    inviterRole !== "owner" &&
+    inviterRole !== "admin" &&
+    (appAccess.appId !== undefined || appAccess.appRoles !== undefined)
+  ) {
+    throw createError({
+      statusCode: 403,
+      message: "Only owners and admins can assign app roles on an invitation",
     });
   }
 }
@@ -803,13 +1103,18 @@ export interface SingleInviteResult {
   emailError?: string;
 }
 
-interface SingleInviteFailure {
+export interface SingleInviteFailure {
   email: string;
   error: string;
 }
 
 export async function inviteOne(
-  ctx: { orgId: string; orgName: string | null; email: string },
+  ctx: {
+    orgId: string;
+    orgName: string | null;
+    email: string;
+    role: OrgRole | null | undefined;
+  },
   rawEmail: string,
   role: "member" | "admin",
   event?: H3Event,
@@ -870,10 +1175,36 @@ export async function inviteOne(
       [descriptor.appId]: [...new Set(appRoles)],
     });
   }
-  await e.execute({
-    sql: `INSERT INTO org_invitations (id, org_id, email, invited_by, created_at, status, role, app_roles_json) VALUES (?, ?, ?, ?, ?, 'pending', ?, ?)`,
-    args: [id, ctx.orgId, email, ctx.email, Date.now(), role, appRolesJson],
-  });
+  // An explicit admin invitation lifts a prior deactivation. Both writes commit together: a
+  // failed insert must leave the member excluded from domain auto-join, and a failed delete
+  // must not leave a pending invitation behind that makes a retry look like a duplicate.
+  const writeInvitation = async (tx: typeof e) => {
+    if (ctx.role !== "owner" && ctx.role !== "admin") {
+      const removed = await tx.execute({
+        sql: `SELECT 1 FROM org_invitations WHERE org_id = ? AND LOWER(email) = ? AND status = 'deactivated' LIMIT 1`,
+        args: [ctx.orgId, email],
+      });
+      if (removed.rows.length > 0) {
+        throw createError({
+          statusCode: 403,
+          message: "Only owners and admins can re-invite a removed member",
+        });
+      }
+    }
+    await tx.execute({
+      sql: `INSERT INTO org_invitations (id, org_id, email, invited_by, created_at, status, role, app_roles_json) VALUES (?, ?, ?, ?, ?, 'pending', ?, ?)`,
+      args: [id, ctx.orgId, email, ctx.email, Date.now(), role, appRolesJson],
+    });
+    if (ctx.role === "owner" || ctx.role === "admin") {
+      await tx.execute({
+        sql: `DELETE FROM org_invitations
+              WHERE org_id = ? AND LOWER(email) = ? AND status = 'deactivated'`,
+        args: [ctx.orgId, email],
+      });
+    }
+  };
+  if (e.transaction) await e.transaction(writeInvitation);
+  else await writeInvitation(e);
 
   try {
     const inviteSentPromise = import("../tracking/registry.js")
@@ -895,27 +1226,16 @@ export async function inviteOne(
 
   let emailSent = false;
   let emailError: string | undefined;
-  if (await isEmailConfigured()) {
+  if (!(await isEmailConfigured())) {
+    emailError = "Email delivery is not configured";
+  } else {
     try {
-      const { subject, html, text } = await renderTransactionalEmail(
-        CORE_INVITE_EMAIL_ID,
-        {
-          invitee: email,
-          orgName: ctx.orgName || "your team",
-          acceptUrl: getInviteAppUrl(event),
-          inviter: ctx.email,
-        },
+      const delivery = await sendOrgInvitationEmail(
+        { orgId: ctx.orgId, orgName: ctx.orgName, inviter: ctx.email, email },
+        event,
       );
-      await sendEmail({
-        to: email,
-        subject,
-        html,
-        text,
-        templateId: CORE_INVITE_EMAIL_ID,
-        orgId: ctx.orgId,
-        authCritical: true,
-      });
-      emailSent = true;
+      emailSent = delivery.status === "sent";
+      if (!emailSent) emailError = "The invitation email was not delivered";
     } catch (err) {
       emailError = err instanceof Error ? err.message : String(err);
       console.error("[org/invitations] failed to send invite email", err);
@@ -923,6 +1243,36 @@ export async function inviteOne(
   }
 
   return { id, email, role, status: "pending", emailSent, emailError };
+}
+
+/** Sends the framework invitation email for an invite; throws when the send fails, and returns the transport result so callers can tell a suppressed send from a delivered one. */
+export async function sendOrgInvitationEmail(
+  invite: {
+    orgId: string;
+    orgName: string | null;
+    inviter: string;
+    email: string;
+  },
+  event?: H3Event,
+): Promise<SendEmailResult> {
+  const { subject, html, text } = await renderTransactionalEmail(
+    CORE_INVITE_EMAIL_ID,
+    {
+      invitee: invite.email,
+      orgName: invite.orgName || "your team",
+      acceptUrl: getInviteAppUrl(event),
+      inviter: invite.inviter,
+    },
+  );
+  return sendEmail({
+    to: invite.email,
+    subject,
+    html,
+    text,
+    templateId: CORE_INVITE_EMAIL_ID,
+    orgId: invite.orgId,
+    authCritical: true,
+  });
 }
 
 export const createInvitationHandler = defineEventHandler(
@@ -934,10 +1284,10 @@ export const createInvitationHandler = defineEventHandler(
         message: "You must belong to an organization to invite members",
       });
     }
-    if (ctx.role !== "owner" && ctx.role !== "admin") {
+    if (!(await canRoleInviteInOrg(ctx.orgId, ctx.role))) {
       throw createError({
         statusCode: 403,
-        message: "Only owners and admins can invite members",
+        message: ORG_INVITE_DENIED_MESSAGE,
       });
     }
 
@@ -970,9 +1320,14 @@ export const createInvitationHandler = defineEventHandler(
 
         try {
           const role = normalizeInviteRole(inv.role);
-          assertCanInviteRole(ctx.role, role);
+          assertCanInviteRole(ctx.role, role, inv);
           const result = await inviteOne(
-            { orgId: ctx.orgId, orgName: ctx.orgName, email: ctx.email },
+            {
+              orgId: ctx.orgId,
+              orgName: ctx.orgName,
+              email: ctx.email,
+              role: ctx.role,
+            },
             inv.email,
             role,
             event,
@@ -995,9 +1350,17 @@ export const createInvitationHandler = defineEventHandler(
     }
 
     const role = normalizeInviteRole(body?.role);
-    assertCanInviteRole(ctx.role, role);
+    assertCanInviteRole(ctx.role, role, {
+      appId: body?.appId,
+      appRoles: body?.appRoles,
+    });
     const result = await inviteOne(
-      { orgId: ctx.orgId, orgName: ctx.orgName, email: ctx.email },
+      {
+        orgId: ctx.orgId,
+        orgName: ctx.orgName,
+        email: ctx.email,
+        role: ctx.role,
+      },
       body?.email ?? "",
       role,
       event,
@@ -1029,7 +1392,9 @@ function auditInvitation(
 export const listInvitationsHandler = defineEventHandler(
   async (event: H3Event) => {
     const ctx = await getOrgContext(event);
-    if (!ctx.orgId) return { invitations: [] };
+    if (!ctx.orgId || (ctx.role !== "owner" && ctx.role !== "admin")) {
+      return { invitations: [] };
+    }
 
     const e = await exec();
     const { rows } = await e.execute({
@@ -1052,6 +1417,53 @@ export const listInvitationsHandler = defineEventHandler(
     }));
     return { invitations };
   },
+);
+
+export async function cancelOrgInvitation(
+  ctx: { orgId: string | null; role: OrgRole | null },
+  invitationId: string | undefined,
+): Promise<{ id: string; status: "canceled" }> {
+  if (!ctx.orgId) {
+    throw createError({
+      statusCode: 400,
+      message: "You must belong to an organization to cancel an invitation",
+    });
+  }
+  if (ctx.role !== "owner" && ctx.role !== "admin") {
+    throw createError({
+      statusCode: 403,
+      message: "Only owners and admins can cancel invitations",
+    });
+  }
+  if (!invitationId) {
+    throw createError({
+      statusCode: 400,
+      message: "Invitation ID required",
+    });
+  }
+
+  const e = await exec();
+  const result = await e.execute({
+    sql: `UPDATE org_invitations SET status = 'canceled'
+          WHERE id = ? AND org_id = ? AND status = 'pending'`,
+    args: [invitationId, ctx.orgId],
+  });
+  if (Number(result.rowsAffected) === 0) {
+    throw createError({
+      statusCode: 404,
+      message: "No pending invitation with that id",
+    });
+  }
+  return { id: invitationId, status: "canceled" };
+}
+
+/**
+ * Cancel a pending invitation. An invite that cannot be withdrawn leaves a person in
+ * the roster who was never asked twice, and there was no way back from a typo.
+ */
+export const cancelInvitationHandler = defineEventHandler(
+  async (event: H3Event) =>
+    cancelOrgInvitation(await getOrgContext(event), extractInvitationId(event)),
 );
 
 export const acceptInvitationHandler = defineEventHandler(
@@ -1089,6 +1501,17 @@ export const acceptInvitationHandler = defineEventHandler(
             WHERE org_id = ? AND LOWER(email) = ? LIMIT 1`,
       args: [invOrgId, email.toLowerCase()],
     });
+
+    const removalMarker = await e.execute({
+      sql: `SELECT 1 FROM org_invitations WHERE org_id = ? AND LOWER(email) = ? AND status = 'deactivated' LIMIT 1`,
+      args: [invOrgId, email.toLowerCase()],
+    });
+    if (removalMarker.rows.length > 0) {
+      throw createError({
+        statusCode: 403,
+        message: "An admin removed this address; ask an admin to re-invite it.",
+      });
+    }
 
     if ((existingMembership.rows[0] as any)?.federation_removal_pending_at) {
       throw createError({
@@ -1128,6 +1551,18 @@ export const acceptInvitationHandler = defineEventHandler(
           federated: Boolean(linked),
           event,
         });
+      } else {
+        const removedMeanwhile = await e.execute({
+          sql: `SELECT 1 FROM org_invitations WHERE org_id = ? AND LOWER(email) = ? AND status = 'deactivated' LIMIT 1`,
+          args: [invOrgId, email.toLowerCase()],
+        });
+        if (removedMeanwhile.rows.length > 0) {
+          throw createError({
+            statusCode: 403,
+            message:
+              "An admin removed this address; ask an admin to re-invite it.",
+          });
+        }
       }
       await setActiveOrgId(email, invOrgId, "accepted invitation", event);
       return {
@@ -1249,9 +1684,10 @@ export const removeMemberHandler = defineEventHandler(
     if (!memberEmail) {
       throw createError({ statusCode: 400, message: "Email is required" });
     }
-    const body: { transferTo?: string } = await readBody<{
-      transferTo?: string;
-    }>(event).catch(() => ({}) as { transferTo?: string });
+    type RemoveMemberBody = { transferTo?: string; deactivate?: boolean };
+    const body: RemoveMemberBody = await readBody<RemoveMemberBody>(
+      event,
+    ).catch(() => ({}) as RemoveMemberBody);
     if (!body.transferTo) {
       throw createError({
         statusCode: 400,
@@ -1345,6 +1781,7 @@ export const removeMemberHandler = defineEventHandler(
         transferTo,
         orgId: ctx.orgId,
         actorEmail: ctx.email,
+        deactivate: body.deactivate === true,
       });
     } catch (error) {
       console.error(
@@ -1366,97 +1803,139 @@ export const removeMemberHandler = defineEventHandler(
   },
 );
 
+export const listDeactivatedMembersHandler = defineEventHandler(
+  async (event: H3Event) => {
+    const ctx = await getOrgContext(event);
+    if (!ctx.orgId) return { members: [] };
+    const e = await exec();
+    const { rows } = await e.execute({
+      sql: `SELECT i.email, i.role, i.created_at AS "deactivatedAt"
+            FROM org_invitations i
+            WHERE i.org_id = ? AND i.status = 'deactivated'
+              AND NOT EXISTS (
+                SELECT 1 FROM org_members m
+                WHERE m.org_id = i.org_id AND LOWER(m.email) = LOWER(i.email)
+              )
+            ORDER BY LOWER(i.email) ASC`,
+      args: [ctx.orgId],
+    });
+    const members: OrgDeactivatedMember[] = rows.map((r) => ({
+      email: String(r.email),
+      role: String(r.role) as OrgDeactivatedMember["role"],
+      deactivatedAt: Number(r.deactivatedAt ?? r.deactivated_at),
+    }));
+    return { members };
+  },
+);
+
+export async function changeOrgMemberRole(
+  ctx: { email: string; orgId: string | null; role: OrgRole | null },
+  rawMemberEmail: string | undefined,
+  rawRole: unknown,
+  event?: H3Event,
+): Promise<{ email: string; role: "admin" | "member"; previousRole: OrgRole }> {
+  if (!ctx.orgId) {
+    throw createError({ statusCode: 400, message: "No organization found" });
+  }
+  if (ctx.role !== "owner" && ctx.role !== "admin") {
+    throw createError({
+      statusCode: 403,
+      message: "Only owners and admins can change member roles",
+    });
+  }
+
+  const memberEmail = rawMemberEmail;
+  if (!memberEmail) {
+    throw createError({ statusCode: 400, message: "Email is required" });
+  }
+  const memberEmailLower = memberEmail.toLowerCase();
+  const role = rawRole === "admin" ? "admin" : "member";
+
+  const e = await exec();
+
+  const current = await e.execute({
+    sql: `SELECT role FROM org_members
+          WHERE org_id = ? AND LOWER(email) = ?
+            AND federation_removal_pending_at IS NULL
+          LIMIT 1`,
+    args: [ctx.orgId, memberEmailLower],
+  });
+  if (current.rows.length === 0) {
+    throw createError({ statusCode: 404, message: "Member not found" });
+  }
+  const currentRole = String(current.rows[0].role) as OrgRole;
+
+  if (currentRole === "owner") {
+    throw createError({
+      statusCode: 400,
+      message: "Cannot change the organization owner's role",
+    });
+  }
+
+  if (ctx.role === "admin" && (currentRole === "admin" || role === "admin")) {
+    throw createError({
+      statusCode: 403,
+      message: "Only the organization owner can manage admins",
+    });
+  }
+
+  if (memberEmailLower === ctx.email.toLowerCase() && ctx.role === "admin") {
+    throw createError({
+      statusCode: 400,
+      message: "Use the owner account to change your own admin role",
+    });
+  }
+
+  try {
+    await updateFederatedOrganizationMemberRole(event, {
+      orgId: ctx.orgId,
+      actorEmail: ctx.email,
+      actorRole: ctx.role,
+      memberEmail,
+      memberRole: role,
+    });
+  } catch (error) {
+    console.error("[org] member role: identity authority sync failed", error);
+    throw createError({
+      statusCode: 503,
+      message:
+        "Could not synchronize this member role with the identity authority.",
+    });
+  }
+
+  await e.execute({
+    sql: `UPDATE org_members SET role = ? WHERE org_id = ? AND LOWER(email) = ?`,
+    args: [role, ctx.orgId, memberEmailLower],
+  });
+  invalidateMemberOrgCaches();
+  return { email: memberEmailLower, role, previousRole: currentRole };
+}
+
 export const changeMemberRoleHandler = defineEventHandler(
   async (event: H3Event) => {
     const ctx = await getOrgContext(event);
-    if (!ctx.orgId) {
-      throw createError({ statusCode: 400, message: "No organization found" });
-    }
-    if (ctx.role !== "owner" && ctx.role !== "admin") {
-      throw createError({
-        statusCode: 403,
-        message: "Only owners and admins can change member roles",
-      });
-    }
-
-    const memberEmail = extractMemberEmail(event);
-    if (!memberEmail) {
-      throw createError({ statusCode: 400, message: "Email is required" });
-    }
-    const memberEmailLower = memberEmail.toLowerCase();
-
     const body = await readBody(event);
-    const role = body?.role === "admin" ? "admin" : "member";
-
-    const e = await exec();
-
-    const current = await e.execute({
-      sql: `SELECT role FROM org_members
-            WHERE org_id = ? AND LOWER(email) = ?
-              AND federation_removal_pending_at IS NULL
-            LIMIT 1`,
-      args: [ctx.orgId, memberEmailLower],
-    });
-    if (current.rows.length === 0) {
-      throw createError({ statusCode: 404, message: "Member not found" });
-    }
-    const currentRole = String((current.rows[0] as any).role) as OrgRole;
-
-    if (currentRole === "owner") {
-      throw createError({
-        statusCode: 400,
-        message: "Cannot change the organization owner's role",
-      });
-    }
-
-    if (ctx.role === "admin" && (currentRole === "admin" || role === "admin")) {
-      throw createError({
-        statusCode: 403,
-        message: "Only the organization owner can manage admins",
-      });
-    }
-
-    if (memberEmailLower === ctx.email.toLowerCase() && ctx.role === "admin") {
-      throw createError({
-        statusCode: 400,
-        message: "Use the owner account to change your own admin role",
-      });
-    }
-
-    try {
-      await updateFederatedOrganizationMemberRole(event, {
-        orgId: ctx.orgId,
-        actorEmail: ctx.email,
-        actorRole: ctx.role,
-        memberEmail,
-        memberRole: role,
-      });
-    } catch (error) {
-      console.error("[org] member role: identity authority sync failed", error);
-      throw createError({
-        statusCode: 503,
-        message:
-          "Could not synchronize this member role with the identity authority.",
-      });
-    }
-
-    await e.execute({
-      sql: `UPDATE org_members SET role = ? WHERE org_id = ? AND LOWER(email) = ?`,
-      args: [role, ctx.orgId, memberEmailLower],
-    });
-    invalidateMemberOrgCaches();
+    const result = await changeOrgMemberRole(
+      ctx,
+      extractMemberEmail(event),
+      body?.role,
+      event,
+    );
     await recordOrgAdminAuditEvent({
       action: "change-member-role",
       targetType: "org-member-role",
-      targetId: memberEmailLower,
-      summary: `Changed ${memberEmailLower} from ${currentRole} to ${role}`,
+      targetId: result.email,
+      summary: `Changed ${result.email} from ${result.previousRole} to ${result.role}`,
       userEmail: ctx.email,
       orgId: ctx.orgId,
-      args: { email: memberEmailLower, previousRole: currentRole, role },
+      args: {
+        email: result.email,
+        previousRole: result.previousRole,
+        role: result.role,
+      },
       attribution: routeAuditAttribution(event),
     });
-
-    return { email: memberEmailLower, role };
+    return { email: result.email, role: result.role };
   },
 );
 
@@ -1878,6 +2357,7 @@ export const setDomainHandler = defineEventHandler(async (event: H3Event) => {
   }
 
   if (raw) {
+    requireVerifiedEmail(await getSessionForEvent(event));
     if (isFreeEmailProvider(raw)) {
       throw createError({
         statusCode: 400,

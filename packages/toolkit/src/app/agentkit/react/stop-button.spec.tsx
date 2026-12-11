@@ -14,9 +14,14 @@ const mocks = vi.hoisted(() => ({
   activeRunIds: [] as string[],
   runs: {} as Record<string, { status: string }>,
   cancel: vi.fn(async () => undefined),
+  requestComposerFocus: vi.fn(),
 }));
 
 vi.mock("./context.js", () => ({
+  useAgentKit: () => ({
+    requestComposerFocus: mocks.requestComposerFocus,
+    threadId: "thread-1",
+  }),
   useAgentThread: () => ({
     activeRunIds: mocks.activeRunIds,
     runs: mocks.runs,
@@ -48,6 +53,7 @@ describe("useAgentKitStopButton", () => {
     mocks.cancel.mockReset();
     mocks.cancel.mockResolvedValue(undefined);
     onError.mockClear();
+    mocks.requestComposerFocus.mockClear();
     beforeCancel = undefined;
   });
 
@@ -70,8 +76,9 @@ describe("useAgentKitStopButton", () => {
     const button = container.querySelector<HTMLButtonElement>(
       '[data-agent-composer-slot="stop-button"]',
     );
-    expect(button?.className).toContain(
-      "size-[var(--agentkit-composer-primary-control-size,2rem)]",
+    expect(button?.classList.contains("icon-button")).toBe(true);
+    expect(button?.style.inlineSize).toBe(
+      "var(--agentkit-composer-primary-control-size, 1.75rem)",
     );
   });
 
@@ -96,16 +103,14 @@ describe("useAgentKitStopButton", () => {
     )!;
     const variants = button.className
       .split(" ")
-      .map((name) =>
-        /^\[(.+)_&\]:(bg|text)-secondary(-foreground)?$/.exec(name),
-      )
+      .map((name) => /^\[(.+)_&\]:(?:bg-fill-neutral|text-fg)$/.exec(name))
       .filter((match) => match !== null);
     expect(variants.map((match) => match![0])).toEqual([
-      expect.stringContaining(":bg-secondary"),
-      expect.stringContaining(":text-secondary-foreground"),
+      expect.stringContaining(":bg-fill-neutral"),
+      expect.stringContaining(":text-fg"),
     ]);
     // The default fill stays primary; the variant is what swaps it.
-    expect(button.className.split(" ")).toContain("bg-primary");
+    expect(button.dataset.variant).toBe("solid");
     const besideSend = `${variants[0]![1]} [data-agent-composer-slot="stop-button"]`;
     expect(container.querySelector(besideSend)).toBeNull();
 
@@ -247,6 +252,40 @@ describe("useAgentKitStopButton", () => {
     await act(async () => button()!.click());
     expect(mocks.cancel).toHaveBeenLastCalledWith("run-2");
     await act(async () => cancelled.resolve(undefined));
+  });
+
+  it.each([
+    ["keyboard", 0, 1],
+    ["pointer", 1, 0],
+  ] as const)(
+    "after a %s stop, hands focus to the composer only for the keyboard",
+    async (_input, detail, focusCalls) => {
+      mocks.activeRunIds = ["run-1"];
+      await render();
+      await act(async () => {
+        container
+          .querySelector('[data-agent-composer-slot="stop-button"]')
+          ?.dispatchEvent(new MouseEvent("click", { bubbles: true, detail }));
+      });
+      mocks.activeRunIds = [];
+      await act(async () => root.render(<Harness />));
+      expect(container.querySelector("button")).toBeNull();
+      expect(mocks.requestComposerFocus).toHaveBeenCalledTimes(focusCalls);
+    },
+  );
+
+  it("leaves focus alone when beforeCancel keeps the run going", async () => {
+    mocks.activeRunIds = ["run-1"];
+    beforeCancel = () => false;
+    await render();
+    await act(async () => {
+      container
+        .querySelector("button")
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
+    });
+    mocks.activeRunIds = [];
+    await act(async () => root.render(<Harness />));
+    expect(mocks.requestComposerFocus).not.toHaveBeenCalled();
   });
 
   it("hides Stop once every retained run is terminal", async () => {

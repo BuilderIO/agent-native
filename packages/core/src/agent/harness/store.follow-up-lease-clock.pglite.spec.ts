@@ -84,7 +84,7 @@ async function createIdleSession(id: string) {
 
 describe("AgentHarness follow-up lease clock", () => {
   beforeAll(async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await store.ensureAgentHarnessSessionTables();
   }, 30_000);
 

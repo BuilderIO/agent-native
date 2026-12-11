@@ -16,6 +16,7 @@ import {
 } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
+import { safeDbtMessage } from "../server/lib/dbt-connection";
 import { rowReadiness, tokenConfiguredFor } from "../server/lib/dbt-readiness";
 import { executeProviderApiRequest } from "../server/lib/provider-api";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials";
@@ -633,17 +634,6 @@ function graphQlErrors(value: unknown): {
   return { messages, codes };
 }
 
-function safeDbtMessage(value: unknown): string {
-  return (typeof value === "string" ? value : "")
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted email]")
-    .replace(
-      /\b(?:bearer|api[_ -]?key|secret|password|token)\s*[:=]\s*\S+/gi,
-      "[redacted credential]",
-    )
-    .replace(/https?:\/\/\S+/gi, "[redacted URL]")
-    .slice(0, 600);
-}
-
 function classifyDbtFailure(
   value: unknown,
   httpStatus?: number,
@@ -741,6 +731,31 @@ function queryableGranularities(value: unknown): string[] {
         .filter((item): item is string => typeof item === "string")
         .map((item) => item.toUpperCase())
     : [];
+}
+
+function withCumulativeMetricTime(
+  metric: Record<string, unknown>,
+  querySpec: MetricQuerySpec,
+): MetricQuerySpec {
+  if (
+    typeof metric.type !== "string" ||
+    metric.type.toUpperCase() !== "CUMULATIVE" ||
+    !querySpec.timeRange ||
+    querySpec.groupBy.length >= 5 ||
+    querySpec.groupBy.some(({ name }) => name === "metric_time")
+  ) {
+    return querySpec;
+  }
+  const granularities = queryableGranularities(metric.queryableGranularities);
+  const grain = DBT_TIME_GRANULARITIES.find((item) =>
+    granularities.includes(item),
+  );
+  if (!grain) return querySpec;
+  return normalizedMetricQuerySpec(
+    [...querySpec.groupBy, { name: "metric_time", grain }],
+    querySpec.timeRange,
+    querySpec.allTime,
+  );
 }
 
 function validateMetricQuerySpec(
@@ -959,7 +974,7 @@ export default defineAction({
     "Query an exact owner-defined dbt Semantic Layer metric through the caller's workspace connection. " +
     "Choose a bounded inclusive date range up to 366 days for scalar queries or explicitly set allTime:true; grouped queries require a bounded range. " +
     "Daily-capable metrics accept exact dates; monthly-only metrics require complete calendar months. Unsupported filter grains return an explicit error. " +
-    "The action returns the metric definition, querySpec, and live rows with explicit permission, deployment, or connection states. Grouped time columns are returned as metric_time__<GRAIN>. It cannot run dbt jobs or accept arbitrary GraphQL. " +
+    "The action returns the metric definition, querySpec, and live rows with explicit permission, deployment, or connection states. Grouped time columns are returned as metric_time__<GRAIN>. A cumulative metric over a timeRange is grouped by metric_time automatically; its latest row is the current value. It cannot run dbt jobs or accept arbitrary GraphQL. " +
     "On `not_found`, search `find-data` for the exact name once; retry only with a different exact name it returns. On `ambiguous_metric`, list the matching names and ask which one is meant. " +
     "On `connection_selection_required`, pass a `connectionId` from its `connections` list. On a connection-required error, report the Settings step (Settings → Integrations) and do not answer with a different metric.",
   schema: z
@@ -989,9 +1004,7 @@ export default defineAction({
       nextPage: z
         .string()
         .max(2_048)
-        .regex(
-          /^(?:metric-metadata-v2\.[A-Za-z0-9_-]{1,1880}\.[A-Za-z0-9_-]{43}|metric-results-v5\.[A-Za-z0-9_-]{1,1880}\.[A-Za-z0-9_-]{43})$/,
-        )
+        .regex(/^(?:metric-metadata-v2|metric-results-v5)\.[A-Za-z0-9_.-]+$/)
         .optional()
         .describe(
           "Continue an exact-name metadata search or metric result page; signed cursors preserve the search or query, connection, environment, grouping, and time scope",
@@ -1475,6 +1488,7 @@ export default defineAction({
         metric = exactMatches[0]!;
         activeMetricDefinition = metricDefinitionSummary(metricName, metric);
         if (!activeQueryId) {
+          activeQuerySpec = withCumulativeMetricTime(metric, activeQuerySpec);
           const metricQuery = validateMetricQuerySpec(metric, activeQuerySpec);
           const created = await executeGraphQl({
             connectionId: selected.id,

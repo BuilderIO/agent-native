@@ -38,6 +38,19 @@ vi.mock("../server/lib/private-icon-authority.js", async (importOriginal) => ({
   >()),
   assertPrivateIconOwner: vi.fn(async () => undefined),
 }));
+// A webhook URL is checked without a network: names resolve as public.
+vi.mock("@agent-native/core/extensions/url-safety", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/extensions/url-safety")
+    >();
+  return {
+    ...actual,
+    isBlockedExtensionUrlWithDns: vi.fn(async (url: string) =>
+      actual.isBlockedExtensionUrl(url),
+    ),
+  };
+});
 const builderRead = vi.hoisted(() => ({ entries: [] as unknown[] }));
 vi.mock("./_builder-cms-read-client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./_builder-cms-read-client.js")>()),
@@ -108,6 +121,8 @@ let disconnectLocalFolder: typeof import("./disconnect-local-folder-source.js").
 let resolveLocalFolderConflict: typeof import("./resolve-local-folder-conflict.js").default;
 let contentFilesItemId: typeof import("./_content-files.js").contentFilesItemId;
 let processBuilderBodyHydrationQueue: typeof import("./_database-source-utils.js").processBuilderBodyHydrationQueue;
+let configureDocumentProperty: typeof import("./configure-document-property.js").default;
+let createContentWebhook: typeof import("./create-content-webhook.js").default;
 
 beforeAll(async () => {
   if (!POSTGRES_URL) return;
@@ -120,6 +135,7 @@ beforeAll(async () => {
     throw new Error(`${POSTGRES_ENV} must name an isolated test database.`);
   }
   process.env.DATABASE_URL = POSTGRES_URL;
+  process.env.SECRETS_ENCRYPTION_KEY ??= "lock-order-test-key";
   const database = await import("../server/db/index.js");
   getDb = database.getDb;
   schema = database.schema;
@@ -176,6 +192,9 @@ beforeAll(async () => {
   ({ contentFilesItemId } = await import("./_content-files.js"));
   ({ processBuilderBodyHydrationQueue } =
     await import("./_database-source-utils.js"));
+  configureDocumentProperty = (await import("./configure-document-property.js"))
+    .default;
+  createContentWebhook = (await import("./create-content-webhook.js")).default;
   await (await import("../server/plugins/db.js")).default(undefined as any);
   // Content's migrations don't create core's organization tables.
   await getDb().execute(
@@ -213,6 +232,44 @@ afterAll(() => {
 const asOwner = async <T>(run: () => T | Promise<T>): Promise<T> =>
   runWithRequestContext({ userEmail: OWNER }, run);
 const agent = { caller: "mcp" as const, userEmail: OWNER };
+
+function observeQueries(
+  db: Db,
+  observed: (kind: string, value: unknown) => Promise<void>,
+): Db {
+  const wrap = (value: unknown, kind: string): unknown => {
+    if (typeof value !== "object" || value === null) return value;
+    return new Proxy(value, {
+      get(target, key) {
+        const member: unknown = Reflect.get(target, key, target);
+        if (key === "then" && typeof member === "function")
+          return (
+            resolve: (value: unknown) => unknown,
+            reject: (error: unknown) => unknown,
+          ) =>
+            Promise.resolve(target)
+              .then(async (result) => {
+                await observed(kind, result);
+                return result;
+              })
+              .then(resolve, reject);
+        if (typeof member === "function")
+          return (...args: unknown[]) =>
+            wrap(Reflect.apply(member, target, args), kind);
+        return member;
+      },
+    });
+  };
+  return new Proxy(db, {
+    get(target, key) {
+      const member: unknown = Reflect.get(target, key, target);
+      if (typeof member === "function")
+        return (...args: unknown[]) =>
+          wrap(Reflect.apply(member, target, args), String(key));
+      return member;
+    },
+  });
+}
 
 type LockKind = "collection" | "membership" | "page";
 type LockedRow = { label: string; kind: LockKind; id: string };
@@ -259,7 +316,7 @@ async function backendPid(tx: Db): Promise<number> {
 
 /** Resolves true once a session waits on `holderPid`, false if `settled()` first. */
 async function waitUntilBlockedBy(holderPid: number, settled: () => boolean) {
-  for (let attempt = 0; attempt < 2_000; attempt += 1) {
+  for (;;) {
     if (settled()) return false;
     const waiting = rowsOf(
       await getDb().execute(
@@ -269,7 +326,6 @@ async function waitUntilBlockedBy(holderPid: number, settled: () => boolean) {
     if (waiting.length > 0) return true;
     await sleep(5);
   }
-  throw new Error("The action neither finished nor waited on the held row.");
 }
 
 async function isRowLocked(row: LockedRow) {
@@ -751,6 +807,99 @@ function moveToOtherSpace(seed: Awaited<ReturnType<typeof seedSpaceMove>>) {
       id: seed.ids.moved,
       spaceId: seed.ids.toSpace,
       parentId: seed.ids.parent,
+    }),
+  );
+}
+
+/** A collection page with one row, in Files, to move to another space. */
+async function seedCollectionSpaceMove() {
+  const key = fixtureKey();
+  const ids = {
+    fromSpace: `${key}_sa`,
+    toSpace: `${key}_sb`,
+    fromFiles: `${key}_fa`,
+    toFiles: `${key}_fb`,
+    collection: `${key}_c`,
+    collectionPage: `${key}_p2`,
+    row: `${key}_p1`,
+    rowItem: `${key}_m2`,
+    rowFilesItem: `${key}_m3`,
+    pageFilesItem: `${key}_m1`,
+  };
+  const db = getDb();
+  for (const [spaceId, filesId] of [
+    [ids.fromSpace, ids.fromFiles],
+    [ids.toSpace, ids.toFiles],
+  ] as const) {
+    await db.insert(schema.contentSpaces).values({
+      id: spaceId,
+      name: `Synthetic ${spaceId}`,
+      kind: "user",
+      ownerEmail: OWNER,
+      orgId: null,
+      filesDatabaseId: filesId,
+      createdBy: OWNER,
+      createdAt: STAMP,
+      updatedAt: STAMP,
+    });
+    await db.insert(schema.contentDatabases).values({
+      id: filesId,
+      ownerEmail: OWNER,
+      spaceId,
+      documentId: `${filesId}_page`,
+      title: "Files",
+      systemRole: "files",
+      createdAt: STAMP,
+      updatedAt: STAMP,
+    });
+  }
+  await db.insert(schema.documents).values([
+    pageValues(ids.collectionPage, null, "Collection", {
+      spaceId: ids.fromSpace,
+    }),
+    pageValues(ids.row, ids.collectionPage, "Row", {
+      spaceId: ids.fromSpace,
+      position: 0,
+    }),
+  ]);
+  await db.insert(schema.contentDatabases).values({
+    id: ids.collection,
+    ownerEmail: OWNER,
+    spaceId: ids.fromSpace,
+    documentId: ids.collectionPage,
+    title: "Collection",
+    createdAt: STAMP,
+    updatedAt: STAMP,
+  });
+  await db
+    .insert(schema.contentDatabaseItems)
+    .values([
+      itemValues(ids.rowItem, ids.collection, ids.row, 0),
+      itemValues(ids.pageFilesItem, ids.fromFiles, ids.collectionPage, 0),
+      itemValues(ids.rowFilesItem, ids.fromFiles, ids.row, 1),
+    ]);
+  const rows: LockedRow[] = [
+    { label: "collection", kind: "collection", id: ids.collection },
+    {
+      label: "page Files membership",
+      kind: "membership",
+      id: ids.pageFilesItem,
+    },
+    { label: "row membership", kind: "membership", id: ids.rowItem },
+    { label: "row Files membership", kind: "membership", id: ids.rowFilesItem },
+    { label: "row page", kind: "page", id: ids.row },
+    { label: "collection page", kind: "page", id: ids.collectionPage },
+  ];
+  return { key, ids, rows };
+}
+
+function moveCollectionToOtherSpace(
+  seed: Awaited<ReturnType<typeof seedCollectionSpaceMove>>,
+) {
+  return asOwner(() =>
+    moveDocument.run({
+      id: seed.ids.collectionPage,
+      spaceId: seed.ids.toSpace,
     }),
   );
 }
@@ -1784,6 +1933,73 @@ describe.skipIf(!POSTGRES_URL)(
     ? "Content row-lock order on PostgreSQL"
     : "Content row-lock order on PostgreSQL (skipped: set CONTENT_ROW_MUTATION_POSTGRES_URL or CONTENT_MIGRATION_POSTGRES_URL to a test database)",
   () => {
+    it(
+      "rolls back a Files remapping inside the caller's transaction after an injected delete failure",
+      async () =>
+        asOwner(async () => {
+          const seed = await seedSpaceMove();
+          const db = getDb();
+          await db
+            .update(schema.documents)
+            .set({ spaceId: seed.ids.toSpace })
+            .where(eq(schema.documents.id, seed.ids.moved));
+          await db.insert(schema.contentDatabaseBodyHydrationQueue).values({
+            id: `${seed.key}-queue`,
+            ownerEmail: OWNER,
+            sourceId: `${seed.key}-source`,
+            databaseItemId: seed.ids.movedItem,
+            documentId: seed.ids.moved,
+            sourceRowId: `${seed.key}-row`,
+            sourceTable: "diagnostic",
+          });
+          const before = await db
+            .select()
+            .from(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, seed.ids.moved));
+          let deleted = false;
+          const reconcile = async (target: Db) => {
+            const observed = observeQueries(target, async (kind) => {
+              if (kind === "delete") {
+                deleted = true;
+                throw new Error("TEST_AFTER_WRONG_SPACE_DELETE");
+              }
+            });
+            return (
+              await import("./_content-files.js")
+            ).ensureDocumentsFilesMembership(
+              observed,
+              [seed.ids.moved, seed.ids.child],
+              STAMP,
+              OWNER,
+            );
+          };
+          const result = await Promise.allSettled([
+            db.transaction((tx) => reconcile(tx as unknown as Db)),
+          ]);
+          const after = await db
+            .select()
+            .from(schema.contentDatabaseItems)
+            .where(eq(schema.contentDatabaseItems.documentId, seed.ids.moved));
+          const queue = await db
+            .select()
+            .from(schema.contentDatabaseBodyHydrationQueue)
+            .where(
+              eq(
+                schema.contentDatabaseBodyHydrationQueue.id,
+                `${seed.key}-queue`,
+              ),
+            );
+          expect(deleted).toBe(true);
+          expect(result[0].status).toBe("rejected");
+          expect(
+            after,
+            "Root repair must not publish the removal without its replacement.",
+          ).toEqual(before);
+          expect(queue[0]?.databaseItemId).toBe(seed.ids.movedItem);
+        }),
+      120000,
+    );
+
     describe("lifecycle actions lock collections, then memberships, then pages, each by id", () => {
       it("guarded Trash", async () => {
         const report = await probeLockOrder(async () => {
@@ -2261,6 +2477,25 @@ describe.skipIf(!POSTGRES_URL)(
           "moved page",
           "new parent page",
           "child page",
+        ]);
+      });
+
+      it("move a collection to another space", async () => {
+        const report = await probeLockOrder(async () => {
+          const seed = await seedCollectionSpaceMove();
+          return {
+            rows: seed.rows,
+            run: () => moveCollectionToOtherSpace(seed),
+          };
+        });
+        expect(report.violations).toEqual([]);
+        expect(report.waitedOn).toEqual([
+          "collection",
+          "page Files membership",
+          "row membership",
+          "row Files membership",
+          "row page",
+          "collection page",
         ]);
       });
 
@@ -2986,6 +3221,156 @@ describe.skipIf(!POSTGRES_URL)(
           .from(schema.contentDatabaseItems)
           .where(eq(schema.contentDatabaseItems.documentId, seed.ids.page)),
       ).toEqual([{ id: membership }]);
+    });
+
+    it("repairs a missing Files membership while syncing a removed file and permanently deleting another page", async () => {
+      const seed = await seedLocalFolderPage();
+      const db = getDb();
+      const missing = `${seed.ids.page}_missing`;
+      const removed = `${seed.ids.page}_removed`;
+      const trashed = `${seed.ids.page}_trashed`;
+      const removedMembership = seed.ids.filesItem.replace(/_m1$/, "_m0");
+      expect(compareRowIds(removedMembership, seed.ids.filesItem)).toBeLessThan(
+        0,
+      );
+      await db
+        .insert(schema.documents)
+        .values(
+          [missing, removed, trashed].map((id) =>
+            pageValues(id, null, "Folder race", { spaceId: seed.ids.space }),
+          ),
+        );
+      await db
+        .insert(schema.contentDatabaseItems)
+        .values([
+          itemValues(`${seed.ids.page}_m2`, seed.ids.files, missing, 1),
+          itemValues(removedMembership, seed.ids.files, removed, 2),
+          itemValues(`${seed.ids.page}_m9`, seed.ids.files, trashed, 3),
+        ]);
+      const file = (id: string) => `---\nid: "${id}"\n---\nFolder body.\n`;
+      const currentFiles = {
+        "page.md": file(seed.ids.page),
+        "missing.md": file(missing),
+      };
+      await asOwner(() =>
+        syncLocalFolder.run({
+          sourceId: seed.ids.source,
+          files: { ...currentFiles, "removed.md": file(removed) },
+        }),
+      );
+      await asOwner(() => deleteDocument.run({ id: trashed }));
+      const plan = await asOwner(() =>
+        planContentTrashPurge.run({
+          mode: "selection",
+          documentIds: [trashed],
+        }),
+      );
+      await db
+        .delete(schema.contentDatabaseItems)
+        .where(eq(schema.contentDatabaseItems.documentId, missing));
+      const holder = await holdRow({
+        label: "page with missing Files membership",
+        kind: "page",
+        id: missing,
+      });
+      const outcomes: Promise<unknown>[] = [];
+      let syncSettled = false;
+      let deleteSettled = false;
+      try {
+        const sync = asOwner(() =>
+          syncLocalFolder.run({
+            sourceId: seed.ids.source,
+            files: currentFiles,
+          }),
+        );
+        outcomes.push(sync);
+        void sync.then(
+          () => (syncSettled = true),
+          () => (syncSettled = true),
+        );
+        expect(await waitUntilBlockedBy(holder.pid, () => syncSettled)).toBe(
+          true,
+        );
+        const waiting = rowsOf(
+          await db.execute(
+            sql`SELECT pid FROM pg_stat_activity WHERE datname = current_database() AND ${holder.pid} = ANY(pg_blocking_pids(pid))`,
+          ),
+        );
+        expect(waiting).toHaveLength(1);
+        for (const session of waiting) {
+          const deletion = asOwner(() =>
+            permanentlyDeleteDocument.run({
+              id: trashed,
+              planId: plan.planId,
+              scopeToken: plan.scopeToken,
+            }),
+          );
+          outcomes.push(deletion);
+          void deletion.then(
+            () => (deleteSettled = true),
+            () => (deleteSettled = true),
+          );
+          expect(
+            await waitUntilBlockedBy(Number(session.pid), () => deleteSettled),
+          ).toBe(true);
+          expect(
+            await isRowLocked({
+              label: "removed file membership",
+              kind: "membership",
+              id: removedMembership,
+            }),
+          ).toBe(true);
+        }
+      } finally {
+        holder.release();
+        await holder.done;
+        const results = await Promise.allSettled(outcomes);
+        expect(results[0]?.status).toBe("fulfilled");
+        const rejections = results
+          .slice(1)
+          .flatMap((result) =>
+            result.status === "rejected" ? [result.reason] : [],
+          );
+        for (const reason of rejections)
+          expect(reason).toMatchObject({
+            errorCode: "scope_changed",
+            statusCode: 409,
+          });
+      }
+      const remainingTrash = await db
+        .select({ id: schema.documents.id })
+        .from(schema.documents)
+        .where(eq(schema.documents.id, trashed));
+      if (remainingTrash.length > 0) {
+        const refreshedPlan = await asOwner(() =>
+          planContentTrashPurge.run({
+            mode: "selection",
+            documentIds: [trashed],
+          }),
+        );
+        await asOwner(() =>
+          permanentlyDeleteDocument.run({
+            id: trashed,
+            planId: refreshedPlan.planId,
+            scopeToken: refreshedPlan.scopeToken,
+          }),
+        );
+      }
+      expect(await readPage(missing)).toMatchObject({
+        content: "Folder body.\n",
+      });
+      expect(
+        await db
+          .select({ id: schema.contentDatabaseItems.id })
+          .from(schema.contentDatabaseItems)
+          .where(eq(schema.contentDatabaseItems.documentId, missing)),
+      ).toEqual([{ id: contentFilesItemId(seed.ids.files, missing) }]);
+      expect(
+        await db
+          .select({ id: schema.documents.id })
+          .from(schema.documents)
+          .where(eq(schema.documents.id, trashed)),
+      ).toEqual([]);
     });
 
     it("keeps the link another folder's sync makes while an accepted file deletion waits for the page", async () => {
@@ -3895,6 +4280,196 @@ parentId: "${seed.ids.moved}"
           spaceId: seed.ids.fromSpace,
         });
       }
+    });
+
+    it("refuses a move to another space of a collection that gained a row while it waited", async () => {
+      const seed = await seedCollectionSpaceMove();
+      const added = `${seed.key}_p3`;
+      const { action: moved } = await raceAgainst(
+        async (tx) => {
+          // add-database-item: the collection, then the new row.
+          await tx
+            .update(schema.contentDatabases)
+            .set({ updatedAt: sql`${schema.contentDatabases.updatedAt}` })
+            .where(eq(schema.contentDatabases.id, seed.ids.collection));
+          await tx.insert(schema.documents).values(
+            pageValues(added, seed.ids.collectionPage, "Added", {
+              spaceId: seed.ids.fromSpace,
+              position: 1,
+            }),
+          );
+          await tx
+            .insert(schema.contentDatabaseItems)
+            .values(
+              itemValues(`${seed.key}_m4`, seed.ids.collection, added, 1),
+            );
+        },
+        () => moveCollectionToOtherSpace(seed),
+      );
+      await expect(moved).rejects.toMatchObject({
+        errorCode: "PAGE_SUBTREE_CHANGED",
+        statusCode: 409,
+      });
+      for (const page of [seed.ids.collectionPage, seed.ids.row, added]) {
+        expect(await readPage(page)).toMatchObject({
+          spaceId: seed.ids.fromSpace,
+        });
+      }
+      const [collection] = await getDb()
+        .select({ spaceId: schema.contentDatabases.spaceId })
+        .from(schema.contentDatabases)
+        .where(eq(schema.contentDatabases.id, seed.ids.collection));
+      expect(collection).toEqual({ spaceId: seed.ids.fromSpace });
+    });
+
+    it("refuses a relation to a collection that moved to another space while it waited", async () => {
+      const seed = await seedCollectionSpaceMove();
+      const linker = `${seed.key}_c2`;
+      const linkerPage = `${seed.key}_p5`;
+      await getDb()
+        .insert(schema.documents)
+        .values(
+          pageValues(linkerPage, null, "Linker", {
+            spaceId: seed.ids.fromSpace,
+          }),
+        );
+      await getDb().insert(schema.contentDatabases).values({
+        id: linker,
+        ownerEmail: OWNER,
+        spaceId: seed.ids.fromSpace,
+        documentId: linkerPage,
+        title: "Linker",
+        createdAt: STAMP,
+        updatedAt: STAMP,
+      });
+      const { action: related } = await raceAgainst(
+        async (tx) => {
+          // The move: lock the collection, then give it to the other space.
+          await tx
+            .update(schema.contentDatabases)
+            .set({ spaceId: seed.ids.toSpace })
+            .where(eq(schema.contentDatabases.id, seed.ids.collection));
+        },
+        () =>
+          asOwner(() =>
+            configureDocumentProperty.run({
+              documentId: linkerPage,
+              databaseId: linker,
+              name: "Linked",
+              type: "relation",
+              options: { relation: { databaseId: seed.ids.collection } },
+            } as Parameters<typeof configureDocumentProperty.run>[0]),
+          ),
+      );
+      await expect(related).rejects.toMatchObject({
+        errorCode: "RELATION_TARGET_OTHER_SPACE",
+      });
+      expect(
+        await getDb()
+          .select({ id: schema.documentPropertyDefinitions.id })
+          .from(schema.documentPropertyDefinitions)
+          .where(eq(schema.documentPropertyDefinitions.databaseId, linker)),
+      ).toEqual([]);
+    });
+
+    it("refuses a webhook on a collection that moved to another owner while it waited", async () => {
+      const seed = await seedCollectionSpaceMove();
+      const { action: created } = await raceAgainst(
+        async (tx) => {
+          // The move: lock the collection, then give it to its new owner.
+          await tx
+            .update(schema.contentDatabases)
+            .set({
+              spaceId: seed.ids.toSpace,
+              ownerEmail: "synthetic-lock-order-mover@example.test",
+            })
+            .where(eq(schema.contentDatabases.id, seed.ids.collection));
+        },
+        () =>
+          asOwner(() =>
+            createContentWebhook.run({
+              databaseId: seed.ids.collection,
+              url: "https://hooks.example.com/content",
+              events: ["property.changed"],
+            } as Parameters<typeof createContentWebhook.run>[0]),
+          ),
+      );
+      await expect(created).rejects.toMatchObject({
+        errorCode: "WEBHOOK_SCOPE_MOVED",
+        statusCode: 409,
+      });
+      expect(
+        await getDb()
+          .select({ id: schema.contentWebhooks.id })
+          .from(schema.contentWebhooks)
+          .where(eq(schema.contentWebhooks.scopeId, seed.ids.collection)),
+      ).toEqual([]);
+    });
+
+    it("refuses a webhook on a page that moved to another owner while it waited", async () => {
+      const seed = await seedCollectionSpaceMove();
+      const { action: created } = await raceAgainst(
+        async (tx) => {
+          // The move: lock the row page, then give it to its new owner.
+          await tx
+            .update(schema.documents)
+            .set({
+              spaceId: seed.ids.toSpace,
+              ownerEmail: "synthetic-lock-order-mover@example.test",
+            })
+            .where(eq(schema.documents.id, seed.ids.row));
+        },
+        () =>
+          asOwner(() =>
+            createContentWebhook.run({
+              documentId: seed.ids.row,
+              url: "https://hooks.example.com/content",
+              events: ["property.changed"],
+            } as Parameters<typeof createContentWebhook.run>[0]),
+          ),
+      );
+      await expect(created).rejects.toMatchObject({
+        errorCode: "WEBHOOK_SCOPE_MOVED",
+        statusCode: 409,
+      });
+      expect(
+        await getDb()
+          .select({ id: schema.contentWebhooks.id })
+          .from(schema.contentWebhooks)
+          .where(eq(schema.contentWebhooks.scopeId, seed.ids.row)),
+      ).toEqual([]);
+    });
+
+    it("refuses a webhook on a page its owner moved to another of their workspaces while it waited", async () => {
+      const seed = await seedCollectionSpaceMove();
+      const { action: created } = await raceAgainst(
+        async (tx) => {
+          // The owner's own move keeps the owner and organization; only the
+          // workspace, and with it the page's sharing, changes.
+          await tx
+            .update(schema.documents)
+            .set({ spaceId: seed.ids.toSpace })
+            .where(eq(schema.documents.id, seed.ids.row));
+        },
+        () =>
+          asOwner(() =>
+            createContentWebhook.run({
+              documentId: seed.ids.row,
+              url: "https://hooks.example.com/content",
+              events: ["property.changed"],
+            } as Parameters<typeof createContentWebhook.run>[0]),
+          ),
+      );
+      await expect(created).rejects.toMatchObject({
+        errorCode: "WEBHOOK_SCOPE_MOVED",
+        statusCode: 409,
+      });
+      expect(
+        await getDb()
+          .select({ id: schema.contentWebhooks.id })
+          .from(schema.contentWebhooks)
+          .where(eq(schema.contentWebhooks.scopeId, seed.ids.row)),
+      ).toEqual([]);
     });
 
     it("appends a page moved to another space after a page another move appended while it waited", async () => {

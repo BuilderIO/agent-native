@@ -15,6 +15,7 @@ import {
 } from "../src/mcp/build-server.js";
 import { getBuiltinCrossAppTools } from "../src/mcp/builtin-tools.js";
 import { loadActionsFromStaticRegistry } from "../src/server/action-discovery.js";
+import { loadAllLazyActions } from "../src/server/lazy-actions.js";
 import { generateActionRegistryForProject } from "../src/vite/action-types-plugin.js";
 
 export const repoRoot = path.resolve(
@@ -283,6 +284,7 @@ async function listAdvertised(
   config: MCPConfig,
   request: { fullCatalog: boolean; fullSurface: boolean },
 ): Promise<{ tools: AdvertisedTool[]; instructions: string }> {
+  await loadAllLazyActions();
   const server = await createMCPServerForRequest(
     config,
     {

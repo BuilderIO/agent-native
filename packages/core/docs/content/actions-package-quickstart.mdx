@@ -1,0 +1,389 @@
+---
+title: "Quickstart"
+description: "Install @agent-native/actions, define your first read and write actions, call them across UI hooks, HTTP, CLI, MCP, and plain TypeScript, and optionally wire auth."
+---
+
+# Quickstart
+
+Install `@agent-native/actions`, define a read and write action, and call them from your UI, HTTP API, CLI, MCP server, or plain TypeScript.
+
+## Prerequisites
+
+- Node.js 20+
+- Zod v3/v4 (or any [Standard Schema](https://standardschema.dev) validator)
+
+## 1. Install {#install}
+
+<TabsBlock
+  id="quickstart-install-tabs"
+  tabs={[
+    {
+      id: "agent-install",
+      label: "AI Coding Agent (Recommended)",
+      blocks: [
+        {
+          type: "code",
+          id: "qs-agent-install",
+          data: {
+            language: "text",
+            code: `Install @agent-native/actions in this repo using https://agent-native.com/docs/actions-package-quickstart.md.
+Run \`npx @agent-native/actions init\`, wire our existing auth into actions/context.ts if present,
+add a sample read and write action in actions/, and verify with \`pnpm action --list\`.`,
+          },
+        },
+      ],
+    },
+    {
+      id: "cli-install",
+      label: "CLI Installer",
+      blocks: [
+        {
+          type: "code",
+          id: "qs-cli-install",
+          data: {
+            language: "bash",
+            code: `pnpm add @agent-native/actions zod
+npx @agent-native/actions init`,
+          },
+        },
+      ],
+    },
+    {
+      id: "manual-install",
+      label: "Manual Install",
+      blocks: [
+        {
+          type: "code",
+          id: "qs-manual-install",
+          data: {
+            language: "bash",
+            code: `pnpm add @agent-native/actions zod
+npx @agent-native/actions skill`,
+          },
+        },
+      ],
+    },
+  ]}
+/>
+
+`init` inspects `package.json`, installs `.agents/skills/agent-native-actions/SKILL.md`, creates `actions/hello.ts`, generates `.generated/actions.ts` and `.generated/action-types.d.ts`, adds `"action": "actions"` to `scripts`, and scaffolds the catch-all route for your stack:
+
+- **Next.js:** creates `app/api/agent-native/[...path]/route.ts`, then prints a `Next step:` telling you to wrap `next.config.ts` with `withAgentNativeActions()` from `@agent-native/actions/next/config`.
+- **Vite (React, SolidJS, Vue, Svelte):** prints a `Next step:` telling you to add `agentNativeActionsPlugin()` from `@agent-native/actions/vite` to `vite.config.ts`.
+- **Nuxt / SvelteKit:** creates the catch-all server handler and prints a `Next step:` naming the `nuxt.config.ts` module or `vite.config.ts` plugin to add.
+- **Plain Node / TypeScript:** creates `actions/hello.ts` and `.generated/actions.ts` with no web server required.
+
+`init` names the change but doesn't print the code. Make it in the config file you already have, using your framework's page for the import and exact form (in Next.js, `const nextConfig: NextConfig = {…}` has to become `satisfies NextConfig`). Don't paste a whole config file from these docs over yours: starters keep adapters and options there that the examples leave out, and each framework's page says what to keep.
+
+Claude Code loads project skills from `.claude/skills/`, not `.agents/skills/`, so it won't load this one by itself. Copy it there, and copy it again after `skill --force`:
+
+```bash
+mkdir -p .claude/skills && cp -R .agents/skills/agent-native-actions .claude/skills/
+```
+
+Or name the skill in your prompt ("following the agent-native-actions skill in `.agents/skills`"), and Claude Code reads the file.
+
+### If the CLI prints nothing {#cli-no-output}
+
+In `@agent-native/actions` 0.1.4, the `actions` command can exit 0 without doing anything when a package manager starts it through a link: `npx` and npm scripts (on macOS and Linux), and pnpm after a lockfile install (a fresh clone, CI, or a deploy). `init`, `--list`, `generate`, `mcp` and every action then print nothing, and scripts read the exit code as success. Calling the exported runner avoids it. Add this file:
+
+```js
+// scripts/actions-cli.mjs
+import { runActionCli } from "@agent-native/actions/cli";
+
+const code = await runActionCli(process.argv.slice(2));
+if (code !== 0) process.exit(code);
+```
+
+Set `"action": "node scripts/actions-cli.mjs"` in `package.json` scripts, and run `node scripts/actions-cli.mjs init` if `init` printed nothing (it keeps an `action` script that's already there). Keep the file `.mjs`: `@agent-native/actions/cli` ships no type declarations. Every `pnpm action` command on these pages then works, and `node scripts/actions-cli.mjs` stands in for `npx @agent-native/actions`.
+
+`actions/hello.ts` has no auth check, and MCP clients list it as a tool. Keep it as a smoke test (`pnpm action hello`), but delete it or give it a check before you deploy.
+
+## 2. Define Actions {#define-action}
+
+Create one file per operation inside `actions/`. The filename becomes the action name (`actions/create-todo.ts` → `create-todo`):
+
+```ts
+// actions/create-todo.ts
+import { defineAction } from "@agent-native/actions";
+import { z } from "zod";
+import { db } from "../lib/db";
+
+export default defineAction({
+  description: "Create a new todo item",
+  schema: z.object({
+    title: z.string().describe("What needs to be done"),
+  }),
+  run: async ({ title }) => {
+    return db.todos.create({ title });
+  },
+});
+```
+
+Add a read-only action with `http: { method: "GET" }` and `readOnly: true`:
+
+```ts
+// actions/list-todos.ts
+import { defineAction } from "@agent-native/actions";
+import { z } from "zod";
+import { db } from "../lib/db";
+
+export default defineAction({
+  description: "List todo items",
+  schema: z.object({
+    done: z.boolean().optional().describe("Filter by completion status"),
+  }),
+  http: { method: "GET" },
+  readOnly: true,
+  run: async ({ done }) => {
+    return db.todos.findMany({ where: { done } });
+  },
+});
+```
+
+Set both on reads. The UI query hooks always fetch with GET, and an action takes POST unless `http.method` says otherwise, so a `readOnly` action without `http: { method: "GET" }` answers every query with a 405 and the UI quietly shows nothing.
+
+The CLI and the stdio MCP server load your actions with Node, outside your framework, so they don't resolve tsconfig path aliases such as `@/`. That goes for every file an action imports, not only the action file: an action that imports `../lib/todos`, which imports `@/lib/db`, fails in the CLI with `Cannot find module '@/lib/db'`. Use relative imports in actions and the code they import, or, if your app uses aliases throughout, call actions through the HTTP endpoint and the CLI's `--remote` flag, where your framework loads them.
+
+The Vite plugin, SvelteKit and Next.js write two files when the dev server starts and whenever an action changes. In Nuxt and plain Node, or when the dev server isn't running, run `npx @agent-native/actions generate` after you add an action:
+
+- `.generated/actions.ts` — static registry (`actions`) and `AppActions` type for typed client factories (`createActionHooks<AppActions>()`).
+- `.generated/action-types.d.ts` — declarations meant to type the default hook imports. They don't reach the hooks yet, so a misspelled action name still type-checks with the default imports. Use a typed hooks module (below).
+
+`tsc` needs these files before the dev server or a build has written them, so either commit `.generated/`, or ignore it and run `generate` before `tsc` in CI. If you commit it, run `generate` after pulling or copying the project, because a stale copy lists the old actions and fails the type check on the new ones.
+
+## 3. Call Your Actions {#call-everywhere}
+
+### UI Hooks {#call-from-ui}
+
+Make one typed hooks module and import your hooks from it, not from the package:
+
+```ts
+// lib/actions-client.ts
+"use client"; // Next.js only
+import { createActionHooks } from "@agent-native/actions/react";
+import type { AppActions } from "../.generated/actions";
+
+export const { useActionQuery, useActionMutation } =
+  createActionHooks<AppActions>();
+```
+
+The React hooks run on TanStack Query, which you install and provide yourself: `pnpm add @tanstack/react-query`, then wrap your app in a `QueryClientProvider`. Without it, the page throws `No QueryClient set`. In Next.js, that's a small client component around `{children}` in your root layout; in Vite, wrap `<App />` in `main.tsx`.
+
+```tsx
+// app/providers.tsx
+"use client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState, type ReactNode } from "react";
+
+export function Providers({ children }: { children: ReactNode }) {
+  const [client] = useState(() => new QueryClient());
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+}
+```
+
+Then a component asks for data by action name, and TypeScript checks the name, the input and the result:
+
+```tsx
+import { useActionQuery, useActionMutation } from "../lib/actions-client";
+
+export function TodoList() {
+  const { data: todos } = useActionQuery("list-todos", { done: false });
+  const createTodo = useActionMutation("create-todo");
+
+  return (
+    <button onClick={() => createTodo.mutate({ title: "Ship docs" })}>
+      Add todo ({todos?.length ?? 0})
+    </button>
+  );
+}
+```
+
+Using another UI framework? Build the typed module with the matching factory:
+
+- **SolidJS (`@agent-native/actions/solid`):** `createSolidActionHooks<AppActions>()`, then `createActionQuery("list-todos", () => ({ done: false }))` & `createActionMutation("create-todo")` — see [SolidJS](/docs/actions-package-solid).
+- **Vue 3 (`@agent-native/actions/vue`):** `createVueActionHooks<AppActions>()`, then `useActionQuery("list-todos", () => ({ done: false }))` & `useActionMutation("create-todo")` — see [Vue & Nuxt](/docs/actions-package-vue).
+- **Svelte 5 (`@agent-native/actions/svelte`):** `createSvelteActionHooks<AppActions>()`, then `createActionQuery("list-todos", () => ({ done: false }))` & `createActionMutation("create-todo")` — see [Svelte & SvelteKit](/docs/actions-package-svelte).
+
+Mutations invalidate active queries by default. Pass `invalidate: ["list-todos"]` to scope invalidation or `invalidate: false` to disable it.
+
+### CLI {#call-from-cli}
+
+`init` adds `"action": "actions"` to `package.json` scripts. If `pnpm action --list` prints nothing, point that script at the runner in [If the CLI prints nothing](#cli-no-output).
+
+```bash
+pnpm action --list
+pnpm action create-todo --title "Ship docs"
+pnpm action list-todos --done false
+```
+
+The CLI runs actions in its own process. With an in-memory store, it sees its own empty data, not the dev server's. Add `--remote` to run an action on a live server instead, and `--token` once the server requires auth (step 4):
+
+```bash
+pnpm action list-todos --remote http://localhost:3000/api/agent-native/actions --token "$MY_APP_API_KEY"
+```
+
+pnpm prints each script's command line before it runs, key included, so use `pnpm --silent action` in CI and shared terminals. Spell it out: pnpm 12's short `-s` still prints the line.
+
+### HTTP {#call-from-http}
+
+```bash
+curl "http://localhost:3000/api/agent-native/actions/list-todos?done=false"
+
+curl -X POST http://localhost:3000/api/agent-native/actions/create-todo \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Ship docs"}'
+```
+
+A GET action reads its input from the query string, and only `"true"` and `"false"` become booleans. Every other value stays a string, and a repeated key becomes an array, so `?limit=5` fails a `z.number()` field with a 400. Use `z.coerce.number()` for numbers you want in plain query strings, or send the whole input as JSON in one `input` parameter, the way the UI hooks do (other parameters are then ignored):
+
+```bash
+curl -G http://localhost:3000/api/agent-native/actions/list-todos \
+  --data-urlencode 'input={"done":false}'
+```
+
+### MCP {#call-from-mcp}
+
+When mounted on a web server, Streamable HTTP MCP is served at `/api/agent-native/mcp`. To add it to Claude Code, run this from your project folder:
+
+```bash
+claude mcp add --transport http my-app http://localhost:3000/api/agent-native/mcp
+```
+
+That works until an action checks sign-in. Then a call without a key gets `forbidden`, and that can come early: the skill `init` installs has your coding agent add `actions/context.ts` and an `authorize` check with the first action it writes. Claude Code then needs one of two things:
+
+- **A key**, for any server. Make one for your user (with your own sign-in, see [API keys for your own sign-in](/docs/actions-package-auth-migration#own-session-api-keys); with Better Auth, [API keys](/docs/actions-package-auth-migration#api-keys)) and add it as a header, as below.
+- **The dev user**, on your own machine only. Connect over `stdio` instead (below): it sends no request, so the dev-user branch in [step 4](#add-auth) runs it as `DEV_USER_ID` outside production. Don't let a header-less HTTP request through the same way: dev servers often listen on your network as well as `localhost`.
+
+Once the server requires auth (step 4), add the key as a header: `--header "Authorization: Bearer $MY_APP_API_KEY"`. Don't combine a literal key with `--scope project`, which writes it into `.mcp.json` in plain text. In `.mcp.json`, write `"Authorization": "Bearer ${MY_APP_API_KEY}"` and Claude Code fills it in from your environment. Without the header, Claude Code takes the 401 as a cue to sign in with OAuth, and its error suggests the URL is wrong; the fix is the header.
+
+For local CLI/MCP usage without a web server, connect over `stdio`. It loads your actions the way the CLI does, so the same path-alias rule applies, and with an in-memory store it won't see the dev server's data. If the CLI prints nothing for you, use `"command": "node", "args": ["scripts/actions-cli.mjs", "mcp"]` instead (see [If the CLI prints nothing](#cli-no-output)):
+
+```json
+{
+  "mcpServers": {
+    "my-app": {
+      "command": "npx",
+      "args": ["@agent-native/actions", "mcp"]
+    }
+  }
+}
+```
+
+Or add it to Claude Code from your project folder with `claude mcp add my-app -- npx @agent-native/actions mcp`. The server reads `.env` and `.env.local` from that folder, so a `DEV_USER_ID` there signs it in as the dev user (see [step 4](#add-auth)).
+
+### Plain Node / TypeScript {#call-without-framework}
+
+Call actions directly in scripts, workers, or tests with no HTTP server:
+
+```ts
+import { createActions } from "@agent-native/actions";
+import createTodo from "./actions/create-todo";
+import listTodos from "./actions/list-todos";
+
+const actions = createActions({
+  actions: { "create-todo": createTodo, "list-todos": listTodos },
+});
+
+const todo = await actions.call("create-todo", { title: "Ship docs" });
+```
+
+To pass a custom context object to a context-aware registry, provide it as `{ ctx }` in the third argument: `actions.call("create-todo", { title: "Ship docs" }, { ctx: { caller: "server", user: { id: "user_1" } } })`.
+
+## 4. Require Auth Before You Deploy {#add-auth}
+
+Until you add a check, every action and the MCP endpoint answer anyone who can reach your server, in production builds too, and nothing in the build or start output says so. Auth takes three parts: a context file that reads the session your app already has, an `authorize` check in each action, and an `authenticate` hook for MCP.
+
+Create `actions/context.ts` to resolve the current user from cookies, bearer tokens, or local CLI env, and export a typed `defineAppAction` helper:
+
+```ts
+// actions/context.ts
+import {
+  createActionBuilder,
+  type ActionContextInput,
+} from "@agent-native/actions";
+import { getSession } from "../lib/auth";
+
+export async function createContext({
+  caller,
+  request,
+  headers,
+}: ActionContextInput) {
+  // The CLI and the stdio MCP server run on your machine and send no request.
+  if (!request && (caller === "cli" || caller === "mcp")) {
+    const devUserId =
+      process.env.NODE_ENV !== "production"
+        ? process.env.DEV_USER_ID
+        : undefined;
+    return { caller, user: devUserId ? { id: devUserId } : null };
+  }
+  // Browsers, Server Components and form actions send your session cookie.
+  const session = await getSession(headers);
+  return { caller, user: session?.user ?? null };
+}
+
+export type AppContext = Awaited<ReturnType<typeof createContext>>;
+export const defineAppAction = createActionBuilder<AppContext>();
+```
+
+Then define every action with `defineAppAction` instead of `defineAction`, and give each one a check. An action left on plain `defineAction` makes the typed hooks lose their types, and it can fail the type check of `.generated/actions.ts` with `Property 'user' is missing in type 'DefaultActionContext'`. The usual one left over is `actions/hello.ts`, which `init` writes with `defineAction`: move it to `defineAppAction` or delete it. Don't make `user` optional to quiet the error.
+
+```ts
+// actions/list-todos.ts
+export default defineAppAction({
+  // description, schema, http and readOnly as before
+  authorize: (_input, ctx) => Boolean(ctx.user),
+  run: async ({ done }, ctx) =>
+    db.todos.findMany({ where: { userId: ctx.user!.id, done } }),
+});
+```
+
+The check runs for every caller: HTTP, MCP, the CLI, Server Components and form actions. Server Components and form actions have no `request`, only `headers`, so read the session from `headers`. The local CLI and the stdio MCP server call actions with no request and no headers, so a check that reads cookies turns them away; use `--remote` with `--token`, or let them through as a dev user as above.
+
+To set the dev user, put `DEV_USER_ID=<a user id>` in `.env.local` (or `.env`). The CLI and `npx @agent-native/actions mcp` read both files from the folder they run in, and a value already set in your shell wins, so `DEV_USER_ID=<another id> pnpm action …` runs one command as someone else. The `NODE_ENV` check keeps the dev user out of production.
+
+Then require a key for MCP. Pass `authenticate` as the second argument of the route `init` wrote. In Next.js:
+
+```ts
+// app/api/agent-native/[...path]/route.ts
+import { createNextHandler } from "@agent-native/actions/next";
+import { actions } from "../../../../.generated/actions";
+import { getSession } from "../../../../lib/auth";
+
+export const { GET, POST, PUT, PATCH, DELETE, OPTIONS } = createNextHandler(
+  actions,
+  {
+    mcp: {
+      authenticate: async (request) =>
+        Boolean(await getSession(request.headers)),
+    },
+  },
+);
+```
+
+It's the same option on `createSvelteKitHandler(actions, { mcp: { authenticate } })`, `createNitroHandler(actions, { mcp: { authenticate } })` and, on a plain Node or Vite production server, `actions.createHandler({ mcp: { authenticate } })` in place of `actions.handler`. The Vite plugin takes `{ mcp: { authenticate } }` for dev.
+
+Three things stay as they are:
+
+- `GET /api/agent-native/actions` lists every action's name, description and flags without credentials. Don't write a description you wouldn't show a stranger.
+- Input is validated before `authorize`, so a signed-out request with missing or invalid input gets a 400 naming the field, not a 403. Test auth with input the action would accept.
+- `actions/hello.ts` has no check until you give it one.
+
+Before you deploy, check from outside that it holds. The first should print 403 and the second 401:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://your-app.example.com/api/agent-native/actions/list-todos
+curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}' \
+  https://your-app.example.com/api/agent-native/mcp
+```
+
+For Claude Code and scripts, your auth needs to accept an API key in an `Authorization: Bearer` header as well as the browser's session, and `authenticate` above accepts only a session. [Auth & Migration](/docs/actions-package-auth-migration) has recipes for Clerk, Better Auth and Supabase, a Better Auth setup that does both, and [API keys for your own sign-in](/docs/actions-package-auth-migration#own-session-api-keys) for an app with its own session.
+
+## Next Steps
+
+- [**Next.js**](/docs/actions-package-next) — catch-all route, Server Components, and `"use server"` form actions
+- [**Vite**](/docs/actions-package-vite) — dev middleware, HMR, and production server adapters
+- [**CLI, MCP & AI SDKs**](/docs/actions-package-surfaces) — flags, MCP annotations, and Vercel / Anthropic / OpenAI tool exporters
+- [**Auth & Migration**](/docs/actions-package-auth-migration) — Clerk, Better Auth, Supabase recipes and incremental route migration
