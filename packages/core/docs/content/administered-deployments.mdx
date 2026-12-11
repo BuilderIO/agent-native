@@ -41,6 +41,47 @@ With `ORG_CREATION=closed`, organization creation is refused until
 the canonical organization on first sign-in. Keep a verified bootstrap-admin
 address available for initial setup and recovery.
 
+## Let your app decide who can sign up
+
+With `AUTH_SIGNUP=app`, your own code decides who gets an account, such as
+someone who has already paid. Register a signup policy in a server plugin:
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+Nobody gets an account if no policy is registered, or if the policy returns
+`undefined`, throws, or takes longer than five seconds. If you register several
+policies, one refusal is enough.
+
+- **Unproven addresses:** `emailVerified` is `false` for a password signup,
+  because the policy runs before the person confirms their address. Keep
+  `AUTH_REQUIRE_EMAIL_VERIFICATION=1` so nobody can use an address they don't own.
+- **Invitations:** in this mode an invitation doesn't admit anyone by itself.
+  Check `hasPendingInvitation`, as the example does.
+- **Who isn't asked about:** addresses in `AUTH_BOOTSTRAP_ADMINS` and accounts
+  created through SCIM. `AUTH_ALLOWED_EMAIL_DOMAINS` still applies first.
+- **Side effects:** one signup can ask the policy more than once, so it shouldn't
+  change any data.
+- **Local development:** the automatic `dev@local.test` account goes through the
+  policy too.
+
+With `open` or `invited`, a registered policy can refuse someone that setting
+would admit. It can't admit someone that setting would refuse.
+
 ## Company credentials and roles
 
 For an administered deployment, an organization owner or admin saves the company

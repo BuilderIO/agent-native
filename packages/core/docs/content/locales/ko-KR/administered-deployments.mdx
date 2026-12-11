@@ -27,6 +27,37 @@ AUTH_REQUIRE_EMAIL_VERIFICATION=1
 
 초기 설정과 복구를 위해 확인된 부트스트랩 관리자 주소를 준비해 두세요.
 
+## 누가 가입할 수 있는지 앱에서 결정하기
+
+`AUTH_SIGNUP=app`을 사용하면 이미 결제한 사람처럼 누가 계정을 받을지 직접 작성한 코드로 결정합니다. 서버 플러그인에서 가입 정책을 등록하세요.
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+등록된 정책이 없거나, 정책이 `undefined`를 반환하거나, 오류를 던지거나, 5초를 넘기면 아무도 계정을 받지 못합니다. 정책을 여러 개 등록하면 하나만 거부해도 거부됩니다.
+
+- **확인되지 않은 주소:** 비밀번호 가입에서는 본인이 주소를 확인하기 전에 정책이 실행되므로 `emailVerified`가 `false`입니다. 다른 사람의 주소를 쓰지 못하도록 `AUTH_REQUIRE_EMAIL_VERIFICATION=1`을 유지하세요.
+- **초대:** 이 모드에서는 초대만으로 가입이 허용되지 않습니다. 예시처럼 `hasPendingInvitation`을 확인하세요.
+- **정책에 묻지 않는 대상:** `AUTH_BOOTSTRAP_ADMINS`의 주소와 SCIM으로 만든 계정입니다. `AUTH_ALLOWED_EMAIL_DOMAINS`는 여전히 먼저 적용됩니다.
+- **부수 효과:** 한 번의 가입에서 정책이 여러 번 호출될 수 있으므로 데이터를 변경하지 않아야 합니다.
+- **로컬 개발:** 자동으로 만들어지는 `dev@local.test` 계정도 정책을 거칩니다.
+
+`open` 또는 `invited`에서는 등록된 정책이 해당 설정이 허용할 사람을 거부할 수 있습니다. 해당 설정이 거부할 사람을 허용할 수는 없습니다.
+
 ## 회사 키와 역할
 
 관리형 배포에서는 조직 소유자나 관리자가 제공업체 설정에서 회사 LLM 키를 조직용으로 저장하고 **개인 API 키 제한** (`manage-provider-key-policy`)을 켜서 멤버가 회사 제공업체를 사용하도록 합니다. 이 제한은 멤버가 개인 제공업체 키를 저장하거나 사용하지 못하게 합니다. 저장된 키는 보존되며 설정을 끄면 다시 작동합니다. 소유자와 관리자는 대체 수단으로 개인 키를 계속 보유할 수 있습니다.

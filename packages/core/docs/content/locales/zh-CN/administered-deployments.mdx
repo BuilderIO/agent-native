@@ -27,6 +27,37 @@ AUTH_REQUIRE_EMAIL_VERIFICATION=1
 
 请准备一个经过验证的引导管理员地址，用于初始设置和恢复。
 
+## 由应用决定谁可以注册
+
+设置 `AUTH_SIGNUP=app` 后，由您自己的代码决定谁可以获得账户，例如已付款的用户。在服务器插件中注册一个注册策略：
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+如果没有注册任何策略，或者策略返回 `undefined`、抛出错误或耗时超过五秒，则任何人都无法获得账户。注册多个策略时，只要有一个拒绝就会被拒绝。
+
+- **未确认的邮箱：** 使用密码注册时，策略会在用户确认邮箱之前运行，因此 `emailVerified` 为 `false`。请保留 `AUTH_REQUIRE_EMAIL_VERIFICATION=1`，防止有人使用他人的邮箱。
+- **邀请：** 在此模式下，仅有邀请不会获准注册。请像示例那样检查 `hasPendingInvitation`。
+- **不经过策略的账户：** `AUTH_BOOTSTRAP_ADMINS` 中的邮箱以及通过 SCIM 创建的账户。`AUTH_ALLOWED_EMAIL_DOMAINS` 仍会先行检查。
+- **副作用：** 一次注册可能多次询问策略，因此策略不应更改任何数据。
+- **本地开发：** 自动创建的 `dev@local.test` 账户也会经过策略。
+
+使用 `open` 或 `invited` 时，已注册的策略可以拒绝该设置允许的人，但不能允许该设置拒绝的人。
+
 ## 公司密钥和角色
 
 对于管理员管理的部署，组织所有者或管理员从提供商设置中将公司的 LLM 密钥保存到组织，并启用**限制个人 API 密钥** (`manage-provider-key-policy`)，让成员使用公司提供商。此限制会阻止成员保存或使用个人提供商密钥；已存储的密钥会保留，关闭设置后即可再次使用。所有者和管理员仍可保留个人密钥作为备用。

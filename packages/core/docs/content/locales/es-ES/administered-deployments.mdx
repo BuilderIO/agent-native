@@ -27,6 +27,37 @@ Con `ORG_CREATION=closed`, la creación de organizaciones se rechaza hasta que `
 
 Mantén disponible una dirección de administrador de inicio verificada para la configuración inicial y la recuperación.
 
+## Deja que tu aplicación decida quién puede registrarse
+
+Con `AUTH_SIGNUP=app`, tu propio código decide quién obtiene una cuenta, por ejemplo alguien que ya ha pagado. Registra una política de registro en un plugin del servidor:
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+Nadie obtiene una cuenta si no hay ninguna política registrada, o si la política devuelve `undefined`, lanza un error o tarda más de cinco segundos. Si registras varias, basta con que una rechace.
+
+- **Direcciones sin confirmar:** `emailVerified` es `false` en un registro con contraseña, porque la política se ejecuta antes de que la persona confirme su dirección. Mantén `AUTH_REQUIRE_EMAIL_VERIFICATION=1` para que nadie use una dirección ajena.
+- **Invitaciones:** en este modo, una invitación por sí sola no admite a nadie. Comprueba `hasPendingInvitation`, como en el ejemplo.
+- **Por quién no se pregunta:** las direcciones de `AUTH_BOOTSTRAP_ADMINS` y las cuentas creadas mediante SCIM. `AUTH_ALLOWED_EMAIL_DOMAINS` se sigue aplicando primero.
+- **Efectos secundarios:** un mismo registro puede consultar la política más de una vez, así que no debería modificar datos.
+- **Desarrollo local:** la cuenta automática `dev@local.test` también pasa por la política.
+
+Con `open` o `invited`, una política registrada puede rechazar a alguien que ese ajuste admitiría. No puede admitir a alguien que ese ajuste rechazaría.
+
 ## Claves y roles de empresa
 
 En un despliegue administrado, un propietario o administrador guarda la clave LLM de la empresa para la organización desde la configuración del proveedor y activa **Restringir claves API personales** (`manage-provider-key-policy`) para que los miembros usen los proveedores de la empresa. La restricción impide que los miembros guarden o usen claves personales de proveedores; las claves almacenadas se conservan y vuelven a funcionar al desactivar el ajuste. Los propietarios y administradores pueden conservar una clave personal como alternativa.
