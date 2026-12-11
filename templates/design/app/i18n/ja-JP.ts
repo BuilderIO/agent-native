@@ -226,6 +226,7 @@ export default {
     },
   },
   common: {
+    cancel: "キャンセル",
     loading: "読み込み中...",
     genericError: "何か問題が発生しました",
     notifications: "通知",
@@ -1397,7 +1398,7 @@ export default {
         "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
       codeChanged: "コード変更あり",
       codeChangedHint:
-        "エージェントがこのフレームのコードを変更しました。このページでアプリを開き、キャプチャから更新を選んでください。",
+        "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
       statusUnknown: "状態不明",
       statusUnknownHint:
         "このフレームのコードが変更されたか確認できませんでした。",
@@ -1405,6 +1406,9 @@ export default {
       originWidth: "幅 {{width}} px",
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",
+      refreshFrame: "アプリから更新",
+      refreshFrameWarning:
+        "このフレームをアプリの現在のページに置き換えます。キャンバス上のコピーに加えた編集は失われる場合があります。",
       deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       showOnCanvas: "キャンバスに表示",

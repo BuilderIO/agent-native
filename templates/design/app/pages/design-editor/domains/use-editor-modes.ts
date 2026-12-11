@@ -678,6 +678,20 @@ export function useEditorModes({
       navigateInteractToScreen,
     ],
   );
+  const [pendingRefreshFrameId, setPendingRefreshFrameId] = useState<
+    string | null
+  >(null);
+  const clearPendingRefreshFrame = useCallback(
+    () => setPendingRefreshFrameId(null),
+    [],
+  );
+  const refreshAppFrame = useCallback(
+    (frameId: string) => {
+      setPendingRefreshFrameId(frameId);
+      openAppFrameInInteract(frameId);
+    },
+    [openAppFrameInInteract],
+  );
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -740,7 +754,9 @@ export function useEditorModes({
                 ? ("status-unknown" as const)
                 : frameStatus.data?.frames[frame.id]?.codeChanged
                   ? ("code-changed" as const)
-                  : undefined,
+                  : frameStatus.data?.frames[frame.id]?.statusUnknown
+                    ? ("status-unknown" as const)
+                    : undefined,
           },
         ]),
       ),
@@ -1536,6 +1552,9 @@ export function useEditorModes({
     interactLocationEnabled,
     interactRoutePathFor,
     openAppFrameInInteract,
+    refreshAppFrame,
+    pendingRefreshFrameId,
+    clearPendingRefreshFrame,
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,

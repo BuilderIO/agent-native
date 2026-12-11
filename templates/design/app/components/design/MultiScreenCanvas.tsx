@@ -621,6 +621,7 @@ const VECTOR_EDIT_HIT_RADIUS_SCREEN_PX = 8;
 
 import { GENERATED_FRAME_GAP } from "@shared/canvas-dimensions";
 
+import { FrameChangeMenu } from "./FrameChangeMenu";
 import { GENERATING_PREVIEW_DEFAULT_SIZE } from "./GeneratingDesignPreview";
 import {
   GeneratingScreenGhost,
@@ -895,6 +896,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   appFrameLabels,
   pendingCountsByScreenId,
   onOpenAppFrame,
+  onRefreshAppFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
     onReviewPendingScreen,
@@ -13792,6 +13794,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                   : undefined
               }
               onOpenAppFrame={onOpenAppFrame}
+              onRefreshAppFrame={onRefreshAppFrame}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={
                 fileDragOverFrameId !== null &&
@@ -15342,6 +15345,7 @@ interface ScreenProps {
   appFrameBadge?: AppFrameLabel["badge"];
   appFramePending?: number | "unknown" | undefined;
   onOpenAppFrame?: ((screenId: string) => void) | undefined;
+  onRefreshAppFrame?: ((screenId: string) => void) | undefined;
   readOnly: boolean;
   isDirectlyHovered: boolean;
   isFileDragOver: boolean;
@@ -15439,6 +15443,7 @@ const Screen = memo(function Screen({
   appFrameBadge,
   appFramePending,
   onOpenAppFrame,
+  onRefreshAppFrame,
   readOnly,
   isDirectlyHovered,
   isFileDragOver,
@@ -15857,28 +15862,18 @@ const Screen = memo(function Screen({
                     count: appFramePending,
                   })}
                 </span>
-              ) : appFrameBadge === "code-changed" && onOpenAppFrame ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  radius="full"
-                  data-frame-code-changed-badge
-                  className="shrink-0"
-                  title={t("designEditor.interactCapture.codeChangedHint")}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    onOpenAppFrame(screen.id);
-                  }}
-                  onMouseDown={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                  }}
-                >
-                  <span className="size-1.5 rounded-full bg-primary" />
-                  {t("designEditor.interactCapture.codeChanged")}
-                </Button>
+              ) : (appFrameBadge === "code-changed" ||
+                  appFrameBadge === "status-unknown") &&
+                onOpenAppFrame ? (
+                <FrameChangeMenu
+                  unknown={appFrameBadge === "status-unknown"}
+                  onView={() => onOpenAppFrame(screen.id)}
+                  onRefresh={
+                    onRefreshAppFrame
+                      ? () => onRefreshAppFrame(screen.id)
+                      : undefined
+                  }
+                />
               ) : appFrameBadge === "status-unknown" ||
                 appFramePending === "unknown" ? (
                 <span

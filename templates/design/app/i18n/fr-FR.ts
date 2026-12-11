@@ -228,6 +228,7 @@ export default {
     },
   },
   common: {
+    cancel: "Annuler",
     loading: "Chargement...",
     genericError: "Quelque chose s'est mal passé",
     notifications: "Notifications",
@@ -1417,7 +1418,7 @@ export default {
         "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
       codeChanged: "Code modifié",
       codeChangedHint:
-        "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+        "Un agent a modifié le code de ce cadre. Ouvrez-le dans Interact ou actualisez la copie du canevas.",
       statusUnknown: "Statut inconnu",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",
@@ -1425,6 +1426,9 @@ export default {
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
+      refreshFrame: "Actualiser depuis l'app",
+      refreshFrameWarning:
+        "Remplace ce cadre par la page actuelle de l'app. Les modifications faites sur la copie du canevas peuvent être perdues.",
       deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       showOnCanvas: "Afficher sur le canevas",

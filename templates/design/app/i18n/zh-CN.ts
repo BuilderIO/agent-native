@@ -216,6 +216,7 @@ export default {
     },
   },
   common: {
+    cancel: "取消",
     loading: "正在加载...",
     genericError: "出了点问题",
     notifications: "通知",
@@ -1358,13 +1359,16 @@ export default {
       pendingHint: "此画框中尚未写入代码的编辑。请从 Build 菜单中构建。",
       codeChanged: "代码已更改",
       codeChangedHint:
-        "智能体更改了此画框的代码。在此页面打开应用，然后在捕获中选择刷新。",
+        "智能体修改了此画框的代码。在 Interact 中打开，或刷新画布副本。",
       statusUnknown: "状态未知",
       statusUnknownHint: "无法检查此画框的代码是否已更改。",
       origin: "捕获来源",
       originWidth: "宽 {{width}} px",
       askAgent: "询问智能体",
       openInInteract: "在 Interact 中打开",
+      refreshFrame: "从应用刷新",
+      refreshFrameWarning:
+        "用应用的当前页面替换此画框。在画布副本上所做的编辑可能会丢失。",
       deleteFrame: "删除画框",
       captured: "已捕获到画布，名称为 {{name}}",
       showOnCanvas: "在画布上显示",

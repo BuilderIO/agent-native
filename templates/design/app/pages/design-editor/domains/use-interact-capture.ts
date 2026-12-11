@@ -213,7 +213,11 @@ export function useInteractCapture({
   onRuntimeLayerSnapshot,
   showOnCanvas,
   refreshFrame = null,
+  pendingRefreshId = null,
+  onPendingRefreshStarted,
 }: {
+  pendingRefreshId?: string | null;
+  onPendingRefreshStarted?: () => void;
   refreshFrame?: {
     id: string;
     name: string;
@@ -529,6 +533,18 @@ export function useInteractCapture({
       t,
     ],
   );
+
+  const readyForPendingRefresh =
+    interactActive &&
+    !capturing &&
+    Boolean(pendingRefreshId) &&
+    refreshFrame?.id === pendingRefreshId &&
+    Boolean(activeScreen && readyScreenIds.has(activeScreen.id));
+  useEffect(() => {
+    if (!readyForPendingRefresh) return;
+    onPendingRefreshStarted?.();
+    capture("refresh");
+  }, [readyForPendingRefresh, capture, onPendingRefreshStarted]);
 
   const resolvePick = useCallback(
     async (

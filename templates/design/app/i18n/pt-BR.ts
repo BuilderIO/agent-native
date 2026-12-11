@@ -227,6 +227,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancelar",
     loading: "Carregando...",
     genericError: "Algo deu errado",
     notifications: "Notificações",
@@ -1405,7 +1406,7 @@ export default {
         "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
       codeChanged: "Código alterado",
       codeChangedHint:
-        "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
+        "Um agente alterou o código deste quadro. Abra-o no Interact ou atualize a cópia do canvas.",
       statusUnknown: "Status desconhecido",
       statusUnknownHint:
         "Não foi possível verificar se o código deste quadro mudou.",
@@ -1413,6 +1414,9 @@ export default {
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
+      refreshFrame: "Atualizar a partir do app",
+      refreshFrameWarning:
+        "Substitui este quadro pela página atual do app. As edições feitas na cópia do canvas podem ser perdidas.",
       deleteFrame: "Excluir quadro",
       captured: "Capturado no canvas como {{name}}",
       showOnCanvas: "Mostrar no canvas",

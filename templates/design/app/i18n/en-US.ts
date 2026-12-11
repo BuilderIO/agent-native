@@ -153,6 +153,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancel",
     loading: "Loading...",
     genericError: "Something went wrong",
     notifications: "Notifications",
@@ -1322,13 +1323,16 @@ export default {
         "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
       codeChanged: "Code changed",
       codeChangedHint:
-        "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
+        "An agent changed this frame's code. Open it in Interact, or refresh the canvas copy.",
       statusUnknown: "Status unknown",
       statusUnknownHint: "Couldn't check whether this frame's code changed.",
       origin: "Captured from",
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
+      refreshFrame: "Refresh from app",
+      refreshFrameWarning:
+        "Replaces this frame with the app's current page. Edits made on the canvas copy may be lost.",
       deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
       showOnCanvas: "Show on canvas",
