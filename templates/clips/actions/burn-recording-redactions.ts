@@ -555,26 +555,30 @@ export default defineAction({
       `[burn] started ${args.recordingId}: ${pending.length} redaction(s)`,
     );
     void runWithRequestContext(
-      { userEmail: ownerEmail, orgId: existing.orgId },
+      { userEmail: ownerEmail, orgId: existing.orgId ?? undefined },
       async () => {
-      try {
-        await burnRedactionsFor({ recordingId: args.recordingId, ownerEmail });
-        finishBurn(args.recordingId);
-        console.log(`[burn] finished ${args.recordingId}`);
-      } catch (err: any) {
-        const message =
-          err instanceof Error ? err.message : String(err ?? "Burn failed");
-        console.warn(
-          `[burn-recording-redactions] ${args.recordingId} failed:`,
-          message,
-        );
-        failBurn(
-          args.recordingId,
-          message,
-          isActionContractError(err) ? err.errorCode : undefined,
-        );
-      }
-    });
+        try {
+          await burnRedactionsFor({
+            recordingId: args.recordingId,
+            ownerEmail,
+          });
+          finishBurn(args.recordingId);
+          console.log(`[burn] finished ${args.recordingId}`);
+        } catch (err: any) {
+          const message =
+            err instanceof Error ? err.message : String(err ?? "Burn failed");
+          console.warn(
+            `[burn-recording-redactions] ${args.recordingId} failed:`,
+            message,
+          );
+          failBurn(
+            args.recordingId,
+            message,
+            isActionContractError(err) ? err.errorCode : undefined,
+          );
+        }
+      },
+    );
 
     return {
       id: args.recordingId,

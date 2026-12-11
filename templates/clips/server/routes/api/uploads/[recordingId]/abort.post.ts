@@ -663,7 +663,7 @@ export async function handleAbortRecordingUpload(
         tracksLeft = await discardTrackUploads({
           id: recordingId,
           ownerEmail,
-          orgId: existing.orgId,
+          orgId,
           storageMode: existing.storageMode,
         });
       } catch (err) {

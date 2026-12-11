@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("h3", () => ({
+  createError: ({
+    statusCode,
+    statusMessage,
+  }: {
+    statusCode: number;
+    statusMessage: string;
+  }) => Object.assign(new Error(statusMessage), { statusCode }),
   defineEventHandler: (handler: any) => handler,
   getHeader: (event: any, name: string) =>
     event.headers?.get?.(name) ??
@@ -626,21 +633,19 @@ describe("createOpenRouteHandler", () => {
   });
 
   it.each([
-    ["forbidden", hasForbiddenOrgScope],
-    ["unavailable", hasOrgScopeResolutionUnavailable],
+    ["forbidden", hasForbiddenOrgScope, 403],
+    ["unavailable", hasOrgScopeResolutionUnavailable, 503],
   ])(
-    "does not write personal navigate state when org scope is %s",
-    async (_label, predicate) => {
+    "does not redirect when org scope is %s",
+    async (_label, predicate, statusCode) => {
       getSession.mockResolvedValue({ email: "user@example.com" });
       predicate.mockReturnValue(true);
       const handler = createOpenRouteHandler();
 
-      const res: Response = await handler(
-        fakeEvent("/_agent-native/open?view=inbox"),
-      );
-
+      await expect(
+        handler(fakeEvent("/_agent-native/open?view=inbox")),
+      ).rejects.toMatchObject({ statusCode });
       expect(appStatePut).not.toHaveBeenCalled();
-      expect(res.headers.get("Location")).toBe("/inbox?agentSidebar=closed");
     },
   );
 });

@@ -49,7 +49,7 @@ interface RecordingUploadTickets extends Record<string, unknown> {
 export interface RecordingUploadTicketOwner {
   recordingId: string;
   ownerEmail: string;
-  orgId: string;
+  orgId?: string;
   authUserId?: string;
 }
 

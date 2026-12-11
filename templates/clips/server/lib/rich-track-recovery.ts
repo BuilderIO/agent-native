@@ -233,7 +233,10 @@ export async function recoverIdleTrackUploads(
     let outcome: keyof TrackRecoveryResult | null;
     try {
       outcome = await runWithRequestContext(
-        { userEmail: candidate.ownerEmail, orgId: candidate.orgId },
+        {
+          userEmail: candidate.ownerEmail,
+          orgId: candidate.orgId ?? undefined,
+        },
         () => settleIdleTracks(candidate.id, cutoff),
       );
     } catch (error) {

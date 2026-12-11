@@ -34,7 +34,7 @@ export function actionChangeMarkerSession(
   target: ActionChangeTarget,
 ): string | null {
   const actorSession = target.owner
-    ? scopeAppStateSessionId(target.owner, target.orgId)
+    ? scopeAppStateSessionId(target.owner.trim().toLowerCase(), target.orgId)
     : target.orgId
       ? `${ACTION_CHANGE_MARKER_ORG_PREFIX}${target.orgId}`
       : null;

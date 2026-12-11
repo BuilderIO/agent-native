@@ -229,27 +229,27 @@ export function createOpenRouteHandler(options: OpenRouteOptions = {}) {
 
     // A HEAD response loads no page that could take the command.
     if (session?.email && method === "GET") {
-      try {
-        const orgContext = await getOrgContext(event);
-        if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
-          throw createError({
-            statusCode: 403,
-            statusMessage: "Workspace membership required",
-          });
-        }
-        if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
-          throw (
-            getOrgScopeResolutionError(event) ??
-            createError({
-              statusCode: 503,
-              statusMessage: "Organization scope is unavailable. Please retry.",
-            })
-          );
-        }
-        const sessionId = appStateSessionIdForUser(
-          session.email,
-          orgContext.orgId ?? null,
+      const orgContext = await getOrgContext(event);
+      if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
+        throw createError({
+          statusCode: 403,
+          statusMessage: "Workspace membership required",
+        });
+      }
+      if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
+        throw (
+          getOrgScopeResolutionError(event) ??
+          createError({
+            statusCode: 503,
+            statusMessage: "Organization scope is unavailable. Please retry.",
+          })
         );
+      }
+      const sessionId = appStateSessionIdForUser(
+        session.email,
+        orgContext.orgId ?? null,
+      );
+      try {
         // Tabs read only their own `navigate:<tabId>` row, and the tab this
         // link opens doesn't exist yet. Pick its ID here and hand it over on
         // the redirect; the page adopts it as its tab ID.

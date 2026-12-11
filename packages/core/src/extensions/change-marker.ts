@@ -14,7 +14,11 @@ export interface ExtensionChangeTarget {
 export function extensionChangeMarkerSession(
   target: ExtensionChangeTarget,
 ): string | null {
-  if (target.owner) return scopeAppStateSessionId(target.owner, target.orgId);
+  if (target.owner)
+    return scopeAppStateSessionId(
+      target.owner.trim().toLowerCase(),
+      target.orgId,
+    );
   if (target.orgId)
     return `${EXTENSION_CHANGE_MARKER_ORG_PREFIX}${target.orgId}`;
   return null;

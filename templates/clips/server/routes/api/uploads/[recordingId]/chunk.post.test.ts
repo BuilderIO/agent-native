@@ -1202,13 +1202,13 @@ describe("/api/uploads/:recordingId/chunk route", () => {
     );
   });
 
-  it("runs the upload under the recording's persisted org, not the request's org", async () => {
+  it("keeps the upload in the active org when it matches the recording", async () => {
     mockGetEventOwnerContext.mockResolvedValue({
       userEmail: "owner@example.com",
-      orgId: "org-request",
+      orgId: "org-1",
       authUserId: "better-auth-user-1",
     });
-    mockRecordingStateOrgId.mockResolvedValueOnce("org-persisted");
+    mockRecordingStateOrgId.mockResolvedValueOnce("org-1");
     setRequest({
       query: { index: "0", total: "4", mimeType: "video/webm" },
       body: new Uint8Array([1, 2, 3, 4, 5]),
@@ -1219,10 +1219,10 @@ describe("/api/uploads/:recordingId/chunk route", () => {
     expect(mockRecordingStateOrgId).toHaveBeenCalledWith(
       "rec-1",
       "owner@example.com",
-      "org-request",
+      "org-1",
     );
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
-      expect.objectContaining({ orgId: "org-persisted" }),
+      expect.objectContaining({ orgId: "org-1" }),
       expect.any(Function),
     );
   });

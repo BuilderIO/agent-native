@@ -799,6 +799,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
     expect(mockDiscardTrackUploads).toHaveBeenCalledWith({
       id: "rec-1",
       ownerEmail: "owner@example.com",
+      orgId: "org-1",
       storageMode: "hosted",
     });
     expect(mockReleaseHostedClipRecording).toHaveBeenCalled();

@@ -353,7 +353,7 @@ export async function discardTrackUploads(
     runWithRequestContext(
       {
         userEmail: recording.ownerEmail.trim().toLowerCase(),
-        orgId: recording.orgId ?? null,
+        orgId: recording.orgId ?? undefined,
       },
       run,
     );

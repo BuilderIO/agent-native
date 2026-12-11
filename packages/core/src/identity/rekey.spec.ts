@@ -797,7 +797,9 @@ describe("rekeyIdentity", () => {
       await seed(pg);
       for (const orgId of ["org-1", "org-2", null]) {
         await pg
-          .prepare("INSERT INTO application_state VALUES (?, 'navigation', '{}')")
+          .prepare(
+            "INSERT INTO application_state VALUES (?, 'navigation', '{}')",
+          )
           .run(scopeAppStateSessionId("old@example.test", orgId));
       }
       const calls: Array<{ sql: string; args: unknown[] }> = [];
@@ -847,7 +849,9 @@ describe("rekeyIdentity", () => {
       expect(result.counts["application_state.session_id"]).toBe(4);
       expect(
         await pg
-          .prepare("SELECT session_id FROM application_state ORDER BY session_id")
+          .prepare(
+            "SELECT session_id FROM application_state ORDER BY session_id",
+          )
           .all(),
       ).toEqual(
         [

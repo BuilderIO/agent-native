@@ -39,6 +39,9 @@ vi.mock("@agent-native/core/a2a", () => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateGet: (...args: unknown[]) => mockReadAppState(...args),
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   readAppState: (...args: unknown[]) => mockReadAppState(...args),
 }));
 
@@ -97,6 +100,8 @@ vi.mock("../../../db/index.js", () => ({
   schema: {
     recordings: {
       id: "recordings.id",
+      ownerEmail: "recordings.ownerEmail",
+      orgId: "recordings.orgId",
       visibility: "recordings.visibility",
       videoUrl: "recordings.videoUrl",
       editsJson: "recordings.editsJson",
@@ -1186,6 +1191,7 @@ describe("/api/video/:recordingId route", () => {
       id: "rec-1",
       ownerEmail: "owner@example.com",
       organizationId: "org-1",
+      orgId: "org-1",
       visibility: "private",
       password: "hashed-secret",
       sharePasswordVersion: "initial",
@@ -1293,20 +1299,24 @@ describe("/api/video/:recordingId route", () => {
           }
         },
       );
-      const readAs: Array<[string, string | undefined]> = [];
-      mockReadAppState.mockImplementation(async (key: string) => {
-        readAs.push([key, currentUser]);
-        return {
-          data: Buffer.from("local media").toString("base64"),
-          mimeType: "video/webm",
-        };
-      });
+      const readAs: Array<[string, string]> = [];
+      mockReadAppState.mockImplementation(
+        async (sessionId: string, key: string) => {
+          readAs.push([sessionId, key]);
+          return {
+            data: Buffer.from("local media").toString("base64"),
+            mimeType: "video/webm",
+          };
+        },
+      );
 
       const event = makeEvent();
       event.query = { download_access: "download-token" };
       const result = await handler(event as never);
 
-      expect(readAs).toEqual([["recording-blob-rec-1", "owner@example.com"]]);
+      expect(readAs).toEqual([
+        ["scope:org-1:owner@example.com", "recording-blob-rec-1"],
+      ]);
       expect(Buffer.from(result as Uint8Array).toString()).toBe("local media");
     });
 

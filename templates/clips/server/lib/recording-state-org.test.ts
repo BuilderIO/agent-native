@@ -31,17 +31,27 @@ describe("recordingStateOrgId", () => {
     mockRows.rows = [];
   });
 
-  it("uses the recording's persisted org, not the request's", async () => {
+  it("keeps the request in the recording's persisted org", async () => {
     mockRows.rows = [{ orgId: "org-b" }];
     await expect(
-      recordingStateOrgId("rec-1", "owner@example.com", "org-a"),
+      recordingStateOrgId("rec-1", "owner@example.com", "org-b"),
     ).resolves.toBe("org-b");
   });
 
-  it("keeps a personal recording personal even when the request has an org", async () => {
-    mockRows.rows = [{ orgId: null }];
+  it("refuses to move a request into another org or personal scope", async () => {
+    mockRows.rows = [{ orgId: "org-b" }];
     await expect(
       recordingStateOrgId("rec-1", "owner@example.com", "org-a"),
+    ).rejects.toMatchObject({ statusCode: 404 });
+    await expect(
+      recordingStateOrgId("rec-1", "owner@example.com", undefined),
+    ).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it("keeps a personal recording personal when the request is personal", async () => {
+    mockRows.rows = [{ orgId: null }];
+    await expect(
+      recordingStateOrgId("rec-1", "owner@example.com", undefined),
     ).resolves.toBeUndefined();
   });
 

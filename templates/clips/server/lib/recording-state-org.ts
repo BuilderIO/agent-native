@@ -1,13 +1,13 @@
 import { and, eq } from "drizzle-orm";
+import { createError } from "h3";
 
 import { getDb, schema } from "../db/index.js";
 import { ownerEmailMatches } from "./recordings.js";
 
 /**
  * The org that keys a recording's per-owner scratch and marker state: the org
- * persisted on its row, never whichever org the request happens to be acting
- * in. A request with no matching row keeps its own org; its handler 404s
- * before touching any recording state.
+ * persisted on its row. Requests must already be scoped to that org; a recording
+ * id cannot move an authenticated request into a different organization.
  */
 export async function recordingStateOrgId(
   recordingId: string,
@@ -23,5 +23,10 @@ export async function recordingStateOrgId(
         ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
       ),
     );
-  return row ? (row.orgId ?? undefined) : requestOrgId;
+  if (!row) return requestOrgId;
+  const orgId = row.orgId ?? undefined;
+  if (orgId !== requestOrgId) {
+    throw createError({ statusCode: 404, message: "Recording not found" });
+  }
+  return orgId;
 }
