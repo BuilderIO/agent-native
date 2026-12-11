@@ -3602,6 +3602,7 @@ button.discussion-subject-quote:hover {
 }
 .content-editor .suggestion-code-removed-change {
   background: hsl(var(--destructive) / 0.18);
+  text-decoration: line-through;
   text-decoration-color: hsl(var(--destructive));
 }
 /* The block spans the code block's padding, so its edge bar sits where the

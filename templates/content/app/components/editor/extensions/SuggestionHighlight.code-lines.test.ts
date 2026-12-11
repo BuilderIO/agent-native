@@ -104,7 +104,8 @@ describe("SuggestionHighlight code line diffs", () => {
   it("draws a unit that rewrites code as removed lines and added lines", () => {
     const { view, mount } = mounted(rewrite("lead"));
     try {
-      const pre = mount.querySelector("pre")!;
+      const pre = mount.querySelector("pre");
+      if (!pre) throw new Error("The page has a code block");
       expect(
         [...pre.querySelectorAll(".suggestion-code-removed")]
           .map((mark) => mark.textContent)
@@ -118,12 +119,16 @@ describe("SuggestionHighlight code line diffs", () => {
       expect(pre.textContent).toBe(
         "const total = 1;\nlog(total);\nconst sum = add(1, 2);const avg = sum / 2;log(avg);return total;",
       );
-      const widget = pre.querySelector(".suggestion-code-lines")!;
-      expect(widget.getAttribute("data-suggestion-id")).toBe("lead");
-      expect(widget.getAttribute("role")).toBe("button");
+      const widget = pre.querySelector(".suggestion-code-lines");
+      expect(widget?.getAttribute("data-suggestion-id")).toBe("lead");
+      expect(widget?.getAttribute("role")).toBe("button");
+      const member = pre.querySelector('[data-suggestion-id="member"]');
+      expect(member?.textContent).toBe("total");
       expect(
-        pre.querySelector('[data-suggestion-id="member"]')?.textContent,
-      ).toBe("total");
+        member?.parentElement
+          ?.closest("[data-suggestion-id]")
+          ?.getAttribute("data-suggestion-id"),
+      ).toBe("lead");
       expect(
         pre.querySelector(".suggestion-delete, .suggestion-insert"),
       ).toBeNull();

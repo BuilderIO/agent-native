@@ -963,6 +963,7 @@ function codeLineDecorations(
       if (line.to > line.from) {
         decorations.push(
           Decoration.inline(base + line.from, base + line.to, {
+            nodeName: "span",
             ...attrs,
             class: removedClass,
           }),
@@ -978,6 +979,7 @@ function codeLineDecorations(
       } else if (base + line.from < blockEnd) {
         decorations.push(
           Decoration.inline(base + line.from, base + line.from + 1, {
+            nodeName: "span",
             ...attrs,
             class: `${removedClass} suggestion-line-break`,
           }),
