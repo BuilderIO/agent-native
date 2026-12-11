@@ -50,12 +50,30 @@ describe("get-launchdarkly-flags action", () => {
 
     expect(result).toEqual({
       flags: { "new-editor": true, "beta-export": false },
+      errors: {},
     });
     expect(readLaunchDarklyFlagMock).toHaveBeenCalledWith(
       "new-editor",
       { userEmail: "ada@example.com", orgId: "org-1" },
       false,
     );
+  });
+
+  it("returns a failed key as an error without dropping the others", async () => {
+    readLaunchDarklyFlagMock.mockImplementation(async (key: string) => {
+      if (key === "bad") throw new Error("could not evaluate");
+      return true;
+    });
+
+    const result = await action.run(
+      { keys: ["good", "bad"] },
+      { caller: "frontend" },
+    );
+
+    expect(result).toEqual({
+      flags: { good: true },
+      errors: { bad: "could not evaluate" },
+    });
   });
 
   it("passes a custom defaultValue through to every evaluation", async () => {

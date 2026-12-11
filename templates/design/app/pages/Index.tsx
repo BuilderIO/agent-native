@@ -514,8 +514,10 @@ export default function Index() {
   );
   const { link: detectedFigmaLink, onComposerTextChange: detectFigmaLink } =
     useDetectedFigmaComposerLink();
+  const homePromptTextRef = useRef<string | null>(null);
   const handleHomePromptTextChange = useCallback(
     (text: string) => {
+      homePromptTextRef.current = text;
       detectFigmaLink(text);
       if (
         homeSuggestionPromptSourceRef.current &&
@@ -575,6 +577,12 @@ export default function Index() {
     const composer = composerRef.current;
     if (!composer) return;
     firstPaintSubmitRevisionRef.current = firstPaintPrompt.revision;
+    if (
+      homePromptTextRef.current !== null &&
+      homePromptTextRef.current !== firstPaintPrompt.text
+    ) {
+      return;
+    }
     submissionErrorRef.current = false;
     void (async () => {
       try {
@@ -1210,14 +1218,17 @@ export default function Index() {
   }, [createDesign, navigate, t]);
 
   const handleSkipToEditor = useCallback(async () => {
-    if (anStudioFlag.status !== "ready") {
-      if (anStudioFlag.status === "error") {
-        anStudioFlag.refetch();
-        toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
-      }
-      return false;
-    }
     if (selectedTemplate && newDesignMode === "design") {
+      if (anStudioFlag.status !== "ready") {
+        if (anStudioFlag.status === "error") {
+          anStudioFlag.refetch();
+          toast.add({
+            type: "error",
+            title: t("home.anStudioFlagUnavailable"),
+          });
+        }
+        return false;
+      }
       try {
         await requireAgentEngineConfiguredForDispatch();
       } catch {

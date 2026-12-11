@@ -3,6 +3,7 @@ import { useSession } from "../use-session.js";
 
 interface GetLaunchDarklyFlagsResult {
   flags?: Record<string, unknown>;
+  errors?: Record<string, string>;
 }
 
 export interface LaunchDarklyFlagStatus {
@@ -30,6 +31,8 @@ export function useLaunchDarklyFlagStatus(
     return { value: defaultValue, status: "error", refetch };
   if (query.isPending)
     return { value: defaultValue, status: "loading", refetch };
+  if (query.data.errors?.[key])
+    return { value: defaultValue, status: "error", refetch };
   const value = query.data?.flags?.[key];
   return {
     value: typeof value === "boolean" ? value : defaultValue,
