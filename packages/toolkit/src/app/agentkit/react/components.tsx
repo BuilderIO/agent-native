@@ -7834,6 +7834,7 @@ export interface AgentKitComposerProps extends Omit<
   submitRequiresAiSetup?: boolean;
   /** Opt in to Agent-Native provider UI when this host owns that setup flow. */
   requireAgentEngine?: boolean;
+  agentEngineSource?: PromptComposerProps["agentEngineSource"];
   beforeSend?: (submission: AgentKitComposerSubmission) => void | Promise<void>;
   composerRef?: { current: TiptapComposerHandle | null };
   threadId?: string;
@@ -7933,6 +7934,7 @@ export function AgentKitComposer({
   modelTriggerNamesSelectionOnly,
   modelTriggerLabel,
   requireAgentEngine = false,
+  agentEngineSource,
   showMissingApiKeySetup,
   setupCardVisible,
   onModelConnectionRequiredChange,
@@ -8869,6 +8871,7 @@ export function AgentKitComposer({
             modelTriggerNamesSelectionOnly,
             modelTriggerLabel,
             requireAgentEngine,
+            agentEngineSource,
             showMissingApiKeySetup,
             setupCardVisible,
             onModelConnectionRequiredChange,
