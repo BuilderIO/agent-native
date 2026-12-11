@@ -75,7 +75,11 @@ const JEV_CREDENTIAL_KEYS = {
 type SettingsState =
   | { status: "loading" }
   | { status: "error"; retry: () => void }
-  | { status: "ready"; settings: BrainSettings };
+  | {
+      status: "ready";
+      settings: BrainSettings;
+      isAdmin: boolean | undefined;
+    };
 
 /**
  * Brain's settings with every change saved as it's made: the cache updates
@@ -89,6 +93,10 @@ function useBrainSettingsState(): {
   const queryClient = useQueryClient();
   const query = useActionQuery<SettingsResponse>(
     "get-brain-settings" as any,
+    {} as any,
+  );
+  const adminQuery = useActionQuery<{ isAdmin: boolean }>(
+    "get-brain-admin-status" as any,
     {} as any,
   );
   const mutation = useActionMutation<unknown, Partial<BrainSettings>>(
@@ -164,11 +172,12 @@ function useBrainSettingsState(): {
       return {
         status: "ready",
         settings: { ...defaultSettings, ...(query.data.settings ?? {}) },
+        isAdmin: adminQuery.data?.isAdmin,
       };
     }
     if (query.isError) return { status: "error", retry: () => void refetch() };
     return { status: "loading" };
-  }, [query.data, query.isError, refetch]);
+  }, [adminQuery.data?.isAdmin, query.data, query.isError, refetch]);
 
   return { state, save };
 }
@@ -219,7 +228,21 @@ function AreaFrame({
       </SettingsGroup>
     );
   }
-  return <div className="flex flex-col gap-8">{children(state.settings)}</div>;
+  return (
+    <div className="flex flex-col gap-8">
+      {state.isAdmin === false ? (
+        <p role="note" className="px-1 text-sm text-muted-foreground">
+          {t("settings.area.adminOnly")}
+        </p>
+      ) : null}
+      <fieldset
+        disabled={state.isAdmin !== true}
+        className="m-0 flex min-w-0 flex-col gap-8 border-0 p-0"
+      >
+        {children(state.settings)}
+      </fieldset>
+    </div>
+  );
 }
 
 /** An input that saves on blur or Enter, and only when its value changed. */

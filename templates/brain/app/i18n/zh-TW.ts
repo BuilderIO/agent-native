@@ -69,6 +69,7 @@ const messages = {
       cancel: "取消",
       save: "儲存",
       saveFailed: "無法儲存變更，請再試一次。",
+      adminOnly: "只有組織擁有者和管理員可以變更 Brain 設定。",
       loadFailed: "無法載入 Brain 設定。",
       retry: "再試一次",
     },
