@@ -10,9 +10,10 @@ import { MemoryRouter } from "react-router";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { acquireRecorder, cancelRecorder } = vi.hoisted(() => ({
+const mocks = vi.hoisted(() => ({
   acquireRecorder: vi.fn(),
   cancelRecorder: vi.fn(),
+  recoveryCallback: null as ((recordingId: string) => void) | null,
 }));
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -57,7 +58,12 @@ vi.mock("@/hooks/use-video-storage-status", () => ({
 
 vi.mock("@/hooks/use-local-recording-recovery", () => ({
   offerLocalRecording: vi.fn(),
-  useLocalRecordingRecovery: vi.fn(),
+  useLocalRecordingRecovery: (
+    _enabled: boolean,
+    onFinish?: (id: string) => void,
+  ) => {
+    mocks.recoveryCallback = onFinish ?? null;
+  },
 }));
 
 vi.mock("@/hooks/use-recording-leave-guard", () => ({
@@ -110,8 +116,8 @@ vi.mock("@/components/recorder/recorder-engine", () => ({
   canUseTimeslicedRecorderChunks: () => false,
   NO_MIC_DEVICE_ID: "none",
   RecorderEngine: class {
-    acquire = acquireRecorder;
-    cancel = cancelRecorder;
+    acquire = mocks.acquireRecorder;
+    cancel = mocks.cancelRecorder;
     getState = vi.fn(() => "idle");
     getUploadAbortFence = vi.fn(() => ({}));
     hasRecordingAtRisk = vi.fn(() => false);
@@ -167,8 +173,9 @@ describe("record route lifecycle shell", () => {
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-    acquireRecorder.mockReset();
-    cancelRecorder.mockReset();
+    mocks.acquireRecorder.mockReset();
+    mocks.cancelRecorder.mockReset();
+    mocks.recoveryCallback = null;
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
@@ -217,6 +224,74 @@ describe("record route lifecycle shell", () => {
     ).toBe("Could not start recording.");
   });
 
+  it("does not replace a new recorder state when a recovery lock is delayed", async () => {
+    let releaseClaim!: () => void;
+    const claimGate = new Promise<void>((resolve) => {
+      releaseClaim = resolve;
+    });
+    let claimRequested = false;
+    const previousLocks = Object.getOwnPropertyDescriptor(navigator, "locks");
+    Object.defineProperty(navigator, "locks", {
+      configurable: true,
+      value: {
+        request: async (
+          name: string,
+          _options: { ifAvailable?: boolean },
+          callback: (lock: { name: string } | null) => unknown,
+        ) => {
+          claimRequested = true;
+          await claimGate;
+          return callback({ name });
+        },
+      },
+    });
+    mocks.acquireRecorder.mockImplementation(() => new Promise(() => {}));
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    try {
+      act(() => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <MemoryRouter initialEntries={["/record?mode=screen"]}>
+              <RecordRoute />
+            </MemoryRouter>
+          </QueryClientProvider>,
+        );
+      });
+      const recover = mocks.recoveryCallback;
+      expect(recover).toBeTypeOf("function");
+      act(() => recover?.("older-copy"));
+      await vi.waitFor(() => expect(claimRequested).toBe(true));
+
+      const start = Array.from(container.querySelectorAll("button")).find(
+        (button) => button.textContent === "Start test capture",
+      );
+      expect(start).toBeDefined();
+      await act(async () => {
+        start?.click();
+        await Promise.resolve();
+      });
+      releaseClaim();
+
+      await vi.waitFor(() => {
+        expect(container.textContent).toContain(
+          "Allow screen access before recording starts.",
+        );
+        expect(container.textContent).not.toContain(
+          "recordRoute.savingRecording",
+        );
+      });
+    } finally {
+      if (previousLocks) {
+        Object.defineProperty(navigator, "locks", previousLocks);
+      } else {
+        Reflect.deleteProperty(navigator, "locks");
+      }
+    }
+  });
+
   it.each([
     ["dismissed", "The user cancelled screen sharing"],
     ["timed out", "Timeout starting video source"],
@@ -225,7 +300,7 @@ describe("record route lifecycle shell", () => {
     async (_state, message) => {
       const pickerDismissed = new Error(message);
       pickerDismissed.name = "AbortError";
-      acquireRecorder
+      mocks.acquireRecorder
         .mockRejectedValueOnce(pickerDismissed)
         .mockImplementationOnce(() => new Promise(() => {}));
       const queryClient = new QueryClient({
@@ -254,7 +329,7 @@ describe("record route lifecycle shell", () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
       });
 
-      expect(acquireRecorder).toHaveBeenCalledTimes(1);
+      expect(mocks.acquireRecorder).toHaveBeenCalledTimes(1);
       const alert = container.querySelector('[role="alert"]');
       expect(alert).not.toBeNull();
       expect(alert?.textContent).toContain(
@@ -272,8 +347,8 @@ describe("record route lifecycle shell", () => {
         await Promise.resolve();
       });
 
-      expect(acquireRecorder).toHaveBeenCalledTimes(2);
-      expect(cancelRecorder).toHaveBeenCalledWith("upload_failed");
+      expect(mocks.acquireRecorder).toHaveBeenCalledTimes(2);
+      expect(mocks.cancelRecorder).toHaveBeenCalledWith("upload_failed");
     },
   );
 
