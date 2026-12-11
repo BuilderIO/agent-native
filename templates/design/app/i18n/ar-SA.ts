@@ -118,6 +118,7 @@ export default {
     planPro: "احترافي",
     planEnterprise: "للمؤسسات",
     workspacePlan: "خطة مساحة العمل: {{plan}}. إدارة الخطة",
+    organizations: "المنظمات",
     inviteCardTitle: "أضف أعضاء إلى فريقك",
     inviteCardDescription: "ادعُ زملاءك للتصميم معًا.",
     dismissInviteCard: "إغلاق بطاقة الدعوة",

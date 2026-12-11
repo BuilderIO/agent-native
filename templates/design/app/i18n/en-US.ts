@@ -49,6 +49,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Workspace plan: {{plan}}. Manage plan",
+    organizations: "Organizations",
     inviteCardTitle: "Add members to your team",
     inviteCardDescription: "Invite teammates to design together.",
     dismissInviteCard: "Dismiss invite card",

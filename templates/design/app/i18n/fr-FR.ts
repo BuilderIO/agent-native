@@ -123,6 +123,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Offre de l’espace de travail : {{plan}}. Gérer l’offre",
+    organizations: "Organisations",
     inviteCardTitle: "Ajoutez des membres à votre équipe",
     inviteCardDescription: "Invitez votre équipe à concevoir ensemble.",
     dismissInviteCard: "Fermer la carte d'invitation",
