@@ -273,6 +273,72 @@ describe("uploadLocalRecording", () => {
     expect(mocks.uploadChunkRequest).toHaveBeenCalledTimes(3);
   });
 
+  it("preserves retained-copy age when a ready unverified result is rechecked", async () => {
+    const oldDate = "2026-10-01T10:00:00.000Z";
+    mocks.readRecoverableRecordingBackup.mockResolvedValue(
+      copy({
+        localOnly: false,
+        serverRecordingId: "srv-retained",
+        state: "uploaded",
+        uploadedAt: oldDate,
+        keptAfterUpload: "unverified",
+      }),
+    );
+    fetchMock.mockResolvedValueOnce(
+      json({
+        recording: {
+          status: "ready",
+          verificationPending: false,
+          sourceSizeBytes: null,
+          durationMs: 5_000,
+        },
+      }),
+    );
+
+    const result = await uploadLocalRecording("local-1", ME);
+
+    expect(result).toMatchObject({ status: "ready", kept: "unverified" });
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenCalledWith(
+      "local-1",
+      expect.objectContaining({
+        keptAfterUpload: "unverified",
+        keptAfterUploadAt: oldDate,
+      }),
+    );
+    expect(mocks.uploadChunkRequest).not.toHaveBeenCalled();
+  });
+
+  it("restores a retained marker when a re-upload fails", async () => {
+    const oldDate = "2026-10-01T10:00:00.000Z";
+    mocks.readRecoverableRecordingBackup.mockResolvedValue(
+      copy({
+        localOnly: false,
+        serverRecordingId: "srv-retained",
+        state: "uploaded",
+        uploadedAt: oldDate,
+        keptAfterUpload: "mismatch",
+        keptAfterUploadAt: oldDate,
+      }),
+    );
+    fetchMock.mockResolvedValueOnce(
+      json({ recording: { status: "failed", verificationPending: false } }),
+    );
+    mocks.uploadChunkRequest.mockResolvedValue(
+      json({ error: "request rejected" }, 400),
+    );
+
+    await uploadLocalRecording("local-1", ME).catch(() => undefined);
+
+    expect(mocks.updateRecordingBackupMeta).toHaveBeenLastCalledWith(
+      "local-1",
+      expect.objectContaining({
+        state: "recorded-local",
+        keptAfterUpload: "mismatch",
+        keptAfterUploadAt: oldDate,
+      }),
+    );
+  });
+
   it("keeps the local copy and records a real failure code when storage refuses the upload", async () => {
     mocks.readRecoverableRecordingBackup.mockResolvedValue(copy());
     mocks.uploadChunkRequest.mockResolvedValue(

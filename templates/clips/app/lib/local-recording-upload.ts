@@ -378,6 +378,7 @@ export async function uploadLocalRecording(
   const settleReady = async (
     serverId: string,
     proof: ReturnType<typeof verifyServerCopy>,
+    preserveExistingRetention: boolean,
   ): Promise<LocalUploadResult> => {
     if (proof === "verified" && whole) {
       await trashStaleServerRecordings([...staleServerIds]);
@@ -386,10 +387,17 @@ export async function uploadLocalRecording(
     }
     const kept =
       proof === "mismatch" ? "mismatch" : !whole ? "partial" : "unverified";
+    const keptAfterUploadAt =
+      preserveExistingRetention && meta.keptAfterUpload === kept
+        ? (meta.keptAfterUploadAt ??
+          meta.uploadedAt ??
+          meta.completedAt ??
+          meta.savedAt)
+        : new Date().toISOString();
     await persist({
       state: "uploaded",
       keptAfterUpload: kept,
-      keptAfterUploadAt: new Date().toISOString(),
+      keptAfterUploadAt,
     });
     return { recordingId: serverId, status: "ready", kept };
   };
@@ -402,7 +410,7 @@ export async function uploadLocalRecording(
     if (previous.found && previous.status === "ready") {
       const proof = verifyServerCopy(previous, local);
       if (proof === "verified" || !options.reuploadMismatched) {
-        return settleReady(previousServerId, proof);
+        return settleReady(previousServerId, proof, true);
       }
     }
     if (previous.found && previous.status === "processing") {
@@ -456,6 +464,8 @@ export async function uploadLocalRecording(
     await persist({
       state: "recorded-local",
       lastError: failure?.message ?? null,
+      keptAfterUpload: meta.keptAfterUpload ?? null,
+      keptAfterUploadAt: meta.keptAfterUploadAt ?? null,
     });
     const failedAbortUrl = (error as { abortUrl?: string } | null)?.abortUrl;
     if (failure && failedAbortUrl) {
@@ -481,7 +491,7 @@ export async function uploadLocalRecording(
     });
     return { recordingId: serverId, status: "processing" };
   }
-  return settleReady(serverId, verifyServerCopy(uploaded, local)).catch(
+  return settleReady(serverId, verifyServerCopy(uploaded, local), false).catch(
     (error: unknown) => {
       console.warn(
         "[clips] local copy bookkeeping after upload failed:",
