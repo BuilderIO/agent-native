@@ -1305,6 +1305,7 @@ export default {
       hideFilePanel: "Dateibereich ausblenden",
       showFilePanel: "Dateibereich einblenden",
       switchPage: "Seite wechseln",
+      newPage: "Neue Seite",
     },
     responsiveInteract: {
       deviceCustom: "Benutzerdefiniert · {{width}}×{{height}}",

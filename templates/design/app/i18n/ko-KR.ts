@@ -1277,6 +1277,7 @@ export default {
       hideFilePanel: "파일 패널 숨기기",
       showFilePanel: "파일 패널 표시",
       switchPage: "페이지 전환",
+      newPage: "새 페이지",
     },
     responsiveInteract: {
       deviceCustom: "사용자 지정 · {{width}}×{{height}}",

@@ -1214,6 +1214,7 @@ export default {
       hideFilePanel: "Hide file panel",
       showFilePanel: "Show file panel",
       switchPage: "Switch page",
+      newPage: "New page",
     },
     responsiveInteract: {
       deviceCustom: "Custom · {{width}}×{{height}}",

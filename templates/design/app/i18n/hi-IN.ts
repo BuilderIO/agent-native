@@ -1276,6 +1276,7 @@ export default {
       hideFilePanel: "फ़ाइल पैनल छिपाएँ",
       showFilePanel: "फ़ाइल पैनल दिखाएँ",
       switchPage: "पेज बदलें",
+      newPage: "नया पेज",
     },
     responsiveInteract: {
       deviceCustom: "कस्टम · {{width}}×{{height}}",

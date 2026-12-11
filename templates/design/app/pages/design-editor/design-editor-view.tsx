@@ -93,7 +93,6 @@ import { shouldRenderDesignShareControl } from "./mcp-widget-write-capabilities"
 import {
   hasMinimalInspectorSelection,
   isRightInspectorVisible,
-  rightInspectorCanvasInset,
 } from "./minimal-inspector";
 import { mergePresenceUsers, viewingScreenNames } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
@@ -991,9 +990,6 @@ export function useDesignEditorView(editor: {
     selectedLayerIds,
     selectedScreenGeometry,
   });
-  // Below md the docked inspector panel is display:none and the Sheet below
-  // carries it, so the panel must neither inset the canvas nor displace the
-  // toolbar. Minimal UI floats the panel at every width instead.
   const rightSidebarVisible = isRightInspectorVisible({
     hostOwnsChrome,
     isMobileViewport,
@@ -1003,11 +999,7 @@ export function useDesignEditorView(editor: {
     minimalUi,
     minimalInspectorHasSelection,
   });
-  const dockedInspectorInset = rightInspectorCanvasInset({
-    visible: rightSidebarVisible,
-    width: rightSidebarWidth,
-    minimalUi,
-  });
+  const dockedInspectorInset = rightSidebarVisible ? rightSidebarWidth : 0;
   const chromeInsetLeft = leftSidebarVisible ? leftContentWidth : 0;
   const toolHintTool = resolveDesignToolHintTool({
     activeTool,
@@ -1620,8 +1612,7 @@ export function useDesignEditorView(editor: {
           minimalPageSwitcher: minimalUi
             ? renderMinimalPageSwitcher({
                 editorCore,
-                editorModes,
-                editorLayerModels,
+                editorGenerationAndAccess,
               })
             : null,
           rightSidebarActions,

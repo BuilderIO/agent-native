@@ -1304,6 +1304,7 @@ export default {
       hideFilePanel: "Masquer le panneau des fichiers",
       showFilePanel: "Afficher le panneau des fichiers",
       switchPage: "Changer de page",
+      newPage: "Nouvelle page",
     },
     responsiveInteract: {
       deviceCustom: "Personnalisé · {{width}}×{{height}}",

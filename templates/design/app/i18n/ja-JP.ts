@@ -1292,6 +1292,7 @@ export default {
       hideFilePanel: "ファイルパネルを非表示",
       showFilePanel: "ファイルパネルを表示",
       switchPage: "ページを切り替え",
+      newPage: "新規ページ",
     },
     responsiveInteract: {
       deviceCustom: "カスタム · {{width}}×{{height}}",
