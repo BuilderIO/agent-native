@@ -2811,8 +2811,22 @@ async function getLegacyCookieSessionSafely(
   try {
     return await getLegacyCookieSession(event);
   } catch (error) {
-    console.error("[auth] legacy cookie session resolution error:", error);
-    markSessionResolutionUnavailable(event, "legacy-cookie", error);
+    let failure = error;
+    const delay = sessionReadRetryDelayMs(error);
+    if (delay !== null) {
+      console.warn(
+        `[auth] legacy session read hit a database failure, retrying in ${delay}ms:`,
+        error instanceof Error ? error.name : "unknown",
+      );
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      try {
+        return await getLegacyCookieSession(event);
+      } catch (retryError) {
+        failure = retryError;
+      }
+    }
+    console.error("[auth] legacy cookie session resolution error:", failure);
+    markSessionResolutionUnavailable(event, "legacy-cookie", failure);
     return null;
   }
 }
