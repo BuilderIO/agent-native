@@ -40,6 +40,7 @@ const tauri = vi.hoisted(() => {
 const clipboard = vi.hoisted(() => ({ writeText: vi.fn() }));
 const vocabulary = vi.hoisted(() => ({
   dismiss: vi.fn(),
+  hasPending: vi.fn(() => false),
   settled: new Set<() => void>(),
 }));
 
@@ -55,7 +56,7 @@ vi.mock("./personal-vocabulary", () => ({
   currentVocabulary: vi.fn(() => ({ status: "unloaded" })),
   loadVocabulary: vi.fn(async () => ({ status: "unloaded" })),
   recordPasteForLearn: vi.fn(),
-  hasPendingVocabularySuggestion: vi.fn(() => false),
+  hasPendingVocabularySuggestion: vocabulary.hasPending,
   dismissVocabularySuggestion: vocabulary.dismiss,
   onVocabularySuggestionSettled: (listener: () => void) => {
     vocabulary.settled.add(listener);
@@ -298,6 +299,7 @@ describe("desktop voice dictation runs", () => {
     tauri.transcripts.error.clear();
     tauri.transcripts.level.clear();
     vocabulary.dismiss.mockClear();
+    vocabulary.hasPending.mockReset().mockReturnValue(false);
     vocabulary.settled.clear();
     clipboard.writeText.mockReset().mockResolvedValue(undefined);
     FakeRecorder.instances = [];
@@ -1366,6 +1368,18 @@ describe("desktop voice dictation runs", () => {
         );
       },
     );
+
+    it("leaves a learned-word prompt up through a stray tap", async () => {
+      vocabulary.hasPending.mockReturnValue(true);
+      const runId = await startRun("native", { held: false });
+      await vi.advanceTimersByTimeAsync(299);
+      await dispatch("voice:shortcut-stop", { source: "fn", heldMs: 299 });
+      await vi.advanceTimersByTimeAsync(10_000);
+      await settle();
+
+      expect(runStates(runId)).toContain("idle");
+      expect(tauri.invoke).not.toHaveBeenCalledWith("hide_flow_bar");
+    });
 
     it.each(onDeviceKinds)(
       "leaves no trace of a %s tap shorter than 300 ms",

@@ -899,6 +899,7 @@ export function installDesktopVoiceDictation(
     dropQuietRun(runId);
     if (!lifecycle.finish(runId, "cancelled")) return;
     setFlowState("idle", undefined, { runId });
+    if (hasPendingVocabularySuggestion()) return;
     invoke("hide_flow_bar").catch(() => {});
   };
 

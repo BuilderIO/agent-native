@@ -193,6 +193,7 @@ export const VOCAB_SAVE_RESULT_MS = { saved: 1_500, failed: 4_000 } as const;
 let pendingSuggestion: VocabularySuggestion | null = null;
 let shownSaveId: number | null = null;
 let nextSuggestionId = 0;
+let suggestionEpoch = 0;
 let answerListener: Promise<boolean> | null = null;
 const settledListeners = new Set<() => void>();
 
@@ -212,6 +213,8 @@ function settleSuggestion(): void {
 }
 
 export function dismissVocabularySuggestion(): void {
+  activeMonitorId += 1;
+  suggestionEpoch += 1;
   pendingSuggestion = null;
   shownSaveId = null;
 }
@@ -221,6 +224,11 @@ async function saveVocabularyTerm(
   replacement: string,
 ): Promise<boolean> {
   if (!serverUrl) return false;
+  const controller = new AbortController();
+  const timer = window.setTimeout(
+    () => controller.abort(),
+    VOCAB_SAVE_TIMEOUT_MS,
+  );
   try {
     const res = await fetch(
       `${serverUrl}/_agent-native/actions/add-vocabulary-term`,
@@ -229,7 +237,7 @@ async function saveVocabularyTerm(
         credentials: "include",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ term, replacement, confidence: 0.7 }),
-        signal: AbortSignal.timeout(VOCAB_SAVE_TIMEOUT_MS),
+        signal: controller.signal,
       },
     );
     if (!res.ok) {
@@ -241,6 +249,8 @@ async function saveVocabularyTerm(
   } catch (err) {
     console.error("[personal-vocabulary] save failed:", err);
     return false;
+  } finally {
+    window.clearTimeout(timer);
   }
 }
 
@@ -249,7 +259,10 @@ export async function answerVocabularySuggestion(
   accept: boolean,
 ): Promise<void> {
   const suggestion = pendingSuggestion;
-  if (suggestion?.id !== id) {
+  if (
+    suggestion?.id !== id ||
+    Date.now() > suggestion.expiresAt + VOCAB_SUGGESTION_ANSWER_GRACE_MS
+  ) {
     if (accept) {
       void emit(VOCAB_SUGGESTION_SAVED_EVENT, { id, saved: false }).catch(
         () => {},
@@ -280,7 +293,7 @@ export async function answerVocabularySuggestion(
 }
 
 function ensureAnswerListener(): Promise<boolean> {
-  answerListener ??= Promise.all([
+  answerListener ??= Promise.allSettled([
     listen<{ id?: unknown; accept?: unknown } | undefined>(
       VOCAB_SUGGESTION_ANSWER_EVENT,
       (event) => {
@@ -295,14 +308,19 @@ function ensureAnswerListener(): Promise<boolean> {
         void emit(VOCAB_SUGGESTION_EVENT, pendingSuggestion).catch(() => {});
       }
     }),
-  ]).then(
-    () => true,
-    (err: unknown) => {
-      answerListener = null;
-      console.warn("[personal-vocabulary] suggestion listeners failed:", err);
-      return false;
-    },
-  );
+  ]).then((results) => {
+    const failure = results.find((result) => result.status === "rejected");
+    if (!failure) return true;
+    for (const result of results) {
+      if (result.status === "fulfilled") result.value();
+    }
+    answerListener = null;
+    console.warn(
+      "[personal-vocabulary] suggestion listeners failed:",
+      failure.reason,
+    );
+    return false;
+  });
   return answerListener;
 }
 
@@ -310,7 +328,9 @@ export async function proposeVocabularySuggestion(
   term: string,
   replacement: string,
 ): Promise<VocabularySuggestion | null> {
+  const epoch = suggestionEpoch;
   if (!(await ensureAnswerListener())) return null;
+  if (epoch !== suggestionEpoch) return null;
   const suggestion = {
     id: ++nextSuggestionId,
     term,

@@ -39,6 +39,45 @@ const flush = async () => {
   for (let i = 0; i < 20; i++) await Promise.resolve();
 };
 
+function eventBus({ deferListeners }: { deferListeners: boolean }) {
+  const bus = new Map<string, Set<Handler>>();
+  const registrations: Array<() => void> = [];
+  events.listen.mockImplementation(
+    (name, handler) =>
+      new Promise((resolve) => {
+        const register = () => {
+          const handlers = bus.get(name) ?? new Set<Handler>();
+          handlers.add(handler);
+          bus.set(name, handlers);
+          resolve(() => handlers.delete(handler));
+        };
+        if (deferListeners) registrations.push(register);
+        else register();
+      }),
+  );
+  events.emit.mockImplementation(async (name, payload) => {
+    for (const handler of bus.get(name) ?? []) handler({ payload });
+  });
+  const shown: unknown[] = [];
+  return {
+    shown,
+    registerMainListeners: () => {
+      for (const register of registrations) register();
+    },
+    flowBarReady: async () => {
+      bus.set(
+        "voice:vocab-suggestion",
+        new Set<Handler>([
+          (event) => {
+            shown.push(event.payload);
+          },
+        ]),
+      );
+      await events.emit("voice:vocab-suggestion-ready");
+    },
+  };
+}
+
 async function suggest(vocabulary: {
   recordPasteForLearn: (text: string) => void;
 }) {
@@ -244,42 +283,123 @@ describe("personal vocabulary", () => {
 
   it("shows a suggestion to a flow bar that got ready before Clips listened", async () => {
     deferredLists();
-    const bus = new Map<string, Set<Handler>>();
-    const registrations: Array<() => void> = [];
-    events.listen.mockImplementation(
-      (name, handler) =>
-        new Promise((resolve) => {
-          registrations.push(() => {
-            const handlers = bus.get(name) ?? new Set<Handler>();
-            handlers.add(handler);
-            bus.set(name, handlers);
-            resolve(() => handlers.delete(handler));
-          });
-        }),
-    );
-    events.emit.mockImplementation(async (name, payload) => {
-      for (const handler of bus.get(name) ?? []) handler({ payload });
-    });
+    const bus = eventBus({ deferListeners: true });
     tauri.invoke.mockResolvedValue("run kubectl now");
     const vocabulary = await client();
 
     vocabulary.recordPasteForLearn("run kublectl now");
     await vi.advanceTimersByTimeAsync(400);
     await flush();
-    const shown: unknown[] = [];
-    bus.set(
-      "voice:vocab-suggestion",
-      new Set<Handler>([
-        (event) => {
-          shown.push(event.payload);
-        },
-      ]),
-    );
-    await events.emit("voice:vocab-suggestion-ready");
-    for (const register of registrations) register();
+    await bus.flowBarReady();
+    bus.registerMainListeners();
     await flush();
 
-    expect(shown).toMatchObject([{ term: "kublectl", replacement: "kubectl" }]);
+    expect(bus.shown).toMatchObject([
+      { term: "kublectl", replacement: "kubectl" },
+    ]);
+  });
+
+  it("sends a waiting suggestion again to a flow bar that got ready late", async () => {
+    deferredLists();
+    const bus = eventBus({ deferListeners: false });
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    vocabulary.recordPasteForLearn("run kublectl now");
+    await vi.advanceTimersByTimeAsync(400);
+    await flush();
+    expect(bus.shown).toEqual([]);
+    await bus.flowBarReady();
+
+    expect(bus.shown).toMatchObject([
+      { term: "kublectl", replacement: "kubectl" },
+    ]);
+  });
+
+  it("asks nothing when its listeners only partly start, and retries cleanly", async () => {
+    deferredLists();
+    const stopAnswer = vi.fn();
+    events.listen
+      .mockResolvedValueOnce(stopAnswer)
+      .mockRejectedValueOnce(new Error("listen failed"));
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    expect(
+      await vocabulary.proposeVocabularySuggestion("kublectl", "kubectl"),
+    ).toBeNull();
+    expect(stopAnswer).toHaveBeenCalledTimes(1);
+    expect(proposed()).toEqual([]);
+
+    await suggest(vocabulary);
+    expect(events.listen).toHaveBeenCalledTimes(4);
+  });
+
+  it("ignores an Add that arrives after the grace period, even if its timer is late", async () => {
+    const { learnCalls } = deferredLists();
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    const suggestion = await suggest(vocabulary);
+    vi.setSystemTime(
+      suggestion.expiresAt + vocabulary.VOCAB_SUGGESTION_ANSWER_GRACE_MS + 1,
+    );
+    await vocabulary.answerVocabularySuggestion(suggestion.id, true);
+
+    expect(learnCalls()).toHaveLength(0);
+  });
+
+  it("stops watching an earlier paste once a new dictation records", async () => {
+    deferredLists();
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    vocabulary.recordPasteForLearn("run kublectl now");
+    vocabulary.dismissVocabularySuggestion();
+    await vi.advanceTimersByTimeAsync(1_000);
+    await flush();
+    expect(proposed()).toEqual([]);
+
+    const bus = eventBus({ deferListeners: true });
+    vocabulary.recordPasteForLearn("run kublectl now");
+    await vi.advanceTimersByTimeAsync(400);
+    await flush();
+    vocabulary.dismissVocabularySuggestion();
+    bus.registerMainListeners();
+    await flush();
+    expect(events.emit).not.toHaveBeenCalledWith(
+      "voice:vocab-suggestion",
+      expect.anything(),
+    );
+    expect(vocabulary.hasPendingVocabularySuggestion()).toBe(false);
+  });
+
+  it("reports a save that never answers as failed once it times out", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL, init?: RequestInit) =>
+        String(input).includes("add-vocabulary-term")
+          ? new Promise<Response>((_resolve, reject) => {
+              init?.signal?.addEventListener("abort", () =>
+                reject(new Error("aborted")),
+              );
+            })
+          : Promise.resolve(listResponse([])),
+      ),
+    );
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    tauri.invoke.mockResolvedValue("run kubectl now");
+    const vocabulary = await client();
+
+    const suggestion = await suggest(vocabulary);
+    const answered = vocabulary.answerVocabularySuggestion(suggestion.id, true);
+    await vi.advanceTimersByTimeAsync(vocabulary.VOCAB_SAVE_TIMEOUT_MS);
+    await answered;
+
+    expect(events.emit).toHaveBeenCalledWith("voice:vocab-suggestion-saved", {
+      id: suggestion.id,
+      saved: false,
+    });
   });
 
   it("keeps the bar up through an accepted save and its result", async () => {
