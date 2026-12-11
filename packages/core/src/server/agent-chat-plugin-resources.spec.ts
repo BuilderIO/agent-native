@@ -3176,9 +3176,11 @@ describe("loadResourcesForPrompt", () => {
     expect(mocks.resourcePut).not.toHaveBeenCalled();
     expect(mocks.discoverAgents).toHaveBeenCalledWith("analytics", {
       includePersonalAgents: true,
+      onPhase: expect.any(Function),
     });
     expect(mocks.discoverAgents).toHaveBeenCalledWith("mail", {
       includePersonalAgents: true,
+      onPhase: expect.any(Function),
     });
 
     expect(mocks.resourceGetByPath).toHaveBeenCalledWith(

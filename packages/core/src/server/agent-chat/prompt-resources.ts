@@ -1348,6 +1348,8 @@ async function withinPromptBudget<T>(
 
 interface PromptAppDiscovery {
   promise: Promise<DiscoveredAgentsWithDirectoryStatus>;
+  startedAt: number;
+  phases: Array<{ phase: string; at: number }>;
   settled?:
     | { status: "completed"; value: DiscoveredAgentsWithDirectoryStatus }
     | { status: "failed"; error: unknown };
@@ -1403,9 +1405,14 @@ export function startPromptAppDiscovery(
   );
   const existing = discoveries?.get(key);
   if (existing) return existing;
+  const startedAt = Date.now();
+  const phases: PromptAppDiscovery["phases"] = [];
   const discovery: PromptAppDiscovery = {
+    startedAt,
+    phases,
     promise: discoverAgentContextAgentsWithDirectoryStatus(selfAppId, {
       includePersonalAgents,
+      onPhase: (phase) => phases.push({ phase, at: Date.now() }),
     }),
   };
   discovery.promise.then(
@@ -1445,10 +1452,28 @@ async function readPromptAppDiscovery(input: {
     : { status: "expired" as const };
   if (read.status === "expired" && discovery) {
     console.warn(
-      `[agent] Workspace app discovery was still running at the ${input.reader} deadline; continuing without the app list.`,
+      `[agent] Workspace app discovery was still running at the ${input.reader} deadline; continuing without the app list. ${describeDiscoveryPhases(discovery, Date.now())}`,
+    );
+    void discovery.promise.then(
+      () =>
+        console.warn(
+          `[agent] Workspace app discovery finished after the ${input.reader} deadline. ${describeDiscoveryPhases(discovery, Date.now())}`,
+        ),
+      () => {},
     );
   }
   return read;
+}
+
+function describeDiscoveryPhases(
+  discovery: PromptAppDiscovery,
+  now: number,
+): string {
+  const steps = discovery.phases.map((entry, index) => {
+    const end = discovery.phases[index + 1]?.at ?? now;
+    return `${entry.phase}=${end - entry.at}ms`;
+  });
+  return `elapsed=${now - discovery.startedAt}ms ${steps.join(" ")}`;
 }
 
 async function loadSelectedMemoryBodies(input: {

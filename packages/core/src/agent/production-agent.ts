@@ -101,6 +101,7 @@ import {
 } from "../credentials/index.js";
 import { getDbExec, isTransientDatabaseError } from "../db/client.js";
 import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
+import { readDatabaseRequestTelemetry } from "../db/request-telemetry.js";
 import { extensionIdFromPathname } from "../extensions/path.js";
 import {
   describeAttachmentBytesVerdict,
@@ -15164,8 +15165,15 @@ export function createProductionAgentHandler(
       : undefined;
     const setupT0 = Date.now();
     const setupMarks: Record<string, number> = {};
+    const setupDb: string[] = [];
     const setupMark = (k: string) => {
       setupMarks[k] = Date.now() - setupT0;
+      const db = readDatabaseRequestTelemetry();
+      if (db) {
+        setupDb.push(
+          `${k}=q${db.queryCount}/${Math.round(db.operationWallMs)}ms`,
+        );
+      }
     };
     if (getMethod(event) !== "POST") {
       setResponseStatus(event, 405);
@@ -16630,6 +16638,7 @@ export function createProductionAgentHandler(
       isBackgroundWorker,
       mode: requestMode,
     });
+    setupMark("prepareReq");
     let jevPromptCandidates: JevPromptContextCandidate[] = [];
     let jevFallbackCandidateIds: string[] = [];
     const preparedReferenceStatus = readReportedContextStatus(preparedRequest);
@@ -16778,6 +16787,7 @@ export function createProductionAgentHandler(
                 : {}),
               availableActionNames: Object.keys(availableRequestActions),
             });
+      setupMark("actionSurface");
       const normalizedSurface = normalizeAgentActionSurfaceResolution(surface);
       shouldFilterInitialRequestTools =
         normalizedSurface.mode === "default" || !normalizedSurface.actionScope;
@@ -16952,6 +16962,7 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    setupMark("engine");
     if (isAnStudioChatEngine(engine) && ownerEmail) {
       await getAnStudioChatHooks()?.assertWithinLimits({
         email: ownerEmail,
@@ -16994,6 +17005,7 @@ export function createProductionAgentHandler(
     if (engine.name === "builder") {
       await ensureBuilderModelKnown(modelSelection.model);
     }
+    setupMark("model");
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -18990,6 +19002,7 @@ export function createProductionAgentHandler(
         .map(([k, v]) => `${k}=${v}`)
         .join(" ") +
       ` total=${Date.now() - setupT0}` +
+      (setupDb.length > 0 ? ` db[${setupDb.join(" ")}]` : "") +
       (backgroundRuntimeDetail ? ` ${backgroundRuntimeDetail}` : "") +
       firstRequestPayloadDetail;
     // Only slow setups are logged: the reported delay is seconds, and the

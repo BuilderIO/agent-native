@@ -1044,6 +1044,7 @@ describe("resource skill reference selection and bounded refill", () => {
         mocks.discoverAgentsWithDirectoryStatus,
       ).toHaveBeenCalledExactlyOnceWith("chat", {
         includePersonalAgents: false,
+        onPhase: expect.any(Function),
       });
       expect(prompt).toContain(
         fails
