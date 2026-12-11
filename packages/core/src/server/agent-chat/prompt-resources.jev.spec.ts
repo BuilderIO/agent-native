@@ -76,6 +76,15 @@ vi.mock("../../resources/store.js", () => ({
   isWorkspaceResourceOwner: (owner: string) =>
     owner === "__workspace__" || owner.startsWith("__workspace__:"),
   resourceGet: (...args: unknown[]) => mocks.resourceGet(...args),
+  resourceGetMany: (ids: string[], options?: unknown) =>
+    Promise.all(ids.map((id) => mocks.resourceGet(id, options))),
+  resourceGetManySettled: (ids: string[], options?: unknown) =>
+    Promise.allSettled(ids.map((id) => mocks.resourceGet(id, options))),
+  withResourceReadSnapshot: (
+    _owners: unknown,
+    _paths: unknown,
+    read: () => Promise<unknown>,
+  ) => read(),
   resourceGetByPath: (...args: unknown[]) => mocks.resourceGetByPath(...args),
   resourceList: (...args: unknown[]) => mocks.resourceList(...args),
   resourceListAccessible: (...args: unknown[]) =>
@@ -1035,6 +1044,7 @@ describe("resource skill reference selection and bounded refill", () => {
         mocks.discoverAgentsWithDirectoryStatus,
       ).toHaveBeenCalledExactlyOnceWith("chat", {
         includePersonalAgents: false,
+        onPhase: expect.any(Function),
       });
       expect(prompt).toContain(
         fails
