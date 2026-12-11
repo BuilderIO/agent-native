@@ -59,7 +59,7 @@ export default defineAction({
     // Notion can take a while; a person may have set Can view meanwhile.
     await assertAgentsMayCommentOnPageId(documentId, ctx);
     let pulled = 0;
-    await prepareDocumentComments(documentId);
+    await prepareDocumentComments();
     const addPulled = async (comment: NewDocumentComment) => {
       if (!(await db.transaction((tx) => addDocumentComment(tx, comment))))
         fail("A comment from Notion could not be saved", { statusCode: 409 });

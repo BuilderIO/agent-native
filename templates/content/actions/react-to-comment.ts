@@ -49,7 +49,7 @@ export default defineAction({
       });
 
     const db = getDb();
-    await prepareDocumentComments(args.documentId);
+    await prepareDocumentComments();
     await db.transaction(async (tx) => {
       const comment = firstRow(
         await readDocumentCommentRows(

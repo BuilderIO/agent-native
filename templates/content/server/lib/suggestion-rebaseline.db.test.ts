@@ -321,9 +321,7 @@ describe("rebaselinePageForCanonicalBody", () => {
       previousText,
       "__bold words__ here",
     );
-    const { copyDocumentComments } =
-      await import("./document-comment-mirror.js");
-    const { commentCopyDifferences } =
+    const { copyDocumentComments, storedComment } =
       await import("./document-comment-mirror.test-fixture.js");
     await copyDocumentComments(documentId);
     const report = await convert(documentId, previousText);
@@ -331,13 +329,8 @@ describe("rebaselinePageForCanonicalBody", () => {
       status: "rebaselined",
       comments: [{ id: commentId, outcome: "rebased" }],
     });
-    expect(await commentCopyDifferences(documentId)).toEqual([]);
-    const [comment] = await getDb()
-      .select()
-      .from(schema.documentComments)
-      .where(
-        (await import("drizzle-orm")).eq(schema.documentComments.id, commentId),
-      );
+    // oracle-change: Content no longer keeps a copy in its old table to compare with the kit.
+    const comment = await storedComment(commentId);
     expect(comment).toMatchObject({
       quotedText: "bold words here",
       anchorPrefix: "Keep ",
@@ -410,12 +403,9 @@ describe("rebaselinePageForCanonicalBody", () => {
       "cat sat",
       "notes",
     );
-    const { eq } = await import("drizzle-orm");
-    const comment = () =>
-      getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, commentId));
+    const { storedComment } =
+      await import("./document-comment-mirror.test-fixture.js");
+    const comment = () => storedComment(commentId);
     const before = await comment();
     expect(await convert(documentId, previousText)).toEqual({
       status: "rebaselined",

@@ -134,7 +134,7 @@ export default defineAction({
       refusePendingAiSuggestion();
     }
 
-    await prepareDocumentComments(documentId);
+    await prepareDocumentComments();
     const deletedIds = await db.transaction(async (tx) => {
       if (deletesThread) {
         // Locked as add-comment locks it for a reply, so no reply lands in

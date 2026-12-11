@@ -117,27 +117,6 @@ export async function followCommentAnchors(
       isDeepStrictEqual(heldQuotes.get(id), from),
     );
     if (!unchanged.length) return [];
-    const moved = sql.join(
-      unchanged.map(
-        ({ id, to }) =>
-          sql`(${id}, ${to.prefix}, ${to.suffix}, CAST(${to.startOffset} AS integer))`,
-      ),
-      sql`, `,
-    );
-    await db
-      .update(schema.documentComments)
-      .set({
-        anchorPrefix: sql`moved.prefix`,
-        anchorSuffix: sql`moved.suffix`,
-        anchorStartOffset: sql`moved.start_offset`,
-      })
-      .from(sql`(VALUES ${moved}) AS moved(id, prefix, suffix, start_offset)`)
-      .where(
-        and(
-          eq(schema.documentComments.documentId, input.documentId),
-          sql`${schema.documentComments.id} = moved.id`,
-        ),
-      );
     await moveMirroredDocumentCommentQuotes(tx, input.documentId, unchanged);
     return unchanged.map(({ id }) => id);
   });

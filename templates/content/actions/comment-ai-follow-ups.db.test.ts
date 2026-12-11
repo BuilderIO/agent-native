@@ -77,7 +77,9 @@ beforeAll(async () => {
 beforeEach(async () => {
   await getDb().delete(schema.commentAiAttempts);
   await getDb().delete(schema.commentAiRequests);
-  await getDb().delete(schema.documentComments);
+  const { clearComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await clearComments();
   await getDb().delete(schema.documents);
 
   const now = new Date().toISOString();
@@ -231,10 +233,11 @@ describe("comment AI follow-ups and Retry", () => {
       new Set([first.agentThreadId, second.agentThreadId, third.agentThreadId])
         .size,
     ).toBe(3);
-    const replies = await getDb()
-      .select({ content: schema.documentComments.content })
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.parentId, ROOT_A));
+    const { storedComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    const replies = await storedComments(
+      (comment) => comment.parentId === ROOT_A,
+    );
     expect(replies.map((reply) => reply.content).sort()).toEqual([
       "First answer",
       "Second answer",

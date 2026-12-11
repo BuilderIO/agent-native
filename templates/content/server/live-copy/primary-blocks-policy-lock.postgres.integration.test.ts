@@ -1827,14 +1827,9 @@ describe.skipIf(!POSTGRES_URL)(
               },
               { caller: "mcp", userEmail: OWNER },
             );
-            expect(
-              firstRow(
-                await db
-                  .select()
-                  .from(schema.documentComments)
-                  .where(eq(schema.documentComments.id, created.id)),
-              ),
-            ).toMatchObject({
+            const { storedComment } =
+              await import("../lib/document-comment-mirror.test-fixture.js");
+            expect(await storedComment(created.id)).toMatchObject({
               id: created.id,
               threadId: created.id,
               blockId: videoId,
@@ -2114,12 +2109,9 @@ describe.skipIf(!POSTGRES_URL)(
               .where(eq(schema.documentBlockFields.documentId, row.id)),
           );
           expect(storedField?.revision).toBe(nextAlias.revision);
-          const anchor = firstRow(
-            await db
-              .select()
-              .from(schema.documentComments)
-              .where(eq(schema.documentComments.id, commentId)),
-          );
+          const { storedComment } =
+            await import("../lib/document-comment-mirror.test-fixture.js");
+          const anchor = await storedComment(commentId);
           if (!anchor) throw new Error("Anchored comment disappeared.");
           expect(
             commentAnchorHoldsOn(

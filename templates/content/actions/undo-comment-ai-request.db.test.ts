@@ -87,11 +87,9 @@ async function pageContent() {
 }
 
 async function threadResolved() {
-  const [root] = await getDb()
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, ROOT));
-  return root.resolved;
+  const { storedComment } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  return (await storedComment(ROOT))?.resolved;
 }
 
 beforeAll(async () => {
@@ -112,7 +110,9 @@ beforeAll(async () => {
 beforeEach(async () => {
   await getDb().delete(schema.commentAiAttempts);
   await getDb().delete(schema.commentAiRequests);
-  await getDb().delete(schema.documentComments);
+  const { clearComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await clearComments();
   await getDb().delete(schema.documentEditReceipts);
   await getDb().delete(schema.documentBodyIntents);
   await getDb().delete(schema.documents);

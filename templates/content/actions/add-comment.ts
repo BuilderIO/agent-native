@@ -357,7 +357,7 @@ export async function addCommentWithGuard(
   const db = getDb();
   const email = getRequestUserEmail();
   if (!email) throw new Error("no authenticated user");
-  await prepareDocumentComments(documentId);
+  await prepareDocumentComments();
   const id =
     args.clientOperationId ??
     (args.idempotencyKey

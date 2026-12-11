@@ -78,11 +78,11 @@ function remove(userEmail: string, id: string) {
 }
 
 async function commentIds(threadId: string) {
-  const rows = await dbModule
-    .getDb()
-    .select({ id: dbModule.schema.documentComments.id })
-    .from(dbModule.schema.documentComments)
-    .where(eq(dbModule.schema.documentComments.threadId, threadId));
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  const rows = await fixture.storedComments(
+    (comment) => comment.threadId === threadId,
+  );
   return rows.map(({ id }) => id).sort();
 }
 
@@ -111,12 +111,9 @@ it("deletes a thread its author alone wrote in, with replies and reactions", asy
 
   expect(result.deletedIds.sort()).toEqual([root.id, reply.id].sort());
   expect(await commentIds(root.id)).toEqual([]);
-  const reactions = await dbModule
-    .getDb()
-    .select()
-    .from(dbModule.schema.documentCommentReactions)
-    .where(eq(dbModule.schema.documentCommentReactions.commentId, reply.id));
-  expect(reactions).toEqual([]);
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  expect(await fixture.storedReactions(reply.id)).toEqual([]);
 });
 
 it("leaves a thread someone else replied in to an editor", async () => {
@@ -165,11 +162,11 @@ it("refuses a thread the AI is working on", async () => {
 it("knows an author whose email changed case", async () => {
   const root = await comment(commenter, "Thread");
   const mine = await comment(commenter, "My reply", root.id);
-  await dbModule
-    .getDb()
-    .update(dbModule.schema.documentComments)
-    .set({ authorEmail: commenter.toUpperCase() })
-    .where(eq(dbModule.schema.documentComments.id, mine.id));
+  const { changeDocumentComment } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await changeDocumentComment(mine.id, {
+    authorEmail: commenter.toUpperCase(),
+  });
 
   const result = await remove(commenter, mine.id);
 

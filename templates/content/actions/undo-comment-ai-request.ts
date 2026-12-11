@@ -105,7 +105,7 @@ export default defineAction({
     }
 
     const now = new Date().toISOString();
-    await prepareDocumentComments(request.documentId);
+    await prepareDocumentComments();
     await getDb().transaction(async (tx) => {
       const thread = await readDocumentCommentRows(
         tx,

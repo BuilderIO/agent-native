@@ -853,7 +853,7 @@ export async function unlinkDocumentFromNotion(
       ),
     );
 
-  await prepareDocumentComments(documentId);
+  await prepareDocumentComments();
   await db.transaction(async (tx) => {
     const pulled = (
       await readDocumentCommentRows(tx, { documentId, pageOwner: owner })

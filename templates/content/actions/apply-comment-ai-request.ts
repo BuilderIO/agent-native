@@ -166,7 +166,7 @@ export default defineAction({
 
       const now = new Date().toISOString();
       let webhookEvents = 0;
-      await prepareDocumentComments(request.documentId);
+      await prepareDocumentComments();
       await getDb().transaction(async (tx) => {
         const comments = await readDocumentCommentRows(
           tx,
