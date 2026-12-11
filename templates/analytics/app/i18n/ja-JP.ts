@@ -2318,7 +2318,8 @@ export default {
     dbtMcpAvailable: "エージェントで利用可能",
     dbtMcpUnavailable: "利用不可",
     dbtMcpNeedsConnection: "正常に動作する Semantic Layer 接続が必要です。",
-    dbtMcpUnsupportedHost: "Semantic Layer の URL が dbt Cloud のアカウントホストを示していません。",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer の URL が dbt Cloud のアカウントホストを示していません。",
     dbtEnvironmentId: "環境 ID",
     dbtEnvironmentPlaceholder: "例: 123456",
     dbtSemanticLayerUrl: "Semantic Layer のベース URL",

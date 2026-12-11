@@ -2258,7 +2258,8 @@ export default {
     dbtMcpAvailable: "متاح للوكيل",
     dbtMcpUnavailable: "غير متاح",
     dbtMcpNeedsConnection: "يتطلب اتصالًا عاملًا بـ Semantic Layer.",
-    dbtMcpUnsupportedHost: "لا يحدد عنوان URL الخاص بـ Semantic Layer مضيف حساب dbt Cloud.",
+    dbtMcpUnsupportedHost:
+      "لا يحدد عنوان URL الخاص بـ Semantic Layer مضيف حساب dbt Cloud.",
     dbtEnvironmentId: "معرّف البيئة",
     dbtEnvironmentPlaceholder: "مثال: 123456",
     dbtSemanticLayerUrl: "عنوان URL الأساسي لـ Semantic Layer",

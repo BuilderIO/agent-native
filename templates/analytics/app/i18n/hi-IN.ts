@@ -2236,7 +2236,8 @@ export default {
     dbtMcpAvailable: "एजेंट के लिए उपलब्ध",
     dbtMcpUnavailable: "उपलब्ध नहीं",
     dbtMcpNeedsConnection: "एक काम करने वाला Semantic Layer कनेक्शन चाहिए।",
-    dbtMcpUnsupportedHost: "Semantic Layer URL किसी dbt Cloud खाता होस्ट का नाम नहीं देता।",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer URL किसी dbt Cloud खाता होस्ट का नाम नहीं देता।",
     dbtEnvironmentId: "एनवायरनमेंट ID",
     dbtEnvironmentPlaceholder: "उदाहरण: 123456",
     dbtSemanticLayerUrl: "Semantic Layer बेस URL",

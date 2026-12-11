@@ -2334,8 +2334,10 @@ export default {
     dbtMcpEndpoint: "Endpoint",
     dbtMcpAvailable: "Disponible para el agente",
     dbtMcpUnavailable: "No disponible",
-    dbtMcpNeedsConnection: "Requiere una conexión de Semantic Layer que funcione.",
-    dbtMcpUnsupportedHost: "La URL de Semantic Layer no indica un host de cuenta de dbt Cloud.",
+    dbtMcpNeedsConnection:
+      "Requiere una conexión de Semantic Layer que funcione.",
+    dbtMcpUnsupportedHost:
+      "La URL de Semantic Layer no indica un host de cuenta de dbt Cloud.",
     dbtEnvironmentId: "ID del entorno",
     dbtEnvironmentPlaceholder: "Ejemplo: 123456",
     dbtSemanticLayerUrl: "URL base de Semantic Layer",
