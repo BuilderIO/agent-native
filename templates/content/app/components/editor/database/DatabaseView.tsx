@@ -399,6 +399,7 @@ import {
   databaseItemCommentAccess,
 } from "./database-cell-comments";
 import {
+  databaseCommentMarkerWidth,
   DatabaseItemCommentsContext,
   DatabaseRowCommentCount,
   type DatabaseItemCommentTarget,
@@ -16700,7 +16701,7 @@ function DatabasePropertyHeader({
           ref={nameTooltip.ref}
           data-database-property-id={property.definition.id}
           className={cn(
-            "group relative flex h-8 min-w-0 items-center px-1 transition-colors",
+            "group relative flex h-8 min-w-0 items-center px-1 transition-colors [@media(any-hover:none)]:ps-1!",
             canReorder && "cursor-grab active:cursor-grabbing",
             isDragging && "opacity-45",
             dropSide && "bg-accent/40",
@@ -16715,7 +16716,7 @@ function DatabasePropertyHeader({
           {canReorder && !readOnlyPresentation && !iconOnly && (
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 start-0 flex w-3 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:static [@media(any-hover:none)]:-ms-1 [@media(any-hover:none)]:w-4 [@media(any-hover:none)]:opacity-100"
+              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:opacity-100 [@media(any-hover:hover)]:absolute [@media(any-hover:hover)]:inset-y-0 [@media(any-hover:hover)]:start-0 [@media(any-hover:hover)]:h-auto [@media(any-hover:hover)]:w-3"
               onPointerDown={onPointerDown}
             >
               <IconGripVertical className="size-3.5" />
@@ -17943,7 +17944,10 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
                   rowDensity,
                   canEdit && itemProperty.editable,
                 ),
-              ),
+              ) -
+                databaseCommentMarkerWidth(
+                  item.comments?.properties[property.definition.id]?.open ?? 0,
+                ),
             )}
           </div>
         );

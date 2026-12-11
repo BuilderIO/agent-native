@@ -46,7 +46,6 @@ function renderCell(
   );
   const cell = container.firstElementChild as HTMLElement;
   return {
-    cell,
     texts: Array.from(cell.children, (child) => child.textContent),
     count: cell.querySelector<HTMLElement>("[title]"),
   };
@@ -61,10 +60,9 @@ afterEach(() => {
 
 describe("table cells with several options", () => {
   it("shows every option when they all fit", () => {
-    const { cell, texts, count } = renderCell(all, { room: allWidth });
+    const { texts, count } = renderCell(all, { room: allWidth });
     expect(texts).toEqual(["Blog", "Newsletter", "Social"]);
     expect(count).toBeNull();
-    expect(cell.dataset.fitWidth).toBeUndefined();
   });
 
   it("shows the options that fit whole, counts the rest and names them", () => {
@@ -94,12 +92,15 @@ describe("table cells with several options", () => {
     expect(count).toBeNull();
   });
 
-  it("fits a column to every option, the counted ones too", () => {
+  it.each([
+    ["some are counted", 60],
+    ["all of them show", allWidth],
+  ])("fits a column to every option when %s", (_, room) => {
     const { container } = renderUi(
       <div>
         <div data-database-row-id="a">
           <div data-table-column="channel">
-            {databaseTableCellDisplayValue(all, undefined, false, 60)}
+            {databaseTableCellDisplayValue(all, undefined, false, room)}
           </div>
         </div>
       </div>,

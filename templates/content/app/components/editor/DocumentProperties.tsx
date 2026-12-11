@@ -685,7 +685,7 @@ function CountedOptionPills({
   return (
     <span
       className="inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1 overflow-hidden"
-      data-fit-width={hidden.length > 0 ? fullWidth : undefined}
+      data-fit-width={fullWidth}
     >
       {options
         .filter((_, index) => shown.includes(index))

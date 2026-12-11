@@ -149,7 +149,7 @@ export function databaseOptionsInRoom(
   }
 
   const shown: number[] = [];
-  let left = room - Math.ceil(measure(`+${optionNames.length}`));
+  let left = room - Math.ceil(measure(`+${optionNames.length - 1}`));
   chips.forEach((chip, index) => {
     const taken = chip + OPTION_CHIP_GAP;
     if (taken > left) return;

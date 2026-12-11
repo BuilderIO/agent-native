@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/tooltip";
 
 import { databaseRowOpenTarget } from "./row-open-target";
+import { measureDatabaseLabel } from "./table-column-widths";
 
 /**
  * What a row's Comments open on: one thread, a new comment on one Property,
@@ -34,6 +35,14 @@ export const DatabaseItemCommentsContext =
 
 export const databaseCommentMarkerClassName =
   "flex h-6 min-w-6 shrink-0 items-center justify-center gap-0.5 rounded px-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring comment-marker";
+
+const COMMENT_MARKER_WIDTH = 24;
+
+export function databaseCommentMarkerWidth(open: number) {
+  if (open === 0) return 0;
+  if (open === 1) return COMMENT_MARKER_WIDTH;
+  return COMMENT_MARKER_WIDTH + Math.ceil(measureDatabaseLabel(`${open}`));
+}
 
 /** The count of a row's open Comment threads, beside its name. */
 export function DatabaseRowCommentCount({
