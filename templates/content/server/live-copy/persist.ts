@@ -158,6 +158,7 @@ const pageColumns = {
   trashedAt: schema.documents.trashedAt,
   agentTextLocked: schema.documents.agentTextLocked,
   sourceMode: schema.documents.sourceMode,
+  sourceWriteMode: schema.documents.sourceWriteMode,
   sourceRootPath: schema.documents.sourceRootPath,
   sourcePath: schema.documents.sourcePath,
 };

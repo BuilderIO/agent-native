@@ -306,6 +306,7 @@ export const contentDatabaseListDocumentSelection = {
   agentTextLocked: schema.documents.agentTextLocked,
   bodyRevision: schema.documents.bodyRevision,
   sourceMode: schema.documents.sourceMode,
+  sourceWriteMode: schema.documents.sourceWriteMode,
   sourceKind: schema.documents.sourceKind,
   sourcePath: schema.documents.sourcePath,
   sourceRootPath: schema.documents.sourceRootPath,

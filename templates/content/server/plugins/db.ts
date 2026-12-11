@@ -2167,6 +2167,10 @@ export const runContentSourceMigrations = runMigrations(
       version: 5,
       sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_updated_at TEXT`,
     },
+    {
+      version: 6,
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
+    },
   ],
   { table: "content_source_migrations" },
 );
