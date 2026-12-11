@@ -43,8 +43,22 @@ export function planSnippetsLab(
   switch (state.source) {
     case "choice":
       return { enable: true, restore: false };
-    case "default":
+    case "default": {
+      const legacyLab = Object.entries(labStates).find(
+        ([key, value]) =>
+          key !== MAIL_SNIPPETS_LAB_KEY &&
+          value !== null &&
+          typeof value === "object" &&
+          "source" in value &&
+          value.source === "legacy",
+      );
+      if (legacyLab) {
+        throw new Error(
+          `lab ${MAIL_SNIPPETS_LAB_KEY} cannot be enabled while lab ${legacyLab[0]} uses a legacy state`,
+        );
+      }
       return { enable: true, restore: null };
+    }
     default:
       throw new Error(
         `lab ${MAIL_SNIPPETS_LAB_KEY} is disabled by source "${String(state.source)}" and cannot be enabled and restored safely`,
