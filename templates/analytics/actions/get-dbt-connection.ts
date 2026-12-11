@@ -1,4 +1,5 @@
 import { defineAction, fail } from "@agent-native/core/action";
+import { dbtCloudHosts } from "@agent-native/core/provider-api";
 import { hasAppSecret } from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
@@ -14,7 +15,6 @@ import {
   DBT_ENVIRONMENT_CONFIG_KEY,
   DBT_PROVIDER_ID,
   DBT_SEMANTIC_LAYER_TOKEN_KEY,
-  dbtCloudHosts,
   dbtConnectionReadiness,
   hasDbtTokenRef,
 } from "../server/lib/dbt-connection.js";

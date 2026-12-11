@@ -21,10 +21,12 @@ const resolveWorkspaceConnectionsForApp = vi.hoisted(() => vi.fn());
 const resolveOAuthAccessToken = vi.hoisted(() => vi.fn());
 const createProviderApiRuntime = vi.hoisted(() => vi.fn());
 const resolveProviderApiBearerToken = vi.hoisted(() => vi.fn());
+const hasAppSecret = vi.hoisted(() => vi.fn());
 
 vi.mock("../workspace-connections/store.js", () => ({
   resolveWorkspaceConnectionsForApp,
 }));
+vi.mock("../secrets/storage.js", () => ({ hasAppSecret }));
 vi.mock("../provider-api/index.js", () => ({
   createProviderApiRuntime,
   resolveProviderApiBearerToken,
@@ -65,6 +67,7 @@ beforeEach(() => {
   resolveWorkspaceConnectionsForApp.mockReset().mockResolvedValue([]);
   resolveOAuthAccessToken.mockReset();
   resolveProviderApiBearerToken.mockReset();
+  hasAppSecret.mockReset().mockResolvedValue(true);
   createProviderApiRuntime
     .mockReset()
     .mockReturnValue({ resolveOAuthAccessToken });
@@ -159,7 +162,11 @@ describe("addWorkspaceConnectionMcpServers", () => {
 
     await addWorkspaceConnectionMcpServers(servers, alice);
 
-    expect(resolveWorkspaceConnectionsForApp).not.toHaveBeenCalled();
+    // oracle-change: dbt is now a built-in provider and reads its own
+    // connections; only HubSpot's read is skipped for its fixed URL.
+    expect(resolveWorkspaceConnectionsForApp).not.toHaveBeenCalledWith(
+      expect.objectContaining({ provider: "hubspot" }),
+    );
     expect(Object.keys(servers)).toEqual(["user_abc_hubspot"]);
   });
 
@@ -195,6 +202,48 @@ describe("addWorkspaceConnectionMcpServers", () => {
     expect(
       server?.type === "http" ? server.configurationError?.message : undefined,
     ).toMatch(/could not be read/);
+  });
+});
+
+describe("built-in dbt provider", () => {
+  it("adds the account's dbt MCP from the organization's dbt connection", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) =>
+        provider === "dbt"
+          ? [
+              {
+                id: "dbt-org",
+                provider: "dbt",
+                status: "connected",
+                ownerEmail: "admin@example.com",
+                config: {
+                  semanticLayerBaseUrl:
+                    "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
+                  semanticLayerEnvironmentId: "166567",
+                },
+                credentialRefs: [{ key: "DBT_SEMANTIC_LAYER_TOKEN" }],
+                explicitGrant: null,
+              },
+            ]
+          : [],
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = Object.values(servers).at(0);
+    expect(server).toMatchObject({
+      type: "http",
+      url: "https://ab123.us1.dbt.com/api/ai/v1/mcp/",
+      headers: { "x-dbt-prod-environment-id": "166567" },
+      workspaceConnection: {
+        provider: "dbt",
+        connectionId: "dbt-org",
+        token: "bearer",
+        endpoint: "https://ab123.us1.dbt.com/api/ai/v1/mcp/",
+      },
+    });
+    expect(server).not.toHaveProperty("headers.Authorization");
   });
 });
 

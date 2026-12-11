@@ -1,8 +1,8 @@
 /**
  * Remote MCP servers that authenticate with a workspace connection the user
  * already has, so one provider sign-in covers both its REST API and its MCP
- * server. Each provider is a registered descriptor: HubSpot is built in, and
- * an app registers the providers whose connections it owns.
+ * server. Each provider is a descriptor: the built-in ones live in
+ * `./providers/`, and an app can register providers whose connections it owns.
  */
 import { getAppConfig } from "../app-config/index.js";
 import type { ProviderApiId } from "../provider-api/index.js";
@@ -11,6 +11,7 @@ import { normalizeMcpUrl } from "../shared/mcp-provider-hosts.js";
 import type { WorkspaceConnectionForApp } from "../workspace-connections/store.js";
 import type { McpHttpServerConfig, McpServerConfig } from "./config.js";
 import type { McpPrincipal } from "./principal.js";
+import { BUILT_IN_WORKSPACE_CONNECTION_MCP_PROVIDERS } from "./providers/index.js";
 import { mergedConfigKey } from "./remote-store.js";
 
 export interface McpWorkspaceConnectionAuth {
@@ -55,25 +56,12 @@ const UNREADABLE_CONNECTION_URL = "https://invalid.invalid";
 const workspaceConnectionMcpProviders = new Map<
   string,
   WorkspaceConnectionMcpProvider
->([
-  [
-    "hubspot",
-    {
-      provider: "hubspot",
-      token: "oauth",
-      // Organization- and app-scoped connections never qualify, even ones the
-      // principal created: they may have been authorized as another provider
-      // user, and a HubSpot MCP call must act as the caller.
-      qualifies: (connection, caller) =>
-        connection.ownerEmail.trim().toLowerCase() === caller &&
-        connection.config.workspaceConnectionScope === "user",
-      url: () => "https://mcp.hubspot.com",
-      fixedUrl: "https://mcp.hubspot.com",
-      description: "hubspot through your hubspot workspace connection",
-      connectionNoun: "personal hubspot",
-    },
-  ],
-]);
+>(
+  BUILT_IN_WORKSPACE_CONNECTION_MCP_PROVIDERS.map((descriptor) => [
+    descriptor.provider,
+    descriptor,
+  ]),
+);
 
 /**
  * Derive an MCP server from a provider's workspace connections. One provider

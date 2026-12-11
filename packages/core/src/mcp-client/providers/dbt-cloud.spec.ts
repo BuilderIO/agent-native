@@ -1,25 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  hasAppSecret: vi.fn(),
-  registerWorkspaceConnectionMcpProvider: vi.fn(),
-}));
+const hasAppSecret = vi.hoisted(() => vi.fn());
 
-vi.mock("@agent-native/core/secrets", () => ({
-  hasAppSecret: mocks.hasAppSecret,
-}));
-vi.mock("@agent-native/core/mcp-client", () => ({
-  registerWorkspaceConnectionMcpProvider:
-    mocks.registerWorkspaceConnectionMcpProvider,
-}));
+vi.mock("../../secrets/storage.js", () => ({ hasAppSecret }));
 
-const { dbtMcpProvider } = await import("./dbt-mcp");
+const { dbtCloudMcpProvider } = await import("./dbt-cloud.js");
 
 function connection(overrides: Record<string, unknown> = {}) {
   return {
     id: "dbt-org",
     provider: "dbt",
-    label: "dbt Cloud",
     status: "connected",
     ownerEmail: "admin@example.test",
     config: {
@@ -30,25 +20,24 @@ function connection(overrides: Record<string, unknown> = {}) {
     credentialRefs: [{ key: "DBT_SEMANTIC_LAYER_TOKEN" }],
     explicitGrant: null,
     ...overrides,
-  } as unknown as Parameters<typeof dbtMcpProvider.url>[0];
+  } as unknown as Parameters<typeof dbtCloudMcpProvider.url>[0];
 }
 
-describe("dbtMcpProvider", () => {
+describe("dbtCloudMcpProvider", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.hasAppSecret.mockResolvedValue(true);
+    hasAppSecret.mockReset().mockResolvedValue(true);
   });
 
   it("points at the account's MCP with the environment header and read-only toolsets", () => {
-    expect(dbtMcpProvider.url(connection())).toBe(
+    expect(dbtCloudMcpProvider.url(connection())).toBe(
       "https://ab123.us1.dbt.com/api/ai/v1/mcp/",
     );
-    expect(dbtMcpProvider.headers?.(connection())).toEqual({
+    expect(dbtCloudMcpProvider.headers?.(connection())).toEqual({
       "x-dbt-prod-environment-id": "166567",
       "x-dbt-disable-toolsets": "semantic_layer,admin_api,sql",
     });
     expect(
-      dbtMcpProvider.url(
+      dbtCloudMcpProvider.url(
         connection({
           config: {
             semanticLayerBaseUrl: "https://example.com/api/graphql",
@@ -59,13 +48,27 @@ describe("dbtMcpProvider", () => {
     ).toBeNull();
   });
 
-  it("qualifies only a connection Settings would call ready", () => {
-    expect(dbtMcpProvider.qualifies(connection(), "anyone")).toBe(true);
+  it("qualifies only a connection with a numeric environment and a token ref", () => {
+    expect(dbtCloudMcpProvider.qualifies(connection(), "anyone")).toBe(true);
     expect(
-      dbtMcpProvider.qualifies(connection({ credentialRefs: [] }), "anyone"),
+      dbtCloudMcpProvider.qualifies(
+        connection({
+          credentialRefs: [],
+          explicitGrant: {
+            credentialRefs: [{ key: "dbt_semantic_layer_token" }],
+          },
+        }),
+        "anyone",
+      ),
+    ).toBe(true);
+    expect(
+      dbtCloudMcpProvider.qualifies(
+        connection({ credentialRefs: [] }),
+        "anyone",
+      ),
     ).toBe(false);
     expect(
-      dbtMcpProvider.qualifies(
+      dbtCloudMcpProvider.qualifies(
         connection({
           config: {
             semanticLayerBaseUrl:
@@ -78,32 +81,25 @@ describe("dbtMcpProvider", () => {
     ).toBe(false);
   });
 
-  it("names a deleted org token, and throws when the lookup fails", async () => {
+  it("names a deleted org token, and lets a failed lookup throw", async () => {
     const check = (orgId: string | null) =>
-      dbtMcpProvider.credentialProblem?.({ connection: connection(), orgId });
+      dbtCloudMcpProvider.credentialProblem?.({
+        connection: connection(),
+        orgId,
+      });
 
     await expect(check("org-1")).resolves.toBeNull();
-    expect(mocks.hasAppSecret).toHaveBeenCalledWith({
+    expect(hasAppSecret).toHaveBeenCalledWith({
       key: "DBT_SEMANTIC_LAYER_TOKEN",
       scope: "org",
       scopeId: "org-1",
     });
 
-    mocks.hasAppSecret.mockResolvedValueOnce(false);
+    hasAppSecret.mockResolvedValueOnce(false);
     await expect(check("org-1")).resolves.toMatch(/no longer saved/);
     await expect(check(null)).resolves.toMatch(/no longer saved/);
 
-    mocks.hasAppSecret.mockRejectedValueOnce(new Error("secrets down"));
-    await expect(check("org-1")).rejects.toThrow(
-      "The dbt token lookup failed.",
-    );
-  });
-
-  it("is registered by the Analytics server plugin", async () => {
-    await import("../plugins/dbt-mcp");
-
-    expect(mocks.registerWorkspaceConnectionMcpProvider).toHaveBeenCalledWith(
-      dbtMcpProvider,
-    );
+    hasAppSecret.mockRejectedValueOnce(new Error("secrets down"));
+    await expect(check("org-1")).rejects.toThrow("secrets down");
   });
 });

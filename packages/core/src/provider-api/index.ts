@@ -76,6 +76,7 @@ import {
   type ProviderQuotaExhaustedDetail,
 } from "./quota-governor.js";
 
+export { dbtCloudHosts, type DbtCloudHosts } from "./dbt-cloud.js";
 export {
   registerProviderCallGate,
   listProviderCallGates,

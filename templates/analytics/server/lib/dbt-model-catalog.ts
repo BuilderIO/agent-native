@@ -1,9 +1,9 @@
+import { dbtCloudHosts } from "@agent-native/core/provider-api";
 import { resolveWorkspaceConnectionsForApp } from "@agent-native/core/workspace-connections";
 
 import {
   DBT_BASE_URL_CONFIG_KEY,
   DBT_ENVIRONMENT_CONFIG_KEY,
-  dbtCloudHosts,
   dbtConnectionReadinessReason,
   safeDbtMessage,
   type DbtConnectionReadiness,
