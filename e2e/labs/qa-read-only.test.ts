@@ -62,6 +62,41 @@ await test("matches anchored app-relative route patterns", () => {
   }
 });
 
+await test("matches workspace-mounted and app-relative settings expectations", () => {
+  const cases: [string, string, string, boolean][] = [
+    [
+      "content-2",
+      "https://labs.agent-native.com/content-2/settings",
+      String.raw`^/content-2/settings(\?|$)`,
+      true,
+    ],
+    [
+      "calendar-2",
+      "https://labs.agent-native.com/calendar-2/settings/calendar-general",
+      String.raw`^/calendar-2/settings/calendar-general(\?|$)`,
+      true,
+    ],
+    [
+      "calendar-2",
+      "https://labs.agent-native.com/calendar-2/settings/calendar-general",
+      String.raw`^/settings/calendar-general(\?|$)`,
+      true,
+    ],
+    [
+      "content-2",
+      "https://labs.agent-native.com/calendar-2/settings",
+      String.raw`^/content-2/settings(\?|$)`,
+      false,
+    ],
+  ];
+  for (const [app, href, expectation, expected] of cases) {
+    assert.equal(
+      matchesQaUrlExpectation(new URL(href), app, expectation),
+      expected,
+    );
+  }
+});
+
 await test("preserves unanchored route expectations", () => {
   assert.equal(
     matchesQaUrlExpectation(

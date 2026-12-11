@@ -14,7 +14,12 @@ export function matchesQaUrlExpectation(
       : url.pathname.startsWith(`${appPath}/`)
         ? url.pathname.slice(appPath.length)
         : null;
-  return pathname !== null && pattern.test(pathname + url.search);
+  if (pathname === null) return false;
+  // Expectations may be app-relative (`/settings`) or workspace-mounted
+  // (`/content-2/settings`); accept either form of the same URL.
+  return [pathname, url.pathname].some((path) =>
+    pattern.test(path + url.search),
+  );
 }
 
 export function waitForQaUrl(
