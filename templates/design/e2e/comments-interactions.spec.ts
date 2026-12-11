@@ -228,6 +228,17 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
         )?.status,
     )
     .toBe("resolved");
+  // oracle-change: resolved comments are hidden until "Show resolved comments" is on.
+  await expect(page.locator("[data-review-pin]")).toHaveCount(0);
+  await openThreadsPanel(page);
+  await page
+    .locator("[data-review-comments-panel]")
+    .getByRole("button", { name: /filter/i })
+    .click();
+  await page
+    .getByRole("menuitemcheckbox", { name: "Show resolved comments" })
+    .click();
+  await page.keyboard.press("Escape");
   await page.locator("[data-review-pin]").first().click();
   await threadPopover(page)
     .getByRole("button", { name: "Reopen", exact: true })
