@@ -4210,6 +4210,19 @@ const messages: ToolkitAgentChatTranslation = {
     "Affichage des {{shown}} derniers points sur {{total}}",
   "sqlDashboard.chartPointLimitNewest":
     "Affichage des {{shown}} points les plus récents sur {{total}}",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallIncrease": "Hausse",
+  "sqlDashboard.waterfallDecrease": "Baisse",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Lignes non tracées (x ou y non numérique) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Lignes non tracées (valeur manquante, nulle ou négative) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Lignes non tracées (lien vers le même nœud) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Lignes non tracées (fermeraient une boucle) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Lignes non tracées (valeur non numérique) : {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Réduire la description",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Devise",

@@ -11,6 +11,25 @@ export type DataSourceType =
   | "program"
   | "postgres";
 
+/** Chart types drawn by `ExtendedChartRenderer`; each reads its own columns. */
+export const EXTENDED_CHART_TYPES = [
+  "scatter",
+  "radar",
+  "radial-bar",
+  "treemap",
+  "sunburst",
+  "sankey",
+  "waterfall",
+] as const;
+
+export type ExtendedChartType = (typeof EXTENDED_CHART_TYPES)[number];
+
+export function isExtendedChartType(
+  chartType: string,
+): chartType is ExtendedChartType {
+  return (EXTENDED_CHART_TYPES as readonly string[]).includes(chartType);
+}
+
 export const PANEL_CHART_TYPES = [
   "line",
   "area",
@@ -24,7 +43,12 @@ export const PANEL_CHART_TYPES = [
   "heatmap",
   "callout",
   "extension",
+  ...EXTENDED_CHART_TYPES,
 ] as const;
+
+export const BAR_ORIENTATIONS = ["vertical", "horizontal"] as const;
+export const STACK_MODES = ["normal", "percent"] as const;
+export const LINE_CURVES = ["smooth", "linear", "step"] as const;
 
 export type ChartType = (typeof PANEL_CHART_TYPES)[number];
 
@@ -179,6 +203,30 @@ export interface SqlPanelConfig {
   /** Record query for a clicked chart point; uses drillX, drillXIsNull and drillSeries variables. */
   drilldown?: PanelDrilldown | null;
   limit?: number;
+  /** Bar only: "horizontal" draws a bar per category from the left axis. */
+  orientation?: (typeof BAR_ORIENTATIONS)[number];
+  /** Bar and area: "percent" stacks every series to 100%; implies stacked. */
+  stackMode?: (typeof STACK_MODES)[number];
+  /** Line and area: how a series joins its points. Default "smooth". */
+  curve?: (typeof LINE_CURVES)[number];
+  /** Pie only: draws a ring instead of a disc. */
+  donut?: boolean;
+  /** Line, area and bar: a range slider under the chart to zoom into the x axis. */
+  brush?: boolean;
+  /** Line and bar: a series' column of ± error, drawn as error bars, keyed by its yKeys entry. */
+  errorKeys?: Record<string, string>;
+  /** Scatter only: a number column that sizes each point, making a bubble chart. */
+  sizeKey?: string;
+  /** Scatter only: a column whose values split points into colored series. */
+  seriesKey?: string;
+  /** Treemap and sunburst: columns naming each level, outermost first. */
+  pathKeys?: string[];
+  /** Sankey only: the column naming where each flow starts. */
+  sourceKey?: string;
+  /** Sankey only: the column naming where each flow ends. */
+  targetKey?: string;
+  /** Radial bar only: the value a full ring stands for; the largest value by default. */
+  maxValue?: number;
   extensionId?: string;
   extensionSlotId?: string;
   customBlock?: {

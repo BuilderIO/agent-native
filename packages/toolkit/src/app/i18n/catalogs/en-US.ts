@@ -3951,6 +3951,19 @@ const messages = {
     "Showing the last {{shown}} of {{total}} points",
   "sqlDashboard.chartPointLimitNewest":
     "Showing the newest {{shown}} of {{total}} points",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallIncrease": "Increase",
+  "sqlDashboard.waterfallDecrease": "Decrease",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Rows not drawn (non-numeric x or y): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Rows not drawn (missing, zero or negative value): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Rows not drawn (link to the same node): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Rows not drawn (would close a loop): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Rows not drawn (non-numeric value): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Collapse description",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Currency",

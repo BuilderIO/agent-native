@@ -3878,6 +3878,19 @@ const messages: ToolkitAgentChatTranslation = {
     "{{total}}개 중 마지막 {{shown}}개 포인트 표시 중",
   "sqlDashboard.chartPointLimitNewest":
     "{{total}}개 중 최신 {{shown}}개 포인트 표시 중",
+  "sqlDashboard.waterfallTotal": "합계",
+  "sqlDashboard.waterfallIncrease": "증가",
+  "sqlDashboard.waterfallDecrease": "감소",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "그려지지 않은 행(x 또는 y가 숫자가 아님): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "그려지지 않은 행(값이 없거나 0 또는 음수): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "그려지지 않은 행(같은 노드로 연결): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "그려지지 않은 행(순환이 생김): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "그려지지 않은 행(값이 숫자가 아님): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "설명 접기",
   "sqlDashboard.columnFormat": "형식",
   "sqlDashboard.columnFormatCurrency": "통화",

@@ -429,6 +429,39 @@ flattens into the baseline and reads as "no data."
 - Scheduled email reports render the same two scales, so a dual-axis panel is
   safe to put on a subscribed dashboard.
 
+## More Chart Types
+
+Pick the type by the question's shape, and make the SQL return the columns it
+reads. Missing keys fall back to the first suitable column.
+
+| Question | `chartType` | SQL returns | Config |
+| --- | --- | --- | --- |
+| Does one measure move with another? | `scatter` | two number columns per row (a date column also works for x) | `xKey`, `yKey`; `sizeKey` makes bubbles; `seriesKey` colors groups |
+| How do categories compare across several measures? | `radar` | one row per spoke (`xKey`) and a number column per series | `xKey`, `yKeys` |
+| How far is each item toward a target? | `radial-bar` | one row per ring | `xKey`, `yKey`, `maxValue` (the full ring; largest value by default) |
+| What share does each part of a whole take, nested? | `treemap` or `sunburst` | one row per leaf with a positive value | `pathKeys` (outermost level first), `yKey` |
+| Where does a quantity flow from and to? | `sankey` | one row per flow | `sourceKey`, `targetKey`, `yKey` |
+| What added up to a total, step by step? | `waterfall` | one row per change, in order | `xKey`, `yKey` (a signed change); the chart adds the total bar |
+
+Display settings on existing types:
+
+- `orientation: "horizontal"` on `bar` for long category names or ranked
+  lists. It has one value axis, so `rightYKeys` and `events` are ignored.
+- `stackMode: "percent"` on `bar` or `area` stacks every series to 100%
+  (it implies `stacked`). Tooltips still show the raw values.
+- `curve: "linear" | "step" | "smooth"` on `line` or `area`; use `"step"` for
+  values that change in jumps (plan tiers, prices).
+- `donut: true` on `pie`.
+- `brush: true` on `line`, `area` or `bar` adds a zoom slider for long ranges.
+- `errorKeys: { "<yKey>": "<error column>" }` on `line` or `bar` draws ± error
+  bars from that column.
+
+Rows a chart cannot draw (a non-numeric scatter point, a zero or negative
+treemap value, a Sankey flow that would close a loop) are left out and counted
+under the chart and in the panel check; fix the SQL rather than accepting the
+note. Emailed reports show these seven types as their rows with a note, draw
+horizontal bars upright, and draw percent stacks as plain stacks.
+
 ## Key-Date Event Markers
 
 Key dates mark a launch, release, or product change on `line`, `area`, `bar`,

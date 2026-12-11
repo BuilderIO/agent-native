@@ -3598,6 +3598,19 @@ const messages: ToolkitAgentChatTranslation = {
     "显示 {{total}} 个数据点中的最后 {{shown}} 个",
   "sqlDashboard.chartPointLimitNewest":
     "显示 {{total}} 个数据点中最新的 {{shown}} 个",
+  "sqlDashboard.waterfallTotal": "总计",
+  "sqlDashboard.waterfallIncrease": "增加",
+  "sqlDashboard.waterfallDecrease": "减少",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "未绘制的行（x 或 y 不是数字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "未绘制的行（值缺失、为零或为负）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "未绘制的行（连接到同一节点）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "未绘制的行（会形成循环）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "未绘制的行（值不是数字）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折叠说明",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "货币",
