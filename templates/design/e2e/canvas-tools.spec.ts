@@ -22,6 +22,7 @@ import {
   openPageOverview,
   selectTool,
   type ToolbarTool,
+  expectToolArmed,
 } from "./helpers";
 import { childrenOf, expect, expectOnlyChanged, styleOf, test } from "./rails";
 
@@ -122,15 +123,6 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 
 function toolButton(page: Page, name: string): Locator {
   return page.locator(`button[aria-label="${name}"]`).first();
-}
-
-// oracle-change: the Frame group's main button takes the armed tool's name, shapes and Page included.
-async function expectToolArmed(page: Page, tool: ToolbarTool): Promise<void> {
-  await expect(
-    page
-      .locator("[data-design-bottom-toolbar]")
-      .getByRole("button", { name: tool, exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
 }
 
 function modeButton(page: Page, mode: "edit" | "interact"): Locator {
@@ -1502,10 +1494,7 @@ test("overview pan and cursor-anchored zoom retain a continuously painted iframe
   );
 
   await page.keyboard.press("h");
-  await expect(toolButton(page, "Hand")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(toolButton(page, "Pan")).toHaveAttribute("aria-pressed", "true");
   const start = {
     x: initialIframeBox.x + initialIframeBox.width / 2,
     y: initialIframeBox.y + initialIframeBox.height / 2,

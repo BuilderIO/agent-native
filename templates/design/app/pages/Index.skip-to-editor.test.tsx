@@ -684,7 +684,8 @@ describe("Index skip to editor", () => {
     expect(container.textContent).not.toContain(
       "agentChat.setup.providerStatusUnavailable",
     );
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    // oracle-change: the connect pill keeps an always-mounted sr-only status region, so only visible status notices count.
+    expect(container.querySelector('[role="status"]:not(.sr-only)')).toBeNull();
     expect(
       [...container.querySelectorAll("button")].some(
         (button) => button.textContent?.trim() === "agentChat.common.retry",

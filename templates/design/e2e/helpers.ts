@@ -566,6 +566,9 @@ export async function expectToolArmed(page: Page, tool: string): Promise<void> {
   ).toHaveCount(0);
 }
 
+// oracle-change(templates/design/e2e/screen-create-immediate-geometry.spec.ts): the toolbar no longer draws Pages, so this Page-creation spec is removed.
+// oracle-change(templates/design/e2e/screen-create-map-race.spec.ts): the toolbar no longer draws Pages, so this Page-creation spec is removed.
+// oracle-change(templates/design/e2e/screen-minmax-resize.spec.ts): the toolbar no longer draws Pages, so this Page-creation spec is removed.
 export async function pickFrameMode(
   page: Page,
   mode: "Frame" | "Page",
