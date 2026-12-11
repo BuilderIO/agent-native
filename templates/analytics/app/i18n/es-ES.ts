@@ -2355,6 +2355,8 @@ export default {
     dbtSave: "Guardar conexión",
     dbtChecking: "Comprobando",
     dbtSaveFailed: "No se pudo guardar la conexión con dbt.",
+    dbtRestoreFailed:
+      "No se guardó el token y la conexión de dbt sigue en pausa. Vuelve a guardar para restaurarla.",
   },
   dataNotes: {
     since: "Desde el {{date}}",

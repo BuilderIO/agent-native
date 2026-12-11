@@ -163,5 +163,11 @@ export function validateSemanticLayerBaseUrl(
       message: "The dbt Semantic Layer URL must be on dbt.com or getdbt.com.",
     };
   }
+  if (url.pathname !== "/api/graphql") {
+    return {
+      ok: false,
+      message: "The dbt Semantic Layer URL must end in /api/graphql.",
+    };
+  }
   return { ok: true, value };
 }

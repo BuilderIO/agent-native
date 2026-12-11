@@ -2348,6 +2348,8 @@ export default {
     dbtSave: "Salvar conexão",
     dbtChecking: "Verificando",
     dbtSaveFailed: "Não foi possível salvar a conexão com o dbt.",
+    dbtRestoreFailed:
+      "O token não foi salvo e a conexão do dbt continua pausada. Salve novamente para restaurá-la.",
   },
   dataNotes: {
     since: "Desde {{date}}",

@@ -164,8 +164,11 @@ function dbtModelGuidance(search: DbtModelSearch): string {
       return `The dbt model catalog could not be read, ${missing}.`;
     case "pending":
       return `The dbt model catalog was still loading, ${missing}; search again shortly.`;
-    case "not-connected":
     case "not-configured":
+      return search.connections.length > 0
+        ? "No dbt connection is ready to read models; `dbtModels.connections` says what setup each is missing."
+        : "";
+    case "not-connected":
       return "";
   }
 }

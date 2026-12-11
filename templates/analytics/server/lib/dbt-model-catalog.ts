@@ -81,7 +81,7 @@ export type DbtConnectionModelCatalog = FetchedCatalog & {
 
 export type DbtModelLookup =
   | { status: "no-connection" }
-  | { status: "not-configured" }
+  | { status: "not-configured"; catalogs: DbtConnectionModelCatalog[] }
   | { status: "unavailable"; message: string }
   | { status: "pending" }
   | { status: "loaded"; catalogs: DbtConnectionModelCatalog[] };
@@ -368,7 +368,10 @@ async function lookupDbtModelCatalog(
         else catalogs.push(Promise.resolve(unread));
       }
     }
-    if (catalogs.length === 0) return { status: "not-configured" };
+    // Every row is unready: their reasons say what setup is missing.
+    if (catalogs.length === 0) {
+      return { status: "not-configured", catalogs: skipped };
+    }
     // Unconfigured rows beside a read one were not searched, so they count
     // against coverage instead of disappearing.
     return {
@@ -476,9 +479,15 @@ export function searchDbtModels(
         connections: [],
       };
     case "not-configured":
+      return {
+        status: "not-configured",
+        modelCount: 0,
+        matches: [],
+        connections: catalogConnections(lookup.catalogs),
+      };
     case "pending":
       return {
-        status: lookup.status,
+        status: "pending",
         modelCount: 0,
         matches: [],
         connections: [],
@@ -547,10 +556,16 @@ export function searchDbtModels(
         matchedColumns: matchedColumns.slice(0, MAX_MATCHED_COLUMNS),
         connection,
       })),
-    connections: lookup.catalogs.map((catalog) => ({
-      ...catalog.connection,
-      status: catalog.status,
-      ...(catalog.status === "failed" ? { message: catalog.message } : {}),
-    })),
+    connections: catalogConnections(lookup.catalogs),
   };
+}
+
+function catalogConnections(
+  catalogs: DbtConnectionModelCatalog[],
+): DbtModelSearch["connections"] {
+  return catalogs.map((catalog) => ({
+    ...catalog.connection,
+    status: catalog.status,
+    ...(catalog.status === "failed" ? { message: catalog.message } : {}),
+  }));
 }

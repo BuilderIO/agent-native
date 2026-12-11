@@ -398,6 +398,18 @@ describe("a registered provider", () => {
     );
     expect(resolveProviderApiBearerToken).not.toHaveBeenCalled();
 
+    // A row parked while its token was being read: the token is not returned.
+    resolveWorkspaceConnectionsForApp
+      .mockResolvedValueOnce([exampleConnection("example-org")])
+      .mockResolvedValueOnce([
+        { ...exampleConnection("example-org"), status: "checking" },
+      ]);
+    await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
+      "not connected to this MCP server",
+    );
+    expect(resolveProviderApiBearerToken).toHaveBeenCalledTimes(1);
+    resolveProviderApiBearerToken.mockClear();
+
     // A row parked while its token is replaced keeps its old endpoint.
     onlyExample([{ ...exampleConnection("example-org"), status: "checking" }]);
     await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(

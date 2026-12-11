@@ -2377,6 +2377,8 @@ export default {
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
+    dbtRestoreFailed:
+      "Le jeton n’a pas été enregistré et la connexion dbt est toujours en pause. Enregistrez à nouveau pour la rétablir.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",

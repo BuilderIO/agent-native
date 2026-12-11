@@ -215,6 +215,8 @@ function DbtConnectionGroup() {
       fields: { ...shown, ...patch },
     });
   const busy = saving || save.isPending;
+  const canRestoreSaved =
+    connection.connections.length === 1 && saved.environmentId !== "";
   const canSave =
     !busy &&
     shown.environmentId.trim() !== "" &&
@@ -248,11 +250,24 @@ function DbtConnectionGroup() {
       };
       if (value) {
         await save.mutateAsync({ ...fields, prepareTokenReplacement: true });
-        await saveApiKeyValue({
-          name: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-          value,
-          registered: true,
-        });
+        try {
+          await saveApiKeyValue({
+            name: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+            value,
+            registered: true,
+          });
+        } catch (error) {
+          // The prepare step paused the saved connection; the old token is
+          // still in place, so the saved fields bring it back.
+          if (canRestoreSaved) {
+            await save.mutateAsync(saved).catch((restoreError: unknown) => {
+              throw Object.assign(new Error(t("indexPanel.dbtRestoreFailed")), {
+                cause: restoreError,
+              });
+            });
+          }
+          throw error;
+        }
       }
       await save.mutateAsync(fields);
       setToken("");

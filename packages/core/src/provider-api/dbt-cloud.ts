@@ -26,8 +26,11 @@ export function dbtCloudHosts(
   }
   const url = new URL(semanticLayerBaseUrl.trim());
   const hostname = url.hostname.toLowerCase();
+  // The provider API only sends dbt requests to /api/graphql, so a URL without
+  // it cannot serve the connection and must not report its MCP as available.
   if (
     url.protocol !== "https:" ||
+    url.pathname !== "/api/graphql" ||
     !DBT_HOST_SUFFIXES.some((suffix) => hostname.endsWith(`.${suffix}`))
   ) {
     return null;

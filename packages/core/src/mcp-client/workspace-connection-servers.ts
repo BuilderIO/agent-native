@@ -258,17 +258,22 @@ export async function resolveWorkspaceConnectionMcpBearer(
     },
     async () => {
       if (auth.endpoint) await assertEndpointStillCurrent(auth, auth.endpoint);
-      return auth.token === "bearer"
-        ? resolveProviderApiBearerToken(runtime, {
-            provider: auth.provider,
-            connectionId: auth.connectionId,
-          })
-        : (
-            await runtime.resolveOAuthAccessToken({
+      const token =
+        auth.token === "bearer"
+          ? await resolveProviderApiBearerToken(runtime, {
               provider: auth.provider,
               connectionId: auth.connectionId,
             })
-          ).accessToken;
+          : (
+              await runtime.resolveOAuthAccessToken({
+                provider: auth.provider,
+                connectionId: auth.connectionId,
+              })
+            ).accessToken;
+      // Checked again after the read: a token replaced meanwhile was written
+      // after its connection stopped being connected here, so this catches it.
+      if (auth.endpoint) await assertEndpointStillCurrent(auth, auth.endpoint);
+      return token;
     },
   );
 }

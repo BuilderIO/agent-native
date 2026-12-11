@@ -1,5 +1,5 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { hasAppSecret } from "@agent-native/core/secrets";
+import { hasAppSecret, readAppSecretVersion } from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -23,6 +23,18 @@ import {
   validateSemanticLayerBaseUrl,
 } from "../server/lib/dbt-connection.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
+
+// Records the token version a parked row had, so the save that changes its
+// account can prove the token was replaced in between.
+const PENDING_TOKEN_VERSION_CONFIG_KEY = "tokenVersionBeforeReplacement";
+const NO_TOKEN_VERSION = "none";
+
+// The account a Semantic Layer URL belongs to; one org token serves one account.
+function accountHost(value: unknown): string | null {
+  return typeof value === "string" && URL.canParse(value.trim())
+    ? new URL(value.trim()).host.toLowerCase()
+    : null;
+}
 
 // upsertWorkspaceConnection replaces these lists and account fields outright,
 // so anything omitted here is reset on every save.
@@ -135,28 +147,68 @@ export default defineAction({
         { errorCode: "dbt_connection_ambiguous", statusCode: 409 },
       );
     }
-    const existing = visible.at(0);
+    const existing = visible.length === 1 ? visible[0] : undefined;
+
+    const tokenRef = {
+      key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+      scope: "org" as const,
+      scopeId: admin.orgId,
+    };
+    const newAccount = accountHost(baseUrl.value);
 
     // The UI replaces the org token before saving. Until the save points the
     // connection at the new account, a connected row would send that token to
     // the old one, so the row is parked first; a refused save never gets here.
     if (input.prepareTokenReplacement) {
+      // The token is org-wide: another app's dbt row on a different account
+      // would receive the new account's token, and this save cannot move it.
+      const otherAccount = orgRows.find(
+        (row) =>
+          row.id !== existing?.id &&
+          row.status !== "disabled" &&
+          accountHost(row.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount,
+      );
+      if (otherAccount) {
+        fail(
+          `The dbt connection "${otherAccount.label}" uses the same organization token for a different dbt account. Disconnect it in Settings → Integrations before replacing the token.`,
+          { errorCode: "dbt_token_shared", statusCode: 409 },
+        );
+      }
       if (existing) {
+        const version = await readAppSecretVersion(tokenRef);
         await upsertWorkspaceConnection({
           ...connectionFields(existing),
           status: "checking",
-          config: existing.config,
+          config: {
+            ...existing.config,
+            [PENDING_TOKEN_VERSION_CONFIG_KEY]: version ?? NO_TOKEN_VERSION,
+          },
           credentialRefs: existing.credentialRefs,
         });
       }
       return { prepared: true as const };
     }
 
-    const tokenConfigured = await hasAppSecret({
-      key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-      scope: "org",
-      scopeId: admin.orgId,
-    });
+    // The saved token belongs to the saved account, so a save that moves the
+    // connection to another account needs the token replaced since parking.
+    if (
+      existing &&
+      accountHost(existing.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount
+    ) {
+      const before = existing.config[PENDING_TOKEN_VERSION_CONFIG_KEY];
+      const replaced =
+        existing.status === "checking" &&
+        typeof before === "string" &&
+        (await readAppSecretVersion(tokenRef)) !== before;
+      if (!replaced) {
+        fail(
+          "Enter the new account's dbt token when you change the Semantic Layer URL to another account.",
+          { errorCode: "dbt_token_replacement_required", statusCode: 409 },
+        );
+      }
+    }
+
+    const tokenConfigured = await hasAppSecret(tokenRef);
     if (!tokenConfigured) {
       fail(
         "Save the dbt Semantic Layer token in Settings before connecting dbt Cloud.",

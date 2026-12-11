@@ -2375,6 +2375,8 @@ export default {
     dbtSave: "Verbindung speichern",
     dbtChecking: "Wird geprüft",
     dbtSaveFailed: "Die dbt-Verbindung konnte nicht gespeichert werden.",
+    dbtRestoreFailed:
+      "Das Token wurde nicht gespeichert, und die dbt-Verbindung ist weiterhin pausiert. Speichere erneut, um sie wiederherzustellen.",
   },
   dataNotes: {
     since: "Seit {{date}}",

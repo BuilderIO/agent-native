@@ -2276,6 +2276,8 @@ export default {
     dbtSave: "حفظ الاتصال",
     dbtChecking: "جارٍ التحقق",
     dbtSaveFailed: "تعذّر حفظ اتصال dbt.",
+    dbtRestoreFailed:
+      "لم يُحفظ الرمز، وما زال اتصال dbt متوقفًا مؤقتًا. احفظ مرة أخرى لاستعادته.",
   },
   dataNotes: {
     since: "منذ {{date}}",

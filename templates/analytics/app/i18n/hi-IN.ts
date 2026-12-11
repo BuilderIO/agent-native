@@ -2254,6 +2254,8 @@ export default {
     dbtSave: "कनेक्शन सहेजें",
     dbtChecking: "जाँच हो रही है",
     dbtSaveFailed: "dbt कनेक्शन सहेजा नहीं जा सका।",
+    dbtRestoreFailed:
+      "टोकन सेव नहीं हुआ, और dbt कनेक्शन अभी भी रुका हुआ है। इसे वापस लाने के लिए फिर से सेव करें।",
   },
   dataNotes: {
     since: "{{date}} से",

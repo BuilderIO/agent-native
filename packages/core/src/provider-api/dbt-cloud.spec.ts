@@ -21,6 +21,8 @@ describe("dbtCloudHosts", () => {
   it("returns null for a URL that is not a dbt Semantic Layer host", () => {
     for (const value of [
       "https://ab123.us1.dbt.com/api/graphql",
+      "https://ab123.semantic-layer.us1.dbt.com",
+      "https://ab123.semantic-layer.us1.dbt.com/graphql",
       "https://semantic-layer.example.com/api/graphql",
       "http://ab123.semantic-layer.us1.dbt.com/api/graphql",
       "not a url",

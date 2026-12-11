@@ -2336,6 +2336,8 @@ export default {
     dbtSave: "接続を保存",
     dbtChecking: "確認中",
     dbtSaveFailed: "dbt 接続を保存できませんでした。",
+    dbtRestoreFailed:
+      "トークンは保存されず、dbt 接続は一時停止したままです。復元するにはもう一度保存してください。",
   },
   dataNotes: {
     since: "{{date}} から",

@@ -2190,6 +2190,7 @@ export default {
     dbtSave: "保存连接",
     dbtChecking: "检查中",
     dbtSaveFailed: "无法保存 dbt 连接。",
+    dbtRestoreFailed: "令牌未保存，dbt 连接仍处于暂停状态。请再次保存以恢复。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

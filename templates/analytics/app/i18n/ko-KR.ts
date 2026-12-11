@@ -2283,6 +2283,8 @@ export default {
     dbtSave: "연결 저장",
     dbtChecking: "확인 중",
     dbtSaveFailed: "dbt 연결을 저장할 수 없습니다.",
+    dbtRestoreFailed:
+      "토큰이 저장되지 않았고 dbt 연결이 아직 일시 중지되어 있습니다. 복원하려면 다시 저장하세요.",
   },
   dataNotes: {
     since: "{{date}}부터",

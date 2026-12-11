@@ -32,7 +32,8 @@ function connection(overrides: Record<string, unknown> = {}) {
     status: "connected",
     config: {
       semanticLayerEnvironmentId: "123",
-      semanticLayerBaseUrl: "https://ab123.semantic-layer.us1.dbt.com",
+      semanticLayerBaseUrl:
+        "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
     },
     credentialRefs: [{ key: "DBT_SEMANTIC_LAYER_TOKEN" }],
     ...overrides,
@@ -257,6 +258,27 @@ describe("loadDbtModelCatalog", () => {
       { id: "conn-prod", label: "Prod dbt", status: "ready" },
       expect.objectContaining({ id: "conn-staging", status: "failed" }),
     ]);
+  });
+
+  it("says what setup each connection is missing when none is ready", async () => {
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValueOnce([
+      connection({ credentialRefs: [] }),
+    ]);
+
+    const search = searchDbtModels(
+      await loadDbtModelCatalog({ orgId: "org-1" }),
+      "orders",
+    );
+
+    expect(search.status).toBe("not-configured");
+    expect(search.connections).toEqual([
+      expect.objectContaining({
+        id: "conn-prod",
+        status: "failed",
+        message: expect.any(String),
+      }),
+    ]);
+    expect(mocks.executeProviderApiRequest).not.toHaveBeenCalled();
   });
 
   it("remembers a failed read briefly instead of refetching on every search", async () => {

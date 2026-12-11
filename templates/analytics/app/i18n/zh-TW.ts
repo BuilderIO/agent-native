@@ -2187,6 +2187,7 @@ export default {
     dbtSave: "儲存連線",
     dbtChecking: "檢查中",
     dbtSaveFailed: "無法儲存 dbt 連線。",
+    dbtRestoreFailed: "權杖未儲存，dbt 連線仍處於暫停狀態。請再次儲存以還原。",
   },
   dataNotes: {
     since: "自 {{date}} 起",
