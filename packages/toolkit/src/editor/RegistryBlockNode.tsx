@@ -69,7 +69,7 @@ const BLOCK_CONTROL_SELECTOR =
  */
 export function eventTargetsBlockControl(
   event: Event,
-  blockDom: Node | null | undefined,
+  blockDom: Element | null | undefined,
 ): boolean {
   if (event.type.startsWith("drag") || event.type === "drop") return false;
   const target = event.target;
@@ -93,7 +93,7 @@ export function keepBlockControlEventsFromEditor<T extends object>(
   nodeView: T,
 ): T {
   const view = nodeView as {
-    dom?: Node;
+    dom?: Element;
     stopEvent?: (event: Event) => boolean;
   };
   const stopEvent = view.stopEvent?.bind(nodeView);
