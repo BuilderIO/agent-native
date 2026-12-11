@@ -778,8 +778,22 @@ describe("opening a page", () => {
           `${index === 1 ? "New " : ""}${text}${peerParagraphs.includes(index) ? " Beta" : ""}`,
       );
       expect(opened.editor.state.doc.textContent).toBe(merged.join(""));
-      await vi.waitFor(() => expect(opened.onChange).toHaveBeenCalled());
+      await vi.waitFor(
+        () => {
+          const payload: string | undefined =
+            opened.onChange.mock.lastCall?.[0];
+          for (const text of merged) expect(payload).toContain(text);
+        },
+        { timeout: 5_000 },
+      );
       const saved: string = opened.onChange.mock.lastCall?.[0];
+      expect(saved).toBe(docToNfm(opened.editor.getJSON() as PMDoc));
+      expect(
+        nfmToDoc(saved).content.map((node) => ({
+          type: node.type,
+          text: node.content?.map((part) => part.text ?? "").join(""),
+        })),
+      ).toEqual(merged.map((text) => ({ type: "paragraph", text })));
 
       const liveCopy = Y.encodeStateAsUpdate(ydoc);
       await act(async () => root.unmount());
@@ -794,8 +808,6 @@ describe("opening a page", () => {
         collabSynced: true,
       });
       expect(reopened.editor.state.doc.textContent).toBe(merged.join(""));
-      const stored = reopened.onChange.mock.lastCall?.[0] ?? saved;
-      for (const text of merged) expect(stored).toContain(text);
     },
   );
 
