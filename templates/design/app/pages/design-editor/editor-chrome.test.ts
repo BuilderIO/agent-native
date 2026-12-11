@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { inspectorFitsViewport, resolveEditorChrome } from "./editor-chrome";
+import {
+  inspectorFitsViewport,
+  resolveEditorChrome,
+  shouldAutoOpenGenerationAgentPanel,
+} from "./editor-chrome";
 
 const standalone = {
   shellMode: false,
@@ -69,6 +73,23 @@ describe("resolveEditorChrome", () => {
     expect(
       resolveEditorChrome({ ...standalone, widgetEmbed: true }).minimalUiLocked,
     ).toBe(true);
+  });
+});
+
+describe("shouldAutoOpenGenerationAgentPanel", () => {
+  it("opens the local chat for standalone generation, not when the host owns chat", () => {
+    expect(
+      shouldAutoOpenGenerationAgentPanel({
+        initialGenerationChromeLimited: true,
+        hostOwnsChat: false,
+      }),
+    ).toBe(true);
+    expect(
+      shouldAutoOpenGenerationAgentPanel({
+        initialGenerationChromeLimited: true,
+        hostOwnsChat: true,
+      }),
+    ).toBe(false);
   });
 });
 

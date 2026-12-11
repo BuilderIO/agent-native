@@ -34,6 +34,16 @@ export function resolveEditorChrome({
   };
 }
 
+export function shouldAutoOpenGenerationAgentPanel({
+  initialGenerationChromeLimited,
+  hostOwnsChat,
+}: {
+  initialGenerationChromeLimited: boolean;
+  hostOwnsChat: boolean;
+}): boolean {
+  return initialGenerationChromeLimited && !hostOwnsChat;
+}
+
 /**
  * Minimal UI floats the inspector over the canvas at every width. Only the
  * docked rail falls back to the sheet on a phone.

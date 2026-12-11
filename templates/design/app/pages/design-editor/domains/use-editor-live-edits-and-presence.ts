@@ -6,6 +6,7 @@ import {
   type AttributedRecentEdit,
   type OtherPresence,
 } from "@agent-native/core/client/collab";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useLab } from "@agent-native/core/client/labs";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
@@ -41,6 +42,7 @@ import {
 import type { RuntimeLayerSnapshot } from "../command-types";
 import { ContentUndoManager } from "../content-undo-manager";
 import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
+import { shouldAutoOpenGenerationAgentPanel } from "../editor-chrome";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
   isStandaloneHttpUrl,
@@ -90,6 +92,7 @@ export function useEditorLiveEditsAndPresence({
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
 }) {
+  const hostChat = useHostChat();
   const {
     t,
     id,
@@ -818,10 +821,21 @@ export function useEditorLiveEditsAndPresence({
     setFollowingEmail(null);
     stopFollowing();
   }, [stopFollowing]);
+  const hostOwnsChat = hostChat !== null;
   useEffect(() => {
-    if (!initialGenerationChromeLimited) return;
+    if (hostOwnsChat) {
+      setActiveLeftPanel((current) => (current === "agent" ? "file" : current));
+      return;
+    }
+    if (
+      !shouldAutoOpenGenerationAgentPanel({
+        initialGenerationChromeLimited,
+        hostOwnsChat,
+      })
+    )
+      return;
     setActiveLeftPanel("agent");
-  }, [initialGenerationChromeLimited]);
+  }, [hostOwnsChat, initialGenerationChromeLimited, setActiveLeftPanel]);
   const durableLockedLayerCount = useMemo(
     () =>
       saveTemplateOpen

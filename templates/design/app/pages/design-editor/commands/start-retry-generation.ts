@@ -43,6 +43,7 @@ export interface StartRetryGenerationArgs {
   outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
   previousRunTabId: string | null;
   retryInFlightRef: { current: boolean };
+  shouldContinueRetry: () => boolean;
   trackActiveRun: (
     tabId: string,
     options: { currentRunId?: string; currentTurnId?: string },
@@ -103,6 +104,7 @@ async function startRetryGeneration(
     setGenerationIssue,
     setHasPendingGeneration,
     setRetryablePrompt,
+    shouldContinueRetry,
   }: StartRetryGenerationArgs,
   promptState: RetryablePrompt,
   attempt: number,
@@ -116,7 +118,7 @@ async function startRetryGeneration(
     // is safe to submit to; an unsettled run the server names is followed,
     // since a continuation it has not started yet still writes this design.
     const run = await readAgentRunStatus(previousRunTabId);
-    if (!run.ok) return;
+    if (!run.ok || !shouldContinueRetry()) return;
     const settled = isAgentRunSettled(run);
     if (!settled && (run.active || run.awaitingRedispatch || run.runId)) {
       clearGenerationCompleteTimer();

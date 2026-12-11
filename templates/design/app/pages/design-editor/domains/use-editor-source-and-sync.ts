@@ -807,7 +807,8 @@ export function useEditorSourceAndSync({
       retryablePrompt.autoRetry === false ||
       !canEditDesign ||
       generating ||
-      pendingGenerationActive
+      pendingGenerationActive ||
+      Boolean(pendingQuestions?.length)
     ) {
       return;
     }
@@ -826,6 +827,7 @@ export function useEditorSourceAndSync({
     generationIssue,
     generating,
     pendingGenerationActive,
+    pendingQuestions,
     startRetryGeneration,
     clearAutoRetryTimer,
   ]);
