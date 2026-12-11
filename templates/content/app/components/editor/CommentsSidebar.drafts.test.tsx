@@ -853,13 +853,6 @@ it.each([
         'button[aria-label="comments.moreActions"]',
       )!;
       expect(moreActions.className).toContain("md:opacity-0");
-      const quiet = () =>
-        moreActions
-          .closest("[data-comment-quiet-actions]")!
-          .className.split(" ");
-      expect(quiet()).toEqual(
-        expect.arrayContaining(["order-first", "absolute"]),
-      );
       moreActions.focus();
       expect(document.activeElement).toBe(moreActions);
       composer.focus();
@@ -900,8 +893,6 @@ it.each([
         'button[aria-label="comments.moreActions"]',
       )!;
       expect(moreActions.className).not.toContain("md:opacity-0");
-      expect(quiet()).toContain("order-first");
-      expect(quiet()).not.toContain("absolute");
       moreActions.focus();
       expect(document.activeElement).toBe(moreActions);
     } finally {
@@ -931,6 +922,52 @@ function pendingSuggestion(id: string) {
     ],
   });
 }
+
+it.each([
+  ["inline", false, true],
+  ["inline", true, false],
+  ["history", false, false],
+] as const)(
+  "draws a suggestion's reactions and menu before its Accept, in the %s presentation with compact %s",
+  async (presentation, compact, overlays) => {
+    const suggestion = pendingSuggestion("pending-pointer-decision");
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    function Harness() {
+      const drafts = useCommentReplyDrafts("document-quiet-actions");
+      return (
+        <CommentsSidebar
+          replyDrafts={drafts}
+          documentId="document-quiet-actions"
+          suggestions={[suggestion]}
+          presentation={presentation}
+          compact={compact}
+          canComment
+          canDecideSuggestions
+          onDecideSuggestion={vi.fn()}
+          forceVisible
+        />
+      );
+    }
+    try {
+      await act(async () => root.render(<Harness />));
+      const quiet = container.querySelector(
+        `[data-suggestion-id="${suggestion.id}"] [data-comment-quiet-actions]`,
+      );
+      const classes = quiet?.className.split(" ") ?? [];
+      expect(classes).toContain("order-first");
+      expect(classes.includes("absolute")).toBe(overlays);
+      expect(
+        quiet?.querySelector('[aria-label="comments.moreActions"]'),
+      ).not.toBeNull();
+      expect(quiet?.querySelector("[data-suggestion-decision]")).toBeNull();
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+    }
+  },
+);
 
 it("reaches a suggestion's Accept before its reactions and menu, with no stop on the card itself", async () => {
   const suggestion = pendingSuggestion("pending-pointer-decision");
