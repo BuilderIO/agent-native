@@ -2767,11 +2767,11 @@ export function AuthPage(props: AuthPageProps) {
       />
     </PreHydrationFieldset>
   );
-  const authCard = (
-    <SignInForm className={cardClassName}>
+  const authHeader = (
+    <header className="hosted-sign-in-header">
       <AgentNativeIcon
         className="hosted-sign-in-mark"
-        size={40}
+        size={32}
         aria-hidden="true"
       />
       <h1
@@ -2796,6 +2796,10 @@ export function AuthPage(props: AuthPageProps) {
       >
         {usesMarketingWelcome ? t("welcomeSubtitle") : t(keys.subtitle)}
       </p>
+    </header>
+  );
+  const authCard = (
+    <SignInForm className={cardClassName}>
       <p
         className={`upgrade-note ${upgradeVisible ? "show" : ""}`}
         id="upgrade-note"
@@ -3426,6 +3430,7 @@ export function AuthPage(props: AuthPageProps) {
   );
   const marketingSurface = (
     <div className="auth-centered">
+      {authHeader}
       {authCard}
       {belowCardLegalNote ? (
         <div className="hosted-sign-in-legal-footer">{belowCardLegalNote}</div>
@@ -3506,6 +3511,7 @@ export function AuthPage(props: AuthPageProps) {
         {localePicker}
         {initialPrompt ? (
           <div className="auth-centered">
+            {authHeader}
             {authCard}
             {consentBanner}
           </div>
