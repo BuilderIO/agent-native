@@ -53,12 +53,9 @@ export function BuildMenu({
         },
       },
     );
-  const retryMissed = (change: { frameId: string; key: string }) =>
-    retry.mutate(
-      { designId, frameId: change.frameId, changeKey: change.key },
-      { onSuccess: runBuild },
-    );
-  const batch = useActionQuery("read-build-batch", { designId }).data?.batch;
+  const retryMissed = () => retry.mutate({ designId }, { onSuccess: runBuild });
+  const buildQuery = useActionQuery("read-build-batch", { designId }).data;
+  const batch = buildQuery?.batch;
   const lastBuild = batch
     ? {
         changedFiles: batch.changedFiles,
@@ -193,13 +190,15 @@ export function BuildMenu({
                   <span className="truncate">{change.file}</span>
                   <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
                     {statusLabel[change.status]}
-                    {change.status === "missed" ? (
+                    {change.status === "missed" ||
+                    (change.status === "unconfirmed" &&
+                      !buildQuery?.running) ? (
                       <>
                         <Button
                           size="sm"
                           variant="ghost"
                           loading={retry.isPending}
-                          onClick={() => retryMissed(change)}
+                          onClick={retryMissed}
                         >
                           {t("designEditor.build.retry")}
                         </Button>
