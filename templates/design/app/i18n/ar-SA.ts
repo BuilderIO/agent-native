@@ -221,6 +221,7 @@ export default {
     },
   },
   common: {
+    cancel: "إلغاء",
     loading: "جارٍ التحميل...",
     genericError: "حدث خطأ ما",
     notifications: "الإشعارات",
@@ -1401,13 +1402,16 @@ export default {
         "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
       codeChanged: "تغيّر الكود",
       codeChangedHint:
-        "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
+        "غيّر وكيل شيفرة هذا الإطار. افتحه في Interact أو حدّث نسخة اللوحة.",
       statusUnknown: "الحالة غير معروفة",
       statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
       origin: "تم الالتقاط من",
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
+      refreshFrame: "التحديث من التطبيق",
+      refreshFrameWarning:
+        "يستبدل هذا الإطار بالصفحة الحالية في التطبيق. قد تُفقد التعديلات التي أُجريت على نسخة اللوحة.",
       deleteFrame: "حذف الإطار",
       captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
       showOnCanvas: "إظهار على اللوحة",

@@ -223,6 +223,7 @@ export default {
     },
   },
   common: {
+    cancel: "रद्द करें",
     loading: "लोड हो रहा है...",
     genericError: "कुछ गलत हो गया",
     notifications: "सूचनाएँ",
@@ -1381,13 +1382,16 @@ export default {
       pendingHint: "इस फ़्रेम के बदलाव जो अभी कोड में नहीं हैं। उन्हें Build मेनू से बनाएँ।",
       codeChanged: "कोड बदला",
       codeChangedHint:
-        "एक एजेंट ने इस फ़्रेम का कोड बदला है। ऐप को इस पेज पर खोलें, फिर कैप्चर में रीफ़्रेश चुनें।",
+        "एजेंट ने इस फ़्रेम का कोड बदल दिया। इसे Interact में खोलें या कैनवास कॉपी रीफ़्रेश करें।",
       statusUnknown: "स्थिति अज्ञात",
       statusUnknownHint: "यह जाँचा नहीं जा सका कि इस फ़्रेम का कोड बदला या नहीं।",
       origin: "यहाँ से कैप्चर किया गया",
       originWidth: "{{width}} px चौड़ा",
       askAgent: "एजेंट से पूछें",
       openInInteract: "Interact में खोलें",
+      refreshFrame: "ऐप से रीफ़्रेश करें",
+      refreshFrameWarning:
+        "यह फ़्रेम ऐप के मौजूदा पेज से बदल जाएगा। कैनवास कॉपी में किए गए संपादन खो सकते हैं।",
       deleteFrame: "फ़्रेम हटाएँ",
       captured: "{{name}} नाम से कैनवास पर कैप्चर किया गया",
       showOnCanvas: "कैनवास पर दिखाएँ",

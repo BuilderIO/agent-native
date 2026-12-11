@@ -223,6 +223,7 @@ export default {
     },
   },
   common: {
+    cancel: "취소",
     loading: "불러오는 중...",
     genericError: "문제가 발생했습니다.",
     notifications: "알림",
@@ -1381,13 +1382,16 @@ export default {
         "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
       codeChanged: "코드 변경됨",
       codeChangedHint:
-        "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
+        "에이전트가 이 프레임의 코드를 변경했습니다. Interact에서 열거나 캔버스 사본을 새로고침하세요.",
       statusUnknown: "상태 알 수 없음",
       statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
       origin: "캡처 위치",
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
+      refreshFrame: "앱에서 새로고침",
+      refreshFrameWarning:
+        "이 프레임을 앱의 현재 페이지로 바꿉니다. 캔버스 사본에서 한 편집 내용은 사라질 수 있습니다.",
       deleteFrame: "프레임 삭제",
       captured: "캔버스에 캡처됨: {{name}}",
       showOnCanvas: "캔버스에 표시",

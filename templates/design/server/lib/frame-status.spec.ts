@@ -42,6 +42,7 @@ import readAppFrameStatus from "../../actions/read-app-frame-status.js";
 import {
   MAX_STATUS_FRAMES,
   codeChangedFor,
+  codeStatusUnknownFor,
   readFrameStatuses,
 } from "./frame-status.js";
 
@@ -65,14 +66,16 @@ describe("frame status", () => {
     mocks.rows.runs = [];
   });
 
-  it("marks a frame when a run changed its file, a shared style, or files it can't list", () => {
+  it("marks a frame when a run changed its file or a shared style", () => {
     expect(
       codeChangedFor(anchors, [{ changedFiles: ["src/components/Card.tsx"] }]),
     ).toBe(true);
     expect(
       codeChangedFor(anchors, [{ changedFiles: ["app/globals.css"] }]),
     ).toBe(true);
-    expect(codeChangedFor(anchors, [{ changedFiles: null }])).toBe(true);
+    expect(codeChangedFor(anchors, [{ changedFiles: null }])).toBe(false);
+    expect(codeStatusUnknownFor([{ changedFiles: null }])).toBe(true);
+    expect(codeStatusUnknownFor([{ changedFiles: [] }])).toBe(false);
   });
 
   it("leaves a frame alone when runs only touched other files", () => {
@@ -93,12 +96,12 @@ describe("frame status", () => {
     });
     mocks.rows.runs = [staleRun("2026-12-02T09:00:00.000Z")];
     expect(await readFrameStatuses("design-1", NOW)).toEqual({
-      frames: { "frame-1": { codeChanged: false } },
+      frames: { "frame-1": { codeChanged: false, statusUnknown: false } },
       truncated: false,
     });
     mocks.rows.runs = [staleRun("2026-12-02T10:30:00.000Z")];
     expect((await readFrameStatuses("design-1", NOW)).frames).toEqual({
-      "frame-1": { codeChanged: true },
+      "frame-1": { codeChanged: false, statusUnknown: true },
     });
   });
 

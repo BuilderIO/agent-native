@@ -229,6 +229,7 @@ export default {
     },
   },
   common: {
+    cancel: "Abbrechen",
     loading: "Wird geladen...",
     genericError: "Etwas ist schief gelaufen",
     notifications: "Benachrichtigungen",
@@ -1415,7 +1416,7 @@ export default {
         "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
       codeChanged: "Code geändert",
       codeChangedHint:
-        "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
+        "Ein Agent hat den Code dieses Frames geändert. Öffne ihn in Interact oder aktualisiere die Canvas-Kopie.",
       statusUnknown: "Status unbekannt",
       statusUnknownHint:
         "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
@@ -1423,6 +1424,9 @@ export default {
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
+      refreshFrame: "Aus der App aktualisieren",
+      refreshFrameWarning:
+        "Ersetzt diesen Frame durch die aktuelle Seite der App. Änderungen an der Canvas-Kopie gehen möglicherweise verloren.",
       deleteFrame: "Rahmen löschen",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       showOnCanvas: "Auf der Zeichenfläche zeigen",
