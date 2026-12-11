@@ -25,10 +25,12 @@ import {
   ensurePersonalDefaults,
   isWorkspaceResourceOwner,
   organizationIdFromResourceOwner,
-  resourceGet,
   resourceGetByPath,
+  resourceGetMany,
+  resourceGetManySettled,
   resourceList,
   resourceListAccessibleLayers,
+  withResourceReadSnapshot,
   SHARED_OWNER,
   sharedResourceOwner,
   type Resource,
@@ -761,8 +763,9 @@ async function loadInstructionResourcesForPrompt(
     ];
   }
 
-  const fullResources = await Promise.all(
-    sorted.map((resource) => resourceGet(resource.id, { orgId })),
+  const fullResources = await resourceGetMany(
+    sorted.map((resource) => resource.id),
+    orgId === undefined ? {} : { orgId },
   );
   const blocks: string[] = [];
   for (let index = 0; index < sorted.length; index++) {
@@ -894,20 +897,28 @@ async function loadResourceSkillPromptEntries(
         metadataRead + PROMPT_SKILL_READ_BATCH_SIZE,
       );
       metadataRead += skillCandidates.length;
-      const loaded = await Promise.all(
-        skillCandidates.map(async (resource) => ({
-          resource,
-          full: await resourceGet(resource.id, inOrg).catch((error) => {
-            // Without a Required skill's name, someone's same-named skill
-            // could stand in for it, so it fails the prompt, as choices do.
-            if (requiredIds.has(resource.id)) {
-              throw new RequiredSkillReadError(error);
-            }
-            // coercion-ok: an unreadable optional skill is absent from Jev's catalog, not a required prompt failure.
-            return null;
+      const reads = await resourceGetManySettled(
+        skillCandidates.map((resource) => resource.id),
+        inOrg,
+      ).catch((error: unknown) =>
+        skillCandidates.map(
+          (): PromiseSettledResult<Resource | null> => ({
+            status: "rejected",
+            reason: error,
           }),
-        })),
+        ),
       );
+      const loaded = skillCandidates.map((resource, index) => {
+        const read = reads.at(index);
+        if (read?.status === "fulfilled") {
+          return { resource, full: read.value };
+        }
+        if (requiredIds.has(resource.id)) {
+          throw new RequiredSkillReadError(read?.reason);
+        }
+        // coercion-ok: an unreadable optional skill is absent from Jev's catalog, not a required prompt failure.
+        return { resource, full: null };
+      });
       const parsed = loaded.map(({ resource, full }) => ({
         resource,
         full,
@@ -1094,8 +1105,9 @@ async function loadResourceIndexForPrompt(
 
   const listed = resources.slice(0, SHARED_RESOURCE_INDEX_LIMIT);
   const lines: string[] = [];
-  const fullResources = await Promise.all(
-    listed.map((resource) => resourceGet(resource.id, { orgId })),
+  const fullResources = await resourceGetMany(
+    listed.map((resource) => resource.id),
+    orgId === undefined ? {} : { orgId },
   );
   for (let index = 0; index < listed.length; index++) {
     const resource = listed[index]!;
@@ -2037,6 +2049,13 @@ export async function preloadJevContextWithStatus(options: {
  * AGENTS.md and restarting the server is all it takes; Vite HMR invalidates
  * the bundle in dev so changes land instantly.
  */
+const PROMPT_SNAPSHOT_CONTENT_PATHS = [
+  "AGENTS.md",
+  "LEARNINGS.md",
+  "memory/INSTRUCTIONS.md",
+  "memory/MEMORY.md",
+];
+
 export async function loadResourcesForPrompt(
   owner: string,
   compact = false,
@@ -2203,123 +2222,131 @@ export async function loadResourcesForPrompt(
     appDefaultResourceIndex,
     organizationResourceIndex,
     promptContextProviderBlocks,
-  ] = await Promise.all([
-    loadAgentsResourceForPrompt(
-      workspaceOwner,
-      "workspace",
-      promptResourceMaxChars,
-      orgId,
-      resourceReadHint,
-    ),
-    loadInstructionResourcesForPrompt(
-      workspaceOwner,
-      "workspace-instruction",
-      promptResourceMaxChars,
-      compact && runtimeToolHints,
-      orgId,
-      resourceReadHint,
-    ),
-    loadAgentsResourceForPrompt(
-      SHARED_OWNER,
-      includeOrganizationResources ? "app-default" : "shared",
-      promptResourceMaxChars,
-      orgId,
-      resourceReadHint,
-    ),
-    loadInstructionResourcesForPrompt(
-      SHARED_OWNER,
-      includeOrganizationResources
-        ? "app-default-instruction"
-        : "shared-instruction",
-      promptResourceMaxChars,
-      compact && runtimeToolHints,
-      orgId,
-      resourceReadHint,
-    ),
-    includeOrganizationResources
-      ? loadAgentsResourceForPrompt(
-          organizationOwner,
-          "organization",
+  ] = await withResourceReadSnapshot(
+    [owner, SHARED_OWNER, organizationOwner, workspaceOwner, WORKSPACE_OWNER],
+    PROMPT_SNAPSHOT_CONTENT_PATHS,
+    () =>
+      Promise.all([
+        loadAgentsResourceForPrompt(
+          workspaceOwner,
+          "workspace",
           promptResourceMaxChars,
           orgId,
           resourceReadHint,
-        )
-      : Promise.resolve(null),
-    includeOrganizationResources
-      ? loadInstructionResourcesForPrompt(
-          organizationOwner,
-          "organization-instruction",
+        ),
+        loadInstructionResourcesForPrompt(
+          workspaceOwner,
+          "workspace-instruction",
           promptResourceMaxChars,
           compact && runtimeToolHints,
           orgId,
           resourceReadHint,
-        )
-      : Promise.resolve([]),
-    includePersonalResources
-      ? loadAgentsResourceForPrompt(
-          owner,
-          "personal",
+        ),
+        loadAgentsResourceForPrompt(
+          SHARED_OWNER,
+          includeOrganizationResources ? "app-default" : "shared",
           promptResourceMaxChars,
           orgId,
           resourceReadHint,
-        )
-      : Promise.resolve(null),
-    includePersonalResources
-      ? loadInstructionResourcesForPrompt(
-          owner,
-          "personal-instruction",
+        ),
+        loadInstructionResourcesForPrompt(
+          SHARED_OWNER,
+          includeOrganizationResources
+            ? "app-default-instruction"
+            : "shared-instruction",
           promptResourceMaxChars,
           compact && runtimeToolHints,
           orgId,
           resourceReadHint,
-        )
-      : Promise.resolve([]),
-    includePersonalResources
-      ? resourceGetByPath(owner, "memory/INSTRUCTIONS.md", { orgId }).then(
-          (value) => ({ ok: true as const, value }),
-          (error) => ({ ok: false as const, error }),
-        )
-      : Promise.resolve({
-          ok: true as const,
-          value: null as Awaited<ReturnType<typeof resourceGetByPath>>,
+        ),
+        includeOrganizationResources
+          ? loadAgentsResourceForPrompt(
+              organizationOwner,
+              "organization",
+              promptResourceMaxChars,
+              orgId,
+              resourceReadHint,
+            )
+          : Promise.resolve(null),
+        includeOrganizationResources
+          ? loadInstructionResourcesForPrompt(
+              organizationOwner,
+              "organization-instruction",
+              promptResourceMaxChars,
+              compact && runtimeToolHints,
+              orgId,
+              resourceReadHint,
+            )
+          : Promise.resolve([]),
+        includePersonalResources
+          ? loadAgentsResourceForPrompt(
+              owner,
+              "personal",
+              promptResourceMaxChars,
+              orgId,
+              resourceReadHint,
+            )
+          : Promise.resolve(null),
+        includePersonalResources
+          ? loadInstructionResourcesForPrompt(
+              owner,
+              "personal-instruction",
+              promptResourceMaxChars,
+              compact && runtimeToolHints,
+              orgId,
+              resourceReadHint,
+            )
+          : Promise.resolve([]),
+        includePersonalResources
+          ? resourceGetByPath(owner, "memory/INSTRUCTIONS.md", { orgId }).then(
+              (value) => ({ ok: true as const, value }),
+              (error) => ({ ok: false as const, error }),
+            )
+          : Promise.resolve({
+              ok: true as const,
+              value: null as Awaited<ReturnType<typeof resourceGetByPath>>,
+            }),
+        loadResourceSkillPromptEntries(owner, orgId, promptSkills),
+        includeOrganizationResources
+          ? resourceGetByPath(organizationOwner, "LEARNINGS.md", {
+              orgId,
+            }).then(
+              (value) => ({ ok: true as const, value }),
+              (error) => ({ ok: false as const, error }),
+            )
+          : Promise.resolve({ ok: true as const, value: null }),
+        resourceGetByPath(SHARED_OWNER, "LEARNINGS.md", { orgId }).catch(
+          () => null,
+        ),
+        includePersonalMemoryIndex
+          ? resourceGetByPath(owner, "memory/MEMORY.md", { orgId }).catch(
+              (error) => {
+                console.warn(
+                  "[agent-chat] Could not load personal memory index:",
+                  error,
+                );
+                return null;
+              },
+            )
+          : Promise.resolve(null),
+        runtimeToolHints
+          ? loadResourceIndexForPrompt(workspaceOwner, "workspace", orgId)
+          : Promise.resolve(null),
+        runtimeToolHints
+          ? loadResourceIndexForPrompt(SHARED_OWNER, "shared", orgId)
+          : Promise.resolve(null),
+        runtimeToolHints && includeOrganizationResources
+          ? loadResourceIndexForPrompt(organizationOwner, "shared", orgId)
+          : Promise.resolve(null),
+        loadPromptContextProviderBlocks({
+          owner,
+          compact,
+          ...(selfAppId !== undefined ? { selfAppId } : {}),
+          orgId,
         }),
-    loadResourceSkillPromptEntries(owner, orgId, promptSkills),
-    includeOrganizationResources
-      ? resourceGetByPath(organizationOwner, "LEARNINGS.md", { orgId }).then(
-          (value) => ({ ok: true as const, value }),
-          (error) => ({ ok: false as const, error }),
-        )
-      : Promise.resolve({ ok: true as const, value: null }),
-    resourceGetByPath(SHARED_OWNER, "LEARNINGS.md", { orgId }).catch(
-      () => null,
-    ),
-    includePersonalMemoryIndex
-      ? resourceGetByPath(owner, "memory/MEMORY.md", { orgId }).catch(
-          (error) => {
-            console.warn(
-              "[agent-chat] Could not load personal memory index:",
-              error,
-            );
-            return null;
-          },
-        )
-      : Promise.resolve(null),
-    runtimeToolHints
-      ? loadResourceIndexForPrompt(workspaceOwner, "workspace", orgId)
-      : Promise.resolve(null),
-    runtimeToolHints
-      ? loadResourceIndexForPrompt(SHARED_OWNER, "shared", orgId)
-      : Promise.resolve(null),
-    runtimeToolHints && includeOrganizationResources
-      ? loadResourceIndexForPrompt(organizationOwner, "shared", orgId)
-      : Promise.resolve(null),
-    loadPromptContextProviderBlocks({
-      owner,
-      compact,
-      ...(selfAppId !== undefined ? { selfAppId } : {}),
-      orgId,
-    }),
-  ]);
+      ]),
+    { orgId },
+  );
 
   if (!memoryInstructionsResult.ok) {
     throw new Error(

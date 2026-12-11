@@ -119,6 +119,15 @@ vi.mock("../resources/store.js", () => ({
     };
   },
   resourceGet: (...args: any[]) => mocks.resourceGet(...args),
+  resourceGetMany: (ids: string[], options?: unknown) =>
+    Promise.all(ids.map((id) => mocks.resourceGet(id, options))),
+  resourceGetManySettled: (ids: string[], options?: unknown) =>
+    Promise.allSettled(ids.map((id) => mocks.resourceGet(id, options))),
+  withResourceReadSnapshot: (
+    _owners: unknown,
+    _paths: unknown,
+    read: () => Promise<unknown>,
+  ) => read(),
   resourcePut: (...args: any[]) => mocks.resourcePut(...args),
 }));
 
