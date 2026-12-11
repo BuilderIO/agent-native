@@ -25,6 +25,11 @@ import {
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
 import {
+  MAIL_DISCONNECTED_TEXT,
+  mailContentAssertion,
+  mailDisconnectedPreconditionError,
+} from "./qa-mail-precondition.ts";
+import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
@@ -501,6 +506,16 @@ async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
   return (page) => signInThroughUi(page, email, password);
 }
 
+async function assertMailConnected(page: Page, step: Step): Promise<void> {
+  const assertion = mailContentAssertion(step, target.app);
+  if (assertion === null) return;
+  const disconnected = await page
+    .getByText(MAIL_DISCONNECTED_TEXT, { exact: true })
+    .first()
+    .isVisible();
+  if (disconnected) throw mailDisconnectedPreconditionError(assertion);
+}
+
 async function runStep(page: Page, step: Step): Promise<void> {
   if ("ifVisible" in step) {
     const shown = await page
@@ -536,17 +551,19 @@ async function runStep(page: Page, step: Step): Promise<void> {
   else if ("expectUrl" in s) await waitForQaUrl(page, target.app, s.expectUrl);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
-  else if ("expectText" in s)
+  else if ("expectText" in s) {
+    await assertMailConnected(page, s);
     await page
       .getByText(s.expectText)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
-  else if ("expectVisible" in s)
+  } else if ("expectVisible" in s) {
+    await assertMailConnected(page, s);
     await page
       .locator(s.expectVisible)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
-  else if ("expectValue" in s) {
+  } else if ("expectValue" in s) {
     const actual = await page
       .locator(s.expectValue)
       .first()
