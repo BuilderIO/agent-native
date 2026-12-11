@@ -99,7 +99,7 @@ describe("signInLandingLoader", () => {
     const response = signInLandingLoader("/home");
 
     expect(response!.status).toBe(302);
-    expect(response!.headers.get("location")).toBe("/mail/home");
+    expect(response!.headers.get("location")).toBe("/home");
     expect(response!.headers.get("X-Remix-Reload-Document")).toBe("true");
   });
 
@@ -110,7 +110,7 @@ describe("signInLandingLoader", () => {
       signInLandingLoader({
         request: new Request("https://workspace.example/sample"),
       })!.headers.get("location"),
-    ).toBe("/sample/home");
+    ).toBe("/home");
   });
 
   it("preserves workspace entry queries and fragments in the direct home handoff", () => {
@@ -121,9 +121,7 @@ describe("signInLandingLoader", () => {
         "https://workspace.example/sample?filter=unread#item",
       ),
     });
-    expect(response!.headers.get("location")).toBe(
-      "/sample/home?filter=unread#item",
-    );
+    expect(response!.headers.get("location")).toBe("/home?filter=unread#item");
     expect(response!.headers.get("x-agent-native-ssr-key")).toBe("query");
   });
 
@@ -138,7 +136,7 @@ describe("signInLandingLoader", () => {
       });
       const result = signInLandingLoader();
       if (homePath === "/") expect(result).toBeNull();
-      else expect(result!.headers.get("location")).toBe("/sample/inbox");
+      else expect(result!.headers.get("location")).toBe("/inbox");
     },
   );
 
@@ -150,9 +148,7 @@ describe("signInLandingLoader", () => {
       "VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON",
       JSON.stringify({ apps: [{ id: "sample", homePath: "/inbox" }] }),
     );
-    expect(signInLandingLoader()!.headers.get("location")).toBe(
-      "/sample/inbox",
-    );
+    expect(signInLandingLoader()!.headers.get("location")).toBe("/inbox");
   });
 
   it("keeps standalone home entry on the sign-in journey", () => {

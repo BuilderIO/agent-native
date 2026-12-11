@@ -46,23 +46,26 @@ export function signInLandingLoader(
         )?.url ??
         (typeof window === "undefined" ? undefined : window.location.href);
       const location = at ? new URL(at) : undefined;
-      const target = appPath(
-        `${workspaceHome}${location?.search ?? ""}${location?.hash ?? ""}`,
-      );
+      // React Router's own data-request param must not leak into the address.
+      if (location?.searchParams.has("_routes"))
+        location.searchParams.delete("_routes");
+      const homeWithQuery = `${workspaceHome}${location?.search ?? ""}${location?.hash ?? ""}`;
       // Entry routes can show the auth shell before downloading the app shell.
       // Wrap the whole home URL so root c/return query values stay ordinary data.
       const authFirst =
         typeof homePathOrArgs === "object" && homePathOrArgs.authFirst === true;
       // The existing continuation length bound falls back to the plain home.
       const token = authFirst
-        ? encodeContinuation(target, appBasePath()) ||
+        ? encodeContinuation(appPath(homeWithQuery), appBasePath()) ||
           encodeContinuation(appPath(workspaceHome), appBasePath())
         : "";
       const destination = authFirst
         ? `${SIGN_IN_ENTRY_PATH}${
             token ? `?${SIGN_IN_CONTINUATION_PARAM}=${token}` : ""
           }`
-        : target;
+        : // Router-relative: the router adds its basename on client navigation and
+          // the SSR handler adds the mount to document redirects.
+          homeWithQuery;
       return withSsrHtmlContentType(redirectDocument(destination), {
         varyByQuery: true,
       });
