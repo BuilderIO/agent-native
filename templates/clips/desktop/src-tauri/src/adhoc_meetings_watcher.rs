@@ -314,8 +314,10 @@ impl CallEvidence {
         let authoritative = self.mic_is_authoritative(now);
         if self.mic_was_authoritative && !authoritative {
             self.mic_abstained = true;
-            self.call_confirmed = false;
-            self.mic_since = None;
+            if self.mic_dwell.is_some() {
+                self.call_confirmed = false;
+                self.mic_since = None;
+            }
         }
         self.mic_was_authoritative = authoritative;
     }
@@ -1513,8 +1515,11 @@ mod tests {
             native_audio_rule("slack", &evidence),
             crate::call_activity::AudioRule::InputAndOutput
         );
+        let at = start + Duration::from_secs(82);
+        evidence.observe(at, Some(true), false);
+        assert_eq!(evidence.classify(at, Some(true), false), CallState::Pending);
 
-        for secs in (82..=120).step_by(2) {
+        for secs in (84..=120).step_by(2) {
             let at = start + Duration::from_secs(secs);
             let mic = audio_state(
                 native_audio_rule("slack", &evidence),
@@ -1533,16 +1538,21 @@ mod tests {
     }
 
     #[test]
-    fn a_slack_huddle_dwell_needs_unbroken_duplex_audio() {
+    fn a_slack_huddle_dwell_restarts_after_a_quiet_poll() {
+        assert_slack_dwell_restarts_after(Some(false));
+    }
+
+    #[test]
+    fn a_slack_huddle_dwell_restarts_after_an_unreadable_poll() {
+        assert_slack_dwell_restarts_after(None);
+    }
+
+    fn assert_slack_dwell_restarts_after(gap: Option<bool>) {
         let start = Instant::now();
         let mut evidence = CallEvidence::for_platform("slack");
         for secs in (0..=30).step_by(2) {
             let at = start + Duration::from_secs(secs);
-            let mic = match secs % 8 {
-                0 => Some(true),
-                6 => None,
-                _ => Some(false),
-            };
+            let mic = if secs % 6 == 0 { Some(true) } else { gap };
             evidence.observe(at, mic, false);
             assert_ne!(
                 evidence.classify(at, mic, false),
