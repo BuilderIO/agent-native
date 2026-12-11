@@ -755,7 +755,7 @@ export default function PromptPopover({
               <button
                 type="button"
                 data-start-blank-canvas
-                disabled={loading || skipInFlight}
+                disabled={loading || skipInFlight || submissionDisabled}
                 onClick={() => {
                   if (loading || skipInFlightRef.current) return;
                   trackEvent("design_start_mode_selected", {
@@ -841,7 +841,7 @@ export default function PromptPopover({
               type="button"
               variant="ghost"
               size="sm"
-              disabled={loading || skipInFlight}
+              disabled={loading || skipInFlight || submissionDisabled}
               onClick={() => {
                 if (loading || skipInFlightRef.current) return;
                 skipInFlightRef.current = true;

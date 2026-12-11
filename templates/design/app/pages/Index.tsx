@@ -1210,6 +1210,13 @@ export default function Index() {
   }, [createDesign, navigate, t]);
 
   const handleSkipToEditor = useCallback(async () => {
+    if (anStudioFlag.status !== "ready") {
+      if (anStudioFlag.status === "error") {
+        anStudioFlag.refetch();
+        toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
+      }
+      return false;
+    }
     if (selectedTemplate && newDesignMode === "design") {
       try {
         await requireAgentEngineConfiguredForDispatch();
@@ -1235,6 +1242,7 @@ export default function Index() {
     return false;
   }, [
     handleSubmitPrompt,
+    anStudioFlag,
     agentEngine.missing,
     homeContext.contextItems,
     newDesignMode,
