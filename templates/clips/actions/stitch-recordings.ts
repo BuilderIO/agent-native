@@ -112,6 +112,7 @@ export default defineAction({
       );
     }
     const organizationId = ordered[0].organizationId;
+    const firstSource = ordered.values().next();
     const visibility = await getDefaultRecordingVisibility(
       organizationId,
       actionContext?.userEmail ?? ownerEmail,
@@ -164,7 +165,7 @@ export default defineAction({
       createdAt: now,
       updatedAt: now,
       // A server stitch gets its own thumbnail once the video is ready.
-      thumbnailUrl: videoUrl ? ordered[0].thumbnailUrl : null,
+      thumbnailUrl: videoUrl && !firstSource.done ? firstSource.value.thumbnailUrl : null,
       ...(videoUrl
         ? {}
         : { thumbnailStatus: "pending" as const, storageMode: "own" as const }),

@@ -135,7 +135,6 @@ const recording = {
   videoSizeBytes: 10,
 };
 
-/** A response that sends one byte every 30 seconds until it is aborted. */
 function drippingResponse(signal: AbortSignal): Response {
   return new Response(
     new ReadableStream<Uint8Array>({
@@ -485,7 +484,6 @@ describe("durable runner", () => {
       mode: "own",
       provider: { id: "s3" },
     });
-    // A slow source that never stalls: only the job's budget stops it.
     mocks.fetchMedia.mockImplementation(
       async (_url: string, options: { signal: AbortSignal }) =>
         drippingResponse(options.signal),
@@ -499,7 +497,6 @@ describe("durable runner", () => {
       status: "failed",
       reason: expect.stringMatching(/longer than the 13 minutes/),
     });
-    // Failed for good rather than left for the sweep to retry.
     expect(mocks.settle).toHaveBeenCalledWith(
       lease,
       {

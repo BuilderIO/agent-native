@@ -501,7 +501,10 @@ describe.skipIf(!hasFfmpeg)("concatVideoFiles with real ffmpeg", () => {
         ],
         { stdio: "pipe" },
       );
-      expect(webm.status, webm.stderr.toString()).toBe(0);
+      expect({
+        status: webm.status,
+        stderr: webm.stderr.toString(),
+      }).toMatchObject({ status: 0 });
       const out = join(dir, "out.mp4");
       const result = await concatVideoFiles([{ path: a }, { path: b }], out);
       expect(result.plan).toMatchObject({ mode: "reencode", audio: "some" });
@@ -577,7 +580,10 @@ describe.skipIf(!hasFfmpeg)(
           }),
           { stdio: "pipe" },
         );
-        expect(run.status, run.stderr.toString()).toBe(0);
+        expect({
+          status: run.status,
+          stderr: run.stderr.toString(),
+        }).toMatchObject({ status: 0 });
         const sound = soundingSpans(out);
         expect(Math.abs((sound[0]?.start ?? -1) - 2)).toBeLessThan(0.08);
       } finally {

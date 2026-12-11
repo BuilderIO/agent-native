@@ -19,9 +19,7 @@
  *  5. marks the recording ready the way finalize does, or failed with a reason.
  *
  * A worker that dies leaves its lease to run out; the recovery sweep
- * (recoverStitchJobs) dispatches the job again, up to STITCH_MAX_ATTEMPTS. A
- * job that outlasts its time budget (stitchJobBudgetMs) fails instead: a
- * retry would only run out of time again.
+ * (recoverStitchJobs) dispatches the job again, up to STITCH_MAX_ATTEMPTS.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { createWriteStream, existsSync } from "node:fs";
@@ -754,12 +752,7 @@ export class StitchLimitError extends Error {
   }
 }
 
-/**
- * The whole job's time on a Netlify background function, which is stopped at
- * 15 minutes; the rest is left to clean up and settle.
- */
 export const STITCH_BACKGROUND_FUNCTION_BUDGET_MS = 13 * 60_000;
-/** The whole job's time on a long-running server. */
 export const STITCH_LONG_RUNNING_BUDGET_MS = 6 * 60 * 60_000;
 
 export function stitchJobBudgetMs(): number {
@@ -768,7 +761,6 @@ export function stitchJobBudgetMs(): number {
     : STITCH_LONG_RUNNING_BUDGET_MS;
 }
 
-/** The job ran past its time budget. */
 export class StitchTimeLimitError extends StitchLimitError {
   constructor(budgetMs: number) {
     super(
@@ -1226,7 +1218,6 @@ function shortReason(error: unknown): string {
   return reason.length > 300 ? `${reason.slice(0, 297)}...` : reason;
 }
 
-/** The recording changed under the worker, so it is not marked ready. */
 class StitchRecordingChangedError extends Error {
   constructor() {
     super(
@@ -1261,10 +1252,6 @@ function markRecordingFailed(
     .returning({ id: schema.recordings.id });
 }
 
-/**
- * Fails the job, and its recording while that is still processing; throws
- * LeaseLostError once the lease ran out.
- */
 async function failStitch(
   lease: StitchLease,
   recordingId: string,
@@ -1293,11 +1280,6 @@ async function failStitch(
   }
 }
 
-/**
- * Settles the job and flips the recording to ready. Throws LeaseLostError
- * once the lease ran out, and StitchRecordingChangedError, leaving the job
- * unsettled, when the recording was deleted or changed meanwhile.
- */
 async function promoteStitch(
   lease: StitchLease,
   input: {
@@ -1598,10 +1580,6 @@ const ORPHANED_REASON =
   "The stitched recording was deleted or is no longer processing.";
 const EXHAUSTED_REASON = `Stitching was interrupted ${STITCH_MAX_ATTEMPTS} times before it finished, for example by server restarts. Stitch the recordings again.`;
 
-/**
- * Fails a job no worker holds, and its recording if it is still processing.
- * False when a worker holds it now.
- */
 async function failAbandonedStitch(
   recordingId: string,
   reason: string,

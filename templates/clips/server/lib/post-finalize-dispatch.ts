@@ -52,7 +52,6 @@ function postFinalizeProcessorRoute(): string {
   return `${basePath}/api/_agent-native-background/post-finalize-worker`;
 }
 
-/** Whether dispatched jobs run in a Netlify background function (15 minutes). */
 export function postFinalizeRunsInBackgroundFunction(): boolean {
   return dispatchPathTargetsNetlifyBackgroundFunction(
     resolveDurableBackgroundDispatchPath(postFinalizeProcessorRoute()),
@@ -83,7 +82,6 @@ export async function dispatchPostFinalizeJob(args: {
    * Waits for a durable background function to accept the job (a quick 202),
    * but on a long-lived server only lets the request leave, like the default:
    * there the worker runs the job inside that request, which may take long.
-   * A refused durable dispatch throws instead of running the job inline.
    */
   awaitDurableAcceptance?: boolean;
   requestedByEmail?: string;

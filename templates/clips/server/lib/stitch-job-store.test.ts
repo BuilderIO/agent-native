@@ -182,7 +182,6 @@ describe("stitch job leases", () => {
       );
       expect(isLeaseLost(late)).toBe(true);
     }
-    // Nothing the old worker tried landed.
     expect(await job("rec-1")).toMatchObject({
       state: "running",
       lastError: null,

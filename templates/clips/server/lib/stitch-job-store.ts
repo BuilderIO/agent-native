@@ -145,7 +145,6 @@ export async function insertStitchJob(
   });
 }
 
-/** The job's source recordings; throws when the stored list is unreadable. */
 export function stitchJobSourceIds(
   job: Pick<StitchJobRow, "recordingId" | "sourceIdsJson">,
 ): string[] {
