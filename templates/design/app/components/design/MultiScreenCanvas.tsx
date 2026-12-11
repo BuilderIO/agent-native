@@ -1,4 +1,3 @@
-import { useActionMutation } from "@agent-native/core/client/hooks";
 import {
   injectSessionReplayIframeBootstrap,
   SESSION_REPLAY_IFRAME_ATTRIBUTE,
@@ -875,6 +874,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   screens,
   onSourceDemandChange,
   onSourceRetry,
+  onRetryBuild,
+  buildRetryPending,
   zoom,
   activeId,
   selection: {
@@ -13734,6 +13735,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               layoutGridBoardSize={layoutGridBoardSizeById[screen.id] ?? 0}
               screen={screen}
               onSourceRetry={onSourceRetry}
+              onRetryBuild={onRetryBuild}
+              buildRetryPending={buildRetryPending}
               metadata={metadata}
               screenRootComputedStylesById={screenRootComputedStylesById}
               screenRootComputedStyles={
@@ -15318,6 +15321,8 @@ type StaticPreviewHandoff = "over-editor" | "under-editor";
 interface ScreenProps {
   screen: ScreenFile;
   onSourceRetry?: (screenId: string) => void;
+  onRetryBuild?: (screenId: string) => void;
+  buildRetryPending?: boolean;
   metadata: ResolvedScreenMetadata;
   screenRootComputedStylesById?: Record<string, Record<string, string>>;
   screenRootComputedStyles?: Record<string, string>;
@@ -15415,6 +15420,8 @@ const Screen = memo(function Screen({
   layoutGridBoardSize = 0,
   screen,
   onSourceRetry,
+  onRetryBuild,
+  buildRetryPending,
   metadata,
   screenRootComputedStylesById,
   screenRootComputedStyles,
@@ -15477,7 +15484,6 @@ const Screen = memo(function Screen({
   onEditBreakpoint,
 }: ScreenProps) {
   const t = useT();
-  const buildFrames = useActionMutation("build-frame-changes");
   const browserOrigin = useBrowserOrigin();
   const lastStaticPreviewSourceRef = useRef<{
     designId: typeof designId;
@@ -15873,17 +15879,11 @@ const Screen = memo(function Screen({
                     size="sm"
                     variant="ghost"
                     radius="full"
-                    loading={buildFrames.isPending}
+                    loading={buildRetryPending}
                     onClick={(event) => {
                       event.preventDefault();
                       event.stopPropagation();
-                      buildFrames.mutate(
-                        { designId, frameId: screen.id },
-                        {
-                          onError: (error) =>
-                            toast.add({ type: "error", title: error.message }),
-                        },
-                      );
+                      onRetryBuild?.(screen.id);
                     }}
                     onMouseDown={(event) => {
                       event.preventDefault();
@@ -16368,6 +16368,8 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
       next.measuredIframeHeights,
     ) &&
     prev.onSourceRetry === next.onSourceRetry &&
+    prev.onRetryBuild === next.onRetryBuild &&
+    prev.buildRetryPending === next.buildRetryPending &&
     prev.screenContent === next.screenContent &&
     prev.bootDeferred === next.bootDeferred &&
     prev.staticPreview === next.staticPreview &&
