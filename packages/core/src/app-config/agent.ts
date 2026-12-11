@@ -99,6 +99,13 @@ export const agentConfig = z.object({
       env: ["AGENT_MODE"],
       doc: 'Runtime mode. "production" turns off development-only agent behavior.',
     }),
+  runPipeline: z
+    .enum(["current", "resolved"])
+    .default("current")
+    .meta({
+      env: ["AGENT_RUN_PIPELINE"],
+      doc: 'Chat run pipeline. "resolved" loads the context a turn reads before the model call in one parallel step instead of read by read; "current" keeps the original handler.',
+    }),
   interactiveChatTurns: z
     .boolean()
     .default(false)

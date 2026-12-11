@@ -40,6 +40,11 @@ import {
   isUnsupportedBodyWriter,
   lockLegacyBodyWrites,
 } from "./document-body-revision.js";
+import {
+  deleteMirroredDocumentComments,
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "./document-comment-mirror.js";
 import { nextDocumentUpdatedAt } from "./document-updated-at.js";
 import { getCurrentOwnerEmail } from "./documents.js";
 import {
@@ -847,24 +852,40 @@ export async function unlinkDocumentFromNotion(
       ),
     );
 
-  await db
-    .delete(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.ownerEmail, owner),
-        eq(schema.documentComments.authorEmail, "notion@sync"),
-      ),
+  await prepareDocumentCommentMirror();
+  await db.transaction(async (tx) => {
+    const deleted = await tx
+      .delete(schema.documentComments)
+      .where(
+        and(
+          eq(schema.documentComments.documentId, documentId),
+          eq(schema.documentComments.ownerEmail, owner),
+          eq(schema.documentComments.authorEmail, "notion@sync"),
+        ),
+      )
+      .returning({ id: schema.documentComments.id });
+    await deleteMirroredDocumentComments(
+      documentId,
+      deleted.map(({ id }) => id),
     );
-  await db
-    .update(schema.documentComments)
-    .set({ notionCommentId: null })
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.ownerEmail, owner),
-      ),
+  });
+  await db.transaction(async (tx) => {
+    const unlinked = await tx
+      .update(schema.documentComments)
+      .set({ notionCommentId: null })
+      .where(
+        and(
+          eq(schema.documentComments.documentId, documentId),
+          eq(schema.documentComments.ownerEmail, owner),
+        ),
+      )
+      .returning({ id: schema.documentComments.id });
+    await mirrorDocumentComments(
+      tx,
+      documentId,
+      unlinked.map(({ id }) => id),
     );
+  });
 }
 
 export async function getDocumentSyncStatus(

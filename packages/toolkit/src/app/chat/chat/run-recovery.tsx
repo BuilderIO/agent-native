@@ -43,6 +43,7 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconCheck,
@@ -454,8 +455,12 @@ export function BuilderConnectCta({
               <Button
                 type="button"
                 size="sm"
-                loading={connecting}
+                aria-busy={connecting || undefined}
                 onClick={(event) => {
+                  if (connecting) {
+                    event.preventDefault();
+                    return;
+                  }
                   trackSetupFunnelEvent(
                     "integration_method_clicked",
                     "builder",
@@ -470,11 +475,10 @@ export function BuilderConnectCta({
                 data-agent-builder-setup-slot="builder-button"
                 className="shrink-0"
               >
-                {connecting
-                  ? t("agentChat.common.waiting")
-                  : needsReconnect
-                    ? t("agentChat.setup.reconnectBuilder")
-                    : t("agentChat.setup.connectBuilder")}
+                {connecting ? <Spinner /> : null}
+                {needsReconnect
+                  ? t("agentChat.setup.reconnectBuilder")
+                  : t("agentChat.setup.connectBuilder")}
               </Button>
             </DeferredBuilderConnectPopover>
           )}

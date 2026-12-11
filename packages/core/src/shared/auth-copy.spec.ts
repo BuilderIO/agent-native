@@ -47,6 +47,7 @@ describe("native auth copy", () => {
   it.each(LOCALES)("defines entry copy for %s", (locale) => {
     const copy = NATIVE_AUTH_COPY[locale];
     expect(copy.welcomeTitle.trim()).not.toBe("");
+    expect(copy.chatgptButton.trim()).not.toBe("");
     expect(copy.welcomeToApp).toContain("{appName}");
     expect(copy.welcomeSubtitle.trim()).not.toBe("");
     expect(copy.sendMagicLink.trim()).not.toBe("");

@@ -28,7 +28,9 @@ vi.mock("./run-store.js", async (importOriginal) => {
     updateRunStatus: vi.fn(() => Promise.resolve()),
     updateRunStatusIfRunning: vi.fn(() => Promise.resolve(true)),
     markRunAborted: vi.fn(() => Promise.resolve(true)),
-    getRunAbortState: vi.fn(() => Promise.resolve({ aborted: false })),
+    getRunAbortState: vi.fn(() =>
+      Promise.resolve({ aborted: false, status: "running" }),
+    ),
     getRunStatus: vi.fn(() => Promise.resolve("running")),
     bumpRunProgress: vi.fn(() => Promise.resolve(true)),
     setRunInFlightMarker: vi.fn(() => Promise.resolve()),

@@ -1074,6 +1074,10 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
       };
       await getDb().insert(schema.documentComments).values(comment);
       const { commentThreadDigest } = await import("./comment-ai.js");
+      const { copyDocumentComments } =
+        await import("./document-comment-mirror.js");
+      const { commentCopyDifferences } =
+        await import("./document-comment-mirror.test-fixture.js");
       const requestId = `ai-request-${documentId}`;
       await getDb()
         .insert(schema.commentAiRequests)
@@ -1098,6 +1102,7 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         commentAiRequestId: requestId,
         sourceThreadId: comment.threadId,
       });
+      await copyDocumentComments(documentId);
       await decide(suggestion, "accepted");
 
       const after = commentAnchorText((await stored(documentId)).content);
@@ -1107,6 +1112,7 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         .where(eq(schema.documentComments.id, comment.id));
       expect(anchored!.quotedText).toBe("opens");
       expect(anchored!.anchorStartOffset).toBe(after.indexOf("opens"));
+      expect(await commentCopyDifferences(documentId)).toEqual([]);
     },
   );
 });

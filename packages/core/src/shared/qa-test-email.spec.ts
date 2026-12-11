@@ -21,6 +21,13 @@ const TEST_IDENTITIES = [
   "steve+AUTOZ@gmail.com",
   "steve+qa-test-bot-9f2@builder.io",
   "qa-test-bot-9f2@agent-native.com",
+  "qa-fleet-1@fixture-host.mailosaur.net",
+  "qa-fleet-0@fixture-host.mailosaur.net",
+  "qa-fleet-02@fixture-host.mailosaur.net",
+  "\tQA-FLEET-003@FIXTURE-HOST.MAILOSAUR.NET\r\n",
+  "\u00a0qa-fleet-04@fixture-host.mailosaur.net\u00a0",
+  "\ufeffqa-fleet-05@fixture-host.mailosaur.net\u2028",
+  "  QA-FLEET-42@FIXTURE-HOST.MAILOSAUR.NET  ",
   "an-e2e-probe-4471@e2e.agent-native.test",
   "e2e-4471@example.com",
   "beta-sweep@anything.invalid",
@@ -37,6 +44,11 @@ const REAL_USERS = [
   "steve@builder.io",
   "test@gmail.com",
   "qa@acme.co",
+  "customer@fixture-host.mailosaur.net",
+  "qa-fleet-2@other.example.org",
+  "qa-fleet-run@fixture-host.mailosaur.net",
+  "\u0085qa-fleet-06@fixture-host.mailosaur.net\u0085",
+  "qa-fleet-2@fixture-host.mailosaur.net.example.org",
   "demo@startup.io",
   "e2e@realcompany.com",
   "someone@example.company.com",
@@ -118,6 +130,17 @@ describe("testIdentityEmailSql", () => {
           isTestIdentityEmail(row.email, extra),
         );
       }
+
+      const bigQuerySql = testIdentityEmailSql("email", extra, "bigquery");
+      expect(bigQuerySql).toContain("regexp_contains(");
+      expect(bigQuerySql).not.toContain("split_part(");
+      const bigQueryCases = await pg.query<{
+        email: string | null;
+        hit: boolean;
+      }>(
+        `SELECT email, ${bigQuerySql.replace("regexp_contains(", "regexp_like(")} AS hit FROM t`,
+      );
+      expect(bigQueryCases.rows).toEqual(rows);
     } finally {
       await pg.close();
     }

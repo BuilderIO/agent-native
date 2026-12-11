@@ -107,6 +107,7 @@ import { AgentAttributionBadge, CommentEntry } from "./CommentEntry";
 import {
   CommentAvatar,
   CommentIconButton,
+  CommentQuietActions,
   CommentRow,
   renderCommentBody,
   useCommentTimestamp,
@@ -5228,6 +5229,7 @@ function SuggestionThreadView({
     ],
   };
   const error = comments.error ?? reply.error;
+  const decidable = canDecide && suggestion.status === "pending";
   return (
     <div
       ref={focusTarget}
@@ -5353,7 +5355,14 @@ function SuggestionThreadView({
         }
         renderCommentActions={(commentId) =>
           comments.data?.discussion && root ? (
-            <>
+            <CommentQuietActions
+              overlay={
+                decidable &&
+                commentId === thread.comments[0]?.id &&
+                surface === "rail" &&
+                !compact
+              }
+            >
               {comments.data.discussion.canReact ? (
                 <ReviewAddReactionButton
                   documentId={documentId}
@@ -5371,7 +5380,7 @@ function SuggestionThreadView({
                 commentId={commentId}
                 discussion={comments.data.discussion}
               />
-            </>
+            </CommentQuietActions>
           ) : null
         }
         renderCommentBadge={(commentId) =>
@@ -5430,7 +5439,7 @@ function SuggestionThreadView({
           </>
         }
         threadActions={
-          canDecide && suggestion.status === "pending" ? (
+          decidable ? (
             <SuggestionDecisionButtons
               disabled={deciding}
               acceptDisabled={acceptDisabled || unplaceable}

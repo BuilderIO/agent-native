@@ -6,6 +6,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
+import {
+  trackAppRunFinished,
+  trackedAppRunColumns,
+} from "../server/lib/app-runs.js";
 import "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
@@ -83,7 +87,7 @@ export default defineAction({
       .orderBy(desc(schema.designAppRuns.startedAt))
       .limit(1);
     for (const run of running) {
-      await db
+      const stopped = await db
         .update(schema.designAppRuns)
         .set({ outcome: "stopped", finishedAt: new Date().toISOString() })
         .where(
@@ -91,6 +95,15 @@ export default defineAction({
             eq(schema.designAppRuns.id, run.id),
             eq(schema.designAppRuns.outcome, "running"),
           ),
+        )
+        .returning(trackedAppRunColumns());
+      for (const row of stopped)
+        trackAppRunFinished(
+          row,
+          design.ownerEmail,
+          "stopped",
+          undefined,
+          ctx?.omitFromPersistedHistory === true,
         );
     }
     return { stopped: true };

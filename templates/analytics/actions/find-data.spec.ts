@@ -29,6 +29,13 @@ vi.mock("../server/lib/dbt-metric-catalog.js", () => ({
 
 const { default: action } = await import("./find-data");
 
+const NO_SOURCE_MATCHES = {
+  "dbt-semantic-layer": 0,
+  "data-dictionary": 0,
+  "saved-dashboards": 0,
+  "source-index": 0,
+};
+
 describe("find-data scan coverage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -36,6 +43,7 @@ describe("find-data scan coverage", () => {
 
   it("returns distinct scan counts and warns when the source index is incomplete", async () => {
     mocks.searchAnalyticsQueryCatalog.mockResolvedValueOnce({
+      sourceMatches: NO_SOURCE_MATCHES,
       candidates: [],
       searched: 0,
       of: 0,
@@ -94,6 +102,7 @@ describe("find-data scan coverage", () => {
 
   it("keeps missing legacy scan counts unavailable instead of reporting zero", async () => {
     mocks.searchAnalyticsQueryCatalog.mockResolvedValueOnce({
+      sourceMatches: NO_SOURCE_MATCHES,
       candidates: [],
       searched: 0,
       of: 0,
@@ -134,6 +143,7 @@ describe("find-data scan coverage", () => {
 
   it("reports unknown scan counts alongside positive counts", async () => {
     mocks.searchAnalyticsQueryCatalog.mockResolvedValueOnce({
+      sourceMatches: NO_SOURCE_MATCHES,
       candidates: [],
       searched: 0,
       of: 0,
@@ -199,6 +209,7 @@ describe("find-data scan coverage", () => {
       },
     ];
     mocks.searchAnalyticsQueryCatalog.mockResolvedValueOnce({
+      sourceMatches: NO_SOURCE_MATCHES,
       candidates,
       searched: candidates.length,
       of: candidates.length,
@@ -235,6 +246,7 @@ describe("find-data scan coverage", () => {
 
   it("warns when generated source-index references have aged past the refresh window", async () => {
     mocks.searchAnalyticsQueryCatalog.mockResolvedValueOnce({
+      sourceMatches: NO_SOURCE_MATCHES,
       candidates: [],
       searched: 0,
       of: 0,
@@ -293,6 +305,7 @@ describe("find-data scan coverage", () => {
     const lookup = Promise.resolve({ status: "unavailable" });
     mocks.loadDbtMetricCatalog.mockReturnValueOnce(lookup);
     mocks.searchAnalyticsQueryCatalog.mockResolvedValueOnce({
+      sourceMatches: NO_SOURCE_MATCHES,
       candidates: [],
       searched: 0,
       of: 0,
@@ -323,6 +336,7 @@ describe("find-data scan coverage", () => {
 
   it("tells the agent how to query a live dbt metric it returns", async () => {
     mocks.searchAnalyticsQueryCatalog.mockResolvedValueOnce({
+      sourceMatches: { ...NO_SOURCE_MATCHES, "dbt-semantic-layer": 3 },
       candidates: [
         {
           kind: "data-dictionary",
@@ -344,6 +358,7 @@ describe("find-data scan coverage", () => {
       dbtSemanticLayer: {
         status: "available",
         liveMetricCount: 1,
+        metrics: [{ name: "weekly_active_users", type: "CUMULATIVE" }],
         connections: [
           {
             id: "conn-prod",
@@ -361,6 +376,17 @@ describe("find-data scan coverage", () => {
       origin: "dbt-semantic-layer",
       dbtSemanticLayer: { metricName: "weekly_active_users" },
     });
+    expect(result.sources).toContainEqual(
+      expect.objectContaining({
+        source: "dbt-semantic-layer",
+        status: "available",
+        matched: 3,
+        returned: 1,
+      }),
+    );
+    expect(result.guidance).toContain(
+      "`dbtSemanticLayer.metrics` lists every live metric",
+    );
     expect(result.guidance).toContain(
       "query one with `query-dbt-semantic-metric`, passing its exact `metricName` and a listed connection id as `connectionId`",
     );

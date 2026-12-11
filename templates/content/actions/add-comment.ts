@@ -34,6 +34,10 @@ import {
   T3_CODE_SUBMISSION_SOURCE,
 } from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import { t3AgentTags } from "../server/lib/t3-agent-tags.js";
 import { displayNameFromEmail } from "../shared/author-name.js";
 import {
@@ -573,6 +577,7 @@ export async function addCommentWithGuard(
   };
 
   let webhookEvents = 0;
+  await prepareDocumentCommentMirror();
   const inserted = await db.transaction(async (tx) => {
     const existingReceipt = async () => {
       const [existing] = await tx
@@ -735,6 +740,7 @@ export async function addCommentWithGuard(
         actor: { kind: actorKind, email: email.trim().toLowerCase() },
       },
     );
+    await mirrorDocumentComments(tx, documentId, [id]);
     return true;
   });
   if (!inserted) return { id, threadId, notified: null, replayed: true };

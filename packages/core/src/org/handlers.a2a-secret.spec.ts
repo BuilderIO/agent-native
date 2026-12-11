@@ -141,6 +141,7 @@ vi.mock("../server/social-sign-in-providers.js", () => ({
     emailPassword: true,
     google: true,
     github: false,
+    chatgpt: false,
   }),
 }));
 
@@ -1576,6 +1577,7 @@ describe("getMyOrgHandler", () => {
       emailPassword: true,
       google: true,
       github: false,
+      chatgpt: false,
     });
   });
 

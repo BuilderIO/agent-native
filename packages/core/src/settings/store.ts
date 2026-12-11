@@ -1,26 +1,15 @@
 import type { EventEmitter } from "node:events";
 
+import { requestScopedMap } from "../cache/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureIndexExists, ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { captureError } from "../server/capture-error.js";
-import { requestMemoKey } from "../server/request-memo.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
 import { createEventEmitter } from "../shared/optional-node-builtins.js";
 
-const _requestSettingsCache = new WeakMap<object, Map<string, string | null>>();
-
-function requestSettingsCache(): Map<string, string | null> | null {
-  const memoKey = requestMemoKey();
-  if (!memoKey) return null;
-  let cache = _requestSettingsCache.get(memoKey);
-  if (!cache) {
-    cache = new Map();
-    _requestSettingsCache.set(memoKey, cache);
-  }
-  return cache;
-}
+const requestSettingsCache = requestScopedMap<string | null>();
 
 let _emitter: EventEmitter | undefined;
 

@@ -130,12 +130,8 @@ test("draws an overlaid play triangle, fills both, and converts the grouped laye
 
   const ellipseFrom = await snappedPagePoint(app, { x: 70, y: 210 });
   const ellipseTo = await snappedPagePoint(app, { x: 150, y: 290 });
-  // oracle-change: shapes live in the Frame group's options menu now; there is no separate Shapes group.
-  await page
-    .locator("[data-design-bottom-toolbar]")
-    .getByRole("button", { name: "Frame options" })
-    .click();
-  await page.getByRole("menuitem", { name: "Ellipse" }).click();
+  // oracle-change: shapes are armed by shortcut now; the toolbar has no Shapes menu.
+  await page.keyboard.press("o");
   await page.mouse.move(ellipseFrom.page.x, ellipseFrom.page.y);
   await page.mouse.down();
   await page.mouse.move(ellipseTo.page.x, ellipseTo.page.y, { steps: 12 });

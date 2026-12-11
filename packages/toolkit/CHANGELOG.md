@@ -1,5 +1,58 @@
 # @agent-native/toolkit
 
+## 0.241.0
+
+### Minor Changes
+
+- 0f0a321: Add `@agent-native/toolkit/markdown-splice`, which writes an edited document back to its Markdown file so the file changes only where the document did. Unchanged blocks keep their original bytes in any formatting, a changed paragraph changes only the words that differ, frontmatter keys are edited in place with comments and quoting kept, and raw HTML, math and MDX syntax are never rewritten. A change it can't make exactly is refused with a reason instead of written loosely.
+- 49cb6a1: Add Sign in with ChatGPT (OpenAI OIDC) support via `OPENAI_CLIENT_ID` / `OPENAI_CLIENT_SECRET`, including Better Auth `genericOAuth` OIDC integration, localized sign-in button with `data-oai-siwc-button` attributes, and organization sign-in method reporting.
+
+### Patch Changes
+
+- 7b3baa8: The composer shows a "Waiting to send" notice with a Cancel button while before-send checks run, and keeps the draft when cancelled.
+- cb86b70: Halve the grid backdrop opacity on hosted login and sign-up pages in both themes, through a new `--grid-backdrop-opacity` input on the grid backdrop part.
+- 4ca645e: Chat tab strip now uses the shared pill tabs and shows only whole tabs (the rest move into an "Open chats" menu). Adds `TabsTabClose` and its pill styles for a close button inside the active tab. The chat switcher menu rows are plain menu items without an inline close button.
+- 7b3baa8: The composer now says "Building design changes" with a Cancel action while AN Studio builds pending edits, instead of "Waiting to send".
+- 9357270: Hide the composer plus menu's section titles visually and keep them as group labels for screen readers; separators now do the grouping.
+- 9357270: Reword the "Connect to your agent" pill to "Connect all your agents", set it in the strong label style, and show Claude, Cursor, Codex and Grok overlapped tightly, with Cursor and Grok inverted in dark mode like OpenAI.
+- d680a08: Show the Connect all your agents pill only on empty home composers, and remove it from MCP server settings.
+- dd6b083: The first page load keeps at most 4 of the app's own server requests in flight at once, with the page's own reads first, so a fresh serverless deploy wakes a few instances instead of one per request. Background reads (status checks, the runs tray, the model list, credit status and similar) are sent with `priority: "low"`, which `callAction` and `useActionQuery` now accept. The MCP connect identity is shared only while its request is in flight.
+- dd6b083: Send one request on first load for the model picker's engine list, the MCP connect identity and the Builder connection status, instead of one per mounted component.
+- 9357270: Let an app draw the "Connect to your agent" pill above the home title (`PromptHome` `connectPillAbove`) and limit it to home heroes (`ConnectToYourAgentScopeProvider`); both are opt-in and the default is unchanged.
+- 9357270: Presence avatars pick white or near-black initials, whichever has the higher contrast on the user's color.
+- 9357270: Draw tooltips dark in either theme, with an arrow pointing at their trigger. They fade in without overshoot and fade out quickly.
+- 760efbd: `SharedRichEditor` with an empty `value` and a live Y.Doc no longer clears text a peer wrote after the editor mounted when this tab later becomes the lead client or its awareness changes.
+- d77cee5: Use Radix icons for the shared design parts' controls (checkbox, menu, select, combobox, dialog, toast, layer tree, number field, color picker, layout and selection properties).
+
+  A select trigger takes a leading `icon`.
+
+- Release all public npm packages with a patch version bump.
+- 9357270: Draw success toasts in the neutral color; green is now opt-in with `color: "success"`.
+- e5f4ea0: Show plain-language tool approval questions and hide expandable tool arguments while an action is awaiting approval.
+- e376052: Use a localized headline for shared Agent-Native sign-in and show release badges only on app-branded sign-in pages.
+- 10fc029: Let the stacked `@` menu rows, a name over an email or description, grow to fit both lines instead of clipping the second at the one-line button height.
+- 1402ffa: Add an optional app scope for consumers running the shared template inventory tests.
+- 7d49bf4: Fix voice dictation delivering a duplicated sentence when the upload path falls back to the live speech preview transcript.
+- 9357270: Let the font weight picker group its options into sections and stop listing an empty tokens row.
+- Updated dependencies [cb86b70]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [4ca645e]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies
+- Updated dependencies [d77cee5]
+- Updated dependencies [9357270]
+  - @agent-native/design-system@0.241.0
+  - @agent-native/agentkit@0.241.0
+
 ## 0.240.2
 
 ### Patch Changes
@@ -2082,19 +2135,5 @@
 - 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
 - f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
 - 03711a6: Keep app launch loaders animated across remounts, randomize their labels, and smoothly resize the centered label.
-
-## 0.18.0
-
-### Minor Changes
-
-- 163dd55: Add a shared font family picker for design and editor toolbars.
-
-### Patch Changes
-
-- 844fa10: Show the AI initials in collaborator presence avatars and expose the editing status on hover.
-- 4af2889: Use the cube loader for app shells and agent activity, with long-running hints delayed to five minutes.
-- Release all public npm packages with a patch version bump.
-- dcc9f89: Remove the separate AI editing pill so the agent presence circle carries the status tooltip.
-- 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

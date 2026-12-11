@@ -60,11 +60,6 @@ export function isRightInspectorVisible({
   );
 }
 
-/**
- * Canvas width the right inspector reserves. Minimal UI floats the inspector
- * over the canvas: reserving its width would refit the screen narrower the
- * moment something is selected.
- */
 export function rightInspectorCanvasInset({
   visible,
   width,
@@ -77,15 +72,5 @@ export function rightInspectorCanvasInset({
   return visible && !minimalUi ? width : 0;
 }
 
-export const DOCKED_RIGHT_INSPECTOR_CLASSNAME =
+export const RIGHT_INSPECTOR_CLASSNAME =
   "absolute inset-y-0 right-0 z-[70] hidden h-full min-h-0 flex-col bg-surface-nav md:flex";
-
-// Stops above the bottom toolbar while the pane is too narrow to sit beside it.
-export const FLOATING_RIGHT_INSPECTOR_CLASSNAME =
-  "absolute top-3 right-3 bottom-[76px] z-[70] flex min-h-0 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface-nav shadow-elevation-3 min-[1000px]:bottom-3";
-
-export function rightInspectorPanelClassName(minimalUi: boolean): string {
-  return minimalUi
-    ? FLOATING_RIGHT_INSPECTOR_CLASSNAME
-    : DOCKED_RIGHT_INSPECTOR_CLASSNAME;
-}

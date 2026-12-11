@@ -9,9 +9,19 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Clips links to the Agent-Native desktop app for macOS.
 
+### Fixed
+
+- When the network drops while you record, live upload keeps retrying until it's back instead of giving up after a few tries, and if it still can't finish after you press Stop, the clip is kept so you can retry it from the Clips menu.
+
 ### Changed
 
 - Asking for access to a private clip now works the way it does in Content. A link you can't open says whether you don't have access, the clip doesn't exist, or it's in the trash. Signed in, you can request access with an optional note; signed out, you sign in first and come back to the link. The owner gets one notification and one email, and approves from the email, the notification or the Share dialog; your open page then turns into the clip. Approval links from emails sent before this change open the clip instead.
+
+## 2026-12-03
+
+### Fixed
+
+- Capture hosts no longer report an error when disarmed during an in-flight poll.
 
 ## 2026-11-30
 
@@ -24,6 +34,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - A brief server error from the upload service at the start or end of an upload is now retried instead of failing the recording.
 
 ## 2026-11-28
+
+### Improved
+
+- The Mac desktop app records at up to 1080p, instead of 720p, when your Clips server keeps recordings in its own storage, and captures regions and scaled displays at the pixels the screen draws them with, so small text stays sharp.
 
 ### Fixed
 
@@ -184,6 +198,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- The recording timer no longer jumps ahead by the length of the pause when you resume.
 - When saving part of a clip is slow after a pause or during a recording longer than five minutes, Clips now waits up to two minutes for it to finish instead of giving up after ten seconds.
 
 ## 2026-11-03
@@ -1300,12 +1315,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Agent views now show the agent's name from the link it was given, and unidentified agents are labeled Unknown agent with their user-agent on hover.
 - Clip cards and the watch/share page header now show agent views next to human views without opening view details.
 - The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
-
-## 2026-07-30
-
-### Fixed
-
-- Meeting microphone transcription works reliably from the first start.
-- Workflow generation now stops retrying after repeated failures instead of remaining active indefinitely.
 
 For the full list of updates, see the [changelog folder](./changelog/).

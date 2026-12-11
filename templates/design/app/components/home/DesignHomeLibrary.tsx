@@ -39,6 +39,7 @@ export function DesignHomeLibrary({
     >
       <Tabs
         className="agent-prompt-home-tabs"
+        variant="pill"
         value={activeValue}
         onValueChange={(nextValue) => {
           if (nextValue === "templates" || nextValue === "recent") {
