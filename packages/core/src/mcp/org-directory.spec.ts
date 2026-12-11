@@ -1061,6 +1061,75 @@ describe("fetchOrgApps", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(2);
   });
 
+  it("answers from the last directory once its cache expires and refreshes behind it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const directory = (id: string) =>
+      new Response(
+        JSON.stringify({
+          apps: [{ id, name: id, url: `https://${id}.acme.com` }],
+        }),
+        { status: 200 },
+      );
+    let releaseRefresh: (response: Response) => void = () => {};
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(directory("calendar"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<Response>((resolve) => {
+            releaseRefresh = resolve;
+          }),
+      );
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgApps({ selfId: "mail" });
+    vi.setSystemTime(Date.now() + 61_000);
+
+    const stale = await fetchOrgApps({ selfId: "mail" });
+    expect(stale.map((app) => app.id)).toEqual(["calendar"]);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+
+    releaseRefresh(directory("slides"));
+    await vi.waitFor(async () =>
+      expect(
+        (await fetchOrgApps({ selfId: "mail" })).map((app) => app.id),
+      ).toEqual(["slides"]),
+    );
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("stops answering from the last directory once the caller is refused", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(new Response("forbidden", { status: 403 }));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgAppsResult({ selfId: "mail" });
+    vi.setSystemTime(Date.now() + 61_000);
+    await fetchOrgAppsResult({ selfId: "mail" });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+
+    await vi.waitFor(async () =>
+      expect(await fetchOrgAppsResult({ selfId: "mail" })).toEqual({
+        status: "unavailable",
+        reason: "authorization",
+      }),
+    );
+    vi.useRealTimers();
+  });
+
   it("caches transient failures for 30 seconds, scoped by principal", async () => {
     vi.useFakeTimers();
     process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";

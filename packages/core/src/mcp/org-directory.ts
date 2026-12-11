@@ -59,6 +59,7 @@ export interface OrgApp {
 
 const SUCCESS_TTL_MS = 60_000;
 const UNAVAILABLE_TTL_MS = 30_000;
+const STALE_SUCCESS_TTL_MS = 24 * 60 * 60_000;
 type CacheResult = OrgDirectoryFetchResult;
 interface CacheEntry {
   result: CacheResult;
@@ -85,6 +86,8 @@ export type OrgDirectoryFetchResult =
   | { status: "unavailable"; reason: OrgDirectoryUnavailableReason };
 
 const cache = new Map<string, CacheEntry>();
+const lastAvailable = new Map<string, { apps: OrgApp[]; staleUntil: number }>();
+const refreshing = new Map<string, Promise<unknown>>();
 
 export function resolveOrgDirectoryOrigin(
   env: NodeJS.ProcessEnv = process.env,
@@ -349,6 +352,7 @@ function normalizeOrgWorkspaceDirectoryBaseUrl(value: string): string | null {
 async function fetchOrgAppsAtBaseUrl(
   opts: FetchOrgAppsOptions | undefined,
   strictValidation: boolean,
+  serveStale = true,
 ): Promise<OrgDirectoryFetchResult> {
   const env = opts?.env ?? process.env;
   const hasExplicitBaseUrl = opts?.directoryBaseUrl !== undefined;
@@ -376,6 +380,19 @@ async function fetchOrgAppsAtBaseUrl(
       return true;
     });
 
+  const staleResult = (key: string): OrgDirectoryFetchResult | undefined => {
+    if (!serveStale) return undefined;
+    const stale = lastAvailable.get(key);
+    if (!stale || stale.staleUntil <= Date.now()) return undefined;
+    if (!refreshing.has(key)) {
+      const refresh = fetchOrgAppsAtBaseUrl(opts, strictValidation, false)
+        .catch(() => undefined)
+        .finally(() => refreshing.delete(key));
+      refreshing.set(key, refresh);
+    }
+    return { status: "available", apps: stripSelf(stale.apps) };
+  };
+
   let cacheKey: string | null = null;
   const serviceOrgId = opts?.serviceOrgId?.trim();
   if (serviceOrgId) {
@@ -391,6 +408,8 @@ async function fetchOrgAppsAtBaseUrl(
         ? { status: "available", apps: stripSelf(cached.result.apps) }
         : cached.result;
     }
+    const stale = staleResult(serviceCacheKey);
+    if (stale) return stale;
     cacheKey = serviceCacheKey;
   }
   try {
@@ -417,6 +436,8 @@ async function fetchOrgAppsAtBaseUrl(
           ? { status: "available", apps: stripSelf(cached.result.apps) }
           : cached.result;
       }
+      const stale = staleResult(cacheKey);
+      if (stale) return stale;
     }
 
     const [{ resolveVercelDeploymentProtectionHeaders }, { ssrfSafeFetch }] =
@@ -463,6 +484,10 @@ async function fetchOrgAppsAtBaseUrl(
             result: { status: "available", apps },
             expiresAt: Date.now() + SUCCESS_TTL_MS,
           });
+          lastAvailable.set(cacheKey, {
+            apps,
+            staleUntil: Date.now() + STALE_SUCCESS_TTL_MS,
+          });
         }
         return { status: "available", apps: stripSelf(apps) };
       }
@@ -480,6 +505,13 @@ async function fetchOrgAppsAtBaseUrl(
                   ? "server-error"
                   : "http-error",
       };
+      if (
+        cacheKey &&
+        (unavailable.reason === "unauthorized" ||
+          unavailable.reason === "authorization")
+      ) {
+        lastAvailable.delete(cacheKey);
+      }
       if (cacheKey && unavailable.reason === "server-error") {
         cache.set(cacheKey, {
           result: unavailable,
@@ -551,6 +583,8 @@ export async function fetchOrgApps(
 
 export function _resetOrgDirectoryCache(): void {
   cache.clear();
+  lastAvailable.clear();
+  refreshing.clear();
 }
 
 async function resolveOrgDirectoryCallerAuth(audience: string): Promise<{
