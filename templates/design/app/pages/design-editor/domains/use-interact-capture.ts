@@ -51,7 +51,11 @@ import {
   screenIdForInteractFrame,
   type InteractCaptureSupport,
 } from "../interact-capture-frames";
-import { type BuildLanding, nextBuildLanding } from "./build-landing";
+import {
+  type BuildLanding,
+  nextBuildLanding,
+  readyTickKey,
+} from "./build-landing";
 
 type Translate = (key: string, values?: Record<string, unknown>) => string;
 
@@ -217,6 +221,8 @@ export function useInteractCapture({
     id: string;
     name: string;
     mode: "page" | "visible";
+    route: string;
+    buildRunning: boolean;
     buildBatchId?: string;
   } | null;
   t: Translate;
@@ -688,10 +694,13 @@ export function useInteractCapture({
         setReadyScreenIds((current) =>
           current.has(readyId) ? current : new Set(current).add(readyId),
         );
-        setReadyTicks((current) => ({
-          ...current,
-          [readyId]: (current[readyId] ?? 0) + 1,
-        }));
+        if (typeof data.route === "string") {
+          const key = readyTickKey(readyId, data.route);
+          setReadyTicks((current) => ({
+            ...current,
+            [key]: (current[key] ?? 0) + 1,
+          }));
+        }
         if (anStudioEnabled) {
           postToInteractFrame(frame, { type: INTERACT_ALT_STATE, down: false });
         }
@@ -766,12 +775,18 @@ export function useInteractCapture({
     return () => window.removeEventListener("message", onMessage);
   }, [anStudioEnabled, interactActive, saveCapture, showPick, stopSelect]);
 
-  const readyTick = refreshFrame ? (readyTicks[refreshFrame.id] ?? 0) : 0;
+  const readyKey = refreshFrame
+    ? readyTickKey(refreshFrame.id, refreshFrame.route)
+    : null;
+  const readyTick = readyKey ? (readyTicks[readyKey] ?? 0) : 0;
   const landingRef = useRef<BuildLanding | null>(null);
   useEffect(() => {
     const next = nextBuildLanding(
       landingRef.current,
-      refreshFrame?.buildBatchId,
+      {
+        batchId: refreshFrame?.buildBatchId,
+        running: refreshFrame?.buildRunning ?? false,
+      },
       readyTick,
     );
     if (!next.refresh || !refreshFrame) {

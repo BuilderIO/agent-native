@@ -767,13 +767,14 @@ export function useEditorModes({
     const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
     const batch = pageFrameBuild.data?.batch;
+    const running = pageFrameBuild.data?.running ?? false;
     return {
       id: frame.id,
       name: frame.name,
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
-      ...(batch && !pageFrameBuild.data?.running
-        ? { buildBatchId: batch.batchId }
-        : {}),
+      route: frame.route,
+      buildRunning: running,
+      ...(batch && !running ? { buildBatchId: batch.batchId } : {}),
     };
   }, [
     capturedFrameAtPage,
