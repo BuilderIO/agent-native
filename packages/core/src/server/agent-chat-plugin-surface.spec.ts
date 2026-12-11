@@ -707,9 +707,7 @@ describe("interactive agent run options — wiring guards", () => {
       encoding: "utf-8",
     });
 
-    const handlerCallSites = [
-      ...source.matchAll(/createChatRunHandler\(\{/g),
-    ];
+    const handlerCallSites = [...source.matchAll(/createChatRunHandler\(\{/g)];
     const handlerBlocks = handlerCallSites.map((handlerCallSite, index) => {
       const start = handlerCallSite.index ?? 0;
       const end = handlerCallSites[index + 1]?.index ?? source.length;
