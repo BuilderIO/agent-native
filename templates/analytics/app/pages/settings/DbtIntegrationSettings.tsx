@@ -223,7 +223,7 @@ function DbtConnectionGroup() {
 
   async function saveConnection() {
     setSaveError("");
-    // Checked before the token write (here and by the checkOnly save below):
+    // Checked before the token write (here and by the prepare call below):
     // saveApiKeyValue overwrites the stored token, and a refused save would
     // otherwise leave that new token in place.
     const environment = validateEnvironmentId(shown.environmentId);
@@ -247,7 +247,7 @@ function DbtConnectionGroup() {
         semanticLayerBaseUrl: baseUrl.value,
       };
       if (value) {
-        await save.mutateAsync({ ...fields, checkOnly: true });
+        await save.mutateAsync({ ...fields, prepareTokenReplacement: true });
         await saveApiKeyValue({
           name: DBT_SEMANTIC_LAYER_TOKEN_KEY,
           value,

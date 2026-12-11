@@ -24,6 +24,26 @@ import {
 } from "../server/lib/dbt-connection.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
 
+// upsertWorkspaceConnection replaces these lists and account fields outright,
+// so anything omitted here is reset on every save.
+function connectionFields(
+  existing:
+    | Awaited<ReturnType<typeof resolveWorkspaceConnectionsForApp>>[number]
+    | undefined,
+) {
+  return {
+    ...(existing ? { id: existing.id } : {}),
+    provider: DBT_PROVIDER_ID,
+    label: existing?.label ?? DBT_CONNECTION_LABEL,
+    accountId: existing?.accountId ?? null,
+    accountLabel: existing?.accountLabel ?? null,
+    scopes: existing?.scopes ?? [],
+    allowedApps: existing?.allowedApps ?? [ANALYTICS_APP_ID],
+    allowedUsers: existing?.allowedUsers ?? [],
+    allowedUserGroups: existing?.allowedUserGroups ?? [],
+  };
+}
+
 export default defineAction({
   mcpAnnotations: {
     readOnlyHint: false,
@@ -31,7 +51,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN. Requires an organization owner or admin. Replaces the saved environment and URL, keeps the connection's app access, scopes, and groups.",
+    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN, after a prepareTokenReplacement call when replacing one. Requires an organization owner or admin. Replaces the saved environment and URL, keeps the connection's app access, scopes, and groups.",
   schema: z.object({
     environmentId: z
       .string()
@@ -39,15 +59,15 @@ export default defineAction({
     semanticLayerBaseUrl: z
       .string()
       .describe("HTTPS Semantic Layer GraphQL URL on dbt.com or getdbt.com."),
-    checkOnly: z
+    prepareTokenReplacement: z
       .boolean()
       .optional()
       .describe(
-        "Run every check except the saved-token check and write nothing; returns { checked: true }.",
+        "Call before replacing the org token: runs every check except the saved-token check, then marks the existing connection as checking so nothing sends the token until the full save; returns { prepared: true }.",
       ),
   }),
   outputSchema: z.union([
-    z.object({ checked: z.literal(true) }),
+    z.object({ prepared: z.literal(true) }),
     z.object({
       connectionId: z.string(),
       status: z.string(),
@@ -115,9 +135,22 @@ export default defineAction({
         { errorCode: "dbt_connection_ambiguous", statusCode: 409 },
       );
     }
-    // The UI writes the org token before saving, so it checks first: a save
-    // refused here after that write would leave a replaced token behind.
-    if (input.checkOnly) return { checked: true as const };
+    const existing = visible.at(0);
+
+    // The UI replaces the org token before saving. Until the save points the
+    // connection at the new account, a connected row would send that token to
+    // the old one, so the row is parked first; a refused save never gets here.
+    if (input.prepareTokenReplacement) {
+      if (existing) {
+        await upsertWorkspaceConnection({
+          ...connectionFields(existing),
+          status: "checking",
+          config: existing.config,
+          credentialRefs: existing.credentialRefs,
+        });
+      }
+      return { prepared: true as const };
+    }
 
     const tokenConfigured = await hasAppSecret({
       key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
@@ -131,25 +164,13 @@ export default defineAction({
       );
     }
 
-    const existing = visible[0];
-
-    // upsertWorkspaceConnection replaces these lists and account fields
-    // outright, so anything omitted here is reset on every save.
     const connection = await upsertWorkspaceConnection({
-      id: existing?.id,
-      provider: DBT_PROVIDER_ID,
-      label: existing?.label ?? DBT_CONNECTION_LABEL,
-      accountId: existing?.accountId ?? null,
-      accountLabel: existing?.accountLabel ?? null,
+      ...connectionFields(existing),
       status: "connected",
-      scopes: existing?.scopes ?? [],
       config: {
         [DBT_BASE_URL_CONFIG_KEY]: baseUrl.value,
         [DBT_ENVIRONMENT_CONFIG_KEY]: environment.value,
       },
-      allowedApps: existing?.allowedApps ?? [ANALYTICS_APP_ID],
-      allowedUsers: existing?.allowedUsers ?? [],
-      allowedUserGroups: existing?.allowedUserGroups ?? [],
       credentialRefs: [
         {
           key: DBT_SEMANTIC_LAYER_TOKEN_KEY,

@@ -207,8 +207,13 @@ describe("save-dbt-connection", () => {
       status: "connected",
     });
     expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
-      expect.objectContaining({ id: undefined, allowedApps: ["analytics"] }),
+      expect.objectContaining({ allowedApps: ["analytics"] }),
     );
+    // oracle-change: a new row now omits `id` instead of passing undefined
+    // (exactOptionalPropertyTypes); either way no existing row is targeted.
+    expect(
+      mocks.upsertWorkspaceConnection.mock.calls.at(0)?.[0],
+    ).not.toHaveProperty("id");
   });
 
   it("carries forward the existing row's id, label, app access, scopes, and groups on re-save", async () => {
@@ -236,20 +241,38 @@ describe("save-dbt-connection", () => {
     );
   });
 
-  it("checks a save without the token or a write, and still refuses an ambiguous one", async () => {
+  it("parks the existing connection before a token replacement, without checking the token", async () => {
     mocks.hasAppSecret.mockResolvedValue(false);
 
     await expect(
-      action.run({ ...validInput, checkOnly: true }, {} as never),
-    ).resolves.toEqual({ checked: true });
-    expect(mocks.hasAppSecret).not.toHaveBeenCalled();
+      action.run({ ...validInput, prepareTokenReplacement: true }, {} as never),
+    ).resolves.toEqual({ prepared: true });
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
 
+    mocks.listWorkspaceConnectionsForApp.mockResolvedValue([
+      { ...existingRow, status: "connected" },
+    ]);
+    await expect(
+      action.run({ ...validInput, prepareTokenReplacement: true }, {} as never),
+    ).resolves.toEqual({ prepared: true });
+    expect(mocks.hasAppSecret).not.toHaveBeenCalled();
+    expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "conn_dbt_1",
+        status: "checking",
+        config: existingRow.config,
+        allowedApps: ["analytics", "design"],
+      }),
+    );
+  });
+
+  it("refuses an ambiguous token replacement before writing anything", async () => {
     mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([
       existingRow,
       { ...existingRow, id: "conn_dbt_2", label: "Staging dbt" },
     ]);
     await expect(
-      action.run({ ...validInput, checkOnly: true }, {} as never),
+      action.run({ ...validInput, prepareTokenReplacement: true }, {} as never),
     ).rejects.toMatchObject({ errorCode: "dbt_connection_ambiguous" });
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
   });

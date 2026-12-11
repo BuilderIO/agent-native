@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   resolveWorkspaceConnectionsForApp: vi.fn(),
   executeProviderApiRequest: vi.fn(),
-  hasAppSecret: vi.fn(),
+  readAppSecretVersion: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
@@ -14,7 +14,7 @@ vi.mock("./provider-api.js", () => ({
 }));
 vi.mock("./provider-credentials.js", () => ({ ANALYTICS_APP_ID: "analytics" }));
 vi.mock("@agent-native/core/secrets", () => ({
-  hasAppSecret: mocks.hasAppSecret,
+  readAppSecretVersion: mocks.readAppSecretVersion,
 }));
 
 import {
@@ -67,7 +67,7 @@ describe("loadDbtModelCatalog", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     clearDbtModelCatalogCache();
-    mocks.hasAppSecret.mockResolvedValue(true);
+    mocks.readAppSecretVersion.mockResolvedValue("token-v1");
     mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([connection()]);
   });
 
@@ -316,7 +316,7 @@ describe("loadDbtModelCatalog", () => {
     ]);
   });
 
-  it("asks again with a smaller page when one is over the response cap", async () => {
+  it("asks again with a smaller page when one is over the response cap, for that page only", async () => {
     mocks.executeProviderApiRequest
       .mockResolvedValueOnce({
         response: { ok: true, status: 200, json: {}, truncated: true },
@@ -324,6 +324,12 @@ describe("loadDbtModelCatalog", () => {
       .mockResolvedValueOnce(
         modelPage(
           [{ uniqueId: "model.shop.fct_orders", name: "fct_orders" }],
+          "cursor-1",
+        ),
+      )
+      .mockResolvedValueOnce(
+        modelPage(
+          [{ uniqueId: "model.shop.dim_users", name: "dim_users" }],
           null,
         ),
       );
@@ -334,10 +340,32 @@ describe("loadDbtModelCatalog", () => {
       mocks.executeProviderApiRequest.mock.calls.map(
         ([args]) => args.body.variables.first,
       ),
-    ).toEqual([100, 25]);
+    ).toEqual([100, 25, 100]);
     expect(lookup).toMatchObject({
-      catalogs: [{ status: "ready", models: [{ name: "fct_orders" }] }],
+      catalogs: [
+        {
+          status: "ready",
+          models: [{ name: "fct_orders" }, { name: "dim_users" }],
+        },
+      ],
     });
+  });
+
+  it("reads the catalog again once the org token is replaced", async () => {
+    mocks.executeProviderApiRequest.mockResolvedValue(
+      modelPage(
+        [{ uniqueId: "model.shop.fct_orders", name: "fct_orders" }],
+        null,
+      ),
+    );
+
+    await loadDbtModelCatalog({ orgId: "org-1" });
+    await loadDbtModelCatalog({ orgId: "org-1" });
+    expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(1);
+
+    mocks.readAppSecretVersion.mockResolvedValue("token-v2");
+    await loadDbtModelCatalog({ orgId: "org-1" });
+    expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the models it read when the catalog deadline passes", async () => {

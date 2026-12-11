@@ -9,7 +9,7 @@ import {
   type DbtConnectionReadiness,
 } from "./dbt-connection.js";
 import type { DbtCatalogConnection } from "./dbt-metric-catalog.js";
-import { rowReadiness, tokenConfiguredFor } from "./dbt-readiness.js";
+import { dbtTokenState, rowReadiness } from "./dbt-readiness.js";
 import { executeProviderApiRequest } from "./provider-api.js";
 import { ANALYTICS_APP_ID } from "./provider-credentials.js";
 
@@ -228,8 +228,11 @@ async function fetchModelCatalog(
   const models: DbtModel[] = [];
   let after: string | null = null;
   let first = PAGE_SIZE;
+  let pages = 0;
   try {
-    for (let request = 0; request < MAX_CATALOG_PAGES; request += 1) {
+    // Smaller retries of one page do not count as pages, so they cannot shrink
+    // the catalog cap; the shared deadline bounds them.
+    while (pages < MAX_CATALOG_PAGES) {
       const next = await readModelPage(
         connectionId,
         discoveryUrl,
@@ -245,8 +248,10 @@ async function fetchModelCatalog(
         continue;
       }
       models.push(...next.models);
+      pages += 1;
       if (next.endCursor === null) return { status: "ready", models };
       after = next.endCursor;
+      first = PAGE_SIZE;
     }
     return { status: "truncated", models };
   } catch (error) {
@@ -269,8 +274,10 @@ function connectionCatalog(
   connectionId: string,
   discoveryUrl: string,
   environmentId: string,
+  tokenVersion: string,
 ): Promise<FetchedCatalog> {
-  const key = `${connectionId}:${discoveryUrl}:${environmentId}`;
+  // A replaced token may see less, so nothing read with the old one is reused.
+  const key = `${connectionId}:${discoveryUrl}:${environmentId}:${tokenVersion}`;
   const cached = catalogCache.get(key);
   if (cached && cached.expiresAt > Date.now()) {
     return Promise.resolve(cached.catalog);
@@ -312,19 +319,20 @@ async function lookupDbtModelCatalog(
       includeDisabled: true,
     });
     if (connections.length === 0) return { status: "no-connection" };
-    const tokenConfigured = await tokenConfiguredFor(orgId);
-    if (tokenConfigured === null) {
+    const token = await dbtTokenState(orgId);
+    if (token.status === "unknown") {
       return {
         status: "unavailable",
         message: "The dbt token could not be checked.",
       };
     }
+    const tokenVersion = token.status === "saved" ? token.version : null;
     const catalogs: Promise<DbtConnectionModelCatalog>[] = [];
     const skipped: DbtConnectionModelCatalog[] = [];
     for (const connection of connections) {
-      const readiness = rowReadiness(connection, tokenConfigured);
+      const readiness = rowReadiness(connection, tokenVersion !== null);
       const summary = { id: connection.id, label: connection.label };
-      if (readiness === "ready") {
+      if (readiness === "ready" && tokenVersion !== null) {
         const hosts = dbtCloudHosts(connection.config[DBT_BASE_URL_CONFIG_KEY]);
         if (!hosts) {
           catalogs.push(
@@ -345,6 +353,7 @@ async function lookupDbtModelCatalog(
             connection.id,
             hosts.discoveryUrl,
             environmentId,
+            tokenVersion,
           ).then((catalog) => ({ ...catalog, connection: summary })),
         );
       } else {

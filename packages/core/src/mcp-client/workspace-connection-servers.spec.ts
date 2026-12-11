@@ -368,7 +368,7 @@ describe("a registered provider", () => {
     expect(servers).toEqual({});
   });
 
-  it("withholds the bearer once the connection points at another endpoint", async () => {
+  it("withholds the bearer once the connection points elsewhere or is not connected", async () => {
     resolveProviderApiBearerToken.mockResolvedValue("service-token");
     const auth = {
       provider: "example" as ProviderApiId,
@@ -394,7 +394,14 @@ describe("a registered provider", () => {
       exampleConnection("example-org", "https://mcp.example.test/account-2/"),
     ]);
     await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
-      "no longer points at this MCP server",
+      "not connected to this MCP server",
+    );
+    expect(resolveProviderApiBearerToken).not.toHaveBeenCalled();
+
+    // A row parked while its token is replaced keeps its old endpoint.
+    onlyExample([{ ...exampleConnection("example-org"), status: "checking" }]);
+    await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
+      "not connected to this MCP server",
     );
     expect(resolveProviderApiBearerToken).not.toHaveBeenCalled();
   });

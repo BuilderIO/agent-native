@@ -215,7 +215,8 @@ export async function addWorkspaceConnectionMcpServers(
 }
 
 // The MCP manager keeps a server config for a while, so a connection edited to
-// another account must not have its new token sent to the old endpoint.
+// another account must not have its new token sent to the old endpoint. A row
+// that is not connected may be mid-edit, with its token already replaced.
 async function assertEndpointStillCurrent(
   auth: McpWorkspaceConnectionAuth,
   endpoint: string,
@@ -229,10 +230,11 @@ async function assertEndpointStillCurrent(
       provider: auth.provider,
     })
   ).find((candidate) => candidate.id === auth.connectionId);
-  const current = connection && entry ? entry.url(connection) : null;
+  const current =
+    connection?.status === "connected" && entry ? entry.url(connection) : null;
   if (!current || normalizeMcpUrl(current) !== normalizeMcpUrl(endpoint)) {
     throw new Error(
-      `The ${auth.provider} connection no longer points at this MCP server, so its token was not sent. The MCP server list refreshes shortly.`,
+      `The ${auth.provider} connection is not connected to this MCP server right now, so its token was not sent. The MCP server list refreshes shortly.`,
     );
   }
 }
