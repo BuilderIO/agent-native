@@ -49,7 +49,11 @@ export async function collectPendingChanges(
     .where(
       and(
         eq(schema.designFusionEdits.designId, designId),
-        inArray(schema.designFusionEdits.status, ["sent", "missed"]),
+        inArray(schema.designFusionEdits.status, [
+          "unconfirmed",
+          "sent",
+          "missed",
+        ]),
       ),
     );
   const sentOrMissed = new Set(
