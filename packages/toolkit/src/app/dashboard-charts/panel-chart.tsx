@@ -1992,8 +1992,9 @@ const TABLE_BODY_CELL_CLASS = "h-10 px-3 whitespace-nowrap";
 const PINNED_CELL_CLASS =
   "sticky start-0 after:pointer-events-none after:absolute after:inset-y-0 after:end-0 after:w-px after:bg-border after:opacity-0 group-data-scrolled/table:after:opacity-100";
 const PINNED_HEAD_CELL_CLASS = `${PINNED_CELL_CLASS} z-3`;
-const PINNED_BODY_CELL_CLASS = `${PINNED_CELL_CLASS} z-1 bg-inherit bg-linear-to-r from-card to-card before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:bg-inherit`;
-const PINNED_COLUMN_MAX_WIDTH = "max(50cqi, 100cqi - 20rem)";
+const PINNED_BODY_CELL_CLASS = `${PINNED_CELL_CLASS} z-1 overflow-hidden text-ellipsis bg-inherit bg-linear-to-r from-[hsl(var(--table-surface,var(--card)))] to-[hsl(var(--table-surface,var(--card)))] forced-colors:bg-[Canvas] before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:bg-inherit`;
+const PINNED_COLUMN_MAX_VAR = "--table-pinned-max";
+const PINNED_COLUMN_CAP_CLASS = "@max-sm:[--table-pinned-max:50cqi]";
 // Other text columns stop at this width and end in an ellipsis.
 const TABLE_TEXT_MAX_WIDTH_CLASS = "max-w-80";
 const COLUMN_DRAG_MIME = "application/x-analytics-table-column";
@@ -2006,6 +2007,17 @@ function sizedColumnClass(col: TableColumnConfig): string {
 
 function sizedColumnStyle(width: number | string | undefined) {
   return width ? { width, maxWidth: width } : undefined;
+}
+
+function pinnedColumnCap(handle: HTMLElement, liveWidth: number): number {
+  const header = handle.closest("th");
+  const table = header?.closest("table");
+  if (!header || !table) return Infinity;
+  if (!getComputedStyle(table).getPropertyValue(PINNED_COLUMN_MAX_VAR)) {
+    return Infinity;
+  }
+  const shown = Math.round(header.getBoundingClientRect().width);
+  return shown < liveWidth ? shown : Infinity;
 }
 
 export function TableRenderer({
@@ -2106,6 +2118,19 @@ export function TableRenderer({
     width: number;
   } | null>(null);
 
+  const [pinnedHeader, setPinnedHeader] = useState<HTMLTableCellElement | null>(
+    null,
+  );
+  const [pinnedWidth, setPinnedWidth] = useState(0);
+  useEffect(() => {
+    if (!pinnedHeader || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() =>
+      setPinnedWidth(Math.ceil(pinnedHeader.getBoundingClientRect().width)),
+    );
+    observer.observe(pinnedHeader);
+    return () => observer.disconnect();
+  }, [pinnedHeader]);
+
   const renameKeyRef = useRef<string | null>(null);
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
 
@@ -2161,10 +2186,14 @@ export function TableRenderer({
   const handleResizeEnd = (event: ReactPointerEvent<HTMLSpanElement>) => {
     if (resize === null) return;
     setResize(null);
-    const width = Math.max(
+    const dragged = Math.max(
       MIN_TABLE_COLUMN_WIDTH,
       Math.round(resize.startWidth + event.clientX - resize.startX),
     );
+    const width =
+      resize.key === pinnedKey
+        ? Math.min(dragged, pinnedColumnCap(event.currentTarget, resize.width))
+        : dragged;
     if (width === resize.startWidth) return;
     if (personalResize) onColumnWidthChange(resize.key, width);
     else updateColumn(resize.key, { width });
@@ -2178,6 +2207,7 @@ export function TableRenderer({
     const width = resize?.key === col.key ? resize.width : col.width;
     const cell = (
       <th
+        ref={col.key === pinnedKey ? setPinnedHeader : undefined}
         aria-sort={
           sort
             ? sort.direction === "asc"
@@ -2410,9 +2440,12 @@ export function TableRenderer({
     width: number | undefined,
     part: "head" | "body",
   ): CSSProperties => {
-    const maxWidth = key === pinnedKey ? PINNED_COLUMN_MAX_WIDTH : undefined;
+    const pinned = key === pinnedKey;
+    const maxWidth = pinned ? `var(${PINNED_COLUMN_MAX_VAR}, none)` : undefined;
     const capped = (size: number) =>
-      maxWidth ? `min(${size}px, ${maxWidth})` : size;
+      pinned
+        ? `min(${size}px, var(${PINNED_COLUMN_MAX_VAR}, ${size}px))`
+        : size;
     if (key === fillKey) {
       const minWidth = capped(Math.max(width ?? 0, MIN_FILL_COLUMN_WIDTH));
       return part === "head"
@@ -2508,6 +2541,9 @@ export function TableRenderer({
     <div className="space-y-1">
       <div
         className={`group/table @container relative isolate overflow-auto ${TABLE_SCROLL_MAX_HEIGHT_CLASS}`}
+        style={
+          pinnedWidth ? { scrollPaddingInlineStart: pinnedWidth } : undefined
+        }
         onScroll={({ currentTarget }) =>
           currentTarget.toggleAttribute(
             "data-scrolled",
@@ -2517,7 +2553,9 @@ export function TableRenderer({
       >
         {/* Separate borders keep the sticky header's bottom border in place
             while rows scroll under it. */}
-        <table className="w-full border-separate border-spacing-0 text-sm">
+        <table
+          className={`w-full border-separate border-spacing-0 text-sm ${PINNED_COLUMN_CAP_CLASS}`}
+        >
           <thead>
             <tr>
               {columns.map((col) => renderHeaderCell(col))}
@@ -2673,6 +2711,9 @@ export function TableRenderer({
                         numeric && "text-right tabular-nums",
                       )}
                       style={bodyCellStyle(col)}
+                      title={
+                        numeric && col.key === pinnedKey ? formatted : undefined
+                      }
                     >
                       {replayHref ? (
                         <span className="inline-flex max-w-full flex-col gap-0.5">
