@@ -118,6 +118,7 @@ export default {
     planPro: "प्रो",
     planEnterprise: "एंटरप्राइज़",
     workspacePlan: "वर्कस्पेस प्लान: {{plan}}। प्लान प्रबंधित करें",
+    organizations: "संगठन",
     inviteCardTitle: "अपनी टीम में सदस्य जोड़ें",
     inviteCardDescription:
       "टीम के साथियों को साथ मिलकर डिज़ाइन करने के लिए आमंत्रित करें।",

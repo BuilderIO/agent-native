@@ -120,6 +120,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "ワークスペースのプラン: {{plan}}。プランを管理",
+    organizations: "組織",
     inviteCardTitle: "チームにメンバーを追加",
     inviteCardDescription: "チームメイトを招待して、一緒にデザインしましょう。",
     dismissInviteCard: "招待カードを閉じる",

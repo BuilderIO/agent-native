@@ -122,6 +122,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Workspace-Tarif: {{plan}}. Tarif verwalten",
+    organizations: "Organisationen",
     inviteCardTitle: "Mitglieder zu deinem Team hinzufügen",
     inviteCardDescription: "Lade Teammitglieder ein, gemeinsam zu gestalten.",
     dismissInviteCard: "Einladungskarte schließen",
