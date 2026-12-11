@@ -201,10 +201,13 @@ vi.mock("../db/client.js", () => ({
   }),
 }));
 
+const requestScope = vi.hoisted(() => ({
+  orgId: "org_123" as string | null,
+}));
 vi.mock("../server/request-context.js", () => ({
   getCredentialContext: () => ({
     userEmail: "ada@example.com",
-    orgId: "org_123",
+    orgId: requestScope.orgId,
   }),
 }));
 
@@ -225,9 +228,13 @@ const {
   createProviderCorpusJob,
   getProviderCorpusJob,
   appendProviderCorpusJobHits,
+  deleteProviderCorpusJob,
   getProviderCorpusJobHits,
+  listProviderCorpusJobs,
   updateProviderCorpusJob,
 } = await import("./corpus-jobs-store.js");
+const { STAGED_DATASET_LEGACY_SCOPE, STAGED_DATASET_PERSONAL_SCOPE } =
+  await import("./staged-datasets-store.js");
 
 function providerEnvelope(json: unknown, status = 200) {
   return {
@@ -247,6 +254,7 @@ describe("provider corpus jobs", () => {
   beforeEach(() => {
     jobs.clear();
     hits.clear();
+    requestScope.orgId = "org_123";
     _resetProviderCorpusJobsStoreForTests();
   });
 
@@ -685,6 +693,7 @@ describe("provider corpus jobs", () => {
           id: first.job.id,
           appId: "analytics",
           ownerEmail: "ada@example.com",
+          orgId: "org_123",
           checkpoint: { nextIndex: 2, sourceItemCount: 3 },
         });
 
@@ -1106,11 +1115,15 @@ describe("provider corpus job store guards", () => {
     const batch = [{ id: "h0" }, { id: "h1" }];
     await appendProviderCorpusJobHits({
       jobId: "job-1",
+      appId: "analytics",
+      ownerEmail: "ada@example.com",
       startIndex: 0,
       hits: batch,
     });
     await appendProviderCorpusJobHits({
       jobId: "job-1",
+      appId: "analytics",
+      ownerEmail: "ada@example.com",
       startIndex: 0,
       hits: batch,
     });
@@ -1121,5 +1134,214 @@ describe("provider corpus job store guards", () => {
       ownerEmail: "ada@example.com",
     });
     expect(stored.map((hit) => hit.id)).toEqual(["h0", "h1"]);
+  });
+});
+
+describe("provider corpus job organization isolation", () => {
+  const ORG_A = "org_a";
+  const ORG_B = "org_b";
+  const ada = "ada@example.com";
+  const baseJob = {
+    name: "scan",
+    mode: "paginated-search",
+    status: "paused" as const,
+    provider: "fake",
+    request: { provider: "fake" },
+    search: {},
+    limits: {},
+    checkpoint: {},
+  };
+  const scope = (orgId: string | null, id = "job-1") => ({
+    id,
+    appId: "analytics",
+    ownerEmail: ada,
+    orgId,
+  });
+
+  beforeEach(() => {
+    jobs.clear();
+    hits.clear();
+    requestScope.orgId = ORG_A;
+    stagedStore.getStagedDatasetMeta.mockReset();
+    stagedStore.getStagedDatasetRows.mockReset();
+    _resetProviderCorpusJobsStoreForTests();
+  });
+
+  const searchAction = () =>
+    createProviderCorpusJobAction({
+      appId: "analytics",
+      getRuntime: () => ({
+        executeRequest: async () =>
+          providerEnvelope({ items: [{ id: "m1", text: "Figma MCP" }] }),
+      }),
+    });
+  const startArgs = {
+    operation: "start" as const,
+    mode: "paginated-search" as const,
+    request: { provider: "fake", path: "/messages" },
+    pagination: { itemsPath: "items", maxPages: 1 },
+    search: { query: "Figma MCP", textPaths: ["text"] },
+  };
+
+  it("keeps the same owner's jobs, status, hits, continue, and delete apart per organization", async () => {
+    const action = searchAction();
+    const started = (await action.run({
+      ...startArgs,
+      jobId: "job-1",
+    })) as any;
+    expect(started.coverage.totalHits).toBe(1);
+
+    requestScope.orgId = ORG_B;
+    expect(((await action.run({ operation: "list" })) as any).jobs).toEqual([]);
+    for (const operation of [
+      "status",
+      "results",
+      "continue",
+      "delete",
+    ] as const) {
+      await expect(action.run({ operation, jobId: "job-1" })).rejects.toThrow(
+        /not found/,
+      );
+    }
+    const reader = createProviderCorpusJobReadAction({ appId: "analytics" });
+    await expect(
+      reader.run({ operation: "results", jobId: "job-1" }),
+    ).rejects.toThrow(/not found/);
+
+    // B cannot take over A's job id, and the rejected start leaves A's hits.
+    await expect(action.run({ ...startArgs, jobId: "job-1" })).rejects.toThrow(
+      /different owner or organization/,
+    );
+
+    requestScope.orgId = ORG_A;
+    const results = (await action.run({
+      operation: "results",
+      jobId: "job-1",
+    })) as any;
+    expect(results.hits.map((hit: any) => hit.id)).toEqual(["m1"]);
+    expect(((await action.run({ operation: "list" })) as any).total).toBe(1);
+  });
+
+  it("reads a batch job's input dataset in the job's persisted organization", async () => {
+    const meta = {
+      id: "ds_input",
+      updatedAt: 100,
+      rowCount: 1,
+      byteSize: 10,
+    };
+    stagedStore.getStagedDatasetMeta.mockResolvedValue(meta);
+    stagedStore.getStagedDatasetRows.mockResolvedValue([{ id: "c1" }]);
+    const action = createProviderCorpusJobAction({
+      appId: "analytics",
+      getRuntime: () => ({
+        executeRequest: async () => providerEnvelope({ callTranscripts: [] }),
+      }),
+    });
+
+    await action.run({
+      operation: "start",
+      jobId: "batch-1",
+      mode: "batch-search",
+      request: {
+        provider: "fake",
+        method: "POST",
+        path: "/calls/transcript",
+        body: { filter: {} },
+      },
+      batch: {
+        inputDatasetId: "ds_input",
+        itemBodyPath: "filter.callIds",
+        responseItemsPath: "callTranscripts",
+      },
+      search: { query: "Figma MCP", textPaths: ["transcript"] },
+    });
+
+    expect(stagedStore.getStagedDatasetMeta).toHaveBeenCalled();
+    for (const call of stagedStore.getStagedDatasetMeta.mock.calls) {
+      expect(call[0]).toMatchObject({ id: "ds_input", orgId: ORG_A });
+    }
+
+    // Org B cannot continue A's job, so A's dataset is never read for B.
+    stagedStore.getStagedDatasetMeta.mockClear();
+    requestScope.orgId = ORG_B;
+    await expect(
+      action.run({ operation: "continue", jobId: "batch-1" }),
+    ).rejects.toThrow(/not found/);
+    expect(stagedStore.getStagedDatasetMeta).not.toHaveBeenCalled();
+  });
+
+  it("refuses to append hits to, read hits from, update, or delete another organization's job", async () => {
+    await createProviderCorpusJob({ ...scope(ORG_A), ...baseJob });
+    await appendProviderCorpusJobHits({
+      jobId: "job-1",
+      ...scope(ORG_A),
+      startIndex: 0,
+      hits: [{ id: "h0" }],
+    });
+
+    for (const other of [ORG_B, null]) {
+      await expect(
+        appendProviderCorpusJobHits({
+          jobId: "job-1",
+          ...scope(other),
+          startIndex: 1,
+          hits: [{ id: "intruder" }],
+        }),
+      ).rejects.toThrow(/not found/);
+      await expect(
+        getProviderCorpusJobHits({ jobId: "job-1", ...scope(other) }),
+      ).resolves.toEqual([]);
+      await expect(
+        updateProviderCorpusJob({ ...scope(other), status: "failed" }),
+      ).resolves.toBeNull();
+      await expect(deleteProviderCorpusJob({ ...scope(other) })).resolves.toBe(
+        false,
+      );
+      await expect(
+        createProviderCorpusJob({ ...scope(other), ...baseJob }),
+      ).rejects.toThrow(/different owner or organization/);
+    }
+
+    expect((await getProviderCorpusJob(scope(ORG_A)))?.status).toBe("paused");
+    expect(
+      (await getProviderCorpusJobHits({ jobId: "job-1", ...scope(ORG_A) })).map(
+        (hit) => hit.id,
+      ),
+    ).toEqual(["h0"]);
+  });
+
+  it("makes legacy-scoped jobs invisible and refuses reserved organization ids", async () => {
+    jobs.set("legacy-job", {
+      id: "legacy-job",
+      app_id: "analytics",
+      owner_email: ada,
+      org_id: STAGED_DATASET_LEGACY_SCOPE,
+    });
+    hits.set("legacy-job", [{ id: "legacy-hit" }]);
+
+    for (const orgId of [null, ORG_A]) {
+      await expect(
+        getProviderCorpusJob(scope(orgId, "legacy-job")),
+      ).resolves.toBeNull();
+      await expect(
+        getProviderCorpusJobHits({ jobId: "legacy-job", ...scope(orgId) }),
+      ).resolves.toEqual([]);
+      await expect(
+        listProviderCorpusJobs({ appId: "analytics", ownerEmail: ada, orgId }),
+      ).resolves.toEqual([]);
+      await expect(
+        deleteProviderCorpusJob(scope(orgId, "legacy-job")),
+      ).resolves.toBe(false);
+    }
+    expect(hits.get("legacy-job")).toEqual([{ id: "legacy-hit" }]);
+
+    for (const orgId of [
+      STAGED_DATASET_LEGACY_SCOPE,
+      STAGED_DATASET_PERSONAL_SCOPE,
+    ]) {
+      await expect(getProviderCorpusJob(scope(orgId))).rejects.toThrow(
+        /reserved/,
+      );
+    }
   });
 });

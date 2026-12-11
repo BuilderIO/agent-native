@@ -11,6 +11,7 @@ import {
   type ActionChangeTarget,
 } from "../action-change-marker.js";
 import { getAppStateEmitter } from "../application-state/emitter.js";
+import { parseScopedAppStateSessionId } from "../application-state/session-id.js";
 import {
   type DbExec,
   getDbExec,
@@ -39,6 +40,10 @@ import {
   type SyncEventsPruneOptions,
   type SyncEventsPruneResult,
 } from "./sync-events-prune.js";
+
+function appStateSessionOwner(sessionId: string): string {
+  return parseScopedAppStateSessionId(sessionId)?.identity ?? sessionId;
+}
 
 export interface ChangeEvent {
   version: number;
@@ -2530,7 +2535,9 @@ export class AppSyncState {
               continue;
             }
             const owner =
-              typeof row.session_id === "string" ? row.session_id : undefined;
+              typeof row.session_id === "string"
+                ? appStateSessionOwner(row.session_id)
+                : undefined;
             this.recordChange(
               {
                 source: "app-state",
@@ -2577,9 +2584,10 @@ export class AppSyncState {
           this.screenRefreshInitialized = true;
         } else {
           for (const row of refreshResult.rows) {
-            const owner =
+            const sessionId =
               typeof row.session_id === "string" ? row.session_id : undefined;
-            if (!owner) continue;
+            if (!sessionId) continue;
+            const owner = appStateSessionOwner(sessionId);
             const rowTs = timestampValue(row.updated_at);
             let scope: string | undefined;
             try {
@@ -2597,10 +2605,10 @@ export class AppSyncState {
                 owner,
                 ...(scope ? { scope } : {}),
               },
-              { dedupeKey: `screen-refresh|${rowTs}|${owner}` },
+              { dedupeKey: `screen-refresh|${rowTs}|${sessionId}` },
             );
             this.lastScreenRefreshTs = rowTs;
-            this.lastScreenRefreshSessionId = owner;
+            this.lastScreenRefreshSessionId = sessionId;
           }
           this.screenRefreshHasMore =
             refreshResult.rows.length >= SCREEN_REFRESH_QUERY_LIMIT;

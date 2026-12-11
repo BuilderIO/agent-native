@@ -1,10 +1,15 @@
 import { getDbExec } from "../db/client.js";
-import { ensureTableExists, ensureIndexExists } from "../db/ddl-guard.js";
+import {
+  ensureColumnExists,
+  ensureTableExists,
+  ensureIndexExists,
+} from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import {
   STAGED_DATASET_LEGACY_SCOPE,
   STAGED_DATASET_PERSONAL_SCOPE,
+  stagedDatasetScope as providerCorpusJobScope,
 } from "./staged-datasets-store.js";
 
 export type ProviderCorpusJobStatus =
@@ -13,10 +18,6 @@ export type ProviderCorpusJobStatus =
   | "quota_wait"
   | "completed"
   | "failed";
-
-function providerCorpusJobScope(orgId: string | null | undefined): string {
-  return orgId ?? STAGED_DATASET_PERSONAL_SCOPE;
-}
 
 export interface ProviderCorpusJobRecord {
   id: string;
@@ -91,7 +92,6 @@ export const providerCorpusJobsStore = defineStore({
             id TEXT NOT NULL,
             app_id TEXT NOT NULL,
             owner_email TEXT NOT NULL,
-            org_id TEXT NOT NULL DEFAULT '__legacy__',
             name TEXT NOT NULL,
             mode TEXT NOT NULL,
             status TEXT NOT NULL,
@@ -164,6 +164,18 @@ export const providerCorpusJobsStore = defineStore({
       },
     },
     {
+      // Rows that predate org scoping take the legacy sentinel, which no
+      // request scope can match, so they stay unaddressable.
+      name: "org-scope-column",
+      run: async () => {
+        await ensureColumnExists(
+          "provider_corpus_jobs",
+          "org_id",
+          `ALTER TABLE provider_corpus_jobs ADD COLUMN IF NOT EXISTS org_id TEXT NOT NULL DEFAULT '${STAGED_DATASET_LEGACY_SCOPE}'`,
+        );
+      },
+    },
+    {
       name: "org-scope-indexes",
       run: async () => {
         await ensureIndexExists(
@@ -175,11 +187,6 @@ export const providerCorpusJobsStore = defineStore({
           `CREATE INDEX IF NOT EXISTS provider_corpus_jobs_status_v2_idx ON provider_corpus_jobs (app_id, org_id, owner_email, status)`,
         );
       },
-    },
-    {
-      name: "org-scope-backfill-legacy",
-      kind: "data",
-      sql: `UPDATE provider_corpus_jobs SET org_id = '${STAGED_DATASET_LEGACY_SCOPE}' WHERE org_id IS NULL`,
     },
   ],
 });

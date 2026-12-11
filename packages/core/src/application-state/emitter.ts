@@ -1,3 +1,5 @@
+import { parseScopedAppStateSessionId } from "./session-id.js";
+
 export interface AppStateEvent {
   [key: string]: unknown;
   source: "app-state";
@@ -42,6 +44,13 @@ class SimpleAppStateEmitter implements AppStateEmitter {
 
 const _emitter = new SimpleAppStateEmitter();
 
+// Event owners are the user a change is visible to, not the storage session.
+function eventOwner(sessionId: string | undefined): string | undefined {
+  return sessionId
+    ? (parseScopedAppStateSessionId(sessionId)?.identity ?? sessionId)
+    : undefined;
+}
+
 export function getAppStateEmitter(): AppStateEmitter {
   return _emitter;
 }
@@ -51,11 +60,12 @@ export function emitAppStateChange(
   requestSource?: string,
   owner?: string,
 ): void {
+  const eventOwnerId = eventOwner(owner);
   const event: AppStateEvent = {
     source: "app-state",
     type: "change",
     key,
-    ...(owner && { owner }),
+    ...(eventOwnerId && { owner: eventOwnerId }),
     ...(requestSource && { requestSource }),
   };
   _emitter.emit("app-state", event);
@@ -66,11 +76,12 @@ export function emitAppStateDelete(
   requestSource?: string,
   owner?: string,
 ): void {
+  const eventOwnerId = eventOwner(owner);
   const event: AppStateEvent = {
     source: "app-state",
     type: "delete",
     key,
-    ...(owner && { owner }),
+    ...(eventOwnerId && { owner: eventOwnerId }),
     ...(requestSource && { requestSource }),
   };
   _emitter.emit("app-state", event);

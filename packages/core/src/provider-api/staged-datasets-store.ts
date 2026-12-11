@@ -21,8 +21,22 @@ const INSERT_BATCH_BYTES = 1024 * 1024;
 export const STAGED_DATASET_LEGACY_SCOPE = "__legacy__";
 export const STAGED_DATASET_PERSONAL_SCOPE = "__personal__";
 
-function stagedDatasetScope(orgId: string | null | undefined): string {
-  return orgId ? orgId : STAGED_DATASET_PERSONAL_SCOPE;
+/**
+ * The `org_id` value a request reads and writes under. The sentinels name rows
+ * no request may address, so an org id equal to one is refused rather than
+ * mapped onto legacy or personal rows.
+ */
+export function stagedDatasetScope(orgId: string | null | undefined): string {
+  if (!orgId) return STAGED_DATASET_PERSONAL_SCOPE;
+  if (
+    orgId === STAGED_DATASET_LEGACY_SCOPE ||
+    orgId === STAGED_DATASET_PERSONAL_SCOPE
+  ) {
+    throw new Error(
+      "Organization id is reserved and cannot scope staged data.",
+    );
+  }
+  return orgId;
 }
 
 export const stagedDatasetsStore = defineStore({
@@ -37,7 +51,6 @@ export const stagedDatasetsStore = defineStore({
             id TEXT NOT NULL,
             app_id TEXT NOT NULL,
             owner_email TEXT NOT NULL,
-            org_id TEXT NOT NULL DEFAULT '__legacy__',
             name TEXT NOT NULL,
             columns TEXT NOT NULL,
             row_count ${integerType} NOT NULL DEFAULT 0,
@@ -62,11 +75,6 @@ export const stagedDatasetsStore = defineStore({
           "staged_datasets",
           "byte_size_utf8_updated_at",
           `ALTER TABLE staged_datasets ADD COLUMN IF NOT EXISTS byte_size_utf8_updated_at ${integerType}`,
-        );
-        await ensureColumnExists(
-          "staged_datasets",
-          "org_id",
-          `ALTER TABLE staged_datasets ADD COLUMN IF NOT EXISTS org_id TEXT NOT NULL DEFAULT '${STAGED_DATASET_LEGACY_SCOPE}'`,
         );
       },
     },
@@ -121,6 +129,18 @@ export const stagedDatasetsStore = defineStore({
       },
     },
     {
+      // Rows that predate org scoping take the legacy sentinel, which no
+      // request scope can match, so they stay unaddressable.
+      name: "org-scope-column",
+      run: async () => {
+        await ensureColumnExists(
+          "staged_datasets",
+          "org_id",
+          `ALTER TABLE staged_datasets ADD COLUMN IF NOT EXISTS org_id TEXT NOT NULL DEFAULT '${STAGED_DATASET_LEGACY_SCOPE}'`,
+        );
+      },
+    },
+    {
       name: "org-scope-indexes",
       run: async () => {
         await ensureIndexExists(
@@ -132,11 +152,6 @@ export const stagedDatasetsStore = defineStore({
           `CREATE INDEX IF NOT EXISTS staged_datasets_scope_name_v2_idx ON staged_datasets (app_id, org_id, owner_email, name)`,
         );
       },
-    },
-    {
-      name: "org-scope-backfill-legacy",
-      kind: "data",
-      sql: `UPDATE staged_datasets SET org_id = '${STAGED_DATASET_LEGACY_SCOPE}' WHERE org_id IS NULL`,
     },
   ],
 });

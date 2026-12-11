@@ -46,40 +46,39 @@ export type AppStateAnonymousOwnerResolver = (
 async function getSessionId(event: H3Event): Promise<string> {
   const { getSession } = await import("../server/auth.js");
   const session = await getSession(event);
-  if (session?.email) {
-    const {
-      getOrgContext,
-      getOrgScopeResolutionError,
-      hasForbiddenOrgScope,
-      hasOrgScopeResolutionUnavailable,
-    } = await import("../org/context.js");
-    const orgContext = await getOrgContext(event);
-    if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
-      throw createError({
-        statusCode: 403,
-        statusMessage: "Workspace membership required",
-      });
-    }
-    if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
-      throw (
-        getOrgScopeResolutionError(event) ??
-        createError({
-          statusCode: 503,
-          statusMessage: "Organization scope is unavailable. Please retry.",
-        })
-      );
-    }
-    return appStateSessionIdForUser(session.email, orgContext.orgId ?? null);
-  }
   const anonymousOwner = event.context?.[
     APP_STATE_ANONYMOUS_OWNER_CONTEXT_KEY
   ] as AppStateAnonymousOwnerResolver | undefined;
-  const owner = await anonymousOwner?.(event);
-  if (owner) return owner;
-  throw createError({
-    statusCode: 401,
-    statusMessage: "Unauthenticated",
-  });
+  const identity = session?.email || (await anonymousOwner?.(event));
+  if (!identity) {
+    throw createError({
+      statusCode: 401,
+      statusMessage: "Unauthenticated",
+    });
+  }
+  const {
+    getOrgContext,
+    getOrgScopeResolutionError,
+    hasForbiddenOrgScope,
+    hasOrgScopeResolutionUnavailable,
+  } = await import("../org/context.js");
+  const orgContext = await getOrgContext(event);
+  if (!orgContext.orgId && hasForbiddenOrgScope(event)) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: "Workspace membership required",
+    });
+  }
+  if (!orgContext.orgId && hasOrgScopeResolutionUnavailable(event)) {
+    throw (
+      getOrgScopeResolutionError(event) ??
+      createError({
+        statusCode: 503,
+        statusMessage: "Organization scope is unavailable. Please retry.",
+      })
+    );
+  }
+  return appStateSessionIdForUser(identity, orgContext.orgId ?? null);
 }
 
 function safeKey(key: string): string {

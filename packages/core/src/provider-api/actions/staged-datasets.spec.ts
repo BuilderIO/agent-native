@@ -1,4 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const requestScope = vi.hoisted(() => ({ orgId: null as string | null }));
+vi.mock("../../server/request-context.js", () => ({
+  getCredentialContext: () => ({
+    userEmail: "ada@example.com",
+    orgId: requestScope.orgId,
+  }),
+}));
 
 import { createStagedDatasetActions } from "./staged-datasets.js";
 
@@ -21,7 +29,35 @@ function createRuntime() {
   };
 }
 
+beforeEach(() => {
+  requestScope.orgId = null;
+});
+
 describe("staged dataset action factories", () => {
+  it("scopes query, list, and delete to the request's active organization, never to caller input", async () => {
+    requestScope.orgId = "org_a";
+    const runtime = createRuntime();
+    const actions = createStagedDatasetActions({
+      appId: "analytics",
+      runtime,
+    });
+    const forged = { orgId: "org_b" };
+
+    await actions.query.run({ datasetId: "ds-1", ...forged });
+    await actions.list.run({ ...forged });
+    await actions.delete.run({ datasetId: "ds-1", ...forged });
+
+    const scope = {
+      appId: "analytics",
+      ownerEmail: "ada@example.com",
+      orgId: "org_a",
+    };
+    expect(runtime.getMeta).toHaveBeenCalledWith({ id: "ds-1", ...scope });
+    expect(runtime.getRows).toHaveBeenCalledWith({ id: "ds-1", ...scope });
+    expect(runtime.list).toHaveBeenCalledWith(scope);
+    expect(runtime.delete).toHaveBeenCalledWith({ id: "ds-1", ...scope });
+  });
+
   it("binds app and owner scope across query, list, and delete", async () => {
     const runtime = createRuntime();
     const actions = createStagedDatasetActions({
@@ -41,7 +77,11 @@ describe("staged dataset action factories", () => {
       datasetId: "ds-1",
     });
 
-    const scope = { appId: "analytics", ownerEmail: "ada@example.com" };
+    const scope = {
+      appId: "analytics",
+      ownerEmail: "ada@example.com",
+      orgId: null,
+    };
     expect(runtime.getMeta).toHaveBeenCalledWith({ id: "ds-1", ...scope });
     expect(runtime.getRows).toHaveBeenCalledWith({ id: "ds-1", ...scope });
     expect(runtime.list).toHaveBeenCalledWith(scope);
@@ -61,6 +101,7 @@ describe("staged dataset action factories", () => {
       id: "ds-1",
       appId: "headless",
       ownerEmail: "ada@example.com",
+      orgId: null,
     });
   });
 

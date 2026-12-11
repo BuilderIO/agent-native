@@ -1,5 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
+import { scopeAppStateSessionId } from "./session-id.js";
+
+const ALICE_SESSION = scopeAppStateSessionId("alice@test.com", null);
+
 const mockAppStateGet = vi.fn();
 const mockAppStatePut = vi.fn();
 const mockAppStateDelete = vi.fn();
@@ -48,7 +52,7 @@ describe("application-state script-helpers", () => {
       mockAppStateGet.mockResolvedValue(null);
 
       await readAppState("key");
-      expect(mockAppStateGet).toHaveBeenCalledWith("alice@test.com", "key");
+      expect(mockAppStateGet).toHaveBeenCalledWith(ALICE_SESSION, "key");
     });
 
     it("throws when no AGENT_USER_EMAIL and no request context", async () => {
@@ -74,7 +78,10 @@ describe("application-state script-helpers", () => {
       await runWithRequestContext({ userEmail: "fresh@test.com" }, () =>
         readAppState("key"),
       );
-      expect(mockAppStateGet).toHaveBeenCalledWith("fresh@test.com", "key");
+      expect(mockAppStateGet).toHaveBeenCalledWith(
+        scopeAppStateSessionId("fresh@test.com", null),
+        "key",
+      );
     });
 
     it("uses a verified capability as the session ID for anonymous requests", async () => {
@@ -106,7 +113,7 @@ describe("application-state script-helpers", () => {
 
       const result = await readAppState("my-key");
       expect(result).toEqual(value);
-      expect(mockAppStateGet).toHaveBeenCalledWith("alice@test.com", "my-key");
+      expect(mockAppStateGet).toHaveBeenCalledWith(ALICE_SESSION, "my-key");
     });
 
     it("uses different session ids for the same user in different orgs", async () => {
@@ -126,12 +133,12 @@ describe("application-state script-helpers", () => {
 
       expect(mockAppStateGet).toHaveBeenNthCalledWith(
         1,
-        "org:org-a:user:alice@test.com",
+        scopeAppStateSessionId("alice@test.com", "org-a"),
         "navigation",
       );
       expect(mockAppStateGet).toHaveBeenNthCalledWith(
         2,
-        "org:org-b:user:alice@test.com",
+        scopeAppStateSessionId("alice@test.com", "org-b"),
         "navigation",
       );
     });
@@ -149,7 +156,7 @@ describe("application-state script-helpers", () => {
       );
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigation:tab-a",
       );
     });
@@ -167,7 +174,7 @@ describe("application-state script-helpers", () => {
       );
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "pending-selection-context:tab-a",
       );
     });
@@ -181,7 +188,7 @@ describe("application-state script-helpers", () => {
 
       await writeAppState("key", { foo: "bar" });
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "key",
         {
           foo: "bar",
@@ -203,7 +210,7 @@ describe("application-state script-helpers", () => {
       );
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigate:tab-a",
         { view: "editor" },
         { requestSource: "agent" },
@@ -219,7 +226,7 @@ describe("application-state script-helpers", () => {
 
       const result = await deleteAppState("key");
       expect(result).toBe(true);
-      expect(mockAppStateDelete).toHaveBeenCalledWith("alice@test.com", "key", {
+      expect(mockAppStateDelete).toHaveBeenCalledWith(ALICE_SESSION, "key", {
         requestSource: "agent",
       });
     });
@@ -239,7 +246,7 @@ describe("application-state script-helpers", () => {
         ),
       ).resolves.toBe(true);
       expect(mockAppStateCompareAndSet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "rewrite",
         { repromptId: "r1" },
         { repromptId: "r2" },
@@ -261,7 +268,7 @@ describe("application-state script-helpers", () => {
       await compareAndSetAppState("checkpoint", null, { step: 1 }, { lease });
 
       expect(mockAppStateCompareAndSet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "checkpoint",
         null,
         { step: 1 },
@@ -290,7 +297,7 @@ describe("application-state script-helpers", () => {
 
       await expect(compareAndSetManyAppState(operations)).resolves.toBe(true);
       expect(mockAppStateCompareAndSetMany).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         operations,
         { requestSource: "agent" },
       );
@@ -306,10 +313,7 @@ describe("application-state script-helpers", () => {
 
       const result = await listAppState("compose-");
       expect(result).toEqual(items);
-      expect(mockAppStateList).toHaveBeenCalledWith(
-        "alice@test.com",
-        "compose-",
-      );
+      expect(mockAppStateList).toHaveBeenCalledWith(ALICE_SESSION, "compose-");
     });
   });
 
@@ -328,7 +332,7 @@ describe("application-state script-helpers", () => {
       );
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigate:tab-a",
         { view: "editor" },
         { requestSource: "agent" },
@@ -344,7 +348,7 @@ describe("application-state script-helpers", () => {
       await writeAppStateForCurrentTab("navigate", { view: "editor" });
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigate",
         { view: "editor" },
         { requestSource: "agent" },
@@ -368,7 +372,7 @@ describe("application-state script-helpers", () => {
         ),
       ).rejects.toThrow(failure);
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigation:tab-a",
       );
     });
@@ -474,7 +478,7 @@ describe("application-state script-helpers", () => {
         stateTab: { tabId: "tab-requested", unavailable: false },
       });
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigate:tab-requested",
         { path: "/home?split=other" },
         { requestSource: "agent" },
@@ -492,7 +496,7 @@ describe("application-state script-helpers", () => {
       );
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigation:tab-a",
       );
       expect(lookups).toBe(0);
@@ -507,7 +511,7 @@ describe("application-state script-helpers", () => {
       );
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "design-selection",
       );
       expect(lookups).toBe(0);
@@ -543,7 +547,7 @@ describe("application-state script-helpers", () => {
       expect(result).toEqual([null, { designId: "selected" }]);
       expect(mockAppStateGet).toHaveBeenCalledTimes(1);
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "design-selection",
       );
     });
@@ -571,7 +575,7 @@ describe("application-state script-helpers", () => {
       );
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "navigate",
         { view: "x" },
         { requestSource: "agent" },
@@ -588,7 +592,7 @@ describe("application-state script-helpers", () => {
       const result = await deleteAppStateByPrefix("compose-");
       expect(result).toBe(3);
       expect(mockAppStateDeleteByPrefix).toHaveBeenCalledWith(
-        "alice@test.com",
+        ALICE_SESSION,
         "compose-",
         { requestSource: "agent" },
       );

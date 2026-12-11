@@ -1,5 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
+import { scopeAppStateSessionId } from "./session-id.js";
+
+const USER_SESSION = scopeAppStateSessionId("user@example.com", null);
+
 const mockAppStateGet = vi.fn();
 const mockAppStateGetManyEntries = vi.fn();
 const mockAppStatePut = vi.fn();
@@ -101,7 +105,7 @@ describe("application-state handlers", () => {
       const event = { _params: { key: "test!@#$%^&*()" }, _headers: {} };
       await getState(event);
 
-      expect(mockAppStateGet).toHaveBeenCalledWith("user@example.com", "test");
+      expect(mockAppStateGet).toHaveBeenCalledWith(USER_SESSION, "test");
     });
 
     it("preserves alphanumeric, hyphens, underscores, and colons", async () => {
@@ -111,7 +115,7 @@ describe("application-state handlers", () => {
       await getState(event);
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "my-key_123:tab-1",
       );
     });
@@ -146,7 +150,7 @@ describe("application-state handlers", () => {
       });
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "navigation:tab-a",
       );
     });
@@ -160,7 +164,7 @@ describe("application-state handlers", () => {
       });
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "pending-selection-context:tab-a",
       );
     });
@@ -191,7 +195,7 @@ describe("application-state handlers", () => {
       await expect(getState(event)).resolves.toEqual({ path: "/chat" });
 
       expect(mockAppStateGet).toHaveBeenCalledWith(
-        "anon-1@example.com",
+        scopeAppStateSessionId("anon-1@example.com", null),
         "navigation",
       );
     });
@@ -207,10 +211,7 @@ describe("application-state handlers", () => {
       };
       await getState(event);
 
-      expect(mockAppStateGet).toHaveBeenCalledWith(
-        "user@example.com",
-        "navigation",
-      );
+      expect(mockAppStateGet).toHaveBeenCalledWith(USER_SESSION, "navigation");
       expect(anonymousOwner).not.toHaveBeenCalled();
     });
 
@@ -252,7 +253,7 @@ describe("application-state handlers", () => {
         }),
       ).resolves.toEqual({ changed: true });
       expect(mockAppStateCompareAndSet).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "flush-request-doc-1",
         expected,
         next,
@@ -272,10 +273,10 @@ describe("application-state handlers", () => {
       const result = await getStateMany(event);
 
       expect(mockAppStateGetManyEntries).toHaveBeenCalledTimes(1);
-      expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(
-        "user@example.com",
-        ["navigation", "selection:tab-1"],
-      );
+      expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(USER_SESSION, [
+        "navigation",
+        "selection:tab-1",
+      ]);
       expect(result).toEqual({
         values: {
           navigation: { view: "detail" },
@@ -316,10 +317,10 @@ describe("application-state handlers", () => {
         _headers: { "x-agent-native-browser-tab": "tab-a" },
       });
 
-      expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(
-        "user@example.com",
-        ["navigation:tab-a", "selection:tab-a"],
-      );
+      expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(USER_SESSION, [
+        "navigation:tab-a",
+        "selection:tab-a",
+      ]);
       expect(result).toEqual({
         values: {
           navigation: { view: "detail" },
@@ -336,7 +337,7 @@ describe("application-state handlers", () => {
       mockAppStateGetManyEntries.mockResolvedValue([]);
       await getStateMany({ _query: { keys: "navigation" } });
       expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(
-        "other@example.com",
+        scopeAppStateSessionId("other@example.com", null),
         ["navigation"],
       );
 
@@ -355,10 +356,10 @@ describe("application-state handlers", () => {
         _query: { keys: "test!@#$,navigation,navigation" },
       });
 
-      expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(
-        "user@example.com",
-        ["test", "navigation"],
-      );
+      expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(USER_SESSION, [
+        "test",
+        "navigation",
+      ]);
     });
 
     it("rejects an empty or oversized key list", async () => {
@@ -408,13 +409,13 @@ describe("application-state handlers", () => {
       });
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "navigation:tab-a",
         { view: "editor" },
         { requestSource: "content-editor" },
       );
       expect(mockAppStateDelete).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "content-history:doc1",
         { requestSource: undefined },
       );
@@ -442,16 +443,14 @@ describe("application-state handlers", () => {
       });
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "draft",
         { text: "ab" },
         { order: { writer: "page-1", seq: 4 } },
       );
-      expect(mockAppStateDelete).toHaveBeenCalledWith(
-        "user@example.com",
-        "old",
-        { order: { writer: "page-1", seq: 5 } },
-      );
+      expect(mockAppStateDelete).toHaveBeenCalledWith(USER_SESSION, "old", {
+        order: { writer: "page-1", seq: 5 },
+      });
       // A batch item numbers its write with a JSON number, not a string.
       expect(mockAppStatePut).toHaveBeenCalledTimes(1);
       expect(result.results[2]).toMatchObject({ ok: false, status: 400 });
@@ -557,14 +556,9 @@ describe("application-state handlers", () => {
       };
       const result = await putState(event);
 
-      expect(mockAppStatePut).toHaveBeenCalledWith(
-        "user@example.com",
-        "user",
-        body,
-        {
-          requestSource: undefined,
-        },
-      );
+      expect(mockAppStatePut).toHaveBeenCalledWith(USER_SESSION, "user", body, {
+        requestSource: undefined,
+      });
       expect(result).toEqual(body);
     });
 
@@ -597,7 +591,7 @@ describe("application-state handlers", () => {
         "browser-tab-used:design:tab-b",
       ]);
       expect(mockAppStateDelete).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "browser-tab-used:design:tab-a",
         expect.anything(),
       );
@@ -614,7 +608,7 @@ describe("application-state handlers", () => {
       await putState(event);
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "test",
         { v: 1 },
         { requestSource: "tab-1" },
@@ -631,7 +625,7 @@ describe("application-state handlers", () => {
       });
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "navigate:tab-a",
         { view: "settings" },
         { requestSource: undefined },
@@ -660,16 +654,14 @@ describe("application-state handlers", () => {
       });
 
       expect(mockAppStatePut).toHaveBeenCalledWith(
-        "user@example.com",
+        USER_SESSION,
         "draft",
         { text: "ab" },
         { order: { writer: "page-1", seq: 12 } },
       );
-      expect(mockAppStateDelete).toHaveBeenCalledWith(
-        "user@example.com",
-        "draft",
-        { order: { writer: "page-1", seq: 13 } },
-      );
+      expect(mockAppStateDelete).toHaveBeenCalledWith(USER_SESSION, "draft", {
+        order: { writer: "page-1", seq: 13 },
+      });
     });
 
     it("leaves a write without either header unordered", async () => {
@@ -716,13 +708,9 @@ describe("application-state handlers", () => {
       };
       const result = await deleteState(event);
 
-      expect(mockAppStateDelete).toHaveBeenCalledWith(
-        "user@example.com",
-        "old",
-        {
-          requestSource: undefined,
-        },
-      );
+      expect(mockAppStateDelete).toHaveBeenCalledWith(USER_SESSION, "old", {
+        requestSource: undefined,
+      });
       expect(result).toEqual({ ok: true });
     });
 
@@ -735,13 +723,9 @@ describe("application-state handlers", () => {
       };
       await deleteState(event);
 
-      expect(mockAppStateDelete).toHaveBeenCalledWith(
-        "user@example.com",
-        "old",
-        {
-          requestSource: "tab-1",
-        },
-      );
+      expect(mockAppStateDelete).toHaveBeenCalledWith(USER_SESSION, "old", {
+        requestSource: "tab-1",
+      });
     });
   });
 
@@ -756,10 +740,7 @@ describe("application-state handlers", () => {
         const event = {};
         const result = await listComposeDrafts(event);
 
-        expect(mockAppStateList).toHaveBeenCalledWith(
-          "user@example.com",
-          "compose-",
-        );
+        expect(mockAppStateList).toHaveBeenCalledWith(USER_SESSION, "compose-");
         expect(result).toEqual([
           { id: "1", subject: "Hello" },
           { id: "2", subject: "World" },
@@ -786,7 +767,7 @@ describe("application-state handlers", () => {
 
         const state = { ...next, id: "draft-1" };
         expect(mockAppStateCompareAndSet).toHaveBeenCalledWith(
-          "user@example.com",
+          USER_SESSION,
           "compose-draft-1",
           stored,
           state,
@@ -875,7 +856,7 @@ describe("application-state handlers", () => {
         const result = await getComposeDraft(event);
 
         expect(mockAppStateGet).toHaveBeenCalledWith(
-          "user@example.com",
+          USER_SESSION,
           "compose-draft-1",
         );
         expect(result).toEqual(draft);
@@ -903,7 +884,7 @@ describe("application-state handlers", () => {
         const result = await putComposeDraft(event);
 
         expect(mockAppStatePut).toHaveBeenCalledWith(
-          "user@example.com",
+          USER_SESSION,
           "compose-d1",
           { subject: "Hi", body: "Hello there", id: "d1" },
           { requestSource: undefined },
@@ -963,7 +944,7 @@ describe("application-state handlers", () => {
         const result = await deleteComposeDraft(event);
 
         expect(mockAppStateDelete).toHaveBeenCalledWith(
-          "user@example.com",
+          USER_SESSION,
           "compose-d1",
           {
             requestSource: undefined,
@@ -981,12 +962,132 @@ describe("application-state handlers", () => {
         const result = await deleteAllComposeDrafts(event);
 
         expect(mockAppStateDeleteByPrefix).toHaveBeenCalledWith(
-          "user@example.com",
+          USER_SESSION,
           "compose-",
           { requestSource: undefined },
         );
         expect(result).toEqual({ ok: true });
       });
+    });
+  });
+
+  describe("organization scoping", () => {
+    const sessionIn = (orgId: string | null) =>
+      scopeAppStateSessionId("user@example.com", orgId);
+
+    async function inOrgs(
+      run: () => Promise<unknown>,
+      orgIds: Array<string | null> = ["org-a", "org-b"],
+    ) {
+      for (const orgId of orgIds) {
+        mockGetOrgContext.mockResolvedValue({ orgId } as any);
+        await run();
+      }
+    }
+
+    beforeEach(() => {
+      mockAppStateGet.mockResolvedValue(null);
+      mockAppStateGetManyEntries.mockResolvedValue([]);
+      mockAppStatePut.mockResolvedValue(undefined);
+      mockAppStateDelete.mockResolvedValue(true);
+      mockAppStateCompareAndSet.mockResolvedValue(true);
+      mockAppStateList.mockResolvedValue([]);
+    });
+
+    it("reads the same key from a different session in each org and in personal scope", async () => {
+      await inOrgs(
+        () => getState({ _params: { key: "settings-view" }, _headers: {} }),
+        ["org-a", "org-b", null],
+      );
+      expect(mockAppStateGet.mock.calls.map((call) => call[0])).toEqual([
+        sessionIn("org-a"),
+        sessionIn("org-b"),
+        sessionIn(null),
+      ]);
+      expect(new Set(mockAppStateGet.mock.calls.map((c) => c[0])).size).toBe(3);
+      expect(mockAppStateGet.mock.calls.map((call) => call[0])).not.toContain(
+        "user@example.com",
+      );
+    });
+
+    it("scopes batch reads and batch writes by org", async () => {
+      await inOrgs(() =>
+        getStateMany({ _query: { keys: "navigation" }, _headers: {} }),
+      );
+      expect(
+        mockAppStateGetManyEntries.mock.calls.map((call) => call[0]),
+      ).toEqual([sessionIn("org-a"), sessionIn("org-b")]);
+
+      await inOrgs(() =>
+        putStateMany({
+          _headers: {},
+          _body: {
+            writes: [
+              { key: "a", value: { n: 1 } },
+              { key: "b", delete: true },
+            ],
+          },
+        }),
+      );
+      expect(mockAppStatePut.mock.calls.map((call) => call[0])).toEqual([
+        sessionIn("org-a"),
+        sessionIn("org-b"),
+      ]);
+      expect(mockAppStateDelete.mock.calls.map((call) => call[0])).toEqual([
+        sessionIn("org-a"),
+        sessionIn("org-b"),
+      ]);
+    });
+
+    it("scopes single writes, compare-and-set, deletes and compose drafts by org", async () => {
+      await inOrgs(() =>
+        putState({ _params: { key: "k" }, _headers: {}, _body: { v: 1 } }),
+      );
+      await inOrgs(() =>
+        compareAndSetState({
+          _params: { key: "k" },
+          _headers: {},
+          _body: { expected: null, next: { v: 1 } },
+        }),
+      );
+      await inOrgs(() => deleteState({ _params: { key: "k" }, _headers: {} }));
+      await inOrgs(() => listComposeDrafts({ _headers: {} }));
+
+      const expectedSessions = [sessionIn("org-a"), sessionIn("org-b")];
+      expect(mockAppStatePut.mock.calls.map((call) => call[0])).toEqual(
+        expectedSessions,
+      );
+      expect(
+        mockAppStateCompareAndSet.mock.calls.map((call) => call[0]),
+      ).toEqual(expectedSessions);
+      expect(mockAppStateDelete.mock.calls.map((call) => call[0])).toEqual(
+        expectedSessions,
+      );
+      expect(mockAppStateList.mock.calls.map((call) => call[0])).toEqual(
+        expectedSessions,
+      );
+    });
+
+    it("files a tab's last use under the active org's session", async () => {
+      await inOrgs(() =>
+        putState({
+          _params: { key: "browser-tab-used" },
+          _headers: { "x-agent-native-browser-tab": "tab-a" },
+          _body: { usedAt: 1 },
+        }),
+      );
+      expect(mockAppStatePut.mock.calls.map((call) => call[0])).toEqual([
+        sessionIn("org-a"),
+        sessionIn("org-b"),
+      ]);
+    });
+
+    it("fails closed when org resolution is unavailable", async () => {
+      mockHasOrgScopeResolutionUnavailable.mockReturnValue(true);
+      await expect(
+        getState({ _params: { key: "navigation" }, _headers: {} }),
+      ).rejects.toMatchObject({ statusCode: 503 });
+      expect(mockAppStateGet).not.toHaveBeenCalled();
     });
   });
 });

@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
+
 describe("extensions/store", () => {
   afterEach(() => {
     vi.resetModules();
@@ -254,7 +256,7 @@ describe("extensions/store", () => {
 
     expect(insertedRows).toHaveLength(1);
     expect(appStatePut).toHaveBeenCalledWith(
-      "owner@example.com",
+      scopeAppStateSessionId("owner@example.com", undefined),
       "__extensions_change__",
       expect.objectContaining({ owner: "owner@example.com" }),
     );

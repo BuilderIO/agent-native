@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
+import { scopeAppStateSessionId } from "../../application-state/session-id.js";
 import {
   frameworkColumnRows,
   frameworkTables,
@@ -101,6 +102,54 @@ describe("scoping", () => {
       }
     });
 
+    it("scopes application_state to the personal session, never the legacy email row, without an org", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AGENT_USER_EMAIL", "alice+qa@test.com");
+      vi.stubEnv("AGENT_ORG_ID", "");
+      const { buildScopingPostgres } = await import("./scoping.js");
+
+      const mockClient = {
+        unsafe: vi.fn().mockResolvedValue([
+          { table_name: "application_state", column_name: "session_id" },
+          { table_name: "application_state", column_name: "key" },
+        ]),
+      };
+
+      const ctx = await buildScopingPostgres(mockClient);
+      const appStateView = ctx.setup.find((s) =>
+        s.includes('"application_state"'),
+      );
+      const personal = scopeAppStateSessionId("alice+qa@test.com", null);
+      expect(appStateView).toContain(`"session_id" = '${personal}'`);
+      expect(appStateView).not.toContain(`'alice+qa@test.com'`);
+      expect(personal).not.toBe(
+        scopeAppStateSessionId("alice+qa@test.com", "org-123"),
+      );
+    });
+
+    it("escapes quotes in the scoped application_state session id", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AGENT_USER_EMAIL", "o'brien@test.com");
+      vi.stubEnv("AGENT_ORG_ID", "org'1");
+      const { buildScopingPostgres } = await import("./scoping.js");
+
+      const mockClient = {
+        unsafe: vi.fn().mockResolvedValue([
+          { table_name: "application_state", column_name: "session_id" },
+          { table_name: "application_state", column_name: "key" },
+        ]),
+      };
+
+      const ctx = await buildScopingPostgres(mockClient);
+      const appStateView = ctx.setup.find((s) =>
+        s.includes('"application_state"'),
+      );
+      const scoped = scopeAppStateSessionId("o'brien@test.com", "org'1");
+      expect(appStateView).toContain(
+        `"session_id" = '${scoped.replace(/'/g, "''")}'`,
+      );
+    });
+
     it("scopes by org_id when AGENT_ORG_ID is set", async () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("AGENT_USER_EMAIL", "alice+qa@test.com");
@@ -135,7 +184,7 @@ describe("scoping", () => {
         s.includes('"application_state"'),
       );
       expect(appStateView).toContain(
-        `"session_id" = 'org:org-123:user:alice+qa@test.com'`,
+        `"session_id" = '${scopeAppStateSessionId("alice+qa@test.com", "org-123")}'`,
       );
 
       const notesView = ctx.setup.find((s) => s.includes('"notes"'));

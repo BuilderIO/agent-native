@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import type { BrowserTabTarget } from "../server/request-context.js";
 import {
   browserTabTargetNote,
@@ -9,6 +10,7 @@ import {
 
 const findLastUsedBrowserTab = vi.fn<() => Promise<BrowserTabTarget>>();
 let userEmail: string | undefined;
+let orgId: string | undefined;
 
 vi.mock("../application-state/last-used-tab.js", () => ({
   LAST_USED_BROWSER_TAB_MAX_AGE_MS: 12 * 60 * 60 * 1000,
@@ -17,7 +19,7 @@ vi.mock("../application-state/last-used-tab.js", () => ({
 }));
 vi.mock("../server/request-context.js", () => ({
   getRequestUserEmail: () => userEmail,
-  getRequestOrgId: () => undefined,
+  getRequestOrgId: () => orgId,
 }));
 
 const NOW = 1_800_000_000_000;
@@ -29,6 +31,7 @@ const LAST_USED: BrowserTabTarget = {
 
 beforeEach(() => {
   userEmail = "alice@example.com";
+  orgId = undefined;
   findLastUsedBrowserTab.mockReset();
   findLastUsedBrowserTab.mockResolvedValue(LAST_USED);
 });
@@ -45,7 +48,21 @@ describe("a call's browser tab target", () => {
     expect(second).toBe(first);
     expect(slot.resolved).toBe(first);
     expect(findLastUsedBrowserTab).toHaveBeenCalledTimes(1);
-    expect(findLastUsedBrowserTab).toHaveBeenCalledWith("alice@example.com");
+    expect(findLastUsedBrowserTab).toHaveBeenCalledWith(
+      scopeAppStateSessionId("alice@example.com", null),
+    );
+  });
+
+  it("looks up last-used tabs in the session of the active org", async () => {
+    for (const activeOrg of ["org-a", "org-b"]) {
+      orgId = activeOrg;
+      await createBrowserTabTargetSlot().resolve();
+    }
+
+    expect(findLastUsedBrowserTab.mock.calls).toEqual([
+      [scopeAppStateSessionId("alice@example.com", "org-a")],
+      [scopeAppStateSessionId("alice@example.com", "org-b")],
+    ]);
   });
 
   it("finds no tab for a call with no signed-in user, without looking", async () => {

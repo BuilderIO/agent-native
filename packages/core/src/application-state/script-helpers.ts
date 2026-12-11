@@ -5,6 +5,7 @@ import {
   getRequestRunContext,
   type BrowserTabTargetSlot,
 } from "../server/request-context.js";
+import { scopeAppStateSessionId } from "./session-id.js";
 import {
   appStateGet,
   appStatePut,
@@ -19,7 +20,6 @@ import {
 
 const APP_STATE_CAPABILITY_SESSION_PREFIX = "capability:";
 const APP_STATE_ORG_SESSION_PREFIX = "org:";
-const APP_STATE_USER_SESSION_PREFIX = "user:";
 
 function normalizeSessionOwnerEmail(email: string): string {
   return email.trim().toLowerCase();
@@ -29,10 +29,7 @@ export function appStateSessionIdForUser(
   email: string,
   orgId?: string | null,
 ): string {
-  const normalizedEmail = normalizeSessionOwnerEmail(email);
-  return orgId
-    ? `${APP_STATE_ORG_SESSION_PREFIX}${orgId}:${APP_STATE_USER_SESSION_PREFIX}${normalizedEmail}`
-    : normalizedEmail;
+  return scopeAppStateSessionId(normalizeSessionOwnerEmail(email), orgId);
 }
 
 export function appStateSessionIdForCapability(

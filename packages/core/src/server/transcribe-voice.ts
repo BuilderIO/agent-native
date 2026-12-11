@@ -28,7 +28,11 @@ import {
 import { createBuilderEngine } from "../agent/engine/builder-engine.js";
 import { appStateSessionIdForUser } from "../application-state/script-helpers.js";
 import { appStateGet } from "../application-state/store.js";
-import { getOrgContext } from "../org/context.js";
+import {
+  getOrgContext,
+  hasForbiddenOrgScope,
+  hasOrgScopeResolutionUnavailable,
+} from "../org/context.js";
 import { transcribeWithBuilder } from "../transcription/builder-transcription.js";
 import {
   applyVoiceContextReplacements,
@@ -168,6 +172,9 @@ export function createTranscribeVoiceHandler() {
     const transcribeWithBuilderForRequest = (
       opts: Parameters<typeof transcribeWithBuilder>[0],
     ) => withRequestContext(() => transcribeWithBuilder(opts));
+    const orgScopeUnresolved =
+      !orgCtx?.orgId &&
+      (hasForbiddenOrgScope(event) || hasOrgScopeResolutionUnavailable(event));
     const sessionId = session?.email
       ? appStateSessionIdForUser(session.email, orgCtx?.orgId ?? null)
       : "local";
@@ -192,7 +199,7 @@ export function createTranscribeVoiceHandler() {
         providerPref = v === "auto" ? undefined : v;
       }
     }
-    if (!providerExplicit) {
+    if (!providerExplicit && !orgScopeUnresolved) {
       try {
         const prefs = await appStateGet(sessionId, "voice-transcription-prefs");
         providerPref = (

@@ -57,6 +57,12 @@ vi.mock("../server/credential-provider.js", async (importOriginal) => ({
 vi.mock("../server/auth.js", () => ({
   getSession: async () => ({ email: "alice@example.com", orgId: "org-1" }),
 }));
+vi.mock("../org/context.js", () => ({
+  getOrgContext: async () => ({ orgId: "org-1" }),
+  getOrgScopeResolutionError: () => undefined,
+  hasForbiddenOrgScope: () => false,
+  hasOrgScopeResolutionUnavailable: () => false,
+}));
 vi.mock("../application-state/store.js", () => ({
   appStateGet: async () => null,
   appStatePut: async () => undefined,
