@@ -1713,22 +1713,23 @@ describe("comment review interactions", () => {
     render(null, [thread("one"), thread("two")], "inline", {
       onActivateThread,
     });
-    const card = (id: string) =>
-      container.querySelector<HTMLElement>(`[data-thread-card="${id}"]`)!;
-    const select = (id: string) =>
-      getSelection()!.selectAllChildren(
-        card(id).querySelector("[data-comment-entry]")!,
+    const card = (id: string) => {
+      const element = container.querySelector<HTMLElement>(
+        `[data-thread-card="${id}"]`,
       );
+      if (!element) throw new Error(`No card for ${id}`);
+      return element;
+    };
 
-    select("one");
+    getSelection()?.selectAllChildren(card("one"));
     act(() => card("one").click());
     expect(onActivateThread).not.toHaveBeenCalled();
 
-    select("two");
+    getSelection()?.selectAllChildren(card("two"));
     act(() => card("one").click());
     expect(onActivateThread).toHaveBeenLastCalledWith("one");
 
-    getSelection()!.removeAllRanges();
+    getSelection()?.removeAllRanges();
     act(() => card("two").click());
     expect(onActivateThread).toHaveBeenLastCalledWith("two");
   });
