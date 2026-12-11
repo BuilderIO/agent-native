@@ -48,6 +48,8 @@ export interface UseChatModelsResult {
    * `availableModels` then means unreadable, not that nothing is connected.
    */
   isError: boolean;
+  /** Same condition as `isError`. */
+  catalogUnavailable: boolean;
   selectionReady: boolean;
   unavailableSelection: PersistedModelSelection | null;
   onModelChange: (model: string, engine: string) => void;
@@ -651,9 +653,10 @@ export function useChatModels({
           applyFallback(!savedModelIsKnown);
           finish();
         })
-        .catch(() => {
+        .catch((error: unknown) => {
           if (!isCurrentRefresh()) return;
-          if (!scheduleRetry(attempt)) finish(true);
+          console.error("[agent-chat] model catalog processing failed", error);
+          finish(true);
         });
     }
 
@@ -712,6 +715,7 @@ export function useChatModels({
     selectedEffort,
     isLoading,
     isError,
+    catalogUnavailable: isError,
     selectionReady:
       !isLoading &&
       unavailableSelection === null &&
