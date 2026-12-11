@@ -14,6 +14,7 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { Cross2Icon, ExternalLinkIcon, Link2Icon } from "@radix-ui/react-icons";
+import type { AppFramePreview } from "@shared/live-patch";
 import { maxPenCornerRadius } from "@shared/pen-path";
 import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
@@ -166,6 +167,7 @@ export function useDesignEditorView(editor: {
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
   pendingChanges: PendingChangesState;
+  appFramePreview: Readonly<Record<string, AppFramePreview>>;
   switchTarget: EditorMode | null;
   setSwitchTarget: (next: EditorMode | null) => void;
   turnResolver: ((go: boolean) => void) | null;
@@ -196,6 +198,7 @@ export function useDesignEditorView(editor: {
     editorScreenRendering,
     canvasImagesReady,
     pendingChanges,
+    appFramePreview,
     switchTarget,
     setSwitchTarget,
     turnResolver,
@@ -1612,6 +1615,7 @@ export function useDesignEditorView(editor: {
             leftChromeOverlayInset,
             rightSidebarVisible,
             chromeInsetLeft,
+            appFramePreview,
             pendingCounts:
               pendingChanges.status === "error"
                 ? "unknown"

@@ -41,8 +41,10 @@ class FakeResizeObserver {
   disconnect() {}
 }
 
+let lastPreview: Readonly<Record<string, string>> | undefined;
+
 function Harness() {
-  useLivePatches({
+  lastPreview = useLivePatches({
     enabled: true,
     files: [{ id: "screen-1", sourceType: "localhost" }],
     changes: [change],
@@ -92,6 +94,24 @@ describe("useLivePatches", () => {
       await new Promise((resolve) => requestAnimationFrame(resolve));
     });
     expect(lastPatchCount()).toBe(0);
+
+    act(() => root.unmount());
+  });
+
+  it("labels a frame captured at another width as not in preview at this width", async () => {
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    const iframe = document.createElement("iframe");
+    Object.defineProperty(iframe, "clientWidth", { get: () => 300 });
+    vi.mocked(interactFrameForScreen).mockReturnValue(iframe);
+
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(<Harness />);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+
+    expect(lastPreview).toEqual({ "frame-1": "not-in-preview-width" });
 
     act(() => root.unmount());
   });

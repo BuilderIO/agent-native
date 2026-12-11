@@ -1414,6 +1414,8 @@ export default {
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
       statusUnknown: "Status unbekannt",
+      notInPreview: "Nicht in der Vorschau",
+      notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
       statusUnknownHint:
         "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
       origin: "Erfasst von",

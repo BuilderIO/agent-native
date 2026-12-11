@@ -325,7 +325,7 @@ function DesignEditor() {
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
   useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
-  useLivePatches({
+  const appFramePreview = useLivePatches({
     enabled: editorLiveEditsAndPresence.anStudioEnabled,
     files: editorFilesAndSaving.files,
     changes: pendingChanges.changes,
@@ -403,6 +403,7 @@ function DesignEditor() {
     canvasImagesReady,
     bootLoading: boot.loading,
     pendingChanges,
+    appFramePreview,
     switchTarget,
     setSwitchTarget,
     turnResolver,

@@ -1380,6 +1380,8 @@ export default {
       codeChangedHint:
         "एक एजेंट ने इस फ़्रेम का कोड बदला है। ऐप को इस पेज पर खोलें, फिर कैप्चर में रीफ़्रेश चुनें।",
       statusUnknown: "स्थिति अज्ञात",
+      notInPreview: "पूर्वावलोकन में नहीं",
+      notInPreviewAtWidth: "इस चौड़ाई पर पूर्वावलोकन में नहीं",
       statusUnknownHint: "यह जाँचा नहीं जा सका कि इस फ़्रेम का कोड बदला या नहीं।",
       origin: "यहाँ से कैप्चर किया गया",
       originWidth: "{{width}} px चौड़ा",

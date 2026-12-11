@@ -1557,6 +1557,8 @@ export default {
       codeChangedHint:
         "代理程式變更了此畫框的程式碼。在此頁面開啟應用程式，然後在擷取中選擇重新整理。",
       statusUnknown: "狀態不明",
+      notInPreview: "不在預覽中",
+      notInPreviewAtWidth: "此寬度下不在預覽中",
       statusUnknownHint: "無法確認此畫框的程式碼是否已變更。",
       origin: "擷取來源",
       originWidth: "寬 {{width}} px",

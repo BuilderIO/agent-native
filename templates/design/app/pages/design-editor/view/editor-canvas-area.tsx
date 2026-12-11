@@ -5,6 +5,7 @@ import {
   CalloutActions,
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
+import type { AppFramePreview } from "@shared/live-patch";
 
 import { CanvasContextMenu } from "@/components/design/CanvasContextMenu";
 import { FusionAppBanner } from "@/components/design/FusionAppBanner";
@@ -72,8 +73,10 @@ export function renderEditorCanvasArea({
   rightSidebarVisible,
   chromeInsetLeft,
   pendingCounts,
+  appFramePreview,
 }: {
   pendingCounts: PendingCounts | undefined;
+  appFramePreview: Readonly<Record<string, AppFramePreview>>;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -784,6 +787,7 @@ export function renderEditorCanvasArea({
                   chromeInsetLeft,
                   chromeInsetRight,
                   pendingCounts,
+                  appFramePreview,
                   selectedPenPathNodeId,
                 })}
               </>

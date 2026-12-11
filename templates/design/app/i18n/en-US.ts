@@ -1321,6 +1321,8 @@ export default {
       codeChangedHint:
         "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
       statusUnknown: "Status unknown",
+      notInPreview: "Not in preview",
+      notInPreviewAtWidth: "Not in preview at this width",
       statusUnknownHint: "Couldn't check whether this frame's code changed.",
       origin: "Captured from",
       originWidth: "{{width}} px wide",

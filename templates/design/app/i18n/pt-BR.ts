@@ -1404,6 +1404,8 @@ export default {
       codeChangedHint:
         "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
       statusUnknown: "Status desconhecido",
+      notInPreview: "Não está na prévia",
+      notInPreviewAtWidth: "Não está na prévia nesta largura",
       statusUnknownHint:
         "Não foi possível verificar se o código deste quadro mudou.",
       origin: "Capturado de",

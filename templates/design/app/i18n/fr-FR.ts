@@ -1415,6 +1415,8 @@ export default {
       codeChangedHint:
         "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
       statusUnknown: "Statut inconnu",
+      notInPreview: "Absent de l'aperçu",
+      notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",
       origin: "Capturé depuis",

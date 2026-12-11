@@ -1411,6 +1411,8 @@ export default {
       codeChangedHint:
         "Un agente cambió el código de este marco. Abre la app en esta página y elige Actualizar en Capturar.",
       statusUnknown: "Estado desconocido",
+      notInPreview: "No está en la vista previa",
+      notInPreviewAtWidth: "No está en la vista previa con este ancho",
       statusUnknownHint:
         "No se pudo comprobar si el código de este marco cambió.",
       origin: "Capturado de",

@@ -3,6 +3,8 @@ import { nodeIdsAtAnchor, type PendingChange } from "./pending-changes";
 
 export type LivePatchState = "queued" | "building" | "missed";
 
+export type AppFramePreview = "not-in-preview" | "not-in-preview-width";
+
 export interface LivePatch {
   id: string;
   nodeIds: string[];
