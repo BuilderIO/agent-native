@@ -16,6 +16,7 @@ import {
 } from "./data-bound-text";
 import {
   elementDebugProvenance,
+  forgetReactDebugProvenance,
   remapReactElementProvenance,
   type FrameworkDebugProvenance,
 } from "./debug-provenance";
@@ -151,6 +152,12 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function isBridgeOwned(el: Element): boolean {
     return isOverlay(el) || el === livePatchStyleElement;
+  }
+
+  function positionalChildren(parent: Element): Element[] {
+    return Array.from(parent.children).filter(function (child) {
+      return !isBridgeOwned(child);
+    });
   }
 
   function pickTarget(event: Event): Element | null {
@@ -497,13 +504,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       node = node.parentElement
     ) {
       var parent: Element | null = node.parentElement;
-      var position = parent
-        ? Array.from(parent.children)
-            .filter(function (sibling) {
-              return !isBridgeOwned(sibling);
-            })
-            .indexOf(node)
-        : 0;
+      var position = parent ? positionalChildren(parent).indexOf(node) : 0;
       parts.unshift(node.tagName.toLowerCase() + ":" + position);
     }
     return parts.join(">");
@@ -628,11 +629,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         if (id in found) repeated.add(id);
         else found[id] = el;
       }
-      var children = el.children;
-      for (var index = 0; index < children.length; index += 1) {
-        var child = children[index];
+      positionalChildren(el).forEach(function (child, index) {
         visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
-      }
+      });
     }
     visit(document.body, structuralPath(document.body));
     repeated.forEach(function (id) {
@@ -1084,6 +1083,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         }
       });
     });
+    sources.forEach(forgetReactDebugProvenance);
     var located: Partial<Record<string, CapturedElement>> =
       await codeLocations(sources);
     if (run !== livePatchRun) return;

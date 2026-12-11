@@ -837,6 +837,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
     reactDebugProvenanceCache?.set(el, provenance);
     return provenance;
   }
+  function forgetReactDebugProvenance(el) {
+    reactDebugProvenanceCache?.delete(el);
+  }
   var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
   function unavailableProvenanceValue() {
     return null;
@@ -2186,6 +2189,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function isBridgeOwned(el) {
       return isOverlay(el) || el === livePatchStyleElement;
     }
+    function positionalChildren(parent) {
+      return Array.from(parent.children).filter(function(child) {
+        return !isBridgeOwned(child);
+      });
+    }
     function pickTarget(event) {
       var target = event.target;
       if (!(target instanceof Element)) return null;
@@ -2483,9 +2491,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var parts = [];
       for (var node = el; node && node !== document.documentElement; node = node.parentElement) {
         var parent = node.parentElement;
-        var position = parent ? Array.from(parent.children).filter(function(sibling) {
-          return !isBridgeOwned(sibling);
-        }).indexOf(node) : 0;
+        var position = parent ? positionalChildren(parent).indexOf(node) : 0;
         parts.unshift(node.tagName.toLowerCase() + ":" + position);
       }
       return parts.join(">");
@@ -2588,11 +2594,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
           if (id in found2) repeated.add(id);
           else found2[id] = el;
         }
-        var children = el.children;
-        for (var index = 0; index < children.length; index += 1) {
-          var child = children[index];
+        positionalChildren(el).forEach(function(child, index) {
           visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
-        }
+        });
       }
       visit(document.body, structuralPath(document.body));
       repeated.forEach(function(id) {
@@ -2967,6 +2971,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
           }
         });
       });
+      sources.forEach(forgetReactDebugProvenance);
       var located = await codeLocations(sources);
       if (run !== livePatchRun) return;
       var matches = livePatches.map(function(patch, index) {

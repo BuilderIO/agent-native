@@ -326,6 +326,10 @@ function reactDebugProvenance(el: Element): FrameworkDebugProvenance {
   return provenance;
 }
 
+export function forgetReactDebugProvenance(el: Element): void {
+  reactDebugProvenanceCache?.delete(el);
+}
+
 var sourceMapPromiseCache =
   typeof Map !== "undefined" ? new Map<string, Promise<unknown>>() : null;
 
