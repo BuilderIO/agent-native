@@ -109,8 +109,9 @@ await test("preserves unanchored route expectations", () => {
 });
 
 await test("matches workspace-mounted expectations with a reused global RegExp", () => {
-  const expectation = /^\/content-2\/settings$/g;
+  const expectation = /^\/settings$/g;
   const url = new URL("https://labs.agent-native.com/content-2/settings");
+  assert.equal(matchesQaUrlExpectation(url, "content-2", expectation), true);
   assert.equal(matchesQaUrlExpectation(url, "content-2", expectation), true);
   assert.equal(matchesQaUrlExpectation(url, "content-2", expectation), true);
 });
