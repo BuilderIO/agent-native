@@ -154,11 +154,12 @@ describe("agent-teams delegation-depth guardrail", () => {
     );
   });
 
-  it("keeps unscoped durable tasks on their legacy action behavior", async () => {
+  it("persists declared actions as the durable surface without a parent allowlist", async () => {
     const { spawnTask } = await import("./agent-teams.js");
 
     await spawnTask({
       ...baseSpawnOptions(),
+      systemPrompt: "spawn prompt",
       actions: {
         reader: {
           tool: { description: "Reader", parameters: {} },
@@ -167,13 +168,21 @@ describe("agent-teams delegation-depth guardrail", () => {
       },
     });
 
-    expect(enqueueAgentTeamRunMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        payload: expect.not.objectContaining({
-          allowedActionNames: expect.anything(),
-        }),
-      }),
-    );
+    const { payload } = (enqueueAgentTeamRunMock.mock.calls[0] as any[])[0];
+    expect(JSON.parse(JSON.stringify(payload))).toMatchObject({
+      systemPrompt: "spawn prompt",
+      allowedActionNames: ["reader"],
+    });
+  });
+
+  it("leaves the action surface unscoped when neither actions nor a parent allowlist is given", async () => {
+    const { spawnTask } = await import("./agent-teams.js");
+    const { actions: _actions, ...options } = baseSpawnOptions();
+
+    await spawnTask({ ...options, allowedActionNames: undefined });
+
+    const { payload } = (enqueueAgentTeamRunMock.mock.calls[0] as any[])[0];
+    expect(payload).not.toHaveProperty("allowedActionNames");
   });
 
   it("persists the active parent organization instead of resolving another membership by email", async () => {

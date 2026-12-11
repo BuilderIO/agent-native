@@ -1838,7 +1838,13 @@ export interface SpawnTaskOptions {
   instructions?: string;
   model?: string;
   ownerEmail: string;
+  /** Base prompt for the sub-agent, persisted with the queued run. Defaults to the deployment's sub-agent prompt. */
   systemPrompt?: string;
+  /**
+   * The sub-agent's action surface. Only the names are persisted; the run
+   * resolves them from the deployment's action registry, so each must be
+   * registered there.
+   */
   actions?: Record<string, ActionEntry>;
   engine?: AgentEngine;
   apiKey?: string;
@@ -1958,6 +1964,7 @@ export async function spawnTask(opts: SpawnTaskOptions): Promise<AgentTask> {
     description: opts.description,
     instructions: opts.instructions,
     model: opts.model,
+    ...(opts.systemPrompt ? { systemPrompt: opts.systemPrompt } : {}),
     ...(opts.parentThreadId ? { parentThreadId: opts.parentThreadId } : {}),
     ...(opts.parentRunId ? { parentRunId: opts.parentRunId } : {}),
     ...(opts.name ? { name: opts.name } : {}),
@@ -1969,7 +1976,7 @@ export async function spawnTask(opts: SpawnTaskOptions): Promise<AgentTask> {
               parentAllowedActionNames.includes(name),
           ),
         }
-      : parentAllowedActionNames !== undefined
+      : opts.actions !== undefined || parentAllowedActionNames !== undefined
         ? { allowedActionNames: Object.keys(opts.actions ?? {}) }
         : {}),
     turnId: runId,
@@ -2513,7 +2520,7 @@ export async function processAgentTeamRun(
         opts.mode ?? (claimed.continuationCount > 0 ? "continue" : "start");
 
       const systemPrompt = buildSubAgentSystemPrompt(
-        config.baseSystemPrompt,
+        payload.systemPrompt ?? config.baseSystemPrompt,
         config.actions,
         payload.instructions,
       );
