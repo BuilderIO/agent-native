@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  buildChatGptOAuthProviderConfig,
   getChatGptSignInClientId,
   hasChatGptSignInCredentials,
   recordActiveSocialSignInProviders,
@@ -74,18 +75,52 @@ describe("resolveDeploymentSignInMethods", () => {
 
   it("supports Sign in with ChatGPT for both public and confidential OAuth clients", () => {
     clearSignInEnv();
-    vi.stubEnv("OPENAI_CLIENT_ID", "oaiapp_public");
+    delete process.env.OPENAI_CLIENT_ID;
+    delete process.env.OPENAI_CLIENT_SECRET;
+    expect(hasChatGptSignInCredentials()).toBe(false);
+    expect(getChatGptSignInClientId()).toBeUndefined();
+    expect(resolveChatGptSignInCredentials()).toBeNull();
+
+    vi.stubEnv("OPENAI_CLIENT_ID", "  oaiapp_public  ");
+    vi.stubEnv("OPENAI_CLIENT_SECRET", "   ");
     expect(hasChatGptSignInCredentials()).toBe(true);
     expect(getChatGptSignInClientId()).toBe("oaiapp_public");
     expect(resolveChatGptSignInCredentials()).toEqual({
       clientId: "oaiapp_public",
     });
     expect(resolveDeploymentSignInMethods().chatgpt).toBe(true);
+    expect(
+      buildChatGptOAuthProviderConfig({ clientId: "oaiapp_public" }),
+    ).toEqual({
+      providerId: "chatgpt",
+      authorizationUrl: "https://auth.openai.com/api/accounts/authorize",
+      tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
+      userInfoUrl: "https://auth.openai.com/api/accounts/oauth/userinfo",
+      clientId: "oaiapp_public",
+      tokenEndpointAuth: { method: "none" },
+      scopes: ["openid", "profile", "email"],
+      pkce: true,
+    });
 
-    vi.stubEnv("OPENAI_CLIENT_SECRET", "oai_secret_value");
+    vi.stubEnv("OPENAI_CLIENT_SECRET", "  oai_secret_value  ");
     expect(resolveChatGptSignInCredentials()).toEqual({
       clientId: "oaiapp_public",
       clientSecret: "oai_secret_value",
+    });
+    expect(
+      buildChatGptOAuthProviderConfig({
+        clientId: "oaiapp_public",
+        clientSecret: "oai_secret_value",
+      }),
+    ).toEqual({
+      providerId: "chatgpt",
+      authorizationUrl: "https://auth.openai.com/api/accounts/authorize",
+      tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
+      userInfoUrl: "https://auth.openai.com/api/accounts/oauth/userinfo",
+      clientId: "oaiapp_public",
+      clientSecret: "oai_secret_value",
+      scopes: ["openid", "profile", "email"],
+      pkce: true,
     });
   });
 });

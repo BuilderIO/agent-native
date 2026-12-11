@@ -160,6 +160,7 @@ import {
 } from "./request-context.js";
 import { keepRunnerSessionExpiry } from "./runner-session-label.js";
 import {
+  buildChatGptOAuthProviderConfig,
   recordActiveSocialSignInProviders,
   resolveChatGptSignInCredentials,
 } from "./social-sign-in-providers.js";
@@ -2253,22 +2254,7 @@ async function createBetterAuthInstance(
   const chatgptPlugins: BetterAuthPlugin[] = chatgptCredentials
     ? [
         genericOAuth({
-          config: [
-            {
-              providerId: "chatgpt",
-              authorizationUrl:
-                "https://auth.openai.com/api/accounts/authorize",
-              tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
-              userInfoUrl:
-                "https://auth.openai.com/api/accounts/oauth/userinfo",
-              clientId: chatgptCredentials.clientId,
-              ...(chatgptCredentials.clientSecret
-                ? { clientSecret: chatgptCredentials.clientSecret }
-                : { tokenEndpointAuth: { method: "none" as const } }),
-              scopes: ["openid", "profile", "email"],
-              pkce: true,
-            },
-          ],
+          config: [buildChatGptOAuthProviderConfig(chatgptCredentials)],
         }),
       ]
     : [];

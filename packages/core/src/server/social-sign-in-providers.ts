@@ -57,6 +57,23 @@ export function getChatGptSignInClientId(): string | undefined {
   return resolveChatGptSignInCredentials()?.clientId;
 }
 
+export function buildChatGptOAuthProviderConfig(
+  credentials: ChatGptSignInCredentials,
+) {
+  return {
+    providerId: "chatgpt" as const,
+    authorizationUrl: "https://auth.openai.com/api/accounts/authorize",
+    tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
+    userInfoUrl: "https://auth.openai.com/api/accounts/oauth/userinfo",
+    clientId: credentials.clientId,
+    ...(credentials.clientSecret
+      ? { clientSecret: credentials.clientSecret }
+      : { tokenEndpointAuth: { method: "none" as const } }),
+    scopes: ["openid", "profile", "email"],
+    pkce: true,
+  };
+}
+
 /**
  * The sign-in methods this deployment offers. Before Better Auth initialises
  * in this process, it falls back to the same credential checks Better Auth
