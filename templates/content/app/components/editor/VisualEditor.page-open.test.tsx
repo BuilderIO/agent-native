@@ -787,6 +787,7 @@ describe("opening a page", () => {
         { timeout: 5_000 },
       );
       const saved: string = opened.onChange.mock.lastCall?.[0];
+      expect(saved).toBe(docToNfm(opened.editor.getJSON() as PMDoc));
 
       const liveCopy = Y.encodeStateAsUpdate(ydoc);
       await act(async () => root.unmount());
