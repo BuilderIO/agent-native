@@ -447,6 +447,7 @@ describe("Content view dashboard", () => {
         href: "https://www.builder.io/blog/one",
         author: "Ada",
         published: "2026-09-01",
+        first_seen: null,
         signups: 2,
         signups_influenced: null,
         new_visitors: null,
@@ -465,6 +466,7 @@ describe("Content view dashboard", () => {
         href: "https://www.builder.io/blog/two",
         author: "Grace",
         published: daysAgo(0),
+        first_seen: null,
         signups: null,
         signups_influenced: null,
         new_visitors: null,
@@ -1042,6 +1044,7 @@ describe("Content view dashboard", () => {
       signups: 2,
       signups_influenced: 3,
       new_visitors: 40,
+      first_seen: daysAgo(3),
       signup_rate: 0.05,
       agent_native_influenced: 1,
     });
@@ -1240,6 +1243,154 @@ describe("Content view dashboard", () => {
         { author: "Ada", week, signups: 2 },
       ]),
     );
+  });
+
+  it("splits every author's signups into the time range's full weeks, counted back from its last day", async () => {
+    await client.exec(`
+      INSERT INTO analytics_content_metric_snapshots (id, tenant_key, owner_email, org_id, item_id, metric_date, metric, value, source, run_id, collected_at)
+      SELECT 'aw' || item_id || days_ago, 'org:org_a', 'alice@example.test', 'org_a', item_id, to_char(CURRENT_DATE - days_ago, 'YYYY-MM-DD'), 'signups_first_touch', value, 'signups', 'r0', '2026-09-01'
+      FROM (VALUES ('a2', 10, 4), ('a1', 26, 1), ('a1', 30, 5), ('a1', 40, 7), ('a1', 445, 6), ('a1', 455, 8)) AS rows (item_id, days_ago, value);
+    `);
+    const day = async (daysAgo: number) => {
+      const { rows } = (await client.query(
+        "SELECT to_char(CURRENT_DATE - $1::int, 'YYYY-MM-DD') AS day",
+        [daysAgo],
+      )) as { rows: Array<{ day: string }> };
+      const [row = { day: "" }] = rows;
+      return row.day;
+    };
+    const named = async (daysAgo: number, endDaysAgo = 1) => {
+      const { rows } = (await client.query(
+        "SELECT CASE WHEN to_char(CURRENT_DATE - $1::int, 'YYYY') = to_char(CURRENT_DATE - $2::int, 'YYYY') THEN to_char(CURRENT_DATE - $1::int, 'Mon FMDD') ELSE to_char(CURRENT_DATE - $1::int, 'Mon FMDD, YYYY') END AS day",
+        [daysAgo, endDaysAgo],
+      )) as { rows: Array<{ day: string }> };
+      const [row = { day: "" }] = rows;
+      return row.day;
+    };
+
+    const [first, middle, last] = [
+      await named(28),
+      await named(14),
+      await named(7),
+    ];
+    const month = await runPanel("author-week-table", "28d");
+    expect(month).toEqual([
+      { Author: "Grace", week: "Total", signups: 4 },
+      { Author: "Grace", week: first, signups: 0 },
+      { Author: "Grace", week: middle, signups: 4 },
+      { Author: "Grace", week: last, signups: 0 },
+      { Author: "Ada", week: "Total", signups: 3 },
+      { Author: "Ada", week: first, signups: 1 },
+      { Author: "Ada", week: last, signups: 2 },
+    ]);
+    const table = contentView().panels.find(
+      (panel) => panel.id === "author-week-table",
+    );
+    if (!table) throw new Error("no author-week-table panel");
+    const pivoted = planPanelRender(month, table, { timeRange: 28 }).rows;
+    expect(Object.keys(pivoted[0] ?? {})).toEqual([
+      "Author",
+      "Total",
+      first,
+      middle,
+      last,
+    ]);
+    expect(pivoted[1]).toEqual({
+      Author: "Ada",
+      Total: 3,
+      [first]: 1,
+      [middle]: 0,
+      [last]: 2,
+    });
+
+    expect(await runPanel("author-week-table", "7d")).toEqual([
+      { Author: "Ada", week: "Total", signups: 2 },
+      { Author: "Ada", week: last, signups: 2 },
+    ]);
+
+    expect(
+      await runPanel("author-week-table", "custom", {
+        timeRangeStart: await day(30),
+        timeRangeEnd: await day(9),
+      }),
+    ).toEqual([
+      { Author: "Grace", week: "Total", signups: 4 },
+      { Author: "Grace", week: await named(29, 9), signups: 0 },
+      { Author: "Grace", week: await named(15, 9), signups: 4 },
+      { Author: "Ada", week: "Total", signups: 1 },
+      { Author: "Ada", week: await named(29, 9), signups: 1 },
+    ]);
+
+    expect(
+      await runPanel("author-week-table", "custom", {
+        timeRangeStart: await day(460),
+        timeRangeEnd: await day(440),
+      }),
+    ).toEqual([
+      { Author: "Ada", week: "Total", signups: 14 },
+      { Author: "Ada", week: await named(460, 440), signups: 8 },
+      { Author: "Ada", week: await named(446, 440), signups: 6 },
+    ]);
+  });
+
+  it("names a week from an earlier year with its year in both author panels", async () => {
+    const { rows } = (await client.query(
+      "SELECT extract(year FROM CURRENT_DATE)::int AS year",
+    )) as { rows: Array<{ year: number }> };
+    const [row = { year: 0 }] = rows;
+    const last = row.year - 1;
+    const before = row.year - 2;
+    await client.exec(`
+      INSERT INTO analytics_content_metric_snapshots (id, tenant_key, owner_email, org_id, item_id, metric_date, metric, value, source, run_id, collected_at) VALUES
+        ('yb1', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${before}-12-22', 'signups_first_touch', 3, 'signups', 'r0', '2026-09-01'),
+        ('yb2', 'org:org_a', 'alice@example.test', 'org_a', 'a1', '${last}-01-08', 'signups_first_touch', 4, 'signups', 'r0', '2026-09-01');
+    `);
+    const range = {
+      timeRangeStart: `${before}-12-20`,
+      timeRangeEnd: `${last}-01-10`,
+    };
+
+    expect(await runPanel("author-week-table", "custom", range)).toEqual([
+      { Author: "Ada", week: "Total", signups: 7 },
+      { Author: "Ada", week: `Dec 21, ${before}`, signups: 3 },
+      { Author: "Ada", week: "Jan 4", signups: 4 },
+    ]);
+    expect(await runPanel("author-weeks", "custom", range)).toEqual([
+      { author: "Ada", week: `Dec 21–27, ${before}`, signups: 3 },
+      { author: "Ada", week: "Jan 4–10", signups: 4 },
+    ]);
+  });
+
+  it("leaves whole authors off once the author table would pass 5,000 rows", async () => {
+    await client.exec(`
+      INSERT INTO analytics_content_items (id, tenant_key, owner_email, org_id, source, external_id, url, title, author, published_at, first_seen_at, updated_at)
+      SELECT 'bulk' || n, 'org:org_a', 'alice@example.test', 'org_a', 'builder_blog', 'bulk' || n, 'https://www.builder.io/blog/bulk-' || n, 'Bulk ' || n, 'Author ' || lpad(n::text, 3, '0'), '2026-09-01T00:00:00.000Z', '2026-09-01', '2026-09-01'
+      FROM generate_series(1, 100) AS n;
+      INSERT INTO analytics_content_metric_snapshots (id, tenant_key, owner_email, org_id, item_id, metric_date, metric, value, source, run_id, collected_at)
+      SELECT 'bulk-s' || n || '-' || k, 'org:org_a', 'alice@example.test', 'org_a', 'bulk' || n, to_char(CURRENT_DATE - 1 - 7 * k, 'YYYY-MM-DD'), 'signups_first_touch', 1000 - n, 'signups', 'r0', '2026-09-01'
+      FROM generate_series(1, 100) AS n CROSS JOIN generate_series(0, 48) AS k;
+    `);
+    const { rows: bounds } = (await client.query(
+      "SELECT to_char(CURRENT_DATE - 343, 'YYYY-MM-DD') AS start, to_char(CURRENT_DATE - 1, 'YYYY-MM-DD') AS end",
+    )) as { rows: Array<{ start: string; end: string }> };
+    const [range = { start: "", end: "" }] = bounds;
+
+    const rows = await runPanel("author-week-table", "custom", {
+      timeRangeStart: range.start,
+      timeRangeEnd: range.end,
+    });
+    expect(rows).toHaveLength(5000);
+    expect(rows[0]).toEqual({
+      Author: "Author 001",
+      week: "Total",
+      signups: 49 * 999,
+    });
+    expect(rows[4950]).toEqual({
+      Author: "Author 100",
+      week: "Total",
+      signups: 49 * 900,
+    });
+    expect(rows.some((row) => row.Author === "Ada")).toBe(false);
   });
 
   it("counts a new article's first week and compares each article's last 28 days with the 28 before", async () => {
