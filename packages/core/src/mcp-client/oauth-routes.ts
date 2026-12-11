@@ -36,6 +36,7 @@ import { isWorkspaceOAuthCallbackRelayEnabled } from "../server/workspace-oauth.
 import { MCP_OAUTH_FLOW_TTL_SECONDS } from "../shared/mcp-oauth-flow-ttl.js";
 import { normalizeAppPath } from "../shared/sign-in-journey.js";
 import { isValidWorkspaceAppIdFormat } from "../shared/workspace-app-id.js";
+import { MANAGED_MCP_OAUTH_CLIENTS } from "./managed-oauth-clients.js";
 import {
   finishMcpOAuthAuthorization,
   isGoogleWorkspaceMcpServer,
@@ -107,47 +108,6 @@ export type McpOAuthScopeResolution =
 
 const FLOW_TTL_SECONDS = MCP_OAUTH_FLOW_TTL_SECONDS;
 const MCP_WORKSPACE_STATE_PROVIDER = "mcp";
-
-const MANAGED_MCP_OAUTH_CLIENTS: ReadonlyArray<{
-  serverOrigins: ReadonlyArray<string>;
-  credentialPairs: ReadonlyArray<readonly [string, string]>;
-  allowOrganizationScope?: boolean;
-  requireClientCredentials?: boolean;
-}> = [
-  {
-    serverOrigins: ["https://mcp.hubspot.com"],
-    requireClientCredentials: true,
-    credentialPairs: [
-      ["HUBSPOT_MCP_CLIENT_ID", "HUBSPOT_MCP_CLIENT_SECRET"],
-      ["HUBSPOT_INTEGRATION_CLIENT_ID", "HUBSPOT_INTEGRATION_CLIENT_SECRET"],
-      ["HUBSPOT_CLIENT_ID", "HUBSPOT_CLIENT_SECRET"],
-    ],
-  },
-  {
-    serverOrigins: [
-      "https://gmailmcp.googleapis.com",
-      "https://drivemcp.googleapis.com",
-      "https://docsmcp.googleapis.com",
-      "https://sheetsmcp.googleapis.com",
-      "https://slidesmcp.googleapis.com",
-      "https://calendarmcp.googleapis.com",
-      "https://chatmcp.googleapis.com",
-      "https://people.googleapis.com",
-    ],
-    requireClientCredentials: true,
-    credentialPairs: [["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]],
-  },
-  {
-    serverOrigins: ["https://workspacemcp.googleapis.com"],
-    requireClientCredentials: true,
-    credentialPairs: [["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]],
-  },
-  {
-    serverOrigins: ["https://mcp.gong.io"],
-    allowOrganizationScope: true,
-    credentialPairs: [["GONG_MCP_CLIENT_ID", "GONG_MCP_CLIENT_SECRET"]],
-  },
-];
 
 export interface McpOAuthFlow {
   name: string;

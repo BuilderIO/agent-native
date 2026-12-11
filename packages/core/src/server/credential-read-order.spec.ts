@@ -146,23 +146,23 @@ describe("credential read order", () => {
   });
 
   it("switches one credential each way and leaves the others", async () => {
-    mocks.settings.set(CHOICES, { shared: ["ANTHROPIC_API_KEY"] });
+    mocks.settings.set(CHOICES, { shared: ["STRIPE_SECRET_KEY"] });
     await writeCredentialChoice({
       email: "A@b.com",
       orgId: "org-1",
-      key: "OPENAI_API_KEY",
+      key: "ACME_API_TOKEN",
       use: "shared",
     });
     expect(mocks.settings.get(CHOICES)).toEqual({
-      shared: ["ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
+      shared: ["ACME_API_TOKEN", "STRIPE_SECRET_KEY"],
     });
     await writeCredentialChoice({
       email: EMAIL,
       orgId: "org-1",
-      key: "ANTHROPIC_API_KEY",
+      key: "STRIPE_SECRET_KEY",
       use: "personal",
     });
-    expect(mocks.settings.get(CHOICES)).toEqual({ shared: ["OPENAI_API_KEY"] });
+    expect(mocks.settings.get(CHOICES)).toEqual({ shared: ["ACME_API_TOKEN"] });
   });
 
   it("makes one choice for a Builder.io connection's keys", async () => {
@@ -172,6 +172,55 @@ describe("credential read order", () => {
         readsSharedCredentialFirst(key, "org-1", EMAIL),
       ).resolves.toBe(true);
     }
+  });
+
+  it.each([
+    [
+      "a model provider's key and endpoint",
+      "OPENAI_API_KEY",
+      "OPENAI_BASE_URL",
+    ],
+    ["a connection's keys", "JIRA_API_TOKEN", "JIRA_BASE_URL"],
+    [
+      "an MCP OAuth client's fallback pairs",
+      "HUBSPOT_CLIENT_ID",
+      "HUBSPOT_MCP_CLIENT_ID",
+    ],
+    [
+      "an OAuth client's secret and id",
+      "GOOGLE_CLIENT_SECRET",
+      "GOOGLE_CLIENT_ID",
+    ],
+  ])("makes one choice for %s", async (_label, switched, sibling) => {
+    mocks.settings.set(CHOICES, { shared: [] });
+    await writeCredentialChoice({
+      email: EMAIL,
+      orgId: "org-1",
+      key: switched,
+      use: "shared",
+    });
+    await expect(
+      readsSharedCredentialFirst(sibling, "org-1", EMAIL),
+    ).resolves.toBe(true);
+    await expect(
+      readsSharedCredentialFirst("ACME_API_TOKEN", "org-1", EMAIL),
+    ).resolves.toBe(false);
+    await writeCredentialChoice({
+      email: EMAIL,
+      orgId: "org-1",
+      key: sibling,
+      use: "personal",
+    });
+    await expect(
+      readsSharedCredentialFirst(switched, "org-1", EMAIL),
+    ).resolves.toBe(false);
+  });
+
+  it("follows a choice stored under any key of a connection", async () => {
+    mocks.settings.set(CHOICES, { shared: ["JIRA_USER_EMAIL"] });
+    await expect(
+      readsSharedCredentialFirst("JIRA_API_TOKEN", "org-1", EMAIL),
+    ).resolves.toBe(true);
   });
 
   it("reads nothing without an org or without both kinds of rows", async () => {
