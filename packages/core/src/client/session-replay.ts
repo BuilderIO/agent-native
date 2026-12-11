@@ -113,7 +113,7 @@ interface SessionReplayState {
   retryBatches: QueuedReplayEvent[][];
   transientClientErrorFailures: number;
   quotaPause: { publicKey: string; untilMs: number } | null;
-  serverRetryPauses: Map<
+  serverRetryPauses?: Map<
     string,
     { untilMs: number; timer: number | null; reason: string }
   >;
@@ -468,7 +468,7 @@ function getState(): SessionReplayState {
   const state = g[SESSION_REPLAY_STATE_KEY]!;
   state.resourceNodes ??= new Map();
   state.transientClientErrorFailures ??= 0;
-  state.serverRetryPauses ??= new Map();
+  getServerRetryPauses(state);
   state.restoreIframeBridge ??= null;
   state.pendingFlushReason ??= null;
   state.pendingFlushWaiters ??= [];
@@ -1752,6 +1752,12 @@ function startReplayUploadTimeout(): {
   };
 }
 
+function getServerRetryPauses(
+  state: SessionReplayState,
+): NonNullable<SessionReplayState["serverRetryPauses"]> {
+  return (state.serverRetryPauses ??= new Map());
+}
+
 function isTransientReplayUploadClientError(status: number): boolean {
   return status === 401 || status === 403 || status === 404;
 }
@@ -1791,10 +1797,11 @@ function replayServerUploadsParked(
   reason?: string,
 ): boolean {
   const publicKey = state.options?.publicKey;
-  const pause = publicKey ? state.serverRetryPauses.get(publicKey) : undefined;
+  if (!publicKey) return false;
+  const pause = getServerRetryPauses(state).get(publicKey);
   if (!pause) return false;
   if (nowMs >= pause.untilMs) {
-    clearReplayServerRetry(state, publicKey!);
+    clearReplayServerRetry(state, publicKey);
     return false;
   }
   if (reason && isFinalFlushReason(reason) && reason !== "auth-cleared") {
@@ -1807,12 +1814,12 @@ function scheduleReplayServerRetry(
   state: SessionReplayState,
   publicKey: string,
 ): void {
-  const pause = state.serverRetryPauses.get(publicKey);
+  const pause = getServerRetryPauses(state).get(publicKey);
   if (!pause || pause.timer !== null) return;
   pause.timer = window.setTimeout(
     () => {
       pause.timer = null;
-      if (state.serverRetryPauses.get(publicKey) !== pause) return;
+      if (getServerRetryPauses(state).get(publicKey) !== pause) return;
       if (Date.now() < pause.untilMs) {
         scheduleReplayServerRetry(state, publicKey);
         return;
@@ -1826,10 +1833,10 @@ function scheduleReplayServerRetry(
 }
 
 function clearReplayServerRetry(state: SessionReplayState, publicKey: string) {
-  const pause = state.serverRetryPauses.get(publicKey);
+  const pause = getServerRetryPauses(state).get(publicKey);
   if (!pause) return;
   if (pause.timer !== null) window.clearTimeout(pause.timer);
-  state.serverRetryPauses.delete(publicKey);
+  getServerRetryPauses(state).delete(publicKey);
 }
 
 function awaitReplayUploadRequest(
@@ -2256,9 +2263,7 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
   ) {
     return;
   }
-  if (state.options?.publicKey) {
-    clearReplayServerRetry(state, state.options.publicKey);
-  }
+  clearReplayServerRetry(state, state.options.publicKey);
   if (state.pendingReplayUpload) {
     state.pendingFlushReason = mergePendingFlushReason(
       state.pendingFlushReason,
@@ -2401,19 +2406,21 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
         state.queue = [];
         state.queuedBytes = 0;
         state.awaitingFullSnapshot = true;
-        const existingPause = state.serverRetryPauses.get(payload.publicKey);
+        const existingPause = getServerRetryPauses(state).get(
+          payload.publicKey,
+        );
         if (
           existingPause?.timer !== null &&
           existingPause?.timer !== undefined
         ) {
           window.clearTimeout(existingPause.timer);
         }
-        state.serverRetryPauses.set(payload.publicKey, {
+        getServerRetryPauses(state).set(payload.publicKey, {
           untilMs: Date.now() + retryAfterMs,
           timer: null,
           reason,
         });
-        if (state.options?.publicKey === payload.publicKey) {
+        if (state.options.publicKey === payload.publicKey) {
           scheduleReplayServerRetry(state, payload.publicKey);
         }
       }
@@ -3720,10 +3727,10 @@ let replayAllowedOptions: SessionReplayOptions | null = null;
 function discardWithdrawnReplay(state: SessionReplayState): void {
   for (const upload of activeReplayUploads) upload.abort();
   activeReplayUploads.clear();
-  for (const pause of state.serverRetryPauses.values()) {
+  for (const pause of getServerRetryPauses(state).values()) {
     if (pause.timer !== null) window.clearTimeout(pause.timer);
   }
-  state.serverRetryPauses.clear();
+  getServerRetryPauses(state).clear();
   state.queue = [];
   state.queuedBytes = 0;
   state.retryBatches = [];
