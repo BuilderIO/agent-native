@@ -25,7 +25,7 @@ export type StagedChunkRef = {
   objectKey: string;
 };
 
-const MAX_REFS_PER_READ = 10_000;
+const REFS_PER_PAGE = 1_000;
 const SWEEP_UPLOADS_PER_RUN = 25;
 export const STAGING_PROBE_AFTER_MS = 60 * 60 * 1000;
 
@@ -106,9 +106,38 @@ export async function stageChunk(
         AND byte_offset = $3 AND byte_length = $4`,
     args: [upload.stagingKey, upload.uploadId, offset, bytes.byteLength],
   });
-  if (rows.length === 0) {
-    await store.deleteObject(objectKey);
-    throw new Error("Multipart upload was cleared while a chunk was staged");
+  if (rows.length === 0) await store.deleteObject(objectKey);
+}
+
+async function* stagedRefs(
+  upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
+  fromOffset: number,
+  toOffset: number,
+): AsyncGenerator<StagedChunkRef> {
+  let after: StagedChunkRef | null = null;
+  for (;;) {
+    const { rows } = await getDbExec().execute({
+      sql: `SELECT byte_offset, byte_length, object_key FROM multipart_staging_parts
+        WHERE staging_key = $1 AND upload_id = $2
+          AND byte_offset >= $3 AND byte_offset < $4
+          AND (byte_offset, byte_length) > ($5, $6)
+        ORDER BY byte_offset, byte_length
+        LIMIT $7`,
+      args: [
+        upload.stagingKey,
+        upload.uploadId,
+        fromOffset,
+        toOffset,
+        after?.offset ?? -1,
+        after?.length ?? -1,
+        REFS_PER_PAGE,
+      ],
+    });
+    for (const row of rows) {
+      after = readRef(row);
+      yield after;
+    }
+    if (rows.length < REFS_PER_PAGE) return;
   }
 }
 
@@ -117,21 +146,11 @@ async function readRefs(
   fromOffset: number,
   toOffset: number,
 ): Promise<StagedChunkRef[]> {
-  const { rows } = await getDbExec().execute({
-    sql: `SELECT byte_offset, byte_length, object_key FROM multipart_staging_parts
-      WHERE staging_key = $1 AND upload_id = $2
-        AND byte_offset >= $3 AND byte_offset < $4
-      ORDER BY byte_offset, byte_length
-      LIMIT $5`,
-    args: [
-      upload.stagingKey,
-      upload.uploadId,
-      fromOffset,
-      toOffset,
-      MAX_REFS_PER_READ,
-    ],
-  });
-  return rows.map(readRef);
+  const refs: StagedChunkRef[] = [];
+  for await (const ref of stagedRefs(upload, fromOffset, toOffset)) {
+    refs.push(ref);
+  }
+  return refs;
 }
 
 export function coveringRefs<T extends { offset: number; length: number }>(
@@ -233,20 +252,12 @@ async function dropStaged(
   beforeOffset?: number,
 ): Promise<boolean> {
   try {
-    const { rows } = await getDbExec().execute({
-      sql: `SELECT byte_offset, byte_length, object_key FROM multipart_staging_parts
-        WHERE staging_key = $1 AND upload_id = $2 AND byte_offset < $3
-        ORDER BY byte_offset, byte_length
-        LIMIT $4`,
-      args: [
-        upload.stagingKey,
-        upload.uploadId,
-        beforeOffset ?? Number.MAX_SAFE_INTEGER,
-        MAX_REFS_PER_READ,
-      ],
-    });
     let complete = true;
-    for (const ref of rows.map(readRef)) {
+    for await (const ref of stagedRefs(
+      upload,
+      0,
+      beforeOffset ?? Number.MAX_SAFE_INTEGER,
+    )) {
       try {
         await store.deleteObject(ref.objectKey);
       } catch (error) {
@@ -260,6 +271,12 @@ async function dropStaged(
             AND byte_offset = $3 AND byte_length = $4`,
         args: [upload.stagingKey, upload.uploadId, ref.offset, ref.length],
       });
+      try {
+        await store.deleteObject(ref.objectKey);
+      } catch (error) {
+        complete = false;
+        warn("failed to delete a staged chunk object", error);
+      }
     }
     return complete;
   } catch (error) {
@@ -294,52 +311,48 @@ export async function sweepExpiredStaging(options: {
   const idleSince = new Date(now - STAGING_PROBE_AFTER_MS).toISOString();
   let checked = 0;
   let cleared = 0;
-  try {
-    const { rows } = await getDbExec().execute({
-      sql: `SELECT staging_key, upload_id, MIN(target_key) AS target_key
-        FROM multipart_staging_parts
-        WHERE storage_fingerprint = $1
-        GROUP BY staging_key, upload_id
-        HAVING MAX(updated_at) < $2
-          AND (MAX(probed_at) IS NULL OR MAX(probed_at) < $2)
-        ORDER BY MAX(probed_at) NULLS FIRST, MAX(updated_at)
-        LIMIT $3`,
-      args: [options.storageFingerprint, idleSince, SWEEP_UPLOADS_PER_RUN],
-    });
-    for (const row of rows) {
-      const r = row as {
-        staging_key?: unknown;
-        upload_id?: unknown;
-        target_key?: unknown;
-      };
-      if (
-        typeof r.staging_key !== "string" ||
-        typeof r.upload_id !== "string" ||
-        typeof r.target_key !== "string"
-      ) {
-        continue;
-      }
-      checked += 1;
-      const upload = { stagingKey: r.staging_key, uploadId: r.upload_id };
-      let state: MultipartUploadState;
-      try {
-        state = await options.probe(r.target_key, r.upload_id);
-      } catch (error) {
-        warn("failed to check a staged upload", error);
-        state = "unknown";
-      }
-      if (state === "gone" && (await dropStaged(options.store, upload))) {
-        cleared += 1;
-        continue;
-      }
-      await getDbExec().execute({
-        sql: `UPDATE multipart_staging_parts SET probed_at = $3
-          WHERE staging_key = $1 AND upload_id = $2`,
-        args: [upload.stagingKey, upload.uploadId, probedAt],
-      });
+  const { rows } = await getDbExec().execute({
+    sql: `SELECT staging_key, upload_id, MIN(target_key) AS target_key
+      FROM multipart_staging_parts
+      WHERE storage_fingerprint = $1
+      GROUP BY staging_key, upload_id
+      HAVING MAX(updated_at) < $2
+        AND (MAX(probed_at) IS NULL OR MAX(probed_at) < $2)
+      ORDER BY MAX(probed_at) NULLS FIRST, MAX(updated_at)
+      LIMIT $3`,
+    args: [options.storageFingerprint, idleSince, SWEEP_UPLOADS_PER_RUN],
+  });
+  for (const row of rows) {
+    const r = row as {
+      staging_key?: unknown;
+      upload_id?: unknown;
+      target_key?: unknown;
+    };
+    if (
+      typeof r.staging_key !== "string" ||
+      typeof r.upload_id !== "string" ||
+      typeof r.target_key !== "string"
+    ) {
+      throw new Error("Multipart staging sweep read a malformed upload row");
     }
-  } catch (error) {
-    warn("failed to sweep staged chunks", error);
+    checked += 1;
+    const upload = { stagingKey: r.staging_key, uploadId: r.upload_id };
+    let state: MultipartUploadState;
+    try {
+      state = await options.probe(r.target_key, r.upload_id);
+    } catch (error) {
+      warn("failed to check a staged upload", error);
+      state = "unknown";
+    }
+    if (state === "gone" && (await dropStaged(options.store, upload))) {
+      cleared += 1;
+      continue;
+    }
+    await getDbExec().execute({
+      sql: `UPDATE multipart_staging_parts SET probed_at = $3
+        WHERE staging_key = $1 AND upload_id = $2`,
+      args: [upload.stagingKey, upload.uploadId, probedAt],
+    });
   }
   return { checked, cleared };
 }

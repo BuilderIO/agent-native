@@ -2095,42 +2095,112 @@ describe("s3FileUploadProvider", () => {
       ).toEqual([]);
     });
 
-    it("deletes a chunk whose upload was aborted while its write was in flight", async () => {
+    it.each(["after abort", "between abort's object and row deletes"])(
+      "leaves no staged object when a held chunk write lands %s",
+      async (when) => {
+        const s3 = useFakeS3();
+        const { session } = await stageTwoChunks("recording-abort-race.webm");
+        const bucketFetch = s3.fetch.getMockImplementation();
+        if (!bucketFetch) throw new Error("fake S3 has no fetch");
+        let releaseWrite = () => {};
+        const writeHeld = new Promise<void>((resolve) => {
+          releaseWrite = resolve;
+        });
+        let markWriting = () => {};
+        const writing = new Promise<void>((resolve) => {
+          markWriting = resolve;
+        });
+        let stale: Promise<unknown> = Promise.resolve();
+        let releasedDuringAbort = false;
+        s3.fetch.mockImplementation(async (rawUrl, init) => {
+          if (init?.method === "PUT" && rawUrl.includes(".multipart/")) {
+            markWriting();
+            await writeHeld;
+          }
+          const res = await bucketFetch(rawUrl, init);
+          if (
+            when !== "after abort" &&
+            !releasedDuringAbort &&
+            init?.method === "DELETE" &&
+            rawUrl.endsWith(`/${2 * mib}-${mib}`)
+          ) {
+            releasedDuringAbort = true;
+            releaseWrite();
+            await stale;
+          }
+          return res;
+        });
+
+        stale = resumableS3().relayChunk(
+          session,
+          `bytes ${2 * mib}-${3 * mib - 1}/*`,
+          new Uint8Array(mib).fill(3),
+        );
+        await writing;
+        await abortS3Session(session);
+        releaseWrite();
+        await stale;
+
+        expect(await stagingRows()).toEqual([]);
+        expect(
+          [...s3.objects.keys()].filter((k) => k.includes(".multipart/")),
+        ).toEqual([]);
+      },
+    );
+
+    it("reads a pending range staged in more chunks than one page of references", async () => {
       const s3 = useFakeS3();
-      const { session } = await stageTwoChunks("recording-abort-race.webm");
-      const bucketFetch = s3.fetch.getMockImplementation();
-      if (!bucketFetch) throw new Error("fake S3 has no fetch");
-      let releaseWrite = () => {};
-      const writeHeld = new Promise<void>((resolve) => {
-        releaseWrite = resolve;
-      });
-      let markWriting = () => {};
-      const writing = new Promise<void>((resolve) => {
-        markWriting = resolve;
-      });
-      s3.fetch.mockImplementation(async (rawUrl, init) => {
-        if (init?.method === "PUT" && rawUrl.includes(".multipart/")) {
-          markWriting();
-          await writeHeld;
-        }
-        return bucketFetch(rawUrl, init);
-      });
-
-      const stale = resumableS3().relayChunk(
-        session,
-        `bytes ${2 * mib}-${3 * mib - 1}/*`,
-        new Uint8Array(mib).fill(3),
+      const client = stagingDb.client;
+      if (!client) throw new Error("staging test db not ready");
+      const resumable = resumableS3();
+      let session = await resumable.startSession(
+        "recording-tiny-chunks.webm",
+        "video/webm",
+        mib,
       );
-      await writing;
-      await abortS3Session(session);
-      releaseWrite();
+      const first = await resumable.relayChunk(
+        session,
+        "bytes 0-0/*",
+        new Uint8Array([0]),
+      );
+      session = { ...session, meta: { ...session.meta, ...first.updatedMeta } };
+      const chunks = 10_001;
+      const { rows } = await client.query(
+        `INSERT INTO multipart_staging_parts
+           (staging_key, upload_id, byte_offset, byte_length, object_key,
+            target_key, storage_fingerprint, created_at, updated_at)
+         SELECT staging_key, upload_id, g, 1,
+                regexp_replace(object_key, '/0-1$', '/' || g || '-1'),
+                target_key, storage_fingerprint, created_at, updated_at
+         FROM multipart_staging_parts, generate_series(1, $1::int - 1) AS g
+         WHERE byte_offset = 0
+         RETURNING byte_offset, object_key`,
+        [chunks],
+      );
+      for (const row of rows as {
+        byte_offset: unknown;
+        object_key: string;
+      }[]) {
+        s3.objects.set(
+          row.object_key,
+          new Uint8Array([Number(row.byte_offset) % 251]),
+        );
+      }
+      session = { ...session, meta: { ...session.meta, pendingBytes: chunks } };
 
-      await expect(stale).rejects.toThrow(/cleared/);
-      expect(await stagingRows()).toEqual([]);
-      expect(
-        [...s3.objects.keys()].filter((k) => k.includes(".multipart/")),
-      ).toEqual([]);
-    });
+      const closed = await resumable.relayChunk(
+        session,
+        `bytes */${chunks}`,
+        new Uint8Array(0),
+      );
+      expect(closed.updatedMeta).toMatchObject({
+        pendingBytes: 0,
+        parts: [{ partNumber: 1, sizeBytes: chunks }],
+      });
+      const part = s3.uploads.get(session.sessionId)?.get(1);
+      expect(part?.byteLength).toBe(chunks);
+      expect(part?.[chunks - 1]).toBe((chunks - 1) % 251);
+    }, 60_000);
 
     it("reaches uploads past the oldest 25 when those stay active", async () => {
       const s3 = useFakeS3();

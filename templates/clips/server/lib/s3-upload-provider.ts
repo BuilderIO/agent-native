@@ -888,23 +888,15 @@ export async function sweepS3MultipartStaging(
   storageMode: ClipsS3StorageMode,
   now: number = Date.now(),
 ): Promise<{ checked: number; cleared: number }> {
-  try {
-    const cfg = await readS3ConfigForMode(storageMode);
-    if (!cfg) return { checked: 0, cleared: 0 };
-    return await sweepExpiredStaging({
-      store: stagingObjectStore(cfg, "application/octet-stream"),
-      storageFingerprint: cleanupStorageFingerprint(cfg),
-      probe: (targetKey, uploadId) =>
-        probeMultipartUpload(cfg, targetKey, uploadId),
-      now,
-    });
-  } catch (error) {
-    console.warn(
-      "[s3-upload] multipart staging sweep failed:",
-      error instanceof Error ? error.message : String(error),
-    );
-    return { checked: 0, cleared: 0 };
-  }
+  const cfg = await readS3ConfigForMode(storageMode);
+  if (!cfg) return { checked: 0, cleared: 0 };
+  return sweepExpiredStaging({
+    store: stagingObjectStore(cfg, "application/octet-stream"),
+    storageFingerprint: cleanupStorageFingerprint(cfg),
+    probe: (targetKey, uploadId) =>
+      probeMultipartUpload(cfg, targetKey, uploadId),
+    now,
+  });
 }
 
 function scheduleStagingSweep(
@@ -919,7 +911,12 @@ function scheduleStagingSweep(
   )
     return;
   lastStagingSweepAt.set(fingerprint, now);
-  void sweepS3MultipartStaging(storageMode, now);
+  void sweepS3MultipartStaging(storageMode, now).catch((error: unknown) => {
+    console.warn(
+      "[s3-upload] multipart staging sweep failed:",
+      error instanceof Error ? error.message : String(error),
+    );
+  });
 }
 
 function publicObjectUrl(cfg: S3Config, key: string): string {
