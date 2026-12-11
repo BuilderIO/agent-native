@@ -45,6 +45,36 @@ test("explicit disconnected assertion and other apps/selectors are left alone", 
   );
 });
 
+test("click steps on rows and QA conversations are guarded", () => {
+  for (const click of [
+    "text=QA conversation 1",
+    'role=button[name="QA conversation 1"]',
+    "[data-mail-row-index]",
+    "[data-inbox-thread-id]",
+    "[data-mail-thread-id]",
+  ])
+    assert.equal(mailContentAssertion({ click }, "mail-2"), click);
+  assert.equal(
+    mailContentAssertion({ click: "text=QA conversation 1" }, "forms-2"),
+    null,
+  );
+});
+
+test("clicks and assertions that address the disconnected state are exempt", () => {
+  for (const step of [
+    { click: "text=Gmail is not connected" },
+    { click: 'role=button[name="Connect Gmail"]' },
+    { expectVisible: "text=Gmail is not connected" },
+    { expectVisible: "[data-mail-row-index], text=Gmail is not connected" },
+    { expectText: "Gmail is not connected" },
+  ])
+    assert.equal(mailContentAssertion(step, "mail-2"), null);
+  assert.equal(
+    mailContentAssertion({ click: ".compose-button" }, "mail-2"),
+    null,
+  );
+});
+
 test("precondition error carries the QA precondition prefix", () => {
   assert.match(
     mailDisconnectedPreconditionError("Inbox").message,

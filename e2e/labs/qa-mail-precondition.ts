@@ -6,25 +6,25 @@ const MAIL_ROW_SELECTORS = [
   "[data-mail-thread-id]",
 ];
 
+// A step that names any of these is deliberately addressing the disconnected
+// state (including selector unions), so it must run as written.
+const DISCONNECTED_STATE_TARGETS = [MAIL_DISCONNECTED_TEXT, "Connect Gmail"];
+
 /**
- * Mail-2 row/conversation assertions cannot pass while the mailbox shows the
- * disconnected state. Returns the assertion kind to pre-check, or null when the
- * step is not a mailbox-content assertion (including an explicit assertion of
- * the disconnected message itself).
+ * Mail-2 row/conversation steps cannot pass while the mailbox shows the
+ * disconnected state. Returns the target to pre-check, or null when the step
+ * does not need mailbox content or addresses the disconnected state itself.
  */
 export function mailContentAssertion(
-  step: { expectText?: string; expectVisible?: string },
+  step: { expectText?: string; expectVisible?: string; click?: string },
   app: string,
 ): string | null {
   if (app !== "mail-2") return null;
-  if (step.expectVisible !== undefined) {
-    return MAIL_ROW_SELECTORS.some((s) => step.expectVisible!.includes(s))
-      ? step.expectVisible
-      : null;
-  }
-  const text = step.expectText;
-  if (text === undefined || text.includes(MAIL_DISCONNECTED_TEXT)) return null;
-  return text === "Inbox" || /^QA conversation\b/.test(text) ? text : null;
+  const target = step.expectVisible ?? step.expectText ?? step.click;
+  if (target === undefined) return null;
+  if (DISCONNECTED_STATE_TARGETS.some((t) => target.includes(t))) return null;
+  if (MAIL_ROW_SELECTORS.some((s) => target.includes(s))) return target;
+  return target === "Inbox" || /QA conversation\b/.test(target) ? target : null;
 }
 
 export function mailDisconnectedPreconditionError(assertion: string): Error {

@@ -538,9 +538,10 @@ async function runStep(page: Page, step: Step): Promise<void> {
         timeout: 60_000,
       },
     );
-  } else if ("click" in s)
+  } else if ("click" in s) {
+    await assertMailConnected(page, s);
     await page.locator(s.click).first().click({ timeout: 20_000 });
-  else if ("press" in s) await page.keyboard.press(s.press);
+  } else if ("press" in s) await page.keyboard.press(s.press);
   else if ("history" in s) await runQaHistoryNavigation(page, s.history);
   else if ("freshSignIn" in s) {
     if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
