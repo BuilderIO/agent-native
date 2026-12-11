@@ -1521,6 +1521,7 @@ export interface VisualEditorSuggestion {
   presentation: "draft" | "canonical" | "settling";
   /** Accepted but not saved yet: its words can't be edited until it is. */
   frozen?: boolean;
+  unit?: string;
 }
 
 export function acceptedSuggestionRendered(
@@ -1926,6 +1927,7 @@ export function suggestionHighlightSpec(
         }
       : {}),
     ...(suggestion.frozen ? { frozen: true } : {}),
+    ...(suggestion.unit ? { unit: suggestion.unit } : {}),
   };
 }
 
