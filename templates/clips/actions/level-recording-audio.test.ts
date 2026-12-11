@@ -6,6 +6,7 @@ const mockRows = vi.hoisted(() => ({ value: [] as unknown[] }));
 const mockLimit = vi.hoisted(() => vi.fn());
 const mockLt = vi.hoisted(() => vi.fn(() => "lt"));
 const mockOr = vi.hoisted(() => vi.fn(() => "or"));
+const mockListRepairs = vi.hoisted(() => vi.fn());
 
 vi.mock("drizzle-orm", () => ({
   and: vi.fn((...parts: unknown[]) => parts),
@@ -46,6 +47,11 @@ vi.mock("../server/lib/recordings.js", () => ({
   ownerEmailMatches: () => "owner",
 }));
 
+vi.mock("../server/lib/audio-level-repair-state.js", () => ({
+  clearAudioLevelRepairPending: vi.fn(async () => {}),
+  listAudioLevelRepairIds: (limit: number) => mockListRepairs(limit),
+}));
+
 vi.mock("../server/lib/audio-level.js", () => ({
   AUDIO_LEVEL_QUIET_THRESHOLD_LUFS: -24,
   AUDIO_LEVEL_TARGET_LUFS: -16,
@@ -70,6 +76,7 @@ describe("level-recording-audio", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockRows.value = [];
+    mockListRepairs.mockResolvedValue({ ids: [], remaining: 0 });
     mockEnsure.mockImplementation(async ({ recordingId }) => ({
       recordingId,
       status: "already-normal",
@@ -221,6 +228,24 @@ describe("level-recording-audio", () => {
       retryIds: ["rec-a"],
       moreRemaining: true,
     });
+  });
+
+  it("leaves room for the sweep when many repairs are pending", async () => {
+    const pending = Array.from({ length: 60 }, (_, i) => `repair-${i}`);
+    mockListRepairs.mockImplementation(async (limit: number) => ({
+      ids: pending.slice(0, limit),
+      remaining: pending.length - Math.min(limit, pending.length),
+    }));
+    mockEnsure.mockImplementation(async ({ recordingId }) => ({
+      recordingId,
+      status: "skipped-fetch-failed",
+      changed: false,
+    }));
+
+    const result = await levelRecordingAudio.run({ all: true });
+
+    expect(mockLimit).toHaveBeenCalledWith(20);
+    expect(result).toMatchObject({ repairsRemaining: 60 });
   });
 
   it("reports a pending sweep when explicit ids fill the batch", async () => {

@@ -22,6 +22,7 @@ import { and, eq, inArray, isNull, ne, or } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { markAudioLevelRepairPending } from "../server/lib/audio-level-repair-state.js";
 import { queueBuilderMediaCompression } from "../server/lib/builder-media-compression.js";
 import { debugLog } from "../server/lib/debug.js";
 import {
@@ -77,7 +78,6 @@ import {
   clearSeekableRepairPending,
   markSeekableRepairPending,
 } from "../server/lib/seekable-media-state.js";
-import { markAudioLevelRepairPending } from "../server/lib/audio-level-repair-state.js";
 import { isStreamingUploadDisabled } from "../server/lib/streaming-upload-mode.js";
 import {
   markHostedCleanupConfirmed,

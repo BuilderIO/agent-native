@@ -33,6 +33,7 @@ import { isMotionCaptureMetadataJson } from "../../shared/recording-capture.js";
 import { isYouTubeEmbedBackedRecording } from "../../shared/youtube.js";
 import { getDb, schema } from "../db/index.js";
 import { clearAudioLevelRepairPending } from "./audio-level-repair-state.js";
+import { noteCompressedCopyRewritten } from "./builder-media-compression.js";
 import { allowsLegacyS3ObjectForPersistedMedia } from "./media-storage-provenance.js";
 import {
   deleteRecordingMediaObjects,
@@ -279,7 +280,7 @@ export function parseFfmpegInputInfo(stderr: string): ProbedFile {
     audioStreams: (stderr.match(/Stream #\d+:\d+[^\n]*: Audio:/g) ?? []).length,
     streamTypes: Array.from(
       stderr.matchAll(/Stream #\d+:\d+[^\n]*?: (\w+):/g),
-      (match) => match[1] ?? "",
+      (match) => itemAt(match, 1) ?? "",
     ),
   };
 }
@@ -607,6 +608,13 @@ async function levelRecordingAudioOnce(params: {
 
   const rec = itemAt(recRows, 0);
   if (!rec) return { recordingId, status: "not-found", changed: false };
+  if (isMotionCaptureMetadataJson(rec.captureMetadataJson)) {
+    return {
+      recordingId,
+      status: "skipped-authoritative-source",
+      changed: false,
+    };
+  }
   if (rec.status !== "ready") {
     return { recordingId, status: "skipped-not-ready", changed: false };
   }
@@ -618,13 +626,6 @@ async function levelRecordingAudioOnce(params: {
   }
   if (!rec.videoUrl) {
     return { recordingId, status: "skipped-no-media", changed: false };
-  }
-  if (isMotionCaptureMetadataJson(rec.captureMetadataJson)) {
-    return {
-      recordingId,
-      status: "skipped-authoritative-source",
-      changed: false,
-    };
   }
   if (!isRemoteProviderUrl(rec.videoUrl)) {
     return { recordingId, status: "skipped-local-media", changed: false };
@@ -877,6 +878,17 @@ async function levelRecordingAudioOnce(params: {
       }
     }
   }
+  await noteCompressedCopyRewritten({
+    recordingId,
+    ownerEmail,
+    fromUrl: rec.videoUrl,
+    toUrl: upload.url,
+  }).catch((err: unknown) => {
+    console.warn("[audio-level] compression record update failed", {
+      recordingId,
+      error: err instanceof Error ? err.message : String(err),
+    });
+  });
   // The row already points at the leveled file. These writes only save work
   // and nudge open pages, so a failure is logged instead of undoing a
   // successful run.

@@ -4,6 +4,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  clearAudioLevelRepairPending,
+  listAudioLevelRepairIds,
+} from "../server/lib/audio-level-repair-state.js";
+import {
   AUDIO_LEVEL_QUIET_THRESHOLD_LUFS,
   AUDIO_LEVEL_TARGET_LUFS,
   ensureRecordingAudioLevel,
@@ -11,15 +15,12 @@ import {
   type AudioLevelResult,
 } from "../server/lib/audio-level.js";
 import {
-  clearAudioLevelRepairPending,
-  listAudioLevelRepairIds,
-} from "../server/lib/audio-level-repair-state.js";
-import {
   getCurrentOwnerEmail,
   ownerEmailMatches,
 } from "../server/lib/recordings.js";
 
 const MAX_TARGETS_PER_CALL = 50;
+const MAX_REPAIRS_PER_CALL = 25;
 
 const AUDIO_LEVEL_STATUSES = [
   "boosted",
@@ -233,7 +234,10 @@ export default defineAction({
       // dispatch is retried by the next sweep.
       try {
         const repairs = await listAudioLevelRepairIds(
-          MAX_TARGETS_PER_CALL - targetIds.length,
+          Math.min(
+            MAX_REPAIRS_PER_CALL,
+            MAX_TARGETS_PER_CALL - targetIds.length,
+          ),
         );
         repairIds = repairs.ids;
         repairsLeftUnlisted = repairs.remaining;

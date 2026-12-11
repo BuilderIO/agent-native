@@ -15,6 +15,10 @@ const recording = vi.hoisted(() => ({
   captureMetadataJson: null as string | null,
 }));
 const mockFetchProviderBytes = vi.hoisted(() => vi.fn());
+const mockWithRemuxSlot = vi.hoisted(() => vi.fn());
+const mockUploadRecordingMedia = vi.hoisted(() => vi.fn());
+const mockNoteCompressedCopyRewritten = vi.hoisted(() => vi.fn());
+const leveledUrl = "https://storage.example.com/clips/rec-1-leveled.mp4";
 
 vi.mock("drizzle-orm", () => ({
   and: vi.fn((...args: unknown[]) => args),
@@ -25,6 +29,11 @@ vi.mock("../db/index.js", () => ({
   getDb: () => ({
     select: () => ({
       from: () => ({ where: async () => [{ ...recording }] }),
+    }),
+    update: () => ({
+      set: () => ({
+        where: () => ({ returning: async () => [{ videoUrl: leveledUrl }] }),
+      }),
     }),
   }),
   schema: {
@@ -48,9 +57,14 @@ vi.mock("./audio-level-repair-state.js", () => ({
   clearAudioLevelRepairPending: vi.fn(async () => {}),
 }));
 
+vi.mock("./builder-media-compression.js", () => ({
+  noteCompressedCopyRewritten: (...args: unknown[]) =>
+    mockNoteCompressedCopyRewritten(...args),
+}));
+
 vi.mock("./recording-media-cleanup.js", () => ({
   deleteRecordingMediaObjects: vi.fn(),
-  deleteStoredMediaUrl: vi.fn(),
+  deleteStoredMediaUrl: vi.fn(async () => true),
   deleteSupersededHostedMedia: vi.fn(),
 }));
 
@@ -59,13 +73,14 @@ vi.mock("./recordings.js", () => ({
 }));
 
 vi.mock("./upload-recording-media.js", () => ({
-  uploadRecordingMedia: vi.fn(),
+  uploadRecordingMedia: (...args: unknown[]) =>
+    mockUploadRecordingMedia(...args),
 }));
 
 vi.mock("./video-remux.js", () => ({
   isFfmpegAvailable: () => true,
   resolveFfmpegCommand: () => "ffmpeg",
-  withRemuxSlot: <T>(run: () => Promise<T>) => run(),
+  withRemuxSlot: (...args: unknown[]) => mockWithRemuxSlot(...args),
 }));
 
 import { ensureRecordingAudioLevel } from "./audio-level.js";
@@ -80,6 +95,7 @@ describe("ensureRecordingAudioLevel", () => {
       ok: false,
       reason: "skipped-fetch-failed",
     });
+    mockNoteCompressedCopyRewritten.mockResolvedValue(true);
   });
 
   it("leaves a Motion clip untouched without downloading it", async () => {
@@ -124,5 +140,32 @@ describe("ensureRecordingAudioLevel", () => {
       recording.videoUrl,
       expect.objectContaining({ allowLegacyObjectKey: false }),
     );
+  });
+
+  it("records the leveled file as a rewrite of a compressed copy", async () => {
+    mockFetchProviderBytes.mockResolvedValue({
+      ok: true,
+      bytes: new Uint8Array([1, 2, 3]),
+    });
+    mockWithRemuxSlot.mockResolvedValue({
+      changed: true,
+      bytes: new Uint8Array([4, 5, 6]),
+      measurement: { integratedLufs: -40, samplePeakDbfs: -20 },
+      gainDb: 24,
+    });
+    mockUploadRecordingMedia.mockResolvedValue({ url: leveledUrl });
+
+    const result = await ensureRecordingAudioLevel({
+      recordingId: "rec-1",
+      ownerEmail: "owner@example.test",
+    });
+
+    expect(result).toMatchObject({ status: "boosted", changed: true });
+    expect(mockNoteCompressedCopyRewritten).toHaveBeenCalledWith({
+      recordingId: "rec-1",
+      ownerEmail: "owner@example.test",
+      fromUrl: recording.videoUrl,
+      toUrl: leveledUrl,
+    });
   });
 });
