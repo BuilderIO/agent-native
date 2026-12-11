@@ -340,16 +340,18 @@ export function useLocalRecordingRecovery(
           retryRef.current = retry;
         },
         onResult: ({ pending }) => {
-          const newest = pending[0];
-          if (!newest) return;
-          // One prompt for the newest; finishing it rescans on the next load.
+          const newest = pending.length > 0 ? pending[0] : undefined;
+          if (newest === undefined) return;
           offerLocalRecording({
             meta: newest,
             t,
             navigate,
-            onFinish: onFinishRef.current
-              ? (recordingId) => onFinishRef.current?.(recordingId)
-              : undefined,
+            ...(onFinishRef.current
+              ? {
+                  onFinish: (recordingId: string) =>
+                    onFinishRef.current?.(recordingId),
+                }
+              : {}),
           });
         },
         onError: (error) => {
