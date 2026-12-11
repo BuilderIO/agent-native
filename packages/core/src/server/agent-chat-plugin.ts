@@ -6304,7 +6304,17 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     lazyContext,
                     options?.appId,
                     orgId,
-                    { disabledFrameworkGroups, skillReadTool },
+                    payload.allowedActionNames
+                      ? {
+                          disabledFrameworkGroups,
+                          skillReadTool: payload.allowedActionNames.includes(
+                            "docs-search",
+                          )
+                            ? skillReadTool
+                            : null,
+                          runtimeToolHints: false,
+                        }
+                      : { disabledFrameworkGroups, skillReadTool },
                   ),
                   actions: buildSubAgentActions(),
                   engine,

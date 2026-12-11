@@ -425,6 +425,66 @@ describe("background agent sessions through the agent-chat plugin", () => {
     }
   });
 
+  it.each([
+    {
+      name: "drops docs and runtime tool hints for a restricted action list",
+      allowed: ["view-screen"] as string[] | undefined,
+      expected: expect.objectContaining({
+        skillReadTool: null,
+        runtimeToolHints: false,
+      }),
+    },
+    {
+      name: "keeps the default resource hints without an action list",
+      allowed: undefined,
+      expected: expect.not.objectContaining({ runtimeToolHints: false }),
+    },
+  ])("$name for a queued sub-agent run", async ({ allowed, expected }) => {
+    const previousA2ASecret = process.env.A2A_SECRET;
+    process.env.A2A_SECRET = "fixture-a2a-secret";
+    const loadResources = vi
+      .spyOn(promptResources, "loadResourcesForPrompt")
+      .mockResolvedValue("<resource>scoped resources</resource>");
+    const processRun = vi
+      .spyOn(agentTeams, "processAgentTeamRun")
+      .mockImplementation(async (opts) => {
+        await opts.resolveConfig({
+          payload: {
+            description: "do the thing",
+            allowedActionNames: allowed,
+          },
+          ownerEmail: "task-owner@example.com",
+          orgId: "task-org",
+        });
+        return { ok: true };
+      });
+
+    try {
+      const response = await fetch("/_agent-native/agent-teams/_process-run", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${signInternalToken("task-scoped")}`,
+        },
+        body: JSON.stringify({ taskId: "task-scoped" }),
+      });
+
+      expect(response.status).toBe(200);
+      expect(loadResources).toHaveBeenCalledWith(
+        "task-owner@example.com",
+        expect.anything(),
+        BACKGROUND_APP_ID,
+        "task-org",
+        expected,
+      );
+    } finally {
+      processRun.mockRestore();
+      loadResources.mockRestore();
+      if (previousA2ASecret === undefined) delete process.env.A2A_SECRET;
+      else process.env.A2A_SECRET = previousA2ASecret;
+    }
+  });
+
   it("keeps the process-run error response when finalization also fails", async () => {
     const previousA2ASecret = process.env.A2A_SECRET;
     const runId = "process-run-finalization-failure";
