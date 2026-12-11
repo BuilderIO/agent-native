@@ -214,6 +214,12 @@ describe("LinkHoverPreview", () => {
     expect(card()).toBeNull();
   });
 
+  it("doesn't throw when a document-level mousemove targets the document", () => {
+    expect(() => {
+      document.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
+    }).not.toThrow();
+  });
+
   it("doesn't open for a link removed during the hover delay", () => {
     act(() => {
       inEditor("a.content-link").dispatchEvent(

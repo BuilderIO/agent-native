@@ -89,6 +89,7 @@ vi.mock("../secrets/storage.js", () => ({
     ref.scopeId === fixture.orgId
       ? { value: "fake-org-credential" }
       : null,
+  prefetchAppSecrets: async () => {},
   listAppSecretSummaries: async () => [],
 }));
 

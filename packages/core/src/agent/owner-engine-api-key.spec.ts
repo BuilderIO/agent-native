@@ -37,6 +37,7 @@ vi.mock("../settings/user-settings.js", async (importOriginal) => ({
 
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret: readAppSecretMock,
+  prefetchAppSecrets: async () => {},
 }));
 
 vi.mock("../settings/store.js", async (importOriginal) => ({

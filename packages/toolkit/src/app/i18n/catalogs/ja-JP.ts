@@ -4173,7 +4173,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "再接続",
   "googleServices.retry": "再試行",
   "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
-  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.pillLabel": "すべてのエージェントを接続",
   "connectAgent.copiedLabel": "プロンプトをコピーしました",
   "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
   "connectAgent.menuItem": "エージェントに接続",

@@ -4089,7 +4089,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "फिर से कनेक्ट करें",
   "googleServices.retry": "फिर कोशिश करें",
   "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
-  "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.pillLabel": "अपने सभी एजेंट कनेक्ट करें",
   "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
   "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",
   "connectAgent.menuItem": "अपने एजेंट से कनेक्ट करें",

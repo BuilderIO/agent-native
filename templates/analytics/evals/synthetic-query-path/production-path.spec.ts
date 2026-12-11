@@ -22,6 +22,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { compileSourceIndex } from "../../scripts/build-source-index.js";
 import { rankAnalyticsQueryCatalogPage } from "../../server/lib/analytics-query-catalog.js";
+import { countBySource } from "../../server/lib/analytics-sources.js";
 import { sourceIndexDictionaryEntries } from "../../server/lib/source-index-store.js";
 
 const providerBoundary = vi.hoisted(() => ({
@@ -285,7 +286,7 @@ const cases: readonly Case[] = [
         roster?.metric === "model:user_organization_role" &&
         roster.origin === "source-index" &&
         roster.approved === false &&
-        roster.aiGenerated === true &&
+        roster.aiGenerated === false &&
         roster.grain?.includes("user-organization array entry") === true &&
         roster.inferredMembershipKeys?.join(",") ===
           "user_id,organization_id" &&
@@ -1655,7 +1656,7 @@ async function runCase(
     isCreatorSelfViewCase ||
     testCase.key === "synthetic-latest-skill-event-taxonomy" ||
     testCase.key === "synthetic-content-api-requests-not-visual-views";
-  const catalogFixture = {
+  const catalogBase = {
     candidates: isRowLevelRosterCase
       ? (syntheticRosterCatalog?.candidates ?? [])
       : isCreatorSelfViewCase
@@ -1753,11 +1754,16 @@ async function runCase(
       unresolvedTrackingCallSites: 0,
     },
   };
+  const catalogFixture = {
+    ...catalogBase,
+    sourceMatches: countBySource(catalogBase.candidates),
+  };
   providerBoundary.searchAnalyticsQueryCatalog.mockResolvedValue(
     testCase.key === "synthetic-unbuilt-index-does-not-claim-absence"
       ? {
           ...catalogFixture,
           candidates: [],
+          sourceMatches: countBySource([]),
           sourceIndexStatus: "not-configured",
           sourceIndexFreshness: null,
           sourceIndexSourcesFreshness: null,

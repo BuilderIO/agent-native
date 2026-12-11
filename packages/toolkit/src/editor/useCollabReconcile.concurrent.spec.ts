@@ -2599,6 +2599,89 @@ describe("useCollabReconcile — concurrent edit / lost-update guards", () => {
     liveYdoc.destroy();
   });
 
+  it("keeps peer text written after an empty mount when the tab later becomes the lead with no peer", async () => {
+    const peerDoc = new Y.Doc();
+    const peerEditor = new CoreEditor({
+      extensions: createRichMarkdownExtensions({
+        dialect: "gfm",
+        ydoc: peerDoc,
+      }),
+    });
+    peerEditor.commands.setContent("peer text");
+    const peerUpdate = Y.encodeStateAsUpdate(peerDoc);
+    peerEditor.destroy();
+    peerDoc.destroy();
+
+    const liveYdoc = new Y.Doc();
+    liveYdoc.clientID = 100;
+    const awareness = new Awareness(liveYdoc);
+    const peerState = { user: { name: "Peer" }, visible: true };
+    awareness.getStates().set(5, peerState);
+    const emitPeerChange = (type: "added" | "updated") =>
+      awareness.emit("change", [
+        {
+          added: type === "added" ? [5] : [],
+          updated: type === "updated" ? [5] : [],
+          removed: [],
+        },
+        "remote",
+      ]);
+    const localUpdates: unknown[] = [];
+    liveYdoc.on("update", (_update: Uint8Array, origin: unknown) => {
+      if (origin !== "remote") localUpdates.push(origin);
+    });
+    const setContentValues: string[] = [];
+    let capturedEditor: Editor | null = null;
+
+    function Probe() {
+      const editor = useEditor({
+        extensions: createRichMarkdownExtensions({
+          dialect: "gfm",
+          ydoc: liveYdoc,
+        }),
+      });
+      capturedEditor = editor;
+      useCollabReconcile({
+        editor,
+        ydoc: liveYdoc,
+        awareness,
+        collabSynced: true,
+        value: "",
+        editable: true,
+        setContent: (editorToSet, nextValue) => {
+          setContentValues.push(nextValue);
+          editorToSet.commands.setContent(nextValue);
+        },
+      });
+      return React.createElement("div", null);
+    }
+
+    vi.useFakeTimers();
+    act(() => root.render(React.createElement(Probe)));
+    await act(async () => vi.advanceTimersByTimeAsync(0));
+    expect(capturedEditor).toBeInstanceOf(CoreEditor);
+    const editor = capturedEditor as Editor;
+    expect(getEditorMarkdown(editor)).toBe("");
+
+    act(() => Y.applyUpdate(liveYdoc, peerUpdate, "remote"));
+    expect(getEditorMarkdown(editor)).toBe("peer text");
+    await act(async () => vi.advanceTimersByTimeAsync(6000));
+
+    act(() => {
+      peerState.visible = false;
+      emitPeerChange("updated");
+    });
+    await act(async () => vi.advanceTimersByTimeAsync(6000));
+
+    expect(setContentValues).toEqual([]);
+    expect(getEditorMarkdown(editor)).toBe("peer text");
+    expect(liveYdoc.getXmlFragment("default").length).toBeGreaterThan(0);
+    expect(localUpdates).toEqual([]);
+    vi.useRealTimers();
+    awareness.destroy();
+    liveYdoc.destroy();
+  });
+
   it("preserves and permits a first local edit during the awareness settle window", async () => {
     const persistedYdoc = new Y.Doc();
     const persistedEditor = new CoreEditor({

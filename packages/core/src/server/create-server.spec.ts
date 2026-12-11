@@ -131,6 +131,9 @@ describe("createServer", () => {
     expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
       "X-User-Timezone",
     );
+    expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
+      "X-User-Locale",
+    );
   });
 
   it.each([

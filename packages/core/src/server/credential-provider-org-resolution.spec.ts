@@ -89,6 +89,7 @@ vi.mock("../secrets/storage.js", () => {
   };
   return {
     readAppSecret,
+    prefetchAppSecrets: async () => {},
     readAppSecrets: async (ref: {
       keys: readonly string[];
       scope: string;

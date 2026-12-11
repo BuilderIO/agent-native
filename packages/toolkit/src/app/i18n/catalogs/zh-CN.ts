@@ -3818,7 +3818,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新连接",
   "googleServices.retry": "重试",
   "googleServices.loadFailed": "无法检查 Google 访问权限。",
-  "connectAgent.pillLabel": "连接到你的代理",
+  "connectAgent.pillLabel": "连接你的所有代理",
   "connectAgent.copiedLabel": "已复制提示词",
   "connectAgent.copyFailed": "无法复制提示词",
   "connectAgent.menuItem": "连接到你的代理",

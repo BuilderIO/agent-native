@@ -11,6 +11,8 @@ export interface PromptHomeProps {
   connection?: ReactNode;
   connectionAttached?: boolean;
   quickActions?: ReactNode;
+  /** Draws the "Connect to your agent" pill above the title instead of below the actions. */
+  connectPillAbove?: boolean;
   focusComposer?: () => void;
   children?: ReactNode;
 }
@@ -22,6 +24,7 @@ export function PromptHome({
   connection,
   connectionAttached,
   quickActions,
+  connectPillAbove = false,
   focusComposer,
   children,
 }: PromptHomeProps) {
@@ -84,6 +87,12 @@ export function PromptHome({
         </div>
       ) : null}
       <section className="agent-prompt-home-hero" aria-labelledby={titleId}>
+        {connectPillAbove ? (
+          <ConnectToYourAgentPill
+            variant="hero"
+            className="agent-prompt-home-composer mb-5 mt-0"
+          />
+        ) : null}
         <h2
           id={titleId}
           className="text-2xl font-semibold tracking-tight text-foreground"
@@ -110,10 +119,12 @@ export function PromptHome({
             {quickActions}
           </div>
         ) : null}
-        <ConnectToYourAgentPill
-          variant="hero"
-          className="agent-prompt-home-composer"
-        />
+        {connectPillAbove ? null : (
+          <ConnectToYourAgentPill
+            variant="hero"
+            className="agent-prompt-home-composer"
+          />
+        )}
       </section>
       {children}
     </div>

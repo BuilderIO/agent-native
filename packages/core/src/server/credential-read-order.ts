@@ -1,3 +1,4 @@
+import { requestScopedMap } from "../cache/index.js";
 import { canonicalSecretKey } from "../secrets/key-aliases.js";
 import {
   getUserSettingEntry,
@@ -34,21 +35,7 @@ function sharedNames(value: unknown): string[] {
     : [];
 }
 
-const _requestAnswers = new WeakMap<
-  object,
-  Map<string, Promise<Set<string>>>
->();
-
-function requestCache(): Map<string, Promise<Set<string>>> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = _requestAnswers.get(ctx);
-  if (!cache) {
-    cache = new Map();
-    _requestAnswers.set(ctx, cache);
-  }
-  return cache;
-}
+const requestCache = requestScopedMap<Promise<Set<string>>>();
 
 function forgetRequestAnswer(email: string, orgId: string): void {
   requestCache()?.delete(`${email}\u0000${orgId}`);

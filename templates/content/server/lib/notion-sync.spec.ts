@@ -135,6 +135,7 @@ vi.mock("../db/index.js", async () => {
       createdAt: "documentVersions.createdAt",
     },
     documentComments: {
+      id: "documentComments.id",
       documentId: "documentComments.documentId",
       ownerEmail: "documentComments.ownerEmail",
       authorEmail: "documentComments.authorEmail",
@@ -251,19 +252,31 @@ vi.mock("../db/index.js", async () => {
       }),
     }),
     delete: (table: unknown) => ({
-      where: async (where: unknown) => {
-        if (table === schema.documentComments) {
-          testState.comments = testState.comments.filter(
-            (row) => !matches(row, where),
-          );
-        }
-        if (
-          table === schema.documentSyncLinks &&
-          testState.link &&
-          matches(testState.link, where)
-        ) {
-          testState.link = null;
-        }
+      where: (where: unknown) => {
+        const apply = async () => {
+          if (table === schema.documentComments) {
+            const deleted = testState.comments.filter((row) =>
+              matches(row, where),
+            );
+            testState.comments = testState.comments.filter(
+              (row) => !deleted.includes(row),
+            );
+            return deleted;
+          }
+          if (
+            table === schema.documentSyncLinks &&
+            testState.link &&
+            matches(testState.link, where)
+          ) {
+            testState.link = null;
+          }
+          return [];
+        };
+        return {
+          then: (...args: Parameters<Promise<unknown>["then"]>) =>
+            apply().then(...args),
+          returning: async (_shape?: unknown) => apply(),
+        };
       },
     }),
     transaction: async (run: (tx: unknown) => Promise<unknown>) => run(db),
@@ -277,6 +290,12 @@ vi.mock("./documents.js", () => ({
 }));
 
 vi.mock("./notion.js", () => notionMocks);
+
+vi.mock("./document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: vi.fn(),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 
 vi.mock("./live-body-writer.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./live-body-writer.js")>()),
