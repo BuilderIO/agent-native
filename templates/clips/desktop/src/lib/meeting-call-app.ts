@@ -27,7 +27,6 @@ export function callAppBundleIdsForJoinUrl(
   if (exactBrowserBundleId) return [exactBrowserBundleId];
 
   const normalizedPlatform = platform?.toLowerCase();
-  // Slack huddles have no join URL; only Slack's own processes carry the call.
   if (normalizedPlatform === "slack") return [...SLACK_CALL_APP_BUNDLE_IDS];
   if (!joinUrl) {
     if (normalizedPlatform === "meet" || normalizedPlatform === "webex") {

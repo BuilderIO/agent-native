@@ -626,7 +626,12 @@ impl DetectionEngine {
         for (platform, _) in platform_titles() {
             let rule = native_audio_rule(
                 platform,
-                &self.inner.evidence.get(platform).copied().unwrap_or_default(),
+                &self
+                    .inner
+                    .evidence
+                    .get(platform)
+                    .copied()
+                    .unwrap_or_default(),
             );
             let mic = crate::call_activity::call_app_audio(&bundles_for_platform(platform), rule);
             let frontmost = !requires_duplex_audio(platform) && front_platform == Some(platform);
@@ -1436,13 +1441,19 @@ mod tests {
             let rule = native_audio_rule("slack", evidence);
             let mic = audio_state(rule, input, output, false, false);
             evidence.observe(at, mic, false);
-            (evidence.classify(at, mic, false), evidence.take_call_ended())
+            (
+                evidence.classify(at, mic, false),
+                evidence.take_call_ended(),
+            )
         };
 
         for secs in (0..=20).step_by(2) {
             sample(&mut evidence, secs, true, true);
         }
-        assert_eq!(sample(&mut evidence, 22, true, true), (CallState::Live, false));
+        assert_eq!(
+            sample(&mut evidence, 22, true, true),
+            (CallState::Live, false)
+        );
 
         for secs in (24..=180).step_by(2) {
             assert_eq!(
