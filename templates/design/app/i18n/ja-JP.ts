@@ -1399,7 +1399,11 @@ export default {
       codeChanged: "コード変更あり",
       codeChangedHint:
         "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
+      building: "ビルド中",
+      buildFailed: "ビルド失敗",
       statusUnknown: "状態不明",
+      notInPreview: "プレビューにありません",
+      notInPreviewAtWidth: "この幅ではプレビューにありません",
       statusUnknownHint:
         "このフレームのコードが変更されたか確認できませんでした。",
       origin: "キャプチャ元",
@@ -1751,6 +1755,7 @@ export default {
     build: {
       trigger: "ビルド",
       dismiss: "変更を破棄",
+      retry: "再試行",
       text: "テキスト",
       loadError: "変更を読み込めませんでした",
       truncated: "変更の確認は最初の50フレームのみです",
@@ -1767,7 +1772,7 @@ export default {
       files: "変更されたファイル: {{files}}",
       filesUnknown: "変更されたファイルは不明です",
       statusLanded: "反映済み",
-      statusMissed: "未反映",
+      statusMissed: "反映されず",
       statusSent: "更新待ち",
       statusFailed: "適用されていません",
       switchTitle: "ビルドしていない変更を残して移動しますか？",

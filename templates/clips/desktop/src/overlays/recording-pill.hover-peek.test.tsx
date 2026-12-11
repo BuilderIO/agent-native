@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   changeTranscript: null as null | ((lines: unknown[]) => void),
   sendMessages: vi.fn(),
   listeners: new Map<string, (event: { payload?: unknown }) => void>(),
-  invoke: vi.fn(async (..._args: unknown[]) => null),
+  invoke: vi.fn(async (..._args: unknown[]): Promise<unknown> => null),
 }));
 
 vi.mock("@agent-native/toolkit/app/chat", () => ({
@@ -124,7 +124,13 @@ describe("meeting pill hover", () => {
     mocks.changeTranscript = null;
     mocks.sendMessages.mockReset();
     mocks.listeners.clear();
-    mocks.invoke.mockClear();
+    mocks.invoke.mockReset();
+    mocks.invoke.mockImplementation(async (command, args) =>
+      command === "recording_pill_expand" &&
+      (args as { expanded: boolean }).expanded
+        ? { x: 442, y: 0, width: 38, height: 60 }
+        : null,
+    );
     Object.defineProperty(window, "__TAURI_INTERNALS__", {
       configurable: true,
       value: {},
@@ -207,10 +213,107 @@ describe("meeting pill hover", () => {
     await hover(true);
     await act(async () => vi.advanceTimersByTime(200));
     await act(async () => {
-      host
-        .querySelector(".pill-inner")
-        ?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      const pill = host.querySelector(".pill-inner");
+      pill?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      pill?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
+    await hover(false);
+    await act(async () => vi.advanceTimersByTime(1_000));
+    expect(transcriptVisible()).toBe(true);
+  });
+
+  const onPill = { clientX: 460, clientY: 20, screenX: 1460, screenY: 120 };
+  const onPanel = { clientX: 200, clientY: 300, screenX: 1200, screenY: 400 };
+
+  const mouse = (
+    selector: string,
+    type: string,
+    at: Partial<typeof onPill> = onPill,
+    detail = 1,
+  ) =>
+    act(async () => {
+      host
+        .querySelector(selector)
+        ?.dispatchEvent(
+          new MouseEvent(type, { bubbles: true, detail, ...onPill, ...at }),
+        );
+    });
+
+  const dragCalls = () =>
+    mocks.invoke.mock.calls.filter(
+      ([cmd]) => cmd === "recording_pill_start_drag",
+    ).length;
+
+  async function peek(restMs: number) {
+    await renderMeetingPill();
+    await hover(true);
+    await act(async () => vi.advanceTimersByTime(150 + restMs));
+    expect(transcriptVisible()).toBe(true);
+  }
+
+  it.each([200, 5_000])(
+    "moves the pill when a press lands on the collapse button %i ms after it opened",
+    async (restMs) => {
+      await peek(restMs);
+      await mouse(".pill-expand-btn", "mousedown");
+      expect(dragCalls()).toBe(1);
+      await mouse(".pill-expand-btn", "click", { screenX: 1660 });
+      expect(transcriptVisible()).toBe(true);
+
+      await hover(false);
+      await act(async () => vi.advanceTimersByTime(1_000));
+      expect(transcriptVisible()).toBe(false);
+    },
+  );
+
+  it("keeps the pill open when a click lands just after it opened under the pointer", async () => {
+    await peek(200);
+    await mouse(".pill-expand-btn", "mousedown");
+    await mouse(".pill-expand-btn", "click");
+    await hover(false);
+    await act(async () => vi.advanceTimersByTime(1_000));
+    expect(transcriptVisible()).toBe(true);
+  });
+
+  it("goes by when the press landed, not when it was let go", async () => {
+    await peek(750);
+    await mouse(".pill-expand-btn", "mousedown");
+    await act(async () => vi.advanceTimersByTime(100));
+    await mouse(".pill-expand-btn", "click");
+    await hover(false);
+    await act(async () => vi.advanceTimersByTime(1_000));
+    expect(transcriptVisible()).toBe(true);
+  });
+
+  it("collapses from the keyboard however recently the pill opened", async () => {
+    await peek(200);
+    await mouse(".pill-expand-btn", "mousedown");
+    await mouse(".pill-expand-btn", "click", {}, 0);
+    expect(transcriptVisible()).toBe(false);
+  });
+
+  it("collapses on a click once the pill has been open for a moment", async () => {
+    await peek(5_000);
+    await mouse(".pill-expand-btn", "mousedown");
+    await mouse(".pill-expand-btn", "click");
+    expect(transcriptVisible()).toBe(false);
+  });
+
+  it("moves the pill when a press lands where it was, whatever control opened there", async () => {
+    await peek(200);
+    await mouse(".pill-ask-sheet", "mousedown");
+    expect(dragCalls()).toBe(1);
+
+    await act(async () => vi.advanceTimersByTime(1_000));
+    await mouse(".pill-ask-sheet", "mousedown");
+    expect(dragCalls()).toBe(1);
+  });
+
+  it("leaves the rest of a panel that just opened to its own controls", async () => {
+    await peek(200);
+    await mouse(".pill-ask-sheet", "mousedown", onPanel);
+    expect(dragCalls()).toBe(0);
+
     await hover(false);
     await act(async () => vi.advanceTimersByTime(1_000));
     expect(transcriptVisible()).toBe(true);

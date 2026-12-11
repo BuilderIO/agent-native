@@ -1360,7 +1360,11 @@ export default {
       codeChanged: "代码已更改",
       codeChangedHint:
         "智能体修改了此画框的代码。在 Interact 中打开，或刷新画布副本。",
+      building: "构建中",
+      buildFailed: "构建失败",
       statusUnknown: "状态未知",
+      notInPreview: "不在预览中",
+      notInPreviewAtWidth: "此宽度下不在预览中",
       statusUnknownHint: "无法检查此画框的代码是否已更改。",
       origin: "捕获来源",
       originWidth: "宽 {{width}} px",
@@ -1689,6 +1693,7 @@ export default {
     build: {
       trigger: "构建",
       dismiss: "放弃更改",
+      retry: "重试",
       text: "文本",
       loadError: "无法加载你的更改",
       truncated: "仅检查前 50 个画框的更改",
@@ -1705,7 +1710,7 @@ export default {
       files: "已更改的文件：{{files}}",
       filesUnknown: "不确定哪些文件已更改",
       statusLanded: "已生效",
-      statusMissed: "未生效",
+      statusMissed: "未送达",
       statusSent: "等待刷新",
       statusFailed: "未应用",
       switchTitle: "要带着未构建的更改离开吗？",

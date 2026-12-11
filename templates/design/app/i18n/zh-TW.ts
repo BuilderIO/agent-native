@@ -1560,7 +1560,11 @@ export default {
       codeChanged: "程式碼已變更",
       codeChangedHint:
         "代理程式變更了此畫框的程式碼。在 Interact 中開啟，或重新整理畫布副本。",
+      building: "建置中",
+      buildFailed: "建置失敗",
       statusUnknown: "狀態不明",
+      notInPreview: "不在預覽中",
+      notInPreviewAtWidth: "此寬度下不在預覽中",
       statusUnknownHint: "無法確認此畫框的程式碼是否已變更。",
       origin: "擷取來源",
       originWidth: "寬 {{width}} px",
@@ -1904,6 +1908,7 @@ export default {
     build: {
       trigger: "建置",
       dismiss: "捨棄變更",
+      retry: "重試",
       text: "文字",
       loadError: "無法載入你的變更",
       truncated: "僅檢查前 50 個畫框的變更",
@@ -1920,7 +1925,7 @@ export default {
       files: "已變更的檔案：{{files}}",
       filesUnknown: "無法確定哪些檔案已變更",
       statusLanded: "已生效",
-      statusMissed: "未生效",
+      statusMissed: "未送達",
       statusSent: "等待重新整理",
       statusFailed: "未套用",
       switchTitle: "要帶著尚未建置的變更離開嗎？",

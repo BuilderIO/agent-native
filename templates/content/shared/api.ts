@@ -917,6 +917,7 @@ export type ContentDatabaseSourceType =
   | "builder-cms"
   | "local-table"
   | "notion-database"
+  | "analytics-panel"
   | "local-folder"
   | "github"
   | "github-pull-requests";
@@ -1209,6 +1210,7 @@ export interface ContentDatabaseSource {
     federation?: ContentDatabaseSourceFederation;
     github?: ContentGitHubSourceStatus;
     githubPullRequests?: ContentGitHubPullRequestsSourceStatus;
+    analytics?: ContentAnalyticsSourceStatus;
   };
   fields: ContentDatabaseSourceFieldMapping[];
   rows: ContentDatabaseSourceRow[];
@@ -1252,6 +1254,12 @@ export interface ContentGitHubSourceStatus {
     message: string;
     at: string;
   } | null;
+}
+
+export interface ContentAnalyticsSourceStatus {
+  dashboardTitle: string | null;
+  totalRows: number | null;
+  fetchedRowCount: number | null;
 }
 
 /** Where a GitHub pull requests link stands, for the Sources panel and agents. */

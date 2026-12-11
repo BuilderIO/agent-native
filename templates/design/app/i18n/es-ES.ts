@@ -1414,7 +1414,11 @@ export default {
       codeChanged: "Código cambiado",
       codeChangedHint:
         "Un agente cambió el código de este marco. Ábrelo en Interact o actualiza la copia del lienzo.",
+      building: "Compilando",
+      buildFailed: "Error al compilar",
       statusUnknown: "Estado desconocido",
+      notInPreview: "No está en la vista previa",
+      notInPreviewAtWidth: "No está en la vista previa con este ancho",
       statusUnknownHint:
         "No se pudo comprobar si el código de este marco cambió.",
       origin: "Capturado de",
@@ -1766,6 +1770,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Descartar cambio",
+      retry: "Reintentar",
       text: "Texto",
       loadError: "No se pudieron cargar tus cambios",
       truncated: "Solo se revisan los primeros 50 frames en busca de cambios",
@@ -1782,7 +1787,7 @@ export default {
       files: "Archivos modificados: {{files}}",
       filesUnknown: "No se sabe qué archivos cambiaron",
       statusLanded: "Aplicado",
-      statusMissed: "Fallido",
+      statusMissed: "No llegó",
       statusSent: "Esperando actualización",
       statusFailed: "No aplicado",
       switchTitle: "¿Salir con cambios sin construir?",

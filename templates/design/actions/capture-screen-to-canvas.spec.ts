@@ -21,11 +21,23 @@ const mocks = vi.hoisted(() => {
         filename: "designFiles.filename",
         fileType: "designFiles.fileType",
       },
+      designFusionEdits: {
+        designId: "designFusionEdits.designId",
+        batchId: "designFusionEdits.batchId",
+        frameId: "designFusionEdits.frameId",
+        status: "designFusionEdits.status",
+        change: "designFusionEdits.change",
+      },
     },
     assertAccess: vi.fn(),
     createFileRun: vi.fn(),
     updateFileRun: vi.fn(),
     readFrameCapture: vi.fn(async (): Promise<unknown> => null),
+    settleBuildBatch: vi.fn(async () => ({
+      landed: 0,
+      missed: 0,
+      reapplied: 0,
+    })),
     anStudioEnabled: vi.fn(async () => false),
     uploadFile: vi.fn(),
     saveFrameCapture: vi.fn(),
@@ -76,6 +88,12 @@ vi.mock("@agent-native/core/file-upload", () => ({
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "owner@example.com",
+}));
+vi.mock("../server/lib/build-frame-changes.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/lib/build-frame-changes.js")
+  >()),
+  settleBuildBatch: mocks.settleBuildBatch,
 }));
 vi.mock("../server/lib/frame-captures.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../server/lib/frame-captures.js")>()),
@@ -353,7 +371,11 @@ describe("capture-screen-to-canvas", () => {
 
     const baseline = '<p data-agent-native-node-id="title">old</p>';
     const old = annotateScreenHtmlForPersist(baseline, "html");
-    function stageRefresh(frameContent: string, writes = true): void {
+    function stageRefresh(
+      frameContent: string,
+      writes = true,
+      sent?: Array<Record<string, unknown>>,
+    ): void {
       mocks.uploadFile.mockResolvedValue({
         url: "https://cdn.example.com/capture.png",
         provider: "test",
@@ -373,6 +395,7 @@ describe("capture-screen-to-canvas", () => {
         .mockResolvedValueOnce([
           { id: "about", filename: "about.html", content: frameContent },
         ]);
+      mocks.selectLimit.mockResolvedValueOnce(sent ?? []);
       if (!writes) return;
       mocks.selectLimit.mockImplementationOnce(async () => {
         const written = mocks.updateFileRun.mock.calls.at(-1)?.[0] as
@@ -417,16 +440,92 @@ describe("capture-screen-to-canvas", () => {
       ).toMatchObject({ x: 1496, y: 0 });
     });
 
-    it("refuses to refresh a frame with edits that aren't in the code yet", async () => {
+    // oracle-change: a refresh with unbuilt edits now succeeds and hands them to the build instead of refusing
+    it("keeps an edit made during a refresh by handing it to the build to reapply", async () => {
       stageRefresh(
         annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
-        false,
       );
-      await expect(refresh()).rejects.toMatchObject({
-        errorCode: "capture_frame_has_edits",
+      await refresh();
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        undefined,
+        "about",
+        undefined,
+        {
+          reapply: [
+            expect.objectContaining({ nodeId: "title", after: "edited" }),
+          ],
+        },
+      );
+    });
+
+    const sentTextEdit = {
+      batchId: "batch-1",
+      change: JSON.stringify({
+        frameId: "about",
+        nodeId: "title",
+        anchor: { file: "src/Title.tsx", line: 3, column: 1 },
+        property: "text",
+        before: "old",
+        after: "edited",
+        scope: "all-copies",
+      }),
+    };
+
+    it("drops a sent edit that already landed instead of rebuilding it", async () => {
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        true,
+        [sentTextEdit],
+      );
+      await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+        buildBatchId: "batch-1",
       });
-      expect(mocks.updateFileRun).not.toHaveBeenCalled();
-      expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        "batch-1",
+        "about",
+        undefined,
+        { reapply: [] },
+      );
+    });
+
+    it("does not treat an edit sent in an older batch as unbuilt", async () => {
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        true,
+        [{ ...sentTextEdit, batchId: "batch-0" }],
+      );
+      await refresh();
+      expect(mocks.settleBuildBatch).not.toHaveBeenCalled();
+    });
+
+    it("keeps an undo made during the run so the build plays it back", async () => {
+      stageRefresh(old, true, [sentTextEdit]);
+      await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+        buildBatchId: "batch-1",
+      });
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        "batch-1",
+        "about",
+        undefined,
+        {
+          reapply: [expect.objectContaining({ nodeId: "title", after: "old" })],
+        },
+      );
     });
 
     it("puts the previous frame back when the new capture can't be saved", async () => {

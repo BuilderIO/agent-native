@@ -1383,7 +1383,11 @@ export default {
       codeChanged: "코드 변경됨",
       codeChangedHint:
         "에이전트가 이 프레임의 코드를 변경했습니다. Interact에서 열거나 캔버스 사본을 새로고침하세요.",
+      building: "빌드 중",
+      buildFailed: "빌드 실패",
       statusUnknown: "상태 알 수 없음",
+      notInPreview: "미리보기에 없음",
+      notInPreviewAtWidth: "이 너비에서는 미리보기에 없음",
       statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
       origin: "캡처 위치",
       originWidth: "너비 {{width}}px",
@@ -1730,6 +1734,7 @@ export default {
     build: {
       trigger: "빌드",
       dismiss: "변경 취소",
+      retry: "다시 시도",
       text: "텍스트",
       loadError: "변경 사항을 불러오지 못했습니다",
       truncated: "처음 50개 프레임만 변경 사항을 확인합니다",
@@ -1746,7 +1751,7 @@ export default {
       files: "변경된 파일: {{files}}",
       filesUnknown: "어떤 파일이 변경되었는지 알 수 없습니다",
       statusLanded: "반영됨",
-      statusMissed: "누락됨",
+      statusMissed: "반영 안 됨",
       statusSent: "새로 고침 대기 중",
       statusFailed: "적용되지 않음",
       switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",
