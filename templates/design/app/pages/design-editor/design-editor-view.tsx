@@ -109,6 +109,7 @@ import {
   useInteractBatchComposerHeader,
 } from "./view/interact-batch";
 import { InteractPickTag } from "./view/interact-pick-tag";
+import { InteractSelectionToolbar } from "./view/interact-selection-toolbar";
 import { renderLeftSidebar } from "./view/left-sidebar";
 import { renderMinimalPageSwitcher } from "./view/minimal-page-switcher";
 import {
@@ -422,6 +423,7 @@ export function useDesignEditorView(editor: {
     handleToggleHiddenForSelection,
     interactCapture,
     interactBatch,
+    interactPickSource,
   } = editorLayerActions;
   const {
     setFrameToolDraws,
@@ -1512,10 +1514,21 @@ export function useDesignEditorView(editor: {
           />
         ) : null}
         {mode === "interact" && interactCapture.pick ? (
-          <InteractPickTag
-            pick={interactCapture.pick}
-            onSelectStep={interactCapture.selectPickStep}
-          />
+          <>
+            <InteractPickTag
+              pick={interactCapture.pick}
+              onSelectStep={interactCapture.selectPickStep}
+            />
+            {canEditDesign ? (
+              <InteractSelectionToolbar
+                pick={interactCapture.pick}
+                batch={interactBatch}
+                source={interactPickSource}
+                onEditInDesign={() => handleToolbarModeChange("edit")}
+                onClose={interactCapture.stopSelect}
+              />
+            ) : null}
+          </>
         ) : null}
 
         {!hostOwnsChrome ? (

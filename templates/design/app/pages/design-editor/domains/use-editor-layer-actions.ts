@@ -1789,6 +1789,7 @@ export function useEditorLayerActions({
   return {
     interactCapture,
     interactBatch,
+    interactPickSource,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

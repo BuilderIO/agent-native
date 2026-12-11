@@ -2,7 +2,10 @@ import { useT } from "@agent-native/core/client/i18n";
 import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
-import type { InteractPin } from "@shared/interact-pins";
+import type {
+  InteractPin,
+  InteractPinStyleProperty,
+} from "@shared/interact-pins";
 import { useMemo, useState, type ReactElement } from "react";
 
 import { cn } from "@/lib/utils";
@@ -22,6 +25,19 @@ type InteractBatchSummaryModel = Pick<
   | "save"
   | "send"
 >;
+
+const PROPERTY_LABEL_KEYS: Record<InteractPinStyleProperty, string> = {
+  fontFamily: "editPanel.labels.font",
+  fontWeight: "editPanel.labels.weight",
+  fontSize: "editPanel.labels.size",
+  textAlign: "editPanel.labels.align",
+  color: "editPanel.labels.color",
+  lineHeight: "editPanel.labels.lineHeight",
+  letterSpacing: "editPanel.labels.tracking",
+  backgroundColor: "designEditor.interactBatch.fill",
+  borderRadius: "editPanel.labels.radius",
+  gap: "editPanel.labels.gap",
+};
 
 function PinNumber({
   number,
@@ -96,7 +112,13 @@ export function InteractPinBadges({
 function usePinLines() {
   const t = useT();
   return (pin: InteractPin): string[] => {
-    const lines: string[] = [];
+    const lines = Object.entries(pin.styles).map(([property, change]) =>
+      t("designEditor.interactBatch.change", {
+        property: t(PROPERTY_LABEL_KEYS[property as InteractPinStyleProperty]),
+        from: change.from || "–",
+        to: change.to,
+      }),
+    );
     if (pin.text) lines.push(t("designEditor.interactBatch.textChange"));
     if (pin.note) lines.push(pin.note);
     return lines;

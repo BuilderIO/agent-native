@@ -4,7 +4,6 @@ import {
 } from "@agent-native/core/client/hooks";
 import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
 import {
   changeKey,
   MAX_CHANGES_PER_BUILD,
@@ -32,9 +31,7 @@ export function useBackgroundBuild({
   changes: readonly PendingChange[];
 }): void {
   const reportLimit = useReportAnStudioLimit();
-  const build = useActionMutation("build-frame-changes", {
-    mutationKey: BUILD_FRAME_CHANGES_KEY,
-  });
+  const build = useActionMutation("build-frame-changes");
   const [pointerDown, setPointerDown] = useState(false);
   const run = useActionQuery(
     "read-build-batch",
@@ -127,12 +124,7 @@ export function useBackgroundBuild({
       latest.current.cancel();
       const built = latest.current.settle().then(async () => {
         if (signal.aborted) return false;
-        try {
-          await latest.current.buildNow();
-        } catch (error) {
-          if (reportLimit(error as Error)) return false;
-          toast.add({ type: "error", title: (error as Error).message });
-        }
+        await latest.current.buildNow();
         return true;
       });
       return Promise.race([built, abortedGate(signal)]);
