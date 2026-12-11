@@ -11358,7 +11358,7 @@ it(
             '[data-agent-native-edit-overlay="selection"]',
           )!;
           const handle = document.querySelector<HTMLElement>(
-            "[data-agent-native-edit-handle] > span",
+            "[data-agent-native-corner-mark]",
           );
           const badge = document.querySelector<HTMLElement>(
             "[data-agent-native-spacing-badge]",
@@ -11367,7 +11367,14 @@ it(
             selOutline: parseFloat(
               sel.style.getPropertyValue("--_chrome-line"),
             ),
-            handleW: handle ? handle.getBoundingClientRect().width : 0,
+            handleW: handle
+              ? 2 *
+                Number(
+                  /(-?[\d.]+)px$/.exec(
+                    getComputedStyle(handle).boxShadow,
+                  )?.[1] ?? 0,
+                )
+              : 0,
             badgeFont: parseFloat(window.getComputedStyle(badge).fontSize),
             badgeShown: window.getComputedStyle(badge).display === "block",
           };
@@ -11384,8 +11391,9 @@ it(
 
       for (const o of observed) {
         expect(o.badgeShown, `badge hidden at scale ${o.scale}`).toBe(true);
-        expect(Math.abs(o.screenSelOutline - 1.5)).toBeLessThan(0.05);
-        expect(Math.abs(o.screenHandle - 7)).toBeLessThan(0.05);
+        // oracle-change: Selection strokes are 1px and corner handles are 8px squares at every zoom.
+        expect(Math.abs(o.screenSelOutline - 1)).toBeLessThan(0.05);
+        expect(Math.abs(o.screenHandle - 8)).toBeLessThan(0.05);
         expect(Math.abs(o.screenBadgeFont - 10)).toBeLessThan(0.05);
       }
       expect(pageErrors).toEqual([]);

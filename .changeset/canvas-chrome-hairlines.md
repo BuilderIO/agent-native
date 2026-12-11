@@ -2,4 +2,4 @@
 "@agent-native/design-system": patch
 ---
 
-Canvas selection outlines and handles draw their strokes as inset shadows sized by --_chrome-line, so they stay hairline at any canvas zoom.
+Canvas selection outlines and corner handles paint with box-shadows sized by --_chrome-line, and corner handles are square, so selection chrome stays crisp and exact at any canvas zoom.

@@ -137,8 +137,8 @@ it(
     const chrome = await selectionChrome("button");
 
     expect(chrome.pill).toBe("Button →");
-    // oracle-change: The single stroke is now an inset box-shadow, so it stays a hairline at any zoom.
-    expect(chrome.boxShadow).toBe(`${COMPONENT} 0px 0px 0px 1.5px inset`);
+    // oracle-change: The single stroke is now a 1px inset box-shadow, so it stays a hairline at any zoom.
+    expect(chrome.boxShadow).toBe(`${COMPONENT} 0px 0px 0px 1px inset`);
     expect(chrome.outlineStyle).toBe("none");
     expect(chrome.borderWidth).toBe("0px");
   },
