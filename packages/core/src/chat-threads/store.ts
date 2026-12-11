@@ -3277,7 +3277,6 @@ export async function hasPendingQueuedSubmissionReceipt(
   tx: DbExec,
   threadId: string,
 ): Promise<boolean> {
-  await ensureTable();
   const { rows } = await tx.execute({
     sql: `SELECT message_id, payload_json FROM agent_chat_submission_inbox
           WHERE thread_id = ? AND state = 'queued'

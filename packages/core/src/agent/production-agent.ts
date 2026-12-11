@@ -19138,7 +19138,12 @@ export function createProductionAgentHandler(
           return;
         }
 
-        await setRunModel(runId, effectiveModel);
+        await setRunModel(runId, effectiveModel, {
+          stage: isBackgroundWorker
+            ? RUN_DIAG_STAGE.workerStarted
+            : RUN_DIAG_STAGE.setupTimings,
+          detail: setupDetail,
+        });
         await rawSend({
           type: "rich_event",
           event: {
@@ -19153,22 +19158,6 @@ export function createProductionAgentHandler(
           id: `agentkit:internal:${runId}:starting-agent`,
           label: "Starting agent",
         });
-
-        if (isBackgroundWorker) {
-          await recordRunDiagnostic(
-            runId,
-            RUN_DIAG_STAGE.workerStarted,
-            setupDetail,
-          ).catch(() => {});
-        } else {
-          void retainRequestDbPoolScope(
-            recordRunDiagnostic(
-              runId,
-              RUN_DIAG_STAGE.setupTimings,
-              setupDetail,
-            ).catch(() => {}),
-          ).catch(() => {});
-        }
 
         if (options.onRunStart) {
           await options.onRunStart(
