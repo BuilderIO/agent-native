@@ -265,12 +265,7 @@ const PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN =
   /\bfailed to download (?:the )?(?:file|image)\b/i;
 
 export function isInvalidAttachmentProviderMessage(message: string): boolean {
-  if (
-    PROVIDER_IMAGE_REJECTION_PATTERN.test(message) ||
-    PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN.test(message)
-  ) {
-    return true;
-  }
+  if (PROVIDER_IMAGE_REJECTION_PATTERN.test(message)) return true;
   for (const match of message.matchAll(PROVIDER_ATTACHMENT_FIELD_PATTERN)) {
     const index = match.index ?? 0;
     const start = Math.max(0, index - 100);
@@ -280,6 +275,31 @@ export function isInvalidAttachmentProviderMessage(message: string): boolean {
     }
   }
   return false;
+}
+
+function isInvalidAttachmentProviderError(
+  error: { message?: unknown; data?: unknown } | null,
+): boolean {
+  if (
+    typeof error?.message === "string" &&
+    isInvalidAttachmentProviderMessage(error.message)
+  ) {
+    return true;
+  }
+  if (error?.data === null || typeof error?.data !== "object") return false;
+  const providerError = (error.data as { error?: unknown }).error;
+  if (providerError === null || typeof providerError !== "object") return false;
+  const details = providerError as {
+    code?: unknown;
+    message?: unknown;
+    param?: unknown;
+  };
+  return (
+    details.code === "invalid_value" &&
+    details.param === "url" &&
+    typeof details.message === "string" &&
+    PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN.test(details.message)
+  );
 }
 
 export function extractRetryAfterMs(err: unknown): number | undefined {
@@ -348,6 +368,7 @@ export function classifyProviderError(
     statusCode?: unknown;
     isRetryable?: unknown;
     message?: unknown;
+    data?: unknown;
   } | null;
 
   const statusCode =
@@ -357,8 +378,7 @@ export function classifyProviderError(
 
   const invalidAttachment =
     (statusCode === 400 || statusCode === 422) &&
-    typeof providerError?.message === "string" &&
-    isInvalidAttachmentProviderMessage(providerError.message);
+    isInvalidAttachmentProviderError(providerError);
 
   const described = describeErrorWithCauses(err);
   const isConnectionError =

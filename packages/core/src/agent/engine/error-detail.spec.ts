@@ -308,7 +308,6 @@ describe("isProviderConnectionErrorMessage", () => {
     [400, "The image size exceeds the provider's maximum allowed size."],
     [400, "Could not process image"],
     [400, "Invalid image."],
-    [400, "Failed to download file"],
   ])(
     "classifies a structured attachment rejection with status %i as non-retryable",
     (statusCode, message) => {
@@ -324,6 +323,39 @@ describe("isProviderConnectionErrorMessage", () => {
       });
     },
   );
+
+  it("classifies a structured invalid URL download as non-retryable", () => {
+    const providerError = Object.assign(new Error("Failed to download file"), {
+      statusCode: 400,
+      isRetryable: true,
+      data: {
+        error: {
+          code: "invalid_value",
+          message: "Failed to download file",
+          param: "url",
+        },
+      },
+    });
+
+    expect(classifyProviderError(providerError)).toEqual({
+      errorCode: "invalid_attachment",
+      statusCode: 400,
+      providerRetryable: false,
+    });
+  });
+
+  it("keeps an unqualified file download error retryable", () => {
+    const providerError = Object.assign(new Error("Failed to download file"), {
+      statusCode: 400,
+      isRetryable: true,
+    });
+
+    expect(classifyProviderError(providerError)).toEqual({
+      errorCode: "http_400",
+      statusCode: 400,
+      providerRetryable: true,
+    });
+  });
 
   it.each([
     [400, "Function tools with reasoning_effort are not supported."],

@@ -31498,7 +31498,6 @@ describe("runAgentLoop attachment delivery", () => {
     ],
     ["Anthropic", 400, "Could not process image"],
     ["OpenAI", 400, "Invalid image."],
-    ["OpenAI", 400, "Failed to download file"],
     [
       "Google",
       400,
