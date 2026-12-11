@@ -1,14 +1,11 @@
 import { getDbExec } from "@agent-native/core/db";
-import {
-  compareMirroredReviewComments,
-  mirrorReviewComments,
-} from "@agent-native/core/review";
-import { asc, eq, inArray } from "drizzle-orm";
+import { mirrorReviewComments } from "@agent-native/core/review";
+import { asc, eq } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
 import {
+  documentCommentCopies,
   documentCommentCopy,
-  DOCUMENT_COMMENTS_REVIEW_RESOURCE,
   documentReviewResource,
   type DocumentCommentRow,
 } from "./document-comment-mirror.js";
@@ -18,7 +15,6 @@ import {
   reviewCommentReactions,
   reviewComments,
 } from "./document-comments.js";
-import { firstRow } from "./first-row.js";
 
 type NewComment = typeof schema.documentComments.$inferInsert;
 
@@ -31,19 +27,7 @@ export async function copyDocumentComments(documentId: string) {
     .from(schema.documentComments)
     .where(eq(schema.documentComments.documentId, documentId));
   if (!rows.length) return;
-  const reactions = await db
-    .select()
-    .from(schema.documentCommentReactions)
-    .where(
-      inArray(
-        schema.documentCommentReactions.commentId,
-        rows.map(({ id }) => id),
-      ),
-    );
-  await mirrorReviewComments(
-    resource,
-    rows.map((row) => documentCommentCopy(row, reactions)),
-  );
+  await mirrorReviewComments(resource, await documentCommentCopies(db, rows));
 }
 
 export async function seedDocumentComments(...comments: NewComment[]) {
@@ -72,37 +56,6 @@ export async function changeDocumentComment(
   await mirrorReviewComments(resource, [
     documentCommentCopy({ ...comment, ...values }, reactions),
   ]);
-}
-
-export async function commentCopyDifferences(documentId: string) {
-  const db = getDb();
-  const document = firstRow(
-    await db
-      .select({
-        ownerEmail: schema.documents.ownerEmail,
-        orgId: schema.documents.orgId,
-        visibility: schema.documents.visibility,
-      })
-      .from(schema.documents)
-      .where(eq(schema.documents.id, documentId)),
-  );
-  const rows = await db
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.documentId, documentId));
-  const reactions = await db
-    .select()
-    .from(schema.documentCommentReactions)
-    .where(eq(schema.documentCommentReactions.documentId, documentId));
-  const { differences } = await compareMirroredReviewComments(
-    {
-      resourceType: DOCUMENT_COMMENTS_REVIEW_RESOURCE,
-      resourceId: documentId,
-      ...document,
-    },
-    rows.map((row) => documentCommentCopy(row, reactions)),
-  );
-  return differences;
 }
 
 export async function kitComment(id: string) {

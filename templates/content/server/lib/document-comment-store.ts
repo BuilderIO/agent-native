@@ -4,7 +4,7 @@ import {
   mirrorReviewComments,
   ReviewCommentResourceConflictError,
 } from "@agent-native/core/review";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, notExists, sql } from "drizzle-orm";
 
 import { serializeStoredCommentImages } from "../../shared/comment-images.js";
 import { serializeStoredCommentMentions } from "../../shared/comment-mentions.js";
@@ -13,6 +13,7 @@ import { drizzleOverExec } from "../db/exec.js";
 import { getDb, schema } from "../db/index.js";
 import {
   deleteMirroredDocumentComments,
+  documentCommentCopies,
   documentCommentCopy,
   documentReviewResource,
   type DocumentCommentRow,
@@ -98,8 +99,77 @@ function newCommentRow(comment: NewDocumentComment): DocumentCommentRow {
   };
 }
 
-export function prepareDocumentComments(): Promise<void> {
-  return prepareDocumentCommentMirror();
+function uncopiedComments(db: DocumentCommentReader, documentId: string) {
+  // guard:allow-unscoped — copies a Page's comments as they are, for nobody to see; its resource says who may.
+  return db
+    .select()
+    .from(schema.documentComments)
+    .where(
+      and(
+        eq(schema.documentComments.documentId, documentId),
+        notExists(
+          db
+            .select({ found: sql`1` })
+            .from(reviewComments)
+            .where(eq(reviewComments.id, schema.documentComments.id)),
+        ),
+      ),
+    )
+    .orderBy(asc(schema.documentComments.id));
+}
+
+export async function prepareDocumentComments(
+  documentId: string,
+): Promise<void> {
+  await prepareDocumentCommentMirror();
+  const db = getDb();
+  if (!(await uncopiedComments(db, documentId).limit(1)).length) return;
+  await db.transaction(async (tx) => {
+    const rows = await uncopiedComments(tx, documentId).for("update");
+    const resource = await documentReviewResource(tx, documentId);
+    if (!resource) return;
+    await mirrorReviewComments(
+      resource,
+      await documentCommentCopies(tx, rows),
+      { onlyMissing: true },
+    );
+  });
+}
+
+async function lockCopies(
+  db: DocumentCommentReader,
+  { documentId, ids, threadId }: DocumentCommentSelection,
+  lock: DocumentCommentLock,
+): Promise<void> {
+  // guard:allow-unscoped — rows are only locked, and only their ids are read.
+  await db
+    .select({ id: schema.documentComments.id })
+    .from(schema.documentComments)
+    .where(
+      and(
+        eq(schema.documentComments.documentId, documentId),
+        ids && inArray(schema.documentComments.id, [...ids]),
+        threadId === undefined
+          ? undefined
+          : eq(schema.documentComments.threadId, threadId),
+      ),
+    )
+    .orderBy(asc(schema.documentComments.id))
+    .for("update", LOCK_CONFIG[lock]);
+}
+
+function selectedComments({
+  documentId,
+  ids,
+  threadId,
+  pageOwner,
+}: DocumentCommentSelection) {
+  return and(
+    liveDocumentComments(pageOwner),
+    eq(reviewComments.resourceId, documentId),
+    ids && inArray(reviewComments.id, [...ids]),
+    threadId === undefined ? undefined : eq(reviewComments.threadId, threadId),
+  );
 }
 
 export async function readDocumentCommentRows(
@@ -107,21 +177,21 @@ export async function readDocumentCommentRows(
   selection: DocumentCommentSelection,
   lock?: DocumentCommentLock,
 ): Promise<DocumentCommentRow[]> {
-  const { documentId, ids, threadId, pageOwner } = selection;
+  if (lock) {
+    await lockCopies(db, selection, lock);
+    // guard:allow-unscoped — rows are only locked, and only their ids are read.
+    await db
+      .select({ id: reviewComments.id })
+      .from(reviewComments)
+      .where(selectedComments(selection))
+      .orderBy(asc(reviewComments.id))
+      .for("update", LOCK_CONFIG[lock]);
+  }
   // guard:allow-unscoped — the caller checks access to the Page, which its comments follow, before it shows or changes one.
   const query = db
     .select()
     .from(reviewComments)
-    .where(
-      and(
-        liveDocumentComments(pageOwner),
-        eq(reviewComments.resourceId, documentId),
-        ids && inArray(reviewComments.id, [...ids]),
-        threadId === undefined
-          ? undefined
-          : eq(reviewComments.threadId, threadId),
-      ),
-    )
+    .where(selectedComments(selection))
     .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id));
   const rows = await (lock ? query.for("update", LOCK_CONFIG[lock]) : query);
   return rows.map(commentRow);

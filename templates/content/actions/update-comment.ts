@@ -148,7 +148,7 @@ export default defineAction({
     const { documentId, threadId } = comment;
 
     let webhookEvents = 0;
-    await prepareDocumentComments();
+    await prepareDocumentComments(comment.documentId);
     if (args.resolved !== undefined) {
       await db.transaction(async (tx) => {
         const root = firstRow(

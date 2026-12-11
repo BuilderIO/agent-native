@@ -407,6 +407,7 @@ describe("rebaselinePageForCanonicalBody", () => {
       await import("./document-comment-mirror.test-fixture.js");
     const comment = () => storedComment(commentId);
     const before = await comment();
+    expect(before).toBeDefined();
     expect(await convert(documentId, previousText)).toEqual({
       status: "rebaselined",
       suggestions: [],

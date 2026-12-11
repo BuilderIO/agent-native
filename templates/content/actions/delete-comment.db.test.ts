@@ -162,11 +162,14 @@ it("refuses a thread the AI is working on", async () => {
 it("knows an author whose email changed case", async () => {
   const root = await comment(commenter, "Thread");
   const mine = await comment(commenter, "My reply", root.id);
-  const { changeDocumentComment } =
+  const { changeDocumentComment, storedComment } =
     await import("../server/lib/document-comment-mirror.test-fixture.js");
   await changeDocumentComment(mine.id, {
     authorEmail: commenter.toUpperCase(),
   });
+  expect((await storedComment(mine.id))?.authorEmail).toBe(
+    commenter.toUpperCase(),
+  );
 
   const result = await remove(commenter, mine.id);
 

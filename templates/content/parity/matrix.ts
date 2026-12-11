@@ -1983,7 +1983,7 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/CommentReactions.tsx",
     ],
     durableEffect:
-      "One row per person, emoji, and comment in document_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
+      "One row per person, emoji, and comment in agent_review_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
     uiImplementation:
       "The reaction chips and add-reaction picker call react-to-comment with an optimistic update, and agents use the same action.",
     status: "action-backed",

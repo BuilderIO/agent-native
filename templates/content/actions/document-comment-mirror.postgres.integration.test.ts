@@ -62,6 +62,25 @@ async function createPage(commenters: readonly string[] = []) {
 const comment = (documentId: string, content: string) =>
   as(OWNER, () => addComment.run({ documentId, content }, ctxFor(OWNER)));
 
+async function untilBlocked(table: string, work: Promise<unknown>) {
+  const finished = work.then(
+    () => true,
+    () => true,
+  );
+  for (;;) {
+    const { rows } = await getDbExec().execute({
+      sql: "SELECT 1 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND query LIKE ?",
+      args: [`%${table}%`],
+    });
+    if (rows.length) return;
+    const pollAgain = new Promise<false>((resolve) =>
+      setTimeout(() => resolve(false), 10),
+    );
+    if (await Promise.race([finished, pollAgain]))
+      throw new Error(`It finished without waiting for ${table}.`);
+  }
+}
+
 // oracle-change: new suite, skipped without PostgreSQL like Content's other Postgres integration files.
 // oracle-change: Content no longer copies comments from its old table, so the tests of that copy's locking are gone.
 describe.skipIf(!POSTGRES_URL)("comments on PostgreSQL", () => {
@@ -91,5 +110,43 @@ describe.skipIf(!POSTGRES_URL)("comments on PostgreSQL", () => {
         active ? [...people].sort() : [],
       );
     }
+  });
+
+  it("sees a reply saved while it waited to lock the thread", async () => {
+    const documentId = await createPage();
+    const { id: root } = await comment(documentId, "Thread");
+    const { sql } = await import("drizzle-orm");
+    const { readDocumentCommentRows } =
+      await import("../server/lib/document-comment-store.js");
+    const replyId = crypto.randomUUID();
+    const later = new Date(Date.now() + 1_000).toISOString();
+    const held = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const replying = database.getDb().transaction(async (tx) => {
+      await tx.execute(
+        sql`SELECT id FROM agent_review_comments WHERE id = ${root} FOR UPDATE`,
+      );
+      await tx.execute(
+        sql`INSERT INTO agent_review_comments (id, resource_type, resource_id, thread_id, parent_comment_id, kind, status, body, author_email, created_by, owner_email, org_id, visibility, created_at, updated_at, metadata_json)
+            SELECT ${replyId}, resource_type, resource_id, thread_id, id, kind, status, 'A reply', author_email, created_by, owner_email, org_id, visibility, ${later}, ${later}, metadata_json
+              FROM agent_review_comments WHERE id = ${root}`,
+      );
+      held.resolve();
+      await release.promise;
+    });
+    await held.promise;
+    const reading = database
+      .getDb()
+      .transaction((tx) =>
+        readDocumentCommentRows(tx, { documentId, threadId: root }, "wait"),
+      );
+    try {
+      await untilBlocked("agent_review_comments", reading);
+    } finally {
+      release.resolve();
+      await replying;
+    }
+
+    expect((await reading).map(({ id }) => id)).toEqual([root, replyId]);
   });
 });

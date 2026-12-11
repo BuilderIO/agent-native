@@ -2151,7 +2151,7 @@ const runContentSchemaMigrations = runMigrations(
       version: 158,
       name: "content-comments-stop-copying-to-review-kit",
       sql: {},
-      run: stopDocumentCommentCopy,
+      run: () => stopDocumentCommentCopy(),
     },
   ],
   { table: "content_migrations" },

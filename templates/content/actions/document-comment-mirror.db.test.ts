@@ -145,6 +145,30 @@ async function kitReactors(commentId: string) {
   return (await kitReactions(commentId)).map((row) => row.actor_email);
 }
 
+async function kitCommentIds(documentId: string) {
+  const { rows } = await getDbExec().execute({
+    sql: "SELECT id FROM agent_review_comments WHERE resource_id = ? ORDER BY created_at, id",
+    args: [documentId],
+  });
+  return rows.map((row) => row.id);
+}
+
+function oldReaction(
+  documentId: string,
+  commentId: string,
+  actorEmail: string,
+) {
+  return db.insert(schema.documentCommentReactions).values({
+    id: crypto.randomUUID(),
+    ownerEmail: OWNER,
+    documentId,
+    commentId,
+    actorEmail,
+    reaction: "👍",
+    createdAt: "2026-11-01T00:00:00.000Z",
+  });
+}
+
 async function oldTableUntouched(documentId: string) {
   const comments = await db
     .select({ id: schema.documentComments.id })
@@ -251,6 +275,7 @@ describe("each comment write", () => {
       }),
     ).rejects.toThrow(/Reopen/);
     await oldTableUntouched(documentId);
+    expect(await kitCommentIds(documentId)).toEqual([root.id]);
   });
 
   it("saves resolving and reopening to every comment in the thread", async () => {
@@ -308,6 +333,39 @@ describe("each comment write", () => {
     await as(OWNER, () => deleteComment.run({ id: root.id }, ctxFor(OWNER)));
     await oldTableUntouched(documentId);
     expect((await fixture.kitComment(root.id))?.status).toBe("deleted");
+  });
+
+  it("copies a reply only the old table holds, then deletes it with its thread", async () => {
+    const documentId = await createPage();
+    const root = await commentFromBeforeCopies(documentId);
+    await fixture.copyDocumentComments(documentId);
+    const reply = await commentFromBeforeCopies(documentId, {
+      threadId: root,
+      parentId: root,
+      content: "An old reply",
+      createdAt: "2026-11-02T00:00:00.000Z",
+    });
+    await oldReaction(documentId, reply, COMMENTER);
+
+    await as(OWNER, () => deleteComment.run({ id: root }, ctxFor(OWNER)));
+
+    await oldTableUntouched(documentId);
+    for (const id of [root, reply]) {
+      expect((await fixture.kitComment(id))?.status).toBe("deleted");
+    }
+    expect(await kitReactors(reply)).toEqual([]);
+  });
+
+  it("copies a comment only the old table holds before it changes it", async () => {
+    const documentId = await createPage();
+    const id = await commentFromBeforeCopies(documentId);
+    await oldReaction(documentId, id, COMMENTER);
+    await react(documentId, OWNER, id, true);
+    expect(await fixture.kitComment(id)).toMatchObject({
+      body: "An old comment",
+      status: "open",
+    });
+    expect(await kitReactors(id)).toEqual([COMMENTER, OWNER]);
   });
 
   it("refuses a comment whose ID a comment on another Page has", async () => {
@@ -682,7 +740,7 @@ describe("reading a Page's comments from the review kit", () => {
   });
 });
 
-// oracle-change: Content stops saving comments to its old table, so the tests of the copies kept there, and of copying them into the kit, are gone.
+// oracle-change: Content stops saving comments to its old table and stops its background copy, so the tests of the copies kept there and of that copy are gone.
 describe("the release that stops copying", () => {
   it("marks the copy of the comments from before as done", async () => {
     expect(await getSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY)).toEqual({
@@ -691,28 +749,53 @@ describe("the release that stops copying", () => {
     });
   });
 
-  it("stops a copy that's still running and keeps what it found", async () => {
+  it("stops a copy that's still running, waits out its lease and keeps what it found", async () => {
     const found = {
       stage: "kit",
       after: "mirror-page-3",
       differences: ["mirror-page-2 c1 changed body"],
       failed: ["mirror-page-1"],
     };
+    const leaseUntil = Date.now() + 400;
     await putSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY, {
       ...found,
-      run: {
-        id: "running",
-        leaseUntil: new Date(Date.now() + 60_000).toISOString(),
-      },
+      run: { id: "running", leaseUntil: new Date(leaseUntil).toISOString() },
     });
 
-    await copy.stopDocumentCommentCopy();
+    await copy.stopDocumentCommentCopy(0);
 
+    expect(Date.now()).toBeGreaterThanOrEqual(leaseUntil);
     expect(await getSetting(copy.DOCUMENT_COMMENT_COPY_STATE_KEY)).toEqual({
       ...found,
       stage: "done",
       run: null,
     });
+  });
+
+  it("copies the comments the kit lacks, and leaves the ones it holds", async () => {
+    const documentId = await createPage();
+    const kept = await commentFromBeforeCopies(documentId, {
+      content: "Copied before",
+    });
+    await fixture.copyDocumentComments(documentId);
+    await as(OWNER, () =>
+      updateComment.run({ id: kept, content: "Edited since" }, ctxFor(OWNER)),
+    );
+    const missing = await commentFromBeforeCopies(documentId, {
+      content: "Never copied",
+      createdAt: "2026-11-02T00:00:00.000Z",
+    });
+    await oldReaction(documentId, missing, COMMENTER);
+
+    expect(await copy.stopDocumentCommentCopy(0)).toBeUndefined();
+
+    expect((await fixture.kitComment(kept))?.body).toBe("Edited since");
+    expect(await fixture.kitComment(missing)).toMatchObject({
+      resource_id: documentId,
+      body: "Never copied",
+      status: "open",
+    });
+    expect(await kitReactors(missing)).toEqual([COMMENTER]);
   });
 });
 

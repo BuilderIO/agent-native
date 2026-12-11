@@ -6,7 +6,7 @@ import {
   type ReviewCommentCopy,
   type ReviewMirrorResource,
 } from "@agent-native/core/review";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 
 import { readStoredCommentImages } from "../../shared/comment-images.js";
 import {
@@ -170,6 +170,28 @@ export async function documentReviewResource(
         ...document,
       }
     : null;
+}
+
+export async function documentCommentCopies(
+  db: CommentReader,
+  rows: readonly DocumentCommentRow[],
+): Promise<ReviewCommentCopy[]> {
+  if (!rows.length) return [];
+  const reactions = await db
+    .select({
+      commentId: schema.documentCommentReactions.commentId,
+      actorEmail: schema.documentCommentReactions.actorEmail,
+      reaction: schema.documentCommentReactions.reaction,
+      createdAt: schema.documentCommentReactions.createdAt,
+    })
+    .from(schema.documentCommentReactions)
+    .where(
+      inArray(
+        schema.documentCommentReactions.commentId,
+        rows.map(({ id }) => id),
+      ),
+    );
+  return rows.map((row) => documentCommentCopy(row, reactions));
 }
 
 export async function moveMirroredDocumentCommentQuotes(
