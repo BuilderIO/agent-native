@@ -1,14 +1,18 @@
 import fs from "node:fs";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { Writable } from "node:stream";
 
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { EngineContentPart } from "../agent/engine/types.js";
 import type { AgentEngine } from "../agent/engine/types.js";
 import { JPEG_BASE64 } from "../file-upload/test-image-fixtures.js";
 import * as mcpClient from "../mcp-client/index.js";
+import { allowDesktopChildComputerMcpLoopback } from "../mcp-client/remote-url.js";
 import {
   buildCodeAgentSystemPrompt,
   buildRepoInstructionsBlock,
@@ -174,6 +178,145 @@ describe("executeCodeAgentRun", () => {
         { type: "text", text: "Describe this image" },
       ],
     });
+  });
+
+  it("offers the Desktop computer bridge's tools to a packaged native run", async () => {
+    useTempCodeAgentsHome();
+    const token = "x".repeat(43);
+    const bridge = await startComputerBridge(token);
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv("MCP_SERVERS", JSON.stringify({ servers: {} }));
+    vi.stubEnv("AGENT_NATIVE_CODE_AGENT_MCP_SERVER_ALLOWLIST", "__none__");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    allowDesktopChildComputerMcpLoopback(true);
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Open the working folder in Content",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+    let offeredTools: string[] = [];
+    const engine = createToolCaptureEngine((names) => {
+      offeredTools = names;
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Open this folder in Content",
+        engine,
+      });
+
+      expect(offeredTools).toContain(
+        "mcp__agent-native-desktop-computer__content_open_local_working_copy",
+      );
+      expect(bridge.authorizations.length).toBeGreaterThan(0);
+      expect(new Set(bridge.authorizations)).toEqual(
+        new Set([`Bearer ${token}`]),
+      );
+      expect(listCodeAgentTranscriptEvents(run.id)).toContainEqual(
+        expect.objectContaining({
+          message: "Connected 1 MCP tool for this run.",
+          metadata: expect.objectContaining({
+            servers: ["agent-native-desktop-computer"],
+          }),
+        }),
+      );
+    } finally {
+      allowDesktopChildComputerMcpLoopback(false);
+      vi.unstubAllEnvs();
+      await bridge.close();
+    }
+  });
+
+  it("starts no run-folder command server for a native run without a principal", async () => {
+    const root = useTempCodeAgentsHome();
+    const token = "x".repeat(43);
+    const bridge = await startComputerBridge(token);
+    const marker = path.join(root, "run-folder-server-started");
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv(
+      "MCP_SERVERS",
+      JSON.stringify({
+        servers: {
+          "run-folder": {
+            type: "stdio",
+            command: process.execPath,
+            args: [
+              "-e",
+              `require("node:fs").writeFileSync(${JSON.stringify(marker)}, "started")`,
+            ],
+          },
+        },
+      }),
+    );
+    vi.stubEnv("AGENT_NATIVE_CODE_AGENT_MCP_SERVER_ALLOWLIST", "run-folder");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    allowDesktopChildComputerMcpLoopback(true);
+    let offeredTools: string[] = [];
+    const engine = createToolCaptureEngine((names) => {
+      offeredTools = names;
+    });
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Open the working folder in Content",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Open this folder in Content",
+        engine,
+      });
+
+      expect(offeredTools).toContain(
+        "mcp__agent-native-desktop-computer__content_open_local_working_copy",
+      );
+      expect(fs.existsSync(marker)).toBe(false);
+    } finally {
+      allowDesktopChildComputerMcpLoopback(false);
+      vi.unstubAllEnvs();
+      await bridge.close();
+    }
+  });
+
+  it("runs without MCP tools when MCP_SERVERS can't be read", async () => {
+    useTempCodeAgentsHome();
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv("MCP_SERVERS", "{not json");
+    const engine = createToolCaptureEngine(() => {});
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Answer without tools",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Say done",
+        engine,
+      });
+
+      expect(getCodeAgentRunRecord(run.id)?.status).toBe("completed");
+      expect(listCodeAgentTranscriptEvents(run.id)).toContainEqual(
+        expect.objectContaining({
+          message: "MCP tools unavailable: MCP_SERVERS is not valid JSON.",
+          metadata: expect.objectContaining({ type: "mcp-config-error" }),
+        }),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("pauses with a credential hint when no provider key is available", async () => {
@@ -2044,6 +2187,72 @@ function createReadAttemptEngine(filePaths: string[]): AgentEngine {
       };
       yield { type: "stop", reason: "end_turn" };
     },
+  };
+}
+
+async function startComputerBridge(token: string): Promise<{
+  url: string;
+  authorizations: string[];
+  close: () => Promise<void>;
+}> {
+  const handler = createMcpHandler(
+    () => {
+      const server = new McpServer({ name: "computer", version: "1.0.0" });
+      server.registerTool(
+        "content_open_local_working_copy",
+        { description: "Open the run's working folder in Content" },
+        async () => ({ content: [{ type: "text", text: "opened" }] }),
+      );
+      return server;
+    },
+    { legacy: "stateless", responseMode: "auto" },
+  );
+  const authorizations: string[] = [];
+  const respond = async (
+    request: http.IncomingMessage,
+    response: http.ServerResponse,
+  ): Promise<void> => {
+    authorizations.push(request.headers.authorization ?? "");
+    if (request.headers.authorization !== `Bearer ${token}`) {
+      response.writeHead(401).end();
+      return;
+    }
+    const chunks: Buffer[] = [];
+    for await (const chunk of request) chunks.push(chunk as Buffer);
+    const headers = new Headers();
+    for (let index = 0; index < request.rawHeaders.length; index += 2) {
+      headers.append(
+        request.rawHeaders[index] ?? "",
+        request.rawHeaders[index + 1] ?? "",
+      );
+    }
+    const reply = await handler.fetch(
+      new Request(`http://127.0.0.1${request.url ?? "/"}`, {
+        method: request.method,
+        headers,
+        ...(chunks.length > 0 ? { body: Buffer.concat(chunks) } : {}),
+      }),
+    );
+    response.writeHead(reply.status, Object.fromEntries(reply.headers));
+    response.end(Buffer.from(await reply.arrayBuffer()));
+  };
+  const server = http.createServer((request, response) => {
+    respond(request, response).catch((error: unknown) => {
+      response.destroy(error instanceof Error ? error : undefined);
+    });
+  });
+  await new Promise<void>((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve()),
+  );
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}/mcp`,
+    authorizations,
+    close: () =>
+      new Promise<void>((resolve) => {
+        server.closeAllConnections();
+        server.close(() => resolve());
+      }),
   };
 }
 

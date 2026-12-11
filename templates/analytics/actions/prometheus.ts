@@ -53,6 +53,7 @@ export default defineAction({
   }),
   readOnly: true,
   grounding: true,
+  mcpTool: false,
   run: async (args) => {
     const creds = await requireActionCredentials(
       ["PROMETHEUS_URL"],

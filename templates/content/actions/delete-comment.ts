@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import listSuggestions from "@agent-native/core/review/suggestions/actions/list-resource-suggestions";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
@@ -8,6 +12,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  deleteMirroredDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
 import { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } from "../server/lib/suggested-edits.js";
 import { CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER } from "../shared/blocks-field-suggestions.js";
 import { ACTIVE_COMMENT_AI_STATUSES } from "../shared/comment-ai.js";
@@ -84,6 +92,8 @@ export default defineAction({
     id: z.string().describe("Comment ID"),
     documentId: z.string().optional().describe("Document ID"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
     const [comment] = await db
@@ -147,6 +157,7 @@ export default defineAction({
       refusePendingAiSuggestion();
     }
 
+    await prepareDocumentCommentMirror();
     const deletedIds = await db.transaction(async (tx) => {
       if (deletesThread) {
         // Locked as add-comment locks it for a reply, so no reply lands in
@@ -227,22 +238,25 @@ export default defineAction({
       }
       const ids = targets.map(({ id }) => id);
       if (!ids.length) return ids;
-      await tx
+      const deleted = await tx
         .delete(schema.documentComments)
         .where(
           and(
             eq(schema.documentComments.documentId, documentId),
             inArray(schema.documentComments.id, ids),
           ),
-        );
+        )
+        .returning({ id: schema.documentComments.id });
+      const goneIds = deleted.map(({ id }) => id);
       await tx
         .delete(schema.documentCommentReactions)
         .where(
           and(
             eq(schema.documentCommentReactions.documentId, documentId),
-            inArray(schema.documentCommentReactions.commentId, ids),
+            inArray(schema.documentCommentReactions.commentId, goneIds),
           ),
         );
+      await deleteMirroredDocumentComments(documentId, goneIds, userEmail);
       if (requestIds.length) {
         await tx
           .delete(schema.commentAiAttempts)

@@ -172,7 +172,7 @@ describe("reconcileTerminalRunFromEvents convergence", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, "turn-unowned-repair");
@@ -226,7 +226,7 @@ describe("reconcileTerminalRunFromEvents convergence", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, turnId);
@@ -327,7 +327,7 @@ describe("reconcileTerminalRunFromEvents convergence", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, turnId);

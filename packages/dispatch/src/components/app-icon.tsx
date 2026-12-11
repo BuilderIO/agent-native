@@ -25,7 +25,7 @@ import type { CSSProperties } from "react";
 
 import { cn } from "../lib/utils";
 
-type AppIconComponent = typeof IconStack2;
+export type AppIconComponent = typeof IconStack2;
 
 const ICONS_BY_KEY: Record<string, AppIconComponent> = {
   barchart2: IconChartBar,
@@ -73,7 +73,7 @@ const APP_VISUALS_BY_ID: Record<
   tasks: { icon: IconListCheck, colorRgb: "99 102 241" },
 };
 
-function appIconComponent(
+export function appIconComponent(
   id: string,
   name: string,
   iconKey?: string,
@@ -108,6 +108,32 @@ function appIconComponent(
 function safeHexColor(color: string | undefined): string | null {
   const normalized = color?.trim();
   return normalized && /^#[0-9a-f]{6}$/i.test(normalized) ? normalized : null;
+}
+
+/**
+ * Sets `--dispatch-app-mark-color` to the app's own color: its manifest hex,
+ * its standard color, or a stable hue.
+ */
+export function appMarkColorStyle(
+  id: string,
+  name: string,
+  color?: string,
+): CSSProperties {
+  const customColor = safeHexColor(color);
+  if (customColor) {
+    return { "--dispatch-app-mark-color": customColor } as CSSProperties;
+  }
+  const standardColorRgb = APP_VISUALS_BY_ID[id.trim().toLowerCase()]?.colorRgb;
+  if (standardColorRgb) {
+    return {
+      "--dispatch-app-mark-rgb": standardColorRgb,
+      "--dispatch-app-mark-color": "rgb(var(--dispatch-app-mark-rgb))",
+    } as CSSProperties;
+  }
+  return {
+    "--dispatch-app-mark-hue": `${appHue(id, name)} 72% 44%`,
+    "--dispatch-app-mark-color": "hsl(var(--dispatch-app-mark-hue))",
+  } as CSSProperties;
 }
 
 export function AppIcon({

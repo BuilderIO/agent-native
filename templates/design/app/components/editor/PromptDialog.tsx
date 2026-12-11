@@ -15,7 +15,9 @@ import { AgentMark } from "@agent-native/toolkit/app/shared";
 import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
-import { IconApps, IconArtboard, IconPalette } from "@tabler/icons-react";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
+import { IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
   Suspense,
@@ -27,7 +29,6 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { toast } from "sonner";
 
 import {
   TemplatePickerControl,
@@ -35,13 +36,27 @@ import {
 } from "@/components/editor/design-start-pickers";
 
 export type { PromptTemplateOption } from "@/components/editor/design-start-pickers";
-import { Button } from "@/components/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Dialog, DialogPopup } from "@agent-native/toolkit/ui/base-ui/dialog";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
 import {
   Popover,
-  PopoverAnchor,
-  PopoverContent,
-} from "@/components/ui/popover";
-import { Skeleton } from "@/components/ui/skeleton";
+  PopoverPopup,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+
 import {
   isVisualImageAttachment,
   MissingVisualImagePayloadError,
@@ -134,6 +149,7 @@ interface PromptPopoverProps {
   submissionIdentity?: string;
   contextItems?: AgentChatContextItem[];
   contextMenuItems?: ComposerContextMenuItem[];
+  includeDefaultMentionSearch?: boolean;
   onRemoveContextItem?: (key: string) => void;
   onRetryContextItem?: (key: string) => void;
   onPasteContext?: (clipboard: DataTransfer) => boolean;
@@ -142,8 +158,8 @@ interface PromptPopoverProps {
     snapshot: ComposerContextSnapshot | undefined,
   ) => Promise<ComposerContextSnapshot | undefined>;
   composerRef?: React.Ref<TiptapComposerHandle>;
-  initialText?: string;
-  initialTextKey?: number;
+  initialText?: string | undefined;
+  initialTextKey?: number | undefined;
   initialTextOverridesSavedDraft?: boolean;
   onPromptTextChange?: (text: string) => void;
   /** Row rendered inside the composer frame, above the editor. */
@@ -211,9 +227,7 @@ function hasOpenNestedPromptPopoverSurface() {
   if (typeof document === "undefined") return false;
   return Boolean(
     document.querySelector(
-      '[data-agent-native-composer-popover][data-state="open"],' +
-        '[data-agent-native-prompt-select][data-state="open"],' +
-        '[data-agent-native-template-popover][data-state="open"]',
+      ':is([data-agent-native-composer-popover],[data-agent-native-prompt-select],[data-agent-native-template-popover]):is([data-state="open"],[data-open])',
     ),
   );
 }
@@ -224,6 +238,7 @@ export default function PromptPopover({
   submissionIdentity,
   contextItems,
   contextMenuItems,
+  includeDefaultMentionSearch,
   onRemoveContextItem,
   onRetryContextItem,
   onPasteContext,
@@ -534,13 +549,15 @@ export default function PromptPopover({
         if (draftScopeRef.current === submissionScope)
           restorePromptText(recoveryText);
         onSubmitError?.();
-        toast.error(
-          error instanceof MissingVisualImagePayloadError
-            ? t("promptDialog.imageAttachmentUnavailable")
-            : error instanceof Error
-              ? error.message
-              : t("promptDialog.failedToUploadFile"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof MissingVisualImagePayloadError
+              ? t("promptDialog.imageAttachmentUnavailable")
+              : error instanceof Error
+                ? error.message
+                : t("promptDialog.failedToUploadFile"),
+        });
         throw error;
       }
       try {
@@ -557,13 +574,15 @@ export default function PromptPopover({
         if (draftScopeRef.current === submissionScope)
           restorePromptText(recoveryText);
         onSubmitError?.();
-        toast.error(
-          error instanceof MissingVisualImagePayloadError
-            ? t("promptDialog.imageAttachmentUnavailable")
-            : error instanceof Error
-              ? error.message
-              : t("promptDialog.failedToSubmitPrompt"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof MissingVisualImagePayloadError
+              ? t("promptDialog.imageAttachmentUnavailable")
+              : error instanceof Error
+                ? error.message
+                : t("promptDialog.failedToSubmitPrompt"),
+        });
         throw error;
       }
     },
@@ -617,6 +636,7 @@ export default function PromptPopover({
       },
     },
   }));
+  const fixedAnchorRef = useRef<HTMLSpanElement>(null);
   const creationModeToggle =
     creationMode && onCreationModeChange ? (
       <CreationModeToggle
@@ -676,6 +696,9 @@ export default function PromptPopover({
       }
       initialTextOverridesSavedDraft={initialTextOverridesSavedDraft}
       contextMenuItems={contextMenuItems ?? []}
+      {...(includeDefaultMentionSearch === undefined
+        ? {}
+        : { includeDefaultMentionSearch })}
       // Inside the composer so an attached setup card above meets the box directly.
       toolbarSlot={inline ? creationModeToggle : undefined}
     />
@@ -685,77 +708,87 @@ export default function PromptPopover({
     <>
       {!inline && (
         <div className="flex items-center justify-between gap-2 px-3.5 pt-3 pb-2">
-          <span className="text-sm font-medium text-foreground/90">
-            {title}
-          </span>
+          <Text weight="medium">{title}</Text>
           {creationModeToggle}
         </div>
       )}
 
       {showStartChoice ? (
         <div className="grid grid-cols-2 gap-2 px-3.5 pt-1 pb-3.5">
-          <button
-            type="button"
-            data-start-with-ai
-            disabled={loading}
-            onClick={() => {
-              trackEvent("design_start_mode_selected", {
-                app_name: "design",
-                template_name: "design",
-                mode: "ai",
-              });
-              setShowStartChoice(false);
-              requestAnimationFrame(() => {
-                const composer = document.querySelector<HTMLElement>(
-                  "[data-agent-native-prompt-popover] .ProseMirror",
-                );
-                composer?.focus();
-              });
-            }}
-            className="flex cursor-pointer flex-col gap-1.5 rounded-lg border border-transparent bg-[var(--design-editor-accent-color)] px-3 py-3 text-left text-[color:var(--design-editor-accent-contrast-color)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          <Item
+            variant="soft"
+            render={
+              <button
+                type="button"
+                data-start-with-ai
+                disabled={loading}
+                onClick={() => {
+                  trackEvent("design_start_mode_selected", {
+                    app_name: "design",
+                    template_name: "design",
+                    mode: "ai",
+                  });
+                  setShowStartChoice(false);
+                  requestAnimationFrame(() => {
+                    const composer = document.querySelector<HTMLElement>(
+                      "[data-agent-native-prompt-popover] .ProseMirror",
+                    );
+                    composer?.focus();
+                  });
+                }}
+              />
+            }
           >
-            <AgentMark className="size-5 shrink-0" />
-            <span className="text-sm font-medium">
-              {t("promptDialog.startWithAi")}
-            </span>
-            <span className="text-xs leading-snug opacity-80">
-              {t("promptDialog.startWithAiHint")}
-            </span>
-          </button>
-          <button
-            type="button"
-            data-start-blank-canvas
-            disabled={loading || skipInFlight}
-            onClick={() => {
-              if (loading || skipInFlightRef.current) return;
-              trackEvent("design_start_mode_selected", {
-                app_name: "design",
-                template_name: "design",
-                mode: "blank_canvas",
-              });
-              skipInFlightRef.current = true;
-              setSkipInFlight(true);
-              onOpenChange(false);
-              void (async () => {
-                try {
-                  await onSkip?.();
-                } catch {
-                  skipInFlightRef.current = false;
-                  setSkipInFlight(false);
-                  onOpenChange(true);
-                }
-              })();
-            }}
-            className="flex cursor-pointer flex-col gap-1.5 rounded-lg border border-border px-3 py-3 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+            <ItemMedia>
+              <AgentMark />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{t("promptDialog.startWithAi")}</ItemTitle>
+              <ItemDescription>
+                {t("promptDialog.startWithAiHint")}
+              </ItemDescription>
+            </ItemContent>
+          </Item>
+          <Item
+            variant="outline"
+            render={
+              <button
+                type="button"
+                data-start-blank-canvas
+                disabled={loading || skipInFlight}
+                onClick={() => {
+                  if (loading || skipInFlightRef.current) return;
+                  trackEvent("design_start_mode_selected", {
+                    app_name: "design",
+                    template_name: "design",
+                    mode: "blank_canvas",
+                  });
+                  skipInFlightRef.current = true;
+                  setSkipInFlight(true);
+                  onOpenChange(false);
+                  void (async () => {
+                    try {
+                      await onSkip?.();
+                    } catch {
+                      skipInFlightRef.current = false;
+                      setSkipInFlight(false);
+                      onOpenChange(true);
+                    }
+                  })();
+                }}
+              />
+            }
           >
-            <IconArtboard className="size-5 shrink-0 text-muted-foreground" />
-            <span className="text-sm font-medium text-foreground">
-              {t("promptDialog.startBlankCanvas")}
-            </span>
-            <span className="text-xs leading-snug text-muted-foreground">
-              {t("promptDialog.startBlankCanvasHint")}
-            </span>
-          </button>
+            <ItemMedia>
+              <IconArtboard />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{t("promptDialog.startBlankCanvas")}</ItemTitle>
+              <ItemDescription>
+                {t("promptDialog.startBlankCanvasHint")}
+              </ItemDescription>
+            </ItemContent>
+          </Item>
         </div>
       ) : null}
 
@@ -763,16 +796,16 @@ export default function PromptPopover({
         <LazyChunkErrorBoundary fallback={<LazyChunkRetryFallback />}>
           <Suspense
             fallback={
-              <div
+              <Card
                 aria-busy="true"
-                className="flex min-h-36 flex-col justify-between gap-3 rounded-md border border-input p-3"
+                className="flex min-h-36 flex-col justify-between gap-3"
               >
                 <Skeleton className="h-16 w-full" />
                 <div className="flex items-center justify-between gap-2">
                   <Skeleton className="size-8" />
                   <Skeleton className="h-8 w-24" />
                 </div>
-              </div>
+              </Card>
             }
           >
             {promptComposer}
@@ -780,7 +813,7 @@ export default function PromptPopover({
         </LazyChunkErrorBoundary>
       </div>
       {!inline && !showStartChoice && onTemplateChange && (
-        <div className="border-t border-border px-3.5 py-2.5">
+        <div className="border-t border-line-subtle px-3.5 py-2.5">
           <TemplatePickerControl
             open={templatePickerOpen}
             onOpenChange={setTemplatePickerOpen}
@@ -801,12 +834,12 @@ export default function PromptPopover({
           <div
             className={cn(
               "flex justify-end px-3.5 py-2",
-              !inline && "border-t border-border",
+              !inline && "border-t border-line-subtle",
             )}
           >
             <Button
               type="button"
-              variant="link"
+              variant="ghost"
               size="sm"
               disabled={loading || skipInFlight}
               onClick={() => {
@@ -838,47 +871,60 @@ export default function PromptPopover({
       </div>
     );
 
+  const handleOpenChange = (
+    nextOpen: boolean,
+    details: { reason: string; event: Event; cancel: () => void },
+  ) => {
+    if (
+      !nextOpen &&
+      details.reason === "outside-press" &&
+      (isNestedPromptPopoverTarget(details.event.target) ||
+        hasOpenNestedPromptPopoverSurface())
+    ) {
+      details.cancel();
+      return;
+    }
+    onOpenChange(nextOpen);
+  };
+
+  if (centered)
+    return (
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogPopup
+          showClose={false}
+          finalFocus={false}
+          data-agent-native-prompt-popover
+          aria-describedby={undefined}
+          className="p-0 max-w-105"
+        >
+          {content}
+        </DialogPopup>
+      </Dialog>
+    );
+
   return (
-    <Popover open={open} onOpenChange={onOpenChange}>
-      {open && centered && (
-        <div
-          className="fixed inset-0 z-[199] bg-black/40"
-          onClick={() => onOpenChange(false)}
+    <Popover open={open} onOpenChange={handleOpenChange}>
+      {hasVirtualAnchor ? null : (
+        <span
+          ref={fixedAnchorRef}
+          aria-hidden="true"
+          className="fixed left-3 top-3 size-px"
         />
       )}
-      {hasVirtualAnchor ? (
-        <PopoverAnchor virtualRef={virtualAnchorRef} />
-      ) : (
-        <PopoverAnchor asChild>
-          <span
-            aria-hidden="true"
-            className={
-              centered
-                ? "fixed left-1/2 top-1/2 size-px"
-                : "fixed left-3 top-3 size-px"
-            }
-          />
-        </PopoverAnchor>
-      )}
-      <PopoverContent
+      <PopoverPopup
         side="bottom"
         align="center"
         sideOffset={12}
         collisionPadding={12}
-        onCloseAutoFocus={(event) => event.preventDefault()}
-        onInteractOutside={(event) => {
-          if (
-            isNestedPromptPopoverTarget(event.target) ||
-            hasOpenNestedPromptPopoverSurface()
-          ) {
-            event.preventDefault();
-          }
-        }}
+        anchor={
+          hasVirtualAnchor ? () => virtualAnchorRef.current : fixedAnchorRef
+        }
+        finalFocus={false}
         data-agent-native-prompt-popover
-        className="relative z-[200] w-[min(420px,calc(100vw-24px))] rounded-xl border-border p-0 shadow-2xl shadow-black/60"
+        className="p-0 w-[min(420px,calc(100vw-24px))]"
       >
         {content}
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -893,59 +939,33 @@ function CreationModeToggle({
   disabled?: boolean;
 }) {
   return (
-    <div
-      role="radiogroup"
+    <SegmentedControl
+      size="sm"
       aria-label={
         "Design or full app" /* i18n-ignore compact new-design mode toggle, flag-gated */
       }
-      className="flex shrink-0 items-center gap-0.5 rounded-full border border-border bg-muted/40 p-0.5"
+      value={mode}
+      disabled={disabled}
+      onValueChange={(next) => {
+        const nextMode = next === "app" ? "app" : "design";
+        trackEvent("design_start_mode_selected", {
+          app_name: "design",
+          template_name: "design",
+          mode: nextMode,
+        });
+        onChange(nextMode);
+      }}
     >
-      <button
-        type="button"
-        role="radio"
-        aria-checked={mode === "design"}
-        disabled={disabled}
-        onClick={() => {
-          trackEvent("design_start_mode_selected", {
-            app_name: "design",
-            template_name: "design",
-            mode: "design",
-          });
-          onChange("design");
-        }}
-        className={`flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 !text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-          mode === "design"
-            ? "bg-background text-foreground shadow-sm"
-            : "text-muted-foreground hover:text-foreground/80"
-        }`}
-      >
-        <IconPalette className="h-3 w-3" />
+      <SegmentedControlItem value="design">
+        <ColorWheelIcon />
         {"Design" /* i18n-ignore compact new-design mode toggle, flag-gated */}
-      </button>
-      <button
-        type="button"
-        role="radio"
-        aria-checked={mode === "app"}
-        disabled={disabled}
-        onClick={() => {
-          trackEvent("design_start_mode_selected", {
-            app_name: "design",
-            template_name: "design",
-            mode: "app",
-          });
-          onChange("app");
-        }}
-        className={`flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 !text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-          mode === "app"
-            ? "bg-background text-foreground shadow-sm"
-            : "text-muted-foreground hover:text-foreground/80"
-        }`}
-      >
-        <IconApps className="h-3 w-3" />
+      </SegmentedControlItem>
+      <SegmentedControlItem value="app">
+        <ViewGridIcon />
         {
           "Full app" /* i18n-ignore compact new-design mode toggle, flag-gated */
         }
-      </button>
-    </div>
+      </SegmentedControlItem>
+    </SegmentedControl>
   );
 }

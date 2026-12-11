@@ -5,7 +5,6 @@ import {
   type ReactNode,
 } from "react";
 
-import { AgentNativeMenuMark } from "@/components/design/editor/AgentNativeMenuMark";
 import { SidebarResizeHandle } from "@/components/design/editor/SidebarResizeHandle";
 import { EditPanel } from "@/components/design/EditPanel";
 
@@ -26,6 +25,7 @@ export function renderRightRail({
   editorHistory,
   editorContentAndComponents,
   projectTitleControl,
+  projectMenu,
   minimalUiToggle,
   minimalPageSwitcher,
   rightSidebarActions,
@@ -34,7 +34,6 @@ export function renderRightRail({
   floatingHeadAllowed,
   leftDrawerCoversCanvas,
   leftInset,
-  commentsPanel,
   reviewUnreadCount,
   editPanelProps,
 }: {
@@ -42,6 +41,7 @@ export function renderRightRail({
   editorHistory: EditorHistory;
   editorContentAndComponents: EditorContentAndComponents;
   projectTitleControl: ReactElement;
+  projectMenu: ReactElement | null;
   minimalUiToggle: ReactElement | null;
   minimalPageSwitcher: ReactElement | null;
   rightSidebarActions: ReactElement;
@@ -50,7 +50,6 @@ export function renderRightRail({
   floatingHeadAllowed: boolean;
   leftDrawerCoversCanvas: boolean;
   leftInset: number;
-  commentsPanel: ReactElement | null;
   reviewUnreadCount: number;
   editPanelProps: Omit<
     import("react").ComponentProps<typeof EditPanel>,
@@ -67,7 +66,6 @@ export function renderRightRail({
     setFloatingTopChromeHeight,
   } = editorHistory;
   const { uiHidden } = editorContentAndComponents;
-  const showComments = commentsPanel !== null;
   const floatingHeadVisible =
     floatingHeadAllowed &&
     !minimalUi &&
@@ -102,7 +100,7 @@ export function renderRightRail({
           {minimalUi ? null : (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 start-0 z-[1] w-px bg-[var(--design-editor-panel-divider-color)]"
+              className="pointer-events-none absolute inset-y-0 start-0 z-[1] w-px bg-line-subtle"
             />
           )}
           <SidebarResizeHandle
@@ -118,14 +116,7 @@ export function renderRightRail({
             onReset={() => setRightSidebarWidth(DEFAULT_INSPECTOR_WIDTH)}
           />
           {rightSidebarActions}
-          {showComments ? (
-            <div
-              data-design-comments-panel
-              className="flex min-h-0 flex-1 flex-col overflow-hidden"
-            >
-              {commentsPanel}
-            </div>
-          ) : mode === "edit" ? (
+          {mode !== "interact" ? (
             <div className="min-h-0 flex-1">
               <EditPanel {...editPanelProps} width={rightSidebarWidth} />
             </div>
@@ -154,7 +145,7 @@ export function renderRightRail({
           {floatingHeadVisible ? (
             <div
               data-design-floating-right-head
-              className="pointer-events-auto min-w-0 max-w-[680px] shrink overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] shadow-xl"
+              className="pointer-events-auto min-w-0 max-w-170 shrink overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4"
             >
               {floatingActions}
             </div>
@@ -170,9 +161,9 @@ export function renderRightRail({
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 pt-3">
             <div
               data-design-minimal-bar="left"
-              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-center md:justify-self-start overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-1 py-1 shadow-xl"
+              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-center md:justify-self-start overflow-hidden rounded-popup border border-line bg-surface-raised p-1 shadow-elevation-4"
             >
-              <AgentNativeMenuMark className="mx-1 size-5 shrink-0 text-foreground dark:text-white" />
+              {projectMenu}
               <div className="flex min-w-0 flex-1 flex-col items-start px-1">
                 {projectTitleControl}
                 {minimalPageSwitcher}
@@ -182,7 +173,7 @@ export function renderRightRail({
             {!rightSidebarVisible || uiHidden ? (
               <div
                 data-design-minimal-bar="right"
-                className="pointer-events-auto min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] shadow-xl md:max-w-[680px]"
+                className="pointer-events-auto min-w-0 max-w-full overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4 md:max-w-170"
               >
                 {floatingActions}
               </div>

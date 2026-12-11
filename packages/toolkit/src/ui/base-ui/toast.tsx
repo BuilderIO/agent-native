@@ -11,14 +11,18 @@ import {
   type ToastObject,
 } from "@base-ui/react/toast";
 import {
-  IconAlertTriangle,
-  IconCircleCheck,
-  IconCircleX,
-  IconInfoCircle,
-  IconX,
-} from "@tabler/icons-react";
+  CheckCircledIcon,
+  Cross2Icon,
+  CrossCircledIcon,
+  ExclamationTriangleIcon,
+  InfoCircledIcon,
+} from "@radix-ui/react-icons";
 import * as React from "react";
 
+import {
+  type BaseUiToastHandle,
+  registerBaseUiToast,
+} from "../../design-system/base-ui-toast-handle.js";
 import { Button, type ButtonProps, IconButton } from "./button.js";
 import { scopePortal } from "./overlay-scope.js";
 import { partClassName } from "./part-class.js";
@@ -33,6 +37,12 @@ type Clearable<T> = { [K in keyof T]?: T[K] | undefined };
 export interface ToastData extends Clearable<ToastOwnProps> {
   /** A button before the action, such as "Not now". It doesn't close the toast. */
   secondaryActionProps?: ToastObject<object>["actionProps"];
+  /**
+   * Your own content in place of the title, description and actions, for a
+   * notice with its own controls. The toast adds no close button: the
+   * content closes it with `toast.close(id)`.
+   */
+  content?: React.ReactNode;
 }
 
 const DATA_KEYS = [
@@ -40,6 +50,7 @@ const DATA_KEYS = [
   "color",
   "highContrast",
   "secondaryActionProps",
+  "content",
 ] as const satisfies readonly (keyof ToastData)[];
 
 export interface ToastOptions
@@ -99,7 +110,6 @@ export function readingTimeout(
 }
 
 const TYPE_COLOR: Readonly<Partial<Record<string, Color>>> = {
-  success: "success",
   error: "danger",
 };
 
@@ -289,7 +299,7 @@ const toast: ToastManager = {
   promise: (promise, { loading, success, error }) => {
     const options = {
       loading: resolveState(loading, undefined),
-      success: promiseState(success, "success"),
+      success: promiseState(success, "gray"),
       error: promiseState(error, "danger"),
     };
     if (mounted > 0) return manager.promise(promise, options);
@@ -297,6 +307,8 @@ const toast: ToastManager = {
     return promise;
   },
 };
+
+registerBaseUiToast(toast as unknown as BaseUiToastHandle);
 
 export interface UseToastReturnValue extends ToastManager {
   /** The toasts on screen, newest first. */
@@ -449,7 +461,7 @@ const ToastClose = React.forwardRef<HTMLButtonElement, ToastCloseProps>(
       className="toast-close"
       render={
         <IconButton size="md" variant="ghost" {...props}>
-          <IconX aria-hidden />
+          <Cross2Icon aria-hidden />
         </IconButton>
       }
     />
@@ -557,11 +569,11 @@ function useVisibleRect(
   return rect;
 }
 
-const STATUS_ICON: Readonly<Partial<Record<Color, typeof IconX>>> = {
-  success: IconCircleCheck,
-  danger: IconCircleX,
-  warning: IconAlertTriangle,
-  info: IconInfoCircle,
+const STATUS_ICON: Readonly<Partial<Record<Color, typeof Cross2Icon>>> = {
+  success: CheckCircledIcon,
+  danger: CrossCircledIcon,
+  warning: ExclamationTriangleIcon,
+  info: InfoCircledIcon,
 };
 
 export interface ToasterProps extends Omit<ToastOwnProps, "color"> {
@@ -729,6 +741,18 @@ function ToastItem({
   const Icon = color === undefined ? undefined : STATUS_ICON[color];
   const { children: secondaryLabel, ...secondary } =
     data.secondaryActionProps ?? {};
+  if (data.content !== undefined) {
+    return (
+      <ToastRoot
+        toast={item}
+        {...(variant === undefined ? {} : { variant })}
+        {...(color === undefined ? {} : { color })}
+        highContrast={highContrast}
+      >
+        <ToastContent>{data.content}</ToastContent>
+      </ToastRoot>
+    );
+  }
   return (
     <ToastRoot
       toast={item}

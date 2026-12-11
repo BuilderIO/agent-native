@@ -483,6 +483,19 @@ describe("isContainerElement — primitive inspector layout semantics", () => {
   });
 });
 
+describe("commitElementMinMax — axis and kind", () => {
+  it.each([
+    ["horizontal", "min", "minWidth"],
+    ["horizontal", "max", "maxWidth"],
+    ["vertical", "min", "minHeight"],
+    ["vertical", "max", "maxHeight"],
+  ] as const)("writes %s %s to %s", (axis, kind, property) => {
+    const onStyleChange = vi.fn();
+    commitElementMinMax(axis, kind, 64, onStyleChange);
+    expect(onStyleChange).toHaveBeenCalledWith(property, "64px", undefined);
+  });
+});
+
 describe("commitElementMinMax — meta forwarding", () => {
   it("forwards preview-phase meta on a set", () => {
     const onStyleChange = vi.fn();
@@ -514,10 +527,16 @@ describe("commitElementMinMax — meta forwarding", () => {
     );
   });
 
-  it("clearing (null) still works without meta — discrete remove action", () => {
+  // oracle-change: Remove deletes the declaration (an empty value) instead of writing 0px or none
+  it.each([
+    ["horizontal", "min", "minWidth"],
+    ["horizontal", "max", "maxWidth"],
+    ["vertical", "min", "minHeight"],
+    ["vertical", "max", "maxHeight"],
+  ] as const)("clearing %s %s removes %s", (axis, kind, property) => {
     const onStyleChange = vi.fn();
-    commitElementMinMax("horizontal", "max", null, onStyleChange);
-    expect(onStyleChange).toHaveBeenCalledWith("maxWidth", "none", undefined);
+    commitElementMinMax(axis, kind, null, onStyleChange);
+    expect(onStyleChange).toHaveBeenCalledWith(property, "", undefined);
   });
 });
 
@@ -755,6 +774,27 @@ describe("commitElementSizing — hug must undo a previous fill", () => {
       (hug.mock.calls[0]?.[0] as Record<string, string> | undefined)
         ?.justifySelf,
     ).toBe("auto");
+  });
+
+  it("marks only the resized axis as relative when a size is nudged", () => {
+    const onStylesChange = vi.fn();
+    commitFixedElementSizes(
+      makeElement({
+        isFlexChild: true,
+        parentDisplay: "flex",
+        parentLayout: { display: "flex", flexDirection: "row" },
+        computedStyles: { width: "Mixed", height: "80px" },
+      }),
+      { horizontal: 1 },
+      vi.fn(),
+      onStylesChange,
+      { phase: "commit", relativeDelta: 1 },
+    );
+
+    expect(onStylesChange.mock.calls[0]?.[1]).toMatchObject({
+      relativeDelta: 1,
+      relativeDeltaProperties: ["width"],
+    });
   });
 
   it("commits numeric main-axis dimensions as fixed and preserves cross-axis Fill", () => {

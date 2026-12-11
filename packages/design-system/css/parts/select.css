@@ -43,7 +43,7 @@
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-2);
+    --_radius: var(--radius-3);
 
     display: flex;
     align-items: center;
@@ -78,12 +78,16 @@
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
+    --_radius: var(--radius-2);
     --_icon: var(--control-icon-size-2);
   }
 
   .select-trigger[data-variant="surface"] {
-    background-color: var(--fill-field);
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+    background-color: var(--select-background, var(--fill-field));
+    box-shadow:
+      inset 0 0 0 var(--select-outline-width, 1px)
+        var(--select-outline-color, var(--line-strong)),
+      0 1px 1px var(--shadow-tint-a1);
     color: var(--fg-default);
   }
 
@@ -153,7 +157,12 @@
     background-color: transparent;
   }
 
+  /* The value takes the free space, so a leading icon sits beside it rather
+     than spreading the trigger's items apart. */
   .select-value {
+    flex: 1;
+    min-width: 0;
+    text-align: start;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
@@ -177,6 +186,17 @@
     display: inline-flex;
     flex-shrink: 0;
     color: var(--fg-muted);
+  }
+
+  .select-leading {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline-end: var(--space-1);
+    color: var(--fg-muted);
+  }
+  .select-leading svg {
+    width: var(--_icon);
+    height: var(--_icon);
   }
 
   .select-trigger:is([data-variant="soft"], [data-variant="ghost"])
@@ -205,9 +225,9 @@
     --control-line-height: var(--control-line-height-3);
     --_slide-x: 0px;
     --_slide-y: 0px;
-    --_row: var(--menu-row-height, var(--size-4));
-    --_icon: var(--control-icon-size-3);
-    --_inset: calc(var(--space-2) + var(--_icon) + var(--control-gap));
+    --_row-height: var(--menu-row-height, var(--size-4));
+    --_icon-size: var(--control-icon-size-3);
+    --_inset: calc(var(--space-2) + var(--_icon-size) + var(--control-gap));
 
     box-sizing: border-box;
     min-width: min(
@@ -230,13 +250,6 @@
     transition-property: opacity, scale, translate;
     transition-duration: var(--duration-2);
     transition-timing-function: var(--ease-enter);
-  }
-
-  .select-popup[data-size="sm"] {
-    --control-font-size: var(--control-font-size-1);
-    --control-line-height: var(--control-line-height-1);
-    --_row: var(--menu-compact-row-height, var(--size-3));
-    --_icon: var(--control-icon-size-2);
   }
 
   .select-popup[data-side="bottom"] {
@@ -294,7 +307,7 @@
     gap: var(--space-1);
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--_row);
+    min-height: var(--_row-height);
     padding: 0 var(--space-2);
     padding-inline-start: var(--_inset);
     border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
@@ -305,9 +318,8 @@
     -webkit-user-select: none;
     user-select: none;
     outline-style: none;
-    transition-property: color, background-color;
-    transition-duration: var(--duration-2);
-    transition-timing-function: var(--ease-standard);
+    /* No transition: the highlight follows the pointer at once, since a fade
+       on every row it crosses reads as flashing. */
   }
 
   .select-popup[data-variant="solid"]
@@ -332,6 +344,22 @@
     color: var(--accent-12);
   }
 
+  .select-item-text {
+    display: flex;
+    flex: 1;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .select-item-detail {
+    margin-inline-start: auto;
+    color: var(--fg-muted);
+  }
+
+  .select-item[data-highlighted]:not([data-disabled]) .select-item-detail {
+    color: inherit;
+  }
+
   .select-item[data-disabled] {
     pointer-events: none;
     color: var(--fg-disabled);
@@ -343,13 +371,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--_icon);
-    height: var(--_icon);
+    width: var(--_icon-size);
+    height: var(--_icon-size);
   }
 
   .select-item-indicator svg {
-    width: var(--_icon);
-    height: var(--_icon);
+    width: var(--_icon-size);
+    height: var(--_icon-size);
   }
 
   .select-group-label {

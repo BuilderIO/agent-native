@@ -4,7 +4,6 @@ import {
   sourceContentPatch,
 } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -17,6 +16,7 @@ import {
   coalescePendingFileContentSave,
   type FileContentSaveRequest,
 } from "@/pages/design-editor/editor-state";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import {
   runFileContentSaveKeepalive,
@@ -167,8 +167,8 @@ describe("runSaveFileContent source version", () => {
       expectedVersionHash: "base",
     };
     const warnChangesWillRetry = vi.fn();
-    const errorToast = vi
-      .spyOn(toast, "error")
+    const errorToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
     vi.stubGlobal("navigator", { onLine: false });
     const mutateAsync = vi.fn(async () => {
@@ -708,8 +708,8 @@ describe("runSaveFileContent source version", () => {
       {
         current: {},
       };
-    const conflictToast = vi
-      .spyOn(toast, "error")
+    const conflictToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
     const fileSaveChainsRef: SaveFileContentArgs["fileSaveChainsRef"] = {
       current: {},
@@ -1082,8 +1082,8 @@ describe("runSaveFileContent source version", () => {
         } as unknown as SaveFileContentArgs["updateFileMutation"],
         warnChangesWillRetry: vi.fn(),
       };
-      const errorToast = vi
-        .spyOn(toast, "error")
+      const errorToast = toast.error
+        .mockClear()
         .mockImplementation(() => "test-toast");
 
       try {
@@ -1212,4 +1212,17 @@ describe("runSaveFileContent source version", () => {
       ],
     });
   });
+});
+
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  return {
+    toast: sonnerShapedToast({
+      error: vi.fn(),
+      warning: vi.fn(),
+      success: vi.fn(),
+      info: vi.fn(),
+    }),
+  };
 });

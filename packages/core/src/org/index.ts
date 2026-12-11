@@ -47,12 +47,24 @@ export {
 
 export {
   canInviteOrgMembers,
+  canInviteOrgMembersUnderPolicy,
   canManageOrg,
   canManageOrgA2ASecret,
   canManageOrgDomain,
   orgRoleAtLeast,
   orgRoleRank,
+  type OrgInvitationPolicy,
+  type OrgMemberInvitationMode,
 } from "./permissions.js";
+const loadOrgInvitationPolicy = () => import("./invitation-policy.js");
+export const canRoleInviteInOrg = lazyFunction(
+  loadOrgInvitationPolicy,
+  "canRoleInviteInOrg",
+);
+export const readOrgInvitationPolicy = lazyFunction(
+  loadOrgInvitationPolicy,
+  "readOrgInvitationPolicy",
+);
 
 export const getOrgContext = lazyFunction(loadOrgContext, "getOrgContext");
 export const getOrgDomain = lazyFunction(loadOrgContext, "getOrgDomain");
@@ -87,6 +99,7 @@ export {
   implicitServiceOrgRole,
   parseServiceIdentityEmail,
 } from "./service-identity.js";
+export { verifiedChannelMemberOrgRole } from "../a2a/channel-requester.js";
 
 export { acceptPendingInvitationsForEmail } from "./accept-pending.js";
 export type { AcceptPendingResult } from "./accept-pending.js";
@@ -96,10 +109,14 @@ export type { AutoJoinDomainResult } from "./auto-join-domain.js";
 export { setActiveOrgId } from "./active-org.js";
 export { invalidateMemberOrgCaches } from "./request-org-cache.js";
 export { isMissingOrganizationTableError } from "./membership.js";
-export { offboardMember } from "../identity/offboard.js";
+export {
+  offboardMember,
+  registerOffboardPrepareHook,
+} from "../identity/offboard.js";
 export type {
   OffboardMemberOptions,
   OffboardMemberResult,
+  OffboardPrepareHook,
 } from "../identity/offboard.js";
 export { registerIdentityColumns } from "../identity/rekey.js";
 export type {
@@ -119,6 +136,7 @@ export async function assertIdentityColumnsRegistered(
 }
 export {
   checkWorkspaceAppAccess,
+  checkWorkspaceAppAccessFromRows,
   claimWorkspaceAppForOrganization,
   isStandaloneDispatchRuntime,
   isWorkspaceAppAccessAllowed,
@@ -324,6 +342,10 @@ export const setRequiredAuthProviderHandler = lazyFunction(
 export const setWorkspaceAppDefaultVisibilityHandler = lazyFunction(
   loadOrgHandlers,
   "setWorkspaceAppDefaultVisibilityHandler",
+);
+export const setOrgInvitationPolicyHandler = lazyFunction(
+  loadOrgHandlers,
+  "setOrgInvitationPolicyHandler",
 );
 export const setOrgVisualIdentityHandler = lazyFunction(
   loadOrgHandlers,

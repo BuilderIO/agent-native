@@ -102,9 +102,18 @@ describe("generateActionRegistryForProject", () => {
         path.join(root, ".generated", "actions-registry.ts"),
         "utf-8",
       );
-      expect(registry).toContain('"real-action": a_real_action');
-      expect(registry).toContain('"factory-action": a_factory_action');
-      expect(registry).toContain('"wrapped-action": a_wrapped_action');
+      expect(registry).toContain(
+        '"real-action": deployShapedActionModule("real-action", a_real_action)',
+      );
+      expect(registry).toContain(
+        '"factory-action": deployShapedActionModule("factory-action", a_factory_action)',
+      );
+      expect(registry).toContain(
+        '"wrapped-action": deployShapedActionModule("wrapped-action", a_wrapped_action)',
+      );
+      expect(registry).toContain(
+        'import { deployShapedActionModule } from "@agent-native/core/server";',
+      );
       expect(registry).toContain('"get-localization-preference"');
       expect(registry).toContain('"set-localization-preference"');
       expect(registry).toContain('"get-observability-review-app"');
@@ -119,6 +128,10 @@ describe("generateActionRegistryForProject", () => {
       expect(registry).toContain('"update-review-comment"');
       expect(registry).toContain('"set-review-threads-unread"');
       expect(registry).toContain('"update-resource-suggestion"');
+      expect(registry).toContain('"reopen-resource-suggestion"');
+      expect(registry).toContain(
+        'from "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion"',
+      );
       expect(registry).not.toContain("real-action.spec");
       expect(registry).not.toContain("other.test");
 
@@ -141,6 +154,43 @@ describe("generateActionRegistryForProject", () => {
       expect(types).toContain('"update-review-comment"');
       expect(types).toContain('"set-review-threads-unread"');
       expect(types).toContain('"update-resource-suggestion"');
+      expect(types).toContain(
+        '"reopen-resource-suggestion": ActionEntry<typeof import("@agent-native/core/review/suggestions/actions/reopen-resource-suggestion")>',
+      );
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("registers the Leave out actions in every app's registry and types", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-action-registry-"));
+    try {
+      const actionsDir = path.join(root, "actions");
+      fs.mkdirSync(actionsDir);
+      fs.writeFileSync(path.join(root, ".gitignore"), "");
+      fs.writeFileSync(
+        path.join(actionsDir, "real-action.ts"),
+        `import { defineAction } from "@agent-native/core/action";\nexport default defineAction({ tool: { description: "ok", parameters: {} }, run: async () => ({ ok: true }) });\n`,
+      );
+
+      generateActionRegistryForProject(root);
+
+      const registry = fs.readFileSync(
+        path.join(root, ".generated", "actions-registry.ts"),
+        "utf-8",
+      );
+      const types = fs.readFileSync(
+        path.join(root, ".generated", "action-types.d.ts"),
+        "utf-8",
+      );
+      for (const name of ["context-leave-out-list", "context-leave-out-set"]) {
+        const specifier = `@agent-native/core/agent/context-xray/actions/${name}`;
+        expect(registry).toContain(`from "${specifier}";`);
+        expect(registry).toContain(`"${name}": `);
+        expect(types).toContain(
+          `"${name}": ActionEntry<typeof import("${specifier}")>;`,
+        );
+      }
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

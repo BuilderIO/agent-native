@@ -822,6 +822,7 @@ export async function persistContentLiveCopy(
       );
   const pendingEditorIds =
     cause?.operation === "accept-suggestion" ||
+    cause?.operation === "reopen-suggestion" ||
     (saved !== undefined && saved.content !== commit.text)
       ? liveCopyBlockIds(commit.state)
       : null;

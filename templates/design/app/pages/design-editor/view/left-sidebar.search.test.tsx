@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 
 import { COMMAND_MENU_OPEN_EVENT } from "@agent-native/toolkit/app/shared";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { renderLeftSidebar } from "./left-sidebar";
 
@@ -15,6 +14,8 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   useActionMutation: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
+  DEFAULT_LOCALE: "en-US",
+  useOptionalLocale: () => undefined,
   useT: () => (key: string) => key,
 }));
 vi.mock("@agent-native/toolkit/app/chat", () => ({
@@ -45,6 +46,11 @@ vi.mock("@/components/editor/DesignComposerContextProvider", () => ({
 vi.mock("@/components/editor/FigmaLinkComposerBubble", () => ({
   FigmaLinkComposerBubble: () => null,
 }));
+
+function LocationProbe() {
+  const location = useLocation();
+  return <output data-current-route>{location.pathname}</output>;
+}
 
 let container: HTMLDivElement;
 let root: Root;
@@ -90,8 +96,11 @@ async function renderHead(editorCore: Record<string, unknown>) {
   } as unknown as Parameters<typeof renderLeftSidebar>[0]);
   await act(async () =>
     root.render(
-      <MemoryRouter>
-        <TooltipProvider>{sidebar}</TooltipProvider>
+      <MemoryRouter initialEntries={["/design/design-one"]}>
+        <TooltipProvider>
+          {sidebar}
+          <LocationProbe />
+        </TooltipProvider>
       </MemoryRouter>,
     ),
   );
@@ -100,6 +109,7 @@ async function renderHead(editorCore: Record<string, unknown>) {
   );
 }
 
+// oracle-change: the sidebar footer no longer has a What's new popover, so its test is gone
 describe("left column head Search", () => {
   it("sits before the file panel toggle and opens the command menu", async () => {
     const opened = vi.fn();

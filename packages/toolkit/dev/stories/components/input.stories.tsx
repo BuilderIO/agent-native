@@ -1,10 +1,11 @@
-import { COLORS, CONTROL_SIZES, inputProps } from "@agent-native/design-system";
+import { COLORS, BAR_SIZES, inputProps } from "@agent-native/design-system";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { IconAt, IconSearch, IconX } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 import { expect } from "storybook/test";
 
 import { IconButton } from "../../../src/ui/base-ui/button.js";
+import { Field, FieldLabel } from "../../../src/ui/base-ui/field.js";
 import { Input, InputSlot } from "../../../src/ui/base-ui/input.js";
 import { propControls } from "../prop-controls.js";
 import guide from "./input.docs.md?raw";
@@ -38,13 +39,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The input with the props from the controls. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: (args) => (
+    <Field disabled={args.disabled}>
+      <FieldLabel>{args["aria-label"]}</FieldLabel>
+      <Input {...args} />
+    </Field>
+  ),
+};
 
 /** md and sm: the 24 and 20px control heights, with a leading icon. */
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">
-      {CONTROL_SIZES.map((size) => (
+      {BAR_SIZES.map((size) => (
         <Input
           key={size}
           {...args}

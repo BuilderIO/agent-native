@@ -164,16 +164,15 @@ export const CanvasRulers = memo(
     );
     const barRef = useCallback(blockCanvasPress, []);
     const barClass =
-      "pointer-events-auto absolute overflow-hidden bg-[var(--design-editor-panel-bg)] border-border";
-    const selectionBandClass =
-      "fill-[var(--design-editor-accent-color)] opacity-20";
-    const selectionLabelClass = "fill-[var(--design-editor-accent-color)]";
-    const selectionMaskClass = "fill-[var(--design-editor-panel-bg)]";
+      "pointer-events-auto absolute overflow-hidden bg-surface-app border-line";
+    const selectionBandClass = "fill-fill-brand opacity-20";
+    const selectionLabelClass = "fill-fg-brand";
+    const selectionMaskClass = "fill-surface-app";
     return (
       <div
         aria-hidden="true"
         data-canvas-rulers
-        className="pointer-events-none absolute inset-0 z-[95] select-none text-[10px] tabular-nums"
+        className="pointer-events-none absolute inset-0 z-[95] select-none type-caption tabular-nums"
       >
         <div
           ref={barRef}
@@ -197,9 +196,9 @@ export const CanvasRulers = memo(
                     x2={x}
                     y1={RULER_THICKNESS_PX - TICK_LENGTH_PX}
                     y2={RULER_THICKNESS_PX}
-                    className="stroke-muted-foreground"
+                    className="stroke-fg-muted"
                   />
-                  <text x={x + 3} y={9} className="fill-muted-foreground">
+                  <text x={x + 3} y={9} className="fill-fg-muted">
                     {tick.label}
                   </text>
                 </g>
@@ -274,12 +273,12 @@ export const CanvasRulers = memo(
                     x2={RULER_THICKNESS_PX}
                     y1={y}
                     y2={y}
-                    className="stroke-muted-foreground"
+                    className="stroke-fg-muted"
                   />
                   <text
                     transform={`translate(9 ${y + 3}) rotate(-90)`}
                     textAnchor="end"
-                    className="fill-muted-foreground"
+                    className="fill-fg-muted"
                   >
                     {tick.label}
                   </text>

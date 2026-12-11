@@ -183,9 +183,11 @@ import {
   hydrateStructuredHistoryImageReferences,
   isResumableStreamFailure,
   trimOldToolResults,
+  turnHasVisibleText,
   type ActionEntry,
   type AgentActionSurfaceDetails,
   type AgentLoopFinalResponseGuardContext,
+  type AgentLoopFinalResponseGuardResult,
   type AgentLoopOutcome,
   type ProductionAgentOptions,
   type ToolLimits,
@@ -345,6 +347,7 @@ vi.mock("./run-manager.js", async () => {
 vi.mock("./run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./run-store.js")>()),
   insertRun: (...args: any[]) => mockInsertRun(...args),
+  publishPreparedBackgroundRun: vi.fn(async () => true),
 }));
 
 vi.mock("../server/self-dispatch.js", async (importOriginal) => ({
@@ -9580,6 +9583,8 @@ describe("createProductionAgentHandler", () => {
           userEmail: "alice@example.com",
           browserSessionId: "origin-session",
           requestOrigin: "http://127.0.0.1:8080",
+          timezone: "America/Los_Angeles",
+          locale: "de-DE",
           isLoopbackRequest: true,
           isDirectLoopbackRequest: true,
           run: {},
@@ -9606,6 +9611,8 @@ describe("createProductionAgentHandler", () => {
         JSON.parse(dispatchPayload)[AGENT_CHAT_REQUEST_CONTEXT_FIELD],
       ).toEqual({
         requestOrigin: "http://127.0.0.1:8080",
+        timezone: "America/Los_Angeles",
+        locale: "de-DE",
         isLoopbackRequest: false,
         isDirectLoopbackRequest: false,
       });
@@ -10079,7 +10086,7 @@ describe("createProductionAgentHandler", () => {
       );
       expect(queuedMessage).not.toHaveProperty("promotionClaim");
       const slotOptions = (mockTryClaimRunSlot.mock.calls[0] as any)[3];
-      expect(slotOptions.dispatchMode).toBe("background");
+      expect(slotOptions.dispatchMode).toBe("background-preparing");
       const dispatchPayload = JSON.parse(slotOptions.dispatchPayload);
       expect(dispatchPayload.queuedMessageId).toBe("queued-background-replay");
       expect(dispatchPayload).not.toHaveProperty("queuedMessageClaimId");
@@ -13052,6 +13059,48 @@ describe("createProductionAgentHandler", () => {
         turnId: expect.any(String),
       }),
     );
+  });
+
+  it("returns a nonretryable conflict when run preparation rejects a terminal message ID", async () => {
+    const messageId = "queued-terminal";
+    const onRunPrepared = vi.fn(async () => {
+      throw new chatThreadStore.QueuedSubmissionAdmissionError(
+        "queued_message_id_terminal",
+        messageId,
+      );
+    });
+    const engine = engineWithUncalledStream();
+    const handler = createProductionAgentHandler({
+      systemPrompt: "Test",
+      engine,
+      onRunPrepared,
+    });
+    const event = mockEvent(
+      new Request("http://app.example.com/_agent-native/agent-chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message: "Run the queued prompt",
+          queuedMessageId: messageId,
+        }),
+      }),
+    );
+
+    const result = await runWithRequestContext(
+      { userEmail: "owner@example.com", run: {} },
+      () => handler(event),
+    );
+
+    expect(onRunPrepared).toHaveBeenCalledWith(
+      expect.objectContaining({ queuedMessageId: messageId }),
+    );
+    expect(result).toEqual({
+      error: "This message ID is no longer available for submission",
+      code: "queued_message_id_terminal",
+      retryable: false,
+    });
+    expect(event.res.status).toBe(409);
+    expect(engine.stream).not.toHaveBeenCalled();
   });
 
   it("replays the accepted run when onRunPrepared finds an existing submission receipt", async () => {
@@ -19650,6 +19699,71 @@ describe("runAgentLoop", () => {
     );
   });
 
+  it("stops blocked peer calls without repeating their diagnostics or suggesting credentials", async () => {
+    let streamCalls = 0;
+    const diagnostic = "Peer call failed (SSRF blocked: private address)";
+    const run = vi.fn(async () => {
+      throw new Error(diagnostic);
+    });
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: `peer-${streamCalls}`,
+              name: "call-agent",
+              input: { agent: "example" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "call-agent": { ...actionEntry({}), run },
+      },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(streamCalls).toBe(1);
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "error",
+        errorCode: "peer_endpoint_blocked",
+        recoverable: false,
+        error:
+          "The configured peer address was blocked by the server's network policy.",
+        details: expect.stringContaining(diagnostic),
+      }),
+    );
+    const done = events.find((event) => event.type === "tool_done");
+    expect(done?.result.split(diagnostic)).toHaveLength(2);
+  });
+
   it.each([
     {
       label:
@@ -23824,125 +23938,201 @@ describe("runAgentLoop", () => {
     });
   });
 
-  it("lets a final-response guard force one corrective retry before finishing", async () => {
-    let streamCalls = 0;
-    const seenMessages: any[] = [];
-    const engine: AgentEngine = {
-      name: "test",
-      label: "Test",
-      defaultModel: "test-model",
-      supportedModels: ["test-model"],
-      capabilities: {
-        thinking: false,
-        promptCaching: false,
-        vision: false,
-        computerUse: false,
-        parallelToolCalls: false,
-      },
-      async *stream(opts): AsyncIterable<EngineEvent> {
-        streamCalls += 1;
-        seenMessages.push(structuredClone(opts.messages));
-        if (streamCalls === 1) {
-          yield { type: "text-delta", text: "Looks up and to the right." };
+  it.each([false, true])(
+    "lets a final-response guard force a corrective tool call (blank initial reply after a tool: %s)",
+    async (blankAfterTool) => {
+      let streamCalls = 0;
+      const seenMessages: EngineStreamOptions["messages"][] = [];
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(opts): AsyncIterable<EngineEvent> {
+          streamCalls += 1;
+          seenMessages.push(structuredClone(opts.messages));
+          if (streamCalls === 1 && !blankAfterTool) {
+            yield { type: "text-delta", text: "Looks up and to the right." };
+            yield {
+              type: "assistant-content",
+              parts: [
+                { type: "text" as const, text: "Looks up and to the right." },
+              ],
+            };
+            yield { type: "stop", reason: "end_turn" };
+            return;
+          }
+          if (blankAfterTool && streamCalls === 2) {
+            yield { type: "stop", reason: "end_turn" };
+            return;
+          }
+          if (
+            streamCalls === (blankAfterTool ? 1 : 2) ||
+            (blankAfterTool && streamCalls === 3)
+          ) {
+            yield {
+              type: "assistant-content",
+              parts: [
+                {
+                  type: "tool-call" as const,
+                  id: streamCalls === 1 ? "lookup-1" : "query-1",
+                  name: streamCalls === 1 ? "lookup" : "query-data",
+                  input: { sql: "select count(*)" },
+                },
+              ],
+            };
+            yield { type: "stop", reason: "tool_use" };
+            return;
+          }
+          yield { type: "text-delta", text: "The real count is 3." };
           yield {
             type: "assistant-content",
-            parts: [
-              { type: "text" as const, text: "Looks up and to the right." },
-            ],
+            parts: [{ type: "text" as const, text: "The real count is 3." }],
           };
           yield { type: "stop", reason: "end_turn" };
-          return;
-        }
-        if (streamCalls === 2) {
-          yield {
-            type: "assistant-content",
-            parts: [
-              {
-                type: "tool-call" as const,
-                id: "query-1",
-                name: "query-data",
-                input: { sql: "select count(*)" },
-              },
-            ],
-          };
-          yield { type: "stop", reason: "tool_use" };
-          return;
-        }
-        yield { type: "text-delta", text: "The real count is 3." };
-        yield {
-          type: "assistant-content",
-          parts: [{ type: "text" as const, text: "The real count is 3." }],
-        };
-        yield { type: "stop", reason: "end_turn" };
-      },
-    };
-    const events: any[] = [];
-    const guard = vi.fn((ctx: AgentLoopFinalResponseGuardContext) => {
-      const hasQuery = ctx.toolResults.some((r) => r.name === "query-data");
-      return hasQuery
-        ? null
-        : "This answer needs a real data-source query before it can be final.";
-    });
-
-    await runAgentLoop({
-      engine,
-      model: "test-model",
-      systemPrompt: "system",
-      tools: [],
-      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
-      actions: {
-        "query-data": {
-          ...actionEntry({ readOnly: true }),
-          run: async () => ({ rows: [{ count: 3 }] }),
         },
-      },
-      send: (event) => events.push(event),
-      signal: new AbortController().signal,
-      finalResponseGuard: guard,
-    });
+      };
+      const events: AgentChatEvent[] = [];
+      const guard = vi.fn((ctx: AgentLoopFinalResponseGuardContext) => {
+        const hasQuery = ctx.toolResults.some((r) => r.name === "query-data");
+        return hasQuery
+          ? null
+          : "This answer needs a real data-source query before it can be final.";
+      });
 
-    expect(streamCalls).toBe(3);
-    expect(guard).toHaveBeenCalledTimes(2);
-    expect(guard.mock.calls.map(([ctx]) => ctx.executionMode)).toEqual([
-      "act",
-      "act",
-    ]);
-    expect(guard.mock.calls[1]?.[0].toolCalls).toContainEqual({
-      toolCallId: "query-1",
-      name: "query-data",
-      input: { sql: "select count(*)" },
-    });
-    expect(guard.mock.calls[1]?.[0].toolResults).toContainEqual(
-      expect.objectContaining({
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {
+          lookup: {
+            ...actionEntry({ readOnly: true }),
+            run: async () => ({ id: "data-source" }),
+          },
+          "query-data": {
+            ...actionEntry({ readOnly: true }),
+            run: async () => ({ rows: [{ count: 3 }] }),
+          },
+        },
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        finalResponseGuard: guard,
+      });
+
+      expect(streamCalls).toBe(blankAfterTool ? 4 : 3);
+      expect(guard).toHaveBeenCalledTimes(2);
+      expect(guard.mock.calls.map(([ctx]) => ctx.executionMode)).toEqual([
+        "act",
+        "act",
+      ]);
+      expect(guard.mock.calls[1]?.[0].toolCalls).toContainEqual({
         toolCallId: "query-1",
         name: "query-data",
-        isError: false,
-      }),
-    );
-    expect(visibleEvents(events).slice(0, 2)).toEqual([
-      {
+        input: { sql: "select count(*)" },
+      });
+      expect(guard.mock.calls[1]?.[0].toolResults).toContainEqual(
+        expect.objectContaining({
+          toolCallId: "query-1",
+          name: "query-data",
+          isError: false,
+        }),
+      );
+      const initialText = blankAfterTool
+        ? []
+        : [{ type: "text", text: "Looks up and to the right." }];
+      expect(
+        visibleEvents(events)
+          .filter((event) => event.type === "text" || event.type === "clear")
+          .slice(0, initialText.length + 1),
+      ).toEqual([...initialText, { type: "clear" }]);
+      expect(events).toContainEqual({
+        type: "tool_start",
+        id: "query-1",
+        tool: "query-data",
+        input: { sql: "select count(*)" },
+      });
+      expect(events).toContainEqual({
         type: "text",
-        text: "Looks up and to the right.",
-      },
+        text: "The real count is 3.",
+      });
+      expect(events.at(-1)).toEqual({ type: "done" });
+      expect(JSON.stringify(seenMessages[blankAfterTool ? 2 : 1])).toContain(
+        "This answer needs a real data-source query",
+      );
+      expect(JSON.stringify(seenMessages[blankAfterTool ? 2 : 1])).toContain(
+        AGENT_INTERNAL_GUARD_PROMPT,
+      );
+    },
+  );
+
+  it("tells the user why a withdrawn draft is being rechecked", async () => {
+    const eventsAfterClear = async (
+      guardResult: AgentLoopFinalResponseGuardResult,
+    ) => {
+      let streamCalls = 0;
+      const events: AgentChatEvent[] = [];
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          streamCalls += 1;
+          const text = `Draft ${streamCalls}.`;
+          yield { type: "text-delta", text };
+          yield {
+            type: "assistant-content",
+            parts: [{ type: "text", text }],
+          };
+          yield { type: "stop", reason: "end_turn" };
+        },
+      };
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {},
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        finalResponseGuard: (ctx) =>
+          ctx.retryCount === 0 ? guardResult : null,
+      });
+      const visible = visibleEvents(events);
+      const clearAt = visible.findIndex((event) => event.type === "clear");
+      return visible.slice(clearAt, clearAt + 2);
+    };
+
+    expect(
+      await eventsAfterClear({
+        retryMessage: "Run the query first.",
+        retryNotice: "Checking the figures against the data.",
+      }),
+    ).toEqual([
       { type: "clear" },
+      { type: "activity", label: "Checking the figures against the data." },
     ]);
-    expect(events).toContainEqual({
-      type: "tool_start",
-      id: "query-1",
-      tool: "query-data",
-      input: { sql: "select count(*)" },
-    });
-    expect(events).toContainEqual({
-      type: "text",
-      text: "The real count is 3.",
-    });
-    expect(events.at(-1)).toEqual({ type: "done" });
-    expect(JSON.stringify(seenMessages[1])).toContain(
-      "This answer needs a real data-source query",
-    );
-    expect(JSON.stringify(seenMessages[1])).toContain(
-      AGENT_INTERNAL_GUARD_PROMPT,
-    );
+    expect(await eventsAfterClear("Run the query first.")).toEqual([
+      { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
+    ]);
   });
 
   it("lets a final-response guard clear all streamed text on retry and exhaustion", async () => {
@@ -24147,6 +24337,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "unclear" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "grounded" },
       { type: "done" },
     ]);
@@ -24244,6 +24435,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "fake answer" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "still fake" },
       { type: "clear" },
       {
@@ -27054,16 +27246,24 @@ describe("runAgentLoop", () => {
       type: "text",
       text: "Waiting for your approval to run send-email.",
     });
-    const waitingTextIndex = events.findIndex(
+    const waitingIndex = events.findIndex(
       (event) =>
         event.type === "text" &&
         event.text === "Waiting for your approval to run send-email.",
     );
+    const toolStartIndex = events.findIndex(
+      (event) => event.type === "tool_start",
+    );
+    const approvalIndex = events.findIndex(
+      (event) => event.type === "approval_required",
+    );
     const approvalResultIndex = events.findIndex(
       (event) => event.type === "tool_done" && event.approvalPause === true,
     );
-    expect(waitingTextIndex).toBeGreaterThanOrEqual(0);
-    expect(waitingTextIndex).toBeLessThan(approvalResultIndex);
+    expect(waitingIndex).toBeGreaterThanOrEqual(0);
+    expect(waitingIndex).toBeLessThan(toolStartIndex);
+    expect(waitingIndex).toBeLessThan(approvalIndex);
+    expect(waitingIndex).toBeLessThan(approvalResultIndex);
     expect(
       events.filter(
         (event) =>
@@ -27280,6 +27480,268 @@ describe("runAgentLoop", () => {
           "after an earlier action stopped or paused this turn",
         ),
       }),
+    );
+  });
+
+  it("sends the waiting copy once when the same tool pauses twice in one batch", async () => {
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "first" },
+            },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-2",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const writeNote = vi.fn(async () => "noted");
+    const events: AgentChatEvent[] = [];
+    const messages = [
+      {
+        role: "user" as const,
+        content: [{ type: "text" as const, text: "go" }],
+      },
+    ];
+    let releaseFirstNote = () => {};
+    const firstNoteDelivered = new Promise<void>((resolve) => {
+      releaseFirstNote = resolve;
+    });
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages,
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false, parallelSafe: true }),
+          run: writeNote,
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => {
+        events.push(event);
+        if (event.type === "tool_done" && event.id === "approval-call-2") {
+          releaseFirstNote();
+        }
+        return event.type === "text" &&
+          events.filter((sent) => sent.type === "text").length === 1
+          ? firstNoteDelivered
+          : undefined;
+      },
+      signal: new AbortController().signal,
+    });
+
+    expect(writeNote).not.toHaveBeenCalled();
+    expect(
+      events.filter((event) => event.type === "approval_required"),
+    ).toHaveLength(2);
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text),
+    ).toEqual(["Waiting for your approval to run write-note."]);
+  });
+
+  it("starts the waiting copy on a new paragraph after text streamed before the paused call", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield { type: "text-delta", text: reply };
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const writeNote = vi.fn(async () => "noted");
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: writeNote,
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(writeNote).not.toHaveBeenCalled();
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("starts the waiting copy on a new paragraph after unstreamed text the turn already showed", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: vi.fn(async () => "noted"),
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      hasVisibleTurnText: () => turnHasVisibleText(events),
+      signal: new AbortController().signal,
+    });
+
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("shows the message of an action stop that asks for approval itself", async () => {
+    const message =
+      "The finance team has to approve this refund before it is issued.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "refund-1",
+              name: "issue-refund",
+              input: {},
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+    const outcomes: AgentLoopOutcome[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "issue-refund": {
+          ...actionEntry({}),
+          run: vi.fn(async () => {
+            throw new AgentActionStopError(message, {
+              errorCode: "needs-approval",
+            });
+          }),
+        },
+      },
+      send: (event) => events.push(event),
+      onOutcome: (outcome) => outcomes.push(outcome),
+      signal: new AbortController().signal,
+    });
+
+    expect(events).toContainEqual({ type: "text", text: message });
+    expect(outcomes).toContainEqual(
+      expect.objectContaining({ state: "input_required", message }),
     );
   });
 
@@ -27958,7 +28420,7 @@ describe("runAgentLoop model fallback", () => {
 
     await runAgentLoop({
       engine,
-      model: "claude-fable-5",
+      model: "claude-haiku-4-5-20251001",
       systemPrompt: "system",
       tools: [],
       messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
@@ -27967,7 +28429,7 @@ describe("runAgentLoop model fallback", () => {
       signal: new AbortController().signal,
     });
 
-    expect(modelsUsed).toEqual([BUILDER_MODEL_CONFIG.defaultModel]);
+    expect(modelsUsed).toEqual(["claude-haiku-5-5"]);
   });
 
   it("uses the rate-limit retry budget before switching to the fallback model", async () => {
@@ -28261,7 +28723,9 @@ describe("runAgentLoop model fallback", () => {
 });
 
 describe("runAgentLoop endsTurn", () => {
-  const yieldEngine = (): {
+  const yieldEngine = (
+    options = "[]",
+  ): {
     engine: AgentEngine;
     streamCalls: () => number;
   } => {
@@ -28288,13 +28752,13 @@ describe("runAgentLoop endsTurn", () => {
                 type: "tool-call" as const,
                 id: "ask-1",
                 name: "ask-question",
-                input: { question: "Which range?", options: "[]" },
+                input: { question: "Which range?", options },
               },
               {
                 type: "tool-call" as const,
                 id: "ask-2",
                 name: "ask-question",
-                input: { question: "Which grain?", options: "[]" },
+                input: { question: "Which grain?", options },
               },
             ],
           };
@@ -28428,7 +28892,7 @@ describe("runAgentLoop endsTurn", () => {
   });
 
   it("keeps the turn running when the endsTurn action fails", async () => {
-    const { engine, streamCalls } = yieldEngine();
+    const { engine, streamCalls } = yieldEngine("{}");
     const ask = createUrlTools()["ask-question"]!;
     const events: AgentChatEvent[] = [];
     const outcomes: AgentLoopOutcome[] = [];
@@ -28454,7 +28918,7 @@ describe("runAgentLoop endsTurn", () => {
         (event) =>
           event.isError &&
           !event.outcomeUnknown &&
-          event.result.includes("non-empty JSON array"),
+          event.result.includes("'options' must be a JSON array"),
       ),
     ).toBe(true);
     expect(streamCalls()).toBe(2);

@@ -68,6 +68,7 @@ const TooltipTrigger = React.forwardRef<
       onFocus?.(event);
       const focused = event.target;
       if (
+        event.defaultPrevented ||
         !event.currentTarget.contains(focused) ||
         !focused.matches(":focus-visible")
       ) {
@@ -101,10 +102,13 @@ export interface TooltipPopupProps
   container?: BaseTooltip.Portal.Props["container"];
   /** Keeps the popup mounted while closed. */
   keepMounted?: BaseTooltip.Portal.Props["keepMounted"];
+  /** Hides the popup when its trigger is clipped. */
+  hideWhenDetached?: boolean;
 }
 
 /**
- * The tooltip's label, portaled and positioned above its trigger.
+ * The tooltip's label, portaled and positioned above its trigger, with an arrow
+ * pointing at it.
  *
  * @import import { TooltipPopup } from "@agent-native/toolkit/ui/base-ui/tooltip";
  */
@@ -113,9 +117,10 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
     {
       container,
       keepMounted,
+      hideWhenDetached = true,
       side = "top",
       align,
-      sideOffset = 6,
+      sideOffset = 10,
       alignOffset,
       collisionPadding,
       collisionAvoidance,
@@ -134,6 +139,7 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
     <TooltipPortal container={container} keepMounted={keepMounted}>
       <BaseTooltip.Positioner
         className="tooltip-positioner"
+        data-hide-when-detached={hideWhenDetached ? "" : undefined}
         side={side}
         align={align}
         sideOffset={sideOffset}
@@ -149,6 +155,7 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
       >
         <BaseTooltip.Popup
           ref={ref}
+          role="tooltip"
           data-agent-native-tooltip="true"
           className={partClassName("tooltip-popup", className)}
           {...props}
@@ -156,6 +163,7 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
           {typeof children === "string"
             ? normalizeTooltipText(children)
             : children}
+          <BaseTooltip.Arrow className="tooltip-arrow" />
         </BaseTooltip.Popup>
       </BaseTooltip.Positioner>
     </TooltipPortal>

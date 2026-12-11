@@ -41,11 +41,6 @@ export function buildAuthoritativeTweakSelections(
         ? persistedSelections[tweak.id]
         : tweak.defaultValue;
   }
-  for (const [key, value] of Object.entries(persistedSelections)) {
-    if (/^--[-_a-zA-Z0-9]+$/.test(key)) {
-      selections[key] = value;
-    }
-  }
   return selections;
 }
 

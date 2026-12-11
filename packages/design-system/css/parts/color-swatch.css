@@ -15,6 +15,10 @@
       )
       0 0 / var(--space-2) var(--space-2);
   }
+  .color-swatch[data-size="sm"],
+  .input-slot .color-swatch {
+    border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
+  }
   .color-swatch[data-size="sm"] {
     inline-size: var(--control-height-1);
     block-size: var(--control-height-1);
@@ -25,6 +29,13 @@
     inset: 0;
     border-radius: inherit;
     box-shadow: inset 0 0 0 1px var(--gray-a6);
+  }
+  .color-swatch[data-unresolved] .color-swatch-paint {
+    background: repeating-linear-gradient(
+      135deg,
+      transparent 0 3px,
+      var(--gray-a9) 3px 4px
+    );
   }
   @media (forced-colors: active) {
     .color-swatch {

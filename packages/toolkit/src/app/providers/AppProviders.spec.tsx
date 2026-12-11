@@ -1274,6 +1274,177 @@ describe("AppProviders session gate", () => {
     expect(window.localStorage.getItem("theme")).toBe("system");
   });
 
+  it("accepts same-window webview theme updates and rejects untrusted origins or foreign sources", async () => {
+    useSessionMock.mockReturnValue(SIGNED_OUT_SESSION);
+    const foreign = {} as Window;
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: window,
+    });
+    window.localStorage.setItem("theme", "light");
+    document.documentElement.classList.remove("dark", "light");
+    document.documentElement.classList.add("light");
+    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.style.colorScheme = "light";
+
+    renderProviders({ isPublicPath: true, children: <SavedThemeChoice /> });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native-theme-update",
+            theme: "dark",
+            isDark: true,
+          },
+          source: window,
+          origin: "https://evil.example.com",
+        }),
+      );
+      await Promise.resolve();
+    });
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native-theme-update",
+            theme: "dark",
+            isDark: true,
+          },
+          source: foreign,
+          origin: window.location.origin,
+        }),
+      );
+      await Promise.resolve();
+    });
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native-theme-update",
+            theme: "dark",
+            isDark: true,
+          },
+          source: window,
+          origin: window.location.origin,
+        }),
+      );
+      await Promise.resolve();
+    });
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.classList.contains("light")).toBe(false);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(document.documentElement.style.colorScheme).toBe("dark");
+    expect(window.localStorage.getItem("theme")).toBe("light");
+    expect(container.querySelector("button")?.textContent).toBe("light");
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native-theme-update",
+            theme: "light",
+            isDark: false,
+          },
+          source: window,
+          origin: window.location.origin,
+        }),
+      );
+      await Promise.resolve();
+    });
+    expect(document.documentElement.classList.contains("light")).toBe(true);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(window.localStorage.getItem("theme")).toBe("light");
+  });
+
+  it("accepts same-window webview theme updates on opaque origins", async () => {
+    useSessionMock.mockReturnValue(SIGNED_OUT_SESSION);
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: window,
+    });
+    (window.location as { origin: string }).origin = "null";
+    window.localStorage.setItem("theme", "light");
+    document.documentElement.classList.remove("dark", "light");
+    document.documentElement.classList.add("light");
+
+    renderProviders({ isPublicPath: true });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native-theme-update",
+            theme: "dark",
+            isDark: true,
+          },
+          source: window,
+          origin: "null",
+        }),
+      );
+      await Promise.resolve();
+    });
+
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(window.localStorage.getItem("theme")).toBe("light");
+  });
+
+  it("honors ?colorScheme=dark on mount without flashing or overwriting stored light theme", async () => {
+    useSessionMock.mockReturnValue(SIGNED_IN_SESSION);
+    (window.location as { search: string }).search =
+      "?embedded=1&inline=1&inlineCard=1&colorScheme=dark";
+    window.localStorage.setItem("crm:theme", "light");
+    document.documentElement.classList.remove("light");
+    document.documentElement.classList.add("dark");
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+
+    const addedClasses: string[] = [];
+    const originalAdd = document.documentElement.classList.add.bind(
+      document.documentElement.classList,
+    );
+    const addSpy = vi
+      .spyOn(document.documentElement.classList, "add")
+      .mockImplementation((...tokens) => {
+        addedClasses.push(...tokens);
+        return originalAdd(...tokens);
+      });
+
+    try {
+      await act(async () => {
+        root.render(
+          <AppProviders
+            queryClient={new QueryClient()}
+            i18n={false}
+            sessionBypass
+            themeStorageKey="crm:theme"
+            disableWebMcp
+            enableThemeFamily={false}
+          >
+            <ThemeChoice />
+            <SavedThemeChoice />
+          </AppProviders>,
+        );
+      });
+
+      const buttons = container.querySelectorAll("button");
+      expect(addedClasses).not.toContain("light");
+      expect(document.documentElement.classList.contains("dark")).toBe(true);
+      expect(document.documentElement.classList.contains("light")).toBe(false);
+      expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+      expect(document.documentElement.style.colorScheme).toBe("dark");
+      expect(buttons[0]?.textContent).toBe("dark");
+      expect(buttons[1]?.textContent).toBe("light");
+      expect(window.localStorage.getItem("crm:theme")).toBe("light");
+    } finally {
+      addSpy.mockRestore();
+    }
+  });
+
   it("repairs structured route titles before they reach the browser tab", async () => {
     useSessionMock.mockReturnValue(SIGNED_OUT_SESSION);
     document.title = "Manage agent";

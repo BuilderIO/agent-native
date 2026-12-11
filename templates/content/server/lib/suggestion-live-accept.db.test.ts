@@ -108,6 +108,7 @@ let createSuggestion: typeof import("@agent-native/core/review/suggestions/actio
 let createProposal: typeof import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal").default;
 let decideSuggestion: typeof import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion").default;
 let decideProposal: typeof import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal").default;
+let reopenSuggestion: typeof import("@agent-native/core/review/suggestions/actions/reopen-resource-suggestion").default;
 const previousSyncEventsEnabled =
   process.env.AGENT_NATIVE_SYNC_EVENTS_ENABLE_IN_TESTS;
 
@@ -148,6 +149,9 @@ beforeAll(async () => {
   ).default;
   decideProposal = (
     await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal")
+  ).default;
+  reopenSuggestion = (
+    await import("@agent-native/core/review/suggestions/actions/reopen-resource-suggestion")
   ).default;
   const plugin = (await import("../plugins/db.js")).default;
   await plugin(undefined as never);
@@ -299,6 +303,31 @@ function decide(
   );
 }
 
+function reopen(suggestion: ResourceSuggestion, idempotencyKey?: string) {
+  return reopenSuggestion.run(
+    {
+      id: suggestion.id,
+      idempotencyKey: idempotencyKey ?? `reopen-${suggestion.id}`,
+    },
+    ctx,
+  );
+}
+
+async function editSince(documentId: string, find: string, replace: string) {
+  sequence += 1;
+  await editDocumentAction.run(
+    {
+      id: documentId,
+      baseRevision: (await getDocumentAction.run({ id: documentId }, ctx))
+        .revision,
+      idempotencyKey: `edit-since-${sequence}`,
+      find,
+      replace,
+    },
+    ctx,
+  );
+}
+
 function ownerIt(name: string, run: () => Promise<void>) {
   it(name, () => runWithRequestContext({ userEmail: ownerEmail }, run));
 }
@@ -363,12 +392,13 @@ async function proposeSplitEdit(
 /** Accepts every piece of an agent's edit in one decision. */
 async function acceptWhole(
   proposed: Awaited<ReturnType<typeof proposeSplitEdit>>,
+  idempotencyKey = `decide-${proposed.proposal.id}`,
 ) {
   await decideProposal.run(
     {
       proposalId: proposed.proposal.id,
       decision: "accepted",
-      idempotencyKey: `decide-${proposed.proposal.id}`,
+      idempotencyKey,
       members: proposed.suggestions.map((suggestion) => ({
         id: suggestion.id,
         observedRevision: suggestion.revision,
@@ -1044,6 +1074,10 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
       };
       await getDb().insert(schema.documentComments).values(comment);
       const { commentThreadDigest } = await import("./comment-ai.js");
+      const { copyDocumentComments } =
+        await import("./document-comment-mirror.js");
+      const { commentCopyDifferences } =
+        await import("./document-comment-mirror.test-fixture.js");
       const requestId = `ai-request-${documentId}`;
       await getDb()
         .insert(schema.commentAiRequests)
@@ -1068,6 +1102,7 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         commentAiRequestId: requestId,
         sourceThreadId: comment.threadId,
       });
+      await copyDocumentComments(documentId);
       await decide(suggestion, "accepted");
 
       const after = commentAnchorText((await stored(documentId)).content);
@@ -1077,6 +1112,7 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         .where(eq(schema.documentComments.id, comment.id));
       expect(anchored!.quotedText).toBe("opens");
       expect(anchored!.anchorStartOffset).toBe(after.indexOf("opens"));
+      expect(await commentCopyDifferences(documentId)).toEqual([]);
     },
   );
 });
@@ -1186,4 +1222,111 @@ describe("accepting a suggestion on a Page its legacy writer still writes", () =
     expect((await stored(documentId)).content).toBe(expected);
     expect(await browsersBody(documentId)).toBe(expected);
   });
+});
+
+describe("undoing an accepted suggestion", () => {
+  for (const writer of ["live copy", "legacy writer"] as const) {
+    const pageFor = (markdown: string) =>
+      writer === "live copy" ? seedPage(markdown) : insertPage(markdown);
+
+    ownerIt(
+      `puts its words back through the ${writer}, keeps a later edit, and can accept it again`,
+      async () => {
+        const documentId = await pageFor(page);
+        const suggestion = await suggest(documentId, "sets the scene", "opens");
+        await decide(suggestion, "accepted");
+        await editSince(documentId, "A closing paragraph", "A final paragraph");
+
+        const reopened = (await reopen(suggestion)).suggestion;
+        expect(reopened).toMatchObject({
+          status: "pending",
+          revision: suggestion.revision + 1,
+        });
+        const restored = canonicalizeNfm(
+          page.replace("A closing paragraph", "A final paragraph"),
+        );
+        expect((await stored(documentId)).content).toBe(restored);
+        const browsers = await browsersBody(documentId);
+        expect(browsers).toContain("sets the scene");
+        expect(browsers).not.toContain("opens");
+
+        const revision = (await stored(documentId)).bodyRevision;
+        expect((await reopen(suggestion)).suggestion.status).toBe("pending");
+        expect((await stored(documentId)).bodyRevision).toBe(revision);
+
+        await expect(decide(suggestion, "accepted")).rejects.toMatchObject({
+          errorCode: "suggestion_conflict",
+        });
+        expect(
+          (
+            await decide(reopened, "accepted", {
+              idempotencyKey: `accept-again-${suggestion.id}`,
+            })
+          ).suggestion.status,
+        ).toBe("accepted");
+        expect((await stored(documentId)).content).toBe(
+          canonicalizeNfm(
+            page
+              .replace("sets the scene", "opens")
+              .replace("A closing paragraph", "A final paragraph"),
+          ),
+        );
+        expect(
+          (await reopen(suggestion, `reopen-again-${suggestion.id}`)).suggestion
+            .status,
+        ).toBe("pending");
+        expect((await stored(documentId)).content).toBe(restored);
+      },
+    );
+
+    ownerIt(
+      `keeps it accepted through the ${writer} when its words were edited since`,
+      async () => {
+        const documentId = await pageFor(page);
+        const suggestion = await suggest(documentId, "sets the scene", "opens");
+        await decide(suggestion, "accepted");
+        await editSince(documentId, "opens", "begins");
+        const edited = await stored(documentId);
+
+        await expect(reopen(suggestion)).rejects.toMatchObject({
+          errorCode: "suggestion_stale",
+        });
+        expect(await stored(documentId)).toMatchObject({
+          content: edited.content,
+          bodyRevision: edited.bodyRevision,
+        });
+        const { getSuggestion } = await import("@agent-native/core/review");
+        expect((await getSuggestion(suggestion.id))?.status).toBe("accepted");
+      },
+    );
+
+    ownerIt(
+      `undoes an agent's edit piece by piece, last first, through the ${writer}, and accepts it whole again`,
+      async () => {
+        const documentId = await pageFor(listPage);
+        const original = (await stored(documentId)).content;
+        const proposed = await proposeSplitEdit(documentId, listEdits[0]);
+        await acceptWhole(proposed);
+        const accepted = (await stored(documentId)).content;
+        expect(accepted).not.toBe(original);
+
+        const reopened: ResourceSuggestion[] = [];
+        for (const piece of [...proposed.suggestions].reverse()) {
+          const { suggestion } = await reopen(piece);
+          expect(suggestion).toMatchObject({
+            status: "pending",
+            revision: piece.revision + 1,
+          });
+          reopened.unshift(suggestion);
+        }
+        expect((await stored(documentId)).content).toBe(original);
+
+        await acceptWhole(
+          { ...proposed, suggestions: reopened },
+          `accept-again-${proposed.proposal.id}`,
+        );
+        expect((await stored(documentId)).content).toBe(accepted);
+      },
+    );
+  }
 });

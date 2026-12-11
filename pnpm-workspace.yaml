@@ -87,8 +87,9 @@ catalog:
   vite: 8.3.8
   vitest: ^5.1.2
   y-protocols: ^1.0.7
+  yaml: ^2.9.0
   yjs: ^13.6.33
-  zod: ^4.3.6
+  zod: ^4.6.7
 
 onlyBuiltDependencies:
   - "@swc/core"

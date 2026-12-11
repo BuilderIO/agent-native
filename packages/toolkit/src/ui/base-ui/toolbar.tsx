@@ -5,6 +5,7 @@ import {
 import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar";
 import * as React from "react";
 
+import { labelChildren } from "./button-label.js";
 import { glyphOnly } from "./glyph-only.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
@@ -64,7 +65,9 @@ const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonProps>(
       className={partClassName("toolbar-button", className)}
       data-icon-only={glyphOnly(props.children) ? "" : undefined}
       {...props}
-    />
+    >
+      {labelChildren(props.children)}
+    </BaseToolbar.Button>
   ),
 );
 ToolbarButton.displayName = "ToolbarButton";
@@ -83,7 +86,9 @@ const ToolbarLink = React.forwardRef<HTMLAnchorElement, ToolbarLinkProps>(
       className={partClassName("toolbar-link", className)}
       data-icon-only={glyphOnly(props.children) ? "" : undefined}
       {...props}
-    />
+    >
+      {labelChildren(props.children)}
+    </BaseToolbar.Link>
   ),
 );
 ToolbarLink.displayName = "ToolbarLink";

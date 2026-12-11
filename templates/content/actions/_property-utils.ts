@@ -43,6 +43,7 @@ import {
   isComputedPropertyType,
   isEmptyPropertyValue,
   isPrimaryBlocksField,
+  isSubItemsParentProperty,
   normalizePropertyValue,
   resolveBlocksFieldValue,
   normalizePropertyVisibility,
@@ -69,7 +70,11 @@ import {
   recordPropertyChangeIds,
   type StoredPropertyChangeIds,
 } from "./_property-generations.js";
-import { withRelationTargets } from "./_relation-values.js";
+import {
+  resolveSubItemTargets,
+  withBlockingValues,
+  withRelationTargets,
+} from "./_relation-values.js";
 
 type DocumentRow = InferSelectModel<typeof schema.documents>;
 type ContentDatabaseRow = InferSelectModel<typeof schema.contentDatabases>;
@@ -440,6 +445,7 @@ function defaultDatabaseView(
     tableColumnOrderIds: values.tableColumnOrderIds ?? [],
     collapsedGroupIds: values.collapsedGroupIds ?? [],
     hideEmptyGroups: values.hideEmptyGroups === true,
+    ...subItemViewFields(values),
     calculations: values.calculations ?? {},
     wrapCells: values.wrapCells === true,
     columnWrapOverrides: normalizeColumnWrapOverrides(
@@ -452,6 +458,20 @@ function defaultDatabaseView(
     openPagesIn: normalizeDatabaseOpenPagesIn(values.openPagesIn),
     formQuestions: normalizeDatabaseFormQuestions(values.formQuestions),
     ...contentDatabaseItemLayoutField(values.itemLayout),
+  };
+}
+
+function subItemViewFields(view: {
+  nestSubItems?: unknown;
+  collapsedSubItemIds?: string[] | undefined;
+}): Pick<ContentDatabaseView, "nestSubItems" | "collapsedSubItemIds"> {
+  return {
+    ...(typeof view.nestSubItems === "boolean"
+      ? { nestSubItems: view.nestSubItems }
+      : {}),
+    ...(view.collapsedSubItemIds
+      ? { collapsedSubItemIds: view.collapsedSubItemIds }
+      : {}),
   };
 }
 
@@ -505,6 +525,12 @@ function normalizeDatabaseView(value: unknown): ContentDatabaseView | null {
     tableColumnOrderIds: normalizeStringList(view.tableColumnOrderIds),
     collapsedGroupIds: normalizeStringList(view.collapsedGroupIds),
     hideEmptyGroups: view.hideEmptyGroups === true,
+    ...subItemViewFields({
+      nestSubItems: view.nestSubItems,
+      collapsedSubItemIds: Array.isArray(view.collapsedSubItemIds)
+        ? normalizeStringList(view.collapsedSubItemIds)
+        : undefined,
+    }),
     calculations: normalizeCalculations(view.calculations),
     wrapCells: view.wrapCells === true,
     columnWrapOverrides: normalizeColumnWrapOverrides(view.columnWrapOverrides),
@@ -737,6 +763,25 @@ export async function listPropertiesForAllDocumentDatabases(
   return properties;
 }
 
+function withFormulaValues(properties: DocumentProperty[]) {
+  const valuesByName = Object.fromEntries(
+    properties
+      .filter((property) => property.definition.type !== "formula")
+      .map((property) => [property.definition.name, property.value]),
+  );
+  return properties.map((property) =>
+    property.definition.type === "formula"
+      ? {
+          ...property,
+          value: evaluatePropertyFormula(
+            property.definition.options.formula,
+            valuesByName,
+          ),
+        }
+      : property,
+  );
+}
+
 export async function listPropertiesForDatabase(
   databaseId: string,
   valueDocument?: DocumentRow,
@@ -885,34 +930,35 @@ export async function listPropertiesForDatabase(
 
   if (!valueDocument) return properties;
 
-  const valuesByName = Object.fromEntries(
-    properties
-      .filter((property) => property.definition.type !== "formula")
-      .map((property) => [property.definition.name, property.value]),
-  );
-
-  const evaluatedProperties = properties.map((property) =>
-    property.definition.type === "formula"
-      ? {
-          ...property,
-          value: evaluatePropertyFormula(
-            property.definition.options.formula,
-            valuesByName,
-          ),
-        }
-      : property,
-  );
-
   if (!includeContainerDerivedValues) {
-    return evaluatedProperties.map((property) =>
+    return withFormulaValues(properties).map((property) =>
       property.definition.type === "rollup"
         ? { ...property, value: null }
         : property,
     );
   }
-  const [withRollups = []] = await withRollupValues([evaluatedProperties]);
+  const [withBlocking = []] = await withBlockingValues(db, [
+    { documentId: valueDocument.id, properties },
+  ]);
+  const [withRollups = []] = await withRollupValues([
+    withFormulaValues(withBlocking),
+  ]);
   const [withTargets = []] = await withRelationTargets(db, [withRollups]);
-  return withTargets;
+  return Promise.all(
+    withTargets.map(async (property) =>
+      isSubItemsParentProperty(property.definition) &&
+      property.definition.options.relation?.databaseId === databaseId
+        ? {
+            ...property,
+            subItems: await resolveSubItemTargets(db, {
+              databaseId,
+              propertyId: property.definition.id,
+              documentId: valueDocument.id,
+            }),
+          }
+        : property,
+    ),
+  );
 }
 
 export function serializePropertyDefinition(
@@ -1067,8 +1113,8 @@ export async function listPropertiesForDatabaseDocuments(
 
   // Parsed once and shared by every row: a select's options can be large.
   const propertyDefinitions = definitions.map(serializePropertyDefinition);
-  const propertyLists = valueDocuments.map((document) => {
-    const properties = definitions.map((definition, index) => {
+  const propertyLists = valueDocuments.map((document) =>
+    definitions.map((definition, index) => {
       const propertyDefinition = propertyDefinitions[index]!;
       const storedValue = valueByDocumentAndProperty.get(
         propertyValueKey(document.id, definition.id),
@@ -1089,6 +1135,12 @@ export async function listPropertiesForDatabaseDocuments(
                 ),
               })
             : parsePropertyValue(storedValue?.valueJson);
+      const blocksField =
+        blocksFieldIdentityById && isBlocksPropertyType(propertyDefinition.type)
+          ? blocksFieldIdentityById.get(
+              blocksFieldId(document.id, definition.id),
+            )
+          : undefined;
       return {
         definition: propertyDefinition,
         value,
@@ -1107,38 +1159,21 @@ export async function listPropertiesForDatabaseDocuments(
         )
           ? { sourceWriteback: true }
           : {}),
-        ...(blocksFieldIdentityById &&
-        isBlocksPropertyType(propertyDefinition.type)
-          ? {
-              blocksField: blocksFieldIdentityById.get(
-                blocksFieldId(document.id, definition.id),
-              ),
-            }
-          : {}),
+        ...(blocksField ? { blocksField } : {}),
       };
-    });
+    }),
+  );
 
-    const valuesByName = Object.fromEntries(
-      properties
-        .filter((property) => property.definition.type !== "formula")
-        .map((property) => [property.definition.name, property.value]),
-    );
-    return properties.map((property) =>
-      property.definition.type === "formula"
-        ? {
-            ...property,
-            value: evaluatePropertyFormula(
-              property.definition.options.formula,
-              valuesByName,
-            ),
-          }
-        : property,
-    );
-  });
-
+  const withBlocking = await withBlockingValues(
+    db,
+    valueDocuments.map((document, index) => ({
+      documentId: document.id,
+      properties: propertyLists[index] ?? [],
+    })),
+  );
   const withTargets = await withRelationTargets(
     db,
-    await withRollupValues(propertyLists),
+    await withRollupValues(withBlocking.map(withFormulaValues)),
   );
   valueDocuments.forEach((document, index) => {
     result.set(document.id, withTargets[index]!);

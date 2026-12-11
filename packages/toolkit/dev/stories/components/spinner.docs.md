@@ -5,7 +5,9 @@ An unlabeled spinner is decorative. Supply `label` when the spinner owns the ann
 ```tsx
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 
-<Spinner label="Saving changes" />;
+export function Example() {
+  return <Spinner label="Saving changes" />;
+}
 ```
 
 [Radix Themes · Spinner](https://www.radix-ui.com/themes/docs/components/spinner)

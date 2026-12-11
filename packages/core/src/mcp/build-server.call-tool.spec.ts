@@ -1,6 +1,7 @@
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
 import { isOutsideAgentCall } from "../action-caller.js";
 import type { ActionRunContext } from "../action.js";
@@ -411,9 +412,13 @@ describe("tool hints outside the directory catalog", () => {
       openWorldHint: true,
     };
     const all = {
-      "read-plan": action("read-plan", { readOnly: true }),
+      "read-plan": action("read-plan", {
+        readOnly: true,
+        link: () => ({ url: "/plans", label: "Open plans" }),
+      }),
       "edit-plan": action("edit-plan"),
       "send-plan": action("send-plan", { needsApproval: true }),
+      "save-plan": action("save-plan", { needsApproval: false }),
       "publish-plan": action("publish-plan", {
         publicAgent: { isConsequential: true },
       }),
@@ -425,30 +430,59 @@ describe("tool hints outside the directory catalog", () => {
         mcpAnnotationDefaults: defaults,
       }),
     };
-    const tools = await listed(
-      await clientFor(
-        config({ actions: all, productionActions: all }) as MCPConfig,
-        true,
-      ),
+    const client = await clientFor(
+      config({ actions: all, productionActions: all }),
+      true,
+    );
+    const { tools } = await client.request(
+      { method: "tools/list", params: {} },
+      z.object({
+        tools: z.array(
+          z.object({
+            name: z.string(),
+            annotations: z.record(z.string(), z.unknown()),
+          }),
+        ),
+      }),
     );
     const hints = (name: string) => {
-      const { title: _, ...rest } = { ...tools.get(name)?.annotations };
+      const { title: _, ...rest } = {
+        ...tools.find((tool) => tool.name === name)?.annotations,
+      };
       return rest;
     };
     expect(hints("read-plan")).toEqual({
       readOnlyHint: true,
       destructiveHint: false,
       openWorldHint: false,
+      "agent-native/declaresApproval": false,
+      "agent-native/producesOpenLink": true,
     });
     expect(hints("edit-plan")).toEqual({
       readOnlyHint: false,
       destructiveHint: false,
       openWorldHint: false,
+      "agent-native/declaresApproval": false,
     });
-    expect(hints("send-plan")).toMatchObject({ destructiveHint: true });
-    expect(hints("publish-plan")).toMatchObject({ destructiveHint: true });
-    expect(hints("own-hints")).toEqual(own);
-    expect(hints("default-hints")).toEqual(defaults);
+    expect(hints("send-plan")).toMatchObject({
+      destructiveHint: true,
+      "agent-native/declaresApproval": true,
+    });
+    expect(hints("save-plan")).toMatchObject({
+      "agent-native/declaresApproval": true,
+    });
+    expect(hints("publish-plan")).toMatchObject({
+      destructiveHint: true,
+      "agent-native/declaresApproval": false,
+    });
+    expect(hints("own-hints")).toEqual({
+      ...own,
+      "agent-native/declaresApproval": false,
+    });
+    expect(hints("default-hints")).toEqual({
+      ...defaults,
+      "agent-native/declaresApproval": false,
+    });
   });
 });
 

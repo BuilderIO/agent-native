@@ -320,7 +320,7 @@ createAgentChatPlugin({
 
 모든 Agent-Native 앱은 결국 사용자가 에이전트를 구성할 수 있는 공간이 필요합니다: 상시 지침 설정, 완료된 작업 검토, MCP 서버 연결, 자동화 관리, 접근 제어. 처음부터 해당 UI를 구축하는 것은 많은 작업이 필요합니다. Agent-Native는 열두 개의 탭에 걸쳐 이 모든 것을 처리하는 미리 구축된 전체 페이지 컴포넌트 `AgentTabsPage`를 제공합니다.
 
-퍼스트파티 템플릿은 이를 마운트하지 않습니다. Settings가 같은 범위(Agent › Model, Instructions, Memory, Skills, Files, Sub-agents와 앱의 Automations 및 MCP server 페이지)를 다루고, `/agent`는 Settings로 리디렉션되며, `AgentSidebar`의 `agentPageHref="/settings/agent"`는 Settings › Agent › Model을 엽니다. 앱에서 에이전트 화면 전체를 한 페이지에 보여 주려면 `AgentTabsPage`를 별도 경로에 마운트하세요.
+퍼스트파티 템플릿은 이를 마운트하지 않습니다. Settings가 같은 범위(Agent › Model, Approvals, Instructions, Memory, Skills, Files, Sub-agents와 앱의 Automations 및 MCP server 페이지)를 다루고, `/agent`는 Settings로 리디렉션되며, `AgentSidebar`의 `agentPageHref="/settings/agent"`는 Settings › Agent › Model을 엽니다. 앱에서 에이전트 화면 전체를 한 페이지에 보여 주려면 `AgentTabsPage`를 별도 경로에 마운트하세요.
 
 ```tsx filename="app/routes/agent.tsx"
 import { AgentTabsPage } from "@agent-native/toolkit/app/agent-page";

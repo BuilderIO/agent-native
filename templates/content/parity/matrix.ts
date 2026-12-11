@@ -531,7 +531,7 @@ export const parityMatrix: ParityRow[] = [
     id: "editor.analytics-charts",
     surface: "editor",
     label:
-      "Turn a pasted Analytics panel link into a chart that keeps the panel's numbers, refresh it, and see when its panel changed",
+      "Turn a pasted Analytics panel link into a chart that keeps the panel's numbers, refresh it (on its own, when an editor opens the page), and see when its panel changed",
     uiEntrypoints: [
       "app/components/editor/analytics-chart/analytics-chart-paste.ts",
       "app/components/editor/analytics-chart/AnalyticsChartBlock.tsx",
@@ -929,6 +929,30 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "header.page-full-width",
+    surface: "header",
+    label: "Turn a page's Full width layout on or off",
+    uiEntrypoints: [
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/use-page-full-width.ts",
+    ],
+    durableEffect:
+      "The setting is stored on the page, so everyone who opens it sees the same layout. On, the page's text and tables use the page's whole width; off, its text keeps the reading width.",
+    uiImplementation:
+      "The page's ••• menu has a Full width switch that calls the set-document-full-width Action and redraws the open page at once.",
+    status: "action-backed",
+    actions: ["set-document-full-width"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/set-document-full-width.db.test.ts",
+      "app/components/editor/DocumentToolbar.full-width.ui.test.tsx",
+    ],
+  },
+  {
     id: "header.import-markdown-files",
     surface: "header",
     label: "Import Markdown files as pages and undo the import",
@@ -938,11 +962,11 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/ContentImportDialog.tsx",
     ],
     durableEffect:
-      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash.",
+      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash. Each page records the file name and aliases it answers to in [[wiki links]], and greyed links elsewhere in the space connect to it when it arrives; set-page-names records those names on a page already in Content.",
     uiImplementation:
       "The page menu and a dropped .md file open one dialog that previews with dryRun, applies, and offers Undo through the import actions.",
     status: "action-backed",
-    actions: ["import-content", "undo-content-import"],
+    actions: ["import-content", "undo-content-import", "set-page-names"],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P1",
@@ -1436,15 +1460,49 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "database.rules",
+    surface: "database",
+    label:
+      "Add, change, turn off, and delete collection rules that set a column when a row is added or a column changes, and read their runs",
+    uiEntrypoints: [
+      "app/components/editor/database/ContentRulesDialog.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+    ],
+    durableEffect:
+      "content_rules stores each rule's trigger, condition, and the column it sets. A write that adds a row or changes a watched column records a content_rule_runs row in the same transaction; a worker runs it right after commit, and the recurring sweep retries it on the webhook schedule. The rule's change is a keyed row update made as the rule's owner, so a retry after a crash finds the receipt and changes nothing, and a rule's own change records no runs.",
+    uiImplementation:
+      "The collection page's menu opens Rules, behind the Rules Lab. Its Rules tab adds, edits, turns off, and deletes rules with the app's own selects, and its Runs tab lists each run with its row, who started it, and done, skipped, waiting, or failed; all of it goes through the same Actions the agent calls.",
+    status: "action-backed",
+    actions: [
+      "create-content-rule",
+      "delete-content-rule",
+      "list-content-rule-runs",
+      "list-content-rules",
+      "update-content-rule",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "server/lib/content-rules.db.test.ts",
+      "app/components/editor/database/ContentRulesDialog.ui.test.tsx",
+    ],
+  },
+  {
     id: "database.change-webhooks",
     surface: "database",
     label:
-      "Register, list, and remove webhooks that send a signed event when a property changes or a comment is created or resolved",
-    uiEntrypoints: [],
+      "Register, list, and remove webhooks that send a signed event when a row is added, a connected source syncs changed rows, a property changes, or a comment is created or resolved",
+    uiEntrypoints: [
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database/DatabaseWebhooksPanel.tsx",
+    ],
     durableEffect:
-      "content_webhooks stores the URL, scope, event filter, and a reference to the signing secret in app secrets; each change writes content_webhook_deliveries rows in the same transaction, which are sent right after commit and retried by the recurring sweep with the same event ID. Only edits to a value send property.changed: deleting a property, a type change that clears values, deleting rows or pages, imports, source syncs, and row migrations send no events.",
+      "content_webhooks stores the URL, scope, event filter, and a reference to the signing secret in app secrets; a property, comment or row event writes content_webhook_deliveries rows in the same transaction as its change, and they are sent right after commit and retried by the recurring sweep with the same event ID. Adding a row in the app, by an agent, through a form, as a duplicate or by a source sync queues row.created in the transaction that writes it. A GitHub sync that changes rows, or a Builder refresh that adds rows, queues one source.synced after it commits, best effort, not in that transaction; a source's first import, including a Builder model's first read over several steps, sends only source.synced, and switching a Builder source to add rows sends neither. Only edits to a value send property.changed: deleting a property, a type change that clears values, deleting rows or pages, imports, a source sync's edits to existing rows, and row migrations send no property.changed.",
     uiImplementation:
-      "No UI yet: agents and MCP clients manage webhooks through the actions; a settings panel would call the same actions.",
+      "Collection settings' Webhooks page lists a collection's webhooks with their recent deliveries, adds one and shows its signing secret once, and removes one, through the same actions agents and MCP clients call. Only collection admins see it.",
     status: "action-backed",
     actions: [
       "create-content-webhook",
@@ -1458,6 +1516,10 @@ export const parityMatrix: ParityRow[] = [
     followUpPR: null,
     coverageRefs: [
       "actions/content-webhooks.db.test.ts",
+      "actions/content-row-webhooks.db.test.ts",
+      "actions/content-row-created-webhook-paths.test.ts",
+      "actions/github-source.db.test.ts",
+      "app/components/editor/database/DatabaseWebhooksPanel.ui.test.tsx",
       "server/lib/content-webhook-signature.test.ts",
     ],
   },
@@ -1984,15 +2046,16 @@ export const parityMatrix: ParityRow[] = [
   {
     id: "versions.history-and-restore",
     surface: "versions",
-    label: "Open version history and restore a previous document version",
+    label:
+      "Open version history, name versions, compare one with the current page, and restore a previous document version",
     uiEntrypoints: [
       "app/components/editor/VersionHistoryPanel.tsx",
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
+      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
-      "Version panel reads and restores through document version actions.",
+      "Version panel reads, names, compares, and restores through document version actions.",
     status: "action-backed",
     actions: [
       "list-document-versions",
@@ -2000,6 +2063,8 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
       "get-document-history-change",
+      "name-document-version",
+      "compare-document-versions",
       "restore-document-version",
       "undo-document-change",
     ],

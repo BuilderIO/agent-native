@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 import { expect, it } from "vitest";
 
-import { gradientToCss, type GradientValue } from "./GradientEditor";
+import { gradientToCss, type GradientValue } from "./gradient-css";
 
 it("gradient fill opacity matches whole-gradient compositing without shifting colors", async () => {
   const browser = await chromium.launch();

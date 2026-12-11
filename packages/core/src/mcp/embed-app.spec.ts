@@ -14,13 +14,35 @@ import {
   MCP_APP_PANE_FILL_MAX_HEIGHT,
   mcpAppHostFillsContainer,
 } from "../shared/mcp-app-display.js";
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "../shared/mcp-app-widget-embed-source.js";
 import {
   embedTokenStorageKey,
   mcpChatBridgeStorageKey,
-  resolveMcpAppEmbedBasePath,
 } from "../shared/mcp-app-widget-embed.js";
 import { embedApp, MCP_APP_REQUEST_ORIGIN_CSP_SOURCE } from "./embed-app.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
+
+// The stable resolver literal has its own indentation, so swap it for a short
+// stub before the specs slice function bodies out of the HTML by indentation.
+function withStubResolver(html: string): string {
+  const resolverSource = `var resolveMcpAppEmbedBasePath = ${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE};`;
+  expect(html).toContain(resolverSource);
+  return html.replace(
+    resolverSource,
+    () => `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
+      var pathname = String(target).split(/[?#]/, 1)[0] || "/";
+      var mounts = Array.isArray(options.workspaceAppMountPaths)
+        ? options.workspaceAppMountPaths
+        : [];
+      var match = mounts
+        .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
+        .sort(function (left, right) { return right.length - left.length; })[0];
+      if (match) return match;
+      if (options.explicitRootPath === true) return "";
+      return undefined;
+    };`,
+  );
+}
 
 describe("embedApp", () => {
   it("transplants app documents in ChatGPT and Claude MCP sandboxes", async () => {
@@ -101,9 +123,7 @@ describe("embedApp", () => {
     expect(html).not.toContain(
       "record.embedTargetPath,\n        record.deepLinkUrl,\n        record.deepLink,\n        metaUrl,",
     );
-    expect(html).toContain(
-      "let launchUrl = (openStartUrl !== spentStartUrl && openStartUrl) || openUrl",
-    );
+    expect(html).toContain("let launchUrl = liveEmbedStartUrl() || openUrl");
     expect(html).not.toContain("launchUrl = openUrl;");
     expect(html).toContain("if (openUrl || openStartUrl)");
     expect(html).toContain("shouldSelfNavigateToApp");
@@ -222,7 +242,7 @@ describe("embedApp", () => {
     expect(html).toContain("app.requestDisplayMode");
     expect(html).toContain('rpcRequest("ui/open-link"');
     expect(html).toContain("function openLinkRecordFrom(value)");
-    expect(html).toContain("return withChatBridgeParam(value)");
+    expect(html).toContain("return withChatBridgeParam(url)");
     expect(html).not.toContain("shouldDirectRenderEmbed");
     expect(html).toContain("claudemcpcontent\\.com");
     expect(html).toContain("isClaudeMcpContentHost()");
@@ -254,10 +274,11 @@ describe("embedApp", () => {
 
   it("writes child workspace credentials before running child config scripts", async () => {
     const resource = embedApp();
-    const html =
+    const html = withStubResolver(
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
-        : resource.html;
+        : resource.html,
+    );
     const functionSource = (name: string) => {
       const source = html.match(
         new RegExp(
@@ -316,24 +337,7 @@ describe("embedApp", () => {
       appUrl: URL,
       appConfig: Record<string, unknown>,
     ) => Record<string, unknown>;
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const installRuntimeSource = functionSource(
-      "installExternalEmbedRuntime",
-    ).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const installRuntimeSource = functionSource("installExternalEmbedRuntime");
     expect(installRuntimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -533,30 +537,16 @@ describe("embedApp", () => {
 
   it("forwards transplanted workspace credentials only within the target mount", async () => {
     const resource = embedApp();
-    const html =
+    const html = withStubResolver(
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
-        : resource.html;
+        : resource.html,
+    );
     const installRuntimeSource = html.match(
       /    function installExternalEmbedRuntime\(config\) \{[\s\S]*?\n    \}\n/,
     )?.[0];
     expect(installRuntimeSource).toBeTruthy();
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const runtimeSource = (installRuntimeSource as string).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const runtimeSource = installRuntimeSource as string;
     expect(runtimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -1034,10 +1024,13 @@ describe("embedApp", () => {
     )?.[1];
     expect(pickerSource).toBeDefined();
 
+    const webUrlSource = html.match(
+      /(function webUrl\(value\) \{[\s\S]*?\n    \})/,
+    )?.[1];
     const firstNonEmbedStartUrl = new Function(
       "hiddenEmbedUrl",
       "isEmbedStartUrl",
-      `${pickerSource}; return firstNonEmbedStartUrl;`,
+      `${webUrlSource}; ${pickerSource}; return firstNonEmbedStartUrl;`,
     )(HIDDEN_EMBED_URL, (value: string) =>
       value.includes("/_agent-native/embed/start"),
     ) as (values: unknown[]) => string;
@@ -1051,6 +1044,53 @@ describe("embedApp", () => {
       ]),
     ).toBe("/inbox/thread-1");
     expect(firstNonEmbedStartUrl([HIDDEN_EMBED_URL])).toBe("");
+    expect(
+      firstNonEmbedStartUrl([
+        "javascript:alert(1)",
+        "file:///etc/hosts",
+        "https://app.example.test/inbox",
+      ]),
+    ).toBe("https://app.example.test/inbox");
+    expect(firstNonEmbedStartUrl(["javascript:alert(1)"])).toBe("");
+  });
+
+  it("asks the host to open only http and https links", async () => {
+    const resource = embedApp({ title: "Dashboard" });
+    const html =
+      typeof resource.html === "function"
+        ? resource.html({ actionName: "open_app", appId: "analytics" })
+        : resource.html;
+    const source = ["function webUrl", "async function openHostLink"].map(
+      (name) =>
+        html.slice(
+          html.indexOf(`    ${name}(`),
+          html.indexOf("\n    }\n", html.indexOf(`    ${name}(`)) + 7,
+        ),
+    );
+    const opened: string[] = [];
+    const openHostLink = new Function(
+      "openAiBridge",
+      "app",
+      "openBlankTab",
+      `${source.join("\n")}; return openHostLink;`,
+    )(null, {
+      openLink: async ({ url }: { url: string }) => {
+        opened.push(url);
+        return {};
+      },
+    }) as (data: { url: string }) => Promise<unknown>;
+
+    await openHostLink({ url: "https://accounts.example.test/oauth" });
+    for (const url of [
+      "javascript:alert(1)",
+      "file:///etc/hosts",
+      "https://app.example.test@other.example.test/",
+      "https://app.example.test\\x",
+      `https://app.example.test/${"a".repeat(8192)}`,
+    ]) {
+      expect(await openHostLink({ url })).toEqual({ isError: true });
+    }
+    expect(opened).toEqual(["https://accounts.example.test/oauth"]);
   });
 
   it("leaves dev runtime module URLs untokenized in transplanted app documents", () => {
@@ -1117,7 +1157,9 @@ describe("embedApp", () => {
       "callEmbedSessionTool(embedSessionArgsFor(embedUrl))",
     );
     expect(html).toContain("function shouldDirectRenderKnownAppRoute(src)");
-    expect(html).toContain("if (shouldDirectRenderKnownAppRoute(embedUrl))");
+    expect(html).toContain(
+      "if (shouldDirectRenderKnownAppRoute(embedUrl) && canUseCookies())",
+    );
     expect(html).toContain("const embedUrl = withChatBridgeParam(launchUrl)");
     expect(html).toContain(
       'url.pathname.endsWith("/_agent-native/embed/start")',
@@ -2211,6 +2253,10 @@ let lastHostDisplayMode = "";
 let startedFor = "";
 let spentStartUrl = "";
 let appFrame = null;
+const toolResponseMetadata = {};
+${functionSource(html, "objectValue")}
+${functionSource(html, "finiteNumber")}
+${functionSource(html, "liveEmbedStartUrl")}
 ${functionSource(html, "updateDirectoryWidgetLayout")}
 ${functionSource(html, "isCompactDirectoryWidget")}
 ${functionSource(html, "openDirectoryWidget")}
@@ -2834,6 +2880,33 @@ return (src) => { renderFrame(src); return appFrame; };`,
         ui: { preferredDisplayMode: "fullscreen" },
       });
     });
+
+    it("keeps a piece inline in the chat instead of asking for the side panel", () => {
+      const resource = embedApp({ title: "Clip", display: "inline" });
+      expect(resource._meta).toBeUndefined();
+      expect(resource.requiresEmbedSession).toBe(true);
+    });
+
+    it("sizes a piece to its content in a directory host, never the launcher", () => {
+      const render = (display: "fullscreen" | "inline") => {
+        const resource = embedApp({ title: "Clip", display, height: 480 });
+        return typeof resource.html === "function"
+          ? resource.html({
+              actionName: "show-recording",
+              catalogMode: "directory",
+            })
+          : resource.html;
+      };
+
+      const piece = render("inline");
+      expect(piece).toContain('data-widget-mode="content"');
+      expect(piece).toContain("const fillsPane = false;");
+      expect(piece).toContain("--agent-native-shell-height: 480px;");
+
+      const wholeApp = render("fullscreen");
+      expect(wholeApp).toContain('data-widget-mode="inline"');
+      expect(wholeApp).toContain("const fillsPane = true;");
+    });
   });
 
   it("provides a local MCP App payload fixture for renderer tests", async () => {
@@ -3437,5 +3510,276 @@ describe("ChatGPT widget init window", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+const VIEW_APP_ORIGIN = "https://content.agent-native.com";
+const VIEW_OPEN_URL = `${VIEW_APP_ORIGIN}/_agent-native/open?app=content&view=editor&documentId=doc-1`;
+const VIEW_START = `${VIEW_APP_ORIGIN}/_agent-native/embed/start?ticket=first-ticket`;
+const VIEW_MINTED_START = `${VIEW_APP_ORIGIN}/_agent-native/embed/start?ticket=minted-ticket`;
+
+async function mountMcpAppsHostView({
+  callTool,
+  expiresAt,
+  sandboxed,
+}: {
+  callTool: (args: Record<string, unknown>) => Promise<unknown>;
+  expiresAt?: number;
+  sandboxed: boolean;
+}) {
+  const resource = embedApp({ title: "Content" });
+  const html =
+    typeof resource.html === "function"
+      ? resource.html({
+          actionName: "open_app",
+          appId: "content",
+          catalogMode: "app",
+        })
+      : resource.html;
+  const { document } = parseHTML(html);
+  const script = document.querySelector("script")?.textContent ?? "";
+  if (sandboxed) {
+    Object.defineProperty(document, "cookie", {
+      get(): string {
+        throw new DOMException(
+          "The document is sandboxed and lacks the 'allow-same-origin' flag.",
+          "SecurityError",
+        );
+      },
+    });
+  }
+
+  const createElement = document.createElement.bind(document);
+  document.createElement = ((tag: string) => {
+    const element = createElement(tag);
+    if (tag === "iframe") {
+      Object.defineProperty(element, "contentWindow", {
+        value: { postMessage: vi.fn() },
+      });
+    }
+    return element;
+  }) as typeof document.createElement;
+
+  const toolResult = {
+    content: [{ type: "text", text: "Opened Content" }],
+    structuredContent: { app: "content", url: VIEW_OPEN_URL },
+    _meta: {
+      "agent-native/embedStart": {
+        startUrl: VIEW_START,
+        ...(expiresAt === undefined ? {} : { expiresAt }),
+      },
+      "agent-native/openLink": {
+        label: "Open content",
+        webUrl: VIEW_OPEN_URL,
+      },
+    },
+  };
+  const listeners = new Map<string, Array<(event: unknown) => void>>();
+  const dispatch = (type: string, event: Record<string, unknown>) => {
+    for (const listener of listeners.get(type) ?? []) listener(event);
+  };
+  const toolCalls: Array<{ name: string; arguments: Record<string, unknown> }> =
+    [];
+  const parent = {
+    postMessage: vi.fn(
+      (message: {
+        jsonrpc?: string;
+        id?: number;
+        method?: string;
+        params?: { name: string; arguments: Record<string, unknown> };
+      }) => {
+        if (message.jsonrpc !== "2.0" || message.id === undefined) return;
+        const fromHost = (data: Record<string, unknown>) =>
+          setTimeout(
+            () =>
+              dispatch("message", {
+                source: parent,
+                data: { jsonrpc: "2.0", ...data },
+              }),
+            0,
+          );
+        if (message.method === "ui/initialize") {
+          fromHost({
+            id: message.id,
+            result: {
+              protocolVersion: "2026-01-26",
+              hostContext: { displayMode: "inline" },
+            },
+          });
+          fromHost({
+            method: "ui/notifications/tool-result",
+            params: toolResult,
+          });
+          return;
+        }
+        if (message.method === "tools/call" && message.params) {
+          toolCalls.push(message.params);
+          callTool(message.params.arguments).then(
+            (result) => fromHost({ id: message.id, result }),
+            (err: Error) =>
+              fromHost({
+                id: message.id,
+                error: { code: -32000, message: err.message },
+              }),
+          );
+        }
+      },
+    ),
+  };
+  const win = {
+    parent,
+    location: {
+      href: "https://view-host.example/",
+      hostname: "view-host.example",
+      search: "",
+    },
+    screen: { availHeight: 900 },
+    addEventListener: (type: string, listener: (event: unknown) => void) => {
+      listeners.set(type, [...(listeners.get(type) ?? []), listener]);
+    },
+    removeEventListener: vi.fn(),
+    setTimeout,
+    clearTimeout,
+    requestAnimationFrame: (run: () => void) => setTimeout(run, 0),
+    visualViewport: null,
+  };
+  const flush = async () => {
+    for (let round = 0; round < 10; round += 1) {
+      await vi.advanceTimersByTimeAsync(100);
+    }
+  };
+
+  new Function(
+    "window",
+    "document",
+    "navigator",
+    "fetch",
+    "setTimeout",
+    "clearTimeout",
+    "requestAnimationFrame",
+    script,
+  )(
+    win,
+    document,
+    { userAgent: "T3 Code" },
+    vi.fn(async () => ({ ok: true })),
+    setTimeout,
+    clearTimeout,
+    win.requestAnimationFrame,
+  );
+  await flush();
+
+  const stage = document.querySelector("[data-stage]");
+  if (!stage) throw new Error("The view has no stage.");
+  const frame = () =>
+    stage.querySelector("iframe") as
+      | (HTMLIFrameElement & { src: string; contentWindow: unknown })
+      | null;
+  return {
+    toolCalls,
+    frame,
+    stageText: () => stage.textContent,
+    postExpired: async () => {
+      const current = frame();
+      if (!current) throw new Error("The view has no app frame.");
+      dispatch("message", {
+        data: {
+          type: "agentNative.embedSessionExpired",
+          embedStartUrl: current.src,
+        },
+        origin: VIEW_APP_ORIGIN,
+        source: current.contentWindow,
+      });
+      await flush();
+    },
+  };
+}
+
+describe("embedApp under an MCP Apps host such as T3 Code", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const minted = async () => ({
+    content: [{ type: "text", text: "Embed session ready." }],
+    structuredContent: { expiresAt: Date.now() + 5 * 60 * 1000 },
+    _meta: { "agent-native/embedStart": { startUrl: VIEW_MINTED_START } },
+  });
+  const refused = async () => {
+    throw new Error("Declined by the user.");
+  };
+
+  it("opens a start link that is still live without calling the host", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: minted,
+      expiresAt: Date.now() + 60_000,
+      sandboxed: true,
+    });
+
+    expect(view.toolCalls).toEqual([]);
+    expect(view.frame()?.src).toBe(`${VIEW_START}&${WIDGET_CHAT_BRIDGE}`);
+  });
+
+  it("mints a fresh session instead of opening a start link past its expiry", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: minted,
+      expiresAt: Date.now() - 1,
+      sandboxed: true,
+    });
+
+    expect(view.toolCalls).toEqual([
+      {
+        name: "create_embed_session",
+        arguments: {
+          url: `${VIEW_OPEN_URL}&${WIDGET_CHAT_BRIDGE}`,
+          chrome: "full",
+        },
+      },
+    ]);
+    expect(view.frame()?.src).toBe(
+      `${VIEW_MINTED_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+  });
+
+  it("mints a fresh session when the start link answers with the expiry page", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: minted,
+      sandboxed: true,
+    });
+    expect(view.frame()?.src).toBe(`${VIEW_START}&${WIDGET_CHAT_BRIDGE}`);
+
+    await view.postExpired();
+
+    expect(view.toolCalls).toHaveLength(1);
+    expect(view.frame()?.src).toBe(
+      `${VIEW_MINTED_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+  });
+
+  it("says why instead of opening the signed-out app when a cookieless frame cannot mint", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: refused,
+      expiresAt: Date.now() - 1,
+      sandboxed: true,
+    });
+
+    expect(view.toolCalls).toHaveLength(1);
+    expect(view.frame()).toBeNull();
+    expect(view.stageText()).toContain("App did not load");
+    expect(view.stageText()).toContain("Declined by the user.");
+  });
+
+  it("keeps loading the app route directly where the frame can use cookies", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: refused,
+      expiresAt: Date.now() - 1,
+      sandboxed: false,
+    });
+
+    expect(view.toolCalls).toEqual([]);
+    expect(view.frame()?.src).toBe(`${VIEW_OPEN_URL}&${WIDGET_CHAT_BRIDGE}`);
   });
 });

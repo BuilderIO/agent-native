@@ -6,6 +6,7 @@ import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { commentActorKind } from "../server/lib/comment-submission-source.js";
 import { readStoredCommentMentions } from "../shared/comment-mentions.js";
 import { resolveContentDatabaseRead } from "./_database-utils.js";
 
@@ -203,12 +204,7 @@ export default defineAction({
                 comment.authorName,
                 profiles.get(comment.authorEmail.toLowerCase())?.name,
               ),
-              actorKind:
-                comment.actorKind ??
-                (comment.submissionSource === "agent" ||
-                comment.submissionSource === "mcp"
-                  ? "agent"
-                  : "human"),
+              actorKind: commentActorKind(comment),
               createdAt: comment.createdAt,
               updatedAt: comment.updatedAt,
             })),

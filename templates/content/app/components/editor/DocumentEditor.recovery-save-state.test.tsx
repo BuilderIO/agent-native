@@ -243,6 +243,7 @@ vi.mock("@agent-native/core/client/review", () => ({
   useCreateResourceSuggestionProposal: () => fixture.mutation,
   useDecideResourceSuggestion: () => fixture.mutation,
   useDecideResourceSuggestionProposal: () => fixture.mutation,
+  useReopenResourceSuggestion: () => fixture.mutation,
   useUpdateResourceSuggestion: () => fixture.mutation,
 }));
 vi.mock("@agent-native/core/client/agent-chat", async (original) => ({
@@ -1586,7 +1587,8 @@ it("flushes un-emitted visual input, changes the first prepare, then prepares an
   expect(publishedAcks()[0]).toHaveProperty("status", "changed");
   expect(fixture.page!.content).toBe("Not yet emitted visual body");
   expect(fixture.awareness!.getLocalState()?.unsavedEdits).toBe(false);
-  await vi.waitFor(() => {
+  await vi.waitFor(async () => {
+    await act(async () => renderEditor());
     expect(fixture.editor?.content).toBe("Not yet emitted visual body");
     expect(fixture.awareness?.getLocalState()).toMatchObject({
       unsavedEdits: false,
@@ -1628,6 +1630,42 @@ it("answers the page's immediate body save with whether the server kept it", asy
     content: "Body the server refuses",
   });
   expect(refused).toBe("failed");
+});
+
+it("reports refusal and retains the body when an immediate save conflicts after a stale query", async () => {
+  const page = mounted(fixture.page);
+  fixture.cachedDocument = true;
+  queryClient.setQueryData(["action", "get-document", { id: page.id }], page);
+  acknowledgeCurrentSaves();
+  await act(async () => renderEditor());
+  let kept: unknown;
+  await act(async () => {
+    kept = await mounted(mounted(fixture.editor).onSaveContent)(
+      "Body the server keeps",
+    );
+  });
+  expect(kept).toBe("persisted");
+
+  fixture.save.mockImplementation(async () => ({
+    conflict: true,
+    document: fixture.page,
+  }));
+  let refused: unknown;
+  await act(async () => {
+    refused = await mounted(mounted(fixture.editor).onSaveContent)(
+      "Body the server refuses",
+    );
+  });
+  expect(fixture.save.mock.lastCall?.[0]).toMatchObject({
+    content: "Body the server refuses",
+  });
+  expect(refused).toBe("failed");
+  expect(fixture.mutation.mutateAsync).toHaveBeenCalledWith(
+    expect.objectContaining({
+      operation: "upsert",
+      draft: expect.objectContaining({ content: "Body the server refuses" }),
+    }),
+  );
 });
 
 it("publishes a fresh per-client prepare and verify for an unchanged mounted editor", async () => {

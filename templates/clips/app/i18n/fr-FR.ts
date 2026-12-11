@@ -253,7 +253,7 @@ const messages = {
     noSpaces: "Réunissez les Clips de votre équipe au même endroit",
     noSpacesAdminCta:
       "Demandez à un administrateur de l’organisation de créer le premier espace.",
-    desktopCta: "Obtenir l’app de bureau",
+    desktopCta: "Application de bureau Agent-Native",
     desktopTitle: "Obtenez l’app de bureau Clips.",
     desktopBody:
       "Enregistrez depuis la barre de menus, utilisez un raccourci global et profitez des mises à jour automatiques.",
@@ -540,44 +540,13 @@ const messages = {
     linkExpired: "Lien expiré",
     linkExpiredMessage:
       "Le créateur a fixé une expiration sur ce lien de partage.",
-    privateClip: "Clip privé",
-    privateClipMessage:
-      "Ce clip est privé. Demandez l’accès et le propriétaire sera prévenu.",
-    privateClipSignedOutMessage:
-      "Ce clip est privé. Connectez-vous ou saisissez votre adresse e-mail pour demander l’accès.",
-    requestAccess: "Demander l’accès",
-    requestAccessDialogTitle: "Demander l’accès",
-    requestAccessDialogDescription:
-      "Choisissez comment le propriétaire doit vous identifier pour partager ce clip.",
-    requestAccessSignIn: "Se connecter ou s’inscrire",
-    requestAccessOr: "ou",
-    requestAccessEmailLabel: "Adresse e-mail",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "Après l’octroi de l’accès, connectez-vous avec cette adresse pour voir le clip.",
-    requestAccessWithEmail: "Demander par e-mail",
-    requestAccessEmailRequired: "Saisissez une adresse e-mail valide.",
-    requestingAccess: "Demande d’accès...",
-    accessRequested: "Accès demandé",
-    accessRequestSent: "Le propriétaire du clip a été prévenu.",
-    accessRequestSentWithEmail:
-      "Le propriétaire a été invité à partager ce clip avec {{email}}.",
-    accessRequestFailed: "Impossible de demander l’accès. Veuillez réessayer.",
-    accessApprovalTitle: "Accès accordé",
-    accessApprovalAlreadyTitle: "Accès déjà accordé",
-    accessApprovalMessage: "{{email}} peut maintenant voir ce clip.",
-    accessApprovalAlreadyMessage: "{{email}} a déjà accès à ce clip.",
-    accessApprovalErrorTitle: "Impossible d’accorder l’accès",
-    accessApprovalInvalid: "Cette demande d’accès est invalide ou expirée.",
-    accessApprovalSignInTitle: "Connectez-vous pour autoriser l’accès",
-    accessApprovalSignInMessage:
-      "Connectez-vous en tant que propriétaire ou administrateur du clip pour approuver cette demande.",
-    accessApprovalOpenClip: "Ouvrir le clip",
-    accessApprovalSignIn: "Se connecter",
-    accessApprovalLoading: "Accès en cours...",
     clipUnavailable: "Extrait indisponible",
-    clipUnavailableMessage:
-      "Cet enregistrement n'est pas public ou le lien n'est pas valide. S'il s'agit de votre clip, connectez-vous pour vérifier l'accès.",
+    clipUnavailableMessage: "Ce clip ne peut pas être affiché pour le moment.",
+    clipNoAccess: "Vous n’avez pas accès à ce clip",
+    clipMissing: "Ce clip n’existe pas",
+    clipInTrash: "Ce clip est dans la corbeille",
+    clipInTrashAskOwner: "Demandez au propriétaire de le restaurer.",
+    goToLibrary: "Aller à ma bibliothèque",
     signIn: "Se connecter",
     somethingWentWrong: "Quelque chose s'est mal passé",
     pleaseTryAgain: "Veuillez réessayer.",
@@ -688,6 +657,11 @@ const messages = {
       "Il sera retiré de la transcription, et le résumé, les actions et la description du clip seront recréés, même si vous avez rédigé cette description vous-même. Un titre généré sera aussi recréé ; celui que vous avez choisi est conservé. Les chapitres éventuels seront aussi supprimés.",
     couldNotRemoveEarlierAudio: "Impossible de supprimer l'audio antérieur",
     generateNotesFailed: "Impossible de générer le résumé. Essayer à nouveau.",
+    notesSetupTitle: "Connectez Builder.io pour générer le résumé",
+    notesSetupDescription:
+      "Clips rédige le résumé et les actions à partir de votre transcription avec Builder.io, qui inclut des crédits gratuits.",
+    notesBuilderFailed:
+      "Builder.io est connecté, mais n'a renvoyé aucun résumé. Réessayez.",
     attendee_one: "participant {{count}}",
     attendee_other: "participants {{count}}",
     joinCall: "Rejoindre l'appel",
@@ -1000,35 +974,10 @@ const messages = {
     saved: "Enregistré",
   },
   downloadRoute: {
-    pageTitle: "Télécharger Clips Desktop",
-    description:
-      "Enregistrez votre écran depuis la barre d’état système. Application de bureau à mise à jour automatique pour macOS, Windows et Linux.",
-    macSublabel: "Universel (Apple Silicon + Intel)",
-    windowsSublabel: "Programme d'installation de MSI 64 bits",
+    pageTitle: "Télécharger Agent-Native pour ordinateur",
     downloadFor: "Télécharger pour {{platform}}",
-    downloadStarted: "Téléchargement lancé",
-    downloadAgain: "Cela n’a pas fonctionné ? Réessayez de télécharger",
-    alsoFor: "Également disponible pour {{platform}}",
     backToLibrary: "Retour à la bibliothèque",
-    clipsDesktop: "Télécharger Clips",
-    stable: "Stable",
-    nightly: "Nightly",
-    allPlatforms: "Toutes les plateformes",
-    releaseChannel: "Canal de publication",
-    switchToNightly: "Passer aux versions Nightly",
-    switchToStable: "Passer aux versions stables",
-    retry: "Réessayer",
-    mountError:
-      "Clips n’a pas pu trouver son chemin dans cet espace de travail. Demandez à l’administrateur de vérifier la configuration du chemin de l’application.",
-    heroDescription:
-      "Un enregistreur de barre de menus pour l’écran, la caméra et écran + caméra. Démarrage en un clic, bulle caméra déplaçable et lien de partage instantané à l’arrêt.",
-    versionReleased: "Version {{version}} — publiée {{date}}",
-    version: "Traduit: Version {{version}}",
-    manifestError: "Impossible de charger le manifeste de version. Réessayez.",
-    loadingRelease: "Chargement de la dernière version…",
     chromeTitle: "Extension Chrome pour les journaux du navigateur",
-    chromeDescription:
-      "Utilisez l'extension lorsque vous souhaitez un enregistrement plus une console expurgée et récupérez les diagnostics/XHR à partir de l'onglet à partir duquel vous lancez. L'application de bureau reste l'enregistreur quotidien le plus fluide.",
     installChrome: "Installer l'extension Chrome",
     chromePending: "Chrome Web Store URL en attente",
   },
@@ -1861,9 +1810,7 @@ const messages = {
       "Capturez les onglets du navigateur avec l’extension Chrome.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (Localisé)",
-    desktopTitle: "Desktop app (Localisé)",
-    desktopDescription:
-      "Enregistrez avec des raccourcis globaux et l’audio du système.",
+    desktopTitle: "Application de bureau Agent-Native",
     openDesktopApp: "Open desktop app (Localisé)",
   },
   editableTitle: {

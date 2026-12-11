@@ -10,11 +10,15 @@ import {
 } from "@agent-native/toolkit/app-shell";
 import { AgentToggleButton } from "@agent-native/toolkit/app/chat";
 import { RunsTray } from "@agent-native/toolkit/app/progress";
-import { IconMenu2 } from "@tabler/icons-react";
+import { SidebarToggle } from "@agent-native/toolkit/ui/base-ui/app-shell";
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderTitle,
+} from "@agent-native/toolkit/ui/base-ui/page-header";
 import { useCallback } from "react";
 import { useLocation } from "react-router";
 
-import { HomeImportButton } from "@/components/editor/HomeImportButton";
 import { cn } from "@/lib/utils";
 
 const pageTitleKeys: Record<string, string> = {
@@ -25,6 +29,18 @@ const pageTitleKeys: Record<string, string> = {
 
 export function isDesignHomeRoute(pathname: string): boolean {
   return pathname === "/" || pathname === "/home";
+}
+
+const FLOATING_ROUTE_TITLE_KEYS: Record<string, string> = {
+  "/": "navigation.home",
+  "/home": "navigation.home",
+  "/templates": "navigation.templates",
+  "/files": "navigation.files",
+  "/archive": "navigation.archive",
+};
+
+function floatingRouteTitleKey(pathname: string): string | undefined {
+  return FLOATING_ROUTE_TITLE_KEYS[pathname.replace(/(.)\/$/, "$1")];
 }
 
 type HeaderAgentRun = {
@@ -38,9 +54,7 @@ function DesignTitle({ id }: { id: string }) {
     includeFileContent: false,
   });
   const title = data?.title ?? "Design";
-  return (
-    <h1 className="text-lg font-semibold tracking-tight truncate">{title}</h1>
-  );
+  return <PageHeaderTitle>{title}</PageHeaderTitle>;
 }
 
 function StaticTitle({ pathname }: { pathname: string }) {
@@ -48,9 +62,7 @@ function StaticTitle({ pathname }: { pathname: string }) {
   const title = pageTitleKeys[pathname]
     ? t(pageTitleKeys[pathname])
     : t("navigation.brand");
-  return (
-    <h1 className="text-lg font-semibold tracking-tight truncate">{title}</h1>
-  );
+  return <PageHeaderTitle>{title}</PageHeaderTitle>;
 }
 
 function ResolvedTitle() {
@@ -62,7 +74,7 @@ function ResolvedTitle() {
   return <StaticTitle pathname={location.pathname} />;
 }
 
-export function Header({ onOpenNavigation }: { onOpenNavigation: () => void }) {
+export function Header() {
   const location = useLocation();
   const isHome = isDesignHomeRoute(location.pathname);
   const t = useT();
@@ -94,38 +106,41 @@ export function Header({ onOpenNavigation }: { onOpenNavigation: () => void }) {
     [],
   );
 
-  return (
-    <div className={cn(isHome ? "shrink-0" : "contents")}>
-      <header
-        className={cn(
-          "shrink-0 items-center gap-3 bg-background px-4 lg:px-6",
-          isHome
-            ? "h-14 design-home-header"
-            : "hidden h-12 border-b border-border md:flex",
-        )}
-      >
-        <div className="flex items-center gap-3 flex-1 min-w-0">
+  const floatingTitleKey = floatingRouteTitleKey(location.pathname);
+  if (floatingTitleKey) {
+    return (
+      <header className="relative z-10 h-0 shrink-0">
+        <h1 className="sr-only">{t(floatingTitleKey)}</h1>
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-2 p-2 sm:p-4">
           {isHome ? (
-            <button
-              type="button"
-              onClick={onOpenNavigation}
-              className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
-              aria-label={t("navigation.openNavigation")}
-            >
-              <IconMenu2 className="size-4" aria-hidden="true" />
-            </button>
+            <div className="pointer-events-auto md:hidden">
+              <SidebarToggle
+                aria-label={t("navigation.openNavigation")}
+                mobileOnly
+              />
+            </div>
           ) : null}
-          {title ?? <ResolvedTitle />}
-        </div>
-        {isHome && actions ? <div className="shrink-0">{actions}</div> : null}
-        <div className="flex items-center justify-end gap-2 shrink-0">
-          {isHome ? <HomeImportButton /> : null}
-          {!isHome && actions}
-          <RunsTray pollMs={0} onOpenThread={openRunThread} />
-          <AgentToggleButton />
+          <div className="pointer-events-auto ms-auto flex items-center gap-2">
+            {actions}
+            <RunsTray pollMs={0} onOpenThread={openRunThread} />
+          </div>
         </div>
       </header>
-    </div>
+    );
+  }
+
+  return (
+    <PageHeader className={cn(!isHome && "hidden md:flex")}>
+      {isHome ? (
+        <SidebarToggle aria-label={t("navigation.openNavigation")} mobileOnly />
+      ) : null}
+      {title ?? <ResolvedTitle />}
+      <PageHeaderActions>
+        {actions}
+        <RunsTray pollMs={0} onOpenThread={openRunThread} />
+        <AgentToggleButton />
+      </PageHeaderActions>
+    </PageHeader>
   );
 }
 
@@ -135,8 +150,6 @@ export function MobileHeaderActions() {
   const actions = useHeaderActions();
   if (isHome || !actions) return null;
   return (
-    <div className="flex h-12 shrink-0 items-center gap-2 overflow-x-auto border-b border-border bg-background px-4 md:hidden">
-      {actions}
-    </div>
+    <PageHeader className="overflow-x-auto md:hidden">{actions}</PageHeader>
   );
 }

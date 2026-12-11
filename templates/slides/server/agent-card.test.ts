@@ -3,7 +3,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { generateAgentCard } from "@agent-native/core/a2a";
 import { loadActionsFromStaticRegistry } from "@agent-native/core/server";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { describe, expect, it } from "vitest";
 
 const projectRoot = path.resolve(
@@ -37,8 +36,6 @@ describe("slides agent card", () => {
   it(
     "advertises slides domain actions from the generated static registry",
     async () => {
-      generateActionRegistryForProject(projectRoot);
-
       const registryUrl =
         pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts"))
           .href + `?cacheBust=${Date.now()}`;

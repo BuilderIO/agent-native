@@ -1,10 +1,28 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  isDeployPreview,
   isExplicitLocalDeployEnvironment,
   resolveDeployEnvironment,
   resolveServerRelease,
 } from "./deploy-environment.js";
+
+describe("isDeployPreview", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("prefers the baked context and falls back to the platform context", () => {
+    vi.stubEnv("CONTEXT", "deploy-preview");
+    vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "production");
+    expect(isDeployPreview()).toBe(false);
+
+    vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "");
+    expect(isDeployPreview()).toBe(true);
+
+    vi.stubEnv("CONTEXT", "production");
+    vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
+    expect(isDeployPreview()).toBe(true);
+  });
+});
 
 describe("resolveDeployEnvironment", () => {
   it("distinguishes an explicit local classification from fallback metadata", () => {

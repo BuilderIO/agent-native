@@ -11,15 +11,20 @@ import {
   InspectorSectionHeader,
   InspectorContent,
 } from "@agent-native/toolkit/ui/base-ui/inspector";
+import { type ReactNode } from "react";
 
-<Inspector aria-label="Text properties">
-  <InspectorSection>
-    <InspectorSectionHeader>
-      <h2>Typography</h2>
-    </InspectorSectionHeader>
-    <InspectorContent>{typeFields}</InspectorContent>
-  </InspectorSection>
-</Inspector>;
+export function InspectorExample({ typeFields }: { typeFields: ReactNode }) {
+  return (
+    <Inspector aria-label="Text properties">
+      <InspectorSection>
+        <InspectorSectionHeader>
+          <h2>Typography</h2>
+        </InspectorSectionHeader>
+        <InspectorContent>{typeFields}</InspectorContent>
+      </InspectorSection>
+    </Inspector>
+  );
+}
 ```
 
 See [Property List](?path=/docs/patterns-property-list--docs) for pairing each property label with its control.

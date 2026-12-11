@@ -2,6 +2,7 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import { IconChevronRight } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
@@ -23,6 +24,7 @@ export function meta() {
 }
 
 export default function ApprovalsRoute() {
+  const t = useT();
   const settingsQuery = useActionQuery("get-dispatch-settings", {});
   const approvalsQuery = useActionQuery("list-dispatch-approvals", {});
   const { data: settings } = settingsQuery;
@@ -66,9 +68,11 @@ export default function ApprovalsRoute() {
                 Approval policy
               </span>
               <span className="mt-1 block text-sm text-muted-foreground">
-                {settings?.enabled
-                  ? "Durable changes require approval."
-                  : "Durable changes do not require approval."}
+                {settingsQuery.isError
+                  ? t("dispatch.pages.dataLoadFailed")
+                  : settings?.enabled
+                    ? "Durable changes require approval."
+                    : "Durable changes do not require approval."}
               </span>
             </span>
             <IconChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90" />

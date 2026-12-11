@@ -1,4 +1,8 @@
-import { callAction, useSession } from "@agent-native/core/client/hooks";
+import {
+  callAction,
+  useActionQuery,
+  useSession,
+} from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import {
   useCreateReviewComment,
@@ -19,13 +23,13 @@ import type {
 } from "@agent-native/core/review";
 import {
   buildReviewThreads,
+  CommentBody,
+  formatReviewCommentRelativeTime,
   resolveReviewAgent,
   ReviewAuthorAvatar,
   ReviewCommentComposer,
   ReviewCommentItem,
-  ReviewCommentMenu,
   ReviewThreadCardFrame,
-  ReviewThreadMenu,
   MAX_REVIEW_COMMENT_IMAGES,
   reviewCommentEditAttachments,
   reviewCommentHiddenAttachments,
@@ -39,6 +43,30 @@ import {
   type ReviewMentionOption,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { SelectionSurface } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
+import {
+  CommentPeek,
+  CommentPeekAuthor,
+  CommentPeekAvatar,
+  CommentPeekAvatars,
+  CommentPeekBody,
+  CommentPeekHeader,
+  CommentPeekMeta,
+  CommentPeekTime,
+} from "@agent-native/toolkit/ui/base-ui/comment-peek";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { CapturedElement } from "@shared/app-frames";
+import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
 import type { NodeRewriteTarget } from "@shared/node-rewrite";
@@ -50,9 +78,10 @@ import {
   resolveSourceEquivalentSelectorResult,
   type SourceEquivalentSelectorStatus,
 } from "@shared/source-equivalent-selector";
-import { IconMessageCircle } from "@tabler/icons-react";
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useId,
   useLayoutEffect,
@@ -64,22 +93,18 @@ import {
   type Ref,
 } from "react";
 import { createPortal } from "react-dom";
-import { toast } from "sonner";
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { useDesignBooting } from "@/components/design/DesignBootingContext";
+import { useViewSettings } from "@/hooks/use-view-settings";
 import {
   isDesignHostChatEmbed,
   sendToDesignAgentChatAndConfirm,
 } from "@/lib/agent-chat";
+import {
+  useAllFrameElements,
+  useFrameCaptureRunId,
+  useFrameElements,
+} from "@/lib/frame-pin-sources";
 import {
   formatNodeRepromptSubmission,
   NODE_REPROMPT_PREVIEW_FAILED_EVENT,
@@ -95,9 +120,15 @@ import {
   isDefaultAgentMention,
 } from "@/lib/review-agent/review-agent-models";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
+import { useReportReviewComment } from "@/lib/review-comment-events";
 import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import { cn } from "@/lib/utils";
 
+import {
+  anchorOnFrame,
+  indexFrameElements,
+  recordPinCode,
+} from "../../../shared/frame-pins";
 import { resolveLayerNameAttribute } from "../../../shared/layer-name";
 import {
   parseReviewAnchor,
@@ -111,15 +142,20 @@ import {
   type ReviewAnchorSelectorResolution,
   type ReviewCanvasPoint,
 } from "../../../shared/review-anchor";
+import { parseSourceAnchor } from "../../../shared/source-files";
 import { forwardReviewOverlayWheel } from "../design/canvas-interactions/review-overlay-interaction";
 import { SURFACE_PADDING } from "../design/multi-screen/overview-layout";
+import { ReviewCommentMenu, ReviewThreadMenu } from "../design/ReviewMenus";
 import type { ReviewActiveThreadReporter } from "./review-active-thread-reporter";
 import {
   getReviewPinPosition,
   getReviewPopoverBox,
+  getReviewPopoverOverflow,
+  reviewPinCardFitsAfter,
   getReviewPopoverPlacement,
   isReviewPointVisible,
   placeReviewDraftPin,
+  reviewPlaneClipPath,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewPinPosition,
@@ -130,9 +166,11 @@ import {
   registerReviewOverlayTarget,
   useReviewOverlayTargets,
 } from "./review-overlay-targets";
+import { usePeekIntent } from "./review-peek-intent";
 import { ReviewAgentRequestStatus } from "./ReviewAgentRequestStatus";
 import {
   type ReviewPinAuthor,
+  MAX_REVIEW_PIN_AUTHORS,
   ReviewPinBadge,
   uniqueReviewPinAuthors,
 } from "./ReviewPinBadge";
@@ -173,10 +211,12 @@ interface ReviewCanvasPinsProps {
   screenId?: string;
   boardGeometry?: ReviewBoardGeometry | null;
   onFocusBoardPoint?: (point: ReviewAnchorWorldPoint) => boolean | void;
+  onPanToReveal?: (overflow: { x: number; y: number }) => void;
   currentUserEmail?: string | null;
   pinRequest?: ReviewCanvasPinRequest | null;
   canPost: boolean;
   canResolve: boolean;
+  recordSourceAnchors?: boolean;
   focusRequest?: ReviewFocusRequest | null;
   onDispatchCommentToAgent?: (comment: ReviewComment) => void;
   /** Backs the card menu's agent items; only editors get them. */
@@ -210,6 +250,27 @@ interface PendingReviewReaction {
   reaction: string;
   active: boolean;
 }
+
+interface ReviewPeekOrigin {
+  placement: ReviewPopoverPlacement;
+  clickedRef: { current: boolean };
+  panToReveal?: ((overflow: ReviewCanvasPoint) => void) | undefined;
+}
+const ReviewPeekOriginContext = createContext<ReviewPeekOrigin | null>(null);
+
+const PEEK_SHRINK_MS = 120;
+
+const REVIEW_PIN_CARD_PLACEMENT: ReviewPopoverPlacement = {
+  horizontal: "start",
+  vertical: "below",
+};
+
+const REVIEW_PIN_CARD_MIRRORED_PLACEMENT: ReviewPopoverPlacement = {
+  horizontal: "end",
+  vertical: "below",
+};
+
+const NODE_PIN_ANCHOR: ReviewAnchorPoint = { xPct: 100, yPct: 0 };
 
 const REVIEW_IDENTITY_SELECTOR =
   "[data-agent-native-node-id],[data-code-layer-id],[data-layer-id],[data-builder-id],[data-loc],[id]";
@@ -395,6 +456,12 @@ function elementPoint(
         canvasRect.height) *
       100,
   };
+}
+
+function isNodeDetached(anchor: unknown, position: ReviewPinPosition): boolean {
+  return (
+    Boolean(parseReviewAnchor(anchor)?.nodeId) && position.source === "point"
+  );
 }
 
 function nodePoint(
@@ -695,6 +762,20 @@ function elementAnchorAtPoint(
   }
 }
 
+function elementRelativePoint(
+  canvas: HTMLElement,
+  element: Element,
+  clientX: number,
+  clientY: number,
+): ReviewAnchorPoint | null {
+  const rect = elementScreenRect(canvas, element);
+  if (!rect || rect.width <= 0 || rect.height <= 0) return null;
+  return {
+    xPct: clampPercent(((clientX - rect.left) / rect.width) * 100),
+    yPct: clampPercent(((clientY - rect.top) / rect.height) * 100),
+  };
+}
+
 function anchorAtPoint(
   canvas: HTMLElement,
   clientX: number,
@@ -708,21 +789,31 @@ function anchorAtPoint(
   const yPct = ((clientY - rect.top) / rect.height) * 100;
   if (xPct < 0 || xPct > 100 || yPct < 0 || yPct > 100) return null; // i18n-ignore canvas coordinate guard
   const element = elementAnchorAtPoint(canvas, clientX, clientY);
-  const relativePoint = element.element
-    ? elementRelativePoint(canvas, element.element, clientX, clientY)
-    : null;
-  const worldPoint = boardGeometry
-    ? boardWorldPointFromCanvasPoint({ xPct, yPct }, boardGeometry)
-    : null;
+  const attached = Boolean(element.nodeId || element.targetSelector);
+  const relativePoint =
+    attached && element.element
+      ? elementRelativePoint(canvas, element.element, clientX, clientY)
+      : null;
+  const pinPoint =
+    attached && element.element && relativePoint
+      ? relativeElementCanvasPoint(canvas, element.element, relativePoint)
+      : null;
+  const point = pinPoint ?? { xPct, yPct };
+  const worldPoint =
+    !attached && boardGeometry
+      ? boardWorldPointFromCanvasPoint({ xPct, yPct }, boardGeometry)
+      : null;
   return {
     anchor: {
       ...(element.nodeId ? { nodeId: element.nodeId } : {}),
       ...(element.targetSelector ? { selector: element.targetSelector } : {}),
-      ...(screenId ? { screenId, screenPoint: { xPct, yPct } } : {}),
-      point: { xPct, yPct },
-      ...(relativePoint && (element.nodeId || element.targetSelector)
-        ? { relativePoint }
+      ...(screenId
+        ? attached
+          ? { screenId }
+          : { screenId, screenPoint: { xPct, yPct } }
         : {}),
+      point,
+      ...(pinPoint && relativePoint ? { relativePoint } : {}),
       ...(worldPoint ? { worldPoint } : {}),
     },
     metadata: {
@@ -758,20 +849,6 @@ function elementScreenRect(
     top: iframeRect.top + rect.top * scaleY,
     width: rect.width * scaleX,
     height: rect.height * scaleY,
-  };
-}
-
-function elementRelativePoint(
-  canvas: HTMLElement,
-  element: Element,
-  clientX: number,
-  clientY: number,
-): ReviewAnchorPoint | null {
-  const rect = elementScreenRect(canvas, element);
-  if (!rect || rect.width <= 0 || rect.height <= 0) return null;
-  return {
-    xPct: clampPercent(((clientX - rect.left) / rect.width) * 100),
-    yPct: clampPercent(((clientY - rect.top) / rect.height) * 100),
   };
 }
 
@@ -952,13 +1029,32 @@ const WORKING_AREA_CHROME_SELECTOR =
   '[data-design-chrome-region="left-shell"], [data-design-chrome-region="right-panel"], [data-design-chrome-region="top-bar"]';
 const BOTTOM_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
 const BOTTOM_CHROME_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
+const TOOL_HINT_SELECTOR = "[data-design-tool-hint]";
+function placementPlaneClipPath(
+  plane: Pick<DOMRect, "left" | "top" | "width" | "height">,
+): string | undefined {
+  const rects = (selector: string, toBottom: boolean) =>
+    Array.from(document.querySelectorAll(selector), (element) => {
+      const { left, top, right, bottom, width, height } =
+        element.getBoundingClientRect();
+      return width > 0 && height > 0
+        ? [{ left, top, right, bottom, toBottom }]
+        : [];
+    }).flat();
+  return reviewPlaneClipPath(plane, [
+    ...rects(BOTTOM_CHROME_SELECTOR, true),
+    ...rects(TOOL_HINT_SELECTOR, false),
+  ]);
+}
+
 const CAMERA_SETTLE_RESCAN_MS = 150;
+const PLACEMENT_CENTER = { x: 50, y: 50 };
 // The Pin comment tool, which the label cannot find: it is translated.
 const COMMENT_TOOL_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR} [data-design-toolbar-group="comment"] button`;
 const MAIN_SURFACE_SELECTOR =
   ".agent-sidebar-main-surface, .agent-layout-main-surface";
 const OPEN_REVIEW_OVERLAY_SELECTOR =
-  '[data-review-popover][role="menu"][data-state="open"], [role="alertdialog"][data-state="open"]';
+  ':is([data-review-popover][role="menu"], [role="alertdialog"]):is([data-state="open"], [data-open])';
 // Shared by every mounted surface, which all hear the same keydown.
 const overlayEscapes = new WeakSet<Event>();
 const ownedEscapes = new WeakSet<Event>();
@@ -1018,7 +1114,7 @@ function workingAreaRect(
   const bottom = bounds.bottom;
   document.querySelectorAll(WORKING_AREA_CHROME_SELECTOR).forEach((el) => {
     // Popovers tagged as inspector content float beside the panel, not in it.
-    if (el.closest("[data-radix-popper-content-wrapper]")) return;
+    if (el.closest(".popover-positioner")) return;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) return;
     const region = el.getAttribute("data-design-chrome-region");
@@ -1065,7 +1161,7 @@ function reviewVisibleRegion(canvas: HTMLElement): ReviewVisibleRegion {
 
 export function ReviewCanvasPins({
   active,
-  hidden = false,
+  hidden: hiddenProp = false,
   onClose,
   canvasSelector,
   showPlacementPlane = true,
@@ -1075,10 +1171,12 @@ export function ReviewCanvasPins({
   screenId,
   boardGeometry,
   onFocusBoardPoint,
+  onPanToReveal,
   currentUserEmail,
   pinRequest,
   canPost,
   canResolve,
+  recordSourceAnchors = false,
   focusRequest,
   onDispatchCommentToAgent,
   onSendThreadToAgent,
@@ -1089,14 +1187,27 @@ export function ReviewCanvasPins({
   repromptDraftRequest,
   onRepromptDraftConsumed,
 }: ReviewCanvasPinsProps) {
+  const booting = useDesignBooting();
+  const hidden = hiddenProp || booting;
   const screenAnchorId =
     targetId !== null && !boardGeometry ? (screenId ?? targetId) : null;
   const t = useT();
+  const frameElements = useFrameElements(targetId);
+  const allFrameElements = useAllFrameElements();
+  const frameRunId = useFrameCaptureRunId(targetId);
+  const { data: appRuns } = useActionQuery<{
+    runs: Array<{ id: string; finishedAt: string | null }>;
+  }>(
+    APP_RUN_ACTIONS.list,
+    { designId: resourceId, limit: APP_RUNS_SHOWN },
+    { enabled: recordSourceAnchors },
+  );
+  const liveRunId = appRuns?.runs[0]?.id ?? null;
   const comments = useReviewComments(
     {
       resourceType,
       resourceId,
-      targetId,
+      targetId: frameElements || recordSourceAnchors ? null : targetId,
       includeResolved: true,
       newestFirst: true,
       limit: 500,
@@ -1120,6 +1231,7 @@ export function ReviewCanvasPins({
     [peopleMentionOptions, reviewAgent?.mentionOptions],
   );
   const createComment = useCreateReviewComment();
+  const reportReviewComment = useReportReviewComment();
   const deleteComment = useDeleteReviewComment();
   const reactToComment = useReactToReviewComment();
   const replyComment = useReplyReviewComment();
@@ -1136,6 +1248,9 @@ export function ReviewCanvasPins({
   >([]);
   const [draftComposerOpen, setDraftComposerOpen] = useState(false);
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
+  const {
+    settings: { showResolvedComments },
+  } = useViewSettings({ enabled: Boolean(currentUserEmail) });
   const onActiveThreadChangeRef = useRef(onActiveThreadChange);
   onActiveThreadChangeRef.current = onActiveThreadChange;
   const emittedThreadIdRef = useRef<string | null>(null);
@@ -1268,22 +1383,38 @@ export function ReviewCanvasPins({
   const frameCallbacksRef = useRef<
     Map<string, (payload: Record<string, unknown>) => void>
   >(new Map());
+  const placementRef = useRef<HTMLButtonElement | null>(null);
+  const placementInvokerRef = useRef<HTMLElement | null>(null);
+  const keyboardDraftRef = useRef(false);
+  const [cursor, setCursor] = useState(PLACEMENT_CENTER);
   const placementDragRef = useRef<{
+    pointerId: number;
     startX: number;
     startY: number;
   } | null>(null);
   const suppressPlacementClickRef = useRef(false);
 
+  const cancelPlacement = useCallback(() => {
+    const drag = placementDragRef.current;
+    placementDragRef.current = null;
+    setRegionPreview(null);
+    if (!drag) return;
+    suppressPlacementClickRef.current = true;
+    const plane = placementRef.current;
+    if (plane?.hasPointerCapture(drag.pointerId)) {
+      plane.releasePointerCapture(drag.pointerId);
+    }
+  }, []);
+
   const cancelDraft = useCallback(() => {
     setDraftPin(null);
     setDraftAttachments([]);
     setDraftMentions([]);
-    setRegionPreview(null);
-    placementDragRef.current = null;
+    cancelPlacement();
     setDraftComposerOpen(false);
     setDraftMode("comment");
     setPendingRepromptId(null);
-  }, []);
+  }, [cancelPlacement]);
 
   useEffect(() => {
     const onRepromptSettled = (event: Event) => {
@@ -1310,13 +1441,14 @@ export function ReviewCanvasPins({
         return;
       }
       setPendingRepromptId(null);
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           detail.reason === "target-unresolved"
             ? "designEditor.nodeRewrite.previewTargetUnavailable"
             : "designEditor.nodeRewrite.previewFailed",
         ),
-      );
+      });
     };
     window.addEventListener(
       NODE_REPROMPT_PREVIEW_FAILED_EVENT,
@@ -1346,17 +1478,98 @@ export function ReviewCanvasPins({
   // A null `targetId` is dropped from the GET query, so the board's list arrives
   // with every screen's threads. A screen with its own overlay draws its own
   // threads; the board draws only the rest, or each pin would show twice.
-  const threads = useMemo(
+  const [liveElements, setLiveElements] = useState<Record<
+    string,
+    CapturedElement
+  > | null>(null);
+  const hasPinsFromFrames = useMemo(
     () =>
-      buildReviewThreads(
-        (comments.data?.comments ?? []).filter((comment) =>
-          targetId === null
-            ? comment.targetId === null || !coveredTargets.has(comment.targetId)
-            : comment.targetId === targetId,
-        ),
+      recordSourceAnchors &&
+      targetId !== null &&
+      (comments.data?.comments ?? []).some(
+        (comment) =>
+          comment.targetId !== targetId &&
+          !comment.parentCommentId &&
+          parseReviewAnchor(comment.anchor)?.sourceAnchor,
       ),
-    [comments.data?.comments, coveredTargets, targetId],
+    [comments.data?.comments, recordSourceAnchors, targetId],
   );
+  const liveIndex = useMemo(
+    () => (liveElements ? indexFrameElements(liveElements) : null),
+    [liveElements],
+  );
+  const frameIndex = useMemo(
+    () => (frameElements ? indexFrameElements({ ...frameElements }) : null),
+    [frameElements],
+  );
+  const boardFrameIndexes = useMemo(
+    () =>
+      targetId === null
+        ? Object.values(allFrameElements).map((elements) =>
+            indexFrameElements({ ...elements }),
+          )
+        : [],
+    [allFrameElements, targetId],
+  );
+  const { threads, hiddenPinCount } = useMemo(() => {
+    const all = comments.data?.comments ?? [];
+    const onFrame = new Map<string, Record<string, unknown>>();
+    const drawnOnAFrame = new Set<string>();
+    let hidden = 0;
+    if (targetId === null && boardFrameIndexes.length > 0) {
+      for (const comment of all) {
+        if (comment.parentCommentId) continue;
+        if (
+          boardFrameIndexes.some(
+            (index) =>
+              anchorOnFrame(comment.anchor, index).status === "on-frame",
+          )
+        ) {
+          drawnOnAFrame.add(comment.threadId);
+        }
+      }
+    }
+    const placeIndex = frameIndex ?? liveIndex;
+    if (targetId !== null && placeIndex) {
+      for (const comment of all) {
+        if (comment.targetId === targetId || comment.parentCommentId) continue;
+        const result = anchorOnFrame(comment.anchor, placeIndex);
+        if (result.status === "on-frame") {
+          onFrame.set(comment.threadId, result.anchor);
+        } else if (
+          result.status === "missing" ||
+          (!frameIndex && parseReviewAnchor(comment.anchor)?.sourceAnchor)
+        ) {
+          hidden += 1;
+        }
+      }
+    }
+    return {
+      hiddenPinCount: hidden,
+      threads: buildReviewThreads(
+        all.flatMap((comment) => {
+          const anchor = onFrame.get(comment.threadId);
+          if (anchor) {
+            return [comment.parentCommentId ? comment : { ...comment, anchor }];
+          }
+          if (drawnOnAFrame.has(comment.threadId)) return [];
+          const own =
+            targetId === null
+              ? comment.targetId === null ||
+                !coveredTargets.has(comment.targetId)
+              : comment.targetId === targetId;
+          return own ? [comment] : [];
+        }),
+      ),
+    };
+  }, [
+    boardFrameIndexes,
+    comments.data?.comments,
+    coveredTargets,
+    frameIndex,
+    liveIndex,
+    targetId,
+  ]);
   const discussion = comments.data?.discussion;
   const normalizedCurrentUserEmail =
     currentUserEmail?.trim().toLowerCase() || null;
@@ -1375,7 +1588,7 @@ export function ReviewCanvasPins({
         targetId === null && boardGeometry
           ? materializeBoardReviewAnchor(effectiveAnchor, boardGeometry)
           : parseReviewAnchor(effectiveAnchor);
-      if (parsed?.relativePoint && canvas) {
+      if ((parsed?.nodeId || parsed?.selector) && canvas) {
         const nodeId = parsed.nodeId;
         const nodeElement = nodeId ? findNodeElement(canvas, nodeId) : null;
         // A repeated data-loc resolves to no node element; the saved selector names this instance.
@@ -1394,7 +1607,7 @@ export function ReviewCanvasPins({
         const point = relativeElementCanvasPoint(
           canvas,
           element,
-          parsed.relativePoint,
+          parsed.relativePoint ?? NODE_PIN_ANCHOR,
           frameGeometry,
         );
         if (point) {
@@ -1414,7 +1627,10 @@ export function ReviewCanvasPins({
         );
         if (point) return { point, source: "point" };
       }
-      return getReviewPinPosition(effectiveAnchor, screenAnchorId);
+      const fallback = getReviewPinPosition(effectiveAnchor, screenAnchorId);
+      return fallback && (parsed?.nodeId || parsed?.selector)
+        ? { ...fallback, source: "point" as const }
+        : fallback;
     },
     [
       boardGeometry,
@@ -1492,11 +1708,6 @@ export function ReviewCanvasPins({
       newDraftRef.current.clear();
     cancelDraft();
   }, [cancelDraft, draftMode, focusReturnTo]);
-  // The card or draft is unmounted by the time this runs, so focus is not
-  // dropped to <body>. A deleted thread has no pin left and a draft never had
-  // one: focus moves to the nearest pin, else the overlay's fallback target,
-  // else the Pin comment tool once the overlay has unmounted with its last pin,
-  // unless the user already put focus somewhere else.
   useEffect(() => {
     if (activeThreadId !== null || draftComposerOpen) return;
     const target = focusReturnRef.current;
@@ -1511,6 +1722,9 @@ export function ReviewCanvasPins({
     }
     if (!focusIsLost(document.activeElement)) return;
     (
+      (target.threadId === null && keyboardDraftRef.current
+        ? placementRef.current
+        : null) ??
       nearestPin(target, pins) ??
       focusFallbackRef.current ??
       document.querySelector<HTMLElement>(COMMENT_TOOL_SELECTOR)
@@ -1519,16 +1733,16 @@ export function ReviewCanvasPins({
   const copyThreadLink = useCallback(
     async (thread: ReviewThread) => {
       if (!navigator.clipboard) {
-        toast.error(t("review.copyLinkFailed"));
+        toast.add({ type: "error", title: t("review.copyLinkFailed") });
         return;
       }
       const link = new URL(window.location.href);
       link.hash = `comment=${encodeURIComponent(thread.root.threadId)}`;
       try {
         await navigator.clipboard.writeText(link.toString());
-        toast.success(t("review.linkCopied"));
+        toast.add({ type: "success", title: t("review.linkCopied") });
       } catch {
-        toast.error(t("review.copyLinkFailed"));
+        toast.add({ type: "error", title: t("review.copyLinkFailed") });
       }
     },
     [t],
@@ -1630,7 +1844,7 @@ export function ReviewCanvasPins({
           const currentRevision = revisionConflictRevision(error);
           if (currentRevision !== null) {
             setEditRevision({ comment, revision: currentRevision });
-            toast.error(t("review.editChanged"));
+            toast.add({ type: "error", title: t("review.editChanged") });
             return;
           }
           reportWriteFailure(error, { label: t("review.postFailed") });
@@ -1850,7 +2064,7 @@ export function ReviewCanvasPins({
     const anchors = new Map<string, string | null>();
     for (const thread of threads) {
       const parsed = parseReviewAnchor(thread.root.anchor);
-      if (parsed?.selector && parsed.relativePoint) {
+      if (parsed?.selector) {
         anchors.set(parsed.selector, parsed.nodeId ?? null);
       }
     }
@@ -1893,6 +2107,34 @@ export function ReviewCanvasPins({
     });
     return () => correlationIds.forEach((id) => callbacks.delete(id));
   }, [canvas, frameNodeGeometry, selectorOnlyAnchors]);
+
+  useEffect(() => {
+    const iframe = canvas?.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    if (!iframe?.contentWindow || !hasPinsFromFrames) {
+      setLiveElements(null);
+      return;
+    }
+    const callbacks = frameCallbacksRef.current;
+    const correlationId = crypto.randomUUID();
+    const timer = window.setTimeout(() => {
+      callbacks.set(correlationId, (payload) => {
+        const { elements } = payload;
+        if (elements && typeof elements === "object") {
+          setLiveElements(elements as Record<string, CapturedElement>);
+        }
+      });
+      iframe.contentWindow?.postMessage(
+        { type: "agent-native:review-source-elements", correlationId },
+        "*",
+      );
+    }, 400);
+    return () => {
+      window.clearTimeout(timer);
+      callbacks.delete(correlationId);
+    };
+  }, [canvas, hasPinsFromFrames, layoutTick]);
 
   useEffect(() => {
     if (
@@ -2022,8 +2264,7 @@ export function ReviewCanvasPins({
         if (isRenderedElement(element)) {
           element.scrollIntoView({ block: "center", inline: "center" });
           const previousBoxShadow = element.style.boxShadow;
-          element.style.boxShadow =
-            "0 0 0 2px var(--design-editor-accent-color, #2563eb)";
+          element.style.boxShadow = "0 0 0 2px var(--fill-brand)";
           window.setTimeout(() => {
             element.style.boxShadow = previousBoxShadow;
           }, 700);
@@ -2166,7 +2407,19 @@ export function ReviewCanvasPins({
         setActiveThreadId(null);
         return;
       }
-      if (active) onClose();
+      if (active) {
+        cancelPlacement();
+        if (placementRef.current === document.activeElement) {
+          const invoker = placementInvokerRef.current;
+          const tool = document.querySelector<HTMLElement>(
+            COMMENT_TOOL_SELECTOR,
+          );
+          (tool ?? (invoker?.isConnected ? invoker : null))?.focus({
+            preventScroll: true,
+          });
+        }
+        onClose();
+      }
     },
   };
   useEffect(() => {
@@ -2375,7 +2628,6 @@ export function ReviewCanvasPins({
       const frameY =
         (clientY - iframeRect.top) * (iframe.clientHeight / iframeRect.height);
       frameCallbacksRef.current.set(correlationId, (payload) => {
-        const hitBox = frameBoxFromPayload(payload);
         const nodeId =
           typeof payload.nodeId === "string" ? payload.nodeId : undefined;
         const targetSelector =
@@ -2416,12 +2668,12 @@ export function ReviewCanvasPins({
             return current;
           }
           const anchor = { ...current.anchor, point: current.anchor.point };
+          const sourceAnchor = recordSourceAnchors
+            ? parseSourceAnchor(payload.sourceAnchor)
+            : null;
+          if (sourceAnchor) anchor.sourceAnchor = sourceAnchor;
           const cannotResolveNodeIdentity = Boolean(
             nodeId && !nodeFoundById && !anchorSelector,
-          );
-          const sourceSelectorKeepsIdentity = Boolean(
-            nodeId === current.anchor.nodeId &&
-            anchorSelector?.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX),
           );
           if (nodeFoundById && nodeId) {
             anchor.nodeId = nodeId;
@@ -2434,30 +2686,20 @@ export function ReviewCanvasPins({
           } else if (cannotResolveNodeIdentity && nodeId) {
             anchor.nodeId = nodeId;
             delete anchor.selector;
-            delete anchor.relativePoint;
           }
-          if (
-            anchor.nodeId !== current.anchor.nodeId ||
-            anchor.selector !== current.anchor.selector
-          ) {
-            if (!sourceSelectorKeepsIdentity) delete anchor.relativePoint;
+          if (anchor.nodeId || anchor.selector) {
+            delete anchor.screenPoint;
+            delete anchor.worldPoint;
+            delete anchor.canvasPoint;
           }
-          if (
-            !anchor.relativePoint &&
-            (anchor.nodeId || anchor.selector) &&
-            hitBox &&
-            hitBox.rect.width > 0 &&
-            hitBox.rect.height > 0
-          ) {
-            anchor.relativePoint = {
-              xPct: clampPercent(
-                ((frameX - hitBox.rect.left) / hitBox.rect.width) * 100,
-              ),
-              yPct: clampPercent(
-                ((frameY - hitBox.rect.top) / hitBox.rect.height) * 100,
-              ),
-            };
-          }
+          const refinedElement =
+            nodeElement ??
+            (anchor.selector ? selectorElement(canvas, anchor.selector) : null);
+          const refinedRelative = refinedElement
+            ? elementRelativePoint(canvas, refinedElement, clientX, clientY)
+            : null;
+          if (refinedRelative) anchor.relativePoint = refinedRelative;
+          else delete anchor.relativePoint;
           const metadata = { ...current.metadata };
           if (nodeFoundById) delete metadata.targetSelector;
           else if (anchorSelector) metadata.targetSelector = anchorSelector;
@@ -2483,11 +2725,20 @@ export function ReviewCanvasPins({
           correlationId,
           x: frameX,
           y: frameY,
+          ...(recordSourceAnchors ? { withSourceAnchor: true } : {}),
         },
         "*",
       );
     },
-    [boardGeometry, canPost, canvas, dropCanvasPin, screenAnchorId, targetId],
+    [
+      boardGeometry,
+      canPost,
+      canvas,
+      dropCanvasPin,
+      recordSourceAnchors,
+      screenAnchorId,
+      targetId,
+    ],
   );
 
   const updateRegionPreview = useCallback(
@@ -2640,9 +2891,12 @@ export function ReviewCanvasPins({
   ]);
 
   const handlePlacementPointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (event.button !== 0 || !canvas || !canPost) return;
+    (event: ReactPointerEvent<HTMLButtonElement>) => {
+      if (event.button !== 0 || !canvas || !canPost || placementDragRef.current)
+        return;
+      keyboardDraftRef.current = false;
       placementDragRef.current = {
+        pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
       };
@@ -2653,9 +2907,9 @@ export function ReviewCanvasPins({
   );
 
   const handlePlacementPointerUp = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
+    (event: ReactPointerEvent<HTMLButtonElement>) => {
       const start = placementDragRef.current;
-      if (!start || !canvas) return;
+      if (!start || start.pointerId !== event.pointerId || !canvas) return;
       placementDragRef.current = null;
       suppressPlacementClickRef.current = true;
       const area = workingAreaRect(canvas.getBoundingClientRect());
@@ -2719,7 +2973,7 @@ export function ReviewCanvasPins({
         ? null
         : reviewAgent.resolveMention(chip);
       if (!selection && !isDefaultAgentMention(chip)) {
-        toast.error(t("review.agent.startFailed"));
+        toast.add({ type: "error", title: t("review.agent.startFailed") });
         return;
       }
       void reviewAgent.start({
@@ -2747,7 +3001,11 @@ export function ReviewCanvasPins({
           resourceId,
           targetId,
           kind: "annotation",
-          anchor: pin.anchor,
+          anchor: recordPinCode(
+            pin.anchor,
+            frameElements,
+            frameElements ? frameRunId : liveRunId,
+          ),
           body,
           resolutionTarget: pin.resolutionTarget,
           ...(mentions.length ? { mentions: [...mentions] } : {}),
@@ -2760,6 +3018,7 @@ export function ReviewCanvasPins({
         },
         {
           onSuccess: (comment) => {
+            reportReviewComment?.(recordSourceAnchors ? "interact" : "design");
             cancelDraft();
             // A failed reprompt posted as a comment never was the screen's
             // kept comment, so that stays.
@@ -2780,7 +3039,12 @@ export function ReviewCanvasPins({
     [
       cancelDraft,
       createComment,
+      frameElements,
+      frameRunId,
+      liveRunId,
       onDispatchCommentToAgent,
+      recordSourceAnchors,
+      reportReviewComment,
       resourceId,
       resourceType,
       startAgentFromComment,
@@ -2853,7 +3117,10 @@ export function ReviewCanvasPins({
           throw new Error(delivery.reason ?? "Reprompt was not delivered.");
         }
         setDraftComposerOpen(false);
-        toast.success(t("designEditor.nodeRewrite.sent"));
+        toast.add({
+          type: "success",
+          title: t("designEditor.nodeRewrite.sent"),
+        });
       } catch (error) {
         setPendingRepromptId(null);
         setDraftMode("comment");
@@ -2862,11 +3129,13 @@ export function ReviewCanvasPins({
           fileId: targetId,
           repromptId,
         }).catch(() => {});
-        toast.error(
-          error instanceof Error && error.message
-            ? error.message
-            : t("designEditor.nodeRewrite.sendFailed"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error && error.message
+              ? error.message
+              : t("designEditor.nodeRewrite.sendFailed"),
+        });
       } finally {
         setAgentSubmitting(false);
       }
@@ -2925,19 +3194,32 @@ export function ReviewCanvasPins({
           }
         }
       }
-      if (parsed.relativePoint) {
+      if (parsed.nodeId || parsed.selector) {
         const canvasRect = canvas.getBoundingClientRect();
-        const clientX = canvasRect.left + (point.xPct / 100) * canvasRect.width;
-        const clientY = canvasRect.top + (point.yPct / 100) * canvasRect.height;
-        // A repeated source location has no node element; the saved selector still names the instance.
-        const element =
-          (parsed.nodeId ? findNodeElement(canvas, parsed.nodeId) : null) ??
-          (parsed.selector ? selectorElement(canvas, parsed.selector) : null);
-        const relativePoint = element
-          ? elementRelativePoint(canvas, element, clientX, clientY)
-          : null;
-        if (relativePoint) nextAnchor.relativePoint = relativePoint;
-        else delete nextAnchor.relativePoint;
+        const hit = elementAnchorAtPoint(
+          canvas,
+          canvasRect.left + (point.xPct / 100) * canvasRect.width,
+          canvasRect.top + (point.yPct / 100) * canvasRect.height,
+        );
+        delete nextAnchor.nodeId;
+        delete nextAnchor.selector;
+        delete nextAnchor.relativePoint;
+        if (hit.nodeId) nextAnchor.nodeId = hit.nodeId;
+        if (hit.targetSelector) nextAnchor.selector = hit.targetSelector;
+        const hitRelative =
+          hit.element && (hit.nodeId || hit.targetSelector)
+            ? elementRelativePoint(
+                canvas,
+                hit.element,
+                canvasRect.left + (point.xPct / 100) * canvasRect.width,
+                canvasRect.top + (point.yPct / 100) * canvasRect.height,
+              )
+            : null;
+        if (hitRelative) nextAnchor.relativePoint = hitRelative;
+        if (hit.nodeId || hit.targetSelector) {
+          delete nextAnchor.screenPoint;
+          delete nextAnchor.worldPoint;
+        }
       }
       setOptimisticAnchors((current) => ({
         ...current,
@@ -3007,8 +3289,25 @@ export function ReviewCanvasPins({
     !pendingRepromptId &&
     showPlacementPlane;
   useEffect(() => {
-    if (!planeMounted) clearHoverNode();
-  }, [clearHoverNode, planeMounted]);
+    if (!planeMounted) {
+      clearHoverNode();
+      cancelPlacement();
+      setCursor(PLACEMENT_CENTER);
+      keyboardDraftRef.current = false;
+      return;
+    }
+    const origin = document.activeElement;
+    if (
+      origin === placementRef.current ||
+      placementRef.current?.tabIndex === -1
+    )
+      return;
+    placementInvokerRef.current =
+      origin instanceof HTMLElement && origin !== document.body ? origin : null;
+    if (origin === document.body || origin?.matches(COMMENT_TOOL_SELECTOR)) {
+      placementRef.current?.focus({ preventScroll: true });
+    }
+  }, [cancelPlacement, clearHoverNode, planeMounted]);
 
   const rendersNothing =
     hidden ||
@@ -3016,6 +3315,7 @@ export function ReviewCanvasPins({
     (!active &&
       !draftPin &&
       !deleteCandidate &&
+      hiddenPinCount === 0 &&
       !threads.some((thread) => thread.root.anchor));
   useEffect(() => {
     if (!rendersNothing) setLayoutTick((current) => current + 1);
@@ -3030,7 +3330,7 @@ export function ReviewCanvasPins({
         watchedRegions.clear();
         document
           .querySelectorAll(
-            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
+            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}, ${TOOL_HINT_SELECTOR}`,
           )
           .forEach((region) => {
             watchedRegions.add(region);
@@ -3116,6 +3416,7 @@ export function ReviewCanvasPins({
     !active &&
     !draftPin &&
     !deleteCandidate &&
+    hiddenPinCount === 0 &&
     !threads.some((thread) => thread.root.anchor)
   ) {
     return null;
@@ -3146,7 +3447,20 @@ export function ReviewCanvasPins({
     ),
   });
 
-  const visibleThreads = threads.filter((thread) => thread.root.anchor);
+  const previewBody: HTMLElement | null =
+    canvas.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    )?.contentDocument?.body ?? null;
+  const nodesJudgeable =
+    Object.keys(frameNodeGeometry).length > 0 ||
+    Boolean(previewBody?.firstElementChild);
+  const visibleThreads = threads.filter(
+    (thread) =>
+      thread.root.anchor &&
+      (showResolvedComments ||
+        thread.root.status !== "resolved" ||
+        thread.root.threadId === activeThreadId),
+  );
   const positionedThreads = visibleThreads
     .flatMap((thread) => {
       const position = pinPositionFor(thread.root.threadId, thread.root.anchor);
@@ -3155,6 +3469,9 @@ export function ReviewCanvasPins({
     .map((entry) => ({
       ...entry,
       clientPoint: positionClientPoint(entry.position),
+      detached:
+        nodesJudgeable &&
+        isNodeDetached(entry.thread.root.anchor, entry.position),
     }))
     .filter((entry) => isReviewPointVisible(region, entry.clientPoint));
   // ponytail: bounded review lists make this simple O(n²) cluster scan preferable to a spatial index.
@@ -3200,11 +3517,22 @@ export function ReviewCanvasPins({
   const pinPlacementEnabled = active && canPost && !pendingRepromptId;
   const placementPlaneVisible = pinPlacementEnabled && showPlacementPlane;
   const placementRect = placementPlaneVisible ? workingAreaRect(rect) : rect;
-  const placementHintVisible =
-    placementPlaneVisible &&
-    !draftComposerOpen &&
-    !activeThreadId &&
-    !repromptDraftRequest;
+  const cursorLeft = Math.max(placementRect.left, region.left, 0);
+  const cursorTop = Math.max(placementRect.top, region.top, 0);
+  const cursorRight = Math.min(
+    placementRect.left + placementRect.width,
+    region.left + region.width,
+    window.innerWidth,
+  );
+  const cursorBottom = Math.min(
+    placementRect.top + placementRect.height,
+    region.top + region.height,
+    region.bottomNotch?.top ?? window.innerHeight,
+    window.innerHeight,
+  );
+  const cursorVisible = cursorRight > cursorLeft && cursorBottom > cursorTop;
+  const cursorX = cursorLeft + ((cursorRight - cursorLeft) * cursor.x) / 100;
+  const cursorY = cursorTop + ((cursorBottom - cursorTop) * cursor.y) / 100;
   const highlightRect =
     placementPlaneVisible && canvas && highlightTarget
       ? hoverTargetClientRect(canvas, highlightTarget, frameNodeGeometry)
@@ -3233,36 +3561,113 @@ export function ReviewCanvasPins({
         className="sr-only"
       />
       {placementPlaneVisible ? (
-        <div
+        <SelectionSurface
+          nativeButton
+          ref={placementRef}
+          aria-label={t("designEditor.pinComment")}
+          aria-description={
+            boardGeometry
+              ? t("editPanel.sections.canvas")
+              : (canvas
+                  .closest("[data-screen-card]")
+                  ?.getAttribute("aria-label") ?? undefined)
+          }
+          tabIndex={cursorVisible ? 0 : -1}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Space"
           data-review-click-plane
           data-review-click-plane-target={
             screenAnchorId ?? (boardGeometry ? "board" : undefined)
           }
-          className="fixed z-40 cursor-crosshair"
+          className="group fixed z-40 touch-pinch-zoom"
+          onKeyDown={(event) => {
+            if (
+              event.key === "Escape" &&
+              !overlayEscapes.has(event.nativeEvent) &&
+              !ownedEscapes.has(event.nativeEvent)
+            ) {
+              event.stopPropagation();
+              event.preventDefault();
+              escapeRef.current.close();
+              return;
+            }
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+            const dx =
+              event.key === "ArrowRight"
+                ? 1
+                : event.key === "ArrowLeft"
+                  ? -1
+                  : 0;
+            const dy =
+              event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+            if (!dx && !dy) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const step = event.shiftKey ? 10 : 1;
+            setCursor((point) => ({
+              x: clampPercent(point.x + dx * step),
+              y: clampPercent(point.y + dy * step),
+            }));
+            clearHoverNode();
+          }}
           style={{
             left: placementRect.left,
             top: placementRect.top,
             width: placementRect.width,
             height: placementRect.height,
+            clipPath: placementPlaneClipPath(placementRect),
           }}
           onPointerDown={handlePlacementPointerDown}
           onPointerMove={(event) => {
+            if (
+              placementDragRef.current &&
+              placementDragRef.current.pointerId !== event.pointerId
+            )
+              return;
             updateRegionPreview(event.clientX, event.clientY);
             scheduleHoverNode(event.clientX, event.clientY);
           }}
           onPointerLeave={clearHoverNode}
           onPointerUp={handlePlacementPointerUp}
-          onPointerCancel={handlePlacementPointerUp}
+          onPointerCancel={(event) => {
+            if (placementDragRef.current?.pointerId === event.pointerId)
+              cancelPlacement();
+            clearHoverNode();
+          }}
+          onLostPointerCapture={(event) => {
+            if (placementDragRef.current?.pointerId === event.pointerId)
+              cancelPlacement();
+          }}
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
+            if (
+              event.detail === 0 &&
+              event.clientX === 0 &&
+              event.clientY === 0
+            ) {
+              if (!cursorVisible) return;
+              keyboardDraftRef.current = true;
+              dropPin(cursorX, cursorY);
+              return;
+            }
+            if (placementDragRef.current) return;
             if (suppressPlacementClickRef.current) {
               suppressPlacementClickRef.current = false;
               return;
             }
+            keyboardDraftRef.current = false;
             dropPin(event.clientX, event.clientY);
           }}
-        />
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none fixed hidden size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-fill-brand bg-surface-raised outline-2 outline-line-focus group-focus-visible:block"
+            style={{ left: cursorX, top: cursorY }}
+          />
+          <span className="sr-only" aria-live="polite">
+            {cursor.x}%, {cursor.y}%
+          </span>
+        </SelectionSurface>
       ) : null}
       <div
         data-review-layer
@@ -3272,7 +3677,7 @@ export function ReviewCanvasPins({
         {highlightRect ? (
           <div
             data-review-hover-highlight
-            className="pointer-events-none fixed z-[41] border-2 border-primary bg-primary/10"
+            className="pointer-events-none fixed z-[41] border-2 border-fill-brand bg-fill-brand-subtle"
             style={{
               left: highlightRect.left,
               top: highlightRect.top,
@@ -3284,7 +3689,7 @@ export function ReviewCanvasPins({
         {pinPlacementEnabled && regionPreview ? (
           <div
             data-review-region-preview
-            className="pointer-events-none fixed z-[41] border-2 border-primary bg-primary/10"
+            className="pointer-events-none fixed z-[41] border-2 border-fill-brand bg-fill-brand-subtle"
             style={{
               left: rect.left + (regionPreview.xPct / 100) * rect.width,
               top: rect.top + (regionPreview.yPct / 100) * rect.height,
@@ -3293,16 +3698,16 @@ export function ReviewCanvasPins({
             }}
           />
         ) : null}
-        {placementHintVisible ? (
+        {hiddenPinCount > 0 ? (
           <div
-            className="pointer-events-none fixed top-16 z-[45] flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-popover px-3 py-1.5 text-xs shadow-lg"
-            style={{ left: region.left + region.width / 2 }}
+            data-review-hidden-pins
+            className="pointer-events-none fixed z-[45] rounded-full border border-border bg-popover px-3 py-1.5 text-xs shadow-lg"
+            style={{
+              left: region.left + 8,
+              top: region.top + region.height - 36,
+            }}
           >
-            <IconMessageCircle className="size-3.5 text-primary" />
-            {t("review.clickToPin")}
-            <span className="text-[10px] text-muted-foreground">
-              {t("review.escToExit")}
-            </span>
+            {t("designEditor.pinsNotShown", { count: hiddenPinCount })}
           </div>
         ) : null}
         {pinGroups.map((group) => {
@@ -3324,228 +3729,239 @@ export function ReviewCanvasPins({
               />
             );
           }
-          return group.entries.map(({ thread, position, clientPoint }) => (
-            <ReviewPin
-              key={thread.root.threadId}
-              canvasRect={rect}
-              point={position.point}
-              clientPoint={clientPoint}
-              authors={threadPinAuthors(thread)}
-              commentCount={thread.replies.length + 1}
-              pinRef={(element) => {
-                if (element) {
-                  pinElementsRef.current.set(thread.root.threadId, element);
-                } else {
-                  pinElementsRef.current.delete(thread.root.threadId);
+          return group.entries.map(
+            ({ thread, position, clientPoint, detached }) => (
+              <ReviewPin
+                detached={detached}
+                peek={thread.root}
+                onPanToReveal={onPanToReveal}
+                popoverAnchor={popoverAnchorFor(position.point, clientPoint)}
+                key={thread.root.threadId}
+                canvasRect={rect}
+                point={position.point}
+                clientPoint={clientPoint}
+                authors={threadPinAuthors(thread)}
+                commentCount={thread.replies.length + 1}
+                pinRef={(element) => {
+                  if (element) {
+                    pinElementsRef.current.set(thread.root.threadId, element);
+                  } else {
+                    pinElementsRef.current.delete(thread.root.threadId);
+                  }
+                }}
+                onClick={() => {
+                  if (!draftPin?.draft.trim() && !draftAttachments.length)
+                    setDraftPin(null);
+                  setDraftComposerOpen(false);
+                  setEditCandidate(null);
+                  if (threadIsUnread(thread.root.threadId)) {
+                    setThreadUnread(thread, false);
+                  }
+                  setActiveThreadId(thread.root.threadId);
+                }}
+                active={activeThreadId === thread.root.threadId}
+                resolved={thread.root.status === "resolved"}
+                unread={threadIsUnread(thread.root.threadId)}
+                region={(() => {
+                  const parsed = parseReviewAnchor(
+                    optimisticAnchors[thread.root.threadId] ??
+                      thread.root.anchor,
+                  );
+                  return parsed?.worldRegion && boardGeometry
+                    ? (canvasRegionFromBoardWorldRegion(
+                        parsed.worldRegion,
+                        boardGeometry,
+                      ) ?? parsed.region)
+                    : parsed?.region;
+                })()}
+                canMove={
+                  canPost &&
+                  thread.root.canDelete === true &&
+                  !updateComment.isPending
                 }
-              }}
-              onClick={() => {
-                if (!draftPin?.draft.trim() && !draftAttachments.length)
-                  setDraftPin(null);
-                setDraftComposerOpen(false);
-                setEditCandidate(null);
-                if (threadIsUnread(thread.root.threadId)) {
-                  setThreadUnread(thread, false);
-                }
-                setActiveThreadId(thread.root.threadId);
-              }}
-              active={activeThreadId === thread.root.threadId}
-              resolved={thread.root.status === "resolved"}
-              unread={threadIsUnread(thread.root.threadId)}
-              region={(() => {
-                const parsed = parseReviewAnchor(
-                  optimisticAnchors[thread.root.threadId] ?? thread.root.anchor,
-                );
-                return parsed?.worldRegion && boardGeometry
-                  ? (canvasRegionFromBoardWorldRegion(
-                      parsed.worldRegion,
-                      boardGeometry,
-                    ) ?? parsed.region)
-                  : parsed?.region;
-              })()}
-              canMove={
-                canPost &&
-                thread.root.canDelete === true &&
-                !updateComment.isPending
-              }
-              onMove={(point) => moveThread(thread, point)}
-            >
-              {activeThreadId === thread.root.threadId ? (
-                <ReviewThreadPopover
-                  thread={thread}
-                  canResolve={canResolve}
-                  discussion={discussion}
-                  onReact={react}
-                  pendingReaction={
-                    reactToComment.isPending ? reactToComment.variables : null
-                  }
-                  currentUserEmail={currentUserEmail}
-                  canReply={canPost && thread.root.status === "open"}
-                  canEditComment={(comment) =>
-                    Boolean(
-                      canPost &&
-                      normalizedCurrentUserEmail &&
-                      // An agent's comments carry its owner's address, but
-                      // the words are the agent's.
-                      resolveReviewAgent({
-                        createdBy: comment.createdBy,
-                        authorName: comment.authorName,
-                      }) === null &&
-                      comment.authorEmail?.trim().toLowerCase() ===
-                        normalizedCurrentUserEmail,
-                    )
-                  }
-                  editingCommentId={editCandidate?.id ?? null}
-                  editDraft={editDraft}
-                  editMentions={editMentions}
-                  updating={updateComment.isPending}
-                  onEdit={(comment) => setEditCandidate(comment)}
-                  onEditDraftChange={editDraftState.setText}
-                  onEditMentionsChange={editDraftState.setMentions}
-                  editImages={editImages}
-                  editMaxImages={Math.max(
-                    0,
-                    MAX_REVIEW_COMMENT_IMAGES - editHiddenAttachments.length,
-                  )}
-                  onEditImagesChange={editDraftState.setImages}
-                  editImageTarget={editDraftState.target}
-                  onEditCancel={() => {
-                    editDraftState.clear();
-                    setEditCandidate(null);
-                  }}
-                  onEditSubmit={submitEdit}
-                  unread={threadIsUnread(thread.root.threadId)}
-                  onCopyLink={() => void copyThreadLink(thread)}
-                  onSetUnread={(unread) => setThreadUnread(thread, unread)}
-                  onDeleteThread={() => setDeleteCandidate(thread.root)}
-                  canDeleteThread={
-                    canPost && (thread.root.canDeleteThread ?? false)
-                  }
-                  onDeleteComment={setDeleteCandidate}
-                  canDeleteComment={(comment) =>
-                    canPost && (comment.canDelete ?? false)
-                  }
-                  onAgentAction={
-                    onSendThreadToAgent &&
-                    canResolve &&
-                    thread.root.status === "open"
-                      ? (action) => onSendThreadToAgent(thread, action)
-                      : undefined
-                  }
-                  agentItems={{
-                    suggest: Boolean(reviewAgent),
-                    // The server re-checks; this hides the item for a board
-                    // thread or a screen an agent cannot edit.
-                    apply:
-                      Boolean(reviewAgent) &&
-                      thread.root.targetId != null &&
-                      sourceType === "inline",
-                  }}
-                  agentActionsDisabled={
-                    Boolean(sendingThreadId) ||
-                    Boolean(reviewAgent?.isThreadBusy(thread.root.threadId))
-                  }
-                  reviewAgent={reviewAgent}
-                  anchor={popoverAnchorFor(position.point, clientPoint)}
-                  replyDraft={replyDraft}
-                  replyMentions={replyMentions}
-                  mentionOptions={mentionOptions}
-                  editMentionOptions={peopleMentionOptions}
-                  onMentionQueryChange={onMentionQueryChange}
-                  mentionSearching={mentionSearching}
-                  mentionFailed={mentionFailed}
-                  replyAttachments={replyAttachments}
-                  onReplyAttachmentsChange={replyDraftState.setImages}
-                  replyImageTarget={replyDraftState.target}
-                  onReplyDraftChange={replyDraftState.setText}
-                  onReplyMentionsChange={replyDraftState.setMentions}
-                  onClose={dismissActiveThread}
-                  onReply={() => {
-                    const body = replyDraft.trim();
-                    if (!body && !replyAttachments.length) return;
-                    const sentMentions = replyMentions;
-                    const sentDraft = replyDraftState;
-                    replyComment.mutate(
-                      {
-                        resourceType,
-                        resourceId,
-                        commentId: thread.root.id,
-                        body,
-                        ...(replyMentions.length
-                          ? { mentions: [...replyMentions] }
-                          : {}),
-                        ...(replyAttachments.length
-                          ? {
-                              metadata: {
-                                attachments:
-                                  reviewCommentImageMetadata(replyAttachments),
-                              },
+                onMove={(point) => moveThread(thread, point)}
+              >
+                {activeThreadId === thread.root.threadId ? (
+                  <ReviewThreadPopover
+                    thread={thread}
+                    detached={detached}
+                    canResolve={canResolve}
+                    discussion={discussion}
+                    onReact={react}
+                    pendingReaction={
+                      reactToComment.isPending ? reactToComment.variables : null
+                    }
+                    currentUserEmail={currentUserEmail}
+                    canReply={canPost && thread.root.status === "open"}
+                    canEditComment={(comment) =>
+                      Boolean(
+                        canPost &&
+                        normalizedCurrentUserEmail &&
+                        resolveReviewAgent({
+                          createdBy: comment.createdBy,
+                          authorName: comment.authorName,
+                        }) === null &&
+                        comment.authorEmail?.trim().toLowerCase() ===
+                          normalizedCurrentUserEmail,
+                      )
+                    }
+                    editingCommentId={editCandidate?.id ?? null}
+                    editDraft={editDraft}
+                    editMentions={editMentions}
+                    updating={updateComment.isPending}
+                    onEdit={(comment) => setEditCandidate(comment)}
+                    onEditDraftChange={editDraftState.setText}
+                    onEditMentionsChange={editDraftState.setMentions}
+                    editImages={editImages}
+                    editMaxImages={Math.max(
+                      0,
+                      MAX_REVIEW_COMMENT_IMAGES - editHiddenAttachments.length,
+                    )}
+                    onEditImagesChange={editDraftState.setImages}
+                    editImageTarget={editDraftState.target}
+                    onEditCancel={() => {
+                      editDraftState.clear();
+                      setEditCandidate(null);
+                    }}
+                    onEditSubmit={submitEdit}
+                    unread={threadIsUnread(thread.root.threadId)}
+                    onCopyLink={() => void copyThreadLink(thread)}
+                    onSetUnread={(unread) => setThreadUnread(thread, unread)}
+                    onDeleteThread={() => setDeleteCandidate(thread.root)}
+                    canDeleteThread={
+                      canPost && (thread.root.canDeleteThread ?? false)
+                    }
+                    onDeleteComment={setDeleteCandidate}
+                    canDeleteComment={(comment) =>
+                      canPost && (comment.canDelete ?? false)
+                    }
+                    onAgentAction={
+                      onSendThreadToAgent &&
+                      canResolve &&
+                      thread.root.status === "open"
+                        ? (action) => onSendThreadToAgent(thread, action)
+                        : undefined
+                    }
+                    agentItems={{
+                      suggest: Boolean(reviewAgent),
+                      apply:
+                        Boolean(reviewAgent) &&
+                        thread.root.targetId != null &&
+                        sourceType === "inline",
+                    }}
+                    agentActionsDisabled={
+                      Boolean(sendingThreadId) ||
+                      Boolean(reviewAgent?.isThreadBusy(thread.root.threadId))
+                    }
+                    reviewAgent={reviewAgent}
+                    anchor={popoverAnchorFor(position.point, clientPoint)}
+                    replyDraft={replyDraft}
+                    replyMentions={replyMentions}
+                    mentionOptions={mentionOptions}
+                    editMentionOptions={peopleMentionOptions}
+                    onMentionQueryChange={onMentionQueryChange}
+                    mentionSearching={mentionSearching}
+                    mentionFailed={mentionFailed}
+                    replyAttachments={replyAttachments}
+                    onReplyAttachmentsChange={replyDraftState.setImages}
+                    replyImageTarget={replyDraftState.target}
+                    onReplyDraftChange={replyDraftState.setText}
+                    onReplyMentionsChange={replyDraftState.setMentions}
+                    onClose={dismissActiveThread}
+                    onReply={() => {
+                      const body = replyDraft.trim();
+                      if (!body && !replyAttachments.length) return;
+                      const sentMentions = replyMentions;
+                      const sentDraft = replyDraftState;
+                      replyComment.mutate(
+                        {
+                          resourceType,
+                          resourceId,
+                          commentId: thread.root.id,
+                          body,
+                          ...(replyMentions.length
+                            ? { mentions: [...replyMentions] }
+                            : {}),
+                          ...(replyAttachments.length
+                            ? {
+                                metadata: {
+                                  attachments:
+                                    reviewCommentImageMetadata(
+                                      replyAttachments,
+                                    ),
+                                },
+                              }
+                            : {}),
+                        },
+                        {
+                          onSuccess: (comment) => {
+                            sentDraft.clear();
+                            startAgentFromComment(comment, sentMentions);
+                          },
+                          onError: (error) =>
+                            reportWriteFailure(error, {
+                              label: t("review.replyFailed"),
+                            }),
+                        },
+                      );
+                    }}
+                    onStatusChange={() =>
+                      resolveThread.mutate(
+                        {
+                          resourceType,
+                          resourceId,
+                          threadId: thread.root.threadId,
+                          status:
+                            thread.root.status === "open" ? "resolved" : "open",
+                        },
+                        {
+                          onSuccess: () => {
+                            if (
+                              activeThreadIdRef.current === thread.root.threadId
+                            ) {
+                              focusReturnRef.current = focusReturnTo(
+                                thread.root.threadId,
+                              );
+                              setActiveThreadId(null);
                             }
-                          : {}),
-                      },
-                      {
-                        onSuccess: (comment) => {
-                          sentDraft.clear();
-                          startAgentFromComment(comment, sentMentions);
+                            if (thread.root.status === "open") {
+                              const resolvedToastId = toast.add({
+                                type: "success",
+                                title: t("review.resolved"),
+                                actionProps: {
+                                  children: t("review.undo"),
+                                  onClick: () => {
+                                    toast.close(resolvedToastId);
+                                    resolveThread.mutate({
+                                      resourceType,
+                                      resourceId,
+                                      threadId: thread.root.threadId,
+                                      status: "open",
+                                    });
+                                  },
+                                },
+                              });
+                            } else {
+                              toast.add({
+                                type: "success",
+                                title: t("review.reopen"),
+                              });
+                            }
+                          },
+                          onError: (error) =>
+                            reportWriteFailure(error, {
+                              label: t("review.resolveFailed"),
+                            }),
                         },
-                        onError: (error) =>
-                          reportWriteFailure(error, {
-                            label: t("review.replyFailed"),
-                          }),
-                      },
-                    );
-                  }}
-                  onStatusChange={() =>
-                    resolveThread.mutate(
-                      {
-                        resourceType,
-                        resourceId,
-                        threadId: thread.root.threadId,
-                        status:
-                          thread.root.status === "open" ? "resolved" : "open",
-                      },
-                      {
-                        onSuccess: () => {
-                          // The user may have opened another thread while this
-                          // request was in flight; that one stays open.
-                          if (
-                            activeThreadIdRef.current === thread.root.threadId
-                          ) {
-                            focusReturnRef.current = focusReturnTo(
-                              thread.root.threadId,
-                            );
-                            setActiveThreadId(null);
-                          }
-                          if (thread.root.status === "open") {
-                            toast.success(t("review.resolved"), {
-                              action: {
-                                label: t("review.undo"),
-                                onClick: () =>
-                                  resolveThread.mutate({
-                                    resourceType,
-                                    resourceId,
-                                    threadId: thread.root.threadId,
-                                    status: "open",
-                                  }),
-                              },
-                            });
-                          } else {
-                            toast.success(t("review.reopen"));
-                          }
-                        },
-                        onError: (error) =>
-                          reportWriteFailure(error, {
-                            label: t("review.resolveFailed"),
-                          }),
-                      },
-                    )
-                  }
-                  replying={replyComment.isPending}
-                  resolving={resolveThread.isPending}
-                />
-              ) : null}
-            </ReviewPin>
-          ));
+                      )
+                    }
+                    replying={replyComment.isPending}
+                    resolving={resolveThread.isPending}
+                  />
+                ) : null}
+              </ReviewPin>
+            ),
+          );
         })}
         {draftPin &&
         draftPinPosition &&
@@ -3597,7 +4013,10 @@ export function ReviewCanvasPins({
                 onSubmit={() => {
                   if (draftMode === "reprompt") {
                     if (sourceType !== "inline") {
-                      toast.error(t("designEditor.nodeRewrite.sendFailed"));
+                      toast.add({
+                        type: "error",
+                        title: t("designEditor.nodeRewrite.sendFailed"),
+                      });
                       return;
                     }
                     void submitReprompt(draftPin, draftAttachments);
@@ -3627,41 +4046,38 @@ export function ReviewCanvasPins({
           if (!open && !deleteComment.isPending) setDeleteCandidate(null);
         }}
       >
-        <AlertDialogContent
+        <AlertDialogPopup
           data-review-popover
-          overlayProps={{
+          backdropProps={{
             "data-review-popover": "",
             "data-review-confirmation-overlay": "",
           }}
-          onCloseAutoFocus={(event) => {
-            if (!focusCardAfterDeleteRef.current) return;
+          finalFocus={() => {
+            if (!focusCardAfterDeleteRef.current) return true;
             focusCardAfterDeleteRef.current = false;
-            event.preventDefault();
-            document
-              .querySelector<HTMLElement>("[data-review-thread-card]")
-              ?.focus({ preventScroll: true });
+            return document.querySelector<HTMLElement>(
+              "[data-review-thread-card]",
+            );
           }}
         >
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {deletingThread
-                ? t("review.deleteThreadTitle")
-                : t("review.deleteCommentTitle")}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {deletingThread
-                ? t("review.deleteThreadDescription")
-                : t("review.deleteCommentDescription")}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
+          <AlertDialogTitle>
+            {deletingThread
+              ? t("review.deleteThreadTitle")
+              : t("review.deleteCommentTitle")}
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            {deletingThread
+              ? t("review.deleteThreadDescription")
+              : t("review.deleteCommentDescription")}
+          </AlertDialogDescription>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleteComment.isPending}>
               {t("review.cancel")}
             </AlertDialogCancel>
-            <AlertDialogAction
+            <Button
+              type="button"
               disabled={!deleteCandidate || deleteComment.isPending}
-              onClick={(event) => {
-                event.preventDefault();
+              onClick={() => {
                 const candidate = deleteCandidate;
                 if (!candidate) return;
                 // The optimistic delete unmounts the pin before this succeeds.
@@ -3693,9 +4109,9 @@ export function ReviewCanvasPins({
               {deletingThread
                 ? t("review.deleteThread")
                 : t("review.deleteComment")}
-            </AlertDialogAction>
+            </Button>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AlertDialogPopup>
       </AlertDialog>
     </div>,
     document.body,
@@ -3768,10 +4184,14 @@ function ReviewPin({
   pending = false,
   resolved = false,
   unread = false,
+  detached = false,
+  peek,
+  popoverAnchor,
   region,
   canMove = false,
   onMove,
   onClick,
+  onPanToReveal,
   pinRef,
   children,
 }: {
@@ -3787,15 +4207,61 @@ function ReviewPin({
   pending?: boolean;
   resolved?: boolean;
   unread?: boolean;
+  detached?: boolean;
+  peek?: ReviewComment;
+  popoverAnchor?: ReviewPopoverAnchor;
   region?: ReviewAnchorRegion | undefined;
   canMove?: boolean;
   onMove?: (point: ReviewAnchorPoint) => void;
   onClick: () => void;
+  onPanToReveal?: ((overflow: ReviewCanvasPoint) => void) | undefined;
   pinRef?: Ref<HTMLButtonElement> | undefined;
   children?: ReactNode;
 }) {
   const t = useT();
-  const { formatList } = useFormatters();
+  const formatters = useFormatters();
+  const { formatList } = formatters;
+  const peekId = useId();
+  const intent = usePeekIntent();
+  const pinElementRef = useRef<HTMLButtonElement | null>(null);
+  const setPinElement = useCallback(
+    (element: HTMLButtonElement | null) => {
+      pinElementRef.current = element;
+      if (typeof pinRef === "function") pinRef(element);
+      else if (pinRef) pinRef.current = element;
+    },
+    [pinRef],
+  );
+  const [peekPinSize, setPeekPinSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const peekClickedRef = useRef(false);
+  const peekEnabled =
+    Boolean(peek) && Boolean(popoverAnchor) && !draft && !pending;
+  const peekWanted = peekEnabled && intent.wanted && !active;
+  useLayoutEffect(() => {
+    if (peekWanted) {
+      const pin = pinElementRef.current;
+      if (!pin) return;
+      setPeekPinSize(
+        (current) =>
+          current ?? { width: pin.offsetWidth, height: pin.offsetHeight },
+      );
+      return;
+    }
+    if (!peekEnabled || active) {
+      setPeekPinSize(null);
+      return;
+    }
+    const timer = window.setTimeout(() => setPeekPinSize(null), PEEK_SHRINK_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, peekEnabled, peekWanted]);
+  const peekOpen = peekWanted && peekPinSize !== null;
+  const mirrored =
+    !onPanToReveal &&
+    popoverAnchor !== undefined &&
+    !reviewPinCardFitsAfter(popoverAnchor.clientPoint, popoverAnchor.region);
   const movedRef = useRef(false);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const dragPointRef = useRef<ReviewAnchorPoint | null>(null);
@@ -3877,7 +4343,7 @@ function ReviewPin({
       {region ? (
         <div
           data-review-region
-          className="pointer-events-none fixed z-[44] border-2 border-primary/60 bg-primary/10"
+          className="pointer-events-none fixed z-[44] border-2 border-fill-brand/60 bg-fill-brand-subtle"
           style={{
             left: canvasRect.left + (region.xPct / 100) * canvasRect.width,
             top: canvasRect.top + (region.yPct / 100) * canvasRect.height,
@@ -3886,19 +4352,92 @@ function ReviewPin({
           }}
         />
       ) : null}
+      {peek && peekPinSize && !active ? (
+        <div
+          data-review-peek
+          className="pointer-events-none absolute"
+          style={{
+            left: ((mirrored ? 1 : -1) * peekPinSize.width) / 2,
+            top: peekPinSize.height / 2,
+          }}
+        >
+          <div
+            className={cn("absolute bottom-0", mirrored ? "right-0" : "left-0")}
+          >
+            <CommentPeek
+              id={peekId}
+              open={peekOpen}
+              alignEnd={mirrored}
+              unread={unread}
+              pinSize={peekPinSize}
+              onPointerEnter={intent.enter}
+              onPointerLeave={intent.leave}
+              onClick={() => {
+                peekClickedRef.current = true;
+                intent.dismiss();
+                onClick();
+              }}
+            >
+              <CommentPeekAvatars>
+                {uniqueReviewPinAuthors(authors)
+                  .slice(0, MAX_REVIEW_PIN_AUTHORS)
+                  .map((author, index) => (
+                    <CommentPeekAvatar key={index}>
+                      <ReviewAuthorAvatar
+                        name={author.name?.trim() || author.email?.trim() || ""}
+                        email={author.email}
+                        agent={author.agent}
+                        size={24}
+                        decorative
+                      />
+                    </CommentPeekAvatar>
+                  ))}
+              </CommentPeekAvatars>
+              <CommentPeekHeader>
+                <CommentPeekAuthor>
+                  {peek.authorName?.trim() ||
+                    peek.authorEmail?.trim() ||
+                    t("review.reviewer")}
+                </CommentPeekAuthor>
+                <CommentPeekTime>
+                  <time dateTime={peek.createdAt}>
+                    {formatReviewCommentRelativeTime(
+                      peek.createdAt,
+                      formatters,
+                    )}
+                  </time>
+                </CommentPeekTime>
+              </CommentPeekHeader>
+              <CommentPeekBody>
+                <CommentBody
+                  compact
+                  body={peek.body}
+                  mentions={peek.mentions}
+                />
+              </CommentPeekBody>
+              {commentCount !== undefined && commentCount > 1 ? (
+                <CommentPeekMeta>
+                  {t("review.repliesCount", { count: commentCount - 1 })}
+                </CommentPeekMeta>
+              ) : null}
+            </CommentPeek>
+          </div>
+        </div>
+      ) : null}
       <ReviewPinBadge
         data-review-pin
         data-review-unread={unread ? "true" : undefined}
+        data-review-node-detached={detached ? "true" : undefined}
         authors={authors}
         {...(commentCount !== undefined ? { count: commentCount } : {})}
-        ref={pinRef}
+        ref={setPinElement}
         selected={active}
         resolved={resolved}
         unread={unread}
         pending={pending}
+        peeking={peekPinSize !== null && !active}
         className={cn(
-          "-translate-x-1/2 -translate-y-1/2 hover:scale-110",
-          unread && !active && "ring-2 ring-foreground/70",
+          "-translate-x-1/2 -translate-y-1/2",
           canMove && "cursor-grab active:cursor-grabbing",
         )}
         onClick={(event) => {
@@ -3908,9 +4447,23 @@ function ReviewPin({
             event.preventDefault();
             return;
           }
+          intent.dismiss();
           onClick();
         }}
-        onPointerDown={handlePointerDown}
+        onPointerDown={(event) => {
+          intent.dismiss();
+          handlePointerDown(event);
+        }}
+        onPointerEnter={(event) => {
+          if (event.buttons === 0) intent.enter();
+        }}
+        onPointerLeave={intent.leave}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) intent.focus();
+          else intent.blur();
+        }}
+        onBlur={intent.blur}
+        aria-describedby={peek && peekOpen ? peekId : undefined}
         onKeyDown={(event) => {
           if (!canMove || !onMove || !event.key.startsWith("Arrow")) return;
           const step = event.shiftKey ? 5 : 1;
@@ -3947,7 +4500,21 @@ function ReviewPin({
           canMove ? "ArrowUp ArrowDown ArrowLeft ArrowRight" : undefined
         }
       />
-      {children}
+      <ReviewPeekOriginContext.Provider
+        value={
+          draft
+            ? null
+            : {
+                placement: mirrored
+                  ? REVIEW_PIN_CARD_MIRRORED_PLACEMENT
+                  : REVIEW_PIN_CARD_PLACEMENT,
+                clickedRef: peekClickedRef,
+                panToReveal: onPanToReveal,
+              }
+        }
+      >
+        {children}
+      </ReviewPeekOriginContext.Provider>
     </div>
   );
 }
@@ -3969,7 +4536,7 @@ function ReviewPinCluster({
       data-review-pin-cluster
       authors={threads.map(({ root }) => reviewPinAuthor(root))}
       count={threads.length}
-      className="pointer-events-auto fixed z-[45] -translate-x-1/2 -translate-y-1/2 hover:scale-110"
+      className="pointer-events-auto fixed z-[45] -translate-x-1/2 -translate-y-1/2"
       style={{
         left: canvasRect.left + (point.xPct / 100) * canvasRect.width,
         top: canvasRect.top + (point.yPct / 100) * canvasRect.height,
@@ -3992,6 +4559,8 @@ function ReviewPopoverFrame({
   anchor: ReviewPopoverAnchor;
   children: ReactNode;
 }) {
+  const origin = useContext(ReviewPeekOriginContext);
+  const placement = origin?.placement ?? null;
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
   const measure = useCallback(() => {
@@ -4013,14 +4582,28 @@ function ReviewPopoverFrame({
   const box = getReviewPopoverBox(
     anchor.clientPoint,
     anchor.region,
-    anchor.preferred,
+    placement ?? anchor.preferred,
     height,
+    placement !== null,
   );
+  const revealed = useRef(false);
+  useEffect(() => {
+    const panToReveal = origin?.panToReveal;
+    if (revealed.current || !panToReveal || !placement || height <= 0) return;
+    revealed.current = true;
+    const overflow = getReviewPopoverOverflow(
+      anchor.clientPoint,
+      anchor.region,
+      placement,
+      height,
+    );
+    if (overflow.x !== 0 || overflow.y !== 0) panToReveal(overflow);
+  }, [anchor, height, origin, placement]);
   return (
     <div
       ref={ref}
       data-review-popover
-      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-xl shadow-xl"
+      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-popup shadow-elevation-4"
       style={{
         left: box.left,
         top: box.top,
@@ -4180,6 +4763,7 @@ function reactionsWithPending(
 
 function ReviewThreadPopover({
   thread,
+  detached,
   canResolve,
   discussion,
   onReact,
@@ -4231,6 +4815,7 @@ function ReviewThreadPopover({
   onStatusChange,
 }: {
   thread: ReviewThread;
+  detached: boolean;
   canResolve: boolean;
   discussion?: ReviewDiscussionState | undefined;
   onReact: (commentId: string, reaction: string, active: boolean) => void;
@@ -4287,12 +4872,26 @@ function ReviewThreadPopover({
 }) {
   const t = useT();
   const cardRef = useRef<HTMLDivElement>(null);
-  // The card takes focus when it opens, and again once an edit ends. The reply
-  // field stays collapsed until the user goes there, and an edit focuses its own editor.
+  const peekOrigin = useContext(ReviewPeekOriginContext);
+  const [openedFromPeek] = useState(
+    () => peekOrigin?.clickedRef.current === true,
+  );
+  const peekClicked = useRef(peekOrigin?.clickedRef);
   useEffect(() => {
-    if (editingCommentId === null)
-      cardRef.current?.focus({ preventScroll: true });
-  }, [editingCommentId]);
+    if (peekClicked.current) peekClicked.current.current = false;
+  }, []);
+  useEffect(() => {
+    if (editingCommentId !== null) return;
+    const card = cardRef.current;
+    card?.focus({ preventScroll: true });
+    if (!openedFromPeek || !card) return;
+    const frame = requestAnimationFrame(() =>
+      card
+        .querySelector<HTMLElement>("[data-review-reply-input]")
+        ?.focus({ preventScroll: true }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [editingCommentId, openedFromPeek]);
   const resolvedStatus = thread.root.status === "resolved";
   const canToggleResolution =
     canResolve && (thread.root.status === "open" || resolvedStatus);
@@ -4344,7 +4943,7 @@ function ReviewThreadPopover({
               t("review.reviewer"),
           })}
           editLabel={t("review.editComment")}
-          deleteLabel={t("review.deleteComment")}
+          deleteLabel={`${t("review.deleteComment")}…`}
           onEdit={canEditComment(comment) ? () => onEdit(comment) : undefined}
           // The first comment is the thread; its delete is the thread menu's.
           onDelete={
@@ -4401,9 +5000,7 @@ function ReviewThreadPopover({
             suggestChangesLabel={t("review.suggestChanges")}
             applyAndResolveLabel={t("review.applyChangesAndResolve")}
             copyLinkLabel={t("review.copyLink")}
-            linkCopiedLabel={t("review.linkCopied")}
-            copyLinkFailedLabel={t("review.copyLinkFailed")}
-            deleteLabel={t("review.deleteThread")}
+            deleteLabel={`${t("review.deleteThread")}…`}
             onSendToAgent={onAgentAction && (() => onAgentAction("send"))}
             onSuggestChanges={
               onAgentAction && agentItems.suggest
@@ -4430,6 +5027,11 @@ function ReviewThreadPopover({
         closeLabel={t("review.closeThread")}
       >
         <div className={cn("flex flex-col", !canReply && "pb-3")}>
+          {detached ? (
+            <Text role="status" className="px-3 pt-2 text-fg-muted">
+              {t("review.nodeDetached")}
+            </Text>
+          ) : null}
           {commentItem(thread.root, "root")}
           {thread.replies.map((reply) => commentItem(reply, "reply"))}
         </div>

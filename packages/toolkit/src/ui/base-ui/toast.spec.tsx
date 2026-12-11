@@ -43,6 +43,29 @@ function toastElement(text: string): HTMLElement {
 }
 
 describe("Toast part", () => {
+  it("renders custom content in place of the text and actions, and closes by id", async () => {
+    mount();
+    let id = "";
+    act(() => {
+      id = toast.add({
+        timeout: 0,
+        content: (
+          <button type="button" onClick={() => toast.close(id)}>
+            Custom notice
+          </button>
+        ),
+      });
+    });
+    const notice = await screen.findByRole("button", { name: "Custom notice" });
+    expect(notice.closest(".toast")?.querySelector(".toast-close")).toBeNull();
+    fireEvent.click(notice);
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "Custom notice" }),
+      ).toBeNull(),
+    );
+  });
+
   it("raises a neutral surface toast from outside React, with its title and description", async () => {
     mount();
     act(() => {
@@ -111,7 +134,8 @@ describe("Toast part", () => {
     await waitFor(() => expect(screen.queryByText("Second")).toBeNull());
   });
 
-  it("shows a Spinner while loading, then the promise's success color", async () => {
+  // oracle-change: a resolved promise settles into the neutral toast; success green is opt-in with color: "success"
+  it("shows a Spinner while loading, then a neutral toast when the promise resolves", async () => {
     mount();
     let resolve: (value: string) => void = () => {};
     const promise = new Promise<string>((done) => {
@@ -134,8 +158,18 @@ describe("Toast part", () => {
     });
     const done = await waitFor(() => toastElement("Saved draft"));
     expect(done.dataset.type).toBe("success");
-    expect(done.dataset.color).toBe("success");
+    expect(done.dataset.color).toBe("gray");
     expect(done.querySelector(".spinner")).toBeNull();
+  });
+
+  it("keeps a success-typed toast neutral and only draws green when asked", () => {
+    mount();
+    act(() => {
+      toast.add({ title: "Resolved", type: "success" });
+      toast.add({ title: "Uploaded", color: "success" });
+    });
+    expect(toastElement("Resolved").dataset.color).toBe("gray");
+    expect(toastElement("Uploaded").dataset.color).toBe("success");
   });
 
   it("shows a rejected promise as a danger toast", async () => {

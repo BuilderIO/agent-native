@@ -33,6 +33,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "create-and-link-notion-page",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "delete-document",
   "delete-document-property",
   "delete-content-database",
@@ -68,6 +69,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "restore-content-database",
   "restore-document-version",
   "set-document-discoverability",
+  "set-document-full-width",
   "set-document-property",
   "set-image-alt-text",
   "sync-github-folder",
@@ -262,6 +264,7 @@ export const SUGGESTION_MUTATIONS = new Set([
   "update-resource-suggestion",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
 ]);
 
 const REVIEW_MUTATIONS = new Set([
@@ -270,6 +273,7 @@ const REVIEW_MUTATIONS = new Set([
   "suggest-document-edit",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "create-review-comment",
   "reply-review-comment",
   "resolve-review-thread",
@@ -384,7 +388,8 @@ function eventRefreshesDocumentQuery(eventKey: string, queryName: unknown) {
   // was made on.
   if (
     eventKey === "decide-resource-suggestion" ||
-    eventKey === "decide-resource-suggestion-proposal"
+    eventKey === "decide-resource-suggestion-proposal" ||
+    eventKey === "reopen-resource-suggestion"
   )
     return (
       queryName === "get-document" || queryName === "list-document-properties"

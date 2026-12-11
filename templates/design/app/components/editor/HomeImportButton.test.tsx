@@ -1,9 +1,9 @@
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 // @vitest-environment happy-dom
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
 import {
   readPendingDesignImport,
   clearPendingDesignImport,
@@ -63,15 +63,20 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useFormatters: () => ({ formatNumber: String }),
 }));
 vi.mock("react-router", () => ({ useNavigate: () => mocks.navigate }));
-vi.mock("sonner", () => ({
-  toast: {
-    success: mocks.success,
-    warning: mocks.warning,
-    error: mocks.error,
-    loading: mocks.loading,
-    dismiss: mocks.dismiss,
-  },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: {
+      success: mocks.success,
+      warning: mocks.warning,
+      error: mocks.error,
+      loading: mocks.loading,
+      dismiss: mocks.dismiss,
+    },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 let root: Root;
 let container: HTMLDivElement;
 // oracle-change: Import is one file button now; the Figma link menu item moved to pasting a link into the home prompt (HomeFigmaLinkBubble tests).

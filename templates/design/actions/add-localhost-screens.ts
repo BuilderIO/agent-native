@@ -448,6 +448,13 @@ export default defineAction({
     "canvas as iframe-backed artboards with editable URL metadata.",
   schema: z.object({
     designId: z.string().describe("Design project ID to add screens to."),
+    pageId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Page (list-design-pages) that receives the screens. Omit for the first page.",
+      ),
     connectionId: z
       .string()
       .optional()
@@ -512,6 +519,7 @@ export default defineAction({
   run: async (
     {
       designId,
+      pageId,
       connectionId,
       routes,
       paths,
@@ -1104,6 +1112,7 @@ export default defineAction({
                 designId,
                 filename,
                 fileType: "html",
+                pageId: pageId ?? null,
                 content: url,
                 createdAt: now,
                 updatedAt: now,
