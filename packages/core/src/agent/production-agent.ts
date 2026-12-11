@@ -840,12 +840,8 @@ async function readAppStateForBrowserTab<T>(
   return (await readAppState(tabKey)) as T | null;
 }
 
-/**
- * Called with the caught error when a credential read throws, and with no
- * arguments when a deliberate condition blocks the fallback. The rest tuple
- * keeps "no cause" distinct from a thrown `undefined`.
- */
-type OwnerKeyLookupFailureHandler = (...cause: [cause?: unknown]) => void;
+/** Called with the caught error when a credential read throws. */
+type OwnerKeyLookupFailureHandler = (cause: unknown) => void;
 
 async function getOwnerApiKeyDetailed(
   provider: string,
@@ -855,12 +851,6 @@ async function getOwnerApiKeyDetailed(
   { apiKey: string; credentialProvenance: CredentialProvenance } | undefined
 > {
   if (!ownerEmail) return undefined;
-  let lookupFailed = false;
-  const reportLookupFailure: OwnerKeyLookupFailureHandler = (...cause) => {
-    if (!lookupFailed) return;
-    options?.onLookupFailure?.(...cause);
-    lookupFailed = false;
-  };
   const secretKey =
     PROVIDER_TO_ENV[provider] ?? `${provider.toUpperCase()}_API_KEY`;
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
@@ -880,8 +870,7 @@ async function getOwnerApiKeyDetailed(
           : { email: ownerEmail },
       ));
   } catch (error) {
-    lookupFailed = true;
-    reportLookupFailure(error);
+    options?.onLookupFailure?.(error);
     return undefined;
   }
   try {
@@ -920,14 +909,10 @@ async function getOwnerApiKeyDetailed(
       }
     }
   } catch (error) {
-    lookupFailed = true;
-    reportLookupFailure(error);
+    options?.onLookupFailure?.(error);
     return undefined;
   }
-  if (syntheticTraffic || personalRestricted) {
-    reportLookupFailure();
-    return undefined;
-  }
+  if (syntheticTraffic || personalRestricted) return undefined;
   try {
     const { getSetting } = await import("../settings/store.js");
     const stored = await getSetting(`user-api-key:${provider}:${ownerEmail}`);
@@ -966,14 +951,10 @@ async function getOwnerApiKeyDetailed(
           },
         };
       }
-      reportLookupFailure();
-      return undefined;
     }
-    reportLookupFailure();
     return undefined;
   } catch (error) {
-    lookupFailed = true;
-    reportLookupFailure(error);
+    options?.onLookupFailure?.(error);
     return undefined;
   }
 }
@@ -1139,10 +1120,10 @@ export async function getOwnerApiKeyForEngine(
   },
 ): Promise<ResolvedOwnerApiKey> {
   const lookupState: { failed: boolean } = { failed: false };
-  const reportLookupFailure: OwnerKeyLookupFailureHandler = (...cause) => {
+  const reportLookupFailure: OwnerKeyLookupFailureHandler = (cause) => {
     if (lookupState.failed) return;
     lookupState.failed = true;
-    options?.onLookupFailure?.(...cause);
+    options?.onLookupFailure?.(cause);
   };
   try {
     const provider = engineToProvider(engineName);
@@ -1242,16 +1223,19 @@ export async function resolveOwnerEngineApiKey(input: {
   const resolveForEngine = async (
     engine: string,
   ): Promise<ResolvedOwnerApiKey> => {
-    const failure: { causes: unknown[] } = { causes: [] };
+    // Cast: the callback assigns this, which control-flow narrowing can't see.
+    let failure = { failed: false } as
+      | { failed: false }
+      | { failed: true; cause: unknown };
     const resolved = await getOwnerApiKeyForEngine(engine, input.ownerEmail, {
-      onLookupFailure: (...cause) => {
-        failure.causes.push(...cause);
+      onLookupFailure: (cause) => {
+        failure = { failed: true, cause };
       },
     });
-    if (!resolved.apiKey && failure.causes.length > 0) {
+    if (!resolved.apiKey && failure.failed) {
       assertCredentialStoreReadable({
         lookupFailed: true,
-        cause: failure.causes[0],
+        cause: failure.cause,
       });
     }
     return resolved;
