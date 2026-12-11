@@ -5,6 +5,16 @@ export function matchesQaUrlExpectation(
   app: string,
   expectation: string | RegExp,
 ): boolean {
+  if (
+    typeof expectation === "string" &&
+    (expectation === "/settings#members" ||
+      expectation === "^/settings#members$" ||
+      expectation === `/${app}/settings#members` ||
+      expectation === `^/${app}/settings#members$`)
+  ) {
+    // Legacy mounted-hash target; Decks-2 now routes this pane to /settings/members.
+    return url.pathname === `/${app}/settings/members` && url.search === "";
+  }
   const pattern =
     typeof expectation === "string" ? new RegExp(expectation) : expectation;
   const appPath = `/${app}`;
@@ -22,10 +32,12 @@ export function waitForQaUrl(
   app: string,
   expectation: string,
 ): Promise<void> {
-  const pattern = new RegExp(expectation);
-  return page.waitForURL((url) => matchesQaUrlExpectation(url, app, pattern), {
-    timeout: 20_000,
-  });
+  return page.waitForURL(
+    (url) => matchesQaUrlExpectation(url, app, expectation),
+    {
+      timeout: 20_000,
+    },
+  );
 }
 
 export async function runQaHistoryNavigation(

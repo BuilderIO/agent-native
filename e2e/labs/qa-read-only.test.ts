@@ -238,3 +238,45 @@ await test("read-only Mail QA blocks the actions that write mailbox mirrors, rem
     assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
   }
 });
+
+await test("maps the legacy settings#members expectation to the canonical members route", () => {
+  const url = (path: string) => new URL(`https://labs.agent-native.com${path}`);
+  for (const expectation of [
+    "/decks-2/settings#members",
+    "^/decks-2/settings#members$",
+    "/settings#members",
+    "^/settings#members$",
+  ]) {
+    assert.equal(
+      matchesQaUrlExpectation(
+        url("/decks-2/settings/members"),
+        "decks-2",
+        expectation,
+      ),
+      true,
+      expectation,
+    );
+    for (const path of [
+      "/decks-2/settings",
+      "/decks-2/settings/members-archive",
+      "/decks-2/settings/members/extra",
+      "/decks-2/settings/members?tab=1",
+      "/decks-2/settings/general",
+      "/mail-2/settings/members",
+    ]) {
+      assert.equal(
+        matchesQaUrlExpectation(url(path), "decks-2", expectation),
+        false,
+        `${expectation} ${path}`,
+      );
+    }
+  }
+  assert.equal(
+    matchesQaUrlExpectation(
+      url("/decks-2/settings/members"),
+      "decks-2",
+      "/settings#general",
+    ),
+    false,
+  );
+});
