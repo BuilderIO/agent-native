@@ -1,6 +1,11 @@
 import type { ToolkitAgentChatTranslation } from "../types.js";
 
 const messages: ToolkitAgentChatTranslation = {
+  "settingsOrg.inviteAdminExplanation":
+    "يمكن للمشرفين فقط دعوة الآخرين. اطلب المساعدة من مشرفك لدعوة الآخرين، أو اطلب منه أن يجعلك مشرفًا أيضًا.",
+  "settingsOrg.onlyAdminsCanInvite": "يمكن للمسؤولين فقط دعوة الأعضاء",
+  "settingsOrg.invitationPolicyInvalid":
+    "إعداد الدعوات المحفوظ غير صالح، لذلك لا يمكن إلا للمسؤولين الدعوة. اختر إعدادًا لإصلاحه.",
   "settingsApiKeys.approvedOrigins": "المصادر المعتمدة",
   "settingsApiKeys.originsHint":
     "مصدر HTTPS محدد واحد في كل سطر. يمنع الحقل الفارغ الإرسال. يُسمح بـ HTTP المحلي.",
@@ -30,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "تعذّر تحميل السياق.",
   "composer.contextLinkRequired": "أدخل رابطًا.",
   "composer.submitFailed": "تعذّر الإرسال. حاول مجددًا.",
+  "composer.buildingDesignChanges": "جارٍ إنشاء تغييرات التصميم",
+  "composer.cancelSend": "إلغاء",
   "composer.attachmentsRemainAfterSubmit":
     "تم إرسال الرسالة، لكن ما زالت هناك مرفقات. أزِلها قبل الإرسال مرة أخرى.",
   "composer.addContext": "إضافة سياق",
@@ -68,6 +75,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "انتهى الوقت",
   "agent.failureReason.response": "لا توجد نتيجة صالحة",
   "agent.closed": "أغلق",
+  "approvals.noApprovals": "بدون موافقات",
+  "approvals.noApprovalsDescription":
+    "شغّل الإجراءات دون سؤال، في دردشة هذا التطبيق وللوكلاء الذين تربطهم من الخارج. تظل الإجراءات المقفلة تسأل، ويظل الوكلاء الخارجيون يمرون بصفحة المراجعة حيث يتطلبها الإجراء.",
+  "approvals.actionsTitle": "الإجراءات التي يمكنها السؤال",
+  "approvals.actionsDescription":
+    "اختر الإجراءات التي تسأل قبل تشغيلها في دردشة هذا التطبيق. يظل الوكلاء الذين تربطهم من الخارج، مثل Claude Code، يسألون ما لم يكن خيار «بدون موافقات» مفعّلًا.",
+  "approvals.ask": "اسأل",
+  "approvals.dontAsk": "لا تسأل",
+  "approvals.someCalls": "يسأل في بعض الاستدعاءات",
+  "approvals.locked": "مقفل",
+  "approvals.lockedReason":
+    "لا يتيح لك التطبيق إيقاف هذا. يسأل كلما احتاج هذا الإجراء إلى موافقة.",
+  "approvals.coveredByNoApprovals": "لا يسأل ما دام خيار «بدون موافقات» مفعّلًا.",
+  "approvals.saveError": "تعذّر حفظ هذا الاختيار. حاول مرة أخرى.",
+  "approvals.loadError": "تعذّر تحميل الإجراءات.",
+  "approvals.retry": "إعادة المحاولة",
+  "approvals.empty": "لا يوجد إجراء في هذا التطبيق يطلب الموافقة.",
+  "approvals.askLabel": "اسأل قبل تشغيل {{action}}",
   "approval.alwaysAllow": "السماح دائمًا",
   "approval.alwaysAllowHint": "الموافقة على هذا الأمر المحدد والسماح به دائمًا",
   "approval.alwaysAllowAction": "السماح بهذا الإجراء دائمًا",
@@ -137,6 +162,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "لم يظهر ملخص بعد. يمكنك إعادة المحاولة، لكن قد يكون الوكيل لا يزال يعمل.",
   "onboarding.back": "رجوع",
+  "onboarding.authSocialSignInLabel": "إعداد تسجيل الدخول الاجتماعي على المضيف",
+  "onboarding.authSocialSignInDescription":
+    "عيّن GOOGLE_SIGN_IN_CLIENT_ID وGOOGLE_SIGN_IN_CLIENT_SECRET، أو GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET، لتسجيل الدخول عبر Google. عيّن GITHUB_CLIENT_ID و GITHUB_CLIENT_SECRET لتسجيل الدخول عبر GitHub.",
   "onboarding.chooseRole": "اختر دورك",
   "onboarding.customizeRole": "لنخصص هذه التجربة لك.",
   "onboarding.roleQuestion": "ما الوصف الأفضل لدورك؟",
@@ -242,6 +270,7 @@ const messages: ToolkitAgentChatTranslation = {
     "استخدم Builder.io (مجانًا) أو أعدّ تخزين كائنات متوافقًا مع S3 خاصًا بك.",
   "onboarding.fileStorage.reconnectBuilder": "استخدم Builder.io",
   "onboarding.fileStorage.custom": "استخدم مفاتيح مخصصة",
+  "onboarding.fileStorage.setUp": "إعداد التخزين",
   "onboarding.fileStorage.customDescription":
     "اضبط حاوية متوافقة مع S3 باستخدام عنوان URL عام ثابت.",
   "onboarding.capability.voiceInput.label": "الإدخال الصوتي",
@@ -286,6 +315,12 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "الوكيل",
   "common.you": "أنت",
   "agentPanel.mode": "الوضع",
+  "agentPanel.hostChatFailed": "تعذّر الإرسال إلى الدردشة. حاول مرة أخرى.",
+  "agentPanel.hostChatDraft":
+    "لا يمكن لهذه الدردشة حفظ مسودة. اكتب طلبك في الدردشة.",
+  "agentPanel.hostChatAttachments": "لا يمكن لهذه الدردشة استلام هذه المرفقات.",
+  "agentPanel.hostChatTextOnly":
+    "تم إرسال النص فقط. لا يمكن لهذه الدردشة استلام المرفقات.",
   "agentPanel.uiMode": "واجهة المستخدم",
   "agentPanel.keyScope": "نطاق المفتاح",
   "agentPanel.personalKeyScope": "شخصي",
@@ -598,6 +633,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "الوكلاء المتصلون",
   "mentions.sections.files": "الملفات",
   "mentions.sections.other": "أخرى",
+  "mentions.keyHintClose": "esc إغلاق",
+  "mentions.keyHintMove": "↑↓ تنقّل",
+  "mentions.keyHintPick": "↵ إشارة",
   "mentions.skills": "المهارات",
   "mentions.typeToSearch": "اكتب للبحث...",
   "pastedText.characters": "{{formattedCount}} حرفًا",
@@ -703,6 +741,8 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.errorPrefix": "خطأ: {{message}}",
   "errorMessages.gatewayInternalError":
     "حدث خطأ داخلي في بوابة النموذج قبل أن يتمكن الوكيل من الإجابة. أعد المحاولة بعد قليل، وإذا تكرر الأمر فأرفق معرّف الخطأ الظاهر أدناه.",
+  "errorMessages.modelRefusal":
+    "لا يمكنني المساعدة في هذا الطلب. يمكنني مساعدتك في سؤال آخر.",
   "errorMessages.gatewayNoDetails":
     "لم تُرجع بوابة النموذج أي تفاصيل عن الخطأ وتعذّر على المحادثة الاسترداد. انتظر قليلًا ثم أعد المحاولة، أو ابدأ محادثة جديدة إذا استمرت المشكلة.",
   "errorMessages.creditsLimitReached":
@@ -713,6 +753,8 @@ const messages: ToolkitAgentChatTranslation = {
     "كان مخطط إحدى الأدوات غير صالح، لذلك رفض النموذج الطلب قبل بدئه. يمكن تخطي الأداة غير الصالحة وإعادة محاولة الطلب.",
   "errorMessages.malformedRequest":
     "رفض مزوّد النموذج هذا الطلب لأنه غير صالح، لذلك لم تُعد المحاولة. أعد المحاولة، أو ابدأ محادثة جديدة إذا استمر الأمر.",
+  "errorMessages.requestNotRead":
+    "تعذّر على النموذج قراءة هذا الطلب لأنه كبير أو معقّد جدًا، مثل وجود أدوات كثيرة جدًا، لذلك لم تُعد المحاولة. ابدأ محادثة جديدة أو اختر نموذجًا آخر.",
   "errorMessages.requestTooLarge":
     "تجاوز هذا الطلب حد الحجم على الخادم (HTTP 413). ابدأ دردشة جديدة أو أزل المرفقات أو المراجع الكبيرة، ثم حاول مرة أخرى.",
   "errorMessages.capabilityUnavailable":
@@ -721,6 +763,8 @@ const messages: ToolkitAgentChatTranslation = {
     "لا يمكن لهذا التطبيق إعادة محاولة المطالبة المحفوظة بأمان بعد. حدّث التطبيق ثم حاول مرة أخرى.",
   "errorMessages.runInterrupted": "توقف الوكيل قبل أن يُكمل.",
   "errorMessages.runFailed": "فشل تشغيل الوكيل.",
+  "errorMessages.writeOutcomeUnknown":
+    "توقفت قبل تكرار إجراء الكتابة لأن محاولة سابقة ربما حفظت تغييرات بالفعل ولم أتمكن من تأكيد النتيجة. تحقق مما تم حفظه قبل إعادة المحاولة.",
   "errorMessages.runUnverified":
     "فقدت هذه المحادثة تتبّع الوكيل، وقد يكون لا يزال قيد التشغيل. أعد التحميل لرؤية تقدّمه.",
   "errorMessages.runSignedOut":
@@ -728,9 +772,9 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "رفض النموذج ملفًا مرفقًا، لذلك لم تُرسل هذه الرسالة إطلاقًا. أزل المرفق وأعد المحاولة — تُقرأ ملفات PDF والنصوص العادية وصور JPEG وPNG وGIF وWebP مباشرةً، أما الصيغ الأخرى فيجب رفعها والإشارة إليها برابط.",
   "errorMessages.invalidAttachment":
-    "رفض مزوّد النموذج هذا المرفق بسبب نوعه أو حجمه. للصور، صدّر نسخة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيق ملف مدعومًا أو الصق النص ذي الصلة، ثم أرفقه مجددًا.",
+    "تعذّر على مزوّد النموذج قراءة هذا المرفق. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
   "errorMessages.noProviderConnected":
-    "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > موفّرو الذكاء الاصطناعي، ثم استخدم Builder.io (الخطة المجانية متاحة) أو أضف مفتاح موفّر.",
+    "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > موفّرو الذكاء الاصطناعي، ثم اربط Builder.io أو أضف مفتاح موفّر.",
   "errorMessages.openBuilderSpaceSettings": "فتح إعدادات مساحة Builder",
   "errorMessages.providerAuthentication":
     "رفض مزوّد النموذج مفتاح API المحفوظ. حدّث المفتاح من الإعدادات ← عمليات التكامل ← مفاتيح API، ثم أعد المحاولة.",
@@ -739,6 +783,8 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerHtml": "أرجع المزوّد صفحة خطأ بتنسيق HTML.",
   "errorMessages.providerNetwork":
     "تعذّر الوصول إلى مزوّد النموذج. تحقّق من اتصالك وأعد المحاولة.",
+  "errorMessages.emailVerificationRequired":
+    "تحقّق من عنوان بريد إلكتروني مؤهل لدى حساب أو مساحة مزوّد الذكاء الاصطناعي المتصل، ثم أعد المحاولة.",
   "errorMessages.providerRateLimit":
     "يفرض مزوّد النموذج حاليًا حدًا على معدل طلبات هذه المحادثة. انتظر قليلًا، ثم أعد المحاولة.",
   "errorMessages.providerTransientRejection":
@@ -771,6 +817,10 @@ const messages: ToolkitAgentChatTranslation = {
   "history.searching": "جارٍ البحث...",
   "history.untitledChat": "محادثة",
   "history.yesterday": "أمس",
+  "history.today": "اليوم",
+  "commandMenu.systemGroup": "التطبيق",
+  "share.alreadyInvited": "تمت دعوته بالفعل",
+  "share.notInvitedToPage": "غير مدعو إلى الصفحة",
   "history.mine": "محادثاتي",
   "history.sharedWithYou": "تمت مشاركتها معك",
   "history.showAll": "عرض الكل",
@@ -1272,8 +1322,9 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "لم يعد بالإمكان متابعة هذا التشغيل. أرسل رسالة للمتابعة.",
   "errorMessages.invalidAttachmentNamed":
-    "رفض موفّر النموذج {{name}} لأن تنسيقه أو حجمه غير مدعوم. صدّر الصور بحجم أصغر بصيغة PNG أو JPEG أو GIF أو WebP. للمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة ثم أعد المحاولة.",
-  "recovery.resendVerificationEmail": "إعادة إرسال رسالة التحقق",
+    "تعذّر على مزوّد النموذج قراءة {{name}}. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
+  "recovery.resendVerificationEmail":
+    "إعادة إرسال رسالة التحقق من حساب التطبيق",
   "recovery.sendingVerificationEmail": "جارٍ الإرسال...",
   "recovery.verificationEmailRequested":
     "تم طلب رسالة التحقق. تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها.",
@@ -1294,6 +1345,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "جارٍ التفريع...",
   "recovery.newChatHint":
     "إذا أدت إعادة المحاولة إلى الخطأ نفسه، فابدأ جلسة محادثة جديدة وتابع استنادًا إلى التغييرات التي تمت بالفعل.",
+  "recovery.peerEndpointBlocked": "حُظر اتصال الوكيل النظير",
+  "recovery.peerEndpointBlockedHint":
+    "حظرت سياسة الشبكة العنوان المضبوط للوكيل النظير. يمكن لمسؤول مساحة العمل مراجعة الاتصال.",
+  "recovery.timeoutHistory": "سجل انتهاء المهلة",
   "recovery.backgroundTimeout":
     "بلغ تشغيل الوكيل السابق في الخلفية الحد الزمني قبل الاكتمال. تم الاحتفاظ بالعمل الجزئي؛ تابع أو أعد المحاولة من هنا.",
   "recovery.noProgress":
@@ -1345,6 +1400,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "مطلوب",
   "secrets.searchKeys": "البحث عن مفاتيح...",
   "secrets.usePersonalKey": "استخدام مفتاح شخصي بدلاً من ذلك",
+  "secrets.testing": "جارٍ الاختبار…",
+  "secrets.cannotCheckAlone": "لا يمكن التحقق من هذا المفتاح بمفرده",
   "selection.attached": "تم إرفاق {{formattedCount}} حرفًا من التحديد",
   "selection.attached_zero": "تم إرفاق {{formattedCount}} حرف من التحديد",
   "selection.attached_one": "تم إرفاق {{formattedCount}} حرف من التحديد",
@@ -1502,6 +1559,7 @@ const messages: ToolkitAgentChatTranslation = {
   "share.public": "عام",
   "share.publicDescription": "يمكن لأي شخص لديه الرابط العرض",
   "share.remove": "إزالة",
+  "share.removeInvitee": "إزالة {{email}}",
   "share.role": "الدور",
   "share.searching": "جارٍ البحث...",
   "share.share": "مشاركة",
@@ -1526,6 +1584,10 @@ const messages: ToolkitAgentChatTranslation = {
     "سيتمكن جميع أفراد {{organization}}، بمن فيهم الأعضاء الجدد، من فتح هذا وعرض كل ما فيه، بما في ذلك أي رسائل وملفات ومحتوى آخر. يمكنك تغيير ذلك لاحقًا.",
   "share.confirmOrganizationAction": "المشاركة مع المؤسسة",
   "share.confirmOrganizationSharing": "جارٍ المشاركة...",
+  "share.confirmPublicTitle": "هل تريد المشاركة مع أي شخص لديه الرابط؟",
+  "share.confirmPublicDescription":
+    "سيتمكن أي شخص لديه الرابط، بمن في ذلك أشخاص من خارج مؤسستك، من فتح هذا ورؤية كل ما فيه. يمكنك تغيير ذلك لاحقًا.",
+  "share.confirmPublicAction": "مشاركة بشكل عام",
   "status.resuming": "جارٍ الاستئناف",
   "status.stillWorking": "لا يزال قيد العمل",
   "status.thinking": "يفكّر",
@@ -1549,6 +1611,11 @@ const messages: ToolkitAgentChatTranslation = {
   "tool.askingAgent": "جارٍ سؤال {{agent}}...",
   "tool.elapsed": "انقضت {{duration}}",
   "tool.askingAgentFailed": "حدث خطأ أثناء سؤال {{agent}}",
+  "tool.agentApprovalTitle": "يحتاج {{agent}} إلى موافقتك",
+  "tool.agentApprovalReview": "المراجعة في {{agent}}",
+  "tool.agentApprovalReturn": "وافق عليه في {{agent}}، ثم تابع هنا.",
+  "tool.agentApprovalContinueMessage":
+    "وافقت عليه في {{agent}}. يرجى المتابعة.",
   "tool.failedWithoutDetails": "لا تتوفر تفاصيل للخطأ.",
   "tool.input": "الإدخال",
   "tool.inputWithLabel": "الإدخال - {{label}}",
@@ -2120,6 +2187,7 @@ const messages: ToolkitAgentChatTranslation = {
     "تم مسح بيانات اعتماد التخزين. ستذهب الملفات الجديدة إلى Builder.io.",
   "settings.storage.saveFailed": "تعذّر حفظ تخزين الملفات.",
   "settings.storage.clearFailed": "تعذّر مسح بيانات اعتماد التخزين.",
+  "settings.timezoneLoadFailed": "تعذّر تحميل منطقتك الزمنية.",
   "settings.storage.loadFailed": "تعذّر تحميل إعدادات تخزين الملفات.",
   "settings.storage.retry": "إعادة المحاولة",
   "settings.storage.unreadable":
@@ -2343,6 +2411,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.languageAndRegion": "اللغة والمنطقة",
   "settingsShell.account.languageDescription": "يُطبَّق على جميع أجهزتك.",
   "settingsShell.account.appearance": "المظهر",
+  "settingsShell.account.theme": "السمة",
+  "settingsShell.account.themeSystem": "النظام",
+  "settingsShell.account.themeLight": "فاتح",
+  "settingsShell.account.themeDark": "داكن",
   "settingsShell.account.themeFamily": "نمط السمة",
   "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
   "settingsShell.account.themeFamilyOriginal": "الألوان الأصلية للتطبيق",
@@ -2369,6 +2441,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.passwordSaved": "تم تحديث كلمة المرور",
   "settingsShell.account.photoError": "تعذّر تحديث الصورة.",
   "settingsShell.account.photoUpdated": "تم تحديث الصورة",
+  "settingsShell.account.photoRemoved": "تمت إزالة الصورة",
+  "settingsShell.account.removePhoto": "إزالة الصورة",
+  "settingsShell.account.emailDeliveryUnavailable":
+    "لم يتم إعداد إرسال البريد الإلكتروني هنا",
   "settingsShell.account.profilePhoto": "صورة الملف الشخصي",
   "settingsShell.account.requestCopyDescription":
     "يتحقق أحد المسؤولين من هويتك ويتابع معك.",
@@ -2436,15 +2512,16 @@ const messages: ToolkitAgentChatTranslation = {
     "استخدم بيانات نموذجية في هذا المتصفح للعروض التقديمية.",
   "settingsShell.appGroup.labsFootnote":
     "قد تحتوي هذه الميزات الجديدة غير المستقرة على أخطاء.",
+  "settingsShell.appGroup.labsHostDecided":
+    "هذا الإعداد مضبوط لك، لذا لا يمكن تغييره هنا.",
   "settingsShell.appGroup.labsLoadError": "تعذّر تحميل المختبرات.",
   "settingsShell.appGroup.labsReadError":
     "تعذّرت قراءة هذا الاختيار المحفوظ. اختر تشغيل أو إيقاف لإعداده مجددًا.",
   "settingsShell.appGroup.labsSaveError": "تعذّر تغيير {{lab}}. حاول مرة أخرى.",
+  "settingsShell.appGroup.labsShowAll": "عرض جميع ميزات Labs",
+  "settingsShell.appGroup.labsUseDefault": "استخدام الافتراضي",
   "settingsShell.appGroup.mcpAbout":
     "اربط {{app}} بـ Claude أو ChatGPT أو Cursor أو أي تطبيق ذكاء اصطناعي يدعم MCP. يمكن لهذا التطبيق بعد ذلك العمل في {{app}} نيابةً عنك. ولا يرى إلا ما يمكنك رؤيته.",
-  "settingsShell.appGroup.mcpAppCards": "بطاقات التطبيق في تطبيقات الدردشة",
-  "settingsShell.appGroup.mcpAppCardsDescription":
-    "تعرض الأدوات بطاقات تفاعلية، مثل مسودة بريد إلكتروني يمكنك تعديلها وإرسالها، في تطبيقات الدردشة التي تدعم MCP Apps، مثل Claude وChatGPT. بعد تغيير هذا الإعداد، أعد ربط هذا التطبيق في تطبيق الدردشة.",
   "settingsShell.appGroup.mcpFootnote":
     "للاطلاع على الأدوات التي يستخدمها الوكيل نفسه، راجع {{integrations}}.",
   "settingsShell.appGroup.newAutomation": "أتمتة جديدة",
@@ -2948,6 +3025,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "فتح قائمة الإعدادات",
   "settingsShell.page.apiKeys": "مفاتيح API",
   "settingsShell.page.appGeneral": "عام",
+  "settingsShell.page.approvals": "الموافقات",
   "settingsShell.page.apps": "التطبيقات",
   "settingsShell.page.audit": "سجل التدقيق",
   "settingsShell.page.auth": "المصادقة",
@@ -3213,6 +3291,18 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsInfra.whyImages": "ينشئ صورًا للشرائح والتصاميم.",
   "settingsInfra.whyEmbeddings":
     "يحسّن البحث الدلالي. البحث بالكلمات المفتاحية يعمل بدونه.",
+  "settingsInfra.semanticSearch": "البحث الدلالي",
+  "settingsInfra.semanticSearchOn":
+    "يعثر على الصفحات حسب المعنى إلى جانب الكلمات. يُرسَل نص الصفحات وعمليات البحث إلى مزوّد التضمينات.",
+  "settingsInfra.semanticSearchOff":
+    "متوقف. يطابق البحث الكلمات فقط، ولا يُرسَل أي نص من الصفحات إلى مزوّد التضمينات.",
+  "settingsInfra.semanticSearchUnknown":
+    "تعذّرت معرفة ما إذا كان البحث الدلالي مُفعّلًا.",
+  "settingsInfra.semanticSearchTurnedOn":
+    "البحث الدلالي مُفعّل. تتم فهرسة الصفحات الحالية في الخلفية.",
+  "settingsInfra.semanticSearchTurnedOff":
+    "البحث الدلالي متوقف. تم حذف متجهات الصفحات المخزّنة.",
+  "settingsInfra.semanticSearchSaveFailed": "تعذّر تغيير البحث الدلالي.",
   "settingsInfra.designSystem": "ذكاء نظام التصميم",
   "settingsInfra.whyDesignSystem":
     "يُبقي الشرائح والتصاميم المُنشأة متوافقة مع علامتك التجارية.",
@@ -3391,6 +3481,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptReconnect": "إعادة الاتصال",
   "settingsModel.chatgptSelectAccount": "حساب ChatGPT",
   "settingsModel.chatgptUsageLimit": "تم بلوغ حد الاستخدام لخطة ChatGPT.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "أشِر إلى Claude Code وCodex في التعليقات. يعملان بخططك الخاصة، على جهازك، عبر T3 Code.",
+  "settingsModel.t3CodeConnect": "ربط",
+  "settingsModel.t3CodeReadOnly": "للقراءة فقط",
+  "settingsModel.t3CodeCanStart": "يمكنه بدء سلاسل",
+  "settingsModel.t3CodeReadOnlyHint":
+    "لا يمكن بدء سلاسل في وضع القراءة فقط. أعد الربط واختر Supervised أو أعلى حتى يتمكن وكلاؤك من الرد.",
+  "settingsModel.t3CodeNoAgents":
+    "لا يوجد Claude Code أو Codex مسجّل الدخول في T3 Code.",
+  "settingsModel.t3CodeSignInAgain":
+    "سيطلب منك T3 تسجيل الدخول مجددًا في {{date}}.",
+  "settingsModel.t3CodeReconnectHint":
+    "أنهى T3 Code تسجيل الدخول هذا. أعد الربط لتشير إلى وكلائك مرة أخرى.",
+  "settingsModel.t3CodeUnreachable":
+    "تعذّر الوصول إلى T3 Code. تأكد من أنه يعمل وأن T3 Connect مفعّل لهذا الجهاز.",
+  "settingsModel.t3CodeDialogTitle": "ربط T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "تُرسل إشاراتك إلى T3 Code على جهازك. تبقى عمليات تسجيل دخولك إلى Claude Code وCodex هناك، ولا يراها هذا التطبيق أبدًا.",
+  "settingsModel.t3CodeDialogStep1":
+    "على الجهاز الذي ستعمل عليه وكلاؤك، افتح Settings › Sharing & access في T3 Code، واختر Use in another app (MCP)، ثم Something else…، وانسخ الرابط.",
+  "settingsModel.t3CodeDialogStep2":
+    "الصقه هنا. يجب أن يكون T3 Connect مفعّلًا ليتمكن هذا التطبيق من الوصول إلى جهازك.",
+  "settingsModel.t3CodeAddressLabel": "عنوان MCP الخاص بـ T3 Code",
+  "settingsModel.t3CodeAccessHint":
+    "بعد ذلك يسألك T3 Code عمّا يُسمح لهذا التطبيق بفعله. اختر Supervised أو أعلى حتى يتمكن وكلاؤك من الرد.",
+  "settingsModel.t3CodeContinue": "المتابعة إلى T3 Code",
+  "settingsModel.t3CodeChecking": "جارٍ التحقق…",
+  "settingsModel.t3CodeAddressHttp":
+    "استخدم عنوان https الذي يمنحك إياه T3 Connect. لا يمكن إكمال تسجيل الدخول بعنوان http عادي.",
+  "settingsModel.t3CodeAddressInvalid":
+    "هذا ليس عنوان ويب. انسخه باستخدام Copy MCP URL في T3 Code.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "يجب أن ينتهي العنوان بـ /mcp. انسخه باستخدام Copy MCP URL في T3 Code.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "تعذّر الوصول إلى T3 Code على هذا العنوان. فعّل T3 Connect لهذا الجهاز في T3 Code، واستخدم العنوان الذي يمنحه Copy MCP URL.",
+  "settingsModel.t3CodeDisconnectTitle": "هل تريد فصل T3 Code؟",
+  "settingsModel.t3CodeDisconnectDescription":
+    "سيختفي Claude Code وCodex من قائمة @، وسيُطلب من T3 Code إنهاء تسجيل الدخول هذا. يمكنك إعادة الربط في أي وقت.",
   "settingsModel.checkAgain": "التحقق مرة أخرى",
   "settingsModel.checkedJustNow": "تم التحقق الآن.",
   "settingsModel.checkedOn": "تم التحقق في {{date}}.",
@@ -3612,7 +3741,7 @@ const messages: ToolkitAgentChatTranslation = {
   "message.responseFailed": "فشل الرد",
   "message.waitingForApproval": "في انتظار الموافقة",
   "message.waitingForInput": "في انتظار الإدخال",
-  "message.workSummaryFailedCount": "{{summary}}، فشل {{count}}",
+  "message.workSummaryFailedCount": "{{summary}}، المحاولات الفاشلة: {{count}}",
   "message.taskStatusPending": "قيد الانتظار",
   "message.taskStatusRunning": "قيد التشغيل",
   "message.taskStatusCompleted": "تم",
@@ -3684,6 +3813,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpApps.openInNewTab": "فتح في علامة تبويب جديدة",
   "mcpApps.initFailed": "تعذّرت تهيئة تطبيق MCP.",
   "mcpApps.readOnly": "تطبيق MCP المحفوظ هذا للقراءة فقط.",
+  "markdown.opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
   "iframeEmbed.blocked": "تم حظر التضمين",
   "iframeEmbed.missingSrc": "المصدر مفقود",
   "iframeEmbed.crossOrigin": "عنوان URL من مصدر مختلف غير مسموح به",
@@ -3693,6 +3823,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "عرض {{count}} من الأسطر السابقة",
   "toolCells.showMoreLines": "عرض {{count}} من الأسطر الإضافية",
   "toolCells.partial": "جزئي",
+  "toolCells.callPeer": "استدعاء {{agent}}",
+  "toolCells.notRun": "لم يُنفّذ",
   "toolCells.timedOut": "انتهت المهلة",
   "toolCells.exitCode": "رمز الخروج {{code}}",
   "toolCells.copyOutput": "نسخ المخرجات",
@@ -3831,8 +3963,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "يستخدم النموذج الافتراضي",
   "composer.modelDescription.claude-opus-5-5":
     "أقوى نموذج Claude للمهام المعقدة",
-  "composer.modelDescription.gpt-6-1-sol": "أقوى نموذج GPT للاستدلال المعقد",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "أقوى نموذج GPT للاستدلال المعقد",
+  "composer.modelDescription.gemini-4-carbon":
     "أقوى نموذج Gemini للمهام المعقدة",
   "composer.modelDescription.claude-sonnet-5-5":
     "توازن بين السرعة والقدرة للعمل اليومي",
@@ -3842,7 +3974,7 @@ const messages: ToolkitAgentChatTranslation = {
     "أسرع نموذج Claude للمهام السريعة",
   "composer.modelDescription.gpt-6-luna":
     "نموذج GPT سريع وأقل تكلفة للمهام اليومية",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "نموذج Gemini سريع للمهام اليومية",
   "composer.modelDescription.gpt-5-4-mini": "نموذج GPT صغير ومنخفض التكلفة",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3889,6 +4021,26 @@ const messages: ToolkitAgentChatTranslation = {
   "workSteps.editing": "جارٍ تعديل الملفات",
   "workSteps.runningCommands": "جارٍ تشغيل الأوامر",
   "workSteps.runningActions": "جارٍ تشغيل الإجراءات",
+  "workSteps.sourcesUsed": "تم استخدام: {{sources}}",
+  "workSteps.sourcesSeparator": "، ",
+  "workSteps.sourcesDocumentsOne": "صفحة واحدة",
+  "workSteps.sourcesDocumentsOther": "صفحات ({{count}})",
+  "workSteps.sourcesWebOne": "صفحة ويب واحدة",
+  "workSteps.sourcesWebOther": "صفحات ويب ({{count}})",
+  "workSteps.sourcesFilesOne": "ملف واحد",
+  "workSteps.sourcesFilesOther": "ملفات ({{count}})",
+  "workSteps.sourcesSearchesOne": "بحث واحد",
+  "workSteps.sourcesSearchesOther": "عمليات بحث ({{count}})",
+  "workSteps.sourceRead": "تمت القراءة",
+  "workSteps.sourceOpened": "تم الفتح",
+  "workSteps.sourceSearched": "تم البحث",
+  "workSteps.sourceFailedRead": "تعذّرت قراءة {{name}}",
+  "workSteps.sourceFailedOpen": "تعذّر فتح {{name}}",
+  "workSteps.sourceFailedSearch": "تعذّر البحث عن {{name}}",
+  "workSteps.sourceFailedPage": "تعذّرت قراءة صفحة",
+  "workSteps.sourceFailedFile": "تعذّرت قراءة ملف",
+  "workSteps.sourceFailedWeb": "تعذّر فتح صفحة ويب",
+  "workSteps.sourceFailedSearchAny": "تعذّر البحث",
   "composer.effortDefaultBadge": "موصى به",
   "queue.itemBusy": "سيتم إرسال هذه الرسالة بعد هذا الرد.",
   "queue.itemBlocked": "تعذر إرسال هذه الرسالة. أزلها وأرسلها مرة أخرى.",
@@ -3955,6 +4107,264 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.voiceChatSaveError":
     "تعذّر حفظ إعدادات المحادثة الصوتية.",
   "voice.dictation.cancelTranscription": "إلغاء التفريغ النصي",
+  "common.noData": "لا توجد بيانات",
+  "common.rowsPerPage": "الصفوف في كل صفحة:",
+  "dashboardMode.columnResizePersonal":
+    "اسحب لتغيير الحجم لك وحدك. انقر نقرًا مزدوجًا لإعادة التعيين.",
+  "dashboardMode.columnResizeShared": "اسحب لتغيير الحجم للجميع",
+  "sessions.watchReplay": "مشاهدة إعادة التشغيل",
+  "sqlDashboard.calloutSeverityCritical": "حرج",
+  "sqlDashboard.calloutSeverityInfo": "معلومات",
+  "sqlDashboard.calloutSeverityWarning": "تحذير",
+  "sqlDashboard.chartPointLimitFirst":
+    "عرض أول {{shown}} من أصل {{total}} نقطة",
+  "sqlDashboard.chartPointLimitLast": "عرض آخر {{shown}} من أصل {{total}} نقطة",
+  "sqlDashboard.chartPointLimitNewest":
+    "عرض أحدث {{shown}} من أصل {{total}} نقطة",
+  "sqlDashboard.collapseDescription": "طي الوصف",
+  "sqlDashboard.columnFormat": "التنسيق",
+  "sqlDashboard.columnFormatCurrency": "عملة",
+  "sqlDashboard.columnFormatDate": "تاريخ",
+  "sqlDashboard.columnFormatDuration": "المدة (بالثواني)",
+  "sqlDashboard.columnFormatNumber": "رقم",
+  "sqlDashboard.columnFormatPercent": "نسبة مئوية",
+  "sqlDashboard.columnFormatText": "نص عادي",
+  "sqlDashboard.columnHide": "إخفاء العمود",
+  "sqlDashboard.columnName": "اسم العمود",
+  "sqlDashboard.columnRename": "إعادة تسمية العمود",
+  "sqlDashboard.columnResize": "تغيير حجم العمود",
+  "sqlDashboard.columnShow": 'إظهار "{{name}}"',
+  "sqlDashboard.columnShowHidden": "إظهار الأعمدة المخفية",
+  "sqlDashboard.drilldownChartPoints": "نقاط المخطط",
+  "sqlDashboard.drilldownNextPage": "الصفحة التالية لنقاط المخطط",
+  "sqlDashboard.drilldownPageRange":
+    "عرض {{start}}–{{end}} من إجمالي {{total}}",
+  "sqlDashboard.drilldownPreviousPage": "الصفحة السابقة لنقاط المخطط",
+  "sqlDashboard.expandDescription": "توسيع الوصف",
+  "sqlDashboard.filterSeries": "Filter",
+  "sqlDashboard.funnelCompleted": "أكمل",
+  "sqlDashboard.funnelLeft": "غادر التطبيق",
+  "sqlDashboard.funnelLeftHere": "غادر التطبيق هنا",
+  "sqlDashboard.funnelMovedOn": "تابع دون أيٍّ منهما",
+  "sqlDashboard.funnelOptional": "اختياري",
+  "sqlDashboard.funnelShown": "عُرضت على {{count}}",
+  "sqlDashboard.funnelShownLabel": "عُرضت على",
+  "sqlDashboard.funnelSkipped": "تخطّى",
+  "sqlDashboard.hide": "Hide",
+  "sqlDashboard.metricComparisonBetter": "{{comparison}} (أفضل)",
+  "sqlDashboard.metricComparisonDown":
+    "انخفاض بمقدار {{change}} عن {{previous}}، {{period}}",
+  "sqlDashboard.metricComparisonFlat": "بلا تغيير عن {{previous}}، {{period}}",
+  "sqlDashboard.metricComparisonNoChange": "بلا تغيير",
+  "sqlDashboard.metricComparisonPoints": "{{value}} نقطة",
+  "sqlDashboard.metricComparisonPreviousPeriod": "الفترة السابقة",
+  "sqlDashboard.metricComparisonUp":
+    "ارتفاع بمقدار {{change}} عن {{previous}}، {{period}}",
+  "sqlDashboard.metricComparisonVs": "مقارنةً مع {{period}}",
+  "sqlDashboard.metricComparisonWorse": "{{comparison}} (أسوأ)",
+  "sqlDashboard.multiColumnSortHelp":
+    "انقر للفرز. انقر مع الضغط على Shift لإضافة فرز آخر.",
+  "sqlDashboard.noXValue": "بلا قيمة",
+  "filters.filter": "تصفية",
+  "filters.toolbar": "شريط التصفية",
+  "filters.clear": "مسح",
+  "filters.done": "تم",
+  "filters.back": "رجوع",
+  "filters.apply": "تطبيق",
+  "filters.copyLink": "نسخ الرابط",
+  "filters.linkCopied": "تم نسخ الرابط",
+  "filters.copyFailed": "تعذّر نسخ الرابط",
+  "filters.activeRules": "القواعد المطبّقة: {{number}}",
+  "filters.matchSentence": "عرض {{items}} التي تطابق {{mode}} هذه القواعد",
+  "filters.modeAll": "كل",
+  "filters.modeAny": "أيًّا من",
+  "filters.and": "و",
+  "filters.or": "أو",
+  "filters.modeAllDescription": "يجب أن تتطابق كل قاعدة (AND)",
+  "filters.modeAnyDescription": "تكفي مطابقة قاعدة واحدة (OR)",
+  "filters.switchMode": "تغيير طريقة دمج القواعد",
+  "filters.groupSentence": "تطابق {{mode}} هذه القواعد:",
+  "filters.addRule": "إضافة قاعدة",
+  "filters.addGroup": "إضافة مجموعة",
+  "filters.removeRule": "إزالة القاعدة",
+  "filters.removeGroup": "إزالة المجموعة",
+  "filters.removeChip": "إزالة {{label}}",
+  "filters.groupChip": "({{rules}})",
+  "filters.noRules": "لا توجد قواعد بعد. أضف قاعدة لتضييق القائمة.",
+  "filters.fieldValue": "{{field}}: {{value}}",
+  "filters.quoted": "«{{value}}»",
+  "filters.chipNot": "ليس {{value}}",
+  "filters.chipOperator": "{{operator}} {{value}}",
+  "filters.chooseValue": "اختر قيمة",
+  "filters.pickField": "اختر حقلًا",
+  "filters.searchFieldsAndValues": "ابحث في الحقول والقيم…",
+  "filters.search": "بحث…",
+  "filters.fields": "الحقول",
+  "filters.values": "القيم",
+  "filters.noFieldMatch": "لا شيء يطابق «{{query}}».",
+  "filters.noValueMatch":
+    "لا يوجد شيء باسم «{{query}}». لا تستخدم عوامل التصفية إلا القيم الموجودة.",
+  "filters.noValueMatchNoun":
+    "لا يوجد {{noun}} باسم «{{query}}». لا تستخدم عوامل التصفية إلا {{nouns}} الموجودة.",
+  "filters.noOptions": "لا يوجد ما يمكن اختياره بعد.",
+  "filters.nobody": "لا أحد",
+  "filters.yes": "نعم",
+  "filters.no": "لا",
+  "filters.typeValue": "اكتب قيمة",
+  "filters.enterNumber": "أدخل رقمًا",
+  "filters.exactDate": "تاريخ محدد",
+  "filters.relativeRange": "نطاق نسبي",
+  "filters.startDate": "تاريخ البدء",
+  "filters.endDate": "تاريخ الانتهاء",
+  "filters.dateBetween": "{{start}} – {{end}}",
+  "filters.dateTimeFormat": "YYYY-MM-DD أو YYYY-MM-DD HH:MM",
+  "filters.op.is": "هو",
+  "filters.op.isNot": "ليس",
+  "filters.op.isAnyOf": "أي من",
+  "filters.op.isNoneOf": "ليس أيًّا من",
+  "filters.op.isEmpty": "فارغ",
+  "filters.op.isNotEmpty": "غير فارغ",
+  "filters.op.hasAnyOf": "يحتوي على أي من",
+  "filters.op.hasNoneOf": "لا يحتوي على أي من",
+  "filters.op.hasNone": "لا يحتوي على شيء",
+  "filters.op.hasSome": "يحتوي على شيء",
+  "filters.op.contains": "يحتوي على",
+  "filters.op.doesNotContain": "لا يحتوي على",
+  "filters.op.startsWith": "يبدأ بـ",
+  "filters.op.endsWith": "ينتهي بـ",
+  "filters.op.isOn": "في يوم",
+  "filters.op.isNotOn": "ليس في يوم",
+  "filters.op.isBefore": "قبل",
+  "filters.op.isAfter": "بعد",
+  "filters.op.isOnOrBefore": "في يوم أو قبله",
+  "filters.op.isOnOrAfter": "في يوم أو بعده",
+  "filters.op.isWithin": "ضمن",
+  "filters.op.isBetween": "بين",
+  "filters.op.isMoreThan": "أكبر من",
+  "filters.op.isLessThan": "أصغر من",
+  "filters.op.isAtLeast": "على الأقل",
+  "filters.op.isAtMost": "على الأكثر",
+  "filters.date.today": "اليوم",
+  "filters.date.yesterday": "أمس",
+  "filters.date.tomorrow": "غدًا",
+  "filters.date.this.day": "اليوم",
+  "filters.date.this.week": "هذا الأسبوع",
+  "filters.date.this.month": "هذا الشهر",
+  "filters.date.this.year": "هذا العام",
+  "filters.date.past": "آخر {{duration}}",
+  "filters.date.next": "{{duration}} القادمة",
+  "filters.date.direction.past": "آخر",
+  "filters.date.direction.next": "القادمة",
+  "filters.views.notSaved": "غير محفوظ",
+  "filters.views.save": "حفظ",
+  "filters.views.saveForMe": "حفظ لي",
+  "filters.views.saveForEveryone": "حفظ للجميع",
+  "filters.views.onlyYou": "أنت وحدك ترى هذا العرض.",
+  "filters.views.everyoneSees": "يرى الجميع في مساحة العمل هذا العرض.",
+  "filters.views.update": "تحديث",
+  "filters.views.updateNamed": "تحديث «{{name}}»",
+  "filters.views.shareWithEveryone": "مشاركة مع الجميع",
+  "filters.views.rename": "إعادة تسمية",
+  "filters.views.delete": "حذف",
+  "filters.views.deleteConfirm": "حذف «{{name}}»؟ لا يمكن التراجع عن ذلك.",
+  "filters.views.cancel": "إلغاء",
+  "filters.views.name": "الاسم",
+  "filters.views.nameTaken": "يوجد عرض باسم «{{name}}» بالفعل.",
+  "filters.views.nameRequired": "أعطِ العرض اسمًا.",
+  "filters.views.byAuthor": "بواسطة {{name}}",
+  "filters.views.yours": "عروضك",
+  "filters.views.team": "مشتركة مع الجميع",
+  "filters.views.menu": "خيارات {{name}}",
+  "filters.menu.title": "تصفية",
+  "filters.menu.where": "حيث",
+  "filters.menu.either": "إما",
+  "filters.menu.both": "كلاهما",
+  "filters.menu.allOf": "كل",
+  "filters.menu.wholeGroup": "للمجموعة كلها",
+  "filters.menu.everyLine": "لكل سطر",
+  "filters.menu.joinLabel": "«{{word}}» قبل {{line}}. تغيير",
+  "filters.menu.theGroup": "المجموعة",
+  "filters.menu.nowWord": "الآن «{{word}}»",
+  "filters.menu.nowWordWhole": "الآن «{{word}}» {{scope}}",
+  "filters.menu.boxEither": "مجموعة: يكفي أحدها",
+  "filters.menu.boxAll": "مجموعة: يجب أن يتحقق كل سطر",
+  "filters.menu.addFilter": "إضافة عامل تصفية",
+  "filters.menu.addGroup": "إضافة مجموعة",
+  "filters.menu.addToGroup": "إضافة إلى المجموعة",
+  "filters.menu.already": "{{field}} عامل تصفية بالفعل",
+  "filters.menu.closeLine": "إغلاق عامل التصفية هذا",
+  "filters.menu.removeLine": "إزالة عامل التصفية: {{line}}",
+  "filters.menu.removed": "تمت إزالة {{line}}",
+  "filters.menu.cleared": "تم مسح عوامل التصفية",
+  "filters.menu.moreFor": "المزيد لـ {{line}}",
+  "filters.menu.moreForGroup": "المزيد لهذه المجموعة",
+  "filters.menu.turnIntoGroup": "تحويل إلى مجموعة",
+  "filters.menu.groupWith": "تجميع {{line}} مع",
+  "filters.menu.takeOut": "إخراج من المجموعة",
+  "filters.menu.takenOut": "تم الإخراج من المجموعة",
+  "filters.menu.ungroup": "فك التجميع",
+  "filters.menu.ungrouped": "تم فك التجميع",
+  "filters.menu.removeGroup": "إزالة المجموعة",
+  "filters.menu.duplicated": "تم التكرار",
+  "filters.menu.dragHandle": "اسحب {{line}}",
+  "filters.menu.dragStart": "تم التقاط {{line}}",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "قبل {{line}}",
+  "filters.menu.dragEndOfList": "في النهاية",
+  "filters.menu.dragEndOfGroup": "في نهاية المجموعة",
+  "filters.menu.dragEnd": "تم إفلات {{line}}",
+  "filters.menu.dragCancel": "تمت إعادة {{line}} إلى مكانه",
+  "filters.menu.cantMoveThere":
+    "لا تتجاوز المجموعات مستويين، لذا لا يمكن نقله إلى هناك",
+  "filters.menu.clear": "مسح عوامل التصفية",
+  "filters.menu.remove": "إزالة",
+  "filters.menu.duplicate": "تكرار",
+  "filters.menu.none": "لا توجد عوامل تصفية.",
+  "settingsShell.appGroup.connectToYourAgent": "الاتصال بوكيلك",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "عرض مطالبة بنقرة واحدة لفتح هذا التطبيق والتحكم به من Claude أو ChatGPT أو Codex أو Cursor أو وكلاء سطر الأوامر.",
+  "settingsShell.appGroup.googleBrokerRevoke": "إلغاء الإذن",
+  "settingsShell.appGroup.googleBrokerAccount": "اختيار حساب Google",
+  "settingsShell.appGroup.googleBrokerAllow": "السماح بعرض المعرّفات",
+  "settingsShell.appGroup.googleBroker": "الوصول إلى Google عبر التطبيقات",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "اسمح للتطبيقات المعتمدة باستخدام خدمات Google عبر Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect": "اربط Google مرة واحدة",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "عند ربط Gmail أو التقويم يتم طلب الإذنين معًا، فيعمل حساب Google نفسه في البريد والتقويم دون تسجيل دخول ثانٍ.",
+  "googleServices.ready": "جاهز",
+  "googleServices.allow": "السماح",
+  "googleServices.reconnect": "إعادة الربط",
+  "googleServices.retry": "إعادة المحاولة",
+  "googleServices.loadFailed": "تعذّر التحقق من وصول Google.",
+  "connectAgent.pillLabel": "اربط جميع وكلائك",
+  "connectAgent.copiedLabel": "تم نسخ المطالبة",
+  "connectAgent.copyFailed": "تعذّر نسخ المطالبة",
+  "connectAgent.menuItem": "الاتصال بوكيلك",
+  "connectAgent.copiedToast":
+    "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
+  "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
+  "approvalsTab.askBeforeRowChanges": "السؤال قبل أن يغيّر الوكلاء الصفوف",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "يسألك الوكلاء قبل تغيير الصفوف في مجموعة.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "خيار «بدون موافقات» مُشغّل، لذا لا يسأل الوكلاء.",
+  "notifications.title": "الإشعارات",
+  "notifications.markAllRead": "تعليم الكل كمقروء",
+  "notifications.empty": "لا توجد إشعارات بعد.",
+  "notifications.browserPrompt":
+    "احصل على تنبيه من النظام عند وصول إشعارات جديدة.",
+  "notifications.enableBrowser": "تفعيل",
+  "notifications.dismiss": "تجاهل الإشعار",
+  "notifications.unread_zero": "{{count}} غير مقروءة",
+  "notifications.unread_one": "{{count}} إشعار غير مقروء",
+  "notifications.unread_two": "{{count}} إشعاران غير مقروءين",
+  "notifications.unread_few": "{{count}} إشعارات غير مقروءة",
+  "notifications.unread_many": "{{count}} إشعارًا غير مقروء",
+  "notifications.unread_other": "{{count}} إشعار غير مقروء",
+  "notifications.severity.info": "معلومات",
+  "notifications.severity.warning": "تحذير",
+  "notifications.severity.critical": "حرج",
 };
 
 export default messages;

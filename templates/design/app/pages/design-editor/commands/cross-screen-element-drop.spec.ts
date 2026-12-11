@@ -2,7 +2,12 @@
 
 const shaderLocks = vi.hoisted(() => ({ fileIds: new Set<string>() }));
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@/components/design/shader-source-coordination", () => ({
   isShaderWriteInFlight: (fileId: string) => shaderLocks.fileIds.has(fileId),
   waitForShaderWriteToSettle: async () => {},
@@ -15,7 +20,6 @@ import {
 import { analyzeComponentLinks } from "@shared/component-links";
 import { COMPONENT_REF_ATTR } from "@shared/component-model";
 import { createSourceDocumentProvenance } from "@shared/preview-source-provenance";
-import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -23,6 +27,7 @@ import {
   isCodeLayerNodeRuntimeOnly,
 } from "@/pages/design-editor/code-layer-state";
 import { prepareCanonicalSourceContent } from "@/pages/design-editor/source-publication";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { runApplyFileContentUpdate } from "./apply-file-content-update";
 import {

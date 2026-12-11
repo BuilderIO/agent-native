@@ -15,6 +15,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async (args) => {
     const scope = resolveRequestScope();
     const data = await getScopedSettingRecord(scope, `${KEY_PREFIX}${args.id}`);

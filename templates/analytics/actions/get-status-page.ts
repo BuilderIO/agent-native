@@ -14,6 +14,7 @@ export default defineAction({
     id: z.string().describe("Status page id."),
   }),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async ({ id }) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

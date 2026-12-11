@@ -112,10 +112,51 @@ describe("backend base URL", () => {
         { method: "POST", credentials: "same-origin" },
         PAGE,
       )[1],
-    ).toEqual({ method: "POST", credentials: "include" });
+    ).toEqual({
+      method: "POST",
+      credentials: "include",
+      headers: { "x-agent-native-csrf": "1" },
+    });
     expect(withBackendRequest(url, { credentials: "omit" }, PAGE)[1]).toEqual({
       credentials: "omit",
     });
+  });
+
+  it("marks state-changing requests to the server as first-party, since the browser can no longer say same-origin", () => {
+    stubPage(API);
+    const url = `${API}/_agent-native/mcp/servers/dbt/reconnect?scope=org`;
+    expect(withBackendRequest(url, { method: "POST" }, PAGE)[1]).toEqual({
+      method: "POST",
+      credentials: "include",
+      headers: { "x-agent-native-csrf": "1" },
+    });
+    expect(
+      withBackendRequest(
+        url,
+        { method: "delete", headers: { "Content-Type": "application/json" } },
+        PAGE,
+      )[1],
+    ).toEqual({
+      method: "delete",
+      credentials: "include",
+      headers: {
+        "content-type": "application/json",
+        "x-agent-native-csrf": "1",
+      },
+    });
+    expect(withBackendRequest(url, { method: "GET" }, PAGE)[1]).toEqual({
+      method: "GET",
+      credentials: "include",
+    });
+    expect(
+      withBackendRequest("/api/items", { method: "POST" }, PAGE)[1],
+    ).toEqual({ method: "POST" });
+    const [request] = withBackendRequest(
+      new Request(url, { method: "POST" }),
+      undefined,
+      PAGE,
+    );
+    expect((request as Request).headers.get("X-Agent-Native-CSRF")).toBe("1");
   });
 
   it("lets same-origin-mode requests reach the configured server", () => {
@@ -157,9 +198,13 @@ describe("backend XHR", () => {
 
   class FakeXhr {
     opened: unknown[] = [];
+    headers: Array<[string, string]> = [];
     withCredentials = false;
     open(...args: unknown[]) {
       this.opened = args;
+    }
+    setRequestHeader(name: string, value: string) {
+      this.headers.push([name, value]);
     }
   }
 
@@ -178,11 +223,18 @@ describe("backend XHR", () => {
       true,
     ]);
     expect(upload.withCredentials).toBe(true);
+    expect(upload.headers).toEqual([["X-Agent-Native-CSRF", "1"]]);
+
+    const read = new FakeXhr();
+    read.open("GET", `${API}/api/items`);
+    expect(read.withCredentials).toBe(true);
+    expect(read.headers).toEqual([]);
 
     const hostCall = new FakeXhr();
     hostCall.open("POST", "/api/import-design-file");
     expect(hostCall.opened).toEqual(["POST", "/api/import-design-file"]);
     expect(hostCall.withCredentials).toBe(false);
+    expect(hostCall.headers).toEqual([]);
   });
 });
 
@@ -220,6 +272,19 @@ describe("backend fetch transport", () => {
     expect(second).not.toBe(first);
     expect(second).not.toBe(fetchTransport(pageFetch));
     expect(fetchTransport(page.fetch)).toBe(second);
+  });
+
+  it("rejects instead of throwing when a request to the server has malformed headers", async () => {
+    const { page, pageFetch } = stubPageFetch();
+    ensureBackendFetchInterceptor();
+
+    const sent = page.fetch(`${API}/_agent-native/mcp/servers/x/reconnect`, {
+      method: "POST",
+      headers: { "bad header": "1" },
+    });
+
+    await expect(sent).rejects.toThrow(TypeError);
+    expect(pageFetch).not.toHaveBeenCalled();
   });
 
   it("is one transport per transport underneath and server origin", () => {

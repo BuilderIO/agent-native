@@ -1,6 +1,6 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import type { DesignFile } from "@/pages/design-editor/types";
 
@@ -61,15 +61,19 @@ export function runDetachInstanceMenuAction({
         updatedAt?: string;
       }) => {
         if (result.conflict || result.ctaRequired) {
-          toast.error(
-            result.error ??
+          toast.add({
+            type: "error",
+            title:
+              result.error ??
               result.ctaMessage ??
               t("designEditor.componentInstances.detachFailed"),
-          );
+          });
           return;
         }
         if (result.detached) {
-          toast(result.note ?? t("designEditor.componentInstances.detached"));
+          toast.add({
+            title: result.note ?? t("designEditor.componentInstances.detached"),
+          });
           if (
             typeof result.fileId === "string" &&
             typeof result.content === "string"

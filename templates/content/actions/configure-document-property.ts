@@ -2,6 +2,7 @@ import { ActionContractError } from "@agent-native/core";
 import { defineAction } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { iconValueSchema, serializeIconValue } from "@agent-native/core/icons";
+import { assertLabEnabled } from "@agent-native/core/labs/server";
 import { buildDeepLink } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
@@ -9,23 +10,37 @@ import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import { firstRow } from "../server/lib/first-row.js";
 import {
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "../shared/labs.js";
 import {
   CREATABLE_DOCUMENT_PROPERTY_TYPES,
+  DEPENDENCY_ROLES,
+  DOCUMENT_PROPERTY_TYPES,
+  dependencyColumnConflict,
+  dependencyRole,
   DOCUMENT_PROPERTY_VISIBILITIES,
   isBlocksPropertyType,
   isComputedPropertyType,
   isPrimaryBlocksField,
+  isSubItemsParentProperty,
   parsePropertyOptions,
   serializePropertyOptions,
   normalizePropertyVisibility,
+  type DocumentPropertyOption,
   type DocumentPropertyType,
 } from "../shared/properties.js";
+import { contentDatabaseSourceWritebackPropertyIds } from "../shared/source-field-policy.js";
 import { deleteBlocksFieldIdentity } from "./_blocks-field-identity.js";
-import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
+import {
+  assertKeepsRuledOptions,
+  assertNoColumnRuleOn,
+  columnRuleDefinitions,
+} from "./_column-rules.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import {
   configureDocumentPropertyAgentSchema,
@@ -33,6 +48,7 @@ import {
   runConfigureDocumentProperty,
 } from "./_database-property-setup.js";
 import {
+  assertOrdinaryPropertySetupAllowed,
   refreshAfterSetup,
   setupAuditSummary,
 } from "./_database-setup-mutation.js";
@@ -48,7 +64,91 @@ import {
   optionsForNewProperty,
   resolvePropertyDatabaseForDocument,
 } from "./_property-utils.js";
-import { assertRelationTargetDatabase } from "./_relation-values.js";
+import {
+  assertRelationTargetDatabase,
+  lockRelationCollections,
+} from "./_relation-values.js";
+
+type PropertyCollection = typeof schema.contentDatabases.$inferSelect;
+
+function optionListKey(
+  options:
+    | ReadonlyArray<Pick<DocumentPropertyOption, "id" | "name">>
+    | undefined,
+) {
+  return (options ?? [])
+    .map((option) => `${option.id}\0${option.name}`)
+    .sort()
+    .join("\n");
+}
+
+export async function propertySavesValueEditsToSource(
+  tx: ReturnType<typeof getDb>,
+  propertyId: string,
+) {
+  const fields = await tx
+    .select({
+      propertyId: schema.contentDatabaseSourceFields.propertyId,
+      writeOwner: schema.contentDatabaseSourceFields.writeOwner,
+      readOnly: schema.contentDatabaseSourceFields.readOnly,
+      mappingType: schema.contentDatabaseSourceFields.mappingType,
+      sourceFieldKey: schema.contentDatabaseSourceFields.sourceFieldKey,
+      sourceType: schema.contentDatabaseSources.sourceType,
+      sourceTable: schema.contentDatabaseSources.sourceTable,
+      sourceMetadataJson: schema.contentDatabaseSources.metadataJson,
+    })
+    .from(schema.contentDatabaseSourceFields)
+    .innerJoin(
+      schema.contentDatabaseSources,
+      eq(
+        schema.contentDatabaseSources.id,
+        schema.contentDatabaseSourceFields.sourceId,
+      ),
+    )
+    .where(eq(schema.contentDatabaseSourceFields.propertyId, propertyId));
+  return contentDatabaseSourceWritebackPropertyIds(fields).has(propertyId);
+}
+
+/**
+ * Lock the collection, and the one a relation links to, then check neither
+ * moved to another workspace since it was read: a Property written now would
+ * keep the old owner, or link across workspaces.
+ */
+async function lockPropertyCollection(
+  tx: ReturnType<typeof getDb>,
+  database: PropertyCollection,
+  relationTarget: PropertyCollection | null,
+): Promise<PropertyCollection> {
+  await lockRelationCollections(tx, [database.id, relationTarget?.id]);
+  const lockedDatabase = firstRow(
+    await tx
+      .select()
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, database.id)),
+  );
+  if (!lockedDatabase) {
+    throw new ActionContractError("Collection not found.", {
+      errorCode: "DATABASE_NOT_FOUND",
+      statusCode: 404,
+    });
+  }
+  if (
+    (lockedDatabase.spaceId ?? null) !== (database.spaceId ?? null) ||
+    (lockedDatabase.orgId ?? null) !== (database.orgId ?? null)
+  ) {
+    throw new ActionContractError(
+      "This collection moved to another workspace. Open it there and try again.",
+      { errorCode: "DATABASE_MOVED", statusCode: 409 },
+    );
+  }
+  if (relationTarget) {
+    await assertRelationTargetDatabase(tx, {
+      sourceDatabase: lockedDatabase,
+      targetDatabaseId: relationTarget.id,
+    });
+  }
+  return lockedDatabase;
+}
 
 const legacyConfigureDocumentPropertySchema = z
   .object({
@@ -71,6 +171,24 @@ const legacyConfigureDocumentPropertySchema = z
       ),
     icon: iconValueSchema.nullable().optional(),
     type: z.enum(CREATABLE_DOCUMENT_PROPERTY_TYPES).describe("Property type"),
+    expectedType: z
+      .enum(DOCUMENT_PROPERTY_TYPES)
+      .optional()
+      .describe(
+        "The type this caller last read; an update is refused with PROPERTY_CHANGED when the property's type differs",
+      ),
+    expectedOptions: z
+      .array(z.object({ id: z.string(), name: z.string() }).strict())
+      .optional()
+      .describe(
+        "The options this caller last read; an update is refused with PROPERTY_CHANGED when they differ",
+      ),
+    expectedName: z
+      .string()
+      .optional()
+      .describe(
+        "The name this caller last read; an update is refused with PROPERTY_CHANGED when the property's name differs",
+      ),
     naturalKey: z
       .boolean()
       .optional()
@@ -97,7 +215,11 @@ const legacyConfigureDocumentPropertySchema = z
           .optional(),
         formula: z.string().optional(),
         relation: z
-          .object({ databaseId: z.string().nullable().optional() })
+          .object({
+            databaseId: z.string().nullable().optional(),
+            parent: z.boolean().optional(),
+            dependency: z.enum(DEPENDENCY_ROLES).optional(),
+          })
           .strict()
           .optional(),
         rollup: z
@@ -151,11 +273,30 @@ export default defineAction({
     summary: (_args, result) =>
       setupAuditSummary(result, "Configured a Content database property"),
   },
+  // The app's own calls, whose documentId may be a row, name nothing.
+  changeResource: (input) =>
+    "operation" in input
+      ? documentChangeResource(input.target.databaseDocumentId)
+      : null,
   run: async (args, context) => {
     if (context?.caller === "mcp") {
       configureDocumentPropertyAgentSchema.parse(args);
     }
     if ("operation" in args) {
+      if (
+        args.operation === "create" &&
+        args.definition.type === "relation" &&
+        args.definition.parent === true
+      ) {
+        await assertLabEnabled(CONTENT_SUB_ITEMS, context);
+      }
+      if (
+        args.operation === "create" &&
+        args.definition.type === "relation" &&
+        args.definition.dependency !== undefined
+      ) {
+        await assertLabEnabled(CONTENT_DEPENDENCIES, context);
+      }
       const result = await runConfigureDocumentProperty(args, context);
       await refreshAfterSetup(result.receipt);
       return result;
@@ -178,6 +319,9 @@ export default defineAction({
         "Properties belong to databases. Create or open a database before adding properties.",
       );
     }
+    // Without an id this creates a property. Edits to one a system collection
+    // already has still go through, so it can be renamed or cleaned up.
+    if (!args.id) assertOrdinaryPropertySetupAllowed(database, type);
     if (args.icon !== undefined) {
       const userEmail = getRequestUserEmail();
       if (!userEmail) throw new Error("Authentication is required.");
@@ -187,7 +331,40 @@ export default defineAction({
         orgId: database.orgId,
       });
     }
-    let requestedRelationTarget = args.options?.relation?.databaseId;
+    const createsParent =
+      !args.id &&
+      type === "relation" &&
+      args.options?.relation?.parent === true;
+    if (createsParent) await assertLabEnabled(CONTENT_SUB_ITEMS, context);
+    const createsDependency =
+      !args.id && type === "relation"
+        ? (args.options?.relation?.dependency ?? null)
+        : null;
+    if (createsDependency) {
+      await assertLabEnabled(CONTENT_DEPENDENCIES, context);
+      if (createsParent) {
+        throw new ActionContractError(
+          "A Parent column can't also be a Dependencies column.",
+          { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+        );
+      }
+    }
+    let requestedRelationTarget =
+      createsParent || createsDependency
+        ? (args.options?.relation?.databaseId ?? database.id)
+        : args.options?.relation?.databaseId;
+    if (createsParent && requestedRelationTarget !== database.id) {
+      throw new ActionContractError(
+        "A Parent column links rows of its own collection.",
+        { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+      );
+    }
+    if (createsDependency && requestedRelationTarget !== database.id) {
+      throw new ActionContractError(
+        "Blocked by and Blocking link rows of their own collection.",
+        { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+      );
+    }
     if (type === "relation" && !requestedRelationTarget && args.id) {
       // Metadata-only updates (rename, visibility) keep the existing target.
       const [current] = await db
@@ -220,7 +397,11 @@ export default defineAction({
         : null;
     if (relationTarget) {
       optionsJson = serializePropertyOptions({
-        relation: { databaseId: relationTarget.id },
+        relation: {
+          databaseId: relationTarget.id,
+          ...(createsParent ? { parent: true } : {}),
+          ...(createsDependency ? { dependency: createsDependency } : {}),
+        },
       });
     }
     if (args.naturalKey === true && type !== "text") {
@@ -248,15 +429,11 @@ export default defineAction({
         );
       if (!existing) throw new Error(`Property "${args.id}" not found`);
       await db.transaction(async (tx) => {
-        await lockContentDatabaseMutation(
+        const lockedDatabase = await lockPropertyCollection(
           tx as unknown as ReturnType<typeof getDb>,
-          database.id,
+          database,
+          relationTarget,
         );
-        const [lockedDatabase] = await tx
-          .select()
-          .from(schema.contentDatabases)
-          .where(eq(schema.contentDatabases.id, database.id));
-        if (!lockedDatabase) throw new Error("Database not found.");
         let [lockedDefinition] = await tx
           .select()
           .from(schema.documentPropertyDefinitions)
@@ -283,6 +460,9 @@ export default defineAction({
         if (lockedDefinition.systemRole) {
           throw new Error("System properties cannot be changed.");
         }
+        if (lockedDefinition.type !== type) {
+          assertOrdinaryPropertySetupAllowed(database, type);
+        }
         if (
           isComputedPropertyType(
             lockedDefinition.type as DocumentPropertyType,
@@ -295,10 +475,54 @@ export default defineAction({
         const lockedOptions = parsePropertyOptions(
           lockedDefinition.optionsJson,
         );
+        if (
+          (args.expectedType !== undefined &&
+            lockedDefinition.type !== args.expectedType) ||
+          (args.expectedName !== undefined &&
+            lockedDefinition.name !== args.expectedName) ||
+          (args.expectedOptions !== undefined &&
+            optionListKey(lockedOptions.options) !==
+              optionListKey(args.expectedOptions))
+        ) {
+          throw new ActionContractError(
+            `"${lockedDefinition.name}" changed since it was read. Read it again, then make the change.`,
+            {
+              errorCode: "PROPERTY_CHANGED",
+              statusCode: 409,
+              details: {
+                propertyId: lockedDefinition.id,
+                type: lockedDefinition.type,
+              },
+            },
+          );
+        }
         const lockedRelationTarget =
           lockedDefinition.type === "relation"
             ? (lockedOptions.relation?.databaseId ?? null)
             : null;
+        if (
+          type === "relation" &&
+          isSubItemsParentProperty({
+            type: lockedDefinition.type,
+            options: lockedOptions,
+          })
+        ) {
+          optionsJson = serializePropertyOptions({
+            relation: { databaseId: lockedRelationTarget, parent: true },
+          });
+        }
+        const lockedDependencyRole = dependencyRole({
+          type: lockedDefinition.type,
+          options: lockedOptions,
+        });
+        if (type === "relation" && lockedDependencyRole) {
+          optionsJson = serializePropertyOptions({
+            relation: {
+              databaseId: lockedRelationTarget,
+              dependency: lockedDependencyRole,
+            },
+          });
+        }
         if (
           relationTarget &&
           lockedRelationTarget &&
@@ -331,6 +555,44 @@ export default defineAction({
             database.id,
             context,
           );
+        const ruleDefinitions = await columnRuleDefinitions(
+          tx as unknown as ReturnType<typeof getDb>,
+          database.id,
+        );
+        if (lockedDefinition.type !== type) {
+          assertNoColumnRuleOn(ruleDefinitions, propertyId, "type");
+        } else {
+          assertKeepsRuledOptions(
+            ruleDefinitions,
+            propertyId,
+            parsePropertyOptions(optionsJson).options,
+          );
+        }
+        if (
+          lockedDefinition.type === type &&
+          optionListKey(lockedOptions.options) !==
+            optionListKey(parsePropertyOptions(optionsJson).options) &&
+          (await propertySavesValueEditsToSource(
+            tx as unknown as ReturnType<typeof getDb>,
+            propertyId,
+          ))
+        ) {
+          throw new ActionContractError(
+            `The options of "${lockedDefinition.name}" come from Builder. Add the option in Builder, then refresh the source.`,
+            { errorCode: "SOURCE_OPTIONS_LOCKED", statusCode: 400 },
+          );
+        }
+        // The rule isn't part of this action's options: a rename keeps it.
+        const keptFreezeRule =
+          lockedDefinition.type === type
+            ? lockedOptions.blocks?.freezeWhen
+            : undefined;
+        if (keptFreezeRule) {
+          optionsJson = serializePropertyOptions({
+            ...parsePropertyOptions(optionsJson),
+            blocks: { primary: false, freezeWhen: keptFreezeRule },
+          });
+        }
         if (lockedDefinition.type !== type) {
           const memberships = await tx
             .select({
@@ -469,15 +731,61 @@ export default defineAction({
         propertyDefinitionsPositionScope(database.id),
         async () => {
           await db.transaction(async (tx) => {
-            await lockContentDatabaseMutation(
+            const lockedDatabase = await lockPropertyCollection(
               tx as unknown as ReturnType<typeof getDb>,
-              database.id,
+              database,
+              relationTarget,
             );
-            const [lockedDatabase] = await tx
-              .select()
-              .from(schema.contentDatabases)
-              .where(eq(schema.contentDatabases.id, database.id));
-            if (!lockedDatabase) throw new Error("Database not found.");
+            if (createsDependency) {
+              const conflict = dependencyColumnConflict(
+                await tx
+                  .select({
+                    type: schema.documentPropertyDefinitions.type,
+                    optionsJson: schema.documentPropertyDefinitions.optionsJson,
+                  })
+                  .from(schema.documentPropertyDefinitions)
+                  .where(
+                    eq(
+                      schema.documentPropertyDefinitions.databaseId,
+                      database.id,
+                    ),
+                  ),
+                createsDependency,
+              );
+              if (conflict) {
+                throw new ActionContractError(conflict, {
+                  errorCode: "UNSUPPORTED_SCHEMA_CHANGE",
+                  statusCode: 400,
+                });
+              }
+            }
+            if (createsParent) {
+              const definitions = await tx
+                .select({
+                  type: schema.documentPropertyDefinitions.type,
+                  optionsJson: schema.documentPropertyDefinitions.optionsJson,
+                })
+                .from(schema.documentPropertyDefinitions)
+                .where(
+                  eq(
+                    schema.documentPropertyDefinitions.databaseId,
+                    database.id,
+                  ),
+                );
+              if (
+                definitions.some((definition) =>
+                  isSubItemsParentProperty({
+                    type: definition.type,
+                    options: parsePropertyOptions(definition.optionsJson),
+                  }),
+                )
+              ) {
+                throw new ActionContractError(
+                  "This collection already has a Parent column.",
+                  { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+                );
+              }
+            }
             // A new Blocks field adds a tab to every row.
             if (isBlocksPropertyType(type))
               await lockRowsAndAssertAgentsMayEditTabs(

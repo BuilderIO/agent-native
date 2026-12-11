@@ -24,7 +24,11 @@ import { markPassThroughFetch } from "./fetch-transport.js";
 import { replayEndpointFromAnalyticsEndpoint } from "./session-replay-endpoint.js";
 import {
   SESSION_REPLAY_BLOCK_ATTRIBUTE,
-  SESSION_REPLAY_MASK_ATTRIBUTE,
+  SESSION_REPLAY_DEFAULT_BLOCK_SELECTOR as DEFAULT_BLOCK_SELECTOR,
+  SESSION_REPLAY_DEFAULT_IGNORE_SELECTOR as DEFAULT_IGNORE_SELECTOR,
+  SESSION_REPLAY_DEFAULT_MASK_TEXT_CLASS as DEFAULT_MASK_TEXT_CLASS,
+  SESSION_REPLAY_DEFAULT_MASK_TEXT_SELECTOR as DEFAULT_MASK_TEXT_SELECTOR,
+  SESSION_REPLAY_IFRAME_BLOCK_SELECTOR,
 } from "./session-replay-privacy.js";
 import {
   decideReplayQuotaResponse,
@@ -107,7 +111,13 @@ interface SessionReplayState {
   queuedBytes: number;
   retryBatches: QueuedReplayEvent[][];
   transientClientErrorFailures: number;
+  authClearGeneration: number;
+  serverRetryNeedsSnapshot: boolean;
   quotaPause: { publicKey: string; untilMs: number } | null;
+  serverRetryPauses?: Map<
+    string,
+    { untilMs: number; timer: number | null; reason: string }
+  >;
   flushTimer: number | null;
   maxDurationTimer: number | null;
   flushing: boolean;
@@ -310,25 +320,6 @@ const SESSION_REPLAY_STATE_KEY = Symbol.for(
   "agent-native.client.sessionReplay",
 );
 const SESSION_REPLAY_ID_STORAGE_KEY = "agent-native.session_replay_id";
-const SESSION_REPLAY_IFRAME_BLOCK_SELECTOR = `iframe[${SESSION_REPLAY_IFRAME_ATTRIBUTE}]`;
-const DEFAULT_BLOCK_SELECTOR = [
-  SESSION_REPLAY_IFRAME_BLOCK_SELECTOR,
-  "[data-sensitive]",
-  `[${SESSION_REPLAY_BLOCK_ATTRIBUTE}]`,
-  "[data-an-private]",
-  "[data-private]",
-  ".an-block",
-  ".an-replay-block",
-  ".an-private",
-  ".rr-block",
-  "[autocomplete='cc-number']",
-  "[autocomplete='cc-csc']",
-  "[autocomplete='cc-exp']",
-  "[name*='password' i]",
-  "[name*='credit' i]",
-  "[name*='card' i]",
-  "[name*='ssn' i]",
-].join(", ");
 /**
  * App block selectors extend these framework markers instead of replacing them.
  * Append them whole: a custom selector can mention one, as in
@@ -338,9 +329,6 @@ const REQUIRED_BLOCK_SELECTORS = [
   SESSION_REPLAY_IFRAME_BLOCK_SELECTOR,
   `[${SESSION_REPLAY_BLOCK_ATTRIBUTE}]`,
 ];
-const DEFAULT_IGNORE_SELECTOR = ".an-ignore, [data-an-ignore]";
-const DEFAULT_MASK_TEXT_CLASS = "an-mask";
-const DEFAULT_MASK_TEXT_SELECTOR = `[${SESSION_REPLAY_MASK_ATTRIBUTE}]`;
 const DEFAULT_MASK_INPUT_OPTIONS: Record<string, boolean> = {
   color: true,
   date: true,
@@ -447,7 +435,10 @@ function getState(): SessionReplayState {
       queuedBytes: 0,
       retryBatches: [],
       transientClientErrorFailures: 0,
+      authClearGeneration: 0,
+      serverRetryNeedsSnapshot: false,
       quotaPause: null,
+      serverRetryPauses: new Map(),
       flushTimer: null,
       maxDurationTimer: null,
       flushing: false,
@@ -480,6 +471,13 @@ function getState(): SessionReplayState {
   const state = g[SESSION_REPLAY_STATE_KEY]!;
   state.resourceNodes ??= new Map();
   state.transientClientErrorFailures ??= 0;
+  if (!Object.hasOwn(state, "authClearGeneration")) {
+    state.authClearGeneration = 0;
+  }
+  if (!Object.hasOwn(state, "serverRetryNeedsSnapshot")) {
+    state.serverRetryNeedsSnapshot = false;
+  }
+  getServerRetryPauses(state);
   state.restoreIframeBridge ??= null;
   state.pendingFlushReason ??= null;
   state.pendingFlushWaiters ??= [];
@@ -1327,7 +1325,15 @@ function enqueueReplayEvent(
 ): void {
   if (!state.options) return;
   const eventType = typeof event.type === "number" ? event.type : null;
-  if (state.pendingReplayUpload || replayUploadsParked(state, Date.now())) {
+  const nowMs = Date.now();
+  const serverRetryPause = getServerRetryPauses(state).get(
+    state.options.publicKey,
+  );
+  if (serverRetryPause) {
+    replayServerUploadsParked(state, nowMs);
+    return;
+  }
+  if (state.pendingReplayUpload || replayUploadsParked(state, nowMs)) {
     if (eventType !== RRWEB_FULL_SNAPSHOT_EVENT_TYPE) return;
     state.queue = [];
     state.queuedBytes = 0;
@@ -1725,6 +1731,7 @@ function isDefinitiveReplayUploadClientError(status: number): boolean {
 }
 
 const MAX_TRANSIENT_REPLAY_CLIENT_FAILURES = 3;
+const DEFAULT_TRANSIENT_REPLAY_RETRY_AFTER_SECONDS = 60;
 const REPLAY_UPLOAD_TIMEOUT_MS = 15_000;
 
 // Uploads in flight, so a consent reject can abort them.
@@ -1761,6 +1768,12 @@ function startReplayUploadTimeout(): {
   };
 }
 
+function getServerRetryPauses(
+  state: SessionReplayState,
+): NonNullable<SessionReplayState["serverRetryPauses"]> {
+  return (state.serverRetryPauses ??= new Map());
+}
+
 function isTransientReplayUploadClientError(status: number): boolean {
   return status === 401 || status === 403 || status === 404;
 }
@@ -1792,6 +1805,52 @@ function replayUploadsParked(
     replayCaptureInternal = previousInternal;
   }
   return false;
+}
+
+function replayServerUploadsParked(
+  state: SessionReplayState,
+  nowMs: number,
+  reason?: string,
+): boolean {
+  const publicKey = state.options?.publicKey;
+  if (!publicKey) return false;
+  const pause = getServerRetryPauses(state).get(publicKey);
+  if (!pause) return false;
+  if (nowMs >= pause.untilMs) return false;
+  if (reason === "auth-cleared") {
+    clearReplayServerRetry(state, publicKey);
+    return false;
+  }
+  if (reason && isFinalFlushReason(reason)) pause.reason = reason;
+  return true;
+}
+
+function scheduleReplayServerRetry(
+  state: SessionReplayState,
+  publicKey: string,
+): void {
+  const pause = getServerRetryPauses(state).get(publicKey);
+  if (!pause || pause.timer !== null) return;
+  pause.timer = window.setTimeout(
+    () => {
+      pause.timer = null;
+      if (getServerRetryPauses(state).get(publicKey) !== pause) return;
+      if (Date.now() < pause.untilMs) {
+        scheduleReplayServerRetry(state, publicKey);
+        return;
+      }
+      if (state.options?.publicKey !== publicKey) return;
+      void flushSessionReplay(pause.reason);
+    },
+    Math.min(2_147_483_647, Math.max(0, pause.untilMs - Date.now())),
+  );
+}
+
+function clearReplayServerRetry(state: SessionReplayState, publicKey: string) {
+  const pause = getServerRetryPauses(state).get(publicKey);
+  if (!pause) return;
+  if (pause.timer !== null) window.clearTimeout(pause.timer);
+  getServerRetryPauses(state).delete(publicKey);
 }
 
 function awaitReplayUploadRequest(
@@ -2211,7 +2270,14 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
     for (const resolve of state.pendingFlushWaiters.splice(0)) resolve();
     return;
   }
-  if (replayUploadsParked(state, Date.now())) return;
+  const nowMs = Date.now();
+  if (
+    replayUploadsParked(state, nowMs) ||
+    replayServerUploadsParked(state, nowMs, reason)
+  ) {
+    return;
+  }
+  clearReplayServerRetry(state, state.options.publicKey);
   if (state.pendingReplayUpload) {
     state.pendingFlushReason = mergePendingFlushReason(
       state.pendingFlushReason,
@@ -2259,8 +2325,8 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
   // A reject while this upload is in flight withdraws its events for good,
   // even if the visitor accepts again before it settles.
   const consentGeneration = replayConsentGeneration;
+  const authClearGeneration = state.authClearGeneration;
   let uploaded = false;
-  let reservedSequence = false;
   let splitRejectedBatch = false;
   let droppedOversizedBatch = false;
   let fencedTimedOutUpload = false;
@@ -2283,7 +2349,13 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
     const outcome = await sendReplayUpload(state.options, payload.body, {
       beforeUpload: (keepalive) => {
         // Compression can take long enough for a reject to land first.
-        if (consentGeneration !== replayConsentGeneration) return "defer";
+        if (
+          consentGeneration !== replayConsentGeneration ||
+          authClearGeneration !== state.authClearGeneration ||
+          state.replayId !== payload.replayId
+        ) {
+          return "defer";
+        }
         const pendingReason = state.pendingFlushReason;
         if (
           !keepalive &&
@@ -2294,103 +2366,176 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
           return "defer";
         }
         advanceReplaySequence(state, payload);
-        reservedSequence = true;
         return "send";
       },
     });
     if (outcome === "deferred") {
-      if (consentGeneration === replayConsentGeneration) {
-        restoreReplayEvents(state, events);
+      if (
+        consentGeneration === replayConsentGeneration &&
+        state.replayId === payload.replayId
+      ) {
+        if (authClearGeneration !== state.authClearGeneration) {
+          state.retryBatches = [];
+          state.queue = [];
+          state.queuedBytes = 0;
+        } else {
+          restoreReplayEvents(state, events);
+        }
       }
-    } else {
+    } else if (state.replayId === payload.replayId) {
       state.automaticConflictRestartAttempted = false;
       state.transientClientErrorFailures = 0;
+      clearReplayServerRetry(state, payload.publicKey);
+      if (state.serverRetryNeedsSnapshot) {
+        state.serverRetryNeedsSnapshot = false;
+        if (state.active) {
+          state.awaitingFullSnapshot = true;
+          const previousInternal = replayCaptureInternal;
+          replayCaptureInternal = true;
+          try {
+            state.takeFullSnapshot?.(true);
+          } catch (error) {
+            console.warn(
+              "[session-replay] could not re-anchor after server retry",
+              error,
+            );
+          } finally {
+            replayCaptureInternal = previousInternal;
+          }
+        }
+      }
       uploaded = true;
     }
   } catch (error) {
-    if (error instanceof ReplayUploadInFlightTimeoutError) {
-      const pending: PendingReplayUpload = {
-        request: error.request,
-        payload,
-        reason,
-      };
-      state.pendingReplayUpload = pending;
-      state.retryBatches = [];
-      state.queue = [];
-      state.queuedBytes = 0;
-      state.awaitingFullSnapshot = true;
-      fencedTimedOutUpload = true;
-      fenceTimedOutReplayUpload(state, pending);
-      if (state.bfcacheRestored) {
-        void recoverAfterPendingReplayUpload(state, pending);
-      }
-    } else {
-      if (reservedSequence) rollbackReplaySequenceReservation(state, payload);
-      const rejectedStatus =
-        error instanceof ReplayUploadHttpError ? error.status : null;
-      const splitBatch =
-        rejectedStatus === 413 ? splitReplayBatch(events) : null;
-      const isUnsplittableOversizedBatch =
-        rejectedStatus === 413 && splitBatch === null;
-      const quotaDecision =
-        rejectedStatus === 429 && error instanceof ReplayUploadHttpError
-          ? decideReplayQuotaResponse(error.retryAfterSeconds, Date.now())
-          : null;
-      if (rejectedStatus === 429 && error instanceof ReplayUploadHttpError) {
-        quotaRetryAfterSeconds = error.retryAfterSeconds;
-      }
-      if (quotaDecision) {
-        state.quotaPause = {
-          publicKey: payload.publicKey,
-          untilMs:
-            quotaDecision.kind === "pause"
-              ? quotaDecision.resumeAtMs
-              : Number.POSITIVE_INFINITY,
+    if (state.replayId === payload.replayId) {
+      if (error instanceof ReplayUploadInFlightTimeoutError) {
+        const pending: PendingReplayUpload = {
+          request: error.request,
+          payload,
+          reason,
         };
-      }
-      const isTransientClientError =
-        rejectedStatus !== null &&
-        isTransientReplayUploadClientError(rejectedStatus);
-      if (isTransientClientError) {
-        state.transientClientErrorFailures += 1;
-      } else {
-        state.transientClientErrorFailures = 0;
-      }
-      const exhaustedTransientClientRetries =
-        isTransientClientError &&
-        state.transientClientErrorFailures >=
-          MAX_TRANSIENT_REPLAY_CLIENT_FAILURES;
-      isDefinitiveClientError =
-        error instanceof ReplayUploadHttpError &&
-        (isDefinitiveReplayUploadClientError(error.status) ||
-          exhaustedTransientClientRetries ||
-          quotaDecision?.kind === "stop") &&
-        !splitBatch &&
-        !isUnsplittableOversizedBatch;
-      if (consentGeneration !== replayConsentGeneration) {
-        // Withdrawn while in flight; nothing goes back on the queue.
-      } else if (splitBatch) {
-        state.retryBatches.unshift(...splitBatch);
-        splitRejectedBatch = true;
-      } else if (isUnsplittableOversizedBatch) {
-        droppedOversizedBatch = true;
-        if (replayBatchNeedsDomReset(events)) {
-          quarantinePendingReplayUntilFullSnapshot(state);
-        }
-      } else if (quotaDecision?.kind === "pause") {
-        pausedForQuota = true;
+        state.pendingReplayUpload = pending;
         state.retryBatches = [];
         state.queue = [];
         state.queuedBytes = 0;
         state.awaitingFullSnapshot = true;
-      } else if (isDefinitiveClientError) {
-        state.queue = [];
-        state.queuedBytes = 0;
-        state.retryBatches = [];
-        removeStoredReplaySession(payload.replayId);
-        definitiveClientErrorStatus = rejectedStatus;
+        fencedTimedOutUpload = true;
+        fenceTimedOutReplayUpload(state, pending);
+        if (state.bfcacheRestored) {
+          void recoverAfterPendingReplayUpload(state, pending);
+        }
       } else {
-        restoreReplayEvents(state, events);
+        rollbackReplaySequenceReservation(state, payload);
+        const rejectedStatus =
+          error instanceof ReplayUploadHttpError ? error.status : null;
+        const splitBatch =
+          rejectedStatus === 413 ? splitReplayBatch(events) : null;
+        const isUnsplittableOversizedBatch =
+          rejectedStatus === 413 && splitBatch === null;
+        const quotaDecision =
+          rejectedStatus === 429 && error instanceof ReplayUploadHttpError
+            ? decideReplayQuotaResponse(error.retryAfterSeconds, Date.now())
+            : null;
+        if (
+          rejectedStatus === 503 &&
+          error instanceof ReplayUploadHttpError &&
+          !isTerminalReplayFlushReason(reason) &&
+          reason !== "auth-cleared" &&
+          state.pendingFlushReason !== "auth-cleared" &&
+          authClearGeneration === state.authClearGeneration
+        ) {
+          const retryAfterMs = Math.min(
+            Number.MAX_SAFE_INTEGER,
+            Math.max(
+              1,
+              error.retryAfterSeconds ??
+                DEFAULT_TRANSIENT_REPLAY_RETRY_AFTER_SECONDS,
+            ) * 1000,
+          );
+          state.awaitingFullSnapshot = true;
+          state.serverRetryNeedsSnapshot = true;
+          const existingPause = getServerRetryPauses(state).get(
+            payload.publicKey,
+          );
+          if (
+            existingPause?.timer !== null &&
+            existingPause?.timer !== undefined
+          ) {
+            window.clearTimeout(existingPause.timer);
+          }
+          getServerRetryPauses(state).set(payload.publicKey, {
+            untilMs: Date.now() + retryAfterMs,
+            timer: null,
+            reason,
+          });
+          if (state.options.publicKey === payload.publicKey) {
+            scheduleReplayServerRetry(state, payload.publicKey);
+          }
+        }
+        if (rejectedStatus === 429 && error instanceof ReplayUploadHttpError) {
+          quotaRetryAfterSeconds = error.retryAfterSeconds;
+        }
+        if (quotaDecision) {
+          state.quotaPause = {
+            publicKey: payload.publicKey,
+            untilMs:
+              quotaDecision.kind === "pause"
+                ? quotaDecision.resumeAtMs
+                : Number.POSITIVE_INFINITY,
+          };
+        }
+        const isTransientClientError =
+          rejectedStatus !== null &&
+          isTransientReplayUploadClientError(rejectedStatus);
+        if (isTransientClientError) {
+          state.transientClientErrorFailures += 1;
+        } else {
+          state.transientClientErrorFailures = 0;
+        }
+        const exhaustedTransientClientRetries =
+          isTransientClientError &&
+          state.transientClientErrorFailures >=
+            MAX_TRANSIENT_REPLAY_CLIENT_FAILURES;
+        isDefinitiveClientError =
+          error instanceof ReplayUploadHttpError &&
+          (isDefinitiveReplayUploadClientError(error.status) ||
+            exhaustedTransientClientRetries ||
+            quotaDecision?.kind === "stop") &&
+          !splitBatch &&
+          !isUnsplittableOversizedBatch;
+        if (consentGeneration !== replayConsentGeneration) {
+          // Withdrawn while in flight; nothing goes back on the queue.
+        } else if (
+          authClearGeneration !== state.authClearGeneration ||
+          reason === "auth-cleared" ||
+          state.pendingFlushReason === "auth-cleared"
+        ) {
+          state.retryBatches = [];
+          state.queue = [];
+          state.queuedBytes = 0;
+        } else if (splitBatch) {
+          state.retryBatches.unshift(...splitBatch);
+          splitRejectedBatch = true;
+        } else if (isUnsplittableOversizedBatch) {
+          droppedOversizedBatch = true;
+          if (replayBatchNeedsDomReset(events)) {
+            quarantinePendingReplayUntilFullSnapshot(state);
+          }
+        } else if (quotaDecision?.kind === "pause") {
+          pausedForQuota = true;
+          state.retryBatches = [];
+          state.queue = [];
+          state.queuedBytes = 0;
+          state.awaitingFullSnapshot = true;
+        } else if (isDefinitiveClientError) {
+          state.queue = [];
+          state.queuedBytes = 0;
+          state.retryBatches = [];
+          removeStoredReplaySession(payload.replayId);
+          definitiveClientErrorStatus = rejectedStatus;
+        } else {
+          restoreReplayEvents(state, events);
+        }
       }
     }
     const previousInternal = replayCaptureInternal;
@@ -3639,9 +3784,14 @@ let replayAllowedOptions: SessionReplayOptions | null = null;
 function discardWithdrawnReplay(state: SessionReplayState): void {
   for (const upload of activeReplayUploads) upload.abort();
   activeReplayUploads.clear();
+  for (const pause of getServerRetryPauses(state).values()) {
+    if (pause.timer !== null) window.clearTimeout(pause.timer);
+  }
+  getServerRetryPauses(state).clear();
   state.queue = [];
   state.queuedBytes = 0;
   state.retryBatches = [];
+  state.serverRetryNeedsSnapshot = false;
   state.pendingFlushReason = null;
   for (const resolve of state.pendingFlushWaiters.splice(0)) resolve();
 }
@@ -3897,6 +4047,10 @@ async function startSessionReplayRecorder(
     }
     return { started: false, reason: "disabled", sessionId, sampled };
   }
+  const preservePendingReplay =
+    state.replayId === replaySession.replayId &&
+    state.options?.publicKey === normalized.publicKey &&
+    state.retryBatches.length > 0;
   state.options = normalized;
   state.replayId = replaySession.replayId;
   state.startedAtMs = replaySession.startedAtMs;
@@ -3906,9 +4060,16 @@ async function startSessionReplayRecorder(
   state.captureContext = replaySession.captureContext;
   state.suppressIdentityInProperties =
     replaySession.suppressIdentityInProperties;
-  state.queue = [];
-  state.queuedBytes = 0;
-  state.retryBatches = [];
+  if (!preservePendingReplay) {
+    state.queue = [];
+    state.queuedBytes = 0;
+    state.retryBatches = [];
+  }
+  const serverRetryPause = getServerRetryPauses(state).get(
+    normalized.publicKey,
+  );
+  if (serverRetryPause) serverRetryPause.reason = "retry";
+  scheduleReplayServerRetry(state, normalized.publicKey);
   state.pendingReplayUpload = null;
   state.pendingReplayStart = null;
   state.pendingFlushReason = null;
@@ -4026,6 +4187,20 @@ async function startSessionReplayRecorder(
 
 export async function stopSessionReplay(reason = "manual"): Promise<void> {
   const state = getState();
+  if (reason === "auth-cleared") {
+    state.authClearGeneration += 1;
+    state.serverRetryNeedsSnapshot = false;
+  }
+  if (reason === "auth-cleared" && state.options?.publicKey) {
+    const publicKey = state.options.publicKey;
+    const hadServerRetryPause = getServerRetryPauses(state).has(publicKey);
+    clearReplayServerRetry(state, publicKey);
+    if (hadServerRetryPause) {
+      state.retryBatches = [];
+      state.queue = [];
+      state.queuedBytes = 0;
+    }
+  }
   const authClearedReplayId =
     reason === "auth-cleared"
       ? (state.replayId ?? readStoredReplaySession()?.replayId)

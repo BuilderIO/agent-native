@@ -1,8 +1,17 @@
-import { defineAction } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
+import { assertAgentsMayCommentOnPageId } from "./_document-agent-lock.js";
 import { getNotionDocumentOwner } from "./_notion-action-utils.js";
 
 export default defineAction({
@@ -12,9 +21,14 @@ export default defineAction({
     documentId: z.string().optional().describe("Document ID (required)"),
   }),
   http: false,
-  run: async (args) => {
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
+  run: async (args, ctx) => {
     const documentId = args.documentId;
-    if (!documentId) throw new Error("--documentId is required");
+    if (!documentId)
+      fail("--documentId is required", {
+        errorCode: "action_invalid_parameters",
+      });
 
     const {
       getNotionConnectionForOwner,
@@ -23,6 +37,7 @@ export default defineAction({
     } = await import("../server/lib/notion.js");
     const { getSyncLink } = await import("../server/lib/notion-sync.js");
     const owner = await getNotionDocumentOwner(documentId);
+    await assertAgentsMayCommentOnPageId(documentId, ctx);
 
     const syncLink = await getSyncLink(documentId, owner);
     if (!syncLink) {
@@ -40,7 +55,15 @@ export default defineAction({
     const ownerEmail = owner;
 
     const notionComments = await listNotionComments(notionPageId, accessToken);
+    // Notion can take a while; a person may have set Can view meanwhile.
+    await assertAgentsMayCommentOnPageId(documentId, ctx);
     let pulled = 0;
+    await prepareDocumentCommentMirror();
+    const addPulled = (comment: typeof schema.documentComments.$inferInsert) =>
+      db.transaction(async (tx) => {
+        await tx.insert(schema.documentComments).values(comment);
+        await mirrorDocumentComments(tx, documentId, [comment.id]);
+      });
 
     const existingByNotionId = new Map<
       string,
@@ -96,7 +119,7 @@ export default defineAction({
       if (existingByNotionId.has(nc.id)) continue;
 
       const id = Math.random().toString(36).slice(2, 14);
-      await db.insert(schema.documentComments).values({
+      await addPulled({
         id,
         ownerEmail,
         documentId,
@@ -123,7 +146,7 @@ export default defineAction({
       const root = threadRootByDiscussionId.get(nc.discussion_id!);
       if (!root) {
         const id = Math.random().toString(36).slice(2, 14);
-        await db.insert(schema.documentComments).values({
+        await addPulled({
           id,
           ownerEmail,
           documentId,
@@ -140,7 +163,7 @@ export default defineAction({
       }
 
       const id = Math.random().toString(36).slice(2, 14);
-      await db.insert(schema.documentComments).values({
+      await addPulled({
         id,
         ownerEmail,
         documentId,
@@ -216,18 +239,21 @@ export default defineAction({
         discussionId,
       );
       if (created) {
-        await db
-          .update(schema.documentComments)
-          .set({
-            notionCommentId: created.id,
-            notionDiscussionId: created.discussionId,
-          })
-          .where(
-            and(
-              eq(schema.documentComments.id, lc.id),
-              eq(schema.documentComments.ownerEmail, ownerEmail),
-            ),
-          );
+        await db.transaction(async (tx) => {
+          await tx
+            .update(schema.documentComments)
+            .set({
+              notionCommentId: created.id,
+              notionDiscussionId: created.discussionId,
+            })
+            .where(
+              and(
+                eq(schema.documentComments.id, lc.id),
+                eq(schema.documentComments.ownerEmail, ownerEmail),
+              ),
+            );
+          await mirrorDocumentComments(tx, documentId, [lc.id]);
+        });
         if (!isReply) {
           rootDiscussionIdByThreadId.set(lc.threadId, created.discussionId);
         }

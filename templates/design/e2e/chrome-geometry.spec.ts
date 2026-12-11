@@ -37,19 +37,27 @@ const CHROME_FIXTURE = `<!doctype html>
   </body>
 </html>`;
 
+// oracle-change: the File tab grid gives section heads 40px, their buttons 24px, and chrome glyphs Radix's 15px
+// oracle-change: ENG-14616 puts inspector sections on a 16px side margin and 16px under each section, with 8px between a pair's controls
 const APP_GEOMETRY_CONTRACT = {
-  layersHeaderHeight: 28,
+  layersHeaderHeight: 40,
   layerRowHeight: 32,
-  layerActionSize: 20,
-  layerIconSize: 12,
+  layerActionSize: 24,
+  // oracle-change: Layers panel header glyphs now use the design system's 16px icon step instead of 15px.
+  layerIconSize: 16,
   layerRowIconSize: 16,
   layerChevronSize: 16,
+  // oracle-change: the disclosure glyph now follows the design system's 12px icon step and its hit target is the 24px control height.
   layerChevronGlyphSize: 12,
+  layerChevronHitHeight: 24,
   layerIndentWidth: 24,
+  layerRowInset: 16,
   autoLayoutSectionHeaderHeight: 40,
-  autoLayoutSectionPadding: 8,
-  autoLayoutPairGutter: 16,
-  sizingMenuItemMinHeight: 24,
+  autoLayoutSectionPadding: 16,
+  autoLayoutSectionEndPadding: 8,
+  autoLayoutPairGutter: 8,
+  // oracle-change: sizing modes are small token-list rows (20px), not 24px menu items
+  sizingMenuItemMinHeight: 20,
   sizingMenuItemMaxHeight: 32,
 } as const;
 
@@ -133,7 +141,7 @@ async function selectLayer(page: Page, name: string): Promise<void> {
   await expect(button).toBeVisible();
   await button.click({ force: true });
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 
@@ -150,30 +158,41 @@ async function assertInspectorHeader(page: Page): Promise<void> {
   const header = panel.locator("[data-design-inspector-header]");
   await expect(header).toHaveCount(1);
   const panelGeometry = await readGeometry(panel);
-  expect((await readGeometry(header)).y).toBeCloseTo(panelGeometry.y, 0);
+  // oracle-change: the right column head (Comments, Share) now sits above the inspector header, so the header starts below it.
+  const columnHead = await readGeometry(
+    page.locator('[data-design-chrome-region="right-toolbar"]').first(),
+  );
+  expect((await readGeometry(header)).y).toBeCloseTo(
+    panelGeometry.y + columnHead.height,
+    0,
+  );
 
   const grids = await panel
-    .locator(
-      "[data-design-inspector-header] [data-inspector-grid], [data-design-inspector-section-header] [data-inspector-grid]",
-    )
+    .locator("[data-design-inspector-header], .inspector-section-header")
     .evaluateAll((elements) =>
       elements.map((element) => {
         const rect = element.getBoundingClientRect();
-        return { x: rect.x, width: rect.width };
+        const style = getComputedStyle(element);
+        const left = Number.parseFloat(style.paddingLeft);
+        const right = Number.parseFloat(style.paddingRight);
+        return { x: rect.x + left, width: rect.width - left - right };
       }),
     );
+  // oracle-change: headers no longer wrap an inner data-inspector-grid box, so the content box of the header and section-header elements is measured instead.
   expect(grids.length).toBeGreaterThan(2);
-  // One shared grid: the panel's 1px left border and 8px of padding come
-  // first, and every header spans the same width after that.
+  // oracle-change: the panel's inner-edge hairline is now drawn above its content instead of as a 1px border, so it no longer pushes the grid 1px in.
   for (const grid of grids) {
-    expect(grid.x).toBeCloseTo(panelGeometry.x + 1 + 8, 0);
+    // oracle-change: ENG-14616 moves inspector headers onto the 16px side margin.
+    expect(grid.x).toBeCloseTo(panelGeometry.x + 16, 0);
     expect(grid.width).toBeCloseTo(grids[0]!.width, 0);
   }
 }
 
 async function assertLayersChrome(page: Page): Promise<void> {
   const panel = page.locator("[data-layers-panel]");
-  const layersHeader = page.locator('[data-layers-panel-header="layers"]');
+  const layersHeader = panel
+    .getByRole("button", { name: "Layers", exact: true })
+    .locator("xpath=..");
   await expect(layersHeader).toBeVisible();
   expect((await readGeometry(layersHeader)).height).toBe(
     APP_GEOMETRY_CONTRACT.layersHeaderHeight,
@@ -192,16 +211,18 @@ async function assertLayersChrome(page: Page): Promise<void> {
   }
 
   const row = layerRow(page, "Auto Card").locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
-  const rowContent = row.locator("[data-layer-row-content]");
-  const chevron = row.locator("[data-layer-row-chevron]");
-  const icon = row.locator("[data-layer-row-icon]");
-  const rowGeometry = await readGeometry(rowContent);
+  // oracle-change: a Layers row is now one treeitem with disclosure and icon slots, so geometry reads from those classes instead of the old row-content, chevron, icon and indent data attributes.
+  const chevron = row.locator(".layer-tree-disclosure");
+  const icon = row.locator(".layer-tree-icon");
+  const rowGeometry = await readGeometry(row, ["padding-left"]);
   expect(rowGeometry.height).toBe(APP_GEOMETRY_CONTRACT.layerRowHeight);
   const chevronGeometry = await readGeometry(chevron);
   expect(chevronGeometry.width).toBe(APP_GEOMETRY_CONTRACT.layerChevronSize);
-  expect(chevronGeometry.height).toBe(APP_GEOMETRY_CONTRACT.layerChevronSize);
+  expect(chevronGeometry.height).toBe(
+    APP_GEOMETRY_CONTRACT.layerChevronHitHeight,
+  );
   const chevronGlyphGeometry = await readGeometry(chevron.locator("svg"));
   expect(chevronGlyphGeometry.width).toBe(
     APP_GEOMETRY_CONTRACT.layerChevronGlyphSize,
@@ -212,12 +233,12 @@ async function assertLayersChrome(page: Page): Promise<void> {
   const iconGeometry = await readGeometry(icon);
   expect(iconGeometry.width).toBe(APP_GEOMETRY_CONTRACT.layerRowIconSize);
   expect(iconGeometry.height).toBe(APP_GEOMETRY_CONTRACT.layerRowIconSize);
-  const indents = rowContent.locator("[data-layer-row-indent]");
-  for (let index = 0; index < (await indents.count()); index += 1) {
-    expect((await readGeometry(indents.nth(index))).width).toBe(
-      APP_GEOMETRY_CONTRACT.layerIndentWidth,
-    );
-  }
+  const level = Number(await row.getAttribute("aria-level"));
+  expect(level).toBeGreaterThan(1);
+  expect(Number.parseFloat(rowGeometry.styles["padding-left"] ?? "")).toBe(
+    APP_GEOMETRY_CONTRACT.layerRowInset +
+      (level - 1) * APP_GEOMETRY_CONTRACT.layerIndentWidth,
+  );
   const panelGeometry = await readGeometry(panel);
   expect(rowGeometry.x).toBeGreaterThanOrEqual(panelGeometry.x);
   expect(rowGeometry.x + rowGeometry.width).toBeLessThanOrEqual(
@@ -228,15 +249,15 @@ async function assertLayersChrome(page: Page): Promise<void> {
 async function assertAutoLayoutGeometry(page: Page): Promise<void> {
   const section = page
     .locator("[data-design-inspector-section]")
-    .filter({ has: page.getByRole("heading", { name: "Auto layout" }) })
+    // oracle-change: the Auto layout section became the Layout section
+    .filter({
+      has: page.getByRole("heading", { name: "Layout", exact: true }),
+    })
     .first();
   await expect(section).toBeVisible();
-  const sectionHeader = section.locator(
-    "[data-design-inspector-section-header]",
-  );
-  const sectionContent = section.locator(
-    "[data-design-inspector-section-content]",
-  );
+  // oracle-change: the inspector section is a design system part that owns the side and bottom padding on the section element and no longer exposes data-design-inspector-section-header, -content, or data-inspector-layout hooks.
+  const sectionHeader = section.locator(".inspector-section-header");
+  const sectionContent = section;
   expect((await readGeometry(sectionHeader)).height).toBe(
     APP_GEOMETRY_CONTRACT.autoLayoutSectionHeaderHeight,
   );
@@ -251,21 +272,30 @@ async function assertAutoLayoutGeometry(page: Page): Promise<void> {
     `${APP_GEOMETRY_CONTRACT.autoLayoutSectionPadding}px`,
   );
   expect(contentStyles.styles["padding-right"]).toBe(
-    `${APP_GEOMETRY_CONTRACT.autoLayoutSectionPadding}px`,
+    `${APP_GEOMETRY_CONTRACT.autoLayoutSectionEndPadding}px`,
   );
   expect(contentStyles.styles["padding-bottom"]).toBe(
     `${APP_GEOMETRY_CONTRACT.autoLayoutSectionPadding}px`,
   );
 
-  const pair = section.locator('[data-inspector-layout="pair-flow"]').first();
-  const cells = pair.locator(":scope > [data-inspector-grid-cell]");
-  await expect(cells).toHaveCount(2);
-  const pairGeometry = await readGeometry(pair, ["grid-template-columns"]);
+  // oracle-change: the paired fields are a plain inspector-grid whose gutter is column-gap, not a middle grid track.
+  // oracle-change: the paired W and H fields are the grid row holding the W field
+  const pair = section
+    .locator(".inspector-grid")
+    .filter({ has: page.getByRole("combobox", { name: "W size in pixels" }) })
+    .first();
+  const cells = pair.locator(":scope > .min-w-0");
+  // oracle-change: the W and H row also holds the aspect lock cell, so the pair is its first two cells
+  await expect(cells).toHaveCount(3);
+  const pairGeometry = await readGeometry(pair, [
+    "grid-template-columns",
+    "column-gap",
+  ]);
   const pairColumns = pairGeometry.styles["grid-template-columns"]
     .trim()
     .split(/\s+/);
   expect(pairColumns).toHaveLength(3);
-  expect(pairColumns[1]).toBe(
+  expect(pairGeometry.styles["column-gap"]).toBe(
     `${APP_GEOMETRY_CONTRACT.autoLayoutPairGutter}px`,
   );
   const left = await readGeometry(cells.nth(0));
@@ -281,14 +311,15 @@ async function assertAutoLayoutGeometry(page: Page): Promise<void> {
     pairGeometry.x + pairGeometry.width + 1,
   );
 
-  const widthTrigger = page.getByRole("button", { name: /^W / }).first();
+  // oracle-change: W is a token field; clicking it opens its list, whose Hug contents and Fill container rows replace the sizing menu
+  const widthTrigger = page.getByRole("combobox", { name: "W size in pixels" });
   await widthTrigger.click();
-  const hug = page.locator('[data-design-sizing-menu-item="Hug contents"]');
-  const fill = page.locator('[data-design-sizing-menu-item="Fill container"]');
-  await expect(hug).toBeVisible();
-  await expect(fill).toBeVisible();
+  const hug = page.locator('[data-property-token-option="mode-hug"]');
+  const fill = page.locator('[data-property-token-option="mode-fill"]');
+  await expect(hug).toHaveText("Hug contents");
+  await expect(fill).toHaveText("Fill container");
   await hug.evaluate(async (item) => {
-    const menu = item.closest<HTMLElement>('[role="menu"]');
+    const menu = item.closest<HTMLElement>('[role="listbox"]');
     await Promise.all(
       menu?.getAnimations().map((animation) => animation.finished) ?? [],
     );
@@ -307,24 +338,20 @@ async function assertAutoLayoutGeometry(page: Page): Promise<void> {
   );
   expect(fillGeometry.height).toBeCloseTo(hugGeometry.height, 1);
   expect(fillGeometry.y - hugGeometry.y).toBeCloseTo(hugGeometry.height, 0);
-  expect(hugGeometry.styles["padding-top"]).toBe("4px");
-  expect(hugGeometry.styles["padding-bottom"]).toBe("4px");
+  // oracle-change: menu items size from the design system control height, not 4px vertical padding, so the height bounds above carry the contract.
+  expect(hugGeometry.styles["padding-top"]).toBe("0px");
+  expect(hugGeometry.styles["padding-bottom"]).toBe("0px");
   expect(
     Number.parseFloat(hugGeometry.styles["line-height"]),
   ).toBeGreaterThanOrEqual(12);
   expect(
     Number.parseFloat(hugGeometry.styles["line-height"]),
   ).toBeLessThanOrEqual(20);
-  await expect
-    .poll(async () => (await readGeometry(hug.locator("span").first())).width)
-    .toBeCloseTo(16, 1);
-  await expect
-    .poll(async () => (await readGeometry(hug.locator("span").last())).width)
-    .toBeCloseTo(14, 1);
+  // oracle-change: sizing menu items are text-only, so the 16px leading icon slot and 14px trailing glyph width checks no longer apply.
   await page.keyboard.press("Escape");
   await expect(hug).toBeHidden();
   await page.mouse.move(600, 300);
-  await page.keyboard.press("Escape");
+  // oracle-change: a second Escape with no popup open now clears the canvas selection, so the tooltip is released by moving the pointer away instead.
   await expect(page.locator('[role="tooltip"]')).toBeHidden();
 }
 
@@ -345,28 +372,31 @@ async function assertLayersInteractions(page: Page): Promise<void> {
   await page.keyboard.press("Escape");
   await expect(input).toBeHidden();
 
-  const screenRows = page.locator("[data-screen-row]");
+  // oracle-change: screens are now Pages in the file panel (add-page button creates an empty page, page buttons), disclosure state lives on the treeitem's aria-expanded, and Collapse all moved into the filter menu.
+  const screenRows = page.locator(".design-file-panel-page");
   await expect(screenRows).toHaveCount(1);
-  const addScreen = page.locator('[data-layers-panel-action="add-screen"]');
+  const addScreen = page.locator('[data-layers-panel-action="add-page"]');
   await expect(addScreen).toBeEnabled();
   await addScreen.click();
   await expect.poll(() => screenRows.count(), { timeout: 15_000 }).toBe(2);
+  await screenRows.first().click();
 
   const autoCard = layerRow(page, "Auto Card").locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
-  const chevron = autoCard.locator("[data-layer-row-chevron]");
-  await expect(chevron).toHaveAttribute("data-layer-row-chevron", "expanded");
+  const chevron = autoCard.locator(".layer-tree-disclosure button");
+  await expect(autoCard).toHaveAttribute("aria-expanded", "true");
   await expect(layerRow(page, "Card Heading")).toBeVisible();
   await chevron.click();
-  await expect(chevron).toHaveAttribute("data-layer-row-chevron", "collapsed");
+  await expect(autoCard).toHaveAttribute("aria-expanded", "false");
   await expect(layerRow(page, "Card Heading")).toBeHidden();
   await chevron.click();
-  await expect(chevron).toHaveAttribute("data-layer-row-chevron", "expanded");
+  await expect(autoCard).toHaveAttribute("aria-expanded", "true");
   await expect(layerRow(page, "Card Heading")).toBeVisible();
 
   await selectLayer(page, "Card Heading");
-  await page.locator('[data-layers-panel-action="collapse"]').click();
+  await page.locator('[data-layers-panel-action="filter"]').click();
+  await page.getByRole("menuitem", { name: "Collapse all" }).click();
   await expect(layerRow(page, "Sibling Label")).toBeHidden();
   await expandAllLayers(page);
   await expect(layerRow(page, "Sibling Label")).toBeVisible();
@@ -382,13 +412,13 @@ async function chooseWidthMode(
   page: Page,
   label: "Hug contents" | "Fill container",
 ): Promise<void> {
-  const widthTrigger = page.getByRole("button", { name: /^W / }).first();
+  // oracle-change: W is a token field whose list holds the sizing modes and whose text shows the chosen mode
+  const widthTrigger = page.getByRole("combobox", { name: "W size in pixels" });
   await widthTrigger.click();
-  await page.locator(`[data-design-sizing-menu-item="${label}"]`).click();
+  const mode = label === "Hug contents" ? "hug" : "fill";
+  await page.locator(`[data-property-token-option="mode-${mode}"]`).click();
   const triggerMode = label === "Hug contents" ? "Hug" : "Fill";
-  await expect(widthTrigger).toHaveAccessibleName(
-    new RegExp(`^W .* ${triggerMode}$`),
-  );
+  await expect(widthTrigger).toHaveValue(triggerMode);
 }
 
 async function assertEmptyLayersState(page: Page): Promise<void> {
@@ -406,10 +436,12 @@ async function assertEmptyLayersState(page: Page): Promise<void> {
   ).toBeVisible();
   const layersPanel = page.locator("[data-layers-panel]");
   await expect(layersPanel).toContainText("No layers");
-  await expect(layersPanel.locator("[data-screen-section]")).toHaveCount(0);
+  // oracle-change: an empty design now always shows the Pages section with its one page and the add-page control, because pages replace the old screen rows.
+  await expect(layersPanel.locator("[data-screen-section]")).toHaveCount(1);
+  await expect(layersPanel.locator(".design-file-panel-page")).toHaveCount(1);
   await expect(
-    layersPanel.locator('[data-layers-panel-action="add-screen"]'),
-  ).toHaveCount(0);
+    layersPanel.locator('[data-layers-panel-action="add-page"]'),
+  ).toHaveCount(1);
 }
 
 async function dragLeftPanelBy(page: Page, deltaX: number): Promise<void> {
@@ -456,10 +488,16 @@ test("keeps Design chrome geometry stable at compact and wide inspector widths",
   await assertAutoLayoutGeometry(page);
   await chooseWidthMode(page, "Hug contents");
   await reopenAutoCard(page, designId);
-  await expect(page.getByRole("button", { name: /^W .* Hug$/ })).toBeVisible();
+  // oracle-change: the W field's text shows the Hug mode
+  await expect(
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Hug");
   await chooseWidthMode(page, "Fill container");
   await reopenAutoCard(page, designId);
-  await expect(page.getByRole("button", { name: /^W .* Fill$/ })).toBeVisible();
+  // oracle-change: the W field's text shows the Fill mode
+  await expect(
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Fill");
   await assertEmptyLayersState(page);
 
   await reopenAutoCard(page, designId);
@@ -475,8 +513,8 @@ test("keeps Design chrome geometry stable at compact and wide inspector widths",
     .first();
   const separatorGeometry = await readGeometry(separator);
   const currentPanelGeometry = await readGeometry(rightPanel);
-  const topBarGeometry = await readGeometry(
-    page.locator("[data-design-top-bar]"),
+  const rightHeadGeometry = await readGeometry(
+    page.locator('[data-design-chrome-region="right-toolbar"]').first(),
   );
   const leftShellGeometry = await readGeometry(
     page.locator('[data-design-chrome-region="left-shell"]'),
@@ -486,21 +524,15 @@ test("keeps Design chrome geometry stable at compact and wide inspector widths",
       .locator('[data-design-chrome-region="left-header"]')
       .filter({ visible: true }),
   );
-  const zoneGeometry = await readGeometry(
-    page.locator("[data-design-top-bar-inspector-zone]"),
-  );
-  // The 48px line runs over the canvas and inspector columns only; the rail
-  // and left panel share its top row.
-  expect(topBarGeometry.y).toBe(0);
-  expect(topBarGeometry.height).toBe(48);
+  // oracle-change: the editor top bar is gone. Both column heads are 48px and start at the top edge; the right head spans the right column.
   expect(leftShellGeometry.y).toBe(0);
   expect(leftHeaderGeometry.y).toBe(0);
   expect(leftHeaderGeometry.height).toBe(48);
-  expect(topBarGeometry.x).toBe(leftShellGeometry.x + leftShellGeometry.width);
-  expect(currentPanelGeometry.y).toBe(topBarGeometry.height);
-  expect(zoneGeometry.x).toBeLessThanOrEqual(currentPanelGeometry.x + 1);
-  expect(zoneGeometry.x + zoneGeometry.width).toBeCloseTo(
-    topBarGeometry.x + topBarGeometry.width - 8,
+  expect(rightHeadGeometry.y).toBe(0);
+  expect(rightHeadGeometry.height).toBe(48);
+  expect(currentPanelGeometry.y).toBeCloseTo(rightHeadGeometry.y, 0);
+  expect(rightHeadGeometry.x + rightHeadGeometry.width).toBeCloseTo(
+    currentPanelGeometry.x + currentPanelGeometry.width,
     0,
   );
   const targetPanelWidth = 320;

@@ -1,17 +1,38 @@
-import { useActionQuery } from "@agent-native/core/client/hooks";
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { AI_PRIORITY_MAX_EMAILS, type MailSortMode } from "@shared/ai-priority";
 import { mailLabelsInclude, mailLabelsIncludeAny } from "@shared/gmail-labels";
-import { inboxTabHref } from "@shared/inbox-threads";
+import {
+  inboxFilterParamFor,
+  inboxFilterParamForView,
+  inboxFilterRequest,
+  viewTakesInboxFilter,
+} from "@shared/inbox-filters";
+import { mailListPath } from "@shared/mail-routes";
 import { mailSettingsRoute } from "@shared/settings-navigation";
 import type { EmailMessage } from "@shared/types";
+import { IconMail } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
-import { EmailList, InboxZero } from "@/components/email/EmailList";
+import {
+  EmailList,
+  InboxZero,
+  type EmailListSection,
+} from "@/components/email/EmailList";
 import { EmailThread } from "@/components/email/EmailThread";
+import { InboxFilterMenu } from "@/components/email/InboxFilterMenu";
 import { IntegrationsSidebar } from "@/components/email/IntegrationsSidebar";
+import { ReadingPaneDivider } from "@/components/email/ReadingPaneDivider";
+import {
+  DraftsHeaderActions,
+  RequestedDrafts,
+} from "@/components/email/RequestedDrafts";
 import { GoogleConnectBanner } from "@/components/GoogleConnectBanner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAccountFilter } from "@/hooks/use-account-filter";
@@ -19,6 +40,7 @@ import {
   FOCUS_COMPOSE_DRAFT_EVENT,
   useComposeState,
 } from "@/hooks/use-compose-state";
+import { useQueuedDrafts } from "@/hooks/use-draft-queue";
 import {
   EMPTY_LABELS,
   useEmails,
@@ -29,16 +51,20 @@ import {
 import { useGoogleAuthStatus } from "@/hooks/use-google-auth";
 import {
   INBOX_PAGE_SIZE,
+  invalidateInboxThreads,
   inboxThreadsHasNextPage,
   mergeInboxThreadPages,
   resolveInboxTabId,
   useInboxOverview,
   useInboxThreads,
   useInboxThreadsPages,
+  type InboxSyncResult,
 } from "@/hooks/use-inbox-threads";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useNavigationState } from "@/hooks/use-navigation-state";
+import { useReadingPane } from "@/hooks/use-reading-pane";
+import { useScopedPageCount } from "@/hooks/use-scoped-page-count";
 import {
   OTHER_INBOX_TAB_PARAM,
   resolvePinnedLabels,
@@ -60,6 +86,7 @@ import {
   savedEmailDraftAttachments,
   savedEmailDraftMetadata,
 } from "@/lib/saved-draft";
+import { ensureThread } from "@/lib/thread-cache";
 import { groupIntoThreads, type ThreadSummary } from "@/lib/threads";
 import { cn } from "@/lib/utils";
 
@@ -72,7 +99,7 @@ function ContactPanel({
   allowEmailSearch,
 }: {
   emailId: string | undefined;
-  contactEmail?: string;
+  contactEmail?: string | undefined;
   emails: EmailMessage[];
   allowEmailSearch: boolean;
 }) {
@@ -121,7 +148,13 @@ function ContactPanel({
           );
         })
         .slice(0, 4)
-        .map((e) => ({ id: e.id, subject: e.subject }))
+        .map((e) => ({
+          id: e.id,
+          threadId: e.threadId || e.id,
+          subject: e.subject,
+          date: e.date,
+          accountEmail: e.accountEmail,
+        }))
     : [];
 
   useEffect(() => {
@@ -169,6 +202,7 @@ function ContactPanel({
       recentEmails={recentFromContact}
       recentEmailsError={allEmailsError}
       threadId={email?.threadId}
+      subject={email?.subject}
       focusedEmailId={email?.id ?? emailId}
     />
   );
@@ -319,8 +353,60 @@ function ThreadListSidebar({
   );
 }
 
+function ReadingPaneEmpty({
+  marked,
+  reopening,
+  onOpen,
+}: {
+  marked: EmailMessage | null;
+  reopening: boolean;
+  onOpen: (email: EmailMessage) => void;
+}) {
+  const t = useT();
+  if (!marked) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-2 text-muted-foreground/60">
+        <IconMail aria-hidden="true" className="size-8" stroke={1.25} />
+        <p className="text-sm">{t("mail.readingPane.empty")}</p>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6">
+      <IconMail
+        aria-hidden="true"
+        className="size-8 text-muted-foreground/60"
+        stroke={1.25}
+      />
+      <button
+        type="button"
+        onClick={() => onOpen(marked)}
+        className="flex max-w-sm min-w-0 flex-col items-center gap-0.5 rounded-md px-3 py-2 text-center hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <span className="max-w-full truncate text-sm font-medium text-foreground">
+          {marked.from.name || marked.from.email}
+        </span>
+        <span className="line-clamp-2 text-sm text-muted-foreground">
+          {marked.subject || t("mail.readingPane.noSubject")}
+        </span>
+      </button>
+      <p className="text-xs text-muted-foreground/70">
+        {t(
+          reopening
+            ? "mail.readingPane.reopenHint"
+            : "mail.readingPane.openHint",
+        )}
+      </p>
+    </div>
+  );
+}
+
 const EMPTY_ACCOUNTS: { email: string; displayName?: string }[] = [];
 const EMPTY_EMAILS: EmailMessage[] = [];
+const INBOX_FILTER_EMPTY_HINTS = new Map([
+  [inboxFilterParamFor({ unread: true }), "mail.empty.unread"],
+  [inboxFilterParamFor({ starred: true }), "mail.empty.starred"],
+]);
 
 export function InboxPage() {
   const t = useT();
@@ -376,6 +462,7 @@ export function InboxPage() {
     [selectedIds],
   );
   const [isMaximized, setIsMaximized] = useState(false);
+  const [listThreadIds, setListThreadIds] = useState<string[] | null>(null);
   const compose = useComposeState();
   const navState = useNavigationState();
   const [, setLastArchivedId] = useState<string | null>(null);
@@ -384,6 +471,12 @@ export function InboxPage() {
     isLoading: settingsLoading,
     isError: settingsError,
   } = useSettings();
+  const readingPane = useReadingPane(
+    settings ? settings.previewPane !== "off" : undefined,
+  );
+  const paneLayout =
+    readingPane.layout?.mode === "pane" ? readingPane.layout : null;
+  const paneListRef = useRef<HTMLDivElement>(null);
   const jevAvailability = useActionQuery(
     "get-jev-availability",
     {},
@@ -422,6 +515,13 @@ export function InboxPage() {
   const activeLabel = searchParams.get("label");
   const activeInboxTab = searchParams.get("tab");
   const activeFilterId = searchParams.get("filter");
+  const listFilter = inboxFilterParamForView(view, searchParams);
+  const requestFilter = inboxFilterRequest(listFilter);
+  const inboxFilter = view === "inbox" ? requestFilter : "";
+  const inboxFilterControl = useMemo(
+    () => (viewTakesInboxFilter(view) ? <InboxFilterMenu /> : undefined),
+    [view],
+  );
   const googleStatus = useGoogleAuthStatus();
   const { activeAccounts, allAccounts } = useAccountFilter();
   const myEmails = useMemo(() => {
@@ -518,31 +618,70 @@ export function InboxPage() {
       accountEmails: inboxAccountEmails,
       limit: INBOX_PAGE_SIZE,
       offset: 0,
+      ...(inboxFilter ? { inboxFilter } : {}),
     },
     { enabled: view === "inbox" },
   );
   const inboxOverview = useInboxOverview(inboxAccountEmails);
+  const queryClient = useQueryClient();
+  const loadOlderMutation = useActionMutation<
+    InboxSyncResult,
+    { accountEmails?: string[]; loadOlder: boolean },
+    "sync-inbox"
+  >("sync-inbox", {
+    method: "POST",
+    skipActionQueryInvalidation: true,
+    errorNotification: "caller",
+  });
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const loadingOlderRef = useRef(false);
   const inboxMetadata =
     inboxOverview.data ??
     (inboxThreads.isPlaceholderData ? undefined : inboxThreads.data);
-  const [inboxExtraPageCount, setInboxExtraPageCount] = useState(0);
-  useEffect(() => {
-    const priorityExtraPages = Math.max(
-      0,
-      Math.ceil(AI_PRIORITY_MAX_EMAILS / INBOX_PAGE_SIZE) - 1,
-    );
-    setInboxExtraPageCount(
-      showPrioritySort && isInboxView && sortMode === "priority"
-        ? priorityExtraPages
-        : 0,
-    );
-  }, [
-    activeAccounts,
-    isInboxView,
-    showPrioritySort,
-    resolvedInboxTab,
-    sortMode,
-  ]);
+  const hasOlderInbox =
+    isInboxView &&
+    (inboxMetadata?.accounts.some((account) => account.backfillPending) ===
+      true ||
+      inboxThreads.data?.hasLegacyClassification === true);
+  const loadOlderInbox = useCallback(async () => {
+    if (loadingOlderRef.current) return;
+    loadingOlderRef.current = true;
+    setLoadingOlder(true);
+    try {
+      const result = await loadOlderMutation.mutateAsync({
+        ...(inboxAccountEmails ? { accountEmails: inboxAccountEmails } : {}),
+        loadOlder: true,
+      });
+      if (
+        result.accounts.some(
+          (account) =>
+            account.state === "error" || account.state === "needs_reauth",
+        )
+      ) {
+        toast.error(t("mail.toasts.failedToRefreshInbox"));
+      }
+      await invalidateInboxThreads(queryClient);
+    } catch {
+      toast.error(t("mail.toasts.failedToRefreshInbox"));
+    } finally {
+      loadingOlderRef.current = false;
+      setLoadingOlder(false);
+    }
+  }, [inboxAccountEmails, loadOlderMutation, queryClient, t]);
+  const prioritySortsInbox =
+    showPrioritySort && isInboxView && sortMode === "priority";
+  const [inboxExtraPageCount, addInboxExtraPage] = useScopedPageCount(
+    JSON.stringify([
+      inboxAccountEmails ?? null,
+      inboxFilter,
+      isInboxView,
+      resolvedInboxTab,
+      prioritySortsInbox,
+    ]),
+    prioritySortsInbox
+      ? Math.max(0, Math.ceil(AI_PRIORITY_MAX_EMAILS / INBOX_PAGE_SIZE) - 1)
+      : 0,
+  );
   const inboxExtraOffsets = useMemo(
     () =>
       Array.from(
@@ -556,6 +695,7 @@ export function InboxPage() {
       tab: resolvedInboxTab,
       accountEmails: inboxAccountEmails,
       limit: INBOX_PAGE_SIZE,
+      ...(inboxFilter ? { inboxFilter } : {}),
     },
     inboxExtraOffsets,
     { enabled: isInboxView && inboxExtraOffsets.length > 0 },
@@ -578,6 +718,12 @@ export function InboxPage() {
           complete:
             inboxExtraPages[inboxExtraPages.length - 1]?.data?.complete ??
             inboxThreads.data.complete,
+          hasMore: inboxFilter
+            ? (
+                inboxExtraPages[inboxExtraPages.length - 1]?.data ??
+                inboxThreads.data
+              ).hasMore
+            : undefined,
           lastPageLength:
             inboxExtraPages[inboxExtraPages.length - 1]?.data?.items.length ??
             inboxThreads.data.items.length,
@@ -600,9 +746,14 @@ export function InboxPage() {
     if (lastPage?.isError) {
       return lastPage.refetch().then(() => undefined);
     }
-    setInboxExtraPageCount((count) => count + 1);
+    addInboxExtraPage();
     return Promise.resolve();
-  }, [inboxHasNextPage, inboxIsFetchingNextPage, inboxExtraPages]);
+  }, [
+    addInboxExtraPage,
+    inboxHasNextPage,
+    inboxIsFetchingNextPage,
+    inboxExtraPages,
+  ]);
   const inboxAccountErrors = useMemo(() => {
     if (inboxThreads.isPlaceholderData) return undefined;
     const errored = inboxMetadata?.accounts.filter(
@@ -638,6 +789,7 @@ export function InboxPage() {
       activeLabel ||
       activeInboxTab ||
       activeFilterId ||
+      listFilter ||
       searchQuery ||
       combineInbox
     )
@@ -657,6 +809,7 @@ export function InboxPage() {
     activeInboxTab,
     activeLabel,
     combineInbox,
+    listFilter,
     isOnboardingPreview,
     isGoogleConnected,
     navigate,
@@ -698,6 +851,7 @@ export function InboxPage() {
     data: fetchedEmails,
     isLoading: emailsIsLoading,
     isFetching: emailsIsFetching,
+    isPlaceholderData: emailsIsPlaceholderData,
     isError: emailsIsError,
     error: emailsFetchError,
     refetch: refetchFetchedEmails,
@@ -709,6 +863,7 @@ export function InboxPage() {
     read: emailsRead,
   } = useEmails(emailView, searchQuery, effectiveLabel, {
     enabled: !isInboxView,
+    inboxFilter: requestFilter,
   });
   const listRead = isInboxView
     ? inboxThreads.isPlaceholderData
@@ -848,9 +1003,51 @@ export function InboxPage() {
     savedFilterQueries,
   ]);
 
+  const isDraftsView = view === "drafts";
+  const { data: scheduledEmails } = useEmails(
+    "scheduled",
+    searchQuery,
+    undefined,
+    { enabled: isDraftsView },
+  );
+  const requestedDrafts = useQueuedDrafts({
+    scope: "review",
+    status: "active",
+    limit: 100,
+  });
+  const draftSections = useMemo<EmailListSection[] | undefined>(() => {
+    if (!isDraftsView) return undefined;
+    const scheduled = (scheduledEmails ?? EMPTY_EMAILS).filter(
+      (e) =>
+        activeAccounts.size === 0 ||
+        (e.accountEmail && activeAccounts.has(e.accountEmail)),
+    );
+    return [
+      {
+        id: "scheduled",
+        title: t("mail.views.scheduled"),
+        emails: scheduled,
+        soonestFirst: true,
+      },
+      { id: "drafts", title: t("mail.views.drafts"), emails },
+    ];
+  }, [isDraftsView, scheduledEmails, activeAccounts, emails, t]);
+  const listEmails = useMemo(
+    () => draftSections?.flatMap((section) => section.emails) ?? emails,
+    [draftSections, emails],
+  );
+  const draftsHeaderActions = useMemo(
+    () => (isDraftsView ? <DraftsHeaderActions /> : undefined),
+    [isDraftsView],
+  );
+  const requestedSection =
+    isDraftsView && !searchQuery && requestedDrafts.drafts.length > 0 ? (
+      <RequestedDrafts drafts={requestedDrafts.drafts} />
+    ) : undefined;
+
   useEffect(
     () => setSelectedIds(new Set()),
-    [view, activeLabel, activeInboxTab, activeFilterId],
+    [view, activeLabel, activeInboxTab, activeFilterId, listFilter],
   );
 
   const searchQ = searchQuery;
@@ -862,6 +1059,7 @@ export function InboxPage() {
       search: searchQ,
       label: activeLabel ?? undefined,
       filter: activeFilterId ?? undefined,
+      inboxFilter: requestFilter || undefined,
       activeInboxTab:
         view === "inbox"
           ? (inboxThreads.data?.activeTabId ?? resolvedInboxTab)
@@ -871,6 +1069,7 @@ export function InboxPage() {
       selectedThreadIds:
         selectedThreadIds.length > 0 ? selectedThreadIds : undefined,
       sort: sortMode === "priority" && showPrioritySort ? sortMode : undefined,
+      readingPane: paneLayout ? true : undefined,
     });
   }, [
     view,
@@ -879,6 +1078,7 @@ export function InboxPage() {
     searchQ,
     activeLabel,
     activeFilterId,
+    requestFilter,
     isInboxView,
     inboxThreads.data?.activeTabId,
     resolvedInboxTab,
@@ -888,6 +1088,7 @@ export function InboxPage() {
     showPrioritySort,
     jevAvailability.isError,
     sortMode,
+    paneLayout !== null,
   ]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // One-shot agent navigation: agent writes navigate.json, UI reads it, navigates, deletes it
@@ -905,6 +1106,12 @@ export function InboxPage() {
     const targetView = navCommand.view || view;
     const targetFilter = navCommand.filter;
     const targetThread = navCommand.threadId;
+    const flagOf = (value: string | undefined) =>
+      value === "true" ? true : value === "false" ? false : undefined;
+    const targetInboxFilter = inboxFilterParamFor({
+      unread: flagOf(navCommand.unread),
+      starred: flagOf(navCommand.starred),
+    });
 
     if (navCommand.sort === "newest") {
       changeSortMode("newest");
@@ -925,18 +1132,30 @@ export function InboxPage() {
     } else if (targetView === "draft-queue") {
       const target = navCommand.queuedDraftId
         ? `/draft-queue?id=${encodeURIComponent(navCommand.queuedDraftId)}`
-        : "/draft-queue";
+        : "/drafts";
       void navigate(target);
     } else if (targetView === "settings") {
       void navigate(mailSettingsRoute(navCommand.settingsSection ?? "general"));
     } else if (navCommand.tab) {
-      void navigate(inboxTabHref(navCommand.tab));
+      void navigate(
+        mailListPath({
+          tab: navCommand.tab,
+          threadId: targetThread,
+          inboxFilter: targetInboxFilter,
+        }),
+      );
     } else if (targetFilter) {
       void navigate(`/inbox?filter=${encodeURIComponent(targetFilter)}`);
-    } else if (targetThread) {
-      void navigate(`/${targetView}/${targetThread}`);
-    } else if (targetView !== view) {
-      void navigate(`/${targetView}`);
+    } else if (targetInboxFilter || targetThread) {
+      void navigate(
+        mailListPath({
+          view: targetView,
+          threadId: targetThread,
+          inboxFilter: targetInboxFilter,
+        }),
+      );
+    } else if (targetView !== view || (listFilter && !navCommand.sort)) {
+      void navigate(`/${targetView === "scheduled" ? "drafts" : targetView}`);
     }
 
     void navState.clearCommand();
@@ -948,7 +1167,7 @@ export function InboxPage() {
   // cascades through EmailThread's props and re-renders the whole detail
   // view. With this, the props only change when the list of threads (or
   // their latest-message identities) actually changes.
-  const rawThreads = useMemo(() => groupIntoThreads(emails), [emails]);
+  const rawThreads = useMemo(() => groupIntoThreads(listEmails), [listEmails]);
   const prevThreadsRef = useRef<ThreadSummary[]>([]);
   const threads = useMemo(() => {
     const prev = prevThreadsRef.current;
@@ -969,6 +1188,46 @@ export function InboxPage() {
   const threadIds = useMemo(
     () => threads.map((t) => t.latestMessage.threadId || t.latestMessage.id),
     [threads],
+  );
+
+  const paneOpen = paneLayout !== null;
+  useEffect(() => {
+    if (!paneOpen || !threadId) return;
+    const open = threads.find(
+      (thread) =>
+        (thread.latestMessage.threadId || thread.latestMessage.id) === threadId,
+    );
+    if (open) setFocusedId(open.latestMessage.id);
+  }, [paneOpen, threadId, threads]);
+
+  const lastOpenThreadIdRef = useRef(threadId);
+  const [closedThreadId, setClosedThreadId] = useState<string | null>(null);
+  useEffect(() => {
+    if (threadId) {
+      lastOpenThreadIdRef.current = threadId;
+      setClosedThreadId(null);
+    } else if (lastOpenThreadIdRef.current) {
+      setClosedThreadId(lastOpenThreadIdRef.current);
+      lastOpenThreadIdRef.current = undefined;
+    }
+  }, [threadId]);
+  const markedEmail = useMemo(() => {
+    const email = threads.find(
+      (thread) => thread.latestMessage.id === focusedId,
+    )?.latestMessage;
+    return email && !email.isDraft ? email : null;
+  }, [threads, focusedId]);
+  const openMarkedEmail = useCallback(
+    (email: EmailMessage) => {
+      const target = email.threadId || email.id;
+      setSelectedIds(new Set());
+      void ensureThread(target, email.accountEmail).catch(() => {});
+      handleOptimisticThreadNavigation(target, email.accountEmail);
+      void navigate(
+        mailThreadHref(view, target, searchParams, email.accountEmail),
+      );
+    },
+    [handleOptimisticThreadNavigation, navigate, searchParams, view],
   );
 
   useEffect(() => {
@@ -1030,8 +1289,9 @@ export function InboxPage() {
     hasThread,
     searchQuery,
     isSavedFilter: Boolean(activeSavedFilter),
+    isFiltered: Boolean(view === "inbox" && listFilter),
     threadCount: threads.length,
-    hasNextPage: Boolean(hasNextPage),
+    hasNextPage: Boolean(hasNextPage || hasOlderInbox),
     hasAccountErrors: Boolean(accountErrors?.length),
   });
   const [sidebarContactEmail, setSidebarContactEmail] = useState<
@@ -1062,96 +1322,177 @@ export function InboxPage() {
     return <InboxZero />;
   }
 
-  return (
-    <div className="flex flex-1 overflow-hidden">
-      {/* Main content */}
-      {hasThread && !isMobile && !isMaximized && (
-        <ThreadListSidebar
-          emails={emails}
-          activeThreadId={threadId}
-          view={view}
-          searchParams={searchParams}
+  const emailList = (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="min-h-0 flex-1">
+        <EmailList
+          emails={listEmails}
+          sections={draftSections}
+          topSection={requestedSection}
+          headerActions={draftsHeaderActions}
+          focusedId={focusedId}
+          setFocusedId={setFocusedId}
           selectedIds={selectedIds}
           setSelectedIds={setSelectedIds}
+          onCompose={handleCompose}
+          onArchived={setLastArchivedId}
+          onDraftOpen={handleDraftOpen}
           onNavigateThread={handleOptimisticThreadNavigation}
+          isLoading={emailListLoading}
+          isFetching={isFetching}
+          isPlaceholderData={
+            isInboxView
+              ? inboxThreads.isPlaceholderData
+              : emailsIsPlaceholderData
+          }
+          emailsError={emailsError}
+          accountErrors={accountErrors}
+          read={listRead}
+          labels={
+            isInboxView ? (inboxMetadata?.labels ?? EMPTY_LABELS) : undefined
+          }
+          refetchEmails={refetchEmails}
+          hasNextPage={hasNextPage}
+          reachedCap={isInboxView && inboxReachedCap}
+          fetchNextPage={fetchNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          isFetchNextPageError={isFetchNextPageError}
+          sortMode={sortMode}
+          showPrioritySort={showPrioritySort}
+          jevConfigured={jevConfigured}
+          priorityProviderIdentity={
+            jevAvailability.data?.providerIdentity ?? "unavailable"
+          }
+          jevAvailabilityLoading={
+            jevAvailability.isLoading || jevAvailability.isFetching
+          }
+          jevAvailabilityError={jevAvailability.isError}
+          onJevConnected={onJevAvailabilityChange}
+          onJevRetry={onJevAvailabilityChange}
+          onSortModeChange={changeSortMode}
+          filterControl={inboxFilterControl}
+          emptyHintKey={
+            listFilter
+              ? (INBOX_FILTER_EMPTY_HINTS.get(listFilter) ??
+                "mail.empty.default")
+              : undefined
+          }
+          readingPane={paneLayout !== null}
+          keyboardEnabled={!(paneLayout && hasThread)}
+          onThreadOrderChange={setListThreadIds}
         />
-      )}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {hasThread ? (
-          <EmailThread
-            activeThreadId={threadId}
-            activeThreadAccountEmail={
-              optimisticThread === undefined
-                ? undefined
-                : (optimisticThread?.accountEmail ?? null)
-            }
-            onArchived={setLastArchivedId}
-            emailIds={threadIds}
-            threads={threads}
-            selectedIds={selectedIds}
-            setSelectedIds={setSelectedIds}
-            onContactSelect={setSidebarContactEmail}
-            onNavigateThread={handleOptimisticThreadNavigation}
-            isMaximized={isMaximized}
-            onToggleMaximize={() => setIsMaximized((v) => !v)}
-          />
-        ) : (
-          <EmailList
-            emails={emails}
-            focusedId={focusedId}
-            setFocusedId={setFocusedId}
-            selectedIds={selectedIds}
-            setSelectedIds={setSelectedIds}
-            onCompose={handleCompose}
-            onArchived={setLastArchivedId}
-            onDraftOpen={handleDraftOpen}
-            onNavigateThread={handleOptimisticThreadNavigation}
-            isLoading={emailListLoading}
-            isFetching={isFetching}
-            emailsError={emailsError}
-            accountErrors={accountErrors}
-            read={listRead}
-            labels={
-              isInboxView ? (inboxMetadata?.labels ?? EMPTY_LABELS) : undefined
-            }
-            refetchEmails={refetchEmails}
-            hasNextPage={hasNextPage}
-            reachedCap={isInboxView && inboxReachedCap}
-            fetchNextPage={fetchNextPage}
-            isFetchingNextPage={isFetchingNextPage}
-            isFetchNextPageError={isFetchNextPageError}
-            sortMode={sortMode}
-            showPrioritySort={showPrioritySort}
-            jevConfigured={jevConfigured}
-            priorityProviderIdentity={
-              jevAvailability.data?.providerIdentity ?? "unavailable"
-            }
-            jevAvailabilityLoading={
-              jevAvailability.isLoading || jevAvailability.isFetching
-            }
-            jevAvailabilityError={jevAvailability.isError}
-            onJevConnected={onJevAvailabilityChange}
-            onJevRetry={onJevAvailabilityChange}
-            onSortModeChange={changeSortMode}
-          />
-        )}
       </div>
+      {hasOlderInbox && (
+        <button
+          type="button"
+          disabled={loadingOlder}
+          onClick={() => void loadOlderInbox()}
+          className="shrink-0 border-t border-border/30 px-4 py-2 text-xs text-muted-foreground hover:text-foreground disabled:opacity-50"
+        >
+          {t(loadingOlder ? "mail.empty.loadingMore" : "mail.empty.loadOlder")}
+        </button>
+      )}
+    </div>
+  );
+  const showPaneList = paneLayout !== null && !(hasThread && isMaximized);
+  const contactPanelDisplay = paneLayout
+    ? paneLayout.showSidePanel
+      ? "flex"
+      : null
+    : "mail-contact-side-panel hidden";
 
-      {!(hasThread && isMaximized) && (
-        <div className="mail-contact-side-panel hidden w-[260px] shrink-0 flex-col border-s border-border/30 bg-muted/50 dark:bg-[var(--mail-sidebar-surface)]">
-          {emailListLoading ? (
-            <ContactPanelSkeleton />
-          ) : (
-            <ContactPanel
-              emailId={contactEmailId}
-              contactEmail={sidebarContactEmail}
-              emails={emails}
-              allowEmailSearch={
-                !isInboxView || (googleStatus.isSuccess && !isGoogleConnected)
-              }
+  return (
+    <div ref={readingPane.containerRef} className="flex flex-1 overflow-hidden">
+      {readingPane.layout && (
+        <>
+          {paneLayout && showPaneList && (
+            <div
+              ref={paneListRef}
+              style={{ width: paneLayout.listWidth }}
+              className="flex shrink-0 flex-col overflow-hidden"
+            >
+              {emailList}
+            </div>
+          )}
+          {paneLayout && showPaneList && (
+            <ReadingPaneDivider
+              listRef={paneListRef}
+              width={paneLayout.listWidth}
+              minWidth={paneLayout.listMinWidth}
+              maxWidth={paneLayout.listMaxWidth}
+              onCommit={readingPane.commitListWidth}
             />
           )}
-        </div>
+          {!paneLayout && hasThread && !isMobile && !isMaximized && (
+            <ThreadListSidebar
+              emails={listEmails}
+              activeThreadId={threadId}
+              view={view}
+              searchParams={searchParams}
+              selectedIds={selectedIds}
+              setSelectedIds={setSelectedIds}
+              onNavigateThread={handleOptimisticThreadNavigation}
+            />
+          )}
+          <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+            {hasThread ? (
+              <EmailThread
+                activeThreadId={threadId}
+                activeThreadAccountEmail={
+                  optimisticThread === undefined
+                    ? undefined
+                    : (optimisticThread?.accountEmail ?? null)
+                }
+                onArchived={setLastArchivedId}
+                emailIds={
+                  showPaneList && listThreadIds ? listThreadIds : threadIds
+                }
+                threads={threads}
+                selectedIds={selectedIds}
+                setSelectedIds={setSelectedIds}
+                onContactSelect={setSidebarContactEmail}
+                onNavigateThread={handleOptimisticThreadNavigation}
+                isMaximized={isMaximized}
+                onToggleMaximize={() => setIsMaximized((v) => !v)}
+                variant={showPaneList ? "pane" : "full"}
+              />
+            ) : paneLayout ? (
+              <ReadingPaneEmpty
+                marked={markedEmail}
+                reopening={
+                  !!markedEmail &&
+                  (markedEmail.threadId || markedEmail.id) === closedThreadId
+                }
+                onOpen={openMarkedEmail}
+              />
+            ) : (
+              emailList
+            )}
+          </div>
+
+          {contactPanelDisplay && !(hasThread && isMaximized) && (
+            <div
+              className={cn(
+                contactPanelDisplay,
+                "w-[260px] shrink-0 flex-col border-s border-border/30 bg-muted/50 dark:bg-[var(--mail-sidebar-surface)]",
+              )}
+            >
+              {emailListLoading ? (
+                <ContactPanelSkeleton />
+              ) : (
+                <ContactPanel
+                  emailId={contactEmailId}
+                  contactEmail={sidebarContactEmail}
+                  emails={emails}
+                  allowEmailSearch={
+                    !isInboxView ||
+                    (googleStatus.isSuccess && !isGoogleConnected)
+                  }
+                />
+              )}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

@@ -8,6 +8,7 @@ export default defineAction({
   description: "Disconnect the current user's Notion workspace.",
   schema: z.object({}),
   http: { method: "POST" },
+  mcpTool: false,
   run: async () => {
     const owner = getCurrentNotionOwner();
     const deleted = await disconnectNotionForOwner(owner);

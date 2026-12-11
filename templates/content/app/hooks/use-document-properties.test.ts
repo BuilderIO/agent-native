@@ -1,12 +1,19 @@
-import { QueryClient, QueryObserver } from "@tanstack/react-query";
+import {
+  MutationObserver,
+  QueryClient,
+  QueryObserver,
+} from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const useActionMutation = vi.hoisted(() => vi.fn());
 const useActionQuery = vi.hoisted(() => vi.fn());
 const useQueryClient = vi.hoisted(() => vi.fn());
 const toastError = vi.hoisted(() => vi.fn());
+const reportWriteFailure = vi.hoisted(() => vi.fn());
 
 vi.mock("@agent-native/core/client/hooks", () => ({
+  actionErrorMessage: (error: { actionMessage?: string }) =>
+    error.actionMessage,
   useActionMutation,
   useActionQuery,
 }));
@@ -20,15 +27,30 @@ vi.mock("sonner", () => ({
   toast: { error: toastError },
 }));
 
+vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
+  useT: () => (key: string) => key,
+}));
+
+vi.mock("@agent-native/core/client/write-failure", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/write-failure")
+  >()),
+  reportWriteFailure,
+}));
+
 import {
   documentPropertiesPlaceholder,
   documentPropertiesReadFailed,
   documentPropertiesResponseMatchesScope,
+  propertyReadPrecondition,
   useConfigureDocumentProperty,
   useDeleteDocumentProperty,
   useDocumentProperties,
+  useSetBlocksFieldFreezeRule,
   useSetDocumentProperty,
   useUpdateDatabaseItems,
+  type SetBlocksFieldFreezeRuleRequest,
 } from "./use-document-properties";
 import { documentPropertiesQueryKey } from "./use-documents";
 
@@ -211,7 +233,7 @@ describe("useUpdateDatabaseItems", () => {
     useActionMutation.mockImplementation((_name, options) => options);
   });
 
-  it("refreshes active filtered memberships without fetching inactive or unrelated results", async () => {
+  it("refreshes active filtered memberships and the Files sidebar without fetching inactive or unrelated results", async () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { staleTime: Infinity, retry: false } },
     });
@@ -239,28 +261,43 @@ describe("useUpdateDatabaseItems", () => {
       "query-content-database-items",
       { documentId: "other-database", tableQuery: { filters: ["matching"] } },
     ] as const;
-    const reads = [boundedKey, legacyKey, inactiveKey, unrelatedKey].map(
-      (queryKey) => {
-        const queryFn = vi.fn(async () => returnedPage);
-        queryClient.setQueryData(queryKey, { items: [] });
-        const observer = new QueryObserver(queryClient, { queryKey, queryFn });
-        return { queryKey, queryFn, observer };
-      },
-    );
-    const subscriptions = [reads[0], reads[1], reads[3]].map(({ observer }) =>
-      observer.subscribe(() => {}),
-    );
+    const sidebarKey = [
+      "action",
+      "query-content-database-items",
+      { databaseId: "database-1", limit: 50, navigation: { parentId: null } },
+    ] as const;
+    const reads = [
+      boundedKey,
+      legacyKey,
+      inactiveKey,
+      unrelatedKey,
+      sidebarKey,
+    ].map((queryKey) => {
+      const queryFn = vi.fn(async () => returnedPage);
+      queryClient.setQueryData(queryKey, { items: [] });
+      const observer = new QueryObserver(queryClient, { queryKey, queryFn });
+      return { queryKey, queryFn, observer };
+    });
+    const subscriptions = reads
+      .filter((_, index) => index !== 2)
+      .map(({ observer }) => observer.subscribe(() => {}));
 
     try {
-      useUpdateDatabaseItems("database-page");
+      useUpdateDatabaseItems("database-page", "database-1");
       const mutation = useActionMutation.mock.calls.find(
         ([name]) => name === "update-database-items",
       )![1];
-      mutation.onSuccess();
+      mutation.onSuccess(
+        { databaseId: "database-1", results: [] },
+        { databaseId: "database-1", itemIds: [], propertyId: "turn" },
+        undefined,
+      );
+      mutation.onSettled();
 
       await vi.waitFor(() => {
         expect(queryClient.getQueryData(boundedKey)).toEqual(returnedPage);
         expect(queryClient.getQueryData(legacyKey)).toEqual(returnedPage);
+        expect(queryClient.getQueryData(sidebarKey)).toEqual(returnedPage);
       });
       expect(reads[0].queryFn).toHaveBeenCalledTimes(1);
       expect(reads[1].queryFn).toHaveBeenCalledTimes(1);
@@ -272,6 +309,301 @@ describe("useUpdateDatabaseItems", () => {
       );
     } finally {
       subscriptions.forEach((unsubscribe) => unsubscribe());
+      queryClient.clear();
+    }
+  });
+});
+
+describe("useUpdateDatabaseItems optimistic edits", () => {
+  const databaseKey = [
+    "action",
+    "get-content-database",
+    { documentId: "database-page" },
+  ] as const;
+  const turn = (value: string | null) => ({
+    definition: { id: "turn", position: 0 },
+    value,
+  });
+  const row = (id: string, value: string) => ({
+    id: `item-${id}`,
+    document: { id: `row-${id}` },
+    properties: [turn(value)],
+  });
+  const turns = (queryClient: QueryClient) =>
+    (
+      queryClient.getQueryData(databaseKey) as {
+        items: Array<{ properties: Array<{ value: unknown }> }>;
+      }
+    ).items.map((item) => item.properties[0]?.value);
+  const bulkEdit = {
+    databaseId: "database-1",
+    itemIds: ["item-1", "item-2"],
+    propertyId: "turn",
+    value: "agent",
+  };
+
+  function useBulkEditSetup() {
+    const queryClient = new QueryClient();
+    queryClient.setQueryData(databaseKey, {
+      properties: [turn(null)],
+      items: [row("1", "alice"), row("2", "alice"), row("3", "alice")],
+    });
+    useQueryClient.mockReturnValue(queryClient);
+    useActionMutation.mockReset();
+    useActionMutation.mockImplementation((_name, options) => options);
+    useUpdateDatabaseItems("database-page", "database-1");
+    useSetDocumentProperty("database-page", "database-1", "database-page");
+    const options = (name: string) =>
+      useActionMutation.mock.calls.find(([called]) => called === name)?.[1];
+    return {
+      queryClient,
+      bulk: options("update-database-items"),
+      cell: options("set-document-property"),
+    };
+  }
+
+  it("shows the value on every selected row before the save answers, and puts back the rows it couldn't save", async () => {
+    const { queryClient, bulk } = useBulkEditSetup();
+
+    const context = await bulk.onMutate(bulkEdit);
+    expect(turns(queryClient)).toEqual(["agent", "agent", "alice"]);
+
+    bulk.onSuccess(
+      {
+        databaseId: "database-1",
+        results: [
+          { itemId: "item-1", documentId: "row-1", success: true },
+          { itemId: "item-2", documentId: "row-2", success: false },
+        ],
+      },
+      bulkEdit,
+      context,
+    );
+    expect(turns(queryClient)).toEqual(["agent", "alice", "alice"]);
+  });
+
+  it("rolls back a refused edit without undoing a newer edit to one of its cells", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+
+    const context = await bulk.onMutate(bulkEdit);
+    await cell.onMutate({
+      documentId: "row-2",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    });
+    bulk.onError(new Error("refused"), bulkEdit, context);
+
+    expect(turns(queryClient)).toEqual(["alice", "sarah", "alice"]);
+  });
+
+  it("puts back only its own cell when a cell edit fails beside a bulk edit", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+    const cellEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    };
+
+    await bulk.onMutate(bulkEdit);
+    const context = await cell.onMutate(cellEdit);
+    expect(turns(queryClient)).toEqual(["agent", "agent", "sarah"]);
+    cell.onError(new Error("refused"), cellEdit, context);
+
+    expect(turns(queryClient)).toEqual(["agent", "agent", "alice"]);
+  });
+
+  it("counts a cell edit made while a bulk edit is starting as the newer one", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+
+    const starting = bulk.onMutate(bulkEdit);
+    await cell.onMutate({
+      documentId: "row-2",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    });
+    bulk.onError(new Error("refused"), bulkEdit, await starting);
+
+    expect(turns(queryClient)).toEqual(["alice", "sarah", "alice"]);
+  });
+
+  it("waits for the last queued write to the collection before refetching it", async () => {
+    const { queryClient, bulk } = useBulkEditSetup();
+    const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: databaseKey,
+      queryFn,
+      staleTime: Infinity,
+    }).subscribe(() => {});
+    const pending = [0, 1].map(() =>
+      new MutationObserver(queryClient, {
+        mutationFn: () => new Promise(() => {}),
+        scope: { id: "content-document-properties:database-1" },
+      }).mutate(),
+    );
+    void pending;
+
+    try {
+      const context = await bulk.onMutate(bulkEdit);
+      bulk.onSuccess(
+        {
+          databaseId: "database-1",
+          results: [
+            { itemId: "item-1", documentId: "row-1", success: true },
+            { itemId: "item-2", documentId: "row-2", success: true },
+          ],
+        },
+        bulkEdit,
+        context,
+      );
+
+      bulk.onSettled();
+
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(true);
+      expect(queryFn).not.toHaveBeenCalled();
+      expect(turns(queryClient)).toEqual(["agent", "agent", "alice"]);
+    } finally {
+      unsubscribe();
+      queryClient.clear();
+    }
+  });
+
+  it("refetches the collection when the last write settles, even a cell edit that saved after it", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+    const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: databaseKey,
+      queryFn,
+      staleTime: Infinity,
+    }).subscribe(() => {});
+    const cellEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    };
+
+    try {
+      const context = await bulk.onMutate(bulkEdit);
+      const cellContext = await cell.onMutate(cellEdit);
+      bulk.onSuccess(
+        {
+          databaseId: "database-1",
+          results: [
+            { itemId: "item-1", documentId: "row-1", success: true },
+            { itemId: "item-2", documentId: "row-2", success: true },
+          ],
+        },
+        bulkEdit,
+        context,
+      );
+      cell.onSuccess(
+        { properties: [{ ...turn("sarah") }] },
+        cellEdit,
+        cellContext,
+      );
+      expect(queryFn).not.toHaveBeenCalled();
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(false);
+
+      cell.onSettled();
+      await vi.waitFor(() => expect(queryFn).toHaveBeenCalledTimes(1));
+    } finally {
+      unsubscribe();
+      queryClient.clear();
+    }
+  });
+
+  it("rereads every row after a Blocked by edit, because another row's Blocking changes with it", async () => {
+    const { queryClient, cell } = useBulkEditSetup();
+    const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: databaseKey,
+      queryFn,
+      staleTime: Infinity,
+    }).subscribe(() => {});
+    const turnEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    };
+    const blockedByEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "blocked-by",
+      value: ["row-1"],
+    };
+    const blockedBy = {
+      definition: {
+        id: "blocked-by",
+        type: "relation",
+        options: {
+          relation: { databaseId: "database-1", dependency: "blocked_by" },
+        },
+      },
+      value: ["row-1"],
+    };
+
+    try {
+      const turnContext = await cell.onMutate(turnEdit);
+      cell.onSuccess({ properties: [turn("sarah")] }, turnEdit, turnContext);
+      cell.onSettled();
+      await Promise.resolve();
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(false);
+      expect(queryFn).not.toHaveBeenCalled();
+
+      const context = await cell.onMutate(blockedByEdit);
+      cell.onSuccess({ properties: [blockedBy] }, blockedByEdit, context);
+      cell.onSettled();
+      await vi.waitFor(() => expect(queryFn).toHaveBeenCalledTimes(1));
+    } finally {
+      unsubscribe();
+      queryClient.clear();
+    }
+  });
+
+  it("rereads a filtered view whose first read started before the last write saved", async () => {
+    const { queryClient, bulk } = useBulkEditSetup();
+    const filteredKey = [
+      "action",
+      "query-content-database-items",
+      { documentId: "database-page", tableQuery: { filters: ["agent"] } },
+    ] as const;
+    const fresh = { items: [row("1", "agent")] };
+    const queryFn = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise(() => {}))
+      .mockResolvedValue(fresh);
+    const context = await bulk.onMutate(bulkEdit);
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: filteredKey,
+      queryFn,
+      retry: false,
+    }).subscribe(() => {});
+
+    try {
+      expect(queryFn).toHaveBeenCalledTimes(1);
+      bulk.onSuccess(
+        {
+          databaseId: "database-1",
+          results: [
+            { itemId: "item-1", documentId: "row-1", success: true },
+            { itemId: "item-2", documentId: "row-2", success: true },
+          ],
+        },
+        bulkEdit,
+        context,
+      );
+      bulk.onSettled();
+
+      await vi.waitFor(() =>
+        expect(queryClient.getQueryData(filteredKey)).toEqual(fresh),
+      );
+      expect(queryFn).toHaveBeenCalledTimes(2);
+    } finally {
+      unsubscribe();
       queryClient.clear();
     }
   });
@@ -439,6 +771,60 @@ describe("useConfigureDocumentProperty", () => {
       });
     },
   );
+
+  it("reports a save made from an old read, and reads the column again", async () => {
+    const queryClient = new QueryClient();
+    const databaseKey = [
+      "action",
+      "get-content-database",
+      { documentId: "database-page" },
+    ];
+    const propertiesKey = documentPropertiesQueryKey(
+      "database-page",
+      "database-1",
+    );
+    queryClient.setQueryData(databaseKey, { database: { id: "database-1" } });
+    queryClient.setQueryData(propertiesKey, { properties: [] });
+    useQueryClient.mockReturnValue(queryClient);
+    useActionMutation.mockReturnValue({ mutateAsync: vi.fn() });
+    reportWriteFailure.mockReset();
+    useConfigureDocumentProperty("database-page", "database-1");
+    const options = useActionMutation.mock.lastCall?.[1] as
+      | { onError: (error: unknown) => void }
+      | undefined;
+    if (!options) throw new Error("The hook made no mutation.");
+    const { onError } = options;
+
+    onError(Object.assign(new Error("Invalid input"), { errorCode: "BAD" }));
+    expect(reportWriteFailure).not.toHaveBeenCalled();
+
+    const stale = Object.assign(new Error("Shift changed since it was read."), {
+      errorCode: "PROPERTY_CHANGED",
+    });
+    onError(stale);
+    expect(reportWriteFailure).toHaveBeenCalledWith(stale, {
+      label: "editor.properties.propertyChangedElsewhere",
+    });
+    for (const key of [databaseKey, propertiesKey]) {
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(true);
+    }
+  });
+
+  it("sends a column's name, type and options as the read a save was made from", () => {
+    expect(
+      propertyReadPrecondition({
+        name: "Shift",
+        type: "select",
+        options: {
+          options: [{ id: "day", name: "Day", color: "blue" }],
+        },
+      }),
+    ).toEqual({
+      expectedName: "Shift",
+      expectedType: "select",
+      expectedOptions: [{ id: "day", name: "Day" }],
+    });
+  });
 
   it("leaves a Blocks field's options out of a rename", async () => {
     const transport = vi.fn(async (_input: unknown) => undefined);
@@ -675,7 +1061,94 @@ describe("useConfigureDocumentProperty", () => {
     );
   });
 
-  it("rejects ordinary option removal without sending a legacy replacement", () => {
+  describe("after a property is added", () => {
+    const key = [
+      "action",
+      "get-content-database",
+      { documentId: "database-page-1" },
+    ];
+
+    function useCollectionConfigureSetup() {
+      const queryClient = new QueryClient();
+      queryClient.setQueryData(key, {
+        database: { id: "database-1" },
+        mutationContract: {
+          target: {
+            spaceId: "space-1",
+            databaseId: "database-1",
+            databaseDocumentId: "database-page-1",
+          },
+          schemaRevision: "S0",
+        },
+        configurationRevision: "C0",
+        properties: [],
+        items: [],
+      });
+      useQueryClient.mockReturnValue(queryClient);
+      useActionMutation.mockReturnValue({ mutateAsync: vi.fn() });
+      useConfigureDocumentProperty("database-page-1", "database-1");
+      const options = useActionMutation.mock.lastCall?.[1] as
+        | { onSuccess: (data: unknown) => void }
+        | undefined;
+      if (!options) throw new Error("The hook made no mutation.");
+      return { queryClient, onSuccess: options.onSuccess };
+    }
+
+    function definition(id: string, type: string) {
+      return {
+        id,
+        databaseId: "database-1",
+        name: id,
+        description: "",
+        type,
+        visibility: "always_show",
+        systemRole: null,
+        position: 0,
+        options: {},
+      };
+    }
+
+    it("reads the collection again after a Blocks property, whose save returns no schema revision", () => {
+      const { queryClient, onSuccess } = useCollectionConfigureSetup();
+
+      onSuccess({
+        documentId: "database-page-1",
+        databaseId: "database-1",
+        propertyId: "notes",
+        properties: [
+          {
+            definition: definition("notes", "blocks"),
+            value: null,
+            editable: true,
+          },
+        ],
+      });
+
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(true);
+      expect(queryClient.getQueryData(key)).toMatchObject({
+        properties: [{ definition: { id: "notes" } }],
+      });
+    });
+
+    it("takes a Text property's new schema revision from its receipt without reading again", () => {
+      const { queryClient, onSuccess } = useCollectionConfigureSetup();
+
+      onSuccess({
+        value: definition("status", "text"),
+        receipt: {
+          revisions: { schemaAfter: "S1", configurationAfter: "C1" },
+        },
+      });
+
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(false);
+      expect(queryClient.getQueryData(key)).toMatchObject({
+        mutationContract: { schemaRevision: "S1" },
+        properties: [{ definition: { id: "status" } }],
+      });
+    });
+  });
+
+  it("sends an ordinary option removal as a guarded remove edit", async () => {
     const transportMutateAsync = vi.fn(async () => undefined);
     useQueryClient.mockReturnValue({
       getQueriesData: vi.fn(() => [
@@ -705,6 +1178,7 @@ describe("useConfigureDocumentProperty", () => {
                   options: {
                     options: [
                       { id: "draft", name: "Draft", color: "gray" },
+                      { id: "review", name: "Review", color: "blue" },
                       { id: "ready", name: "Ready", color: "green" },
                     ],
                   },
@@ -728,19 +1202,32 @@ describe("useConfigureDocumentProperty", () => {
       "database-1",
     );
 
-    expect(() =>
-      configure.mutateAsync({
-        id: "status",
-        documentId: "database-page-1",
-        name: "Status",
-        type: "status",
-        visibility: "always_show",
-        options: {
-          options: [{ id: "draft", name: "Draft", color: "gray" }],
+    await configure.mutateAsync({
+      id: "status",
+      documentId: "database-page-1",
+      name: "Status",
+      type: "status",
+      visibility: "always_show",
+      options: {
+        options: [
+          { id: "draft", name: "Draft", color: "gray" },
+          { id: "ready", name: "Ready", color: "green" },
+        ],
+      },
+    });
+
+    expect(transportMutateAsync).toHaveBeenCalledTimes(1);
+    expect(transportMutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "update",
+        expectedSchemaRevision: "schema-rendered",
+        propertyId: "status",
+        patch: {
+          optionEdits: [{ operation: "remove", optionId: "review" }],
         },
       }),
-    ).toThrow("Removing property options is unavailable");
-    expect(transportMutateAsync).not.toHaveBeenCalled();
+      undefined,
+    );
   });
 
   it("sends an ordinary semantic no-op through schema CAS", async () => {
@@ -822,6 +1309,7 @@ describe("useSetDocumentProperty", () => {
 
   it("uses only the existing narrow cache reconciliation", () => {
     const queryClient = {
+      isMutating: vi.fn(() => 0),
       cancelQueries: vi.fn(),
       getQueriesData: vi.fn(() => []),
       getQueryState: vi.fn(),
@@ -897,8 +1385,59 @@ describe("useSetDocumentProperty", () => {
     );
   });
 
+  it("rereads the collection's Files sidebar after a saved value, except a Blocks field's", () => {
+    const queryClient = {
+      isMutating: vi.fn(() => 0),
+      cancelQueries: vi.fn(),
+      getQueriesData: vi.fn(() => []),
+      getQueryState: vi.fn(),
+      setQueriesData: vi.fn(),
+      setQueryData: vi.fn(),
+      invalidateQueries: vi.fn(),
+    };
+    useQueryClient.mockReturnValue(queryClient);
+    useActionMutation.mockImplementation((_name, options) => options);
+    useSetDocumentProperty("row-1", "database-1", "database-page-1");
+    const options = useActionMutation.mock.lastCall?.[1];
+    const rereadsSidebar = (databaseId: string) =>
+      queryClient.invalidateQueries.mock.calls.some(
+        ([filters]) =>
+          filters.queryKey[1] === "query-content-database-items" &&
+          filters.predicate?.({
+            queryKey: [
+              "action",
+              "query-content-database-items",
+              { databaseId, limit: 50, navigation: { parentId: null } },
+            ],
+          }) === true,
+      );
+
+    options.onSuccess(
+      {
+        properties: [
+          { definition: { id: "stage", type: "select" }, value: "done" },
+        ],
+      },
+      { documentId: "row-1", propertyId: "stage", value: "done" },
+    );
+    expect(rereadsSidebar("database-1")).toBe(true);
+    expect(rereadsSidebar("database-2")).toBe(false);
+
+    queryClient.invalidateQueries.mockClear();
+    options.onSuccess(
+      {
+        properties: [
+          { definition: { id: "notes", type: "blocks" }, value: [] },
+        ],
+      },
+      { documentId: "row-1", propertyId: "notes", value: [] },
+    );
+    expect(rereadsSidebar("database-1")).toBe(false);
+  });
+
   it("refetches the field revision after a rejected stale write", () => {
     const queryClient = {
+      isMutating: vi.fn(() => 0),
       cancelQueries: vi.fn(),
       getQueriesData: vi.fn(() => []),
       setQueriesData: vi.fn(),
@@ -932,6 +1471,7 @@ describe("useSetDocumentProperty", () => {
 
   it("leaves error notification to a caller that opts into caller ownership", () => {
     const queryClient = {
+      isMutating: vi.fn(() => 0),
       cancelQueries: vi.fn(),
       getQueriesData: vi.fn(() => []),
       setQueriesData: vi.fn(),
@@ -956,9 +1496,6 @@ describe("useSetDocumentProperty", () => {
     );
 
     expect(toastError).not.toHaveBeenCalled();
-    expect(queryClient.setQueryData).toHaveBeenCalledWith(["cached"], {
-      value: "Published",
-    });
     expect(queryClient.invalidateQueries).toHaveBeenCalledWith({
       queryKey: [
         "action",
@@ -1344,13 +1881,158 @@ describe("useSetDocumentProperty", () => {
       );
     expect(databaseInvalidations).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({
-          queryKey: ["action", "get-content-database"],
-        }),
         expect.objectContaining({ queryKey: ["action"] }),
       ]),
     );
     expect(queryClient.getQueryState(baseKey)?.isInvalidated).toBe(true);
     expect(queryClient.getQueryState(pageKey)?.isInvalidated).toBe(true);
+  });
+});
+
+describe("useSetBlocksFieldFreezeRule", () => {
+  beforeEach(() => {
+    useActionMutation.mockReset();
+    useQueryClient.mockReset();
+    toastError.mockReset();
+  });
+
+  it("sends rule changes in click order and keeps a later click when an earlier one fails", async () => {
+    const queryClient = new QueryClient();
+    const key = [
+      "action",
+      "list-document-properties",
+      { documentId: "row-1", databaseId: "database-1" },
+    ];
+    queryClient.setQueryData(key, {
+      documentId: "row-1",
+      databaseId: "database-1",
+      properties: [
+        {
+          definition: { id: "spec", type: "blocks", options: {} },
+          value: "",
+        },
+      ],
+    });
+    useQueryClient.mockReturnValue(queryClient);
+    useActionMutation.mockImplementation((_name, options) => options);
+
+    useSetBlocksFieldFreezeRule("row-1", "database-1", "database-page-1");
+
+    expect(useActionMutation).toHaveBeenCalledWith(
+      "set-blocks-field-freeze-rule",
+      expect.objectContaining({
+        scope: { id: "content-column-rules:database-1" },
+      }),
+    );
+    const options = useActionMutation.mock.lastCall?.[1];
+    const approved = {
+      databaseId: "database-1",
+      propertyId: "spec",
+      rule: { propertyId: "status", optionIds: ["approved"] },
+    };
+    const both = {
+      ...approved,
+      rule: { propertyId: "status", optionIds: ["approved", "published"] },
+    };
+    await options.onMutate(approved);
+    await options.onMutate(both);
+    options.onError(
+      Object.assign(
+        new Error(
+          "Action set-blocks-field-freeze-rule failed: The Spec tab's rule changed.",
+        ),
+        { actionMessage: "The Spec tab's rule changed." },
+      ),
+      approved,
+    );
+
+    expect(
+      queryClient.getQueryData<{
+        properties: Array<{
+          definition: { options: { blocks?: { freezeWhen?: unknown } } };
+        }>;
+      }>(key)?.properties[0]?.definition.options.blocks?.freezeWhen,
+    ).toEqual(both.rule);
+    expect(toastError).toHaveBeenCalledWith(expect.any(String), {
+      description: "The Spec tab's rule changed.",
+    });
+  });
+
+  it("rereads the rule only after the last queued change lands", async () => {
+    const queryClient = new QueryClient();
+    const key = [
+      "action",
+      "list-document-properties",
+      { documentId: "row-1", databaseId: "database-1" },
+    ];
+    queryClient.setQueryData(key, {
+      documentId: "row-1",
+      databaseId: "database-1",
+      properties: [
+        {
+          definition: { id: "spec", type: "blocks", options: {} },
+          value: "",
+        },
+      ],
+    });
+    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+    useQueryClient.mockReturnValue(queryClient);
+    useActionMutation.mockImplementation((_name, options) => options);
+    useSetBlocksFieldFreezeRule("row-1", "database-1", "database-page-1");
+    const options = useActionMutation.mock.lastCall?.[1];
+    // Each request waits until the test lets it finish.
+    const waiting: Array<() => void> = [];
+    let started = 0;
+    const finishNext = () => waiting.shift()?.();
+    const click = (optionIds: string[]) =>
+      new MutationObserver<
+        { ok: true },
+        Error,
+        SetBlocksFieldFreezeRuleRequest
+      >(queryClient, {
+        ...options,
+        mutationFn: () =>
+          new Promise((resolve) => {
+            started += 1;
+            waiting.push(() => resolve({ ok: true }));
+          }),
+      }).mutate({
+        databaseId: "database-1",
+        propertyId: "spec",
+        rule: { propertyId: "status", optionIds },
+      });
+    const shownRule = () =>
+      queryClient.getQueryData<{
+        properties: Array<{
+          definition: { options: { blocks?: { freezeWhen?: unknown } } };
+        }>;
+      }>(key)?.properties[0]?.definition.options.blocks?.freezeWhen;
+    const rereads = () =>
+      invalidate.mock.calls.filter(
+        ([filters]) =>
+          JSON.stringify(filters?.queryKey) === JSON.stringify(key),
+      ).length;
+    const last = {
+      propertyId: "status",
+      optionIds: ["approved", "published", "archived"],
+    };
+
+    const clicks = [
+      click(["approved"]),
+      click(["approved", "published"]),
+      click(last.optionIds),
+    ];
+    // Changes go one at a time, and every click shows at once.
+    await vi.waitFor(() => expect(started).toBe(1));
+    expect(shownRule()).toEqual(last);
+    finishNext();
+    await vi.waitFor(() => expect(started).toBe(2));
+    finishNext();
+    await vi.waitFor(() => expect(started).toBe(3));
+    expect(rereads()).toBe(0);
+    expect(shownRule()).toEqual(last);
+    finishNext();
+    await Promise.all(clicks);
+    expect(rereads()).toBe(1);
   });
 });

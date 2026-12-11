@@ -99,7 +99,14 @@ export function isSessionNavigationPending(): boolean {
 }
 
 function releaseSessionNavigation(href: string): void {
-  if (window[SESSION_NAVIGATION_FLAG] !== href) return;
+  // The stall timer can outlive window: a test environment tears it down
+  // while the timer is still pending.
+  if (
+    typeof window === "undefined" ||
+    window[SESSION_NAVIGATION_FLAG] !== href
+  ) {
+    return;
+  }
   delete window[SESSION_NAVIGATION_FLAG];
   window.dispatchEvent?.(new Event(SESSION_NAVIGATION_RELEASED_EVENT));
 }
@@ -135,7 +142,14 @@ export function subscribeSessionNavigation(listener: () => void): () => void {
  */
 export function hasSessionHint(sessionHintCookieName?: string): boolean {
   if (typeof document === "undefined") return false;
-  return document.cookie.split(";").some((cookie) => {
+  let cookies: string;
+  try {
+    cookies = document.cookie;
+  } catch {
+    // coercion-ok: a sandboxed frame that may not read cookies has no session hint
+    return false;
+  }
+  return cookies.split(";").some((cookie) => {
     const entry = cookie.trim();
     const separator = entry.indexOf("=");
     if (separator < 1 || entry.slice(separator + 1) !== "1") return false;

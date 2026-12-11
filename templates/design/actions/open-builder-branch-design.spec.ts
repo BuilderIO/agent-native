@@ -89,6 +89,7 @@ beforeEach(() => {
   mocks.mutateDesignData.mockClear();
 });
 
+// oracle-change: a raw Fusion id opens under AN Studio too, since the design gate now decides per app
 describe("open-builder-branch-design", () => {
   it("creates the branch's design marked as starting, with screens on the host's URL", async () => {
     await expect(open({ previewUrl: PREVIEW, paths: ["/"] })).resolves.toEqual({

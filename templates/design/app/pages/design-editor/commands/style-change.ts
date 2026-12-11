@@ -3,6 +3,7 @@ import type { InteractionState } from "@shared/interaction-states";
 import type { RefObject } from "react";
 
 import type { CapturedStyleTarget } from "@/components/design/edit-panel/style-change-types";
+import { isFlipProperty } from "@/components/design/edit-panel/transform-helpers";
 import type { StyleChangeMeta } from "@/components/design/EditPanel";
 import type { ElementInfo } from "@/components/design/types";
 import type { SelectedLayerTarget } from "@/pages/design-editor/code-layer-state";
@@ -81,6 +82,13 @@ export function runStyleChange(
   value: string,
   meta?: StyleChangeMeta,
 ) {
+  if (isFlipProperty(property)) {
+    if (selectedLayerTargetsRef.current.length > 1) {
+      commitRelativeStyleDeltaToSelectedLayers(property, 0, meta?.phase);
+      return;
+    }
+    property = "scale";
+  }
   const selectedScreenId =
     selectedLayerTargetsRef.current.length <= 1
       ? (selectedLayerTargetsRef.current[0]?.fileId ??

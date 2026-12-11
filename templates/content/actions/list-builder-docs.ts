@@ -23,6 +23,7 @@ export default defineAction({
     description:
       "List published Builder docs/blog entries available for MDX pull.",
   },
+  mcpTool: "search",
   run: async ({ model, limit }) => {
     return await listBuilderDocsEntries({ model, limit });
   },

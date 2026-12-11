@@ -26,6 +26,7 @@ const holder = vi.hoisted(() => ({
 }));
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({
     execute: async (q: string | { sql: string; args?: unknown[] }) => {
       const sql = typeof q === "string" ? q : q.sql;
@@ -130,7 +131,7 @@ function failTool(result: string) {
 }
 
 beforeAll(async () => {
-  holder.pg = await createTestPglite();
+  holder.pg = await createTestPglite({ reuseEmptyBootstrap: true });
   await holder.pg.exec(`
     CREATE TABLE agent_trace_spans (
       id TEXT PRIMARY KEY, run_id TEXT NOT NULL, thread_id TEXT, user_id TEXT,

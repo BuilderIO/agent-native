@@ -1,3 +1,4 @@
+import type { AgentKitGuidedAnswer } from "@agent-native/agentkit";
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import {
   isLocalRuntimeEngine,
@@ -11,8 +12,6 @@ import {
 } from "@agent-native/core/client/application-state";
 import { useChangeVersions } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { Button } from "@agent-native/toolkit/ui/button";
-import { Textarea } from "@agent-native/toolkit/ui/textarea";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconCheck,
@@ -36,11 +35,22 @@ import {
 
 import { useVoiceDictation } from "../../../composer/useVoiceDictation.js";
 import { VoiceButton } from "../../../composer/VoiceButton.js";
+import { Button, IconButton } from "../../../ui/base-ui/button.js";
+import {
+  Callout,
+  CalloutText,
+  CalloutActions,
+} from "../../../ui/base-ui/callout.js";
+import { ColorSwatch } from "../../../ui/base-ui/color-swatch.js";
+import { TextArea } from "../../../ui/base-ui/text-area.js";
+import { SETTLED_ANSWERS_INSTRUCTION } from "../../agentkit/react/guided-answer-text.js";
 import {
   QuestionCard as AgentKitQuestionCard,
+  QuestionSlider,
   type AgentKitQuestion,
   type AgentKitQuestionAnswers,
 } from "../../agentkit/react/question-card.js";
+import { AgentChoiceOptionButton } from "../chat/agent-choice-option.js";
 import { BuilderSetupCard } from "../chat/run-recovery.js";
 
 export type GuidedQuestionType =
@@ -186,10 +196,36 @@ export function formatGuidedAnswersForAgent(
     .join("\n");
 }
 
-export const SETTLED_ANSWERS_INSTRUCTION = [
-  "Treat every question below as settled: do not ask it again, and do not ask for a confirmation of it. Continue the work these answers were blocking.",
-  "Open your reply with a short summary: one line per question pairing the question with the user's answer in plain words. For a question marked no answer, say so and state the assumption you will use. Then close with one line saying what you will do next.",
-].join(" ");
+export { SETTLED_ANSWERS_INSTRUCTION };
+
+function guidedAnswerReceipt(
+  answers: GuidedQuestionAnswers,
+  questions: readonly GuidedQuestion[],
+  presets: Readonly<Record<string, string>>,
+): AgentKitGuidedAnswer[] {
+  return questions.flatMap((question) => {
+    const raw = Object.hasOwn(answers, question.id)
+      ? answers[question.id]
+      : undefined;
+    if (!hasGuidedAnswer(raw)) return [];
+    const values = Array.isArray(raw) ? raw : [raw];
+    const options = question.options ?? question.choices ?? [];
+    const answer = values
+      .filter(hasGuidedAnswer)
+      .map((value) => {
+        if (isOtherGuidedAnswer(value))
+          return getOtherGuidedAnswerText(value).trim();
+        if (isFileLike(value)) return value.name;
+        const text = String(value);
+        const option = options.find((option) => option.value === text);
+        return (
+          option?.label ?? (Object.hasOwn(presets, text) ? presets[text] : text)
+        );
+      })
+      .join(", ");
+    return [{ question: question.question, answer }];
+  });
+}
 
 function defaultGuidedSubmitContext(formattedAnswers: string): string {
   return [
@@ -567,6 +603,7 @@ function GuidedQuestionDictation({
       voice={voice}
       isMac={isMac}
       disabled={disabled}
+      size="lg"
       voiceChat={false}
       showShortcut={false}
     />
@@ -595,27 +632,28 @@ export function GuidedQuestionProviderGate({
   }
 
   return (
-    <div
-      className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground"
-      role="status"
-    >
-      <span>
+    <Callout color="warning" role="status">
+      <CalloutText>
         {t(
           modelListUnavailable
             ? "agentChat.setup.modelListUnavailable"
             : "agentChat.setup.providerStatusUnavailable",
         )}
-      </span>
+      </CalloutText>
       {onRetry ? (
-        <button
-          type="button"
-          className="shrink-0 font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          onClick={onRetry}
-        >
-          {t("agentChat.common.retry")}
-        </button>
+        <CalloutActions>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            color="gray"
+            onClick={onRetry}
+          >
+            {t("agentChat.common.retry")}
+          </Button>
+        </CalloutActions>
       ) : null}
-    </div>
+    </Callout>
   );
 }
 
@@ -768,17 +806,17 @@ export function GuidedQuestionFlow({
   return (
     <div
       className={cn(
-        "guided-question-flow flex h-full w-full items-center justify-center bg-background text-foreground",
+        "guided-question-flow flex h-full w-full items-center justify-center bg-surface-canvas text-fg",
         className,
       )}
     >
       <div className="guided-question-flow-inner flex max-h-full w-full max-w-3xl flex-col px-3 py-4">
         <div className="guided-question-flow-header mb-4 min-w-0">
-          <h2 className="guided-question-flow-title text-lg font-semibold leading-tight tracking-normal text-foreground">
+          <h2 className="guided-question-flow-title text-lg font-semibold leading-tight tracking-normal text-fg">
             {title ?? t("agentChat.guided.title")}
           </h2>
           {description && (
-            <p className="guided-question-flow-description mt-1 max-w-2xl text-sm leading-5 text-muted-foreground">
+            <p className="guided-question-flow-description mt-1 max-w-2xl text-sm leading-5 text-fg-muted">
               {description}
             </p>
           )}
@@ -813,15 +851,15 @@ export function GuidedQuestionFlow({
           </div>
         ) : null}
 
-        <div className="guided-question-flow-footer mt-4 flex shrink-0 items-center justify-end gap-3 border-t border-border pt-3">
+        <div className="guided-question-flow-footer mt-4 flex shrink-0 items-center justify-end gap-3 border-t border-line pt-3">
           <div className="flex items-center gap-2">
             <Button
               type="button"
               variant="ghost"
+              color="gray"
               size="sm"
               onClick={onSkip}
               disabled={submissionsDisabled}
-              className="text-muted-foreground"
             >
               {skipLabel ?? t("agentChat.guided.skip")}
             </Button>
@@ -868,23 +906,18 @@ function QuestionCard({
   const t = useT();
   const questionId = useId();
   return (
-    <section className="guided-question-card border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0">
+    <section className="guided-question-card border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
       <div className="mb-2 flex gap-2.5">
-        <div className="guided-question-index mt-0.5 min-w-4 text-xs font-medium tabular-nums text-muted-foreground">
+        <div className="guided-question-index mt-0.5 min-w-4 text-xs font-medium tabular-nums text-fg-muted">
           {index + 1}
         </div>
         <div className="min-w-0">
-          <h3
-            id={questionId}
-            className="text-sm font-medium leading-5 text-foreground"
-          >
+          <h3 id={questionId} className="text-sm font-medium leading-5 text-fg">
             {question.question}
-            {question.required && (
-              <span className="ms-1 text-muted-foreground">*</span>
-            )}
+            {question.required && <span className="ms-1 text-fg-muted">*</span>}
           </h3>
           {question.description && (
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+            <p className="mt-1 text-xs leading-5 text-fg-muted">
               {question.description}
             </p>
           )}
@@ -914,12 +947,12 @@ function QuestionCard({
         <FileDropZone value={value} disabled={disabled} onChange={onChange} />
       )}
       {question.type === "freeform" && (
-        <Textarea
+        <TextArea
           value={typeof value === "string" ? value : ""}
-          onChange={(event) => onChange(event.target.value)}
+          onValueChange={onChange}
           aria-labelledby={questionId}
           placeholder={question.placeholder ?? t("agentChat.guided.typeAnswer")}
-          className="min-h-[84px] resize-none border-border bg-muted/45 text-foreground placeholder:text-muted-foreground/70"
+          rows={3}
         />
       )}
     </section>
@@ -1018,7 +1051,7 @@ function TextOptions({
     <div className="space-y-2.5">
       <div className="guided-question-flow-options grid grid-cols-1 gap-2">
         {options.map((option) => (
-          <OptionButton
+          <AgentChoiceOptionButton
             key={`${option.value}:${option.label}`}
             option={option}
             selected={isSelected(option.value)}
@@ -1027,7 +1060,7 @@ function TextOptions({
           />
         ))}
         {allowOther && (
-          <OptionButton
+          <AgentChoiceOptionButton
             option={{
               label: t("agentChat.guided.other"),
               value: "__other__",
@@ -1040,78 +1073,18 @@ function TextOptions({
         )}
       </div>
       {allowOther && otherSelected && (
-        <Textarea
+        <TextArea
           autoFocus
           value={otherText}
-          onChange={(event) => setOtherText(event.target.value)}
+          onValueChange={setOtherText}
           aria-label={t("agentChat.guided.other")}
           placeholder={
             question.placeholder ?? t("agentChat.guided.typeCustomAnswer")
           }
-          className="min-h-[72px] resize-none border-border bg-muted/45 text-foreground placeholder:text-muted-foreground/70"
+          rows={2}
         />
       )}
     </div>
-  );
-}
-
-function OptionButton({
-  option,
-  selected,
-  multiSelect,
-  onClick,
-}: {
-  option: GuidedQuestionOption;
-  selected: boolean;
-  multiSelect?: boolean;
-  onClick: () => void;
-}) {
-  const t = useT();
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={selected}
-      className={cn(
-        "group flex min-h-11 min-w-0 cursor-pointer items-start gap-2 rounded-md border px-2.5 py-2 text-start transition-colors",
-        selected
-          ? "border-primary bg-primary/10 text-foreground ring-2 ring-primary/25"
-          : "border-border bg-muted/30 text-muted-foreground hover:border-muted-foreground/50 hover:bg-muted/45 hover:text-foreground",
-      )}
-    >
-      <span
-        className={cn(
-          "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border",
-          multiSelect ? "rounded-sm" : "rounded-full",
-          selected
-            ? "border-primary bg-primary text-primary-foreground"
-            : "border-border bg-background",
-        )}
-        aria-hidden
-      >
-        {selected && <IconCheck className="h-3 w-3" />}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-1.5 text-sm font-medium leading-5">
-          {option.label}
-          {option.recommended && (
-            <span className="rounded-sm bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium uppercase text-primary">
-              {t("agentChat.guided.recommended")}
-            </span>
-          )}
-        </span>
-        {option.description && (
-          <span className="mt-0.5 block text-xs leading-4 text-muted-foreground">
-            {option.description}
-          </span>
-        )}
-        {option.preview && (
-          <span className="mt-1.5 block max-h-40 overflow-auto whitespace-pre-wrap rounded border border-border bg-background/60 px-2 py-1.5 font-mono text-[11px] leading-4 text-muted-foreground">
-            {option.preview}
-          </span>
-        )}
-      </span>
-    </button>
   );
 }
 
@@ -1150,31 +1123,21 @@ function ColorOptions({
       {options.map((option) => {
         const selected = isSelected(option.value);
         return (
-          <button
+          <Button
             type="button"
             key={`${option.value}:${option.label}`}
             onClick={() => toggleOption(option.value)}
             aria-pressed={selected}
-            className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            variant={selected ? "soft" : "outline"}
+            color={selected ? "accent" : "gray"}
           >
-            <span
-              className={cn(
-                "h-10 w-10 rounded-full",
-                selected
-                  ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
-                  : "ring-1 ring-border group-hover:ring-muted-foreground/50",
-              )}
-              style={{ backgroundColor: option.color || option.value }}
+            <ColorSwatch
+              size="sm"
+              aria-hidden="true"
+              value={option.color || option.value}
             />
-            <span
-              className={cn(
-                "max-w-20 truncate text-[10px]",
-                selected ? "text-foreground" : "text-muted-foreground",
-              )}
-            >
-              {option.label}
-            </span>
-          </button>
+            {option.label}
+          </Button>
         );
       })}
     </div>
@@ -1200,19 +1163,17 @@ function SliderQuestion({
 
   return (
     <div className="flex items-center gap-4">
-      <span className="w-8 text-xs text-muted-foreground">{min}</span>
-      <input
-        type="range"
+      <span className="w-8 text-xs text-fg-muted">{min}</span>
+      <QuestionSlider
         min={min}
         max={max}
         step={step}
         value={current}
-        aria-labelledby={labelledBy}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="h-2 flex-1 cursor-pointer accent-primary"
+        labelledBy={labelledBy}
+        onChange={onChange}
       />
-      <span className="w-8 text-end text-xs text-muted-foreground">{max}</span>
-      <span className="min-w-10 text-end text-sm font-medium tabular-nums text-foreground">
+      <span className="w-8 text-end text-xs text-fg-muted">{max}</span>
+      <span className="min-w-10 text-end text-sm font-medium tabular-nums text-fg">
         {current}
       </span>
     </div>
@@ -1263,23 +1224,19 @@ function FileDropZone({
         className={cn(
           "flex flex-col items-center justify-center rounded-md border-2 border-dashed p-5 transition-colors",
           dragOver
-            ? "border-primary bg-primary/5"
-            : "border-border bg-muted/30 hover:border-muted-foreground/50",
+            ? "border-line-focus bg-fill-brand/5"
+            : "border-line bg-fill-neutral/30 hover:border-fg-muted/50",
         )}
       >
-        <IconUpload
-          aria-hidden="true"
-          className="mb-2 h-5 w-5 text-muted-foreground"
-        />
-        <div className="flex flex-wrap items-center justify-center gap-1 text-sm text-muted-foreground">
+        <IconUpload aria-hidden="true" className="mb-2 h-5 w-5 text-fg-muted" />
+        <div className="flex flex-wrap items-center justify-center gap-1 text-sm text-fg-muted">
           <span>{t("agentChat.guided.dropFiles")}</span>
           <Button
             type="button"
-            variant="link"
-            size="xs"
+            variant="ghost"
+            size="sm"
             disabled={disabled}
             onClick={() => inputRef.current?.click()}
-            className="h-auto px-0 text-sm"
           >
             {t("agentChat.guided.browseFiles")}
           </Button>
@@ -1303,21 +1260,23 @@ function FileDropZone({
           {files.map((file, index) => (
             <div
               key={`${file.name}:${index}`}
-              className="flex items-center gap-2 rounded-md bg-muted/50 px-2 py-1 text-xs text-muted-foreground"
+              className="flex items-center gap-2 rounded-md bg-fill-neutral/50 px-2 py-1 text-xs text-fg-muted"
             >
-              <IconCheck className="h-3 w-3 text-primary" />
+              <IconCheck className="h-3 w-3 text-fg-brand" />
               <span className="min-w-0 flex-1 truncate">{file.name}</span>
-              <button
+              <IconButton
                 type="button"
+                size="sm"
+                variant="ghost"
+                color="gray"
                 onClick={() => removeFile(index)}
                 disabled={disabled}
-                className="cursor-pointer text-muted-foreground/70 hover:text-foreground"
                 aria-label={t("agentChat.guided.removeFile", {
                   name: file.name,
                 })}
               >
-                <IconX className="h-3 w-3" />
-              </button>
+                <IconX aria-hidden="true" />
+              </IconButton>
             </div>
           ))}
         </div>
@@ -1360,6 +1319,7 @@ export interface UseGuidedQuestionFlowOptions {
   onSubmitMessage?: (input: {
     answers: GuidedQuestionAnswers;
     formattedAnswers: string;
+    guidedQuestionAnswers: AgentKitGuidedAnswer[];
     message: string;
     context: string;
   }) => void | Promise<{ delivered: boolean }>;
@@ -1435,6 +1395,8 @@ export function useGuidedQuestionFlow({
   const submitMessage =
     submitMessageOption ?? t("agentChat.guided.submitMessage");
   const skipMessage = skipMessageOption ?? t("agentChat.guided.skipMessage");
+  const exploreLabel = t("agentChat.guided.exploreLabel");
+  const decideLabel = t("agentChat.guided.decideLabel");
   const queryClient = useQueryClient();
   const [payload, setPayload] = useState<GuidedQuestionPayload | null>(null);
   const queryGenerationRef = useRef(0);
@@ -1614,11 +1576,20 @@ export function useGuidedQuestionFlow({
         .filter(Boolean)
         .join("\n\n");
       if (onSubmitMessage) {
+        const guidedQuestionAnswers = guidedAnswerReceipt(
+          answers,
+          visiblePayload?.questions ?? [],
+          {
+            [EXPLORE_OPTION_VALUE]: exploreLabel,
+            [DECIDE_OPTION_VALUE]: decideLabel,
+          },
+        );
         sendAndClearOnDelivery(
           () =>
             onSubmitMessage({
               answers,
               formattedAnswers,
+              guidedQuestionAnswers,
               message: resolvedSubmitMessage,
               context,
             }),
@@ -1637,6 +1608,8 @@ export function useGuidedQuestionFlow({
     [
       buildSubmitContext,
       clear,
+      decideLabel,
+      exploreLabel,
       onSubmitMessage,
       sendAndClearOnDelivery,
       isSubmissionBlocked,

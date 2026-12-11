@@ -71,6 +71,7 @@ export default defineAction({
     const sync = await syncGitHubSource({
       sourceId: linked.id,
       budgetMs: SYNC_BUDGET_MS,
+      trigger: "manual",
     });
     const failed: SyncFollowUp[] = [];
     // A busy sync changed nothing; the run already going reports for itself.

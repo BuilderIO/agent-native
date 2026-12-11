@@ -11,7 +11,7 @@ Skills 是为代理提供特定模式和工作流深度知识的 Markdown 文件
 
 Skills 位于 `.agents/skills/<name>/SKILL.md`，包含针对代理的详细指导。每项技能都专注于一个问题 - 如何存储数据、如何同步状态、如何将工作委托给代理聊天。
 
-每个技能的 frontmatter `name` 和 `description` 总是被注入到系统提示符的 skills 块中，以便代理知道 skills 存在什么。当代理确定技能与任务相关时，会按需加载完整的技能主体（也通过 `docs-search` 显示）。这就是为什么保持描述简短且特定于触发器很重要：描述是代理在决定是否加载其余部分之前读取的唯一内容。
+每个技能的 frontmatter `name` 和 `description` 被注入到系统提示符的 skills 块中，以便代理知道 skills 存在什么。设置了 [`disable-model-invocation: true`](#claude-code-settings) 的技能除外。当代理确定技能与任务相关时，会按需加载完整的技能主体（也通过 `docs-search` 显示）。这就是为什么保持描述简短且特定于触发器很重要：描述是代理在决定是否加载其余部分之前读取的唯一内容。
 
 <Diagram id="doc-block-htncku" title={"渐进式披露"} summary={"只有每个技能的名称+描述始终处于上下文中。当任务匹配时，全身会按需加载。"}>
 
@@ -118,7 +118,7 @@ Skills 位于 `.agents/skills/<name>/SKILL.md`，包含针对代理的详细指�
 
 ## 应用程序支持的 skills {#app-backed-skills}
 
-当前应用支持的 skills 包括 Plan 的 `visual-plan`、`visual-recap` 和 `visualize-repo`，Design 的 `visual-edit`，Assets 的 `assets`，以及用于仓库支持的 docs/blog/MDX 编辑的 `content`。
+当前应用支持的 skills 包括 Plan 的 `visual-plan`、`visual-recap` 和 `visualize-repo`，Design 的 `visual-edit` 和 `remix`，Assets 的 `assets`，以及用于仓库支持的 docs/blog/MDX 编辑的 `content`。
 
 <Callout tone="info">
 
@@ -207,6 +207,41 @@ scope: dev
 ```
 
 当 `scope` 不存在（或设置为无法识别的值）时，它默认为 `both`，因此每个现有技能都会在运行时加载 - 该字段完全向后兼容。 `scope: dev` 技能对于任何地方的运行时代理都是不可见的：它被排除在注入系统提示符的 skills 块和 `docs-search` 结果之外。
+
+### Claude Code 设置 {#claude-code-settings}
+
+为 Claude Code 编写的技能在这里的行为完全相同。以下 frontmatter 字段的含义与 [Claude Code 的技能](https://code.claude.com/docs/en/skills)中相同：
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| 字段                       | 作用                                                                                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | 设为 `true` 时，技能不会出现在代理的技能列表中，因此代理不会自行选用它；`/name` 仍然可以运行它。设置中显示为 **自动使用** 开关。                                                |
+| `when_to_use`              | 在代理的技能列表中追加在 `description` 之后。                                                                                                                                   |
+| `argument-hint`            | 在 `/` 菜单中显示在技能旁边。                                                                                                                                                   |
+| `arguments`                | `/name` 之后输入的参数的名称，可以写成以空格分隔的字符串或 YAML 列表，这样 `$issue` 会填入第一个参数。                                                                          |
+| `model`                    | 通过 `/name` 运行技能的那一轮所用的模型：模型 ID，或 `opus`、`sonnet`、`haiku` 等系列名，表示应用引擎提供的该系列最新模型。引擎不提供的模型会被忽略。`inherit` 保留聊天的模型。 |
+| `effort`                   | 该轮的推理强度：`low`、`medium`、`high`、`xhigh` 或 `max`，前提是模型支持。                                                                                                     |
+| `disallowed-tools`         | 该轮中从代理那里移除的操作，按名称或用 `*` 模式指定，可以写成以空格或逗号分隔的字符串或 YAML 列表。限制工具输入的规则（例如 `Bash(rm *)`）在这里不适用。                        |
+| `allowed-tools`            | 会被读取并保留，但暂不生效：从别处添加的技能，在添加者确认该列表之前不应跳过审批提示。                                                                                          |
+
+输入的参数会在代理读取之前填入技能正文。`$ARGUMENTS` 是输入的全部内容；`$ARGUMENTS[0]` 或 `$0` 是第一个参数，参数按空格拆分，引号内的词作为一个整体。没有对应参数的编号占位符保持原样，命名占位符则变为空。要在数字或已声明的名称前写出字面的美元符号，请使用 `\$`。技能没有占位符时，输入的文本仍会作为消息发给代理。
+
+布尔值可以写 `true`/`false`、`yes`/`no`、`on`/`off` 或 `1`/`0`。其他 Claude Code 字段，例如 `context`、`agent`、`hooks` 和 `paths`，会原样保留在文件中，暂不使用。
 
 ### 向您的编码代理公开仅限开发的技能 {#dev-only-skills}
 
@@ -339,11 +374,14 @@ scope: dev
 Hosted 是默认安装路径。本地启动是明确的定制，
 离线工作，或隐私敏感的使用。
 
+`remix` 也可直接在仓库中使用，无需 Design：`/remix add the stripe hero animation to ours but make it blue`。如需在画布上直观选择，请指定 Design。根据行为规格用原创代码重建效果。
+
 ```bash
 # 愉快的路径：导出的指令加上托管的 MCP 连接器。
 npx @agent-native/core@latest skills add visual-plan
 npx @agent-native/core@latest skills add visualize-repo
 npx @agent-native/core@latest skills add visual-edit
+npx @agent-native/core@latest skills add remix
 npx @agent-native/core@latest skills add assets
 
 # 回购优先内容 docs/blog/MDX 编辑。

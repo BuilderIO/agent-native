@@ -8,8 +8,8 @@ order: 5
 roadmap_status: "in_validation"
 summary: "Move among compatible Collection and Query Views without changing the records underneath."
 example_workflow: "A marketing team edits its editorial Collection as a Table, plans work on a Board and Calendar, then gives executives a compact List of the same canonical articles."
-works_today: "Table, List, Board, Gallery, Calendar, Timeline, and Form renderers already exist, along with shared filters, sorts, grouping, calculations, and visible-field controls."
-remains: "Every renderer needs the same proven permissions, Actions, agent context, accessibility, persistence, performance, keyboard behavior, and recovery. Incomplete Views should remain gated until they pass that contract."
+works_today: "Table, List, Board, Gallery, Calendar, Timeline, and Form Views show the same Collection, with shared filters (including relative dates and groups with their own And/Or) and sorts in toolbar menus, one grouping property, column calculations, visible-field controls, customizable list rows, and table columns sized to what they hold. A person's view changes stay theirs until they save them for everyone, a row opens with its view's field order and hidden fields, a linked view block shows a Collection on another page with its own tabs, and tables read 100 rows at a time with search, filters, and sorts on the server."
+remains: "Renderers still lack one registry and a shared conformance suite for permissions, Actions, agent context, accessibility, keyboard behavior, persistence, and recovery. Large Collections still fail outside the plain table: filtered and sorted reads stop at 5,000 rows, other Views load up to 5,000 rows into the browser, nothing windows its rendering, and calculations cover only loaded rows. Incomplete Views should remain gated until they pass that contract."
 required_capabilities:
   [
     "content.renderer.typed",
@@ -26,7 +26,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 5: See your information your way

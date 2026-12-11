@@ -23,9 +23,6 @@ vi.mock("@agent-native/toolkit/app/chat/chat/run-recovery", () => ({
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
-vi.mock("@agent-native/toolkit/app/chat/chat/run-recovery", () => ({
-  BuilderSetupCard: setupCard,
-}));
 
 vi.mock("@/components/ui/popover", () => ({
   Popover: ({ children }: { children: React.ReactNode }) => children,
@@ -33,7 +30,11 @@ vi.mock("@/components/ui/popover", () => ({
   PopoverTrigger: ({ children }: { children: React.ReactNode }) => children,
 }));
 
-import { createContentBlockRenderContext } from "./contentBlockRegistry";
+import {
+  contentBlockRegistry,
+  createContentBlockRenderContext,
+  workingCopyBlockRegistry,
+} from "./contentBlockRegistry";
 
 function renderBlockAction() {
   const context = createContentBlockRenderContext({ documentId: "document-1" });
@@ -152,5 +153,44 @@ describe("Content structured-block AI prompt readiness gate", () => {
         context: expect.stringContaining("Document block id: block-1"),
       }),
     );
+  });
+});
+
+describe("Content blocks in a working copy", () => {
+  it("draws only blocks that make no request to Content, and offers no upload", () => {
+    for (const type of ["checklist", "code", "table-block", "callout"]) {
+      expect(workingCopyBlockRegistry.get(type)).toBe(
+        contentBlockRegistry.get(type),
+      );
+    }
+    for (const type of ["custom-html", "link-card", "analytics-chart"]) {
+      const spec = workingCopyBlockRegistry.get(type);
+      expect(spec).toBeDefined();
+      expect(spec?.Read).not.toBe(contentBlockRegistry.get(type)?.Read);
+    }
+
+    const ctx = createContentBlockRenderContext({
+      canEdit: true,
+      workingCopy: true,
+    });
+    expect(ctx.uploadFile).toBeUndefined();
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    act(() =>
+      root.render(
+        ctx.renderBlock?.({
+          block: {
+            type: "custom-html",
+            id: "nested-1",
+            data: { html: '<img src="./local.png">' },
+          },
+        }),
+      ),
+    );
+    expect(
+      container.querySelector("[data-working-copy-block-hidden]")?.textContent,
+    ).toBe("localFiles.workingCopyBlockHidden");
+    expect(container.querySelector("img, iframe")).toBeNull();
+    act(() => root.unmount());
   });
 });

@@ -7,6 +7,7 @@ import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { GEMINI_API_KEY, secretKeyNames } from "../secrets/key-aliases.js";
 import {
   assertCredentialStoreReadable,
+  prefetchSecrets,
   readDeployCredentialEnv,
   resolveSecret,
   resolveSecretDetailed,
@@ -27,10 +28,15 @@ export interface ResolvedAliasedSecret extends ResolvedSecretDetail {
 
 /**
  * Lower answers first. Mirrors `resolveSecretDetailed`'s own walk (personal,
- * organization, organization workspace, solo workspace, deploy env) so a
- * personal row under either name still beats a shared row under the other.
+ * organization, organization workspace, solo workspace, deploy env, then a
+ * personal run's org fallback) so a personal row under either name still
+ * beats a shared row under the other.
  */
 function precedence(detail: ResolvedSecretDetail): number {
+  // A personal run reads its org's rows only after the deploy env, so a
+  // deployment key under one name beats the org's key under the other. Among
+  // those rows the org still beats its workspace, as it does in any other run.
+  if (detail.personalRunOrgFallback) return detail.source === "org" ? 5 : 6;
   switch (detail.source) {
     case "user":
       return 0;
@@ -41,7 +47,7 @@ function precedence(detail: ResolvedSecretDetail): number {
     case "env":
       return 4;
     default:
-      return 5;
+      return 7;
   }
 }
 
@@ -78,8 +84,7 @@ export async function resolveSecretWithAliasesDetailed(
     const detail = await resolveSecretDetailed(key, options);
     return detail.value ? { ...detail, key } : detail;
   }
-  // One name at a time so a personal row under the canonical name, the common
-  // case once Settings writes it, answers without reading the older name.
+  await prefetchSecrets(names);
   const details: { name: string; detail: ResolvedSecretDetail }[] = [];
   for (const name of names) {
     const detail = await resolveSecretDetailed(name, options);

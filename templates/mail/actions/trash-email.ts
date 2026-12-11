@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server";
 import { z } from "zod";
@@ -55,12 +55,14 @@ export default defineAction({
         "Per-id account emails, comma-separated and positionally matched to --id (bulk UI calls only)",
       ),
   }),
+  mcpTool: "search",
   run: async (args) => {
     const ids = args.id
       ?.split(",")
       .map((s) => s.trim())
       .filter(Boolean);
-    if (!ids || ids.length === 0) throw new Error("--id is required");
+    if (!ids || ids.length === 0)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
 
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) throw new Error("no authenticated user");

@@ -78,6 +78,24 @@ describe("embed auth client", () => {
     expect(reloadedModule.getEmbedAuthToken()).toBe("signed-token");
   });
 
+  it("forgets the tab's embed token once the tab signs in to an account", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      `/inbox?${EMBED_TOKEN_QUERY_PARAM}=capability-token`,
+    );
+    const auth = await loadEmbedAuth();
+    auth.ensureEmbedAuthFetchInterceptor();
+    expect(auth.getEmbedAuthToken()).toBe("capability-token");
+
+    auth.clearEmbedAuthToken();
+
+    expect(auth.getEmbedAuthToken()).toBeNull();
+    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    const reloaded = await loadEmbedAuth();
+    expect(reloaded.getEmbedAuthToken()).toBeNull();
+  });
+
   it("tells the session each time the page's requests start carrying another embed token", async () => {
     const heard = vi.fn();
     window.addEventListener(FETCH_TRANSPORT_CHANGED_EVENT, heard);
@@ -1328,10 +1346,14 @@ describe("embed auth client", () => {
     }
   });
 
-  it("does not add embed credentials to cross-origin fetches", async () => {
+  it("does not wrap cross-origin fetch failures or add embed credentials", async () => {
     window.history.replaceState(null, "", "/inbox?embedded=1");
     sessionStorage.setItem(STORAGE_KEY, "stored-token");
-    const originalFetch = vi.fn(async () => new Response("ok"));
+    let rejectFetch!: (reason: TypeError) => void;
+    const fetchResponse = new Promise<Response>((_resolve, reject) => {
+      rejectFetch = reject;
+    });
+    const originalFetch = vi.fn(() => fetchResponse);
     Object.defineProperty(window, "fetch", {
       configurable: true,
       writable: true,
@@ -1341,12 +1363,31 @@ describe("embed auth client", () => {
     const { ensureEmbedAuthFetchInterceptor } = await loadEmbedAuth();
     ensureEmbedAuthFetchInterceptor();
 
-    await window.fetch("https://example.com/api/emails");
+    const url = "https://example.com/api/emails";
+    const init = { method: "GET" };
+    const response = window.fetch(url, init);
 
-    expect(originalFetch).toHaveBeenCalledTimes(1);
-    const [, init] = originalFetch.mock.calls[0]!;
-    const headers = new Headers(init?.headers);
+    expect(response).toBe(fetchResponse);
+    const failure = new TypeError("Failed to fetch");
+    rejectFetch(failure);
+    await expect(response).rejects.toBe(failure);
+    expect(originalFetch).toHaveBeenCalledWith(url, init);
+    const forwardedInit = originalFetch.mock.calls.at(0)?.[1];
+    const headers = new Headers(forwardedInit?.headers);
     expect(headers.has("Authorization")).toBe(false);
     expect(headers.has(EMBED_TARGET_HEADER)).toBe(false);
+  });
+
+  it("keeps invalid runtime API configuration as a rejected fetch", async () => {
+    (
+      window as Window & { __AGENT_NATIVE_CONFIG__?: unknown }
+    ).__AGENT_NATIVE_CONFIG__ = { apiBaseUrl: "not-a-url" };
+
+    const { ensureEmbedAuthFetchInterceptor } = await loadEmbedAuth();
+    ensureEmbedAuthFetchInterceptor();
+
+    await expect(window.fetch("https://example.com/api")).rejects.toThrow(
+      "window.__AGENT_NATIVE_CONFIG__.apiBaseUrl",
+    );
   });
 });
