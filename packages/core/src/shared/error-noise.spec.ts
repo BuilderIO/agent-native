@@ -176,7 +176,7 @@ describe("classifyErrorNoise — browser", () => {
           "    at Object.getOrCreateVisitorId (https://cdn.vector.co/pixel.js:2:19640)",
         ].join("\n"),
       },
-    ];
+    ] as const;
 
     for (const event of events) {
       expect(
@@ -189,7 +189,7 @@ describe("classifyErrorNoise — browser", () => {
       ).toBe("third-party-origin");
     }
 
-    const betaEvent = events[1]!;
+    const betaEvent = events[1];
     const nonMatchingEvents = [
       {
         ...betaEvent,
@@ -239,7 +239,7 @@ describe("classifyErrorNoise — browser", () => {
     expect(
       reason(
         browser({
-          ...events[0]!,
+          ...events[0],
           value: "Cannot read properties of undefined",
         }),
       ),
