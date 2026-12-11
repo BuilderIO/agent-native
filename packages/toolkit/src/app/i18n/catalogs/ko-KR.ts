@@ -4093,7 +4093,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "다시 연결",
   "googleServices.retry": "다시 시도",
   "googleServices.loadFailed": "Google 액세스를 확인하지 못했습니다.",
-  "connectAgent.pillLabel": "에이전트에 연결",
+  "connectAgent.pillLabel": "모든 에이전트 연결",
   "connectAgent.copiedLabel": "프롬프트 복사됨",
   "connectAgent.copyFailed": "프롬프트를 복사할 수 없습니다",
   "connectAgent.menuItem": "에이전트에 연결",

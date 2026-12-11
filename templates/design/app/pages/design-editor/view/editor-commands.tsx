@@ -2,6 +2,7 @@ import { CommandMenu } from "@agent-native/toolkit/app/shared";
 import { Kbd } from "@agent-native/toolkit/ui/base-ui/kbd";
 import * as Icons from "@radix-ui/react-icons";
 
+import { isContainerElement } from "@/components/design/edit-panel/element-classification";
 import { INTERACT_CAPTURE_OPTIONS } from "@/components/design/editor/DesignBottomToolbar";
 import { isTextElement } from "@/components/design/EditPanel";
 import {
@@ -18,6 +19,12 @@ import {
 import type { useDesignEditorView } from "../design-editor-view";
 import type { EditorMode } from "../types";
 import { getExportCommands } from "./export-submenu-content";
+import {
+  isImageLayer,
+  isVectorPath,
+  quickActionIds,
+  quickActionKind,
+} from "./quick-actions";
 
 const icons: Record<string, typeof Icons.CursorArrowIcon> = {
   "show-shortcuts": Icons.KeyboardIcon,
@@ -112,10 +119,12 @@ type Editor = Parameters<typeof useDesignEditorView>[0];
 export function editorCommands(
   editor: Editor,
   {
+    quick,
     alignDisabledReason,
     changeMode,
     share,
   }: {
+    quick: boolean;
     alignDisabledReason: string | undefined;
     changeMode: (mode: EditorMode) => void;
     share: (() => void) | undefined;
@@ -255,7 +264,41 @@ export function editorCommands(
           : (disabled[id] ?? (category === "arrange" && needsLayer)),
     };
   }
+  const quickKind = quickActionKind({
+    count,
+    layerCount,
+    hasElement: Boolean(selectedElement),
+    isInstance: Boolean(components.selectedInstanceActionNodeId),
+    isGroup: Boolean(layers.canUngroup || selectedElement?.isGroup === true),
+    isText: Boolean(selectedElement && isTextElement(selectedElement)),
+    isContainer: Boolean(
+      selectedElement && isContainerElement(selectedElement),
+    ),
+    isVector: Boolean(selectedElement && isVectorPath(selectedElement)),
+    isImage: Boolean(selectedElement && isImageLayer(selectedElement)),
+  });
+  const quickIds = quickActionIds({
+    kind: quickKind,
+    hasAutoLayout: Boolean(
+      selectedElement?.isFlexContainer || selectedElement?.isGridContainer,
+    ),
+    locked: layers.activeLayerLocked,
+    hidden: layers.activeLayerHidden,
+  });
+  const quickLabels: Record<string, string> = {
+    "toggle-locked": t(
+      layers.activeLayerLocked
+        ? "layersPanel.menuUnlock"
+        : "layersPanel.menuLock",
+    ),
+    "toggle-hidden": t(
+      layers.activeLayerHidden
+        ? "layersPanel.menuShow"
+        : "layersPanel.menuHide",
+    ),
+  };
   const groups = new Map<string, React.ReactNode[]>();
+  const quickItems = new Map<string, React.ReactNode>();
   function add(
     heading: string,
     id: string,
@@ -266,6 +309,8 @@ export function editorCommands(
     binding?: string,
   ) {
     const items = groups.get(heading) ?? [];
+    const isQuick = quickIds.includes(id);
+    const shownLabel = quick && isQuick ? (quickLabels[id] ?? label) : label;
     const keys = binding ? formatShortcutKeycaps(binding, apple) : [];
     const spoken = binding ? formatAccessibleShortcut(binding, apple, t) : "";
     items.push(
@@ -293,7 +338,7 @@ export function editorCommands(
       >
         <Icon aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
-          <span className="min-w-0 flex-1 wrap-anywhere">{label}</span>
+          <span className="min-w-0 flex-1 wrap-anywhere">{shownLabel}</span>
           {reason && (
             <span
               className="text-xs text-fg-muted wrap-anywhere sm:max-w-1/2"
@@ -316,6 +361,7 @@ export function editorCommands(
       </CommandMenu.Item>,
     );
     groups.set(heading, items);
+    if (isQuick && run && !reason) quickItems.set(id, items[items.length - 1]);
   }
   const file = t("designEditor.leftTabs.file");
   if (!widgetEmbed && canEditDesign && design) {
@@ -443,6 +489,81 @@ export function editorCommands(
       item.bindings[0],
     );
   }
+  if (hotkeys.enabled && mode !== "interact" && canEditDesign) {
+    const textSelected = Boolean(
+      selectedElement && isTextElement(selectedElement),
+    );
+    const setStyle = editor.editorSelectionAndStyles.handleStyleChange;
+    const textHeading = t("designEditor.keyboardShortcuts.categories.text");
+    const styles = selectedElement?.computedStyles;
+    const textCommands: Array<
+      [string, string, typeof Icons.CursorArrowIcon, string, string]
+    > = [
+      [
+        "text-align-left",
+        "alignLeft",
+        Icons.TextAlignLeftIcon,
+        "textAlign",
+        "left",
+      ],
+      [
+        "text-align-center",
+        "alignCenter",
+        Icons.TextAlignCenterIcon,
+        "textAlign",
+        "center",
+      ],
+      [
+        "text-align-right",
+        "alignRight",
+        Icons.TextAlignRightIcon,
+        "textAlign",
+        "right",
+      ],
+      [
+        "text-justify",
+        "justify",
+        Icons.TextAlignJustifyIcon,
+        "textAlign",
+        "justify",
+      ],
+      [
+        "text-uppercase",
+        "uppercase",
+        Icons.LetterCaseUppercaseIcon,
+        "textTransform",
+        "uppercase",
+      ],
+      [
+        "text-lowercase",
+        "lowercase",
+        Icons.LetterCaseLowercaseIcon,
+        "textTransform",
+        "lowercase",
+      ],
+      [
+        "text-capitalize",
+        "capitalize",
+        Icons.LetterCaseCapitalizeIcon,
+        "textTransform",
+        "capitalize",
+      ],
+    ];
+    for (const [id, key, Icon, property, value] of textCommands) {
+      const next =
+        property === "textTransform" && styles?.textTransform === value
+          ? "none"
+          : value;
+      add(
+        textHeading,
+        id,
+        t(`designEditor.textCommands.${key}`),
+        Icon,
+        textSelected ? () => setStyle(property, next) : undefined,
+        !textSelected && t("root.selectText"),
+      );
+    }
+  }
   if (!widgetEmbed)
     for (const command of getExportCommands(editor)) {
       add(
@@ -454,6 +575,7 @@ export function editorCommands(
       );
     }
 
+  if (quick) return quickIds.map((id) => quickItems.get(id)).filter(Boolean);
   return Array.from(groups, ([heading, items]) =>
     items.length ? (
       <CommandMenu.Group key={heading} heading={heading}>

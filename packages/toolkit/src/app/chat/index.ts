@@ -11,6 +11,8 @@ export {
 export {
   ConnectToYourAgentMenuItem,
   ConnectToYourAgentPill,
+  ConnectToYourAgentScopeProvider,
+  type ConnectToYourAgentScope,
   useConnectToYourAgentEnabled,
   useCopyConnectAgentPrompt,
   type ConnectToYourAgentCopyStatus,

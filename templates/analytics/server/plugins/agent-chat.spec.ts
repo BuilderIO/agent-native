@@ -192,7 +192,7 @@ import {
 describe("Analytics prompt-reference preparation", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("skips catalog and embedding retrieval before background dispatch", async () => {
+  it("skips catalog retrieval before background dispatch", async () => {
     const prepareRequest = agentChatPluginOptions[0]?.prepareRequest as (
       details: Record<string, unknown>,
     ) => Promise<unknown>;
