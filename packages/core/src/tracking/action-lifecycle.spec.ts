@@ -205,17 +205,49 @@ describe("action lifecycle tracking", () => {
     ).toBe(true);
   });
 
+  it("keeps upper-case and hyphenated error codes as they are", async () => {
+    const events = captureEvents();
+    for (const errorCode of [
+      "DOCUMENT_NOT_FOUND",
+      "design-version-checkpoint-changed",
+      "DeviceNotRegistered",
+    ]) {
+      const trackedRun = wrapRunWithActionTracking(async () => {
+        throw Object.assign(new Error("failed"), { errorCode });
+      }, false);
+      await expect(trackedRun({}, context)).rejects.toThrow("failed");
+    }
+
+    expect(
+      events
+        .filter((event) => event.name === "action_failed")
+        .map((event) => event.properties?.failure_code),
+    ).toEqual([
+      "DOCUMENT_NOT_FOUND",
+      "design-version-checkpoint-changed",
+      "DeviceNotRegistered",
+    ]);
+  });
+
   it("records an error code that is not a plain identifier as other", async () => {
     const events = captureEvents();
-    const trackedRun = wrapRunWithActionTracking(async () => {
-      throw Object.assign(new Error("failed"), {
-        errorCode: "token sk_live_123 rejected",
-      });
-    }, false);
+    for (const errorCode of [
+      "token sk_live_123 rejected",
+      "ghp_AbCdEf123456",
+      "sk-live-Ab12Cd34",
+      "a".repeat(65),
+    ]) {
+      const trackedRun = wrapRunWithActionTracking(async () => {
+        throw Object.assign(new Error("failed"), { errorCode });
+      }, false);
+      await expect(trackedRun({}, context)).rejects.toThrow("failed");
+    }
 
-    await expect(trackedRun({}, context)).rejects.toThrow("failed");
-
-    expect(events[1]?.properties?.failure_code).toBe("other");
+    expect(
+      events
+        .filter((event) => event.name === "action_failed")
+        .map((event) => event.properties?.failure_code),
+    ).toEqual(["other", "other", "other", "other"]);
   });
 
   it("records no error code for untyped errors or private actions", async () => {

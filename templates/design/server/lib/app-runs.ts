@@ -64,14 +64,20 @@ function appRunProperties(
   run: TrackedAppRun,
   ownerEmail: string,
   ctx: ActionRunContext | undefined,
+  privateTurn: boolean,
 ) {
+  const ids = privateTurn
+    ? {}
+    : {
+        output_id: run.designId,
+        app_run_id: run.id,
+        ...(run.buildBatchId ? { build_batch_id: run.buildBatchId } : {}),
+      };
   return {
-    output_id: run.designId,
+    ...ids,
     output_type: "design" as const,
-    app_run_id: run.id,
     run_kind: run.kind,
     is_owner: run.requestedBy.toLowerCase() === ownerEmail.toLowerCase(),
-    ...(run.buildBatchId ? { build_batch_id: run.buildBatchId } : {}),
     ...(ctx?.actionName ? { action_name: ctx.actionName } : {}),
   };
 }
@@ -90,7 +96,12 @@ function trackAppRunStarted(
   try {
     trackAppEvent(
       "app_run_started",
-      appRunProperties(run, ownerEmail, ctx),
+      appRunProperties(
+        run,
+        ownerEmail,
+        ctx,
+        ctx?.omitFromPersistedHistory === true,
+      ),
       appRunSource(run, ctx),
     );
   } catch {
@@ -103,12 +114,13 @@ export function trackAppRunFinished(
   ownerEmail: string,
   outcome: AppRunOutcome,
   ctx?: ActionRunContext,
+  privateTurn = ctx?.omitFromPersistedHistory === true,
 ): void {
   try {
     trackAppEvent(
       "app_run_finished",
       {
-        ...appRunProperties(run, ownerEmail, ctx),
+        ...appRunProperties(run, ownerEmail, ctx, privateTurn),
         outcome,
         ms: Date.now() - Date.parse(run.startedAt),
       },

@@ -110,6 +110,18 @@ describe("create-app-preview", () => {
     ]);
   });
 
+  it("leaves the app id out of a private turn's share event", async () => {
+    await action.run({ designId: "d1" }, { omitFromPersistedHistory: true });
+
+    expect(mocks.track.mock.calls).toEqual([
+      [
+        "app_preview_shared",
+        { output_type: "design", ms: expect.any(Number) },
+        { omitFromPersistedHistory: true },
+      ],
+    ]);
+  });
+
   it("keeps an older preview that could not be archived", async () => {
     mocks.older.mockResolvedValue([{ id: "old", branchId: "pb1" }]);
     mocks.archive.mockRejectedValue(new Error("busy"));

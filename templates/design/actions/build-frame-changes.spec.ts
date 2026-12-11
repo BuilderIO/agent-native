@@ -141,7 +141,7 @@ describe("build-frame-changes", () => {
     mocks.swept = [stale];
     await action.run({ designId: "d1" }, {});
     expect(mocks.trackFinished.mock.calls).toEqual([
-      [stale, "owner@example.com", "unconfirmed"],
+      [stale, "owner@example.com", "unconfirmed", undefined, false],
     ]);
   });
 

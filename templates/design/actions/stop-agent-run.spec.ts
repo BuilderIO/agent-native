@@ -103,7 +103,17 @@ describe("stop-agent-run", () => {
       expect.objectContaining({ outcome: "outcome" }),
     );
     expect(mocks.trackFinished.mock.calls).toEqual([
-      [stoppedRun, "owner@example.com", "stopped"],
+      [stoppedRun, "owner@example.com", "stopped", undefined, false],
+    ]);
+  });
+
+  it("leaves the ids out of a stop made in a private turn", async () => {
+    await stopAgentRun.run({ designId: "d1" }, {
+      omitFromPersistedHistory: true,
+    } as never);
+
+    expect(mocks.trackFinished.mock.calls).toEqual([
+      [stoppedRun, "owner@example.com", "stopped", undefined, true],
     ]);
   });
 

@@ -61,7 +61,7 @@ function outputId(result: unknown): string | undefined {
   return undefined;
 }
 
-const FAILURE_CODE_PATTERN = /^[a-z0-9_]{1,64}$/;
+const FAILURE_CODE_PATTERN = /^(?:[a-z0-9_-]+|[A-Z0-9_-]+|[A-Za-z_-]+)$/;
 
 function failureCode(error: unknown): string | undefined {
   const code =
@@ -70,7 +70,7 @@ function failureCode(error: unknown): string | undefined {
       : undefined;
   if (typeof code !== "string" || !code || code === "action_failed")
     return undefined;
-  return FAILURE_CODE_PATTERN.test(code) ? code : "other";
+  return code.length <= 64 && FAILURE_CODE_PATTERN.test(code) ? code : "other";
 }
 
 async function isAppUiCall(ctx: ActionRunContext): Promise<boolean> {

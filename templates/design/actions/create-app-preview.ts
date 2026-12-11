@@ -120,7 +120,9 @@ export default defineAction({
     trackAppEvent(
       "app_preview_shared",
       {
-        output_id: designId,
+        ...(ctx?.omitFromPersistedHistory === true
+          ? {}
+          : { output_id: designId }),
         output_type: "design",
         ms: Date.now() - startedAt,
       },

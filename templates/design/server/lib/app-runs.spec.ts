@@ -60,6 +60,7 @@ import {
   outcomeForResult,
   rejectableRunId,
   runFusionAgent,
+  trackAppRunFinished,
   undoableRunIds,
 } from "./app-runs.js";
 
@@ -224,6 +225,72 @@ describe("runFusionAgent", () => {
     expect(mocks.track.mock.calls.map(([, , source]) => source)).toEqual([
       { userId: "pat@example.com" },
       { userId: "pat@example.com" },
+    ]);
+  });
+
+  it("leaves the app and run ids out of a private turn's run", async () => {
+    sendWithSteps([]);
+    const ctx = {
+      caller: "tool",
+      actionName: "build-frame-changes",
+      userEmail: "pat@example.com",
+      omitFromPersistedHistory: true,
+    } as const;
+
+    await runFusionAgent(
+      { designId: "d1", kind: "build", buildBatchId: "batch-1", ctx },
+      args,
+    );
+
+    const properties = mocks.track.mock.calls.map(([, props]) => props);
+    expect(properties).toHaveLength(2);
+    for (const props of properties) {
+      expect(props).toMatchObject({ run_kind: "build", is_owner: true });
+      expect(props).not.toHaveProperty("output_id");
+      expect(props).not.toHaveProperty("app_run_id");
+      expect(props).not.toHaveProperty("build_batch_id");
+    }
+  });
+
+  it("reports a run ended outside its own turn with ids unless that turn is private", () => {
+    const run = {
+      id: "run-9",
+      designId: "d1",
+      kind: "build" as const,
+      requestedBy: "sam@example.com",
+      startedAt: "2026-12-10T10:00:00.000Z",
+      buildBatchId: "batch-9",
+    };
+
+    trackAppRunFinished(run, "pat@example.com", "stopped");
+    trackAppRunFinished(run, "pat@example.com", "stopped", undefined, true);
+
+    expect(mocks.track.mock.calls).toEqual([
+      [
+        "app_run_finished",
+        {
+          output_id: "d1",
+          output_type: "design",
+          app_run_id: "run-9",
+          run_kind: "build",
+          is_owner: false,
+          build_batch_id: "batch-9",
+          outcome: "stopped",
+          ms: expect.any(Number),
+        },
+        { userId: "sam@example.com" },
+      ],
+      [
+        "app_run_finished",
+        {
+          output_type: "design",
+          run_kind: "build",
+          is_owner: false,
+          outcome: "stopped",
+          ms: expect.any(Number),
+        },
+        { userId: "sam@example.com" },
+      ],
     ]);
   });
 

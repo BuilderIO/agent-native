@@ -98,7 +98,13 @@ export default defineAction({
         )
         .returning(trackedAppRunColumns());
       for (const row of stopped)
-        trackAppRunFinished(row, design.ownerEmail, "stopped");
+        trackAppRunFinished(
+          row,
+          design.ownerEmail,
+          "stopped",
+          undefined,
+          ctx?.omitFromPersistedHistory === true,
+        );
     }
     return { stopped: true };
   },

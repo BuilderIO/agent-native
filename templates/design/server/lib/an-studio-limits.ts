@@ -3,6 +3,7 @@ import {
   defineAppConfigSection,
   getBuilderBranchStatus,
 } from "@agent-native/core/server";
+import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { and, count, eq, like, sql } from "drizzle-orm";
 import { z } from "zod";
 
@@ -64,11 +65,16 @@ function firstRow<T>(rows: T[]): T {
 }
 
 function limitReached(
+  owner: LimitOwner,
   kind: AnStudioLimitKind,
   message: string,
   extra: Record<string, string | number>,
 ): never {
-  trackDesign("an_studio_limit_hit", { limit: kind });
+  trackDesign(
+    "an_studio_limit_hit",
+    { limit: kind },
+    getRequestUserEmail() ? undefined : { userId: owner.email },
+  );
   fail(message, {
     errorCode: AN_STUDIO_LIMIT_CODE,
     statusCode: 429,
@@ -102,6 +108,7 @@ export async function assertWithinCreditLimits(
     const resetsAt = new Date(`${day}T00:00:00Z`);
     resetsAt.setUTCDate(resetsAt.getUTCDate() + 1);
     limitReached(
+      owner,
       "daily",
       `Daily credit limit reached. It resets at ${resetsAt.toISOString()}.`,
       { resetsAt: resetsAt.toISOString() },
@@ -126,6 +133,7 @@ export async function assertWithinCreditLimits(
     const resetsAt = new Date(`${month}-01T00:00:00Z`);
     resetsAt.setUTCMonth(resetsAt.getUTCMonth() + 1);
     limitReached(
+      owner,
       "monthly",
       `This workspace's monthly credit limit is reached. It resets at ${resetsAt.toISOString()}.`,
       { resetsAt: resetsAt.toISOString() },
@@ -152,6 +160,7 @@ export async function reserveAnStudioApp(
     );
     if (apps >= appsPerOwner) {
       limitReached(
+        owner,
         "apps",
         `App limit reached: you can have ${appsPerOwner} apps. Delete one to create another.`,
         { count: appsPerOwner },

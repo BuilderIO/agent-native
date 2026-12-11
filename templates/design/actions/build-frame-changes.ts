@@ -95,7 +95,13 @@ export default defineAction({
       )
       .returning(trackedAppRunColumns());
     for (const row of swept)
-      trackAppRunFinished(row, design.ownerEmail, "unconfirmed");
+      trackAppRunFinished(
+        row,
+        design.ownerEmail,
+        "unconfirmed",
+        undefined,
+        ctx?.omitFromPersistedHistory === true,
+      );
 
     const batchId = nanoid();
     const forBatch = eq(schema.designFusionEdits.batchId, batchId);

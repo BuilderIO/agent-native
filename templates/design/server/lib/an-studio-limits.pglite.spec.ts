@@ -59,17 +59,20 @@ async function setup() {
 }
 
 const limitHits: unknown[] = [];
+const limitUsers: unknown[] = [];
 
 describe("AN Studio limits", () => {
   beforeEach(() => {
     status.creditsBilled = null;
     status.unreadable = false;
     limitHits.length = 0;
+    limitUsers.length = 0;
     registerTrackingProvider({
       name: "an-studio-limit-hits",
       track(event) {
-        if (event.name === "an_studio_limit_hit")
-          limitHits.push(event.properties?.limit);
+        if (event.name !== "an_studio_limit_hit") return;
+        limitHits.push(event.properties?.limit);
+        limitUsers.push(event.properties?.user_id);
       },
     });
   });
@@ -121,6 +124,7 @@ describe("AN Studio limits", () => {
       details: { kind: "daily", resetsAt: "2026-12-03T00:00:00.000Z" },
     });
     expect(limitHits).toEqual(["daily"]);
+    expect(limitUsers).toEqual([owner.email]);
     await pglite.close();
   });
 
