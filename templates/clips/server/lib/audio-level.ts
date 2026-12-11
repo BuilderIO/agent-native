@@ -898,7 +898,7 @@ async function levelRecordingAudioOnce(params: {
     videoUrl: upload.url,
     mimeType,
     providerId: upload.provider,
-    assetDbId: upload.id,
+    ...(upload.id ? { assetDbId: upload.id } : {}),
     sourceSizeBytes: leveled.bytes.byteLength,
   }).catch((err: unknown) => {
     console.warn("[audio-level] media compression queue failed", {
