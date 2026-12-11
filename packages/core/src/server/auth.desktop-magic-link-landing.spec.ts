@@ -160,7 +160,11 @@ describe("desktop magic-link landing page", () => {
     expect(response.headers.get("content-security-policy")).toContain(
       "style-src 'nonce-",
     );
-    expect(html).toMatch(/<style nonce="[^"]+">/);
+    const nonce = html.match(/<style nonce="([^"]+)">/)?.[1];
+    expect(nonce).toBeTruthy();
+    expect(response.headers.get("content-security-policy")).toContain(
+      `style-src 'nonce-${nonce}'`,
+    );
     expect(html).toContain('<main class="auth-card">');
     expect(html).toContain("<h1>Confirm this email link</h1>");
     expect(html).toContain(
@@ -172,6 +176,9 @@ describe("desktop magic-link landing page", () => {
 
     const { html: spanish } = await landingPage("es");
     expect(spanish).toContain('<html lang="es-ES" dir="ltr">');
+
+    const { html: arabic } = await landingPage("ar");
+    expect(arabic).toMatch(/<html lang="ar[^"]*" dir="rtl">/);
     expect(spanish).toContain("Confirma este enlace de correo");
   });
 
