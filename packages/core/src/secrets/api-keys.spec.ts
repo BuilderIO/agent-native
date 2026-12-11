@@ -281,7 +281,9 @@ describe("listApiKeys", () => {
 });
 
 describe("listApiKeys in-use rows", () => {
-  function inUse(entries: Array<{ name: string; scope: string; inUse?: boolean }>) {
+  function inUse(
+    entries: Array<{ name: string; scope: string; inUse?: boolean }>,
+  ) {
     return entries.map((entry) => [entry.scope, entry.name, entry.inUse]);
   }
 
