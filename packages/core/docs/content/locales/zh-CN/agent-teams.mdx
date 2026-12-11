@@ -140,6 +140,8 @@ const task = await spawnTask({
 });
 ```
 
+`actions` 仅提供名称：每个键都必须存在于已部署的子代理 action 注册表中，worker 会从该注册表解析处理程序，而不是序列化传入的函数。
+
 大多数应用程序代码不会直接调用它 - 框架在 `@mentions` 和 `agent-teams` 工具的后台执行此操作。仅当您连接新的入口点（例如，启动作为子代理运行的后台作业的按钮）时，才需要使用 `spawnTask()`。
 
 ## 任务生命周期 {#lifecycle}
