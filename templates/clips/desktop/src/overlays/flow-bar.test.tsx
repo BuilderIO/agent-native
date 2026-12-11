@@ -308,6 +308,27 @@ describe("FlowBar", () => {
     expect(mocks.invoke).toHaveBeenCalledWith("hide_flow_bar");
   });
 
+  it("does not send an Add clicked after the deadline", async () => {
+    vi.useFakeTimers();
+    await fire("voice:state-change", { state: "idle", runId: 133 });
+    await fire("voice:vocab-suggestion", {
+      id: 40,
+      term: "kublectl",
+      replacement: "kubectl",
+      expiresAt: Date.now() + 1_000,
+    });
+    vi.setSystemTime(Date.now() + 1_001);
+    await act(async () => {
+      addButton()?.click();
+      await Promise.resolve();
+    });
+
+    expect(mocks.emitted).not.toContainEqual(
+      expect.objectContaining({ name: "voice:vocab-suggestion-answer" }),
+    );
+    expect(addButton()).toBeUndefined();
+  });
+
   it("lets a new dictation's result replace a pending save", async () => {
     await fire("voice:state-change", { state: "idle", runId: 131 });
     await fire("voice:vocab-suggestion", {

@@ -374,6 +374,28 @@ describe("personal vocabulary", () => {
     expect(vocabulary.hasPendingVocabularySuggestion()).toBe(false);
   });
 
+  it("drops an earlier paste's field read that finishes after a new dictation records", async () => {
+    deferredLists();
+    let finishRead: (text: string) => void = () => {};
+    tauri.invoke.mockImplementation(
+      () =>
+        new Promise<unknown>((resolve) => {
+          finishRead = resolve;
+        }),
+    );
+    const vocabulary = await client();
+
+    vocabulary.recordPasteForLearn("run kublectl now");
+    await vi.advanceTimersByTimeAsync(400);
+    vocabulary.dismissVocabularySuggestion();
+    finishRead("run kubectl now");
+    await vi.advanceTimersByTimeAsync(1_000);
+    await flush();
+
+    expect(proposed()).toEqual([]);
+    expect(vocabulary.hasPendingVocabularySuggestion()).toBe(false);
+  });
+
   it("reports a save that never answers as failed once it times out", async () => {
     vi.stubGlobal(
       "fetch",

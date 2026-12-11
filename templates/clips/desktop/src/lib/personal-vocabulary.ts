@@ -358,6 +358,7 @@ export function recordPasteForLearn(pastedText: string): void {
     if (myId !== activeMonitorId) return;
     if (Date.now() - start > 10_000) return;
     const current = await readFocusedFieldText();
+    if (myId !== activeMonitorId) return;
     if (current && current.trim() !== baseline) {
       const diff = diffSingleWord(baseline, current.trim());
       if (diff) {

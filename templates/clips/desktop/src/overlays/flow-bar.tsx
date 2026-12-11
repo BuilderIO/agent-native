@@ -254,6 +254,10 @@ export function FlowBar() {
 
   const answerSuggestion = (accept: boolean) => {
     if (!suggestion) return;
+    if (suggestion.expiresAt <= Date.now()) {
+      setSuggestion(null);
+      return;
+    }
     void emit(VOCAB_SUGGESTION_ANSWER_EVENT, {
       id: suggestion.id,
       accept,
