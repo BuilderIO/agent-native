@@ -48,8 +48,15 @@ export interface ReviewCommentCopy {
   createdAt: string;
   updatedAt: string;
   metadata?: Record<string, unknown> | null;
-  /** Who reacted with what. Left out, the comment has no reactions. */
-  reactions?: ReadonlyArray<{ actorEmail: string; reaction: string }>;
+  /**
+   * Who reacted with what, and when, for an app that keeps it. Left out, the
+   * comment has no reactions.
+   */
+  reactions?: ReadonlyArray<{
+    actorEmail: string;
+    reaction: string;
+    createdAt?: string | undefined;
+  }>;
   /**
    * The comment's kind, who should act on it, and when the agent took it up,
    * for an app that keeps them. Left out, a new copy is a plain `comment`
@@ -314,7 +321,12 @@ async function mirrorReactions(
   const now = new Date().toISOString();
   for (const copy of copies) {
     const have = current.get(copy.id) ?? new Set<string>();
-    const want = new Set((copy.reactions ?? []).map(reactionKey));
+    const want = new Map(
+      (copy.reactions ?? []).map((reaction) => [
+        reactionKey(reaction),
+        reaction,
+      ]),
+    );
     for (const key of have) {
       if (want.has(key)) continue;
       const [actorEmail, reaction] = JSON.parse(key) as [string, string];
@@ -322,11 +334,10 @@ async function mirrorReactions(
         sql`(comment_id = ${sql.value(copy.id)} AND actor_email = ${sql.value(actorEmail)} AND reaction = ${sql.value(reaction)})`,
       );
     }
-    for (const key of want) {
+    for (const [key, { actorEmail, reaction, createdAt }] of want) {
       if (have.has(key)) continue;
-      const [actorEmail, reaction] = JSON.parse(key) as [string, string];
       added.push(
-        sql`(${sql.value(copy.id)}, ${sql.value(actorEmail)}, ${sql.value(reaction)}, ${sql.value(now)})`,
+        sql`(${sql.value(copy.id)}, ${sql.value(actorEmail)}, ${sql.value(reaction)}, ${sql.value(createdAt ?? now)})`,
       );
     }
   }
@@ -461,8 +472,8 @@ async function addMissingComments(
 }
 
 /**
- * Marks the app's deleted comments deleted in the kit and clears what someone
- * wrote in them, as the kit's own delete does. Pass `"all"` when the whole
+ * Marks the app's deleted comments deleted in the kit and clears their text
+ * and reactions, as the kit's own delete does. Pass `"all"` when the whole
  * resource went. Comments the kit lacks or has deleted already are skipped.
  */
 export async function deleteMirroredReviewComments(
@@ -487,20 +498,23 @@ export async function deleteMirroredReviewComments(
         WHERE resource_type = ${sql.value(resource.resourceType)}
           AND resource_id = ${sql.value(resource.resourceId)}
           AND deleted_at IS NULL
-          ${match}`;
+          ${match}
+        RETURNING id`;
+  const matches =
+    ids === "all"
+      ? [sql``]
+      : chunks(ids).map((batch) => sql`AND id IN ${sql.in(batch)}`);
   return inWrite(async (client) => {
-    if (ids === "all") {
-      const result = await client.execute(clear(sql``));
-      return { deleted: result.rowsAffected };
+    const deleted: string[] = [];
+    for (const match of matches) {
+      const { rows } = await client.execute(clear(match));
+      for (const row of rows) deleted.push(String(row.id));
     }
-    let deleted = 0;
-    for (const batch of chunks(ids)) {
-      const result = await client.execute(
-        clear(sql`AND id IN ${sql.in(batch)}`),
-      );
-      deleted += result.rowsAffected;
+    for (const batch of chunks(deleted)) {
+      await client.execute(sql`DELETE FROM agent_review_comment_reactions
+          WHERE comment_id IN ${sql.in(batch)}`);
     }
-    return { deleted };
+    return { deleted: deleted.length };
   });
 }
 

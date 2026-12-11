@@ -102,9 +102,18 @@ describe("generateActionRegistryForProject", () => {
         path.join(root, ".generated", "actions-registry.ts"),
         "utf-8",
       );
-      expect(registry).toContain('"real-action": a_real_action');
-      expect(registry).toContain('"factory-action": a_factory_action');
-      expect(registry).toContain('"wrapped-action": a_wrapped_action');
+      expect(registry).toContain(
+        '"real-action": deployShapedActionModule("real-action", a_real_action)',
+      );
+      expect(registry).toContain(
+        '"factory-action": deployShapedActionModule("factory-action", a_factory_action)',
+      );
+      expect(registry).toContain(
+        '"wrapped-action": deployShapedActionModule("wrapped-action", a_wrapped_action)',
+      );
+      expect(registry).toContain(
+        'import { deployShapedActionModule } from "@agent-native/core/server";',
+      );
       expect(registry).toContain('"get-localization-preference"');
       expect(registry).toContain('"set-localization-preference"');
       expect(registry).toContain('"get-observability-review-app"');

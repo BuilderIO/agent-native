@@ -83,6 +83,11 @@ afterEach(() => {
 });
 
 describe("runScript CLI approval", () => {
+  beforeEach(() => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    vi.stubEnv("AGENT_ORG_SCOPE", "personal");
+  });
+
   const originalArgv = process.argv;
   const stdinTty = Object.getOwnPropertyDescriptor(process.stdin, "isTTY");
   const stdoutTty = Object.getOwnPropertyDescriptor(process.stdout, "isTTY");
@@ -166,7 +171,7 @@ describe("runScript CLI approval", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  it("refuses a flat gate with a copy-pasteable command and never runs", async () => {
+  it("refuses a flat gate in personal scope without org tables", async () => {
     await expect(invoke(true, ['{"action":"delete"}'])).rejects.toThrow(
       "exit:1",
     );

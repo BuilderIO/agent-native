@@ -33,6 +33,7 @@ export interface NativeAuthCopy {
   dividerOr: string;
   welcomeTitle: string;
   welcomeToApp: string;
+  sharedAccountHeadline: string;
   welcomeSubtitle: string;
   emailLinkContinueTitle: string;
   emailLinkContinueMessage: string;
@@ -98,6 +99,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "or",
     welcomeTitle: "Welcome",
     welcomeToApp: "Welcome to {appName}",
+    sharedAccountHeadline: "One account for your Agent-Native apps.",
     welcomeSubtitle: "Sign in or create your account",
     emailLinkContinueTitle: "Confirm this email link",
     emailLinkContinueMessage:
@@ -148,6 +150,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "或",
     welcomeTitle: "欢迎",
     welcomeToApp: "欢迎使用 {appName}",
+    sharedAccountHeadline: "一个账号即可使用你的所有 Agent-Native 应用。",
     welcomeSubtitle: "继续以登录或创建账户",
     emailLinkContinueTitle: "确认此电子邮件链接",
     emailLinkContinueMessage:
@@ -195,6 +198,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "或",
     welcomeTitle: "歡迎",
     welcomeToApp: "歡迎使用 {appName}",
+    sharedAccountHeadline: "一個帳號即可使用你的所有 Agent-Native 應用程式。",
     welcomeSubtitle: "繼續以登入或建立帳戶",
     emailLinkContinueTitle: "確認此電子郵件連結",
     emailLinkContinueMessage:
@@ -242,6 +246,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "o",
     welcomeTitle: "Bienvenido",
     welcomeToApp: "Bienvenido a {appName}",
+    sharedAccountHeadline:
+      "Una sola cuenta para tus aplicaciones de Agent-Native.",
     welcomeSubtitle: "Continúa para iniciar sesión o crear tu cuenta",
     emailLinkContinueTitle: "Confirma este enlace de correo",
     emailLinkContinueMessage:
@@ -291,6 +297,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "ou",
     welcomeTitle: "Bienvenue",
     welcomeToApp: "Bienvenue sur {appName}",
+    sharedAccountHeadline: "Un seul compte pour vos applications Agent-Native.",
     welcomeSubtitle: "Continuez pour vous connecter ou créer votre compte",
     emailLinkContinueTitle: "Confirmez ce lien d’e-mail",
     emailLinkContinueMessage:
@@ -340,6 +347,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "oder",
     welcomeTitle: "Willkommen",
     welcomeToApp: "Willkommen bei {appName}",
+    sharedAccountHeadline: "Ein Konto für deine Agent-Native-Apps.",
     welcomeSubtitle:
       "Fahre fort, um dich anzumelden oder ein Konto zu erstellen",
     emailLinkContinueTitle: "Bestätige diesen E-Mail-Link",
@@ -391,6 +399,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "または",
     welcomeTitle: "ようこそ",
     welcomeToApp: "{appName}へようこそ",
+    sharedAccountHeadline:
+      "1 つのアカウントで Agent-Native のアプリを利用できます。",
     welcomeSubtitle: "続けてサインインするか、アカウントを作成します",
     emailLinkContinueTitle: "このメールリンクを確認",
     emailLinkContinueMessage:
@@ -441,6 +451,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "또는",
     welcomeTitle: "환영합니다",
     welcomeToApp: "{appName}에 오신 것을 환영합니다",
+    sharedAccountHeadline: "하나의 계정으로 Agent-Native 앱을 이용하세요.",
     welcomeSubtitle: "계속해서 로그인하거나 계정을 만드세요",
     emailLinkContinueTitle: "이 이메일 링크 확인",
     emailLinkContinueMessage:
@@ -490,6 +501,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "ou",
     welcomeTitle: "Bem-vindo",
     welcomeToApp: "Bem-vindo ao {appName}",
+    sharedAccountHeadline: "Uma só conta para seus aplicativos Agent-Native.",
     welcomeSubtitle: "Continue para entrar ou criar sua conta",
     emailLinkContinueTitle: "Confirme este link de e-mail",
     emailLinkContinueMessage:
@@ -539,6 +551,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "या",
     welcomeTitle: "स्वागत है",
     welcomeToApp: "{appName} में आपका स्वागत है",
+    sharedAccountHeadline: "आपके Agent-Native ऐप्स के लिए एक ही खाता।",
     welcomeSubtitle: "साइन इन करने या अपना खाता बनाने के लिए जारी रखें",
     emailLinkContinueTitle: "इस ईमेल लिंक की पुष्टि करें",
     emailLinkContinueMessage:
@@ -588,6 +601,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     dividerOr: "أو",
     welcomeTitle: "مرحبًا",
     welcomeToApp: "مرحبًا بك في {appName}",
+    sharedAccountHeadline: "حساب واحد لتطبيقات Agent-Native.",
     welcomeSubtitle: "تابع لتسجيل الدخول أو إنشاء حسابك",
     emailLinkContinueTitle: "أكّد رابط البريد الإلكتروني هذا",
     emailLinkContinueMessage:

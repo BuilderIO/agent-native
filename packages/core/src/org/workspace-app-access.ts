@@ -18,10 +18,8 @@ import { getRequestContext } from "../server/request-context.js";
 import { workspaceUserGroupsIncludeUser } from "../workspace-connections/groups.js";
 import { isMissingOrganizationTableError } from "./membership.js";
 import {
-  getCachedWorkspaceAccess,
   invalidateMemberOrgCaches,
-  rememberWorkspaceAccess,
-  workspaceAccessGenerationNow,
+  workspaceAccessCache,
 } from "./request-org-cache.js";
 import {
   describeFetchFailure,
@@ -96,11 +94,6 @@ function reportUnavailable(
   });
   return outcome;
 }
-
-const inFlightWorkspaceAppRegistryReads = new Map<
-  string,
-  Promise<WorkspaceAppRegistryResult>
->();
 
 export interface WorkspaceAppAccessContext {
   email: string;
@@ -392,26 +385,24 @@ async function hostedWorkspaceAppAccess(
   }
 }
 
-async function cachedOrgDomain(orgId: string): Promise<string | null> {
-  const key = `domain:${orgId}`;
-  const cached = getCachedWorkspaceAccess<string | null>(key);
-  if (cached !== undefined) return cached;
-  const generation = workspaceAccessGenerationNow();
-  const { getOrgDomain } = await import("./context.js");
-  const domain = await getOrgDomain(orgId);
-  rememberWorkspaceAccess(key, domain, generation);
-  return domain;
+function cachedOrgDomain(orgId: string): Promise<string | null> {
+  return workspaceAccessCache<string | null>().getOrLoad(
+    `domain:${orgId}`,
+    async () => {
+      const { getOrgDomain } = await import("./context.js");
+      return getOrgDomain(orgId);
+    },
+  );
 }
 
-async function cachedOrgA2ASecret(orgId: string): Promise<string | null> {
-  const key = `a2a-secret:${orgId}`;
-  const cached = getCachedWorkspaceAccess<string | null>(key);
-  if (cached !== undefined) return cached;
-  const generation = workspaceAccessGenerationNow();
-  const { getOrgA2ASecret } = await import("./context.js");
-  const secret = await getOrgA2ASecret(orgId);
-  rememberWorkspaceAccess(key, secret, generation);
-  return secret;
+function cachedOrgA2ASecret(orgId: string): Promise<string | null> {
+  return workspaceAccessCache<string | null>().getOrLoad(
+    `a2a-secret:${orgId}`,
+    async () => {
+      const { getOrgA2ASecret } = await import("./context.js");
+      return getOrgA2ASecret(orgId);
+    },
+  );
 }
 
 async function resolveHostedWorkspaceAppAuth(
@@ -551,32 +542,17 @@ function waitForRegistryResult(
 function getHostedWorkspaceAppRegistry(
   auth: HostedWorkspaceAppAuth,
 ): Promise<WorkspaceAppRegistryResult> {
-  const registryKey = `registry:${auth.requestKey}`;
-  const cached =
-    getCachedWorkspaceAccess<WorkspaceAppRegistryResult>(registryKey);
-  if (cached) return Promise.resolve(cached);
-
-  const pending = inFlightWorkspaceAppRegistryReads.get(auth.requestKey);
-  if (pending) return pending;
-
   // Keyed by the HMAC over the caller, org, and directory, so one caller's
   // registry never answers another. Only a successful read is held: an
   // unavailable registry must be re-asked on the next request.
-  const generation = workspaceAccessGenerationNow();
-  const request = fetchHostedWorkspaceAppRegistry(auth).then((registry) => {
-    if (registry.status === "available") {
-      rememberWorkspaceAccess(registryKey, registry, generation);
-    }
-    return registry;
-  });
-  inFlightWorkspaceAppRegistryReads.set(auth.requestKey, request);
-  const removeSettledRequest = () => {
-    if (inFlightWorkspaceAppRegistryReads.get(auth.requestKey) === request) {
-      inFlightWorkspaceAppRegistryReads.delete(auth.requestKey);
-    }
-  };
-  void request.then(removeSettledRequest, removeSettledRequest);
-  return request;
+  return workspaceAccessCache<WorkspaceAppRegistryResult>().getOrLoad(
+    `registry:${auth.requestKey}`,
+    () => fetchHostedWorkspaceAppRegistry(auth),
+    {
+      cacheIf: (registry) => registry.status === "available",
+      shareInFlight: true,
+    },
+  );
 }
 
 async function fetchHostedWorkspaceAppRegistry(
@@ -733,28 +709,28 @@ async function localOrganizationAppEnabled(
   orgId: string | null,
 ): Promise<boolean | null> {
   if (!orgId) return null;
-  const key = `local-app:${appId}:${orgId}`;
-  const cached = getCachedWorkspaceAccess<boolean>(key);
-  if (cached !== undefined) return cached;
-  const generation = workspaceAccessGenerationNow();
   try {
-    const result = await getDbExec().execute({
-      sql: `SELECT org_enabled FROM workspace_apps
-            WHERE id = ? AND org_id = ? LIMIT 1`,
-      args: [appId, orgId],
-    });
-    const row = Array.isArray(result?.rows)
-      ? (result.rows[0] as { org_enabled?: unknown } | undefined)
-      : undefined;
-    if (!row) return null;
-    const enabled = !(
-      row.org_enabled === false ||
-      row.org_enabled === 0 ||
-      row.org_enabled === "false" ||
-      row.org_enabled === "0"
+    return await workspaceAccessCache<boolean | null>().getOrLoad(
+      `local-app:${appId}:${orgId}`,
+      async () => {
+        const result = await getDbExec().execute({
+          sql: `SELECT org_enabled FROM workspace_apps
+                WHERE id = ? AND org_id = ? LIMIT 1`,
+          args: [appId, orgId],
+        });
+        const row = Array.isArray(result.rows)
+          ? (result.rows[0] as { org_enabled?: unknown } | undefined)
+          : undefined;
+        if (!row) return null;
+        return !(
+          row.org_enabled === false ||
+          row.org_enabled === 0 ||
+          row.org_enabled === "false" ||
+          row.org_enabled === "0"
+        );
+      },
+      { cacheIf: (enabled) => enabled !== null },
     );
-    rememberWorkspaceAccess(key, enabled, generation);
-    return enabled;
   } catch (error) {
     if (!isMissingOrganizationTableError(error)) {
       console.error(
@@ -773,22 +749,21 @@ type WorkspaceAppRow = {
   org_enabled?: unknown;
 };
 
-async function cachedWorkspaceAppRow(
+function cachedWorkspaceAppRow(
   db: DbExec,
   appId: string,
 ): Promise<WorkspaceAppRow | undefined> {
-  const key = `app:${appId}`;
-  const cached = getCachedWorkspaceAccess<WorkspaceAppRow>(key);
-  if (cached) return cached;
-  const generation = workspaceAccessGenerationNow();
-  const appResult = await db.execute({
-    sql: `SELECT owner_email, org_id, visibility, org_enabled
-          FROM workspace_apps WHERE id = ? LIMIT 1`,
-    args: [appId],
-  });
-  const app = appResult.rows[0] as WorkspaceAppRow | undefined;
-  if (app) rememberWorkspaceAccess(key, app, generation);
-  return app;
+  return workspaceAccessCache<WorkspaceAppRow | undefined>().getOrLoad(
+    `app:${appId}`,
+    async () => {
+      const appResult = await db.execute({
+        sql: `SELECT owner_email, org_id, visibility, org_enabled
+              FROM workspace_apps WHERE id = ? LIMIT 1`,
+        args: [appId],
+      });
+      return appResult.rows[0] as WorkspaceAppRow | undefined;
+    },
+  );
 }
 
 async function cachedWorkspaceOrgMember(
@@ -796,13 +771,11 @@ async function cachedWorkspaceOrgMember(
   orgId: string,
   email: string,
 ): Promise<WorkspaceOrgMember | null> {
-  const key = `member:${orgId}:${email}`;
-  const cached = getCachedWorkspaceAccess<WorkspaceOrgMember>(key);
-  if (cached) return cached;
-  const generation = workspaceAccessGenerationNow();
-  const member = await loadWorkspaceOrgMember(db, orgId, email);
-  if (member) rememberWorkspaceAccess(key, member, generation);
-  return member;
+  return workspaceAccessCache<WorkspaceOrgMember | null>().getOrLoad(
+    `member:${orgId}:${email}`,
+    () => loadWorkspaceOrgMember(db, orgId, email),
+    { cacheIf: (member) => member !== null },
+  );
 }
 
 async function loadWorkspaceOrgMember(

@@ -297,6 +297,21 @@ describe("AuthPage", () => {
     expect(html).not.toContain("data-agent-native-marketing-background");
   });
 
+  it("renders shared account branding without the host app's release badge", () => {
+    const props = propsFromHtml(
+      getOnboardingHtml({
+        authMode: "magic-link",
+        requestPath: "/dispatch/apps",
+        marketing: { appName: "Agent-Native", tagline: "" },
+      }),
+    );
+    const html = renderToString(<AuthPage {...props} trackingApp="dispatch" />);
+
+    expect(html).toContain("Welcome to Agent-Native");
+    expect(html).toContain("One account for your Agent-Native apps.");
+    expect(html).not.toContain('class="app-status-badge"');
+  });
+
   it("keeps the auth background empty in server HTML for login and signup", () => {
     const props = propsFromHtml(
       getOnboardingHtml({ requestHost: "slides.agent-native.com" }),

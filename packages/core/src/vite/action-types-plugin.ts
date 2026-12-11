@@ -741,17 +741,19 @@ export {};
   const imports: string[] = [];
   const entries: string[] = [];
   const runtimeActionNames = new Set<string>();
+  const deployShaped = (name: string, ident: string) =>
+    `  ${JSON.stringify(name)}: deployShapedActionModule(${JSON.stringify(name)}, ${ident}),`;
   for (const { name, relPath } of actionSources) {
     const ident = toIdent(name);
     imports.push(`import * as ${ident} from "${relPath}";`);
-    entries.push(`  ${JSON.stringify(name)}: ${ident},`);
+    entries.push(deployShaped(name, ident));
     runtimeActionNames.add(name);
   }
   for (const entry of CORE_SHARING_ACTIONS) {
     if (runtimeActionNames.has(entry.name)) continue;
     const ident = toIdent(entry.name);
     imports.push(`import * as ${ident} from "${entry.specifier}";`);
-    entries.push(`  ${JSON.stringify(entry.name)}: ${ident},`);
+    entries.push(deployShaped(entry.name, ident));
     runtimeActionNames.add(entry.name);
   }
 
@@ -759,6 +761,7 @@ export {};
 // Static-import registry of every action file. Bundlers (Nitro, Rolldown)
 // see these imports and include the action modules in the server bundle.
 // The agent-chat plugin normalizes each module into an ActionEntry shape.
+import { deployShapedActionModule } from "@agent-native/core/server";
 ${imports.join("\n")}
 
 const modules: Record<string, unknown> = {

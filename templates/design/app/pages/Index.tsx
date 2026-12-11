@@ -13,16 +13,7 @@ import { warmRoute } from "@agent-native/core/client/route-warmup";
 import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
-  AgentSuggestionBar,
-  agentSuggestionPrompt,
-} from "@agent-native/toolkit/agentkit";
-import {
   PromptHome,
-  createHomeSuggestionRandom,
-  normalizeHomeSuggestionRole,
-  pickHomeSuggestions,
-  useHomeSuggestionRole,
-  useHomeSuggestionSeed,
   useFirstPaintPromptDraft,
   useSetPageTitle,
   writeHomeSuggestionRole,
@@ -31,6 +22,7 @@ import { BuilderSetupCard } from "@agent-native/toolkit/app/chat/chat/run-recove
 import {
   PromptComposer,
   snapshotComposerContextItems,
+  type ComposerContextMenuItem,
   type PromptComposerSubmitOptions,
   type TiptapComposerHandle,
 } from "@agent-native/toolkit/app/chat/composer/index";
@@ -69,6 +61,7 @@ import {
   ChevronRightIcon,
   Cross2Icon,
   TrashIcon,
+  UploadIcon,
 } from "@radix-ui/react-icons";
 import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
@@ -96,6 +89,7 @@ import {
 import { trace } from "@/components/design/design-trace";
 import { useDetectedFigmaComposerLink } from "@/components/editor/FigmaLinkComposerBubble";
 import { HomeFigmaLinkBubble } from "@/components/editor/HomeFigmaLinkBubble";
+import { useHomeImport } from "@/components/editor/HomeImportButton";
 import { useHomePromptContext } from "@/components/editor/HomePromptContext";
 import PromptPopover from "@/components/editor/PromptDialog";
 import type {
@@ -116,10 +110,6 @@ import { homeGreetingName } from "@/components/home/home-greeting";
 import { HomeHero } from "@/components/home/HomeHero";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { DesignTemplateLibrary } from "@/components/templates/DesignTemplateLibrary";
-import {
-  DESIGN_HOME_SUGGESTION_POOLS,
-  trackDesignHomeSuggestionClick,
-} from "@/home-suggestions";
 import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
@@ -144,7 +134,10 @@ import {
   writeDesignLibraryPrefs,
   type DesignLibraryPrefs,
 } from "@/lib/design-library-prefs";
-import { warmDesignOpen } from "@/lib/design-open-prefetch";
+import {
+  holdWarmUntilCreated,
+  warmDesignOpen,
+} from "@/lib/design-open-prefetch";
 import {
   clearPendingGeneration,
   writePendingGeneration,
@@ -508,12 +501,8 @@ export default function Index() {
     firstPaintPromptDraft.status === "present"
       ? firstPaintPromptDraft.draft
       : null;
-  const [homePromptInitialText, setHomePromptInitialText] = useState(
-    () => firstPaintPrompt?.text,
-  );
-  const [homePromptInitialTextKey, setHomePromptInitialTextKey] = useState(
-    () => firstPaintPrompt?.revision,
-  );
+  const [homePromptInitialText] = useState(() => firstPaintPrompt?.text);
+  const [homePromptInitialTextKey] = useState(() => firstPaintPrompt?.revision);
   const homeSuggestionPromptSourceRef = useRef(
     firstPaintPrompt?.source === "home_suggestion",
   );
@@ -538,8 +527,6 @@ export default function Index() {
     },
     [detectFigmaLink],
   );
-  const homeSuggestionSeed = useHomeSuggestionSeed();
-  const shellSuggestionRole = useHomeSuggestionRole();
   const firstRunOwnsSurface = useFirstRunOnboardingGateOwnsSurface();
   const homeSuggestionsProfile = useActionQuery<{
     onboardingRole?: string | null;
@@ -564,10 +551,6 @@ export default function Index() {
         handleFirstRunCompleted,
       );
   }, [homeSuggestionsProfile.refetch]);
-  const homeSuggestionRole =
-    homeSuggestionsProfile.data !== undefined
-      ? normalizeHomeSuggestionRole(homeSuggestionsProfile.data.onboardingRole)
-      : (shellSuggestionRole ?? "general");
   useEffect(() => {
     if (homeSuggestionsProfile.data === undefined) return;
     writeHomeSuggestionRole(
@@ -618,21 +601,6 @@ export default function Index() {
     quickActionsEnabled,
     t,
   ]);
-  const selectedHomeSuggestionKeys = useMemo(
-    () =>
-      pickHomeSuggestions(
-        DESIGN_HOME_SUGGESTION_POOLS,
-        homeSuggestionRole,
-        createHomeSuggestionRandom(homeSuggestionSeed),
-      ),
-    [homeSuggestionsIdentityScope, homeSuggestionRole, homeSuggestionSeed],
-  );
-  const homeSuggestions = selectedHomeSuggestionKeys.map(
-    ({ id, label, prompt }) => {
-      return { id, label: t(label), prompt: t(prompt ?? label) };
-    },
-  );
-
   const designs = useMemo(() => {
     const items = designsData?.designs ?? [];
     if (deletingDesignIds.length === 0) return items;
@@ -745,6 +713,26 @@ export default function Index() {
     onTemplateChange: handleTemplateChange,
   });
   const { briefsFor: homeBriefsFor } = homeContext;
+  const homeImport = useHomeImport();
+  const startMenuItems: ComposerContextMenuItem[] = agentEngineConfigured
+    ? [
+        {
+          id: "import-file",
+          order: 1,
+          section: "commands",
+          icon: <UploadIcon aria-hidden="true" />,
+          label: t("designEditor.fileMenu.import"),
+          onSelect: homeImport.pickFile,
+        },
+      ]
+    : [];
+  const handleNewFile = () => {
+    void handleSkipToEditor().catch((error: unknown) => {
+      trace("persist", "skip-to-editor-failed", {
+        message: error instanceof Error ? error.message : String(error),
+      });
+    });
+  };
   // Submitting navigates away, and unmounting discards every Figma
   // attachment the context still holds; accepting hands the sent ones over.
   const acceptHomeContext = useRef(homeContext.submissionAccepted);
@@ -926,6 +914,7 @@ export default function Index() {
           });
           throw error;
         });
+      holdWarmUntilCreated(id, ready);
       void ready.catch(() => {});
       return { id, title: finalTitle, ready };
     },
@@ -1325,6 +1314,7 @@ export default function Index() {
   return (
     <>
       {homeContext.dialogs}
+      {homeImport.input}
       <HomeHero>
         <PromptHome
           title={
@@ -1402,7 +1392,8 @@ export default function Index() {
                 onPasteContext={homeContext.onPasteContext}
                 submissionIdentity={homeContext.identity}
                 contextItems={homeContext.contextItems}
-                contextMenuItems={homeContext.menuItems}
+                contextMenuItems={[...startMenuItems, ...homeContext.menuItems]}
+                includeDefaultMentionSearch={false}
                 onRemoveContextItem={homeContext.remove}
                 onRetryContextItem={homeContext.retry}
                 templateOptions={templateOptions}
@@ -1413,62 +1404,7 @@ export default function Index() {
               />
             </div>
           }
-          quickActions={
-            <div
-              data-home-prompt-actions
-              className="flex w-full min-w-0 items-center justify-between gap-1"
-            >
-              <AgentSuggestionBar
-                announceUpdates
-                layout="single-line"
-                homeTracking={{
-                  appId: "design",
-                  role: homeSuggestionRole,
-                  seed: homeSuggestionSeed,
-                }}
-                onHomeSuggestionClick={trackDesignHomeSuggestionClick}
-                suggestions={homeSuggestions.map((suggestion) => ({
-                  ...suggestion,
-                  disabled: newDesignHandoffPending,
-                }))}
-                ariaLabel={t("home.suggestedPrompts")}
-                className="min-w-0 flex-1 px-0 py-0"
-                onSelect={(suggestion) => {
-                  if (!composerRef.current) return;
-                  homeSuggestionPromptSourceRef.current = true;
-                  const prompt = agentSuggestionPrompt(suggestion);
-                  homeSuggestionPromptTextRef.current = prompt;
-                  setHomePromptInitialText(prompt);
-                  setHomePromptInitialTextKey(Date.now());
-                  composerRef.current.setText(prompt);
-                  composerRef.current.focus();
-                }}
-              />
-              {!selectedTemplate ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  color="gray"
-                  size="sm"
-                  disabled={newDesignHandoffPending}
-                  className="shrink-0"
-                  data-testid="design-home-skip-prompt"
-                  onClick={() => {
-                    void handleSkipToEditor().catch((error: unknown) => {
-                      trace("persist", "skip-to-editor-failed", {
-                        message:
-                          error instanceof Error
-                            ? error.message
-                            : String(error),
-                      });
-                    });
-                  }}
-                >
-                  {t("promptDialog.goToCanvas")}
-                </Button>
-              ) : null}
-            </div>
-          }
+          connectPillAbove
         >
           {accessibleDesignsSummary.isError &&
           !(homeSection === "recent" && isError) ? (
@@ -1497,14 +1433,26 @@ export default function Index() {
                 recent: t("home.recent"),
               }}
               browseAll={
-                <ButtonLink
-                  variant="ghost"
-                  size="sm"
-                  render={<Link to="/templates" />}
-                >
-                  {t("home.browseAllTemplates")}
-                  <ArrowRightIcon />
-                </ButtonLink>
+                <>
+                  <ButtonLink
+                    variant="ghost"
+                    size="sm"
+                    render={<Link to="/templates" />}
+                  >
+                    {t("home.browseAllTemplates")}
+                    <ArrowRightIcon />
+                  </ButtonLink>
+                  {newDesignHandoffPending ? null : (
+                    <Button
+                      type="button"
+                      variant="solid"
+                      size="md"
+                      onClick={handleNewFile}
+                    >
+                      {t("home.newFile")}
+                    </Button>
+                  )}
+                </>
               }
               recentActions={
                 <DesignLibraryControls
@@ -1512,6 +1460,9 @@ export default function Index() {
                   onFilterChange={handleDesignFilterChange}
                   prefs={libraryPrefs}
                   onPrefsChange={updateLibraryPrefs}
+                  onNewFile={
+                    newDesignHandoffPending ? undefined : handleNewFile
+                  }
                 />
               }
               templates={

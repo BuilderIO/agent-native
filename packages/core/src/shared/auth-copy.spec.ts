@@ -51,6 +51,7 @@ describe("native auth copy", () => {
     expect(copy.welcomeSubtitle.trim()).not.toBe("");
     expect(copy.sendMagicLink.trim()).not.toBe("");
     expect(copy.builderSignupDisclosure).toContain("Builder.io");
+    expect(copy.sharedAccountHeadline).toContain("Agent-Native");
     expect(copy.emailLinkContinueTitle.trim()).not.toBe("");
     expect(copy.emailLinkContinueMessage.trim()).not.toBe("");
     expect(copy.emailLinkContinueAction.trim()).not.toBe("");
