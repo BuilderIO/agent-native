@@ -1795,6 +1795,10 @@ export default {
         "Cambios que aún no están en el código de la app: {{count}}.",
       stay: "Quedarme",
       discard: "Descartar",
+      checkAppTitle: "¿Reintentar este cambio?",
+      checkAppDescription:
+        "Builder puede seguir aplicando este cambio. Revisa primero la app.",
+      checkAppCancel: "Cancelar",
       textFromData: "Este texto viene de datos. Pide al agente que lo cambie.",
       askAgent: "Preguntar al agente",
     },

@@ -1758,6 +1758,10 @@ export default {
       switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
       stay: "머무르기",
       discard: "삭제",
+      checkAppTitle: "이 변경을 다시 시도할까요?",
+      checkAppDescription:
+        "Builder가 아직 이 변경을 적용하고 있을 수 있습니다. 먼저 앱을 확인하세요.",
+      checkAppCancel: "취소",
       textFromData:
         "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
       askAgent: "에이전트에게 요청",
