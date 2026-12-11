@@ -29,6 +29,17 @@ describe("signup domain refusal copy", () => {
 });
 
 describe("native auth copy", () => {
+  it("joins the app terms to Builder's in English only", () => {
+    expect(NATIVE_AUTH_COPY["en-US"].builderSignupCombinedPrefix).toBe(
+      "and Builder.io’s",
+    );
+    for (const [locale, copy] of Object.entries(NATIVE_AUTH_COPY)) {
+      if (locale !== "en-US") {
+        expect(copy.builderSignupCombinedPrefix).toBeUndefined();
+      }
+    }
+  });
+
   it("keeps account creation discoverable from the entry subtitle", () => {
     expect(NATIVE_AUTH_COPY["en-US"].welcomeSubtitle).toBe(
       "Sign in or create your account",
