@@ -2318,15 +2318,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       return bound ? null : marked;
     }
-    function bindPin(pin, el) {
-      var entry = pins.get(pin);
-      if (!entry || entry.el !== el) {
-        entry = { el, text: null };
-        pins.set(pin, entry);
-        watchPins();
-      }
-      return entry;
-    }
     function clearPins(ids) {
       var wanted = Array.isArray(ids) ? ids : Array.from(pins.keys());
       wanted.forEach(function(id) {

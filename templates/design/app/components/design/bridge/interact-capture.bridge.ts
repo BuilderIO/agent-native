@@ -307,16 +307,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return bound ? null : marked;
   }
 
-  function bindPin(pin: string, el: Element) {
-    var entry = pins.get(pin);
-    if (!entry || entry.el !== el) {
-      entry = { el: el, text: null };
-      pins.set(pin, entry);
-      watchPins();
-    }
-    return entry;
-  }
-
   function clearPins(ids: unknown): void {
     var wanted = Array.isArray(ids) ? ids : Array.from(pins.keys());
     wanted.forEach(function (id) {
