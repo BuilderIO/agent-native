@@ -1843,7 +1843,7 @@ export function startRun(
       !abort.signal.aborted &&
       !ownTerminalStatusEstablished
     ) {
-      status = await getRunStatus(runId);
+      status = state.status;
       if (status !== null && status !== "running") {
         const pendingStatusWrite = terminalStatusWrite;
         if (pendingStatusWrite) {

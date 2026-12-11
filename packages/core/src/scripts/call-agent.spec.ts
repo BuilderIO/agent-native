@@ -125,7 +125,9 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   ),
   markRunAborted: vi.fn(() => Promise.resolve()),
   isRunAborted: vi.fn(() => Promise.resolve(false)),
-  getRunAbortState: vi.fn(() => Promise.resolve({ aborted: false })),
+  getRunAbortState: vi.fn(() =>
+    Promise.resolve({ aborted: false, status: "running" }),
+  ),
   getRunEventsSince: vi.fn(() => Promise.resolve([])),
   getRunById: vi.fn(() => Promise.resolve(null)),
   getRunByThread: vi.fn(() => Promise.resolve(null)),

@@ -4689,18 +4689,25 @@ export async function isRunAborted(runId: string): Promise<boolean> {
   return (await getRunAbortState(runId)).aborted;
 }
 
-export async function getRunAbortState(
-  runId: string,
-): Promise<{ aborted: boolean; reason?: string; shownThroughSeq?: number }> {
+/**
+ * Reads whether a run was aborted, with the run's `status` from the same read
+ * (`null` when the row is missing), so a liveness check needs no second query.
+ */
+export async function getRunAbortState(runId: string): Promise<{
+  aborted: boolean;
+  status: string | null;
+  reason?: string;
+  shownThroughSeq?: number;
+}> {
   await ensureRunTables();
   const client = getDbExec();
   const { rows } = await client.execute({
     sql: `SELECT status, abort_reason FROM agent_runs WHERE id = ?`,
     args: [runId],
   });
-  if (rows.length === 0) return { aborted: false };
+  if (rows.length === 0) return { aborted: false, status: null };
   const row = rows[0] as { status: string; abort_reason?: string | null };
-  if (row.status !== "aborted") return { aborted: false };
+  if (row.status !== "aborted") return { aborted: false, status: row.status };
   let shownThroughSeq: number | undefined;
   try {
     shownThroughSeq = await readUserStopCutoff(client, runId);
@@ -4715,6 +4722,7 @@ export async function getRunAbortState(
   }
   return {
     aborted: true,
+    status: row.status,
     ...(row.abort_reason ? { reason: row.abort_reason } : {}),
     ...(shownThroughSeq !== undefined ? { shownThroughSeq } : {}),
   };

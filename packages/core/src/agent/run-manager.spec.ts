@@ -159,7 +159,9 @@ vi.mock("./run-store.js", () => ({
   markTurnAborted: vi.fn(() => Promise.resolve()),
   getRunTurnRef: vi.fn(() => Promise.resolve(null)),
   isRunAborted: vi.fn(() => Promise.resolve(false)),
-  getRunAbortState: vi.fn(() => Promise.resolve({ aborted: false })),
+  getRunAbortState: vi.fn(() =>
+    Promise.resolve({ aborted: false, status: "running" }),
+  ),
   getRunEventsSince: vi.fn(() => Promise.resolve([])),
   getCurrentTurnEventsForThread: vi.fn(() => Promise.resolve([])),
   getCurrentTurnRunEventsForThread: vi.fn(() => Promise.resolve([])),
@@ -452,7 +454,10 @@ describe("run manager soft timeout", () => {
     vi.useFakeTimers();
     runStoreTestState.runRecordMissingGraceMs = 0;
     clearHostedEnvForTest();
-    vi.mocked(getRunAbortState).mockResolvedValue({ aborted: false });
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "running",
+    });
     vi.mocked(getRunStatus).mockResolvedValue("running");
     vi.mocked(getRunById).mockImplementation(async (runId) => ({
       id: runId,
@@ -9025,7 +9030,10 @@ describe("run manager soft timeout", () => {
   });
 
   it("self-aborts and does not overwrite status when the SQL row is no longer running", async () => {
-    vi.mocked(getRunStatus).mockResolvedValueOnce("errored");
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "errored",
+    });
 
     let abortFired = false;
     const run = startRun(
@@ -9051,7 +9059,10 @@ describe("run manager soft timeout", () => {
 
   it("does not treat its own terminal status write as displacement", async () => {
     vi.mocked(updateRunStatusIfRunning).mockImplementationOnce(async () => {
-      vi.mocked(getRunStatus).mockResolvedValue("completed");
+      vi.mocked(getRunAbortState).mockResolvedValue({
+        aborted: false,
+        status: "completed",
+      });
       await new Promise((resolve) => setTimeout(resolve, 5_000));
       return true;
     });
@@ -9086,7 +9097,10 @@ describe("run manager soft timeout", () => {
     );
 
     await completionStarted.promise;
-    vi.mocked(getRunStatus).mockResolvedValue("completed");
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "completed",
+    });
     await vi.advanceTimersByTimeAsync(3001);
 
     expect(run.abortReason).toBe("displaced");
@@ -9101,6 +9115,10 @@ describe("run manager soft timeout", () => {
 
   it("uses the atomic abort write so a reaped row is not overwritten", async () => {
     vi.mocked(updateRunStatusIfRunning).mockResolvedValue(false);
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "errored",
+    });
     vi.mocked(getRunStatus).mockResolvedValue("errored");
     vi.mocked(markRunAborted).mockResolvedValueOnce(false);
 
@@ -9128,9 +9146,8 @@ describe("run manager soft timeout", () => {
 
   it("keeps running to completion when a background abort-state poll fails", async () => {
     vi.mocked(getRunAbortState)
-      .mockResolvedValueOnce({ aborted: false })
+      .mockResolvedValueOnce({ aborted: false, status: "running" })
       .mockRejectedValue(new Error("read timeout"));
-    vi.mocked(getRunStatus).mockRejectedValue(new Error("read timeout"));
 
     let abortFired = false;
     const run = startRun(

@@ -151,7 +151,7 @@ import { runWithRequestContext } from "./request-context.js";
 import { createRequestMemo } from "./request-memo.js";
 
 const OWNER = "owner@example.test";
-const STATEMENTS_BEFORE_MODEL_CALL = { firstTurn: 68, followUp: 74 };
+const STATEMENTS_BEFORE_MODEL_CALL = { firstTurn: 67, followUp: 73 };
 const APP_ID = "chat-run-spec";
 
 let h3App: ReturnType<typeof createApp>;
