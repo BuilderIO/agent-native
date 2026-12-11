@@ -87,18 +87,22 @@ export default defineAction({
       let perAccountEvents = 0;
       let perAccountMeetings = 0;
       try {
-        const access = await resolveCalendarAccess(account);
-        if (!access.ok) {
-          await recordCalendarFetchError(account, new Error(access.reason), {
-            needsReauth: true,
-          });
+        const tokenAccess = await resolveCalendarAccess(account);
+        if (!tokenAccess.ok) {
+          await recordCalendarFetchError(
+            account,
+            new Error(tokenAccess.reason),
+            {
+              needsReauth: true,
+            },
+          );
           errors.push({
             accountId: account.id,
             error: "needs-reauth",
           });
           continue;
         }
-        const accessToken = access.accessToken;
+        const accessToken = tokenAccess.accessToken;
 
         const { items, error: calendarError } = await listEnabledCalendarEvents(
           {

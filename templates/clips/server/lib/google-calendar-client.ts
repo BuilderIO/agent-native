@@ -107,24 +107,11 @@ export async function resolveGoogleOAuthCredentialCandidates(): Promise<
   });
 }
 
-function parseJson(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
-}
-
 export function describeGoogleOAuthError(body: string): string {
-  const parsed = parseJson(body) as {
-    error?: unknown;
-    error_description?: unknown;
-  } | null;
-  if (parsed && typeof parsed.error === "string") {
-    return typeof parsed.error_description === "string" &&
-      parsed.error_description
-      ? `${parsed.error} (${parsed.error_description})`
-      : parsed.error;
+  const code = /"error"\s*:\s*"([^"]+)"/.exec(body)?.[1];
+  if (code) {
+    const description = /"error_description"\s*:\s*"([^"]*)"/.exec(body)?.[1];
+    return description ? `${code} (${description})` : code;
   }
   return body.replace(/\s+/g, " ").trim().slice(0, 300);
 }

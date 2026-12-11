@@ -92,8 +92,8 @@ export function shouldMarkNeedsReauth(message: string): boolean {
 export async function resolveCalendarAccessToken(
   account: CalendarAccountForEvents,
 ): Promise<string | null> {
-  const access = await resolveCalendarAccess(account);
-  return access.ok ? access.accessToken : null;
+  const tokenAccess = await resolveCalendarAccess(account);
+  return tokenAccess.ok ? tokenAccess.accessToken : null;
 }
 
 function unavailable(reason: string): CalendarAccess {
@@ -395,9 +395,9 @@ export async function fetchLiveCalendarEventFromId(virtualId: string) {
   if (!account || account.provider !== "google") return null;
   if (!isCalendarEnabled(account, parsed.calendarId)) return null;
 
-  let access: CalendarAccess;
+  let tokenAccess: CalendarAccess;
   try {
-    access = await resolveCalendarAccess(account);
+    tokenAccess = await resolveCalendarAccess(account);
   } catch (err) {
     await recordCalendarFetchError(account, err);
     throw new CalendarEventUnavailableError(
@@ -405,15 +405,15 @@ export async function fetchLiveCalendarEventFromId(virtualId: string) {
       { cause: err },
     );
   }
-  if (!access.ok) {
-    await recordCalendarFetchError(account, new Error(access.reason), {
+  if (!tokenAccess.ok) {
+    await recordCalendarFetchError(account, new Error(tokenAccess.reason), {
       needsReauth: true,
     });
     throw new CalendarEventUnavailableError(
       "Google Calendar needs to be reconnected before this event can load.",
     );
   }
-  const accessToken = access.accessToken;
+  const accessToken = tokenAccess.accessToken;
 
   try {
     const event = await getEvent({

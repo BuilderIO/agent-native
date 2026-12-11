@@ -291,18 +291,18 @@ export default defineAction({
         if (account.provider !== "google") continue;
 
         try {
-          const access = await resolveCalendarAccess(account);
-          if (!access.ok) {
+          const tokenAccess = await resolveCalendarAccess(account);
+          if (!tokenAccess.ok) {
             calendarErrors.push(
               await recordCalendarFetchError(
                 account,
-                new Error(access.reason),
+                new Error(tokenAccess.reason),
                 { needsReauth: true },
               ),
             );
             continue;
           }
-          const accessToken = access.accessToken;
+          const accessToken = tokenAccess.accessToken;
 
           const timeMin =
             args.view === "past"

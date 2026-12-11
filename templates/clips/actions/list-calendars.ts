@@ -74,9 +74,9 @@ export default defineAction({
         const access = await resolveAccess("calendar-account", account.id);
         const canChange = !!access && roleSatisfies(access.role, "editor");
 
-        let access: CalendarAccess;
+        let tokenAccess: CalendarAccess;
         try {
-          access = await resolveCalendarAccess(account);
+          tokenAccess = await resolveCalendarAccess(account);
         } catch (err) {
           return {
             ...base,
@@ -85,15 +85,15 @@ export default defineAction({
             error: err instanceof Error ? err.message : String(err),
           };
         }
-        if (!access.ok) {
+        if (!tokenAccess.ok) {
           const failure = await recordCalendarFetchError(
             account,
-            new Error(access.reason),
+            new Error(tokenAccess.reason),
             { needsReauth: true },
           );
           return { ...base, canChange, calendars: [], error: failure.error };
         }
-        const accessToken = access.accessToken;
+        const accessToken = tokenAccess.accessToken;
 
         try {
           const calendars = await listCalendarChoices({ account, accessToken });

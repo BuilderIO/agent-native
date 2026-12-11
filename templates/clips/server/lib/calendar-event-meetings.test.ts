@@ -297,7 +297,7 @@ describe("calendar fetch status recording", () => {
       { needsReauth: true },
     );
 
-    const stored = String(set.mock.calls[0][0].lastSyncError);
+    const stored = String(set.mock.calls[0]?.[0]?.lastSyncError);
     expect(stored).toMatch(
       /^Google Calendar needs to be reconnected \(since .+\)\. Google Calendar list failed \(401\): \{ "error": "x+$/,
     );
@@ -420,7 +420,10 @@ describe("calendar access token refresh", () => {
     });
 
     await expect(
-      resolveCalendarAccess({ ...calendarAccount, refreshTokenSecretRef: null }),
+      resolveCalendarAccess({
+        ...calendarAccount,
+        refreshTokenSecretRef: null,
+      }),
     ).resolves.toEqual({
       ok: false,
       reason:
