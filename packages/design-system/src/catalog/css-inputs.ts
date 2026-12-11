@@ -115,6 +115,10 @@ export const canvasSelectionCssInputs = {
     fallback: "var(--fg-muted)",
     description: "Ink for an unselected object name displayed over artwork.",
   },
+  "--canvas-selection-label-ink": {
+    fallback: "var(--fg-brand, var(--_selection-ink))",
+    description: "Ink for an object name that is hovered or selected.",
+  },
 } as const satisfies CssInputs;
 
 const designFilePanelInset = {
@@ -362,6 +366,11 @@ export const avatarCssInputs = {
     fallback: "var(--surface-app)",
     description: "Ring color separating overlapping avatars in a group.",
   },
+  "--avatar-group-overlap": {
+    fallback: "calc(var(--space-1) * -1)",
+    description:
+      "Inline margin pulling each avatar over the one before it; a larger negative value overlaps more.",
+  },
 } as const satisfies CssInputs;
 
 export const toolHintCssInputs = {
@@ -450,6 +459,23 @@ export const progressCssInputs = {
     fallback: "5s",
     description: "Duration of an indeterminate sweep.",
   },
+  "--progress-indicator-color": {
+    fallback: "var(--accent-track)",
+    description:
+      "Fill of the surface variant's indicator, for themes that need it to hold 3:1 against the track.",
+  },
+} as const satisfies CssInputs;
+
+export const buttonCssInputs = {
+  "--button-outline-width": {
+    fallback: "1px",
+    description: "Width of the outline variant's outline.",
+  },
+  "--button-outline-color": {
+    fallback: "var(--accent-a8)",
+    description:
+      "Color of the outline variant's outline, for themes that need it to hold 3:1 against the surface.",
+  },
 } as const satisfies CssInputs;
 
 export const radioCardsCssInputs = {
@@ -477,6 +503,33 @@ export const selectCssInputs = {
       "Minimum popup width within the available space; the popup is never narrower than its trigger.",
   },
   "--menu-row-height": menuRowHeight,
+  "--select-background": {
+    fallback: "var(--fill-field)",
+    description: "Fill of a surface select trigger.",
+  },
+  "--select-outline-width": {
+    fallback: "1px",
+    description: "Width of a surface select trigger's outline.",
+  },
+  "--select-outline-color": {
+    fallback: "var(--line-strong)",
+    description: "Color of a surface select trigger's outline.",
+  },
+} as const satisfies CssInputs;
+
+export const textAreaCssInputs = {
+  "--text-area-background": {
+    fallback: "var(--fill-field)",
+    description: "Fill of a surface text area.",
+  },
+  "--text-area-outline-width": {
+    fallback: "1px",
+    description: "Width of a surface text area's outline.",
+  },
+  "--text-area-outline-color": {
+    fallback: "var(--line-strong)",
+    description: "Color of a surface text area's outline.",
+  },
 } as const satisfies CssInputs;
 
 export const splitPaneCssInputs = {
@@ -548,6 +601,15 @@ export const inputCssInputs = {
     fallback: "var(--fill-field)",
     description:
       "Fill of a surface field, for one that sits on a surface the default fill would not stand out from.",
+  },
+  "--input-outline-width": {
+    fallback: "1px",
+    description: "Width of a surface field's outline.",
+  },
+  "--input-outline-color": {
+    fallback: "var(--line-strong)",
+    description:
+      "Color of a surface field's outline, for themes that need it to hold 3:1 against the surface.",
   },
 } as const satisfies CssInputs;
 

@@ -20,7 +20,7 @@
     );
     --_selection-label-ink: var(
       --_selection-tone-label,
-      var(--fg-brand, var(--_selection-ink))
+      var(--canvas-selection-label-ink, var(--fg-brand, var(--_selection-ink)))
     );
   }
 
@@ -219,6 +219,7 @@
   }
 
   .canvas-selection-label[data-variant="ghost"]:where(
+      :hover,
       [data-show-tone],
       [data-hovered],
       [data-selected],
