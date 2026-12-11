@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   mailContentTarget,
   MailPreconditionStateUnreadableError,
+  isTimeoutError,
   mailDisconnectedPreconditionError,
 } from "./qa-mail-precondition.ts";
 
@@ -106,4 +107,13 @@ test("unreadable state is a distinct typed error, not a precondition", () => {
   assert.equal(error.name, "MailPreconditionStateUnreadableError");
   assert.match(error.message, /^QA precondition state unreadable: /);
   assert.notEqual(error.message, mailDisconnectedPreconditionError().message);
+});
+
+test("only a TimeoutError counts as an absent target", () => {
+  const timeout = new Error("waiting for locator");
+  timeout.name = "TimeoutError";
+  assert.equal(isTimeoutError(timeout), true);
+  assert.equal(isTimeoutError(new Error("Target page closed")), false);
+  assert.equal(isTimeoutError("TimeoutError"), false);
+  assert.equal(isTimeoutError(undefined), false);
 });

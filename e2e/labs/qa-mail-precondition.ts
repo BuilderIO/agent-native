@@ -49,6 +49,12 @@ export class MailPreconditionStateUnreadableError extends Error {
   }
 }
 
+// Playwright's TimeoutError is only importable from the package; matching by
+// name keeps this module dependency-free.
+export function isTimeoutError(error: unknown): boolean {
+  return error instanceof Error && error.name === "TimeoutError";
+}
+
 interface MailLocator {
   or(other: MailLocator): MailLocator;
   first(): MailLocator;
@@ -88,7 +94,10 @@ export async function assertMailConnected(
     .waitFor({ state: "visible", timeout })
     .then(
       () => true,
-      () => false,
+      (error: unknown) => {
+        if (isTimeoutError(error)) return false;
+        throw error;
+      },
     );
   if (!appeared) {
     if (step.ifVisible !== undefined) return false;
