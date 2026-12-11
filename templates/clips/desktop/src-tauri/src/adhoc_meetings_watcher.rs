@@ -355,6 +355,11 @@ impl CallEvidence {
         }
     }
 
+    fn mic_drop_in_grace(&self, now: Instant) -> bool {
+        self.mic_silent_since
+            .is_none_or(|since| now.saturating_duration_since(since) < MIC_DROP_GRACE)
+    }
+
     fn take_call_ended(&mut self) -> bool {
         std::mem::take(&mut self.call_ended)
     }
@@ -498,8 +503,10 @@ impl AdhocMeetingsWatcherInner {
             .retain(|_, read_at| now.saturating_duration_since(*read_at) <= CALL_END);
         let recently_read: HashSet<BrowserProcessKey> =
             self.browser_mic_read_at.keys().copied().collect();
-        for key in mic_by_process.keys() {
-            self.browser_mic_read_at.insert(*key, now);
+        for (key, mic) in mic_by_process {
+            if mic.is_some() || self.browser_mic_read_at.contains_key(key) {
+                self.browser_mic_read_at.insert(*key, now);
+            }
         }
         for (key, mic) in mic_by_process {
             match mic {
@@ -538,7 +545,8 @@ impl AdhocMeetingsWatcherInner {
                         continue;
                     }
                     let first_reading_in_front = front.filter(|front| {
-                        !recently_read.contains(key) && !self.browser_call_running(key.1, front)
+                        !recently_read.contains(key)
+                            && !self.browser_call_running(key.1, front, now)
                     });
                     let origin = front
                         .filter(|front| off_front == Some(*front))
@@ -659,16 +667,14 @@ impl AdhocMeetingsWatcherInner {
     fn browser_mic_drop_in_grace(&self, key: BrowserProcessKey, now: Instant) -> bool {
         self.browser_associations.values().any(|association| {
             (association.pid, association.bundle_id) == key
-                && association
-                    .evidence
-                    .mic_silent_since
-                    .is_none_or(|since| now.saturating_duration_since(since) < MIC_DROP_GRACE)
+                && association.evidence.mic_drop_in_grace(now)
         })
     }
 
-    fn browser_call_running(&self, bundle_id: &str, platform: &str) -> bool {
+    fn browser_call_running(&self, bundle_id: &str, platform: &str, now: Instant) -> bool {
         self.browser_associations.values().any(|association| {
-            association.bundle_id == bundle_id || association.platform == platform
+            (association.bundle_id == bundle_id || association.platform == platform)
+                && association.evidence.mic_drop_in_grace(now)
         })
     }
 
@@ -1783,8 +1789,9 @@ mod tests {
         }
 
         let next = start + Duration::from_secs(secs) + CALL_END + Duration::from_secs(1);
-        state.observe_browser_calls(next, Some(meet), &on);
-        let confirmed = state.observe_browser_calls(next + Duration::from_secs(4), None, &on);
+        state.observe_browser_calls(next, Some(meet), &browser_mic(meet.pid, None));
+        state.observe_browser_calls(next + Duration::from_secs(2), Some(meet), &on);
+        let confirmed = state.observe_browser_calls(next + Duration::from_secs(6), None, &on);
         assert_eq!(confirmed.live_platforms, vec!["meet"]);
     }
 
@@ -1832,6 +1839,48 @@ mod tests {
             assert_eq!(state.browser_associations.len(), 1);
             assert_eq!(state.browser_associations["zoom"].pid, zoom.pid);
         }
+    }
+
+    #[test]
+    fn a_first_reading_that_is_on_replaces_a_browser_call_gone_quiet() {
+        let start = Instant::now();
+        let chrome_zoom = BrowserCallCandidate {
+            pid: 1234,
+            bundle_id: "com.google.chrome",
+            platform: "zoom",
+        };
+        let safari_zoom = BrowserCallCandidate {
+            pid: 9012,
+            bundle_id: "com.apple.safari",
+            platform: "zoom",
+        };
+        let mut state = AdhocMeetingsWatcherInner::default();
+
+        saw_mic_off(&mut state, chrome_zoom, start);
+        let chrome_on = browser_mic(chrome_zoom.pid, Some(true));
+        state.observe_browser_calls(start, Some(chrome_zoom), &chrome_on);
+        let live = state.observe_browser_calls(start + Duration::from_secs(4), None, &chrome_on);
+        assert_eq!(live.live_platforms, vec!["zoom"]);
+
+        let chrome_off = browser_mic(chrome_zoom.pid, Some(false));
+        for secs in (6..=16).step_by(2) {
+            state.observe_browser_calls(start + Duration::from_secs(secs), None, &chrome_off);
+        }
+        assert!(Duration::from_secs(18 - 6) < CALL_END);
+        let mic = HashMap::from([
+            ((chrome_zoom.pid, chrome_zoom.bundle_id), Some(false)),
+            ((safari_zoom.pid, safari_zoom.bundle_id), Some(true)),
+        ]);
+        let replaced =
+            state.observe_browser_calls(start + Duration::from_secs(18), Some(safari_zoom), &mic);
+        assert_eq!(replaced.ended_platforms, vec!["zoom"]);
+        assert_eq!(state.browser_associations["zoom"].pid, safari_zoom.pid);
+        let confirmed = state.observe_browser_calls(
+            start + Duration::from_secs(22),
+            None,
+            &browser_mic(safari_zoom.pid, Some(true)),
+        );
+        assert_eq!(confirmed.live_platforms, vec!["zoom"]);
     }
 
     #[test]
