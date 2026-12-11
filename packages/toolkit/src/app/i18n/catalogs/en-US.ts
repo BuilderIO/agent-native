@@ -29,6 +29,8 @@ const messages = {
   "composer.contextLoadFailed": "Could not load context.",
   "composer.contextLinkRequired": "Enter a link.",
   "composer.submitFailed": "Could not submit. Try again.",
+  "composer.buildingDesignChanges": "Building design changes",
+  "composer.cancelSend": "Cancel",
   "composer.attachmentsRemainAfterSubmit":
     "The message was sent, but some attachments remain. Remove them before sending again.",
   "composer.addContext": "Add context",

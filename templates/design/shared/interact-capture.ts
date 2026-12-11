@@ -13,6 +13,8 @@ export const INTERACT_MARK_RECT = "agent-native:interact-mark-rect";
 export const INTERACT_CANCEL = "agent-native:interact-select-cancel";
 export const INTERACT_CAPTURE_RESULT = "agent-native:interact-capture-result";
 export const INTERACT_REVIEW_WATCH = "agent-native:interact-review-watch";
+export const INTERACT_ALT_STATE = "agent-native:alt-state";
+export const INTERACT_LIVE_CONTEXTMENU = "agent-native:live-contextmenu";
 
 export const CAPTURE_ROOT_ATTRIBUTE = "data-agent-native-capture-root";
 export const CAPTURE_FRAME_STYLE_ATTRIBUTE = "data-agent-native-capture-frame";

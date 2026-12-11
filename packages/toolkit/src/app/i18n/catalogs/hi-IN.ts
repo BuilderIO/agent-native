@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "संदर्भ लोड नहीं हो सका।",
   "composer.contextLinkRequired": "लिंक दर्ज करें।",
   "composer.submitFailed": "भेजा नहीं जा सका। फिर से प्रयास करें।",
+  "composer.buildingDesignChanges": "डिज़ाइन बदलाव बनाए जा रहे हैं",
+  "composer.cancelSend": "रद्द करें",
   "composer.attachmentsRemainAfterSubmit":
     "संदेश भेज दिया गया, लेकिन कुछ अटैचमेंट अभी भी मौजूद हैं। दोबारा भेजने से पहले उन्हें हटाएँ।",
   "composer.addContext": "संदर्भ जोड़ें",

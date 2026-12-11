@@ -29,6 +29,7 @@ export default defineAction({
         changes: z.array(rowSchema),
       })
       .nullable(),
+    running: z.boolean(),
   }),
   readOnly: true,
   http: { method: "GET" },
@@ -52,7 +53,22 @@ export default defineAction({
         .limit(1),
       0,
     );
-    if (!latest?.batchId) return { batch: null };
+    const running = itemAt(
+      await db
+        .select({ id: schema.designAppRuns.id })
+        .from(schema.designAppRuns)
+        .where(
+          and(
+            eq(schema.designAppRuns.designId, designId),
+            eq(schema.designAppRuns.kind, "build"),
+            eq(schema.designAppRuns.outcome, "running"),
+          ),
+        )
+        .limit(1),
+      0,
+    );
+    if (!latest?.batchId)
+      return { batch: null, running: running !== undefined };
 
     const rows = await db
       .select({
@@ -97,6 +113,7 @@ export default defineAction({
             : [];
         }),
       },
+      running: running !== undefined,
     };
   },
 });
