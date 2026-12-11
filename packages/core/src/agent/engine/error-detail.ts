@@ -261,9 +261,16 @@ const PROVIDER_ATTACHMENT_REJECTION_PATTERN =
 // image they refused. Specific enough to classify without a status code.
 const PROVIDER_IMAGE_REJECTION_PATTERN =
   /\bimage exceeds \d+(?:\.\d+)?\s*mb\b|\b(?:could not|unable to) process (?:the )?(?:input )?image\b|\binvalid image\b|\bunsupported image\b|\bimage (?:is )?too (?:large|big)\b|\bprovided image is not valid\b/i;
+const PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN =
+  /\bfailed to download (?:the )?(?:file|image)\b/i;
 
 export function isInvalidAttachmentProviderMessage(message: string): boolean {
-  if (PROVIDER_IMAGE_REJECTION_PATTERN.test(message)) return true;
+  if (
+    PROVIDER_IMAGE_REJECTION_PATTERN.test(message) ||
+    PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN.test(message)
+  ) {
+    return true;
+  }
   for (const match of message.matchAll(PROVIDER_ATTACHMENT_FIELD_PATTERN)) {
     const index = match.index ?? 0;
     const start = Math.max(0, index - 100);

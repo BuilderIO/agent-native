@@ -917,7 +917,7 @@ describe("run recovery surfaces", () => {
           <RunErrorRecoveryCard
             info={{
               message:
-                "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+                "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
               errorCode: "invalid_attachment",
               recoverable: false,
             }}
@@ -929,7 +929,7 @@ describe("run recovery surfaces", () => {
       );
     });
 
-    expect(container.textContent).toContain("export a smaller PNG");
+    expect(container.textContent).toContain("publicly accessible");
     expect(container.querySelector('button[aria-label="Retry"]')).toBeNull();
     expect(onRetry).not.toHaveBeenCalled();
   });

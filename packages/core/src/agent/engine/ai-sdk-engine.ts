@@ -27,6 +27,7 @@ import {
   describeErrorWithCauses,
 } from "./error-detail.js";
 import { createFirstEventAbortController } from "./first-event-timeout.js";
+import { inlineOwnedToolResultImages } from "./inline-tool-result-images.js";
 import { limitProviderTools } from "./limit-provider-tools.js";
 import { isCustomOpenAiBaseUrl } from "./openai-compatible-endpoint.js";
 import { createOpenRouterToolFetch } from "./openrouter-tool-fetch.js";
@@ -454,10 +455,15 @@ class AISDKEngine implements AgentEngine {
       providerTools.length > 0
         ? engineToolsToAISDK(providerTools, jsonSchema, toolNameMap)
         : undefined;
-    const messages = engineMessagesToAISDK(opts.messages, {
-      toolResultImages: this.capabilities.vision,
-      toolNameMap,
-    });
+    const messages = engineMessagesToAISDK(
+      this.capabilities.vision
+        ? await inlineOwnedToolResultImages(opts.messages)
+        : opts.messages,
+      {
+        toolResultImages: this.capabilities.vision,
+        toolNameMap,
+      },
+    );
 
     const resolvedMaxOutputTokens = resolveMaxOutputTokensForEngine(
       this.name,

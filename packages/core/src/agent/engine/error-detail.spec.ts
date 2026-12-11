@@ -308,6 +308,7 @@ describe("isProviderConnectionErrorMessage", () => {
     [400, "The image size exceeds the provider's maximum allowed size."],
     [400, "Could not process image"],
     [400, "Invalid image."],
+    [400, "Failed to download file"],
   ])(
     "classifies a structured attachment rejection with status %i as non-retryable",
     (statusCode, message) => {

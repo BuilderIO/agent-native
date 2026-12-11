@@ -26,6 +26,7 @@ import {
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "./error-detail.js";
 import { createFirstEventAbortController } from "./first-event-timeout.js";
+import { inlineOwnedToolResultImages } from "./inline-tool-result-images.js";
 import { limitProviderTools } from "./limit-provider-tools.js";
 import { ANTHROPIC_API_ORIGIN } from "./openai-compatible-endpoint.js";
 import {
@@ -185,7 +186,10 @@ class AnthropicEngine implements AgentEngine {
       ],
       toolNameMap,
     );
-    const messages = engineMessagesToAnthropic(opts.messages, toolNameMap);
+    const messages = engineMessagesToAnthropic(
+      await inlineOwnedToolResultImages(opts.messages),
+      toolNameMap,
+    );
     const anthropicOpts = opts.providerOptions?.anthropic;
 
     const resolvedMaxOutputTokens = resolveMaxOutputTokensForEngine(
