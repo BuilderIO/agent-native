@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Export A2A task timeout and terminal errors from the public A2A entrypoint.
+Expose A2A task errors, task IDs, and timeout-recovery control through the public APIs.

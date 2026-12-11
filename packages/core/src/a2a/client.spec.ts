@@ -565,6 +565,105 @@ describe("A2AClient", () => {
     expect(taskReads).toBe(1);
   });
 
+  it("notifies onUpdate with the submitted task before polling", async () => {
+    const updates: Array<{ id: string; state: string }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") {
+          return new Response("not found", { status: 404 });
+        }
+        const body = JSON.parse(String(init.body));
+        if (body.method === "message/send") {
+          return workingResponse(body, "task-submitted");
+        }
+        return completedResponse(body, "done");
+      }),
+    );
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        timeoutMs: 1_000,
+        pollIntervalMs: 1,
+        onUpdate: (task) =>
+          updates.push({ id: task.id, state: task.status.state }),
+      }),
+    ).resolves.toBe("done");
+    expect(updates[0]).toEqual({ id: "task-submitted", state: "working" });
+    expect(updates.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("notifies onUpdate once for a task already terminal at submission", async () => {
+    const updates: Array<{ id: string; state: string }> = [];
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      if (init?.method !== "POST") {
+        return new Response("not found", { status: 404 });
+      }
+      return completedResponse(JSON.parse(String(init.body)), "instant");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        onUpdate: (task) =>
+          updates.push({ id: task.id, state: task.status.state }),
+      }),
+    ).resolves.toBe("instant");
+    expect(updates).toEqual([{ id: "task-ok", state: "completed" }]);
+    expect(
+      fetchMock.mock.calls.filter(
+        ([, init]) =>
+          init?.method === "POST" && /tasks\/get/.test(String(init.body)),
+      ),
+    ).toHaveLength(0);
+  });
+
+  it("notifies onUpdate with the task from the synchronous send branch", async () => {
+    const updates: Array<{ id: string; state: string }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") {
+          return new Response("not found", { status: 404 });
+        }
+        return completedResponse(JSON.parse(String(init.body)), "sync done");
+      }),
+    );
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        async: false,
+        onUpdate: (task) =>
+          updates.push({ id: task.id, state: task.status.state }),
+      }),
+    ).resolves.toBe("sync done");
+    expect(updates).toEqual([{ id: "task-ok", state: "completed" }]);
+  });
+
+  it("still notifies the submitted task id when polling times out", async () => {
+    const updates: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") {
+          return new Response("not found", { status: 404 });
+        }
+        const body = JSON.parse(String(init.body));
+        return workingResponse(body, "task-timeout-update");
+      }),
+    );
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        timeoutMs: 30,
+        pollIntervalMs: 1,
+        returnRecoverableArtifactsOnTimeout: false,
+        onUpdate: (task) => updates.push(task.id),
+      }),
+    ).rejects.toBeInstanceOf(A2ATaskTimeoutError);
+    expect(updates[0]).toBe("task-timeout-update");
+  });
+
   it("bounds a hung task-status request by the overall poll deadline", async () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn(

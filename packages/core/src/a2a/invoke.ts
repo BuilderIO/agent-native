@@ -99,6 +99,7 @@ export interface AgentInvocationResult {
   target: ResolvedAgentInvocationTarget;
   prompt: string;
   responseText: string;
+  taskId?: string;
   taskState?: "input-required";
   continuation?: AnthropicManagedAgentContinuation;
 }
@@ -136,6 +137,7 @@ export interface InvokeAgentOptions extends ResolveAgentInvocationTargetOptions 
   async?: boolean;
   timeoutMs?: number;
   pollIntervalMs?: number;
+  returnRecoverableArtifactsOnTimeout?: boolean;
   includeInvocationHint?: boolean;
   correlation?: A2ACorrelationMetadata;
   idempotencyKey?: string;
@@ -302,6 +304,7 @@ export async function invokeAgent(
           },
         ),
     });
+    const managedTaskId = options.contextId ?? randomUUID();
     const invokeHandler = async (): Promise<A2AHandlerResult> =>
       (await handler(
         {
@@ -309,7 +312,7 @@ export async function invokeAgent(
           parts: [{ type: "text", text: prompt }],
         },
         {
-          taskId: options.contextId ?? randomUUID(),
+          taskId: managedTaskId,
           contextId: options.contextId,
           writeArtifact: (name) => name,
         },
@@ -351,6 +354,7 @@ export async function invokeAgent(
       target,
       prompt,
       responseText,
+      taskId: managedTaskId,
       ...(taskState ? { taskState } : {}),
       ...(continuation ? { continuation } : {}),
     };
@@ -361,6 +365,7 @@ export async function invokeAgent(
     options.orgId,
   );
   const callAgent = options.runtime?.callAgent ?? defaultCallAgent;
+  let taskId: string | undefined;
   const responseText = await callAgent(target.url, promptToSend, {
     ...(auth
       ? { apiKey: authOptions.token }
@@ -374,6 +379,15 @@ export async function invokeAgent(
     async: options.async,
     timeoutMs: options.timeoutMs,
     pollIntervalMs: options.pollIntervalMs,
+    ...(options.returnRecoverableArtifactsOnTimeout !== undefined
+      ? {
+          returnRecoverableArtifactsOnTimeout:
+            options.returnRecoverableArtifactsOnTimeout,
+        }
+      : {}),
+    onUpdate: (task) => {
+      taskId = task.id;
+    },
     correlation: options.correlation,
     idempotencyKey: options.idempotencyKey,
     ...((options.cardUrl ?? target.cardUrl)
@@ -385,6 +399,7 @@ export async function invokeAgent(
     target,
     prompt: promptToSend,
     responseText,
+    ...(taskId ? { taskId } : {}),
   };
 }
 
