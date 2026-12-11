@@ -2549,7 +2549,10 @@ export const editorChromeBridgeScript: string = `"use strict";
     return null;
   }
   function sourceMapRequestFailure(_error) {
-    return unavailableProvenanceValue();
+    return void 0;
+  }
+  function isSourceMap(value) {
+    return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
   function sourceMapUrlForFrame(servedUrl) {
     if (!servedUrl) return null;
@@ -2569,12 +2572,14 @@ export const editorChromeBridgeScript: string = `"use strict";
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
     var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-      return response.ok ? response.json() : null;
+      if (response.status === 404) return null;
+      return response.ok ? response.json() : void 0;
     }).catch(sourceMapRequestFailure).then(function(map) {
-      if (map === null && sourceMapPromiseCache?.get(mapUrl) === request) {
+      if (map === null || isSourceMap(map)) return map;
+      if (sourceMapPromiseCache?.get(mapUrl) === request) {
         sourceMapPromiseCache.delete(mapUrl);
       }
-      return map;
+      return null;
     });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
