@@ -72,6 +72,7 @@ import { commitCanonicalDocumentBodyMutation } from "./canonical-document-body-m
 import { commentThreadDigest } from "./comment-ai.js";
 import { recordDocumentBodyIntent } from "./document-body-intents.js";
 import { lockLegacyBodyWrites } from "./document-body-revision.js";
+import { mirrorDocumentCommentsIn } from "./document-comment-mirror.js";
 import { recordDocumentHistoryTransition } from "./document-history.js";
 import { assertInteractiveHtmlBlocks } from "./interactive-html-blocks.js";
 import { liveBodyWriterGate } from "./live-body-writer.js";
@@ -419,6 +420,10 @@ async function assertSuggestionBodyTarget(
 
 const STALE_ACCEPT_MESSAGE =
   "The text around this suggestion changed, so it can't be placed on the current Page. It's still pending: reject it, or suggest the edit again.";
+const PARTIAL_UNIT_ACCEPT_MESSAGE =
+  "This suggestion is one piece of a bigger edit, so accepting it alone would land only part of that edit. It's still pending: accept the edit's pending pieces together with decide-resource-suggestion-proposal, or reject it. Its pending pieces:";
+const CLOSED_UNIT_ACCEPT_MESSAGE =
+  "Another piece of this edit was rejected or withdrawn, so accepting this one would land only part of that edit. It's still pending: reject it, or suggest the whole edit again.";
 const UNSUPPORTED_ACCEPT_MESSAGE =
   "This suggestion changes a table's rows or cells, a callout's icon, a toggle's title, a column layout, an image, or other content or formatting that suggestions do not support yet, so it cannot be accepted.";
 const INLINE_DATABASE_ACCEPT_MESSAGE =
@@ -435,26 +440,53 @@ export function suggestionStaleError(message: string) {
   return error;
 }
 
-/**
- * A page conversion can leave one piece of a review unit stale. Accepting the
- * rest would land half of a sentence, whatever the reviewer's screen last showed.
- */
-async function refuseHalfOfStaleUnit(
+async function refusePartOfUnit(
   tx: DbExec,
-  suggestion: ResourceSuggestion,
+  context: SuggestionDecisionContext,
 ) {
-  const unit = suggestion.metadata?.reviewUnit;
-  if (!suggestion.proposalId || typeof unit !== "string") return;
-  const stale = (
+  const { proposalId } = context.suggestion;
+  if (context.reopening || !proposalId) return;
+  const decided = new Set(context.proposalMemberIds ?? [context.suggestion.id]);
+  const pieces = (
     await tx.execute({
-      sql: "SELECT metadata_json FROM agent_review_suggestions WHERE proposal_id = ? AND status = 'stale'",
-      args: [suggestion.proposalId],
+      sql: "SELECT id, status, metadata_json FROM agent_review_suggestions WHERE proposal_id = ? ORDER BY created_at, id",
+      args: [proposalId],
     })
-  ).rows;
-  const isSameUnit = (row: { metadata_json?: unknown }) =>
-    (JSON.parse(String(row.metadata_json)) as { reviewUnit?: unknown } | null)
-      ?.reviewUnit === unit;
-  if (stale.some(isSameUnit)) throw suggestionStaleError(STALE_ACCEPT_MESSAGE);
+  ).rows.map((row) => ({
+    id: String(row.id),
+    status: String(row.status),
+    unit: (
+      JSON.parse(String(row.metadata_json)) as { reviewUnit?: unknown } | null
+    )?.reviewUnit,
+  }));
+  const units = new Set<unknown>(
+    pieces.flatMap(({ id, unit }) =>
+      decided.has(id) && typeof unit === "string" ? [unit] : [],
+    ),
+  );
+  const unitPieces = pieces.filter(({ unit }) => units.has(unit));
+  const left = unitPieces.filter(
+    ({ id, status }) => !decided.has(id) && status !== "accepted",
+  );
+  if (left.some(({ status }) => status === "stale"))
+    fail(STALE_ACCEPT_MESSAGE, {
+      statusCode: 409,
+      errorCode: "suggestion_stale",
+    });
+  if (left.some(({ status }) => status !== "pending"))
+    fail(CLOSED_UNIT_ACCEPT_MESSAGE, {
+      statusCode: 409,
+      errorCode: "suggestion_partial_unit",
+    });
+  if (left.length) {
+    const pending = unitPieces
+      .filter(({ status }) => status === "pending")
+      .map(({ id }) => id);
+    fail(`${PARTIAL_UNIT_ACCEPT_MESSAGE} ${pending.join(", ")}.`, {
+      statusCode: 409,
+      errorCode: "suggestion_partial_unit",
+    });
+  }
 }
 
 function failBeforeStateConflict(): never {
@@ -577,6 +609,7 @@ export async function reanchorSourceComment(
       String(root.id),
     ],
   });
+  await mirrorDocumentCommentsIn(tx, documentId, [String(root.id)]);
 }
 
 function failLiveCopyRefusal(
@@ -1208,6 +1241,13 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       lockState,
       context.ctx as ActionRunContext | undefined,
     );
+    const runWholeUnits: typeof run = async (coordination, options) => {
+      await refusePartOfUnit(
+        (options?.transaction ?? getDbExec()) as DbExec,
+        context,
+      );
+      return run(coordination, options);
+    };
     // A Page can change writers between reading the gate and writing; the
     // writer then refuses, and the gate is read again to choose the writer.
     for (let attempt = 1; ; attempt += 1) {
@@ -1216,11 +1256,11 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         return page
           ? await acceptOnLiveCopy(
               context,
-              run,
+              runWholeUnits,
               page,
               acceptedSuggestionRequestSource(context.ctx?.requestSource),
             )
-          : await acceptOnLegacyWriter(context, run);
+          : await acceptOnLegacyWriter(context, runWholeUnits);
       } catch (error) {
         const refusal = writerRefusal(context.resourceId, error);
         if (refusal === undefined) throw error;
@@ -1260,11 +1300,6 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
     });
   },
   async apply(context) {
-    if (!context.reopening)
-      await refuseHalfOfStaleUnit(
-        context.transaction as DbExec,
-        context.suggestion,
-      );
     if (isLiveCopyDecision(context.coordination))
       return applyOnLiveCopy(context, context.coordination);
     const operations = validateOperations(context.operations);

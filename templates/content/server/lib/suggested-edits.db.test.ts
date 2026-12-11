@@ -564,6 +564,127 @@ describe("Content suggested edits Blocks transaction", () => {
     });
   });
 
+  it("accepts a unit's pieces only together, and none beside a rejected piece", async () => {
+    sequence += 1;
+    const documentId = `suggestion-partial-unit-page-${sequence}`;
+    const before = canonicalizeNfm(
+      "Teh team will recieve the files.\n\nBrign the draft on Thursday.",
+    );
+    const after = canonicalizeNfm(
+      "The team will receive the files.\n\nBring the draft on Friday.",
+    );
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documents).values({
+      id: documentId,
+      title: "Partial unit page",
+      content: before,
+      ownerEmail,
+      createdAt: now,
+      updatedAt: now,
+    });
+    const ctx = { caller: "cli" as const, userEmail: ownerEmail };
+    const create =
+      await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal");
+    const decideGroup =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
+    const decideOne =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion");
+    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      const document = await getDocumentAction.run({ id: documentId }, ctx);
+      const operations = markdownSuggestionOperations(before, after);
+      expect(operations).toHaveLength(4);
+      const created = await create.default.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind: adapter.kind,
+          baseRevision: document.revision,
+          summary: "Four pieces, two units",
+          idempotencyKey: `content-partial-unit-${documentId}`,
+          suggestions: operations.map((part, index) => ({
+            summary: `Piece ${index + 1}`,
+            operations: [part],
+            metadata: { reviewUnit: index < 2 ? "key:0" : "key:1" },
+          })),
+        },
+        ctx,
+      );
+      const [teh = null, recieve = null, brign = null, thursday = null] =
+        created.suggestions;
+      if (!teh || !recieve || !brign || !thursday)
+        throw new Error("Four pieces");
+      const onThePage = async () =>
+        (await getDocumentAction.run({ id: documentId }, ctx)).content;
+      const decidePiece = (
+        suggestion: (typeof created.suggestions)[number],
+        decision: "accepted" | "rejected",
+        key: string,
+      ) =>
+        decideOne.default.run(
+          {
+            id: suggestion.id,
+            decision,
+            idempotencyKey: `${key}-${documentId}`,
+            observedBase: suggestion.baseRevision,
+            observedRevision: suggestion.revision,
+          },
+          ctx,
+        );
+      const decideMembers = (
+        members: (typeof created.suggestions)[number][],
+        key: string,
+      ) =>
+        decideGroup.default.run(
+          {
+            proposalId: created.proposal.id,
+            decision: "accepted",
+            idempotencyKey: `${key}-${documentId}`,
+            members: members.map((suggestion) => ({
+              id: suggestion.id,
+              observedRevision: suggestion.revision,
+              observedBase: suggestion.baseRevision,
+            })),
+          },
+          ctx,
+        );
+
+      await expect(
+        decidePiece(teh, "accepted", "accept-piece"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+        message: expect.stringContaining(`${teh.id}, ${recieve.id}.`),
+      });
+      await expect(
+        decideMembers([teh, brign], "accept-across-units"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+      });
+      expect(await onThePage()).toBe(before);
+
+      const whole = await decideMembers([teh, recieve], "accept-unit");
+      expect(whole.suggestions.map(({ status }) => status)).toEqual([
+        "accepted",
+        "accepted",
+      ]);
+      const rejected = await decidePiece(brign, "rejected", "reject-piece");
+      expect(rejected.suggestion.status).toBe("rejected");
+      await expect(
+        decidePiece(thursday, "accepted", "accept-rest"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+        message: expect.stringContaining("rejected or withdrawn"),
+      });
+      expect(await onThePage()).toBe(
+        canonicalizeNfm(
+          "The team will receive the files.\n\nBrign the draft on Thursday.",
+        ),
+      );
+    });
+  });
+
   it("accepts a 50-edit proposal as one Page version with every edit placed", async () => {
     sequence += 1;
     const documentId = `suggestion-large-proposal-page-${sequence}`;

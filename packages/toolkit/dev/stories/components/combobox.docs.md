@@ -10,19 +10,23 @@ import {
   ComboboxEmpty,
 } from "@agent-native/toolkit/ui/base-ui/combobox";
 
-<Combobox aria-label="City" items={["London", "Tokyo", "Toronto"]}>
-  <ComboboxInput />
-  <ComboboxPopup>
-    <ComboboxList>
-      {(city) => (
-        <ComboboxItem key={city} value={city}>
-          {city}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-    <ComboboxEmpty>No matching cities.</ComboboxEmpty>
-  </ComboboxPopup>
-</Combobox>;
+export function Example() {
+  return (
+    <Combobox aria-label="City" items={["London", "Tokyo", "Toronto"]}>
+      <ComboboxInput />
+      <ComboboxPopup>
+        <ComboboxList>
+          {(city) => (
+            <ComboboxItem key={city} value={city}>
+              {city}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+        <ComboboxEmpty>No matching cities.</ComboboxEmpty>
+      </ComboboxPopup>
+    </Combobox>
+  );
+}
 ```
 
 ## Choosing a list

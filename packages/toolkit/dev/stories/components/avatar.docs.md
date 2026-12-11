@@ -9,13 +9,17 @@ import {
   AvatarFallback,
 } from "@agent-native/toolkit/ui/base-ui/avatar";
 
-<span>
-  <Avatar aria-hidden="true">
-    <AvatarImage src="/people/ada.webp" alt="" />
-    <AvatarFallback>AL</AvatarFallback>
-  </Avatar>
-  Ada Lovelace
-</span>;
+export function Example() {
+  return (
+    <span>
+      <Avatar aria-hidden="true">
+        <AvatarImage src="/people/ada.webp" alt="" />
+        <AvatarFallback>AL</AvatarFallback>
+      </Avatar>
+      Ada Lovelace
+    </span>
+  );
+}
 ```
 
 [Base UI · Avatar](https://base-ui.com/react/components/avatar)

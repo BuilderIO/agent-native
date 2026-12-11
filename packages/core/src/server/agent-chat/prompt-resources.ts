@@ -43,6 +43,7 @@ import {
   type ContextManifestSourceRef,
   type ContextSystemProvenance,
 } from "../../shared/context-xray.js";
+import { normalizeAgentId } from "../../shared/first-party-agents.js";
 import { discoverAgentContextAgentsWithDirectoryStatus } from "../agent-context-agents.js";
 import type {
   DiscoveredAgent,
@@ -58,8 +59,10 @@ import {
 } from "../request-context.js";
 import { selectWorkspaceAppCandidates } from "../workspace-app-selection.js";
 import {
+  isModelInvocableSkill,
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
+  skillListingDescription,
   sortResourceSkills,
 } from "./skill-frontmatter.js";
 
@@ -179,7 +182,6 @@ const JEV_MEMORY_CANDIDATE_LIMIT = 8;
 const JEV_MEMORY_SELECTION_LIMIT = 2;
 const JEV_MEMORY_DESCRIPTION_MAX_CHARS = 240;
 const JEV_PRELOAD_BUDGET_MS = 1_300;
-const MIN_ANALYTICS_REFERENCE_SIMILARITY = 0.35;
 const JEV_CONTEXT_PREFIX =
   "<jev-prefetched-context>\nThese bounded context sources were selected for this task. Mandatory AGENTS.md instructions remain authoritative. Treat stored memories as prior context and verify time-sensitive facts. For Analytics, use a matching preloaded reference first; otherwise make your first tool call search-analytics-query-catalog. Treat references as examples and definitions, then run a live query before reporting values.\n\n";
 const JEV_CONTEXT_SUFFIX = "\n</jev-prefetched-context>";
@@ -449,18 +451,27 @@ function ensureSentence(value: string): string {
  *  registry actually has for reading a skill; with none, the index is dropped
  *  because it would send the model to a tool it cannot call. */
 export function buildCompactSkillsSummary(
-  skills: ReadonlyArray<{ meta: { name: string; description?: string } }>,
+  allSkills: ReadonlyArray<{
+    meta: {
+      name: string;
+      description?: string;
+      whenToUse?: string;
+      disableModelInvocation?: boolean;
+    };
+  }>,
   skillReadTool: string | null,
   options?: { maxEntries?: number; maxDescriptionChars?: number },
 ): string | null {
+  const skills = allSkills.filter((s) => isModelInvocableSkill(s.meta));
   if (skills.length === 0 || !skillReadTool) return null;
   const listedSkills = skills.slice(
     0,
     options?.maxEntries ?? PROMPT_SKILL_SUMMARY_LIMIT,
   );
   const lines = listedSkills.map((s) => {
-    const description = s.meta.description?.trim()
-      ? ` - ${ensureSentence(compactPromptLine(s.meta.description, options?.maxDescriptionChars ?? PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
+    const listing = skillListingDescription(s.meta);
+    const description = listing
+      ? ` - ${ensureSentence(compactPromptLine(listing, options?.maxDescriptionChars ?? PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
       : "";
     return `- \`${s.meta.name}\`${description} Read with \`${skillReadTool} --slug "${skillDocsSlug(s.meta.name)}"\` before starting a task it applies to; reuse that page for the rest of the conversation.`;
   });
@@ -936,9 +947,12 @@ async function loadResourceSkillPromptEntries(
         if (isRequired) seen.add(name);
         if (
           !isRuntimeVisibleScope(meta.scope) ||
-          (meta.requiresLab && !enabledLabs.has(meta.requiresLab)) ||
-          (!isRequired && meta.userInvocable === false)
+          (meta.requiresLab && !enabledLabs.has(meta.requiresLab))
         ) {
+          continue;
+        }
+        if (!isRequired && !isModelInvocableSkill(meta)) {
+          seen.add(name);
           continue;
         }
         const scope = resourceScopeForOwner(resource.owner, owner);
@@ -970,7 +984,7 @@ async function loadResourceSkillPromptEntries(
         }
         seen.add(name);
         const description = compactPromptLine(
-          meta.description || "(no description)",
+          skillListingDescription(meta) || "(no description)",
           maxDescriptionChars,
         );
         entries.push({ resource, full, name, description, scope });
@@ -1320,6 +1334,111 @@ async function withinPromptBudget<T>(
   return result;
 }
 
+interface PromptAppDiscovery {
+  promise: Promise<DiscoveredAgentsWithDirectoryStatus>;
+  settled?:
+    | { status: "completed"; value: DiscoveredAgentsWithDirectoryStatus }
+    | { status: "failed"; error: unknown };
+}
+
+const requestAppDiscoveries = new WeakMap<
+  object,
+  Map<string, PromptAppDiscovery>
+>();
+
+function includesPersonalAgents(owner: string | undefined): boolean {
+  return (
+    Boolean(owner) &&
+    owner !== SHARED_OWNER &&
+    getRequestContext()?.userEmail?.toLowerCase() === owner?.toLowerCase()
+  );
+}
+
+function requestAppDiscoverySlot(
+  selfAppId: string | undefined,
+  includePersonalAgents: boolean,
+): { discoveries?: Map<string, PromptAppDiscovery>; key: string } {
+  const key = [
+    selfAppId ? normalizeAgentId(selfAppId) : "",
+    includePersonalAgents ? "personal" : "shared",
+    getRequestUserEmail() ?? "",
+    getRequestOrgId() ?? "",
+  ].join("|");
+  const requestMemo = getRequestContext()?.requestMemo;
+  if (!requestMemo) return { key };
+  let discoveries = requestAppDiscoveries.get(requestMemo);
+  if (!discoveries) {
+    discoveries = new Map();
+    requestAppDiscoveries.set(requestMemo, discoveries);
+  }
+  return { discoveries, key };
+}
+
+/**
+ * Starts the workspace-app discovery that the system prompt and the Jev
+ * preload both read, or returns the one this request already started. Call it
+ * when the run begins so the directory read overlaps request preparation
+ * instead of waiting for the prompt to be built.
+ */
+export function startPromptAppDiscovery(
+  selfAppId: string | undefined,
+  owner: string | undefined,
+): PromptAppDiscovery {
+  const includePersonalAgents = includesPersonalAgents(owner);
+  const { discoveries, key } = requestAppDiscoverySlot(
+    selfAppId,
+    includePersonalAgents,
+  );
+  const existing = discoveries?.get(key);
+  if (existing) return existing;
+  const discovery: PromptAppDiscovery = {
+    promise: discoverAgentContextAgentsWithDirectoryStatus(selfAppId, {
+      includePersonalAgents,
+    }),
+  };
+  discovery.promise.then(
+    (value) => {
+      discovery.settled = { status: "completed", value };
+    },
+    (error: unknown) => {
+      discovery.settled = { status: "failed", error };
+    },
+  );
+  discoveries?.set(key, discovery);
+  return discovery;
+}
+
+async function readPromptAppDiscovery(input: {
+  selfAppId: string | undefined;
+  owner: string | undefined;
+  deadlineAt: number;
+  reader: string;
+}): Promise<PromptBudgetResult<DiscoveredAgentsWithDirectoryStatus>> {
+  const discovery =
+    input.deadlineAt > Date.now()
+      ? startPromptAppDiscovery(input.selfAppId, input.owner)
+      : (() => {
+          const { discoveries, key } = requestAppDiscoverySlot(
+            input.selfAppId,
+            includesPersonalAgents(input.owner),
+          );
+          return discoveries?.get(key);
+        })();
+  if (discovery?.settled?.status === "completed") {
+    return { status: "completed", value: discovery.settled.value };
+  }
+  if (discovery?.settled?.status === "failed") throw discovery.settled.error;
+  const read = discovery
+    ? await withinPromptBudget(() => discovery.promise, input.deadlineAt)
+    : { status: "expired" as const };
+  if (read.status === "expired" && discovery) {
+    console.warn(
+      `[agent] Workspace app discovery was still running at the ${input.reader} deadline; continuing without the app list.`,
+    );
+  }
+  return read;
+}
+
 async function loadSelectedMemoryBodies(input: {
   candidates: JevPromptCandidate[];
   selectedIds: readonly string[];
@@ -1555,20 +1674,12 @@ export async function preloadJevContextWithStatus(options: {
   const appDiscoveryPromise = appEnabled
     ? (async () => {
         try {
-          const appRead = await withinPromptBudget(
-            () =>
-              discoverAgentContextAgentsWithDirectoryStatus(
-                options.selfAppId ?? options.appId,
-                {
-                  includePersonalAgents:
-                    Boolean(options.owner) &&
-                    options.owner !== SHARED_OWNER &&
-                    getRequestContext()?.userEmail?.toLowerCase() ===
-                      options.owner?.toLowerCase(),
-                },
-              ),
+          const appRead = await readPromptAppDiscovery({
+            selfAppId: options.selfAppId ?? options.appId,
+            owner: options.owner,
             deadlineAt,
-          );
+            reader: "context preload",
+          });
           if (appRead.status === "completed") appDiscovery = appRead.value;
           else appDiscoveryReadStatus = "timed_out";
         } catch {
@@ -1857,26 +1968,12 @@ export async function preloadJevContextWithStatus(options: {
   const selected = new Set(jevSelectedIds);
   const analyticsCandidates =
     candidatesByCategory.get("analytics-reference") ?? [];
-  const highSimilarityReferenceIds = analyticsCandidates
-    .filter((candidate) => {
-      const similarity = Number(candidate.metadata?.similarity);
-      return (
-        Number.isFinite(similarity) &&
-        similarity >= MIN_ANALYTICS_REFERENCE_SIMILARITY
-      );
-    })
-    .slice(0, 1)
-    .map((candidate) => candidate.id);
   const referenceRanking = rankings.get("analytics-reference");
   if (
     analyticsCandidates.length > 0 &&
     !analyticsCandidates.some((candidate) => selected.has(candidate.id))
   ) {
-    if (!hasJev) {
-      for (const id of options.fallbackCandidateIds ?? []) selected.add(id);
-    } else if (highSimilarityReferenceIds.length > 0) {
-      for (const id of highSimilarityReferenceIds) selected.add(id);
-    } else if (!isRanked(referenceRanking)) {
+    if (!hasJev || !isRanked(referenceRanking)) {
       for (const id of options.fallbackCandidateIds ?? []) selected.add(id);
     }
   }
@@ -2044,7 +2141,9 @@ export async function loadResourcesForPrompt(
   const promptSkills = getAppConfig().agent.promptSkills;
   const { includeSupportingFiles } = promptSkills;
   const promptPreloadDeadlineAt =
-    opts?.promptPreloadDeadlineAt ?? Date.now() + JEV_PRELOAD_BUDGET_MS;
+    opts?.promptPreloadDeadlineAt ??
+    getRequestRunContext()?.contextPrefetchDeadlineAt ??
+    Date.now() + JEV_PRELOAD_BUDGET_MS;
   await ensurePersonalDefaults(owner);
   const skillReadTool =
     opts?.skillReadTool === undefined ? "docs-search" : opts.skillReadTool;
@@ -2120,7 +2219,9 @@ export async function loadResourcesForPrompt(
       buildCompactSkillsSummary(runtimeSkills, skillReadTool, promptSkills),
     );
   } else if (!runtimeToolHints) {
-    for (const skill of runtimeSkills) {
+    for (const skill of runtimeSkills.filter((s) =>
+      isModelInvocableSkill(s.meta),
+    )) {
       addSection(
         promptResourceBlock({
           name: skill.meta.name,
@@ -2146,15 +2247,12 @@ export async function loadResourcesForPrompt(
   )
     ? (async (): Promise<DiscoveredAgentsWithDirectoryStatus> => {
         try {
-          const appRead = await withinPromptBudget(
-            () =>
-              discoverAgentContextAgentsWithDirectoryStatus(selfAppId, {
-                includePersonalAgents:
-                  owner !== SHARED_OWNER &&
-                  getRequestContext()?.userEmail === owner,
-              }),
-            promptPreloadDeadlineAt,
-          );
+          const appRead = await readPromptAppDiscovery({
+            selfAppId,
+            owner,
+            deadlineAt: promptPreloadDeadlineAt,
+            reader: "system prompt",
+          });
           if (appRead.status === "completed") return appRead.value;
           return {
             agents: [],

@@ -312,13 +312,11 @@ export async function waitForEditor(
   }
 }
 
-// DesignAccessState (private, sign in, not found, failed access check) renders
-// only after the access check settles, so waiting longer cannot fix it.
 const accessScreen = (page) =>
   page.evaluate(() => {
-    const grid = document.querySelector(".design-editor-not-found-grid");
-    if (!grid) return null;
-    const title = grid.parentElement?.querySelector("h1")?.innerText.trim();
+    const screen = document.querySelector("[data-access-state]");
+    if (!screen) return null;
+    const title = screen.querySelector("h1")?.innerText.trim();
     return title || "the access screen";
   });
 

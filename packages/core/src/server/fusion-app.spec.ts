@@ -69,43 +69,42 @@ describe("Fusion Builder authorization", () => {
     });
   });
 
-  it("sends the AN user id, and refuses a non-OAuth credential, for service-account calls", async () => {
+  // oracle-change: Studio calls use the owner's own key, not the removed service account
+  it("sends the AN user id with the owner's Studio key", async () => {
     resolveBuilderRequestAuthorizationMock.mockResolvedValue({
-      token: "<OAUTH_TOKEN_EXAMPLE>",
-      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
-      source: "oauth",
-      oauthScope: "user",
+      token: "studio-key",
+      authorization: "Bearer studio-key",
+      source: "legacy",
+      legacyPublicKey: "space-1",
     });
     const fetchMock = vi.mocked(fetch);
     fetchMock.mockResolvedValue(
       new Response(JSON.stringify({}), { status: 200 }),
     );
 
-    await runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
-      pushFusionBranch({ projectId: "project-1", branchName: "main" }),
+    await runWithRequestContext(
+      {
+        anStudio: {
+          owner: { email: "owner@example.com", orgId: "org1" },
+          anUserId: "an_user_1",
+          key: {
+            privateKey: "studio-key",
+            spaceId: "space-1",
+            builderUserId: "builder-user-1",
+          },
+        },
+      },
+      () => pushFusionBranch({ projectId: "project-1", branchName: "main" }),
     );
     expect(fetchMock).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({
         headers: expect.objectContaining({
-          Authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+          Authorization: "Bearer studio-key",
           "x-agent-native-user-id": "an_user_1",
         }),
       }),
     );
-
-    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
-      token: "k",
-      authorization: "Bearer k",
-      source: "legacy",
-      legacyPublicKey: "pk",
-    });
-    await expect(
-      runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
-        pushFusionBranch({ projectId: "project-1", branchName: "main" }),
-      ),
-    ).rejects.toThrow("service account");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("uses the project read scope for deploy listing", async () => {

@@ -1669,6 +1669,14 @@ const comments = {
   suggestionFormat: "Mettre en forme «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
   suggestionRemoveFormat:
     "Supprimer la mise en forme de «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionAddLineBreak:
+    "Ajouter un saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveLineBreak:
+    "Supprimer le saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionAddParagraphBreak:
+    "Ajouter un saut de paragraphe après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveParagraphBreak:
+    "Supprimer le saut de paragraphe après «\u00a0{{text}}\u00a0»",
   suggestionDetails: "Détails de la suggestion",
   proposalEditCount_one: "{{count}} modification",
   proposalEditCount_many: "{{count}} modifications",
@@ -2346,6 +2354,7 @@ const overrides = {
     t3NewThread: "Nouveau fil",
     t3PickedThread: "Fil choisi",
     t3LastAnsweredHere: "A répondu en dernier sur cette page",
+    t3AnsweringThisDiscussion: "Répond dans cette discussion",
     t3OtherThreads: "Fils récents",
     t3NoThreads: "Aucun fil ne correspond.",
     t3ThreadsLoadFailed: "Impossible de joindre T3 Code pour lister les fils.",

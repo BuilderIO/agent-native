@@ -40,7 +40,7 @@ const DEPENDS_ON_CONTENT = [
 ];
 const UNRELATED = [
   "describe-models",
-  "get-design-access-status",
+  "get-resource-access-status",
   "get-lab-states",
   "get-feature-flags",
   "get-agentkit-capabilities",
@@ -169,7 +169,7 @@ describe("design sync invalidation", () => {
       ]),
     ).toBe(true);
     expect(
-      shouldInvalidateDesignQueryForSync(query("get-design-access-status"), [
+      shouldInvalidateDesignQueryForSync(query("get-resource-access-status"), [
         componentCreate,
       ]),
     ).toBe(false);

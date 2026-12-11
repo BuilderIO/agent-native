@@ -163,10 +163,6 @@
     font-weight: var(--font-weight-strong);
     background: var(--brand-a3);
   }
-  .design-file-panel-page[aria-current]:not([aria-current="false"])
-    .design-file-panel-page-icon {
-    color: var(--fg-brand);
-  }
   .design-file-panel-page-icon {
     flex: none;
     display: grid;
@@ -180,8 +176,10 @@
     white-space: nowrap;
   }
   .design-file-panel-page-rename {
+    --_padding: var(--space-1);
     flex: 1;
     min-inline-size: 0;
+    margin-inline-start: calc(var(--_padding) * -1);
   }
   .design-file-panel-page-icon svg {
     width: var(--control-icon-size-3);

@@ -189,8 +189,13 @@ import { finalizeClaimedAgentChatProcessRunFailure } from "../server/agent-chat/
 import {
   COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS,
   preloadJevContextWithStatus,
+  startPromptAppDiscovery,
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
+import {
+  applySkillArguments,
+  skillInvocationArguments,
+} from "../server/agent-chat/skill-arguments.js";
 import {
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
@@ -225,12 +230,14 @@ import {
   getRequestRunContext,
   ensureRequestRunContext,
   getRequestContext,
+  getRequestLocale,
   getRequestAuthCapability,
   getRequestOrgId,
   getRequestUserEmail,
   runWithRequestContext,
   type RequestRunContext,
 } from "../server/request-context.js";
+import { createRequestMemo } from "../server/request-memo.js";
 import { secretKeyNames } from "../server/secret-key-aliases.js";
 import { fireInternalDispatch } from "../server/self-dispatch.js";
 import { reportUnusableToolSchema } from "../server/unusable-tool-schema.js";
@@ -510,8 +517,10 @@ import {
   updateRunStatusIfRunning,
   updateRunTerminalStateIfRunning,
   setRunError,
+  setRunModel,
   setRunTerminalReason,
   claimBackgroundRun,
+  publishPreparedBackgroundRun,
   readBackgroundRunClaim,
   recordRunDiagnostic,
   countRunsForTurn,
@@ -526,6 +535,11 @@ import {
   claimSetupResume,
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
+import {
+  mergeSkillRunSettings,
+  resolveSkillModelForEngine,
+  withoutSkillDisallowedActions,
+} from "./skill-run-settings.js";
 import { getStrictToolInputValidator } from "./strict-tool-input.js";
 import { normalizeSubmissionDeadlineMetadata } from "./submission-deadline.js";
 import {
@@ -587,6 +601,7 @@ import {
   AgentChatRequest,
   AgentChatEvent,
   AgentFileMutationProof,
+  type AgentChatRunModelEvent,
   AgentChatReference,
   AgentChatStructuredContentPart,
   AgentChatStructuredMessage,
@@ -2344,6 +2359,8 @@ export interface ProductionAgentOptions {
     | { name: string; config: Record<string, unknown> };
   model?: string;
   appId?: string;
+  /** Whether the prompt lists reachable workspace apps; discovery then starts with the run. */
+  workspaceAppDiscovery?: boolean;
   hostedHarnessConfig?: AgentNativeHarnessSetting;
   reasoningEffort?: ReasoningEffort;
   providerOptions?: EngineMessage extends never ? never : any;
@@ -2640,6 +2657,7 @@ export function resolveSourceSweepToolCallThreshold(): number {
 }
 const EXPANDED_TOOL_SCHEMA_WARN_BYTES = 32_000;
 const MAX_TOOL_SEARCH_OVERFLOW_NAMES_SHOWN = 5;
+const MAX_DEFERRED_PROVIDER_TOOLS = 10_000;
 const PROVIDER_CORE_TOOL_NAMES = [
   TOOL_SEARCH_ACTION_NAME,
   FOLLOW_UP_SUGGESTIONS_TOOL_NAME,
@@ -4519,9 +4537,26 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
     : text;
 }
 
+async function resolveAppliedSkillContents(
+  references: AgentChatReference[],
+): Promise<Map<AgentChatReference, string | null>> {
+  const skillRefs = references.filter((r) => r.type === "skill");
+  return new Map(
+    await Promise.all(
+      skillRefs.map(
+        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+      ),
+    ),
+  );
+}
+
 async function enrichMessage(
   message: string,
   references: AgentChatReference[],
+  options: {
+    skillContents?: Map<AgentChatReference, string | null>;
+    skillArguments?: string;
+  } = {},
 ): Promise<string> {
   if (references.length === 0) return message;
 
@@ -4546,7 +4581,19 @@ async function enrichMessage(
   if (skillRefs.length > 0) {
     const skillLines = await Promise.all(
       skillRefs.map(async (r) => {
-        const content = await resolveSkillReferenceContent(r);
+        const resolved = options.skillContents?.has(r)
+          ? options.skillContents.get(r)
+          : await resolveSkillReferenceContent(r);
+        const content = resolved
+          ? applySkillArguments(
+              resolved,
+              skillInvocationArguments(
+                options.skillArguments ?? message,
+                r.name,
+              ),
+              parseSkillFrontmatter(resolved).arguments,
+            )
+          : resolved;
         if (content?.trim()) {
           return `- ${r.name} (${r.path})\n\n<applied-skill name="${escapeReferenceAttribute(r.name)}" path="${escapeReferenceAttribute(r.path)}" source="${escapeReferenceAttribute(r.source)}">\n${capInlineSkillReferenceContent(content)}\n</applied-skill>`;
         }
@@ -5336,6 +5383,7 @@ async function applyObservationalMemoryToContext(
 type CachedReadOnlyToolResult = {
   content: string;
   images?: EngineToolResultPart["images"];
+  toolReferences?: string[];
 };
 
 /**
@@ -5526,6 +5574,9 @@ function seedReadOnlyToolResultsFromHistory(
     cache.set(call.key, {
       content: part.content,
       ...(part.images?.length ? { images: part.images } : {}),
+      ...(part.toolReferences?.length
+        ? { toolReferences: part.toolReferences }
+        : {}),
     });
   }
 
@@ -7080,6 +7131,28 @@ function sourceSweepDelegationGuardMessage(action: string): string {
   );
 }
 
+function withoutToolReferences(
+  messages: EngineMessage[],
+  keep: (toolName: string) => boolean = () => false,
+): EngineMessage[] {
+  const dangling = (part: EngineContentPart) =>
+    part.type === "tool-result" &&
+    part.toolReferences?.some((name) => !keep(name));
+  return messages.map((message) =>
+    message.content.some(dangling)
+      ? {
+          ...message,
+          content: message.content.map((part) => {
+            if (part.type !== "tool-result" || !dangling(part)) return part;
+            const { toolReferences = [], ...rest } = part;
+            const kept = toolReferences.filter(keep);
+            return kept.length > 0 ? { ...rest, toolReferences: kept } : rest;
+          }),
+        }
+      : message,
+  );
+}
+
 function restrictAgentTeamsAfterSourceSweep(tools: EngineTool[]): EngineTool[] {
   return tools.map((tool) => {
     if (tool.name !== "agent-teams") return tool;
@@ -8090,6 +8163,12 @@ async function runAgentLoopInternal(opts: {
   const noteToolNeeded = (name: string) => {
     if (loadedToolNames.delete(name)) loadedToolNames.add(name);
   };
+  let providerToolCatalog: EngineTool[] | undefined;
+  let providerToolsByName = new Map<string, EngineTool>();
+  const setProviderToolCatalog = (catalog: EngineTool[]) => {
+    providerToolCatalog = catalog;
+    providerToolsByName = new Map(catalog.map((tool) => [tool.name, tool]));
+  };
   // `names` lead with what the model needs most. Below MAX_PROVIDER_TOOLS they
   // append in registry order, so the tools prefix of the prompt cache survives.
   // Past it the request keeps, in this order: tool-search and the follow-up
@@ -8099,23 +8178,46 @@ async function runAgentLoopInternal(opts: {
   // that still does not fit is returned as overflow and never becomes active,
   // so `activeTools` is exactly what the engine sends and nothing it dropped is
   // reported as loaded.
+  const deferredLoadedNames = new Set<string>();
   const expandActiveTools = (
     names: string[],
     pinned: ReadonlySet<string> = new Set(),
+    promote = false,
   ): { added: string[]; overflow: string[] } => {
     const requested = new Set(names);
     for (const name of requested) noteToolNeeded(name);
-    const wanted = [...requested].flatMap((name) => {
-      const tool = availableToolMap.get(name);
-      return tool &&
-        !activeToolNames.has(name) &&
-        !isUnavailableActionEntry(actions[name])
-        ? [tool]
-        : [];
-    });
     const added: string[] = [];
     const overflow: string[] = [];
-    if (wanted.length > 0) {
+    const deferLoads = providerToolCatalog !== undefined && !promote;
+    const loadedNames = deferLoads
+      ? activeToolNames
+      : providerToolCatalog
+        ? new Set(activeTools.map((tool) => tool.name))
+        : activeToolNames;
+    const wanted = [...requested].flatMap((name) => {
+      const tool = availableToolMap.get(name);
+      if (
+        !tool ||
+        loadedNames.has(name) ||
+        isUnavailableActionEntry(actions[name])
+      ) {
+        return [];
+      }
+      if (providerToolCatalog && !providerToolsByName.has(name)) {
+        overflow.push(name);
+        return [];
+      }
+      return [tool];
+    });
+    if (deferLoads) {
+      for (const tool of wanted) {
+        activeToolNames.add(tool.name);
+        deferredLoadedNames.add(tool.name);
+        loadedToolNames.add(tool.name);
+        added.push(tool.name);
+        expandedToolSchemaBytes += JSON.stringify(tool).length;
+      }
+    } else if (wanted.length > 0) {
       if (activeTools.length + wanted.length <= MAX_PROVIDER_TOOLS) {
         const wantedNames = new Set(wanted.map((tool) => tool.name));
         activeTools = [
@@ -8143,6 +8245,7 @@ async function runAgentLoopInternal(opts: {
       }
       activeToolNames.clear();
       for (const tool of activeTools) activeToolNames.add(tool.name);
+      for (const name of deferredLoadedNames) activeToolNames.add(name);
       for (const name of loadedToolNames) {
         if (!activeToolNames.has(name)) loadedToolNames.delete(name);
       }
@@ -8186,6 +8289,23 @@ async function runAgentLoopInternal(opts: {
         ". Load the ones you still need with tool-search `names`.",
       ),
     );
+  }
+  const buildProviderToolCatalog = (candidates: readonly EngineTool[]) => {
+    const eagerNames = new Set(activeTools.map((tool) => tool.name));
+    return [
+      ...activeTools,
+      ...candidates
+        .filter(
+          (tool) =>
+            !eagerNames.has(tool.name) &&
+            !isUnavailableActionEntry(actions[tool.name]),
+        )
+        .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
+        .map((tool) => ({ ...tool, deferLoading: true })),
+    ];
+  };
+  if (engine.name === "anthropic" && engine.supportedModels.includes(model)) {
+    setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
   // Each run resolves the caller's current tools, so a tool the conversation
   // already used or loaded can be gone now. Calls to it are told so rather
@@ -8917,12 +9037,22 @@ async function runAgentLoopInternal(opts: {
             providerOptions.anthropic;
           providerOptions = { ...providerOptions, anthropic };
         }
-        const engineMessages = isAgentModelVisionCapable(
+        const visionMessages = isAgentModelVisionCapable(
           model,
           engine.capabilities.vision === true,
         )
           ? contextMessages
           : replaceImagesForModelWithoutVision(contextMessages, model);
+        const engineMessages =
+          loopBreakerCloseout || completingFollowUpSuggestions
+            ? withoutToolReferences(visionMessages)
+            : providerToolCatalog
+              ? withoutToolReferences(
+                  visionMessages,
+                  (name) =>
+                    providerToolsByName.get(name)?.deferLoading === true,
+                )
+              : visionMessages;
         const reasoningEffort = completingFollowUpSuggestions
           ? ("none" as const)
           : effectiveReasoningEffort;
@@ -8937,8 +9067,10 @@ async function runAgentLoopInternal(opts: {
             : completingFollowUpSuggestions
               ? [followUpSuggestionsTool]
               : sourceSweepDelegationGuardActive
-                ? restrictAgentTeamsAfterSourceSweep(activeTools)
-                : activeTools,
+                ? restrictAgentTeamsAfterSourceSweep(
+                    providerToolCatalog ?? activeTools,
+                  )
+                : (providerToolCatalog ?? activeTools),
           abortSignal: signal,
           maxOutputTokens: resolveMaxOutputTokensForEngine(
             engine.name,
@@ -9872,7 +10004,16 @@ async function runAgentLoopInternal(opts: {
             : Math.max(0, Math.min(3, Math.trunc(guard.maxRetries ?? 1)));
         if (finalGuardRetries < maxGuardRetries) {
           if (typeof guard !== "string" && guard.expandToolSurface) {
-            expandActiveTools([...activeToolNames, ...availableToolMap.keys()]);
+            expandActiveTools(
+              [...activeToolNames, ...availableToolMap.keys()],
+              undefined,
+              true,
+            );
+            if (providerToolCatalog) {
+              setProviderToolCatalog(
+                buildProviderToolCatalog(providerToolCatalog),
+              );
+            }
           }
           if (receiptGuard && receiptGuard.maxRetries > 0) {
             receiptGuardRetried = true;
@@ -11600,6 +11741,9 @@ async function runAgentLoopInternal(opts: {
             ...(cachedResult.images?.length
               ? { images: cachedResult.images }
               : {}),
+            ...(providerToolCatalog && cachedResult.toolReferences?.length
+              ? { toolReferences: cachedResult.toolReferences }
+              : {}),
           };
         }
 
@@ -11651,6 +11795,7 @@ async function runAgentLoopInternal(opts: {
         let mcpApp:
           | import("../mcp-client/app-result.js").AgentMcpAppPayload
           | undefined;
+        let toolReferences: string[] | undefined;
         let toolResultImages:
           | import("./engine/types.js").EngineToolResultImagePart[]
           | undefined;
@@ -11795,6 +11940,7 @@ async function runAgentLoopInternal(opts: {
                 ...(actionUserEmail ? { userEmail: actionUserEmail } : {}),
                 ...(actionOrgId ? { orgId: actionOrgId } : {}),
                 ...(requestContext?.run ? { run: requestContext.run } : {}),
+                requestMemo: createRequestMemo(),
               },
               () =>
                 runWithDurableTurnToolScope(
@@ -12066,6 +12212,12 @@ async function runAgentLoopInternal(opts: {
               toolNamesLoadedThisStep.has(name),
             );
             toolSearch = { matched, overflow, loadedThisStep };
+            if (providerToolCatalog) {
+              const referenced = [...new Set(matched)].filter(
+                (name) => providerToolsByName.get(name)?.deferLoading === true,
+              );
+              if (referenced.length > 0) toolReferences = referenced;
+            }
             if (matched.length > 0) {
               resultForAgent = withLoadedToolNames(
                 rawForAgent as Record<string, unknown>,
@@ -12143,7 +12295,7 @@ async function runAgentLoopInternal(opts: {
                 overflow.length > shown.length
                   ? `, and ${overflow.length - shown.length} more`
                   : "";
-              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
+              const overflowNote = `Could not load ${overflow.length} matched ${overflow.length === 1 ? "tool" : "tools"} because the per-request tool limit (${providerToolCatalog ? MAX_DEFERRED_PROVIDER_TOOLS : MAX_PROVIDER_TOOLS}) was reached: ${shown.join(", ")}${more}. They are not callable; use tools you already have.`;
               // A repeated search's own message says its matches are
               // available, which these are not.
               result =
@@ -12410,6 +12562,7 @@ async function runAgentLoopInternal(opts: {
             readOnlyToolResultCache.set(cacheKey, {
               content: result,
               ...(toolResultImages?.length ? { images: toolResultImages } : {}),
+              ...(toolReferences ? { toolReferences } : {}),
             });
           }
         }
@@ -12423,6 +12576,7 @@ async function runAgentLoopInternal(opts: {
           ...(!isError && toolResultImages && toolResultImages.length > 0
             ? { images: toolResultImages }
             : {}),
+          ...(!isError && toolReferences ? { toolReferences } : {}),
         };
       } finally {
         lateOutcomeDecision.abort();
@@ -15370,11 +15524,13 @@ export function createProductionAgentHandler(
       mutableBody[AGENT_CHAT_BROWSER_SESSION_ID_FIELD] =
         getRequestContext()?.browserSessionId ?? null;
       const requestContext = getRequestContext();
+      const locale = getRequestLocale();
       mutableBody[AGENT_CHAT_REQUEST_CONTEXT_FIELD] = {
         requestOrigin: requestContext?.requestOrigin ?? null,
         ...(requestContext?.timezone
           ? { timezone: requestContext.timezone }
           : {}),
+        ...(locale ? { locale } : {}),
         isLoopbackRequest:
           !dispatchToBackground && requestContext?.isLoopbackRequest === true,
         isDirectLoopbackRequest:
@@ -16447,6 +16603,13 @@ export function createProductionAgentHandler(
       },
     );
     let contextPrefetchDeadlineAt = Date.now() + 1_300;
+    const prefetchRunContext = ensureRequestRunContext();
+    if (prefetchRunContext) {
+      prefetchRunContext.contextPrefetchDeadlineAt = contextPrefetchDeadlineAt;
+    }
+    if (options.workspaceAppDiscovery) {
+      startPromptAppDiscovery(options.appId, ownerEmail ?? undefined);
+    }
     const preparedRequest = await options.prepareRequest?.({
       event,
       ownerEmail,
@@ -16795,8 +16958,22 @@ export function createProductionAgentHandler(
     }
     workerStep("engine_done");
 
+    const appliedSkillContents =
+      await resolveAppliedSkillContents(requestReferences);
+    const skillRunSettings = mergeSkillRunSettings(
+      [...appliedSkillContents.values()].map((content) =>
+        content ? parseSkillFrontmatter(content) : {},
+      ),
+    );
+    const skillModel = resolveSkillModelForEngine(
+      engine,
+      skillRunSettings.model,
+    );
+    const skillEffort = skillRunSettings.effort;
+    const turnRequestModel = skillModel ?? requestModel;
+
     workerStep("model_start");
-    const requestModelIsExplicit = isConcreteModelSelection(requestModel);
+    const requestModelIsExplicit = isConcreteModelSelection(turnRequestModel);
     const configuredModelIsExplicit = isConcreteModelSelection(configuredModel);
     const storedModel =
       !requestModelIsExplicit && !configuredModelIsExplicit
@@ -16805,7 +16982,7 @@ export function createProductionAgentHandler(
     const modelSelection = await applyUncheckedDefaultModelReplacement(
       engine,
       resolveAgentModelSelection({
-        requestModel,
+        requestModel: turnRequestModel,
         configuredModel,
         storedModel,
         defaultModel: engine.defaultModel,
@@ -16879,7 +17056,7 @@ export function createProductionAgentHandler(
     // block this one. Durable chat workers re-enter here and must resolve the
     // same arm from the same request, so no background-worker check goes here.
     const hostedModelExperiment =
-      modelSelectionSource !== "experiment"
+      modelSelectionSource !== "experiment" && !skillModel && !skillEffort
         ? resolveHostedModelExperiment({
             enabled: isHostedModelExperimentEnabled({
               setting: getAppConfig().observability.hostedModelExperiment,
@@ -16910,7 +17087,8 @@ export function createProductionAgentHandler(
 
     const reasoningEffort = resolveAgentRequestReasoningEffort({
       model: effectiveModel,
-      requestEffort: hostedModelExperiment?.effort ?? requestEffort,
+      requestEffort:
+        skillEffort ?? hostedModelExperiment?.effort ?? requestEffort,
       configuredEffort: options.reasoningEffort,
     });
     const modelSupportsVision = isAgentModelVisionCapable(
@@ -17114,6 +17292,10 @@ export function createProductionAgentHandler(
         return dispatchResult.earlyResponse;
       }
       contextPrefetchDeadlineAt = Date.now() + 1_300;
+      if (prefetchRunContext) {
+        prefetchRunContext.contextPrefetchDeadlineAt =
+          contextPrefetchDeadlineAt;
+      }
     }
 
     attachmentHydrationBudget ??= createOwnedAttachmentHydrationBudget();
@@ -17156,7 +17338,10 @@ export function createProductionAgentHandler(
       "\n\n",
     );
     const enrichedMessageThunk = () =>
-      enrichMessage(integrationMessage, requestReferences);
+      enrichMessage(integrationMessage, requestReferences, {
+        skillContents: appliedSkillContents,
+        skillArguments: requestMessage,
+      });
     const loopSettingsThunk = () =>
       readAgentLoopSettings({
         userEmail: ownerEmail ?? getRequestUserEmail() ?? null,
@@ -17668,7 +17853,7 @@ export function createProductionAgentHandler(
       requestMode === "plan"
         ? createPlanModeActionRegistry(surfacedRequestActions)
         : surfacedRequestActions;
-    const requestActions = await filterActionsForAgentDiscovery(
+    const discoverableActions = await filterActionsForAgentDiscovery(
       surfacedActionRegistry,
       {
         caller: "tool",
@@ -17676,6 +17861,10 @@ export function createProductionAgentHandler(
         orgId: getRequestOrgId() ?? null,
         appId: options.appId,
       },
+    );
+    const requestActions = withoutSkillDisallowedActions(
+      discoverableActions,
+      skillRunSettings.disallowedTools,
     );
     const availableRequestTools = getEngineTools(requestActions);
     const initialRequestTools = shouldFilterInitialRequestTools
@@ -17893,6 +18082,7 @@ export function createProductionAgentHandler(
               threadId,
               refusedRunId: setupResumeOfRunId,
               turnId: effectiveTurnId,
+              allowSameTurnReentry: false,
             })
           : undefined;
       prepCleanup.setupResumeClaim = setupResumeClaim;
@@ -17928,7 +18118,7 @@ export function createProductionAgentHandler(
             Boolean(requestTurnId.trim()) &&
             !approvedToolCallsForExecution,
           dispatchMode: dispatchToBackground
-            ? "background"
+            ? "background-preparing"
             : foregroundSelfChainEligible
               ? "foreground-self-chain"
               : "foreground",
@@ -18313,16 +18503,50 @@ export function createProductionAgentHandler(
           return { earlyResponse: stream };
         }
       } catch (error) {
+        const { QueuedSubmissionAdmissionError } =
+          await import("../chat-threads/store.js");
+        const admissionError =
+          error instanceof QueuedSubmissionAdmissionError &&
+          (error.code === "queued_message_id_conflict" ||
+            error.code === "queued_message_id_terminal")
+            ? error
+            : null;
         if (runRowState.foregroundInserted) {
-          const terminalized = await updateRunStatusIfRunning(runId, "errored");
-          if (terminalized) {
-            await setRunTerminalReason(runId, "run_preparation_failed");
-            await setRunError(
+          if (admissionError) {
+            await updateRunTerminalStateIfRunning(runId, {
+              status: "errored",
+              terminalReason: `error:${admissionError.code}`,
+              errorCode: admissionError.code,
+              errorDetail: admissionError.message,
+            });
+          } else {
+            const terminalized = await updateRunStatusIfRunning(
               runId,
-              "run_preparation_failed",
-              error instanceof Error ? error.message : String(error),
+              "errored",
             );
+            if (terminalized) {
+              await setRunTerminalReason(runId, "run_preparation_failed");
+              await setRunError(
+                runId,
+                "run_preparation_failed",
+                error instanceof Error ? error.message : String(error),
+              );
+            }
           }
+        }
+        await setupResumeClaim?.release();
+        if (admissionError) {
+          setResponseStatus(event, 409);
+          return {
+            earlyResponse: {
+              error:
+                admissionError.code === "queued_message_id_conflict"
+                  ? "This message ID was already used for a different submission"
+                  : "This message ID is no longer available for submission",
+              code: admissionError.code,
+              retryable: false,
+            },
+          };
         }
         throw error;
       }
@@ -18362,6 +18586,17 @@ export function createProductionAgentHandler(
       ) {
         await markRunAborted(runId, "user");
         return { earlyResponse: { ok: true, stopped: true } };
+      }
+
+      if (runRowState.foregroundInserted) {
+        prepCleanup.dispatchMayOwnRun = true;
+        if (!(await publishPreparedBackgroundRun(runId))) {
+          prepCleanup.dispatchMayOwnRun = false;
+          if (await isTurnAborted(effectiveThreadId, effectiveTurnId)) {
+            return { earlyResponse: { ok: true, stopped: true } };
+          }
+          throw new Error("Prepared background run no longer holds its slot");
+        }
       }
 
       let dispatched = false;
@@ -18915,6 +19150,16 @@ export function createProductionAgentHandler(
           send({ type: "auto_continue", reason: "run_timeout" });
           return;
         }
+
+        await setRunModel(runId, effectiveModel);
+        await rawSend({
+          type: "rich_event",
+          event: {
+            namespace: "agent-native",
+            name: "run-model",
+            data: { effectiveModel },
+          } satisfies AgentChatRunModelEvent,
+        });
 
         send({
           type: "activity",
@@ -19742,13 +19987,15 @@ export function createProductionAgentHandler(
           );
         }
       }
-      try {
-        await prepCleanup.setupResumeClaim?.release();
-      } catch (releaseErr) {
-        console.warn(
-          "[agent-chat] failed to release setup resume claim:",
-          releaseErr,
-        );
+      if (!prepCleanup.runStarted && !prepCleanup.dispatchMayOwnRun) {
+        try {
+          await prepCleanup.setupResumeClaim?.release();
+        } catch (releaseErr) {
+          console.warn(
+            "[agent-chat] failed to release setup resume claim:",
+            releaseErr,
+          );
+        }
       }
       throw error;
     }

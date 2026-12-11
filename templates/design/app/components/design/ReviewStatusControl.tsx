@@ -10,7 +10,7 @@ import {
   MenuPopup,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 
 const REVIEW_STATUSES: ReviewStatus[] = [
   "draft",
@@ -67,7 +67,7 @@ export function ReviewStatusControl({
         }
       >
         {badge}
-        <IconChevronDown />
+        <ChevronDownIcon />
       </MenuTrigger>
       <MenuPopup size="sm" align="end">
         {REVIEW_STATUSES.map((nextStatus) => (

@@ -28,7 +28,7 @@ function railArgs(overrides: {
   leftDrawerCoversCanvas?: boolean;
   leftInset?: number;
   minimalPageSwitcher?: ReactElement | null;
-  mode?: "edit" | "interact";
+  mode?: "edit" | "comment" | "interact";
 }): RailArgs {
   return {
     editorCore: {
@@ -239,6 +239,30 @@ describe("right column", () => {
     expect(host.querySelector('[data-slot="comments-panel"]')).toBeNull();
     expect(host.querySelector('[data-slot="edit-panel"]')).not.toBeNull();
     await unmount();
+  });
+
+  it("keeps the inspector in the column while the Comment tool is armed, and drops it in Interact", async () => {
+    for (const [mode, expected] of [
+      ["comment", true],
+      ["interact", false],
+    ] as const) {
+      const { host, unmount } = await mount(
+        <>
+          {renderRightRail(
+            railArgs({
+              widgetEmbed: false,
+              rightSidebarVisible: true,
+              minimalUi: false,
+              mode,
+            }),
+          )}
+        </>,
+      );
+      expect(host.querySelector('[data-slot="edit-panel"]') !== null).toBe(
+        expected,
+      );
+      await unmount();
+    }
   });
 
   it("floats the head where the column is absent outside minimal UI", async () => {

@@ -12,6 +12,33 @@ const authPaths = new Set([
   "/_agent-native/auth/email-link/landing",
 ]);
 
+const mailReadActionPrefix = "/mail-2/_agent-native/actions/";
+const mailReadPostActions = new Set([
+  "evaluate-ai-split",
+  "find-meet-with-times",
+  "get-ai-priority",
+  "get-calendar-invite-response",
+  "get-calendar-visibility",
+  "get-contact-profile",
+  "get-contact-recent-threads",
+  "get-gmail-attachment",
+  "get-gmail-forward-attachments",
+  "get-gmail-outbox-status",
+  "get-gmail-outbox-thread-state",
+  "get-gmail-thread",
+  "get-gmail-thread-data",
+  "get-mail-account-signatures",
+  "get-mail-identity-aliases",
+  "get-mail-summary-selection",
+  "get-selected-gmail-thread-metadata",
+  "list-bot-whispers",
+  "list-inbox-previews",
+  "prefetch-mail-thread",
+  "read-mail-thread",
+  "search-mail-contacts",
+  "validate-mail-summary",
+]);
+
 export function allowsReadOnlyQaRequest(
   method: string,
   url: string,
@@ -24,8 +51,16 @@ export function allowsReadOnlyQaRequest(
   if (navigation && request.origin !== origin) return false;
   if (method === "GET" || method === "HEAD" || method === "OPTIONS")
     return true;
-  if (method !== "POST" || !signingIn || request.origin !== origin)
-    return false;
+  if (method !== "POST" || request.origin !== origin) return false;
+  if (!signingIn) {
+    return (
+      app === "mail-2" &&
+      request.pathname.startsWith(mailReadActionPrefix) &&
+      mailReadPostActions.has(
+        request.pathname.slice(mailReadActionPrefix.length),
+      )
+    );
+  }
   const prefix = "/" + app + "/";
   const path = request.pathname.startsWith(prefix)
     ? request.pathname.slice(prefix.length - 1)

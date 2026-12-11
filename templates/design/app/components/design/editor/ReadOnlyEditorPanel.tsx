@@ -3,7 +3,7 @@ import {
   CalloutIcon,
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
-import { IconLock } from "@tabler/icons-react";
+import { LockClosedIcon } from "@radix-ui/react-icons";
 
 export function ReadOnlyEditorPanel({
   title,
@@ -16,7 +16,7 @@ export function ReadOnlyEditorPanel({
     <div className="flex min-h-0 flex-1 flex-col items-center justify-center p-4">
       <Callout color="gray">
         <CalloutIcon>
-          <IconLock />
+          <LockClosedIcon />
         </CalloutIcon>
         <CalloutText>
           <strong>{title}</strong>

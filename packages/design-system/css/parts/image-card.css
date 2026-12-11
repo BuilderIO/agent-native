@@ -78,6 +78,11 @@
     outline-offset: var(--focus-ring-offset);
   }
 
+  .image-card:has(.image-card-target:focus-visible)
+    .image-card-target:focus-visible {
+    outline: none;
+  }
+
   .image-card-target:hover {
     text-decoration: underline;
     text-underline-offset: 0.15em;

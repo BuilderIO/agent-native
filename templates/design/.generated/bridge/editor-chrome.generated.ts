@@ -649,7 +649,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-label-ink: var(
       --_selection-tone-label,
-      var(--fg-brand, var(--_selection-ink))
+      var(--canvas-selection-label-ink, var(--fg-brand, var(--_selection-ink)))
     );
   }
 
@@ -848,6 +848,7 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-label[data-variant="ghost"]:where(
+      :hover,
       [data-show-tone],
       [data-hovered],
       [data-selected],
@@ -2894,6 +2895,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var runtimeNodeId = hooks.nodeIdFor(sourceNode);
       cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
       cloneNode.removeAttribute("data-agent-native-runtime-locked");
+      cloneNode.removeAttribute("data-an-patch");
       if (sourceNode instanceof HTMLInputElement && cloneNode instanceof HTMLInputElement) {
         if (sourceNode.type === "file") {
           if (sourceNode.files?.length) {
@@ -6230,6 +6232,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "outlineStyle",
       "outlineWidth",
       "overflow",
+      "overflowWrap",
       "overflowX",
       "overflowY",
       "padding",
@@ -6248,6 +6251,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "textDecorationStyle",
       "textShadow",
       "textTransform",
+      "textWrap",
       "transform",
       "transformOrigin",
       "verticalAlign",
@@ -6877,8 +6881,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       textDecorationStyle: true,
       textShadow: true,
       textTransform: true,
+      textWrap: true,
       whiteSpace: true,
-      wordBreak: true
+      wordBreak: true,
+      overflowWrap: true
     };
     function portableBorderSidePaints(cs, side) {
       var style = cs.getPropertyValue("border-" + side + "-style");
@@ -7221,6 +7227,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       "lineHeight",
       "letterSpacing",
       "fontSize",
+      "fontFamily",
+      "fontWeight",
       "opacity",
       "gridTemplateColumns",
       "gridTemplateRows",
@@ -7253,6 +7261,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "--an-vector-stroke-gradient",
       "--an-css-border-gradient",
       "--an-css-border-solid-color",
+      "--an-layout-guides",
       "border",
       "borderWidth",
       "borderStyle",
@@ -7488,6 +7497,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         textAlign: cs.textAlign,
         textTransform: cs.textTransform,
         textDecorationLine: cs.textDecorationLine,
+        textWrap: cs.getPropertyValue("text-wrap"),
+        wordBreak: cs.wordBreak,
+        overflowWrap: cs.overflowWrap,
         display: cs.display,
         overflow: cs.overflow,
         flexDirection: cs.flexDirection,
@@ -8561,7 +8573,88 @@ export const editorChromeBridgeScript: string = `"use strict";
       componentTagOverlay.style.display = "none";
       componentTagOverlay.removeAttribute("data-component-node-id");
       componentTagOverlay.removeAttribute("data-component-name");
+      sourceChipOverlay.style.display = "none";
     }
+    var sourceChipText = null;
+    var sourceChipAltHeld = false;
+    var sourceChipOverlay = document.createElement("div");
+    sourceChipOverlay.setAttribute("role", "button");
+    sourceChipOverlay.setAttribute(
+      "data-agent-native-edit-overlay",
+      "source-chip"
+    );
+    sourceChipOverlay.className = "canvas-selection-label";
+    sourceChipOverlay.style.cssText = "position:fixed;z-index:100002;display:none;pointer-events:auto;cursor:pointer;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;";
+    appendEditorChromeNode(sourceChipOverlay);
+    sourceChipOverlay.addEventListener("mousedown", function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+    });
+    sourceChipOverlay.addEventListener("click", function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      window.parent.postMessage(
+        { type: "agent-native:selection-source-chip-click" },
+        "*"
+      );
+    });
+    function updateSourceChip(el, knownRect) {
+      if (!el || !sourceChipText || !sourceChipAltHeld) {
+        sourceChipOverlay.style.display = "none";
+        return;
+      }
+      var rect = knownRect || el.getBoundingClientRect();
+      var line = chromeLineScale();
+      var chipHeight = 20 * line;
+      var top = rect.top - chipHeight - 6 * line;
+      if (top < 4 * line) top = rect.bottom + 6 * line;
+      var left = rect.left;
+      if (componentTagOverlay.style.display !== "none") {
+        left = componentTagOverlay.getBoundingClientRect().right + 4 * line;
+      }
+      sourceChipOverlay.textContent = sourceChipText;
+      applySelectionTone(sourceChipOverlay, el);
+      sourceChipOverlay.style.display = "block";
+      sourceChipOverlay.style.fontSize = 11 * line + "px";
+      sourceChipOverlay.style.lineHeight = chipHeight + "px";
+      sourceChipOverlay.style.height = chipHeight + "px";
+      sourceChipOverlay.style.padding = "0 " + 6 * line + "px";
+      sourceChipOverlay.style.borderRadius = 4 * line + "px";
+      sourceChipOverlay.style.left = left + "px";
+      sourceChipOverlay.style.top = top + "px";
+    }
+    function setSourceChipAlt(held) {
+      if (held === sourceChipAltHeld) return;
+      sourceChipAltHeld = held;
+      updateSourceChip(selectedEl);
+    }
+    window.addEventListener(
+      "keydown",
+      function(e) {
+        if (e.key === "Alt") setSourceChipAlt(true);
+      },
+      true
+    );
+    window.addEventListener(
+      "keyup",
+      function(e) {
+        if (e.key === "Alt") setSourceChipAlt(false);
+      },
+      true
+    );
+    window.addEventListener("blur", function() {
+      setSourceChipAlt(false);
+    });
+    window.addEventListener("message", function(e) {
+      if (e.source !== window.parent) return;
+      var data = e.data ?? {};
+      if (data.type === "agent-native:selection-source-chip") {
+        sourceChipText = typeof data.text === "string" && data.text ? data.text : null;
+        updateSourceChip(selectedEl);
+      } else if (data.type === "agent-native:selection-source-alt") {
+        setSourceChipAlt(data.held === true);
+      }
+    });
     function applyElementOverlayChrome(overlay, el) {
       applySelectionTone(overlay, el);
       overlay.toggleAttribute(
@@ -12049,6 +12142,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!moving) {
           updateComponentTag(el, rect);
+          updateSourceChip(el, rect);
           updateParentAutoLayoutOverlay(el);
           showSizeBadge(el);
           syncTextBaselines(el);
@@ -12622,6 +12716,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
     var frameLabelRenderKey = "";
     var editingFrameLabel = false;
+    var finishFrameLabelEdit = null;
     var frameLabelButtons = /* @__PURE__ */ new Map();
     function frameLabelRectAbove(frame) {
       var label = frame ? frameLabelButtons.get(frame) : void 0;
@@ -12669,7 +12764,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (editingFrameLabel) return;
       var frames = outermostFrameElements();
       var line = chromeLineScale();
-      var fontSize = 11 * line;
+      var fontSize = 13 * line;
       var labelHeight = 16 * line;
       var placements = [];
       frames.forEach(function(frame) {
@@ -12712,7 +12807,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         label.toggleAttribute("data-selected", placement.selected);
         label.textContent = placement.text;
         label.title = placement.text;
-        label.style.cssText = "position:absolute;margin:0;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font-size:" + fontSize + "px;line-height:" + labelHeight + "px;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;";
+        label.style.cssText = "position:absolute;margin:0;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font-weight:450;font-size:" + fontSize + "px;line-height:" + labelHeight + "px;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;";
         label.addEventListener("mousedown", function(event) {
           event.stopPropagation();
           if (!interactionMode && !isLayerInteractionBlocked(placement.frame)) {
@@ -12734,11 +12829,20 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.setAttribute("data-agent-native-frame-label-input", "");
           input.setAttribute("aria-label", placement.text);
           input.value = placement.text;
-          input.style.cssText = label.style.cssText + ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
+          var labelWidth = label.getBoundingClientRect().width;
+          var fieldInset = 6;
+          if (!document.querySelector("style[data-agent-native-frame-label-style]")) {
+            var labelStyle = document.createElement("style");
+            labelStyle.setAttribute("data-agent-native-frame-label-style", "");
+            labelStyle.textContent = "[data-agent-native-frame-label-input]::selection{background:color-mix(in srgb,var(--canvas-accent) 16%,transparent);color:inherit;}";
+            document.head.appendChild(labelStyle);
+          }
+          input.style.cssText = label.style.cssText + ";font-family:var(--font-family-sans);font-weight:450;box-sizing:border-box;left:" + (placement.left - fieldInset - 2) + "px;width:" + (labelWidth + fieldInset * 2 + 4) + "px;field-sizing:content;min-width:" + (labelWidth + fieldInset * 2 + 4) + "px;padding:0 " + fieldInset + "px;border-radius:6px;border:2px solid var(--canvas-field-border);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
           var finished = false;
           function finish(commit) {
             if (finished) return;
             finished = true;
+            finishFrameLabelEdit = null;
             var name = input.value.trim();
             editingFrameLabel = false;
             frameLabelRenderKey = "";
@@ -12777,6 +12881,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.addEventListener("blur", function() {
             finish(true);
           });
+          finishFrameLabelEdit = finish;
           label.replaceWith(input);
           input.focus();
           input.select();
@@ -26341,6 +26446,10 @@ export const editorChromeBridgeScript: string = `"use strict";
             );
           }
         }
+        return;
+      }
+      if (e.data.type === "agent-native:commit-frame-label-edit") {
+        if (finishFrameLabelEdit) finishFrameLabelEdit(true);
         return;
       }
       if (e.data.type === "agent-native:cancel-text-edit") {

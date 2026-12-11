@@ -5,7 +5,9 @@ Wrap representative text or an element with the expected dimensions, then set `l
 ```tsx
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 
-<Skeleton loading={true}>Research workspace</Skeleton>;
+export function Example() {
+  return <Skeleton loading={true}>Research workspace</Skeleton>;
+}
 ```
 
 [Radix Themes · Skeleton](https://www.radix-ui.com/themes/docs/components/skeleton)

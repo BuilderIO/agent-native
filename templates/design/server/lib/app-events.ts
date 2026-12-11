@@ -19,7 +19,7 @@ export function trackAppEvent<N extends AppEventName>(
 
 export async function trackAppRunning(designId: string): Promise<void> {
   try {
-    if (!(await isAnStudioEnabled())) return;
+    if (!(await isAnStudioEnabled(designId))) return;
     const prompts = await getDb()
       .select({ startedAt: schema.designAppRuns.startedAt })
       .from(schema.designAppRuns)

@@ -91,7 +91,7 @@ export default defineAction({
     signups: signupsSettingsUpdateSchema
       .optional()
       .describe(
-        "Per-article signups settings, merged into the saved ones: enabled, signupEventsTable and firstPageviewsTable (project.dataset.table), signupSource (its signups are also counted on their own), signupsSince (YYYY-MM-DD) and maxBytesBilled. The step stays not set up until all are set; measure maxBytesBilled with estimate-content-signups-cost, and get it approved before turning the step on, since every run scans the warehouse.",
+        "Per-article signups settings, merged into the saved ones: enabled, signupEventsTable and firstPageviewsTable (project.dataset.table), signupSource (its signups are also counted on their own, in total and by app), signupsSince (YYYY-MM-DD) and maxBytesBilled. The step stays not set up until all are set. Optional: blogPageviewsTable (every pageview, project.dataset.table) adds signups influenced, people who read an article in the 30 days before signing up; it scans more, so price it first with estimate-content-signups-cost's blogPageviewsTable and set both it and the new maxBytesBilled in one call; measure maxBytesBilled with estimate-content-signups-cost, and get it approved before turning the step on, since every run scans the warehouse.",
       ),
     agentNativeSignups: agentNativeSignupsSettingsUpdateSchema
       .optional()

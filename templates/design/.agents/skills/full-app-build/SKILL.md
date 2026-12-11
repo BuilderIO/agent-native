@@ -66,11 +66,15 @@ asks for a full/real app.
    the not-configured CTA. One branch per design — calling it again on an
    already-linked design returns the existing linkage instead of creating a
    second branch.
-3. **Poll `sync-builder-app`** `{designId, paths?}` while the container boots.
-   It attaches to the container and reports `status: building|ready|error`.
-   Tell the user the app is building and keep polling — don't block on a
-   single call. Once `ready`, it updates `previewUrl` and upserts URL-backed
-   screens (default path `"/"` when `paths` is omitted).
+3. **Don't poll.** The open canvas checks the container every few seconds
+   and adds the screens once the dev server serves. Tell the user the app is
+   building and end the turn. When the app is up, the canvas posts a chat
+   message asking for the build; answer it with `send-builder-message`
+   `{designId, firstPrompt: true}`, which sends the saved prompt and streams
+   Builder's work into the chat. Call
+   `sync-builder-app` `{designId, paths?}` at most once per turn (e.g. when
+   the user asks about it); once `ready`, it updates `previewUrl` and upserts
+   URL-backed screens (default path `"/"` when `paths` is omitted).
 4. **Screens appear as URL-backed artboards** in the overview canvas, same
    as localhost screens: iframe of `previewUrl` + route, not copied HTML.
 5. **Iterate** using the editing rules below, then push and publish when
@@ -98,7 +102,8 @@ Instead:
   in-container coding agent. This is fire-and-forget: it marks the edits
   "sent" and returns immediately, it does not wait for the app agent to
   finish.
-- **`send-builder-message`** `{designId, prompt}` — for larger freeform
+- **`send-builder-message`** `{designId, prompt}` (or `{designId,
+  firstPrompt: true}` for the saved build prompt) — for larger freeform
   requests that don't fit the "queue small edits, batch them" model (new
   features, structural changes, "wire up the backend for X"), relay a
   message straight to the app's coding agent instead of queuing edits.
@@ -172,8 +177,7 @@ class reads as missed.
 
 The running app is the draft. `merge-draft` `{designId}` merges it into the
 app's main version and keeps it running. `discard-draft` `{designId}` throws
-the draft away and starts a fresh one from main; poll `sync-builder-app`
-afterwards. `reject-agent-turn` `{designId, turnSummary?}` asks the app agent
+the draft away and starts a fresh one from main; the canvas picks the new one up. `reject-agent-turn` `{designId, turnSummary?}` asks the app agent
 to revert its last turn. Design has no publish or deploy step in this version.
 
 ## Not Configured
@@ -181,9 +185,10 @@ to revert its last turn. Design has no publish or deploy step in this version.
 When Builder credentials or the branch project ID aren't set up, the fusion
 actions return a `not-configured` status with a `cta` object instead of
 throwing — mirror the guidance `migrate-inline-design-to-app` already gives:
-surface the CTA's `label`/`description` and point the user at
-`connect-builder-app` or the given `connectUrl` to connect Builder, then
-retry the same fusion action. Don't silently fall back to an inline design in
+call `connect-builder` to render the inline connect card, tell the user to
+connect from it, then retry the same fusion action. This holds even when
+another check says Builder is connected: a pending Studio link needs the user
+to connect once more. Don't silently fall back to an inline design in
 this case — tell the user full app building needs Builder connected first.
 
 ## Timing Expectations
@@ -192,8 +197,8 @@ Set expectations up front so polling doesn't read as broken:
 
 - Creating the app branch and booting the container can take a few minutes —
   this is a real cloud container starting a real dev server, not an inline
-  HTML render. Keep polling `sync-builder-app` and give the user a short
-  status update rather than going silent.
+  HTML render. Give the user a short status update and end the turn; the
+  canvas shows the app when it is up.
 - Edits are asynchronous. `apply-builder-edits` and `send-builder-message`
   return as soon as the prompt is dispatched, not when the app agent finishes
   making the change. Don't promise the screen updated instantly — remind the

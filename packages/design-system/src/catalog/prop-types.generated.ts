@@ -119,12 +119,12 @@ export interface AspectRatioOwnProps {}
 export interface AutocompletePopupOwnProps {
   /**
    * How the component applies its color.
-   * @default "soft"
+   * @default "solid"
    */
   variant?: "solid" | "soft";
   /**
-   * The scale the highlighted row draws from; gray unless set.
-   * @default "gray"
+   * The scale the highlighted row draws from; the accent unless set.
+   * @default "accent"
    */
   color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
   /**
@@ -438,12 +438,12 @@ export interface ColorSwatchOwnProps {
 export interface ComboboxPopupOwnProps {
   /**
    * How the component applies its color.
-   * @default "soft"
+   * @default "solid"
    */
   variant?: "solid" | "soft";
   /**
-   * The scale the highlighted row draws from; gray unless set.
-   * @default "gray"
+   * The scale the highlighted row draws from; the accent unless set.
+   * @default "accent"
    */
   color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
   /**
@@ -489,12 +489,12 @@ export interface ContextMenuPopupOwnProps {
   size?: "sm" | "md";
   /**
    * How the component applies its color.
-   * @default "soft"
+   * @default "solid"
    */
   variant?: "solid" | "soft";
   /**
-   * The scale the highlighted row draws from; gray unless set.
-   * @default "gray"
+   * The scale the highlighted row draws from; the accent unless set.
+   * @default "accent"
    */
   color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
   /**
@@ -610,7 +610,7 @@ export interface HeadingOwnProps {
    * A named text style: its size, line height, letter spacing, weight and family. `size` and `weight` override it.
    * @default "title-large"
    */
-  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label" | "label-strong" | "label-small" | "caption" | "code";
+  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label-large-strong" | "label" | "label-strong" | "label-small" | "caption" | "code";
   /**
    * A step of the type scale, overriding the text style's.
    */
@@ -822,12 +822,12 @@ export interface MenubarPopupOwnProps {
   size?: "sm" | "md";
   /**
    * How the component applies its color.
-   * @default "soft"
+   * @default "solid"
    */
   variant?: "solid" | "soft";
   /**
-   * The scale the highlighted row draws from; gray unless set.
-   * @default "gray"
+   * The scale the highlighted row draws from; the accent unless set.
+   * @default "accent"
    */
   color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
   /**
@@ -852,12 +852,12 @@ export interface MenuPopupOwnProps {
   size?: "sm" | "md";
   /**
    * How the component applies its color.
-   * @default "soft"
+   * @default "solid"
    */
   variant?: "solid" | "soft";
   /**
-   * The scale the highlighted row draws from; gray unless set.
-   * @default "gray"
+   * The scale the highlighted row draws from; the accent unless set.
+   * @default "accent"
    */
   color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
   /**
@@ -1185,12 +1185,12 @@ export interface SelectionSurfaceOwnProps {
 export interface SelectPopupOwnProps {
   /**
    * How the component applies its color.
-   * @default "soft"
+   * @default "solid"
    */
   variant?: "solid" | "soft";
   /**
-   * The scale the highlighted row draws from; gray unless set.
-   * @default "gray"
+   * The scale the highlighted row draws from; the accent unless set.
+   * @default "accent"
    */
   color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
   /**
@@ -1411,7 +1411,7 @@ export interface TextComponentOwnProps {
   /**
    * A named text style: its size, line height, letter spacing, weight and family. `size` and `weight` override it; unset, it inherits.
    */
-  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label" | "label-strong" | "label-small" | "caption" | "code";
+  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label-large-strong" | "label" | "label-strong" | "label-small" | "caption" | "code";
   /**
    * A step of the type scale; unset, it inherits.
    */

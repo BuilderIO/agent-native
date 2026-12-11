@@ -1,10 +1,6 @@
-import {
-  DEFAULT_LOCALE,
-  LOCALIZATION_SETTING_KEY,
-  normalizeLocalizationPreference,
-} from "@agent-native/core/localization";
+import { DEFAULT_LOCALE } from "@agent-native/core/localization";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { getUserSetting } from "@agent-native/core/settings";
 
 const catalogs = {
   "en-US": () => import("../../app/i18n/en-US.js"),
@@ -21,13 +17,9 @@ const catalogs = {
 };
 
 export async function composerReferenceMessages() {
-  const email = getRequestUserEmail();
-  const preference = normalizeLocalizationPreference(
-    email ? await getUserSetting(email, LOCALIZATION_SETTING_KEY) : undefined,
-  );
-  const locale = preference.locale;
+  const locale = await resolveUserLocale(getRequestUserEmail());
   const load =
-    locale && locale in catalogs
+    locale in catalogs
       ? catalogs[locale as keyof typeof catalogs]
       : catalogs[DEFAULT_LOCALE];
   return (await load()).default.composerSources;

@@ -483,6 +483,19 @@ describe("isContainerElement — primitive inspector layout semantics", () => {
   });
 });
 
+describe("commitElementMinMax — axis and kind", () => {
+  it.each([
+    ["horizontal", "min", "minWidth"],
+    ["horizontal", "max", "maxWidth"],
+    ["vertical", "min", "minHeight"],
+    ["vertical", "max", "maxHeight"],
+  ] as const)("writes %s %s to %s", (axis, kind, property) => {
+    const onStyleChange = vi.fn();
+    commitElementMinMax(axis, kind, 64, onStyleChange);
+    expect(onStyleChange).toHaveBeenCalledWith(property, "64px", undefined);
+  });
+});
+
 describe("commitElementMinMax — meta forwarding", () => {
   it("forwards preview-phase meta on a set", () => {
     const onStyleChange = vi.fn();
@@ -514,10 +527,16 @@ describe("commitElementMinMax — meta forwarding", () => {
     );
   });
 
-  it("clearing (null) still works without meta — discrete remove action", () => {
+  // oracle-change: Remove deletes the declaration (an empty value) instead of writing 0px or none
+  it.each([
+    ["horizontal", "min", "minWidth"],
+    ["horizontal", "max", "maxWidth"],
+    ["vertical", "min", "minHeight"],
+    ["vertical", "max", "maxHeight"],
+  ] as const)("clearing %s %s removes %s", (axis, kind, property) => {
     const onStyleChange = vi.fn();
-    commitElementMinMax("horizontal", "max", null, onStyleChange);
-    expect(onStyleChange).toHaveBeenCalledWith("maxWidth", "none", undefined);
+    commitElementMinMax(axis, kind, null, onStyleChange);
+    expect(onStyleChange).toHaveBeenCalledWith(property, "", undefined);
   });
 });
 

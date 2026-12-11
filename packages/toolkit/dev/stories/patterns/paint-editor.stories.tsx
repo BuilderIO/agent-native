@@ -51,7 +51,13 @@ const initial: readonly Paint[] = [
   },
 ];
 
-function FillInspector({ onCancel = true }: { onCancel?: boolean }) {
+function FillInspector({
+  onCancel = true,
+  hint,
+}: {
+  onCancel?: boolean;
+  hint?: string;
+}) {
   const { paints, edit, cancel, undo, canUndo } = usePaintHistory(initial);
   const portal = useRef<HTMLDivElement>(null);
   return (
@@ -117,6 +123,11 @@ function FillInspector({ onCancel = true }: { onCancel?: boolean }) {
           onValueChange={edit}
           onCancelPreview={onCancel ? cancel : undefined}
         />
+        {hint && (
+          <p className="mx-4 border-t border-line py-3 text-xs text-fg-muted">
+            {hint}
+          </p>
+        )}
       </Inspector>
     </div>
   );
@@ -242,7 +253,9 @@ export const CanvasHandles: StoryObj = {
 };
 
 export const EditGradient: StoryObj = {
-  render: () => <FillInspector />,
+  render: () => (
+    <FillInspector hint="Open Linear gradient to adjust opacity, angle and color stops." />
+  ),
   play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const preview = canvas.getByRole("img", { name: "Cover fill preview" });
@@ -320,7 +333,9 @@ export const OrderAndBind: StoryObj = {
 };
 
 export const DragStop: StoryObj = {
-  render: () => <FillInspector />,
+  render: () => (
+    <FillInspector hint="Open Linear gradient and drag the middle stop to change the color balance." />
+  ),
   play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const preview = canvas.getByRole("img", { name: "Cover fill preview" });
@@ -355,7 +370,9 @@ export const DragStop: StoryObj = {
 };
 
 export const CancelNumericEdit: StoryObj = {
-  render: () => <FillInspector />,
+  render: () => (
+    <FillInspector hint="Open Linear gradient, change the angle and press Escape to cancel." />
+  ),
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body);
     const preview = canvas.getByRole("img", { name: "Cover fill preview" });
@@ -430,7 +447,12 @@ export const RightToLeftStops: StoryObj = {
 };
 
 export const InterruptedDrag: StoryObj = {
-  render: () => <FillInspector onCancel={false} />,
+  render: () => (
+    <FillInspector
+      hint="Open Linear gradient and press Escape while dragging a stop to restore its position."
+      onCancel={false}
+    />
+  ),
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body);
     const preview = canvas.getByRole("img", { name: "Cover fill preview" });

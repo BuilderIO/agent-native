@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
-import { IconExternalLink } from "@tabler/icons-react";
+import { ExternalLinkIcon } from "@radix-ui/react-icons";
 
 export function SharedTunnelPreview({ url }: { url: string }) {
   const t = useT();
@@ -14,7 +14,7 @@ export function SharedTunnelPreview({ url }: { url: string }) {
         size="sm"
         variant="ghost"
       >
-        <IconExternalLink />
+        <ExternalLinkIcon />
         {t("designEditor.livePreview.openLive", { hostname })}
       </ButtonLink>
     </div>

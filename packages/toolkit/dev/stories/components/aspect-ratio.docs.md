@@ -5,13 +5,17 @@ The ratio is width divided by height and must be positive and finite. The child 
 ```tsx
 import { AspectRatio } from "@agent-native/toolkit/ui/base-ui/aspect-ratio";
 
-<AspectRatio ratio={16 / 9}>
-  <img
-    src="/cover.webp"
-    alt="Paper sculpture"
-    className="h-full w-full object-cover"
-  />
-</AspectRatio>;
+export function Example() {
+  return (
+    <AspectRatio ratio={16 / 9}>
+      <img
+        src="/cover.webp"
+        alt="Paper sculpture"
+        style={{ height: "100%", width: "100%", objectFit: "cover" }}
+      />
+    </AspectRatio>
+  );
+}
 ```
 
 [Radix Themes · Aspect Ratio](https://www.radix-ui.com/themes/docs/components/aspect-ratio)

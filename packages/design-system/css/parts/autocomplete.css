@@ -35,8 +35,8 @@
  * and are the combobox's too: every rule below names both parts' classes, and
  * combobox.css adds only the check column and the chips. The popup's size is
  * the input's, so its rows are 24 or 20px tall, as in Select. The variant decides how the highlighted
- * row fills: soft (the default, in gray) with the scale's a3 tint, solid
- * with its solid fill.
+ * row fills: solid (the default, in the accent) with its solid fill, soft
+ * with the scale's a3 tint.
  *
  * The popup is as wide as the field (`--anchor-width`) and as tall as the
  * viewport allows; the list scrolls under the status and empty messages. A
@@ -207,9 +207,8 @@
     -webkit-user-select: none;
     user-select: none;
     outline-style: none;
-    transition-property: color, background-color;
-    transition-duration: var(--duration-2);
-    transition-timing-function: var(--ease-standard);
+    /* No transition: the highlight follows the pointer at once, since a fade
+       on every row it crosses reads as flashing. */
   }
 
   :is(.autocomplete-item, .combobox-item) svg {
@@ -287,8 +286,11 @@
     background-color: var(--line-subtle);
   }
 
-  /* The compact list's concentric corners: see menu.css. */
-  :is(.autocomplete-popup, .combobox-popup)[data-size="sm"] {
+  /* The compact list's concentric corners: see menu.css. A popover that
+     holds a compact list takes the same ring and elevation. */
+  :is(.autocomplete-popup, .combobox-popup)[data-size="sm"],
+  .popover-popup:has(> :is(.autocomplete-list, .combobox-list)[data-size="sm"]),
+  .popover-popup.font-picker-popup {
     box-shadow:
       0 0 0 1px var(--gray-a4),
       var(--shadow-4);

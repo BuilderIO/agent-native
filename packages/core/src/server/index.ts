@@ -517,6 +517,7 @@ export {
   type CollabPluginOptions,
   type CollabResourceIdResolver,
 } from "./collab-plugin.js";
+export type { CollabUnwrittenSeeder } from "../collab/routes.js";
 
 export {
   spawnTask,
@@ -567,12 +568,14 @@ export {
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
   registerPackageActions,
+  deployShapedActionModule,
 } from "./action-discovery.js";
 export {
   ensureActionEntryLoaded,
   LazyActionNotLoadedError,
   lazyActionModule,
   loadAllLazyActions,
+  preloadedActionModuleSource,
 } from "./lazy-actions.js";
 export {
   attachToolSearch,
@@ -956,9 +959,14 @@ export {
 export {
   isAnStudioFlagEnabled,
   registerAnStudioChatHooks,
-  registerAnStudioServiceAccountRefresh,
-  runAsAnStudioServiceAccount,
 } from "./an-studio-service-account.js";
+export {
+  AnStudioAccountError,
+  getAnStudioKey,
+  linkAnStudioKey,
+  removeAnStudioMember,
+  type AnStudioOwner,
+} from "./an-studio-account.js";
 
 export {
   sendEmail,

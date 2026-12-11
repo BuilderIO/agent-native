@@ -1608,6 +1608,10 @@ const comments = {
   suggestionRemoveParagraph: "단락 “{{text}}” 삭제",
   suggestionFormat: "“{{text}}” 서식 지정: {{formats}}",
   suggestionRemoveFormat: "“{{text}}” 서식 제거: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” 뒤에 줄바꿈 추가",
+  suggestionRemoveLineBreak: "“{{text}}” 뒤의 줄바꿈 제거",
+  suggestionAddParagraphBreak: "“{{text}}” 뒤에 단락 나누기 추가",
+  suggestionRemoveParagraphBreak: "“{{text}}” 뒤의 단락 나누기 제거",
   suggestionDetails: "제안 세부정보",
   proposalEditCount_other: "편집 {{count}}개",
   acceptRemaining: "나머지 수락",
@@ -2259,6 +2263,7 @@ const overrides = {
     t3NewThread: "새 스레드",
     t3PickedThread: "선택한 스레드",
     t3LastAnsweredHere: "이 페이지에서 마지막으로 답한 스레드",
+    t3AnsweringThisDiscussion: "이 토론에 답하고 있는 스레드",
     t3OtherThreads: "최근 스레드",
     t3NoThreads: "일치하는 스레드가 없습니다.",
     t3ThreadsLoadFailed:

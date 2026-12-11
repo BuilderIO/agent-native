@@ -3,6 +3,16 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-08
+
+### Improved
+
+- Clips links to the Agent-Native desktop app for macOS.
+
+### Changed
+
+- Asking for access to a private clip now works the way it does in Content. A link you can't open says whether you don't have access, the clip doesn't exist, or it's in the trash. Signed in, you can request access with an optional note; signed out, you sign in first and come back to the link. The owner gets one notification and one email, and approves from the email, the notification or the Share dialog; your open page then turns into the clip. Approval links from emails sent before this change open the clip instead.
+
 ## 2026-11-30
 
 ### Improved
@@ -12,6 +22,13 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - A brief server error from the upload service at the start or end of an upload is now retried instead of failing the recording.
+
+## 2026-11-28
+
+### Fixed
+
+- Fixed browser recordings on self-hosted private storage never getting their seek index, which made them stall in Firefox-based browsers
+- The editor's playhead follows playback again, and the chosen speed applies from the start.
 
 ## 2026-11-27
 
@@ -164,6 +181,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Added
 
 - Agents connected to Clips over MCP can see a recording's frames as images
+
+### Fixed
+
+- When saving part of a clip is slow after a pause or during a recording longer than five minutes, Clips now waits up to two minutes for it to finish instead of giving up after ten seconds.
 
 ## 2026-11-03
 
@@ -1286,49 +1307,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Meeting microphone transcription works reliably from the first start.
 - Workflow generation now stops retrying after repeated failures instead of remaining active indefinitely.
-
-## 2026-07-29
-
-### Added
-
-- Comments can now be edited after posting.
-
-### Improved
-
-- Clip share emails now open with who shared the clip, add a Summarize with AI button, and include a copyable agent link with reply-to the sender.
-- Download actions now use a shorter, clearer label.
-- Embedded bug reports now return a temporary agent-readable link with transcript, timestamped frames, and diagnostics.
-- Finished meeting pills now have a clear close button.
-- Organization name, logo, brand color, and default visibility now live in Settings → Organization alongside members, and the duplicate Profile box was removed from General.
-- Sidebar footers now keep Feedback, Search, and Collapse together without a separate language shortcut.
-- When a meeting wraps up, the recording pill now shows a green 'Meeting finished' banner with a button to open the meeting notes.
-
-### Fixed
-
-- Clearing all recording edits no longer leaves the editor unresponsive.
-- Edited clips now start after trimmed intros and recover instead of getting stuck when a browser cannot start the video.
-- Fixed system-audio recordings picking up your microphone in their transcript.
-- Meeting cards no longer flicker or disappear when hovered in Chrome.
-- Meeting notes no longer transcribe the other side twice when you are on speakers instead of headphones
-- The desktop camera preview now closes after a recording finishes instead of lingering as a black circle.
-- Transcript lines on the meeting page no longer jump to the recording when clicked.
-
-## 2026-07-28
-
-### Improved
-
-- Copied share links no longer leave an unnecessary confirmation banner in the desktop popover.
-- Public Clips share buttons now use a clean text-only label
-
-### Fixed
-
-- Browser recordings no longer save a truncated transcript as complete when speech recognition stops early
-- Browser recordings no longer stop transcribing partway through; a partial live transcript is now flagged instead of saved as the finished one.
-- Desktop full-screen clips now get an instant local transcript (and a real title) instead of waiting on cloud transcription
-- Long transcriptions no longer show a false 'transcription stopped' error while they are still running
-- Playback skip controls no longer show overlapping numbers.
-- Profile avatars now appear in viewer and share-access lists.
-- Restarting for an update now installs the newest release instead of a stale download that immediately asks you to restart again.
-- The meeting recording pill now anchors to the right edge of the screen, shows a live waveform that reacts to both you and other speakers, and reads as a proper pill.
 
 For the full list of updates, see the [changelog folder](./changelog/).

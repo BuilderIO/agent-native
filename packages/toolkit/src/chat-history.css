@@ -138,19 +138,27 @@
   overflow: hidden;
   overflow: clip;
   opacity: 1;
+  visibility: visible;
   clip-path: inset(0);
   interpolate-size: allow-keywords;
   transition:
     height 200ms var(--ease-collapse),
     opacity 150ms ease,
-    clip-path 200ms var(--ease-collapse);
+    clip-path 200ms var(--ease-collapse),
+    visibility 0s linear 0s;
 }
 
 .an-chat-history-rail__collapse[data-state="closed"] {
   height: 0;
   opacity: 0;
+  visibility: hidden;
   clip-path: inset(0 0 100% 0);
   pointer-events: none;
+  transition:
+    height 200ms var(--ease-collapse),
+    opacity 150ms ease,
+    clip-path 200ms var(--ease-collapse),
+    visibility 0s linear 200ms;
 }
 
 @starting-style {
@@ -168,17 +176,31 @@
     transition:
       max-height 200ms var(--ease-collapse),
       opacity 150ms ease,
-      clip-path 200ms var(--ease-collapse);
+      clip-path 200ms var(--ease-collapse),
+      visibility 0s linear 0s;
   }
 
   .an-chat-history-rail__collapse[data-state="closed"] {
     max-height: 0;
+    transition:
+      max-height 200ms var(--ease-collapse),
+      opacity 150ms ease,
+      clip-path 200ms var(--ease-collapse),
+      visibility 0s linear 200ms;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .an-chat-history-rail__collapse {
-    transition: opacity 150ms ease;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 0s;
+  }
+
+  .an-chat-history-rail__collapse[data-state="closed"] {
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
   }
 }
 

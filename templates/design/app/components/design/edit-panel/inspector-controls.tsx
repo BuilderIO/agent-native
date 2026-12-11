@@ -6,7 +6,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconGripVertical } from "@tabler/icons-react";
+import { DragHandleDots2Icon } from "@radix-ui/react-icons";
 import { useRef, useState, type DragEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -197,7 +197,7 @@ export function RowDragHandle({
         aria-label={label}
         className="cursor-grab opacity-0 group-hover:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
       >
-        <IconGripVertical className="pointer-events-none" />
+        <DragHandleDots2Icon className="pointer-events-none" />
       </IconButton>
       {dropIndicator ? (
         <span

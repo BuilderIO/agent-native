@@ -8,14 +8,18 @@ import {
   Radio,
 } from "@agent-native/toolkit/ui/base-ui/radio-group";
 
-<RadioGroup aria-label="Billing cadence" defaultValue="monthly">
-  <label>
-    <Radio value="monthly" /> Monthly
-  </label>
-  <label>
-    <Radio value="annual" /> Annual
-  </label>
-</RadioGroup>;
+export function Example() {
+  return (
+    <RadioGroup aria-label="Billing cadence" defaultValue="monthly">
+      <label>
+        <Radio value="monthly" /> Monthly
+      </label>
+      <label>
+        <Radio value="annual" /> Annual
+      </label>
+    </RadioGroup>
+  );
+}
 ```
 
 Place a `RadioIndicator` inside a `Radio` to customize its selection mark.

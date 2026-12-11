@@ -1,12 +1,13 @@
 import {
+  AspectRatioIcon,
+  ColumnSpacingIcon,
+  ColumnsIcon,
+  GridIcon,
+  RowsIcon,
+} from "@radix-ui/react-icons";
+import {
   IconArrowsHorizontal,
   IconArrowsVertical,
-  IconGridDots,
-  IconLayoutColumns,
-  IconLayoutRows,
-  IconLink,
-  IconLinkOff,
-  IconSpacingHorizontal,
   IconTextWrap,
 } from "@tabler/icons-react";
 import * as React from "react";
@@ -46,6 +47,7 @@ import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 import { activeElementInRoot } from "./surface-target.js";
 import { Text } from "./text.js";
 import { Toggle } from "./toggle.js";
+import { TokenChip } from "./token-chip.js";
 
 /** Evaluate a mixed edit against one original value. Reject the edit if any result is null. */
 export function evaluateRelativeEdit(
@@ -100,6 +102,8 @@ export type PropertyTextCommit =
 export interface PropertyNumberApi {
   /** Drops an uncommitted draft and shows the field's value again. */
   resetDraft: () => void;
+  /** Commits `text` as if it were typed into the field and Enter pressed. */
+  commitText: (text: string) => void;
   focus: () => void;
   blur: () => void;
 }
@@ -134,6 +138,8 @@ export interface PropertyNumberProps extends Pick<
   onRelativeEdit?: (edit: PropertyRelativeEdit) => void;
   /** Text shown in place of the number, such as "Auto"; typing is then read by `onTextCommit`. */
   textValue?: string | undefined;
+  /** The bound token's resolved value, shown as a chip until the field is focused or edited. */
+  tokenChip?: string | undefined;
   /** Reads the typed text before it is parsed as a number; with `expressions` only. */
   onTextCommit?: (text: string) => PropertyTextCommit;
   /** Reports rejected math on blur or Enter. Supply a localized `error` to explain it. */
@@ -143,10 +149,10 @@ export interface PropertyNumberProps extends Pick<
   /** Runs before the field's own keys; call `preventDefault` to skip them. */
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
   /** Attributes for the input itself, such as the ARIA of a combobox. */
-  inputProps?: React.AriaAttributes & { role?: React.AriaRole } & Record<
-      `data-${string}`,
-      string | undefined
-    >;
+  inputProps?: React.AriaAttributes & {
+    role?: React.AriaRole;
+    title?: string | undefined;
+  } & Record<`data-${string}`, string | undefined>;
   apiRef?: React.MutableRefObject<PropertyNumberApi | null>;
   /** Steppers after the text, named by these labels. */
   steppers?: { decrement: string; increment: string };
@@ -172,6 +178,7 @@ export function PropertyNumber({
   expressions,
   onRelativeEdit,
   textValue,
+  tokenChip,
   onTextCommit,
   onInvalidExpression,
   onDraftChange,
@@ -187,7 +194,7 @@ export function PropertyNumber({
   const pending = React.useRef(false);
   const typing = React.useRef(false);
   const [revision, reset] = React.useReducer((n: number) => n + 1, 0);
-  const [draft, setDraft] = React.useState<string | null>(null);
+  const [draftText, setDraft] = React.useState<string | null>(null);
   const [held, setHeld] = React.useState<string | null>(null);
   const [scrubbed, setScrubbed] = React.useState<number | null>(null);
   const input = React.useRef<HTMLInputElement>(null);
@@ -243,6 +250,8 @@ export function PropertyNumber({
   function show(next: number | null) {
     return next === null || !math ? "" : formatScrubValue(next, math);
   }
+  const chip =
+    tokenChip !== undefined && draftText === null && scrubbed === null;
   const currentText = math
     ? scrubbed !== null
       ? show(scrubbed)
@@ -303,9 +312,10 @@ export function PropertyNumber({
         ? "keyboard"
         : "commit";
   }
-  function applyText(delta?: number, altKey = false) {
+  function applyText(delta?: number, altKey = false, typed?: string) {
     if (!math) return;
     const keyboard = delta !== undefined;
+    const draft = typed ?? draftText;
     if (draft === null && !keyboard) return;
     const text = draft ?? held;
     const hasDraft = draft !== null && draft !== currentText;
@@ -373,6 +383,8 @@ export function PropertyNumber({
       commit(next, keyboard ? "keyboard" : "commit", altKey);
     else setHeld(show(next));
   }
+  const applyTextRef = React.useRef(applyText);
+  applyTextRef.current = applyText;
   React.useImperativeHandle(
     apiRef,
     () => ({
@@ -381,6 +393,7 @@ export function PropertyNumber({
         setHeld(null);
         typing.current = false;
       },
+      commitText: (text) => applyTextRef.current(undefined, false, text),
       focus: () => input.current?.focus(),
       blur: () => input.current?.blur(),
     }),
@@ -396,7 +409,7 @@ export function PropertyNumber({
         ? {
             smallStep: baseStep / 10,
             largeStep: baseStep * 10,
-            inputValue: draft ?? held ?? currentText,
+            inputValue: draftText ?? held ?? currentText,
           }
         : {})}
       id={props.id ?? fieldId}
@@ -413,6 +426,7 @@ export function PropertyNumber({
       }
       value={scrubbed ?? value}
       placeholder={placeholder}
+      data-token-chip={chip ? "" : undefined}
       onFocus={(event) => {
         const field = event.currentTarget;
         if (math) field.select();
@@ -536,6 +550,11 @@ export function PropertyNumber({
             {prefix}
           </NumberFieldScrubArea>
         ))}
+      {chip && (
+        <InputSlot side="left" className="property-token-chip" aria-hidden>
+          <TokenChip>{tokenChip}</TokenChip>
+        </InputSlot>
+      )}
       {suffix != null && <InputSlot side="right">{suffix}</InputSlot>}
       {steppers && <NumberFieldDecrement aria-label={steppers.decrement} />}
       {steppers && <NumberFieldIncrement aria-label={steppers.increment} />}
@@ -748,7 +767,7 @@ export function LayoutDimensions({
           aria-pressed={locked}
           onPressedChange={onLockChange}
         >
-          {locked === true ? <IconLink /> : <IconLinkOff />}
+          <AspectRatioIcon />
         </Toggle>
       )}
     </InspectorGrid>
@@ -766,9 +785,9 @@ export interface AutoLayoutValue {
   clip: boolean;
 }
 const modes = [
-  { value: "row", label: "Horizontal", Icon: IconLayoutColumns },
-  { value: "column", label: "Vertical", Icon: IconLayoutRows },
-  { value: "grid", label: "Grid", Icon: IconGridDots },
+  { value: "row", label: "Horizontal", Icon: ColumnsIcon },
+  { value: "column", label: "Vertical", Icon: RowsIcon },
+  { value: "grid", label: "Grid", Icon: GridIcon },
 ] as const;
 type LayoutCopy =
   | "row"
@@ -891,7 +910,7 @@ export function AutoLayoutControls({
             <IconTextWrap />
           </Toggle>
         )}
-        {spacing("gap", "Gap", <IconSpacingHorizontal />)}
+        {spacing("gap", "Gap", <ColumnSpacingIcon />)}
       </InspectorGrid>
       <InspectorGrid>
         {spacing("paddingX", "Horizontal padding", <IconArrowsHorizontal />)}

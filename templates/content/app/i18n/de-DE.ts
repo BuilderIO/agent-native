@@ -1669,6 +1669,10 @@ const comments = {
   suggestionRemoveParagraph: "Absatz „{{text}}“ entfernen",
   suggestionFormat: "„{{text}}“ formatieren: {{formats}}",
   suggestionRemoveFormat: "Formatierung von „{{text}}“ entfernen: {{formats}}",
+  suggestionAddLineBreak: "Zeilenumbruch nach „{{text}}“ einfügen",
+  suggestionRemoveLineBreak: "Zeilenumbruch nach „{{text}}“ entfernen",
+  suggestionAddParagraphBreak: "Absatzumbruch nach „{{text}}“ einfügen",
+  suggestionRemoveParagraphBreak: "Absatzumbruch nach „{{text}}“ entfernen",
   suggestionDetails: "Vorschlagsdetails",
   proposalEditCount_one: "{{count}} Änderung",
   proposalEditCount_other: "{{count}} Änderungen",
@@ -2346,6 +2350,7 @@ const overrides = {
     t3NewThread: "Neuer Thread",
     t3PickedThread: "Gewählter Thread",
     t3LastAnsweredHere: "Hat zuletzt auf dieser Seite geantwortet",
+    t3AnsweringThisDiscussion: "Antwortet in dieser Diskussion",
     t3OtherThreads: "Letzte Threads",
     t3NoThreads: "Keine passenden Threads.",
     t3ThreadsLoadFailed:
