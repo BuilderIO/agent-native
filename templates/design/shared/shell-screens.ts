@@ -41,7 +41,14 @@ function titleFromPath(path: string): string {
   const trimmed = path.replace(/^\/+|\/+$/g, "");
   if (!trimmed) return "Home";
   const last = trimmed.split("/").pop() ?? trimmed;
-  return last.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  // Capitalize the first letter of each word. `\b\w` only knows ASCII letters,
+  // so it turned "über" into "üBer" and left "élan" lower case.
+  return last
+    .replace(/[-_]+/g, " ")
+    .replace(
+      /(^|[^\p{L}\p{N}])(\p{L})/gu,
+      (_, before: string, letter: string) => `${before}${letter.toUpperCase()}`,
+    );
 }
 
 function uniqueFilename(path: string, used: Set<string>): string {
