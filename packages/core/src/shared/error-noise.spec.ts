@@ -201,6 +201,10 @@ describe("classifyErrorNoise — browser", () => {
       { ...betaEvent, value: "Failed to fetch (api.example.com)" },
       {
         ...betaEvent,
+        value: "Failed to fetch (api.vector.co.evil.com)",
+      },
+      {
+        ...betaEvent,
         stack: betaEvent.stack.replaceAll(
           "https://cdn.vector.co/pixel.js",
           "https://cdn.other-vendor.com/pixel.js",
