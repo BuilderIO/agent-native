@@ -22,7 +22,8 @@ function splitExtension(name: string): { stem: string; extension: string } {
   const dot = name.lastIndexOf(".");
   // A leading dot (".env") is part of the name, not an extension. So is a dot
   // that only ends a word or a number in a title ("Sales vs. Target",
-  // "Revenue v2.5") or sits in a folder name ("v1.2/notes").
+  // "Revenue v2.5") or sits in a folder name ("v1.2/notes"). A digits-only
+  // suffix such as ".5" is never an extension; one needs at least one letter.
   return dot > 0 && EXTENSION.test(name.slice(dot))
     ? { stem: name.slice(0, dot), extension: name.slice(dot) }
     : { stem: name, extension: "" };
