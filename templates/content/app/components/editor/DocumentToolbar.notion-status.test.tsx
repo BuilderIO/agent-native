@@ -273,6 +273,28 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     );
   });
 
+  it("opens setup from the keyboard with focus inside it", async () => {
+    mocks.connectionResponse = Promise.resolve({
+      body: { connected: false },
+      status: 200,
+    });
+    await renderToolbar();
+    await openPageActions();
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
+    await act(async () =>
+      notionItem()?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      ),
+    );
+    await vi.waitFor(() =>
+      expect(document.activeElement?.textContent).toBe(
+        "editor.toolbar.setUpNotion",
+      ),
+    );
+  });
+
   it("closes setup when a connection refetch fails despite a cached disconnected answer", async () => {
     mocks.connectionResponse = Promise.resolve({
       body: { connected: false },

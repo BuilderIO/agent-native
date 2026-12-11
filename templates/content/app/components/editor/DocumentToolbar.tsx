@@ -2654,11 +2654,15 @@ export function DocumentToolbar({
                       <DropdownMenuItem
                         disabled={notionStatusPending}
                         aria-busy={notionStatusChecking || undefined}
-                        onClick={(event) => {
+                        onKeyDown={(event) => {
                           notionOpenedByKeyboardRef.current =
-                            event.detail === 0;
+                            !open &&
+                            (event.key === "Enter" || event.key === " ");
                         }}
                         onSelect={(event) => event.preventDefault()}
+                        onPointerMove={(event) => {
+                          if (open) event.preventDefault();
+                        }}
                         onPointerLeave={(event) => {
                           if (open) event.preventDefault();
                         }}
@@ -2689,6 +2693,7 @@ export function DocumentToolbar({
                         if (!notionOpenedByKeyboardRef.current) {
                           event.preventDefault();
                         }
+                        notionOpenedByKeyboardRef.current = false;
                       }}
                     >
                       {!isConnected ? (
