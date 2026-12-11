@@ -3599,6 +3599,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "显示 {{total}} 个数据点中最新的 {{shown}} 个",
   "sqlDashboard.waterfallTotal": "总计",
+  "sqlDashboard.waterfallSubtotal": "小计",
   "sqlDashboard.waterfallIncrease": "增加",
   "sqlDashboard.waterfallDecrease": "减少",
   "sqlDashboard.rowsNotDrawnNonNumericPoint":

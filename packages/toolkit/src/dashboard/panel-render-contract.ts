@@ -852,7 +852,13 @@ function collectIgnoredConfig(
         "a horizontal bar chart has no date axis to mark, so events are not drawn.",
     });
   }
-  if (isRecord(config?.errorKeys)) {
+  if (isRecord(config?.errorKeys) && percentStack) {
+    ignored.push({
+      key: "errorKeys",
+      reason:
+        'stackMode "percent" plots shares of 100%, and error columns are in the series\' own units, so error bars are not drawn.',
+    });
+  } else if (isRecord(config?.errorKeys)) {
     const notSeries = Object.keys(config.errorKeys).filter(
       (key) => !plotted.has(key),
     );
@@ -1213,13 +1219,17 @@ export function planPanelRender(
     panel.chartType === "heatmap"
       ? resolveHeatmapKeys(limitChartRows(rows, panel.chartType), config)
       : null;
+  const extendedRows = isExtendedChartType(panel.chartType)
+    ? limitChartRows(rows, panel.chartType)
+    : rows;
   const extended =
     isExtendedChartType(panel.chartType) && !noRows
       ? buildExtendedChartData(
           panel.chartType,
-          limitChartRows(rows, panel.chartType),
+          extendedRows,
           config,
           xKey,
+          extendedRows.length < rows.length,
         )
       : null;
   const empty =

@@ -441,7 +441,7 @@ reads. Missing keys fall back to the first suitable column.
 | How far is each item toward a target? | `radial-bar` | one row per ring | `xKey`, `yKey`, `maxValue` (the full ring; largest value by default) |
 | What share does each part of a whole take, nested? | `treemap` or `sunburst` | one row per leaf with a positive value | `pathKeys` (outermost level first), `yKey` |
 | Where does a quantity flow from and to? | `sankey` | one row per flow | `sourceKey`, `targetKey`, `yKey` |
-| What added up to a total, step by step? | `waterfall` | one row per change, in order | `xKey`, `yKey` (a signed change); the chart adds the total bar |
+| What added up to a total, step by step? | `waterfall` | one row per change, in order; a starting value goes in the first row | `xKey`, `yKey` (a signed change); the chart adds the total bar; `colors` is `[increase, decrease, total]` |
 
 Display settings on existing types:
 
@@ -454,12 +454,15 @@ Display settings on existing types:
 - `donut: true` on `pie`.
 - `brush: true` on `line`, `area` or `bar` adds a zoom slider for long ranges.
 - `errorKeys: { "<yKey>": "<error column>" }` on `line` or `bar` draws ± error
-  bars from that column.
+  bars from that column. A percent stack plots shares, so it draws none.
 
 Rows a chart cannot draw (a non-numeric scatter point, a zero or negative
-treemap value, a Sankey flow that would close a loop) are left out and counted
-under the chart and in the panel check; fix the SQL rather than accepting the
-note. Emailed reports show these seven types as their rows with a note, draw
+treemap value, a Sankey row with a blank endpoint, or the smallest Sankey flow
+that would close a loop) are left out and counted under the chart and in the
+panel check; fix the SQL rather than accepting the note. When a waterfall has
+more rows than the chart draws, its last bar is a subtotal of the drawn steps.
+A treemap or sunburst opens a drill-down on click only when it has one level
+keyed on `xKey`. Emailed reports show these seven types as their rows with a note, draw
 horizontal bars upright, and draw percent stacks as plain stacks.
 
 ## Key-Date Event Markers

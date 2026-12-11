@@ -3952,6 +3952,7 @@ const messages = {
   "sqlDashboard.chartPointLimitNewest":
     "Showing the newest {{shown}} of {{total}} points",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Increase",
   "sqlDashboard.waterfallDecrease": "Decrease",
   "sqlDashboard.rowsNotDrawnNonNumericPoint":

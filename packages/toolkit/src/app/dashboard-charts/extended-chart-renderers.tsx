@@ -139,6 +139,14 @@ export interface ExtendedChartRendererProps {
 /** Draws every chart type in `EXTENDED_CHART_TYPES`. */
 export function ExtendedChartRenderer(props: ExtendedChartRendererProps) {
   const { chartType, extended } = props;
+  // A click names one node, and drill-down matches it against xKey. Only one
+  // level keyed on xKey says which rows that is; a deeper path would match
+  // every row sharing the leaf's name under any parent.
+  const hierarchyProps: ExtendedChartRendererProps =
+    extended?.kind === "hierarchy" &&
+    !(extended.pathKeys.length === 1 && extended.pathKeys.at(0) === props.xKey)
+      ? { ...props, onDatumClick: undefined }
+      : props;
   let chart: ReactNode = null;
   switch (chartType) {
     case "radar":
@@ -154,12 +162,12 @@ export function ExtendedChartRenderer(props: ExtendedChartRendererProps) {
       break;
     case "treemap":
       if (extended?.kind === "hierarchy") {
-        chart = <TreemapRenderer {...props} nodes={extended.nodes} />;
+        chart = <TreemapRenderer {...hierarchyProps} nodes={extended.nodes} />;
       }
       break;
     case "sunburst":
       if (extended?.kind === "hierarchy") {
-        chart = <SunburstRenderer {...props} nodes={extended.nodes} />;
+        chart = <SunburstRenderer {...hierarchyProps} nodes={extended.nodes} />;
       }
       break;
     case "sankey":
@@ -312,7 +320,7 @@ export function HorizontalBarRenderer({
             <ChartBrush
               dataKey={xValue}
               formatLabel={categoryLabel}
-              onChange={brushWindow.onChange}
+              brushWindow={brushWindow}
             />
           ) : null}
         </BarChart>
@@ -940,7 +948,6 @@ function SankeyRenderer({
 
 function WaterfallRenderer({
   rows,
-  xKey,
   data: waterfall,
   panel,
   onDatumClick,
@@ -956,7 +963,11 @@ function WaterfallRenderer({
     total: configured?.at(2) ?? WATERFALL_COLORS.total,
   };
   const valueFormatter = useValueFormatter(panel.config?.yFormatter);
-  const totalLabel = t("sqlDashboard.waterfallTotal");
+  const totalLabel = t(
+    waterfall.partial
+      ? "sqlDashboard.waterfallSubtotal"
+      : "sqlDashboard.waterfallTotal",
+  );
   const stepLabel = useCallback(
     (step: WaterfallStep) =>
       step.kind === "total" ? totalLabel : formatXLabel(step.label, panel),
@@ -973,18 +984,47 @@ function WaterfallRenderer({
           ? "sqlDashboard.waterfallIncrease"
           : kind === "decrease"
             ? "sqlDashboard.waterfallDecrease"
-            : "sqlDashboard.waterfallTotal",
+            : waterfall.partial
+              ? "sqlDashboard.waterfallSubtotal"
+              : "sqlDashboard.waterfallTotal",
       ),
-    [t],
+    [t, waterfall.partial],
   );
-  const drilldownItems = useChartDrilldownItems(
-    rows,
-    xKey,
-    EMPTY_DRILLDOWN_SERIES,
-    (value) => formatXLabel(String(value ?? ""), panel),
-    (key) => key,
-    [waterfall.yKey],
-    valueFormatter,
+  const stepDatum = useCallback(
+    (step: WaterfallStep | undefined) =>
+      step?.rowIndex === undefined
+        ? null
+        : rowDatum(
+            rows,
+            step.rowIndex,
+            waterfall.xKey,
+            undefined,
+            waterfall.yKey,
+          ),
+    [rows, waterfall.xKey, waterfall.yKey],
+  );
+  // The drawn steps, not the rows: a row with no number has no bar to pick.
+  const drawnSteps = useMemo(
+    () => steps.filter((step) => step.kind !== "total"),
+    [steps],
+  );
+  const drilldownItems = useCallback(
+    (offset: number, limit: number) => ({
+      total: drawnSteps.length,
+      items: drawnSteps.slice(offset, offset + limit).flatMap((step) => {
+        const datum = stepDatum(step);
+        return datum
+          ? [
+              {
+                datum,
+                label: stepLabel(step),
+                valueLabel: valueFormatter(step.delta),
+              },
+            ]
+          : [];
+      }),
+    }),
+    [drawnSteps, stepDatum, stepLabel, valueFormatter],
   );
 
   return (
@@ -992,7 +1032,7 @@ function WaterfallRenderer({
       panel={panel}
       legendKeys={[]}
       colors={[]}
-      drilldownItems={rows.length > 0 ? drilldownItems : undefined}
+      drilldownItems={drawnSteps.length > 0 ? drilldownItems : undefined}
       onDatumClick={onDatumClick}
     >
       <ChartResponsiveContainer>
@@ -1040,11 +1080,7 @@ function WaterfallRenderer({
               ? {
                   style: { cursor: "pointer" },
                   onClick: (_entry: unknown, index: number) => {
-                    const rowIndex = steps.at(index)?.rowIndex;
-                    const datum =
-                      rowIndex === undefined
-                        ? null
-                        : rowDatum(rows, rowIndex, xKey);
+                    const datum = stepDatum(steps.at(index));
                     if (datum) onDatumClick(datum);
                   },
                 }

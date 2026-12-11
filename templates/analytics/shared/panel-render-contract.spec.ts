@@ -1474,7 +1474,7 @@ describe("chart types beyond line, bar and pie", () => {
       {
         key: "targetKey",
         reason:
-          "1 row not drawn (flow that would close a loop, which a Sankey chart cannot draw); 1 row not drawn (flow from a node to itself)",
+          "1 row not drawn (flow from a node to itself); 1 row not drawn (flow that would close a loop, which a Sankey chart cannot draw)",
       },
     ]);
     expect(plan.renderedRowCount).toBe(1);
@@ -1503,6 +1503,7 @@ describe("chart types beyond line, bar and pie", () => {
     const config = {
       stackMode: "percent" as const,
       rightYKeys: ["small"],
+      errorKeys: { big: "small" },
     };
     expect(
       orderPanelSeries(rows, ["small", "big"], { chartType: "bar", config }),
@@ -1511,7 +1512,7 @@ describe("chart types beyond line, bar and pie", () => {
       planPanelRender(rows, { chartType: "bar", config }).ignoredConfig.map(
         ({ key }) => key,
       ),
-    ).toContain("rightYKeys");
+    ).toEqual(expect.arrayContaining(["rightYKeys", "errorKeys"]));
   });
 
   it("leaves the plan of an existing chart type unchanged", () => {

@@ -446,6 +446,8 @@ function PercentYAxis() {
 export function errorBar(panel: SqlPanel, key: string, direction?: "x" | "y") {
   const errorKey = panel.config?.errorKeys?.[key];
   if (typeof errorKey !== "string" || !errorKey) return null;
+  // Error columns are in the series' units; a percent stack plots shares.
+  if (panel.config?.stackMode === "percent") return null;
   return (
     <ErrorBar
       dataKey={errorKey}
@@ -472,6 +474,10 @@ export function useBrushWindow(
     end: number;
   } | null>(null);
   const current = brushWindow && brushWindow.rows === rows ? brushWindow : null;
+  // The Brush is controlled by this window: Recharts keeps its own range
+  // across a data change, and clicks would then map into the wrong rows.
+  const startIndex = current?.start ?? 0;
+  const endIndex = current?.end ?? Math.max(rows.length - 1, 0);
   const visibleRows = useMemo(
     () =>
       enabled && current ? rows.slice(current.start, current.end + 1) : rows,
@@ -486,17 +492,17 @@ export function useBrushWindow(
     },
     [rows],
   );
-  return { visibleRows, onChange };
+  return { visibleRows, onChange, startIndex, endIndex };
 }
 
 export function ChartBrush({
   dataKey,
   formatLabel,
-  onChange,
+  brushWindow,
 }: {
   dataKey: (row: Record<string, unknown>) => unknown;
   formatLabel: (value: unknown) => string;
-  onChange: (range: { startIndex?: number; endIndex?: number }) => void;
+  brushWindow: ReturnType<typeof useBrushWindow>;
 }) {
   return (
     <Brush
@@ -506,7 +512,9 @@ export function ChartBrush({
       stroke="hsl(var(--muted-foreground))"
       fill="hsl(var(--card))"
       tickFormatter={formatLabel}
-      onChange={onChange}
+      startIndex={brushWindow.startIndex}
+      endIndex={brushWindow.endIndex}
+      onChange={brushWindow.onChange}
     />
   );
 }
@@ -3357,7 +3365,7 @@ export function BarRenderer({
             <ChartBrush
               dataKey={xValue}
               formatLabel={xLabelFormatter}
-              onChange={brushWindow.onChange}
+              brushWindow={brushWindow}
             />
           ) : null}
           {renderEventMarkers(
@@ -3675,7 +3683,7 @@ export function TimeSeriesRenderer({
     <ChartBrush
       dataKey={xValue}
       formatLabel={xLabelFormatter}
-      onChange={brushWindow.onChange}
+      brushWindow={brushWindow}
     />
   ) : null;
 

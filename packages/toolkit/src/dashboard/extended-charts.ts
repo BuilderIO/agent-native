@@ -77,6 +77,8 @@ export interface WaterfallData {
   xKey: string;
   yKey: string;
   steps: WaterfallStep[];
+  /** The rows were point-limited, so the last bar is a subtotal of the shown steps. */
+  partial: boolean;
 }
 
 export type ExtendedChartData = (
@@ -278,8 +280,8 @@ export function buildHierarchyData(
 }
 
 /**
- * One link per source → target pair, summed. Recharts' Sankey loops forever on
- * a cycle, so a link that would close one is dropped and counted.
+ * One link per source → target pair, summed. A row with a blank endpoint, a
+ * flow to itself, or a flow that would close a loop is dropped and counted.
  */
 export function buildSankeyData(
   rows: Record<string, unknown>[],
@@ -316,10 +318,45 @@ export function buildSankeyData(
     }
     return index;
   };
-  const linkValues = new Map<
+
+  const counts: Partial<Record<SkippedRows["reason"], number>> = {};
+  const skip = (reason: SkippedRows["reason"], rowCount = 1) => {
+    counts[reason] = (counts[reason] ?? 0) + rowCount;
+  };
+  const flows = new Map<
     string,
-    { source: number; target: number; value: number }
+    { source: number; target: number; value: number; rows: number }
   >();
+  for (const row of rows) {
+    const value = toNumber(row[valueKey]);
+    if (value === null || value <= 0) {
+      skip("non-positive-value");
+      continue;
+    }
+    const sourceName = label(row[sourceKey]).trim();
+    const targetName = label(row[targetKey]).trim();
+    if (!sourceName || !targetName) {
+      skip("missing-endpoint");
+      continue;
+    }
+    if (sourceName === targetName) {
+      skip("self-link");
+      continue;
+    }
+    const source = indexOf(sourceName);
+    const target = indexOf(targetName);
+    const id = `${source}\u0000${target}`;
+    const flow = flows.get(id);
+    if (flow) {
+      flow.value += value;
+      flow.rows += 1;
+    } else {
+      flows.set(id, { source, target, value, rows: 1 });
+    }
+  }
+
+  // Recharts' Sankey loops forever on a cycle. Keeping the biggest flows first
+  // drops the same, smallest, loop-closing flow whatever order SQL returns rows in.
   const next = new Map<number, Set<number>>();
   const reaches = (from: number, to: number): boolean => {
     const seen = new Set<number>();
@@ -333,39 +370,28 @@ export function buildSankeyData(
     }
     return false;
   };
-
-  const counts: Partial<Record<SkippedRows["reason"], number>> = {};
-  const skip = (reason: SkippedRows["reason"]) => {
-    counts[reason] = (counts[reason] ?? 0) + 1;
-  };
-  for (const row of rows) {
-    const value = toNumber(row[valueKey]);
-    if (value === null || value <= 0) {
-      skip("non-positive-value");
+  const byName = (index: number) => nodes.at(index)?.name ?? "";
+  const ranked = Array.from(flows.values()).sort(
+    (a, b) =>
+      b.value - a.value ||
+      byName(a.source).localeCompare(byName(b.source)) ||
+      byName(a.target).localeCompare(byName(b.target)),
+  );
+  const keptFlows = new Set<(typeof ranked)[number]>();
+  for (const flow of ranked) {
+    if (reaches(flow.target, flow.source)) {
+      skip("cycle-link", flow.rows);
       continue;
     }
-    const sourceName = label(row[sourceKey]);
-    const targetName = label(row[targetKey]);
-    if (sourceName === targetName) {
-      skip("self-link");
-      continue;
-    }
-    const source = indexOf(sourceName);
-    const target = indexOf(targetName);
-    const id = `${source}\u0000${target}`;
-    if (!linkValues.has(id) && reaches(target, source)) {
-      skip("cycle-link");
-      continue;
-    }
-    const link = linkValues.get(id);
-    if (link) link.value += value;
-    else linkValues.set(id, { source, target, value });
-    const targets = next.get(source) ?? new Set<number>();
-    targets.add(target);
-    next.set(source, targets);
+    keptFlows.add(flow);
+    const targets = next.get(flow.source) ?? new Set<number>();
+    targets.add(flow.target);
+    next.set(flow.source, targets);
   }
 
-  const links = Array.from(linkValues.values());
+  const links = Array.from(flows.values()).filter((flow) =>
+    keptFlows.has(flow),
+  );
   const linked = new Set(links.flatMap((link) => [link.source, link.target]));
   // A node whose every link was dropped would float unconnected.
   const kept = nodes.map((_, index) => linked.has(index));
@@ -399,6 +425,7 @@ export function buildWaterfallData(
   config: SqlPanelConfig | undefined,
   fallbackXKey: string,
   totalLabel: string,
+  partial = false,
 ): ExtendedChartData {
   const xKey = present(rows, config?.xKey) ?? fallbackXKey;
   const yKey = configuredValueKey(rows, config, [xKey]);
@@ -436,6 +463,7 @@ export function buildWaterfallData(
     xKey,
     yKey,
     steps,
+    partial,
     skipped: skippedList({ "non-numeric-value": nonNumeric }),
   };
 }
@@ -449,6 +477,8 @@ export function buildExtendedChartData(
   rows: Record<string, unknown>[],
   config: SqlPanelConfig | undefined,
   xKey: string,
+  /** The rows are a point-limited slice of the result. */
+  limited = false,
 ): ExtendedChartData | null {
   switch (chartType) {
     case "scatter":
@@ -459,7 +489,13 @@ export function buildExtendedChartData(
     case "sankey":
       return buildSankeyData(rows, config);
     case "waterfall":
-      return buildWaterfallData(rows, config, xKey, "Total");
+      return buildWaterfallData(
+        rows,
+        config,
+        xKey,
+        limited ? "Subtotal" : "Total",
+        limited,
+      );
     case "radar":
     case "radial-bar":
       return null;

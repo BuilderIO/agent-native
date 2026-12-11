@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  buildExtendedChartData,
   buildHierarchyData,
   buildSankeyData,
   buildScatterData,
@@ -160,6 +161,41 @@ describe("buildSankeyData", () => {
     );
   });
 
+  it("drops the same loop-closing flow whatever the row order", () => {
+    const rows = [
+      { from: "A", to: "B", people: 50 },
+      { from: "B", to: "C", people: 40 },
+      { from: "C", to: "A", people: 5 },
+    ];
+    const names = (input: typeof rows) => {
+      const data = buildSankeyData(input, {
+        sourceKey: "from",
+        targetKey: "to",
+        yKey: "people",
+      });
+      if (data.kind !== "sankey") throw new Error("expected sankey data");
+      return data.links.map(
+        (link) =>
+          `${data.nodes.at(link.source)?.name}>${data.nodes.at(link.target)?.name}`,
+      );
+    };
+    expect(names(rows).sort()).toEqual(["A>B", "B>C"]);
+    expect(names([...rows].reverse()).sort()).toEqual(["A>B", "B>C"]);
+  });
+
+  it("counts a row with a blank endpoint instead of drawing a blank node", () => {
+    const data = buildSankeyData(
+      [
+        { from: "Visit", to: "Signup", people: 50 },
+        { from: "Visit", to: null, people: 7 },
+      ],
+      { sourceKey: "from", targetKey: "to", yKey: "people" },
+    );
+    if (data.kind !== "sankey") throw new Error("expected sankey data");
+    expect(data.nodes.map((node) => node.name)).toEqual(["Visit", "Signup"]);
+    expect(data.skipped).toEqual([{ reason: "missing-endpoint", count: 1 }]);
+  });
+
   it("draws no flow to a blank node when there is no target column", () => {
     const data = buildSankeyData(
       [
@@ -208,5 +244,30 @@ describe("describeSkippedRows", () => {
     ).toBe(
       "2 rows not drawn (flow that would close a loop, which a Sankey chart cannot draw); 1 row not drawn (flow from a node to itself)",
     );
+  });
+});
+
+describe("buildExtendedChartData", () => {
+  it("marks a point-limited waterfall's last bar as a subtotal", () => {
+    const rows = [
+      { step: "Start", change: 100 },
+      { step: "Churn", change: -30 },
+    ];
+    const full = buildExtendedChartData("waterfall", rows, undefined, "step");
+    const limited = buildExtendedChartData(
+      "waterfall",
+      rows,
+      undefined,
+      "step",
+      true,
+    );
+    if (full?.kind !== "waterfall" || limited?.kind !== "waterfall") {
+      throw new Error("expected waterfall data");
+    }
+    expect([full.partial, full.steps.at(-1)?.label]).toEqual([false, "Total"]);
+    expect([limited.partial, limited.steps.at(-1)?.label]).toEqual([
+      true,
+      "Subtotal",
+    ]);
   });
 });
