@@ -4171,6 +4171,40 @@ body[data-clips-route]:not([data-clips-route="popover"]) #root {
   gap: 6px;
 }
 
+.flow-bar-result-copy .flow-bar-suggestion-pair {
+  display: flex;
+  min-width: 0;
+}
+
+.flow-bar-result-copy .flow-bar-suggestion-term {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.flow-bar-result-copy .flow-bar-suggestion-arrow {
+  flex: none;
+  white-space: pre;
+}
+
+:root[dir="rtl"] .flow-bar-result-copy .flow-bar-suggestion-arrow {
+  transform: scaleX(-1);
+}
+
+.flow-bar-result-copy .flow-bar-suggestion-replacement {
+  flex: none;
+  overflow: visible;
+}
+
+.flow-bar-result-copy .flow-bar-result-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.flow-bar-icon-action {
+  width: 28px;
+  padding: 0;
+}
+
 .flow-bar-dismiss {
   display: inline-flex;
   width: 26px;

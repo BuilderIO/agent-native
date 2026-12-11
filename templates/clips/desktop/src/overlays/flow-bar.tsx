@@ -408,7 +408,7 @@ export function FlowBar() {
               <IconCheck size={14} stroke={2.25} aria-hidden="true" />
             )}
             <div className="flow-bar-result-copy">
-              <strong>
+              <strong className="flow-bar-result-wrap">
                 {saveStatus === "saving"
                   ? t("dictateRoute.flowLearnWordSaving")
                   : saveStatus === "saved"
@@ -423,25 +423,34 @@ export function FlowBar() {
           <div className="flow-bar-complete-content flow-bar-suggestion">
             <div className="flow-bar-result-copy">
               <strong>{t("dictateRoute.flowLearnWordQuestion")}</strong>
-              <span>
-                {suggestion.term} → {suggestion.replacement}
+              <span className="flow-bar-suggestion-pair">
+                <span className="flow-bar-suggestion-term">
+                  {suggestion.term}
+                </span>
+                <span className="flow-bar-suggestion-arrow">{" → "}</span>
+                <span className="flow-bar-suggestion-replacement">
+                  {suggestion.replacement}
+                </span>
               </span>
             </div>
             <div className="flow-bar-suggestion-actions">
               <button
                 type="button"
-                className="flow-bar-action"
+                className="flow-bar-action flow-bar-icon-action"
+                aria-label={t("dictateRoute.flowLearnWordIgnore")}
+                title={t("dictateRoute.flowLearnWordIgnore")}
                 onClick={() => answerSuggestion(false)}
               >
-                {t("dictateRoute.flowLearnWordIgnore")}
+                <IconX size={14} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                className="flow-bar-action flow-bar-copy-action"
+                className="flow-bar-action flow-bar-icon-action flow-bar-copy-action"
+                aria-label={t("dictateRoute.flowLearnWordAdd")}
+                title={t("dictateRoute.flowLearnWordAdd")}
                 onClick={() => answerSuggestion(true)}
               >
                 <IconCheck size={14} aria-hidden="true" />
-                {t("dictateRoute.flowLearnWordAdd")}
               </button>
             </div>
           </div>

@@ -44,8 +44,9 @@ vi.mock("../components/live-waveform", () => ({ LiveWaveform: () => null }));
 import { FlowBar } from "./flow-bar";
 
 const addButton = () =>
-  [...document.querySelectorAll("button")].find((button) =>
-    button.textContent.includes("dictateRoute.flowLearnWordAdd"),
+  [...document.querySelectorAll("button")].find(
+    (button) =>
+      button.getAttribute("aria-label") === "dictateRoute.flowLearnWordAdd",
   );
 
 async function fire(name: string, payload: unknown) {
