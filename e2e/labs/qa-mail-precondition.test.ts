@@ -3,7 +3,7 @@ import test from "node:test";
 
 import {
   mailContentAssertion,
-  mailDisconnectedPreconditionError,
+  requireConnectedMailAccount,
 } from "./qa-mail-precondition.ts";
 
 test("mail-2 row selectors, conversation text and Inbox label are guarded", () => {
@@ -101,9 +101,37 @@ test("conditional disconnected-state targets are exempt", () => {
     assert.equal(mailContentAssertion({ ifVisible }, "mail-2"), null);
 });
 
-test("precondition error carries the QA precondition prefix", () => {
-  assert.match(
-    mailDisconnectedPreconditionError("Inbox").message,
-    /^QA precondition: /,
+test("a connected account satisfies the precondition", () => {
+  requireConnectedMailAccount(
+    { accounts: [{ status: "error" }, { status: "connected" }] },
+    "Inbox",
   );
+});
+
+test("no accounts or only non-connected statuses throw a QA precondition", () => {
+  assert.throws(
+    () => requireConnectedMailAccount({ accounts: [] }, "Inbox"),
+    /^Error: QA precondition: .*no accounts/,
+  );
+  for (const status of ["checking", "needs_reauth", "error", "disabled"])
+    assert.throws(
+      () => requireConnectedMailAccount({ accounts: [{ status }] }, "Inbox"),
+      new RegExp(`^Error: QA precondition: .*statuses: ${status}`),
+    );
+});
+
+test("malformed responses throw a distinct unreadable error", () => {
+  for (const bad of [
+    null,
+    undefined,
+    {},
+    { accounts: "none" },
+    { accounts: [null] },
+    { accounts: [{}] },
+    { accounts: [{ status: 1 }] },
+  ])
+    assert.throws(
+      () => requireConnectedMailAccount(bad, "Inbox"),
+      /^Error: QA mail connection state unreadable/,
+    );
 });

@@ -25,9 +25,8 @@ import {
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
 import {
-  MAIL_DISCONNECTED_TEXT,
   mailContentAssertion,
-  mailDisconnectedPreconditionError,
+  requireConnectedMailAccount,
 } from "./qa-mail-precondition.ts";
 import {
   assertReadOnlyQaTarget,
@@ -509,11 +508,10 @@ async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
 async function assertMailConnected(page: Page, step: Step): Promise<void> {
   const assertion = mailContentAssertion(step, target.app);
   if (assertion === null) return;
-  const disconnected = await page
-    .getByText(MAIL_DISCONNECTED_TEXT, { exact: true })
-    .first()
-    .isVisible();
-  if (disconnected) throw mailDisconnectedPreconditionError(assertion);
+  requireConnectedMailAccount(
+    await callAction(page, "get-mail-connection-state", {}, "GET"),
+    assertion,
+  );
 }
 
 async function runStep(page: Page, step: Step): Promise<void> {
