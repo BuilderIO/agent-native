@@ -166,7 +166,7 @@ export type BuilderCreditUsage = z.infer<typeof builderCreditUsageSchema>;
 
 /**
  * Builder's credit service failing is an upstream outage, not a bug in the
- * caller: it is typed so the action route answers 502/503 without filing an
+ * caller: it is typed so the action route answers 503, 424 or 502 without filing an
  * error issue per sidebar poll, and still counts it in `action_error_counts`.
  */
 function builderCreditUsageUnavailable(upstreamStatus?: number): never {
@@ -177,7 +177,9 @@ function builderCreditUsageUnavailable(upstreamStatus?: number): never {
       upstreamStatus === 429 ||
       upstreamStatus >= 500
         ? 503
-        : 502,
+        : upstreamStatus >= 400
+          ? 424
+          : 502,
     ...(upstreamStatus === undefined ? {} : { details: { upstreamStatus } }),
   });
 }
