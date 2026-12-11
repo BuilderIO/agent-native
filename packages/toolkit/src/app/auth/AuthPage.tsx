@@ -3341,7 +3341,7 @@ export function AuthPage(props: AuthPageProps) {
             <p className="google-debug" id="google-debug" />
           </div>
         ) : null}
-        {showChatgpt ? (
+        {!googleOnly && showChatgpt ? (
           <div className="chatgpt-signin" id="chatgpt-signin">
             <SignInFormProvider
               id="chatgpt-btn"

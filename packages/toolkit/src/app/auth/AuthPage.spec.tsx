@@ -520,6 +520,9 @@ describe("AuthPage", () => {
         'data-oai-siwc-button-client="oaiapp_test123"',
       );
       expect(withChatgpt).toContain("Continue with ChatGPT");
+
+      const googleOnlyHtml = getOnboardingHtml({ googleOnly: true });
+      expect(googleOnlyHtml).not.toContain('id="chatgpt-btn"');
     } finally {
       if (prevId === undefined) delete process.env.OPENAI_CLIENT_ID;
       else process.env.OPENAI_CLIENT_ID = prevId;

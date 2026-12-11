@@ -2256,8 +2256,6 @@ async function createBetterAuthInstance(
           config: [
             {
               providerId: "chatgpt",
-              discoveryUrl:
-                "https://auth.openai.com/.well-known/openid-configuration",
               authorizationUrl:
                 "https://auth.openai.com/api/accounts/authorize",
               tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
@@ -2269,18 +2267,17 @@ async function createBetterAuthInstance(
                 : { tokenEndpointAuth: { method: "none" as const } }),
               scopes: ["openid", "profile", "email"],
               pkce: true,
-              requireIdTokenVerification: true,
             },
           ],
         }),
       ]
     : [];
-  recordActiveSocialSignInProviders([
+  const configuredSocialProviderIds = [
     ...Object.entries(socialProviders)
       .filter(([, provider]) => Boolean(provider))
       .map(([id]) => id),
     ...(chatgptCredentials ? ["chatgpt"] : []),
-  ]);
+  ];
 
   const database = await buildDatabaseConfig();
 
@@ -2645,7 +2642,7 @@ async function createBetterAuthInstance(
       // account-takeover vector.
       accountLinking: {
         enabled: true,
-        trustedProviders: ["google", "github", "chatgpt"],
+        trustedProviders: ["google", "github"],
       },
     },
     databaseHooks: {
@@ -2965,6 +2962,7 @@ async function createBetterAuthInstance(
     ],
   });
 
+  recordActiveSocialSignInProviders(configuredSocialProviderIds);
   return auth as unknown as BetterAuthInstance;
 }
 
