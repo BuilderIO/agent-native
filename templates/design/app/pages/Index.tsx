@@ -626,6 +626,7 @@ export default function Index() {
     firstPaintPrompt?.text,
     firstPaintPrompt?.files,
     firstRunOwnsSurface,
+    homeComposerMounted,
     anStudioFlag.status,
     quickActionsEnabled,
     t,
