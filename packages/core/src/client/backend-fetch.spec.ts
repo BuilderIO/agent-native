@@ -274,6 +274,19 @@ describe("backend fetch transport", () => {
     expect(fetchTransport(page.fetch)).toBe(second);
   });
 
+  it("rejects instead of throwing when a request to the server has malformed headers", async () => {
+    const { page, pageFetch } = stubPageFetch();
+    ensureBackendFetchInterceptor();
+
+    const sent = page.fetch(`${API}/_agent-native/mcp/servers/x/reconnect`, {
+      method: "POST",
+      headers: { "bad header": "1" },
+    });
+
+    await expect(sent).rejects.toThrow(TypeError);
+    expect(pageFetch).not.toHaveBeenCalled();
+  });
+
   it("is one transport per transport underneath and server origin", () => {
     const underneath = {};
     expect(backendTransport(underneath, `${API}/app`)).toBe(

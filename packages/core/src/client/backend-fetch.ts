@@ -154,7 +154,10 @@ export function ensureBackendFetchInterceptor(): void {
   const win = window;
   const pageFetch = win.fetch;
   const originalFetch = pageFetch.bind(win);
-  const patchedFetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+  const patchedFetch = (async (
+    input: RequestInfo | URL,
+    init?: RequestInit,
+  ) => {
     const [nextInput, nextInit] = withBackendRequest(
       input,
       init,
