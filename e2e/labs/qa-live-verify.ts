@@ -793,6 +793,7 @@ async function main() {
       await timed(`enable lab ${MAIL_SNIPPETS_LAB_KEY}`, async () => {
         const plan = planSnippetsLab(
           await callAction(page, "get-lab-states", {}, "GET"),
+          { readOnly: readOnlyMode },
         );
         if (!plan.enable) return;
         cleanups.push(async () => {

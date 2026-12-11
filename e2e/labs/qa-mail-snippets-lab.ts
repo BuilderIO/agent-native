@@ -23,6 +23,7 @@ export type SnippetsLabPlan =
 
 export function planSnippetsLab(
   labStates: Record<string, unknown>,
+  { readOnly = false }: { readOnly?: boolean } = {},
 ): SnippetsLabPlan {
   const state = Object.hasOwn(labStates, MAIL_SNIPPETS_LAB_KEY)
     ? (labStates[MAIL_SNIPPETS_LAB_KEY] as Record<string, unknown> | undefined)
@@ -33,6 +34,11 @@ export function planSnippetsLab(
   if (state.enabled === true) return { enable: false };
   if (state.enabled !== false) {
     throw new Error(`lab ${MAIL_SNIPPETS_LAB_KEY} state is unreadable`);
+  }
+  if (readOnly) {
+    throw new Error(
+      `lab ${MAIL_SNIPPETS_LAB_KEY} is disabled and a read-only target cannot enable it; enable it first or use a write target`,
+    );
   }
   switch (state.source) {
     case "choice":

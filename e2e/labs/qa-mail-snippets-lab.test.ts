@@ -39,6 +39,20 @@ await test("matches only explicit Mail-2 Snippets targets", () => {
   );
 });
 
+await test("read-only targets pass only when the lab is already enabled", () => {
+  const readOnly = { readOnly: true };
+  assert.deepEqual(
+    planSnippetsLab({ [key]: { enabled: true, source: "choice" } }, readOnly),
+    { enable: false },
+  );
+  for (const source of ["choice", "default"]) {
+    assert.throws(
+      () => planSnippetsLab({ [key]: { enabled: false, source } }, readOnly),
+      /read-only target cannot enable/,
+    );
+  }
+});
+
 await test("plans enable and exact restore by source", () => {
   const state = (enabled: boolean, source: string) => ({
     [key]: { enabled, source, mixed: false },
