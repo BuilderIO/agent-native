@@ -417,6 +417,11 @@ describe("background agent sessions through the agent-chat plugin", () => {
       expect(prepared?.resourcePrompt).toBe(
         "<resource>task owner resources</resource>",
       );
+      expect(
+        loadResources.mock.calls[0][4]?.disabledFrameworkGroups?.has(
+          "workspaceApps",
+        ),
+      ).toBe(true);
     } finally {
       processRun.mockRestore();
       loadResources.mockRestore();
@@ -477,6 +482,11 @@ describe("background agent sessions through the agent-chat plugin", () => {
         "task-org",
         expected,
       );
+      expect(
+        loadResources.mock.calls[0][4]?.disabledFrameworkGroups?.has(
+          "workspaceApps",
+        ),
+      ).toBe(true);
     } finally {
       processRun.mockRestore();
       loadResources.mockRestore();
