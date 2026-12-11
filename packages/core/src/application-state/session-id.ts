@@ -30,7 +30,7 @@ export function parseScopedAppStateSessionId(
     if (orgId !== null && typeof orgId !== "string") return null;
     return { identity, orgId };
   } catch {
-    // coercion-ok: malformed scoped ids are treated as unscoped.
+    // coercion-ok: malformed or legacy IDs are not scoped session IDs.
     return null;
   }
 }

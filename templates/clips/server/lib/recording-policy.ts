@@ -144,8 +144,6 @@ export async function stopRichRecording(
   orgId: string | null | undefined,
   recordingId: string,
 ): Promise<void> {
-  // Saved as the owner inside the recording's persisted org, whose uploads
-  // read it; an editor in any org can run the burn.
   await appStatePut(
     appStateSessionIdForUser(ownerEmail, orgId),
     richPolicyKey(recordingId),

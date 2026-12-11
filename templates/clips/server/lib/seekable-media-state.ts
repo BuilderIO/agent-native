@@ -41,8 +41,6 @@ export function parseSeekableRepairMarker(
   return state as SeekableRepairMarker;
 }
 
-// Markers live in the recording's persisted org, never the ambient one, so a
-// caller acting in org A cannot see or clear org B's marker for the same owner.
 export async function markSeekableRepairPending(params: {
   ownerEmail: string;
   orgId: string | null | undefined;

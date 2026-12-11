@@ -99,8 +99,6 @@ async function selectIdleTrackRecordings(params: {
       params.limit,
     ],
   });
-  // Only the owner's session inside the recording's persisted org counts as
-  // that recording's state; the join above matches on the recording id alone.
   return (rows as Array<Record<string, unknown>>)
     .filter(
       (row) =>
@@ -235,7 +233,7 @@ export async function recoverIdleTrackUploads(
       outcome = await runWithRequestContext(
         {
           userEmail: candidate.ownerEmail,
-          orgId: candidate.orgId ?? undefined,
+          ...(candidate.orgId === null ? {} : { orgId: candidate.orgId }),
         },
         () => settleIdleTracks(candidate.id, cutoff),
       );

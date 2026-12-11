@@ -18,10 +18,6 @@ import {
 const TAB_CLIENT_ID = 7;
 const TAB = { clientId: TAB_CLIENT_ID, editorSessionId: "tab-7" };
 
-/**
- * A visible tab of `email`'s that can edit page `id`, as its awareness row
- * advertises it. The tab is in no org unless `state.activeOrgId` names one.
- */
 export async function openEditorTab(
   id: string,
   email: string,
@@ -80,20 +76,6 @@ function envelope(request: DocumentFlushRequest) {
   };
 }
 
-/**
- * The tab's side of a title request, as the editor answers it on protocol 2:
- * it waits for the prepare request for page `id` in the mailbox of `email` in
- * `options.orgId` (no org by default), marks
- * it taken, runs `save`, and answers with the title SQL now holds (or
- * `claimTitle`), or with `errorCode`. It answers each prepare round the same
- * way until the server verifies, which it confirms, or gives the request up.
- * With `onAskedAgain`, it answers only the first: when the server asks again,
- * which it does only after it read the claim and found SQL without it, the tab
- * runs `onAskedAgain` and answers nothing more. It returns the first prepare
- * request. It reads the mailbox itself, not
- * through the editor's sync wake, so a test using it proves nothing about a
- * real tab hearing of the request.
- */
 export async function answerTitleRequest(
   id: string,
   email: string,

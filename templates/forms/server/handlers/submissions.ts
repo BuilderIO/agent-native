@@ -93,7 +93,6 @@ type StoredDeliveryPayload =
   | {
       kind: "application-state";
       ownerEmail: string;
-      // Undefined is a payload queued before it carried the org.
       orgId?: string | null;
       value: { formId: string; responseId: string; timestamp: string };
     }
@@ -580,10 +579,6 @@ function deliveryErrorMessage(error: unknown): string {
   return (error instanceof Error ? error.message : String(error)).slice(0, 500);
 }
 
-// The org the owner's browser reads "new-submission" in is the form's org, not
-// the worker's. A payload queued before it carried the org takes it from the
-// response's own delivery snapshot, and only when that snapshot is for the same
-// form and owner.
 function applicationStateOrgId(
   payload: Extract<StoredDeliveryPayload, { kind: "application-state" }>,
   snapshot: DeliverySnapshot,
@@ -776,24 +771,28 @@ async function deliverBestEffortResponseSideEffects({
       console.warn(`[forms] ${label} delivery failed:`, error);
     }
   };
-  if (form.ownerEmail) {
+  const ownerEmail = form.ownerEmail;
+  if (ownerEmail) {
     await run("application state", async () => {
       const { appStatePut, appStateSessionIdForUser } =
         await import("@agent-native/core/application-state");
       await appStatePut(
-        appStateSessionIdForUser(form.ownerEmail!, form.orgId ?? null),
+        appStateSessionIdForUser(ownerEmail, form.orgId ?? null),
         "new-submission",
         { formId: form.id, responseId, timestamp: submittedAt },
       );
     });
   }
-  if (settings.emailOnNewResponses === true && form.ownerEmail) {
+  if (settings.emailOnNewResponses === true && ownerEmail) {
     await run("new response email", async () => {
       await runWithRequestContext(
-        { userEmail: form.ownerEmail!, orgId: form.orgId ?? undefined },
+        {
+          userEmail: ownerEmail,
+          ...(form.orgId ? { orgId: form.orgId } : {}),
+        },
         () =>
           sendNewResponseEmail({
-            to: form.ownerEmail!,
+            to: ownerEmail,
             formTitle: form.title,
             fields,
             data,

@@ -95,7 +95,6 @@ describe("richRecordingStopped", () => {
         [JSON.stringify({ version: 1, rich: false })],
       );
       expect(await stopped()).toBe(true);
-      // Another org's stop for the same owner and recording never counts.
       expect(
         await db.transaction((tx) =>
           richRecordingStopped(

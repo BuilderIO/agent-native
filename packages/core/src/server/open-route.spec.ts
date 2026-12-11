@@ -42,16 +42,22 @@ vi.mock("../application-state/store.js", () => ({
   appStateGet: (...a: any[]) => appStateGet(...a),
 }));
 
-const getOrgContext = vi.hoisted(() => vi.fn());
-const hasForbiddenOrgScope = vi.hoisted(() => vi.fn());
-const hasOrgScopeResolutionUnavailable = vi.hoisted(() => vi.fn());
+const getOrgContext = vi.hoisted(() =>
+  vi.fn(async (_event?: unknown): Promise<{ orgId: string | null }> => ({
+    orgId: null,
+  })),
+);
+const hasForbiddenOrgScope = vi.hoisted(() => vi.fn((_event?: unknown) => false));
+const hasOrgScopeResolutionUnavailable = vi.hoisted(() =>
+  vi.fn((_event?: unknown) => false),
+);
 
 vi.mock("../org/context.js", () => ({
-  getOrgContext: (...a: any[]) => getOrgContext(...a),
+  getOrgContext: (event: unknown) => getOrgContext(event),
   getOrgScopeResolutionError: () => undefined,
-  hasForbiddenOrgScope: (...a: any[]) => hasForbiddenOrgScope(...a),
-  hasOrgScopeResolutionUnavailable: (...a: any[]) =>
-    hasOrgScopeResolutionUnavailable(...a),
+  hasForbiddenOrgScope: (event: unknown) => hasForbiddenOrgScope(event),
+  hasOrgScopeResolutionUnavailable: (event: unknown) =>
+    hasOrgScopeResolutionUnavailable(event),
 }));
 
 const requestHasEmbedAuthMarker = vi.hoisted(() => vi.fn());

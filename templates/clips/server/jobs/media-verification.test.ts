@@ -210,8 +210,6 @@ describe("media verification recovery sweep", () => {
           key: "recording-media-verification-rec-1",
           value: marker(),
         },
-        // Same owner and recording id, but another org's (or a legacy
-        // unscoped) session: never the recording's persisted org.
         {
           session_id: "scope:org-2:owner@example.com",
           key: "recording-media-verification-rec-1",

@@ -743,8 +743,6 @@ export async function runBuilderMediaCompressionForRecording(args: {
   );
 }
 
-// Compression state lives in the recording's persisted org, never the ambient
-// one: a caller acting in org A must not read or rewrite org B's state.
 function compressionStateSessionId(
   ownerEmail: string,
   orgId: string | null | undefined,
@@ -845,7 +843,7 @@ export async function queueBuilderMediaCompression(args: {
   if (!target) {
     return { queued: false, reason: "non-builder-media" };
   }
-  const [recording] = await getDb()
+  const recordingRows = await getDb()
     .select({
       captureMetadataJson: schema.recordings.captureMetadataJson,
       orgId: schema.recordings.orgId,
@@ -858,8 +856,8 @@ export async function queueBuilderMediaCompression(args: {
       ),
     )
     .limit(1);
-  // The state row is keyed by the recording's org; without the row there is no
-  // org to key it by, and guessing from the request would cross orgs.
+  const recording =
+    recordingRows.length > 0 ? recordingRows[0] : undefined;
   if (!recording) {
     return { queued: false, reason: "recording-not-found" };
   }
@@ -886,7 +884,10 @@ export async function queueBuilderMediaCompression(args: {
   };
 
   return runWithRequestContext(
-    { userEmail: args.ownerEmail, orgId: recording.orgId ?? undefined },
+    {
+      userEmail: args.ownerEmail,
+      ...(recording.orgId === null ? {} : { orgId: recording.orgId }),
+    },
     async () => {
       const mediaWorkerConfig = await resolveMediaWorkerConfig();
       if (mediaWorkerConfig.enabled) {
@@ -950,7 +951,7 @@ export async function queueBuilderMediaCompression(args: {
       void runBuilderMediaCompressionForRecording({
         recordingId: args.recordingId,
         ownerEmail: args.ownerEmail,
-        orgId: state.orgId,
+        ...(state.orgId === null ? {} : { orgId: state.orgId }),
       }).catch((err) => {
         console.warn("[builder-media-compression] background run failed", {
           recordingId: args.recordingId,
@@ -1113,7 +1114,7 @@ export async function runBuilderMediaCompressionSweepOnce(): Promise<void> {
       continue;
     }
     try {
-      const [recording] = await getDb()
+      const recordingRows = await getDb()
         .select({
           ownerEmail: schema.recordings.ownerEmail,
           orgId: schema.recordings.orgId,
@@ -1128,8 +1129,8 @@ export async function runBuilderMediaCompressionSweepOnce(): Promise<void> {
           ),
         )
         .limit(1);
-      // The row must live in exactly the owner+org session that holds this
-      // state; any other session is another org's state, never ours to run.
+      const recording =
+        recordingRows.length > 0 ? recordingRows[0] : undefined;
       if (
         !recording ||
         sessionId !==

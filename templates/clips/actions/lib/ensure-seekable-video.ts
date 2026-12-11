@@ -560,8 +560,7 @@ export async function ensureRecordingSeekable(params: {
 }): Promise<EnsureSeekableResult> {
   const result = await ensureRecordingSeekableInternal(params);
   if (result.changed || result.status === "already-optimized") {
-    // The marker lives in the recording's persisted org, so read it from the row.
-    const [owned] = await getDb()
+    const ownedRows = await getDb()
       .select({ orgId: schema.recordings.orgId })
       .from(schema.recordings)
       .where(
@@ -570,6 +569,7 @@ export async function ensureRecordingSeekable(params: {
           ownerEmailMatches(schema.recordings.ownerEmail, params.ownerEmail),
         ),
       );
+    const owned = ownedRows.length > 0 ? ownedRows[0] : undefined;
     if (!owned) return result;
     await clearSeekableRepairPending({
       ownerEmail: params.ownerEmail,

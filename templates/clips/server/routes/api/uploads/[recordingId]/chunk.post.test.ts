@@ -1190,7 +1190,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
       body: new Uint8Array([1, 2, 3, 4, 5]),
     });
 
-    await handler({} as any);
+    await handler({} as unknown as H3Event);
 
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
       {
@@ -1214,7 +1214,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
       body: new Uint8Array([1, 2, 3, 4, 5]),
     });
 
-    await handler({} as any);
+    await handler({} as unknown as H3Event);
 
     expect(mockRecordingStateOrgId).toHaveBeenCalledWith(
       "rec-1",
@@ -1258,7 +1258,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
       body: new Uint8Array([1, 2, 3, 4, 5]),
     });
 
-    await handler({} as any);
+    await handler({} as unknown as H3Event);
 
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
       expect.objectContaining({ browserSessionId: "browser-session-42" }),

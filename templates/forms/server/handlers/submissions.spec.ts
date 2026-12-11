@@ -868,7 +868,6 @@ describe("submitForm pageUrl pass-through", () => {
       appStatePut.mock.calls.map(([session]) => session);
 
     it("signals the same owner in each org through that form's org only, without a queue", async () => {
-      // The caller's own org is a third scope that must never be used.
       state.session = { email: "someone@example.com", orgId: "org-ambient" };
       publishedForm.orgId = "org-a";
       await submit({ data: { msg: "for a" } });
@@ -912,11 +911,14 @@ describe("submitForm pageUrl pass-through", () => {
       await submit({ data: { msg: "legacy" } });
       const delivery = state.deliveries.find(
         (row) => row.destination === "application-state",
-      )!;
+      );
+      if (!delivery) throw new Error("Expected application-state delivery");
       const { orgId: _orgId, ...legacy } = JSON.parse(String(delivery.payload));
       delivery.payload = JSON.stringify(legacy);
       delivery.status = "pending";
-      const response = state.responses[0]!;
+      const response =
+        state.responses.length > 0 ? state.responses[0] : undefined;
+      if (!response) throw new Error("Expected submitted response");
       response.deliverySnapshot = JSON.stringify({
         ...JSON.parse(String(response.deliverySnapshot)),
         ...snapshotOverride,
@@ -927,7 +929,6 @@ describe("submitForm pageUrl pass-through", () => {
 
     it("recovers the org of a payload queued without one from its response's delivery snapshot", async () => {
       const response = await queueLegacyPayload();
-      // A later change of the form's org must not move a queued signal.
       publishedForm.orgId = "org-b";
 
       await reconcileResponseDeliveries(String(response.id));

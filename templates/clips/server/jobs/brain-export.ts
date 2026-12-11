@@ -161,8 +161,6 @@ export async function runBrainExportSweepOnce(): Promise<void> {
           ),
         )
         .limit(1);
-      // The state row must sit in the owner's session inside the recording's
-      // persisted org; any other session is another org's state.
       if (!recording) continue;
       const recordingSessionId = appStateSessionIdForUser(
         recording.ownerEmail,
@@ -190,10 +188,12 @@ export async function runBrainExportSweepOnce(): Promise<void> {
       );
     } catch (error) {
       const attempts = state.attempts + 1;
-      // No owned row means no org to key the failure state by; log only.
       if (owned) {
         await runWithRequestContext(
-          { userEmail: owned.ownerEmail, orgId: owned.orgId ?? undefined },
+          {
+            userEmail: owned.ownerEmail,
+            ...(owned.orgId === null ? {} : { orgId: owned.orgId }),
+          },
           () =>
             writeBrainExportState({
               recordingId,

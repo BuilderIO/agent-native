@@ -129,9 +129,7 @@ export async function writeHostedCleanupConfirmedMarker(input: {
     cleanupId: randomUUID(),
   });
   await withAllowanceLock(async (tx) => {
-    // The marker lives in the recording's persisted org; without the row there
-    // is no org to key it by.
-    const [recording] = await tx
+    const recordingRows = await tx
       .select({ orgId: schema.recordings.orgId })
       .from(schema.recordings)
       .where(
@@ -141,6 +139,8 @@ export async function writeHostedCleanupConfirmedMarker(input: {
         ),
       )
       .limit(1);
+    const recording =
+      recordingRows.length > 0 ? recordingRows[0] : undefined;
     if (!recording) {
       throw new Error("Hosted cleanup marker requires an existing recording.");
     }

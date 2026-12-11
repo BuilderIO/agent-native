@@ -4697,8 +4697,6 @@ function PageEditorSessionBody({
       DOCUMENT_FLUSH_PROTOCOL,
     );
     awareness.setLocalStateField("editorSessionId", editorSessionIdRef.current);
-    // Flush requests reach this tab through its mailbox in this org's scope.
-    // Until the session loads the field stays absent rather than naming no org.
     awareness.setLocalStateField(
       "activeOrgId",
       sessionEmail ? (sessionOrgId ?? null) : undefined,

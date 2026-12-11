@@ -537,7 +537,10 @@ async function asEditor<T>(
   orgId?: string,
 ): Promise<T> {
   return await withDbExec(coreDb(), () =>
-    runWithRequestContext({ userEmail: editor, orgId }, run),
+    runWithRequestContext(
+      { userEmail: editor, ...(orgId === undefined ? {} : { orgId }) },
+      run,
+    ),
   );
 }
 
@@ -1692,8 +1695,6 @@ describe("a page's final chunk and its cancel", () => {
 
   it("refuses a final chunk once a cancel has claimed the upload", async () => {
     const upload = await started();
-    // A cancel between claiming the upload state and failing the recording.
-    // The recording's state lives in its own org, where the upload route runs.
     await asEditor(
       upload.editor,
       () =>

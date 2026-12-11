@@ -85,7 +85,6 @@ function reserve(input: {
   });
 }
 
-// Recordings here have no org, so their state sits in the personal scope.
 const OWNER_SESSION = appStateSessionIdForUser("owner@example.com", null);
 
 beforeAll(async () => {
@@ -856,7 +855,6 @@ describe("hosted clip allowance", () => {
       [orgBSession, key, NOW.getTime()],
     );
 
-    // Another org's marker never satisfies this recording's cleanup proof.
     await expect(
       allowance.releaseHostedClipAllowanceAfterCleanup({
         recordingId: "hosted-cross-org",

@@ -1072,8 +1072,7 @@ export async function reapExpiredUploads(
         })
       ).rows as Array<Record<string, unknown>>;
       if (batch.length === 0) break;
-      const lastBatchRow = batch[batch.length - 1];
-      if (!lastBatchRow) break;
+      const lastBatchRow = batch.reduce((_, row) => row);
       afterId = String(lastBatchRow.id);
       const backedOff = await backedOffMeetingFinalizationIds(exec, batch, now);
       for (const row of batch) {

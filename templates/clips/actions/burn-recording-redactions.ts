@@ -555,7 +555,10 @@ export default defineAction({
       `[burn] started ${args.recordingId}: ${pending.length} redaction(s)`,
     );
     void runWithRequestContext(
-      { userEmail: ownerEmail, orgId: existing.orgId ?? undefined },
+      {
+        userEmail: ownerEmail,
+        ...(existing.orgId === null ? {} : { orgId: existing.orgId }),
+      },
       async () => {
         try {
           await burnRedactionsFor({
@@ -564,7 +567,7 @@ export default defineAction({
           });
           finishBurn(args.recordingId);
           console.log(`[burn] finished ${args.recordingId}`);
-        } catch (err: any) {
+        } catch (err: unknown) {
           const message =
             err instanceof Error ? err.message : String(err ?? "Burn failed");
           console.warn(

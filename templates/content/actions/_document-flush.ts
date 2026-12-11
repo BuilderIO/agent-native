@@ -87,14 +87,11 @@ type Candidate = {
   required: boolean;
   canFlushTitle: boolean;
   email: string | null;
-  // The org the tab's browser session is in. Null is a tab with no org; undefined
-  // is a tab that didn't say, which has no mailbox this server can name.
   orgId: string | null | undefined;
   editorSessionId: string | null;
   protocol: unknown;
 };
 
-/** The application-state session this tab's browser reads its mailbox from. */
 function mailboxSession(editor: Candidate): string | null {
   return editor.email && editor.orgId !== undefined
     ? appStateSessionIdForUser(editor.email, editor.orgId)
@@ -317,11 +314,6 @@ function editorIdentity(editor: Candidate): FlushEditorIdentity {
   };
 }
 
-/**
- * Runs the prepare and verify handshake with `editors`, each of which has an
- * mailbox session, an editor session and protocol 2, until every one has a claim that
- * the snapshot `capture` reads holds and has stayed unchanged across it.
- */
 async function confirmEditors<S>(args: {
   documentId: string;
   propertyId?: string;
@@ -335,7 +327,11 @@ async function confirmEditors<S>(args: {
   const { documentId, propertyId, scope, editors: required, state } = args;
   const { deadline, timeout, bounded, pause, finishCleanup } = args.budget;
   const sessions = [
-    ...new Set(required.map((editor) => mailboxSession(editor)!)),
+    ...new Set(
+      required
+        .map(mailboxSession)
+        .filter((session): session is string => session !== null),
+    ),
   ].sort();
   state.waitingEditors = required.map(editorIdentity);
   const targetsFor = (session: string) =>
@@ -404,9 +400,22 @@ async function confirmEditors<S>(args: {
     acquire: boolean,
   ) {
     for (const session of sessions) {
-      const request = next.get(session)!;
+      const request = next.get(session);
+      if (!request) {
+        throw failure(
+          "open_editor_flush_missing_request",
+          "The open editor flush request was not created.",
+        );
+      }
       if (!acquire) {
-        if (!(await cas(session, owned.get(session)!, request)))
+        const current = owned.get(session);
+        if (!current) {
+          throw failure(
+            "open_editor_flush_missing_request",
+            "The open editor flush request was not acquired.",
+          );
+        }
+        if (!(await cas(session, current, request)))
           throw failure(
             "open_editor_flush_contention",
             "The open editor flush request changed before confirmation.",
@@ -442,7 +451,13 @@ async function confirmEditors<S>(args: {
         reads = await bounded(
           Promise.all(
             sessions.map(async (session) => {
-              const request = requestsBySession.get(session)!;
+              const request = requestsBySession.get(session);
+              if (!request) {
+                throw failure(
+                  "open_editor_flush_missing_request",
+                  "The open editor flush request was not created.",
+                );
+              }
               const keys = request.targets.map((target) =>
                 flushAckKey(request, target.clientId),
               );
@@ -476,7 +491,13 @@ async function confirmEditors<S>(args: {
       state.unreadAcknowledgements = undefined;
       let retry = false;
       for (const { session, entries } of reads) {
-        const request = requestsBySession.get(session)!;
+        const request = requestsBySession.get(session);
+        if (!request) {
+          throw failure(
+            "open_editor_flush_missing_request",
+            "The open editor flush request was not created.",
+          );
+        }
         for (const { key, value } of entries) {
           if (value === null) continue;
           const target = request.targets.find(
@@ -885,8 +906,8 @@ export async function flushOpenDocumentEditorToSql(args: {
       args.propertyId &&
       candidates.length > 0 &&
       (candidates.length !== 1 ||
-        !candidates[0]!.required ||
-        !mailboxSession(candidates[0]!))
+        candidates[0]?.required !== true ||
+        !mailboxSession(candidates[0]))
     ) {
       throw failure(
         "open_editor_field_ambiguous",
@@ -916,8 +937,6 @@ export async function flushOpenDocumentEditorToSql(args: {
       };
     }
     if (required.length === 0) {
-      // Only a tab that named its org has a mailbox to write. The document's
-      // owner and the caller can be in another org than the tab.
       const sessions = [
         ...new Set(
           candidates

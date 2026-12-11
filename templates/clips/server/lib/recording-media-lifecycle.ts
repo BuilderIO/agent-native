@@ -280,8 +280,6 @@ export async function captureRecordingMediaCleanup(
 ): Promise<void> {
   const now = new Date().toISOString();
   const ownerEmail = recording.ownerEmail.toLowerCase();
-  // Scratch and marker rows sit in the owner's session inside the recording's
-  // persisted org.
   const stateSessionId = appStateSessionIdForUser(ownerEmail, recording.orgId);
   const allowance =
     recording.storageMode === "hosted"

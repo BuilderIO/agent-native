@@ -224,7 +224,7 @@ export async function listRecordingChunkKeys(
   generationId?: string | null,
 ): Promise<string[]> {
   const { rows } = await getDbExec().execute({
-    sql: "SELECT key FROM application_state WHERE " + exactChunkKeyWhere,
+    sql: "SELECT key FROM application_state WHERE session_id = $1 AND key LIKE $2 ESCAPE '!' AND length(key) = $3 AND key >= $4 AND key <= $5",
     args: exactChunkKeyArgs(owner, recordingId, generationId),
   });
   return rows
@@ -238,7 +238,7 @@ export async function deleteRecordingChunks(
   generationId?: string | null,
 ): Promise<number> {
   const result = await getDbExec().execute({
-    sql: "DELETE FROM application_state WHERE " + exactChunkKeyWhere,
+    sql: "DELETE FROM application_state WHERE session_id = $1 AND key LIKE $2 ESCAPE '!' AND length(key) = $3 AND key >= $4 AND key <= $5",
     args: exactChunkKeyArgs(owner, recordingId, generationId),
   });
   return result.rowsAffected ?? 0;
@@ -250,9 +250,7 @@ export async function sumRecordingChunkBytes(
   generationId?: string | null,
 ): Promise<number> {
   const { rows } = await getDbExec().execute({
-    sql:
-      "SELECT COALESCE(SUM((value::jsonb ->> 'bytes')::bigint), 0) AS bytes FROM application_state WHERE " +
-      exactChunkKeyWhere,
+    sql: "SELECT COALESCE(SUM((value::jsonb ->> 'bytes')::bigint), 0) AS bytes FROM application_state WHERE session_id = $1 AND key LIKE $2 ESCAPE '!' AND length(key) = $3 AND key >= $4 AND key <= $5",
     args: exactChunkKeyArgs(owner, recordingId, generationId),
   });
   return numberFromRowValue(rows[0]?.bytes);

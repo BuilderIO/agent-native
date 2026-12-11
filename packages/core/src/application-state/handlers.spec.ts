@@ -28,35 +28,43 @@ vi.mock("../server/auth.js", () => ({
   getSession: vi.fn().mockResolvedValue({ email: "user@example.com" }),
 }));
 
-const mockGetOrgContext = vi.fn(async () => ({ orgId: null }));
-const mockHasForbiddenOrgScope = vi.fn(() => false);
-const mockHasOrgScopeResolutionUnavailable = vi.fn(() => false);
-const mockGetOrgScopeResolutionError = vi.fn(() => undefined);
+const mockGetOrgContext = vi.fn(
+  async (_event?: unknown): Promise<{ orgId: string | null }> => ({ orgId: null }),
+);
+const mockHasForbiddenOrgScope = vi.fn((_event?: unknown) => false);
+const mockHasOrgScopeResolutionUnavailable = vi.fn((_event?: unknown) => false);
+const mockGetOrgScopeResolutionError = vi.fn((_event?: unknown) => undefined);
 
 vi.mock("../org/context.js", () => ({
-  getOrgContext: (...args: any[]) => mockGetOrgContext(...args),
-  hasForbiddenOrgScope: (...args: any[]) => mockHasForbiddenOrgScope(...args),
-  hasOrgScopeResolutionUnavailable: (...args: any[]) =>
-    mockHasOrgScopeResolutionUnavailable(...args),
-  getOrgScopeResolutionError: (...args: any[]) =>
-    mockGetOrgScopeResolutionError(...args),
+  getOrgContext: (event: unknown) => mockGetOrgContext(event),
+  hasForbiddenOrgScope: (event: unknown) => mockHasForbiddenOrgScope(event),
+  hasOrgScopeResolutionUnavailable: (event: unknown) =>
+    mockHasOrgScopeResolutionUnavailable(event),
+  getOrgScopeResolutionError: (event: unknown) =>
+    mockGetOrgScopeResolutionError(event),
 }));
 
 let lastStatus = 200;
 const lastHeaders: Record<string, string> = {};
 
 vi.mock("h3", () => ({
-  defineEventHandler: (handler: any) => handler,
-  createError: (opts: any) =>
+  defineEventHandler: (handler: unknown) => handler,
+  createError: (opts: { statusMessage: string; statusCode: number }) =>
     Object.assign(new Error(opts.statusMessage), opts),
-  readBody: (event: any) => Promise.resolve(event._body),
-  getRouterParam: (event: any, key: string) => event._params?.[key],
-  getQuery: (event: any) => event._query ?? {},
-  getHeader: (event: any, name: string) => event._headers?.[name.toLowerCase()],
-  setResponseStatus: (_event: any, code: number) => {
+  readBody: (event: unknown) =>
+    Promise.resolve((event as { _body?: unknown })._body),
+  getRouterParam: (event: unknown, key: string) =>
+    (event as { _params?: Record<string, string> })._params?.[key],
+  getQuery: (event: unknown) =>
+    (event as { _query?: Record<string, unknown> })._query ?? {},
+  getHeader: (event: unknown, name: string) =>
+    (event as { _headers?: Record<string, string> })._headers?.[
+      name.toLowerCase()
+    ],
+  setResponseStatus: (_event: unknown, code: number) => {
     lastStatus = code;
   },
-  setResponseHeader: (_event: any, name: string, value: string) => {
+  setResponseHeader: (_event: unknown, name: string, value: string) => {
     lastHeaders[name.toLowerCase()] = value;
   },
 }));
@@ -980,7 +988,7 @@ describe("application-state handlers", () => {
       orgIds: Array<string | null> = ["org-a", "org-b"],
     ) {
       for (const orgId of orgIds) {
-        mockGetOrgContext.mockResolvedValue({ orgId } as any);
+        mockGetOrgContext.mockResolvedValue({ orgId });
         await run();
       }
     }
