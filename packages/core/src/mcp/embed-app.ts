@@ -2759,6 +2759,9 @@ export function embedApp(
           bridge = frame === window ? window.openai : frame.openai;
         } catch (err) {
           if (!err || err.name !== "SecurityError") throw err;
+          // The proxy keeps its identity across navigations, so forget it or a readable
+          // new document would never get its listener back. window always has one.
+          if (frame === openAiBridgeWindow) openAiBridgeWindow = window;
         }
         if (bridge && typeof bridge === "object") {
           if (frame !== openAiBridgeWindow) {
