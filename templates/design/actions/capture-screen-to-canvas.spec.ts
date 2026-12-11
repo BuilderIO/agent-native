@@ -336,7 +336,7 @@ describe("capture-screen-to-canvas", () => {
       expect(mocks.saveFrameCapture).toHaveBeenCalledWith(
         expect.objectContaining({
           frameId: "captured-1",
-          html: content,
+          html: annotateScreenHtmlForPersist(content, "html"),
           location: app.location,
           scope: "page",
           elements: { card: app.elements.card },

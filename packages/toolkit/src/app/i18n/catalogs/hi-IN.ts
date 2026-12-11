@@ -761,7 +761,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "मॉडल ने एक संलग्न फ़ाइल अस्वीकार कर दी, इसलिए यह संदेश कभी भेजा ही नहीं गया। अटैचमेंट हटाकर दोबारा प्रयास करें — PDF, सादा टेक्स्ट फ़ाइल, या JPEG, PNG, GIF या WebP छवि सीधे पढ़ी जाती है; अन्य फ़ॉर्मैट अपलोड करके लिंक करने होंगे।",
   "errorMessages.invalidAttachment":
-    "मॉडल प्रदाता ने इस अटैचमेंट के फ़ॉर्मैट या आकार के कारण इसे अस्वीकार कर दिया। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल निर्यात करें; दस्तावेज़ों के लिए समर्थित फ़ाइल फ़ॉर्मैट इस्तेमाल करें या संबंधित टेक्स्ट चिपकाएँ, फिर उसे दोबारा अटैच करें।",
+    "मॉडल प्रदाता इस अटैचमेंट को पढ़ नहीं सका। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल इस्तेमाल करें; दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित टेक्स्ट चिपकाएँ। अगर यह URL है, तो जाँचें कि यह सार्वजनिक रूप से उपलब्ध है और इसकी समय-सीमा समाप्त नहीं हुई है, फिर इसे दोबारा अटैच करें।",
   "errorMessages.noProviderConnected":
     "कोई LLM प्रदाता कनेक्ट नहीं है। सेटिंग > एजेंट > AI प्रदाता खोलें, फिर Builder.io कनेक्ट करें या प्रदाता कुंजी जोड़ें।",
   "errorMessages.openBuilderSpaceSettings": "Builder स्पेस सेटिंग्स खोलें",
@@ -1293,7 +1293,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "यह रन अब जारी नहीं रखा जा सकता। आगे बढ़ने के लिए एक संदेश भेजें।",
   "errorMessages.invalidAttachmentNamed":
-    "मॉडल प्रदाता ने {{name}} को अस्वीकार कर दिया क्योंकि इसका फ़ॉर्मैट या आकार समर्थित नहीं है। छवियों को छोटे PNG, JPEG, GIF या WebP के रूप में निर्यात करें। दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित पाठ चिपकाकर फिर कोशिश करें।",
+    "मॉडल प्रदाता {{name}} को पढ़ नहीं सका। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल इस्तेमाल करें; दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित पाठ चिपकाएँ। अगर यह URL है, तो जाँचें कि यह सार्वजनिक रूप से उपलब्ध है और इसकी समय-सीमा समाप्त नहीं हुई है, फिर इसे दोबारा अटैच करें।",
   "recovery.resendVerificationEmail": "ऐप खाते का सत्यापन ईमेल फिर से भेजें",
   "recovery.sendingVerificationEmail": "भेजा जा रहा है...",
   "recovery.verificationEmailRequested":
@@ -4081,7 +4081,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "फिर से कनेक्ट करें",
   "googleServices.retry": "फिर कोशिश करें",
   "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
-  "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.pillLabel": "अपने सभी एजेंट कनेक्ट करें",
   "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
   "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",
   "connectAgent.menuItem": "अपने एजेंट से कनेक्ट करें",

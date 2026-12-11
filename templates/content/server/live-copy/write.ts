@@ -3,6 +3,7 @@ import {
   LiveCopyError,
   mutateLiveCopy,
   type LiveCopyCallChange,
+  type LiveCopyErrorCode,
   type LiveCopyMutationResult,
 } from "@agent-native/core/collab";
 import type { DbExec } from "@agent-native/core/db";
@@ -115,6 +116,21 @@ export function liveCopyRebaseConflict(error: unknown): boolean {
     error.code === "build_refused" &&
     error.reason === "conflict"
   );
+}
+
+const LIVE_COPY_REFUSALS: ReadonlySet<LiveCopyErrorCode> = new Set([
+  "build_refused",
+  "build_failed",
+  "derive_refused",
+  "derive_failed",
+  "malformed_state",
+  "unsupported_content",
+  "state_too_large",
+  "version_conflict",
+]);
+
+export function isLiveCopyRefusal(error: unknown): error is LiveCopyError {
+  return error instanceof LiveCopyError && LIVE_COPY_REFUSALS.has(error.code);
 }
 
 /**

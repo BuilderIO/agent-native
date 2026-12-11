@@ -837,12 +837,15 @@ export const interactCaptureBridgeScript: string = `"use strict";
     reactDebugProvenanceCache?.set(el, provenance);
     return provenance;
   }
+  function forgetReactDebugProvenance(el) {
+    reactDebugProvenanceCache?.delete(el);
+  }
   var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
   function unavailableProvenanceValue() {
     return null;
   }
-  function sourceMapRequestFailure(_error) {
-    return unavailableProvenanceValue();
+  function isSourceMap(value) {
+    return typeof value === "object" && value !== null && typeof value.mappings === "string";
   }
   function sourceMapUrlForFrame(servedUrl) {
     if (!servedUrl) return null;
@@ -856,14 +859,28 @@ export const interactCaptureBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var SOURCE_MAP_FETCH_TIMEOUT_MS = 1e4;
   function loadProvenanceSourceMap(servedUrl) {
-    var mapUrl = sourceMapUrlForFrame(servedUrl);
+    const mapUrl = sourceMapUrlForFrame(servedUrl);
     if (!mapUrl) return Promise.resolve(null);
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
-    var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-      return response.ok ? response.json() : null;
-    }).catch(sourceMapRequestFailure);
+    var request = fetch(mapUrl, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS)
+    }).then(function(response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
+      if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
+      if (sourceMapPromiseCache?.get(mapUrl) === request) {
+        sourceMapPromiseCache.delete(mapUrl);
+      }
+    });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
   }
@@ -942,10 +959,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var leafLocation = fiberDebugLocation(leafFiber);
     var componentFiber = enclosingComponentFiber(leafFiber);
     var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-    return Promise.all([
+    return Promise.allSettled([
       provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
       provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-    ]).then(function([mappedLeaf, mappedOwner]) {
+    ]).then(function([leaf, owner]) {
+      if (leaf.status === "rejected") throw leaf.reason;
+      if (owner.status === "rejected") {
+        console.warn(
+          "[design:bridge] React owner source remap failed",
+          owner.reason
+        );
+      }
+      const mappedLeaf = leaf.value;
+      const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
       if (!mappedLeaf && !mappedOwner) return null;
       var next = { ...provenance };
       if (mappedLeaf) {
@@ -2087,6 +2113,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var CANCEL = "agent-native:interact-select-cancel";
     var CAPTURE_RESULT = "agent-native:interact-capture-result";
     var REVIEW_WATCH = "agent-native:interact-review-watch";
+    var PIN_STYLE = "agent-native:interact-pin-style";
+    var PIN_TEXT = "agent-native:interact-pin-text";
+    var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
     var PIN_CLEAR = "agent-native:interact-pin-clear";
     var PIN_FOCUS = "agent-native:interact-pin-focus";
     var PIN_RECTS = "agent-native:interact-pin-rects";
@@ -2095,6 +2124,18 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var LIVE_PATCH_RESULT = "agent-native:live-patch-result";
     var PATCH_ATTRIBUTE = "data-an-patch";
     var LIVE_PATCH_SHEET = "data-an-live-patch-sheet";
+    var PIN_STYLE_PROPERTIES = [
+      "fontFamily",
+      "fontWeight",
+      "fontSize",
+      "textAlign",
+      "color",
+      "lineHeight",
+      "letterSpacing",
+      "backgroundColor",
+      "borderRadius",
+      "gap"
+    ];
     var NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
     var CAPTURE_ROOT = "data-agent-native-capture-root";
     var OVERLAY = "data-agent-native-interact-capture-overlay";
@@ -2116,11 +2157,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var pins = /* @__PURE__ */ new Map();
     var pinRectsFrame = 0;
     var pinObserver = null;
+    var editing = null;
     var livePatches = [];
     var livePatchCounts = "";
     var livePatchRun = 0;
     var livePatchFrame = 0;
-    var livePatchAnchors = /* @__PURE__ */ new WeakMap();
     var livePatchMarked = [];
     var livePatchMarkLayer = null;
     var livePatchStyleElement = document.createElement("style");
@@ -2171,6 +2212,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     function isOverlay(el) {
       return Boolean(el.closest("[" + OVERLAY + "]"));
+    }
+    function isBridgeOwned(el) {
+      return isOverlay(el) || el === livePatchStyleElement;
+    }
+    function positionalChildren(parent) {
+      return Array.from(parent.children).filter(function(child) {
+        return !isBridgeOwned(child);
+      });
     }
     function pickTarget(event) {
       var target = event.target;
@@ -2260,6 +2309,17 @@ export const interactCaptureBridgeScript: string = `"use strict";
       });
     }
     function onKeyDown(event) {
+      if (editing) {
+        if (event.key === "Escape") {
+          swallow(event);
+          editing.el.textContent = editing.before;
+          finishTextEdit(false);
+        } else if (event.key === "Enter" && !event.shiftKey) {
+          swallow(event);
+          finishTextEdit(true);
+        }
+        return;
+      }
       if (event.key !== "Escape") return;
       swallow(event);
       stopSelecting();
@@ -2293,16 +2353,32 @@ export const interactCaptureBridgeScript: string = `"use strict";
       marked = next;
       markBox = markBox ?? box("mark");
       onViewportChange();
-      postMarkText();
+      postMarkStyle();
+    }
+    function kebab(property) {
+      return property.replace(/[A-Z]/g, function(letter) {
+        return "-" + letter.toLowerCase();
+      });
     }
     function leafText(el) {
       if (el.children.length > 0) return null;
       var text = el.textContent;
       return text.trim() ? text : null;
     }
-    function postMarkText() {
+    function postMarkStyle() {
       if (!marked) return;
-      post({ type: MARK_STYLE, text: leafText(marked) });
+      var computed = window.getComputedStyle(marked);
+      var styles = {};
+      PIN_STYLE_PROPERTIES.forEach(function(property) {
+        styles[property] = computed.getPropertyValue(kebab(property));
+      });
+      var display = computed.display;
+      post({
+        type: MARK_STYLE,
+        styles,
+        text: leafText(marked),
+        layout: /grid/.test(display) ? "grid" : /flex/.test(display) ? "flex" : "block"
+      });
     }
     function pinElement(pin, selector) {
       var bound = pins.get(pin);
@@ -2318,17 +2394,93 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       return bound ? null : marked;
     }
+    function bindPin(pin, el) {
+      var entry = pins.get(pin);
+      if (!entry || entry.el !== el) {
+        entry = { el, styles: {}, text: null };
+        pins.set(pin, entry);
+        watchPins();
+      }
+      return entry;
+    }
+    function applyPinStyle(pin, selector, styles) {
+      if (typeof pin !== "string" || !styles || typeof styles !== "object")
+        return;
+      var found2 = pinElement(pin, selector);
+      if (!(found2 instanceof HTMLElement)) return;
+      var el = found2;
+      var entry = bindPin(pin, el);
+      Object.entries(styles).forEach(function([
+        property,
+        value
+      ]) {
+        if (PIN_STYLE_PROPERTIES.indexOf(property) === -1) return;
+        var name = kebab(property);
+        if (!(property in entry.styles)) {
+          entry.styles[property] = el.style.getPropertyValue(name);
+        }
+        if (typeof value === "string" && value) {
+          el.style.setProperty(name, value);
+        } else {
+          el.style.setProperty(name, entry.styles[property] ?? "");
+        }
+      });
+      if (el === marked) postMarkStyle();
+      schedulePinRects();
+    }
+    function startTextEdit(pin, selector) {
+      if (typeof pin !== "string" || editing) return;
+      var el = pinElement(pin, selector);
+      if (!(el instanceof HTMLElement) || leafText(el) === null) return;
+      var entry = bindPin(pin, el);
+      if (entry.text === null) entry.text = el.textContent;
+      editing = { pin, el, before: el.textContent };
+      el.setAttribute("contenteditable", "plaintext-only");
+      el.addEventListener("blur", onEditBlur);
+      el.focus();
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+    }
+    function onEditBlur() {
+      finishTextEdit(true);
+    }
+    function finishTextEdit(commit) {
+      var current = editing;
+      if (!current) return;
+      editing = null;
+      current.el.removeEventListener("blur", onEditBlur);
+      current.el.removeAttribute("contenteditable");
+      window.getSelection()?.removeAllRanges();
+      if (commit) {
+        post({
+          type: PIN_TEXT_RESULT,
+          pin: current.pin,
+          text: current.el.textContent
+        });
+      }
+      if (current.el === marked) postMarkStyle();
+      schedulePinRects();
+    }
     function clearPins(ids) {
       var wanted = Array.isArray(ids) ? ids : Array.from(pins.keys());
       wanted.forEach(function(id) {
         var entry = typeof id === "string" ? pins.get(id) : void 0;
         if (!entry) return;
         if (entry.el instanceof HTMLElement) {
-          if (entry.text !== null) entry.el.textContent = entry.text;
+          var el = entry.el;
+          Object.entries(entry.styles).forEach(function([property, before]) {
+            if (before) el.style.setProperty(kebab(property), before);
+            else el.style.removeProperty(kebab(property));
+          });
+          if (!el.getAttribute("style")) el.removeAttribute("style");
+          if (entry.text !== null) el.textContent = entry.text;
         }
         pins.delete(id);
       });
-      if (marked) postMarkText();
+      if (marked) postMarkStyle();
       watchPins();
       schedulePinRects();
     }
@@ -2391,10 +2543,12 @@ export const interactCaptureBridgeScript: string = `"use strict";
       syncHover();
     }
     function stopSelecting() {
-      if (!selecting) return;
-      selecting = false;
-      window.removeEventListener("keydown", onKeyDown, true);
-      syncHover();
+      if (selecting) {
+        finishTextEdit(true);
+        selecting = false;
+        window.removeEventListener("keydown", onKeyDown, true);
+        syncHover();
+      }
       clearMark();
     }
     window.addEventListener("click", onClick, true);
@@ -2414,7 +2568,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var parts = [];
       for (var node = el; node && node !== document.documentElement; node = node.parentElement) {
         var parent = node.parentElement;
-        var position = parent ? Array.prototype.indexOf.call(parent.children, node) : 0;
+        var position = parent ? positionalChildren(parent).indexOf(node) : 0;
         parts.unshift(node.tagName.toLowerCase() + ":" + position);
       }
       return parts.join(">");
@@ -2517,11 +2671,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
           if (id in found2) repeated.add(id);
           else found2[id] = el;
         }
-        var children = el.children;
-        for (var index = 0; index < children.length; index += 1) {
-          var child = children[index];
+        positionalChildren(el).forEach(function(child, index) {
           visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
-        }
+        });
       }
       visit(document.body, structuralPath(document.body));
       repeated.forEach(function(id) {
@@ -2643,22 +2795,33 @@ export const interactCaptureBridgeScript: string = `"use strict";
         column: provenance.column ?? 0
       } : null;
     }
-    async function codeLocations(sources) {
+    async function codeLocations(sources, unavailable) {
       var found2 = {};
       var remaps = [];
       var settled = false;
+      var pending = /* @__PURE__ */ new Set();
       sources.forEach(function(el, nodeId) {
+        forgetReactDebugProvenance(el);
         var provenance = elementDebugProvenance(el);
         if (provenance.method !== "debug-stack") {
           var anchor = anchorOf(provenance);
           if (anchor) found2[nodeId] = { anchor };
           return;
         }
+        pending.add(nodeId);
         remaps.push(
-          remapReactElementProvenance(el, provenance).then(function(mapped) {
-            var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-            if (remapped && !settled) found2[nodeId] = { anchor: remapped };
-          })
+          remapReactElementProvenance(el, provenance).then(
+            function(mapped) {
+              pending.delete(nodeId);
+              var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
+              if (settled) scheduleLivePatchApply();
+              else if (remapped) found2[nodeId] = { anchor: remapped };
+            },
+            function() {
+              pending.delete(nodeId);
+              if (!settled) unavailable?.add(nodeId);
+            }
+          )
         );
       });
       await Promise.race([
@@ -2668,6 +2831,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
         })
       ]);
       settled = true;
+      pending.forEach(function(nodeId) {
+        unavailable?.add(nodeId);
+      });
       return found2;
     }
     function tokenRefs(declarations) {
@@ -2698,6 +2864,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function readableTokenRules() {
       var out = [];
       Array.from(document.styleSheets).forEach(function(sheet) {
+        if (sheet === livePatchSheet) return;
         if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
           return;
         }
@@ -2713,8 +2880,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var source = el;
         var variant = source.getAttribute("data-variant");
         if (variant) entry.variant = variant;
-        var text = source.textContent.trim().slice(0, 80);
-        if (text) entry.text = text;
         var tokens = {};
         rules.forEach(function(rule) {
           if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
@@ -2872,26 +3037,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
         capturing = false;
       }
     }
-    async function anchorFor(el) {
-      var known = livePatchAnchors.get(el);
-      if (known) return known;
-      var located = codeLocations(/* @__PURE__ */ new Map([["patch", el]])).then(
-        function(found2) {
-          return itemAt(Object.values(found2), 0)?.anchor ?? null;
-        }
-      );
-      livePatchAnchors.set(el, located);
-      var anchor = await located;
-      if (!anchor) livePatchAnchors.delete(el);
-      return anchor;
-    }
-    async function livePatchMatches(patch, el) {
-      if (patch.text !== void 0) {
-        if (el.textContent.trim().slice(0, 80) !== patch.text) return false;
-      }
-      var anchor = await anchorFor(el);
-      return anchor !== null && anchor.file === patch.anchor.file && anchor.line === patch.anchor.line && anchor.column === patch.anchor.column;
-    }
     function scheduleLivePatchApply() {
       if (livePatchFrame) return;
       livePatchFrame = requestAnimationFrame(function() {
@@ -2902,52 +3047,70 @@ export const interactCaptureBridgeScript: string = `"use strict";
     async function applyLivePatches() {
       var run = ++livePatchRun;
       var nodeIds = /* @__PURE__ */ new Set();
-      livePatches.forEach(function(patch2) {
-        patch2.nodeIds.forEach(function(id) {
+      livePatches.forEach(function(patch) {
+        patch.nodeIds.forEach(function(id) {
           nodeIds.add(id);
         });
       });
       var byId = new Map(Object.entries(reviewElementsById(Array.from(nodeIds))));
-      var matches = [];
-      for (var index = 0; index < livePatches.length; index += 1) {
-        var patch = livePatches[index];
-        var found2 = [];
-        for (var k = 0; k < patch.nodeIds.length; k += 1) {
-          var el = byId.get(patch.nodeIds[k]);
-          if (el && await livePatchMatches(patch, el)) found2.push(el);
-        }
-        matches.push(found2);
-      }
+      var sources = /* @__PURE__ */ new Map();
+      livePatches.forEach(function(patch, index) {
+        patch.nodeIds.forEach(function(id, k) {
+          var el = byId.get(id);
+          if (el && (patch.text === void 0 || el.textContent.trim() === patch.text.trim())) {
+            sources.set(index + ":" + k, el);
+          }
+        });
+      });
+      var unavailable = /* @__PURE__ */ new Set();
+      var located = await codeLocations(
+        sources,
+        unavailable
+      );
       if (run !== livePatchRun) return;
-      document.querySelectorAll("[" + PATCH_ATTRIBUTE + "]").forEach(function(el2) {
-        el2.removeAttribute(PATCH_ATTRIBUTE);
+      var matches = livePatches.map(function(patch, index) {
+        return patch.nodeIds.flatMap(function(id, k) {
+          var el = byId.get(id);
+          var entry = located[index + ":" + k];
+          return el && entry && entry.anchor.file === patch.anchor.file && entry.anchor.line === patch.anchor.line && entry.anchor.column === patch.anchor.column ? [el] : [];
+        });
+      });
+      document.querySelectorAll("[" + PATCH_ATTRIBUTE + "]").forEach(function(el) {
+        el.removeAttribute(PATCH_ATTRIBUTE);
       });
       while (livePatchSheet.cssRules.length) livePatchSheet.deleteRule(0);
       var tokens = /* @__PURE__ */ new Map();
       var marked2 = [];
-      livePatches.forEach(function(patch2, index2) {
-        var elements = matches[index2];
+      livePatches.forEach(function(patch, index) {
+        var elements = matches[index];
         if (!elements.length) return;
         livePatchSheet.insertRule(
-          "[" + PATCH_ATTRIBUTE + "~=" + CSS.escape(patch2.id) + "] {}",
+          "[" + PATCH_ATTRIBUTE + "~=" + CSS.escape(patch.id) + "] {}",
           livePatchSheet.cssRules.length
         );
         var rule = livePatchSheet.cssRules[livePatchSheet.cssRules.length - 1];
-        rule.style.setProperty(patch2.property, patch2.value, "important");
-        elements.forEach(function(el2) {
-          tokens.set(el2, (tokens.get(el2) ?? []).concat(patch2.id));
-          marked2.push({ el: el2, state: patch2.state });
+        rule.style.setProperty(patch.property, patch.value, "important");
+        elements.forEach(function(el) {
+          tokens.set(el, (tokens.get(el) ?? []).concat(patch.id));
+          marked2.push({ el, state: patch.state });
         });
       });
-      tokens.forEach(function(ids, el2) {
-        el2.setAttribute(PATCH_ATTRIBUTE, ids.join(" "));
+      tokens.forEach(function(ids, el) {
+        el.setAttribute(PATCH_ATTRIBUTE, ids.join(" "));
       });
       livePatchMarked = marked2.filter(function(entry) {
         return entry.state !== "missed";
       });
       drawLivePatchMarks();
-      var results = livePatches.map(function(patch2, index2) {
-        return { id: patch2.id, matched: matches[index2].length };
+      var results = livePatches.map(function(patch, index) {
+        var lookupFailed = patch.nodeIds.filter(function(_id, k) {
+          return unavailable.has(index + ":" + k);
+        }).length;
+        return lookupFailed ? {
+          id: patch.id,
+          matched: matches[index].length,
+          unavailable: lookupFailed
+        } : { id: patch.id, matched: matches[index].length };
       });
       var counts = JSON.stringify(results);
       if (counts !== livePatchCounts) {
@@ -3050,6 +3213,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       if (data.type === MARK) {
         if (typeof data.index === "number") setMark(data.index);
+        return;
+      }
+      if (data.type === PIN_STYLE) {
+        applyPinStyle(data.pin, data.selector, data.styles);
+        return;
+      }
+      if (data.type === PIN_TEXT) {
+        startTextEdit(data.pin, data.selector);
         return;
       }
       if (data.type === PIN_CLEAR) {

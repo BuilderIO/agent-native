@@ -1711,6 +1711,8 @@ export function useEditorLayerActions({
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
     showOnCanvas: editorModes.showScreenOnCanvas,
     refreshFrame: editorModes.appFrameRefresh,
+    pendingRefreshId: editorModes.pendingRefreshFrameId,
+    onPendingRefreshStarted: editorModes.clearPendingRefreshFrame,
   });
   const interactBatchScreens = useMemo(
     () =>
@@ -1741,6 +1743,9 @@ export function useEditorLayerActions({
     screenId: interactPick?.fileId ?? null,
     pickRect: interactPick?.anchor ?? null,
   });
+  const interactPickSource = interactPickAnchor
+    ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
+    : null;
   const liveChipRef = useRef<{
     steps: InteractPick["steps"];
     layerId: string;

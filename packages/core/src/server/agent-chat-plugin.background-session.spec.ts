@@ -660,7 +660,8 @@ describe("background agent sessions through the agent-chat plugin", () => {
         OWNER,
         session.threadId,
         "editor",
-        { orgId: undefined },
+        {},
+        expect.objectContaining({ id: session.threadId }),
       );
     } finally {
       denyAccess.mockRestore();
@@ -775,7 +776,7 @@ describe("background agent sessions through the agent-chat plugin", () => {
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
       expect(uploadFile).toHaveBeenCalledOnce();
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect((await handle.status()).status).toBe("completed");
       const workerDispatch = requests
         .slice(requestStart)

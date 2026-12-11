@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/design-system-react",
-  "version": "0.240.2",
+  "version": "0.241.1",
   "description": "Composable Base UI controls, inspectors and editor interactions for React.",
   "license": "MIT",
   "repository": {

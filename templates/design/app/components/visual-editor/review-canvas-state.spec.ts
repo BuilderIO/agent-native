@@ -8,6 +8,7 @@ import {
   isReviewPointVisible,
   placeReviewDraftPin,
   reviewPinCardFitsAfter,
+  reviewPlaneClipPath,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewVisibleRegion,
@@ -375,5 +376,49 @@ describe("review visible region", () => {
         }
       }
     }
+  });
+});
+
+describe("pin placement plane safe spaces", () => {
+  const plane = { left: 100, top: 50, width: 800, height: 600 };
+
+  it("clips nothing when no chrome sits over the plane", () => {
+    expect(reviewPlaneClipPath(plane, [])).toBeUndefined();
+    expect(
+      reviewPlaneClipPath(plane, [{ left: 0, top: 0, right: 40, bottom: 20 }]),
+    ).toBeUndefined();
+  });
+
+  it("cuts a hole for a message sitting inside the plane", () => {
+    expect(
+      reviewPlaneClipPath(plane, [
+        { left: 300, top: 60, right: 700, bottom: 120 },
+      ]),
+    ).toBe('path(evenodd, "M0 0H800V600H0ZM200 10H600V70H200Z")');
+  });
+
+  it("extends bottom chrome to the plane's bottom edge", () => {
+    expect(
+      reviewPlaneClipPath(plane, [
+        { left: 400, top: 600, right: 600, bottom: 640, toBottom: true },
+      ]),
+    ).toBe('path(evenodd, "M0 0H800V600H0ZM300 550H500V600H300Z")');
+  });
+
+  it("merges overlapping chrome into one hole so it is not cancelled out", () => {
+    const path = reviewPlaneClipPath(plane, [
+      { left: 300, top: 500, right: 500, bottom: 540 },
+      { left: 400, top: 520, right: 600, bottom: 580, toBottom: true },
+    ]);
+    expect(path?.match(/M/g)).toHaveLength(2);
+    expect(path).toBe('path(evenodd, "M0 0H800V600H0ZM200 450H500V600H200Z")');
+  });
+
+  it("keeps separate holes for chrome that does not touch", () => {
+    const path = reviewPlaneClipPath(plane, [
+      { left: 300, top: 60, right: 500, bottom: 100 },
+      { left: 300, top: 600, right: 500, bottom: 640, toBottom: true },
+    ]);
+    expect(path?.match(/M/g)).toHaveLength(3);
   });
 });

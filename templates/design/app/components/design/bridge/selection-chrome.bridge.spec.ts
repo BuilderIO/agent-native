@@ -712,19 +712,14 @@ describe("editor chrome selection overlays", () => {
           .locator('[data-agent-native-edit-overlay="selection"]')
           .evaluate((element) => (element as HTMLElement).style.display),
       ).toBe("block");
+      // oracle-change: Corner handles are square 8px marks painted as shadows centred on the 1px stroke.
       expect(
         await page
-          .locator('[data-agent-native-edit-handle="nw"] > span')
-          .evaluate((element) => {
-            const rect = element.getBoundingClientRect();
-            const style = window.getComputedStyle(element);
-            return {
-              width: rect.width,
-              height: rect.height,
-              borderRadius: style.borderRadius,
-            };
-          }),
-      ).toEqual({ width: 7, height: 7, borderRadius: "2px" });
+          .locator('[data-agent-native-corner-mark="nw"]')
+          .evaluate((element) => window.getComputedStyle(element).boxShadow),
+      ).toMatch(
+        /^rgb\(255, 255, 255\) 0\.5px 0\.5px 0px 3px, rgb\([^)]*\) 0\.5px 0\.5px 0px 4px$/,
+      );
 
       await select(page, "#child");
       expect(

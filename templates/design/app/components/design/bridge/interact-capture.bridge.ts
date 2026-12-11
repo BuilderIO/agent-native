@@ -16,6 +16,7 @@ import {
 } from "./data-bound-text";
 import {
   elementDebugProvenance,
+  forgetReactDebugProvenance,
   remapReactElementProvenance,
   type FrameworkDebugProvenance,
 } from "./debug-provenance";
@@ -41,6 +42,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
   var REVIEW_WATCH = "agent-native:interact-review-watch";
+  var PIN_STYLE = "agent-native:interact-pin-style";
+  var PIN_TEXT = "agent-native:interact-pin-text";
+  var PIN_TEXT_RESULT = "agent-native:interact-pin-text-result";
   var PIN_CLEAR = "agent-native:interact-pin-clear";
   var PIN_FOCUS = "agent-native:interact-pin-focus";
   var PIN_RECTS = "agent-native:interact-pin-rects";
@@ -49,6 +53,18 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var LIVE_PATCH_RESULT = "agent-native:live-patch-result";
   var PATCH_ATTRIBUTE = "data-an-patch";
   var LIVE_PATCH_SHEET = "data-an-live-patch-sheet";
+  var PIN_STYLE_PROPERTIES = [
+    "fontFamily",
+    "fontWeight",
+    "fontSize",
+    "textAlign",
+    "color",
+    "lineHeight",
+    "letterSpacing",
+    "backgroundColor",
+    "borderRadius",
+    "gap",
+  ];
   var NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
   var CAPTURE_ROOT = "data-agent-native-capture-root";
   var OVERLAY = "data-agent-native-interact-capture-overlay";
@@ -68,14 +84,17 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var reviewWatching = false;
   var reviewLayoutFrame = 0;
   var reviewObserver: MutationObserver | null = null;
-  var pins = new Map<string, { el: Element; text: string | null }>();
+  var pins = new Map<
+    string,
+    { el: Element; styles: Record<string, string>; text: string | null }
+  >();
   var pinRectsFrame = 0;
   var pinObserver: MutationObserver | null = null;
+  var editing: { pin: string; el: HTMLElement; before: string } | null = null;
   var livePatches: LivePatch[] = [];
   var livePatchCounts = "";
   var livePatchRun = 0;
   var livePatchFrame = 0;
-  var livePatchAnchors = new WeakMap<Element, Promise<SourceAnchor | null>>();
   var livePatchMarked: { el: Element; state: LivePatchState }[] = [];
   var livePatchMarkLayer: HTMLElement | null = null;
   var livePatchStyleElement = document.createElement("style");
@@ -133,6 +152,16 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function isOverlay(el: Element): boolean {
     return Boolean(el.closest("[" + OVERLAY + "]"));
+  }
+
+  function isBridgeOwned(el: Element): boolean {
+    return isOverlay(el) || el === livePatchStyleElement;
+  }
+
+  function positionalChildren(parent: Element): Element[] {
+    return Array.from(parent.children).filter(function (child) {
+      return !isBridgeOwned(child);
+    });
   }
 
   function pickTarget(event: Event): Element | null {
@@ -242,6 +271,17 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }
 
   function onKeyDown(event: KeyboardEvent): void {
+    if (editing) {
+      if (event.key === "Escape") {
+        swallow(event);
+        editing.el.textContent = editing.before;
+        finishTextEdit(false);
+      } else if (event.key === "Enter" && !event.shiftKey) {
+        swallow(event);
+        finishTextEdit(true);
+      }
+      return;
+    }
     if (event.key !== "Escape") return;
     swallow(event);
     stopSelecting();
@@ -278,7 +318,13 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     marked = next;
     markBox = markBox ?? box("mark");
     onViewportChange();
-    postMarkText();
+    postMarkStyle();
+  }
+
+  function kebab(property: string): string {
+    return property.replace(/[A-Z]/g, function (letter) {
+      return "-" + letter.toLowerCase();
+    });
   }
 
   function leafText(el: Element): string | null {
@@ -287,9 +333,24 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return text.trim() ? text : null;
   }
 
-  function postMarkText(): void {
+  function postMarkStyle(): void {
     if (!marked) return;
-    post({ type: MARK_STYLE, text: leafText(marked) });
+    var computed = window.getComputedStyle(marked);
+    var styles: Record<string, string> = {};
+    PIN_STYLE_PROPERTIES.forEach(function (property) {
+      styles[property] = computed.getPropertyValue(kebab(property));
+    });
+    var display = computed.display;
+    post({
+      type: MARK_STYLE,
+      styles: styles,
+      text: leafText(marked),
+      layout: /grid/.test(display)
+        ? "grid"
+        : /flex/.test(display)
+          ? "flex"
+          : "block",
+    });
   }
 
   function pinElement(pin: string, selector: unknown): Element | null {
@@ -307,17 +368,102 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return bound ? null : marked;
   }
 
+  function bindPin(pin: string, el: Element) {
+    var entry = pins.get(pin);
+    if (!entry || entry.el !== el) {
+      entry = { el: el, styles: {}, text: null };
+      pins.set(pin, entry);
+      watchPins();
+    }
+    return entry;
+  }
+
+  function applyPinStyle(
+    pin: string,
+    selector: unknown,
+    styles: unknown,
+  ): void {
+    if (typeof pin !== "string" || !styles || typeof styles !== "object")
+      return;
+    var found = pinElement(pin, selector);
+    if (!(found instanceof HTMLElement)) return;
+    var el: HTMLElement = found;
+    var entry = bindPin(pin, el);
+    Object.entries(styles as Record<string, unknown>).forEach(function ([
+      property,
+      value,
+    ]) {
+      if (PIN_STYLE_PROPERTIES.indexOf(property) === -1) return;
+      var name = kebab(property);
+      if (!(property in entry.styles)) {
+        entry.styles[property] = el.style.getPropertyValue(name);
+      }
+      if (typeof value === "string" && value) {
+        el.style.setProperty(name, value);
+      } else {
+        el.style.setProperty(name, entry.styles[property] ?? "");
+      }
+    });
+    if (el === marked) postMarkStyle();
+    schedulePinRects();
+  }
+
+  function startTextEdit(pin: unknown, selector: unknown): void {
+    if (typeof pin !== "string" || editing) return;
+    var el = pinElement(pin, selector);
+    if (!(el instanceof HTMLElement) || leafText(el) === null) return;
+    var entry = bindPin(pin, el);
+    if (entry.text === null) entry.text = el.textContent;
+    editing = { pin: pin, el: el, before: el.textContent };
+    el.setAttribute("contenteditable", "plaintext-only");
+    el.addEventListener("blur", onEditBlur);
+    el.focus();
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }
+
+  function onEditBlur(): void {
+    finishTextEdit(true);
+  }
+
+  function finishTextEdit(commit: boolean): void {
+    var current = editing;
+    if (!current) return;
+    editing = null;
+    current.el.removeEventListener("blur", onEditBlur);
+    current.el.removeAttribute("contenteditable");
+    window.getSelection()?.removeAllRanges();
+    if (commit) {
+      post({
+        type: PIN_TEXT_RESULT,
+        pin: current.pin,
+        text: current.el.textContent,
+      });
+    }
+    if (current.el === marked) postMarkStyle();
+    schedulePinRects();
+  }
+
   function clearPins(ids: unknown): void {
     var wanted = Array.isArray(ids) ? ids : Array.from(pins.keys());
     wanted.forEach(function (id) {
       var entry = typeof id === "string" ? pins.get(id) : undefined;
       if (!entry) return;
       if (entry.el instanceof HTMLElement) {
-        if (entry.text !== null) entry.el.textContent = entry.text;
+        var el = entry.el;
+        Object.entries(entry.styles).forEach(function ([property, before]) {
+          if (before) el.style.setProperty(kebab(property), before);
+          else el.style.removeProperty(kebab(property));
+        });
+        if (!el.getAttribute("style")) el.removeAttribute("style");
+        if (entry.text !== null) el.textContent = entry.text;
       }
       pins.delete(id as string);
     });
-    if (marked) postMarkText();
+    if (marked) postMarkStyle();
     watchPins();
     schedulePinRects();
   }
@@ -389,10 +535,12 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }
 
   function stopSelecting(): void {
-    if (!selecting) return;
-    selecting = false;
-    window.removeEventListener("keydown", onKeyDown, true);
-    syncHover();
+    if (selecting) {
+      finishTextEdit(true);
+      selecting = false;
+      window.removeEventListener("keydown", onKeyDown, true);
+      syncHover();
+    }
     clearMark();
   }
 
@@ -418,9 +566,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       node = node.parentElement
     ) {
       var parent: Element | null = node.parentElement;
-      var position = parent
-        ? Array.prototype.indexOf.call(parent.children, node)
-        : 0;
+      var position = parent ? positionalChildren(parent).indexOf(node) : 0;
       parts.unshift(node.tagName.toLowerCase() + ":" + position);
     }
     return parts.join(">");
@@ -545,11 +691,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         if (id in found) repeated.add(id);
         else found[id] = el;
       }
-      var children = el.children;
-      for (var index = 0; index < children.length; index += 1) {
-        var child = children[index];
+      positionalChildren(el).forEach(function (child, index) {
         visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
-      }
+      });
     }
     visit(document.body, structuralPath(document.body));
     repeated.forEach(function (id) {
@@ -685,23 +829,37 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   async function codeLocations(
     sources: Map<string, Element>,
+    unavailable?: Set<string>,
   ): Promise<Record<string, CapturedElement>> {
     var found: Record<string, CapturedElement> = {};
     var remaps: Promise<void>[] = [];
     var settled = false;
+    var pending = new Set<string>();
     sources.forEach(function (el, nodeId) {
+      forgetReactDebugProvenance(el);
       var provenance = elementDebugProvenance(el);
       if (provenance.method !== "debug-stack") {
         var anchor = anchorOf(provenance);
         if (anchor) found[nodeId] = { anchor: anchor };
         return;
       }
+      pending.add(nodeId);
       remaps.push(
-        remapReactElementProvenance(el, provenance).then(function (mapped) {
-          var remapped =
-            mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-          if (remapped && !settled) found[nodeId] = { anchor: remapped };
-        }),
+        remapReactElementProvenance(el, provenance).then(
+          function (mapped) {
+            pending.delete(nodeId);
+            var remapped =
+              mapped?.method === "debug-stack-remapped"
+                ? anchorOf(mapped)
+                : null;
+            if (settled) scheduleLivePatchApply();
+            else if (remapped) found[nodeId] = { anchor: remapped };
+          },
+          function () {
+            pending.delete(nodeId);
+            if (!settled) unavailable?.add(nodeId);
+          },
+        ),
       );
     });
     await Promise.race([
@@ -711,6 +869,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       }),
     ]);
     settled = true;
+    pending.forEach(function (nodeId) {
+      unavailable?.add(nodeId);
+    });
     return found;
   }
 
@@ -758,6 +919,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }[] {
     var out: { selector: string; refs: Record<string, string> }[] = [];
     Array.from(document.styleSheets).forEach(function (sheet) {
+      if (sheet === livePatchSheet) return;
       if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
         return;
       }
@@ -777,8 +939,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       var source = el;
       var variant = source.getAttribute("data-variant");
       if (variant) entry.variant = variant;
-      var text = source.textContent.trim().slice(0, 80);
-      if (text) entry.text = text;
       var tokens: Record<string, string> = {};
       rules.forEach(function (rule) {
         if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
@@ -972,36 +1132,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
   }
 
-  async function anchorFor(el: Element): Promise<SourceAnchor | null> {
-    var known = livePatchAnchors.get(el);
-    if (known) return known;
-    var located = codeLocations(new Map([["patch", el]])).then(
-      function (found) {
-        return itemAt(Object.values(found), 0)?.anchor ?? null;
-      },
-    );
-    livePatchAnchors.set(el, located);
-    var anchor = await located;
-    if (!anchor) livePatchAnchors.delete(el);
-    return anchor;
-  }
-
-  async function livePatchMatches(
-    patch: LivePatch,
-    el: Element,
-  ): Promise<boolean> {
-    if (patch.text !== undefined) {
-      if (el.textContent.trim().slice(0, 80) !== patch.text) return false;
-    }
-    var anchor = await anchorFor(el);
-    return (
-      anchor !== null &&
-      anchor.file === patch.anchor.file &&
-      anchor.line === patch.anchor.line &&
-      anchor.column === patch.anchor.column
-    );
-  }
-
   function scheduleLivePatchApply(): void {
     if (livePatchFrame) return;
     livePatchFrame = requestAnimationFrame(function () {
@@ -1019,17 +1149,38 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       });
     });
     var byId = new Map(Object.entries(reviewElementsById(Array.from(nodeIds))));
-    var matches: Element[][] = [];
-    for (var index = 0; index < livePatches.length; index += 1) {
-      var patch = livePatches[index];
-      var found: Element[] = [];
-      for (var k = 0; k < patch.nodeIds.length; k += 1) {
-        var el = byId.get(patch.nodeIds[k]);
-        if (el && (await livePatchMatches(patch, el))) found.push(el);
-      }
-      matches.push(found);
-    }
+    var sources = new Map<string, Element>();
+    livePatches.forEach(function (patch, index) {
+      patch.nodeIds.forEach(function (id, k) {
+        var el = byId.get(id);
+        if (
+          el &&
+          (patch.text === undefined ||
+            el.textContent.trim() === patch.text.trim())
+        ) {
+          sources.set(index + ":" + k, el);
+        }
+      });
+    });
+    var unavailable = new Set<string>();
+    var located: Partial<Record<string, CapturedElement>> = await codeLocations(
+      sources,
+      unavailable,
+    );
     if (run !== livePatchRun) return;
+    var matches = livePatches.map(function (patch, index) {
+      return patch.nodeIds.flatMap(function (id, k) {
+        var el = byId.get(id);
+        var entry = located[index + ":" + k];
+        return el &&
+          entry &&
+          entry.anchor.file === patch.anchor.file &&
+          entry.anchor.line === patch.anchor.line &&
+          entry.anchor.column === patch.anchor.column
+          ? [el]
+          : [];
+      });
+    });
 
     document
       .querySelectorAll("[" + PATCH_ATTRIBUTE + "]")
@@ -1063,7 +1214,16 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     });
     drawLivePatchMarks();
     var results = livePatches.map(function (patch, index) {
-      return { id: patch.id, matched: matches[index].length };
+      var lookupFailed = patch.nodeIds.filter(function (_id, k) {
+        return unavailable.has(index + ":" + k);
+      }).length;
+      return lookupFailed
+        ? {
+            id: patch.id,
+            matched: matches[index].length,
+            unavailable: lookupFailed,
+          }
+        : { id: patch.id, matched: matches[index].length };
     });
     var counts = JSON.stringify(results);
     if (counts !== livePatchCounts) {
@@ -1170,6 +1330,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       pin?: unknown;
       pins?: unknown;
       selector?: unknown;
+      styles?: unknown;
       patches?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
@@ -1205,6 +1366,14 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     if (data.type === MARK) {
       if (typeof data.index === "number") setMark(data.index);
+      return;
+    }
+    if (data.type === PIN_STYLE) {
+      applyPinStyle(data.pin as string, data.selector, data.styles);
+      return;
+    }
+    if (data.type === PIN_TEXT) {
+      startTextEdit(data.pin, data.selector);
       return;
     }
     if (data.type === PIN_CLEAR) {

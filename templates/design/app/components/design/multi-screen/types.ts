@@ -201,6 +201,7 @@ export interface MultiScreenCanvasProps {
   appFrameLabels?: Record<string, AppFrameLabel>;
   pendingCountsByScreenId?: PendingCounts;
   onOpenAppFrame?: (screenId: string) => void;
+  onRefreshAppFrame?: (screenId: string) => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;

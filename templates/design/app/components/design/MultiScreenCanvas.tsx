@@ -233,6 +233,7 @@ import {
   getIframePaintRetentionStyle,
   SCALED_IFRAME_PAINT_RETENTION_STYLE,
 } from "./scaled-iframe-paint";
+import { ScreenSelectedContext } from "./ScreenSelectedContext";
 import {
   type ElementInfo,
   type ElementSelectionIntent,
@@ -621,6 +622,7 @@ const VECTOR_EDIT_HIT_RADIUS_SCREEN_PX = 8;
 
 import { GENERATED_FRAME_GAP } from "@shared/canvas-dimensions";
 
+import { FrameChangeMenu } from "./FrameChangeMenu";
 import { GENERATING_PREVIEW_DEFAULT_SIZE } from "./GeneratingDesignPreview";
 import {
   GeneratingScreenGhost,
@@ -897,6 +899,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   appFrameLabels,
   pendingCountsByScreenId,
   onOpenAppFrame,
+  onRefreshAppFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
     onReviewPendingScreen,
@@ -13452,7 +13455,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                 zoom: canvasZoom,
               }),
               transformOrigin: "top left",
-              background: CANVAS_BACKGROUND_VAR,
+              background: canvasBackground || CANVAS_BACKGROUND_VAR,
               ...SCALED_IFRAME_PAINT_RETENTION_STYLE,
               ...getIframePaintRetentionStyle({
                 viewportWidth: boardStaticPreviewViewport.width,
@@ -13519,7 +13522,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                     geometry: boardGeo,
                     interactive: boardSurfaceInteractive,
                   }),
-                  background: CANVAS_BACKGROUND_VAR,
+                  background: canvasBackground || CANVAS_BACKGROUND_VAR,
                 }}
               >
                 <DesignCanvas
@@ -13781,6 +13784,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                 selectedIdSet.has(screen.id) &&
                 !isBreakpointSelectionTarget(screen)
               }
+              inSelection={selectedIdSet.has(screen.id)}
               dragging={movingScreenIds?.includes(screen.id)}
               elementSelectedInScreen={selectedElementScreenId === screen.id}
               pendingReview={pendingReviewScreenIdSet.has(screen.id)}
@@ -13796,6 +13800,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                   : undefined
               }
               onOpenAppFrame={onOpenAppFrame}
+              onRefreshAppFrame={onRefreshAppFrame}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={
                 fileDragOverFrameId !== null &&
@@ -14144,6 +14149,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       {showPixelGrid && !focusedInteract ? (
         <div
           ref={pixelGridRef}
+          aria-hidden="true"
+          data-pixel-grid
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
             backgroundImage: PIXEL_GRID_BACKGROUND_IMAGE,
@@ -14491,7 +14498,7 @@ function DraftPrimitiveLayer({
         )}
         style={{
           inset: preview ? 0 : -SCREEN_CHROME_INSET * chromeScale,
-          borderWidth: 1.5 * chromeScale,
+          ...chromeLine(chromeScale),
           transition: getChromeBorderTransition(chromeSettling),
         }}
       />
@@ -15253,30 +15260,33 @@ function ScreenTitleRenameInput({
     onDone(name);
   };
   return (
-    <Input
-      size="sm"
-      data-frame-title-input
-      aria-label={ariaLabel}
-      autoFocus
-      value={value}
-      onFocus={(e) => e.currentTarget.select()}
-      onChange={(e) => setValue(e.currentTarget.value)}
-      onBlur={() => finish(value.trim() || null)}
-      onKeyDown={(e) => {
-        e.stopPropagation();
-        if (e.key === "Enter") {
-          e.preventDefault();
-          finish(value.trim() || null);
-        } else if (e.key === "Escape") {
-          e.preventDefault();
-          finish(null);
-        }
-      }}
-      onClick={(e) => e.stopPropagation()}
-      onDoubleClick={(e) => e.stopPropagation()}
-      onContextMenu={(e) => e.stopPropagation()}
-      className="min-w-0 flex-1"
-    />
+    <span className="light flex min-w-0 flex-1">
+      <Input
+        size="sm"
+        variant="soft"
+        data-frame-title-input
+        aria-label={ariaLabel}
+        autoFocus
+        value={value}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => setValue(e.currentTarget.value)}
+        onBlur={() => finish(value.trim() || null)}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === "Enter") {
+            e.preventDefault();
+            finish(value.trim() || null);
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            finish(null);
+          }
+        }}
+        onClick={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => e.stopPropagation()}
+        onContextMenu={(e) => e.stopPropagation()}
+        className="min-w-0 flex-1"
+      />
+    </span>
   );
 }
 
@@ -15333,6 +15343,7 @@ interface ScreenProps {
   focusedInteract: boolean;
   interactCornerClass: string | null;
   isSelected: boolean;
+  inSelection: boolean;
   dragging?: boolean;
   elementSelectedInScreen: boolean;
   isTopScreen: boolean;
@@ -15343,6 +15354,7 @@ interface ScreenProps {
   appFramePreview?: AppFramePreview | undefined;
   appFramePending?: number | "unknown" | undefined;
   onOpenAppFrame?: ((screenId: string) => void) | undefined;
+  onRefreshAppFrame?: ((screenId: string) => void) | undefined;
   readOnly: boolean;
   isDirectlyHovered: boolean;
   isFileDragOver: boolean;
@@ -15432,6 +15444,7 @@ const Screen = memo(function Screen({
   focusedInteract,
   interactCornerClass,
   isSelected,
+  inSelection,
   dragging,
   elementSelectedInScreen,
   isTopScreen,
@@ -15442,6 +15455,7 @@ const Screen = memo(function Screen({
   appFramePreview,
   appFramePending,
   onOpenAppFrame,
+  onRefreshAppFrame,
   readOnly,
   isDirectlyHovered,
   isFileDragOver,
@@ -15903,28 +15917,18 @@ const Screen = memo(function Screen({
                     count: appFramePending,
                   })}
                 </span>
-              ) : appFrameBadge === "code-changed" && onOpenAppFrame ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  radius="full"
-                  data-frame-code-changed-badge
-                  className="shrink-0"
-                  title={t("designEditor.interactCapture.codeChangedHint")}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    onOpenAppFrame(screen.id);
-                  }}
-                  onMouseDown={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                  }}
-                >
-                  <span className="size-1.5 rounded-full bg-primary" />
-                  {t("designEditor.interactCapture.codeChanged")}
-                </Button>
+              ) : (appFrameBadge === "code-changed" ||
+                  appFrameBadge === "status-unknown") &&
+                onOpenAppFrame ? (
+                <FrameChangeMenu
+                  unknown={appFrameBadge === "status-unknown"}
+                  onView={() => onOpenAppFrame(screen.id)}
+                  onRefresh={
+                    onRefreshAppFrame
+                      ? () => onRefreshAppFrame(screen.id)
+                      : undefined
+                  }
+                />
               ) : appFrameBadge === "status-unknown" ||
                 appFramePending === "unknown" ? (
                 <span
@@ -16216,7 +16220,9 @@ const Screen = memo(function Screen({
               title={screen.filename}
             />
           )}
-          {!sourcePending && screenContent}
+          <ScreenSelectedContext.Provider value={inSelection}>
+            {!sourcePending && screenContent}
+          </ScreenSelectedContext.Provider>
           {layoutGridBoardSize > 0 ? (
             <span
               data-layout-grid={screen.id}
@@ -16254,7 +16260,7 @@ const Screen = memo(function Screen({
               showHoverChrome ? "opacity-100" : "opacity-0",
             )}
             style={{
-              borderWidth: chromeScale,
+              ...chromeLine(chromeScale),
               transition: getChromeBorderTransition(
                 chromeSettling && showHoverChrome,
               ),
@@ -16314,6 +16320,7 @@ const Screen = memo(function Screen({
           onStaticPreviewLoad={onStaticPreviewLoad}
           activeBreakpointWidth={screen.activeBreakpointWidth}
           isScreenSelected={isSelected}
+          inSelection={inSelection}
           dragging={dragging ?? false}
           penActive={penActive}
           creationToolActive={creationToolActive}
@@ -16392,6 +16399,7 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.focusedInteract === next.focusedInteract &&
     prev.interactCornerClass === next.interactCornerClass &&
     prev.isSelected === next.isSelected &&
+    prev.inSelection === next.inSelection &&
     prev.dragging === next.dragging &&
     prev.elementSelectedInScreen === next.elementSelectedInScreen &&
     prev.isTopScreen === next.isTopScreen &&
@@ -16459,6 +16467,7 @@ function BreakpointPreviewRow({
   onStaticPreviewLoad,
   activeBreakpointWidth,
   isScreenSelected,
+  inSelection,
   dragging,
   penActive,
   creationToolActive,
@@ -16488,6 +16497,7 @@ function BreakpointPreviewRow({
   onStaticPreviewLoad?: ScreenProps["onStaticPreviewLoad"];
   activeBreakpointWidth: number | undefined;
   isScreenSelected: boolean;
+  inSelection: boolean;
   dragging?: boolean;
   penActive: boolean;
   creationToolActive: boolean;
@@ -16771,7 +16781,9 @@ function BreakpointPreviewRow({
                     </span>
                   </div>
                 ) : editableContent ? (
-                  editableContent
+                  <ScreenSelectedContext.Provider value={inSelection}>
+                    {editableContent}
+                  </ScreenSelectedContext.Provider>
                 ) : externalPreviewPendingOrigin ? null : (
                   <iframe
                     key={nativePreviewSurfaceDocumentKey(
@@ -16844,7 +16856,7 @@ function BreakpointPreviewRow({
                   "absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity",
                   "group-hover/artboard:opacity-100",
                 )}
-                style={{ borderWidth: chromeScale }}
+                style={chromeLine(chromeScale)}
                 aria-hidden="true"
               />
               <SelectionOutline
@@ -16854,7 +16866,7 @@ function BreakpointPreviewRow({
                   "absolute inset-0 rounded-[inherit] transition-colors",
                   !isActive && "border-line-subtle",
                 )}
-                style={{ borderWidth: isActive ? 1.5 * chromeScale : 1 }}
+                style={chromeLine(isActive ? 1.5 * chromeScale : 1)}
                 aria-hidden="true"
               />
             </SelectionSurface>
@@ -16969,6 +16981,10 @@ function GroupSelectionBox({
   );
 }
 
+function chromeLine(px: number): CSSProperties {
+  return { "--_chrome-line": `${px}px` } as CSSProperties;
+}
+
 function PassiveSelectionBox({
   geometry,
   dragging,
@@ -16993,7 +17009,7 @@ function PassiveSelectionBox({
         top: SURFACE_PADDING + geometry.y,
         width: geometry.width,
         height: geometry.height,
-        borderWidth: 1.5 * chromeScale,
+        ...chromeLine(chromeScale),
         transition: getSelectionBoxTransition(chromeSettling),
         transform: geometry.rotation
           ? `rotate(${geometry.rotation}deg)`
@@ -17014,8 +17030,6 @@ function PassiveSelectionBox({
                 config.cursor,
                 chromeScale,
                 chromeSettling,
-                geometry.width,
-                geometry.height,
               )}
             />
           ))
@@ -17099,8 +17113,7 @@ function SelectionBox({
         top: SURFACE_PADDING + geometry.y,
         width: geometry.width,
         height: geometry.height,
-        outlineWidth: 1.5 * chromeScale,
-        outlineOffset: -1.5 * chromeScale,
+        ...chromeLine(boardObject ? 0 : chromeScale),
         transition: getSelectionBoxTransition(chromeSettling),
         transform: geometry.rotation
           ? `rotate(${geometry.rotation}deg)`
@@ -17129,6 +17142,7 @@ function SelectionBox({
         frameHeight={geometry.height}
         edgeOutwardReach={edgeOutwardReach}
         ownLabel={ownLabel}
+        marks={!boardObject}
         onStartResize={onStartResize}
         onStartRotate={onStartRotate}
       />
@@ -17148,11 +17162,13 @@ function ResizeHandles({
   frameHeight = Number.POSITIVE_INFINITY,
   edgeOutwardReach,
   ownLabel,
+  marks = true,
   onStartResize,
   onStartRotate,
 }: {
   active: boolean;
   enabled: boolean;
+  marks?: boolean;
   showOnHover?: boolean;
   showRotate?: boolean;
   chromeScale?: number;
@@ -17220,21 +17236,32 @@ function ResizeHandles({
           cursor,
           chromeScale,
           easeGeometry,
-          frameWidth,
-          frameHeight,
         );
         const startResize = (event: React.MouseEvent) =>
           onStartResize(handle, event);
         if (!active) {
           return (
-            <SelectionHandle
-              render={<span />}
-              key={handle}
-              data-resize-handle={handle}
-              className={visibleHandleClass}
-              style={markStyle}
-              {...frameDragHandlers(startResize)}
-            />
+            <Fragment key={handle}>
+              <span
+                data-resize-handle={handle}
+                className="pointer-events-auto absolute z-20"
+                style={cornerHitStyle(
+                  handle,
+                  cursor,
+                  chromeScale,
+                  easeGeometry,
+                  frameWidth,
+                  frameHeight,
+                )}
+                {...frameDragHandlers(startResize)}
+              />
+              <SelectionHandle
+                render={<span />}
+                aria-hidden="true"
+                className={visibleHandleClass}
+                style={markStyle}
+              />
+            </Fragment>
           );
         }
         const nominal = getCornerHitGeometry(
@@ -17277,12 +17304,14 @@ function ResizeHandles({
               }}
               {...frameDragHandlers(startResize)}
             />
-            <SelectionHandle
-              render={<span />}
-              aria-hidden="true"
-              className={visibleHandleClass}
-              style={markStyle}
-            />
+            {marks ? (
+              <SelectionHandle
+                render={<span />}
+                aria-hidden="true"
+                className={visibleHandleClass}
+                style={markStyle}
+              />
+            ) : null}
           </Fragment>
         );
       })}
@@ -17391,6 +17420,26 @@ function cornerHandleStyle(
   cursor: string,
   chromeScale: number,
   chromeSettling: boolean,
+): CSSProperties {
+  const offset = `${(handle.includes("w") ? 0.5 : -0.5) * chromeScale}px ${
+    (handle.includes("n") ? 0.5 : -0.5) * chromeScale
+  }px 0`;
+  return {
+    cursor,
+    transition: getChromeHandleTransition(chromeSettling),
+    width: 0,
+    height: 0,
+    [handle.includes("n") ? "top" : "bottom"]: 0,
+    [handle.includes("w") ? "left" : "right"]: 0,
+    boxShadow: `${offset} ${3 * chromeScale}px var(--_handle-fill), ${offset} ${4 * chromeScale}px var(--_selection-ink)`,
+  };
+}
+
+function cornerHitStyle(
+  handle: ResizeHandle,
+  cursor: string,
+  chromeScale: number,
+  chromeSettling: boolean,
   frameWidth: number,
   frameHeight: number,
 ): CSSProperties {
@@ -17404,9 +17453,8 @@ function cornerHandleStyle(
     transition: getChromeHandleTransition(chromeSettling),
     width: size,
     height: size,
-    borderWidth: Math.max(1, 1.25 * chromeScale),
-    ...(handle.includes("n") ? { top: offsetY } : { bottom: offsetY }),
-    ...(handle.includes("w") ? { left: offsetX } : { right: offsetX }),
+    [handle.includes("n") ? "top" : "bottom"]: offsetY,
+    [handle.includes("w") ? "left" : "right"]: offsetX,
   };
 }
 

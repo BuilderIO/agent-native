@@ -19,6 +19,8 @@ export interface LiveContextMenuLabels {
 export function LiveContextMenu({
   menu,
   labels,
+  canComment,
+  canCopyToDesign,
   onSelectForAgent,
   onComment,
   onCopyToDesign,
@@ -26,9 +28,11 @@ export function LiveContextMenu({
 }: {
   menu: LiveMenu | null;
   labels: LiveContextMenuLabels;
+  canComment: boolean;
+  canCopyToDesign: boolean;
   onSelectForAgent: (menu: LiveMenu) => void;
   onComment: () => void;
-  onCopyToDesign: () => void;
+  onCopyToDesign: (menu: LiveMenu) => void;
   onClose: () => void;
 }) {
   const triggerRef = useRef<HTMLDivElement>(null);
@@ -63,22 +67,26 @@ export function LiveContextMenu({
         <ContextMenuItem onClick={() => onSelectForAgent(menu)}>
           {labels.selectForAgent}
         </ContextMenuItem>
-        <ContextMenuItem
-          onClick={() => {
-            onComment();
-            onClose();
-          }}
-        >
-          {labels.comment}
-        </ContextMenuItem>
-        <ContextMenuItem
-          onClick={() => {
-            onCopyToDesign();
-            onClose();
-          }}
-        >
-          {labels.copyToDesign}
-        </ContextMenuItem>
+        {canComment ? (
+          <ContextMenuItem
+            onClick={() => {
+              onComment();
+              onClose();
+            }}
+          >
+            {labels.comment}
+          </ContextMenuItem>
+        ) : null}
+        {canCopyToDesign ? (
+          <ContextMenuItem
+            onClick={() => {
+              onCopyToDesign(menu);
+              onClose();
+            }}
+          >
+            {labels.copyToDesign}
+          </ContextMenuItem>
+        ) : null}
       </ContextMenuPopup>
     </ContextMenu>
   );

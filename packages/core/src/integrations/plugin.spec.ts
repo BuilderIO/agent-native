@@ -265,6 +265,15 @@ vi.mock("../resources/store.js", () => ({
     owner === "workspace" || owner.startsWith("workspace:"),
   ensurePersonalDefaults: vi.fn(async () => {}),
   resourceGet: resourceGetMock,
+  resourceGetMany: (ids: string[]) =>
+    Promise.all(ids.map(() => resourceGetMock())),
+  resourceGetManySettled: (ids: string[]) =>
+    Promise.allSettled(ids.map(() => resourceGetMock())),
+  withResourceReadSnapshot: (
+    _owners: unknown,
+    _paths: unknown,
+    read: () => Promise<unknown>,
+  ) => read(),
   resourceGetByPath: resourceGetByPathMock,
   resourceList: resourceListMock,
   resourceListAccessible: resourceListAccessibleMock,

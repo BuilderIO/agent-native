@@ -511,7 +511,10 @@ describe("preUploadAttachments", () => {
       includeFiles: true,
     });
 
-    expect(findOwnedProviderMock).toHaveBeenCalledWith(url);
+    expect(findOwnedProviderMock).toHaveBeenCalledWith(
+      url,
+      expect.any(AbortSignal),
+    );
     expect(fetchMock).toHaveBeenCalledWith(
       new URL(url),
       expect.objectContaining({

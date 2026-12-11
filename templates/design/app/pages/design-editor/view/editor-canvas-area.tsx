@@ -45,6 +45,7 @@ import type { DesignData } from "../types";
 import { renderOverviewCanvas } from "./overview-canvas";
 import { renderSingleScreenCanvas } from "./single-screen-canvas";
 
+const HOST_CHAT_HIDDEN_CANVAS_ACTIONS = ["explore-with-agent"] as const;
 export function renderEditorCanvasArea({
   editorCore,
   editorHistory,
@@ -117,6 +118,7 @@ export function renderEditorCanvasArea({
     hostOwnsChrome,
     pendingVisualEditPublicationFailed,
     overviewInteractScreenId,
+    hostChat,
   } = editorCore;
   const {
     selectedLayerIdsState,
@@ -330,6 +332,7 @@ export function renderEditorCanvasArea({
   return (
     <CanvasContextMenu
       ref={canvasContextMenuRef}
+      hiddenActions={hostChat ? HOST_CHAT_HIDDEN_CANVAS_ACTIONS : undefined}
       selectedCount={selectedElement ? 1 : selectedScreenIds.length}
       selectedLayerCount={selectedLayerIdsState.length}
       layerCandidates={canvasLayerHitCandidates}

@@ -9,6 +9,8 @@ const mocks = vi.hoisted(() => ({
   inserted: [] as unknown[],
   updated: [] as unknown[],
   deleted: [] as unknown[],
+  swept: [] as unknown[],
+  trackFinished: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/action", () => ({
@@ -52,7 +54,14 @@ vi.mock("../server/db/index.js", () => {
       }),
       update: () => ({
         set: (values: unknown) => ({
-          where: async () => mocks.updated.push(values),
+          where: () => ({
+            then: (resolve: (value: unknown) => unknown) =>
+              resolve(mocks.updated.push(values)),
+            returning: async () => {
+              mocks.updated.push(values);
+              return mocks.swept;
+            },
+          }),
         }),
       }),
       delete: () => ({
@@ -73,6 +82,8 @@ vi.mock("../server/lib/an-studio.js", () => ({
 vi.mock("../server/lib/app-runs.js", () => ({
   APP_RUN_MAX_WAIT_MS: 900_000,
   runFusionAgent: mocks.run,
+  trackAppRunFinished: mocks.trackFinished,
+  trackedAppRunColumns: () => ({}),
 }));
 vi.mock("../server/lib/build-frame-changes.js", async (importOriginal) => ({
   ...(await importOriginal<
@@ -95,6 +106,7 @@ const change = {
   scope: "all-copies" as const,
 };
 const design = {
+  ownerEmail: "owner@example.com",
   data: JSON.stringify({
     fusionApp: { projectId: "p1", branchName: "dev", status: "ready" },
   }),
@@ -106,11 +118,31 @@ describe("build-frame-changes", () => {
     mocks.inserted.length = 0;
     mocks.updated.length = 0;
     mocks.deleted.length = 0;
+    mocks.swept = [];
     mocks.enabled.mockResolvedValue(true);
     mocks.assertAccess.mockResolvedValue({ resource: design });
     mocks.collect.mockResolvedValue([change]);
     mocks.runRow.mockResolvedValue([{ changedFiles: ["src/Card.tsx"] }]);
     mocks.run.mockResolvedValue({ completed: true, sent: true });
+  });
+
+  it("reports each stale build it gives up on as unconfirmed, and nothing when none was stale", async () => {
+    await action.run({ designId: "d1" }, {});
+    expect(mocks.trackFinished).not.toHaveBeenCalled();
+
+    const stale = {
+      id: "old-build",
+      designId: "d1",
+      kind: "build",
+      requestedBy: "sam@example.com",
+      startedAt: "2026-12-10T08:00:00.000Z",
+      buildBatchId: "old-batch",
+    };
+    mocks.swept = [stale];
+    await action.run({ designId: "d1" }, {});
+    expect(mocks.trackFinished.mock.calls).toEqual([
+      [stale, "owner@example.com", "unconfirmed", undefined, false],
+    ]);
   });
 
   it("sends every pending change in one run naming its code location, and logs them", async () => {

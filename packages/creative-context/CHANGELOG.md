@@ -1,5 +1,17 @@
 # @agent-native/creative-context
 
+## 0.8.91
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.90
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.89
 
 ### Patch Changes
@@ -623,19 +635,6 @@
 
 ### Patch Changes
 
-- Release all public npm packages with a patch version bump.
-
-## 0.7.17
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.16
-
-### Patch Changes
-
-- 1f8e13c: Route managed Google OAuth through the provider-aware root callback on standalone apps.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

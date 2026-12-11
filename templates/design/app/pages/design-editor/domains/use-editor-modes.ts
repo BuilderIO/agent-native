@@ -150,7 +150,6 @@ export function useEditorModes({
     pendingVisualStyleEditsRef,
     pendingLiveNonStyleEditsRef,
     clearPendingLiveEditState,
-    setActiveLeftPanel,
     setMinimalUi,
     setExpandedLayerIds,
     selectedLayerIdsState,
@@ -680,6 +679,20 @@ export function useEditorModes({
       navigateInteractToScreen,
     ],
   );
+  const [pendingRefreshFrameId, setPendingRefreshFrameId] = useState<
+    string | null
+  >(null);
+  const clearPendingRefreshFrame = useCallback(
+    () => setPendingRefreshFrameId(null),
+    [],
+  );
+  const refreshAppFrame = useCallback(
+    (frameId: string) => {
+      setPendingRefreshFrameId(frameId);
+      openAppFrameInInteract(frameId);
+    },
+    [openAppFrameInInteract],
+  );
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -748,7 +761,9 @@ export function useEditorModes({
                   ? designBuild.frameBadge[frame.id]
                   : frameStatus.data?.frames[frame.id]?.codeChanged
                     ? ("code-changed" as const)
-                    : undefined,
+                    : frameStatus.data?.frames[frame.id]?.statusUnknown
+                      ? ("status-unknown" as const)
+                      : undefined,
           },
         ]),
       ),
@@ -973,7 +988,6 @@ export function useEditorModes({
       return;
     }
     showComments();
-    setActiveLeftPanel("threads");
     if (viewMode !== "overview") {
       enterOverviewFromZoom("comment");
       return;
@@ -1555,6 +1569,9 @@ export function useEditorModes({
     interactLocationEnabled,
     interactRoutePathFor,
     openAppFrameInInteract,
+    refreshAppFrame,
+    pendingRefreshFrameId,
+    clearPendingRefreshFrame,
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,

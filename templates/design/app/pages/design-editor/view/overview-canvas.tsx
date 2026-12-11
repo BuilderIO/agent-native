@@ -347,6 +347,7 @@ export function renderOverviewCanvas({
         )}
         pendingCountsByScreenId={pendingCounts}
         onOpenAppFrame={editorModes.openAppFrameInInteract}
+        onRefreshAppFrame={editorModes.refreshAppFrame}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
         showRulers={rulers}

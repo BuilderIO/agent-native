@@ -87,12 +87,14 @@ export interface InteractCaptureControls {
   selectPickStep: (layerId: string) => void;
   selectCaptureDisabledReason: string | null;
   commentActive: boolean;
+  commentAvailable: boolean;
   toggleComment: () => void;
   stopComment: () => void;
   commentPinsShown: boolean;
   liveMenu: LiveMenu | null;
   closeLiveMenu: () => void;
   pickLiveMenu: (menu: LiveMenu) => void;
+  copyLiveMenuToDesign: (menu: LiveMenu) => void;
 }
 
 interface FileModel {
@@ -216,7 +218,11 @@ export function useInteractCapture({
   onRuntimeLayerSnapshot,
   showOnCanvas,
   refreshFrame = null,
+  pendingRefreshId = null,
+  onPendingRefreshStarted,
 }: {
+  pendingRefreshId?: string | null;
+  onPendingRefreshStarted?: () => void;
   refreshFrame?: {
     id: string;
     name: string;
@@ -306,10 +312,10 @@ export function useInteractCapture({
     pickFrameRef.current = null;
     pickChainRef.current = [];
     setPick(null);
+    broadcastSelect(false);
     if (!selectActiveRef.current) return;
     selectActiveRef.current = false;
     setSelectActive(false);
-    broadcastSelect(false);
   }, [broadcastSelect]);
 
   const startSelect = useCallback(
@@ -536,6 +542,18 @@ export function useInteractCapture({
     ],
   );
 
+  const readyForPendingRefresh =
+    interactActive &&
+    !capturing &&
+    Boolean(pendingRefreshId) &&
+    refreshFrame?.id === pendingRefreshId &&
+    Boolean(activeScreen && readyScreenIds.has(activeScreen.id));
+  useEffect(() => {
+    if (!readyForPendingRefresh) return;
+    onPendingRefreshStarted?.();
+    capture("refresh");
+  }, [readyForPendingRefresh, capture, onPendingRefreshStarted]);
+
   const resolvePick = useCallback(
     async (
       frame: HTMLIFrameElement,
@@ -644,6 +662,13 @@ export function useInteractCapture({
 
   const [liveMenu, setLiveMenu] = useState<LiveMenu | null>(null);
   const closeLiveMenu = useCallback(() => setLiveMenu(null), []);
+  const copyLiveMenuToDesign = useCallback(
+    (menu: LiveMenu) => {
+      if (!canEditDesign || capturing) return;
+      void saveCapture(menu.frame, menu.fileId, "page");
+    },
+    [canEditDesign, capturing, saveCapture],
+  );
   const pickLiveMenu = useCallback(
     (menu: LiveMenu) => {
       setLiveMenu(null);
@@ -914,11 +939,13 @@ export function useInteractCapture({
     selectPickStep,
     selectCaptureDisabledReason,
     commentActive,
+    commentAvailable,
     toggleComment,
     stopComment,
     commentPinsShown,
     liveMenu,
     closeLiveMenu,
     pickLiveMenu,
+    copyLiveMenuToDesign,
   };
 }

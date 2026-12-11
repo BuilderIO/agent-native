@@ -11,7 +11,12 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
-import { APP_RUN_MAX_WAIT_MS, runFusionAgent } from "../server/lib/app-runs.js";
+import {
+  APP_RUN_MAX_WAIT_MS,
+  runFusionAgent,
+  trackAppRunFinished,
+  trackedAppRunColumns,
+} from "../server/lib/app-runs.js";
 import {
   buildPrompt,
   collectPendingChanges,
@@ -80,7 +85,7 @@ export default defineAction({
 
     const db = getDb();
     const startedAt = new Date().toISOString();
-    await db
+    const swept = await db
       .update(schema.designAppRuns)
       .set({ outcome: "unconfirmed", finishedAt: startedAt })
       .where(
@@ -93,6 +98,15 @@ export default defineAction({
             new Date(Date.now() - APP_RUN_MAX_WAIT_MS).toISOString(),
           ),
         ),
+      )
+      .returning(trackedAppRunColumns());
+    for (const row of swept)
+      trackAppRunFinished(
+        row,
+        design.ownerEmail,
+        "unconfirmed",
+        undefined,
+        ctx?.omitFromPersistedHistory === true,
       );
 
     const batchId = nanoid();
@@ -120,7 +134,7 @@ export default defineAction({
     let result: Awaited<ReturnType<typeof runFusionAgent>>;
     try {
       result = await runFusionAgent(
-        { designId, kind: "build", buildBatchId: batchId },
+        { designId, kind: "build", buildBatchId: batchId, ctx },
         {
           projectId: fusionApp.projectId,
           branchName: fusionApp.branchName,
