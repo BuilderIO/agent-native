@@ -468,6 +468,22 @@ describe("a comment only Content's own table holds", () => {
     await matches(documentId);
   });
 
+  it("keeps its ID from being used on another Page", async () => {
+    const id = crypto.randomUUID();
+    await commentFromBeforeCopies(await createPage(), { id });
+    const documentId = await createPage();
+
+    await expect(
+      comment(documentId, COMMENTER, {
+        content: "Somewhere else",
+        clientOperationId: id,
+      }),
+    ).rejects.toMatchObject({ errorCode: "comment_submission_conflict" });
+
+    expect(await fixture.kitComment(id)).toBeUndefined();
+    await matches(documentId);
+  });
+
   it("is imported from Notion only once", async () => {
     const documentId = await createPage();
     await db.insert(schema.documentSyncLinks).values({

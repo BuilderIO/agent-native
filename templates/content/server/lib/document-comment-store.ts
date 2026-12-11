@@ -230,17 +230,22 @@ async function copyBack(
   comments: readonly DocumentCommentRow[],
 ): Promise<void> {
   for (let start = 0; start < comments.length; start += COPIED_PER_INSERT) {
-    await tx
+    const rows = comments
+      .slice(start, start + COPIED_PER_INSERT)
+      .map((comment) => ({ ...comment, ownerEmail }));
+    const saved = await tx
       .insert(schema.documentComments)
-      .values(
-        comments
-          .slice(start, start + COPIED_PER_INSERT)
-          .map((comment) => ({ ...comment, ownerEmail })),
-      )
+      .values(rows)
       .onConflictDoUpdate({
         target: schema.documentComments.id,
         set: copiedValues(),
         setWhere: eq(schema.documentComments.documentId, documentId),
+      })
+      .returning({ id: schema.documentComments.id });
+    if (saved.length < rows.length)
+      fail("Another Page already has a comment with this ID", {
+        statusCode: 409,
+        errorCode: "comment_submission_conflict",
       });
   }
 }
