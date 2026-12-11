@@ -33,29 +33,19 @@ describe("get-integration-statuses", () => {
     mocks.resolveCredential.mockResolvedValue(undefined);
     mocks.appStateGetMany.mockResolvedValue({
       apollo: { apiKey: "example-apollo-key" },
-      hubspot: null,
-      gong: { apiKey: "example-gong-key" },
-      pylon: null,
     });
   });
 
-  it("returns booleans from one batched legacy read without exposing keys", async () => {
+  it("ignores legacy application-state rows, which carry no organization", async () => {
     const result = await action.run({});
 
-    expect(mocks.appStateGetMany).toHaveBeenCalledWith("user@example.com", [
-      "apollo",
-      "hubspot",
-      "gong",
-      "pylon",
-    ]);
+    expect(mocks.appStateGetMany).not.toHaveBeenCalled();
     expect(result).toEqual({
-      apollo: true,
+      apollo: false,
       hubspot: false,
-      gong: true,
+      gong: false,
       pylon: false,
     });
-    expect(JSON.stringify(result)).not.toContain("example-apollo-key");
-    expect(JSON.stringify(result)).not.toContain("example-gong-key");
   });
 
   it("reports a key held only in the credential store as connected", async () => {

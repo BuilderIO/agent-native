@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   appStateGet: vi.fn(),
   appStateGetMany: vi.fn(),
+  appStateDelete: vi.fn(),
   resolveCredential: vi.fn(),
   saveCredential: vi.fn(),
   deleteCredential: vi.fn(),
@@ -12,6 +13,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@agent-native/core/application-state", () => ({
   appStateGet: mocks.appStateGet,
   appStateGetMany: mocks.appStateGetMany,
+  appStateDelete: mocks.appStateDelete,
 }));
 vi.mock("@agent-native/core/credentials", () => ({
   resolveCredential: mocks.resolveCredential,
@@ -26,7 +28,6 @@ import {
   integrationContextFor,
   readIntegrationKey,
   readIntegrationStatuses,
-  readLegacyIntegrationKey,
   saveIntegrationKey,
   deleteIntegrationKey,
 } from "./integration-keys";
@@ -70,7 +71,7 @@ describe("integration keys", () => {
     });
   });
 
-  it("prefers the credential store and does not read the legacy row", async () => {
+  it("reads the credential store with the caller's org context", async () => {
     mocks.resolveCredential.mockResolvedValue("stored-key");
 
     await expect(readIntegrationKey("gong", ctx)).resolves.toBe("stored-key");
@@ -79,27 +80,51 @@ describe("integration keys", () => {
     expect(mocks.appStateGet).not.toHaveBeenCalled();
   });
 
-  it("falls back to the legacy application-state row for an existing connection", async () => {
-    mocks.appStateGet.mockResolvedValue({ apiKey: "legacy-key" });
+  it("never reads a legacy application-state row, which carries no organization", async () => {
+    // Where an older version kept these keys: a bare email, in no org.
+    const legacy = new Map([["user@example.com:apollo", { apiKey: "legacy" }]]);
+    mocks.appStateGet.mockImplementation(
+      async (sessionId: string, key: string) =>
+        legacy.get(`${sessionId}:${key}`) ?? null,
+    );
+    mocks.appStateGetMany.mockResolvedValue({ apollo: { apiKey: "legacy" } });
 
-    await expect(readIntegrationKey("pylon", ctx)).resolves.toBe("legacy-key");
-
-    expect(mocks.appStateGet).toHaveBeenCalledWith("user@example.com", "pylon");
+    for (const orgId of ["org-1", "org-2", null]) {
+      const other = { userEmail: "user@example.com", orgId };
+      await expect(
+        readIntegrationKey("apollo", other),
+      ).resolves.toBeUndefined();
+      await expect(readIntegrationStatuses(other)).resolves.toEqual({
+        apollo: false,
+        hubspot: false,
+        gong: false,
+        pylon: false,
+      });
+    }
+    expect(mocks.appStateGet).not.toHaveBeenCalled();
+    expect(mocks.appStateGetMany).not.toHaveBeenCalled();
   });
 
-  it("reports no key when neither store has one, including a blank legacy value", async () => {
-    mocks.appStateGet.mockResolvedValue({ apiKey: "   " });
+  it("keeps a credential saved in one org out of another org for the same email", async () => {
+    mocks.resolveCredential.mockImplementation(
+      async (_key: string, c: { orgId: string | null }) =>
+        c.orgId === "org-1" ? "org-1-key" : undefined,
+    );
 
-    await expect(readIntegrationKey("apollo", ctx)).resolves.toBeUndefined();
+    await expect(readIntegrationKey("gong", ctx)).resolves.toBe("org-1-key");
+    await expect(
+      readIntegrationKey("gong", { ...ctx, orgId: "org-2" }),
+    ).resolves.toBeUndefined();
+    await expect(
+      readIntegrationKey("gong", { ...ctx, orgId: null }),
+    ).resolves.toBeUndefined();
   });
 
-  it("reads the shared local legacy bucket when nobody is signed in", async () => {
-    mocks.appStateGet.mockResolvedValue({ apiKey: "local-key" });
-
-    await expect(readIntegrationKey("gong", null)).resolves.toBe("local-key");
+  it("reports no key when nobody is signed in", async () => {
+    await expect(readIntegrationKey("gong", null)).resolves.toBeUndefined();
 
     expect(mocks.resolveCredential).not.toHaveBeenCalled();
-    expect(mocks.appStateGet).toHaveBeenCalledWith("local", "gong");
+    expect(mocks.appStateGet).not.toHaveBeenCalled();
   });
 
   it("does not hide a credential store failure as a missing key", async () => {
@@ -108,25 +133,9 @@ describe("integration keys", () => {
     await expect(readIntegrationKey("apollo", ctx)).rejects.toThrow(
       "store unreadable",
     );
-    expect(mocks.appStateGet).not.toHaveBeenCalled();
   });
 
-  it("reads only the legacy row for the legacy fallback helper", async () => {
-    mocks.appStateGet.mockResolvedValue({ apiKey: "legacy-key" });
-
-    await expect(
-      readLegacyIntegrationKey("hubspot", "user@example.com"),
-    ).resolves.toBe("legacy-key");
-    expect(mocks.resolveCredential).not.toHaveBeenCalled();
-  });
-
-  it("reports a provider connected from either store without returning a key", async () => {
-    mocks.appStateGetMany.mockResolvedValue({
-      apollo: { apiKey: "legacy-apollo-key" },
-      hubspot: null,
-      gong: null,
-      pylon: null,
-    });
+  it("reports a provider connected from the credential store without returning a key", async () => {
     mocks.resolveCredential.mockImplementation(async (key: string) =>
       key === "HUBSPOT_PRIVATE_APP_TOKEN" ? "stored-hubspot-key" : undefined,
     );
@@ -134,7 +143,7 @@ describe("integration keys", () => {
     const statuses = await readIntegrationStatuses(ctx);
 
     expect(statuses).toEqual({
-      apollo: true,
+      apollo: false,
       hubspot: true,
       gong: false,
       pylon: false,
