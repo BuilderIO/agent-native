@@ -127,6 +127,17 @@ await test("preserves negated app-relative expectations", () => {
   );
 });
 
+await test("recognizes mounted expectations only at the anchored mount prefix", () => {
+  assert.equal(
+    matchesQaUrlExpectation(
+      new URL("https://labs.agent-native.com/calendar-2/settings/calendar-2"),
+      "calendar-2",
+      String.raw`^/settings/calendar-2$`,
+    ),
+    true,
+  );
+});
+
 await test("preserves sticky regex semantics and resets state", () => {
   const expectation = /^\/settings$/y;
   const url = new URL("https://labs.agent-native.com/content-2/settings");

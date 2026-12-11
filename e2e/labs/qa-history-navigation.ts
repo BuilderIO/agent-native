@@ -17,9 +17,15 @@ export function matchesQaUrlExpectation(
         ? url.pathname.slice(appPath.length)
         : null;
   if (pathname === null) return false;
-  // A mounted expectation must name this app; otherwise a negated relative
-  // expectation could accidentally match the mount prefix instead.
-  const paths = pattern.source.includes(appPath) ? [url.pathname] : [pathname];
+  const mountedPrefix = String.raw`^\/${app}`;
+  const remainder = pattern.source.slice(mountedPrefix.length);
+  const isMountedExpectation =
+    pattern.source.startsWith(mountedPrefix) &&
+    (remainder.startsWith(String.raw`\/`) ||
+      remainder.startsWith(String.raw`\?`) ||
+      remainder === "$" ||
+      remainder.startsWith("("));
+  const paths = isMountedExpectation ? [url.pathname] : [pathname];
   return paths.some((path) => {
     pattern.lastIndex = 0;
     return pattern.test(path + url.search);
