@@ -2,9 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 
-// The desktop magic-link landing is the page a person sees after clicking the
-// email link. It lives outside auth.spec.ts so it runs in the mutation sandbox.
-
 vi.mock("../db/ddl-guard.js", () => ({
   ensureColumnExists: vi.fn().mockResolvedValue(undefined),
   ensureIndexExists: vi.fn().mockResolvedValue(undefined),
@@ -24,38 +21,29 @@ function clearAuthPublicPathRegistry(): void {
   delete globalState[AUTH_PUBLIC_PATHS_REGISTRY_KEY];
 }
 
-function jsonResponse(status: number, body: Record<string, unknown>) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json" },
-  });
-}
+type Handler = (event: unknown) => Promise<unknown>;
 
-function createMockApp(): any {
-  return { use: vi.fn() };
-}
-
-function createMockEvent(opts?: {
+function createMockEvent(opts: {
+  path: string;
   query?: Record<string, string>;
   headers?: Record<string, string>;
-  path?: string;
-}): any {
-  const query = opts?.query || {};
-  const headers = opts?.headers || {};
-  const qs = new URLSearchParams(query).toString();
-  const pathname = opts?.path || "/";
-  const url = qs ? `${pathname}?${qs}` : pathname;
-  const requestHeaders = new Headers({ host: "localhost", ...headers });
+  request?: Request;
+}) {
+  const headers = { host: "localhost", ...opts.headers };
+  const qs = new URLSearchParams(opts.query ?? {}).toString();
+  const url = qs ? `${opts.path}?${qs}` : opts.path;
+  const method = opts.request?.method ?? "GET";
+  const requestHeaders = opts.request?.headers ?? new Headers(headers);
   return {
-    req: {
-      method: "GET",
+    req: opts.request ?? {
+      method,
       url: `http://localhost${url}`,
       headers: requestHeaders,
     },
     url: new URL(`http://localhost${url}`),
     res: { headers: new Headers(), status: 200 },
     node: {
-      req: { headers: { host: "localhost", ...headers }, url, method: "GET" },
+      req: { headers, url, method },
       res: { setHeader: vi.fn(), getHeader: vi.fn(), appendHeader: vi.fn() },
     },
     headers: requestHeaders,
@@ -65,36 +53,16 @@ function createMockEvent(opts?: {
   };
 }
 
-function createPostEvent(path: string, request: Request): any {
-  const requestHeaders = Object.fromEntries(request.headers.entries());
-  const event = createMockEvent({ path, headers: requestHeaders });
-  event.req = request;
-  event.headers = request.headers;
-  event.node.req.method = "POST";
-  event.node.req.headers = requestHeaders;
-  return event;
-}
-
-function createJsonPostEvent(path: string, body: unknown): any {
-  return createPostEvent(
+function createJsonPostEvent(path: string, body: unknown) {
+  return createMockEvent({
     path,
-    new Request(`http://localhost${path}`, {
+    headers: { "content-type": "application/json" },
+    request: new Request(`http://localhost${path}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     }),
-  );
-}
-
-function createFormPostEvent(path: string, body: Record<string, string>): any {
-  return createPostEvent(
-    path,
-    new Request(`http://localhost${path}`, {
-      method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(body),
-    }),
-  );
+  });
 }
 
 const showBuilderDisclosure = vi.hoisted(() => ({ value: false }));
@@ -152,17 +120,22 @@ describe("desktop magic-link landing page", () => {
       resolveOrgIdForEmailViaEvent: vi.fn(async () => null),
     }));
     const { autoMountAuth } = await import("./auth.js");
-    const app = createMockApp();
-    await autoMountAuth(app);
-    const handlerFor = (path: string) =>
-      app.use.mock.calls.find((call: any[]) => call[0] === path)?.[1];
-    const flow = await handlerFor("/_agent-native/auth/magic-link")(
+    const use = vi.fn<(path: string, handler: Handler) => void>();
+    await autoMountAuth({ use } as unknown as Parameters<
+      typeof autoMountAuth
+    >[0]);
+    const handlerFor = (path: string): Handler => {
+      const handler = use.mock.calls.find((call) => call[0] === path)?.[1];
+      if (!handler) throw new Error(`No handler mounted at ${path}`);
+      return handler;
+    };
+    const flow = (await handlerFor("/_agent-native/auth/magic-link")(
       createJsonPostEvent("/_agent-native/auth/magic-link", {
         email: "person@example.com",
         callbackURL: DESKTOP_CALLBACK_PATH,
       }),
-    );
-    const response: Response = await handlerFor(
+    )) as { flowId: string; verifier: string };
+    const response = (await handlerFor(
       "/_agent-native/auth/magic-link/desktop-landing",
     )(
       createMockEvent({
@@ -177,7 +150,7 @@ describe("desktop magic-link landing page", () => {
           ? { headers: { "accept-language": acceptLanguage } }
           : {}),
       }),
-    );
+    )) as Response;
     return { response, html: await response.text() };
   }
 
