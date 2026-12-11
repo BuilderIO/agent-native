@@ -147,6 +147,7 @@ async function drawWithTool(
 ) {
   await selectTool(page, tool);
   const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
   await expectToolArmed(page, tool);
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();

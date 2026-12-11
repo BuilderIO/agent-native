@@ -528,7 +528,6 @@ export function frameToolButton(page: Page): Locator {
     .first();
 }
 
-/** Toolbar tools with a button of their own, and tools reached by keyboard. */
 const TOOLBAR_BUTTON_TOOLS = ["Move", "Hand", "Frame", "Text"] as const;
 const SHORTCUT_TOOLS = {
   Rectangle: "r",
@@ -541,10 +540,6 @@ export type ToolbarTool =
   | (typeof TOOLBAR_BUTTON_TOOLS)[number]
   | keyof typeof SHORTCUT_TOOLS;
 
-/**
- * Arm a tool the way a user does: Move, Hand, Frame and Text are buttons in the
- * toolbar; the shapes and Scale are reached by their keyboard shortcut.
- */
 export async function selectTool(page: Page, tool: ToolbarTool): Promise<void> {
   if ((TOOLBAR_BUTTON_TOOLS as readonly string[]).includes(tool)) {
     await page
@@ -558,7 +553,6 @@ export async function selectTool(page: Page, tool: ToolbarTool): Promise<void> {
   );
 }
 
-/** A toolbar tool shows as pressed; a shortcut-only tool leaves every toolbar button unpressed. */
 export async function expectToolArmed(page: Page, tool: string): Promise<void> {
   const toolbar = page.locator("[data-design-bottom-toolbar]");
   if ((TOOLBAR_BUTTON_TOOLS as readonly string[]).includes(tool)) {
@@ -576,7 +570,6 @@ export async function pickFrameMode(
   page: Page,
   mode: "Frame" | "Page",
 ): Promise<void> {
-  // oracle-change: the toolbar's Frame button is the only way to draw a frame; Page was a menu item that left with the Shapes menu.
   void mode;
   await selectTool(page, "Frame");
 }

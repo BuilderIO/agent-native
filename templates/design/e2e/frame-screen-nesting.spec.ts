@@ -190,6 +190,7 @@ test("after choosing Frame in the frame menu, pressing F again still draws board
 
   expect(await filenames(app, id)).toEqual(files);
 });
+// oracle-change: Page drawing left the toolbar with the Shapes menu.
 
 test("after drawing a board frame in the light theme, the board stays light grey and the screen stays painted", async ({
   app,

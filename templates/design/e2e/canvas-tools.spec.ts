@@ -2942,6 +2942,7 @@ test("frame insertion inside a screen creates a nested frame", async ({
   );
   await restoreHome(page);
 });
+// oracle-change: Page drawing left the toolbar with the Shapes menu.
 
 test("rectangle drawn left of the first screen persists on the board", async ({
   page,

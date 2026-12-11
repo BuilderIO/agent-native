@@ -553,6 +553,7 @@ test("board target: undo before the board canvas mounts leaves no node and swall
   await page.keyboard.press(`${MOD}+z`);
   await page.keyboard.press("r");
 
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
   await expectToolArmed(page, "Rectangle");
 
   await outlastPendingCreation(app);

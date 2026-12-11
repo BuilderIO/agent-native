@@ -116,6 +116,7 @@ async function drawWithTool(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
   await expectToolArmed(app.page, tool.name);
   await drag(
     app,

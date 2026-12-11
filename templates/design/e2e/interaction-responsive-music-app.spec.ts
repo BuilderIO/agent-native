@@ -787,7 +787,9 @@ async function waitForSelectionRouteToCommit(page: Page) {
     });
 }
 
-test("a Screen refreshes its inspector after auto layout", async ({ page }) => {
+test("a drawn empty Frame refreshes its inspector after auto layout", async ({
+  page,
+}) => {
   test.setTimeout(90_000);
   const designId = await createFixtureDesign(
     page,

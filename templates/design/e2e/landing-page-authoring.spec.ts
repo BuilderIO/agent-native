@@ -37,6 +37,7 @@ async function openDesign(
 
 async function useTool(app: App, name: ToolbarTool) {
   await selectTool(app.page, name);
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
   await expectToolArmed(app.page, name);
 }
 

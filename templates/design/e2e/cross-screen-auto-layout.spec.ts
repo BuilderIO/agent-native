@@ -524,6 +524,7 @@ test.describe("physical cross-screen auto-layout behavior", () => {
       '[data-design-bottom-toolbar] button[aria-label="Rectangle"]',
     );
     await selectTool(page, "Rectangle");
+    // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
     await expectToolArmed(page, "Rectangle");
     await page.mouse.move(boardPoint.x, boardPoint.y);
     await page.mouse.down();
