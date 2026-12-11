@@ -221,6 +221,14 @@ function stateString(
   return typeof raw === "string" && raw.trim() ? raw : undefined;
 }
 
+function failFinalizeConflict(message: string): never {
+  fail(message, { errorCode: "conflict", statusCode: 409 });
+}
+
+function failFinalizeNotFound(message: string): never {
+  fail(message, { errorCode: "not_found", statusCode: 404 });
+}
+
 async function uploadWasAborted(id: string): Promise<boolean | undefined> {
   try {
     const state = await readAppState(`recording-upload-${id}`);
@@ -1725,6 +1733,21 @@ const finalizeRecordingSchema = z.object({
     ),
 });
 
+const finalizeRecordingOutputSchema = z.object({
+  id: z.string(),
+  status: z.enum(["ready", "failed", "processing", "waiting_storage"]),
+  videoUrl: z.string().optional(),
+  videoSizeBytes: z.number().optional(),
+  sourceSizeBytes: z.number().optional(),
+  durationMs: z.number().optional(),
+  verificationPending: z.boolean().optional(),
+  transitionedToReady: z.boolean().optional(),
+  aborted: z.boolean().optional(),
+  storageSetupRequired: z.boolean().optional(),
+  failureCode: z.string().optional(),
+  failureReason: z.string().optional(),
+});
+
 type FinalizeRecordingArgs = z.infer<typeof finalizeRecordingSchema>;
 
 class ReenterInRecordingOrg {
@@ -1736,11 +1759,15 @@ async function runFinalizeRecording(args: FinalizeRecordingArgs) {
   if (!(first instanceof ReenterInRecordingOrg)) return first;
   const ownerEmail = getCurrentOwnerEmail();
   const second = await runWithRequestContext(
-    { ...getRequestContext(), userEmail: ownerEmail, orgId: first.orgId },
+    {
+      ...(getRequestContext() ?? {}),
+      userEmail: ownerEmail,
+      ...(first.orgId === undefined ? {} : { orgId: first.orgId }),
+    },
     () => finalizeRecordingInCurrentOrg(args),
   );
   if (second instanceof ReenterInRecordingOrg) {
-    throw new Error(
+    failFinalizeConflict(
       `Recording ${args.id} changed organization during finalize`,
     );
   }
@@ -1759,7 +1786,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
   let uploadGenerationId: string | null = null;
   let mediaActivity: string | null = null;
   try {
-    let [existing] = await db
+    const existingRows = await db
       .select()
       .from(schema.recordings)
       .where(
@@ -1769,12 +1796,11 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         ),
       );
 
-    if (!existing) {
+    if (existingRows.length === 0) {
       console.warn("[finalize] recording not found", { id, ownerEmail });
-      throw new Error(`Recording not found: ${id}`);
+      failFinalizeNotFound(`Recording not found: ${id}`);
     }
-    // Every marker below is keyed by the recording's persisted org. Re-enter in
-    // that org so the ambient state helpers address the same session.
+    let existing = existingRows[0];
     if ((existing.orgId ?? undefined) !== getRequestOrgId()) {
       return new ReenterInRecordingOrg(existing.orgId ?? undefined);
     }
@@ -1801,13 +1827,13 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
 
     const generationId = args.uploadGenerationId ?? null;
     if ((existing.uploadGenerationId ?? null) !== generationId) {
-      throw new Error("Upload generation changed before finalization");
+      failFinalizeConflict("Upload generation changed before finalization");
     }
     if (
       args.uploadAttemptId !== undefined &&
       (existing.uploadAttemptId ?? null) !== args.uploadAttemptId
     ) {
-      throw new Error("Upload attempt changed before finalization");
+      failFinalizeConflict("Upload attempt changed before finalization");
     }
     if (generationId !== null && existing.status === "uploading") {
       const claimed = await db
@@ -1830,9 +1856,13 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         )
         .returning();
       if (claimed.length !== 1) {
-        throw new Error("Upload changed before finalization could claim it");
+        failFinalizeConflict("Upload changed before finalization could claim it");
       }
-      existing = claimed[0]!;
+      const claimedRecording = claimed[0];
+      if (!claimedRecording) {
+        failFinalizeConflict("Upload changed before finalization could claim it");
+      }
+      existing = claimedRecording;
     }
 
     if (existing.status === "ready" && existing.videoUrl) {
@@ -1843,7 +1873,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           ownerEmail,
           storageMode: existing.storageMode,
           videoUrl: existing.videoUrl,
-          videoSizeBytes: existing.videoSizeBytes ?? 0,
+          videoSizeBytes: existing.videoSizeBytes,
         }))
       ) {
         return {
@@ -1863,8 +1893,8 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         uploadAttemptId: existing.uploadAttemptId ?? null,
         uploadGenerationId: existing.uploadGenerationId ?? null,
         videoUrl: existing.videoUrl,
-        videoSizeBytes: existing.videoSizeBytes ?? 0,
-        durationMs: existing.durationMs ?? 0,
+        videoSizeBytes: existing.videoSizeBytes,
+        durationMs: existing.durationMs,
       });
       await reconcileMeetingOnRecordingReady({
         recordingId: id,
@@ -1875,11 +1905,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         id,
         status: "ready" as const,
         videoUrl: existing.videoUrl,
-        videoSizeBytes: existing.videoSizeBytes ?? 0,
-        // The received bytes, never the served size: a client compares this
-        // with its local copy, and 0 reads as "unverified", not a mismatch.
+        videoSizeBytes: existing.videoSizeBytes,
         sourceSizeBytes,
-        durationMs: existing.durationMs ?? 0,
+        durationMs: existing.durationMs,
       };
     }
 
@@ -1901,14 +1929,11 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         ? "mp4"
         : "webm";
     const finalDurationMs =
-      args.durationMs ??
-      stateNumber(uploadState, "durationMs") ??
-      existing.durationMs ??
-      0;
+      args.durationMs ?? stateNumber(uploadState, "durationMs") ?? existing.durationMs;
     const finalWidth =
-      args.width ?? stateNumber(uploadState, "width") ?? existing.width ?? 0;
+      args.width ?? stateNumber(uploadState, "width") ?? existing.width;
     const finalHeight =
-      args.height ?? stateNumber(uploadState, "height") ?? existing.height ?? 0;
+      args.height ?? stateNumber(uploadState, "height") ?? existing.height;
     const finalHasAudio =
       typeof args.hasAudio === "boolean"
         ? args.hasAudio
@@ -1925,8 +1950,16 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
     const preserveSourceTimeline =
       args.captureMetadata?.captureMode === "motion" ||
       isMotionCaptureMetadataJson(existing.captureMetadataJson);
+    const readyBrowserSessionId =
+      recordingUploadBrowserSessionId(uploadState, {
+        recordingId: id,
+        uploadAttemptId:
+          args.uploadAttemptId !== undefined
+            ? args.uploadAttemptId
+            : (existing.uploadAttemptId ?? null),
+        uploadGenerationId: generationId,
+      }) ?? getRequestContext()?.browserSessionId;
     const readyParams = {
-      captureMetadataJson,
       id,
       ownerEmail,
       orgId: existing.orgId,
@@ -1943,15 +1976,10 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
       recordingGenerationId: generationId,
       storageMode: existing.storageMode,
       existingTitle: existing.title,
-      browserSessionId:
-        recordingUploadBrowserSessionId(uploadState, {
-          recordingId: id,
-          uploadAttemptId:
-            args.uploadAttemptId !== undefined
-              ? args.uploadAttemptId
-              : (existing.uploadAttemptId ?? null),
-          uploadGenerationId: generationId,
-        }) ?? getRequestContext()?.browserSessionId,
+      ...(captureMetadataJson === undefined ? {} : { captureMetadataJson }),
+      ...(readyBrowserSessionId === undefined
+        ? {}
+        : { browserSessionId: readyBrowserSessionId }),
     };
 
     const pendingMedia = pendingMediaVerificationFromState(uploadState);
@@ -2049,7 +2077,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           )
           .returning({ id: schema.recordings.id });
         if (!recoveredRecording) {
-          throw new Error("Recording changed before finalize recovery");
+          failFinalizeConflict("Recording changed before finalize recovery");
         }
         const recoveredUploadState = {
           ...(uploadState ?? {}),
@@ -2070,7 +2098,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           nextState: recoveredUploadState,
         });
         if (!recoveredStateWritten) {
-          throw new Error("Upload changed before finalize state was published");
+          failFinalizeConflict("Upload changed before finalize state was published");
         }
         verificationExpectedUploadState = recoveredUploadState;
       }
@@ -2098,9 +2126,10 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         resumableSession.providerId,
       );
       if (!uploadProvider?.resumable) {
-        throw new Error(
-          "Upload completion failed: No resumable upload provider configured",
-        );
+        fail("Upload completion failed: No resumable upload provider configured", {
+          errorCode: "failed_precondition",
+          statusCode: 424,
+        });
       }
       if (resumableSession.bytesUploaded <= 0) {
         const cleaned = await abortResumableUploadSession(resumableSession, {
@@ -2146,7 +2175,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
                 ),
               )
               .returning({ id: schema.recordings.id });
-            if (failed) {
+            if (failed.length === 1) {
               const failedUploadState = {
                 ...(uploadState ?? {}),
                 recordingId: id,
@@ -2176,8 +2205,12 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             }
           }
         }
-        throw new Error(
+        fail(
           "Upload completion failed: Recording upload contained no video bytes",
+          {
+            errorCode: "validation_failed",
+            statusCode: 422,
+          },
         );
       }
 
@@ -2437,8 +2470,8 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         trackRecordingFailure({
           recordingId: id,
           userId: ownerEmail,
-          uploadAttemptId: failedRecording?.uploadAttemptId,
-          platform: failedRecording?.recordingPlatform,
+          uploadAttemptId: failedRecording.uploadAttemptId,
+          platform: failedRecording.recordingPlatform,
           failureCode,
         });
       if (failedRecording && existing.storageMode === "hosted") {
@@ -2465,7 +2498,13 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           recordingId: id,
           ownerEmail,
         });
-      throw new Error(failureReason);
+      fail(failureReason, {
+        errorCode:
+          failureCode === "recording_too_large"
+            ? "payload_too_large"
+            : "validation_failed",
+        statusCode: failureCode === "recording_too_large" ? 413 : 422,
+      });
     };
 
     const chunkKeys = await listRecordingChunkKeys(
@@ -2494,7 +2533,6 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           ? err.message
           : "Recording upload is incomplete. Please retry the recording.",
       );
-      throw new Error("Unreachable chunk validation failure");
     }
 
     const parts: Uint8Array[] = [];
@@ -2514,7 +2552,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         );
       }
 
-      const bytes = b64ToBytes(b64!);
+      const bytes = b64ToBytes(b64);
       const expectedBytes = stateNumber(entry, "bytes");
       if (
         typeof expectedBytes === "number" &&
@@ -2609,12 +2647,11 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
       width: finalWidth,
       height: finalHeight,
     };
-    // Measured from the bytes being saved: a browser's WebM often has no
-    // length until the seekable rewrite above adds one.
     const measuredMedia = fillMediaFacts(
       givenMedia,
       isMissingMediaFacts(givenMedia)
         ? await probeMediaInfo(uploadData, videoFormat).catch((err) => {
+            // coercion-ok: unknown probe result remains distinguishable from measured metadata.
             console.warn("[finalize] measuring media failed", {
               id,
               err: err instanceof Error ? err.message : String(err),
@@ -2629,7 +2666,10 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
       const assembledHasAudio = await probeHasAudioStream(
         assembled,
         videoFormat,
-      ).catch(() => null);
+      ).catch(() => {
+        // coercion-ok: unknown probe result is distinct from a confirmed no-audio stream.
+        return null;
+      });
 
       if (assembledHasAudio === false) {
         console.warn(
@@ -2656,14 +2696,17 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             },
           );
         } catch {
-          // Sentry must never mask the real capture-side issue.
+          // coercion-ok: error reporting must not change finalize outcome.
         }
         correctedHasAudio = false;
       } else if (assembledHasAudio === true && uploadData !== assembled) {
         const uploadHasAudio = await probeHasAudioStream(
           uploadData,
           videoFormat,
-        ).catch(() => null);
+        ).catch(() => {
+          // coercion-ok: unknown probe result is distinct from confirmed audio loss.
+          return null;
+        });
         if (uploadHasAudio === false) {
           const err = new Error(
             "Recording had an audio track before the seekable rewrite, but the rewritten video has no audio track. Please record again.",
@@ -2683,7 +2726,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
               },
             });
           } catch {
-            // Sentry must never mask the real validation error.
+            // coercion-ok: error reporting must not change finalize outcome.
           }
           await failChunkAssembly(err.message);
         }
@@ -2734,7 +2777,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             },
           });
         } catch {
-          // Sentry must never mask the real upload error.
+          // coercion-ok: error reporting must not change finalize outcome.
         }
       }
       throw err;
@@ -2779,7 +2822,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             recordingPlatform: schema.recordings.recordingPlatform,
           });
         if (!failedRecording) {
-          const [current] = await db
+          const currentRows = await db
             .select({ failureCode: schema.recordings.failureCode })
             .from(schema.recordings)
             .where(
@@ -2788,6 +2831,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
                 ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
               ),
             );
+          const current = currentRows[0];
           if (current?.failureCode === "user_cancelled") {
             return {
               id,
@@ -2798,7 +2842,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
               durationMs: finalDurationMs,
             };
           }
-          throw new Error("Recording changed before storage failure was saved");
+          failFinalizeConflict("Recording changed before storage failure was saved");
         }
         trackUploadBlockingFailure({
           id,
@@ -2811,8 +2855,8 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         trackRecordingFailure({
           recordingId: id,
           userId: ownerEmail,
-          uploadAttemptId: failedRecording?.uploadAttemptId,
-          platform: failedRecording?.recordingPlatform,
+          uploadAttemptId: failedRecording.uploadAttemptId,
+          platform: failedRecording.recordingPlatform,
           failureCode: "storage_setup_required",
         });
 
@@ -2868,7 +2912,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         )
         .returning({ id: schema.recordings.id });
       if (!waitingStorageRecording) {
-        throw new Error("Recording changed before waiting storage was saved");
+        failFinalizeConflict("Recording changed before waiting storage was saved");
       }
 
       const waitingStorageState = {
@@ -2905,7 +2949,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           : []),
       ]);
       if (!waitingStoragePublished) {
-        throw new Error(
+        failFinalizeConflict(
           "Upload changed before waiting storage state was published",
         );
       }
@@ -2944,7 +2988,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           },
         });
       } catch {
-        // Sentry must never mask the real error.
+        // coercion-ok: error reporting must not change finalize outcome.
       }
       throw err;
     }

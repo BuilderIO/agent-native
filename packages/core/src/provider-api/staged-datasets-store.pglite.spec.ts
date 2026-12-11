@@ -1133,8 +1133,6 @@ describe("staged dataset organization isolation on Postgres", () => {
       legacyByteSize: true,
     });
 
-    // Org A's owner is at quota, yet B's write sees an empty quota and takes
-    // nothing from A.
     await stageIn(ORG_B, "calls");
 
     const { rows: aRows } = await pglite.query(
@@ -1226,7 +1224,6 @@ describe("staged dataset organization isolation on Postgres", () => {
   });
 
   it("adds org_id to tables that predate org scoping as the unaddressable legacy sentinel", async () => {
-    // A database whose baseline already ran: only appended migrations apply.
     await pglite.query(
       `INSERT INTO staged_datasets (id, app_id, owner_email, name, columns, row_count, byte_size, created_at, updated_at) VALUES ('pre_org', ?, ?, 'calls', '["a"]', 1, 10, ?, ?)`,
       [APP, ADA, Date.now(), Date.now()],

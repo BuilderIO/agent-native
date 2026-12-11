@@ -1,13 +1,3 @@
-/**
- * API keys for Mail's optional contact-sidebar integrations (Apollo, HubSpot,
- * Gong, Pylon).
- *
- * Keys live in the encrypted credential store, which `db-query` and the
- * application-state routes cannot read. Rows an older version saved to
- * `application_state` under a bare email carry no organization, so they cannot
- * be attributed to one: they are never read, copied, or deleted here, and the
- * key has to be saved again.
- */
 import {
   deleteCredential,
   resolveCredential,
@@ -41,7 +31,6 @@ export async function integrationContextFor(
     : null;
 }
 
-/** The key the credential store holds for this person in this organization. */
 export async function readIntegrationKey(
   provider: IntegrationProvider,
   ctx: CredentialContext | null,

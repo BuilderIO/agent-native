@@ -164,8 +164,6 @@ export const providerCorpusJobsStore = defineStore({
       },
     },
     {
-      // Rows that predate org scoping take the legacy sentinel, which no
-      // request scope can match, so they stay unaddressable.
       name: "org-scope-column",
       run: async () => {
         await ensureColumnExists(
@@ -397,7 +395,7 @@ export async function appendProviderCorpusJobHits(options: {
     id: options.jobId,
     appId: options.appId,
     ownerEmail: options.ownerEmail,
-    orgId: options.orgId,
+    ...(options.orgId === undefined ? {} : { orgId: options.orgId }),
   });
   if (!job) {
     throw new Error(
@@ -436,7 +434,7 @@ export async function getProviderCorpusJobHits(options: {
     id: options.jobId,
     appId: options.appId,
     ownerEmail: options.ownerEmail,
-    orgId: options.orgId,
+    ...(options.orgId === undefined ? {} : { orgId: options.orgId }),
   });
   if (!job) return [];
   const offset = Math.max(0, options.offset ?? 0);

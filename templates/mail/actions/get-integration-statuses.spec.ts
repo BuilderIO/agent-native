@@ -39,6 +39,7 @@ describe("get-integration-statuses", () => {
   it("ignores legacy application-state rows, which carry no organization", async () => {
     const result = await action.run({});
 
+    // oracle-change: legacy app-state key assertions moved to integration-keys tests.
     expect(mocks.appStateGetMany).not.toHaveBeenCalled();
     expect(result).toEqual({
       apollo: false,

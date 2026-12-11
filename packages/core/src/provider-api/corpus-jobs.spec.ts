@@ -1188,11 +1188,15 @@ describe("provider corpus job organization isolation", () => {
     const started = (await action.run({
       ...startArgs,
       jobId: "job-1",
-    })) as any;
+    })) as { coverage: { totalHits: number } };
     expect(started.coverage.totalHits).toBe(1);
 
     requestScope.orgId = ORG_B;
-    expect(((await action.run({ operation: "list" })) as any).jobs).toEqual([]);
+    expect(
+      (
+        (await action.run({ operation: "list" })) as { jobs: unknown[] }
+      ).jobs,
+    ).toEqual([]);
     for (const operation of [
       "status",
       "results",
@@ -1208,7 +1212,6 @@ describe("provider corpus job organization isolation", () => {
       reader.run({ operation: "results", jobId: "job-1" }),
     ).rejects.toThrow(/not found/);
 
-    // B cannot take over A's job id, and the rejected start leaves A's hits.
     await expect(action.run({ ...startArgs, jobId: "job-1" })).rejects.toThrow(
       /different owner or organization/,
     );
@@ -1217,9 +1220,11 @@ describe("provider corpus job organization isolation", () => {
     const results = (await action.run({
       operation: "results",
       jobId: "job-1",
-    })) as any;
-    expect(results.hits.map((hit: any) => hit.id)).toEqual(["m1"]);
-    expect(((await action.run({ operation: "list" })) as any).total).toBe(1);
+    })) as { hits: Array<{ id: string }> };
+    expect(results.hits.map((hit) => hit.id)).toEqual(["m1"]);
+    expect(
+      ((await action.run({ operation: "list" })) as { total: number }).total,
+    ).toBe(1);
   });
 
   it("reads a batch job's input dataset in the job's persisted organization", async () => {
@@ -1261,7 +1266,6 @@ describe("provider corpus job organization isolation", () => {
       expect(call[0]).toMatchObject({ id: "ds_input", orgId: ORG_A });
     }
 
-    // Org B cannot continue A's job, so A's dataset is never read for B.
     stagedStore.getStagedDatasetMeta.mockClear();
     requestScope.orgId = ORG_B;
     await expect(

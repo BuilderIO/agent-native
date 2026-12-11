@@ -44,7 +44,6 @@ class SimpleAppStateEmitter implements AppStateEmitter {
 
 const _emitter = new SimpleAppStateEmitter();
 
-// Event owners are the user a change is visible to, not the storage session.
 function eventOwner(sessionId: string | undefined): string | undefined {
   return sessionId
     ? (parseScopedAppStateSessionId(sessionId)?.identity ?? sessionId)

@@ -310,14 +310,11 @@ export async function offboardMember(
                     candidate,
                   )?.identity.toLowerCase() === oldEmail,
               );
-        const scopedClause = scopedSessionIds.length
-          ? ` OR session_id IN (${scopedSessionIds.map(() => "?").join(", ")})`
-          : "";
         const result = await tx.execute({
           sql: orgId
             ? "DELETE FROM application_state WHERE session_id = ?"
-            : `DELETE FROM application_state WHERE LOWER(session_id) = ?${scopedClause}`,
-          args: orgId ? [sessionId] : [oldEmail, ...scopedSessionIds],
+            : "DELETE FROM application_state WHERE LOWER(session_id) = ? OR session_id = ANY(?::text[])",
+          args: orgId ? [sessionId] : [oldEmail, scopedSessionIds],
         });
         if (result.rowsAffected > 0)
           cleanupCounts[`${entry.table}.${entry.column}`] = result.rowsAffected;

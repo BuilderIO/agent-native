@@ -81,7 +81,6 @@ describe("integration keys", () => {
   });
 
   it("never reads a legacy application-state row, which carries no organization", async () => {
-    // Where an older version kept these keys: a bare email, in no org.
     const legacy = new Map([["user@example.com:apollo", { apiKey: "legacy" }]]);
     mocks.appStateGet.mockImplementation(
       async (sessionId: string, key: string) =>

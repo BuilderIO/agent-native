@@ -129,8 +129,6 @@ export const stagedDatasetsStore = defineStore({
       },
     },
     {
-      // Rows that predate org scoping take the legacy sentinel, which no
-      // request scope can match, so they stay unaddressable.
       name: "org-scope-column",
       run: async () => {
         await ensureColumnExists(
@@ -561,15 +559,14 @@ export async function upsertStagedDataset(
     // one-time normalization and the stale cleanup above, but evicts nothing.
     await backfillLegacyByteSizes(tx, options.appId, orgScope);
     const excluded = supersededId ? [id, supersededId] : [id];
-    const excludedSql = excluded.map(() => " AND id <> ?").join("");
     const { rows: totals } = await tx.execute({
-      sql: `SELECT COALESCE(SUM(row_count), 0) AS app_rows, COALESCE(SUM(byte_size), 0) AS app_bytes, COALESCE(SUM(CASE WHEN owner_email = ? THEN row_count ELSE 0 END), 0) AS owner_rows, COALESCE(SUM(CASE WHEN owner_email = ? THEN byte_size ELSE 0 END), 0) AS owner_bytes FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at IS NULL${excludedSql}`,
+      sql: `SELECT COALESCE(SUM(row_count), 0) AS app_rows, COALESCE(SUM(byte_size), 0) AS app_bytes, COALESCE(SUM(CASE WHEN owner_email = ? THEN row_count ELSE 0 END), 0) AS owner_rows, COALESCE(SUM(CASE WHEN owner_email = ? THEN byte_size ELSE 0 END), 0) AS owner_bytes FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at IS NULL AND NOT (id = ANY(?::text[]))`,
       args: [
         options.ownerEmail,
         options.ownerEmail,
         options.appId,
         orgScope,
-        ...excluded,
+        excluded,
       ],
     });
     const total = (key: string) => Number(totals[0]?.[key] ?? 0);
@@ -582,8 +579,8 @@ export async function upsertStagedDataset(
       total("app_bytes") + byteSize > MAX_BYTES_PER_APP
     ) {
       const { rows: peers } = await tx.execute({
-        sql: `SELECT id, owner_email, byte_size, row_count, updated_at FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at IS NULL${excludedSql}`,
-        args: [options.appId, orgScope, ...excluded],
+        sql: `SELECT id, owner_email, byte_size, row_count, updated_at FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at IS NULL AND NOT (id = ANY(?::text[]))`,
+        args: [options.appId, orgScope, excluded],
       });
       const eviction = planStagedDatasetEviction({
         candidates: peers.map((r) => ({

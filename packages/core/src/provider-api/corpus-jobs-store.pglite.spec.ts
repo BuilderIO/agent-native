@@ -2,8 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 
-// Real PGlite behind getDbExec so the org-scoped SQL, the guarded upsert and
-// the migration run for real, not against an in-memory stand-in.
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 
 type Statement = string | { sql: string; args?: unknown[] };
