@@ -10,10 +10,15 @@ import {
   commentAnchorHoldsOn,
   commentAnchorText,
   rebaselinedCommentQuote,
-  type CommentQuoteAnchor,
 } from "../../shared/comment-reanchor.js";
 import { rebaselineSuggestions } from "../../shared/suggestion-rebaseline.js";
-import { mirrorDocumentCommentsIn } from "./document-comment-mirror.js";
+import {
+  documentCommentQuote,
+  documentCommentQuoteColumns,
+  readDocumentCommentRows,
+  saveDocumentComments,
+  withDocumentComments,
+} from "./document-comment-store.js";
 import { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } from "./suggested-edits.js";
 
 // Converting a page's stored body to its canonical form rewrites the text
@@ -134,27 +139,23 @@ export async function rebaselinePageForCanonicalBody(
       };
   }
 
-  const comments = (
-    await tx.execute({
-      sql: `SELECT id,quoted_text,anchor_prefix,anchor_suffix,anchor_start_offset FROM document_comments
-            WHERE document_id = ? AND field_id IS NULL
-              AND quoted_text IS NOT NULL AND quoted_text <> ''
-            ORDER BY id FOR UPDATE`,
-      args: [input.documentId],
-    })
-  ).rows;
+  const comments = await withDocumentComments(tx, async (db) => {
+    const { documentId } = input;
+    const quotes = (await readDocumentCommentRows(db, { documentId })).filter(
+      ({ fieldId, quotedText }) => fieldId === null && quotedText,
+    );
+    return quotes.length
+      ? readDocumentCommentRows(
+          db,
+          { documentId, ids: quotes.map(({ id }) => id) },
+          "wait",
+        )
+      : [];
+  });
   const storedText = commentAnchorText(input.stored);
   const nextText = commentAnchorText(input.canonical);
   const quoteOutcomes = comments.map((row) => {
-    const quote: CommentQuoteAnchor = {
-      quotedText: String(row.quoted_text),
-      prefix: row.anchor_prefix == null ? null : String(row.anchor_prefix),
-      suffix: row.anchor_suffix == null ? null : String(row.anchor_suffix),
-      startOffset:
-        row.anchor_start_offset == null
-          ? null
-          : Number(row.anchor_start_offset),
-    };
+    const quote = documentCommentQuote(row);
     const previousText =
       input.previousLiveText !== null &&
       (commentAnchorHoldsOn(quote, input.previousLiveText) ||
@@ -162,7 +163,8 @@ export async function rebaselinePageForCanonicalBody(
         ? input.previousLiveText
         : storedText;
     return {
-      id: String(row.id),
+      comment: row,
+      id: row.id,
       outcome: rebaselinedCommentQuote(quote, previousText, nextText),
     };
   });
@@ -212,24 +214,21 @@ export async function rebaselinePageForCanonicalBody(
     suggestionReport.push({ id: suggestion.id, outcome: outcome.kind });
   }
 
-  for (const { id, outcome } of quoteOutcomes) {
-    if (outcome.kind !== "rebased") continue;
-    await tx.execute({
-      sql: "UPDATE document_comments SET quoted_text = ?, anchor_prefix = ?, anchor_suffix = ?, anchor_start_offset = ?, updated_at = ? WHERE id = ?",
-      args: [
-        outcome.quote.quotedText,
-        outcome.quote.prefix,
-        outcome.quote.suffix,
-        outcome.quote.startOffset,
-        input.now,
-        id,
-      ],
-    });
-  }
-  const rebasedQuotes = quoteOutcomes
-    .filter(({ outcome }) => outcome.kind === "rebased")
-    .map(({ id }) => id);
-  await mirrorDocumentCommentsIn(tx, input.documentId, rebasedQuotes);
+  await withDocumentComments(tx, (db) =>
+    saveDocumentComments(
+      db,
+      input.documentId,
+      quoteOutcomes.flatMap(({ comment, outcome }) =>
+        outcome.kind === "rebased"
+          ? {
+              ...comment,
+              ...documentCommentQuoteColumns(outcome.quote),
+              updatedAt: input.now,
+            }
+          : [],
+      ),
+    ),
+  );
 
   return {
     status: "rebaselined",

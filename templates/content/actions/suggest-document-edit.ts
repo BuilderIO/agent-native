@@ -16,11 +16,12 @@ import createResourceSuggestionProposal from "@agent-native/core/review/suggesti
 import getResourceSuggestionProposalByCreationKey from "@agent-native/core/review/suggestions/actions/get-resource-suggestion-proposal-by-creation-key";
 import { roleSatisfies } from "@agent-native/core/sharing";
 import { track } from "@agent-native/core/tracking";
-import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
-import { getDb, schema } from "../server/db/index.js";
+import { getDb } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import { readDocumentCommentRows } from "../server/lib/document-comment-store.js";
+import { firstRow } from "../server/lib/first-row.js";
 import {
   assertInteractiveHtmlBlocks,
   savePiecesOfCheckedEdit,
@@ -57,25 +58,14 @@ async function answeredComment(
   ownerEmail: string,
   commentId: string,
 ) {
-  const onPage = async (rowId: string) => {
-    const rows = await getDb()
-      .select({
-        threadId: schema.documentComments.threadId,
-        fieldId: schema.documentComments.fieldId,
-        propertyId: schema.documentComments.propertyId,
-        resolved: schema.documentComments.resolved,
-      })
-      .from(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.id, rowId),
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.ownerEmail, ownerEmail),
-        ),
-      )
-      .limit(1);
-    return rows.shift();
-  };
+  const onPage = async (rowId: string) =>
+    firstRow(
+      await readDocumentCommentRows(getDb(), {
+        documentId,
+        ids: [rowId],
+        pageOwner: ownerEmail,
+      }),
+    );
   const comment = await onPage(commentId);
   const root =
     comment && comment.threadId !== commentId

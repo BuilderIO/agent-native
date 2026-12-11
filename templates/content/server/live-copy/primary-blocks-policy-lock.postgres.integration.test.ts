@@ -1798,7 +1798,9 @@ describe.skipIf(!POSTGRES_URL)(
           const quote = "page's body";
           const textBefore = commentAnchorText(before);
           const commentId = `files-comment-${row.id}`;
-          await db.insert(schema.documentComments).values({
+          const { seedDocumentComments } =
+            await import("../lib/document-comment-mirror.test-fixture.js");
+          await seedDocumentComments({
             id: commentId,
             ownerEmail: OWNER,
             documentId: row.id,

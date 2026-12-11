@@ -35,6 +35,11 @@ vi.mock("./_database-membership-lock.js", () => ({
   lockDatabaseMemberships: membershipLock,
 }));
 
+vi.mock("../server/lib/document-comments.js", () => ({
+  liveDocumentComments: () => undefined,
+  reviewComments: { resourceId: "reviewComments.resourceId" },
+}));
+
 vi.mock("./_row-lock-order.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./_row-lock-order.js")>()),
   lockDocumentRows: pageLock,
@@ -268,6 +273,7 @@ describe("deleteDocumentRecursive", () => {
         }
       },
     };
+    db.selectDistinct = db.select;
     vi.mocked(getDb).mockReturnValue(db);
   });
 

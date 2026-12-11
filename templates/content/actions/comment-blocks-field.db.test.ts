@@ -339,10 +339,9 @@ describe("add-comment with fieldId", () => {
     };
     const first = await add({ ...args, quotedText: "dolor" });
     // As a save from before the rule stored it.
-    await getDb()
-      .update(schema.documentComments)
-      .set({ quotedText: null })
-      .where(eq(schema.documentComments.id, first.id));
+    const { changeDocumentComment } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(first.id, { quotedText: null });
     await expect(add(args)).resolves.toMatchObject({
       id: first.id,
       replayed: true,

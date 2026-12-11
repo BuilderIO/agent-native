@@ -16,6 +16,7 @@ import {
   verifyCommentAiAttempt,
 } from "../server/lib/comment-ai.js";
 import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
+import { readDocumentCommentRows } from "../server/lib/document-comment-store.js";
 import { addCommentWithGuard, commentIdForIdempotency } from "./add-comment.js";
 
 const payloadSchema = z.object({
@@ -80,17 +81,15 @@ export default defineAction({
               true,
             );
           }
-          const comments = await tx
-            .select()
-            .from(schema.documentComments)
-            .where(
-              and(
-                eq(schema.documentComments.documentId, request.documentId),
-                eq(schema.documentComments.threadId, request.threadId),
-                eq(schema.documentComments.ownerEmail, request.ownerEmail),
-              ),
-            )
-            .for("update");
+          const comments = await readDocumentCommentRows(
+            tx,
+            {
+              documentId: request.documentId,
+              threadId: request.threadId,
+              pageOwner: request.ownerEmail,
+            },
+            "wait",
+          );
           if (
             commentThreadDigest(
               comments.filter((comment) => comment.id !== receiptId),

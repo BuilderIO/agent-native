@@ -1,12 +1,28 @@
+import { isDeepStrictEqual } from "node:util";
+
 import type { DbExec } from "@agent-native/core/db";
+import { and, asc, eq, inArray, isNull, notExists, sql } from "drizzle-orm";
 
 import { ACTIVE_COMMENT_AI_STATUSES } from "../../shared/comment-ai.js";
 import {
   commentAnchorText,
   commentQuoteFollower,
-  type CommentQuoteAnchor,
 } from "../../shared/comment-reanchor.js";
-import { moveMirroredDocumentCommentQuotes } from "./document-comment-mirror.js";
+import { schema } from "../db/index.js";
+import {
+  moveMirroredDocumentCommentQuotes,
+  QUOTE_ANCHOR,
+} from "./document-comment-mirror.js";
+import {
+  documentCommentQuote,
+  readDocumentCommentRows,
+  withDocumentComments,
+} from "./document-comment-store.js";
+import {
+  documentCommentTarget,
+  liveDocumentComments,
+  reviewComments,
+} from "./document-comments.js";
 
 // Open tabs keep a comment's highlight on its text as edits land, but a tab
 // that opens the page later resolves the stored anchor afresh. Where the
@@ -35,80 +51,94 @@ export async function followCommentAnchors(
   input: CommentAnchorFollowInput,
 ): Promise<string[]> {
   if (input.before === input.after) return [];
-  const rows = (
-    await tx.execute({
-      sql: `SELECT c.id,c.quoted_text,c.anchor_prefix,c.anchor_suffix,c.anchor_start_offset
-            FROM document_comments c
-            WHERE c.document_id = ? AND c.field_id IS NULL
-              AND c.quoted_text IS NOT NULL AND c.quoted_text <> ''
-              AND NOT EXISTS (
-                SELECT 1 FROM comment_ai_requests r
-                WHERE r.document_id = c.document_id AND r.thread_id = c.thread_id
-                  AND r.status IN (${ACTIVE_COMMENT_AI_STATUSES.map(() => "?").join(",")})
-              )
-            ORDER BY c.id`,
-      args: [input.documentId, ...ACTIVE_COMMENT_AI_STATUSES],
-    })
-  ).rows;
+  const rows = await withDocumentComments(tx, (db) =>
+    db
+      .select({
+        id: reviewComments.id,
+        anchorKind: reviewComments.anchorKind,
+        anchorJson: reviewComments.anchorJson,
+      })
+      .from(reviewComments)
+      .where(
+        and(
+          liveDocumentComments(),
+          eq(reviewComments.resourceId, input.documentId),
+          isNull(reviewComments.surfaceId),
+          eq(reviewComments.anchorKind, QUOTE_ANCHOR),
+          notExists(
+            db
+              .select({ found: sql`1` })
+              .from(schema.commentAiRequests)
+              .where(
+                and(
+                  eq(
+                    schema.commentAiRequests.documentId,
+                    reviewComments.resourceId,
+                  ),
+                  eq(
+                    schema.commentAiRequests.threadId,
+                    reviewComments.threadId,
+                  ),
+                  inArray(schema.commentAiRequests.status, [
+                    ...ACTIVE_COMMENT_AI_STATUSES,
+                  ]),
+                ),
+              ),
+          ),
+        ),
+      )
+      .orderBy(asc(reviewComments.id)),
+  );
   if (!rows.length) return [];
 
   const follow = commentQuoteFollower(
     commentAnchorText(input.before),
     commentAnchorText(input.after),
   );
-  const moves: {
-    id: string;
-    from: CommentQuoteAnchor;
-    to: CommentQuoteAnchor;
-  }[] = [];
-  for (const row of rows) {
-    const from: CommentQuoteAnchor = {
-      quotedText: String(row.quoted_text),
-      prefix: row.anchor_prefix == null ? null : String(row.anchor_prefix),
-      suffix: row.anchor_suffix == null ? null : String(row.anchor_suffix),
-      startOffset:
-        row.anchor_start_offset == null
-          ? null
-          : Number(row.anchor_start_offset),
-    };
+  const moves = rows.flatMap((row) => {
+    const from = documentCommentQuote(documentCommentTarget(row));
     const outcome = follow(from);
-    if (outcome.kind === "moved")
-      moves.push({ id: String(row.id), from, to: outcome.quote });
-  }
+    return outcome.kind === "moved"
+      ? [{ id: row.id, from, to: outcome.quote }]
+      : [];
+  });
   if (!moves.length) return [];
 
-  // One statement, because this runs in every body commit while the page row
-  // is held. An anchor another writer changed since the read is theirs to keep.
-  // updated_at stays: moving an anchor is not an edit of the comment.
-  const updated = await tx.execute({
-    sql: `UPDATE document_comments AS c
-          SET anchor_prefix = v.prefix, anchor_suffix = v.suffix, anchor_start_offset = v.start_offset
-          FROM (VALUES ${moves.map(() => "(?, ?, ?, ?, CAST(? AS integer), ?, ?, CAST(? AS integer))").join(", ")})
-            AS v(id, quoted_text, prefix, suffix, start_offset, old_prefix, old_suffix, old_start_offset)
-          WHERE c.id = v.id AND c.document_id = ? AND c.quoted_text = v.quoted_text
-            AND c.anchor_prefix IS NOT DISTINCT FROM v.old_prefix
-            AND c.anchor_suffix IS NOT DISTINCT FROM v.old_suffix
-            AND c.anchor_start_offset IS NOT DISTINCT FROM v.old_start_offset
-          RETURNING c.id`,
-    args: [
-      ...moves.flatMap(({ id, from, to }) => [
-        id,
-        from.quotedText,
-        to.prefix,
-        to.suffix,
-        to.startOffset,
-        from.prefix,
-        from.suffix,
-        from.startOffset,
-      ]),
-      input.documentId,
-    ],
+  return withDocumentComments(tx, async (db) => {
+    const held = await readDocumentCommentRows(
+      db,
+      { documentId: input.documentId, ids: moves.map(({ id }) => id) },
+      "wait",
+    );
+    const heldQuotes = new Map(
+      held.map((row) => [row.id, documentCommentQuote(row)]),
+    );
+    const unchanged = moves.filter(({ id, from }) =>
+      isDeepStrictEqual(heldQuotes.get(id), from),
+    );
+    if (!unchanged.length) return [];
+    const moved = sql.join(
+      unchanged.map(
+        ({ id, to }) =>
+          sql`(${id}, ${to.prefix}, ${to.suffix}, CAST(${to.startOffset} AS integer))`,
+      ),
+      sql`, `,
+    );
+    await db
+      .update(schema.documentComments)
+      .set({
+        anchorPrefix: sql`moved.prefix`,
+        anchorSuffix: sql`moved.suffix`,
+        anchorStartOffset: sql`moved.start_offset`,
+      })
+      .from(sql`(VALUES ${moved}) AS moved(id, prefix, suffix, start_offset)`)
+      .where(
+        and(
+          eq(schema.documentComments.documentId, input.documentId),
+          sql`${schema.documentComments.id} = moved.id`,
+        ),
+      );
+    await moveMirroredDocumentCommentQuotes(tx, input.documentId, unchanged);
+    return unchanged.map(({ id }) => id);
   });
-  const moved = updated.rows.map((row) => String(row.id)).sort();
-  await moveMirroredDocumentCommentQuotes(
-    tx,
-    input.documentId,
-    moves.filter(({ id }) => moved.includes(id)),
-  );
-  return moved;
 }

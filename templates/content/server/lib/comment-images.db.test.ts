@@ -72,6 +72,7 @@ let bindUploadedPrivateMedia: typeof import("./private-media-references.js").bin
 let addComment: typeof import("../../actions/add-comment.js").default;
 let updateComment: typeof import("../../actions/update-comment.js").default;
 let listComments: typeof import("../../actions/list-comments.js").default;
+let deleteComment: typeof import("../../actions/delete-comment.js").default;
 let readMedia: H3["request"];
 let count = 0;
 
@@ -197,6 +198,7 @@ beforeAll(async () => {
   addComment = (await import("../../actions/add-comment.js")).default;
   updateComment = (await import("../../actions/update-comment.js")).default;
   listComments = (await import("../../actions/list-comments.js")).default;
+  deleteComment = (await import("../../actions/delete-comment.js")).default;
   const plugin = (await import("../plugins/db.js")).default;
   await plugin(undefined as never);
   await privateMediaStore.ready();
@@ -260,9 +262,12 @@ describe("comment images", () => {
     const goneLink = await agentLinkQuery(deleted, gone);
     expect(await status(gone, VIEWER)).toBe(200);
     expect(await status(gone, "", goneLink)).toBe(200);
-    await db
-      .delete(schema.documentComments)
-      .where(eq(schema.documentComments.id, created.id));
+    await as(COMMENTER, () =>
+      deleteComment.run(
+        { id: created.id },
+        { caller: "frontend", userEmail: COMMENTER },
+      ),
+    );
     expect(await status(gone, VIEWER)).toBe(404);
     expect(await status(gone, "", goneLink)).toBe(404);
     expect(await status(gone, COMMENTER)).toBe(200);
@@ -292,9 +297,12 @@ describe("comment images", () => {
     const secondLink = await agentLinkQuery(second, id);
     expect(await status(id, "", firstLink)).toBe(200);
 
-    await db
-      .delete(schema.documentComments)
-      .where(eq(schema.documentComments.id, onFirst.id));
+    await as(COMMENTER, () =>
+      deleteComment.run(
+        { id: onFirst.id },
+        { caller: "frontend", userEmail: COMMENTER },
+      ),
+    );
     expect(await status(id, "", firstLink)).toBe(404);
     expect(await status(id, "", secondLink)).toBe(200);
   });
@@ -302,7 +310,9 @@ describe("comment images", () => {
   it("opens nothing through a comment row filed under another owner", async () => {
     const doc = await page();
     const id = await uploaded(OTHER, doc);
-    await db.insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id: `comment-images-forged-${++count}`,
       documentId: doc,
       threadId: `comment-images-forged-${count}`,

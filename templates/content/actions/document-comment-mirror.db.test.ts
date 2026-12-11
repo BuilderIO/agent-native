@@ -212,6 +212,23 @@ describe("each comment write", () => {
     expect((await fixture.kitComment(first.id))?.revision).toBe(1);
   });
 
+  it("brings back a deleted comment whose submission is retried", async () => {
+    const documentId = await createPage();
+    const args = { content: "Again", clientOperationId: crypto.randomUUID() };
+    const { id } = await comment(documentId, OWNER, args);
+    await as(OWNER, () => deleteComment.run({ id }, ctxFor(OWNER)));
+
+    expect(await comment(documentId, OWNER, args)).not.toHaveProperty(
+      "replayed",
+    );
+    await matches(documentId);
+    expect(await fixture.kitComment(id)).toMatchObject({
+      status: "open",
+      body: "Again",
+      deleted_at: null,
+    });
+  });
+
   it("copies nothing when the comment isn't saved", async () => {
     const documentId = await createPage();
     const root = await comment(documentId, OWNER, { content: "Closed" });
@@ -253,6 +270,9 @@ describe("each comment write", () => {
     await react(documentId, OWNER, root.id, true);
     await react(documentId, COMMENTER, root.id, true);
     expect(await kitReactors(root.id)).toEqual([COMMENTER, OWNER]);
+    const reactions = await kitReactions(root.id);
+    await react(documentId, OWNER, root.id, true);
+    expect(await kitReactions(root.id)).toEqual(reactions);
 
     await react(documentId, OWNER, root.id, false);
     expect(await kitReactors(root.id)).toEqual([COMMENTER]);
@@ -346,6 +366,171 @@ describe("Notion comments", () => {
       args: [documentId],
     });
     expect(rows).toEqual([{ body: "From Content" }]);
+  });
+});
+
+describe("a comment only the review kit holds", () => {
+  const forget = (documentId: string) =>
+    db
+      .delete(schema.documentComments)
+      .where(eq(schema.documentComments.documentId, documentId));
+  const ownRow = async (id: string) =>
+    (
+      await db
+        .select()
+        .from(schema.documentComments)
+        .where(eq(schema.documentComments.id, id))
+    )[0];
+
+  it("is in Content's own table again after someone edits, resolves or reopens it", async () => {
+    const documentId = await createPage();
+    const { id } = await comment(documentId, COMMENTER, {
+      content: "Thread",
+      quotedText: "the plan",
+      anchorPrefix: "Keep ",
+      anchorSuffix: " here.",
+      anchorStartOffset: 5,
+    });
+    const before = await ownRow(id);
+    for (const change of [
+      { content: "Edited" },
+      { resolved: true },
+      { resolved: false },
+    ]) {
+      await forget(documentId);
+      await as(OWNER, () =>
+        updateComment.run({ id, ...change }, ctxFor(OWNER)),
+      );
+      await matches(documentId);
+      expect(await ownRow(id)).toEqual({
+        ...before,
+        content: "Edited",
+        resolved: change.resolved ? 1 : 0,
+        updatedAt: expect.any(String),
+      });
+    }
+  });
+
+  it("can be answered, reacted to and deleted with its answers", async () => {
+    const documentId = await createPage();
+    const root = await comment(documentId, OWNER, { content: "Thread" });
+    await forget(documentId);
+    const reply = await comment(documentId, COMMENTER, {
+      content: "Reply",
+      threadId: root.id,
+      parentId: root.id,
+    });
+    expect(await ownRow(reply.id)).toMatchObject({
+      ownerEmail: OWNER,
+      threadId: root.id,
+      parentId: root.id,
+    });
+    await forget(documentId);
+    await react(documentId, COMMENTER, reply.id, true);
+    await react(documentId, OWNER, reply.id, true);
+    await react(documentId, COMMENTER, reply.id, false);
+    expect(await kitReactors(reply.id)).toEqual([OWNER]);
+
+    await as(OWNER, () => deleteComment.run({ id: root.id }, ctxFor(OWNER)));
+    for (const { id } of [root, reply])
+      expect(await fixture.kitComment(id)).toMatchObject({
+        status: "deleted",
+        deleted_by: OWNER,
+      });
+  });
+});
+
+describe("a comment only Content's own table holds", () => {
+  const unmirror = (id: string) =>
+    getDbExec().execute({
+      sql: "DELETE FROM agent_review_comments WHERE id = ?",
+      args: [id],
+    });
+
+  it("is replayed or refused, not saved over, when its submission is retried", async () => {
+    const documentId = await createPage();
+    const submission = {
+      content: "First",
+      clientOperationId: crypto.randomUUID(),
+    };
+    const { id } = await comment(documentId, COMMENTER, submission);
+    await unmirror(id);
+    await expect(
+      comment(documentId, COMMENTER, { ...submission, content: "Second" }),
+    ).rejects.toMatchObject({ errorCode: "comment_submission_conflict" });
+
+    await unmirror(id);
+    expect(await comment(documentId, COMMENTER, submission)).toMatchObject({
+      id,
+      replayed: true,
+    });
+    expect((await fixture.kitComment(id))?.body).toBe("First");
+    await matches(documentId);
+  });
+
+  it("is imported from Notion only once", async () => {
+    const documentId = await createPage();
+    await db.insert(schema.documentSyncLinks).values({
+      ownerEmail: OWNER,
+      documentId,
+      remotePageId: "notion-page",
+    });
+    const pulled = {
+      id: "nc-uncopied",
+      discussion_id: "nc-uncopied",
+      rich_text: [{ plain_text: "From Notion" }],
+    };
+    const sync = () =>
+      as(OWNER, () => syncNotionComments.run({ documentId }, ctxFor(OWNER)));
+    listNotionComments.mockResolvedValue([pulled]);
+    await sync();
+    const [imported] = await db
+      .select({ id: schema.documentComments.id })
+      .from(schema.documentComments)
+      .where(eq(schema.documentComments.documentId, documentId));
+    await unmirror(imported.id);
+
+    expect(await sync()).toEqual({ pulled: 0, pushed: 0 });
+    await matches(documentId);
+  });
+
+  it("is copied to the kit before its thread is resolved", async () => {
+    const documentId = await createPage();
+    const root = await comment(documentId, OWNER, { content: "Thread" });
+    const reply = await comment(documentId, COMMENTER, {
+      content: "Reply",
+      threadId: root.id,
+      parentId: root.id,
+    });
+    await unmirror(reply.id);
+
+    await as(OWNER, () =>
+      updateComment.run({ id: root.id, resolved: true }, ctxFor(OWNER)),
+    );
+
+    await matches(documentId);
+    for (const { id } of [root, reply])
+      expect((await fixture.kitComment(id))?.status).toBe("resolved");
+  });
+
+  it("keeps a commenter from deleting the thread it answers", async () => {
+    const documentId = await createPage();
+    const root = await comment(documentId, COMMENTER, { content: "Thread" });
+    const reply = await comment(documentId, OWNER, {
+      content: "Reply",
+      threadId: root.id,
+      parentId: root.id,
+    });
+    await unmirror(reply.id);
+
+    await expect(
+      as(COMMENTER, () =>
+        deleteComment.run({ id: root.id }, ctxFor(COMMENTER)),
+      ),
+    ).rejects.toMatchObject({ errorCode: "comment_thread_changed" });
+
+    await as(OWNER, () => deleteComment.run({ id: root.id }, ctxFor(OWNER)));
+    await matches(documentId);
   });
 });
 
@@ -476,6 +661,19 @@ describe("reading a Page's comments from the review kit", () => {
       });
     }
     await mirror.copyDocumentComments(documentId);
+    const { commentThreadDigest } = await import("../server/lib/comment-ai.js");
+    const { readDocumentCommentRows } =
+      await import("../server/lib/document-comment-store.js");
+    expect(
+      commentThreadDigest(await readDocumentCommentRows(db, { documentId })),
+    ).toBe(
+      commentThreadDigest(
+        await db
+          .select()
+          .from(schema.documentComments)
+          .where(eq(schema.documentComments.documentId, documentId)),
+      ),
+    );
     await db
       .delete(schema.documentComments)
       .where(eq(schema.documentComments.documentId, documentId));

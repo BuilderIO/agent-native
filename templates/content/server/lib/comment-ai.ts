@@ -10,17 +10,7 @@ import {
 } from "@agent-native/core/server";
 import { backgroundAgentTurnIdForReceipt } from "@agent-native/core/shared";
 import { assertAccess } from "@agent-native/core/sharing";
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  inArray,
-  isNull,
-  ne,
-  notInArray,
-  sql,
-} from "drizzle-orm";
+import { and, desc, eq, inArray, ne, notInArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { assertAiMayAnswerOnPage } from "../../actions/_document-agent-lock.js";
@@ -41,6 +31,10 @@ import {
 } from "../../shared/comment-ai.js";
 import { getDb, schema } from "../db/index.js";
 import { resolveCommentBlocksField } from "./comment-blocks-field.js";
+import {
+  type DocumentCommentRow,
+  readDocumentCommentRows,
+} from "./document-comment-store.js";
 import { documentContentHash } from "./document-revision.js";
 
 const TERMINAL_SUCCESS = ["replied", "suggested", "resolved"] as const;
@@ -177,7 +171,6 @@ export const startCommentAiResultSchema = z.object({
 });
 type RequestRow = typeof schema.commentAiRequests.$inferSelect;
 export type CommentAiAttemptRow = typeof schema.commentAiAttempts.$inferSelect;
-type CommentRow = typeof schema.documentComments.$inferSelect;
 type CommentSource = Awaited<ReturnType<typeof readCommentAiSource>>;
 type DocumentRow = typeof schema.documents.$inferSelect;
 type CommentAiActionSurfaceDetails = {
@@ -211,7 +204,7 @@ function terminalSuccess(status: string) {
   return TERMINAL_SUCCESS.includes(status as (typeof TERMINAL_SUCCESS)[number]);
 }
 
-function snapshotComments(comments: CommentRow[]) {
+function snapshotComments(comments: DocumentCommentRow[]) {
   return comments.map((comment) => ({
     id: comment.id,
     parentId: comment.parentId,
@@ -228,7 +221,7 @@ function snapshotComments(comments: CommentRow[]) {
 
 export function commentThreadDigest(
   comments: Pick<
-    CommentRow,
+    DocumentCommentRow,
     | "id"
     | "parentId"
     | "content"
@@ -271,12 +264,12 @@ function receiptCommentIds(request: RequestRow) {
   );
 }
 
-function relevantComments(request: RequestRow, comments: CommentRow[]) {
+function relevantComments(request: RequestRow, comments: DocumentCommentRow[]) {
   const receipts = receiptCommentIds(request);
   return comments.filter((comment) => !receipts.has(comment.id));
 }
 
-function assertConversationFits(comments: CommentRow[]) {
+function assertConversationFits(comments: DocumentCommentRow[]) {
   if (
     comments.length > 100 ||
     comments.reduce((size, comment) => size + comment.content.length, 0) > 24000
@@ -287,7 +280,10 @@ function assertConversationFits(comments: CommentRow[]) {
   }
 }
 
-function currentThreadDigest(request: RequestRow, comments: CommentRow[]) {
+function currentThreadDigest(
+  request: RequestRow,
+  comments: DocumentCommentRow[],
+) {
   return commentThreadDigest(relevantComments(request, comments));
 }
 
@@ -409,20 +405,11 @@ export async function readCommentAiSource(
       "This Page is unavailable for Ask AI",
     );
   }
-  const comments = await getDb()
-    .select()
-    .from(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.documentId, request.documentId),
-        eq(schema.documentComments.threadId, request.threadId),
-        eq(schema.documentComments.ownerEmail, document.ownerEmail),
-      ),
-    )
-    .orderBy(
-      asc(schema.documentComments.createdAt),
-      asc(schema.documentComments.id),
-    );
+  const comments = await readDocumentCommentRows(getDb(), {
+    documentId: request.documentId,
+    threadId: request.threadId,
+    pageOwner: document.ownerEmail,
+  });
   const root = comments.find(
     (comment) =>
       comment.id === request.rootCommentId && comment.parentId === null,
@@ -802,19 +789,17 @@ export async function startCommentAiRequest(
     const inserted = await db.transaction(async (tx) => {
       // Locked as delete-comment locks it, so the thread can't be deleted
       // between the check that it's still here and the insert.
-      const roots = await tx
-        .select({ id: schema.documentComments.id })
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.rootCommentId),
-            eq(schema.documentComments.documentId, args.documentId),
-            eq(schema.documentComments.threadId, args.threadId),
-            isNull(schema.documentComments.parentId),
-          ),
+      const roots = (
+        await readDocumentCommentRows(
+          tx,
+          {
+            documentId: args.documentId,
+            ids: [args.rootCommentId],
+            threadId: args.threadId,
+          },
+          "wait",
         )
-        .limit(1)
-        .for("update");
+      ).filter(({ parentId }) => parentId === null);
       if (roots.length === 0) {
         throw operationError(
           "root_comment_changed",

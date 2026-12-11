@@ -17,6 +17,7 @@ import { addCommentWithGuard } from "../../actions/add-comment.js";
 import { getDb, schema } from "../db/index.js";
 import { readCommentAiSource } from "./comment-ai.js";
 import { T3_CODE_SUBMISSION_SOURCE } from "./comment-submission-source.js";
+import type { DocumentCommentRow } from "./document-comment-store.js";
 import { firstRow } from "./first-row.js";
 
 export type T3AgentRequestRow = typeof schema.t3AgentRequests.$inferSelect;
@@ -173,7 +174,7 @@ function commentAuthor(comment: {
 
 function backgroundAuthor(
   comment: Pick<
-    typeof schema.documentComments.$inferSelect,
+    DocumentCommentRow,
     | "authorName"
     | "authorEmail"
     | "actorKind"

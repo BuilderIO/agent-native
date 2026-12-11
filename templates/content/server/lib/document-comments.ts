@@ -39,26 +39,35 @@ export const reviewComments = table("agent_review_comments", {
   metadataJson: text("metadata_json"),
 });
 
+export const reviewCommentReactions = table("agent_review_comment_reactions", {
+  commentId: text("comment_id").notNull(),
+  actorEmail: text("actor_email").notNull(),
+  reaction: text("reaction").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
 type ReviewCommentRow = typeof reviewComments.$inferSelect;
 
 export function liveDocumentComments(
-  pageOwner: string | typeof schema.documents.ownerEmail,
+  pageOwner?: string | typeof schema.documents.ownerEmail,
 ) {
   return and(
     eq(reviewComments.resourceType, DOCUMENT_COMMENTS_REVIEW_RESOURCE),
     isNull(reviewComments.deletedAt),
     ne(reviewComments.status, "deleted"),
-    notExists(
-      getDb()
-        .select({ found: sql`1` })
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, reviewComments.id),
-            ne(schema.documentComments.ownerEmail, pageOwner),
-          ),
+    pageOwner === undefined
+      ? undefined
+      : notExists(
+          getDb()
+            .select({ found: sql`1` })
+            .from(schema.documentComments)
+            .where(
+              and(
+                eq(schema.documentComments.id, reviewComments.id),
+                ne(schema.documentComments.ownerEmail, pageOwner),
+              ),
+            ),
         ),
-    ),
   );
 }
 
@@ -101,6 +110,7 @@ export interface DocumentComment extends DocumentCommentTarget {
   createdAt: string;
   updatedAt: string;
   notionCommentId: string | null;
+  notionDiscussionId: string | null;
 }
 
 function storedObject(json: string | null): Record<string, unknown> {
@@ -144,6 +154,15 @@ export function documentCommentFieldName(
   return textOrNull(storedObject(row.metadataJson).fieldName);
 }
 
+export function documentCommentAttachments(
+  row: Pick<ReviewCommentRow, "metadataJson">,
+): CommentImage[] {
+  const { attachments } = storedObject(row.metadataJson);
+  return attachments === undefined
+    ? []
+    : readStoredCommentImages(JSON.stringify(attachments));
+}
+
 function storedMentions(
   row: ReviewCommentRow,
   metadata: Record<string, unknown>,
@@ -179,10 +198,7 @@ export function documentCommentFromReview(
     fieldId: row.surfaceId,
     fieldName: textOrNull(metadata.fieldName),
     mentions: storedMentions(row, metadata),
-    attachments:
-      metadata.attachments === undefined
-        ? []
-        : readStoredCommentImages(JSON.stringify(metadata.attachments)),
+    attachments: documentCommentAttachments(row),
     authorEmail: row.authorEmail ?? "",
     authorName: row.authorName,
     submissionSource: textOrNull(metadata.submissionSource),
@@ -196,6 +212,7 @@ export function documentCommentFromReview(
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     notionCommentId: textOrNull(metadata.notionCommentId),
+    notionDiscussionId: textOrNull(metadata.notionDiscussionId),
   };
 }
 
