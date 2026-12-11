@@ -365,6 +365,13 @@ export function useEditorGenerationAndAccess({
     if (generationOutputReadyRef.current === null) return;
     clearGenerationCompleteTimer();
     clearAutoRetryTimer();
+    if (pendingQuestionsVisibleRef.current) {
+      setHasPendingGeneration(false);
+      setRetryablePrompt(null);
+      setGenerationIssue(null);
+      staleToastShownRef.current = false;
+      return;
+    }
     settleIfOutputSaved(() => {
       rememberPendingGenerationForRetry();
       clearPendingGeneration(id);
@@ -383,6 +390,7 @@ export function useEditorGenerationAndAccess({
     clearGenerationCompleteTimer,
     id,
     rememberPendingGenerationForRetry,
+    setRetryablePrompt,
     settleIfOutputSaved,
     t,
   ]);
@@ -499,6 +507,13 @@ export function useEditorGenerationAndAccess({
       if (generationOutputReadyRef.current === null) return;
       clearGenerationCompleteTimer();
       clearAutoRetryTimer();
+      if (pendingQuestionsVisibleRef.current) {
+        setHasPendingGeneration(false);
+        setRetryablePrompt(null);
+        setGenerationIssue(null);
+        staleToastShownRef.current = false;
+        return;
+      }
       const reportFailure = () => {
         if (failure?.setupRequired) {
           clearPendingGeneration(id);
@@ -528,6 +543,7 @@ export function useEditorGenerationAndAccess({
       clearGenerationCompleteTimer,
       id,
       rememberPendingGenerationForRetry,
+      setRetryablePrompt,
       settleIfOutputSaved,
       t,
     ],
@@ -1823,8 +1839,9 @@ export function useEditorGenerationAndAccess({
       promptState: NonNullable<typeof retryablePrompt>,
       attempt: number,
       mode: "manual" | "auto",
-    ) =>
-      runStartRetryGeneration(
+    ) => {
+      if (pendingQuestionsVisibleRef.current) return;
+      return runStartRetryGeneration(
         {
           agentSubmit,
           canEditDesign,
@@ -1853,7 +1870,8 @@ export function useEditorGenerationAndAccess({
         promptState,
         attempt,
         mode,
-      ),
+      );
+    },
     [
       agentSubmit,
       canEditDesign,

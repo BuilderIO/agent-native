@@ -1,3 +1,4 @@
+import { isElectron } from "@agent-native/core/client/auth/auth-page-helpers";
 import {
   usePresence,
   useFollowUser,
@@ -41,6 +42,7 @@ import {
 import type { RuntimeLayerSnapshot } from "../command-types";
 import { ContentUndoManager } from "../content-undo-manager";
 import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
+import { shouldAutoOpenGenerationAgentPanel } from "../editor-chrome";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
   isStandaloneHttpUrl,
@@ -819,7 +821,13 @@ export function useEditorLiveEditsAndPresence({
     stopFollowing();
   }, [stopFollowing]);
   useEffect(() => {
-    if (!initialGenerationChromeLimited) return;
+    if (
+      !shouldAutoOpenGenerationAgentPanel({
+        initialGenerationChromeLimited,
+        hostOwnsChat: isElectron(),
+      })
+    )
+      return;
     setActiveLeftPanel("agent");
   }, [initialGenerationChromeLimited]);
   const durableLockedLayerCount = useMemo(

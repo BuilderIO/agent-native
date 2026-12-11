@@ -51,6 +51,12 @@ const mocks = vi.hoisted(() => ({
     info: vi.fn(),
     message: vi.fn(),
   },
+  questionFlow: {
+    questions: null as null | Array<{ id: string; question: string }>,
+    handleSubmit: () => {},
+    handleSkip: () => {},
+    retryProviderStatus: () => {},
+  },
 }));
 
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
@@ -94,6 +100,9 @@ vi.mock("@agent-native/core/client/hooks", () => {
     },
     actionErrorMessage: () => undefined,
     callAction: async (name: string, params: { fileId?: string }) => {
+      if (name === "get-design-generation-output") {
+        return { status: "no_output" };
+      }
       if (name === "get-design" && params.fileId) {
         mocks.reads.push(params.fileId);
         if (mocks.failIds.has(params.fileId))
@@ -137,15 +146,9 @@ vi.mock("@/hooks/use-agent-generating", () => {
   return { useAgentGenerating: () => generation };
 });
 
-vi.mock("@/hooks/use-question-flow", () => {
-  const questionFlow = {
-    questions: null,
-    handleSubmit: () => {},
-    handleSkip: () => {},
-    retryProviderStatus: () => {},
-  };
-  return { useQuestionFlow: () => questionFlow };
-});
+vi.mock("@/hooks/use-question-flow", () => ({
+  useQuestionFlow: () => mocks.questionFlow,
+}));
 
 vi.mock("@/lib/design-funnel-tracking", () => ({
   useDesignReadyViewTracking: () => {},
@@ -442,10 +445,41 @@ describe("automatic canonical source persistence", () => {
     for (const fn of Object.values(mocks.toast)) fn.mockClear();
     mocks.reads.length = 0;
     mocks.failIds.clear();
+    mocks.questionFlow.questions = null;
   });
 
   afterEach(async () => {
     while (unmounts.length) await required(unmounts.pop())();
+  });
+
+  it("does not report or retry a stale generation while intake questions are visible", async () => {
+    mocks.questionFlow.questions = [
+      { id: "form_factor", question: "What should this be designed for?" },
+    ];
+    window.sessionStorage.setItem(
+      "design.pending-generation.design-1",
+      JSON.stringify({
+        prompt: "Create two event templates",
+        runTabId: "run-tab",
+        currentRunId: "run-1",
+        currentTurnId: "turn-1",
+        createdAt: Date.now(),
+      }),
+    );
+    const { access } = await mountAccess(VISUAL_EDIT_SIGNED_IN, designData({}));
+    access().generationOutputReadyRef.current = false;
+
+    await act(async () => {
+      access().markGenerationStale();
+      await Promise.resolve();
+    });
+
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(
+      window.sessionStorage.getItem("design.pending-generation.design-1"),
+    ).not.toBeNull();
+    expect(mocks.toast.error).not.toHaveBeenCalled();
   });
 
   it("keeps a failed source out of editable files instead of publishing an empty body", async () => {
