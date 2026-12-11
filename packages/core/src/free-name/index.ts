@@ -15,10 +15,15 @@ export interface NameTakenDetails {
   suggestion: string;
 }
 
+// A file extension: letters and digits, with at least one letter.
+const EXTENSION = /^\.[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*$/;
+
 function splitExtension(name: string): { stem: string; extension: string } {
   const dot = name.lastIndexOf(".");
-  // A leading dot (".env") is part of the name, not an extension.
-  return dot > 0
+  // A leading dot (".env") is part of the name, not an extension. So is a dot
+  // that only ends a word or a number in a title ("Sales vs. Target",
+  // "Revenue v2.5") or sits in a folder name ("v1.2/notes").
+  return dot > 0 && EXTENSION.test(name.slice(dot))
     ? { stem: name.slice(0, dot), extension: name.slice(dot) }
     : { stem: name, extension: "" };
 }

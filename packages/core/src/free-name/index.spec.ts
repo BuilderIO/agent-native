@@ -45,6 +45,22 @@ describe("nextFreeName", () => {
     );
   });
 
+  it("numbers the end of a name whose last dot starts no extension", () => {
+    expect(
+      nextFreeName("Sales vs. Target", new Set(["Sales vs. Target"])),
+    ).toBe("Sales vs. Target-2");
+    expect(nextFreeName("Revenue v2.5", new Set(["Revenue v2.5"]))).toBe(
+      "Revenue v2.5-2",
+    );
+    expect(nextFreeName("Q4 report.", new Set(["Q4 report."]))).toBe(
+      "Q4 report.-2",
+    );
+    expect(nextFreeName("v1.2/notes", new Set(["v1.2/notes"]))).toBe(
+      "v1.2/notes-2",
+    );
+    expect(nextFreeName("clip.mp4", new Set(["clip.mp4"]))).toBe("clip-2.mp4");
+  });
+
   it("asks a function when the taken names aren't a set", () => {
     const asked: string[] = [];
     const name = nextFreeName("x.css", (candidate) => {
@@ -89,6 +105,11 @@ describe("isFreeNameFor", () => {
     ]) {
       expect(isFreeNameFor(name, "home.html"), name).toBe(false);
     }
+  });
+
+  it("matches the names picked for a title with a dot", () => {
+    expect(isFreeNameFor("Sales vs. Target-2", "Sales vs. Target")).toBe(true);
+    expect(isFreeNameFor("Sales vs-2. Target", "Sales vs. Target")).toBe(false);
   });
 
   it("reads the separator the names were picked with", () => {
