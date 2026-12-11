@@ -4,6 +4,7 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 
 import { applyBacktrack } from "./backtrack";
+import { isMediaConstraintFailure } from "./media-capture-constraints";
 import {
   configureVocabularyClient,
   currentVocabulary,
@@ -16,6 +17,7 @@ import {
   onFinalTranscript,
   onPartialTranscript,
   onSpeechError,
+  isUnavailableSelectedMicrophoneError,
 } from "./transcription-engine";
 import {
   createVoiceDictationLifecycle,
@@ -1280,10 +1282,67 @@ export function installDesktopVoiceDictation(
       : { audio: true, video: false };
   };
 
-  const nativeSpeechArgs = (runId: number) => ({
+  const hasSelectedMic = (): boolean =>
+    Boolean(concreteMediaDeviceId(micDeviceId));
+
+  const withSelectedMicFallback = async <T>(
+    label: string,
+    isLive: () => boolean,
+    start: (useSelectedMic: boolean) => Promise<T>,
+    prepareRetry?: () => Promise<unknown>,
+  ): Promise<T> => {
+    try {
+      return await start(true);
+    } catch (err) {
+      if (
+        !hasSelectedMic() ||
+        !isUnavailableSelectedMicrophoneError(err) ||
+        !isLive()
+      ) {
+        throw err;
+      }
+      console.warn(
+        `[voice-dictation] ${label}: selected microphone is unavailable; retrying with the macOS default input:`,
+        err,
+      );
+      await prepareRetry?.();
+      if (!isLive()) throw err;
+      return start(false);
+    }
+  };
+
+  const getUserMediaWithFallback = async (
+    runId: number,
+  ): Promise<MediaStream> => {
+    const isLive = () => !disposed && lifecycle.isActive(runId);
+    try {
+      return await navigator.mediaDevices.getUserMedia(
+        await preferredMicConstraints(),
+      );
+    } catch (err) {
+      if (!hasSelectedMic() || !isMediaConstraintFailure(err) || !isLive()) {
+        throw err;
+      }
+      console.warn(
+        "[voice-dictation] getUserMedia: selected microphone is unavailable; retrying with the default input:",
+        err,
+      );
+      const builtInId = await pickBuiltInMicId();
+      if (!isLive()) throw err;
+      return navigator.mediaDevices.getUserMedia(
+        builtInId
+          ? { audio: { deviceId: { exact: builtInId } }, video: false }
+          : { audio: true, video: false },
+      );
+    }
+  };
+
+  const nativeSpeechArgs = (runId: number, useSelectedMic = true) => ({
     locale: navigator.language || "en-US",
-    micDeviceId: concreteMediaDeviceId(micDeviceId) || null,
-    micDeviceLabel: micDeviceLabel || null,
+    micDeviceId: useSelectedMic
+      ? concreteMediaDeviceId(micDeviceId) || null
+      : null,
+    micDeviceLabel: useSelectedMic ? micDeviceLabel || null : null,
     owner: "dictation",
     runId,
   });
@@ -1350,9 +1409,7 @@ export function installDesktopVoiceDictation(
         abortPendingStart(runId);
         return;
       }
-      stream = await navigator.mediaDevices.getUserMedia(
-        await preferredMicConstraints(),
-      );
+      stream = await getUserMediaWithFallback(runId);
       if (disposed || stopRequestedBeforeReady || !lifecycle.isActive(runId)) {
         stream.getTracks().forEach((track) => track.stop());
         abortPendingStart(runId);
@@ -1470,7 +1527,7 @@ export function installDesktopVoiceDictation(
       stream?.getTracks().forEach((track) => track.stop());
       releaseStart(runId);
       if (session?.runId === runId) session = null;
-      if (!lifecycle.isActive(runId)) return;
+      if (disposed || !lifecycle.isActive(runId)) return;
       setHandsFreeActive(false);
       failRun(runId, microphoneFailure(err));
     }
@@ -1529,7 +1586,19 @@ export function installDesktopVoiceDictation(
           cleanup(next);
           return;
         }
-        await invoke("native_speech_start", nativeSpeechArgs(runId));
+        await withSelectedMicFallback(
+          "native speech",
+          () => isRunActive(next),
+          (useSelectedMic) =>
+            invoke(
+              "native_speech_start",
+              nativeSpeechArgs(runId, useSelectedMic),
+            ),
+          () =>
+            invoke("native_speech_set_vocabulary", {
+              strings: contextualStrings,
+            }).catch(() => {}),
+        );
         if (!isRunActive(next)) {
           await invoke("native_speech_cancel", {
             owner: "dictation",
@@ -1600,16 +1669,23 @@ export function installDesktopVoiceDictation(
     );
     try {
       try {
-        await invoke("audio_transcription_start", {
-          meetingId: null,
-          locale: navigator.language || "en-US",
-          micDeviceId: concreteMediaDeviceId(micDeviceId) || null,
-          micDeviceLabel: micDeviceLabel || null,
-          captureSystem: false,
-          owner: "dictation",
-          runId,
-          engine,
-        });
+        await withSelectedMicFallback(
+          `${engine} capture`,
+          () => !disposed && lifecycle.isActive(runId),
+          (useSelectedMic) =>
+            invoke("audio_transcription_start", {
+              meetingId: null,
+              locale: navigator.language || "en-US",
+              micDeviceId: useSelectedMic
+                ? concreteMediaDeviceId(micDeviceId) || null
+                : null,
+              micDeviceLabel: useSelectedMic ? micDeviceLabel || null : null,
+              captureSystem: false,
+              owner: "dictation",
+              runId,
+              engine,
+            }),
+        );
       } catch (err) {
         // Parakeet can't take this dictation (downloading, loading, busy or
         // failed); Apple Speech covers it while Parakeet recovers.
