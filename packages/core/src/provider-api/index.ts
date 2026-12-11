@@ -2927,6 +2927,11 @@ export async function resolveProviderApiBearerToken(
       `Provider API ${args.provider} does not use a bearer token.`,
     );
   }
+  if (config.requiresConnectionId && !args.connectionId?.trim()) {
+    throw new Error(
+      `${config.label} Provider API requests require a workspace connectionId.`,
+    );
+  }
   const ctx = requireRuntimeCredentialContext(
     options,
     config.credentialKeys[0] ?? config.id,

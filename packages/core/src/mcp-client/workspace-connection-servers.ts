@@ -10,7 +10,7 @@ import { dbtCloudHosts } from "../provider-api/dbt-cloud.js";
 import type { ProviderApiId } from "../provider-api/index.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { normalizeMcpUrl } from "../shared/mcp-provider-hosts.js";
-import type { SerializedWorkspaceConnection } from "../workspace-connections/store.js";
+import type { WorkspaceConnectionForApp } from "../workspace-connections/store.js";
 import type { McpHttpServerConfig, McpServerConfig } from "./config.js";
 import type { McpPrincipal } from "./principal.js";
 import { mergedConfigKey } from "./remote-store.js";
@@ -30,17 +30,12 @@ interface WorkspaceConnectionMcpProvider {
   provider: ProviderApiId;
   token: "oauth" | "bearer";
   /** Whether the connection's owner may act through it for this caller. */
-  qualifies: (
-    connection: SerializedWorkspaceConnection,
-    caller: string,
-  ) => boolean;
+  qualifies: (connection: WorkspaceConnectionForApp, caller: string) => boolean;
   /** The endpoint this connection authorizes, or null when it names none. */
-  url: (connection: SerializedWorkspaceConnection) => string | null;
-  /** Set when the endpoint does not depend on the connection, so a failed connection read can still be reported on it. */
+  url: (connection: WorkspaceConnectionForApp) => string | null;
+  /** Set when the endpoint does not depend on the connection, so a server the user added there skips the connection read. */
   fixedUrl?: string;
-  headers?: (
-    connection: SerializedWorkspaceConnection,
-  ) => Record<string, string>;
+  headers?: (connection: WorkspaceConnectionForApp) => Record<string, string>;
   description: string;
   /** Names the qualifying connections in the ambiguity error. */
   connectionNoun: string;
@@ -52,10 +47,25 @@ interface WorkspaceConnectionMcpProvider {
 export const DBT_MCP_DISABLED_TOOLSETS = "semantic_layer,admin_api,sql";
 const DBT_ENVIRONMENT_CONFIG_KEY = "semanticLayerEnvironmentId";
 const DBT_BASE_URL_CONFIG_KEY = "semanticLayerBaseUrl";
+const DBT_TOKEN_KEY = "DBT_SEMANTIC_LAYER_TOKEN";
+// Carries the error of a connection that could not be read, whose endpoint is unknown.
+const UNREADABLE_CONNECTION_URL = "https://invalid.invalid";
 
-function dbtEnvironmentId(connection: SerializedWorkspaceConnection): string {
+function dbtEnvironmentId(connection: WorkspaceConnectionForApp): string {
   const value = connection.config[DBT_ENVIRONMENT_CONFIG_KEY];
   return typeof value === "string" ? value.trim() : "";
+}
+
+// Matches Analytics' dbt readiness: a digits-only environment ID, and the token
+// referenced by the connection or by this app's grant of it.
+function dbtConnectionReady(connection: WorkspaceConnectionForApp): boolean {
+  return (
+    /^\d+$/.test(dbtEnvironmentId(connection)) &&
+    [
+      ...connection.credentialRefs,
+      ...(connection.explicitGrant?.credentialRefs ?? []),
+    ].some((ref) => ref.key.trim().toUpperCase() === DBT_TOKEN_KEY)
+  );
 }
 
 const WORKSPACE_CONNECTION_MCP_PROVIDERS: readonly WorkspaceConnectionMcpProvider[] =
@@ -79,7 +89,7 @@ const WORKSPACE_CONNECTION_MCP_PROVIDERS: readonly WorkspaceConnectionMcpProvide
       token: "bearer",
       // The organization's read-only service token is shared by design, and
       // the write toolsets are disabled below.
-      qualifies: (connection) => dbtEnvironmentId(connection) !== "",
+      qualifies: dbtConnectionReady,
       url: (connection) =>
         dbtCloudHosts(connection.config[DBT_BASE_URL_CONFIG_KEY])?.mcpUrl ??
         null,
@@ -138,7 +148,7 @@ export async function addWorkspaceConnectionMcpServers(
         principal.userEmail,
       );
     if (entry.fixedUrl && alreadyConfigured(entry.fixedUrl)) continue;
-    let connections: SerializedWorkspaceConnection[];
+    let connections: WorkspaceConnectionForApp[];
     try {
       connections = (
         await runWithRequestContext(
@@ -155,15 +165,9 @@ export async function addWorkspaceConnectionMcpServers(
       );
     } catch (error) {
       // Keep other MCP servers working, but report this one as unreadable
-      // rather than as an absent connection. An endpoint read from the
-      // connection is unknown here, so that failure can only be logged.
-      const url = entry.fixedUrl;
-      if (!url) {
-        console.error(
-          `[mcp] The ${provider} workspace connection could not be read, so its MCP server was not added`,
-          error,
-        );
-      } else if (!alreadyConfigured(url)) {
+      // rather than as an absent connection.
+      const url = entry.fixedUrl ?? UNREADABLE_CONNECTION_URL;
+      if (!alreadyConfigured(url)) {
         servers[keyFor(url)] = {
           type: "http",
           url,

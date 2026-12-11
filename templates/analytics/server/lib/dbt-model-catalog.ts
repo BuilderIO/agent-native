@@ -14,6 +14,8 @@ import { executeProviderApiRequest } from "./provider-api.js";
 import { ANALYTICS_APP_ID } from "./provider-credentials.js";
 
 const CATALOG_TTL_MS = 10 * 60_000;
+// A failed read is remembered briefly so an outage does not refetch on every search.
+const FAILED_CATALOG_TTL_MS = 60_000;
 const CATALOG_FETCH_TIMEOUT_MS = 30_000;
 const CATALOG_PAGE_TIMEOUT_MS = 10_000;
 const PAGE_SIZE = 100;
@@ -21,7 +23,7 @@ const MAX_CATALOG_PAGES = 40;
 const MAX_CACHED_CATALOGS = 32;
 const MAX_DESCRIPTION_CHARS = 600;
 const MAX_COLUMN_DESCRIPTION_CHARS = 200;
-const MAX_COLUMNS_PER_MODEL = 400;
+const MAX_COLUMNS_PER_MODEL = 1_000;
 const MAX_MATCHES = 6;
 const MAX_MATCHED_COLUMNS = 8;
 
@@ -62,6 +64,8 @@ export interface DbtModel {
   description?: string;
   relation?: string;
   columns: DbtModelColumn[];
+  /** Set when columns past MAX_COLUMNS_PER_MODEL were dropped. */
+  columnsTruncated?: true;
 }
 
 type FetchedCatalog =
@@ -107,16 +111,16 @@ function parseModel(value: unknown): DbtModel | null {
   const uniqueId = text(node.uniqueId);
   const name = text(node.name);
   if (!uniqueId || !name) return null;
-  const relation = [node.database, node.schema, node.alias || node.name]
-    .map((part) => text(part))
-    .filter(Boolean)
-    .join(".");
+  // Only a fully qualified name is a table the agent can query.
+  const parts = [node.database, node.schema, node.alias || node.name].map(
+    (part) => text(part),
+  );
+  const relation = parts.every(Boolean) ? parts.join(".") : "";
   const description = text(node.description, MAX_DESCRIPTION_CHARS);
-  const columns = (
-    Array.isArray(record(node.catalog).columns)
-      ? (record(node.catalog).columns as unknown[])
-      : []
-  )
+  const rawColumns = Array.isArray(record(node.catalog).columns)
+    ? (record(node.catalog).columns as unknown[])
+    : [];
+  const columns = rawColumns
     .slice(0, MAX_COLUMNS_PER_MODEL)
     .flatMap((column): DbtModelColumn[] => {
       const item = record(column);
@@ -141,6 +145,9 @@ function parseModel(value: unknown): DbtModel | null {
     ...(description ? { description } : {}),
     ...(relation ? { relation } : {}),
     columns,
+    ...(rawColumns.length > MAX_COLUMNS_PER_MODEL
+      ? { columnsTruncated: true as const }
+      : {}),
   };
 }
 
@@ -255,17 +262,19 @@ function connectionCatalog(
   const started = fetchModelCatalog(connectionId, discoveryUrl, environmentId)
     .then((catalog) => {
       if (pendingCatalogs.get(key) !== started) return catalog;
-      if (catalog.status !== "failed") {
-        catalogCache.delete(key);
-        if (catalogCache.size >= MAX_CACHED_CATALOGS) {
-          const oldest = catalogCache.keys().next().value;
-          if (oldest !== undefined) catalogCache.delete(oldest);
-        }
-        catalogCache.set(key, {
-          expiresAt: Date.now() + CATALOG_TTL_MS,
-          catalog,
-        });
+      catalogCache.delete(key);
+      if (catalogCache.size >= MAX_CACHED_CATALOGS) {
+        const oldest = catalogCache.keys().next().value;
+        if (oldest !== undefined) catalogCache.delete(oldest);
       }
+      catalogCache.set(key, {
+        expiresAt:
+          Date.now() +
+          (catalog.status === "failed"
+            ? FAILED_CATALOG_TTL_MS
+            : CATALOG_TTL_MS),
+        catalog,
+      });
       return catalog;
     })
     .finally(() => {
@@ -293,6 +302,7 @@ async function lookupDbtModelCatalog(
       };
     }
     const catalogs: Promise<DbtConnectionModelCatalog>[] = [];
+    const skipped: DbtConnectionModelCatalog[] = [];
     for (const connection of connections) {
       const readiness = rowReadiness(connection, tokenConfigured);
       const summary = { id: connection.id, label: connection.label };
@@ -319,20 +329,25 @@ async function lookupDbtModelCatalog(
             environmentId,
           ).then((catalog) => ({ ...catalog, connection: summary })),
         );
-      } else if (!NOT_CONFIGURED.has(readiness)) {
-        catalogs.push(
-          Promise.resolve({
-            status: "failed",
-            message:
-              dbtConnectionReadinessReason(readiness) ??
-              "The dbt connection is not ready.",
-            connection: summary,
-          }),
-        );
+      } else {
+        const unread: DbtConnectionModelCatalog = {
+          status: "failed",
+          message:
+            dbtConnectionReadinessReason(readiness) ??
+            "The dbt connection is not ready.",
+          connection: summary,
+        };
+        if (NOT_CONFIGURED.has(readiness)) skipped.push(unread);
+        else catalogs.push(Promise.resolve(unread));
       }
     }
     if (catalogs.length === 0) return { status: "not-configured" };
-    return { status: "loaded", catalogs: await Promise.all(catalogs) };
+    // Unconfigured rows beside a read one were not searched, so they count
+    // against coverage instead of disappearing.
+    return {
+      status: "loaded",
+      catalogs: [...(await Promise.all(catalogs)), ...skipped],
+    };
   } catch (error) {
     console.warn("[analytics] dbt model catalog lookup failed", {
       errorName: error instanceof Error ? error.name : "UnknownError",
@@ -396,8 +411,9 @@ export interface DbtModelMatch {
   description?: string;
   relation?: string;
   columnCount: number;
+  columnsTruncated?: true;
   matchedColumns: DbtModelColumn[];
-  connections: DbtCatalogConnection[];
+  connection: DbtCatalogConnection;
 }
 
 export interface DbtModelSearch {
@@ -452,20 +468,17 @@ export function searchDbtModels(
       break;
   }
   const terms = searchTerms(question);
-  const byId = new Map<
-    string,
-    { model: DbtModel; connections: DbtCatalogConnection[] }
-  >();
-  for (const catalog of lookup.catalogs) {
-    if (catalog.status === "failed") continue;
-    for (const model of catalog.models) {
-      const existing = byId.get(model.uniqueId);
-      if (existing) existing.connections.push(catalog.connection);
-      else
-        byId.set(model.uniqueId, { model, connections: [catalog.connection] });
-    }
-  }
-  const scored = [...byId.values()].flatMap(({ model, connections }) => {
+  // Environments can deploy the same model with different schemas or columns,
+  // so each connection's copy stays its own result.
+  const models = lookup.catalogs.flatMap((catalog) =>
+    catalog.status === "failed"
+      ? []
+      : catalog.models.map((model) => ({
+          model,
+          connection: catalog.connection,
+        })),
+  );
+  const scored = models.flatMap(({ model, connection }) => {
     const matchedColumns = model.columns.filter(
       (column) => hits(`${column.name} ${column.description ?? ""}`, terms) > 0,
     );
@@ -475,16 +488,16 @@ export function searchDbtModels(
       hits(model.description, terms) * 2 +
       Math.min(matchedColumns.length, 4);
     if (score === 0) return [];
-    return [{ model, connections, matchedColumns, score }];
+    return [{ model, connection, matchedColumns, score }];
   });
   scored.sort(
     (left, right) =>
       right.score - left.score ||
       left.model.name.localeCompare(right.model.name),
   );
-  const failedOrTruncated = lookup.catalogs.some(
-    (catalog) => catalog.status !== "ready",
-  );
+  const failedOrTruncated =
+    lookup.catalogs.some((catalog) => catalog.status !== "ready") ||
+    models.some(({ model }) => model.columnsTruncated);
   const allFailed = lookup.catalogs.every(
     (catalog) => catalog.status === "failed",
   );
@@ -494,17 +507,18 @@ export function searchDbtModels(
       : failedOrTruncated
         ? "partial"
         : "available",
-    modelCount: byId.size,
+    modelCount: models.length,
     matches: scored
       .slice(0, MAX_MATCHES)
-      .map(({ model, connections, matchedColumns }) => ({
+      .map(({ model, connection, matchedColumns }) => ({
         uniqueId: model.uniqueId,
         name: model.name,
         ...(model.description ? { description: model.description } : {}),
         ...(model.relation ? { relation: model.relation } : {}),
         columnCount: model.columns.length,
+        ...(model.columnsTruncated ? { columnsTruncated: true as const } : {}),
         matchedColumns: matchedColumns.slice(0, MAX_MATCHED_COLUMNS),
-        connections,
+        connection,
       })),
     connections: lookup.catalogs.map((catalog) => ({
       ...catalog.connection,

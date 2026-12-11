@@ -199,12 +199,17 @@ describe("dbt Cloud MCP", () => {
         "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
       semanticLayerEnvironmentId: "166567",
     },
+    credentialRefs: Array<{ key: string }> = [
+      { key: "DBT_SEMANTIC_LAYER_TOKEN" },
+    ],
   ) => ({
     id,
     provider: "dbt",
     status: "connected",
     ownerEmail: "admin@example.com",
     config,
+    credentialRefs,
+    explicitGrant: null,
   });
   const dbtKey = mergedConfigKey(
     "user",
@@ -241,6 +246,46 @@ describe("dbt Cloud MCP", () => {
       },
     });
     expect(JSON.stringify(server)).not.toMatch(/authorization/i);
+  });
+
+  it("adds nothing for a connection Settings would not call ready", async () => {
+    for (const connection of [
+      dbtConnection("no-token", undefined, []),
+      dbtConnection("bad-environment", {
+        semanticLayerBaseUrl:
+          "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
+        semanticLayerEnvironmentId: "prod",
+      }),
+    ]) {
+      resolveWorkspaceConnectionsForApp.mockImplementation(
+        async ({ provider }: { provider: string }) =>
+          provider === "dbt" ? [connection] : [],
+      );
+      const servers: Record<string, McpServerConfig> = {};
+
+      await addWorkspaceConnectionMcpServers(servers, alice);
+
+      expect(servers).toEqual({});
+    }
+  });
+
+  it("reports an unreadable dbt connection instead of leaving it out", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) => {
+        if (provider === "dbt") throw new Error("db down");
+        return [];
+      },
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = Object.values(servers).at(0);
+    expect(Object.keys(servers)).toHaveLength(1);
+    expect(server).not.toHaveProperty("workspaceConnection");
+    expect(
+      server?.type === "http" ? server.configurationError?.message : undefined,
+    ).toBe("The dbt workspace connection could not be read.");
   });
 
   it("adds nothing when the Semantic Layer URL names no dbt account host", async () => {

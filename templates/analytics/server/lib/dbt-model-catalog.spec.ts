@@ -143,7 +143,7 @@ describe("loadDbtModelCatalog", () => {
             {
               uniqueId: "model.shop.dim_users",
               name: "dim_users",
-              relation: "dim_users",
+              // oracle-change: a model without database and schema is not a queryable table, so it has no relation.
               columns: [],
             },
           ],
@@ -228,6 +228,91 @@ describe("loadDbtModelCatalog", () => {
     ]);
     expect(search.matches[1]?.matchedColumns).toEqual([
       { name: "first_order_at" },
+    ]);
+  });
+
+  it("counts an unconfigured connection beside a read one against coverage", async () => {
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValueOnce([
+      connection(),
+      connection({
+        id: "conn-staging",
+        label: "Staging dbt",
+        credentialRefs: [],
+      }),
+    ]);
+    mocks.executeProviderApiRequest.mockResolvedValueOnce(
+      modelPage(
+        [{ uniqueId: "model.shop.fct_orders", name: "fct_orders" }],
+        null,
+      ),
+    );
+
+    const search = searchDbtModels(
+      await loadDbtModelCatalog({ orgId: "org-1" }),
+      "orders",
+    );
+
+    expect(search.status).toBe("partial");
+    expect(search.connections).toEqual([
+      { id: "conn-prod", label: "Prod dbt", status: "ready" },
+      expect.objectContaining({ id: "conn-staging", status: "failed" }),
+    ]);
+  });
+
+  it("remembers a failed read briefly instead of refetching on every search", async () => {
+    mocks.executeProviderApiRequest.mockResolvedValue({
+      response: { ok: false, status: 503, json: {} },
+    });
+
+    await loadDbtModelCatalog({ orgId: "org-1" });
+    const again = await loadDbtModelCatalog({ orgId: "org-1" });
+
+    expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(1);
+    expect(again).toMatchObject({ catalogs: [{ status: "failed" }] });
+  });
+
+  it("keeps each environment's copy of a model as its own result, and flags dropped columns", () => {
+    const fctOrders = (relation: string) => ({
+      uniqueId: "model.shop.fct_orders",
+      name: "fct_orders",
+      relation,
+      columns: [],
+    });
+    const search = searchDbtModels(
+      {
+        status: "loaded",
+        catalogs: [
+          {
+            status: "ready",
+            connection: { id: "conn-prod", label: "Prod dbt" },
+            models: [fctOrders("prod.marts.fct_orders")],
+          },
+          {
+            status: "ready",
+            connection: { id: "conn-staging", label: "Staging dbt" },
+            models: [
+              {
+                ...fctOrders("staging.marts.fct_orders"),
+                columnsTruncated: true,
+              },
+            ],
+          },
+        ],
+      },
+      "orders",
+    );
+
+    expect(search.status).toBe("partial");
+    expect(search.matches).toEqual([
+      expect.objectContaining({
+        relation: "prod.marts.fct_orders",
+        connection: { id: "conn-prod", label: "Prod dbt" },
+      }),
+      expect.objectContaining({
+        relation: "staging.marts.fct_orders",
+        connection: { id: "conn-staging", label: "Staging dbt" },
+        columnsTruncated: true,
+      }),
     ]);
   });
 });
