@@ -414,7 +414,6 @@ import {
   buildRecentUserRequestContext,
   buildJevRequestContext,
   buildWorkspaceAppRequestContext,
-  preloadJevTools,
 } from "./jev-tool-prefetch.js";
 import {
   type AgentLoopSettings,
@@ -17887,7 +17886,7 @@ export function createProductionAgentHandler(
           options.initialToolNames,
         )
       : availableRequestTools;
-    const curatedRequestTools =
+    const requestTools =
       requestMode === "plan"
         ? preloadPlanModeEngineTools({
             request: requestMessage,
@@ -17905,41 +17904,26 @@ export function createProductionAgentHandler(
     const effectiveDispatchToBackground = backgroundDispatchAttempted
       ? false
       : dispatchToBackground;
-    const [requestTools, jevPreload] = await Promise.all([
-      preloadJevTools({
-        request: jevRequestContext,
-        skip: Boolean(internalContinuation || effectiveDispatchToBackground),
-        deadlineAt: contextPrefetchDeadlineAt,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        registry: requestActions,
-        initialTools: curatedRequestTools,
-        availableTools: availableRequestTools,
-        readOnlyOnly: requestMode === "plan",
-      }),
-      preloadJevContextWithStatus({
-        request: jevRequestContext,
-        appRequest: workspaceAppRequest,
-        appId: options.appId,
-        selfAppId: options.appId,
-        workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
-        owner: ownerEmail ?? undefined,
-        orgId: getRequestOrgId() ?? null,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        compact: options.jevContextCompact,
-        maxChars: jevContextMaxChars,
-        contextPrefetchDeadlineAt,
-        dispatchToBackground: effectiveDispatchToBackground,
-        internalContinuation: Boolean(internalContinuation),
-        candidates: jevPromptCandidates,
-        fallbackCandidateIds: jevFallbackCandidateIds,
-      }),
-    ]);
+    const jevPreload = await preloadJevContextWithStatus({
+      request: jevRequestContext,
+      appRequest: workspaceAppRequest,
+      appId: options.appId,
+      selfAppId: options.appId,
+      workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
+      owner: ownerEmail ?? undefined,
+      orgId: getRequestOrgId() ?? null,
+      apiKey: jevContextCredentials.apiKey,
+      personalApiKey: jevContextCredentials.personalApiKey,
+      directApiKey: jevContextCredentials.directApiKey,
+      builderAuth: jevContextCredentials.builderAuth,
+      compact: options.jevContextCompact,
+      maxChars: jevContextMaxChars,
+      contextPrefetchDeadlineAt,
+      dispatchToBackground: effectiveDispatchToBackground,
+      internalContinuation: Boolean(internalContinuation),
+      candidates: jevPromptCandidates,
+      fallbackCandidateIds: jevFallbackCandidateIds,
+    });
     const jevContext = jevPreload.context;
     if (jevContext) systemPrompt = `${systemPrompt}\n\n${jevContext}`;
     if (jevPreload.relevantAppsContext) {

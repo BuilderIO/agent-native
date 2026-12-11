@@ -1669,20 +1669,20 @@ export async function preloadJevContextForPrompt(
 export async function preloadJevContextWithStatus(options: {
   request: string;
   appRequest?: string;
-  appId?: string;
-  selfAppId?: string;
+  appId?: string | undefined;
+  selfAppId?: string | undefined;
   workspaceAppsEnabled?: boolean;
   appDiscoveryOnly?: boolean;
-  owner?: string;
+  owner?: string | undefined;
   orgId?: string | null;
-  apiKey?: string;
-  personalApiKey?: string;
-  directApiKey?: string;
+  apiKey?: string | undefined;
+  personalApiKey?: string | undefined;
+  directApiKey?: string | undefined;
   builderAuth?: BuilderGatewayAuth | null;
   candidates?: readonly JevPromptContextCandidate[];
   fallbackCandidateIds?: readonly string[];
-  compact?: boolean;
-  maxChars?: number;
+  compact?: boolean | undefined;
+  maxChars?: number | undefined;
   contextPrefetchDeadlineAt?: number;
   dispatchToBackground?: boolean;
   internalContinuation?: boolean;
