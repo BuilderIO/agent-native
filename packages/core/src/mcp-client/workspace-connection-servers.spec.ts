@@ -206,6 +206,40 @@ describe("addWorkspaceConnectionMcpServers", () => {
 });
 
 describe("built-in dbt provider", () => {
+  const dbtConnection = (id: string, semanticLayerBaseUrl: string) => ({
+    id,
+    provider: "dbt",
+    status: "connected",
+    ownerEmail: "admin@example.com",
+    config: { semanticLayerBaseUrl, semanticLayerEnvironmentId: "166567" },
+    credentialRefs: [{ key: "DBT_SEMANTIC_LAYER_TOKEN" }],
+    explicitGrant: null,
+  });
+
+  it("reports two dbt connections as ambiguous even when the first names no endpoint", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) =>
+        provider === "dbt"
+          ? [
+              dbtConnection("dbt-a", "https://example.com/api/graphql"),
+              dbtConnection(
+                "dbt-b",
+                "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
+              ),
+            ]
+          : [],
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = Object.values(servers).at(0);
+    expect(Object.keys(servers)).toHaveLength(1);
+    expect(
+      server?.type === "http" ? server.configurationError?.message : undefined,
+    ).toMatch(/2 dbt connections/);
+  });
+
   it("adds the account's dbt MCP from the organization's dbt connection", async () => {
     resolveWorkspaceConnectionsForApp.mockImplementation(
       async ({ provider }: { provider: string }) =>
@@ -357,6 +391,31 @@ describe("a registered provider", () => {
     expect(
       server?.type === "http" ? server.configurationError?.message : undefined,
     ).toBe("The example workspace connection could not be read.");
+  });
+
+  it("reports every provider whose connections could not be read, not just the first", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) => {
+        if (provider === "example" || provider === "dbt") {
+          throw new Error("db down");
+        }
+        return [];
+      },
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    expect(
+      Object.values(servers)
+        .map((server) =>
+          server.type === "http" ? server.configurationError?.message : "",
+        )
+        .sort(),
+    ).toEqual([
+      "The dbt workspace connection could not be read.",
+      "The example workspace connection could not be read.",
+    ]);
   });
 
   it("adds nothing for a connection that does not qualify", async () => {

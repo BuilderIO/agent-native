@@ -50,7 +50,7 @@ export interface WorkspaceConnectionMcpProvider {
   connectionNoun: string;
 }
 
-// Carries the error of a connection that could not be read, whose endpoint is unknown.
+// Carries the error of a connection whose endpoint is unknown.
 const UNREADABLE_CONNECTION_URL = "https://invalid.invalid";
 
 const workspaceConnectionMcpProviders = new Map<
@@ -137,7 +137,9 @@ export async function addWorkspaceConnectionMcpServers(
       // Keep other MCP servers working, but report this one as unreadable
       // rather than as an absent connection.
       const url = entry.fixedUrl ?? UNREADABLE_CONNECTION_URL;
-      if (!alreadyConfigured(url)) {
+      // The placeholder is shared, so another provider's error there must not
+      // hide this one.
+      if (!entry.fixedUrl || !alreadyConfigured(url)) {
         servers[keyFor(url)] = {
           type: "http",
           url,
@@ -152,11 +154,12 @@ export async function addWorkspaceConnectionMcpServers(
     }
     const connection = connections.at(0);
     if (!connection) continue;
-    const url = entry.url(connection);
-    if (!url || alreadyConfigured(url)) continue;
     // The server has no account selector, so with two connections (e.g. a
-    // sandbox and a production account) any pick could act on the wrong one.
+    // sandbox and a production account) any pick could act on the wrong one,
+    // even when the first names no endpoint of its own.
     if (connections.length > 1) {
+      const url = entry.url(connection) ?? UNREADABLE_CONNECTION_URL;
+      if (url !== UNREADABLE_CONNECTION_URL && alreadyConfigured(url)) continue;
       servers[keyFor(url)] = {
         type: "http",
         url,
@@ -167,6 +170,8 @@ export async function addWorkspaceConnectionMcpServers(
       };
       continue;
     }
+    const url = entry.url(connection);
+    if (!url || alreadyConfigured(url)) continue;
     let credentialProblem: string | null;
     try {
       credentialProblem =
