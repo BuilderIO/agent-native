@@ -1,3 +1,4 @@
+import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from "jose";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -126,6 +127,94 @@ describe("resolveDeploymentSignInMethods", () => {
       clientSecret: "oai_secret_value",
       scopes: ["openid", "profile", "email"],
       pkce: true,
+    });
+  });
+
+  it("verifies ChatGPT OIDC ID tokens before returning user claims", async () => {
+    const { publicKey, privateKey } = await generateKeyPair("RS256");
+    const jwk = await exportJWK(publicKey);
+    jwk.kid = "test-kid";
+    jwk.alg = "RS256";
+    const jwks = createLocalJWKSet({ keys: [jwk] });
+
+    const config = buildChatGptOAuthProviderConfig(
+      { clientId: "oaiapp_verify" },
+      { jwks },
+    );
+
+    const validToken = await new SignJWT({
+      sub: "user_123",
+      email: "user@example.com",
+      email_verified: true,
+      name: "Test User",
+      picture: "https://example.com/avatar.png",
+    })
+      .setProtectedHeader({ alg: "RS256", kid: "test-kid" })
+      .setIssuer("https://auth.openai.com")
+      .setAudience("oaiapp_verify")
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(privateKey);
+
+    await expect(config.getUserInfo({ idToken: validToken })).resolves.toEqual({
+      id: "user_123",
+      email: "user@example.com",
+      emailVerified: true,
+      name: "Test User",
+      image: "https://example.com/avatar.png",
+    });
+
+    const wrongAudience = await new SignJWT({
+      sub: "user_123",
+      email: "user@example.com",
+      email_verified: true,
+    })
+      .setProtectedHeader({ alg: "RS256", kid: "test-kid" })
+      .setIssuer("https://auth.openai.com")
+      .setAudience("oaiapp_other")
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(privateKey);
+
+    await expect(
+      config.getUserInfo({ idToken: wrongAudience }),
+    ).resolves.toBeNull();
+    await expect(config.getUserInfo({})).resolves.toBeNull();
+
+    const noEmailToken = await new SignJWT({ sub: "user_456" })
+      .setProtectedHeader({ alg: "RS256", kid: "test-kid" })
+      .setIssuer("https://auth.openai.com")
+      .setAudience("oaiapp_verify")
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(privateKey);
+
+    const fetchFn = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          sub: "user_456",
+          email: "fallback@example.com",
+          email_verified: false,
+          name: "Fallback User",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+    const fallbackConfig = buildChatGptOAuthProviderConfig(
+      { clientId: "oaiapp_verify" },
+      { jwks, fetchFn },
+    );
+    await expect(
+      fallbackConfig.getUserInfo({
+        idToken: noEmailToken,
+        accessToken: "at_123",
+      }),
+    ).resolves.toEqual({
+      id: "user_456",
+      email: "fallback@example.com",
+      emailVerified: false,
+      name: "Fallback User",
+      image: undefined,
     });
   });
 });

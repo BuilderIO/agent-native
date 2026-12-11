@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   AuthPage,
+  buildChatGptSignInRequestBody,
   hasInvalidVerificationLinkInSearch,
   isAuthenticatedAuthSession,
   isConfirmedAnonymousAuthSession,
@@ -523,6 +524,18 @@ describe("AuthPage", () => {
 
       const googleOnlyHtml = getOnboardingHtml({ googleOnly: true });
       expect(googleOnlyHtml).not.toContain('id="chatgpt-btn"');
+
+      expect(
+        buildChatGptSignInRequestBody(
+          "https://apps.agent-native.com/dispatch/",
+          "https://apps.agent-native.com/dispatch/login?c=abc&error=access_denied",
+        ),
+      ).toEqual({
+        provider: "chatgpt",
+        callbackURL: "https://apps.agent-native.com/dispatch/",
+        errorCallbackURL:
+          "https://apps.agent-native.com/dispatch/login?c=abc&chatgpt_error=1",
+      });
     } finally {
       if (prevId === undefined) delete process.env.OPENAI_CLIENT_ID;
       else process.env.OPENAI_CLIENT_ID = prevId;

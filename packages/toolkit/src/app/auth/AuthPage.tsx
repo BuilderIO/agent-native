@@ -525,6 +525,25 @@ export function oauthReturnTarget(
   return origin ? origin + path : path;
 }
 
+export function buildChatGptSignInRequestBody(
+  callbackURL: string,
+  currentHref: string,
+): {
+  provider: "chatgpt";
+  callbackURL: string;
+  errorCallbackURL: string;
+} {
+  const errorUrl = new URL(currentHref);
+  errorUrl.searchParams.delete("error");
+  errorUrl.searchParams.delete("error_description");
+  errorUrl.searchParams.set("chatgpt_error", "1");
+  return {
+    provider: "chatgpt",
+    callbackURL,
+    errorCallbackURL: errorUrl.toString(),
+  };
+}
+
 export function resolveGoogleAuthUrlPath(input: {
   builderPreview: boolean;
   currentOrigin: string;
@@ -1826,6 +1845,14 @@ export function AuthPage(props: AuthPageProps) {
     workspaceGatewayReturnOrigin,
   ]);
 
+  React.useEffect(() => {
+    if (!showChatgpt || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("chatgpt_error") === "1" && params.get("error")) {
+      setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+    }
+  }, [setNotice, showChatgpt, t]);
+
   const startChatgpt = React.useCallback(async () => {
     if (!showChatgpt || chatgptBusy || !builderSignup) return;
     setChatgptBusy(true);
@@ -1847,10 +1874,9 @@ export function AuthPage(props: AuthPageProps) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
-          body: JSON.stringify({
-            provider: "chatgpt",
-            callbackURL: oauthTarget,
-          }),
+          body: JSON.stringify(
+            buildChatGptSignInRequestBody(oauthTarget, window.location.href),
+          ),
         },
       );
       if (!res.ok) {

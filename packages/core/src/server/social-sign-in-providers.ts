@@ -1,3 +1,5 @@
+import { createRemoteJWKSet, jwtVerify } from "jose";
+
 import {
   SIGN_IN_METHOD_ENV_VARS,
   type OrgSignInMethods,
@@ -57,14 +59,32 @@ export function getChatGptSignInClientId(): string | undefined {
   return resolveChatGptSignInCredentials()?.clientId;
 }
 
+const OPENAI_ISSUER = "https://auth.openai.com";
+const OPENAI_JWKS_URI = "https://auth.openai.com/.well-known/jwks.json";
+const OPENAI_USERINFO_URL =
+  "https://auth.openai.com/api/accounts/oauth/userinfo";
+
+let cachedOpenAiJwks: ReturnType<typeof createRemoteJWKSet> | null = null;
+
+function getOpenAiJwks(): ReturnType<typeof createRemoteJWKSet> {
+  cachedOpenAiJwks ??= createRemoteJWKSet(new URL(OPENAI_JWKS_URI));
+  return cachedOpenAiJwks;
+}
+
+export interface ChatGptUserInfoDeps {
+  jwks?: Parameters<typeof jwtVerify>[1];
+  fetchFn?: typeof fetch;
+}
+
 export function buildChatGptOAuthProviderConfig(
   credentials: ChatGptSignInCredentials,
+  deps?: ChatGptUserInfoDeps,
 ) {
   return {
     providerId: "chatgpt" as const,
     authorizationUrl: "https://auth.openai.com/api/accounts/authorize",
     tokenUrl: "https://auth.openai.com/api/accounts/oauth/token",
-    userInfoUrl: "https://auth.openai.com/api/accounts/oauth/userinfo",
+    userInfoUrl: OPENAI_USERINFO_URL,
     clientId: credentials.clientId,
     ...(credentials.clientSecret
       ? { clientSecret: credentials.clientSecret }
@@ -73,6 +93,66 @@ export function buildChatGptOAuthProviderConfig(
     pkce: true,
     accountSubject: ({ profile }: { profile: Record<string, unknown> }) =>
       typeof profile.sub === "string" ? profile.sub : "",
+    getUserInfo: async (tokens: { idToken?: string; accessToken?: string }) => {
+      if (!tokens.idToken) return null;
+      let payload: Record<string, unknown>;
+      try {
+        const verified = await jwtVerify(
+          tokens.idToken,
+          deps?.jwks ?? getOpenAiJwks(),
+          {
+            issuer: OPENAI_ISSUER,
+            audience: credentials.clientId,
+            algorithms: ["RS256"],
+          },
+        );
+        payload = verified.payload as Record<string, unknown>;
+      } catch {
+        // coercion-ok: Better Auth getUserInfo rejects sign-in when returning null
+        return null;
+      }
+
+      const sub = typeof payload.sub === "string" ? payload.sub : "";
+      if (!sub) return null;
+
+      let email = typeof payload.email === "string" ? payload.email : "";
+      let emailVerified = payload.email_verified === true;
+      let name = typeof payload.name === "string" ? payload.name : "";
+      let image =
+        typeof payload.picture === "string" ? payload.picture : undefined;
+
+      if (!email && tokens.accessToken) {
+        try {
+          const fetchImpl = deps?.fetchFn ?? fetch;
+          const res = await fetchImpl(OPENAI_USERINFO_URL, {
+            headers: { Authorization: `Bearer ${tokens.accessToken}` },
+          });
+          if (res.ok) {
+            const info = (await res.json()) as Record<string, unknown>;
+            if (info.sub === sub) {
+              if (typeof info.email === "string") email = info.email;
+              emailVerified = info.email_verified === true;
+              if (!name && typeof info.name === "string") name = info.name;
+              if (!image && typeof info.picture === "string") {
+                image = info.picture;
+              }
+            }
+          }
+        } catch {
+          // coercion-ok: Better Auth getUserInfo rejects sign-in when returning null
+          return null;
+        }
+      }
+
+      if (!email) return null;
+      return {
+        id: sub,
+        email,
+        emailVerified,
+        name: name || email,
+        image,
+      };
+    },
   };
 }
 
