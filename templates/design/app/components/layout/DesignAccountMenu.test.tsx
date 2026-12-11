@@ -3,6 +3,9 @@ import {
   NavigationMenuList,
 } from "@agent-native/toolkit/ui/base-ui/navigation-menu";
 // @vitest-environment happy-dom
+// oracle-change: the account menu lists the user's organizations with the active one checked, plus Create organization, because the Base UI sidebar left no way to switch organizations; Invite members and Usage stay out
+// oracle-change: Settings drops its ⌘, hint because no handler listens for that shortcut
+// oracle-change: the organization list has no visible heading; the group carries the name for assistive tech
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -17,8 +20,16 @@ const inNav = (children: ReactNode) => (
 
 const mocks = vi.hoisted(() => ({
   signOut: vi.fn(),
-  navigate: vi.fn(),
   email: "ada@example.com" as string | null,
+  navigate: vi.fn(),
+  switchMutate: vi.fn(),
+  org: undefined as
+    | {
+        orgId: string | null;
+        orgs: { orgId: string; orgName: string }[];
+        access?: { orgCreation: "open" | "closed" };
+      }
+    | undefined,
 }));
 
 vi.mock("@agent-native/core/client/app-config", () => ({
@@ -36,11 +47,26 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 vi.mock("@agent-native/core/client/org", () => ({
-  useOrg: () => ({ data: undefined, isLoading: false }),
+  useOrg: () => ({ data: mocks.org, isLoading: false }),
+  useSwitchOrg: () => ({
+    mutate: mocks.switchMutate,
+    isPending: false,
+    variables: undefined,
+  }),
+  useCreateOrg: () => ({
+    mutate: vi.fn(),
+    reset: vi.fn(),
+    isPending: false,
+    error: null,
+  }),
 }));
 vi.mock("@agent-native/core/client/sign-out", () => ({
   signOut: mocks.signOut,
 }));
+vi.mock("@agent-native/core/navigation", () => ({
+  buildSettingsRoute: (page: string) => `/settings/${page}`,
+}));
+vi.mock("react-router", () => ({ useNavigate: () => mocks.navigate }));
 vi.mock("@agent-native/core/client/use-chat-models", () => ({
   CHAT_MODEL_SELECTION_CHANGED_EVENT: "chat-model",
   chatModelSelectionStorageKey: () => "chat-model",
@@ -48,18 +74,23 @@ vi.mock("@agent-native/core/client/use-chat-models", () => ({
 vi.mock("@agent-native/core/demo/browser-state", () => ({
   setBrowserDemoModeEnabled: vi.fn(),
 }));
-vi.mock("@agent-native/core/navigation", () => ({
-  buildSettingsRoute: (page: string) => `/settings/${page}`,
-}));
-vi.mock("react-router", () => ({ useNavigate: () => mocks.navigate }));
 
 let host: HTMLElement;
 let root: Root;
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   mocks.signOut.mockReset();
-  mocks.navigate.mockReset();
   mocks.email = "ada@example.com";
+  mocks.switchMutate.mockReset();
+  mocks.navigate.mockReset();
+  mocks.org = {
+    orgId: "org-1",
+    orgs: [
+      { orgId: "org-1", orgName: "Acme" },
+      { orgId: "org-2", orgName: "Globex" },
+    ],
+    access: { orgCreation: "open" },
+  };
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -93,15 +124,71 @@ describe("DesignAccountMenu", () => {
     expect(document.querySelector('[role="menuitem"] svg')).toBeNull();
   });
 
-  it("holds no organization items", async () => {
+  const organizations = () => [
+    ...document.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
+  ];
+
+  it("lists every organization in a labelled group with the active one checked", async () => {
     await openMenu();
-    expect(document.querySelectorAll('[role="menuitemradio"]').length).toBe(0);
+    expect(document.body.textContent).not.toContain("navigation.organizations");
+    expect(
+      document.querySelector('[role="group"]')?.getAttribute("aria-label"),
+    ).toBe("navigation.organizations");
+    expect(organizations().map((row) => row.textContent)).toEqual([
+      "Acme",
+      "Globex",
+    ]);
+    expect(
+      organizations().map((row) => row.getAttribute("aria-checked")),
+    ).toEqual(["true", "false"]);
     expect(item("navigation.inviteMembers")).toBeUndefined();
-    expect(item("agentChat.accountMenu.createOrganization")).toBeUndefined();
     expect(item("agentChat.accountMenu.usage")).toBeUndefined();
   });
 
-  it("opens Settings through the shared settings route", async () => {
+  it("switches to the picked organization", async () => {
+    await openMenu();
+    await act(async () => organizations()[1]?.click());
+    expect(mocks.switchMutate).toHaveBeenCalledWith(
+      "org-2",
+      expect.any(Object),
+    );
+  });
+
+  it("does not switch when the active organization is picked", async () => {
+    await openMenu();
+    await act(async () => organizations()[0]?.click());
+    expect(mocks.switchMutate).not.toHaveBeenCalled();
+  });
+
+  it("offers Create organization", async () => {
+    await openMenu();
+    expect(item("agentChat.accountMenu.createOrganization")).toBeDefined();
+  });
+
+  it("hides Create organization when creation is closed", async () => {
+    mocks.org = {
+      orgId: "org-1",
+      orgs: [{ orgId: "org-1", orgName: "Acme" }],
+      access: { orgCreation: "closed" },
+    };
+    await openMenu();
+    expect(item("agentChat.accountMenu.createOrganization")).toBeUndefined();
+  });
+
+  it("holds only Create organization, Settings and Log out as actions", async () => {
+    await openMenu();
+    expect(
+      [...document.querySelectorAll('[role="menuitem"]')].map(
+        (row) => row.textContent,
+      ),
+    ).toEqual([
+      "agentChat.accountMenu.createOrganization…",
+      "agentChat.common.settings",
+      "agentChat.auth.logOut",
+    ]);
+  });
+
+  it("opens account Settings", async () => {
     await openMenu();
     await act(async () => item("agentChat.common.settings")?.click());
     expect(mocks.navigate).toHaveBeenCalledWith("/settings/account");

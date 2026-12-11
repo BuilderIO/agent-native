@@ -114,6 +114,7 @@ export default {
     planPro: "專業版",
     planEnterprise: "企業版",
     workspacePlan: "工作區方案：{{plan}}。管理方案",
+    organizations: "組織",
     inviteCardTitle: "新增團隊成員",
     inviteCardDescription: "邀請隊友一起設計。",
     dismissInviteCard: "關閉邀請卡片",

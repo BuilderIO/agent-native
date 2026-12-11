@@ -119,6 +119,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "워크스페이스 요금제: {{plan}}. 요금제 관리",
+    organizations: "조직",
     inviteCardTitle: "팀에 멤버 추가",
     inviteCardDescription: "팀원을 초대해 함께 디자인하세요.",
     dismissInviteCard: "초대 카드 닫기",
