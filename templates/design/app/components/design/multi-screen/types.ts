@@ -186,6 +186,8 @@ export interface MultiScreenCanvasProps {
     inView: readonly string[];
   }) => void;
   onSourceRetry?: (screenId: string) => void;
+  onRetryBuild?: (frameId: string) => void;
+  buildRetryPending?: boolean;
   zoom: number;
   activeId?: string | null;
   selectedScreenIds?: string[];

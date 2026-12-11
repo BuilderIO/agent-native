@@ -289,6 +289,8 @@ export function renderOverviewCanvas({
         screens={overviewScreens}
         onSourceDemandChange={onSourceDemandChange}
         onSourceRetry={retrySources}
+        onRetryBuild={editorScreenRendering.retryBuildFrame}
+        buildRetryPending={editorScreenRendering.buildRetryPending}
         zoom={
           responsiveInteractActive && overviewInteractScreenId
             ? interactZoom
