@@ -580,27 +580,27 @@ export default function Index() {
       firstPaintSubmitRevisionRef.current = null;
       return;
     }
-    if (anStudioFlag.status === "error") {
-      toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
-      void (async () => {
-        for (const file of firstPaintPrompt.files ?? []) {
-          await composer.addAttachment(file).catch(() => undefined);
-        }
-      })();
-      return;
-    }
-    if (
-      homePromptTextRef.current !== null &&
-      homePromptTextRef.current !== firstPaintPrompt.text
-    ) {
-      return;
-    }
     submissionErrorRef.current = false;
     void (async () => {
       try {
         for (const file of firstPaintPrompt.files ?? []) {
           await composer.addAttachment(file);
         }
+      } catch {
+        toast.add({ type: "error", title: t("home.failedToCreateDesign") });
+        return;
+      }
+      if (anStudioFlag.status === "error") {
+        toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
+        return;
+      }
+      if (
+        homePromptTextRef.current !== null &&
+        homePromptTextRef.current !== firstPaintPrompt.text
+      ) {
+        return;
+      }
+      try {
         const accepted = await composer.submitWithText(firstPaintPrompt.text);
         if (!accepted && !submissionErrorRef.current) {
           toast.add({ type: "error", title: t("homeContext.notReady") });
