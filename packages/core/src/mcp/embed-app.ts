@@ -2759,20 +2759,21 @@ export function embedApp(
           bridge = frame === window ? window.openai : frame.openai;
         } catch (err) {
           if (!err || err.name !== "SecurityError") throw err;
-          // The proxy keeps its identity across navigations, so forget it or a readable
-          // new document would never get its listener back. window always has one.
-          if (frame === openAiBridgeWindow) openAiBridgeWindow = window;
+          // The proxy can keep its identity across navigations after its listener is gone.
+          if (frame === openAiBridgeWindow) openAiBridgeWindow = null;
         }
         if (bridge && typeof bridge === "object") {
           if (frame !== openAiBridgeWindow) {
             const previous = openAiBridgeWindow;
             frame.addEventListener("openai:set_globals", onOpenAiGlobals, { passive: true });
             openAiBridgeWindow = frame;
-            try {
-              previous.removeEventListener("openai:set_globals", onOpenAiGlobals);
-            } catch (err) {
-              // The previous WindowProxy may have navigated cross-origin; its listener is gone with it.
-              if (!err || err.name !== "SecurityError") throw err;
+            if (previous) {
+              try {
+                previous.removeEventListener("openai:set_globals", onOpenAiGlobals);
+              } catch (err) {
+                // The previous WindowProxy may have navigated cross-origin; its listener is gone with it.
+                if (!err || err.name !== "SecurityError") throw err;
+              }
             }
           }
           return bridge;
