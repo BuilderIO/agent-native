@@ -580,8 +580,7 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
 
   const serverKey = (server: McpServer) => `${server.scope}:${server.id}`;
   const requiresOAuthReauthorization = (message?: string | null) =>
-    message?.startsWith("HTTP 401: The MCP server rejected the request.") ===
-    true;
+    /^HTTP 401:/i.test(message ?? "");
   const serverTiles = matchingServers.map((server) => {
     const statusError =
       server.status.state === "unknown" ? null : server.status.error;

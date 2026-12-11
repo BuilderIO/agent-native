@@ -515,9 +515,17 @@ describe("IntegrationsPage", () => {
     },
   );
 
-  it("starts OAuth reconnect for an HTTP authorization refusal", async () => {
-    const error =
-      "HTTP 401: The MCP server rejected the request. Reconnect or update the required Authorization header.";
+  it.each([
+    [
+      "the authorization refusal sentence",
+      "HTTP 401: The MCP server rejected the request. Reconnect or update the required Authorization header.",
+    ],
+    [
+      "an empty error body fallback",
+      "HTTP 401: Could not connect to that MCP server.",
+    ],
+    ["an invalid_token body", "HTTP 401: invalid_token"],
+  ])("starts OAuth reconnect for %s", async (_description, error) => {
     const mutateAsync = vi.fn().mockResolvedValue(undefined);
     mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync });
     mcpMocks.useMcpServers.mockReturnValue({
