@@ -1774,10 +1774,6 @@ export default {
       discard: "Descartar",
       textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
       askAgent: "Perguntar ao agente",
-      turnTitle: "Executar o Build das alterações antes de falar com o agente?",
-      turnDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      cancel: "Cancelar",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:

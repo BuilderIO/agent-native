@@ -1781,10 +1781,6 @@ export default {
       discard: "Descartar",
       textFromData: "Este texto viene de datos. Pide al agente que lo cambie.",
       askAgent: "Preguntar al agente",
-      turnTitle: "¿Compilar tus cambios antes de preguntar al agente?",
-      turnDescription:
-        "Cambios que aún no están en el código de la app: {{count}}.",
-      cancel: "Cancelar",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:
