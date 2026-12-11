@@ -53,11 +53,7 @@ export function BuildMenu({
         },
       },
     );
-  const retryMissed = (change: { frameId: string; key: string }) =>
-    retry.mutate(
-      { designId, frameId: change.frameId, changeKey: change.key },
-      { onSuccess: runBuild },
-    );
+  const retryMissed = () => retry.mutate({ designId }, { onSuccess: runBuild });
   const buildQuery = useActionQuery("read-build-batch", { designId }).data;
   const batch = buildQuery?.batch;
   const lastBuild = batch
@@ -202,7 +198,7 @@ export function BuildMenu({
                           size="sm"
                           variant="ghost"
                           loading={retry.isPending}
-                          onClick={() => retryMissed(change)}
+                          onClick={retryMissed}
                         >
                           {t("designEditor.build.retry")}
                         </Button>
