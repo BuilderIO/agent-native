@@ -2152,6 +2152,11 @@ const runContentSchemaMigrations = runMigrations(
       sql: {},
       run: copyCommentsTheReviewKitLacks,
     },
+    {
+      version: 158,
+      name: "content-document-source-write-mode",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
+    },
   ],
   { table: "content_migrations" },
 );
