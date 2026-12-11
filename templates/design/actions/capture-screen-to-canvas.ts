@@ -600,6 +600,8 @@ export default defineAction({
       try {
         savedCapture = await saveFrameCapture({
           ...appFrame,
+          // Must match what createFile persists, or the diff counts save-time ids and text wrappers as edits.
+          html: annotateScreenHtmlForPersist(appFrame.html, "html"),
           designId,
           frameId: created.id,
         });
