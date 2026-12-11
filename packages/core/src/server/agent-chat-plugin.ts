@@ -1666,6 +1666,8 @@ export function createAgentChatPlugin(
         getAppConfig().agent.mode !== "production" &&
         isLoopbackTrustedEnvironment();
       const routePath = options?.path ?? "/_agent-native/agent-chat";
+      const disableAutomaticContextPrefetch =
+        options?.disableAutomaticContextPrefetch === true;
       const streamTokenPath =
         routePath.replace(/\/+$/, "") + AGENT_CHAT_STREAM_TOKEN_SUFFIX;
       const streamingRuntime = isAgentChatStreamingRuntime();
@@ -2632,7 +2634,7 @@ export function createAgentChatPlugin(
           ...Object.keys(hostedBuilderHandoff),
         ]),
       ];
-      const chatInitialToolNames = options?.disableAutomaticContextPrefetch
+      const chatInitialToolNames = disableAutomaticContextPrefetch
         ? templateInitialToolNames
         : effectiveInitialToolNames;
 
@@ -3678,7 +3680,7 @@ export function createAgentChatPlugin(
           templateScripts,
           "tool",
           lazyContext ? chatInitialToolNames : undefined,
-        ) + (options?.disableAutomaticContextPrefetch ? "" : corpusToolsPrompt);
+        ) + (disableAutomaticContextPrefetch ? "" : corpusToolsPrompt);
       // The CLI listing reads every action's parameters, which converts each
       // schema, so it waits for the first dev prompt that asks for it.
       let devActionsPromptText: string | undefined;
@@ -3714,13 +3716,11 @@ export function createAgentChatPlugin(
           generateActionsPrompt(
             promptActions,
             mode,
-            mode === "tool" &&
-              lazyContext &&
-              options?.disableAutomaticContextPrefetch
+            mode === "tool" && lazyContext && disableAutomaticContextPrefetch
               ? chatInitialToolNames
               : undefined,
           ) +
-          (loadCorpusToolsInitially && !options?.disableAutomaticContextPrefetch
+          (loadCorpusToolsInitially && !disableAutomaticContextPrefetch
             ? generateCorpusToolsPrompt(promptCorpus)
             : "")
         );
@@ -3740,7 +3740,7 @@ export function createAgentChatPlugin(
             ...(a2aAgentDelegationEnabled ? callAgentScript : {}),
           }),
           "tool",
-          lazyContext && options?.disableAutomaticContextPrefetch
+          lazyContext && disableAutomaticContextPrefetch
             ? chatInitialToolNames
             : undefined,
         );
@@ -5354,7 +5354,7 @@ export function createAgentChatPlugin(
               filterReadOnlyActions(templateScripts),
             ),
             "tool",
-            lazyContext && options?.disableAutomaticContextPrefetch
+            lazyContext && disableAutomaticContextPrefetch
               ? chatInitialToolNames
               : undefined,
           ) +
@@ -5636,7 +5636,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 disabledFrameworkGroups,
                 skillReadTool,
                 disableAutomaticContextPrefetch:
-                  options?.disableAutomaticContextPrefetch,
+                  disableAutomaticContextPrefetch,
               },
             );
             await emitContextXraySystemSections(event, {
@@ -5674,8 +5674,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             {
               disabledFrameworkGroups,
               skillReadTool,
-              disableAutomaticContextPrefetch:
-                options?.disableAutomaticContextPrefetch,
+              disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
             },
           );
           // In lazy context mode, skip embedding the full schema. When database
@@ -5774,8 +5773,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           ),
         skipFilesContext,
         jevContextCompact: leanPrompt || lazyContext,
-        disableAutomaticContextPrefetch:
-          options?.disableAutomaticContextPrefetch,
+        disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
         initialToolNames: chatInitialToolNames,
         ...(options?.toolLimits ? { toolLimits: options.toolLimits } : {}),
         onEngineResolved: (engine, model, reasoningEffort) => {
@@ -5855,8 +5853,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               apiKey: options?.apiKey,
               ...resolveInteractiveAgentRunOptions(options),
               jevContextCompact: true,
-              disableAutomaticContextPrefetch:
-                options?.disableAutomaticContextPrefetch,
+              disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
               finalResponseGuard: options?.finalResponseGuard,
               prepareRequest: options?.prepareRequest,
               resolveActionSurface: (details) =>
@@ -6051,7 +6048,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   disabledFrameworkGroups,
                   skillReadTool,
                   disableAutomaticContextPrefetch:
-                    options?.disableAutomaticContextPrefetch,
+                    disableAutomaticContextPrefetch,
                 },
               );
               await emitContextXraySystemSections(event, {
@@ -6087,7 +6084,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 disabledFrameworkGroups,
                 skillReadTool,
                 disableAutomaticContextPrefetch:
-                  options?.disableAutomaticContextPrefetch,
+                  disableAutomaticContextPrefetch,
               },
             );
             const schemaBlock =
@@ -6127,8 +6124,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,
-          disableAutomaticContextPrefetch:
-            options?.disableAutomaticContextPrefetch,
+          disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
           finalResponseGuard: options?.finalResponseGuard,
           prepareRequest: async (details) => {
             const prepared = await options?.prepareRequest?.(details);
@@ -11118,7 +11114,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 disabledFrameworkGroups,
                 skillReadTool,
                 disableAutomaticContextPrefetch:
-                  options?.disableAutomaticContextPrefetch,
+                  disableAutomaticContextPrefetch,
               },
             );
             const schemaBlock = lazyContext
