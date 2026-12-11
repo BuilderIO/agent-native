@@ -26,12 +26,14 @@ import {
 } from "h3";
 
 import finalizeRecording from "../../../../../actions/finalize-recording.js";
+import { recordingCaptureMetadataSchema } from "../../../../../actions/lib/capture-metadata-schema.js";
 import { getDb, schema } from "../../../../db/index.js";
 import { refuseContentUploadChunk } from "../../../../lib/content-uploads.js";
 import { debugLog } from "../../../../lib/debug.js";
 import { mediaVerificationStateKey } from "../../../../lib/media-verification-state.js";
 import { reconcileMeetingOnRecordingFailedBestEffort } from "../../../../lib/reconcile-meeting-on-finalize.js";
 import {
+  finalizeFailureTracking,
   hostedStorageAuthFailure,
   recordingTrackingSource,
   trackRecordingFailure,
@@ -1432,6 +1434,7 @@ export async function handleRecordingChunk(
           uploadAttemptId: attemptId,
           platform: existing.recordingPlatform,
           failureCode,
+          ...finalizeFailureTracking(err),
           browserSessionId: failureSessionId,
         });
         const repairResult = await repairUploadState({
@@ -1500,6 +1503,24 @@ function buildFinalizeArgs(
     if (Array.isArray(value)) return queryBoolean(value[0]);
     return value === "1" || value === "true" || value === true;
   };
+  const rawCaptureMetadata = Array.isArray(query.captureMetadata)
+    ? query.captureMetadata[0]
+    : query.captureMetadata;
+  let captureMetadata;
+  if (typeof rawCaptureMetadata === "string" && rawCaptureMetadata.length) {
+    try {
+      const parsed = recordingCaptureMetadataSchema.safeParse(
+        JSON.parse(rawCaptureMetadata),
+      );
+      if (!parsed.success) throw new Error("schema");
+      captureMetadata = parsed.data;
+    } catch {
+      throw createError({
+        statusCode: 400,
+        statusMessage: "captureMetadata must be valid JSON",
+      });
+    }
+  }
 
   return {
     id: recordingId,
@@ -1511,6 +1532,7 @@ function buildFinalizeArgs(
     locallyTranscoded: queryBoolean(query.locallyTranscoded),
     mimeType,
     uploadAttemptId,
+    ...(captureMetadata === undefined ? {} : { captureMetadata }),
     ...(uploadGenerationId ? { uploadGenerationId } : {}),
   };
 }
@@ -2314,6 +2336,7 @@ async function handleResumableChunk(
       uploadAttemptId: failed[0]?.uploadAttemptId,
       platform: failed[0]?.recordingPlatform,
       failureCode,
+      ...finalizeFailureTracking(err),
       browserSessionId: failureSessionId,
     });
     const repairResult = await repairUploadState({

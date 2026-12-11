@@ -4,6 +4,7 @@ import {
   applyHistoryToDocumentBody,
   isHistoryRestoreReady,
   isSavedContentLocalEcho,
+  newerMergedLocalSave,
   resolveAcknowledgedDocumentSnapshot,
 } from "./DocumentEditor";
 
@@ -16,10 +17,31 @@ describe("document editor history", () => {
     expect(isSavedContentLocalEcho(undefined, "Alpha")).toBe(false);
   });
 
+  it("keeps the merged save from the later request when its answer arrives first", () => {
+    const earlier = {
+      sent: "Alpha typed",
+      value: "Alpha typed\n\nAgent edit",
+      revision: "2:earlier",
+      sequence: 4,
+    };
+    const later = {
+      sent: "Alpha typed more",
+      value: "Alpha typed more\n\nAgent edit",
+      revision: "3:later",
+      sequence: 5,
+    };
+
+    expect(newerMergedLocalSave(null, earlier)).toBe(earlier);
+    expect(newerMergedLocalSave(earlier, later)).toBe(later);
+    expect(newerMergedLocalSave(later, earlier)).toBe(later);
+  });
+
   it("requires the active page's rich-text controller before preparing an ordinary Page restore", () => {
     const controller = {
       undo: vi.fn(),
       redo: vi.fn(),
+      undoMarker: vi.fn(),
+      currentUndoMarker: vi.fn(),
       replaceWithAuthoritativeContent: vi.fn(() => true),
     };
 
@@ -44,6 +66,8 @@ describe("document editor history", () => {
     const controller = {
       undo: vi.fn(),
       redo: vi.fn(),
+      undoMarker: vi.fn(),
+      currentUndoMarker: vi.fn(),
       replaceWithAuthoritativeContent: vi.fn(() => false),
     };
     expect(applyHistoryToDocumentBody(false, controller, restored)).toBe(false);
@@ -54,6 +78,18 @@ describe("document editor history", () => {
         content: restored.content,
         contentUpdatedAt: restored.updatedAt,
         contentRevision: restored.revision,
+      },
+    );
+    applyHistoryToDocumentBody(false, controller, {
+      ...restored,
+      collabContentRevision: restored.revision,
+    });
+    expect(controller.replaceWithAuthoritativeContent).toHaveBeenLastCalledWith(
+      {
+        content: restored.content,
+        contentUpdatedAt: restored.updatedAt,
+        contentRevision: restored.revision,
+        collabContentRevision: restored.revision,
       },
     );
   });

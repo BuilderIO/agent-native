@@ -59,6 +59,7 @@ describe("integration categories", () => {
     )!;
     expect(matchesIntegrationQuery(linear, "")).toBe(true);
     expect(matchesIntegrationQuery(linear, "linear")).toBe(true);
+    expect(matchesIntegrationQuery(linear, "  LiNeAr  ")).toBe(true);
     expect(matchesIntegrationQuery(linear, "zzz-no-match")).toBe(false);
   });
 });

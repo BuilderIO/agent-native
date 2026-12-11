@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
+  classifyCliImportError,
   shouldTrackCliRun,
   telemetryCommandName,
 } from "./telemetry-routing.js";
@@ -93,5 +94,36 @@ describe("shouldTrackCliRun", () => {
   it("never tracks the telemetry command itself", () => {
     expect(shouldTrackCliRun("telemetry", ["disable"])).toBe(false);
     expect(shouldTrackCliRun("telemetry", ["status"])).toBe(false);
+  });
+});
+
+describe("classifyCliImportError", () => {
+  it("reports an unwritable run store as a crash, not a scaffold import error", () => {
+    const error = Object.assign(new Error("denied"), {
+      name: "CodeAgentStoreUnwritableError",
+      code: "EACCES",
+    });
+    expect(classifyCliImportError(error)).toEqual({
+      kind: "run-store",
+      event: "cli.crash",
+      source: "code-run-store",
+    });
+  });
+
+  it.each([
+    Object.assign(new Error("missing"), { code: "ENOENT" }),
+    Object.assign(new Error("Cannot find module"), {
+      code: "ERR_MODULE_NOT_FOUND",
+    }),
+    new Error("boom"),
+    "string failure",
+    null,
+    undefined,
+  ])("keeps the scaffold-import classification for %s", (error) => {
+    expect(classifyCliImportError(error)).toEqual({
+      kind: "scaffold-import",
+      event: "cli.scaffold.import_error",
+      source: "scaffold-import",
+    });
   });
 });

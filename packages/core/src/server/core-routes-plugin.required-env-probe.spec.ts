@@ -105,6 +105,24 @@ describe("configuration probe required env vars", () => {
     expect(missingRequiredEnv(body)).toEqual([["NOTION_API_KEY"]]);
   });
 
+  it("keeps secret strength out of the public answer", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("DATABASE_URL", `pglite:${join(tempDir, "db")}`);
+    vi.stubEnv("AGENT_NATIVE_BUILD_REQUIRED_ENV", "[]");
+    vi.stubEnv("BETTER_AUTH_SECRET", "short");
+    const nitroApp = createNitroApp();
+    await createCoreRoutesPlugin()(nitroApp);
+
+    const { configuration } = (await dispatch(
+      nitroApp,
+      "https://app.test/_agent-native/ping?configuration=1",
+    )) as { configuration: { issues: RuntimeConfigIssue[] } };
+
+    expect(configuration.issues.map((issue) => issue.code)).not.toContain(
+      "weak-auth-secret",
+    );
+  });
+
   it("reads the app's config on a dev server, where the build recorded nothing", async () => {
     // Nitro's dev runtime loads an npm-installed core without the build's
     // replacements, so the probe reads agent-native.config from the app root.

@@ -49,6 +49,7 @@ export function listFileUploadProviders(): FileUploadProvider[] {
  */
 export async function findFileUploadProviderOwningUrl(
   url: string,
+  signal?: AbortSignal,
 ): Promise<FileUploadProvider | null> {
   const candidates = [
     builderFileUploadProvider,
@@ -57,9 +58,10 @@ export async function findFileUploadProviderOwningUrl(
   const failures: unknown[] = [];
   const unverifiable: string[] = [];
   for (const provider of candidates) {
+    if (signal?.aborted) return null;
     if (!provider.isOwnedUrl) continue;
     try {
-      if (await provider.isOwnedUrl(url)) return provider;
+      if (await provider.isOwnedUrl(url, signal)) return provider;
     } catch (error) {
       failures.push(error);
       unverifiable.push(provider.id);

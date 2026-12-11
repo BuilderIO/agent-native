@@ -242,7 +242,7 @@ function inspectorSection(page: Page, title: RegExp) {
 
 function addStrokeButton(section: Locator) {
   return section
-    .locator("[data-design-inspector-section-header]")
+    .locator(".inspector-section-header")
     .getByRole("button", { name: "Add stroke" })
     .last();
 }

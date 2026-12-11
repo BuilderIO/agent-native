@@ -94,6 +94,10 @@
       "dist/markdown-block-split.d.ts",
       "dist/markdown-block-split.js"
     ],
+    "./markdown-splice": [
+      "dist/markdown-splice/index.d.ts",
+      "dist/markdown-splice/index.js"
+    ],
     "./agent-native.eject.json": ["agent-native.eject.json"],
     "./migration-manifest.json": ["migration-manifest.json"],
     "./styles.css": ["dist/styles.css"],
@@ -128,6 +132,10 @@
     "./app/feedback": [
       "dist/app/feedback/index.d.ts",
       "dist/app/feedback/index.js"
+    ],
+    "./app/filters": [
+      "dist/app/filters/index.d.ts",
+      "dist/app/filters/index.js"
     ],
     "./app/integrations": [
       "dist/app/integrations/index.d.ts",

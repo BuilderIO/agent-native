@@ -20,6 +20,7 @@ vi.mock("./credential-provider.js", () => ({
   resolveBuilderCredentials: mocks.resolveBuilderCredentials,
 }));
 vi.mock("./request-context.js", () => ({
+  getRequestContext: () => undefined,
   getRequestUserEmail: mocks.getRequestUserEmail,
   getRequestOrgId: mocks.getRequestOrgId,
   getRequestBuilderStorageCredentialOrgId:

@@ -30,6 +30,11 @@ vi.mock("@agent-native/core/server", () => ({
   getRequestUserEmail: () => "author@example.com",
   getRequestUserName: () => "Authenticated Profile Name",
 }));
+vi.mock("../server/lib/document-comment-mirror.js", () => ({
+  prepareDocumentCommentMirror: vi.fn(),
+  mirrorDocumentComments: vi.fn(),
+  deleteMirroredDocumentComments: vi.fn(),
+}));
 vi.mock("./_content-webhooks.js", () => ({
   enqueueCommentWebhooks: vi.fn(async () => 0),
   scheduleContentWebhookDelivery: vi.fn(),
@@ -42,7 +47,8 @@ vi.mock("./_property-utils.js", () => ({
   listPropertiesForDocument: (...args: unknown[]) =>
     mockListProperties(...args),
 }));
-vi.mock("drizzle-orm", () => ({
+vi.mock("drizzle-orm", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("drizzle-orm")>()),
   and: (...conditions: unknown[]) => ({ and: conditions }),
   eq: (column: unknown, value: unknown) => ({ column, value }),
 }));

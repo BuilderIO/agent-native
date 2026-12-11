@@ -9,6 +9,11 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  mirrorDocumentComments,
+  prepareDocumentCommentMirror,
+} from "../server/lib/document-comment-mirror.js";
+import { assertAgentsMayCommentOnPage } from "./_document-agent-lock.js";
 
 /** A reaction is one short emoji, not free text. */
 const EMOJI_PATTERN = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
@@ -41,8 +46,9 @@ export default defineAction({
       .describe("true to add the reaction, false to remove it"),
   }),
   changeResource: (input) => documentChangeResource(input.documentId),
-  run: async (args) => {
+  run: async (args, ctx) => {
     const access = await assertAccess("document", args.documentId, "commenter");
+    assertAgentsMayCommentOnPage(access.resource, ctx);
     const ownerEmail = access.resource.ownerEmail as string;
     const actorEmail = getRequestUserEmail();
     if (!actorEmail)
@@ -63,17 +69,16 @@ export default defineAction({
         errorCode: "not_found",
       });
 
-    if (args.active) {
-      await db.transaction(async (tx) => {
-        // Locked so a delete of the comment either waits and then removes
-        // this reaction with the others, or finishes first.
-        const comments = await tx
-          .select({ id: schema.documentComments.id })
-          .from(schema.documentComments)
-          .where(commentWhere)
-          .limit(1)
-          .for("share");
-        if (comments.length === 0) notFound();
+    await prepareDocumentCommentMirror();
+    await db.transaction(async (tx) => {
+      const comments = await tx
+        .select({ id: schema.documentComments.id })
+        .from(schema.documentComments)
+        .where(commentWhere)
+        .limit(1)
+        .for("update");
+      if (comments.length === 0) notFound();
+      if (args.active) {
         await tx
           .insert(schema.documentCommentReactions)
           .values({
@@ -85,24 +90,19 @@ export default defineAction({
             reaction: args.reaction,
           })
           .onConflictDoNothing();
-      });
-    } else {
-      const comments = await db
-        .select({ id: schema.documentComments.id })
-        .from(schema.documentComments)
-        .where(commentWhere)
-        .limit(1);
-      if (comments.length === 0) notFound();
-      await db
-        .delete(schema.documentCommentReactions)
-        .where(
-          and(
-            eq(schema.documentCommentReactions.commentId, args.commentId),
-            eq(schema.documentCommentReactions.actorEmail, actorEmail),
-            eq(schema.documentCommentReactions.reaction, args.reaction),
-          ),
-        );
-    }
+      } else {
+        await tx
+          .delete(schema.documentCommentReactions)
+          .where(
+            and(
+              eq(schema.documentCommentReactions.commentId, args.commentId),
+              eq(schema.documentCommentReactions.actorEmail, actorEmail),
+              eq(schema.documentCommentReactions.reaction, args.reaction),
+            ),
+          );
+      }
+      await mirrorDocumentComments(tx, args.documentId, [args.commentId]);
+    });
 
     await writeAppState("refresh-signal", { ts: Date.now() });
     return {

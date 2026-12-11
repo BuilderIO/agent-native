@@ -108,6 +108,7 @@ function sameContent(a: unknown, b: unknown): boolean {
   ];
   while (pending.length > 0) {
     const [left, right, key] = pending.pop()!;
+    if (left === right) continue;
     if (Array.isArray(left) || Array.isArray(right)) {
       if (!Array.isArray(left) || !Array.isArray(right)) return false;
       if (left.length !== right.length) return false;

@@ -11,6 +11,7 @@ import {
   documentPropertyDateKey,
   documentPropertyDatePart,
   formulaValueText,
+  readContentFormResponse,
   type DocumentPropertyType,
 } from "./properties.js";
 
@@ -57,6 +58,7 @@ const FILTER_OPERATORS_BY_TYPE: Partial<
   id: TEXT_FILTER_OPERATORS,
   created_by: TEXT_FILTER_OPERATORS,
   last_edited_by: TEXT_FILTER_OPERATORS,
+  form_response: OPTION_FILTER_OPERATORS,
   checkbox: ["is_checked", "is_unchecked"],
   select: OPTION_FILTER_OPERATORS,
   status: OPTION_FILTER_OPERATORS,
@@ -743,6 +745,7 @@ const SORT_ORDER_BY_TYPE = {
   created_by: "text",
   last_edited_time: "date",
   last_edited_by: "text",
+  form_response: "text",
 } as const satisfies Record<DocumentPropertyType, ContentDatabaseSortOrder>;
 
 /** How a sort orders a column: the title sorts as text, and a missing type as "other". */
@@ -760,9 +763,10 @@ export function applyContentDatabaseTableQuery(
   query: ContentDatabaseTableQuery,
   options: {
     /** The caller's time zone; defaults to this machine's. */
-    timeZone?: string;
+    timeZone?: string | undefined;
     /** The day relative date filters count from; defaults to today in `timeZone`. */
     today?: string;
+    viewerEmail?: string | null | undefined;
   } = {},
 ) {
   const search = query.search.trim().toLowerCase();
@@ -800,7 +804,14 @@ export function applyContentDatabaseTableQuery(
     ? searched.filter((item) =>
         reduceContentDatabaseFilterTree(
           filterTree,
-          (filter) => itemMatchesFilter(item, properties, filter, dateMatches),
+          (filter) =>
+            itemMatchesFilter(
+              item,
+              properties,
+              filter,
+              dateMatches,
+              options.viewerEmail,
+            ),
           combineMatches,
         ),
       )
@@ -1051,6 +1062,7 @@ function itemMatchesFilter(
     current: string,
     filter: ContentDatabaseDateComparisonFilter,
   ) => boolean,
+  viewerEmail: string | null | undefined,
 ) {
   const value = itemFilterValue(item, properties, filter.key);
   const property = itemFilterProperty(item, properties, filter.key);
@@ -1082,16 +1094,20 @@ function itemMatchesFilter(
     properties,
     filter.key,
   ).map((candidate) => candidate.trim().toLowerCase());
-  const selectedValues = selectedFilterValues(filter.value).map((candidate) =>
-    candidate.trim().toLowerCase(),
-  );
+  const selectedValues =
+    property?.definition.type === "person"
+      ? contentDatabasePersonFilterValues(filter.value, viewerEmail)
+      : selectedFilterValues(filter.value).map((candidate) =>
+          candidate.trim().toLowerCase(),
+        );
   const normalizedValue = value.trim().toLowerCase();
   const normalizedFilter = selectedValues[0] ?? "";
   const usesDiscreteValues =
     property?.definition.type === "select" ||
     property?.definition.type === "status" ||
     property?.definition.type === "multi_select" ||
-    property?.definition.type === "person";
+    property?.definition.type === "person" ||
+    property?.definition.type === "form_response";
   if (
     usesDiscreteValues &&
     (filter.operator === "equals" || filter.operator === "contains")
@@ -1181,6 +1197,28 @@ function compareDateToBound(
     contentDatabaseFilterInstant(current, timeZone) -
       new Date(bound.instant).getTime(),
   );
+}
+
+export const CONTENT_DATABASE_FILTER_ME = "@me";
+
+export function contentDatabaseFilterValueIsMe(value: string) {
+  return value.trim().toLowerCase() === CONTENT_DATABASE_FILTER_ME;
+}
+
+export function contentDatabasePersonFilterValues(
+  value: string,
+  viewerEmail: string | null | undefined,
+) {
+  const viewer = viewerEmail?.trim().toLowerCase() ?? "";
+  const people = new Set<string>();
+  for (const selected of selectedFilterValues(value)) {
+    if (contentDatabaseFilterValueIsMe(selected)) {
+      if (viewer) people.add(viewer);
+      continue;
+    }
+    people.add(selected.trim().toLowerCase());
+  }
+  return [...people];
 }
 
 export function selectedFilterValues(value: string) {
@@ -1296,6 +1334,10 @@ function itemFilterCandidateValues(
 function propertyValueText(property: DocumentProperty | null | undefined) {
   if (!property || property.value === null || property.value === undefined) {
     return "";
+  }
+  if (property.definition.type === "form_response") {
+    const response = readContentFormResponse(property.value);
+    return response ? `${response.form} ${response.sender}` : "";
   }
   if (Array.isArray(property.value)) {
     return property.value

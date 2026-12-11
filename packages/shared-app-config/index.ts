@@ -83,34 +83,12 @@ export const WORKSPACE_APP_LIST_FLAG_KEY = "dispatch.workspace-app-list";
 
 const WORKSPACE_APP_ID_PATTERN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
 
-function workspaceAppUrl(
-  value: unknown,
-  pathValue: unknown,
-  baseUrl?: string,
-): string | null {
-  const raw =
-    typeof value === "string" && value.trim()
-      ? value.trim()
-      : typeof pathValue === "string" && pathValue.trim()
-        ? pathValue.trim()
-        : "";
-  if (!raw) return null;
-
-  try {
-    const parsed = new URL(raw, baseUrl);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      return null;
-    }
-    return parsed.toString();
-  } catch (error) {
-    void error;
-    return null;
-  }
-}
-
 export function normalizeWorkspaceAppConfigs(
   payload: unknown,
-  options: { baseUrl?: string; excludeDispatch?: boolean } = {},
+  options: {
+    launchUrl: (appId: string) => string | null;
+    excludeDispatch?: boolean;
+  },
 ): AppConfig[] {
   const rawApps = Array.isArray((payload as { apps?: unknown[] })?.apps)
     ? (payload as { apps: unknown[] }).apps
@@ -134,11 +112,7 @@ export function normalizeWorkspaceAppConfigs(
       continue;
     }
 
-    const url = workspaceAppUrl(
-      record.url ?? record.builderUrl,
-      record.path,
-      options.baseUrl,
-    );
+    const url = options.launchUrl(id);
     if (!url) continue;
     const name =
       typeof record.name === "string" && record.name.trim()

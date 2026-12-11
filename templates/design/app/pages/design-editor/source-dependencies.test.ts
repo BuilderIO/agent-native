@@ -6,6 +6,7 @@ import {
   createSourceDependencyIndex,
   scheduleSourceDependencies,
   sourceDependencyIds,
+  sourceReferences,
 } from "./source-dependencies";
 import type { SourceHydrationState } from "./source-hydration";
 
@@ -74,6 +75,72 @@ describe("source dependencies", () => {
       ),
     ).toContain(".card { color: red }");
     expect(reads).not.toContain("other");
+  });
+  it("reads references past a quote of the other kind and a huge data URL", () => {
+    const files = [
+      { id: "root", filename: "index.html" },
+      { id: "a", filename: "a.css" },
+      { id: "b", filename: "b.js" },
+      { id: "c", filename: "c.css" },
+    ];
+    const html = [
+      `<img alt='x' src="data:image/png;base64,${"A".repeat(2_000_000)}">`,
+      `<link href='a.css'>`,
+      `<script src="b.js"></script>`,
+      `<link href="multi\nline.css"><link href="c.css">`,
+    ].join("\n");
+    const result = sourceDependencyIds(files, ["root"], (id) =>
+      id === "root"
+        ? { status: "ready", content: html, updatedAt: "1" }
+        : { status: "unloaded" },
+    );
+    expect(result.ids).toEqual(["root", "a", "b", "c"]);
+  });
+  it("finds the same references as the lazy pattern it replaced", () => {
+    const lazy =
+      /<(?:link|script|img|source|use)\b[^>]*?\b(?:href|src)\s*=\s*(["'])(.*?)\1/gi;
+    const samples = [
+      '<link rel="stylesheet" href="a.css"><script src=\'b.js\'></script>',
+      '<img alt="it\'s" src="c.png"><use href="#icon"><source SRC = "d.webm">',
+      '<script>const s = "src=\'x\'"</script><link href="e.css">',
+      '<a href="nav.html"><link\n  href="f.css"\n>',
+      '<img src="line\nbreak.png"><img src="g.png">',
+      '<link href="unterminated.css><link href="h.css">',
+      "<img src=''><img src=\"\">",
+      "<svg><use xlink:href='#x'></use><use href=\"y.svg#z\"></use></svg>",
+    ];
+    for (const html of samples) {
+      expect(sourceReferences(html)).toEqual(
+        [...html.matchAll(lazy)].map((match) => match[2]),
+      );
+    }
+  });
+  it("rescans a source whose body changed", () => {
+    const files = [
+      { id: "root", filename: "index.html" },
+      { id: "a", filename: "a.css" },
+      { id: "b", filename: "b.css" },
+    ];
+    const index = createSourceDependencyIndex(files);
+    const before: SourceHydrationState = {
+      status: "ready",
+      content: '<link href="a.css">',
+      updatedAt: "1",
+    };
+    const after: SourceHydrationState = {
+      status: "ready",
+      content: '<link href="b.css">',
+      updatedAt: "2",
+    };
+    const idsFor = (state: SourceHydrationState) =>
+      sourceDependencyIds(
+        files,
+        ["root"],
+        (id) => (id === "root" ? state : { status: "unloaded" }),
+        index,
+      ).ids;
+    expect(idsFor(before)).toEqual(["root", "a"]);
+    expect(idsFor(after)).toEqual(["root", "b"]);
   });
   it("reports dependency overflow instead of loading an unbounded graph", () => {
     const files = [

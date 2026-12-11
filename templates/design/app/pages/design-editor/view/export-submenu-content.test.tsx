@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { Menu, MenuPopup } from "@agent-native/toolkit/ui/base-ui/menu";
 import {
   Children,
   act,
@@ -10,11 +11,6 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-} from "@/components/ui/dropdown-menu";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -132,10 +128,10 @@ async function mount(generating: boolean) {
   await act(async () => {
     root.render(
       createElement(
-        DropdownMenu,
+        Menu,
         { open: true },
         createElement(
-          DropdownMenuContent,
+          MenuPopup,
           null,
           createElement(ExportMenuItems, props({ generating })),
         ),

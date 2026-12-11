@@ -93,11 +93,13 @@ function expectNoDefaultCdnCacheHeaders(response: Response) {
 
 describe("createH3SSRHandler", () => {
   beforeEach(() => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "");
     resetAppConfigForTests();
     defineAppConfig({ app: { homePath: "/home" } });
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     resetAppConfigForTests();
     delete process.env.APP_BASE_PATH;
     delete process.env.VITE_APP_BASE_PATH;
@@ -295,6 +297,28 @@ describe("createH3SSRHandler", () => {
     expect(handoff).toBeGreaterThan(html.indexOf("<head>"));
     expect(handoff).toBeLessThan(html.indexOf("</head>"));
     expect(handoff).toBeLessThan(html.indexOf("<body>"));
+  });
+
+  it("leaves shared workspace root navigation to the app instead of a second home handoff", async () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    defineAppConfig({
+      workspace: { isWorkspace: true, authMode: "shared" },
+      app: { homePath: "/home" },
+    });
+    mocks.requestHandler.mockResolvedValueOnce(
+      new Response("<html><head></head><body>app</body></html>", {
+        headers: { "content-type": "text/html" },
+      }),
+    );
+    const handler = createH3SSRHandler(() => ({})) as any;
+    const response = await handler(createEvent("/"));
+    const html = await response.text();
+    expect(html).not.toContain("data-agent-native-auth-redirect");
+    expect(html).toContain('"appHomePath":"/home"');
+    expect(response.headers.get("cache-control")).toBe(
+      CHUNK_RECOVERY_BROWSER_CACHE_CONTROL,
+    );
+    expect(mocks.getSession).not.toHaveBeenCalled();
   });
 
   it("only adds the auth handoff to the public root shell", async () => {
@@ -1077,6 +1101,19 @@ describe("createH3SSRHandler", () => {
     expect(mocks.requestHandler).not.toHaveBeenCalled();
   });
 
+  it("tells browsers not to keep the answer for a missing file", async () => {
+    const handler = createH3SSRHandler(() => ({})) as unknown as (
+      event: ReturnType<typeof createEvent>,
+    ) => Promise<Response>;
+
+    const response = await handler(createEvent("/assets/removed-1a2b3c.js"));
+
+    expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("cdn-cache-control")).toBe("no-store");
+    expect(response.headers.get("netlify-cdn-cache-control")).toBe("no-store");
+  });
+
   it("prefixes root-relative links in mounted SSR HTML", async () => {
     process.env.APP_BASE_PATH = "/docs";
     mocks.requestHandler.mockResolvedValueOnce(
@@ -1426,6 +1463,79 @@ describe("createH3SSRHandler", () => {
       expect(response.headers.get("netlify-cdn-cache-control")).toBeNull();
     });
 
+    it.each(["1", "true", "on", "yes"])(
+      "revalidates workspace documents with %s while retaining the deployment CDN cache",
+      async (value) => {
+        vi.stubEnv("AGENT_NATIVE_WORKSPACE", value);
+        try {
+          mockHtmlResponse();
+          const handler = createH3SSRHandler(() => ({})) as any;
+          const response = await handler(createEvent("/"));
+          expect(response.headers.get("cache-control")).toBe(
+            CHUNK_RECOVERY_BROWSER_CACHE_CONTROL,
+          );
+          expect(response.headers.get("cdn-cache-control")).toBe(
+            DEFAULT_SSR_CDN_CACHE_CONTROL,
+          );
+          expect(response.headers.get("netlify-cdn-cache-control")).toBe(
+            DEFAULT_SSR_NETLIFY_CDN_CACHE_CONTROL,
+          );
+        } finally {
+          vi.unstubAllEnvs();
+        }
+      },
+    );
+
+    it("keeps workspace no-store responses uncached", async () => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      try {
+        process.env.AGENT_NATIVE_SSR_CACHE = "off";
+        mockHtmlResponse();
+        const handler = createH3SSRHandler(() => ({})) as any;
+        const response = await handler(createEvent("/"));
+        expectCacheHeaders(response, "no-store");
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    });
+
+    it("preserves workspace route caps and recovery cache bypass", async () => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      try {
+        const handler = createH3SSRHandler(() => ({})) as any;
+        mockHtmlResponse({ [SSR_MAX_AGE_HEADER]: "20" });
+        const capped = await handler(createEvent("/page"));
+        expect(capped.headers.get("cache-control")).toBe(
+          CHUNK_RECOVERY_BROWSER_CACHE_CONTROL,
+        );
+        expect(capped.headers.get("cdn-cache-control")).toBe(
+          "public, s-maxage=20, stale-while-revalidate=20",
+        );
+        mockHtmlResponse({ [SSR_MAX_AGE_HEADER]: "0" });
+        expectCacheHeaders(await handler(createEvent("/page")), "no-store");
+        for (const pathname of [
+          `/page${CHUNK_RECOVERY_PATH_SUFFIX}`,
+          `/page${CHUNK_RECOVERY_PATH_SUFFIX}.data`,
+        ]) {
+          mockHtmlResponse();
+          const response = await handler(createEvent(pathname));
+          expect(response.headers.get("cdn-cache-control")).toBe("no-store");
+          expect(response.headers.get("netlify-cdn-cache-control")).toBe(
+            "no-store",
+          );
+        }
+        mocks.requestHandler.mockResolvedValueOnce(
+          new Response('{"ok":true}', {
+            headers: { "content-type": "application/json" },
+          }),
+        );
+        const json = await handler(createEvent("/plain-json"));
+        expect(json.headers.get("cache-control")).toBeNull();
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    });
+
     it("keeps the default policy byte-identical when unset", async () => {
       expect(process.env.AGENT_NATIVE_SSR_CACHE).toBeUndefined();
       mockHtmlResponse();
@@ -1583,6 +1693,72 @@ describe("createH3SSRHandler", () => {
           process.env.NODE_ENV = previousNodeEnv;
         }
       }
+    });
+  });
+
+  describe("public HTML CORS for MCP App single-frame transplant", () => {
+    const asHandler = (handler: ReturnType<typeof createH3SSRHandler>) =>
+      handler as unknown as (
+        event: ReturnType<typeof createEvent>,
+      ) => Promise<Response>;
+
+    it("sets Access-Control-Allow-Origin: * on 2xx/3xx HTML shells without Vary: Origin", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>ok</body></html>", {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+
+      const response = await handler(createEvent("/home"));
+
+      expect(response.headers.get("access-control-allow-origin")).toBe("*");
+      expect(response.headers.get("vary")).toBeNull();
+    });
+
+    it("does not overwrite an existing Access-Control-Allow-Origin header", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>ok</body></html>", {
+          status: 200,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "access-control-allow-origin": "https://example.com",
+          },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+
+      const response = await handler(createEvent("/home"));
+
+      expect(response.headers.get("access-control-allow-origin")).toBe(
+        "https://example.com",
+      );
+    });
+
+    it("does not add Access-Control-Allow-Origin to non-HTML or error responses", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response('{"ok":true}', {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+      const jsonResponse = await handler(createEvent("/data.json"));
+      expect(
+        jsonResponse.headers.get("access-control-allow-origin"),
+      ).toBeNull();
+
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>not found</body></html>", {
+          status: 404,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
+      const notFoundResponse = await handler(createEvent("/missing"));
+      expect(
+        notFoundResponse.headers.get("access-control-allow-origin"),
+      ).toBeNull();
     });
   });
 });

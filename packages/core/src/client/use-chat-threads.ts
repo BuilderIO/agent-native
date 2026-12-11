@@ -3,6 +3,10 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { AGENT_CHAT_THREAD_ABSENCE_HEADER } from "../shared/agent-chat.js";
 import { agentNativePath } from "./api-path.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
+import {
+  finishChatTitleGeneration,
+  startChatTitleGeneration,
+} from "./chat-title-generation.js";
 import { reportWriteFailure } from "./write-failure-event.js";
 
 export interface ChatThreadScope {
@@ -27,6 +31,7 @@ export type ChatThreadVisibility = "private" | "org" | "public";
 
 export interface ChatThreadSummary {
   id: string;
+  editRootId?: string;
   title: string;
   preview: string;
   messageCount: number;
@@ -101,6 +106,7 @@ export interface UseChatThreadsOptions {
   routeThreadId?: string | null;
   includeExternal?: boolean;
   includeHidden?: boolean;
+  collapseEdits?: boolean;
   isolateHistoryByScope?: boolean;
   /** Narrows the history list and search. Defaults to `all`. */
   ownership?: ChatThreadOwnership;
@@ -191,6 +197,7 @@ export interface ChatThreadListPageRequest {
   includeExternal?: boolean;
   includeArchived?: boolean;
   includeHidden?: boolean;
+  collapseEdits?: boolean;
   scope?: ChatThreadScope | null;
 }
 
@@ -279,6 +286,7 @@ async function requestChatThreadListPage(
   if (request.includeExternal) params.set("includeExternal", "1");
   if (request.includeArchived) params.set("includeArchived", "1");
   if (request.includeHidden) params.set("includeHidden", "1");
+  if (request.collapseEdits) params.set("collapseEdits", "1");
   appendChatThreadScopeParams(params, request.scope);
   const search = params.toString();
   const res = await fetch(`${apiUrl}/threads${search ? `?${search}` : ""}`);
@@ -337,7 +345,11 @@ export class ChatThreadMutationError extends Error {
 export async function hideChatThread(
   threadId: string,
   hidden: boolean,
-  options: { apiUrl?: string; scope?: ChatThreadScope | null } = {},
+  options: {
+    apiUrl?: string;
+    scope?: ChatThreadScope | null;
+    collapseEdits?: boolean;
+  } = {},
 ): Promise<boolean> {
   const apiUrl = options.apiUrl ?? agentNativePath("/_agent-native/agent-chat");
   const response = await fetch(
@@ -348,7 +360,10 @@ export async function hideChatThread(
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ hidden }),
+      body: JSON.stringify({
+        hidden,
+        ...(options.collapseEdits ? { collapseEdits: true } : {}),
+      }),
     },
   );
   if (!response.ok) throw new ChatThreadMutationError(response.status);
@@ -363,6 +378,7 @@ async function fetchThreadListPage(
   scope?: ChatThreadScope | null,
   ownership?: ChatThreadOwnership,
   includeHidden = false,
+  collapseEdits = false,
 ): Promise<ChatThreadSummary[] | undefined> {
   // The lifecycle list keeps optimistic local drafts beside server rows, so it
   // tolerates summaries without ownership metadata; the ownership-aware lists
@@ -375,6 +391,7 @@ async function fetchThreadListPage(
       scope,
       ownership,
       includeHidden,
+      collapseEdits,
     });
     return page.threads as ChatThreadSummary[];
   } catch (error) {
@@ -606,6 +623,7 @@ export function useChatThreads(
   const restoreActiveThread = options?.restoreActiveThread !== false;
   const includeExternal = options?.includeExternal === true;
   const includeHidden = options?.includeHidden === true;
+  const collapseEdits = options?.collapseEdits === true;
   const ownership = options?.ownership;
   const isolateHistoryByScope = options?.isolateHistoryByScope === true;
   const browserTabId =
@@ -1140,6 +1158,7 @@ export function useChatThreads(
           historyScope,
           ownership,
           includeHidden,
+          collapseEdits,
         );
         if (requestId !== latestFetchRequestRef.current) return undefined;
         if (!loaded) {
@@ -1338,7 +1357,7 @@ export function useChatThreads(
               if (local.preview) next.preview = local.preview;
               if (local.title) next.title = local.title;
             }
-            if (local.scope && !server.scope) {
+            if (local.scope && newlyCreatedRef.current.has(server.id)) {
               next.scope = local.scope;
             }
             return next;
@@ -1385,6 +1404,7 @@ export function useChatThreads(
       historyScopeKey,
       includeExternal,
       includeHidden,
+      collapseEdits,
       isolateHistory,
       ownership,
       routeControlsActiveThread,
@@ -1726,7 +1746,10 @@ export function useChatThreads(
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ pinned }),
+            body: JSON.stringify({
+              pinned,
+              ...(collapseEdits ? { collapseEdits: true } : {}),
+            }),
           },
         );
         if (!res.ok) {
@@ -1745,7 +1768,7 @@ export function useChatThreads(
         return false;
       }
     },
-    [apiUrl, fetchThreads, historyScope],
+    [apiUrl, fetchThreads, historyScope, collapseEdits],
   );
 
   const hideThread = useCallback(
@@ -1764,6 +1787,7 @@ export function useChatThreads(
         return await hideChatThread(threadId, hidden, {
           apiUrl,
           scope: historyScope,
+          collapseEdits,
         });
       } catch (error) {
         if (previous)
@@ -1777,7 +1801,7 @@ export function useChatThreads(
         throw error;
       }
     },
-    [apiUrl, historyScope],
+    [apiUrl, historyScope, collapseEdits],
   );
 
   const archiveThread = useCallback(
@@ -1822,7 +1846,10 @@ export function useChatThreads(
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ archived: true }),
+            body: JSON.stringify({
+              archived: true,
+              ...(collapseEdits ? { collapseEdits: true } : {}),
+            }),
           },
         );
         if (!res.ok) {
@@ -1844,7 +1871,7 @@ export function useChatThreads(
         return false;
       }
     },
-    [apiUrl, fetchThreads, historyScope],
+    [apiUrl, fetchThreads, historyScope, collapseEdits],
   );
 
   const renameThread = useCallback(
@@ -1883,7 +1910,10 @@ export function useChatThreads(
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ title: nextTitle }),
+            body: JSON.stringify({
+              title: nextTitle,
+              ...(collapseEdits ? { collapseEdits: true } : {}),
+            }),
           },
         );
         if (!res.ok) {
@@ -1904,6 +1934,7 @@ export function useChatThreads(
       clearUserRenamedThread,
       fetchThreads,
       historyScope,
+      collapseEdits,
       markUserRenamedThread,
     ],
   );
@@ -2014,7 +2045,7 @@ export function useChatThreads(
       try {
         const res = await fetch(
           withChatThreadScope(
-            `${apiUrl}/threads/${encodeURIComponent(id)}`,
+            `${apiUrl}/threads/${encodeURIComponent(id)}${collapseEdits ? "?collapseEdits=1" : ""}`,
             historyScope,
           ),
           {
@@ -2041,7 +2072,7 @@ export function useChatThreads(
         }
       }
     },
-    [apiUrl, clearUserRenamedThread, createThread, historyScope],
+    [apiUrl, clearUserRenamedThread, createThread, historyScope, collapseEdits],
   );
 
   // Reads scope through refs so this callback survives every setThreads. Scope
@@ -2104,6 +2135,13 @@ export function useChatThreads(
         };
         let saved = await putThread();
         if (saved.absent) {
+          if (
+            serverConfirmedThreadIdsRef.current.has(
+              serverConfirmedThreadKey(apiUrl, historyScopeKey, id),
+            )
+          ) {
+            return false;
+          }
           const created = await fetch(
             withChatThreadScope(`${apiUrl}/threads`, historyScope),
             {
@@ -2214,11 +2252,11 @@ export function useChatThreads(
     ],
   );
 
-  const generateTitle = useCallback(
+  const requestTitle = useCallback(
     async (
       threadId: string,
       message: string,
-      selection: { engine?: string; model?: string } = {},
+      selection: { engine?: string; model?: string },
     ): Promise<string | null> => {
       try {
         const res = await fetch(`${apiUrl}/generate-title`, {
@@ -2244,6 +2282,20 @@ export function useChatThreads(
       }
     },
     [apiUrl],
+  );
+
+  const generateTitle = useCallback(
+    async (
+      threadId: string,
+      message: string,
+      selection: { engine?: string; model?: string } = {},
+    ): Promise<string | null> => {
+      startChatTitleGeneration(threadId);
+      const title = await requestTitle(threadId, message, selection);
+      finishChatTitleGeneration(threadId, title);
+      return title;
+    },
+    [requestTitle],
   );
 
   const forkThread = useCallback(
@@ -2359,6 +2411,7 @@ export function useChatThreads(
       try {
         const params = new URLSearchParams({ q: query });
         if (includeExternal) params.set("includeExternal", "1");
+        if (collapseEdits) params.set("collapseEdits", "1");
         if (includeHidden) params.set("includeHidden", "1");
         if (ownership && ownership !== "all") {
           params.set("ownership", ownership);
@@ -2385,6 +2438,7 @@ export function useChatThreads(
       historyScope,
       includeExternal,
       includeHidden,
+      collapseEdits,
       isolateHistory,
       ownership,
     ],
@@ -2454,11 +2508,35 @@ export function useChatThreads(
     void fetchThreads();
   }, [fetchThreads]);
 
-  const visibleThreads = useMemo(
-    () =>
-      includeHidden ? threads : threads.filter((thread) => !thread.hiddenAt),
-    [includeHidden, threads],
-  );
+  const visibleThreads = useMemo(() => {
+    const visible = includeHidden
+      ? threads
+      : threads.filter((thread) => !thread.hiddenAt);
+    if (!collapseEdits) return visible;
+    // Explicit opens stay in internal state for active-thread operations, but
+    // must not add older versions back to the collapsed history list.
+    const groups = new Map<string, ChatThreadSummary>();
+    for (const thread of visible) {
+      const key = JSON.stringify([
+        thread.ownerEmail?.toLowerCase() ?? null,
+        thread.orgId ?? null,
+        thread.source?.appId ?? null,
+        thread.scope?.type ?? null,
+        thread.scope?.id ?? null,
+        thread.editRootId ?? thread.id,
+      ]);
+      const previous = groups.get(key);
+      const newest =
+        !previous ||
+        thread.createdAt > previous.createdAt ||
+        (thread.createdAt === previous.createdAt && thread.id > previous.id)
+          ? thread
+          : previous;
+      const pinnedAt = Math.max(previous?.pinnedAt ?? 0, thread.pinnedAt ?? 0);
+      groups.set(key, pinnedAt ? { ...newest, pinnedAt } : newest);
+    }
+    return sortThreadSummaries([...groups.values()]);
+  }, [collapseEdits, includeHidden, threads]);
 
   return {
     threads: visibleThreads,

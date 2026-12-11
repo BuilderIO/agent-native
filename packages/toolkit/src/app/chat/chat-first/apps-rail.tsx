@@ -126,6 +126,13 @@ function AppContextMenuContent({
 }) {
   return (
     <ContextMenuContent>
+      {app.href ? (
+        <ContextMenuItem asChild>
+          <a href={app.href} target="_blank" rel="noreferrer">
+            {copy("openInNewTab")}
+          </a>
+        </ContextMenuItem>
+      ) : null}
       <ContextMenuItem onSelect={() => onTogglePinned(app.id)}>
         {onMove
           ? copy(pinned ? "removePinned" : "pinTop")
@@ -537,7 +544,7 @@ export const ChatFirstAppsRail = memo(function ChatFirstAppsRail({
           {error ? (
             <span
               role="img"
-              className="size-1.5 rounded-full bg-[hsl(var(--agent-kit-warning))]"
+              className="size-1.5 rounded-full bg-status-warning"
               title={error}
               aria-label={error}
             />
@@ -690,7 +697,7 @@ export const ChatFirstAppsRail = memo(function ChatFirstAppsRail({
               onClick={onRetry}
               aria-label={error}
             >
-              <span className="size-1.5 rounded-full bg-[hsl(var(--agent-kit-warning))]" />
+              <span className="size-1.5 rounded-full bg-status-warning" />
               {onRetry ? copy("retry") : copy("appsLoadError")}
             </button>
           </TooltipTrigger>
