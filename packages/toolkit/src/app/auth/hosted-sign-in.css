@@ -5,18 +5,79 @@ body:has(.hosted-sign-in) {
 
 .hosted-sign-in {
   --auth-wave-bg: var(--surface-canvas);
-  --grid-backdrop-opacity: 0.5;
   background: var(--surface-canvas);
   color: var(--fg-default);
   font-family: var(--font-family-sans);
 }
 
 .hosted-sign-in .auth-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
   padding: var(--space-9) var(--space-4);
 }
 
+.hosted-sign-in .hosted-sign-in-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hosted-sign-in .hosted-sign-in-header .hosted-sign-in-mark {
+  margin-bottom: var(--space-1);
+}
+
+.hosted-sign-in .hosted-sign-in-header h1 {
+  margin: 0;
+  color: var(--fg-default);
+  text-align: center;
+  font: var(--font-weight-semibold) var(--font-size-5) / var(--line-height-5)
+    var(--font-family-heading);
+  overflow-wrap: anywhere;
+}
+
+.hosted-sign-in .hosted-sign-in-header .subtitle {
+  margin: 0;
+  color: var(--fg-muted);
+  text-align: center;
+  font: var(--font-size-2) / var(--line-height-2) var(--font-family-sans);
+}
+
+.hosted-sign-in .hosted-sign-in-legal-footer {
+  width: 100%;
+  max-width: 24rem;
+  margin-top: var(--space-2);
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+.hosted-sign-in .hosted-sign-in-legal-footer .legal-note {
+  margin: 0;
+  text-align: center;
+  color: var(--fg-subtle);
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.hosted-sign-in .hosted-sign-in-legal-footer .legal-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hosted-sign-in .hosted-sign-in-legal-footer .legal-note a:hover {
+  color: var(--fg-muted);
+}
+
 .hosted-sign-in .hosted-sign-in-card {
-  max-width: calc(var(--space-9) * 6);
+  max-width: 24rem;
   margin-inline: auto;
   align-self: center;
 }
@@ -54,6 +115,22 @@ body:has(.hosted-sign-in) {
   margin: 0;
 }
 
+.hosted-sign-in .social-signin-providers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hosted-sign-in
+  .social-signin-providers
+  > :is(.google-signin, .chatgpt-signin) {
+  margin-top: 0;
+}
+
+.hosted-sign-in .google-debug:empty {
+  display: none;
+}
+
 .hosted-sign-in .auth-fields[hidden] {
   display: none;
 }
@@ -80,8 +157,19 @@ body:has(.hosted-sign-in) {
 
 .hosted-sign-in
   .hosted-sign-in-card
-  :is(.link-button, .legal-note, .legal-note a, .magic-link-success-copy) {
+  :is(.link-button, .magic-link-success-copy) {
   color: var(--fg-muted);
+}
+
+.hosted-sign-in .hosted-sign-in-card .legal-note {
+  color: var(--fg-subtle);
+  font-size: var(--font-size-0, 0.6875rem);
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+.hosted-sign-in .hosted-sign-in-card .legal-note a {
+  color: inherit;
 }
 
 .hosted-sign-in .hosted-sign-in-card :is(.link-button, .legal-note a):hover {
