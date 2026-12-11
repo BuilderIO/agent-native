@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// oracle-change(templates/design/app/components/home/HomeShaderBackdrop.test.tsx): this replaces assertions for the removed WebGPU fallback with static-backdrop and adapter-request coverage.
 
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
