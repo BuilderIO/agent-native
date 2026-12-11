@@ -112,7 +112,7 @@ pub(crate) fn is_duplex_call_app(bundle_id: &str) -> bool {
 /// Which per-process audio signals count as "the app is in a call".
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum AudioRule {
+pub(crate) enum AudioRule {
     /// The microphone is running.
     Input,
     /// Microphone and playback run together (call start for duplex apps).
@@ -120,11 +120,6 @@ enum AudioRule {
     /// Microphone or playback runs (call still going for duplex apps: a
     /// muted participant releases the mic while remote audio keeps playing).
     InputOrOutput,
-}
-
-#[cfg(target_os = "macos")]
-pub(crate) fn call_app_uses_microphone(bundle_ids: &[String]) -> Option<bool> {
-    call_matching_process_microphone(bundle_ids, None, AudioRule::Input)
 }
 
 /// Whether a call that is already being recorded is still going. Duplex apps
@@ -159,12 +154,9 @@ pub(crate) fn combine_call_states(
     Some(false)
 }
 
-/// Like [`call_app_uses_microphone`], but only reports a call while the app
-/// both captures and plays audio. Apps that also record voice or video
-/// messages (Slack) capture without playing; a live call does both.
 #[cfg(target_os = "macos")]
-pub(crate) fn call_app_uses_duplex_audio(bundle_ids: &[String]) -> Option<bool> {
-    call_matching_process_microphone(bundle_ids, None, AudioRule::InputAndOutput)
+pub(crate) fn call_app_audio(bundle_ids: &[String], rule: AudioRule) -> Option<bool> {
+    call_matching_process_microphone(bundle_ids, None, rule)
 }
 
 #[cfg(target_os = "macos")]
@@ -189,6 +181,27 @@ pub(crate) fn duplex_audio_state(
         return None;
     }
     Some(false)
+}
+
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+pub(crate) fn audio_state(
+    rule: AudioRule,
+    any_input: bool,
+    any_output: bool,
+    input_unreadable: bool,
+    output_unreadable: bool,
+) -> Option<bool> {
+    match rule {
+        AudioRule::Input if any_input => Some(true),
+        AudioRule::Input if input_unreadable => None,
+        AudioRule::Input => Some(false),
+        AudioRule::InputAndOutput => {
+            duplex_audio_state(any_input, any_output, input_unreadable, output_unreadable)
+        }
+        AudioRule::InputOrOutput => {
+            either_audio_state(any_input, any_output, input_unreadable, output_unreadable)
+        }
+    }
 }
 
 /// Combines per-process audio states for a call that is already running:
@@ -397,14 +410,14 @@ fn call_matching_process_microphone(
         }
     }
 
-    match rule {
-        AudioRule::InputAndOutput => {
-            return duplex_audio_state(any_input, any_output, unreadable_input, unreadable_output);
-        }
-        AudioRule::InputOrOutput => {
-            return either_audio_state(any_input, any_output, unreadable_input, unreadable_output);
-        }
-        AudioRule::Input => {}
+    if rule != AudioRule::Input {
+        return audio_state(
+            rule,
+            any_input,
+            any_output,
+            unreadable_input,
+            unreadable_output,
+        );
     }
 
     if expected_pid.is_some()

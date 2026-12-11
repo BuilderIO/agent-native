@@ -89,7 +89,7 @@ const MIC_DWELL: Duration = Duration::from_secs(3);
 
 /// Slack also captures audio for voice and video messages. Those never play
 /// audio while recording, so Slack must capture and play at once
-/// (`call_app_uses_duplex_audio`), and hold that for longer than a native call
+/// (`AudioRule::InputAndOutput`), and hold that for longer than a native call
 /// app before it counts as a huddle.
 const SLACK_MIC_DWELL: Duration = Duration::from_secs(15);
 
@@ -246,10 +246,23 @@ struct CallEvidence {
     mic_was_authoritative: bool,
     /// Overrides `MIC_DWELL` for platforms that need a longer confirmation.
     mic_dwell: Option<Duration>,
+    call_confirmed: bool,
 }
 
 fn requires_duplex_audio(platform: &str) -> bool {
     DUPLEX_AUDIO_PLATFORMS.contains(&platform)
+}
+
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn native_audio_rule(platform: &str, evidence: &CallEvidence) -> crate::call_activity::AudioRule {
+    use crate::call_activity::AudioRule;
+    if !requires_duplex_audio(platform) {
+        AudioRule::Input
+    } else if evidence.call_confirmed {
+        AudioRule::InputOrOutput
+    } else {
+        AudioRule::InputAndOutput
+    }
 }
 
 impl CallEvidence {
@@ -273,7 +286,8 @@ impl CallEvidence {
         match mic {
             Some(true) => {
                 self.mic_last_true = Some(now);
-                self.mic_since.get_or_insert(now);
+                let since = *self.mic_since.get_or_insert(now);
+                self.call_confirmed |= now.saturating_duration_since(since) >= self.dwell();
                 self.mic_silent_since = None;
                 self.mic_unreadable_since = None;
             }
@@ -302,6 +316,7 @@ impl CallEvidence {
 
     fn end_call(&mut self, now: Instant) {
         self.call_ended = true;
+        self.call_confirmed = false;
         self.mic_since = None;
         self.mic_last_true = None;
         self.mic_silent_since = None;
@@ -575,7 +590,11 @@ impl DetectionEngine {
     ) -> Option<String> {
         let now_ts = chrono::Utc::now().timestamp();
         self.inner.retain_live_cooldowns(now_ts);
-        let evidence = self.inner.evidence.entry(platform.to_string()).or_default();
+        let evidence = self
+            .inner
+            .evidence
+            .entry(platform.to_string())
+            .or_insert_with(|| CallEvidence::for_platform(platform));
         evidence.observe(now, mic, frontmost);
         let call_state = evidence.classify(now, mic, frontmost);
         let ended = evidence.take_call_ended();
@@ -605,11 +624,13 @@ impl DetectionEngine {
         let candidate = active_browser_candidate(front);
         let mut events = Vec::new();
         for (platform, _) in platform_titles() {
-            let mic =
-                crate::call_activity::call_app_uses_microphone(&bundles_for_platform(platform));
-            if let Some(platform) =
-                self.observe_native(now, platform, mic, front_platform == Some(platform))
-            {
+            let rule = native_audio_rule(
+                platform,
+                &self.inner.evidence.get(platform).copied().unwrap_or_default(),
+            );
+            let mic = crate::call_activity::call_app_audio(&bundles_for_platform(platform), rule);
+            let frontmost = !requires_duplex_audio(platform) && front_platform == Some(platform);
+            if let Some(platform) = self.observe_native(now, platform, mic, frontmost) {
                 events.push(detection_event(&platform, DetectionEvidence::Strong, None));
             }
         }
@@ -896,18 +917,19 @@ async fn tick_macos(
     let mut confirmed: Option<(&'static str, &'static str, Option<&'static str>)> = None;
     let mut deferred: Vec<&'static str> = Vec::new();
     for (platform, fallback) in platform_titles() {
-        let duplex = requires_duplex_audio(platform);
-        let bundles = bundles_for_platform(platform);
-        let mic = if duplex {
-            crate::call_activity::call_app_uses_duplex_audio(&bundles)
-        } else {
-            crate::call_activity::call_app_uses_microphone(&bundles)
-        };
-        let frontmost = !duplex && front_platform == Some(platform);
-
         let state = app
             .try_state::<AdhocMeetingsWatcherState>()
             .ok_or_else(|| "no AdhocMeetingsWatcherState".to_string())?;
+        let rule = {
+            let g = state.inner.lock().map_err(|e| e.to_string())?;
+            native_audio_rule(
+                platform,
+                &g.evidence.get(platform).copied().unwrap_or_default(),
+            )
+        };
+        let mic = crate::call_activity::call_app_audio(&bundles_for_platform(platform), rule);
+        let frontmost = !requires_duplex_audio(platform) && front_platform == Some(platform);
+
         let mut g = state.inner.lock().map_err(|e| e.to_string())?;
         g.retain_live_cooldowns(now_ts);
 
@@ -1402,6 +1424,51 @@ mod tests {
         }
         let at = start + Duration::from_secs(10);
         assert_eq!(evidence.classify(at, Some(true), false), CallState::Live);
+    }
+
+    #[test]
+    fn a_muted_slack_huddle_stays_live_until_slack_goes_quiet() {
+        use crate::call_activity::audio_state;
+        let start = Instant::now();
+        let mut evidence = CallEvidence::for_platform("slack");
+        let sample = |evidence: &mut CallEvidence, secs: u64, input: bool, output: bool| {
+            let at = start + Duration::from_secs(secs);
+            let rule = native_audio_rule("slack", evidence);
+            let mic = audio_state(rule, input, output, false, false);
+            evidence.observe(at, mic, false);
+            (evidence.classify(at, mic, false), evidence.take_call_ended())
+        };
+
+        for secs in (0..=20).step_by(2) {
+            sample(&mut evidence, secs, true, true);
+        }
+        assert_eq!(sample(&mut evidence, 22, true, true), (CallState::Live, false));
+
+        for secs in (24..=180).step_by(2) {
+            assert_eq!(
+                sample(&mut evidence, secs, false, true),
+                (CallState::Live, false),
+                "muted at {secs}s"
+            );
+        }
+        assert_eq!(
+            sample(&mut evidence, 182, true, true),
+            (CallState::Live, false)
+        );
+
+        let mut ended = false;
+        for secs in (184..=230).step_by(2) {
+            ended |= sample(&mut evidence, secs, false, false).1;
+        }
+        assert!(ended, "leaving the huddle ends the call");
+
+        for secs in (232..=300).step_by(2) {
+            assert_ne!(
+                sample(&mut evidence, secs, true, false).0,
+                CallState::Live,
+                "a voice message after the huddle at {secs}s"
+            );
+        }
     }
 
     #[test]
