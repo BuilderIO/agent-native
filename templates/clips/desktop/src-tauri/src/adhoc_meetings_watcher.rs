@@ -88,7 +88,8 @@ pub(crate) fn detection_event(
 const MIC_DWELL: Duration = Duration::from_secs(3);
 
 /// A browser call site only becomes a call when the browser's microphone was
-/// seen off this recently before it turned on. The browser shares one
+/// seen off this recently before it turned on, or when its first reading is
+/// already on and no other browser call is running. The browser shares one
 /// microphone across all its tabs: a call in one tab must not turn another
 /// call-site tab brought to the front into a second call.
 const BROWSER_MIC_START_WINDOW: Duration = Duration::from_secs(3 * POLL_SECS + 1);
@@ -150,6 +151,7 @@ struct AdhocMeetingsWatcherInner {
     /// For each browser process whose microphone is on: the call site that was
     /// in front when it turned on, if the turn-on was seen in front at all.
     browser_mic_started_on: HashMap<BrowserProcessKey, Option<&'static str>>,
+    browser_mic_read_at: HashMap<BrowserProcessKey, Instant>,
     session_notified: HashMap<String, bool>,
     create_in_doubt_since: HashMap<String, i64>,
 }
@@ -412,6 +414,7 @@ impl AdhocMeetingsWatcherInner {
         self.browser_associations.clear();
         self.browser_mic_off_at.clear();
         self.browser_mic_started_on.clear();
+        self.browser_mic_read_at.clear();
         self.create_in_doubt_since.clear();
         let notified: Vec<String> = self.session_notified.drain().map(|(p, _)| p).collect();
         for platform in notified {
@@ -491,6 +494,13 @@ impl AdhocMeetingsWatcherInner {
             matches!(mic_by_process.get(key), Some(Some(_)))
                 && now.saturating_duration_since(*off_at) <= BROWSER_MIC_START_WINDOW
         });
+        self.browser_mic_read_at
+            .retain(|_, read_at| now.saturating_duration_since(*read_at) <= CALL_END);
+        let recently_read: HashSet<BrowserProcessKey> =
+            self.browser_mic_read_at.keys().copied().collect();
+        for key in mic_by_process.keys() {
+            self.browser_mic_read_at.insert(*key, now);
+        }
         for (key, mic) in mic_by_process {
             match mic {
                 Some(false) => {
@@ -527,7 +537,12 @@ impl AdhocMeetingsWatcherInner {
                         // the origin open while the off reading is recent.
                         continue;
                     }
-                    let origin = front.filter(|front| off_front == Some(*front));
+                    let first_reading_in_front = front.filter(|front| {
+                        !recently_read.contains(key) && !self.browser_call_running(key.1, front)
+                    });
+                    let origin = front
+                        .filter(|front| off_front == Some(*front))
+                        .or(first_reading_in_front);
                     self.browser_mic_started_on.insert(*key, origin);
                 }
                 _ => {}
@@ -648,6 +663,12 @@ impl AdhocMeetingsWatcherInner {
                     .evidence
                     .mic_silent_since
                     .is_none_or(|since| now.saturating_duration_since(since) < MIC_DROP_GRACE)
+        })
+    }
+
+    fn browser_call_running(&self, bundle_id: &str, platform: &str) -> bool {
+        self.browser_associations.values().any(|association| {
+            association.bundle_id == bundle_id || association.platform == platform
         })
     }
 
@@ -1735,6 +1756,82 @@ mod tests {
             assert!(updates.live_platforms.is_empty(), "after {secs}s");
         }
         assert!(state.browser_associations.is_empty());
+    }
+
+    #[test]
+    fn a_call_site_tab_whose_first_microphone_reading_is_on_is_a_call() {
+        let start = Instant::now();
+        let meet = BrowserCallCandidate {
+            pid: 1234,
+            bundle_id: "com.google.chrome",
+            platform: "meet",
+        };
+        let on = browser_mic(meet.pid, Some(true));
+        let mut state = AdhocMeetingsWatcherInner::default();
+
+        state.observe_browser_calls(start, Some(meet), &on);
+        assert_eq!(state.browser_associations["meet"].pid, meet.pid);
+        let confirmed = state.observe_browser_calls(start + Duration::from_secs(4), None, &on);
+        assert_eq!(confirmed.live_platforms, vec!["meet"]);
+
+        let off = browser_mic(meet.pid, Some(false));
+        let mut secs = 6;
+        while state.browser_associations.contains_key("meet") {
+            assert!(secs <= 6 + CALL_END.as_secs() + POLL_SECS, "meet never ended");
+            state.observe_browser_calls(start + Duration::from_secs(secs), None, &off);
+            secs += POLL_SECS;
+        }
+
+        let next = start + Duration::from_secs(secs) + CALL_END + Duration::from_secs(1);
+        state.observe_browser_calls(next, Some(meet), &on);
+        let confirmed = state.observe_browser_calls(next + Duration::from_secs(4), None, &on);
+        assert_eq!(confirmed.live_platforms, vec!["meet"]);
+    }
+
+    #[test]
+    fn a_first_microphone_reading_that_is_on_does_not_take_over_a_running_browser_call() {
+        let start = Instant::now();
+        let zoom = BrowserCallCandidate {
+            pid: 1234,
+            bundle_id: "com.google.chrome",
+            platform: "zoom",
+        };
+        let meet_in_another_process = BrowserCallCandidate {
+            pid: 5678,
+            bundle_id: "com.google.chrome",
+            platform: "meet",
+        };
+        let zoom_in_another_browser = BrowserCallCandidate {
+            pid: 9012,
+            bundle_id: "com.apple.safari",
+            platform: "zoom",
+        };
+        let mut state = AdhocMeetingsWatcherInner::default();
+
+        saw_mic_off(&mut state, zoom, start);
+        state.observe_browser_calls(start, Some(zoom), &browser_mic(zoom.pid, Some(true)));
+
+        for (index, candidate) in [meet_in_another_process, zoom_in_another_browser]
+            .into_iter()
+            .enumerate()
+        {
+            let at = start + Duration::from_secs(10 + 20 * index as u64);
+            let mic = HashMap::from([
+                ((zoom.pid, zoom.bundle_id), Some(true)),
+                ((candidate.pid, candidate.bundle_id), Some(true)),
+            ]);
+            for secs in [0, 2, 4, 6] {
+                let updates = state.observe_browser_calls(
+                    at + Duration::from_secs(secs),
+                    Some(candidate),
+                    &mic,
+                );
+                assert!(updates.ended_platforms.is_empty(), "{candidate:?} after {secs}s");
+                assert_eq!(updates.live_platforms, vec!["zoom"], "{candidate:?} after {secs}s");
+            }
+            assert_eq!(state.browser_associations.len(), 1);
+            assert_eq!(state.browser_associations["zoom"].pid, zoom.pid);
+        }
     }
 
     #[test]
