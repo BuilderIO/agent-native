@@ -1577,7 +1577,7 @@ export function SizingField({
           tooltipLabel={`${axis} size`}
           icon={null}
           value={mixed ? 0 : Math.round(resolvedSize ?? 0)}
-          {...(showWord && !mixed && { textValue: modeLabel })}
+          {...(showWord && !mixed && { textValue: sizeText || modeLabel })}
           onChange={(next, meta) =>
             editableSizeChange(Math.max(0, Math.round(next)), meta)
           }
@@ -1609,7 +1609,7 @@ export function SizingField({
             >
               <span>{axis}</span>
               <span className="min-w-0 grow truncate text-left">
-                {showWord ? modeLabel : sizeText}
+                {sizeText || modeLabel}
               </span>
               <ChevronDownIcon />
             </TooltipTrigger>
