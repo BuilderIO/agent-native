@@ -273,10 +273,34 @@ await test("maps the legacy settings#members expectation to the canonical member
   }
   assert.equal(
     matchesQaUrlExpectation(
+      url("/decks-2/settings/members/"),
+      "decks-2",
+      "/settings#members",
+    ),
+    true,
+  );
+  assert.equal(
+    matchesQaUrlExpectation(
       url("/decks-2/settings/members"),
       "decks-2",
       "/settings#general",
     ),
     false,
   );
+  for (const expectation of [
+    "/settings#members",
+    "^/settings#members$",
+    "/mail-2/settings#members",
+    "^/mail-2/settings#members$",
+  ]) {
+    assert.equal(
+      matchesQaUrlExpectation(
+        url("/mail-2/settings/members"),
+        "mail-2",
+        expectation,
+      ),
+      false,
+      `mail-2 ${expectation}`,
+    );
+  }
 });

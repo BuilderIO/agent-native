@@ -6,6 +6,7 @@ export function matchesQaUrlExpectation(
   expectation: string | RegExp,
 ): boolean {
   if (
+    app === "decks-2" &&
     typeof expectation === "string" &&
     (expectation === "/settings#members" ||
       expectation === "^/settings#members$" ||
@@ -13,7 +14,11 @@ export function matchesQaUrlExpectation(
       expectation === `^/${app}/settings#members$`)
   ) {
     // Legacy mounted-hash target; Decks-2 now routes this pane to /settings/members.
-    return url.pathname === `/${app}/settings/members` && url.search === "";
+    return (
+      (url.pathname === `/${app}/settings/members` ||
+        url.pathname === `/${app}/settings/members/`) &&
+      url.search === ""
+    );
   }
   const pattern =
     typeof expectation === "string" ? new RegExp(expectation) : expectation;
