@@ -326,6 +326,7 @@ function DesignEditor() {
   });
   useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
   const appFramePreview = useLivePatches({
+    designId: editorCore.id ?? "",
     enabled: editorLiveEditsAndPresence.anStudioEnabled,
     files: editorFilesAndSaving.files,
     changes: pendingChanges.changes,

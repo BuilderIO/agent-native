@@ -1410,6 +1410,8 @@ export default {
       codeChanged: "Código cambiado",
       codeChangedHint:
         "Un agente cambió el código de este marco. Abre la app en esta página y elige Actualizar en Capturar.",
+      building: "Compilando",
+      buildFailed: "Error al compilar",
       statusUnknown: "Estado desconocido",
       notInPreview: "No está en la vista previa",
       notInPreviewAtWidth: "No está en la vista previa con este ancho",
@@ -1778,7 +1780,7 @@ export default {
       files: "Archivos modificados: {{files}}",
       filesUnknown: "No se sabe qué archivos cambiaron",
       statusLanded: "Aplicado",
-      statusMissed: "Fallido",
+      statusMissed: "No llegó",
       statusSent: "Esperando actualización",
       statusFailed: "No aplicado",
       switchTitle: "¿Salir con cambios sin construir?",

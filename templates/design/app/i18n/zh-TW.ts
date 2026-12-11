@@ -1556,6 +1556,8 @@ export default {
       codeChanged: "程式碼已變更",
       codeChangedHint:
         "代理程式變更了此畫框的程式碼。在此頁面開啟應用程式，然後在擷取中選擇重新整理。",
+      building: "建置中",
+      buildFailed: "建置失敗",
       statusUnknown: "狀態不明",
       notInPreview: "不在預覽中",
       notInPreviewAtWidth: "此寬度下不在預覽中",
@@ -1916,7 +1918,7 @@ export default {
       files: "已變更的檔案：{{files}}",
       filesUnknown: "無法確定哪些檔案已變更",
       statusLanded: "已生效",
-      statusMissed: "未生效",
+      statusMissed: "未送達",
       statusSent: "等待重新整理",
       statusFailed: "未套用",
       switchTitle: "要帶著尚未建置的變更離開嗎？",

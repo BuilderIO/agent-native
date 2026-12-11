@@ -1395,6 +1395,8 @@ export default {
       codeChanged: "コード変更あり",
       codeChangedHint:
         "エージェントがこのフレームのコードを変更しました。このページでアプリを開き、キャプチャから更新を選んでください。",
+      building: "ビルド中",
+      buildFailed: "ビルド失敗",
       statusUnknown: "状態不明",
       notInPreview: "プレビューにありません",
       notInPreviewAtWidth: "この幅ではプレビューにありません",
@@ -1763,7 +1765,7 @@ export default {
       files: "変更されたファイル: {{files}}",
       filesUnknown: "変更されたファイルは不明です",
       statusLanded: "反映済み",
-      statusMissed: "未反映",
+      statusMissed: "反映されず",
       statusSent: "更新待ち",
       statusFailed: "適用されていません",
       switchTitle: "ビルドしていない変更を残して移動しますか？",

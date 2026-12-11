@@ -1414,6 +1414,8 @@ export default {
       codeChanged: "Code modifié",
       codeChangedHint:
         "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+      building: "Construction en cours",
+      buildFailed: "Échec de la construction",
       statusUnknown: "Statut inconnu",
       notInPreview: "Absent de l'aperçu",
       notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
@@ -1783,7 +1785,7 @@ export default {
       files: "Fichiers modifiés : {{files}}",
       filesUnknown: "Les fichiers modifiés ne sont pas connus",
       statusLanded: "Appliqué",
-      statusMissed: "Manqué",
+      statusMissed: "Non reçu",
       statusSent: "En attente d'actualisation",
       statusFailed: "Non appliqué",
       switchTitle: "Quitter avec des modifications non construites ?",

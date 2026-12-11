@@ -1399,6 +1399,8 @@ export default {
       codeChanged: "تغيّر الكود",
       codeChangedHint:
         "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
+      building: "جارٍ البناء",
+      buildFailed: "فشل البناء",
       statusUnknown: "الحالة غير معروفة",
       notInPreview: "غير معروض في المعاينة",
       notInPreviewAtWidth: "غير معروض في المعاينة بهذا العرض",
@@ -1752,7 +1754,7 @@ export default {
       files: "الملفات المتغيرة: {{files}}",
       filesUnknown: "الملفات التي تغيرت غير معروفة",
       statusLanded: "تم التطبيق",
-      statusMissed: "لم يُطبَّق",
+      statusMissed: "لم يصل",
       statusSent: "بانتظار التحديث",
       statusFailed: "لم يُطبَّق",
       switchTitle: "المغادرة مع تغييرات غير مبنية؟",

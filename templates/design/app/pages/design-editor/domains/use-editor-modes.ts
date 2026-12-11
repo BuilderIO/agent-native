@@ -71,6 +71,7 @@ import {
   resolveCommentModeExit,
 } from "../tool-state";
 import { type EditorMode } from "../types";
+import { useDesignBuildBatch } from "../use-design-build-batch";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
 import type { EditorContentAndComponents } from "./use-editor-content-and-components";
@@ -731,6 +732,7 @@ export function useEditorModes({
         query.state.data?.batch || query.state.data?.running ? 2000 : false,
     },
   );
+  const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
   const appFrameLabels = useMemo(
     () =>
       Object.fromEntries(
@@ -743,13 +745,20 @@ export function useEditorModes({
               (frameStatus.data?.truncated &&
                 !(frame.id in frameStatus.data.frames))
                 ? ("status-unknown" as const)
-                : frameStatus.data?.frames[frame.id]?.codeChanged
-                  ? ("code-changed" as const)
-                  : undefined,
+                : designBuild.frameBadge[frame.id]
+                  ? designBuild.frameBadge[frame.id]
+                  : frameStatus.data?.frames[frame.id]?.codeChanged
+                    ? ("code-changed" as const)
+                    : undefined,
           },
         ]),
       ),
-    [capturedFrames, frameStatus.isError, frameStatus.data],
+    [
+      capturedFrames,
+      frameStatus.isError,
+      frameStatus.data,
+      designBuild.frameBadge,
+    ],
   );
   const appFrameRefresh = useMemo(() => {
     const frame = capturedFrames.find(

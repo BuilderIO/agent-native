@@ -1379,6 +1379,8 @@ export default {
       codeChanged: "코드 변경됨",
       codeChangedHint:
         "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
+      building: "빌드 중",
+      buildFailed: "빌드 실패",
       statusUnknown: "상태 알 수 없음",
       notInPreview: "미리보기에 없음",
       notInPreviewAtWidth: "이 너비에서는 미리보기에 없음",
@@ -1742,7 +1744,7 @@ export default {
       files: "변경된 파일: {{files}}",
       filesUnknown: "어떤 파일이 변경되었는지 알 수 없습니다",
       statusLanded: "반영됨",
-      statusMissed: "누락됨",
+      statusMissed: "반영 안 됨",
       statusSent: "새로 고침 대기 중",
       statusFailed: "적용되지 않음",
       switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",

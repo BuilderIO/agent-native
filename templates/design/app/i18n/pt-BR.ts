@@ -1403,6 +1403,8 @@ export default {
       codeChanged: "Código alterado",
       codeChangedHint:
         "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
+      building: "Compilando",
+      buildFailed: "Falha na compilação",
       statusUnknown: "Status desconhecido",
       notInPreview: "Não está na prévia",
       notInPreviewAtWidth: "Não está na prévia nesta largura",
@@ -1771,7 +1773,7 @@ export default {
       files: "Arquivos alterados: {{files}}",
       filesUnknown: "Não se sabe quais arquivos mudaram",
       statusLanded: "Aplicada",
-      statusMissed: "Perdida",
+      statusMissed: "Não chegou",
       statusSent: "Aguardando atualização",
       statusFailed: "Não aplicada",
       switchTitle: "Sair com alterações não construídas?",

@@ -1,3 +1,4 @@
+import { useActionMutation } from "@agent-native/core/client/hooks";
 import {
   injectSessionReplayIframeBootstrap,
   SESSION_REPLAY_IFRAME_ATTRIBUTE,
@@ -21,6 +22,7 @@ import {
   GradientStop,
   GradientTrack,
 } from "@agent-native/toolkit/ui/base-ui/paint-editor";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { CopyIcon } from "@radix-ui/react-icons";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
@@ -15475,6 +15477,7 @@ const Screen = memo(function Screen({
   onEditBreakpoint,
 }: ScreenProps) {
   const t = useT();
+  const buildFrames = useActionMutation("build-frame-changes");
   const browserOrigin = useBrowserOrigin();
   const lastStaticPreviewSourceRef = useRef<{
     designId: typeof designId;
@@ -15851,7 +15854,46 @@ const Screen = memo(function Screen({
                     : t("designEditor.interactCapture.notInPreview")}
                 </span>
               ) : null}
-              {typeof appFramePending === "number" && appFramePending > 0 ? (
+              {appFrameBadge === "building" ? (
+                <span
+                  data-frame-building-badge
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 type-label-small text-foreground shadow-sm"
+                >
+                  <span className="size-1.5 animate-pulse rounded-full bg-primary" />
+                  {t("designEditor.interactCapture.building")}
+                </span>
+              ) : appFrameBadge === "build-failed" && designId ? (
+                <span
+                  data-frame-build-failed-badge
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-destructive/40 bg-background/95 pl-1.5 type-label-small text-destructive shadow-sm"
+                >
+                  {t("designEditor.interactCapture.buildFailed")}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    radius="full"
+                    loading={buildFrames.isPending}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      buildFrames.mutate(
+                        { designId },
+                        {
+                          onError: (error) =>
+                            toast.add({ type: "error", title: error.message }),
+                        },
+                      );
+                    }}
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                    }}
+                  >
+                    {t("designEditor.build.retry")}
+                  </Button>
+                </span>
+              ) : typeof appFramePending === "number" && appFramePending > 0 ? (
                 <span
                   data-frame-pending-badge
                   className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 type-label-small text-foreground shadow-sm"

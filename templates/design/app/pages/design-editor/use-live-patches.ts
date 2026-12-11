@@ -11,12 +11,14 @@ import {
   isRunningAppScreen,
   postToInteractFrame,
 } from "./interact-capture-frames";
+import { useDesignBuildBatch } from "./use-design-build-batch";
 
 type Capture = Pick<AppFrameCapture, "location"> & { sourceScreenId?: string };
 
 const NO_PREVIEW: Readonly<Record<string, AppFramePreview>> = {};
 
 export function useLivePatches({
+  designId,
   enabled,
   files,
   changes,
@@ -24,6 +26,7 @@ export function useLivePatches({
   captureByFrame,
   liveRoutePaths,
 }: {
+  designId: string;
   enabled: boolean;
   files: readonly { id: string; sourceType?: string }[];
   changes: readonly PendingChange[];
@@ -31,6 +34,7 @@ export function useLivePatches({
   captureByFrame: Readonly<Record<string, Capture>>;
   liveRoutePaths: Readonly<Partial<Record<string, string>>>;
 }): Readonly<Record<string, AppFramePreview>> {
+  const { stateOf } = useDesignBuildBatch(designId, enabled);
   const runningScreenIds = useMemo(
     () => files.filter(isRunningAppScreen).map((file) => file.id),
     [files],
@@ -104,7 +108,7 @@ export function useLivePatches({
             changes,
             elementsByFrame,
             framesOnPage: framesByScreen.get(screenId) ?? new Set<string>(),
-            stateOf: () => "queued",
+            stateOf,
           }),
         });
       }
@@ -121,6 +125,7 @@ export function useLivePatches({
     elementsByFrame,
     captureByFrame,
     liveRoutePaths,
+    stateOf,
     readyCount,
   ]);
 

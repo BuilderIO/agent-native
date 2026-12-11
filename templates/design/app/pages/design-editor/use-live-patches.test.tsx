@@ -11,6 +11,11 @@ import {
 } from "./interact-capture-frames";
 import { useLivePatches } from "./use-live-patches";
 
+vi.mock("./use-design-build-batch", () => {
+  const stateOf = () => "queued" as const;
+  return { useDesignBuildBatch: () => ({ stateOf, frameBadge: {} }) };
+});
+
 vi.mock("./interact-capture-frames", () => ({
   interactFrameForMessage: () => true,
   interactFrameForScreen: vi.fn(),
@@ -45,6 +50,7 @@ let lastPreview: Readonly<Record<string, string>> | undefined;
 
 function Harness() {
   lastPreview = useLivePatches({
+    designId: "design-1",
     enabled: true,
     files: [{ id: "screen-1", sourceType: "localhost" }],
     changes: [change],

@@ -1110,7 +1110,12 @@ export type PendingCounts = Readonly<Record<string, number>> | "unknown";
 
 export interface AppFrameLabel {
   page: string;
-  badge: "code-changed" | "status-unknown" | undefined;
+  badge:
+    | "code-changed"
+    | "status-unknown"
+    | "building"
+    | "build-failed"
+    | undefined;
   preview?: AppFramePreview;
 }
 

@@ -1356,6 +1356,8 @@ export default {
       codeChanged: "代码已更改",
       codeChangedHint:
         "智能体更改了此画框的代码。在此页面打开应用，然后在捕获中选择刷新。",
+      building: "构建中",
+      buildFailed: "构建失败",
       statusUnknown: "状态未知",
       notInPreview: "不在预览中",
       notInPreviewAtWidth: "此宽度下不在预览中",
@@ -1701,7 +1703,7 @@ export default {
       files: "已更改的文件：{{files}}",
       filesUnknown: "不确定哪些文件已更改",
       statusLanded: "已生效",
-      statusMissed: "未生效",
+      statusMissed: "未送达",
       statusSent: "等待刷新",
       statusFailed: "未应用",
       switchTitle: "要带着未构建的更改离开吗？",

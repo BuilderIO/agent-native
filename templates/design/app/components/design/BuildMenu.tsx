@@ -11,7 +11,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/popover";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { Cross2Icon } from "@radix-ui/react-icons";
-import type { PendingChange } from "@shared/pending-changes";
+import { changeKey, type PendingChange } from "@shared/pending-changes";
 
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 import type { PendingChangesState } from "@/pages/design-editor/use-pending-changes";
@@ -80,6 +80,12 @@ export function BuildMenu({
         type: "error",
         title: t("designEditor.build.cannotDismiss"),
       });
+  };
+  const pendingFor = (key: string) =>
+    pending.changes.find((change) => changeKey(change) === key);
+  const discardMissed = (key: string) => {
+    const change = pendingFor(key);
+    if (change) dismiss(change);
   };
   const label = (change: PendingChange) =>
     change.property === "text"
@@ -185,14 +191,25 @@ export function BuildMenu({
                   <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
                     {statusLabel[change.status]}
                     {change.status === "missed" ? (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        loading={retry.isPending}
-                        onClick={() => retryMissed(change)}
-                      >
-                        {t("designEditor.build.retry")}
-                      </Button>
+                      <>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          loading={retry.isPending}
+                          onClick={() => retryMissed(change)}
+                        >
+                          {t("designEditor.build.retry")}
+                        </Button>
+                        {pendingFor(change.key) ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => discardMissed(change.key)}
+                          >
+                            {t("designEditor.build.discard")}
+                          </Button>
+                        ) : null}
+                      </>
                     ) : null}
                   </span>
                 </li>

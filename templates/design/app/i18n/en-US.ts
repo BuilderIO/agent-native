@@ -1320,6 +1320,8 @@ export default {
       codeChanged: "Code changed",
       codeChangedHint:
         "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
+      building: "Building",
+      buildFailed: "Build failed",
       statusUnknown: "Status unknown",
       notInPreview: "Not in preview",
       notInPreviewAtWidth: "Not in preview at this width",
@@ -1684,7 +1686,7 @@ export default {
       files: "Changed files: {{files}}",
       filesUnknown: "Which files changed isn't known",
       statusLanded: "Landed",
-      statusMissed: "Missed",
+      statusMissed: "Didn't land",
       statusSent: "Waiting for refresh",
       statusFailed: "Not applied",
       switchTitle: "Leave with unbuilt changes?",

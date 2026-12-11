@@ -1379,6 +1379,8 @@ export default {
       codeChanged: "कोड बदला",
       codeChangedHint:
         "एक एजेंट ने इस फ़्रेम का कोड बदला है। ऐप को इस पेज पर खोलें, फिर कैप्चर में रीफ़्रेश चुनें।",
+      building: "बन रहा है",
+      buildFailed: "बिल्ड विफल",
       statusUnknown: "स्थिति अज्ञात",
       notInPreview: "पूर्वावलोकन में नहीं",
       notInPreviewAtWidth: "इस चौड़ाई पर पूर्वावलोकन में नहीं",
@@ -1735,7 +1737,7 @@ export default {
       files: "बदली गई फ़ाइलें: {{files}}",
       filesUnknown: "कौन-सी फ़ाइलें बदलीं, यह पता नहीं है",
       statusLanded: "लागू हुआ",
-      statusMissed: "छूटा",
+      statusMissed: "पहुँचा नहीं",
       statusSent: "रीफ़्रेश की प्रतीक्षा में",
       statusFailed: "लागू नहीं हुआ",
       switchTitle: "बिना बिल्ड किए बदलावों के साथ छोड़ें?",

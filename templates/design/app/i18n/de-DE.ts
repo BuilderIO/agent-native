@@ -1413,6 +1413,8 @@ export default {
       codeChanged: "Code geändert",
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
+      building: "Wird erstellt",
+      buildFailed: "Build fehlgeschlagen",
       statusUnknown: "Status unbekannt",
       notInPreview: "Nicht in der Vorschau",
       notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
@@ -1783,7 +1785,7 @@ export default {
       files: "Geänderte Dateien: {{files}}",
       filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
       statusLanded: "Übernommen",
-      statusMissed: "Verfehlt",
+      statusMissed: "Nicht angekommen",
       statusSent: "Wartet auf Aktualisierung",
       statusFailed: "Nicht angewendet",
       switchTitle: "Mit nicht gebauten Änderungen verlassen?",
