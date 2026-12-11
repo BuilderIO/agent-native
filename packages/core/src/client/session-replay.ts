@@ -111,6 +111,8 @@ interface SessionReplayState {
   queuedBytes: number;
   retryBatches: QueuedReplayEvent[][];
   transientClientErrorFailures: number;
+  authClearGeneration: number;
+  serverRetryNeedsSnapshot: boolean;
   quotaPause: { publicKey: string; untilMs: number } | null;
   serverRetryPauses?: Map<
     string,
@@ -433,6 +435,8 @@ function getState(): SessionReplayState {
       queuedBytes: 0,
       retryBatches: [],
       transientClientErrorFailures: 0,
+      authClearGeneration: 0,
+      serverRetryNeedsSnapshot: false,
       quotaPause: null,
       serverRetryPauses: new Map(),
       flushTimer: null,
@@ -467,6 +471,8 @@ function getState(): SessionReplayState {
   const state = g[SESSION_REPLAY_STATE_KEY]!;
   state.resourceNodes ??= new Map();
   state.transientClientErrorFailures ??= 0;
+  state.authClearGeneration ??= 0;
+  state.serverRetryNeedsSnapshot ??= false;
   getServerRetryPauses(state);
   state.restoreIframeBridge ??= null;
   state.pendingFlushReason ??= null;
@@ -1808,19 +1814,6 @@ function replayServerUploadsParked(
   if (!pause) return false;
   if (nowMs >= pause.untilMs) {
     clearReplayServerRetry(state, publicKey);
-    state.awaitingFullSnapshot = true;
-    const previousInternal = replayCaptureInternal;
-    replayCaptureInternal = true;
-    try {
-      state.takeFullSnapshot?.(true);
-    } catch (error) {
-      console.warn(
-        "[session-replay] could not re-anchor after server retry pause",
-        error,
-      );
-    } finally {
-      replayCaptureInternal = previousInternal;
-    }
     return false;
   }
   if (reason === "auth-cleared") {
@@ -2331,6 +2324,7 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
   // A reject while this upload is in flight withdraws its events for good,
   // even if the visitor accepts again before it settles.
   const consentGeneration = replayConsentGeneration;
+  const authClearGeneration = state.authClearGeneration;
   let uploaded = false;
   let reservedSequence = false;
   let splitRejectedBatch = false;
@@ -2355,7 +2349,12 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
     const outcome = await sendReplayUpload(state.options, payload.body, {
       beforeUpload: (keepalive) => {
         // Compression can take long enough for a reject to land first.
-        if (consentGeneration !== replayConsentGeneration) return "defer";
+        if (
+          consentGeneration !== replayConsentGeneration ||
+          authClearGeneration !== state.authClearGeneration
+        ) {
+          return "defer";
+        }
         const pendingReason = state.pendingFlushReason;
         if (
           !keepalive &&
@@ -2372,12 +2371,36 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
     });
     if (outcome === "deferred") {
       if (consentGeneration === replayConsentGeneration) {
-        restoreReplayEvents(state, events);
+        if (authClearGeneration !== state.authClearGeneration) {
+          state.retryBatches = [];
+          state.queue = [];
+          state.queuedBytes = 0;
+        } else {
+          restoreReplayEvents(state, events);
+        }
       }
     } else {
       state.automaticConflictRestartAttempted = false;
       state.transientClientErrorFailures = 0;
       clearReplayServerRetry(state, payload.publicKey);
+      if (state.serverRetryNeedsSnapshot) {
+        state.serverRetryNeedsSnapshot = false;
+        if (state.active && !hasFullSnapshot(events)) {
+          state.awaitingFullSnapshot = true;
+          const previousInternal = replayCaptureInternal;
+          replayCaptureInternal = true;
+          try {
+            state.takeFullSnapshot?.(true);
+          } catch (error) {
+            console.warn(
+              "[session-replay] could not re-anchor after server retry",
+              error,
+            );
+          } finally {
+            replayCaptureInternal = previousInternal;
+          }
+        }
+      }
       uploaded = true;
     }
   } catch (error) {
@@ -2414,7 +2437,8 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
         error instanceof ReplayUploadHttpError &&
         !isTerminalReplayFlushReason(reason) &&
         reason !== "auth-cleared" &&
-        state.pendingFlushReason !== "auth-cleared"
+        state.pendingFlushReason !== "auth-cleared" &&
+        authClearGeneration === state.authClearGeneration
       ) {
         const retryAfterMs = Math.min(
           Number.MAX_SAFE_INTEGER,
@@ -2425,6 +2449,7 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
           ) * 1000,
         );
         state.awaitingFullSnapshot = true;
+        state.serverRetryNeedsSnapshot = true;
         const existingPause = getServerRetryPauses(state).get(
           payload.publicKey,
         );
@@ -2477,9 +2502,9 @@ export async function flushSessionReplay(reason = "manual"): Promise<void> {
       if (consentGeneration !== replayConsentGeneration) {
         // Withdrawn while in flight; nothing goes back on the queue.
       } else if (
-        rejectedStatus === 503 &&
-        (reason === "auth-cleared" ||
-          state.pendingFlushReason === "auth-cleared")
+        authClearGeneration !== state.authClearGeneration ||
+        reason === "auth-cleared" ||
+        state.pendingFlushReason === "auth-cleared"
       ) {
         state.retryBatches = [];
         state.queue = [];
@@ -3761,6 +3786,7 @@ function discardWithdrawnReplay(state: SessionReplayState): void {
   state.queue = [];
   state.queuedBytes = 0;
   state.retryBatches = [];
+  state.serverRetryNeedsSnapshot = false;
   state.pendingFlushReason = null;
   for (const resolve of state.pendingFlushWaiters.splice(0)) resolve();
 }
@@ -4152,6 +4178,10 @@ async function startSessionReplayRecorder(
 
 export async function stopSessionReplay(reason = "manual"): Promise<void> {
   const state = getState();
+  if (reason === "auth-cleared") {
+    state.authClearGeneration += 1;
+    state.serverRetryNeedsSnapshot = false;
+  }
   if (reason === "auth-cleared" && state.options?.publicKey) {
     const publicKey = state.options.publicKey;
     const hadServerRetryPause = getServerRetryPauses(state).has(publicKey);
