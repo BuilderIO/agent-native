@@ -860,13 +860,18 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
   }
   function loadProvenanceSourceMap(servedUrl) {
-    var mapUrl = sourceMapUrlForFrame(servedUrl);
+    const mapUrl = sourceMapUrlForFrame(servedUrl);
     if (!mapUrl) return Promise.resolve(null);
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
     var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
       return response.ok ? response.json() : null;
-    }).catch(sourceMapRequestFailure);
+    }).catch(sourceMapRequestFailure).then(function(map) {
+      if (map === null && sourceMapPromiseCache?.get(mapUrl) === request) {
+        sourceMapPromiseCache.delete(mapUrl);
+      }
+      return map;
+    });
     sourceMapPromiseCache?.set(mapUrl, request);
     return request;
   }
@@ -2723,6 +2728,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var remaps = [];
       var settled = false;
       sources.forEach(function(el, nodeId) {
+        forgetReactDebugProvenance(el);
         var provenance = elementDebugProvenance(el);
         if (provenance.method !== "debug-stack") {
           var anchor = anchorOf(provenance);
@@ -2971,7 +2977,6 @@ export const interactCaptureBridgeScript: string = `"use strict";
           }
         });
       });
-      sources.forEach(forgetReactDebugProvenance);
       var located = await codeLocations(sources);
       if (run !== livePatchRun) return;
       var matches = livePatches.map(function(patch, index) {

@@ -772,6 +772,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     var remaps: Promise<void>[] = [];
     var settled = false;
     sources.forEach(function (el, nodeId) {
+      forgetReactDebugProvenance(el);
       var provenance = elementDebugProvenance(el);
       if (provenance.method !== "debug-stack") {
         var anchor = anchorOf(provenance);
@@ -1083,7 +1084,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         }
       });
     });
-    sources.forEach(forgetReactDebugProvenance);
     var located: Partial<Record<string, CapturedElement>> =
       await codeLocations(sources);
     if (run !== livePatchRun) return;
