@@ -7,6 +7,7 @@ import {
   designScreenElement,
   designScreenSelectable,
   findDesignLayer,
+  liveElementSelectable,
 } from "./design-agent-select";
 
 const homeScreen = { id: "file-1", filename: "home.html" };
@@ -146,5 +147,23 @@ describe("Design Select adapter", () => {
     expect(
       designElementSelectable("design-1", "Launch", screens, overlay),
     ).toBeNull();
+  });
+
+  it("puts the tag, route and code location in a live element's context", () => {
+    const selectable = liveElementSelectable({
+      screenId: "file-1",
+      route: "/pricing?plan=pro",
+      tag: "button",
+      label: "Start free trial",
+      layerId: "cta",
+      sourceAnchor: { file: "src/pages/Pricing.tsx", line: 42, column: 7 },
+    });
+    expect(selectable.kind).toBe("element");
+    expect(selectable.title).toBe("Start free trial");
+    expect(selectable.getContext()).toContain(
+      "Code location: src/pages/Pricing.tsx:42",
+    );
+    expect(selectable.getContext()).toContain("Tag: button");
+    expect(selectable.getContext()).toContain("Route: /pricing?plan=pro");
   });
 });

@@ -181,12 +181,23 @@ async function readBuilderReferenceNames(args: {
   }
   const names = new Map<string, string>();
   for (const entry of read.entries) {
-    const title = entry.title.trim();
-    if (args.ids.has(entry.id) && title && title !== entry.id) {
-      names.set(entry.id, title);
+    const name = referenceEntryName(entry);
+    if (args.ids.has(entry.id) && name && name !== entry.id) {
+      names.set(entry.id, name);
     }
   }
   return { state: "read", names };
+}
+
+function referenceEntryName(entry: {
+  title: string;
+  rawEntry?: { name?: string; data?: Record<string, unknown> };
+}) {
+  const dataName = entry.rawEntry?.data?.name;
+  if (typeof dataName === "string" && dataName.trim()) return dataName.trim();
+  const ownName = entry.rawEntry?.name?.trim();
+  if (ownName) return ownName;
+  return entry.title.trim();
 }
 
 function referenceCodeLabel(model: string, id: string) {

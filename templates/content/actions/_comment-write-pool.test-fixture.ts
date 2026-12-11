@@ -280,7 +280,9 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         createdBy: OWNER,
       },
     ]);
-    await db.insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id: rootId,
       ownerEmail: OWNER,
       documentId,

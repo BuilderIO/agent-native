@@ -6544,7 +6544,12 @@ function AgentKitComposerSurface({
           contextButtonTooltipDisabled={fileStoragePromptOpen}
           onAttachmentError={setComposerError}
           onAttachmentsChange={props.onComposerAttachmentsChange}
-          {...(hasTurnGate ? { onBeforeSubmit: runBeforeAgentTurnGates } : {})}
+          {...(hasTurnGate
+            ? {
+                onBeforeSubmit: (_draft, signal) =>
+                  runBeforeAgentTurnGates(signal),
+              }
+            : {})}
           onSubmit={submitComposer}
           composerRef={composerRef}
           stopButton={stopButton}
@@ -6591,11 +6596,9 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
-        <ConnectToYourAgentPill
-          variant={
-            props.composerLayoutVariant === "hero" ? "hero" : "sidebar-empty"
-          }
-        />
+        {props.composerLayoutVariant === "hero" && !hasRenderedMessages ? (
+          <ConnectToYourAgentPill variant="hero" />
+        ) : null}
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts

@@ -13,6 +13,7 @@ export default mergeConfig(
       },
     },
     test: {
+      setupFiles: ["./vitest.setup.ts"],
       include: ["**/*.{test,spec}.?(c|m)[jt]s?(x)"],
       exclude: [
         "**/node_modules/**",

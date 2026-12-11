@@ -20,6 +20,12 @@ describe("parseRetryAfterSeconds", () => {
     );
   });
 
+  it("does not round an HTTP-date deadline down", () => {
+    expect(
+      parseRetryAfterSeconds("Thu, 01 Jan 2026 00:02:00 GMT", NOW + 501),
+    ).toBe(120);
+  });
+
   it("clamps a past HTTP-date to zero rather than going negative", () => {
     expect(parseRetryAfterSeconds("Wed, 31 Dec 2025 23:00:00 GMT", NOW)).toBe(
       0,

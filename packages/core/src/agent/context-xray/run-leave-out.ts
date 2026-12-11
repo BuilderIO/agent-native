@@ -1,4 +1,5 @@
-import { loadContextLeaveOut } from "./directives-store.js";
+import { readContextDirectivesAtTurnStart } from "../run-context.js";
+import { contextLeaveOutFromDirectives } from "./directives-store.js";
 
 export async function loadLeaveOutForRun(
   ownerEmail: string | null,
@@ -7,7 +8,9 @@ export async function loadLeaveOutForRun(
   const thread = typeof threadId === "string" ? threadId.trim() : "";
   if (!ownerEmail || !thread) return new Set();
   try {
-    return await loadContextLeaveOut(thread, ownerEmail);
+    return contextLeaveOutFromDirectives(
+      await readContextDirectivesAtTurnStart(thread, ownerEmail),
+    );
   } catch (error) {
     console.warn(
       "[context-xray] leave-out read skipped:",

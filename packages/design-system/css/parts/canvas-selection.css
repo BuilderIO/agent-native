@@ -33,7 +33,6 @@
     --_selection-tone: initial;
     --_selection-tone-fill: initial;
     --_selection-tone-contrast: initial;
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: initial;
   }
 
@@ -49,7 +48,6 @@
     );
     --_selection-tone-fill: var(--canvas-component-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -68,7 +66,6 @@
     );
     --_selection-tone-fill: var(--canvas-instance-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: dashed;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -87,7 +84,6 @@
     );
     --_selection-tone-fill: var(--canvas-variant-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-variant-label,
       var(--_selection-tone)
@@ -126,19 +122,12 @@
   }
 
   .canvas-selection-outline {
+    --_outline-ink: var(--_selection-ink);
+
     box-sizing: border-box;
     pointer-events: none;
-    border-width: 1px;
-    border-style: var(--_selection-tone-stroke, solid);
-    border-color: var(--_selection-ink);
-  }
-
-  .canvas-selection-outline[data-inset] {
-    border: none;
-    outline-width: 1px;
-    outline-style: var(--_selection-tone-stroke, solid);
-    outline-color: var(--_selection-ink);
-    outline-offset: -1px;
+    border: 0;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
   }
 
   .canvas-selection-outline[data-hovered]:not(
@@ -146,37 +135,91 @@
       [data-dragging],
       [data-focused]
     ) {
-    border-color: var(--_selection-hover);
-    outline-color: var(--_selection-hover);
+    --_outline-ink: var(--_selection-hover);
   }
 
   .canvas-selection-outline[data-soft] {
-    border-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    outline-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    background: color-mix(in oklab, var(--_selection-ink) 5%, transparent);
+    --_outline-ink: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
   }
 
-  .canvas-selection-outline:not([data-inset]):where(
+  .canvas-selection-outline:where(
+    [data-locked],
+    [data-dashed],
+    [data-tone="instance"]
+  ) {
+    box-shadow: none;
+  }
+
+  .canvas-selection-outline:where(
       [data-locked],
-      [data-dashed]
-    ) {
-    border-style: dashed;
+      [data-dashed],
+      [data-tone="instance"]
+    )::before,
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    --_dash: calc(var(--_chrome-line, 1px) * 3);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
+    mask-composite: intersect;
   }
 
-  .canvas-selection-outline[data-inset]:where([data-locked], [data-dashed]) {
-    outline-style: dashed;
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::before {
+    mask-image:
+      repeating-linear-gradient(
+        180deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        currentColor 0 var(--_chrome-line, 1px),
+        transparent 0 calc(100% - var(--_chrome-line, 1px)),
+        currentColor 0
+      );
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    mask-image:
+      repeating-linear-gradient(
+        90deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        transparent 0 var(--_chrome-line, 1px),
+        currentColor 0 calc(100% - var(--_chrome-line, 1px)),
+        transparent 0
+      );
   }
 
   .canvas-selection-handle {
+    --_handle-fill: var(--_selection-on-ink);
+
     box-sizing: border-box;
     inline-size: var(--space-2);
     block-size: var(--space-2);
-    border-width: 1px;
-    border-style: solid;
-    border-radius: var(--radius-1, 2px);
-    border-color: var(--_selection-ink);
-    background: var(--_selection-on-ink);
-    box-shadow: var(--shadow-1);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow:
+      inset 0 0 0 var(--_chrome-line, 1px) var(--_selection-ink),
+      inset 0 0 0 calc(var(--_chrome-line, 1px) * 8) var(--_handle-fill);
   }
 
   .canvas-selection-handle:where([data-kind="rotate"], [data-kind="radius"]) {
@@ -184,7 +227,7 @@
   }
 
   .canvas-selection-handle:where([data-hovered], [data-dragging]) {
-    background: var(--_selection-ink);
+    --_handle-fill: var(--_selection-ink);
   }
 
   .canvas-selection-handle[data-locked] {

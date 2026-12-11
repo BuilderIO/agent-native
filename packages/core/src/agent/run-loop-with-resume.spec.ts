@@ -30,6 +30,7 @@ import {
 import {
   AgentLoopAbortedError,
   appendDurableContinuationContext,
+  appendUnsavedAttemptContext,
   clientAbortReason,
   runAgentLoopDirectWithSoftTimeout,
   BACKGROUND_RATE_LIMIT_CONTINUATION_DELAY_MS,
@@ -2045,6 +2046,103 @@ describe("runAgentLoopDirectWithSoftTimeout", () => {
     ).rejects.toBe(error);
     expect(messages).toHaveLength(1);
     expect(mockRunAgentLoop).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { name: "used no tools", events: [], added: 0 },
+    {
+      name: "already used one",
+      events: [
+        {
+          type: "tool_start",
+          tool: "create-report",
+          id: "call-1",
+          input: { title: "Q3" },
+        },
+        {
+          type: "tool_done",
+          tool: "create-report",
+          id: "call-1",
+          result: "created",
+        },
+      ],
+      added: 1,
+    },
+  ])(
+    "warns a retry about earlier writes when the unsaved attempt $name",
+    async ({ events, added }) => {
+      mockGetCurrentTurnEventsForThread.mockResolvedValue(
+        events as AgentChatEvent[],
+      );
+      const messages: EngineMessage[] = [
+        { role: "user", content: [{ type: "text", text: "go" }] },
+      ];
+
+      await appendUnsavedAttemptContext(
+        messages,
+        "run_timeout",
+        "thread-3",
+        "turn-3",
+      );
+
+      expect(messages).toHaveLength(1 + added);
+      expect(JSON.stringify(messages).includes("create-report")).toBe(
+        added > 0,
+      );
+      expect(mockGetCurrentTurnEventsForThread).toHaveBeenCalledWith(
+        "thread-3",
+        "turn-3",
+      );
+    },
+  );
+
+  it("still names the earlier writes when the record is only readable once", async () => {
+    mockGetCurrentTurnEventsForThread
+      .mockResolvedValueOnce([
+        {
+          type: "tool_start",
+          tool: "create-report",
+          id: "call-1",
+          input: { title: "Q3" },
+        },
+        {
+          type: "tool_done",
+          tool: "create-report",
+          id: "call-1",
+          result: "created",
+        },
+      ] as AgentChatEvent[])
+      .mockRejectedValueOnce(new Error("db unavailable"));
+    const messages: EngineMessage[] = [
+      { role: "user", content: [{ type: "text", text: "go" }] },
+    ];
+
+    await appendUnsavedAttemptContext(
+      messages,
+      "run_timeout",
+      "thread-3",
+      "turn-3",
+    );
+
+    expect(JSON.stringify(messages.slice(1))).toContain("create-report");
+  });
+
+  it("warns a retry when it cannot tell what the unsaved attempt did", async () => {
+    mockGetCurrentTurnEventsForThread.mockRejectedValue(
+      new Error("db unavailable"),
+    );
+    const messages: EngineMessage[] = [
+      { role: "user", content: [{ type: "text", text: "go" }] },
+    ];
+
+    await appendUnsavedAttemptContext(
+      messages,
+      "run_timeout",
+      "thread-3",
+      "turn-3",
+    );
+
+    expect(messages).toHaveLength(2);
   });
 
   it("still resumes when the journal ledger read throws", async () => {

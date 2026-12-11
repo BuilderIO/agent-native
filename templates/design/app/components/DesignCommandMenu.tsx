@@ -1,3 +1,4 @@
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { CommandMenu, focusAgentChat } from "@agent-native/toolkit/app/shared";
 import {
@@ -72,6 +73,7 @@ export function DesignCommandMenu({
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
+  const hostChat = useHostChat() !== null;
   useAnchorToToolbar(Boolean(menu?.open), Boolean(editorCommands));
   if (!menu) return null;
   const quick = Boolean(editorCommands) && search.trim() === "";
@@ -103,21 +105,29 @@ export function DesignCommandMenu({
     >
       {quick ? (
         <CommandMenu.Group heading={t("root.quickActions")}>
-          <CommandMenu.Item
-            keywords={[t("designEditor.imageBar.tool"), "image", "generate"]}
-            onSelect={() => requestAskAgentBar("image")}
-          >
-            <ImageIcon aria-hidden="true" />
-            {t("designEditor.imageBar.tool")}
-          </CommandMenu.Item>
-          <CommandMenu.Item
-            keywords={[t("root.openAgent"), "ask ai", "chat"]}
-            onSelect={() => requestAskAgentBar("ask")}
-          >
-            <MagicWandIcon aria-hidden="true" />
-            {t("designEditor.askAgent")}
-            <CommandMenu.Shortcut>/</CommandMenu.Shortcut>
-          </CommandMenu.Item>
+          {hostChat ? null : (
+            <>
+              <CommandMenu.Item
+                keywords={[
+                  t("designEditor.imageBar.tool"),
+                  "image",
+                  "generate",
+                ]}
+                onSelect={() => requestAskAgentBar("image")}
+              >
+                <ImageIcon aria-hidden="true" />
+                {t("designEditor.imageBar.tool")}
+              </CommandMenu.Item>
+              <CommandMenu.Item
+                keywords={[t("root.openAgent"), "ask ai", "chat"]}
+                onSelect={() => requestAskAgentBar("ask")}
+              >
+                <MagicWandIcon aria-hidden="true" />
+                {t("designEditor.askAgent")}
+                <CommandMenu.Shortcut>/</CommandMenu.Shortcut>
+              </CommandMenu.Item>
+            </>
+          )}
           {menu.open && editorCommands?.(true)}
         </CommandMenu.Group>
       ) : (
@@ -136,18 +146,20 @@ export function DesignCommandMenu({
                 {t("navigation.templates")}
               </CommandMenu.Item>
             ) : null}
-            <CommandMenu.Item
-              keywords={[
-                t("designEditor.askAgent"),
-                t("root.openAgent"),
-                "ask ai",
-                "chat",
-              ]}
-              onSelect={focusAgentChat}
-            >
-              <ChatBubbleIcon aria-hidden="true" />
-              {t("designEditor.askAgent")}
-            </CommandMenu.Item>
+            {hostChat ? null : (
+              <CommandMenu.Item
+                keywords={[
+                  t("designEditor.askAgent"),
+                  t("root.openAgent"),
+                  "ask ai",
+                  "chat",
+                ]}
+                onSelect={focusAgentChat}
+              >
+                <ChatBubbleIcon aria-hidden="true" />
+                {t("designEditor.askAgent")}
+              </CommandMenu.Item>
+            )}
             <CommandMenu.Item onSelect={() => void navigate("/settings/agent")}>
               <GearIcon aria-hidden="true" />
               {t("settings.openAgentSettings")}
@@ -172,7 +184,7 @@ export function DesignCommandMenu({
               {t("root.toggleTheme")}
             </CommandMenu.Item>
           </CommandMenu.Group>
-          {editorCommands && search.trim() ? (
+          {editorCommands && search.trim() && !hostChat ? (
             <CommandMenu.Item
               value={ASK_AGENT_FALLBACK_VALUE}
               onSelect={() => requestAskAgentBar("ask", search.trim())}

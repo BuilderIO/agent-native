@@ -212,9 +212,10 @@ the Markdown bytes exactly, and safely replays an identical retry.
 
 Some pages take body writes through their live copy, the copy open tabs edit.
 Only pages Content owns outright take it: a page linked to a local file,
-Notion, GitHub or Builder, a shared copy of a local file, and a row of a
-collection someone made stay on the legacy writer. Every page is also a row of
-its space's Files collection, which doesn't count. `edit-document` writes those
+Notion or Builder, a shared copy of a local file, and a row of a collection
+that another source fills or a row migration is changing stay on the legacy
+writer. A page that follows a GitHub file takes it too, but only its folder's
+sync writes its body. `edit-document` writes those
 bodies, and so does `set-document-property` for a primary Blocks field, which
 is the page's body. Other writers, such as `update-document --content`, a
 collection block stored in the body, row migrations, and Notion or Builder
