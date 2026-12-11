@@ -360,6 +360,8 @@ function sourceMapUrlForFrame(servedUrl: string | undefined): string | null {
   }
 }
 
+const SOURCE_MAP_FETCH_TIMEOUT_MS = 10_000;
+
 function loadProvenanceSourceMap(
   servedUrl: string | undefined,
 ): Promise<unknown> {
@@ -367,7 +369,10 @@ function loadProvenanceSourceMap(
   if (!mapUrl) return Promise.resolve(null);
   var cached = sourceMapPromiseCache?.get(mapUrl);
   if (cached) return cached;
-  var request: Promise<unknown> = fetch(mapUrl, { credentials: "same-origin" })
+  var request: Promise<unknown> = fetch(mapUrl, {
+    credentials: "same-origin",
+    signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS),
+  })
     .then(function (response) {
       if (response.status === 404) return null;
       if (!response.ok) throw new Error("source map request failed");

@@ -859,12 +859,16 @@ export const interactCaptureBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var SOURCE_MAP_FETCH_TIMEOUT_MS = 1e4;
   function loadProvenanceSourceMap(servedUrl) {
     const mapUrl = sourceMapUrlForFrame(servedUrl);
     if (!mapUrl) return Promise.resolve(null);
     var cached = sourceMapPromiseCache?.get(mapUrl);
     if (cached) return cached;
-    var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
+    var request = fetch(mapUrl, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS)
+    }).then(function(response) {
       if (response.status === 404) return null;
       if (!response.ok) throw new Error("source map request failed");
       return response.json();
@@ -2756,7 +2760,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
             function(mapped) {
               pending.delete(nodeId);
               var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-              if (remapped && !settled) found2[nodeId] = { anchor: remapped };
+              if (!remapped) return;
+              if (settled) scheduleLivePatchApply();
+              else found2[nodeId] = { anchor: remapped };
             },
             function() {
               pending.delete(nodeId);
