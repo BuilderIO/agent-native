@@ -1218,12 +1218,9 @@ export async function resolveOwnerEngineApiKey(input: {
     return NO_OWNER_API_KEY;
   }
 
-  // An unreadable credential store must reach the caller as itself, not as an
-  // absent key that falls through to the host fallback.
   const resolveForEngine = async (
     engine: string,
   ): Promise<ResolvedOwnerApiKey> => {
-    // Cast: the callback assigns this, which control-flow narrowing can't see.
     let failure = { failed: false } as
       | { failed: false }
       | { failed: true; cause: unknown };
