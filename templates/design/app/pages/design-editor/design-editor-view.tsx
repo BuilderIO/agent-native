@@ -1505,9 +1505,13 @@ export function useDesignEditorView(editor: {
                 "designEditor.interactCapture.liveMenu.copyToDesign",
               ),
             }}
+            canCopyToDesign={canEditDesign}
             onSelectForAgent={interactCapture.pickLiveMenu}
-            onComment={interactCapture.toggleComment}
-            onCopyToDesign={() => interactCapture.capture("page")}
+            onComment={() => {
+              if (!interactCapture.commentActive)
+                interactCapture.toggleComment();
+            }}
+            onCopyToDesign={interactCapture.copyLiveMenuToDesign}
             onClose={interactCapture.closeLiveMenu}
           />
         ) : null}

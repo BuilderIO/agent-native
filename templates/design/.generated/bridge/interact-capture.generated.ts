@@ -2512,11 +2512,12 @@ export const interactCaptureBridgeScript: string = `"use strict";
       syncHover();
     }
     function stopSelecting() {
-      if (!selecting) return;
-      finishTextEdit(true);
-      selecting = false;
-      window.removeEventListener("keydown", onKeyDown, true);
-      syncHover();
+      if (selecting) {
+        finishTextEdit(true);
+        selecting = false;
+        window.removeEventListener("keydown", onKeyDown, true);
+        syncHover();
+      }
       clearMark();
     }
     window.addEventListener("click", onClick, true);
