@@ -2244,7 +2244,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
         type: LIVE_CONTEXTMENU,
         x: event.clientX,
         y: event.clientY,
-        chain: chainPayload(chainFrom(target))
+        chain: chainPayload(chainFrom(target)),
+        route: frameLocation().route
       });
     }
     function chainFrom(target) {
@@ -2267,7 +2268,12 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function pickElement(target, via) {
       chain = chainFrom(target);
       setMark(0);
-      post({ type: PICK, via, chain: chainPayload(chain) });
+      post({
+        type: PICK,
+        via,
+        chain: chainPayload(chain),
+        route: frameLocation().route
+      });
     }
     function onKeyDown(event) {
       if (editing) {

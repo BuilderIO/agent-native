@@ -65,7 +65,9 @@ export interface InteractPick {
   steps: InteractPickTagStep[];
   activeLayerId: string;
   selector: string;
+  tag: string;
   anchor: InteractRect;
+  route: string | null;
 }
 
 export interface InteractCaptureControls {
@@ -136,6 +138,7 @@ export type LiveMenu = {
   frame: HTMLIFrameElement;
   fileId: string;
   chain: InteractPickStep[];
+  route: string | null;
   left: number;
   top: number;
 };
@@ -584,6 +587,7 @@ export function useInteractCapture({
         ...current,
         activeLayerId: layerId,
         selector: chainStep?.selector ?? current.selector,
+        tag: chainStep?.tag ?? current.tag,
         anchor: chainStep
           ? frameRectToWindow(frame, chainStep.rect)
           : current.anchor,
@@ -598,6 +602,7 @@ export function useInteractCapture({
       fileId: string,
       chain: InteractPickStep[],
       viaAlt: boolean,
+      route: string | null,
     ) => {
       void resolvePick(frame, fileId, chain).then((steps) => {
         if (steps === null || (!viaAlt && !selectActiveRef.current)) return;
@@ -619,7 +624,9 @@ export function useInteractCapture({
           activeLayerId: picked.layerId,
           selector:
             itemAt(chain, picked.chainIndex)?.selector ?? pickedStep.selector,
+          tag: itemAt(chain, picked.chainIndex)?.tag ?? pickedStep.tag,
           anchor: frameRectToWindow(frame, pickedStep.rect),
+          route,
         });
         latestRef.current.selectLayer(picked.layerId);
       });
@@ -632,7 +639,7 @@ export function useInteractCapture({
   const pickLiveMenu = useCallback(
     (menu: LiveMenu) => {
       setLiveMenu(null);
-      showPick(menu.frame, menu.fileId, menu.chain, true);
+      showPick(menu.frame, menu.fileId, menu.chain, true, menu.route);
     },
     [showPick],
   );
@@ -725,6 +732,7 @@ export function useInteractCapture({
           frame,
           fileId: screenIdForInteractFrame(frame),
           chain,
+          route: typeof data.route === "string" ? data.route : null,
           left: point.left,
           top: point.top,
         });
@@ -740,7 +748,13 @@ export function useInteractCapture({
         void saveCapture(frame, fileId, "part").finally(stopSelect);
         return;
       }
-      showPick(frame, fileId, chain, viaAlt);
+      showPick(
+        frame,
+        fileId,
+        chain,
+        viaAlt,
+        typeof data.route === "string" ? data.route : null,
+      );
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
