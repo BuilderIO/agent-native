@@ -3767,6 +3767,23 @@ function requestedExplicitDateRanges(
         : [];
     }),
     ...requestedNamedDateRanges(userText, now),
+    ...[
+      ...userText.matchAll(
+        /\b(?:(\d+)\s+(day|week)s?|week)\s+(?:ending|ended|through|to)\s+(\d{4}-\d{2}-\d{2})\b/gi,
+      ),
+    ].flatMap((match) => {
+      const [, countText = "1", unit = "week", endDate = ""] = match;
+      const end = parseUtcDateOnly(endDate);
+      const count = Number(countText);
+      if (!end || !Number.isSafeInteger(count) || count < 1) return [];
+      const days = count * (unit.toLowerCase() === "week" ? 7 : 1);
+      return [
+        {
+          index: match.index,
+          range: dateRange(addUtcDays(end, 1 - days), end),
+        },
+      ];
+    }),
   ];
   return matches
     .sort((left, right) => left.index - right.index)
@@ -4250,6 +4267,29 @@ function requestedComparisonCalendarRanges(
   return null;
 }
 
+function isCumulativeDbtMetric(
+  metric: Record<string, unknown> | null | undefined,
+): boolean {
+  return (
+    typeof metric?.type === "string" &&
+    metric.type.toUpperCase() === "CUMULATIVE"
+  );
+}
+
+function dbtRangeAnswersRequest(
+  range: DbtMetricTimeRange,
+  expected: DbtMetricTimeRange,
+  cumulative: boolean,
+): boolean {
+  return (
+    range.endDate === expected.endDate &&
+    (cumulative
+      ? range.startDate >= expected.startDate &&
+        range.startDate <= range.endDate
+      : range.startDate === expected.startDate)
+  );
+}
+
 function dbtMetricTimeScopeMismatch(
   userText: string,
   context: AgentLoopFinalResponseGuardContext,
@@ -4581,7 +4621,14 @@ function dbtMetricTimeScopeMismatch(
     const inputRange = metricTimeRange(effectiveInput.timeRange);
     const outputRange = metricTimeRange(querySpec.timeRange);
     const inputGroupBy = normalizedGroupBy(effectiveInput.groupBy ?? []);
-    const outputGroupBy = normalizedGroupBy(querySpec.groupBy);
+    const returnedGroupBy = normalizedGroupBy(querySpec.groupBy);
+    const outputGroupBy =
+      returnedGroupBy &&
+      inputGroupBy &&
+      isCumulativeDbtMetric(metricDefinition) &&
+      !inputGroupBy.some((group) => group.startsWith("metric_time:"))
+        ? returnedGroupBy.filter((group) => !group.startsWith("metric_time:"))
+        : returnedGroupBy;
     if (
       (effectiveInput.allTime === true) !== (querySpec.allTime === true) ||
       inputRange?.startDate !== outputRange?.startDate ||
@@ -4635,8 +4682,11 @@ function dbtMetricTimeScopeMismatch(
     if (
       expectedRange &&
       !expectedComparisonRanges &&
-      (range.startDate !== expectedRange.startDate ||
-        range.endDate !== expectedRange.endDate)
+      !dbtRangeAnswersRequest(
+        range,
+        expectedRange,
+        isCumulativeDbtMetric(evidence.metricDefinition),
+      )
     ) {
       return true;
     }
@@ -4729,8 +4779,11 @@ function dbtMetricTimeScopeMismatch(
   if (
     expectedRange &&
     !expectedComparisonRanges &&
-    (resultRange.startDate !== expectedRange.startDate ||
-      resultRange.endDate !== expectedRange.endDate)
+    !dbtRangeAnswersRequest(
+      resultRange,
+      expectedRange,
+      isCumulativeDbtMetric(evidence.metricDefinition),
+    )
   ) {
     return true;
   }

@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "無法載入內容脈絡。",
   "composer.contextLinkRequired": "請輸入連結。",
   "composer.submitFailed": "無法提交。請重試。",
+  "composer.buildingDesignChanges": "正在建置設計變更",
+  "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "訊息已送出，但仍有附件。請先移除附件再傳送下一則訊息。",
   "composer.addContext": "新增上下文",
@@ -3829,7 +3831,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新連線",
   "googleServices.retry": "重試",
   "googleServices.loadFailed": "無法檢查 Google 存取權。",
-  "connectAgent.pillLabel": "連線到你的代理程式",
+  "connectAgent.pillLabel": "連線你的所有代理程式",
   "connectAgent.copiedLabel": "已複製提示詞",
   "connectAgent.copyFailed": "無法複製提示詞",
   "connectAgent.menuItem": "連線到你的代理程式",

@@ -20,6 +20,11 @@ import {
   assertScopedSettingsOptions,
 } from "./store.js";
 
+/** The row key `getUserSetting` reads first for `key`. */
+export function userSettingKey(email: string, key: string): string {
+  return userKey(email, key);
+}
+
 function userKey(email: string, key: string): string {
   return `u:${email.trim().toLowerCase()}:${key}`;
 }

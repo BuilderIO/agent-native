@@ -94,7 +94,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var livePatchCounts = "";
   var livePatchRun = 0;
   var livePatchFrame = 0;
-  var livePatchAnchors = new WeakMap<Element, Promise<SourceAnchor | null>>();
   var livePatchMarked: { el: Element; state: LivePatchState }[] = [];
   var livePatchMarkLayer: HTMLElement | null = null;
   var livePatchStyleElement = document.createElement("style");
@@ -152,6 +151,10 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function isOverlay(el: Element): boolean {
     return Boolean(el.closest("[" + OVERLAY + "]"));
+  }
+
+  function isBridgeOwned(el: Element): boolean {
+    return isOverlay(el) || el === livePatchStyleElement;
   }
 
   function pickTarget(event: Event): Element | null {
@@ -525,11 +528,12 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }
 
   function stopSelecting(): void {
-    if (!selecting) return;
-    finishTextEdit(true);
-    selecting = false;
-    window.removeEventListener("keydown", onKeyDown, true);
-    syncHover();
+    if (selecting) {
+      finishTextEdit(true);
+      selecting = false;
+      window.removeEventListener("keydown", onKeyDown, true);
+      syncHover();
+    }
     clearMark();
   }
 
@@ -556,7 +560,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     ) {
       var parent: Element | null = node.parentElement;
       var position = parent
-        ? Array.prototype.indexOf.call(parent.children, node)
+        ? Array.from(parent.children)
+            .filter(function (sibling) {
+              return !isBridgeOwned(sibling);
+            })
+            .indexOf(node)
         : 0;
       parts.unshift(node.tagName.toLowerCase() + ":" + position);
     }
@@ -895,6 +903,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   }[] {
     var out: { selector: string; refs: Record<string, string> }[] = [];
     Array.from(document.styleSheets).forEach(function (sheet) {
+      if (sheet === livePatchSheet) return;
       if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
         return;
       }
@@ -1107,36 +1116,6 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
   }
 
-  async function anchorFor(el: Element): Promise<SourceAnchor | null> {
-    var known = livePatchAnchors.get(el);
-    if (known) return known;
-    var located = codeLocations(new Map([["patch", el]])).then(
-      function (found) {
-        return itemAt(Object.values(found), 0)?.anchor ?? null;
-      },
-    );
-    livePatchAnchors.set(el, located);
-    var anchor = await located;
-    if (!anchor) livePatchAnchors.delete(el);
-    return anchor;
-  }
-
-  async function livePatchMatches(
-    patch: LivePatch,
-    el: Element,
-  ): Promise<boolean> {
-    if (patch.text !== undefined) {
-      if (el.textContent.trim() !== patch.text.trim()) return false;
-    }
-    var anchor = await anchorFor(el);
-    return (
-      anchor !== null &&
-      anchor.file === patch.anchor.file &&
-      anchor.line === patch.anchor.line &&
-      anchor.column === patch.anchor.column
-    );
-  }
-
   function scheduleLivePatchApply(): void {
     if (livePatchFrame) return;
     livePatchFrame = requestAnimationFrame(function () {
@@ -1154,17 +1133,35 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       });
     });
     var byId = new Map(Object.entries(reviewElementsById(Array.from(nodeIds))));
-    var matches: Element[][] = [];
-    for (var index = 0; index < livePatches.length; index += 1) {
-      var patch = livePatches[index];
-      var found: Element[] = [];
-      for (var k = 0; k < patch.nodeIds.length; k += 1) {
-        var el = byId.get(patch.nodeIds[k]);
-        if (el && (await livePatchMatches(patch, el))) found.push(el);
-      }
-      matches.push(found);
-    }
+    var sources = new Map<string, Element>();
+    livePatches.forEach(function (patch, index) {
+      patch.nodeIds.forEach(function (id, k) {
+        var el = byId.get(id);
+        if (
+          el &&
+          (patch.text === undefined ||
+            el.textContent.trim() === patch.text.trim())
+        ) {
+          sources.set(index + ":" + k, el);
+        }
+      });
+    });
+    var located: Partial<Record<string, CapturedElement>> =
+      await codeLocations(sources);
     if (run !== livePatchRun) return;
+    var matches = livePatches.map(function (patch, index) {
+      return patch.nodeIds.flatMap(function (id, k) {
+        var el = byId.get(id);
+        var entry = located[index + ":" + k];
+        return el &&
+          entry &&
+          entry.anchor.file === patch.anchor.file &&
+          entry.anchor.line === patch.anchor.line &&
+          entry.anchor.column === patch.anchor.column
+          ? [el]
+          : [];
+      });
+    });
 
     document
       .querySelectorAll("[" + PATCH_ATTRIBUTE + "]")

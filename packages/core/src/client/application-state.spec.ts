@@ -2838,4 +2838,29 @@ describe("application state before an agent turn", () => {
     await state.flushClientAppStateBeforeAgentTurn();
     expect(save).not.toHaveBeenCalled();
   });
+
+  it("passes only when every gate allows, and an abort resolves false even while a gate hangs", async () => {
+    const live = new AbortController().signal;
+
+    const unregisterAllow = state.registerBeforeAgentTurnGate(() => true);
+    await expect(state.runBeforeAgentTurnGates(live)).resolves.toBe(true);
+    unregisterAllow();
+
+    const unregisterDeny = state.registerBeforeAgentTurnGate(() => false);
+    await expect(state.runBeforeAgentTurnGates(live)).resolves.toBe(false);
+    unregisterDeny();
+
+    const controller = new AbortController();
+    const unregisterHang = state.registerBeforeAgentTurnGate(
+      () => new Promise<boolean>(() => {}),
+    );
+    const pending = state.runBeforeAgentTurnGates(controller.signal);
+    controller.abort();
+    await expect(pending).resolves.toBe(false);
+    unregisterHang();
+
+    await expect(
+      state.runBeforeAgentTurnGates(controller.signal),
+    ).resolves.toBe(false);
+  });
 });

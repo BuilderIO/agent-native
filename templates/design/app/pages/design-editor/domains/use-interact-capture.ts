@@ -88,6 +88,7 @@ export interface InteractCaptureControls {
   liveMenu: LiveMenu | null;
   closeLiveMenu: () => void;
   pickLiveMenu: (menu: LiveMenu) => void;
+  copyLiveMenuToDesign: (menu: LiveMenu) => void;
 }
 
 interface FileModel {
@@ -298,10 +299,10 @@ export function useInteractCapture({
     pickFrameRef.current = null;
     pickChainRef.current = [];
     setPick(null);
+    broadcastSelect(false);
     if (!selectActiveRef.current) return;
     selectActiveRef.current = false;
     setSelectActive(false);
-    broadcastSelect(false);
   }, [broadcastSelect]);
 
   const startSelect = useCallback(
@@ -636,6 +637,13 @@ export function useInteractCapture({
 
   const [liveMenu, setLiveMenu] = useState<LiveMenu | null>(null);
   const closeLiveMenu = useCallback(() => setLiveMenu(null), []);
+  const copyLiveMenuToDesign = useCallback(
+    (menu: LiveMenu) => {
+      if (!canEditDesign || capturing || refuseUnsupported()) return;
+      void saveCapture(menu.frame, menu.fileId, "page");
+    },
+    [canEditDesign, capturing, refuseUnsupported, saveCapture],
+  );
   const pickLiveMenu = useCallback(
     (menu: LiveMenu) => {
       setLiveMenu(null);
@@ -881,5 +889,6 @@ export function useInteractCapture({
     liveMenu,
     closeLiveMenu,
     pickLiveMenu,
+    copyLiveMenuToDesign,
   };
 }

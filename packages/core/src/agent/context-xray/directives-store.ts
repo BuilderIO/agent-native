@@ -154,7 +154,15 @@ export async function loadContextLeaveOut(
   threadId: string,
   ownerEmail: string,
 ): Promise<Set<string>> {
-  const directives = await loadContextDirectives(threadId, { ownerEmail });
+  return contextLeaveOutFromDirectives(
+    await loadContextDirectives(threadId, { ownerEmail }),
+  );
+}
+
+/** The leave-out items a thread's directives evict. */
+export function contextLeaveOutFromDirectives(
+  directives: ReadonlyMap<string, ContextDirective>,
+): Set<string> {
   const items = new Set<string>();
   for (const directive of directives.values()) {
     const item = contextLeaveOutItem(directive.segmentId);

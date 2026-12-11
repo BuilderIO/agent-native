@@ -1660,7 +1660,7 @@ describe("Analytics synthetic production-path retrieval harness", () => {
       `u:${IDENTITY.ownerEmail}:data-dict-`,
       expect.any(Object),
     );
-    expect(storage.availableEmbeddingFamilies).toHaveBeenCalled();
+    // oracle-change: Analytics no longer embeds references, so nothing in this path asks for an embedding family.
     if (phase === "after") {
       expect(getToolResult(output)?.sourceIndexScanCoverage).toEqual({
         unsafeEntriesOmitted: 1,

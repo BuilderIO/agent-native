@@ -48,11 +48,13 @@ export function DesignLibraryControls({
   onFilterChange,
   prefs,
   onPrefsChange,
+  onNewFile,
 }: {
   filter: DesignFilter;
   onFilterChange: (filter: DesignFilter) => void;
   prefs: DesignLibraryPrefs;
   onPrefsChange: (change: Partial<DesignLibraryPrefs>) => void;
+  onNewFile?: (() => void) | undefined;
 }) {
   const t = useT();
   return (
@@ -170,6 +172,11 @@ export function DesignLibraryControls({
           <TooltipPopup side="top">{t("home.viewList")}</TooltipPopup>
         </Tooltip>
       </SegmentedControl>
+      {onNewFile ? (
+        <Button type="button" variant="solid" size="md" onClick={onNewFile}>
+          {t("home.newFile")}
+        </Button>
+      ) : null}
     </div>
   );
 }

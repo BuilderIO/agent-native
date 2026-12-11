@@ -2305,6 +2305,24 @@
       "verification": ["pnpm typecheck"]
     },
     {
+      "id": "toolkit/markdown-splice",
+      "label": "Exact-bytes Markdown file writer",
+      "catalog": "toolkit-ui",
+      "catalogItems": ["markdown-splice"],
+      "entrypoints": ["./markdown-splice"],
+      "strategy": "source-copy",
+      "sourceEntries": ["src/markdown-splice"],
+      "targetRoot": "app/components/agent-native/toolkit",
+      "dependencies": [
+        "remark-gfm",
+        "remark-math",
+        "remark-parse",
+        "unified",
+        "yaml"
+      ],
+      "verification": ["pnpm typecheck"]
+    },
+    {
       "id": "toolkit/craft",
       "label": "Craft UI primitives and semantic tokens",
       "catalog": "toolkit-ui",
