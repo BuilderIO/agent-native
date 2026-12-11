@@ -959,17 +959,14 @@ export const interactCaptureBridgeScript: string = `"use strict";
       provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
       provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
     ]).then(function([leaf, owner]) {
-      if (leaf.status === "rejected" && owner.status === "rejected") {
-        throw leaf.reason;
-      }
-      const failed = leaf.status === "rejected" ? leaf : owner;
-      if (failed.status === "rejected") {
+      if (leaf.status === "rejected") throw leaf.reason;
+      if (owner.status === "rejected") {
         console.warn(
-          "[design:bridge] React source remap partly failed",
-          failed.reason
+          "[design:bridge] React owner source remap failed",
+          owner.reason
         );
       }
-      const mappedLeaf = leaf.status === "fulfilled" ? leaf.value : null;
+      const mappedLeaf = leaf.value;
       const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
       if (!mappedLeaf && !mappedOwner) return null;
       var next = { ...provenance };
