@@ -189,6 +189,35 @@ describe("classifyErrorNoise — browser", () => {
       ).toBe("third-party-origin");
     }
 
+    const betaEvent = events[1]!;
+    const nonMatchingEvents = [
+      {
+        ...betaEvent,
+        stack: betaEvent.stack.replace(
+          "Object.getOrCreateVisitorId",
+          "Object.track",
+        ),
+      },
+      { ...betaEvent, value: "Failed to fetch (api.example.com)" },
+      {
+        ...betaEvent,
+        stack: betaEvent.stack.replaceAll(
+          "https://cdn.vector.co/pixel.js",
+          "https://cdn.other-vendor.com/pixel.js",
+        ),
+      },
+    ];
+    for (const event of nonMatchingEvents) {
+      expect(
+        reason(
+          browser({
+            ...event,
+            pageUrl: `https://${event.firstPartyHosts[0]}/forms`,
+          }),
+        ),
+      ).toBeNull();
+    }
+
     expect(
       reason(
         browser({
