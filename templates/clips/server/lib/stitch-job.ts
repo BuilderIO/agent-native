@@ -19,7 +19,9 @@
  *  5. marks the recording ready the way finalize does, or failed with a reason.
  *
  * A worker that dies leaves its lease to run out; the recovery sweep
- * (recoverStitchJobs) dispatches the job again, up to STITCH_MAX_ATTEMPTS.
+ * (recoverStitchJobs) dispatches the job again, up to STITCH_MAX_ATTEMPTS. A
+ * job that outlasts its time budget (stitchJobBudgetMs) fails instead: a
+ * retry would only run out of time again.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { createWriteStream, existsSync } from "node:fs";
@@ -36,7 +38,7 @@ import type {
   FileUploadResult,
   ResumableUploadSession,
 } from "@agent-native/core/file-upload";
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, inArray, isNull, type SQL } from "drizzle-orm";
 
 import { markRecordingSeekable } from "../../actions/lib/ensure-seekable-video.js";
 import { assertNativeRecordingMedia } from "../../actions/lib/native-media.js";
@@ -45,12 +47,16 @@ import {
   MAX_UPLOAD_BYTES,
 } from "../../shared/upload-limits.js";
 import { getDb, schema } from "../db/index.js";
-import { dispatchPostFinalizeJob } from "./post-finalize-dispatch.js";
+import {
+  dispatchPostFinalizeJob,
+  postFinalizeRunsInBackgroundFunction,
+} from "./post-finalize-dispatch.js";
 import {
   fetchRecordingMediaResponse,
   loadRecordingMediaBytes,
   type PublicAgentRecording,
 } from "./public-agent-context.js";
+import { claimLease, isLeaseLost } from "./recording-leases.js";
 import { deleteStoredMediaUrl } from "./recording-media-cleanup.js";
 import { withRecordingMediaProduction } from "./recording-media-lifecycle.js";
 import { ownerEmailMatches } from "./recordings.js";
@@ -61,10 +67,15 @@ import {
   pruneSettledStitchJobs,
   renewStitchLease,
   settleStitchJob,
+  STITCH_LEASE_MS,
   STITCH_LEASE_RENEW_MS,
   STITCH_MAX_ATTEMPTS,
   stitchJobSourceIds,
+  stitchLeaseKey,
   type StitchClaim,
+  type StitchJobRow,
+  type StitchLease,
+  type StitchTransaction,
 } from "./stitch-job-store.js";
 import {
   isFfmpegAvailable,
@@ -743,6 +754,30 @@ export class StitchLimitError extends Error {
   }
 }
 
+/**
+ * The whole job's time on a Netlify background function, which is stopped at
+ * 15 minutes; the rest is left to clean up and settle.
+ */
+export const STITCH_BACKGROUND_FUNCTION_BUDGET_MS = 13 * 60_000;
+/** The whole job's time on a long-running server. */
+export const STITCH_LONG_RUNNING_BUDGET_MS = 6 * 60 * 60_000;
+
+export function stitchJobBudgetMs(): number {
+  return postFinalizeRunsInBackgroundFunction()
+    ? STITCH_BACKGROUND_FUNCTION_BUDGET_MS
+    : STITCH_LONG_RUNNING_BUDGET_MS;
+}
+
+/** The job ran past its time budget. */
+export class StitchTimeLimitError extends StitchLimitError {
+  constructor(budgetMs: number) {
+    super(
+      `Combining these recordings took longer than the ${Math.round(budgetMs / 60_000)} minutes this server allows. Try fewer or shorter recordings.`,
+    );
+    this.name = "StitchTimeLimitError";
+  }
+}
+
 /** The worker lost its job lease; another worker owns the stitch now. */
 export class StitchLeaseLostError extends Error {
   constructor() {
@@ -849,7 +884,7 @@ export async function loadOwnedStitchSources(
         `Recording "${source.title}" does not have a ready video yet.`,
       );
     }
-    const size = source.videoSizeBytes ?? 0;
+    const size = source.videoSizeBytes;
     if (checkSizes && size > STITCH_SOURCE_MAX_BYTES) {
       throw new StitchLimitError(
         `Recording "${source.title}" is ${formatUploadBytes(size, "up")}; a stitch takes recordings up to ${formatUploadBytes(STITCH_SOURCE_MAX_BYTES, "down")}.`,
@@ -1179,13 +1214,10 @@ export async function uploadStitchedFile(input: {
 // The job
 // ---------------------------------------------------------------------------
 
-export interface StitchJobInput {
-  recordingId: string;
-  ownerEmail: string;
-  sourceRecordingIds: string[];
-  /** The destination's provider when the stitch was accepted. */
-  storageProviderId: string | null;
-}
+type StitchJobInput = Pick<
+  StitchJobRow,
+  "recordingId" | "ownerEmail" | "sourceIdsJson" | "storageProviderId"
+>;
 
 function shortReason(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error ?? "");
@@ -1194,9 +1226,24 @@ function shortReason(error: unknown): string {
   return reason.length > 300 ? `${reason.slice(0, 297)}...` : reason;
 }
 
-async function failStitch(recordingId: string, reason: string): Promise<void> {
-  const now = new Date().toISOString();
-  await getDb()
+/** The recording changed under the worker, so it is not marked ready. */
+class StitchRecordingChangedError extends Error {
+  constructor() {
+    super(
+      "The stitched recording was deleted or changed while it was being combined.",
+    );
+    this.name = "StitchRecordingChangedError";
+  }
+}
+
+function markRecordingFailed(
+  tx: StitchTransaction,
+  held: SQL,
+  recordingId: string,
+  reason: string,
+  now: string,
+) {
+  return tx
     .update(schema.recordings)
     .set({
       status: "failed",
@@ -1208,8 +1255,28 @@ async function failStitch(recordingId: string, reason: string): Promise<void> {
       and(
         eq(schema.recordings.id, recordingId),
         eq(schema.recordings.status, "processing"),
+        held,
       ),
-    );
+    )
+    .returning({ id: schema.recordings.id });
+}
+
+/**
+ * Fails the job, and its recording while that is still processing; throws
+ * LeaseLostError once the lease ran out.
+ */
+async function failStitch(
+  lease: StitchLease,
+  recordingId: string,
+  reason: string,
+): Promise<void> {
+  const now = new Date().toISOString();
+  const failed = await settleStitchJob(
+    lease,
+    { state: "failed", error: reason },
+    (tx, held) => markRecordingFailed(tx, held, recordingId, reason, now),
+  );
+  if (failed.length === 0) return;
   try {
     await writeAppState(`recording-upload-${recordingId}`, {
       recordingId,
@@ -1226,50 +1293,61 @@ async function failStitch(recordingId: string, reason: string): Promise<void> {
   }
 }
 
-/** Flips the row to ready; false when it was deleted or changed meanwhile. */
-async function promoteStitch(input: {
-  recordingId: string;
-  ownerEmail: string;
-  videoUrl: string;
-  result: ConcatResult;
-  now: string;
-  /** The first source's thumbnail, reused for the stitched recording. */
-  thumbnailUrl: string | null;
-}): Promise<boolean> {
+/**
+ * Settles the job and flips the recording to ready. Throws LeaseLostError
+ * once the lease ran out, and StitchRecordingChangedError, leaving the job
+ * unsettled, when the recording was deleted or changed meanwhile.
+ */
+async function promoteStitch(
+  lease: StitchLease,
+  input: {
+    recordingId: string;
+    ownerEmail: string;
+    videoUrl: string;
+    result: ConcatResult;
+    now: string;
+    /** The first source's thumbnail, reused for the stitched recording. */
+    thumbnailUrl: string | null;
+  },
+): Promise<void> {
   const { recordingId, ownerEmail, videoUrl, result, now, thumbnailUrl } =
     input;
-  const promoted = await getDb()
-    .update(schema.recordings)
-    .set({
-      status: "ready",
-      videoUrl,
-      videoFormat: "mp4",
-      videoSizeBytes: result.sizeBytes,
-      mediaUpdatedAt: now,
-      durationMs: result.durationMs,
-      width: result.width,
-      height: result.height,
-      hasAudio: result.hasAudio,
-      failureReason: null,
-      failureCode: null,
-      uploadProgress: 100,
-      // Frame extraction refuses files over 200 MB, and a stitch is often
-      // bigger, so the first source's thumbnail is the reliable choice.
-      ...(thumbnailUrl
-        ? { thumbnailUrl, thumbnailStatus: "generated" as const }
-        : { thumbnailStatus: "pending" as const }),
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(schema.recordings.id, recordingId),
-        ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
-        eq(schema.recordings.status, "processing"),
-        isNull(schema.recordings.trashedAt),
-      ),
-    )
-    .returning({ id: schema.recordings.id });
-  return promoted.length === 1;
+  await settleStitchJob(lease, { state: "ready" }, async (tx, held) => {
+    const promoted = await tx
+      .update(schema.recordings)
+      .set({
+        status: "ready",
+        videoUrl,
+        videoFormat: "mp4",
+        videoSizeBytes: result.sizeBytes,
+        mediaUpdatedAt: now,
+        durationMs: result.durationMs,
+        width: result.width,
+        height: result.height,
+        hasAudio: result.hasAudio,
+        failureReason: null,
+        failureCode: null,
+        uploadProgress: 100,
+        // Frame extraction refuses files over 200 MB, and a stitch is often
+        // bigger, so the first source's thumbnail is the reliable choice.
+        ...(thumbnailUrl
+          ? { thumbnailUrl, thumbnailStatus: "generated" as const }
+          : { thumbnailStatus: "pending" as const }),
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(schema.recordings.id, recordingId),
+          ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
+          eq(schema.recordings.status, "processing"),
+          isNull(schema.recordings.trashedAt),
+          held,
+        ),
+      )
+      .returning({ id: schema.recordings.id });
+    if (promoted.length === 0) throw new StitchRecordingChangedError();
+    return promoted;
+  });
 }
 
 /** The same bookkeeping finalize-recording does once a clip is ready. */
@@ -1358,17 +1436,18 @@ export type StitchJobOutcome =
   | { status: "lost" };
 
 /**
- * Does the stitch for a claimed job. Every write that settles it checks the
- * lease token; when the lease is lost it stops and leaves the recording and
- * any upload to the worker that took over (the upload key is shared, so
- * deleting it could delete that worker's video).
+ * Does the stitch for a claimed job. Every write that settles it is fenced by
+ * the lease; when the lease is lost it stops and leaves the recording and any
+ * upload to the worker that took over (the upload key is shared, so deleting
+ * it could delete that worker's video). The signal stops it when the lease is
+ * lost or the job's time budget runs out.
  */
-export async function runStitchJob(
+async function runStitchJob(
   input: StitchJobInput,
-  lease: { token: string; signal: AbortSignal },
+  run: { lease: StitchLease; signal: AbortSignal },
 ): Promise<StitchJobOutcome> {
   const { recordingId, ownerEmail } = input;
-  const { token, signal } = lease;
+  const { lease, signal } = run;
   const started = Date.now();
   let dir: string | null = null;
   let uploadedUrl: string | null = null;
@@ -1376,7 +1455,7 @@ export async function runStitchJob(
     // observed-write-ok: per-job temp dir, removed in finally
     dir = await mkdtemp(join(tmpdir(), "clips-stitch-"));
     const sources = await loadOwnedStitchSources(
-      input.sourceRecordingIds,
+      stitchJobSourceIds(input),
       ownerEmail,
     );
     if (!isFfmpegAvailable() || !isFfprobeAvailable()) {
@@ -1442,9 +1521,6 @@ export async function runStitchJob(
       );
     }
 
-    if (!(await renewStitchLease(recordingId, token))) {
-      throw new StitchLeaseLostError();
-    }
     const ready = {
       recordingId,
       ownerEmail,
@@ -1453,14 +1529,9 @@ export async function runStitchJob(
       now: new Date().toISOString(),
       thumbnailUrl: shareableThumbnail(sources[0]),
     };
-    if (!(await promoteStitch(ready))) {
-      throw new Error(
-        "The stitched recording was deleted or changed while it was being combined.",
-      );
-    }
+    await promoteStitch(lease, ready);
     // The row now points at the upload: never delete it from here on.
     uploadedUrl = null;
-    await settleStitchJob({ recordingId, token, state: "ready" });
     // The recording is ready and playable now. The bookkeeping below only
     // queues the thumbnail and transcript; a failure there is logged and the
     // video stays ready (the thumbnail and transcript can be made again).
@@ -1477,14 +1548,13 @@ export async function runStitchJob(
     );
     return { status: "ready" };
   } catch (error) {
-    if (
-      error instanceof StitchLeaseLostError ||
-      signal.reason instanceof StitchLeaseLostError
-    ) {
+    const cause: unknown =
+      signal.aborted && signal.reason instanceof Error ? signal.reason : error;
+    if (cause instanceof StitchLeaseLostError || isLeaseLost(cause)) {
       console.warn(`[stitch-job] ${recordingId} lease lost; stopping`);
       return { status: "lost" };
     }
-    const reason = shortReason(error);
+    const reason = shortReason(cause);
     console.warn(`[stitch-job] ${recordingId} failed:`, reason);
     if (uploadedUrl) {
       await deleteStoredMediaUrl(uploadedUrl, { recordingId }).catch(
@@ -1499,30 +1569,12 @@ export async function runStitchJob(
         },
       );
     }
-    const settled = await settleStitchJob({
-      recordingId,
-      token,
-      state: "failed",
-      error: reason,
-    }).catch((settleError: unknown) => {
-      console.error("[stitch-job] could not settle the failed job", {
-        recordingId,
-        error:
-          settleError instanceof Error
-            ? settleError.message
-            : String(settleError),
-      });
-      // Still mark the recording: a failed job row is recovered by the sweep.
-      return true;
-    });
-    if (!settled) return { status: "lost" };
-    await failStitch(recordingId, reason).catch((failError) => {
-      console.error("[stitch-job] could not mark the stitch failed", {
-        recordingId,
-        error:
-          failError instanceof Error ? failError.message : String(failError),
-      });
-    });
+    try {
+      await failStitch(lease, recordingId, reason);
+    } catch (failError) {
+      if (isLeaseLost(failError)) return { status: "lost" };
+      throw failError;
+    }
     return { status: "failed", reason };
   } finally {
     if (dir) {
@@ -1542,17 +1594,22 @@ export async function runStitchJob(
   }
 }
 
+const ORPHANED_REASON =
+  "The stitched recording was deleted or is no longer processing.";
 const EXHAUSTED_REASON = `Stitching was interrupted ${STITCH_MAX_ATTEMPTS} times before it finished, for example by server restarts. Stitch the recordings again.`;
 
-/** Fails a job, and its recording, after its last attempt ran out. */
-async function failExhaustedStitch(recordingId: string): Promise<boolean> {
-  const settled = await settleStitchJob({
-    recordingId,
-    state: "failed",
-    error: EXHAUSTED_REASON,
-  });
-  if (settled) await failStitch(recordingId, EXHAUSTED_REASON);
-  return settled;
+/**
+ * Fails a job no worker holds, and its recording if it is still processing.
+ * False when a worker holds it now.
+ */
+async function failAbandonedStitch(
+  recordingId: string,
+  reason: string,
+): Promise<boolean> {
+  const lease = await claimLease(stitchLeaseKey(recordingId), STITCH_LEASE_MS);
+  if (!lease) return false;
+  await failStitch(lease, recordingId, reason);
+  return true;
 }
 
 export type DurableStitchResult =
@@ -1568,8 +1625,9 @@ export type DurableStitchResult =
 /**
  * The post-finalize worker's entry point: claims the job, keeps its lease
  * alive while the stitch runs and stops the stitch (ffmpeg included) if the
- * lease is lost. Safe to call more than once for the same recording: only one
- * worker holds the lease, and a settled job is skipped.
+ * lease is lost or the job's time budget runs out. Safe to call more than
+ * once for the same recording: only one worker holds the lease, and a settled
+ * job is skipped.
  */
 export async function runDurableStitchJob(
   recordingId: string,
@@ -1577,21 +1635,26 @@ export async function runDurableStitchJob(
   const claim = await claimStitchJob(recordingId);
   if (!claim.claimed) {
     if (claim.reason === "exhausted") {
-      await failExhaustedStitch(recordingId);
+      await failAbandonedStitch(recordingId, EXHAUSTED_REASON);
       return { status: "failed", reason: EXHAUSTED_REASON };
     }
     return { status: "skipped", reason: claim.reason };
   }
-  const { token, job } = claim;
+  const { lease, job } = claim;
   console.log("[stitch-job] claimed", {
     recordingId,
     attempt: job.attempts,
   });
   const controller = new AbortController();
+  const budgetMs = stitchJobBudgetMs();
+  const deadline = setTimeout(() => {
+    controller.abort(new StitchTimeLimitError(budgetMs));
+  }, budgetMs);
+  deadline.unref();
   let renewing: Promise<void> | null = null;
   const heartbeat = setInterval(() => {
     if (renewing || controller.signal.aborted) return;
-    renewing = renewStitchLease(recordingId, token)
+    renewing = renewStitchLease(lease)
       .then((held) => {
         if (!held) controller.abort(new StitchLeaseLostError());
       })
@@ -1607,18 +1670,11 @@ export async function runDurableStitchJob(
         renewing = null;
       });
   }, STITCH_LEASE_RENEW_MS);
-  heartbeat.unref?.();
+  heartbeat.unref();
   try {
-    return await runStitchJob(
-      {
-        recordingId,
-        ownerEmail: job.ownerEmail,
-        sourceRecordingIds: stitchJobSourceIds(job),
-        storageProviderId: job.storageProviderId,
-      },
-      { token, signal: controller.signal },
-    );
+    return await runStitchJob(job, { lease, signal: controller.signal });
   } finally {
+    clearTimeout(deadline);
     clearInterval(heartbeat);
     await renewing;
     // Start the next waiting stitch now instead of at the next sweep.
@@ -1653,16 +1709,14 @@ export async function recoverStitchJobs(now: number = Date.now()): Promise<{
   const plan = await planStitchRecovery(now);
   let failed = 0;
   for (const job of plan.orphaned) {
-    const settled = await settleStitchJob({
-      recordingId: job.recordingId,
-      state: "failed",
-      error: "The stitched recording was deleted or is no longer processing.",
-      now,
-    });
-    if (settled) failed += 1;
+    if (await failAbandonedStitch(job.recordingId, ORPHANED_REASON)) {
+      failed += 1;
+    }
   }
   for (const job of plan.exhausted) {
-    if (await failExhaustedStitch(job.recordingId)) failed += 1;
+    if (await failAbandonedStitch(job.recordingId, EXHAUSTED_REASON)) {
+      failed += 1;
+    }
   }
   let dispatched = 0;
   for (const job of plan.dispatch) {

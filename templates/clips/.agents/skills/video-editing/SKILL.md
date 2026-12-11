@@ -231,11 +231,14 @@ Flow:
    durable background function on serverless hosts). The user may close the
    tab. Without own video storage (hosted Clips storage) or ffmpeg, the editor
    falls back to the browser stitch.
-3. The worker claims the job with a 5-minute lease it renews while it works
-   (at most 2 stitches run at once). A worker that dies leaves the lease to
-   run out; the recovery sweep (`server/plugins/stitch-job-recovery.ts`)
-   dispatches the job again, up to 3 attempts, then marks it failed. Settling
-   writes check the lease token, so a late worker cannot overwrite the result.
+3. The worker claims the job with a 5-minute lease (`stitch:<recordingId>` in
+   `clips_backfill_leases`) it renews while it works (at most 2 stitches run
+   at once). A worker that dies leaves the lease to run out; the recovery
+   sweep (`server/plugins/stitch-job-recovery.ts`) dispatches the job again,
+   up to 3 attempts, then marks it failed. The ready and failed writes go
+   through `writeUnderLease`, so a late worker cannot overwrite the result.
+   A whole job gets 13 minutes on a Netlify background function (stopped at
+   15) and 6 hours on a long-running server; past that it fails for good.
 4. The job streams each source to a temp dir (per-source and total byte
    limits, stall and time limits), ffprobes them and concatenates: `-c copy`
    with the concat demuxer when every source is an H.264/HEVC + AAC MP4 with

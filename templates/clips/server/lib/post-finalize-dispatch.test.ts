@@ -29,6 +29,7 @@ import {
   dispatchPostFinalizeJob,
   POST_FINALIZE_JOB_TOKEN_KIND,
   postFinalizeJobResourceId,
+  postFinalizeRunsInBackgroundFunction,
 } from "./post-finalize-dispatch";
 
 describe("post-finalize dispatch", () => {
@@ -261,6 +262,28 @@ describe("post-finalize dispatch", () => {
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe(
       "https://clips.example/api/_agent-native-background/post-finalize-worker",
     );
+  });
+
+  it("leaves a stitch the durable function refused to the recovery sweep", async () => {
+    vi.stubEnv("NETLIFY", "true");
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(null, { status: 503 }),
+    );
+
+    await expect(
+      dispatchPostFinalizeJob({
+        recordingId: "rec-stitch-refused",
+        kind: "stitch",
+        awaitDurableAcceptance: true,
+      }),
+    ).rejects.toThrow("Post-finalize stitch worker returned HTTP 503");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("knows when jobs run in a Netlify background function", () => {
+    expect(postFinalizeRunsInBackgroundFunction()).toBe(false);
+    vi.stubEnv("NETLIFY", "true");
+    expect(postFinalizeRunsInBackgroundFunction()).toBe(true);
   });
 
   it("waits for slow inline worker completion without aborting it", async () => {

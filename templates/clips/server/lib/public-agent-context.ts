@@ -1181,6 +1181,8 @@ async function fetchOwnStorageMediaAsOwner(
     recordingId: string;
     ownerEmail: string;
     orgId: string | null | undefined;
+    timeoutMs: number;
+    signal: AbortSignal | undefined;
   },
 ): Promise<Response | null> {
   try {
@@ -1193,7 +1195,8 @@ async function fetchOwnStorageMediaAsOwner(
         fetchS3ObjectByUrl(videoUrl, {
           recordingId: owner.recordingId,
           storageMode: "own",
-          timeoutMs: 30_000,
+          timeoutMs: owner.timeoutMs,
+          ...(owner.signal ? { signal: owner.signal } : {}),
         }),
     );
     if (response?.ok) return response;
@@ -1271,6 +1274,8 @@ export async function fetchRecordingMediaResponse(
       recordingId: options.recordingId,
       ownerEmail: options.ownerEmail,
       orgId: options.orgId,
+      timeoutMs,
+      signal: options.signal,
     });
     if (signed) return signed;
   }

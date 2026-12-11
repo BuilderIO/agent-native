@@ -142,7 +142,7 @@ export default defineAction({
     edits.stitchedFrom = ids;
     edits.mediaStorageLayout = "external";
 
-    const recordingValues = {
+    const recordingValues: typeof schema.recordings.$inferInsert = {
       id,
       organizationId,
       orgId: organizationId,
@@ -164,10 +164,11 @@ export default defineAction({
       createdAt: now,
       updatedAt: now,
       // A server stitch gets its own thumbnail once the video is ready.
-      thumbnailUrl: videoUrl ? (ordered[0].thumbnailUrl ?? null) : null,
-      thumbnailStatus: videoUrl ? undefined : "pending",
-      ...(videoUrl ? {} : { storageMode: "own" }),
-    } as any;
+      thumbnailUrl: videoUrl ? ordered[0].thumbnailUrl : null,
+      ...(videoUrl
+        ? {}
+        : { thumbnailStatus: "pending" as const, storageMode: "own" as const }),
+    };
 
     if (videoUrl) {
       await db.insert(schema.recordings).values(recordingValues);
@@ -182,7 +183,7 @@ export default defineAction({
             {
               recordingId: id,
               ownerEmail,
-              orgId: getRequestOrgId() ?? organizationId ?? null,
+              orgId: getRequestOrgId() ?? organizationId,
               sourceRecordingIds: ids,
               storageProviderId: storageProvider?.id ?? null,
             },

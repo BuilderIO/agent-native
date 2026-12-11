@@ -256,7 +256,7 @@ export async function runFfmpegWithProgress(
     totalMs: number;
     onProgress: (fraction: number) => void;
     /** Kills ffmpeg when aborted, e.g. once a worker loses its job lease. */
-    signal?: AbortSignal;
+    signal?: AbortSignal | undefined;
   },
 ): Promise<void> {
   const {
@@ -267,7 +267,7 @@ export async function runFfmpegWithProgress(
   } = options;
   signal?.throwIfAborted();
   const withProgress = [
-    args[0],
+    ...args.slice(0, 1),
     "-progress",
     "pipe:1",
     "-nostats",

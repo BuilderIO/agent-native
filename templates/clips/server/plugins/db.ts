@@ -1525,14 +1525,12 @@ export const migrations = runMigrations(
         storage_provider_id TEXT,
         state TEXT NOT NULL,
         attempts INTEGER NOT NULL DEFAULT 0,
-        lease_token TEXT,
-        lease_until TEXT,
         last_error TEXT,
         created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
         updated_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)
       );
-      CREATE INDEX IF NOT EXISTS clips_stitch_jobs_state_lease_idx
-        ON clips_stitch_jobs (state, lease_until);
+      CREATE INDEX IF NOT EXISTS clips_stitch_jobs_state_created_idx
+        ON clips_stitch_jobs (state, created_at);
       CREATE INDEX IF NOT EXISTS clips_stitch_jobs_owner_state_idx
         ON clips_stitch_jobs (owner_email, state)`,
     },

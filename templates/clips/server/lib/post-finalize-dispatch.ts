@@ -45,6 +45,20 @@ function resolveWorkerUrl(pathname: string): string {
   return url.toString();
 }
 
+function postFinalizeProcessorRoute(): string {
+  const basePath = normalizeBasePath(
+    process.env.VITE_APP_BASE_PATH || process.env.APP_BASE_PATH,
+  );
+  return `${basePath}/api/_agent-native-background/post-finalize-worker`;
+}
+
+/** Whether dispatched jobs run in a Netlify background function (15 minutes). */
+export function postFinalizeRunsInBackgroundFunction(): boolean {
+  return dispatchPathTargetsNetlifyBackgroundFunction(
+    resolveDurableBackgroundDispatchPath(postFinalizeProcessorRoute()),
+  );
+}
+
 export function postFinalizeJobResourceId(
   recordingId: string,
   kind: PostFinalizeJobKind,
@@ -69,6 +83,7 @@ export async function dispatchPostFinalizeJob(args: {
    * Waits for a durable background function to accept the job (a quick 202),
    * but on a long-lived server only lets the request leave, like the default:
    * there the worker runs the job inside that request, which may take long.
+   * A refused durable dispatch throws instead of running the job inline.
    */
   awaitDurableAcceptance?: boolean;
   requestedByEmail?: string;
@@ -93,10 +108,7 @@ export async function dispatchPostFinalizeJob(args: {
     ),
     ttlSeconds: 10 * 60,
   });
-  const basePath = normalizeBasePath(
-    process.env.VITE_APP_BASE_PATH || process.env.APP_BASE_PATH,
-  );
-  const processorRoute = `${basePath}/api/_agent-native-background/post-finalize-worker`;
+  const processorRoute = postFinalizeProcessorRoute();
   const dispatchPath = resolveDurableBackgroundDispatchPath(processorRoute);
   const workerUrl = resolveWorkerUrl(dispatchPath);
   const usesDurableBackground =
@@ -158,7 +170,7 @@ export async function dispatchPostFinalizeJob(args: {
         ? await requestDurableAcceptance()
         : await post(workerUrl);
     const response =
-      usesDurableBackground && !initialResponse.ok
+      usesDurableBackground && !initialResponse.ok && !awaitDurableAcceptance
         ? await post(resolveWorkerUrl(processorRoute))
         : initialResponse;
     if (response.ok) {

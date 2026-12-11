@@ -1028,9 +1028,10 @@ export const captureMarkers = table("clips_capture_markers", {
 
 /**
  * One row per server stitch (`stitch-recordings` without a videoUrl), keyed by
- * the destination recording. The post-finalize worker claims it with a lease,
- * so a stitch whose worker died is picked up again, and admission counts these
- * rows to bound queued work.
+ * the destination recording. The post-finalize worker runs it under the lease
+ * `stitch:<recordingId>` in `clips_backfill_leases`, so a stitch whose worker
+ * died is picked up again, and admission counts these rows to bound queued
+ * work.
  */
 export const stitchJobs = table(
   "clips_stitch_jobs",
@@ -1045,16 +1046,14 @@ export const stitchJobs = table(
       enum: ["queued", "running", "ready", "failed"],
     }).notNull(),
     attempts: integer("attempts").notNull().default(0),
-    leaseToken: text("lease_token"),
-    leaseUntil: text("lease_until"),
     lastError: text("last_error"),
     createdAt: text("created_at").notNull().default(now()),
     updatedAt: text("updated_at").notNull().default(now()),
   },
   (job) => ({
-    stateLeaseIndex: index("clips_stitch_jobs_state_lease_idx").on(
+    stateCreatedIndex: index("clips_stitch_jobs_state_created_idx").on(
       job.state,
-      job.leaseUntil,
+      job.createdAt,
     ),
     ownerStateIndex: index("clips_stitch_jobs_owner_state_idx").on(
       job.ownerEmail,

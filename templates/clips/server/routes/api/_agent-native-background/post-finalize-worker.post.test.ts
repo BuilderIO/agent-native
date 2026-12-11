@@ -432,7 +432,7 @@ describe("post-finalize worker", () => {
     });
     mockRunDurableStitchJob.mockResolvedValue({ status: "ready" });
 
-    await expect(handler({} as any)).resolves.toMatchObject({
+    await expect(handler({} as never)).resolves.toMatchObject({
       ok: true,
       recordingId: "rec-1",
       kind: "stitch",
@@ -453,7 +453,7 @@ describe("post-finalize worker", () => {
     });
     mockRecordingWithStatus("ready");
 
-    await expect(handler({} as any)).resolves.toMatchObject({
+    await expect(handler({} as never)).resolves.toMatchObject({
       ok: true,
       kind: "stitch",
       skipped: true,
