@@ -23,6 +23,9 @@ const mocks = vi.hoisted(() => ({
   email: "ada@example.com" as string | null,
   navigate: vi.fn(),
   switchMutate: vi.fn(),
+  switchOptions: undefined as
+    | { onPersisted?: (orgId: string | null) => void }
+    | undefined,
   org: undefined as
     | {
         orgId: string | null;
@@ -48,11 +51,14 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 }));
 vi.mock("@agent-native/core/client/org", () => ({
   useOrg: () => ({ data: mocks.org, isLoading: false }),
-  useSwitchOrg: () => ({
-    mutate: mocks.switchMutate,
-    isPending: false,
-    variables: undefined,
-  }),
+  useSwitchOrg: (options: { onPersisted?: (orgId: string | null) => void }) => {
+    mocks.switchOptions = options;
+    return {
+      mutate: mocks.switchMutate,
+      isPending: false,
+      variables: undefined,
+    };
+  },
   useCreateOrg: () => ({
     mutate: vi.fn(),
     reset: vi.fn(),
@@ -152,6 +158,14 @@ describe("DesignAccountMenu", () => {
       "org-2",
       expect.any(Object),
     );
+  });
+
+  it("closes the menu once the server saves the switch", async () => {
+    await openMenu();
+    await act(async () => organizations()[1]?.click());
+    expect(document.querySelector('[role="menu"]')).not.toBeNull();
+    await act(async () => mocks.switchOptions?.onPersisted?.("org-2"));
+    expect(document.querySelector('[role="menu"]')).toBeNull();
   });
 
   it("does not switch when the active organization is picked", async () => {
