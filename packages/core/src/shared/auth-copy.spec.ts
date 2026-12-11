@@ -33,11 +33,10 @@ describe("native auth copy", () => {
     expect(NATIVE_AUTH_COPY["en-US"].builderSignupCombinedPrefix).toBe(
       "and Builder.io’s",
     );
-    for (const [locale, copy] of Object.entries(NATIVE_AUTH_COPY)) {
-      if (locale !== "en-US") {
-        expect(copy.builderSignupCombinedPrefix).toBeUndefined();
-      }
-    }
+    const others = Object.entries(NATIVE_AUTH_COPY)
+      .filter(([locale]) => locale !== "en-US")
+      .map(([, copy]) => copy.builderSignupCombinedPrefix);
+    expect(others.every((value) => value === undefined)).toBe(true);
   });
 
   it("keeps account creation discoverable from the entry subtitle", () => {

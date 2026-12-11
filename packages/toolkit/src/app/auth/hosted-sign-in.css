@@ -130,7 +130,7 @@ body:has(.hosted-sign-in) {
   margin-top: 0;
 }
 
-.hosted-sign-in .social-signin-providers .sign-in-form-provider {
+.hosted-sign-in .social-signin-providers {
   --button-outline-color: var(--line-strong);
 }
 
