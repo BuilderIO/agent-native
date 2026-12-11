@@ -18,6 +18,7 @@ import {
   captureTablesMigration,
 } from "../lib/capture-tables-schema.js";
 import { orderMigrationsByVersion } from "../lib/migration-order.js";
+import { multipartStagingMigration } from "../lib/multipart-staging-schema.js";
 import { recordingMediaCleanupMigration } from "../lib/recording-media-cleanup-schema.js";
 import {
   uploadLeaseExpiry,
@@ -235,6 +236,12 @@ const captureMarkersMigrationEntry = {
   name: "clips-capture-markers",
   sql: captureMarkersMigration,
 }; // raw-sql-ok: fixed additive DDL with no runtime interpolation; db.spec.ts and motion-capture.test.ts apply it on PGlite.
+
+const multipartStagingMigrationEntry = {
+  version: 114,
+  name: "multipart-staging-parts",
+  sql: multipartStagingMigration,
+}; // raw-sql-ok: fixed additive DDL with no runtime interpolation; s3-upload-provider.test.ts applies it on PGlite.
 
 export const migrations = runMigrations(
   orderMigrationsByVersion([
@@ -1513,26 +1520,7 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
-    {
-      version: 114,
-      name: "multipart-staging-parts",
-      // References to pending S3 multipart chunks staged as their own objects
-      // in the upload's bucket; the bytes never live in SQL.
-      sql: `CREATE TABLE IF NOT EXISTS multipart_staging_parts (
-        staging_key TEXT NOT NULL,
-        upload_id TEXT NOT NULL,
-        byte_offset BIGINT NOT NULL,
-        byte_length INTEGER NOT NULL,
-        object_key TEXT NOT NULL,
-        target_key TEXT NOT NULL,
-        storage_fingerprint TEXT NOT NULL,
-        created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL,
-        PRIMARY KEY (staging_key, upload_id, byte_offset)
-      );
-      CREATE INDEX IF NOT EXISTS multipart_staging_parts_sweep_idx
-        ON multipart_staging_parts (storage_fingerprint, updated_at)`,
-    },
+    multipartStagingMigrationEntry,
   ]),
   { table: "clips_migrations" },
 );

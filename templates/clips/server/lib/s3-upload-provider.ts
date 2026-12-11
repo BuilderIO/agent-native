@@ -28,7 +28,8 @@ import {
 import {
   clearStaged,
   clearStagedBefore,
-  readStagedRange,
+  findStagedRange,
+  readStagedChunks,
   stageChunk,
   sweepExpiredStaging,
   type MultipartUploadState,
@@ -775,7 +776,6 @@ function readBoundMultipartMeta(
   return meta;
 }
 
-/** Start offset of a data range ("bytes a-b/*"); null for "bytes *\/N". */
 function contentRangeStart(contentRange: string): number | null {
   const dataRange = contentRange.match(/^bytes (\d+)-\d+\/(?:\*|\d+)$/);
   if (!dataRange) return null;
@@ -839,7 +839,6 @@ async function uploadMultipartPart(
   return { partNumber, etag, sizeBytes: bytes.byteLength };
 }
 
-/** Pending chunks are staged as objects in the upload's own bucket. */
 function stagingObjectStore(
   cfg: S3Config,
   contentType: string,
@@ -867,11 +866,6 @@ function stagingUpload(
   };
 }
 
-/**
- * Whether the bucket still holds a multipart upload (ListParts). "gone" means
- * it was completed, aborted, or expired by a lifecycle rule, so it can never
- * resume; anything unclear is "unknown" and keeps its staged chunks.
- */
 async function probeMultipartUpload(
   cfg: S3Config,
   targetKey: string,
@@ -882,22 +876,14 @@ async function probeMultipartUpload(
     query: { "max-parts": "1", uploadId },
     timeoutMs: S3_DELETE_TIMEOUT_MS,
   });
-  // An unreadable body throws; the sweep then keeps the chunks.
   const body = await res.text();
   if (res.ok && !/<Error(?:\s|>)/.test(body)) return "active";
-  if (res.status === 404 || xmlElement(body, "Code") === "NoSuchUpload") {
-    return "gone";
-  }
-  return "unknown";
+  return xmlElement(body, "Code") === "NoSuchUpload" ? "gone" : "unknown";
 }
 
 const STAGING_SWEEP_INTERVAL_MS = 10 * 60 * 1000;
 const lastStagingSweepAt = new Map<string, number>();
 
-/**
- * Drops pending multipart chunks whose upload storage no longer holds. Runs
- * on session start at most every few minutes per bucket; never throws.
- */
 export async function sweepS3MultipartStaging(
   storageMode: ClipsS3StorageMode,
   now: number = Date.now(),
@@ -1215,8 +1201,6 @@ function createS3FileUploadProvider(
           );
         }
 
-        // Pending bytes below one part are staged one object per chunk, with
-        // references in SQL (see multipart-staging.ts).
         const store = stagingObjectStore(cfg, meta.mimeType);
         const upload = stagingUpload(cfg, session.sessionId, meta);
         const chunkStart = contentRangeStart(contentRange) ?? rangeEnd;
@@ -1226,47 +1210,45 @@ function createS3FileUploadProvider(
             "S3 resumable upload has more pending bytes than its range",
           );
         }
-        let pending: Uint8Array = new Uint8Array(0);
-        let pendingFromBucket = false;
-        if (meta.pendingBytes > 0) {
-          const staged = await readStagedRange(
-            store,
-            upload,
-            pendingStart,
-            chunkStart,
-          );
-          if (staged) {
-            pending = staged;
-          } else {
-            // Sessions started before chunk staging kept one staging object.
-            pending = await getObject(cfg, meta.stagingKey);
-            pendingFromBucket = true;
-          }
-          if (pending.byteLength !== meta.pendingBytes) {
-            throw new Error(
-              `S3 resumable staging has ${pending.byteLength} bytes; expected ${meta.pendingBytes}`,
-            );
-          }
-        }
-        const combined = concatBytes(pending, bytes);
-
-        if (combined.byteLength === 0) {
+        const pendingAfter = meta.pendingBytes + bytes.byteLength;
+        if (pendingAfter === 0) {
           return { ok: true, status: 200 };
         }
+        const stagesOnly =
+          !isFinal && pendingAfter < S3_MULTIPART_MIN_PART_BYTES;
+        const stagedRefs =
+          meta.pendingBytes > 0
+            ? await findStagedRange(upload, pendingStart, chunkStart)
+            : [];
 
-        if (!isFinal && combined.byteLength < S3_MULTIPART_MIN_PART_BYTES) {
-          if (pendingFromBucket) {
-            await stageChunk(store, upload, pendingStart, combined);
-          } else {
-            await stageChunk(store, upload, chunkStart, bytes);
-          }
+        if (stagesOnly && stagedRefs) {
+          await stageChunk(store, upload, chunkStart, bytes);
           if (meta.pendingBytes === 0) {
             await clearStagedBefore(store, upload, chunkStart);
           }
           return {
             ok: true,
             status: 200,
-            updatedMeta: { pendingBytes: combined.byteLength },
+            updatedMeta: { pendingBytes: pendingAfter },
+          };
+        }
+
+        const pending = stagedRefs
+          ? await readStagedChunks(store, stagedRefs, pendingStart, chunkStart)
+          : await getObject(cfg, meta.stagingKey);
+        if (pending.byteLength !== meta.pendingBytes) {
+          throw new Error(
+            `S3 resumable staging has ${pending.byteLength} bytes; expected ${meta.pendingBytes}`,
+          );
+        }
+        const combined = concatBytes(pending, bytes);
+
+        if (stagesOnly) {
+          await stageChunk(store, upload, pendingStart, combined);
+          return {
+            ok: true,
+            status: 200,
+            updatedMeta: { pendingBytes: pendingAfter },
           };
         }
 
@@ -1276,9 +1258,6 @@ function createS3FileUploadProvider(
           meta,
           combined,
         );
-        // Keep this part's own rows until the session records it, so a retry
-        // after a failed session write can rebuild the same part. Rows before
-        // it already belong to parts the session has recorded.
         await clearStagedBefore(store, upload, pendingStart);
         return {
           ok: true,

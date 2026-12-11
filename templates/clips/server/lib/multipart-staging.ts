@@ -1,73 +1,44 @@
-/**
- * S3 multipart parts must be at least 5 MiB, but recorders upload 1-3 MiB
- * chunks (the desktop app streams 1 MiB). The S3 relay used to buffer the
- * bytes below 5 MiB in one staging object: every chunk downloaded that
- * object, appended to it and uploaded it again. On Synology C2 that made a
- * 10-minute recording upload at ~0.4 MB/s while the bucket itself takes
- * ~11 MB/s.
- *
- * Each pending chunk is now written once, as its own object in the configured
- * storage. SQL keeps only a reference to it (upload, byte offset, length and
- * object key), keyed by offset so a retried chunk overwrites its own object
- * and row and is never counted twice. The chunk objects are read back once,
- * when they fill a part.
- *
- * Staged chunks live exactly as long as their multipart upload: complete and
- * abort drop them, and the sweep drops only chunks whose upload the storage
- * no longer has (completed, aborted, or expired by a bucket lifecycle rule).
- * A paused upload that can still resume keeps its chunks, however old.
- */
 import { createHash } from "node:crypto";
 
 import { getDbExec } from "@agent-native/core/db";
 
-/** Object I/O on the storage the upload itself writes to. */
 export interface StagingObjectStore {
   putObject(key: string, bytes: Uint8Array): Promise<void>;
   getObject(key: string): Promise<Uint8Array>;
-  /** Deletes the object; a missing object is not an error. */
   deleteObject(key: string): Promise<void>;
 }
 
-/** One multipart upload whose pending chunks are staged. */
 export interface StagingUpload {
-  /** The session's staging prefix (`clips/.multipart/<file>.pending`). */
   stagingKey: string;
-  /** The provider's multipart upload id (the resumable session id). */
   uploadId: string;
-  /** Final object key the multipart upload completes into. */
   targetKey: string;
-  /** Which bucket the chunks live in. */
   storageFingerprint: string;
 }
 
-/** Whether storage still holds a multipart upload. */
 export type MultipartUploadState = "active" | "gone" | "unknown";
 
 export type StagedChunk = { offset: number; bytes: Uint8Array };
 
-type ChunkRef = { offset: number; length: number; objectKey: string };
+export type StagedChunkRef = {
+  offset: number;
+  length: number;
+  objectKey: string;
+};
 
-/** Pending bytes never exceed one 5 MiB part, so this bounds every read. */
 const MAX_REFS_PER_READ = 10_000;
 const SWEEP_UPLOADS_PER_RUN = 25;
-/**
- * Uploads untouched this long are checked against storage. This only spares
- * live uploads a probe on every sweep; whether chunks go is decided by the
- * upload's state in storage, never by their age.
- */
 export const STAGING_PROBE_AFTER_MS = 60 * 60 * 1000;
 
-/** Deterministic, so a retried chunk overwrites its own object. */
 export function stagedChunkObjectKey(
   upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
   offset: number,
+  length: number,
 ): string {
   const uploadTag = createHash("sha256")
     .update(upload.uploadId)
     .digest("hex")
     .slice(0, 24);
-  return `${upload.stagingKey}/${uploadTag}/${offset}`;
+  return `${upload.stagingKey}/${uploadTag}/${offset}-${length}`;
 }
 
 function rowInteger(value: unknown, label: string): number {
@@ -78,7 +49,7 @@ function rowInteger(value: unknown, label: string): number {
   return n;
 }
 
-function readRef(row: unknown): ChunkRef {
+function readRef(row: unknown): StagedChunkRef {
   const r = row as {
     byte_offset?: unknown;
     byte_length?: unknown;
@@ -101,25 +72,20 @@ function warn(message: string, error: unknown): void {
   );
 }
 
-/**
- * Stage one chunk at its offset: the reference first, then the object, so
- * every object ever written has a row that cleanup can find.
- */
 export async function stageChunk(
   store: StagingObjectStore,
   upload: StagingUpload,
   offset: number,
   bytes: Uint8Array,
 ): Promise<void> {
-  const objectKey = stagedChunkObjectKey(upload, offset);
+  const objectKey = stagedChunkObjectKey(upload, offset, bytes.byteLength);
   const now = new Date().toISOString();
   await getDbExec().execute({
     sql: `INSERT INTO multipart_staging_parts
         (staging_key, upload_id, byte_offset, byte_length, object_key,
          target_key, storage_fingerprint, created_at, updated_at)
       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)
-      ON CONFLICT (staging_key, upload_id, byte_offset) DO UPDATE SET
-        byte_length = excluded.byte_length,
+      ON CONFLICT (staging_key, upload_id, byte_offset, byte_length) DO UPDATE SET
         object_key = excluded.object_key,
         updated_at = excluded.updated_at`,
     args: [
@@ -134,18 +100,28 @@ export async function stageChunk(
     ],
   });
   await store.putObject(objectKey, bytes);
+  const { rows } = await getDbExec().execute({
+    sql: `SELECT 1 AS present FROM multipart_staging_parts
+      WHERE staging_key = $1 AND upload_id = $2
+        AND byte_offset = $3 AND byte_length = $4`,
+    args: [upload.stagingKey, upload.uploadId, offset, bytes.byteLength],
+  });
+  if (rows.length === 0) {
+    await store.deleteObject(objectKey);
+    throw new Error("Multipart upload was cleared while a chunk was staged");
+  }
 }
 
 async function readRefs(
   upload: StagingUpload,
   fromOffset: number,
   toOffset: number,
-): Promise<ChunkRef[]> {
+): Promise<StagedChunkRef[]> {
   const { rows } = await getDbExec().execute({
     sql: `SELECT byte_offset, byte_length, object_key FROM multipart_staging_parts
       WHERE staging_key = $1 AND upload_id = $2
         AND byte_offset >= $3 AND byte_offset < $4
-      ORDER BY byte_offset
+      ORDER BY byte_offset, byte_length
       LIMIT $5`,
     args: [
       upload.stagingKey,
@@ -158,30 +134,59 @@ async function readRefs(
   return rows.map(readRef);
 }
 
-/** True when the refs, in offset order, cover exactly [from, to). */
-function refsCover(refs: ChunkRef[], fromOffset: number, toOffset: number) {
-  let cursor = fromOffset;
+export function coveringRefs<T extends { offset: number; length: number }>(
+  refs: T[],
+  fromOffset: number,
+  toOffset: number,
+): T[] | null {
+  const startingAt = new Map<number, T[]>();
   for (const ref of refs) {
-    if (ref.offset !== cursor) return false;
+    if (ref.length <= 0 || ref.offset + ref.length > toOffset) continue;
+    const list = startingAt.get(ref.offset);
+    if (list) list.push(ref);
+    else startingAt.set(ref.offset, [ref]);
+  }
+  const reachesEnd = new Map<number, T>();
+  const offsets = [...startingAt.keys()].sort((a, b) => b - a);
+  for (const offset of offsets) {
+    for (const ref of startingAt.get(offset) ?? []) {
+      const end = ref.offset + ref.length;
+      if (end === toOffset || reachesEnd.has(end)) {
+        reachesEnd.set(offset, ref);
+        break;
+      }
+    }
+  }
+  const chain: T[] = [];
+  let cursor = fromOffset;
+  while (cursor < toOffset) {
+    const ref = reachesEnd.get(cursor);
+    if (!ref) return null;
+    chain.push(ref);
     cursor += ref.length;
   }
-  return cursor === toOffset;
+  return cursor === toOffset ? chain : null;
 }
 
-/**
- * The staged bytes in [fromOffset, toOffset), in order. Returns null when no
- * staged chunks form exactly that range (an upload that staged in one bucket
- * object before chunk staging existed).
- */
-export async function readStagedRange(
-  store: StagingObjectStore,
+export async function findStagedRange(
   upload: StagingUpload,
   fromOffset: number,
   toOffset: number,
-): Promise<Uint8Array | null> {
+): Promise<StagedChunkRef[] | null> {
   if (toOffset <= fromOffset) return null;
-  const refs = await readRefs(upload, fromOffset, toOffset);
-  if (!refsCover(refs, fromOffset, toOffset)) return null;
+  return coveringRefs(
+    await readRefs(upload, fromOffset, toOffset),
+    fromOffset,
+    toOffset,
+  );
+}
+
+export async function readStagedChunks(
+  store: StagingObjectStore,
+  refs: StagedChunkRef[],
+  fromOffset: number,
+  toOffset: number,
+): Promise<Uint8Array> {
   const chunks = await Promise.all(
     refs.map(async (ref): Promise<StagedChunk> => {
       const bytes = await store.getObject(ref.objectKey);
@@ -193,10 +198,15 @@ export async function readStagedRange(
       return { offset: ref.offset, bytes };
     }),
   );
-  return joinContiguous(chunks, fromOffset, toOffset);
+  const joined = joinContiguous(chunks, fromOffset, toOffset);
+  if (!joined) {
+    throw new Error(
+      `Staged chunks do not cover bytes ${fromOffset}-${toOffset}`,
+    );
+  }
+  return joined;
 }
 
-/** Pure helper: join chunks that exactly cover [from, to), else null. */
 export function joinContiguous(
   chunks: StagedChunk[],
   fromOffset: number,
@@ -217,11 +227,6 @@ export function joinContiguous(
   return cursor === toOffset ? out : null;
 }
 
-/**
- * Deletes the chunk objects starting before `beforeOffset` (all of them when
- * omitted), then their rows. A row whose object could not be deleted stays,
- * so a later clear or the sweep retries it. Never throws.
- */
 async function dropStaged(
   store: StagingObjectStore,
   upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
@@ -231,7 +236,7 @@ async function dropStaged(
     const { rows } = await getDbExec().execute({
       sql: `SELECT byte_offset, byte_length, object_key FROM multipart_staging_parts
         WHERE staging_key = $1 AND upload_id = $2 AND byte_offset < $3
-        ORDER BY byte_offset
+        ORDER BY byte_offset, byte_length
         LIMIT $4`,
       args: [
         upload.stagingKey,
@@ -251,8 +256,9 @@ async function dropStaged(
       }
       await getDbExec().execute({
         sql: `DELETE FROM multipart_staging_parts
-          WHERE staging_key = $1 AND upload_id = $2 AND byte_offset = $3`,
-        args: [upload.stagingKey, upload.uploadId, ref.offset],
+          WHERE staging_key = $1 AND upload_id = $2
+            AND byte_offset = $3 AND byte_length = $4`,
+        args: [upload.stagingKey, upload.uploadId, ref.offset, ref.length],
       });
     }
     return complete;
@@ -262,7 +268,6 @@ async function dropStaged(
   }
 }
 
-/** Drop every staged chunk of one upload (complete/abort). Never throws. */
 export async function clearStaged(
   store: StagingObjectStore,
   upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
@@ -270,7 +275,6 @@ export async function clearStaged(
   await dropStaged(store, upload);
 }
 
-/** Drop staged chunks already sent in recorded parts. Never throws. */
 export async function clearStagedBefore(
   store: StagingObjectStore,
   upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
@@ -279,13 +283,6 @@ export async function clearStagedBefore(
   await dropStaged(store, upload, offset);
 }
 
-/**
- * Drops the staged chunks of uploads that can no longer resume: storage
- * reports their multipart upload gone (completed, aborted, or expired by a
- * bucket lifecycle rule). Uploads storage still holds keep their chunks, so a
- * paused recording resumes with its pending bytes intact. Only uploads in
- * this bucket are checked. Best effort and never throws.
- */
 export async function sweepExpiredStaging(options: {
   store: StagingObjectStore;
   storageFingerprint: string;
@@ -293,6 +290,8 @@ export async function sweepExpiredStaging(options: {
   now?: number;
 }): Promise<{ checked: number; cleared: number }> {
   const now = options.now ?? Date.now();
+  const probedAt = new Date(now).toISOString();
+  const idleSince = new Date(now - STAGING_PROBE_AFTER_MS).toISOString();
   let checked = 0;
   let cleared = 0;
   try {
@@ -302,13 +301,10 @@ export async function sweepExpiredStaging(options: {
         WHERE storage_fingerprint = $1
         GROUP BY staging_key, upload_id
         HAVING MAX(updated_at) < $2
-        ORDER BY MAX(updated_at)
+          AND (MAX(probed_at) IS NULL OR MAX(probed_at) < $2)
+        ORDER BY MAX(probed_at) NULLS FIRST, MAX(updated_at)
         LIMIT $3`,
-      args: [
-        options.storageFingerprint,
-        new Date(now - STAGING_PROBE_AFTER_MS).toISOString(),
-        SWEEP_UPLOADS_PER_RUN,
-      ],
+      args: [options.storageFingerprint, idleSince, SWEEP_UPLOADS_PER_RUN],
     });
     for (const row of rows) {
       const r = row as {
@@ -324,22 +320,23 @@ export async function sweepExpiredStaging(options: {
         continue;
       }
       checked += 1;
+      const upload = { stagingKey: r.staging_key, uploadId: r.upload_id };
       let state: MultipartUploadState;
       try {
         state = await options.probe(r.target_key, r.upload_id);
       } catch (error) {
         warn("failed to check a staged upload", error);
+        state = "unknown";
+      }
+      if (state === "gone" && (await dropStaged(options.store, upload))) {
+        cleared += 1;
         continue;
       }
-      if (state !== "gone") continue;
-      if (
-        await dropStaged(options.store, {
-          stagingKey: r.staging_key,
-          uploadId: r.upload_id,
-        })
-      ) {
-        cleared += 1;
-      }
+      await getDbExec().execute({
+        sql: `UPDATE multipart_staging_parts SET probed_at = $3
+          WHERE staging_key = $1 AND upload_id = $2`,
+        args: [upload.stagingKey, upload.uploadId, probedAt],
+      });
     }
   } catch (error) {
     warn("failed to sweep staged chunks", error);

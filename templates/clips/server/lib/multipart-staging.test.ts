@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { joinContiguous } from "./multipart-staging.js";
+import { coveringRefs, joinContiguous } from "./multipart-staging.js";
 
 const b = (...n: number[]) => new Uint8Array(n);
 
@@ -39,5 +39,20 @@ describe("joinContiguous", () => {
 
   it("treats an empty range as empty only when nothing is staged", () => {
     expect(joinContiguous([], 5, 5)?.byteLength).toBe(0);
+  });
+});
+
+describe("coveringRefs", () => {
+  it("skips a chain that dead-ends inside the range", () => {
+    const refs = [
+      { offset: 10, length: 1 },
+      { offset: 10, length: 2 },
+      { offset: 12, length: 1 },
+    ];
+    expect(coveringRefs(refs, 10, 13)).toEqual([
+      { offset: 10, length: 2 },
+      { offset: 12, length: 1 },
+    ]);
+    expect(coveringRefs(refs, 10, 14)).toBeNull();
   });
 });
