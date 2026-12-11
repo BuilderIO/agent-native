@@ -48,6 +48,7 @@ import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
@@ -1347,61 +1348,70 @@ export default function Index() {
               onFocusCapture={bounceSetupCard}
               onPointerDownCapture={bounceSetupCard}
             >
-              <PromptPopover
-                inline
-                open
-                onOpenChange={() => {}}
-                composerComponent={PromptComposer}
-                composerRef={composerRef}
-                showModelSelector
-                modelStatusChecksEnabled
-                requireAgentEngine
-                showMissingApiKeySetup={false}
-                title={t("home.newDesignLower")}
-                draftScope={`design:new:0:${homeSuggestionDraftScope}`}
-                initialText={homePromptInitialText}
-                initialTextKey={homePromptInitialTextKey}
-                initialTextOverridesSavedDraft={
-                  homePromptInitialText !== undefined
-                }
-                onPromptTextChange={handleHomePromptTextChange}
-                composerHeaderSlot={
-                  detectedFigmaLink ? (
-                    <HomeFigmaLinkBubble link={detectedFigmaLink} />
-                  ) : null
-                }
-                placeholder={
-                  selectedTemplate
-                    ? t("promptDialog.templatePromptPlaceholder", {
-                        title: selectedTemplate.title,
-                      })
-                    : t("home.describeBuild")
-                }
-                onSkip={handleSkipToEditor}
-                showInlineSkip={false}
-                skipLabel={
-                  selectedTemplate
-                    ? t("templatesPage.useTemplate")
-                    : t("promptDialog.goToCanvas")
-                }
-                onSubmit={handleSubmitPrompt}
-                onSubmitError={() => {
-                  submissionErrorRef.current = true;
-                }}
-                beforeSubmitContext={homeContext.prepareSubmission}
-                onPasteContext={homeContext.onPasteContext}
-                submissionIdentity={homeContext.identity}
-                contextItems={homeContext.contextItems}
-                contextMenuItems={[...startMenuItems, ...homeContext.menuItems]}
-                includeDefaultMentionSearch={false}
-                onRemoveContextItem={homeContext.remove}
-                onRetryContextItem={homeContext.retry}
-                templateOptions={templateOptions}
-                templatesLoading={templatesLoading}
-                selectedTemplateId={newTemplateId}
-                onTemplateChange={handleTemplateChange}
-                loading={newDesignHandoffPending}
-              />
+              {/* The draft scope changes when the session resolves, which drops
+                  any attachment added before then. */}
+              {suggestionSessionLoading ? (
+                <Skeleton className="h-28 w-full rounded-2xl" />
+              ) : (
+                <PromptPopover
+                  inline
+                  open
+                  onOpenChange={() => {}}
+                  composerComponent={PromptComposer}
+                  composerRef={composerRef}
+                  showModelSelector
+                  modelStatusChecksEnabled
+                  requireAgentEngine
+                  showMissingApiKeySetup={false}
+                  title={t("home.newDesignLower")}
+                  draftScope={`design:new:0:${homeSuggestionDraftScope}`}
+                  initialText={homePromptInitialText}
+                  initialTextKey={homePromptInitialTextKey}
+                  initialTextOverridesSavedDraft={
+                    homePromptInitialText !== undefined
+                  }
+                  onPromptTextChange={handleHomePromptTextChange}
+                  composerHeaderSlot={
+                    detectedFigmaLink ? (
+                      <HomeFigmaLinkBubble link={detectedFigmaLink} />
+                    ) : null
+                  }
+                  placeholder={
+                    selectedTemplate
+                      ? t("promptDialog.templatePromptPlaceholder", {
+                          title: selectedTemplate.title,
+                        })
+                      : t("home.describeBuild")
+                  }
+                  onSkip={handleSkipToEditor}
+                  showInlineSkip={false}
+                  skipLabel={
+                    selectedTemplate
+                      ? t("templatesPage.useTemplate")
+                      : t("promptDialog.goToCanvas")
+                  }
+                  onSubmit={handleSubmitPrompt}
+                  onSubmitError={() => {
+                    submissionErrorRef.current = true;
+                  }}
+                  beforeSubmitContext={homeContext.prepareSubmission}
+                  onPasteContext={homeContext.onPasteContext}
+                  submissionIdentity={homeContext.identity}
+                  contextItems={homeContext.contextItems}
+                  contextMenuItems={[
+                    ...startMenuItems,
+                    ...homeContext.menuItems,
+                  ]}
+                  includeDefaultMentionSearch={false}
+                  onRemoveContextItem={homeContext.remove}
+                  onRetryContextItem={homeContext.retry}
+                  templateOptions={templateOptions}
+                  templatesLoading={templatesLoading}
+                  selectedTemplateId={newTemplateId}
+                  onTemplateChange={handleTemplateChange}
+                  loading={newDesignHandoffPending}
+                />
+              )}
             </div>
           }
           connectPillAbove
