@@ -1802,6 +1802,114 @@ describe("native recording startup", () => {
     await handle.cancel();
   });
 
+  it("leaves the new recording running when the abandoned take's stop reaches native capture after it began", async () => {
+    vi.resetModules();
+    const { startRecording } = await import("./recorder");
+    let activeTake: string | null = null;
+    const beganTakes: string[] = [];
+    const endedTakes: string[] = [];
+    const firstBegin = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_begin", async (args) => {
+      const { recordingId } = args as { recordingId: string };
+      if (beganTakes.length === 0) await firstBegin.promise;
+      beganTakes.push(recordingId);
+      activeTake = recordingId;
+      return nativeStartInfo(args);
+    });
+    const delayedStop = deferred<void>();
+    let stopsReceived = 0;
+    nativeCommands.set(
+      "native_fullscreen_recording_stop_and_upload",
+      async (args) => {
+        const { recordingId, expectedRecordingId } = args as {
+          recordingId: string;
+          expectedRecordingId?: string;
+        };
+        stopsReceived += 1;
+        if (stopsReceived === 1) await delayedStop.promise;
+        if (
+          expectedRecordingId !== undefined &&
+          expectedRecordingId !== activeTake
+        ) {
+          throw new Error(
+            `Native recording ownership changed before stop: ${expectedRecordingId}.`,
+          );
+        }
+        if (activeTake) endedTakes.push(activeTake);
+        activeTake = null;
+        return { recordingId, durationMs: 1_000 };
+      },
+    );
+    const controller = new AbortController();
+    const first = startRecording({ ...params, signal: controller.signal });
+    const failed = expect(first).rejects.toMatchObject({ name: "AbortError" });
+    await vi.advanceTimersByTimeAsync(3_600);
+    controller.abort();
+    await failed;
+
+    const second = startRecording(params);
+    firstBegin.resolve();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(stopsReceived).toBe(1);
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await second;
+    expect(beganTakes).toHaveLength(2);
+    const [abandonedTake, newTake] = beganTakes;
+    expect(activeTake).toBe(newTake);
+
+    delayedStop.resolve();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(
+      calls("native_fullscreen_recording_stop_and_upload")[0]?.[1],
+    ).toEqual(expect.objectContaining({ expectedRecordingId: abandonedTake }));
+    expect(endedTakes).toEqual([]);
+    expect(activeTake).toBe(newTake);
+
+    const stopping = handle.stop();
+    await vi.advanceTimersByTimeAsync(1_000);
+    await stopping;
+    expect(endedTakes).toEqual([newTake]);
+  });
+
+  it("names its Rewind take on every stop, so a late one cannot end the next take", async () => {
+    nativeCommands.set("rewind_clip_status", async () => ({
+      compatibility: "compatible",
+      active: false,
+    }));
+    const startupIds = () =>
+      calls("rewind_clip_prepare").map(
+        ([, args]) => (args as { startupId: string }).startupId,
+      );
+
+    const hosted = startRecording({ ...params, source: "full-screen" });
+    await vi.advanceTimersByTimeAsync(3_600);
+    await (await hosted).stop().catch(() => {});
+    const local = startRecording({
+      ...params,
+      source: "full-screen",
+      localRecordingMode: "composed",
+    });
+    await vi.advanceTimersByTimeAsync(3_600);
+    await (await local).stop().catch(() => {});
+
+    const [hostedStartup, localStartup] = startupIds();
+    expect(hostedStartup).toEqual(expect.any(String));
+    expect(localStartup).toEqual(expect.any(String));
+    expect(localStartup).not.toBe(hostedStartup);
+    expect(calls("rewind_clip_stop_and_upload")).toEqual([
+      [
+        "rewind_clip_stop_and_upload",
+        expect.objectContaining({ expectedStartupId: hostedStartup }),
+      ],
+    ]);
+    expect(calls("rewind_clip_stop_and_save")).toEqual([
+      [
+        "rewind_clip_stop_and_save",
+        expect.objectContaining({ expectedStartupId: localStartup }),
+      ],
+    ]);
+  });
+
   it("blocks a retry with a visible error while an abandoned take is still not stopped, and saves that take", async () => {
     const begin = deferred<void>();
     nativeCommands.set(

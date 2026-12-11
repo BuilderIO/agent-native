@@ -3706,6 +3706,7 @@ async function tryStartRewindFullscreenRecording(
                 fileRole: "desktop",
                 includeMic,
                 includeSystemAudio,
+                expectedStartupId: startupId,
               },
               captureGeneration,
             );
@@ -3737,6 +3738,7 @@ async function tryStartRewindFullscreenRecording(
               includeMic,
               includeSystemAudio,
               hasCamera: wantsCamera,
+              expectedStartupId: startupId,
             },
             captureGeneration,
           );
