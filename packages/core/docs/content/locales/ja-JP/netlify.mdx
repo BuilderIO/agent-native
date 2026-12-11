@@ -194,7 +194,7 @@ Keep-warm は**デフォルトで無効**です。データベースを起動し
 | `AGENT_NATIVE_DISABLE_KEEP_WARM`            | `AGENT_NATIVE_ENABLE_KEEP_WARM` が設定されていても keep-warm を無効にします。古い構成との互換性のために残されています。                                                                                                                          |
 | `AGENT_NATIVE_KEEP_WARM_SCHEDULE`           | ウォームアップの実行頻度を、`*/5 * * * *` のような 5 フィールドの cron 式で変更します。デフォルトは毎分を表す `* * * * *` です。有効な cron でない値は**ビルドを失敗させます**。                                                                 |
 | `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND` | バックグラウンド関数のウォームアップを省略し、サーバー関数のウォームアップは継続します。サーバーのウォームアップは 1 リクエストで済みます。バックグラウンド関数のウォームアップは、データベース スキーマを再確認する新しいコンテナを起動します。 |
-| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | マルチアプリ ワークスペースのみ: 各アプリがウォーム状態に保つサーバー インスタンス数 (1〜50)。既定値は `1` です。範囲外の値は**ビルドを失敗させます**。                                                                                          |
+| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | 各アプリがウォーム状態に保つサーバー インスタンス数 (1〜50)。既定値は `1` です。範囲外の値は**ビルドを失敗させます**。                                                                                                                           |
 
 ### マルチアプリ ワークスペース {#netlify-workspace-keep-warm}
 

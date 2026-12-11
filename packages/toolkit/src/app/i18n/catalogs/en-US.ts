@@ -29,6 +29,8 @@ const messages = {
   "composer.contextLoadFailed": "Could not load context.",
   "composer.contextLinkRequired": "Enter a link.",
   "composer.submitFailed": "Could not submit. Try again.",
+  "composer.buildingDesignChanges": "Building design changes",
+  "composer.cancelSend": "Cancel",
   "composer.attachmentsRemainAfterSubmit":
     "The message was sent, but some attachments remain. Remove them before sending again.",
   "composer.addContext": "Add context",
@@ -4165,7 +4167,7 @@ const messages = {
   "googleServices.reconnect": "Reconnect",
   "googleServices.retry": "Retry",
   "googleServices.loadFailed": "Couldn't check Google access.",
-  "connectAgent.pillLabel": "Connect to your agent",
+  "connectAgent.pillLabel": "Connect all your agents",
   "connectAgent.copiedLabel": "Copied prompt",
   "connectAgent.copyFailed": "Could not copy prompt",
   "connectAgent.menuItem": "Connect to your agent",

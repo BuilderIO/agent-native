@@ -1,8 +1,9 @@
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, isNotNull } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 
 import updateFile from "../../actions/update-file.js";
 import {
+  changeKey,
   changeLanded,
   diffFrameAgainstCapture,
   reapplyChange,
@@ -12,7 +13,7 @@ import { getDb, schema } from "../db/index.js";
 import { trackDesign } from "./design-tracking.js";
 import { readFrameCapture } from "./frame-captures.js";
 
-export const MAX_CHANGES_PER_BUILD = 200;
+export { MAX_CHANGES_PER_BUILD } from "../../shared/pending-changes.js";
 const MAX_FRAMES = 50;
 const MAX_VALUE_LENGTH = 500;
 const MAX_HTML_LENGTH = 2000;
@@ -20,6 +21,7 @@ const MAX_HTML_LENGTH = 2000;
 export async function collectPendingChanges(
   designId: string,
 ): Promise<PendingChange[]> {
+  await assertAccess("design", designId, "editor");
   const frames = await getDb()
     .select({ id: schema.designFiles.id, content: schema.designFiles.content })
     .from(schema.designFiles)
@@ -41,7 +43,21 @@ export async function collectPendingChanges(
       ),
     );
   }
-  return changes;
+  const settled = await getDb()
+    .select({ change: schema.designFusionEdits.change })
+    .from(schema.designFusionEdits)
+    .where(
+      and(
+        eq(schema.designFusionEdits.designId, designId),
+        inArray(schema.designFusionEdits.status, ["sent", "missed"]),
+      ),
+    );
+  const sentOrMissed = new Set(
+    settled.flatMap((row) =>
+      row.change ? [changeKey(JSON.parse(row.change) as PendingChange)] : [],
+    ),
+  );
+  return changes.filter((change) => !sentOrMissed.has(changeKey(change)));
 }
 
 function capped(value: string, max: number): string {

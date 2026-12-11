@@ -167,8 +167,6 @@ export function useDesignEditorView(editor: {
   pendingChanges: PendingChangesState;
   switchTarget: EditorMode | null;
   setSwitchTarget: (next: EditorMode | null) => void;
-  turnResolver: ((go: boolean) => void) | null;
-  setTurnResolver: (next: ((go: boolean) => void) | null) => void;
   bootLoading: boolean;
 }) {
   const {
@@ -197,8 +195,6 @@ export function useDesignEditorView(editor: {
     pendingChanges,
     switchTarget,
     setSwitchTarget,
-    turnResolver,
-    setTurnResolver,
     bootLoading,
   } = editor;
   const {
@@ -341,7 +337,6 @@ export function useDesignEditorView(editor: {
     handleVectorEditExit,
     handleVectorCornerRadiusChange,
     handleMoveTool,
-    handleShapeTool,
     scaleToolControls,
   } = editorToolsAndVectors;
   const {
@@ -427,13 +422,11 @@ export function useDesignEditorView(editor: {
     interactPickSource,
   } = editorLayerActions;
   const {
-    frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,
     handleTextTool,
     handlePenTool,
     handleHandTool,
-    handleScaleTool,
     pendingVisualStyleNavigationBlocker,
     activeLocalhostConnectionId,
     activeLocalhostConnectionResult,
@@ -941,10 +934,6 @@ export function useDesignEditorView(editor: {
     }
     handleModeChange(next);
   };
-  const answerTurn = (go: boolean) => {
-    turnResolver?.(go);
-    setTurnResolver(null);
-  };
   const leaveForSwitchTarget = () => {
     if (switchTarget) handleModeChange(switchTarget);
     setSwitchTarget(null);
@@ -1306,8 +1295,9 @@ export function useDesignEditorView(editor: {
       className="relative flex h-full flex-col overflow-hidden bg-surface-canvas"
     >
       <DesignCommandMenu
-        editorCommands={() =>
+        editorCommands={(quick) =>
           editorCommands(editor, {
+            quick,
             alignDisabledReason,
             changeMode: handleToolbarModeChange,
             share: firstOutputActionsAvailable ? openShare : undefined,
@@ -1421,14 +1411,11 @@ export function useDesignEditorView(editor: {
                     pinMode={pinMode}
                     activeTool={activeTool}
                     hasActiveFile={Boolean(activeFile)}
-                    frameToolDraws={frameToolDraws}
                     onFrameToolDrawsChange={setFrameToolDraws}
                     onMove={announcingToolArmed(handleMoveTool)}
                     onHand={announcingToolArmed(handleHandTool)}
-                    onScale={announcingToolArmed(handleScaleTool)}
                     onFrame={announcingToolArmed(handleFrameTool)}
                     onText={announcingToolArmed(handleTextTool)}
-                    onShape={announcingToolArmed(handleShapeTool)}
                     onPen={announcingToolArmed(handlePenTool)}
                     onCommentPin={announcingToolArmed(handlePinToolToggle)}
                     canComment={canCommentDesign}
@@ -1437,9 +1424,6 @@ export function useDesignEditorView(editor: {
                         ? openCommandMenu
                         : undefined
                     }
-                    onAskAgent={askAgent.onAskAgent}
-                    askAgentActive={askAgent.askAgentActive}
-                    onImage={askAgent.onImage}
                     imageActive={askAgent.imageActive}
                     interactControls={interactBrowserControls}
                     onSelectToEdit={interactCapture.toggleSelect}
@@ -1715,26 +1699,6 @@ export function useDesignEditorView(editor: {
             leaveForSwitchTarget();
           }}
           onBuilt={leaveForSwitchTarget}
-        />
-      ) : null}
-      {anStudioEnabled ? (
-        <PendingChangesSwitchDialog
-          beforeTurn
-          open={turnResolver !== null}
-          designId={id}
-          count={pendingChanges.changes.length}
-          onStay={() => answerTurn(false)}
-          onDiscard={() => {
-            if (!pendingChanges.dismissAll()) {
-              toast.add({
-                type: "error",
-                title: t("designEditor.build.cannotDismiss"),
-              });
-              return;
-            }
-            answerTurn(true);
-          }}
-          onBuilt={() => answerTurn(true)}
         />
       ) : null}
 

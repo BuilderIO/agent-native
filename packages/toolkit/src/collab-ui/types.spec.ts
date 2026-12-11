@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dedupeCollabUsersByEmail } from "./types.js";
+import { dedupeCollabUsersByEmail, identityInk } from "./types.js";
 
 describe("dedupeCollabUsersByEmail", () => {
   it("ignores malformed awareness user payloads", () => {
@@ -53,5 +53,13 @@ describe("dedupeCollabUsersByEmail", () => {
       { name: "Broken", email: "broken@example.com", color: "#fff" },
       { name: "Also broken", email: "also@example.com", color: "#000" },
     ]);
+  });
+});
+
+describe("identityInk", () => {
+  it("picks the ink that reads on a light or a dark identity color", () => {
+    expect(identityInk("#f472b6")).toBe("#111111");
+    expect(identityInk("#fbbf24")).toBe("#111111");
+    expect(identityInk("#1e3a8a")).toBe("#ffffff");
   });
 });

@@ -3,10 +3,7 @@
 import { docToNfm, nfmToDoc, type PMDoc, type PMNode } from "@shared/nfm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type Editor, getSchema } from "@tiptap/core";
-import {
-  prosemirrorJSONToYXmlFragment,
-  yXmlFragmentToProsemirrorJSON,
-} from "@tiptap/y-tiptap";
+import { prosemirrorJSONToYXmlFragment } from "@tiptap/y-tiptap";
 import { act, type ComponentProps, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
@@ -767,9 +764,6 @@ describe("opening a page", () => {
         const text = (fragment.get(index) as Y.XmlElement).get(0) as Y.XmlText;
         text.insert(text.length, " Beta");
       }
-      const peerSaved = docToNfm(
-        yXmlFragmentToProsemirrorJSON(fragment) as PMDoc,
-      );
       act(() => {
         Y.applyUpdate(
           ydoc,
@@ -784,8 +778,8 @@ describe("opening a page", () => {
           `${index === 1 ? "New " : ""}${text}${peerParagraphs.includes(index) ? " Beta" : ""}`,
       );
       expect(opened.editor.state.doc.textContent).toBe(merged.join(""));
-      // Until this tab saves, the stored body is the other tab's save.
-      const saved = opened.onChange.mock.lastCall?.[0] ?? peerSaved;
+      await vi.waitFor(() => expect(opened.onChange).toHaveBeenCalled());
+      const saved: string = opened.onChange.mock.lastCall?.[0];
 
       const liveCopy = Y.encodeStateAsUpdate(ydoc);
       await act(async () => root.unmount());

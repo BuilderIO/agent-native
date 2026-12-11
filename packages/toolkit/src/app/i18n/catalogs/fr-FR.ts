@@ -35,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "Impossible de charger le contexte.",
   "composer.contextLinkRequired": "Saisissez un lien.",
   "composer.submitFailed": "Envoi impossible. Réessayez.",
+  "composer.buildingDesignChanges": "Création des modifications de design",
+  "composer.cancelSend": "Annuler",
   "composer.attachmentsRemainAfterSubmit":
     "Le message a été envoyé, mais certaines pièces jointes restent. Supprimez-les avant de renvoyer.",
   "composer.addContext": "Ajouter du contexte",
@@ -4431,7 +4433,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "Reconnecter",
   "googleServices.retry": "Réessayer",
   "googleServices.loadFailed": "Impossible de vérifier l’accès à Google.",
-  "connectAgent.pillLabel": "Connecter à votre agent",
+  "connectAgent.pillLabel": "Connectez tous vos agents",
   "connectAgent.copiedLabel": "Invite copiée",
   "connectAgent.copyFailed": "Impossible de copier l’invite",
   "connectAgent.menuItem": "Connecter à votre agent",
