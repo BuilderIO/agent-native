@@ -555,7 +555,8 @@ describe("runApplyDesignEditorCommand: retired Agent tool and Comment tool", () 
     expect(args.setActiveLeftPanel).not.toHaveBeenCalled();
   });
 
-  it("arms the Comment tool in pin mode and opens the Threads panel for tool=comment", () => {
+  // oracle-change: arming the Comment tool no longer opens the comments panel; the tool is armed alone.
+  it("arms the Comment tool in pin mode without opening the Threads panel for tool=comment", () => {
     const args = makeArgs();
 
     expect(
@@ -569,6 +570,6 @@ describe("runApplyDesignEditorCommand: retired Agent tool and Comment tool", () 
     expect(args.setActiveTool).toHaveBeenCalledWith("comment");
     expect(args.setPinMode).toHaveBeenCalledWith(true);
     expect(args.setMode).toHaveBeenCalledWith("comment");
-    expect(args.setActiveLeftPanel).toHaveBeenCalledWith("threads");
+    expect(args.setActiveLeftPanel).not.toHaveBeenCalled();
   });
 });

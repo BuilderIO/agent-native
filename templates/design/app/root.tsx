@@ -23,6 +23,7 @@ import {
   readHomeSuggestionRole,
   useHomeSuggestionSeedForHome,
 } from "@agent-native/toolkit/app-shell";
+import { ConnectToYourAgentScopeProvider } from "@agent-native/toolkit/app/chat";
 import { PromptComposer } from "@agent-native/toolkit/app/chat/composer/index";
 import { useStartupInteractionBlocked } from "@agent-native/toolkit/app/onboarding";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
@@ -567,9 +568,11 @@ export default function Root() {
           i18n={{ catalog: i18nCatalog }}
           toaster={<DesignToaster />}
         >
-          <PopupSizeProvider size="sm">
-            <PrivateRootContent />
-          </PopupSizeProvider>
+          <ConnectToYourAgentScopeProvider value="hero-only">
+            <PopupSizeProvider size="sm">
+              <PrivateRootContent />
+            </PopupSizeProvider>
+          </ConnectToYourAgentScopeProvider>
         </AppProviders>
       </ToolkitProvider>
     </HomeSuggestionSeedProvider>

@@ -82,7 +82,7 @@ describe("agent chat startup", () => {
       source.indexOf("// Build the dev handler"),
     );
     const devHandler = source.slice(
-      source.indexOf("devHandler = createProductionAgentHandler({"),
+      source.indexOf("devHandler = createChatRunHandler({"),
       source.indexOf("// ─── Durable background agent-chat run processor"),
     );
 

@@ -339,6 +339,7 @@ function DesignTemplatePreviewDialog({
   return (
     <TemplatePreviewDialog
       open
+      size="large"
       onOpenChange={(open) => !open && onClose()}
       title={template.title}
       restoreFocusRef={restoreFocusRef}
