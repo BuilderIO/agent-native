@@ -365,6 +365,24 @@ import {
   setRunInFlightMarker,
 } from "./run-store.js";
 
+function durableProgressWrites(): string[] {
+  const separate = vi.mocked(bumpRunProgress).mock;
+  const carried = vi.mocked(insertRunEvents).mock;
+  return [
+    ...separate.calls.map(([runId], index) => ({
+      runId,
+      order: separate.invocationCallOrder[index] ?? 0,
+    })),
+    ...carried.calls.flatMap(([runId, , options], index) =>
+      options?.bumpProgress
+        ? [{ runId, order: carried.invocationCallOrder[index] ?? 0 }]
+        : [],
+    ),
+  ]
+    .sort((a, b) => a.order - b.order)
+    .map(({ runId }) => runId);
+}
+
 const originalTimeoutEnv = process.env.AGENT_RUN_SOFT_TIMEOUT_MS;
 const originalRetentionEnv = process.env.AGENT_RUN_RETENTION_MS;
 const originalErroredRetentionEnv = process.env.AGENT_ERRORED_RUN_RETENTION_MS;
@@ -465,6 +483,7 @@ describe("run manager soft timeout", () => {
     vi.mocked(cleanupOldRuns).mockClear();
     vi.mocked(bumpRunProgress).mockReset();
     vi.mocked(bumpRunProgress).mockResolvedValue(true);
+    vi.mocked(insertRunEvents).mockClear();
     vi.mocked(setRunError).mockClear();
     vi.mocked(setRunTerminalReason).mockClear();
     vi.mocked(setRunTerminalReasonIfStatus).mockReset();
@@ -2093,7 +2112,7 @@ describe("run manager soft timeout", () => {
     );
 
     const send = await sendReady.promise;
-    await send({ type: "text", text: "Progress" });
+    await send({ type: "tool_start", tool: "progress-tool", input: {} });
     await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledOnce());
     expect(observedFence).toEqual(fence);
 
@@ -4163,7 +4182,8 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    expect(bumpRunProgress).not.toHaveBeenCalled();
+    // oracle-change: progress also rides in event batches now, so these tests compare the ordered list of durable progress writes from both paths instead of counting bumpRunProgress calls.
+    expect(durableProgressWrites()).toEqual([]);
 
     expect(abortRun("run-empty-prep-progress")).toBe(true);
     await vi.waitFor(() => expect(run.status).toBe("aborted"));
@@ -4207,9 +4227,10 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(1));
-    expect(bumpRunProgress).toHaveBeenCalledWith(
-      "run-identified-empty-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-identified-empty-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-identified-empty-prep-progress")).toBe(true);
@@ -4327,8 +4348,7 @@ describe("run manager soft timeout", () => {
         { softTimeoutMs: 0 },
       );
       await vi.advanceTimersByTimeAsync(5_000);
-      const serverPersistsProgress =
-        vi.mocked(bumpRunProgress).mock.calls.length > 0;
+      const serverPersistsProgress = durableProgressWrites().length > 0;
       expect(isDurableProgressEvent(event as never)).toBe(
         serverPersistsProgress,
       );
@@ -4392,14 +4412,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-clear-not-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-clear-not-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-clear-not-progress",
+        "run-clear-not-progress",
+      ]),
     );
 
     expect(abortRun("run-clear-not-progress")).toBe(true);
@@ -4443,14 +4460,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-clear-no-id-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-clear-no-id-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-clear-no-id-progress",
+        "run-clear-no-id-progress",
+      ]),
     );
 
     expect(abortRun("run-clear-no-id-progress")).toBe(true);
@@ -4501,14 +4515,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-streaming-prep-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-streaming-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-streaming-prep-progress",
+        "run-streaming-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-streaming-prep-progress")).toBe(true);
@@ -4545,14 +4556,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-parallel-prep-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-parallel-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-parallel-prep-progress",
+        "run-parallel-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-parallel-prep-progress")).toBe(true);
@@ -4587,17 +4595,46 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-no-id-prep-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-no-id-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-no-id-prep-progress",
+        "run-no-id-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-no-id-prep-progress")).toBe(true);
+    await vi.waitFor(() => expect(run.status).toBe("aborted"));
+  });
+
+  it("carries a streamed progress bump in its event batch instead of a separate write", async () => {
+    vi.setSystemTime(10_000);
+
+    const run = startRun(
+      "run-carried-progress",
+      "thread-carried-progress",
+      async (send, signal) => {
+        await send({ type: "text", text: "first" });
+        vi.setSystemTime(10_500);
+        await send({ type: "text", text: "within the interval" });
+        vi.setSystemTime(11_500);
+        await send({ type: "text", text: "after the interval" });
+        await new Promise<void>((resolve) => {
+          signal.addEventListener("abort", () => resolve(), { once: true });
+        });
+      },
+      undefined,
+      { softTimeoutMs: 0 },
+    );
+
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-carried-progress",
+        "run-carried-progress",
+      ]),
+    );
+    expect(bumpRunProgress).not.toHaveBeenCalled();
+
+    expect(abortRun("run-carried-progress")).toBe(true);
     await vi.waitFor(() => expect(run.status).toBe("aborted"));
   });
 
@@ -4621,7 +4658,7 @@ describe("run manager soft timeout", () => {
         });
       },
       undefined,
-      { softTimeoutMs: 0 },
+      { softTimeoutMs: 0, persistEvent: async (write) => write() },
     );
 
     await Promise.resolve();
@@ -4658,7 +4695,7 @@ describe("run manager soft timeout", () => {
           });
         },
         undefined,
-        { softTimeoutMs: 0 },
+        { softTimeoutMs: 0, persistEvent: async (write) => write() },
       );
 
       await vi.waitFor(() =>
@@ -4702,7 +4739,7 @@ describe("run manager soft timeout", () => {
           });
         },
         undefined,
-        { softTimeoutMs: 0 },
+        { softTimeoutMs: 0, persistEvent: async (write) => write() },
       );
 
       await vi.waitFor(() => expect(run.status).toBe("aborted"));
@@ -4734,7 +4771,7 @@ describe("run manager soft timeout", () => {
           });
         },
         undefined,
-        { softTimeoutMs: 0 },
+        { softTimeoutMs: 0, persistEvent: async (write) => write() },
       );
 
       await vi.waitFor(() =>
@@ -4792,7 +4829,7 @@ describe("run manager soft timeout", () => {
         });
       },
       undefined,
-      { softTimeoutMs: 0 },
+      { softTimeoutMs: 0, persistEvent: async (write) => write() },
     );
 
     await vi.advanceTimersByTimeAsync(0);
@@ -4911,13 +4948,22 @@ describe("run manager soft timeout", () => {
             { eventAt: expect.any(Number), requireInserted: true },
           );
         } else {
-          expect(insertRunEvents).toHaveBeenCalledWith(run.runId, [
-            {
-              seq: 0,
-              eventAt: expect.any(Number),
-              eventData: JSON.stringify({ type: "text", text: "early event" }),
-            },
-          ]);
+          // oxlint-disable-next-line vitest/no-conditional-expect -- it.each picks which writer this case checks.
+          expect(insertRunEvents).toHaveBeenCalledWith(
+            run.runId,
+            [
+              {
+                seq: 0,
+                // oxlint-disable-next-line vitest/no-conditional-expect -- it.each picks which writer this case checks.
+                eventAt: expect.any(Number),
+                eventData: JSON.stringify({
+                  type: "text",
+                  text: "early event",
+                }),
+              },
+            ],
+            { bumpProgress: true },
+          );
         }
       } finally {
         releaseInsert();

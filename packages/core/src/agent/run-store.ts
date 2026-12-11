@@ -5214,12 +5214,19 @@ const RUN_EVENT_BATCH_ROWS = 500;
  * Same guarantees as `insertRunEvent` without execution-input fingerprints,
  * so tool_start/tool_done must keep going through `insertRunEvent`.
  */
+/**
+ * Persists a run's event batch under the execution fence. With
+ * `bumpProgress`, the same statement also advances the run's
+ * `last_progress_at`, so a streaming run needs no separate progress write.
+ */
 export async function insertRunEvents(
   runId: string,
   events: ReadonlyArray<{ seq: number; eventAt: number; eventData: string }>,
+  options?: { bumpProgress?: boolean },
 ): Promise<void> {
   if (events.length === 0) return;
   await ensureRunTables();
+  const progressAt = options?.bumpProgress ? Date.now() : null;
   const writeBatch = async (tx: DbExec) => {
     for (let start = 0; start < events.length; start += RUN_EVENT_BATCH_ROWS) {
       const chunk = events.slice(start, start + RUN_EVENT_BATCH_ROWS);
@@ -5227,14 +5234,23 @@ export async function insertRunEvents(
         ...event,
         eventData: persistedRunEventData(event.eventData),
       }));
+      const bumpsProgress = progressAt !== null && start === 0;
       // raw-sql-ok: only "?" placeholders are interpolated; every value is bound.
       const seqPlaceholders = chunk.map(() => "?").join(", ");
       // raw-sql-ok: only "?" placeholders are interpolated; every value is bound.
       const result = await tx.execute({
         // guard:allow-unbounded-read — run is the single locked agent_runs row.
-        sql: `WITH run AS (
-          SELECT status FROM agent_runs WHERE id = ? FOR UPDATE
-        ),
+        sql: `WITH run AS (${
+          bumpsProgress
+            ? `UPDATE agent_runs
+                  SET last_progress_at = CASE
+                        WHEN status = 'running'
+                         AND (last_progress_at IS NULL OR last_progress_at < ?)
+                        THEN ? ELSE last_progress_at END
+                WHERE id = ?
+            RETURNING status`
+            : "SELECT status FROM agent_runs WHERE id = ? FOR UPDATE"
+        }),
         inserted AS (
           INSERT INTO agent_run_events (run_id, seq, event_at, event_data)
           SELECT v.run_id, v.seq, v.event_at, v.event_data
@@ -5256,6 +5272,7 @@ export async function insertRunEvents(
           FROM agent_run_events
           WHERE run_id = ? AND seq IN (${seqPlaceholders})`,
         args: [
+          ...(bumpsProgress ? [progressAt, progressAt] : []),
           runId,
           ...storedChunk.flatMap(({ seq, eventAt, eventData }) => [
             runId,

@@ -23,6 +23,15 @@ const insertA2AContinuationMock = vi.hoisted(() => vi.fn());
 const getA2AContinuationsMock = vi.hoisted(() => vi.fn());
 const dispatchA2AContinuationMock = vi.hoisted(() => vi.fn());
 const bumpRunProgressMock = vi.hoisted(() => vi.fn(async () => {}));
+const insertRunEventsMock = vi.hoisted(() =>
+  vi.fn(
+    async (
+      _runId: string,
+      _events: unknown[],
+      _options?: { bumpProgress?: boolean },
+    ) => {},
+  ),
+);
 const integrationRequestContextMock = vi.hoisted(() => vi.fn());
 const getOrgDomainMock = vi.hoisted(() => vi.fn(async () => "builder.io"));
 const getOrgA2ASecretMock = vi.hoisted(() => vi.fn(async () => "org-secret"));
@@ -107,7 +116,7 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../agent/run-store.js")>()),
   insertRun: vi.fn(() => Promise.resolve()),
   insertRunEvent: vi.fn(() => Promise.resolve()),
-  insertRunEvents: vi.fn(() => Promise.resolve()),
+  insertRunEvents: insertRunEventsMock,
   updateRunStatus: vi.fn(() => Promise.resolve()),
   updateRunStatusIfRunning: vi.fn(() => Promise.resolve(true)),
   getRunStatus: vi.fn(() => Promise.resolve("running")),
@@ -2229,19 +2238,29 @@ describe("call-agent action", () => {
         );
         managedRun.subscribers.add(() => {});
 
+        const progressWritten = () =>
+          bumpRunProgressMock.mock.calls.length > 0 ||
+          insertRunEventsMock.mock.calls.some(
+            ([, , options]) => options?.bumpProgress === true,
+          );
+        const clearProgressWrites = () => {
+          bumpRunProgressMock.mockClear();
+          insertRunEventsMock.mockClear();
+        };
+
         while (!onUpdate) await vi.advanceTimersByTimeAsync(1);
-        bumpRunProgressMock.mockClear();
+        clearProgressWrites();
 
         await vi.advanceTimersByTimeAsync(30_000);
         onUpdate!({ id: "remote-task", status: { state: "working" } });
         await vi.advanceTimersByTimeAsync(1);
-        expect(bumpRunProgressMock).toHaveBeenCalled();
-        bumpRunProgressMock.mockClear();
+        expect(progressWritten()).toBe(true);
+        clearProgressWrites();
 
         await vi.advanceTimersByTimeAsync(30_000);
         onUpdate!({ id: "remote-task", status: { state: "working" } });
         await vi.advanceTimersByTimeAsync(2_000);
-        expect(bumpRunProgressMock).toHaveBeenCalled();
+        expect(progressWritten()).toBe(true);
 
         resolveCall!("final");
         await vi.advanceTimersByTimeAsync(2_000);
