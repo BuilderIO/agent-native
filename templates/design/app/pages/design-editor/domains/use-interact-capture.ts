@@ -82,6 +82,7 @@ export interface InteractCaptureControls {
   selectPickStep: (layerId: string) => void;
   selectCaptureDisabledReason: string | null;
   commentActive: boolean;
+  commentAvailable: boolean;
   toggleComment: () => void;
   stopComment: () => void;
   commentPinsShown: boolean;
@@ -639,10 +640,10 @@ export function useInteractCapture({
   const closeLiveMenu = useCallback(() => setLiveMenu(null), []);
   const copyLiveMenuToDesign = useCallback(
     (menu: LiveMenu) => {
-      if (!canEditDesign || capturing || refuseUnsupported()) return;
+      if (!canEditDesign || capturing) return;
       void saveCapture(menu.frame, menu.fileId, "page");
     },
-    [canEditDesign, capturing, refuseUnsupported, saveCapture],
+    [canEditDesign, capturing, saveCapture],
   );
   const pickLiveMenu = useCallback(
     (menu: LiveMenu) => {
@@ -883,6 +884,7 @@ export function useInteractCapture({
     selectPickStep,
     selectCaptureDisabledReason,
     commentActive,
+    commentAvailable,
     toggleComment,
     stopComment,
     commentPinsShown,

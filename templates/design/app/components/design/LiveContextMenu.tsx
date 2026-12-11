@@ -19,6 +19,7 @@ export interface LiveContextMenuLabels {
 export function LiveContextMenu({
   menu,
   labels,
+  canComment,
   canCopyToDesign,
   onSelectForAgent,
   onComment,
@@ -27,6 +28,7 @@ export function LiveContextMenu({
 }: {
   menu: LiveMenu | null;
   labels: LiveContextMenuLabels;
+  canComment: boolean;
   canCopyToDesign: boolean;
   onSelectForAgent: (menu: LiveMenu) => void;
   onComment: () => void;
@@ -65,14 +67,16 @@ export function LiveContextMenu({
         <ContextMenuItem onClick={() => onSelectForAgent(menu)}>
           {labels.selectForAgent}
         </ContextMenuItem>
-        <ContextMenuItem
-          onClick={() => {
-            onComment();
-            onClose();
-          }}
-        >
-          {labels.comment}
-        </ContextMenuItem>
+        {canComment ? (
+          <ContextMenuItem
+            onClick={() => {
+              onComment();
+              onClose();
+            }}
+          >
+            {labels.comment}
+          </ContextMenuItem>
+        ) : null}
         {canCopyToDesign ? (
           <ContextMenuItem
             onClick={() => {

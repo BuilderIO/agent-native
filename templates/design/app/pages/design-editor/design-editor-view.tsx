@@ -1505,6 +1505,7 @@ export function useDesignEditorView(editor: {
                 "designEditor.interactCapture.liveMenu.copyToDesign",
               ),
             }}
+            canComment={interactCapture.commentAvailable}
             canCopyToDesign={canEditDesign}
             onSelectForAgent={interactCapture.pickLiveMenu}
             onComment={() => {
