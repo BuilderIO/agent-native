@@ -167,16 +167,16 @@ describe("DocumentToolbar at narrow widths", () => {
   }
 
   function pageActionGroups() {
-    const groups: (string | undefined)[][] = [[]];
-    document.body
-      .querySelectorAll<HTMLElement>(
+    return Array.from(
+      document.body.querySelectorAll<HTMLElement>(
         '[role="menu"] [role^="menuitem"], [role="menu"] [role="separator"]',
-      )
-      .forEach((row) => {
-        if (row.getAttribute("role") === "separator") groups.push([]);
-        else groups.at(-1)?.push(row.textContent?.trim());
-      });
-    return groups;
+      ),
+      (row) =>
+        row.getAttribute("role") === "separator" ? "|" : row.textContent.trim(),
+    )
+      .join(" ")
+      .split(" | ")
+      .map((group) => group.split(" "));
   }
 
   function menuItem(items: HTMLElement[], label: string) {

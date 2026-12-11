@@ -2573,7 +2573,7 @@ export function DocumentToolbar({
                       {t("editor.toolbar.localFile")}
                     </DropdownMenuLabel>
                     <DropdownMenuItem disabled className="min-w-0">
-                      <span className="truncate">{source?.path}</span>
+                      <span className="truncate">{source.path}</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       disabled={!canEdit || revealLocalSource.isPending}
@@ -2981,10 +2981,16 @@ export function DocumentToolbar({
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem disabled={!canUndo} onSelect={onUndo}>
+                <DropdownMenuItem
+                  disabled={!canUndo}
+                  onSelect={() => onUndo?.()}
+                >
                   {t("editor.toolbar.undo")}
                 </DropdownMenuItem>
-                <DropdownMenuItem disabled={!canRedo} onSelect={onRedo}>
+                <DropdownMenuItem
+                  disabled={!canRedo}
+                  onSelect={() => onRedo?.()}
+                >
                   {t("editor.toolbar.redo")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
