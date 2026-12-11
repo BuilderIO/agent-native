@@ -82,10 +82,7 @@ describe("hydratePriorThreadImages", () => {
       },
     ]);
     expect(result.contextNote).toBeUndefined();
-    expect(findProviderMock).toHaveBeenCalledWith(
-      url,
-      expect.any(AbortSignal),
-    );
+    expect(findProviderMock).toHaveBeenCalledWith(url, expect.any(AbortSignal));
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -802,10 +799,7 @@ describe("hydratePriorThreadImages", () => {
     ]);
     expect(result.contextNote).toBeUndefined();
     expect(findProviderMock).toHaveBeenCalledTimes(1);
-    expect(findProviderMock).toHaveBeenCalledWith(
-      url,
-      expect.any(AbortSignal),
-    );
+    expect(findProviderMock).toHaveBeenCalledWith(url, expect.any(AbortSignal));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(budget.remainingCandidates).toBe(1);
     expect(budget.remainingBytes).toBe(0);
