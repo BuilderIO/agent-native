@@ -4232,6 +4232,7 @@ async function startNativeFullscreenRecording(
           ? { signal: params.signal }
           : {},
       );
+      if (params.maxDurationMs !== undefined) assertStartupActive();
       params.onCaptureStartRequested?.(
         localOnly ? null : id || null,
         id || null,
@@ -4250,6 +4251,7 @@ async function startNativeFullscreenRecording(
           err,
         );
       });
+    if (params.maxDurationMs !== undefined) assertStartupActive();
     startedAt = beginInfo.startedAtMs;
     nativeStartUncertaintyMs = beginInfo.startUncertaintyMs;
     emit("clips:toolbar-enabled", true).catch(() => {});

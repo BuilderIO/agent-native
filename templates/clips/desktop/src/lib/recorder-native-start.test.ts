@@ -1879,19 +1879,37 @@ describe("native recording startup", () => {
       calls("rewind_clip_prepare").map(
         ([, args]) => (args as { startupId: string }).startupId,
       );
+    nativeCommands.set("rewind_clip_stop_and_upload", async (args) => ({
+      recordingId: (args as { recordingId: string }).recordingId,
+      durationMs: 1_000,
+    }));
+    nativeCommands.set("rewind_clip_stop_and_save", async (args) => ({
+      recordingId: (args as { folderName: string }).folderName,
+      folderPath: "/recordings/test",
+      file: {
+        role: "desktop",
+        path: "/recordings/test/desktop.mp4",
+        fileName: "desktop.mp4",
+        mimeType: "video/mp4",
+        bytes: 4,
+        durationMs: 1_000,
+      },
+    }));
 
     const hosted = startRecording({ ...params, source: "full-screen" });
     await vi.advanceTimersByTimeAsync(3_600);
-    void (await hosted).stop().catch(() => {});
+    const hostedStop = (await hosted).stop();
     await vi.advanceTimersByTimeAsync(20_000);
+    await hostedStop;
     const local = startRecording({
       ...params,
       source: "full-screen",
       localRecordingMode: "composed",
     });
     await vi.advanceTimersByTimeAsync(3_600);
-    void (await local).stop().catch(() => {});
+    const localStop = (await local).stop();
     await vi.advanceTimersByTimeAsync(20_000);
+    await localStop;
 
     const [hostedStartup, localStartup] = startupIds();
     expect(hostedStartup).toEqual(expect.any(String));

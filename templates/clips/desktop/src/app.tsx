@@ -4471,7 +4471,7 @@ export function App({
     let handle: RecorderHandle | null = null;
     let stoppedDuringStart = false;
     const startStop = new RecordingStartStopState();
-    recordingStartStopRef.current = startStop;
+    recordingStartStopRef.current = options?.signal ? null : startStop;
     let unlistenStartupStop: (() => void) | null = null;
     let startError: unknown = null;
     let parkPopoverTimer: number | null = null;
