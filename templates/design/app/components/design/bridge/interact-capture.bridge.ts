@@ -16,6 +16,7 @@ import {
 } from "./data-bound-text";
 import {
   elementDebugProvenance,
+  forgetReactDebugProvenance,
   remapReactElementProvenance,
   type FrameworkDebugProvenance,
 } from "./debug-provenance";
@@ -155,6 +156,12 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function isBridgeOwned(el: Element): boolean {
     return isOverlay(el) || el === livePatchStyleElement;
+  }
+
+  function positionalChildren(parent: Element): Element[] {
+    return Array.from(parent.children).filter(function (child) {
+      return !isBridgeOwned(child);
+    });
   }
 
   function pickTarget(event: Event): Element | null {
@@ -559,13 +566,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       node = node.parentElement
     ) {
       var parent: Element | null = node.parentElement;
-      var position = parent
-        ? Array.from(parent.children)
-            .filter(function (sibling) {
-              return !isBridgeOwned(sibling);
-            })
-            .indexOf(node)
-        : 0;
+      var position = parent ? positionalChildren(parent).indexOf(node) : 0;
       parts.unshift(node.tagName.toLowerCase() + ":" + position);
     }
     return parts.join(">");
@@ -690,11 +691,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         if (id in found) repeated.add(id);
         else found[id] = el;
       }
-      var children = el.children;
-      for (var index = 0; index < children.length; index += 1) {
-        var child = children[index];
+      positionalChildren(el).forEach(function (child, index) {
         visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
-      }
+      });
     }
     visit(document.body, structuralPath(document.body));
     repeated.forEach(function (id) {
@@ -830,23 +829,37 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   async function codeLocations(
     sources: Map<string, Element>,
+    unavailable?: Set<string>,
   ): Promise<Record<string, CapturedElement>> {
     var found: Record<string, CapturedElement> = {};
     var remaps: Promise<void>[] = [];
     var settled = false;
+    var pending = new Set<string>();
     sources.forEach(function (el, nodeId) {
+      forgetReactDebugProvenance(el);
       var provenance = elementDebugProvenance(el);
       if (provenance.method !== "debug-stack") {
         var anchor = anchorOf(provenance);
         if (anchor) found[nodeId] = { anchor: anchor };
         return;
       }
+      pending.add(nodeId);
       remaps.push(
-        remapReactElementProvenance(el, provenance).then(function (mapped) {
-          var remapped =
-            mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
-          if (remapped && !settled) found[nodeId] = { anchor: remapped };
-        }),
+        remapReactElementProvenance(el, provenance).then(
+          function (mapped) {
+            pending.delete(nodeId);
+            var remapped =
+              mapped?.method === "debug-stack-remapped"
+                ? anchorOf(mapped)
+                : null;
+            if (settled) scheduleLivePatchApply();
+            else if (remapped) found[nodeId] = { anchor: remapped };
+          },
+          function () {
+            pending.delete(nodeId);
+            if (!settled) unavailable?.add(nodeId);
+          },
+        ),
       );
     });
     await Promise.race([
@@ -856,6 +869,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       }),
     ]);
     settled = true;
+    pending.forEach(function (nodeId) {
+      unavailable?.add(nodeId);
+    });
     return found;
   }
 
@@ -1146,8 +1162,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         }
       });
     });
-    var located: Partial<Record<string, CapturedElement>> =
-      await codeLocations(sources);
+    var unavailable = new Set<string>();
+    var located: Partial<Record<string, CapturedElement>> = await codeLocations(
+      sources,
+      unavailable,
+    );
     if (run !== livePatchRun) return;
     var matches = livePatches.map(function (patch, index) {
       return patch.nodeIds.flatMap(function (id, k) {
@@ -1195,7 +1214,16 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     });
     drawLivePatchMarks();
     var results = livePatches.map(function (patch, index) {
-      return { id: patch.id, matched: matches[index].length };
+      var lookupFailed = patch.nodeIds.filter(function (_id, k) {
+        return unavailable.has(index + ":" + k);
+      }).length;
+      return lookupFailed
+        ? {
+            id: patch.id,
+            matched: matches[index].length,
+            unavailable: lookupFailed,
+          }
+        : { id: patch.id, matched: matches[index].length };
     });
     var counts = JSON.stringify(results);
     if (counts !== livePatchCounts) {
