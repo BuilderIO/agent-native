@@ -102,14 +102,18 @@ describe("inlineOwnedToolResultImages", () => {
         }),
     );
     const controller = new AbortController();
-    const messages = [toolResultMessage([{ url: ownedUrl() }])];
+    const messages = [
+      toolResultMessage([{ url: ownedUrl() }, { url: ownedUrl() }]),
+    ];
 
     const pending = inlineOwnedToolResultImages(messages, controller.signal);
     await fetchStarted;
     controller.abort();
 
     await expect(pending).resolves.toBe(messages);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(fetchSpy.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
+    expect(console.warn).not.toHaveBeenCalled();
   });
 
   it("leaves a URL we do not host alone and never fetches it", async () => {
