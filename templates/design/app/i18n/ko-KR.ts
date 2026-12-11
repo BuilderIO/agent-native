@@ -119,6 +119,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "워크스페이스 요금제: {{plan}}. 요금제 관리",
+    organizations: "조직",
     inviteCardTitle: "팀에 멤버 추가",
     inviteCardDescription: "팀원을 초대해 함께 디자인하세요.",
     dismissInviteCard: "초대 카드 닫기",
@@ -1364,6 +1365,11 @@ export default {
       tooLarge:
         "이 페이지는 너무 커서 캡처할 수 없습니다. What's on screen 또는 Pick a part를 사용해 보세요.",
       nothingPicked: "먼저 페이지의 일부를 선택하세요.",
+      liveMenu: {
+        selectForAgent: "에이전트용으로 선택",
+        comment: "댓글",
+        copyToDesign: "디자인으로 복사",
+      },
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
       refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
@@ -1745,9 +1751,6 @@ export default {
       textFromData:
         "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
       askAgent: "에이전트에게 요청",
-      turnTitle: "에이전트에게 요청하기 전에 변경 사항을 빌드할까요?",
-      turnDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
-      cancel: "취소",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:
@@ -2955,6 +2958,8 @@ export default {
     openingDesign: "디자인을 여는 중...",
     skipToEditor: "편집기로 이동",
     failedToCreateDesign: "디자인을 만들지 못했습니다",
+    anStudioFlagUnavailable:
+      "디자인 설정을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
     describeBuild: "만들고 싶은 것을 설명하세요...",
     selected: "{{count}} 선택됨",
     clearVisibleSelection: "보이는 선택 항목 지우기",

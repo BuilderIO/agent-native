@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@agent-native/core/db", () => ({
   getDbExec: () => ({ execute: vi.fn() }),
+  closeDbExec: vi.fn(),
 }));
 vi.mock("@agent-native/core/server", () => ({
   getCredentialContext: mocks.getCredentialContext,

@@ -118,6 +118,7 @@ export default {
     planPro: "प्रो",
     planEnterprise: "एंटरप्राइज़",
     workspacePlan: "वर्कस्पेस प्लान: {{plan}}। प्लान प्रबंधित करें",
+    organizations: "संगठन",
     inviteCardTitle: "अपनी टीम में सदस्य जोड़ें",
     inviteCardDescription:
       "टीम के साथियों को साथ मिलकर डिज़ाइन करने के लिए आमंत्रित करें।",
@@ -1366,6 +1367,11 @@ export default {
       tooLarge:
         "यह पेज कैप्चर करने के लिए बहुत बड़ा है। What's on screen या Pick a part आज़माएँ।",
       nothingPicked: "पहले पेज का कोई हिस्सा चुनें।",
+      liveMenu: {
+        selectForAgent: "एजेंट के लिए चुनें",
+        comment: "टिप्पणी",
+        copyToDesign: "डिज़ाइन में कॉपी करें",
+      },
       unreadable: "कैप्चर करने के लिए पेज पढ़ा नहीं जा सका।",
       failed: "कैनवास पर कैप्चर नहीं हो सका।",
       refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",
@@ -1737,9 +1743,6 @@ export default {
       discard: "छोड़ें",
       textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
       askAgent: "एजेंट से पूछें",
-      turnTitle: "एजेंट से पूछने से पहले अपने बदलाव बिल्ड करें?",
-      turnDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
-      cancel: "रद्द करें",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:
@@ -2934,6 +2937,8 @@ export default {
     openingDesign: "डिज़ाइन खोला जा रहा है...",
     skipToEditor: "एडिटर पर जाएँ",
     failedToCreateDesign: "डिज़ाइन नहीं बनाया जा सका",
+    anStudioFlagUnavailable:
+      "डिज़ाइन सेटिंग्स लोड नहीं हो सकीं। थोड़ी देर बाद फिर से कोशिश करें।",
     describeBuild: "बताएँ कि आप क्या बनाना चाहते हैं...",
     selected: "{{count}} चयनित",
     clearVisibleSelection: "स्पष्ट दृश्यमान चयन",

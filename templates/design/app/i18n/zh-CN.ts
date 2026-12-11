@@ -114,6 +114,7 @@ export default {
     planPro: "专业版",
     planEnterprise: "企业版",
     workspacePlan: "工作区套餐：{{plan}}。管理套餐",
+    organizations: "组织",
     inviteCardTitle: "添加团队成员",
     inviteCardDescription: "邀请队友一起设计。",
     dismissInviteCard: "关闭邀请卡片",
@@ -1342,6 +1343,11 @@ export default {
       tooLarge:
         "此页面过大，无法捕获。请尝试 What's on screen 或 Pick a part。",
       nothingPicked: "请先选择页面的一部分。",
+      liveMenu: {
+        selectForAgent: "为智能体选择",
+        comment: "评论",
+        copyToDesign: "复制到设计",
+      },
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
       refreshed: "已从应用刷新 {{name}}",
@@ -1703,9 +1709,6 @@ export default {
       discard: "放弃",
       textFromData: "此文本来自数据。请让智能体来修改。",
       askAgent: "询问智能体",
-      turnTitle: "询问智能体之前先构建你的更改？",
-      turnDescription: "尚未进入应用代码的更改：{{count}} 项。",
-      cancel: "取消",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:
@@ -2865,6 +2868,7 @@ export default {
     openingDesign: "正在打开设计...",
     skipToEditor: "直接进入编辑器",
     failedToCreateDesign: "无法创建设计",
+    anStudioFlagUnavailable: "无法加载设计设置，请稍后重试。",
     describeBuild: "描述您想要构建的内容...",
     selected: "已选择 {{count}}",
     clearVisibleSelection: "清晰可见的选择",

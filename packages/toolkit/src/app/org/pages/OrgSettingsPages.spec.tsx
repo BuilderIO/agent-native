@@ -157,7 +157,12 @@ function orgInfo(overrides: Partial<OrgInfo> = {}): OrgInfo {
     allowedDomain: "example.test",
     workspaceUrl: null,
     requiredAuthProvider: null,
-    signInMethods: { emailPassword: true, google: true, github: false },
+    signInMethods: {
+      emailPassword: true,
+      google: true,
+      github: false,
+      chatgpt: false,
+    },
     a2aSecretSet: true,
     ...overrides,
   };
@@ -197,22 +202,28 @@ describe("Organization settings pages", () => {
     it("names only the methods the deployment has", () => {
       expect(
         describeSignInMethods(
-          { emailPassword: true, google: false, github: false },
+          { emailPassword: true, google: false, github: false, chatgpt: false },
           t as never,
         ),
       ).toBe("Email and password.");
       expect(
         describeSignInMethods(
-          { emailPassword: true, google: true, github: false },
+          { emailPassword: true, google: true, github: false, chatgpt: false },
           t as never,
         ),
       ).toBe("Email and password, and Google.");
       expect(
         describeSignInMethods(
-          { emailPassword: true, google: true, github: true },
+          { emailPassword: true, google: true, github: true, chatgpt: false },
           t as never,
         ),
       ).toBe("Email and password, Google, and GitHub.");
+      expect(
+        describeSignInMethods(
+          { emailPassword: true, google: true, github: true, chatgpt: true },
+          t as never,
+        ),
+      ).toBe("Email and password, Google, GitHub, and ChatGPT.");
     });
   });
 

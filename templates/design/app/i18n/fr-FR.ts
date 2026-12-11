@@ -123,6 +123,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Offre de l’espace de travail : {{plan}}. Gérer l’offre",
+    organizations: "Organisations",
     inviteCardTitle: "Ajoutez des membres à votre équipe",
     inviteCardDescription: "Invitez votre équipe à concevoir ensemble.",
     dismissInviteCard: "Fermer la carte d'invitation",
@@ -1400,6 +1401,11 @@ export default {
       tooLarge:
         "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      liveMenu: {
+        selectForAgent: "Sélectionner pour l’agent",
+        comment: "Commenter",
+        copyToDesign: "Copier dans Design",
+      },
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
@@ -1788,10 +1794,6 @@ export default {
       textFromData:
         "Ce texte provient de données. Demandez à l'agent de le modifier.",
       askAgent: "Demander à l'agent",
-      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
-      turnDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      cancel: "Annuler",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
@@ -3037,6 +3039,8 @@ export default {
     openingDesign: "Ouverture du design...",
     skipToEditor: "Accéder à l’éditeur",
     failedToCreateDesign: "Impossible de créer le design",
+    anStudioFlagUnavailable:
+      "Impossible de charger les paramètres du design. Réessayez dans un instant.",
     describeBuild: "Décrivez ce que vous voulez créer...",
     selected: "{{count}} sélectionné",
     clearVisibleSelection: "Effacer la sélection visible",

@@ -120,6 +120,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "ワークスペースのプラン: {{plan}}。プランを管理",
+    organizations: "組織",
     inviteCardTitle: "チームにメンバーを追加",
     inviteCardDescription: "チームメイトを招待して、一緒にデザインしましょう。",
     dismissInviteCard: "招待カードを閉じる",
@@ -1380,6 +1381,11 @@ export default {
       tooLarge:
         "このページは大きすぎてキャプチャできません。What's on screen または Pick a part を試してください。",
       nothingPicked: "先にページの一部を選択してください。",
+      liveMenu: {
+        selectForAgent: "エージェント用に選択",
+        comment: "コメント",
+        copyToDesign: "デザインにコピー",
+      },
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
       refreshed: "{{name}} をアプリから更新しました",
@@ -1766,9 +1772,6 @@ export default {
       textFromData:
         "このテキストはデータから来ています。変更はエージェントに依頼してください。",
       askAgent: "エージェントに依頼",
-      turnTitle: "エージェントに依頼する前に変更をビルドしますか？",
-      turnDescription: "アプリのコードにまだ入っていない変更: {{count}} 件。",
-      cancel: "キャンセル",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:
@@ -2988,6 +2991,8 @@ export default {
     openingDesign: "デザインを開いています...",
     skipToEditor: "エディターに移動",
     failedToCreateDesign: "デザインを作成できませんでした",
+    anStudioFlagUnavailable:
+      "デザイン設定を読み込めませんでした。しばらくしてから再試行してください。",
     describeBuild: "作成したいものを説明してください...",
     selected: "{{count}} が選択されました",
     clearVisibleSelection: "表示されている選択範囲をクリアします",
