@@ -1384,6 +1384,11 @@ export default {
       tooLarge:
         "هذه الصفحة كبيرة جدًا على الالتقاط. جرّب What's on screen أو Pick a part.",
       nothingPicked: "اختر جزءًا من الصفحة أولًا.",
+      liveMenu: {
+        selectForAgent: "اختيار للوكيل",
+        comment: "تعليق",
+        copyToDesign: "نسخ إلى التصميم",
+      },
       unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
       failed: "تعذّر الالتقاط إلى اللوحة.",
       refreshed: "تم تحديث {{name}} من التطبيق",

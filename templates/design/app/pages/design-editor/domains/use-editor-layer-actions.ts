@@ -1,4 +1,8 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import {
+  deselectAgentSelectable,
+  selectAgentSelectable,
+} from "@agent-native/toolkit/app/agent-select";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
@@ -28,6 +32,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   canonicalElementInfoForCodeLayerNode,
@@ -49,6 +54,7 @@ import { runLayerSelectionChange } from "../commands/layer-selection-change";
 import { runSendRuntimeLayerStateSemanticHandoff } from "../commands/send-runtime-layer-state-semantic-handoff";
 import { runToggleLayerHidden } from "../commands/toggle-layer-hidden";
 import { runToggleLayerLocked } from "../commands/toggle-layer-locked";
+import { liveElementSelectable } from "../design-agent-select";
 import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
@@ -92,7 +98,7 @@ import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractBatch } from "./use-interact-batch";
-import { useInteractCapture } from "./use-interact-capture";
+import { useInteractCapture, type InteractPick } from "./use-interact-capture";
 import { usePickedSourceAnchor } from "./use-picked-source-anchor";
 
 function readRenderedLayerInfo(
@@ -1728,14 +1734,55 @@ export function useEditorLayerActions({
     startSelect: interactCapture.startSelecting,
   });
 
+  const interactPick = interactCapture.pick;
+  const anStudioEnabled = useAnStudioEnabled();
   const interactPickAnchor = usePickedSourceAnchor({
-    enabled: editorModes.interactLocationEnabled && mode === "interact",
-    screenId: interactCapture.pick?.fileId ?? null,
-    pickRect: interactCapture.pick?.anchor ?? null,
+    enabled: editorModes.interactLocationEnabled,
+    screenId: interactPick?.fileId ?? null,
+    pickRect: interactPick?.anchor ?? null,
   });
   const interactPickSource = interactPickAnchor
     ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
     : null;
+  const liveChipRef = useRef<{
+    steps: InteractPick["steps"];
+    layerId: string;
+    chip: ReturnType<typeof liveElementSelectable>;
+  } | null>(null);
+  useEffect(() => {
+    const previous = liveChipRef.current;
+    const samePick =
+      previous !== null &&
+      interactPick !== null &&
+      previous.steps === interactPick.steps &&
+      previous.layerId === interactPick.activeLayerId;
+    if (samePick) return;
+    if (previous) {
+      deselectAgentSelectable(previous.chip.kind, previous.chip.id);
+      liveChipRef.current = null;
+    }
+    if (!anStudioEnabled || !interactPick || interactPickAnchor === undefined) {
+      return;
+    }
+    const label =
+      interactPick.steps.find(
+        (step) => step.layerId === interactPick.activeLayerId,
+      )?.label ?? interactPick.selector;
+    const chip = liveElementSelectable({
+      screenId: interactPick.fileId,
+      route: interactPick.route,
+      tag: interactPick.tag,
+      label,
+      layerId: interactPick.activeLayerId,
+      sourceAnchor: interactPickAnchor,
+    });
+    selectAgentSelectable(chip);
+    liveChipRef.current = {
+      steps: interactPick.steps,
+      layerId: interactPick.activeLayerId,
+      chip,
+    };
+  }, [interactPick, interactPickAnchor]);
 
   return {
     interactCapture,
