@@ -279,6 +279,20 @@ await test("Content-2 fixture titles on home are verified by exact-title search,
     { query: fixtureTitle, titleOnly: true },
   ]);
 
+  for (const suffix of [
+    "mcp content",
+    "web content revised",
+    "mcp content revised",
+  ]) {
+    const title = `QA board demo content-2 ${"a1".repeat(16)} ${suffix}`;
+    const variant = await runExpectQaText("content-2", contentHome, title, {
+      results: [{ title }],
+    });
+    assert.equal(variant.outcome, "passed", suffix);
+    assert.equal(variant.calls.visible, 0, suffix);
+    assert.deepEqual(variant.calls.search, [{ query: title, titleOnly: true }]);
+  }
+
   for (const bad of [
     { results: [] },
     { results: [{ title: `${fixtureTitle} copy` }] },
@@ -301,6 +315,16 @@ await test("other expectText steps keep visible-text semantics and never search"
   for (const [app, url, text] of [
     ["content-2", contentHome, "Recents"],
     ["content-2", contentHome, `${fixtureTitle} extra`],
+    [
+      "content-2",
+      contentHome,
+      `QA board demo content-2 ${"a1".repeat(16)} api content`,
+    ],
+    [
+      "content-2",
+      contentHome,
+      `QA board demo content-2 ${"a1".repeat(16)} mcp content revised twice`,
+    ],
     ["content-2", "https://labs.agent-native.com/content-2/p/1", fixtureTitle],
     ["forms-2", contentHome, fixtureTitle],
   ]) {

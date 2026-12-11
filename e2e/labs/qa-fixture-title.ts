@@ -1,5 +1,5 @@
 const CONTENT_2_FIXTURE_TITLE =
-  /^QA board demo content-2 [0-9a-f]{32} web content$/;
+  /^QA board demo content-2 [0-9a-f]{32} (?:web|mcp) content(?: revised)?$/;
 
 // Content-2 hides fixture titles from Recents on purpose, so the home page
 // can never show them; search is the only surface that must still find them.
