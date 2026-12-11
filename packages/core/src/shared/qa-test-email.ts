@@ -5,7 +5,9 @@ const ECMA_TRIM_CODE_POINTS = [
   9, 10, 11, 12, 13, 32, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198,
   8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288, 65279,
 ];
-const ECMA_TRIM_SQL = `concat(${ECMA_TRIM_CODE_POINTS.map((codePoint) => `chr(${codePoint})`).join(", ")})`;
+const ECMA_TRIM_SQL = ECMA_TRIM_CODE_POINTS.map(
+  (codePoint) => `chr(${codePoint})`,
+).join(" || ");
 
 /**
  * The convention every QA harness account follows, including the beta E2E
@@ -104,6 +106,36 @@ export function testIdentityEmailSql(
   column: string,
   extraEmails: readonly string[] = [],
 ): string {
+  return compileTestIdentityEmailSql(column, extraEmails, true);
+}
+
+export function legacyStoredTestIdentityEmailSql(column: string): string {
+  return compileTestIdentityEmailSql(column, [], false);
+}
+
+function numberedQaEmailSql(email: string): string {
+  const normalized = `trim(${email}, ${ECMA_TRIM_SQL})`;
+  const localPart = `split_part(${normalized}, '@', 1)`;
+  const host = `split_part(${normalized}, '@', 2)`;
+  const tenant = `split_part(${host}, '.', 1)`;
+  const slot = `substr(${localPart}, 10)`;
+  return `(${[
+    `left(${localPart}, 9) = 'qa-fleet-'`,
+    `${slot} <> ''`,
+    `trim(${slot}, '0123456789') = ''`,
+    `substr(${tenant}, 2, 1) <> ''`,
+    `substr(${tenant}, 64, 1) = ''`,
+    `left(${tenant}, 1) <> '-'`,
+    `trim(${tenant}, 'abcdefghijklmnopqrstuvwxyz0123456789-') = ''`,
+    `${normalized} = (${localPart} || '@' || ${tenant} || '.mailosaur.net')`,
+  ].join(" AND ")})`;
+}
+
+function compileTestIdentityEmailSql(
+  column: string,
+  extraEmails: readonly string[],
+  includeNumberedQa: boolean,
+): string {
   const email = `lower(trim(coalesce(${column}, '')))`;
   const startsWith = (prefix: string) =>
     `left(${email}, ${prefix.length}) = ${sqlLiteral(prefix)}`;
@@ -111,7 +143,7 @@ export function testIdentityEmailSql(
     `right(${email}, ${suffix.length}) = ${sqlLiteral(suffix)}`;
   const extras = normalizedExtras(extraEmails);
   const clauses = [
-    `regexp_replace(trim(${email}, ${ECMA_TRIM_SQL}), '${NUMBERED_QA_EMAIL_PATTERN.source}', '') = ''`,
+    ...(includeNumberedQa ? [numberedQaEmailSql(email)] : []),
     ...LOCAL_PART_MARKERS.map(
       (marker) => `strpos(${email}, ${sqlLiteral(marker)}) > 0`,
     ),
