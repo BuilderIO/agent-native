@@ -283,6 +283,7 @@ impl CallEvidence {
         } else {
             self.front_since = None;
         }
+        let pending_duplex = self.mic_dwell.is_some() && !self.call_confirmed;
         match mic {
             Some(true) => {
                 self.mic_last_true = Some(now);
@@ -295,7 +296,7 @@ impl CallEvidence {
                 self.mic_unreadable_since = None;
                 let silent_since = *self.mic_silent_since.get_or_insert(now);
                 let silent_for = now.saturating_duration_since(silent_since);
-                if silent_for >= MIC_DROP_GRACE {
+                if silent_for >= MIC_DROP_GRACE || pending_duplex {
                     self.mic_since = None;
                 }
                 if self.mic_last_true.is_some() && silent_for >= CALL_END {
@@ -305,11 +306,16 @@ impl CallEvidence {
             None => {
                 self.mic_unreadable_since.get_or_insert(now);
                 self.mic_silent_since = None;
+                if pending_duplex {
+                    self.mic_since = None;
+                }
             }
         }
         let authoritative = self.mic_is_authoritative(now);
         if self.mic_was_authoritative && !authoritative {
             self.mic_abstained = true;
+            self.call_confirmed = false;
+            self.mic_since = None;
         }
         self.mic_was_authoritative = authoritative;
     }
@@ -1480,6 +1486,71 @@ mod tests {
                 "a voice message after the huddle at {secs}s"
             );
         }
+    }
+
+    #[test]
+    fn a_slack_huddle_lost_to_unreadable_audio_needs_duplex_audio_again() {
+        use crate::call_activity::audio_state;
+        let start = Instant::now();
+        let mut evidence = CallEvidence::for_platform("slack");
+        for secs in (0..=20).step_by(2) {
+            let mic = audio_state(
+                native_audio_rule("slack", &evidence),
+                true,
+                true,
+                false,
+                false,
+            );
+            evidence.observe(start + Duration::from_secs(secs), mic, false);
+        }
+        assert!(evidence.call_confirmed);
+
+        for secs in (22..=80).step_by(2) {
+            evidence.observe(start + Duration::from_secs(secs), None, false);
+        }
+        assert!(evidence.take_mic_abstained());
+        assert_eq!(
+            native_audio_rule("slack", &evidence),
+            crate::call_activity::AudioRule::InputAndOutput
+        );
+
+        for secs in (82..=120).step_by(2) {
+            let at = start + Duration::from_secs(secs);
+            let mic = audio_state(
+                native_audio_rule("slack", &evidence),
+                false,
+                true,
+                false,
+                false,
+            );
+            evidence.observe(at, mic, false);
+            assert_ne!(
+                evidence.classify(at, mic, false),
+                CallState::Live,
+                "playback alone at {secs}s"
+            );
+        }
+    }
+
+    #[test]
+    fn a_slack_huddle_dwell_needs_unbroken_duplex_audio() {
+        let start = Instant::now();
+        let mut evidence = CallEvidence::for_platform("slack");
+        for secs in (0..=30).step_by(2) {
+            let at = start + Duration::from_secs(secs);
+            let mic = match secs % 8 {
+                0 => Some(true),
+                6 => None,
+                _ => Some(false),
+            };
+            evidence.observe(at, mic, false);
+            assert_ne!(
+                evidence.classify(at, mic, false),
+                CallState::Live,
+                "broken duplex audio at {secs}s"
+            );
+        }
+        assert!(!evidence.call_confirmed);
     }
 
     #[test]
