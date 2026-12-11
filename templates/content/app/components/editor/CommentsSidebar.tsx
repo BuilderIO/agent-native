@@ -107,6 +107,7 @@ import { AgentAttributionBadge, CommentEntry } from "./CommentEntry";
 import {
   CommentAvatar,
   CommentIconButton,
+  CommentQuietActions,
   CommentRow,
   renderCommentBody,
   useCommentTimestamp,
@@ -5353,7 +5354,13 @@ function SuggestionThreadView({
         }
         renderCommentActions={(commentId) =>
           comments.data?.discussion && root ? (
-            <>
+            <CommentQuietActions
+              overlay={
+                commentId === thread.comments[0]?.id &&
+                surface !== "panel" &&
+                !compact
+              }
+            >
               {comments.data.discussion.canReact ? (
                 <ReviewAddReactionButton
                   documentId={documentId}
@@ -5371,7 +5378,7 @@ function SuggestionThreadView({
                 commentId={commentId}
                 discussion={comments.data.discussion}
               />
-            </>
+            </CommentQuietActions>
           ) : null
         }
         renderCommentBadge={(commentId) =>

@@ -39,6 +39,7 @@ import {
   CommentAgentBadge,
   CommentAvatar,
   CommentIconButton,
+  CommentQuietActions,
   CommentRow,
   renderCommentBody,
   useCommentTimestamp,
@@ -496,12 +497,11 @@ export function CommentEntry({
   const feedLayout = replyAction !== undefined && revealActions === "always";
   const hoverOnly =
     "opacity-0 group-hover/comment:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100";
+  const reactionIsQuiet = !feedLayout && revealActions === "always";
   const addReaction =
     canReact && !editing ? (
       <AddReactionButton
-        className={
-          feedLayout || revealActions === "hover" ? undefined : hoverOnly
-        }
+        className={reactionIsQuiet ? hoverOnly : undefined}
         onSelect={(reaction) =>
           toggleReaction(
             reaction,
@@ -657,7 +657,10 @@ export function CommentEntry({
       actions={
         (!feedLayout && addReaction) || menu || headerActions ? (
           <>
-            {feedLayout ? null : addReaction}
+            {reactionIsQuiet && addReaction ? (
+              <CommentQuietActions>{addReaction}</CommentQuietActions>
+            ) : null}
+            {revealActions === "hover" ? addReaction : null}
             {menu}
             {deleteDialog}
             {headerActions}

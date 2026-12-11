@@ -4,7 +4,11 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CommentRow, useCommentTimestamp } from "./CommentRow";
+import {
+  CommentQuietActions,
+  CommentRow,
+  useCommentTimestamp,
+} from "./CommentRow";
 
 const { formatRelativeTime } = vi.hoisted(() => ({
   formatRelativeTime: vi.fn(
@@ -83,7 +87,7 @@ describe("comment header in a 320px column", () => {
     }
   });
 
-  it("keeps the name on its own line and lets badge and time wrap beneath it", () => {
+  it("shortens a long name before the badge and time wrap beneath it", () => {
     act(() =>
       root.render(
         <CommentRow
@@ -103,6 +107,13 @@ describe("comment header in a 320px column", () => {
     expect(identity?.querySelector("time")?.textContent).toBe("7m ago");
     expect(identity?.querySelector("time")?.getAttribute("title")).toBe(
       "Sep 10, 2026, 11:53 AM",
+    );
+
+    const name = identity?.querySelector(
+      '[title="Alexandra Featherstonehaugh"]',
+    );
+    expect(name?.className.split(" ")).toEqual(
+      expect.arrayContaining(["truncate", "grow", "basis-15", "max-w-max"]),
     );
 
     const actions = host.querySelector("[data-comment-row-actions]");
@@ -130,5 +141,56 @@ describe("comment header in a 320px column", () => {
     expect(classes).toContain("group-focus-within/comment:visible");
     expect(classes).toContain("pointer-coarse:visible");
     expect(classes).not.toContain("hidden");
+  });
+
+  it("lays quiet actions over the author line, except on touch and small screens", () => {
+    act(() =>
+      root.render(
+        <CommentRow
+          avatar={null}
+          name="Sam"
+          actions={
+            <>
+              <button type="button">Resolve</button>
+              <CommentQuietActions>
+                <button type="button">React</button>
+              </CommentQuietActions>
+            </>
+          }
+        />,
+      ),
+    );
+
+    const quiet = host.querySelector("[data-comment-quiet-actions]");
+    expect(quiet?.className.split(" ")).toEqual(
+      expect.arrayContaining([
+        "absolute",
+        "end-full",
+        "order-first",
+        "max-md:static",
+        "pointer-coarse:static",
+        "group-hover/comment:bg-popover",
+        "group-focus-within/comment:bg-popover",
+      ]),
+    );
+    expect(
+      host.querySelector("[data-comment-row-actions]")?.className.split(" "),
+    ).toContain("relative");
+  });
+
+  it("draws quiet actions before the others when they share the line", () => {
+    act(() =>
+      root.render(
+        <CommentQuietActions overlay={false}>
+          <button type="button">React</button>
+        </CommentQuietActions>,
+      ),
+    );
+
+    const classes = host
+      .querySelector("[data-comment-quiet-actions]")
+      ?.className.split(" ");
+    expect(classes).toContain("order-first");
+    expect(classes).not.toContain("absolute");
   });
 });

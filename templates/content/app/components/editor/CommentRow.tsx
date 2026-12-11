@@ -206,13 +206,32 @@ export const CommentIconButton = forwardRef<
   );
 });
 
+export function CommentQuietActions({
+  overlay = true,
+  children,
+}: {
+  overlay?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "order-first flex items-center gap-0.5",
+        overlay &&
+          "absolute end-full top-0 h-7 group-hover/comment:bg-popover group-focus-within/comment:bg-popover group-focus-within/comment:*:opacity-100 has-[[data-state=open]]:bg-popover has-[[data-state=open]]:*:opacity-100 max-md:static pointer-coarse:static",
+      )}
+      data-comment-quiet-actions
+    >
+      {children}
+    </div>
+  );
+}
+
 /**
  * One comment: avatar, author line, body, and an optional footer for
  * reactions, AI progress, or save status. `actions` sits at the end of the
  * author line; `revealActions="hover"` keeps reply rows quiet until focused.
  *
- * The author line wraps instead of clipping: the name keeps the first line and
- * the badge, time, and status move below it when the column is too narrow.
  * Hover-revealed actions keep their width while hidden, because a header that
  * re-wraps on hover changes the card height the margin rail stacks by.
  */
@@ -245,6 +264,7 @@ export function CommentRow({
   className?: string;
   headerClassName?: string;
 } & Omit<React.HTMLAttributes<HTMLDivElement>, "children">) {
+  const fullName = typeof name === "string" ? name : undefined;
   return (
     <div className={cn("group/comment flex gap-2.5", className)} {...rest}>
       <div className="flex h-7 w-7 shrink-0 items-center">
@@ -277,14 +297,18 @@ export function CommentRow({
               <CommentIdentityHoverCard identity={identity}>
                 <span
                   tabIndex={0}
-                  className="min-w-0 max-w-full truncate rounded-sm text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  title={fullName}
+                  className="min-w-0 max-w-max grow basis-15 truncate rounded-sm text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   data-comment-author-name
                 >
                   {name}
                 </span>
               </CommentIdentityHoverCard>
             ) : (
-              <span className="min-w-0 max-w-full truncate text-sm font-semibold text-foreground">
+              <span
+                title={fullName}
+                className="min-w-0 max-w-max grow basis-15 truncate text-sm font-semibold text-foreground"
+              >
                 {name}
               </span>
             )}
@@ -307,7 +331,7 @@ export function CommentRow({
           {actions ? (
             <div
               className={cn(
-                "-me-1 flex shrink-0 items-center gap-0.5",
+                "relative -me-1 flex shrink-0 items-center gap-0.5",
                 revealActions === "hover" &&
                   "invisible focus-within:visible group-hover/comment:visible group-focus-within/comment:visible has-[[data-state=open]]:visible pointer-coarse:visible",
               )}

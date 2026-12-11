@@ -853,6 +853,13 @@ it.each([
         'button[aria-label="comments.moreActions"]',
       )!;
       expect(moreActions.className).toContain("md:opacity-0");
+      const quiet = () =>
+        moreActions
+          .closest("[data-comment-quiet-actions]")!
+          .className.split(" ");
+      expect(quiet()).toEqual(
+        expect.arrayContaining(["order-first", "absolute"]),
+      );
       moreActions.focus();
       expect(document.activeElement).toBe(moreActions);
       composer.focus();
@@ -893,6 +900,8 @@ it.each([
         'button[aria-label="comments.moreActions"]',
       )!;
       expect(moreActions.className).not.toContain("md:opacity-0");
+      expect(quiet()).toContain("order-first");
+      expect(quiet()).not.toContain("absolute");
       moreActions.focus();
       expect(document.activeElement).toBe(moreActions);
     } finally {
