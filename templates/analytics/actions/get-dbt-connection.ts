@@ -1,4 +1,5 @@
 import { defineAction, fail } from "@agent-native/core/action";
+import { dbtCloudHosts } from "@agent-native/core/provider-api";
 import { hasAppSecret } from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
@@ -46,7 +47,7 @@ function configString(
 
 export default defineAction({
   description:
-    "Read the organization's dbt Cloud Semantic Layer connection for Analytics: status, environment ID, GraphQL URL, and whether the token is saved. `readiness` names the first missing step: ready, not_connected, token_missing, environment_missing, environment_invalid, checking, disabled, needs_reauth, or error. `connected` is true only when one connection is ready. With several, `connected` is false and top-level readiness is null: check each `connections[].readiness` and pick a `connections[].id` for query-dbt-semantic-metric. Never returns the token value. Read-only.",
+    "Read the organization's dbt Cloud Semantic Layer connection for Analytics: status, environment ID, GraphQL URL, whether the token is saved, and `mcpUrl`, the account's dbt MCP endpoint derived from that URL (null when it does not name a dbt Cloud account host). A ready connection also gives the agent dbt's read-only MCP tools for models, lineage, and sources. `readiness` names the first missing step: ready, not_connected, token_missing, environment_missing, environment_invalid, checking, disabled, needs_reauth, or error. `connected` is true only when one connection is ready. With several, `connected` is false and top-level readiness is null: check each `connections[].readiness` and pick a `connections[].id` for query-dbt-semantic-metric. Never returns the token value. Read-only.",
   schema: z.object({}),
   outputSchema: z.object({
     connected: z.boolean(),
@@ -55,6 +56,7 @@ export default defineAction({
     status: z.enum(CONNECTION_STATUS).nullable(),
     environmentId: z.string().nullable(),
     semanticLayerBaseUrl: z.string().nullable(),
+    mcpUrl: z.string().nullable(),
     tokenConfigured: z.boolean(),
     canManage: z.boolean(),
     connections: z.array(
@@ -118,6 +120,9 @@ export default defineAction({
     // With several connections the caller must pick one by id, so the
     // top-level fields stay null rather than describing an arbitrary row.
     const selected = listed.length === 1 ? listed[0] : null;
+    const semanticLayerBaseUrl = selected
+      ? configString(selected.connection, DBT_BASE_URL_CONFIG_KEY)
+      : null;
 
     return {
       connected: selected?.readiness === "ready",
@@ -126,9 +131,8 @@ export default defineAction({
       connectionId: selected?.connection.id ?? null,
       status: selected?.connection.status ?? null,
       environmentId: selected?.environmentId ?? null,
-      semanticLayerBaseUrl: selected
-        ? configString(selected.connection, DBT_BASE_URL_CONFIG_KEY)
-        : null,
+      semanticLayerBaseUrl,
+      mcpUrl: dbtCloudHosts(semanticLayerBaseUrl)?.mcpUrl ?? null,
       tokenConfigured,
       canManage: role === "owner" || role === "admin",
       connections: listed.map(({ connection, readiness }) => ({

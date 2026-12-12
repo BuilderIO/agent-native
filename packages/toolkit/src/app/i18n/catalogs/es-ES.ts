@@ -4174,6 +4174,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Se muestran los últimos {{shown}} de {{total}} puntos",
   "sqlDashboard.chartPointLimitNewest":
     "Se muestran los {{shown}} puntos más recientes de {{total}}",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallSubtotal": "Subtotal",
+  "sqlDashboard.waterfallIncrease": "Aumento",
+  "sqlDashboard.waterfallDecrease": "Disminución",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Filas sin dibujar (x o y no numérico): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Filas sin dibujar (valor ausente, cero o negativo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Filas sin dibujar (enlace al mismo nodo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Filas sin dibujar (cerrarían un ciclo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Filas sin dibujar (valor no numérico): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Filas sin dibujar (sin columnas de origen y destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Contraer descripción",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moneda",

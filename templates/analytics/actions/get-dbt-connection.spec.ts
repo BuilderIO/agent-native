@@ -68,6 +68,7 @@ describe("get-dbt-connection", () => {
       environmentId: "123456",
       semanticLayerBaseUrl:
         "https://semantic-layer.cloud.getdbt.com/api/graphql",
+      mcpUrl: "https://cloud.getdbt.com/api/ai/v1/mcp/",
       tokenConfigured: true,
       canManage: false,
       connections: [
@@ -148,6 +149,7 @@ describe("get-dbt-connection", () => {
       status: null,
       environmentId: null,
       semanticLayerBaseUrl: null,
+      mcpUrl: null,
       tokenConfigured: true,
       canManage: false,
       connections: [
@@ -177,6 +179,7 @@ describe("get-dbt-connection", () => {
       status: null,
       environmentId: null,
       semanticLayerBaseUrl: null,
+      mcpUrl: null,
       tokenConfigured: true,
       canManage: false,
       connections: [],

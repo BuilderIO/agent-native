@@ -23,6 +23,7 @@ import {
 } from "@agent-native/core/client/hooks";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLab } from "@agent-native/core/client/labs";
 import {
   useCreateResourceSuggestionProposal,
   useDecideResourceSuggestion,
@@ -56,10 +57,8 @@ import {
   editorSaveState,
   publishesEditorSaveState,
 } from "@shared/editor-save-state";
-import {
-  LIVE_BODY_BACKFILL_FLAG,
-  LIVE_BODY_SHADOW_FLAG,
-} from "@shared/feature-flags";
+import { LIVE_BODY_BACKFILL_FLAG } from "@shared/feature-flags";
+import { CONTENT_SAVE_CHECK } from "@shared/labs";
 import { isLocalSourceDirectoryId } from "@shared/local-source-directory";
 import { canonicalizeNfm, docToNfm } from "@shared/nfm";
 import { sameSourceMarkdown } from "@shared/source-markdown";
@@ -3469,7 +3468,7 @@ function PageEditorSessionBody({
     t,
   ]);
   const updateDocument = useUpdateDocument();
-  const observeLiveBody = useFeatureFlag(LIVE_BODY_SHADOW_FLAG.key);
+  const observeLiveBody = useLab(CONTENT_SAVE_CHECK);
   const backfillLiveCopy = useFeatureFlag(LIVE_BODY_BACKFILL_FLAG.key);
   const resolvePreviewDocumentDraft = useResolvePreviewDocumentDraft();
   const updatePreviewDocumentDraft = useUpdatePreviewDocumentDraft();

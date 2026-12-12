@@ -14,8 +14,11 @@ body:has(.hosted-sign-in) {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-4);
-  padding: var(--space-9) var(--space-4);
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: var(--space-6) var(--space-4);
 }
 
 .hosted-sign-in .hosted-sign-in-header {
@@ -125,6 +128,10 @@ body:has(.hosted-sign-in) {
   .social-signin-providers
   > :is(.google-signin, .chatgpt-signin) {
   margin-top: 0;
+}
+
+.hosted-sign-in .social-signin-providers {
+  --button-outline-color: var(--line-strong);
 }
 
 .hosted-sign-in .google-debug:empty {

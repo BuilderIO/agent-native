@@ -1,5 +1,5 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { hasAppSecret } from "@agent-native/core/secrets";
+import { hasAppSecret, readAppSecretVersion } from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -24,6 +24,38 @@ import {
 } from "../server/lib/dbt-connection.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
 
+// Records the token version a parked row had, so the save that changes its
+// account can prove the token was replaced in between.
+const PENDING_TOKEN_VERSION_CONFIG_KEY = "tokenVersionBeforeReplacement";
+const NO_TOKEN_VERSION = "none";
+
+// The account a Semantic Layer URL belongs to; one org token serves one account.
+function accountHost(value: unknown): string | null {
+  return typeof value === "string" && URL.canParse(value.trim())
+    ? new URL(value.trim()).host.toLowerCase()
+    : null;
+}
+
+// upsertWorkspaceConnection replaces these lists and account fields outright,
+// so anything omitted here is reset on every save.
+function connectionFields(
+  existing:
+    | Awaited<ReturnType<typeof resolveWorkspaceConnectionsForApp>>[number]
+    | undefined,
+) {
+  return {
+    ...(existing ? { id: existing.id } : {}),
+    provider: DBT_PROVIDER_ID,
+    label: existing?.label ?? DBT_CONNECTION_LABEL,
+    accountId: existing?.accountId ?? null,
+    accountLabel: existing?.accountLabel ?? null,
+    scopes: existing?.scopes ?? [],
+    allowedApps: existing?.allowedApps ?? [ANALYTICS_APP_ID],
+    allowedUsers: existing?.allowedUsers ?? [],
+    allowedUserGroups: existing?.allowedUserGroups ?? [],
+  };
+}
+
 export default defineAction({
   mcpAnnotations: {
     readOnlyHint: false,
@@ -31,7 +63,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN. Requires an organization owner or admin. Replaces the saved environment and URL, keeps the connection's app access, scopes, and groups.",
+    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN, after a prepareTokenReplacement call when replacing one. Requires an organization owner or admin. Replaces the saved environment and URL, keeps the connection's app access, scopes, and groups.",
   schema: z.object({
     environmentId: z
       .string()
@@ -39,13 +71,22 @@ export default defineAction({
     semanticLayerBaseUrl: z
       .string()
       .describe("HTTPS Semantic Layer GraphQL URL on dbt.com or getdbt.com."),
+    prepareTokenReplacement: z
+      .boolean()
+      .optional()
+      .describe(
+        "Call before replacing the org token: runs every check except the saved-token check, then marks the existing connection as checking so nothing sends the token until the full save; returns { prepared: true }.",
+      ),
   }),
-  outputSchema: z.object({
-    connectionId: z.string(),
-    status: z.string(),
-    environmentId: z.string(),
-    semanticLayerBaseUrl: z.string(),
-  }),
+  outputSchema: z.union([
+    z.object({ prepared: z.literal(true) }),
+    z.object({
+      connectionId: z.string(),
+      status: z.string(),
+      environmentId: z.string(),
+      semanticLayerBaseUrl: z.string(),
+    }),
+  ]),
   mcpTool: false,
   run: async (input, ctx) => {
     const admin = await requireAnalyticsAdminContext({
@@ -66,18 +107,6 @@ export default defineAction({
         errorCode: "dbt_base_url_invalid",
         statusCode: 400,
       });
-    }
-
-    const tokenConfigured = await hasAppSecret({
-      key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-      scope: "org",
-      scopeId: admin.orgId,
-    });
-    if (!tokenConfigured) {
-      fail(
-        "Save the dbt Semantic Layer token in Settings before connecting dbt Cloud.",
-        { errorCode: "dbt_token_required", statusCode: 409 },
-      );
     }
 
     // Save only writes to a row this caller can use. With several such rows there
@@ -118,25 +147,82 @@ export default defineAction({
         { errorCode: "dbt_connection_ambiguous", statusCode: 409 },
       );
     }
-    const existing = visible[0];
+    const existing = visible.length === 1 ? visible[0] : undefined;
 
-    // upsertWorkspaceConnection replaces these lists and account fields
-    // outright, so anything omitted here is reset on every save.
+    const tokenRef = {
+      key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+      scope: "org" as const,
+      scopeId: admin.orgId,
+    };
+    const newAccount = accountHost(baseUrl.value);
+
+    // The UI replaces the org token before saving. Until the save points the
+    // connection at the new account, a connected row would send that token to
+    // the old one, so the row is parked first; a refused save never gets here.
+    if (input.prepareTokenReplacement) {
+      // The token is org-wide: another app's dbt row on a different account
+      // would receive the new account's token, and this save cannot move it.
+      // A disabled row counts too, since re-enabling it would send the token.
+      const otherAccount = orgRows.find(
+        (row) =>
+          row.id !== existing?.id &&
+          accountHost(row.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount,
+      );
+      if (otherAccount) {
+        fail(
+          `The dbt connection "${otherAccount.label}" uses the same organization token for a different dbt account. Disconnect it in Settings → Integrations before replacing the token.`,
+          { errorCode: "dbt_token_shared", statusCode: 409 },
+        );
+      }
+      if (existing) {
+        const version = await readAppSecretVersion(tokenRef);
+        await upsertWorkspaceConnection({
+          ...connectionFields(existing),
+          status: "checking",
+          config: {
+            ...existing.config,
+            [PENDING_TOKEN_VERSION_CONFIG_KEY]: version ?? NO_TOKEN_VERSION,
+          },
+          credentialRefs: existing.credentialRefs,
+        });
+      }
+      return { prepared: true as const };
+    }
+
+    // The saved token belongs to the saved account, so a save that moves the
+    // connection to another account needs the token replaced since parking.
+    if (
+      existing &&
+      accountHost(existing.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount
+    ) {
+      const before = existing.config[PENDING_TOKEN_VERSION_CONFIG_KEY];
+      const replaced =
+        existing.status === "checking" &&
+        typeof before === "string" &&
+        (await readAppSecretVersion(tokenRef)) !== before;
+      if (!replaced) {
+        fail(
+          "Enter the new account's dbt token when you change the Semantic Layer URL to another account.",
+          { errorCode: "dbt_token_replacement_required", statusCode: 409 },
+        );
+      }
+    }
+
+    const tokenConfigured = await hasAppSecret(tokenRef);
+    if (!tokenConfigured) {
+      fail(
+        "Save the dbt Semantic Layer token in Settings before connecting dbt Cloud.",
+        { errorCode: "dbt_token_required", statusCode: 409 },
+      );
+    }
+
     const connection = await upsertWorkspaceConnection({
-      id: existing?.id,
-      provider: DBT_PROVIDER_ID,
-      label: existing?.label ?? DBT_CONNECTION_LABEL,
-      accountId: existing?.accountId ?? null,
-      accountLabel: existing?.accountLabel ?? null,
+      ...connectionFields(existing),
       status: "connected",
-      scopes: existing?.scopes ?? [],
       config: {
         [DBT_BASE_URL_CONFIG_KEY]: baseUrl.value,
         [DBT_ENVIRONMENT_CONFIG_KEY]: environment.value,
       },
-      allowedApps: existing?.allowedApps ?? [ANALYTICS_APP_ID],
-      allowedUsers: existing?.allowedUsers ?? [],
-      allowedUserGroups: existing?.allowedUserGroups ?? [],
       credentialRefs: [
         {
           key: DBT_SEMANTIC_LAYER_TOKEN_KEY,

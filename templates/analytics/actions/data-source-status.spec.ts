@@ -319,7 +319,9 @@ describe("data-source-status", () => {
           id: "dbt",
           grantState: "connected",
           dbtReadiness: "token_missing",
-          setupLink: expect.stringContaining("semantic-layer"),
+          setupLink: expect.stringContaining(
+            encodeURIComponent("/settings/integrations/dbt"),
+          ),
         }),
       ]),
     );

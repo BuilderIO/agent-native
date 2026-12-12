@@ -3947,6 +3947,22 @@ const messages: ToolkitAgentChatTranslation = {
     "{{total}} 件中、最後の {{shown}} 件のポイントを表示しています",
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} 件中、最新の {{shown}} 件のポイントを表示しています",
+  "sqlDashboard.waterfallTotal": "合計",
+  "sqlDashboard.waterfallSubtotal": "小計",
+  "sqlDashboard.waterfallIncrease": "増加",
+  "sqlDashboard.waterfallDecrease": "減少",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "描画されなかった行（x または y が数値ではない）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "描画されなかった行（値がない、ゼロ、または負）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "描画されなかった行（同じノードへのリンク）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "描画されなかった行（ループになる）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "描画されなかった行（値が数値ではない）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "描画されなかった行（ソース列とターゲット列がない）: {{formattedCount}}",
   "sqlDashboard.collapseDescription": "説明を折りたたむ",
   "sqlDashboard.columnFormat": "形式",
   "sqlDashboard.columnFormatCurrency": "通貨",

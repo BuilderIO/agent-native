@@ -149,6 +149,7 @@ const {
   isValidProviderApiBaseUrl,
   listProviderApiIdsForTemplateUse,
   resolveProviderApiOAuthAccessToken,
+  resolveProviderApiBearerToken,
 } = await import("./index.js");
 const { createGitHubRepoFilesAction } =
   await import("./actions/github-repo-files.js");
@@ -3641,6 +3642,26 @@ describe("provider API runtime", () => {
 
     expect(resolveWorkspaceConnectionForApp).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("requires a dbt workspace connectionId before resolving its bearer token", async () => {
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["dbt"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    for (const connectionId of [undefined, " "]) {
+      await expect(
+        resolveProviderApiBearerToken(runtime, {
+          provider: "dbt",
+          connectionId,
+        }),
+      ).rejects.toThrow(
+        "dbt Semantic Layer Provider API requests require a workspace connectionId.",
+      );
+    }
+    expect(resolveWorkspaceConnectionForApp).not.toHaveBeenCalled();
   });
 
   it("keeps a Salesforce OAuth token on its exact connection instance", async () => {

@@ -3617,6 +3617,22 @@ const messages: ToolkitAgentChatTranslation = {
     "顯示 {{total}} 個資料點中的最後 {{shown}} 個",
   "sqlDashboard.chartPointLimitNewest":
     "顯示 {{total}} 個資料點中最新的 {{shown}} 個",
+  "sqlDashboard.waterfallTotal": "總計",
+  "sqlDashboard.waterfallSubtotal": "小計",
+  "sqlDashboard.waterfallIncrease": "增加",
+  "sqlDashboard.waterfallDecrease": "減少",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "未繪製的列（x 或 y 不是數字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "未繪製的列（值缺少、為零或為負）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "未繪製的列（連結到同一節點）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "未繪製的列（會形成循環）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "未繪製的列（值不是數字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "未繪製的列（沒有來源欄和目標欄）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折疊說明",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "貨幣",

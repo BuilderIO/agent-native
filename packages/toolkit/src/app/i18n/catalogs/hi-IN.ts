@@ -3863,6 +3863,22 @@ const messages: ToolkitAgentChatTranslation = {
     "{{total}} में से अंतिम {{shown}} बिंदु दिखाए जा रहे हैं",
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} में से नवीनतम {{shown}} बिंदु दिखाए जा रहे हैं",
+  "sqlDashboard.waterfallTotal": "कुल",
+  "sqlDashboard.waterfallSubtotal": "उप-योग",
+  "sqlDashboard.waterfallIncrease": "वृद्धि",
+  "sqlDashboard.waterfallDecrease": "कमी",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "पंक्तियाँ नहीं बनाई गईं (x या y संख्यात्मक नहीं): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "पंक्तियाँ नहीं बनाई गईं (मान अनुपस्थित, शून्य या ऋणात्मक): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "पंक्तियाँ नहीं बनाई गईं (उसी नोड से लिंक): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "पंक्तियाँ नहीं बनाई गईं (लूप बन जाता): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "पंक्तियाँ नहीं बनाई गईं (मान संख्यात्मक नहीं): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "पंक्तियाँ नहीं बनाई गईं (स्रोत और लक्ष्य कॉलम नहीं): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "विवरण संक्षिप्त करें",
   "sqlDashboard.columnFormat": "प्रारूप",
   "sqlDashboard.columnFormatCurrency": "मुद्रा",

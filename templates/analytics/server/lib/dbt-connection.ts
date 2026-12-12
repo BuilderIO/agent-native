@@ -110,7 +110,7 @@ export function dbtConnectionReadinessReason(
     case "connection_selection_required":
       return "Several dbt connections are granted. Pass one connectionId from get-dbt-connection's connections list to query-dbt-semantic-metric.";
     case "environment_invalid":
-      return "The saved dbt environment ID must contain only digits. Re-save it on the Semantic Layer page.";
+      return "The saved dbt environment ID must contain only digits. Re-save it in Settings → Integrations → dbt.";
     case "needs_reauth":
       return "The dbt connection needs to be reconnected.";
     case "error":
@@ -161,6 +161,12 @@ export function validateSemanticLayerBaseUrl(
     return {
       ok: false,
       message: "The dbt Semantic Layer URL must be on dbt.com or getdbt.com.",
+    };
+  }
+  if (url.pathname !== "/api/graphql") {
+    return {
+      ok: false,
+      message: "The dbt Semantic Layer URL must end in /api/graphql.",
     };
   }
   return { ok: true, value };

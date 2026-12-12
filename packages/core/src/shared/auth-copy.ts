@@ -43,6 +43,8 @@ export interface NativeAuthCopy {
   emailPlaceholder: string;
   builderSignupDisclosure: string;
   builderSignupNewAccountDisclosure: string;
+  /** Joins the app's terms to Builder's in one sentence; English only. */
+  builderSignupCombinedPrefix?: string;
   legalPrefix: string;
   legalTerms: string;
   legalConnector: string;
@@ -113,6 +115,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
       "You also create a Builder.io account and agree to Builder’s",
     builderSignupNewAccountDisclosure:
       "If you’re new, you also create a Builder.io account and agree to Builder’s",
+    builderSignupCombinedPrefix: "and Builder.io’s",
     legalPrefix: "By signing up, you accept our",
     legalTerms: "Terms",
     legalConnector: "and",
