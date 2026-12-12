@@ -32,6 +32,7 @@ export type AgentTeamRunQueueStatus = "queued" | "running" | "done" | "failed";
 export interface AgentTeamRunPayload {
   description: string;
   instructions?: string;
+  systemPrompt?: string;
   model?: string;
   agentRef?: string;
   parentThreadId?: string;

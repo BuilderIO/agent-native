@@ -140,6 +140,8 @@ const task = await spawnTask({
 });
 ```
 
+`actions` 僅提供名稱：每個鍵都必須存在於已部署的子代理 action 登錄表中，worker 會從該登錄表解析處理常式，而不是序列化傳入的函式。
+
 大多數應用程式的程式碼不會直接呼叫它 - 框架在 `@mentions` 和 `agent-teams` 工具的背景執行此操作。僅當您連線新的入口點（例如，啟動作為子代理執行的背景作業的按鈕）時，才需要使用 `spawnTask()`。
 
 ## 工作生命週期 {#lifecycle}

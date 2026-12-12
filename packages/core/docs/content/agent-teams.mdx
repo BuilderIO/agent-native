@@ -140,6 +140,8 @@ const task = await spawnTask({
 });
 ```
 
+`actions` contributes names only: each key must exist in the deployed sub-agent action registry, and the worker resolves handlers from that registry rather than serializing the passed functions.
+
 Most app code won't call this directly — the framework does it under the hood for `@mentions` and for the `agent-teams` tool. Reach for `spawnTask()` only when you're wiring a new entry point (e.g., a button that kicks off a background job that runs as a sub-agent).
 
 ## Task lifecycle {#lifecycle}

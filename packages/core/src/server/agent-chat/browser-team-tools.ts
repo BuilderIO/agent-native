@@ -557,7 +557,6 @@ export function createBuilderBrowserTool(deps: {
 
 export function createTeamTools(deps: {
   getOwner: () => string;
-  getSystemPrompt: () => string;
   getActions: () => Record<string, ActionEntry>;
   getEngine: () => AgentEngine;
   getModel: () => string;
@@ -735,7 +734,6 @@ export function createTeamTools(deps: {
             description: args.task,
             instructions,
             ownerEmail: deps.getOwner(),
-            systemPrompt: deps.getSystemPrompt(),
             actions: subAgentActions,
             engine: deps.getEngine(),
             model: selectedModel,

@@ -140,6 +140,8 @@ const task = await spawnTask({
 });
 ```
 
+`actions` ne fournit que des noms : chaque clé doit exister dans le registre d'actions du sous-agent déployé, et le worker résout les gestionnaires à partir de ce registre au lieu de sérialiser les fonctions transmises.
+
 La plupart des codes d'application n'appellent pas cela directement : le framework le fait sous le capot pour `@mentions` et pour l'outil `agent-teams`. Accédez à `spawnTask()` uniquement lorsque vous connectez un nouveau point d'entrée (par exemple, un bouton qui lance une tâche en arrière-plan qui s'exécute en tant que sous-agent).
 
 ## Cycle de vie des tâches {#lifecycle}
