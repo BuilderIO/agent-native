@@ -81,6 +81,8 @@ describe("saving an image pasted into the page", () => {
   let root: Root;
   let queryClient: QueryClient;
   let restoreImages: () => void;
+  // Settles when the editor first tells the person how the upload went.
+  let announced: Promise<void>;
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
@@ -112,8 +114,12 @@ describe("saving an image pasted into the page", () => {
     );
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     restoreImages = pretendImagesDraw();
-    toasts.success.mockClear();
-    toasts.error.mockClear();
+    toasts.success.mockReset();
+    toasts.error.mockReset();
+    announced = new Promise<void>((resolve) => {
+      toasts.success.mockImplementation(() => resolve());
+      toasts.error.mockImplementation(() => resolve());
+    });
     container = document.createElement("div");
     document.body.append(container);
     root = createRoot(container);
@@ -131,12 +137,6 @@ describe("saving an image pasted into the page", () => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
-
-  async function settle(ms = 50) {
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, ms));
-    });
-  }
 
   // Images go to the page's private storage, which needs no file storage set
   // up first, so a paste starts its upload at once.
@@ -169,9 +169,9 @@ describe("saving an image pasted into the page", () => {
         ),
       ),
     );
-    await settle(300);
-    const editor = captured.editor!;
-    expect(editor).not.toBeNull();
+    await act(async () => {});
+    const editor = captured.editor;
+    if (!editor) throw new Error("The editor didn't open.");
     return { editor, onSaveContent };
   }
 
@@ -179,7 +179,7 @@ describe("saving an image pasted into the page", () => {
   // the pick's id outside undo history, as the image block does on Upload.
   function addBlockWaitingOnItsPicker(editor: Editor) {
     act(() => {
-      const image = editor.schema.nodes.image!.create({
+      const image = editor.schema.node("image", {
         src: null,
         alt: "",
         uploadId: "image-picker-open",
@@ -210,12 +210,9 @@ describe("saving an image pasted into the page", () => {
   }
 
   async function untilAnnounced() {
-    for (let waited = 0; waited < 3000; waited += 50) {
-      if (toasts.success.mock.calls.length + toasts.error.mock.calls.length)
-        return;
-      await settle(50);
-    }
-    throw new Error("The pasted image's upload never reported back.");
+    await act(async () => {
+      await announced;
+    });
   }
 
   function savedWithImage(onSaveContent: ReturnType<typeof vi.fn>) {
