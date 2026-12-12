@@ -17,6 +17,14 @@ export function matchesQaUrlExpectation(
   return pathname !== null && pattern.test(pathname + url.search);
 }
 
+export function normalizeQaTargetRoute(app: string, route: string): string {
+  if (app !== "mail-2") return route;
+  return route.replace(
+    /^(\^?\/(?:mail-2\/)?settings\/)mail-settings-writing(?=$|[?\\($])/,
+    "$1app/drafting",
+  );
+}
+
 export function waitForQaUrl(
   page: Pick<Page, "waitForURL">,
   app: string,

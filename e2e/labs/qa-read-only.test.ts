@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   matchesQaUrlExpectation,
+  normalizeQaTargetRoute,
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
 import {
@@ -42,6 +43,51 @@ await test("passes the app-relative matcher to Playwright's URL wait", async () 
       ),
     ),
     true,
+  );
+});
+
+await test("normalizes the legacy Mail Writing target to the current route", async () => {
+  let predicate: ((url: URL) => boolean) | undefined;
+  const page = {
+    waitForURL: (matcher: string | RegExp | ((url: URL) => boolean)) => {
+      predicate = matcher as (url: URL) => boolean;
+      return Promise.resolve();
+    },
+  } as unknown as Parameters<typeof waitForQaUrl>[0];
+
+  assert.equal(
+    normalizeQaTargetRoute("mail-2", "/settings/mail-settings-writing"),
+    "/settings/app/drafting",
+  );
+  const expectation = normalizeQaTargetRoute(
+    "mail-2",
+    "/mail-2/settings/mail-settings-writing",
+  );
+  assert.equal(expectation, "/mail-2/settings/app/drafting");
+  await waitForQaUrl(page, "mail-2", expectation);
+  assert.equal(
+    predicate?.(
+      new URL("https://labs.agent-native.com/mail-2/settings/app/drafting"),
+    ),
+    true,
+  );
+  assert.equal(
+    normalizeQaTargetRoute(
+      "mail-2",
+      "^/mail-2/settings/mail-settings-writing$",
+    ),
+    "^/mail-2/settings/app/drafting$",
+  );
+  assert.equal(
+    normalizeQaTargetRoute("calendar-2", "/settings/mail-settings-writing"),
+    "/settings/mail-settings-writing",
+  );
+  assert.equal(
+    normalizeQaTargetRoute(
+      "mail-2",
+      "/settings/mail-settings-writing-assistant",
+    ),
+    "/settings/mail-settings-writing-assistant",
   );
 });
 
