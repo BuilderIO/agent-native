@@ -12,6 +12,7 @@ import type {
   ChatThreadSnapshot,
 } from "@agent-native/core/client/agent-chat";
 import type { AgentChatRuntime } from "@agent-native/core/client/agent-chat";
+import type { CreateAgentNativeChatRuntimeOptions } from "@agent-native/core/client/agent-chat";
 import type { ReasoningEffort } from "@agent-native/core/shared";
 import type { ThinkingDisplay } from "@agent-native/core/shared/thinking-display";
 import type {
@@ -505,6 +506,14 @@ export interface AssistantChatProps {
    * this runtime instead of the built-in Agent-Native SSE endpoint.
    */
   runtime?: AgentChatRuntime | undefined;
+  /**
+   * How much earlier tool work the built-in runtime carries into follow-up
+   * messages. When omitted, Core's defaults apply (64 tool calls, 256 KiB in
+   * total, 64 KiB per value). Changing a limit value rebuilds the transport;
+   * a new object with the same values does not reset the active chat. Hosts
+   * that supply `runtime` or `createTransport` configure this themselves.
+   */
+  historyLimits?: CreateAgentNativeChatRuntimeOptions["historyLimits"];
   /**
    * Explicitly recreate an injected adapter or runtime when its identity
    * changes. Omit for the production sidebar so parent rerenders do not reset
