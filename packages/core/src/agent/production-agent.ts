@@ -895,7 +895,12 @@ async function getOwnerApiKeyDetailed(
     } else if (!syntheticTraffic && !personalRestricted) {
       refs.push({ scope: "workspace", scopeId: `solo:${ownerEmail}` });
     }
-    for (const ref of await orderCredentialScopes(refs, orgId, ownerEmail)) {
+    for (const ref of await orderCredentialScopes(
+      refs,
+      secretKey,
+      orgId,
+      ownerEmail,
+    )) {
       for (const storedKey of secretKeyNames(secretKey)) {
         const fromSecrets = await readAppSecret({
           key: storedKey,

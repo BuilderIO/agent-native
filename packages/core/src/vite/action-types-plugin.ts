@@ -101,6 +101,10 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
     specifier: "@agent-native/core/secrets/actions/delete-api-key",
   },
   {
+    name: "set-credential-choice",
+    specifier: "@agent-native/core/secrets/actions/set-credential-choice",
+  },
+  {
     name: "check-provider-key",
     specifier: "@agent-native/core/agent/actions/check-provider-key",
   },

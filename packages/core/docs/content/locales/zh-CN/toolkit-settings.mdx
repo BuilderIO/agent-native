@@ -169,7 +169,7 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 | 身份验证、应用、基础设施、审计日志                    | 隐藏             | 是                                              | 是           |
 | 共享 A2A 密钥、删除组织                               | 否               | 否                                              | 是           |
 
-所有者和管理员优先使用组织的提供方密钥和 Builder.io 连接，自己的作为备用；成员优先使用自己的。保存密钥时，所有者和管理员默认保存为组织级，也可以选择**个人**；成员保存为个人。
+每个人都优先使用自己的提供方密钥和 Builder.io 连接，除非为该密钥选择了组织的（`set-credential-choice`）；此时自己的作为备用。保存密钥时，所有者和管理员默认保存为组织级，也可以选择**个人**；成员保存为个人。
 
 ### 从你自己的界面连接 Builder.io {#builder-connect-flow}
 

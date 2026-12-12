@@ -54,6 +54,25 @@ const readRoleMock = vi.hoisted(() =>
   vi.fn(async (): Promise<string | null> => "member"),
 );
 
+const userSettings = vi.hoisted(
+  () => new Map<string, Record<string, unknown>>(),
+);
+const readUserSettingMock = vi.hoisted(() => vi.fn());
+vi.mock("../settings/user-settings.js", () => ({
+  getUserSettingEntry: readUserSettingMock,
+  mutateUserSetting: async (
+    email: string,
+    key: string,
+    updater: (
+      current: Record<string, unknown> | null,
+    ) => Record<string, unknown>,
+  ) => {
+    const next = updater(userSettings.get(`${email}|${key}`) ?? null);
+    userSettings.set(`${email}|${key}`, next);
+    return next;
+  },
+}));
+
 vi.mock("./personal-provider-key-policy.js", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("./personal-provider-key-policy.js")
@@ -90,6 +109,18 @@ import {
   saveBuilderOAuthCredentials,
   startBuilderOAuthAuthorization,
 } from "./builder-oauth.js";
+import {
+  BUILDER_CONNECTION_CHOICE,
+  writeCredentialChoice,
+} from "./credential-read-order.js";
+
+beforeEach(() => {
+  userSettings.clear();
+  readUserSettingMock.mockImplementation(async (email: string, key: string) => {
+    const value = userSettings.get(`${email}|${key}`);
+    return value === undefined ? { found: false } : { found: true, value };
+  });
+});
 
 const ownerEmail = "alice@example.com";
 const DEFAULT_ORG = "org-default";
@@ -1434,50 +1465,41 @@ describe("Builder organization and personal connections", () => {
     ).resolves.toMatchObject({ scope: "user" });
   });
 
-  it("runs an owner or admin on the org's grant ahead of their own, and a member on theirs", async () => {
+  it("runs a caller on the org's grant ahead of their own only when they chose it", async () => {
     const rows = installTokenStore();
     rows.set(`org:${DEFAULT_ORG}`, { ...credentials(), connectedAt: 1_000 });
     rows.set(`user:${ownerEmail}`, { ...credentials(), connectedAt: 2_000 });
-    for (const role of ["owner", "admin"]) {
-      readRoleMock.mockResolvedValue(role);
-      await expect(
-        getBuilderOAuthSession(ownerEmail, DEFAULT_ORG),
-      ).resolves.toMatchObject({ scope: "org" });
-    }
-    expect(readRoleMock).toHaveBeenCalledWith(DEFAULT_ORG, ownerEmail);
-    expect(rows.has(`user:${ownerEmail}`)).toBe(true);
-
+    // oracle-change: the caller's recorded choice orders the grants now, not their role
     readRoleMock.mockResolvedValue("member");
     await expect(
       getBuilderOAuthSession(ownerEmail, DEFAULT_ORG),
     ).resolves.toMatchObject({ scope: "user" });
 
-    // With no org grant, an admin still runs on their own.
+    await writeCredentialChoice({
+      email: ownerEmail,
+      orgId: DEFAULT_ORG,
+      key: BUILDER_CONNECTION_CHOICE,
+      use: "shared",
+    });
+    await expect(
+      getBuilderOAuthSession(ownerEmail, DEFAULT_ORG),
+    ).resolves.toMatchObject({ scope: "org" });
+    expect(rows.has(`user:${ownerEmail}`)).toBe(true);
+
     rows.delete(`org:${DEFAULT_ORG}`);
-    readRoleMock.mockResolvedValue("admin");
     await expect(
       getBuilderOAuthSession(ownerEmail, DEFAULT_ORG),
     ).resolves.toMatchObject({ scope: "user" });
   });
 
-  it("fails the grant lookup when the role can't be read, instead of guessing member", async () => {
+  it("fails the grant lookup when the caller's choice can't be read, instead of guessing", async () => {
     const rows = installTokenStore();
     rows.set(`org:${DEFAULT_ORG}`, { ...credentials(), connectedAt: 1_000 });
     rows.set(`user:${ownerEmail}`, { ...credentials(), connectedAt: 2_000 });
-    readRoleMock.mockRejectedValue(new Error("db query timed out"));
+    readUserSettingMock.mockRejectedValue(new Error("db query timed out"));
     await expect(
       getBuilderOAuthSession(ownerEmail, DEFAULT_ORG),
     ).rejects.toThrow("db query timed out");
-
-    // A database without the org tables simply has no managers.
-    readRoleMock.mockRejectedValue(
-      Object.assign(new Error('relation "org_members" does not exist'), {
-        code: "42P01",
-      }),
-    );
-    await expect(
-      getBuilderOAuthSession(ownerEmail, DEFAULT_ORG),
-    ).resolves.toMatchObject({ scope: "user" });
   });
 
   it("reports a stored grant that no longer reads as Builder custody as needing reconnect", async () => {

@@ -168,7 +168,7 @@ Die eigenen Zeilen einer App folgen derselben Regel: Jedes Steuerelement in `gen
 | Authentifizierung, Apps, Infrastruktur, Auditprotokoll                                              | Ausgeblendet                   | Ja                                                          | Ja                    |
 | Gemeinsames A2A-Geheimnis, Organisation löschen                                                     | Nein                           | Nein                                                        | Ja                    |
 
-Inhaber und Admins nutzen zuerst die Anbieterschlüssel und die Builder.io-Verbindung der Organisation; ihre eigenen dienen als Rückfall. Mitglieder nutzen zuerst ihre eigenen. Beim Speichern eines Schlüssels speichern Inhaber und Admins ihn standardmäßig für die Organisation und können **Persönlich** wählen; Mitglieder speichern persönlich.
+Alle nutzen zuerst ihre eigenen Anbieterschlüssel und ihre eigene Builder.io-Verbindung, außer sie haben für diesen Schlüssel den der Organisation gewählt (`set-credential-choice`); dann dienen ihre eigenen als Rückfall. Beim Speichern eines Schlüssels speichern Inhaber und Admins ihn standardmäßig für die Organisation und können **Persönlich** wählen; Mitglieder speichern persönlich.
 
 ### Builder.io von einem eigenen Bildschirm aus verbinden {#builder-connect-flow}
 

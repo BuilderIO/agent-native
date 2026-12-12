@@ -53,6 +53,7 @@ export interface FrameworkToolsOption {
   workspaceApps?: boolean;
   /** `chat-history`, `manage-agent-engine`, `manage-agent-loop-settings`,
    *  `preview-secret-removal`, `list-api-keys`, `delete-api-key`,
+   *  `set-credential-choice`,
    *  `check-provider-key`,
    *  `manage-provider-key-policy`, `manage-builder-connection`,
    *  `get-provider-models`, `manage-provider-models`,
@@ -240,6 +241,7 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "preview-secret-removal": "chat",
   "list-api-keys": "chat",
   "delete-api-key": "chat",
+  "set-credential-choice": "chat",
   "check-provider-key": "chat",
   "manage-provider-key-policy": "chat",
   "manage-builder-connection": "chat",
