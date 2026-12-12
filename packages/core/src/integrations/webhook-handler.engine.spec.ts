@@ -3567,6 +3567,135 @@ describe("integration webhook handler engine resolution", () => {
     expect(sendResponse.mock.calls[0][0].text).not.toContain("deck-guessed");
   });
 
+  for (const { principalType, remedy } of [
+    {
+      principalType: "service" as const,
+      remedy: "A workspace admin can reconnect it in Dispatch",
+    },
+    {
+      principalType: "user" as const,
+      remedy: "Open the thread in Dispatch to reconnect it",
+    },
+  ]) {
+    it(`says what isn't connected when a ${principalType} run stops for a connection`, async () => {
+      const sendResponse = vi.fn(async () => ({
+        status: "delivered" as const,
+      }));
+      runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
+        send({ type: "text", text: "Let me look that up on GitHub." });
+        send({
+          type: "tool_start",
+          tool: "provider-api-request",
+          input: { provider: "github", path: "/search/code" },
+        });
+        send({
+          type: "tool_done",
+          tool: "provider-api-request",
+          isError: true,
+          result:
+            "GitHub token requires an available workspace connection. Ask a workspace admin to connect it.",
+        });
+        send({
+          type: "connection_required",
+          requestId: "connection-request-1",
+          provider: "github",
+          reason: "reauthorize",
+          detail:
+            "GitHub token requires an available workspace connection. Ask a workspace admin to connect it.",
+          source: {
+            id: "github",
+            kind: "workspace_connection",
+            label: "GitHub",
+          },
+        });
+      });
+
+      await processIntegrationTask(
+        pendingTask({ id: `task-connection-${principalType}` }),
+        {
+          adapter: createAdapter(sendResponse),
+          systemPrompt: "system",
+          actions: {},
+          model: "claude-sonnet-4-6",
+          apiKey: "",
+          ownerEmail: "dispatch+qa@integration.local",
+          principalType,
+        },
+      );
+
+      expect(sendResponse).toHaveBeenCalledTimes(1);
+      const deliveredText = sendResponse.mock.calls[0][0].text;
+      expect(deliveredText).toContain(
+        "GitHub connection needs to be reconnected",
+      );
+      expect(deliveredText).toContain(remedy);
+      expect(deliveredText).not.toContain("finished without a visible answer");
+      expect(deliveredText).not.toContain("Let me look that up");
+      expect(deliveredText).not.toContain("token requires");
+    });
+  }
+
+  it("keeps a verified write's receipt above a connection stop", async () => {
+    const previousAppUrl = process.env.APP_URL;
+    process.env.APP_URL = "https://content.agent.test";
+    const sendResponse = vi.fn(async () => ({ status: "delivered" as const }));
+    runAgentLoopMock.mockImplementationOnce(async ({ send }) => {
+      send({
+        type: "tool_start",
+        tool: "set-document-property",
+        input: {
+          documentId: "request_789",
+          propertyId: "status",
+          value: "Done",
+        },
+      });
+      send({
+        type: "tool_done",
+        tool: "set-document-property",
+        completedSideEffect: true,
+        result: JSON.stringify({
+          documentId: "request_789",
+          properties: [{ propertyId: "status", value: "Done" }],
+        }),
+      });
+      send({
+        type: "connection_required",
+        requestId: "connection-request-2",
+        provider: "gong",
+        reason: "connect",
+        source: { id: "gong", kind: "workspace_connection", label: "Gong" },
+      });
+    });
+
+    try {
+      await processIntegrationTask(
+        pendingTask({ id: "task-connection-after-write" }),
+        {
+          adapter: createAdapter(sendResponse),
+          systemPrompt: "system",
+          actions: {},
+          model: "claude-sonnet-4-6",
+          apiKey: "",
+          ownerEmail: "dispatch+qa@integration.local",
+          principalType: "service",
+        },
+      );
+    } finally {
+      if (previousAppUrl === undefined) delete process.env.APP_URL;
+      else process.env.APP_URL = previousAppUrl;
+    }
+
+    const deliveredText = sendResponse.mock.calls[0][0].text;
+    expect(deliveredText).toContain("A verified change was saved");
+    expect(deliveredText).toContain("ID: request_789");
+    expect(deliveredText).toContain(
+      "it needs Gong, which isn't connected for the shared workspace account I use here.",
+    );
+    expect(deliveredText.indexOf("request_789")).toBeLessThan(
+      deliveredText.indexOf("it needs Gong"),
+    );
+  });
+
   it("does not append an artifact link from a failed or incomplete write", async () => {
     const previousAppUrl = process.env.APP_URL;
     process.env.APP_URL = "https://content.agent.test";
