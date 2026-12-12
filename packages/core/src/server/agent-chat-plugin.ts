@@ -11323,23 +11323,6 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               return null;
             });
             const triggerAvailability = scheduledTriggerAvailability();
-            if (unclaimedBackgroundRuns === null) {
-              setResponseStatus(event, 500);
-              return {
-                ok: false,
-                staleRunsReaped,
-                expiredAgentHarnessFollowUps,
-                expiredAgentHarnessApprovals,
-                staleAgentTeamRuns,
-                queuedSubmissionDrain,
-                chatHealth,
-                automationFailureAlerts,
-                unclaimedBackgroundRuns,
-                appSweepHandlers,
-                jobsSkipped: true,
-                jobsSkippedReason: "unclaimed-background-sweep-failed",
-              };
-            }
             const incompleteSteps = [
               staleRunReapIncomplete && "staleRunsReaped",
               agentHarnessFollowUpRecoveryIncomplete &&
@@ -11353,6 +11336,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 "queuedSubmissionDrain",
               (staleAgentTeamRuns === null || staleAgentTeamRuns.failed > 0) &&
                 "staleAgentTeamRuns",
+              unclaimedBackgroundRuns === null && "unclaimedBackgroundRuns",
             ].filter((step): step is string => typeof step === "string");
             if (incompleteSteps.length > 0) {
               console.error("[recurring-jobs] Sweep incomplete:", {
@@ -11365,6 +11349,24 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 appSweepHandlers,
               });
+            }
+            if (unclaimedBackgroundRuns === null) {
+              setResponseStatus(event, 500);
+              return {
+                ok: false,
+                staleRunsReaped,
+                expiredAgentHarnessFollowUps,
+                expiredAgentHarnessApprovals,
+                staleAgentTeamRuns,
+                queuedSubmissionDrain,
+                chatHealth,
+                automationFailureAlerts,
+                unclaimedBackgroundRuns,
+                appSweepHandlers,
+                incompleteSteps,
+                jobsSkipped: true,
+                jobsSkippedReason: "unclaimed-background-sweep-failed",
+              };
             }
             if (!triggerAvailability.available) {
               if (incompleteSteps.length > 0) {
@@ -11446,6 +11448,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 automationFailureAlerts,
                 unclaimedBackgroundRuns,
                 appSweepHandlers,
+                incompleteSteps: [...incompleteSteps, "processRecurringJobs"],
               };
             }
           }),
