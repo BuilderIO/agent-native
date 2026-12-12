@@ -106,6 +106,8 @@ describe("source mode helpers", () => {
     }
     expect(titleFromRoutePath("/design/:id")).toBe("Design Id");
     expect(titleFromRoutePath("/*")).toBe("Wildcard");
+    expect(titleFromRoutePath("/über-uns")).toBe("Über Uns");
+    expect(titleFromRoutePath("/e\u0301lan")).toBe("E\u0301lan");
   });
 
   it("parses data-loc provenance from the right so Windows paths survive", () => {
