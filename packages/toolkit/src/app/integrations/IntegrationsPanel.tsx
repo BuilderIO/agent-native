@@ -559,6 +559,19 @@ function IntegrationDetail({
   );
 }
 
+export function shouldStartMcpOAuthReconnect(
+  server: McpServer,
+  reconnectError?: string | null,
+): boolean {
+  const statusError =
+    server.status.state === "unknown" ? null : server.status.error;
+  return (
+    server.authMode === "oauth" &&
+    (/^HTTP 401:/i.test(statusError ?? "") ||
+      /^HTTP 401:/i.test(reconnectError ?? ""))
+  );
+}
+
 export function startMcpOAuthReconnect(server: McpServer): void {
   const returnUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   const params = new URLSearchParams({
@@ -1051,7 +1064,12 @@ export function McpIntegrationsSection({
             reconnectError={reconnectError}
             onRemove={(server) => void removeServer(server)}
             onReconnect={(server) =>
-              server.authMode === "oauth"
+              shouldStartMcpOAuthReconnect(
+                server,
+                reconnectError?.key === `${server.scope}:${server.id}`
+                  ? reconnectError.message
+                  : null,
+              )
                 ? startMcpOAuthReconnect(server)
                 : void reconnect(server)
             }
@@ -1532,7 +1550,13 @@ export function IntegrationsPanel() {
                       reconnectError={mcp.reconnectError}
                       onRemove={(server) => void mcp.removeServer(server)}
                       onReconnect={(server) =>
-                        server.authMode === "oauth"
+                        shouldStartMcpOAuthReconnect(
+                          server,
+                          mcp.reconnectError?.key ===
+                            `${server.scope}:${server.id}`
+                            ? mcp.reconnectError.message
+                            : null,
+                        )
                           ? startMcpOAuthReconnect(server)
                           : void mcp.reconnect(server)
                       }

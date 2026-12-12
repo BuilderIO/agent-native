@@ -614,6 +614,31 @@ describe("IntegrationDetailPage", () => {
     expect(labels).toContain("Remove");
   });
 
+  it("uses generic reconnect for OAuth detail rows with non-401 errors", async () => {
+    const reconnect = vi.fn().mockResolvedValue(undefined);
+    mcpMocks.useReconnectMcpServer.mockReturnValue({ mutateAsync: reconnect });
+    servers([
+      {
+        id: "custom-1",
+        scope: "user",
+        name: "Internal Docs",
+        url: "https://mcp.example.com/mcp",
+        authMode: "oauth",
+        createdAt: 1,
+        mergedId: "user:custom-1",
+        status: { state: "error", error: "HTTP 403: Forbidden" },
+      },
+    ]);
+    await render("internal-docs");
+
+    const reconnectButton = Array.from(
+      container.querySelectorAll("button"),
+    ).find((button) => button.textContent.trim() === "Reconnect");
+    await act(async () => reconnectButton?.click());
+
+    expect(reconnect).toHaveBeenCalledWith({ id: "custom-1", scope: "user" });
+  });
+
   it("marks a beta integration", async () => {
     await render("grafana");
     expect(rowText("status")).toContain("Beta");
