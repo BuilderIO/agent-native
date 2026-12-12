@@ -1513,6 +1513,27 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
+    {
+      version: 115,
+      name: "clips-stitch-jobs",
+      // Mirrors `stitchJobs` in server/db/schema.ts.
+      sql: `CREATE TABLE IF NOT EXISTS clips_stitch_jobs (
+        recording_id TEXT PRIMARY KEY,
+        owner_email TEXT NOT NULL,
+        org_id TEXT,
+        source_ids_json TEXT NOT NULL,
+        storage_provider_id TEXT,
+        state TEXT NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        last_error TEXT,
+        created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+        updated_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)
+      );
+      CREATE INDEX IF NOT EXISTS clips_stitch_jobs_state_created_idx
+        ON clips_stitch_jobs (state, created_at);
+      CREATE INDEX IF NOT EXISTS clips_stitch_jobs_owner_state_idx
+        ON clips_stitch_jobs (owner_email, state)`,
+    },
   ]),
   { table: "clips_migrations" },
 );
