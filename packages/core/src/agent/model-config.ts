@@ -330,7 +330,6 @@ export const AGENT_MODEL_CONFIG = {
       "grok-code-fast",
       "qwen3-coder",
       "kimi-k2-5",
-      "deepseek-v4-pro",
       "deepseek-v4-1-flash",
       "deepseek-v3-1",
       "z-ai-glm-4-5",
