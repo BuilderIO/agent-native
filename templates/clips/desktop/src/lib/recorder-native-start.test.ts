@@ -32,6 +32,7 @@ vi.mock("./local-export", async (importOriginal) => {
 });
 
 import { requestRecordingContext } from "../lookback/context-api";
+import { PREPARING_AFTER_COUNTDOWN_DELAY_MS } from "./preparing-after-countdown";
 import {
   emitRecorderSession,
   forgetRewindClipOriginIfNoRequest,
@@ -1750,11 +1751,10 @@ describe("native recording startup", () => {
     await handle.cancel();
   });
 
-  it("permits retry after cancellation while the old begin invoke is still pending", async () => {
+  it("holds a retry until the abandoned start's take is stopped, so its stop cannot end the new recording", async () => {
     const begin = deferred<void>();
-    nativeCommands.set(
-      "native_fullscreen_recording_begin",
-      () => begin.promise,
+    nativeCommands.set("native_fullscreen_recording_begin", (args) =>
+      begin.promise.then(() => nativeStartInfo(args)),
     );
     const controller = new AbortController();
     const first = startRecording({ ...params, signal: controller.signal });
@@ -1765,15 +1765,404 @@ describe("native recording startup", () => {
     await failed;
     await flush();
     expect(mocks.emit).not.toHaveBeenCalledWith("clips:toolbar-enabled", true);
+
     nativeCommands.delete("native_fullscreen_recording_begin");
     const second = startRecording(params);
-    await vi.advanceTimersByTimeAsync(3_600);
-    const handle = await second;
-    expect(calls("native_fullscreen_recording_begin")).toHaveLength(2);
-    expect(mocks.emit).toHaveBeenCalledWith("clips:toolbar-enabled", true);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(calls("show_countdown")).toHaveLength(1);
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+
     begin.resolve();
     await flush();
+    await flush();
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      1,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await second;
+    expect(calls("show_countdown")).toHaveLength(2);
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(2);
+    const order = mocks.invoke.mock.calls
+      .map(([name]) => name as string)
+      .filter(
+        (name) =>
+          name === "native_fullscreen_recording_stop_and_upload" ||
+          name === "native_fullscreen_recording_begin",
+      );
+    expect(order).toEqual([
+      "native_fullscreen_recording_begin",
+      "native_fullscreen_recording_stop_and_upload",
+      "native_fullscreen_recording_begin",
+    ]);
+    expect(mocks.emit).toHaveBeenCalledWith("clips:toolbar-enabled", true);
     await handle.cancel();
+  });
+
+  it("leaves the new recording running when the abandoned take's stop reaches native capture after it began", async () => {
+    vi.resetModules();
+    const { startRecording } = await import("./recorder");
+    let activeTake: string | null = null;
+    const beganTakes: string[] = [];
+    const endedTakes: string[] = [];
+    const firstBegin = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_begin", async (args) => {
+      const { recordingId } = args as { recordingId: string };
+      if (beganTakes.length === 0) await firstBegin.promise;
+      beganTakes.push(recordingId);
+      activeTake = recordingId;
+      return nativeStartInfo(args);
+    });
+    const delayedStop = deferred<void>();
+    let stopsReceived = 0;
+    nativeCommands.set(
+      "native_fullscreen_recording_stop_and_upload",
+      async (args) => {
+        const { recordingId, expectedRecordingId } = args as {
+          recordingId: string;
+          expectedRecordingId?: string;
+        };
+        stopsReceived += 1;
+        if (stopsReceived === 1) await delayedStop.promise;
+        if (
+          expectedRecordingId !== undefined &&
+          expectedRecordingId !== activeTake
+        ) {
+          throw new Error(
+            `Native recording ownership changed before stop: ${expectedRecordingId}.`,
+          );
+        }
+        if (activeTake) endedTakes.push(activeTake);
+        activeTake = null;
+        return { recordingId, durationMs: 1_000 };
+      },
+    );
+    const controller = new AbortController();
+    const first = startRecording({ ...params, signal: controller.signal });
+    const failed = first.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    controller.abort();
+    expect(await failed).toMatchObject({ name: "AbortError" });
+
+    const second = startRecording(params);
+    firstBegin.resolve();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(stopsReceived).toBe(1);
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await second;
+    expect(beganTakes).toHaveLength(2);
+    const [abandonedTake, newTake] = beganTakes;
+    expect(activeTake).toBe(newTake);
+
+    delayedStop.resolve();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(
+      calls("native_fullscreen_recording_stop_and_upload")[0]?.[1],
+    ).toEqual(expect.objectContaining({ expectedRecordingId: abandonedTake }));
+    expect(endedTakes).toEqual([]);
+    expect(activeTake).toBe(newTake);
+
+    const stopping = handle.stop();
+    await vi.advanceTimersByTimeAsync(1_000);
+    await stopping;
+    expect(endedTakes).toEqual([newTake]);
+  });
+
+  it("names its Rewind take on every stop, so a late one cannot end the next take", async () => {
+    nativeCommands.set("rewind_clip_status", async () => ({
+      compatibility: "compatible",
+      active: false,
+    }));
+    const startupIds = () =>
+      calls("rewind_clip_prepare").map(
+        ([, args]) => (args as { startupId: string }).startupId,
+      );
+    nativeCommands.set("rewind_clip_stop_and_upload", async (args) => ({
+      recordingId: (args as { recordingId: string }).recordingId,
+      durationMs: 1_000,
+    }));
+    nativeCommands.set("rewind_clip_stop_and_save", async (args) => ({
+      recordingId: (args as { folderName: string }).folderName,
+      folderPath: "/recordings/test",
+      file: {
+        role: "desktop",
+        path: "/recordings/test/desktop.mp4",
+        fileName: "desktop.mp4",
+        mimeType: "video/mp4",
+        bytes: 4,
+        durationMs: 1_000,
+      },
+    }));
+
+    const hosted = startRecording({ ...params, source: "full-screen" });
+    await vi.advanceTimersByTimeAsync(3_600);
+    const hostedStop = (await hosted).stop();
+    await vi.advanceTimersByTimeAsync(20_000);
+    await hostedStop;
+    const local = startRecording({
+      ...params,
+      source: "full-screen",
+      localRecordingMode: "composed",
+    });
+    await vi.advanceTimersByTimeAsync(3_600);
+    const localStop = (await local).stop();
+    await vi.advanceTimersByTimeAsync(20_000);
+    await localStop;
+
+    const [hostedStartup, localStartup] = startupIds();
+    expect(hostedStartup).toEqual(expect.any(String));
+    expect(localStartup).toEqual(expect.any(String));
+    expect(localStartup).not.toBe(hostedStartup);
+    expect(calls("rewind_clip_stop_and_upload")).toEqual([
+      [
+        "rewind_clip_stop_and_upload",
+        expect.objectContaining({ expectedStartupId: hostedStartup }),
+      ],
+    ]);
+    expect(calls("rewind_clip_stop_and_save")).toEqual([
+      [
+        "rewind_clip_stop_and_save",
+        expect.objectContaining({ expectedStartupId: localStartup }),
+      ],
+    ]);
+  });
+
+  it("blocks a retry with a visible error while an abandoned take is still not stopped, and saves that take", async () => {
+    const begin = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_begin", (args) =>
+      begin.promise.then(() => nativeStartInfo(args)),
+    );
+    const controller = new AbortController();
+    const first = startRecording({ ...params, signal: controller.signal });
+    const failed = first.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    controller.abort();
+    expect(await failed).toMatchObject({ name: "AbortError" });
+    nativeCommands.delete("native_fullscreen_recording_begin");
+
+    const chrome = deferred<void>();
+    nativeCommands.set("hide_recording_chrome", () => chrome.promise);
+    const second = startRecording(params);
+    const blocked = second.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    begin.resolve();
+    await flush();
+    await vi.advanceTimersByTimeAsync(90_000);
+    expect(await blocked).toMatchObject({
+      name: "PreviousRecordingStillStoppingError",
+    });
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+    expect(calls("show_countdown")).toHaveLength(1);
+
+    nativeCommands.delete("hide_recording_chrome");
+    chrome.resolve();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      1,
+    );
+
+    const third = startRecording(params);
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await third;
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(2);
+    await handle.cancel();
+  });
+
+  it("retries an abandoned take's stop that failed before it was sent, and starts once it is sent", async () => {
+    vi.resetModules();
+    const { startRecording } = await import("./recorder");
+    const begin = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_begin", (args) =>
+      begin.promise.then(() => nativeStartInfo(args)),
+    );
+    const controller = new AbortController();
+    const first = startRecording({ ...params, signal: controller.signal });
+    const failed = first.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    controller.abort();
+    expect(await failed).toMatchObject({ name: "AbortError" });
+    nativeCommands.delete("native_fullscreen_recording_begin");
+
+    const listen = mocks.listen.getMockImplementation();
+    if (!listen) throw new Error("listen mock has no implementation");
+    mocks.listen.mockImplementation(async (name, callback) => {
+      if (name === "clips:native-recording-finalized") {
+        throw new Error("listener registration failed");
+      }
+      return listen(name, callback);
+    });
+    begin.resolve();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      0,
+    );
+
+    await expect(startRecording(params)).rejects.toMatchObject({
+      name: "PreviousRecordingStillStoppingError",
+    });
+    expect(calls("show_countdown")).toHaveLength(1);
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      0,
+    );
+
+    mocks.listen.mockImplementation(listen);
+    const third = startRecording(params);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      1,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await third;
+    expect(calls("show_countdown")).toHaveLength(2);
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(2);
+    await handle.cancel();
+  });
+
+  it("keeps the live-session timer running after a stop that failed before dispatch, so the retry works", async () => {
+    nativeCommands.set(
+      "native_fullscreen_recording_stop_and_upload",
+      async (args) => ({
+        recordingId: (args as { recordingId: string }).recordingId,
+        durationMs: 1_000,
+      }),
+    );
+    const pending = startRecording(params);
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await pending;
+    const listen = mocks.listen.getMockImplementation();
+    if (!listen) throw new Error("listen mock has no implementation");
+    mocks.listen.mockImplementation(async (name, callback) => {
+      if (name === "clips:native-recording-finalized") {
+        throw new Error("listener registration failed");
+      }
+      return listen(name, callback);
+    });
+    const stateEmits = () =>
+      mocks.emit.mock.calls.filter(([name]) => name === "clips:recorder-state")
+        .length;
+
+    await expect(handle.stop()).rejects.toThrow("listener registration failed");
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      0,
+    );
+    const before = stateEmits();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(stateEmits()).toBeGreaterThan(before);
+
+    mocks.listen.mockImplementation(listen);
+    void handle.stop();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      1,
+    );
+    const afterStop = stateEmits();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(stateEmits()).toBe(afterStop);
+  });
+
+  it("retries an abandoned Rewind take's stop that failed before it was sent", async () => {
+    vi.resetModules();
+    const { startRecording } = await import("./recorder");
+    nativeCommands.set("rewind_clip_status", async () => ({
+      compatibility: "compatible",
+      active: false,
+    }));
+    const rewindStart = deferred<void>();
+    nativeCommands.set("rewind_clip_start", () => rewindStart.promise);
+    const controller = new AbortController();
+    const first = startRecording({
+      ...params,
+      source: "full-screen",
+      signal: controller.signal,
+    });
+    const failed = first.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    controller.abort();
+    expect(await failed).toMatchObject({ name: "AbortError" });
+
+    const invoke = mocks.invoke.getMockImplementation();
+    if (!invoke) throw new Error("invoke mock has no implementation");
+    mocks.invoke.mockImplementation((name, args) => {
+      if (name === "rewind_clip_stop_and_upload") {
+        throw new Error("IPC unavailable");
+      }
+      return invoke(name, args);
+    });
+    rewindStart.resolve();
+    await vi.advanceTimersByTimeAsync(1_000);
+    await expect(
+      startRecording({ ...params, source: "full-screen" }),
+    ).rejects.toMatchObject({ name: "PreviousRecordingStillStoppingError" });
+    expect(calls("rewind_clip_start")).toHaveLength(1);
+
+    mocks.invoke.mockImplementation(invoke);
+    nativeCommands.delete("rewind_clip_start");
+    const next = startRecording({ ...params, source: "full-screen" });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(calls("rewind_clip_stop_and_upload")).toHaveLength(3);
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await next;
+    expect(calls("rewind_clip_start")).toHaveLength(2);
+    await handle.cancel();
+  });
+
+  it("retries an ordinary stop that failed before it was sent at the next start, saves the take, then starts", async () => {
+    vi.resetModules();
+    const { startRecording } = await import("./recorder");
+    const handle = await (async () => {
+      const pending = startRecording(params);
+      await vi.advanceTimersByTimeAsync(3_600);
+      return pending;
+    })();
+
+    const listen = mocks.listen.getMockImplementation();
+    if (!listen) throw new Error("listen mock has no implementation");
+    mocks.listen.mockImplementation(async (name, callback) => {
+      if (name === "clips:native-recording-finalized") {
+        throw new Error("listener registration failed");
+      }
+      return listen(name, callback);
+    });
+    await expect(handle.stop()).rejects.toThrow("listener registration failed");
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      0,
+    );
+
+    mocks.listen.mockImplementation(listen);
+    const next = startRecording(params);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      1,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    const nextHandle = await next;
+    const order = mocks.invoke.mock.calls
+      .map(([name]) => name as string)
+      .filter(
+        (name) =>
+          name === "native_fullscreen_recording_stop_and_upload" ||
+          name === "native_fullscreen_recording_begin",
+      );
+    expect(order).toEqual([
+      "native_fullscreen_recording_begin",
+      "native_fullscreen_recording_stop_and_upload",
+      "native_fullscreen_recording_begin",
+    ]);
+    await nextHandle.cancel();
   });
 
   it("keeps microphone-off local capture native and skips transcription", async () => {
@@ -1828,6 +2217,356 @@ describe("native recording startup", () => {
       cancellationCount,
     );
     await handle.cancel();
+  });
+});
+
+describe("Preparing after the countdown", () => {
+  function commandOrder(...names: string[]) {
+    return mocks.invoke.mock.calls
+      .map(([name]) => name as string)
+      .filter((name) => names.includes(name));
+  }
+
+  it("shows nothing when capture goes live right after the countdown", async () => {
+    const pending = startRecording(params);
+    await vi.advanceTimersByTimeAsync(3_600);
+    const handle = await pending;
+    await vi.advanceTimersByTimeAsync(PREPARING_AFTER_COUNTDOWN_DELAY_MS * 2);
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+    expect(calls("show_preparing")).toHaveLength(0);
+    expect(calls("hide_preparing")).toHaveLength(0);
+    await handle.cancel();
+  });
+
+  it("keeps Preparing up through a slow warm-up after the server recording exists", async () => {
+    const warm = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_warm", () => warm.promise);
+    const pending = startRecording(params);
+    await vi.advanceTimersByTimeAsync(3_600);
+    expect(createdRecordingId()).toBeTruthy();
+    expect(calls("native_fullscreen_recording_warm")).toHaveLength(1);
+
+    await vi.advanceTimersByTimeAsync(PREPARING_AFTER_COUNTDOWN_DELAY_MS);
+    expect(calls("show_preparing")).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(8_000);
+    expect(calls("hide_preparing")).toHaveLength(0);
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(0);
+
+    warm.resolve();
+    const handle = await pending;
+    expect(
+      commandOrder(
+        "show_preparing",
+        "native_fullscreen_recording_begin",
+        "hide_preparing",
+      ),
+    ).toEqual([
+      "show_preparing",
+      "native_fullscreen_recording_begin",
+      "hide_preparing",
+    ]);
+    await handle.cancel();
+  });
+
+  it("keeps Preparing up until a slow native begin returns", async () => {
+    const begin = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_begin", (args) =>
+      begin.promise.then(() => nativeStartInfo(args)),
+    );
+    const pending = startRecording(params);
+    await vi.advanceTimersByTimeAsync(
+      3_600 + PREPARING_AFTER_COUNTDOWN_DELAY_MS,
+    );
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+    expect(calls("show_preparing")).toHaveLength(1);
+    expect(calls("hide_preparing")).toHaveLength(0);
+
+    begin.resolve();
+    const handle = await pending;
+    expect(calls("hide_preparing")).toHaveLength(1);
+    await handle.cancel();
+  });
+
+  it("covers a local-only take's warm-up too", async () => {
+    const warm = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_warm", () => warm.promise);
+    const pending = startRecording({
+      ...params,
+      localRecordingMode: "composed",
+    });
+    await vi.advanceTimersByTimeAsync(
+      3_600 + PREPARING_AFTER_COUNTDOWN_DELAY_MS,
+    );
+    expect(calls("show_preparing")).toHaveLength(1);
+    warm.resolve();
+    const handle = await pending;
+    expect(calls("hide_preparing")).toHaveLength(1);
+    await handle.cancel();
+  });
+
+  it("hides Preparing when startup is cancelled before native begin", async () => {
+    const warm = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_warm", () => warm.promise);
+    const controller = new AbortController();
+    const pending = startRecording({ ...params, signal: controller.signal });
+    const failed = pending.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(
+      3_600 + PREPARING_AFTER_COUNTDOWN_DELAY_MS,
+    );
+    expect(calls("show_preparing")).toHaveLength(1);
+
+    warm.resolve();
+    controller.abort();
+    expect(await failed).toMatchObject({
+      name: "AbortError",
+    });
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(0);
+    expect(calls("hide_preparing")).toHaveLength(1);
+    expect(mocks.emit).not.toHaveBeenCalledWith("clips:toolbar-enabled", true);
+  });
+
+  it("keeps the take when Stop lands right after native begin while Preparing is still closing", async () => {
+    const warm = deferred<void>();
+    const hide = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_warm", () => warm.promise);
+    nativeCommands.set("hide_preparing", () => hide.promise);
+    const controller = new AbortController();
+    const onCaptureStartRequested = vi.fn();
+    const pending = startRecording({
+      ...params,
+      lookbackEnabled: true,
+      signal: controller.signal,
+      onCaptureStartRequested,
+    });
+    const settled = pending.then(
+      () => "started",
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(
+      3_600 + PREPARING_AFTER_COUNTDOWN_DELAY_MS,
+    );
+    expect(calls("show_preparing")).toHaveLength(1);
+
+    warm.resolve();
+    await flush();
+    const id = createdRecordingId();
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+    expect(calls("hide_preparing")).toHaveLength(1);
+    expect(onCaptureStartRequested).toHaveBeenCalledWith(id, id);
+
+    controller.abort();
+    await settled;
+    hide.resolve();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(getRewindClipOrigin(id)).not.toBeNull();
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, init]) =>
+          String(url).includes(`/api/uploads/${id}/abort`) &&
+          String(init?.body ?? "").includes("user_cancelled"),
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps a live native take when Stop lands during the post-begin timeline reset", async () => {
+    const reset = deferred<void>();
+    const transcript = capture();
+    transcript.resetTimeline = vi.fn(() => reset.promise);
+    mocks.transcribe.mockResolvedValueOnce(transcript);
+    nativeCommands.set(
+      "native_fullscreen_recording_stop_and_upload",
+      async (args) => ({
+        recordingId: (args as { recordingId: string }).recordingId,
+        durationMs: 1_000,
+      }),
+    );
+    const controller = new AbortController();
+    const onCaptureStartRequested = vi.fn();
+    const pending = startRecording({
+      ...params,
+      lookbackEnabled: true,
+      signal: controller.signal,
+      onCaptureStartRequested,
+    });
+    const settled = pending.then(
+      () => "started",
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    const id = createdRecordingId();
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+    expect(onCaptureStartRequested).toHaveBeenCalledWith(id, id);
+    expect(transcript.resetTimeline).toHaveBeenCalledOnce();
+
+    controller.abort();
+    reset.resolve();
+    await settled;
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(calls("native_fullscreen_recording_cancel")).toHaveLength(0);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      1,
+    );
+    expect(getRewindClipOrigin(id)).not.toBeNull();
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes(`/api/uploads/${id}/abort`),
+      ),
+    ).toBe(false);
+  });
+
+  it("hides Rewind Preparing once capture is live, without waiting for a slow timeline reset", async () => {
+    nativeCommands.set("rewind_clip_status", async () => ({
+      compatibility: "compatible",
+      active: false,
+    }));
+    const rewindStart = deferred<void>();
+    nativeCommands.set("rewind_clip_start", () => rewindStart.promise);
+    const reset = deferred<void>();
+    const transcript = capture();
+    transcript.resetTimeline = vi.fn(() => reset.promise);
+    mocks.transcribe.mockResolvedValue(transcript);
+    const onCaptureStartRequested = vi.fn();
+    const pending = startRecording({
+      ...params,
+      source: "full-screen",
+      onCaptureStartRequested,
+    });
+    await vi.advanceTimersByTimeAsync(
+      3_600 + PREPARING_AFTER_COUNTDOWN_DELAY_MS,
+    );
+    expect(calls("rewind_clip_start")).toHaveLength(1);
+    expect(calls("show_preparing")).toHaveLength(1);
+
+    rewindStart.resolve();
+    await flush();
+    expect(onCaptureStartRequested).toHaveBeenCalled();
+    expect(transcript.resetTimeline).toHaveBeenCalledOnce();
+    expect(calls("hide_preparing")).toHaveLength(1);
+
+    reset.resolve();
+    const handle = await pending;
+    expect(calls("hide_preparing")).toHaveLength(1);
+    await handle.cancel();
+  });
+
+  it("keeps the take when Stop lands while native begin is still being acknowledged", async () => {
+    const begin = deferred<void>();
+    nativeCommands.set("native_fullscreen_recording_begin", (args) =>
+      begin.promise.then(() => nativeStartInfo(args)),
+    );
+    nativeCommands.set(
+      "native_fullscreen_recording_stop_and_upload",
+      async (args) => ({
+        recordingId: (args as { recordingId: string }).recordingId,
+        durationMs: 1_000,
+      }),
+    );
+    const controller = new AbortController();
+    const onCaptureStartFailed = vi.fn();
+    const onCaptureStartAttempted = vi.fn();
+    const pending = startRecording({
+      ...params,
+      lookbackEnabled: true,
+      signal: controller.signal,
+      onCaptureStartFailed,
+      onCaptureStartAttempted,
+    });
+    const failed = pending.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    const id = createdRecordingId();
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(1);
+    expect(onCaptureStartAttempted).toHaveBeenCalledWith(id);
+
+    controller.abort();
+    expect(await failed).toMatchObject({
+      name: "AbortError",
+    });
+    expect(calls("native_fullscreen_recording_cancel")).toHaveLength(0);
+
+    begin.resolve();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(calls("native_fullscreen_recording_cancel")).toHaveLength(0);
+    expect(calls("native_fullscreen_recording_stop_and_upload")).toHaveLength(
+      1,
+    );
+    expect(onCaptureStartFailed).not.toHaveBeenCalled();
+    expect(getRewindClipOrigin(id)).not.toBeNull();
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes(`/api/uploads/${id}/abort`),
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps the take when Stop lands while the Rewind start is still being acknowledged", async () => {
+    nativeCommands.set("rewind_clip_status", async () => ({
+      compatibility: "compatible",
+      active: false,
+    }));
+    const rewindStart = deferred<void>();
+    nativeCommands.set("rewind_clip_start", () => rewindStart.promise);
+    const controller = new AbortController();
+    const onCaptureStartFailed = vi.fn();
+    const onCaptureStartAttempted = vi.fn();
+    const pending = startRecording({
+      ...params,
+      source: "full-screen",
+      lookbackEnabled: true,
+      signal: controller.signal,
+      onCaptureStartFailed,
+      onCaptureStartAttempted,
+    });
+    const failed = pending.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(3_600);
+    const id = createdRecordingId();
+    expect(calls("rewind_clip_start")).toHaveLength(1);
+    expect(onCaptureStartAttempted).toHaveBeenCalledWith(id);
+
+    controller.abort();
+    expect(await failed).toMatchObject({
+      name: "AbortError",
+    });
+    expect(calls("rewind_clip_cancel")).toHaveLength(0);
+    expect(calls("native_fullscreen_recording_cancel")).toHaveLength(0);
+
+    rewindStart.resolve();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(calls("rewind_clip_cancel")).toHaveLength(0);
+    expect(calls("rewind_clip_stop_and_upload")).toHaveLength(1);
+    expect(onCaptureStartFailed).not.toHaveBeenCalled();
+    expect(getRewindClipOrigin(id)).not.toBeNull();
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes(`/api/uploads/${id}/abort`),
+      ),
+    ).toBe(false);
+  });
+
+  it("hides Preparing when the server create fails after it was shown", async () => {
+    const create = deferred<Response>();
+    fetchMock.mockReturnValueOnce(create.promise);
+    const pending = startRecording(params);
+    const failed = pending.then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await vi.advanceTimersByTimeAsync(
+      3_600 + PREPARING_AFTER_COUNTDOWN_DELAY_MS,
+    );
+    expect(calls("show_preparing")).toHaveLength(1);
+    create.resolve(new Response("unavailable", { status: 503 }));
+    expect(await failed).toBeTruthy();
+    expect(calls("native_fullscreen_recording_begin")).toHaveLength(0);
+    expect(calls("hide_preparing")).toHaveLength(1);
   });
 });
 

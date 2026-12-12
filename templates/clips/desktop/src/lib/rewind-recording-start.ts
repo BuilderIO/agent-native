@@ -1,9 +1,15 @@
+import {
+  type PreparingOverlay,
+  showPreparingAfterCountdown,
+} from "./preparing-after-countdown";
+
 export interface RewindRecordingStartPhases<TPrepared, TStarted> {
   prepare(): Promise<TPrepared>;
   countdown(): Promise<void>;
   cancelCountdown(): void;
   beforeActivate?(): Promise<void>;
-  activate(prepared: TPrepared): Promise<TStarted>;
+  activate(prepared: TPrepared, captureLive: () => void): Promise<TStarted>;
+  preparing?: PreparingOverlay;
 }
 
 export async function prepareRewindRecordingStart<TPrepared, TStarted>(
@@ -15,10 +21,14 @@ export async function prepareRewindRecordingStart<TPrepared, TStarted>(
     throw err;
   });
   const countdownPromise = phases.countdown();
+  const preparing = phases.preparing
+    ? showPreparingAfterCountdown(countdownPromise, phases.preparing)
+    : null;
   let prepared: TPrepared;
   try {
     [prepared] = await Promise.all([preparedPromise, countdownPromise]);
   } catch (err) {
+    await preparing?.done();
     phases.cancelCountdown();
     if (preparationFailed) {
       await Promise.allSettled([countdownPromise]);
@@ -27,7 +37,12 @@ export async function prepareRewindRecordingStart<TPrepared, TStarted>(
     }
     throw err;
   }
-  await phases.beforeActivate?.();
-  const started = await phases.activate(prepared);
-  return started;
+  try {
+    await phases.beforeActivate?.();
+    return await phases.activate(prepared, () => {
+      void preparing?.done();
+    });
+  } finally {
+    void preparing?.done();
+  }
 }

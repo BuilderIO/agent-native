@@ -279,6 +279,11 @@ import {
   requestRecordingShortcutStop,
 } from "./lib/recording-shortcut-stop";
 import { boundedCleanup } from "./lib/recording-start-guard";
+import {
+  captureIdentityOnStartAttempt,
+  RecordingStartStopState,
+  stopDuringStart,
+} from "./lib/recording-start-stop";
 import { REWIND_AGENT_PROMPT } from "./lib/rewind-agent-prompt";
 import { getRewindStartErrorKind } from "./lib/rewind-start-error";
 import { getRewindStatusPresentation } from "./lib/rewind-status";
@@ -1356,6 +1361,7 @@ export function App({
   const recorderRef = useRef<RecorderHandle | null>(recorder);
   recorderRef.current = recorder;
   const recordingStartAttemptRef = useRef<RecordingStartAttempt | null>(null);
+  const recordingStartStopRef = useRef<RecordingStartStopState | null>(null);
   const recordingStartAttemptIdRef = useRef<string | null>(null);
   const captureStartedDuringStartRef = useRef(false);
   const [recordingStartPending, setRecordingStartPending] = useState(false);
@@ -4472,8 +4478,8 @@ export function App({
     setRecordingStartPending(true);
     let handle: RecorderHandle | null = null;
     let stoppedDuringStart = false;
-    let stopRequestedDuringStart = false;
-    let captureStartRequestedDuringStart = false;
+    const startStop = new RecordingStartStopState();
+    recordingStartStopRef.current = options?.signal ? null : startStop;
     let unlistenStartupStop: (() => void) | null = null;
     let startError: unknown = null;
     let parkPopoverTimer: number | null = null;
@@ -4492,13 +4498,12 @@ export function App({
             )
           )
             return;
-          stopRequestedDuringStart = true;
-          if (!captureStartRequestedDuringStart) {
+          stopDuringStart(startStop, () => {
             attempt.cancel();
             emit("clips:countdown-cancel", {
               attemptId: startAttemptId,
             }).catch(() => {});
-          }
+          });
         },
       );
       await ensureRecorderStopListener();
@@ -4574,11 +4579,22 @@ export function App({
             options?.onCaptureIdentity?.(captureIdentity);
           },
           onRecordingIdChosen: options?.onRecordingIdChosen,
+          onCaptureStartAttempted: (recordingId) => {
+            sessionCaptureIdentityRef.current = captureIdentityOnStartAttempt(
+              sessionCaptureIdentityRef.current,
+              recordingId,
+            );
+            if (options?.signal) return;
+            startStop.markCaptureMayBeLive();
+            if (recordingStartAttemptRef.current === attempt) {
+              captureStartedDuringStartRef.current = true;
+            }
+          },
           onCaptureStartRequested: (recordingId, captureIdentity) => {
             console.log(
               `[recording-start-latency] click to capture request ${Math.round(performance.now() - recordingClickAt)}ms`,
             );
-            captureStartRequestedDuringStart = true;
+            startStop.markCaptureMayBeLive();
             if (recordingStartAttemptRef.current === attempt) {
               captureStartedDuringStartRef.current = true;
             }
@@ -4616,14 +4632,14 @@ export function App({
         }, 250);
       }
       const started = await recordingPromise;
-      if (attempt.signal.aborted && !captureStartRequestedDuringStart) {
+      const startedOutcome = startStop.outcomeForStarted(
+        attempt.signal.aborted,
+      );
+      if (startedOutcome === "cancel") {
         await boundedCleanup(started.cancel());
         attempt.ensureActive();
       }
-      if (
-        (stopRequestedDuringStart || attempt.signal.aborted) &&
-        captureStartRequestedDuringStart
-      ) {
+      if (startedOutcome === "finish-stop") {
         if (options?.signal) {
           await discardAgentTakeRef.current(started);
           attempt.ensureActive();
@@ -4678,6 +4694,7 @@ export function App({
       }
       if (recordingStartAttemptRef.current === attempt) {
         recordingStartAttemptRef.current = null;
+        recordingStartStopRef.current = null;
         recordingStartAttemptIdRef.current = null;
         captureStartedDuringStartRef.current = false;
         setRecordingStartPending(false);
@@ -4860,12 +4877,17 @@ export function App({
 
   recordShortcutHandlerRef.current = () => {
     if (recordingStartAttemptRef.current || restartInFlightRef.current) {
-      if (restartInFlightRef.current) restartCancelledRef.current = true;
-      recordingStartAttemptRef.current?.cancel();
-      const attemptId = recordingStartAttemptIdRef.current;
-      if (attemptId) {
-        emit("clips:countdown-cancel", { attemptId }).catch(() => {});
-      }
+      stopDuringStart(
+        recordingStartAttemptRef.current ? recordingStartStopRef.current : null,
+        () => {
+          if (restartInFlightRef.current) restartCancelledRef.current = true;
+          recordingStartAttemptRef.current?.cancel();
+          const attemptId = recordingStartAttemptIdRef.current;
+          if (attemptId) {
+            emit("clips:countdown-cancel", { attemptId }).catch(() => {});
+          }
+        },
+      );
       return;
     }
     if (recorder) {
