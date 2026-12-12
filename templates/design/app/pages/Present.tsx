@@ -145,8 +145,8 @@ export default function Present() {
     () => (design?.files ?? []).filter(isOverviewScreenFile),
     [design?.files],
   );
-  const activeFile = files[currentPage] ?? files[0];
-  const activeFileId = files.length > 0 ? activeFile.id : undefined;
+  const activeFile = files.at(currentPage) ?? files.at(0);
+  const activeFileId = activeFile?.id;
   const screenRead = useActionQuery<{ files: DesignFile[] }>(
     "get-design",
     id && activeFileId
@@ -197,7 +197,7 @@ export default function Present() {
           PRESENT_KEY_FORWARDER_SCRIPT + INTERACT_LINKS_BRIDGE_SCRIPT,
         ),
       ),
-      { designId: id },
+      { designId: id ?? null },
     );
   }, [id, activeContent]);
   const { syncFrame: syncNativeShaderApprovals, approvedDefinitionHashes } =
@@ -425,7 +425,7 @@ export default function Present() {
               );
             }}
             className="h-full w-full border-0"
-            title={`${design.title} — ${activeFile.filename}`}
+            title={`${design.title} — ${activeFile?.filename ?? ""}`}
           />
         ) : screenRead.isPending ? (
           loadingView
@@ -443,7 +443,7 @@ export default function Present() {
             canvasSelector=".present-review-canvas"
             resourceType="design"
             resourceId={id}
-            targetId={activeFile.id}
+            targetId={activeFile?.id ?? null}
             canPost={canPost}
             canResolve={canResolve}
             currentUserEmail={session?.email}

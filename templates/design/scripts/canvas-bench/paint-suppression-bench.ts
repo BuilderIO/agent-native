@@ -70,8 +70,12 @@ try {
     '<style>[data-screen-paint-suppressed="true"] { visibility: hidden }</style>',
   );
   await page.addScriptTag({ content: "globalThis.__name = (fn) => fn;" });
-  await page.addScriptTag({ content: baseline.outputFiles[0].text });
-  await page.addScriptTag({ content: optimized.outputFiles[0].text });
+  const baselineScript = baseline.outputFiles.at(0)?.text;
+  const optimizedScript = optimized.outputFiles.at(0)?.text;
+  if (!baselineScript || !optimizedScript)
+    throw new Error("paint-suppression bench bundles were not emitted");
+  await page.addScriptTag({ content: baselineScript });
+  await page.addScriptTag({ content: optimizedScript });
 
   // Time synchronous JS + DOM bookkeeping. The production benchmark owns
   // layout/raster and frame pacing measurements.
@@ -99,7 +103,7 @@ try {
             y: Math.floor(index / 20) * 1000,
             width: 1280,
             height: 900,
-            rotation: index % 23 === 0 ? 15 : undefined,
+            ...(index % 23 === 0 ? { rotation: 15 } : {}),
           },
         }),
       );
@@ -168,7 +172,8 @@ try {
         ] of baselineBoard.frames.entries()) {
           if (
             element.dataset.screenPaintSuppressed !==
-            optimizedBoard.frames[index].element.dataset.screenPaintSuppressed
+            optimizedBoard.frames.at(index)?.element.dataset
+              .screenPaintSuppressed
           ) {
             throw new Error(
               `Mismatched paint suppression at pose ${poseIndex}, screen ${screenId}`,
