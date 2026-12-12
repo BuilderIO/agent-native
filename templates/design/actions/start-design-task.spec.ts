@@ -19,12 +19,17 @@ describe("design planning", () => {
     expect(designHarnessContext()).toBe("");
     const prompt = designHarnessContext({ experiment: true });
     expect(prompt).toHaveLength(1692);
+    expect(prompt).toContain("the first gesture and its consequence");
     const plan = await start.run({
       ...board,
       experiment: true,
       styleId: "signal-board",
     });
     expect(plan.guides.map((g) => g.id)).toEqual(["table", "expressive"]);
+    expect(plan.next).toContain("two distinct states");
+    const normal = await start.run({ ...board, styleId: "signal-board" });
+    expect(normal.next).toContain("Apply the resolved composition");
+    expect(normal.next).not.toContain("two distinct states");
     expect(plan.style?.tokens["--font-data"]).toBeTruthy();
     expect(plan.styles).toBeUndefined();
     expect(start.outputSchema?.parse(plan)).toEqual(plan);

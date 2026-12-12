@@ -67,9 +67,11 @@ export default defineAction({
         ? getStyle(input.styleId, {})
         : chooseDesignStyle(input.visualIntent, input.guides)
       : undefined;
-    const styleStep = style
-      ? "Apply the resolved composition and :root tokens across related screens wherever the brief leaves choices open. Preserve requested colors, typography, existing branding and functional constraints. "
-      : "Keep existing visual decisions. ";
+    const styleStep = !style
+      ? "Keep existing visual decisions. "
+      : experiment
+        ? "Treat the style as a starting point. Protect the invention in the direction. If the preset suggests a familiar layout, replace that layout. Prove the main idea works in two distinct states. "
+        : "Apply the resolved composition and :root tokens across related screens wherever the brief leaves choices open. Preserve requested colors, typography, existing branding and functional constraints. ";
     return {
       task,
       direction,
