@@ -2308,12 +2308,7 @@ export default {
     scheduleFailed: "スケジュールを保存できませんでした。",
     saving: "保存中…",
     saveSchedule: "スケジュールを保存",
-    dbtRepository: "dbt リポジトリ",
-    repository: "リポジトリ",
-    repositoryReadFailed: "リポジトリを読み込めませんでした。",
     notSet: "未設定",
-    saveRepository: "リポジトリを保存",
-    repositoryFailed: "リポジトリを保存できませんでした。",
     runRunning: "実行中",
     runSucceeded: "成功",
     runFailed: "失敗",
@@ -2325,6 +2320,15 @@ export default {
     noRuns: "インデックスの作成はまだ実行されていません。",
     dictionary: "辞書",
     dbtStatus: "状態",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "エンドポイント",
+    dbtMcpAvailable: "エージェントで利用可能",
+    dbtMcpUnavailable: "利用不可",
+    dbtMcpNeedsConnection: "正常に動作する Semantic Layer 接続が必要です。",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer の URL が dbt Cloud のアカウントホストを示していません。",
+    dbtMcpSeveralConnections:
+      "Analytics に複数の dbt 接続が許可されているため、エージェントはどのアカウントの MCP を使うか判断できません。1 つだけ残してください。",
     dbtEnvironmentId: "環境 ID",
     dbtEnvironmentPlaceholder: "例: 123456",
     dbtSemanticLayerUrl: "Semantic Layer のベース URL",
@@ -2339,6 +2343,8 @@ export default {
     dbtSave: "接続を保存",
     dbtChecking: "確認中",
     dbtSaveFailed: "dbt 接続を保存できませんでした。",
+    dbtRestoreFailed:
+      "トークンは保存されず、dbt 接続は一時停止したままです。復元するにはもう一度保存してください。",
   },
   dataNotes: {
     since: "{{date}} から",

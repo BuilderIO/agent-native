@@ -2347,12 +2347,7 @@ export default {
     scheduleFailed: "La planification n’a pas pu être enregistrée.",
     saving: "Enregistrement…",
     saveSchedule: "Enregistrer la planification",
-    dbtRepository: "dépôt dbt",
-    repository: "Dépôt",
-    repositoryReadFailed: "Le dépôt n’a pas pu être chargé.",
     notSet: "Non défini",
-    saveRepository: "Enregistrer le dépôt",
-    repositoryFailed: "Le dépôt n’a pas pu être enregistré.",
     runRunning: "En cours",
     runSucceeded: "Réussie",
     runFailed: "Échec",
@@ -2364,6 +2359,16 @@ export default {
     noRuns: "Aucune création d’index n’a encore été exécutée.",
     dictionary: "Dictionnaire",
     dbtStatus: "Statut",
+    dbtMcp: "MCP dbt",
+    dbtMcpEndpoint: "Point de terminaison",
+    dbtMcpAvailable: "Disponible pour l’agent",
+    dbtMcpUnavailable: "Indisponible",
+    dbtMcpNeedsConnection:
+      "Nécessite une connexion Semantic Layer fonctionnelle.",
+    dbtMcpUnsupportedHost:
+      "L’URL du Semantic Layer ne désigne pas un hôte de compte dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "Analytics dispose de plusieurs connexions dbt : l’agent ne sait donc pas quel MCP de compte utiliser. N’en gardez qu’une.",
     dbtEnvironmentId: "ID d’environnement",
     dbtEnvironmentPlaceholder: "Exemple : 123456",
     dbtSemanticLayerUrl: "URL de base de Semantic Layer",
@@ -2379,6 +2384,8 @@ export default {
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
+    dbtRestoreFailed:
+      "Le jeton n’a pas été enregistré et la connexion dbt est toujours en pause. Enregistrez à nouveau pour la rétablir.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",

@@ -2319,12 +2319,7 @@ export default {
     scheduleFailed: "Não foi possível salvar o agendamento.",
     saving: "Salvando…",
     saveSchedule: "Salvar agendamento",
-    dbtRepository: "repositório dbt",
-    repository: "Repositório",
-    repositoryReadFailed: "Não foi possível carregar o repositório.",
     notSet: "Não definido",
-    saveRepository: "Salvar repositório",
-    repositoryFailed: "Não foi possível salvar o repositório.",
     runRunning: "Em execução",
     runSucceeded: "Concluída",
     runFailed: "Falhou",
@@ -2336,6 +2331,15 @@ export default {
     noRuns: "Nenhuma geração de índice foi executada ainda.",
     dictionary: "Dicionário",
     dbtStatus: "Situação",
+    dbtMcp: "MCP do dbt",
+    dbtMcpEndpoint: "Endpoint",
+    dbtMcpAvailable: "Disponível para o agente",
+    dbtMcpUnavailable: "Indisponível",
+    dbtMcpNeedsConnection: "Requer uma conexão funcional com o Semantic Layer.",
+    dbtMcpUnsupportedHost:
+      "A URL do Semantic Layer não indica um host de conta do dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "O Analytics tem várias conexões do dbt, então o agente não sabe qual MCP de conta usar. Mantenha apenas uma.",
     dbtEnvironmentId: "ID do ambiente",
     dbtEnvironmentPlaceholder: "Exemplo: 123456",
     dbtSemanticLayerUrl: "URL base da Semantic Layer",
@@ -2351,6 +2355,8 @@ export default {
     dbtSave: "Salvar conexão",
     dbtChecking: "Verificando",
     dbtSaveFailed: "Não foi possível salvar a conexão com o dbt.",
+    dbtRestoreFailed:
+      "O token não foi salvo e a conexão do dbt continua pausada. Salve novamente para restaurá-la.",
   },
   dataNotes: {
     since: "Desde {{date}}",

@@ -2255,12 +2255,7 @@ export default {
     scheduleFailed: "일정을 저장하지 못했습니다.",
     saving: "저장 중…",
     saveSchedule: "일정 저장",
-    dbtRepository: "dbt 저장소",
-    repository: "저장소",
-    repositoryReadFailed: "저장소를 불러오지 못했습니다.",
     notSet: "설정되지 않음",
-    saveRepository: "저장소 저장",
-    repositoryFailed: "저장소를 저장하지 못했습니다.",
     runRunning: "실행 중",
     runSucceeded: "성공",
     runFailed: "실패",
@@ -2272,6 +2267,15 @@ export default {
     noRuns: "아직 인덱스 빌드가 실행되지 않았습니다.",
     dictionary: "사전",
     dbtStatus: "상태",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "엔드포인트",
+    dbtMcpAvailable: "에이전트에서 사용 가능",
+    dbtMcpUnavailable: "사용할 수 없음",
+    dbtMcpNeedsConnection: "작동하는 Semantic Layer 연결이 필요합니다.",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer URL이 dbt Cloud 계정 호스트를 가리키지 않습니다.",
+    dbtMcpSeveralConnections:
+      "Analytics에 여러 dbt 연결이 허용되어 있어 에이전트가 어느 계정의 MCP를 사용할지 알 수 없습니다. 하나만 남겨 두세요.",
     dbtEnvironmentId: "환경 ID",
     dbtEnvironmentPlaceholder: "예: 123456",
     dbtSemanticLayerUrl: "Semantic Layer 기본 URL",
@@ -2286,6 +2290,8 @@ export default {
     dbtSave: "연결 저장",
     dbtChecking: "확인 중",
     dbtSaveFailed: "dbt 연결을 저장할 수 없습니다.",
+    dbtRestoreFailed:
+      "토큰이 저장되지 않았고 dbt 연결이 아직 일시 중지되어 있습니다. 복원하려면 다시 저장하세요.",
   },
   dataNotes: {
     since: "{{date}}부터",

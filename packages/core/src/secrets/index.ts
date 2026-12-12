@@ -18,6 +18,7 @@ export {
   writeAppSecret,
   readAppSecret,
   hasAppSecret,
+  readAppSecretVersion,
   readAppSecretMeta,
   readAppSecretMetaById,
   deleteAppSecret,
