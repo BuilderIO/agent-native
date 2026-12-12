@@ -1332,9 +1332,10 @@ describe("provider API runtime", () => {
       connectionId: "dbt-connection",
     });
 
+    // oracle-change: dbt has no shared default host; each connection supplies its own URL.
     expect(catalog[0]).toMatchObject({
       requiresConnectionId: true,
-      defaultBaseUrl: "https://wg204.semantic-layer.us1.dbt.com/api/graphql",
+      defaultBaseUrl: null,
       credentialKeys: ["DBT_SEMANTIC_LAYER_TOKEN"],
     });
     expect(catalog[0]?.examples?.[0]?.body?.query).toContain(
@@ -1381,6 +1382,27 @@ describe("provider API runtime", () => {
         connectionId: "dbt-connection",
       }),
     ).rejects.toThrow(/registered provider host suffix/);
+
+    resolveWorkspaceConnectionForApp.mockResolvedValue({
+      available: true,
+      connection: {
+        id: "dbt-connection",
+        ownerEmail: "ada@example.com",
+        orgId: "org-1",
+        config: {},
+      },
+      appAccess: null,
+      reason: "Connected.",
+    });
+    await expect(
+      runtime.executeRequest({
+        provider: "dbt",
+        method: "POST",
+        path: "/api/graphql",
+        body: { query: "query { viewer { id } }" },
+        connectionId: "dbt-connection",
+      }),
+    ).rejects.toThrow(/no URL configured/);
     expect(calls).toHaveLength(1);
   });
 

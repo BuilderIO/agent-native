@@ -176,6 +176,7 @@ describe("the generated API request operations", () => {
       "%s joins the path below its base and stays on its host",
       (provider) => {
         const base = coreProvider(provider).defaultBaseUrl;
+        if (!base) throw new Error(`core has no base URL for ${provider}`);
         const built = buildProviderRequest(apiRequest(provider), {
           fields: { path: "things/42/items", query: { limit: 5 } },
         });
