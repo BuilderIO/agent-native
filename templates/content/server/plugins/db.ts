@@ -2149,6 +2149,11 @@ const runContentSchemaMigrations = runMigrations(
     },
     {
       version: 158,
+      name: "content-document-source-write-mode",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
+    },
+    {
+      version: 159,
       name: "content-comments-stop-copying-to-review-kit",
       sql: {},
       run: () => stopDocumentCommentCopy(),
@@ -2178,6 +2183,10 @@ export const runContentSourceMigrations = runMigrations(
     {
       version: 5,
       sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_updated_at TEXT`,
+    },
+    {
+      version: 6,
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
     },
   ],
   { table: "content_source_migrations" },
