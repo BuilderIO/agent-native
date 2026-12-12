@@ -381,6 +381,18 @@ export class SourceHydration {
     return evicted;
   }
 
+  refreshVisible(): Promise<void> {
+    return Promise.all(
+      [...new Set([...this.pinned, ...this.inView])].map(async (id) => {
+        if (!this.versions.has(id)) return;
+        await this.pending.get(id);
+        if (this.disposed || !this.versions.has(id)) return;
+        this.needsRefresh.add(id);
+        await this.request(id);
+      }),
+    ).then(() => {});
+  }
+
   /** `low` loads a wanted source after held ones, and only within the budget. */
   request(id: string, priority: "high" | "low" = "high"): Promise<void> {
     if (this.disposed) return Promise.resolve();

@@ -41,6 +41,62 @@ describe("SourceHydration", () => {
     expect(loader.get("1").status).toBe("unloaded");
   });
 
+  it("refreshes pinned and in-view sources without reading off-screen sources", async () => {
+    let reads = 0;
+    const read = vi.fn(async (id: string) => {
+      reads += 1;
+      return { content: `${id}-${reads}`, updatedAt: String(reads) };
+    });
+    const loader = new SourceHydration(read, () => {});
+    loader.sync([
+      { id: "pinned", updatedAt: "1" },
+      { id: "visible", updatedAt: "1" },
+      { id: "offscreen", updatedAt: "1" },
+    ]);
+    loader.setDemand(new Set(["pinned"]), ["visible"], ["pinned", "visible"]);
+    await loader.request("pinned");
+    await loader.request("visible");
+    await loader.refreshVisible();
+
+    expect(loader.get("pinned")).toMatchObject({ status: "ready" });
+    expect(loader.get("visible")).toMatchObject({ status: "ready" });
+    expect(read.mock.calls.map(([id]) => id)).toEqual([
+      "pinned",
+      "visible",
+      "pinned",
+      "visible",
+    ]);
+    expect(loader.get("offscreen").status).toBe("unloaded");
+  });
+
+  it("refreshes a visible source again after its pending read settles", async () => {
+    let finish!: (value: { content: string; updatedAt: string }) => void;
+    const read = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise<{ content: string; updatedAt: string }>((resolve) => {
+            finish = resolve;
+          }),
+      )
+      .mockResolvedValueOnce({ content: "fresh", updatedAt: "1" });
+    const loader = new SourceHydration(read, () => {});
+    loader.sync([{ id: "visible", updatedAt: "1" }]);
+    loader.setDemand(new Set(["visible"]), [], []);
+
+    const initialRead = loader.request("visible");
+    await vi.waitFor(() => expect(read).toHaveBeenCalledOnce());
+    const refresh = loader.refreshVisible();
+    finish({ content: "stale", updatedAt: "1" });
+    await Promise.all([initialRead, refresh]);
+
+    expect(read).toHaveBeenCalledTimes(2);
+    expect(loader.get("visible")).toMatchObject({
+      status: "ready",
+      content: "fresh",
+    });
+  });
+
   it("deduplicates concurrent demand and discards stale results", async () => {
     let finish!: (value: { content: string; updatedAt: string }) => void;
     const read = vi.fn(
