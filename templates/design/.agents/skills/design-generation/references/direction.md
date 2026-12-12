@@ -84,7 +84,7 @@ already uses it.
 **Second-order convergence is real.** Even your "creative" picks converge (Space
 Grotesk everywhere; teal accent + blinking dot + left accent bars). Vary
 deliberately across generations so two designs never share a fingerprint —
-but only across designs *you* had to invent. A token the user's own system
+but only across designs _you_ had to invent. A token the user's own system
 specifies is theirs, not your fingerprint: consistency with their brand is the
 goal, and varying away from it to avoid repeating yourself is a bug.
 
@@ -108,7 +108,7 @@ genuinely distinct instead of three near-identical layouts:
    editorial column, split-screen, masonry, dashboard tiles.
 3. **Aesthetic** — a named visual movement: editorial serif, neo-brutalist,
    glassmorphic, Swiss/International, warm organic, technical/mono, etc. Each
-   variant gets a *different* aesthetic + font pairing.
+   variant gets a _different_ aesthetic + font pairing.
 4. **Tech stack** — Tailwind v4 + Alpine, mobile-first, light/dark via tokens.
 
 Push each dimension to extremes rather than safe middles: weight extremes
@@ -117,6 +117,7 @@ accent, layered gradient/pattern backgrounds (not flat fills), and one
 orchestrated staggered page-load reveal (via `animation-delay`).
 
 Pick a preset by `projectType`:
+
 - **Brand / marketing** (landing pages, decks): expressive, atmospheric,
   animated, full-bleed.
 - **Product / app** (dashboards, tools): dense, restrained, token-driven, fast.
@@ -162,8 +163,8 @@ Use this as a starting scale, then adjust to the chosen Aesthetic:
 Pick one section padding value and repeat it for every top-level section on
 the page/screen: 96-128px on desktop, 48-64px on mobile. Don't let each
 section invent its own padding — that's what makes a page feel unplanned.
-Use spacing to encode grouping: gaps *inside* a card or cluster should be
-visibly smaller than the gap *between* cards/sections — if inside-group and
+Use spacing to encode grouping: gaps _inside_ a card or cluster should be
+visibly smaller than the gap _between_ cards/sections — if inside-group and
 between-group spacing match, the eye can't tell where one group ends and the
 next begins.
 

@@ -32,6 +32,7 @@ the question count to how much is actually unresolved — most prompts warrant 2
 stated color, audience, or layout is settled; don't re-ask it as a choice).
 
 Skip the questions entirely when:
+
 - the prompt is already specific enough to generate from (names the audience,
   purpose, and a visual direction, e.g. "a dark, data-dense analytics
   dashboard for ops engineers" or "re-skin this with my brand colors");
@@ -88,9 +89,27 @@ screen name.
   "prompt": "Pick a direction",
   "brief": "<the original request, including its exact canvas dimensions>",
   "variants": [
-    { "id": "a", "label": "Editorial Serif", "width": 1440, "height": 900, "content": "<!DOCTYPE html>...full self-contained HTML..." },
-    { "id": "b", "label": "Bold Brutalist", "width": 1440, "height": 900, "content": "<!DOCTYPE html>..." },
-    { "id": "c", "label": "Soft & Spacious", "width": 1440, "height": 900, "content": "<!DOCTYPE html>..." }
+    {
+      "id": "a",
+      "label": "Editorial Serif",
+      "width": 1440,
+      "height": 900,
+      "content": "<!DOCTYPE html>...full self-contained HTML..."
+    },
+    {
+      "id": "b",
+      "label": "Bold Brutalist",
+      "width": 1440,
+      "height": 900,
+      "content": "<!DOCTYPE html>..."
+    },
+    {
+      "id": "c",
+      "label": "Soft & Spacious",
+      "width": 1440,
+      "height": 900,
+      "content": "<!DOCTYPE html>..."
+    }
   ]
 }
 ```
