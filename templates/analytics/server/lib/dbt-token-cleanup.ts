@@ -37,7 +37,10 @@ export async function clearUnusedDbtToken(orgId: string): Promise<boolean> {
   return !(await hasAppSecret(ref));
 }
 
-// Any delete path counts, the generic workspace-connection action included.
+// Covers deletes made in the Analytics server, the generic workspace-connection
+// action included. Listeners are per process, so a delete from another app
+// (Dispatch) leaves the token; get-dbt-connection then reports it as
+// tokenOrphaned, the save refuses it as stale, and Disconnect removes it.
 registerWorkspaceConnectionLifecycleListener(async (event) => {
   if (
     event.type === "connection-deleted" &&
