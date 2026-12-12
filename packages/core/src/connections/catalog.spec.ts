@@ -250,7 +250,13 @@ describe("workspace connection provider catalog", () => {
       listWorkspaceConnectionProvidersForTemplate("slides").map(
         (provider) => provider.id,
       ),
-    ).toEqual(["figma", "google_drive", "google_docs", "google_slides"]);
+    ).toEqual([
+      "figma",
+      "notion",
+      "google_drive",
+      "google_docs",
+      "google_slides",
+    ]);
   });
 
   it("checks provider capabilities without exposing credential values", () => {
