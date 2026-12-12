@@ -10,6 +10,14 @@ const mockResolvePlayerVideoUrl = vi.hoisted(() => vi.fn());
 const mockReadAppState = vi.hoisted(() => vi.fn());
 const mockGetUploadRecoveryPolicy = vi.hoisted(() => vi.fn());
 
+vi.mock("../../../../lib/recording-state-org.js", () => ({
+  recordingStateOrgId: async (
+    _recordingId: string,
+    _ownerEmail: string,
+    requestOrgId: string | undefined,
+  ) => requestOrgId,
+}));
+
 vi.mock("h3", () => ({
   defineEventHandler: (handler: unknown) => handler,
   getRouterParam: (...args: unknown[]) => mockGetRouterParam(...args),

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import {
   appStateDelete,
   appStateGet,
+  appStateSessionIdForUser,
 } from "@agent-native/core/application-state";
 import { closeDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
@@ -70,6 +71,7 @@ vi.mock("./lib/recording-scope.js", () => ({
 import importLoomRecording from "./import-loom-recording.js";
 
 const USER_EMAIL = "person@example.com";
+const USER_SESSION = appStateSessionIdForUser(USER_EMAIL, null);
 const TAB_ID = "clips-tab-1";
 const TEMP_DB_DIR = mkdtempSync(join(tmpdir(), "clips-import-keepview-"));
 const PREVIOUS_DB_URL = process.env.DATABASE_URL;
@@ -88,8 +90,8 @@ async function inTab<T>(fn: () => T | Promise<T>): Promise<T> {
 describe("import-loom-recording keeps the user's view for agent callers", () => {
   beforeEach(async () => {
     vi.clearAllMocks();
-    await appStateDelete(USER_EMAIL, `navigate:${TAB_ID}`);
-    await appStateDelete(USER_EMAIL, "navigate");
+    await appStateDelete(USER_SESSION, `navigate:${TAB_ID}`);
+    await appStateDelete(USER_SESSION, "navigate");
     mocks.validateRecordingScope.mockResolvedValue([]);
     mocks.insertValues.mockResolvedValue(undefined);
     mocks.dispatchPostFinalizeJob.mockResolvedValue(undefined);
@@ -136,8 +138,8 @@ describe("import-loom-recording keeps the user's view for agent callers", () => 
       recordingId: "rec-mcp-1",
       provider: "loom",
     });
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toBeNull();
-    expect(await appStateGet(USER_EMAIL, "navigate")).toBeNull();
+    expect(await appStateGet(USER_SESSION, `navigate:${TAB_ID}`)).toBeNull();
+    expect(await appStateGet(USER_SESSION, "navigate")).toBeNull();
   });
 
   it("still opens the imported clip when a person runs it from the UI", async () => {
@@ -154,9 +156,11 @@ describe("import-loom-recording keeps the user's view for agent callers", () => 
       recordingId: "rec-ui-1",
       provider: "youtube",
     });
-    expect(await appStateGet(USER_EMAIL, `navigate:${TAB_ID}`)).toMatchObject({
-      view: "recording",
-      recordingId: "rec-ui-1",
-    });
+    expect(await appStateGet(USER_SESSION, `navigate:${TAB_ID}`)).toMatchObject(
+      {
+        view: "recording",
+        recordingId: "rec-ui-1",
+      },
+    );
   });
 });

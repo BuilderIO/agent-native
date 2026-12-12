@@ -1,4 +1,7 @@
-import { writeAppState } from "@agent-native/core/application-state";
+import {
+  appStateSessionIdForUser,
+  writeAppState,
+} from "@agent-native/core/application-state";
 // guard:allow-unscoped — isolated PostgreSQL-compatible fixtures.
 // oracle-change: Approved durable cleanup replaces synchronous deletion; assert row/intent atomicity and eventual worker outcomes in the database.
 import { PGlite } from "@electric-sql/pglite";
@@ -79,6 +82,8 @@ vi.mock("@agent-native/core/secrets", () => ({
   decryptSecretValue: (value: string) => value.slice(10),
 }));
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   writeAppState: vi.fn(),
   readAppState: async (key: string) => {
     const found = await client.query<{ value: string }>(
@@ -193,7 +198,7 @@ async function rows(table: string) {
 }
 async function state(key: string, value: unknown) {
   await client.query("INSERT INTO application_state VALUES ($1,$2,$3,0)", [
-    owner,
+    appStateSessionIdForUser(owner, "org-1"),
     key,
     JSON.stringify(value),
   ]);

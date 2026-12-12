@@ -1,4 +1,3 @@
-import { appStateDelete } from "@agent-native/core/application-state";
 import { readBody } from "@agent-native/core/server";
 import {
   defineEventHandler,
@@ -66,7 +65,6 @@ export const apolloValidate = defineEventHandler(async (event: H3Event) => {
 export const apolloDeleteKey = defineEventHandler(async (event: H3Event) => {
   const ctx = await integrationContextFor(event);
   if (ctx) await deleteIntegrationKey("apollo", ctx);
-  await appStateDelete(ctx?.userEmail ?? "local", "apollo");
   return { connected: false };
 });
 

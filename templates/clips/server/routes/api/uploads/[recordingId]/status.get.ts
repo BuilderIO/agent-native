@@ -13,6 +13,7 @@ import {
 import { getDb, schema } from "../../../../db/index.js";
 import { resolvePlayerVideoUrl } from "../../../../lib/player-video-url.js";
 import { getUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import {
   getEventOwnerContext,
   ownerEmailMatches,
@@ -41,6 +42,7 @@ export default defineEventHandler(async (event: H3Event) => {
   } catch {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }
+  orgId = await recordingStateOrgId(recordingId, ownerEmail, orgId);
 
   return runWithRequestContext({ userEmail: ownerEmail, orgId }, async () => {
     const [recording] = await getDb()

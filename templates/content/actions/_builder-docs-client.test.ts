@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { resolveBuilderCredential } from "@agent-native/core/server";
 import {
   afterEach,
@@ -184,7 +185,10 @@ vi.mock("@agent-native/core/collab", () => ({
   loadAwarenessRowsStrict: collabStateMock.loadAwarenessRowsStrict,
 }));
 
-vi.mock("@agent-native/core/application-state", () => ({
+vi.mock("@agent-native/core/application-state", async (original) => ({
+  appStateSessionIdForUser: (
+    await original<typeof import("@agent-native/core/application-state")>()
+  ).appStateSessionIdForUser,
   appStateCompareAndSet: appStateMock.appStateCompareAndSet,
   appStateDelete: appStateMock.appStateDelete,
   appStateGet: appStateMock.appStateGet,
@@ -550,6 +554,7 @@ describe("Builder docs DB-backed source", () => {
           canFlushDocument: true,
           documentFlushProtocol: DOCUMENT_FLUSH_PROTOCOL,
           editorSessionId: "builder-editor-session",
+          activeOrgId: null,
           visible: true,
           user: { email: "owner@example.com" },
         }),
@@ -652,7 +657,7 @@ describe("Builder docs DB-backed source", () => {
     expect(stored.size).toBe(0);
 
     expect(appStateMock.appStateCompareAndSet).toHaveBeenCalledWith(
-      "owner@example.com",
+      appStateSessionIdForUser("owner@example.com", null),
       `flush-request-${bundle.mdx.documentId}`,
       null,
       expect.objectContaining({ id: bundle.mdx.documentId }),

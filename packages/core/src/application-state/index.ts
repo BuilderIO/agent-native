@@ -52,6 +52,7 @@ export {
   readAppStateForCurrentTab,
   writeAppStateForCurrentTab,
   appStateKeyForBrowserTab,
+  appStateSessionIdForUser,
   getCurrentRequestBrowserTabId,
   resolveCurrentRequestStateTab,
 } from "./script-helpers.js";

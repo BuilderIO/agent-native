@@ -30,7 +30,7 @@ export default defineAction({
       requireOwner: true,
     });
     if (args.flushOpenEditor) {
-      await flushNotionDocumentEditor(documentId, owner);
+      await flushNotionDocumentEditor(documentId);
     }
     const result = await pushDocumentToNotion(owner, documentId, false, {
       ctx,

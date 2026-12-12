@@ -1,5 +1,7 @@
-// guard:allow-unscoped - test fixture, not a request path.
 import { createRequire } from "node:module";
+
+// guard:allow-unscoped - test fixture, not a request path.
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 
 const { PGlite } = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
@@ -124,7 +126,7 @@ async function recording(row: {
 async function state(
   key: string,
   updatedAt: number,
-  sessionId = "owner@example.com",
+  sessionId = appStateSessionIdForUser("owner@example.com", "org-1"),
 ) {
   await client.query(
     `INSERT INTO application_state (session_id, key, value, updated_at)
@@ -204,7 +206,9 @@ describe("recoverIdleTrackUploads", () => {
         orgId: "org-1",
       }),
     );
-    expect(mocks.contexts).toEqual([{ userEmail: "owner@example.com" }]);
+    expect(mocks.contexts).toEqual([
+      { userEmail: "owner@example.com", orgId: "org-1" },
+    ]);
     expect(mocks.deleteDraft).toHaveBeenCalledWith("rec-1");
     expect(mocks.discard).not.toHaveBeenCalled();
   });
@@ -289,7 +293,12 @@ describe("recoverIdleTrackUploads", () => {
         .sort((a, b) => a.localeCompare(b)),
     ).toEqual(["draft-only", "failed", "no-draft", "old-draft", "rich"]);
     expect(mocks.discard).toHaveBeenCalledWith(
-      { id: "rich", ownerEmail: "owner@example.com", storageMode: "own" },
+      {
+        id: "rich",
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
+        storageMode: "own",
+      },
       {
         lease: expect.objectContaining({ key: "rich-finalize:rich" }),
         stillHeld: expect.any(Function),
@@ -472,6 +481,22 @@ describe("recoverIdleTrackUploads", () => {
     await recording({ id: "rec-1", owner: "someone@example.com" });
     await state(trackKey("rec-1"), IDLE, "owner@example.com");
     await state(draftKey("rec-1"), IDLE, "owner@example.com");
+    mocks.drafts.set("rec-1", draft(null));
+
+    await expect(recoverIdleTrackUploads({ now: NOW })).resolves.toEqual({
+      recovered: 0,
+      discarded: 0,
+      failed: 0,
+    });
+    expect(mocks.finalize).not.toHaveBeenCalled();
+    expect(mocks.discard).not.toHaveBeenCalled();
+  });
+
+  it("never acts on a recording through the same owner's state in another org", async () => {
+    await recording({ id: "rec-1", owner: "owner@example.com" });
+    const otherOrg = appStateSessionIdForUser("owner@example.com", "org-2");
+    await state(trackKey("rec-1"), IDLE, otherOrg);
+    await state(draftKey("rec-1"), IDLE, otherOrg);
     mocks.drafts.set("rec-1", draft(null));
 
     await expect(recoverIdleTrackUploads({ now: NOW })).resolves.toEqual({

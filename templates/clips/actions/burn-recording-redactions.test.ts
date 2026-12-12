@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const recording = vi.hoisted(() => ({
   id: "rec_1",
+  orgId: "org-1",
   title: "Test recording",
   kind: "video" as string,
   expiresAt: null as string | null,
@@ -65,6 +66,7 @@ const state = vi.hoisted(() => ({
   filmstripCalls: [] as Array<Record<string, unknown>>,
   duringEncode: null as null | (() => void),
   duringUpload: null as null | (() => void),
+  requestContexts: [] as Array<Record<string, unknown>>,
   accessRole: "editor",
 }));
 
@@ -109,7 +111,10 @@ vi.mock("../server/lib/redaction-burn-progress.js", () => ({
   },
 }));
 vi.mock("@agent-native/core/server", () => ({
-  runWithRequestContext: (_ctx: unknown, fn: () => Promise<unknown>) => fn(),
+  runWithRequestContext: (ctx: Record<string, unknown>, fn: () => Promise<unknown>) => {
+    state.requestContexts.push(ctx);
+    return fn();
+  },
 }));
 vi.mock("../server/lib/upload-recording-media.js", () => ({
   uploadRecordingMedia: vi.fn(async (input: Record<string, unknown>) => {
@@ -169,7 +174,11 @@ vi.mock("../server/lib/agent-frame-store.js", () => ({
   },
 }));
 vi.mock("../server/lib/recording-policy.js", () => ({
-  stopRichRecording: async (ownerEmail: string, id: string) => {
+  stopRichRecording: async (
+    ownerEmail: string,
+    _orgId: string | null | undefined,
+    id: string,
+  ) => {
     if (state.richStopFails) throw new Error("app state unavailable");
     state.richStops.push({
       ownerEmail,
@@ -272,6 +281,7 @@ describe("burning redactions into a recording", () => {
     state.canStart = true;
     state.duringEncode = null;
     state.duringUpload = null;
+    state.requestContexts = [];
     state.accessRole = "editor";
     recording.expiresAt = null;
     recording.videoUrl = "https://cdn.example.com/media/clips/rec_1.webm";
@@ -587,9 +597,13 @@ describe("starting a burn", () => {
     recording.title = "Test recording";
   });
 
-  it("hands the work over and comes straight back", async () => {
+  it("hands the work over in the recording's organization and comes straight back", async () => {
     const result = await start();
     expect(result).toMatchObject({ started: true, redactions: 1 });
+    expect(state.requestContexts).toContainEqual({
+      userEmail: "owner@example.com",
+      orgId: "org-1",
+    });
   });
 
   it("gives back a reason it can act on rather than throwing", async () => {

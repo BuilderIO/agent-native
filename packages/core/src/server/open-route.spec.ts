@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("h3", () => ({
+  createError: ({
+    statusCode,
+    statusMessage,
+  }: {
+    statusCode: number;
+    statusMessage: string;
+  }) => Object.assign(new Error(statusMessage), { statusCode }),
   defineEventHandler: (handler: any) => handler,
   getHeader: (event: any, name: string) =>
     event.headers?.get?.(name) ??
@@ -35,12 +42,31 @@ vi.mock("../application-state/store.js", () => ({
   appStateGet: (...a: any[]) => appStateGet(...a),
 }));
 
+const getOrgContext = vi.hoisted(() =>
+  vi.fn(async (_event?: unknown): Promise<{ orgId: string | null }> => ({
+    orgId: null,
+  })),
+);
+const hasForbiddenOrgScope = vi.hoisted(() => vi.fn((_event?: unknown) => false));
+const hasOrgScopeResolutionUnavailable = vi.hoisted(() =>
+  vi.fn((_event?: unknown) => false),
+);
+
+vi.mock("../org/context.js", () => ({
+  getOrgContext: (event: unknown) => getOrgContext(event),
+  getOrgScopeResolutionError: () => undefined,
+  hasForbiddenOrgScope: (event: unknown) => hasForbiddenOrgScope(event),
+  hasOrgScopeResolutionUnavailable: (event: unknown) =>
+    hasOrgScopeResolutionUnavailable(event),
+}));
+
 const requestHasEmbedAuthMarker = vi.hoisted(() => vi.fn());
 
 vi.mock("./embed-session.js", () => ({
   requestHasEmbedAuthMarker: (...a: any[]) => requestHasEmbedAuthMarker(...a),
 }));
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
 import {
   MCP_APP_CHAT_BRIDGE_QUERY_PARAM,
   EMBED_MODE_QUERY_PARAM,
@@ -85,6 +111,12 @@ describe("createOpenRouteHandler", () => {
     appStatePut.mockResolvedValue(undefined);
     appStateGet.mockReset();
     appStateGet.mockResolvedValue(null);
+    getOrgContext.mockReset();
+    getOrgContext.mockResolvedValue({ orgId: null });
+    hasForbiddenOrgScope.mockReset();
+    hasForbiddenOrgScope.mockReturnValue(false);
+    hasOrgScopeResolutionUnavailable.mockReset();
+    hasOrgScopeResolutionUnavailable.mockReturnValue(false);
     requestHasEmbedAuthMarker.mockReset();
     requestHasEmbedAuthMarker.mockReturnValue(false);
     vi.spyOn(globalThis.crypto, "randomUUID").mockReturnValue(TAB_ID);
@@ -108,7 +140,7 @@ describe("createOpenRouteHandler", () => {
 
     expect(appStatePut).toHaveBeenCalledTimes(1);
     const [sessionId, key, payload, options] = appStatePut.mock.calls[0];
-    expect(sessionId).toBe("user@example.com");
+    expect(sessionId).toBe(scopeAppStateSessionId("user@example.com", null));
     expect(key).toBe(`navigate:${TAB_ID}`);
     expect(payload).toEqual({ threadId: "abc123", view: "inbox" });
     expect(options).toEqual({ requestSource: "deep-link" });
@@ -590,4 +622,36 @@ describe("createOpenRouteHandler", () => {
     expect(res.status).toBe(302);
     expect(res.headers.get("Location")).toBe("/inbox?agentSidebar=closed");
   });
+
+  it("writes the navigate command under the active org's app-state session", async () => {
+    getSession.mockResolvedValue({ email: "user@example.com" });
+    const handler = createOpenRouteHandler();
+
+    for (const orgId of ["org-a", "org-b"]) {
+      getOrgContext.mockResolvedValue({ orgId });
+      await handler(fakeEvent("/_agent-native/open?view=inbox"));
+    }
+
+    expect(appStatePut.mock.calls.map((call) => call[0])).toEqual([
+      scopeAppStateSessionId("user@example.com", "org-a"),
+      scopeAppStateSessionId("user@example.com", "org-b"),
+    ]);
+  });
+
+  it.each([
+    ["forbidden", hasForbiddenOrgScope, 403],
+    ["unavailable", hasOrgScopeResolutionUnavailable, 503],
+  ])(
+    "does not redirect when org scope is %s",
+    async (_label, predicate, statusCode) => {
+      getSession.mockResolvedValue({ email: "user@example.com" });
+      predicate.mockReturnValue(true);
+      const handler = createOpenRouteHandler();
+
+      await expect(
+        handler(fakeEvent("/_agent-native/open?view=inbox")),
+      ).rejects.toMatchObject({ statusCode });
+      expect(appStatePut).not.toHaveBeenCalled();
+    },
+  );
 });

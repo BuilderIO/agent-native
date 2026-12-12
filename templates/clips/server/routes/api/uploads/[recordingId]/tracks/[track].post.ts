@@ -47,6 +47,7 @@ import {
   isHeldForRedaction,
 } from "../../../../../lib/pending-redactions.js";
 import { snapshotRichRecordingPolicy } from "../../../../../lib/recording-policy.js";
+import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   compareAndSetTrackSession,
   deleteTrackSessionIf,
@@ -131,6 +132,7 @@ export async function handleTrackChunk(event: H3Event) {
   } catch {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }
+  orgId = await recordingStateOrgId(recordingId, ownerEmail, orgId);
 
   return runWithRequestContext(
     {

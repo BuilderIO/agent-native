@@ -160,7 +160,7 @@ async function deleteOne(
   const scope = initial
     ? await captureMediaCleanupScope({
         ownerEmail,
-        orgId: initial.orgId ?? initial.organizationId,
+        orgId: initial.orgId,
         storageMode: initial.storageMode,
         urls: [
           ...recordingMediaUrls(initial),

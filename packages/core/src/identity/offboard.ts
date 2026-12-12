@@ -1,5 +1,9 @@
 import { randomUUID } from "node:crypto";
 
+import {
+  parseScopedAppStateSessionId,
+  scopeAppStateSessionId,
+} from "../application-state/session-id.js";
 import { ensureAuditTables } from "../audit/store.js";
 import type { DbExec } from "../db/client.js";
 import {
@@ -290,6 +294,32 @@ export async function offboardMember(
       if (!columns?.has(entry.column)) continue;
       const action = offboardAction(entry);
       if (action === "retain" || action === "separate") continue;
+      if (entry.mode === "state-session" && action === "delete") {
+        const sessionId = scopeAppStateSessionId(oldEmail, orgId);
+        const scopedSessionIds = orgId
+          ? [sessionId]
+          : (
+              await tx.execute({
+                sql: "SELECT DISTINCT session_id FROM application_state WHERE session_id LIKE 'scope:v1:%'",
+              })
+            ).rows
+              .map((row) => String(row.session_id ?? ""))
+              .filter(
+                (candidate) =>
+                  parseScopedAppStateSessionId(
+                    candidate,
+                  )?.identity.toLowerCase() === oldEmail,
+              );
+        const result = await tx.execute({
+          sql: orgId
+            ? "DELETE FROM application_state WHERE session_id = ?"
+            : "DELETE FROM application_state WHERE LOWER(session_id) = ? OR session_id = ANY(?::text[])",
+          args: orgId ? [sessionId] : [oldEmail, scopedSessionIds],
+        });
+        if (result.rowsAffected > 0)
+          cleanupCounts[`${entry.table}.${entry.column}`] = result.rowsAffected;
+        continue;
+      }
       const scope = orgPredicate(entry, columns);
       if (!scope) continue;
       const column = quote(entry.column);

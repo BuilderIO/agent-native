@@ -37,11 +37,8 @@ export async function getNotionDocumentOwner(
   return owner;
 }
 
-export async function flushNotionDocumentEditor(
-  documentId: string,
-  ownerEmail: string,
-) {
-  await flushOpenDocumentEditorToSql({ documentId, ownerEmail });
+export async function flushNotionDocumentEditor(documentId: string) {
+  await flushOpenDocumentEditorToSql({ documentId });
 }
 
 export function resolveDocumentId(args: { documentId?: string; id?: string }) {

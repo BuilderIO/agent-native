@@ -82,6 +82,20 @@ const mockDb = vi.hoisted(() => ({
   }),
 }));
 
+const mockRecordingStateOrgId = vi.hoisted(() =>
+  vi.fn(
+    async (
+      _recordingId: string,
+      _ownerEmail: string,
+      requestOrgId: string | undefined,
+    ) => requestOrgId,
+  ),
+);
+vi.mock("../../../../lib/recording-state-org.js", () => ({
+  recordingStateOrgId: (...args: [string, string, string | undefined]) =>
+    mockRecordingStateOrgId(...args),
+}));
+
 vi.mock("@agent-native/core/application-state", () => ({
   compareAndSetAppState: (...args: unknown[]) =>
     mockCompareAndSetAppState(...args),
@@ -1176,7 +1190,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
       body: new Uint8Array([1, 2, 3, 4, 5]),
     });
 
-    await handler({} as any);
+    await handler({} as unknown as H3Event);
 
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
       {
@@ -1184,6 +1198,31 @@ describe("/api/uploads/:recordingId/chunk route", () => {
         orgId: "org-1",
         authUserId: "better-auth-user-1",
       },
+      expect.any(Function),
+    );
+  });
+
+  it("keeps the upload in the active org when it matches the recording", async () => {
+    mockGetEventOwnerContext.mockResolvedValue({
+      userEmail: "owner@example.com",
+      orgId: "org-1",
+      authUserId: "better-auth-user-1",
+    });
+    mockRecordingStateOrgId.mockResolvedValueOnce("org-1");
+    setRequest({
+      query: { index: "0", total: "4", mimeType: "video/webm" },
+      body: new Uint8Array([1, 2, 3, 4, 5]),
+    });
+
+    await handler({} as unknown as H3Event);
+
+    expect(mockRecordingStateOrgId).toHaveBeenCalledWith(
+      "rec-1",
+      "owner@example.com",
+      "org-1",
+    );
+    expect(mockRunWithRequestContext).toHaveBeenCalledWith(
+      expect.objectContaining({ orgId: "org-1" }),
       expect.any(Function),
     );
   });
@@ -1219,7 +1258,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
       body: new Uint8Array([1, 2, 3, 4, 5]),
     });
 
-    await handler({} as any);
+    await handler({} as unknown as H3Event);
 
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
       expect.objectContaining({ browserSessionId: "browser-session-42" }),
@@ -1569,7 +1608,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
 
     expect(mockSetResponseStatus).toHaveBeenCalledWith({}, 409);
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       null,
     );
@@ -3573,7 +3612,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
     );
 
     expect(mockDeleteRecordingChunks).toHaveBeenCalledWith(
-      "owner@example.com",
+      { ownerEmail: "owner@example.com", orgId: "org-1" },
       "rec-1",
       "generation-a",
     );

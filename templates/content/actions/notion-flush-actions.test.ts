@@ -41,10 +41,7 @@ describe("user-triggered Notion action flushes", () => {
   it("flushes the live editor before pulling", async () => {
     await pullAction.run({ documentId: "doc-1" });
 
-    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith(
-      "doc-1",
-      "owner@example.com",
-    );
+    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith("doc-1");
     expect(
       mocks.flushNotionDocumentEditor.mock.invocationCallOrder[0],
     ).toBeLessThan(mocks.pullDocumentFromNotion.mock.invocationCallOrder[0]);
@@ -53,10 +50,7 @@ describe("user-triggered Notion action flushes", () => {
   it("flushes the live editor before resolving either conflict direction", async () => {
     await resolveAction.run({ documentId: "doc-1", direction: "pull" });
 
-    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith(
-      "doc-1",
-      "owner@example.com",
-    );
+    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith("doc-1");
     expect(
       mocks.flushNotionDocumentEditor.mock.invocationCallOrder[0],
     ).toBeLessThan(
@@ -93,10 +87,7 @@ describe("user-triggered Notion action flushes", () => {
       pageId: "example-page-id",
     });
 
-    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith(
-      "doc-1",
-      "owner@example.com",
-    );
+    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith("doc-1");
     expect(
       mocks.flushNotionDocumentEditor.mock.invocationCallOrder[0],
     ).toBeLessThan(mocks.linkDocumentToNotionPage.mock.invocationCallOrder[0]);
@@ -105,10 +96,7 @@ describe("user-triggered Notion action flushes", () => {
   it("flushes before creating a linked Notion page", async () => {
     await createAndLinkAction.run({ documentId: "doc-1" });
 
-    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith(
-      "doc-1",
-      "owner@example.com",
-    );
+    expect(mocks.flushNotionDocumentEditor).toHaveBeenCalledWith("doc-1");
     expect(
       mocks.flushNotionDocumentEditor.mock.invocationCallOrder[0],
     ).toBeLessThan(mocks.createAndLinkNotionPage.mock.invocationCallOrder[0]);

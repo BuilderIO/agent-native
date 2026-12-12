@@ -1029,6 +1029,14 @@
     {
       "name": "indexes",
       "checksum": null
+    },
+    {
+      "name": "org-scope-column",
+      "checksum": null
+    },
+    {
+      "name": "org-scope-indexes",
+      "checksum": null
     }
   ],
   "provider_quota_cooldowns": [
@@ -1240,6 +1248,14 @@
     },
     {
       "name": "source-completeness",
+      "checksum": null
+    },
+    {
+      "name": "org-scope-column",
+      "checksum": null
+    },
+    {
+      "name": "org-scope-indexes",
       "checksum": null
     }
   ],

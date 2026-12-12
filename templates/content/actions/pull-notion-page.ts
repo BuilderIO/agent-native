@@ -24,7 +24,7 @@ export default defineAction({
     const owner = await getNotionDocumentOwner(documentId);
     // An agent can't pull Notion's text into a locked page. A person's pull still lands.
     await assertAgentsMayEditPagesText(getDb(), [documentId], ctx);
-    await flushNotionDocumentEditor(documentId, owner);
+    await flushNotionDocumentEditor(documentId);
     const result = await pullDocumentFromNotion(owner, documentId, true, {
       ctx,
     });

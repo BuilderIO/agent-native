@@ -603,7 +603,7 @@ export async function runRecordingMediaCleanup(
             await removeCapturedAppState(
               tx,
               id,
-              intent.ownerEmail,
+              { ownerEmail: intent.ownerEmail, orgId: intent.orgId },
               manifest.stateKeys,
             );
             await tx

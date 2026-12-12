@@ -54,16 +54,19 @@ describe("integration keys on a real database (PGlite)", () => {
     });
   });
 
-  it("keeps an existing connection working and does not touch its legacy row", async () => {
+  it("never reads a legacy row for any org of the same email, and leaves it untouched", async () => {
     const { appStateGet, appStatePut, getDbExec, keys } = await load();
     await appStatePut(OWNER, "gong", { apiKey: "example-legacy-gong-key" });
 
-    await expect(keys.readIntegrationKey("gong", ctx)).resolves.toBe(
-      "example-legacy-gong-key",
-    );
-    await expect(keys.readIntegrationStatuses(ctx)).resolves.toMatchObject({
-      gong: true,
-    });
+    for (const orgId of [null, "org-a", "org-b"]) {
+      const scoped = { userEmail: OWNER, orgId };
+      await expect(
+        keys.readIntegrationKey("gong", scoped),
+      ).resolves.toBeUndefined();
+      await expect(keys.readIntegrationStatuses(scoped)).resolves.toMatchObject(
+        { gong: false },
+      );
+    }
 
     expect(await appStateGet(OWNER, "gong")).toEqual({
       apiKey: "example-legacy-gong-key",
@@ -75,7 +78,7 @@ describe("integration keys on a real database (PGlite)", () => {
     expect(rows).toHaveLength(0);
   });
 
-  it("answers with a newly saved key over a legacy row, without deleting the row", async () => {
+  it("answers with a newly saved key and leaves a legacy row alone", async () => {
     const { appStateGet, appStatePut, keys } = await load();
     await appStatePut(OWNER, "pylon", { apiKey: "example-old-pylon-key" });
 

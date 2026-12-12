@@ -14,6 +14,7 @@ import { isRetryableUploadInterruption } from "../../../../../../shared/upload-i
 import { getDb, schema } from "../../../../../db/index.js";
 import { hasBurnedRedactions } from "../../../../../lib/pending-redactions.js";
 import { snapshotRichRecordingPolicy } from "../../../../../lib/recording-policy.js";
+import { recordingStateOrgId } from "../../../../../lib/recording-state-org.js";
 import {
   readSavedRichDraft,
   saveRichDraft,
@@ -184,11 +185,16 @@ export async function handleTrackDraft(event: H3Event) {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }
   const ownerEmail = context.userEmail;
+  const orgId = await recordingStateOrgId(
+    recordingId,
+    ownerEmail,
+    context.orgId,
+  );
 
   return runWithRequestContext(
     {
       userEmail: ownerEmail,
-      ...(context.orgId === undefined ? {} : { orgId: context.orgId }),
+      ...(orgId === undefined ? {} : { orgId }),
       ...(context.authUserId === undefined
         ? {}
         : { authUserId: context.authUserId }),
@@ -213,7 +219,7 @@ export async function handleTrackDraft(event: H3Event) {
         const refusal = await refuseDraft(event, {
           recordingId,
           ownerEmail,
-          orgId: context.orgId,
+          orgId,
           input,
         });
         if (refusal) return refusal;
