@@ -213,18 +213,18 @@ async function fail(
   });
 }
 
+function last<T>(items: readonly T[], what: string): T {
+  const item = items[items.length - 1];
+  if (item === undefined) throw new Error(`No ${what} call`);
+  return item;
+}
+
 function lastLink() {
-  const call: (typeof calls.link)[number] | undefined =
-    calls.link[calls.link.length - 1];
-  if (!call) throw new Error("No link call");
-  return call;
+  return last(calls.link, "link");
 }
 
 function lastCreate() {
-  const call: (typeof calls.create)[number] | undefined =
-    calls.create[calls.create.length - 1];
-  if (!call) throw new Error("No create call");
-  return call;
+  return last(calls.create, "create");
 }
 
 async function checkFolder(response: LinkGitHubFolderResponse = dryRun()) {
