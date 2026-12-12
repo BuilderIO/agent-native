@@ -11,6 +11,7 @@ import {
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
+  formatQaSetupFailure,
   LABS_QA_ORIGIN,
   labsQaEmailLink,
   QaSignInError,
@@ -714,7 +715,7 @@ async function main() {
   let activePage: Page | undefined;
   let sessionId: string | undefined;
   let failure: string | undefined;
-  let setupStage: QaEmailLinkFailureStage = "prepare the QA browser";
+  let setupStage: QaEmailLinkFailureStage = "prepare the QA user";
   let identityVerified = false;
   const cleanups: (() => Promise<void>)[] = [];
   try {
@@ -863,7 +864,9 @@ async function main() {
     failure =
       emailLinkMode && !identityVerified && !signInFailed
         ? formatQaEmailLinkFailure(setupStage)
-        : detail;
+        : steps.length === 0
+          ? formatQaSetupFailure(setupStage, err)
+          : detail;
     const page = activePage;
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
