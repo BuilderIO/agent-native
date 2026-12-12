@@ -2536,6 +2536,7 @@ export default {
     screens: "Cadres",
     pages: "Pages",
     components: "Composants",
+    noComponents: "Aucun composant",
     resizeScreens: "Redimensionner la section des pages",
     thumbnail: "Miniature",
     addScreen: "Ajouter une page",

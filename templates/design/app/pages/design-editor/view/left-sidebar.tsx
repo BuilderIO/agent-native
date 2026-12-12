@@ -13,6 +13,7 @@ import {
 import { ClipboardIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { memo, type ReactElement } from "react";
 
+import { ComponentsPanel } from "@/components/design/ComponentsPanel";
 import {
   AssetLibraryPanel,
   DesignExtensionsPanel,
@@ -185,11 +186,12 @@ export function renderLeftSidebar({
     handleReorderPages,
     handleDeletePage,
   } = editorGenerationAndAccess;
-  const { handleTokensApplied } = editorFilesAndSaving;
+  const { designSourceType, handleTokensApplied } = editorFilesAndSaving;
   const { handleLayerLeave } = editorCanvasAndScreens;
   const { initialGenerationChromeLimited, resolveAssetScreenPoint } =
     editorLiveEditsAndPresence;
-  const { hoveredCodeLayerNode } = editorContentAndComponents;
+  const { hoveredCodeLayerNode, handleSelectComponentFromLibrary } =
+    editorContentAndComponents;
   const { designExtensionContext } = editorSelectionAndStyles;
   const { layersPanelRef } = editorExportAndHandoff;
   const {
@@ -316,6 +318,15 @@ export function renderLeftSidebar({
                 activeLeftPanel === "file" ? "flex" : "hidden",
               )}
             >
+              {designSourceType === "inline" ? (
+                <ComponentsPanel
+                  designId={id}
+                  selectedIds={layerPanelSelectedIds}
+                  onSelectComponent={(target) => {
+                    void handleSelectComponentFromLibrary(target);
+                  }}
+                />
+              ) : null}
               <div className="min-h-0 flex-1">
                 <LayersPanel
                   ref={layersPanelRef}

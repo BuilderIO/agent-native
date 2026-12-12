@@ -2535,6 +2535,7 @@ export default {
     screens: "Frames",
     pages: "Seiten",
     components: "Komponenten",
+    noComponents: "Keine Komponenten",
     resizeScreens: "Größe des Seitenbereichs ändern",
     thumbnail: "Miniaturansicht",
     addScreen: "Seite hinzufügen",

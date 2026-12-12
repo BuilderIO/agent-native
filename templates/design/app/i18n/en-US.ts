@@ -2405,6 +2405,7 @@ export default {
     screens: "Frames",
     pages: "Pages",
     components: "Components",
+    noComponents: "No components",
     resizeScreens: "Resize pages section",
     thumbnail: "Thumbnail",
     addScreen: "Add page",
