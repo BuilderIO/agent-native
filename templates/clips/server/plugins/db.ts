@@ -18,6 +18,7 @@ import {
   captureTablesMigration,
 } from "../lib/capture-tables-schema.js";
 import { orderMigrationsByVersion } from "../lib/migration-order.js";
+import { multipartStagingMigration } from "../lib/multipart-staging-schema.js";
 import { recordingMediaCleanupMigration } from "../lib/recording-media-cleanup-schema.js";
 import {
   uploadLeaseExpiry,
@@ -235,6 +236,12 @@ const captureMarkersMigrationEntry = {
   name: "clips-capture-markers",
   sql: captureMarkersMigration,
 }; // raw-sql-ok: fixed additive DDL with no runtime interpolation; db.spec.ts and motion-capture.test.ts apply it on PGlite.
+
+const multipartStagingMigrationEntry = {
+  version: 114,
+  name: "multipart-staging-parts",
+  sql: multipartStagingMigration,
+}; // raw-sql-ok: fixed additive DDL with no runtime interpolation; s3-upload-provider.test.ts applies it on PGlite.
 
 export const migrations = runMigrations(
   orderMigrationsByVersion([
@@ -1513,6 +1520,7 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
+    multipartStagingMigrationEntry,
   ]),
   { table: "clips_migrations" },
 );

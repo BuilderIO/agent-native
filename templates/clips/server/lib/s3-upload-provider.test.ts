@@ -1,4 +1,18 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createRequire } from "node:module";
+
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+const { PGlite } = createRequire(
+  new URL("../../../../packages/core/package.json", import.meta.url),
+)("@electric-sql/pglite");
 
 const mockResolveSecret = vi.fn();
 const mockPrefetchSecrets = vi.fn();
@@ -51,7 +65,26 @@ vi.mock("@agent-native/core/extensions/url-safety", () => ({
     mockIsBlockedExtensionUrlWithDns(...args),
   ssrfSafeFetch: (...args: any[]) => mockSsrfSafeFetch(...args),
 }));
+const stagingDb = vi.hoisted(() => ({
+  client: null as null | {
+    query: (
+      sql: string,
+      args?: unknown[],
+    ) => Promise<{ rows: unknown[]; affectedRows?: number }>;
+    exec: (sql: string) => Promise<unknown>;
+  },
+}));
+vi.mock("@agent-native/core/db", () => ({
+  getDbExec: () => ({
+    execute: async ({ sql, args = [] }: { sql: string; args?: unknown[] }) => {
+      if (!stagingDb.client) throw new Error("staging test db not ready");
+      const result = await stagingDb.client.query(sql, args);
+      return { rows: result.rows, rowsAffected: result.affectedRows ?? 0 };
+    },
+  }),
+}));
 
+import { multipartStagingMigration } from "./multipart-staging-schema.js";
 import {
   withMediaUploadCheckpoint,
   type ProducedMediaReference,
@@ -67,7 +100,118 @@ import {
   isS3ObjectUrlBoundToRecording,
   s3FileUploadProvider,
   s3ObjectSizeBytesByUrl,
+  sweepS3MultipartStaging,
 } from "./s3-upload-provider.js";
+
+type ResumableS3 = NonNullable<typeof s3FileUploadProvider.resumable>;
+
+function resumableS3(): ResumableS3 {
+  const resumable = s3FileUploadProvider.resumable;
+  if (!resumable) throw new Error("S3 provider has no resumable uploads");
+  return resumable;
+}
+
+async function abortS3Session(
+  session: Parameters<NonNullable<ResumableS3["abortSession"]>>[0],
+) {
+  const abort = resumableS3().abortSession;
+  if (!abort) throw new Error("S3 provider cannot abort resumable uploads");
+  await abort(session);
+}
+
+beforeAll(async () => {
+  const client = await PGlite.create("memory://");
+  await client.exec(multipartStagingMigration);
+  stagingDb.client = client;
+}, 60_000);
+
+beforeEach(async () => {
+  await stagingDb.client?.exec(`DELETE FROM multipart_staging_parts`);
+});
+
+afterAll(async () => {
+  await (stagingDb.client as { close?: () => Promise<void> } | null)?.close?.();
+});
+
+function useFakeS3() {
+  const values: Record<string, string> = {
+    S3_BUCKET: "clips-bucket",
+    S3_ACCESS_KEY_ID: "access",
+    S3_SECRET_ACCESS_KEY: "secret",
+    S3_ENDPOINT: "https://s3.example.com",
+  };
+  mockResolveSecret.mockImplementation(
+    async (key: string) => values[key] ?? null,
+  );
+  const objects = new Map<string, Uint8Array<ArrayBuffer>>();
+  const uploads = new Map<string, Map<number, Uint8Array<ArrayBuffer>>>();
+  let nextUpload = 0;
+  const noSuchUpload = () =>
+    new Response("<Error><Code>NoSuchUpload</Code></Error>", { status: 404 });
+  const fetchMock = vi.fn(async (rawUrl: string, init?: RequestInit) => {
+    const url = new URL(rawUrl);
+    const key = decodeURIComponent(
+      url.pathname.replace(/^\/clips-bucket\//, ""),
+    );
+    const method = init?.method ?? "GET";
+    const uploadId = url.searchParams.get("uploadId");
+    const body = init?.body
+      ? new Uint8Array(init.body as ArrayBuffer).slice()
+      : new Uint8Array(0);
+    if (method === "POST" && url.searchParams.has("uploads")) {
+      const id = `fake-upload-${++nextUpload}`;
+      uploads.set(id, new Map());
+      return new Response(
+        `<InitiateMultipartUploadResult><UploadId>${id}</UploadId></InitiateMultipartUploadResult>`,
+      );
+    }
+    if (uploadId) {
+      const parts = uploads.get(uploadId);
+      if (!parts) return noSuchUpload();
+      if (method === "PUT") {
+        const partNumber = Number(url.searchParams.get("partNumber"));
+        parts.set(partNumber, body);
+        return new Response(null, { headers: { ETag: `"p${partNumber}"` } });
+      }
+      if (method === "GET") return new Response("<ListPartsResult />");
+      if (method === "DELETE") {
+        uploads.delete(uploadId);
+        return new Response(null, { status: 204 });
+      }
+      if (method === "POST") {
+        const ordered = [...parts].sort(([a], [b]) => a - b);
+        const size = ordered.reduce((n, [, p]) => n + p.byteLength, 0);
+        const out = new Uint8Array(size);
+        let at = 0;
+        for (const [, p] of ordered) {
+          out.set(p, at);
+          at += p.byteLength;
+        }
+        objects.set(key, out);
+        uploads.delete(uploadId);
+        return new Response("<CompleteMultipartUploadResult />");
+      }
+    }
+    if (method === "PUT") {
+      objects.set(key, body);
+      return new Response(null, { status: 200 });
+    }
+    if (method === "GET" || method === "HEAD") {
+      const object = objects.get(key);
+      if (!object) return new Response(null, { status: 404 });
+      return new Response(method === "GET" ? object : null, {
+        headers: { "content-length": String(object.byteLength) },
+      });
+    }
+    if (method === "DELETE") {
+      objects.delete(key);
+      return new Response(null, { status: 204 });
+    }
+    return new Response(null, { status: 400 });
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return { objects, uploads, fetch: fetchMock };
+}
 
 describe("s3FileUploadProvider", () => {
   const originalEnv = { ...process.env };
@@ -1682,6 +1826,25 @@ describe("s3FileUploadProvider", () => {
     });
     session = { ...session, meta: { ...session.meta, ...second.updatedMeta } };
 
+    const stagingCalls = (method: string) =>
+      fetchMock.mock.calls.filter(
+        ([url, init]) =>
+          String(url).includes(".multipart/") &&
+          (init as RequestInit | undefined)?.method === method,
+      );
+    expect(stagingCalls("PUT")).toHaveLength(1);
+    expect(stagingCalls("GET")).toHaveLength(1);
+    const partBody = new Uint8Array(
+      fetchMock.mock.calls.find(([url]) =>
+        String(url).includes("partNumber=1&uploadId=upload-example"),
+      )?.[1]?.body as ArrayBuffer,
+    );
+    expect(partBody.byteLength).toBe(
+      firstChunk.byteLength + secondChunk.byteLength,
+    );
+    expect(partBody[0]).toBe(1);
+    expect(partBody[partBody.byteLength - 1]).toBe(2);
+
     await expect(
       resumable.completeSession(session, "recording-example.webm"),
     ).resolves.toBe(
@@ -1703,6 +1866,542 @@ describe("s3FileUploadProvider", () => {
     expect(
       new TextDecoder().decode(completeCall?.[1]?.body as ArrayBuffer),
     ).toContain("<ETag>&quot;part-1-example&quot;</ETag>");
+  });
+
+  it("rebuilds the same part when a retried chunk follows a lost session write", async () => {
+    const s3 = useFakeS3();
+    const mib = 1024 * 1024;
+    const resumable = resumableS3();
+    let session = await resumable.startSession(
+      "recording-retry.webm",
+      "video/webm",
+      20 * mib,
+    );
+    for (let i = 0; i < 4; i++) {
+      const res = await resumable.relayChunk(
+        session,
+        `bytes ${i * mib}-${(i + 1) * mib - 1}/*`,
+        new Uint8Array(mib).fill(i + 1),
+      );
+      session = { ...session, meta: { ...session.meta, ...res.updatedMeta } };
+    }
+    const stagingReads = () =>
+      s3.fetch.mock.calls.filter(
+        ([url, init]) =>
+          String(url).includes(".multipart/") &&
+          (init?.method ?? "GET") === "GET",
+      ).length;
+    expect(stagingReads()).toBe(0);
+    const fifth = new Uint8Array(mib).fill(5);
+    const range = `bytes ${4 * mib}-${5 * mib - 1}/*`;
+    const first = await resumable.relayChunk(session, range, fifth);
+    expect(stagingReads()).toBe(4);
+    const retried = await resumable.relayChunk(session, range, fifth);
+    expect(retried.updatedMeta).toEqual(first.updatedMeta);
+    const parts = s3.fetch.mock.calls.filter(([url]) =>
+      String(url).includes("partNumber=1&"),
+    );
+    expect(parts).toHaveLength(2);
+    for (const [, init] of parts) {
+      const body = new Uint8Array((init as RequestInit).body as ArrayBuffer);
+      expect(body.byteLength).toBe(5 * mib);
+      expect(body[0]).toBe(1);
+      expect(body[5 * mib - 1]).toBe(5);
+    }
+  });
+
+  it("finishes uploads that staged pending bytes in one bucket object before chunk staging", async () => {
+    const s3 = useFakeS3();
+    const resumable = resumableS3();
+    let session = await resumable.startSession(
+      "recording-legacy.webm",
+      "video/webm",
+      1024,
+    );
+    const legacyKey = "clips/.multipart/recording-legacy.webm.pending";
+    s3.objects.set(legacyKey, new Uint8Array([7, 7, 7]));
+    session = { ...session, meta: { ...session.meta, pendingBytes: 3 } };
+    const next = await resumable.relayChunk(
+      session,
+      "bytes 3-4/*",
+      new Uint8Array([8, 8]),
+    );
+    expect(next.updatedMeta).toEqual({ pendingBytes: 5 });
+    session = { ...session, meta: { ...session.meta, ...next.updatedMeta } };
+    const closed = await resumable.relayChunk(
+      session,
+      "bytes */5",
+      new Uint8Array(0),
+    );
+    expect(closed.updatedMeta).toMatchObject({
+      pendingBytes: 0,
+      parts: [{ partNumber: 1, sizeBytes: 5 }],
+    });
+    session = { ...session, meta: { ...session.meta, ...closed.updatedMeta } };
+    await resumable.completeSession(session, "recording-legacy.webm");
+    expect([...(s3.objects.get("clips/recording-legacy.webm") ?? [])]).toEqual([
+      7, 7, 7, 8, 8,
+    ]);
+    expect(
+      s3.fetch.mock.calls.filter(
+        ([url, init]) =>
+          String(url).endsWith(legacyKey) &&
+          (init as RequestInit | undefined)?.method === "GET",
+      ),
+    ).toHaveLength(1);
+    expect(s3.objects.has(legacyKey)).toBe(false);
+  });
+
+  describe("staged multipart chunks", () => {
+    const mib = 1024 * 1024;
+    const day = 24 * 60 * 60 * 1000;
+    const stagingRows = async () => {
+      const client = stagingDb.client;
+      if (!client) throw new Error("staging test db not ready");
+      const { rows } = await client.query(
+        `SELECT * FROM multipart_staging_parts ORDER BY byte_offset`,
+      );
+      return rows as Record<string, unknown>[];
+    };
+
+    async function stageTwoChunks(filename: string) {
+      const resumable = resumableS3();
+      let session = await resumable.startSession(
+        filename,
+        "video/webm",
+        20 * mib,
+      );
+      for (let i = 0; i < 2; i++) {
+        const res = await resumable.relayChunk(
+          session,
+          `bytes ${i * mib}-${(i + 1) * mib - 1}/*`,
+          new Uint8Array(mib).fill(i + 1),
+        );
+        session = { ...session, meta: { ...session.meta, ...res.updatedMeta } };
+      }
+      return { resumable, session };
+    }
+
+    it("writes chunk bytes to storage and keeps only references in SQL", async () => {
+      const s3 = useFakeS3();
+      const { session } = await stageTwoChunks("recording-refs.webm");
+      expect(session.meta.pendingBytes).toBe(2 * mib);
+
+      const rows = await stagingRows();
+      expect(rows).toHaveLength(2);
+      for (const [i, row] of rows.entries()) {
+        expect(Object.keys(row).sort()).toEqual([
+          "byte_length",
+          "byte_offset",
+          "created_at",
+          "object_key",
+          "probed_at",
+          "staging_key",
+          "storage_fingerprint",
+          "target_key",
+          "updated_at",
+          "upload_id",
+        ]);
+        expect(Number(row.byte_offset)).toBe(i * mib);
+        expect(row.byte_length).toBe(mib);
+        expect(row.upload_id).toBe(session.sessionId);
+        expect(String(row.object_key)).toMatch(
+          /^clips\/\.multipart\/recording-refs\.webm\.pending\//,
+        );
+        for (const value of Object.values(row)) {
+          expect(String(value).length).toBeLessThan(200);
+        }
+        const stored = s3.objects.get(String(row.object_key));
+        expect(stored?.byteLength).toBe(mib);
+        expect(stored?.[0]).toBe(i + 1);
+      }
+    });
+
+    it("keeps a paused upload's chunks past three days while its session can resume, then completes it", async () => {
+      const s3 = useFakeS3();
+      const staged = await stageTwoChunks("recording-paused.webm");
+      let session = staged.session;
+      const { resumable } = staged;
+
+      const swept = await sweepS3MultipartStaging("own", Date.now() + 4 * day);
+      expect(swept).toEqual({ checked: 1, cleared: 0 });
+      expect(await stagingRows()).toHaveLength(2);
+
+      for (let i = 2; i < 5; i++) {
+        const res = await resumable.relayChunk(
+          session,
+          `bytes ${i * mib}-${(i + 1) * mib - 1}/*`,
+          new Uint8Array(mib).fill(i + 1),
+        );
+        session = { ...session, meta: { ...session.meta, ...res.updatedMeta } };
+      }
+      const tail = await resumable.relayChunk(
+        session,
+        `bytes ${5 * mib}-${5 * mib + 9}/${5 * mib + 10}`,
+        new Uint8Array(10).fill(6),
+      );
+      session = { ...session, meta: { ...session.meta, ...tail.updatedMeta } };
+      await expect(
+        resumable.completeSession(session, "recording-paused.webm"),
+      ).resolves.toMatch(/clips\/recording-paused\.webm$/);
+
+      const video = s3.objects.get("clips/recording-paused.webm");
+      expect(video?.byteLength).toBe(5 * mib + 10);
+      for (let i = 0; i < 5; i++) expect(video?.[i * mib]).toBe(i + 1);
+      expect(video?.[5 * mib + 9]).toBe(6);
+      expect(await stagingRows()).toEqual([]);
+      expect(
+        [...s3.objects.keys()].filter((k) => k.includes(".multipart/")),
+      ).toEqual([]);
+    });
+
+    it("deletes an expired session's chunks from storage and their references from SQL", async () => {
+      const s3 = useFakeS3();
+      const live = await stageTwoChunks("recording-live.webm");
+      const expired = await stageTwoChunks("recording-expired.webm");
+      s3.uploads.delete(expired.session.sessionId);
+
+      expect(await sweepS3MultipartStaging("own")).toEqual({
+        checked: 0,
+        cleared: 0,
+      });
+
+      const swept = await sweepS3MultipartStaging(
+        "own",
+        Date.now() + 2 * 60 * 60 * 1000,
+      );
+      expect(swept).toEqual({ checked: 2, cleared: 1 });
+      const rows = await stagingRows();
+      expect(rows.map((row) => row.upload_id)).toEqual([
+        live.session.sessionId,
+        live.session.sessionId,
+      ]);
+      const stagedKeys = [...s3.objects.keys()].filter((k) =>
+        k.includes(".multipart/"),
+      );
+      expect(stagedKeys).toHaveLength(2);
+      expect(stagedKeys.every((k) => k.includes("recording-live.webm"))).toBe(
+        true,
+      );
+    });
+
+    it("drops an aborted session's chunks with the session", async () => {
+      const s3 = useFakeS3();
+      const { session } = await stageTwoChunks("recording-abort.webm");
+      await abortS3Session(session);
+      expect(await stagingRows()).toEqual([]);
+      expect(
+        [...s3.objects.keys()].filter((k) => k.includes(".multipart/")),
+      ).toEqual([]);
+    });
+
+    it.each(["after abort", "between abort's object and row deletes"])(
+      "leaves no staged object when a held chunk write lands %s",
+      async (when) => {
+        const s3 = useFakeS3();
+        const { session } = await stageTwoChunks("recording-abort-race.webm");
+        const bucketFetch = s3.fetch.getMockImplementation();
+        if (!bucketFetch) throw new Error("fake S3 has no fetch");
+        let releaseWrite = () => {};
+        const writeHeld = new Promise<void>((resolve) => {
+          releaseWrite = resolve;
+        });
+        let markWriting = () => {};
+        const writing = new Promise<void>((resolve) => {
+          markWriting = resolve;
+        });
+        let stale: Promise<unknown> = Promise.resolve();
+        let releasedDuringAbort = false;
+        s3.fetch.mockImplementation(async (rawUrl, init) => {
+          if (init?.method === "PUT" && rawUrl.includes(".multipart/")) {
+            markWriting();
+            await writeHeld;
+          }
+          const res = await bucketFetch(rawUrl, init);
+          if (
+            when !== "after abort" &&
+            !releasedDuringAbort &&
+            init?.method === "DELETE" &&
+            rawUrl.endsWith(`/${2 * mib}-${mib}`)
+          ) {
+            releasedDuringAbort = true;
+            releaseWrite();
+            await stale;
+          }
+          return res;
+        });
+
+        stale = resumableS3().relayChunk(
+          session,
+          `bytes ${2 * mib}-${3 * mib - 1}/*`,
+          new Uint8Array(mib).fill(3),
+        );
+        await writing;
+        await abortS3Session(session);
+        releaseWrite();
+        await stale;
+
+        expect(await stagingRows()).toEqual([]);
+        expect(
+          [...s3.objects.keys()].filter((k) => k.includes(".multipart/")),
+        ).toEqual([]);
+      },
+    );
+
+    it("reads a pending range staged in more chunks than one page of references", async () => {
+      const s3 = useFakeS3();
+      const client = stagingDb.client;
+      if (!client) throw new Error("staging test db not ready");
+      const resumable = resumableS3();
+      let session = await resumable.startSession(
+        "recording-tiny-chunks.webm",
+        "video/webm",
+        mib,
+      );
+      const first = await resumable.relayChunk(
+        session,
+        "bytes 0-0/*",
+        new Uint8Array([0]),
+      );
+      session = { ...session, meta: { ...session.meta, ...first.updatedMeta } };
+      const chunks = 10_001;
+      const { rows } = await client.query(
+        `INSERT INTO multipart_staging_parts
+           (staging_key, upload_id, byte_offset, byte_length, object_key,
+            target_key, storage_fingerprint, created_at, updated_at)
+         SELECT staging_key, upload_id, g, 1,
+                regexp_replace(object_key, '/0-1$', '/' || g || '-1'),
+                target_key, storage_fingerprint, created_at, updated_at
+         FROM multipart_staging_parts, generate_series(1, $1::int - 1) AS g
+         WHERE byte_offset = 0
+         RETURNING byte_offset, object_key`,
+        [chunks],
+      );
+      for (const row of rows as {
+        byte_offset: unknown;
+        object_key: string;
+      }[]) {
+        s3.objects.set(
+          row.object_key,
+          new Uint8Array([Number(row.byte_offset) % 251]),
+        );
+      }
+      session = { ...session, meta: { ...session.meta, pendingBytes: chunks } };
+
+      const closed = await resumable.relayChunk(
+        session,
+        `bytes */${chunks}`,
+        new Uint8Array(0),
+      );
+      expect(closed.updatedMeta).toMatchObject({
+        pendingBytes: 0,
+        parts: [{ partNumber: 1, sizeBytes: chunks }],
+      });
+      const part = s3.uploads.get(session.sessionId)?.get(1);
+      expect(part?.byteLength).toBe(chunks);
+      expect(part?.[chunks - 1]).toBe((chunks - 1) % 251);
+    }, 60_000);
+
+    it("reaches uploads past the oldest 25 when those stay active", async () => {
+      const s3 = useFakeS3();
+      const client = stagingDb.client;
+      if (!client) throw new Error("staging test db not ready");
+      const resumable = resumableS3();
+      const sessionIds: string[] = [];
+      for (let i = 0; i < 31; i++) {
+        const session = await resumable.startSession(
+          `recording-sweep-${i}.webm`,
+          "video/webm",
+          mib,
+        );
+        await resumable.relayChunk(session, "bytes 0-0/*", new Uint8Array([i]));
+        await client.query(
+          `UPDATE multipart_staging_parts SET updated_at = $1 WHERE upload_id = $2`,
+          [
+            new Date(Date.UTC(2026, 0, 1, 0, i)).toISOString(),
+            session.sessionId,
+          ],
+        );
+        sessionIds.push(session.sessionId);
+      }
+      const newest = sessionIds[30] ?? "";
+      s3.uploads.delete(newest);
+
+      const now = Date.now();
+      expect(await sweepS3MultipartStaging("own", now)).toEqual({
+        checked: 25,
+        cleared: 0,
+      });
+      expect(await sweepS3MultipartStaging("own", now)).toEqual({
+        checked: 6,
+        cleared: 1,
+      });
+      const left = (await stagingRows()).map((row) => row.upload_id);
+      expect(left).toHaveLength(30);
+      expect(left).not.toContain(newest);
+    });
+
+    it("keeps staged chunks when ListParts fails without NoSuchUpload", async () => {
+      const s3 = useFakeS3();
+      const { session } = await stageTwoChunks("recording-bucket-error.webm");
+      const bucketFetch = s3.fetch.getMockImplementation();
+      if (!bucketFetch) throw new Error("fake S3 has no fetch");
+      let listParts = () =>
+        new Response("<Error><Code>NoSuchBucket</Code></Error>", {
+          status: 404,
+        });
+      s3.fetch.mockImplementation(async (rawUrl, init) =>
+        (init?.method ?? "GET") === "GET" &&
+        new URL(rawUrl).searchParams.has("uploadId")
+          ? listParts()
+          : bucketFetch(rawUrl, init),
+      );
+
+      expect(
+        await sweepS3MultipartStaging("own", Date.now() + 2 * 60 * 60 * 1000),
+      ).toEqual({ checked: 1, cleared: 0 });
+      listParts = () => new Response(null, { status: 404 });
+      expect(
+        await sweepS3MultipartStaging("own", Date.now() + 4 * 60 * 60 * 1000),
+      ).toEqual({ checked: 1, cleared: 0 });
+
+      const rows = await stagingRows();
+      expect(rows.map((row) => row.upload_id)).toEqual([
+        session.sessionId,
+        session.sessionId,
+      ]);
+      for (const row of rows) {
+        expect(s3.objects.has(String(row.object_key))).toBe(true);
+      }
+    });
+
+    it("completes after a lost session write when the retry splits the chunk differently", async () => {
+      const s3 = useFakeS3();
+      const resumable = resumableS3();
+      let session = await resumable.startSession(
+        "recording-resplit.webm",
+        "video/webm",
+        20 * mib,
+      );
+      const merge = (res: { updatedMeta?: Record<string, unknown> }) => {
+        session = { ...session, meta: { ...session.meta, ...res.updatedMeta } };
+      };
+      for (let i = 0; i < 4; i++) {
+        merge(
+          await resumable.relayChunk(
+            session,
+            `bytes ${i * mib}-${(i + 1) * mib - 1}/*`,
+            new Uint8Array(mib).fill(i + 1),
+          ),
+        );
+      }
+      const tail = new Uint8Array(2 * mib).fill(5);
+      await resumable.relayChunk(
+        session,
+        `bytes ${4 * mib}-${6 * mib - 1}/*`,
+        tail,
+      );
+      merge(
+        await resumable.relayChunk(
+          session,
+          `bytes ${4 * mib}-${5 * mib - 1}/*`,
+          tail.subarray(0, mib),
+        ),
+      );
+      merge(
+        await resumable.relayChunk(
+          session,
+          `bytes ${5 * mib}-${6 * mib - 1}/${6 * mib}`,
+          tail.subarray(mib),
+        ),
+      );
+      await resumable.completeSession(session, "recording-resplit.webm");
+
+      const video = s3.objects.get("clips/recording-resplit.webm");
+      expect(video?.byteLength).toBe(6 * mib);
+      for (let i = 0; i < 5; i++) expect(video?.[i * mib]).toBe(i + 1);
+      expect(video?.[6 * mib - 1]).toBe(5);
+      expect(await stagingRows()).toEqual([]);
+    });
+
+    it("keeps pending bytes readable when a stale attempt stages the same offset with a different split", async () => {
+      const s3 = useFakeS3();
+      const resumable = resumableS3();
+      let session = await resumable.startSession(
+        "recording-race.webm",
+        "video/webm",
+        20 * mib,
+      );
+      const merge = (res: { updatedMeta?: Record<string, unknown> }) => {
+        session = { ...session, meta: { ...session.meta, ...res.updatedMeta } };
+      };
+      merge(
+        await resumable.relayChunk(
+          session,
+          `bytes 0-${mib - 1}/*`,
+          new Uint8Array(mib).fill(1),
+        ),
+      );
+
+      const bucketFetch = s3.fetch.getMockImplementation();
+      if (!bucketFetch) throw new Error("fake S3 has no fetch");
+      let releaseStale = () => {};
+      const staleHeld = new Promise<void>((resolve) => {
+        releaseStale = resolve;
+      });
+      let markStaleWriting = () => {};
+      const staleWriting = new Promise<void>((resolve) => {
+        markStaleWriting = resolve;
+      });
+      s3.fetch.mockImplementation(async (rawUrl, init) => {
+        const body = init?.body as ArrayBuffer | undefined;
+        if (
+          init?.method === "PUT" &&
+          rawUrl.includes(".multipart/") &&
+          body?.byteLength === 2 * mib
+        ) {
+          markStaleWriting();
+          await staleHeld;
+        }
+        return bucketFetch(rawUrl, init);
+      });
+
+      const pair = new Uint8Array(2 * mib).fill(2);
+      const stale = resumable.relayChunk(
+        session,
+        `bytes ${mib}-${3 * mib - 1}/*`,
+        pair,
+      );
+      await staleWriting;
+      merge(
+        await resumable.relayChunk(
+          session,
+          `bytes ${mib}-${2 * mib - 1}/*`,
+          pair.subarray(0, mib),
+        ),
+      );
+      releaseStale();
+      await stale;
+
+      merge(
+        await resumable.relayChunk(
+          session,
+          `bytes ${2 * mib}-${5 * mib - 1}/${5 * mib}`,
+          new Uint8Array(3 * mib).fill(3),
+        ),
+      );
+      await resumable.completeSession(session, "recording-race.webm");
+
+      const video = s3.objects.get("clips/recording-race.webm");
+      expect(video?.byteLength).toBe(5 * mib);
+      expect(video?.[0]).toBe(1);
+      expect(video?.[mib]).toBe(2);
+      expect(video?.[2 * mib]).toBe(3);
+      expect(await stagingRows()).toEqual([]);
+      expect(
+        [...s3.objects.keys()].filter((k) => k.includes(".multipart/")),
+      ).toEqual([]);
+    });
   });
 
   it("commits a staged final part and aborts incomplete multipart uploads", async () => {
