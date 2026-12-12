@@ -4100,7 +4100,7 @@ async function fileTakePending(sourceId: string) {
 }
 
 export async function readGitHubRowStatus(documentId: string) {
-  // guard:allow-unscoped — the caller checked editor access to this page first.
+  // guard:allow-unscoped — the caller checked access to this page first.
   const rows = await getDb()
     .select({
       sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,

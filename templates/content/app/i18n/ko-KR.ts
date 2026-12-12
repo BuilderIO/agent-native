@@ -36,12 +36,27 @@ const database = {
   githubLinkTitle: "GitHub 폴더 연결",
   githubNewCollectionTitle: "GitHub 폴더로 새 컬렉션 만들기",
   githubLinkDescription:
-    "폴더의 문서가 여기에 보기 전용 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
+    "폴더의 문서가 여기에 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
   githubNewCollectionDescription:
-    "Content가 폴더 이름으로 컬렉션을 만듭니다. 폴더의 문서가 그 컬렉션에 보기 전용 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
+    "Content가 폴더 이름으로 컬렉션을 만듭니다. 폴더의 문서가 그 컬렉션에 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
   githubLinkUrlLabel: "GitHub 폴더 링크",
   githubLinkUrlHelp: "GitHub에서 폴더를 연 다음 브라우저의 주소를 복사하세요.",
   githubLinkCheck: "폴더 확인",
+  githubModeHeading: "편집",
+  githubModeViewOnly: "보기 전용",
+  githubModeViewOnlyHelp:
+    "페이지를 바꾸려면 GitHub에서 해당 파일을 편집하세요.",
+  githubModeReview: "편집 가능",
+  githubModeReviewHelp:
+    "페이지를 여기서 편집하고, 푸시할 때마다 그 편집과 병합됩니다.",
+  githubModeBotNotInstalled:
+    "여기서 편집하려면 이 저장소에 Content의 GitHub 봇이 필요합니다.",
+  githubModeInstallBot: "GitHub에서 봇 설치",
+  githubModeCheckAgain: "다시 확인",
+  githubModeBotSuspended:
+    "이 저장소에서 Content의 GitHub 봇이 일시 중지되었습니다. 저장소 관리자가 GitHub 설정에서 다시 켤 수 있습니다.",
+  githubModeBotUnreachable:
+    "이 저장소의 Content GitHub 봇을 확인하지 못했습니다.",
   githubLinkReading: "GitHub에서 폴더를 읽는 중…",
   githubConnectChecking: "GitHub 연동 상태를 확인하는 중…",
   githubConnectPrompt:
@@ -195,6 +210,8 @@ const database = {
     "페이지 내용 불러오는 중: {{total}}개 중 {{done}}개",
   sourceEditingGitHub:
     "이 페이지는 여기서 편집할 수 없습니다. GitHub에서 편집하세요.",
+  sourceEditingGitHubReview:
+    "이 페이지는 여기서 편집할 수 있습니다. 편집 내용은 Content에 남고, GitHub에 푸시할 때마다 병합됩니다.",
   sourceEditingNotion:
     "Notion의 세부 정보는 여기서 편집할 수 없습니다. Notion에서 편집하세요.",
   sourceEditingBuilderDetails:
@@ -821,6 +838,17 @@ const editor = {
   githubSourceReadOnly:
     "보기 전용. 이 페이지는 GitHub의 파일을 따르며 푸시할 때마다 업데이트됩니다.",
   githubSourceOpenFile: "GitHub에서 열기",
+  githubSourceReview:
+    "이 페이지는 GitHub의 파일을 따릅니다. 여기서 한 편집은 Content에 남고, 푸시할 때마다 병합됩니다.",
+  githubSourceConflict:
+    "GitHub 푸시가 여기서도 편집된 부분을 바꿔서, 이 페이지는 편집 내용을 유지하고 해당 버전의 파일을 건너뛰었습니다.",
+  githubSourceUseFile: "GitHub 버전 사용",
+  githubSourceUseFileConfirmTitle: "이 페이지에 GitHub 버전을 사용할까요?",
+  githubSourceUseFileConfirmBody:
+    "페이지의 텍스트, 제목, 열이 파일의 내용으로 바뀝니다. 이전 텍스트와 제목은 기록에 남지만 이전 열 값은 남지 않습니다.",
+  githubSourceTakingFile: "GitHub 버전을 가져오는 중…",
+  githubSourceUseFileFailed:
+    "GitHub 버전을 가져오지 못했습니다. 다시 시도하세요.",
   syncedPageBuilder: "이 페이지는 Builder의 {{name}} 모델에서 가져왔습니다.",
   syncedPageBuilderReadOnly:
     "여기서 편집한 내용은 Builder로 보내지지 않습니다.",

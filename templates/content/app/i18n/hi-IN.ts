@@ -37,12 +37,26 @@ const database = {
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
   githubLinkDescription:
-    "इसके दस्तावेज़ यहाँ केवल पढ़ने योग्य पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
+    "इसके दस्तावेज़ यहाँ पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
   githubNewCollectionDescription:
-    "Content फ़ोल्डर के नाम से एक संग्रह बनाता है। इसके दस्तावेज़ वहाँ केवल पढ़ने योग्य पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
+    "Content फ़ोल्डर के नाम से एक संग्रह बनाता है। इसके दस्तावेज़ वहाँ पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
   githubLinkUrlLabel: "GitHub फ़ोल्डर का लिंक",
   githubLinkUrlHelp: "GitHub पर फ़ोल्डर खोलें और अपने ब्राउज़र से उसका पता कॉपी करें।",
   githubLinkCheck: "फ़ोल्डर जाँचें",
+  githubModeHeading: "संपादन",
+  githubModeViewOnly: "केवल देखने के लिए",
+  githubModeViewOnlyHelp: "पेज बदलने के लिए GitHub पर उसकी फ़ाइल संपादित करें।",
+  githubModeReview: "संपादन योग्य",
+  githubModeReviewHelp:
+    "पेज यहाँ संपादित होते हैं, और हर push उन बदलावों के साथ मर्ज होता है।",
+  githubModeBotNotInstalled:
+    "यहाँ संपादन के लिए इस रिपॉज़िटरी पर Content का GitHub बॉट होना चाहिए।",
+  githubModeInstallBot: "GitHub पर बॉट इंस्टॉल करें",
+  githubModeCheckAgain: "फिर से जाँचें",
+  githubModeBotSuspended:
+    "इस रिपॉज़िटरी पर Content का GitHub बॉट निलंबित है। रिपॉज़िटरी को प्रबंधित करने वाला व्यक्ति GitHub की सेटिंग में उसे फिर से चालू कर सकता है।",
+  githubModeBotUnreachable:
+    "इस रिपॉज़िटरी पर Content का GitHub बॉट जाँचा नहीं जा सका।",
   githubLinkReading: "GitHub पर फ़ोल्डर पढ़ा जा रहा है…",
   githubConnectChecking: "आपका GitHub कनेक्शन जाँचा जा रहा है…",
   githubConnectPrompt: "अपना GitHub खाता कनेक्ट करें ताकि Content आपके फ़ोल्डर पढ़ सके।",
@@ -188,6 +202,8 @@ const database = {
   sourceLoadingPageContent: "पेज की सामग्री लोड हो रही है: {{total}} में से {{done}}",
   sourceEditingGitHub:
     "आप इन पेजों को यहाँ संपादित नहीं कर सकते। इन्हें GitHub पर संपादित करें।",
+  sourceEditingGitHubReview:
+    "आप इन पेजों को यहाँ संपादित कर सकते हैं। बदलाव Content में रहते हैं, और GitHub पर हर push उनके साथ मर्ज होता है।",
   sourceEditingNotion:
     "आप Notion के विवरण यहाँ संपादित नहीं कर सकते। इन्हें Notion में संपादित करें।",
   sourceEditingBuilderDetails:
@@ -800,6 +816,16 @@ const editor = {
   githubSourceReadOnly:
     "केवल देखने के लिए। यह पेज GitHub की एक फ़ाइल का अनुसरण करता है और हर push के बाद अपडेट होता है।",
   githubSourceOpenFile: "GitHub में खोलें",
+  githubSourceReview:
+    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। यहाँ किए गए बदलाव Content में रहते हैं, और हर push उनके साथ मर्ज होता है।",
+  githubSourceConflict:
+    "GitHub पर एक push ने कुछ ऐसा बदला जो यहाँ भी संपादित हुआ था, इसलिए इस पेज ने अपने बदलाव रखे और फ़ाइल का वह संस्करण छोड़ दिया।",
+  githubSourceUseFile: "GitHub का संस्करण इस्तेमाल करें",
+  githubSourceUseFileConfirmTitle: "इस पेज का GitHub संस्करण इस्तेमाल करें?",
+  githubSourceUseFileConfirmBody:
+    "पेज का टेक्स्ट, शीर्षक और कॉलम फ़ाइल वाले हो जाएँगे। पहले का टेक्स्ट और शीर्षक इतिहास में रहेंगे; कॉलम के पुराने मान नहीं।",
+  githubSourceTakingFile: "GitHub का संस्करण लिया जा रहा है…",
+  githubSourceUseFileFailed: "GitHub का संस्करण नहीं लिया जा सका। फिर से कोशिश करें।",
   syncedPageBuilder: "यह पेज Builder में {{name}} मॉडल से आता है।",
   syncedPageBuilderReadOnly: "यहाँ किए गए बदलाव Builder को नहीं भेजे जाते।",
   syncedPageBuilderStageOnly:

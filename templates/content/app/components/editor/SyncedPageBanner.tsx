@@ -1,18 +1,33 @@
+import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import type {
   ContentDatabaseResponse,
   ContentDatabaseSource,
   Document,
 } from "@shared/api";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
+import { toast } from "sonner";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import {
   isContentDatabaseUnavailable,
   useContentDatabaseById,
   useContentDatabaseRowSourceOverlays,
 } from "@/hooks/use-content-database";
+import { documentQueryFilter } from "@/lib/document-query";
 
 import { builderSourceWriteMode } from "./database/builder-source-progress";
+import { dbText } from "./database/text";
 
 function SyncedPageLine({
   provider,
@@ -59,6 +74,67 @@ function UnreadableSourceLine({ retry }: { retry: () => void }) {
       >
         {t("editor.syncedPageCheckAgain")}
       </button>
+    </SyncedPageLine>
+  );
+}
+
+function GitHubConflictLine({
+  documentId,
+  takingFile,
+  link,
+}: {
+  documentId: string;
+  takingFile: boolean;
+  link: { href: string; label: string } | null;
+}) {
+  const t = useT();
+  const queryClient = useQueryClient();
+  const [confirming, setConfirming] = useState(false);
+  const resolve = useActionMutation<
+    { applied: boolean },
+    { documentId: string }
+  >("resolve-github-sync-conflict", {
+    onSettled: () =>
+      queryClient.invalidateQueries(documentQueryFilter(documentId)),
+    onError: () => {
+      toast.error(t("editor.githubSourceUseFileFailed"));
+    },
+  });
+  if (takingFile || resolve.isPending) {
+    return (
+      <SyncedPageLine provider="github" link={link}>
+        {t("editor.githubSourceTakingFile")}
+      </SyncedPageLine>
+    );
+  }
+  return (
+    <SyncedPageLine provider="github" link={link}>
+      {t("editor.githubSourceConflict")}{" "}
+      <button
+        type="button"
+        className="underline underline-offset-2 hover:text-foreground"
+        onClick={() => setConfirming(true)}
+      >
+        {t("editor.githubSourceUseFile")}
+      </button>
+      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t("editor.githubSourceUseFileConfirmTitle")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("editor.githubSourceUseFileConfirmBody")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{dbText("cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => resolve.mutate({ documentId })}>
+              {t("editor.githubSourceUseFile")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </SyncedPageLine>
   );
 }
@@ -128,19 +204,24 @@ export function SyncedPageBanner({ document }: { document: Document }) {
   );
 
   if (document.source?.mode === "github") {
+    const fileLink = document.source.url
+      ? { href: document.source.url, label: t("editor.githubSourceOpenFile") }
+      : null;
+    const review = document.source.writeMode === "review";
+    if (review && document.source.syncState) {
+      return (
+        <GitHubConflictLine
+          documentId={document.id}
+          takingFile={document.source.syncState === "taking-file"}
+          link={fileLink}
+        />
+      );
+    }
     return (
-      <SyncedPageLine
-        provider="github"
-        link={
-          document.source.url
-            ? {
-                href: document.source.url,
-                label: t("editor.githubSourceOpenFile"),
-              }
-            : null
-        }
-      >
-        {t("editor.githubSourceReadOnly")}
+      <SyncedPageLine provider="github" link={fileLink}>
+        {review
+          ? t("editor.githubSourceReview")
+          : t("editor.githubSourceReadOnly")}
       </SyncedPageLine>
     );
   }

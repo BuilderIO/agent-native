@@ -112,13 +112,13 @@ const BLOCKED_MESSAGES: Record<GitHubLinkBlockedReason, string> = {
   "system-collection": "This collection can't be linked to a GitHub folder.",
 };
 
-function writeModes(bot: GitHubBotStatus): GitHubSourceMode[] {
+export function writeModes(bot: GitHubBotStatus): GitHubSourceMode[] {
   return bot.status === "ready"
     ? ["view_only", GITHUB_REVIEW_WRITE_MODE]
     : ["view_only"];
 }
 
-function botBlockedError(bot: GitHubBotStatus) {
+export function botBlockedError(bot: GitHubBotStatus) {
   if (bot.status === "not-set-up") {
     return new ActionContractError(
       "Editable GitHub collections need Content's GitHub bot, which isn't set up here. Link it view only.",

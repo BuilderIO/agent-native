@@ -178,6 +178,28 @@ describe("The GitHub step in Sources", () => {
     expect(onUnlinked).toHaveBeenCalledTimes(1);
   });
 
+  it("says a folder linked for editing lets people edit its pages here", () => {
+    const editable = {
+      ...github,
+      metadata: {
+        ...github.metadata,
+        github: { ...github.metadata.github, mode: "review" },
+      },
+    } as unknown as ContentDatabaseSource;
+    renderUi(
+      <GitHubSourcePanel
+        place={place}
+        sources={[editable]}
+        onUnlinked={vi.fn()}
+      />,
+    );
+    const text = document.body.textContent ?? "";
+    expect(text).toContain(
+      "Edit these pages here. Edits stay in Content, and each push to GitHub merges with them.",
+    );
+    expect(text).not.toContain("You can’t edit these pages here.");
+  });
+
   it("shows a stopped sync's problem and fix in place of Up to date", () => {
     renderUi(
       <GitHubSourcePanel

@@ -3,11 +3,24 @@ import type { ContentDatabaseSource, Document } from "@shared/api";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { messagesByLocale } from "@/i18n-data";
-import { renderUi } from "@/test-utils/render-ui";
+import { click, renderUi } from "@/test-utils/render-ui";
 
 const collection = vi.hoisted(() => ({
   read: vi.fn(),
   rowOverlays: vi.fn(),
+}));
+const resolver = vi.hoisted(() => ({
+  action: "",
+  mutate: vi.fn(),
+  isPending: false,
+}));
+
+vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+  useActionMutation: (action: string) => {
+    resolver.action = action;
+    return resolver;
+  },
 }));
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
@@ -106,6 +119,78 @@ describe("Synced page banner", () => {
       "https://github.com/acme/handbook/blob/main/docs/a.md",
     );
     expect(collection.read).toHaveBeenCalledWith(null);
+  });
+
+  it("says edits on a review page stay in Content and merge with each push", () => {
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          source: {
+            mode: "github",
+            writeMode: "review",
+            url: "https://github.com/acme/handbook/blob/main/docs/a.md",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "Edits here stay in Content, and each push merges with them.",
+    );
+    expect(banner()?.textContent).not.toContain("View only");
+  });
+
+  it("offers GitHub's version of a held page, after asking", async () => {
+    resolver.mutate.mockReset();
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "conflicted",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "this page kept its edits and skipped that version of the file",
+    );
+    const offer = Array.from(banner()?.querySelectorAll("button") ?? []).find(
+      (candidate) => candidate.textContent === "Use GitHub's version",
+    );
+    if (!offer) throw new Error("No offer to use GitHub's version");
+    await click(offer);
+    expect(resolver.mutate).not.toHaveBeenCalled();
+
+    const confirm = document.querySelector('[role="alertdialog"]');
+    expect(confirm?.textContent).toContain(
+      "Earlier text and the title stay in History",
+    );
+    const take = Array.from(confirm?.querySelectorAll("button") ?? []).find(
+      (candidate) => candidate.textContent === "Use GitHub's version",
+    );
+    if (!take) throw new Error("No confirm button");
+    await click(take);
+    expect(resolver.action).toBe("resolve-github-sync-conflict");
+    expect(resolver.mutate).toHaveBeenCalledWith({ documentId: "page-1" });
+  });
+
+  it("says a held page is taking GitHub's version", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "taking-file",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain("Taking GitHub's version…");
+    expect(banner()?.querySelector("button")).toBe(null);
   });
 
   it.each([

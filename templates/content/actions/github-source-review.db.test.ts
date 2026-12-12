@@ -142,6 +142,8 @@ let updateDocument: typeof import("./update-document.js").default;
 let deleteDocument: typeof import("./delete-document.js").default;
 let setProperty: typeof import("./set-document-property.js").default;
 let resolveConflict: typeof import("./resolve-github-sync-conflict.js").default;
+let createCollection: typeof import("./create-github-collection.js").default;
+let getDocument: typeof import("./get-document.js").default;
 let liveCopyPage: typeof import("../server/test-support/live-copy-page.js");
 let liveBodyWriterGate: typeof import("../server/lib/live-body-writer.js").liveBodyWriterGate;
 let spaceId: string;
@@ -173,6 +175,8 @@ beforeAll(async () => {
   deleteDocument = (await import("./delete-document.js")).default;
   setProperty = (await import("./set-document-property.js")).default;
   resolveConflict = (await import("./resolve-github-sync-conflict.js")).default;
+  createCollection = (await import("./create-github-collection.js")).default;
+  getDocument = (await import("./get-document.js")).default;
   liveCopyPage = await import("../server/test-support/live-copy-page.js");
   ({ liveBodyWriterGate } = await import("../server/lib/live-body-writer.js"));
   await as(() =>
@@ -412,6 +416,35 @@ describe("a GitHub folder linked for review", () => {
     expect(await writeModes(database.id)).toEqual(["review", "review"]);
   });
 
+  it("makes a new collection for review only where the bot is on the repository", async () => {
+    github.commit(FILES);
+    const create = (args: { mode?: "review"; dryRun?: true }) =>
+      as(() => createCollection.run({ url: FOLDER_URL, spaceId, ...args }));
+    const collectionsBefore = (
+      await getDb().select().from(schema.contentDatabases)
+    ).length;
+
+    bot.status = { status: "not-installed", installUrl: INSTALL_URL };
+    expect(await create({ dryRun: true })).toMatchObject({
+      modes: ["view_only"],
+      bot: { status: "not-installed", installUrl: INSTALL_URL },
+    });
+    expect(await failure(create({ mode: "review" }))).toMatchObject({
+      errorCode: "GITHUB_BOT_NOT_INSTALLED",
+    });
+    expect((await getDb().select().from(schema.contentDatabases)).length).toBe(
+      collectionsBefore,
+    );
+
+    bot.status = { status: "ready" };
+    expect(await create({ dryRun: true })).toMatchObject({
+      modes: ["view_only", "review"],
+    });
+    const made = await create({ mode: "review" });
+    if (made.dryRun) throw new Error("Expected a new collection");
+    expect(await writeModes(made.database.id)).toEqual(["review", "review"]);
+  });
+
   it("lets people edit a page's text, title and columns, but not trash it", async () => {
     const { database, guide } = await linkForReview();
     const order = await column(database.id, "order");
@@ -495,6 +528,13 @@ describe("a GitHub folder linked for review", () => {
       ),
     });
     expect(held.blobSha).toBe(github.blobSha(GUIDE));
+    expect(
+      (await as(() => getDocument.run({ id: guide.documentId }))).source,
+    ).toMatchObject({
+      mode: "github",
+      writeMode: "review",
+      syncState: "conflicted",
+    });
 
     github.commit({
       ...guideWith((text) =>
@@ -517,6 +557,9 @@ describe("a GitHub folder linked for review", () => {
     expect(taken.content).toContain("Second, as GitHub has it.");
     expect(taken.content).not.toContain("Second, as we like it.");
     expect(await rowState(guide.documentId)).not.toHaveProperty("conflict");
+    expect(
+      (await as(() => getDocument.run({ id: guide.documentId }))).source,
+    ).not.toHaveProperty("syncState");
     expect(
       (await history(guide.documentId)).some((entry) =>
         entry.content.includes("Second, as we like it."),

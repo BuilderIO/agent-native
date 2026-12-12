@@ -133,6 +133,8 @@ function dryRun(
     dryRun: true,
     database: {} as LinkGitHubFolderResponse["database"],
     preview,
+    bot: { status: "not-set-up" },
+    modes: ["view_only"],
     canLink: true,
     blocked: null,
     blockedReason: null,
@@ -155,6 +157,14 @@ function queryButton(name: string) {
       (candidate) => candidate.textContent?.trim() === name,
     ) ?? null
   );
+}
+
+function radio(value: string) {
+  const match = document.querySelector<HTMLButtonElement>(
+    `[role="radio"][value="${value}"]`,
+  );
+  if (!match) throw new Error(`No "${value}" choice`);
+  return match;
 }
 
 function urlInput() {
@@ -388,6 +398,7 @@ describe("GitHub link dialog", () => {
     expect(lastLink()?.args).toEqual({
       databaseId: "database-1",
       url: FOLDER_URL,
+      mode: "view_only",
     });
     expect(document.body.textContent).toContain(
       "Bringing in 4 pages from GitHub…",
@@ -540,6 +551,91 @@ describe("GitHub link dialog", () => {
     });
   });
 
+  it("leaves the editing choice out where no GitHub bot is set up", async () => {
+    renderDialog();
+    await checkFolder();
+    expect(document.querySelector("[data-github-mode-choice]")).toBe(null);
+  });
+
+  it("links the folder for editing when the bot is on the repository", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    const choice = document.querySelector("[data-github-mode-choice]");
+    expect(choice?.textContent).toContain("View only");
+    expect(choice?.textContent).toContain("Editable");
+    await click(radio("review"));
+
+    await click(button("Link 4 pages"));
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
+      mode: "review",
+    });
+  });
+
+  it("links to the bot's install page and checks again on return", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({
+        bot: {
+          status: "not-installed",
+          installUrl: "https://github.com/apps/content/installations/new",
+        },
+        modes: ["view_only"],
+      }),
+    );
+    expect(radio("review").disabled).toBe(true);
+    const install = Array.from(document.querySelectorAll("a")).find((anchor) =>
+      anchor.textContent.includes("Install the bot on GitHub"),
+    );
+    expect(install?.getAttribute("href")).toBe(
+      "https://github.com/apps/content/installations/new",
+    );
+    expect(install?.getAttribute("target")).toBe("_blank");
+
+    const checksBefore = calls.link.length;
+    await act(async () => {
+      install?.addEventListener("click", (event) => event.preventDefault(), {
+        once: true,
+      });
+      install?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true }),
+      );
+    });
+    await act(async () => {
+      window.dispatchEvent(new Event("focus"));
+    });
+    expect(calls.link.length).toBe(checksBefore + 1);
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
+      dryRun: true,
+    });
+    await answer(
+      lastLink(),
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    expect(radio("review").disabled).toBe(false);
+  });
+
+  it("checks the bot again when asked", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "unreachable" }, modes: ["view_only"] }),
+    );
+    expect(
+      document.querySelector('[data-github-bot="unreachable"]')?.textContent,
+    ).toContain("Couldn't check Content's GitHub bot");
+    await click(button("Check again"));
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
+      dryRun: true,
+    });
+  });
+
   it("checks a pasted link right away", async () => {
     renderDialog();
     const input = urlInput();
@@ -582,6 +678,8 @@ describe("GitHub link dialog", () => {
       dryRun: true,
       preview,
       title: "docs",
+      bot: { status: "not-set-up" },
+      modes: ["view_only"],
       summary: "",
     } satisfies CreateGitHubCollectionResponse);
 
@@ -590,6 +688,7 @@ describe("GitHub link dialog", () => {
       url: FOLDER_URL,
       spaceId: "space-1",
       parentId: null,
+      mode: "view_only",
     });
     await answer(lastCreate(), {
       dryRun: false,
