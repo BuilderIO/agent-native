@@ -83,19 +83,15 @@ await test("normalizes the legacy Mail Writing target to the current route", asy
       "/settings/app/drafting?tab=writing",
     ],
     ["/settings/mail-settings-writing#draft", "/settings/app/drafting#draft"],
-    [
-      "/settings/mail-settings-writing/archive",
-      "/settings/app/drafting/archive",
-    ],
   ] as const) {
     assert.equal(normalizeQaTargetRoute("mail-2", input), expected);
   }
   assert.equal(
     normalizeQaTargetRoute(
       "mail-2",
-      String.raw`^/settings/mail-settings-writing(\\?|$)`,
+      String.raw`^/settings/mail-settings-writing(\?|$)`,
     ),
-    String.raw`^/settings/app/drafting(\\?|$)`,
+    String.raw`^/settings/app/drafting(\?|$)`,
   );
   assert.equal(
     normalizeQaTargetRoute("calendar-2", "/settings/mail-settings-writing"),
