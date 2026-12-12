@@ -28862,8 +28862,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (rerouteStaleSelectionHandleHitToMove(e)) return;
       if (
         e.target instanceof Element &&
-        (e.target.getAttribute("data-agent-native-radius-handle") || "")
-          .indexOf("vertex-") !== 0 &&
+        (
+          e.target.getAttribute("data-agent-native-radius-handle") || ""
+        ).indexOf("vertex-") !== 0 &&
         e.target.getAttribute("data-agent-native-radius-handle")
       ) {
         activeRadiusPointerId = e.pointerId;
