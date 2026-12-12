@@ -1,11 +1,17 @@
+import { isActionDefinitionError } from "@agent-native/core/action";
 import { getOrgContext } from "@agent-native/core/org";
 import {
+  autoDiscoverActions,
   createAgentChatPlugin,
   getBuilderWorkspaceUrl,
   registerAgentContextAgentFilter,
+  type ActionEntry,
 } from "@agent-native/core/server";
 
-import { resolveDispatchActions } from "../../actions/index.js";
+import {
+  dispatchActions,
+  resolveDispatchActions,
+} from "../../actions/index.js";
 import { hideHostedAppsWhenOff } from "../lib/hosted-apps-settings.js";
 import { listGrantedDispatchMcpApps } from "../lib/mcp-gateway.js";
 import {
@@ -46,6 +52,46 @@ const INITIAL_TOOL_NAMES = [
   "query-staged-dataset",
   "navigate",
 ];
+
+const FS_UNAVAILABLE_CODES = new Set([
+  "ENOENT",
+  "ENOSYS",
+  "ERR_MODULE_NOT_FOUND",
+  "MODULE_NOT_FOUND",
+]);
+
+function isFilesystemUnavailableError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" && FS_UNAVAILABLE_CODES.has(code);
+}
+
+async function resolveDispatchPluginActions(): Promise<
+  Record<string, ActionEntry>
+> {
+  const packageActions = resolveDispatchActions();
+  let discovered: Record<string, ActionEntry>;
+  try {
+    discovered = await autoDiscoverActions("auto");
+  } catch (error) {
+    if (
+      isActionDefinitionError(error) ||
+      !isFilesystemUnavailableError(error)
+    ) {
+      throw error;
+    }
+    // coercion-ok: edge/bundled runtimes without node:fs or cwd fall back to package actions
+    return packageActions;
+  }
+
+  const merged: Record<string, ActionEntry> = { ...packageActions };
+  for (const [name, entry] of Object.entries(discovered)) {
+    if (!Object.prototype.hasOwnProperty.call(packageActions, name)) continue;
+    if (entry === dispatchActions[name]) continue;
+    merged[name] = entry;
+  }
+  return merged;
+}
 
 registerAgentContextAgentFilter("dispatch", hideHostedAppsWhenOff);
 
@@ -98,7 +144,7 @@ export default createAgentChatPlugin({
     const ctx = await getOrgContext(event);
     return ctx.orgId;
   },
-  actions: resolveDispatchActions,
+  actions: resolveDispatchPluginActions,
   actionRouteAuth: workspaceAppActionRouteAuth,
   actionRoutePublicPaths: [
     WORKSPACE_APPS_ACTION_PATH,

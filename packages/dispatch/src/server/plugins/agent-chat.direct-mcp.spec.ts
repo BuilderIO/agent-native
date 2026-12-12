@@ -7,7 +7,9 @@ import { handleMcpFetchRequest } from "@agent-native/core/mcp";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 type Options = {
-  actions: () => Record<string, ActionEntry>;
+  actions: () =>
+    | Record<string, ActionEntry>
+    | Promise<Record<string, ActionEntry>>;
   mcp: { connectorCatalog: string[]; externalAgents?: never };
 };
 const captured = vi.hoisted(() => ({
@@ -67,7 +69,7 @@ async function requestMcp(
     }),
     {
       name: "dispatch",
-      actions: options.actions(),
+      actions: await options.actions(),
       connectorCatalog: options.mcp.connectorCatalog,
       externalAgents: options.mcp.externalAgents,
     },
