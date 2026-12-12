@@ -2684,10 +2684,9 @@ export default {
     decideDescription: "Urteilsvermögen nutzen und weitermachen.",
   },
   promptDialog: {
-    experiment: "Wahnsinnsmodus",
+    experiment: "Neue Wege",
     experimentHint:
-      "Gedrückt halten, um mutigere Layouts nach deinen Vorgaben zu erkunden.",
-    insaneOff: "Klicken, um den Wahnsinnsmodus auszuschalten.",
+      "Erkunde mutigere Layouts und Interaktionen, die zu deinen Vorgaben passen.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets-Bildauswahl",
     loadingAssetsPicker: "Assets-Auswahl wird geladen",

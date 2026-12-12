@@ -2686,10 +2686,9 @@ export default {
     decideDescription: "Faites preuve de jugement et continuez.",
   },
   promptDialog: {
-    experiment: "Mode folie",
+    experiment: "Explorer",
     experimentHint:
-      "Maintenez le bouton enfoncé pour explorer des mises en page plus audacieuses en respectant vos consignes.",
-    insaneOff: "Cliquez pour désactiver le mode folie.",
+      "Explorez des mises en page et des interactions plus audacieuses en respectant vos consignes.",
     assetsTitle: "Assets",
     assetsImagePicker: "Sélecteur d'images Assets",
     loadingAssetsPicker: "Chargement du sélecteur Assets",

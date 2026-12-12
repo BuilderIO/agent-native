@@ -2703,9 +2703,8 @@ export default {
     decideDescription: "用判斷力繼續推進。",
   },
   promptDialog: {
-    experiment: "瘋狂模式",
-    experimentHint: "長按即可在符合需求的前提下探索更大膽的版面配置。",
-    insaneOff: "點一下關閉瘋狂模式。",
+    experiment: "發散創意",
+    experimentHint: "在符合需求的前提下，探索更大膽的版面配置和互動方式。",
     template: "範本",
     blank: "空白",
     builtIn: "內建",

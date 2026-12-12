@@ -2670,10 +2670,9 @@ export default {
     decideDescription: "Usa criterio y sigue avanzando.",
   },
   promptDialog: {
-    experiment: "Modo locura",
+    experiment: "Explorar",
     experimentHint:
-      "Mantén pulsado para explorar composiciones más atrevidas sin perder de vista tu encargo.",
-    insaneOff: "Pulsa para desactivar el modo locura.",
+      "Explora diseños e interacciones más atrevidos sin perder de vista tu encargo.",
     assetsTitle: "Assets",
     assetsImagePicker: "Selector de imágenes Assets",
     loadingAssetsPicker: "Cargando el selector Assets",

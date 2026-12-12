@@ -1,8 +1,8 @@
 # Interactive Design scenarios
 
-Start each brief in a fresh design. Record the model, Insane mode setting, inferred intent and resolved style,
+Start each brief in a fresh design. Record the model, Diverge setting, inferred intent and resolved style,
 first render, manual fixes and final result separately. For a paired comparison
-repeat the same brief with only Insane mode changed. Keep replays separate from
+repeat the same brief with only Diverge changed. Keep replays separate from
 runs where the model chooses its own actions.
 
 Check that `start-design-task` receives visual intent and returns one style, that each requested
@@ -10,7 +10,7 @@ screen is saved once, and that `take-design-screenshot` covers each device.
 Review findings at their reported widths. Then enter Interact and try the flows
 below. Record the first failed step even if a repair fixes it.
 
-## Timeline editor · desktop · Insane mode on · automatic style
+## Timeline editor · desktop · Diverge on · automatic style
 
 > Build a nonlinear editor for Pacific Drift, a 24-second alpine film. At
 > 1440 × 900 fit a searchable bin, layered vector preview, inspector, four
@@ -27,7 +27,7 @@ below. Record the first failed step even if a repair fixes it.
 - Ask to change only the project name to Night Crossing. Reload. Compare
   source snapshots and verify all bytes outside the title are unchanged.
 
-## Field dispatch · desktop, tablet and phone · Insane mode off · automatic style
+## Field dispatch · desktop, tablet and phone · Diverge off · automatic style
 
 > Build one adaptive bike repair schedule. Show four technicians, at least
 > twelve appointments, an hour ruler, job search and an unassigned queue.
@@ -42,7 +42,7 @@ below. Record the first failed step even if a repair fixes it.
 - A scrollable schedule may exceed the screen. Its container must fit and
   the user must be able to read the full appointment times.
 
-## Ticket booking · phone · Insane mode on · automatic style
+## Ticket booking · phone · Diverge on · automatic style
 
 > Build three linked mobile screens for a concert app. Discover filters
 > genres. Low Orbit at Meridian Theater opens a 6 × 8 seat map with B1

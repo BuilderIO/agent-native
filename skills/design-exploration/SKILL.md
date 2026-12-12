@@ -20,7 +20,7 @@ iteration, or a human-in-the-loop choice among design directions.
   one direction, `reference` for reproduction or `variation` for requested
   options. Send a direction, outline and guides. For new work and variations,
   infer `visualIntent` from the user's task, tone and color requirements.
-  Pass `styleId` only for a named preset and `experiment: true` for Insane mode.
+  Pass `styleId` only for a named preset and `experiment: true` for Diverge.
 - Apply the returned style where the brief and brand leave choices open.
   Use `get-design-style` only to inspect or refine the selected parameters.
 - Use `create-design` only when a project is needed. Save one complete,

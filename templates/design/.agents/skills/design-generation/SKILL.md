@@ -30,7 +30,7 @@ generation in those cases.
 3. For new work or variations, infer `visualIntent` from the user's task,
    tone and color constraints. Use the returned composition and CSS tokens
    across related screens where the brief leaves choices open. Pass `styleId`
-   only for an explicitly named preset and `experiment: true` for Insane mode.
+   only for an explicitly named preset and `experiment: true` for Diverge.
    Use `get-design-style` only to inspect or refine preset parameters.
 
 ## Author editable screens

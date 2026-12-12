@@ -2630,9 +2630,8 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
-    experiment: "الوضع الجنوني",
-    experimentHint: "اضغط مطولًا لاستكشاف تخطيطات أكثر جرأة مع الالتزام بمتطلباتك.",
-    insaneOff: "انقر لإيقاف الوضع الجنوني.",
+    experiment: "استكشاف",
+    experimentHint: "استكشف تخطيطات وتفاعلات أكثر جرأة مع الالتزام بمتطلباتك.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets منتقي الصور",
     loadingAssetsPicker: "تحميل منتقي Assets",

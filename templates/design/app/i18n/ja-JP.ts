@@ -2642,10 +2642,9 @@ export default {
     decideDescription: "判断して進めてください。",
   },
   promptDialog: {
-    experiment: "ぶっ飛びモード",
+    experiment: "発想を広げる",
     experimentHint:
-      "長押しすると、要件を守りながら大胆なレイアウトを試せます。",
-    insaneOff: "クリックしてぶっ飛びモードをオフにします。",
+      "要件を守りながら、より大胆なレイアウトや操作方法を探ります。",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 画像ピッカー",
     loadingAssetsPicker: "Assets ピッカーをロード中",

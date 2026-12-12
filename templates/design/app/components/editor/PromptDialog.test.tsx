@@ -329,7 +329,7 @@ describe("PromptPopover lazy editor composer", () => {
 });
 
 describe("PromptPopover inline home", () => {
-  it("holds the gauge to enable Insane mode without changing the brief", async () => {
+  it("toggles Diverge in one click without changing the brief", async () => {
     const onSubmit = vi.fn();
     await renderPopover({
       inline: true,
@@ -340,48 +340,26 @@ describe("PromptPopover inline home", () => {
     const experiment = container?.querySelector<HTMLButtonElement>(
       'button[aria-label="promptDialog.experiment"]',
     );
-    if (!experiment) throw new Error("Missing Insane mode gauge");
+    if (!experiment) throw new Error("Missing Diverge toggle");
     expect(
       container?.querySelector(
         'button[aria-label^="promptDialog.selectedStyle"]',
       ),
     ).toBeNull();
     expect(experiment.getAttribute("aria-pressed")).toBe("false");
-    vi.useFakeTimers();
-    const press = (type: string) =>
-      experiment.dispatchEvent(
-        new PointerEvent(type, {
-          bubbles: true,
-          isPrimary: true,
-          button: 0,
-          pointerId: 1,
-        }),
-      );
-    try {
-      await act(async () => {
-        press("pointerdown");
-        vi.advanceTimersByTime(600);
-        press("pointerup");
-        experiment.dispatchEvent(
-          new MouseEvent("click", { bubbles: true, detail: 1 }),
-        );
-        vi.advanceTimersByTime(500);
-      });
-      expect(experiment.getAttribute("aria-pressed")).toBe("false");
-      await act(async () => {
-        press("pointerdown");
-        vi.advanceTimersByTime(1000);
-      });
-      await act(async () => {
-        press("pointerup");
+    const toggle = () =>
+      act(async () => {
         experiment.dispatchEvent(
           new MouseEvent("click", { bubbles: true, detail: 1 }),
         );
       });
-      expect(experiment.getAttribute("aria-pressed")).toBe("true");
-    } finally {
-      vi.useRealTimers();
-    }
+    await toggle();
+    expect(experiment.getAttribute("aria-pressed")).toBe("true");
+    await toggle();
+    expect(experiment.getAttribute("aria-pressed")).toBe("false");
+    await toggle();
+    expect(experiment.getAttribute("aria-pressed")).toBe("true");
+    expect(onSubmit).not.toHaveBeenCalled();
     const submit = container?.querySelector<HTMLButtonElement>(
       '[data-testid="composer-submit"]',
     );

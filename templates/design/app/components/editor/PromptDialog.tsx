@@ -16,9 +16,15 @@ import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
 import type { DesignHarnessOptions } from "@shared/design-harness/options";
-import { IconArtboard } from "@tabler/icons-react";
+import { IconArrowsSplit, IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
   Suspense,
@@ -35,8 +41,6 @@ import {
   TemplatePickerControl,
   type PromptTemplateOption,
 } from "@/components/editor/design-start-pickers";
-
-import { InsaneModeButton } from "./InsaneModeButton";
 
 export type { PromptTemplateOption } from "@/components/editor/design-start-pickers";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
@@ -721,19 +725,37 @@ export default function PromptPopover({
       // Inside the composer so an attached setup card above meets the box directly.
       toolbarSlot={
         showDesignControls ? (
-          <InsaneModeButton
-            enabled={experiment}
-            onChange={(enabled) =>
-              setExperimentScope(enabled ? orgScopedDraftScope : null)
-            }
-            disabled={
-              disabled ||
-              loading ||
-              submitting ||
-              uploading ||
-              (scopeDraftsToOrg && orgPending)
-            }
-          />
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Toggle
+                  type="button"
+                  size="md"
+                  radius="full"
+                  color={experiment ? "accent" : "gray"}
+                  aria-label={t("promptDialog.experiment")}
+                  aria-description={t("promptDialog.experimentHint")}
+                  pressed={experiment}
+                  onPressedChange={(enabled) =>
+                    setExperimentScope(enabled ? orgScopedDraftScope : null)
+                  }
+                  disabled={
+                    disabled ||
+                    loading ||
+                    submitting ||
+                    uploading ||
+                    (scopeDraftsToOrg && orgPending)
+                  }
+                />
+              }
+            >
+              <IconArrowsSplit aria-hidden="true" />
+              {t("promptDialog.experiment")}
+            </TooltipTrigger>
+            <TooltipPopup side="top">
+              {t("promptDialog.experimentHint")}
+            </TooltipPopup>
+          </Tooltip>
         ) : inline ? (
           creationModeToggle
         ) : undefined

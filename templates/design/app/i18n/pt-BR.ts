@@ -2661,10 +2661,9 @@ export default {
     decideDescription: "Use julgamento e siga em frente.",
   },
   promptDialog: {
-    experiment: "Modo insano",
+    experiment: "Explorar",
     experimentHint:
-      "Mantenha pressionado para explorar layouts mais ousados seguindo suas instruções.",
-    insaneOff: "Clique para desativar o modo insano.",
+      "Explore layouts e interações mais ousados sem fugir do seu pedido.",
     assetsTitle: "Assets",
     assetsImagePicker: "Seletor de imagens Assets",
     loadingAssetsPicker: "Carregando o seletor Assets",

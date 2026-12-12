@@ -2551,9 +2551,9 @@ export default {
     decideDescription: "Use judgment and keep moving.",
   },
   promptDialog: {
-    experiment: "Insane mode",
-    experimentHint: "Hold to explore bolder layouts within your brief.",
-    insaneOff: "Click to turn off Insane mode.",
+    experiment: "Diverge",
+    experimentHint:
+      "Explore bolder layouts and interactions while keeping your brief intact.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets image picker",
     loadingAssetsPicker: "Loading Assets picker",

@@ -11,9 +11,9 @@ enabled, answers and Skip both resume the original brief and its options.
 
 ### Choosing a direction
 
-Hold the gauge for one second to enable Insane mode. Release early to cancel or click the active gauge to switch it off. The existing `experiment` flag adds a creative brief to a single generation request. The agent
+Toggle Diverge in the composer to explore bolder layouts and interactions. The existing `experiment` flag adds a creative brief to a single generation request. The agent
 considers three compositions internally and saves the requested number of
-screens. The same model and effort settings apply with Insane mode on or off.
+screens. The same model and effort settings apply with Diverge on or off.
 
 The agent infers `visualIntent` from the brief in the user's language. The
 server narrows the 63 compositions by layout, then matches tone within that
