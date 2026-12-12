@@ -436,9 +436,10 @@ describe("find-data scan coverage", () => {
 
     const found = await action.run({ question: "orders by week" });
 
+    // oracle-change: the catalog now runs uncapped beside the search, and
+    // find-data bounds how long it waits past the search instead.
     expect(mocks.loadDbtModelCatalog).toHaveBeenCalledWith({
       orgId: "org_test",
-      maxWaitMs: expect.any(Number),
     });
     expect(found.dbtModels).toMatchObject({
       status: "available",
@@ -460,6 +461,11 @@ describe("find-data scan coverage", () => {
     const loading = await action.run({ question: "orders by week" });
 
     expect(loading.dbtModels).toMatchObject({ status: "pending", matches: [] });
+
+    // A catalog still reading after the search returns as pending.
+    mocks.loadDbtModelCatalog.mockReturnValueOnce(new Promise(() => {}));
+    const slow = await action.run({ question: "orders by week" });
+    expect(slow.dbtModels).toMatchObject({ status: "pending", matches: [] });
     expect(loading.guidance).toContain(
       "The dbt model catalog was still loading, so a dbt model missing here may still exist",
     );

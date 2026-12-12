@@ -280,7 +280,8 @@ describe("save-dbt-connection", () => {
         ...existingRow,
         id: "conn_other_app",
         label: "Design dbt",
-        status: "connected",
+        // A disabled row still counts: re-enabling it would send the token.
+        status: "disabled",
         allowedApps: ["design"],
         config: {
           semanticLayerBaseUrl:

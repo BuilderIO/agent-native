@@ -162,10 +162,10 @@ export default defineAction({
     if (input.prepareTokenReplacement) {
       // The token is org-wide: another app's dbt row on a different account
       // would receive the new account's token, and this save cannot move it.
+      // A disabled row counts too, since re-enabling it would send the token.
       const otherAccount = orgRows.find(
         (row) =>
           row.id !== existing?.id &&
-          row.status !== "disabled" &&
           accountHost(row.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount,
       );
       if (otherAccount) {

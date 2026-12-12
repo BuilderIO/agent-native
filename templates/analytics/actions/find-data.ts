@@ -18,6 +18,7 @@ import { loadDbtMetricCatalog } from "../server/lib/dbt-metric-catalog.js";
 import {
   loadDbtModelCatalog,
   searchDbtModels,
+  type DbtModelLookup,
   type DbtModelSearch,
 } from "../server/lib/dbt-model-catalog.js";
 import type {
@@ -27,8 +28,24 @@ import type {
 } from "../server/lib/source-index-store.js";
 
 const MAX_DASHBOARD_QUERY_PREVIEW_CHARS = 1_200;
-// A cold Discovery read keeps filling its cache after this; later calls hit it.
-const DBT_MODEL_WAIT_MS = 4_000;
+// How long the model catalog may run past the rest of the search. A cold
+// Discovery read keeps filling its cache after this; later calls hit it.
+const DBT_MODEL_GRACE_MS = 300;
+
+async function withinGrace(
+  lookup: Promise<DbtModelLookup>,
+  graceMs: number,
+): Promise<DbtModelLookup> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const pending = new Promise<DbtModelLookup>((resolve) => {
+    timer = setTimeout(() => resolve({ status: "pending" }), graceMs);
+  });
+  try {
+    return await Promise.race([lookup, pending]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function compactDashboardQuery(candidate: unknown): {
   candidate: unknown;
@@ -196,10 +213,8 @@ export default defineAction({
       });
     }
     const orgId = getRequestOrgId() || null;
-    const dbtModels = loadDbtModelCatalog({
-      orgId,
-      maxWaitMs: DBT_MODEL_WAIT_MS,
-    });
+    // Runs beside the search, so it only adds time when it outlasts it.
+    const dbtModels = loadDbtModelCatalog({ orgId });
     const result = await searchAnalyticsQueryCatalog({
       search: question,
       limit,
@@ -208,7 +223,10 @@ export default defineAction({
       orgId,
       liveDbtMetrics: loadDbtMetricCatalog({ orgId }),
     });
-    const modelSearch = searchDbtModels(await dbtModels, question);
+    const modelSearch = searchDbtModels(
+      await withinGrace(dbtModels, DBT_MODEL_GRACE_MS),
+      question,
+    );
     const { candidates, sourceMatches, ...paginationAndCoverage } = result;
     const returned = countBySource(candidates);
     const sourceStatus: Record<AnalyticsReferenceSource, string> = {
