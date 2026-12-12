@@ -11336,7 +11336,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 "queuedSubmissionDrain",
               (staleAgentTeamRuns === null || staleAgentTeamRuns.failed > 0) &&
                 "staleAgentTeamRuns",
-              unclaimedBackgroundRuns === null && "unclaimedBackgroundRuns",
+              (unclaimedBackgroundRuns === null ||
+                unclaimedBackgroundRuns.failed > 0) &&
+                "unclaimedBackgroundRuns",
             ].filter((step): step is string => typeof step === "string");
             if (incompleteSteps.length > 0) {
               console.error("[recurring-jobs] Sweep incomplete:", {

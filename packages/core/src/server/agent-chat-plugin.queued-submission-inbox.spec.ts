@@ -689,6 +689,25 @@ describe("queued submission inbox recurring sweep", () => {
     });
   });
 
+  it("marks failed unclaimed background run recovery as incomplete", async () => {
+    vi.mocked(sweepUnclaimedBackgroundRuns).mockResolvedValueOnce({
+      scanned: 1,
+      attempted: 1,
+      redispatched: 0,
+      reaped: 0,
+      failed: 1,
+      truncated: false,
+    });
+    const sweep = await createSweepHandler();
+    const response = await sweep();
+
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toMatchObject({
+      ok: false,
+      incompleteSteps: ["unclaimedBackgroundRuns"],
+    });
+  });
+
   it("names the scheduler step when recurring job processing throws", async () => {
     vi.stubEnv("AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS", "true");
     vi.mocked(processRecurringJobs).mockRejectedValueOnce(
