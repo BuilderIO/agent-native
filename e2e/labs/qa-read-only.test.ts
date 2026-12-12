@@ -5,11 +5,9 @@ import {
   matchesQaUrlExpectation,
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
-import {
-  assertReadOnlyQaTarget,
-  allowsReadOnlyQaRequest,
-  resolveReadOnlyQaPath,
-} from "./qa-read-only.ts";
+import * as qaReadOnly from "./qa-read-only.ts";
+
+const { assertReadOnlyQaTarget, allowsReadOnlyQaRequest } = qaReadOnly;
 const settingsExpectation = String.raw`^/settings/mail-settings-reminders(\?|$)`;
 const importantExpectation = String.raw`^/home\?sample=1&split=important&selected=sample-important-001$`;
 
@@ -241,6 +239,18 @@ await test("read-only Mail QA blocks the actions that write mailbox mirrors, rem
 });
 
 await test("read-only Mail QA opens the root in explicit sample mode and leaves other targets alone", () => {
+  const resolveReadOnlyQaPath = (
+    qaReadOnly as unknown as {
+      resolveReadOnlyQaPath?: (
+        target: { app: string; write?: string },
+        path: string | undefined,
+      ) => string;
+    }
+  ).resolveReadOnlyQaPath as (
+    target: { app: string; write?: string },
+    path: string | undefined,
+  ) => string;
+  assert.equal(typeof resolveReadOnlyQaPath, "function");
   const mail = { app: "mail-2", write: "none" };
   const sample = "/home?sample=1";
   assert.equal(resolveReadOnlyQaPath(mail, undefined), sample);
