@@ -76,6 +76,18 @@ describe("list-workspace-apps", () => {
     expect(mocks.listWorkspaceApps).toHaveBeenCalledTimes(5);
   });
 
+  it("validates null, empty, and long app filters", () => {
+    expect(action.schema.safeParse({ ...input, appId: null }).success).toBe(
+      true,
+    );
+    expect(action.schema.safeParse({ ...input, appId: "" }).success).toBe(
+      false,
+    );
+    expect(
+      action.schema.safeParse({ ...input, appId: "a".repeat(65) }).success,
+    ).toBe(true);
+  });
+
   it("returns mounted workspace apps regardless of the built-in app config", async () => {
     vi.stubEnv(
       "AGENT_NATIVE_BUILTIN_AGENTS_JSON",

@@ -64,6 +64,12 @@ export default defineAction({
       .enum(["all", "internal", "public"])
       .default("all")
       .describe("Filter by workspace app audience."),
+    appId: z
+      .string()
+      .trim()
+      .min(1)
+      .nullish()
+      .describe("Return only the workspace app with this exact id."),
   }),
   http: { method: "GET" },
   run: async (input, context) => listWorkspaceAppsForRequest(input, context),

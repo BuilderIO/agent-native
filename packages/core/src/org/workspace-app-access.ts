@@ -176,7 +176,7 @@ function configuredWorkspaceDirectory(): string | null {
   }
 }
 
-function workspaceAppsActionUrl(base: string): URL | null {
+function workspaceAppsActionUrl(base: string, appId: string): URL | null {
   try {
     const baseUrl = new URL(base);
     if (baseUrl.protocol !== "http:" && baseUrl.protocol !== "https:") {
@@ -187,6 +187,7 @@ function workspaceAppsActionUrl(base: string): URL | null {
     baseUrl.search = "";
     baseUrl.searchParams.set("includeAgentCards", "false");
     baseUrl.searchParams.set("audience", "all");
+    baseUrl.searchParams.set("appId", appId);
     baseUrl.hash = "";
     return baseUrl;
   } catch {
@@ -345,6 +346,7 @@ async function hostedWorkspaceAppAccess(
 
   const auth = await resolveHostedWorkspaceAppAuth(
     configuredDirectory,
+    appId,
     context,
     email,
   );
@@ -407,10 +409,11 @@ function cachedOrgA2ASecret(orgId: string): Promise<string | null> {
 
 async function resolveHostedWorkspaceAppAuth(
   configuredDirectory: string,
+  appId: string,
   context: WorkspaceAppAccessContext,
   email: string,
 ): Promise<HostedWorkspaceAppAuth | WorkspaceAppAccessUnavailable> {
-  const url = workspaceAppsActionUrl(configuredDirectory);
+  const url = workspaceAppsActionUrl(configuredDirectory, appId);
   if (!url) return workspaceAppAccessUnavailable("directory-url-invalid");
 
   const orgId = context.orgId?.trim() || null;
@@ -498,7 +501,7 @@ async function resolveHostedWorkspaceAppAuth(
     const requestKey = createHmac("sha256", signingSecret)
       .update(
         JSON.stringify([
-          configuredDirectory,
+          url.toString(),
           email,
           orgId,
           requestContext?.a2aIdentityAssurance ?? "user",
