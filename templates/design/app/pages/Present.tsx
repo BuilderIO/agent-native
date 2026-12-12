@@ -145,7 +145,9 @@ export default function Present() {
     () => (design?.files ?? []).filter(isOverviewScreenFile),
     [design?.files],
   );
-  const activeFile = files.at(currentPage) ?? files.at(0);
+  const activeFile = (files[currentPage] ?? files[0]) as
+    | (typeof files)[number]
+    | undefined;
   const activeFileId = activeFile?.id;
   const screenRead = useActionQuery<{ files: DesignFile[] }>(
     "get-design",

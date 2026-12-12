@@ -70,8 +70,14 @@ try {
     '<style>[data-screen-paint-suppressed="true"] { visibility: hidden }</style>',
   );
   await page.addScriptTag({ content: "globalThis.__name = (fn) => fn;" });
-  const baselineScript = baseline.outputFiles.at(0)?.text;
-  const optimizedScript = optimized.outputFiles.at(0)?.text;
+  const baselineFile = baseline.outputFiles[0] as
+    | (typeof baseline.outputFiles)[number]
+    | undefined;
+  const optimizedFile = optimized.outputFiles[0] as
+    | (typeof optimized.outputFiles)[number]
+    | undefined;
+  const baselineScript = baselineFile?.text;
+  const optimizedScript = optimizedFile?.text;
   if (!baselineScript || !optimizedScript)
     throw new Error("paint-suppression bench bundles were not emitted");
   await page.addScriptTag({ content: baselineScript });
@@ -170,10 +176,12 @@ try {
           index,
           { element, screenId },
         ] of baselineBoard.frames.entries()) {
+          const optimizedFrame = optimizedBoard.frames[index] as
+            | (typeof optimizedBoard.frames)[number]
+            | undefined;
           if (
             element.dataset.screenPaintSuppressed !==
-            optimizedBoard.frames.at(index)?.element.dataset
-              .screenPaintSuppressed
+            optimizedFrame?.element.dataset.screenPaintSuppressed
           ) {
             throw new Error(
               `Mismatched paint suppression at pose ${poseIndex}, screen ${screenId}`,
