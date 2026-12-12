@@ -10137,18 +10137,28 @@ export function AgentKitChat({
         .filter((message) => message.role === "assistant")
         .map((message) => message.id),
     );
-    // A replacement is judged by its parts alone: a whole-message renderer
-    // counts every message as visible, which would make an empty retry look
-    // like new output.
-    const visible = (message: AgentMessage) =>
+    // A whole-message renderer counts every message as visible, so an empty
+    // retry would look like new output. It counts only once a part has
+    // content for it to draw.
+    const visible = (
+      message: AgentMessage,
+      attachedWidgets?: readonly AgentWidget[],
+    ) =>
       messageHasVisibleAssistantOutput(
         message,
-        undefined,
+        message.parts.some((part) =>
+          part.type === "text"
+            ? part.text.length > 0
+            : part.type !== "reasoning",
+        )
+          ? messageRenderer
+          : undefined,
         textRenderer,
         dataRenderer,
         widgetRenderer,
         widgetRenderers,
         messagePartRenderers,
+        attachedWidgets,
       );
     const showsMoreThanText = (message: AgentMessage) =>
       visible({
@@ -10236,11 +10246,13 @@ export function AgentKitChat({
       output.push({
         sequence: event.sequence,
         // A reply created with text holds it from the start, so a replacement
-        // that withdraws it takes this output back too.
+        // that withdraws it takes this output back too, and one that keeps it
+        // keeps this boundary.
         kind:
           event.type === "message.delta" ||
           (event.type === "message.created" &&
-            !showsMoreThanText(event.message))
+            (textOf(event.message).length > 0 ||
+              !showsMoreThanText(event.message)))
             ? "text"
             : event.type === "widget.created" || event.type === "widget.updated"
               ? "widget"
@@ -10262,21 +10274,24 @@ export function AgentKitChat({
     // A hydrated reply can show text that no streamed event carried. Its
     // creation is then the boundary, so earlier work stays above it instead
     // of jumping there when the first delta lands.
-    // A reply whose streamed output a replacement withdrew has an entry with
-    // nothing left, and must not be anchored at its creation again.
+    // A reply whose streamed output a replacement withdrew is anchored only
+    // if it still shows content, such as a widget attached apart from parts.
     for (const message of thread.messages) {
-      if (message.role !== "assistant" || outputs.has(message.id)) continue;
+      if (message.role !== "assistant" || result.has(message.id)) continue;
+      const attached = attachedWidgetsByMessage.get(message.id);
       if (
-        !messageHasVisibleAssistantOutput(
-          message,
-          messageRenderer,
-          textRenderer,
-          dataRenderer,
-          widgetRenderer,
-          widgetRenderers,
-          messagePartRenderers,
-          attachedWidgetsByMessage.get(message.id),
-        )
+        !(outputs.has(message.id)
+          ? visible(message, attached)
+          : messageHasVisibleAssistantOutput(
+              message,
+              messageRenderer,
+              textRenderer,
+              dataRenderer,
+              widgetRenderer,
+              widgetRenderers,
+              messagePartRenderers,
+              attached,
+            ))
       ) {
         continue;
       }
