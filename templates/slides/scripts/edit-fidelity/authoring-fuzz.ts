@@ -655,6 +655,10 @@ const cleanupRecoveryClaimEvidenceRetentionMs =
   retiredBrowserSessionPollConsoleGraceMs * 2;
 const reloadNavigationSuccessfulClaimGraceMs = 250;
 const outgoingBrowserSessionAbortWindowMs = 1_000;
+const outgoingAbortFinalizationDelayMs =
+  outgoingBrowserSessionAbortWindowMs + 1;
+const pendingOutgoingAbortWaitCapMs =
+  outgoingAbortFinalizationDelayMs + retiredBrowserSessionPollConsoleGraceMs;
 const authoringFuzzStepStallTimeoutMs = 120_000;
 const authoringFuzzHistoryStallTimeoutMs = 20 * 60_000;
 const authoringFuzzPersistenceStallTimeoutMs = 10 * 60_000;
@@ -1256,6 +1260,7 @@ type WatchedRequestNavigationCandidate = {
   competingSameUrlClaimStartedAfterNavigation?: boolean;
   competingRegistrationStartedAfterNavigation?: boolean;
   outgoingNavigationAbort?: boolean;
+  pendingOutgoingAbort?: boolean;
   outgoingRequestKind?: "poll" | "heartbeat";
   requestSessionId?: string | null;
   retiredSessionId?: string | null;
@@ -1507,14 +1512,22 @@ function isFinishedRetiredSessionRequest(
     candidate.responseStatus >= 200 &&
     candidate.responseStatus < 300 &&
     candidate.settledAgeMs !== undefined &&
-    // Ages are read when the candidates are evaluated, evaluationDelayMs after
-    // the warning (the grace wait), so both bounds shift by it: the request must
-    // have settled by the warning and within a second before it. One that
-    // settled after the warning cannot be what tore the warned fetch down.
     candidate.settledAgeMs >= evaluationDelayMs &&
     candidate.settledAgeMs <
       reloadNavigationConsoleGraceMs + evaluationDelayMs &&
     candidate.competingSameTypeRequest !== true
+  );
+}
+
+function isOutgoingAbortWithinWarningWindow(
+  outgoingAbortWarningAgeMs: number | undefined,
+  evaluationDelayMs: number,
+) {
+  if (outgoingAbortWarningAgeMs === undefined) return false;
+  const failureBeforeWarningMs = outgoingAbortWarningAgeMs - evaluationDelayMs;
+  return (
+    failureBeforeWarningMs >= -retiredBrowserSessionPollConsoleGraceMs &&
+    failureBeforeWarningMs <= retiredBrowserSessionPollConsoleGraceMs
   );
 }
 
@@ -1538,10 +1551,10 @@ export function isExpectedSaveReloadBrowserSessionConsoleError(
         candidate.outgoingRequestKind === outgoingRequestKind &&
         candidate.requestSessionId !== null &&
         candidate.requestSessionId === candidate.retiredSessionId &&
-        candidate.outgoingAbortWarningAgeMs !== undefined &&
-        candidate.outgoingAbortWarningAgeMs >= 0 &&
-        candidate.outgoingAbortWarningAgeMs <=
-          retiredBrowserSessionPollConsoleGraceMs &&
+        isOutgoingAbortWithinWarningWindow(
+          candidate.outgoingAbortWarningAgeMs,
+          evaluationDelayMs,
+        ) &&
         candidate.competingSameTypeRequest !== true &&
         (candidate.outgoingRequestKind !== "heartbeat" ||
           candidate.pathname !== "/_agent-native/browser-sessions" ||
@@ -1590,6 +1603,31 @@ export function isExpectedSaveReloadBrowserSessionConsoleError(
   );
 }
 
+const pendingOutgoingAbortPollMs = 10;
+
+function isPendingOutgoingAbortForWarning(
+  candidate: WatchedRequestNavigationCandidate,
+  requestKind: "poll" | "heartbeat",
+  evaluationDelayMs: number,
+) {
+  return (
+    candidate.pendingOutgoingAbort === true &&
+    candidate.outgoingRequestKind === requestKind &&
+    candidate.sameOrigin === true &&
+    candidate.requestSourceIsMainFrame === true &&
+    normalizeDocumentUrl(candidate.requestFrameUrl ?? null) !== null &&
+    normalizeDocumentUrl(candidate.requestFrameUrl ?? null) ===
+      normalizeDocumentUrl(candidate.outgoingDocumentUrl ?? null) &&
+    candidate.requestSessionId !== null &&
+    candidate.requestSessionId === candidate.retiredSessionId &&
+    candidate.competingSameTypeRequest !== true &&
+    isOutgoingAbortWithinWarningWindow(
+      candidate.outgoingAbortWarningAgeMs,
+      evaluationDelayMs,
+    )
+  );
+}
+
 export async function isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
   message: string,
   activePhase: string,
@@ -1598,10 +1636,26 @@ export async function isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
   // this runs, so the caller's own timestamp is the accurate baseline.
   warnedAt = Date.now(),
 ) {
-  if (outgoingBrowserSessionWarningKind(message)) {
+  const requestKind = outgoingBrowserSessionWarningKind(message);
+  if (requestKind) {
     await new Promise<void>((resolve) =>
       setTimeout(resolve, retiredBrowserSessionPollConsoleGraceMs),
     );
+    for (;;) {
+      const loopDelayMs = Math.max(0, Date.now() - warnedAt);
+      const pendingAgesMs = getCandidates()
+        .filter((candidate) =>
+          isPendingOutgoingAbortForWarning(candidate, requestKind, loopDelayMs),
+        )
+        .map((candidate) => candidate.outgoingAbortWarningAgeMs ?? 0);
+      if (pendingAgesMs.length === 0) break;
+      const remainingMs =
+        pendingOutgoingAbortWaitCapMs - Math.max(...pendingAgesMs);
+      if (remainingMs <= 0) break;
+      await new Promise<void>((resolve) =>
+        setTimeout(resolve, Math.min(pendingOutgoingAbortPollMs, remainingMs)),
+      );
+    }
   }
   // Taken just before the candidates are read, so their ages and this delay
   // share one instant.
@@ -3077,7 +3131,7 @@ export async function runAuthoringFuzz(
     const timer = setTimeout(() => {
       pendingOutgoingAbortTimers.delete(timer);
       finalizePendingOutgoingAborts();
-    }, outgoingBrowserSessionAbortWindowMs + 1);
+    }, outgoingAbortFinalizationDelayMs);
     pendingOutgoingAbortTimers.add(timer);
   };
   const clearOutgoingAbortTimers = () => {
@@ -3131,6 +3185,7 @@ export async function runAuthoringFuzz(
         competingRegistrationStartedAfterNavigation:
           hasCompetingRegistrationStartedAfterNavigation(request),
         outgoingNavigationAbort: candidate.outgoingNavigationAbort,
+        pendingOutgoingAbort: candidate.pendingOutgoingAbort,
         outgoingRequestKind: candidate.outgoingRequestKind ?? undefined,
         requestSessionId: candidate.requestSessionId,
         retiredSessionId: candidate.retiredSessionId,
