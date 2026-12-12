@@ -5,6 +5,8 @@ type ReadOnlyTarget = {
   cleanup?: readonly object[];
 };
 
+type ReadOnlyPathTarget = { app: string; write?: string };
+
 const authPaths = new Set([
   "/_agent-native/auth/login",
   "/_agent-native/auth/magic-link",
@@ -66,6 +68,18 @@ export function allowsReadOnlyQaRequest(
     ? request.pathname.slice(prefix.length - 1)
     : request.pathname;
   return authPaths.has(path);
+}
+
+// Mail-2 only renders fixture rows in explicit sample mode.
+export function resolveReadOnlyQaPath(
+  target: ReadOnlyPathTarget,
+  path: string | undefined,
+): string {
+  const resolved = path ?? "/";
+  const mailReadOnly = target.app === "mail-2" && target.write === "none";
+  return mailReadOnly && (resolved === "/" || resolved === "")
+    ? "/home?sample=1"
+    : resolved;
 }
 
 export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {
