@@ -2129,6 +2129,7 @@ describe("controlled composer context", () => {
                 }),
                 fetchAgentEngineConfiguredState: fetchReadiness,
                 BuilderSetupCard: () => <div data-testid="provider-setup" />,
+                ProviderSettingsLink: () => <a href="/settings/model">Model</a>,
               },
             }}
           >
@@ -2216,6 +2217,14 @@ describe("controlled composer context", () => {
         );
         dispatch.mockRestore();
       }
+
+      expect(
+        [
+          ...container.querySelectorAll<HTMLAnchorElement>(
+            '[data-notice="provider-status-unavailable"] a[href="/settings/model"]',
+          ),
+        ].map((link) => link.textContent),
+      ).toEqual(resultingState === "unavailable" ? ["Model"] : []);
     },
   );
 
