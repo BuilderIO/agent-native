@@ -1438,11 +1438,15 @@ function valueHasIncompleteDataFlag(value: unknown, parentKey = ""): boolean {
       ) {
         return true;
       }
-      // A rate limit is incomplete wherever its status sits; the prose scan
-      // reads only string values, so it cannot see a numeric 429.
+      // The prose scan reads only string values, so it cannot see a numeric
+      // 429. Only a response envelope's status counts: a 429 in a data row is
+      // a value, not a rate limit.
       if (
-        ["status", "statuscode", "httpstatus"].includes(normalizedKey) &&
-        candidate === 429
+        ["status", "statuscode", "httpstatus", "code"].includes(
+          normalizedKey,
+        ) &&
+        candidate === 429 &&
+        ["", "response", "result", "error"].includes(parentKey)
       ) {
         return true;
       }

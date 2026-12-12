@@ -2111,6 +2111,24 @@ describe("incomplete evidence detection", () => {
         },
       ]),
     ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({
+            error: { code: 429, message: "Quota exceeded" },
+          }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "bigquery",
+          content: JSON.stringify({ rows: [{ status: 429, requests: 12 }] }),
+        },
+      ]),
+    ).toBe(false);
   });
 
   it("detects structured truncation and pagination hints", () => {
