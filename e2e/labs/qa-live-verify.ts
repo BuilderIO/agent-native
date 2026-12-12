@@ -33,6 +33,7 @@ import {
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  resolveReadOnlyQaPath,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
@@ -523,8 +524,9 @@ async function runStep(page: Page, step: Step): Promise<void> {
   const s = interpolate(step);
   if ("goto" in s) {
     const route = normalizeQaTargetRoute(target.app, s.goto);
+    const gotoPath = route.startsWith("/") ? route : `/${route}`;
     await page.goto(
-      `${appBase}${route.startsWith("/") ? route : `/${route}`}`,
+      `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, gotoPath) : gotoPath}`,
       {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
@@ -829,10 +831,13 @@ async function main() {
     }
     await timed("open app", async () => {
       const route = normalizeQaTargetRoute(target.app, target.path ?? "/");
-      await page.goto(`${appBase}${route}`, {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
-      });
+      await page.goto(
+        `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, route) : route}`,
+        {
+          waitUntil: "domcontentloaded",
+          timeout: 60_000,
+        },
+      );
       await page
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
