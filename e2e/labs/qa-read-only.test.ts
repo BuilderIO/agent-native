@@ -150,6 +150,9 @@ await test("matches app-root expectations only at the app root", async () => {
   const rootWithQuery = new URL(
     "https://labs.agent-native.com/mail-2?sample=1",
   );
+  const rootWithTrailingSlashQuery = new URL(
+    "https://labs.agent-native.com/mail-2/?sample=1",
+  );
   const home = new URL("https://labs.agent-native.com/mail-2/home");
 
   for (const [expectation, rootMatches, queryMatches] of [
@@ -163,6 +166,15 @@ await test("matches app-root expectations only at the app root", async () => {
     await waitForQaUrl(page, "mail-2", expectation);
     assert.equal(predicate?.(root), rootMatches);
     assert.equal(predicate?.(rootWithQuery), queryMatches);
+    assert.equal(predicate?.(home), false);
+  }
+
+  for (const expectation of [
+    String.raw`/mail-2/\?sample=1`,
+    String.raw`^/mail-2/\?sample=1$`,
+  ]) {
+    await waitForQaUrl(page, "mail-2", expectation);
+    assert.equal(predicate?.(rootWithTrailingSlashQuery), true);
     assert.equal(predicate?.(home), false);
   }
 });

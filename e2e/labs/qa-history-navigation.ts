@@ -38,7 +38,7 @@ export function waitForQaUrl(
       ? "^/$"
       : "^/(?:\\?.*)?$"
     : appRootQuery
-      ? `^/${route.slice(appPath.length)}`
+      ? `^/${route.slice(appPath.length).replace(/^\//, "")}`
       : route.startsWith(`${appPath}/`)
         ? `${anchored ? "^" : ""}${route.slice(appPath.length)}`
         : expectation;
