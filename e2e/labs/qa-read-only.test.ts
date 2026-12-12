@@ -67,7 +67,7 @@ await test("matches anchored app-relative route patterns", () => {
   }
 });
 
-await test("normalizes app-prefixed expectations before waiting for a URL", async () => {
+await test("normalizes app-prefixed settings expectations before waiting for a URL", async () => {
   let predicate: ((url: URL) => boolean) | undefined;
   const page = {
     waitForURL: (matcher: string | RegExp | ((url: URL) => boolean)) => {
@@ -76,19 +76,29 @@ await test("normalizes app-prefixed expectations before waiting for a URL", asyn
       return Promise.resolve();
     },
   } as unknown as Parameters<typeof waitForQaUrl>[0];
-  const url = new URL(
-    "https://labs.agent-native.com/mail-2/settings/mail-settings-writing",
-  );
+  const settings = [
+    {
+      expectation: "/mail-2/settings/mail-settings-writing",
+      href: "https://labs.agent-native.com/mail-2/settings/mail-settings-writing",
+    },
+    {
+      expectation: "/mail-2/settings/mail-settings-snippets",
+      href: "https://labs.agent-native.com/mail-2/settings/mail-settings-snippets",
+    },
+  ];
 
-  await waitForQaUrl(page, "mail-2", "/mail-2/settings/mail-settings-writing");
-  assert.equal(predicate?.(url), true);
+  for (const { expectation, href } of settings) {
+    await waitForQaUrl(page, "mail-2", expectation);
+    assert.equal(predicate?.(new URL(href)), true);
+  }
 
+  const writing = new URL(settings[0]!.href);
   await waitForQaUrl(
     page,
     "mail-2",
     "^/mail-2/settings/mail-settings-writing$",
   );
-  assert.equal(predicate?.(url), true);
+  assert.equal(predicate?.(writing), true);
   assert.equal(
     predicate?.(
       new URL(
@@ -108,11 +118,21 @@ await test("matches app-root expectations only at the app root", async () => {
     },
   } as unknown as Parameters<typeof waitForQaUrl>[0];
   const root = new URL("https://labs.agent-native.com/mail-2");
+  const rootWithQuery = new URL(
+    "https://labs.agent-native.com/mail-2?sample=1",
+  );
   const home = new URL("https://labs.agent-native.com/mail-2/home");
 
-  for (const expectation of ["/mail-2", "^/mail-2$"]) {
+  for (const [expectation, queryMatches] of [
+    ["/mail-2", true],
+    ["/mail-2/", true],
+    ["^/mail-2", true],
+    ["^/mail-2/", true],
+    ["^/mail-2$", false],
+  ] as const) {
     await waitForQaUrl(page, "mail-2", expectation);
     assert.equal(predicate?.(root), true);
+    assert.equal(predicate?.(rootWithQuery), queryMatches);
     assert.equal(predicate?.(home), false);
   }
 });

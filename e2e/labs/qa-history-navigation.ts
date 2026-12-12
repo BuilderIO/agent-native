@@ -25,7 +25,12 @@ export function waitForQaUrl(
   const appPath = `/${app}`;
   const anchored = expectation.startsWith("^");
   const route = anchored ? expectation.slice(1) : expectation;
-  const appRoot = route === appPath || route === `${appPath}$`;
+  const appRoot = [
+    appPath,
+    `${appPath}/`,
+    `${appPath}$`,
+    `${appPath}/$`,
+  ].includes(route);
   const relativeRoute = appRoot
     ? "/"
     : route.startsWith(`${appPath}/`)
@@ -34,7 +39,9 @@ export function waitForQaUrl(
         ? `/${route.slice(appPath.length)}`
         : null;
   const normalizedExpectation = appRoot
-    ? "^/$"
+    ? route.endsWith("$")
+      ? "^/$"
+      : "^/(?:\\?.*)?$"
     : relativeRoute
       ? `${anchored ? "^" : ""}${relativeRoute}`
       : expectation;
