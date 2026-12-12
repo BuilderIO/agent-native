@@ -261,6 +261,7 @@ describe("save-dbt-connection", () => {
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
   });
 
+  // oracle-change: a connection no longer moves to another dbt account after a token replacement; switching accounts means disconnecting first, so the parking and account-move tests are replaced by this lock.
   it("keeps a connection on its dbt account, even with a new token", async () => {
     mocks.listWorkspaceConnectionsForApp.mockResolvedValue([
       { ...existingRow, status: "connected" },

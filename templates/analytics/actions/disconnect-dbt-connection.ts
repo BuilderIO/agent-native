@@ -37,8 +37,9 @@ export default defineAction({
   allowPersistentApproval: false,
   mcpTool: false,
   run: async (_input, ctx) => {
+    const userEmail = getRequestUserEmail() || ctx?.userEmail;
     const admin = await requireAnalyticsAdminContext({
-      userEmail: getRequestUserEmail() || ctx?.userEmail,
+      ...(userEmail ? { userEmail } : {}),
       orgId: getRequestOrgId() || ctx?.orgId || null,
     });
     const visible = await resolveWorkspaceConnectionsForApp({
