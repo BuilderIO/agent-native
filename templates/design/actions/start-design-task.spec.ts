@@ -74,6 +74,14 @@ describe("design planning", () => {
     expect(editorial.style?.params.palette).toBe("sand");
   });
 
+  it("gives tactile product demos a physical control layout", async () => {
+    const plan = await start.run({
+      ...board,
+      visualIntent: { layout: "product-demo", tone: "tactile" },
+    });
+    expect(plan.style?.id).toBe("mixing-desk");
+  });
+
   it("can reach every catalog entry without passing preset names", async () => {
     const ids = new Set<string>();
     for (const layout of visualIntentSchema.shape.layout.options) {

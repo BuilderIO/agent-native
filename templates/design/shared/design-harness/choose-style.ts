@@ -55,6 +55,7 @@ const compositions = {
   },
   "product-demo": {
     minimal: "negative-space",
+    tactile: "mixing-desk",
     technical: "code-bridge",
     playful: "fan-deck",
     cinematic: "field-window",
