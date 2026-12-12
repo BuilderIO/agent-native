@@ -291,7 +291,7 @@
     "mdast-util-gfm": "3.1.0",
     "micromark-extension-gfm": "3.0.0",
     "oxfmt": "0.56.0",
-    "oxlint": "1.94.0",
+    "oxlint": "1.97.0",
     "parse5": "8.1.1",
     "prettier": "^3.6.2",
     "tsrs": "0.25.0-ts7.1.0-beta",
