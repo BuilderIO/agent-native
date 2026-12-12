@@ -15,7 +15,7 @@ jobs:
           - lane: beta
             source: f79ce72f30db99f3aa9fccad76e87c2e3bfeac36
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ matrix.source }}
           persist-credentials: false
