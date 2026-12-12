@@ -94,7 +94,7 @@ vi.mock("@/components/ui/sheet", () => {
   };
 });
 
-vi.mock("@/components/ui/skeleton", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/skeleton", () => ({
   Skeleton: () => "screen-read-skeleton",
 }));
 
