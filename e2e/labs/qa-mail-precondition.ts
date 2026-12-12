@@ -16,24 +16,24 @@ export function mailContentTarget(
     expectAttr?: string;
     expectValue?: string;
     click?: string;
-    ifVisible?: string;
   },
   app: string,
 ): string | null {
   if (app !== "mail-2") return null;
+  if (
+    step.expectText !== undefined &&
+    (step.expectText === "Inbox" || /QA conversation\b/.test(step.expectText))
+  )
+    return step.expectText;
+
   const target =
-    step.expectVisible ??
-    step.expectAttr ??
-    step.expectValue ??
-    step.expectText ??
-    step.click ??
-    step.ifVisible;
+    step.expectVisible ?? step.expectAttr ?? step.expectValue ?? step.click;
   if (target === undefined) return null;
   if (DISCONNECTED_STATE_TARGETS.some((text) => target.includes(text)))
     return null;
-  if (MAIL_ROW_SELECTORS.some((selector) => target.includes(selector)))
-    return target;
-  return target === "Inbox" || /QA conversation\b/.test(target) ? target : null;
+  return MAIL_ROW_SELECTORS.some((selector) => target.includes(selector))
+    ? target
+    : null;
 }
 
 export function mailDisconnectedPreconditionError(): Error {
@@ -91,10 +91,7 @@ export async function assertMailConnected(
         throw error;
       },
     );
-  if (!appeared) {
-    if (step.ifVisible !== undefined) return false;
-    throw new MailPreconditionStateUnreadableError();
-  }
+  if (!appeared) throw new MailPreconditionStateUnreadableError();
   if (await disconnected.first().isVisible())
     throw mailDisconnectedPreconditionError();
   return true;

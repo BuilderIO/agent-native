@@ -504,16 +504,8 @@ async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
 
 async function runStep(page: Page, step: Step): Promise<void> {
   if ("ifVisible" in step) {
-    const condition = interpolate(step.ifVisible);
-    const connected = await assertMailConnected(
-      page,
-      target.app,
-      { ifVisible: condition },
-      5_000,
-    );
-    if (connected === false) return;
     const shown = await page
-      .locator(condition)
+      .locator(interpolate(step.ifVisible))
       .first()
       .waitFor({ state: "visible", timeout: 5_000 })
       .then(
