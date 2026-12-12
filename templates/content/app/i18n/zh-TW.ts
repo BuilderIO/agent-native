@@ -448,6 +448,7 @@ const overrides = {
       "接受後其文字已被編輯，因此仍維持已接受。請自行改回文字。",
     suggestionUndoAcceptDecidedAgain:
       "此後它已被重新開啟或再次接受，因此維持現狀。",
+    suggestionRedoAcceptChanged: "復原接受後它已被變更，因此維持現狀。",
     suggestionDecisionReverted: "它已恢復為待處理。之後輸入的內容都已保留。",
     proposalDecisionReverted: "它們已恢復為待處理。之後輸入的內容都已保留。",
     suggestionAmendmentFailed: "無法儲存建議",

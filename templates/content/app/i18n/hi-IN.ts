@@ -1694,6 +1694,8 @@ const exactEnglish = {
       "स्वीकार करने के बाद इसके शब्द बदले गए, इसलिए यह स्वीकार ही रहेगा। टेक्स्ट को खुद वापस बदलें।",
     suggestionUndoAcceptDecidedAgain:
       "तब से इसे फिर से खोला या स्वीकार किया गया है, इसलिए यह जैसा है वैसा ही रहेगा।",
+    suggestionRedoAcceptChanged:
+      "स्वीकृति पूर्ववत करने के बाद इसमें बदलाव हुआ, इसलिए यह जैसा है वैसा ही रहेगा।",
     suggestionDecisionReverted:
       "यह फिर से लंबित है। उसके बाद आपने जो भी टाइप किया, वह सुरक्षित है।",
     proposalDecisionReverted:

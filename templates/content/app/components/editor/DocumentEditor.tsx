@@ -85,6 +85,7 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
 } from "react";
@@ -474,10 +475,17 @@ import {
 import {
   acceptedPieces,
   forgetAccept,
+  forgetPageRedos,
+  forgetRedo,
+  redoAfterUndo,
+  redoMembers,
   rememberAccept,
+  rememberRedo,
   reopenFailureIsFinal,
   settleAccept,
   undoAfterAccept,
+  type RedoableAccept,
+  type RedoAfterUndo,
   type UndoableAccept,
   type UndoAfterAccept,
 } from "./suggestions/undo-accept";
@@ -3911,37 +3919,52 @@ function PageEditorSessionBody({
   const undoableAcceptsRef = useRef<UndoableAccept[]>([]);
   const reopeningAcceptRef = useRef(false);
   const [reopeningAccept, setReopeningAccept] = useState(false);
-  const focusAfterReopenRef = useRef<VisualEditorTextSelection | null>(null);
+  const focusAfterHoldRef = useRef<VisualEditorTextSelection | null>(null);
   const undoBeforeHistoryRef = useRef<() => boolean>(() => false);
   const handleUndoBeforeHistory = useCallback(
     () => undoBeforeHistoryRef.current(),
     [],
   );
+  const redoableAcceptsRef = useRef<RedoableAccept[]>([]);
+  const [, showRedoForgotten] = useReducer((count: number) => count + 1, 0);
+  const redoBeforeHistoryRef = useRef<() => boolean>(() => false);
+  const handleRedoBeforeHistory = useCallback(
+    () => redoBeforeHistoryRef.current(),
+    [],
+  );
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const owner = documentEditorEventOwner(event);
+      const direction = documentPropertyUndoKey(event);
+      const propertyUndo = documentPropertyUndo(queryClient);
       if (
         event.defaultPrevented ||
         (owner ? owner !== pageEditorOwner : host !== "page") ||
-        documentPropertyUndoKey(event) !== "undo" ||
-        documentPropertyUndo(queryClient).canUndo()
+        !direction ||
+        (direction === "undo" ? propertyUndo.canUndo() : propertyUndo.canRedo())
       )
         return;
-      if (undoBeforeHistoryRef.current()) event.preventDefault();
+      const beforeHistory =
+        direction === "undo" ? undoBeforeHistoryRef : redoBeforeHistoryRef;
+      if (beforeHistory.current()) event.preventDefault();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [host, pageEditorOwner, queryClient]);
   const editorSelectionControllerRef =
     useRef<VisualEditorSelectionController | null>(null);
+  const editorHeldForAccept =
+    reopeningAccept ||
+    pendingSuggestionDecision !== null ||
+    pendingProposalDecision !== null;
   useEffect(() => {
-    const kept = focusAfterReopenRef.current;
-    if (reopeningAccept || !kept) return;
-    focusAfterReopenRef.current = null;
+    const kept = focusAfterHoldRef.current;
+    if (editorHeldForAccept || !kept) return;
+    focusAfterHoldRef.current = null;
     const active = window.document.activeElement;
     if (!active || active === window.document.body)
       editorSelectionControllerRef.current?.focus(kept);
-  }, [reopeningAccept]);
+  }, [editorHeldForAccept]);
   const pageActionsSelectionRef = useRef<VisualEditorSelectionSnapshot | null>(
     null,
   );
@@ -3973,6 +3996,7 @@ function PageEditorSessionBody({
         ? documentId
         : null;
       undoableAcceptsRef.current = [];
+      redoableAcceptsRef.current = [];
       setEditorHistoryControllerReady(controller !== null);
     },
     [documentId],
@@ -11456,6 +11480,36 @@ function PageEditorSessionBody({
       saving: !saved,
     });
   };
+  const rememberRedoInEditor = (
+    key: string,
+    reopened: readonly ResourceSuggestion[],
+    positionBeforeUndo: string | null,
+  ) => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return;
+    redoableAcceptsRef.current = rememberRedo(
+      redoableAcceptsRef.current,
+      {
+        key,
+        documentId,
+        pieces: reopened
+          .map(({ id, revision }) => ({ id, revision }))
+          .reverse(),
+        position: controller.historyPosition(),
+      },
+      positionBeforeUndo,
+    );
+  };
+  const forgetPageAcceptRedos = () => {
+    redoableAcceptsRef.current = forgetPageRedos(
+      redoableAcceptsRef.current,
+      documentId,
+    );
+  };
   useSuggestionDecisionView(documentId, {
     failed: (entry, error) => {
       undoableAcceptsRef.current = forgetAccept(
@@ -11625,8 +11679,10 @@ function PageEditorSessionBody({
     );
   };
   const reopenAcceptInEditor = async (accept: UndoableAccept) => {
-    focusAfterReopenRef.current =
+    focusAfterHoldRef.current =
       editorSelectionControllerRef.current?.captureTextSelection() ?? null;
+    const positionBeforeUndo =
+      editorHistoryControllerRef.current?.currentHistoryPosition() ?? null;
     reopeningAcceptRef.current = true;
     setReopeningAccept(true);
     setReopenedSuggestions((current) =>
@@ -11699,6 +11755,7 @@ function PageEditorSessionBody({
         await refreshSuggestionDecisionDocument(true, "single-other");
       } else if ((await requestCollabSync()).status !== "synced")
         void queryClient.invalidateQueries(documentQueryFilter(documentId));
+      rememberRedoInEditor(accept.key, reopened, positionBeforeUndo);
     } finally {
       reopeningAcceptRef.current = false;
       setReopeningAccept(false);
@@ -11918,6 +11975,277 @@ function PageEditorSessionBody({
       ]);
   };
 
+  const decideSuggestionProposalInEditor = async (
+    proposalId: string,
+    decision: SuggestionDecision,
+    members: ResourceSuggestion[],
+    exactMembers = false,
+  ) => {
+    if (members.some((member) => suggestionBlocksFieldId(member))) {
+      await fieldSuggestions.decideProposal(proposalId, decision, members);
+      return;
+    }
+    if (decisionQueueActive) {
+      if (
+        members.length === 0 ||
+        members.some(commentAiWorkingOnSource) ||
+        members.some((member) => suggestionDecisionQueued(member.id)) ||
+        startingSuggestionRef.current ||
+        pendingSuggestionDecision ||
+        pendingProposalDecision ||
+        isSubmittingSuggestions
+      )
+        return;
+      queueSuggestionDecision(proposalId, decision, members);
+      return;
+    }
+    if (
+      queuedSuggestionDecisions(documentId).length > 0 ||
+      proposalDecisionInFlightRef.current ||
+      suggestionDecisionInFlightRef.current ||
+      pendingSuggestionDecision ||
+      pendingProposalDecision ||
+      decideSuggestion.isPending ||
+      decideSuggestionProposal.isPending ||
+      isSubmittingSuggestions ||
+      members.length === 0 ||
+      members.some(commentAiWorkingOnSource)
+    )
+      return;
+    proposalDecisionInFlightRef.current = true;
+    suggestionDecisionGenerationRef.current += 1;
+    const decisionGeneration = suggestionDecisionGenerationRef.current;
+    const continueSuggesting = isSuggesting;
+    setProposalDecisionReadbackDivergence(null);
+    setPendingProposalDecision({
+      generation: decisionGeneration,
+      continueSuggesting,
+      requestedDecision: decision,
+      accepted: decision === "accepted",
+      members,
+      beforeContent: document.content,
+      readbackContent: null,
+    });
+    let awaitingReadback = false;
+    let currentMembers = members;
+    try {
+      if (continueSuggesting) {
+        const persisted = await flushSuggestionDraft({ keepMode: true });
+        if (!persisted) return;
+        const refreshed = await suggestionsQuery.refetch();
+        if (
+          decisionGeneration !== suggestionDecisionGenerationRef.current ||
+          documentId !== suggestionDecisionDocumentIdRef.current
+        )
+          return;
+        if (refreshed.isError || !refreshed.data)
+          throw (
+            refreshed.error ?? new Error("Could not refresh proposal edits")
+          );
+        const refreshedMembers = refreshedProposalMembers(
+          refreshed.data.suggestions,
+          proposalId,
+          members,
+          exactMembers,
+        );
+        if (!refreshedMembers) {
+          toast.error(t("editor.toolbar.conflict"), {
+            description: t("editor.suggestionAmendmentResolved"),
+          });
+          return;
+        }
+        currentMembers = refreshedMembers;
+        setPendingProposalDecision((current) =>
+          current?.generation === decisionGeneration
+            ? { ...current, members: currentMembers }
+            : current,
+        );
+      }
+      const observed = currentMembers.map((member) => ({
+        id: member.id,
+        observedRevision: member.revision,
+        observedBase: member.baseRevision,
+      }));
+      const decisionKey = JSON.stringify([proposalId, decision, observed]);
+      const idempotencyKey =
+        proposalDecisionKeysRef.current.get(decisionKey) ??
+        globalThis.crypto.randomUUID();
+      proposalDecisionKeysRef.current.set(decisionKey, idempotencyKey);
+      if (
+        decisionGeneration !== suggestionDecisionGenerationRef.current ||
+        documentId !== suggestionDecisionDocumentIdRef.current
+      )
+        return;
+      if (showInlineComments) setPreserveInlineReviewSpace(true);
+      const result = await decideSuggestionProposal.mutateAsync({
+        proposalId,
+        decision,
+        idempotencyKey,
+        members: observed,
+      });
+      if (
+        decisionGeneration !== suggestionDecisionGenerationRef.current ||
+        documentId !== suggestionDecisionDocumentIdRef.current
+      )
+        return;
+      if (
+        decision === "accepted" &&
+        result.suggestions.every((member) => member.status === "accepted")
+      )
+        retainCommittedPresentationTransitions(result.suggestions);
+      setLocallyCreatedSuggestions((current) => {
+        const byId = new Map(current.map((item) => [item.id, item]));
+        for (const suggestion of result.suggestions)
+          byId.set(suggestion.id, suggestion);
+        return [...byId.values()];
+      });
+      setPendingProposalDecision((current) =>
+        current?.generation === decisionGeneration
+          ? {
+              ...current,
+              accepted:
+                decision === "accepted" &&
+                result.suggestions.every(
+                  (suggestion) => suggestion.status === "accepted",
+                ),
+            }
+          : current,
+      );
+      void suggestionsQuery.refetch();
+      if (
+        result.suggestions.some(
+          (suggestion) =>
+            suggestion.status === "accepted" &&
+            suggestionSourceThreadId(suggestion),
+        )
+      ) {
+        void queryClient.invalidateQueries({
+          queryKey: ["action", "list-comments", { documentId }],
+        });
+      }
+      awaitingReadback = true;
+      const readback = await refreshSuggestionDecisionDocument(
+        continueSuggesting,
+        decision === "accepted" ? "proposal-accepted" : "proposal-other",
+      );
+      if (readback.status === "refreshed") {
+        awaitingReadback = false;
+        setPendingProposalDecision((current) =>
+          current?.generation === decisionGeneration
+            ? { ...current, readbackContent: readback.document.content }
+            : current,
+        );
+      }
+      if (decision === "accepted")
+        rememberAcceptInEditor(
+          globalThis.crypto.randomUUID(),
+          result.suggestions,
+        );
+    } catch (error) {
+      if (
+        decisionGeneration !== suggestionDecisionGenerationRef.current ||
+        documentId !== suggestionDecisionDocumentIdRef.current
+      )
+        return;
+      void suggestionsQuery.refetch();
+      const unplaceable = isSuggestionStaleActionError(error);
+      if (unplaceable) showUnplaceableEdit(currentMembers);
+      toast.error(
+        t(unplaceable ? "editor.toolbar.conflict" : "empty.genericError"),
+        {
+          description: unplaceable
+            ? reviewedAsOne(members)
+              ? t("editor.suggestionUnplaceable")
+              : t("editor.proposalUnplaceable")
+            : (actionErrorMessage(error) ?? t("empty.genericError")),
+        },
+      );
+    } finally {
+      if (
+        decisionGeneration === suggestionDecisionGenerationRef.current &&
+        documentId === suggestionDecisionDocumentIdRef.current
+      ) {
+        if (
+          !awaitingReadback &&
+          decisionGeneration === suggestionDecisionGenerationRef.current
+        )
+          setPendingProposalDecision((current) =>
+            current?.readbackContent === null ? null : current,
+          );
+        proposalDecisionInFlightRef.current = false;
+      }
+    }
+  };
+  const redoAcceptBlocked = (members: readonly ResourceSuggestion[]) =>
+    suggestionDecisionInFlightRef.current ||
+    proposalDecisionInFlightRef.current ||
+    queuedSuggestionDecisions(documentId).length > 0 ||
+    startingSuggestionRef.current ||
+    !!pendingSuggestionDecision ||
+    !!pendingProposalDecision ||
+    isSubmittingSuggestions ||
+    decideSuggestion.isPending ||
+    decideSuggestionProposal.isPending ||
+    members.some(commentAiWorkingOnSource);
+  const redoAcceptInEditor = (
+    redo: RedoableAccept,
+    members: ResourceSuggestion[] | null,
+  ) => {
+    redoableAcceptsRef.current = forgetRedo(
+      redoableAcceptsRef.current,
+      redo.key,
+    );
+    const first = members?.[0];
+    if (!members || !first) {
+      toast.error(
+        t(
+          redo.pieces.length > 1
+            ? "editor.proposalAcceptFailed"
+            : "editor.suggestionAcceptFailed",
+        ),
+        { description: t("editor.suggestionRedoAcceptChanged") },
+      );
+      showRedoForgotten();
+      return;
+    }
+    if (!decisionQueueActive)
+      focusAfterHoldRef.current =
+        editorSelectionControllerRef.current?.captureTextSelection() ?? null;
+    if (members.length === 1 || !first.proposalId)
+      void decideSingleSuggestion(first, "accepted");
+    else
+      void decideSuggestionProposalInEditor(
+        first.proposalId,
+        "accepted",
+        members,
+        true,
+      );
+  };
+  const nextAcceptRedo = (): RedoAfterUndo => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return { kind: "history" };
+    return redoAfterUndo(
+      redoableAcceptsRef.current,
+      documentId,
+      controller.currentHistoryPosition(),
+    );
+  };
+  const canRedoAccept =
+    !reopeningAcceptRef.current && nextAcceptRedo().kind !== "history";
+  redoBeforeHistoryRef.current = () => {
+    if (reopeningAcceptRef.current) return true;
+    const next = nextAcceptRedo();
+    if (next.kind === "history") return false;
+    const members = redoMembers(next.redo, savedSuggestionsRef.current);
+    if (!redoAcceptBlocked(members ?? []))
+      redoAcceptInEditor(next.redo, members);
+    return true;
+  };
+
   const renderCommentsSidebar = (
     visibleThreadId?: string | null,
     alignToAnchors = hasInlineCommentSpace,
@@ -12055,214 +12383,28 @@ function PageEditorSessionBody({
             queuedDecisions.length > 0)
       }
       onStepThreadSuggestion={stepThreadSuggestion}
-      onDecideSuggestionProposal={async (
+      onDecideSuggestionProposal={(
         proposalId,
         decision,
         members,
-        exactMembers = false,
+        exactMembers,
       ) => {
-        if (members.some((member) => suggestionBlocksFieldId(member))) {
-          await fieldSuggestions.decideProposal(proposalId, decision, members);
-          return;
-        }
-        if (decisionQueueActive) {
-          if (
-            members.length === 0 ||
-            members.some(commentAiWorkingOnSource) ||
-            members.some((member) => suggestionDecisionQueued(member.id)) ||
-            startingSuggestionRef.current ||
-            pendingSuggestionDecision ||
-            pendingProposalDecision ||
-            isSubmittingSuggestions
-          )
-            return;
-          queueSuggestionDecision(proposalId, decision, members);
-          return;
-        }
-        if (
-          queuedSuggestionDecisions(documentId).length > 0 ||
-          proposalDecisionInFlightRef.current ||
-          suggestionDecisionInFlightRef.current ||
-          pendingSuggestionDecision ||
-          pendingProposalDecision ||
-          decideSuggestion.isPending ||
-          decideSuggestionProposal.isPending ||
-          isSubmittingSuggestions ||
-          members.length === 0 ||
-          members.some(commentAiWorkingOnSource)
-        )
-          return;
-        proposalDecisionInFlightRef.current = true;
-        suggestionDecisionGenerationRef.current += 1;
-        const decisionGeneration = suggestionDecisionGenerationRef.current;
-        const continueSuggesting = isSuggesting;
-        setProposalDecisionReadbackDivergence(null);
-        setPendingProposalDecision({
-          generation: decisionGeneration,
-          continueSuggesting,
-          requestedDecision: decision,
-          accepted: decision === "accepted",
+        forgetPageAcceptRedos();
+        return decideSuggestionProposalInEditor(
+          proposalId,
+          decision,
           members,
-          beforeContent: document.content,
-          readbackContent: null,
-        });
-        let awaitingReadback = false;
-        let currentMembers = members;
-        try {
-          if (continueSuggesting) {
-            const persisted = await flushSuggestionDraft({ keepMode: true });
-            if (!persisted) return;
-            const refreshed = await suggestionsQuery.refetch();
-            if (
-              decisionGeneration !== suggestionDecisionGenerationRef.current ||
-              documentId !== suggestionDecisionDocumentIdRef.current
-            )
-              return;
-            if (refreshed.isError || !refreshed.data)
-              throw (
-                refreshed.error ?? new Error("Could not refresh proposal edits")
-              );
-            const refreshedMembers = refreshedProposalMembers(
-              refreshed.data.suggestions,
-              proposalId,
-              members,
-              exactMembers,
-            );
-            if (!refreshedMembers) {
-              toast.error(t("editor.toolbar.conflict"), {
-                description: t("editor.suggestionAmendmentResolved"),
-              });
-              return;
-            }
-            currentMembers = refreshedMembers;
-            setPendingProposalDecision((current) =>
-              current?.generation === decisionGeneration
-                ? { ...current, members: currentMembers }
-                : current,
-            );
-          }
-          const observed = currentMembers.map((member) => ({
-            id: member.id,
-            observedRevision: member.revision,
-            observedBase: member.baseRevision,
-          }));
-          const decisionKey = JSON.stringify([proposalId, decision, observed]);
-          const idempotencyKey =
-            proposalDecisionKeysRef.current.get(decisionKey) ??
-            globalThis.crypto.randomUUID();
-          proposalDecisionKeysRef.current.set(decisionKey, idempotencyKey);
-          if (
-            decisionGeneration !== suggestionDecisionGenerationRef.current ||
-            documentId !== suggestionDecisionDocumentIdRef.current
-          )
-            return;
-          if (showInlineComments) setPreserveInlineReviewSpace(true);
-          const result = await decideSuggestionProposal.mutateAsync({
-            proposalId,
-            decision,
-            idempotencyKey,
-            members: observed,
-          });
-          if (
-            decisionGeneration !== suggestionDecisionGenerationRef.current ||
-            documentId !== suggestionDecisionDocumentIdRef.current
-          )
-            return;
-          if (
-            decision === "accepted" &&
-            result.suggestions.every((member) => member.status === "accepted")
-          )
-            retainCommittedPresentationTransitions(result.suggestions);
-          setLocallyCreatedSuggestions((current) => {
-            const byId = new Map(current.map((item) => [item.id, item]));
-            for (const suggestion of result.suggestions)
-              byId.set(suggestion.id, suggestion);
-            return [...byId.values()];
-          });
-          setPendingProposalDecision((current) =>
-            current?.generation === decisionGeneration
-              ? {
-                  ...current,
-                  accepted:
-                    decision === "accepted" &&
-                    result.suggestions.every(
-                      (suggestion) => suggestion.status === "accepted",
-                    ),
-                }
-              : current,
-          );
-          void suggestionsQuery.refetch();
-          // Accepting moves each asking thread's quote onto the new text.
-          if (
-            result.suggestions.some(
-              (suggestion) =>
-                suggestion.status === "accepted" &&
-                suggestionSourceThreadId(suggestion),
-            )
-          ) {
-            void queryClient.invalidateQueries({
-              queryKey: ["action", "list-comments", { documentId }],
-            });
-          }
-          awaitingReadback = true;
-          const readback = await refreshSuggestionDecisionDocument(
-            continueSuggesting,
-            decision === "accepted" ? "proposal-accepted" : "proposal-other",
-          );
-          if (readback.status === "refreshed") {
-            awaitingReadback = false;
-            setPendingProposalDecision((current) =>
-              current?.generation === decisionGeneration
-                ? { ...current, readbackContent: readback.document.content }
-                : current,
-            );
-          }
-          if (decision === "accepted")
-            rememberAcceptInEditor(
-              globalThis.crypto.randomUUID(),
-              result.suggestions,
-            );
-        } catch (error) {
-          if (
-            decisionGeneration !== suggestionDecisionGenerationRef.current ||
-            documentId !== suggestionDecisionDocumentIdRef.current
-          )
-            return;
-          void suggestionsQuery.refetch();
-          const unplaceable = isSuggestionStaleActionError(error);
-          if (unplaceable) showUnplaceableEdit(currentMembers);
-          toast.error(
-            t(unplaceable ? "editor.toolbar.conflict" : "empty.genericError"),
-            {
-              description: unplaceable
-                ? reviewedAsOne(members)
-                  ? t("editor.suggestionUnplaceable")
-                  : t("editor.proposalUnplaceable")
-                : (actionErrorMessage(error) ?? t("empty.genericError")),
-            },
-          );
-        } finally {
-          if (
-            decisionGeneration === suggestionDecisionGenerationRef.current &&
-            documentId === suggestionDecisionDocumentIdRef.current
-          ) {
-            if (
-              !awaitingReadback &&
-              decisionGeneration === suggestionDecisionGenerationRef.current
-            )
-              setPendingProposalDecision((current) =>
-                current?.readbackContent === null ? null : current,
-              );
-            proposalDecisionInFlightRef.current = false;
-          }
-        }
+          exactMembers,
+        );
       }}
       onDecideSuggestion={(suggestion, decision) => {
+        forgetPageAcceptRedos();
         if (suggestionBlocksFieldId(suggestion))
           void fieldSuggestions.decide(suggestion, decision);
         else void decideSingleSuggestion(suggestion, decision);
       }}
       onDecideDraftSuggestion={(suggestion, decision) => {
+        forgetPageAcceptRedos();
         if (suggestionBlocksFieldId(suggestion))
           void fieldSuggestions.decide(suggestion, decision);
         else void decideSingleSuggestion(suggestion, decision);
@@ -12520,9 +12662,10 @@ function PageEditorSessionBody({
             }
             canRedo={
               !reopeningAccept &&
-              (isSuggesting
-                ? editorHistoryStateRef.current.canRedo
-                : editorHistoryState.canRedo)
+              (canRedoAccept ||
+                (isSuggesting
+                  ? editorHistoryStateRef.current.canRedo
+                  : editorHistoryState.canRedo))
             }
             onUndo={() => {
               if (!undoBeforeHistoryRef.current())
@@ -13338,6 +13481,7 @@ function PageEditorSessionBody({
                                 }
                                 onHistoryStateChange={handleHistoryStateChange}
                                 onUndoBeforeHistory={handleUndoBeforeHistory}
+                                onRedoBeforeHistory={handleRedoBeforeHistory}
                                 onSelectionControllerChange={
                                   handleSelectionControllerChange
                                 }
