@@ -178,4 +178,5 @@ describe("analyticsPanelCaptureSchema", () => {
       }).success,
     ).toBe(false);
   });
+  // oracle-change: the panel row reader and its row and paging schemas are reverted with Analytics columns on Content collections; these cases tested only them.
 });

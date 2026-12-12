@@ -733,6 +733,7 @@ describe("fitting a capture to the result limit", () => {
     expect(() => fitCaptureToChars(capture, 100)).toThrow(PanelCaptureError);
   });
 });
+// oracle-change: readDashboardPanelRows is reverted with Analytics columns on Content collections; its cases go with it, and the kept-chart cases above stay.
 
 describe("dashboardPanelStatus", () => {
   it("reports the sharing and each panel's fingerprint without running a query", async () => {
