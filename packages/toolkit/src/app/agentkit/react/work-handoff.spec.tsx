@@ -546,3 +546,155 @@ describe("a reply that narrates between steps", () => {
     expect(mounts.mock.calls.filter(([id]) => id === "first")).toHaveLength(1);
   });
 });
+
+describe("a draft a final-answer check withdraws", () => {
+  const step = (
+    sequence: number,
+    id: string,
+    status: "running" | "completed",
+  ) =>
+    event(sequence, {
+      type: status === "running" ? "tool.started" : "tool.updated",
+      toolCall: {
+        id,
+        name: "query-metric",
+        status,
+        messageId: "reply",
+        input: { metric: id },
+      },
+    });
+  const reply = (sequence: number) =>
+    event(sequence, {
+      type: "message.created",
+      message: {
+        id: "reply",
+        role: "assistant",
+        status: "streaming",
+        parts: [],
+      },
+    });
+  const withdraw = (sequence: number, parts: unknown[]) =>
+    event(sequence, {
+      type: "message.replaced",
+      message: { id: "reply", role: "assistant", parts },
+    });
+  // The app's own text renderer, which also draws an empty text part.
+  const MarkdownText = ({ value }: { value: { text: string } }) => (
+    <p>{value.text}</p>
+  );
+  const liveRow = () => {
+    const visible = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ].filter((candidate) => !candidate.hidden);
+    expect(visible).toHaveLength(1);
+    const row = visible.at(0);
+    if (!row) throw new Error("No work row on screen");
+    return row;
+  };
+
+  beforeEach(() => stubReducedMotion(true));
+
+  afterEach(async () => {
+    await act(async () => root.unmount());
+    container.remove();
+    vi.unstubAllGlobals();
+  });
+
+  async function renderThread(
+    events: AgentEvent[],
+    slots?: { text: typeof MarkdownText },
+  ) {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <AgentKitRoot
+          controller={
+            observableController(snapshotOf(reduce(events), 0)).controller
+          }
+          threadId={threadId}
+          load="manual"
+          slots={slots}
+        >
+          <AgentKitChat composer={false} />
+        </AgentKitRoot>,
+      );
+      await Promise.resolve();
+    });
+    await flush();
+  }
+
+  const worked = [
+    event(1, { type: "run.started" }),
+    step(2, "revenue", "running"),
+    step(3, "revenue", "completed"),
+    step(4, "orders", "running"),
+    step(5, "orders", "completed"),
+    reply(6),
+    event(7, {
+      type: "message.delta",
+      messageId: "reply",
+      text: "Draft answer.",
+    }),
+  ];
+
+  it.each([
+    ["no parts", [], undefined],
+    ["a paragraph break", [{ type: "text", text: "" }], undefined],
+    ["no parts and a text renderer", [], { text: MarkdownText }],
+    [
+      "a paragraph break and a text renderer",
+      [{ type: "text", text: "" }],
+      { text: MarkdownText },
+    ],
+  ])(
+    "keeps the finished steps on screen while it retries, leaving %s",
+    async (_, parts, slots) => {
+      await renderThread([...worked, withdraw(8, parts)], slots);
+
+      const row = liveRow();
+      expect(row.dataset.running).toBe("true");
+      expect(row.textContent).toContain("revenue");
+      expect(row.textContent).toContain("orders");
+      expect(container.textContent).not.toContain("Draft");
+    },
+  );
+
+  it("keeps the steps after narration the draft did not replace", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        reply(2),
+        event(3, {
+          type: "message.delta",
+          messageId: "reply",
+          text: "Checking the metrics.",
+        }),
+        step(4, "revenue", "running"),
+        step(5, "revenue", "completed"),
+        step(6, "orders", "running"),
+        step(7, "orders", "completed"),
+        event(8, {
+          type: "message.delta",
+          messageId: "reply",
+          text: " Draft answer.",
+        }),
+        withdraw(9, [
+          { type: "text", text: "Checking the metrics." },
+          { type: "text", text: "" },
+        ]),
+      ],
+      { text: MarkdownText },
+    );
+
+    const row = liveRow();
+    expect(row.dataset.running).toBe("true");
+    expect(row.textContent).toContain("orders");
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.textContent).toContain("Checking the metrics.");
+    expect(follows(row, message)).toBe(true);
+    expect(container.textContent).not.toContain("Draft");
+  });
+});

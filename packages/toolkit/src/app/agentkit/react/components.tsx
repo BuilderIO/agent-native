@@ -2751,9 +2751,12 @@ function messageHasVisibleAssistantOutput(
     message.parts.some((part) => {
       if (part.type === "reasoning") return false;
       if (part.type === "text") {
+        // An empty part only marks a paragraph break, such as the one a
+        // withdrawn draft leaves after a kept step; it is not output yet.
         return (
-          Boolean(textRenderer || messagePartRenderers?.text) ||
-          part.text.trim().length > 0
+          part.text.length > 0 &&
+          (Boolean(textRenderer || messagePartRenderers?.text) ||
+            part.text.trim().length > 0)
         );
       }
       if (part.type === "data") {
@@ -2780,6 +2783,14 @@ function messageHasVisibleAssistantOutput(
         messagePartRenderers,
       ),
     )
+  );
+}
+
+function textLength(message: AgentMessage): number {
+  return message.parts.reduce(
+    (length, part) =>
+      part.type === "text" ? length + part.text.length : length,
+    0,
   );
 }
 
@@ -10110,9 +10121,13 @@ export function AgentKitChat({
     return result;
   }, [thread.widgetMessageIds, thread.widgets]);
   const messageBoundarySequences = useMemo(() => {
-    const firstVisibleSequence = new Map<string, number>();
-    const lastTextDeltaSequence = new Map<string, number>();
-    const lastWidgetSequence = new Map<string, number>();
+    // A text delta keeps where its text starts, so a withdrawn draft can take
+    // back the output it streamed.
+    const outputs = new Map<
+      string,
+      { sequence: number; kind: "message" | "text" | "widget"; start: number }[]
+    >();
+    const streamedLength = new Map<string, number>();
     const createdSequence = new Map<string, number>();
     const assistantMessageIds = new Set(
       thread.messages
@@ -10125,6 +10140,28 @@ export function AgentKitChat({
         !createdSequence.has(event.message.id)
       ) {
         createdSequence.set(event.message.id, event.sequence);
+        streamedLength.set(event.message.id, textLength(event.message));
+      }
+      if (event.type === "message.replaced") {
+        // The replacement keeps a prefix of what streamed. Text past it is
+        // gone, so it no longer ends the run's work and hides the live row.
+        const kept = textLength(event.message);
+        streamedLength.set(event.message.id, kept);
+        const output = outputs.get(event.message.id);
+        if (output) {
+          outputs.set(
+            event.message.id,
+            output.filter(
+              (entry) => entry.kind !== "text" || entry.start < kept,
+            ),
+          );
+        }
+        continue;
+      }
+      let start = 0;
+      if (event.type === "message.delta") {
+        start = streamedLength.get(event.messageId) ?? 0;
+        streamedLength.set(event.messageId, start + event.text.length);
       }
       if (
         !eventHasVisibleAssistantOutput(
@@ -10149,24 +10186,31 @@ export function AgentKitChat({
               ? event.messageId
               : undefined;
       if (!messageId) continue;
-      if (!firstVisibleSequence.has(messageId)) {
-        firstVisibleSequence.set(messageId, event.sequence);
-      }
-      if (event.type === "message.delta") {
-        lastTextDeltaSequence.set(messageId, event.sequence);
-      }
-      if (event.type === "widget.created" || event.type === "widget.updated") {
-        lastWidgetSequence.set(messageId, event.sequence);
-      }
+      const output = outputs.get(messageId) ?? [];
+      output.push({
+        sequence: event.sequence,
+        kind:
+          event.type === "message.delta"
+            ? "text"
+            : event.type === "widget.created" || event.type === "widget.updated"
+              ? "widget"
+              : "message",
+        start,
+      });
+      outputs.set(messageId, output);
     }
     const result = new Map<string, number>();
-    for (const [messageId, sequence] of firstVisibleSequence) {
+    for (const [messageId, output] of outputs) {
+      const sequence = output.at(0)?.sequence;
+      if (sequence === undefined) continue;
       result.set(
         messageId,
         Math.max(
           sequence,
-          lastTextDeltaSequence.get(messageId) ?? sequence,
-          lastWidgetSequence.get(messageId) ?? sequence,
+          output.findLast((entry) => entry.kind === "text")?.sequence ??
+            sequence,
+          output.findLast((entry) => entry.kind === "widget")?.sequence ??
+            sequence,
         ),
       );
     }
