@@ -222,6 +222,18 @@ describe("get-dbt-connection", () => {
     });
   });
 
+  it("calls the connection restricted when a hidden Analytics row sits beside a visible one", async () => {
+    mocks.listWorkspaceConnections.mockResolvedValueOnce([
+      { ...connectedRow, allowedApps: ["analytics"] },
+      { ...connectedRow, id: "conn_dbt_hidden", allowedApps: ["analytics"] },
+    ]);
+
+    await expect(action.run({}, {} as never)).resolves.toMatchObject({
+      connectionId: "conn_dbt_1",
+      restricted: true,
+    });
+  });
+
   it("is not connected when the row needs reauthorization, and canManage follows the org role", async () => {
     mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([
       { ...connectedRow, status: "needs_reauth" },

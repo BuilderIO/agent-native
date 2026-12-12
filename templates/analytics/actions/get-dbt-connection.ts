@@ -125,10 +125,13 @@ export default defineAction({
     // With several connections the caller must pick one by id, so the
     // top-level fields stay null rather than describing an arbitrary row.
     const selected = listed.length === 1 ? listed[0] : null;
-    // A row this user cannot see still owns the token, so check the whole org.
-    const org = listed.length === 0 ? await listOrgDbtConnections() : null;
-    const tokenOrphaned = tokenConfigured && org?.orgRows.length === 0;
-    const restricted = (org?.analyticsRows.length ?? 0) > 0;
+    // A row this user cannot see still owns the token and blocks Disconnect,
+    // so check the whole org.
+    const { orgRows, analyticsRows } = await listOrgDbtConnections();
+    const visibleIds = new Set(connections.map((connection) => connection.id));
+    const tokenOrphaned =
+      tokenConfigured && listed.length === 0 && orgRows.length === 0;
+    const restricted = analyticsRows.some((row) => !visibleIds.has(row.id));
     const semanticLayerBaseUrl = selected
       ? configString(selected.connection, DBT_BASE_URL_CONFIG_KEY)
       : null;
