@@ -23,6 +23,7 @@ vi.mock("@/lib/local-recording-upload", async (importOriginal) => ({
 import { i18nCatalog } from "@/i18n";
 import {
   claimRecordingBackupLock,
+  getRecordingBackupChunks,
   getRecordingBackupMeta,
   putRecordingBackupChunk,
   putRecordingBackupMeta,
@@ -227,17 +228,123 @@ describe("findLocalRecordingsToFinish", () => {
     await saveCopy(
       meta("partial", {
         serverRecordingId: "srv-2",
+        uploadedAt: "2026-10-01T10:00:00.000Z",
         state: "uploaded",
         keptAfterUpload: "partial",
       }),
     );
     mocks.fetchServerUploadStatus.mockResolvedValue(ready(4));
 
-    const scan = await findLocalRecordingsToFinish("me@example.com");
+    const scan = await findLocalRecordingsToFinish(
+      "me@example.com",
+      Date.parse("2026-12-10T10:00:00.000Z"),
+    );
 
     expect(await getRecordingBackupMeta("kept")).toBeNull();
     expect(await getRecordingBackupMeta("partial")).not.toBeNull();
     expect(scan.pending.map((m) => m.recordingId)).toEqual(["partial"]);
+  });
+
+  it("stops prompting for an old unverified upload without deleting its local copy", async () => {
+    const savedAt = "2026-10-27T10:00:00.000Z";
+    await saveCopy(
+      meta("old-unverified", {
+        savedAt,
+        completedAt: savedAt,
+        uploadedAt: savedAt,
+        state: "uploaded",
+        keptAfterUpload: "unverified",
+        serverRecordingId: "srv-old",
+        localOnly: false,
+      }),
+    );
+    mocks.fetchServerUploadStatus.mockResolvedValue(ready(null));
+
+    const now = Date.parse("2026-12-10T10:00:00.000Z");
+    const scan = await findLocalRecordingsToFinish("me@example.com", now);
+    const explicitRecovery = await findLocalRecordingsToFinish(
+      "me@example.com",
+      now,
+      true,
+    );
+
+    expect(scan.pending).toEqual([]);
+    expect(explicitRecovery.pending.map((copy) => copy.recordingId)).toEqual([
+      "old-unverified",
+    ]);
+    expect(await getRecordingBackupMeta("old-unverified")).not.toBeNull();
+    expect(await getRecordingBackupChunks("old-unverified")).toHaveLength(2);
+  });
+
+  it.each(["failed", "missing", "unreachable"] as const)(
+    "keeps an old retained copy visible when its server row is %s",
+    async (serverStatus) => {
+      const oldDate = "2026-10-01T10:00:00.000Z";
+      await saveCopy(
+        meta("old-retained", {
+          savedAt: oldDate,
+          completedAt: oldDate,
+          uploadedAt: oldDate,
+          state: "uploaded",
+          keptAfterUpload: "unverified",
+          keptAfterUploadAt: oldDate,
+          serverRecordingId: "srv-old-retained",
+        }),
+      );
+      if (serverStatus === "failed") {
+        mocks.fetchServerUploadStatus.mockResolvedValue({
+          found: true,
+          status: "failed",
+          verificationPending: false,
+          sourceSizeBytes: null,
+          durationMs: null,
+        });
+      } else if (serverStatus === "missing") {
+        mocks.fetchServerUploadStatus.mockResolvedValue({ found: false });
+      } else {
+        mocks.fetchServerUploadStatus.mockRejectedValue(
+          new Error("status unavailable"),
+        );
+      }
+
+      const scan = await findLocalRecordingsToFinish(
+        "me@example.com",
+        Date.parse("2026-12-10T10:00:00.000Z"),
+      );
+
+      expect(scan.pending.map((copy) => copy.recordingId)).toEqual([
+        "old-retained",
+      ]);
+      expect(await getRecordingBackupMeta("old-retained")).not.toBeNull();
+    },
+  );
+
+  it("keeps a retained copy with an invalid upload date visible", async () => {
+    await saveCopy(
+      meta("invalid-upload-date", {
+        savedAt: "not-a-date",
+        completedAt: "not-a-date",
+        uploadedAt: "not-a-date",
+        state: "uploaded",
+        keptAfterUpload: "unverified",
+      }),
+    );
+    mocks.fetchServerUploadStatus.mockResolvedValue({
+      found: true,
+      status: "failed",
+      verificationPending: false,
+      sourceSizeBytes: null,
+      durationMs: null,
+    });
+
+    const scan = await findLocalRecordingsToFinish(
+      "me@example.com",
+      Date.parse("2026-12-10T10:00:00.000Z"),
+    );
+
+    expect(scan.pending.map((copy) => copy.recordingId)).toEqual([
+      "invalid-upload-date",
+    ]);
   });
 
   it("offers a copy whose upload has processed too long instead of waiting forever", async () => {

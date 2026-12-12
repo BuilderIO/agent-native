@@ -1,9 +1,18 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+const mocks = vi.hoisted(() => ({
+  updateRecordingBackupMeta: vi.fn(async () => ({})),
+}));
+
+vi.mock("@/lib/recording-backup", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/recording-backup")>()),
+  updateRecordingBackupMeta: mocks.updateRecordingBackupMeta,
+}));
+
 import { RecorderEngine } from "./recorder-engine";
 
 describe("RecorderEngine recovery backup cleanup", () => {
-  it("retains local recovery data until the server proves it holds every byte", () => {
+  it("retains local recovery data until the server proves it holds every byte", async () => {
     const engine = new RecorderEngine({
       recordingId: "rec-1",
       mode: "screen",
@@ -38,6 +47,16 @@ describe("RecorderEngine recovery backup cleanup", () => {
 
     // "ready" with no proof, or a short assembly, keeps everything.
     internals.clearRecordingDataIfReady({ status: "ready" });
+    await vi.waitFor(() =>
+      expect(mocks.updateRecordingBackupMeta).toHaveBeenCalledWith(
+        "rec-1",
+        expect.objectContaining({
+          state: "uploaded",
+          keptAfterUpload: "unverified",
+          keptAfterUploadAt: expect.any(String),
+        }),
+      ),
+    );
     internals.clearRecordingDataIfReady({
       status: "ready",
       sourceSizeBytes: localChunk.size - 1,
