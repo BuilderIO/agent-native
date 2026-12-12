@@ -653,6 +653,16 @@
       "checksum": "a17c0175452484cc"
     }
   ],
+  "identity_subjects": [
+    {
+      "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "backfill-user-secrets",
+      "checksum": null
+    }
+  ],
   "integration_campaigns": [
     {
       "name": "baseline",

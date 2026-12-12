@@ -58,15 +58,16 @@ beforeAll(async () => {
       const r = await pg.query(input.sql, input.args ?? []);
       return { rows: r.rows, rowsAffected: r.affectedRows ?? 0 };
     },
+    transaction: pg.transaction,
   };
   await ensureUserIntegrationGrantsTable();
   await pg.exec(
-    'CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS "user" (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL, updated_at TIMESTAMPTZ NOT NULL)',
   );
-  await pg.query('INSERT INTO "user" (id, email) VALUES (?, ?)', [
-    owner.authUserId,
-    owner.userEmail,
-  ]);
+  await pg.query(
+    "INSERT INTO \"user\" (id, name, email, created_at, updated_at) VALUES (?, '', ?, now(), now())",
+    [owner.authUserId, owner.userEmail],
+  );
 }, 30_000);
 
 afterAll(async () => {
@@ -139,11 +140,13 @@ describe("personal grant encrypted-vault lifecycle", () => {
     }));
     expect(result.meta?.id).toBe(grantId);
     expect(result.resolved).toEqual(bundle);
-    expect(
-      (
-        await pg.query("SELECT scope_id FROM app_secrets WHERE scope = 'user'")
-      ).rows.every((row) => row.scope_id === newEmail),
-    ).toBe(true);
+    const owners = (
+      await pg.query(
+        "SELECT COALESCE(i.email, s.scope_id) AS owner FROM app_secrets s LEFT JOIN identity_subjects i ON i.subject_id = s.scope_id WHERE s.scope = 'user'",
+      )
+    ).rows.map((row) => row.owner);
+    expect(owners.length).toBeGreaterThan(0);
+    expect(new Set(owners)).toEqual(new Set([newEmail]));
     expect(
       await runWithRequestContext(
         { authUserId: "recreated-principal", userEmail: newEmail },

@@ -7,6 +7,8 @@
 
 import { AGENT_PROVIDER_CATALOG } from "../client/agent-provider-catalog.js";
 import { getDbExec } from "../db/client.js";
+import { sql } from "../db/sql.js";
+import { ensureIdentitySubjectsTable } from "../identity/subjects.js";
 import { ensureTable as ensureAppSecretsTable } from "../secrets/storage.js";
 import { ForbiddenError } from "../sharing/access.js";
 import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
@@ -83,20 +85,23 @@ export async function listPersonalProviderKeyHolders(
   if (members.length === 0) return [];
 
   await ensureAppSecretsTable();
+  await ensureIdentitySubjectsTable();
   // The personal Builder key pair counts once, by its private key.
   const keys = listPersonalProviderPolicyKeys().filter(
     (key) => !BUILDER_KEYS.has(key) || key === "BUILDER_PRIVATE_KEY",
   );
   const soloIds = members.map((email) => `solo:${email}`);
-  const marks = (values: readonly unknown[]) =>
-    values.map(() => "?").join(", ");
-  const { rows: secretRows } = await db.execute({
-    sql: `SELECT scope, scope_id, key FROM app_secrets
-          WHERE key IN (${marks(keys)})
-            AND ((scope = 'user' AND LOWER(scope_id) IN (${marks(members)}))
-              OR (scope = 'workspace' AND LOWER(scope_id) IN (${marks(soloIds)})))`,
-    args: [...keys, ...members, ...soloIds],
-  });
+  const { rows: secretRows } = await db.execute(
+    sql`SELECT s.scope, COALESCE(i.email, s.scope_id) AS scope_id, s.key
+          FROM app_secrets s
+          LEFT JOIN identity_subjects i
+            ON s.scope = 'user' AND i.subject_id = s.scope_id
+         WHERE s.key IN ${sql.in(keys)}
+           AND ((s.scope = 'user'
+                 AND (i.email IN ${sql.in(members)}
+                   OR LOWER(s.scope_id) IN ${sql.in(members)}))
+             OR (s.scope = 'workspace' AND LOWER(s.scope_id) IN ${sql.in(soloIds)}))`,
+  );
 
   const stored = new Map<string, Set<string>>();
   for (const row of secretRows) {

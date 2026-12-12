@@ -74,6 +74,7 @@ function offboardAction(
     entry.table === "user" ||
     entry.mode === "group-json" ||
     entry.mode === "unsupported-oauth" ||
+    entry.mode === "subject" ||
     entry.table === "org_members" ||
     entry.table === "app_member_roles" ||
     entry.table === "workspace_connection_grants"
@@ -436,6 +437,19 @@ export async function offboardMember(
           oldEmail,
           oldEmail,
         ],
+      });
+    }
+    if (revokeSessions && tableColumns.has("identity_subjects")) {
+      if (tableColumns.has("app_secrets"))
+        await tx.execute({
+          sql: `DELETE FROM app_secrets WHERE scope = 'user'
+                  AND (LOWER(scope_id) = ? OR scope_id IN
+                    (SELECT subject_id FROM identity_subjects WHERE email = ?))`,
+          args: [oldEmail, oldEmail],
+        });
+      await tx.execute({
+        sql: `DELETE FROM identity_subjects WHERE email = ?`,
+        args: [oldEmail],
       });
     }
     const memberships = await tx.execute({
