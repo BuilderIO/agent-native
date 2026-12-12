@@ -24,6 +24,7 @@ import {
   runQaHistoryNavigation,
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
+import { assertMailConnected } from "./qa-mail-precondition.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
@@ -503,8 +504,16 @@ async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
 
 async function runStep(page: Page, step: Step): Promise<void> {
   if ("ifVisible" in step) {
+    const condition = interpolate(step.ifVisible);
+    const connected = await assertMailConnected(
+      page,
+      target.app,
+      { ifVisible: condition },
+      5_000,
+    );
+    if (connected === false) return;
     const shown = await page
-      .locator(interpolate(step.ifVisible))
+      .locator(condition)
       .first()
       .waitFor({ state: "visible", timeout: 5_000 })
       .then(
@@ -523,9 +532,10 @@ async function runStep(page: Page, step: Step): Promise<void> {
         timeout: 60_000,
       },
     );
-  } else if ("click" in s)
+  } else if ("click" in s) {
+    await assertMailConnected(page, target.app, s, 20_000);
     await page.locator(s.click).first().click({ timeout: 20_000 });
-  else if ("press" in s) await page.keyboard.press(s.press);
+  } else if ("press" in s) await page.keyboard.press(s.press);
   else if ("history" in s) await runQaHistoryNavigation(page, s.history);
   else if ("freshSignIn" in s) {
     if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
@@ -536,17 +546,20 @@ async function runStep(page: Page, step: Step): Promise<void> {
   else if ("expectUrl" in s) await waitForQaUrl(page, target.app, s.expectUrl);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
-  else if ("expectText" in s)
+  else if ("expectText" in s) {
+    await assertMailConnected(page, target.app, s, 20_000);
     await page
       .getByText(s.expectText)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
-  else if ("expectVisible" in s)
+  } else if ("expectVisible" in s) {
+    await assertMailConnected(page, target.app, s, 20_000);
     await page
       .locator(s.expectVisible)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
-  else if ("expectValue" in s) {
+  } else if ("expectValue" in s) {
+    await assertMailConnected(page, target.app, s, 20_000);
     const actual = await page
       .locator(s.expectValue)
       .first()
@@ -556,6 +569,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
         `value=${JSON.stringify(actual)}, want ${JSON.stringify(s.value)}`,
       );
   } else if ("expectAttr" in s) {
+    await assertMailConnected(page, target.app, s, 20_000);
     const loc = page.locator(s.expectAttr).first();
     await loc.waitFor({ timeout: 20_000 });
     const actual = await loc.getAttribute(s.attr);
