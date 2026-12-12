@@ -742,9 +742,8 @@ import {
   stopPercentFromDraggedPoint,
 } from "./multi-screen/gradient-overlay-geometry";
 import {
-  applyScreenPaintSuppression,
+  bindScreenPaintTargets,
   observeScreenPaintTargets,
-  resolveSuppressedScreenIds,
   type ScreenPaintCandidate,
   type ScreenPaintTarget,
 } from "./multi-screen/paint-suppression";
@@ -2124,6 +2123,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   );
   const screenPaintCandidatesRef = useRef<ScreenPaintCandidate[]>([]);
   const screenPaintTargetsRef = useRef<ScreenPaintTarget[]>([]);
+  const updateScreenPaintSuppressionRef = useRef<ReturnType<
+    typeof bindScreenPaintTargets
+  > | null>(null);
   const surfaceSizeRef = useRef({ width: 0, height: 0 });
   useEffect(() => {
     const liveScreenIds = new Set(screens.map((screen) => screen.id));
@@ -10853,24 +10855,19 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     return () => surface.removeEventListener("load", onFrameLoad, true);
   }, []);
 
-  const syncScreenPaintSuppression = useCallback(() => {
-    syncScreenAnimationPause();
-    const culledPaintScreenIds = new Set<string>();
-    if (isWheelCameraGestureActive()) {
-      for (const candidate of screenPaintCandidatesRef.current) {
-        if (candidate.tier === "culled") culledPaintScreenIds.add(candidate.id);
-      }
-    }
-    applyScreenPaintSuppression(
-      screenPaintTargetsRef.current,
-      resolveSuppressedScreenIds(
+  const syncScreenPaintSuppression = useCallback(
+    (
+      visibleViewport = getOverscannedViewportCanvasBounds(
+        surfaceSizeRef.current,
+        panRef.current,
+        zoomRef.current,
+        0,
+      ),
+    ) => {
+      syncScreenAnimationPause();
+      updateScreenPaintSuppressionRef.current?.(
         screenPaintCandidatesRef.current,
-        getOverscannedViewportCanvasBounds(
-          surfaceSizeRef.current,
-          panRef.current,
-          zoomRef.current,
-          0,
-        ),
+        visibleViewport,
         getOverscannedViewportCanvasBounds(
           surfaceSizeRef.current,
           panRef.current,
@@ -10879,12 +10876,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         ),
         (FRAME_LABEL_HEIGHT + SCREEN_CHROME_INSET) *
           chromeScaleFromZoom(zoomRef.current),
-      ),
-      isWheelCameraGestureActive()
-        ? { deferHide: (screenId) => culledPaintScreenIds.has(screenId) }
-        : undefined,
-    );
-  }, [syncScreenAnimationPause]);
+        isWheelCameraGestureActive(),
+      );
+    },
+    [syncScreenAnimationPause],
+  );
 
   const applyViewToDom = useCallback(() => {
     lastCameraMoveAtRef.current = performance.now();
@@ -10901,18 +10897,18 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     }
     const nextScale = zoomRef.current / 100;
     const p = panRef.current;
+    const visibleViewport = getOverscannedViewportCanvasBounds(
+      surfaceSizeRef.current,
+      p,
+      zoomRef.current,
+      0,
+    );
     const world = worldRef.current;
     if (world) {
       world.style.transform = `translate(${p.x}px, ${p.y}px) scale(${nextScale})`;
       const chromeScaleValue = String(nextScale > 0 ? 1 / nextScale : 1);
       const gestureConsumers = wheelGestureChromeConsumersRef.current;
       if (gestureConsumers) {
-        const viewport = getOverscannedViewportCanvasBounds(
-          surfaceSizeRef.current,
-          p,
-          zoomRef.current,
-          0,
-        );
         const updateConsumers = (elements: readonly HTMLElement[]) => {
           elements.forEach((element) => {
             if (
@@ -10926,11 +10922,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           });
         };
         updateConsumers(gestureConsumers.get("") ?? []);
-        if (viewport) {
+        if (visibleViewport) {
           // Offscreen chrome inherits the settled scale until it enters view.
           screenPaintCandidatesRef.current.forEach((candidate) => {
             if (
-              !isFrameWithinOverscannedViewport(candidate.geometry, viewport)
+              !isFrameWithinOverscannedViewport(
+                candidate.geometry,
+                visibleViewport,
+              )
             ) {
               return;
             }
@@ -10978,7 +10977,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         marqueeStyle(activeMarquee, p, nextScale),
       );
     }
-    syncScreenPaintSuppression();
+    syncScreenPaintSuppression(visibleViewport);
   }, [needsLiveEditorAdmission, syncScreenPaintSuppression]);
 
   const startChromeSettle = useCallback(() => {
@@ -12799,12 +12798,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       surfaceRef.current,
       (targets) => {
         screenPaintTargetsRef.current = targets;
+        updateScreenPaintSuppressionRef.current =
+          bindScreenPaintTargets(targets);
         syncScreenPaintSuppression();
       },
     );
     return () => {
       stopObserving();
       screenPaintTargetsRef.current = [];
+      updateScreenPaintSuppressionRef.current = null;
     };
   }, [syncScreenPaintSuppression]);
 
