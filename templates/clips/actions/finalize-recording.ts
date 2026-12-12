@@ -22,6 +22,7 @@ import { and, eq, inArray, isNull, ne, or } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { markAudioLevelRepairPending } from "../server/lib/audio-level-repair-state.js";
 import { queueBuilderMediaCompression } from "../server/lib/builder-media-compression.js";
 import { debugLog } from "../server/lib/debug.js";
 import {
@@ -1028,6 +1029,28 @@ async function completeReadyRecordingBookkeeping(params: {
         error: err instanceof Error ? err.message : String(err),
       });
     });
+    // No seekable job runs for this clip, so level its audio on its own. When
+    // the seekable job does run, it levels the audio after the remux.
+    if (isRemoteProviderUrl(params.videoUrl)) {
+      await markAudioLevelRepairPending({
+        recordingId: params.id,
+        reason: "queued",
+      }).catch((markErr: unknown) => {
+        console.error("[finalize] failed to mark audio level repair", {
+          id: params.id,
+          error: markErr instanceof Error ? markErr.message : String(markErr),
+        });
+      });
+      await dispatchPostFinalizeJob({
+        recordingId: params.id,
+        kind: "audio-level",
+      }).catch((err: unknown) => {
+        console.warn("[finalize] audio level dispatch failed", {
+          id: params.id,
+          error: err instanceof Error ? err.message : String(err),
+        });
+      });
+    }
   } else {
     if (isRemoteProviderUrl(params.videoUrl)) {
       await markSeekableRepairPending({
