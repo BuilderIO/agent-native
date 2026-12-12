@@ -68,7 +68,7 @@ function replace(
   const sourceFrom = codeStart + from;
   return {
     suggestionId: id,
-    kind: oldText ? "replace" : "insert",
+    kind: oldText ? "replace" : newText.includes("\n") ? "add_block" : "insert",
     from: 1 + from,
     to: 1 + from + oldText.length,
     insertedText: newText,
@@ -122,6 +122,7 @@ describe("SuggestionHighlight code line diffs", () => {
       const widget = pre.querySelector(".suggestion-code-lines");
       expect(widget?.getAttribute("data-suggestion-id")).toBe("lead");
       expect(widget?.getAttribute("role")).toBe("button");
+      expect(pre.querySelector(".suggestion-code-removed[role]")).toBeNull();
       const member = pre.querySelector('[data-suggestion-id="member"]');
       expect(member?.textContent).toBe("total");
       expect(

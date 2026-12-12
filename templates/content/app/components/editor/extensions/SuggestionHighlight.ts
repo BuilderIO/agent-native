@@ -894,6 +894,7 @@ function codeLineUnit(
         spec.draft ||
         (spec.kind !== "replace" &&
           spec.kind !== "insert" &&
+          spec.kind !== "add_block" &&
           spec.kind !== "delete") ||
         spec.from < 0 ||
         spec.to > size ||
@@ -954,6 +955,9 @@ function codeLineDecorations(
       (spec) => activeId === spec.suggestionId || spec.inActiveUnit === true,
     );
     const attrs = suggestionAttrs(lead);
+    const lineAttrs: Record<string, string> = plan.added.length
+      ? { "data-suggestion-id": lead.suggestionId }
+      : attrs;
     const removedClass = classes(
       "suggestion-code-removed suggestion-deleted-text",
       active,
@@ -964,7 +968,7 @@ function codeLineDecorations(
         decorations.push(
           Decoration.inline(base + line.from, base + line.to, {
             nodeName: "span",
-            ...attrs,
+            ...lineAttrs,
             class: removedClass,
           }),
         );
@@ -980,7 +984,7 @@ function codeLineDecorations(
         decorations.push(
           Decoration.inline(base + line.from, base + line.from + 1, {
             nodeName: "span",
-            ...attrs,
+            ...lineAttrs,
             class: `${removedClass} suggestion-line-break`,
           }),
         );
