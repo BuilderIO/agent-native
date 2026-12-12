@@ -133,6 +133,8 @@ function dryRun(
     dryRun: true,
     database: {} as LinkGitHubFolderResponse["database"],
     preview,
+    bot: { status: "not-set-up" },
+    modes: ["view_only"],
     canLink: true,
     blocked: null,
     blockedReason: null,
@@ -155,6 +157,14 @@ function queryButton(name: string) {
       (candidate) => candidate.textContent?.trim() === name,
     ) ?? null
   );
+}
+
+function radio(value: string) {
+  const match = document.querySelector<HTMLButtonElement>(
+    `[role="radio"][value="${value}"]`,
+  );
+  if (!match) throw new Error(`No "${value}" choice`);
+  return match;
 }
 
 function urlInput() {
@@ -203,12 +213,18 @@ async function fail(
   });
 }
 
+function last<T>(items: readonly T[], what: string): T {
+  const item = items[items.length - 1];
+  if (item === undefined) throw new Error(`No ${what} call`);
+  return item;
+}
+
 function lastLink() {
-  return calls.link[calls.link.length - 1];
+  return last(calls.link, "link");
 }
 
 function lastCreate() {
-  return calls.create[calls.create.length - 1];
+  return last(calls.create, "create");
 }
 
 async function checkFolder(response: LinkGitHubFolderResponse = dryRun()) {
@@ -292,7 +308,7 @@ describe("GitHub link dialog", () => {
 
     await click(button("Use the “docs” folder"));
     expect(urlInput().value).toBe(FOLDER_URL);
-    expect(lastLink()?.args).toEqual({
+    expect(lastLink().args).toEqual({
       databaseId: "database-1",
       url: FOLDER_URL,
       dryRun: true,
@@ -385,9 +401,10 @@ describe("GitHub link dialog", () => {
     await checkFolder();
 
     await click(button("Link 4 pages"));
-    expect(lastLink()?.args).toEqual({
+    expect(lastLink().args).toEqual({
       databaseId: "database-1",
       url: FOLDER_URL,
+      mode: "view_only",
     });
     expect(document.body.textContent).toContain(
       "Bringing in 4 pages from GitHub…",
@@ -532,10 +549,171 @@ describe("GitHub link dialog", () => {
     expect(document.body.textContent).toContain(
       "New collection from a GitHub folder",
     );
-    expect(lastCreate()?.args).toEqual({
+    expect(lastCreate().args).toEqual({
       url: FOLDER_URL,
       spaceId: "space-1",
       parentId: "parent-1",
+      dryRun: true,
+    });
+  });
+
+  it("leaves the editing choice out where no GitHub bot is set up", async () => {
+    renderDialog();
+    await checkFolder();
+    expect(document.querySelector("[data-github-mode-choice]")).toBe(null);
+  });
+
+  it("links the folder for editing when the bot is on the repository", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    const choice = document.querySelector("[data-github-mode-choice]");
+    expect(choice?.textContent).toContain("View only");
+    expect(choice?.textContent).toContain("Editable");
+    await click(radio("review"));
+
+    await click(button("Link 4 pages"));
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
+      mode: "review",
+    });
+  });
+
+  it("starts a new folder's check at view only", async () => {
+    renderDialog();
+    const editable = dryRun({
+      bot: { status: "ready" },
+      modes: ["view_only", "review"],
+    });
+    await checkFolder(editable);
+    await click(radio("review"));
+    expect(radio("review").getAttribute("aria-checked")).toBe("true");
+
+    await typeInto(urlInput(), `${FOLDER_URL}/guides`);
+    await click(button("Check folder"));
+    await answer(lastLink(), editable);
+    expect(radio("review").getAttribute("aria-checked")).toBe("false");
+    expect(radio("view_only").getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("checks the bot again when it stops a link for editing", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    await click(radio("review"));
+    await click(button("Link 4 pages"));
+    const checksBefore = calls.link.length;
+    await fail(
+      lastLink(),
+      Object.assign(
+        new Error("Content's GitHub bot isn't on this repository yet."),
+        {
+          errorCode: "GITHUB_BOT_NOT_INSTALLED",
+        },
+      ),
+    );
+    expect(calls.link.length).toBe(checksBefore + 1);
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
+      dryRun: true,
+    });
+    await answer(
+      lastLink(),
+      dryRun({
+        bot: {
+          status: "not-installed",
+          installUrl: "https://github.com/apps/content/installations/new",
+        },
+        modes: ["view_only"],
+      }),
+    );
+    expect(radio("view_only").getAttribute("aria-checked")).toBe("true");
+    expect(
+      document.querySelector('[data-github-bot="not-installed"]')?.textContent,
+    ).toContain("needs Content's GitHub bot on this repository");
+  });
+
+  it("keeps Editable when the bot is ready again after a refused link", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    await click(radio("review"));
+    await click(button("Link 4 pages"));
+    await fail(
+      lastLink(),
+      Object.assign(new Error("GitHub didn't answer."), {
+        errorCode: "GITHUB_BOT_UNREACHABLE",
+      }),
+    );
+    await answer(
+      lastLink(),
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    expect(radio("review").getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("links to the bot's install page and checks again on return", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({
+        bot: {
+          status: "not-installed",
+          installUrl: "https://github.com/apps/content/installations/new",
+        },
+        modes: ["view_only"],
+      }),
+    );
+    expect(radio("review").disabled).toBe(true);
+    const install = Array.from(document.querySelectorAll("a")).find((anchor) =>
+      anchor.textContent.includes("Install the bot on GitHub"),
+    );
+    expect(install?.getAttribute("href")).toBe(
+      "https://github.com/apps/content/installations/new",
+    );
+    expect(install?.getAttribute("target")).toBe("_blank");
+
+    const checksBefore = calls.link.length;
+    await act(async () => {
+      install?.addEventListener("click", (event) => event.preventDefault(), {
+        once: true,
+      });
+      install?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true }),
+      );
+    });
+    await act(async () => {
+      window.dispatchEvent(new Event("focus"));
+    });
+    expect(calls.link.length).toBe(checksBefore + 1);
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
+      dryRun: true,
+    });
+    await answer(
+      lastLink(),
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    expect(radio("review").disabled).toBe(false);
+  });
+
+  it("checks the bot again when asked", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "unreachable" }, modes: ["view_only"] }),
+    );
+    expect(
+      document.querySelector('[data-github-bot="unreachable"]')?.textContent,
+    ).toContain("Couldn't check Content's GitHub bot");
+    await click(button("Check again"));
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
       dryRun: true,
     });
   });
@@ -551,7 +729,7 @@ describe("GitHub link dialog", () => {
       input.dispatchEvent(event);
     });
     expect(input.value).toBe(FOLDER_URL);
-    expect(lastLink()?.args).toEqual({
+    expect(lastLink().args).toEqual({
       databaseId: "database-1",
       url: FOLDER_URL,
       dryRun: true,
@@ -582,14 +760,17 @@ describe("GitHub link dialog", () => {
       dryRun: true,
       preview,
       title: "docs",
+      bot: { status: "not-set-up" },
+      modes: ["view_only"],
       summary: "",
     } satisfies CreateGitHubCollectionResponse);
 
     await click(button("Link 4 pages"));
-    expect(lastCreate()?.args).toEqual({
+    expect(lastCreate().args).toEqual({
       url: FOLDER_URL,
       spaceId: "space-1",
       parentId: null,
+      mode: "view_only",
     });
     await answer(lastCreate(), {
       dryRun: false,
@@ -644,7 +825,7 @@ describe("GitHub link dialog host", () => {
     );
     await act(async () => undefined);
     expect(urlInput().value).toBe(FOLDER_URL);
-    expect(lastLink()?.args).toEqual({
+    expect(lastLink().args).toEqual({
       databaseId: "database-1",
       url: FOLDER_URL,
       dryRun: true,

@@ -97,6 +97,7 @@ export interface DocumentSourceInfo {
   /** For GitHub-linked pages, the file on GitHub. */
   url?: string;
   writeMode?: "review";
+  syncState?: "conflicted" | "taking-file";
 }
 
 export type SyncState = "idle" | "linked" | "syncing" | "error" | "conflict";

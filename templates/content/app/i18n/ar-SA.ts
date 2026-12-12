@@ -36,12 +36,25 @@ const database = {
   githubLinkTitle: "ربط مجلد GitHub",
   githubNewCollectionTitle: "مجموعة جديدة من مجلد GitHub",
   githubLinkDescription:
-    "تظهر مستنداته هنا كصفحات للقراءة فقط، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
+    "تظهر مستنداته هنا كصفحات، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
   githubNewCollectionDescription:
-    "ينشئ Content مجموعة باسم المجلد. تظهر مستنداته فيها كصفحات للقراءة فقط، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
+    "ينشئ Content مجموعة باسم المجلد. تظهر مستنداته فيها كصفحات، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
   githubLinkUrlLabel: "رابط مجلد GitHub",
   githubLinkUrlHelp: "افتح المجلد على GitHub، ثم انسخ العنوان من المتصفح.",
   githubLinkCheck: "فحص المجلد",
+  githubModeHeading: "التحرير",
+  githubModeViewOnly: "للعرض فقط",
+  githubModeViewOnlyHelp: "لتغيير صفحة، عدّل ملفها على GitHub.",
+  githubModeReview: "قابل للتحرير",
+  githubModeReviewHelp: "تُحرَّر الصفحات هنا، ويُدمج كل push مع هذه التعديلات.",
+  githubModeBotNotInstalled:
+    "يحتاج التحرير هنا إلى تثبيت روبوت GitHub الخاص بـ Content على هذا المستودع.",
+  githubModeInstallBot: "تثبيت الروبوت على GitHub",
+  githubModeCheckAgain: "التحقق مرة أخرى",
+  githubModeBotSuspended:
+    "روبوت GitHub الخاص بـ Content معلَّق على هذا المستودع. يمكن لمن يدير المستودع إعادة تشغيله من إعدادات GitHub.",
+  githubModeBotUnreachable:
+    "تعذّر التحقق من روبوت GitHub الخاص بـ Content على هذا المستودع.",
   githubLinkReading: "جارٍ قراءة المجلد على GitHub…",
   githubConnectChecking: "جارٍ التحقق من اتصال حسابك على GitHub…",
   githubConnectPrompt:
@@ -185,6 +198,8 @@ const database = {
   sourceNoDetailsChosen: "لم يتم اختيار أي تفاصيل بعد.",
   sourceLoadingPageContent: "جارٍ تحميل محتوى الصفحات: {{done}} من {{total}}",
   sourceEditingGitHub: "لا يمكنك تعديل هذه الصفحات هنا. عدّلها على GitHub.",
+  sourceEditingGitHubReview:
+    "يمكنك تعديل هذه الصفحات هنا. تبقى التعديلات في Content، ويُدمج كل push إلى GitHub معها.",
   sourceEditingNotion: "لا يمكنك تعديل تفاصيل Notion هنا. عدّلها في Notion.",
   sourceEditingBuilderDetails:
     "لا يمكنك تعديل تفاصيل Builder هنا. عدّلها في Builder.",
@@ -802,6 +817,21 @@ const editor = {
   githubSourceReadOnly:
     "للعرض فقط. تتبع هذه الصفحة ملفًا في GitHub وتتحدث بعد كل دفع.",
   githubSourceOpenFile: "فتح في GitHub",
+  githubSourceReview:
+    "تتبع هذه الصفحة ملفًا في GitHub. تبقى التعديلات هنا في Content، ويُدمج كل push معها.",
+  githubSourceConflict:
+    "غيّر push إلى GitHub شيئًا عُدِّل هنا أيضًا، لذلك احتفظت هذه الصفحة بتعديلاتها وتخطّت تلك النسخة من الملف.",
+  githubSourceUseFile: "استخدام نسخة GitHub",
+  githubSourceUseFileConfirmTitle: "هل تريد استخدام نسخة GitHub من هذه الصفحة؟",
+  githubSourceUseFileConfirmBody:
+    "يصبح نص الصفحة وعنوانها وأعمدتها مثل الملف. يبقى النص والعنوان السابقان في السجل، أما قيم الأعمدة السابقة فلا.",
+  githubSourceTakingFile: "جارٍ أخذ نسخة GitHub…",
+  githubSourceUseFileFailed: "تعذّر أخذ نسخة GitHub. حاول مرة أخرى.",
+  githubSourceUseFileQueued:
+    "سيستخدم Content نسخة GitHub في المزامنة التالية، ما لم يعدّل أحد الصفحة قبل ذلك.",
+  githubSourceTryAgain: "حاول مرة أخرى",
+  githubSourceUseFileHeldAgain:
+    "عُدّلت الصفحة بعد طلبك، لذا احتفظ Content بهذه التعديلات ولم يستخدم نسخة GitHub.",
   syncedPageBuilder: "تأتي هذه الصفحة من نموذج {{name}} في Builder.",
   syncedPageBuilderReadOnly: "لا تُرسل التعديلات هنا إلى Builder.",
   syncedPageBuilderStageOnly:

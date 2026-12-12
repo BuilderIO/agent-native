@@ -37,13 +37,28 @@ const database = {
   githubLinkTitle: "Vincular una carpeta de GitHub",
   githubNewCollectionTitle: "Nueva colección desde una carpeta de GitHub",
   githubLinkDescription:
-    "Los documentos de la carpeta aparecen aquí como páginas de solo lectura y se actualizan solos cuando cambian los archivos en GitHub.",
+    "Los documentos de la carpeta aparecen aquí como páginas y se actualizan solos cuando cambian los archivos en GitHub.",
   githubNewCollectionDescription:
-    "Content crea una colección con el nombre de la carpeta. Sus documentos aparecen allí como páginas de solo lectura y se actualizan solos cuando cambian los archivos en GitHub.",
+    "Content crea una colección con el nombre de la carpeta. Sus documentos aparecen allí como páginas y se actualizan solos cuando cambian los archivos en GitHub.",
   githubLinkUrlLabel: "Enlace de la carpeta de GitHub",
   githubLinkUrlHelp:
     "En GitHub, abre la carpeta y copia la dirección desde tu navegador.",
   githubLinkCheck: "Comprobar carpeta",
+  githubModeHeading: "Edición",
+  githubModeViewOnly: "Solo lectura",
+  githubModeViewOnlyHelp:
+    "Para cambiar una página, edita su archivo en GitHub.",
+  githubModeReview: "Editable",
+  githubModeReviewHelp:
+    "Las páginas se editan aquí, y cada push se combina con esos cambios.",
+  githubModeBotNotInstalled:
+    "Para editar aquí, este repositorio necesita el bot de GitHub de Content.",
+  githubModeInstallBot: "Instalar el bot en GitHub",
+  githubModeCheckAgain: "Comprobar de nuevo",
+  githubModeBotSuspended:
+    "El bot de GitHub de Content está suspendido en este repositorio. Quien administre el repositorio puede volver a activarlo en la configuración de GitHub.",
+  githubModeBotUnreachable:
+    "No se pudo comprobar el bot de GitHub de Content en este repositorio.",
   githubLinkReading: "Leyendo la carpeta en GitHub…",
   githubConnectChecking: "Comprobando tu conexión con GitHub…",
   githubConnectPrompt:
@@ -200,6 +215,8 @@ const database = {
     "Cargando el contenido de las páginas: {{done}} de {{total}}",
   sourceEditingGitHub:
     "No puedes editar estas páginas aquí. Edítalas en GitHub.",
+  sourceEditingGitHubReview:
+    "Puedes editar estas páginas aquí. Los cambios se quedan en Content, y cada push a GitHub se combina con ellos.",
   sourceEditingNotion:
     "No puedes editar aquí los detalles de Notion. Edítalos en Notion.",
   sourceEditingBuilderDetails:
@@ -846,6 +863,22 @@ const editor = {
   githubSourceReadOnly:
     "Solo lectura. Esta página sigue un archivo de GitHub y se actualiza después de cada push.",
   githubSourceOpenFile: "Abrir en GitHub",
+  githubSourceReview:
+    "Esta página sigue un archivo de GitHub. Los cambios hechos aquí se quedan en Content, y cada push se combina con ellos.",
+  githubSourceConflict:
+    "Un push a GitHub cambió algo que también se editó aquí, así que esta página conservó sus cambios y omitió esa versión del archivo.",
+  githubSourceUseFile: "Usar la versión de GitHub",
+  githubSourceUseFileConfirmTitle: "¿Usar la versión de GitHub de esta página?",
+  githubSourceUseFileConfirmBody:
+    "El texto, el título y las columnas de la página pasan a ser los del archivo. El texto y el título anteriores quedan en el historial; los valores anteriores de las columnas, no.",
+  githubSourceTakingFile: "Tomando la versión de GitHub…",
+  githubSourceUseFileFailed:
+    "No se pudo tomar la versión de GitHub. Inténtalo de nuevo.",
+  githubSourceUseFileQueued:
+    "Content usará la versión de GitHub en la próxima sincronización, salvo que alguien edite la página antes.",
+  githubSourceTryAgain: "Reintentar",
+  githubSourceUseFileHeldAgain:
+    "La página se editó después de tu solicitud, así que Content conservó esos cambios y no usó la versión de GitHub.",
   syncedPageBuilder: "Esta página viene del modelo {{name}} en Builder.",
   syncedPageBuilderReadOnly:
     "Los cambios que hagas aquí no se envían a Builder.",

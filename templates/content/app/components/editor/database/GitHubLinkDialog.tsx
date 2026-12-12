@@ -3,8 +3,10 @@ import { startWorkspaceProviderOAuth } from "@agent-native/core/client/integrati
 import type { ContentDatabaseSource } from "@shared/api";
 import {
   githubFolderName,
+  type GitHubBotStatus,
   type GitHubFolderPreview,
   type GitHubLinkBlockedReason,
+  type GitHubSourceMode,
 } from "@shared/github-source";
 import {
   IconBrandGithub,
@@ -70,6 +72,7 @@ import {
   githubUrlProblem,
   shortCommit,
 } from "./github-source-text";
+import { allowedGitHubMode, GitHubModeChoice } from "./GitHubModeChoice";
 import { dbText } from "./text";
 
 /** Pages, columns or files a details list shows before "and N more". */
@@ -83,6 +86,8 @@ interface CheckedFolder {
   url: string;
   preview: GitHubFolderPreview;
   blockedReason: GitHubLinkBlockedReason | null;
+  bot: GitHubBotStatus | null;
+  modes: GitHubSourceMode[];
 }
 
 interface LinkProblem {
@@ -478,6 +483,7 @@ export function GitHubLinkDialog({
   const [target, setTarget] = useState<GitHubLinkTarget>(request.target);
   const [url, setUrl] = useState(request.url ?? "");
   const [checked, setChecked] = useState<CheckedFolder | null>(null);
+  const [mode, setMode] = useState<GitHubSourceMode>("view_only");
   const [problem, setProblem] = useState<LinkProblem | null>(null);
   const [checking, setChecking] = useState(false);
   const [linking, setLinking] = useState(false);
@@ -509,6 +515,7 @@ export function GitHubLinkDialog({
   function clearCheck() {
     checkRun.current += 1;
     setChecked(null);
+    setMode("view_only");
     setProblem(null);
     setChecking(false);
   }
@@ -528,7 +535,11 @@ export function GitHubLinkDialog({
     });
   }
 
-  async function check(nextUrl = url, into: GitHubLinkTarget = target) {
+  async function check(
+    nextUrl = url,
+    into: GitHubLinkTarget = target,
+    keepMode: GitHubSourceMode | null = null,
+  ) {
     const typed = nextUrl.trim();
     clearCheck();
     if (!typed) return;
@@ -566,7 +577,10 @@ export function GitHubLinkDialog({
         preview: response.preview,
         blockedReason:
           "blockedReason" in response ? response.blockedReason : null,
+        bot: response.bot,
+        modes: response.modes,
       });
+      if (keepMode && response.modes.includes(keepMode)) setMode(keepMode);
     } catch (error) {
       if (run === checkRun.current) handleError(error, typed);
     } finally {
@@ -577,6 +591,7 @@ export function GitHubLinkDialog({
   async function link() {
     if (!checked || !ready) return;
     const { preview } = checked;
+    const linkMode = allowedGitHubMode(mode, checked.modes);
     setLinking(true);
     setProblem(null);
     try {
@@ -584,6 +599,7 @@ export function GitHubLinkDialog({
         const response = await linkFolder.mutateAsync({
           databaseId: target.databaseId,
           url: checked.url,
+          mode: linkMode,
         });
         if (response.dryRun) return;
         announceLink(preview, response.sync, response.source);
@@ -598,6 +614,7 @@ export function GitHubLinkDialog({
         url: checked.url,
         spaceId: target.spaceId,
         parentId: target.parentId,
+        mode: linkMode,
       });
       if (response.dryRun) return;
       announceLink(preview, response.sync, response.source);
@@ -606,6 +623,14 @@ export function GitHubLinkDialog({
       startPageOpenDocumentReads(queryClient, documentId);
       void navigate(`/page/${documentId}`);
     } catch (error) {
+      const errorCode = (error as { errorCode?: unknown } | null)?.errorCode;
+      if (
+        typeof errorCode === "string" &&
+        errorCode.startsWith("GITHUB_BOT_")
+      ) {
+        void check(checked.url, target, linkMode);
+        return;
+      }
       handleError(error, checked.url);
     } finally {
       setLinking(false);
@@ -823,6 +848,21 @@ export function GitHubLinkDialog({
             onNewCollection={
               newCollectionPlace ? switchToNewCollection : undefined
             }
+          />
+        ) : null}
+
+        {checked &&
+        !checking &&
+        !showConnect &&
+        !checked.blockedReason &&
+        checked.preview.markdownFiles > 0 ? (
+          <GitHubModeChoice
+            bot={checked.bot}
+            mode={allowedGitHubMode(mode, checked.modes)}
+            disabled={linking}
+            checking={checking}
+            onModeChange={setMode}
+            onCheckAgain={() => void check()}
           />
         ) : null}
 

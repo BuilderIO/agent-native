@@ -301,7 +301,10 @@ import {
   displacedTypingMarkdown,
   keepDisplacedTyping,
 } from "./displaced-typing";
-import { shouldUseLiveDocumentCollaboration } from "./document-collaboration";
+import {
+  isViewOnlyGitHubPage,
+  shouldUseLiveDocumentCollaboration,
+} from "./document-collaboration";
 import {
   DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
   DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
@@ -2042,7 +2045,7 @@ export function PageEditorSurface({
     !!document &&
     shouldUseLiveDocumentCollaboration({
       isLocalFileDocument: document.source?.mode === "local-files",
-      isGitHubSourceDocument: document.source?.mode === "github",
+      isViewOnlyGitHubDocument: isViewOnlyGitHubPage(document.source),
       mcpDirectoryWidgetReadOnly: document.mcpDirectoryWidgetReadOnly === true,
     });
   const loadState = documentEditorLoadState({
@@ -3552,7 +3555,7 @@ function PageEditorSessionBody({
   const [autoSync] = useLocalStorage(`notion-auto-sync:${documentId}`, false);
   const isLocalFileDocument = document.source?.mode === "local-files";
   // Pages that follow a GitHub file are written by sync; edit the file instead.
-  const isGitHubSourceDocument = document.source?.mode === "github";
+  const isGitHubSourceDocument = isViewOnlyGitHubPage(document.source);
   // Local files write the body back out, so their images stay public. GitHub
   // pages can't be edited here; sync stores their images privately.
   const privateImageUploads = !isLocalFileDocument && !isGitHubSourceDocument;
@@ -4510,7 +4513,7 @@ function PageEditorSessionBody({
 
   const collabEnabled = shouldUseLiveDocumentCollaboration({
     isLocalFileDocument,
-    isGitHubSourceDocument,
+    isViewOnlyGitHubDocument: isGitHubSourceDocument,
     mcpDirectoryWidgetReadOnly,
   });
   const holdCollaborationForCreationSave = isDocumentCreationConfirmed(

@@ -38,13 +38,28 @@ const database = {
   githubLinkTitle: "Lier un dossier GitHub",
   githubNewCollectionTitle: "Nouvelle collection à partir d’un dossier GitHub",
   githubLinkDescription:
-    "Les documents du dossier apparaissent ici sous forme de pages en lecture seule et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
+    "Les documents du dossier apparaissent ici sous forme de pages et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
   githubNewCollectionDescription:
-    "Content crée une collection qui porte le nom du dossier. Ses documents y apparaissent sous forme de pages en lecture seule et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
+    "Content crée une collection qui porte le nom du dossier. Ses documents y apparaissent sous forme de pages et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
   githubLinkUrlLabel: "Lien du dossier GitHub",
   githubLinkUrlHelp:
     "Sur GitHub, ouvrez le dossier et copiez l’adresse depuis votre navigateur.",
   githubLinkCheck: "Vérifier le dossier",
+  githubModeHeading: "Modification",
+  githubModeViewOnly: "Lecture seule",
+  githubModeViewOnlyHelp:
+    "Pour changer une page, modifiez son fichier sur GitHub.",
+  githubModeReview: "Modifiable",
+  githubModeReviewHelp:
+    "Les pages se modifient ici, et chaque push est fusionné avec ces modifications.",
+  githubModeBotNotInstalled:
+    "Pour modifier ici, ce dépôt a besoin du bot GitHub de Content.",
+  githubModeInstallBot: "Installer le bot sur GitHub",
+  githubModeCheckAgain: "Vérifier à nouveau",
+  githubModeBotSuspended:
+    "Le bot GitHub de Content est suspendu sur ce dépôt. Une personne qui gère le dépôt peut le réactiver dans les paramètres de GitHub.",
+  githubModeBotUnreachable:
+    "Impossible de vérifier le bot GitHub de Content sur ce dépôt.",
   githubLinkReading: "Lecture du dossier sur GitHub…",
   githubConnectChecking: "Vérification de votre connexion GitHub…",
   githubConnectPrompt:
@@ -202,6 +217,8 @@ const database = {
     "Chargement du contenu des pages : {{done}} sur {{total}}",
   sourceEditingGitHub:
     "Vous ne pouvez pas modifier ces pages ici. Modifiez-les sur GitHub.",
+  sourceEditingGitHubReview:
+    "Vous pouvez modifier ces pages ici. Les modifications restent dans Content, et chaque push vers GitHub est fusionné avec elles.",
   sourceEditingNotion:
     "Vous ne pouvez pas modifier ici les détails venant de Notion. Modifiez-les dans Notion.",
   sourceEditingBuilderDetails:
@@ -854,6 +871,22 @@ const editor = {
   githubSourceReadOnly:
     "Lecture seule. Cette page suit un fichier dans GitHub et se met à jour après chaque push.",
   githubSourceOpenFile: "Ouvrir dans GitHub",
+  githubSourceReview:
+    "Cette page suit un fichier dans GitHub. Les modifications faites ici restent dans Content, et chaque push est fusionné avec elles.",
+  githubSourceConflict:
+    "Un push vers GitHub a changé quelque chose qui avait aussi été modifié ici. Cette page a donc gardé ses modifications et ignoré cette version du fichier.",
+  githubSourceUseFile: "Utiliser la version GitHub",
+  githubSourceUseFileConfirmTitle: "Utiliser la version GitHub de cette page ?",
+  githubSourceUseFileConfirmBody:
+    "Le texte, le titre et les colonnes de la page deviennent ceux du fichier. Le texte et le titre précédents restent dans l’historique, pas les anciennes valeurs des colonnes.",
+  githubSourceTakingFile: "Récupération de la version GitHub…",
+  githubSourceUseFileFailed:
+    "Impossible de récupérer la version GitHub. Réessayez.",
+  githubSourceUseFileQueued:
+    "Content utilisera la version GitHub à la prochaine synchronisation, sauf si quelqu’un modifie la page d’ici là.",
+  githubSourceTryAgain: "Réessayer",
+  githubSourceUseFileHeldAgain:
+    "La page a été modifiée après votre demande : Content a gardé ces modifications et n’a pas utilisé la version GitHub.",
   syncedPageBuilder: "Cette page provient du modèle {{name}} dans Builder.",
   syncedPageBuilderReadOnly:
     "Les modifications faites ici ne sont pas envoyées à Builder.",

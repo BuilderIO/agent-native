@@ -40,13 +40,28 @@ const database = {
   githubLinkTitle: "GitHub-Ordner verknüpfen",
   githubNewCollectionTitle: "Neue Sammlung aus einem GitHub-Ordner",
   githubLinkDescription:
-    "Die Dokumente des Ordners erscheinen hier als schreibgeschützte Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
+    "Die Dokumente des Ordners erscheinen hier als Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
   githubNewCollectionDescription:
-    "Content erstellt eine Sammlung mit dem Namen des Ordners. Die Dokumente des Ordners erscheinen dort als schreibgeschützte Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
+    "Content erstellt eine Sammlung mit dem Namen des Ordners. Die Dokumente des Ordners erscheinen dort als Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
   githubLinkUrlLabel: "Link zum GitHub-Ordner",
   githubLinkUrlHelp:
     "Öffne den Ordner auf GitHub und kopiere die Adresse aus deinem Browser.",
   githubLinkCheck: "Ordner prüfen",
+  githubModeHeading: "Bearbeiten",
+  githubModeViewOnly: "Nur ansehen",
+  githubModeViewOnlyHelp:
+    "Um eine Seite zu ändern, bearbeite ihre Datei auf GitHub.",
+  githubModeReview: "Bearbeitbar",
+  githubModeReviewHelp:
+    "Seiten werden hier bearbeitet, und jeder Push wird mit diesen Änderungen zusammengeführt.",
+  githubModeBotNotInstalled:
+    "Zum Bearbeiten hier braucht dieses Repository den GitHub-Bot von Content.",
+  githubModeInstallBot: "Bot auf GitHub installieren",
+  githubModeCheckAgain: "Erneut prüfen",
+  githubModeBotSuspended:
+    "Der GitHub-Bot von Content ist auf diesem Repository gesperrt. Wer das Repository verwaltet, kann ihn in den GitHub-Einstellungen wieder aktivieren.",
+  githubModeBotUnreachable:
+    "Der GitHub-Bot von Content konnte für dieses Repository nicht geprüft werden.",
   githubLinkReading: "Ordner auf GitHub wird gelesen…",
   githubConnectChecking: "Deine GitHub-Verbindung wird geprüft…",
   githubConnectPrompt:
@@ -201,6 +216,8 @@ const database = {
     "Seiteninhalte werden geladen: {{done}} von {{total}}",
   sourceEditingGitHub:
     "Du kannst diese Seiten hier nicht bearbeiten. Bearbeite sie auf GitHub.",
+  sourceEditingGitHubReview:
+    "Du kannst diese Seiten hier bearbeiten. Änderungen bleiben in Content, und jeder Push zu GitHub wird mit ihnen zusammengeführt.",
   sourceEditingNotion:
     "Du kannst die Details aus Notion hier nicht bearbeiten. Bearbeite sie in Notion.",
   sourceEditingBuilderDetails:
@@ -855,6 +872,22 @@ const editor = {
   githubSourceReadOnly:
     "Nur Ansicht. Diese Seite folgt einer Datei in GitHub und wird nach jedem Push aktualisiert.",
   githubSourceOpenFile: "In GitHub öffnen",
+  githubSourceReview:
+    "Diese Seite folgt einer Datei in GitHub. Änderungen hier bleiben in Content, und jeder Push wird mit ihnen zusammengeführt.",
+  githubSourceConflict:
+    "Ein Push zu GitHub hat etwas geändert, das auch hier bearbeitet wurde. Deshalb hat diese Seite ihre Änderungen behalten und diese Version der Datei übersprungen.",
+  githubSourceUseFile: "GitHub-Version verwenden",
+  githubSourceUseFileConfirmTitle: "GitHub-Version dieser Seite verwenden?",
+  githubSourceUseFileConfirmBody:
+    "Text, Titel und Spalten der Seite werden zu denen der Datei. Früherer Text und der Titel bleiben im Verlauf, frühere Spaltenwerte nicht.",
+  githubSourceTakingFile: "GitHub-Version wird übernommen…",
+  githubSourceUseFileFailed:
+    "Die GitHub-Version konnte nicht übernommen werden. Versuche es erneut.",
+  githubSourceUseFileQueued:
+    "Content übernimmt die GitHub-Version bei der nächsten Synchronisierung, sofern niemand die Seite vorher bearbeitet.",
+  githubSourceTryAgain: "Erneut versuchen",
+  githubSourceUseFileHeldAgain:
+    "Die Seite wurde nach der Anfrage bearbeitet. Content hat diese Änderungen behalten und die GitHub-Version nicht übernommen.",
   syncedPageBuilder: "Diese Seite stammt aus dem Modell {{name}} in Builder.",
   syncedPageBuilderReadOnly:
     "Änderungen hier werden nicht an Builder gesendet.",
