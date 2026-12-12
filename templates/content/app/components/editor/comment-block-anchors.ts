@@ -60,19 +60,31 @@ function anchorBlocks(doc: ProseMirrorNode): AnchorBlocks {
     if (type === "video") blocks.videos++;
     return false;
   });
-  commentAnchorBlockNames(found).forEach(({ block: placed, id, holders }) => {
-    if (!id) return;
-    const block = {
-      blockId: id,
-      blockType: placed.type,
-      pos: placed.pos,
-      nodeSize: placed.nodeSize,
-    };
-    blocks.list.push(block);
-    if (holders > 1) return void blocks.shared.add(id);
-    blocks.byId.set(id, block);
-    blocks.byPos.set(block.pos, block);
-  });
+  commentAnchorBlockNames(found).forEach(
+    ({ block: placed, id, holders, tableId }) => {
+      const blockId = tableId ?? id;
+      if (!blockId) return;
+      const block = {
+        blockId,
+        blockType: placed.type,
+        pos: placed.pos,
+        nodeSize: placed.nodeSize,
+      };
+      blocks.list.push(block);
+      const claim = (key: string) => {
+        const held = blocks.byId.get(key);
+        if (blocks.shared.has(key) || (held && held.pos !== block.pos)) {
+          blocks.byId.delete(key);
+          blocks.shared.add(key);
+        } else blocks.byId.set(key, block);
+      };
+      if (id && holders > 1) blocks.shared.add(id);
+      else if (id) claim(id);
+      if (!tableId && holders > 1) return;
+      if (tableId) claim(tableId);
+      blocks.byPos.set(block.pos, block);
+    },
+  );
   anchorBlocksByDoc.set(doc, blocks);
   return blocks;
 }
@@ -129,7 +141,13 @@ export function threadCommentBlock(
     "block" | "quotedText" | "prefix" | "suffix" | "startOffset"
   >,
 ) {
-  if (thread.block) return commentAnchorBlockById(doc, thread.block.blockId);
+  if (thread.block) {
+    const { blockId, blockType } = thread.block;
+    const block = commentAnchorBlockById(doc, blockId);
+    return block && (!blockType || block.blockType === blockType)
+      ? block
+      : null;
+  }
   if (
     !LEGACY_VIDEO_COMMENT_QUOTES.has(thread.quotedText ?? "") ||
     thread.prefix != null ||

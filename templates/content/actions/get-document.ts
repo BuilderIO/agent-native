@@ -45,6 +45,10 @@ import {
   privateMediaPath,
 } from "../shared/private-media.js";
 import { isPrimaryBlocksField } from "../shared/properties.js";
+import {
+  commentMediaBlocks,
+  type CommentMediaBlock,
+} from "./_comment-block-table-ids.js";
 import { favoriteDocumentIds } from "./_content-favorites.js";
 import {
   contentOutputContract,
@@ -214,6 +218,45 @@ function pageMediaLinks(
     : undefined;
 }
 
+const SOURCE_EDGE = /[\s()<>"'=]/;
+
+function sourcePlaces(body: string, src: string): number[] {
+  const places: number[] = [];
+  for (let at = body.indexOf(src); at !== -1; at = body.indexOf(src, at + 1)) {
+    const end = at + src.length;
+    if (
+      (at === 0 || SOURCE_EDGE.test(body.charAt(at - 1))) &&
+      (end === body.length || SOURCE_EDGE.test(body.charAt(end)))
+    )
+      places.push(at);
+  }
+  return places;
+}
+
+function pageMediaBlocks(
+  blocks: CommentMediaBlock[],
+  body: string,
+  start: number,
+  end: number,
+): CommentMediaBlock[] {
+  const copies = new Map<string, number>();
+  for (const { src } of blocks) copies.set(src, (copies.get(src) ?? 0) + 1);
+  const places = new Map(
+    [...copies.keys()].map((src) => [src, sourcePlaces(body, src)]),
+  );
+  const seen = new Map<string, number>();
+  const onPage = (src: string, at: number) =>
+    at >= start && at + src.length <= end;
+  return blocks.filter(({ src }) => {
+    const copy = seen.get(src) ?? 0;
+    seen.set(src, copy + 1);
+    const at = places.get(src) ?? [];
+    if (at.length === 0) return true;
+    if (at.length === copies.get(src)) return onPage(src, at[copy] ?? -1);
+    return at.every((place) => onPage(src, place));
+  });
+}
+
 type ResolvedDocument = NonNullable<
   Awaited<ReturnType<typeof resolveDocumentAccess>>
 >;
@@ -237,6 +280,7 @@ type GetDocumentResult = {
     Awaited<ReturnType<typeof privateMediaAgentLinks>>
   >;
   interactiveBlocks?: InteractiveHtmlBlockLink[];
+  mediaBlocks?: CommentMediaBlock[];
   description: string;
   icon: string | null;
   position: number;
@@ -277,7 +321,7 @@ type GetDocumentResult = {
 
 export default defineAction({
   description:
-    "Read one access-scoped document by its stable ID, including the Markdown body and description in MCP structuredContent; the text preview may be shortened. An agent gets a body too long for one result in pages that end at line breaks: contentPage then says which characters content holds and gives nextOffset to read on with offset, and the first page's headings lists the body's headings with the offset each starts at. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
+    "Read one access-scoped document by its stable ID, including the Markdown body and description in MCP structuredContent; the text preview may be shortened. An agent gets a body too long for one result in pages that end at line breaks: contentPage then says which characters content holds and gives nextOffset to read on with offset, and the first page's headings lists the body's headings with the offset each starts at. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. mediaBlocks lists the body's images and audio clips in order (a page of the body lists those it shows), each with the blockId add-comment takes to start a thread on it and that list-comments shows for its threads. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
   deferLoading: false,
   mcpTool: true,
   schema: z.object({
@@ -654,6 +698,9 @@ export default defineAction({
     const interactiveBlocks = agentCaller
       ? await interactiveHtmlBlockLinks(doc.id, doc.content)
       : [];
+    const mediaBlocks = agentCaller
+      ? await commentMediaBlocks(doc.id, doc.content)
+      : [];
     const agentRead = args.detail !== "full" && agentCaller;
     const readProperties = hasPropertyDatabaseAccess
       ? properties
@@ -678,6 +725,7 @@ export default defineAction({
     const result = (
       read: DocumentBodyRead,
       mediaLinks: typeof privateMediaLinks,
+      media: CommentMediaBlock[] = mediaBlocks,
     ): GetDocumentResult => ({
       id: doc.id,
       spaceId: doc.spaceId,
@@ -701,6 +749,7 @@ export default defineAction({
       contentHash: documentContentHash(body),
       ...(mediaLinks ? { privateMediaLinks: mediaLinks } : {}),
       ...(interactiveBlocks.length > 0 ? { interactiveBlocks } : {}),
+      ...(media.length > 0 ? { mediaBlocks: media } : {}),
       description: doc.description,
       icon: doc.icon,
       position: doc.position,
@@ -797,12 +846,18 @@ export default defineAction({
     }
     const inBody = privateMediaLinks ? mediaPaths(body) : new Set<string>();
     const pageResult = (read: DocumentBodyRead) =>
-      result(
-        read,
-        read.contentPage
-          ? pageMediaLinks(privateMediaLinks, inBody, read.content)
-          : privateMediaLinks,
-      );
+      read.contentPage
+        ? result(
+            read,
+            pageMediaLinks(privateMediaLinks, inBody, read.content),
+            pageMediaBlocks(
+              mediaBlocks,
+              body,
+              read.contentPage.offset,
+              read.contentPage.offset + read.content.length,
+            ),
+          )
+        : result(read, privateMediaLinks);
     return pageResult(
       pageDocumentBody({
         documentId: doc.id,
