@@ -501,6 +501,8 @@ mod macos {
     struct LastPass {
         /// Set at release by a silent verdict, to where it heard possible speech.
         silent_verdict: OnceLock<Vec<Range<Duration>>>,
+        /// Set at release when the speech check heard voice.
+        heard_voice: AtomicBool,
         /// Where the recognized words were said, from each segment's timestamps.
         worded: Mutex<Vec<Range<Duration>>>,
     }
@@ -544,6 +546,20 @@ mod macos {
 
         fn note_silent_verdict(&self, possible_speech: Vec<Range<Duration>>) {
             let _ = self.silent_verdict.set(possible_speech);
+        }
+
+        fn note_heard_voice(&self) {
+            self.heard_voice.store(true, Ordering::SeqCst);
+        }
+
+        /// Whether the speech check heard voice, or possible speech in a hold
+        /// it called silent.
+        fn heard_possible_speech(&self) -> bool {
+            self.heard_voice.load(Ordering::SeqCst)
+                || self
+                    .silent_verdict
+                    .get()
+                    .is_some_and(|possible_speech| !possible_speech.is_empty())
         }
 
         /// Whether a pass could still find words worth keeping: there is no
@@ -615,18 +631,20 @@ mod macos {
     const MODEL_LOAD_WAIT: Duration = Duration::from_secs(20);
 
     /// Until when a stop at `stopped_at` waits for a worker to finish its
-    /// last pass over the whole recording. A worker whose model came late
-    /// gets as long as its backlog runs on top of the usual wait, counted
-    /// from when the model was ready; a pass runs several times faster than
-    /// real time.
+    /// last pass over the whole recording. A worker whose model came late,
+    /// within the load wait, gets as long as its backlog runs on top of the
+    /// usual wait, counted from when the model was ready; a pass runs several
+    /// times faster than real time.
     fn last_pass_deadline(
         stopped_at: Instant,
         loads_late: bool,
         model: Option<ModelReady>,
     ) -> Instant {
+        let load_cutoff = stopped_at + MODEL_LOAD_WAIT;
         match model {
-            None if loads_late => stopped_at + MODEL_LOAD_WAIT,
-            None => stopped_at + LAST_PASS_WAIT,
+            _ if !loads_late => stopped_at + LAST_PASS_WAIT,
+            None => load_cutoff,
+            Some(ModelReady { at, .. }) if at > load_cutoff => load_cutoff,
             Some(ModelReady { at, backlog }) => {
                 (stopped_at + LAST_PASS_WAIT).max(at + LAST_PASS_WAIT + backlog)
             }
@@ -1034,14 +1052,17 @@ mod macos {
     /// Whether the last pass runs. After a silent verdict it runs only if
     /// earlier passes recognized words in possible speech, or if no pass has
     /// run yet and there is possible speech for one to look in, as when the
-    /// key came up before the model was ready.
+    /// key came up before the model was ready. With no pass run yet, the
+    /// speech check's ear also counts as voice: the worker's own gate then
+    /// judged the whole recording at once, where a quiet word can drown in
+    /// the silence around it.
     fn last_pass_due(
         had_voice: bool,
         last_pass: &LastPass,
         inferred: bool,
         samples_16k: usize,
     ) -> bool {
-        had_voice
+        (had_voice || (!inferred && last_pass.heard_possible_speech()))
             && (last_pass.runs() || (!inferred && last_pass.may_find_words()))
             && samples_16k as f32 / SAMPLE_RATE_16K > 0.3
     }
@@ -1058,6 +1079,10 @@ mod macos {
             Err(e) => {
                 eprintln!("[whisper-{}] {e}", stream.source);
                 stream.report_failure(&e);
+                // An early dictation's mic is still open while the key is held.
+                if stream.loads_late {
+                    end_failed_early_dictation(&stream, stream.run_id, e);
+                }
                 return;
             }
         };
@@ -2289,6 +2314,9 @@ mod macos {
             Some(check) => Some(check.finish()),
         };
         let voice = verdict.as_ref().map(|verdict| verdict.voice);
+        if voice == Some(Voice::Heard) {
+            session.mic.last_pass.note_heard_voice();
+        }
         if let Some(Verdict {
             voice: Voice::Silent,
             possible_speech,
@@ -2359,7 +2387,9 @@ mod macos {
         // and catching up. A silent hold with nothing for a pass to look in
         // has no words to wait for, so its worker skips it like a discard.
         let stopped_at = Instant::now();
-        if session.mic.model_ready.get().is_none() && !session.mic.last_pass.may_find_words() {
+        let silent_skip =
+            session.mic.model_ready.get().is_none() && !session.mic.last_pass.may_find_words();
+        if silent_skip {
             session.mic.discarded.store(true, Ordering::SeqCst);
         }
         let deadline = || {
@@ -2409,7 +2439,8 @@ mod macos {
                     LocalEngine::Whisper => "Local Whisper",
                     LocalEngine::Parakeet => "Parakeet",
                 };
-                (!workers_done).then(|| {
+                // A silent hold's worker was told to skip it, not given up on.
+                (!workers_done && !silent_skip).then(|| {
                     format!("{engine} was still transcribing when the recording stopped, so the end of the transcript may be missing.")
                 })
             });
@@ -2507,6 +2538,29 @@ mod macos {
             silent.note_silent_verdict(Vec::new());
             assert!(!silent.may_find_words());
             assert!(!last_pass_due(true, &silent, false, 8_000));
+        }
+
+        #[test]
+        fn the_speech_check_vouches_for_voice_only_when_no_pass_has_run() {
+            // The worker's gate judged the whole recording at once and missed
+            // a quiet word; the speech check heard it.
+            let heard = LastPass::default();
+            heard.note_heard_voice();
+            assert!(last_pass_due(false, &heard, false, 8_000));
+            assert!(!last_pass_due(false, &heard, true, 8_000));
+
+            let quiet_word = LastPass::default();
+            quiet_word.note_silent_verdict(vec![ms(400..464)]);
+            assert!(last_pass_due(false, &quiet_word, false, 8_000));
+
+            let silent = LastPass::default();
+            silent.note_silent_verdict(Vec::new());
+            assert!(!last_pass_due(false, &silent, false, 8_000));
+
+            // No verdict, as when the check could not run: the gate decides.
+            let unchecked = LastPass::default();
+            assert!(!last_pass_due(false, &unchecked, false, 8_000));
+            assert!(last_pass_due(true, &unchecked, false, 8_000));
         }
 
         #[test]
@@ -2714,6 +2768,15 @@ mod macos {
                 last_pass_deadline(stopped, true, Some(after_stop)),
                 stopped + Duration::from_secs(12)
             );
+            // A model that came after the load wait ran out gets no more time.
+            let too_late = ModelReady {
+                at: stopped + MODEL_LOAD_WAIT + Duration::from_millis(30),
+                backlog: Duration::from_secs(5),
+            };
+            assert_eq!(
+                last_pass_deadline(stopped, true, Some(too_late)),
+                stopped + MODEL_LOAD_WAIT
+            );
         }
 
         #[test]
@@ -2744,6 +2807,14 @@ mod macos {
             let stopped = Instant::now();
             assert_eq!(
                 last_pass_deadline(stopped, false, None),
+                stopped + LAST_PASS_WAIT
+            );
+            let ready_just_after_stop = ModelReady {
+                at: stopped + Duration::from_millis(10),
+                backlog: Duration::from_secs(3),
+            };
+            assert_eq!(
+                last_pass_deadline(stopped, false, Some(ready_just_after_stop)),
                 stopped + LAST_PASS_WAIT
             );
         }

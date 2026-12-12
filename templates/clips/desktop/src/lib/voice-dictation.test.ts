@@ -1963,6 +1963,33 @@ describe("desktop voice dictation runs", () => {
       expect(stateChanges().at(-1)).toMatchObject({ runId, state: "error" });
     });
 
+    it("closes a Whisper dictation whose model failed before its start answered", async () => {
+      let finishStart!: () => void;
+      tauri.invoke.mockImplementation((command) => {
+        if (command === "audio_transcription_start") {
+          return new Promise<void>((resolve) => {
+            finishStart = resolve;
+          });
+        }
+        return Promise.resolve(undefined);
+      });
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const runId = await startRun("whisper", { held: false, mode: "toggle" });
+      for (const callback of tauri.transcripts.error) {
+        callback({
+          error: "whisper model load failed: bad file",
+          source: "mic",
+          runId,
+        });
+      }
+      finishStart();
+      await settle();
+
+      expectDiscarded("whisper", runId);
+      expect(runStates(runId)).not.toContain("recording");
+      expect(stateChanges().at(-1)).toMatchObject({ runId, state: "error" });
+    });
+
     it("ends a Whisper stop that never answers as a provider failure, not no speech", async () => {
       vi.spyOn(console, "warn").mockImplementation(() => {});
       engineStopAnswers(() => new Promise(() => {}));
@@ -1970,12 +1997,13 @@ describe("desktop voice dictation runs", () => {
       emitFinal(runId, "recognized words");
       await release();
       // Whisper's own stop gives up after at most 24 s plus the recording's
-      // length, when its model was still loading and then caught up.
+      // length, when its model was still loading and then caught up. This
+      // key was held for about a second, so the interface waits about 27 s.
       await vi.advanceTimersByTimeAsync(26_000);
       await settle();
       expect(runStates(runId)).not.toContain("error");
 
-      await vi.advanceTimersByTimeAsync(1_000);
+      await vi.advanceTimersByTimeAsync(2_000);
       await settle();
       expect(stateChanges().at(-1)).toMatchObject({
         runId,
