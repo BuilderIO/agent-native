@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import { getOnboardingHtml } from "@agent-native/core/server/onboarding-html";
-import { fireEvent, within } from "@testing-library/react";
+import { fireEvent, waitFor, within } from "@testing-library/react";
 import { act } from "react";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -50,6 +50,85 @@ describe("AuthPage interactions", () => {
     container.remove();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it("shows the verification instruction and normalized email after unverified signup", async () => {
+    window.history.replaceState({}, "", "/signup");
+    window.localStorage.removeItem("an.onboarding.tab");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/_agent-native/auth/register")) {
+          return Response.json({});
+        }
+        if (url.endsWith("/_agent-native/auth/login")) {
+          return Response.json(
+            { error: "Email not verified" },
+            { status: 403 },
+          );
+        }
+        if (url.endsWith("/_agent-native/auth/local-dev")) {
+          return Response.json({ available: false });
+        }
+        return Response.json({
+          status: "assigned",
+          id: "a".repeat(32),
+          variant: "control",
+          policy: "builder-signup-2026-11-06",
+        });
+      }),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              builderSignupEnabled: true,
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+            }),
+          )}
+          initialView="signup"
+          trackingApp="design"
+          identitySsoEnabled={false}
+          showGoogle={false}
+        />,
+      );
+    });
+    const page = within(container);
+    const signupForm = container.querySelector<HTMLFormElement>("#signup-form");
+    if (!signupForm) throw new Error("signup form is missing");
+    const signup = within(signupForm);
+    const email = signupForm.querySelector<HTMLInputElement>("#s-email");
+    const password = signupForm.querySelector<HTMLInputElement>("#s-pass");
+    const confirmation = signupForm.querySelector<HTMLInputElement>("#s-pass2");
+    if (!email || !password || !confirmation) {
+      throw new Error("signup form fields are missing");
+    }
+    await waitFor(() => expect(email.matches(":disabled")).toBe(false));
+    fireEvent.change(email, { target: { value: "Screen-Test@example.test" } });
+    fireEvent.change(password, { target: { value: "test-password" } });
+    fireEvent.change(confirmation, { target: { value: "test-password" } });
+    const submit = signup.getByRole<HTMLButtonElement>("button", {
+      name: "Create account",
+    });
+    await waitFor(() => expect(submit.disabled).toBe(false));
+    await act(async () => {
+      submit.click();
+    });
+
+    expect(
+      page.getByRole("heading", { name: "Check your email" }),
+    ).toBeTruthy();
+    const verificationCopy = container.querySelector(".verification-copy");
+    expect(verificationCopy?.textContent).toContain("We sent a secure link to");
+    expect(container.querySelector("#verify-email")?.textContent).toBe(
+      "screen-test@example.test",
+    );
+    expect(verificationCopy?.textContent).toContain(
+      ". Click it, return here, and this app will finish signing you in automatically.",
+    );
   });
 
   it("enables the server-rendered email field on hydration and sends a sign-in link", async () => {
@@ -105,7 +184,6 @@ describe("AuthPage interactions", () => {
     });
     expect(onRecoverableError).not.toHaveBeenCalled();
     expect(email.matches(":disabled, fieldset[disabled] *")).toBe(false);
-
     fireEvent.change(email, { target: { value: "Person@Example.com" } });
     const waiting = screen.getByRole("status", { name: "Checking..." });
     expect(waiting.getAttribute("aria-busy")).toBe("true");
