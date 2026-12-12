@@ -2686,9 +2686,10 @@ export default {
     decideDescription: "Faites preuve de jugement et continuez.",
   },
   promptDialog: {
-    experiment: "Expérimenter",
+    experiment: "Mode folie",
     experimentHint:
-      "Essayer une mise en page originale en respectant vos contraintes.",
+      "Maintenez le bouton enfoncé pour explorer des mises en page plus audacieuses en respectant vos consignes.",
+    insaneOff: "Cliquez pour désactiver le mode folie.",
     style: "Style visuel",
     selectedStyle: "Style · {{name}}",
     autoStyle: "Automatique",

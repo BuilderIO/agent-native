@@ -2612,8 +2612,9 @@ export default {
     decideDescription: "판단해서 계속 진행하세요.",
   },
   promptDialog: {
-    experiment: "실험 모드",
-    experimentHint: "요구 사항을 지키면서 색다른 레이아웃을 시도합니다.",
+    experiment: "폭주 모드",
+    experimentHint: "길게 눌러 요청 사항에 맞는 과감한 레이아웃을 시도하세요.",
+    insaneOff: "클릭하여 폭주 모드를 끄세요.",
     style: "스타일",
     selectedStyle: "스타일 · {{name}}",
     autoStyle: "자동",

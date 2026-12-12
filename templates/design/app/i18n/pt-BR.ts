@@ -2661,9 +2661,10 @@ export default {
     decideDescription: "Use julgamento e siga em frente.",
   },
   promptDialog: {
-    experiment: "Experimentar",
+    experiment: "Modo insano",
     experimentHint:
-      "Testar uma composição inesperada que respeite seus requisitos.",
+      "Mantenha pressionado para explorar layouts mais ousados seguindo suas instruções.",
+    insaneOff: "Clique para desativar o modo insano.",
     style: "Estilo",
     selectedStyle: "Estilo · {{name}}",
     autoStyle: "Automático",

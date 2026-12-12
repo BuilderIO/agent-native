@@ -2642,9 +2642,10 @@ export default {
     decideDescription: "判断して進めてください。",
   },
   promptDialog: {
-    experiment: "実験モード",
+    experiment: "ぶっ飛びモード",
     experimentHint:
-      "指定の要件を守りながら、意外性のあるレイアウトを試します。",
+      "長押しすると、要件を守りながら大胆なレイアウトを試せます。",
+    insaneOff: "クリックしてぶっ飛びモードをオフにします。",
     style: "スタイル",
     selectedStyle: "スタイル · {{name}}",
     autoStyle: "自動",

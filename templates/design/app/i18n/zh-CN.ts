@@ -2525,8 +2525,9 @@ export default {
     decideDescription: "用判断力继续推进。",
   },
   promptDialog: {
-    experiment: "实验模式",
-    experimentHint: "在满足要求的前提下尝试新颖的布局。",
+    experiment: "疯狂模式",
+    experimentHint: "长按即可在满足需求的前提下探索更大胆的布局。",
+    insaneOff: "点击关闭疯狂模式。",
     style: "风格",
     selectedStyle: "风格 · {{name}}",
     autoStyle: "自动",

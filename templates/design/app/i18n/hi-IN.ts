@@ -2590,8 +2590,9 @@ export default {
     decideDescription: "निर्णय लेकर आगे बढ़ें।",
   },
   promptDialog: {
-    experiment: "प्रयोग करें",
-    experimentHint: "अपनी ज़रूरतों को बनाए रखते हुए कोई अनोखा लेआउट आज़माएँ।",
+    experiment: "जुनूनी मोड",
+    experimentHint: "अपने निर्देशों के अनुसार कुछ हटकर लेआउट आज़माने के लिए दबाकर रखें।",
+    insaneOff: "जुनूनी मोड बंद करने के लिए क्लिक करें।",
     style: "शैली",
     selectedStyle: "शैली · {{name}}",
     autoStyle: "स्वचालित",

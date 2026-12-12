@@ -2551,8 +2551,9 @@ export default {
     decideDescription: "Use judgment and keep moving.",
   },
   promptDialog: {
-    experiment: "Experiment",
-    experimentHint: "Try an unexpected layout while keeping your requirements.",
+    experiment: "Insane mode",
+    experimentHint: "Hold to explore bolder layouts within your brief.",
+    insaneOff: "Click to turn off Insane mode.",
     style: "Style",
     selectedStyle: "Style · {{name}}",
     autoStyle: "Automatic",

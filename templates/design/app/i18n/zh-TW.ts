@@ -2703,8 +2703,9 @@ export default {
     decideDescription: "用判斷力繼續推進。",
   },
   promptDialog: {
-    experiment: "實驗模式",
-    experimentHint: "在符合需求的前提下嘗試新穎的版面配置。",
+    experiment: "瘋狂模式",
+    experimentHint: "長按即可在符合需求的前提下探索更大膽的版面配置。",
+    insaneOff: "點一下關閉瘋狂模式。",
     style: "風格",
     selectedStyle: "風格 · {{name}}",
     autoStyle: "自動",

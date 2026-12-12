@@ -2670,9 +2670,10 @@ export default {
     decideDescription: "Usa criterio y sigue avanzando.",
   },
   promptDialog: {
-    experiment: "Experimentar",
+    experiment: "Modo locura",
     experimentHint:
-      "Probar una composición inesperada que respete tus requisitos.",
+      "Mantén pulsado para explorar composiciones más atrevidas sin perder de vista tu encargo.",
+    insaneOff: "Pulsa para desactivar el modo locura.",
     style: "Estilo",
     selectedStyle: "Estilo · {{name}}",
     autoStyle: "Automático",

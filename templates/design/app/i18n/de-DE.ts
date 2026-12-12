@@ -2684,9 +2684,10 @@ export default {
     decideDescription: "Urteilsvermögen nutzen und weitermachen.",
   },
   promptDialog: {
-    experiment: "Experimentieren",
+    experiment: "Wahnsinnsmodus",
     experimentHint:
-      "Ein ungewöhnliches Layout ausprobieren und deine Vorgaben einhalten.",
+      "Gedrückt halten, um mutigere Layouts nach deinen Vorgaben zu erkunden.",
+    insaneOff: "Klicken, um den Wahnsinnsmodus auszuschalten.",
     style: "Stil",
     selectedStyle: "Stil · {{name}}",
     autoStyle: "Automatisch",

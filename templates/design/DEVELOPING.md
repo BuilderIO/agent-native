@@ -11,9 +11,9 @@ enabled, answers and Skip both resume the original brief and its options.
 
 ### Choosing a direction
 
-Experiment adds a creative brief to a single generation request. The agent
+Hold the gauge for one second to enable Insane mode. Release early to cancel or click the active gauge to switch it off. The existing `experiment` flag adds a creative brief to a single generation request. The agent
 considers three compositions internally and saves the requested number of
-screens. The same model and effort settings apply with Experiment on or off.
+screens. The same model and effort settings apply with Insane mode on or off.
 
 The style catalog offers 63 compositions with configurable palettes, type,
 corners, depth and imagery. Each type set covers four roles. Plans include

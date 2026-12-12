@@ -2630,8 +2630,9 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
-    experiment: "تجربة",
-    experimentHint: "جرّب تخطيطًا غير متوقع مع مراعاة متطلباتك.",
+    experiment: "الوضع الجنوني",
+    experimentHint: "اضغط مطولًا لاستكشاف تخطيطات أكثر جرأة مع الالتزام بمتطلباتك.",
+    insaneOff: "انقر لإيقاف الوضع الجنوني.",
     style: "النمط",
     selectedStyle: "النمط · {{name}}",
     autoStyle: "تلقائي",

@@ -329,7 +329,7 @@ describe("PromptPopover lazy editor composer", () => {
 });
 
 describe("PromptPopover inline home", () => {
-  it("includes Experiment only in generation options and leaves the draft intact", async () => {
+  it("holds the gauge to enable Insane mode without changing the brief", async () => {
     const onSubmit = vi.fn();
     await renderPopover({
       inline: true,
@@ -340,10 +340,43 @@ describe("PromptPopover inline home", () => {
     const experiment = container?.querySelector<HTMLButtonElement>(
       'button[aria-label="promptDialog.experiment"]',
     );
-    if (!experiment) throw new Error("Missing Experiment switch");
+    if (!experiment) throw new Error("Missing Insane mode gauge");
     expect(experiment.getAttribute("aria-pressed")).toBe("false");
-    await act(async () => experiment.click());
-    expect(experiment.getAttribute("aria-pressed")).toBe("true");
+    vi.useFakeTimers();
+    const press = (type: string) =>
+      experiment.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          isPrimary: true,
+          button: 0,
+          pointerId: 1,
+        }),
+      );
+    try {
+      await act(async () => {
+        press("pointerdown");
+        vi.advanceTimersByTime(600);
+        press("pointerup");
+        experiment.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, detail: 1 }),
+        );
+        vi.advanceTimersByTime(500);
+      });
+      expect(experiment.getAttribute("aria-pressed")).toBe("false");
+      await act(async () => {
+        press("pointerdown");
+        vi.advanceTimersByTime(1000);
+      });
+      await act(async () => {
+        press("pointerup");
+        experiment.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, detail: 1 }),
+        );
+      });
+      expect(experiment.getAttribute("aria-pressed")).toBe("true");
+    } finally {
+      vi.useRealTimers();
+    }
     const submit = container?.querySelector<HTMLButtonElement>(
       '[data-testid="composer-submit"]',
     );

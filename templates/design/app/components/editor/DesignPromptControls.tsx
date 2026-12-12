@@ -3,21 +3,17 @@ import {
   LazyChunkErrorBoundary,
   LazyChunkRetryFallback,
 } from "@agent-native/toolkit/app/shared";
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Popover,
   PopoverPopup,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
-import {
-  Tooltip,
-  TooltipPopup,
-  TooltipTrigger,
-} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { ChevronDownIcon, ColorWheelIcon } from "@radix-ui/react-icons";
-import { IconFlask } from "@tabler/icons-react";
 import { lazy, Suspense, useState } from "react";
+
+import { InsaneModeButton } from "./InsaneModeButton";
 
 const StyleList = lazy(() => import("./DesignStyleList"));
 
@@ -45,30 +41,11 @@ export function DesignPromptControls({
   });
   return (
     <>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <IconButton
-              type="button"
-              size="md"
-              color={value.experiment ? "accent" : "gray"}
-              variant={value.experiment ? "soft" : "ghost"}
-              aria-label={t("promptDialog.experiment")}
-              aria-pressed={!!value.experiment}
-              disabled={disabled}
-              onClick={() =>
-                onChange({ ...value, experiment: !value.experiment })
-              }
-            />
-          }
-        >
-          <IconFlask aria-hidden="true" />
-        </TooltipTrigger>
-        <TooltipPopup>
-          <strong>{t("promptDialog.experiment")}</strong> ·{" "}
-          {t("promptDialog.experimentHint")}
-        </TooltipPopup>
-      </Tooltip>
+      <InsaneModeButton
+        enabled={!!value.experiment}
+        disabled={disabled}
+        onChange={(experiment) => onChange({ ...value, experiment })}
+      />
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           render={
