@@ -20,6 +20,7 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
+import { expectQaText } from "./qa-fixture-title.ts";
 import {
   runQaHistoryNavigation,
   waitForQaUrl,
@@ -537,10 +538,17 @@ async function runStep(page: Page, step: Step): Promise<void> {
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
-    await page
-      .getByText(s.expectText)
-      .first()
-      .waitFor({ state: "visible", timeout: 20_000 });
+    await expectQaText(
+      target.app,
+      page.url(),
+      s.expectText,
+      () =>
+        page
+          .getByText(s.expectText)
+          .first()
+          .waitFor({ state: "visible", timeout: 20_000 }),
+      (input) => callAction(page, "search-content-pages", input, "GET"),
+    );
   else if ("expectVisible" in s)
     await page
       .locator(s.expectVisible)
