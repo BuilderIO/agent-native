@@ -113,7 +113,7 @@ describe("runResumePendingGeneration", () => {
   it.each([true, false])(
     "honors the server skipIntakeQuestions setting (%s) on a single design",
     async (skipIntakeQuestions) => {
-      const designOptions = { experiment: true, styleId: "signal-board" };
+      const designOptions = { experiment: true };
       const prompt = "Create a departures board";
       mocks.readPendingGeneration.mockReturnValue({
         prompt,

@@ -24,15 +24,14 @@ generation in those cases.
    for requested alternatives or `reference` to reproduce a supplied layout.
 
    ```json
-   {"task":"new","direction":"Let dispatchers compare platform loads on a shared zero baseline.","outline":["Station and time","Arrivals by platform"],"guides":["charts","artwork"]}
+   {"task":"new","direction":"Let dispatchers compare platform loads on a shared zero baseline.","outline":["Station and time","Arrivals by platform"],"guides":["charts","artwork"],"visualIntent":{"layout":"dashboard","tone":"technical"}}
    ```
 
-3. Forward the selected `styleId` and explicit `experiment: true` when supplied.
-   Experiment changes composition within the brief. Keep exploratory alternatives
-   internal unless the user wants options. If the plan returns a catalog and no
-   brand or reference sets the look, choose one style. Call `get-design-style`
-   with its ID to inspect parameters, then pass `params` ({} for defaults) to
-   resolve it. Apply the returned CSS tokens in `:root` across related screens.
+3. For new work or variations, infer `visualIntent` from the user's task,
+   tone and color constraints. Use the returned composition and CSS tokens
+   across related screens where the brief leaves choices open. Pass `styleId`
+   only for an explicitly named preset and `experiment: true` for Insane mode.
+   Use `get-design-style` only to inspect or refine preset parameters.
 
 ## Author editable screens
 

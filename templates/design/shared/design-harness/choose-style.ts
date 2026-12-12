@@ -1,0 +1,179 @@
+import { z } from "zod";
+
+import type { designGuides } from "./guides.js";
+import { getStyle, type StyleParams } from "./styles.js";
+
+// The author interprets the brief in its original language. A layout narrows
+// the candidates before tone is considered, so a poster can't displace a grid.
+const compositions = {
+  workspace: {
+    technical: "night-shift",
+    minimal: "walkthrough",
+    bold: "switchgear",
+    tactile: "mixing-desk",
+  },
+  schedule: {
+    technical: "signal-board",
+    minimal: "open-grid",
+    editorial: "wire-report",
+  },
+  dashboard: {
+    technical: "instrument",
+    minimal: "control-room",
+    bold: "type-index",
+    cinematic: "afterglow",
+  },
+  "technical-drawing": {
+    technical: "draft-table",
+    minimal: "drafting-paper",
+    tactile: "exploded-view",
+    editorial: "test-bench",
+  },
+  "map-or-itinerary": {
+    technical: "flight-path",
+    editorial: "travel-log",
+    playful: "story-map",
+  },
+  "step-by-step": {
+    minimal: "contact-sheet",
+    playful: "paper-trail",
+    warm: "small-gestures",
+    bold: "switchback",
+  },
+  "mobile-flow": {
+    minimal: "pocket-guide",
+    warm: "welcome-mat",
+    playful: "daybreak",
+    technical: "focus-field",
+  },
+  "poster-or-ticket": {
+    bold: "block-print",
+    editorial: "paste-up",
+    minimal: "duotone",
+    refined: "invitation",
+    playful: "cut-letter",
+  },
+  "product-demo": {
+    minimal: "negative-space",
+    technical: "code-bridge",
+    playful: "fan-deck",
+    cinematic: "field-window",
+    bold: "feature-wall",
+  },
+  "product-detail": {
+    refined: "pedestal",
+    technical: "viewfinder",
+    tactile: "loupe",
+    editorial: "field-notes",
+    minimal: "courtyard",
+  },
+  publication: {
+    editorial: "front-page",
+    bold: "broadsheet",
+    warm: "makers-mark",
+    playful: "alcoves",
+    refined: "runway",
+  },
+  reading: {
+    editorial: "bound-volume",
+    minimal: "reading-list",
+    warm: "aside",
+    refined: "fine-line",
+  },
+  gallery: {
+    editorial: "print-room",
+    minimal: "registration",
+    bold: "street-grid",
+    playful: "tile-work",
+  },
+  "visual-story": {
+    cinematic: "wide-screen",
+    editorial: "scene-cut",
+    bold: "paint-stack",
+    playful: "orbit",
+  },
+  hero: {
+    minimal: "polar-light",
+    warm: "ink-note",
+    playful: "arcade",
+    tactile: "foam",
+    cinematic: "spectrum",
+  },
+} as const;
+
+type Layout = keyof typeof compositions;
+
+const colors = {
+  "dark-mint": "phosphor",
+  "dark-cyan": "ultraviolet",
+  "dark-amber": "signal",
+  "dark-violet": "cosmos",
+  "dark-rose": "dusk",
+  "dark-gold": "gilt",
+  "light-blue": "cobalt",
+  "light-teal": "lagoon",
+  "light-green": "orchard",
+  "light-rose": "rose",
+  "light-purple": "lilac",
+  "warm-paper": "sand",
+  "vivid-orange": "traffic",
+  "vivid-yellow": "saffron",
+  "vivid-lime": "lime",
+  monochrome: "carbon",
+} satisfies Record<string, StyleParams["palette"]>;
+
+export const visualIntentSchema = z
+  .strictObject({
+    layout: z
+      .enum(Object.keys(compositions) as Layout[])
+      .describe("The main structure the user's task needs across screens."),
+    tone: z.enum([
+      "minimal",
+      "technical",
+      "editorial",
+      "playful",
+      "refined",
+      "warm",
+      "tactile",
+      "bold",
+      "cinematic",
+    ]),
+    colors: z
+      .enum(Object.keys(colors) as (keyof typeof colors)[])
+      .optional()
+      .describe(
+        "Only when the brief specifies a close match. Exact user colors take precedence.",
+      ),
+  })
+  .describe(
+    "For new work and variations infer these traits from the user's brief, including its visual constraints. The server selects a style.",
+  );
+
+type Guide = keyof typeof designGuides;
+const guideLayouts: Partial<Record<Guide, Layout>> = {
+  charts: "dashboard",
+  table: "schedule",
+  mobile: "mobile-flow",
+  "web-app": "workspace",
+  artwork: "poster-or-ticket",
+  "landing-page": "product-demo",
+  components: "gallery",
+  imagery: "visual-story",
+};
+
+export function chooseDesignStyle(
+  intent: z.infer<typeof visualIntentSchema> | undefined,
+  guides: readonly Guide[],
+) {
+  // Older callers only send guides. Prefer a subject over a general surface.
+  const guide = (Object.keys(guideLayouts) as Guide[]).find((key) =>
+    guides.includes(key),
+  );
+  const layout =
+    intent?.layout ?? (guide && guideLayouts[guide]) ?? "product-demo";
+  const candidates: Record<string, string> = compositions[layout];
+  const [first] = Object.values(candidates);
+  const id = (intent && candidates[intent.tone]) ?? first;
+  if (!id) throw new Error(`No composition registered for ${layout}`);
+  return getStyle(id, intent?.colors ? { palette: colors[intent.colors] } : {});
+}

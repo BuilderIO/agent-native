@@ -694,7 +694,9 @@ export const DESIGN_STYLES: readonly ReturnType<typeof preset>[] = [
 const index = new Map(DESIGN_STYLES.map((style) => [style.id, style]));
 export const styleIdSchema = z
   .enum(DESIGN_STYLES.map((style) => style.id))
-  .describe("Preset id from start-design-task or the user’s style selection.");
+  .describe(
+    "An exact preset ID. Omit from planning unless the user explicitly requested this preset.",
+  );
 
 export const styleSummarySchema = z.object({
   id: styleIdSchema,

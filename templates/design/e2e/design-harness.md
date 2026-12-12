@@ -1,16 +1,16 @@
 # Interactive Design scenarios
 
-Start each brief in a fresh design. Record the model, Insane mode setting, style,
+Start each brief in a fresh design. Record the model, Insane mode setting, inferred intent and resolved style,
 first render, manual fixes and final result separately. For a paired comparison
 repeat the same brief with only Insane mode changed. Keep replays separate from
 runs where the model chooses its own actions.
 
-Check that `start-design-task` receives the selected options, that each requested
+Check that `start-design-task` receives visual intent and returns one style, that each requested
 screen is saved once, and that `take-design-screenshot` covers each device.
 Review findings at their reported widths. Then enter Interact and try the flows
 below. Record the first failed step even if a repair fixes it.
 
-## Timeline editor · desktop · Insane mode on · Afterglow
+## Timeline editor · desktop · Insane mode on · automatic style
 
 > Build a nonlinear editor for Pacific Drift, a 24-second alpine film. At
 > 1440 × 900 fit a searchable bin, layered vector preview, inspector, four

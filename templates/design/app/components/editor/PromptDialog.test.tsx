@@ -341,6 +341,11 @@ describe("PromptPopover inline home", () => {
       'button[aria-label="promptDialog.experiment"]',
     );
     if (!experiment) throw new Error("Missing Insane mode gauge");
+    expect(
+      container?.querySelector(
+        'button[aria-label^="promptDialog.selectedStyle"]',
+      ),
+    ).toBeNull();
     expect(experiment.getAttribute("aria-pressed")).toBe("false");
     vi.useFakeTimers();
     const press = (type: string) =>

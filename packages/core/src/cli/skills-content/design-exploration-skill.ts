@@ -18,12 +18,11 @@ iteration, or a human-in-the-loop choice among design directions.
 - Inspect the brief, supplied references and existing design first. For new
   inline work call \`start-design-task\` when available. Use task \`new\` for
   one direction, \`reference\` for reproduction or \`variation\` for requested
-  options. Send a concrete direction, an outline and relevant guides. Pass
-  \`styleId\` and \`experiment: true\` only when requested. Experiment explores
-  composition within the brief without creating extra screens.
-- If the plan returns a catalog and no brand or reference dictates the style,
-  choose one ID. Use \`get-design-style\` to inspect its parameters and pass
-  \`params: {}\` or supported overrides to resolve the CSS tokens.
+  options. Send a direction, outline and guides. For new work and variations,
+  infer \`visualIntent\` from the user's task, tone and color requirements.
+  Pass \`styleId\` only for a named preset and \`experiment: true\` for Insane mode.
+- Apply the returned style where the brief and brand leave choices open.
+  Use \`get-design-style\` only to inspect or refine the selected parameters.
 - Use \`create-design\` only when a project is needed. Save one complete,
   editable HTML design via \`generate-design\` by default. For multiple
   distinct pages, reserve them first via \`generate-screens\` when available.

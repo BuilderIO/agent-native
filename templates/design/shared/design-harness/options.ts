@@ -1,6 +1,5 @@
 export interface DesignHarnessOptions {
   experiment?: boolean;
-  styleId?: string;
 }
 
 // These instructions travel with a single creation request, outside the visible
@@ -15,12 +14,5 @@ export const EXPERIMENT_DIRECTION = [
 ].join("\n\n");
 
 export function designHarnessContext(options?: DesignHarnessOptions): string {
-  const parts: string[] = [];
-  if (options?.experiment === true) parts.push(EXPERIMENT_DIRECTION);
-  if (options?.styleId && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(options.styleId)) {
-    parts.push(
-      `\n\nUse styleId "${options.styleId}" in start-design-task. Apply its resolved style only where the brief leaves room. Keep the selected style across related screens.`,
-    );
-  }
-  return parts.join("");
+  return options?.experiment ? EXPERIMENT_DIRECTION : "";
 }

@@ -250,14 +250,11 @@ describe("Experiment request length", () => {
     "Create a station board",
     "Create 3 different options for a station board",
   ])("adds exactly 1692 characters to %s", (prompt) => {
-    for (const options of [{}, { styleId: "signal-board" }]) {
-      const build = (experiment: boolean) =>
-        designGenerationDirectives("design-1", 0, prompt, {
-          ...options,
-          experiment,
-        }).join("\n");
-      expect(build(true).length - build(false).length).toBe(1692);
-    }
+    const build = (experiment: boolean) =>
+      designGenerationDirectives("design-1", 0, prompt, { experiment }).join(
+        "\n",
+      );
+    expect(build(true).length - build(false).length).toBe(1692);
   });
 });
 
@@ -265,13 +262,13 @@ describe("variant content directives", () => {
   const OMIT = "omit large content HTML";
   const COMPLETE = "Give every variant complete self-contained HTML `content`";
 
-  it("carries a planned style through open-ended variants with real content", () => {
+  it("asks for automatic styling when planning variants with real content", () => {
     const text = designVariantGenerationDirectives(
       "design-1",
       "Explore 3 directions for a habit tracker app",
-      { styleId: "signal-board", experiment: true },
+      { experiment: true },
     ).join("\n");
-    expect(text).toContain("signal-board");
+    expect(text).toContain("visualIntent");
     expect(text).toContain("Experiment is on");
     expect(text).toContain(COMPLETE);
     expect(text).not.toContain(OMIT);
@@ -295,10 +292,9 @@ describe("variant content directives", () => {
       "design-1",
       1,
       "Explore 3 directions for this app",
-      { styleId: "signal-board", experiment: true },
+      { experiment: true },
     ).join("\n");
     expect(text).toContain("task `reference`");
-    expect(text).not.toContain("signal-board");
     expect(text).not.toContain("Experiment is on");
     expect(text).toContain("present-design-variants --designId=");
     expect(text).toContain("Inspect the actual image pixels");

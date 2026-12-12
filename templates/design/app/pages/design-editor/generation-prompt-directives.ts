@@ -188,7 +188,7 @@ export function designTaskDirectives(
   referenceImageCount = 0,
 ): string[] {
   return [
-    "For new inline work, inspect references and call `start-design-task` once before writing. Supply a concrete direction, outline and relevant guides. Use task `reference` for a supplied layout to match, `variation` for requested alternatives, or `new` for a single direction. References, brand rules and exact specifications override Experiment and style presets.",
+    "For new inline work, inspect references and call `start-design-task` once before writing. Supply a concrete direction, outline and relevant guides. For new work or variations infer visualIntent from the brief and use the returned style. Use task `reference` for a supplied layout to match, `variation` for requested alternatives, or `new` for a single direction. References, brand rules and exact specifications override Insane mode and automatic styling.",
     "For distinct requested pages or states, call `generate-screens` with every page after planning, then use `generate-design` for the assigned files. Alternatives go through `present-design-variants` instead." +
       (referenceImageCount > 0 ? "" : designHarnessContext(options)),
   ];

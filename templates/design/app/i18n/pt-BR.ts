@@ -2665,11 +2665,6 @@ export default {
     experimentHint:
       "Mantenha pressionado para explorar layouts mais ousados seguindo suas instruções.",
     insaneOff: "Clique para desativar o modo insano.",
-    style: "Estilo",
-    selectedStyle: "Estilo · {{name}}",
-    autoStyle: "Automático",
-    searchStyles: "Buscar estilos",
-    noStyles: "Nenhum estilo correspondente",
     assetsTitle: "Assets",
     assetsImagePicker: "Seletor de imagens Assets",
     loadingAssetsPicker: "Carregando o seletor Assets",

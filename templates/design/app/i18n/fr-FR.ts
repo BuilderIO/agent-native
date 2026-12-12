@@ -2690,11 +2690,6 @@ export default {
     experimentHint:
       "Maintenez le bouton enfoncé pour explorer des mises en page plus audacieuses en respectant vos consignes.",
     insaneOff: "Cliquez pour désactiver le mode folie.",
-    style: "Style visuel",
-    selectedStyle: "Style · {{name}}",
-    autoStyle: "Automatique",
-    searchStyles: "Rechercher un style",
-    noStyles: "Aucun style correspondant",
     assetsTitle: "Assets",
     assetsImagePicker: "Sélecteur d'images Assets",
     loadingAssetsPicker: "Chargement du sélecteur Assets",

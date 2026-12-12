@@ -15,9 +15,11 @@ Hold the gauge for one second to enable Insane mode. Release early to cancel or 
 considers three compositions internally and saves the requested number of
 screens. The same model and effort settings apply with Insane mode on or off.
 
-The style catalog offers 63 compositions with configurable palettes, type,
-corners, depth and imagery. Each type set covers four roles. Plans include
-only the relevant guidance from 14 available topics.
+The agent infers `visualIntent` from the brief in the user's language. The
+server narrows the 63 compositions by layout, then matches tone within that
+family. An unmatched tone uses the family's first composition. A requested
+color scheme can change the palette independently. Exact brand and color
+requirements win over defaults. The composer stores no style preference.
 
 ### Request lifecycle
 
@@ -26,11 +28,11 @@ only the relevant guidance from 14 available topics.
    continuation paths share the same planning directives. Attached reference
    images suppress preferences. Template copies use the existing edit path.
 2. For new inline work call `start-design-task` after intake. The model supplies
-   a direction, outline and guide IDs. Its read-only result gives the next
-   action. It does not persist the plan or count as a save. An explicitly
-   chosen style returns tokens directly. Otherwise a new or variation plan
-   returns short summaries for selection. References and edits bypass styling.
-3. Call `get-design-style` with only a style ID to inspect options, or pass
+   a direction, outline, guide IDs and visual intent. The server returns one
+   resolved style with tokens. Older callers without intent use the guide
+   categories. Explicitly named presets remain supported. References and edits
+   skip style selection. Planning does not save a screen.
+3. To refine a preset, call `get-design-style` with only a style ID to inspect options, or pass
    `params` to resolve them. Empty params select defaults. The author applies
    the returned tokens in the document. The app does not mutate existing HTML
    just because a preference changed.
@@ -60,7 +62,7 @@ legacy action calls remain supported.
 Run these read-only calls from `templates/design` after dependency setup.
 
 ```sh
-pnpm action start-design-task --task new --direction 'Compare station arrivals on a common baseline' --outline '["Station and total","Four gates"]' --guides '["charts","artwork"]' --experiment true --styleId signal-board
+pnpm action start-design-task --task new --direction 'Compare station arrivals on a common baseline' --outline '["Station and total","Four gates"]' --guides '["charts","artwork"]' --experiment true --visualIntent '{"layout":"schedule","tone":"technical"}'
 pnpm action get-design-style --styleId signal-board
 pnpm action get-design-style --styleId signal-board --params '{"palette":"cobalt","imagery":"diagram"}'
 ```

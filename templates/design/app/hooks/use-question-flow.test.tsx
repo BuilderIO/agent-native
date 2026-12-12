@@ -248,7 +248,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       continuationTabId: null,
       getGenerationBrief: () => ({
         prompt: "Create a LinkedIn ad",
-        designOptions: { experiment: true, styleId: "signal-board" },
+        designOptions: { experiment: true },
       }),
     });
 
@@ -259,7 +259,8 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
       context?: string;
     };
-    expect(call.context).toContain("signal-board");
+    expect(call.context).toContain("visualIntent");
+    expect(call.context).toContain("Experiment is on");
     expect(call.context).toContain("start-design-task");
     expect(call.context).toContain(
       "Fixed canvas: LinkedIn Single Image Ad, 1200×627px",

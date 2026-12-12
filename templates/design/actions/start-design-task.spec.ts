@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { visualIntentSchema } from "../shared/design-harness/choose-style.js";
 import { designHarnessContext } from "../shared/design-harness/options.js";
+import { listStyles } from "../shared/design-harness/styles.js";
 import { verificationTarget } from "../shared/design-harness/verification.js";
 import styles from "./get-design-style.js";
 import start from "./start-design-task.js";
@@ -17,9 +19,6 @@ describe("design planning", () => {
     expect(designHarnessContext()).toBe("");
     const prompt = designHarnessContext({ experiment: true });
     expect(prompt).toHaveLength(1692);
-    expect(designHarnessContext({ styleId: "signal-board" })).not.toContain(
-      prompt,
-    );
     const plan = await start.run({
       ...board,
       experiment: true,
@@ -31,7 +30,7 @@ describe("design planning", () => {
     expect(start.outputSchema?.parse(plan)).toEqual(plan);
   });
 
-  it("returns a discoverable catalog and only requested guides for an automatic chart", async () => {
+  it("resolves a chart from guides alone for callers without visual intent", async () => {
     const plan = await start.run({
       ...board,
       direction: "Compare arrivals per gate.",
@@ -39,9 +38,9 @@ describe("design planning", () => {
       guides: ["charts", "charts"],
     });
     expect(plan.guides.map((g) => g.id)).toEqual(["charts"]);
-    expect(plan.style).toBeUndefined();
-    const styleId = plan.styles?.find((s) => s.id === "instrument")?.id;
-    if (!styleId) throw new Error("Missing instrument preset");
+    expect(plan).not.toHaveProperty("styles");
+    expect(plan.style?.id).toBe("instrument");
+    const styleId = "instrument";
     const options = await styles.run({ styleId });
     expect(options).toHaveProperty("options.palette");
     const result = await styles.run({ styleId, params: { palette: "cobalt" } });
@@ -49,6 +48,45 @@ describe("design planning", () => {
       params: { palette: "cobalt" },
       tokens: { "--color-accent": expect.any(String) },
     });
+  });
+
+  it("resolves a single style from the task and tone, with independent color constraints", async () => {
+    const plan = await start.run({
+      ...board,
+      task: "variation",
+      visualIntent: {
+        layout: "schedule",
+        tone: "minimal",
+        colors: "dark-amber",
+      },
+    });
+    expect(plan).not.toHaveProperty("styles");
+    expect(plan.style).toMatchObject({
+      id: "open-grid",
+      params: { palette: "signal" },
+      tokens: { "--color-accent": expect.any(String) },
+    });
+    const editorial = await start.run({
+      ...board,
+      visualIntent: { layout: "schedule", tone: "editorial" },
+    });
+    expect(editorial.style?.id).toBe("wire-report");
+    expect(editorial.style?.params.palette).toBe("sand");
+  });
+
+  it("can reach every catalog entry without passing preset names", async () => {
+    const ids = new Set<string>();
+    for (const layout of visualIntentSchema.shape.layout.options) {
+      for (const tone of visualIntentSchema.shape.tone.options) {
+        const plan = await start.run({
+          ...board,
+          visualIntent: { layout, tone },
+        });
+        expect(plan.style).toBeDefined();
+        if (plan.style) ids.add(plan.style.id);
+      }
+    }
+    expect(ids).toEqual(new Set(listStyles().map((style) => style.id)));
   });
 
   it.each(["reference", "edit"] as const)(
@@ -59,6 +97,7 @@ describe("design planning", () => {
         task,
         guides: ["expressive"],
         styleId: "switchback",
+        visualIntent: { layout: "hero", tone: "bold" },
         experiment: true,
       });
       expect(result).toMatchObject({
@@ -66,7 +105,7 @@ describe("design planning", () => {
         guides: [{ id: task }],
       });
       expect(result.style).toBeUndefined();
-      expect(result.styles).toBeUndefined();
+      expect(result).not.toHaveProperty("styles");
     },
   );
 
@@ -74,6 +113,7 @@ describe("design planning", () => {
     for (const invalid of [
       { guides: ["../missing"] },
       { styleId: "no-such-style" },
+      { visualIntent: { layout: "unknown", tone: "bold" } },
       { outline: [] },
       { direction: "  " },
     ]) {

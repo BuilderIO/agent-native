@@ -36,10 +36,7 @@ import {
   type PromptTemplateOption,
 } from "@/components/editor/design-start-pickers";
 
-import {
-  DesignPromptControls,
-  type DesignPromptSelection,
-} from "./DesignPromptControls";
+import { InsaneModeButton } from "./InsaneModeButton";
 
 export type { PromptTemplateOption } from "@/components/editor/design-start-pickers";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
@@ -324,13 +321,9 @@ export default function PromptPopover({
       ? `${baseDraftScope}:pending`
       : `${baseDraftScope}:${org?.orgId ?? "none"}`
     : `${baseDraftScope}:anonymous`;
-  const [selection, setSelection] = useState<
-    DesignPromptSelection & { scope: string }
-  >({ scope: orgScopedDraftScope });
-  const activeSelection =
-    showDesignControls && selection.scope === orgScopedDraftScope
-      ? selection
-      : undefined;
+  const [experimentScope, setExperimentScope] = useState<string | null>(null);
+  const experiment =
+    showDesignControls && experimentScope === orgScopedDraftScope;
   const recoveryScope = `${orgScopedDraftScope}:${submissionIdentity ?? ""}`;
   const draftScopeRef = useRef(recoveryScope);
   draftScopeRef.current = recoveryScope;
@@ -581,18 +574,11 @@ export default function PromptPopover({
       }
       try {
         retainFiles(files);
-        const { experiment, style } = activeSelection ?? {};
         await onSubmit(
           text,
           uploaded,
-          experiment || style
-            ? {
-                ...submissionOptions,
-                designOptions: {
-                  ...(experiment ? { experiment } : {}),
-                  ...(style ? { styleId: style.id } : {}),
-                },
-              }
+          experiment
+            ? { ...submissionOptions, designOptions: { experiment: true } }
             : submissionOptions,
         );
         commitFiles(files);
@@ -619,7 +605,7 @@ export default function PromptPopover({
       }
     },
     [
-      activeSelection,
+      experiment,
       commitFiles,
       discardFiles,
       onOpenChange,
@@ -735,12 +721,11 @@ export default function PromptPopover({
       // Inside the composer so an attached setup card above meets the box directly.
       toolbarSlot={
         showDesignControls ? (
-          <DesignPromptControls
-            value={activeSelection ?? {}}
-            onChange={(next) =>
-              setSelection({ ...next, scope: orgScopedDraftScope })
+          <InsaneModeButton
+            enabled={experiment}
+            onChange={(enabled) =>
+              setExperimentScope(enabled ? orgScopedDraftScope : null)
             }
-            inline={inline}
             disabled={
               disabled ||
               loading ||

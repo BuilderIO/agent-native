@@ -2,16 +2,18 @@ import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
+  chooseDesignStyle,
+  visualIntentSchema,
+} from "../shared/design-harness/choose-style.js";
+import {
   designGuides,
   guideIdSchema,
   renderReview,
 } from "../shared/design-harness/guides.js";
 import {
   getStyle,
-  listStyles,
   resolvedStyleSchema,
   styleIdSchema,
-  styleSummarySchema,
 } from "../shared/design-harness/styles.js";
 
 const task = z.enum(["new", "variation", "reference", "edit"]);
@@ -29,12 +31,13 @@ const routes = {
 
 export default defineAction({
   description:
-    "Plan a Design creation before writing. Describe the organizing idea and one outline entry per screen, section or state. Pick relevant guides. Pass the requested styleId and experiment setting when supplied. Returns guidance only, with no canvas change. Skip for routine edits and questions.",
+    "Plan a Design creation before writing. Describe the organizing idea and one outline entry per screen, section or state. For new work or variations, infer visualIntent from the user's prompt and pick relevant guides. The server returns one resolved style. Only pass styleId if the user names a preset. Forward experiment when requested. Returns guidance only, with no canvas change. Skip for routine edits and questions.",
   schema: z.object({
     task,
     direction,
     outline,
     guides: z.array(guideIdSchema).max(8),
+    visualIntent: visualIntentSchema.optional(),
     styleId: styleIdSchema.optional(),
     experiment: z.boolean().optional(),
   }),
@@ -45,7 +48,6 @@ export default defineAction({
     experiment: z.boolean(),
     guides: z.array(z.object({ id: guideIdSchema, guidance: z.string() })),
     style: resolvedStyleSchema.optional(),
-    styles: z.array(styleSummarySchema).optional(),
     next: z.string(),
     review: z.string(),
   }),
@@ -60,20 +62,21 @@ export default defineAction({
     if (!canExplore) ids.add(task);
     if (experiment) ids.add("expressive");
     if (!canExplore) ids.delete("expressive");
-    const style =
-      canExplore && input.styleId ? getStyle(input.styleId, {}) : undefined;
+    const style = canExplore
+      ? input.styleId
+        ? getStyle(input.styleId, {})
+        : chooseDesignStyle(input.visualIntent, input.guides)
+      : undefined;
     const styleStep = style
-      ? "Use the returned tokens in :root where the brief leaves choices open. "
-      : canExplore
-        ? "Choose a matching style with get-design-style and resolve its tokens unless a brand or existing screen sets them. "
-        : "Keep existing visual decisions. ";
+      ? "Apply the resolved composition and :root tokens across related screens wherever the brief leaves choices open. Preserve requested colors, typography, existing branding and functional constraints. "
+      : "Keep existing visual decisions. ";
     return {
       task,
       direction,
       outline,
       experiment,
       guides: Array.from(ids, (id) => ({ id, guidance: designGuides[id] })),
-      ...(style ? { style } : canExplore ? { styles: listStyles() } : {}),
+      ...(style ? { style } : {}),
       next:
         styleStep +
         (canExplore

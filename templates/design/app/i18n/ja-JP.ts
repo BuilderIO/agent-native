@@ -2646,11 +2646,6 @@ export default {
     experimentHint:
       "長押しすると、要件を守りながら大胆なレイアウトを試せます。",
     insaneOff: "クリックしてぶっ飛びモードをオフにします。",
-    style: "スタイル",
-    selectedStyle: "スタイル · {{name}}",
-    autoStyle: "自動",
-    searchStyles: "スタイルを検索",
-    noStyles: "該当するスタイルがありません",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 画像ピッカー",
     loadingAssetsPicker: "Assets ピッカーをロード中",

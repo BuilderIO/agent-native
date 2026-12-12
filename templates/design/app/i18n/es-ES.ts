@@ -2674,11 +2674,6 @@ export default {
     experimentHint:
       "Mantén pulsado para explorar composiciones más atrevidas sin perder de vista tu encargo.",
     insaneOff: "Pulsa para desactivar el modo locura.",
-    style: "Estilo",
-    selectedStyle: "Estilo · {{name}}",
-    autoStyle: "Automático",
-    searchStyles: "Buscar estilos",
-    noStyles: "No hay estilos que coincidan",
     assetsTitle: "Assets",
     assetsImagePicker: "Selector de imágenes Assets",
     loadingAssetsPicker: "Cargando el selector Assets",

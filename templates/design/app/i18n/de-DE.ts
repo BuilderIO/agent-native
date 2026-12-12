@@ -2688,11 +2688,6 @@ export default {
     experimentHint:
       "Gedrückt halten, um mutigere Layouts nach deinen Vorgaben zu erkunden.",
     insaneOff: "Klicken, um den Wahnsinnsmodus auszuschalten.",
-    style: "Stil",
-    selectedStyle: "Stil · {{name}}",
-    autoStyle: "Automatisch",
-    searchStyles: "Stile suchen",
-    noStyles: "Keine passenden Stile",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets-Bildauswahl",
     loadingAssetsPicker: "Assets-Auswahl wird geladen",
