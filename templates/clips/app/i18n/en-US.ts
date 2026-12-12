@@ -1269,6 +1269,8 @@ const messages = {
     titleLabel: "Title",
     combining:
       "Combining with ffmpeg.wasm — {{progress}}%. Large stitches may take a minute.",
+    combiningWithoutProgress:
+      "Combining with ffmpeg.wasm. Large stitches may take a minute.",
     combine: "Combine",
   },
   inviteDialog: {
