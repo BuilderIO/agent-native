@@ -8,6 +8,7 @@ export type AgentRunStatusRead =
       runId?: string;
       turnId?: string;
       terminalReason?: string;
+      model?: string;
       /** A truncated run whose continuation the server has not started yet. */
       awaitingRedispatch?: boolean;
       /** False when resending the same prompt would fail the same way. */
@@ -40,6 +41,7 @@ export async function readAgentRunStatus(input: {
       runId?: unknown;
       turnId?: unknown;
       terminalReason?: unknown;
+      model?: unknown;
       awaitingRedispatch?: unknown;
       retryable?: unknown;
     };
@@ -68,6 +70,7 @@ export async function readAgentRunStatus(input: {
       ...(typeof state.terminalReason === "string" && state.terminalReason
         ? { terminalReason: state.terminalReason }
         : {}),
+      ...(typeof state.model === "string" ? { model: state.model } : {}),
       ...(state.awaitingRedispatch === true
         ? { awaitingRedispatch: true }
         : {}),

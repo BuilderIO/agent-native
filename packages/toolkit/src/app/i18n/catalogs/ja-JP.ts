@@ -34,6 +34,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "コンテキストを読み込めませんでした。",
   "composer.contextLinkRequired": "リンクを入力してください。",
   "composer.submitFailed": "送信できませんでした。もう一度お試しください。",
+  "composer.buildingDesignChanges": "デザインの変更をビルド中",
+  "composer.cancelSend": "キャンセル",
   "composer.attachmentsRemainAfterSubmit":
     "メッセージは送信されましたが、添付ファイルが残っています。再送信する前に削除してください。",
   "composer.addContext": "コンテキストを追加",
@@ -789,7 +791,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "モデルが添付ファイルを拒否したため、このメッセージは送信されませんでした。添付を削除して再試行してください。PDF、プレーンテキスト、JPEG・PNG・GIF・WebP の画像は直接読み取れますが、その他の形式はアップロードしてリンクする必要があります。",
   "errorMessages.invalidAttachment":
-    "モデルプロバイダーが、添付ファイルの形式またはサイズを理由に拒否しました。画像は小さい PNG、JPEG、GIF、WebP として書き出してください。文書は対応形式を使うか、関連するテキストを貼り付けてから、もう一度添付してください。",
+    "モデルプロバイダーが添付ファイルを読み取れませんでした。画像には小さい PNG、JPEG、GIF、WebP を使用し、文書には対応形式を使うか関連するテキストを貼り付けてください。URL の場合は、公開アクセス可能で期限切れでないことを確認してから、もう一度添付してください。",
   "errorMessages.noProviderConnected":
     "LLM プロバイダーが接続されていません。設定 > エージェント > AI プロバイダーを開き、Builder.io を接続するか、プロバイダーキーを追加してください。",
   "errorMessages.openBuilderSpaceSettings": "Builder スペース設定を開く",
@@ -1333,7 +1335,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "この実行はもう続行できません。続けるにはメッセージを送信してください。",
   "errorMessages.invalidAttachmentNamed":
-    "モデルプロバイダーは、形式またはサイズがサポートされていないため、{{name}} を拒否しました。画像はより小さい PNG、JPEG、GIF、または WebP として書き出してください。文書は対応形式を使うか、関連するテキストを貼り付けて再試行してください。",
+    "モデルプロバイダーが {{name}} を読み取れませんでした。画像には小さい PNG、JPEG、GIF、WebP を使用し、文書には対応形式を使うか関連するテキストを貼り付けてください。URL の場合は、公開アクセス可能で期限切れでないことを確認してから、もう一度添付してください。",
   "recovery.resendVerificationEmail": "アプリアカウントの確認メールを再送信",
   "recovery.sendingVerificationEmail": "送信中...",
   "recovery.verificationEmailRequested":
@@ -3945,6 +3947,22 @@ const messages: ToolkitAgentChatTranslation = {
     "{{total}} 件中、最後の {{shown}} 件のポイントを表示しています",
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} 件中、最新の {{shown}} 件のポイントを表示しています",
+  "sqlDashboard.waterfallTotal": "合計",
+  "sqlDashboard.waterfallSubtotal": "小計",
+  "sqlDashboard.waterfallIncrease": "増加",
+  "sqlDashboard.waterfallDecrease": "減少",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "描画されなかった行（x または y が数値ではない）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "描画されなかった行（値がない、ゼロ、または負）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "描画されなかった行（同じノードへのリンク）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "描画されなかった行（ループになる）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "描画されなかった行（値が数値ではない）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "描画されなかった行（ソース列とターゲット列がない）: {{formattedCount}}",
   "sqlDashboard.collapseDescription": "説明を折りたたむ",
   "sqlDashboard.columnFormat": "形式",
   "sqlDashboard.columnFormatCurrency": "通貨",
@@ -4162,7 +4180,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "再接続",
   "googleServices.retry": "再試行",
   "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
-  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.pillLabel": "すべてのエージェントを接続",
   "connectAgent.copiedLabel": "プロンプトをコピーしました",
   "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
   "connectAgent.menuItem": "エージェントに接続",

@@ -85,6 +85,7 @@ const Style = z
         textOverflow: CssScalar.optional(),
         whiteSpace: CssScalar.optional(),
         wordBreak: CssScalar.optional(),
+        overflowWrap: CssScalar.optional(),
       })
       .optional(),
     fills: z.array(Fill).max(PASTE_LIMITS.fillsPerLayer).optional(),
@@ -401,6 +402,7 @@ function styleFor(
       "textOverflow",
       "whiteSpace",
       "wordBreak",
+      "overflowWrap",
     ] as const) {
       const value = type[name];
       if (value !== undefined) set(name, value);

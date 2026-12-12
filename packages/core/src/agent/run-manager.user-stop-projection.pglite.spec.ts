@@ -539,7 +539,8 @@ describe("durable abort with queued batch events", () => {
     );
     try {
       await entered.promise;
-      expect(await updateRunStatusIfRunning(runId, "aborted")).toBe(true);
+      // oracle-change: a reaper's errored status displaces the run; an aborted row is now always adopted as a Stop, which no longer races into this path.
+      expect(await updateRunStatusIfRunning(runId, "errored")).toBe(true);
       await vi.waitFor(() => expect(run.abort.signal.aborted).toBe(true), {
         timeout: 6_000,
       });
@@ -578,7 +579,7 @@ describe("durable abort with queued batch events", () => {
         [runId],
       );
       expect(state.rows[0]).toEqual({
-        status: "aborted",
+        status: "errored",
         owner_run_id: `${runId}-successor`,
       });
     } finally {

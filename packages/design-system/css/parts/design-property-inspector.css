@@ -23,6 +23,9 @@
     min-block-size: var(--design-selection-height, var(--control-height-4));
     box-shadow: inset 0 -1px var(--line-subtle);
   }
+  .design-property-inspector-selection:has(+ .inspector-section) {
+    box-shadow: none;
+  }
   .design-property-inspector-locked {
     margin: 0;
     padding: 0;

@@ -89,6 +89,9 @@ function ChatModelsProbe({
           )
           .join(",")}
       </span>
+      <span data-testid={`${id}-load-state`}>
+        {models.isLoading ? "loading" : models.isError ? "error" : "loaded"}
+      </span>
       <span data-testid={`${id}-selection-ready`}>
         {String(models.selectionReady)}
       </span>
@@ -206,6 +209,32 @@ describe("useChatModels", () => {
       supportedModels: ["claude-haiku-5-5", "claude-fable-5"],
       selectableModels: ["claude-haiku-5-5"],
     });
+  });
+
+  it("shares one engine-list read between pickers loading at once", async () => {
+    stubCatalog({ engines: [] });
+    actionMocks.callAction.mockClear();
+
+    await Promise.all([loadChatModelCatalog(), loadChatModelCatalog()]);
+
+    expect(actionMocks.callAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads the engine list again after a configuration change", async () => {
+    stubCatalog({ engines: [] });
+    actionMocks.callAction.mockClear();
+    let answer: (value: unknown) => void = () => {};
+    actionMocks.callAction.mockImplementationOnce(
+      () => new Promise((resolve) => (answer = resolve)),
+    );
+
+    const before = loadChatModelCatalog();
+    window.dispatchEvent(new Event("agent-engine:configured-changed"));
+    const after = loadChatModelCatalog();
+    answer({ engines: [] });
+    await Promise.all([before, after]);
+
+    expect(actionMocks.callAction).toHaveBeenCalledTimes(2);
   });
 
   it("does not probe framework model endpoints when disabled", async () => {
@@ -1274,6 +1303,72 @@ describe("useChatModels", () => {
         container.querySelector('[data-testid="probe-catalog-state"]')
           ?.textContent,
       ).toBe("anthropic:true");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("reports a catalog that stays unreadable as an error, not an empty list", async () => {
+    vi.useFakeTimers();
+    try {
+      actionMocks.callAction.mockResolvedValue({
+        engines: [
+          {
+            name: "anthropic",
+            label: "Claude",
+            supportedModels: ["claude-sonnet-5"],
+            requiredEnvVars: ["ANTHROPIC_API_KEY"],
+          },
+        ],
+      });
+      let statusDown = true;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (input: unknown) => {
+          const url = String(input);
+          if (statusDown) return new Response("down", { status: 503 });
+          if (url.includes("env-status")) {
+            return Response.json([
+              { key: "ANTHROPIC_API_KEY", configured: true },
+            ]);
+          }
+          if (url.includes("builder/status")) {
+            return Response.json({ configured: false });
+          }
+          return new Response("{}");
+        }),
+      );
+      const loadState = () =>
+        container.querySelector('[data-testid="probe-load-state"]')
+          ?.textContent;
+      const catalogState = () =>
+        container.querySelector('[data-testid="probe-catalog-state"]')
+          ?.textContent;
+
+      await act(async () => {
+        root.render(<ChatModelsProbe enabled storageKey="unreadable" />);
+        await Promise.resolve();
+      });
+      expect(loadState()).toBe("loading");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(250);
+      });
+      expect(loadState()).toBe("loading");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1_000);
+      });
+      expect(loadState()).toBe("error");
+      expect(catalogState()).toBe("");
+
+      statusDown = false;
+      await act(async () => {
+        window.dispatchEvent(new Event("agent-engine:configured-changed"));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(loadState()).toBe("loaded");
+      expect(catalogState()).toBe("anthropic:true");
     } finally {
       vi.useRealTimers();
     }

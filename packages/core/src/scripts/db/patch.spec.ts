@@ -12,7 +12,16 @@ type Client = PostgresScriptClient;
 async function createClient({ url }: { url: string }) {
   return createPostgresScriptClient(url);
 }
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 describe("db-patch", () => {
   let dir: string;
@@ -28,7 +37,9 @@ describe("db-patch", () => {
     }
   }
 
-  beforeEach(async () => {
+  let mocked = false;
+
+  beforeAll(async () => {
     dir = await mkdtemp(path.join(os.tmpdir(), "db-patch-"));
     dbFile = path.join(dir, "app");
     url = "pglite:" + dbFile;
@@ -37,6 +48,11 @@ describe("db-patch", () => {
         `CREATE TABLE documents (id TEXT PRIMARY KEY, owner_email TEXT, content TEXT)`,
       );
     });
+  });
+
+  beforeEach(async () => {
+    mocked = false;
+    await withClient((c) => c.unsafe(`TRUNCATE documents`));
     vi.stubEnv("AGENT_USER_EMAIL", "owner@x.com");
   });
 
@@ -44,8 +60,11 @@ describe("db-patch", () => {
     vi.doUnmock("postgres");
     vi.doUnmock("../../db/client.js");
     vi.unstubAllEnvs();
-    vi.resetModules();
+    if (mocked) vi.resetModules();
     vi.restoreAllMocks();
+  });
+
+  afterAll(async () => {
     await rm(dir, { recursive: true, force: true });
   });
 
@@ -62,6 +81,8 @@ describe("db-patch", () => {
     failOnDropView?: boolean;
     failOnSelect?: boolean;
   }): PgHarness {
+    vi.resetModules();
+    mocked = true;
     let captured: string | undefined;
     let updates = 0;
     let current = opts.selectRows[0]?.__val;

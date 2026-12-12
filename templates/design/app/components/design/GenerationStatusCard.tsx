@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
-import { IconRefresh } from "@tabler/icons-react";
+import { ReloadIcon } from "@radix-ui/react-icons";
 
 export interface GenerationStatusCardProps {
   issue: string | null;
@@ -27,7 +27,7 @@ export function GenerationStatusCard({
         ) : null}
         {retryablePrompt ? (
           <Button size="sm" onClick={onRetry}>
-            <IconRefresh className="h-3.5 w-3.5" />
+            <ReloadIcon className="h-3.5 w-3.5" />
             {t("designEditor.tryAgain")}
           </Button>
         ) : null}

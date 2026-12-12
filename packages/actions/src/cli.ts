@@ -689,11 +689,27 @@ export async function runActionCli(argv: readonly string[]): Promise<number> {
   }
 }
 
+function isDirectExecutionPath(entry: string): boolean {
+  let realEntry: string;
+  try {
+    realEntry = fs.realpathSync(entry);
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      "code" in error &&
+      (error.code === "ENOENT" || error.code === "ENOTDIR")
+    ) {
+      return false;
+    }
+    throw error;
+  }
+  return realEntry === fs.realpathSync(fileURLToPath(import.meta.url));
+}
+
 const isDirectExecution =
   typeof process !== "undefined" &&
   process.argv[1] !== undefined &&
-  path.resolve(process.argv[1]) ===
-    path.resolve(fileURLToPath(import.meta.url));
+  isDirectExecutionPath(process.argv[1]);
 
 if (isDirectExecution) {
   runActionCli(process.argv.slice(2))

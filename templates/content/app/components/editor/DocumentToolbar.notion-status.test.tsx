@@ -117,13 +117,13 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
 
   function notionItem() {
     return Array.from(
-      document.body.querySelectorAll<HTMLButtonElement>("button"),
-    ).find((button) =>
+      document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ).find((item) =>
       [
         "editor.toolbar.notionSync",
         "editor.toolbar.linkToNotion",
         "editor.toolbar.connectNotion",
-      ].includes(button.textContent.trim()),
+      ].includes(item.textContent.trim()),
     );
   }
 
@@ -228,7 +228,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     await renderToolbar();
     await openPageActions();
     expect(statusRequests()).toEqual([]);
-    expect(notionItem()?.disabled).toBe(true);
+    expect(notionItem()?.hasAttribute("aria-disabled")).toBe(true);
     await vi.waitFor(() => {
       expect(notionItem()?.getAttribute("aria-busy")).toBe("true");
       expect(notionItem()?.querySelector(".animate-spin")).not.toBeNull();
@@ -243,7 +243,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     await vi.waitFor(() =>
       expect(document.body.textContent).toContain("database.retry"),
     );
-    expect(notionItem()?.disabled).toBe(true);
+    expect(notionItem()?.hasAttribute("aria-disabled")).toBe(true);
     expect(notionItem()?.hasAttribute("aria-busy")).toBe(false);
     expect(notionItem()?.querySelector(".animate-spin")).toBeNull();
     expect(
@@ -261,13 +261,37 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
       document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
     ).find((item) => item.textContent.trim() === "database.retry");
     await act(async () => retry?.click());
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
     expect(notionItem()?.textContent.trim()).toBe(
       "editor.toolbar.connectNotion",
     );
     await act(async () => notionItem()?.click());
     await vi.waitFor(() =>
       expect(document.body.textContent).toContain("editor.toolbar.setUpNotion"),
+    );
+  });
+
+  it("opens setup from the keyboard with focus inside it", async () => {
+    mocks.connectionResponse = Promise.resolve({
+      body: { connected: false },
+      status: 200,
+    });
+    await renderToolbar();
+    await openPageActions();
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
+    await act(async () =>
+      notionItem()?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      ),
+    );
+    await vi.waitFor(() =>
+      expect(document.activeElement?.textContent).toBe(
+        "editor.toolbar.setUpNotion",
+      ),
     );
   });
 
@@ -278,7 +302,9 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     });
     await renderToolbar();
     await openPageActions();
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
     await act(async () => notionItem()?.click());
     await vi.waitFor(() =>
       expect(document.body.textContent).toContain("editor.toolbar.setUpNotion"),
@@ -293,7 +319,9 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
         queryKey: ["action", "connect-notion-status"],
       });
     });
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(true));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(true),
+    );
     expect(document.body.textContent).not.toContain(
       "editor.toolbar.setUpNotion",
     );
@@ -311,7 +339,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     expect(statusRequests()).toHaveLength(1);
     const waiting = notionItem();
     expect(waiting?.textContent.trim()).toBe("editor.toolbar.notionSync");
-    expect(waiting?.disabled).toBe(true);
+    expect(waiting?.hasAttribute("aria-disabled")).toBe(true);
     // A spinner shows the item is checking Notion, not out of reach.
     expect(waiting?.getAttribute("aria-busy")).toBe("true");
     expect(waiting?.querySelector(".animate-spin")).not.toBeNull();
@@ -328,7 +356,9 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
         hasConflict: false,
       }),
     );
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
 
     expect(notionItem()?.textContent.trim()).toBe("editor.toolbar.notionSync");
     expect(notionItem()?.hasAttribute("aria-busy")).toBe(false);
@@ -338,7 +368,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
   it("offers the link once the status says the page isn't linked", async () => {
     await renderToolbar();
     await openPageActions();
-    expect(notionItem()?.disabled).toBe(true);
+    expect(notionItem()?.hasAttribute("aria-disabled")).toBe(true);
 
     await act(async () =>
       answerStatus({
@@ -347,7 +377,9 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
         hasConflict: false,
       }),
     );
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
 
     expect(notionItem()?.textContent.trim()).toBe(
       "editor.toolbar.linkToNotion",
@@ -382,7 +414,9 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     await act(async () =>
       answerStatus({ error: "Notion is unavailable" }, 500),
     );
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(true));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(true),
+    );
     expect(notionItem()?.textContent.trim()).toBe("editor.toolbar.notionSync");
     await vi.waitFor(() =>
       expect(document.body.textContent).not.toContain(
@@ -394,9 +428,11 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     await openPageActions();
     await openPageActions();
     await vi.waitFor(() => expect(statusRequests()).toHaveLength(3));
-    expect(notionItem()?.disabled).toBe(true);
+    expect(notionItem()?.hasAttribute("aria-disabled")).toBe(true);
     await act(async () => answerStatus(unlinked));
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
     expect(notionItem()?.textContent.trim()).toBe(
       "editor.toolbar.linkToNotion",
     );
@@ -421,7 +457,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     expect(statusRequests()).toHaveLength(1);
     const checking = notionItem();
     expect(checking?.textContent.trim()).toBe("editor.toolbar.notionSync");
-    expect(checking?.disabled).toBe(true);
+    expect(checking?.hasAttribute("aria-disabled")).toBe(true);
     expect(document.body.textContent).not.toContain(
       "editor.toolbar.linkToNotion",
     );
@@ -434,7 +470,9 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
         hasConflict: false,
       }),
     );
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
     expect(notionItem()?.textContent.trim()).toBe("editor.toolbar.notionSync");
     expect(document.body.textContent).not.toContain(
       "editor.toolbar.linkToNotion",
@@ -454,7 +492,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     await openPageActions();
 
     expect(statusRequests()).toEqual([]);
-    expect(notionItem()?.disabled).toBe(false);
+    expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false);
     expect(notionItem()?.textContent.trim()).toBe(
       "editor.toolbar.linkToNotion",
     );
@@ -484,7 +522,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
       });
     });
     await vi.waitFor(() => expect(statusRequests()).toHaveLength(2));
-    expect(notionItem()?.disabled).toBe(false);
+    expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false);
     expect(document.body.textContent).toContain(
       "editor.toolbar.linkToNotionPage",
     );
@@ -508,7 +546,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
 
     const failed = notionItem();
     expect(failed?.textContent.trim()).toBe("editor.toolbar.notionSync");
-    expect(failed?.disabled).toBe(true);
+    expect(failed?.hasAttribute("aria-disabled")).toBe(true);
     expect(document.body.textContent).not.toContain(
       "editor.toolbar.linkToNotion",
     );
@@ -516,7 +554,7 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
     await openPageActions();
     await openPageActions();
     await vi.waitFor(() => expect(statusRequests()).toHaveLength(2));
-    expect(notionItem()?.disabled).toBe(true);
+    expect(notionItem()?.hasAttribute("aria-disabled")).toBe(true);
 
     await act(async () =>
       answerStatus({
@@ -526,7 +564,9 @@ describe("DocumentToolbar's Notion item before the sync status loads", () => {
         hasConflict: false,
       }),
     );
-    await vi.waitFor(() => expect(notionItem()?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(notionItem()?.hasAttribute("aria-disabled")).toBe(false),
+    );
     expect(notionItem()?.textContent.trim()).toBe("editor.toolbar.notionSync");
   });
 });

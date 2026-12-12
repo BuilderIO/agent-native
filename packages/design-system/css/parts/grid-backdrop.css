@@ -6,7 +6,7 @@
  * A decorative, static pattern behind a page: faint dots or square lines on a
  * regular grid, strongest where `--grid-backdrop-mask` is opaque. It fills
  * its positioned container, sits behind its siblings and takes no pointer
- * events.
+ * events. `--grid-backdrop-opacity` (default 1) fades the whole pattern.
  */
 
 @layer components {
@@ -15,6 +15,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    opacity: var(--grid-backdrop-opacity, 1);
     background-position: center;
     background-size: var(--grid-backdrop-size, var(--space-5))
       var(--grid-backdrop-size, var(--space-5));

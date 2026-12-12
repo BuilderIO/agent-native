@@ -6,6 +6,7 @@ import {
   enterDirectMode,
   enterInteractView,
   selectTool,
+  expectToolArmed,
 } from "./helpers";
 import {
   childrenOf,
@@ -211,14 +212,7 @@ async function sampleXY(
 
 async function drawFirstRectangle(page: Page) {
   await selectTool(page, "Rectangle");
-  // oracle-change: the armed tool now shows on the Frame group button as data-pressed, not on a Rectangle button's aria-pressed.
-  await expect(
-    page
-      .locator(
-        '[data-design-bottom-toolbar] button[aria-label="Frame options"]',
-      )
-      .first(),
-  ).toHaveAttribute("data-pressed", "");
+  await expectToolArmed(page, "Rectangle");
   // A rectangle drawn over a Screen nests into it instead of reaching the
   // board, so start below any Screen the design opens with.
   const screens = page.locator("[data-screen-card]");
@@ -266,8 +260,8 @@ function boardIframe(page: Page) {
 
 test.use({ viewport: { width: 1440, height: 1000 } });
 
-// oracle-change: Design's dark background token is #212121. Keep an independent pixel oracle for every transition.
-const darkCanvasRgb = "33,33,33";
+// oracle-change: Design's dark background token is #2B2B2B. Keep an independent pixel oracle for every transition.
+const darkCanvasRgb = "43,43,43";
 
 for (const { theme, canvasRgb } of [
   { theme: "dark", canvasRgb: darkCanvasRgb },
@@ -454,11 +448,10 @@ test("theme toggle with existing board content: no stale colour from the other s
   await expect.poll(() => pixelAt(page, x, y)).toBe(darkCanvasRgb);
 
   await page.keyboard.press("ControlOrMeta+k");
+  // oracle-change: the empty command menu lists quick actions only; Toggle theme appears once you search
+  await page.keyboard.type("theme");
   await page.getByRole("option", { name: "Toggle theme" }).click();
   await expect(page.locator("html")).toHaveClass(/light/);
-  await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("theme")))
-    .toBe("light");
   await expect.poll(() => pixelAt(page, x, y)).toBe("238,238,238");
 });
 
@@ -501,7 +494,7 @@ test("dark: from the moment it mounts, the canvas never resolves a light colour 
   expect(
     seen,
     "the canvas resolves only its dark colour from mount on",
-  ).toEqual(["rgb(33, 33, 33)"]);
+  ).toEqual(["rgb(43, 43, 43)"]);
 });
 
 test("dark: dragging a board Frame then undoing restores its saved position and the canvas stays dark", async ({

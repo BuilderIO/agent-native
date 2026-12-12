@@ -7,13 +7,17 @@ import {
   readAppSecretUncached,
   writeAppSecret,
 } from "../secrets/storage.js";
-import { getSetting, putSetting } from "../settings/store.js";
+import { deleteSetting, getSetting, putSetting } from "../settings/store.js";
 import { AN_USER_ID_HEADER } from "./an-studio-service-account.js";
 import {
   BuilderAccountProvisioningError,
   provisionBuilderAccount,
   removeBuilderSpaceMember,
 } from "./builder-browser.js";
+import {
+  BUILDER_CONTENT_WRITE_SCOPE,
+  getBuilderOAuthSession,
+} from "./builder-oauth.js";
 import {
   getRequestContext,
   type AnStudioKey,
@@ -205,7 +209,6 @@ async function requestStudioKey(
     const code =
       error instanceof BuilderAccountProvisioningError ? error.code : null;
     if (code === "account_exists") {
-      await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
       throw new AnStudioAccountError(
         "account_exists",
         "This email already has a Builder account. Connect Builder to continue.",
@@ -215,7 +218,7 @@ async function requestStudioKey(
     if (code === "invalid_builder_token" || code === "email_mismatch") {
       throw new AnStudioAccountError(
         "wrong_builder_account",
-        "Sign in with the Builder account for this email.",
+        `Sign in to Builder as ${email}.`,
         { cause: error },
       );
     }
@@ -326,6 +329,14 @@ async function provisionAnStudioKey(
       builderUserId: credentials.userId,
       spaceId: issuedSpaceId,
     };
+  }).catch(async (error: unknown) => {
+    if (
+      error instanceof AnStudioAccountError &&
+      error.code === "account_exists"
+    ) {
+      await putSetting(anStudioLinkPendingKey(email), { at: Date.now() });
+    }
+    throw error;
   });
 }
 
@@ -344,9 +355,46 @@ export async function getAnStudioKey(
     ? await readStoredKey(email, spaceId, readAppSecret)
     : null;
   return {
-    key: stored ?? (await provisionAnStudioKey(email, user, accountId)),
+    key:
+      stored ??
+      (await provisionOrLinkAnStudioKey(owner, email, user, accountId)),
     anUserId: user.id,
   };
+}
+
+async function provisionOrLinkAnStudioKey(
+  owner: AnStudioOwner,
+  email: string,
+  user: AnUser,
+  accountId: string,
+): Promise<AnStudioKey> {
+  try {
+    return await provisionAnStudioKey(email, user, accountId);
+  } catch (error) {
+    if (
+      !(error instanceof AnStudioAccountError) ||
+      error.code !== "account_exists"
+    ) {
+      throw error;
+    }
+    try {
+      const session = await getBuilderOAuthSession(
+        email,
+        owner.orgId,
+        "builder:projects:write",
+      );
+      if (!session?.scopes.includes(BUILDER_CONTENT_WRITE_SCOPE)) throw error;
+      const key = await linkAnStudioKey(owner, session.accessToken);
+      await deleteSetting(anStudioLinkPendingKey(email));
+      return key;
+    } catch (backgroundError) {
+      console.warn(
+        "[an-studio] background link skipped; showing connect card",
+        backgroundError,
+      );
+      throw error;
+    }
+  }
 }
 
 function anStudioRemovedKey(orgId: string, email: string): string {

@@ -4,7 +4,7 @@ import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return"
 import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconArrowLeft, IconLogin2 } from "@tabler/icons-react";
+import { ArrowLeftIcon, EnterIcon } from "@radix-ui/react-icons";
 import { Link } from "react-router";
 
 export default function NotFound() {
@@ -25,12 +25,12 @@ export default function NotFound() {
       <Inline gap={2} wrap justify="center">
         {showSignIn && (
           <ButtonLink href={buildSignInReturnHref()}>
-            <IconLogin2 />
+            <EnterIcon />
             {t("pages.notFoundSignIn")}
           </ButtonLink>
         )}
         <ButtonLink variant="outline" color="gray" render={<Link to="/home" />}>
-          <IconArrowLeft className="rtl:-scale-x-100" />
+          <ArrowLeftIcon className="rtl:-scale-x-100" />
           {t("pages.notFoundBackToDesigns")}
         </ButtonLink>
       </Inline>

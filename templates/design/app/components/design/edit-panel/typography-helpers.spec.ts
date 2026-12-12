@@ -4,8 +4,11 @@ import { MIXED_VALUE } from "./selection-helpers";
 import {
   displayFontFamilyName,
   FONT_FAMILY_OPTIONS,
+  FONT_VARIABLE_WEIGHTS,
   FONT_WEIGHT_OPTIONS,
+  fontWeightSelectValue,
   isKnownFontWeight,
+  parseFontWeightSelectValue,
   isTextDecorationLineActive,
   letterSpacingScrubCssValue,
   nextTextDecorationLineValue,
@@ -14,7 +17,6 @@ import {
   resolveLetterSpacingFieldValue,
   parseTextDecorationLineTokens,
   resolveLineHeightFieldValue,
-  resolveFixedResizeDimension,
   resolveFontFamilyFieldValue,
   resolveFontFamilySelectValue,
   splitFontFamilyList,
@@ -160,34 +162,7 @@ describe("isKnownFontWeight", () => {
   });
 });
 
-describe("resolveFixedResizeDimension", () => {
-  it("preserves an existing authored (non-auto) size verbatim", () => {
-    expect(resolveFixedResizeDimension("240px", false, 999)).toBe("240px");
-  });
-
-  it("falls back to the current rendered bounding size when auto", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 340)).toBe("340px");
-    expect(resolveFixedResizeDimension("max-content", true, 128.4)).toBe(
-      "128px",
-    );
-  });
-
-  it("rounds a fractional bounding size to the nearest whole pixel", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 199.6)).toBe("200px");
-  });
-
-  it("never emits a zero or negative fallback size", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 0)).toBe("1px");
-    expect(resolveFixedResizeDimension(undefined, true, -5)).toBe("1px");
-  });
-
-  it("treats a non-finite bounding size as zero rather than NaN", () => {
-    expect(resolveFixedResizeDimension(undefined, true, Number.NaN)).toBe(
-      "1px",
-    );
-  });
-});
-
+// oracle-change: resolveFixedResizeDimension was removed with the Text box row; Layout owns text sizing
 describe("line-height field values", () => {
   it("preserves authored px and percent values across the computed px fallback", () => {
     expect(resolveLineHeightFieldValue("30%", "24px", "16px")).toEqual({
@@ -608,5 +583,41 @@ describe("parseLetterSpacingInput / resolveLetterSpacingFieldValue", () => {
 describe("letterSpacingScrubCssValue", () => {
   it("keeps small percent tracking precise enough to round-trip through em", () => {
     expect(letterSpacingScrubCssValue(0.01, "%")).toBe("0.0001em");
+  });
+});
+
+describe("font weight select values", () => {
+  it("reads italic and oblique as the italic variant of the weight", () => {
+    expect(fontWeightSelectValue("700", "italic")).toBe("700 italic");
+    expect(fontWeightSelectValue("400", "oblique 10deg")).toBe("400 italic");
+    expect(fontWeightSelectValue("400", "normal")).toBe("400");
+    expect(fontWeightSelectValue("400", undefined)).toBe("400");
+  });
+
+  it("splits a select value into the weight and the style to write", () => {
+    expect(parseFontWeightSelectValue("700 italic")).toEqual({
+      fontWeight: "700",
+      fontStyle: "italic",
+    });
+    expect(parseFontWeightSelectValue("450")).toEqual({
+      fontWeight: "450",
+      fontStyle: "normal",
+    });
+  });
+
+  it("round-trips every listed weight in both styles", () => {
+    for (const { value } of FONT_WEIGHT_OPTIONS) {
+      for (const style of ["normal", "italic"] as const) {
+        expect(
+          parseFontWeightSelectValue(fontWeightSelectValue(value, style)),
+        ).toEqual({ fontWeight: value, fontStyle: style });
+      }
+    }
+  });
+
+  it("keeps the in-between weights off the named weights", () => {
+    for (const weight of FONT_VARIABLE_WEIGHTS) {
+      expect(isKnownFontWeight(weight)).toBe(false);
+    }
   });
 });

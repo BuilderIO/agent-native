@@ -12,6 +12,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { runFusionAgent } from "../server/lib/app-runs.js";
+import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import "../server/db/index.js";
 import { readFusionApp } from "../shared/full-app.js";
@@ -34,7 +35,16 @@ export default defineAction({
     prompt: z
       .string()
       .min(1)
-      .describe("The message to send to the app's coding agent."),
+      .optional()
+      .describe(
+        "The message to send to the app's coding agent. Omit with firstPrompt.",
+      ),
+    firstPrompt: z
+      .boolean()
+      .optional()
+      .describe(
+        "Send the app's saved build prompt from create-builder-app instead of prompt. Use when the canvas says the app is up and waiting for it.",
+      ),
     visualEditRevision: z
       .number()
       .int()
@@ -46,7 +56,7 @@ export default defineAction({
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: "search",
-  run: async ({ designId, prompt, visualEditRevision }, ctx) => {
+  run: async ({ designId, prompt, firstPrompt, visualEditRevision }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
         errorCode: "full_app_building_disabled",
@@ -73,18 +83,49 @@ export default defineAction({
       agent: "Builder",
       agentCallId: `fusion-${nanoid(10)}`,
     });
-    const result = await runFusionAgent(
-      { designId, kind: "interact-chat" },
-      {
-        projectId: fusionApp.projectId,
-        branchName: fusionApp.branchName,
-        prompt,
-        ...(ownerEmail ? { userEmail: ownerEmail } : {}),
-        fireAndForget: false,
-        timeoutMs: 15 * 60_000,
-        onEvent: feed.onEvent,
-      },
-    );
+    const send = {
+      ...(ownerEmail ? { userEmail: ownerEmail } : {}),
+      fireAndForget: false,
+      timeoutMs: 15 * 60_000,
+      onEvent: feed.onEvent,
+    };
+    let result: Awaited<ReturnType<typeof runFusionAgent>>;
+    if (firstPrompt) {
+      const pendingPrompt = fusionApp.pendingPrompt;
+      const sent = pendingPrompt
+        ? await sendPendingFirstPrompt(
+            designId,
+            { ...fusionApp, pendingPrompt },
+            send,
+            ctx,
+          )
+        : null;
+      if (!sent) {
+        return {
+          sent: false,
+          completed: false,
+          alreadySent: true,
+          message: "The build prompt was already sent to Builder.",
+        };
+      }
+      result = sent;
+    } else {
+      if (!prompt) {
+        fail("Pass prompt, or firstPrompt: true for the saved build prompt.", {
+          errorCode: "prompt_missing",
+          statusCode: 400,
+        });
+      }
+      result = await runFusionAgent(
+        { designId, kind: "interact-chat", ctx },
+        {
+          ...send,
+          projectId: fusionApp.projectId,
+          branchName: fusionApp.branchName,
+          prompt,
+        },
+      );
+    }
     const summary = feed.finish(result);
 
     // A full-app design's visual edits are applied here, by Builder, so

@@ -51,9 +51,12 @@ export default defineAction({
       fail("Design not found", { errorCode: "not_found", statusCode: 404 });
     }
 
-    const status = await withOwnerBuilderAccess(
+    const { studioLinkPending, ...status } = await withOwnerBuilderAccess(
       designId,
-      () => resolveBuilderStatus(),
+      async (_caller, studioLinkPending) => ({
+        ...(await resolveBuilderStatus()),
+        studioLinkPending,
+      }),
       { minRole: "commenter" },
     );
 
@@ -67,7 +70,7 @@ export default defineAction({
     const branchProjectId =
       status.branchProjectId || getBuilderBranchProjectId() || undefined;
 
-    if (!status.connected) {
+    if (!status.connected || studioLinkPending) {
       return {
         connected: false,
         builderEnabled: false,

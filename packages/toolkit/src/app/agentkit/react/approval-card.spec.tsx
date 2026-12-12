@@ -11,6 +11,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ToolCallDisplay } from "../../chat/chat/tool-call-display.js";
 import {
   approvalOptionDecision,
   approvalRequestKind,
@@ -108,6 +109,80 @@ function serverDecision(
   expect(input?.resume).toHaveLength(1);
   return approvalResponseFromResume(input!.resume[0]!);
 }
+
+describe("tool approval copy", () => {
+  const args = {
+    event: {
+      title: "Budget planning",
+      window: { start: "2026-12-10T10:00:00Z" },
+    },
+    attendees: [{ email: "alex@example.com" }],
+  };
+  const argsText = JSON.stringify(args);
+
+  function expectNoArguments() {
+    expect(container.textContent).not.toContain('{"');
+    expect(container.textContent).not.toContain('":');
+    expect(container.textContent).not.toContain("Budget planning");
+    expect(container.textContent).not.toContain("alex@example.com");
+    expect(container.textContent).not.toContain(args.event.window.start);
+    expect(
+      container.querySelector("pre, code, details, [aria-expanded]"),
+    ).toBeNull();
+  }
+
+  it("shows the action question without rendering the prompt description or args", async () => {
+    const { client, resumeRun } = createClient();
+    await renderPrompt(client, {
+      id: "approval-update",
+      kind: "approval",
+      title: "Update this calendar event?",
+      description: argsText,
+      metadata: {
+        actionQuestion: true,
+        toolName: "update-calendar-event",
+        input: args,
+      },
+    });
+
+    expect(container.textContent).toContain("Update this calendar event?");
+    expectNoArguments();
+    expect(resumeRun).not.toHaveBeenCalled();
+
+    await press("Approve");
+    expect(serverDecision(resumeRun)).toEqual({
+      decision: "approve",
+      optionIds: ["approve"],
+    });
+  });
+
+  it.each([undefined, "Update this calendar event?"])(
+    "keeps inline approval details closed for label %s",
+    async (label) => {
+      await act(async () =>
+        root.render(
+          <ToolCallDisplay
+            toolName="update-calendar-event"
+            args={args}
+            argsText={argsText}
+            result={argsText}
+            approval={{
+              approvalKey: "approval-update",
+              ...(label ? { label } : {}),
+            }}
+            isRunning={false}
+          />,
+        ),
+      );
+
+      expectNoArguments();
+      expect(container.textContent).toContain(
+        label ?? "Approve to run update calendar event?",
+      );
+      expect(button("Deny")).toBeDefined();
+    },
+  );
+});
 
 describe("approval decisions", () => {
   it("sends Cancel as a deny through the transport", async () => {

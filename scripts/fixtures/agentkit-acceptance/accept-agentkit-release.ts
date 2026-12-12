@@ -16,6 +16,8 @@ export default defineAction({
     title: "Release acceptance",
   },
   needsApproval: true,
+  approvalLabel: ({ release, environment }) =>
+    `Release ${release} to ${environment}`,
   allowPersistentApproval: false,
   http: false,
   run: async ({ release }) => ({

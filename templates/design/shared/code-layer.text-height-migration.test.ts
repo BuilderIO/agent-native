@@ -16,6 +16,13 @@ describe("migrateOverflowingFixedTextHeightsInHtml", () => {
     expect(flat(out)).toContain("width:180px");
   });
 
+  it("treats a height rounded down to a whole pixel as fitting", () => {
+    const html = text("width:32px;height:19px;font-size:16px;line-height:1.2");
+    expect(migrate(html)).toBe(html);
+    const two = text("width:80px;height:38px;font-size:16px", "a<br>b");
+    expect(migrate(two)).toBe(two);
+  });
+
   it("leaves a fixed box that fits its content untouched", () => {
     const html = text("width:180px;height:48px;font-size:16px");
     expect(migrate(html)).toBe(html);

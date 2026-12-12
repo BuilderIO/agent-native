@@ -17,6 +17,7 @@ const members: Record<string, { orgId: string; role: "admin" | "member" }> = {
 let signedIn = "";
 
 vi.mock("../secrets/storage.js", () => ({
+  prefetchAppSecrets: async () => {},
   writeAppSecret: async (ref: Ref & { value: string }) => {
     store.set(refId(ref), ref.value);
   },

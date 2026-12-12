@@ -1,5 +1,5 @@
+import { MinusIcon, PlusIcon } from "@radix-ui/react-icons";
 import { IconArrowsHorizontal } from "@tabler/icons-react";
-import { IconMinus, IconPlus } from "@tabler/icons-react";
 import {
   useEffect,
   useId,
@@ -681,9 +681,9 @@ export function VisualScrubInput({
       className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
     >
       {direction > 0 ? (
-        <IconPlus className="size-3.5" />
+        <PlusIcon className="size-3.5" />
       ) : (
-        <IconMinus className="size-3.5" />
+        <MinusIcon className="size-3.5" />
       )}
     </button>
   );

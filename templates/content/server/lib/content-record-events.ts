@@ -111,14 +111,21 @@ export function contentRecordCreatedEventId(itemId: string): string {
   return `${CONTENT_RECORD_CREATED_EVENT}:${itemId}`;
 }
 
+export function contentRecordEventOrigin(
+  origin: ContentRecordOrigin,
+): ContentRecordOrigin {
+  const automationRun =
+    currentActionAutomation() !== undefined ||
+    currentActionOriginCaller() === "automation";
+  return automationRun ? "automation" : origin;
+}
+
 export async function announceContentRecordsCreated(
   records: readonly CreatedContentRecord[],
   origin: ContentRecordOrigin,
   form: CreatedContentRecordForm | null = null,
 ): Promise<void> {
-  const automationRun =
-    currentActionAutomation() !== undefined ||
-    currentActionOriginCaller() === "automation";
+  const eventOrigin = contentRecordEventOrigin(origin);
   for (const record of records) {
     if (record.database.systemRole !== null) continue;
     const payload: ContentRecordCreatedPayload = {
@@ -127,7 +134,7 @@ export async function announceContentRecordsCreated(
       orgId: record.database.orgId,
       itemId: record.itemId,
       documentId: record.documentId,
-      origin: automationRun ? "automation" : origin,
+      origin: eventOrigin,
       form,
     };
     try {

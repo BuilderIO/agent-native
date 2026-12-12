@@ -57,8 +57,11 @@ test("Comment in Interact pins a note to the element under the pointer, follows 
     .getAttribute("data-agent-native-node-id");
   expect(goNodeId).toBeTruthy();
   expect(created.anchor?.nodeId).toBe(goNodeId);
-  // oracle-change: a pin on an element sits on its top-right corner and the anchor no longer stores the clicked point inside the element.
-  expect(created.anchor?.relativePoint).toBeUndefined();
+  // oracle-change: the anchor stores the clicked point inside the element as relativePoint.
+  expect(created.anchor?.relativePoint).toMatchObject({
+    xPct: expect.any(Number),
+    yPct: expect.any(Number),
+  });
   await expect(page).toHaveURL(/mode=interact/);
   await expect(inner.locator("#out")).toHaveText("idle");
 
@@ -66,10 +69,11 @@ test("Comment in Interact pins a note to the element under the pointer, follows 
   const placed = await pinBox(page);
   expect(
     Math.hypot(
-      placed.x + placed.width / 2 - (button.x + button.width),
-      placed.y + placed.height / 2 - button.y,
+      placed.x + placed.width / 2 - click.x,
+      placed.y + placed.height / 2 - click.y,
     ),
-  ).toBeLessThanOrEqual(8);
+    // oracle-change: the pin is placed at the click position, not on the element's corner.
+  ).toBeLessThanOrEqual(24);
 
   await inner.locator("body").evaluate(() => window.scrollTo(0, 120));
   await expect

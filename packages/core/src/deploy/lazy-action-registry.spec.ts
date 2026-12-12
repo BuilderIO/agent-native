@@ -5,6 +5,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  assertLazyActionRegistryUsed,
   buildLazyActionRegistry,
   lazyActionRegistryPlugin,
 } from "./lazy-action-registry.js";
@@ -13,6 +14,7 @@ const tmpDirs: string[] = [];
 
 afterEach(() => {
   vi.restoreAllMocks();
+  delete process.env.AGENT_NATIVE_LAZY_ACTIONS;
   for (const dir of tmpDirs.splice(0)) {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -91,13 +93,42 @@ describe("buildLazyActionRegistry", () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("dated-note"));
   });
 
-  it("returns null and warns when the actions cannot load at build time", async () => {
+  it("fails the build when the actions cannot load at build time", async () => {
     const cwd = makeProject({ broken: "export const tool = ;" });
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+    await expect(buildLazyActionRegistry(cwd, {})).rejects.toThrow(
+      /Loading actions at build time failed.*AGENT_NATIVE_LAZY_ACTIONS=off/s,
+    );
+  });
+
+  it("keeps the eager registry when lazy loading is turned off", async () => {
+    const cwd = makeProject({ broken: "export const tool = ;" });
+    process.env.AGENT_NATIVE_LAZY_ACTIONS = "off";
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
 
     await expect(buildLazyActionRegistry(cwd, {})).resolves.toBeNull();
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("Lazy action loading is off for this build"),
+    expect(log).toHaveBeenCalledWith(
+      expect.stringContaining("AGENT_NATIVE_LAZY_ACTIONS=off"),
+    );
+  });
+
+  it("loads an action that imports a bounded task source", async () => {
+    const cwd = makeProject({
+      "run-task": `import source from "../server/tasks.ts?bounded-task";
+if (source.kind !== "bounded-task-source") throw new Error("not a bounded task source");
+${plainAction("Run task")}`,
+    });
+    fs.mkdirSync(path.join(cwd, "server"));
+    fs.writeFileSync(
+      path.join(cwd, "server", "tasks.ts"),
+      "export function add(a: number, b: number) { return a + b; }\n",
+    );
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+
+    const lazyPath = await buildLazyActionRegistry(cwd, {});
+
+    expect(fs.readFileSync(lazyPath ?? "", "utf8")).toContain(
+      'lazyActionModule("run-task"',
     );
   });
 
@@ -122,6 +153,23 @@ describe("lazyActionRegistryPlugin", () => {
     expect(
       plugin.resolveId("../../.generated/actions-registry", importer),
     ).toBe(lazyPath);
+  });
+
+  it("reports that it swapped the registry", () => {
+    const onSwap = vi.fn();
+    const plugin = lazyActionRegistryPlugin(cwd, lazyPath, onSwap);
+    plugin.resolveId("../../server/db.js", importer);
+    expect(onSwap).not.toHaveBeenCalled();
+    plugin.resolveId("../../.generated/actions-registry.js", importer);
+    expect(onSwap).toHaveBeenCalledTimes(1);
+  });
+
+  it("fails the build when a built lazy registry was never imported", () => {
+    expect(() => assertLazyActionRegistryUsed(lazyPath, false)).toThrow(
+      /nothing in the server bundle imported/,
+    );
+    expect(() => assertLazyActionRegistryUsed(lazyPath, true)).not.toThrow();
+    expect(() => assertLazyActionRegistryUsed(null, false)).not.toThrow();
   });
 
   it("leaves other imports alone", () => {

@@ -110,7 +110,7 @@ describe("Content settings route", () => {
     expect(mocks.settingsProps).not.toHaveProperty("team");
   });
 
-  it("passes all seven Content labs to the Labs page", () => {
+  it("passes every Content lab to the Labs page", () => {
     renderSettings();
 
     const labs = mocks.settingsProps?.labs as Array<{
@@ -122,6 +122,7 @@ describe("Content settings route", () => {
       "content.rules",
       "content.sub-items",
       "content.dependencies",
+      "content.save-check",
       "content.slash.advanced-code",
       "content.slash.layouts",
       "content.slash.visuals",

@@ -3,10 +3,7 @@
 import { docToNfm, nfmToDoc, type PMDoc, type PMNode } from "@shared/nfm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type Editor, getSchema } from "@tiptap/core";
-import {
-  prosemirrorJSONToYXmlFragment,
-  yXmlFragmentToProsemirrorJSON,
-} from "@tiptap/y-tiptap";
+import { prosemirrorJSONToYXmlFragment } from "@tiptap/y-tiptap";
 import { act, type ComponentProps, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
@@ -767,9 +764,6 @@ describe("opening a page", () => {
         const text = (fragment.get(index) as Y.XmlElement).get(0) as Y.XmlText;
         text.insert(text.length, " Beta");
       }
-      const peerSaved = docToNfm(
-        yXmlFragmentToProsemirrorJSON(fragment) as PMDoc,
-      );
       act(() => {
         Y.applyUpdate(
           ydoc,
@@ -784,8 +778,22 @@ describe("opening a page", () => {
           `${index === 1 ? "New " : ""}${text}${peerParagraphs.includes(index) ? " Beta" : ""}`,
       );
       expect(opened.editor.state.doc.textContent).toBe(merged.join(""));
-      // Until this tab saves, the stored body is the other tab's save.
-      const saved = opened.onChange.mock.lastCall?.[0] ?? peerSaved;
+      await vi.waitFor(
+        () => {
+          const payload: string | undefined =
+            opened.onChange.mock.lastCall?.[0];
+          for (const text of merged) expect(payload).toContain(text);
+        },
+        { timeout: 5_000 },
+      );
+      const saved: string = opened.onChange.mock.lastCall?.[0];
+      expect(saved).toBe(docToNfm(opened.editor.getJSON() as PMDoc));
+      expect(
+        nfmToDoc(saved).content.map((node) => ({
+          type: node.type,
+          text: node.content?.map((part) => part.text ?? "").join(""),
+        })),
+      ).toEqual(merged.map((text) => ({ type: "paragraph", text })));
 
       const liveCopy = Y.encodeStateAsUpdate(ydoc);
       await act(async () => root.unmount());
@@ -800,8 +808,6 @@ describe("opening a page", () => {
         collabSynced: true,
       });
       expect(reopened.editor.state.doc.textContent).toBe(merged.join(""));
-      const stored = reopened.onChange.mock.lastCall?.[0] ?? saved;
-      for (const text of merged) expect(stored).toContain(text);
     },
   );
 
@@ -865,6 +871,54 @@ describe("opening a page", () => {
     expect(opened.editor.state.doc.textContent).toBe("Restored paragraph.");
     expectNoSave(opened);
   });
+
+  it.each(["before", "after"] as const)(
+    "shows a restore the live document already holds once, when the server's update arrives %s the editor hears of it",
+    async (order) => {
+      let history: VisualEditorHistoryController | null = null;
+      const opened = await open({
+        ...livePage("Alpha paragraph."),
+        onHistoryControllerChange: (controller) => {
+          history = controller;
+        },
+      });
+      const restored = "Alpha paragraph.\n\nRestored paragraph.";
+      const server = new Y.Doc();
+      Y.applyUpdate(server, Y.encodeStateAsUpdate(ydoc));
+      const serverBefore = Y.encodeStateVector(server);
+      writeLiveCopy(server, restored);
+      const serverRestore = Y.encodeStateAsUpdate(server, serverBefore);
+      server.destroy();
+      const deliver = () =>
+        act(() => Y.applyUpdate(ydoc, serverRestore, "remote"));
+      const tabWrites: unknown[] = [];
+      const onUpdate = (_update: Uint8Array, origin: unknown) => {
+        if (origin !== "remote") tabWrites.push(origin);
+      };
+      ydoc.on("update", onUpdate);
+
+      if (order === "before") deliver();
+      const snapshot = {
+        content: restored,
+        contentUpdatedAt: "2026-10-21T00:01:00.000Z",
+        contentRevision: "restored-2",
+        collabContentRevision: "restored-2",
+      };
+      act(() => {
+        expect(history?.replaceWithAuthoritativeContent(snapshot)).toBe(true);
+        opened.render(snapshot);
+      });
+      await settle();
+      if (order === "after") deliver();
+      await settle();
+      ydoc.off("update", onUpdate);
+
+      expect(opened.editor.state.doc.textContent).toBe(
+        "Alpha paragraph.Restored paragraph.",
+      );
+      expect(tabWrites).toEqual([]);
+    },
+  );
 
   it("does not save a change made before the seed check without a person's input", async () => {
     const opened = mount(livePage("Alpha paragraph."));

@@ -933,6 +933,9 @@ export function useEditorLiveEditsAndPresence({
   const fusionAppStarting = Boolean(
     fullAppBuildingEnabled && canEditDesign && fusionApp?.status === "building",
   );
+  const fusionRunReloadNonce = fusionApp?.lastRunFinishedAt
+    ? Date.parse(fusionApp.lastRunFinishedAt)
+    : 0;
 
   const handleActiveRuntimeLayerSnapshot = useCallback(
     (snapshot: RuntimeLayerSnapshot) => {
@@ -1193,6 +1196,7 @@ export function useEditorLiveEditsAndPresence({
     anStudioEnabled,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
     handleActiveRuntimeLayerSnapshot,
     handleActiveRuntimeVerificationSnapshot,
     selectedComponentNodeId,

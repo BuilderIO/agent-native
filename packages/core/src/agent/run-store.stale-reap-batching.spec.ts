@@ -90,7 +90,13 @@ describe("reapAllStaleRuns accounting", () => {
 
     expect(result.failed).toBe(1);
     expect(result.reaped).toBe(0);
-    const nothingStale = { reaped: 0, failed: 0, truncated: false };
+    const nothingStale = {
+      reaped: 0,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    };
     expect(result).not.toEqual(nothingStale);
   });
 
@@ -99,7 +105,13 @@ describe("reapAllStaleRuns accounting", () => {
 
     const result = await reapAllStaleRuns();
 
-    expect(result).toEqual({ reaped: 2, failed: 1, truncated: false });
+    expect(result).toEqual({
+      reaped: 2,
+      failed: 1,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
     expect(updatedRunIds).toEqual(["run-a", "run-b"]);
   });
 
@@ -120,6 +132,12 @@ describe("reapAllStaleRuns accounting", () => {
 
     const result = await reapAllStaleRuns();
 
-    expect(result).toEqual({ reaped: 5, failed: 0, truncated: false });
+    expect(result).toEqual({
+      reaped: 5,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
   });
 });

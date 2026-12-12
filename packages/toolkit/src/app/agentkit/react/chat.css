@@ -418,6 +418,12 @@
     color: var(--agentkit-palette-muted);
   }
 
+  [data-agent-native-mention-popover="true"] [data-mention-density="stacked"] {
+    block-size: auto;
+    min-block-size: var(--control-height-4);
+    padding-block: var(--space-1);
+  }
+
   .agentkit-file-drop-overlay {
     position: absolute;
     z-index: 8;

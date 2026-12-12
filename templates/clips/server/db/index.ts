@@ -200,7 +200,8 @@ registerIdentityColumns([
     column: "author_email",
     emailChange: "rekey",
     offboard: "retain",
-    reason: "Authorizes resolving your own comments; comments stay as history.",
+    reason:
+      "Comments from before they moved to the review kit, kept as history.",
   },
   {
     table: "recording_reactions",

@@ -53,7 +53,7 @@ export function useAgentKitCapabilities(options: { enabled?: boolean } = {}) {
       callAction<AgentKitCapabilityCatalog>(
         "get-agentkit-capabilities",
         undefined,
-        { method: "GET", signal },
+        { method: "GET", signal, priority: "low" },
       ),
     enabled: authorized && options.enabled !== false,
     staleTime: 15_000,

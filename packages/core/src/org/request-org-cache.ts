@@ -1,7 +1,6 @@
 import { randomBytes } from "node:crypto";
 
-import { getRequestContext } from "../server/request-context.js";
-import { createTtlCache } from "../shared/ttl-cache.js";
+import { defineCache, requestScopedMap, type Cache } from "../cache/index.js";
 
 /**
  * Per-request memo of the `org_members` read behind `resolveOrgIdForEmail`,
@@ -20,26 +19,13 @@ import { createTtlCache } from "../shared/ttl-cache.js";
  * run owner or credential subject), so a context-only key would answer one
  * identity with another's memberships.
  */
-const requestOrgIds = new WeakMap<object, Map<string, Promise<string[]>>>();
-
-function cacheForRequest(
-  create: boolean,
-): Map<string, Promise<string[]>> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = requestOrgIds.get(ctx);
-  if (!cache && create) {
-    cache = new Map();
-    requestOrgIds.set(ctx, cache);
-  }
-  return cache ?? null;
-}
+const requestOrgIds = requestScopedMap<Promise<string[]>>();
 
 export function requestMemberOrgIds(
   email: string,
   load: () => Promise<string[]>,
 ): Promise<string[]> {
-  const cache = cacheForRequest(true);
+  const cache = requestOrgIds();
   if (!cache) return load();
   const key = email.trim().toLowerCase();
   let pending = cache.get(key);
@@ -55,25 +41,19 @@ export function requestMemberOrgIds(
 
 const MEMBER_ORGS_TTL_MS = 15_000;
 
-const processMemberships = createTtlCache<unknown[]>({
+const processMemberships = defineCache<unknown[] | null>({
+  name: "org.memberships",
   ttlMs: MEMBER_ORGS_TTL_MS,
   maxEntries: 2_048,
 });
-let membershipGeneration = 0;
 
-export async function cachedMemberships<T>(
+export function cachedMemberships<T>(
   email: string,
   load: () => Promise<T[] | null>,
 ): Promise<T[] | null> {
-  const key = email.trim().toLowerCase();
-  const hit = processMemberships.get(key);
-  if (hit) return hit as T[];
-  const generation = membershipGeneration;
-  const rows = await load();
-  if (generation === membershipGeneration && rows !== null && rows.length > 0) {
-    processMemberships.set(key, rows as unknown[]);
-  }
-  return rows;
+  return processMemberships.getOrLoad(email.trim().toLowerCase(), load, {
+    cacheIf: (rows) => rows !== null && rows.length > 0,
+  }) as Promise<T[] | null>;
 }
 
 /**
@@ -83,40 +63,21 @@ export async function cachedMemberships<T>(
  * answer. They share the membership TTL and `invalidateMemberOrgCaches`, so a
  * change on this instance clears them. A change made on another instance, or
  * by the dispatch service, is honored within the TTL.
- *
- * Store only successful reads, and take the generation before the load: a read
- * that raced an invalidation must not re-cache the answer it was replacing.
  */
-const processWorkspaceAccess = createTtlCache<unknown>({
+const processWorkspaceAccess = defineCache<unknown>({
+  name: "org.workspace-access",
   ttlMs: MEMBER_ORGS_TTL_MS,
   maxEntries: 4_096,
 });
-let workspaceAccessGeneration = 0;
 
-export function workspaceAccessGenerationNow(): number {
-  return workspaceAccessGeneration;
-}
-
-export function getCachedWorkspaceAccess<T>(key: string): T | undefined {
-  return processWorkspaceAccess.get(key) as T | undefined;
-}
-
-export function rememberWorkspaceAccess(
-  key: string,
-  value: unknown,
-  generation: number,
-): void {
-  if (generation === workspaceAccessGeneration) {
-    processWorkspaceAccess.set(key, value);
-  }
+export function workspaceAccessCache<T>(): Cache<T> {
+  return processWorkspaceAccess as Cache<T>;
 }
 
 export function invalidateMemberOrgCaches(): void {
-  cacheForRequest(false)?.clear();
-  membershipGeneration += 1;
-  processMemberships.clear();
-  workspaceAccessGeneration += 1;
-  processWorkspaceAccess.clear();
+  requestOrgIds()?.clear();
+  void processMemberships.clear();
+  void processWorkspaceAccess.clear();
 }
 
 export const ACTIVE_ORG_SETTING_KEY = "active-org-id";
@@ -165,35 +126,29 @@ export function orgSelectionFromCookieHeader(
  * entries on every write to the key, and the generation check stops a read
  * that raced a write from caching the old value here.
  */
-const processActiveOrgSettings = createTtlCache<ActiveOrgSetting>({
+const processActiveOrgSettings = defineCache<ActiveOrgSetting>({
+  name: "org.active-org-setting",
   ttlMs: MEMBER_ORGS_TTL_MS,
   maxEntries: 2_048,
 });
-let activeOrgSettingGeneration = 0;
 
-export async function cachedActiveOrgSetting(
+export function cachedActiveOrgSetting(
   email: string,
   orgSelection: string,
   load: () => Promise<ActiveOrgSetting>,
 ): Promise<ActiveOrgSetting> {
-  const key = `${orgSelection}:${email.trim().toLowerCase()}`;
-  const hit = processActiveOrgSettings.get(key);
-  if (hit !== undefined) return hit;
-  const generation = activeOrgSettingGeneration;
-  const setting = await load();
-  if (generation === activeOrgSettingGeneration) {
-    processActiveOrgSettings.set(key, setting);
-  }
-  return setting;
+  return processActiveOrgSettings.getOrLoad(
+    `${orgSelection}:${email.trim().toLowerCase()}`,
+    load,
+  );
 }
 
 export function invalidateActiveOrgSettingCache(): void {
-  activeOrgSettingGeneration += 1;
-  processActiveOrgSettings.clear();
+  void processActiveOrgSettings.clear();
 }
 
 export function __resetProcessMemberOrgCacheForTests(): void {
-  processMemberships.clear();
-  processActiveOrgSettings.clear();
-  processWorkspaceAccess.clear();
+  void processMemberships.clear();
+  void processActiveOrgSettings.clear();
+  void processWorkspaceAccess.clear();
 }

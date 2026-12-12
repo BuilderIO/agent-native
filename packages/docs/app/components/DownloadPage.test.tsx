@@ -125,9 +125,9 @@ describe("DownloadPage", () => {
       ).toBe(productionManifest.assets[0].url);
     });
 
-    expect(
+    expect(screen.getByText("alpha").previousElementSibling).toBe(
       screen.getByRole("heading", { name: "Download Agent-Native" }),
-    ).toBeTruthy();
+    );
     expect(screen.queryByText(productionManifest.version)).toBeNull();
     expect(screen.queryByText(nightlyManifest.version)).toBeNull();
     expect(screen.queryByRole("link", { name: /GitHub/i })).toBeNull();
@@ -139,9 +139,9 @@ describe("DownloadPage", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
 
-    expect(
+    expect(screen.getByText("alpha").previousElementSibling).toBe(
       screen.getByRole("heading", { name: "Download Agent-Native Nightly" }),
-    ).toBeTruthy();
+    );
     expect(
       screen
         .getByRole("heading", { name: "Download Agent-Native Nightly" })

@@ -4,9 +4,10 @@ import {
 } from "@agent-native/core/feature-flags/registry";
 
 /**
- * Compare what the editor saves with the page body built from the live copy,
- * without changing what is saved. The flags panel shows the key: a display
- * name or description here would be untranslated operator copy.
+ * Lets the writer flag below count, and does nothing alone. It once also
+ * turned on the save check, which is now the `CONTENT_SAVE_CHECK` lab. The
+ * flags panel shows the key: a display name or description here would be
+ * untranslated operator copy.
  */
 export const LIVE_BODY_SHADOW_FLAG = defineFeatureFlag({
   key: "content.live-body-shadow",
@@ -14,8 +15,7 @@ export const LIVE_BODY_SHADOW_FLAG = defineFeatureFlag({
 
 /**
  * Write switched pages' bodies through the live copy. It counts only together
- * with the shadow flag, so turning the shadow flag on to measure parity never
- * switches anyone; `server/lib/live-body-writer.ts` is the one evaluator.
+ * with the shadow flag; `server/lib/live-body-writer.ts` is the one evaluator.
  */
 export const LIVE_BODY_WRITER_FLAG = defineFeatureFlag({
   key: "content.live-body-writer",

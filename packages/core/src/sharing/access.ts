@@ -1,6 +1,7 @@
 import { and, eq, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { drizzle as drizzleProxy } from "drizzle-orm/pg-proxy";
 
+import { verifiedChannelMemberOrgRole } from "../a2a/channel-requester.js";
 import { getScopedDbExec, withDbExec, type DbExec } from "../db/client.js";
 import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";
 import { CROSS_APP_ORG_FEDERATION_FLAG } from "../org/feature-flags.js";
@@ -159,6 +160,7 @@ export async function hasCurrentOrgMembership(
 ): Promise<boolean> {
   const normalizedEmail = normalizeEmailForAccess(email);
   if (!memberOrgId || !normalizedEmail) return false;
+  if (verifiedChannelMemberOrgRole(normalizedEmail, memberOrgId)) return true;
   const transaction = ctx.transaction ?? getScopedDbExec();
   const membershipContext = transaction ? { ...ctx, transaction } : ctx;
   return inAccessTransaction(membershipContext, async () => {

@@ -57,17 +57,16 @@ import {
 import { TextArea } from "@agent-native/toolkit/ui/base-ui/text-area";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
-  IconAdjustmentsHorizontal,
-  IconAssembly,
-  IconBrandFigma,
-  IconChevronDown,
-  IconExternalLink,
-  IconLayoutGrid,
-  IconMessageCircle,
-  IconPhoto,
-  IconPuzzle,
-  IconSearch,
-} from "@tabler/icons-react";
+  ChatBubbleIcon,
+  ChevronDownIcon,
+  ExternalLinkIcon,
+  FigmaLogoIcon,
+  ImageIcon,
+  MagnifyingGlassIcon,
+  MixerHorizontalIcon,
+  ViewGridIcon,
+} from "@radix-ui/react-icons";
+import { IconAssembly, IconPuzzle } from "@tabler/icons-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
@@ -391,9 +390,9 @@ function ToolFilterMenu<T extends string>({
       <MenuTrigger
         render={<Button type="button" variant="outline" color="gray" />}
       >
-        <IconAdjustmentsHorizontal />
+        <MixerHorizontalIcon />
         <span>{triggerLabel}</span>
-        <IconChevronDown />
+        <ChevronDownIcon />
       </MenuTrigger>
       <MenuPopup size="sm" align="start">
         {options.map((option) => (
@@ -782,16 +781,16 @@ export function AssetLibraryPanel({
         <div className="border-b border-line-subtle px-2 py-1.5">
           <SegmentedTabsList className="w-full">
             <SegmentedTabsTab value="native">
-              <IconLayoutGrid />
+              <ViewGridIcon />
               Design
             </SegmentedTabsTab>
             <SegmentedTabsTab value="media">
-              <IconPhoto />
+              <ImageIcon />
               Media
             </SegmentedTabsTab>
             {SHOW_FIGMA_ASSET_TAB ? (
               <SegmentedTabsTab value="figma">
-                <IconBrandFigma />
+                <FigmaLogoIcon />
                 Figma
               </SegmentedTabsTab>
             ) : null}
@@ -830,7 +829,7 @@ export function AssetLibraryPanel({
                 placeholder="Search Design assets"
               >
                 <InputSlot side="left">
-                  <IconSearch />
+                  <MagnifyingGlassIcon />
                 </InputSlot>
               </Input>
               {filteredNativeAssets.length === 0 ? (
@@ -861,7 +860,7 @@ export function AssetLibraryPanel({
                       )}
                     >
                       <ItemMedia framed>
-                        <IconLayoutGrid />
+                        <ViewGridIcon />
                       </ItemMedia>
                       <ItemContent>
                         <ItemTitle>
@@ -926,7 +925,7 @@ export function AssetLibraryPanel({
                   type="submit"
                   disabled={!figmaFileInput.trim() || figmaAssets.isFetching}
                 >
-                  <IconSearch />
+                  <MagnifyingGlassIcon />
                   {figmaAssets.isFetching ? "Loading" : "Browse"}
                 </Button>
               </div>
@@ -999,7 +998,7 @@ export function AssetLibraryPanel({
                               />
                             ) : (
                               <span className="flex size-full items-center justify-center text-fg-muted">
-                                <IconLayoutGrid />
+                                <ViewGridIcon />
                               </span>
                             )}
                           </Button>
@@ -1018,7 +1017,7 @@ export function AssetLibraryPanel({
                                   size="sm"
                                   aria-label="Open in Figma"
                                 >
-                                  <IconExternalLink />
+                                  <ExternalLinkIcon />
                                 </IconButtonLink>
                               )}
                             </div>
@@ -1105,7 +1104,7 @@ function TokenAuditorPanel({ context }: TokenAuditorPanelProps) {
       </div>
       <div className="flex flex-wrap gap-1.5">
         <Button type="button" onClick={handleAskAgent}>
-          <IconMessageCircle />
+          <ChatBubbleIcon />
           {t("designEditor.askAgent") || "Ask agent"}
         </Button>
       </div>
@@ -1197,7 +1196,7 @@ export function DesignExtensionsPanel({
       label: "Asset Library",
       description: "Browse & insert assets into the active screen",
       category: "plugins",
-      icon: <IconPhoto />,
+      icon: <ImageIcon />,
       panel: <AssetLibraryPanel context={context} />,
     },
     {
@@ -1282,7 +1281,7 @@ export function DesignExtensionsPanel({
           className="mb-3"
         >
           <InputSlot side="left">
-            <IconSearch />
+            <MagnifyingGlassIcon />
           </InputSlot>
         </Input>
 
@@ -1410,7 +1409,7 @@ export function DesignExtensionsPanel({
             {!hasAnyVisibleTool ? (
               <div className="py-12 text-center">
                 <div className="mx-auto mb-3 flex size-9 items-center justify-center rounded-control bg-fill-neutral text-fg-muted">
-                  <IconSearch />
+                  <MagnifyingGlassIcon />
                 </div>
                 <p className="type-label text-fg">
                   {showPluginsEmptyState

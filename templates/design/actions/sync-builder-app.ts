@@ -9,8 +9,8 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { trackAppRunning } from "../server/lib/app-events.js";
-import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
 import "../server/db/index.js";
+import { surfaceFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
@@ -55,13 +55,15 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Poll the fusion app's container status and refresh its URL-backed " +
-    "screens once ready. Call this after create-builder-app (or periodically " +
-    "while status is 'building') to pick up the live preview URL. When ready, " +
-    "upserts screens for the given paths (or the design's existing fusion " +
-    "screens, defaulting to '/') so the canvas iframes point at the live " +
-    "container. Returns pendingEditCount so the caller knows whether queued " +
-    "edits are waiting to be applied.",
+    "Check the fusion app's container status and refresh its URL-backed " +
+    "screens once ready. While it reports 'building', the open canvas keeps " +
+    "checking, so don't call it again in the same turn: tell the user and " +
+    "end the turn. When ready, upserts screens for the given paths (or the " +
+    "design's existing fusion screens, defaulting to '/') so the canvas " +
+    "iframes point at the live container. Returns pendingEditCount so the " +
+    "caller knows whether queued edits are waiting to be applied, and " +
+    "firstPromptPending when the build prompt has not been sent yet: send " +
+    "it with send-builder-message {designId, firstPrompt: true}.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a fusion app."),
     paths: z
@@ -71,15 +73,10 @@ export default defineAction({
         "Route paths to place/refresh as screens (e.g. ['/', '/settings']). " +
           "Defaults to the design's existing fusion screen paths, or ['/'] if none exist.",
       ),
-    wake: z
-      .boolean()
-      .default(true)
-      .describe(
-        "Set false for background polls: returns the saved state without waking a stopped container.",
-      ),
   }),
   mcpTool: "search",
-  run: async ({ designId, paths, wake }, ctx) => {
+  // oracle-change(templates/design/actions/sync-builder-app.spec.ts): the wake option it covered was removed, so every sync wakes the container
+  run: async ({ designId, paths }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
         errorCode: "full_app_building_disabled",
@@ -99,7 +96,7 @@ export default defineAction({
     }
 
     // A local session's app runs on the user's machine, not in a container.
-    if (fusionApp.projectId === "local" || !wake) {
+    if (fusionApp.projectId === "local") {
       return {
         status: fusionApp.status,
         ...(fusionApp.previewUrl ? { previewUrl: fusionApp.previewUrl } : {}),
@@ -206,7 +203,7 @@ export default defineAction({
         });
       return {
         status: "building" as const,
-        message: statusMessage,
+        message: `${statusMessage}. The canvas keeps checking and shows the app once it is up; end the turn instead of calling this again.`,
       };
     }
 
@@ -268,15 +265,12 @@ export default defineAction({
         },
       });
 
-    if (fusionApp.pendingPrompt) {
-      const sendError = await sendPendingFirstPrompt(designId, {
-        ...fusionApp,
-        pendingPrompt: fusionApp.pendingPrompt,
-      });
-      if (sendError) return { status: "error" as const, message: sendError };
-    }
-
     const pendingEditCount = await countPendingEdits(design);
+
+    const firstPrompt =
+      fusionApp.pendingPrompt && fusionApp.firstPrompt
+        ? await surfaceFirstPrompt(designId, fusionApp.firstPrompt)
+        : null;
 
     return {
       status: "ready" as const,
@@ -288,6 +282,7 @@ export default defineAction({
         title: screen.title,
       })),
       pendingEditCount,
+      ...(firstPrompt ? { firstPrompt } : {}),
     };
   },
 });

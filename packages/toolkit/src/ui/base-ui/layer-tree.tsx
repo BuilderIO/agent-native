@@ -1,10 +1,10 @@
 import {
-  IconChevronRight,
-  IconEye,
-  IconEyeOff,
-  IconLock,
-  IconLockOpen,
-} from "@tabler/icons-react";
+  ChevronRightIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  LockClosedIcon,
+  LockOpen1Icon,
+} from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
@@ -945,14 +945,14 @@ export function LayerTree<T extends LayerRecord>({
             >
               {kind === "hidden" ? (
                 on ? (
-                  <IconEyeOff aria-hidden />
+                  <EyeClosedIcon aria-hidden />
                 ) : (
-                  <IconEye aria-hidden />
+                  <EyeOpenIcon aria-hidden />
                 )
               ) : on ? (
-                <IconLock aria-hidden />
+                <LockClosedIcon aria-hidden />
               ) : (
-                <IconLockOpen aria-hidden />
+                <LockOpen1Icon aria-hidden />
               )}
             </IconButton>
           );
@@ -1100,7 +1100,7 @@ export function LayerTree<T extends LayerRecord>({
                     toggle(id, event.altKey);
                   }}
                 >
-                  <IconChevronRight aria-hidden />
+                  <ChevronRightIcon aria-hidden />
                 </button>
               )}
             </span>

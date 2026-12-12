@@ -2,7 +2,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const ownerEmail = "owner+resource-lifecycle@example.test";
 const approverEmail = "approver+resource-lifecycle@example.test";
@@ -27,7 +35,7 @@ function restoreEnv() {
   }
 }
 
-beforeEach(async () => {
+beforeAll(async () => {
   tempDir = fs.mkdtempSync(
     path.join(os.tmpdir(), "dispatch-resource-lifecycle-"),
   );
@@ -46,7 +54,19 @@ beforeEach(async () => {
   await (await import("@agent-native/core/db")).closeDbExec();
 });
 
-afterEach(async () => {
+beforeEach(async () => {
+  const { getDbExec } = await import("@agent-native/core/db");
+  const exec = getDbExec();
+  await exec.execute({
+    sql: `DO $$ DECLARE t text; BEGIN
+      FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename NOT LIKE '%migrations' LOOP
+        EXECUTE format('TRUNCATE %I CASCADE', t);
+      END LOOP; END $$`,
+    args: [],
+  });
+});
+
+afterAll(async () => {
   try {
     const { closeDbExec } = await import("@agent-native/core/db");
     await closeDbExec();
@@ -368,6 +388,8 @@ describe("workspace resource approval lifecycle", () => {
       JSON.stringify({ mode: "local-files" }),
       "utf8",
     );
+    await (await import("@agent-native/core/db")).closeDbExec();
+    vi.resetModules();
     process.env.AGENT_NATIVE_MANIFEST = manifestPath;
     delete process.env.AGENT_NATIVE_MANIFEST_PATH;
 
@@ -1105,6 +1127,8 @@ describe("workspace resource approval lifecycle", () => {
       JSON.stringify({ mode: "local-files" }),
       "utf8",
     );
+    await (await import("@agent-native/core/db")).closeDbExec();
+    vi.resetModules();
     process.env.AGENT_NATIVE_MANIFEST = manifestPath;
     delete process.env.AGENT_NATIVE_MANIFEST_PATH;
 

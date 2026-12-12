@@ -1046,7 +1046,7 @@ describe("LayersPanel row hierarchy", () => {
         host.querySelectorAll<SVGElement>(
           '[role="treeitem"] .layer-tree-icon svg',
         ),
-      ).every((icon) => icon.classList.contains("tabler-icon")),
+      ).every((icon) => icon.hasAttribute("viewBox")),
     ).toBe(true);
 
     root.unmount();

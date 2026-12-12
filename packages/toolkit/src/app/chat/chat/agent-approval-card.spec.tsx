@@ -60,14 +60,13 @@ function button(label: string) {
 }
 
 describe("AgentApprovalCard", () => {
-  it("shows the whole question with its line breaks, and the action name only when given", () => {
+  it("shows the whole question with its line breaks and omits the tool identifier", () => {
     const question = "Send 2 replies?\n\nRelease thread\nFriday works.";
-    render({ question, toolName: "" });
+    render({ question });
     const text = [...container.querySelectorAll("p")];
     expect(text.map((node) => node.textContent)).toEqual([question]);
     expect(text[0]?.className).toContain("whitespace-pre-line");
-    render({ question: "Approve this tool call?" });
-    expect(container.textContent).toContain("delete_branches");
+    expect(container.textContent).not.toContain("delete_branches");
   });
 
   it("renders on the shared ApprovalCard and denies in one click", () => {

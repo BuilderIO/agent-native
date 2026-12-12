@@ -1,19 +1,17 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { afterAll, describe, expect, it } from "vitest";
 
+import { readTemplateScope } from "../../vitest.template-scope.js";
+import { workspaceRoot as REPO_ROOT } from "../../vitest.workspace-root.js";
 import {
   applyTemplateLayer,
   readTemplateLayer,
 } from "../cli/template-layer.js";
 
-const REPO_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../../../",
-);
+const scope = readTemplateScope();
 const ROOT_ROUTE = "app/root.tsx";
 const PLUGINS = "server/plugins";
 const CHAT_PLUGIN = "agent-chat.ts";
@@ -39,10 +37,9 @@ afterAll(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
 function templateApps(): AppShell[] {
   const templates = path.join(REPO_ROOT, "templates");
-  return fs
-    .readdirSync(templates, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map(({ name }) => ({
+  return scope
+    .list(() => true, { directoriesOnly: true })
+    .map((name) => ({
       name,
       rootRoute: path.join(templates, name, ROOT_ROUTE),
       pluginDir: path.join(templates, name, PLUGINS),
@@ -105,12 +102,19 @@ function serverPlugins(app: AppShell) {
 }
 
 describe("the app's own MCP approval review", () => {
-  const apps = [...templateApps(), starterApp()];
+  const apps = templateApps();
+  if (!scope.isScoped) apps.push(starterApp());
 
-  it("checks every chat template, the Builder Code starter, and Plan's own MCP mount", () => {
+  it("checks the expected chat templates and includes the Builder Code starter in the full inventory", () => {
+    const required = ["chat", "dispatch"].filter(scope.includes);
+    if (!scope.isScoped) required.push("builder-code-starter");
     expect(apps.map((app) => app.name)).toEqual(
-      expect.arrayContaining(["chat", "dispatch", "builder-code-starter"]),
+      expect.arrayContaining(required),
     );
+  });
+
+  it("checks Plan's own MCP mount", ({ skip }) => {
+    scope.skipExcluded("plan", skip);
     const plan = apps.find((app) => app.name === "plan");
     expect(serverPlugins(plan!).filter((plugin) => plugin.mountsMcp)).toEqual([
       { file: "00-mcp.ts", mountsMcp: true, optsIn: true },

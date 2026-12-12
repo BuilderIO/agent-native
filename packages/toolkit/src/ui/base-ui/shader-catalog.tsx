@@ -2,7 +2,7 @@ import {
   type ShaderCatalogOwnProps,
   shaderCatalogProps,
 } from "@agent-native/design-system";
-import { IconSearch } from "@tabler/icons-react";
+import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
@@ -51,7 +51,7 @@ function ShaderCatalog(props: ShaderCatalogProps) {
         onChange={(event) => onQueryChange?.(event.target.value)}
       >
         <InputSlot>
-          <IconSearch />
+          <MagnifyingGlassIcon />
         </InputSlot>
       </Input>
       {children}

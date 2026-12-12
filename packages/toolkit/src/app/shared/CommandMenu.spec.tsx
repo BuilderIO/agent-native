@@ -380,9 +380,11 @@ describe("CommandMenu", () => {
     const askAi = [
       ...document.querySelectorAll<HTMLElement>("[cmdk-item]"),
     ].find((item) => item.textContent?.includes("Ask AI anything"));
-    expect(actionMocks.callAction).toHaveBeenCalledWith("manage-agent-engine", {
-      action: "list",
-    });
+    expect(actionMocks.callAction).toHaveBeenCalledWith(
+      "manage-agent-engine",
+      { action: "list" },
+      { priority: "low" },
+    );
     expect(askAi).toBeTruthy();
     expect(askAi?.getAttribute("aria-disabled")).not.toBe("true");
   });

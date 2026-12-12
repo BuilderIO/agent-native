@@ -142,7 +142,9 @@ import { Link as SourceLink } from "../../../ui/base-ui/link.js";
 import { Skeleton } from "../../../ui/base-ui/skeleton.js";
 import {
   ApprovalCard,
+  approvalDescription,
   approvalOptionDecision,
+  approvalQuestion,
   approvalRequestKind,
   type ApprovalCardAction,
   type ApprovalDecision,
@@ -2749,9 +2751,12 @@ function messageHasVisibleAssistantOutput(
     message.parts.some((part) => {
       if (part.type === "reasoning") return false;
       if (part.type === "text") {
+        // An empty part only marks a paragraph break, such as the one a
+        // withdrawn draft leaves after a kept step; it is not output yet.
         return (
-          Boolean(textRenderer || messagePartRenderers?.text) ||
-          part.text.trim().length > 0
+          part.text.length > 0 &&
+          (Boolean(textRenderer || messagePartRenderers?.text) ||
+            part.text.trim().length > 0)
         );
       }
       if (part.type === "data") {
@@ -2779,6 +2784,12 @@ function messageHasVisibleAssistantOutput(
       ),
     )
   );
+}
+
+function textOf(message: AgentMessage): string {
+  return message.parts
+    .map((part) => (part.type === "text" ? part.text : ""))
+    .join("");
 }
 
 function eventHasVisibleAssistantOutput(
@@ -5367,8 +5378,10 @@ export function AgentApprovalPrompt({
     ) : undefined;
   return (
     <ApprovalCard
-      title={request.title}
-      detail={request.description}
+      title={kind === "approval" ? approvalQuestion(request) : request.title}
+      detail={
+        kind === "approval" ? approvalDescription(request) : request.description
+      }
       status={
         kind === "approval"
           ? labels.approvalPending
@@ -7830,6 +7843,7 @@ export interface AgentKitComposerProps extends Omit<
   submitRequiresAiSetup?: boolean;
   /** Opt in to Agent-Native provider UI when this host owns that setup flow. */
   requireAgentEngine?: boolean;
+  agentEngineSource?: PromptComposerProps["agentEngineSource"];
   beforeSend?: (submission: AgentKitComposerSubmission) => void | Promise<void>;
   composerRef?: { current: TiptapComposerHandle | null };
   threadId?: string;
@@ -7929,6 +7943,7 @@ export function AgentKitComposer({
   modelTriggerNamesSelectionOnly,
   modelTriggerLabel,
   requireAgentEngine = false,
+  agentEngineSource,
   showMissingApiKeySetup,
   setupCardVisible,
   onModelConnectionRequiredChange,
@@ -8865,6 +8880,7 @@ export function AgentKitComposer({
             modelTriggerNamesSelectionOnly,
             modelTriggerLabel,
             requireAgentEngine,
+            agentEngineSource,
             showMissingApiKeySetup,
             setupCardVisible,
             onModelConnectionRequiredChange,
@@ -10103,21 +10119,105 @@ export function AgentKitChat({
     return result;
   }, [thread.widgetMessageIds, thread.widgets]);
   const messageBoundarySequences = useMemo(() => {
-    const firstVisibleSequence = new Map<string, number>();
-    const lastTextDeltaSequence = new Map<string, number>();
-    const lastWidgetSequence = new Map<string, number>();
+    // A text delta keeps where its text starts, so a withdrawn draft can take
+    // back the output it streamed.
+    const outputs = new Map<
+      string,
+      {
+        sequence: number;
+        // A message snapshot only opens the reply's output; the rest also end it.
+        kind: "message" | "text" | "widget" | "replacement";
+        start: number;
+      }[]
+    >();
+    const streamed = new Map<string, string>();
     const createdSequence = new Map<string, number>();
     const assistantMessageIds = new Set(
       thread.messages
         .filter((message) => message.role === "assistant")
         .map((message) => message.id),
     );
+    // A whole-message renderer counts every message as visible, so an empty
+    // retry would look like new output. It counts only once a part has
+    // content for it to draw.
+    const visible = (
+      message: AgentMessage,
+      attachedWidgets?: readonly AgentWidget[],
+    ) =>
+      messageHasVisibleAssistantOutput(
+        message,
+        message.parts.some((part) =>
+          part.type === "text"
+            ? part.text.length > 0
+            : part.type !== "reasoning",
+        )
+          ? messageRenderer
+          : undefined,
+        textRenderer,
+        dataRenderer,
+        widgetRenderer,
+        widgetRenderers,
+        messagePartRenderers,
+        attachedWidgets,
+      );
+    const showsMoreThanText = (message: AgentMessage) =>
+      visible({
+        ...message,
+        parts: message.parts.filter((part) => part.type !== "text"),
+      });
     for (const event of thread.events) {
       if (
         event.type === "message.created" &&
         !createdSequence.has(event.message.id)
       ) {
         createdSequence.set(event.message.id, event.sequence);
+        streamed.set(event.message.id, textOf(event.message));
+      }
+      if (event.type === "message.replaced") {
+        // The replacement swaps every part. A withdrawn draft keeps a prefix
+        // of what streamed, and text past it no longer ends the run's work.
+        // Any other replacement, or one showing more than text, is itself the
+        // reply's latest output.
+        const id = event.message.id;
+        const kept = textOf(event.message);
+        const history = streamed.get(id);
+        streamed.set(id, kept);
+        // Saved history can omit a reply's streamed events. With nothing seen
+        // to withdraw, what the replacement shows is output from here on, so
+        // work after it stays after the reply.
+        if (history === undefined) {
+          outputs.set(id, [
+            ...(outputs.get(id) ?? []),
+            ...(visible(event.message)
+              ? [{ sequence: event.sequence, kind: "text" as const, start: 0 }]
+              : []),
+          ]);
+          continue;
+        }
+        const prefix = history.startsWith(kept);
+        const output = (outputs.get(id) ?? []).filter(
+          (entry) =>
+            entry.kind === "widget" ||
+            (entry.kind === "text" && prefix && entry.start < kept.length),
+        );
+        if (
+          (!prefix && visible(event.message)) ||
+          showsMoreThanText(event.message)
+        ) {
+          output.push({
+            sequence: event.sequence,
+            kind: prefix ? "replacement" : "text",
+            start: 0,
+          });
+        }
+        outputs.set(id, output);
+        continue;
+      }
+      let start = 0;
+      if (event.type === "message.delta") {
+        const text = streamed.get(event.messageId) ?? "";
+        start = text.length;
+        streamed.set(event.messageId, text + event.text);
       }
       if (
         !eventHasVisibleAssistantOutput(
@@ -10142,43 +10242,56 @@ export function AgentKitChat({
               ? event.messageId
               : undefined;
       if (!messageId) continue;
-      if (!firstVisibleSequence.has(messageId)) {
-        firstVisibleSequence.set(messageId, event.sequence);
-      }
-      if (event.type === "message.delta") {
-        lastTextDeltaSequence.set(messageId, event.sequence);
-      }
-      if (event.type === "widget.created" || event.type === "widget.updated") {
-        lastWidgetSequence.set(messageId, event.sequence);
-      }
+      const output = outputs.get(messageId) ?? [];
+      output.push({
+        sequence: event.sequence,
+        // A reply created with text holds it from the start, so a replacement
+        // that withdraws it takes this output back too, and one that keeps it
+        // keeps this boundary.
+        kind:
+          event.type === "message.delta" ||
+          (event.type === "message.created" &&
+            (textOf(event.message).length > 0 ||
+              !showsMoreThanText(event.message)))
+            ? "text"
+            : event.type === "widget.created" || event.type === "widget.updated"
+              ? "widget"
+              : "message",
+        start,
+      });
+      outputs.set(messageId, output);
     }
     const result = new Map<string, number>();
-    for (const [messageId, sequence] of firstVisibleSequence) {
+    for (const [messageId, output] of outputs) {
+      const sequence = output.at(0)?.sequence;
+      if (sequence === undefined) continue;
       result.set(
         messageId,
-        Math.max(
+        output.findLast((entry) => entry.kind !== "message")?.sequence ??
           sequence,
-          lastTextDeltaSequence.get(messageId) ?? sequence,
-          lastWidgetSequence.get(messageId) ?? sequence,
-        ),
       );
     }
     // A hydrated reply can show text that no streamed event carried. Its
     // creation is then the boundary, so earlier work stays above it instead
     // of jumping there when the first delta lands.
+    // A reply whose streamed output a replacement withdrew is anchored only
+    // if it still shows content, such as a widget attached apart from parts.
     for (const message of thread.messages) {
       if (message.role !== "assistant" || result.has(message.id)) continue;
+      const attached = attachedWidgetsByMessage.get(message.id);
       if (
-        !messageHasVisibleAssistantOutput(
-          message,
-          messageRenderer,
-          textRenderer,
-          dataRenderer,
-          widgetRenderer,
-          widgetRenderers,
-          messagePartRenderers,
-          attachedWidgetsByMessage.get(message.id),
-        )
+        !(outputs.has(message.id)
+          ? visible(message, attached)
+          : messageHasVisibleAssistantOutput(
+              message,
+              messageRenderer,
+              textRenderer,
+              dataRenderer,
+              widgetRenderer,
+              widgetRenderers,
+              messagePartRenderers,
+              attached,
+            ))
       ) {
         continue;
       }

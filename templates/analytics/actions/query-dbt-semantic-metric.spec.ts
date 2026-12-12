@@ -281,6 +281,71 @@ describe("query-dbt-semantic-metric", () => {
     expect(action.outputSchema.parse(result)).toEqual(result);
   });
 
+  it("groups a cumulative metric by metric_time so a scalar date-range question resolves", async () => {
+    const timeRange = { startDate: "2026-12-03", endDate: "2026-12-09" };
+    mocks.executeProviderApiRequest
+      .mockResolvedValueOnce(
+        providerResult({
+          data: {
+            metricsPaginated: {
+              items: [
+                {
+                  name: "weekly_active_builders",
+                  type: "CUMULATIVE",
+                  dimensions: [],
+                  queryableGranularities: ["DAY", "WEEK"],
+                },
+              ],
+              totalItems: 1,
+              totalPages: 1,
+            },
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        providerResult({
+          data: { createQuery: { queryId: "fake_cumulative_query" } },
+        }),
+      )
+      .mockResolvedValueOnce(
+        providerResult({
+          data: {
+            query: {
+              status: "SUCCESSFUL",
+              totalPages: 1,
+              jsonResult: JSON.stringify({
+                schema: {
+                  fields: [
+                    { name: "metric_time__day" },
+                    { name: "weekly_active_builders" },
+                  ],
+                },
+                data: [["2026-12-09T00:00:00.000", 4450]],
+              }),
+            },
+          },
+        }),
+      );
+
+    const result = await runAction({
+      metricName: "weekly_active_builders",
+      timeRange,
+      limit: 20,
+    });
+
+    expect(
+      mocks.executeProviderApiRequest.mock.calls[1]?.[0].body.variables.groupBy,
+    ).toEqual([{ name: "metric_time", grain: "DAY" }]);
+    expect(result).toMatchObject({
+      status: "success",
+      querySpec: {
+        groupBy: [{ name: "metric_time", grain: "DAY" }],
+        timeRange,
+      },
+    });
+    expect(action.outputSchema.parse(result)).toEqual(result);
+  });
+
   it("filters full calendar months at month grain for monthly-only metrics", async () => {
     const timeRange = { startDate: "2026-08-01", endDate: "2026-10-31" };
     const groupBy = [

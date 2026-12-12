@@ -29,14 +29,14 @@ import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
 import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  ChevronRightIcon,
+  ExclamationTriangleIcon,
+  MagnifyingGlassIcon,
+  UploadIcon,
+} from "@radix-ui/react-icons";
 import { MAX_FIGMA_PAGE_IMPORT_FRAMES } from "@shared/figma-reference";
 import { parseFigmaFileKey } from "@shared/figma-url";
-import {
-  IconAlertTriangle,
-  IconChevronRight,
-  IconSearch,
-  IconUpload,
-} from "@tabler/icons-react";
 import {
   useEffect,
   useId,
@@ -426,7 +426,7 @@ export function FigmaAttachDialog({
               className="flex min-w-0 flex-col items-center gap-3 rounded-control border border-dashed border-line px-4 py-6 text-center transition-colors data-[over]:border-solid data-[over]:border-line-focus data-[over]:bg-fill-hover"
             >
               <Text color="gray">
-                <IconUpload aria-hidden="true" />
+                <UploadIcon aria-hidden="true" />
               </Text>
               <Text
                 weight="medium"
@@ -479,7 +479,7 @@ export function FigmaAttachDialog({
           {notice ? (
             <Callout role="status" variant="surface" color="warning">
               <CalloutIcon>
-                <IconAlertTriangle />
+                <ExclamationTriangleIcon />
               </CalloutIcon>
               <CalloutText>{noticeText}</CalloutText>
               {notice.kind === "connect" ? (
@@ -519,7 +519,7 @@ export function FigmaAttachDialog({
                   aria-label={t("homeContext.figmaSearch")}
                 >
                   <InputSlot>
-                    <IconSearch aria-hidden="true" />
+                    <MagnifyingGlassIcon aria-hidden="true" />
                   </InputSlot>
                 </Input>
               ) : null}
@@ -629,7 +629,7 @@ function FigmaPageRow({
               />
             }
           >
-            <IconChevronRight
+            <ChevronRightIcon
               aria-hidden="true"
               className="transition-transform duration-150 data-[open=true]:rotate-90"
               data-open={open}

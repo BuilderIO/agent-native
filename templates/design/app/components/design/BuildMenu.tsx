@@ -10,8 +10,9 @@ import {
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import type { PendingChange } from "@shared/pending-changes";
-import { IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
+import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
+import { changeKey, type PendingChange } from "@shared/pending-changes";
 
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 import type { PendingChangesState } from "@/pages/design-editor/use-pending-changes";
@@ -33,7 +34,10 @@ export function BuildMenu({
 }: BuildMenuProps) {
   const t = useT();
   const reportLimit = useReportAnStudioLimit();
-  const build = useActionMutation("build-frame-changes");
+  const build = useActionMutation("build-frame-changes", {
+    mutationKey: BUILD_FRAME_CHANGES_KEY,
+  });
+  const retry = useActionMutation("retry-frame-change");
   const runBuild = () =>
     build.mutate(
       { designId },
@@ -49,7 +53,9 @@ export function BuildMenu({
         },
       },
     );
-  const batch = useActionQuery("read-build-batch", { designId }).data?.batch;
+  const retryMissed = () => retry.mutate({ designId }, { onSuccess: runBuild });
+  const buildQuery = useActionQuery("read-build-batch", { designId }).data;
+  const batch = buildQuery?.batch;
   const lastBuild = batch
     ? {
         changedFiles: batch.changedFiles,
@@ -74,6 +80,12 @@ export function BuildMenu({
         type: "error",
         title: t("designEditor.build.cannotDismiss"),
       });
+  };
+  const pendingFor = (key: string) =>
+    pending.changes.find((change) => changeKey(change) === key);
+  const discardMissed = (key: string) => {
+    const change = pendingFor(key);
+    if (change) dismiss(change);
   };
   const label = (change: PendingChange) =>
     change.property === "text"
@@ -143,7 +155,7 @@ export function BuildMenu({
                 aria-label={t("designEditor.build.dismiss")}
                 onClick={() => dismiss(change)}
               >
-                <IconX aria-hidden="true" />
+                <Cross2Icon aria-hidden="true" />
               </IconButton>
             </li>
           ))}
@@ -176,8 +188,31 @@ export function BuildMenu({
                   className="flex justify-between gap-2"
                 >
                   <span className="truncate">{change.file}</span>
-                  <span className="shrink-0 text-muted-foreground">
+                  <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
                     {statusLabel[change.status]}
+                    {change.status === "missed" ||
+                    (change.status === "unconfirmed" &&
+                      !buildQuery?.running) ? (
+                      <>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          loading={retry.isPending}
+                          onClick={retryMissed}
+                        >
+                          {t("designEditor.build.retry")}
+                        </Button>
+                        {pendingFor(change.key) ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => discardMissed(change.key)}
+                          >
+                            {t("designEditor.build.discard")}
+                          </Button>
+                        ) : null}
+                      </>
+                    ) : null}
                   </span>
                 </li>
               ))}

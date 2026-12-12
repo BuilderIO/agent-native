@@ -342,6 +342,74 @@ export default createAuthPlugin({
 
 कस्टम प्रमाणीकरण में UI क्षमताओं और ब्राउज़र अनुमतियों के लिए वैकल्पिक `AuthOptions.getBrowserSession` कॉलबैक भी कॉन्फ़िगर करना होगा। यह `H3Event` स्वीकार करता है और `getSession` की तरह `AuthSession | null` लौटाता है, लेकिन इसे केवल ब्राउज़र कुकीज़ पढ़नी चाहिए; bearer token, query token या अन्य headers कभी नहीं। इस स्पष्ट hook के बिना, केवल ब्राउज़र के लिए उपलब्ध ये कार्रवाइयाँ `401` लौटाती हैं।
 
+कस्टम `getSession` के साथ फ़्रेमवर्क का अपना कोई साइन-इन फ़ॉर्म नहीं होता। `POST /_agent-native/auth/login` `501` लौटाता है, और `/_agent-native/auth/logout` केवल फ़्रेमवर्क की कुकीज़ साफ़ करता है, इसलिए उपयोगकर्ता आपके प्रदाता के ब्राउज़र SDK से साइन इन और साइन आउट करते हैं। साइन-इन दस्तावेज़ को दो विकल्प नियंत्रित करते हैं:
+
+- `loginHtml`: एक पूरा HTML दस्तावेज़ जो `/sign-in`, `/login`, `/signup` और पुराने `/_agent-native/sign-in` पर परोसा जाता है, और विज़िटर के साइन आउट होने पर MCP Connect और OAuth अनुमोदन जैसे फ़्रेमवर्क पेज भी इसे लौटाते हैं। हर विज़िटर को CDN में कैश की गई एक ही कॉपी मिलती है, इसलिए इसे स्थिर रखें और सत्र की जाँच ब्राउज़र JavaScript में करें। किसी निजी पेज पर आने वाले अनाम विज़िटर `/sign-in` पर पहुँचते हैं, और उनका गंतव्य क्वेरी में एन्कोड रहता है; `@agent-native/core/shared` का `signInJourneyInlineScript()` उसे डिकोड और सत्यापित करता है, जैसा नीचे के उदाहरण में है। `loginHtml` के बिना ये पाथ "Sign in is not configured" पेज दिखाते हैं।
+- `rootAuth`: साइन-इन दस्तावेज़ को `/` पर भी परोसता है, साथ में एक स्क्रिप्ट जो साइन-इन किए हुए विज़िटर को ऐप के होम पाथ पर ले जाती है। `loginHtml` सेट होने पर इसका डिफ़ॉल्ट `true` है, और होम पाथ `/` होने पर या साझा-ऑथ वर्कस्पेस में इसका कोई असर नहीं होता।
+
+दोनों विकल्प Better Auth के साथ भी काम करते हैं, जहाँ `loginHtml` बिल्ट-इन साइन-इन पेज की जगह लेता है और `marketing` सेट होने पर भी `rootAuth` का डिफ़ॉल्ट `true` होता है।
+
+### Clerk उदाहरण {#byoa-clerk}
+
+Clerk का ब्राउज़र SDK उपयोगकर्ता को साइन इन करता है और Clerk की `__session` कुकी को आपके ऐप के डोमेन पर रखता है। सर्वर का `getSession` API और फ़्रेमवर्क अनुरोधों पर `@clerk/backend` से उस कुकी की जाँच करता है; SSR इसे कभी कॉल नहीं करता। पहले Clerk के सत्र टोकन में ईमेल जोड़ें (Clerk Dashboard, **Sessions**, **Customize session token**) `{"primaryEmail": "{{user.primary_email_address}}"}` के रूप में, ताकि हर अनुरोध की जाँच Clerk API की अतिरिक्त कॉल के बिना हो।
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+`CLERK_SECRET_KEY`, `CLERK_PUBLISHABLE_KEY` और `CLERK_FRONTEND_API` (Clerk Dashboard का Frontend API होस्ट) सेट करें, और `authorizedParties` को अपने ऐप के origin से बदलें। `__anCreateSignInJourney` के आर्ग्युमेंट ऐप का बेस पाथ और होम पाथ हैं। `getBrowserSession` केवल cookie हेडर भेजता है, इसलिए कोई bearer टोकन ब्राउज़र सत्र की जगह नहीं ले सकता। साइन आउट के लिए `Clerk.signOut()` का उपयोग करें।
+
 ## सार्वजनिक कार्यक्षेत्र ऐप्स {#public-workspace-apps}
 
 वर्कस्पेस ऐप्स डिफ़ॉल्ट रूप से आंतरिक होते हैं। अनाम आगंतुकों को सार्वजनिक रूप से लोड करने देने के लिए
@@ -461,7 +529,7 @@ const state = encodeOAuthState({
 
 | वेरिएबल                                 | उद्देश्य                                                                                                                                                                                    |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`                    | बेहतर प्रमाणीकरण के लिए हस्ताक्षर कुंजी (यदि सेट नहीं है तो स्वतः उत्पन्न)                                                                                                                  |
+| `BETTER_AUTH_SECRET`                    | सत्रों और Builder.io कनेक्ट टोकन के लिए साइनिंग कुंजी। प्रोडक्शन में आवश्यक, कस्टम ऑथ के साथ भी; सेट न होने पर लोकल डेवलपमेंट एक कुंजी बनाता है                                             |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | ईमेल/पासवर्ड साइनअप को सत्यापन के बिना आगे बढ़ने देने के लिए QA/पूर्वावलोकन वातावरण में `1` पर सेट करें; स्थानीय विकास/परीक्षण डिफ़ॉल्ट रूप से स्किप हो जाता है                             |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | उत्पादन सहित किसी भी वातावरण के लिए पासवर्ड साइनअप की सत्यापन नीति घोषित करने हेतु `0` या `1` सेट करें; यह `AUTH_SKIP_EMAIL_VERIFICATION` से ऊपर रहता है                                    |
 | `AUTH_DISABLED`                         | लॉगिन/साइनअप छोड़ने के लिए `true` या `1` पर सेट करें; सभी अनुरोध एक साझा उपयोगकर्ता के रूप में चलते हैं (केवल लूपबैक पर स्थानीय विकास - होस्ट किए गए प्रीव्यू या प्रोडक्शन के लिए कभी नहीं) |

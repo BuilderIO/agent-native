@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { expectToolArmed } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
@@ -155,12 +156,8 @@ test("a Shift-drawn board square dragged into the screen lands centred on the re
   const { scale } = await app.pagePoint(0, 0);
 
   await page.keyboard.press("r");
-  // oracle-change: an armed shape shows as the Frame group's pressed options chevron, not a Rectangle button
-  await expect(
-    page.locator(
-      '[data-design-toolbar-group="frame"] [data-toolbar-disclosure][data-pressed]',
-    ),
-  ).toHaveCount(1);
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+  await expectToolArmed(page, "Rectangle");
   await page.keyboard.down("Shift");
   await drag(page, start.page, {
     x: start.page.x + Math.round(70 * scale),

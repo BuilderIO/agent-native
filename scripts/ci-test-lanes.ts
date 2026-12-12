@@ -890,6 +890,38 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
     });
 }
 
+const BROWSER_IMPORT_RE =
+  /^\s*import\s+(?!type\s)[^;]*?from\s*["'][^"']*(?:playwright|chromium)|(?:require|import)\s*\(\s*["'][^"']*(?:playwright|chromium)/m;
+
+function packageTestFiles(dir: string, tests?: string[]): string[] {
+  return (tests ?? listTestFiles(dir)).map((file) =>
+    path.join(ROOT, dir, file),
+  );
+}
+
+export function laneNeedsBrowser(
+  lane: Pick<Lane, "lane" | "packages" | "packageShards" | "coreFiles">,
+  dirs: ReadonlyMap<string, string>,
+): boolean {
+  const dirOf = (name: string): string => {
+    const dir = dirs.get(name);
+    if (!dir) throw new Error(`${lane.lane} names unknown package ${name}`);
+    return dir;
+  };
+  const files = [
+    ...(lane.coreFiles ? packageTestFiles(dirOf(CORE), lane.coreFiles) : []),
+    ...lane.packages.flatMap((name) => packageTestFiles(dirOf(name))),
+    ...lane.packageShards.flatMap((shard) =>
+      shard.tests
+        ? shard.tests.map((file) => path.join(ROOT, file))
+        : packageTestFiles(dirOf(shard.name)),
+    ),
+  ];
+  return files.some((file) =>
+    BROWSER_IMPORT_RE.test(readFileSync(file, "utf8")),
+  );
+}
+
 function isCompleteShardSet(shards: readonly string[]): boolean {
   const count = Number(shards[0]?.split("/")[1] ?? 0);
   return (
@@ -1074,7 +1106,16 @@ async function main(): Promise<void> {
     "visual_consumers",
     visual ? (includesDesign ? "content-slides" : "design-content-slides") : "",
   );
-  emit("matrix", JSON.stringify({ include: lanes }));
+  const dirs = new Map(all.map((pkg) => [pkg.name, pkg.dir]));
+  emit(
+    "matrix",
+    JSON.stringify({
+      include: lanes.map((lane) => ({
+        ...lane,
+        browser: laneNeedsBrowser(lane, dirs),
+      })),
+    }),
+  );
   emit("has_tests", String(lanes.length > 0));
   emit("catalog_contract_apps", catalogContractApps);
   summarize(lanes, coreFiles, coreMode);

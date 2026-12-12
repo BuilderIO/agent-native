@@ -4474,7 +4474,11 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         },
         () => createWorkspaceSsoEmbedSession({ app: "clips", path: "/" }),
       ),
-    ).rejects.toThrow("Workspace organization domain is unavailable.");
+    ).rejects.toMatchObject({
+      message: "Workspace organization domain is unavailable.",
+      errorCode: "workspace_organization_domain_unavailable",
+      statusCode: 409,
+    });
     expect(mocks.managerConstructor).not.toHaveBeenCalled();
   });
 
@@ -5425,7 +5429,11 @@ it("grants first-party MCP claims for granted document embeds to canonical works
           path: "/",
         }),
     ),
-  ).rejects.toThrow("Workspace organization domain is unavailable.");
+  ).rejects.toMatchObject({
+    message: "Workspace organization domain is unavailable.",
+    errorCode: "workspace_organization_domain_unavailable",
+    statusCode: 409,
+  });
   expect(mocks.managerConstructor).not.toHaveBeenCalled();
 });
 

@@ -223,7 +223,7 @@ Keep-warm **默认是关闭的**。让数据库保持唤醒会阻止它暂停，
 | `AGENT_NATIVE_DISABLE_KEEP_WARM`            | 即使设置了 `AGENT_NATIVE_ENABLE_KEEP_WARM`，也会关闭 keep-warm。为兼容旧配置而保留。                                                |
 | `AGENT_NATIVE_KEEP_WARM_SCHEDULE`           | 用 5 段式 cron 表达式更改预热的运行频率，例如 `*/5 * * * *`。默认值是 `* * * * *`，即每分钟一次。无效的 cron 值会**导致构建失败**。 |
 | `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND` | 跳过后台函数的预热，仍保持服务器函数的预热。预热服务器只是一次请求。预热后台函数会启动一个新容器，并再次检查数据库 schema。         |
-| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | 仅限多应用工作区：每个应用保持预热的服务器实例数，范围 1 到 50。默认值为 `1`。超出范围的值**会使构建失败**。                        |
+| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | 每个应用保持预热的服务器实例数，范围 1 到 50。默认值为 `1`。超出范围的值**会使构建失败**。                                          |
 
 ### 多应用工作区 {#netlify-workspace-keep-warm}
 

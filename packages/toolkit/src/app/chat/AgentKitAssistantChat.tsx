@@ -95,6 +95,7 @@ import { identityBootstrapCallbackHref } from "@agent-native/core/client/auth/au
 import { signOut } from "@agent-native/core/client/hooks";
 import { callAction } from "@agent-native/core/client/hooks";
 import { isInBuilderFrame } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
@@ -161,7 +162,10 @@ import {
   ComposerNoticeScope,
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
-import { approvalRequestKind } from "../agentkit/react/approval-card.js";
+import {
+  approvalQuestion,
+  approvalRequestKind,
+} from "../agentkit/react/approval-card.js";
 import { stripAgentMessageContext } from "../agentkit/react/components.js";
 import { Spinner, toast } from "../agentkit/react/controls.js";
 import {
@@ -2146,15 +2150,7 @@ const AgentKitAssistantChatBody = forwardRef<
   const resumedAfterSetupRef = useRef(new Set<string>());
   const t = useT();
   const providerChecksEnabled = !isLocalRuntimeEngine(props.selectedEngine);
-  const readinessSource = useMemo(
-    () => ({
-      statusUrl: agentEngineStatusUrlForChatApi(
-        props.apiUrl ?? agentNativePath("/_agent-native/agent-chat"),
-      ),
-      credentials: "include" as const,
-    }),
-    [props.apiUrl],
-  );
+  const readinessSource = useChatReadinessSource(props.apiUrl);
   const readiness = useAgentEngineConfigured(providerChecksEnabled, {
     tabId: props.tabId,
     threadId,
@@ -5888,6 +5884,18 @@ export function partitionComposerContextItemsForComposer(
   };
 }
 
+function useChatReadinessSource(apiUrl: string | undefined) {
+  return useMemo(
+    () => ({
+      statusUrl: agentEngineStatusUrlForChatApi(
+        apiUrl ?? agentNativePath("/_agent-native/agent-chat"),
+      ),
+      credentials: "include" as const,
+    }),
+    [apiUrl],
+  );
+}
+
 function AgentKitComposerSurface({
   threadId,
   props,
@@ -5896,7 +5904,6 @@ function AgentKitComposerSurface({
   setupMissing,
   providerStatus,
   modelListUnavailable,
-  retryProviderStatus,
   retryModelList,
   fileStorageConfigured,
   fileStorageMissing,
@@ -5939,7 +5946,6 @@ function AgentKitComposerSurface({
   setupMissing: boolean;
   providerStatus: AgentEngineConfiguredState;
   modelListUnavailable: boolean;
-  retryProviderStatus: () => void;
   retryModelList?: () => void;
   fileStorageConfigured: boolean;
   fileStorageMissing: boolean;
@@ -5978,6 +5984,8 @@ function AgentKitComposerSurface({
   onImplementPlan: () => boolean;
 }) {
   const t = useT();
+  const readinessSource = useChatReadinessSource(props.apiUrl);
+  const composerShowsReadiness = useHostChat() === null;
   const [composerError, setComposerError] = useState<string | null>(null);
   useEffect(() => setComposerError(null), [threadId]);
   React.useLayoutEffect(() => {
@@ -6352,11 +6360,13 @@ function AgentKitComposerSurface({
         : null}
       {!setupMissing &&
       (modelListUnavailable ||
-        (!canChat && providerStatus !== "configured")) ? (
+        (!composerShowsReadiness &&
+          !canChat &&
+          providerStatus !== "configured")) ? (
         <GuidedQuestionProviderGate
           providerStatus={providerStatus}
           modelListUnavailable={modelListUnavailable}
-          onRetry={modelListUnavailable ? retryModelList : retryProviderStatus}
+          onRetry={retryModelList}
         />
       ) : null}
       {selectionLength !== null && selectionLength > 0 ? (
@@ -6397,6 +6407,7 @@ function AgentKitComposerSurface({
           isReferenceTarget={props.isReferenceTarget !== false}
           autoFocus={props.composerAutoFocus !== false}
           requireAgentEngine
+          agentEngineSource={readinessSource}
           disabled={
             providerBlocksComposer || props.composerDisabled || isRestoring
           }
@@ -6541,7 +6552,12 @@ function AgentKitComposerSurface({
           contextButtonTooltipDisabled={fileStoragePromptOpen}
           onAttachmentError={setComposerError}
           onAttachmentsChange={props.onComposerAttachmentsChange}
-          {...(hasTurnGate ? { onBeforeSubmit: runBeforeAgentTurnGates } : {})}
+          {...(hasTurnGate
+            ? {
+                onBeforeSubmit: (_draft, signal) =>
+                  runBeforeAgentTurnGates(signal),
+              }
+            : {})}
           onSubmit={submitComposer}
           composerRef={composerRef}
           stopButton={stopButton}
@@ -6588,11 +6604,9 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
-        <ConnectToYourAgentPill
-          variant={
-            props.composerLayoutVariant === "hero" ? "hero" : "sidebar-empty"
-          }
-        />
+        {props.composerLayoutVariant === "hero" && !hasRenderedMessages ? (
+          <ConnectToYourAgentPill variant="hero" />
+        ) : null}
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
@@ -6806,9 +6820,22 @@ function AgentKitMessageSupplement(props: AgentKitRenderProps<AgentMessage>) {
   );
 }
 
-function AgentKitTool({ value, active }: AgentKitRenderProps<AgentToolCall>) {
+function AgentKitTool({
+  value,
+  active,
+  threadId,
+}: AgentKitRenderProps<AgentToolCall>) {
   const surface = useAgentKitSurface();
+  const pendingApproval = useAgentThreadSelector(
+    (thread) =>
+      Object.values(thread.approvals).some(
+        (request) => request.metadata?.toolCallId === value.id,
+      ),
+    Object.is,
+    threadId,
+  );
   const metadata = value.metadata ?? {};
+  if (pendingApproval || metadata.approvalPause === true) return null;
   const label = surface.props.resolveToolStepLabel?.(value);
   if (
     label &&
@@ -6942,8 +6969,8 @@ function AgentKitApproval({
   };
   return (
     <AgentApprovalCard
-      toolName={metadata?.actionQuestion === true ? "" : toolName}
-      question={value.title}
+      toolName={toolName}
+      question={approvalQuestion(value, t)}
       approveLabel={t("agentChat.approval.approve")}
       denyLabel={t("agentChat.approval.deny")}
       moreOptionsLabel={t("agentChat.approval.moreOptions")}

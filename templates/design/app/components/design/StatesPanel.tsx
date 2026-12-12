@@ -31,14 +31,14 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconCamera,
-  IconDeviceDesktop,
-  IconDeviceMobile,
-  IconDeviceTablet,
-  IconDots,
-  IconPlus,
-  IconRefresh,
-} from "@tabler/icons-react";
+  CameraIcon,
+  DesktopIcon,
+  DotsHorizontalIcon,
+  MobileIcon,
+  PlusIcon,
+  ReloadIcon,
+} from "@radix-ui/react-icons";
+import { IconDeviceTablet } from "@tabler/icons-react";
 import { useState } from "react";
 
 import type {
@@ -73,9 +73,9 @@ export interface StatesPanelProps {
 }
 
 function BreakpointIcon({ widthPx }: { widthPx: number }) {
-  if (widthPx >= 1024) return <IconDeviceDesktop aria-hidden="true" />;
+  if (widthPx >= 1024) return <DesktopIcon aria-hidden="true" />;
   if (widthPx >= 600) return <IconDeviceTablet aria-hidden="true" />;
-  return <IconDeviceMobile aria-hidden="true" />;
+  return <MobileIcon aria-hidden="true" />;
 }
 
 const KIND_LABELS: Record<DesignStateKind, string> = {
@@ -136,7 +136,7 @@ function StateRow({
             />
           }
         >
-          <IconDots />
+          <DotsHorizontalIcon />
         </MenuTrigger>
         <MenuPopup size="sm" align="end">
           <MenuItem onClick={onSelect}>Apply state</MenuItem>
@@ -271,7 +271,7 @@ export function StatesPanel({
                     />
                   }
                 >
-                  <IconCamera />
+                  <CameraIcon />
                 </TooltipTrigger>
                 <TooltipPopup>Capture from running app</TooltipPopup>
               </Tooltip>
@@ -286,7 +286,7 @@ export function StatesPanel({
                   disabled={isLoading}
                   color="gray"
                 >
-                  {isLoading ? <Spinner /> : <IconRefresh />}
+                  {isLoading ? <Spinner /> : <ReloadIcon />}
                 </IconButton>
               </TooltipTrigger>
               <TooltipPopup>Refresh</TooltipPopup>
@@ -303,7 +303,7 @@ export function StatesPanel({
                   />
                 }
               >
-                <IconPlus />
+                <PlusIcon />
               </TooltipTrigger>
               <TooltipPopup>Add state</TooltipPopup>
             </Tooltip>

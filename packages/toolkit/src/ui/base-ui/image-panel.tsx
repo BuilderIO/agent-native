@@ -2,7 +2,7 @@ import {
   type ImagePanelOwnProps,
   imagePanelProps,
 } from "@agent-native/design-system";
-import { IconPhoto, IconUpload } from "@tabler/icons-react";
+import { ImageIcon, UploadIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
@@ -158,7 +158,7 @@ function ImagePanel(props: ImagePanelProps) {
             if (!event.defaultPrevented) input.current?.click();
           }}
         >
-          <IconUpload />
+          <UploadIcon />
           {copy.upload}
         </Button>
         {(onMake || makeDisabled) && (
@@ -170,7 +170,7 @@ function ImagePanel(props: ImagePanelProps) {
             disabled={inert || makeDisabled}
             onClick={onMake}
           >
-            <IconPhoto />
+            <ImageIcon />
             {copy.make}
           </Button>
         )}

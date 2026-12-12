@@ -5,7 +5,7 @@ import {
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { ModalLayerProvider } from "../modal-layer.js";
@@ -133,7 +133,7 @@ const DialogPopup = React.forwardRef<HTMLDivElement, DialogPopupProps>(
               disabled={closeDisabled}
               aria-label={closeLabel}
             >
-              <IconX aria-hidden />
+              <Cross2Icon aria-hidden />
             </BaseDialog.Close>
           )}
         </BaseDialog.Popup>

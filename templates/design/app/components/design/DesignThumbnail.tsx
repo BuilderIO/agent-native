@@ -1,4 +1,4 @@
-import { IconCode } from "@tabler/icons-react";
+import { CodeIcon } from "@radix-ui/react-icons";
 import { lazy, Suspense, useMemo, type ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
@@ -28,7 +28,7 @@ export function DesignThumbnail(
               props.className,
             )}
           >
-            <IconCode className="h-8 w-8 text-fg-subtle" />
+            <CodeIcon className="h-8 w-8 text-fg-subtle" />
           </div>
         }
       >

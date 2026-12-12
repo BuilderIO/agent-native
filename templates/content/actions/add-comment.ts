@@ -15,7 +15,6 @@ import {
 } from "@agent-native/core/server";
 import { resolveMcpClientHostId } from "@agent-native/core/shared/mcp-connect-content";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -34,6 +33,13 @@ import {
   T3_CODE_SUBMISSION_SOURCE,
 } from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  addDocumentComment,
+  type DocumentCommentReader,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+} from "../server/lib/document-comment-store.js";
+import { firstRow } from "../server/lib/first-row.js";
 import { t3AgentTags } from "../server/lib/t3-agent-tags.js";
 import { displayNameFromEmail } from "../shared/author-name.js";
 import {
@@ -288,19 +294,9 @@ async function replyBlocksField(
   threadId: string,
   fieldId: string | undefined,
 ) {
-  const [root] = await getDb()
-    .select({
-      fieldId: schema.documentComments.fieldId,
-      fieldName: schema.documentComments.fieldName,
-    })
-    .from(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.id, threadId),
-        eq(schema.documentComments.documentId, documentId),
-      ),
-    )
-    .limit(1);
+  const root = firstRow(
+    await readDocumentCommentRows(getDb(), { documentId, ids: [threadId] }),
+  );
   const inherited = {
     fieldId: root?.fieldId ?? null,
     fieldName: root?.fieldName ?? null,
@@ -367,6 +363,7 @@ export async function addCommentWithGuard(
   const db = getDb();
   const email = getRequestUserEmail();
   if (!email) throw new Error("no authenticated user");
+  await prepareDocumentComments(documentId);
   const id =
     args.clientOperationId ??
     (args.idempotencyKey
@@ -441,29 +438,16 @@ export async function addCommentWithGuard(
       : null;
   // A retry of a submission that was saved replays it, even after the
   // Property or tab it targets was deleted or left the Page.
-  const savedSubmission = async () => {
-    if (!args.clientOperationId && !args.idempotencyKey) return undefined;
-    const [saved] = await db
-      .select({
-        propertyId: schema.documentComments.propertyId,
-        propertyName: schema.documentComments.propertyName,
-        propertyValue: schema.documentComments.propertyValue,
-        fieldId: schema.documentComments.fieldId,
-        fieldName: schema.documentComments.fieldName,
-        blockId: schema.documentComments.blockId,
-        blockType: schema.documentComments.blockType,
-      })
-      .from(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.id, id),
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.authorEmail, email),
-        ),
-      )
-      .limit(1);
-    return saved;
+  const readSubmission = async (reader: DocumentCommentReader) => {
+    const saved = firstRow(
+      await readDocumentCommentRows(reader, { documentId, ids: [id] }),
+    );
+    return saved?.authorEmail === email ? saved : undefined;
   };
+  const savedSubmission = async () =>
+    args.clientOperationId || args.idempotencyKey
+      ? readSubmission(db)
+      : undefined;
   const propertyId = args.propertyId;
   const propertyTarget = propertyId
     ? await resolveCommentPropertyTarget(
@@ -544,16 +528,24 @@ export async function addCommentWithGuard(
 
   const values = {
     id,
-    ownerEmail,
     documentId,
     threadId,
     parentId,
     content,
-    quotedText: args.quotedText ?? null,
-    anchorPrefix: args.anchorPrefix ?? quoteAnchor?.prefix ?? null,
-    anchorSuffix: args.anchorSuffix ?? quoteAnchor?.suffix ?? null,
-    anchorStartOffset:
-      args.anchorStartOffset ?? quoteAnchor?.startOffset ?? null,
+    ...(args.quotedText
+      ? {
+          quotedText: args.quotedText,
+          anchorPrefix: args.anchorPrefix ?? quoteAnchor?.prefix ?? null,
+          anchorSuffix: args.anchorSuffix ?? quoteAnchor?.suffix ?? null,
+          anchorStartOffset:
+            args.anchorStartOffset ?? quoteAnchor?.startOffset ?? null,
+        }
+      : {
+          quotedText: null,
+          anchorPrefix: null,
+          anchorSuffix: null,
+          anchorStartOffset: null,
+        }),
     propertyId: propertyTarget?.propertyId ?? null,
     propertyName: propertyTarget?.propertyName ?? null,
     propertyValue: propertyTarget?.propertyValue ?? null,
@@ -581,17 +573,7 @@ export async function addCommentWithGuard(
   let webhookEvents = 0;
   const inserted = await db.transaction(async (tx) => {
     const existingReceipt = async () => {
-      const [existing] = await tx
-        .select()
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, id),
-            eq(schema.documentComments.documentId, documentId),
-            eq(schema.documentComments.authorEmail, email),
-          ),
-        )
-        .limit(1);
+      const existing = await readSubmission(tx);
       if (!existing) return false;
       if (
         Object.entries(values).some(([key, value]) => {
@@ -658,32 +640,21 @@ export async function addCommentWithGuard(
       ctx,
     );
     if (args.threadId && args.parentId) {
-      const [root] = await tx
-        .select()
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.threadId),
-            eq(schema.documentComments.documentId, documentId),
-          ),
-        )
-        .limit(1)
-        .for("update");
+      const root = firstRow(
+        await readDocumentCommentRows(
+          tx,
+          { documentId, ids: [args.threadId] },
+          "wait",
+        ),
+      );
       if (
         (args.clientOperationId || args.idempotencyKey) &&
         (await existingReceipt())
       )
         return false;
-      const [parent] = await tx
-        .select()
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.parentId),
-            eq(schema.documentComments.documentId, documentId),
-          ),
-        )
-        .limit(1);
+      const parent = firstRow(
+        await readDocumentCommentRows(tx, { documentId, ids: [args.parentId] }),
+      );
       if (
         !root ||
         root.threadId !== args.threadId ||
@@ -702,12 +673,7 @@ export async function addCommentWithGuard(
       }
     }
     await beforeInsert?.(tx);
-    const created = await tx
-      .insert(schema.documentComments)
-      .values(values)
-      .onConflictDoNothing({ target: schema.documentComments.id })
-      .returning({ id: schema.documentComments.id });
-    if (!created.length) {
+    if (!(await addDocumentComment(tx, values))) {
       if (await existingReceipt()) return false;
       fail("Comment submission ID conflicts with another submission", {
         statusCode: 409,

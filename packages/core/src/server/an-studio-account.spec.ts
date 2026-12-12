@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
   putSetting: vi.fn(),
   getSetting: vi.fn(),
+  deleteSetting: vi.fn(),
+  session: vi.fn(),
 }));
 
 vi.mock("../db/store-registry.js", () => ({
@@ -32,6 +34,11 @@ vi.mock("../secrets/storage.js", () => ({
 vi.mock("../settings/store.js", () => ({
   getSetting: mocks.getSetting,
   putSetting: mocks.putSetting,
+  deleteSetting: mocks.deleteSetting,
+}));
+vi.mock("./builder-oauth.js", () => ({
+  BUILDER_CONTENT_WRITE_SCOPE: "builder:content:write",
+  getBuilderOAuthSession: mocks.session,
 }));
 vi.mock("./builder-browser.js", () => ({
   BuilderAccountProvisioningError: class extends Error {
@@ -162,6 +169,8 @@ describe("Studio link", () => {
     mocks.readSecret.mockReset().mockResolvedValue(null);
     mocks.putSetting.mockReset();
     mocks.getSetting.mockReset().mockResolvedValue(null);
+    mocks.deleteSetting.mockReset();
+    mocks.session.mockReset().mockResolvedValue(null);
     mocks.provision.mockReset();
   });
 
@@ -183,6 +192,75 @@ describe("Studio link", () => {
       expect.objectContaining({ args: ["org1", "owner@example.com", 500] }),
     );
     expect(mocks.provision).not.toHaveBeenCalled();
+  });
+
+  it("links an existing Builder account from the saved connection", async () => {
+    mocks.provision
+      .mockRejectedValueOnce(
+        new (BuilderAccountProvisioningError as unknown as new (
+          code: string,
+        ) => Error)("account_exists"),
+      )
+      .mockResolvedValueOnce({
+        publicKey: "space-1",
+        userId: "b1",
+        privateKey: "pk",
+      });
+    mocks.session.mockResolvedValue({
+      accessToken: "tok",
+      scopes: ["builder:projects:write", "builder:content:write"],
+      scope: "builder:projects:write",
+    });
+    await expect(getAnStudioKey(owner)).resolves.toEqual({
+      key: { privateKey: "pk", builderUserId: "b1", spaceId: "space-1" },
+      anUserId: "an_owner",
+    });
+    expect(mocks.session).toHaveBeenCalledWith(
+      "owner@example.com",
+      "org1",
+      "builder:projects:write",
+    );
+    expect(mocks.provision).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        studio: expect.objectContaining({ builderAccessToken: "tok" }),
+      }),
+    );
+    expect(mocks.deleteSetting).toHaveBeenCalledWith(
+      "an-studio-link:owner@example.com",
+    );
+  });
+
+  it.each([
+    ["no saved connection", null],
+    [
+      "a saved connection without content write",
+      { accessToken: "tok", scopes: ["builder:projects:write"] },
+    ],
+  ])("keeps the connect card when there is %s", async (_case, session) => {
+    mocks.provision.mockRejectedValue(
+      new (BuilderAccountProvisioningError as unknown as new (
+        code: string,
+      ) => Error)("account_exists"),
+    );
+    mocks.session.mockResolvedValue(session);
+    await expect(getAnStudioKey(owner)).rejects.toMatchObject({
+      code: "account_exists",
+    });
+    expect(mocks.provision).toHaveBeenCalledTimes(1);
+    expect(mocks.deleteSetting).not.toHaveBeenCalled();
+  });
+
+  it("keeps the connect card when the saved connection cannot be read", async () => {
+    mocks.provision.mockRejectedValue(
+      new (BuilderAccountProvisioningError as unknown as new (
+        code: string,
+      ) => Error)("account_exists"),
+    );
+    mocks.session.mockRejectedValue(new Error("builder sign-in unavailable"));
+    await expect(getAnStudioKey(owner)).rejects.toMatchObject({
+      code: "account_exists",
+    });
+    expect(mocks.deleteSetting).not.toHaveBeenCalled();
   });
 
   it("marks an existing Builder account so the next connect links it", async () => {

@@ -339,6 +339,7 @@ async function fetchClientStatus<T>(
     (options?.fetch ?? fetch)(url, {
       cache: "no-store",
       credentials: options?.credentials ?? "same-origin",
+      ...(sessionRead ? {} : { priority: "low" as const }),
       ...(options?.headers ? { headers: options.headers } : {}),
       ...(controller ? { signal: controller.signal } : {}),
     })

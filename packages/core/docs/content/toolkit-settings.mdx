@@ -219,6 +219,12 @@ An app's own rows follow the same rule: every control on `generalGroups`,
 
 Owners and admins run on the organization's provider keys and Builder.io connection first, with their own as the fallback; members run on their own first. When saving a key, owners and admins save it for the organization by default and can pick **Personal**; members save personally.
 
+### Connecting Builder.io from your own screen {#builder-connect-flow}
+
+`useBuilderStatus` and `useBuilderConnectFlow` from `@agent-native/toolkit/app/settings` let an app put a Builder.io connect button on its own screen. `useBuilderStatus` reads whether a connection is configured; `useBuilderConnectFlow` returns `start()`, which opens the connect pop-up.
+
+Call `start()` without a `scope` unless you need one exact connection. The server then picks by role, following the table above: owners and admins connect for the organization, members connect personally. Passing `scope: "personal"` as an owner or admin is refused. In an app where every user owns a one-person organization, every user is an owner, so omit `scope` and each user's connection becomes their organization's connection.
+
 ## UX standard {#ux-standard}
 
 - Keep durable settings in Settings. The agent sidebar links into a page

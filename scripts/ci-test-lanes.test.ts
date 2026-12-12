@@ -13,6 +13,7 @@ import {
   catalogContractCoreSpecs,
   cliEntryCoreSpecs,
   isShardableTestScript,
+  laneNeedsBrowser,
   packTests,
   partitionTargetedWeighted,
   partitionWeighted,
@@ -792,4 +793,16 @@ test("a zero or missing wall ratio falls back to the median of the others", () =
     [`${WALL_RATIO_PREFIX}three`, 0.8],
   ]);
   assert.equal(weighTests("pkg", ["a.test.ts"], timings)[0]?.weight, 6);
+});
+
+test("browser flag follows real browser launches, not type-only imports", () => {
+  const dirs = new Map([["@agent-native/core", "packages/core"]]);
+  const lane = (coreFiles: string[]) => ({
+    lane: "lane-x",
+    packages: [],
+    packageShards: [],
+    coreFiles,
+  });
+  assert.equal(laneNeedsBrowser(lane(["src/cli/recap.spec.ts"]), dirs), true);
+  assert.equal(laneNeedsBrowser(lane(["src/cli/add.spec.ts"]), dirs), false);
 });

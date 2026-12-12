@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 
-import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import enUS from "../i18n/en-US";
 
 const useActionQuery = vi.hoisted(() => vi.fn());
 const useLoaderData = vi.hoisted(() => vi.fn());
@@ -27,12 +29,23 @@ vi.mock("../components/community-apps", () => ({
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal()),
   useLocale: () => ({ locale: "en-US" }),
-  useT: () => (key: string) => key,
+  useT: () => (key: string) => {
+    if (!key.startsWith("templatesPage.launchApps.")) return key;
+    const slug = key.split(
+      ".",
+    )[2] as keyof typeof enUS.templatesPage.launchApps;
+    return enUS.templatesPage.launchApps[slug][
+      key.endsWith(".name") ? "name" : "description"
+    ];
+  },
 }));
 vi.mock("react-router", () => ({
-  Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+  Link: ({ children, to }: { children: React.ReactNode; to: string }) => (
+    <a href={to}>{children}</a>
+  ),
   useLoaderData,
-  useSearchParams: () => [new URLSearchParams()],
+  useMatch: (path: string) => path === window.location.pathname,
+  useSearchParams: () => [new URLSearchParams(window.location.search)],
 }));
 vi.mock("../components/BuilderWaitlistPopover", () => ({
   BuildOnlinePopover: ({ trigger }: { trigger: React.ReactNode }) => trigger,
@@ -45,16 +58,6 @@ vi.mock("../components/CommunityAppCard", () => ({
 vi.mock("../components/CommunityAppSubmissionDialog", () => ({
   CommunityAppSubmissionDialog: () => null,
 }));
-vi.mock("../components/TemplateCard", () => ({
-  featuredTemplates: [],
-  templates: [
-    { slug: "dispatch", name: "Dispatch" },
-    { slug: "chat", name: "Chat" },
-  ],
-  TemplateCard: ({ template }: { template: { name: string } }) => (
-    <span>{template.name}</span>
-  ),
-}));
 vi.mock("../components/website-redesign/ds/button", () => ({
   Button: ({ children, href }: { children: React.ReactNode; href?: string }) =>
     href ? <a href={href}>{children}</a> : <button>{children}</button>,
@@ -64,13 +67,18 @@ vi.mock("../components/website-redesign/page-grid", () => ({
     <div>{children}</div>
   ),
   PageSection: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
+    <main>{children}</main>
   ),
 }));
 
 import TemplatesPage, { loader, meta } from "./templates._index";
 
 describe("templates index", () => {
+  afterEach(() => {
+    cleanup();
+    window.history.replaceState({}, "", "/");
+  });
+
   beforeEach(() => {
     communityAppsVisible.value = false;
     useLoaderData.mockReturnValue({ apps: seedApps });
@@ -129,10 +137,11 @@ describe("templates index", () => {
     render(<TemplatesPage />);
 
     expect(screen.queryByText("templatesPage.downloadDesktopApp")).toBeNull();
-    expect(screen.queryByText("templatesPage.viewLegacyApps")).toBeNull();
+    expect(screen.queryByText("templatesPage.legacyApps")).toBeNull();
+    expect(screen.getByRole("heading", { name: /^Slides/ })).toBeTruthy();
   });
 
-  it("links the desktop button and legacy apps by their own names", () => {
+  it("shows only the launch apps and links to the legacy view", () => {
     window.history.replaceState({}, "", "/apps?appsCutover=1");
     render(<TemplatesPage />);
 
@@ -141,11 +150,33 @@ describe("templates index", () => {
         .getByRole("link", { name: "templatesPage.downloadDesktopApp" })
         .getAttribute("href"),
     ).toBe("/download/");
-    expect(screen.getByText("Dispatch").getAttribute("href")).toBe(
-      "https://dispatch.agent-native.com",
-    );
-    expect(screen.queryByText("Chat")).toBeNull();
-    window.history.replaceState({}, "", "/");
+    expect(
+      within(screen.getByRole("main"))
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.firstChild?.textContent),
+    ).toEqual(["Mail", "Calendar", "Docs", "Team Chat", "Design", "Clips"]);
+    const legacyLink = screen.getByRole("link", {
+      name: "templatesPage.legacyApps",
+    });
+    expect(legacyLink.getAttribute("href")).toBe("/apps/legacy/?appsCutover=1");
+    const lastApp = screen.getByRole("heading", { name: "Clips" });
+    expect(
+      lastApp.compareDocumentPosition(legacyLink) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("shows the previous app collection in the legacy view", () => {
+    window.history.replaceState({}, "", "/apps/legacy/?appsCutover=1");
+    render(<TemplatesPage />);
+
+    expect(screen.getByRole("heading", { name: /^Slides/ })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Chat" })).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "homepage.footer.apps" })
+        .getAttribute("href"),
+    ).toBe("/apps/?appsCutover=1");
   });
 
   it("gives the apps index its own title and description", () => {

@@ -18,12 +18,13 @@ describe("DesignEditor command tool activation", () => {
   });
 });
 
+// oracle-change: the Hand tool is the Pan tool and its shortcut is Space
 describe("DesignEditor move-group toolbar presentation", () => {
   it("projects Hand and Scale with their keyboard shortcut labels", () => {
     expect(getMoveGroupToolPresentation("hand")).toEqual({
       tool: "hand",
       labelKey: "designEditor.tools.hand",
-      shortcut: "H",
+      shortcut: "Space",
     });
     expect(getMoveGroupToolPresentation("scale")).toEqual({
       tool: "scale",

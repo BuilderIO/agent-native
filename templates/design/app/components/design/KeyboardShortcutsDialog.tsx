@@ -25,7 +25,7 @@ import {
   NavigationMenuList,
 } from "@agent-native/toolkit/ui/base-ui/navigation-menu";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconSearch } from "@tabler/icons-react";
+import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import {
   Fragment,
   type RefObject,
@@ -227,7 +227,7 @@ function KeyboardShortcutsBody({
           spellCheck={false}
         >
           <InputSlot>
-            <IconSearch aria-hidden="true" />
+            <MagnifyingGlassIcon aria-hidden="true" />
           </InputSlot>
         </Input>
         <NavigationMenu

@@ -1,4 +1,4 @@
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ export function TreeGridLead({
 
 export function TreeGridChevron({ expanded }: { expanded: boolean }) {
   return (
-    <IconChevronDown
+    <ChevronDownIcon
       aria-hidden="true"
       className={cn("text-fg-muted", !expanded && "-rotate-90 rtl:rotate-90")}
     />

@@ -14,6 +14,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/item";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { MinusIcon } from "@radix-ui/react-icons";
 import { resolveCodeLayerTarget } from "@shared/code-layer";
 import {
   listShaderMounts,
@@ -21,7 +22,7 @@ import {
   removeShaderFill,
   removeShaderFromNode,
 } from "@shared/shader-fills";
-import { IconMinus, IconWaveSine } from "@tabler/icons-react";
+import { IconWaveSine } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 
 import { SectionIconButton } from "../edit-panel/inspector-controls";
@@ -230,7 +231,7 @@ export function SavedGlslEffectRow({
             })
           }
         >
-          <IconMinus />
+          <MinusIcon />
         </SectionIconButton>
       </div>
     </InspectorGrid>

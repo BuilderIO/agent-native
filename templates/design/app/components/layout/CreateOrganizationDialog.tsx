@@ -3,6 +3,7 @@ import { useCreateOrg } from "@agent-native/core/client/org";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -15,7 +16,7 @@ import {
   FieldLabel,
 } from "@agent-native/toolkit/ui/base-ui/field";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
-import { IconPlus } from "@tabler/icons-react";
+import { PlusIcon } from "@radix-ui/react-icons";
 import { useState, type FormEvent } from "react";
 
 export function CreateOrganizationDialog({
@@ -53,49 +54,44 @@ export function CreateOrganizationDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogPopup>
-        <form onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>
-              {t("agentChat.accountMenu.createOrganization")}
-            </DialogTitle>
-            <DialogDescription>
-              {t("org.createOrgVaultNotice")}
-            </DialogDescription>
-          </DialogHeader>
-          <Field invalid={Boolean(error)} className="mt-4">
-            <FieldLabel>
-              {t("agentChat.accountMenu.organizationName")}
-            </FieldLabel>
-            <Input
-              autoFocus
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder={t("org.organizationPlaceholder")}
-              disabled={createOrg.isPending}
-              autoComplete="off"
-            />
-            {error ? <FieldError match>{error}</FieldError> : null}
-          </Field>
-          <DialogFooter className="mt-4">
-            <Button
-              type="button"
-              variant="ghost"
-              color="gray"
-              disabled={createOrg.isPending}
-              onClick={() => handleOpenChange(false)}
-            >
-              {t("agentChat.common.cancel")}
-            </Button>
-            <Button
-              type="submit"
-              loading={createOrg.isPending}
-              disabled={!trimmed}
-            >
-              {t("agentChat.accountMenu.create")}
-            </Button>
-          </DialogFooter>
-        </form>
+      <DialogPopup
+        render={<form onSubmit={handleSubmit} />}
+        closeDisabled={createOrg.isPending}
+        closeLabel={t("designEditor.close")}
+      >
+        <DialogHeader>
+          <DialogTitle>
+            {t("agentChat.accountMenu.createOrganization")}
+          </DialogTitle>
+          <DialogDescription>{t("org.createOrgVaultNotice")}</DialogDescription>
+        </DialogHeader>
+        <Field invalid={Boolean(error)}>
+          <FieldLabel>{t("agentChat.accountMenu.organizationName")}</FieldLabel>
+          <Input
+            autoFocus
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder={t("org.organizationPlaceholder")}
+            disabled={createOrg.isPending}
+            autoComplete="off"
+          />
+          {error ? <FieldError match>{error}</FieldError> : null}
+        </Field>
+        <DialogFooter>
+          <DialogClose
+            disabled={createOrg.isPending}
+            render={<Button type="button" variant="ghost" color="gray" />}
+          >
+            {t("agentChat.common.cancel")}
+          </DialogClose>
+          <Button
+            type="submit"
+            loading={createOrg.isPending}
+            disabled={!trimmed}
+          >
+            {t("agentChat.accountMenu.create")}
+          </Button>
+        </DialogFooter>
       </DialogPopup>
     </Dialog>
   );
@@ -107,7 +103,7 @@ export function CreateOrganizationButton() {
   return (
     <>
       <Button variant="outline" color="gray" onClick={() => setOpen(true)}>
-        <IconPlus aria-hidden="true" />
+        <PlusIcon aria-hidden="true" />
         {t("agentChat.accountMenu.createOrganization")}
       </Button>
       <CreateOrganizationDialog open={open} onOpenChange={setOpen} />

@@ -20,7 +20,7 @@ import {
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconCheck, IconChevronDown, IconLink } from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon, Link2Icon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export interface ShareSendToItem {
@@ -89,9 +89,9 @@ export function CopyLinkButton({
       onClick={() => void copy()}
     >
       {copied ? (
-        <IconCheck aria-hidden="true" />
+        <CheckIcon aria-hidden="true" />
       ) : (
-        <IconLink aria-hidden="true" />
+        <Link2Icon aria-hidden="true" />
       )}
       {copied ? t("agentChat.share.copied") : t("agentChat.share.copyLink")}
     </Button>
@@ -263,7 +263,7 @@ export function ShareSendToMenu({
     >
       <MenuTrigger render={<Button variant="ghost" color="gray" size="lg" />}>
         {t("agentChat.share.sendTo")}
-        <IconChevronDown aria-hidden="true" />
+        <ChevronDownIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuPopup align="end">
         {agentDestinations.map(({ destination, label }) => (

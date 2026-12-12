@@ -80,6 +80,7 @@ const frFR = {
   header: {
     docs: "Documents",
     templates: "Apps",
+    download: "Télécharger",
     skills: "Compétences",
     searchAria: "Rechercher dans la documentation",
     searchPlaceholder: "Rechercher...",
@@ -620,13 +621,40 @@ const frFR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Messagerie",
+        description: "Lisez, classez et traitez vos e-mails.",
+      },
+      calendar: {
+        name: "Agenda",
+        description: "Planifiez votre semaine et vos réunions.",
+      },
+      content: {
+        name: "Documents",
+        description: "Rédigez et organisez des documents partagés.",
+      },
+      "team-chat": {
+        name: "Chat d’équipe",
+        description:
+          "Échangez en équipe dans des canaux et des fils de discussion.",
+      },
+      design: {
+        name: "Design",
+        description: "Transformez une idée en prototype interactif.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Enregistrez votre écran et partagez la démonstration.",
+      },
+    },
     title: "Applications open source natives pour agents que vous possédez",
     eyebrow:
       "Partez d'une app fonctionnelle et laissez l'agent la faire évoluer.",
     body: "Vous pouvez tout personnaliser.",
     firstPartyTitle: "Créées par Agent-Native",
     downloadDesktopApp: "Télécharger l’application de bureau",
-    viewLegacyApps: "Voir les anciennes apps",
+    legacyApps: "Anciennes apps",
     community:
       "Vous préférez une app vide ? Commencez de zéro avec le guide du framework.",
     createYourOwn: "Commencer de zéro",

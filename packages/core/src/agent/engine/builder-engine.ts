@@ -384,11 +384,7 @@ class BuilderEngine implements AgentEngine {
           ? `Bearer ${creds.privateKey}`
           : null;
     const spaceId = studio ? studio.key.spaceId : creds.publicKey;
-    const builderUserId = studio
-      ? studio.key.builderUserId
-      : oauthAccess
-        ? undefined
-        : creds.userId;
+    const builderUserId = studio || oauthAccess ? undefined : creds.userId;
     const creditsLane =
       oauthAccess || studio ? false : isBuilderCreditsLane(creds);
     if (!authHeader || (!oauthAccess && !spaceId)) {

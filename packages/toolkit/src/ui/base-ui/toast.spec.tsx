@@ -134,7 +134,8 @@ describe("Toast part", () => {
     await waitFor(() => expect(screen.queryByText("Second")).toBeNull());
   });
 
-  it("shows a Spinner while loading, then the promise's success color", async () => {
+  // oracle-change: a resolved promise settles into the neutral toast; success green is opt-in with color: "success"
+  it("shows a Spinner while loading, then a neutral toast when the promise resolves", async () => {
     mount();
     let resolve: (value: string) => void = () => {};
     const promise = new Promise<string>((done) => {
@@ -157,8 +158,18 @@ describe("Toast part", () => {
     });
     const done = await waitFor(() => toastElement("Saved draft"));
     expect(done.dataset.type).toBe("success");
-    expect(done.dataset.color).toBe("success");
+    expect(done.dataset.color).toBe("gray");
     expect(done.querySelector(".spinner")).toBeNull();
+  });
+
+  it("keeps a success-typed toast neutral and only draws green when asked", () => {
+    mount();
+    act(() => {
+      toast.add({ title: "Resolved", type: "success" });
+      toast.add({ title: "Uploaded", color: "success" });
+    });
+    expect(toastElement("Resolved").dataset.color).toBe("gray");
+    expect(toastElement("Uploaded").dataset.color).toBe("success");
   });
 
   it("shows a rejected promise as a danger toast", async () => {

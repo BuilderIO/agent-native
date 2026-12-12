@@ -171,6 +171,7 @@ import {
 } from "../mcp/action-eligibility.js";
 import {
   assertCoreActionLoadersAreValid,
+  catalogTemplateScope,
   loadActionsStrictly,
   repoRoot,
   templateIdsWithAgentChat,
@@ -578,8 +579,6 @@ async function bootPlugin(appId: string, projectRoot: string) {
   return { ownMcpMount };
 }
 
-const allTemplateIds = templateIdsWithAgentChat();
-
 // Two uses, one file.
 //
 // Ordinary CI runs the default: Analytics, on the production and dev surfaces,
@@ -605,10 +604,12 @@ function selectedTemplateIds(): string[] {
       `INVENTORY_TEMPLATES must be a comma-separated list of template ids, got "${raw}".`,
     );
   }
-  const unknown = names.filter((name) => !allTemplateIds.includes(name));
+  const inScope = names.filter(catalogTemplateScope.includes);
+  const available = templateIdsWithAgentChat(inScope);
+  const unknown = inScope.filter((name) => !available.includes(name));
   if (unknown.length > 0) {
     throw new Error(
-      `INVENTORY_TEMPLATES names no agent-chat template: ${unknown.join(", ")}. Known: ${allTemplateIds.join(", ")}.`,
+      `INVENTORY_TEMPLATES names no agent-chat template: ${unknown.join(", ")}. Known: ${templateIdsWithAgentChat().join(", ")}.`,
     );
   }
   return [...new Set(names)];
@@ -669,14 +670,22 @@ afterEach(async () => {
 describe("delegated registry inventory, real template plugins", () => {
   it("loads every framework loader before inventorying", async () => {
     await assertCoreActionLoadersAreValid();
-    expect(allTemplateIds.length).toBeGreaterThan(10);
     expect(templateIds.length).toBeGreaterThan(0);
   }, 120_000);
 
+  it("finds the full agent-chat template inventory", ({ skip }) => {
+    skip(
+      catalogTemplateScope.isScoped,
+      "The full agent-chat count requires an unscoped run",
+    );
+    expect(templateIdsWithAgentChat().length).toBeGreaterThan(10);
+  });
+
   describe.each(templateIds)("%s", (appId) => {
-    it.each(SURFACES)(
+    it.for(SURFACES)(
       "captures current pre-filter and delegated registries on $name",
-      async (surface) => {
+      async (surface, { skip }) => {
+        catalogTemplateScope.skipExcluded(appId, skip);
         const projectRoot = path.join(repoRoot, "templates", appId);
         generateActionRegistryForProject(projectRoot);
         const registry = await import(

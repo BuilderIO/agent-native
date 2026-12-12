@@ -1,30 +1,34 @@
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Menu,
+  MenuItem,
   MenuPopup,
   MenuRadioGroup,
   MenuRadioItem,
+  MenuSeparator,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 
 import type { EditorCore } from "../domains/use-editor-core";
-import type { EditorLayerModels } from "../domains/use-editor-layer-models";
-import type { EditorModes } from "../domains/use-editor-modes";
+import type { EditorGenerationAndAccess } from "../domains/use-editor-generation-and-access";
 
 export function renderMinimalPageSwitcher({
   editorCore,
-  editorModes,
-  editorLayerModels,
+  editorGenerationAndAccess,
 }: {
   editorCore: EditorCore;
-  editorModes: EditorModes;
-  editorLayerModels: EditorLayerModels;
+  editorGenerationAndAccess: EditorGenerationAndAccess;
 }) {
-  const { t, activeFileId } = editorCore;
-  const { handleSidebarScreenSelect } = editorModes;
-  const { layerPanelFiles } = editorLayerModels;
-  const activePage = layerPanelFiles.find((file) => file.id === activeFileId);
+  const { t } = editorCore;
+  const {
+    layersPanelPages,
+    currentPageId,
+    selectPage,
+    handleAddPage,
+    canEditDesign,
+  } = editorGenerationAndAccess;
+  const activePage = layersPanelPages.find((page) => page.id === currentPageId);
   if (!activePage) return null;
   return (
     <Menu>
@@ -42,19 +46,27 @@ export function renderMinimalPageSwitcher({
         }
       >
         <span className="truncate">{activePage.name}</span>
-        <IconChevronDown />
+        <ChevronDownIcon />
       </MenuTrigger>
       <MenuPopup size="sm" align="start">
         <MenuRadioGroup
           value={activePage.id}
-          onValueChange={(pageId) => handleSidebarScreenSelect(pageId)}
+          onValueChange={(pageId) => selectPage(pageId)}
         >
-          {layerPanelFiles.map((page) => (
-            <MenuRadioItem key={page.id} value={page.id}>
+          {layersPanelPages.map((page) => (
+            <MenuRadioItem key={page.id} value={page.id} indicator="check">
               <span className="truncate">{page.name}</span>
             </MenuRadioItem>
           ))}
         </MenuRadioGroup>
+        {canEditDesign ? (
+          <>
+            <MenuSeparator />
+            <MenuItem onClick={() => void handleAddPage()}>
+              {t("designEditor.columnHead.newPage")}
+            </MenuItem>
+          </>
+        ) : null}
       </MenuPopup>
     </Menu>
   );

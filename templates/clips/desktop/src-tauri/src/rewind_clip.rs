@@ -322,6 +322,7 @@ pub(crate) fn rewind_clip_prepare(
                 None,
                 true,
                 crate::config::feature_config(&app).voice_cleanup_enabled && include_mic,
+                false,
             ) {
                 shared_sink.cancel();
                 return Err(error);
@@ -1469,6 +1470,7 @@ fn materialize(
                 None,
                 None,
                 true,
+                false,
                 false,
             )?;
         }

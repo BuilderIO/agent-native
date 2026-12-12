@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
   LOAD_TIMEOUT_MS,
+  catalogTemplateScope,
   listAdvertised,
   loadAppCatalogs,
   type AppCatalog,
@@ -38,40 +39,39 @@ const INLINE_ACTIONS: Record<string, string[]> = {
 
 let apps: AppCatalog[];
 beforeAll(async () => {
-  apps = await loadAppCatalogs(Object.keys(INLINE_ACTIONS));
+  const expected = Object.keys(INLINE_ACTIONS)
+    .filter(catalogTemplateScope.includes)
+    .sort();
+  apps = await loadAppCatalogs(expected);
+  expect(apps.map((app) => app.appId)).toEqual(expected);
 }, LOAD_TIMEOUT_MS);
 
 describe("explicit connector inline apps", () => {
-  it(
-    "advertises each inline tool on the default production catalog with its UI resource",
-    async () => {
+  // oracle-change(packages/core/src/mcp/__snapshots__/hidden-inline-apps.spec.ts.snap): Keep the same tool metadata assertions in one snapshot per app so scoped runs can compare them.
+  it.for(Object.entries(INLINE_ACTIONS))(
+    "advertises %s's inline tools on the default production catalog with their UI resources",
+    async ([appId, names], { skip }) => {
+      catalogTemplateScope.skipExcluded(appId, skip);
+      const config = apps.find((candidate) => candidate.appId === appId)
+        ?.surfaces[0]?.config;
+      if (!config) throw new Error(`${appId} catalog is missing`);
       vi.stubEnv("AGENT_MODE", "production");
       vi.stubEnv("AGENT_PROD_CODE_EXECUTION", "off");
       try {
-        const catalogs: Record<string, unknown> = {};
-        expect(apps.map((app) => app.appId).sort()).toEqual(
-          Object.keys(INLINE_ACTIONS).sort(),
-        );
-        for (const app of apps) {
-          const config = app.surfaces[0]!.config;
-          const { tools } = await listAdvertised(config, {
-            fullCatalog: false,
-            fullSurface: false,
-            inlineMcpApps: true,
+        const { tools } = await listAdvertised(config, {
+          fullCatalog: false,
+          fullSurface: false,
+          inlineMcpApps: true,
+        });
+        const inlineTools = names.map((name) => {
+          const tool = tools.find((candidate) => candidate.name === name);
+          expect(tool, `${appId}/${name}`).toBeDefined();
+          expect(tool?._meta?.ui, `${appId}/${name}`).toMatchObject({
+            resourceUri: expect.stringMatching(/^ui:\/\//),
           });
-          // oracle-change: every inline card now carries its UI resource, so the
-          // branch asserting none for cards without a widget target is gone.
-          // Outside a directory listing such a card opens the full app.
-          catalogs[app.appId] = INLINE_ACTIONS[app.appId]!.map((name) => {
-            const tool = tools.find((candidate) => candidate.name === name);
-            expect(tool, `${app.appId}/${name}`).toBeDefined();
-            expect(tool?._meta?.ui, `${app.appId}/${name}`).toMatchObject({
-              resourceUri: expect.stringMatching(/^ui:\/\//),
-            });
-            return tool;
-          });
-        }
-        expect(catalogs).toMatchSnapshot();
+          return tool;
+        });
+        expect(inlineTools).toMatchSnapshot();
       } finally {
         vi.unstubAllEnvs();
       }
@@ -79,12 +79,13 @@ describe("explicit connector inline apps", () => {
     LOAD_TIMEOUT_MS,
   );
 
-  it.each([
+  it.for([
     ["content", "share-local-file-document", { id: "local-file-test" }],
     ["design", "export-coding-handoff", { id: "design-test" }],
   ] as const)(
     "sends %s/%s to the review page without host approval before running it",
-    async (appId, name, args) => {
+    async ([appId, name, args], { skip }) => {
+      catalogTemplateScope.skipExcluded(appId, skip);
       const app = apps.find((candidate) => candidate.appId === appId)!;
       const config = app.surfaces[0]!.config;
       const entry = config.actions[name]!;
@@ -126,7 +127,10 @@ describe("explicit connector inline apps", () => {
     LOAD_TIMEOUT_MS,
   );
 
-  it("gives Mail's card a valid profile and no directory listing", () => {
+  it("gives Mail's card a valid profile and no directory listing", ({
+    skip,
+  }) => {
+    catalogTemplateScope.skipExcluded("mail", skip);
     const config = apps.find((app) => app.appId === "mail")!.surfaces[0]!
       .config;
     expect(config.directoryProfile?.directoryRoute).toBe(false);
@@ -135,14 +139,18 @@ describe("explicit connector inline apps", () => {
     ).not.toThrow();
   });
 
-  it("keeps Content form submission delegated", () => {
+  it("keeps Content form submission delegated", ({ skip }) => {
+    catalogTemplateScope.skipExcluded("content", skip);
     const app = apps.find((candidate) => candidate.appId === "content")!;
     expect(
       app.surfaces[0]!.catalogs.default.map((tool) => tool.name),
     ).not.toContain("submit-content-database-form");
   });
 
-  it("keeps Design's external export instructions within its advertised tools", () => {
+  it("keeps Design's external export instructions within its advertised tools", ({
+    skip,
+  }) => {
+    catalogTemplateScope.skipExcluded("design", skip);
     const app = apps.find((candidate) => candidate.appId === "design")!;
     const names = app.surfaces[0]!.catalogs.default.map((tool) => tool.name);
     const instructions = app.instructions;

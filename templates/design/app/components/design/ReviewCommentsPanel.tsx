@@ -39,13 +39,14 @@ import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { ThreadRowList } from "@agent-native/toolkit/ui/base-ui/thread-row";
 import {
-  IconAdjustmentsHorizontal,
-  IconDots,
-  IconSearch,
-} from "@tabler/icons-react";
+  DotsHorizontalIcon,
+  MagnifyingGlassIcon,
+  MixerHorizontalIcon,
+} from "@radix-ui/react-icons";
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
 
 import { useShortcutLabel } from "@/hooks/use-shortcut-label";
+import { useViewSettings } from "@/hooks/use-view-settings";
 import { cn } from "@/lib/utils";
 
 import { reviewNodeReference } from "../../../shared/review-node-reference";
@@ -98,7 +99,10 @@ export function ReviewCommentsPanel({
   const t = useT();
   const hideShortcut = useShortcutLabel("shift+c");
   const [search, setSearch] = useState("");
-  const [showResolved, setShowResolved] = useState(false);
+  const viewSettings = useViewSettings({ enabled: Boolean(currentUserEmail) });
+  const showResolved = viewSettings.settings.showResolvedComments;
+  const setShowResolved = (next: boolean) =>
+    viewSettings.update({ showResolvedComments: next });
   const [onlyMine, setOnlyMine] = useState(false);
   const [onlyCurrentPage, setOnlyCurrentPage] = useState(false);
   const [onlySelectedLayer, setOnlySelectedLayer] = useState(false);
@@ -295,7 +299,7 @@ export function ReviewCommentsPanel({
           className="min-w-0 flex-1"
         >
           <InputSlot>
-            <IconSearch aria-hidden />
+            <MagnifyingGlassIcon aria-hidden />
           </InputSlot>
         </Input>
         <Menu>
@@ -311,7 +315,7 @@ export function ReviewCommentsPanel({
               />
             }
           >
-            <IconAdjustmentsHorizontal />
+            <MixerHorizontalIcon />
           </MenuTrigger>
           <MenuPopup size="sm" align="end" style={SORT_MENU_STYLE}>
             <MenuRadioGroup
@@ -368,7 +372,7 @@ export function ReviewCommentsPanel({
               />
             }
           >
-            <IconDots />
+            <DotsHorizontalIcon />
           </MenuTrigger>
           <MenuPopup size="sm" align="end" style={MORE_MENU_STYLE}>
             {onHide ? (

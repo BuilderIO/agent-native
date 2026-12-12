@@ -9,8 +9,8 @@ import {
   useAgentSettingsTabs,
   type SettingsTabItem,
 } from "@agent-native/toolkit/app/settings";
+import { ActivityLogIcon } from "@radix-ui/react-icons";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
-import { IconActivity } from "@tabler/icons-react";
 import { useMemo } from "react";
 
 import { CreateOrganizationButton } from "@/components/layout/CreateOrganizationDialog";
@@ -49,7 +49,7 @@ export default function SettingsRoute() {
         {
           id: "observability",
           label: t("routeTitles.agentObservability"),
-          icon: IconActivity,
+          icon: ActivityLogIcon,
           group: "agent",
           keywords: OBSERVABILITY_KEYWORDS,
           content: (

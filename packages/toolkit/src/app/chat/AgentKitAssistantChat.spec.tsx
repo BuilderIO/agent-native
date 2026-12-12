@@ -142,6 +142,7 @@ const chatMocks = vi.hoisted(() => ({
   guidedQuestions: [] as any[],
   runtimeOptions: null as any,
   inBuilder: false,
+  hostChat: null as "desktop" | null,
   useRealRoot: false,
   renderRealToolCalls: false,
   realComposerController: null as AgentKitClient | null,
@@ -748,6 +749,14 @@ vi.mock("@agent-native/core/client/host", async (importOriginal) => {
   return { ...actual, isInBuilderFrame: () => chatMocks.inBuilder };
 });
 
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/client/host-chat")
+    >();
+  return { ...actual, useHostChat: () => chatMocks.hostChat };
+});
+
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
   const actual =
     await importOriginal<
@@ -1263,6 +1272,7 @@ beforeEach(() => {
   chatMocks.runtimeOptions = null;
   chatMocks.transportOptions = null;
   chatMocks.inBuilder = false;
+  chatMocks.hostChat = null;
   chatMocks.useRealRoot = false;
   chatMocks.renderRealToolCalls = false;
   chatMocks.realComposerController = null;
@@ -1780,6 +1790,78 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.rootProps.slots.widget).toBe(AgentKitActionWidget);
   });
 
+  it("shows the action question without an expandable tool row while approval is pending", async () => {
+    const input = { event: { attendees: [{ email: "alex@example.com" }] } };
+    const tool: AgentToolCall = {
+      id: "calendar-tool",
+      name: "update-calendar-event",
+      input,
+      status: "completed",
+      runId: "run-1",
+      messageId: "assistant-1",
+      metadata: { chatUI: { renderer: "calendar.event" } },
+    };
+    const request = {
+      id: "approval-1",
+      title: "Update this calendar event?",
+      kind: "approval",
+      metadata: {
+        toolCallId: tool.id,
+        toolName: tool.name,
+        actionQuestion: true,
+        input,
+      },
+    };
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.renderRealToolCalls = true;
+    chatMocks.thread.messages = [
+      {
+        id: "assistant-1",
+        role: "assistant",
+        status: "complete",
+        parts: [{ type: "text", text: "Waiting for approval." }],
+      },
+    ];
+    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.runs = {
+      "run-1": { id: "run-1", status: "awaiting_approval", lastSequence: 2 },
+    };
+    chatMocks.thread.approvals = { [request.id]: request };
+    chatMocks.thread.approvalRunIds = { [request.id]: "run-1" };
+    chatMocks.thread.events = [
+      {
+        id: "calendar-tool-updated",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 1,
+        occurredAt: "2026-09-28T00:00:00.000Z",
+        type: "tool.updated",
+        toolCall: tool,
+      },
+      {
+        id: "calendar-approval-requested",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 2,
+        occurredAt: "2026-09-28T00:00:01.000Z",
+        type: "approval.requested",
+        request,
+      },
+    ];
+    await useRealComposer();
+    await mount(baseProps({ isNewThread: false }));
+
+    expect(chatMocks.approvalCardProps.question).toBe(
+      "Update this calendar event?",
+    );
+    expect(
+      container.querySelector("[data-agent-tool-call-id=calendar-tool]"),
+    ).toBeNull();
+    expect(container.querySelector("pre, code")).toBeNull();
+    expect(container.textContent).not.toContain("alex@example.com");
+  });
+
   it("shows failed tools through the shared fallback without an app renderer", async () => {
     const at = "2026-09-28T00:00:00.000Z";
     const failedTool: AgentToolCall = {
@@ -2101,13 +2183,12 @@ describe("AgentKitAssistantChat host behavior", () => {
       }),
     );
 
-    expect(chatMocks.readinessOptions).toMatchObject({
-      source: {
-        statusUrl:
-          "https://clips.example.test/_agent-native/agent-engine/status",
-        credentials: "include",
-      },
-    });
+    const source = {
+      statusUrl: "https://clips.example.test/_agent-native/agent-engine/status",
+      credentials: "include",
+    };
+    expect(chatMocks.readinessOptions).toMatchObject({ source });
+    expect(chatMocks.composerProps.agentEngineSource).toEqual(source);
   });
 
   it("asks for a title on the engine and model the first prompt was sent with", async () => {
@@ -5182,6 +5263,38 @@ describe("AgentKitAssistantChat host behavior", () => {
     );
 
     expect(onRetryModelList).not.toHaveBeenCalled();
+  });
+
+  it("leaves a failed readiness check to the composer's own notice", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toBeNull();
+  });
+
+  it("shows a failed readiness check itself when a host runs the composer", async () => {
+    const dispatch = vi.spyOn(window, "dispatchEvent");
+    chatMocks.hostChat = "desktop";
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toMatchObject({
+      modelListUnavailable: false,
+      providerStatus: "unavailable",
+    });
+    act(() => (chatMocks.providerGateProps?.onRetry as () => void)());
+    expect(dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "agent-engine:configured-changed" }),
+    );
+    dispatch.mockRestore();
   });
 
   it("offers a model catalog retry when AI is configured", async () => {

@@ -43,6 +43,11 @@ export interface UseChatModelsResult {
   selectedEngine: string;
   selectedEffort: ReasoningEffort;
   isLoading: boolean;
+  /**
+   * The catalog could not be read, retries included. An empty
+   * `availableModels` then means unreadable, not that nothing is connected.
+   */
+  isError: boolean;
   selectionReady: boolean;
   unavailableSelection: PersistedModelSelection | null;
   onModelChange: (model: string, engine: string) => void;
@@ -89,11 +94,38 @@ type EngineCatalogResult =
   | { state: "available"; value: EngineCatalog }
   | { state: "unavailable" };
 
-async function fetchEngineCatalog(): Promise<EngineCatalogResult> {
+let engineCatalogGeneration = 0;
+let engineCatalogRequest:
+  | { generation: number; promise: Promise<EngineCatalogResult> }
+  | undefined;
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function"
+) {
+  window.addEventListener("agent-engine:configured-changed", () => {
+    engineCatalogGeneration += 1;
+  });
+}
+
+function fetchEngineCatalog(): Promise<EngineCatalogResult> {
+  const shared = engineCatalogRequest;
+  if (shared?.generation === engineCatalogGeneration) return shared.promise;
+  const request = {
+    generation: engineCatalogGeneration,
+    promise: readEngineCatalog().finally(() => {
+      if (engineCatalogRequest === request) engineCatalogRequest = undefined;
+    }),
+  };
+  engineCatalogRequest = request;
+  return request.promise;
+}
+
+async function readEngineCatalog(): Promise<EngineCatalogResult> {
   try {
     const result = (await callAction(
       "manage-agent-engine" as any,
       { action: "list" } as any,
+      { priority: "low" },
     )) as unknown;
     if (
       !result ||
@@ -302,6 +334,7 @@ export function useChatModels({
     [],
   );
   const [isLoading, setIsLoading] = useState(enabled);
+  const [isError, setIsError] = useState(false);
   const [unavailableSelection, setUnavailableSelection] =
     useState<PersistedModelSelection | null>(null);
   const unavailableSelectionRef = useRef<{
@@ -421,11 +454,14 @@ export function useChatModels({
       retryTimerRef.current = null;
     }
     setIsLoading(true);
+    setIsError(false);
 
     const isCurrentRefresh = () =>
       mountedRef.current && refreshGenerationRef.current === refreshGeneration;
-    const finish = () => {
-      if (isCurrentRefresh()) setIsLoading(false);
+    const finish = (failed = false) => {
+      if (!isCurrentRefresh()) return;
+      setIsLoading(false);
+      setIsError(failed);
     };
 
     function scheduleRetry(attempt: number): boolean {
@@ -450,7 +486,7 @@ export function useChatModels({
                 "[agent-chat] engine list unavailable; model picker is showing an unvalidated default",
               );
             }
-            finish();
+            finish(true);
             return;
           }
           const {
@@ -617,7 +653,7 @@ export function useChatModels({
         })
         .catch(() => {
           if (!isCurrentRefresh()) return;
-          if (!scheduleRetry(attempt)) finish();
+          if (!scheduleRetry(attempt)) finish(true);
         });
     }
 
@@ -644,6 +680,7 @@ export function useChatModels({
         retryTimerRef.current = null;
       }
       setIsLoading(false);
+      setIsError(false);
       return;
     }
     refreshEngines();
@@ -674,6 +711,7 @@ export function useChatModels({
     selectedEngine,
     selectedEffort,
     isLoading,
+    isError,
     selectionReady:
       !isLoading &&
       unavailableSelection === null &&

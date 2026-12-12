@@ -6,6 +6,7 @@ import {
 } from "../agent/durable-background.js";
 import { VERIFIED_TURN_GRANT_CONTEXT_KEY } from "../agent/durable-turn-grant.js";
 import { getAppConfig } from "../app-config/index.js";
+import { parseRequestLocale } from "../localization/shared.js";
 import {
   runWithProviderInteractiveScope,
   type ProviderTurnGrant,
@@ -145,6 +146,11 @@ function readHeaderValue(event: any, name: string): unknown {
 export function readAgentRunTimezone(event: H3Event): string | undefined {
   const raw = readHeaderValue(event, "x-user-timezone");
   return normalizeAgentRunTimezone(Array.isArray(raw) ? raw[0] : raw);
+}
+
+export function readAgentRunLocale(event: H3Event): string | undefined {
+  const raw = readHeaderValue(event, "x-user-locale");
+  return parseRequestLocale(Array.isArray(raw) ? raw[0] : raw);
 }
 
 function normalizeAgentRunTimezone(value: unknown): string | undefined {
@@ -489,6 +495,7 @@ export async function resolveAgentRunRequestContext(options: {
 }): Promise<RequestContext> {
   const { orgId, orgScope } = await resolveAgentRunOrgScope(options);
   const timezone = readAgentRunTimezone(options.event);
+  const locale = readAgentRunLocale(options.event);
   const browserSessionId = options.isBackgroundWorker
     ? readDurableBrowserSessionId(options.event)
     : readBrowserSessionIdHeader(options.event);
@@ -524,6 +531,9 @@ export async function resolveAgentRunRequestContext(options: {
           (durableRequestContext as Record<string, unknown>).timezone,
         )
       : undefined;
+  const durableLocale = parseRequestLocale(
+    (durableRequestContext as { locale?: unknown } | null | undefined)?.locale,
+  );
   const run = {
     ...(options.isBackgroundWorker ? { isBackgroundWorker: true } : {}),
     ...(waitUntil ? { waitUntil } : {}),
@@ -548,6 +558,7 @@ export async function resolveAgentRunRequestContext(options: {
     userName: options.ownerContext.name,
     orgId,
     timezone: timezone ?? durableTimezone,
+    ...((locale ?? durableLocale) ? { locale: locale ?? durableLocale } : {}),
     ...(browserSessionId ? { browserSessionId } : {}),
     ...(clientPlatform ? { clientPlatform } : {}),
     ...(isSyntheticTraffic ? { isSyntheticTraffic: true } : {}),

@@ -11,7 +11,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconInfoCircle, IconMessage } from "@tabler/icons-react";
+import { ChatBubbleIcon, InfoCircledIcon } from "@radix-ui/react-icons";
 
 export function ReadOnlyDesignBanner({
   pinMode = false,
@@ -37,7 +37,7 @@ export function ReadOnlyDesignBanner({
         className="pointer-events-auto max-w-full"
       >
         <CalloutIcon>
-          <IconInfoCircle />
+          <InfoCircledIcon />
         </CalloutIcon>
         <CalloutText className="min-w-0 truncate">
           {
@@ -61,7 +61,7 @@ export function ReadOnlyDesignBanner({
                   />
                 }
               >
-                <IconMessage />
+                <ChatBubbleIcon />
               </TooltipTrigger>
               <TooltipPopup side="top">{commentLabel}</TooltipPopup>
             </Tooltip>

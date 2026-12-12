@@ -282,6 +282,31 @@
     inset: 0;
   }
 
+  /* A close button follows its tab in the list and sits inside the tab's end
+     padding, so the list is no wider than the tabs it holds. */
+  .tabs[data-variant="pill"] .tabs-list {
+    --_tabs-close-size: var(--control-height-2);
+    --_tabs-close-inset: calc(
+      (var(--_tabs-tab-height) - var(--_tabs-close-size)) / 2
+    );
+  }
+
+  .tabs[data-variant="pill"] .tabs-list > .tabs-tab:has(+ .tabs-tab-close) {
+    padding-inline-end: calc(
+      var(--_tabs-close-size) + var(--_tabs-close-inset) + var(--space-1)
+    );
+  }
+
+  .tabs[data-variant="pill"] .tabs-list > .tabs-tab-close {
+    flex: none;
+    align-self: center;
+    margin-inline: calc(
+        -1 *
+          (var(--_tabs-close-size) + var(--_tabs-close-inset) + var(--space-1))
+      )
+      var(--_tabs-close-inset);
+  }
+
   .tabs[data-variant="pill"] .tabs-list > .tabs-tab[data-active]::before {
     background-color: var(--fill-neutral);
   }

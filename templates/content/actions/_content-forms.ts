@@ -1126,6 +1126,7 @@ async function submitNewContentFormAnswers(
     userEmail: database.ownerEmail,
     ...(database.orgId ? { orgId: database.orgId } : {}),
   };
+  const origin = contentRecordOrigin(ctx, "form");
   try {
     created = await runWithRequestContext(asCollectionOwner, () =>
       writeCollectionFormRecord({
@@ -1138,6 +1139,7 @@ async function submitNewContentFormAnswers(
         createdBy: sender.kind === "signed_in" ? sender.email : null,
         shareCreatedBy: database.ownerEmail,
         privateMediaActor: false,
+        origin,
         assertNotSubmitted: (tx) =>
           assertNoContentFormSubmission(tx, linked.identity, idempotencyKey),
         verifyLocked: async (tx) => {
@@ -1184,7 +1186,7 @@ async function submitNewContentFormAnswers(
   }
   await announceContentRecordsCreated(
     [{ database, itemId: created.itemId, documentId: created.documentId }],
-    contentRecordOrigin(ctx, "form"),
+    origin,
     {
       viewId: linked.identity.viewId,
       sender: sender.kind,

@@ -21,20 +21,19 @@ import {
   SelectValue,
 } from "@agent-native/toolkit/ui/base-ui/select";
 import {
-  IconBorderCorners,
-  IconBorderRadius,
-  IconCrop,
-  IconDroplet,
-  IconDropletFilled,
-  IconEye,
-  IconEyeOff,
-  IconGridDots,
-  IconMinus,
-  IconRadiusBottomLeft,
-  IconRadiusBottomRight,
-  IconRadiusTopLeft,
-  IconRadiusTopRight,
-} from "@tabler/icons-react";
+  BlendingModeIcon,
+  CornerBottomLeftIcon,
+  CornerBottomRightIcon,
+  CornerTopLeftIcon,
+  CornerTopRightIcon,
+  CornersIcon,
+  CropIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  GridIcon,
+  MinusIcon,
+  OpacityIcon,
+} from "@radix-ui/react-icons";
 import {
   Fragment,
   useState,
@@ -269,7 +268,7 @@ export function CornerRadiusControl({
       <TokenScrubInput
         label={t("editPanel.labels.cornerRadius")}
         ariaLabel={t("editPanel.labels.cornerRadius")}
-        icon={IconBorderRadius}
+        icon={CornerTopLeftIcon}
         value={radius}
         onChange={commitRadius}
         unit={radiusUnit}
@@ -297,7 +296,7 @@ export function CornerRadiusControl({
             <TokenScrubInput
               label={t("editPanel.labels.cornerRadius")}
               ariaLabel={t("editPanel.labels.cornerRadius")}
-              icon={IconBorderRadius}
+              icon={CornerTopLeftIcon}
               value={vectorPointRadius.value}
               onChange={vectorPointRadius.onChange}
               unit="px"
@@ -317,7 +316,7 @@ export function CornerRadiusControl({
       disabled={disabled}
       onClick={() => setShowIndependentCorners(!showIndependentCorners)}
     >
-      <IconBorderCorners />
+      <CornersIcon />
     </SectionIconToggle>
   );
   const independentCornersFields =
@@ -327,7 +326,7 @@ export function CornerRadiusControl({
           <TokenScrubInput
             label={t("editPanel.labels.topLeft")}
             ariaLabel="Top left"
-            icon={IconRadiusTopLeft}
+            icon={CornerTopLeftIcon}
             value={corners.topLeft}
             unit={cornerUnits.topLeft}
             onChange={(value, meta) =>
@@ -346,7 +345,7 @@ export function CornerRadiusControl({
           <TokenScrubInput
             label={t("editPanel.labels.topRight")}
             ariaLabel="Top right"
-            icon={IconRadiusTopRight}
+            icon={CornerTopRightIcon}
             value={corners.topRight}
             unit={cornerUnits.topRight}
             onChange={(value, meta) =>
@@ -365,7 +364,7 @@ export function CornerRadiusControl({
           <TokenScrubInput
             label={t("editPanel.labels.bottomLeft")}
             ariaLabel="Bottom left"
-            icon={IconRadiusBottomLeft}
+            icon={CornerBottomLeftIcon}
             value={corners.bottomLeft}
             unit={cornerUnits.bottomLeft}
             onChange={(value, meta) =>
@@ -384,7 +383,7 @@ export function CornerRadiusControl({
           <TokenScrubInput
             label={t("editPanel.labels.bottomRight")}
             ariaLabel="Bottom right"
-            icon={IconRadiusBottomRight}
+            icon={CornerBottomRightIcon}
             value={corners.bottomRight}
             unit={cornerUnits.bottomRight}
             onChange={(value, meta) =>
@@ -576,7 +575,7 @@ function BlendModeRow({
           label={t("editPanel.labels.removeBlendMode")}
           onClick={() => onSelect("pass-through")}
         >
-          <IconMinus />
+          <MinusIcon />
         </SectionIconButton>
       </div>
     </InspectorGrid>
@@ -629,7 +628,7 @@ export function AppearanceProperties({
             onClick={onToggleHidden}
             disabled={!onToggleHidden}
           >
-            {hidden ? <IconEyeOff /> : <IconEye />}
+            {hidden ? <EyeClosedIcon /> : <EyeOpenIcon />}
           </SectionIconToggle>
           {element.primitiveKind === "frame" ||
           element.tagName.toLowerCase() === "body" ? (
@@ -644,7 +643,7 @@ export function AppearanceProperties({
                 )
               }
             >
-              <IconCrop />
+              <CropIcon />
             </SectionIconToggle>
           ) : null}
           <BlendModeMenu
@@ -659,9 +658,9 @@ export function AppearanceProperties({
                 aria-label={t("editPanel.labels.blendMode")}
               >
                 {blendMenuSelection === "pass-through" ? (
-                  <IconDroplet />
+                  <OpacityIcon />
                 ) : (
-                  <IconDropletFilled />
+                  <BlendingModeIcon />
                 )}
               </IconButton>
             )}
@@ -674,7 +673,7 @@ export function AppearanceProperties({
           <TokenScrubInput
             label={t("editPanel.labels.opacity")}
             ariaLabel={t("editPanel.labels.opacity")}
-            icon={IconGridDots}
+            icon={GridIcon}
             value={
               isMixedValue(styles.opacity)
                 ? 0

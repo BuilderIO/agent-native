@@ -2,7 +2,7 @@ import {
   type GridSizePickerOwnProps,
   gridSizePickerProps,
 } from "@agent-native/design-system";
-import { IconLayoutColumns, IconLayoutRows } from "@tabler/icons-react";
+import { ColumnsIcon, RowsIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
@@ -275,7 +275,7 @@ const GridSizePicker = React.forwardRef<HTMLButtonElement, GridSizePickerProps>(
                 }}
               >
                 <InputSlot side="left" aria-hidden>
-                  <IconLayoutColumns />
+                  <ColumnsIcon />
                 </InputSlot>
               </NumberField>
               <span className="grid-size-picker-times" aria-hidden>
@@ -299,7 +299,7 @@ const GridSizePicker = React.forwardRef<HTMLButtonElement, GridSizePickerProps>(
                 }}
               >
                 <InputSlot side="left" aria-hidden>
-                  <IconLayoutRows />
+                  <RowsIcon />
                 </InputSlot>
                 <InputSlot side="right" className="grid-size-picker-sizing">
                   <Select

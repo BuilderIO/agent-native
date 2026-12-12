@@ -10,7 +10,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconMessage } from "@tabler/icons-react";
+import { ChatBubbleIcon } from "@radix-ui/react-icons";
 import type { ReactElement } from "react";
 
 import type { EditorCore } from "../domains/use-editor-core";
@@ -79,7 +79,7 @@ export function renderRightSidebarActions({
             />
           }
         >
-          <IconMessage aria-hidden="true" />
+          <ChatBubbleIcon aria-hidden="true" />
           {hasUnreadComments ? (
             <Badge
               dot

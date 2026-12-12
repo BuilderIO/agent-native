@@ -2,7 +2,8 @@ import {
   type FontPickerOwnProps,
   fontPickerProps,
 } from "@agent-native/design-system";
-import { IconBackspace, IconCheck, IconChevronDown } from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
+import { IconBackspace } from "@tabler/icons-react";
 import * as React from "react";
 
 import {
@@ -141,7 +142,7 @@ const DEFAULT_LABELS: FontPickerLabels = {
 };
 
 const DEFAULT_ICONS: FontPickerIcons = {
-  check: <IconCheck />,
+  check: <CheckIcon />,
 };
 
 const DEFAULT_OPTIONS: readonly FontFamilySelectOption[] =
@@ -668,7 +669,7 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
               </InputSlot>
             ) : null}
             <InputSlot side="right" aria-hidden>
-              <IconChevronDown />
+              <ChevronDownIcon />
             </InputSlot>
           </Input>
         </div>

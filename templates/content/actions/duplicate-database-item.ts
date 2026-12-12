@@ -26,6 +26,11 @@ import {
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import { assertNotWorkspaceCatalogDocuments } from "./_content-space-catalog-guards.js";
 import {
+  contentChangeActor,
+  enqueueRowCreatedWebhooks,
+  sendQueuedContentWebhooks,
+} from "./_content-webhooks.js";
+import {
   contentDatabaseResponseForCaller,
   getContentDatabaseResponse,
 } from "./_database-utils.js";
@@ -113,6 +118,7 @@ export default defineAction({
       .from(schema.documentShares)
       .where(eq(schema.documentShares.resourceId, row.database.documentId));
 
+    let rowCreatedEvents = 0;
     await db.transaction(async (tx) => {
       await lockContentDatabaseMutation(
         tx as unknown as ReturnType<typeof getDb>,
@@ -315,7 +321,20 @@ export default defineAction({
       }
 
       await ensureDocumentFilesMembership(tx, nextDocumentId, now);
+      rowCreatedEvents = await enqueueRowCreatedWebhooks(
+        tx as unknown as ReturnType<typeof getDb>,
+        [
+          {
+            database: row.database,
+            itemId: nextItemId,
+            documentId: nextDocumentId,
+          },
+        ],
+        contentRecordOrigin(ctx, "duplicate"),
+        { actor: contentChangeActor(ctx) },
+      );
     });
+    sendQueuedContentWebhooks(rowCreatedEvents);
     await announceContentRecordsCreated(
       [
         {

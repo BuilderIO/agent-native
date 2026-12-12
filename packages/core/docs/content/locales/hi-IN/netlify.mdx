@@ -272,7 +272,7 @@ Keep-warm **default रूप से बंद** है। Database को ज�
 | `AGENT_NATIVE_DISABLE_KEEP_WARM`            | `AGENT_NATIVE_ENABLE_KEEP_WARM` सेट होने पर भी keep-warm बंद करता है। पुराने setups के साथ compatibility के लिए रखा गया है।                                                                                                       |
 | `AGENT_NATIVE_KEEP_WARM_SCHEDULE`           | Warm-up कितनी बार चलता है, इसे `*/5 * * * *` जैसे 5-field cron expression से बदलता है। Default `* * * * *` है, यानी हर मिनट। जो value valid cron नहीं है, वह **build को fail कर देती है**।                                        |
 | `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND` | Background function की warming छोड़ देता है और server function की warming जारी रखता है। Server की warming एक request है। Background function की warming एक नया container शुरू करती है जो database schema को फिर से check करता है। |
-| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | केवल multi-app workspaces: हर app कितने server instances warm रखता है, 1 से 50 तक। Default `1` है। इस range के बाहर की value **build को fail कर देती है**।                                                                        |
+| `AGENT_NATIVE_KEEP_WARM_CONCURRENCY`        | हर app कितने server instances warm रखता है, 1 से 50 तक। Default `1` है। इस range के बाहर की value **build को fail कर देती है**।                                                                                                   |
 
 ### Multi-app workspaces {#netlify-workspace-keep-warm}
 

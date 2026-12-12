@@ -13,7 +13,8 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconFileStack, IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
+import { IconFileStack } from "@tabler/icons-react";
 
 import { prettyScreenName } from "@/lib/screen-names";
 import { cn } from "@/lib/utils";
@@ -102,7 +103,7 @@ export function renderPendingNodeRewriteButton({
           }
         >
           {pendingNodeRewriteButtonContent}
-          {!compact ? <IconChevronDown /> : null}
+          {!compact ? <ChevronDownIcon /> : null}
         </TooltipTrigger>
         {compact ? (
           <TooltipPopup>{pendingNodeRewriteLabel}</TooltipPopup>

@@ -8,7 +8,7 @@ import {
   CommentPinCount,
 } from "@agent-native/toolkit/ui/base-ui/comment-pin";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
-import { IconCircleCheck } from "@tabler/icons-react";
+import { CheckCircledIcon } from "@radix-ui/react-icons";
 import type { ComponentPropsWithRef } from "react";
 
 export interface ReviewPinAuthor {
@@ -76,7 +76,7 @@ export function ReviewPinBadge({
         <CommentPinCount>{count}</CommentPinCount>
       ) : null}
       {resolved && !pending ? (
-        <IconCircleCheck aria-hidden="true" data-review-pin-resolved-check />
+        <CheckCircledIcon aria-hidden="true" data-review-pin-resolved-check />
       ) : null}
     </CommentPin>
   );

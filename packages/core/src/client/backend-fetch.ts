@@ -37,6 +37,20 @@ function backendMode(mode: RequestMode | undefined): RequestMode | undefined {
   return mode === "same-origin" ? "cors" : mode;
 }
 
+const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+function backendHeaders(
+  method: string | undefined,
+  headers: HeadersInit | undefined,
+): Record<string, string> | undefined {
+  if (!STATE_CHANGING_METHODS.has((method ?? "GET").toUpperCase())) {
+    return undefined;
+  }
+  const next = Object.fromEntries(new Headers(headers));
+  next["x-agent-native-csrf"] ??= "1";
+  return next;
+}
+
 export function withBackendRequest(
   input: RequestInfo | URL,
   init: RequestInit | undefined,
@@ -48,18 +62,29 @@ export function withBackendRequest(
       init?.credentials ?? input.credentials,
     );
     const mode = backendMode(init?.mode ?? input.mode);
+    const headers = backendHeaders(
+      init?.method ?? input.method,
+      init?.headers ?? input.headers,
+    );
     return [
-      new Request(input, { ...init, credentials, ...(mode ? { mode } : {}) }),
+      new Request(input, {
+        ...init,
+        credentials,
+        ...(mode ? { mode } : {}),
+        ...(headers ? { headers } : {}),
+      }),
       undefined,
     ];
   }
   const mode = backendMode(init?.mode);
+  const headers = backendHeaders(init?.method, init?.headers);
   return [
     input,
     {
       ...init,
       credentials: backendCredentials(init?.credentials),
       ...(mode ? { mode } : {}),
+      ...(headers ? { headers } : {}),
     },
   ];
 }
@@ -83,7 +108,11 @@ export function installBackendXhr(
   const originalOpen = xhr.prototype.open as XhrOpen;
   const patchedOpen: XhrOpen = function (method, url, ...rest) {
     originalOpen.call(this, method, url, ...rest);
-    if (isBackendRequest(url, pageHref())) this.withCredentials = true;
+    if (!isBackendRequest(url, pageHref())) return;
+    this.withCredentials = true;
+    if (STATE_CHANGING_METHODS.has(method.toUpperCase())) {
+      this.setRequestHeader("X-Agent-Native-CSRF", "1");
+    }
   };
   xhr.prototype.open = patchedOpen as XMLHttpRequest["open"];
 }
@@ -125,7 +154,10 @@ export function ensureBackendFetchInterceptor(): void {
   const win = window;
   const pageFetch = win.fetch;
   const originalFetch = pageFetch.bind(win);
-  const patchedFetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+  const patchedFetch = (async (
+    input: RequestInfo | URL,
+    init?: RequestInit,
+  ) => {
     const [nextInput, nextInit] = withBackendRequest(
       input,
       init,

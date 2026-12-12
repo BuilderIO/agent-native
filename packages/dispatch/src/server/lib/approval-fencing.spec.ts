@@ -2,7 +2,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 
@@ -26,7 +34,7 @@ function restoreEnv() {
   }
 }
 
-beforeEach(async () => {
+beforeAll(async () => {
   tempDir = fs.mkdtempSync(
     path.join(os.tmpdir(), "dispatch-approval-fencing-"),
   );
@@ -43,9 +51,18 @@ beforeEach(async () => {
     table: "dispatch_migrations",
   })({});
   await (await import("@agent-native/core/db")).closeDbExec();
+});
 
+beforeEach(async () => {
   const { getDbExec } = await import("@agent-native/core/db");
   const exec = getDbExec();
+  await exec.execute({
+    sql: `DO $$ DECLARE t text; BEGIN
+      FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename NOT LIKE '%migrations' LOOP
+        EXECUTE format('TRUNCATE %I CASCADE', t);
+      END LOOP; END $$`,
+    args: [],
+  });
   await exec.execute({
     sql: `CREATE TABLE IF NOT EXISTS org_members (
       id TEXT PRIMARY KEY,
@@ -83,7 +100,7 @@ beforeEach(async () => {
   });
 });
 
-afterEach(async () => {
+afterAll(async () => {
   try {
     const { closeDbExec } = await import("@agent-native/core/db");
     await closeDbExec();

@@ -170,6 +170,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 
 소유자와 관리자는 조직의 제공자 키와 Builder.io 연결을 먼저 사용하고, 자신의 것은 대체 수단으로 사용합니다. 멤버는 자신의 것을 먼저 사용합니다. 키를 저장할 때 소유자와 관리자는 기본적으로 조직용으로 저장하며 **개인**을 선택할 수 있습니다. 멤버는 개인용으로 저장합니다.
 
+### 자신의 화면에서 Builder.io 연결하기 {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings`의 `useBuilderStatus`와 `useBuilderConnectFlow`를 사용하면 앱이 자체 화면에 Builder.io 연결 버튼을 표시할 수 있습니다. `useBuilderStatus`는 연결이 구성되어 있는지 확인하고, `useBuilderConnectFlow`는 연결 팝업을 여는 `start()`를 반환합니다.
+
+정확히 하나의 연결이 필요한 경우가 아니라면 `scope` 없이 `start()`를 호출하세요. 그러면 서버가 위 표에 따라 역할에 맞게 선택합니다. 소유자와 관리자는 조직을 위해 연결하고, 멤버는 개인으로 연결합니다. 소유자나 관리자가 `scope: "personal"`을 전달하면 거부됩니다. 모든 사용자가 1인 조직을 소유한 앱에서는 모든 사용자가 소유자이므로, `scope`를 생략하면 각 사용자의 연결이 해당 조직의 연결이 됩니다.
+
 ## UX 기준 {#ux-standard}
 
 - 지속적으로 유지되는 설정은 설정 페이지에 둡니다. 에이전트 사이드바는 설정을 인라인으로 표시하는 대신 해당 페이지로 연결합니다.

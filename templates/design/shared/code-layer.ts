@@ -5430,6 +5430,7 @@ export function migrateMaxWidthClassBoundsInHtml(
 }
 
 const OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT = 1.2;
+const HEIGHT_ROUNDING_SLACK_PX = 1;
 const OLD_DRAG_TEXT_DEFAULT_FONT_SIZE = 16;
 
 function declaredPx(value: string | undefined): number | null {
@@ -5496,7 +5497,9 @@ export function migrateOverflowingFixedTextHeightsInHtml(html: string): string {
       });
     if (clips) continue;
     const lines = 1 + (content.match(/<br\b/gi)?.length ?? 0);
-    if (height >= lines * oneLineHeightPx(parsed)) continue;
+    if (height + HEIGHT_ROUNDING_SLACK_PX >= lines * oneLineHeightPx(parsed)) {
+      continue;
+    }
     setStyleDeclaration(parsed, "height", "auto");
     if (lastDeclarationValue(parsed, "min-height") === undefined) {
       setStyleDeclaration(parsed, "min-height", "1lh");

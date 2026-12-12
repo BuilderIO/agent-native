@@ -1160,6 +1160,7 @@ test("checks the Builder Code starter scaffold for core and Chat changes", () =>
   assert.equal(core.checks.scaffold, true);
   assert.equal(core.checks.builder_code_starter_scaffold, true);
   for (const path of [
+    "packages/core/src/cli/app-quality-scaffold.ts",
     "packages/core/src/cli/setup-agents.ts",
     "packages/core/src/cli/skills.ts",
     "packages/core/src/cli/tar-command.ts",

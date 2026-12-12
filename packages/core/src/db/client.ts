@@ -1600,12 +1600,14 @@ export function pgPoolOptions(url: string): Record<string, unknown> {
 export function neonPoolOptions(): {
   max: number;
   idle_in_transaction_session_timeout?: number;
+  idleTimeoutMillis?: number;
+  maxLifetimeSeconds?: number;
 } {
   return {
     max: neonPoolMax(),
     ...(isServerlessRuntime()
       ? { idle_in_transaction_session_timeout: 30_000 }
-      : {}),
+      : { idleTimeoutMillis: 240_000, maxLifetimeSeconds: 60 * 30 }),
   };
 }
 

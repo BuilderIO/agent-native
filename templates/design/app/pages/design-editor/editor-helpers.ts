@@ -361,6 +361,7 @@ export function withMeasuredGeometry(
             textTransform: computed.textTransform,
             textWrap: computed.getPropertyValue("text-wrap"),
             wordBreak: computed.wordBreak,
+            overflowWrap: computed.overflowWrap,
             ...info.computedStyles,
             width: computed.width,
             height: computed.height,

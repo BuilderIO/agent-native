@@ -171,6 +171,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 
 擁有者與管理員會優先使用組織的供應商金鑰與 Builder.io 連線，自己的則作為備用；成員會優先使用自己的。儲存金鑰時，擁有者與管理員預設儲存為組織層級，也可以選擇**個人**；成員則儲存為個人。
 
+### 從你自己的畫面連線 Builder.io {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings` 中的 `useBuilderStatus` 和 `useBuilderConnectFlow` 可讓應用程式在自己的畫面上放置 Builder.io 連線按鈕。`useBuilderStatus` 會傳回是否已設定連線；`useBuilderConnectFlow` 會傳回 `start()`，呼叫後會開啟連線彈出視窗。
+
+除非需要指定某個確切的連線，否則呼叫 `start()` 時不要傳入 `scope`。伺服器會依角色、按照上表選擇：擁有者和管理員為組織連線，成員為個人連線。擁有者或管理員傳入 `scope: "personal"` 會被拒絕。在每位使用者都擁有單人組織的應用程式中，每位使用者都是擁有者，因此省略 `scope`，每位使用者的連線就會成為其組織的連線。
+
 ## 使用者體驗標準 {#ux-standard}
 
 - 長期設定放在「設定」中。代理側邊欄會連到相應頁面，而不是直接呈現設定。

@@ -19,7 +19,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 
 import type { StyleChangeMeta } from "../edit-panel/style-change-types";
@@ -443,7 +443,7 @@ export function ImageFillControls({
                   />
                 }
               >
-                <IconX />
+                <Cross2Icon />
               </TooltipTrigger>
               <TooltipPopup>{"Remove image"}</TooltipPopup>
             </Tooltip>

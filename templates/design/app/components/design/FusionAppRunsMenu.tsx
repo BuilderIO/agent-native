@@ -29,14 +29,14 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import {
-  IconArrowBackUp,
-  IconGitMerge,
-  IconHistory,
-  IconPlayerStop,
-  IconTrash,
-} from "@tabler/icons-react";
+  CounterClockwiseClockIcon,
+  ResetIcon,
+  StopIcon,
+  TrashIcon,
+} from "@radix-ui/react-icons";
+import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
+import { IconGitMerge } from "@tabler/icons-react";
 import { useState } from "react";
 
 interface AppRunRow {
@@ -125,7 +125,11 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
               />
             }
           >
-            {running || busy ? <Spinner /> : <IconHistory aria-hidden="true" />}
+            {running || busy ? (
+              <Spinner />
+            ) : (
+              <CounterClockwiseClockIcon aria-hidden="true" />
+            )}
             {broken ? (
               <span
                 aria-hidden="true"
@@ -144,7 +148,7 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
           {running ? (
             <MenuItem
               disabled={stop.isPending}
-              leading={<IconPlayerStop />}
+              leading={<StopIcon />}
               onClick={() => stop.mutate({ designId }, { onError })}
             >
               {t("appRuns.stop")}
@@ -153,7 +157,7 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
           {broken ? (
             <MenuItem
               disabled={busy}
-              leading={<IconArrowBackUp />}
+              leading={<ResetIcon />}
               onClick={rejectLatest}
             >
               {t("appRuns.broken")}
@@ -180,7 +184,7 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
           </MenuItem>
           <MenuItem
             disabled={busy || running}
-            leading={<IconTrash />}
+            leading={<TrashIcon />}
             onClick={() => setConfirmDiscard(true)}
           >
             {t("appRuns.discard")}

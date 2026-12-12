@@ -8,10 +8,14 @@ import {
   IconLoader2,
 } from "@tabler/icons-react";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 
 import { sendAhrefsEvent } from "../../lib/ahrefs-analytics";
 import { useAssistantLoading } from "../../shell-ready";
+import {
+  appsDomainCutoverPreviewQuery,
+  useAppsDomainCutover,
+} from "../apps-domain-cutover";
 import { isDocsPath, sitePathForLocale } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
 import { useSearchModal } from "../use-search-modal";
@@ -132,6 +136,8 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   const t = useT();
   const { locale } = useLocale();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const appsCutover = useAppsDomainCutover();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -161,6 +167,17 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
       href: localizedPath("/apps"),
       analyticsEvent: "nav_apps_click",
     },
+    ...(appsCutover
+      ? [
+          {
+            label: t("header.download"),
+            href:
+              localizedPath("/download") +
+              appsDomainCutoverPreviewQuery(searchParams),
+            analyticsEvent: "nav_download_click",
+          },
+        ]
+      : []),
     {
       label: "Discord",
       href: DISCORD_URL,

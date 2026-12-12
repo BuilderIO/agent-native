@@ -43,29 +43,30 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { Pencil2Icon, TextIcon } from "@radix-ui/react-icons";
-import type { ComponentSelectionTone } from "@shared/component-model";
 import {
-  IconAdjustmentsHorizontal,
-  IconArrowUpRight,
-  IconArtboard,
-  IconCircle,
-  IconCode,
-  IconComponents,
-  IconFile,
-  IconFrame,
-  IconLayoutColumns,
-  IconLayoutGrid,
-  IconLayoutRows,
-  IconLine,
-  IconPhoto,
-  IconPlus,
-  IconSearch,
-  IconSquare,
-  IconSquareDashed,
-  IconStar,
-  IconTriangle,
-} from "@tabler/icons-react";
+  ArrowTopRightIcon,
+  CircleIcon,
+  CodeIcon,
+  ColumnsIcon,
+  Component1Icon,
+  FileIcon,
+  FrameIcon,
+  GridIcon,
+  GroupIcon,
+  ImageIcon,
+  MagnifyingGlassIcon,
+  MixerHorizontalIcon,
+  Pencil2Icon,
+  PlusIcon,
+  RowsIcon,
+  SectionIcon,
+  SlashIcon,
+  SquareIcon,
+  StarIcon,
+  TextIcon,
+} from "@radix-ui/react-icons";
+import type { ComponentSelectionTone } from "@shared/component-model";
+import { IconArtboard, IconTriangle } from "@tabler/icons-react";
 import {
   forwardRef,
   memo,
@@ -1714,7 +1715,7 @@ function LayersPanelImpl(
                   disabled={!onAddPage}
                   onClick={onAddPage}
                 >
-                  <IconPlus aria-hidden="true" />
+                  <PlusIcon aria-hidden="true" />
                 </IconTooltipButton>
               }
             >
@@ -1799,7 +1800,7 @@ function LayersPanelImpl(
                   toggleSearch();
                 }}
               >
-                <IconSearch aria-hidden="true" />
+                <MagnifyingGlassIcon aria-hidden="true" />
               </IconTooltipButton>
               <Menu>
                 <Tooltip>
@@ -1819,7 +1820,7 @@ function LayersPanelImpl(
                       />
                     }
                   >
-                    <IconAdjustmentsHorizontal aria-hidden="true" />
+                    <MixerHorizontalIcon aria-hidden="true" />
                   </TooltipTrigger>
                   <TooltipPopup>{labels.filterLayers}</TooltipPopup>
                 </Tooltip>
@@ -2058,58 +2059,61 @@ function renderLayerGlyph(
 ) {
   const common = "size-[var(--design-icon-size)]";
   if (layerNodeUsesImageGlyph(node)) {
-    return <IconPhoto className={common} />;
+    return <ImageIcon className={common} />;
   }
   switch (node.type) {
     case "file":
     case "screen":
-      return <IconFile className={common} />;
+      return <FileIcon className={common} />;
     case "frame":
       return (
-        <LayoutLayerGlyph node={node} className={common} fallback={IconFrame} />
+        <LayoutLayerGlyph node={node} className={common} fallback={FrameIcon} />
       );
     case "group":
+      return (
+        <LayoutLayerGlyph node={node} className={common} fallback={GroupIcon} />
+      );
     case "section":
       return (
         <LayoutLayerGlyph
           node={node}
           className={common}
-          fallback={IconSquareDashed}
+          fallback={SectionIcon}
         />
       );
     case "component":
     case "instance":
-      return <IconComponents className={common} />;
+      return <Component1Icon className={common} />;
     case "ellipse":
-      return <IconCircle className={common} />;
+      return <CircleIcon className={common} />;
     case "board-element":
     case "shape":
     case "rectangle":
       return shapeLayerUsesLayoutGlyph(node) ? (
-        <LayoutLayerGlyph node={node} className={common} fallback={IconFrame} />
+        <LayoutLayerGlyph node={node} className={common} fallback={FrameIcon} />
       ) : (
-        <IconSquare className={common} />
+        <SquareIcon className={common} />
       );
     case "vector":
       return <Pencil2Icon className={common} />;
     case "line":
-      return <IconLine className={common} />;
+      return <SlashIcon className={common} />;
     case "arrow":
-      return <IconArrowUpRight className={common} />;
+      return <ArrowTopRightIcon className={common} />;
     case "polygon":
       return <IconTriangle className={common} />;
     case "star":
-      return <IconStar className={common} />;
+      return <StarIcon className={common} />;
     case "text":
       return <TextIcon className={common} />;
     case "image":
-      return <IconPhoto className={common} />;
+      return <ImageIcon className={common} />;
     case "code":
     case "element":
       return node.layout?.isFlexContainer || node.layout?.isGridContainer ? (
-        <LayoutLayerGlyph node={node} className={common} fallback={IconFrame} />
+        <LayoutLayerGlyph node={node} className={common} fallback={FrameIcon} />
       ) : (
-        <IconCode className={common} />
+        <CodeIcon className={common} />
       );
     default:
       return <IconArtboard className={common} />;
@@ -2166,17 +2170,17 @@ function LayoutLayerGlyph({
 }: {
   node: Pick<LayersPanelNode, "layout">;
   className?: string;
-  fallback: typeof IconFrame;
+  fallback: import("react").ComponentType<{ className?: string }>;
 }) {
   if (node.layout?.isGridContainer) {
-    return <IconLayoutGrid className={className} />;
+    return <GridIcon className={className} />;
   }
   if (node.layout?.isFlexContainer) {
     // flex-direction defaults to row when the source doesn't set it.
     return node.layout.flexDirection?.startsWith("column") ? (
-      <IconLayoutRows className={className} />
+      <RowsIcon className={className} />
     ) : (
-      <IconLayoutColumns className={className} />
+      <ColumnsIcon className={className} />
     );
   }
   return <Fallback className={className} />;

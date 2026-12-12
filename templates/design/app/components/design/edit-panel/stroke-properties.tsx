@@ -29,6 +29,22 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  AngleIcon,
+  BorderAllIcon,
+  BorderBottomIcon,
+  BorderDashedIcon,
+  BorderLeftIcon,
+  BorderRightIcon,
+  BorderSplitIcon,
+  BorderStyleIcon,
+  BorderTopIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  MixerHorizontalIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
 import { withCssColorOpacity } from "@shared/color-utils";
 import {
   isVectorEndpointStyle,
@@ -39,24 +55,7 @@ import {
   VECTOR_START_ENDPOINT_PROPERTY,
   type VectorEndpointStyle,
 } from "@shared/vector-endpoints";
-import {
-  IconAdjustmentsHorizontal,
-  IconAngle,
-  IconArrowsHorizontal,
-  IconArrowsLeftRight,
-  IconBorderAll,
-  IconBorderBottom,
-  IconBorderLeft,
-  IconBorderRight,
-  IconBorderSides,
-  IconBorderStyle,
-  IconBorderTop,
-  IconEye,
-  IconEyeOff,
-  IconLineDashed,
-  IconMinus,
-  IconPlus,
-} from "@tabler/icons-react";
+import { IconArrowsHorizontal, IconArrowsLeftRight } from "@tabler/icons-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { ScrubInput, type ScrubInputChangeMeta } from "../inspector";
@@ -130,13 +129,13 @@ const STROKE_ROW_CLASS =
 
 const STROKE_SIDE_ICONS: Record<
   Exclude<StrokeSidesMode, "custom">,
-  typeof IconBorderAll
+  typeof BorderAllIcon
 > = {
-  all: IconBorderAll,
-  top: IconBorderTop,
-  bottom: IconBorderBottom,
-  left: IconBorderLeft,
-  right: IconBorderRight,
+  all: BorderAllIcon,
+  top: BorderTopIcon,
+  bottom: BorderBottomIcon,
+  left: BorderLeftIcon,
+  right: BorderRightIcon,
 };
 
 function StrokeColorRow({
@@ -165,13 +164,13 @@ function StrokeColorRow({
           }
           onClick={onToggleVisible}
         >
-          {visible ? <IconEye /> : <IconEyeOff />}
+          {visible ? <EyeOpenIcon /> : <EyeClosedIcon />}
         </SectionIconButton>
         <SectionIconButton
           label={t("editPanel.labels.removeLayer")}
           onClick={onRemove}
         >
-          <IconMinus />
+          <MinusIcon />
         </SectionIconButton>
         {trailer}
       </div>
@@ -232,7 +231,7 @@ function StrokeSettingsPopover({
             />
           }
         >
-          <IconAdjustmentsHorizontal />
+          <MixerHorizontalIcon />
         </TooltipTrigger>
         <TooltipPopup>{label}</TooltipPopup>
       </Tooltip>
@@ -255,7 +254,7 @@ function StrokeSidesMenu({
 }) {
   const t = useT();
   const label = t("editPanel.strokeSettings.sides");
-  const Icon = mode === "custom" ? IconBorderSides : STROKE_SIDE_ICONS[mode];
+  const Icon = mode === "custom" ? BorderSplitIcon : STROKE_SIDE_ICONS[mode];
   const options: { value: StrokeSidesMode; label: string }[] = [
     { value: "all", label: t("editPanel.labels.allSides") },
     { value: "top", label: t("editPanel.strokeSettings.top") },
@@ -328,7 +327,7 @@ function StrokeStyleSelect({
         onValueChange={(next) => next && onChange(next)}
         aria-label={t("editPanel.labels.style")}
       >
-        <SelectTrigger className="w-full min-w-0">
+        <SelectTrigger className="w-full min-w-0" icon={<BorderStyleIcon />}>
           <SelectValue />
         </SelectTrigger>
         <InspectorSelectPopup>
@@ -382,7 +381,7 @@ function BoxLineStyleSelect({
       onValueChange={(next) => next && onChange(next)}
       aria-label={label}
     >
-      <SelectTrigger className="w-full min-w-0">
+      <SelectTrigger className="w-full min-w-0" icon={<BorderStyleIcon />}>
         <SelectValue />
       </SelectTrigger>
       <InspectorSelectPopup>
@@ -531,9 +530,8 @@ function BoxLineControl({
       <div className={STROKE_ROW_CLASS}>
         <div className="group/field relative min-w-0">
           <ScrubInput
-            label={widthLabel}
+            label="W"
             ariaLabel={widthLabel}
-            icon={IconBorderStyle}
             value={weight}
             mixed={
               sidesMode === "custom" &&
@@ -564,7 +562,6 @@ function BoxLineControl({
           <ScrubInput
             label={t("editPanel.labels.offset")}
             ariaLabel={t("editPanel.labels.offset")}
-            icon={IconArrowsHorizontal}
             value={cssLengthNumber(outlineOffset, 0)}
             onChange={(value, meta) =>
               onStyleChange(
@@ -779,7 +776,7 @@ export function BorderProperties({
           label={t("editPanel.labels.addBorder")}
           onClick={addBorder}
         >
-          <IconPlus />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
@@ -861,7 +858,7 @@ export function OutlineProperties({
           label={t("editPanel.labels.addOutline")}
           onClick={addOutline}
         >
-          <IconPlus />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
@@ -969,7 +966,7 @@ function TextStrokeProperties({
           label={t("editPanel.labels.addStroke")}
           onClick={addStroke}
         >
-          <IconPlus />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
@@ -1025,9 +1022,8 @@ function TextStrokeProperties({
           />
           <div className={STROKE_ROW_CLASS}>
             <ScrubInput
-              label={t("editPanel.labels.weight")}
+              label="W"
               ariaLabel={t("editPanel.labels.weight")}
-              icon={IconBorderStyle}
               value={cssLengthNumber(width)}
               onChange={(value, meta) => {
                 const nextWidth = `${Math.max(0, roundToOneDecimal(value))}px`;
@@ -1283,7 +1279,7 @@ function VectorStrokeSettings({
   );
   const lengthField = (
     label: string,
-    icon: typeof IconLineDashed,
+    icon: (props: { className?: string; "aria-hidden"?: boolean }) => ReactNode,
     value: number,
     onChange: (value: number, meta?: ScrubInputChangeMeta) => void,
     min = 0,
@@ -1332,7 +1328,7 @@ function VectorStrokeSettings({
         <>
           {lengthField(
             t("editPanel.strokeSettings.dash"),
-            IconLineDashed,
+            BorderDashedIcon,
             pattern.dash,
             (value, meta) =>
               onStyleChange(
@@ -1379,7 +1375,7 @@ function VectorStrokeSettings({
       {join === "miter"
         ? lengthField(
             t("editPanel.strokeSettings.miterLimit"),
-            IconAngle,
+            AngleIcon,
             cssLengthNumber(styles.strokeMiterlimit, 4),
             (value, meta) =>
               onStyleChange(
@@ -1459,7 +1455,7 @@ function VectorStrokeProperties({
           label={t("editPanel.labels.addStroke")}
           onClick={addStroke}
         >
-          <IconPlus />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
@@ -1522,9 +1518,8 @@ function VectorStrokeProperties({
           />
           <div className={STROKE_ROW_CLASS}>
             <ScrubInput
-              label={t("editPanel.labels.weight")}
+              label="W"
               ariaLabel={t("editPanel.labels.weight")}
-              icon={IconBorderStyle}
               value={cssLengthNumber(width)}
               onChange={(value, meta) =>
                 onStyleChange(

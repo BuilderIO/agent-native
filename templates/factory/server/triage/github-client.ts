@@ -1,4 +1,7 @@
-import { createSign } from "node:crypto";
+import {
+  createGitHubAppJwt,
+  requestGitHubAppInstallationToken,
+} from "@agent-native/core/provider-api/github-app";
 
 import { resolveConnectorSecret } from "../connectors/credentials.js";
 import {
@@ -42,10 +45,6 @@ interface GitHubAppConfig {
   privateKey: string;
 }
 
-function base64Url(value: string): string {
-  return Buffer.from(value).toString("base64url");
-}
-
 function positiveIntegerString(value: string | undefined, key: string): string {
   if (!value || !/^[1-9]\d*$/.test(value)) {
     throw new Error(`${key} must be a positive integer string`);
@@ -55,17 +54,6 @@ function positiveIntegerString(value: string | undefined, key: string): string {
 
 function normalizePrivateKey(value: string): string {
   return value.trim().replace(/\\n/g, "\n");
-}
-
-function createGitHubAppJwt(config: GitHubAppConfig): string {
-  const now = Math.floor(Date.now() / 1000);
-  const header = base64Url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const payload = base64Url(
-    JSON.stringify({ iat: now - 60, exp: now + 540, iss: config.appId }),
-  );
-  const signer = createSign("RSA-SHA256");
-  signer.update(`${header}.${payload}`);
-  return `${header}.${payload}.${signer.sign(config.privateKey, "base64url")}`;
 }
 
 export interface GitHubRepositoryRef {
@@ -749,33 +737,17 @@ export function createGitHubClient(options: GitHubClientOptions) {
       ) {
         return cachedInstallationToken.value;
       }
-      const jwt = createGitHubAppJwt(app);
-      const response = (await fetchImpl(
-        `${baseUrl}/app/installations/${app.installationId}/access_tokens`,
-        {
-          method: "POST",
-          headers: {
-            Accept: "application/vnd.github+json",
-            Authorization: `Bearer ${jwt}`,
-            "X-GitHub-Api-Version": "2022-11-28",
-          },
-          signal,
-        },
-      )) as JsonResponse;
-      if (!response.ok) {
-        throw new Error(
-          `GitHub App installation token request failed: HTTP ${response.status}`,
-        );
-      }
-      const body = record(await response.json());
-      const value = requiredString(body.token, "GitHub App installation token");
-      const expiresAt = Date.parse(
-        requiredString(body.expires_at, "GitHub App token expiry"),
-      );
-      if (!Number.isFinite(expiresAt))
-        throw new Error("GitHub App token expiry is invalid");
-      cachedInstallationToken = { value, expiresAt };
-      return value;
+      const token = await requestGitHubAppInstallationToken({
+        ...app,
+        fetchImpl,
+        baseUrl,
+        signal,
+      });
+      cachedInstallationToken = {
+        value: token.reveal(),
+        expiresAt: token.expiresAt,
+      };
+      return cachedInstallationToken.value;
     }
     if (cachedConnectorToken) return cachedConnectorToken;
     const value = await connectorSecret("GITHUB_TOKEN");

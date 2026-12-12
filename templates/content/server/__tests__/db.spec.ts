@@ -26,6 +26,7 @@ describe("content database migrations", () => {
       "source_path",
       "source_root_path",
       "source_updated_at",
+      "source_write_mode",
     ]) {
       expect(source).toContain(`${column} TEXT`);
       expect(source).toContain(

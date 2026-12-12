@@ -20,6 +20,7 @@ import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citat
 import {
   announceContentRecordsCreated,
   contentRecordOrigin,
+  type ContentRecordOrigin,
 } from "../server/lib/content-record-events.js";
 import {
   enqueueRowAddedRuleRuns,
@@ -74,6 +75,10 @@ import {
   sortedContentFormEntries,
   type ContentFormSubmissionRow,
 } from "./_content-form-receipts.js";
+import {
+  enqueueRowCreatedWebhooks,
+  sendQueuedContentWebhooks,
+} from "./_content-webhooks.js";
 import {
   ensureNaturalKeyClaim,
   strictValue,
@@ -713,6 +718,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
   createdBy: string | null;
   shareCreatedBy: string;
   privateMediaActor: string | null | false;
+  origin: ContentRecordOrigin;
   assertNotSubmitted: (tx: ContentDb) => Promise<void>;
   verifyLocked: (tx: ContentDb) => Promise<void>;
   afterInsert: (
@@ -733,6 +739,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
   const now = new Date().toISOString();
   const db = getDb();
   let ruleRuns = 0;
+  let rowCreatedEvents = 0;
 
   const inserted = await db.transaction(async (tx) => {
     const lockedDb = tx as unknown as ContentDb;
@@ -946,14 +953,21 @@ export async function writeCollectionFormRecord<TInserted>(input: {
     }
 
     await ensureDocumentFilesMembership(tx, documentId, now);
+    const actor = {
+      kind: "human" as const,
+      email: input.createdBy?.trim().toLowerCase() || null,
+    };
     ruleRuns = await enqueueRowAddedRuleRuns(lockedDb, {
       databaseId,
       documentIds: [documentId],
-      actor: {
-        kind: "human",
-        email: input.createdBy?.trim().toLowerCase() || null,
-      },
+      actor,
     });
+    rowCreatedEvents = await enqueueRowCreatedWebhooks(
+      lockedDb,
+      [{ database, itemId, documentId }],
+      input.origin,
+      { actor },
+    );
 
     const savedDocument = firstRow(
       await tx
@@ -1044,6 +1058,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
     return input.afterInsert(lockedDb, { documentId, itemId, now });
   });
   if (ruleRuns) scheduleContentRuleRuns();
+  sendQueuedContentWebhooks(rowCreatedEvents);
   return { documentId, itemId, now, inserted };
 }
 
@@ -1232,6 +1247,7 @@ export default defineAction({
         createdBy: actor,
         shareCreatedBy: actor ?? database.ownerEmail,
         privateMediaActor: actor,
+        origin: contentRecordOrigin(ctx, "form"),
         assertNotSubmitted: (tx) =>
           assertNoContentFormSubmission(tx, form, submissionKey),
         verifyLocked: async (tx) => {

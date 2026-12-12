@@ -7,11 +7,17 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
-import type { GitHubLinkBlockedReason } from "../shared/github-source.js";
+import {
+  GITHUB_REVIEW_WRITE_MODE,
+  type GitHubBotStatus,
+  type GitHubLinkBlockedReason,
+  type GitHubSourceMode,
+} from "../shared/github-source.js";
 import {
   getContentDatabaseSourceSnapshot,
   resolveDatabaseForSourceMutation,
 } from "./_database-source-utils.js";
+import { readGitHubBotStatus } from "./_github-bot.js";
 import {
   createGitHubSourceLink,
   githubActionError,
@@ -52,11 +58,17 @@ const linkGitHubFolderSchema = z
       .describe(
         "GitHub connection to read through when there is more than one",
       ),
+    mode: z
+      .enum(["view_only", GITHUB_REVIEW_WRITE_MODE])
+      .optional()
+      .describe(
+        "view_only (default): rows mirror the files and can't be edited. review: people and agents can edit rows' text and columns, and pushes merge with those edits. review needs Content's GitHub bot installed on the repository; dryRun reports whether it is",
+      ),
     dryRun: z
       .boolean()
       .optional()
       .describe(
-        "Preview only: report the files, skipped files and columns without linking",
+        "Preview only: report the files, skipped files, columns and modes without linking",
       ),
   })
   .strict()
@@ -100,6 +112,43 @@ const BLOCKED_MESSAGES: Record<GitHubLinkBlockedReason, string> = {
   "system-collection": "This collection can't be linked to a GitHub folder.",
 };
 
+function writeModes(bot: GitHubBotStatus): GitHubSourceMode[] {
+  return bot.status === "ready"
+    ? ["view_only", GITHUB_REVIEW_WRITE_MODE]
+    : ["view_only"];
+}
+
+function botBlockedError(bot: GitHubBotStatus) {
+  if (bot.status === "not-set-up") {
+    return new ActionContractError(
+      "Editable GitHub collections need Content's GitHub bot, which isn't set up here. Link it view only.",
+      { errorCode: "GITHUB_BOT_NOT_SET_UP", statusCode: 409 },
+    );
+  }
+  if (bot.status === "not-installed") {
+    return new ActionContractError(
+      bot.installUrl
+        ? `Content's GitHub bot isn't on this repository yet. Install it at ${bot.installUrl}, then link again.`
+        : "Content's GitHub bot isn't on this repository yet. Install it, then link again.",
+      {
+        errorCode: "GITHUB_BOT_NOT_INSTALLED",
+        statusCode: 409,
+        ...(bot.installUrl ? { details: { installUrl: bot.installUrl } } : {}),
+      },
+    );
+  }
+  if (bot.status === "suspended") {
+    return new ActionContractError(
+      "Content's GitHub bot is suspended on this repository. Someone who manages the repository can turn it back on in GitHub's settings.",
+      { errorCode: "GITHUB_BOT_SUSPENDED", statusCode: 409 },
+    );
+  }
+  return new ActionContractError(
+    "Couldn't reach GitHub to check Content's GitHub bot. Try again in a minute.",
+    { errorCode: "GITHUB_BOT_UNREACHABLE", statusCode: 503 },
+  );
+}
+
 function blockedError(blocked: GitHubLinkBlockedReason) {
   return new ActionContractError(BLOCKED_MESSAGES[blocked], {
     errorCode:
@@ -123,12 +172,14 @@ export async function linkPreviewedGitHubFolder({
   preview,
   connectionId,
   userEmail,
+  mode = "view_only",
 }: {
   database: Parameters<typeof createGitHubSourceLink>[0]["database"];
   resolved: Awaited<ReturnType<typeof resolveGitHubFolder>>;
   preview: Awaited<ReturnType<typeof previewGitHubFolder>>;
   connectionId: string | null;
   userEmail: string;
+  mode?: GitHubSourceMode;
 }) {
   const sourceId = await createGitHubSourceLink({
     database,
@@ -136,6 +187,7 @@ export async function linkPreviewedGitHubFolder({
     preview,
     connectionId,
     userEmail,
+    mode,
     // Reading GitHub takes seconds, so someone may have added a row since
     // the check above; this runs again under the collection's lock.
     assertLinkable: async (tx) => {
@@ -168,6 +220,7 @@ export async function bringInGitHubLink({
     sync = await syncGitHubSource({
       sourceId,
       budgetMs: FIRST_SYNC_BUDGET_MS,
+      trigger: "link",
     });
   } catch (error) {
     if (error instanceof ActionContractError) throw error;
@@ -204,7 +257,7 @@ export async function bringInGitHubLink({
 
 export default defineAction({
   description:
-    "Link an empty content collection to a GitHub folder, view only: each Markdown file becomes a row, frontmatter becomes read-only columns, and pushes to the branch arrive on their own. Run with dryRun first to see the file count, skipped files with reasons, and the columns and types the frontmatter becomes.",
+    "Link an empty content collection to a GitHub folder: each Markdown file becomes a row, frontmatter becomes columns, and pushes to the branch arrive on their own. View only by default; mode review lets people and agents edit the rows, with pushes merged into their edits. Run with dryRun first to see the file count, skipped files with reasons, the columns and types the frontmatter becomes, and which modes the repository allows.",
   mcpTool: true,
   // It only fills an empty collection, so it never replaces anyone's content.
   mcpAnnotations: {
@@ -244,19 +297,33 @@ export default defineAction({
       throw githubActionError(error);
     }
 
+    const mode = args.mode ?? "view_only";
+    const bot =
+      args.dryRun || mode === GITHUB_REVIEW_WRITE_MODE
+        ? await readGitHubBotStatus(resolved.location)
+        : null;
+
     if (args.dryRun) {
       return {
         dryRun: true,
         database: serializeDatabase(database),
         preview,
+        bot,
+        modes: bot ? writeModes(bot) : ["view_only"],
         canLink: blocked === null,
         blocked: blocked ? BLOCKED_MESSAGES[blocked] : null,
         blockedReason: blocked,
         summary: blocked
           ? BLOCKED_MESSAGES[blocked]
-          : `${githubPreviewSummary(preview)} Run again without dryRun to link it.`,
+          : `${githubPreviewSummary(preview)} ${
+              bot?.status === "ready"
+                ? "It can be linked view only or for review."
+                : `Mode review isn't available. ${botBlockedError(bot ?? { status: "not-set-up" }).message}`
+            } Run again without dryRun to link it.`,
       };
     }
+
+    if (bot && bot.status !== "ready") throw botBlockedError(bot);
 
     return {
       dryRun: false,
@@ -268,6 +335,7 @@ export default defineAction({
         preview,
         connectionId,
         userEmail,
+        mode,
       })),
     };
   },

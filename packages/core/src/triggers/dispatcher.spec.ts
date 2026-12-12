@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getOwnerActiveApiKey } from "../agent/production-agent.js";
 import type { RunChunkControl } from "../agent/run-manager.js";
 import type { CurrentTurnRunEvent } from "../agent/run-store.js";
 import { startIntervalJob } from "../server/interval-job.js";
@@ -4299,8 +4300,6 @@ Handle the event.`,
   });
 
   it("does not need a personal API key to run an unconditional event automation", async () => {
-    const { getOwnerActiveApiKey } =
-      await import("../agent/production-agent.js");
     vi.mocked(getOwnerActiveApiKey).mockResolvedValueOnce(undefined);
     resourceListAllOwnersMock.mockResolvedValue([
       {

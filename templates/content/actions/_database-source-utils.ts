@@ -25,6 +25,7 @@ import {
 } from "../server/lib/document-body-revision.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { syncPageLinks, syncPageLinksMany } from "../server/lib/page-links.js";
+import { analyticsSourceStatus } from "../shared/analytics-panel-source.js";
 import type {
   ContentDatabase,
   ContentDatabaseBodyHydration,
@@ -172,6 +173,12 @@ import {
   provisionContentSpaces,
 } from "./_content-spaces.js";
 import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
+import {
   lockDatabaseMemberships,
   lockExistingDatabaseMemberships,
 } from "./_database-membership-lock.js";
@@ -283,6 +290,7 @@ type SourceMetadataRecord = {
   lastReadSuspiciousEmpty?: boolean;
   activeReadSourceRowIds?: string[];
   activeReadStartedAt?: string;
+  initialImportPending?: true;
   sourceFetchState?: "idle" | "fetching" | "error";
   builderContinuationClaimId?: string;
   builderContinuationClaimOffset?: number;
@@ -590,11 +598,35 @@ function withoutReadOnlyRefreshClaim(
   return metadata;
 }
 
+export async function recordAnalyticsDashboardAudience(args: {
+  sourceId: string;
+  dashboardAudience: unknown;
+  now: string;
+}) {
+  const audience =
+    args.dashboardAudience === "public" || args.dashboardAudience === "org"
+      ? args.dashboardAudience
+      : "private";
+  await mutateContentDatabaseSourceMetadata({
+    sourceId: args.sourceId,
+    now: args.now,
+    buildPatch: (current) => ({
+      metadataJson: JSON.stringify({
+        ...(parseObject<SourceMetadataRecord>(current.metadataJson) ?? {}),
+        dashboardAudience: audience,
+      }),
+    }),
+    failureMessage:
+      "Source metadata changed repeatedly while saving the dashboard's audience.",
+  });
+}
+
 export async function recordReadOnlySourceRefreshFailure(args: {
   sourceId: string;
   refreshClaimId: string;
   message: string;
   now: string;
+  metadataPatch?: Record<string, unknown> | undefined;
 }) {
   await mutateContentDatabaseSourceMetadata({
     sourceId: args.sourceId,
@@ -606,7 +638,7 @@ export async function recordReadOnlySourceRefreshFailure(args: {
       );
       if (!metadata) return { metadataJson: current.metadataJson };
       return {
-        metadataJson: JSON.stringify(metadata),
+        metadataJson: JSON.stringify({ ...metadata, ...args.metadataPatch }),
         syncState: "error",
         freshness: "stale",
         lastError: args.message,
@@ -651,6 +683,7 @@ function normalizeSourceType(
     value === "builder-cms" ||
     value === "local-table" ||
     value === "notion-database" ||
+    value === "analytics-panel" ||
     value === "local-folder" ||
     value === "github" ||
     value === "github-pull-requests"
@@ -746,6 +779,7 @@ function sourceMetadataLabel(
   if (sourceType === "builder-cms") return `builder.cms.${sourceTable}`;
   if (sourceType === "local-table") return `local.table.${sourceTable}`;
   if (sourceType === "notion-database") return `notion.database.${sourceTable}`;
+  if (sourceType === "analytics-panel") return `analytics.panel.${sourceTable}`;
   if (sourceType === "local-folder") return `local.folder.${sourceTable}`;
   if (sourceType === "github") return `github.folder.${sourceTable}`;
   if (sourceType === "github-pull-requests") {
@@ -6580,6 +6614,9 @@ async function loadSourceSnapshot(
         sourceType === "github-pull-requests"
           ? githubPullRequestsSourceStatus(metadata)
           : undefined,
+      ...(sourceType === "analytics-panel"
+        ? { analytics: analyticsSourceStatus(metadata) }
+        : {}),
     },
     fields,
     rows,
@@ -6726,6 +6763,20 @@ export function serializeSourceMetadataRecord(args: {
       label: sourceMetadataLabel(args.sourceType, args.sourceTable),
     });
   }
+  if (args.sourceType === "analytics-panel") {
+    return JSON.stringify({
+      primaryKey: "id",
+      titleField: "title",
+      naturalKeyField: null,
+      pushMode: "none",
+      pushModeLabel: "Read only",
+      pushModeDescription:
+        "Analytics panel sources are read-only: Content keeps a copy of the panel's rows.",
+      notes:
+        "Rows are read from the saved Analytics panel as the person who refreshes them; nothing is written back.",
+      label: sourceMetadataLabel(args.sourceType, args.sourceTable),
+    });
+  }
   return JSON.stringify({
     primaryKey: "id",
     titleField: "title",
@@ -6751,6 +6802,7 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[];
   existingMetadataJson?: string | null;
   completedBuilderContinuationClaimId?: string;
+  initialImport?: boolean;
 }) {
   const existingMetadata = parseObject<SourceMetadataRecord>(
     args.existingMetadataJson,
@@ -6792,6 +6844,19 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
           ? "error"
           : "idle"),
   };
+  const readCompleted =
+    metadata.sourceFetchState === "idle" &&
+    args.readState === "live" &&
+    args.suspiciousEmpty !== true;
+  if (
+    !readCompleted &&
+    (args.initialImport === true ||
+      existingMetadata?.initialImportPending === true)
+  ) {
+    metadata.initialImportPending = true;
+  } else {
+    delete metadata.initialImportPending;
+  }
   if (
     args.completedBuilderContinuationClaimId &&
     existingMetadata?.builderContinuationClaimId ===
@@ -6877,7 +6942,7 @@ export function sourceCapabilitiesForType(
       githubPullRequestsSourceCapabilities(),
     );
   }
-  if (sourceType === "notion-database") {
+  if (sourceType === "notion-database" || sourceType === "analytics-panel") {
     return serializeSourceCapabilitiesRecord({
       canRefresh: true,
       canCreateChangeSets: false,
@@ -8692,6 +8757,7 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
   existingSourceRows?: ContentDatabaseSourceRecordRowDb[];
   skipTitleDedup?: boolean;
   unmatchedDocumentIds?: ReadonlySet<string>;
+  rowCreatedWebhooks?: boolean;
 }): Promise<{
   imported: number;
   importedEntriesByDocumentId: Map<string, BuilderCmsSourceEntry>;
@@ -9002,6 +9068,7 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
             builderEntriesByDocumentId: importedEntriesByDocumentId,
           });
           const insertedItemIds = new Set<string>();
+          let webhookEvents = 0;
           await db.transaction(async (tx) => {
             for (const chunk of chunks(
               documentRows,
@@ -9036,7 +9103,25 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
               args.now,
               args.database.ownerEmail,
             );
+            if (args.rowCreatedWebhooks) {
+              webhookEvents = await enqueueRowCreatedWebhooks(
+                tx as unknown as ReturnType<typeof getDb>,
+                itemRows.flatMap((item) =>
+                  item.id && insertedItemIds.has(item.id)
+                    ? [
+                        {
+                          database: args.database,
+                          itemId: item.id,
+                          documentId: item.documentId,
+                        },
+                      ]
+                    : [],
+                ),
+                "sync",
+              );
+            }
           });
+          sendQueuedContentWebhooks(webhookEvents);
 
           const importedItems: ContentDatabaseItem[] = itemRows
             .filter((item) => insertedItemIds.has(item.id!))
@@ -9134,6 +9219,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
   runFullRefresh?: boolean;
   finishPagination?: boolean;
   refreshClaimId?: string;
+  trigger?: ContentSourceSyncTrigger;
 }) {
   const setupPromise = sourceSetupPayload(args.database.id);
   const db = getDb();
@@ -9153,6 +9239,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.lastReadNextOffset > 0
       ? sourceMetadata.lastReadNextOffset
       : 0;
+  const continuesInitialImport = sourceMetadata.initialImportPending === true;
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -9337,6 +9424,32 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       importedEntriesByDocumentId,
     });
   let importedEntriesByDocumentId = new Map<string, BuilderCmsSourceEntry>();
+  let importedRows = 0;
+  const reportSync = async (state: "synced" | "partial") => {
+    const queued = await enqueueSourceSyncedWebhooks(getDb(), {
+      database: args.database,
+      source: {
+        id: args.source.id,
+        type: args.source.sourceType,
+        name: args.source.sourceName,
+      },
+      trigger: args.trigger ?? "manual",
+      state,
+      firstImport: continuesInitialImport,
+      created: importedRows,
+      updated: null,
+      renamed: 0,
+      trashed: 0,
+      remaining: state === "partial" ? null : 0,
+    }).catch((error: unknown) => {
+      console.warn(
+        "[builder-cms-source] couldn't queue the refresh's source.synced webhooks:",
+        error instanceof Error ? error.message : String(error),
+      );
+      return 0;
+    });
+    sendQueuedContentWebhooks(queued);
+  };
   if (builderRead.state === "live") {
     const matchedBeforeImport = matchSettledEntries();
     const importResult = await importBuilderCmsEntriesAsDatabaseItems({
@@ -9351,8 +9464,10 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
           .map((item) => item.document.id)
           .filter((documentId) => !matchedBeforeImport.has(documentId)),
       ),
+      rowCreatedWebhooks: !continuesInitialImport,
     });
     importedEntriesByDocumentId = importResult.importedEntriesByDocumentId;
+    importedRows = importResult.imported;
     if (importResult.imported > 0) {
       const existingItemIds = new Set(response.items.map((item) => item.id));
       const importedItems = importResult.importedItems.filter(
@@ -9504,6 +9619,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       activeReadStartedAt: readStartedAt,
       refreshClaimId: args.refreshClaimId,
     });
+    await reportSync(hasMore ? "partial" : "synced");
     return;
   }
 
@@ -9598,6 +9714,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     syncState: "idle",
     refreshClaimId: args.refreshClaimId,
   });
+  await reportSync("synced");
 }
 
 function valueText(value: DocumentPropertyValue) {
@@ -9814,6 +9931,8 @@ export async function insertSecondarySource(args: {
   return sourceId;
 }
 
+const SOURCE_ROW_INSERT_CHUNK = 500;
+
 export async function storeSecondarySourceRows(args: {
   sourceId: string;
   ownerEmail: string;
@@ -9884,33 +10003,41 @@ export async function storeSecondarySourceRows(args: {
           .filter((documentId): documentId is string => !!documentId),
       });
     }
-    if (args.entries.length === 0) return;
-    await tx.insert(schema.contentDatabaseSourceRows).values(
-      args.entries.map((entry, index) => ({
-        id: crypto.randomUUID(),
-        ownerEmail: args.ownerEmail,
-        sourceId: args.sourceId,
-        databaseItemId: "",
-        documentId: "",
-        sourceRowId: entry.id || `${args.sourceType}-${index + 1}`,
-        sourceQualifiedId: `${args.sourceType}://${args.sourceTable}/${
-          entry.id || index + 1
-        }`,
-        sourceDisplayKey:
-          entry.title.trim() || `${args.sourceTable}-${index + 1}`,
-        sourceValuesJson: JSON.stringify(entry.sourceValues),
-        provenance:
-          args.sourceType === "notion-database"
-            ? "Notion database read adapter"
+    const rowValues = args.entries.map((entry, index) => ({
+      id: crypto.randomUUID(),
+      ownerEmail: args.ownerEmail,
+      sourceId: args.sourceId,
+      databaseItemId: "",
+      documentId: "",
+      sourceRowId: entry.id || `${args.sourceType}-${index + 1}`,
+      sourceQualifiedId: `${args.sourceType}://${args.sourceTable}/${
+        entry.id || index + 1
+      }`,
+      sourceDisplayKey:
+        entry.title.trim() || `${args.sourceTable}-${index + 1}`,
+      sourceValuesJson: JSON.stringify(entry.sourceValues),
+      provenance:
+        args.sourceType === "notion-database"
+          ? "Notion database read adapter"
+          : args.sourceType === "analytics-panel"
+            ? "Analytics panel read adapter"
             : "secondary source row",
-        syncState: "linked" as const,
-        freshness: "fresh" as const,
-        lastSyncedAt: args.now,
-        lastSourceUpdatedAt: entry.updatedAt || args.now,
-        createdAt: args.now,
-        updatedAt: args.now,
-      })),
-    );
+      syncState: "linked" as const,
+      freshness: "fresh" as const,
+      lastSyncedAt: args.now,
+      lastSourceUpdatedAt: entry.updatedAt || args.now,
+      createdAt: args.now,
+      updatedAt: args.now,
+    }));
+    for (
+      let start = 0;
+      start < rowValues.length;
+      start += SOURCE_ROW_INSERT_CHUNK
+    ) {
+      await tx
+        .insert(schema.contentDatabaseSourceRows)
+        .values(rowValues.slice(start, start + SOURCE_ROW_INSERT_CHUNK));
+    }
   });
 }
 
@@ -9930,9 +10057,6 @@ export async function seedSecondarySourceFields(args: {
   const existingBySourceFieldKey = new Map(
     existingFields.map((field) => [field.sourceFieldKey, field]),
   );
-  await db
-    .delete(schema.contentDatabaseSourceFields)
-    .where(eq(schema.contentDatabaseSourceFields.sourceId, args.sourceId));
   const fieldTypeByKey = new Map(
     args.modelFields.map((field) => [
       field.name,
@@ -9953,47 +10077,53 @@ export async function seedSecondarySourceFields(args: {
       keys.add(field.name);
     }
   }
-  if (keys.size === 0) return;
-  await db.insert(schema.contentDatabaseSourceFields).values(
-    [...keys].map((key) => {
-      const unprefixedKey = key.replace(/^data\./, "");
-      const existing =
-        existingBySourceFieldKey.get(key) ??
-        (key.startsWith("data.")
-          ? existingBySourceFieldKey.get(unprefixedKey)
-          : existingBySourceFieldKey.get(`data.${key}`));
-      const modelField =
-        modelFieldByName.get(key) ?? modelFieldByName.get(unprefixedKey);
-      return {
-        id: crypto.randomUUID(),
-        ownerEmail: args.ownerEmail,
-        sourceId: args.sourceId,
-        propertyId: existing?.propertyId ?? null,
-        localFieldKey: existing?.localFieldKey ?? key,
-        sourceFieldKey: key,
-        sourceFieldLabel:
-          modelField?.label ??
-          existing?.sourceFieldLabel ??
-          builderCmsModelFieldLabel(key),
-        sourceFieldType:
-          fieldTypeByKey.get(key) ??
-          fieldTypeByKey.get(unprefixedKey) ??
-          existing?.sourceFieldType ??
-          "text",
-        mappingType: "property" as const,
-        writeOwner: "source" as const,
-        readOnly: 1,
-        provenance:
-          args.sourceType === "notion-database"
-            ? "Notion database read adapter"
+  const fieldValues = [...keys].map((key) => {
+    const unprefixedKey = key.replace(/^data\./, "");
+    const existing =
+      existingBySourceFieldKey.get(key) ??
+      (key.startsWith("data.")
+        ? existingBySourceFieldKey.get(unprefixedKey)
+        : existingBySourceFieldKey.get(`data.${key}`));
+    const modelField =
+      modelFieldByName.get(key) ?? modelFieldByName.get(unprefixedKey);
+    return {
+      id: crypto.randomUUID(),
+      ownerEmail: args.ownerEmail,
+      sourceId: args.sourceId,
+      propertyId: existing?.propertyId ?? null,
+      localFieldKey: existing?.localFieldKey ?? key,
+      sourceFieldKey: key,
+      sourceFieldLabel:
+        modelField?.label ??
+        existing?.sourceFieldLabel ??
+        builderCmsModelFieldLabel(key),
+      sourceFieldType:
+        fieldTypeByKey.get(key) ??
+        fieldTypeByKey.get(unprefixedKey) ??
+        existing?.sourceFieldType ??
+        "text",
+      mappingType: "property" as const,
+      writeOwner: "source" as const,
+      readOnly: 1,
+      provenance:
+        args.sourceType === "notion-database"
+          ? "Notion database read adapter"
+          : args.sourceType === "analytics-panel"
+            ? "Analytics panel read adapter"
             : "secondary source field",
-        freshness: "fresh" as const,
-        lastSyncedAt: args.now,
-        createdAt: existing?.createdAt ?? args.now,
-        updatedAt: args.now,
-      };
-    }),
-  );
+      freshness: "fresh" as const,
+      lastSyncedAt: args.now,
+      createdAt: existing?.createdAt ?? args.now,
+      updatedAt: args.now,
+    };
+  });
+  await db.transaction(async (tx) => {
+    await tx
+      .delete(schema.contentDatabaseSourceFields)
+      .where(eq(schema.contentDatabaseSourceFields.sourceId, args.sourceId));
+    if (fieldValues.length === 0) return;
+    await tx.insert(schema.contentDatabaseSourceFields).values(fieldValues);
+  });
 }
 
 export async function writeSourceFederation(args: {
@@ -10032,6 +10162,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[] | undefined;
   suspiciousEmpty?: boolean;
   refreshClaimId?: string | undefined;
+  initialImport?: boolean;
 }) {
   const db = getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -10084,6 +10215,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         builderModelFields: args.builderModelFields,
         existingMetadataJson: currentSource.metadataJson,
         completedBuilderContinuationClaimId: args.refreshClaimId,
+        initialImport: args.initialImport === true,
       }),
     });
     const updated = await db

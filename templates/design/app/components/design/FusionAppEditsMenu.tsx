@@ -16,7 +16,6 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { MagicWandIcon } from "@radix-ui/react-icons";
-import { IconWand } from "@tabler/icons-react";
 
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
@@ -82,7 +81,7 @@ export function FusionAppEditsMenu({ designId }: FusionAppEditsMenuProps) {
       >
         <MenuItem
           disabled={applying}
-          leading={applying ? <Spinner /> : <IconWand />}
+          leading={applying ? <Spinner /> : <MagicWandIcon />}
           onClick={() =>
             applyEditsMutation.mutate(
               { designId },

@@ -21,10 +21,10 @@ import {
   DialogTitle,
 } from "@agent-native/toolkit/ui/base-ui/dialog";
 import {
-  IconAlertTriangle,
-  IconLayoutColumns,
-  IconLayoutRows,
-} from "@tabler/icons-react";
+  ColumnsIcon,
+  ExclamationTriangleIcon,
+  RowsIcon,
+} from "@radix-ui/react-icons";
 import type { ReactNode } from "react";
 
 import type { AutoLayoutSuggestion } from "../../pages/design-editor/auto-layout-suggestion";
@@ -44,7 +44,7 @@ export function AutoLayoutSuggestionDialog({
 }: AutoLayoutSuggestionDialogProps) {
   const t = useT();
   const DirectionIcon =
-    suggestion?.direction === "row" ? IconLayoutRows : IconLayoutColumns;
+    suggestion?.direction === "row" ? RowsIcon : ColumnsIcon;
   const warningLabels = suggestion?.warnings.map((warning) =>
     t(`designEditor.autoLayoutSuggestion.warnings.${warning}`),
   );
@@ -120,7 +120,7 @@ export function AutoLayoutSuggestionDialog({
             {warningLabels && warningLabels.length > 0 ? (
               <Callout color="warning">
                 <CalloutIcon>
-                  <IconAlertTriangle />
+                  <ExclamationTriangleIcon />
                 </CalloutIcon>
                 <CalloutText>{warningLabels.join(" ")}</CalloutText>
               </Callout>

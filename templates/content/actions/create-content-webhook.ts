@@ -14,6 +14,7 @@ import {
 import { firstRow } from "../server/lib/first-row.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import {
+  CONTENT_WEBHOOK_COLLECTION_EVENT_TYPES,
   CONTENT_WEBHOOK_EVENT_TYPES,
   contentWebhookOutputSchema,
   resolveContentWebhookScope,
@@ -68,7 +69,7 @@ async function assertPropertiesInScope(
 export default defineAction({
   requiresSignedInBrowser: true,
   description:
-    "Register a webhook: Content sends a signed POST to a public HTTPS URL when a property changes on a collection's rows or on one page, or when a comment there is created or resolved. Returns the signing secret once; store it, because list-content-webhooks never shows it again. Deliveries follow Standard Webhooks (webhook-id, webhook-timestamp, webhook-signature headers), are retried for about a day, and repeat the same event id on every retry. Requires admin access to the collection or page, and a person's approval of each registration. Only edits to a value send property.changed; deleting properties, rows or pages, type changes that clear values, imports, and source syncs send no events.",
+    "Register a webhook: Content sends a signed POST to a public HTTPS URL when a row is added to a collection, when a connected source's sync changes its rows, when a property changes on a collection's rows or on one page, or when a comment there is created or resolved. Returns the signing secret once; store it, because list-content-webhooks never shows it again. Deliveries follow Standard Webhooks (webhook-id, webhook-timestamp, webhook-signature headers), are retried for about a day, and repeat the same event id on every retry. Requires admin access to the collection or page, and a person's approval of each registration. Only edits to a value send property.changed; deleting properties, rows or pages, and type changes that clear values, send no events.",
   mcpTool: true,
   // It adds a webhook and overwrites nothing, but every later change on the
   // collection or page is sent to the URL it names.
@@ -104,14 +105,14 @@ export default defineAction({
       .array(z.enum(CONTENT_WEBHOOK_EVENT_TYPES))
       .min(1)
       .describe(
-        "Events to send: property.changed (old and new value of one property when a value is edited; creating, importing, syncing or duplicating rows sends none yet), comment.created (a comment added in Content; comments brought in by Notion comment sync send none yet), comment.resolved (reopening a thread sends none)",
+        "Events to send: row.created (a new row in the collection, once per row, with its title, the values it was saved with and how it was added: app, agent, slack, form, duplicate, sync or automation; a source's first import sends source.synced instead), source.synced (a GitHub folder, GitHub pull request or Builder sync run that added, changed, renamed or removed rows, with its counts), property.changed (old and new value of one property when a value is edited; a new row's values come in its row.created instead), comment.created (a comment added in Content; comments brought in by Notion comment sync send none yet), comment.resolved (reopening a thread sends none). row.created and source.synced need databaseId.",
       ),
     propertyIds: z
       .array(z.string())
       .min(1)
       .optional()
       .describe(
-        "Send property.changed only for these property IDs; omit to send every property. An empty list is refused.",
+        "Send property.changed only for these property IDs, and carry only their values in row.created; omit for every property. An empty list is refused.",
       ),
     description: z
       .string()
@@ -153,6 +154,21 @@ export default defineAction({
       );
     }
     const scope = await resolveContentWebhookScope(args);
+    const collectionEvents = args.events.filter((event) =>
+      (CONTENT_WEBHOOK_COLLECTION_EVENT_TYPES as readonly string[]).includes(
+        event,
+      ),
+    );
+    if (scope.scopeType === "document" && collectionEvents.length) {
+      throw new ActionContractError(
+        `${collectionEvents.join(" and ")} ${collectionEvents.length > 1 ? "are" : "is"} about a whole collection, so it needs databaseId, not documentId.`,
+        {
+          errorCode: "WEBHOOK_EVENT_NEEDS_COLLECTION",
+          details: { events: collectionEvents },
+          statusCode: 400,
+        },
+      );
+    }
     const propertyIds = args.propertyIds
       ? [...new Set(args.propertyIds)]
       : null;

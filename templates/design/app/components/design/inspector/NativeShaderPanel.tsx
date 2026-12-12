@@ -30,6 +30,13 @@ import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
 import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  ChevronDownIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
 import { resolveCodeLayerTarget } from "@shared/code-layer";
 import { memoizeByContent } from "@shared/memoize-by-content";
 import { nativeEffectAnimationCapability } from "@shared/native-effect-animation-capability";
@@ -62,15 +69,7 @@ import {
   type EffectRecordValue,
   type EffectValue,
 } from "@shared/native-effects";
-import {
-  IconChevronDown,
-  IconEye,
-  IconEyeOff,
-  IconMinus,
-  IconPlus,
-  IconSparkles,
-  IconWaveSine,
-} from "@tabler/icons-react";
+import { IconSparkles, IconWaveSine } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
@@ -296,7 +295,7 @@ function RecordArrayPropertyControl({
           }
           color="gray"
         >
-          <IconPlus aria-hidden="true" />
+          <PlusIcon aria-hidden="true" />
           {addLabel}
         </Button>
       </div>
@@ -322,7 +321,7 @@ function RecordArrayPropertyControl({
                   }
                 >
                   <span className="truncate">{rowName}</span>
-                  <IconChevronDown
+                  <ChevronDownIcon
                     aria-hidden="true"
                     className="size-4 shrink-0 transition-transform group-data-[panel-open]:rotate-180"
                   />
@@ -340,7 +339,7 @@ function RecordArrayPropertyControl({
                   }
                   color="gray"
                 >
-                  <IconMinus aria-hidden="true" />
+                  <MinusIcon aria-hidden="true" />
                 </IconButton>
               </div>
               <CollapsiblePanel>
@@ -1126,7 +1125,7 @@ function PropertyControls({
               }
             >
               {groupKey ? t(groupKey) : group}
-              <IconChevronDown
+              <ChevronDownIcon
                 aria-hidden="true"
                 className="collapsible-chevron"
               />
@@ -1157,7 +1156,7 @@ function PropertyControls({
               }
             >
               {t(group.labelKey)}
-              <IconChevronDown
+              <ChevronDownIcon
                 aria-hidden="true"
                 className="collapsible-chevron"
               />
@@ -1288,9 +1287,9 @@ export function NativeShaderEffectSection({
                   }
                 >
                   {instance.enabled ? (
-                    <IconEye className="size-3.5" />
+                    <EyeOpenIcon className="size-3.5" />
                   ) : (
-                    <IconEyeOff className="size-3.5" />
+                    <EyeClosedIcon className="size-3.5" />
                   )}
                 </SectionIconButton>
                 <SectionIconButton
@@ -1303,7 +1302,7 @@ export function NativeShaderEffectSection({
                     })
                   }
                 >
-                  <IconMinus className="size-3.5" />
+                  <MinusIcon className="size-3.5" />
                 </SectionIconButton>
               </div>
             </InspectorGrid>
@@ -1624,7 +1623,7 @@ export function NativeShaderPanel({
                   }
                   color="gray"
                 >
-                  <IconMinus />
+                  <MinusIcon />
                 </IconButton>
               ) : null}
             </div>

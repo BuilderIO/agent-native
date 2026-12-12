@@ -407,7 +407,8 @@ export const NarrowPageList: StoryObj<typeof Demo> = {
   render: function NarrowPageListExample() {
     const [page, setPage] = React.useState("library");
     return (
-      <div style={{ inlineSize: 160 }}>
+      // oracle-change: Page rows reserve the layer tree's 24px disclosure column, so the narrow width grows by the same 24px.
+      <div style={{ inlineSize: 184 }}>
         <DesignFilePageList
           label="Pages"
           value={page}

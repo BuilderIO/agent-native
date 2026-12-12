@@ -9,6 +9,8 @@ import {
 import {
   LOAD_TIMEOUT_MS,
   baselineSection,
+  catalogBaselineForApps,
+  catalogTemplateScope,
   loadAppCatalogs,
   undecidedMcpActions,
   type AppCatalog,
@@ -41,10 +43,18 @@ describe("MCP parity with each app's own agent", () => {
     apps = await loadAppCatalogs();
   }, LOAD_TIMEOUT_MS);
 
-  it("has a section for every app, plus core, and nothing else", () => {
+  it("finds the full app catalog inventory", ({ skip }) => {
+    skip(
+      catalogTemplateScope.isScoped,
+      "The full catalog count requires an unscoped run",
+    );
     expect(apps.length).toBeGreaterThan(10);
-    expect(Object.keys(GAPS).sort()).toEqual(
-      [...apps.map((app) => app.appId), "core"].sort(),
+  });
+
+  it("has a section for every app, plus core, and nothing else", () => {
+    const sections = [...apps.map((app) => app.appId), "core"];
+    expect(Object.keys(catalogBaselineForApps(GAPS, sections)).sort()).toEqual(
+      sections.sort(),
     );
   });
 
@@ -68,7 +78,9 @@ describe("MCP parity with each app's own agent", () => {
 
   it("keeps the baseline limited to actions that are still undecided", () => {
     const undecided = undecidedIds();
-    const stale = Object.entries(GAPS).flatMap(([section, names]) =>
+    const appSections = apps.map((app) => app.appId);
+    const baseline = catalogBaselineForApps(GAPS, appSections);
+    const stale = Object.entries(baseline).flatMap(([section, names]) =>
       names
         .filter((name) => !undecided.has(`${section}/${name}`))
         .map((name) => `${section}/${name}`),
@@ -80,7 +92,10 @@ describe("MCP parity with each app's own agent", () => {
   });
 
   it("lists each action once, sorted", () => {
-    for (const [section, names] of Object.entries(GAPS)) {
+    const sections = [...apps.map((app) => app.appId), "core"];
+    for (const [section, names] of Object.entries(
+      catalogBaselineForApps(GAPS, sections),
+    )) {
       expect(names, section).toEqual([...new Set(names)].sort());
     }
   });

@@ -1,4 +1,8 @@
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -11,6 +15,13 @@ import type {
   ContentDatabaseSourceType,
 } from "../shared/api.js";
 import { sanitizeNormalizationFormula } from "../shared/properties.js";
+import {
+  ANALYTICS_SOURCE_MAX_ROWS,
+  analyticsPanelSourceName,
+  analyticsMatchColumnProblem,
+  analyticsPanelSourceTableFromInput,
+  analyticsSourceStillFits,
+} from "./_analytics-panel-source-adapter.js";
 import {
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
@@ -48,7 +59,13 @@ import { resolveReadableLocalTableSource } from "./_local-table-source.js";
 import { listPropertiesForDatabase } from "./_property-utils.js";
 
 const sourceTypeSchema = z
-  .enum(["mock-local", "builder-cms", "local-table", "notion-database"])
+  .enum([
+    "mock-local",
+    "builder-cms",
+    "local-table",
+    "notion-database",
+    "analytics-panel",
+  ])
   .default("mock-local");
 const BUILDER_CMS_ATTACH_INITIAL_PAGES = 1;
 const BUILDER_CMS_ATTACH_METADATA_LIMIT = 10_000;
@@ -178,6 +195,7 @@ export function builderCmsAttachReadMetadata(read: BuilderCmsReadResult) {
     sourceFetchState,
     activeReadSourceRowIds: builderReadActiveSourceRowIds(read),
     syncState,
+    initialImport: true,
   };
 }
 
@@ -282,13 +300,18 @@ async function readDetailsSourceCandidate(args: {
   limit: number;
   offset: number;
   now: string;
+  documentId: string;
 }) {
   const adapter = getContentDatabaseSourceAdapter(args.sourceType);
   if (adapter) {
     const read = await adapter.read({
       sourceTable: args.sourceTable,
-      limit: args.limit,
+      limit:
+        args.sourceType === "analytics-panel"
+          ? ANALYTICS_SOURCE_MAX_ROWS
+          : args.limit,
       offset: args.offset,
+      documentId: args.documentId,
     });
     return {
       readState: read.state,
@@ -335,9 +358,16 @@ async function readDetailsSourceCandidate(args: {
   };
 }
 
+function relationshipModeFor(args: {
+  relationshipMode?: "items" | "details" | undefined;
+  mode?: "replace" | "add" | undefined;
+}) {
+  return args.relationshipMode ?? (args.mode === "add" ? "items" : undefined);
+}
+
 export default defineAction({
   description:
-    "Attach or replace a safe local source binding for a content collection. Builder CMS bindings store source metadata, field mappings, row identity, provenance, freshness, capabilities, and local-only diff state without calling external APIs.",
+    "Attach or replace a safe local source binding for a content collection. Builder CMS bindings store source metadata, field mappings, row identity, provenance, freshness, capabilities, and local-only diff state without calling external APIs. An Analytics panel (sourceType analytics-panel, sourceTable the panel's copied link) adds its rows' columns as read-only details joined on a match key.",
   schema: z.object({
     databaseId: z.string().optional().describe("Collection ID"),
     documentId: z.string().optional().describe("Collection document/page ID"),
@@ -351,7 +381,9 @@ export default defineAction({
     sourceTable: z
       .string()
       .optional()
-      .describe("Source table/model name, for example content_items."),
+      .describe(
+        "Source table/model name, for example content_items. For analytics-panel, the panel's copied link.",
+      ),
     builderFieldPaths: z.array(z.string().max(500)).max(200).optional(),
     relationshipMode: z
       .enum(["items", "details"])
@@ -392,16 +424,38 @@ export default defineAction({
         "sourceTable must be a Notion data-source ID returned by list-notion-database-sources.",
       );
     }
+    const analyticsSourceTable =
+      sourceType === "analytics-panel"
+        ? analyticsPanelSourceTableFromInput(args.sourceTable ?? "")
+        : null;
+    if (sourceType === "analytics-panel" && !analyticsSourceTable) {
+      fail(
+        "That isn't a panel link from this workspace's Analytics. Use Copy link on the dashboard panel.",
+        { errorCode: "analytics_source_link_invalid", statusCode: 400 },
+      );
+    }
     const sourceName =
       args.sourceName?.trim() ||
       (sourceType === "builder-cms"
         ? "Builder CMS"
         : sourceType === "notion-database"
           ? "Notion database"
-          : "Mock local source");
+          : sourceType === "analytics-panel"
+            ? "Analytics panel"
+            : "Mock local source");
     const sourceTable =
-      args.sourceTable?.trim() ||
-      (sourceType === "builder-cms" ? "blog_article" : "content_items");
+      analyticsSourceTable ??
+      (args.sourceTable?.trim() ||
+        (sourceType === "builder-cms" ? "blog_article" : "content_items"));
+    if (
+      sourceType === "analytics-panel" &&
+      relationshipModeFor(args) !== "details"
+    ) {
+      fail(
+        "Analytics panels are read-only detail sources for now. Add one with a match key to put its columns on the rows you already have.",
+        { errorCode: "analytics_source_details_only", statusCode: 400 },
+      );
+    }
 
     let existingSource = await getExistingSource(database.id);
     assertNotGitHubSource(existingSource);
@@ -412,8 +466,24 @@ export default defineAction({
       await resolveReadableLocalTableSource(sourceTable);
     }
 
-    const relationshipMode =
-      args.relationshipMode ?? (args.mode === "add" ? "items" : undefined);
+    const relationshipMode = relationshipModeFor(args);
+    const assertAnalyticsMatchColumn = (candidate: {
+      modelFields: BuilderCmsModelFieldSummary[];
+      adapterMetadata?: Record<string, unknown> | undefined;
+    }) => {
+      if (sourceType !== "analytics-panel" || !args.join) return;
+      const problem = analyticsMatchColumnProblem({
+        fields: candidate.modelFields,
+        keyField: args.join.secondary.keyField,
+        metadata: candidate.adapterMetadata,
+      });
+      if (problem) {
+        fail(problem, {
+          errorCode: "analytics_source_key_missing",
+          statusCode: 400,
+        });
+      }
+    };
 
     assertDetailsSourceJoin({
       relationshipMode,
@@ -430,14 +500,18 @@ export default defineAction({
       })
     ) {
       initialDetailsSource = await readBeforeLocalDetailsBootstrap({
-        readCandidate: () =>
-          readDetailsSourceCandidate({
+        readCandidate: async () => {
+          const candidate = await readDetailsSourceCandidate({
             sourceType,
             sourceTable,
             limit: args.limit,
             offset: args.offset,
             now,
-          }),
+            documentId: database.documentId,
+          });
+          assertAnalyticsMatchColumn(candidate);
+          return candidate;
+        },
         bootstrapLocalSource: async () => {
           const setup = await sourceSetupPayload(database.id);
           const localSourceId = await replaceSourceMetadata({
@@ -487,16 +561,51 @@ export default defineAction({
           limit: args.limit,
           offset: args.offset,
           now,
+          documentId: database.documentId,
         }));
+
+      assertAnalyticsMatchColumn({ modelFields, adapterMetadata });
 
       const secondaryId = await insertSecondarySource({
         database,
         expectedPrimarySourceId: existingSource.id,
         sourceType,
-        sourceName,
+        sourceName:
+          sourceType === "analytics-panel" && !args.sourceName?.trim()
+            ? (analyticsPanelSourceName(adapterMetadata) ?? sourceName)
+            : sourceName,
         sourceTable,
         now,
       });
+      if (sourceType === "analytics-panel") {
+        await updateReadOnlySourceMetadata({
+          sourceId: secondaryId,
+          sourceType,
+          sourceTable,
+          fetchedAt: adapterFetchedAt,
+          now,
+          message: adapterMessage,
+          metadata: adapterMetadata,
+        });
+        const removeSource = () =>
+          getDb()
+            .delete(schema.contentDatabaseSources)
+            .where(eq(schema.contentDatabaseSources.id, secondaryId));
+        const problem = await analyticsSourceStillFits({
+          documentId: database.documentId,
+          metadata: adapterMetadata ?? {},
+        }).catch(async (error: unknown) => {
+          await removeSource();
+          throw error;
+        });
+        if (problem) {
+          await removeSource();
+          fail(problem, {
+            errorCode: "analytics_source_too_wide",
+            statusCode: 403,
+          });
+        }
+      }
       await storeSecondarySourceRows({
         sourceId: secondaryId,
         ownerEmail: database.ownerEmail,

@@ -4,6 +4,8 @@ import { sessionResolutionFailure } from "./session-resolution-errors.js";
 
 const mocks = vi.hoisted(() => ({
   awaitBootstrap: vi.fn(async () => {}),
+  captureError: vi.fn(),
+  setResponseHeader: vi.fn(),
   emitter: { on: vi.fn() },
   execute: vi.fn(),
   getH3App: vi.fn(),
@@ -39,6 +41,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("h3", () => ({
   defineEventHandler: (handler: unknown) => handler,
   getMethod: (event: { method: string }) => event.method,
+  setResponseHeader: mocks.setResponseHeader,
   setResponseStatus: (event: { status?: number }, status: number) => {
     event.status = status;
   },
@@ -90,6 +93,9 @@ vi.mock("../sharing/access.js", () => ({
 }));
 vi.mock("./auth.js", () => ({
   getSession: mocks.getSession,
+}));
+vi.mock("./capture-error.js", () => ({
+  captureError: mocks.captureError,
 }));
 vi.mock("./core-routes-plugin.js", () => ({
   FRAMEWORK_ROUTE_PREFIX: "/_agent-native",
@@ -388,6 +394,70 @@ describe("collab lazy source seeding", () => {
 
     await expect(handler(makeEvent())).resolves.toEqual({ error: "Not found" });
     expect(mocks.execute).not.toHaveBeenCalled();
+  });
+
+  it("answers a transient database failure during access with a sanitized 503", async () => {
+    const diagnostic =
+      "server login has been failing, cached error: the database system is in recovery mode (server_login_retry)";
+    const cause = Object.assign(new Error(diagnostic), { code: "57P03" });
+    mocks.resolveAccess.mockRejectedValue(cause);
+    const handler = await mountCollabHandler({
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => "design-1",
+      },
+    });
+    const event = makeEvent() as ReturnType<typeof makeEvent> & {
+      status?: number;
+    };
+
+    const response = await handler(event);
+
+    expect(event.status).toBe(503);
+    expect(mocks.setResponseHeader).toHaveBeenCalledWith(
+      event,
+      "Retry-After",
+      "5",
+    );
+    expect(response).toEqual({
+      error: "The database is temporarily unavailable. Please retry.",
+      code: "database_unavailable",
+    });
+    expect(JSON.stringify(response)).not.toContain("server_login_retry");
+    expect(mocks.captureError).toHaveBeenCalledOnce();
+    expect(mocks.captureError).toHaveBeenCalledWith(
+      expect.objectContaining({ cause }),
+      expect.objectContaining({
+        route: "/_agent-native/collab/:docId/:action",
+        errorMessagePolicy: "omit",
+        tags: expect.objectContaining({ failureClass: "transient-database" }),
+      }),
+    );
+    expect(mocks.getCollabState).not.toHaveBeenCalled();
+  });
+
+  it("rethrows a connection-like error with no database provenance", async () => {
+    const error = new Error("Connection terminated unexpectedly");
+    mocks.resolveAccess.mockRejectedValue(error);
+    const handler = await mountCollabHandler({
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => "design-1",
+      },
+    });
+    const event = makeEvent();
+
+    await expect(handler(event)).rejects.toBe(error);
+
+    expect(mocks.captureError).not.toHaveBeenCalled();
+    expect(mocks.setResponseHeader).not.toHaveBeenCalledWith(
+      event,
+      "Retry-After",
+      expect.anything(),
+    );
+    expect(mocks.getCollabState).not.toHaveBeenCalled();
   });
 
   it("allows viewers to post resource awareness within the payload limit", async () => {

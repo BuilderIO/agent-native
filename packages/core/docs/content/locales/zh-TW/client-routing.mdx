@@ -53,6 +53,8 @@ Agent-Native 應用程式使用**React Router v8**，並透過來自 `@react-rou
 
 在 Chat 中，依首頁路徑設定，`rootAuth: true` 可能在 React Router 到達 `_index.tsx` 前於 `/` 回傳登入頁。請在認證外掛自訂此回應。
 
+`app.homePath` 是已登入使用者進入的私有路由，預設為 `/home`。當它不是 `/` 時，`/` 上提供的頁面會包含一段腳本，將帶有工作階段 Cookie 的訪客轉到 `homePath`，因此已登入使用者無法停留在 `/` 的公開首頁上。`rootAuth: false` 不會改變這一點。若要保留已登入使用者仍可開啟的公開 `/`，請將 `homePath` 設為 `/`，並直接連結到應用程式路由。
+
 ## 基於檔案的路由 {#file-based-routing}
 
 ### 檔案 → URL 對應

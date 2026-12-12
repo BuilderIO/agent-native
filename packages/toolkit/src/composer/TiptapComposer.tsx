@@ -1467,6 +1467,8 @@ export interface TiptapComposerProps {
   }>;
   /** Whether the model list is still being resolved. */
   modelListLoading?: boolean;
+  /** The model list could not be read, so an empty one proves nothing. */
+  modelListUnavailable?: boolean;
   /**
    * Show the chevron after the model name (default true). A host with a compact trigger
    * can turn it off without losing the menu.
@@ -2132,6 +2134,7 @@ function ModelSelector({
   hostedHarness = false,
   showAutoModelOption = true,
   modelListLoading = false,
+  modelListUnavailable = false,
   modelSelectorChevron = true,
   open: controlledOpen,
   onChange,
@@ -2166,6 +2169,7 @@ function ModelSelector({
   agentOnly?: boolean;
   showAutoModelOption?: boolean;
   modelListLoading?: boolean;
+  modelListUnavailable?: boolean;
   modelSelectorChevron?: boolean;
   onChange: (model: string, engine: string) => void;
   onEffortChange?: (effort: ReasoningEffort) => void;
@@ -2494,8 +2498,11 @@ function ModelSelector({
   // An empty list mid-load says nothing about connection; judging it now
   // flashes "Connect agent" at a connected user.
   const awaitingModelList = modelListLoading && providerGroups.length === 0;
+  const modelListUnreadable =
+    modelListUnavailable && providerGroups.length === 0;
+  const connectionUnknown = awaitingModelList || modelListUnreadable;
   const selectedModelNeedsConnection =
-    !awaitingModelList &&
+    !connectionUnknown &&
     (onlyConnectPathAvailable ||
       (selectedModelProviderGroups.length > 0 &&
         selectedModelProviderGroups.every((group) => !group.configured)));
@@ -2551,7 +2558,7 @@ function ModelSelector({
   // choices beside it reads as a second, competing one.
   if (
     setupCardVisible &&
-    selectedModelNeedsConnection &&
+    (selectedModelNeedsConnection || modelListUnreadable) &&
     !hasAgentSection &&
     !terminalModeControl
   ) {
@@ -2566,7 +2573,7 @@ function ModelSelector({
     window.innerWidth < MODEL_PICKER_STACK_BELOW_PX;
 
   const connectItems =
-    showProviderActions && !awaitingModelList ? (
+    showProviderActions && !connectionUnknown ? (
       <>
         {showBuilderAction && BuilderConnectPopover ? (
           <>
@@ -3231,6 +3238,7 @@ function TiptapComposerSurface({
   modelSelectorOpen,
   availableModels,
   modelListLoading,
+  modelListUnavailable,
   modelSelectorChevron = true,
   onModelChange,
   onEffortChange,
@@ -7417,6 +7425,7 @@ function TiptapComposerSurface({
             hostedHarness={hostedHarness}
             showAutoModelOption={showAutoModelOption}
             modelListLoading={modelListLoading}
+            modelListUnavailable={modelListUnavailable}
             modelSelectorChevron={modelSelectorChevron}
             onChange={onModelChange!}
             onEffortChange={onEffortChange}

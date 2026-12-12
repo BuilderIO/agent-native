@@ -568,12 +568,14 @@ export {
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
   registerPackageActions,
+  deployShapedActionModule,
 } from "./action-discovery.js";
 export {
   ensureActionEntryLoaded,
   LazyActionNotLoadedError,
   lazyActionModule,
   loadAllLazyActions,
+  preloadedActionModuleSource,
 } from "./lazy-actions.js";
 export {
   attachToolSearch,

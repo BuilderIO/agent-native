@@ -5,11 +5,11 @@ import { pathToFileURL } from "url";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { resolveKeepWarmConcurrency } from "./build.js";
 import {
   emitNetlifyWorkspaceKeepWarmFunction,
   NETLIFY_WORKSPACE_KEEP_WARM_FUNCTION_NAME,
   renderWorkspaceKeepWarmEntry,
-  resolveKeepWarmConcurrency,
 } from "./workspace-keep-warm.js";
 
 const KEEP_WARM_ENV = [

@@ -55,6 +55,8 @@ export interface AuthPageProps {
   githubUrl: string;
   appName?: string;
   showGoogle: boolean;
+  showChatgpt?: boolean;
+  chatgptClientId?: string;
   organizationSsoEnabled?: boolean;
   identitySsoEnabled?: boolean;
   googleViaIdentitySso?: boolean;

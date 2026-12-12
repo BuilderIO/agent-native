@@ -5,6 +5,7 @@ const callAction = vi.hoisted(() => vi.fn());
 vi.mock("@agent-native/core/client/hooks", () => ({ callAction }));
 
 import {
+  holdWarmUntilCreated,
   takeWarmSource,
   warmDesignOpen,
   warmedDesignRead,
@@ -34,6 +35,22 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("warmDesignOpen", () => {
+  it("does not read a design before its create commits", async () => {
+    let commit!: () => void;
+    holdWarmUntilCreated(
+      "design-new",
+      new Promise<void>((resolve) => (commit = resolve)),
+    );
+    warmDesignOpen("design-new");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(callAction).not.toHaveBeenCalled();
+    commit();
+    await vi.advanceTimersByTimeAsync(0);
+    warmDesignOpen("design-new");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(callAction).toHaveBeenCalled();
+  });
+
   it("reads the metadata and the first screen's source once", async () => {
     warmDesignOpen("design-a");
     warmDesignOpen("design-a");

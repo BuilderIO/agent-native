@@ -49,7 +49,8 @@ vi.mock("./mcp-glue.js", async (importOriginal) => ({
   getMcpManagerForCurrentRequest: mocks.getMcpManagerForCurrentRequest,
 }));
 
-vi.mock("../credential-provider.js", () => ({
+vi.mock("../credential-provider.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../credential-provider.js")>()),
   getBuilderCredentialAuthFailure: mocks.getBuilderCredentialAuthFailure,
   resolveBuilderCredentials: mocks.resolveBuilderCredentials,
 }));

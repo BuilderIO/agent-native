@@ -693,6 +693,7 @@ const CORE_BUILDER_CODE_SCAFFOLD_FILES = new Set([
 
 const CORE_CLI_SCAFFOLD_FILES = new Set([
   "packages/core/src/agent/engine/ai-sdk-engine.ts",
+  "packages/core/src/cli/app-quality-scaffold.ts",
   "packages/core/src/cli/setup-agents.ts",
   "packages/core/src/cli/skills.ts",
   "packages/core/src/cli/tar-command.ts",

@@ -133,14 +133,18 @@ async function loadTemplateActions(appId: string) {
     ]),
   ];
   const actionNames = [
-    ...registrySource.matchAll(/^\s*"([^"]+)":\s*a_[\w]+,?$/gm),
+    ...registrySource.matchAll(
+      /^\s*"([^"]+)":\s*deployShapedActionModule\("[^"]+", a_\w+\),?$/gm,
+    ),
   ].map(([, name]) => name!);
   const modules = Object.fromEntries(
     await Promise.all(
       loadNames.map(async (name) => {
         const symbol = `a_${name.replace(/[^a-zA-Z0-9_]/g, "_")}`;
         if (
-          !registrySource.includes(`"${name}": ${symbol}`) &&
+          !registrySource.includes(
+            `"${name}": deployShapedActionModule(${JSON.stringify(name)}, ${symbol})`,
+          ) &&
           !Object.hasOwn(sharedActions, name)
         ) {
           throw new Error(`${appId} action registry is missing "${name}".`);

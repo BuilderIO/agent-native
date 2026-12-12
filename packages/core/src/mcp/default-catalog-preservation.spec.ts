@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
   LOAD_TIMEOUT_MS,
+  catalogTemplateScope,
   listAdvertised,
   loadAppCatalogs,
   type AppCatalog,
@@ -98,10 +99,9 @@ describe("default template catalogs when organization tools opt in", () => {
         }
         expect(missing).toEqual(
           Object.fromEntries(
-            Object.entries(CARDS_WITHOUT_A_TARGET).map(([appId, { tools }]) => [
-              appId,
-              [...tools].sort(),
-            ]),
+            Object.entries(CARDS_WITHOUT_A_TARGET)
+              .filter(([appId]) => catalogTemplateScope.includes(appId))
+              .map(([appId, { tools }]) => [appId, [...tools].sort()]),
           ),
         );
       } finally {
@@ -124,9 +124,10 @@ describe("default template catalogs when organization tools opt in", () => {
     expect(implicit.map((app) => app.appId)).toEqual([]);
   });
 
-  it.each(["brain", "clips"])(
+  it.for(["brain", "clips"])(
     "keeps %s's existing default catalog when its policy is explicit",
-    async (appId) => {
+    async (appId, { skip }) => {
+      catalogTemplateScope.skipExcluded(appId, skip);
       const app = apps.find((candidate) => candidate.appId === appId);
       const surface = app?.surfaces[0];
       if (!surface) throw new Error(`${appId} catalog surface is missing`);
@@ -150,7 +151,11 @@ describe("default template catalogs when organization tools opt in", () => {
 
   it(
     "keeps each default list exactly, adding only mounted organization tools",
-    async () => {
+    async ({ skip }) => {
+      skip(
+        catalogTemplateScope.isScoped && apps.length === 0,
+        "No app in AGENT_NATIVE_TEST_APPS has an agent-chat catalog",
+      );
       expect(apps.length).toBeGreaterThan(0);
       vi.stubEnv("AGENT_MODE", "production");
       vi.stubEnv("AGENT_PROD_CODE_EXECUTION", "off");

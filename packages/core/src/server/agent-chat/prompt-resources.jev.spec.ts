@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
   resourceListAccessible: vi.fn(),
   readSkillChoices: vi.fn(),
   requestRunContext: vi.fn((): Record<string, unknown> | null => null),
+  requestContext: vi.fn((): Record<string, unknown> | null => null),
 }));
 
 vi.mock("../../agent/jev-tool-prefetch.js", async () => {
@@ -75,6 +76,15 @@ vi.mock("../../resources/store.js", () => ({
   isWorkspaceResourceOwner: (owner: string) =>
     owner === "__workspace__" || owner.startsWith("__workspace__:"),
   resourceGet: (...args: unknown[]) => mocks.resourceGet(...args),
+  resourceGetMany: (ids: string[], options?: unknown) =>
+    Promise.all(ids.map((id) => mocks.resourceGet(id, options))),
+  resourceGetManySettled: (ids: string[], options?: unknown) =>
+    Promise.allSettled(ids.map((id) => mocks.resourceGet(id, options))),
+  withResourceReadSnapshot: (
+    _owners: unknown,
+    _paths: unknown,
+    read: () => Promise<unknown>,
+  ) => read(),
   resourceGetByPath: (...args: unknown[]) => mocks.resourceGetByPath(...args),
   resourceList: (...args: unknown[]) => mocks.resourceList(...args),
   resourceListAccessible: (...args: unknown[]) =>
@@ -113,7 +123,7 @@ vi.mock("../agent-discovery.js", () => ({
     mocks.discoverAgentsWithDirectoryStatus(...args),
 }));
 vi.mock("../request-context.js", () => ({
-  getRequestContext: () => null,
+  getRequestContext: () => mocks.requestContext(),
   getRequestOrgId: () => mocks.requestOrgId(),
   getRequestUserEmail: () => mocks.requestUserEmail(),
   getRequestRunContext: () => mocks.requestRunContext(),
@@ -125,6 +135,7 @@ import {
   preloadJevContextForPrompt,
   preloadJevContextWithStatus,
   promptResourceManifestSections,
+  startPromptAppDiscovery,
 } from "./prompt-resources.js";
 
 describe("resource skill reference selection and bounded refill", () => {
@@ -1033,6 +1044,7 @@ describe("resource skill reference selection and bounded refill", () => {
         mocks.discoverAgentsWithDirectoryStatus,
       ).toHaveBeenCalledExactlyOnceWith("chat", {
         includePersonalAgents: false,
+        onPhase: expect.any(Function),
       });
       expect(prompt).toContain(
         fails
@@ -1758,34 +1770,6 @@ describe("preloadJevContextForPrompt", () => {
     expect(mocks.rankJevCandidates).not.toHaveBeenCalled();
   });
 
-  it("keeps a high-similarity reference when Jev selects only a skill", async () => {
-    mocks.rankJevCandidates.mockImplementation(
-      async (options: { candidateStateKey: string }) =>
-        options.candidateStateKey === "candidate_skill" ? ["context-0"] : [],
-    );
-
-    const result = await preloadJevContextForPrompt({
-      request: "How many active users last month?",
-      apiKey: "jev-test-key",
-      candidates: [
-        {
-          id: "analytics-reference-1",
-          description: "Approved active users definition.",
-          metadata: { kind: "analytics-reference", similarity: "0.82" },
-          name: "Active users",
-          scope: "analytics-catalog",
-          content:
-            "Metric: active users. Query: SELECT COUNT(DISTINCT user_id).",
-        },
-      ],
-      fallbackCandidateIds: ["analytics-reference-1"],
-    });
-
-    expect(result).toContain("# Launch messaging");
-    expect(result).toContain("Metric: active users");
-    expect(mocks.rankJevCandidates).toHaveBeenCalledTimes(2);
-  });
-
   it("injects selected Analytics references before long selected skills", async () => {
     mocks.getRuntimeSkills.mockReturnValue(
       ["one", "two", "three"].map((name, index) => ({
@@ -1828,7 +1812,7 @@ describe("preloadJevContextForPrompt", () => {
     );
   });
 
-  it("keeps a high-similarity reference when Jev returns no match", async () => {
+  it("honors a Jev no-match for references", async () => {
     mocks.rankJevCandidates.mockResolvedValue([]);
 
     const result = await preloadJevContextForPrompt({
@@ -1838,29 +1822,7 @@ describe("preloadJevContextForPrompt", () => {
         {
           id: "analytics-reference-1",
           description: "An unrelated Analytics definition.",
-          metadata: { kind: "analytics-reference", similarity: "0.74" },
-          name: "Active users",
-          scope: "analytics-catalog",
-          content: "Metric: active users.",
-        },
-      ],
-      fallbackCandidateIds: ["analytics-reference-1"],
-    });
-
-    expect(result).toContain("Metric: active users.");
-  });
-
-  it("honors a no-match for references below the similarity floor", async () => {
-    mocks.rankJevCandidates.mockResolvedValue([]);
-
-    const result = await preloadJevContextForPrompt({
-      request: "What is the weather?",
-      apiKey: "jev-test-key",
-      candidates: [
-        {
-          id: "analytics-reference-1",
-          description: "An unrelated Analytics definition.",
-          metadata: { kind: "analytics-reference", similarity: "0.1" },
+          metadata: { kind: "analytics-reference" },
           name: "Unrelated definition",
           scope: "analytics-catalog",
           content: "Metric: unrelated.",
@@ -1872,7 +1834,7 @@ describe("preloadJevContextForPrompt", () => {
     expect(result).toBe("");
   });
 
-  it("keeps high-similarity reference fallback without starting expired Jev work", async () => {
+  it("keeps the reference fallback without starting expired Jev work", async () => {
     const requestRunContext: Record<string, unknown> = {};
     mocks.requestRunContext.mockReturnValue(requestRunContext);
     const result = await preloadJevContextForPrompt({
@@ -1884,7 +1846,7 @@ describe("preloadJevContextForPrompt", () => {
         {
           id: "analytics-reference-1",
           description: "Approved active users definition.",
-          metadata: { kind: "analytics-reference", similarity: "0.82" },
+          metadata: { kind: "analytics-reference" },
           name: "Active users",
           scope: "analytics-catalog",
           content: "Metric: active users.",
@@ -1905,7 +1867,7 @@ describe("preloadJevContextForPrompt", () => {
     const reference = {
       id: "analytics-reference-1",
       description: "Approved active users definition.",
-      metadata: { kind: "analytics-reference", similarity: "0.82" },
+      metadata: { kind: "analytics-reference" },
       name: "Active users",
       scope: "analytics-catalog",
       content: "Metric: active users.",
@@ -2132,13 +2094,7 @@ describe("preloadJevContextForPrompt", () => {
 
         const result = await preload({
           appId: "analytics",
-          // Below the similarity floor, so only the fallback can inject it.
-          candidates: [
-            {
-              ...reference,
-              metadata: { kind: "analytics-reference", similarity: "0.1" },
-            },
-          ],
+          candidates: [reference],
           fallbackCandidateIds: ["analytics-reference-1"],
         });
 
@@ -3420,5 +3376,104 @@ description: My renamed voice.
       expect(idx, `expected ${marker} in prompt`).toBeGreaterThan(lastIndex);
       lastIndex = idx;
     }
+  });
+});
+
+describe("workspace app discovery within one request", () => {
+  const appBlock = (prompt: string) =>
+    prompt.match(/<available-apps>[\s\S]*?<\/available-apps>/)?.[0];
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resetAppConfigForTests();
+    mocks.loadAgentsBundle.mockResolvedValue({
+      workspaceAgentsMd: "",
+      agentsMd: "",
+      skills: {},
+    });
+    mocks.getRuntimeSkillsForUser.mockResolvedValue([]);
+    mocks.generateSkillsPromptBlock.mockReturnValue("");
+    mocks.getEnabledSkillLabsForUser.mockResolvedValue(new Set());
+    mocks.resourceList.mockResolvedValue([]);
+    mocks.resourceGetByPath.mockResolvedValue(null);
+    mocks.requestOrgId.mockReturnValue(null);
+    mocks.readSkillChoices.mockResolvedValue({ switches: {}, marks: {} });
+    mocks.requestContext.mockReturnValue({ requestMemo: {} });
+    mocks.discoverAgentsWithDirectoryStatus.mockResolvedValue({
+      agents: [
+        {
+          id: "slides",
+          name: "Slides",
+          description: "Builds decks.",
+          url: "https://slides.example.test",
+          color: "#000000",
+        },
+      ],
+      directory: { status: "available" },
+    });
+  });
+
+  afterEach(() => {
+    mocks.requestContext.mockReturnValue(null);
+    mocks.requestRunContext.mockReturnValue(null);
+  });
+
+  it("reads the directory once for the system prompt and the context preload", async () => {
+    const deadlineAt = Date.now() + 1_300;
+
+    const prompt = await loadResourcesForPrompt(
+      "user@example.test",
+      false,
+      "chat",
+      null,
+      { promptPreloadDeadlineAt: deadlineAt },
+    );
+    await preloadJevContextWithStatus({
+      request: "Find a workspace app for slides",
+      selfAppId: "chat",
+      owner: "user@example.test",
+      appDiscoveryOnly: true,
+      contextPrefetchDeadlineAt: deadlineAt,
+    });
+
+    expect(appBlock(prompt)).toContain("Slides (slides)");
+    expect(mocks.discoverAgentsWithDirectoryStatus).toHaveBeenCalledOnce();
+  });
+
+  it("does not give the system prompt a fresh budget once the run's prefetch deadline has passed", async () => {
+    mocks.requestRunContext.mockReturnValue({
+      contextPrefetchDeadlineAt: Date.now() - 1,
+    });
+    mocks.discoverAgentsWithDirectoryStatus.mockReturnValue(
+      new Promise(() => {}),
+    );
+
+    const prompt = await loadResourcesForPrompt(
+      "user@example.test",
+      false,
+      "chat",
+      null,
+    );
+
+    expect(appBlock(prompt)).toContain(
+      "Org app directory status: unavailable (discovery-timed-out)",
+    );
+    expect(mocks.discoverAgentsWithDirectoryStatus).not.toHaveBeenCalled();
+  });
+
+  it("lists apps from a discovery the run started early even after the deadline", async () => {
+    await startPromptAppDiscovery("chat", "user@example.test").promise;
+
+    const prompt = await loadResourcesForPrompt(
+      "user@example.test",
+      false,
+      "chat",
+      null,
+      { promptPreloadDeadlineAt: Date.now() - 1 },
+    );
+
+    expect(appBlock(prompt)).toContain("Org app directory status: available.");
+    expect(appBlock(prompt)).toContain("Slides (slides)");
+    expect(mocks.discoverAgentsWithDirectoryStatus).toHaveBeenCalledOnce();
   });
 });

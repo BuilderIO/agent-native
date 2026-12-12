@@ -26,6 +26,58 @@ describe("appendA2AArtifactLinks", () => {
     expect(guarded.text).toContain("could not verify the document URL");
   });
 
+  it("keeps a failed step's reason when it replaces an unverified answer", () => {
+    const guarded = guardA2AArtifactResponse(
+      "Added it: https://content.agent-native.com/page/provisional",
+      [
+        { tool: "list-documents", result: JSON.stringify({ items: [] }) },
+        {
+          tool: "add-database-item",
+          result:
+            "Error: You don't have access to this collection. See https://content.agent-native.com/help",
+          isError: true,
+        },
+        {
+          tool: "add-database-item",
+          result: JSON.stringify({ error: { message: "Still forbidden." } }),
+          isError: true,
+        },
+        {
+          tool: "get-document",
+          result: "Error: Missing page /page/secret_doc",
+          isError: true,
+        },
+      ],
+      { baseUrl: "https://content.agent-native.com" },
+    );
+
+    expect(guarded.rejectedUnverifiedArtifactReferences).toBe(true);
+    expect(guarded.text).toContain("could not verify the document URL");
+    expect(guarded.text).toContain(
+      "Steps that failed:\n- add-database-item: You don't have access to this collection. See (link removed)\n- add-database-item: Still forbidden.",
+    );
+    expect(guarded.text).not.toContain("secret_doc");
+    expect(guarded.text).not.toContain("/help");
+  });
+
+  it("lists at most the last three distinct failed steps", () => {
+    const failures = ["one", "two", "one", "three", "four"].map((reason) => ({
+      tool: "add-database-item",
+      result: `Error: ${reason}`,
+      isError: true,
+    }));
+    const guarded = guardA2AArtifactResponse(
+      "Added it: https://content.agent-native.com/page/provisional",
+      failures,
+      { baseUrl: "https://content.agent-native.com" },
+    );
+
+    expect(guarded.text).toContain(
+      "Steps that failed:\n- add-database-item: one\n- add-database-item: three\n- add-database-item: four",
+    );
+    expect(guarded.text).not.toContain(": two");
+  });
+
   it("appends a document URL from a successful create-document result", () => {
     const text = appendA2AArtifactLinks(
       "Created the brief.",

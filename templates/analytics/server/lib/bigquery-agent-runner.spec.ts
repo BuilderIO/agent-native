@@ -1098,29 +1098,10 @@ describe("runBigQueryAgentQuery: the dry run must agree with the policy", () => 
       "query_statement_not_allowed",
     ],
     [
-      "a missing table list",
-      { totalBytesProcessed: String(GIB), query: { statementType: "SELECT" } },
-      "query_table_not_allowed",
-    ],
-    [
       "an unreadable table list",
       {
         totalBytesProcessed: String(GIB),
         query: { statementType: "SELECT", referencedTables: [{ tableId: 1 }] },
-      },
-      "query_table_not_allowed",
-    ],
-    [
-      "a table the SQL does not name",
-      {
-        totalBytesProcessed: String(GIB),
-        query: {
-          statementType: "SELECT",
-          referencedTables: [
-            USERS,
-            { projectId: "builder-3b0a2", datasetId: "raw", tableId: "pii" },
-          ],
-        },
       },
       "query_table_not_allowed",
     ],

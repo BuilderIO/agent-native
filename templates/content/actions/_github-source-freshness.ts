@@ -198,6 +198,7 @@ async function syncBeforeRead(link: GitHubLink | undefined) {
     result = await syncGitHubSource({
       sourceId: link.sourceId,
       budgetMs: READ_SYNC_BUDGET_MS,
+      trigger: "read",
     });
     if (result.state === "busy") {
       // Another read or the background sync is checking GitHub. Wait for it

@@ -1,7 +1,9 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
@@ -358,5 +360,41 @@ describe("shared coerceGatewayStringifiedArgs & normalizeLlmToolInput", () => {
     };
     const input = { force: true, limit: 5 };
     expect(coerceGatewayStringifiedArgs(input, params)).toBe(input);
+  });
+});
+
+describe("CLI direct execution", () => {
+  const cliSource = fileURLToPath(new URL("../cli.ts", import.meta.url));
+  const packageDir = fileURLToPath(new URL("../..", import.meta.url));
+
+  it("runs through a package-bin symlink but not when imported", () => {
+    const binDir = makeTempDir("actions-bin-");
+    const bin = path.join(binDir, "actions");
+    fs.symlinkSync(cliSource, bin);
+
+    const viaSymlink = spawnSync("node", ["--import", "tsx", bin, "--help"], {
+      cwd: packageDir,
+      encoding: "utf8",
+    });
+    expect(viaSymlink.status).toBe(0);
+    expect(viaSymlink.stdout).toBe(
+      "No actions found. Run `npx @agent-native/actions init` to create one.\n",
+    );
+
+    const viaImport = spawnSync(
+      "node",
+      [
+        "--import",
+        "tsx",
+        "--input-type=module",
+        "-e",
+        `await import(${JSON.stringify(pathToFileURL(cliSource).href)})`,
+        "--",
+        "definitely-not-a-file",
+      ],
+      { cwd: packageDir, encoding: "utf8" },
+    );
+    expect(viaImport.status).toBe(0);
+    expect(viaImport.stdout).toBe("");
   });
 });

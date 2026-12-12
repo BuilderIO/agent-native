@@ -1,6 +1,7 @@
 import { registerRequiredSecret } from "@agent-native/core/secrets";
 
 import { DBT_SEMANTIC_LAYER_TOKEN_KEY } from "./lib/dbt-connection.js";
+import "./lib/dbt-token-cleanup.js";
 import { SIGMA_DIRECT_CREDENTIALS_KEY } from "./lib/sigma-connection.js";
 
 registerRequiredSecret({

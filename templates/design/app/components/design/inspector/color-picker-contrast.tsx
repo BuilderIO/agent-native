@@ -9,17 +9,14 @@ import {
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { CheckIcon, ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import type { TextBackground } from "@shared/text-background";
 import {
   formatContrastRatio,
   rgbToHex,
   type ContrastFix,
 } from "@shared/wcag-contrast";
-import {
-  IconAlertTriangle,
-  IconCheck,
-  IconContrast,
-} from "@tabler/icons-react";
+import { IconContrast } from "@tabler/icons-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import type {
@@ -190,9 +187,9 @@ export function ContrastBar({
           }
         >
           {ready.level ? (
-            <IconCheck aria-hidden />
+            <CheckIcon aria-hidden />
           ) : (
-            <IconAlertTriangle aria-hidden />
+            <ExclamationTriangleIcon aria-hidden />
           )}
           {/* WCAG's own names for the conformance levels. */}
           {ready.level ?? "AA"}

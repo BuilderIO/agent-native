@@ -212,9 +212,14 @@ the Markdown bytes exactly, and safely replays an identical retry.
 
 Some pages take body writes through their live copy, the copy open tabs edit.
 Only pages Content owns outright take it: a page linked to a local file,
-Notion, GitHub or Builder, a shared copy of a local file, and a row of a
-collection someone made stay on the legacy writer. Every page is also a row of
-its space's Files collection, which doesn't count. `edit-document` writes those
+Notion or Builder, a shared copy of a local file, and a row of a collection
+that another source fills or a row migration is changing stay on the legacy
+writer. A page that follows a GitHub file takes it too. In a folder linked view
+only, just its folder's sync writes its body; in one linked for review, people
+and agents edit it too, and each push merges with their edits. A push that
+changes the same part someone edited holds that page back with their edits;
+`resolve-github-sync-conflict` gives it the file's version instead, and the
+dropped edits stay in History. `edit-document` writes those
 bodies, and so does `set-document-property` for a primary Blocks field, which
 is the page's body. Other writers, such as `update-document --content`, a
 collection block stored in the body, row migrations, and Notion or Builder
@@ -530,7 +535,7 @@ A new comment emails the document owner, earlier authors in the thread, and anyo
 
 ### Webhooks
 
-A webhook sends a signed POST to a public HTTPS URL, with no username or password in it, when something changes on a collection's rows (`--databaseId`) or on one page (`--documentId`). Events are `property.changed` (one per changed property, with old and new value; select options also carry `oldLabel`/`newLabel`), `comment.created`, and `comment.resolved`. `--propertyIds` limits `property.changed` to those properties. Managing webhooks takes admin access to the collection or page, and a person approves each registration, every time.
+A webhook sends a signed POST to a public HTTPS URL, with no username or password in it, when something changes on a collection's rows (`--databaseId`) or on one page (`--documentId`). Events are `property.changed` (one per changed property, with old and new value; select options also carry `oldLabel`/`newLabel`), `comment.created`, and `comment.resolved`. A collection's webhook can also take `row.created` and `source.synced`; asking for either on a page's webhook fails with `WEBHOOK_EVENT_NEEDS_COLLECTION` (400). `row.created` comes once per new row added in the app or by an agent, through `upsert-database-item-by-key`, a form, a duplicate, or a source sync; the rows a collection starts with when it's made send none. Its `data` is `{ itemId, title, origin, properties, truncated }`, where `origin` is `app`, `agent`, `slack`, `form`, `duplicate`, `sync` or `automation`, and `properties` lists the row's stored values as `{ propertyId, propertyName, propertyType, value, label }`. `source.synced` comes once per sync of a connected GitHub folder or GitHub pull-request search that added, changed, renamed or removed rows, and once per Builder CMS refresh that added rows; its `documentId` is the collection's page and its `data` is `{ sourceId, sourceType, sourceName, trigger, state, firstImport, created, updated, renamed, trashed, remaining }`, with `trigger` one of `link`, `manual`, `read` and `background`, and `state` one of `synced`, `partial` (more is left for the next sync) and `error`. A GitHub source's first import sends `source.synced` with `firstImport: true` and no `row.created` for the rows it brings in; later syncs send `row.created` for each new row and then `source.synced`. Attaching a Builder CMS model sends nothing. A model too big to read in one go finishes its first import over several later steps, and each step that adds rows sends `source.synced` with `firstImport: true` and no `row.created`, until one read of the whole model succeeds. `remaining` is how many items are left for the next sync, or `null` when that isn't known, as after a partial Builder read or an error. `source.synced` is a summary sent once the sync's rows are saved, so it can be missed if the server stops between the two; the sync's `row.created` events are saved with its rows and still go out. `--propertyIds` limits `property.changed` to those properties, and the values `row.created` carries to the same ones. Managing webhooks takes admin access to the collection or page, and a person approves each registration, every time.
 
 ```bash
 pnpm action create-content-webhook --databaseId db123 --url https://example.com/hook \
@@ -539,7 +544,7 @@ pnpm action list-content-webhooks --databaseId db123   # recent deliveries, neve
 pnpm action delete-content-webhook --id wh_abc
 ```
 
-`create-content-webhook` returns the signing secret once. Requests follow Standard Webhooks: `webhook-id` is the event ID, `webhook-timestamp` is Unix seconds, and `webhook-signature` is `v1,` + base64 HMAC-SHA256 of `{id}.{timestamp}.{body}`, keyed with the base64-decoded secret after `whsec_`. The body is `{ id, type, occurredAt, webhookId, sequence, documentId, databaseId, actor: { kind: "human" | "agent", email }, data }`. A comment event's `data.content` is the comment's Markdown and `data.contentText` the same comment as plain text. Any 2xx acknowledges. Text values over 16,000 characters and comments over 2,000, as Markdown or as plain text, are cut short, with `data.truncated: true`; read the page for the rest. Delivery is at least once: a failure is retried for about 28 hours with the same `webhook-id` and body, so receivers dedupe on it; for one property on one page, a larger `sequence` is the later change. Events can arrive out of order, for example when one is retried, so compare `sequence` rather than trusting arrival order. A URL whose host is or resolves to a private, internal, or Tailnet (100.64.0.0/10) address is refused, at registration and again before each send, and events stop if the webhook's creator loses admin access. While the page or collection a webhook watches, or the row an event came from, is in Trash, its events wait, and they go out if it's restored; its webhooks can still be listed and removed meanwhile, but a new one needs it out of Trash. Permanently deleting the page or collection a webhook watches removes the webhook and its secret within about a minute. After a webhook is removed, a request that was already on its way can still arrive. A collection's webhook sends nothing from a row whose page its creator can't open. `property.changed` comes from edits to a value, including clearing it. Changes that remove values without editing them send nothing: deleting a property, a type change that clears its values, and deleting rows or pages. Imports, source syncs, row creation, duplication, row migrations, Blocks fields, Notion comment sync, and reopening a thread don't send events yet either. A receiver that mirrors a collection should re-read it from time to time rather than rely on events alone.
+`create-content-webhook` returns the signing secret once. Requests follow Standard Webhooks: `webhook-id` is the event ID, `webhook-timestamp` is Unix seconds, and `webhook-signature` is `v1,` + base64 HMAC-SHA256 of `{id}.{timestamp}.{body}`, keyed with the base64-decoded secret after `whsec_`. The body is `{ id, type, occurredAt, webhookId, sequence, documentId, databaseId, actor: { kind: "human" | "agent", email }, data }`. A comment event's `data.content` is the comment's Markdown and `data.contentText` the same comment as plain text. Any 2xx acknowledges. Text values over 16,000 characters and comments over 2,000, as Markdown or as plain text, are cut short, with `data.truncated: true`; read the page for the rest. Delivery is at least once: a failure is retried for about 28 hours with the same `webhook-id` and body, so receivers dedupe on it; for one property on one page, a larger `sequence` is the later change. Events can arrive out of order, for example when one is retried, so compare `sequence` rather than trusting arrival order. A URL whose host is or resolves to a private, internal, or Tailnet (100.64.0.0/10) address is refused, at registration and again before each send, and events stop if the webhook's creator loses admin access. While the page or collection a webhook watches, or the row an event came from, is in Trash, its events wait, and they go out if it's restored; its webhooks can still be listed and removed meanwhile, but a new one needs it out of Trash. Permanently deleting the page or collection a webhook watches removes the webhook and its secret within about a minute. After a webhook is removed, a request that was already on its way can still arrive. A collection's webhook sends nothing from a row whose page its creator can't open. `property.changed` comes from edits to a value, including clearing it. Changes that remove values without editing them send nothing: deleting a property, a type change that clears its values, and deleting rows or pages. Imports, row migrations, Blocks fields, Notion comment sync, and reopening a thread don't send events yet either. A source sync's edits to existing rows don't send `property.changed`; its `source.synced` counts them. A Builder CMS refresh that adds no rows sends nothing, even when existing entries changed, and its `source.synced` always has `updated: null`. Switching a Builder CMS source from adding details to existing rows to adding rows of its own brings in its unmatched entries without sending `row.created` or `source.synced`. A receiver that mirrors a collection should re-read it from time to time rather than rely on events alone.
 
 ### Property generations
 
@@ -758,6 +763,32 @@ Who can open the page and who can open the dashboard can differ:
 - `analytics_chart_too_large` means the copy is too long to hand you as a tag.
   Ask the person to paste the panel's link into the page instead.
 
+### Analytics panels in collections
+
+A collection can keep an Analytics panel's rows as read-only details on the
+rows it already has, such as each article's pageviews next to the article.
+Call `suggest-source-join-key` with `candidateSourceType: "analytics-panel"`
+and the panel's copied link as `candidateSourceTable`, then
+`attach-content-database-source` with `sourceType: "analytics-panel"`, the
+same link as `sourceTable`, `relationshipMode: "details"` and the `join` it
+suggested (or one the person picks). Content reads up to 5,000 of the panel's
+rows as you and matches them to the collection's rows on that key. Choose the
+columns that show the same way as for any details source.
+
+`refresh-content-database-source` with the source's `sourceId` reads the
+panel again. The rows also refresh on their own: when someone who can edit the
+collection opens it, a panel whose rows are over an hour old is read again, at
+most once an hour, so refresh only when the person asks. A panel can't add
+rows of its own yet.
+
+A collection can't reach more people than the dashboards its panels come
+from. Adding or refreshing a panel is refused (`analytics_source_too_wide`)
+when more people can open the collection than the dashboard, and sharing the
+collection or one of its rows' pages more widely, or moving it into a space,
+is refused (`analytics_source_wider_than_dashboard`). Don't work around it;
+narrow the collection's sharing or ask the person to share the dashboard more
+widely in Analytics.
+
 Analytics refusals (`analytics_refused`, such as a dashboard the person can't
 open) come back with Analytics' own reason; pass it on.
 
@@ -871,6 +902,7 @@ failures stop the run.
 | "Import this Markdown file"  | `import-content --dryRun true`, report losses, then `--dryRun false`                          |
 | "Import my Notion export"    | Pass the zip's files with their paths; dry run, report losses and `databases`, then apply     |
 | "Add this Analytics chart"   | `capture-analytics-chart --documentId ... --link ...`, then `edit-document` with the tag       |
+| "Put a panel on these rows"  | `suggest-source-join-key`, then `attach-content-database-source --sourceType analytics-panel` |
 | "Pin this Design screen"     | `capture-design-screen --documentId ... --link ...`, then `edit-document` with the tag         |
 | "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
 | "This note was also called…" | `set-page-names --id ... --names '["Old file name","Alias"]'` so `[[Old file name]]` links  |

@@ -25,7 +25,11 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { IconChevronDown, IconLock, IconWorld } from "@tabler/icons-react";
+import {
+  ChevronDownIcon,
+  GlobeIcon,
+  LockClosedIcon,
+} from "@radix-ui/react-icons";
 import { useRef, type ReactNode } from "react";
 
 import {
@@ -134,9 +138,9 @@ export function ShareGeneralAccess({
         label={visibilityLabel(controller.visibility, t, organizationName)}
         icon={
           controller.visibility === "private" ? (
-            <IconLock aria-hidden="true" />
+            <LockClosedIcon aria-hidden="true" />
           ) : (
-            <IconWorld aria-hidden="true" />
+            <GlobeIcon aria-hidden="true" />
           )
         }
       />
@@ -157,7 +161,7 @@ export function ShareGeneralAccess({
             <span className="truncate">
               {visibilityLabel(controller.visibility, t, organizationName)}
             </span>
-            <IconChevronDown aria-hidden="true" />
+            <ChevronDownIcon aria-hidden="true" />
           </MenuTrigger>
           <MenuPopup align="start">
             <MenuRadioGroup

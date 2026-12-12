@@ -15,8 +15,8 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { AspectRatioIcon } from "@radix-ui/react-icons";
 import { sizingStylePatch } from "@shared/layout-model";
-import { IconLink, IconLinkOff } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import {
@@ -538,6 +538,11 @@ function FlexContainerControls({
             ))
         ? "freeform"
         : "block";
+  const blockAvailable = Boolean(
+    childLayouts &&
+    (childLayouts.looseText ||
+      childLayouts.children.some((child) => child.position !== "absolute")),
+  );
   const flowMixed =
     !isGrid &&
     [styles.display, styles.flexDirection, styles.flexWrap].some(isMixedValue);
@@ -634,6 +639,7 @@ function FlexContainerControls({
       vertical: isMixedValue(styles.height),
     },
     display: displayMode,
+    blockAvailable,
     flowMixed,
     crossGap: parseNumericValue(styles[crossGapProperty] || styles.gap || "0"),
     crossGapMixed: isMixedValue(styles[crossGapProperty]),
@@ -1010,12 +1016,14 @@ export function LayoutSizeRows({
   onStylesChange,
   onApplyLayoutFlow,
   breakpointOverrideContext,
+  disabledAxes,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler | undefined;
   onApplyLayoutFlow?: ApplyLayoutFlowHandler | undefined;
   breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
+  disabledAxes?: { horizontal?: boolean; vertical?: boolean } | undefined;
 }) {
   const t = useT();
   const availableSizing = availableSizingForElement(element);
@@ -1136,7 +1144,7 @@ export function LayoutSizeRows({
                 mixed={isMixedValue(element.computedStyles.width)}
                 minMax={readElementMinMax(element, "horizontal")}
                 options={availableSizing.horizontal ?? ["fixed"]}
-                disabled={false}
+                disabled={disabledAxes?.horizontal === true}
                 onChange={(mode) =>
                   commitElementSizing(
                     element,
@@ -1176,7 +1184,7 @@ export function LayoutSizeRows({
                 mixed={isMixedValue(element.computedStyles.height)}
                 minMax={readElementMinMax(element, "vertical")}
                 options={availableSizing.vertical ?? ["fixed"]}
-                disabled={false}
+                disabled={disabledAxes?.vertical === true}
                 onChange={(mode) =>
                   commitElementSizing(
                     element,
@@ -1219,7 +1227,7 @@ export function LayoutSizeRows({
                   />
                 }
               >
-                {aspectLock.locked ? <IconLink /> : <IconLinkOff />}
+                <AspectRatioIcon />
               </TooltipTrigger>
               <TooltipPopup>
                 {aspectLock.locked

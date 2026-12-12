@@ -260,7 +260,6 @@ export async function resolveBuilderRequestAuthorization(
       authorization: `Bearer ${studioKey.privateKey}`,
       source: "legacy",
       legacyPublicKey: studioKey.spaceId,
-      userId: studioKey.builderUserId,
     };
   }
   const ownerEmail = getRequestUserEmail();

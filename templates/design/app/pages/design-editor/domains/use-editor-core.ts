@@ -1,5 +1,6 @@
 import { useSession } from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   useIsMcpAppWidgetEmbed,
@@ -78,6 +79,7 @@ export function useEditorCore() {
   const t = useT();
   const fileUploadStatus = useFileUploadStatus();
   const externalAgentHost = useExternalAgentHost();
+  const hostChat = useHostChat() !== null;
   const applePlatform = useApplePlatform();
   const shortcut = (binding: string) =>
     formatShortcutLabel(binding, applePlatform);
@@ -723,6 +725,7 @@ export function useEditorCore() {
     t,
     fileUploadStatus,
     externalAgentHost,
+    hostChat,
     shortcut,
     id,
     session,

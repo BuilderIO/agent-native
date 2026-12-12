@@ -4321,6 +4321,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
     defer_recording_output: bool,
     force_segmented_output: bool,
     emit_recorder_stop: bool,
@@ -4376,7 +4377,12 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
         .as_ref()
         .map(|(_, width, height)| (*width, *height))
         .unwrap_or((source_width, source_height));
-    let (width, height) = native_capture_dimensions(capture_width, capture_height);
+    let (width, height) = capture_dimensions(
+        capture_width,
+        capture_height,
+        capture_pixels_per_point(display),
+        max_long_edge,
+    );
 
     let params = RestartParams {
         recording_id: recording_id.map(str::to_string),

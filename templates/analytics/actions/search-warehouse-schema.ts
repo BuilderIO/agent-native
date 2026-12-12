@@ -2,7 +2,6 @@ import { defineAction, defineActionErrors } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
-  BIGQUERY_AGENT_DATASET_ALLOWLIST,
   BigQueryAgentSqlRefusal,
   checkBigQueryAgentTableKind,
 } from "../server/lib/bigquery-agent-sql-policy.js";
@@ -11,10 +10,13 @@ import {
   flattenBigQueryFields,
   getBigQueryProjectId,
   getBigQueryTableMetadata,
+  listBigQueryDatasetsPage,
   listBigQueryTablesPage,
   type BigQueryTableMetadata,
 } from "../server/lib/bigquery.js";
 
+const DATASETS_LISTED = 1_000;
+const DATASETS_PER_CALL = 20;
 const TABLES_PER_DATASET = 1_000;
 const METADATA_READS_PER_CALL = 40;
 const MAX_COLUMNS = 300;
@@ -22,17 +24,10 @@ const DEADLINE_MS = 15_000;
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 const IDENTIFIER = /^[A-Za-z0-9_-]{1,1024}$/;
-
-const ALLOWED_DATASETS = [
-  ...new Set(
-    Object.values(BIGQUERY_AGENT_DATASET_ALLOWLIST).flatMap(
-      (datasets) => datasets ?? [],
-    ),
-  ),
-] as [string, ...string[]];
+const DATASET_ID = /^[A-Za-z0-9_]{1,1024}$/;
+const PROJECT_ID = /^[A-Za-z][A-Za-z0-9.:-]{4,61}[A-Za-z0-9]$/;
 
 const errors = defineActionErrors(
-  "query_table_not_allowed",
   "invalid_table_ref",
   "table_not_found",
   "schema_unavailable",
@@ -134,21 +129,8 @@ function unreadable(error: unknown): string {
     : "It could not be read.";
 }
 
-function allowedDatasetsFor(projectId: string): readonly string[] {
-  const datasets = BIGQUERY_AGENT_DATASET_ALLOWLIST[projectId.toLowerCase()];
-  if (!datasets?.length) {
-    return errors.fail(
-      "This Analytics BigQuery connection has no datasets approved for outside agents, so there is nothing to search.",
-      "query_table_not_allowed",
-      { statusCode: 403 },
-    );
-  }
-  return datasets;
-}
-
 function parseTableRef(
   projectId: string,
-  allowed: readonly string[],
   value: string,
 ): { projectId: string; datasetId: string; tableId: string } {
   const parts = value.replace(/`/g, "").trim().split(".");
@@ -163,28 +145,18 @@ function parseTableRef(
     parts.length === 3
       ? (parts as [string, string, string])
       : [projectId, parts[0] ?? "", parts[1] ?? ""];
-  if (project.toLowerCase() !== projectId.toLowerCase()) {
+  if (
+    !PROJECT_ID.test(project) ||
+    !DATASET_ID.test(datasetId) ||
+    !IDENTIFIER.test(tableId)
+  ) {
     errors.fail(
-      `Only tables in this connection's project (${projectId}) can be searched.`,
-      "query_table_not_allowed",
-      { statusCode: 403 },
-    );
-  }
-  if (!allowed.includes(datasetId)) {
-    errors.fail(
-      `\`${datasetId}\` is not a dataset approved for outside agents (${allowed.join(", ")}).`,
-      "query_table_not_allowed",
-      { statusCode: 403 },
-    );
-  }
-  if (!IDENTIFIER.test(tableId)) {
-    errors.fail(
-      "Table names may use letters, digits, underscores and dashes.",
+      "Project, dataset and table names may use letters, digits, underscores and dashes.",
       "invalid_table_ref",
       { statusCode: 400 },
     );
   }
-  return { projectId, datasetId, tableId };
+  return { projectId: project, datasetId, tableId };
 }
 
 async function describeTable(
@@ -247,7 +219,7 @@ function termsIn(text: string | undefined, terms: string[]): number {
 
 export default defineAction({
   description:
-    "Find tables and columns that query-warehouse can read: Analytics' reviewed BigQuery datasets only, never the rest of the warehouse. With search, ranks tables whose dataset, table, column names or descriptions contain the words; with dataset, limits the search to that dataset; with table (dataset.table or project.dataset.table), returns that table's columns and whether query-warehouse can query it (unreviewed views, external and BigLake tables cannot; queryable is null when the table's metadata could not be read). Bounded: each dataset lists up to 1,000 tables and one call reads at most 40 tables' metadata, for columns and queryable alike (queryable is null for a returned table past that); complete: false, incompleteReasons, errors and columnSearch say what was not searched, so narrow with dataset rather than treating a miss as absence. Reads metadata only; nothing is billed.",
+    "Find tables and columns in the BigQuery datasets Analytics' connection can read; its IAM grants decide what is visible. With search, ranks tables whose dataset, table, column names or descriptions contain the words; with dataset, limits the search to that dataset; with table (dataset.table or project.dataset.table), returns that table's columns and whether query-warehouse can query it (external and BigLake tables cannot; queryable is null when the table's metadata could not be read). Bounded: one call lists tables in at most 20 datasets (those whose names match the search first), up to 1,000 tables each, and reads at most 40 tables' metadata, for columns and queryable alike (queryable is null for a returned table past that); complete: false, incompleteReasons, errors and columnSearch say what was not searched, so narrow with dataset rather than treating a miss as absence. Reads metadata only; nothing is billed.",
   schema: z.object({
     search: z
       .string()
@@ -258,9 +230,10 @@ export default defineAction({
         "Words to find in dataset, table, and column names or descriptions, e.g. 'signups week'.",
       ),
     dataset: z
-      .enum(ALLOWED_DATASETS)
+      .string()
+      .regex(DATASET_ID)
       .optional()
-      .describe("Search only this approved dataset."),
+      .describe("Search only this dataset in the connection's project."),
     table: z
       .string()
       .max(1_200)
@@ -289,26 +262,47 @@ export default defineAction({
   run: async (args) => {
     const deadline = AbortSignal.timeout(DEADLINE_MS);
     const projectId = await getBigQueryProjectId(deadline);
-    const allowed = allowedDatasetsFor(projectId);
     if (args.table) {
-      return describeTable(
-        parseTableRef(projectId, allowed, args.table),
-        deadline,
-      );
-    }
-    const datasets = args.dataset ? [args.dataset] : [...allowed];
-    if (!datasets.every((dataset) => allowed.includes(dataset))) {
-      errors.fail(
-        `\`${args.dataset}\` is not approved for this connection's project.`,
-        "query_table_not_allowed",
-        { statusCode: 403 },
-      );
+      return describeTable(parseTableRef(projectId, args.table), deadline);
     }
     const terms = (args.search ?? "")
       .toLowerCase()
       .split(/\s+/)
       .filter(Boolean);
     const incompleteReasons: string[] = [];
+    let datasets: string[];
+    if (args.dataset) {
+      datasets = [args.dataset];
+    } else {
+      let page: Awaited<ReturnType<typeof listBigQueryDatasetsPage>>;
+      try {
+        page = await listBigQueryDatasetsPage(projectId, DATASETS_LISTED, {
+          signal: deadline,
+        });
+      } catch (error) {
+        return errors.fail(
+          `The connection's datasets could not be listed. ${unreadable(error)}`,
+          "schema_unavailable",
+          { statusCode: 502 },
+        );
+      }
+      if (page.nextPageToken) {
+        incompleteReasons.push(
+          `The project has more than ${DATASETS_LISTED.toLocaleString("en-US")} datasets; only the first ${DATASETS_LISTED.toLocaleString("en-US")} were considered.`,
+        );
+      }
+      const listedDatasets = page.datasets
+        .flatMap((dataset) => (dataset.datasetId ? [dataset.datasetId] : []))
+        .sort(
+          (a, b) => termsIn(b, terms) - termsIn(a, terms) || a.localeCompare(b),
+        );
+      datasets = listedDatasets.slice(0, DATASETS_PER_CALL);
+      if (listedDatasets.length > DATASETS_PER_CALL) {
+        incompleteReasons.push(
+          `Tables were listed in ${DATASETS_PER_CALL} of ${listedDatasets.length} datasets (those whose names matched first); pass dataset to search the others.`,
+        );
+      }
+    }
     const failures: { datasetId: string; tableId?: string; message: string }[] =
       [];
     const listed = await Promise.all(

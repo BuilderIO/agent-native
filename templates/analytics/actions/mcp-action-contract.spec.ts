@@ -6,6 +6,7 @@ import { createMCPServerForRequest } from "@agent-native/core/mcp";
 import {
   attachToolSearch,
   loadActionsFromStaticRegistry,
+  preloadedActionModuleSource,
 } from "@agent-native/core/server";
 import { describe, expect, it } from "vitest";
 
@@ -37,7 +38,14 @@ type ActionDefinition = {
 
 const actions: Record<string, ActionDefinition> = Object.fromEntries(
   Object.entries(actionsRegistry as Record<string, { default?: unknown }>)
-    .filter(([, mod]) => mod?.default && typeof mod.default === "object")
+    .map(([name, wrapped]) => [
+      name,
+      preloadedActionModuleSource(wrapped) as { default?: unknown },
+    ])
+    .filter(
+      (entry): entry is [string, { default: object }] =>
+        typeof entry[1]?.default === "object" && entry[1].default !== null,
+    )
     .map(([name, mod]) => [name, mod.default as ActionDefinition]),
 );
 
@@ -48,6 +56,7 @@ const DIRECT_MCP_READS = [
   // Runs one saved panel as the caller, rows capped, for a copy kept in a
   // Content page. Direct A2A shares this catalog, so Content's call needs it.
   "capture-dashboard-panel",
+  "read-dashboard-panel-rows",
   "data-source-status",
   "estimate-dashboard-cost",
   "estimate-onboarding-journey-cost",

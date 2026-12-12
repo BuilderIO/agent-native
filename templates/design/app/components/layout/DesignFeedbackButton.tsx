@@ -17,7 +17,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconCheck, IconMessageCircle } from "@tabler/icons-react";
+import { ChatBubbleIcon, CheckIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 const SUCCESS_CLOSE_MS = 1400;
@@ -111,7 +111,7 @@ function FeedbackPopover({
             />
           }
         >
-          <IconMessageCircle aria-hidden="true" />
+          <ChatBubbleIcon aria-hidden="true" />
         </TooltipTrigger>
         <TooltipPopup side={side ?? "right"}>{label}</TooltipPopup>
       </Tooltip>
@@ -127,9 +127,7 @@ function FeedbackPopover({
           />
         }
       >
-        {variant === "sidebar" ? (
-          <IconMessageCircle aria-hidden="true" />
-        ) : null}
+        {variant === "sidebar" ? <ChatBubbleIcon aria-hidden="true" /> : null}
         {label}
       </PopoverTrigger>
     );
@@ -145,7 +143,7 @@ function FeedbackPopover({
       >
         {submitted ? (
           <Stack gap={2} align="center" role="status">
-            <IconCheck className="text-fg-brand" aria-hidden="true" />
+            <CheckIcon className="text-fg-brand" aria-hidden="true" />
             <Text as="p" textStyle="label" align="center">
               {t("feedback.success")}
             </Text>

@@ -65,6 +65,7 @@ import React, {
   useRef,
 } from "react";
 
+import { toolApprovalQuestion } from "../../agentkit/react/approval-card.js";
 import {
   CodeBlock,
   CodeBlockContent,
@@ -536,19 +537,18 @@ export function AnimatedCollapse({
   );
 }
 
+type ToolCallApproval = NonNullable<
+  Extract<ContentPart, { type: "tool-call" }>["approval"]
+>;
+
 function ApprovalAffordance({
   toolName,
   toolCallId,
   approval,
 }: {
   toolName: string;
-  toolCallId?: string;
-  approval: {
-    approvalKey: string;
-    dismissed?: boolean;
-    askId?: string;
-    allowPersistentApproval?: false;
-  };
+  toolCallId?: string | undefined;
+  approval: ToolCallApproval;
 }) {
   const t = useT();
   const ctx = React.useContext(ApprovalContext);
@@ -605,7 +605,7 @@ function ApprovalAffordance({
   return (
     <AgentApprovalCard
       toolName={toolName}
-      question={t("agentChat.approval.question", { tool: toolName })}
+      question={approval.label ?? toolApprovalQuestion(toolName, t)}
       approveLabel={t("agentChat.approval.approve")}
       denyLabel={t("agentChat.approval.deny")}
       moreOptionsLabel={t("agentChat.approval.moreOptions")}
@@ -679,12 +679,7 @@ export function ToolCallDisplay({
   outcome?: "unknown";
   structuredMeta?: Record<string, unknown>;
   activity?: boolean;
-  approval?: {
-    approvalKey: string;
-    dismissed?: boolean;
-    askId?: string;
-    allowPersistentApproval?: false;
-  };
+  approval?: ToolCallApproval;
   repeatCount?: number;
   isActiveTail?: boolean;
   workedForRowLayout?: AgentChatWorkedForRowLayout;
@@ -728,6 +723,16 @@ export function ToolCallDisplay({
       {children}
     </ToolActivityPresentation>
   );
+  if (approval) {
+    return (
+      <ApprovalAffordance
+        key={approval.askId ?? approval.approvalKey}
+        toolName={toolName}
+        toolCallId={toolCallId}
+        approval={approval}
+      />
+    );
+  }
   if (toolKind === "bash") {
     return wrapToolDisplay(
       <BashCell
@@ -775,7 +780,6 @@ export function ToolCallDisplay({
       outcome={outcome}
       isActiveTail={showActiveTail}
       structuredMeta={structuredMeta}
-      approval={approval}
       repeatCount={repeatCount}
       context={builderContext}
       workedForRowLayout={workedForRowLayout}
@@ -801,7 +805,6 @@ function ToolCallDisplayGeneric({
   outcome,
   isActiveTail,
   structuredMeta,
-  approval,
   repeatCount,
   context,
   workedForRowLayout,
@@ -821,12 +824,6 @@ function ToolCallDisplayGeneric({
   outcome?: "unknown";
   isActiveTail: boolean;
   structuredMeta?: Record<string, unknown>;
-  approval?: {
-    approvalKey: string;
-    dismissed?: boolean;
-    askId?: string;
-    allowPersistentApproval?: false;
-  };
   repeatCount?: number;
   context?: string;
   workedForRowLayout?: AgentChatWorkedForRowLayout;
@@ -1155,14 +1152,6 @@ function ToolCallDisplayGeneric({
         >
           {t("agentChat.tool.interrupted")}
         </p>
-      )}
-      {approval && (
-        <ApprovalAffordance
-          key={approval.askId ?? approval.approvalKey}
-          toolName={toolName}
-          toolCallId={toolCallId}
-          approval={approval}
-        />
       )}
     </div>
   );
@@ -1534,12 +1523,7 @@ export function ToolCallFallback({
   structuredMeta?: Record<string, unknown>;
   activity?: boolean;
   outcome?: "unknown";
-  approval?: {
-    approvalKey: string;
-    dismissed?: boolean;
-    askId?: string;
-    allowPersistentApproval?: false;
-  };
+  approval?: ToolCallApproval;
   repeatCount?: number;
   isLatestRunning?: boolean;
   isActiveTail?: boolean;

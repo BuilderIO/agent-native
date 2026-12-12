@@ -19,11 +19,11 @@ import {
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
 import {
-  IconCheck,
-  IconChevronDown,
-  IconSearch,
-  IconTemplate,
-} from "@tabler/icons-react";
+  CheckIcon,
+  ChevronDownIcon,
+  LayoutIcon,
+  MagnifyingGlassIcon,
+} from "@radix-ui/react-icons";
 
 import { TemplatePreview } from "@/components/templates/TemplatePreview";
 import { cn } from "@/lib/utils";
@@ -131,7 +131,7 @@ export function TemplatePickerControl({
           />
         ) : (
           <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded-control border border-line bg-surface-sunken text-fg-muted">
-            <IconTemplate />
+            <LayoutIcon />
           </span>
         )}
         <span className="min-w-0 flex-1 truncate">
@@ -141,7 +141,7 @@ export function TemplatePickerControl({
           <Badge>{t("promptDialog.builtIn")}</Badge>
         ) : null}
         {(template ? selectedId === template.id : !selectedId) ? (
-          <IconCheck className="shrink-0" />
+          <CheckIcon className="shrink-0" />
         ) : null}
       </AutocompleteItem>
     );
@@ -172,7 +172,7 @@ export function TemplatePickerControl({
             className="h-4 w-7 shrink-0 rounded-control border border-line bg-surface-sunken"
           />
         ) : (
-          <IconTemplate className="shrink-0 text-fg-muted" />
+          <LayoutIcon className="shrink-0 text-fg-muted" />
         )}
         <span
           className={cn(
@@ -186,7 +186,7 @@ export function TemplatePickerControl({
         {selected?.isBuiltIn ? (
           <Badge>{t("promptDialog.builtIn")}</Badge>
         ) : null}
-        <IconChevronDown className="ms-auto shrink-0 text-fg-muted" />
+        <ChevronDownIcon className="ms-auto shrink-0 text-fg-muted" />
       </PopoverTrigger>
       <PopoverPopup
         align="start"
@@ -204,7 +204,7 @@ export function TemplatePickerControl({
         >
           <AutocompleteInput placeholder={t("promptDialog.searchTemplates")}>
             <InputSlot>
-              <IconSearch aria-hidden />
+              <MagnifyingGlassIcon aria-hidden />
             </InputSlot>
           </AutocompleteInput>
           <AutocompleteEmpty>

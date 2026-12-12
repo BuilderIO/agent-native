@@ -203,11 +203,11 @@ test("Auto width resizes the text box while a word is selected", async ({
   const title = nodeWithText(before, HEADING);
   await selectHeadingRange(page);
   const heading = app.node(title.id);
-  // oracle-change: the typography settings trigger is named Formatting
-  await typographySection(page)
-    .getByRole("button", { name: "Formatting", exact: true })
+  // oracle-change: text resizing moved from the Formatting dialog to the Layout section
+  await page
+    .getByRole("group", { name: "Resizing" })
+    .getByRole("button", { name: "Auto width", exact: true })
     .click();
-  await page.getByRole("button", { name: "Auto width", exact: true }).click();
   await expect(heading).toHaveJSProperty("innerHTML", HEADING);
   await expect(heading).toHaveAttribute("style", /width:\s*max-content/);
   await app.settled();

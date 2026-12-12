@@ -8,6 +8,7 @@ import { ItemMedia } from "../../../ui/base-ui/item.js";
 import { cn } from "../../../utils.js";
 
 const SESSION_REPLAY_MASK_PROPS = { "data-an-mask": "" } as const;
+const STRUCTURED_APPROVAL_COPY = /(?:^|\n)\s*(?:```|\{|\[)/;
 
 export type ApprovalDecision = "approve" | "deny";
 
@@ -46,6 +47,71 @@ export function approvalRequestKind(
   }
   // An input request with nothing to fill in has only approve or deny left.
   return request.input ? "input" : "approval";
+}
+
+type ApprovalTranslate = (
+  key: string,
+  options?: Record<string, unknown>,
+) => string;
+
+function approvalToolLabel(toolName: unknown): string | undefined {
+  if (
+    typeof toolName !== "string" ||
+    !/^[A-Za-z0-9_][A-Za-z0-9._:-]*$/.test(toolName)
+  ) {
+    return undefined;
+  }
+
+  const name = toolName.startsWith("mcp__")
+    ? (toolName.split("__").filter(Boolean).at(-1) ?? toolName)
+    : toolName;
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[._:-]+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+export function toolApprovalQuestion(toolName: unknown, t?: ApprovalTranslate) {
+  const tool =
+    approvalToolLabel(toolName) ||
+    (t ? t("agentChat.approval.action") : "the requested action");
+  return t
+    ? t("agentChat.approval.question", { tool })
+    : `Approve to run ${tool}?`;
+}
+
+export function approvalQuestion(
+  request: AgentApprovalRequest,
+  t?: ApprovalTranslate,
+) {
+  const title = request.title.trim();
+  if (
+    title &&
+    !STRUCTURED_APPROVAL_COPY.test(title) &&
+    title !== "Approve this tool call?" &&
+    (request.metadata?.actionQuestion === true ||
+      request.metadata?.input === undefined)
+  ) {
+    return title;
+  }
+  return toolApprovalQuestion(request.metadata?.toolName, t);
+}
+
+export function approvalDescription(request: AgentApprovalRequest) {
+  const description = request.description?.trim();
+  const { toolName, toolCallId } = request.metadata ?? {};
+  if (
+    !description ||
+    STRUCTURED_APPROVAL_COPY.test(description) ||
+    description === toolName ||
+    (typeof toolName === "string" &&
+      typeof toolCallId === "string" &&
+      description === `${toolName} · ${toolCallId}`)
+  ) {
+    return undefined;
+  }
+  return description;
 }
 
 export interface ApprovalCardAction {

@@ -7,6 +7,12 @@ description: "Integrate @agent-native/actions with SolidJS using the Vite plugin
 
 `@agent-native/actions/solid` provides signal-based Solid primitives (`createActionQuery`, `createActionMutation`, `callAction`) built on Solid's `createResource` and `createSignal`.
 
+<Callout tone="warning">
+
+**Use Solid 1.9 for now.** Solid 2 removed `createResource`, and today's Solid starter installs Solid 2. On it, the page renders blank and `vite build` fails, while the CLI and HTTP still work. Install `solid-js@^1.9` with `vite-plugin-solid`, or start from `npm create vite@9.0.0`, until the package supports Solid 2.
+
+</Callout>
+
 ## Setup {#setup}
 
 <TabsBlock
@@ -61,6 +67,8 @@ export default defineConfig({
 ## Usage {#primitives}
 
 `createActionQuery` returns a Solid `Resource<TOutput | undefined>` and accepts a reactive accessor `() => input` (returning `false` or `null` skips fetching). `createActionMutation` returns `{ pending, error, data, mutate, mutateAsync, reset }` and automatically refetches active queries on success (or only the names listed in `invalidate`, or none with `invalidate: false`).
+
+The example imports the package's default primitives for brevity. They aren't typed per action yet, so in your app build them with `createSolidActionHooks<AppActions>()` ([below](#custom-client)) and import them from that module.
 
 ```tsx
 // src/components/TodoBoard.tsx

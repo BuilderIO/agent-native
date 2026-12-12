@@ -10,7 +10,8 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import {
   recordCalendarFetchError,
-  resolveCalendarAccessToken,
+  resolveCalendarAccess,
+  type CalendarAccess,
 } from "../server/lib/calendar-event-meetings.js";
 import { listCalendarChoices } from "../server/lib/calendar-sources.js";
 
@@ -73,9 +74,9 @@ export default defineAction({
         const access = await resolveAccess("calendar-account", account.id);
         const canChange = !!access && roleSatisfies(access.role, "editor");
 
-        let accessToken: string | null;
+        let tokenAccess: CalendarAccess;
         try {
-          accessToken = await resolveCalendarAccessToken(account);
+          tokenAccess = await resolveCalendarAccess(account);
         } catch (err) {
           return {
             ...base,
@@ -84,14 +85,15 @@ export default defineAction({
             error: err instanceof Error ? err.message : String(err),
           };
         }
-        if (!accessToken) {
+        if (!tokenAccess.ok) {
           const failure = await recordCalendarFetchError(
             account,
-            new Error("Token refresh failed"),
+            new Error(tokenAccess.reason),
             { needsReauth: true },
           );
           return { ...base, canChange, calendars: [], error: failure.error };
         }
+        const accessToken = tokenAccess.accessToken;
 
         try {
           const calendars = await listCalendarChoices({ account, accessToken });

@@ -1,11 +1,9 @@
-import { getUserSetting } from "../settings/user-settings.js";
 import {
   DEFAULT_LOCALE,
   isLocaleCode,
   type BuiltinLocaleCode,
-  LOCALIZATION_SETTING_KEY,
-  normalizeLocalizationPreference,
 } from "./shared.js";
+import { resolveUserLocale } from "./user-locale.js";
 
 export const AUTOMATION_OUTCOME_MESSAGES: Record<
   BuiltinLocaleCode,
@@ -222,10 +220,5 @@ export function automationOutcomeMessagesForLocale(locale: string) {
 export async function automationOutcomeMessagesForUser(
   userEmail: string | null | undefined,
 ) {
-  const preference = normalizeLocalizationPreference(
-    userEmail
-      ? await getUserSetting(userEmail, LOCALIZATION_SETTING_KEY)
-      : undefined,
-  );
-  return automationOutcomeMessagesForLocale(preference.locale);
+  return automationOutcomeMessagesForLocale(await resolveUserLocale(userEmail));
 }

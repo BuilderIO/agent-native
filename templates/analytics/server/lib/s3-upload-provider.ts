@@ -9,6 +9,7 @@ import {
   type FileUploadProvider,
 } from "@agent-native/core/file-upload";
 import {
+  prefetchSecrets,
   resolveSecretDetailed,
   type ResolvedSecretDetail,
 } from "@agent-native/core/server";
@@ -120,7 +121,23 @@ async function resolveS3Secret(
   return undefined;
 }
 
+const S3_SECRET_KEYS = [
+  "S3_BUCKET",
+  "R2_BUCKET",
+  "S3_ACCESS_KEY_ID",
+  "R2_ACCESS_KEY_ID",
+  "S3_SECRET_ACCESS_KEY",
+  "R2_SECRET_ACCESS_KEY",
+  "S3_ENDPOINT",
+  "R2_ENDPOINT",
+  "S3_REGION",
+  "R2_REGION",
+  "S3_PUBLIC_BASE_URL",
+  "R2_PUBLIC_BASE_URL",
+];
+
 async function readS3Config(): Promise<S3Config | null> {
+  await prefetchSecrets(S3_SECRET_KEYS);
   return buildS3Config({
     bucket: await resolveS3Secret("S3_BUCKET", "R2_BUCKET"),
     accessKeyId: await resolveS3Secret("S3_ACCESS_KEY_ID", "R2_ACCESS_KEY_ID"),

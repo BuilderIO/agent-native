@@ -43,6 +43,7 @@ import {
 import { type ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { ActionQueryError } from "./action-query-error";
 import {
   Accordion,
   AccordionContent,
@@ -184,7 +185,9 @@ export function MessagingSetupPanel() {
   const formatters = useFormatters();
   const formatDate = formatters.formatDate.bind(formatters);
   const [statuses, setStatuses] = useState<ClientIntegrationStatus[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [setupRead, setSetupRead] = useState<
+    { state: "loading" | "ready" } | { state: "failed"; error: unknown }
+  >({ state: "loading" });
   const [envStatuses, setEnvStatuses] = useState<IntegrationEnvStatus[]>([]);
   const [envLoading, setEnvLoading] = useState(true);
   const [envValues, setEnvValues] = useState<Record<string, string>>({});
@@ -206,38 +209,36 @@ export function MessagingSetupPanel() {
   const whoId = useId();
 
   const refreshStatuses = async () => {
-    setLoading(true);
-    try {
-      setStatuses(await listIntegrationStatuses());
-    } finally {
-      setLoading(false);
-    }
+    setStatuses(await listIntegrationStatuses());
   };
 
   useEffect(() => {
+    if (setupRead.state !== "loading") return;
     let active = true;
-    listIntegrationStatuses()
-      .then((rows) => {
-        if (active) {
-          setStatuses(rows);
-          setLoading(false);
-        }
-      })
-      .catch(() => {
-        if (active) setLoading(false);
-      });
+    Promise.all([
+      listIntegrationStatuses(),
+      listIntegrationEnvStatuses(),
+      listManagedIntegrationInstallations("slack"),
+    ]).then(
+      ([nextStatuses, nextEnvStatuses, nextInstallations]) => {
+        if (!active) return;
+        setStatuses(nextStatuses);
+        setEnvStatuses(nextEnvStatuses);
+        setInstallations(nextInstallations);
+        setEnvLoading(false);
+        setSetupRead({ state: "ready" });
+      },
+      (error: unknown) => {
+        if (active) setSetupRead({ state: "failed", error });
+      },
+    );
     return () => {
       active = false;
     };
-  }, []);
+  }, [setupRead]);
 
   useEffect(() => {
     let active = true;
-    listManagedIntegrationInstallations("slack")
-      .then((rows) => {
-        if (active) setInstallations(rows);
-      })
-      .catch(() => {});
     listManagedIntegrationScopes("slack")
       .then((rows) => {
         if (active) setScopes(rows);
@@ -248,23 +249,6 @@ export function MessagingSetupPanel() {
         if (active) setBudgets(rows);
       })
       .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    listIntegrationEnvStatuses()
-      .then((rows) => {
-        if (active) {
-          setEnvStatuses(rows);
-          setEnvLoading(false);
-        }
-      })
-      .catch(() => {
-        if (active) setEnvLoading(false);
-      });
     return () => {
       active = false;
     };
@@ -464,6 +448,27 @@ export function MessagingSetupPanel() {
     }
   };
 
+  if (setupRead.state === "failed") {
+    return (
+      <ActionQueryError
+        error={setupRead.error}
+        onRetry={() => setSetupRead({ state: "loading" })}
+      />
+    );
+  }
+  if (setupRead.state === "loading") {
+    return (
+      <div
+        aria-busy="true"
+        className="space-y-3 rounded-2xl border border-dashed px-4 py-6"
+      >
+        <Skeleton className="h-4 w-40" />
+        <Skeleton className="h-3 w-2/3 max-w-md" />
+        <Skeleton className="h-9 w-full max-w-sm" />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       <Accordion
@@ -505,6 +510,12 @@ export function MessagingSetupPanel() {
             envKeys,
             (key) => Boolean(envStatusByKey.get(key)?.configured),
           );
+          const offerSlackInstall =
+            platform.id === "slack" &&
+            !configured &&
+            !enabled &&
+            !envLoading &&
+            !missingRequiredCredentials;
           const configuredCredentialCount = envKeys.filter((envKey) =>
             credentialSaved(envKey.key),
           ).length;
@@ -591,7 +602,14 @@ export function MessagingSetupPanel() {
                           )}
                         </Button>
                       ) : null}
-                      {!configured && !enabled ? (
+                      {offerSlackInstall ? (
+                        <Button asChild size="sm">
+                          <a href={managedIntegrationOAuthUrl("slack")}>
+                            <IconBrandSlack className="mr-2 h-4 w-4" />
+                            {t("messaging.managed.addToSlack")}
+                          </a>
+                        </Button>
+                      ) : !configured && !enabled ? (
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span tabIndex={0}>
@@ -646,19 +664,20 @@ export function MessagingSetupPanel() {
                               {t("messaging.managed.agentManifest")}
                             </a>
                           </Button>
-                          {missingRequiredCredentials ? (
-                            <Button size="sm" disabled>
-                              <IconBrandSlack className="mr-2 h-4 w-4" />
-                              {t("messaging.managed.addToSlack")}
-                            </Button>
-                          ) : (
-                            <Button asChild size="sm">
-                              <a href={managedIntegrationOAuthUrl("slack")}>
+                          {!offerSlackInstall &&
+                            (missingRequiredCredentials ? (
+                              <Button size="sm" disabled>
                                 <IconBrandSlack className="mr-2 h-4 w-4" />
                                 {t("messaging.managed.addToSlack")}
-                              </a>
-                            </Button>
-                          )}
+                              </Button>
+                            ) : (
+                              <Button asChild size="sm">
+                                <a href={managedIntegrationOAuthUrl("slack")}>
+                                  <IconBrandSlack className="mr-2 h-4 w-4" />
+                                  {t("messaging.managed.addToSlack")}
+                                </a>
+                              </Button>
+                            ))}
                         </div>
                         {missingRequiredCredentials ? (
                           <p className="text-xs text-amber-700 dark:text-amber-300">
@@ -1181,14 +1200,6 @@ export function MessagingSetupPanel() {
           );
         })}
       </Accordion>
-
-      {loading ? (
-        <div className="space-y-3 rounded-2xl border border-dashed px-4 py-6">
-          <Skeleton className="h-4 w-40" />
-          <Skeleton className="h-3 w-2/3 max-w-md" />
-          <Skeleton className="h-9 w-full max-w-sm" />
-        </div>
-      ) : null}
     </div>
   );
 }

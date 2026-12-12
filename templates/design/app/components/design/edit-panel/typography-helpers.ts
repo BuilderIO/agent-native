@@ -27,11 +27,42 @@ export const FONT_WEIGHT_OPTIONS = [
   { value: "900", key: "black" },
 ] as const;
 
+export const FONT_VARIABLE_WEIGHTS = [
+  "150",
+  "250",
+  "350",
+  "450",
+  "550",
+  "650",
+  "750",
+  "850",
+] as const;
+
+const ITALIC_WEIGHT_SUFFIX = " italic";
+
 export function isKnownFontWeight(value: string): boolean {
   return FONT_WEIGHT_OPTIONS.some((option) => option.value === value);
 }
 
-export type TextResizeMode = "auto-width" | "auto-height" | "fixed";
+export function fontWeightSelectValue(
+  weight: string,
+  fontStyle: string | undefined,
+): string {
+  const italic = fontStyle === "italic" || fontStyle?.startsWith("oblique");
+  return italic ? `${weight}${ITALIC_WEIGHT_SUFFIX}` : weight;
+}
+
+export function parseFontWeightSelectValue(value: string): {
+  fontWeight: string;
+  fontStyle: "normal" | "italic";
+} {
+  return value.endsWith(ITALIC_WEIGHT_SUFFIX)
+    ? {
+        fontWeight: value.slice(0, -ITALIC_WEIGHT_SUFFIX.length),
+        fontStyle: "italic",
+      }
+    : { fontWeight: value, fontStyle: "normal" };
+}
 
 export type LineHeightUnit = "px" | "%";
 
@@ -369,16 +400,6 @@ export function letterSpacingScrubCssValue(
   unit: LetterSpacingUnit,
 ): string {
   return letterSpacingCssValue(value, unit);
-}
-
-export function resolveFixedResizeDimension(
-  authoredValue: string | undefined,
-  isAuto: boolean,
-  boundingSizePx: number,
-): string {
-  if (authoredValue && !isAuto) return authoredValue;
-  const size = Number.isFinite(boundingSizePx) ? Math.round(boundingSizePx) : 0;
-  return `${Math.max(1, size)}px`;
 }
 
 export function resolveFontFamilyFieldValue(

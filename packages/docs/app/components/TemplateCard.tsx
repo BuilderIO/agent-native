@@ -3,7 +3,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../lib/ahrefs-analytics";
-import { appsDomainUrl } from "./apps-domain-cutover";
+import { appsDomainUrl, type LaunchAppSlug } from "./apps-domain-cutover";
 import { sitePathForLocale } from "./docs-locale";
 import {
   getScreenshotTileScaleX,
@@ -148,46 +148,57 @@ export const featuredTemplates = [
   "plan",
 ].map((slug) => templates.find((template) => template.slug === slug)!);
 
-export function TemplateCard({
-  template,
-  appsCutover,
-}: {
-  template: Template;
-  appsCutover: boolean;
-}) {
+export function TemplateCard(
+  props: { template: Template } | { launchApp: LaunchAppSlug },
+) {
   const { locale } = useLocale();
   const t = useT();
-  const templatePath = sitePathForLocale(`/apps/${template.slug}`, locale);
-  const heroCopy =
-    template.slug === "clips"
-      ? { description: t("templateLanding.clips.s008") }
-      : template.slug === "slides"
-        ? { description: t("templateLanding.slides.s007") }
-        : null;
-  const description =
-    heroCopy?.description ?? t(`templates.${template.slug}.description`);
+  const launchApp = "launchApp" in props ? props.launchApp : undefined;
+  const template = "template" in props ? props.template : undefined;
+  const slug = "launchApp" in props ? props.launchApp : props.template.slug;
+  const name =
+    "launchApp" in props
+      ? t(`templatesPage.launchApps.${props.launchApp}.name`)
+      : props.template.name;
+  const href = launchApp
+    ? appsDomainUrl(launchApp)
+    : sitePathForLocale(`/apps/${slug}`, locale);
+  const description = launchApp
+    ? t(`templatesPage.launchApps.${launchApp}.description`)
+    : slug === "clips"
+      ? t("templateLanding.clips.s008")
+      : slug === "slides"
+        ? t("templateLanding.slides.s007")
+        : t(`templates.${slug}.description`);
+  const screenshots =
+    "launchApp" in props
+      ? {
+          dark: `/app-launch-screenshots/${props.launchApp}-dark.webp`,
+          light: `/app-launch-screenshots/${props.launchApp}-light.webp`,
+        }
+      : props.template.screenshot;
 
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] transition-[background-color] duration-150 ease-[ease] hover:bg-[var(--b-bg-raised)]">
       <Link
         data-an-prefetch="viewport"
-        to={appsCutover ? appsDomainUrl(template.slug) : templatePath}
+        to={href}
         className="flex flex-auto flex-col no-underline"
         onClick={() => {
           trackEvent("click template", {
-            template: template.slug,
+            template: slug,
             location: "card",
           });
-          sendAhrefsEvent("apps_card_click", { app: template.slug });
+          sendAhrefsEvent("apps_card_click", { app: slug });
         }}
       >
         <div className="relative aspect-[8/5] overflow-hidden bg-[var(--b-bg-page)]">
           <TemplateScreenshot
-            alt={t("templateCard.screenshotAlt", { name: template.name })}
-            frame={template.slug === "clips"}
-            scaleX={getScreenshotTileScaleX(template.slug)}
+            alt={t("templateCard.screenshotAlt", { name })}
+            frame={template?.slug === "clips"}
+            scaleX={template && getScreenshotTileScaleX(template.slug)}
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-            variants={TEMPLATE_SCREENSHOTS[template.slug]}
+            variants={screenshots}
           />
           <div
             aria-hidden="true"
@@ -196,8 +207,8 @@ export function TemplateCard({
         </div>
         <div className="flex flex-auto flex-col items-start gap-[var(--spacing-3)] p-[var(--spacing-5)]">
           <h3 className="m-0 flex items-center gap-[var(--spacing-2)] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-5)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--b-text-primary)]">
-            {template.name}
-            <AppStatusBadge appId={template.slug} />
+            {name}
+            <AppStatusBadge appId={slug} />
           </h3>
           <p className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)] leading-[1.4] text-[var(--b-text-secondary)]">
             {description}

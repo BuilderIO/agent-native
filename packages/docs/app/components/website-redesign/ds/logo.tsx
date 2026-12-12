@@ -20,10 +20,6 @@ export function Logo({
       />
       <path
         d="M29.239 0H37.2656L24.9391 21.5H16.9126L29.239 0Z"
-        fill="url(#paint0_linear_4910_2028)"
-      />
-      <path
-        d="M29.239 0H37.2656L24.9391 21.5H16.9126L29.239 0Z"
         fill="currentColor"
       />
       <path
@@ -74,19 +70,6 @@ export function Logo({
         d="M43.7856 3.89062H48.0606L52.9682 17.5017H49.1341L48.3673 15.2587H43.4597L42.6929 17.5017H38.8779L43.7856 3.89062ZM47.3896 12.3448L45.9327 8.03145L44.4565 12.3448H47.3896Z"
         fill="currentColor"
       />
-      <defs>
-        <linearGradient
-          id="paint0_linear_4910_2028"
-          x1="33.2454"
-          y1="22.0586"
-          x2="37.1585"
-          y2="-12.2349"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#00B5FF" />
-          <stop offset="1" stopColor="#48FFE4" />
-        </linearGradient>
-      </defs>
     </svg>
   );
 }

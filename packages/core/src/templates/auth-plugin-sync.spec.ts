@@ -3,36 +3,27 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-function workspaceRoot(): string {
-  let current = process.cwd();
-  while (current !== path.dirname(current)) {
-    if (fs.existsSync(path.join(current, "pnpm-workspace.yaml"))) {
-      return current;
-    }
-    current = path.dirname(current);
-  }
-  throw new Error("Could not locate workspace root.");
-}
+import { readTemplateScope } from "../../vitest.template-scope.js";
+import { workspaceRoot as ROOT } from "../../vitest.workspace-root.js";
 
-const ROOT = workspaceRoot();
+const scope = readTemplateScope();
 
 function authPluginPaths(): Array<[name: string, file: string]> {
   const templatesRoot = path.join(ROOT, "templates");
-  const templatePlugins = fs
-    .readdirSync(templatesRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
-    .map((entry) => {
+  const templatePlugins = scope
+    .list((name) => !name.startsWith("."), { directoriesOnly: true })
+    .map((name) => {
       const templatePlugin = path.join(
         templatesRoot,
-        entry.name,
+        name,
         "server/plugins/auth.ts",
       );
       if (!fs.existsSync(templatePlugin)) return null;
       const implementation =
-        entry.name === "dispatch"
+        name === "dispatch"
           ? path.join(ROOT, "packages/dispatch/src/server/plugins/auth.ts")
           : templatePlugin;
-      return [entry.name, implementation] as const;
+      return [name, implementation] as const;
     })
     .filter((entry): entry is readonly [string, string] => entry !== null)
     .sort(([a], [b]) => a.localeCompare(b));

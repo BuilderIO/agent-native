@@ -6,7 +6,7 @@ import { Code } from "@agent-native/toolkit/ui/base-ui/code";
 import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconCircleCheck, IconCopy } from "@tabler/icons-react";
+import { CheckCircledIcon, CopyIcon } from "@radix-ui/react-icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const VISUAL_EDIT_SKILL_INSTALL_COMMAND =
@@ -70,7 +70,7 @@ export default function VisualEditPage() {
                 : t("layersPanel.copy")
             }
           >
-            {installCommandCopied ? <IconCircleCheck /> : <IconCopy />}
+            {installCommandCopied ? <CheckCircledIcon /> : <CopyIcon />}
             {installCommandCopied
               ? t("designEditor.copied")
               : t("layersPanel.copy")}

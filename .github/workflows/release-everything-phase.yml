@@ -1159,11 +1159,6 @@ jobs:
             const coreVersion = stableVersion(corePackage.version, "Core package");
             const packageRef = `@agent-native/core@${coreVersion}`;
             const coreVersionChanged = initialCorePackage.version !== corePackage.version;
-            // workflow_dispatch accepts a branch or tag, not a raw commit SHA.
-            // Use main for the workflow definition when an unchanged package tag
-            // predates the coordinated source_ref input. Every build still checks
-            // out the exact release commit below.
-            const workflowRef = coreVersionChanged ? packageRef : "main";
             const sitesManifest = await readJsonAt(
               releaseSha,
               "scripts/netlify-production-sites.json",
@@ -1180,6 +1175,22 @@ jobs:
             if (productionSites.length === 0) {
               throw new Error("The production site manifest contains no *.agent-native.com sites.");
             }
+
+            // Sites build from the release commit, not npm, so they deploy while
+            // npm publishes. A rejection can land while the script waits for npm.
+            const productionFleet = dispatchAndWait(
+              "deploy-production-sites-prebuilt.yml",
+              "main",
+              {
+                sites: productionSites.join(","),
+                source_ref: releaseSha,
+                beta_e2e: "false",
+                smoke: "true",
+              },
+              "Production site fleet",
+              120 * 60_000,
+            );
+            productionFleet.catch(() => {});
 
             let reservationCleanup;
             try {
@@ -1285,26 +1296,12 @@ jobs:
               );
             }
             const publicationUnavailable = publicationError || publicationStatusUnknownError;
-            // Sites build from the release commit, not npm. Use main's workflow
-            // definition when the package tag is absent or publication is unverified.
-            const siteWorkflowRef = publicationUnavailable ? "main" : workflowRef;
 
             // Each child waits independently so one ambiguous dispatch cannot
             // abandon siblings that GitHub already accepted.
             const downstream = await Promise.allSettled([
               publishStagedBuild(clipsStage),
-              dispatchAndWait(
-                "deploy-production-sites-prebuilt.yml",
-                siteWorkflowRef,
-                {
-                  sites: productionSites.join(","),
-                  source_ref: releaseSha,
-                  beta_e2e: "false",
-                  smoke: "true",
-                },
-                "Production site fleet",
-                120 * 60_000,
-              ),
+              productionFleet,
             ]);
             const failures = [];
             if (publicationError) failures.push(publicationError.message);

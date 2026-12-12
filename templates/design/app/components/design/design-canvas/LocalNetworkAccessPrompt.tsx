@@ -12,12 +12,8 @@ import {
   DialogPopup,
   DialogTitle,
 } from "@agent-native/toolkit/ui/base-ui/dialog";
-import {
-  IconChevronDown,
-  IconPlugConnected,
-  IconPlugConnectedX,
-  IconX,
-} from "@tabler/icons-react";
+import { ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
+import { IconPlugConnected, IconPlugConnectedX } from "@tabler/icons-react";
 
 import type { BridgeRegistrationFailureKind } from "./external-preview";
 
@@ -82,7 +78,7 @@ export function LocalNetworkAccessPrompt({
       <CollapsibleTrigger
         render={<Button variant="ghost" color="gray" size="sm" />}
       >
-        <IconChevronDown className="collapsible-chevron" aria-hidden />
+        <ChevronDownIcon className="collapsible-chevron" aria-hidden />
         {noPromptLabel}
       </CollapsibleTrigger>
       <CollapsiblePanel>
@@ -150,7 +146,7 @@ export function LocalNetworkAccessPrompt({
           onClick={onDismiss}
           color="gray"
         >
-          <IconX />
+          <Cross2Icon />
           <span className="sr-only">
             {
               "Dismiss" /* i18n-ignore transient local dev connect card dismiss */
