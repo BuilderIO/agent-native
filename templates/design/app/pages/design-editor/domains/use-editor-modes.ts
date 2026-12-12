@@ -62,7 +62,10 @@ import {
 } from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
+  computeInteractBottomInset,
   computeInteractZoomToFit,
+  findInteractToolbar,
+  mutationsTouchInteractToolbar,
   resolveInteractPreviewSize,
 } from "../responsive-interact";
 import { hasSelectableCodeLayerParent } from "../selection-state";
@@ -234,6 +237,7 @@ export function useEditorModes({
     width: number;
     height: number;
   } | null>(null);
+  const [interactBottomInset, setInteractBottomInset] = useState(0);
   const interactPreviewSize = useMemo(
     () =>
       resolveInteractPreviewSize({
@@ -859,9 +863,20 @@ export function useEditorModes({
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
     if (!container) return;
+    const editorRoot = container.closest("[data-design-editor]") ?? document;
     const measureAvailableSize = () => {
+      const toolbar = findInteractToolbar(editorRoot);
+      const inset = computeInteractBottomInset(
+        container.getBoundingClientRect().bottom,
+        toolbar ? toolbar.getBoundingClientRect().top : null,
+        container.clientHeight,
+      );
       const width = Math.max(1, Math.round(container.clientWidth - 48));
-      const height = Math.max(1, Math.round(container.clientHeight - 48));
+      const height = Math.max(
+        1,
+        Math.round(container.clientHeight - 48 - inset),
+      );
+      setInteractBottomInset(inset);
       setInteractAvailableSize((current) =>
         current?.width === width && current.height === height
           ? current
@@ -875,7 +890,27 @@ export function useEditorModes({
         ? null
         : new ResizeObserver(measureAvailableSize);
     observer?.observe(container);
+    let observedToolbar = findInteractToolbar(editorRoot);
+    if (observedToolbar) observer?.observe(observedToolbar);
+    const mutationObserver =
+      typeof MutationObserver === "undefined"
+        ? null
+        : new MutationObserver((records) => {
+            if (!mutationsTouchInteractToolbar(records)) return;
+            const nextToolbar = findInteractToolbar(editorRoot);
+            if (nextToolbar !== observedToolbar) {
+              if (observedToolbar) observer?.unobserve(observedToolbar);
+              if (nextToolbar) observer?.observe(nextToolbar);
+              observedToolbar = nextToolbar;
+            }
+            measureAvailableSize();
+          });
+    mutationObserver?.observe(
+      editorRoot instanceof Element ? editorRoot : document.body,
+      { childList: true, subtree: true },
+    );
     return () => {
+      mutationObserver?.disconnect();
       observer?.disconnect();
       window.removeEventListener("resize", measureAvailableSize);
     };
@@ -1561,6 +1596,7 @@ export function useEditorModes({
 
   return {
     interactPreviewSize,
+    interactBottomInset,
     interactZoom,
     keyboardShortcutsOpen,
     nudgeAmountOpen,

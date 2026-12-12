@@ -218,7 +218,8 @@ export function renderEditorCanvasArea({
     handleFlipHorizontal,
     handleFlipVertical,
   } = editorEditCommands;
-  const { responsiveInteractActive, handlePinToolToggle } = editorModes;
+  const { responsiveInteractActive, interactBottomInset, handlePinToolToggle } =
+    editorModes;
   const {
     handleBeginLayerRename,
     handleCopyAsPng,
@@ -664,6 +665,9 @@ export function renderEditorCanvasArea({
               {
                 isolation: "isolate",
                 willChange: "opacity",
+                ...(responsiveInteractActive
+                  ? { paddingBottom: interactBottomInset }
+                  : {}),
                 ...(canvasBackground
                   ? {
                       "--surface-canvas": canvasBackground,
