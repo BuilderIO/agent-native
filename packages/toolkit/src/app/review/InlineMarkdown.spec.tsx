@@ -67,6 +67,54 @@ describe("InlineMarkdown", () => {
     expect(renderLink).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps the elements it drew when it draws again, with its newest props and words", () => {
+    const draw = (version: string, content: string) => {
+      act(() =>
+        root.render(
+          <InlineMarkdown
+            content={content}
+            renderLists
+            codeClassName={version}
+            protectedSpans={[{ source: "@Taylor", label: "@Taylor" }]}
+            renderLink={(href, children) => (
+              <a href={`${href}?${version}`}>{children}</a>
+            )}
+            renderProtectedSpan={(_span, children) => (
+              <mark title={version}>{children}</mark>
+            )}
+          />,
+        ),
+      );
+      return [...container.querySelectorAll("p, a, code, mark, ul, ol, li")];
+    };
+    const comment =
+      "Ask @Taylor about [docs](https://example.com) and `code`\n\n- one\n\n1. two";
+    const first = draw("first", comment);
+    const second = draw("second", comment);
+
+    expect(first.map((element) => element.localName)).toEqual([
+      "p",
+      "mark",
+      "a",
+      "code",
+      "ul",
+      "li",
+      "ol",
+      "li",
+    ]);
+    expect(second).toHaveLength(first.length);
+    second.forEach((element, index) => expect(element).toBe(first[index]));
+    expect(container.querySelector("a")?.getAttribute("href")).toBe(
+      "https://example.com?second",
+    );
+    expect(container.querySelector("mark")?.title).toBe("second");
+    expect(container.querySelector("code")?.className).toContain("second");
+
+    draw("third", comment.replace("docs", "notes").replace("two", "three"));
+    expect(container.querySelector("a")?.textContent).toBe("notes");
+    expect(container.querySelector("ol")?.textContent).toBe("three");
+  });
+
   it("renders lists only when a block surface opts in", () => {
     act(() => {
       root.render(

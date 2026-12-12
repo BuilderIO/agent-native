@@ -1,5 +1,5 @@
 import { withoutHtmlComments } from "@agent-native/core/review/plain-text";
-import { Children, type ReactNode } from "react";
+import { Children, createContext, type ReactNode, useContext } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -68,74 +68,105 @@ export interface InlineMarkdownProtectedSpan {
   at?: number;
 }
 
-export function InlineMarkdown({
-  content,
-  className,
-  linkClassName,
-  codeClassName,
-  inline = false,
-  renderLists = false,
-  showRawHtml = false,
-  breaksAsSpaces = false,
-  renderLink,
-  protectedSpans = [],
-  renderProtectedSpan,
-}: InlineMarkdownProps) {
-  const protectedSpanByHref = new Map<string, InlineMarkdownProtectedSpan>(
-    protectedSpans
-      .map((span, index) => [`${PROTECTED_SPAN_PREFIX}${index}`, span] as const)
-      .filter(([, span]) => span.source.length > 0),
+interface InlineMarkdownParts {
+  inline: boolean;
+  linkClassName: string | undefined;
+  codeClassName: string | undefined;
+  renderLink: InlineMarkdownProps["renderLink"];
+  protectedSpans: readonly InlineMarkdownProtectedSpan[];
+  protectedSpanByHref: ReadonlyMap<string, InlineMarkdownProtectedSpan>;
+  renderProtectedSpan: InlineMarkdownProps["renderProtectedSpan"];
+}
+
+const InlineMarkdownContext = createContext<InlineMarkdownParts>({
+  inline: false,
+  linkClassName: undefined,
+  codeClassName: undefined,
+  renderLink: undefined,
+  protectedSpans: [],
+  protectedSpanByHref: new Map(),
+  renderProtectedSpan: undefined,
+});
+
+function MarkdownLink({
+  children,
+  href,
+}: {
+  children?: ReactNode;
+  href?: string | undefined;
+}) {
+  const {
+    linkClassName,
+    protectedSpanByHref,
+    renderLink,
+    renderProtectedSpan,
+  } = useContext(InlineMarkdownContext);
+  const protectedSpan = href ? protectedSpanByHref.get(href) : undefined;
+  if (protectedSpan) {
+    return renderProtectedSpan ? (
+      renderProtectedSpan(protectedSpan, children)
+    ) : (
+      <span className={protectedSpan.className} title={protectedSpan.title}>
+        {children}
+      </span>
+    );
+  }
+
+  const safeHref = href ? commentLinkHref(href) : "";
+  if (!safeHref) return <>{children}</>;
+  const anchorClassName = cn(
+    "text-primary underline-offset-2 hover:underline",
+    linkClassName,
   );
-  const renderedContent = protectInlineMarkdownSpans(content, protectedSpans);
-  const components: Components = {
-    a: ({ children, href }) => {
-      const protectedSpan = href ? protectedSpanByHref.get(href) : undefined;
-      if (protectedSpan) {
-        return renderProtectedSpan ? (
-          renderProtectedSpan(protectedSpan, children)
-        ) : (
-          <span className={protectedSpan.className} title={protectedSpan.title}>
-            {children}
-          </span>
-        );
-      }
+  if (renderLink) return renderLink(safeHref, children, anchorClassName);
 
-      const safeHref = href ? commentLinkHref(href) : "";
-      if (!safeHref) return <>{children}</>;
-      const anchorClassName = cn(
-        "text-primary underline-offset-2 hover:underline",
-        linkClassName,
-      );
-      if (renderLink) return renderLink(safeHref, children, anchorClassName);
+  return (
+    <a
+      href={safeHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={anchorClassName}
+    >
+      {children}
+    </a>
+  );
+}
 
-      return (
-        <a
-          href={safeHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={anchorClassName}
-        >
-          {children}
-        </a>
-      );
-    },
-    code: ({ children, className: syntaxClassName }) => (
-      <code
-        className={cn(
-          "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]",
-          syntaxClassName,
-          codeClassName,
-        )}
-      >
-        {Children.map(children, (child) =>
-          typeof child === "string"
-            ? restoreProtectedSpanSource(child, protectedSpans)
-            : child,
-        )}
-      </code>
-    ),
-    p: ({ children }) =>
-      inline ? <span>{children}</span> : <p className="m-0">{children}</p>,
+function MarkdownCode({
+  children,
+  className,
+}: {
+  children?: ReactNode;
+  className?: string | undefined;
+}) {
+  const { codeClassName, protectedSpans } = useContext(InlineMarkdownContext);
+  return (
+    <code
+      className={cn(
+        "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]",
+        className,
+        codeClassName,
+      )}
+    >
+      {Children.map(children, (child) =>
+        typeof child === "string"
+          ? restoreProtectedSpanSource(child, protectedSpans)
+          : child,
+      )}
+    </code>
+  );
+}
+
+function MarkdownParagraph({ children }: { children?: ReactNode }) {
+  const { inline } = useContext(InlineMarkdownContext);
+  return inline ? <span>{children}</span> : <p className="m-0">{children}</p>;
+}
+
+function inlineMarkdownComponents(breaksAsSpaces: boolean): Components {
+  return {
+    a: MarkdownLink,
+    code: MarkdownCode,
+    p: MarkdownParagraph,
     ul: ({ children }) => <ul className="list-disc ps-5">{children}</ul>,
     ol: ({ children, start }) => (
       <ol start={start} className="list-decimal ps-5">
@@ -162,7 +193,30 @@ export function InlineMarkdown({
     h5: Heading,
     h6: Heading,
   };
+}
 
+const COMPONENTS = inlineMarkdownComponents(false);
+const COMPONENTS_WITH_BREAKS_AS_SPACES = inlineMarkdownComponents(true);
+
+export function InlineMarkdown({
+  content,
+  className,
+  linkClassName,
+  codeClassName,
+  inline = false,
+  renderLists = false,
+  showRawHtml = false,
+  breaksAsSpaces = false,
+  renderLink,
+  protectedSpans = [],
+  renderProtectedSpan,
+}: InlineMarkdownProps) {
+  const protectedSpanByHref = new Map<string, InlineMarkdownProtectedSpan>(
+    protectedSpans
+      .map((span, index) => [`${PROTECTED_SPAN_PREFIX}${index}`, span] as const)
+      .filter(([, span]) => span.source.length > 0),
+  );
+  const renderedContent = protectInlineMarkdownSpans(content, protectedSpans);
   const Root = inline ? "span" : "div";
   const blocks = renderLists && !inline;
 
@@ -174,20 +228,36 @@ export function InlineMarkdown({
         className,
       )}
     >
-      <ReactMarkdown
-        allowedElements={
-          blocks ? BLOCK_MARKDOWN_ELEMENTS : INLINE_MARKDOWN_ELEMENTS
-        }
-        components={components}
-        remarkPlugins={
-          showRawHtml ? [remarkGfm, rawHtmlAsText(protectedSpans)] : [remarkGfm]
-        }
-        rehypePlugins={blocks ? [dropNewlinesBetweenBlocks] : []}
-        skipHtml
-        unwrapDisallowed
+      <InlineMarkdownContext.Provider
+        value={{
+          inline,
+          linkClassName,
+          codeClassName,
+          renderLink,
+          protectedSpans,
+          protectedSpanByHref,
+          renderProtectedSpan,
+        }}
       >
-        {renderedContent}
-      </ReactMarkdown>
+        <ReactMarkdown
+          allowedElements={
+            blocks ? BLOCK_MARKDOWN_ELEMENTS : INLINE_MARKDOWN_ELEMENTS
+          }
+          components={
+            breaksAsSpaces ? COMPONENTS_WITH_BREAKS_AS_SPACES : COMPONENTS
+          }
+          remarkPlugins={
+            showRawHtml
+              ? [remarkGfm, rawHtmlAsText(protectedSpans)]
+              : [remarkGfm]
+          }
+          rehypePlugins={blocks ? [dropNewlinesBetweenBlocks] : []}
+          skipHtml
+          unwrapDisallowed
+        >
+          {renderedContent}
+        </ReactMarkdown>
+      </InlineMarkdownContext.Provider>
     </Root>
   );
 }

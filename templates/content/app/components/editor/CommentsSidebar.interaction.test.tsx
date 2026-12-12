@@ -1789,6 +1789,34 @@ describe("comment review interactions", () => {
     );
   });
 
+  it("opens a clicked card, unless the click ends a selection of its words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one"), thread("two")], "inline", {
+      onActivateThread,
+    });
+    const card = (id: string) => {
+      const element = container.querySelector<HTMLElement>(
+        `[data-thread-card="${id}"]`,
+      );
+      if (!element) throw new Error(`No card for ${id}`);
+      return element;
+    };
+
+    getSelection()?.selectAllChildren(card("one"));
+    act(() => card("one").click());
+    getSelection()?.setBaseAndExtent(container, 0, card("one"), 1);
+    act(() => card("one").click());
+    expect(onActivateThread).not.toHaveBeenCalled();
+
+    getSelection()?.selectAllChildren(card("two"));
+    act(() => card("one").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("one");
+
+    getSelection()?.removeAllRanges();
+    act(() => card("two").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("two");
+  });
+
   it("holds a suggested request's place until its suggestion loads", () => {
     const commentAi = suggestedCommentAi("suggestion-one");
 
