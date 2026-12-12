@@ -1838,6 +1838,79 @@ describe("GitHub folder source", () => {
     ).toBe("Beta, edited");
   });
 
+  it("takes over the columns a disconnect left when the folder is linked again", async () => {
+    github.commit({
+      "docs/one.md":
+        "---\norder: 1\nowner: Docs team\nstatus: Draft\n---\n# One\n",
+      "docs/two.md":
+        "---\norder: 2\nowner: Support\nstatus: Approved\n---\n# Two\n",
+    });
+    const database = await newCollection();
+    const link = () =>
+      as(() => linkFolder.run({ databaseId: database.id, url: FOLDER_URL }));
+    await link();
+    const first = await columns(database.id);
+    await as(() => disconnectSource.run({ databaseId: database.id }));
+    for (const row of await liveRows(database.id)) {
+      await as(() => deleteDocument.run({ id: row.documentId }));
+    }
+
+    await link();
+    const again = await columns(database.id);
+    expect(again.map((column) => column.id).sort()).toEqual(
+      first.map((column) => column.id).sort(),
+    );
+    const order = again.find((column) => column.name === "order");
+    const team = again.find((column) => column.name === "owner");
+    assert(order && team);
+    const [one, two] = await liveRows(database.id);
+    assert(one);
+    assert(two);
+    expect(await value(one.documentId, order.id)).toBe(1);
+    expect(await value(two.documentId, team.id)).toBe("Support");
+  });
+
+  it("adds a column beside one a person filled in, rather than take it over", async () => {
+    github.commit({ "docs/one.md": "# One\n" });
+    const database = await newCollection();
+    await as(() =>
+      linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
+    );
+    const [one] = await liveRows(database.id);
+    assert(one);
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documentPropertyDefinitions).values({
+      id: "owner-by-hand",
+      ownerEmail: owner,
+      databaseId: database.id,
+      name: "owner",
+      type: "text",
+      optionsJson: "{}",
+      position: 50,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await getDb()
+      .insert(schema.documentPropertyValues)
+      .values({
+        id: "owner-by-hand-value",
+        ownerEmail: owner,
+        documentId: one.documentId,
+        propertyId: "owner-by-hand",
+        valueJson: JSON.stringify("Kept by hand"),
+        createdAt: now,
+        updatedAt: now,
+      });
+
+    github.commit({ "docs/one.md": "---\nowner: Docs team\n---\n# One\n" });
+    await as(() => syncFolder.run({ databaseId: database.id }));
+    const owners = (await columns(database.id)).filter(
+      (column) => column.name === "owner",
+    );
+    expect(owners).toHaveLength(2);
+    expect(await value(one.documentId, "owner-by-hand")).toBe("Kept by hand");
+  });
+
   it("widens a column to text when a value stops fitting, keeping earlier values", async () => {
     github.commit({
       "docs/one.md": "---\norder: 1\n---\n# One\n",
