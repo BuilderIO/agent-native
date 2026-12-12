@@ -100,7 +100,6 @@ function projectChatGptDirectoryResult(
 
 const INITIAL_TOOL_NAMES = [
   "start-design-task",
-  "get-design-style",
   "generate-screens",
   "take-design-screenshot",
   "view-screen",
