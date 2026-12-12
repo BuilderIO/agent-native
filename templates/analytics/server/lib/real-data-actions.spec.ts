@@ -52,6 +52,7 @@ registerGroundingActions([
   "provider-api-request",
   "provider-corpus-job",
   "query-agent-native-analytics",
+  "query-dbt-semantic-metric",
   "query-staged-dataset",
   "run-gong-native-insight",
   "slack-messages",
@@ -2069,6 +2070,62 @@ describe("incomplete evidence detection", () => {
               },
             },
           }),
+        },
+      ]),
+    ).toBe(false);
+  });
+
+  it("reads a complete result's truncated: false as complete", () => {
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "query-dbt-semantic-metric",
+          content: JSON.stringify({
+            status: "success",
+            metricName: "builder_signups",
+            rows: [{ BUILDER_SIGNUPS: 1234 }],
+            rowCount: 1,
+            truncated: false,
+            queryId: "query-1",
+            source: "dbt-semantic-layer",
+          }),
+        },
+      ]),
+    ).toBe(false);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "run-code",
+          content: JSON.stringify({
+            ok: false,
+            error: "Error running gong-calls: Run aborted",
+          }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({ status: 429, message: "quota exhausted" }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({
+            error: { code: 429, message: "Quota exceeded" },
+          }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "bigquery",
+          content: JSON.stringify({ rows: [{ status: 429, requests: 12 }] }),
         },
       ]),
     ).toBe(false);
