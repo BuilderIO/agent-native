@@ -2586,6 +2586,29 @@ describe("filterAgentChatContextItems", () => {
     ]);
   });
 
+  it("keeps another scope's context out of a chat without a scope", () => {
+    const items = [
+      { key: "selection", title: "Selection", context: "A row" },
+      {
+        key: "prefill",
+        title: "Prefill",
+        context: "Staged in this chat",
+        targetThreadId: "thread-1",
+      },
+      {
+        key: "other-app",
+        title: "Dashboard",
+        context: "Another app's page",
+        contextNamespace: "other-app",
+      },
+    ];
+
+    for (const namespace of [undefined, null, " "])
+      expect(filterAgentChatContextItems(items, namespace, "thread-1")).toEqual(
+        [items[0], items[1]],
+      );
+  });
+
   it("keeps thread-targeted context in its chat thread", () => {
     const items = [
       { key: "shared", title: "Shared", context: "Available everywhere" },

@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import {
   AGENT_CHAT_CONTEXT_STATE_KEY,
   clearAgentChatContext,
-  filterAgentChatContextItems,
   getAgentChatContextState,
   refreshAgentChatContext,
   removeAgentChatContextItem,
@@ -23,6 +22,12 @@ export interface UseAgentChatContextResult extends AgentChatContextState {
   refresh(): Promise<AgentChatContextState>;
 }
 
+function withoutThreadItems(
+  items: readonly AgentChatContextItem[],
+): AgentChatContextItem[] {
+  return items.filter((item) => !item.targetThreadId);
+}
+
 export function useAgentChatContext(enabled = true): UseAgentChatContextResult {
   const appStateVersion = useChangeVersions([
     `app-state:${AGENT_CHAT_CONTEXT_STATE_KEY}`,
@@ -33,10 +38,7 @@ export function useAgentChatContext(enabled = true): UseAgentChatContextResult {
     getAgentChatContextState,
     getAgentChatContextState,
   );
-  const items = useMemo(
-    () => filterAgentChatContextItems(state.items),
-    [state.items],
-  );
+  const items = useMemo(() => withoutThreadItems(state.items), [state.items]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -58,7 +60,7 @@ export function useAgentChatContext(enabled = true): UseAgentChatContextResult {
     const refreshed = await refreshAgentChatContext();
     return {
       ...refreshed,
-      items: filterAgentChatContextItems(refreshed.items),
+      items: withoutThreadItems(refreshed.items),
     };
   }, []);
 
