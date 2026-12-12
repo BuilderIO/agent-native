@@ -35,4 +35,4 @@
    composerSources: {
      reference: "बातचीत का संदर्भ दें…",
      group: "बातचीत",
-     authentication: "संदर्भ जोड़ने के लिए साइन इन करें।",
+     people: "लोग",

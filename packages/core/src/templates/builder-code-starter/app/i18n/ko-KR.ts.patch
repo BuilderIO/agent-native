@@ -38,4 +38,4 @@
    composerSources: {
      reference: "대화 참조…",
      group: "대화",
-     authentication: "참조를 추가하려면 로그인하세요.",
+     people: "사람",

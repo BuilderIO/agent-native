@@ -1,7 +1,7 @@
 ===================================================================
 --- a/server/plugins/agent-chat.ts
 +++ b/server/plugins/agent-chat.ts
-@@ -4,21 +4,14 @@
+@@ -4,22 +4,15 @@
    loadActionsFromStaticRegistry,
  } from "@agent-native/core/server";
  
@@ -9,6 +9,7 @@
 +import { appOperationFinalResponseGuard } from "../agent/app-operation-guard.js";
  import {
    searchConversationReferences,
+   searchPeopleReferences,
    validateConversationReferences,
  } from "../lib/composer-references.js";
  
@@ -24,7 +25,7 @@
    appId: "chat",
    mentionProviders: {
      chats: {
-@@ -30,12 +23,15 @@
+@@ -35,12 +28,15 @@
      await validateConversationReferences(references);
    },
    actions: loadActionsFromStaticRegistry(actionsRegistry),

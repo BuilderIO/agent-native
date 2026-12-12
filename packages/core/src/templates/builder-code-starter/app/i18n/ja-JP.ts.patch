@@ -37,4 +37,4 @@
    composerSources: {
      reference: "会話を参照…",
      group: "会話",
-     authentication: "参照を追加するにはログインしてください。",
+     people: "メンバー",
