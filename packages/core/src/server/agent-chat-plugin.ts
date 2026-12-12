@@ -11410,6 +11410,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   automationFailureAlerts,
                   unclaimedBackgroundRuns,
                   appSweepHandlers,
+                  incompleteSteps,
                 };
               }
               await recordNetlifyIdleSweep({
