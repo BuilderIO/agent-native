@@ -148,7 +148,8 @@ export function redoMembers<
       return null;
     members.push(current);
   }
-  const first: Suggestion | undefined = members[0];
+  const listed: readonly (Suggestion | undefined)[] = members;
+  const first = listed[0];
   if (!first) return null;
   const { proposalId } = first;
   if (
