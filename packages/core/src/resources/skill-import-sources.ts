@@ -219,6 +219,13 @@ const GITHUB_MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
 const GITHUB_MAX_ARCHIVE_BYTES = 50_000_000;
 const GITHUB_TIMEOUT_MS = 60_000;
 const GITHUB_READS_AT_ONCE = 8;
+// The connection reads one file per GitHub request, eight at a time, about a
+// second per round on beta. Reading anthropics/skills (469 files) that way ran
+// past the hosting gateway's 30 seconds. Past the first count, a public
+// repository's one archive download is used instead; past the second, a private
+// one asks for a smaller link.
+const GITHUB_CONNECTION_QUICK_READS = 80;
+const GITHUB_CONNECTION_MAX_READS = 120;
 
 function linkedFileMissing(link: GitHubSkillLink): SkillImportSourceError {
   return new SkillImportSourceError(
@@ -327,17 +334,27 @@ async function listGitHubFiles(
   );
 }
 
-async function viaConnection(
+async function listViaConnection(
   link: GitHubSkillLink,
   runtime: GitHubReader,
+  limits: SkillImportLimits,
+): Promise<ListedFile[]> {
+  const folder = githubSkillFolder(link);
+  const wantsFile = link.isFile && folder === link.path;
+  return wantsFile
+    ? [{ path: link.path, size: null }]
+    : listGitHubFiles(link, runtime, folder, limits);
+}
+
+async function readViaConnection(
+  link: GitHubSkillLink,
+  runtime: GitHubReader,
+  paths: ListedFile[],
   limits: SkillImportLimits,
 ): Promise<SkillImportFile[]> {
   const folder = githubSkillFolder(link);
   const wantsFile = link.isFile && folder === link.path;
   const ref = link.ref ?? undefined;
-  const paths: ListedFile[] = wantsFile
-    ? [{ path: link.path, size: null }]
-    : await listGitHubFiles(link, runtime, folder, limits);
   for (const entry of paths) {
     if (entry.size !== null && entry.size > limits.maxFileBytes) {
       throw new SkillImportLimitError(
@@ -539,22 +556,34 @@ async function fetchGitHubSkillFilesAt(
     link.isFile || link.path
       ? link.path.split("/").pop() || link.repo
       : link.repo;
+  const runtime = options.runtime;
+  const viaConnection = (files: SkillImportFile[]): GitHubSkillFiles => ({
+    files,
+    via: "connection",
+    fallbackName,
+    link,
+  });
   let connectionNeed: GitHubConnectionNeed | undefined;
   let listingCut = false;
-  if (options.runtime) {
+  let connectionCantOpen = false;
+  let listed: ListedFile[] | null = null;
+  if (runtime) {
     try {
-      return {
-        files: await viaConnection(link, options.runtime, limits),
-        via: "connection",
-        fallbackName,
-        link,
-      };
+      listed = await listViaConnection(link, runtime, limits);
+      if (listed.length <= GITHUB_CONNECTION_QUICK_READS) {
+        return viaConnection(
+          await readViaConnection(link, runtime, listed, limits),
+        );
+      }
     } catch (error) {
+      listed = null;
       if (isAgentConnectionRequiredError(error)) {
         connectionNeed = error.reason;
       } else if (error instanceof GitHubListingCut) {
         listingCut = true;
-      } else if (!isGitHubAccessError(error)) {
+      } else if (isGitHubAccessError(error)) {
+        connectionCantOpen = true;
+      } else {
         throw error;
       }
     }
@@ -567,8 +596,24 @@ async function fetchGitHubSkillFilesAt(
       link,
     };
   } catch (error) {
-    if (error instanceof GitHubArchiveTooBig) {
-      const repo = `${link.owner}/${link.repo}`;
+    const repo = `${link.owner}/${link.repo}`;
+    const tooBig = error instanceof GitHubArchiveTooBig;
+    const notFound =
+      error instanceof SkillImportSourceError && error.reason === "not-found";
+    if (runtime && listed && (tooBig || notFound)) {
+      // Private, or too big to download: read through the connection after all.
+      if (listed.length > GITHUB_CONNECTION_MAX_READS) {
+        const where = link.path ? `${link.path} in ${repo}` : repo;
+        throw new SkillImportSourceError(
+          "too-large",
+          `${where} has ${listed.length} files, more than a GitHub connection can read at once (${GITHUB_CONNECTION_MAX_READS}). Link to one skill's folder, or download the files and add them here.`,
+        );
+      }
+      return viaConnection(
+        await readViaConnection(link, runtime, listed, limits),
+      );
+    }
+    if (tooBig) {
       throw listingCut
         ? new SkillImportSourceError(
             "too-large",
@@ -580,15 +625,24 @@ async function fetchGitHubSkillFilesAt(
             connectionNeed,
           );
     }
-    if (
-      connectionNeed &&
-      error instanceof SkillImportSourceError &&
-      error.reason === "not-found"
-    ) {
+    if (!(error instanceof SkillImportSourceError) || !notFound) throw error;
+    if (listingCut) {
+      throw new SkillImportSourceError(
+        "too-large",
+        `${repo} is too big to read whole through your GitHub connection. Link to the skill's folder instead.`,
+      );
+    }
+    if (connectionCantOpen) {
+      throw new SkillImportSourceError(
+        "not-found",
+        `Your GitHub connection can't open ${repo}${link.ref ? ` at ${link.ref}` : ""}. Check the link, or give the connection access to that repository.`,
+      );
+    }
+    if (connectionNeed) {
       throw new SkillImportSourceError(
         "not-found",
         connectionNeed === "admin_required"
-          ? `GitHub has no public ${link.owner}/${link.repo}. If it's private, ask a workspace admin to connect GitHub.`
+          ? `GitHub has no public ${repo}. If it's private, ask a workspace admin to connect GitHub.`
           : error.message,
         connectionNeed,
       );

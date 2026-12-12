@@ -6,6 +6,7 @@ import type { BuiltinCapability } from "./use-builtin-capabilities.js";
 import {
   resourceDownloadUrl,
   resourceWriteError,
+  skillImportFailure,
   withAgentScratchFolder,
   withMcpServersFolder,
   type TreeNode,
@@ -89,6 +90,23 @@ describe("resourceWriteError", () => {
       "Update failed",
     );
     expect(actionErrorMessage(masked)).toBeUndefined();
+  });
+});
+
+describe("skillImportFailure", () => {
+  it("says a timed-out import took too long, since the gateway's page has no message", () => {
+    expect(skillImportFailure({ status: 504, statusText: "" })).toBe(
+      "Reading that took too long. Try again, or link to one skill's folder.",
+    );
+  });
+
+  it("names the status when there's no status text", () => {
+    expect(skillImportFailure({ status: 502, statusText: "" })).toBe(
+      "Skill import failed (HTTP 502).",
+    );
+    expect(skillImportFailure({ status: 500, statusText: "Oops" })).toBe(
+      "Skill import failed (HTTP 500 Oops).",
+    );
   });
 });
 

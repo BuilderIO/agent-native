@@ -576,6 +576,95 @@ describe("fetchGitHubSkillFiles", () => {
     });
   });
 
+  it("reads a big repository as one archive instead of file by file through the connection", async () => {
+    const files: Record<string, string> = {};
+    for (let i = 0; i < 81; i += 1) files[`skills/s${i}/SKILL.md`] = `# s${i}`;
+    const runtime = fakeRuntime(files);
+    const archive = await zipOf(
+      Object.fromEntries(
+        Object.entries(files).map(([path, content]) => [
+          `skills-main/${path}`,
+          content,
+        ]),
+      ),
+    );
+    const fetchImpl = vi.fn(async () => new Response(archive, { status: 200 }));
+    const link = must(parseGitHubSkillLink("https://github.com/acme/skills"));
+    const result = await fetchGitHubSkillFiles(link, {
+      runtime,
+      fetchImpl: fetchImpl as never,
+    });
+    expect(result.via).toBe("public");
+    expect(result.files).toHaveLength(81);
+    expect(runtime.readGitHubRepositoryFile).not.toHaveBeenCalled();
+  });
+
+  it("reads a big private repository through the connection when there's no public archive", async () => {
+    const files: Record<string, string> = {};
+    for (let i = 0; i < 81; i += 1) files[`skills/s${i}/SKILL.md`] = `# s${i}`;
+    const runtime = fakeRuntime(files);
+    const fetchImpl = vi.fn(
+      async () => new Response("Not Found", { status: 404 }),
+    );
+    const link = must(parseGitHubSkillLink("https://github.com/acme/skills"));
+    const result = await fetchGitHubSkillFiles(link, {
+      runtime,
+      fetchImpl: fetchImpl as never,
+    });
+    expect(result.via).toBe("connection");
+    expect(result.files).toHaveLength(81);
+    expect(runtime.listGitHubRepositoryFiles).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for a folder link when a private repository has too many files for the connection", async () => {
+    const files: Record<string, string> = {};
+    for (let i = 0; i < 121; i += 1) files[`skills/s${i}/SKILL.md`] = `# s${i}`;
+    const runtime = fakeRuntime(files);
+    const fetchImpl = vi.fn(
+      async () => new Response("Not Found", { status: 404 }),
+    );
+    const link = must(parseGitHubSkillLink("https://github.com/acme/skills"));
+    await expect(
+      fetchGitHubSkillFiles(link, {
+        runtime,
+        fetchImpl: fetchImpl as never,
+      }),
+    ).rejects.toMatchObject({
+      reason: "too-large",
+      message: expect.stringContaining(
+        "acme/skills has 121 files, more than a GitHub connection can read at once",
+      ),
+    });
+    expect(runtime.readGitHubRepositoryFile).not.toHaveBeenCalled();
+  });
+
+  it("says the connection can't open a repository, rather than asking to connect GitHub", async () => {
+    const runtime = {
+      listGitHubRepositoryFiles: vi.fn(async () => {
+        throw new Error("GitHub list repository files failed with HTTP 404");
+      }),
+      readGitHubRepositoryFile: vi.fn(),
+    };
+    const fetchImpl = vi.fn(
+      async () => new Response("Not Found", { status: 404 }),
+    );
+    const link = must(
+      parseGitHubSkillLink("https://github.com/acme/private-skills"),
+    );
+    const failure = await fetchGitHubSkillFiles(link, {
+      runtime: runtime as never,
+      fetchImpl: fetchImpl as never,
+    }).catch((error: unknown) => error);
+    expect(failure).toMatchObject({
+      reason: "not-found",
+      githubConnection: undefined,
+      message: expect.stringContaining(
+        "Your GitHub connection can't open acme/private-skills.",
+      ),
+    });
+    expect((failure as Error).message).not.toMatch(/connect GitHub/);
+  });
+
   it("refuses a file GitHub sends back empty", async () => {
     const runtime = {
       ...fakeRuntime({ "skills/pdf/SKILL.md": "# pdf" }),

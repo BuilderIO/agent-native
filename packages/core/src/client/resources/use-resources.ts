@@ -521,6 +521,17 @@ export function useExportResourcePack() {
   });
 }
 
+// A gateway's own error page carries no message, and HTTP/2 sends no status
+// text, so say what happened in words.
+export function skillImportFailure(
+  res: Pick<Response, "status" | "statusText">,
+): string {
+  if (res.status === 504) {
+    return "Reading that took too long. Try again, or link to one skill's folder.";
+  }
+  return `Skill import failed (HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}).`;
+}
+
 async function postSkillImport<T>(body: SkillImportRequest): Promise<T> {
   const res = await fetch(
     agentNativePath("/_agent-native/resources/skills-import"),
@@ -531,10 +542,7 @@ async function postSkillImport<T>(body: SkillImportRequest): Promise<T> {
     },
   );
   if (!res.ok) {
-    throw await resourceWriteError(
-      res,
-      `Skill import failed: ${res.statusText}`,
-    );
+    throw await resourceWriteError(res, skillImportFailure(res));
   }
   return res.json() as Promise<T>;
 }
