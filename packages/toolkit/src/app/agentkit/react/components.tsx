@@ -10147,11 +10147,21 @@ export function AgentKitChat({
         widgetRenderers,
         messagePartRenderers,
       );
+    // Judged by parts alone: a whole-message renderer counts every message as
+    // visible, which would make an empty retry look like new output.
     const showsMoreThanText = (message: AgentMessage) =>
-      visible({
-        ...message,
-        parts: message.parts.filter((part) => part.type !== "text"),
-      });
+      messageHasVisibleAssistantOutput(
+        {
+          ...message,
+          parts: message.parts.filter((part) => part.type !== "text"),
+        },
+        undefined,
+        textRenderer,
+        dataRenderer,
+        widgetRenderer,
+        widgetRenderers,
+        messagePartRenderers,
+      );
     for (const event of thread.events) {
       if (
         event.type === "message.created" &&
@@ -10167,8 +10177,12 @@ export function AgentKitChat({
         // reply's latest output.
         const id = event.message.id;
         const kept = textOf(event.message);
-        const prefix = (streamed.get(id) ?? "").startsWith(kept);
+        const history = streamed.get(id);
         streamed.set(id, kept);
+        // Saved history can omit a reply's streamed events. With nothing seen
+        // to withdraw, the reply keeps the boundary its saved message gives.
+        if (history === undefined) continue;
+        const prefix = history.startsWith(kept);
         const output = (outputs.get(id) ?? []).filter(
           (entry) =>
             entry.kind === "widget" ||
