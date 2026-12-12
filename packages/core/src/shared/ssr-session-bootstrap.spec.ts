@@ -185,6 +185,42 @@ describe("getSsrSessionBootstrapScriptBody", () => {
     expect(recorded).toBe(transports.get("token-a"));
   });
 
+  it("does not read cookies from an opaque-origin frame", () => {
+    let cookieReads = 0;
+    const document = Object.defineProperty({}, "cookie", {
+      get() {
+        cookieReads++;
+        throw new DOMException(
+          "The document is sandboxed and lacks the allow-same-origin flag.",
+          "SecurityError",
+        );
+      },
+    });
+    const fetch = vi.fn();
+    const runScript = new Function(
+      "window",
+      "document",
+      "AbortController",
+      "setTimeout",
+      "clearTimeout",
+      "fetch",
+      getSsrSessionBootstrapScriptBody("/session", "an_hint"),
+    );
+
+    expect(() =>
+      runScript(
+        { origin: "null" },
+        document,
+        undefined,
+        vi.fn(),
+        vi.fn(),
+        fetch,
+      ),
+    ).not.toThrow();
+    expect(cookieReads).toBe(0);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("does not schedule or fetch without the session hint", () => {
     let scheduled = false;
     const fetch = vi.fn();

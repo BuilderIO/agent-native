@@ -166,7 +166,7 @@ export function getSsrSessionBootstrapScriptBody(
   sessionHintCookieName?: string,
 ): string {
   return `(function __anEarlySessionBootstrap() {
-  if (window.__agentNativeSessionBootstrap) return;
+  if (window.__agentNativeSessionBootstrap || window.origin === "null") return;
   var sessionHintCookieName = ${safeJsonForHtml(sessionHintCookieName ?? "")};
   var hasSessionHint = document.cookie.split(";").some(function (cookie) {
     var entry = cookie.trim();
