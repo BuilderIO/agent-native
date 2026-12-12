@@ -13,9 +13,11 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import {
-  deleteMirroredDocumentComments,
-  prepareDocumentCommentMirror,
-} from "../server/lib/document-comment-mirror.js";
+  deleteDocumentComments,
+  findDocumentComment,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+} from "../server/lib/document-comment-store.js";
 import { CONTENT_DOCUMENT_SUGGESTION_ADAPTER } from "../server/lib/suggested-edits.js";
 import { CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER } from "../shared/blocks-field-suggestions.js";
 import { ACTIVE_COMMENT_AI_STATUSES } from "../shared/comment-ai.js";
@@ -96,16 +98,7 @@ export default defineAction({
   mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
-    const [comment] = await db
-      .select({
-        documentId: schema.documentComments.documentId,
-        threadId: schema.documentComments.threadId,
-        parentId: schema.documentComments.parentId,
-      })
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.id, args.id))
-      .limit(1);
-
+    const comment = await findDocumentComment(db, args.id);
     if (
       !comment ||
       (args.documentId && comment.documentId !== args.documentId)
@@ -116,20 +109,9 @@ export default defineAction({
     const { documentId, threadId } = comment;
     // A thread's first comment takes its replies with it.
     const deletesThread = !comment.parentId;
-    const targetsWhere = deletesThread
-      ? and(
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.threadId, threadId),
-        )
-      : and(
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.id, args.id),
-        );
-    const targetColumns = {
-      id: schema.documentComments.id,
-      authorEmail: schema.documentComments.authorEmail,
-      notionCommentId: schema.documentComments.notionCommentId,
-    };
+    const targeted = deletesThread
+      ? { documentId, threadId }
+      : { documentId, ids: [args.id] };
     // Compared without case, as update-comment and the sidebar compare them.
     const userEmail = getRequestUserEmail()?.trim().toLowerCase();
     const allTheirs = (targets: { authorEmail: string }[]) =>
@@ -138,12 +120,7 @@ export default defineAction({
         ({ authorEmail }) => authorEmail.trim().toLowerCase() === userEmail,
       );
 
-    const authorOnly = allTheirs(
-      await db
-        .select(targetColumns)
-        .from(schema.documentComments)
-        .where(targetsWhere),
-    );
+    const authorOnly = allTheirs(await readDocumentCommentRows(db, targeted));
     const access = await assertAccess(
       "document",
       documentId,
@@ -157,38 +134,28 @@ export default defineAction({
       refusePendingAiSuggestion();
     }
 
-    await prepareDocumentCommentMirror();
+    await prepareDocumentComments(documentId);
     const deletedIds = await db.transaction(async (tx) => {
       if (deletesThread) {
         // Locked as add-comment locks it for a reply, so no reply lands in
         // the thread while it goes. This is the one lock a thread delete
         // waits for, and it holds nothing else yet.
-        await tx
-          .select({ id: schema.documentComments.id })
-          .from(schema.documentComments)
-          .where(
-            and(
-              eq(schema.documentComments.documentId, documentId),
-              eq(schema.documentComments.id, args.id),
-            ),
-          )
-          .limit(1)
-          .for("update");
+        await readDocumentCommentRows(
+          tx,
+          { documentId, ids: [args.id] },
+          "wait",
+        );
       }
-      const targetsQuery = tx
-        .select(targetColumns)
-        .from(schema.documentComments)
-        .where(targetsWhere);
       // The rest of a thread is locked without waiting. Writers lock a
       // thread's comments in different orders (some in one statement that
       // can reach a reply before the root), so waiting on a reply while
       // holding the root could deadlock. A comment another transaction
       // holds is being changed right now, and the delete can be tried again.
       const targets = deletesThread
-        ? await targetsQuery
-            .for("update", { noWait: true })
-            .catch(refuseWhenLocked(refuseBusyThread))
-        : await targetsQuery;
+        ? await readDocumentCommentRows(tx, targeted, "nowait").catch(
+            refuseWhenLocked(refuseBusyThread),
+          )
+        : await readDocumentCommentRows(tx, targeted, "wait");
       if (authorOnly && !allTheirs(targets)) {
         fail(
           "Someone else replied to this thread, so only an editor can delete it",
@@ -238,25 +205,7 @@ export default defineAction({
       }
       const ids = targets.map(({ id }) => id);
       if (!ids.length) return ids;
-      const deleted = await tx
-        .delete(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.documentId, documentId),
-            inArray(schema.documentComments.id, ids),
-          ),
-        )
-        .returning({ id: schema.documentComments.id });
-      const goneIds = deleted.map(({ id }) => id);
-      await tx
-        .delete(schema.documentCommentReactions)
-        .where(
-          and(
-            eq(schema.documentCommentReactions.documentId, documentId),
-            inArray(schema.documentCommentReactions.commentId, goneIds),
-          ),
-        );
-      await deleteMirroredDocumentComments(documentId, goneIds, userEmail);
+      await deleteDocumentComments(tx, documentId, ids, userEmail);
       if (requestIds.length) {
         await tx
           .delete(schema.commentAiAttempts)

@@ -22,7 +22,10 @@ import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { ReloadIcon } from "@radix-ui/react-icons";
-import { isLoopbackPreviewAllowed } from "@shared/builder-preview-url";
+import {
+  isBuilderPreviewUrl,
+  isLoopbackPreviewAllowed,
+} from "@shared/builder-preview-url";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   DEFAULT_CANVAS_MAX_ZOOM,
@@ -2777,7 +2780,8 @@ export function DesignCanvas({
   const referenceEligible = Boolean(
     externalPreviewUrl &&
     sourceType !== "localhost" &&
-    !usesLiveEditInjectedBridge,
+    !usesLiveEditInjectedBridge &&
+    !isBuilderPreviewUrl(externalPreviewUrl),
   );
   useEffect(() => {
     setReferenceCopyActive(false);

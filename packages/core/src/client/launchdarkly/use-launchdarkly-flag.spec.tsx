@@ -12,9 +12,11 @@ const analyticsMocks = vi.hoisted(() => ({ trackEvent: vi.fn() }));
 vi.mock("../analytics.js", () => analyticsMocks);
 
 import {
+  type LaunchDarklyFlagStatus,
   useLaunchDarklyFlag,
+  useLaunchDarklyFlagStatus,
   useLaunchDarklyFlags,
-} from "./use-launchdarkly-flag.js";
+} from "./index.js";
 
 function jsonResponse(body: unknown): Response {
   return new Response(JSON.stringify(body), {
@@ -146,5 +148,38 @@ describe("useLaunchDarklyFlag / useLaunchDarklyFlags session gating", () => {
     await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
 
     expect(values).toEqual({ a: true, b: false });
+  });
+
+  it("useLaunchDarklyFlagStatus reports loading until the flag resolves, then ready with its value", async () => {
+    sessionMocks.useSession.mockReturnValue({ status: "authenticated" });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(jsonResponse({ flags: { "an-studio": true } })),
+    );
+
+    const seen: LaunchDarklyFlagStatus[] = [];
+    function Probe() {
+      seen.push(useLaunchDarklyFlagStatus("an-studio"));
+      return null;
+    }
+
+    await mountProbe(Probe);
+    expect(seen[0]).toMatchObject({ value: false, status: "loading" });
+
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+    expect(seen.at(-1)).toMatchObject({ value: true, status: "ready" });
+  });
+
+  it("useLaunchDarklyFlagStatus fails closed when the session is unavailable", async () => {
+    sessionMocks.useSession.mockReturnValue({ status: "unavailable" });
+    const seen: LaunchDarklyFlagStatus[] = [];
+    function Probe() {
+      seen.push(useLaunchDarklyFlagStatus("an-studio"));
+      return null;
+    }
+
+    await mountProbe(Probe);
+
+    expect(seen.at(-1)).toMatchObject({ value: false, status: "error" });
   });
 });

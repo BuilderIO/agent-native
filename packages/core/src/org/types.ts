@@ -43,7 +43,7 @@ export interface OrgInfo {
   iconRevision: number;
   emailConfigured?: boolean;
   access?: {
-    signup: "open" | "invited";
+    signup: "open" | "invited" | "app";
     orgCreation: "open" | "closed";
     sso?: { enabled: boolean };
     scim?: { enabled: boolean };

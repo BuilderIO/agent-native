@@ -1,5 +1,18 @@
 # @agent-native/design-system-react
 
+## 0.241.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.241.0
+
+### Patch Changes
+
+- d77cee5: Declare the Radix icons dependency that the copied toolkit parts import.
+- Release all public npm packages with a patch version bump.
+
 ## 0.240.2
 
 ### Patch Changes

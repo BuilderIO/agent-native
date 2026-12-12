@@ -49,6 +49,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Workspace plan: {{plan}}. Manage plan",
+    organizations: "Organizations",
     inviteCardTitle: "Add members to your team",
     inviteCardDescription: "Invite teammates to design together.",
     dismissInviteCard: "Dismiss invite card",
@@ -152,6 +153,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancel",
     loading: "Loading...",
     genericError: "Something went wrong",
     notifications: "Notifications",
@@ -1213,6 +1215,7 @@ export default {
       hideFilePanel: "Hide file panel",
       showFilePanel: "Show file panel",
       switchPage: "Switch page",
+      newPage: "New page",
     },
     responsiveInteract: {
       deviceCustom: "Custom · {{width}}×{{height}}",
@@ -1305,6 +1308,11 @@ export default {
       tooLarge:
         "This page is too large to capture. Try What's on screen or Pick a part.",
       nothingPicked: "Pick a part of the page first.",
+      liveMenu: {
+        selectForAgent: "Select for agent",
+        comment: "Comment",
+        copyToDesign: "Copy to design",
+      },
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
       refreshed: "Refreshed {{name}} from the app",
@@ -1315,13 +1323,20 @@ export default {
         "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
       codeChanged: "Code changed",
       codeChangedHint:
-        "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
+        "An agent changed this frame's code. Open it in Interact, or refresh the canvas copy.",
+      building: "Building",
+      buildFailed: "Build failed",
       statusUnknown: "Status unknown",
+      notInPreview: "Not in preview",
+      notInPreviewAtWidth: "Not in preview at this width",
       statusUnknownHint: "Couldn't check whether this frame's code changed.",
       origin: "Captured from",
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
+      refreshFrame: "Refresh from app",
+      refreshFrameWarning:
+        "Replaces this frame with the app's current page. Edits made on the canvas copy may be lost.",
       deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
       showOnCanvas: "Show on canvas",
@@ -1661,6 +1676,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Dismiss change",
+      retry: "Retry",
       text: "Text",
       loadError: "Couldn't load your changes",
       truncated: "Only the first 50 frames are checked for changes",
@@ -1677,7 +1693,7 @@ export default {
       files: "Changed files: {{files}}",
       filesUnknown: "Which files changed isn't known",
       statusLanded: "Landed",
-      statusMissed: "Missed",
+      statusMissed: "Didn't land",
       statusSent: "Waiting for refresh",
       statusFailed: "Not applied",
       switchTitle: "Leave with unbuilt changes?",
@@ -1686,9 +1702,6 @@ export default {
       discard: "Discard",
       textFromData: "This text comes from data. Ask the agent to change it.",
       askAgent: "Ask agent",
-      turnTitle: "Build your changes before asking the agent?",
-      turnDescription: "Changes not in the app's code yet: {{count}}.",
-      cancel: "Cancel",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:
@@ -2896,6 +2909,8 @@ export default {
     openingDesign: "Opening design...",
     skipToEditor: "Skip to editor",
     failedToCreateDesign: "Failed to create design",
+    anStudioFlagUnavailable:
+      "Could not load design settings. Try again in a moment.",
     describeBuild: "Describe what you want to build...",
     selected: "{{count}} selected",
     clearVisibleSelection: "Clear visible selection",
@@ -3329,7 +3344,6 @@ export default {
       starting: "Starting your app…",
       building: "Building your app…",
       buildFailed: "Couldn't build your app",
-      firstPromptChat: "The app is up. Have Builder build it.",
       retry: "Retry",
     },
     menu: {

@@ -3,13 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   notifyActivity: vi.fn(),
   sendEmail: vi.fn(),
-  select: vi.fn(),
+  threadComments: vi.fn(),
   filterRecipients: vi.fn(),
-}));
-
-vi.mock("drizzle-orm", () => ({
-  and: (...conditions: unknown[]) => ({ type: "and", conditions }),
-  eq: (left: unknown, right: unknown) => ({ type: "eq", left, right }),
 }));
 
 vi.mock("@agent-native/core/server", async () => {
@@ -44,15 +39,9 @@ vi.mock("@agent-native/core/sharing", () => ({
     mocks.filterRecipients(...args),
 }));
 
-vi.mock("../db/index.js", () => ({
-  getDb: () => ({ select: (...args: unknown[]) => mocks.select(...args) }),
-  schema: {
-    documentComments: {
-      documentId: "document_id",
-      threadId: "thread_id",
-      authorEmail: "author_email",
-    },
-  },
+vi.mock("../db/index.js", () => ({ getDb: vi.fn(), schema: {} }));
+vi.mock("./document-comment-store.js", () => ({
+  readDocumentCommentRows: () => mocks.threadComments(),
 }));
 
 import { CONTENT_USER_PREFS_KEY } from "../../shared/content-user-prefs.js";
@@ -62,12 +51,9 @@ import {
 } from "./comment-notifications.js";
 
 function stubDb(participants: string[] = []) {
-  mocks.select.mockReturnValue({
-    from: () => ({
-      where: () =>
-        Promise.resolve(participants.map((authorEmail) => ({ authorEmail }))),
-    }),
-  });
+  mocks.threadComments.mockResolvedValue(
+    participants.map((authorEmail) => ({ authorEmail })),
+  );
 }
 
 function notifyArgs() {

@@ -29,6 +29,8 @@ const messages = {
   "composer.contextLoadFailed": "Could not load context.",
   "composer.contextLinkRequired": "Enter a link.",
   "composer.submitFailed": "Could not submit. Try again.",
+  "composer.buildingDesignChanges": "Building design changes",
+  "composer.cancelSend": "Cancel",
   "composer.attachmentsRemainAfterSubmit":
     "The message was sent, but some attachments remain. Remove them before sending again.",
   "composer.addContext": "Add context",
@@ -773,7 +775,7 @@ const messages = {
   "errorMessages.malformedRequestAttachment":
     "The model rejected an attached file, so this message was never sent. Remove the attachment and retry — a PDF, a plain-text file, or a JPEG, PNG, GIF, or WebP image is read directly; other formats have to be uploaded and linked instead.",
   "errorMessages.invalidAttachment":
-    "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+    "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "errorMessages.noProviderConnected":
     "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
   "errorMessages.openBuilderSpaceSettings": "Open Builder space settings",
@@ -1315,7 +1317,7 @@ const messages = {
   "recovery.continueUnavailable":
     "This run can't be continued anymore. Send a message to keep going.",
   "errorMessages.invalidAttachmentNamed":
-    "The model provider rejected {{name}} because its format or size is unsupported. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text, then retry.",
+    "The model provider couldn't read {{name}}. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "recovery.resendVerificationEmail": "Resend app account verification email",
   "recovery.sendingVerificationEmail": "Sending...",
   "recovery.verificationEmailRequested":
@@ -3949,6 +3951,22 @@ const messages = {
     "Showing the last {{shown}} of {{total}} points",
   "sqlDashboard.chartPointLimitNewest":
     "Showing the newest {{shown}} of {{total}} points",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallSubtotal": "Subtotal",
+  "sqlDashboard.waterfallIncrease": "Increase",
+  "sqlDashboard.waterfallDecrease": "Decrease",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Rows not drawn (non-numeric x or y): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Rows not drawn (missing, zero or negative value): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Rows not drawn (link to the same node): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Rows not drawn (would close a loop): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Rows not drawn (non-numeric value): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Rows not drawn (no source and target columns): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Collapse description",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Currency",

@@ -25,6 +25,13 @@ export interface PendingChange {
   lookalikes?: number;
 }
 
+export const MAX_CHANGES_PER_BUILD = 200;
+
+export const changeKey = (
+  change: Pick<PendingChange, "frameId" | "nodeId" | "property" | "after">,
+): string =>
+  `${change.frameId}|${change.nodeId}|${change.property}|${change.after}`;
+
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
 export const VARIANT_ATTRIBUTE = "data-variant";
 const NOT_CONTENT_TAGS = new Set([
