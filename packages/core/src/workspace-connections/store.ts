@@ -2288,6 +2288,12 @@ export async function deleteWorkspaceConnection(id: string): Promise<boolean> {
   const grantsTable = workspaceConnectionGrantsTable();
   const scope = requireWorkspaceConnectionScope();
   const where = scopedWhere(scope);
+  // raw-sql-ok: the table name is a constant and the scope clause binds its values
+  const existing = await client.execute({
+    sql: `SELECT provider FROM ${table} WHERE id = ? AND ${where.sql}`,
+    args: [id, ...where.args],
+  });
+  const provider = existing.rows[0]?.provider;
   const result = await client.execute({
     sql: `DELETE FROM ${table} WHERE id = ? AND ${where.sql}`,
     args: [id, ...where.args],
@@ -2300,6 +2306,7 @@ export async function deleteWorkspaceConnection(id: string): Promise<boolean> {
     await notifyWorkspaceConnectionLifecycle({
       type: "connection-deleted",
       connectionId: id,
+      provider: typeof provider === "string" ? provider : null,
       ownerEmail: scope.ownerEmail,
       orgId: scope.orgId,
     });

@@ -1066,6 +1066,7 @@ describe("workspace connection store", () => {
     expect(lifecycle).toHaveBeenCalledWith({
       type: "connection-deleted",
       connectionId: "conn-personal",
+      provider: "google",
       ownerEmail: "alice@example.com",
       orgId: null,
     });

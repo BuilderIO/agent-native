@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   deleteAppSecret: vi.fn(async () => true),
+  hasAppSecret: vi.fn(async () => false),
   deleteWorkspaceConnection: vi.fn(async () => true),
   listWorkspaceConnectionGrants: vi.fn(),
   listWorkspaceConnections: vi.fn(),
@@ -21,11 +22,13 @@ vi.mock("@agent-native/core/server", () => ({
 }));
 vi.mock("@agent-native/core/secrets", () => ({
   deleteAppSecret: mocks.deleteAppSecret,
+  hasAppSecret: mocks.hasAppSecret,
 }));
 vi.mock("@agent-native/core/workspace-connections", () => ({
   deleteWorkspaceConnection: mocks.deleteWorkspaceConnection,
   listWorkspaceConnectionGrants: mocks.listWorkspaceConnectionGrants,
   listWorkspaceConnections: mocks.listWorkspaceConnections,
+  registerWorkspaceConnectionLifecycleListener: vi.fn(),
   resolveWorkspaceConnectionsForApp: mocks.resolveWorkspaceConnectionsForApp,
 }));
 vi.mock("../server/lib/db-admin-connections.js", () => ({

@@ -1,5 +1,4 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { deleteAppSecret } from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -7,26 +6,15 @@ import {
 import {
   deleteWorkspaceConnection,
   listWorkspaceConnectionGrants,
-  listWorkspaceConnections,
   resolveWorkspaceConnectionsForApp,
 } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
 import { requireAnalyticsAdminContext } from "../server/lib/db-admin-connections.js";
 import { listOrgDbtConnections } from "../server/lib/dbt-analytics-connections.js";
-import {
-  DBT_PROVIDER_ID,
-  DBT_SEMANTIC_LAYER_TOKEN_KEY,
-} from "../server/lib/dbt-connection.js";
+import { DBT_PROVIDER_ID } from "../server/lib/dbt-connection.js";
+import { clearUnusedDbtToken } from "../server/lib/dbt-token-cleanup.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
-
-function deleteOrgToken(orgId: string) {
-  return deleteAppSecret({
-    key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-    scope: "org",
-    scopeId: orgId,
-  });
-}
 
 export default defineAction({
   mcpAnnotations: {
@@ -77,7 +65,7 @@ export default defineAction({
     if (!connection) {
       // A failed cleanup after an earlier delete leaves only the token behind.
       const tokenRemoved =
-        orgRows.length === 0 ? await deleteOrgToken(admin.orgId) : false;
+        orgRows.length === 0 ? await clearUnusedDbtToken(admin.orgId) : false;
       return { disconnected: false, tokenRemoved };
     }
     // Deleting the row also revokes every other app's access to it.
@@ -102,12 +90,7 @@ export default defineAction({
       });
     }
     // Another app's dbt row still resolves the org token, so it stays then.
-    const remaining = await listWorkspaceConnections({
-      provider: DBT_PROVIDER_ID,
-      includeDisabled: true,
-    });
-    const tokenRemoved =
-      remaining.length === 0 ? await deleteOrgToken(admin.orgId) : false;
+    const tokenRemoved = await clearUnusedDbtToken(admin.orgId);
     return { disconnected, tokenRemoved };
   },
 });
