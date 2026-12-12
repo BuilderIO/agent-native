@@ -2612,6 +2612,13 @@ export default {
     decideDescription: "판단해서 계속 진행하세요.",
   },
   promptDialog: {
+    experiment: "실험 모드",
+    experimentHint: "요구 사항을 지키면서 색다른 레이아웃을 시도합니다.",
+    style: "스타일",
+    selectedStyle: "스타일 · {{name}}",
+    autoStyle: "자동",
+    searchStyles: "스타일 검색",
+    noStyles: "일치하는 스타일이 없습니다",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 이미지 선택기",
     loadingAssetsPicker: "Assets 선택기 로드 중",

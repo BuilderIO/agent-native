@@ -85,6 +85,7 @@ export type DesignAccessRole =
   | "viewer";
 
 export interface DesignData {
+  skipIntakeQuestions?: boolean;
   id: string;
   title: string;
   updatedAt: string;

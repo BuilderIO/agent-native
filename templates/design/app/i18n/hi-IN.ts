@@ -2590,6 +2590,13 @@ export default {
     decideDescription: "निर्णय लेकर आगे बढ़ें।",
   },
   promptDialog: {
+    experiment: "प्रयोग करें",
+    experimentHint: "अपनी ज़रूरतों को बनाए रखते हुए कोई अनोखा लेआउट आज़माएँ।",
+    style: "शैली",
+    selectedStyle: "शैली · {{name}}",
+    autoStyle: "स्वचालित",
+    searchStyles: "शैलियाँ खोजें",
+    noStyles: "कोई मेल खाती शैली नहीं मिली",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets छवि पिकर",
     loadingAssetsPicker: "Assets पिकर लोड हो रहा है",

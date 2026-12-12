@@ -2551,6 +2551,13 @@ export default {
     decideDescription: "Use judgment and keep moving.",
   },
   promptDialog: {
+    experiment: "Experiment",
+    experimentHint: "Try an unexpected layout while keeping your requirements.",
+    style: "Style",
+    selectedStyle: "Style · {{name}}",
+    autoStyle: "Automatic",
+    searchStyles: "Search styles",
+    noStyles: "No matching styles",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets image picker",
     loadingAssetsPicker: "Loading Assets picker",

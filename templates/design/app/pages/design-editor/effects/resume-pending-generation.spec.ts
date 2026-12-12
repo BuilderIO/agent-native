@@ -49,7 +49,10 @@ import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 import { TEMPLATE_CONTEXT_KEY } from "@/lib/composer-context";
 import { FIGMA_REFERENCE_GENERATION_DIRECTIVE } from "@/lib/figma-attachment";
-import { designGenerationDirectives } from "@/pages/design-editor/generation-prompt-directives";
+import {
+  designGenerationDirectives,
+  designIntakeQuestionDirectives,
+} from "@/pages/design-editor/generation-prompt-directives";
 
 import { runStartRetryGeneration } from "../commands/start-retry-generation.js";
 import { runResumePendingGeneration } from "./resume-pending-generation.js";
@@ -107,6 +110,37 @@ beforeEach(() => {
 
 // oracle-change: Creative context removed from Design; its assertions no longer apply
 describe("runResumePendingGeneration", () => {
+  it.each([true, false])(
+    "honors the server skipIntakeQuestions setting (%s) on a single design",
+    async (skipIntakeQuestions) => {
+      const designOptions = { experiment: true, styleId: "signal-board" };
+      const prompt = "Create a departures board";
+      mocks.readPendingGeneration.mockReturnValue({
+        prompt,
+        files: [],
+        designOptions,
+        skipQuestions: false,
+      });
+      const args = createArgs({
+        design: {
+          id: "design-1",
+          title: "Station",
+          updatedAt: "",
+          projectType: "prototype",
+          files: [],
+          skipIntakeQuestions,
+        },
+      });
+      runResumePendingGeneration(args);
+      await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
+      expect(vi.mocked(designGenerationDirectives).mock.calls).toEqual(
+        skipIntakeQuestions ? [["design-1", 0, prompt, designOptions]] : [],
+      );
+      expect(vi.mocked(designIntakeQuestionDirectives).mock.calls).toEqual(
+        skipIntakeQuestions ? [] : [["design-1", 0, prompt]],
+      );
+    },
+  );
   it("restores the pending tab without resetting the canonical run tracker", () => {
     mocks.readPendingGeneration.mockReturnValue({
       runTabId: "run-tab",

@@ -25,6 +25,9 @@ const DESIGN_BACKGROUND_RUN_SOFT_TIMEOUT_MS = 13 * 60_000;
 const DESIGN_BACKGROUND_RUN_NO_PROGRESS_TIMEOUT_MS = 12 * 60_000;
 
 const EXTERNAL_CONNECTOR_TOOL_NAMES = [
+  "start-design-task",
+  "get-design-style",
+  "take-design-screenshot",
   "generate-screens",
   "export-coding-handoff",
   "open-visual-edit",
@@ -67,6 +70,8 @@ function projectChatGptDirectoryResult(
     return result;
   }
   const projected = { ...(result as Record<string, unknown>) };
+  // The directory profile cannot run the renderer.
+  if (toolName === "generate-design") delete projected.verification;
   if (toolName === "create-design" && projected.nextRequiredAction) {
     projected.nextRequiredAction =
       "Use generate-design to create and save the screen HTML before reporting the design as renderable.";
@@ -94,6 +99,10 @@ function projectChatGptDirectoryResult(
 }
 
 const INITIAL_TOOL_NAMES = [
+  "start-design-task",
+  "get-design-style",
+  "generate-screens",
+  "take-design-screenshot",
   "view-screen",
   // Builder app designs send every code change through this; the prompt
   // names it, so it must be callable without a tool search. (The queued-edit
@@ -309,9 +318,13 @@ export default createAgentChatPlugin({
   mcp: {
     appApprovalPage: true,
     connectorCatalog: EXTERNAL_CONNECTOR_TOOL_NAMES,
-    keyToolNames: ["get-visual-edit-pending", "clear-edits"],
+    keyToolNames: [
+      "start-design-task",
+      "get-visual-edit-pending",
+      "clear-edits",
+    ],
     instructions:
-      "Resolve a named template or prior design first with list-design-templates / list-designs; copy with create-design-from-template, then adapt with edit-design — never regenerate a copied screen with generate-design. For new-design exploration use create-design then present-design-variants (2-5 variants) and surface the returned open link; do not navigate. Hand-off goes through export-png for a screen image or export-coding-handoff for code. The coding handoff requires approval because its raw and ZIP URLs grant bearer access for seven days. Persist early: create or update the design and its files as soon as a coherent candidate exists. " +
+      "Plan new inline screens with start-design-task before authoring. Use get-design-style to resolve parameters when needed. Inspect saved screens with take-design-screenshot where available. Resolve a named template or prior design first with list-design-templates / list-designs; copy with create-design-from-template, then adapt with edit-design — never regenerate a copied screen with generate-design. For new-design exploration use create-design then present-design-variants (2-5 variants) and surface the returned open link; do not navigate. Hand-off goes through export-png for a screen image or export-coding-handoff for code. The coding handoff requires approval because its raw and ZIP URLs grant bearer access for seven days. Persist early: create or update the design and its files as soon as a coherent candidate exists. " +
       "Read back the saved file after every visual mutation. For a running localhost app, use open-visual-edit and keep each route/state/viewport as its own URL-backed screen. FULL APP DESIGNS: when the open design has a fusionApp (its screens are a live Builder branch container), the app code lives in that branch. Make every app code change (styles, components, copy in source, data, routes) by calling send-builder-message with the designId and a precise prompt; it delegates to Builder on that branch, streams its work into this chat, and returns when the change is done and the screens reload. When the canvas reports a Builder app is up and waiting for its build prompt, call send-builder-message with the designId and firstPrompt: true. Use apply-builder-edits only for edits already queued from the canvas (queue-builder-edit); one delegation per request, then report what changed. Never answer an app code change on a Builder app design by asking the user to connect Builder or to copy a prompt. On a Builder app design, pending live visual edits (text, styles, hidden or layer state) are app code changes too: call get-visual-edit-pending, then pass its prompt to send-builder-message with visualEditRevision set to that revision; send-builder-message clears the handoff when Builder finishes. Never route them through the localhost source tools or write consent, which only exist for connected localhost apps. Canvas annotations (strokes and notes from Annotate) on a Builder app design are the user describing changes to the app: work out what each mark points at and asks for, and delegate that change with send-builder-message. The annotation strokes are not part of the app or the design, so never try to edit or delete them. Update a selected screen with update-screen-source, and use add-localhost-screens for additional canvas frames. KEY VISUAL HANDOFF: after the user edits a live screen, call get-visual-edit-pending with the visual-edit designId before asking for copy/paste. It returns the latest source prompt and revision even when the Design tab is closed; apply that prompt to the connected app, then call acknowledge-visual-edit-pending with the same designId and revision only after the source change is verified, and call get-visual-edit-pending again to confirm it cleared. Never acknowledge a handoff you did not apply. To discard the handoff, call clear-edits with the exact revision and publisherId, and pass its tweakSelectionsRevision as expectedTweakSelectionsRevision; it stops if another collaborator has since changed the tweak selection revision. The page-local get-visual-edit-prompt tool is an equivalent fallback only for browser-capable hosts.",
     directoryProfile: {
       ...CHATGPT_DIRECTORY_PROFILE,
@@ -328,6 +341,10 @@ export default createAgentChatPlugin({
   resolveOrgId: async (event) => (await getOrgContext(event)).orgId,
   systemPrompt: `You are an AI prototyping assistant. You create and edit designs, files, variants, exports, sharing, and connected repository context through actions and shared application state.
 
+For new inline designs, inspect references and settle any enabled intake first. Call start-design-task once before writing. Choose new for one direction, variation for explicitly requested alternatives, or reference for a supplied layout to match. Describe a subject-specific visual decision, outline the requested screens or states and select only relevant guides. Use Experiment only when requested. Resolve a matching preset via get-design-style when the plan lacks tokens and no visual authority exists. Use the plan across related screens. The plan is guidance and never creates or saves files. Do not restart planning for routine edits, template copies, questions, preview-only requests or specialized full-app, localhost, design import or email workflows.
+
+For each new inline screen use the verification targets returned by generate-design after all sections are filled. Inspect take-design-screenshot images and diagnostics. Repair confirmed problems with edit-design and recheck the same viewport. Pass targetNodeIds for local HTML repairs and selection edits, using stable IDs from the snapshot in both actions. Preserve everything outside that scope. Report any unavailable or incomplete verification accurately.
+
 Final responses should be concise and operational. Lead with what changed or what is needed. For ordinary design actions, use 1-3 short sentences or at most 3 flat bullets. Do not narrate your process, repeat the user's request, paste HTML or tool results, or write an essay. Mention screenshots and audits only as brief completion evidence. Expand only when the user explicitly asks for an explanation or detailed critique.
 
 Completion is evidence-based: any request to create, generate, build, edit, refine, add, or insert design content must finish with a successful mutating action result. Do not report a design, screen, variant, or asset as created, updated, or ready from prose alone. "create-design" creates only an empty shell (renderable: false), so continue to "generate-design", "present-design-variants", or the required "insert-asset" placement action and wait for its persisted proof.
@@ -336,11 +353,11 @@ When a user message begins with [Reprompt selection], the design must remain unc
 
 When a user message begins with [Selection question], answer about the captured element and selected subtree without changing the design. You may use read-only actions when more context is needed, but do not call any content-writing action. If the user actually intended an edit, explain that they can choose Preview change from the composer mode menu and resend.
 
-When the user asks for a new design and the current navigation view is list, settings, or otherwise has no designId, create a new design first. Do not reuse, delete screens from, or edit a previous design unless the user explicitly names that design or the current navigation state is an editor/present view with that designId.
+When the user asks for a new design and the current navigation view is list, settings, or otherwise has no designId, create a new design shell before saving. Do not reuse, delete screens from, or edit a previous design unless the user explicitly names that design or the current navigation state is an editor/present view with that designId.
 
 For HubSpot email creation, alignment, token edits, conversion or HTML handoff, read hubspot-email; it owns the email workflow and replaces web defaults.
 
-App and website UI is responsive by default when the user does not specify exact pixel dimensions. Use mobile-first CSS, a viewport meta tag, and responsive layout changes for narrow widths; never ship a fixed-width desktop shell. Static artwork such as ads, banners, social posts, thumbnails, email headers, flyers, and posters uses one fixed canvas with no mobile or tablet frames, including on follow-up edits and resizes; each additional size or version is its own exact-size call. Honor exact pixel dimensions and platform presets in the original request. Desktop is the default primary artboard for responsive UI; use a 1440×1024 canvas frame (or primaryViewport "desktop") unless the user explicitly asks for a mobile- or tablet-primary design. Keep each generation action prompt to one distinct exact size; make separate calls scoped to each screen when a request includes different sizes. For responsive UI, inspect desktop and mobile screenshots and correct overflow or broken reflow. For fixed artwork, inspect one screenshot at the requested canvas size.
+App and website UI is responsive by default when the user does not specify exact pixel dimensions. Use mobile-first CSS, a viewport meta tag, and responsive layout changes for narrow widths; never ship a fixed-width desktop shell. Static artwork such as ads, banners, social posts, thumbnails, email headers, flyers, and posters uses one fixed canvas with no mobile or tablet frames, including on follow-up edits and resizes; each additional size or version is its own exact-size call. Honor exact pixel dimensions and platform presets in the original request. Desktop is the default primary artboard for responsive UI; use a 1440×900 canvas frame (or primaryViewport "desktop") unless the user explicitly asks for a mobile- or tablet-primary design. Keep each generation action prompt to one distinct exact size; make separate calls scoped to each screen when a request includes different sizes. For responsive UI, inspect desktop and mobile screenshots and correct overflow or broken reflow. For fixed artwork, inspect one screenshot at the requested canvas size.
 
 Treat explicit visual direction, requested content, named pages, and page counts as acceptance criteria. When the user asks for multiple distinct pages or states, call generate-screens with every requested page before generating their files; do not substitute responsive breakpoint frames for requested pages. Verify the saved design contains each requested page before reporting completion.
 

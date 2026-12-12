@@ -2703,6 +2703,13 @@ export default {
     decideDescription: "用判斷力繼續推進。",
   },
   promptDialog: {
+    experiment: "實驗模式",
+    experimentHint: "在符合需求的前提下嘗試新穎的版面配置。",
+    style: "風格",
+    selectedStyle: "風格 · {{name}}",
+    autoStyle: "自動",
+    searchStyles: "搜尋風格",
+    noStyles: "找不到符合的風格",
     template: "範本",
     blank: "空白",
     builtIn: "內建",

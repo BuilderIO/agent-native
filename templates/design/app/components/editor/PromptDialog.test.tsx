@@ -20,6 +20,7 @@ import { MAX_UPLOAD_BYTES } from "../../lib/upload-limits";
 import PromptPopover from "./PromptDialog";
 
 interface ComposerStubProps {
+  toolbarSlot?: React.ReactNode;
   disabled?: boolean;
   submissionDisabled?: boolean;
   attachButton?: unknown;
@@ -114,6 +115,7 @@ vi.mock("@agent-native/toolkit/composer", () => ({
         data-disabled={String(Boolean(props.disabled))}
         data-layout-variant={props.layoutVariant}
       >
+        {props.toolbarSlot}
         <textarea
           ref={editorRef}
           data-testid="prompt-editor"
@@ -327,6 +329,31 @@ describe("PromptPopover lazy editor composer", () => {
 });
 
 describe("PromptPopover inline home", () => {
+  it("includes Experiment only in generation options and leaves the draft intact", async () => {
+    const onSubmit = vi.fn();
+    await renderPopover({
+      inline: true,
+      showDesignControls: true,
+      initialText: "Make a chart",
+      onSubmit,
+    });
+    const experiment = container?.querySelector<HTMLButtonElement>(
+      'button[aria-label="promptDialog.experiment"]',
+    );
+    if (!experiment) throw new Error("Missing Experiment switch");
+    expect(experiment.getAttribute("aria-pressed")).toBe("false");
+    await act(async () => experiment.click());
+    expect(experiment.getAttribute("aria-pressed")).toBe("true");
+    const submit = container?.querySelector<HTMLButtonElement>(
+      '[data-testid="composer-submit"]',
+    );
+    if (!submit) throw new Error("Missing composer submit button");
+    await act(async () => submit.click());
+    expect(onSubmit).toHaveBeenCalledWith("Make a chart", [], {
+      designOptions: { experiment: true },
+    });
+  });
+
   it("renders the large home composer with dictation", async () => {
     await renderPopover({ inline: true });
     expect(mockComposer.current?.layoutVariant).toBe("hero");

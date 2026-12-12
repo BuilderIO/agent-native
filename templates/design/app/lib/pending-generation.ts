@@ -2,6 +2,7 @@ import { parseAgentChatReferences } from "@agent-native/core/shared";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import { isBoardFile } from "@shared/board-file";
 import { normalizedDesignFileType } from "@shared/design-files";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
 import { sourceContentHash } from "@shared/source-workspace";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
@@ -10,6 +11,7 @@ import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 export const PENDING_GENERATION_STALE_MS = 30 * 60_000;
 
 export interface PendingGeneration {
+  designOptions?: DesignHarnessOptions;
   prompt?: string;
   files?: UploadedFile[];
   title?: string;

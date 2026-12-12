@@ -2670,6 +2670,14 @@ export default {
     decideDescription: "Usa criterio y sigue avanzando.",
   },
   promptDialog: {
+    experiment: "Experimentar",
+    experimentHint:
+      "Probar una composición inesperada que respete tus requisitos.",
+    style: "Estilo",
+    selectedStyle: "Estilo · {{name}}",
+    autoStyle: "Automático",
+    searchStyles: "Buscar estilos",
+    noStyles: "No hay estilos que coincidan",
     assetsTitle: "Assets",
     assetsImagePicker: "Selector de imágenes Assets",
     loadingAssetsPicker: "Cargando el selector Assets",

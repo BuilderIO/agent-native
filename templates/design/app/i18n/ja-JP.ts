@@ -2642,6 +2642,14 @@ export default {
     decideDescription: "判断して進めてください。",
   },
   promptDialog: {
+    experiment: "実験モード",
+    experimentHint:
+      "指定の要件を守りながら、意外性のあるレイアウトを試します。",
+    style: "スタイル",
+    selectedStyle: "スタイル · {{name}}",
+    autoStyle: "自動",
+    searchStyles: "スタイルを検索",
+    noStyles: "該当するスタイルがありません",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 画像ピッカー",
     loadingAssetsPicker: "Assets ピッカーをロード中",

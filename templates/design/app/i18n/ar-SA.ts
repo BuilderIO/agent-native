@@ -2630,6 +2630,13 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
+    experiment: "تجربة",
+    experimentHint: "جرّب تخطيطًا غير متوقع مع مراعاة متطلباتك.",
+    style: "النمط",
+    selectedStyle: "النمط · {{name}}",
+    autoStyle: "تلقائي",
+    searchStyles: "البحث عن الأنماط",
+    noStyles: "لا توجد أنماط مطابقة",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets منتقي الصور",
     loadingAssetsPicker: "تحميل منتقي Assets",

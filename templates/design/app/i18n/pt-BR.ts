@@ -2661,6 +2661,14 @@ export default {
     decideDescription: "Use julgamento e siga em frente.",
   },
   promptDialog: {
+    experiment: "Experimentar",
+    experimentHint:
+      "Testar uma composição inesperada que respeite seus requisitos.",
+    style: "Estilo",
+    selectedStyle: "Estilo · {{name}}",
+    autoStyle: "Automático",
+    searchStyles: "Buscar estilos",
+    noStyles: "Nenhum estilo correspondente",
     assetsTitle: "Assets",
     assetsImagePicker: "Seletor de imagens Assets",
     loadingAssetsPicker: "Carregando o seletor Assets",

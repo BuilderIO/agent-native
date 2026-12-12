@@ -30,6 +30,10 @@ import {
   type DesignEdit,
 } from "../shared/apply-edits.js";
 import { promoteAuthoredSvgArtworkInHtml } from "../shared/authored-svg-layers.js";
+import {
+  buildCodeLayerProjection,
+  reconcileIntroducedIdsInHtml,
+} from "../shared/code-layer.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import {
   assertLockedLayersPreserved,
@@ -185,6 +189,43 @@ export function preCheckpointNoWriteError(error: unknown): NoWriteError {
   );
 }
 
+function scopeConflict(): never {
+  throw new ActionContractError(
+    "The edit changed source outside the requested layers, or their IDs were missing, duplicated, nested or reordered. Read get-design-snapshot again and edit only the named HTML subtrees. Keep their IDs.",
+    { errorCode: "design_edit_out_of_scope", statusCode: 409 },
+  );
+}
+
+function outsideTargets(html: string, targets: Set<string>) {
+  const parts: string[] = [];
+  const found = new Set<string>();
+  let cursor = 0;
+  for (const node of buildCodeLayerProjection(html).nodes) {
+    const stamped = node.dataAttributes["data-agent-native-node-id"];
+    const id = stamped || node.attributes.id;
+    if (typeof id !== "string" || !targets.has(id)) continue;
+    const span = node.source;
+    if (!span || found.has(id) || span.start < cursor) scopeConflict();
+    found.add(id);
+    parts.push(html.slice(cursor, span.start), stamped ? "stamp" : "id", id);
+    cursor = span.end;
+  }
+  if (found.size !== targets.size) scopeConflict();
+  parts.push(html.slice(cursor));
+  return parts;
+}
+
+function assertEditScope(
+  before: string,
+  after: string,
+  targetNodeIds: string[],
+) {
+  const targets = new Set(targetNodeIds);
+  const previous = outsideTargets(before, targets);
+  const next = outsideTargets(after, targets);
+  if (previous.some((part, index) => part !== next[index])) scopeConflict();
+}
+
 export default defineAction({
   description:
     "Edit ONE file in a design after reading it with get-design-snapshot. " +
@@ -227,6 +268,13 @@ export default defineAction({
         .optional()
         .describe(
           "File to edit (e.g. 'index.html'). Defaults to index.html only when fileId is omitted.",
+        ),
+      targetNodeIds: z
+        .array(z.string().min(1).max(256))
+        .max(25)
+        .optional()
+        .describe(
+          "For scoped HTML repairs, list up to 25 non-overlapping data-agent-native-node-id values (HTML id for unstamped elements). Preserves these IDs and all source outside their subtrees. Omit for an unscoped edit.",
         ),
       mode: z
         .enum(["search-replace", "replace-file"])
@@ -294,7 +342,15 @@ export default defineAction({
         ? "replace-file"
         : "search-replace")) === "replace-file",
   run: async (
-    { designId, fileId, filename, edits, mode, replacementContent },
+    {
+      designId,
+      fileId,
+      filename,
+      edits,
+      mode,
+      replacementContent,
+      targetNodeIds,
+    },
     context,
   ) => {
     await assertAccess("design", designId, "editor");
@@ -404,6 +460,17 @@ export default defineAction({
           previousHtml: base,
         }).content;
       }
+      if (targetNodeIds?.length) {
+        try {
+          if (file.fileType !== "html") scopeConflict();
+          // Check the same ID reconciliation the writer applies to copied layers.
+          nextContent = reconcileIntroducedIdsInHtml(base, nextContent).content;
+          assertEditScope(base, nextContent, targetNodeIds);
+        } catch (error) {
+          if (checkpointed) throw error;
+          throw preCheckpointNoWriteError(error);
+        }
+      }
       changed = nextContent !== base;
 
       if (!changed) break;
@@ -474,6 +541,9 @@ export default defineAction({
       editsApplied: applied,
       changed,
       _receipt: designOutputWriteReceipt(designId, changed ? 1 : 0),
+      ...(targetNodeIds?.length
+        ? { scope: { targetNodeIds, outsideSourcePreserved: true as const } }
+        : {}),
       bytesBefore: base.length,
       bytesAfter: nextContent.length,
     };

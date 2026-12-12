@@ -81,6 +81,8 @@ vi.mock("../server/lib/playwright-runtime.js", async (importOriginal) => {
       lowContrastText: [],
       brokenImages: [],
       zeroSizeOrOffscreen: [],
+      targets: [],
+      clippedText: [],
     }),
     screenshot: (...args: unknown[]) => fake.screenshot(...args),
   };

@@ -1,6 +1,6 @@
 # Design — Agent Guide
 
-Build prototypes, variants, and handoffs through actions and shared SQL.
+Build prototypes through actions and shared SQL.
 
 ## Skills
 
@@ -17,7 +17,7 @@ Read `.agents/skills/<name>/SKILL.md` as needed:
 - `native-effects` — WebGPU effects and PNG.
 - `journey-storyboards` — onboarding storyboards.
 
-Shared guides: `actions`, `adding-a-feature`, `storing-data`, `security`, `secrets`, `sharing`, `frontend-design`, `shadcn-ui`, `real-time-sync`, `context-awareness`, `delegate-to-agent`, `agent-native-toolkit`, `customizing-agent-native`, `client-side-routing`, `performance`, `portability`.
+Shared guides live in `.agents/skills/`. Read the matching guide for framework work.
 
 ## Framework Docs
 
@@ -27,6 +27,7 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 
 | Action | Purpose |
 | --- | --- |
+| `start-design-task` / `get-design-style` | Plan new inline screens, load guides and resolve presets before writing |
 | `list-design-templates` / `list-designs` | Search designs/templates |
 | `list-design-pages` / `create-design-page` / `rename-design-page` / `reorder-design-pages` / `delete-design-page` / `move-file-to-page` / `move-layers-to-page` | Pages |
 | `read-composer-source` / `apply-starter-tokens` / `rename-design-token` / `delete-design-token` / `reorder-design-tokens` | Read Design/Slides/Figma. Rename updates uses; avoid deleting used tokens. |

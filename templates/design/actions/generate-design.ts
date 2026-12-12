@@ -48,6 +48,10 @@ import {
   getOverviewScreenFileIds,
   isOverviewScreenFile,
 } from "../shared/design-files.js";
+import {
+  verificationTarget,
+  type VerificationTarget,
+} from "../shared/design-harness/verification.js";
 import { parseDesignDataBlob } from "../shared/full-app.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { DESIGN_GENERATION_ATTEMPT_QUERY_PARAM } from "../shared/generation-provenance.js";
@@ -435,7 +439,7 @@ const generateDesignAction = defineAction({
     "Save generated design content to a design project. " +
     "The agent calls this after generating HTML/CSS/JSX content to persist it " +
     "as files in the design project. Creates or updates files as needed. " +
-    "Returns the saved files and design URL path for iframe rendering. " +
+    "Returns saved files, their URL path and verification targets for take-design-screenshot once the screen is complete. " +
     "A file rejected by a concurrent edit or an HTML-integrity check does not " +
     "fail the whole call — it is listed in `fileErrors` instead, while every " +
     "other file in the same call still saves; resend just the named file(s). " +
@@ -935,6 +939,7 @@ const generateDesignAction = defineAction({
           frame: CanvasFramePlacement;
         }>
       | undefined;
+    const verification: VerificationTarget[] = [];
     let screenMetadataUpdates: Array<{
       fileId: string;
       width: number;
@@ -1089,6 +1094,7 @@ const generateDesignAction = defineAction({
             ? { ...(prevData.screenMetadata as Record<string, unknown>) }
             : {};
         screenMetadataUpdates = [];
+        verification.length = 0;
         for (const file of savedFiles) {
           const source = files.find(
             (candidate) => candidate.filename === file.filename,
@@ -1177,6 +1183,17 @@ const generateDesignAction = defineAction({
                     : generatedBreakpointSet.length === 0
                       ? []
                       : undefined;
+          if (file.fileType === "html" && !emailFrame) {
+            verification.push(
+              verificationTarget(
+                file.id,
+                width,
+                height,
+                breakpointWidths ?? effectiveBreakpointWidths,
+                fixedCanvasOutput || fixedCanvas === true,
+              ),
+            );
+          }
           const nextMetadata: Record<string, unknown> = {
             ...metadata,
             width,
@@ -1636,6 +1653,7 @@ const generateDesignAction = defineAction({
         : `/design/${encodeURIComponent(designId)}?${DESIGN_GENERATION_ATTEMPT_QUERY_PARAM}=${encodeURIComponent(generationAttemptId)}`,
       renderable: true,
       _receipt: designOutputWriteReceipt(designId, savedFiles.length),
+      ...(verification.length ? { verification } : {}),
       savedFiles,
       placedFrames,
       fileCount: savedFiles.length,

@@ -59,9 +59,15 @@ describe("external design authoring catalog", () => {
     expect(agentChatSource).toContain(
       "connectorCatalog: EXTERNAL_CONNECTOR_TOOL_NAMES",
     );
-    expect(agentChatSource).toContain(
-      'keyToolNames: ["get-visual-edit-pending", "clear-edits"]',
-    );
+    // oracle-change: planning joins the advertised MCP tools alongside the visual handoff.
+    const keyTools = agentChatSource.match(/keyToolNames: \[([^\]]+)\]/)?.[1];
+    for (const key of [
+      "start-design-task",
+      "get-visual-edit-pending",
+      "clear-edits",
+    ]) {
+      expect(keyTools).toContain(key);
+    }
     const connectorCatalog = agentChatSource.slice(
       agentChatSource.indexOf("const EXTERNAL_CONNECTOR_TOOL_NAMES = ["),
       agentChatSource.indexOf("const INITIAL_TOOL_NAMES = ["),

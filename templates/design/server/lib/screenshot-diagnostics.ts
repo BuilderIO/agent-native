@@ -1,0 +1,317 @@
+export interface DiagnosticsOverflowEntry {
+  selector: string;
+  overflowPx: number;
+  kind: "viewport-horizontal" | "container";
+}
+
+export interface DiagnosticsContrastEntry {
+  selector: string;
+  text: string;
+  ratio: number;
+  requiredRatio: number;
+  foreground: string;
+  background: string;
+}
+
+export interface DiagnosticsZeroSizeEntry {
+  selector: string;
+  reason: "zero-size" | "off-screen";
+}
+
+interface Bounds {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+interface ClippedText {
+  nodeId: string | null;
+  selector: string;
+  bounds: Bounds;
+  clippedBy: string;
+  clippedPx: { left: number; right: number; top: number; bottom: number };
+}
+
+interface TargetBounds {
+  nodeId: string;
+  status: "resolved" | "missing" | "ambiguous";
+  bounds: Bounds | null;
+}
+
+// Playwright serializes this function to run in Chromium. Keep browser helpers inside it.
+export function collectPageDiagnostics(targetNodeIds: string[]): {
+  clippedText: ClippedText[];
+  targets: TargetBounds[];
+  documentWidthPx: number;
+  documentHeightPx: number;
+  horizontalOverflowPx: number;
+  overflowingElements: DiagnosticsOverflowEntry[];
+  lowContrastText: DiagnosticsContrastEntry[];
+  brokenImages: string[];
+  zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[];
+} {
+  function describeSelector(el: Element): string {
+    if (el.id) return `#${el.id}`;
+    const nodeId = el.getAttribute("data-agent-native-node-id");
+    if (nodeId) return `[data-agent-native-node-id="${nodeId}"]`;
+    const cls = (el.getAttribute("class") || "").trim().split(/\s+/)[0];
+    return cls
+      ? `${el.tagName.toLowerCase()}.${cls}`
+      : el.tagName.toLowerCase();
+  }
+
+  function relativeLuminance(r: number, g: number, b: number): number {
+    const channel = (v: number) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  }
+
+  type Rgb = [number, number, number];
+  function contrastRatio(fg: Rgb, bg: Rgb): number {
+    const l1 = relativeLuminance(fg[0], fg[1], fg[2]) + 0.05;
+    const l2 = relativeLuminance(bg[0], bg[1], bg[2]) + 0.05;
+    return l1 > l2 ? l1 / l2 : l2 / l1;
+  }
+
+  function parseRgb(color: string): Rgb | null {
+    const m = color.match(
+      /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\)/,
+    );
+    if (!m) return null;
+    if (Number(m[4]) === 0) return null;
+    return [Number(m[1]), Number(m[2]), Number(m[3])];
+  }
+
+  function isUnreadableOpaqueColor(color: string): boolean {
+    const value = color.trim().toLowerCase();
+    if (!value || value === "transparent") return false;
+    if (parseRgb(value)) return false;
+    return !/^(?:rgba?|oklch|color)\([^)]*(?:,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(
+      value,
+    );
+  }
+
+  function effectiveBackground(el: Element): Rgb | null {
+    let node: Element | null = el;
+    while (node) {
+      const style = getComputedStyle(node);
+      const rgb = parseRgb(style.backgroundColor);
+      if (rgb) return rgb;
+      if (isUnreadableOpaqueColor(style.backgroundColor)) return null;
+      node = node.parentElement;
+    }
+    return [255, 255, 255];
+  }
+
+  function bounds({ x, y, width, height }: DOMRect): Bounds {
+    return { x, y, width, height };
+  }
+
+  // A text range can exceed its own element even when no child box overflows.
+  function clipping(
+    el: HTMLElement,
+    nodeId: string | null,
+  ): ClippedText | undefined {
+    if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+      return;
+    const textNodes = Array.from(el.childNodes).filter(
+      (child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
+    );
+    if (!textNodes.length) return;
+    let checkX = true;
+    let checkY = true;
+    for (
+      let parent: HTMLElement | null = el;
+      parent;
+      parent = parent.parentElement
+    ) {
+      const style = getComputedStyle(parent);
+      if (style.display === "inline") continue;
+      // Scrollable content beyond the scrollport is still reachable.
+      if (/^(auto|scroll)$/.test(style.overflowX)) checkX = false;
+      if (/^(auto|scroll)$/.test(style.overflowY)) checkY = false;
+      if (!checkX && !checkY) return;
+      const x = checkX && /^(hidden|clip)$/.test(style.overflowX);
+      const y = checkY && /^(hidden|clip)$/.test(style.overflowY);
+      if (!x && !y) continue;
+
+      const box = parent.getBoundingClientRect();
+      const range = document.createRange();
+      for (const text of textNodes) {
+        range.selectNodeContents(text);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width || !rect.height) continue;
+        const clippedPx = {
+          left: x ? Math.max(0, Math.round(box.left - rect.left)) : 0,
+          right: x ? Math.max(0, Math.round(rect.right - box.right)) : 0,
+          top: y ? Math.max(0, Math.round(box.top - rect.top)) : 0,
+          bottom: y ? Math.max(0, Math.round(rect.bottom - box.bottom)) : 0,
+        };
+        if (Math.max(...Object.values(clippedPx)) > 1) {
+          return {
+            nodeId,
+            selector: describeSelector(el),
+            bounds: bounds(rect),
+            clippedBy: describeSelector(parent),
+            clippedPx,
+          };
+        }
+      }
+    }
+  }
+
+  const docWidth = document.documentElement.scrollWidth;
+  const docHeight = document.documentElement.scrollHeight;
+  const viewportWidth = window.innerWidth;
+  const horizontalOverflowPx = Math.max(0, docWidth - viewportWidth);
+
+  const overflowingElements: DiagnosticsOverflowEntry[] = [];
+  const lowContrastText: DiagnosticsContrastEntry[] = [];
+  const brokenImages: string[] = [];
+  const zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[] = [];
+
+  const clippedText: ClippedText[] = [];
+  const targets: TargetBounds[] = [...new Set(targetNodeIds)].map((nodeId) => ({
+    nodeId,
+    status: "missing",
+    bounds: null,
+  }));
+  const byId = new Map(targets.map((target) => [target.nodeId, target]));
+  const all = document.querySelectorAll<HTMLElement>("body *");
+  let overflowCount = 0;
+  let contrastCount = 0;
+  let zeroSizeCount = 0;
+  const MAX_FINDINGS_PER_KIND = 25;
+
+  for (const el of Array.from(all)) {
+    const rect = el.getBoundingClientRect();
+    const nodeId =
+      el.getAttribute("data-agent-native-node-id") || el.id || null;
+    const target = nodeId && byId.get(nodeId);
+    if (target) {
+      target.status = target.status === "missing" ? "resolved" : "ambiguous";
+      target.bounds = target.status === "resolved" ? bounds(rect) : null;
+    }
+    if (
+      clippedText.length < MAX_FINDINGS_PER_KIND &&
+      el instanceof HTMLElement &&
+      rect.width &&
+      rect.height
+    ) {
+      const finding = clipping(el, nodeId);
+      if (finding) clippedText.push(finding);
+    }
+
+    if (
+      overflowCount < MAX_FINDINGS_PER_KIND &&
+      rect.right > viewportWidth + 1 &&
+      rect.width > 0
+    ) {
+      overflowingElements.push({
+        selector: describeSelector(el),
+        overflowPx: Math.round(rect.right - viewportWidth),
+        kind: "viewport-horizontal",
+      });
+      overflowCount++;
+    } else if (overflowCount < MAX_FINDINGS_PER_KIND && el.parentElement) {
+      const parentRect = el.parentElement.getBoundingClientRect();
+      const parentStyle = getComputedStyle(el.parentElement);
+      const parentOverflow = `${parentStyle.overflowX} ${parentStyle.overflowY}`;
+      const allowsOverflow = /(auto|scroll|visible)/.test(parentOverflow);
+      if (
+        !allowsOverflow &&
+        rect.width > 0 &&
+        rect.right - parentRect.right > 4
+      ) {
+        overflowingElements.push({
+          selector: describeSelector(el),
+          overflowPx: Math.round(rect.right - parentRect.right),
+          kind: "container",
+        });
+        overflowCount++;
+      }
+    }
+
+    if (zeroSizeCount < MAX_FINDINGS_PER_KIND) {
+      const hasText = (el.textContent || "").trim().length > 0;
+      const style = getComputedStyle(el);
+      const isDisplayed =
+        style.display !== "none" &&
+        style.visibility !== "hidden" &&
+        Number.parseFloat(style.opacity || "1") > 0;
+      if (hasText && isDisplayed && el.children.length === 0) {
+        if (rect.width === 0 || rect.height === 0) {
+          zeroSizeOrOffscreen.push({
+            selector: describeSelector(el),
+            reason: "zero-size",
+          });
+          zeroSizeCount++;
+        } else if (
+          rect.right < 0 ||
+          rect.bottom < 0 ||
+          rect.left > viewportWidth + docWidth
+        ) {
+          zeroSizeOrOffscreen.push({
+            selector: describeSelector(el),
+            reason: "off-screen",
+          });
+          zeroSizeCount++;
+        }
+      }
+    }
+
+    if (contrastCount < MAX_FINDINGS_PER_KIND) {
+      const isLeafWithText =
+        el.children.length === 0 && (el.textContent || "").trim().length >= 2;
+      if (isLeafWithText && rect.width > 0 && rect.height > 0) {
+        const style = getComputedStyle(el);
+        const fg = parseRgb(style.color);
+        const bg = fg ? effectiveBackground(el) : null;
+        if (fg && bg) {
+          const ratio = contrastRatio(fg, bg);
+          const fontSizePx = Number.parseFloat(style.fontSize || "16");
+          const fontWeight = Number.parseInt(style.fontWeight || "400", 10);
+          const isLarge =
+            fontSizePx >= 24 || (fontSizePx >= 18.66 && fontWeight >= 700);
+          const required = isLarge ? 3 : 4.5;
+          if (ratio < required) {
+            lowContrastText.push({
+              selector: describeSelector(el),
+              text: (el.textContent || "").trim().slice(0, 60),
+              ratio: Math.round(ratio * 100) / 100,
+              requiredRatio: required,
+              foreground: style.color,
+              // guard:allow-raw-color — Report the measured page background in the contrast diagnostic.
+              background: `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`,
+            });
+            contrastCount++;
+          }
+        }
+      }
+    }
+  }
+
+  for (const img of Array.from(document.querySelectorAll("img"))) {
+    if (
+      !(img as HTMLImageElement).complete ||
+      (img as HTMLImageElement).naturalWidth === 0
+    ) {
+      brokenImages.push(img.getAttribute("src") || describeSelector(img));
+    }
+  }
+
+  return {
+    targets,
+    clippedText,
+    documentWidthPx: docWidth,
+    documentHeightPx: docHeight,
+    horizontalOverflowPx,
+    overflowingElements,
+    lowContrastText,
+    brokenImages,
+    zeroSizeOrOffscreen,
+  };
+}

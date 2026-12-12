@@ -2525,6 +2525,13 @@ export default {
     decideDescription: "用判断力继续推进。",
   },
   promptDialog: {
+    experiment: "实验模式",
+    experimentHint: "在满足要求的前提下尝试新颖的布局。",
+    style: "风格",
+    selectedStyle: "风格 · {{name}}",
+    autoStyle: "自动",
+    searchStyles: "搜索风格",
+    noStyles: "没有匹配的风格",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets图像选择器",
     loadingAssetsPicker: "加载 Assets 选择器",

@@ -15,9 +15,19 @@ iteration, or a human-in-the-loop choice among design directions.
 
 ## Choose The Path
 
-- Use \`create-design\` first to create a project shell. Do not report the
-  design as ready until it has renderable HTML.
-- For open-ended UX exploration, generate distinct, compact, complete HTML
+- Inspect the brief, supplied references and existing design first. For new
+  inline work call \`start-design-task\` when available. Use task \`new\` for
+  one direction, \`reference\` for reproduction or \`variation\` for requested
+  options. Send a concrete direction, an outline and relevant guides. Pass
+  \`styleId\` and \`experiment: true\` only when requested. Experiment explores
+  composition within the brief without creating extra screens.
+- If the plan returns a catalog and no brand or reference dictates the style,
+  choose one ID. Use \`get-design-style\` to inspect its parameters and pass
+  \`params: {}\` or supported overrides to resolve the CSS tokens.
+- Use \`create-design\` only when a project is needed. Save one complete,
+  editable HTML design via \`generate-design\` by default. For multiple
+  distinct pages, reserve them first via \`generate-screens\` when available.
+- For requested alternatives, generate distinct, compact, complete HTML
   directions (2-5, three by default) and call \`present-design-variants\`. Each
   direction should be one representative screen or directional snapshot, not a
   full app per variant. Design saves every option as a normal screen on the
@@ -41,7 +51,7 @@ iteration, or a human-in-the-loop choice among design directions.
 
 ## Exploration Defaults
 
-1. Default to three variants unless the user asks for a different count
+1. For explicitly requested alternatives, use three unless the user gives a count
    (\`present-design-variants\` accepts 2-5; three is the sweet spot).
 2. Make variants structurally and stylistically distinct, not just color swaps.
 3. Each variant must be a compact, complete standalone HTML document that
@@ -58,10 +68,7 @@ iteration, or a human-in-the-loop choice among design directions.
 
 ## Design Quality Bar
 
-Generic "AI slop" comes from letting one prompt set taste, explore, and emit code
-at once — so the model returns the training-average (Inter, an indigo/violet
-gradient, a centered hero, three rounded cards). The variant flow above exists to
-separate those jobs; use it, and hold this bar:
+Preserve explicit user choices and existing brand tokens first.
 
 - Before generating, name the concrete audience, the screen's primary job, and
   the visual thesis. If the brief is vague, make a reasonable choice and state
@@ -89,6 +96,10 @@ separate those jobs; use it, and hold this bar:
 - After broad generation or refinement, inspect the rendered Design surface or
   a screenshot-capable host before calling it ready. Fix obvious hierarchy,
   overflow, contrast, broken interaction, and placeholder-content issues first.
+  Pass each available verification target to \`take-design-screenshot\`.
+  For local repairs, use \`targetNodeIds\` from the live snapshot in
+  \`edit-design\`. Preserve unrelated changes and recheck at the same size.
+  Report any verification limits.
 
 ## Cross-App Use
 

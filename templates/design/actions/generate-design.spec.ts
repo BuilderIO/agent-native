@@ -1258,6 +1258,9 @@ describe("generate-design: new-file creation path", () => {
       string,
       Record<string, unknown>
     >;
+    expect(result.verification).toEqual([
+      { fileId, widths: [1080], heights: [1080] },
+    ]);
     expect(frames[fileId]).toMatchObject({ width: 1080, height: 1080 });
     expect(metadata[fileId]).toMatchObject({
       width: 1080,

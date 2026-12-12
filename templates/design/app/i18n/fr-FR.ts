@@ -2686,6 +2686,14 @@ export default {
     decideDescription: "Faites preuve de jugement et continuez.",
   },
   promptDialog: {
+    experiment: "Expérimenter",
+    experimentHint:
+      "Essayer une mise en page originale en respectant vos contraintes.",
+    style: "Style visuel",
+    selectedStyle: "Style · {{name}}",
+    autoStyle: "Automatique",
+    searchStyles: "Rechercher un style",
+    noStyles: "Aucun style correspondant",
     assetsTitle: "Assets",
     assetsImagePicker: "Sélecteur d'images Assets",
     loadingAssetsPicker: "Chargement du sélecteur Assets",

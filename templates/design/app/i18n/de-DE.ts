@@ -2684,6 +2684,14 @@ export default {
     decideDescription: "Urteilsvermögen nutzen und weitermachen.",
   },
   promptDialog: {
+    experiment: "Experimentieren",
+    experimentHint:
+      "Ein ungewöhnliches Layout ausprobieren und deine Vorgaben einhalten.",
+    style: "Stil",
+    selectedStyle: "Stil · {{name}}",
+    autoStyle: "Automatisch",
+    searchStyles: "Stile suchen",
+    noStyles: "Keine passenden Stile",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets-Bildauswahl",
     loadingAssetsPicker: "Assets-Auswahl wird geladen",

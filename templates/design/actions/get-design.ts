@@ -23,6 +23,7 @@ import {
   readDesignPages,
 } from "../server/lib/design-pages.js";
 import { isHumanCaller, trackDesign } from "../server/lib/design-tracking.js";
+import { isDesignFirstPromptNoQuestionsEnabled } from "../server/lib/first-prompt-intake.js";
 import "../server/db/index.js";
 import { getDesignSchema } from "./get-design.schema.js";
 
@@ -258,6 +259,7 @@ export default defineAction({
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       accessRole: access.role,
+      skipIntakeQuestions: isDesignFirstPromptNoQuestionsEnabled(),
       canPersistSource,
       files: files.map((f) => {
         const metadata = {

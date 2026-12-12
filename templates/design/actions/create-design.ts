@@ -117,7 +117,7 @@ export default defineAction({
       projectType,
       renderable: false,
       nextRequiredAction:
-        "Author the screen HTML, then save it with generate-design or create-file.",
+        "For new inline screens, call start-design-task if not already planned. Author the screen HTML, then save it with generate-design or create-file.",
     };
   },
   link: ({ result }) => {

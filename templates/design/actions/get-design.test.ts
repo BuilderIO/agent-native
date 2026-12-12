@@ -80,6 +80,10 @@ vi.mock("@agent-native/core/sharing", async (importOriginal) => ({
   resolveAccess: mocks.resolveAccess,
 }));
 
+vi.mock("../server/lib/first-prompt-intake.js", () => ({
+  isDesignFirstPromptNoQuestionsEnabled: () => false,
+}));
+
 vi.mock("@agent-native/core/server", () => ({
   currentRequestUserIsOrgAdmin: (...args: unknown[]) =>
     mocks.currentRequestUserIsOrgAdmin(...args),
@@ -312,7 +316,11 @@ describe("get-design", () => {
       });
 
       expect(mocks.resolveAccess).toHaveBeenCalledWith("design", "design_123");
-      expect(result).toMatchObject({ id: "design_123", accessRole: role });
+      expect(result).toMatchObject({
+        id: "design_123",
+        accessRole: role,
+        skipIntakeQuestions: false,
+      });
     },
   );
 

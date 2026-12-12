@@ -17,6 +17,7 @@ import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
 import { IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
@@ -34,6 +35,11 @@ import {
   TemplatePickerControl,
   type PromptTemplateOption,
 } from "@/components/editor/design-start-pickers";
+
+import {
+  DesignPromptControls,
+  type DesignPromptSelection,
+} from "./DesignPromptControls";
 
 export type { PromptTemplateOption } from "@/components/editor/design-start-pickers";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
@@ -143,7 +149,12 @@ export function preloadPromptComposer() {
 
 export type PromptCreationMode = "design" | "app";
 
+export type DesignSubmitOptions = PromptComposerSubmitOptions & {
+  designOptions?: DesignHarnessOptions;
+};
+
 interface PromptPopoverProps {
+  showDesignControls?: boolean;
   composerComponent?: ComponentType<PromptComposerProps>;
   inline?: boolean;
   submissionIdentity?: string;
@@ -181,7 +192,7 @@ interface PromptPopoverProps {
   onSubmit: (
     prompt: string,
     files: UploadedFile[],
-    options: PromptComposerSubmitOptions,
+    options: DesignSubmitOptions,
   ) => void | Promise<void>;
   onBeforeSubmit?: (
     draft?: ComposerDraftSnapshot,
@@ -235,6 +246,7 @@ function hasOpenNestedPromptPopoverSurface() {
 export default function PromptPopover({
   composerComponent,
   inline = false,
+  showDesignControls = false,
   submissionIdentity,
   contextItems,
   contextMenuItems,
@@ -312,6 +324,13 @@ export default function PromptPopover({
       ? `${baseDraftScope}:pending`
       : `${baseDraftScope}:${org?.orgId ?? "none"}`
     : `${baseDraftScope}:anonymous`;
+  const [selection, setSelection] = useState<
+    DesignPromptSelection & { scope: string }
+  >({ scope: orgScopedDraftScope });
+  const activeSelection =
+    showDesignControls && selection.scope === orgScopedDraftScope
+      ? selection
+      : undefined;
   const recoveryScope = `${orgScopedDraftScope}:${submissionIdentity ?? ""}`;
   const draftScopeRef = useRef(recoveryScope);
   draftScopeRef.current = recoveryScope;
@@ -562,7 +581,20 @@ export default function PromptPopover({
       }
       try {
         retainFiles(files);
-        await onSubmit(text, uploaded, submissionOptions);
+        const { experiment, style } = activeSelection ?? {};
+        await onSubmit(
+          text,
+          uploaded,
+          experiment || style
+            ? {
+                ...submissionOptions,
+                designOptions: {
+                  ...(experiment ? { experiment } : {}),
+                  ...(style ? { styleId: style.id } : {}),
+                },
+              }
+            : submissionOptions,
+        );
         commitFiles(files);
         setSubmitting(false);
         submittingRef.current = false;
@@ -587,6 +619,7 @@ export default function PromptPopover({
       }
     },
     [
+      activeSelection,
       commitFiles,
       discardFiles,
       onOpenChange,
@@ -700,7 +733,26 @@ export default function PromptPopover({
         ? {}
         : { includeDefaultMentionSearch })}
       // Inside the composer so an attached setup card above meets the box directly.
-      toolbarSlot={inline ? creationModeToggle : undefined}
+      toolbarSlot={
+        showDesignControls ? (
+          <DesignPromptControls
+            value={activeSelection ?? {}}
+            onChange={(next) =>
+              setSelection({ ...next, scope: orgScopedDraftScope })
+            }
+            inline={inline}
+            disabled={
+              disabled ||
+              loading ||
+              submitting ||
+              uploading ||
+              (scopeDraftsToOrg && orgPending)
+            }
+          />
+        ) : inline ? (
+          creationModeToggle
+        ) : undefined
+      }
     />
   );
 
