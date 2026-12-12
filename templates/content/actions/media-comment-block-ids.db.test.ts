@@ -51,6 +51,7 @@ let removeRows: typeof import("./remove-database-items.js").default;
 let deleteBlocksFieldIdentity: typeof import("./_blocks-field-identity.js").deleteBlocksFieldIdentity;
 let bodyBlocksPropertyIds: typeof import("./_body-block-fields.js").bodyBlocksPropertyIds;
 let getDb: typeof import("../server/db/index.js").getDb;
+let findDocumentComment: typeof import("../server/lib/document-comment-store.js").findDocumentComment;
 let schema: typeof import("../server/db/schema.js");
 
 beforeAll(async () => {
@@ -66,6 +67,8 @@ beforeAll(async () => {
   removeRows = (await import("./remove-database-items.js")).default;
   ({ deleteBlocksFieldIdentity } = await import("./_blocks-field-identity.js"));
   ({ bodyBlocksPropertyIds } = await import("./_body-block-fields.js"));
+  ({ findDocumentComment } =
+    await import("../server/lib/document-comment-store.js"));
   const dbModule = await import("../server/db/index.js");
   getDb = dbModule.getDb;
   schema = dbModule.schema;
@@ -152,12 +155,24 @@ function save(
   );
 }
 
-async function storedBlockId(commentId: string) {
-  const rows = await getDb()
-    .select({ blockId: schema.documentComments.blockId })
+async function storedAnchor(commentId: string) {
+  const shown = await findDocumentComment(getDb(), commentId);
+  const copies = await getDb()
+    .select({
+      blockId: schema.documentComments.blockId,
+      blockType: schema.documentComments.blockType,
+    })
     .from(schema.documentComments)
     .where(eq(schema.documentComments.id, commentId));
-  return rows.at(0)?.blockId;
+  expect(copies.at(0)).toEqual({
+    blockId: shown?.blockId,
+    blockType: shown?.blockType,
+  });
+  return shown;
+}
+
+async function storedBlockId(commentId: string) {
+  return (await storedAnchor(commentId))?.blockId;
 }
 
 describe("an agent and a page's images and audio", () => {
@@ -243,12 +258,10 @@ describe("an agent and a page's images and audio", () => {
       content: "Brighter?",
       blockId,
     });
-    expect(await storedBlockId(created.id)).toBe(blockId);
-    const rows = await getDb()
-      .select({ blockType: schema.documentComments.blockType })
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.id, created.id));
-    expect(rows.at(0)?.blockType).toBe("image");
+    expect(await storedAnchor(created.id)).toMatchObject({
+      blockId,
+      blockType: "image",
+    });
   });
 
   it("still tells an agent an id derived from the file isn't one to comment by", async () => {

@@ -1,5 +1,5 @@
 import { ActionContractError } from "@agent-native/core";
-import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -19,6 +19,7 @@ import {
 } from "../shared/blocks-field-identity.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import {
+  bodyMediaCommentAnchors,
   moveMediaCommentsOffTableIds,
   moveMediaCommentsOntoTableIds,
 } from "./_media-comment-table-ids.js";
@@ -507,19 +508,17 @@ async function moveMediaCommentsOffDeletedTables(
   fields: { id: string; documentId: string }[],
 ) {
   const documentIds = [...new Set(fields.map((field) => field.documentId))];
-  // guard:allow-unscoped — reads threads on blocks in tables this write deletes.
+  const anchors = await bodyMediaCommentAnchors(db, documentIds);
+  if (anchors.length === 0) return;
+  // guard:allow-unscoped — reads blocks in tables this write deletes.
   const named = await db
     .selectDistinct({ fieldId: schema.documentBlocks.fieldId })
-    .from(schema.documentComments)
-    .innerJoin(
-      schema.documentBlocks,
-      eq(schema.documentBlocks.id, schema.documentComments.blockId),
-    )
+    .from(schema.documentBlocks)
     .where(
       and(
-        inArray(schema.documentComments.documentId, documentIds),
-        isNull(schema.documentComments.fieldId),
-        inArray(schema.documentComments.blockType, ["image", "audio"]),
+        inArray(schema.documentBlocks.id, [
+          ...new Set(anchors.map((anchor) => anchor.blockId)),
+        ]),
         inArray(
           schema.documentBlocks.fieldId,
           fields.map((field) => field.id),

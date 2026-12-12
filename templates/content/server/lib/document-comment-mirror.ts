@@ -222,6 +222,24 @@ export async function moveMirroredDocumentCommentQuotes(
   );
 }
 
+export async function moveMirroredDocumentCommentBlocks(
+  documentId: string,
+  moves: ReadonlyArray<{ id: string; blockId: string; blockType: string }>,
+): Promise<void> {
+  if (!moves.length) return;
+  await moveMirroredReviewAnchors(
+    {
+      resourceType: DOCUMENT_COMMENTS_REVIEW_RESOURCE,
+      resourceId: documentId,
+    },
+    moves.map(({ id, blockId, blockType }) => ({
+      id,
+      anchor: { blockId, blockType },
+    })),
+    { keepUpdatedAt: true },
+  );
+}
+
 export async function deleteMirroredDocumentComments(
   documentId: string,
   ids: readonly string[] | "all",

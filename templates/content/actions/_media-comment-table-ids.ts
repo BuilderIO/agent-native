@@ -2,6 +2,15 @@ import { and, eq, inArray, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  BLOCK_ANCHOR,
+  moveMirroredDocumentCommentBlocks,
+} from "../server/lib/document-comment-mirror.js";
+import {
+  documentCommentTarget,
+  liveDocumentComments,
+  reviewComments,
+} from "../server/lib/document-comments.js";
+import {
   identityBlockIds,
   stampBlockIdentityIdsOnDoc,
 } from "../shared/block-identity-ids.js";
@@ -60,40 +69,65 @@ export async function moveMediaCommentsOffTableIds(args: {
   await moveBodyMediaComments(args.db, args.documentId, moves);
 }
 
+export async function bodyMediaCommentAnchors(
+  db: ContentDb,
+  documentIds: readonly string[],
+): Promise<
+  { id: string; documentId: string; blockId: string; blockType: string }[]
+> {
+  if (documentIds.length === 0) return [];
+  // guard:allow-unscoped — reads anchors of threads on pages whose body or block table this write already changes.
+  const rows = await db
+    .select({
+      id: reviewComments.id,
+      documentId: reviewComments.resourceId,
+      anchorKind: reviewComments.anchorKind,
+      anchorJson: reviewComments.anchorJson,
+    })
+    .from(reviewComments)
+    .where(
+      and(
+        liveDocumentComments(),
+        inArray(reviewComments.resourceId, [...documentIds]),
+        isNull(reviewComments.surfaceId),
+        eq(reviewComments.anchorKind, BLOCK_ANCHOR),
+      ),
+    );
+  return rows.flatMap((row) => {
+    const { blockId, blockType } = documentCommentTarget(row);
+    return blockId !== null &&
+      blockType !== null &&
+      COMMENT_TABLE_ID_BLOCK_TYPES.has(blockType)
+      ? [{ id: row.id, documentId: row.documentId, blockId, blockType }]
+      : [];
+  });
+}
+
 async function moveBodyMediaComments(
   db: ContentDb,
   documentId: string,
   moves: ReadonlyMap<string, string>,
 ): Promise<void> {
-  // guard:allow-unscoped — moves anchors of threads on a page whose body or block table this write already changes.
-  const comments = await db
-    .select({
-      id: schema.documentComments.id,
-      blockId: schema.documentComments.blockId,
-    })
-    .from(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        isNull(schema.documentComments.fieldId),
-        inArray(schema.documentComments.blockType, [
-          ...COMMENT_TABLE_ID_BLOCK_TYPES,
-        ]),
-        inArray(schema.documentComments.blockId, [...moves.keys()]),
-      ),
-    );
-  for (const comment of comments) {
-    const to = comment.blockId ? moves.get(comment.blockId) : undefined;
-    if (!comment.blockId || !to) continue;
-    // guard:allow-unscoped — the same thread rows read above, by id.
+  const moved = (await bodyMediaCommentAnchors(db, [documentId])).flatMap(
+    (comment) => {
+      const to = moves.get(comment.blockId);
+      return to === undefined
+        ? []
+        : [{ ...comment, from: comment.blockId, blockId: to }];
+    },
+  );
+  for (const comment of moved) {
+    // guard:allow-unscoped — the same threads read above, by id.
     await db
       .update(schema.documentComments)
-      .set({ blockId: to })
+      .set({ blockId: comment.blockId })
       .where(
         and(
+          eq(schema.documentComments.documentId, documentId),
           eq(schema.documentComments.id, comment.id),
-          eq(schema.documentComments.blockId, comment.blockId),
+          eq(schema.documentComments.blockId, comment.from),
         ),
       );
   }
+  await moveMirroredDocumentCommentBlocks(documentId, moved);
 }
