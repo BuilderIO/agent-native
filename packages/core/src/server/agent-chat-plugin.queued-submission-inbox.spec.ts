@@ -718,6 +718,7 @@ describe("queued submission inbox recurring sweep", () => {
 
     expect(response.status).toBe(500);
     await expect(response.json()).resolves.toMatchObject({
+      ok: false,
       error: "Recurring-job sweep failed",
       incompleteSteps: ["processRecurringJobs"],
     });

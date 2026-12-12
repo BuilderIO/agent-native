@@ -11441,8 +11441,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               console.error("[recurring-jobs] Sweep route failed:", error);
               setResponseStatus(event, 500);
               return {
+                ok: false,
                 error: "Recurring-job sweep failed",
                 staleRunsReaped,
+                expiredAgentHarnessFollowUps,
                 expiredAgentHarnessApprovals,
                 staleAgentTeamRuns,
                 queuedSubmissionDrain,
