@@ -1666,6 +1666,8 @@ export function createAgentChatPlugin(
         getAppConfig().agent.mode !== "production" &&
         isLoopbackTrustedEnvironment();
       const routePath = options?.path ?? "/_agent-native/agent-chat";
+      const disableAutomaticContextPrefetch =
+        options?.disableAutomaticContextPrefetch === true;
       const streamTokenPath =
         routePath.replace(/\/+$/, "") + AGENT_CHAT_STREAM_TOKEN_SUFFIX;
       const streamingRuntime = isAgentChatStreamingRuntime();
@@ -2632,6 +2634,9 @@ export function createAgentChatPlugin(
           ...Object.keys(hostedBuilderHandoff),
         ]),
       ];
+      const chatInitialToolNames = disableAutomaticContextPrefetch
+        ? templateInitialToolNames
+        : effectiveInitialToolNames;
 
       const resolveExtraContext = async (
         event: any,
@@ -3670,6 +3675,12 @@ export function createAgentChatPlugin(
           "tool",
           lazyContext ? effectiveInitialToolNames : undefined,
         ) + corpusToolsPrompt;
+      const chatProdActionsPrompt =
+        generateActionsPrompt(
+          templateScripts,
+          "tool",
+          lazyContext ? chatInitialToolNames : undefined,
+        ) + (disableAutomaticContextPrefetch ? "" : corpusToolsPrompt);
       // The CLI listing reads every action's parameters, which converts each
       // schema, so it waits for the first dev prompt that asks for it.
       let devActionsPromptText: string | undefined;
@@ -3692,7 +3703,7 @@ export function createAgentChatPlugin(
       const resolveRequestActionsPrompt = (mode: "tool" | "cli"): string => {
         const allowedNames = getRequestRunContext()?.allowedActionNames;
         if (!allowedNames) {
-          return mode === "tool" ? prodActionsPrompt : devActionsPrompt();
+          return mode === "tool" ? chatProdActionsPrompt : devActionsPrompt();
         }
         const promptActions = filterPromptActionsForRequest(
           mode === "tool"
@@ -3702,15 +3713,21 @@ export function createAgentChatPlugin(
         const promptCorpus =
           filterPromptActionsForRequest(corpusPromptRegistry);
         return (
-          generateActionsPrompt(promptActions, mode) +
-          (loadCorpusToolsInitially
+          generateActionsPrompt(
+            promptActions,
+            mode,
+            mode === "tool" && lazyContext && disableAutomaticContextPrefetch
+              ? chatInitialToolNames
+              : undefined,
+          ) +
+          (loadCorpusToolsInitially && !disableAutomaticContextPrefetch
             ? generateCorpusToolsPrompt(promptCorpus)
             : "")
         );
       };
 
       const leanActionsPrompt =
-        prodActionsPrompt +
+        chatProdActionsPrompt +
         (a2aAgentDelegationEnabled
           ? generateActionsPrompt(callAgentScript, "tool")
           : "");
@@ -3723,6 +3740,9 @@ export function createAgentChatPlugin(
             ...(a2aAgentDelegationEnabled ? callAgentScript : {}),
           }),
           "tool",
+          lazyContext && disableAutomaticContextPrefetch
+            ? chatInitialToolNames
+            : undefined,
         );
       };
 
@@ -5315,7 +5335,7 @@ export function createAgentChatPlugin(
         generateActionsPrompt(
           filterReadOnlyActions(templateScripts),
           "tool",
-          lazyContext ? effectiveInitialToolNames : undefined,
+          lazyContext ? chatInitialToolNames : undefined,
         ) +
         "\n\nYou are answering from a public shared page. Treat the visible resource as read-only: do not create, edit, delete, comment on, share, or otherwise mutate app data. If the user asks for a change, describe what you would change or suggest signing in to edit.";
       const resolveAnonymousReadOnlyPrompt = (): string => {
@@ -5334,6 +5354,9 @@ export function createAgentChatPlugin(
               filterReadOnlyActions(templateScripts),
             ),
             "tool",
+            lazyContext && disableAutomaticContextPrefetch
+              ? chatInitialToolNames
+              : undefined,
           ) +
           "\n\nYou are answering from a public shared page. Treat the visible resource as read-only: do not create, edit, delete, comment on, share, or otherwise mutate app data. If the user asks for a change, describe what you would change or suggest signing in to edit."
         );
@@ -5609,7 +5632,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               true,
               options?.appId,
               undefined,
-              { disabledFrameworkGroups, skillReadTool },
+              {
+                disabledFrameworkGroups,
+                skillReadTool,
+                disableAutomaticContextPrefetch:
+                  disableAutomaticContextPrefetch,
+              },
             );
             await emitContextXraySystemSections(event, {
               frameworkPrompt: requestLeanPrompt.slice(
@@ -5643,7 +5671,11 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             lazyContext,
             options?.appId,
             undefined,
-            { disabledFrameworkGroups, skillReadTool },
+            {
+              disabledFrameworkGroups,
+              skillReadTool,
+              disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
+            },
           );
           // In lazy context mode, skip embedding the full schema. When database
           // tools are enabled the agent can call `db-schema` on demand.
@@ -5741,7 +5773,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           ),
         skipFilesContext,
         jevContextCompact: leanPrompt || lazyContext,
-        initialToolNames: effectiveInitialToolNames,
+        disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
+        initialToolNames: chatInitialToolNames,
         ...(options?.toolLimits ? { toolLimits: options.toolLimits } : {}),
         onEngineResolved: (engine, model, reasoningEffort) => {
           const runCtx = ensureRequestRunContext();
@@ -5820,6 +5853,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               apiKey: options?.apiKey,
               ...resolveInteractiveAgentRunOptions(options),
               jevContextCompact: true,
+              disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
               finalResponseGuard: options?.finalResponseGuard,
               prepareRequest: options?.prepareRequest,
               resolveActionSurface: (details) =>
@@ -5828,7 +5862,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   options?.resolveActionSurface,
                 ),
               skipFilesContext: true,
-              initialToolNames: effectiveInitialToolNames,
+              initialToolNames: chatInitialToolNames,
               onEngineResolved: (engine, model, reasoningEffort) => {
                 const runCtx = ensureRequestRunContext();
                 if (runCtx) {
@@ -6010,7 +6044,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 true,
                 options?.appId,
                 undefined,
-                { disabledFrameworkGroups, skillReadTool },
+                {
+                  disabledFrameworkGroups,
+                  skillReadTool,
+                  disableAutomaticContextPrefetch:
+                    disableAutomaticContextPrefetch,
+                },
               );
               await emitContextXraySystemSections(event, {
                 frameworkPrompt: requestLeanPrompt.slice(
@@ -6041,7 +6080,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               lazyContext,
               options?.appId,
               undefined,
-              { disabledFrameworkGroups, skillReadTool },
+              {
+                disabledFrameworkGroups,
+                skillReadTool,
+                disableAutomaticContextPrefetch:
+                  disableAutomaticContextPrefetch,
+              },
             );
             const schemaBlock =
               lazyContext || !databaseToolsEnabled
@@ -6080,6 +6124,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,
+          disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
           finalResponseGuard: options?.finalResponseGuard,
           prepareRequest: async (details) => {
             const prepared = await options?.prepareRequest?.(details);
@@ -6087,7 +6132,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           },
           resolveActionSurface: resolveDevActionSurface,
           skipFilesContext,
-          initialToolNames: effectiveInitialToolNames,
+          initialToolNames: chatInitialToolNames,
           ...(options?.toolLimits ? { toolLimits: options.toolLimits } : {}),
           onEngineResolved: (engine, model, reasoningEffort) => {
             const runCtx = ensureRequestRunContext();
@@ -11065,7 +11110,12 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               lazyContext,
               options?.appId,
               undefined,
-              { disabledFrameworkGroups, skillReadTool },
+              {
+                disabledFrameworkGroups,
+                skillReadTool,
+                disableAutomaticContextPrefetch:
+                  disableAutomaticContextPrefetch,
+              },
             );
             const schemaBlock = lazyContext
               ? ""

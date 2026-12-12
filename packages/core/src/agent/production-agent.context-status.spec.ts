@@ -337,6 +337,35 @@ describe("Jev context preload", () => {
       }),
     ]);
   });
+
+  it("skips automatic context collection and failure notes when disabled", async () => {
+    contextPreloadCalls.length = 0;
+    const prepareRequest = vi.fn(() => ({
+      status: "failed" as const,
+      jevPromptCandidates: [
+        {
+          id: "memory-1",
+          name: "Personal memory",
+          scope: "personal",
+          description: "Automatically collected memory.",
+          metadata: { kind: "personal-memory", scope: "personal" },
+          content: "",
+        },
+      ],
+      jevFallbackCandidateIds: ["memory-1"],
+    }));
+
+    const { text, runContext } = await firstPrompt({
+      disableAutomaticContextPrefetch: true,
+      prepareRequest,
+    });
+
+    expect(prepareRequest).toHaveBeenCalledOnce();
+    expect(contextPreloadCalls).toEqual([]);
+    expect(text).not.toContain("Preloaded context was unavailable");
+    expect(text).not.toContain("Automatically collected memory.");
+    expect(runContext?.contextStatus?.prefetch).toBeUndefined();
+  });
 });
 
 describe("server-prepared prior image context", () => {
