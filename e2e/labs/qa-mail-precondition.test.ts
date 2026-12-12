@@ -13,6 +13,7 @@ test("mail-2 row selectors, conversation text and Inbox label are guarded", () =
     "[data-mail-row-index]",
     "[data-inbox-thread-id]",
     "[data-mail-thread-id]",
+    "[data-thread-id]",
   ])
     assert.equal(mailContentTarget({ expectVisible }, "mail-2"), expectVisible);
   assert.equal(
@@ -26,6 +27,22 @@ test("mail-2 row selectors, conversation text and Inbox label are guarded", () =
   assert.equal(mailContentTarget({ expectText: "Inbox" }, "mail-2"), "Inbox");
 });
 
+test("attribute and value assertions on Mail rows are guarded", () => {
+  for (const target of ["[data-thread-id]", "[data-mail-row-index]"]) {
+    assert.equal(
+      mailContentTarget(
+        { expectAttr: target, attr: "aria-current", value: "true" },
+        "mail-2",
+      ),
+      target,
+    );
+    assert.equal(
+      mailContentTarget({ expectValue: target, value: "thread-1" }, "mail-2"),
+      target,
+    );
+  }
+});
+
 test("explicit disconnected assertion and other apps/selectors are left alone", () => {
   assert.equal(
     mailContentTarget({ expectText: "Gmail is not connected" }, "mail-2"),
@@ -33,6 +50,13 @@ test("explicit disconnected assertion and other apps/selectors are left alone", 
   );
   assert.equal(
     mailContentTarget({ expectVisible: "[data-mail-row-index]" }, "forms-2"),
+    null,
+  );
+  assert.equal(
+    mailContentTarget(
+      { expectAttr: "[data-thread-id]", attr: "aria-current", value: "true" },
+      "forms-2",
+    ),
     null,
   );
   assert.equal(
@@ -48,6 +72,7 @@ test("click steps on rows and QA conversations are guarded", () => {
     "[data-mail-row-index]",
     "[data-inbox-thread-id]",
     "[data-mail-thread-id]",
+    "[data-thread-id]",
   ])
     assert.equal(mailContentTarget({ click }, "mail-2"), click);
   assert.equal(
@@ -73,6 +98,7 @@ test("conditional row and QA conversation targets are guarded", () => {
     "[data-mail-row-index]",
     "[data-inbox-thread-id]",
     "[data-mail-thread-id]",
+    "[data-thread-id]",
     "text=QA conversation 1",
     'role=button[name="QA conversation 3"]',
   ])

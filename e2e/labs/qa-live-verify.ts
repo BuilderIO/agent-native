@@ -559,6 +559,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
   } else if ("expectValue" in s) {
+    await assertMailConnected(page, target.app, s, 20_000);
     const actual = await page
       .locator(s.expectValue)
       .first()
@@ -568,6 +569,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
         `value=${JSON.stringify(actual)}, want ${JSON.stringify(s.value)}`,
       );
   } else if ("expectAttr" in s) {
+    await assertMailConnected(page, target.app, s, 20_000);
     const loc = page.locator(s.expectAttr).first();
     await loc.waitFor({ timeout: 20_000 });
     const actual = await loc.getAttribute(s.attr);

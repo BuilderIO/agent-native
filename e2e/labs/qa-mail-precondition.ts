@@ -4,21 +4,17 @@ const MAIL_ROW_SELECTORS = [
   "[data-mail-row-index]",
   "[data-inbox-thread-id]",
   "[data-mail-thread-id]",
+  "[data-thread-id]",
 ];
 
-// A step that names any of these is deliberately addressing the disconnected
-// state (including selector unions), so it must run as written.
 const DISCONNECTED_STATE_TARGETS = [MAIL_DISCONNECTED_TEXT, "Connect Gmail"];
 
-/**
- * Mail-2 row/conversation steps cannot pass while the mailbox shows the
- * disconnected state. Returns the target to pre-check, or null when the step
- * does not need mailbox content or addresses the disconnected state itself.
- */
 export function mailContentTarget(
   step: {
     expectText?: string;
     expectVisible?: string;
+    expectAttr?: string;
+    expectValue?: string;
     click?: string;
     ifVisible?: string;
   },
@@ -26,14 +22,18 @@ export function mailContentTarget(
 ): string | null {
   if (app !== "mail-2") return null;
   const target =
-    step.expectVisible ?? step.expectText ?? step.click ?? step.ifVisible;
+    step.expectVisible ??
+    step.expectAttr ??
+    step.expectValue ??
+    step.expectText ??
+    step.click ??
+    step.ifVisible;
   if (target === undefined) return null;
   if (DISCONNECTED_STATE_TARGETS.some((t) => target.includes(t))) return null;
   if (MAIL_ROW_SELECTORS.some((s) => target.includes(s))) return target;
   return target === "Inbox" || /QA conversation\b/.test(target) ? target : null;
 }
 
-// Static wording on purpose: QA_TARGET text must never reach the receipt.
 export function mailDisconnectedPreconditionError(): Error {
   return new Error(
     `QA precondition: Mail-2 shows "${MAIL_DISCONNECTED_TEXT}"; the QA user needs a connected mailbox with rows.`,
@@ -49,8 +49,6 @@ export class MailPreconditionStateUnreadableError extends Error {
   }
 }
 
-// Playwright's TimeoutError is only importable from the package; matching by
-// name keeps this module dependency-free.
 export function isTimeoutError(error: unknown): boolean {
   return error instanceof Error && error.name === "TimeoutError";
 }
@@ -67,14 +65,6 @@ interface MailPage {
   getByText(text: string, options?: { exact?: boolean }): MailLocator;
 }
 
-/**
- * Races a Mail-2 content step's own target against the disconnected message so
- * a slow render is not misread as disconnected. Browser-only: no actions, no
- * writes. Returns undefined when the step is not a mail-content target, true
- * when the target is visible, and false when an optional `ifVisible` target is
- * absent. Throws the static disconnected error when the banner is visible, and
- * the unreadable error when a required target and the banner are both absent.
- */
 export async function assertMailConnected(
   page: MailPage,
   app: string,
