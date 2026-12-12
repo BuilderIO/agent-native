@@ -152,6 +152,8 @@ describe("screenshot image handoff", () => {
     lowContrastText: [],
     brokenImages: [],
     zeroSizeOrOffscreen: [],
+    targets: [],
+    clippedText: [],
   };
 
   function mockBrowser(screenshot: ReturnType<typeof vi.fn>) {

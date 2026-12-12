@@ -1401,6 +1401,9 @@ export default function Index() {
                   inline
                   open
                   onOpenChange={() => {}}
+                  showDesignControls={
+                    newDesignMode === "design" && !newTemplateId
+                  }
                   composerComponent={PromptComposer}
                   composerRef={composerRef}
                   showModelSelector

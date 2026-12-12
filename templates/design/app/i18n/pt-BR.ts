@@ -2661,6 +2661,9 @@ export default {
     decideDescription: "Use julgamento e siga em frente.",
   },
   promptDialog: {
+    experiment: "Explorar",
+    experimentHint:
+      "Explore layouts e interações mais ousados sem fugir do seu pedido.",
     assetsTitle: "Assets",
     assetsImagePicker: "Seletor de imagens Assets",
     loadingAssetsPicker: "Carregando o seletor Assets",

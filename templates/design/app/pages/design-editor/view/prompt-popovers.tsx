@@ -2,7 +2,6 @@ import {
   actionErrorCode,
   actionErrorMessage,
 } from "@agent-native/core/client/hooks";
-import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import { getOverviewScreenFileIds } from "@shared/design-files";
@@ -11,6 +10,7 @@ import { HistoryPanel } from "@/components/design/editor/HistoryPanel";
 import { MakeRealDialog } from "@/components/design/editor/MakeRealDialog";
 import { SaveTemplateDialog } from "@/components/design/editor/SaveTemplateDialog";
 import PromptPopover, {
+  type DesignSubmitOptions,
   type UploadedFile,
 } from "@/components/editor/PromptDialog";
 import { getDesignHostChannel } from "@/host/design-host-channel";
@@ -98,6 +98,7 @@ export function renderPromptPopovers({
     <>
       <PromptPopover
         scopeDraftsToOrg={isSignedIn}
+        showDesignControls={!isBuilderDesignEmbed && canEditDesign}
         open={showPrompt}
         onOpenChange={handlePromptOpenChange}
         requireAgentEngine
@@ -106,7 +107,7 @@ export function renderPromptPopovers({
         onSubmit={async (
           prompt: string,
           files: UploadedFile[],
-          options: PromptComposerSubmitOptions,
+          options: DesignSubmitOptions,
         ) => {
           const images = imageAttachmentsFromUploadedFiles(files);
           if (isBuilderDesignEmbed) {
@@ -128,13 +129,24 @@ export function renderPromptPopovers({
           const shouldExploreVariants =
             !hasReferenceImages && promptRequestsVariantExploration(prompt);
           const shouldSkipQuestions =
-            shouldExploreVariants || hasReferenceImages;
+            shouldExploreVariants ||
+            hasReferenceImages ||
+            design.skipIntakeQuestions !== false;
           let generationDirectives: string[];
           try {
             generationDirectives = shouldExploreVariants
-              ? designVariantGenerationDirectives(id, prompt)
+              ? designVariantGenerationDirectives(
+                  id,
+                  prompt,
+                  options.designOptions,
+                )
               : shouldSkipQuestions
-                ? designGenerationDirectives(id, images.length, prompt)
+                ? designGenerationDirectives(
+                    id,
+                    images.length,
+                    prompt,
+                    options.designOptions,
+                  )
                 : designIntakeQuestionDirectives(id, images.length, prompt);
           } catch (error) {
             if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
@@ -158,13 +170,17 @@ export function renderPromptPopovers({
             effort: options.effort,
           };
           const startedAt = Date.now();
-          const { attachments: _composerAttachments, ...agentOptions } =
-            options;
+          const {
+            attachments: _composerAttachments,
+            designOptions,
+            ...agentOptions
+          } = options;
           patchPendingGeneration(id, {
             prompt,
             files,
             title: design.title,
             ...options,
+            designOptions,
             attempt: 1,
             startedAt,
             outputBaselineFiles,
@@ -181,6 +197,7 @@ export function renderPromptPopovers({
             files,
             title: design.title,
             ...options,
+            designOptions,
             runTabId,
             attempt: 1,
             startedAt,

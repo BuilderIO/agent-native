@@ -2525,6 +2525,8 @@ export default {
     decideDescription: "用判断力继续推进。",
   },
   promptDialog: {
+    experiment: "发散创意",
+    experimentHint: "在满足需求的前提下，探索更大胆的布局和交互方式。",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets图像选择器",
     loadingAssetsPicker: "加载 Assets 选择器",

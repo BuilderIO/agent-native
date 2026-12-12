@@ -2630,6 +2630,8 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
+    experiment: "استكشاف",
+    experimentHint: "استكشف تخطيطات وتفاعلات أكثر جرأة مع الالتزام بمتطلباتك.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets منتقي الصور",
     loadingAssetsPicker: "تحميل منتقي Assets",
