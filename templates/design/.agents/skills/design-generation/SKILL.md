@@ -3,7 +3,8 @@ name: design-generation
 description: >-
   Generate or refine Design web prototypes and fixed promotional artwork. Use
   when creating screens, variants, ads, social graphics, flyers, posters, or
-  banners. For HubSpot email requests, read hubspot-email instead.
+  banners. Also use when deciding between generated imagery and vector
+  graphics (SVG/CSS). For HubSpot email requests, read hubspot-email instead.
 ---
 
 # Design Generation
@@ -1087,19 +1088,29 @@ for elements entering, `ease-in` for elements leaving. Animate only
 
 ## Imagery
 
-Generate real images for anything a real product would photograph or
-illustrate: hero backgrounds, product shots, portraits/avatars, testimonial
-photos, marketing/editorial imagery. Don't generate images for utility UI —
-icons, data tables, form chrome, and dashboard widgets should stay as
-tokened SVG/CSS, not photos.
+Generate real images for content a real product would photograph or
+commission as raster art: hero backgrounds, product shots, portraits/avatars,
+testimonial photos, marketing/editorial imagery, and any imagery the user asks
+for or the brief clearly calls for. Keep utility UI (icons, charts, data
+tables, form chrome, dashboard widgets, logos) and simple vector illustrations
+as tokened SVG/CSS. Do not force imagery onto every screen, and never replace
+requested imagery with SVG.
 
-- **Use the Assets generation tool** (`generate-asset`, or `insert-asset` once
-  an asset is chosen) instead of `<img>` placeholder URLs or colored-div
-  stand-ins — for raster generation, restyling, or editing existing
-  screenshots/photos. Always pass `callerAppId: "design"`. If no Assets MCP
-  tool is available, Assets is not connected for this organization: say so
-  (an org owner or admin can run `connect-assets-mcp`) and do not try to reach
-  another app. If the user attached an image, use its hosted chat-attachment
+When using Design `generate-image` for raster imagery, choose a raster-output
+model. Arrow models return editable SVG and are for requests that explicitly
+call for editable vector art, not substitutes for raster imagery.
+
+- **Use an image generation tool** (Design `generate-image` or Assets
+  `generate-asset`, or `insert-asset` once an asset is chosen) instead of
+  `<img>` placeholder URLs or colored-div stand-ins — for raster generation,
+  restyling, or editing existing screenshots/photos. Always pass
+  `callerAppId: "design"` to Assets. If neither tool is directly callable,
+  discover one with `tool-search`; only report image generation unavailable if
+  neither can be discovered. When Assets itself is absent, an org owner or
+  admin can run `connect-assets-mcp`, but still try Design `generate-image` if
+  directly callable; otherwise discover it with `tool-search`, and report
+  image generation unavailable only if neither generator can be discovered.
+  If the user attached an image, use its hosted chat-attachment
   URL or call `upload-image` to create one before passing it to Assets. If no
   image/upload provider is configured, say that specific setup is needed and
   continue any non-image Design work separately.
@@ -1117,9 +1128,11 @@ tokened SVG/CSS, not photos.
   Mismatched aspect ratios force ugly crops in the browser.
 - **Always write real `alt` text** describing the image's content — never
   leave `alt=""` on a meaningful (non-decorative) image.
-- **Placement is a two-step pass**: when the Assets picker returns a selected
-  asset, preserve its `assetId`, `runId`, and URLs verbatim; call `insert-asset`
-  to place the chosen image, then do one `edit-design` pass (using
+- **Placement is a two-step pass**: after Design `generate-image` or Assets
+  `generate-asset` returns a successful URL, call `insert-asset` with that URL
+  to place it. When the Assets picker returns a selected asset, preserve its
+  `assetId`, `runId`, and URLs verbatim and call `insert-asset` to place the
+  chosen image. Then do one `edit-design` pass (using
   `get-design-snapshot` first) to adjust surrounding layout/spacing if the
   inserted figure doesn't sit flush with the rest of the design.
 - **Vector illustrations stay inline `<svg>`.** When `generate-design`,

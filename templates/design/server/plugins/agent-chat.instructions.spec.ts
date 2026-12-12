@@ -189,4 +189,96 @@ describe("design image generation instructions", () => {
       expect(instructions).not.toContain("describe-workspace-apps");
     },
   );
+
+  it("names generate-image and the raster-vs-vector rule in the system prompt", () => {
+    expect(agentChatSource).toContain("generate-image");
+    expect(agentChatSource).toContain("tool-search");
+    expect(agentChatSource).toContain("SVG/CSS");
+    expect(agentChatSource).toMatch(/photograph/i);
+    expect(agentChatSource).toMatch(/do not force imagery/i);
+    expect(agentChatSource).toMatch(
+      /For raster imagery, pass a raster-output model to Design's generate-image action; Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not substitutes for raster imagery\./,
+    );
+  });
+
+  it("falls back to generate-image when Assets is absent and only reports unavailable if neither is discoverable", () => {
+    expect(agentChatSource).toMatch(
+      /If no Assets MCP tool is available[^.]*generate-image[^.]*discoverable[^.]*only say image generation is unavailable if neither/,
+    );
+    expect(agentChatSource).not.toMatch(
+      /Assets is not connected for this organization: say so/,
+    );
+  });
+
+  it("signals imagery-vs-vector decisions in the design-generation skill description", () => {
+    const frontmatter = designGenerationSkill.split("---")[1] ?? "";
+    expect(frontmatter).toMatch(/generated imagery/i);
+    expect(frontmatter).toMatch(/vector/i);
+  });
+});
+
+describe("design image generation discovery and placement", () => {
+  const skillImagery = designGenerationSkill.slice(
+    designGenerationSkill.indexOf("## Imagery"),
+  );
+  const promptText = agentChatSource.replace(/\s+/g, " ");
+  const skillText = skillImagery.replace(/\s+/g, " ");
+
+  it.each([
+    [
+      "agent chat system prompt",
+      promptText,
+      /If neither[^.]*is directly callable, discover one with tool-search, then place successful image results with insert-asset\./,
+      /If no Assets MCP tool is available, use Design's generate-image if it is discoverable; only say image generation is unavailable if neither can be discovered/,
+    ],
+    [
+      "design-generation skill imagery section",
+      skillText,
+      /If neither tool is directly callable, discover one with `tool-search`; only report image generation unavailable if neither can be discovered\./,
+      /When Assets itself is absent[^.]*still try Design `generate-image` if directly callable; otherwise discover it with `tool-search`, and report image generation unavailable only if neither generator can be discovered/,
+    ],
+  ])(
+    "keeps discovery and Assets-absent fallback rules in the %s",
+    (_s, text, discoveryRule, assetsAbsentRule) => {
+      expect(text).toMatch(discoveryRule);
+      expect(text).toMatch(assetsAbsentRule);
+      expect(text).toContain("generate-image");
+      expect(text).toContain("generate-asset");
+    },
+  );
+
+  it("places successful generated image results via insert-asset in the system prompt", () => {
+    expect(promptText).toMatch(
+      /place successful image results with insert-asset\./,
+    );
+  });
+
+  it("directs both generation paths and picker results to insert-asset in the skill", () => {
+    const placement = skillImagery
+      .slice(
+        skillImagery.indexOf("**Placement is a two-step pass**"),
+        skillImagery.indexOf("**Vector illustrations stay inline"),
+      )
+      .replace(/\s+/g, " ");
+    expect(placement).toMatch(
+      /`generate-image`[^.]*`generate-asset`[^.]*returns a successful URL, call `insert-asset` with that URL/,
+    );
+    expect(placement).toMatch(
+      /Assets picker returns[^]*preserve its `assetId`, `runId`, and URLs verbatim/,
+    );
+  });
+
+  it("separates photographic imagery from utility UI and vector art", () => {
+    expect(agentChatSource).toContain("commission as raster art");
+    expect(agentChatSource).toContain("simple vector illustrations as SVG/CSS");
+    expect(agentChatSource).toMatch(/do not force imagery onto every screen/i);
+    expect(skillImagery).toContain("commission as raster art");
+    expect(skillImagery).toContain("simple vector illustrations");
+    expect(skillImagery).toMatch(/do not force imagery onto every screen/i);
+    expect(skillText).toMatch(
+      /When using Design `generate-image` for raster imagery, choose a raster-output model\. Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not substitutes for raster imagery\./,
+    );
+    expect(skillImagery).toContain('callerAppId: "design"');
+    expect(skillImagery).not.toContain("do not try to reach");
+  });
 });
