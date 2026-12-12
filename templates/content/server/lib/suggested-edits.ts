@@ -997,18 +997,20 @@ async function commitAcceptedContent(input: {
           }),
         );
       }
-      for (const field of primaryBlocksFields) {
-        await persistBlocksFieldIdentity({
-          db: identityTx,
-          ownerEmail: field.ownerEmail,
-          documentId,
-          propertyId: field.propertyId,
-          previousMarkdown: currentContent,
-          markdown: nextContent,
-          intermediateMarkdown: input.intermediateContents,
-          now,
-        });
-      }
+      await withDbExec(tx, async () => {
+        for (const field of primaryBlocksFields) {
+          await persistBlocksFieldIdentity({
+            db: identityTx,
+            ownerEmail: field.ownerEmail,
+            documentId,
+            propertyId: field.propertyId,
+            previousMarkdown: currentContent,
+            markdown: nextContent,
+            intermediateMarkdown: input.intermediateContents,
+            now,
+          });
+        }
+      });
       await recordDocumentHistoryTransition({
         db: identityTx,
         ownerEmail: String(current.owner_email),

@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, inArray, isNull, notExists, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -72,15 +72,12 @@ export async function moveMediaCommentsOffTableIds(args: {
 export async function bodyMediaCommentAnchors(
   db: ContentDb,
   documentIds: readonly string[],
-): Promise<
-  { id: string; documentId: string; blockId: string; blockType: string }[]
-> {
+): Promise<{ id: string; blockId: string; blockType: string }[]> {
   if (documentIds.length === 0) return [];
   // guard:allow-unscoped — reads anchors of threads on pages whose body or block table this write already changes.
   const rows = await db
     .select({
       id: reviewComments.id,
-      documentId: reviewComments.resourceId,
       anchorKind: reviewComments.anchorKind,
       anchorJson: reviewComments.anchorJson,
     })
@@ -98,9 +95,42 @@ export async function bodyMediaCommentAnchors(
     return blockId !== null &&
       blockType !== null &&
       COMMENT_TABLE_ID_BLOCK_TYPES.has(blockType)
-      ? [{ id: row.id, documentId: row.documentId, blockId, blockType }]
+      ? [{ id: row.id, blockId, blockType }]
       : [];
   });
+}
+
+async function uncopiedBodyMediaComments(
+  db: ContentDb,
+  documentId: string,
+  blockIds: readonly string[],
+): Promise<{ id: string; blockId: string }[]> {
+  // guard:allow-unscoped — reads threads the shared comment storage lacks, on a page whose body or block table this write already changes.
+  const rows = await db
+    .select({
+      id: schema.documentComments.id,
+      blockId: schema.documentComments.blockId,
+    })
+    .from(schema.documentComments)
+    .where(
+      and(
+        eq(schema.documentComments.documentId, documentId),
+        isNull(schema.documentComments.fieldId),
+        inArray(schema.documentComments.blockType, [
+          ...COMMENT_TABLE_ID_BLOCK_TYPES,
+        ]),
+        inArray(schema.documentComments.blockId, [...blockIds]),
+        notExists(
+          db
+            .select({ found: sql`1` })
+            .from(reviewComments)
+            .where(eq(reviewComments.id, schema.documentComments.id)),
+        ),
+      ),
+    );
+  return rows.flatMap(({ id, blockId }) =>
+    blockId === null ? [] : [{ id, blockId }],
+  );
 }
 
 async function moveBodyMediaComments(
@@ -108,15 +138,24 @@ async function moveBodyMediaComments(
   documentId: string,
   moves: ReadonlyMap<string, string>,
 ): Promise<void> {
+  const moveOf = <Comment extends { id: string; blockId: string }>(
+    comment: Comment,
+  ) => {
+    const to = moves.get(comment.blockId);
+    return to === undefined
+      ? []
+      : [{ ...comment, from: comment.blockId, blockId: to }];
+  };
   const moved = (await bodyMediaCommentAnchors(db, [documentId])).flatMap(
-    (comment) => {
-      const to = moves.get(comment.blockId);
-      return to === undefined
-        ? []
-        : [{ ...comment, from: comment.blockId, blockId: to }];
-    },
+    moveOf,
   );
-  for (const comment of moved) {
+  const uncopied = (
+    await uncopiedBodyMediaComments(db, documentId, [...moves.keys()])
+  ).flatMap(moveOf);
+  const copies = [...moved, ...uncopied].sort((a, b) =>
+    a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+  );
+  for (const comment of copies) {
     // guard:allow-unscoped — the same threads read above, by id.
     await db
       .update(schema.documentComments)

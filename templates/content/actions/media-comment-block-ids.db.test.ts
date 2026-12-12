@@ -52,6 +52,7 @@ let deleteBlocksFieldIdentity: typeof import("./_blocks-field-identity.js").dele
 let bodyBlocksPropertyIds: typeof import("./_body-block-fields.js").bodyBlocksPropertyIds;
 let getDb: typeof import("../server/db/index.js").getDb;
 let findDocumentComment: typeof import("../server/lib/document-comment-store.js").findDocumentComment;
+let prepareDocumentComments: typeof import("../server/lib/document-comment-store.js").prepareDocumentComments;
 let schema: typeof import("../server/db/schema.js");
 
 beforeAll(async () => {
@@ -67,7 +68,7 @@ beforeAll(async () => {
   removeRows = (await import("./remove-database-items.js")).default;
   ({ deleteBlocksFieldIdentity } = await import("./_blocks-field-identity.js"));
   ({ bodyBlocksPropertyIds } = await import("./_body-block-fields.js"));
-  ({ findDocumentComment } =
+  ({ findDocumentComment, prepareDocumentComments } =
     await import("../server/lib/document-comment-store.js"));
   const dbModule = await import("../server/db/index.js");
   getDb = dbModule.getDb;
@@ -338,6 +339,29 @@ describe("a thread on an image or audio clip as the page changes", () => {
     );
     expect(await storedBlockId(created.id)).toBe(idAt(idsByPath, "3"));
     expect(idAt(await readIds(documentId), "3")).toBe(idAt(idsByPath, "3"));
+  });
+
+  it("moves an older thread the shared comment storage hasn't copied yet", async () => {
+    const { documentId, idsByPath } = await rowPage(PAGE);
+    const id = randomUUID();
+    const now = new Date().toISOString();
+    await getDb()
+      .insert(schema.documentComments)
+      .values({
+        id,
+        ownerEmail: OWNER,
+        documentId,
+        threadId: id,
+        content: "Copied later",
+        authorEmail: OWNER,
+        blockId: derivedCommentAnchorBlockId("image", PNG, 1),
+        blockType: "image",
+        createdAt: now,
+        updatedAt: now,
+      });
+    await save(documentId, `${PAGE}\nMore`, idsByPath);
+    await prepareDocumentComments(documentId);
+    expect(await storedBlockId(id)).toBe(idAt(idsByPath, "2"));
   });
 
   it("replays a person's retried thread after a save moved it onto the table id", async () => {

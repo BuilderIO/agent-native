@@ -515,15 +515,9 @@ async function moveMediaCommentsOffDeletedTables(
     .selectDistinct({ fieldId: schema.documentBlocks.fieldId })
     .from(schema.documentBlocks)
     .where(
-      and(
-        inArray(schema.documentBlocks.id, [
-          ...new Set(anchors.map((anchor) => anchor.blockId)),
-        ]),
-        inArray(
-          schema.documentBlocks.fieldId,
-          fields.map((field) => field.id),
-        ),
-      ),
+      inArray(schema.documentBlocks.id, [
+        ...new Set(anchors.map((anchor) => anchor.blockId)),
+      ]),
     );
   if (named.length === 0) return;
   const tables = new Set(named.map((row) => row.fieldId));
