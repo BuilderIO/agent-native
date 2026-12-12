@@ -1,5 +1,8 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { hasAppSecret } from "@agent-native/core/secrets";
+import {
+  hasAppSecret,
+  listAppSecretSummaries,
+} from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -21,6 +24,7 @@ import {
   validateEnvironmentId,
   validateSemanticLayerBaseUrl,
 } from "../server/lib/dbt-connection.js";
+import { clearUnusedDbtToken } from "../server/lib/dbt-token-cleanup.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
 
 // The account a Semantic Layer URL belongs to; one org token serves one account.
@@ -35,6 +39,10 @@ function accountKey(url: unknown, environmentId: unknown): string | null {
     ? host
     : `${host}#${String(environmentId ?? "").trim()}`;
 }
+
+// With no dbt row left, the saved token may be a previous account's, left by a
+// failed cleanup. A setup then needs a token saved during this setup.
+const FRESH_TOKEN_WINDOW_MS = 15 * 60_000;
 
 function rowAccountKey(row: { config: Record<string, unknown> }) {
   return accountKey(
@@ -82,7 +90,7 @@ export default defineAction({
       .boolean()
       .optional()
       .describe(
-        "Run every check except the saved-token check and write nothing; returns { checked: true }.",
+        "Run every check except the saved-token check and save nothing; with no dbt connection left, it also deletes the unused org token so a new one can be entered. Returns { checked: true }.",
       ),
   }),
   outputSchema: z.union([
@@ -171,7 +179,15 @@ export default defineAction({
     }
     // The UI writes the org token before saving, so it checks first: a save
     // refused here after that write would leave a replaced token behind.
-    if (input.checkOnly) return { checked: true as const };
+    if (input.checkOnly) {
+      if (orgRows.length === 0 && !(await clearUnusedDbtToken(admin.orgId))) {
+        fail("The previous dbt token could not be removed. Try again.", {
+          errorCode: "dbt_token_cleanup_failed",
+          statusCode: 500,
+        });
+      }
+      return { checked: true as const };
+    }
 
     const tokenConfigured = await hasAppSecret(tokenRef);
     if (!tokenConfigured) {
@@ -179,6 +195,17 @@ export default defineAction({
         "Save the dbt Semantic Layer token in Settings before connecting dbt Cloud.",
         { errorCode: "dbt_token_required", statusCode: 409 },
       );
+    }
+    if (orgRows.length === 0) {
+      const saved = (await listAppSecretSummaries("org", admin.orgId)).find(
+        (summary) => summary.key === DBT_SEMANTIC_LAYER_TOKEN_KEY,
+      );
+      if (!saved || Date.now() - saved.updatedAt > FRESH_TOKEN_WINDOW_MS) {
+        fail(
+          "No dbt connection uses the saved dbt token, so it may belong to a previous dbt account. Enter the token again in Settings → Integrations → dbt Cloud.",
+          { errorCode: "dbt_token_stale", statusCode: 409 },
+        );
+      }
     }
 
     const connection = await upsertWorkspaceConnection({

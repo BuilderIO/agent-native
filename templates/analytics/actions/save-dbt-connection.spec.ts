@@ -4,6 +4,8 @@ const mocks = vi.hoisted(() => ({
   getRequestOrgId: vi.fn(() => "org_test"),
   getRequestUserEmail: vi.fn(() => "owner@example.test"),
   hasAppSecret: vi.fn(async () => true),
+  listAppSecretSummaries: vi.fn(),
+  clearUnusedDbtToken: vi.fn(async () => true),
   listWorkspaceConnectionsForApp: vi.fn(),
   listWorkspaceConnections: vi.fn(),
   listWorkspaceConnectionGrants: vi.fn(),
@@ -25,6 +27,11 @@ vi.mock("@agent-native/core/server", () => ({
 
 vi.mock("@agent-native/core/secrets", () => ({
   hasAppSecret: mocks.hasAppSecret,
+  listAppSecretSummaries: mocks.listAppSecretSummaries,
+}));
+
+vi.mock("../server/lib/dbt-token-cleanup.js", () => ({
+  clearUnusedDbtToken: mocks.clearUnusedDbtToken,
 }));
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
@@ -76,6 +83,10 @@ describe("save-dbt-connection", () => {
       role: "owner",
     });
     mocks.hasAppSecret.mockResolvedValue(true);
+    mocks.clearUnusedDbtToken.mockResolvedValue(true);
+    mocks.listAppSecretSummaries.mockResolvedValue([
+      { key: "DBT_SEMANTIC_LAYER_TOKEN", updatedAt: Date.now() },
+    ]);
     mocks.listWorkspaceConnectionsForApp.mockResolvedValue([]);
     mocks.listWorkspaceConnections.mockResolvedValue([]);
     mocks.listWorkspaceConnectionGrants.mockResolvedValue([]);
@@ -259,6 +270,53 @@ describe("save-dbt-connection", () => {
       action.run({ ...validInput, checkOnly: true }, {} as never),
     ).rejects.toMatchObject({ errorCode: "dbt_connection_ambiguous" });
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+  });
+
+  it("removes a token no dbt row uses before a new setup, and refuses to reuse an old one", async () => {
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).resolves.toEqual({ checked: true });
+    expect(mocks.clearUnusedDbtToken).toHaveBeenCalledWith("org_test");
+
+    mocks.clearUnusedDbtToken.mockResolvedValueOnce(false);
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).rejects.toMatchObject({ errorCode: "dbt_token_cleanup_failed" });
+
+    mocks.listAppSecretSummaries.mockResolvedValueOnce([
+      {
+        key: "DBT_SEMANTIC_LAYER_TOKEN",
+        updatedAt: Date.now() - 24 * 60 * 60_000,
+      },
+    ]);
+    await expect(action.run(validInput, {} as never)).rejects.toMatchObject({
+      errorCode: "dbt_token_stale",
+    });
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+  });
+
+  it("keeps the org token and skips the freshness check while a dbt row uses it", async () => {
+    mocks.listWorkspaceConnections.mockResolvedValue([
+      { ...existingRow, allowedApps: ["design"] },
+    ]);
+    mocks.listAppSecretSummaries.mockResolvedValue([
+      {
+        key: "DBT_SEMANTIC_LAYER_TOKEN",
+        updatedAt: Date.now() - 24 * 60 * 60_000,
+      },
+    ]);
+    mocks.upsertWorkspaceConnection.mockResolvedValue({
+      id: "conn_new",
+      status: "connected",
+    });
+
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).resolves.toEqual({ checked: true });
+    await expect(action.run(validInput, {} as never)).resolves.toMatchObject({
+      connectionId: "conn_new",
+    });
+    expect(mocks.clearUnusedDbtToken).not.toHaveBeenCalled();
   });
 
   // oracle-change: a connection no longer moves to another dbt account after a token replacement; switching accounts means disconnecting first, so the parking and account-move tests are replaced by this lock.
