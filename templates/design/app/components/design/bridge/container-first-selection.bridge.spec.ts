@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -140,10 +140,17 @@ const AUTO_LAYOUT_CHILD_FIXTURE = `<!doctype html><html><body style="margin:0">
 </body></html>`;
 
 describe("container-first click selection", () => {
+  let sharedBrowser: Awaited<ReturnType<typeof chromium.launch>>;
+  beforeAll(async () => {
+    sharedBrowser = await chromium.launch({ headless: true });
+  });
+  afterAll(async () => {
+    await sharedBrowser.close();
+  });
+
   it("hovers inside a board frame without inspecting offscreen siblings", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await sharedBrowser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(LAYERED_SELECTION_FIXTURE);
       await page.evaluate(() => {
         const offscreen = document.createElement("template");
@@ -183,7 +190,7 @@ describe("container-first click selection", () => {
       );
       expect(probe).toEqual({ siblingReads: 0, hoveredId: "outer-frame" });
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 

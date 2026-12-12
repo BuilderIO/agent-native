@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -18,6 +18,14 @@ function hydratedBridge(): string {
 }
 
 describe("pointer gesture behavior", () => {
+  let sharedBrowser: Awaited<ReturnType<typeof chromium.launch>>;
+  beforeAll(async () => {
+    sharedBrowser = await chromium.launch({ headless: true });
+  });
+  afterAll(async () => {
+    await sharedBrowser.close();
+  });
+
   it.each([
     { additive: false, focus: "preview" },
     { additive: true, focus: "parent" },
@@ -396,11 +404,10 @@ describe("pointer gesture behavior", () => {
   ])(
     "rolls back live $property on $interruption and commits the next drag once",
     async ({ handleSelector, property, interruption }) => {
-      const browser = await chromium.launch({ headless: true });
+      const page = await sharedBrowser.newPage({
+        viewport: { width: 700, height: 500 },
+      });
       try {
-        const page = await browser.newPage({
-          viewport: { width: 700, height: 500 },
-        });
         await page.setContent(`<!doctype html><html><body style="margin:0">
           <div id="target" data-agent-native-node-id="target" style="position:absolute;left:100px;top:100px;width:120px;height:90px;background:#334155"></div>
         </body></html>`);
@@ -475,7 +482,7 @@ describe("pointer gesture behavior", () => {
             expect.objectContaining({ [property]: await readValue() }),
           ]);
       } finally {
-        await browser.close();
+        await page.close();
       }
     },
   );

@@ -1158,7 +1158,8 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
           await nextAnimationFrame();
         });
         expect(delayedReplies).toHaveLength(1);
-        const [reply] = delayedReplies;
+        const reply = delayedReplies[0];
+        if (!reply) throw new Error("expected one delayed marquee reply");
 
         await act(async () => {
           window.dispatchEvent(
