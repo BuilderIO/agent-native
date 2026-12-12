@@ -239,22 +239,21 @@ await test("read-only Mail QA blocks the actions that write mailbox mirrors, rem
 });
 
 await test("read-only Mail QA opens the root in explicit sample mode and leaves other targets alone", () => {
-  const resolveReadOnlyQaPath = (
-    qaReadOnly as unknown as {
-      resolveReadOnlyQaPath?: (
-        target: { app: string; write?: string },
-        path: string | undefined,
-      ) => string;
-    }
-  ).resolveReadOnlyQaPath as (
-    target: { app: string; write?: string },
-    path: string | undefined,
-  ) => string;
-  assert.equal(typeof resolveReadOnlyQaPath, "function");
+  const resolveReadOnlyQaPath = Reflect.get(
+    qaReadOnly,
+    "resolveReadOnlyQaPath",
+  );
+  assert.equal(
+    typeof resolveReadOnlyQaPath,
+    "function",
+    "qa-read-only.ts must export resolveReadOnlyQaPath",
+  );
+  if (typeof resolveReadOnlyQaPath !== "function") return;
   const mail = { app: "mail-2", write: "none" };
   const sample = "/home?sample=1";
   assert.equal(resolveReadOnlyQaPath(mail, undefined), sample);
   assert.equal(resolveReadOnlyQaPath(mail, "/"), sample);
+  assert.equal(resolveReadOnlyQaPath(mail, ""), sample);
 
   assert.equal(
     resolveReadOnlyQaPath(mail, "/settings/mail-settings-reminders"),
@@ -265,6 +264,10 @@ await test("read-only Mail QA opens the root in explicit sample mode and leaves 
   assert.equal(
     resolveReadOnlyQaPath({ app: "calendar-2", write: "none" }, "/"),
     "/",
+  );
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "calendar-2", write: "none" }, ""),
+    "",
   );
   assert.equal(resolveReadOnlyQaPath({ app: "mail-2" }, "/"), "/");
   assert.equal(

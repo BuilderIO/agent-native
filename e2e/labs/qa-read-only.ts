@@ -76,7 +76,8 @@ export function resolveReadOnlyQaPath(
   path: string | undefined,
 ): string {
   const resolved = path ?? "/";
-  return target.app === "mail-2" && target.write === "none" && resolved === "/"
+  const mailReadOnly = target.app === "mail-2" && target.write === "none";
+  return mailReadOnly && (resolved === "/" || resolved === "")
     ? "/home?sample=1"
     : resolved;
 }
