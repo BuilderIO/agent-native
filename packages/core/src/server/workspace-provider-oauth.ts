@@ -16,6 +16,7 @@ import { getAppConfig } from "../app-config/index.js";
 import {
   getWorkspaceConnectionOAuth,
   getWorkspaceConnectionProvider,
+  SLACK_DISPATCH_OAUTH_SCOPES,
   SLACK_PUBLIC_HISTORY_OAUTH_SCOPES,
   type WorkspaceConnectionProvider,
 } from "../connections/catalog.js";
@@ -398,9 +399,10 @@ export async function handleWorkspaceProviderOAuthStart(
     return oauthFlowFailure(event, 403, WORKSPACE_OAUTH_ADMIN_ERROR);
   }
   const provider = requiredProvider(providerId);
+  const allowedScopes = allowedWorkspaceOAuthScopes(provider, appId);
   const requestedScopes = parseRequestedWorkspaceOAuthScopes(
     query.requestedScopes,
-    provider.oauth.scopes,
+    allowedScopes,
   );
   if (requestedScopes === null) {
     return oauthFlowFailure(
@@ -411,7 +413,7 @@ export async function handleWorkspaceProviderOAuthStart(
   }
   const optionalScopes = parseRequestedWorkspaceOAuthScopes(
     query.optionalScopes,
-    provider.oauth.scopes,
+    allowedScopes,
   );
   if (optionalScopes === null) {
     return oauthFlowFailure(
@@ -420,6 +422,11 @@ export async function handleWorkspaceProviderOAuthStart(
       "Optional OAuth scopes are invalid or unsupported.",
     );
   }
+  const oauthRequestedScopes =
+    requestedScopes ??
+    (providerId === "slack" && appId === "dispatch"
+      ? defaultAuthorizationScopes(provider, appId)
+      : undefined);
   const requestedSuite = parseGoogleSuiteProviderIds(text(query.suite));
   if (requestedSuite === null) {
     return oauthFlowFailure(
@@ -543,7 +550,9 @@ export async function handleWorkspaceProviderOAuthStart(
         orgId,
         appId,
         scope: orgContext.oauthScope,
-        ...(requestedScopes ? { requestedScopes } : {}),
+        ...(oauthRequestedScopes
+          ? { requestedScopes: [...oauthRequestedScopes] }
+          : {}),
         ...(optionalScopes ? { optionalScopes } : {}),
         ...(suiteProviders ? { suiteProviders } : {}),
         ...(targetAccountEmail ? { targetAccountEmail } : {}),
@@ -615,13 +624,15 @@ export async function handleWorkspaceProviderOAuthStart(
         // account can never be chosen.
         loginHint: targetAccountEmail,
         includeGrantedScopes: sharesGoogleTokenRow(provider),
+        appId,
         ...(suiteProviders
           ? { suiteScopes: googleSuiteScopes(suiteProviders) }
           : {}),
-        ...(requestedScopes || optionalScopes
+        ...(oauthRequestedScopes || optionalScopes
           ? {
               requestedScopes:
-                requestedScopes ?? defaultAuthorizationScopes(provider),
+                oauthRequestedScopes ??
+                defaultAuthorizationScopes(provider, appId),
               optionalScopes,
             }
           : {}),
@@ -932,7 +943,8 @@ export async function handleWorkspaceProviderOAuthCallback(
             tokenScopes(
               tokens,
               mergeWorkspaceOAuthValues(
-                flow.requestedScopes ?? defaultAuthorizationScopes(provider),
+                flow.requestedScopes ??
+                  defaultAuthorizationScopes(provider, flow.appId),
                 flow.optionalScopes ?? [],
               ),
             ),
@@ -1078,6 +1090,7 @@ export async function handleWorkspaceProviderOAuthCallback(
 
 export function buildWorkspaceProviderAuthorizationUrl(input: {
   provider: WorkspaceConnectionProvider;
+  appId?: string;
   clientId: string;
   redirectUri: string;
   state: string;
@@ -1092,8 +1105,13 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
 }): string {
   const oauth = getWorkspaceConnectionOAuth(input.provider);
   if (!oauth) throw new Error("Provider does not support OAuth.");
+  const allowedScopes = allowedWorkspaceOAuthScopes(
+    input.provider,
+    input.appId,
+  );
   const requiredScopes =
-    input.requestedScopes ?? defaultAuthorizationScopes(input.provider);
+    input.requestedScopes ??
+    defaultAuthorizationScopes(input.provider, input.appId);
   const optionalScopes = input.optionalScopes ?? [];
   const requestedScopes = mergeWorkspaceOAuthValues(
     requiredScopes,
@@ -1101,7 +1119,7 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
   );
   if (
     (input.requestedScopes || input.optionalScopes) &&
-    !isAllowedWorkspaceOAuthScopes(requestedScopes, oauth.scopes)
+    !isAllowedWorkspaceOAuthScopes(requestedScopes, allowedScopes)
   ) {
     throw new Error("Requested OAuth scopes are invalid or unsupported.");
   }
@@ -1833,7 +1851,11 @@ function readStoredFlow(
   if (parsedRecord && !isWorkspaceProviderOAuthScope(parsedRecord.scope)) {
     return { flow: null, reason: "has an invalid scope", cookieName };
   }
-  if (parsedRecord?.requestedScopes !== undefined) {
+  if (
+    parsedRecord &&
+    (parsedRecord.requestedScopes !== undefined ||
+      parsedRecord.optionalScopes !== undefined)
+  ) {
     const providerConfig =
       typeof parsedRecord.provider === "string" &&
       SUPPORTED_PROVIDERS.has(
@@ -1844,14 +1866,24 @@ function readStoredFlow(
           )
         : undefined;
     const oauth = getWorkspaceConnectionOAuth(providerConfig);
+    const allowedScopes = providerConfig
+      ? allowedWorkspaceOAuthScopes(providerConfig, text(parsedRecord.appId))
+      : [];
+    const requestedScopes = parsedRecord.requestedScopes;
+    const optionalScopes = parsedRecord.optionalScopes;
     if (
-      !Array.isArray(parsedRecord.requestedScopes) ||
       !oauth ||
-      !isAllowedWorkspaceOAuthScopes(parsedRecord.requestedScopes, oauth.scopes)
+      (requestedScopes !== undefined &&
+        (!Array.isArray(requestedScopes) ||
+          !isAllowedWorkspaceOAuthScopes(requestedScopes, allowedScopes))) ||
+      (optionalScopes !== undefined &&
+        (!Array.isArray(optionalScopes) ||
+          (optionalScopes.length > 0 &&
+            !isAllowedWorkspaceOAuthScopes(optionalScopes, allowedScopes))))
     ) {
       return {
         flow: null,
-        reason: "has invalid requested scopes",
+        reason: "has invalid OAuth scopes",
         cookieName,
       };
     }
@@ -2272,8 +2304,33 @@ function isPersonalProviderOAuth(
   return provider === "slack" || provider === "zoom";
 }
 
-function defaultAuthorizationScopes(provider: WorkspaceConnectionProvider) {
-  if (provider.id === "slack") return SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
+function canRequestDispatchSlackScopes(appId?: string): boolean {
+  return (
+    appId === "dispatch" && currentWorkspaceProviderOAuthAppId() === "dispatch"
+  );
+}
+
+function allowedWorkspaceOAuthScopes(
+  provider: WorkspaceConnectionProvider,
+  appId?: string,
+): readonly string[] {
+  const scopes = getWorkspaceConnectionOAuth(provider)?.scopes ?? [];
+  if (provider.id !== "slack" || canRequestDispatchSlackScopes(appId)) {
+    return scopes;
+  }
+  const dispatchScopes = new Set<string>(SLACK_DISPATCH_OAUTH_SCOPES);
+  return scopes.filter((scope) => !dispatchScopes.has(scope));
+}
+
+function defaultAuthorizationScopes(
+  provider: WorkspaceConnectionProvider,
+  appId?: string,
+) {
+  if (provider.id === "slack") {
+    return canRequestDispatchSlackScopes(appId)
+      ? [...SLACK_PUBLIC_HISTORY_OAUTH_SCOPES, ...SLACK_DISPATCH_OAUTH_SCOPES]
+      : SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
+  }
   const scopes = provider.oauth?.scopes ?? [];
   return provider.id === "bigquery"
     ? (provider.oauth?.requiredScopes ?? scopes)
@@ -2287,7 +2344,7 @@ function resolvePersonalGrant(
 ) {
   const required = mergeWorkspaceOAuthValues(
     provider.id === "zoom" ? ["user:read:user"] : [],
-    flow.requestedScopes ?? defaultAuthorizationScopes(provider),
+    flow.requestedScopes ?? defaultAuthorizationScopes(provider, flow.appId),
   );
   const held = tokenScopes(tokens, []);
   const allowed = mergeWorkspaceOAuthValues(

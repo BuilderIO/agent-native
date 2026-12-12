@@ -37,6 +37,10 @@ vi.mock("../workspace-connections/store.js", async (original) => ({
   upsertWorkspaceConnectionGrant: mocks.upsertWorkspaceConnectionGrant,
 }));
 
+import {
+  defineAppConfig,
+  resetAppConfigForTests,
+} from "../app-config/index.js";
 import { getWorkspaceConnectionProvider } from "../connections/catalog.js";
 import { encryptSecretValue } from "../secrets/crypto.js";
 import { encodeOAuthState } from "./google-oauth.js";
@@ -88,6 +92,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  resetAppConfigForTests();
 });
 
 function callbackEvent(
@@ -164,6 +169,93 @@ describe("workspace OAuth consent", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    {
+      appId: "dispatch",
+      dispatchScopes: ["chat:write", "files:write", "im:write", "users:read"],
+    },
+    { appId, dispatchScopes: [] },
+  ])(
+    "requests Slack personal scopes for $appId",
+    async ({ appId, dispatchScopes }) => {
+      defineAppConfig({ app: { workspaceId: appId } });
+      mocks.resolveSecret.mockResolvedValue("synthetic-client-config");
+      const event = mockEvent(
+        new Request(
+          `https://example.test${workspaceProviderOAuthPath("slack", "start")}?appId=${appId}&scope=user`,
+        ),
+      );
+
+      const result = await handleWorkspaceProviderOAuthStart(event, "slack");
+
+      expect(result).toBeInstanceOf(Response);
+      const location = (result as Response).headers.get("location");
+      if (!location) throw new Error("Expected an OAuth authorization URL");
+      const authorizationUrl = new URL(location);
+      const requestedScopes =
+        authorizationUrl.searchParams.get("user_scope")?.split(",") ?? [];
+      expect([...requestedScopes].sort()).toEqual(
+        [...slackScopes, ...dispatchScopes].sort(),
+      );
+      expect(authorizationUrl.searchParams.has("scope")).toBe(false);
+    },
+  );
+
+  it("rejects Dispatch Slack scopes requested by another app", async () => {
+    defineAppConfig({ app: { workspaceId: appId } });
+    const url = new URL(
+      `https://example.test${workspaceProviderOAuthPath("slack", "start")}`,
+    );
+    url.searchParams.set("appId", "dispatch");
+    url.searchParams.set("scope", "user");
+    url.searchParams.set(
+      "requestedScopes",
+      [...slackScopes, "chat:write", "users:read"].join(" "),
+    );
+    const event = mockEvent(new Request(url));
+
+    const result = await handleWorkspaceProviderOAuthStart(event, "slack");
+
+    expect(result).toMatchObject({
+      error: "Requested OAuth scopes are invalid or unsupported.",
+    });
+    expect(mocks.resolveSecret).not.toHaveBeenCalled();
+  });
+
+  it("rejects saved Slack write scopes in another app's optional scopes", async () => {
+    defineAppConfig({ app: { workspaceId: appId } });
+    const event = callbackEvent("slack", {
+      optionalScopes: ["chat:write"],
+    });
+
+    const result = await handleWorkspaceProviderOAuthCallback(event, "slack");
+
+    expect(result).toMatchObject({
+      error: "OAuth flow cookie has invalid OAuth scopes.",
+    });
+    expect(mocks.resolveSecret).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects spoofed Dispatch scopes in the Slack authorization URL builder", () => {
+    defineAppConfig({ app: { workspaceId: appId } });
+    const slackProvider = getWorkspaceConnectionProvider("slack");
+    if (!slackProvider)
+      throw new Error("Workspace Slack OAuth catalog entry is missing.");
+
+    expect(() =>
+      buildWorkspaceProviderAuthorizationUrl({
+        provider: slackProvider,
+        appId: "dispatch",
+        clientId: "fixture",
+        redirectUri: "https://example.test/callback",
+        state: "fixture",
+        challenge: "fixture",
+        requestedScopes: [...slackScopes, "chat:write"],
+      }),
+    ).toThrow("Requested OAuth scopes are invalid or unsupported.");
+  });
 
   it("requests a Slack user grant and Zoom separates required and optional scopes", () => {
     const input = {
