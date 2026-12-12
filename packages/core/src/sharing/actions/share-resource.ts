@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { getAppConfig } from "../../app-config/index.js";
 import {
   CORE_RESOURCE_SHARED_EMAIL_ID,
@@ -21,9 +21,12 @@ import {
   isOrgPrincipal,
   normalizePrincipalId,
   principalIdMatches,
+  shareRowHasRole,
+  undoResourceGrant,
 } from "../grant.js";
 import { requireShareableResource } from "../registry.js";
 import type { ShareEmailExtras } from "../registry.js";
+import { planFollowerGrant, writeFollowerGrant } from "../share-followers.js";
 import {
   assertWidgetShareWriteGrant,
   widgetShareMessage,
@@ -145,7 +148,7 @@ async function isAgentRecipient(email: string): Promise<boolean> {
 
 export default defineAction({
   description:
-    "Grant a user, group, or org access to a shareable resource. Owner or admin role required.",
+    "Grant a user, group, or org access to a shareable resource. Owner or admin role required. Some types carry related resources with it, such as a Content page's sub-pages: each one the caller can manage gets the same role unless it already gives that principal a stronger role of its own, and `followersChanged` says how many changed.",
   toolCallable: false,
   schema: z.object({
     resourceType: z
@@ -199,6 +202,21 @@ export default defineAction({
   run: async (args, ctx) => {
     assertWidgetShareWriteGrant(ctx, "share-resource", args);
     const reg = requireShareableResource(args.resourceType);
+    const fromWidget = ctx?.caller === "mcp-widget-write";
+    const followers = await planFollowerGrant({
+      resourceType: args.resourceType,
+      resourceId: args.resourceId,
+      principalType: args.principalType,
+      principalId: args.principalId,
+      role: args.role,
+      check: !fromWidget,
+    });
+    if (followers.changes.length > 0 && fromWidget) {
+      fail("Sharing this would share its sub-pages too. Do it in the app.", {
+        errorCode: "followers_need_app",
+        statusCode: 403,
+      });
+    }
     const grant = await grantResourceAccess({
       resourceType: args.resourceType,
       resourceId: args.resourceId,
@@ -206,6 +224,49 @@ export default defineAction({
       principalId: args.principalId,
       role: args.role,
     });
+    const written: Array<Awaited<ReturnType<typeof writeFollowerGrant>>> = [];
+    try {
+      written.push(await writeFollowerGrant(followers));
+      if (!fromWidget) {
+        written.push(
+          await writeFollowerGrant(
+            await planFollowerGrant({
+              resourceType: args.resourceType,
+              resourceId: args.resourceId,
+              principalType: args.principalType,
+              principalId: args.principalId,
+              role: args.role,
+              previousRole: grant.previousRole,
+              resource: grant.resource,
+            }),
+          ),
+        );
+      }
+      if (
+        written.some((write) => write.changed.length > 0) &&
+        !(await shareRowHasRole(args.resourceType, grant.id, grant.role))
+      ) {
+        fail(
+          "Its sharing changed while this was being shared. Check who has access and try again.",
+          { errorCode: "share_changed", statusCode: 409 },
+        );
+      }
+    } catch (error) {
+      for (const undo of [
+        ...written.reverse().map((write) => write.undo),
+        () => undoResourceGrant(args.resourceType, args.resourceId, grant),
+      ]) {
+        try {
+          await undo();
+        } catch (undoError) {
+          console.error("[share-resource] undo failed", undoError);
+        }
+      }
+      throw error;
+    }
+    const followersChanged = new Set(written.flatMap((write) => write.changed))
+      .size;
+    const followerResult = followersChanged ? { followersChanged } : {};
     const actor = getRequestUserEmail()!;
     const { id, principalId, resource: accessResource } = grant;
     await announceResourceAccessChange(
@@ -217,6 +278,7 @@ export default defineAction({
       return {
         id,
         updated: grant.updated,
+        ...followerResult,
         ...(grant.updated
           ? {
               change: resourceSharingChange(
@@ -403,6 +465,7 @@ export default defineAction({
     return {
       id,
       updated: false,
+      ...followerResult,
       change: resourceSharingChange(
         reg,
         accessResource,

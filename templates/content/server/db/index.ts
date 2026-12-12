@@ -26,11 +26,13 @@ registerShareableResource({
     columns: ["trashedAt"],
     isAvailable: (document) => !document.trashedAt,
   },
-  // A page's sub-pages go public with it and leave public with it. Imported
-  // lazily, since that module reads the database through this one.
   publicFollowers: async (document, options) => {
     const { publicSubPageIds } = await import("../lib/public-sub-pages.js");
     return publicSubPageIds(document, options);
+  },
+  shareFollowers: async (document, options) => {
+    const { sharedSubPageIds } = await import("../lib/public-sub-pages.js");
+    return sharedSubPageIds(document, options);
   },
   // A space's members can read its pages, so a trashed one reads as trashed
   // to them. Imported lazily: the access helpers import this module.
@@ -54,6 +56,11 @@ registerShareableResource({
     const { assertAnalyticsTablesFitSharingChange } =
       await import("../lib/analytics-chart-sharing.js");
     await assertAnalyticsTablesFitSharingChange(args);
+  },
+  assertSharingChanges: async (args) => {
+    const { assertAnalyticsTablesFitSharingChanges } =
+      await import("../lib/analytics-chart-sharing.js");
+    await assertAnalyticsTablesFitSharingChanges(args);
   },
   agentReadable: {
     resourceKind: DOCUMENT_AGENT_RESOURCE_KIND,

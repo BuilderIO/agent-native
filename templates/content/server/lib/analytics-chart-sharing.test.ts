@@ -31,6 +31,7 @@ import {
   assertAnalyticsSourcesFitAudience,
   assertAnalyticsTablesFitAudience,
   assertAnalyticsTablesFitSharingChange,
+  assertAnalyticsTablesFitSharingChanges,
   collectionRowPagesAudience,
   sharesAudience,
 } from "./analytics-chart-sharing.js";
@@ -466,5 +467,115 @@ describe("collectionRowPagesAudience", () => {
       ],
     );
     await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("public");
+  });
+});
+
+describe("assertAnalyticsTablesFitSharingChanges", () => {
+  const grant = { kind: "grant" as const };
+  const pages = ["doc_1", "doc_2", "doc_3"].map((id) => ({
+    id,
+    orgId: "org_1",
+    visibility: "private",
+  }));
+
+  function answer(found: {
+    charted?: { id: string; content: string }[];
+    sourced?: { page_id: string; metadata_json: string }[];
+    shares?: {
+      resource_id: string;
+      principal_type: string;
+      principal_id: string;
+    }[];
+  }) {
+    mocks.execute.mockImplementation(async ({ sql }: { sql: string }) => ({
+      rows: sql.includes("FROM documents")
+        ? (found.charted ?? [])
+        : sql.includes("content_database_sources")
+          ? (found.sourced ?? [])
+          : sql.includes("FROM document_shares")
+            ? (found.shares ?? [])
+            : [],
+    }));
+  }
+
+  it("reads only which pages hold charts or Analytics rows when none do", async () => {
+    answer({});
+
+    await expect(
+      assertAnalyticsTablesFitSharingChanges({
+        resources: pages,
+        change: grant,
+      }),
+    ).resolves.toBeUndefined();
+    expect(mocks.execute).toHaveBeenCalledTimes(2);
+  });
+
+  it("refuses when a table on one of them would reach past its dashboard", async () => {
+    answer({
+      charted: [
+        { id: "doc_2", content: body(chart("table", "org", "Customers")) },
+      ],
+      shares: [
+        {
+          resource_id: "doc_2",
+          principal_type: "user",
+          principal_id: "outsider@example.test",
+        },
+      ],
+    });
+
+    await expect(
+      assertAnalyticsTablesFitSharingChanges({
+        resources: pages,
+        change: grant,
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "analytics_table_wider_than_dashboard",
+      message: expect.stringContaining("the Customers dashboard"),
+    });
+  });
+
+  it("refuses for a row whose collection keeps rows from a narrower dashboard", async () => {
+    answer({
+      sourced: [
+        {
+          page_id: "doc_3",
+          metadata_json: JSON.stringify({
+            dashboard: { title: "Accounts" },
+            dashboardAudience: "private",
+          }),
+        },
+      ],
+    });
+
+    await expect(
+      assertAnalyticsTablesFitSharingChanges({
+        resources: pages,
+        change: grant,
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "analytics_source_wider_than_dashboard",
+    });
+  });
+
+  it("lets pages shared with colleagues keep tables from org dashboards", async () => {
+    answer({
+      charted: pages.map((page) => ({
+        id: page.id,
+        content: body(chart("table", "org")),
+      })),
+      shares: pages.map((page) => ({
+        resource_id: page.id,
+        principal_type: "user",
+        principal_id: "colleague@example.test",
+      })),
+    });
+
+    await expect(
+      assertAnalyticsTablesFitSharingChanges({
+        resources: pages,
+        change: grant,
+      }),
+    ).resolves.toBeUndefined();
   });
 });

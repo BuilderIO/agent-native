@@ -42,6 +42,11 @@ import {
   type ShareableResourceRegistration,
 } from "./registry.js";
 import type { ShareRole } from "./schema.js";
+import {
+  announceFollowerChange,
+  planFollowerGrant,
+  writeFollowerGrant,
+} from "./share-followers.js";
 
 export const ACCESS_REQUEST_NOTE_MAX_LENGTH = 500;
 
@@ -658,8 +663,10 @@ async function sendAccessGrantedEmail(
 /**
  * Gives the requester `role`, through the same grant and sharing rules as
  * Share, and closes the request in the same transaction. A stronger role the
- * requester already holds is kept. The access stands even when the email
- * telling them fails; `email` says so.
+ * requester already holds is kept. The resource's share followers, such as a
+ * page's sub-pages, get the role in that transaction too, keeping stronger
+ * ones as well. The access stands even when the email telling them fails;
+ * `email` says so.
  */
 export async function approveAccessRequest(input: {
   requestId: string;
@@ -681,6 +688,15 @@ export async function approveAccessRequest(input: {
   }
   const approver = viewerEmail()!;
   const exec = getDbExec();
+  const followerPlan = await planFollowerGrant({
+    resourceType: request.resourceType,
+    resourceId: request.resourceId,
+    principalType: "user",
+    principalId: request.requesterEmail,
+    role: input.role,
+    keepStrongerRole: true,
+  });
+  let followers: string[] = [];
   const grant = await exec.transaction!((tx) =>
     withDbExec(tx, async () => {
       const granted = await grantResourceAccess({
@@ -691,6 +707,7 @@ export async function approveAccessRequest(input: {
         role: input.role,
         keepStrongerRole: true,
       });
+      followers = (await writeFollowerGrant(followerPlan)).changed;
       const decided = await decideAccessRequest(
         {
           id: request.id,
@@ -711,6 +728,7 @@ export async function approveAccessRequest(input: {
     request.resourceId,
     grant.extensionTargetsBefore,
   );
+  announceFollowerChange(request.resourceType, followers);
   const email = await sendAccessGrantedEmail(
     reg,
     resource,

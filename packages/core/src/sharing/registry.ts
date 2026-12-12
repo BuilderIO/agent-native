@@ -14,6 +14,12 @@ export interface ShareEmailExtras {
 /** The most resources one change may carry along through `publicFollowers`. */
 export const MAX_PUBLIC_FOLLOWERS = 500;
 
+/**
+ * The most resources one share may carry along through `shareFollowers`.
+ * Removing a share has no limit, so nobody is left unable to take someone out.
+ */
+export const MAX_SHARE_FOLLOWERS = 5000;
+
 export interface ShareableResourceRegistration {
   type: string;
   resourceTable: any;
@@ -79,25 +85,61 @@ export interface ShareableResourceRegistration {
           principalId: string;
         };
   }) => void | Promise<void>;
+  /**
+   * `assertSharingChange` for a grant carried to many resources at once, the
+   * `shareFollowers` of a shared resource, so a registration can check them
+   * in a few queries rather than a few each. It must refuse whatever
+   * `assertSharingChange` would refuse for any one of them. Without it, each
+   * is checked on its own.
+   */
+  assertSharingChanges?: (args: {
+    resources: AccessProjectedResource[];
+    change: { kind: "grant"; principalType: string; principalId: string };
+  }) => void | Promise<void>;
   allowPublic?: boolean;
   /**
-   * Resources that go public with this one and leave public with it, such as
-   * a page's sub-pages. When `set-resource-visibility` makes this resource
-   * public, each of these becomes public too; when it takes this resource out
-   * of public, each of these still public follows it to the new visibility.
-   * They change in the same all-or-nothing call, with the same checks, and
-   * ones the caller can't manage are left as they are. The share listing
-   * counts the public ones for the resource's managers.
+   * Resources whose visibility follows this one's, such as a page's
+   * sub-pages. When `set-resource-visibility` opens this resource wider (to
+   * the organization or the public), each of these that is narrower follows
+   * it; when it narrows this resource, each of these still at its old
+   * visibility follows it to the new one. They change in the same
+   * all-or-nothing call, with the same checks, and ones the caller can't
+   * manage are left as they are. The share listing counts the public ones for
+   * the resource's managers.
    *
-   * Return only the followers whose visibility is public when `isPublic` is
-   * true, and only the others when it is false, so a resource with many
-   * followers that are already where they belong can still change. Stop one
-   * past `MAX_PUBLIC_FOLLOWERS`: a change that would carry more is refused,
-   * and the listing reports "more than" that many.
+   * Return only the followers with one of `visibilities` (when it is left
+   * out, the public ones when `isPublic` is true and the others when it is
+   * false), so a resource with many followers that are already where they
+   * belong can still change. `narrowing` says the change takes access away,
+   * so a follower a wider change would skip, such as one in the trash, is
+   * included. Stop one past `MAX_PUBLIC_FOLLOWERS`: a change that would carry
+   * more is refused, and the listing reports "more than" that many.
    */
   publicFollowers?: (
     resource: AccessProjectedResource,
-    options: { isPublic: boolean },
+    options: {
+      isPublic: boolean;
+      visibilities?: Array<"private" | "org" | "public">;
+      narrowing?: boolean;
+    },
+  ) => Promise<string[]>;
+  /**
+   * Resources that take a person's, group's or organization's share along
+   * with this one, such as a page's sub-pages. `share-resource` gives each
+   * one the caller can manage the same principal and role, and
+   * `unshare-resource` takes that principal off them (see
+   * `share-followers.ts` for which ones). Without it, a share reaches only
+   * the one resource.
+   *
+   * Return every follower, whatever it is shared with. `removing` says the
+   * share is being taken away, so a follower a new share would skip, such as
+   * one in the trash, is included. Stop one past `MAX_SHARE_FOLLOWERS` when
+   * adding, since a share that would carry more is refused; return all of
+   * them when removing.
+   */
+  shareFollowers?: (
+    resource: AccessProjectedResource,
+    options: { removing: boolean },
   ) => Promise<string[]>;
   /**
    * Ask before a private resource opens to the whole organization. For types

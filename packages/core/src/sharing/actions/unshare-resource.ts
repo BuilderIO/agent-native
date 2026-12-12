@@ -1,10 +1,13 @@
-import { and, eq, sql, type SQL } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { defineAction, isOutsideAgentCall } from "../../action.js";
 import { invalidateCollabAccessCache } from "../../server/poll.js";
 import { assertAccess } from "../access.js";
+import { normalizePrincipalId, principalIdMatches } from "../grant.js";
 import { requireShareableResource } from "../registry.js";
+import { ROLE_RANK, type ShareRole } from "../schema.js";
+import { removeShareFromFollowers, sharedRole } from "../share-followers.js";
 import { assertWidgetShareWriteGrant } from "../widget-grant.js";
 import { resourceSharingChange } from "./change-result.js";
 import {
@@ -12,28 +15,9 @@ import {
   notifyExtensionShareChanged,
 } from "./extension-change.js";
 
-function normalizePrincipalId(
-  principalType: "user" | "group" | "org",
-  principalId: string,
-): string {
-  return principalType === "user"
-    ? principalId.trim().toLowerCase()
-    : principalId;
-}
-
-function principalIdMatches(
-  sharesTable: any,
-  principalType: "user" | "group" | "org",
-  principalId: string,
-): SQL {
-  return principalType === "user"
-    ? sql`lower(${sharesTable.principalId}) = ${principalId}`
-    : eq(sharesTable.principalId, principalId);
-}
-
 export default defineAction({
   description:
-    "Revoke a previously granted share. Owner or admin role required.",
+    "Revoke a previously granted share. Owner or admin role required. Some types carry related resources with it, such as a Content page's sub-pages: the principal also comes off each one the caller can manage, unless it gives them a stronger role of its own, and `followersChanged` says how many changed.",
   toolCallable: false,
   schema: z.object({
     resourceType: z.string(),
@@ -66,7 +50,18 @@ export default defineAction({
       args.principalType,
       args.principalId,
     );
-    const [deleted] = await db
+    const previousRole = await sharedRole({ ...args, principalId });
+    const fromFollowers = {
+      resourceType: args.resourceType,
+      resource: access.resource,
+      principalType: args.principalType,
+      principalId,
+      previousRole,
+    };
+    const followersChanged = new Set(
+      await removeShareFromFollowers(fromFollowers),
+    );
+    const deletedRows: Array<{ id: string; role: ShareRole }> = await db
       .delete(reg.sharesTable)
       .where(
         and(
@@ -75,8 +70,22 @@ export default defineAction({
           principalIdMatches(reg.sharesTable, args.principalType, principalId),
         ),
       )
-      .returning({ id: reg.sharesTable.id });
+      .returning({ id: reg.sharesTable.id, role: reg.sharesTable.role });
+    const deleted = deletedRows.length > 0;
     invalidateCollabAccessCache(args.resourceType, args.resourceId);
+    const removedRole = deletedRows.reduce<ShareRole | null>(
+      (strongest, row) =>
+        !strongest || ROLE_RANK[row.role] > ROLE_RANK[strongest]
+          ? row.role
+          : strongest,
+      previousRole,
+    );
+    for (const id of await removeShareFromFollowers({
+      ...fromFollowers,
+      previousRole: removedRole,
+    })) {
+      followersChanged.add(id);
+    }
     await notifyExtensionShareChanged(
       args.resourceType,
       args.resourceId,
@@ -84,6 +93,9 @@ export default defineAction({
     );
     return {
       ok: true,
+      ...(followersChanged.size
+        ? { followersChanged: followersChanged.size }
+        : {}),
       ...(deleted
         ? {
             change: resourceSharingChange(

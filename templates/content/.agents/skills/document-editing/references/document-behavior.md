@@ -156,22 +156,33 @@ using the framework-wide `share-resource` / `unshare-resource` /
 `list-resource-shares` / `set-resource-visibility` actions (`resourceType`
 `document`). See the `sharing` skill for the general access model.
 
-A page's sub-pages go public with it and leave public with it, as in Notion.
-When `set-resource-visibility` makes a page public, every sub-page under it
-(at any depth, with the same owner, not in the trash) becomes public too, in
-the same all-or-nothing change; when it makes the page private or org-visible
-again, the sub-pages still public follow it, including ones in the trash, so a
-restore can't bring back a public page under a private one. `followersChanged`
-in the result says how many sub-pages changed, and `list-resource-shares` returns
-`publicFollowers` to the page's owner and admins (with `publicFollowersMore`
-when there are more than 500). Tell the user how many sub-pages a public
-change carries. A change that would carry more than 500 is refused with
-`too_many_followers`: change a few sections on their own first, then the
-page. Every other change (private to org and back) touches only the requested
-page, so set those page by page. Sub-pages created later copy their parent's
-visibility when they're made. This is
-distinct from `set-document-discoverability`, whose `includeChildren` option
-controls search/sidebar listing (not link or organization access).
+A page's sub-pages follow its sharing, as in Notion: every page under it, at
+any depth, with the same owner. Sub-pages the caller can't manage keep their
+own sharing, and a change that's refused puts back what it wrote.
+
+- **Visibility.** When `set-resource-visibility` opens a page wider (private
+  to org, or either to public), every sub-page less open than that, and not in
+  the trash, opens with it. When it narrows the page again, the sub-pages still
+  at the page's old visibility follow, including ones in the trash, so a
+  restore can't bring back a page more open than the one above it. A change
+  that would carry more than 500 is refused with `too_many_followers`: change
+  a few sections on their own first, then the page. `list-resource-shares`
+  returns `publicFollowers` to the page's owner and admins (with
+  `publicFollowersMore` when there are more than 500).
+- **People and the organization.** `share-resource` on a page gives
+  each sub-page the same role, unless the sub-page already gives that
+  principal a stronger one; changing the role moves the sub-pages that had the
+  page's old role or a weaker one. Approving an access request on a page
+  gives its sub-pages the role too. `unshare-resource` takes the principal off
+  the sub-pages, trashed ones included, keeping a stronger role set on a
+  sub-page itself. A share that would carry more than 5000 sub-pages is refused
+  with `too_many_followers`; removing one has no limit.
+
+`followersChanged` in the result says how many sub-pages changed: tell the
+user. Sub-pages created later copy their parent's visibility and shares when
+they're made. Sharing is distinct from `set-document-discoverability`, whose
+`includeChildren` option controls search/sidebar listing (not link or
+organization access).
 
 Public pages (`/p/<id>`) carry `noindex`, so search engines don't list them;
 link previews in Slack and elsewhere still work.

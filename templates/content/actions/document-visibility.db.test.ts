@@ -132,13 +132,26 @@ describe("a page's sub-pages and public visibility", () => {
     ]);
   });
 
-  it("stay as they are when the page only opens to the organization", async () => {
+  it("open to the organization with the page, and close with it", async () => {
     const parent = await page();
     const child = await page({ parentId: parent });
+    const keptPublic = await page({ parentId: parent, visibility: "public" });
 
-    await setVisibility(parent, "org");
+    const opened = await setVisibility(parent, "org");
 
-    expect(await visibilitiesOf(parent, child)).toEqual(["org", "private"]);
+    expect(await visibilitiesOf(parent, child, keptPublic)).toEqual([
+      "org",
+      "org",
+      "public",
+    ]);
+    expect(opened.followersChanged).toBe(1);
+
+    await setVisibility(parent, "private");
+    expect(await visibilitiesOf(parent, child, keptPublic)).toEqual([
+      "private",
+      "private",
+      "public",
+    ]);
   });
 
   it("don't include another owner's page or the pages under it", async () => {

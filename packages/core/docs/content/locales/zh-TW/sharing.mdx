@@ -125,7 +125,9 @@ description: "框架內建了熟悉且一致的共享方式。使用者建立的
 
 可見性變更會立即儲存。內容容易被忽略的資源類型可以先要求確認：聊天在註冊時設定了 `confirmOrgVisibility: true`，因此將聊天從 `Private` 改為 `Organization` 時，確認之前不會有任何變更。取消或按 Escape 會保留目前的存取權。如果儲存失敗，對話方塊會顯示錯誤，使用者可以重試。確認只存在於共用 UI 中，因此代理和其他呼叫端仍然透過 `set-resource-visibility` 直接變更可見性，資源的共用政策仍然決定允許什麼。
 
-資源類型也可以在公開或取消公開時帶上相關資源。Content 註冊了 `publicFollowers`，它會傳回頁面的子頁面：將頁面設為公開時，子頁面也會公開；將頁面改回私人或僅限組織時，仍為公開的子頁面也會隨之改回。呼叫者無法管理的相關資源會保留各自的設定，整個變更要麼一起儲存，要麼一起失敗，`set-resource-visibility` 會在 `followersChanged` 中傳回隨之變更的數量。當應用程式將 `publicFollowersLabel` 傳給 `ShareButton` 時，共用對話框會顯示隨該資源一起公開的數量。會帶上超過 `MAX_PUBLIC_FOLLOWERS`（500）個資源的變更會被拒絕。
+資源類型也可以讓相關資源隨其可見度一起變更。Content 註冊了 `publicFollowers`，它會傳回頁面的子頁面：將頁面開放給組織或設為公開時，開放程度較低的子頁面也會隨之開放；再次收窄時，仍處於其原可見度的子頁面也會隨之改回。呼叫者無法管理的相關資源會保留各自的設定，整個變更要麼一起儲存，要麼一起失敗，`set-resource-visibility` 會在 `followersChanged` 中傳回隨之變更的數量。當應用程式將 `publicFollowersLabel` 傳給 `ShareButton` 時，共用對話框會顯示隨該資源一起公開的數量。會帶上超過 `MAX_PUBLIC_FOLLOWERS`（500）個資源的變更會被拒絕。
+
+與使用者、群組和組織的共用也可以同樣跟隨。Content 註冊了 `shareFollowers`，它會傳回相同的子頁面：`share-resource` 會給每個子頁面該角色，除非它已給該主體更強的角色；變更角色時，擁有資源原角色或更弱角色的子頁面也會隨之變更；核准存取要求時，子頁面同樣會獲得該角色；`unshare-resource` 會從角色不強於資源角色的子頁面上移除該主體。兩個動作都會傳回 `followersChanged`。會帶上超過 `MAX_SHARE_FOLLOWERS`（5000）個資源的共用會被拒絕；移除則沒有上限。綁定到單一資源的小工具票證無法把共用或更開放的可見度帶到其相關資源上（`followers_need_app`）。
 
 共用按鈕是一次匯入：
 
