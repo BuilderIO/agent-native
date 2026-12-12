@@ -327,7 +327,7 @@ export const parityMatrix: ParityRow[] = [
       "update-document",
     ],
     exception:
-      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the flag-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open, the block menu's Move to, which adds a block to the end of another page before the editor removes it, and Copy link's reads of the IDs a page's blocks hold and of where a linked block is now are browser-only editor support actions hidden from agent tools with agentTool: false.",
+      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the Lab-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open, the block menu's Move to, which adds a block to the end of another page before the editor removes it, and Copy link's reads of the IDs a page's blocks hold and of where a linked block is now are browser-only editor support actions hidden from agent tools with agentTool: false.",
     reliabilityRisk: "none",
     spinePriority: "P0",
     testCoverage: "covered",
@@ -1531,6 +1531,7 @@ export const parityMatrix: ParityRow[] = [
     uiEntrypoints: [
       "app/components/editor/DocumentDatabase.tsx",
       "app/components/editor/DocumentProperties.tsx",
+      "app/components/editor/database/AnalyticsSourcePanels.tsx",
       "app/components/editor/database/DatabaseView.tsx",
       "app/components/editor/database/GitHubLinkDialog.tsx",
       "app/components/editor/database/GitHubSourcePanel.tsx",
@@ -1569,6 +1570,7 @@ export const parityMatrix: ParityRow[] = [
     testCoverage: "covered",
     followUpPR: null,
     coverageRefs: [
+      "actions/_analytics-panel-source-adapter.test.ts",
       "actions/bind-content-database-source-field.db.test.ts",
       "actions/content-database-source-actions.test.ts",
       "actions/github-pull-requests-source.db.test.ts",

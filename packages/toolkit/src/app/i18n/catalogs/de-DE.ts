@@ -4138,6 +4138,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Die letzten {{shown}} von {{total}} Punkten werden angezeigt",
   "sqlDashboard.chartPointLimitNewest":
     "Die neuesten {{shown}} von {{total}} Punkten werden angezeigt",
+  "sqlDashboard.waterfallTotal": "Gesamt",
+  "sqlDashboard.waterfallSubtotal": "Zwischensumme",
+  "sqlDashboard.waterfallIncrease": "Anstieg",
+  "sqlDashboard.waterfallDecrease": "Rückgang",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Nicht gezeichnete Zeilen (x oder y nicht numerisch): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Nicht gezeichnete Zeilen (Wert fehlt, ist null oder negativ): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Nicht gezeichnete Zeilen (Verbindung zum selben Knoten): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Nicht gezeichnete Zeilen (würden eine Schleife bilden): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Nicht gezeichnete Zeilen (Wert nicht numerisch): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Nicht gezeichnete Zeilen (keine Quell- und Zielspalten): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Beschreibung einklappen",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Währung",

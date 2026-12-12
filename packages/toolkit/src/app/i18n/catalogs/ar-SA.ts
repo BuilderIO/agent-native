@@ -4121,6 +4121,22 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitLast": "عرض آخر {{shown}} من أصل {{total}} نقطة",
   "sqlDashboard.chartPointLimitNewest":
     "عرض أحدث {{shown}} من أصل {{total}} نقطة",
+  "sqlDashboard.waterfallTotal": "الإجمالي",
+  "sqlDashboard.waterfallSubtotal": "الإجمالي الفرعي",
+  "sqlDashboard.waterfallIncrease": "زيادة",
+  "sqlDashboard.waterfallDecrease": "انخفاض",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "صفوف لم تُرسم (قيمة x أو y غير رقمية): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "صفوف لم تُرسم (قيمة مفقودة أو صفر أو سالبة): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "صفوف لم تُرسم (رابط إلى العقدة نفسها): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "صفوف لم تُرسم (ستُغلق حلقة): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "صفوف لم تُرسم (قيمة غير رقمية): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "صفوف لم تُرسم (لا توجد أعمدة للمصدر والهدف): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "طي الوصف",
   "sqlDashboard.columnFormat": "التنسيق",
   "sqlDashboard.columnFormatCurrency": "عملة",

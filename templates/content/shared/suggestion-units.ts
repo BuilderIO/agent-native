@@ -91,6 +91,21 @@ function codeBlockBodies(source: string) {
   return bodies;
 }
 
+let bodiesOf: {
+  source: string;
+  bodies: Array<{ from: number; to: number }>;
+} | null = null;
+
+/**
+ * Whether `from` to `to` in Markdown `source` falls inside one fenced code
+ * block's body, where characters such as `*` and `[` are code, not formatting.
+ */
+export function inOneCodeBlock(source: string, from: number, to: number) {
+  if (bodiesOf?.source !== source)
+    bodiesOf = { source, bodies: codeBlockBodies(source) };
+  return bodiesOf.bodies.some((body) => body.from <= from && to <= body.to);
+}
+
 /**
  * What the rules say about each gap between neighboring pieces. Pieces of an
  * agent's separate edits never join, since the agent split them on purpose:
@@ -111,15 +126,6 @@ export function unitGaps(
   let changeFrom = 0;
   let firstGapOfUnit = 0;
   let crossed = false;
-  let bodiesSource: string | null = null;
-  let bodies: Array<{ from: number; to: number }> = [];
-  const inOneCodeBlock = (source: string, from: number, to: number) => {
-    if (source !== bodiesSource) {
-      bodiesSource = source;
-      bodies = codeBlockBodies(source);
-    }
-    return bodies.some((body) => body.from <= from && to <= body.to);
-  };
   const closeUnit = () => {
     if (crossed) {
       for (const gap of gaps.slice(firstGapOfUnit)) gap.settled = true;

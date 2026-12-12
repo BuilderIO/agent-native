@@ -11,6 +11,12 @@ const IntegrationsPage = lazy(() =>
   })),
 );
 
+const AppIntegrationPage = lazy(() =>
+  import("../../../integrations/index.js").then((module) => ({
+    default: module.AppIntegrationPage,
+  })),
+);
+
 const BuilderIntegrationPage = lazy(() =>
   import("../../../integrations/index.js").then((module) => ({
     default: module.BuilderIntegrationPage,
@@ -31,6 +37,9 @@ export default function IntegrationsSettingsPage({
   bridge,
 }: SettingsPageProps) {
   const t = useT();
+  const appIntegration = sub
+    ? bridge.appIntegrations.find((integration) => integration.id === sub)
+    : undefined;
   const appName =
     resolveSettingsAppIdentity({ appId: context.appId }).name ??
     t("agentChat.settingsShell.appFallbackName");
@@ -38,6 +47,8 @@ export default function IntegrationsSettingsPage({
     <Suspense fallback={<SettingsSkeleton lines={4} />}>
       {sub === "builder" ? (
         <BuilderIntegrationPage context={context} />
+      ) : appIntegration ? (
+        <AppIntegrationPage integration={appIntegration} />
       ) : sub ? (
         <IntegrationDetailPage
           id={sub}
@@ -46,7 +57,10 @@ export default function IntegrationsSettingsPage({
           extensionContent={bridge.integrationDetailContent(sub)}
         />
       ) : (
-        <IntegrationsPage appName={appName} />
+        <IntegrationsPage
+          appName={appName}
+          appIntegrations={bridge.appIntegrations}
+        />
       )}
     </Suspense>
   );

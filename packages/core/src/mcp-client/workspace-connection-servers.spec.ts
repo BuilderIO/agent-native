@@ -1,9 +1,18 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import {
   defineAppConfig,
   resetAppConfigForTests,
 } from "../app-config/index.js";
+import type { ProviderApiId } from "../provider-api/index.js";
 import { getRequestUserEmail } from "../server/request-context.js";
 import type { McpServerConfig } from "./config.js";
 import { mergedConfigKey } from "./remote-store.js";
@@ -11,14 +20,21 @@ import { mergedConfigKey } from "./remote-store.js";
 const resolveWorkspaceConnectionsForApp = vi.hoisted(() => vi.fn());
 const resolveOAuthAccessToken = vi.hoisted(() => vi.fn());
 const createProviderApiRuntime = vi.hoisted(() => vi.fn());
+const resolveProviderApiBearerToken = vi.hoisted(() => vi.fn());
+const hasAppSecret = vi.hoisted(() => vi.fn());
 
 vi.mock("../workspace-connections/store.js", () => ({
   resolveWorkspaceConnectionsForApp,
 }));
-vi.mock("../provider-api/index.js", () => ({ createProviderApiRuntime }));
+vi.mock("../secrets/storage.js", () => ({ hasAppSecret }));
+vi.mock("../provider-api/index.js", () => ({
+  createProviderApiRuntime,
+  resolveProviderApiBearerToken,
+}));
 
 const {
   addWorkspaceConnectionMcpServers,
+  registerWorkspaceConnectionMcpProvider,
   resolveWorkspaceConnectionMcpBearer,
 } = await import("./workspace-connection-servers.js");
 
@@ -48,8 +64,10 @@ function hubspotConnection(
 
 beforeEach(() => {
   defineAppConfig({ app: { id: "crm", workspaceId: "crm" } });
-  resolveWorkspaceConnectionsForApp.mockReset();
+  resolveWorkspaceConnectionsForApp.mockReset().mockResolvedValue([]);
   resolveOAuthAccessToken.mockReset();
+  resolveProviderApiBearerToken.mockReset();
+  hasAppSecret.mockReset().mockResolvedValue(true);
   createProviderApiRuntime
     .mockReset()
     .mockReturnValue({ resolveOAuthAccessToken });
@@ -144,7 +162,11 @@ describe("addWorkspaceConnectionMcpServers", () => {
 
     await addWorkspaceConnectionMcpServers(servers, alice);
 
-    expect(resolveWorkspaceConnectionsForApp).not.toHaveBeenCalled();
+    // oracle-change: dbt is now a built-in provider and reads its own
+    // connections; only HubSpot's read is skipped for its fixed URL.
+    expect(resolveWorkspaceConnectionsForApp).not.toHaveBeenCalledWith(
+      expect.objectContaining({ provider: "hubspot" }),
+    );
     expect(Object.keys(servers)).toEqual(["user_abc_hubspot"]);
   });
 
@@ -180,6 +202,279 @@ describe("addWorkspaceConnectionMcpServers", () => {
     expect(
       server?.type === "http" ? server.configurationError?.message : undefined,
     ).toMatch(/could not be read/);
+  });
+});
+
+describe("built-in dbt provider", () => {
+  const dbtConnection = (id: string, semanticLayerBaseUrl: string) => ({
+    id,
+    provider: "dbt",
+    status: "connected",
+    ownerEmail: "admin@example.com",
+    config: { semanticLayerBaseUrl, semanticLayerEnvironmentId: "166567" },
+    credentialRefs: [{ key: "DBT_SEMANTIC_LAYER_TOKEN" }],
+    explicitGrant: null,
+  });
+
+  it("reports two dbt connections as ambiguous even when the first names no endpoint", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) =>
+        provider === "dbt"
+          ? [
+              dbtConnection("dbt-a", "https://example.com/api/graphql"),
+              dbtConnection(
+                "dbt-b",
+                "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
+              ),
+            ]
+          : [],
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = Object.values(servers).at(0);
+    expect(Object.keys(servers)).toHaveLength(1);
+    expect(
+      server?.type === "http" ? server.configurationError?.message : undefined,
+    ).toMatch(/2 dbt connections/);
+  });
+
+  it("adds the account's dbt MCP from the organization's dbt connection", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) =>
+        provider === "dbt"
+          ? [
+              {
+                id: "dbt-org",
+                provider: "dbt",
+                status: "connected",
+                ownerEmail: "admin@example.com",
+                config: {
+                  semanticLayerBaseUrl:
+                    "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
+                  semanticLayerEnvironmentId: "166567",
+                },
+                credentialRefs: [{ key: "DBT_SEMANTIC_LAYER_TOKEN" }],
+                explicitGrant: null,
+              },
+            ]
+          : [],
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = Object.values(servers).at(0);
+    expect(server).toMatchObject({
+      type: "http",
+      url: "https://ab123.us1.dbt.com/api/ai/v1/mcp/",
+      headers: { "x-dbt-prod-environment-id": "166567" },
+      workspaceConnection: {
+        provider: "dbt",
+        connectionId: "dbt-org",
+        token: "bearer",
+        endpoint: "https://ab123.us1.dbt.com/api/ai/v1/mcp/",
+      },
+    });
+    expect(server).not.toHaveProperty("headers.Authorization");
+  });
+});
+
+describe("a registered provider", () => {
+  const ENDPOINT = "https://mcp.example.test/account-1/";
+  const credentialProblem = vi.fn();
+  const exampleConnection = (
+    id: string,
+    endpoint: string | null = ENDPOINT,
+  ) => ({
+    id,
+    provider: "example",
+    status: "connected",
+    ownerEmail: "admin@example.com",
+    config: endpoint ? { endpoint } : {},
+  });
+  const exampleKey = (url: string) =>
+    mergedConfigKey(
+      "user",
+      { id: "x", name: "example", url, createdAt: 0 },
+      alice.userEmail,
+    );
+
+  beforeAll(() => {
+    registerWorkspaceConnectionMcpProvider({
+      provider: "example" as ProviderApiId,
+      token: "bearer",
+      qualifies: (connection) => typeof connection.config.endpoint === "string",
+      url: (connection) =>
+        typeof connection.config.endpoint === "string"
+          ? connection.config.endpoint
+          : null,
+      headers: () => ({ "x-example-mode": "read-only" }),
+      credentialProblem,
+      description: "example through the organization's connection",
+      connectionNoun: "example",
+    });
+  });
+  beforeEach(() => {
+    credentialProblem.mockReset().mockResolvedValue(null);
+  });
+  const onlyExample = (connections: unknown[]) =>
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) =>
+        provider === "example" ? connections : [],
+    );
+
+  it("adds the connection's endpoint with its headers and no stored token", async () => {
+    onlyExample([exampleConnection("example-org")]);
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = servers[exampleKey(ENDPOINT)];
+    expect(server).toMatchObject({
+      type: "http",
+      url: ENDPOINT,
+      headers: { "x-example-mode": "read-only" },
+      workspaceConnection: {
+        provider: "example",
+        connectionId: "example-org",
+        token: "bearer",
+        endpoint: ENDPOINT,
+      },
+    });
+    expect(JSON.stringify(server)).not.toMatch(/authorization/i);
+    expect(credentialProblem).toHaveBeenCalledWith({
+      connection: expect.objectContaining({ id: "example-org" }),
+      orgId: "org-1",
+    });
+  });
+
+  it("reports a credential problem on the server instead of adding a broken one", async () => {
+    onlyExample([exampleConnection("example-org")]);
+    credentialProblem.mockResolvedValueOnce("The token is no longer saved.");
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = servers[exampleKey(ENDPOINT)];
+    expect(server).not.toHaveProperty("workspaceConnection");
+    expect(
+      server.type === "http" ? server.configurationError?.message : undefined,
+    ).toBe("The token is no longer saved.");
+
+    credentialProblem.mockRejectedValueOnce(new Error("secrets down"));
+    const unchecked: Record<string, McpServerConfig> = {};
+    await addWorkspaceConnectionMcpServers(unchecked, alice);
+    const uncheckedServer = unchecked[exampleKey(ENDPOINT)];
+    expect(
+      uncheckedServer.type === "http"
+        ? uncheckedServer.configurationError?.message
+        : undefined,
+    ).toBe("The example connection's token could not be checked.");
+  });
+
+  it("reports an unreadable connection whose endpoint is unknown instead of leaving it out", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) => {
+        if (provider === "example") throw new Error("db down");
+        return [];
+      },
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    const server = Object.values(servers).at(0);
+    expect(Object.keys(servers)).toHaveLength(1);
+    expect(server).not.toHaveProperty("workspaceConnection");
+    expect(
+      server?.type === "http" ? server.configurationError?.message : undefined,
+    ).toBe("The example workspace connection could not be read.");
+  });
+
+  it("reports every provider whose connections could not be read, not just the first", async () => {
+    resolveWorkspaceConnectionsForApp.mockImplementation(
+      async ({ provider }: { provider: string }) => {
+        if (provider === "example" || provider === "dbt") {
+          throw new Error("db down");
+        }
+        return [];
+      },
+    );
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    expect(
+      Object.values(servers)
+        .map((server) =>
+          server.type === "http" ? server.configurationError?.message : "",
+        )
+        .sort(),
+    ).toEqual([
+      "The dbt workspace connection could not be read.",
+      "The example workspace connection could not be read.",
+    ]);
+  });
+
+  it("adds nothing for a connection that does not qualify", async () => {
+    onlyExample([exampleConnection("example-org", null)]);
+    const servers: Record<string, McpServerConfig> = {};
+
+    await addWorkspaceConnectionMcpServers(servers, alice);
+
+    expect(servers).toEqual({});
+  });
+
+  it("withholds the bearer once the connection points elsewhere or is not connected", async () => {
+    resolveProviderApiBearerToken.mockResolvedValue("service-token");
+    const auth = {
+      provider: "example" as ProviderApiId,
+      connectionId: "example-org",
+      ownerEmail: "alice@example.com",
+      orgId: "org-1",
+      appId: "analytics",
+      token: "bearer" as const,
+      endpoint: ENDPOINT,
+    };
+    onlyExample([exampleConnection("example-org")]);
+    await expect(resolveWorkspaceConnectionMcpBearer(auth)).resolves.toBe(
+      "service-token",
+    );
+    expect(resolveProviderApiBearerToken).toHaveBeenCalledWith(
+      expect.anything(),
+      { provider: "example", connectionId: "example-org" },
+    );
+    expect(resolveOAuthAccessToken).not.toHaveBeenCalled();
+
+    resolveProviderApiBearerToken.mockClear();
+    onlyExample([
+      exampleConnection("example-org", "https://mcp.example.test/account-2/"),
+    ]);
+    await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
+      "not connected to this MCP server",
+    );
+    expect(resolveProviderApiBearerToken).not.toHaveBeenCalled();
+
+    // A row parked while its token was being read: the token is not returned.
+    resolveWorkspaceConnectionsForApp
+      .mockResolvedValueOnce([exampleConnection("example-org")])
+      .mockResolvedValueOnce([
+        { ...exampleConnection("example-org"), status: "checking" },
+      ]);
+    await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
+      "not connected to this MCP server",
+    );
+    expect(resolveProviderApiBearerToken).toHaveBeenCalledTimes(1);
+    resolveProviderApiBearerToken.mockClear();
+
+    // A row parked while its token is replaced keeps its old endpoint.
+    onlyExample([{ ...exampleConnection("example-org"), status: "checking" }]);
+    await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
+      "not connected to this MCP server",
+    );
+    expect(resolveProviderApiBearerToken).not.toHaveBeenCalled();
   });
 });
 

@@ -1336,7 +1336,9 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   const socialPageUrl = opts.requestOrigin
     ? `${opts.requestOrigin}${appBasePath || "/"}`
     : undefined;
-  const t = (key: keyof typeof EN_AUTH_COPY) => EN_AUTH_COPY[key];
+  const t = (
+    key: Exclude<keyof typeof EN_AUTH_COPY, "builderSignupCombinedPrefix">,
+  ) => EN_AUTH_COPY[key];
   const hostedSignupLegalNotice: SignupLegalNoticeOptions | undefined =
     opts.signupLegalNotice === undefined &&
     isAgentNativeHostedHost(opts.requestHost)
