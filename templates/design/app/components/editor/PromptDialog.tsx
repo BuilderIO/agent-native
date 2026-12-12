@@ -149,6 +149,7 @@ interface PromptPopoverProps {
   submissionIdentity?: string;
   contextItems?: AgentChatContextItem[];
   contextMenuItems?: ComposerContextMenuItem[];
+  includeDefaultMentionSearch?: boolean;
   onRemoveContextItem?: (key: string) => void;
   onRetryContextItem?: (key: string) => void;
   onPasteContext?: (clipboard: DataTransfer) => boolean;
@@ -237,6 +238,7 @@ export default function PromptPopover({
   submissionIdentity,
   contextItems,
   contextMenuItems,
+  includeDefaultMentionSearch,
   onRemoveContextItem,
   onRetryContextItem,
   onPasteContext,
@@ -694,6 +696,9 @@ export default function PromptPopover({
       }
       initialTextOverridesSavedDraft={initialTextOverridesSavedDraft}
       contextMenuItems={contextMenuItems ?? []}
+      {...(includeDefaultMentionSearch === undefined
+        ? {}
+        : { includeDefaultMentionSearch })}
       // Inside the composer so an attached setup card above meets the box directly.
       toolbarSlot={inline ? creationModeToggle : undefined}
     />
@@ -750,7 +755,7 @@ export default function PromptPopover({
               <button
                 type="button"
                 data-start-blank-canvas
-                disabled={loading || skipInFlight}
+                disabled={loading || skipInFlight || submissionDisabled}
                 onClick={() => {
                   if (loading || skipInFlightRef.current) return;
                   trackEvent("design_start_mode_selected", {
@@ -836,7 +841,7 @@ export default function PromptPopover({
               type="button"
               variant="ghost"
               size="sm"
-              disabled={loading || skipInFlight}
+              disabled={loading || skipInFlight || submissionDisabled}
               onClick={() => {
                 if (loading || skipInFlightRef.current) return;
                 skipInFlightRef.current = true;

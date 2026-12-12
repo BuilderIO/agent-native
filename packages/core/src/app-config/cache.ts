@@ -20,6 +20,6 @@ export const cacheConfig = z.object({
     })
     .optional()
     .meta({
-      doc: "Driver that stores caches defined with `shared: true`, such as a Redis or Valkey driver, so every instance shares their entries. Unset keeps every cache in its own process.",
+      doc: "Driver that stores caches defined with `shared: true`, such as a Redis or Valkey driver, so every instance shares their entries. Unset stores them in the app's database.",
     }),
 });

@@ -36,6 +36,7 @@ export interface ContentBodyWriteCause {
   ctx?: ActionRunContext | undefined;
   /** The History operation, such as `"accept-suggestion"`. */
   operation: string;
+  bySource?: true;
   origin?: string;
   historySessionId?: string;
   historyGrouping?: DocumentHistoryGrouping;

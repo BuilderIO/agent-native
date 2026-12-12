@@ -54,16 +54,21 @@ async function openThreadsPanel(page: Page): Promise<void> {
   await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
 }
 
-test("the Pin comment tool opens the Threads panel", async ({ app }) => {
+// oracle-change: Comments is a top-bar widget, so the Pin tool arms pinning and leaves Threads closed.
+test("the Pin comment tool arms pinning without opening the Threads panel", async ({
+  app,
+}) => {
   const page = app.page;
   await app.open(await app.seed(COMMENT_SCREEN));
   await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
 
-  await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
-    .click();
+  const comment = page.locator(
+    '[data-design-bottom-toolbar] button[aria-label="Comment"]',
+  );
+  await comment.click();
 
-  await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
+  await expect(comment).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
 });
 
 test("comments toolbar opens an anchored composer", async ({ app }) => {
@@ -101,7 +106,6 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
     target.x + target.width * 0.9,
     target.y + target.height / 2,
   );
-  const corner = await app.pagePoint(target.x + target.width, target.y);
   await page.mouse.click(click.x, click.y);
 
   const draftForm = page
@@ -163,10 +167,13 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
     { label: "alice+e2e", email: E2E_MENTION_EMAIL, id: null },
   ]);
   expect(created.anchor?.nodeId).toBe("deep-button");
-  // oracle-change: an element-attached pin saves only its screenId and pins to the element's top-right corner; the click-point screenPoint and relativePoint are no longer stored (ReviewCanvasPins.tsx).
+  // oracle-change: an element-attached pin saves its screenId and the clicked point inside the element as relativePoint; no screenPoint.
   expect(created.anchor?.screenId).toBeTruthy();
   expect(created.anchor?.screenPoint).toBeUndefined();
-  expect(created.anchor?.relativePoint).toBeUndefined();
+  expect(created.anchor?.relativePoint).toMatchObject({
+    xPct: expect.any(Number),
+    yPct: expect.any(Number),
+  });
   await expect(composer).toBeHidden();
   await expect
     .soft(page.locator("[data-review-pin]"), "one thread draws one pin")
@@ -175,10 +182,11 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
   const pinCentre = { x: pin.x + pin.width / 2, y: pin.y + pin.height / 2 };
   expect
     .soft(
-      Math.hypot(pinCentre.x - corner.x, pinCentre.y - corner.y),
-      `pin centred at ${JSON.stringify(pinCentre)}, element corner ${JSON.stringify(corner)}`,
+      Math.hypot(pinCentre.x - click.x, pinCentre.y - click.y),
+      `pin centred at ${JSON.stringify(pinCentre)}, clicked at ${JSON.stringify(click)}`,
     )
-    .toBeLessThanOrEqual(6);
+    // oracle-change: the pin is placed at the click position, not on the element's corner.
+    .toBeLessThanOrEqual(24);
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await openThreadsPanel(page);
@@ -220,6 +228,17 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
         )?.status,
     )
     .toBe("resolved");
+  // oracle-change: resolved comments are hidden until "Show resolved comments" is on.
+  await expect(page.locator("[data-review-pin]")).toHaveCount(0);
+  await openThreadsPanel(page);
+  await page
+    .locator("[data-review-comments-panel]")
+    .getByRole("button", { name: /filter/i })
+    .click();
+  await page
+    .getByRole("menuitemcheckbox", { name: "Show resolved comments" })
+    .click();
+  await page.keyboard.press("Escape");
   await page.locator("[data-review-pin]").first().click();
   await threadPopover(page)
     .getByRole("button", { name: "Reopen", exact: true })

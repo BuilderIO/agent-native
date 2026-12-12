@@ -203,8 +203,10 @@
     }
   }
   .layer-tree-row > .input {
+    --_padding: var(--space-1);
     flex: 1;
-    margin-inline-start: var(--space-2);
+    margin-inline-start: calc(var(--space-2) - var(--_padding));
+    font-weight: var(--font-weight-strong);
     min-inline-size: 0;
     /* Anchor the editor to the label column as the draft changes direction. */
     text-align: var(--_inline-start-align, left);

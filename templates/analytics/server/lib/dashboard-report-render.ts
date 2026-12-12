@@ -20,6 +20,7 @@ import {
 import { resolvePanelEvents } from "@agent-native/toolkit/dashboard/panel-events";
 import {
   chartPointLimit,
+  isStackedConfig,
   limitChartRows,
   orderPanelSeries,
   resolveSeriesColors,
@@ -30,13 +31,14 @@ import {
   pivotRows,
   timeRangeDays,
 } from "@agent-native/toolkit/dashboard/pivot";
-import type {
-  ChartValueFormatter,
-  ColumnFormat,
-  SqlDashboardConfig,
-  PanelEvent,
-  SqlPanel,
-  TableColumnConfig,
+import {
+  isExtendedChartType,
+  type ChartValueFormatter,
+  type ColumnFormat,
+  type SqlDashboardConfig,
+  type PanelEvent,
+  type SqlPanel,
+  type TableColumnConfig,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { numberTableColumns } from "@agent-native/toolkit/dashboard/table-columns";
 
@@ -1135,7 +1137,9 @@ async function renderChartBlock(args: {
       height: CHART_HEIGHT,
       events: input.events,
       bands: input.bands,
-      ...(panel.config?.stacked === true ? { stacked: true } : {}),
+      ...(isStackedConfig(panel.config, panel.chartType)
+        ? { stacked: true }
+        : {}),
     });
     const png = await rasterizeChartPng(svg, CHART_WIDTH * CHART_RASTER_SCALE);
     const slug =
@@ -1383,13 +1387,18 @@ export async function renderReportEmail(args: {
             ? renderHeatmapHtml(panel, rows)
             : renderTableHtml(panel, rows);
 
+    // Emailed reports draw only the chart types report-chart-svg knows; the
+    // rest arrive as their rows, and the reader must be told it isn't the chart.
+    const tableFallback = isExtendedChartType(panel.chartType)
+      ? `The dashboard draws this as a ${panel.chartType.replace("-", " ")} chart; emailed reports show its rows.`
+      : "";
     blocks.push({
       panelId: panel.id,
       html: panelCardHtml(
         panel,
-        `${rendered.html}${description ? noteHtml(description) : ""}${truncatedNote}${notesInRange.html}`,
+        `${rendered.html}${tableFallback ? noteHtml(tableFallback) : ""}${description ? noteHtml(description) : ""}${truncatedNote}${notesInRange.html}`,
       ),
-      text: `${panel.title}\n${rendered.text}${notesInRange.text}`,
+      text: `${panel.title}\n${tableFallback ? `${tableFallback}\n` : ""}${rendered.text}${notesInRange.text}`,
     });
   }
 

@@ -35,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "No se pudo cargar el contexto.",
   "composer.contextLinkRequired": "Introduce un enlace.",
   "composer.submitFailed": "No se pudo enviar. Inténtalo de nuevo.",
+  "composer.buildingDesignChanges": "Creando cambios de diseño",
+  "composer.cancelSend": "Cancelar",
   "composer.attachmentsRemainAfterSubmit":
     "El mensaje se envió, pero aún quedan archivos adjuntos. Quítalos antes de volver a enviar.",
   "composer.addContext": "Añadir contexto",
@@ -979,7 +981,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "Esta ejecución ya no se puede continuar. Envía un mensaje para seguir.",
   "errorMessages.invalidAttachmentNamed":
-    "El proveedor del modelo rechazó {{name}} porque su formato o tamaño no es compatible. Para imágenes, exporta un PNG, JPEG, GIF o WebP más pequeño; para documentos, usa un formato compatible o pega el texto relevante y vuelve a intentarlo.",
+    "El proveedor del modelo no pudo leer {{name}}. Para las imágenes, usa un PNG, JPEG, GIF o WebP más pequeño; para los documentos, usa un formato compatible o pega el texto pertinente. Si es una URL, comprueba que sea pública y que no haya caducado, y vuelve a adjuntarla.",
   "recovery.resendVerificationEmail":
     "Reenviar correo de verificación de la cuenta de la aplicación",
   "recovery.sendingVerificationEmail": "Enviando...",
@@ -1518,7 +1520,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "El modelo rechazó un archivo adjunto, así que este mensaje nunca se envió. Quita el adjunto y vuelve a intentarlo: un PDF, un archivo de texto plano o una imagen JPEG, PNG, GIF o WebP se leen directamente; los demás formatos deben subirse y enlazarse.",
   "errorMessages.invalidAttachment":
-    "El proveedor del modelo rechazó este archivo adjunto por su formato o tamaño. Para las imágenes, exporta una versión más pequeña en PNG, JPEG, GIF o WebP; para los documentos, usa un formato compatible o pega el texto pertinente y vuelve a adjuntarlo.",
+    "El proveedor del modelo no pudo leer este archivo adjunto. Para las imágenes, usa un PNG, JPEG, GIF o WebP más pequeño; para los documentos, usa un formato compatible o pega el texto pertinente. Si es una URL, comprueba que sea pública y que no haya caducado, y vuelve a adjuntarla.",
   "errorMessages.noProviderConnected":
     "No hay ningún proveedor de LLM conectado. Abre Configuración > Agente > Proveedores de IA y conecta Builder.io o añade una clave de proveedor.",
   "errorMessages.openBuilderSpaceSettings":
@@ -3160,10 +3162,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "Aún no hay habilidades",
   "settingsResources.skills.orgEmpty": "Aún no hay habilidades compartidas",
   "settingsResources.skills.add": "Añadir habilidad",
-  "settingsResources.skills.describe": "Descríbesela al agente",
-  "settingsResources.skills.upload": "Subir un archivo de habilidad",
-  "settingsResources.skills.describePlaceholder":
-    "Una habilidad que revisa pull requests en busca de problemas de seguridad",
   "settingsResources.skills.personalHint": "Solo tú las tienes.",
   "settingsResources.skills.orgHint":
     "Compartidas con todas las personas de {{org}}. Tus interruptores solo te afectan a ti.",
@@ -3211,6 +3209,83 @@ const messages: ToolkitAgentChatTranslation = {
     "No se pudo cambiar cómo empieza {{name}} para los demás.",
   "settingsResources.skills.addForMe": "Añadir para mí",
   "settingsResources.skills.addForEveryone": "Añadir para todos",
+  "settingsResources.skills.import.title": "Añadir una habilidad",
+  "settingsResources.skills.import.intro":
+    "Pega un enlace de GitHub o el texto de una habilidad, di lo que quieres o suelta sus archivos.",
+  "settingsResources.skills.import.boxLabel":
+    "Enlace de GitHub, texto de la habilidad o descripción",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, un SKILL.md o lo que debe hacer la habilidad",
+  "settingsResources.skills.import.hintGithub":
+    "Muestra las habilidades de este enlace para que elijas.",
+  "settingsResources.skills.import.hintSkill":
+    "Muestra la habilidad antes de añadirla.",
+  "settingsResources.skills.import.hintDescription":
+    "El agente escribirá una habilidad a partir de esta descripción.",
+  "settingsResources.skills.import.dropHint":
+    "Suelta aquí una carpeta, un ZIP, un archivo .skill de Claude o un SKILL.md",
+  "settingsResources.skills.import.chooseFiles": "Elegir archivos",
+  "settingsResources.skills.import.chooseFolder": "Elegir una carpeta",
+  "settingsResources.skills.import.cancel": "Cancelar",
+  "settingsResources.skills.import.findSkills": "Buscar habilidades",
+  "settingsResources.skills.import.preview": "Vista previa",
+  "settingsResources.skills.import.askAgent": "Que la escriba el agente",
+  "settingsResources.skills.import.yourFiles": "tus archivos",
+  "settingsResources.skills.import.pastedText": "el texto pegado",
+  "settingsResources.skills.import.found_one":
+    "Se encontró {{count}} habilidad en {{source}}.",
+  "settingsResources.skills.import.found_many":
+    "Se encontraron {{count}} habilidades en {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "Se encontraron {{count}} habilidades en {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "No se encontró ninguna habilidad en {{source}}. Una habilidad es una carpeta con un archivo SKILL.md.",
+  "settingsResources.skills.import.listLabel": "Habilidades encontradas",
+  "settingsResources.skills.import.files_one": "{{count}} archivo",
+  "settingsResources.skills.import.files_many": "{{count}} archivos",
+  "settingsResources.skills.import.files_other": "{{count}} archivos",
+  "settingsResources.skills.import.flagsIntro":
+    "Lee las líneas marcadas antes de añadirla. Pueden ser inofensivas, pero una habilidad puede llevar instrucciones que no escribiste.",
+  "settingsResources.skills.import.flagHidden":
+    "Caracteres ocultos en {{path}}, línea {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Texto que pide al agente ignorar sus instrucciones en {{path}}, línea {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "Un script que accede a internet: {{path}}, línea {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "Se omitió {{count}} archivo que no es texto.",
+  "settingsResources.skills.import.skippedBinary_many":
+    "Se omitieron {{count}} archivos que no son texto.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "Se omitieron {{count}} archivos que no son texto.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "Se omitió {{count}} archivo fuera de cualquier habilidad.",
+  "settingsResources.skills.import.skippedOutside_many":
+    "Se omitieron {{count}} archivos fuera de cualquier habilidad.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "Se omitieron {{count}} archivos fuera de cualquier habilidad.",
+  "settingsResources.skills.import.back": "Atrás",
+  "settingsResources.skills.import.added": "Se añadió {{name}}",
+  "settingsResources.skills.import.addedMany_one":
+    "Se añadió {{count}} habilidad",
+  "settingsResources.skills.import.addedMany_many":
+    "Se añadieron {{count}} habilidades",
+  "settingsResources.skills.import.addedMany_other":
+    "Se añadieron {{count}} habilidades",
+  "settingsResources.skills.import.empty": "No se encontraron archivos ahí.",
+  "settingsResources.skills.import.oneZip":
+    "Añade un solo archivo ZIP o .skill cada vez.",
+  "settingsResources.skills.import.readFailed": "No se pudo leer {{name}}.",
+  "settingsResources.skills.import.tooManyFiles":
+    "Son {{files}} archivos, más del límite de 300.",
+  "settingsResources.skills.import.tooLarge":
+    "Estos archivos suman {{size}}, más del límite de 10 MB.",
+  "settingsResources.skills.import.connectGithub": "Conectar GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} aviso",
+  "settingsResources.skills.flagged_many": "{{count}} avisos",
+  "settingsResources.skills.flagged_other": "{{count}} avisos",
+  "settingsResources.skills.flaggedHint":
+    "Marcada al añadirla. Revisa estas líneas antes de confiar en ella.",
   "settingsResources.skills.offFor_one":
     "Desactivada para {{off}} de {{count}} persona",
   "settingsResources.skills.offFor_many":
@@ -4172,6 +4247,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Se muestran los últimos {{shown}} de {{total}} puntos",
   "sqlDashboard.chartPointLimitNewest":
     "Se muestran los {{shown}} puntos más recientes de {{total}}",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallSubtotal": "Subtotal",
+  "sqlDashboard.waterfallIncrease": "Aumento",
+  "sqlDashboard.waterfallDecrease": "Disminución",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Filas sin dibujar (x o y no numérico): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Filas sin dibujar (valor ausente, cero o negativo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Filas sin dibujar (enlace al mismo nodo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Filas sin dibujar (cerrarían un ciclo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Filas sin dibujar (valor no numérico): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Filas sin dibujar (sin columnas de origen y destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Contraer descripción",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moneda",
@@ -4389,7 +4480,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "Reconectar",
   "googleServices.retry": "Reintentar",
   "googleServices.loadFailed": "No se pudo comprobar el acceso a Google.",
-  "connectAgent.pillLabel": "Conectar con tu agente",
+  "connectAgent.pillLabel": "Conecta todos tus agentes",
   "connectAgent.copiedLabel": "Prompt copiado",
   "connectAgent.copyFailed": "No se pudo copiar el prompt",
   "connectAgent.menuItem": "Conectar con tu agente",

@@ -1,7 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
-import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
 import type { AppEventProperties } from "@shared/app-events";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -12,6 +11,7 @@ import {
 import { DesignBootingContext } from "@/components/design/DesignBootingContext";
 import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
 import { sourceChipLabel } from "@/components/design/edit-panel/code-section";
+import { useBlockPagePinchZoom } from "@/hooks/use-block-page-pinch-zoom";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
 import { useSelectAllOnFocus } from "@/hooks/use-select-all-on-focus";
 import { trackAppEventRelay } from "@/lib/app-events";
@@ -54,7 +54,9 @@ import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-too
 import { useSelectionSourceChip } from "./design-editor/effects/selection-source-chip";
 import type { EditorMode } from "./design-editor/types";
 import { useAppEvents } from "./design-editor/use-app-events";
+import { useBackgroundBuild } from "./design-editor/use-background-build";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
+import { useLivePatches } from "./design-editor/use-live-patches";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
 
 const NO_FRAME_ELEMENTS = {};
@@ -63,6 +65,7 @@ const NO_FRAME_RUN_IDS = {};
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
   useContainHorizontalOverscroll();
+  useBlockPagePinchZoom();
   useSelectAllOnFocus();
   return <DesignEditor key={id ?? "missing-design"} />;
 }
@@ -322,6 +325,15 @@ function DesignEditor() {
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
   useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
+  const appFramePreview = useLivePatches({
+    designId: editorCore.id ?? "",
+    enabled: editorLiveEditsAndPresence.anStudioEnabled,
+    files: editorFilesAndSaving.files,
+    changes: pendingChanges.changes,
+    elementsByFrame: pendingChanges.elementsByFrame,
+    captureByFrame: pendingChanges.captureByFrame,
+    liveRoutePaths: editorCore.liveRoutePathsByScreenId,
+  });
   const sourceChipScreenId =
     editorLiveEditsAndPresence.anStudioEnabled &&
     editorLiveEditsAndPresence.fullAppBuildingEnabled &&
@@ -351,28 +363,12 @@ function DesignEditor() {
       trackAppEventRelay("app_review_commented", { role, surface });
   }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
   const [switchTarget, setSwitchTarget] = useState<EditorMode | null>(null);
-  const [turnResolver, setTurnResolver] = useState<
-    ((go: boolean) => void) | null
-  >(null);
-  const pendingCount = useRef(0);
-  pendingCount.current = pendingChanges.changes.length;
-  const anStudioOn = editorLiveEditsAndPresence.anStudioEnabled;
-  useEffect(() => {
-    if (!anStudioOn) return;
-    let waiting: ((go: boolean) => void) | null = null;
-    const unregister = registerBeforeAgentTurnGate(() => {
-      if (pendingCount.current === 0) return true;
-      waiting?.(false);
-      return new Promise<boolean>((resolve) => {
-        waiting = resolve;
-        setTurnResolver(() => resolve);
-      });
-    });
-    return () => {
-      unregister();
-      waiting?.(false);
-    };
-  }, [anStudioOn]);
+  useBackgroundBuild({
+    designId: editorCore.id ?? "",
+    enabled:
+      editorLiveEditsAndPresence.anStudioEnabled && Boolean(editorCore.id),
+    changes: pendingChanges.changes,
+  });
   const boot = useDesignEditorBoot({
     designLoading: editorGenerationAndAccess.designLoading,
     canvasImagesReady,
@@ -392,10 +388,9 @@ function DesignEditor() {
     canvasImagesReady,
     bootLoading: boot.loading,
     pendingChanges,
+    appFramePreview,
     switchTarget,
     setSwitchTarget,
-    turnResolver,
-    setTurnResolver,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,

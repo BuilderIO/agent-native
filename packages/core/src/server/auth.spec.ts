@@ -961,7 +961,12 @@ describe("server/auth", () => {
       expect(landingResponse).toBeInstanceOf(Response);
       expect((landingResponse as Response).status).toBe(200);
       const landingHtml = await (landingResponse as Response).text();
-      expect(landingHtml).toContain("Continue signing in");
+      expect(landingHtml).toContain("Confirm this email link");
+      expect(landingHtml).toMatch(/<style nonce="[^"]+">/);
+      expect(landingHtml).toContain('class="auth-card"');
+      expect(
+        (landingResponse as Response).headers.get("content-security-policy"),
+      ).toContain("style-src 'nonce-");
       expect(landingHtml).toContain('method="post"');
       const landingAction = landingHtml.match(/action="([^"]+)"/)?.[1];
       expect(landingAction).toBeTruthy();
@@ -3740,7 +3745,7 @@ describe("server/auth", () => {
         expect(response.status).toBe(503);
         const html = await response.text();
         expect(html).toContain("Finish setting up this deployment");
-        expect(html).not.toContain("Continue signing in");
+        expect(html).not.toContain("Confirm this email link");
       });
 
       it("leaves a custom getSession's sign-in page alone", async () => {

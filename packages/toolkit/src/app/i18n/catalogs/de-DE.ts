@@ -33,6 +33,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "Kontext konnte nicht geladen werden.",
   "composer.contextLinkRequired": "Gib einen Link ein.",
   "composer.submitFailed": "Senden fehlgeschlagen. Versuche es erneut.",
+  "composer.buildingDesignChanges": "Designänderungen werden erstellt",
+  "composer.cancelSend": "Abbrechen",
   "composer.attachmentsRemainAfterSubmit":
     "Die Nachricht wurde gesendet, aber einige Anhänge sind noch vorhanden. Entferne sie, bevor du erneut sendest.",
   "composer.addContext": "Kontext hinzufügen",
@@ -981,7 +983,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "Dieser Lauf kann nicht mehr fortgesetzt werden. Sende eine Nachricht, um weiterzumachen.",
   "errorMessages.invalidAttachmentNamed":
-    "Der Modellanbieter hat {{name}} abgelehnt, weil Format oder Größe nicht unterstützt werden. Exportiere Bilder kleiner als PNG, JPEG, GIF oder WebP. Verwende für Dokumente ein unterstütztes Format oder füge den relevanten Text ein und versuche es erneut.",
+    "Der Modellanbieter konnte {{name}} nicht lesen. Verwenden Sie für Bilder ein kleineres PNG, JPEG, GIF oder WebP; verwenden Sie für Dokumente ein unterstütztes Format oder fügen Sie den relevanten Text ein. Prüfen Sie bei einer URL, ob sie öffentlich zugänglich und noch gültig ist, und hängen Sie sie erneut an.",
   "recovery.resendVerificationEmail":
     "Bestätigungs-E-Mail für das App-Konto erneut senden",
   "recovery.sendingVerificationEmail": "Wird gesendet...",
@@ -1515,7 +1517,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "Das Modell hat eine angehängte Datei abgelehnt, daher wurde diese Nachricht nie gesendet. Entfernen Sie den Anhang und versuchen Sie es erneut – eine PDF-, eine reine Textdatei oder ein JPEG-, PNG-, GIF- oder WebP-Bild wird direkt gelesen; andere Formate müssen hochgeladen und verlinkt werden.",
   "errorMessages.invalidAttachment":
-    "Der Modellanbieter hat diesen Anhang wegen seines Formats oder seiner Größe abgelehnt. Exportieren Sie Bilder als kleinere PNG-, JPEG-, GIF- oder WebP-Datei; verwenden Sie für Dokumente ein unterstütztes Dateiformat oder fügen Sie den relevanten Text ein und hängen Sie ihn erneut an.",
+    "Der Modellanbieter konnte diesen Anhang nicht lesen. Verwenden Sie für Bilder ein kleineres PNG, JPEG, GIF oder WebP; verwenden Sie für Dokumente ein unterstütztes Format oder fügen Sie den relevanten Text ein. Prüfen Sie bei einer URL, ob sie öffentlich zugänglich und noch gültig ist, und hängen Sie sie erneut an.",
   "errorMessages.noProviderConnected":
     "Es ist kein LLM-Anbieter verbunden. Öffne Einstellungen > Agent > KI-Anbieter und verbinde dann Builder.io oder füge einen Anbieterschlüssel hinzu.",
   "errorMessages.openBuilderSpaceSettings":
@@ -3138,10 +3140,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "Noch keine Skills",
   "settingsResources.skills.orgEmpty": "Noch keine geteilten Skills",
   "settingsResources.skills.add": "Skill hinzufügen",
-  "settingsResources.skills.describe": "Dem Agenten beschreiben",
-  "settingsResources.skills.upload": "Skill-Datei hochladen",
-  "settingsResources.skills.describePlaceholder":
-    "Ein Skill, der Pull Requests auf Sicherheitsprobleme prüft",
   "settingsResources.skills.personalHint": "Nur du hast diese.",
   "settingsResources.skills.orgHint":
     "Mit allen bei {{org}} geteilt. Deine Schalter gelten nur für dich.",
@@ -3190,6 +3188,75 @@ const messages: ToolkitAgentChatTranslation = {
     "Konnte nicht ändern, wie {{name}} für andere startet.",
   "settingsResources.skills.addForMe": "Für mich hinzufügen",
   "settingsResources.skills.addForEveryone": "Für alle hinzufügen",
+  "settingsResources.skills.import.title": "Skill hinzufügen",
+  "settingsResources.skills.import.intro":
+    "Füge einen GitHub-Link oder den Text eines Skills ein, beschreibe, was du brauchst, oder lege seine Dateien hier ab.",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub-Link, Skill-Text oder Beschreibung",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, eine SKILL.md oder was der Skill tun soll",
+  "settingsResources.skills.import.hintGithub":
+    "Listet die Skills unter diesem Link zur Auswahl auf.",
+  "settingsResources.skills.import.hintSkill":
+    "Zeigt den Skill, bevor er hinzugefügt wird.",
+  "settingsResources.skills.import.hintDescription":
+    "Der Agent schreibt aus dieser Beschreibung einen Skill.",
+  "settingsResources.skills.import.dropHint":
+    "Ordner, ZIP, Claude-.skill-Datei oder SKILL.md hier ablegen",
+  "settingsResources.skills.import.chooseFiles": "Dateien auswählen",
+  "settingsResources.skills.import.chooseFolder": "Ordner auswählen",
+  "settingsResources.skills.import.cancel": "Abbrechen",
+  "settingsResources.skills.import.findSkills": "Skills finden",
+  "settingsResources.skills.import.preview": "Vorschau",
+  "settingsResources.skills.import.askAgent": "Vom Agenten schreiben lassen",
+  "settingsResources.skills.import.yourFiles": "deinen Dateien",
+  "settingsResources.skills.import.pastedText": "dem eingefügten Text",
+  "settingsResources.skills.import.found_one":
+    "{{count}} Skill in {{source}} gefunden.",
+  "settingsResources.skills.import.found_other":
+    "{{count}} Skills in {{source}} gefunden.",
+  "settingsResources.skills.import.noneFound":
+    "Kein Skill in {{source}} gefunden. Ein Skill ist ein Ordner mit einer SKILL.md-Datei.",
+  "settingsResources.skills.import.listLabel": "Gefundene Skills",
+  "settingsResources.skills.import.files_one": "{{count}} Datei",
+  "settingsResources.skills.import.files_other": "{{count}} Dateien",
+  "settingsResources.skills.import.flagsIntro":
+    "Lies die markierten Zeilen, bevor du hinzufügst. Sie können harmlos sein, aber ein Skill kann Anweisungen enthalten, die du nicht geschrieben hast.",
+  "settingsResources.skills.import.flagHidden":
+    "Versteckte Zeichen in {{path}}, Zeile {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Text, der den Agenten anweist, seine Anweisungen zu ignorieren, in {{path}}, Zeile {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "Ein Skript, das auf das Internet zugreift: {{path}}, Zeile {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "{{count}} Datei übersprungen, die kein Text ist.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "{{count}} Dateien übersprungen, die kein Text sind.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "{{count}} Datei außerhalb eines Skills übersprungen.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "{{count}} Dateien außerhalb eines Skills übersprungen.",
+  "settingsResources.skills.import.back": "Zurück",
+  "settingsResources.skills.import.added": "{{name}} hinzugefügt",
+  "settingsResources.skills.import.addedMany_one":
+    "{{count}} Skill hinzugefügt",
+  "settingsResources.skills.import.addedMany_other":
+    "{{count}} Skills hinzugefügt",
+  "settingsResources.skills.import.empty":
+    "Dort wurden keine Dateien gefunden.",
+  "settingsResources.skills.import.oneZip":
+    "Füge jeweils nur eine ZIP- oder .skill-Datei hinzu.",
+  "settingsResources.skills.import.readFailed":
+    "{{name}} konnte nicht gelesen werden.",
+  "settingsResources.skills.import.tooManyFiles":
+    "Das sind {{files}} Dateien, mehr als das Limit von 300.",
+  "settingsResources.skills.import.tooLarge":
+    "Diese Dateien sind zusammen {{size}} groß, mehr als das Limit von 10 MB.",
+  "settingsResources.skills.import.connectGithub": "GitHub verbinden",
+  "settingsResources.skills.flagged_one": "{{count}} Hinweis",
+  "settingsResources.skills.flagged_other": "{{count}} Hinweise",
+  "settingsResources.skills.flaggedHint":
+    "Beim Hinzufügen markiert. Prüfe diese Zeilen, bevor du dich auf den Skill verlässt.",
   "settingsResources.skills.offFor_one": "Aus für {{off}} von {{count}} Person",
   "settingsResources.skills.offFor_other":
     "Aus für {{off}} von {{count}} Personen",
@@ -4136,6 +4203,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Die letzten {{shown}} von {{total}} Punkten werden angezeigt",
   "sqlDashboard.chartPointLimitNewest":
     "Die neuesten {{shown}} von {{total}} Punkten werden angezeigt",
+  "sqlDashboard.waterfallTotal": "Gesamt",
+  "sqlDashboard.waterfallSubtotal": "Zwischensumme",
+  "sqlDashboard.waterfallIncrease": "Anstieg",
+  "sqlDashboard.waterfallDecrease": "Rückgang",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Nicht gezeichnete Zeilen (x oder y nicht numerisch): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Nicht gezeichnete Zeilen (Wert fehlt, ist null oder negativ): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Nicht gezeichnete Zeilen (Verbindung zum selben Knoten): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Nicht gezeichnete Zeilen (würden eine Schleife bilden): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Nicht gezeichnete Zeilen (Wert nicht numerisch): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Nicht gezeichnete Zeilen (keine Quell- und Zielspalten): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Beschreibung einklappen",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Währung",
@@ -4356,7 +4439,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "Erneut verbinden",
   "googleServices.retry": "Erneut versuchen",
   "googleServices.loadFailed": "Google-Zugriff konnte nicht geprüft werden.",
-  "connectAgent.pillLabel": "Mit deinem Agenten verbinden",
+  "connectAgent.pillLabel": "Verbinde alle deine Agenten",
   "connectAgent.copiedLabel": "Prompt kopiert",
   "connectAgent.copyFailed": "Prompt konnte nicht kopiert werden",
   "connectAgent.menuItem": "Mit deinem Agenten verbinden",

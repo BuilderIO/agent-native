@@ -19,7 +19,6 @@ import {
 import { useCallback } from "react";
 import { useLocation } from "react-router";
 
-import { HomeImportButton } from "@/components/editor/HomeImportButton";
 import { cn } from "@/lib/utils";
 
 const pageTitleKeys: Record<string, string> = {
@@ -123,7 +122,6 @@ export function Header() {
           ) : null}
           <div className="pointer-events-auto ms-auto flex items-center gap-2">
             {actions}
-            {isHome ? <HomeImportButton /> : null}
             <RunsTray pollMs={0} onOpenThread={openRunThread} />
           </div>
         </div>
@@ -139,7 +137,6 @@ export function Header() {
       {title ?? <ResolvedTitle />}
       <PageHeaderActions>
         {actions}
-        {isHome ? <HomeImportButton /> : null}
         <RunsTray pollMs={0} onOpenThread={openRunThread} />
         <AgentToggleButton />
       </PageHeaderActions>

@@ -218,10 +218,10 @@ const ANALYTICS_DATA_SOURCES_LINK = buildDeepLink({
   view: "data-sources",
   to: "/data-sources",
 });
-const DBT_SEMANTIC_LAYER_LINK = buildDeepLink({
+const DBT_SETUP_LINK = buildDeepLink({
   app: "analytics",
-  view: "semantic-layer",
-  to: "/semantic-layer",
+  view: "settings",
+  to: "/settings/integrations/dbt",
 });
 
 const DASHBOARD_BUILD_PAUSE_PATTERN =
@@ -378,7 +378,7 @@ async function dbtReadinessLine(event: any): Promise<string | null> {
     if (isDbtUsable(readiness)) {
       return `dbt Semantic Layer: ${dbtConnectionReadinessReason(readiness)}`;
     }
-    return `dbt Semantic Layer: not ready (${readiness}). ${dbtConnectionReadinessReason(readiness)} Setup: [Semantic Layer](${DBT_SEMANTIC_LAYER_LINK}).`;
+    return `dbt Semantic Layer: not ready (${readiness}). ${dbtConnectionReadinessReason(readiness)} Setup: [Settings → Integrations → dbt](${DBT_SETUP_LINK}).`;
   } catch (error) {
     console.warn("[analytics] dbt readiness unavailable for agent context", {
       errorName: error instanceof Error ? error.name : "UnknownError",
@@ -2875,13 +2875,13 @@ function dbtUnverifiedNote(
     !isDbtUsable(readiness) &&
     (readiness !== "not_connected" || dbtResults.length > 0)
   ) {
-    return `The dbt Semantic Layer is not ready: ${dbtConnectionReadinessReason(readiness)} Set it up on the [Semantic Layer page](${DBT_SEMANTIC_LAYER_LINK}), then ask again.`;
+    return `The dbt Semantic Layer is not ready: ${dbtConnectionReadinessReason(readiness)} Set it up in [Settings → Integrations → dbt](${DBT_SETUP_LINK}), then ask again.`;
   }
   // Only the latest dbt call matters: an earlier failure followed by a successful
   // retry is not a failed turn.
   const latest = dbtResults[dbtResults.length - 1];
   return latest !== undefined && dbtQueryDidNotComplete(latest)
-    ? `The dbt Semantic Layer query did not complete this turn. Check the [Semantic Layer page](${DBT_SEMANTIC_LAYER_LINK}) for the connection status, then ask again.`
+    ? `The dbt Semantic Layer query did not complete this turn. Check [Settings → Integrations → dbt](${DBT_SETUP_LINK}) for the connection status, then ask again.`
     : null;
 }
 
@@ -3767,6 +3767,23 @@ function requestedExplicitDateRanges(
         : [];
     }),
     ...requestedNamedDateRanges(userText, now),
+    ...[
+      ...userText.matchAll(
+        /\b(?:(\d+)\s+(day|week)s?|week)\s+(?:ending|ended|through|to)\s+(\d{4}-\d{2}-\d{2})\b/gi,
+      ),
+    ].flatMap((match) => {
+      const [, countText = "1", unit = "week", endDate = ""] = match;
+      const end = parseUtcDateOnly(endDate);
+      const count = Number(countText);
+      if (!end || !Number.isSafeInteger(count) || count < 1) return [];
+      const days = count * (unit.toLowerCase() === "week" ? 7 : 1);
+      return [
+        {
+          index: match.index,
+          range: dateRange(addUtcDays(end, 1 - days), end),
+        },
+      ];
+    }),
   ];
   return matches
     .sort((left, right) => left.index - right.index)
@@ -4250,6 +4267,29 @@ function requestedComparisonCalendarRanges(
   return null;
 }
 
+function isCumulativeDbtMetric(
+  metric: Record<string, unknown> | null | undefined,
+): boolean {
+  return (
+    typeof metric?.type === "string" &&
+    metric.type.toUpperCase() === "CUMULATIVE"
+  );
+}
+
+function dbtRangeAnswersRequest(
+  range: DbtMetricTimeRange,
+  expected: DbtMetricTimeRange,
+  cumulative: boolean,
+): boolean {
+  return (
+    range.endDate === expected.endDate &&
+    (cumulative
+      ? range.startDate >= expected.startDate &&
+        range.startDate <= range.endDate
+      : range.startDate === expected.startDate)
+  );
+}
+
 function dbtMetricTimeScopeMismatch(
   userText: string,
   context: AgentLoopFinalResponseGuardContext,
@@ -4581,7 +4621,14 @@ function dbtMetricTimeScopeMismatch(
     const inputRange = metricTimeRange(effectiveInput.timeRange);
     const outputRange = metricTimeRange(querySpec.timeRange);
     const inputGroupBy = normalizedGroupBy(effectiveInput.groupBy ?? []);
-    const outputGroupBy = normalizedGroupBy(querySpec.groupBy);
+    const returnedGroupBy = normalizedGroupBy(querySpec.groupBy);
+    const outputGroupBy =
+      returnedGroupBy &&
+      inputGroupBy &&
+      isCumulativeDbtMetric(metricDefinition) &&
+      !inputGroupBy.some((group) => group.startsWith("metric_time:"))
+        ? returnedGroupBy.filter((group) => !group.startsWith("metric_time:"))
+        : returnedGroupBy;
     if (
       (effectiveInput.allTime === true) !== (querySpec.allTime === true) ||
       inputRange?.startDate !== outputRange?.startDate ||
@@ -4635,8 +4682,11 @@ function dbtMetricTimeScopeMismatch(
     if (
       expectedRange &&
       !expectedComparisonRanges &&
-      (range.startDate !== expectedRange.startDate ||
-        range.endDate !== expectedRange.endDate)
+      !dbtRangeAnswersRequest(
+        range,
+        expectedRange,
+        isCumulativeDbtMetric(evidence.metricDefinition),
+      )
     ) {
       return true;
     }
@@ -4729,8 +4779,11 @@ function dbtMetricTimeScopeMismatch(
   if (
     expectedRange &&
     !expectedComparisonRanges &&
-    (resultRange.startDate !== expectedRange.startDate ||
-      resultRange.endDate !== expectedRange.endDate)
+    !dbtRangeAnswersRequest(
+      resultRange,
+      expectedRange,
+      isCumulativeDbtMetric(evidence.metricDefinition),
+    )
   ) {
     return true;
   }

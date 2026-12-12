@@ -97,6 +97,7 @@ export default defineAction({
             designId,
             { ...fusionApp, pendingPrompt },
             send,
+            ctx,
           )
         : null;
       if (!sent) {
@@ -116,7 +117,7 @@ export default defineAction({
         });
       }
       result = await runFusionAgent(
-        { designId, kind: "interact-chat" },
+        { designId, kind: "interact-chat", ctx },
         {
           ...send,
           projectId: fusionApp.projectId,

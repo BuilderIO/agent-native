@@ -10,3 +10,15 @@ export function commentSubmissionSource(
       ? "agent"
       : (caller ?? null);
 }
+
+export function commentActorKind(comment: {
+  actorKind: string | null;
+  submissionSource: string | null;
+}): string {
+  return (
+    comment.actorKind ??
+    (comment.submissionSource === "agent" || comment.submissionSource === "mcp"
+      ? "agent"
+      : "human")
+  );
+}

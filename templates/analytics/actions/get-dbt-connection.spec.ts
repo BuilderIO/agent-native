@@ -5,6 +5,8 @@ const mocks = vi.hoisted(() => ({
   getRequestUserEmail: vi.fn(() => "member@example.test"),
   hasAppSecret: vi.fn(async () => true),
   listWorkspaceConnectionsForApp: vi.fn(),
+  listWorkspaceConnections: vi.fn(),
+  listWorkspaceConnectionGrants: vi.fn(async () => []),
   resolveOrgRole: vi.fn(async () => "member" as string | null),
 }));
 
@@ -25,6 +27,8 @@ vi.mock("@agent-native/core/secrets", () => ({
 }));
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
+  listWorkspaceConnections: mocks.listWorkspaceConnections,
+  listWorkspaceConnectionGrants: mocks.listWorkspaceConnectionGrants,
   listWorkspaceConnectionsForApp: mocks.listWorkspaceConnectionsForApp,
   resolveWorkspaceConnectionsForApp: mocks.listWorkspaceConnectionsForApp,
 }));
@@ -55,6 +59,7 @@ describe("get-dbt-connection", () => {
     mocks.hasAppSecret.mockResolvedValue(true);
     mocks.resolveOrgRole.mockResolvedValue("member");
     mocks.listWorkspaceConnectionsForApp.mockResolvedValue([connectedRow]);
+    mocks.listWorkspaceConnections.mockResolvedValue([]);
   });
 
   it("reports the saved connection and a configured token without returning the token value", async () => {
@@ -68,7 +73,10 @@ describe("get-dbt-connection", () => {
       environmentId: "123456",
       semanticLayerBaseUrl:
         "https://semantic-layer.cloud.getdbt.com/api/graphql",
+      mcpUrl: "https://cloud.getdbt.com/api/ai/v1/mcp/",
       tokenConfigured: true,
+      tokenOrphaned: false,
+      restricted: false,
       canManage: false,
       connections: [
         {
@@ -99,6 +107,7 @@ describe("get-dbt-connection", () => {
       readiness: "token_missing",
       status: "connected",
       tokenConfigured: false,
+      tokenOrphaned: false,
     });
   });
 
@@ -148,7 +157,10 @@ describe("get-dbt-connection", () => {
       status: null,
       environmentId: null,
       semanticLayerBaseUrl: null,
+      mcpUrl: null,
       tokenConfigured: true,
+      tokenOrphaned: false,
+      restricted: false,
       canManage: false,
       connections: [
         {
@@ -177,9 +189,48 @@ describe("get-dbt-connection", () => {
       status: null,
       environmentId: null,
       semanticLayerBaseUrl: null,
+      mcpUrl: null,
       tokenConfigured: true,
+      tokenOrphaned: true,
+      restricted: false,
       canManage: false,
       connections: [],
+    });
+  });
+
+  it("does not call the token orphaned while a dbt row this user cannot see still exists", async () => {
+    mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([]);
+    mocks.listWorkspaceConnections.mockResolvedValueOnce([
+      { ...connectedRow, allowedApps: ["analytics"] },
+    ]);
+
+    await expect(action.run({}, {} as never)).resolves.toMatchObject({
+      readiness: "not_connected",
+      tokenConfigured: true,
+      tokenOrphaned: false,
+      restricted: true,
+    });
+
+    // Another app's row keeps the token, but Analytics has nothing hidden.
+    mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([]);
+    mocks.listWorkspaceConnections.mockResolvedValueOnce([
+      { ...connectedRow, allowedApps: ["content"] },
+    ]);
+    await expect(action.run({}, {} as never)).resolves.toMatchObject({
+      tokenOrphaned: false,
+      restricted: false,
+    });
+  });
+
+  it("calls the connection restricted when a hidden Analytics row sits beside a visible one", async () => {
+    mocks.listWorkspaceConnections.mockResolvedValueOnce([
+      { ...connectedRow, allowedApps: ["analytics"] },
+      { ...connectedRow, id: "conn_dbt_hidden", allowedApps: ["analytics"] },
+    ]);
+
+    await expect(action.run({}, {} as never)).resolves.toMatchObject({
+      connectionId: "conn_dbt_1",
+      restricted: true,
     });
   });
 

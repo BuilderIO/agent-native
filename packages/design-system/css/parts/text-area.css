@@ -71,8 +71,9 @@
   /* ---- variants ---- */
 
   .text-area[data-variant="surface"] {
-    background-color: var(--fill-field);
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+    background-color: var(--text-area-background, var(--fill-field));
+    box-shadow: inset 0 0 0 var(--text-area-outline-width, 1px)
+      var(--text-area-outline-color, var(--line-strong));
     color: var(--fg-default);
   }
 

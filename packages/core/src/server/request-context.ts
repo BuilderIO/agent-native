@@ -136,6 +136,8 @@ export interface RequestRunContext {
   contextStatus?: { prefetch?: ContextStatus; screen?: ContextStatus };
   /** Current user text used to rank reachable workspace apps for this turn. */
   appDiscoveryQuery?: string;
+  /** When optional pre-model context (references, app discovery) stops being awaited. */
+  contextPrefetchDeadlineAt?: number;
   /** Privacy-safe app discovery result diagnostics for the current run. */
   appDiscoverySelection?: {
     status: "selected" | "no-match" | "unavailable" | "failed" | "timed_out";

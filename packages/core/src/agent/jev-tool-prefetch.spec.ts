@@ -15,7 +15,6 @@ vi.mock("../server/credential-provider.js", () => ({
   getBuilderProxyOrigin: () => "https://api.builder.io",
 }));
 
-import type { EngineTool } from "./engine/types.js";
 import {
   buildRecentUserRequestContext,
   buildJevRequestContext,
@@ -23,34 +22,15 @@ import {
   isBuilderJevEnabled,
   isJevEnabled,
   JEV_TIMEOUT_MS,
-  preloadJevTools,
-  rankJevCandidates,
   rankJevCandidatesWithStatus,
   requestJevThroughBuilder,
 } from "./jev-tool-prefetch.js";
-import type { ActionEntry } from "./production-agent.js";
 
-function action(description: string): ActionEntry {
-  return {
-    tool: {
-      description,
-      parameters: { type: "object", properties: {} },
-    },
-    http: false,
-    readOnly: true,
-    run: async () => "ok",
-  };
-}
+const rankIds = async (
+  options: Parameters<typeof rankJevCandidatesWithStatus>[0],
+): Promise<string[]> => (await rankJevCandidatesWithStatus(options)).ids;
 
-function tool(name: string, description: string): EngineTool {
-  return {
-    name,
-    description,
-    inputSchema: { type: "object", properties: {} },
-  };
-}
-
-describe("preloadJevTools", () => {
+describe("Jev ranking and request context", () => {
   beforeEach(() => {
     systemOne.mockReset();
     typeSafeClient.mockReset();
@@ -358,92 +338,8 @@ describe("preloadJevTools", () => {
     });
   });
 
-  it("does not import or call Jev without a saved key", async () => {
-    const initialTools = [tool("tool-search", "Find tools")];
-    const result = await preloadJevTools({
-      request: "Find customer records",
-      registry: { "search-customers": action("Search customer records") },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-      ],
-    });
-
-    expect(result).toBe(initialTools);
-    expect(typeSafeClient).not.toHaveBeenCalled();
-    expect(systemOne).not.toHaveBeenCalled();
-  });
-
-  it("skips Jev tool ranking when the foreground will dispatch to a worker", async () => {
-    const initialTools = [tool("tool-search", "Find tools")];
-    const result = await preloadJevTools({
-      skip: true,
-      personalApiKey: "jev-test-key",
-      request: "Find customer records",
-      registry: { "search-customers": action("Search customer records") },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-      ],
-    });
-
-    expect(result).toBe(initialTools);
-    expect(typeSafeClient).not.toHaveBeenCalled();
-    expect(systemOne).not.toHaveBeenCalled();
-  });
-
-  it("keeps the curated tool set when the shared preload budget has expired", async () => {
-    const initialTools = [tool("tool-search", "Find tools")];
-
-    const result = await preloadJevTools({
-      apiKey: "jev-test-key",
-      personalApiKey: "jev-test-key",
-      request: "Find customer records",
-      deadlineAt: Date.now() - 1,
-      registry: { "search-customers": action("Search customer records") },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-      ],
-    });
-
-    expect(result).toBe(initialTools);
-    expect(systemOne).not.toHaveBeenCalled();
-  });
-
-  it("keeps curated tools when even the only deferred tool is irrelevant", async () => {
-    systemOne.mockResolvedValue({
-      answers: {
-        best_tool: {
-          choice: "__no_match__",
-          probabilities: { __no_match__: 0.95, "search-customers": 0.05 },
-        },
-      },
-    });
-    const initialTools = [tool("tool-search", "Find tools")];
-
-    const result = await preloadJevTools({
-      personalApiKey: "jev-test-key",
-      request: "Write a poem",
-      registry: { "search-customers": action("Search customer records") },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-      ],
-    });
-
-    expect(result).toBe(initialTools);
-    expect(systemOne).toHaveBeenCalledTimes(1);
-    expect(
-      systemOne.mock.calls[0][0].questions.best_tool.criteria,
-    ).toHaveProperty("__no_match__");
-  });
-
-  it("prefetches only candidates more likely than no match with a scoped key", async () => {
+  // oracle-change: preloadJevTools was removed, so its tool-prefetch tests went with it.
+  it("selects only candidates more likely than no match with a scoped key", async () => {
     systemOne.mockResolvedValue({
       answers: {
         best_tool: {
@@ -456,208 +352,24 @@ describe("preloadJevTools", () => {
         },
       },
     });
-    const initialTools = [tool("tool-search", "Find tools")];
 
-    const result = await preloadJevTools({
-      directApiKey: "org-jev-test-key",
-      request: "Find a customer record",
-      registry: {
-        "search-customers": action("Search customer records"),
-        "send-email": action("Send an email"),
-      },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-        tool("send-email", "Send an email"),
-      ],
-    });
-
-    expect(result.map((item) => item.name)).toEqual([
-      "search-customers",
-      "tool-search",
-    ]);
+    await expect(
+      rankIds({
+        directApiKey: "org-jev-test-key",
+        request: "Find a customer record",
+        candidates: [
+          { id: "search-customers", description: "Search customer records" },
+          { id: "send-email", description: "Send an email" },
+        ],
+        candidateStateKey: "candidate_tools",
+        answerKey: "best_tool",
+        question: "Which tool is best?",
+      }),
+    ).resolves.toEqual(["search-customers"]);
     expect(typeSafeClient).toHaveBeenCalledWith(
       expect.objectContaining({ apiKey: "org-jev-test-key" }),
     );
   });
-
-  it("lets Jev consider relevant tools beyond the bounded alphabetical menu", async () => {
-    systemOne.mockResolvedValue({
-      answers: {
-        best_tool: {
-          choice: "z-search-customers",
-          probabilities: {
-            "z-search-customers": 0.9,
-            __no_match__: 0.1,
-          },
-        },
-      },
-    });
-    const initialTools = [tool("tool-search", "Find tools")];
-    const names = [
-      ...Array.from({ length: 8 }, (_, index) => `a-tool-${index}`),
-      "z-search-customers",
-    ];
-    const registry = Object.fromEntries(
-      names.map((name) => [
-        name,
-        action(
-          name === "z-search-customers" ? "Search customer records" : name,
-        ),
-      ]),
-    );
-
-    const result = await preloadJevTools({
-      personalApiKey: "jev-test-key",
-      request: "Search customer records",
-      registry,
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        ...names.map((name) => tool(name, registry[name]!.tool.description)),
-      ],
-    });
-
-    expect(
-      systemOne.mock.calls[0][0].state.candidate_tools.map(
-        (candidate: { id: string }) => candidate.id,
-      ),
-    ).toContain("z-search-customers");
-    expect(result.map((item) => item.name)).toEqual([
-      "z-search-customers",
-      "tool-search",
-    ]);
-  });
-
-  it("prefetches tools through the Builder proxy without a direct key", async () => {
-    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "beta");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(
-        new Response(
-          JSON.stringify({
-            answers: {
-              best_tool: {
-                choice: "search-customers",
-                probabilities: {
-                  "search-customers": 0.9,
-                  "send-email": 0.1,
-                  __no_match__: 0,
-                },
-              },
-            },
-          }),
-          { status: 200 },
-        ),
-      ),
-    );
-    const initialTools = [tool("tool-search", "Find tools")];
-
-    const result = await preloadJevTools({
-      request: "Find customer records",
-      builderAuth: { authorization: "Bearer builder-test-token" },
-      registry: {
-        "search-customers": action("Search customer records"),
-        "send-email": action("Send an email"),
-      },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-        tool("send-email", "Send an email"),
-      ],
-    });
-
-    expect(result.map((item) => item.name)).toEqual([
-      "search-customers",
-      "send-email",
-      "tool-search",
-    ]);
-    expect(typeSafeClient).not.toHaveBeenCalled();
-    expect(fetch).toHaveBeenCalled();
-  });
-
-  it("puts Jev's highest-probability deferred tools before the curated set", async () => {
-    systemOne.mockResolvedValue({
-      answers: {
-        best_tool: {
-          choice: "search-crm",
-          probabilities: {
-            "search-crm": 0.7,
-            "send-email": 0.2,
-            "create-task": 0.1,
-            __no_match__: 0,
-          },
-        },
-      },
-    });
-    const initialTools = [tool("tool-search", "Find tools")];
-    const availableTools = [
-      ...initialTools,
-      tool("send-email", "Send an email"),
-      tool("create-task", "Create a task"),
-      tool("search-crm", "Search customer records"),
-    ];
-
-    const result = await preloadJevTools({
-      apiKey: "jev-test-key",
-      personalApiKey: "jev-test-key",
-      request: "Find the customer and email me the record",
-      registry: {
-        "send-email": action("Send an email"),
-        "create-task": action("Create a task"),
-        "search-crm": action("Search customer records"),
-      },
-      initialTools,
-      availableTools,
-    });
-
-    expect(result.slice(0, 4).map((item) => item.name)).toEqual([
-      "search-crm",
-      "send-email",
-      "create-task",
-      "tool-search",
-    ]);
-    expect(typeSafeClient).toHaveBeenCalledTimes(1);
-    const clientOptions = typeSafeClient.mock.calls[0]?.[0] as {
-      apiKey: string;
-      timeout: number;
-      retry: { maxRetries: number };
-    };
-    expect(clientOptions).toMatchObject({
-      apiKey: "jev-test-key",
-      retry: { maxRetries: 0 },
-    });
-    expect(clientOptions.timeout).toBeGreaterThan(0);
-    expect(clientOptions.timeout).toBeLessThanOrEqual(JEV_TIMEOUT_MS);
-    expect(systemOne).toHaveBeenCalledTimes(1);
-    expect(systemOne.mock.calls[0][0].state.task).toContain("customer");
-  });
-
-  it("falls back to the curated set when Jev is unavailable", async () => {
-    systemOne.mockRejectedValue(new Error("timeout"));
-    const initialTools = [tool("tool-search", "Find tools")];
-    const result = await preloadJevTools({
-      apiKey: "jev-test-key",
-      personalApiKey: "jev-test-key",
-      request: "Search customer records",
-      registry: {
-        "search-customers": action("Search customer records"),
-        "list-customers": action("List customer records"),
-      },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-        tool("list-customers", "List customer records"),
-        tool("send-email", "Send an email"),
-      ],
-    });
-
-    expect(result).toBe(initialTools);
-  });
-
   it("passes the shared deadline signal to direct Jev inference", async () => {
     const controller = new AbortController();
     systemOne.mockResolvedValue({
@@ -688,39 +400,6 @@ describe("preloadJevTools", () => {
     });
   });
 
-  it("aborts tool ranking when its shared deadline expires", async () => {
-    const initialTools = [tool("tool-search", "Find tools")];
-    let requestSignal: AbortSignal | undefined;
-    systemOne.mockImplementation(
-      (_request: unknown, options?: { signal?: AbortSignal }) =>
-        new Promise((_resolve, reject) => {
-          requestSignal = options?.signal;
-          requestSignal?.addEventListener(
-            "abort",
-            () => reject(requestSignal?.reason),
-            { once: true },
-          );
-        }),
-    );
-
-    const result = await preloadJevTools({
-      personalApiKey: "personal-jev-key",
-      request: "Search customer records",
-      deadlineAt: Date.now() + 75,
-      registry: {
-        "search-customers": action("Search customer records"),
-      },
-      initialTools,
-      availableTools: [
-        ...initialTools,
-        tool("search-customers", "Search customer records"),
-      ],
-    });
-
-    expect(result).toBe(initialTools);
-    expect(requestSignal?.aborted).toBe(true);
-  });
-
   it("prefers the Builder proxy outside production when Builder auth is available", async () => {
     vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "beta");
     vi.stubGlobal(
@@ -748,7 +427,7 @@ describe("preloadJevTools", () => {
       ),
     );
 
-    const result = await rankJevCandidates({
+    const result = await rankIds({
       builderAuth: {
         authorization: "Bearer builder-test-token",
         spaceId: "space-test",
@@ -784,28 +463,23 @@ describe("preloadJevTools", () => {
 
   it("does not use a deployment Jev key without Builder auth", async () => {
     vi.stubGlobal("fetch", vi.fn());
-    const initialTools = [tool("tool-search", "Find tools")];
 
     await expect(
-      preloadJevTools({
+      rankJevCandidatesWithStatus({
         apiKey: "deployment-jev-key",
         request: "Find customer records",
-        registry: {
-          "search-customers": action("Search customers"),
-          "list-customers": action("List customers"),
-        },
-        initialTools,
-        availableTools: [
-          ...initialTools,
-          tool("search-customers", "Search customers"),
-          tool("list-customers", "List customers"),
+        candidates: [
+          { id: "search-customers", description: "Search customers" },
+          { id: "list-customers", description: "List customers" },
         ],
+        candidateStateKey: "candidate_tools",
+        answerKey: "best_tool",
+        question: "Which tool is best?",
       }),
-    ).resolves.toBe(initialTools);
+    ).resolves.toEqual({ status: "unavailable", ids: [] });
     expect(typeSafeClient).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();
   });
-
   it("uses the Builder proxy in production when Builder auth is available", async () => {
     vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
     vi.stubGlobal(
@@ -830,7 +504,7 @@ describe("preloadJevTools", () => {
     );
 
     await expect(
-      rankJevCandidates({
+      rankIds({
         builderAuth: {
           authorization: "Bearer builder-test-token",
           spaceId: "space-test",
@@ -858,7 +532,7 @@ describe("preloadJevTools", () => {
     );
 
     await expect(
-      rankJevCandidates({
+      rankIds({
         request: "Find customer records",
         apiKey: "deployment-jev-key",
         builderAuth: { authorization: "Bearer builder-test-token" },
@@ -890,7 +564,7 @@ describe("preloadJevTools", () => {
     });
 
     await expect(
-      rankJevCandidates({
+      rankIds({
         request: "Find customer records",
         apiKey: "deployment-jev-key",
         personalApiKey: " personal-jev-key ",
@@ -1136,7 +810,7 @@ describe("preloadJevTools", () => {
     });
 
     await expect(
-      rankJevCandidates({
+      rankIds({
         apiKey: "jev-test-key",
         personalApiKey: "jev-test-key",
         request: "draft a launch email",
@@ -1186,7 +860,7 @@ describe("preloadJevTools", () => {
     });
 
     await expect(
-      rankJevCandidates({
+      rankIds({
         apiKey: "jev-test-key",
         personalApiKey: "jev-test-key",
         request: "draft a launch email",
@@ -1213,7 +887,7 @@ describe("preloadJevTools", () => {
     });
 
     await expect(
-      rankJevCandidates({
+      rankIds({
         apiKey: "jev-test-key",
         request: "draft a launch email",
         candidates: [
@@ -1244,7 +918,7 @@ describe("preloadJevTools", () => {
       });
 
       await expect(
-        rankJevCandidates({
+        rankIds({
           apiKey: "jev-test-key",
           request: "draft a launch email",
           candidates: [

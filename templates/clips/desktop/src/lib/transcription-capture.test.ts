@@ -196,6 +196,29 @@ describe("local recording transcription", () => {
     await capture?.cancel();
   });
 
+  it("yields to a live meeting's transcription on start and on resume", async () => {
+    transcriptionEngineMocks.onFinalTranscript.mockResolvedValue(() => {});
+    transcriptionEngineMocks.startTranscriptionEngine.mockResolvedValue(
+      "whisper",
+    );
+    transcriptionEngineMocks.stopTranscriptionEngine.mockResolvedValue({
+      failure: null,
+    });
+    transcriptionEngineMocks.resetTranscriptionTimeline.mockResolvedValue(
+      undefined,
+    );
+
+    const capture = await startTranscriptionCapture();
+    await capture?.pause();
+    await capture?.resume();
+
+    const starts = transcriptionEngineMocks.startTranscriptionEngine.mock.calls;
+    expect(starts).toHaveLength(2);
+    for (const [options] of starts) {
+      expect(options).toMatchObject({ yieldToActive: true });
+    }
+  });
+
   it("accepts pause-settling finals from an earlier run after resume", async () => {
     vi.useFakeTimers();
     Object.defineProperty(globalThis, "window", {

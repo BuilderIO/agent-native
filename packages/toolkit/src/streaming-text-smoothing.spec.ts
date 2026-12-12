@@ -455,6 +455,37 @@ describe("streaming reveal cadence", () => {
 });
 
 describe("streaming reveal lifecycle", () => {
+  it.each([
+    ["Good", "Goodbye"],
+    ["👩", "👩‍💻"],
+  ])(
+    "joins a split %s and reveals the stalled opener without a space",
+    (prefix, word) => {
+      const pacer = new StreamingRevealPacer();
+      pacer.setTarget(" ");
+      pacer.step(0);
+      pacer.setTarget(" " + prefix);
+      pacer.step(100);
+      pacer.step(215);
+      expect(pacer.visibleText.trim()).toBe("");
+
+      pacer.setTarget(" " + word);
+      pacer.step(216);
+      pacer.step(270);
+      expect(pacer.visibleText.trim()).toBe("");
+      pacer.step(360);
+      expect(pacer.visibleText).toBe(" " + word);
+
+      pacer.setTarget(" " + word + " fri");
+      pacer.step(380);
+      pacer.step(580);
+      expect(pacer.visibleText).toBe(" " + word + " ");
+      pacer.setTarget(" " + word + " friend", { inputDone: true });
+      pacer.step(600);
+      expect(pacer.visibleText).toBe(" " + word + " friend");
+    },
+  );
+
   it("holds a trailing partial word until it completes or stalls", () => {
     const pacer = new StreamingRevealPacer();
     pacer.setTarget("Hello wor");

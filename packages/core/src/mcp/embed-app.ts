@@ -2161,6 +2161,24 @@ export function embedApp(
       return !!app && !openAiBridge && !isEmbedStartUrl(src) && !shouldTransplantAppDocument();
     }
 
+    function canUseCookies() {
+      try {
+        void document.cookie;
+        return true;
+      } catch {
+        // coercion-ok: the throw is the answer; a sandboxed frame cannot use cookies
+        return false;
+      }
+    }
+
+    function liveEmbedStartUrl() {
+      if (!openStartUrl || openStartUrl === spentStartUrl) return "";
+      const expiresAt = finiteNumber(
+        objectValue(toolResponseMetadata["agent-native/embedStart"]).expiresAt,
+      );
+      return expiresAt && Date.now() >= expiresAt ? "" : openStartUrl;
+    }
+
     function isCurrentFrameUrl(src) {
       try {
         return new URL(src, window.location.href).href === window.location.href;
@@ -2593,7 +2611,7 @@ export function embedApp(
         notifyHostHeight();
         return;
       }
-      let launchUrl = (openStartUrl !== spentStartUrl && openStartUrl) || openUrl;
+      let launchUrl = liveEmbedStartUrl() || openUrl;
       if (!launchUrl) {
         renderAppLaunchError("Open link was not available.");
         return;
@@ -2627,7 +2645,7 @@ export function embedApp(
           renderFrame(embedUrl);
           return;
         }
-        if (shouldDirectRenderKnownAppRoute(embedUrl)) {
+        if (shouldDirectRenderKnownAppRoute(embedUrl) && canUseCookies()) {
           renderFrame(embedUrl);
           return;
         }
@@ -2741,12 +2759,22 @@ export function embedApp(
           bridge = frame === window ? window.openai : frame.openai;
         } catch (err) {
           if (!err || err.name !== "SecurityError") throw err;
+          // The widget window keeps a fallback listener if this proxy navigated away.
+          if (frame === openAiBridgeWindow) openAiBridgeWindow = window;
         }
         if (bridge && typeof bridge === "object") {
           if (frame !== openAiBridgeWindow) {
-            openAiBridgeWindow.removeEventListener("openai:set_globals", onOpenAiGlobals);
-            openAiBridgeWindow = frame;
+            const previous = openAiBridgeWindow;
             frame.addEventListener("openai:set_globals", onOpenAiGlobals, { passive: true });
+            openAiBridgeWindow = frame;
+            if (previous && previous !== window) {
+              try {
+                previous.removeEventListener("openai:set_globals", onOpenAiGlobals);
+              } catch (err) {
+                // The previous WindowProxy may have navigated cross-origin; its listener is gone with it.
+                if (!err || err.name !== "SecurityError") throw err;
+              }
+            }
           }
           return bridge;
         }

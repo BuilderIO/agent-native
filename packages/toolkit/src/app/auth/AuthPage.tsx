@@ -24,7 +24,6 @@ import { navigateForSession } from "@agent-native/core/client/use-session";
 import { consentBannerMessagesForLocale } from "@agent-native/core/localization/privacy-choice-messages";
 import { normalizeLocaleCode } from "@agent-native/core/localization/shared";
 import { canonicalTrackingEvent } from "@agent-native/core/shared/analytics-events";
-import { getAppStatus } from "@agent-native/core/shared/app-status";
 import { AUTH_SIGNUP_INVITE_ONLY_CODE } from "@agent-native/core/shared/auth-copy";
 import type {
   AuthLocaleOption,
@@ -46,10 +45,10 @@ import {
   AuthForm,
   PreHydrationFieldset,
 } from "@agent-native/toolkit/onboarding";
+import { IconBrandGoogleFilled } from "@tabler/icons-react";
 import * as React from "react";
 
 import { Button } from "../../ui/base-ui/button.js";
-import { GridBackdrop } from "../../ui/base-ui/grid-backdrop.js";
 import { LoadingScreen } from "../../ui/base-ui/loading-screen.js";
 import {
   SignInForm,
@@ -525,6 +524,25 @@ export function oauthReturnTarget(
   return origin ? origin + path : path;
 }
 
+export function buildChatGptSignInRequestBody(
+  callbackURL: string,
+  currentHref: string,
+): {
+  provider: "chatgpt";
+  callbackURL: string;
+  errorCallbackURL: string;
+} {
+  const errorUrl = new URL(currentHref);
+  errorUrl.searchParams.delete("error");
+  errorUrl.searchParams.delete("error_description");
+  errorUrl.searchParams.set("chatgpt_error", "1");
+  return {
+    provider: "chatgpt",
+    callbackURL,
+    errorCallbackURL: errorUrl.toString(),
+  };
+}
+
 export function resolveGoogleAuthUrlPath(input: {
   builderPreview: boolean;
   currentOrigin: string;
@@ -587,36 +605,10 @@ function createVerifier(): string {
   return "";
 }
 
-const GOOGLE_BRAND_COLORS = {
-  // guard:allow-raw-color - Google brand mark must retain provider colors.
-  blue: "#4285F4",
-  // guard:allow-raw-color - Google brand mark must retain provider colors.
-  green: "#34A853",
-  // guard:allow-raw-color - Google brand mark must retain provider colors.
-  yellow: "#FBBC05",
-  // guard:allow-raw-color - Google brand mark must retain provider colors.
-  red: "#EA4335",
-} as const;
-
-function googleSvg(): React.ReactNode {
+function chatgptSvg(): React.ReactNode {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill={GOOGLE_BRAND_COLORS.blue}
-        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
-      />
-      <path
-        fill={GOOGLE_BRAND_COLORS.green}
-        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-      />
-      <path
-        fill={GOOGLE_BRAND_COLORS.yellow}
-        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-      />
-      <path
-        fill={GOOGLE_BRAND_COLORS.red}
-        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-      />
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
     </svg>
   );
 }
@@ -685,11 +677,10 @@ export function AuthPage(props: AuthPageProps) {
     localeOptions,
     marketing,
     marketingLocales,
-    brandMarkSrc,
-    brandMarkLightSrc,
-    githubUrl,
     appName,
     showGoogle,
+    showChatgpt = false,
+    chatgptClientId,
     organizationSsoEnabled = false,
     googleViaIdentitySso = false,
     signupLegalNotice,
@@ -790,6 +781,7 @@ export function AuthPage(props: AuthPageProps) {
     );
   }, []);
   const [googleBusy, setGoogleBusy] = React.useState(false);
+  const [chatgptBusy, setChatgptBusy] = React.useState(false);
   const [magicLinkBusy, setMagicLinkBusy] = React.useState(false);
   const [ssoEmail, setSsoEmail] = React.useState("");
   const [ssoBusy, setSsoBusy] = React.useState(false);
@@ -1815,6 +1807,70 @@ export function AuthPage(props: AuthPageProps) {
     workspaceGatewayReturnOrigin,
   ]);
 
+  React.useEffect(() => {
+    if (!showChatgpt || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("chatgpt_error") === "1" && params.get("error")) {
+      setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+    }
+  }, [setNotice, showChatgpt, t]);
+
+  const startChatgpt = React.useCallback(async () => {
+    if (!showChatgpt || chatgptBusy || !builderSignup) return;
+    setChatgptBusy(true);
+    setNotice("chatgpt", null);
+    try {
+      window.sessionStorage.setItem("__an_signin", "1");
+    } catch {
+      // coercion-ok: analytics session storage is optional.
+    }
+    const target = resumeHref();
+    const oauthTarget = oauthReturnTarget(
+      identityBootstrapHref(target),
+      workspaceGatewayReturnOrigin,
+    );
+    try {
+      const res = await fetch(
+        apiPath("/_agent-native/auth/ba/sign-in/social"),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(
+            buildChatGptSignInRequestBody(oauthTarget, window.location.href),
+          ),
+        },
+      );
+      if (!res.ok) {
+        setChatgptBusy(false);
+        setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+        return;
+      }
+      const data = (await res.json()) as {
+        url?: unknown;
+      } | null;
+      if (typeof data?.url !== "string" || !data.url) {
+        setChatgptBusy(false);
+        setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+        return;
+      }
+      window.location.assign(data.url);
+    } catch {
+      setChatgptBusy(false);
+      setNotice("chatgpt", { kind: "error", text: t("failedToConnect") });
+    }
+  }, [
+    apiPath,
+    builderSignup,
+    chatgptBusy,
+    identityBootstrapHref,
+    resumeHref,
+    setNotice,
+    showChatgpt,
+    t,
+    workspaceGatewayReturnOrigin,
+  ]);
+
   const handleLocalDev = React.useCallback(async () => {
     if (localDevBusy) return;
     setLocalDevBusy(true);
@@ -2500,10 +2556,6 @@ export function AuthPage(props: AuthPageProps) {
     : undefined;
   const marketingAppName =
     marketingCopy?.appName.replace(/^Agent-Native\s+/i, "") ?? "";
-  const isSharedAccount = marketingCopy?.appName === "Agent-Native";
-  const marketingStatus = isSharedAccount
-    ? undefined
-    : getAppStatus(trackingApp || marketingAppName);
   const usesMarketingWelcome =
     !!marketingCopy &&
     (view === "signup" ||
@@ -2538,16 +2590,21 @@ export function AuthPage(props: AuthPageProps) {
       </button>
     </div>
   ) : null;
+  const combinedBuilderPrefix =
+    signupLegalNotice && !googleOnly
+      ? locales[locale]?.builderSignupCombinedPrefix
+      : undefined;
   const builderLegalNote =
     (view !== "login" || showGoogle) &&
     builderSignup?.status === "assigned" &&
     builderSignup.variant === "automatic" ? (
       <span>
-        {t(
-          view === "login"
-            ? "builderSignupNewAccountDisclosure"
-            : "builderSignupDisclosure",
-        )}{" "}
+        {combinedBuilderPrefix ??
+          t(
+            view === "login"
+              ? "builderSignupNewAccountDisclosure"
+              : "builderSignupDisclosure",
+          )}{" "}
         <a
           href="https://www.builder.io/legal/terms"
           target="_blank"
@@ -2590,9 +2647,11 @@ export function AuthPage(props: AuthPageProps) {
       >
         {signupLegalNotice.privacyLabel ?? t("legalPrivacy")}
       </a>
-      <span data-i18n="legalSuffix">
-        {signupLegalNotice.suffix ?? t("legalSuffix")}
-      </span>
+      {builderLegalNote && combinedBuilderPrefix ? null : (
+        <span data-i18n="legalSuffix">
+          {signupLegalNotice.suffix ?? t("legalSuffix")}
+        </span>
+      )}
       {builderLegalNote && <> {builderLegalNote}</>}
     </p>
   ) : builderLegalNote ? (
@@ -2674,11 +2733,11 @@ export function AuthPage(props: AuthPageProps) {
       />
     </PreHydrationFieldset>
   );
-  const authCard = (
-    <SignInForm className={cardClassName}>
+  const authHeader = (
+    <header className="hosted-sign-in-header">
       <AgentNativeIcon
         className="hosted-sign-in-mark"
-        size={40}
+        size={32}
         aria-hidden="true"
       />
       <h1
@@ -2690,19 +2749,20 @@ export function AuthPage(props: AuthPageProps) {
           ? t("welcomeToApp").replace("{appName}", marketingAppName)
           : t(keys.heading)}
       </h1>
-      <p
-        id="subtitle"
-        className="subtitle"
-        data-i18n={usesMarketingWelcome ? undefined : keys.subtitle}
-        data-auth-marketing-subtitle={usesMarketingWelcome ? "true" : undefined}
-        hidden={
-          usesMarketingWelcome
-            ? false
-            : shouldHideAuthSubtitle(view, localDevAvailable)
-        }
-      >
-        {usesMarketingWelcome ? t("welcomeSubtitle") : t(keys.subtitle)}
-      </p>
+      {usesMarketingWelcome ? null : (
+        <p
+          id="subtitle"
+          className="subtitle"
+          data-i18n={keys.subtitle}
+          hidden={shouldHideAuthSubtitle(view, localDevAvailable)}
+        >
+          {t(keys.subtitle)}
+        </p>
+      )}
+    </header>
+  );
+  const authCard = (
+    <SignInForm className={cardClassName}>
       <p
         className={`upgrade-note ${upgradeVisible ? "show" : ""}`}
         id="upgrade-note"
@@ -3249,49 +3309,65 @@ export function AuthPage(props: AuthPageProps) {
           </PreHydrationFieldset>
         </form>
         {!googleOnly &&
-        showGoogle &&
+        (showGoogle || showChatgpt) &&
         view !== "verification" &&
         view !== "magicLinkSent" ? (
           <SignInFormDivider id="auth-divider" data-i18n="dividerOr">
             {t("dividerOr")}
           </SignInFormDivider>
         ) : null}
-        {showGoogle ? (
-          <div className="google-signin" id="google-signin">
-            <SignInFormProvider
-              id="google-btn"
-              disabled={!builderSignup || !mounted}
-              loading={googleBusy}
-              aria-busy={googleBusy}
-              data-i18n="googleButton"
-              onClick={() => void startGoogle()}
-            >
-              {googleSvg()}
-              {t("googleButton")}
-            </SignInFormProvider>
-            {notice("google")}
-            <p className="google-debug" id="google-debug" />
+        {showGoogle || (!googleOnly && showChatgpt) ? (
+          <div className="social-signin-providers">
+            {showGoogle ? (
+              <div className="google-signin" id="google-signin">
+                <SignInFormProvider
+                  id="google-btn"
+                  disabled={!builderSignup || !mounted}
+                  loading={googleBusy}
+                  aria-busy={googleBusy}
+                  data-i18n="googleButton"
+                  onClick={() => void startGoogle()}
+                >
+                  <IconBrandGoogleFilled aria-hidden="true" />
+                  {t("googleButton")}
+                </SignInFormProvider>
+                {notice("google")}
+                <p className="google-debug" id="google-debug" />
+              </div>
+            ) : null}
+            {!googleOnly && showChatgpt ? (
+              <div className="chatgpt-signin" id="chatgpt-signin">
+                <SignInFormProvider
+                  id="chatgpt-btn"
+                  disabled={!builderSignup || !mounted}
+                  loading={chatgptBusy}
+                  aria-busy={chatgptBusy}
+                  data-i18n="chatgptButton"
+                  data-oai-siwc-button=""
+                  data-oai-siwc-button-client={chatgptClientId || undefined}
+                  onClick={() => void startChatgpt()}
+                >
+                  {chatgptSvg()}
+                  {t("chatgptButton")}
+                </SignInFormProvider>
+                {notice("chatgpt")}
+              </div>
+            ) : null}
           </div>
         ) : null}
-        {googleOnly && builderLegalNote ? (
-          <p className="legal-note">{builderLegalNote}</p>
-        ) : null}
         {view === "magicLink" ? (
-          <>
-            <p className="auth-mode-switch">
-              <button
-                type="button"
-                className="link-button auth-mode-link"
-                id="use-password-link"
-                disabled={!mounted}
-                data-i18n="usePasswordInstead"
-                onClick={() => setView("login")}
-              >
-                {t("usePasswordInstead")}
-              </button>
-            </p>
-            {legalNote}
-          </>
+          <p className="auth-mode-switch">
+            <button
+              type="button"
+              className="link-button auth-mode-link"
+              id="use-password-link"
+              disabled={!mounted}
+              data-i18n="usePasswordInstead"
+              onClick={() => setView("login")}
+            >
+              {t("usePasswordInstead")}
+            </button>
+          </p>
         ) : null}
         {mounted &&
         !builderSignup &&
@@ -3306,102 +3382,22 @@ export function AuthPage(props: AuthPageProps) {
       </div>
     </SignInForm>
   );
-  const marketingContent = marketingCopy ? (
-    <div className="marketing-content">
-      <h2 className="app-name">
-        <picture>
-          {brandMarkLightSrc ? (
-            <source
-              media="(prefers-color-scheme: light)"
-              srcSet={brandMarkLightSrc}
-            />
-          ) : null}
-          <img
-            className="brand-mark"
-            src={brandMarkSrc}
-            alt=""
-            aria-hidden="true"
-          />
-        </picture>
-        <span className="app-name-label">{marketingAppName}</span>
-        {marketingStatus === "alpha" ? (
-          <span className="app-status-badge">{marketingStatus}</span>
-        ) : null}
-      </h2>
-      <div className="marketing-copy">
-        <p className="auth-marketing-headline" data-marketing-field="headline">
-          {isSharedAccount
-            ? t("sharedAccountHeadline")
-            : (marketingCopy.authHeadline ?? marketingCopy.tagline)}
-        </p>
-        {(marketingCopy.authDescription ?? marketingCopy.description) ||
-        marketingCopy.learnMoreUrl ? (
-          <p
-            className="auth-marketing-description"
-            data-marketing-field="description"
-          >
-            {marketingCopy.authDescription ?? marketingCopy.description}
-            {marketingCopy.learnMoreUrl ? (
-              <>
-                {" "}
-                <a
-                  className="auth-marketing-description-link"
-                  href={marketingCopy.learnMoreUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t("learnMore")}
-                </a>
-              </>
-            ) : null}
-          </p>
-        ) : null}
-        <div className="marketing-actions">
-          <a
-            className="oss-badge"
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              width={16}
-              height={16}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
-            </svg>
-            <span data-i18n="openSource">{t("openSource")}</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  ) : null;
+  const belowCardLegalNote =
+    view === "magicLink" ? (
+      legalNote
+    ) : googleOnly && builderLegalNote ? (
+      <p className="legal-note">{builderLegalNote}</p>
+    ) : null;
   const consentBanner = (
     <ConsentBannerPanel messages={consentBannerMessagesForLocale(locale)} />
   );
-  const marketingSurface = marketingCopy ? (
-    <main className="auth-marketing-home" data-agent-native-marketing-home>
-      <div className="auth-marketing-shell">
-        <div className="split auth-marketing-layout">
-          <aside className="form-panel w-full max-w-md justify-self-end">
-            {authCard}
-            {consentBanner}
-          </aside>
-          <section className="marketing-panel">
-            <div className="auth-marketing-visual">{marketingContent}</div>
-          </section>
-        </div>
-      </div>
-    </main>
-  ) : (
+  const marketingSurface = (
     <div className="auth-centered">
+      {authHeader}
       {authCard}
+      {belowCardLegalNote ? (
+        <div className="hosted-sign-in-legal-footer">{belowCardLegalNote}</div>
+      ) : null}
       {consentBanner}
     </div>
   );
@@ -3474,11 +3470,11 @@ export function AuthPage(props: AuthPageProps) {
       data-app-theme="baseline"
       data-auth-marketing={marketingCopy && !initialPrompt ? "true" : undefined}
     >
-      <GridBackdrop pattern="grid" />
       <div className="auth-page-content">
         {localePicker}
         {initialPrompt ? (
           <div className="auth-centered">
+            {authHeader}
             {authCard}
             {consentBanner}
           </div>

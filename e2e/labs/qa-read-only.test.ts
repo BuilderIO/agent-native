@@ -95,6 +95,27 @@ await test("preserves unanchored route expectations", () => {
   );
 });
 
+await test("matches mounted QA routes only at the expected app and path boundary", () => {
+  const matches = (path: string, expected: string | RegExp) =>
+    matchesQaUrlExpectation(
+      new URL(path, "https://example.test"),
+      "content-2",
+      expected,
+    );
+  const settings = "/content-2/settings";
+  assert.ok(matches(settings, settings));
+  assert.ok(matches(settings + "?tab=one", /^\/content-2\/settings\?tab=one$/));
+  assert.ok(matches("/content-2/", "/content-2/"));
+  assert.ok(matches("/content-2", "^/content-2$"));
+  assert.ok(!matches(settings, "/content-2/"));
+  assert.ok(!matches(settings, "^/content-2$"));
+  assert.ok(!matches(settings + "-old", settings));
+  assert.ok(!matches("/content-20/settings", settings));
+  assert.ok(!matches("/mail-2" + settings, settings));
+  assert.ok(!matches("/content-2/home?next=" + settings, settings));
+  assert.ok(!matches("/mail-2/settings", "/settings"));
+});
+
 await test("matches exact query-string constraints", () => {
   assert.equal(
     matchesQaUrlExpectation(

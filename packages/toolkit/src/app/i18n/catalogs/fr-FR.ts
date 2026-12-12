@@ -35,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "Impossible de charger le contexte.",
   "composer.contextLinkRequired": "Saisissez un lien.",
   "composer.submitFailed": "Envoi impossible. Réessayez.",
+  "composer.buildingDesignChanges": "Création des modifications de design",
+  "composer.cancelSend": "Annuler",
   "composer.attachmentsRemainAfterSubmit":
     "Le message a été envoyé, mais certaines pièces jointes restent. Supprimez-les avant de renvoyer.",
   "composer.addContext": "Ajouter du contexte",
@@ -985,7 +987,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "Cette exécution ne peut plus être poursuivie. Envoyez un message pour continuer.",
   "errorMessages.invalidAttachmentNamed":
-    "Le fournisseur du modèle a refusé {{name}} car son format ou sa taille n'est pas pris en charge. Pour les images, exportez un fichier PNG, JPEG, GIF ou WebP plus petit ; pour les documents, utilisez un format pris en charge ou collez le texte pertinent, puis réessayez.",
+    "Le fournisseur du modèle n’a pas pu lire {{name}}. Pour les images, utilisez un fichier PNG, JPEG, GIF ou WebP plus petit ; pour les documents, utilisez un format pris en charge ou collez le texte pertinent. S’il s’agit d’une URL, vérifiez qu’elle est accessible publiquement et qu’elle n’a pas expiré, puis joignez-la à nouveau.",
   "recovery.resendVerificationEmail":
     "Renvoyer l’e-mail de vérification du compte de l’application",
   "recovery.sendingVerificationEmail": "Envoi...",
@@ -1528,7 +1530,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "Le modèle a rejeté un fichier joint, donc ce message n’a jamais été envoyé. Retirez la pièce jointe et réessayez : un PDF, un fichier texte brut ou une image JPEG, PNG, GIF ou WebP est lu directement ; les autres formats doivent être téléversés puis liés.",
   "errorMessages.invalidAttachment":
-    "Le fournisseur du modèle a rejeté cette pièce jointe en raison de son format ou de sa taille. Pour les images, exportez une version plus petite en PNG, JPEG, GIF ou WebP ; pour les documents, utilisez un format de fichier pris en charge ou collez le texte pertinent, puis joignez-le à nouveau.",
+    "Le fournisseur du modèle n’a pas pu lire cette pièce jointe. Pour les images, utilisez un fichier PNG, JPEG, GIF ou WebP plus petit ; pour les documents, utilisez un format pris en charge ou collez le texte pertinent. S’il s’agit d’une URL, vérifiez qu’elle est accessible publiquement et qu’elle n’a pas expiré, puis joignez-la à nouveau.",
   "errorMessages.noProviderConnected":
     "Aucun fournisseur LLM n’est connecté. Ouvrez Paramètres > Agent > Fournisseurs IA, puis connectez Builder.io ou ajoutez une clé de fournisseur.",
   "errorMessages.openBuilderSpaceSettings":
@@ -3191,10 +3193,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.orgEmpty":
     "Aucune compétence partagée pour l'instant",
   "settingsResources.skills.add": "Ajouter une compétence",
-  "settingsResources.skills.describe": "La décrire à l'agent",
-  "settingsResources.skills.upload": "Importer un fichier de compétence",
-  "settingsResources.skills.describePlaceholder":
-    "Une compétence qui vérifie les pull requests à la recherche de failles de sécurité",
   "settingsResources.skills.personalHint": "Vous seul les avez.",
   "settingsResources.skills.orgHint":
     "Partagées avec tout le monde chez {{org}}. Vos interrupteurs ne concernent que vous.",
@@ -3244,6 +3242,84 @@ const messages: ToolkitAgentChatTranslation = {
     "Impossible de changer comment {{name}} démarre pour les autres.",
   "settingsResources.skills.addForMe": "Ajouter pour moi",
   "settingsResources.skills.addForEveryone": "Ajouter pour tous",
+  "settingsResources.skills.import.title": "Ajouter une compétence",
+  "settingsResources.skills.import.intro":
+    "Collez un lien GitHub ou le texte d'une compétence, dites ce que vous voulez, ou déposez ses fichiers.",
+  "settingsResources.skills.import.boxLabel":
+    "Lien GitHub, texte de la compétence ou description",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, un SKILL.md, ou ce que la compétence doit faire",
+  "settingsResources.skills.import.hintGithub":
+    "Liste les compétences de ce lien pour que vous choisissiez.",
+  "settingsResources.skills.import.hintSkill":
+    "Affiche la compétence avant de l'ajouter.",
+  "settingsResources.skills.import.hintDescription":
+    "L'agent rédigera une compétence à partir de cette description.",
+  "settingsResources.skills.import.dropHint":
+    "Déposez ici un dossier, un ZIP, un fichier .skill de Claude ou un SKILL.md",
+  "settingsResources.skills.import.chooseFiles": "Choisir des fichiers",
+  "settingsResources.skills.import.chooseFolder": "Choisir un dossier",
+  "settingsResources.skills.import.cancel": "Annuler",
+  "settingsResources.skills.import.findSkills": "Trouver les compétences",
+  "settingsResources.skills.import.preview": "Aperçu",
+  "settingsResources.skills.import.askAgent": "La faire rédiger par l'agent",
+  "settingsResources.skills.import.yourFiles": "vos fichiers",
+  "settingsResources.skills.import.pastedText": "le texte collé",
+  "settingsResources.skills.import.found_one":
+    "{{count}} compétence trouvée dans {{source}}.",
+  "settingsResources.skills.import.found_many":
+    "{{count}} compétences trouvées dans {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "{{count}} compétences trouvées dans {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "Aucune compétence trouvée dans {{source}}. Une compétence est un dossier qui contient un fichier SKILL.md.",
+  "settingsResources.skills.import.listLabel": "Compétences trouvées",
+  "settingsResources.skills.import.files_one": "{{count}} fichier",
+  "settingsResources.skills.import.files_many": "{{count}} fichiers",
+  "settingsResources.skills.import.files_other": "{{count}} fichiers",
+  "settingsResources.skills.import.flagsIntro":
+    "Lisez les lignes signalées avant d'ajouter. Elles peuvent être sans danger, mais une compétence peut contenir des instructions que vous n'avez pas écrites.",
+  "settingsResources.skills.import.flagHidden":
+    "Caractères cachés dans {{path}}, ligne {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Texte demandant à l'agent d'ignorer ses instructions dans {{path}}, ligne {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "Un script qui accède à Internet : {{path}}, ligne {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "{{count}} fichier ignoré, car ce n'est pas du texte.",
+  "settingsResources.skills.import.skippedBinary_many":
+    "{{count}} fichiers ignorés, car ce n'est pas du texte.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "{{count}} fichiers ignorés, car ce n'est pas du texte.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "{{count}} fichier ignoré, hors de toute compétence.",
+  "settingsResources.skills.import.skippedOutside_many":
+    "{{count}} fichiers ignorés, hors de toute compétence.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "{{count}} fichiers ignorés, hors de toute compétence.",
+  "settingsResources.skills.import.back": "Retour",
+  "settingsResources.skills.import.added": "{{name}} ajoutée",
+  "settingsResources.skills.import.addedMany_one":
+    "{{count}} compétence ajoutée",
+  "settingsResources.skills.import.addedMany_many":
+    "{{count}} compétences ajoutées",
+  "settingsResources.skills.import.addedMany_other":
+    "{{count}} compétences ajoutées",
+  "settingsResources.skills.import.empty":
+    "Aucun fichier trouvé à cet endroit.",
+  "settingsResources.skills.import.oneZip":
+    "Ajoutez un seul fichier ZIP ou .skill à la fois.",
+  "settingsResources.skills.import.readFailed": "Impossible de lire {{name}}.",
+  "settingsResources.skills.import.tooManyFiles":
+    "Cela fait {{files}} fichiers, au-delà de la limite de 300.",
+  "settingsResources.skills.import.tooLarge":
+    "Ces fichiers totalisent {{size}}, au-delà de la limite de 10 Mo.",
+  "settingsResources.skills.import.connectGithub": "Connecter GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} signalement",
+  "settingsResources.skills.flagged_many": "{{count}} signalements",
+  "settingsResources.skills.flagged_other": "{{count}} signalements",
+  "settingsResources.skills.flaggedHint":
+    "Signalé lors de l'ajout. Vérifiez ces lignes avant de vous y fier.",
   "settingsResources.skills.offFor_one":
     "Désactivée pour {{off}} sur {{count}} personne",
   "settingsResources.skills.offFor_many":
@@ -4208,6 +4284,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Affichage des {{shown}} derniers points sur {{total}}",
   "sqlDashboard.chartPointLimitNewest":
     "Affichage des {{shown}} points les plus récents sur {{total}}",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallSubtotal": "Sous-total",
+  "sqlDashboard.waterfallIncrease": "Hausse",
+  "sqlDashboard.waterfallDecrease": "Baisse",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Lignes non tracées (x ou y non numérique) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Lignes non tracées (valeur manquante, nulle ou négative) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Lignes non tracées (lien vers le même nœud) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Lignes non tracées (fermeraient une boucle) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Lignes non tracées (valeur non numérique) : {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Lignes non tracées (aucune colonne source et cible) : {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Réduire la description",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Devise",
@@ -4431,7 +4523,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "Reconnecter",
   "googleServices.retry": "Réessayer",
   "googleServices.loadFailed": "Impossible de vérifier l’accès à Google.",
-  "connectAgent.pillLabel": "Connecter à votre agent",
+  "connectAgent.pillLabel": "Connectez tous vos agents",
   "connectAgent.copiedLabel": "Invite copiée",
   "connectAgent.copyFailed": "Impossible de copier l’invite",
   "connectAgent.menuItem": "Connecter à votre agent",

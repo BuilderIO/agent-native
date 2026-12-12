@@ -34,6 +34,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "コンテキストを読み込めませんでした。",
   "composer.contextLinkRequired": "リンクを入力してください。",
   "composer.submitFailed": "送信できませんでした。もう一度お試しください。",
+  "composer.buildingDesignChanges": "デザインの変更をビルド中",
+  "composer.cancelSend": "キャンセル",
   "composer.attachmentsRemainAfterSubmit":
     "メッセージは送信されましたが、添付ファイルが残っています。再送信する前に削除してください。",
   "composer.addContext": "コンテキストを追加",
@@ -789,7 +791,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "モデルが添付ファイルを拒否したため、このメッセージは送信されませんでした。添付を削除して再試行してください。PDF、プレーンテキスト、JPEG・PNG・GIF・WebP の画像は直接読み取れますが、その他の形式はアップロードしてリンクする必要があります。",
   "errorMessages.invalidAttachment":
-    "モデルプロバイダーが、添付ファイルの形式またはサイズを理由に拒否しました。画像は小さい PNG、JPEG、GIF、WebP として書き出してください。文書は対応形式を使うか、関連するテキストを貼り付けてから、もう一度添付してください。",
+    "モデルプロバイダーが添付ファイルを読み取れませんでした。画像には小さい PNG、JPEG、GIF、WebP を使用し、文書には対応形式を使うか関連するテキストを貼り付けてください。URL の場合は、公開アクセス可能で期限切れでないことを確認してから、もう一度添付してください。",
   "errorMessages.noProviderConnected":
     "LLM プロバイダーが接続されていません。設定 > エージェント > AI プロバイダーを開き、Builder.io を接続するか、プロバイダーキーを追加してください。",
   "errorMessages.openBuilderSpaceSettings": "Builder スペース設定を開く",
@@ -1333,7 +1335,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "この実行はもう続行できません。続けるにはメッセージを送信してください。",
   "errorMessages.invalidAttachmentNamed":
-    "モデルプロバイダーは、形式またはサイズがサポートされていないため、{{name}} を拒否しました。画像はより小さい PNG、JPEG、GIF、または WebP として書き出してください。文書は対応形式を使うか、関連するテキストを貼り付けて再試行してください。",
+    "モデルプロバイダーが {{name}} を読み取れませんでした。画像には小さい PNG、JPEG、GIF、WebP を使用し、文書には対応形式を使うか関連するテキストを貼り付けてください。URL の場合は、公開アクセス可能で期限切れでないことを確認してから、もう一度添付してください。",
   "recovery.resendVerificationEmail": "アプリアカウントの確認メールを再送信",
   "recovery.sendingVerificationEmail": "送信中...",
   "recovery.verificationEmailRequested":
@@ -2993,10 +2995,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "スキルはまだありません",
   "settingsResources.skills.orgEmpty": "共有スキルはまだありません",
   "settingsResources.skills.add": "スキルを追加",
-  "settingsResources.skills.describe": "エージェントに説明する",
-  "settingsResources.skills.upload": "スキルファイルをアップロード",
-  "settingsResources.skills.describePlaceholder":
-    "プルリクエストのセキュリティ問題をレビューするスキル",
   "settingsResources.skills.personalHint": "あなただけが持っているスキルです。",
   "settingsResources.skills.orgHint":
     "{{org}} の全員と共有されています。スイッチの切り替えはあなたにだけ反映されます。",
@@ -3043,6 +3041,74 @@ const messages: ToolkitAgentChatTranslation = {
     "{{name}} の適用方法を変更できませんでした。",
   "settingsResources.skills.addForMe": "自分用に追加",
   "settingsResources.skills.addForEveryone": "全員用に追加",
+  "settingsResources.skills.import.title": "スキルを追加",
+  "settingsResources.skills.import.intro":
+    "GitHub のリンクやスキルのテキストを貼り付けるか、作りたいものを書くか、ファイルをドロップしてください。",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub のリンク、スキルのテキスト、または説明",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo、SKILL.md、またはスキルにさせたいこと",
+  "settingsResources.skills.import.hintGithub":
+    "このリンクにあるスキルを一覧にして選べるようにします。",
+  "settingsResources.skills.import.hintSkill":
+    "追加する前にスキルを表示します。",
+  "settingsResources.skills.import.hintDescription":
+    "この説明からエージェントがスキルを作成します。",
+  "settingsResources.skills.import.dropHint":
+    "フォルダー、ZIP、Claude の .skill ファイル、または SKILL.md をここにドロップ",
+  "settingsResources.skills.import.chooseFiles": "ファイルを選択",
+  "settingsResources.skills.import.chooseFolder": "フォルダーを選択",
+  "settingsResources.skills.import.cancel": "キャンセル",
+  "settingsResources.skills.import.findSkills": "スキルを探す",
+  "settingsResources.skills.import.preview": "プレビュー",
+  "settingsResources.skills.import.askAgent": "エージェントに作成してもらう",
+  "settingsResources.skills.import.yourFiles": "選択したファイル",
+  "settingsResources.skills.import.pastedText": "貼り付けたテキスト",
+  "settingsResources.skills.import.found_one":
+    "{{source}} に {{count}} 件のスキルが見つかりました。",
+  "settingsResources.skills.import.found_other":
+    "{{source}} に {{count}} 件のスキルが見つかりました。",
+  "settingsResources.skills.import.noneFound":
+    "{{source}} にスキルが見つかりませんでした。スキルは SKILL.md ファイルを含むフォルダーです。",
+  "settingsResources.skills.import.listLabel": "見つかったスキル",
+  "settingsResources.skills.import.files_one": "{{count}} 個のファイル",
+  "settingsResources.skills.import.files_other": "{{count}} 個のファイル",
+  "settingsResources.skills.import.flagsIntro":
+    "追加する前に、警告の付いた行を確認してください。問題がない場合もありますが、スキルにはあなたが書いていない指示が含まれていることがあります。",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} の {{line}} 行目に隠し文字があります",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} の {{line}} 行目に、エージェントに指示を無視させる文があります",
+  "settingsResources.skills.import.flagNetwork":
+    "インターネットにアクセスするスクリプト: {{path}}、{{line}} 行目",
+  "settingsResources.skills.import.skippedBinary_one":
+    "テキストではないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.skippedBinary_other":
+    "テキストではないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.skippedOutside_one":
+    "どのスキルにも含まれないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.skippedOutside_other":
+    "どのスキルにも含まれないファイルを {{count}} 個スキップしました。",
+  "settingsResources.skills.import.back": "戻る",
+  "settingsResources.skills.import.added": "{{name}} を追加しました",
+  "settingsResources.skills.import.addedMany_one":
+    "{{count}} 件のスキルを追加しました",
+  "settingsResources.skills.import.addedMany_other":
+    "{{count}} 件のスキルを追加しました",
+  "settingsResources.skills.import.empty": "ファイルが見つかりませんでした。",
+  "settingsResources.skills.import.oneZip":
+    "ZIP または .skill ファイルは 1 つずつ追加してください。",
+  "settingsResources.skills.import.readFailed":
+    "{{name}} を読み込めませんでした。",
+  "settingsResources.skills.import.tooManyFiles":
+    "ファイルが {{files}} 個あり、上限の 300 個を超えています。",
+  "settingsResources.skills.import.tooLarge":
+    "ファイルの合計が {{size}} で、上限の 10 MB を超えています。",
+  "settingsResources.skills.import.connectGithub": "GitHub を接続",
+  "settingsResources.skills.flagged_one": "警告 {{count}} 件",
+  "settingsResources.skills.flagged_other": "警告 {{count}} 件",
+  "settingsResources.skills.flaggedHint":
+    "追加時に警告が付きました。このスキルを使う前に、これらの行を確認してください。",
   "settingsResources.skills.offFor_other": "{{count}} 人中 {{off}} 人がオフ",
   "settingsResources.skills.onFor_other": "{{count}} 人中 {{on}} 人がオン",
   "settingsResources.skills.ownVersions_other":
@@ -3945,6 +4011,22 @@ const messages: ToolkitAgentChatTranslation = {
     "{{total}} 件中、最後の {{shown}} 件のポイントを表示しています",
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} 件中、最新の {{shown}} 件のポイントを表示しています",
+  "sqlDashboard.waterfallTotal": "合計",
+  "sqlDashboard.waterfallSubtotal": "小計",
+  "sqlDashboard.waterfallIncrease": "増加",
+  "sqlDashboard.waterfallDecrease": "減少",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "描画されなかった行（x または y が数値ではない）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "描画されなかった行（値がない、ゼロ、または負）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "描画されなかった行（同じノードへのリンク）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "描画されなかった行（ループになる）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "描画されなかった行（値が数値ではない）: {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "描画されなかった行（ソース列とターゲット列がない）: {{formattedCount}}",
   "sqlDashboard.collapseDescription": "説明を折りたたむ",
   "sqlDashboard.columnFormat": "形式",
   "sqlDashboard.columnFormatCurrency": "通貨",
@@ -4162,7 +4244,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "再接続",
   "googleServices.retry": "再試行",
   "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
-  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.pillLabel": "すべてのエージェントを接続",
   "connectAgent.copiedLabel": "プロンプトをコピーしました",
   "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
   "connectAgent.menuItem": "エージェントに接続",

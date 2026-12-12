@@ -2,12 +2,13 @@ import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { isValidPanelEvent } from "@agent-native/toolkit/dashboard/panel-events";
 import { timeRangeDays } from "@agent-native/toolkit/dashboard/pivot";
-import type {
-  DashboardAnnotations,
-  DataSourceType,
-  ChartType,
-  PanelEvent,
-  SqlPanel,
+import {
+  PANEL_CHART_TYPES,
+  type DashboardAnnotations,
+  type DataSourceType,
+  type ChartType,
+  type PanelEvent,
+  type SqlPanel,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import {
   DATA_NOTE_KINDS,
@@ -50,19 +51,7 @@ const DATA_SOURCES: DataSourceType[] = [
   "program",
   "postgres",
 ];
-const CHART_TYPES: ChartType[] = [
-  "line",
-  "area",
-  "bar",
-  "metric",
-  "table",
-  "pie",
-  "section",
-  "funnel",
-  "heatmap",
-  "callout",
-  "extension",
-];
+const CHART_TYPES: readonly ChartType[] = PANEL_CHART_TYPES;
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

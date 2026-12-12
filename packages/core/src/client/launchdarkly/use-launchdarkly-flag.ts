@@ -3,21 +3,49 @@ import { useSession } from "../use-session.js";
 
 interface GetLaunchDarklyFlagsResult {
   flags?: Record<string, unknown>;
+  errors?: Record<string, string>;
+}
+
+export interface LaunchDarklyFlagStatus {
+  value: boolean;
+  status: "loading" | "ready" | "error";
+  refetch: () => void;
+}
+
+export function useLaunchDarklyFlagStatus(
+  key: string,
+  defaultValue = false,
+): LaunchDarklyFlagStatus {
+  const { status: session } = useSession();
+  const query = useActionQuery<GetLaunchDarklyFlagsResult>(
+    "get-launchdarkly-flags" as never,
+    { keys: [key], defaultValue } as never,
+    { enabled: session === "authenticated" },
+  );
+  const refetch = () => void query.refetch();
+  if (session === "loading")
+    return { value: defaultValue, status: "loading", refetch };
+  if (session === "unauthenticated")
+    return { value: defaultValue, status: "ready", refetch };
+  if (session !== "authenticated" || query.isError)
+    return { value: defaultValue, status: "error", refetch };
+  if (query.isPending)
+    return { value: defaultValue, status: "loading", refetch };
+  if (query.data.errors?.[key])
+    return { value: defaultValue, status: "error", refetch };
+  const value = query.data?.flags?.[key];
+  return {
+    value: typeof value === "boolean" ? value : defaultValue,
+    status: "ready",
+    refetch,
+  };
 }
 
 export function useLaunchDarklyFlag(
   key: string,
   defaultValue = false,
 ): boolean {
-  const { status } = useSession();
-  const query = useActionQuery<GetLaunchDarklyFlagsResult>(
-    "get-launchdarkly-flags" as never,
-    { keys: [key], defaultValue } as never,
-    { enabled: status === "authenticated" },
-  );
-  if (status !== "authenticated") return defaultValue;
-  const value = query.data?.flags?.[key];
-  return typeof value === "boolean" ? value : defaultValue;
+  return useLaunchDarklyFlagStatus(key, defaultValue).value;
 }
 
 export function useLaunchDarklyFlags(

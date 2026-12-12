@@ -3,7 +3,6 @@ import button from "@agent-native/design-system/parts/button.css?raw";
 import card from "@agent-native/design-system/parts/card.css?raw";
 import field from "@agent-native/design-system/parts/field.css?raw";
 import form from "@agent-native/design-system/parts/form.css?raw";
-import gridBackdrop from "@agent-native/design-system/parts/grid-backdrop.css?raw";
 import input from "@agent-native/design-system/parts/input.css?raw";
 import loadingScreen from "@agent-native/design-system/parts/loading-screen.css?raw";
 import separator from "@agent-native/design-system/parts/separator.css?raw";
@@ -26,7 +25,6 @@ const styles = [
   card,
   field,
   form,
-  gridBackdrop,
   input,
   loadingScreen,
   separator,

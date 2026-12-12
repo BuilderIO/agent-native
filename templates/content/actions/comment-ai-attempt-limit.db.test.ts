@@ -50,7 +50,9 @@ it("reports the attempt limit without changing an unavailable retained operation
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: ROOT_ID,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
@@ -169,7 +171,9 @@ it("persists the attempt-limit message when a Page changes before publication", 
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: rootId,
     ownerEmail: OWNER,
     documentId,

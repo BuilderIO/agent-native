@@ -579,14 +579,14 @@ describe("malformed provider request", () => {
     },
   );
 
-  it("gives a typed attachment rejection smaller and supported-format guidance", () => {
+  it("gives a typed attachment rejection format, size, and URL guidance", () => {
     const normalized = normalizeChatError(
       "Invalid 'input[0].content[1].image_url': image size exceeds limit.",
       "invalid_attachment",
     );
 
     expect(normalized.message).toBe(
-      "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+      "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
     );
     expect(normalized.details).toContain("image_url");
     expect(normalized.message).not.toMatch(/retry/i);
@@ -717,15 +717,21 @@ describe("localizeKnownChatErrorText", () => {
       "provider detail",
       "invalid_attachment",
     );
+    const translate = (key: string, options?: Record<string, unknown>) =>
+      key === "agentChat.errorMessages.invalidAttachment"
+        ? "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format."
+        : interpolate(key, options);
 
+    expect(localizeKnownChatErrorText(normalized.message, translate)).toBe(
+      "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
+    );
     expect(
-      localizeKnownChatErrorText(normalized.message, (key, options) =>
-        key === "agentChat.errorMessages.invalidAttachment"
-          ? "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format."
-          : interpolate(key, options),
+      localizeKnownChatErrorText(
+        "Error: The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+        translate,
       ),
     ).toBe(
-      "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format.",
+      "Fehler: Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
     );
   });
 

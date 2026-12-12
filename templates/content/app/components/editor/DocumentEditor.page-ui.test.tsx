@@ -95,6 +95,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({ useT: () => fixture.t }));
 vi.mock("@agent-native/core/client/feature-flags", () => ({
   useFeatureFlag: () => false,
 }));
+vi.mock("@agent-native/core/client/labs", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/labs")>()),
+  useLab: () => false,
+}));
 vi.mock("@agent-native/core/client/collab", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/collab")
