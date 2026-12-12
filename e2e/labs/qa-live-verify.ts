@@ -21,9 +21,15 @@ import {
   type SignInStage,
 } from "./qa-email-link.ts";
 import {
+  normalizeQaTargetRoute,
   runQaHistoryNavigation,
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
+import {
+  MAIL_SNIPPETS_LAB_KEY,
+  needsMailSnippetsLab,
+  planSnippetsLab,
+} from "./qa-mail-snippets-lab.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
@@ -516,8 +522,9 @@ async function runStep(page: Page, step: Step): Promise<void> {
   }
   const s = interpolate(step);
   if ("goto" in s) {
+    const route = normalizeQaTargetRoute(target.app, s.goto);
     await page.goto(
-      `${appBase}${s.goto.startsWith("/") ? s.goto : `/${s.goto}`}`,
+      `${appBase}${route.startsWith("/") ? route : `/${route}`}`,
       {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
@@ -533,7 +540,12 @@ async function runStep(page: Page, step: Step): Promise<void> {
     await repeatSignIn(page);
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-  else if ("expectUrl" in s) await waitForQaUrl(page, target.app, s.expectUrl);
+  else if ("expectUrl" in s)
+    await waitForQaUrl(
+      page,
+      target.app,
+      normalizeQaTargetRoute(target.app, s.expectUrl),
+    );
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
@@ -784,8 +796,40 @@ async function main() {
     await timed(signInLabel, () => signIn(page));
     identityVerified = true;
     signingIn = false;
+    if (needsMailSnippetsLab(target)) {
+      await timed(`enable lab ${MAIL_SNIPPETS_LAB_KEY}`, async () => {
+        const labStates = readOnlyMode
+          ? {
+              [MAIL_SNIPPETS_LAB_KEY]: {
+                enabled: (
+                  await callAction<Record<string, boolean>>(
+                    page,
+                    "get-labs",
+                    {},
+                    "GET",
+                  )
+                )[MAIL_SNIPPETS_LAB_KEY],
+                source: "read-only",
+              },
+            }
+          : await callAction(page, "get-lab-states", {}, "GET");
+        const plan = planSnippetsLab(labStates, { readOnly: readOnlyMode });
+        if (!plan.enable) return;
+        cleanups.push(async () => {
+          await callAction(page, "set-lab", {
+            key: MAIL_SNIPPETS_LAB_KEY,
+            enabled: plan.restore,
+          });
+        });
+        await callAction(page, "set-lab", {
+          key: MAIL_SNIPPETS_LAB_KEY,
+          enabled: true,
+        });
+      });
+    }
     await timed("open app", async () => {
-      await page.goto(`${appBase}${target.path ?? "/"}`, {
+      const route = normalizeQaTargetRoute(target.app, target.path ?? "/");
+      await page.goto(`${appBase}${route}`, {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
       });

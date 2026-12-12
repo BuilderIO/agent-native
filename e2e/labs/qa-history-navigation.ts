@@ -17,12 +17,40 @@ export function matchesQaUrlExpectation(
   return pathname !== null && pattern.test(pathname + url.search);
 }
 
+export function normalizeQaTargetRoute(app: string, route: string): string {
+  if (app !== "mail-2") return route;
+  return route.replace(
+    /^(\^?\/?(?:mail-2\/)?settings\/?)?mail-settings-writing(?=$|[?\\()#|$])/,
+    "$1app/drafting",
+  );
+}
+
 export function waitForQaUrl(
   page: Pick<Page, "waitForURL">,
   app: string,
   expectation: string,
 ): Promise<void> {
-  const pattern = new RegExp(expectation);
+  const appPath = `/${app}`;
+  const anchored = expectation.startsWith("^");
+  const route = anchored ? expectation.slice(1) : expectation;
+  const appRoot = [
+    appPath,
+    `${appPath}/`,
+    `${appPath}$`,
+    `${appPath}/$`,
+  ].includes(route);
+  const appRootQuery =
+    route.startsWith(`${appPath}\\?`) || route.startsWith(`${appPath}/\\?`);
+  const normalizedExpectation = appRoot
+    ? route.endsWith("$")
+      ? "^/$"
+      : "^/(?:\\?.*)?$"
+    : appRootQuery
+      ? `^/${route.slice(appPath.length).replace(/^\//, "")}`
+      : route.startsWith(`${appPath}/`)
+        ? `${anchored ? "^" : ""}${route.slice(appPath.length)}`
+        : expectation;
+  const pattern = new RegExp(normalizedExpectation);
   return page.waitForURL((url) => matchesQaUrlExpectation(url, app, pattern), {
     timeout: 20_000,
   });
