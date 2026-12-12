@@ -38,9 +38,11 @@ import {
   AreaChart,
   Bar,
   BarChart,
+  Brush,
   CartesianGrid,
   Cell,
   ComposedChart,
+  ErrorBar,
   getRelativeCoordinate,
   Legend,
   Line,
@@ -97,9 +99,11 @@ import {
 } from "../../dashboard/metric-comparison.js";
 import {
   isNumericLikeValue,
+  percentStackApplies,
   type ChartPointLimit,
   type HeatmapKeys,
 } from "../../dashboard/panel-render-contract.js";
+import type { SqlPanelConfig } from "../../dashboard/sql-dashboard-types.js";
 import type {
   SqlPanel,
   ChartType,
@@ -169,7 +173,7 @@ import {
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_TABLE_PAGE_SIZE = 25;
-const EMPTY_DRILLDOWN_SERIES: string[] = [];
+export const EMPTY_DRILLDOWN_SERIES: string[] = [];
 
 export const DEFAULT_COLORS = [
   "var(--brand-blue)",
@@ -189,12 +193,12 @@ const CHART_TOOLTIP_WRAPPER_STYLE: CSSProperties = {
   pointerEvents: "none",
 };
 
-const CHART_TOOLTIP_PROPS = {
+export const CHART_TOOLTIP_PROPS = {
   allowEscapeViewBox: { x: true, y: true },
   wrapperStyle: CHART_TOOLTIP_WRAPPER_STYLE,
 } as const;
 
-const BAR_TOOLTIP_CURSOR_PROPS = {
+export const BAR_TOOLTIP_CURSOR_PROPS = {
   fill: "hsl(var(--muted))",
   fillOpacity: 0.32,
   stroke: "hsl(var(--border))",
@@ -209,7 +213,7 @@ const CHART_LEGEND_WRAPPER_STYLE: CSSProperties = {
   paddingTop: 8,
 };
 
-const CHART_LEGEND_PROPS = {
+export const CHART_LEGEND_PROPS = {
   iconSize: 8,
   wrapperStyle: CHART_LEGEND_WRAPPER_STYLE,
 } as const;
@@ -217,7 +221,11 @@ const CHART_LEGEND_PROPS = {
 const CHART_RESIZE_DEBOUNCE_MS = 50;
 const LEGEND_ACTION_CLOSE_DELAY_MS = 600;
 
-function ChartResponsiveContainer({ children }: { children: ReactNode }) {
+export function ChartResponsiveContainer({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <ResponsiveContainer
       width="100%"
@@ -267,7 +275,7 @@ export function formatSqlChartError(error: unknown): string {
   return readableMessage || "This chart could not be loaded. Try again.";
 }
 
-function stringifyValue(value: unknown): string {
+export function stringifyValue(value: unknown): string {
   if (typeof value === "string") return value;
   if (value == null) return "";
   if (typeof value === "object") return JSON.stringify(value);
@@ -276,7 +284,10 @@ function stringifyValue(value: unknown): string {
     : JSON.stringify(value);
 }
 
-function formatYValue(value: number, formatter?: ChartValueFormatter): string {
+export function formatYValue(
+  value: number,
+  formatter?: ChartValueFormatter,
+): string {
   if (formatter === "currency") return formatDollars(value);
   if (formatter === "percent") {
     const pct = value <= 1 && value >= -1 ? value * 100 : value;
@@ -286,7 +297,7 @@ function formatYValue(value: number, formatter?: ChartValueFormatter): string {
   return value.toLocaleString();
 }
 
-const Y_AXIS_BASE_PROPS = {
+export const Y_AXIS_BASE_PROPS = {
   stroke: "hsl(var(--muted-foreground))",
   fontSize: 12,
   tickLine: false,
@@ -399,6 +410,115 @@ function renderChartYAxes(
 
 function seriesAxisId(plan: DualAxisPlan, key: string): string | undefined {
   return plan.enabled ? plan.sideFor(key) : undefined;
+}
+
+const SERIES_CURVES = {
+  smooth: "monotone",
+  linear: "linear",
+  step: "stepAfter",
+} as const;
+
+function seriesCurve(panel: SqlPanel) {
+  return SERIES_CURVES[panel.config?.curve ?? "smooth"];
+}
+
+/** `stackMode: "percent"` on a chart that reads it, whatever its rows hold. */
+function requestsPercentStack(panel: SqlPanel): boolean {
+  return percentStackApplies(panel.chartType, panel.config, [], []);
+}
+
+/** A percent stack has one share axis, so it never splits series across two. */
+function valueAxisConfig(panel: SqlPanel): SqlPanelConfig | undefined {
+  if (!requestsPercentStack(panel) || !panel.config) return panel.config;
+  const config = { ...panel.config };
+  delete config.rightYKeys;
+  return config;
+}
+
+function PercentYAxis() {
+  return (
+    <YAxis
+      {...Y_AXIS_BASE_PROPS}
+      domain={[0, 1]}
+      tickFormatter={(value: number) => `${Math.round(value * 100)}%`}
+    />
+  );
+}
+
+export function errorBar(panel: SqlPanel, key: string, direction?: "x" | "y") {
+  const errorKey = panel.config?.errorKeys?.[key];
+  if (typeof errorKey !== "string" || !errorKey) return null;
+  // Error columns are in the series' units; a percent stack plots shares.
+  if (requestsPercentStack(panel)) return null;
+  return (
+    <ErrorBar
+      dataKey={errorKey}
+      width={4}
+      strokeWidth={1}
+      stroke="hsl(var(--muted-foreground))"
+      {...(direction ? { direction } : {})}
+      isAnimationActive={false}
+    />
+  );
+}
+
+/**
+ * The rows a brushed chart shows. Recharts indexes a brushed chart's points and
+ * clicks within the window, so a click maps back through `rows`, not all rows.
+ */
+export function useBrushWindow(
+  rows: Record<string, unknown>[],
+  enabled: boolean,
+) {
+  const [brushWindow, setBrushWindow] = useState<{
+    rows: Record<string, unknown>[];
+    start: number;
+    end: number;
+  } | null>(null);
+  const current = brushWindow && brushWindow.rows === rows ? brushWindow : null;
+  // The Brush is controlled by this window: Recharts keeps its own range
+  // across a data change, and clicks would then map into the wrong rows.
+  const startIndex = current?.start ?? 0;
+  const endIndex = current?.end ?? Math.max(rows.length - 1, 0);
+  const visibleRows = useMemo(
+    () =>
+      enabled && current ? rows.slice(current.start, current.end + 1) : rows,
+    [enabled, current, rows],
+  );
+  const onChange = useCallback(
+    (range: { startIndex?: number; endIndex?: number }) => {
+      if (range.startIndex === undefined || range.endIndex === undefined) {
+        return;
+      }
+      setBrushWindow({ rows, start: range.startIndex, end: range.endIndex });
+    },
+    [rows],
+  );
+  return { visibleRows, onChange, startIndex, endIndex };
+}
+
+export function ChartBrush({
+  dataKey,
+  formatLabel,
+  brushWindow,
+}: {
+  dataKey: (row: Record<string, unknown>) => unknown;
+  formatLabel: (value: unknown) => string;
+  brushWindow: ReturnType<typeof useBrushWindow>;
+}) {
+  return (
+    <Brush
+      dataKey={dataKey}
+      height={22}
+      travellerWidth={8}
+      stroke="hsl(var(--muted-foreground))"
+      fill="hsl(var(--card))"
+      tickFormatter={formatLabel}
+      startIndex={brushWindow.startIndex}
+      endIndex={brushWindow.endIndex}
+      onChange={brushWindow.onChange}
+    />
+  );
 }
 
 export function seriesValueFormatter(
@@ -655,7 +775,7 @@ function formatSeriesLabel(value: string): string {
   return truncateLabel(metric || value);
 }
 
-function usesPrometheusPresentation(panel: SqlPanel): boolean {
+export function usesPrometheusPresentation(panel: SqlPanel): boolean {
   return panel.source === "prometheus" || panel.source === "demo";
 }
 
@@ -668,7 +788,7 @@ export function formatSeriesLabelForPanel(
   return usesPrometheusPresentation(panel) ? formatSeriesLabel(value) : value;
 }
 
-function formatXLabel(
+export function formatXLabel(
   value: string,
   panel: SqlPanel,
   includeWeekday = false,
@@ -696,7 +816,10 @@ export function formatSqlChartTooltipLabel(
   return formatXLabel(value, panel, isDailyChartKey(xKey));
 }
 
-function shouldShowLegend(panel: SqlPanel, seriesCount: number): boolean {
+export function shouldShowLegend(
+  panel: SqlPanel,
+  seriesCount: number,
+): boolean {
   return panel.config?.legend !== false && seriesCount > 0;
 }
 
@@ -766,7 +889,7 @@ export function getHiddenSeriesKeysAfterFilter(
   return new Set(keys.filter((key) => key !== filteredKey));
 }
 
-function useSeriesVisibility(keys: string[]): {
+export function useSeriesVisibility(keys: string[]): {
   hiddenKeys: Set<string>;
   visibleKeys: string[];
   toggleSeries: (key: string) => void;
@@ -1002,7 +1125,7 @@ export function ChartFillHeight({ children }: { children: ReactNode }) {
   );
 }
 
-function ChartFrame({
+export function ChartFrame({
   panel,
   legendKeys,
   colors,
@@ -1018,13 +1141,15 @@ function ChartFrame({
   panel: SqlPanel;
   legendKeys: string[];
   colors: string[];
-  hiddenKeys?: Set<string>;
-  onToggleLegendKey?: (key: string) => void;
-  onFilterLegendKey?: (key: string) => void;
-  showCustomLegend?: boolean;
+  hiddenKeys?: Set<string> | undefined;
+  onToggleLegendKey?: ((key: string) => void) | undefined;
+  onFilterLegendKey?: ((key: string) => void) | undefined;
+  showCustomLegend?: boolean | undefined;
   footer?: ReactNode;
-  drilldownItems?: (offset: number, limit: number) => AccessibleDrilldownPage;
-  onDatumClick?: DatumClickHandler;
+  drilldownItems?:
+    | ((offset: number, limit: number) => AccessibleDrilldownPage)
+    | undefined;
+  onDatumClick?: DatumClickHandler | undefined;
   children: ReactNode;
 }) {
   const fill = useContext(ChartFillHeightContext);
@@ -1106,7 +1231,7 @@ export function ChartTooltip({
   stacked,
   seriesOrder,
 }: {
-  active?: boolean;
+  active?: boolean | undefined;
   payload?: Array<{
     color?: string;
     dataKey?: string | number;
@@ -1114,7 +1239,7 @@ export function ChartTooltip({
     value?: unknown;
   }>;
   label?: unknown;
-  coordinate?: { x?: number; y?: number };
+  coordinate?: { x?: number; y?: number } | undefined;
   labelFormatter?: (value: string) => string;
   seriesNameFormatter?: (value: string) => string;
   valueFormatter?: (value: number, name?: string | number) => string;
@@ -1328,7 +1453,7 @@ function chartDrilldownItems(
   return { items, total };
 }
 
-function useChartDrilldownItems(
+export function useChartDrilldownItems(
   rows: Record<string, unknown>[],
   xKey: string,
   seriesKeys: string[],
@@ -1497,7 +1622,7 @@ function ChartDrilldownList({
   );
 }
 
-function rowDatum(
+export function rowDatum(
   rows: Record<string, unknown>[],
   index: unknown,
   xKey: string,
@@ -1593,7 +1718,7 @@ function useChartClick(
   };
 }
 
-function chartSeriesClickProps(
+export function chartSeriesClickProps(
   rows: Record<string, unknown>[],
   xKey: string,
   series: string | undefined,
@@ -2854,6 +2979,7 @@ export function PieRenderer({
             cx="50%"
             cy="50%"
             outerRadius={80}
+            innerRadius={panel.config?.donut === true ? 48 : 0}
             label={(props: any) =>
               `${seriesNameFormatter(String(props.name))} ${((props.percent ?? 0) * 100).toFixed(0)}%`
             }
@@ -2904,7 +3030,7 @@ const LEVEL_CATEGORY_AXIS: CategoryAxisPlan = {
  * every row, shifting later values onto the wrong labels, so null gets its own
  * tick. Rows keep their null: a drill-down filters on the value, not this label.
  */
-function useChartXValue(xKey: string) {
+export function useChartXValue(xKey: string) {
   const noXValueLabel = useT()("sqlDashboard.noXValue");
   return useCallback(
     (row: Record<string, unknown>) => row[xKey] ?? noXValueLabel,
@@ -3102,6 +3228,14 @@ export function BarRenderer({
   const chartMargin = useDataNoteChartMargin(dataNoteLayout.shaded);
   const xPadding = useEventMarkerAxisPadding(eventGroups, rows, xKey);
   const { hiddenKeys, toggleSeries, filterSeries } = useSeriesVisibility(yKeys);
+  const percent = percentStackApplies(
+    panel.chartType,
+    panel.config,
+    rows,
+    yKeys,
+  );
+  const brush = panel.config?.brush === true;
+  const brushWindow = useBrushWindow(rows, brush);
   const drilldownSeriesKeys = useMemo(
     () =>
       panel.config?.pivot
@@ -3115,8 +3249,8 @@ export function BarRenderer({
     [panel.config?.pivot, yKeys, hiddenKeys],
   );
   const dualAxis = useMemo(
-    () => resolveDualAxis(yKeys, panel.config, seriesNameFormatter),
-    [yKeys, panel.config, seriesNameFormatter],
+    () => resolveDualAxis(yKeys, valueAxisConfig(panel), seriesNameFormatter),
+    [yKeys, panel, seriesNameFormatter],
   );
   const valueFormatter = useMemo(
     () =>
@@ -3156,6 +3290,7 @@ export function BarRenderer({
           key={JSON.stringify(yKeys)}
           data={rows}
           margin={chartMargin.margin}
+          stackOffset={percent ? "expand" : undefined}
         >
           {categoryLabels ? (
             <CategoryXAxis
@@ -3165,17 +3300,21 @@ export function BarRenderer({
             />
           ) : (
             <EvenlySpacedXAxis
-              rows={rows}
+              rows={brushWindow.visibleRows}
               dataKey={xValue}
               formatLabel={xLabelFormatter}
               padding={xPadding}
             />
           )}
-          {renderChartYAxes(dualAxis, yFormatter, {
-            rows,
-            keys: yKeys.filter((key) => !hiddenKeys.has(key)),
-            stacked,
-          })}
+          {percent ? (
+            <PercentYAxis />
+          ) : (
+            renderChartYAxes(dualAxis, yFormatter, {
+              rows,
+              keys: yKeys.filter((key) => !hiddenKeys.has(key)),
+              stacked,
+            })
+          )}
           <CartesianGrid
             strokeDasharray="3 3"
             stroke="hsl(var(--border))"
@@ -3219,14 +3358,23 @@ export function BarRenderer({
               hide={hiddenKeys.has(key)}
               isAnimationActive={false}
               {...chartSeriesClickProps(
-                rows,
+                brushWindow.visibleRows,
                 xKey,
                 panel.config?.pivot ? key : undefined,
                 key,
                 onDatumClick,
               )}
-            />
+            >
+              {errorBar(panel, key)}
+            </Bar>
           ))}
+          {brush ? (
+            <ChartBrush
+              dataKey={xValue}
+              formatLabel={xLabelFormatter}
+              brushWindow={brushWindow}
+            />
+          ) : null}
           {renderEventMarkers(
             eventGroups,
             dualAxis.enabled ? "left" : undefined,
@@ -3488,6 +3636,11 @@ export function TimeSeriesRenderer({
   const dataNotes = usePanelDataNotes(panel);
   const { hiddenKeys, visibleKeys, toggleSeries, filterSeries } =
     useSeriesVisibility(yKeys);
+  const percent =
+    chartType === "area" &&
+    percentStackApplies(chartType, panel.config, rows, yKeys);
+  const curve = seriesCurve(panel);
+  const brush = panel.config?.brush === true;
   const drilldownSeriesKeys = useMemo(
     () => (panel.config?.pivot ? visibleKeys : EMPTY_DRILLDOWN_SERIES),
     [panel.config?.pivot, visibleKeys],
@@ -3497,8 +3650,8 @@ export function TimeSeriesRenderer({
     [panel.config?.pivot, visibleKeys],
   );
   const dualAxis = useMemo(
-    () => resolveDualAxis(yKeys, panel.config, seriesNameFormatter),
-    [yKeys, panel.config, seriesNameFormatter],
+    () => resolveDualAxis(yKeys, valueAxisConfig(panel), seriesNameFormatter),
+    [yKeys, panel, seriesNameFormatter],
   );
   const valueFormatter = useMemo(
     () =>
@@ -3533,7 +3686,15 @@ export function TimeSeriesRenderer({
   const eventGroups = useEventMarkerGroups(panelEvents, chartRows, xKey);
   const chartMargin = useDataNoteChartMargin(dataNoteLayout.shaded);
   const xPadding = useEventMarkerAxisPadding(eventGroups, chartRows, xKey);
-  const chartClick = useChartClick(chartRows, xKey, onDatumClick);
+  const brushWindow = useBrushWindow(chartRows, brush);
+  const chartClick = useChartClick(brushWindow.visibleRows, xKey, onDatumClick);
+  const brushControl = brush ? (
+    <ChartBrush
+      dataKey={xValue}
+      formatLabel={xLabelFormatter}
+      brushWindow={brushWindow}
+    />
+  ) : null;
 
   if (chartType === "line") {
     return (
@@ -3562,7 +3723,7 @@ export function TimeSeriesRenderer({
           >
             {chartClick.locator}
             <EvenlySpacedXAxis
-              rows={chartRows}
+              rows={brushWindow.visibleRows}
               dataKey={xValue}
               formatLabel={xLabelFormatter}
               padding={xPadding}
@@ -3601,7 +3762,7 @@ export function TimeSeriesRenderer({
             {series.map((item, i) => (
               <Line
                 key={item.solidKey}
-                type="monotone"
+                type={curve}
                 dataKey={item.solidKey}
                 name={seriesNameFormatter(item.key)}
                 yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3611,19 +3772,21 @@ export function TimeSeriesRenderer({
                 hide={hiddenKeys.has(item.key)}
                 isAnimationActive={false}
                 {...chartSeriesClickProps(
-                  chartRows,
+                  brushWindow.visibleRows,
                   xKey,
                   panel.config?.pivot ? item.key : undefined,
                   item.solidKey,
                   onDatumClick,
                 )}
-              />
+              >
+                {errorBar(panel, item.key)}
+              </Line>
             ))}
             {series.map((item, i) =>
               item.partialKey ? (
                 <Line
                   key={item.partialKey}
-                  type="monotone"
+                  type={curve}
                   dataKey={item.partialKey}
                   name={seriesNameFormatter(item.key)}
                   yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3634,7 +3797,7 @@ export function TimeSeriesRenderer({
                   hide={hiddenKeys.has(item.key)}
                   isAnimationActive={false}
                   {...chartSeriesClickProps(
-                    chartRows,
+                    brushWindow.visibleRows,
                     xKey,
                     panel.config?.pivot ? item.key : undefined,
                     item.partialKey,
@@ -3648,6 +3811,7 @@ export function TimeSeriesRenderer({
               dualAxis.enabled ? "left" : undefined,
               setEventHovered,
             )}
+            {brushControl}
           </LineChart>
         </ChartResponsiveContainer>
       </ChartFrame>
@@ -3679,6 +3843,7 @@ export function TimeSeriesRenderer({
           key={JSON.stringify(yKeys)}
           data={chartRows}
           margin={chartMargin.margin}
+          stackOffset={percent ? "expand" : undefined}
           {...chartClick.props}
         >
           {chartClick.locator}
@@ -3708,16 +3873,20 @@ export function TimeSeriesRenderer({
             </defs>
           )}
           <EvenlySpacedXAxis
-            rows={chartRows}
+            rows={brushWindow.visibleRows}
             dataKey={xValue}
             formatLabel={xLabelFormatter}
             padding={xPadding}
           />
-          {renderChartYAxes(dualAxis, yFormatter, {
-            rows,
-            keys: visibleKeys,
-            stacked,
-          })}
+          {percent ? (
+            <PercentYAxis />
+          ) : (
+            renderChartYAxes(dualAxis, yFormatter, {
+              rows,
+              keys: visibleKeys,
+              stacked,
+            })
+          )}
           <CartesianGrid
             strokeDasharray="3 3"
             stroke="hsl(var(--border))"
@@ -3749,7 +3918,7 @@ export function TimeSeriesRenderer({
           {series.map((item, i) => (
             <Area
               key={item.solidKey}
-              type="monotone"
+              type={curve}
               dataKey={item.solidKey}
               name={seriesNameFormatter(item.key)}
               yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3761,7 +3930,7 @@ export function TimeSeriesRenderer({
               hide={hiddenKeys.has(item.key)}
               isAnimationActive={false}
               {...chartSeriesClickProps(
-                chartRows,
+                brushWindow.visibleRows,
                 xKey,
                 panel.config?.pivot ? item.key : undefined,
                 item.solidKey,
@@ -3773,7 +3942,7 @@ export function TimeSeriesRenderer({
             item.partialKey ? (
               <Area
                 key={item.partialKey}
-                type="monotone"
+                type={curve}
                 dataKey={item.partialKey}
                 name={seriesNameFormatter(item.key)}
                 yAxisId={seriesAxisId(dualAxis, item.key)}
@@ -3786,7 +3955,7 @@ export function TimeSeriesRenderer({
                 hide={hiddenKeys.has(item.key)}
                 isAnimationActive={false}
                 {...chartSeriesClickProps(
-                  chartRows,
+                  brushWindow.visibleRows,
                   xKey,
                   panel.config?.pivot ? item.key : undefined,
                   item.partialKey,
@@ -3800,6 +3969,7 @@ export function TimeSeriesRenderer({
             dualAxis.enabled ? "left" : undefined,
             setEventHovered,
           )}
+          {brushControl}
         </AreaChart>
       </ChartResponsiveContainer>
     </ChartFrame>
