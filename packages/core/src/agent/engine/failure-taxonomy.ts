@@ -1,10 +1,14 @@
-import { classifyTerminalErrorCode } from "./error-detail.js";
+import {
+  classifyTerminalErrorCode,
+  isCreditsLimitErrorCode,
+} from "./error-detail.js";
 
 export const AGENT_FAILURE_TAXONOMY_CODES = [
   "provider_network_error",
   "provider_config_error",
   "overloaded_error",
   "authentication_error",
+  "quota_exhausted",
   "unknown",
 ] as const;
 
@@ -25,12 +29,16 @@ const LABELS: Record<AgentFailureTaxonomyCode, string> = {
   provider_config_error: "Model reasoning_effort with tools",
   overloaded_error: "Provider overloaded_error",
   authentication_error: "Missing provider authentication",
+  quota_exhausted: "Builder credit limit reached",
   unknown: "Unclassified failure",
 };
 
 function knownCode(value: unknown): AgentFailureTaxonomyCode | undefined {
   const normalized =
     typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (isCreditsLimitErrorCode(normalized)) {
+    return "quota_exhausted";
+  }
   if (
     normalized === "provider_network_error" ||
     normalized === "connection_error" ||

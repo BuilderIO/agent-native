@@ -36,6 +36,20 @@ describe("classifyAgentFailure", () => {
     ).toBe("authentication_error");
   });
 
+  it("classifies explicit Builder credit limits as quota exhaustion", () => {
+    expect(
+      classifyAgentFailure({
+        runId: "run-credit-limit",
+        errorCode: "credits-limit-monthly",
+      }),
+    ).toMatchObject({
+      code: "quota_exhausted",
+      label: "Builder credit limit reached",
+      regime: "interactive",
+      source: "error_code",
+    });
+  });
+
   it("uses the durable job namespace to separate scheduled runs", () => {
     expect(
       classifyAgentFailure({
