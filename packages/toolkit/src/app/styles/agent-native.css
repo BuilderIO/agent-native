@@ -13,7 +13,7 @@
  *     other scoped overrides on subtrees).
  *   - Full shadcn/ui animation utilities via tw-animate-css (animate-in,
  *     animate-out, fade, zoom, slide, spin) plus accordion keyframes.
- *   - The official typography plugin.
+ *   - The official typography plugin, through `typography-plugin.mjs`.
  *
  * Templates remain in control of their own colour palette: they only need
  * to define the raw `--background`, `--foreground`, etc. variables — this
@@ -29,7 +29,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@plugin "@tailwindcss/typography";
+@plugin "./typography-plugin.mjs";
 
 @import "tw-animate-css";
 

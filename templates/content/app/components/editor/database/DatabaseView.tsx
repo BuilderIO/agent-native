@@ -1193,6 +1193,34 @@ function DatabaseTable({
     () => activeDatabaseView(viewConfig),
     [viewConfig],
   );
+  const onViewTabsConfigChange = useStableCallback(
+    (next: ContentDatabaseViewConfig) => handleViewConfigChange(next),
+  );
+  const onViewTabsCreateFormView = useStableCallback(
+    (name: string) => void createFormView(name),
+  );
+  const onViewTabsIconChange = useStableCallback(
+    (viewId: string, icon: ContentDatabaseView["icon"]) =>
+      handleViewIconChange(viewId, icon),
+  );
+  const onViewTabsSelect = useStableCallback((viewId: string) =>
+    selectPersonalView(viewId),
+  );
+  const viewTabLink = useStableCallback((viewId: string) =>
+    linkedViews
+      ? `${window.location.origin}${window.location.pathname}?${databaseSearchParamsWithSelectedView(
+          searchParams,
+          viewSelectionSearchParam,
+          viewId,
+        )}`
+      : `${window.location.origin}${appPath(
+          contentRecentHref({
+            documentId: document.id,
+            databaseId,
+            viewId,
+          }),
+        )}`,
+  );
   const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
   const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
   const viewNestsSubItems =
@@ -4190,29 +4218,15 @@ function DatabaseTable({
             assetScopeDocumentId={databaseDocumentId}
             viewConfig={viewConfig}
             canEdit={effectiveCanEdit && (!linkedViewsKey || !!saveLinkedViews)}
-            onViewConfigChange={handleViewConfigChange}
+            onViewConfigChange={onViewTabsConfigChange}
             onCreateFormView={
               databaseId && !linkedViewsKey
-                ? (name) => void createFormView(name)
+                ? onViewTabsCreateFormView
                 : undefined
             }
-            onViewIconChange={handleViewIconChange}
-            onViewSelect={selectPersonalView}
-            viewLink={(viewId) =>
-              linkedViews
-                ? `${window.location.origin}${window.location.pathname}?${databaseSearchParamsWithSelectedView(
-                    searchParams,
-                    viewSelectionSearchParam,
-                    viewId,
-                  )}`
-                : `${window.location.origin}${appPath(
-                    contentRecentHref({
-                      documentId: document.id,
-                      databaseId,
-                      viewId,
-                    }),
-                  )}`
-            }
+            onViewIconChange={onViewTabsIconChange}
+            onViewSelect={onViewTabsSelect}
+            viewLink={viewTabLink}
           />
         ) : null}
         <ContentTableToolbar className="ms-auto sm:shrink-0">
@@ -7255,6 +7269,35 @@ function DatabaseTableView({
           : undefined,
     };
   }
+  const onHeaderSortsChange = useStableCallback(onSortsChange);
+  const onHeaderFiltersChange = useStableCallback(onFiltersChange);
+  const onHeaderPropertyHiddenChange = useStableCallback(
+    onPropertyHiddenChange,
+  );
+  const onHeaderPointerDown = useStableCallback(
+    (
+      definition: DocumentProperty["definition"],
+      event: ReactPointerEvent<HTMLElement>,
+    ) => startPropertyPointerDrag(definition, event),
+  );
+  const onHeaderResize = useStableCallback(
+    (id: string, event: ReactPointerEvent) =>
+      onResizeColumn(
+        id,
+        {
+          width: columnWidth(id, columnWidths),
+          min: databaseTableColumnSizing(columnSizings, id).min,
+        },
+        event,
+      ),
+  );
+  const onHeaderFit = useStableCallback((id: string) => fitColumnToContent(id));
+  const onHeaderMove = useStableCallback(
+    (id: string, direction: "left" | "right") => {
+      const moves = columnMoves(id);
+      (direction === "left" ? moves.onMoveLeft : moves.onMoveRight)?.();
+    },
+  );
   const rowDraggingEnabled =
     canEdit &&
     rowsAreManuallyOrdered &&
@@ -7941,11 +7984,11 @@ function DatabaseTableView({
                     />
                   }
                   propertyCells={properties.map((property) => {
+                    const moves = columnMoves(property.definition.id);
                     return (
-                      <DatabasePropertyHeader
-                        readOnlyPresentation={canEditRows}
-                        {...columnMoves(property.definition.id)}
+                      <DatabasePropertyHeaderCell
                         key={property.definition.id}
+                        readOnlyPresentation={canEditRows}
                         property={property}
                         width={columnWidth(
                           property.definition.id,
@@ -7967,29 +8010,15 @@ function DatabaseTableView({
                         }
                         sorts={sorts}
                         filters={filters}
-                        onSortsChange={onSortsChange}
-                        onFiltersChange={onFiltersChange}
-                        onPropertyHiddenChange={onPropertyHiddenChange}
-                        onPointerDown={(event) =>
-                          startPropertyPointerDrag(property.definition, event)
-                        }
-                        onResize={(event) =>
-                          onResizeColumn(
-                            property.definition.id,
-                            {
-                              width: columnWidth(
-                                property.definition.id,
-                                columnWidths,
-                              ),
-                              min: databaseTableColumnSizing(
-                                columnSizings,
-                                property.definition.id,
-                              ).min,
-                            },
-                            event,
-                          )
-                        }
-                        onFit={() => fitColumnToContent(property.definition.id)}
+                        canMoveLeft={!!moves.onMoveLeft}
+                        canMoveRight={!!moves.onMoveRight}
+                        onSortsChange={onHeaderSortsChange}
+                        onFiltersChange={onHeaderFiltersChange}
+                        onPropertyHiddenChange={onHeaderPropertyHiddenChange}
+                        onColumnPointerDown={onHeaderPointerDown}
+                        onColumnResize={onHeaderResize}
+                        onColumnFit={onHeaderFit}
+                        onColumnMove={onHeaderMove}
                       />
                     );
                   })}
@@ -11752,6 +11781,9 @@ function DatabaseTableFooter({
     calculation: DatabaseColumnCalculation | null,
   ) => void;
 }) {
+  const onCellCalculationChange = useStableCallback(onCalculationChange);
+  const columnCalculations: Partial<Record<string, DatabaseColumnCalculation>> =
+    calculations;
   if (totalCount === 0 && !constrained) return null;
 
   return (
@@ -11770,78 +11802,103 @@ function DatabaseTableFooter({
         </div>
       }
       propertyCells={properties.map((property) => {
-        const calculation = calculations[property.definition.id] ?? null;
-        const result = calculation
-          ? databaseColumnCalculationResult(calculation, items, property)
-          : null;
-        const options = databaseCalculationOptionsForProperty(property);
+        const calculation = columnCalculations[property.definition.id] ?? null;
         return (
-          <div
+          <DatabaseFooterCalculationCell
             key={property.definition.id}
-            className="flex h-6 min-w-0 items-center border-r border-border/30 px-1"
-          >
-            {canEdit ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label={`Calculate ${property.definition.name}`}
-                    className={cn(
-                      "flex h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                      calculation
-                        ? "text-muted-foreground/70"
-                        : "justify-center text-muted-foreground/35 opacity-0 transition-opacity group-hover/footer:opacity-100 focus-visible:opacity-100",
-                    )}
-                  >
-                    {result ? (
-                      <>
-                        <span className="truncate">{result}</span>
-                        <IconChevronDown className="ml-auto size-3.5 shrink-0 opacity-55" />
-                      </>
-                    ) : (
-                      <IconPlus className="size-3.5" />
-                    )}
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-44">
-                  <DropdownMenuLabel>Calculate</DropdownMenuLabel>
-                  {options.map((option) => (
-                    <DropdownMenuItem
-                      key={option.value}
-                      onSelect={() =>
-                        onCalculationChange(
-                          property.definition.id,
-                          option.value,
-                        )
-                      }
-                    >
-                      <span className="flex-1">{option.label}</span>
-                      {calculation === option.value ? (
-                        <IconCheck className="size-4 text-muted-foreground" />
-                      ) : null}
-                    </DropdownMenuItem>
-                  ))}
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={!calculation}
-                    onSelect={() =>
-                      onCalculationChange(property.definition.id, null)
-                    }
-                  >
-                    Clear
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <span className="truncate px-1">{result}</span>
-            )}
-          </div>
+            property={property}
+            calculation={calculation}
+            result={
+              calculation
+                ? databaseColumnCalculationResult(calculation, items, property)
+                : null
+            }
+            canEdit={canEdit}
+            onCalculationChange={onCellCalculationChange}
+          />
         );
       })}
       actions={canEdit ? <div className="h-6" /> : null}
     />
   );
 }
+
+const DatabaseFooterCalculationCell = memo(
+  function DatabaseFooterCalculationCell({
+    property,
+    calculation,
+    result,
+    canEdit,
+    onCalculationChange,
+  }: {
+    property: DocumentProperty;
+    calculation: DatabaseColumnCalculation | null;
+    result: ReturnType<typeof databaseColumnCalculationResult> | null;
+    canEdit: boolean;
+    onCalculationChange: (
+      key: ColumnKey,
+      calculation: DatabaseColumnCalculation | null,
+    ) => void;
+  }) {
+    const options = databaseCalculationOptionsForProperty(property);
+    return (
+      <div className="flex h-6 min-w-0 items-center border-r border-border/30 px-1">
+        {canEdit ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={`Calculate ${property.definition.name}`}
+                className={cn(
+                  "flex h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  calculation
+                    ? "text-muted-foreground/70"
+                    : "justify-center text-muted-foreground/35 opacity-0 transition-opacity group-hover/footer:opacity-100 focus-visible:opacity-100",
+                )}
+              >
+                {result ? (
+                  <>
+                    <span className="truncate">{result}</span>
+                    <IconChevronDown className="ml-auto size-3.5 shrink-0 opacity-55" />
+                  </>
+                ) : (
+                  <IconPlus className="size-3.5" />
+                )}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-44">
+              <DropdownMenuLabel>Calculate</DropdownMenuLabel>
+              {options.map((option) => (
+                <DropdownMenuItem
+                  key={option.value}
+                  onSelect={() =>
+                    onCalculationChange(property.definition.id, option.value)
+                  }
+                >
+                  <span className="flex-1">{option.label}</span>
+                  {calculation === option.value ? (
+                    <IconCheck className="size-4 text-muted-foreground" />
+                  ) : null}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                disabled={!calculation}
+                onSelect={() =>
+                  onCalculationChange(property.definition.id, null)
+                }
+              >
+                Clear
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <span className="truncate px-1">{result}</span>
+        )}
+      </div>
+    );
+  },
+);
 
 export function databaseResultCountLabel(
   visibleCount: number,
@@ -15348,7 +15405,7 @@ export function databaseBoardOptionForGroup(group: DatabaseBoardGroup) {
   );
 }
 
-function DatabaseViewTabs({
+const DatabaseViewTabs = memo(function DatabaseViewTabs({
   assetScopeDocumentId,
   viewConfig,
   canEdit,
@@ -15814,7 +15871,7 @@ function DatabaseViewTabs({
       ) : null}
     </div>
   );
-}
+});
 
 function DatabaseNameHeader({
   readOnlyPresentation = false,
@@ -16734,6 +16791,45 @@ function useTruncatedHeaderTooltip() {
     },
   };
 }
+
+const DatabasePropertyHeaderCell = memo(function DatabasePropertyHeaderCell({
+  canMoveLeft,
+  canMoveRight,
+  onColumnPointerDown,
+  onColumnResize,
+  onColumnFit,
+  onColumnMove,
+  ...header
+}: Omit<
+  Parameters<typeof DatabasePropertyHeader>[0],
+  "onPointerDown" | "onResize" | "onFit" | "onMoveLeft" | "onMoveRight"
+> & {
+  canMoveLeft: boolean;
+  canMoveRight: boolean;
+  onColumnPointerDown: (
+    definition: DocumentProperty["definition"],
+    event: ReactPointerEvent<HTMLElement>,
+  ) => void;
+  onColumnResize: (id: string, event: ReactPointerEvent) => void;
+  onColumnFit: (id: string) => void;
+  onColumnMove: (id: string, direction: "left" | "right") => void;
+}) {
+  const { definition } = header.property;
+  return (
+    <DatabasePropertyHeader
+      {...header}
+      onPointerDown={(event) => onColumnPointerDown(definition, event)}
+      onResize={(event) => onColumnResize(definition.id, event)}
+      onFit={() => onColumnFit(definition.id)}
+      {...(canMoveLeft
+        ? { onMoveLeft: () => onColumnMove(definition.id, "left") }
+        : {})}
+      {...(canMoveRight
+        ? { onMoveRight: () => onColumnMove(definition.id, "right") }
+        : {})}
+    />
+  );
+});
 
 function DatabasePropertyHeader({
   readOnlyPresentation = false,
