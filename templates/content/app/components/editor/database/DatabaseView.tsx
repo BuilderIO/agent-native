@@ -16821,12 +16821,12 @@ const DatabasePropertyHeaderCell = memo(function DatabasePropertyHeaderCell({
       onPointerDown={(event) => onColumnPointerDown(definition, event)}
       onResize={(event) => onColumnResize(definition.id, event)}
       onFit={() => onColumnFit(definition.id)}
-      onMoveLeft={
-        canMoveLeft ? () => onColumnMove(definition.id, "left") : undefined
-      }
-      onMoveRight={
-        canMoveRight ? () => onColumnMove(definition.id, "right") : undefined
-      }
+      {...(canMoveLeft
+        ? { onMoveLeft: () => onColumnMove(definition.id, "left") }
+        : {})}
+      {...(canMoveRight
+        ? { onMoveRight: () => onColumnMove(definition.id, "right") }
+        : {})}
     />
   );
 });
