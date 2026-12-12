@@ -2786,12 +2786,10 @@ function messageHasVisibleAssistantOutput(
   );
 }
 
-function textLength(message: AgentMessage): number {
-  return message.parts.reduce(
-    (length, part) =>
-      part.type === "text" ? length + part.text.length : length,
-    0,
-  );
+function textOf(message: AgentMessage): string {
+  return message.parts
+    .map((part) => (part.type === "text" ? part.text : ""))
+    .join("");
 }
 
 function eventHasVisibleAssistantOutput(
@@ -10127,7 +10125,7 @@ export function AgentKitChat({
       string,
       { sequence: number; kind: "message" | "text" | "widget"; start: number }[]
     >();
-    const streamedLength = new Map<string, number>();
+    const streamed = new Map<string, string>();
     const createdSequence = new Map<string, number>();
     const assistantMessageIds = new Set(
       thread.messages
@@ -10140,28 +10138,42 @@ export function AgentKitChat({
         !createdSequence.has(event.message.id)
       ) {
         createdSequence.set(event.message.id, event.sequence);
-        streamedLength.set(event.message.id, textLength(event.message));
+        streamed.set(event.message.id, textOf(event.message));
       }
       if (event.type === "message.replaced") {
-        // The replacement keeps a prefix of what streamed. Text past it is
-        // gone, so it no longer ends the run's work and hides the live row.
-        const kept = textLength(event.message);
-        streamedLength.set(event.message.id, kept);
-        const output = outputs.get(event.message.id);
-        if (output) {
-          outputs.set(
-            event.message.id,
-            output.filter(
-              (entry) => entry.kind !== "text" || entry.start < kept,
-            ),
-          );
+        // A withdrawn draft keeps a prefix of what streamed, and text past it
+        // no longer ends the run's work. Any other replacement withdraws all
+        // streamed text and is itself the reply's latest output.
+        const id = event.message.id;
+        const kept = textOf(event.message);
+        const prefix = (streamed.get(id) ?? "").startsWith(kept);
+        streamed.set(id, kept);
+        const output = (outputs.get(id) ?? []).filter(
+          (entry) =>
+            entry.kind !== "text" || (prefix && entry.start < kept.length),
+        );
+        if (
+          !prefix &&
+          messageHasVisibleAssistantOutput(
+            event.message,
+            messageRenderer,
+            textRenderer,
+            dataRenderer,
+            widgetRenderer,
+            widgetRenderers,
+            messagePartRenderers,
+          )
+        ) {
+          output.push({ sequence: event.sequence, kind: "text", start: 0 });
         }
+        outputs.set(id, output);
         continue;
       }
       let start = 0;
       if (event.type === "message.delta") {
-        start = streamedLength.get(event.messageId) ?? 0;
-        streamedLength.set(event.messageId, start + event.text.length);
+        const text = streamed.get(event.messageId) ?? "";
+        start = text.length;
+        streamed.set(event.messageId, text + event.text);
       }
       if (
         !eventHasVisibleAssistantOutput(

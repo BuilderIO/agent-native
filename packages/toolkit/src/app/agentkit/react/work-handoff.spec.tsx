@@ -697,4 +697,36 @@ describe("a draft a final-answer check withdraws", () => {
     expect(follows(row, message)).toBe(true);
     expect(container.textContent).not.toContain("Draft");
   });
+
+  it("orders the steps before a replacement that rewrites the draft", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        reply(2),
+        event(3, {
+          type: "message.delta",
+          messageId: "reply",
+          text: "Draft answer.",
+        }),
+        step(4, "revenue", "running"),
+        step(5, "revenue", "completed"),
+        step(6, "orders", "running"),
+        step(7, "orders", "completed"),
+        withdraw(8, [{ type: "text", text: "Revenue rose 4% this week." }]),
+      ],
+      { text: MarkdownText },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    const rows = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ];
+    // The rewrite is the reply's latest output, so no step row follows it
+    // the way one follows text that is still the latest.
+    expect(rows.filter((row) => !row.hidden && follows(row, message))).toEqual(
+      [],
+    );
+    expect(container.textContent).not.toContain("Draft");
+  });
 });
