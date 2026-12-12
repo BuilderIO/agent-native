@@ -49,6 +49,7 @@ import {
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconAlertCircle,
+  IconAlertTriangle,
   IconArrowUpRight,
   IconDots,
   IconDownload,
@@ -67,6 +68,7 @@ import {
   getLeafResources,
   type LeafResourceNode,
 } from "./ResourceTree.js";
+import { skillFlagText, storedSkillFlags } from "./skill-import-files.js";
 import {
   RequireSkillDialog,
   SkillColumnHeadings,
@@ -555,6 +557,7 @@ function ResourceSettingsRow({
     !skill &&
     source === "workspace" &&
     metadataSource(resource) === DISPATCH_RESOURCE_METADATA_SOURCE;
+  const flags = skill ? storedSkillFlags(resource.metadata) : [];
 
   return (
     <div
@@ -594,6 +597,33 @@ function ResourceSettingsRow({
         </span>
       </button>
       {scopeLabel && <Badge variant="outline">{scopeLabel}</Badge>}
+      {flags.length > 0 && (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Badge
+              variant="outline"
+              tabIndex={0}
+              data-skill-flagged
+              className="gap-1 border-amber-500/40 text-amber-700 dark:text-amber-300"
+            >
+              <IconAlertTriangle className="size-3" />
+              {t("agentChat.settingsResources.skills.flagged", {
+                count: flags.length,
+              })}
+            </Badge>
+          </TooltipTrigger>
+          <TooltipContent className="max-w-xs space-y-1">
+            <p>{t("agentChat.settingsResources.skills.flaggedHint")}</p>
+            <ul className="list-disc ps-4">
+              {flags.map((flag) => (
+                <li key={`${flag.kind}:${flag.path}:${flag.line}`}>
+                  {skillFlagText(t, flag)}
+                </li>
+              ))}
+            </ul>
+          </TooltipContent>
+        </Tooltip>
+      )}
       {fromDispatch && (
         <Tooltip>
           <TooltipTrigger asChild>
