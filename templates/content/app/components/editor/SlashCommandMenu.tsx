@@ -3,7 +3,15 @@ import {
   isLabStateEnabled,
   useLabStates,
 } from "@agent-native/core/client/labs";
-import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
+import {
+  preparePromptComposerAgentHandoff,
+  useSendToAgentChat,
+} from "@agent-native/toolkit/app/chat";
+import type {
+  PromptComposerFile,
+  PromptComposerSubmitOptions,
+  Reference,
+} from "@agent-native/toolkit/app/chat/composer/index";
 import type {
   ContentDatabaseSummary,
   CreateInlineDatabaseResponse,
@@ -1068,25 +1076,44 @@ export function SlashCommandMenu({
   );
 
   const submitGeneratePrompt = useCallback(
-    (prompt: string) => {
+    async (
+      prompt: string,
+      files: PromptComposerFile[],
+      references: Reference[],
+      options: PromptComposerSubmitOptions,
+    ) => {
       const trimmed = prompt.trim();
       if (!trimmed) return;
-      const allowed = runGeneratePromptIfAllowed(suggestingRef.current, () => {
-        if (!documentId) {
-          toast.error(t("editor.noDocumentSelected"));
-          return;
-        }
+      if (!runGeneratePromptIfAllowed(suggestingRef.current, () => {})) {
         setGenerateOpen(false);
-        const content = (editor.storage as any).markdown.getMarkdown();
+        return;
+      }
+      if (!documentId) {
+        toast.error(t("editor.noDocumentSelected"));
+        return;
+      }
+      const handoff = await preparePromptComposerAgentHandoff(
+        files,
+        options,
+        t("agentChat.composer.submitFailed"),
+      );
+      const content = (
+        editor.storage as unknown as { markdown: { getMarkdown: () => string } }
+      ).markdown.getMarkdown();
+      const allowed = runGeneratePromptIfAllowed(suggestingRef.current, () => {
+        setGenerateOpen(false);
         send({
+          ...handoff,
+          references,
+          model: options.model,
+          engine: options.engine,
+          effort: options.effort,
           message: trimmed,
           context: `The user is asking you to generate content for their document (id: ${documentId}). Use the update-document action to write the generated markdown content. Do NOT use db-exec or raw SQL - use \`update-document --id ${documentId} --content "..."\` (and \`--title\` if appropriate).${content ? `\n\nCurrent document content:\n${content}` : "\n\nThe document is currently empty."}`,
           submit: true,
         });
       });
-      if (!allowed) {
-        setGenerateOpen(false);
-      }
+      if (!allowed) setGenerateOpen(false);
     },
     [documentId, editor, send, t],
   );
@@ -1837,7 +1864,7 @@ export function SlashCommandMenu({
                   to: inlineGenerate.to,
                 })
                 .run();
-              submitGeneratePrompt(inlineGenerate.prompt);
+              void submitGeneratePrompt(inlineGenerate.prompt, [], [], {});
             })
           ) {
             return;
@@ -2088,6 +2115,7 @@ export function SlashCommandMenu({
                 autoFocus
                 requireAgentEngine
                 disabled={isGenerating}
+                inlineTextAttachments={false}
                 placeholder={t("editor.describeWhatToGenerate")}
                 draftScope={`content:generate:${documentId ?? "document"}`}
                 onSubmit={submitGeneratePrompt}

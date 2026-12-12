@@ -100,6 +100,7 @@ export function NewDashboardDialog({
         </p>
         <PromptComposer
           contextMenuItems={contextMenuItems}
+          inlineTextAttachments={false}
           autoFocus
           requireAgentEngine
           disabled={isGenerating}

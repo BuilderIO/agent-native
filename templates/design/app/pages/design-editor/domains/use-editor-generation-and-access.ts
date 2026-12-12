@@ -47,6 +47,7 @@ import {
 import { designEditorCommandKey } from "@/hooks/use-navigation-state";
 import { useQuestionFlow } from "@/hooks/use-question-flow";
 import { readPreviousRunBaseline } from "@/lib/agent-run-status";
+import { isAttachmentOnlyGeneration } from "@/lib/attachment-only-generation";
 import {
   publishClipboardContentMutation,
   type ClipboardContentMutationOrigin,
@@ -303,10 +304,13 @@ export function useEditorGenerationAndAccess({
   const rememberPendingGenerationForRetry = useCallback(
     (autoRetry = true) => {
       const pending = readPendingGeneration(id);
-      if (!pending?.prompt) return null;
+      if (!pending) return null;
+      const files = Array.isArray(pending.files) ? pending.files : [];
+      if (!pending.prompt && !isAttachmentOnlyGeneration(pending.prompt, files))
+        return null;
       const retryable = {
-        prompt: pending.prompt,
-        files: Array.isArray(pending.files) ? pending.files : [],
+        prompt: pending.prompt ?? "",
+        files,
         model: pending.model,
         engine: pending.engine,
         effort: pending.effort,
@@ -443,7 +447,13 @@ export function useEditorGenerationAndAccess({
           return;
         }
 
-        if (outputState !== "has_output") {
+        const settledWithoutOutput =
+          outputState === "no_output" &&
+          isAttachmentOnlyGeneration(
+            completedPending?.prompt,
+            completedPending?.files ?? [],
+          );
+        if (outputState !== "has_output" && !settledWithoutOutput) {
           const preservedForRetry = rememberPendingGenerationForRetry(false);
           clearPendingGeneration(id);
           setHasPendingGeneration(false);
