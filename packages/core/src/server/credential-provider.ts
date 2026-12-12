@@ -170,7 +170,10 @@ export class CredentialStoreLookupError extends PublicServerError {
   readonly retryable = false;
 
   constructor(cause: unknown) {
-    super("Internal server error", { cause });
+    super(
+      "Could not read your saved connections. Reconnect the connection if the issue continues.",
+      { cause },
+    );
     this.name = "CredentialStoreLookupError";
   }
 }
