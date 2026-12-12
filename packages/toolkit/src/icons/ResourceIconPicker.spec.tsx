@@ -344,4 +344,47 @@ describe("ResourceIconPicker uploads", () => {
     ).not.toBeNull();
     expect(container.querySelector('[aria-label="Personal logo"]')).toBeNull();
   });
+
+  it("clears the search when an anchored picker reopens through its open prop", async () => {
+    const anchor = document.createElement("button");
+    document.body.append(anchor);
+    const render = (open: boolean) =>
+      act(async () => {
+        root.render(
+          <ResourceIconPicker
+            value={previousIcon}
+            onValueChange={vi.fn()}
+            labels={labels}
+            open={open}
+            onOpenChange={vi.fn()}
+            anchored
+            anchorElement={anchor}
+            portalled={false}
+          />,
+        );
+      });
+    const search = () =>
+      container.querySelector<HTMLInputElement>(
+        `input[aria-label="${labels.search}"]`,
+      );
+
+    await render(true);
+    const input = search();
+    const setValue = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!input || !setValue) throw new Error("search input unavailable");
+    await act(async () => {
+      setValue.call(input, "book");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(search()?.value).toBe("book");
+
+    await render(false);
+    expect(search()).toBeNull();
+    await render(true);
+    expect(search()?.value).toBe("");
+    anchor.remove();
+  });
 });
