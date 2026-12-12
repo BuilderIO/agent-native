@@ -1,4 +1,5 @@
 import { defineAction, fail } from "@agent-native/core/action";
+import { hasAppSecret } from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -6,13 +7,17 @@ import {
 import {
   deleteWorkspaceConnection,
   listWorkspaceConnectionGrants,
+  listWorkspaceConnections,
   resolveWorkspaceConnectionsForApp,
 } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
 import { requireAnalyticsAdminContext } from "../server/lib/db-admin-connections.js";
 import { listOrgDbtConnections } from "../server/lib/dbt-analytics-connections.js";
-import { DBT_PROVIDER_ID } from "../server/lib/dbt-connection.js";
+import {
+  DBT_PROVIDER_ID,
+  DBT_SEMANTIC_LAYER_TOKEN_KEY,
+} from "../server/lib/dbt-connection.js";
 import { clearUnusedDbtToken } from "../server/lib/dbt-token-cleanup.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
 
@@ -95,12 +100,32 @@ export default defineAction({
         },
       );
     }
-    // Another app's dbt row still resolves the org token, so it stays then.
-    // The row is already gone: a cleanup failure must not read as a failed
-    // disconnect, and the next Disconnect retries it.
+    // The delete's lifecycle listener already ran the token cleanup. Running it
+    // again here could delete a token a new setup saved since, so this only
+    // reports what is left. The row is already gone: a cleanup failure must
+    // not read as a failed disconnect, and the next Disconnect retries it.
     try {
-      const tokenRemoved = await clearUnusedDbtToken(admin.orgId);
-      return { disconnected, tokenRemoved };
+      const tokenRemoved = !(await hasAppSecret({
+        key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+        scope: "org",
+        scopeId: admin.orgId,
+      }));
+      const unused =
+        !tokenRemoved &&
+        (
+          await listWorkspaceConnections({
+            provider: DBT_PROVIDER_ID,
+            includeDisabled: true,
+          })
+        ).length === 0;
+      return unused
+        ? {
+            disconnected,
+            tokenRemoved,
+            tokenCleanupError:
+              "The dbt token is still saved though no dbt connection uses it.",
+          }
+        : { disconnected, tokenRemoved };
     } catch (error) {
       return {
         disconnected,

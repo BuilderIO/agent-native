@@ -67,17 +67,21 @@ describe("disconnect-dbt-connection", () => {
     expect(mocks.deleteWorkspaceConnection).toHaveBeenCalledWith("conn_dbt_1", {
       exclusiveToApp: "analytics",
     });
-    expect(mocks.deleteAppSecretIfVersion).toHaveBeenCalledWith(
-      { key: "DBT_SEMANTIC_LAYER_TOKEN", scope: "org", scopeId: "org_test" },
-      "v1",
-    );
   });
 
-  it("reports a failed token cleanup apart from the committed disconnect", async () => {
-    mocks.deleteAppSecretIfVersion.mockRejectedValueOnce(
-      new Error("vault down"),
-    );
+  // oracle-change: the delete's lifecycle listener does the token cleanup; Disconnect no longer runs a second one (which could delete a token a new setup just saved) and reports a token left with no dbt row as the cleanup failure.
+  it("reports a token the cleanup left behind without deleting it again", async () => {
+    mocks.hasAppSecret.mockResolvedValueOnce(true);
 
+    await expect(action.run({}, {} as never)).resolves.toEqual({
+      disconnected: true,
+      tokenRemoved: false,
+      tokenCleanupError:
+        "The dbt token is still saved though no dbt connection uses it.",
+    });
+    expect(mocks.deleteAppSecretIfVersion).not.toHaveBeenCalled();
+
+    mocks.hasAppSecret.mockRejectedValueOnce(new Error("vault down"));
     await expect(action.run({}, {} as never)).resolves.toEqual({
       disconnected: true,
       tokenRemoved: false,
@@ -89,6 +93,7 @@ describe("disconnect-dbt-connection", () => {
   });
 
   it("keeps the org token while another app's dbt row still uses it", async () => {
+    mocks.hasAppSecret.mockResolvedValueOnce(true);
     mocks.listWorkspaceConnections.mockResolvedValue([
       { ...row, id: "conn_other_app", allowedApps: ["content"] },
     ]);
