@@ -1,0 +1,5 @@
+---
+"@agent-native/core": patch
+---
+
+A shareable resource type can name resources that take its shares with people, groups and the organization along with it (`shareFollowers`), such as a page's sub-pages. `share-resource` gives each one the role unless it already gives that principal a stronger one, and a role change moves the ones that had the old role or a weaker one; `unshare-resource` takes the principal off the ones whose role was no stronger. Both report `followersChanged`, and approving an access request gives the followers the role too. Adding refuses more than `MAX_SHARE_FOLLOWERS` (5000), removing has no limit, a widget ticket pinned to one resource can't carry a share to them (`followers_need_app`), and a share whose own row changes while its followers are written is undone (`share_changed`). A type can check many followers at once with `assertSharingChanges`. `publicFollowers` now follows any widening or narrowing of visibility, so opening a resource to the organization opens its followers in that organization too.

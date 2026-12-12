@@ -7,7 +7,10 @@ import {
   type EmbedVisibility,
 } from "@agent-native/core/shared";
 
-import { analyticsChartsWiderThan } from "../../shared/analytics-chart-block.js";
+import {
+  ANALYTICS_CHART_TAG,
+  analyticsChartsWiderThan,
+} from "../../shared/analytics-chart-block.js";
 import { analyticsChartsInBody } from "../../shared/analytics-charts-in-body.js";
 
 /**
@@ -84,6 +87,13 @@ export async function assertAnalyticsSourcesFitAudience(
     sql: "SELECT s.metadata_json FROM content_database_sources s JOIN content_databases d ON d.id = s.database_id WHERE s.source_type = 'analytics-panel' AND (d.document_id = $1 OR d.id IN (SELECT i.database_id FROM content_database_items i WHERE i.document_id = $2))",
     args: [documentId, documentId],
   });
+  await assertSourceRowsFitAudience(rows, audience);
+}
+
+async function assertSourceRowsFitAudience(
+  rows: readonly { metadata_json?: unknown }[],
+  audience: EmbedVisibility | (() => Promise<EmbedVisibility>),
+): Promise<void> {
   if (rows.length === 0) return;
   const visibility =
     typeof audience === "function" ? await audience() : audience;
@@ -280,4 +290,95 @@ export async function assertAnalyticsTablesFitSharingChange({
     grantAudience,
   );
   await assertAnalyticsSourcesFitAudience(resource?.id, grantAudience);
+}
+
+function placeholders(count: number, from = 0): string {
+  return Array.from(
+    { length: count },
+    (_, index) => `$${from + index + 1}`,
+  ).join(", ");
+}
+
+export async function assertAnalyticsTablesFitSharingChanges({
+  resources,
+}: {
+  resources: SharingChangeResource[];
+  change: { kind: "grant" };
+}): Promise<void> {
+  const pages = new Map<string, NonNullable<SharingChangeResource>>();
+  for (const resource of resources) {
+    if (typeof resource?.id === "string") pages.set(resource.id, resource);
+  }
+  if (pages.size === 0) return;
+  const ids = [...pages.keys()];
+  const exec = getDbExec();
+  // guard:allow-unscoped — reads which of the pages whose sharing is changing hold a chart, after that change's own admin checks.
+  // raw-sql-ok: the only interpolations are numbered placeholders counted from the ids, each of which is a bound argument.
+  const { rows: charted } = await exec.execute({
+    sql: `SELECT id, content FROM documents WHERE id IN (${placeholders(ids.length)}) AND position($${ids.length + 1} in content) > 0`,
+    args: [...ids, `<${ANALYTICS_CHART_TAG}`],
+  });
+  // guard:allow-unscoped — reads the Analytics sources of the same pages, for the same check.
+  // raw-sql-ok: the only interpolations are numbered placeholders counted from the ids, each of which is a bound argument.
+  const { rows: sourced } = await exec.execute({
+    sql: `SELECT d.document_id AS page_id, s.metadata_json FROM content_database_sources s JOIN content_databases d ON d.id = s.database_id WHERE s.source_type = 'analytics-panel' AND d.document_id IN (${placeholders(ids.length)}) UNION ALL SELECT i.document_id AS page_id, s.metadata_json FROM content_database_sources s JOIN content_databases d ON d.id = s.database_id JOIN content_database_items i ON i.database_id = d.id WHERE s.source_type = 'analytics-panel' AND i.document_id IN (${placeholders(ids.length, ids.length)})`,
+    args: [...ids, ...ids],
+  });
+  if (charted.length === 0 && sourced.length === 0) return;
+  const bodies = new Map(charted.map((row) => [String(row.id), row.content]));
+  const sources = new Map<string, { metadata_json?: unknown }[]>();
+  for (const row of sourced) {
+    const id = String(row.page_id);
+    sources.set(id, [...(sources.get(id) ?? []), row]);
+  }
+  const weighed = [...pages].filter(
+    ([id]) => bodies.has(id) || sources.has(id),
+  );
+  // guard:allow-unscoped — reads the shares of the pages being weighed, for the same check.
+  // raw-sql-ok: the only interpolations are numbered placeholders counted from the ids, each of which is a bound argument.
+  const { rows: shareRows } = await exec.execute({
+    sql: `SELECT resource_id, principal_type, principal_id FROM document_shares WHERE resource_id IN (${placeholders(weighed.length)})`,
+    args: weighed.map(([id]) => id),
+  });
+  const sharesOf = new Map<
+    string,
+    { principalType: string; principalId: string }[]
+  >();
+  for (const row of shareRows) {
+    const id = String(row.resource_id);
+    sharesOf.set(id, [
+      ...(sharesOf.get(id) ?? []),
+      {
+        principalType: String(row.principal_type),
+        principalId: String(row.principal_id),
+      },
+    ]);
+  }
+  const audiences = new Map<string, Promise<EmbedVisibility>>();
+  for (const [id, page] of weighed) {
+    const orgId = typeof page.orgId === "string" ? page.orgId : null;
+    const shares = sharesOf.get(id) ?? [];
+    const floor: EmbedVisibility =
+      page.visibility === "public" ? "public" : "org";
+    const key = JSON.stringify([
+      floor,
+      orgId,
+      shares
+        .map((share) => `${share.principalType}:${share.principalId}`)
+        .sort(),
+    ]);
+    const audience = () => {
+      let reached = audiences.get(key);
+      if (!reached) {
+        reached = sharesAudience(orgId, shares).then((byShares) =>
+          widerAudience(floor, byShares),
+        );
+        audiences.set(key, reached);
+      }
+      return reached;
+    };
+    await assertAnalyticsTablesFitAudience(bodies.get(id), audience);
+    const sourceRows = sources.get(id);
+    if (sourceRows) await assertSourceRowsFitAudience(sourceRows, audience);
+  }
 }
