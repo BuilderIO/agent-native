@@ -2343,8 +2343,11 @@ export default {
     dbtSave: "接続を保存",
     dbtChecking: "確認中",
     dbtSaveFailed: "dbt 接続を保存できませんでした。",
-    dbtRestoreFailed:
-      "トークンは保存されず、dbt 接続は一時停止したままです。復元するにはもう一度保存してください。",
+    dbtDisconnect: "接続を解除",
+    dbtDisconnectTitle: "dbt Cloud の接続を解除しますか？",
+    dbtDisconnectDescription:
+      "Analytics はこの dbt アカウントの使用を停止し、他のアプリの dbt 接続がまだ使用していない限り、組織の dbt トークンは削除されます。別の dbt アカウントを使うには、その後もう一度設定してください。",
+    dbtDisconnectFailed: "dbt Cloud の接続を解除できませんでした。",
   },
   dataNotes: {
     since: "{{date}} から",

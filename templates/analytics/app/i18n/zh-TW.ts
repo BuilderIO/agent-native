@@ -2194,7 +2194,11 @@ export default {
     dbtSave: "儲存連線",
     dbtChecking: "檢查中",
     dbtSaveFailed: "無法儲存 dbt 連線。",
-    dbtRestoreFailed: "權杖未儲存，dbt 連線仍處於暫停狀態。請再次儲存以還原。",
+    dbtDisconnect: "中斷連線",
+    dbtDisconnectTitle: "要中斷 dbt Cloud 的連線嗎？",
+    dbtDisconnectDescription:
+      "Analytics 將停止使用此 dbt 帳戶，並會移除組織的 dbt 權杖，除非其他應用程式的 dbt 連線仍在使用。如需使用其他 dbt 帳戶，請之後重新設定。",
+    dbtDisconnectFailed: "無法中斷 dbt Cloud 的連線。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

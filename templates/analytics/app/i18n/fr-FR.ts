@@ -2384,8 +2384,11 @@ export default {
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
-    dbtRestoreFailed:
-      "Le jeton n’a pas été enregistré et la connexion dbt est toujours en pause. Enregistrez à nouveau pour la rétablir.",
+    dbtDisconnect: "Déconnecter",
+    dbtDisconnectTitle: "Déconnecter dbt Cloud ?",
+    dbtDisconnectDescription:
+      "Analytics cesse d’utiliser ce compte dbt, et le jeton dbt de l’organisation est supprimé, sauf si la connexion dbt d’une autre app l’utilise encore. Pour utiliser un autre compte dbt, configurez-le à nouveau ensuite.",
+    dbtDisconnectFailed: "Impossible de déconnecter dbt Cloud.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",

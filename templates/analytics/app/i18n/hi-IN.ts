@@ -2261,8 +2261,11 @@ export default {
     dbtSave: "कनेक्शन सहेजें",
     dbtChecking: "जाँच हो रही है",
     dbtSaveFailed: "dbt कनेक्शन सहेजा नहीं जा सका।",
-    dbtRestoreFailed:
-      "टोकन सेव नहीं हुआ, और dbt कनेक्शन अभी भी रुका हुआ है। इसे वापस लाने के लिए फिर से सेव करें।",
+    dbtDisconnect: "डिस्कनेक्ट करें",
+    dbtDisconnectTitle: "dbt Cloud डिस्कनेक्ट करें?",
+    dbtDisconnectDescription:
+      "Analytics इस dbt खाते का उपयोग बंद कर देता है, और संगठन का dbt टोकन हटा दिया जाता है, जब तक कि किसी दूसरे ऐप का dbt कनेक्शन अभी भी उसका उपयोग न कर रहा हो। किसी दूसरे dbt खाते का उपयोग करने के लिए, बाद में उसे फिर से सेट अप करें।",
+    dbtDisconnectFailed: "dbt Cloud डिस्कनेक्ट नहीं हो सका।",
   },
   dataNotes: {
     since: "{{date}} से",

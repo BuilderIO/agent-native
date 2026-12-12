@@ -2197,7 +2197,11 @@ export default {
     dbtSave: "保存连接",
     dbtChecking: "检查中",
     dbtSaveFailed: "无法保存 dbt 连接。",
-    dbtRestoreFailed: "令牌未保存，dbt 连接仍处于暂停状态。请再次保存以恢复。",
+    dbtDisconnect: "断开连接",
+    dbtDisconnectTitle: "要断开 dbt Cloud 的连接吗？",
+    dbtDisconnectDescription:
+      "Analytics 将停止使用此 dbt 账户，并会移除组织的 dbt 令牌，除非其他应用的 dbt 连接仍在使用它。如需使用其他 dbt 账户，请之后重新设置。",
+    dbtDisconnectFailed: "无法断开 dbt Cloud 的连接。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

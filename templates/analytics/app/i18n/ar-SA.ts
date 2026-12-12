@@ -2283,8 +2283,11 @@ export default {
     dbtSave: "حفظ الاتصال",
     dbtChecking: "جارٍ التحقق",
     dbtSaveFailed: "تعذّر حفظ اتصال dbt.",
-    dbtRestoreFailed:
-      "لم يُحفظ الرمز، وما زال اتصال dbt متوقفًا مؤقتًا. احفظ مرة أخرى لاستعادته.",
+    dbtDisconnect: "قطع الاتصال",
+    dbtDisconnectTitle: "هل تريد قطع الاتصال بـ dbt Cloud؟",
+    dbtDisconnectDescription:
+      "يتوقف Analytics عن استخدام حساب dbt هذا، ويُزال رمز dbt الخاص بالمؤسسة ما لم يكن اتصال dbt لتطبيق آخر لا يزال يستخدمه. لاستخدام حساب dbt مختلف، أعد إعداده بعد ذلك.",
+    dbtDisconnectFailed: "تعذّر قطع الاتصال بـ dbt Cloud.",
   },
   dataNotes: {
     since: "منذ {{date}}",

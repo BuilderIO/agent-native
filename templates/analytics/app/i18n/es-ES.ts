@@ -2362,8 +2362,11 @@ export default {
     dbtSave: "Guardar conexión",
     dbtChecking: "Comprobando",
     dbtSaveFailed: "No se pudo guardar la conexión con dbt.",
-    dbtRestoreFailed:
-      "No se guardó el token y la conexión de dbt sigue en pausa. Vuelve a guardar para restaurarla.",
+    dbtDisconnect: "Desconectar",
+    dbtDisconnectTitle: "¿Desconectar dbt Cloud?",
+    dbtDisconnectDescription:
+      "Analytics deja de usar esta cuenta de dbt y se elimina el token de dbt de la organización, salvo que la conexión de dbt de otra app lo siga usando. Para usar otra cuenta de dbt, vuelve a configurarla después.",
+    dbtDisconnectFailed: "No se pudo desconectar dbt Cloud.",
   },
   dataNotes: {
     since: "Desde el {{date}}",

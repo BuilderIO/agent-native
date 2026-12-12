@@ -1,0 +1,90 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  deleteAppSecret: vi.fn(async () => true),
+  deleteWorkspaceConnection: vi.fn(async () => true),
+  listWorkspaceConnections: vi.fn(),
+  resolveWorkspaceConnectionsForApp: vi.fn(),
+  requireAnalyticsAdminContext: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/action", () => ({
+  defineAction: (config: unknown) => config,
+  fail: (message: string, options?: { errorCode?: string }) => {
+    throw Object.assign(new Error(message), options);
+  },
+}));
+vi.mock("@agent-native/core/server", () => ({
+  getRequestOrgId: () => "org_test",
+  getRequestUserEmail: () => "owner@example.test",
+}));
+vi.mock("@agent-native/core/secrets", () => ({
+  deleteAppSecret: mocks.deleteAppSecret,
+}));
+vi.mock("@agent-native/core/workspace-connections", () => ({
+  deleteWorkspaceConnection: mocks.deleteWorkspaceConnection,
+  listWorkspaceConnections: mocks.listWorkspaceConnections,
+  resolveWorkspaceConnectionsForApp: mocks.resolveWorkspaceConnectionsForApp,
+}));
+vi.mock("../server/lib/db-admin-connections.js", () => ({
+  requireAnalyticsAdminContext: mocks.requireAnalyticsAdminContext,
+}));
+
+const { default: action } = await import("./disconnect-dbt-connection");
+
+const row = { id: "conn_dbt_1", provider: "dbt", label: "dbt Cloud" };
+
+describe("disconnect-dbt-connection", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.requireAnalyticsAdminContext.mockResolvedValue({
+      userEmail: "owner@example.test",
+      orgId: "org_test",
+      role: "owner",
+    });
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([row]);
+    mocks.listWorkspaceConnections.mockResolvedValue([]);
+  });
+
+  it("deletes the connection and the org token no other dbt row uses", async () => {
+    await expect(action.run({}, {} as never)).resolves.toEqual({
+      disconnected: true,
+      tokenRemoved: true,
+    });
+    expect(mocks.deleteWorkspaceConnection).toHaveBeenCalledWith("conn_dbt_1");
+    expect(mocks.deleteAppSecret).toHaveBeenCalledWith({
+      key: "DBT_SEMANTIC_LAYER_TOKEN",
+      scope: "org",
+      scopeId: "org_test",
+    });
+  });
+
+  it("keeps the org token while another app's dbt row still uses it", async () => {
+    mocks.listWorkspaceConnections.mockResolvedValue([
+      { ...row, id: "conn_other_app" },
+    ]);
+
+    await expect(action.run({}, {} as never)).resolves.toEqual({
+      disconnected: true,
+      tokenRemoved: false,
+    });
+    expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
+  });
+
+  it("refuses a non-admin and several connections before deleting anything", async () => {
+    mocks.requireAnalyticsAdminContext.mockRejectedValueOnce(
+      Object.assign(new Error("Admins only"), { errorCode: "forbidden" }),
+    );
+    await expect(action.run({}, {} as never)).rejects.toThrow("Admins only");
+
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValueOnce([
+      row,
+      { ...row, id: "conn_dbt_2" },
+    ]);
+    await expect(action.run({}, {} as never)).rejects.toMatchObject({
+      errorCode: "dbt_connection_ambiguous",
+    });
+    expect(mocks.deleteWorkspaceConnection).not.toHaveBeenCalled();
+    expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
+  });
+});

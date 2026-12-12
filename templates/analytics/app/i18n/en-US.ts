@@ -2285,8 +2285,11 @@ export default {
     dbtSave: "Save connection",
     dbtChecking: "Checking",
     dbtSaveFailed: "The dbt connection could not be saved.",
-    dbtRestoreFailed:
-      "The token wasn’t saved, and the dbt connection is still paused. Save again to restore it.",
+    dbtDisconnect: "Disconnect",
+    dbtDisconnectTitle: "Disconnect dbt Cloud?",
+    dbtDisconnectDescription:
+      "Analytics stops using this dbt account, and the organization’s dbt token is removed unless another app’s dbt connection still uses it. To use a different dbt account, set it up again afterward.",
+    dbtDisconnectFailed: "dbt Cloud could not be disconnected.",
   },
   dataNotes: {
     since: "Since {{date}}",

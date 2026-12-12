@@ -1,5 +1,5 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { hasAppSecret, readAppSecretVersion } from "@agent-native/core/secrets";
+import { hasAppSecret } from "@agent-native/core/secrets";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -23,11 +23,6 @@ import {
   validateSemanticLayerBaseUrl,
 } from "../server/lib/dbt-connection.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
-
-// Records the token version a parked row had, so the save that changes its
-// account can prove the token was replaced in between.
-const PENDING_TOKEN_VERSION_CONFIG_KEY = "tokenVersionBeforeReplacement";
-const NO_TOKEN_VERSION = "none";
 
 // The account a Semantic Layer URL belongs to; one org token serves one account.
 function accountHost(value: unknown): string | null {
@@ -63,7 +58,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN, after a prepareTokenReplacement call when replacing one. Requires an organization owner or admin. Replaces the saved environment and URL, keeps the connection's app access, scopes, and groups.",
+    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN. Requires an organization owner or admin. A connection stays on its dbt account: to use another account, disconnect it with disconnect-dbt-connection and save again. Replaces the saved environment, keeps the connection's app access, scopes, and groups.",
   schema: z.object({
     environmentId: z
       .string()
@@ -71,15 +66,15 @@ export default defineAction({
     semanticLayerBaseUrl: z
       .string()
       .describe("HTTPS Semantic Layer GraphQL URL on dbt.com or getdbt.com."),
-    prepareTokenReplacement: z
+    checkOnly: z
       .boolean()
       .optional()
       .describe(
-        "Call before replacing the org token: runs every check except the saved-token check, then marks the existing connection as checking so nothing sends the token until the full save; returns { prepared: true }.",
+        "Run every check except the saved-token check and write nothing; returns { checked: true }.",
       ),
   }),
   outputSchema: z.union([
-    z.object({ prepared: z.literal(true) }),
+    z.object({ checked: z.literal(true) }),
     z.object({
       connectionId: z.string(),
       status: z.string(),
@@ -156,57 +151,34 @@ export default defineAction({
     };
     const newAccount = accountHost(baseUrl.value);
 
-    // The UI replaces the org token before saving. Until the save points the
-    // connection at the new account, a connected row would send that token to
-    // the old one, so the row is parked first; a refused save never gets here.
-    if (input.prepareTokenReplacement) {
-      // The token is org-wide: another app's dbt row on a different account
-      // would receive the new account's token, and this save cannot move it.
-      // A disabled row counts too, since re-enabling it would send the token.
-      const otherAccount = orgRows.find(
-        (row) =>
-          row.id !== existing?.id &&
-          accountHost(row.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount,
-      );
-      if (otherAccount) {
-        fail(
-          `The dbt connection "${otherAccount.label}" uses the same organization token for a different dbt account. Disconnect it in Settings → Integrations before replacing the token.`,
-          { errorCode: "dbt_token_shared", statusCode: 409 },
-        );
-      }
-      if (existing) {
-        const version = await readAppSecretVersion(tokenRef);
-        await upsertWorkspaceConnection({
-          ...connectionFields(existing),
-          status: "checking",
-          config: {
-            ...existing.config,
-            [PENDING_TOKEN_VERSION_CONFIG_KEY]: version ?? NO_TOKEN_VERSION,
-          },
-          credentialRefs: existing.credentialRefs,
-        });
-      }
-      return { prepared: true as const };
-    }
-
-    // The saved token belongs to the saved account, so a save that moves the
-    // connection to another account needs the token replaced since parking.
+    // The token is org-wide and belongs to one dbt account, so every dbt row
+    // stays on that account. Moving a row would send the saved token to the
+    // new account, or a new token to rows still on the old one.
     if (
       existing &&
       accountHost(existing.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount
     ) {
-      const before = existing.config[PENDING_TOKEN_VERSION_CONFIG_KEY];
-      const replaced =
-        existing.status === "checking" &&
-        typeof before === "string" &&
-        (await readAppSecretVersion(tokenRef)) !== before;
-      if (!replaced) {
-        fail(
-          "Enter the new account's dbt token when you change the Semantic Layer URL to another account.",
-          { errorCode: "dbt_token_replacement_required", statusCode: 409 },
-        );
-      }
+      fail(
+        "This dbt connection belongs to a different dbt account. Disconnect dbt in Settings → Integrations → dbt Cloud, then set it up again for the new account.",
+        { errorCode: "dbt_account_locked", statusCode: 409 },
+      );
     }
+    // Another app's row counts, disabled too, since re-enabling it would send
+    // the token.
+    const otherAccount = orgRows.find(
+      (row) =>
+        row.id !== existing?.id &&
+        accountHost(row.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount,
+    );
+    if (otherAccount) {
+      fail(
+        `The dbt connection "${otherAccount.label}" uses the organization's dbt token for a different dbt account. Disconnect it in Settings → Integrations before connecting this account.`,
+        { errorCode: "dbt_token_shared", statusCode: 409 },
+      );
+    }
+    // The UI writes the org token before saving, so it checks first: a save
+    // refused here after that write would leave a replaced token behind.
+    if (input.checkOnly) return { checked: true as const };
 
     const tokenConfigured = await hasAppSecret(tokenRef);
     if (!tokenConfigured) {

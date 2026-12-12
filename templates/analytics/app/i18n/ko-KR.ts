@@ -2290,8 +2290,11 @@ export default {
     dbtSave: "연결 저장",
     dbtChecking: "확인 중",
     dbtSaveFailed: "dbt 연결을 저장할 수 없습니다.",
-    dbtRestoreFailed:
-      "토큰이 저장되지 않았고 dbt 연결이 아직 일시 중지되어 있습니다. 복원하려면 다시 저장하세요.",
+    dbtDisconnect: "연결 해제",
+    dbtDisconnectTitle: "dbt Cloud 연결을 해제할까요?",
+    dbtDisconnectDescription:
+      "Analytics가 이 dbt 계정 사용을 중단하며, 다른 앱의 dbt 연결이 아직 사용 중이 아니라면 조직의 dbt 토큰이 삭제됩니다. 다른 dbt 계정을 사용하려면 그 후에 다시 설정하세요.",
+    dbtDisconnectFailed: "dbt Cloud 연결을 해제할 수 없습니다.",
   },
   dataNotes: {
     since: "{{date}}부터",

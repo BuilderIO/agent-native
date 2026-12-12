@@ -2382,8 +2382,11 @@ export default {
     dbtSave: "Verbindung speichern",
     dbtChecking: "Wird geprüft",
     dbtSaveFailed: "Die dbt-Verbindung konnte nicht gespeichert werden.",
-    dbtRestoreFailed:
-      "Das Token wurde nicht gespeichert, und die dbt-Verbindung ist weiterhin pausiert. Speichere erneut, um sie wiederherzustellen.",
+    dbtDisconnect: "Trennen",
+    dbtDisconnectTitle: "dbt Cloud trennen?",
+    dbtDisconnectDescription:
+      "Analytics verwendet dieses dbt-Konto nicht mehr, und das dbt-Token der Organisation wird entfernt, sofern es keine dbt-Verbindung einer anderen App noch verwendet. Um ein anderes dbt-Konto zu verwenden, richte es danach neu ein.",
+    dbtDisconnectFailed: "dbt Cloud konnte nicht getrennt werden.",
   },
   dataNotes: {
     since: "Seit {{date}}",
