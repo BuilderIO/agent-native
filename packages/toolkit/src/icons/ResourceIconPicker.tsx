@@ -400,6 +400,15 @@ export function ResourceIconPicker({
   const [uploadPreview, setUploadPreview] = React.useState<string | null>(null);
   const [saveFailed, setSaveFailed] = React.useState(false);
   const [uploadError, setUploadError] = React.useState<string>();
+  const [wasOpen, setWasOpen] = React.useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setQuery("");
+      setSaveFailed(false);
+      setUploadError(undefined);
+    }
+  }
   const [color, setColor] = React.useState<ResourceIconColor | undefined>(
     value?.kind === "library" ? value.color : undefined,
   );
@@ -605,17 +614,7 @@ export function ResourceIconPicker({
     if (!showUploadTab && tab === "upload") setTab("icons");
   }, [showUploadTab, tab]);
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next) => {
-        changeOpen(next);
-        if (next) {
-          setQuery("");
-          setSaveFailed(false);
-          setUploadError(undefined);
-        }
-      }}
-    >
+    <Popover open={open} onOpenChange={changeOpen}>
       {anchored ? (
         anchorElement ? (
           <PopoverAnchor virtualRef={{ current: anchorElement }} />
