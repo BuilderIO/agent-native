@@ -10180,8 +10180,17 @@ export function AgentKitChat({
         const history = streamed.get(id);
         streamed.set(id, kept);
         // Saved history can omit a reply's streamed events. With nothing seen
-        // to withdraw, the reply keeps the boundary its saved message gives.
-        if (history === undefined) continue;
+        // to withdraw, what the replacement shows is output from here on, so
+        // work after it stays after the reply.
+        if (history === undefined) {
+          if (visible(event.message)) {
+            outputs.set(id, [
+              ...(outputs.get(id) ?? []),
+              { sequence: event.sequence, kind: "text", start: 0 },
+            ]);
+          }
+          continue;
+        }
         const prefix = history.startsWith(kept);
         const output = (outputs.get(id) ?? []).filter(
           (entry) =>

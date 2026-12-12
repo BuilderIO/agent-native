@@ -760,6 +760,27 @@ describe("a draft a final-answer check withdraws", () => {
     expect(container.textContent).not.toContain("Draft");
   });
 
+  it("keeps work after a replacement that arrives without its streamed history", async () => {
+    // Saved history dropped the reply's created and delta events.
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        withdraw(4, [{ type: "text", text: "Checking the metrics." }]),
+        step(5, "orders", "running"),
+      ],
+      { text: MarkdownText },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.textContent).toContain("Checking the metrics.");
+    const row = liveRow();
+    expect(row.textContent).toContain("orders");
+    expect(follows(row, message)).toBe(true);
+  });
+
   it("orders the steps before a kept prefix that adds a card", async () => {
     await renderThread(
       [
