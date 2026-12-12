@@ -522,13 +522,10 @@ export function useExportResourcePack() {
 }
 
 // A gateway's own error page carries no message, and HTTP/2 sends no status
-// text, so say what happened in words.
+// text, so name the status. The Add skill box words a 504 itself.
 export function skillImportFailure(
   res: Pick<Response, "status" | "statusText">,
 ): string {
-  if (res.status === 504) {
-    return "Reading that took too long. Try again, or link to one skill's folder.";
-  }
   return `Skill import failed (HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}).`;
 }
 

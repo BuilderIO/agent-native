@@ -3310,6 +3310,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "Ajoutez un seul fichier ZIP ou .skill à la fois.",
   "settingsResources.skills.import.readFailed": "Impossible de lire {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "La lecture a pris trop de temps. Réessayez, ou collez le lien du dossier d'une seule compétence.",
   "settingsResources.skills.import.tooManyFiles":
     "Cela fait {{files}} fichiers, au-delà de la limite de 300.",
   "settingsResources.skills.import.tooLarge":

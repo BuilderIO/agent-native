@@ -556,6 +556,7 @@ async function fetchGitHubSkillFilesAt(
     link.isFile || link.path
       ? link.path.split("/").pop() || link.repo
       : link.repo;
+  const repo = `${link.owner}/${link.repo}`;
   const runtime = options.runtime;
   const viaConnection = (files: SkillImportFile[]): GitHubSkillFiles => ({
     files,
@@ -563,13 +564,21 @@ async function fetchGitHubSkillFilesAt(
     fallbackName,
     link,
   });
+  const connectionCantOpen = () =>
+    new SkillImportSourceError(
+      "not-found",
+      `Your GitHub connection can't open ${repo}${link.ref ? ` at ${link.ref}` : ""}. Check the link, or give the connection access to that repository.`,
+    );
   let connectionNeed: GitHubConnectionNeed | undefined;
   let listingCut = false;
-  let connectionCantOpen = false;
+  let connectionRefused = false;
   let listed: ListedFile[] | null = null;
   if (runtime) {
     try {
       listed = await listViaConnection(link, runtime, limits);
+      if (link.isFile && !listed.some(({ path }) => path === link.path)) {
+        throw linkedFileMissing(link);
+      }
       if (listed.length <= GITHUB_CONNECTION_QUICK_READS) {
         return viaConnection(
           await readViaConnection(link, runtime, listed, limits),
@@ -582,7 +591,7 @@ async function fetchGitHubSkillFilesAt(
       } else if (error instanceof GitHubListingCut) {
         listingCut = true;
       } else if (isGitHubAccessError(error)) {
-        connectionCantOpen = true;
+        connectionRefused = true;
       } else {
         throw error;
       }
@@ -596,12 +605,9 @@ async function fetchGitHubSkillFilesAt(
       link,
     };
   } catch (error) {
-    const repo = `${link.owner}/${link.repo}`;
-    const tooBig = error instanceof GitHubArchiveTooBig;
-    const notFound =
-      error instanceof SkillImportSourceError && error.reason === "not-found";
-    if (runtime && listed && (tooBig || notFound)) {
-      // Private, or too big to download: read through the connection after all.
+    if (runtime && listed && !(error instanceof SkillImportLimitError)) {
+      // The archive is private, too big, unreadable here, or failed: read
+      // through the connection after all, while that still fits in time.
       if (listed.length > GITHUB_CONNECTION_MAX_READS) {
         const where = link.path ? `${link.path} in ${repo}` : repo;
         throw new SkillImportSourceError(
@@ -609,11 +615,23 @@ async function fetchGitHubSkillFilesAt(
           `${where} has ${listed.length} files, more than a GitHub connection can read at once (${GITHUB_CONNECTION_MAX_READS}). Link to one skill's folder, or download the files and add them here.`,
         );
       }
-      return viaConnection(
-        await readViaConnection(link, runtime, listed, limits),
-      );
+      try {
+        return viaConnection(
+          await readViaConnection(link, runtime, listed, limits),
+        );
+      } catch (readError) {
+        if (isAgentConnectionRequiredError(readError)) {
+          throw new SkillImportSourceError(
+            "not-found",
+            `GitHub stopped accepting your connection while reading ${repo}. Connect GitHub again and try the link once more.`,
+            readError.reason,
+          );
+        }
+        if (isGitHubAccessError(readError)) throw connectionCantOpen();
+        throw readError;
+      }
     }
-    if (tooBig) {
+    if (error instanceof GitHubArchiveTooBig) {
       throw listingCut
         ? new SkillImportSourceError(
             "too-large",
@@ -625,19 +643,19 @@ async function fetchGitHubSkillFilesAt(
             connectionNeed,
           );
     }
-    if (!(error instanceof SkillImportSourceError) || !notFound) throw error;
+    if (
+      !(error instanceof SkillImportSourceError) ||
+      error.reason !== "not-found"
+    ) {
+      throw error;
+    }
     if (listingCut) {
       throw new SkillImportSourceError(
         "too-large",
         `${repo} is too big to read whole through your GitHub connection. Link to the skill's folder instead.`,
       );
     }
-    if (connectionCantOpen) {
-      throw new SkillImportSourceError(
-        "not-found",
-        `Your GitHub connection can't open ${repo}${link.ref ? ` at ${link.ref}` : ""}. Check the link, or give the connection access to that repository.`,
-      );
-    }
+    if (connectionRefused) throw connectionCantOpen();
     if (connectionNeed) {
       throw new SkillImportSourceError(
         "not-found",

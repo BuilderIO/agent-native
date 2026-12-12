@@ -2830,6 +2830,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "一次只能新增一個 ZIP 或 .skill 檔案。",
   "settingsResources.skills.import.readFailed": "無法讀取 {{name}}。",
+  "settingsResources.skills.import.timedOut":
+    "讀取時間太長。請重試，或貼上單一技能資料夾的連結。",
   "settingsResources.skills.import.tooManyFiles":
     "共有 {{files}} 個檔案，超過 300 個的上限。",
   "settingsResources.skills.import.tooLarge":
