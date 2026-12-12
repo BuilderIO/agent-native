@@ -6,6 +6,9 @@ const sendDesignSourceHandoffAndConfirmMock = vi.hoisted(() =>
   vi.fn(() => Promise.resolve({ target: "local", delivered: true })),
 );
 
+vi.mock("@agent-native/core/client/agent-chat", () => ({
+  AGENT_CHAT_SUBMIT_TARGET_EVENT: "agentNative.chatSubmitTarget",
+}));
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: callActionMock,
 }));
@@ -32,6 +35,7 @@ import type { PendingLiveStructureEdit } from "@/pages/design-editor/pending-edi
 import type { PendingVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 
 import {
+  HOST_TURN_START_TIMEOUT_MS,
   PENDING_STRUCTURE_HARD_TIMEOUT_MS,
   PENDING_STRUCTURE_RUNTIME_POLL_MS,
 } from "../editor-constants";
@@ -67,7 +71,13 @@ function argsFor(
   } as { current: PendingStructureVerificationSession | undefined };
   const pendingEditsRef = { current: edits };
   const pendingStyleEditsRef = { current: [] as PendingVisualStyleEdit[] };
-  const stagedSourceHandoffRef = { current: "idle" as const };
+  const stagedSourceHandoffRef = {
+    current: "idle" as "idle" | "awaiting-start" | "running",
+  };
+  const applyHintDismissedRef = { current: false };
+  const setApplyHintDismissed = vi.fn((next: boolean) => {
+    applyHintDismissedRef.current = next;
+  });
   const stagedHandoffStartedRef = {
     current: undefined as (() => void) | undefined,
   };
@@ -142,6 +152,8 @@ function argsFor(
         connectionId: `connection-${edit.screenId}`,
         heightPinned: false,
       })),
+      applyHintDismissedRef,
+      setApplyHintDismissed,
       pendingAgentHandoffBusyRef: { current: false },
       pendingLiveNonStyleEdits: edits,
       stagedHandoffStartTimerRef: { current: undefined },
@@ -171,6 +183,7 @@ function argsFor(
       t: (key: string) => key,
     },
     ackRequests,
+    applyHintDismissedRef,
     cancelPendingStructureVerification,
     clearPendingLiveEditState,
     pendingStyleEditsRef,
@@ -184,10 +197,14 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
     vi.useRealTimers();
     vi.useFakeTimers();
     vi.setSystemTime(0);
+    const chatEvents = new EventTarget();
     Object.assign(globalThis, {
       window: {
         clearTimeout: globalThis.clearTimeout,
         setTimeout: globalThis.setTimeout,
+        addEventListener: chatEvents.addEventListener.bind(chatEvents),
+        removeEventListener: chatEvents.removeEventListener.bind(chatEvents),
+        dispatchEvent: chatEvents.dispatchEvent.bind(chatEvents),
       },
     });
     callActionMock.mockReset();
@@ -230,7 +247,7 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
         ),
         submit: true,
       }),
-      { timeoutMs: 10_000 },
+      { timeoutMs: 10_000, submitMessageId: expect.any(String) },
     );
     expect(writeClipboardTextMock).not.toHaveBeenCalled();
     expect(setup.clearPendingLiveEditState).not.toHaveBeenCalled();
@@ -357,7 +374,7 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
       expect.objectContaining({
         context: expect.stringContaining("Remote instructions"),
       }),
-      { timeoutMs: 10_000 },
+      { timeoutMs: 10_000, submitMessageId: expect.any(String) },
     );
     expect(setup.clearPendingLiveEditState).not.toHaveBeenCalled();
     expect(setup.stagedHandoffStartedRef.current).toBeTypeOf("function");
@@ -469,7 +486,7 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
         context: "Shared canvas changes",
         submit: true,
       }),
-      { timeoutMs: 10_000 },
+      { timeoutMs: 10_000, submitMessageId: expect.any(String) },
     );
     expect(setup.clearPendingLiveEditState).not.toHaveBeenCalled();
   });
@@ -526,6 +543,377 @@ describe("runApplyPendingVisualStylesWithAgent", () => {
       "conflict",
     );
     expect(setup.clearPendingLiveEditState).not.toHaveBeenCalled();
+  });
+
+  describe("one submission per pending batch", () => {
+    const chatRunning = (isRunning: boolean, tabId = "chat-1") =>
+      (
+        globalThis as unknown as {
+          window: { dispatchEvent: (event: Event) => boolean };
+        }
+      ).window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning, tabId },
+        }),
+      );
+    const fakeWindow = () =>
+      (
+        globalThis as unknown as {
+          window: { dispatchEvent: (event: Event) => boolean };
+        }
+      ).window;
+    const routeSubmit = (submitMessageId: string, threadId: string) =>
+      fakeWindow().dispatchEvent(
+        new CustomEvent("agentNative.chatSubmitTarget", {
+          detail: { submitMessageId, tabId: threadId },
+        }),
+      );
+    const lastSubmitMessageId = () => {
+      const calls = sendDesignSourceHandoffAndConfirmMock.mock
+        .calls as unknown as Array<[unknown, { submitMessageId: string }]>;
+      const call = calls.slice(-1).pop();
+      if (!call) throw new Error("no handoff was sent");
+      return call[1].submitMessageId;
+    };
+    const localAccepted = (threadId = "chat-1") =>
+      sendDesignSourceHandoffAndConfirmMock.mockImplementationOnce(((
+        _opts: unknown,
+        options: { submitMessageId: string },
+      ) => {
+        routeSubmit(options.submitMessageId, threadId);
+        return Promise.resolve({
+          target: "local",
+          delivered: true,
+          tabId: "generated-tab",
+        });
+      }) as never);
+    const tweakArgs = () => argsFor([], new Map());
+    const run = (setup: ReturnType<typeof tweakArgs>) =>
+      runApplyPendingVisualStylesWithAgent({
+        ...setup.args,
+        pendingVisualStylePrompt: tweakPrompt,
+        hasPendingTweakChanges: true,
+        includedVisualEditIds: [],
+      });
+
+    it("does not re-send the prompt while the accepted agent turn is in flight", async () => {
+      localAccepted();
+      const setup = tweakArgs();
+      await run(setup);
+      await run(setup);
+      chatRunning(true);
+      await run(setup);
+
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(1);
+      expect(setup.args.setApplyingViaHost).toHaveBeenCalledWith(true);
+    });
+
+    it("dismisses the batch once the agent turn completes and refuses a re-send", async () => {
+      localAccepted();
+      const setup = tweakArgs();
+      await run(setup);
+      chatRunning(true);
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      chatRunning(false, "another-chat");
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      chatRunning(false);
+
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledWith(true);
+      expect(setup.args.setApplyingViaHost).toHaveBeenLastCalledWith(false);
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("follows the existing thread the chat routed to, not the generated submit tab id", async () => {
+      localAccepted("existing-thread");
+      const setup = tweakArgs();
+      await run(setup);
+
+      chatRunning(true, "generated-tab");
+      chatRunning(false, "generated-tab");
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("awaiting-start");
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+
+      chatRunning(true, "existing-thread");
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("running");
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS * 2);
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("running");
+      expect(setup.args.setApplyingViaHost).not.toHaveBeenLastCalledWith(false);
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+
+      chatRunning(false, "existing-thread");
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+      expect(setup.args.setApplyingViaHost).toHaveBeenLastCalledWith(false);
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+    });
+
+    it("matches a run that reports the routed thread as threadId", async () => {
+      localAccepted("existing-thread");
+      const setup = tweakArgs();
+      await run(setup);
+      const report = (isRunning: boolean) =>
+        fakeWindow().dispatchEvent(
+          new CustomEvent("agentNative.chatRunning", {
+            detail: {
+              isRunning,
+              threadId: "existing-thread",
+              tabId: "browser-tab",
+            },
+          }),
+        );
+      report(true);
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("running");
+      report(false);
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+    });
+
+    it("ignores a run that was already going on the routed thread before this submit", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      chatRunning(true, "existing-thread");
+      routeSubmit(lastSubmitMessageId(), "existing-thread");
+      chatRunning(false, "existing-thread");
+      resolve({ target: "local", delivered: true, tabId: "generated-tab" });
+      await first;
+
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("awaiting-start");
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+    });
+
+    it("ignores another submit's route", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      routeSubmit("someone-else", "other-thread");
+      resolve({ target: "local", delivered: true, tabId: "generated-tab" });
+      await first;
+      chatRunning(true, "other-thread");
+      chatRunning(false, "other-thread");
+
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+    });
+
+    it("allows a new batch once the dismissal is reset", async () => {
+      localAccepted();
+      const setup = tweakArgs();
+      await run(setup);
+      chatRunning(true);
+      chatRunning(false);
+      setup.applyHintDismissedRef.current = false;
+      localAccepted();
+      await run(setup);
+
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("keeps retry available when the handoff was rejected", async () => {
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        sendDesignSourceHandoffAndConfirmMock.mockResolvedValueOnce({
+          target: "local",
+          delivered: false,
+          reason: "timeout",
+        } as never);
+      }
+      const setup = tweakArgs();
+      await run(setup);
+      await run(setup);
+
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(2);
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalledWith(true);
+      expect(setup.applyHintDismissedRef.current).toBe(false);
+    });
+
+    it("releases the lock without dismissing when the accepted turn never starts", async () => {
+      localAccepted();
+      const setup = tweakArgs();
+      await run(setup);
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS + 1);
+
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      expect(setup.args.setApplyingViaHost).toHaveBeenLastCalledWith(false);
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      chatRunning(true);
+      chatRunning(false);
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+    });
+
+    const deferredDelivery = () => {
+      let resolve!: (value: unknown) => void;
+      sendDesignSourceHandoffAndConfirmMock.mockReturnValueOnce(
+        new Promise((r) => {
+          resolve = r;
+        }) as never,
+      );
+      return resolve;
+    };
+    const hostChat = (
+      setup: ReturnType<typeof tweakArgs>,
+      generatingRef: { current: boolean },
+      next: string,
+    ) =>
+      handleHostChatState({
+        next,
+        hostChatGeneratingRef: generatingRef,
+        stagedSourceHandoffRef: setup.args.stagedSourceHandoffRef,
+        stagedHandoffStartedRef: setup.stagedHandoffStartedRef,
+        clearStartTimer: vi.fn(),
+        setApplyingViaHost: setup.args.setApplyingViaHost,
+        reloadRunningAppPreviewFrames: vi.fn(),
+        onStagedTurnComplete: () => setup.args.setApplyHintDismissed(true),
+      });
+
+    it("tracks a local turn that starts and finishes before delivery resolves", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      await run(setup);
+      routeSubmit(lastSubmitMessageId(), "chat-1");
+      chatRunning(true);
+      chatRunning(false);
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      resolve({ target: "local", delivered: true, tabId: "generated-tab" });
+      await first;
+
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+      expect(setup.args.setApplyingViaHost).toHaveBeenLastCalledWith(false);
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS * 2);
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledOnce();
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+    });
+
+    it("keeps a local turn that started before delivery resolved running until it completes", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      routeSubmit(lastSubmitMessageId(), "chat-1");
+      chatRunning(true);
+      resolve({ target: "local", delivered: true, tabId: "generated-tab" });
+      await first;
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS * 2);
+
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("running");
+      expect(setup.args.setApplyHintDismissed).not.toHaveBeenCalled();
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+      chatRunning(false);
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+    });
+
+    it("tracks a host turn reported before delivery resolves and finalizes only after acceptance", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const edit = {
+        screenId: "s",
+        filename: "a",
+        screenName: "A",
+        selector: "a",
+        classes: [],
+        styles: { color: "red" },
+        originalStyles: {},
+        updatedAt: 1,
+      } satisfies PendingVisualStyleEdit;
+      setup.pendingStyleEditsRef.current = [edit];
+      const first = runApplyPendingVisualStylesWithAgent({
+        ...setup.args,
+        pendingVisualStyleEdits: [edit],
+        includedVisualEditIds: ["style:s:a:1"],
+        hasStandalonePrompt: true,
+      });
+      const generating = { current: false };
+      hostChat(setup, generating, "generating");
+      hostChat(setup, generating, "idle");
+      expect(setup.args.setPendingVisualStyleEdits).not.toHaveBeenCalled();
+      resolve({ target: "host", delivered: true, awaitingHostTurn: true });
+      await first;
+
+      expect(setup.args.setPendingVisualStyleEdits).toHaveBeenCalledWith([]);
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledExactlyOnceWith(
+        true,
+      );
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      await vi.advanceTimersByTimeAsync(HOST_TURN_START_TIMEOUT_MS * 2);
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledOnce();
+    });
+
+    it("ignores unrelated turns seen while delivery is rejected and stays retryable", async () => {
+      const resolve = deferredDelivery();
+      const setup = tweakArgs();
+      const first = run(setup);
+      const generating = { current: false };
+      hostChat(setup, generating, "generating");
+      hostChat(setup, generating, "idle");
+      chatRunning(true);
+      chatRunning(false);
+      resolve({ target: "host", delivered: false, reason: "host-rejected" });
+      await first;
+
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+      expect(setup.args.setApplyingViaHost).toHaveBeenLastCalledWith(false);
+      expect(setup.applyHintDismissedRef.current).toBe(false);
+      localAccepted();
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("dismisses immediately when the accepted target reports no turn to track", async () => {
+      sendDesignSourceHandoffAndConfirmMock.mockResolvedValueOnce({
+        target: "host",
+        delivered: true,
+      });
+      const setup = tweakArgs();
+      await run(setup);
+
+      expect(setup.args.setApplyHintDismissed).toHaveBeenCalledWith(true);
+      expect(setup.args.stagedSourceHandoffRef.current).toBe("idle");
+    });
+
+    it("does not re-send while a host turn is awaiting start or running", async () => {
+      sendDesignSourceHandoffAndConfirmMock.mockResolvedValueOnce({
+        target: "host",
+        delivered: true,
+        awaitingHostTurn: true,
+      } as never);
+      const setup = tweakArgs();
+      await run(setup);
+      await run(setup);
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(1);
+
+      const onStagedTurnComplete = vi.fn();
+      const hostChatGeneratingRef = { current: false };
+      for (const next of ["generating", "idle"]) {
+        handleHostChatState({
+          next,
+          hostChatGeneratingRef,
+          stagedSourceHandoffRef: setup.args.stagedSourceHandoffRef,
+          stagedHandoffStartedRef: setup.stagedHandoffStartedRef,
+          clearStartTimer: vi.fn(),
+          setApplyingViaHost: vi.fn(),
+          reloadRunningAppPreviewFrames: vi.fn(),
+          onStagedTurnComplete,
+        });
+        if (next === "generating") await run(setup);
+      }
+      expect(sendDesignSourceHandoffAndConfirmMock).toHaveBeenCalledTimes(1);
+      expect(onStagedTurnComplete).toHaveBeenCalledOnce();
+    });
   });
 
   it("does not let a hanging source read outlive the hard deadline", async () => {

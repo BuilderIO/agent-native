@@ -205,6 +205,18 @@ describe("Design agent chat routing", () => {
     expect(sendToAgentChatAndConfirmMock).not.toHaveBeenCalled();
   });
 
+  it("lets the caller name a local source handoff so it can follow the routed thread", async () => {
+    await sendDesignSourceHandoffAndConfirm(
+      { message: "Apply these edits", submit: true },
+      { timeoutMs: 5_000, submitMessageId: "apply-1" },
+    );
+
+    expect(sendToAgentChatAndConfirmMock).toHaveBeenCalledWith(
+      expect.objectContaining({ chatTarget: "local" }),
+      { timeoutMs: 5_000, submitMessageId: "apply-1" },
+    );
+  });
+
   it("keeps the pending edits when the Builder post fails", async () => {
     isBuilderHostEmbedMock.mockReturnValue(true);
     isEmbedChromeRequestedMock.mockReturnValue(true);

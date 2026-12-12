@@ -8,6 +8,7 @@ export function handleHostChatState({
   clearStartTimer,
   setApplyingViaHost,
   reloadRunningAppPreviewFrames,
+  onStagedTurnComplete,
 }: {
   next: string | undefined;
   hostChatGeneratingRef: RefObject<boolean>;
@@ -16,6 +17,7 @@ export function handleHostChatState({
   clearStartTimer: () => void;
   setApplyingViaHost: Dispatch<SetStateAction<boolean>>;
   reloadRunningAppPreviewFrames: () => void;
+  onStagedTurnComplete?: () => void;
 }) {
   if (
     next === "generating" &&
@@ -32,6 +34,7 @@ export function handleHostChatState({
       stagedSourceHandoffRef.current = "idle";
       stagedHandoffStartedRef.current = undefined;
       setApplyingViaHost(false);
+      onStagedTurnComplete?.();
     }
   }
   hostChatGeneratingRef.current = next === "generating";

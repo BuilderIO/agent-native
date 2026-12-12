@@ -1470,6 +1470,7 @@ export function useDesignEditorView(editor: {
             ) : null}
             {shouldShowVisualEditApplyHint({
               editorCore,
+              editorHistory,
               editorFilesAndSaving,
               editorExportAndHandoff,
             }) ? (
