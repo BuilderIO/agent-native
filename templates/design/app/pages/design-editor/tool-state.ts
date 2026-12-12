@@ -24,7 +24,7 @@ export const MOVE_GROUP_TOOL_PRESENTATIONS = {
   },
   hand: {
     labelKey: "designEditor.tools.hand",
-    shortcut: "H",
+    shortcut: "Space",
   },
   scale: {
     labelKey: "designEditor.tools.scale",

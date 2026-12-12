@@ -191,8 +191,10 @@ test.describe("drag feedback", () => {
         return surface ? getComputedStyle(surface).cursor : null;
       });
     expect(await cursor()).toBe("default");
-    await toolbar(page).locator('button[aria-label="Move options"]').click();
-    await page.getByRole("menuitem", { name: /Hand/i }).first().click();
+    // oracle-change: Hand is its own toolbar button (Pan), not an item in a Move menu.
+    await toolbar(page)
+      .getByRole("button", { name: "Pan", exact: true })
+      .click();
     await expect.poll(cursor).toBe("grab");
   });
 });

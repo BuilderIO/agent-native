@@ -448,6 +448,24 @@ describe("moveMirroredReviewAnchors", () => {
     expect(await moveMirroredReviewAnchors(DECK, [])).toEqual({ moved: 0 });
   });
 
+  it("keeps when a comment was last edited, if asked", async () => {
+    const moving = copy({ anchor: { x: 1, y: 1 } });
+    await mirrorReviewComments(DECK, [moving]);
+
+    expect(
+      await moveMirroredReviewAnchors(
+        DECK,
+        [{ id: moving.id, anchor: { x: 11, y: 21 } }],
+        { keepUpdatedAt: true },
+      ),
+    ).toEqual({ moved: 1 });
+
+    expect(await stored(moving.id)).toMatchObject({
+      anchor: { x: 11, y: 21 },
+      updatedAt: moving.updatedAt,
+    });
+  });
+
   it("moves more comments than one statement takes", async () => {
     const deck = { ...DECK, resourceId: "deck-many-moved" };
     const many = Array.from({ length: 101 }, (_, x) =>

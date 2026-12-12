@@ -10,8 +10,10 @@ import {
   dispatchPendingIntegrationTask,
   isIntegrationDurableDispatchEnabledForTask,
 } from "./integration-durable-dispatch.js";
+import { queueIntegrationFailureNotice } from "./integration-failure-notice.js";
 import {
   ensurePendingTasksTable,
+  MAX_LOST_BACKGROUND_ATTEMPTS,
   MAX_PENDING_TASK_ATTEMPTS,
   MAX_RECOVERABLE_PENDING_TASK_AGE_MS,
 } from "./pending-tasks-store.js";
@@ -36,6 +38,7 @@ interface StuckTaskRow {
   attempts: number;
   updatedAt: number;
   dispatchScope: string | null;
+  lastDispatchOutcome: string | null;
 }
 
 export interface PendingTasksSweepResult {
@@ -129,9 +132,10 @@ export async function retryStuckPendingTasks(
 
   let stuckRows: StuckTaskRow[];
   try {
+    // raw-sql-ok: the scope clause is fixed text; its values are bound args
     const { rows } = await client.execute({
       sql: `
-        SELECT id, platform, external_thread_id, dispatch_scope, status, attempts, updated_at
+        SELECT id, platform, external_thread_id, dispatch_scope, status, attempts, updated_at, last_dispatch_outcome
           FROM integration_pending_tasks
          WHERE ((status = 'pending' AND created_at <= ? AND updated_at <= ?)
             OR (status = 'processing' AND (
@@ -164,6 +168,7 @@ export async function retryStuckPendingTasks(
       attempts: Number(r.attempts ?? 0),
       updatedAt: Number(r.updated_at ?? 0),
       dispatchScope: (r.dispatch_scope as string | null) ?? null,
+      lastDispatchOutcome: (r.last_dispatch_outcome as string | null) ?? null,
     }));
     tableExists = true;
   } catch (err) {
@@ -193,6 +198,23 @@ export async function retryStuckPendingTasks(
   result.selected = stuckRows.length;
   if (stuckRows.length === 0) return result;
 
+  const dispatch = async (row: StuckTaskRow) => {
+    const outcome = await dispatchPendingIntegrationTask({
+      taskId: row.id,
+      task: {
+        platform: row.platform,
+        externalThreadId: row.externalThreadId,
+        ...(row.dispatchScope
+          ? { platformContext: { channelId: row.dispatchScope } }
+          : {}),
+      },
+      ...(baseUrl ? { baseUrl } : {}),
+      portableSettleMs: 1_000,
+    });
+    if (outcome === "failed") result.dispatchFailed += 1;
+    else result.dispatched += 1;
+  };
+
   for (const row of stuckRows) {
     try {
       if (
@@ -201,6 +223,26 @@ export async function retryStuckPendingTasks(
       ) {
         result.skipped += 1;
         continue;
+      }
+      const attemptLimit =
+        row.status === "processing" &&
+        row.lastDispatchOutcome === "background-acknowledged"
+          ? MAX_LOST_BACKGROUND_ATTEMPTS
+          : MAX_PENDING_TASK_ATTEMPTS;
+      if (row.attempts >= attemptLimit) {
+        const notice = await queueIntegrationFailureNotice(
+          row.id,
+          `Retry job: exceeded ${attemptLimit} attempts`,
+          row,
+        );
+        if (notice === "busy") {
+          result.skipped += 1;
+          continue;
+        }
+        if (notice === "queued") {
+          await dispatch(row);
+          continue;
+        }
       }
       if (row.attempts >= MAX_PENDING_TASK_ATTEMPTS) {
         const update = await client.execute({
@@ -260,20 +302,7 @@ export async function retryStuckPendingTasks(
         continue;
       }
 
-      const outcome = await dispatchPendingIntegrationTask({
-        taskId: row.id,
-        task: {
-          platform: row.platform,
-          externalThreadId: row.externalThreadId,
-          platformContext: row.dispatchScope
-            ? { channelId: row.dispatchScope }
-            : undefined,
-        },
-        baseUrl,
-        portableSettleMs: 1_000,
-      });
-      if (outcome === "failed") result.dispatchFailed += 1;
-      else result.dispatched += 1;
+      await dispatch(row);
     } catch (err) {
       result.dispatchFailed += 1;
       console.error(

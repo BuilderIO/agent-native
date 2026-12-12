@@ -59,7 +59,7 @@
     "parse5": "^8.1.1",
     "pdf-parse": "^2.4.5",
     "playwright": "^1.63.0",
-    "postcss": "^8.5.28",
+    "postcss": "^8.5.32",
     "postcss-less": "6.0.0",
     "postcss-scss": "4.0.9",
     "react": "catalog:",

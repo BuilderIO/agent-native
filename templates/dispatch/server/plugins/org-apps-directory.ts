@@ -38,7 +38,11 @@
 
 import { verifyA2AToken } from "@agent-native/core/a2a";
 import { getOrgDomain, resolveOrgByDomain } from "@agent-native/core/org";
-import { getH3App, runWithRequestContext } from "@agent-native/core/server";
+import {
+  getForwardedRequestOrigin,
+  getH3App,
+  runWithRequestContext,
+} from "@agent-native/core/server";
 import { discoverOrgDirectoryAgents } from "@agent-native/core/server/agent-discovery";
 import {
   orgAppsDirectoryAccessCache,
@@ -190,6 +194,7 @@ export const orgAppsHandler = defineEventHandler(
         {
           orgId: localOrg.orgId,
           ...(userEmail ? { userEmail } : {}),
+          requestOrigin: getForwardedRequestOrigin(event),
         },
         async () => {
           const startedAt = Date.now();

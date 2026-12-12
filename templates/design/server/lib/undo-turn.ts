@@ -69,7 +69,7 @@ export async function undoAgentTurn(
       `yourself.${what}${files}`;
 
   const result = await runFusionAgent(
-    { designId: input.designId, kind: "reject", undoesRunId: run.id },
+    { designId: input.designId, kind: "reject", undoesRunId: run.id, ctx },
     {
       projectId: fusionApp.projectId,
       branchName: fusionApp.branchName,

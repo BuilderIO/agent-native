@@ -56,6 +56,7 @@ describe("a stopped run's abort state", () => {
   it("carries where the Stop's browser was", async () => {
     await expect(getRunAbortState("run-stopped")).resolves.toEqual({
       aborted: true,
+      status: "aborted",
       reason: "user",
       shownThroughSeq: 4,
     });
@@ -67,6 +68,7 @@ describe("a stopped run's abort state", () => {
 
     await expect(getRunAbortState("run-stopped")).resolves.toEqual({
       aborted: true,
+      status: "aborted",
       reason: "user",
     });
     expect(mocks.captureError).toHaveBeenCalledWith(

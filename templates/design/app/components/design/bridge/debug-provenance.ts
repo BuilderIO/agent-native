@@ -326,6 +326,10 @@ function reactDebugProvenance(el: Element): FrameworkDebugProvenance {
   return provenance;
 }
 
+export function forgetReactDebugProvenance(el: Element): void {
+  reactDebugProvenanceCache?.delete(el);
+}
+
 var sourceMapPromiseCache =
   typeof Map !== "undefined" ? new Map<string, Promise<unknown>>() : null;
 
@@ -333,8 +337,12 @@ function unavailableProvenanceValue(): null {
   return null;
 }
 
-function sourceMapRequestFailure(_error: unknown): null {
-  return unavailableProvenanceValue();
+function isSourceMap(value: unknown): boolean {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as { mappings?: unknown }).mappings === "string"
+  );
 }
 
 function sourceMapUrlForFrame(servedUrl: string | undefined): string | null {
@@ -352,18 +360,33 @@ function sourceMapUrlForFrame(servedUrl: string | undefined): string | null {
   }
 }
 
+const SOURCE_MAP_FETCH_TIMEOUT_MS = 10_000;
+
 function loadProvenanceSourceMap(
   servedUrl: string | undefined,
 ): Promise<unknown> {
-  var mapUrl = sourceMapUrlForFrame(servedUrl);
+  const mapUrl = sourceMapUrlForFrame(servedUrl);
   if (!mapUrl) return Promise.resolve(null);
   var cached = sourceMapPromiseCache?.get(mapUrl);
   if (cached) return cached;
-  var request = fetch(mapUrl, { credentials: "same-origin" })
+  var request: Promise<unknown> = fetch(mapUrl, {
+    credentials: "same-origin",
+    signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS),
+  })
     .then(function (response) {
-      return response.ok ? (response.json() as Promise<unknown>) : null;
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json() as Promise<unknown>;
     })
-    .catch(sourceMapRequestFailure);
+    .then(function (map) {
+      if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+  request.catch(function () {
+    if (sourceMapPromiseCache?.get(mapUrl) === request) {
+      sourceMapPromiseCache.delete(mapUrl);
+    }
+  });
   sourceMapPromiseCache?.set(mapUrl, request);
   return request;
 }
@@ -479,14 +502,23 @@ export function remapReactElementProvenance(
   var ownerLocation = componentFiber
     ? fiberDebugLocation(componentFiber)
     : null;
-  return Promise.all([
+  return Promise.allSettled([
     provenance.method === "debug-stack"
       ? remapProvenanceLocation(leafLocation)
       : Promise.resolve(null),
     provenance.ownerMethod === "debug-stack"
       ? remapProvenanceLocation(ownerLocation)
       : Promise.resolve(null),
-  ]).then(function ([mappedLeaf, mappedOwner]) {
+  ]).then(function ([leaf, owner]) {
+    if (leaf.status === "rejected") throw leaf.reason;
+    if (owner.status === "rejected") {
+      console.warn(
+        "[design:bridge] React owner source remap failed",
+        owner.reason,
+      );
+    }
+    const mappedLeaf = leaf.value;
+    const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
     if (!mappedLeaf && !mappedOwner) return null;
     var next = { ...provenance };
     if (mappedLeaf) {

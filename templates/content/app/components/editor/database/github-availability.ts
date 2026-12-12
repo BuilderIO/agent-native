@@ -39,6 +39,7 @@ export type GitHubAvailability =
 export function sourceAppName(source: ContentDatabaseSource): string {
   if (source.sourceType === "builder-cms") return "Builder";
   if (source.sourceType === "notion-database") return "Notion";
+  if (source.sourceType === "analytics-panel") return "Analytics";
   return source.sourceName;
 }
 

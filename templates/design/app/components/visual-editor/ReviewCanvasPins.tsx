@@ -95,6 +95,7 @@ import {
 import { createPortal } from "react-dom";
 
 import { useDesignBooting } from "@/components/design/DesignBootingContext";
+import { useViewSettings } from "@/hooks/use-view-settings";
 import {
   isDesignHostChatEmbed,
   sendToDesignAgentChatAndConfirm,
@@ -154,6 +155,7 @@ import {
   getReviewPopoverPlacement,
   isReviewPointVisible,
   placeReviewDraftPin,
+  reviewPlaneClipPath,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewPinPosition,
@@ -760,6 +762,20 @@ function elementAnchorAtPoint(
   }
 }
 
+function elementRelativePoint(
+  canvas: HTMLElement,
+  element: Element,
+  clientX: number,
+  clientY: number,
+): ReviewAnchorPoint | null {
+  const rect = elementScreenRect(canvas, element);
+  if (!rect || rect.width <= 0 || rect.height <= 0) return null;
+  return {
+    xPct: clampPercent(((clientX - rect.left) / rect.width) * 100),
+    yPct: clampPercent(((clientY - rect.top) / rect.height) * 100),
+  };
+}
+
 function anchorAtPoint(
   canvas: HTMLElement,
   clientX: number,
@@ -774,9 +790,13 @@ function anchorAtPoint(
   if (xPct < 0 || xPct > 100 || yPct < 0 || yPct > 100) return null; // i18n-ignore canvas coordinate guard
   const element = elementAnchorAtPoint(canvas, clientX, clientY);
   const attached = Boolean(element.nodeId || element.targetSelector);
-  const pinPoint =
+  const relativePoint =
     attached && element.element
-      ? relativeElementCanvasPoint(canvas, element.element, NODE_PIN_ANCHOR)
+      ? elementRelativePoint(canvas, element.element, clientX, clientY)
+      : null;
+  const pinPoint =
+    attached && element.element && relativePoint
+      ? relativeElementCanvasPoint(canvas, element.element, relativePoint)
       : null;
   const point = pinPoint ?? { xPct, yPct };
   const worldPoint =
@@ -793,6 +813,7 @@ function anchorAtPoint(
           : { screenId, screenPoint: { xPct, yPct } }
         : {}),
       point,
+      ...(pinPoint && relativePoint ? { relativePoint } : {}),
       ...(worldPoint ? { worldPoint } : {}),
     },
     metadata: {
@@ -1008,6 +1029,24 @@ const WORKING_AREA_CHROME_SELECTOR =
   '[data-design-chrome-region="left-shell"], [data-design-chrome-region="right-panel"], [data-design-chrome-region="top-bar"]';
 const BOTTOM_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
 const BOTTOM_CHROME_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
+const TOOL_HINT_SELECTOR = "[data-design-tool-hint]";
+function placementPlaneClipPath(
+  plane: Pick<DOMRect, "left" | "top" | "width" | "height">,
+): string | undefined {
+  const rects = (selector: string, toBottom: boolean) =>
+    Array.from(document.querySelectorAll(selector), (element) => {
+      const { left, top, right, bottom, width, height } =
+        element.getBoundingClientRect();
+      return width > 0 && height > 0
+        ? [{ left, top, right, bottom, toBottom }]
+        : [];
+    }).flat();
+  return reviewPlaneClipPath(plane, [
+    ...rects(BOTTOM_CHROME_SELECTOR, true),
+    ...rects(TOOL_HINT_SELECTOR, false),
+  ]);
+}
+
 const CAMERA_SETTLE_RESCAN_MS = 150;
 const PLACEMENT_CENTER = { x: 50, y: 50 };
 // The Pin comment tool, which the label cannot find: it is translated.
@@ -1209,6 +1248,9 @@ export function ReviewCanvasPins({
   >([]);
   const [draftComposerOpen, setDraftComposerOpen] = useState(false);
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
+  const {
+    settings: { showResolvedComments },
+  } = useViewSettings({ enabled: Boolean(currentUserEmail) });
   const onActiveThreadChangeRef = useRef(onActiveThreadChange);
   onActiveThreadChangeRef.current = onActiveThreadChange;
   const emittedThreadIdRef = useRef<string | null>(null);
@@ -1565,7 +1607,7 @@ export function ReviewCanvasPins({
         const point = relativeElementCanvasPoint(
           canvas,
           element,
-          NODE_PIN_ANCHOR,
+          parsed.relativePoint ?? NODE_PIN_ANCHOR,
           frameGeometry,
         );
         if (point) {
@@ -2650,6 +2692,14 @@ export function ReviewCanvasPins({
             delete anchor.worldPoint;
             delete anchor.canvasPoint;
           }
+          const refinedElement =
+            nodeElement ??
+            (anchor.selector ? selectorElement(canvas, anchor.selector) : null);
+          const refinedRelative = refinedElement
+            ? elementRelativePoint(canvas, refinedElement, clientX, clientY)
+            : null;
+          if (refinedRelative) anchor.relativePoint = refinedRelative;
+          else delete anchor.relativePoint;
           const metadata = { ...current.metadata };
           if (nodeFoundById) delete metadata.targetSelector;
           else if (anchorSelector) metadata.targetSelector = anchorSelector;
@@ -3156,6 +3206,16 @@ export function ReviewCanvasPins({
         delete nextAnchor.relativePoint;
         if (hit.nodeId) nextAnchor.nodeId = hit.nodeId;
         if (hit.targetSelector) nextAnchor.selector = hit.targetSelector;
+        const hitRelative =
+          hit.element && (hit.nodeId || hit.targetSelector)
+            ? elementRelativePoint(
+                canvas,
+                hit.element,
+                canvasRect.left + (point.xPct / 100) * canvasRect.width,
+                canvasRect.top + (point.yPct / 100) * canvasRect.height,
+              )
+            : null;
+        if (hitRelative) nextAnchor.relativePoint = hitRelative;
         if (hit.nodeId || hit.targetSelector) {
           delete nextAnchor.screenPoint;
           delete nextAnchor.worldPoint;
@@ -3270,7 +3330,7 @@ export function ReviewCanvasPins({
         watchedRegions.clear();
         document
           .querySelectorAll(
-            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
+            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}, ${TOOL_HINT_SELECTOR}`,
           )
           .forEach((region) => {
             watchedRegions.add(region);
@@ -3394,7 +3454,13 @@ export function ReviewCanvasPins({
   const nodesJudgeable =
     Object.keys(frameNodeGeometry).length > 0 ||
     Boolean(previewBody?.firstElementChild);
-  const visibleThreads = threads.filter((thread) => thread.root.anchor);
+  const visibleThreads = threads.filter(
+    (thread) =>
+      thread.root.anchor &&
+      (showResolvedComments ||
+        thread.root.status !== "resolved" ||
+        thread.root.threadId === activeThreadId),
+  );
   const positionedThreads = visibleThreads
     .flatMap((thread) => {
       const position = pinPositionFor(thread.root.threadId, thread.root.anchor);
@@ -3512,7 +3578,7 @@ export function ReviewCanvasPins({
           data-review-click-plane-target={
             screenAnchorId ?? (boardGeometry ? "board" : undefined)
           }
-          className="group fixed z-40 cursor-crosshair touch-pinch-zoom"
+          className="group fixed z-40 touch-pinch-zoom"
           onKeyDown={(event) => {
             if (
               event.key === "Escape" &&
@@ -3548,6 +3614,7 @@ export function ReviewCanvasPins({
             top: placementRect.top,
             width: placementRect.width,
             height: placementRect.height,
+            clipPath: placementPlaneClipPath(placementRect),
           }}
           onPointerDown={handlePlacementPointerDown}
           onPointerMove={(event) => {

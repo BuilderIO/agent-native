@@ -84,6 +84,29 @@ describe("s3FileUploadProvider", () => {
     vi.unstubAllGlobals();
   });
 
+  it("stops ownership lookup when aborted during secret prefetch", async () => {
+    let notifyPrefetchStarted!: () => void;
+    const prefetchStarted = new Promise<void>((resolve) => {
+      notifyPrefetchStarted = resolve;
+    });
+    prefetchSecretsMock.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          notifyPrefetchStarted();
+        }),
+    );
+    const controller = new AbortController();
+    const pending = s3FileUploadProvider.isOwnedUrl?.(
+      "https://storage.example/image.png",
+      controller.signal,
+    );
+    await prefetchStarted;
+    controller.abort();
+
+    await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+    expect(resolveSecretDetailedMock).not.toHaveBeenCalled();
+  });
+
   it("batches every storage key into one prefetch before resolving them", async () => {
     const order: string[] = [];
     prefetchSecretsMock.mockImplementation(async () => {

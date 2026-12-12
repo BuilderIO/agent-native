@@ -12,6 +12,11 @@ import {
   assertScopedSettingsOptions,
 } from "./store.js";
 
+/** The row key `getOrgSetting` reads for `key`. */
+export function orgSettingKey(orgId: string, key: string): string {
+  return orgKey(orgId, key);
+}
+
 function orgKey(orgId: string, key: string): string {
   return `o:${orgId}:${key}`;
 }

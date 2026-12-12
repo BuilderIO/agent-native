@@ -148,6 +148,27 @@ describe("file-upload registry", () => {
       ).rejects.toThrow(/unverifiable: s3/);
     });
 
+    it("passes the request signal to ownership providers", async () => {
+      const signal = new AbortController().signal;
+      const isOwnedUrl = vi.fn(
+        (_url: string, receivedSignal?: AbortSignal) =>
+          receivedSignal === signal,
+      );
+      const provider = { ...makeProvider("s3", true), isOwnedUrl };
+      registerFileUploadProvider(provider);
+
+      await expect(
+        findFileUploadProviderOwningUrl(
+          "https://files.example.com/a.png",
+          signal,
+        ),
+      ).resolves.toBe(provider);
+      expect(isOwnedUrl).toHaveBeenCalledWith(
+        "https://files.example.com/a.png",
+        signal,
+      );
+    });
+
     it("returns null when every provider answers not-owned", async () => {
       registerFileUploadProvider({
         ...makeProvider("s3", true),

@@ -46,10 +46,10 @@ function imagesOf(message: EngineMessage | undefined) {
 }
 
 describe("inlineOwnedToolResultImages", () => {
-  let fetchSpy: ReturnType<typeof vi.fn>;
+  let fetchSpy: ReturnType<typeof vi.fn<typeof fetch>>;
 
   beforeEach(() => {
-    fetchSpy = vi.fn(async () => pngResponse());
+    fetchSpy = vi.fn<typeof fetch>(async () => pngResponse());
     vi.stubGlobal("fetch", fetchSpy);
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
@@ -83,6 +83,37 @@ describe("inlineOwnedToolResultImages", () => {
     expect(await inlineOwnedToolResultImages(withBytes)).toBe(withBytes);
     expect(await inlineOwnedToolResultImages(failed)).toBe(failed);
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("cancels an owned image read when the engine aborts", async () => {
+    let resolveFetchStarted!: () => void;
+    const fetchStarted = new Promise<void>((resolve) => {
+      resolveFetchStarted = resolve;
+    });
+    fetchSpy.mockImplementation(
+      (_url: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          resolveFetchStarted();
+          init?.signal?.addEventListener(
+            "abort",
+            () => reject(new Error("aborted")),
+            { once: true },
+          );
+        }),
+    );
+    const controller = new AbortController();
+    const messages = [
+      toolResultMessage([{ url: ownedUrl() }, { url: ownedUrl() }]),
+    ];
+
+    const pending = inlineOwnedToolResultImages(messages, controller.signal);
+    await fetchStarted;
+    controller.abort();
+
+    await expect(pending).resolves.toBe(messages);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
+    expect(console.warn).not.toHaveBeenCalled();
   });
 
   it("leaves a URL we do not host alone and never fetches it", async () => {

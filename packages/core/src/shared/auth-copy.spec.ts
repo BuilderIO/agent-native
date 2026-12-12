@@ -29,6 +29,16 @@ describe("signup domain refusal copy", () => {
 });
 
 describe("native auth copy", () => {
+  it("joins the app terms to Builder's in English only", () => {
+    expect(NATIVE_AUTH_COPY["en-US"].builderSignupCombinedPrefix).toBe(
+      "and Builder.io’s",
+    );
+    const others = Object.entries(NATIVE_AUTH_COPY)
+      .filter(([locale]) => locale !== "en-US")
+      .map(([, copy]) => copy.builderSignupCombinedPrefix);
+    expect(others.every((value) => value === undefined)).toBe(true);
+  });
+
   it("keeps account creation discoverable from the entry subtitle", () => {
     expect(NATIVE_AUTH_COPY["en-US"].welcomeSubtitle).toBe(
       "Sign in or create your account",
@@ -47,6 +57,8 @@ describe("native auth copy", () => {
   it.each(LOCALES)("defines entry copy for %s", (locale) => {
     const copy = NATIVE_AUTH_COPY[locale];
     expect(copy.welcomeTitle.trim()).not.toBe("");
+    expect(copy.googleButton.trim()).not.toBe("");
+    expect(copy.chatgptButton.trim()).not.toBe("");
     expect(copy.welcomeToApp).toContain("{appName}");
     expect(copy.welcomeSubtitle.trim()).not.toBe("");
     expect(copy.sendMagicLink.trim()).not.toBe("");

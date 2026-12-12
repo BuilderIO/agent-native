@@ -6,7 +6,7 @@ import {
   useSession,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { useOrg } from "@agent-native/core/client/org";
+import { useOrg, useSwitchOrg } from "@agent-native/core/client/org";
 import { signOut } from "@agent-native/core/client/sign-out";
 import {
   CHAT_MODEL_SELECTION_CHANGED_EVENT,
@@ -31,8 +31,9 @@ import {
   MenuGroupLabel,
   MenuItem,
   MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuSeparator,
-  MenuShortcut,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import {
@@ -58,8 +59,10 @@ import {
   ChevronDownIcon,
   ExclamationTriangleIcon,
 } from "@radix-ui/react-icons";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
+
+import { CreateOrganizationDialog } from "./CreateOrganizationDialog";
 
 function readChatEngineChoice(): string | undefined {
   if (typeof window === "undefined") return undefined;
@@ -271,25 +274,23 @@ function initials(name: string): string {
   );
 }
 
-function isApplePlatform(): boolean {
-  return (
-    typeof navigator !== "undefined" &&
-    /Mac|iPhone|iPad/.test(navigator.userAgent)
-  );
-}
-
 export function DesignAccountMenu({
   fallback = null,
 }: {
   fallback?: ReactNode;
 }) {
   const t = useT();
-  const navigate = useNavigate();
   const { data: org, isLoading } = useOrg();
   const { session } = useSession();
   const { enabled: demoModeEnabled } = useDemoModeStatus();
   const iconOnly = useIconOnly();
+  const navigate = useNavigate();
   const [signingOut, setSigningOut] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [createOrgOpen, setCreateOrgOpen] = useState(false);
+  const switchOrg = useSwitchOrg({
+    onPersisted: () => setMenuOpen(false),
+  });
   const email = session?.email ?? org?.email ?? null;
   const profileQuery = useActionQuery<UserProfile>(
     "get-user-profile",
@@ -297,10 +298,6 @@ export function DesignAccountMenu({
     { enabled: !!email },
   );
   const avatarUrl = useAvatarUrl(email);
-  const settingsShortcut = useMemo(
-    () => (isApplePlatform() ? "⌘," : "Ctrl+,"),
-    [],
-  );
 
   const handleSignOut = async () => {
     if (signingOut) return;
@@ -312,6 +309,17 @@ export function DesignAccountMenu({
     } finally {
       setSigningOut(false);
     }
+  };
+
+  const selectOrg = (orgId: string) => {
+    if (orgId === org?.orgId || switchOrg.isPending) return;
+    switchOrg.mutate(orgId, {
+      onError: (error) =>
+        toast.add({
+          type: "error",
+          title: error instanceof Error ? error.message : String(error),
+        }),
+    });
   };
 
   if (!email) {
@@ -330,6 +338,8 @@ export function DesignAccountMenu({
     );
   }
 
+  const orgs = org?.orgs ?? [];
+  const canCreateOrg = org?.access?.orgCreation !== "closed";
   const displayName =
     profileQuery.data?.name || session?.name || nameFromEmail(email) || email;
 
@@ -357,7 +367,7 @@ export function DesignAccountMenu({
 
   return (
     <NavigationMenuItem>
-      <Menu>
+      <Menu open={menuOpen} onOpenChange={setMenuOpen}>
         {iconOnly ? (
           trigger
         ) : (
@@ -388,10 +398,41 @@ export function DesignAccountMenu({
               </MenuItem>
             </>
           ) : null}
+          {orgs.length > 0 || canCreateOrg ? (
+            <>
+              <MenuSeparator />
+              <MenuRadioGroup
+                aria-label={t("navigation.organizations")}
+                value={org?.orgId ?? ""}
+                onValueChange={(value) => selectOrg(String(value))}
+              >
+                {orgs.map((o) => (
+                  <MenuRadioItem
+                    key={o.orgId}
+                    value={o.orgId}
+                    indicator="check"
+                    closeOnClick={false}
+                    disabled={switchOrg.isPending}
+                    trailing={
+                      switchOrg.isPending && switchOrg.variables === o.orgId ? (
+                        <Spinner />
+                      ) : undefined
+                    }
+                  >
+                    {o.orgName}
+                  </MenuRadioItem>
+                ))}
+              </MenuRadioGroup>
+              {canCreateOrg ? (
+                <MenuItem onClick={() => setCreateOrgOpen(true)}>
+                  {t("agentChat.accountMenu.createOrganization")}…
+                </MenuItem>
+              ) : null}
+            </>
+          ) : null}
           <MenuSeparator />
           <MenuItem
             onClick={() => void navigate(buildSettingsRoute("account"))}
-            trailing={<MenuShortcut>{settingsShortcut}</MenuShortcut>}
           >
             {t("agentChat.common.settings")}
           </MenuItem>
@@ -406,6 +447,10 @@ export function DesignAccountMenu({
           </MenuItem>
         </MenuPopup>
       </Menu>
+      <CreateOrganizationDialog
+        open={createOrgOpen}
+        onOpenChange={setCreateOrgOpen}
+      />
     </NavigationMenuItem>
   );
 }

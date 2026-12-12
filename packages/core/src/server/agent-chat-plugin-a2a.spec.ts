@@ -117,8 +117,8 @@ vi.mock("../agent/run-store.js", async (importOriginal) => {
     getRunAbortState: vi.fn(async (runId: string) => {
       const run = runLifecycleStore.runs.get(runId);
       return run?.status === "aborted"
-        ? { aborted: true, reason: run.abortReason }
-        : { aborted: false };
+        ? { aborted: true, status: run.status, reason: run.abortReason }
+        : { aborted: false, status: run?.status ?? null };
     }),
     markRunAborted: vi.fn(async (runId: string, reason?: string) => {
       const run = runLifecycleStore.runs.get(runId);

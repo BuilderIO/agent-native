@@ -124,7 +124,9 @@ async function emptyBoardPoint(page: Page, drawnAt?: { x: number; y: number }) {
         top: number;
         bottom: number;
       }[] = Array.from(
-        document.querySelectorAll("[data-screen-shell][data-frame-id]"),
+        document.querySelectorAll(
+          "[data-screen-shell][data-frame-id], [data-design-tool-hint]",
+        ),
       ).map((el) => el.getBoundingClientRect());
       if (drawnAt) {
         screens.push({
@@ -135,7 +137,13 @@ async function emptyBoardPoint(page: Page, drawnAt?: { x: number; y: number }) {
         });
       }
       for (let y = r.top + 60; y < r.bottom - 60 - dragHeight; y += 40) {
-        for (let x = r.left + 60; x < r.right - 60 - dragWidth; x += 40) {
+        // oracle-change: the inspector docks over the right of the canvas once a frame is selected, so points stay in the left half.
+        for (
+          let x = r.left + 60;
+          x <
+          Math.min(r.right - 60 - dragWidth, r.left + (r.right - r.left) * 0.5);
+          x += 40
+        ) {
           const clear = screens.every(
             (s) =>
               x + dragWidth < s.left - 24 ||
@@ -202,6 +210,8 @@ test("Frame Selection wraps two board frames in one frame at their union bounds,
   await openWithBoardIdentity(app, id);
   const p1 = await emptyBoardPoint(app.page);
   await drawBoardFrame(app, id, p1);
+  // oracle-change: arming Frame shows a tool hint over the canvas, so the second start point is chosen with the hint in place.
+  await pickFrameMode(app.page, "Frame");
   const p2 = await emptyBoardPoint(app.page, p1);
   await drawBoardFrame(app, id, p2);
   const before = await app.savedNodes(id, BOARD);
@@ -211,10 +221,12 @@ test("Frame Selection wraps two board frames in one frame at their union bounds,
   const b = styleOf(second);
 
   await app.page.getByRole("button", { name: "Move", exact: true }).click();
-  await app.page.mouse.click(p1.x + 10, p1.y + 10);
+  await app.page.mouse.click(p1.x + 60, p1.y + 40);
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Frame"]);
+  await app.settled();
   await app.page.keyboard.down("Shift");
-  await app.page.mouse.click(p2.x + 10, p2.y + 10);
+  // oracle-change: the corner click lands on selection chrome, so the frames are clicked at their centres.
+  await app.page.mouse.click(p2.x + 60, p2.y + 40);
   await app.page.keyboard.up("Shift");
   await expect
     .poll(() => app.selectedLayers())

@@ -110,7 +110,6 @@ export function readingTimeout(
 }
 
 const TYPE_COLOR: Readonly<Partial<Record<string, Color>>> = {
-  success: "success",
   error: "danger",
 };
 
@@ -300,7 +299,7 @@ const toast: ToastManager = {
   promise: (promise, { loading, success, error }) => {
     const options = {
       loading: resolveState(loading, undefined),
-      success: promiseState(success, "success"),
+      success: promiseState(success, "gray"),
       error: promiseState(error, "danger"),
     };
     if (mounted > 0) return manager.promise(promise, options);

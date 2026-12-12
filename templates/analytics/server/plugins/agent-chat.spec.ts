@@ -539,7 +539,7 @@ describe("Analytics agent Plan mode policy", () => {
     dbtProviderReadiness.mockResolvedValueOnce("token_missing");
     const notReady = await extraContext?.({}, "owner@example.test");
     expect(notReady).toContain(
-      "dbt Semantic Layer: not ready (token_missing). The dbt Semantic Layer token is not saved. Setup: [Semantic Layer](",
+      "dbt Semantic Layer: not ready (token_missing). The dbt Semantic Layer token is not saved. Setup: [Settings → Integrations → dbt](",
     );
 
     dbtProviderReadiness.mockRejectedValueOnce(
@@ -9164,7 +9164,7 @@ describe("realDataFinalGuard", () => {
     );
 
     const note =
-      "The dbt Semantic Layer is not ready: The dbt Semantic Layer token is not saved. Set it up on the [Semantic Layer page](";
+      "The dbt Semantic Layer is not ready: The dbt Semantic Layer token is not saved. Set it up in [Settings → Integrations → dbt](";
     expect(result).toMatchObject({
       exhaustedDraftPrefix: expect.stringContaining(note),
       fallbackMessage: expect.stringContaining(note),

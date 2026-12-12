@@ -65,6 +65,55 @@ describe("AISDKEngine Anthropic thinking-budget headroom", () => {
     vi.unstubAllEnvs();
   });
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("sends owned tool-result images as bytes to the provider", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+    const imageData =
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+    const imageUrl =
+      "https://cdn.builder.io/api/v1/image/assets%2Fspace-test%2Fai-sdk-shot";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(Buffer.from(imageData, "base64"), {
+            status: 200,
+            headers: { "content-type": "image/png" },
+          }),
+      ),
+    );
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    await drain(
+      createAISDKEngine("openai", { apiKey: "key" }).stream({
+        ...BASE_STREAM_OPTIONS,
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "tool-result",
+                toolCallId: "call_1",
+                toolName: "take-design-screenshot",
+                toolInput: "{}",
+                content: "Captured the page.",
+                images: [{ url: imageUrl }],
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const providerMessages = streamText.mock.calls[0][0].messages;
+    expect(JSON.stringify(providerMessages)).toContain(imageData);
+    expect(JSON.stringify(providerMessages)).not.toContain(imageUrl);
+  });
+
   it("clamps an explicit large thinking budget so it leaves headroom under maxOutputTokens", async () => {
     const { streamText } = mockAiSdk();
     mockAnthropicProvider();

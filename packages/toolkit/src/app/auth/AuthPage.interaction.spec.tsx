@@ -348,6 +348,49 @@ describe("AuthPage interactions", () => {
     },
   );
 
+  it("joins the app terms and Builder's into one short sentence under the card", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => ({
+        ok: true,
+        status: 200,
+        json: async () =>
+          String(input).includes("builder-signup-experiment")
+            ? {
+                status: "assigned",
+                id: "a".repeat(32),
+                variant: "automatic",
+                policy: "builder-signup-2026-11-06",
+              }
+            : { available: false },
+      })),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+              authMode: "magic-link",
+              builderSignupEnabled: true,
+            }),
+          )}
+          trackingApp="dispatch"
+          showGoogle
+          signupLegalNotice={{
+            termsUrl: "https://example.com/terms",
+            privacyUrl: "https://example.com/privacy",
+          }}
+          identitySsoEnabled={false}
+        />,
+      );
+    });
+    expect(container.querySelector(".legal-note")?.textContent).toBe(
+      "By signing up, you accept our Terms and Privacy Policy and Builder.io’s Terms and Privacy Policy.",
+    );
+  });
+
   it("never asks for a Builder assignment when the server has not enabled it", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => ({
       ok: true,
@@ -584,7 +627,7 @@ describe("AuthPage interactions", () => {
         ?.click();
     });
     const button = within(container).getByRole<HTMLButtonElement>("button", {
-      name: "Sign in with Google",
+      name: "Continue with Google",
     });
     expect(button.disabled).toBe(false);
     await act(async () => button.click());
@@ -679,7 +722,7 @@ describe("AuthPage interactions", () => {
 
     const page = within(container);
     const googleButton = page.getByRole<HTMLButtonElement>("button", {
-      name: "Sign in with Google",
+      name: "Continue with Google",
     });
     expect(googleButton.disabled).toBe(false);
 
@@ -688,7 +731,7 @@ describe("AuthPage interactions", () => {
     expect(googleButton.disabled).toBe(true);
     expect(googleButton.getAttribute("aria-busy")).toBe("true");
     expect(googleButton.hasAttribute("data-loading")).toBe(true);
-    expect(page.getByRole("button", { name: "Sign in with Google" })).toBe(
+    expect(page.getByRole("button", { name: "Continue with Google" })).toBe(
       googleButton,
     );
   });
