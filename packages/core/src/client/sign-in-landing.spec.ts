@@ -98,9 +98,9 @@ describe("signInLandingLoader", () => {
 
     const response = signInLandingLoader("/home");
 
-    expect(response!.status).toBe(302);
-    expect(response!.headers.get("location")).toBe("/mail/home");
-    expect(response!.headers.get("X-Remix-Reload-Document")).toBe("true");
+    expect(response?.status).toBe(302);
+    expect(response?.headers.get("location")).toBe("/home");
+    expect(response?.headers.get("X-Remix-Reload-Document")).toBe("true");
   });
 
   it("uses the workspace home when React Router supplies loader arguments", () => {
@@ -110,7 +110,18 @@ describe("signInLandingLoader", () => {
       signInLandingLoader({
         request: new Request("https://workspace.example/sample"),
       })!.headers.get("location"),
-    ).toBe("/sample/home");
+    ).toBe("/home");
+  });
+
+  it("drops the router's _routes param from the home handoff", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/sample");
+    const response = signInLandingLoader({
+      request: new Request(
+        "https://workspace.example/sample.data?_routes=routes%2F_index&filter=unread",
+      ),
+    });
+    expect(response?.headers.get("location")).toBe("/home?filter=unread");
   });
 
   it("preserves workspace entry queries and fragments in the direct home handoff", () => {
@@ -121,24 +132,25 @@ describe("signInLandingLoader", () => {
         "https://workspace.example/sample?filter=unread#item",
       ),
     });
-    expect(response!.headers.get("location")).toBe(
-      "/sample/home?filter=unread#item",
-    );
+    expect(response?.headers.get("location")).toBe("/home?filter=unread#item");
     expect(response!.headers.get("x-agent-native-ssr-key")).toBe("query");
   });
 
-  it.each(["/inbox", "/"])(
+  it.each([
+    ["/inbox", "/inbox"],
+    ["/", null],
+  ])(
     "resolves the injected workspace home %s without a separate auth document",
-    (homePath) => {
+    (homePath, location) => {
       vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
       vi.stubEnv("VITE_APP_BASE_PATH", "/sample");
       vi.stubGlobal("window", {
         location: { pathname: "/sample" },
         __AGENT_NATIVE_CONFIG__: { appHomePath: homePath },
       });
-      const result = signInLandingLoader();
-      if (homePath === "/") expect(result).toBeNull();
-      else expect(result!.headers.get("location")).toBe("/sample/inbox");
+      expect(signInLandingLoader()?.headers.get("location") ?? null).toBe(
+        location,
+      );
     },
   );
 
@@ -150,9 +162,7 @@ describe("signInLandingLoader", () => {
       "VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON",
       JSON.stringify({ apps: [{ id: "sample", homePath: "/inbox" }] }),
     );
-    expect(signInLandingLoader()!.headers.get("location")).toBe(
-      "/sample/inbox",
-    );
+    expect(signInLandingLoader()?.headers.get("location")).toBe("/inbox");
   });
 
   it("keeps standalone home entry on the sign-in journey", () => {

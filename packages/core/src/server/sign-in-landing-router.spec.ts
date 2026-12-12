@@ -157,6 +157,25 @@ describe("landing redirects through the SSR router", () => {
     );
   });
 
+  it("keeps signed-in workspace home redirects relative for client navigation", async () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/brain");
+    const request = createHandler("/home");
+
+    expect(
+      await dataRedirect(
+        await request("/brain.data?_routes=index&filter=unread"),
+      ),
+    ).toMatchObject({
+      redirect: "/home?filter=unread",
+      status: 302,
+      reload: true,
+    });
+    const response = await request("/brain/?filter=unread");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("/brain/home?filter=unread");
+  });
+
   it("renders the root when homePath is explicitly root", async () => {
     vi.stubEnv("VITE_APP_BASE_PATH", "/programs");
     const response = await createHandler("/")("/programs/");
