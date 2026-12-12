@@ -3,10 +3,16 @@ import { describe, expect, it } from "vitest";
 import {
   acceptedPieces,
   forgetAccept,
+  forgetPageRedos,
+  forgetRedo,
+  redoAfterUndo,
+  redoMembers,
   rememberAccept,
+  rememberRedo,
   reopenFailureIsFinal,
   settleAccept,
   undoAfterAccept,
+  type RedoableAccept,
   type UndoableAccept,
 } from "./undo-accept";
 
@@ -139,5 +145,145 @@ describe("Ctrl+Z after Accept", () => {
       undefined,
     ])
       expect(reopenFailureIsFinal(passing)).toBe(false);
+  });
+});
+
+const atUndo = "1:0:2:0";
+const typedAfterUndo = "1:1:3:0";
+
+function redo(
+  key: string,
+  position: string,
+  overrides: Partial<RedoableAccept> = {},
+): RedoableAccept {
+  return {
+    key,
+    documentId: "page-a",
+    pieces: [{ id: `${key}-suggestion`, revision: 2 }],
+    position,
+    ...overrides,
+  };
+}
+
+function reopened(
+  id: string,
+  overrides: Partial<{
+    revision: number;
+    status: string;
+    proposalId: string | null;
+  }> = {},
+) {
+  return { id, revision: 2, status: "pending", proposalId: null, ...overrides };
+}
+
+describe("Redo after Ctrl+Z took back an Accept", () => {
+  it("accepts the undone suggestion again while the editor's history is where the undo left it", () => {
+    const redos = [redo("first", atUndo)];
+    expect(redoAfterUndo(redos, "page-a", atUndo)).toEqual({
+      kind: "accept",
+      redo: redos[0],
+    });
+  });
+
+  it("leaves typing since the undo to the editor's own redo", () => {
+    const redos = [redo("first", atUndo)];
+    expect(redoAfterUndo(redos, "page-a", typedAfterUndo)).toEqual({
+      kind: "history",
+    });
+  });
+
+  it("redoes the newest undo first, then the one before it", () => {
+    let redos = [redo("first", atUndo), redo("second", atUndo)];
+    expect(redoAfterUndo(redos, "page-a", atUndo)).toMatchObject({
+      kind: "accept",
+      redo: { key: "second" },
+    });
+    redos = forgetRedo(redos, "second");
+    expect(redoAfterUndo(redos, "page-a", atUndo)).toMatchObject({
+      kind: "accept",
+      redo: { key: "first" },
+    });
+    redos = forgetRedo(redos, "first");
+    expect(redoAfterUndo(redos, "page-a", atUndo).kind).toBe("history");
+  });
+
+  it("ignores undos on other pages, and forgets a page's when it decides again", () => {
+    const redos = [
+      redo("first", atUndo),
+      redo("second", atUndo, { documentId: "page-b" }),
+    ];
+    expect(redoAfterUndo(redos, "page-a", atUndo)).toMatchObject({
+      kind: "accept",
+      redo: { key: "first" },
+    });
+    expect(redoAfterUndo(redos.slice(1), "page-a", atUndo).kind).toBe(
+      "history",
+    );
+    expect(forgetPageRedos(redos, "page-a")).toEqual([redos[1]]);
+    expect(redoAfterUndo([], "page-a", atUndo).kind).toBe("history");
+  });
+
+  it("keeps a group whose undo was retried as one redo, in the order it was accepted", () => {
+    const a = { id: "a", revision: 2 };
+    const b = { id: "b", revision: 2 };
+    let redos = rememberRedo([], redo("group", atUndo, { pieces: [b] }));
+    redos = rememberRedo(redos, redo("other", atUndo));
+    redos = rememberRedo(redos, redo("group", atUndo, { pieces: [a] }));
+    expect(redos).toEqual([
+      redo("other", atUndo),
+      redo("group", atUndo, { pieces: [a, b] }),
+    ]);
+    redos = forgetRedo(redos, "group");
+    expect(redos).toEqual([redo("other", atUndo)]);
+  });
+
+  it("remembers only the newest undos", () => {
+    let redos: RedoableAccept[] = [];
+    for (let index = 0; index < 25; index += 1)
+      redos = rememberRedo(redos, redo(`undo-${index}`, `${index}`));
+    expect(redos).toHaveLength(20);
+    expect(redos.map(({ key }) => key).slice(0, 2)).toEqual([
+      "undo-5",
+      "undo-6",
+    ]);
+  });
+
+  it("accepts the suggestion as the undo left it", () => {
+    const current = reopened("first-suggestion");
+    expect(
+      redoMembers(redo("first", atUndo), [reopened("other"), current]),
+    ).toEqual([current]);
+  });
+
+  it("refuses a suggestion edited, decided or gone since the undo", () => {
+    const undone = redo("first", atUndo);
+    for (const since of [
+      [reopened("first-suggestion", { revision: 3 })],
+      [reopened("first-suggestion", { status: "accepted" })],
+      [reopened("first-suggestion", { status: "rejected" })],
+      [],
+    ])
+      expect(redoMembers(undone, since)).toBeNull();
+    expect(redoMembers(redo("empty", atUndo, { pieces: [] }), [])).toBeNull();
+  });
+
+  it("accepts a group again as one group in its own order, or not at all", () => {
+    const undone = redo("group", atUndo, {
+      pieces: [
+        { id: "a", revision: 2 },
+        { id: "b", revision: 2 },
+      ],
+    });
+    const a = reopened("a", { proposalId: "proposal" });
+    const b = reopened("b", { proposalId: "proposal" });
+    expect(redoMembers(undone, [b, a])).toEqual([a, b]);
+    expect(redoMembers(undone, [a, { ...b, status: "rejected" }])).toBeNull();
+    expect(redoMembers(undone, [a, { ...b, proposalId: "other" }])).toBeNull();
+    expect(
+      redoMembers(undone, [
+        { ...a, proposalId: null },
+        { ...b, proposalId: null },
+      ]),
+    ).toBeNull();
   });
 });

@@ -1759,6 +1759,7 @@ const exactEnglish = {
       "接受后其文字已被编辑，因此仍保持已接受。请自行改回文字。",
     suggestionUndoAcceptDecidedAgain:
       "此后它已被重新打开或再次接受，因此保持现状。",
+    suggestionRedoAcceptChanged: "撤销接受后它已被更改，因此保持现状。",
     suggestionDecisionReverted: "它已恢复为待处理。之后输入的内容都已保留。",
     proposalDecisionReverted: "它们已恢复为待处理。之后输入的内容都已保留。",
     suggestionAmendmentFailed: "无法保存建议",

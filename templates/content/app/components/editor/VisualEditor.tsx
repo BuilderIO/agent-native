@@ -188,7 +188,9 @@ import { reportEditorMerge } from "./editor-merge-telemetry";
 import { observeEditorMount } from "./editor-mount-telemetry";
 import {
   EDITOR_NON_EDIT_META,
+  currentEditorHistoryPosition,
   currentEditorUndoMarker,
+  editorHistoryPosition,
   editorUndoMarker,
   isActiveSlashCommandDraft,
   runPersistableHistoryCommand,
@@ -2090,6 +2092,7 @@ interface VisualEditorProps {
   ) => void;
   onHistoryStateChange?: (state: VisualEditorHistoryState) => void;
   onUndoBeforeHistory?: () => boolean;
+  onRedoBeforeHistory?: () => boolean;
   onSelectionControllerChange?: (
     controller: VisualEditorSelectionController | null,
   ) => void;
@@ -2122,6 +2125,8 @@ export interface VisualEditorHistoryController {
   redo: () => boolean;
   undoMarker: () => unknown;
   currentUndoMarker: () => unknown;
+  historyPosition: () => string;
+  currentHistoryPosition: () => string;
   replaceWithAuthoritativeContent: (snapshot: {
     content: string;
     contentUpdatedAt: string;
@@ -4112,6 +4117,7 @@ export function VisualEditor({
   onHistoryControllerChange,
   onHistoryStateChange,
   onUndoBeforeHistory,
+  onRedoBeforeHistory,
   onSelectionControllerChange,
   onPersistenceControllerChange,
   onSuggestionPlacementsChange,
@@ -4304,6 +4310,8 @@ export function VisualEditor({
   onHistoryStateChangeRef.current = onHistoryStateChange;
   const onUndoBeforeHistoryRef = useRef(onUndoBeforeHistory);
   onUndoBeforeHistoryRef.current = onUndoBeforeHistory;
+  const onRedoBeforeHistoryRef = useRef(onRedoBeforeHistory);
+  onRedoBeforeHistoryRef.current = onRedoBeforeHistory;
   const historyStateNotificationRef = useRef<VisualEditorHistoryState | null>(
     null,
   );
@@ -5080,7 +5088,10 @@ export function VisualEditor({
           if (historyInput && view.editable && historyEditorRef.current) {
             event.preventDefault();
             const undo = event.inputType === "historyUndo";
-            if (undo && onUndoBeforeHistoryRef.current?.()) return true;
+            const before = undo
+              ? onUndoBeforeHistoryRef.current
+              : onRedoBeforeHistoryRef.current;
+            if (before?.()) return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
               undo ? "undo" : "redo",
@@ -5102,19 +5113,23 @@ export function VisualEditor({
             event.preventDefault();
             return true;
           }
+          const historyKey = event.key.toLowerCase();
           if (
             view.editable &&
             (event.metaKey || event.ctrlKey) &&
             !event.altKey &&
-            event.key.toLowerCase() === "z" &&
+            (historyKey === "z" || (historyKey === "y" && !event.shiftKey)) &&
             historyEditorRef.current
           ) {
             event.preventDefault();
-            if (!event.shiftKey && onUndoBeforeHistoryRef.current?.())
-              return true;
+            const redo = historyKey === "y" || event.shiftKey;
+            const before = redo
+              ? onRedoBeforeHistoryRef.current
+              : onUndoBeforeHistoryRef.current;
+            if (before?.()) return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
-              event.shiftKey ? "redo" : "undo",
+              redo ? "redo" : "undo",
             );
             return true;
           }
@@ -5497,9 +5512,13 @@ export function VisualEditor({
       undo: () =>
         onUndoBeforeHistoryRef.current?.() ||
         runPersistableHistoryCommand(editor, "undo"),
-      redo: () => runPersistableHistoryCommand(editor, "redo"),
+      redo: () =>
+        onRedoBeforeHistoryRef.current?.() ||
+        runPersistableHistoryCommand(editor, "redo"),
       undoMarker: () => editorUndoMarker(editor),
       currentUndoMarker: () => currentEditorUndoMarker(editor),
+      historyPosition: () => editorHistoryPosition(editor),
+      currentHistoryPosition: () => currentEditorHistoryPosition(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
         const liveDocumentHoldsSnapshot = Boolean(
           ydoc &&

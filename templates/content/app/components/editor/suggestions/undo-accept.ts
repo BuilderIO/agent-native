@@ -85,3 +85,76 @@ export function undoAfterAccept(
   if (!newest || newest.marker !== marker) return { kind: "history" };
   return newest.saving ? { kind: "wait" } : { kind: "reopen", accept: newest };
 }
+
+export interface RedoableAccept {
+  key: string;
+  documentId: string;
+  pieces: readonly AcceptedPiece[];
+  position: string;
+}
+
+export function forgetRedo(
+  redos: readonly RedoableAccept[],
+  key: string,
+): RedoableAccept[] {
+  return redos.filter((redo) => redo.key !== key);
+}
+
+export function rememberRedo(
+  redos: readonly RedoableAccept[],
+  redo: RedoableAccept,
+): RedoableAccept[] {
+  const earlier = redos.find(({ key }) => key === redo.key);
+  const whole = earlier
+    ? { ...redo, pieces: [...redo.pieces, ...earlier.pieces] }
+    : redo;
+  return [...forgetRedo(redos, redo.key), whole].slice(-REMEMBERED_ACCEPTS);
+}
+
+export function forgetPageRedos(
+  redos: readonly RedoableAccept[],
+  documentId: string,
+): RedoableAccept[] {
+  return redos.filter((redo) => redo.documentId !== documentId);
+}
+
+export type RedoAfterUndo =
+  | { kind: "history" }
+  | { kind: "accept"; redo: RedoableAccept };
+
+export function redoAfterUndo(
+  redos: readonly RedoableAccept[],
+  documentId: string,
+  position: string,
+): RedoAfterUndo {
+  const newest = redos.filter((redo) => redo.documentId === documentId).pop();
+  if (!newest || newest.position !== position) return { kind: "history" };
+  return { kind: "accept", redo: newest };
+}
+
+export function redoMembers<
+  Suggestion extends AcceptedPiece & {
+    status: string;
+    proposalId?: string | null;
+  },
+>(
+  redo: RedoableAccept,
+  suggestions: readonly Suggestion[],
+): Suggestion[] | null {
+  const members: Suggestion[] = [];
+  for (const piece of redo.pieces) {
+    const current = suggestions.find(({ id }) => id === piece.id);
+    if (current?.status !== "pending" || current.revision !== piece.revision)
+      return null;
+    members.push(current);
+  }
+  const first: Suggestion | undefined = members[0];
+  if (!first) return null;
+  const { proposalId } = first;
+  if (
+    members.length > 1 &&
+    (!proposalId || members.some((member) => member.proposalId !== proposalId))
+  )
+    return null;
+  return members;
+}
