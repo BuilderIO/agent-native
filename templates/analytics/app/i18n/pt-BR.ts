@@ -461,6 +461,8 @@ export default {
       "Este dashboard está vazio. Diga ao assistente de IA quais gráficos e dados você quer ver aqui; por exemplo, “mostre cadastros por fonte de atribuição nos últimos 90 dias”, e ele preencherá este dashboard para você.",
     editSqlQuery: "Editar consulta SQL",
     chartUnavailable: "Gráfico indisponível",
+    invalidPanelSql:
+      "O SQL deste painel é inválido para a fonte de dados selecionada. Verifique os tipos de coluna e as funções compatíveis.",
     failedToDecodePanel: "Falha ao decodificar o painel",
     untitledAnalysis: "Análise sem título",
     untitledDashboard: "Painel sem título",

@@ -944,6 +944,10 @@ describe("first-party BigQuery backend", () => {
       "DATE_TRUNC(CAST(event_date AS DATE), DAY)",
     ],
     [
+      "SELECT date_trunc('day', timestamp::timestamptz) AS v FROM analytics_events",
+      "DATE_TRUNC(CAST(CAST(timestamp AS TIMESTAMP) AS DATE), DAY)",
+    ],
+    [
       "SELECT date_trunc('week', event_date) AS v FROM analytics_events",
       "DATE_TRUNC(CAST(event_date AS DATE), WEEK(MONDAY))",
     ],
@@ -961,7 +965,7 @@ describe("first-party BigQuery backend", () => {
 
   it.each([
     [
-      "SELECT date_trunc('hour', timestamp) AS d FROM analytics_events",
+      "SELECT date_trunc('hour', timestamp::timestamptz) AS d FROM analytics_events",
       "date_trunc('hour', ...)",
     ],
     [

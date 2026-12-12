@@ -662,6 +662,8 @@ export default {
       'This dashboard is empty. Tell the AI assistant what charts and data you want to see here — for example, "show me signups by attribution source over the last 90 days" — and it will populate this dashboard for you.',
     editSqlQuery: "Edit SQL Query",
     chartUnavailable: "Chart unavailable",
+    invalidPanelSql:
+      "This panel's SQL is invalid for the selected data source. Check column types and supported functions.",
     failedToDecodePanel: "Failed to decode panel",
     untitledAnalysis: "Untitled analysis",
     untitledDashboard: "Untitled dashboard",
