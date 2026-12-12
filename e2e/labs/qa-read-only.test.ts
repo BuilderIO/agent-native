@@ -8,6 +8,7 @@ import {
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  resolveReadOnlyQaPath,
 } from "./qa-read-only.ts";
 const settingsExpectation = String.raw`^/settings/mail-settings-reminders(\?|$)`;
 const importantExpectation = String.raw`^/home\?sample=1&split=important&selected=sample-important-001$`;
@@ -237,4 +238,27 @@ await test("read-only Mail QA blocks the actions that write mailbox mirrors, rem
   ]) {
     assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
   }
+});
+
+await test("read-only Mail QA opens the root in explicit sample mode and leaves other targets alone", () => {
+  const mail = { app: "mail-2", write: "none" };
+  const sample = "/home?sample=1";
+  assert.equal(resolveReadOnlyQaPath(mail, undefined), sample);
+  assert.equal(resolveReadOnlyQaPath(mail, "/"), sample);
+
+  assert.equal(
+    resolveReadOnlyQaPath(mail, "/settings/mail-settings-reminders"),
+    "/settings/mail-settings-reminders",
+  );
+  assert.equal(resolveReadOnlyQaPath(mail, "/home"), "/home");
+  assert.equal(resolveReadOnlyQaPath(mail, "/?x=1"), "/?x=1");
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "calendar-2", write: "none" }, "/"),
+    "/",
+  );
+  assert.equal(resolveReadOnlyQaPath({ app: "mail-2" }, "/"), "/");
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "mail-2", write: "create" }, undefined),
+    "/",
+  );
 });
