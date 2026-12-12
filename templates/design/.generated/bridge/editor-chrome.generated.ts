@@ -11279,6 +11279,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var lastHandleGeometryTargetEl = null;
     var hoveredRadiusHandleKey = "";
     var activeRadiusHandleKey = "";
+    var activeRadiusPointerId = null;
     function radiusPathData(el) {
       if (!el || el.nodeType !== 1 || el.tagName.toLowerCase() !== "svg") {
         return null;
@@ -12149,7 +12150,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border-width:1.5px;display:none;";
       appendPassiveSelectionHandles(overlay);
       function onHandleDown(e) {
-        if (readOnly || !isPrimaryDragPress(e) || !(e.target instanceof Element)) {
+        if (readOnly || !isPrimaryDragPress(e) || !(e.target instanceof Element) || activeDragCancel) {
           return;
         }
         var corner = e.target.getAttribute("data-corner");
@@ -24320,6 +24321,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       e.preventDefault();
       e.stopPropagation();
+      var radiusPointerId = activeRadiusPointerId;
       var cs = window.getComputedStyle(radiusEl);
       var cornerProperty = CORNER_RADIUS_PROPERTY_BY_HANDLE[corner] || "borderTopLeftRadius";
       refreshLiveVisualEditOriginalStyles(radiusEl);
@@ -24362,6 +24364,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       var startX = e.clientX;
       var startY = e.clientY;
       var radiusMoved = false;
+      var removePointerCancelListeners = function() {
+      };
       activeRadiusHandleKey = String(corner);
       applySelectionHandleHitGeometry(radiusEl);
       var signX = corner.indexOf("w") !== -1 ? 1 : -1;
@@ -24445,6 +24449,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       function cleanupRadiusDrag() {
         stopListening();
         document.removeEventListener("keydown", onRadiusKeyDown, true);
+        removePointerCancelListeners();
+        if (activeRadiusPointerId === radiusPointerId) {
+          activeRadiusPointerId = null;
+        }
         hoveredRadiusHandleKey = activeRadiusHandleKey;
         activeRadiusHandleKey = "";
       }
@@ -24518,6 +24526,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         e,
         onMove,
         onUp,
+        cancelRadiusDrag
+      );
+      removePointerCancelListeners = listenForPointerDragCancellation(
+        radiusPointerId,
         cancelRadiusDrag
       );
     }
@@ -25037,6 +25049,11 @@ export const editorChromeBridgeScript: string = `"use strict";
           return;
         }
         if (rerouteStaleSelectionHandleHitToMove(e)) return;
+        if (e.target instanceof Element && (e.target.getAttribute("data-agent-native-radius-handle") || "").indexOf("vertex-") !== 0 && e.target.getAttribute("data-agent-native-radius-handle")) {
+          activeRadiusPointerId = e.pointerId;
+          if (e.isTrusted) selectionOverlay.setPointerCapture(e.pointerId);
+          return;
+        }
         if (startSelectionHandleDrag(e)) return;
         if (e.isTrusted) {
           selectionOverlay.setPointerCapture(e.pointerId);
@@ -25052,6 +25069,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           selectionHandleMoveRerouted = false;
           return;
         }
+        if (activeDragCancel) return;
         if (!startSelectionHandleDrag(e)) startMove(e);
       },
       true

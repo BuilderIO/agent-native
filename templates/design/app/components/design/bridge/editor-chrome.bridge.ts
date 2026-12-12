@@ -10661,6 +10661,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var lastHandleGeometryTargetEl: Element | null = null;
   var hoveredRadiusHandleKey = "";
   var activeRadiusHandleKey = "";
+  var activeRadiusPointerId: number | null = null;
 
   function radiusPathData(el) {
     if (!el || el.nodeType !== 1 || el.tagName.toLowerCase() !== "svg") {
@@ -11792,7 +11793,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (
         readOnly ||
         !isPrimaryDragPress(e) ||
-        !(e.target instanceof Element)
+        !(e.target instanceof Element) ||
+        activeDragCancel
       ) {
         return;
       }
@@ -27931,6 +27933,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     e.preventDefault();
     e.stopPropagation();
+    var radiusPointerId = activeRadiusPointerId;
     var cs = window.getComputedStyle(radiusEl);
     var cornerProperty =
       CORNER_RADIUS_PROPERTY_BY_HANDLE[corner] || "borderTopLeftRadius";
@@ -27979,6 +27982,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var startX = e.clientX;
     var startY = e.clientY;
     var radiusMoved = false;
+    var removePointerCancelListeners = function () {};
     activeRadiusHandleKey = String(corner);
     applySelectionHandleHitGeometry(radiusEl);
     var signX = corner.indexOf("w") !== -1 ? 1 : -1;
@@ -28073,6 +28077,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function cleanupRadiusDrag() {
       stopListening();
       document.removeEventListener("keydown", onRadiusKeyDown, true);
+      removePointerCancelListeners();
+      if (activeRadiusPointerId === radiusPointerId) {
+        activeRadiusPointerId = null;
+      }
       hoveredRadiusHandleKey = activeRadiusHandleKey;
       activeRadiusHandleKey = "";
     }
@@ -28150,6 +28158,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       e,
       onMove,
       onUp,
+      cancelRadiusDrag,
+    );
+    removePointerCancelListeners = listenForPointerDragCancellation(
+      radiusPointerId,
       cancelRadiusDrag,
     );
   }
@@ -28848,6 +28860,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       if (rerouteStaleSelectionHandleHitToMove(e)) return;
+      if (
+        e.target instanceof Element &&
+        (e.target.getAttribute("data-agent-native-radius-handle") || "")
+          .indexOf("vertex-") !== 0 &&
+        e.target.getAttribute("data-agent-native-radius-handle")
+      ) {
+        activeRadiusPointerId = e.pointerId;
+        if (e.isTrusted) selectionOverlay.setPointerCapture(e.pointerId);
+        return;
+      }
       if (startSelectionHandleDrag(e)) return;
       if (e.isTrusted) {
         selectionOverlay.setPointerCapture(e.pointerId);
@@ -28864,6 +28886,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         selectionHandleMoveRerouted = false;
         return;
       }
+      // A pointerdown-started drag already owns this press; the
+      // compatibility mousedown must not start a second concurrent drag.
+      if (activeDragCancel) return;
       if (!startSelectionHandleDrag(e)) startMove(e);
     },
     true,
