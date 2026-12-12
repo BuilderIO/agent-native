@@ -2,7 +2,7 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, type DrizzleDb } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, inArray } from "drizzle-orm";
 import {
@@ -14,6 +14,30 @@ import {
   it,
   vi,
 } from "vitest";
+
+type SourceRowTransaction = Parameters<
+  Parameters<ReturnType<DrizzleDb>["transaction"]>[0]
+>[0];
+
+const sourceRowLock = vi.hoisted(() => ({
+  beforeNextLock: null as null | ((tx: SourceRowTransaction) => Promise<void>),
+}));
+
+vi.mock("./_database-membership-lock.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("./_database-membership-lock.js")>();
+  return {
+    ...actual,
+    async lockDatabaseMemberships(
+      ...args: Parameters<typeof actual.lockDatabaseMemberships>
+    ) {
+      const beforeLock = sourceRowLock.beforeNextLock;
+      sourceRowLock.beforeNextLock = null;
+      await beforeLock?.(args[0]);
+      return actual.lockDatabaseMemberships(...args);
+    },
+  };
+});
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -49,6 +73,7 @@ beforeAll(async () => {
 }, 60000);
 
 afterEach(() => {
+  sourceRowLock.beforeNextLock = null;
   vi.restoreAllMocks();
 });
 
@@ -825,6 +850,128 @@ describe("add-content-database-source-field-property Builder refresh", () => {
         ),
       );
     expect(propertyValues).toHaveLength(584);
+  });
+
+  it("preserves concurrent Builder row changes while creating a property", async () => {
+    const f = await seedStaleBuilderTopicsSnapshot();
+    const db = getDb();
+    const [row] = await db
+      .select()
+      .from(schema.contentDatabaseSourceRows)
+      .where(
+        eq(schema.contentDatabaseSourceRows.sourceRowId, f.rows[0].entryId),
+      );
+    const originalSourceRows = (
+      await db
+        .select({
+          id: schema.contentDatabaseSourceRows.id,
+          sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+        })
+        .from(schema.contentDatabaseSourceRows)
+        .where(eq(schema.contentDatabaseSourceRows.sourceId, f.sourceId))
+    ).sort((left, right) => left.id.localeCompare(right.id));
+    let sourceRowsAfterConflict: typeof originalSourceRows | null = null;
+    const readBuilderEntries = vi
+      .spyOn(
+        await import("./_builder-cms-read-client.js"),
+        "readBuilderCmsContentEntries",
+      )
+      .mockResolvedValue({
+        state: "live" as const,
+        entries: f.rows.map((entry) => ({
+          id: entry.entryId,
+          model: "blog-article",
+          title: entry.title,
+          urlPath: `/${entry.entryId}`,
+          updatedAt: f.now,
+          sourceValues: { "data.topics": ["Developer Experience"] },
+        })),
+        fetchedAt: f.now,
+        message: null,
+        progress: {
+          requestedLimit: 500,
+          pageSize: 100,
+          startOffset: 0,
+          nextOffset: 2,
+          fetchedEntryCount: 2,
+          hasMore: false,
+          partial: false,
+          readMode: "builder-api" as const,
+        },
+      });
+    const concurrentSourceValues = {
+      ...JSON.parse(row.sourceValuesJson),
+      "data.concurrent": "preserve me",
+      "data.topics": ["Agent-Native"],
+    };
+    const originalTransaction = db.transaction.bind(db);
+    vi.spyOn(db, "transaction").mockImplementation((run) =>
+      originalTransaction(run).catch(async (error) => {
+        if (
+          !(error instanceof Error) ||
+          error.name !== "BuilderSourceRowConflictError"
+        ) {
+          throw error;
+        }
+        sourceRowsAfterConflict = (
+          await db
+            .select({
+              id: schema.contentDatabaseSourceRows.id,
+              sourceValuesJson:
+                schema.contentDatabaseSourceRows.sourceValuesJson,
+            })
+            .from(schema.contentDatabaseSourceRows)
+            .where(eq(schema.contentDatabaseSourceRows.sourceId, f.sourceId))
+        ).sort((left, right) => left.id.localeCompare(right.id));
+        await db
+          .update(schema.contentDatabaseSourceRows)
+          .set({
+            sourceValuesJson: JSON.stringify(concurrentSourceValues),
+            updatedAt: new Date().toISOString(),
+          })
+          .where(eq(schema.contentDatabaseSourceRows.id, row.id));
+        throw error;
+      }),
+    );
+    sourceRowLock.beforeNextLock = async (tx) => {
+      await tx
+        .update(schema.contentDatabaseSourceRows)
+        .set({
+          sourceValuesJson: JSON.stringify(concurrentSourceValues),
+          updatedAt: new Date().toISOString(),
+        })
+        .where(eq(schema.contentDatabaseSourceRows.id, row.id));
+    };
+
+    const result = await asOwner(() =>
+      addSourceFieldPropertyAction.run({
+        documentId: f.databaseDocId,
+        sourceFieldId: f.fieldId,
+      }),
+    );
+
+    expect(sourceRowsAfterConflict).toEqual(originalSourceRows);
+    expect(readBuilderEntries).toHaveBeenCalledOnce();
+    expect(result.itemValues).toEqual([
+      {
+        itemId: f.rows[0].itemId,
+        documentId: f.rows[0].documentId,
+        value: ["agent-native"],
+      },
+      {
+        itemId: f.rows[1].itemId,
+        documentId: f.rows[1].documentId,
+        value: ["developer-experience"],
+      },
+    ]);
+    const [updatedRow] = await db
+      .select()
+      .from(schema.contentDatabaseSourceRows)
+      .where(eq(schema.contentDatabaseSourceRows.id, row.id));
+    expect(JSON.parse(updatedRow.sourceValuesJson)).toMatchObject({
+      "data.concurrent": "preserve me",
+      "data.topics": ["Agent-Native"],
+    });
   });
 
   it("refreshes a stale Builder snapshot before creating and populating a Topics property", async () => {

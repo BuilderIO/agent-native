@@ -47,6 +47,15 @@ class MissingBuilderFieldValuesError extends Error {
   }
 }
 
+class BuilderSourceRowConflictError extends Error {
+  constructor() {
+    super(
+      "The Builder source changed while adding this property. No property was created; try again.",
+    );
+    this.name = "BuilderSourceRowConflictError";
+  }
+}
+
 function parseSourceValues(
   value: string | null | undefined,
 ): Record<string, DocumentPropertyValue> {
@@ -551,9 +560,7 @@ export default defineAction({
             )
             .returning({ id: schema.contentDatabaseSourceRows.id });
           if (!updatedRow) {
-            throw new Error(
-              "The Builder source changed while adding this property. No property was created; try again.",
-            );
+            throw new BuilderSourceRowConflictError();
           }
         }
 
@@ -681,8 +688,25 @@ export default defineAction({
         };
       });
 
+    const materializePropertyWithRetry = async (
+      builderEntries: BuilderCmsSourceEntry[] | null,
+    ) => {
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          return await materializeProperty(builderEntries);
+        } catch (error) {
+          if (
+            !(error instanceof BuilderSourceRowConflictError) ||
+            attempt === 2
+          ) {
+            throw error;
+          }
+        }
+      }
+    };
+
     try {
-      return await materializeProperty(null);
+      return await materializePropertyWithRetry(null);
     } catch (error) {
       if (!(error instanceof MissingBuilderFieldValuesError)) throw error;
 
@@ -712,7 +736,7 @@ export default defineAction({
           "Builder CMS returned no entries for this source. No property was created; refresh the source and try again.",
         );
       }
-      return await materializeProperty(builderRead.entries);
+      return await materializePropertyWithRetry(builderRead.entries);
     }
   },
 });
