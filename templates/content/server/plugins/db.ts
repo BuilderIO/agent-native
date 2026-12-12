@@ -2157,6 +2157,10 @@ const runContentSchemaMigrations = runMigrations(
       name: "content-document-source-write-mode",
       sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
     },
+    semanticSearchMigration(documentSearchIndex, {
+      version: 159,
+      name: "search-embeddings-documents-text-model",
+    }),
   ],
   { table: "content_migrations" },
 );
