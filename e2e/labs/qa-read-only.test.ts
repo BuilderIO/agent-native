@@ -67,6 +67,38 @@ await test("matches anchored app-relative route patterns", () => {
   }
 });
 
+await test("normalizes app-prefixed expectations before waiting for a URL", async () => {
+  let predicate: ((url: URL) => boolean) | undefined;
+  const page = {
+    waitForURL: (matcher: string | RegExp | ((url: URL) => boolean)) => {
+      assert.equal(typeof matcher, "function");
+      predicate = matcher as (url: URL) => boolean;
+      return Promise.resolve();
+    },
+  } as unknown as Parameters<typeof waitForQaUrl>[0];
+  const url = new URL(
+    "https://labs.agent-native.com/mail-2/settings/mail-settings-writing",
+  );
+
+  await waitForQaUrl(page, "mail-2", "/mail-2/settings/mail-settings-writing");
+  assert.equal(predicate?.(url), true);
+
+  await waitForQaUrl(
+    page,
+    "mail-2",
+    "^/mail-2/settings/mail-settings-writing$",
+  );
+  assert.equal(predicate?.(url), true);
+  assert.equal(
+    predicate?.(
+      new URL(
+        "https://labs.agent-native.com/mail-2/settings/mail-settings-writing-archive",
+      ),
+    ),
+    false,
+  );
+});
+
 await test("preserves unanchored route expectations", () => {
   assert.equal(
     matchesQaUrlExpectation(
