@@ -318,6 +318,17 @@ describe("refreshedProposalMembers", () => {
     ).toEqual(["a", "b"]);
   });
 
+  it("keeps an exact set in the order it was given, whatever order the refresh lists", () => {
+    expect(
+      refreshedProposalMembers(
+        [piece("b"), piece("c"), piece("a")],
+        "p",
+        unit,
+        true,
+      )?.map(({ id }) => id),
+    ).toEqual(["a", "b"]);
+  });
+
   it("refuses an exact set once one of its pieces changed elsewhere", () => {
     const drawn = [
       { ...piece("a"), revision: 1 },

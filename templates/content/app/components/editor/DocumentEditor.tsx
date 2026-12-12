@@ -85,6 +85,7 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
 } from "react";
@@ -3925,6 +3926,7 @@ function PageEditorSessionBody({
     [],
   );
   const redoableAcceptsRef = useRef<RedoableAccept[]>([]);
+  const [, showRedoForgotten] = useReducer((count: number) => count + 1, 0);
   const redoBeforeHistoryRef = useRef<() => boolean>(() => false);
   const handleRedoBeforeHistory = useCallback(
     () => redoBeforeHistoryRef.current(),
@@ -11481,6 +11483,7 @@ function PageEditorSessionBody({
   const rememberRedoInEditor = (
     key: string,
     reopened: readonly ResourceSuggestion[],
+    positionBeforeUndo: string | null,
   ) => {
     const controller = editorHistoryControllerRef.current;
     if (
@@ -11488,12 +11491,18 @@ function PageEditorSessionBody({
       editorHistoryControllerDocumentIdRef.current !== documentId
     )
       return;
-    redoableAcceptsRef.current = rememberRedo(redoableAcceptsRef.current, {
-      key,
-      documentId,
-      pieces: reopened.map(({ id, revision }) => ({ id, revision })).reverse(),
-      position: controller.historyPosition(),
-    });
+    redoableAcceptsRef.current = rememberRedo(
+      redoableAcceptsRef.current,
+      {
+        key,
+        documentId,
+        pieces: reopened
+          .map(({ id, revision }) => ({ id, revision }))
+          .reverse(),
+        position: controller.historyPosition(),
+      },
+      positionBeforeUndo,
+    );
   };
   const forgetPageAcceptRedos = () => {
     redoableAcceptsRef.current = forgetPageRedos(
@@ -11672,6 +11681,8 @@ function PageEditorSessionBody({
   const reopenAcceptInEditor = async (accept: UndoableAccept) => {
     focusAfterHoldRef.current =
       editorSelectionControllerRef.current?.captureTextSelection() ?? null;
+    const positionBeforeUndo =
+      editorHistoryControllerRef.current?.currentHistoryPosition() ?? null;
     reopeningAcceptRef.current = true;
     setReopeningAccept(true);
     setReopenedSuggestions((current) =>
@@ -11744,7 +11755,7 @@ function PageEditorSessionBody({
         await refreshSuggestionDecisionDocument(true, "single-other");
       } else if ((await requestCollabSync()).status !== "synced")
         void queryClient.invalidateQueries(documentQueryFilter(documentId));
-      rememberRedoInEditor(accept.key, reopened);
+      rememberRedoInEditor(accept.key, reopened, positionBeforeUndo);
     } finally {
       reopeningAcceptRef.current = false;
       setReopeningAccept(false);
@@ -12194,13 +12205,10 @@ function PageEditorSessionBody({
         ),
         { description: t("editor.suggestionRedoAcceptChanged") },
       );
+      showRedoForgotten();
       return;
     }
-    const group = members.length > 1 && first.proposalId;
-    if (
-      !decisionQueueActive &&
-      !(group && members.some((member) => suggestionBlocksFieldId(member)))
-    )
+    if (!decisionQueueActive)
       focusAfterHoldRef.current =
         editorSelectionControllerRef.current?.captureTextSelection() ?? null;
     if (members.length === 1 || !first.proposalId)

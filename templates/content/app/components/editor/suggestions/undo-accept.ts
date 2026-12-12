@@ -103,8 +103,11 @@ export function forgetRedo(
 export function rememberRedo(
   redos: readonly RedoableAccept[],
   redo: RedoableAccept,
+  positionBeforeUndo: string | null,
 ): RedoableAccept[] {
-  const earlier = redos.find(({ key }) => key === redo.key);
+  const earlier = redos.find(
+    ({ key, position }) => key === redo.key && position === positionBeforeUndo,
+  );
   const whole = earlier
     ? { ...redo, pieces: [...redo.pieces, ...earlier.pieces] }
     : redo;

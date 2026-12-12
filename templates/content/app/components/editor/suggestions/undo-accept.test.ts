@@ -226,9 +226,9 @@ describe("Redo after Ctrl+Z took back an Accept", () => {
   it("keeps a group whose undo was retried as one redo, in the order it was accepted", () => {
     const a = { id: "a", revision: 2 };
     const b = { id: "b", revision: 2 };
-    let redos = rememberRedo([], redo("group", atUndo, { pieces: [b] }));
-    redos = rememberRedo(redos, redo("other", atUndo));
-    redos = rememberRedo(redos, redo("group", atUndo, { pieces: [a] }));
+    let redos = rememberRedo([], redo("group", atUndo, { pieces: [b] }), null);
+    redos = rememberRedo(redos, redo("other", atUndo), atUndo);
+    redos = rememberRedo(redos, redo("group", atUndo, { pieces: [a] }), atUndo);
     expect(redos).toEqual([
       redo("other", atUndo),
       redo("group", atUndo, { pieces: [a, b] }),
@@ -237,10 +237,22 @@ describe("Redo after Ctrl+Z took back an Accept", () => {
     expect(redos).toEqual([redo("other", atUndo)]);
   });
 
+  it("drops the first part of a retried undo once history moved on before the retry", () => {
+    const a = { id: "a", revision: 2 };
+    const b = { id: "b", revision: 2 };
+    let redos = rememberRedo([], redo("group", atUndo, { pieces: [b] }), null);
+    redos = rememberRedo(
+      redos,
+      redo("group", "1:2:2:0", { pieces: [a] }),
+      typedAfterUndo,
+    );
+    expect(redos).toEqual([redo("group", "1:2:2:0", { pieces: [a] })]);
+  });
+
   it("remembers only the newest undos", () => {
     let redos: RedoableAccept[] = [];
     for (let index = 0; index < 25; index += 1)
-      redos = rememberRedo(redos, redo(`undo-${index}`, `${index}`));
+      redos = rememberRedo(redos, redo(`undo-${index}`, `${index}`), null);
     expect(redos).toHaveLength(20);
     expect(redos.map(({ key }) => key).slice(0, 2)).toEqual([
       "undo-5",
