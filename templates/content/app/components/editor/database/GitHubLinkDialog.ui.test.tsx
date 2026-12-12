@@ -214,13 +214,15 @@ async function fail(
 }
 
 function lastLink() {
-  const call = calls.link.at(-1);
+  const call: (typeof calls.link)[number] | undefined =
+    calls.link[calls.link.length - 1];
   if (!call) throw new Error("No link call");
   return call;
 }
 
 function lastCreate() {
-  const call = calls.create.at(-1);
+  const call: (typeof calls.create)[number] | undefined =
+    calls.create[calls.create.length - 1];
   if (!call) throw new Error("No create call");
   return call;
 }
@@ -621,7 +623,13 @@ describe("GitHub link dialog", () => {
     });
     await answer(
       lastLink(),
-      dryRun({ bot: { status: "not-installed" }, modes: ["view_only"] }),
+      dryRun({
+        bot: {
+          status: "not-installed",
+          installUrl: "https://github.com/apps/content/installations/new",
+        },
+        modes: ["view_only"],
+      }),
     );
     expect(radio("view_only").getAttribute("aria-checked")).toBe("true");
     expect(
