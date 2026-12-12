@@ -1838,6 +1838,108 @@ describe("GitHub folder source", () => {
     ).toBe("Beta, edited");
   });
 
+  it("takes over the columns a disconnect left when the folder is linked again", async () => {
+    github.commit({
+      "docs/one.md":
+        "---\norder: 1\nowner: Docs team\nstatus: Draft\n---\n# One\n",
+      "docs/two.md":
+        "---\norder: 2\nowner: Support\nstatus: Approved\n---\n# Two\n",
+    });
+    const database = await newCollection();
+    const link = () =>
+      as(() => linkFolder.run({ databaseId: database.id, url: FOLDER_URL }));
+    await link();
+    const first = await columns(database.id);
+    await as(() => disconnectSource.run({ databaseId: database.id }));
+    for (const row of await liveRows(database.id)) {
+      await as(() => deleteDocument.run({ id: row.documentId }));
+    }
+
+    await link();
+    const again = await columns(database.id);
+    expect(again.map((column) => column.id).sort()).toEqual(
+      first.map((column) => column.id).sort(),
+    );
+    const order = again.find((column) => column.name === "order");
+    const team = again.find((column) => column.name === "owner");
+    assert(order && team);
+    const [one, two] = await liveRows(database.id);
+    assert(one);
+    assert(two);
+    expect(await value(one.documentId, order.id)).toBe(1);
+    expect(await value(two.documentId, team.id)).toBe("Support");
+  });
+
+  it("leaves a column a person added alone when a push brings its key", async () => {
+    github.commit({ "docs/one.md": "# One\n" });
+    const database = await newCollection();
+    await as(() =>
+      linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
+    );
+    const [one] = await liveRows(database.id);
+    assert(one);
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documentPropertyDefinitions).values({
+      id: "owner-by-hand",
+      ownerEmail: owner,
+      databaseId: database.id,
+      name: "owner",
+      type: "text",
+      optionsJson: "{}",
+      position: 50,
+      createdAt: now,
+      updatedAt: now,
+    });
+    github.commit({ "docs/one.md": "---\nowner: Docs team\n---\n# One\n" });
+    await as(() => syncFolder.run({ databaseId: database.id }));
+    const owners = (await columns(database.id)).filter(
+      (column) => column.name === "owner",
+    );
+    expect(owners).toHaveLength(2);
+    expect(await value(one.documentId, "owner-by-hand")).toBeUndefined();
+    const mapped = await getDb()
+      .select({ id: schema.contentDatabaseSourceFields.id })
+      .from(schema.contentDatabaseSourceFields)
+      .where(
+        eq(schema.contentDatabaseSourceFields.propertyId, "owner-by-hand"),
+      );
+    expect(mapped).toEqual([]);
+  });
+
+  it("keeps a collection's key column out of a link", async () => {
+    github.commit({ "docs/one.md": "---\nref: A-1\n---\n# One\n" });
+    const database = await newCollection();
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documentPropertyDefinitions).values({
+      id: "ref-key",
+      ownerEmail: owner,
+      databaseId: database.id,
+      name: "ref",
+      type: "text",
+      optionsJson: "{}",
+      position: 50,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await getDb()
+      .update(schema.contentDatabases)
+      .set({ naturalKeyPropertyId: "ref-key" })
+      .where(eq(schema.contentDatabases.id, database.id));
+
+    await as(() =>
+      linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
+    );
+    const refs = (await columns(database.id)).filter(
+      (column) => column.name === "ref",
+    );
+    expect(refs).toHaveLength(2);
+    const mapped = await getDb()
+      .select({ id: schema.contentDatabaseSourceFields.id })
+      .from(schema.contentDatabaseSourceFields)
+      .where(eq(schema.contentDatabaseSourceFields.propertyId, "ref-key"));
+    expect(mapped).toEqual([]);
+  });
+
   it("widens a column to text when a value stops fitting, keeping earlier values", async () => {
     github.commit({
       "docs/one.md": "---\norder: 1\n---\n# One\n",

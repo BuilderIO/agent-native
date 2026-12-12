@@ -16,7 +16,7 @@ import {
 } from "@agent-native/core/private-media";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -621,17 +621,109 @@ function githubFieldWriteAccess(mode: GitHubSourceMode) {
     : { writeOwner: "source", readOnly: 1 };
 }
 
-async function insertColumn(
+interface ColumnArgs {
+  database: DatabaseRow;
+  sourceId: string;
+  key: string;
+  type: GitHubFieldType;
+  now: string;
+  mode: GitHubSourceMode;
+}
+
+async function unusedColumnNamed(tx: Db, args: ColumnArgs) {
+  const named = await tx
+    .select({
+      id: schema.documentPropertyDefinitions.id,
+      type: schema.documentPropertyDefinitions.type,
+      optionsJson: schema.documentPropertyDefinitions.optionsJson,
+    })
+    .from(schema.documentPropertyDefinitions)
+    .where(
+      and(
+        eq(schema.documentPropertyDefinitions.databaseId, args.database.id),
+        eq(schema.documentPropertyDefinitions.name, args.key),
+      ),
+    )
+    .orderBy(schema.documentPropertyDefinitions.position);
+  const fitting = named.filter(
+    (column) => column.type === args.type || column.type === "text",
+  );
+  if (fitting.length === 0) return undefined;
+  const ids = fitting.map((column) => column.id);
+  const owned = await tx
+    .select({ id: schema.contentDatabaseSourceFields.propertyId })
+    .from(schema.contentDatabaseSourceFields)
+    .where(inArray(schema.contentDatabaseSourceFields.propertyId, ids));
+  const filled = await tx
+    .select({ id: schema.documentPropertyValues.propertyId })
+    .from(schema.documentPropertyValues)
+    .innerJoin(
+      schema.documents,
+      eq(schema.documents.id, schema.documentPropertyValues.documentId),
+    )
+    .where(
+      and(
+        inArray(schema.documentPropertyValues.propertyId, ids),
+        isNull(schema.documents.trashedAt),
+      ),
+    );
+  const naturalKey = firstRow(
+    await tx
+      .select({ id: schema.contentDatabases.naturalKeyPropertyId })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, args.database.id)),
+  )?.id;
+  const taken = new Set([...owned, ...filled].map((row) => row.id));
+  const free = fitting.filter(
+    (column) => !taken.has(column.id) && column.id !== naturalKey,
+  );
+  return (
+    firstRow(free.filter((column) => column.type === args.type)) ??
+    firstRow(free)
+  );
+}
+
+async function insertColumnField(
   tx: Db,
-  args: {
-    database: DatabaseRow;
-    sourceId: string;
-    key: string;
-    type: GitHubFieldType;
-    now: string;
-    mode: GitHubSourceMode;
-  },
-): Promise<GitHubColumn> {
+  args: ColumnArgs,
+  propertyId: string,
+  type: GitHubFieldType,
+) {
+  const fieldId = githubFieldRowId(args.sourceId, args.key);
+  await tx
+    .insert(schema.contentDatabaseSourceFields)
+    .values({
+      id: fieldId,
+      ownerEmail: args.database.ownerEmail,
+      sourceId: args.sourceId,
+      propertyId,
+      localFieldKey: propertyId,
+      sourceFieldKey: args.key,
+      sourceFieldLabel: args.key,
+      sourceFieldType: type,
+      mappingType: "property",
+      ...githubFieldWriteAccess(args.mode),
+      provenance: "github frontmatter",
+      freshness: "fresh",
+      lastSyncedAt: args.now,
+      createdAt: args.now,
+      updatedAt: args.now,
+    })
+    .onConflictDoNothing();
+  return fieldId;
+}
+
+async function linkColumn(tx: Db, args: ColumnArgs) {
+  const unused = await unusedColumnNamed(tx, args);
+  if (unused) {
+    const type = unused.type === args.type ? args.type : "text";
+    await insertColumnField(tx, args, unused.id, type);
+  } else {
+    await insertColumn(tx, args);
+  }
+}
+
+async function insertColumn(tx: Db, args: ColumnArgs): Promise<GitHubColumn> {
   const [maxPosition] = await tx
     .select({ max: sql<unknown>`COALESCE(MAX(position), -1)` })
     .from(schema.documentPropertyDefinitions)
@@ -655,27 +747,7 @@ async function insertColumn(
     createdAt: args.now,
     updatedAt: args.now,
   });
-  const fieldId = githubFieldRowId(args.sourceId, args.key);
-  await tx
-    .insert(schema.contentDatabaseSourceFields)
-    .values({
-      id: fieldId,
-      ownerEmail: args.database.ownerEmail,
-      sourceId: args.sourceId,
-      propertyId,
-      localFieldKey: propertyId,
-      sourceFieldKey: args.key,
-      sourceFieldLabel: args.key,
-      sourceFieldType: args.type,
-      mappingType: "property",
-      ...githubFieldWriteAccess(args.mode),
-      provenance: "github frontmatter",
-      freshness: "fresh",
-      lastSyncedAt: args.now,
-      createdAt: args.now,
-      updatedAt: args.now,
-    })
-    .onConflictDoNothing();
+  const fieldId = await insertColumnField(tx, args, propertyId, args.type);
   return { fieldId, propertyId, key: args.key, type: args.type, options };
 }
 
@@ -3914,7 +3986,7 @@ export async function createGitHubSourceLink(args: {
       updatedAt: now,
     });
     for (const field of preview.fields) {
-      await insertColumn(tx, {
+      await linkColumn(tx, {
         database,
         sourceId,
         key: field.key,
