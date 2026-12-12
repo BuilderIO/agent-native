@@ -1,4 +1,7 @@
-import { classifyTerminalErrorCode } from "./error-detail.js";
+import {
+  classifyTerminalErrorCode,
+  isBuilderCreditLimitErrorCode,
+} from "./error-detail.js";
 
 export const AGENT_FAILURE_TAXONOMY_CODES = [
   "provider_network_error",
@@ -33,7 +36,7 @@ const LABELS: Record<AgentFailureTaxonomyCode, string> = {
 function knownCode(value: unknown): AgentFailureTaxonomyCode | undefined {
   const normalized =
     typeof value === "string" ? value.trim().toLowerCase() : "";
-  if (normalized.startsWith("credits-limit")) {
+  if (isBuilderCreditLimitErrorCode(normalized)) {
     return "quota_exhausted";
   }
   if (
