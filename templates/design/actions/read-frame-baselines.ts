@@ -21,6 +21,12 @@ export default defineAction({
         html: z.string(),
         capturedAt: z.string(),
         capturedAfterRunId: z.string().nullable(),
+        sourceScreenId: z.string().optional(),
+        location: z.object({
+          route: z.string(),
+          state: z.string().optional(),
+          width: z.number(),
+        }),
         elements: z.record(
           z.string(),
           z.object({
@@ -33,6 +39,7 @@ export default defineAction({
             copies: z.number().optional(),
             variant: z.string().optional(),
             tokens: z.record(z.string(), z.string()).optional(),
+            text: z.string().optional(),
           }),
         ),
       }),
@@ -50,6 +57,8 @@ export default defineAction({
         html: string;
         capturedAt: string;
         capturedAfterRunId: string | null;
+        sourceScreenId?: string;
+        location: AppFrameCapture["location"];
         elements: AppFrameCapture["elements"];
       }
     > = {};
@@ -60,6 +69,8 @@ export default defineAction({
           html: read.html,
           capturedAt: read.capture.capturedAt,
           capturedAfterRunId: read.capture.capturedAfterRunId,
+          sourceScreenId: read.capture.sourceScreenId,
+          location: read.capture.location,
           elements: read.capture.elements,
         };
       }

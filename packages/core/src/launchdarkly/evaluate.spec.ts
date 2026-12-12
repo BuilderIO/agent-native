@@ -10,6 +10,7 @@ vi.mock("./client.js", () => ({
 const {
   getLaunchDarklyVariation,
   isLaunchDarklyFlagEnabled,
+  readLaunchDarklyFlag,
   getAllLaunchDarklyFlags,
 } = await import("./evaluate.js");
 
@@ -100,6 +101,37 @@ describe("isLaunchDarklyFlagEnabled", () => {
 
     await expect(isLaunchDarklyFlagEnabled("new-editor", {})).rejects.toBe(
       error,
+    );
+  });
+});
+
+describe("readLaunchDarklyFlag", () => {
+  it("returns the default when LaunchDarkly is not configured", async () => {
+    getLaunchDarklyClientMock.mockResolvedValue(null);
+    await expect(readLaunchDarklyFlag("new-editor", {}, true)).resolves.toBe(
+      true,
+    );
+  });
+
+  it("returns the default for a flag key LaunchDarkly does not know", async () => {
+    getLaunchDarklyClientMock.mockResolvedValue({
+      boolVariationDetail: vi.fn().mockResolvedValue({
+        value: true,
+        reason: { kind: "ERROR", errorKind: "FLAG_NOT_FOUND" },
+      }),
+    });
+    await expect(readLaunchDarklyFlag("missing", {}, true)).resolves.toBe(true);
+  });
+
+  it("throws when LaunchDarkly reports an evaluation error", async () => {
+    getLaunchDarklyClientMock.mockResolvedValue({
+      boolVariationDetail: vi.fn().mockResolvedValue({
+        value: false,
+        reason: { kind: "ERROR", errorKind: "CLIENT_NOT_READY" },
+      }),
+    });
+    await expect(readLaunchDarklyFlag("new-editor", {})).rejects.toThrow(
+      "CLIENT_NOT_READY",
     );
   });
 });

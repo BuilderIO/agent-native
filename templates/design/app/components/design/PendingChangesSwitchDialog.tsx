@@ -11,6 +11,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
 
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
@@ -18,7 +19,6 @@ export function PendingChangesSwitchDialog({
   open,
   designId,
   count,
-  beforeTurn = false,
   onStay,
   onDiscard,
   onBuilt,
@@ -26,41 +26,29 @@ export function PendingChangesSwitchDialog({
   open: boolean;
   designId: string;
   count: number;
-  beforeTurn?: boolean;
   onStay: () => void;
   onDiscard: () => void;
   onBuilt: () => void;
 }) {
   const t = useT();
   const reportLimit = useReportAnStudioLimit();
-  const build = useActionMutation("build-frame-changes");
+  const build = useActionMutation("build-frame-changes", {
+    mutationKey: BUILD_FRAME_CHANGES_KEY,
+  });
   return (
     <AlertDialog open={open}>
       <AlertDialogPopup>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {t(
-              beforeTurn
-                ? "designEditor.build.turnTitle"
-                : "designEditor.build.switchTitle",
-            )}
+            {t("designEditor.build.switchTitle")}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {t(
-              beforeTurn
-                ? "designEditor.build.turnDescription"
-                : "designEditor.build.switchDescription",
-              { count },
-            )}
+            {t("designEditor.build.switchDescription", { count })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={build.isPending} onClick={onStay}>
-            {t(
-              beforeTurn
-                ? "designEditor.build.cancel"
-                : "designEditor.build.stay",
-            )}
+            {t("designEditor.build.stay")}
           </AlertDialogCancel>
           <Button
             variant="outline"

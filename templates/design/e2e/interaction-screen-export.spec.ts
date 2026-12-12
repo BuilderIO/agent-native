@@ -1,6 +1,6 @@
 import { type Download } from "@playwright/test";
 
-import { appPath } from "./helpers";
+import { appPath, expectToolArmed } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
@@ -82,12 +82,8 @@ async function draw(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
-  // oracle-change: an armed shape takes over the Frame group's main button again.
-  await expect(
-    app.page
-      .locator("[data-design-bottom-toolbar]")
-      .getByRole("button", { name: tool.name, exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+  await expectToolArmed(app.page, tool.name);
   const start = await app.pagePoint(box.x, box.y);
   const end = await app.pagePoint(box.x + box.width, box.y + box.height);
   await app.page.mouse.move(start.x, start.y);

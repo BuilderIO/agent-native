@@ -1,18 +1,40 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { ContextDirective } from "../../shared/context-xray.js";
+import { contextLeaveOutSegmentId } from "./leave-out.js";
+
 const loadContextLeaveOutMock = vi.hoisted(() => vi.fn());
 
-vi.mock("./directives-store.js", () => ({
-  loadContextLeaveOut: (...args: unknown[]) => loadContextLeaveOutMock(...args),
+vi.mock("../run-context.js", () => ({
+  readContextDirectivesAtTurnStart: (...args: unknown[]) =>
+    loadContextLeaveOutMock(...args),
 }));
 
 const { loadLeaveOutForRun } = await import("./run-leave-out.js");
+
+function directives(...leftOut: string[]): Map<string, ContextDirective> {
+  return new Map(
+    leftOut.map((item) => {
+      const segmentId = contextLeaveOutSegmentId(item);
+      return [
+        segmentId,
+        {
+          threadId: "anas-chat",
+          segmentId,
+          action: "evict",
+          createdBy: "user",
+          active: true,
+        },
+      ];
+    }),
+  );
+}
 
 let warn: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
   vi.clearAllMocks();
-  loadContextLeaveOutMock.mockResolvedValue(new Set(["memory"]));
+  loadContextLeaveOutMock.mockResolvedValue(directives("memory"));
   warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 

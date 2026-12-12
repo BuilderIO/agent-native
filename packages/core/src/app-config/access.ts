@@ -14,9 +14,9 @@ export const accessConfig = z.object({
       env: "AUTH_ALLOWED_EMAIL_DOMAINS",
       doc: "Restrict account admission and sessions to verified addresses in these exact email domains. Empty allows any domain.",
     }),
-  signup: z.enum(["open", "invited"]).default("open").meta({
+  signup: z.enum(["open", "invited", "app"]).default("open").meta({
     env: "AUTH_SIGNUP",
-    doc: "Whether new accounts can sign up openly or need an organization invitation, an allowed email domain, or bootstrap-admin status.",
+    doc: "Whether new accounts can sign up openly, need an organization invitation, an allowed email domain, or bootstrap-admin status (invited), or need a signup policy the app registers to admit them (app).",
   }),
   orgCreation: z.enum(["open", "closed"]).default("open").meta({
     env: "ORG_CREATION",

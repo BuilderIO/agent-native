@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "无法加载上下文。",
   "composer.contextLinkRequired": "请输入链接。",
   "composer.submitFailed": "无法提交。请重试。",
+  "composer.buildingDesignChanges": "正在构建设计更改",
+  "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "消息已发送，但仍有附件。请先移除附件再发送下一条消息。",
   "composer.addContext": "添加上下文",
@@ -724,7 +726,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "模型拒绝了一个附加文件，因此该消息未发送。请移除附件后重试：PDF、纯文本文件以及 JPEG、PNG、GIF、WebP 图片可直接读取；其他格式需要先上传再以链接形式引用。",
   "errorMessages.invalidAttachment":
-    "模型提供商因附件格式或大小不受支持而拒绝了该附件。图片请导出为更小的 PNG、JPEG、GIF 或 WebP；文档请使用受支持的文件格式，或粘贴相关文本，然后重新附加。",
+    "模型提供商无法读取此附件。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",
   "errorMessages.noProviderConnected":
     "尚未连接 LLM 提供商。打开设置 > 智能体 > AI 提供商，然后连接 Builder.io 或添加提供商密钥。",
   "errorMessages.openBuilderSpaceSettings": "打开 Builder 空间设置",
@@ -1228,7 +1230,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "复制失败",
   "recovery.continueUnavailable": "此运行已无法继续。发送消息以继续。",
   "errorMessages.invalidAttachmentNamed":
-    "模型提供商拒绝了 {{name}}，因为其格式或大小不受支持。图像请导出为更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本后重试。",
+    "模型提供商无法读取 {{name}}。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",
   "recovery.resendVerificationEmail": "重新发送应用账户验证邮件",
   "recovery.sendingVerificationEmail": "正在发送...",
   "recovery.verificationEmailRequested":
@@ -2720,10 +2722,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "还没有技能",
   "settingsResources.skills.orgEmpty": "还没有共享技能",
   "settingsResources.skills.add": "添加技能",
-  "settingsResources.skills.describe": "向智能体描述",
-  "settingsResources.skills.upload": "上传技能文件",
-  "settingsResources.skills.describePlaceholder":
-    "一个检查拉取请求安全问题的技能",
   "settingsResources.skills.personalHint": "只有你拥有这些技能。",
   "settingsResources.skills.orgHint":
     "与 {{org}} 的所有人共享。你的开关只对你生效。",
@@ -2765,6 +2763,68 @@ const messages: ToolkitAgentChatTranslation = {
     "无法更改 {{name}} 对其他人的默认状态。",
   "settingsResources.skills.addForMe": "为我添加",
   "settingsResources.skills.addForEveryone": "为所有人添加",
+  "settingsResources.skills.import.title": "添加技能",
+  "settingsResources.skills.import.intro":
+    "粘贴 GitHub 链接或技能文本，说说你想要什么，或者拖入它的文件。",
+  "settingsResources.skills.import.boxLabel": "GitHub 链接、技能文本或描述",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo、一个 SKILL.md，或技能要做的事",
+  "settingsResources.skills.import.hintGithub": "列出此链接中的技能供你选择。",
+  "settingsResources.skills.import.hintSkill": "添加前先显示技能内容。",
+  "settingsResources.skills.import.hintDescription":
+    "智能体会根据这段描述编写技能。",
+  "settingsResources.skills.import.dropHint":
+    "将文件夹、ZIP、Claude .skill 文件或 SKILL.md 拖到这里",
+  "settingsResources.skills.import.chooseFiles": "选择文件",
+  "settingsResources.skills.import.chooseFolder": "选择文件夹",
+  "settingsResources.skills.import.cancel": "取消",
+  "settingsResources.skills.import.findSkills": "查找技能",
+  "settingsResources.skills.import.preview": "预览",
+  "settingsResources.skills.import.askAgent": "让智能体编写",
+  "settingsResources.skills.import.yourFiles": "你的文件",
+  "settingsResources.skills.import.pastedText": "粘贴的文本",
+  "settingsResources.skills.import.found_one":
+    "在{{source}}中找到 {{count}} 个技能。",
+  "settingsResources.skills.import.found_other":
+    "在{{source}}中找到 {{count}} 个技能。",
+  "settingsResources.skills.import.noneFound":
+    "在{{source}}中没有找到技能。技能是一个包含 SKILL.md 文件的文件夹。",
+  "settingsResources.skills.import.listLabel": "找到的技能",
+  "settingsResources.skills.import.files_one": "{{count}} 个文件",
+  "settingsResources.skills.import.files_other": "{{count}} 个文件",
+  "settingsResources.skills.import.flagsIntro":
+    "添加前请阅读被标记的行。它们可能无害，但技能中可能包含不是你写的指令。",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} 第 {{line}} 行有隐藏字符",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} 第 {{line}} 行有让智能体忽略其指令的文字",
+  "settingsResources.skills.import.flagNetwork":
+    "会访问互联网的脚本：{{path}}，第 {{line}} 行",
+  "settingsResources.skills.import.skippedBinary_one":
+    "跳过了 {{count}} 个非文本文件。",
+  "settingsResources.skills.import.skippedBinary_other":
+    "跳过了 {{count}} 个非文本文件。",
+  "settingsResources.skills.import.skippedOutside_one":
+    "跳过了 {{count}} 个不属于任何技能的文件。",
+  "settingsResources.skills.import.skippedOutside_other":
+    "跳过了 {{count}} 个不属于任何技能的文件。",
+  "settingsResources.skills.import.back": "返回",
+  "settingsResources.skills.import.added": "已添加 {{name}}",
+  "settingsResources.skills.import.addedMany_one": "已添加 {{count}} 个技能",
+  "settingsResources.skills.import.addedMany_other": "已添加 {{count}} 个技能",
+  "settingsResources.skills.import.empty": "那里没有找到文件。",
+  "settingsResources.skills.import.oneZip":
+    "一次只能添加一个 ZIP 或 .skill 文件。",
+  "settingsResources.skills.import.readFailed": "无法读取 {{name}}。",
+  "settingsResources.skills.import.tooManyFiles":
+    "共有 {{files}} 个文件，超过了 300 个的上限。",
+  "settingsResources.skills.import.tooLarge":
+    "这些文件共 {{size}}，超过了 10 MB 的上限。",
+  "settingsResources.skills.import.connectGithub": "连接 GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} 个标记",
+  "settingsResources.skills.flagged_other": "{{count}} 个标记",
+  "settingsResources.skills.flaggedHint":
+    "添加时被标记。依赖这个技能前，请检查这些行。",
   "settingsResources.skills.offFor_other": "{{count}} 人中有 {{off}} 人关闭",
   "settingsResources.skills.onFor_other": "{{count}} 人中有 {{on}} 人开启",
   "settingsResources.skills.ownVersions_other": "{{count}} 人有自己的版本",
@@ -3596,6 +3656,22 @@ const messages: ToolkitAgentChatTranslation = {
     "显示 {{total}} 个数据点中的最后 {{shown}} 个",
   "sqlDashboard.chartPointLimitNewest":
     "显示 {{total}} 个数据点中最新的 {{shown}} 个",
+  "sqlDashboard.waterfallTotal": "总计",
+  "sqlDashboard.waterfallSubtotal": "小计",
+  "sqlDashboard.waterfallIncrease": "增加",
+  "sqlDashboard.waterfallDecrease": "减少",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "未绘制的行（x 或 y 不是数字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "未绘制的行（值缺失、为零或为负）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "未绘制的行（连接到同一节点）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "未绘制的行（会形成循环）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "未绘制的行（值不是数字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "未绘制的行（没有来源列和目标列）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折叠说明",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "货币",
@@ -3810,7 +3886,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新连接",
   "googleServices.retry": "重试",
   "googleServices.loadFailed": "无法检查 Google 访问权限。",
-  "connectAgent.pillLabel": "连接到你的代理",
+  "connectAgent.pillLabel": "连接你的所有代理",
   "connectAgent.copiedLabel": "已复制提示词",
   "connectAgent.copyFailed": "无法复制提示词",
   "connectAgent.menuItem": "连接到你的代理",

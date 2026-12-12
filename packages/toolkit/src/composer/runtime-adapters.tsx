@@ -45,6 +45,11 @@ export type ComposerAgentEngineState =
   | "missing"
   | "configured";
 
+export interface ComposerAgentEngineSource {
+  statusUrl?: string;
+  credentials?: RequestCredentials;
+}
+
 export interface EngineModelGroup {
   engine: string;
   label: string;
@@ -211,13 +216,20 @@ export interface ComposerRuntimeAdapters {
   formatNumber?: (value: number, options?: Intl.NumberFormatOptions) => string;
   models?: {
     useChatModels?: (options: { enabled: boolean }) => ComposerModelState;
-    useAgentEngineConfigured?: (enabled: boolean) => {
+    useAgentEngineConfigured?: (
+      enabled: boolean,
+      options?: { source?: ComposerAgentEngineSource },
+    ) => {
       missing: boolean;
       state: ComposerAgentEngineState;
     };
     fetchAgentEngineConfiguredState?: (
       enabled: boolean,
-      options: { fresh?: boolean; timeoutMs?: number },
+      options: {
+        fresh?: boolean;
+        timeoutMs?: number;
+        source?: ComposerAgentEngineSource;
+      },
     ) => Promise<ComposerAgentEngineState>;
     BuilderSetupCard?: ComponentType<any>;
     BuilderSetupContent?: ComponentType<any>;

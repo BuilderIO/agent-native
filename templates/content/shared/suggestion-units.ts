@@ -1,3 +1,4 @@
+import { closesFence, FENCE_CLOSE, matchFenceOpen } from "./nfm.js";
 import type { MarkdownSuggestionOperation } from "./suggestion-diff.js";
 
 // Every runtime this serves has Intl.Segmenter; its types arrive with ES2022.
@@ -71,12 +72,48 @@ function crossesSentence(source: string, from: number, to: number) {
   );
 }
 
+function codeBlockBodies(source: string) {
+  const bodies: Array<{ from: number; to: number }> = [];
+  let open: { marker: string; from: number } | null = null;
+  let offset = 0;
+  for (const line of source.split("\n")) {
+    const next = offset + line.length + 1;
+    if (!open) {
+      const marker = matchFenceOpen(line.trimStart())?.[1];
+      if (marker) open = { marker, from: next };
+    } else if (closesFence(line.trim().match(FENCE_CLOSE), open.marker)) {
+      bodies.push({ from: open.from, to: offset });
+      open = null;
+    }
+    offset = next;
+  }
+  if (open) bodies.push({ from: open.from, to: source.length });
+  return bodies;
+}
+
+let bodiesOf: {
+  source: string;
+  bodies: Array<{ from: number; to: number }>;
+} | null = null;
+
+/**
+ * Whether `from` to `to` in Markdown `source` falls inside one fenced code
+ * block's body, where characters such as `*` and `[` are code, not formatting.
+ */
+export function inOneCodeBlock(source: string, from: number, to: number) {
+  if (bodiesOf?.source !== source)
+    bodiesOf = { source, bodies: codeBlockBodies(source) };
+  return bodiesOf.bodies.some((body) => body.from <= from && to <= body.to);
+}
+
 /**
  * What the rules say about each gap between neighboring pieces. Pieces of an
  * agent's separate edits never join, since the agent split them on purpose:
  * `editOfPiece` says which edit each piece came from. Pieces with no unchanged
  * word between them only make sense together, wherever they fall, even across
- * lines. Otherwise a line break ends a unit. Changed text that crosses a sentence
+ * lines. So do pieces inside one code block: code is read as a whole, and taking
+ * part of a change, such as a rename on two lines, can leave code that doesn't
+ * run. Otherwise a line break ends a unit. Changed text that crosses a sentence
  * boundary has no unchanged text there, so it holds the sentences it touches in
  * one unit.
  */
@@ -104,7 +141,7 @@ export function unitGaps(
       const gap =
         editOfPiece[index - 1] !== editOfPiece[index]
           ? { apart: true, settled: true }
-          : !word
+          : !word || inOneCodeBlock(source, previous.anchor.from, to)
             ? { apart: false, settled: true }
             : between.includes("\n")
               ? { apart: true, settled: true }

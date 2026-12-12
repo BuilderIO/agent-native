@@ -73,6 +73,7 @@ import {
 
 import { McpIntegrationDialog } from "../resources/McpIntegrationDialog.js";
 import { McpIntegrationLogo } from "../resources/McpIntegrationLogo.js";
+import type { SettingsAppIntegration } from "../settings/SettingsTabsPage.js";
 import {
   useSettingsPageHeader,
   useSettingsShell,
@@ -144,7 +145,7 @@ function IntegrationTile({
   onOpen,
 }: {
   name: string;
-  description?: string;
+  description?: string | undefined;
   logo: ReactNode;
   connectable: boolean;
   href: string;
@@ -479,14 +480,21 @@ function catalogLogo(integration: DefaultMcpIntegration, className?: string) {
 export interface IntegrationsPageProps {
   /** The app's display name, for the MCP server footnote. */
   appName: string;
+  /** The app's own connections, listed beside the MCP catalog. */
+  appIntegrations?: readonly SettingsAppIntegration[];
 }
+
+const NO_APP_INTEGRATIONS: readonly SettingsAppIntegration[] = [];
 
 /**
  * Settings › Integrations with the redesign on: the tools the agent uses,
  * Builder.io first, then the catalog by category (spec §5.4). Messaging
  * channels and transactional email live elsewhere.
  */
-export function IntegrationsPage({ appName }: IntegrationsPageProps) {
+export function IntegrationsPage({
+  appName,
+  appIntegrations = NO_APP_INTEGRATIONS,
+}: IntegrationsPageProps) {
   const t = useT();
   const { navigate } = useSettingsShell();
   const [query, setQuery] = useState(initialQuery);
@@ -560,6 +568,37 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
       onOpen={() => navigate("integrations", integration.id)}
     />
   );
+  const appTile = (integration: SettingsAppIntegration) => (
+    <IntegrationTile
+      key={`app:${integration.id}`}
+      name={integration.name}
+      description={integration.description}
+      logo={
+        <McpIntegrationLogo
+          name={integration.name}
+          logoUrl={integration.logoUrl ?? ""}
+          integrationId={integration.id}
+        />
+      }
+      connectable={integration.connected !== true}
+      href={settingsPageHref("integrations", integration.id)}
+      onOpen={() => navigate("integrations", integration.id)}
+    />
+  );
+  const matchingApp = appIntegrations.filter(
+    (integration) =>
+      !normalizedQuery ||
+      [integration.name, integration.description, integration.keywords]
+        .join(" ")
+        .toLowerCase()
+        .includes(normalizedQuery),
+  );
+  const connectedAppTiles = matchingApp
+    .filter((integration) => integration.connected === true)
+    .map(appTile);
+  const availableAppTiles = matchingApp
+    .filter((integration) => integration.connected !== true)
+    .map(appTile);
   const available = catalog.filter(
     (integration) =>
       matchesIntegrationQuery(integration, normalizedQuery) &&
@@ -626,7 +665,10 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
   const builderUnreadable = !builder.status && !builder.loading;
   const showBuilderInConnected =
     builderConnected && builderMatches && !normalizedQuery;
-  const hasConnected = showBuilderInConnected || serverTiles.length > 0;
+  const hasConnected =
+    showBuilderInConnected ||
+    serverTiles.length > 0 ||
+    connectedAppTiles.length > 0;
   const showConnectedEmpty =
     !normalizedQuery &&
     !hasConnected &&
@@ -644,9 +686,10 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
   };
 
   const searchResults = normalizedQuery ? (
-    available.length > 0 || builderMatches ? (
+    available.length > 0 || builderMatches || availableAppTiles.length > 0 ? (
       <TileGrid>
         {builderMatches ? builderTile : null}
+        {availableAppTiles}
         {available.map(catalogTile)}
       </TileGrid>
     ) : !externalHostMatches && !hasConnected ? (
@@ -684,11 +727,19 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
             <TileSkeleton />
           </TileGrid>
         </TileGroup>
-      ) : !normalizedQuery && !builderConnected ? (
+      ) : !normalizedQuery &&
+        (!builderConnected || availableAppTiles.length > 0) ? (
         <TileGroup
-          title={builderUnreadable ? undefined : t("integrations.recommended")}
+          title={
+            builderUnreadable && availableAppTiles.length === 0
+              ? undefined
+              : t("integrations.recommended")
+          }
         >
-          <TileGrid>{builderTile}</TileGrid>
+          <TileGrid>
+            {builderConnected ? null : builderTile}
+            {availableAppTiles}
+          </TileGrid>
           {builderUnreadable ? (
             <LoadFailedRow
               message={t(`${K}.builderStatusFailed`)}
@@ -701,7 +752,12 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
 
       {mcp.serversQuery.isError ? (
         <TileGroup title={t("integrations.connectedSection")}>
-          {showBuilderInConnected ? <TileGrid>{builderTile}</TileGrid> : null}
+          {showBuilderInConnected || connectedAppTiles.length > 0 ? (
+            <TileGrid>
+              {showBuilderInConnected ? builderTile : null}
+              {connectedAppTiles}
+            </TileGrid>
+          ) : null}
           <LoadFailedRow
             message={t(`${K}.serversLoadFailed`)}
             retryLabel={t(`${K}.retry`)}
@@ -712,6 +768,7 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
         <TileGroup title={t("integrations.connectedSection")}>
           <TileGrid>
             {showBuilderInConnected ? builderTile : null}
+            {connectedAppTiles}
             {serverTiles}
           </TileGrid>
         </TileGroup>

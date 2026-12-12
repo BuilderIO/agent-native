@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// oracle-change: renders the real design-system dialog parts instead of mocks, so the popup-is-the-form structure and DialogClose cancel are exercised
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -25,49 +26,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 vi.mock("@agent-native/core/client/org", () => ({
   useCreateOrg: () => mocks.create,
 }));
-vi.mock("@agent-native/toolkit/ui/base-ui/dialog", () => ({
-  Dialog: ({ open, children }: { open: boolean; children: React.ReactNode }) =>
-    open ? <div role="dialog">{children}</div> : null,
-  DialogPopup: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  DialogHeader: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DialogFooter: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DialogTitle: ({ children }: { children: React.ReactNode }) => (
-    <h2>{children}</h2>
-  ),
-  DialogDescription: ({ children }: { children: React.ReactNode }) => (
-    <p>{children}</p>
-  ),
-}));
-vi.mock("@agent-native/toolkit/ui/base-ui/field", () => ({
-  Field: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  FieldLabel: ({ children }: { children: React.ReactNode }) => (
-    <label>{children}</label>
-  ),
-  FieldError: ({ children }: { children: React.ReactNode }) => (
-    <div role="alert">{children}</div>
-  ),
-}));
-vi.mock("@agent-native/toolkit/ui/base-ui/input", () => ({
-  Input: (props: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <input {...props} />
-  ),
-}));
-vi.mock("@agent-native/toolkit/ui/base-ui/button", () => ({
-  Button: ({
-    children,
-    loading,
-    ...props
-  }: React.ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean }) => (
-    <button {...props} disabled={props.disabled || loading}>
-      {children}
-    </button>
-  ),
-}));
-
 let host: HTMLElement;
 let root: Root;
 const onOpenChange = vi.fn();
@@ -87,6 +45,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   host.remove();
+  document.body.innerHTML = "";
   vi.unstubAllGlobals();
 });
 
@@ -96,10 +55,14 @@ const render = (open = true) =>
       <CreateOrganizationDialog open={open} onOpenChange={onOpenChange} />,
     ),
   );
-const input = () => host.querySelector("input") as HTMLInputElement;
+const input = () => document.querySelector("input") as HTMLInputElement;
 const submit = () =>
-  [...host.querySelectorAll("button")].find(
+  [...document.querySelectorAll("button")].find(
     (b) => b.textContent === "agentChat.accountMenu.create",
+  ) as HTMLButtonElement;
+const cancel = () =>
+  [...document.querySelectorAll("button")].find(
+    (b) => b.textContent === "agentChat.common.cancel",
   ) as HTMLButtonElement;
 const type = async (value: string) => {
   const setter = Object.getOwnPropertyDescriptor(
@@ -113,7 +76,7 @@ const type = async (value: string) => {
 };
 const submitForm = () =>
   act(async () => {
-    host
+    document
       .querySelector("form")
       ?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
   });
@@ -121,7 +84,17 @@ const submitForm = () =>
 describe("CreateOrganizationDialog", () => {
   it("renders nothing while closed", async () => {
     await render(false);
-    expect(host.innerHTML).toBe("");
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it("makes the popup the form, with header, field and footer as its rows", async () => {
+    await render();
+    const popup = document.querySelector('[role="dialog"]');
+    expect(popup?.tagName).toBe("FORM");
+    for (const row of [".dialog-header", ".field", ".dialog-footer"]) {
+      expect(popup?.querySelector(`:scope > ${row}`)).not.toBeNull();
+    }
+    expect(popup?.querySelector("[class*='mt-']")).toBeNull();
   });
 
   it("keeps Create disabled and does not submit a blank name", async () => {
@@ -152,7 +125,7 @@ describe("CreateOrganizationDialog", () => {
   it("shows the server error beside the field", async () => {
     mocks.create.error = new Error("Name already taken");
     await render();
-    expect(host.querySelector('[role="alert"]')?.textContent).toBe(
+    expect(document.querySelector(".field-error")?.textContent).toBe(
       "Name already taken",
     );
   });
@@ -162,21 +135,15 @@ describe("CreateOrganizationDialog", () => {
     await render();
     expect(input().disabled).toBe(true);
     expect(submit().disabled).toBe(true);
-    const cancel = [...host.querySelectorAll("button")].find(
-      (b) => b.textContent === "agentChat.common.cancel",
-    ) as HTMLButtonElement;
-    expect(cancel.disabled).toBe(true);
-    await act(async () => cancel.click());
+    expect(cancel().disabled).toBe(true);
+    await act(async () => cancel().click());
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   it("resets the mutation and name when cancelled", async () => {
     await render();
     await type("Draft");
-    const cancel = [...host.querySelectorAll("button")].find(
-      (b) => b.textContent === "agentChat.common.cancel",
-    ) as HTMLButtonElement;
-    await act(async () => cancel.click());
+    await act(async () => cancel().click());
     expect(mocks.create.reset).toHaveBeenCalled();
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
@@ -185,9 +152,9 @@ describe("CreateOrganizationDialog", () => {
 describe("CreateOrganizationButton", () => {
   it("opens the dialog only on an explicit click", async () => {
     await act(async () => root.render(<CreateOrganizationButton />));
-    expect(host.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
     await act(async () => host.querySelector("button")?.click());
-    expect(host.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
     expect(mocks.create.mutate).not.toHaveBeenCalled();
   });
 });

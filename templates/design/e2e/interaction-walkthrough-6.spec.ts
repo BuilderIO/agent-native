@@ -5,6 +5,7 @@ import {
   expandAllLayers,
   selectTool,
   type ToolbarTool,
+  expectToolArmed,
 } from "./helpers";
 import {
   childrenOf,
@@ -58,13 +59,8 @@ async function selectLayer(app: App, name: string) {
 
 async function useTool(page: Page, name: ToolbarTool) {
   await selectTool(page, name);
-  const frameGroup = page.locator(
-    '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"]',
-  );
-  // oracle-change: the Frame group's main button takes the armed tool's name, shapes and Page included.
-  await expect(
-    frameGroup.getByRole("button", { name, exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: shapes are armed by shortcut and have no pressed toolbar button.
+  await expectToolArmed(page, name);
 }
 
 /** Page pixels are whole numbers; this returns the design point the pointer really reaches. */

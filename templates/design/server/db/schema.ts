@@ -394,6 +394,7 @@ export const designFrameCaptures = table(
     capturedAt: text("captured_at").notNull(),
     capturedAfterRunId: text("captured_after_run_id"),
     capturedBy: text("captured_by").notNull(),
+    sourceScreenId: text("source_screen_id"),
   },
   (row) => [
     index("design_frame_captures_frame_idx").on(

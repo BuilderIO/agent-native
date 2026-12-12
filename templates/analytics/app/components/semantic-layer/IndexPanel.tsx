@@ -4,9 +4,9 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import { buildSettingsRoute } from "@agent-native/core/client/navigation";
 import { useOrgRole } from "@agent-native/core/client/org";
 import { actionErrorMessage } from "@agent-native/core/client/use-action";
-import { saveApiKeyValue } from "@agent-native/toolkit/app/settings/api-keys/api-keys-client";
 import {
   IconAlertCircle,
   IconCheck,
@@ -48,17 +48,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import {
   collectDictionaryEntries,
   DICTIONARY_EXPORT_PAGE_SIZE,
   dictionaryEntriesToCsv,
   DictionaryExportError,
 } from "@/lib/data-dictionary-export";
 import { getDataSourceById } from "@/lib/data-sources";
+import { DBT_INTEGRATION_ID } from "@/pages/settings/DbtIntegrationSettings";
 
 import type {
   BrainOverview,
@@ -68,12 +64,6 @@ import type {
   IndexRunSummary,
   IndexSchedule,
 } from "../../../server/lib/brain-contract";
-// Pure module (no server imports), so the client shares the server's checks.
-import {
-  DBT_SEMANTIC_LAYER_TOKEN_KEY,
-  validateEnvironmentId,
-  validateSemanticLayerBaseUrl,
-} from "../../../server/lib/dbt-connection";
 import type { SourceIndexBundle } from "../../../server/lib/source-index-schema";
 
 type Translate = ReturnType<typeof useT>;
@@ -82,38 +72,6 @@ const DEFAULT_TIMEZONE = "UTC";
 const SOURCE_INDEX_MAX_BYTES = 750_000;
 const RUN_HISTORY_LIMIT = 10;
 const DBT_SOURCE_ID = "dbt";
-// Placeholder only: a real host is never prefilled.
-const DBT_SEMANTIC_LAYER_URL_PLACEHOLDER =
-  "https://<your-host>.semantic-layer.<region>.dbt.com";
-
-interface DbtRepository {
-  owner: string;
-  repo: string;
-}
-
-interface DbtConnection {
-  connected: boolean;
-  connectionId: string | null;
-  status:
-    | "connected"
-    | "checking"
-    | "needs_reauth"
-    | "error"
-    | "disabled"
-    | null;
-  environmentId: string | null;
-  semanticLayerBaseUrl: string | null;
-  tokenConfigured: boolean;
-  canManage: boolean;
-  // Several granted rows make the top-level fields null, so the panel must say so.
-  connections: Array<{ id: string }>;
-}
-
-interface DbtConnectionFields {
-  environmentId: string;
-  semanticLayerBaseUrl: string;
-}
-
 type IndexStatusAvailable = {
   status: "available";
   generatedAt: string;
@@ -296,16 +254,7 @@ function SettingRow({
   );
 }
 
-function SourceStatusRowView({
-  row,
-  open,
-  onToggle,
-}: {
-  row: SourceStatusRow;
-  /** Set on the dbt row, whose connection form opens below the rows. */
-  open?: boolean;
-  onToggle?: () => void;
-}) {
+function SourceStatusRowView({ row }: { row: SourceStatusRow }) {
   const t = useT();
   const formatters = useFormatters();
   const actionLabel =
@@ -318,12 +267,17 @@ function SourceStatusRowView({
             row.status === "error"
           ? t("dataSources.manage")
           : t("dataSources.connect");
-  // Only sources with a data-source card have a page to act on.
-  const showLink =
-    row.status !== null &&
-    row.status !== "connected" &&
-    row.status !== "unknown" &&
-    getDataSourceById(row.id) !== undefined;
+  // dbt is managed on its Settings › Integrations page; other sources act only
+  // through a data-source card.
+  const href =
+    row.id === DBT_SOURCE_ID
+      ? buildSettingsRoute("integrations", DBT_INTEGRATION_ID)
+      : row.status !== null &&
+          row.status !== "connected" &&
+          row.status !== "unknown" &&
+          getDataSourceById(row.id) !== undefined
+        ? `/data-sources?source=${row.id}`
+        : null;
 
   return (
     <div className="flex min-w-0 items-center justify-between gap-3 border-b border-border/60 py-3 last:border-b-0 last:pb-0">
@@ -339,18 +293,9 @@ function SourceStatusRowView({
             {formatters.formatNumber(row.entryCount)}
           </span>
         ) : null}
-        {onToggle ? (
-          <Button
-            size="sm"
-            variant="outline"
-            aria-expanded={open}
-            onClick={onToggle}
-          >
-            {actionLabel}
-          </Button>
-        ) : showLink ? (
+        {href ? (
           <Button asChild size="sm" variant="outline">
-            <Link to={`/data-sources?source=${row.id}`}>{actionLabel}</Link>
+            <Link to={href}>{actionLabel}</Link>
           </Button>
         ) : null}
       </div>
@@ -361,7 +306,6 @@ function SourceStatusRowView({
 function StatusSection() {
   const t = useT();
   const formatters = useFormatters();
-  const [dbtOpen, setDbtOpen] = useState(false);
   const indexQuery = useActionQuery(
     "get-data-dictionary-index-status",
     undefined,
@@ -435,18 +379,9 @@ function StatusSection() {
               </SettingRow>
             ))
           : null}
-        {rows.map((row) =>
-          row.id === DBT_SOURCE_ID ? (
-            <SourceStatusRowView
-              key={row.id}
-              row={row}
-              open={dbtOpen}
-              onToggle={() => setDbtOpen((current) => !current)}
-            />
-          ) : (
-            <SourceStatusRowView key={row.id} row={row} />
-          ),
-        )}
+        {rows.map((row) => (
+          <SourceStatusRowView key={row.id} row={row} />
+        ))}
       </div>
       {available ? (
         <p role="note" className="text-sm text-muted-foreground">
@@ -458,7 +393,6 @@ function StatusSection() {
           {t("indexPanel.dynamicTrackingCoverageCaveat")}
         </p>
       ) : null}
-      {dbtOpen ? <DbtConnectionSection /> : null}
       {available && rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           {t("dataStatus.noSourceEntries")}
@@ -670,348 +604,6 @@ function ScheduleSection() {
         </Button>
       </div>
     </Section>
-  );
-}
-
-function DbtRepositorySection() {
-  const t = useT();
-  const queryClient = useQueryClient();
-  const { canManageOrg } = useOrgRole();
-  const query = useActionQuery("get-dbt-repository", undefined, {
-    retry: false,
-    staleTime: 30_000,
-  });
-  const save = useActionMutation("set-dbt-repository", {
-    errorNotification: "caller",
-  });
-  const saved = query.data as DbtRepository | null | undefined;
-  // Keyed on the saved value so a save elsewhere does not drop this unsaved edit.
-  const savedKey = JSON.stringify(saved);
-  const [draft, setDraft] = useState<{
-    basedOn: string;
-    repository: DbtRepository;
-  } | null>(null);
-  const draftRepository =
-    draft && draft.basedOn === savedKey ? draft.repository : null;
-  const title = t("indexPanel.dbtRepository");
-  const ownerLabel = t("dataDictionary.owner");
-  const repoLabel = t("indexPanel.repository");
-
-  if (saved === undefined) {
-    return (
-      <Section title={title}>
-        {query.isError ? (
-          <p role="alert" className="text-sm text-destructive">
-            {t("indexPanel.repositoryReadFailed")}
-          </p>
-        ) : (
-          <Skeleton className="h-16 w-full" />
-        )}
-      </Section>
-    );
-  }
-
-  const shown: DbtRepository = draftRepository ??
-    saved ?? {
-      owner: "",
-      repo: "",
-    };
-  const update = (patch: Partial<DbtRepository>) =>
-    setDraft({
-      basedOn: savedKey,
-      repository: { ...shown, ...patch },
-    });
-
-  if (!canManageOrg) {
-    return (
-      <Section title={title}>
-        <SettingRow label={repoLabel}>
-          <span className="truncate text-sm">
-            {shown.owner && shown.repo
-              ? `${shown.owner}/${shown.repo}`
-              : t("indexPanel.notSet")}
-          </span>
-        </SettingRow>
-      </Section>
-    );
-  }
-
-  return (
-    <Section title={title}>
-      <div className="flex flex-col gap-2">
-        <div className="data-source-inline-form">
-          <Input
-            aria-label={ownerLabel}
-            placeholder={ownerLabel}
-            value={shown.owner}
-            disabled={save.isPending}
-            onChange={(e) => update({ owner: e.target.value })}
-            className="min-w-0 flex-1"
-          />
-          <Input
-            aria-label={repoLabel}
-            placeholder={repoLabel}
-            value={shown.repo}
-            disabled={save.isPending}
-            onChange={(e) => update({ repo: e.target.value })}
-            className="min-w-0 flex-1"
-          />
-          <Button
-            size="sm"
-            className="data-source-inline-form-button"
-            disabled={save.isPending}
-            onClick={() =>
-              save.mutate(
-                { owner: shown.owner.trim(), repo: shown.repo.trim() },
-                {
-                  onSuccess: (next) => {
-                    // Write the saved repository into the cache now so the
-                    // previous value does not flash back during the refetch.
-                    queryClient.setQueriesData<DbtRepository | null>(
-                      { queryKey: ["action", "get-dbt-repository"] },
-                      next as DbtRepository,
-                    );
-                    setDraft(null);
-                  },
-                },
-              )
-            }
-          >
-            {save.isPending ? <Spinner className="size-4" /> : null}
-            {t("indexPanel.saveRepository")}
-          </Button>
-        </div>
-        {save.isError ? (
-          <p role="alert" className="text-sm text-destructive">
-            {actionErrorMessage(save.error) ?? t("indexPanel.repositoryFailed")}
-          </p>
-        ) : null}
-      </div>
-    </Section>
-  );
-}
-
-function dbtStatusLabel(connection: DbtConnection, t: Translate): string {
-  if (connection.connected) return t("dataStatus.connected");
-  switch (connection.status) {
-    case "needs_reauth":
-      return t("dataStatus.needsReauth");
-    case "error":
-      return t("dataStatus.error");
-    case "checking":
-      return t("indexPanel.dbtChecking");
-    case "disabled":
-      return t("indexPanel.dbtDisabled");
-    // A "connected" row whose token was removed is not connected.
-    case "connected":
-    case null:
-      return t("dataStatus.notConnected");
-  }
-}
-
-function DbtConnectionSection() {
-  const t = useT();
-  const queryClient = useQueryClient();
-  const { canManageOrg, isLoading } = useOrgRole();
-  const environmentIdFieldId = useId();
-  const semanticLayerUrlFieldId = useId();
-  const tokenFieldId = useId();
-  const query = useActionQuery("get-dbt-connection", undefined, {
-    retry: false,
-    staleTime: 30_000,
-  });
-  const save = useActionMutation("save-dbt-connection");
-  const connection = query.data as DbtConnection | undefined;
-  // Keyed on the saved value so a save elsewhere does not drop this unsaved edit.
-  const savedKey = JSON.stringify(connection);
-  const [draft, setDraft] = useState<{
-    basedOn: string;
-    fields: DbtConnectionFields;
-  } | null>(null);
-  const [token, setToken] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState("");
-
-  if (isLoading || (!connection && !query.isError)) {
-    return <Skeleton className="h-24 w-full" />;
-  }
-  if (!connection) {
-    return (
-      <p role="alert" className="text-sm text-destructive">
-        {t("indexPanel.dbtReadFailed")}
-      </p>
-    );
-  }
-  // Blank fields here would read as "not connected" and invite a save that the
-  // action refuses. With several rows, show the reason and no form.
-  if (connection.connections.length > 1) {
-    return (
-      <p role="alert" className="text-sm text-muted-foreground">
-        {t("indexPanel.dbtSeveralConnections")}
-      </p>
-    );
-  }
-
-  const saved: DbtConnectionFields = {
-    environmentId: connection.environmentId ?? "",
-    semanticLayerBaseUrl: connection.semanticLayerBaseUrl ?? "",
-  };
-  const statusLabel = t("indexPanel.dbtStatus");
-
-  if (!canManageOrg) {
-    return (
-      <div className="flex flex-col">
-        <SettingRow label={statusLabel}>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Badge variant="outline">{dbtStatusLabel(connection, t)}</Badge>
-            </TooltipTrigger>
-            <TooltipContent>{t("indexPanel.dbtAdminOnly")}</TooltipContent>
-          </Tooltip>
-        </SettingRow>
-        <SettingRow label={t("indexPanel.dbtEnvironmentId")}>
-          <span className="truncate text-sm">
-            {saved.environmentId || t("indexPanel.notSet")}
-          </span>
-        </SettingRow>
-        <SettingRow label={t("indexPanel.dbtSemanticLayerUrl")}>
-          <span className="truncate text-sm">
-            {saved.semanticLayerBaseUrl || t("indexPanel.notSet")}
-          </span>
-        </SettingRow>
-      </div>
-    );
-  }
-
-  const shown = draft && draft.basedOn === savedKey ? draft.fields : saved;
-  const update = (patch: Partial<DbtConnectionFields>) =>
-    setDraft({
-      basedOn: savedKey,
-      fields: { ...shown, ...patch },
-    });
-  const busy = saving || save.isPending;
-  const canSave =
-    !busy &&
-    shown.environmentId.trim() !== "" &&
-    shown.semanticLayerBaseUrl.trim() !== "" &&
-    (connection.tokenConfigured || token.trim() !== "");
-
-  async function saveConnection() {
-    setSaveError("");
-    // Checked before the token write: saveApiKeyValue overwrites the stored
-    // token, and a bad field would otherwise leave that new token in place.
-    const environment = validateEnvironmentId(shown.environmentId);
-    if (!environment.ok) {
-      setSaveError(environment.message);
-      return;
-    }
-    const baseUrl = validateSemanticLayerBaseUrl(shown.semanticLayerBaseUrl);
-    if (!baseUrl.ok) {
-      setSaveError(baseUrl.message);
-      return;
-    }
-    setSaving(true);
-    try {
-      // The token goes to the secrets route, never through an action, so it
-      // stays out of agent tool history. It must exist before the connection
-      // is saved; save-dbt-connection rejects the save when it does not.
-      const value = token.trim();
-      if (value) {
-        await saveApiKeyValue({
-          name: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-          value,
-          registered: true,
-        });
-      }
-      await save.mutateAsync({
-        environmentId: environment.value,
-        semanticLayerBaseUrl: baseUrl.value,
-      });
-      setToken("");
-      for (const name of [
-        "get-dbt-connection",
-        "get-brain-overview",
-        "data-source-status",
-      ]) {
-        void queryClient.invalidateQueries({ queryKey: ["action", name] });
-      }
-    } catch (error) {
-      setSaveError(
-        actionErrorMessage(error) ??
-          (error instanceof Error && error.message
-            ? error.message
-            : t("indexPanel.dbtSaveFailed")),
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return (
-    <div className="flex flex-col gap-4">
-      <SettingRow label={statusLabel}>
-        <Badge variant="outline">{dbtStatusLabel(connection, t)}</Badge>
-      </SettingRow>
-      <div className="flex min-w-0 flex-col gap-2">
-        <Label htmlFor={environmentIdFieldId}>
-          {t("indexPanel.dbtEnvironmentId")}
-        </Label>
-        <Input
-          id={environmentIdFieldId}
-          inputMode="numeric"
-          autoComplete="off"
-          value={shown.environmentId}
-          disabled={busy}
-          placeholder={t("indexPanel.dbtEnvironmentPlaceholder")}
-          onChange={(e) => update({ environmentId: e.target.value })}
-        />
-      </div>
-      <div className="flex min-w-0 flex-col gap-2">
-        <Label htmlFor={semanticLayerUrlFieldId}>
-          {t("indexPanel.dbtSemanticLayerUrl")}
-        </Label>
-        <Input
-          id={semanticLayerUrlFieldId}
-          type="url"
-          autoComplete="off"
-          value={shown.semanticLayerBaseUrl}
-          disabled={busy}
-          placeholder={DBT_SEMANTIC_LAYER_URL_PLACEHOLDER}
-          onChange={(e) => update({ semanticLayerBaseUrl: e.target.value })}
-        />
-      </div>
-      <div className="flex min-w-0 flex-col gap-2">
-        <Label htmlFor={tokenFieldId}>{t("indexPanel.dbtToken")}</Label>
-        <Input
-          id={tokenFieldId}
-          type="password"
-          autoComplete="new-password"
-          value={token}
-          disabled={busy}
-          placeholder={
-            connection.tokenConfigured
-              ? t("indexPanel.dbtTokenStored")
-              : t("indexPanel.dbtTokenPlaceholder")
-          }
-          onChange={(e) => setToken(e.target.value)}
-        />
-      </div>
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        {saveError ? (
-          <p role="alert" className="me-auto text-sm text-destructive">
-            {saveError}
-          </p>
-        ) : null}
-        <Button
-          size="sm"
-          disabled={!canSave}
-          onClick={() => void saveConnection()}
-        >
-          {busy ? <Spinner className="size-4" /> : null}
-          {busy ? t("indexPanel.saving") : t("indexPanel.dbtSave")}
-        </Button>
-      </div>
-    </div>
   );
 }
 
@@ -1381,7 +973,6 @@ export function IndexPanel() {
       <StatusSection />
       {canManageOrg ? <BuildSection /> : null}
       <ScheduleSection />
-      <DbtRepositorySection />
       <RunHistorySection />
       <DictionarySection />
     </div>

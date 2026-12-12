@@ -19,7 +19,7 @@ export function ShortcutTooltipContent({
 }) {
   const applePlatform = useApplePlatform();
   return (
-    <TooltipPopup {...props} className={cn("max-w-60", className)}>
+    <TooltipPopup {...props} className={cn("w-max max-w-88", className)}>
       <span className="flex items-center gap-2">
         <span className="type-label">{label}</span>
         {shortcut ? (

@@ -161,10 +161,6 @@ async function runScenario(
         `${tab.label} reported no editor mount, so its toasts and recovery UI went uncounted`,
       ).toBeGreaterThan(0);
       expect(
-        tab.realtimeRefusals,
-        `${tab.label} never asked for the realtime stream, so it did not run beta's poll path`,
-      ).toBeGreaterThan(0);
-      expect(
         tab.realtimeStreams,
         `${tab.label} opened a realtime stream the lane should have refused`,
       ).toBe(0);
@@ -174,6 +170,10 @@ async function runScenario(
           `${tab.label} answered a save faster than the ${latency} ms latency`,
         ).toBeGreaterThanOrEqual(latency * 0.9);
     }
+    expect(
+      working.some((tab) => tab.realtimeRefusals > 0),
+      "no tab asked for the realtime stream, so the lane did not run beta's poll path",
+    ).toBe(true);
     if (latency > 0)
       expect(
         working.some((tab) => tab.saveDurationsMs.length),

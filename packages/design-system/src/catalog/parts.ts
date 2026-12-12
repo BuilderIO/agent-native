@@ -113,10 +113,12 @@ import {
   navigationMenuCssInputs,
   popoverCssInputs,
   paintEditorCssInputs,
+  buttonCssInputs,
   progressCssInputs,
   radioCardsCssInputs,
   segmentedControlCssInputs,
   selectCssInputs,
+  textAreaCssInputs,
   splitPaneCssInputs,
   tableCssInputs,
   tabsCssInputs,
@@ -300,6 +302,7 @@ export const PARTS: readonly PartDefinition[] = [
   {
     name: "button",
     kind: "component",
+    cssInputs: buttonCssInputs,
     subParts: ["content", "label", "spinner"],
     baseUi: "@base-ui/react/button",
     toolkit: "@agent-native/toolkit/ui/base-ui/button",
@@ -942,6 +945,7 @@ export const PARTS: readonly PartDefinition[] = [
   {
     name: "text-area",
     kind: "component",
+    cssInputs: textAreaCssInputs,
     subParts: [],
     baseUi: "@base-ui/react/field",
     toolkit: "@agent-native/toolkit/ui/base-ui/text-area",

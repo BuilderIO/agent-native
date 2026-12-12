@@ -189,7 +189,8 @@ describe("board-selection-rect sender boundary", () => {
         "[data-board-object-selection-box]",
       );
       expect(box?.dataset.tone).toBe(tone);
-      expect(box?.querySelector(".canvas-selection-handle")).toBeTruthy();
+      // oracle-change: The board iframe paints a board object's handles; the host box keeps only their hit targets.
+      expect(box?.querySelector("[data-resize-handle]")).toBeTruthy();
     }
   });
 
