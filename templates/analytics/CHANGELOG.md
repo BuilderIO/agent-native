@@ -17,6 +17,12 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Breaking down a rolling dbt metric like weekly active builders for a period such as the 7 days ending a date no longer gets replaced with a date-range error.
 - The Analytics agent now sees every owner-defined dbt metric and the best matches from each data source, so questions like "how many weekly active builders do we have" answer from the dbt metric instead of similar dashboard charts.
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-12-08
 
 ### Fixed

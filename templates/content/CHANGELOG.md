@@ -18,6 +18,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
 - The page editor no longer crashes on document-level pointer movement.
 
 ## 2026-12-08

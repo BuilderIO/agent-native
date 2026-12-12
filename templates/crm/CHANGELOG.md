@@ -1,5 +1,11 @@
 # CRM changelog
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-24
 
 ### Added
