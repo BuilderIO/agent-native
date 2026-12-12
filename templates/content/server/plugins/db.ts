@@ -2152,8 +2152,13 @@ const runContentSchemaMigrations = runMigrations(
       sql: {},
       run: copyCommentsTheReviewKitLacks,
     },
-    semanticSearchMigration(documentSearchIndex, {
+    {
       version: 158,
+      name: "content-document-source-write-mode",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
+    },
+    semanticSearchMigration(documentSearchIndex, {
+      version: 159,
       name: "search-embeddings-documents-text-model",
     }),
   ],
@@ -2197,6 +2202,10 @@ export const runContentSourceMigrations = runMigrations(
     {
       version: 5,
       sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_updated_at TEXT`,
+    },
+    {
+      version: 6,
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
     },
   ],
   { table: "content_source_migrations" },

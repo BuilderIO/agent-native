@@ -1,4 +1,4 @@
-import { hasAppSecret } from "@agent-native/core/secrets";
+import { hasAppSecret, readAppSecretVersion } from "@agent-native/core/secrets";
 import type { SerializedWorkspaceConnection } from "@agent-native/core/workspace-connections";
 
 import {
@@ -61,6 +61,35 @@ export async function tokenConfiguredFor(
       errorName: error instanceof Error ? error.name : "UnknownError",
     });
     return null;
+  }
+}
+
+export type DbtTokenState =
+  | { status: "saved"; version: string }
+  | { status: "missing" }
+  | { status: "unknown" };
+
+// The version changes whenever the org token is replaced, so data read with
+// one token can be keyed to it. Like tokenConfiguredFor, a failed lookup is
+// unknown, never missing.
+export async function dbtTokenState(
+  orgId: string | null,
+): Promise<DbtTokenState> {
+  if (!orgId) return { status: "unknown" };
+  try {
+    const version = await readAppSecretVersion({
+      key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+      scope: "org",
+      scopeId: orgId,
+    });
+    return version === null
+      ? { status: "missing" }
+      : { status: "saved", version };
+  } catch (error) {
+    console.warn("[analytics] dbt token lookup failed", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
+    return { status: "unknown" };
   }
 }
 

@@ -5,6 +5,7 @@ import type { BlocksFieldIdentity } from "./blocks-field-identity";
 import type { BuilderBodyDiff } from "./builder-body-diff";
 import type { GitHubPullRequestsProblemCode } from "./github-pull-requests";
 import type {
+  GitHubSourceMode,
   GitHubSourceProblemCode,
   GitHubSourceSkipReason,
 } from "./github-source";
@@ -95,6 +96,7 @@ export interface DocumentSourceInfo {
   updatedAt?: string;
   /** For GitHub-linked pages, the file on GitHub. */
   url?: string;
+  writeMode?: "review";
 }
 
 export type SyncState = "idle" | "linked" | "syncing" | "error" | "conflict";
@@ -915,6 +917,7 @@ export type ContentDatabaseSourceType =
   | "builder-cms"
   | "local-table"
   | "notion-database"
+  | "analytics-panel"
   | "local-folder"
   | "github"
   | "github-pull-requests";
@@ -1207,6 +1210,7 @@ export interface ContentDatabaseSource {
     federation?: ContentDatabaseSourceFederation;
     github?: ContentGitHubSourceStatus;
     githubPullRequests?: ContentGitHubPullRequestsSourceStatus;
+    analytics?: ContentAnalyticsSourceStatus;
   };
   fields: ContentDatabaseSourceFieldMapping[];
   rows: ContentDatabaseSourceRow[];
@@ -1225,7 +1229,7 @@ export interface ContentGitHubSourceStatus {
   branch: string;
   path: string;
   folderUrl: string;
-  mode: "view_only";
+  mode: GitHubSourceMode;
   /** The commit every row matches, once a sync has finished. */
   syncedCommitSha: string | null;
   syncedAt: string | null;
@@ -1250,6 +1254,12 @@ export interface ContentGitHubSourceStatus {
     message: string;
     at: string;
   } | null;
+}
+
+export interface ContentAnalyticsSourceStatus {
+  dashboardTitle: string | null;
+  totalRows: number | null;
+  fetchedRowCount: number | null;
 }
 
 /** Where a GitHub pull requests link stands, for the Sources panel and agents. */

@@ -645,3 +645,8 @@ async function readMcpAppResource(
   }
   return undefined;
 }
+
+export {
+  registerWorkspaceConnectionMcpProvider,
+  type WorkspaceConnectionMcpProvider,
+} from "./workspace-connection-servers.js";

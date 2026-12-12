@@ -2,6 +2,17 @@ import type { DocumentPropertyType } from "./properties";
 
 export const GITHUB_SOURCE_TYPE = "github" as const;
 
+export type GitHubSourceMode = "view_only" | "review";
+
+export const GITHUB_REVIEW_WRITE_MODE = "review" as const;
+
+export type GitHubBotStatus =
+  | { status: "ready" }
+  | { status: "not-set-up" }
+  | { status: "not-installed"; installUrl: string | null }
+  | { status: "suspended" }
+  | { status: "unreachable" };
+
 /** Largest Markdown file a GitHub link reads; bigger files are skipped. */
 export const GITHUB_SOURCE_MAX_MARKDOWN_BYTES = 1024 * 1024;
 /** Largest image a GitHub link copies into Content storage. */

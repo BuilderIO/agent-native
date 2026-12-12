@@ -251,6 +251,7 @@ function isTerminalTranscriptionStartError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
   return (
     message === "speech-engine-busy-dictation" ||
+    message === "speech-engine-busy-meeting" ||
     message === "speech-engine-start-superseded"
   );
 }
@@ -290,7 +291,9 @@ export async function restartTranscriptionEngine(
   emitPartials: boolean = true,
   runId: number = allocateVoiceRunId(),
   localModel: LocalTranscriptionModel | null = null,
+  yieldToActive: boolean = false,
 ): Promise<void> {
+  const yieldArgs = yieldToActive ? { yieldToActive: true } : {};
   if (engine === "whisper") {
     await invoke("audio_transcription_start", {
       meetingId: null,
@@ -302,6 +305,7 @@ export async function restartTranscriptionEngine(
       owner: "meeting",
       runId,
       engine: localModel,
+      ...yieldArgs,
     });
   } else {
     await invoke("native_speech_start", {
@@ -310,6 +314,7 @@ export async function restartTranscriptionEngine(
       micDeviceLabel: mic?.label || null,
       owner: "meeting",
       runId,
+      ...yieldArgs,
     });
   }
 }
@@ -321,11 +326,13 @@ export async function startTranscriptionEngine(opts: {
   runId?: number;
   canContinue?: () => boolean;
   localModel?: LocalTranscriptionModel | null;
+  yieldToActive?: boolean;
 }): Promise<TranscriptionEngine> {
   const captureSystem = opts.captureSystem ?? true;
   const emitPartials = opts.emitPartials ?? true;
   const runId = opts.runId ?? allocateVoiceRunId();
   const localModel = opts.localModel ?? null;
+  const yieldToActive = opts.yieldToActive ?? false;
   const assertCanContinue = () => {
     if (opts.canContinue && !opts.canContinue()) {
       throw new Error("transcription-start-cancelled");
@@ -340,6 +347,7 @@ export async function startTranscriptionEngine(opts: {
       emitPartials,
       runId,
       localModel,
+      yieldToActive,
     );
     return "whisper";
   } catch (err) {
@@ -367,6 +375,7 @@ export async function startTranscriptionEngine(opts: {
           emitPartials,
           runId,
           localModel,
+          yieldToActive,
         );
         return "whisper";
       } catch (defaultMicErr) {
@@ -389,6 +398,8 @@ export async function startTranscriptionEngine(opts: {
         true,
         true,
         runId,
+        null,
+        yieldToActive,
       );
       return "macos-native";
     } catch (fallbackErr) {

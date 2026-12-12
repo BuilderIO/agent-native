@@ -218,10 +218,10 @@ const ANALYTICS_DATA_SOURCES_LINK = buildDeepLink({
   view: "data-sources",
   to: "/data-sources",
 });
-const DBT_SEMANTIC_LAYER_LINK = buildDeepLink({
+const DBT_SETUP_LINK = buildDeepLink({
   app: "analytics",
-  view: "semantic-layer",
-  to: "/semantic-layer",
+  view: "settings",
+  to: "/settings/integrations/dbt",
 });
 
 const DASHBOARD_BUILD_PAUSE_PATTERN =
@@ -378,7 +378,7 @@ async function dbtReadinessLine(event: any): Promise<string | null> {
     if (isDbtUsable(readiness)) {
       return `dbt Semantic Layer: ${dbtConnectionReadinessReason(readiness)}`;
     }
-    return `dbt Semantic Layer: not ready (${readiness}). ${dbtConnectionReadinessReason(readiness)} Setup: [Semantic Layer](${DBT_SEMANTIC_LAYER_LINK}).`;
+    return `dbt Semantic Layer: not ready (${readiness}). ${dbtConnectionReadinessReason(readiness)} Setup: [Settings → Integrations → dbt](${DBT_SETUP_LINK}).`;
   } catch (error) {
     console.warn("[analytics] dbt readiness unavailable for agent context", {
       errorName: error instanceof Error ? error.name : "UnknownError",
@@ -2875,13 +2875,13 @@ function dbtUnverifiedNote(
     !isDbtUsable(readiness) &&
     (readiness !== "not_connected" || dbtResults.length > 0)
   ) {
-    return `The dbt Semantic Layer is not ready: ${dbtConnectionReadinessReason(readiness)} Set it up on the [Semantic Layer page](${DBT_SEMANTIC_LAYER_LINK}), then ask again.`;
+    return `The dbt Semantic Layer is not ready: ${dbtConnectionReadinessReason(readiness)} Set it up in [Settings → Integrations → dbt](${DBT_SETUP_LINK}), then ask again.`;
   }
   // Only the latest dbt call matters: an earlier failure followed by a successful
   // retry is not a failed turn.
   const latest = dbtResults[dbtResults.length - 1];
   return latest !== undefined && dbtQueryDidNotComplete(latest)
-    ? `The dbt Semantic Layer query did not complete this turn. Check the [Semantic Layer page](${DBT_SEMANTIC_LAYER_LINK}) for the connection status, then ask again.`
+    ? `The dbt Semantic Layer query did not complete this turn. Check [Settings → Integrations → dbt](${DBT_SETUP_LINK}) for the connection status, then ask again.`
     : null;
 }
 

@@ -62,10 +62,9 @@ describe("ejected catalog wrappers", () => {
         { key: "semanticLayerEnvironmentId" },
       ],
     });
-    expect(getProviderApiConfig("dbt")).toMatchObject({
-      id: "dbt",
-      defaultBaseUrl: "https://wg204.semantic-layer.us1.dbt.com/api/graphql",
-    });
+    // oracle-change: dbt has no shared default host; each connection supplies its own URL.
+    expect(getProviderApiConfig("dbt")).toMatchObject({ id: "dbt" });
+    expect(getProviderApiConfig("dbt").defaultBaseUrl).toBeUndefined();
     expect(listProviderApiIdsForTemplateUse("analytics")).toContain("dbt");
   });
 });
