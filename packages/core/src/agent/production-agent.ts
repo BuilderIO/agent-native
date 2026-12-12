@@ -208,6 +208,7 @@ import {
 } from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
+  assertCredentialStoreReadable,
   canUseDeployCredentialFallbackForRequest,
   getProviderCredentialAuthFailure,
   isBuilderGatewayDeployConfigured,
@@ -844,20 +845,17 @@ async function readAppStateForBrowserTab<T>(
   return (await readAppState(tabKey)) as T | null;
 }
 
+/** Called with the caught error when a credential read throws. */
+type OwnerKeyLookupFailureHandler = (cause: unknown) => void;
+
 async function getOwnerApiKeyDetailed(
   provider: string,
   ownerEmail: string | null | undefined,
-  options?: { onLookupFailure?: () => void },
+  options?: { onLookupFailure?: OwnerKeyLookupFailureHandler },
 ): Promise<
   { apiKey: string; credentialProvenance: CredentialProvenance } | undefined
 > {
   if (!ownerEmail) return undefined;
-  let lookupFailed = false;
-  const reportLookupFailure = (): void => {
-    if (!lookupFailed) return;
-    options?.onLookupFailure?.();
-    lookupFailed = false;
-  };
   const secretKey =
     PROVIDER_TO_ENV[provider] ?? `${provider.toUpperCase()}_API_KEY`;
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
@@ -876,9 +874,8 @@ async function getOwnerApiKeyDetailed(
           ? { email: ownerEmail, orgId: policyOrgId }
           : { email: ownerEmail },
       ));
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
   try {
@@ -916,15 +913,11 @@ async function getOwnerApiKeyDetailed(
         }
       }
     }
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
-  if (syntheticTraffic || personalRestricted) {
-    reportLookupFailure();
-    return undefined;
-  }
+  if (syntheticTraffic || personalRestricted) return undefined;
   try {
     const { getSetting } = await import("../settings/store.js");
     const stored = await getSetting(`user-api-key:${provider}:${ownerEmail}`);
@@ -963,14 +956,10 @@ async function getOwnerApiKeyDetailed(
           },
         };
       }
-      reportLookupFailure();
-      return undefined;
     }
-    reportLookupFailure();
     return undefined;
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
 }
@@ -978,7 +967,7 @@ async function getOwnerApiKeyDetailed(
 export async function getOwnerApiKey(
   provider: string,
   ownerEmail: string | null | undefined,
-  options?: { onLookupFailure?: () => void },
+  options?: { onLookupFailure?: OwnerKeyLookupFailureHandler },
 ): Promise<string | undefined> {
   return (await getOwnerApiKeyDetailed(provider, ownerEmail, options))?.apiKey;
 }
@@ -1132,14 +1121,14 @@ export async function getOwnerApiKeyForEngine(
   ownerEmail: string | null | undefined,
   options?: {
     allowDeploymentFallback?: boolean;
-    onLookupFailure?: () => void;
+    onLookupFailure?: OwnerKeyLookupFailureHandler;
   },
 ): Promise<ResolvedOwnerApiKey> {
   const lookupState: { failed: boolean } = { failed: false };
-  const reportLookupFailure = (): void => {
+  const reportLookupFailure: OwnerKeyLookupFailureHandler = (cause) => {
     if (lookupState.failed) return;
     lookupState.failed = true;
-    options?.onLookupFailure?.();
+    options?.onLookupFailure?.(cause);
   };
   try {
     const provider = engineToProvider(engineName);
@@ -1174,8 +1163,8 @@ export async function getOwnerApiKeyForEngine(
       };
     }
     return NO_OWNER_API_KEY;
-  } catch {
-    reportLookupFailure();
+  } catch (error) {
+    reportLookupFailure(error);
     return NO_OWNER_API_KEY;
   }
 }
@@ -1234,16 +1223,33 @@ export async function resolveOwnerEngineApiKey(input: {
     return NO_OWNER_API_KEY;
   }
 
+  const resolveForEngine = async (
+    engine: string,
+  ): Promise<ResolvedOwnerApiKey> => {
+    let failure = { failed: false } as
+      | { failed: false }
+      | { failed: true; cause: unknown };
+    const resolved = await getOwnerApiKeyForEngine(engine, input.ownerEmail, {
+      onLookupFailure: (cause) => {
+        failure = { failed: true, cause };
+      },
+    });
+    if (!resolved.apiKey && failure.failed) {
+      assertCredentialStoreReadable({
+        lookupFailed: true,
+        cause: failure.cause,
+      });
+    }
+    return resolved;
+  };
+
   const engineName = explicitEngineName(input.engineOption);
   let activeEngineSetting:
     | { status: "available"; engine: string }
     | { status: "unavailable"; error: unknown }
     | undefined;
   if (engineName) {
-    const resolved = await getOwnerApiKeyForEngine(
-      engineName,
-      input.ownerEmail,
-    );
+    const resolved = await resolveForEngine(engineName);
     if (resolved.apiKey) return resolved;
   } else {
     try {
@@ -1258,10 +1264,7 @@ export async function resolveOwnerEngineApiKey(input: {
       activeEngineSetting = { status: "unavailable", error };
     }
     if (activeEngineSetting.status === "available") {
-      const activeKey = await getOwnerApiKeyForEngine(
-        activeEngineSetting.engine,
-        input.ownerEmail,
-      );
+      const activeKey = await resolveForEngine(activeEngineSetting.engine);
       if (activeKey.apiKey) return { ...activeKey, apiKeyEnvVar: undefined };
     }
   }
