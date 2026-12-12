@@ -8,7 +8,6 @@
  */
 
 import type { EngineCredentialOwner } from "../agent/engine/credential-owner.js";
-import { isCreditsLimitErrorCode } from "../agent/engine/error-detail.js";
 import { CORE_ACTION_GROUPS } from "../framework-tools.js";
 import { agentTroubleCauseForCode } from "../shared/analytics-events.js";
 import {
@@ -318,7 +317,7 @@ export interface GenAiChatMetric {
 // closed trouble-cause set reach the label; everything else stays `_OTHER`.
 function boundedGenAiErrorType(errorCode: string | undefined): string {
   const normalized = errorCode?.trim().toLowerCase();
-  if (isCreditsLimitErrorCode(normalized)) return "quota_exhausted";
+  if (normalized?.startsWith("credits-limit")) return "quota_exhausted";
   if (normalized && /^http_[45]\d\d$/.test(normalized)) return normalized;
   return agentTroubleCauseForCode(normalized) ?? "_OTHER";
 }

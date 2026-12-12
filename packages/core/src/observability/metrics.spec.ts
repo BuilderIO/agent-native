@@ -265,7 +265,7 @@ describe("GenAI and agent metrics", () => {
       "rate_limit",
       "quota_exhausted",
       "quota_exhausted",
-      "quota_exhausted",
+      "http_402",
       "_OTHER",
       "_OTHER",
       "_OTHER",

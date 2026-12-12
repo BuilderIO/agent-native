@@ -50,6 +50,12 @@ describe("classifyAgentFailure", () => {
     });
   });
 
+  it("does not label a generic HTTP 402 as a Builder quota", () => {
+    expect(
+      classifyAgentFailure({ runId: "run-payment-required", errorCode: "http_402" }),
+    ).toMatchObject({ code: "unknown", label: "Unclassified failure" });
+  });
+
   it("uses the durable job namespace to separate scheduled runs", () => {
     expect(
       classifyAgentFailure({
