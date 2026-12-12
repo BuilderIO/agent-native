@@ -1700,6 +1700,10 @@ export default {
       switchDescription: "Changes not in the app's code yet: {{count}}.",
       stay: "Stay",
       discard: "Discard",
+      checkAppTitle: "Retry this change?",
+      checkAppDescription:
+        "Builder may still be applying this change. Check the app first.",
+      checkAppCancel: "Cancel",
       textFromData: "This text comes from data. Ask the agent to change it.",
       askAgent: "Ask agent",
     },

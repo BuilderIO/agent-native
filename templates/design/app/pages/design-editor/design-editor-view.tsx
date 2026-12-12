@@ -776,7 +776,11 @@ export function useDesignEditorView(editor: {
     ) {
       return (
         <div className="flex shrink-0 items-center">
-          <BuildMenu designId={id} pending={pendingChanges} />
+          <BuildMenu
+            designId={id}
+            pending={pendingChanges}
+            agentBusy={generating}
+          />
         </div>
       );
     }

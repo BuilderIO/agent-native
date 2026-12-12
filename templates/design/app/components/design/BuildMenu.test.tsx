@@ -38,6 +38,7 @@ const change: PendingChange = {
 async function openMenu(
   dismiss: (change: PendingChange) => boolean,
   row: PendingChange = change,
+  agentBusy = false,
 ) {
   (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -49,6 +50,7 @@ async function openMenu(
     root.render(
       <BuildMenu
         designId="d1"
+        agentBusy={agentBusy}
         pending={{
           changes: [row],
           countsByFrame: { [change.frameId]: 1 },
@@ -130,6 +132,31 @@ describe("BuildMenu", () => {
     await clickDismiss();
     expect(dismiss).toHaveBeenCalledWith(change);
     expect(toastError).not.toHaveBeenCalled();
+    await close();
+  });
+
+  it("hides Retry while the agent works and asks to check the app before retrying an unconfirmed change", async () => {
+    const unconfirmed = {
+      status: "unconfirmed",
+      file: "src/Card.tsx",
+      property: "color",
+      frameId: "f1",
+    };
+    mocks.batch = { batchId: "b1", changedFiles: null, changes: [unconfirmed] };
+    const closeBusy = await openMenu(() => true, change, true);
+    expect(document.body.textContent).not.toContain("designEditor.build.retry");
+    await closeBusy();
+
+    const close = await openMenu(() => true);
+    await act(async () => {
+      [...document.querySelectorAll("button")]
+        .find((b) => b.textContent === "designEditor.build.retry")
+        ?.click();
+    });
+    expect(document.body.textContent).toContain(
+      "designEditor.build.checkAppDescription",
+    );
+    expect(mocks.mutate).not.toHaveBeenCalled();
     await close();
   });
 
