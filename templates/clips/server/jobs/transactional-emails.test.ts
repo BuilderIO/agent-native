@@ -1191,7 +1191,8 @@ describe("transactional email worker", () => {
         humanViews: 9,
         agentSessions: 4,
         copy: {
-          heroLine: "Your clips were watched 9 times. 4 agents read them.",
+          heroLine:
+            "Across your clips, people watched 9 times and agents read them in 4 sessions.",
           completionNote: "71% average completion \u00b7 most stopped at 4:12",
           agentBreakdown: "4 from Claude",
         },
