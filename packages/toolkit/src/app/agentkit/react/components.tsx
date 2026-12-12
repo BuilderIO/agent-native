@@ -10123,7 +10123,12 @@ export function AgentKitChat({
     // back the output it streamed.
     const outputs = new Map<
       string,
-      { sequence: number; kind: "message" | "text" | "widget"; start: number }[]
+      {
+        sequence: number;
+        // A message snapshot only opens the reply's output; the rest also end it.
+        kind: "message" | "text" | "widget" | "replacement";
+        start: number;
+      }[]
     >();
     const streamed = new Map<string, string>();
     const createdSequence = new Map<string, number>();
@@ -10132,6 +10137,21 @@ export function AgentKitChat({
         .filter((message) => message.role === "assistant")
         .map((message) => message.id),
     );
+    const visible = (message: AgentMessage) =>
+      messageHasVisibleAssistantOutput(
+        message,
+        messageRenderer,
+        textRenderer,
+        dataRenderer,
+        widgetRenderer,
+        widgetRenderers,
+        messagePartRenderers,
+      );
+    const showsMoreThanText = (message: AgentMessage) =>
+      visible({
+        ...message,
+        parts: message.parts.filter((part) => part.type !== "text"),
+      });
     for (const event of thread.events) {
       if (
         event.type === "message.created" &&
@@ -10141,30 +10161,28 @@ export function AgentKitChat({
         streamed.set(event.message.id, textOf(event.message));
       }
       if (event.type === "message.replaced") {
-        // A withdrawn draft keeps a prefix of what streamed, and text past it
-        // no longer ends the run's work. Any other replacement withdraws all
-        // streamed text and is itself the reply's latest output.
+        // The replacement swaps every part. A withdrawn draft keeps a prefix
+        // of what streamed, and text past it no longer ends the run's work.
+        // Any other replacement, or one showing more than text, is itself the
+        // reply's latest output.
         const id = event.message.id;
         const kept = textOf(event.message);
         const prefix = (streamed.get(id) ?? "").startsWith(kept);
         streamed.set(id, kept);
         const output = (outputs.get(id) ?? []).filter(
           (entry) =>
-            entry.kind !== "text" || (prefix && entry.start < kept.length),
+            entry.kind === "widget" ||
+            (entry.kind === "text" && prefix && entry.start < kept.length),
         );
         if (
-          !prefix &&
-          messageHasVisibleAssistantOutput(
-            event.message,
-            messageRenderer,
-            textRenderer,
-            dataRenderer,
-            widgetRenderer,
-            widgetRenderers,
-            messagePartRenderers,
-          )
+          (!prefix && visible(event.message)) ||
+          showsMoreThanText(event.message)
         ) {
-          output.push({ sequence: event.sequence, kind: "text", start: 0 });
+          output.push({
+            sequence: event.sequence,
+            kind: prefix ? "replacement" : "text",
+            start: 0,
+          });
         }
         outputs.set(id, output);
         continue;
@@ -10201,8 +10219,12 @@ export function AgentKitChat({
       const output = outputs.get(messageId) ?? [];
       output.push({
         sequence: event.sequence,
+        // A reply created with text holds it from the start, so a replacement
+        // that withdraws it takes this output back too.
         kind:
-          event.type === "message.delta"
+          event.type === "message.delta" ||
+          (event.type === "message.created" &&
+            !showsMoreThanText(event.message))
             ? "text"
             : event.type === "widget.created" || event.type === "widget.updated"
               ? "widget"
@@ -10217,13 +10239,8 @@ export function AgentKitChat({
       if (sequence === undefined) continue;
       result.set(
         messageId,
-        Math.max(
+        output.findLast((entry) => entry.kind !== "message")?.sequence ??
           sequence,
-          output.findLast((entry) => entry.kind === "text")?.sequence ??
-            sequence,
-          output.findLast((entry) => entry.kind === "widget")?.sequence ??
-            sequence,
-        ),
       );
     }
     // A hydrated reply can show text that no streamed event carried. Its

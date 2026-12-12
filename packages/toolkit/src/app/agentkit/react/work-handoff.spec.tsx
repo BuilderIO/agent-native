@@ -600,9 +600,11 @@ describe("a draft a final-answer check withdraws", () => {
     vi.unstubAllGlobals();
   });
 
+  const DataCard = () => <div data-card="">card</div>;
+
   async function renderThread(
     events: AgentEvent[],
-    slots?: { text: typeof MarkdownText },
+    slots?: { text: typeof MarkdownText; data?: typeof DataCard },
   ) {
     container = document.createElement("div");
     document.body.appendChild(container);
@@ -722,11 +724,72 @@ describe("a draft a final-answer check withdraws", () => {
     const rows = [
       ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
     ];
-    // The rewrite is the reply's latest output, so no step row follows it
-    // the way one follows text that is still the latest.
+    // The rewrite is the reply's latest output, and the steps came before it,
+    // so no live row shows, as while any answer after a step streams. Before
+    // this check, a live row followed the withdrawn draft instead.
+    expect(message.textContent).toContain("Revenue rose 4% this week.");
+    expect(rows.filter((row) => !row.hidden)).toEqual([]);
+    expect(container.textContent).not.toContain("Draft");
+  });
+
+  it("takes back text the reply was created with when the draft is withdrawn", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        step(4, "orders", "running"),
+        step(5, "orders", "completed"),
+        event(6, {
+          type: "message.created",
+          message: {
+            id: "reply",
+            role: "assistant",
+            status: "streaming",
+            parts: [{ type: "text", text: "Draft answer." }],
+          },
+        }),
+        withdraw(7, [{ type: "text", text: "" }]),
+      ],
+      { text: MarkdownText },
+    );
+
+    const row = liveRow();
+    expect(row.dataset.running).toBe("true");
+    expect(row.textContent).toContain("orders");
+    expect(container.textContent).not.toContain("Draft");
+  });
+
+  it("orders the steps before a kept prefix that adds a card", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        reply(2),
+        event(3, {
+          type: "message.delta",
+          messageId: "reply",
+          text: "Checking the metrics.",
+        }),
+        step(4, "revenue", "running"),
+        step(5, "revenue", "completed"),
+        step(6, "orders", "running"),
+        step(7, "orders", "completed"),
+        withdraw(8, [
+          { type: "text", text: "Checking the metrics." },
+          { type: "data", mediaType: "application/json", data: { rows: 2 } },
+        ]),
+      ],
+      { text: MarkdownText, data: DataCard },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.querySelector("[data-card]")).not.toBeNull();
+    const rows = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ];
     expect(rows.filter((row) => !row.hidden && follows(row, message))).toEqual(
       [],
     );
-    expect(container.textContent).not.toContain("Draft");
   });
 });
