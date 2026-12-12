@@ -92,6 +92,35 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
     assert.equal(predicate?.(new URL(href)), true);
   }
 
+  await waitForQaUrl(
+    page,
+    "mail-2",
+    "/calendar-2/settings/mail-settings-writing",
+  );
+  assert.equal(predicate?.(new URL(settings[0]!.href)), false);
+
+  await waitForQaUrl(
+    page,
+    "mail-2",
+    String.raw`^/mail-2/settings/mail-settings-snippets\?tab=snippets$`,
+  );
+  assert.equal(
+    predicate?.(
+      new URL(
+        "https://labs.agent-native.com/mail-2/settings/mail-settings-snippets?tab=snippets",
+      ),
+    ),
+    true,
+  );
+  assert.equal(
+    predicate?.(
+      new URL(
+        "https://labs.agent-native.com/mail-2/settings/mail-settings-snippets?tab=writing",
+      ),
+    ),
+    false,
+  );
+
   const writing = new URL(settings[0]!.href);
   await waitForQaUrl(
     page,
@@ -123,15 +152,16 @@ await test("matches app-root expectations only at the app root", async () => {
   );
   const home = new URL("https://labs.agent-native.com/mail-2/home");
 
-  for (const [expectation, queryMatches] of [
-    ["/mail-2", true],
-    ["/mail-2/", true],
-    ["^/mail-2", true],
-    ["^/mail-2/", true],
-    ["^/mail-2$", false],
+  for (const [expectation, rootMatches, queryMatches] of [
+    ["/mail-2", true, true],
+    ["/mail-2/", true, true],
+    ["^/mail-2", true, true],
+    ["^/mail-2/", true, true],
+    ["^/mail-2$", true, false],
+    [String.raw`/mail-2\?sample=1`, false, true],
   ] as const) {
     await waitForQaUrl(page, "mail-2", expectation);
-    assert.equal(predicate?.(root), true);
+    assert.equal(predicate?.(root), rootMatches);
     assert.equal(predicate?.(rootWithQuery), queryMatches);
     assert.equal(predicate?.(home), false);
   }

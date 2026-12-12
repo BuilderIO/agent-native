@@ -31,20 +31,17 @@ export function waitForQaUrl(
     `${appPath}$`,
     `${appPath}/$`,
   ].includes(route);
-  const relativeRoute = appRoot
-    ? "/"
-    : route.startsWith(`${appPath}/`)
-      ? route.slice(appPath.length)
-      : route.startsWith(`${appPath}?`)
-        ? `/${route.slice(appPath.length)}`
-        : null;
+  const appRootQuery =
+    route.startsWith(`${appPath}\\?`) || route.startsWith(`${appPath}/\\?`);
   const normalizedExpectation = appRoot
     ? route.endsWith("$")
       ? "^/$"
       : "^/(?:\\?.*)?$"
-    : relativeRoute
-      ? `${anchored ? "^" : ""}${relativeRoute}`
-      : expectation;
+    : appRootQuery
+      ? `^/${route.slice(appPath.length)}`
+      : route.startsWith(`${appPath}/`)
+        ? `${anchored ? "^" : ""}${route.slice(appPath.length)}`
+        : expectation;
   const pattern = new RegExp(normalizedExpectation);
   return page.waitForURL((url) => matchesQaUrlExpectation(url, app, pattern), {
     timeout: 20_000,
