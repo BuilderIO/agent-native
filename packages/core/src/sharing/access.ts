@@ -804,11 +804,7 @@ export async function resolveAccessMany(
       memberships: new Map(),
       groupMemberships: new Map(),
       managers: new Map(),
-      shares: await loadSharesForAccess(
-        reg,
-        resources.map((resource) => resource.id),
-        ctx,
-      ),
+      shares: await loadSharesForAccess(reg, resources, ctx),
     };
     const access = new Map<string, ResolvedAccess | ResolvedAccessProjected>();
     for (
@@ -841,12 +837,17 @@ export async function resolveAccessMany(
  */
 async function loadSharesForAccess(
   reg: ShareableResourceRegistration,
-  resourceIds: string[],
+  resources: AccessRow[],
   ctx: AccessContext,
 ): Promise<Map<string, SharePrincipalRow[]>> {
   const byResource = new Map<string, SharePrincipalRow[]>();
   const normalizedUserEmail = normalizeEmailForAccess(ctx.userEmail);
-  const principalClauses = principalShareClauses(reg, ctx);
+  const resourceIds = resources.map((resource) => resource.id);
+  const principalClauses = principalShareClauses(
+    reg,
+    ctx,
+    resources.map((resource) => resource.orgId),
+  );
   if (reg.supportsGroupShares && normalizedUserEmail) {
     principalClauses.push(eq(reg.sharesTable.principalType, "group"));
   }
@@ -1122,6 +1123,7 @@ export async function resolveAccessStatus(
 function principalShareClauses(
   reg: ShareableResourceRegistration,
   ctx: AccessContext,
+  resourceOrgIds: Array<string | null | undefined> = [],
 ): ReturnType<typeof and>[] {
   const normalizedUserEmail = normalizeEmailForAccess(ctx.userEmail);
   const clauses: ReturnType<typeof and>[] = [];
@@ -1138,6 +1140,19 @@ function principalShareClauses(
       and(
         eq(reg.sharesTable.principalType, "org"),
         eq(reg.sharesTable.principalId, ctx.orgId),
+      ),
+    );
+  }
+  const otherOrgIds = [
+    ...new Set(
+      resourceOrgIds.filter((id): id is string => !!id && id !== ctx.orgId),
+    ),
+  ];
+  if (normalizedUserEmail && otherOrgIds.length > 0) {
+    clauses.push(
+      and(
+        eq(reg.sharesTable.principalType, "org"),
+        inArray(reg.sharesTable.principalId, otherOrgIds),
       ),
     );
   }
@@ -1158,7 +1173,7 @@ async function highestShareRole(
   if (!explicitSharesAllowedForResource(reg, resource, ctx)) return null;
   const db = reg.getDb();
 
-  const principalClauses = principalShareClauses(reg, ctx);
+  const principalClauses = principalShareClauses(reg, ctx, [resource.orgId]);
   if (principalClauses.length === 0) return null;
   const prefetched = batch?.shares.get(resourceId) ?? [];
   const rows = batch
@@ -1167,6 +1182,7 @@ async function highestShareRole(
         .select({
           role: reg.sharesTable.role,
           principalType: reg.sharesTable.principalType,
+          principalId: reg.sharesTable.principalId,
         })
         .from(reg.sharesTable)
         .where(
@@ -1178,22 +1194,25 @@ async function highestShareRole(
         .limit(10);
 
   let best: ShareRole | null = null;
-  const grantRows = rows as Array<{ role: ShareRole; principalType: string }>;
+  const grantRows = rows as Array<{
+    role: ShareRole;
+    principalType: string;
+    principalId: string;
+  }>;
   for (const row of grantRows) {
     if (row.principalType === "user") best = higherShareRole(row.role, best);
   }
   // Direct admin grants are already maximal and do not depend on organization health.
   if (best === "admin") return best;
-  if (
-    orgId &&
-    grantRows.some((row) => row.principalType === "org") &&
-    (await isOrgMember(orgId))
-  ) {
-    for (const row of grantRows) {
-      if (row.principalType === "org") best = higherShareRole(row.role, best);
+  for (const row of grantRows) {
+    if (row.principalType !== "org") continue;
+    if (row.principalId !== orgId && row.principalId !== resource.orgId) {
+      continue;
+    }
+    if (await isOrgMember(row.principalId)) {
+      best = higherShareRole(row.role, best);
     }
   }
-
   if (reg.supportsGroupShares && normalizedUserEmail && resource.orgId) {
     const groupRows = batch
       ? prefetched.filter((row) => row.principalType === "group")
