@@ -71,6 +71,20 @@ test("allows a visible row for a connected mailbox", async () => {
   );
 });
 
+test("detects row selectors with attribute values", async () => {
+  const { assertMailConnected } = await loadPrecondition();
+  const page = mailPage("disconnected");
+  await assert.rejects(
+    assertMailConnected(
+      page as never,
+      "mail-2",
+      { expectVisible: '[data-mail-row-index="0"]' },
+      20_000,
+    ),
+    /QA precondition: Mail-2 shows "Gmail is not connected"/,
+  );
+});
+
 test("keeps unreadable mailbox state distinct from disconnected", async () => {
   const { assertMailConnected, MailPreconditionStateUnreadableError } =
     await loadPrecondition();
