@@ -57,7 +57,7 @@ let createContentDatabase: typeof import("./create-content-database.js").default
 let moveDocument: typeof import("./move-document.js").default;
 let duplicatePage: typeof import("./duplicate-page.js").default;
 let listComments: typeof import("./list-comments.js").default;
-let copyDocumentComments: typeof import("../server/lib/document-comment-mirror.js").copyDocumentComments;
+let copyDocumentComments: typeof import("../server/lib/document-comment-mirror.test-fixture.js").copyDocumentComments;
 let organizationContentSpaceId: typeof import("./_content-spaces.js").organizationContentSpaceId;
 let personalContentSpaceId: typeof import("./_content-spaces.js").personalContentSpaceId;
 let liveCopy: typeof import("../server/test-support/live-copy-page.js");
@@ -79,7 +79,7 @@ beforeAll(async () => {
   duplicatePage = (await import("./duplicate-page.js")).default;
   listComments = (await import("./list-comments.js")).default;
   ({ copyDocumentComments } =
-    await import("../server/lib/document-comment-mirror.js"));
+    await import("../server/lib/document-comment-mirror.test-fixture.js"));
   ({ organizationContentSpaceId, personalContentSpaceId } =
     await import("./_content-spaces.js"));
   liveCopy = await import("../server/test-support/live-copy-page.js");

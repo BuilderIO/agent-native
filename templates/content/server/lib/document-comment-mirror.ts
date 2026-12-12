@@ -1,15 +1,12 @@
 import { type DbExec, withDbExec } from "@agent-native/core/db";
 import {
-  compareMirroredReviewComments,
   deleteMirroredReviewComments,
   ensureReviewTables,
-  mirrorReviewComments,
   moveMirroredReviewAnchors,
   type ReviewCommentCopy,
-  type ReviewMirrorDifference,
   type ReviewMirrorResource,
 } from "@agent-native/core/review";
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 
 import { readStoredCommentImages } from "../../shared/comment-images.js";
 import {
@@ -175,13 +172,6 @@ export async function documentReviewResource(
     : null;
 }
 
-function pageComments(documentId: string, ids: readonly string[]) {
-  return and(
-    eq(schema.documentComments.documentId, documentId),
-    inArray(schema.documentComments.id, [...ids]),
-  );
-}
-
 export async function documentCommentCopies(
   db: CommentReader,
   rows: readonly DocumentCommentRow[],
@@ -232,65 +222,4 @@ export async function deleteMirroredDocumentComments(
     ids,
     deletedBy,
   );
-}
-
-export interface CopiedDocumentComments {
-  comments: number;
-  differences: ReviewMirrorDifference[];
-}
-
-async function staleCopies(
-  tx: CommentReader & Pick<ReturnType<typeof getDb>, "execute">,
-  documentId: string,
-  extraIds: readonly string[],
-): Promise<string[]> {
-  if (!extraIds.length) return [];
-  await tx.execute(
-    sql`SELECT id FROM agent_review_comments WHERE id IN (${sql.join(
-      extraIds.map((id) => sql`${id}`),
-      sql`, `,
-    )}) ORDER BY id FOR UPDATE`,
-  );
-  const written = await tx
-    .select({ id: schema.documentComments.id })
-    .from(schema.documentComments)
-    .where(pageComments(documentId, extraIds));
-  const kept = new Set(written.map(({ id }) => id));
-  return extraIds.filter((id) => !kept.has(id));
-}
-
-export async function copyDocumentComments(
-  documentId: string,
-): Promise<CopiedDocumentComments> {
-  await prepareDocumentCommentMirror();
-  return getDb().transaction(async (tx) => {
-    const rows = await tx
-      .select()
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.documentId, documentId))
-      .orderBy(asc(schema.documentComments.id))
-      .for("update", { noWait: true });
-    const resource = await documentReviewResource(tx, documentId);
-    if (!resource) {
-      await deleteMirroredDocumentComments(documentId, "all");
-      return { comments: 0, differences: [] };
-    }
-    const copies = await documentCommentCopies(tx, rows);
-    await mirrorReviewComments(resource, copies);
-    const { differences } = await compareMirroredReviewComments(
-      resource,
-      copies,
-    );
-    const extraIds = differences
-      .filter(({ problem }) => problem === "extra")
-      .map(({ id }) => id);
-    await deleteMirroredDocumentComments(
-      documentId,
-      await staleCopies(tx, documentId, extraIds),
-    );
-    return {
-      comments: rows.length,
-      differences: differences.filter(({ problem }) => problem !== "extra"),
-    };
-  });
 }

@@ -259,15 +259,15 @@ async function commentInTab(documentId: string, text: string, quote: string) {
 }
 
 async function comment(id: string) {
-  const [row] = await getDb()
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, id));
+  const { storedComment } =
+    await import("../lib/document-comment-mirror.test-fixture.js");
+  const row = await storedComment(id);
+  if (!row) throw new Error(`Comment ${id} isn't stored`);
   return {
-    quotedText: row!.quotedText ?? "",
-    prefix: row!.anchorPrefix,
-    suffix: row!.anchorSuffix,
-    startOffset: row!.anchorStartOffset,
+    quotedText: row.quotedText ?? "",
+    prefix: row.anchorPrefix,
+    suffix: row.anchorSuffix,
+    startOffset: row.anchorStartOffset,
   };
 }
 

@@ -1,20 +1,10 @@
-import { createHash } from "node:crypto";
-
 import { fail } from "@agent-native/core/action";
 import { type DbExec, withDbExec } from "@agent-native/core/db";
 import {
   mirrorReviewComments,
   ReviewCommentResourceConflictError,
 } from "@agent-native/core/review";
-import {
-  and,
-  asc,
-  eq,
-  getTableColumns,
-  inArray,
-  notExists,
-  sql,
-} from "drizzle-orm";
+import { and, asc, eq, inArray, ne, notExists, sql } from "drizzle-orm";
 
 import { serializeStoredCommentImages } from "../../shared/comment-images.js";
 import { serializeStoredCommentMentions } from "../../shared/comment-mentions.js";
@@ -125,7 +115,10 @@ function uncopiedComments(db: DocumentCommentReader, documentId: string) {
         ),
       ),
     )
-    .orderBy(asc(schema.documentComments.id));
+    .orderBy(
+      asc(schema.documentComments.createdAt),
+      asc(schema.documentComments.id),
+    );
 }
 
 export async function prepareDocumentComments(
@@ -164,8 +157,25 @@ async function lockCopies(
           : eq(schema.documentComments.threadId, threadId),
       ),
     )
-    .orderBy(asc(schema.documentComments.id))
+    .orderBy(
+      asc(schema.documentComments.createdAt),
+      asc(schema.documentComments.id),
+    )
     .for("update", LOCK_CONFIG[lock]);
+}
+
+function selectedComments({
+  documentId,
+  ids,
+  threadId,
+  pageOwner,
+}: DocumentCommentSelection) {
+  return and(
+    liveDocumentComments(pageOwner),
+    eq(reviewComments.resourceId, documentId),
+    ids && inArray(reviewComments.id, [...ids]),
+    threadId === undefined ? undefined : eq(reviewComments.threadId, threadId),
+  );
 }
 
 export async function readDocumentCommentRows(
@@ -173,22 +183,21 @@ export async function readDocumentCommentRows(
   selection: DocumentCommentSelection,
   lock?: DocumentCommentLock,
 ): Promise<DocumentCommentRow[]> {
-  if (lock) await lockCopies(db, selection, lock);
-  const { documentId, ids, threadId, pageOwner } = selection;
+  if (lock) {
+    await lockCopies(db, selection, lock);
+    // guard:allow-unscoped — rows are only locked, and only their ids are read.
+    await db
+      .select({ id: reviewComments.id })
+      .from(reviewComments)
+      .where(selectedComments(selection))
+      .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id))
+      .for("update", LOCK_CONFIG[lock]);
+  }
   // guard:allow-unscoped — the caller checks access to the Page, which its comments follow, before it shows or changes one.
   const query = db
     .select()
     .from(reviewComments)
-    .where(
-      and(
-        liveDocumentComments(pageOwner),
-        eq(reviewComments.resourceId, documentId),
-        ids && inArray(reviewComments.id, [...ids]),
-        threadId === undefined
-          ? undefined
-          : eq(reviewComments.threadId, threadId),
-      ),
-    )
+    .where(selectedComments(selection))
     .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id));
   const rows = await (lock ? query.for("update", LOCK_CONFIG[lock]) : query);
   return rows.map(commentRow);
@@ -207,47 +216,6 @@ export async function findDocumentComment(
       .limit(1),
   );
   return row && commentRow(row);
-}
-
-function copiedValues() {
-  const { id, ownerEmail, documentId, createdAt, ...copied } = getTableColumns(
-    schema.documentComments,
-  );
-  return Object.fromEntries(
-    Object.entries(copied).map(([field, column]) => [
-      field,
-      sql`excluded.${sql.identifier(column.name)}`,
-    ]),
-  );
-}
-
-const COPIED_PER_INSERT = 500;
-
-async function copyBack(
-  tx: DocumentCommentWriter,
-  documentId: string,
-  ownerEmail: string,
-  comments: readonly DocumentCommentRow[],
-): Promise<void> {
-  for (let start = 0; start < comments.length; start += COPIED_PER_INSERT) {
-    const rows = comments
-      .slice(start, start + COPIED_PER_INSERT)
-      .map((comment) => ({ ...comment, ownerEmail }));
-    const saved = await tx
-      .insert(schema.documentComments)
-      .values(rows)
-      .onConflictDoUpdate({
-        target: schema.documentComments.id,
-        set: copiedValues(),
-        setWhere: eq(schema.documentComments.documentId, documentId),
-      })
-      .returning({ id: schema.documentComments.id });
-    if (saved.length < rows.length)
-      fail("Another Page already has a comment with this ID", {
-        statusCode: 409,
-        errorCode: "comment_submission_conflict",
-      });
-  }
 }
 
 function commentReactions(
@@ -274,6 +242,24 @@ async function isDeletedComment(
   return rows.some(({ deletedAt }) => deletedAt !== null);
 }
 
+async function heldByAnotherPage(
+  tx: DocumentCommentReader,
+  { id, documentId }: NewDocumentComment,
+): Promise<boolean> {
+  // guard:allow-unscoped — reads only whether another Page's comment holds this ID.
+  const rows = await tx
+    .select({ id: schema.documentComments.id })
+    .from(schema.documentComments)
+    .where(
+      and(
+        eq(schema.documentComments.id, id),
+        ne(schema.documentComments.documentId, documentId),
+      ),
+    )
+    .limit(1);
+  return rows.length > 0;
+}
+
 export async function addDocumentComment(
   tx: DocumentCommentWriter,
   comment: NewDocumentComment,
@@ -285,6 +271,7 @@ export async function addDocumentComment(
       errorCode: "not_found",
     });
   const row = newCommentRow(comment);
+  if (await heldByAnotherPage(tx, row)) return false;
   const copies = [documentCommentCopy(row, [])];
   try {
     const { written } = await mirrorReviewComments(resource, copies, {
@@ -298,7 +285,6 @@ export async function addDocumentComment(
     if (error instanceof ReviewCommentResourceConflictError) return false;
     throw error;
   }
-  await copyBack(tx, row.documentId, resource.ownerEmail, [row]);
   return true;
 }
 
@@ -314,7 +300,6 @@ export async function saveDocumentComments(
     tx,
     comments.map(({ id }) => id),
   );
-  await copyBack(tx, documentId, resource.ownerEmail, comments);
   await mirrorReviewComments(
     resource,
     comments.map((comment) => documentCommentCopy(comment, reactions)),
@@ -347,13 +332,6 @@ export async function deleteDocumentComments(
   await deleteMirroredDocumentComments(documentId, ids, deletedBy);
 }
 
-function reactionId(commentId: string, actorEmail: string, reaction: string) {
-  return createHash("sha256")
-    .update(`${commentId}\0${actorEmail}\0${reaction}`)
-    .digest("hex")
-    .slice(0, 32);
-}
-
 export async function setDocumentCommentReaction(
   tx: DocumentCommentWriter,
   comment: DocumentCommentRow,
@@ -371,30 +349,6 @@ export async function setDocumentCommentReaction(
     (made) => made.actorEmail === actorEmail && made.reaction === reaction,
   );
   const createdAt = theirs?.createdAt ?? new Date().toISOString();
-  if (active) {
-    await tx
-      .insert(schema.documentCommentReactions)
-      .values({
-        id: reactionId(commentId, actorEmail, reaction),
-        ownerEmail: resource.ownerEmail,
-        documentId: comment.documentId,
-        commentId,
-        actorEmail,
-        reaction,
-        createdAt,
-      })
-      .onConflictDoNothing();
-  } else {
-    await tx
-      .delete(schema.documentCommentReactions)
-      .where(
-        and(
-          eq(schema.documentCommentReactions.commentId, commentId),
-          eq(schema.documentCommentReactions.actorEmail, actorEmail),
-          eq(schema.documentCommentReactions.reaction, reaction),
-        ),
-      );
-  }
   await mirrorReviewComments(resource, [
     documentCommentCopy(comment, [
       ...reactions.filter((made) => made !== theirs),

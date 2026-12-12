@@ -70,7 +70,7 @@ it("persists distinct sources through reads, edits, and resolution without chang
         content: "Historical comment",
       });
       const { copyDocumentComments } =
-        await import("../server/lib/document-comment-mirror.js");
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
       await copyDocumentComments("attribution-doc");
       await updateComment.run(
         {
