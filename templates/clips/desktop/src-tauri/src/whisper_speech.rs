@@ -581,6 +581,39 @@ mod macos {
         emit_partials: bool,
         echo_guard: Option<Arc<EchoGuard>>,
         failure: OnceLock<String>,
+        /// Set by the worker once its model is ready.
+        model_ready: OnceLock<ModelReady>,
+        /// Set by a stop that throws the recording away.
+        discarded: AtomicBool,
+    }
+
+    /// When a stream's worker got its model, and whether its first pass on
+    /// it runs cold because nothing has finished a pass on that copy yet.
+    #[derive(Clone, Copy, Debug)]
+    struct ModelReady {
+        at: Instant,
+        cold: bool,
+    }
+
+    /// How long a stop waits for a worker's last pass once its model is warm.
+    const LAST_PASS_WAIT: Duration = Duration::from_secs(4);
+    /// How long after its model is ready a worker that started cold may take:
+    /// the first pass on a newly loaded model is much slower than the rest.
+    const COLD_LAST_PASS_WAIT: Duration = Duration::from_secs(10);
+    /// How long a stop waits for a dictation's model to finish loading, when
+    /// the dictation began before it was ready.
+    const MODEL_LOAD_WAIT: Duration = Duration::from_secs(20);
+
+    /// Until when a stop at `stopped_at` waits for a worker to finish its
+    /// last pass over the whole recording.
+    fn last_pass_deadline(stopped_at: Instant, model: Option<ModelReady>) -> Instant {
+        match model {
+            None => stopped_at + MODEL_LOAD_WAIT,
+            Some(ModelReady { cold: false, .. }) => stopped_at + LAST_PASS_WAIT,
+            Some(ModelReady { at, cold: true }) => {
+                (stopped_at + LAST_PASS_WAIT).max(at + COLD_LAST_PASS_WAIT)
+            }
+        }
     }
 
     /// What a stream's worker transcribes with: a Parakeet dictation's live
@@ -633,6 +666,8 @@ mod macos {
                 emit_partials,
                 echo_guard,
                 failure: OnceLock::new(),
+                model_ready: OnceLock::new(),
+                discarded: AtomicBool::new(false),
             });
             let worker_stream = stream.clone();
             std::thread::spawn(move || {
@@ -642,7 +677,9 @@ mod macos {
                     // A start that failed drops the sender without a lease.
                     StreamWork::Pending(lease) => {
                         if let Ok(lease) = lease.recv() {
-                            worker(worker_stream, lease);
+                            if !worker_stream.discarded.load(Ordering::SeqCst) {
+                                worker(worker_stream, lease);
+                            }
                         }
                     }
                 }
@@ -892,6 +929,19 @@ mod macos {
         Ok(segments)
     }
 
+    /// [`infer`] for a worker, noting on its model that a pass has finished.
+    fn worker_infer(
+        session: &mut transcribe_cpp::Session,
+        lease: &RunLease<'static>,
+        engine: LocalEngine,
+        samples: &[f32],
+        language: Option<&str>,
+    ) -> Result<Vec<(i64, i64, String)>, String> {
+        let result = infer(session, engine, samples, language);
+        lease.note_pass();
+        result
+    }
+
     fn live_worker(stream: &WhisperStream, live: &LiveDictation) {
         live.run(&stream.audio_tap(), |text| {
             let _ = stream.app.emit(
@@ -995,6 +1045,10 @@ mod macos {
                 return;
             }
         };
+        let _ = stream.model_ready.set(ModelReady {
+            at: Instant::now(),
+            cold: !lease.has_passed(),
+        });
         let lang = stream.language.as_deref();
         let mut last_raw_len = 0usize;
         let mut last_infer = Instant::now() - Duration::from_secs(10);
@@ -1079,7 +1133,13 @@ mod macos {
                         stream.emit_inference(
                             FINAL_TRANSCRIPT,
                             heard,
-                            infer(&mut session, stream.engine, resample_state.samples(), lang),
+                            worker_infer(
+                                &mut session,
+                                &lease,
+                                stream.engine,
+                                resample_state.samples(),
+                                lang,
+                            ),
                         );
                     }
                 }
@@ -1124,7 +1184,13 @@ mod macos {
                     stream.emit_inference(
                         PARTIAL_TRANSCRIPT,
                         heard,
-                        infer(&mut session, stream.engine, resample_state.samples(), lang),
+                        worker_infer(
+                            &mut session,
+                            &lease,
+                            stream.engine,
+                            resample_state.samples(),
+                            lang,
+                        ),
                     );
                     true
                 };
@@ -1170,7 +1236,7 @@ mod macos {
             stream.emit_inference(
                 FINAL_TRANSCRIPT,
                 heard,
-                infer(&mut session, stream.engine, &samples, lang),
+                worker_infer(&mut session, &lease, stream.engine, &samples, lang),
             );
         }
         eprintln!("[whisper-{}] worker stopped", stream.source);
@@ -1381,13 +1447,13 @@ mod macos {
         start()
     }
 
-    /// A Whisper dictation's mic, opened before its model is ready so the
-    /// first words are buffered while it loads. Dropped before the stream
-    /// joins a session, it closes the mic and ends the stream.
+    /// A Whisper dictation's mic, opened before its model is ready so every
+    /// word is buffered while it loads. Dropped before the stream joins a
+    /// session, it closes the mic and ends the stream.
     struct EarlyCapture {
         mic: Arc<WhisperStream>,
         cap: Option<MicCapture>,
-        lease: mpsc::Sender<RunLease<'static>>,
+        lease: Option<mpsc::Sender<RunLease<'static>>>,
     }
 
     impl EarlyCapture {
@@ -1427,7 +1493,7 @@ mod macos {
                 Ok(cap) => Ok(Self {
                     mic,
                     cap: Some(cap),
-                    lease,
+                    lease: Some(lease),
                 }),
                 Err(e) => {
                     mic.stop();
@@ -1436,17 +1502,74 @@ mod macos {
             }
         }
 
-        /// Hands the loaded model to the stream's worker, which transcribes
-        /// from the first buffered sample.
-        fn begin(&self, lease: RunLease<'static>) -> Result<(), String> {
-            self.lease
-                .send(lease)
-                .map_err(|_| "the transcription worker ended before its model was ready".to_owned())
+        /// The stream, its mic, and where to send the stream's worker the
+        /// model once it is ready; the worker then transcribes from the first
+        /// buffered sample. Dropping the sender instead ends the worker.
+        fn into_parts(
+            mut self,
+        ) -> (
+            Arc<WhisperStream>,
+            Option<MicCapture>,
+            Option<mpsc::Sender<RunLease<'static>>>,
+        ) {
+            (self.mic.clone(), self.cap.take(), self.lease.take())
         }
+    }
 
-        fn into_capture(mut self) -> Option<MicCapture> {
-            self.cap.take()
+    /// Registers a Whisper dictation whose mic is already open, then loads
+    /// its model off the start call. The stream buffers what it hears until
+    /// the model is ready, and its worker then transcribes from the first
+    /// sample, so a release while the model loads still gets every word.
+    fn start_early_dictation(
+        app: &AppHandle,
+        early: EarlyCapture,
+        owner: SessionOwner,
+        run_id: Option<u64>,
+        capture_lease: SpeechCaptureLease,
+    ) -> Result<(), String> {
+        let run_authority = latest_run_id_slot()
+            .lock()
+            .map_err(|error| error.to_string())?;
+        if run_id.is_some_and(|id| !run_is_current(&run_authority, owner, id)) {
+            return Err(START_SUPERSEDED.into());
         }
+        let mut slot = session_slot().lock().map_err(|error| error.to_string())?;
+        if let Some(error) = slot
+            .as_ref()
+            .and_then(|current| session_start_error(current.owner, owner))
+        {
+            return Err(error.into());
+        }
+        let (mic, mic_cap, lease) = early.into_parts();
+        *slot = Some(Session {
+            app: app.clone(),
+            mic_cap,
+            sys_cap: None,
+            _shared_audio: None,
+            temporary_audio: None,
+            mic: mic.clone(),
+            sys: None,
+            owner,
+            run_id,
+            _capture_lease: capture_lease,
+        });
+        drop(slot);
+        drop(run_authority);
+        eprintln!("[whisper] transcription started on Whisper (mic); its model loads meanwhile");
+        let app = app.clone();
+        std::thread::spawn(move || match whisper_lease(&app) {
+            // A worker that has ended drops the lease with the message.
+            Ok(model) => {
+                if let Some(lease) = lease {
+                    let _ = lease.send(model);
+                }
+            }
+            Err(error) => {
+                eprintln!("[whisper] the dictation's model did not load: {error}");
+                mic.report_failure(&error);
+            }
+        });
+        Ok(())
     }
 
     impl Drop for EarlyCapture {
@@ -1505,20 +1628,18 @@ mod macos {
             let _ = app.emit("pill:error", serde_json::json!({ "error": e }));
             e
         };
-        // The model file is on disk by now, so this waits only on loading it.
-        let captures_early =
-            engine == LocalEngine::Whisper && owner == SessionOwner::Dictation && !capture_system;
-        let early = if captures_early {
-            Some(EarlyCapture::start(
+        // The model file is on disk by now, so a Whisper dictation records
+        // from here and its model finishes loading while it does.
+        if engine == LocalEngine::Whisper && owner == SessionOwner::Dictation && !capture_system {
+            let early = EarlyCapture::start(
                 &app,
                 mic_device_id.as_deref(),
                 mic_device_label.as_deref(),
                 emit_partials,
                 run_id,
-            )?)
-        } else {
-            None
-        };
+            )?;
+            return start_early_dictation(&app, early, owner, run_id, capture_lease);
+        }
         // A Parakeet dictation only ever starts on a warmed-up model nothing
         // else holds, taken without waiting; otherwise it is turned away
         // before any audio is captured and dictates with Apple Speech. A
@@ -1568,13 +1689,7 @@ mod macos {
 
         let session_start = Instant::now();
         let echo_guard = capture_system.then(|| Arc::new(EchoGuard::new()));
-        let mic_stream = if let Some(early) = &early {
-            let StreamWork::Runs(lease) = mic_work else {
-                return Err("an early mic capture only transcribes on a Whisper model".into());
-            };
-            early.begin(lease)?;
-            early.mic.clone()
-        } else {
+        let mic_stream = {
             let speech_check = (owner == SessionOwner::Dictation).then(|| {
                 Arc::new(SpeechCheck::for_dictation(
                     &app,
@@ -1712,9 +1827,6 @@ mod macos {
         }
 
         let capture_result = start_native_capture_without_authority_lock(capture_authority, || {
-            if let Some(early) = early {
-                return Ok((early.into_capture(), None));
-            }
             let combined_cap = if shared_audio.is_none()
                 && should_use_combined_sck_capture(owner, supports_sck_microphone_capture())
             {
@@ -2070,6 +2182,9 @@ mod macos {
             // causes, so a partial it is still running counts too.
             session.mic.last_pass.note_silent_verdict(possible_speech);
         }
+        if discard {
+            session.mic.discarded.store(true, Ordering::SeqCst);
+        }
         session.mic.stop();
         if let Some(sys) = &session.sys {
             sys.stop();
@@ -2123,8 +2238,17 @@ mod macos {
                     .as_ref()
                     .map_or(true, |s| s.done.load(Ordering::SeqCst))
         };
-        let deadline = Instant::now() + Duration::from_secs(4);
-        while !workers_done() && Instant::now() < deadline {
+        // A dictation that began before its model was ready gets its whole
+        // recording transcribed once the model is: the wait covers the load
+        // and a cold first pass. A discarded one has no words to wait for.
+        let stopped_at = Instant::now();
+        let deadline = || match (discard, session.mic.model_ready.get().copied()) {
+            // Its worker skips a discarded recording whose model isn't ready.
+            (true, None) => stopped_at,
+            (true, Some(_)) => stopped_at + LAST_PASS_WAIT,
+            (false, model) => last_pass_deadline(stopped_at, model),
+        };
+        while !workers_done() && Instant::now() < deadline() {
             std::thread::sleep(Duration::from_millis(50));
         }
         let workers_done = workers_done();
@@ -2177,11 +2301,12 @@ mod macos {
 
         use super::{
             begin_run_authority, begin_run_result, buffer_start_after_drain, cancel_run_authority,
-            clean_transcript, last_pass_due, partial_inference_due, partial_inference_timestamp,
-            resample_to_16k, run_is_current, session_start_error, should_use_combined_sck_capture,
-            start_native_capture_without_authority_lock, stop_reaches, timeline_start_for_offset,
-            utterance_finalize_due, IncrementalResample, LastPass, LocalEngine, RunAuthority,
-            SessionOwner, START_SUPERSEDED,
+            clean_transcript, last_pass_deadline, last_pass_due, partial_inference_due,
+            partial_inference_timestamp, resample_to_16k, run_is_current, session_start_error,
+            should_use_combined_sck_capture, start_native_capture_without_authority_lock,
+            stop_reaches, timeline_start_for_offset, utterance_finalize_due, IncrementalResample,
+            LastPass, LocalEngine, ModelReady, RunAuthority, SessionOwner, COLD_LAST_PASS_WAIT,
+            LAST_PASS_WAIT, MODEL_LOAD_WAIT, START_SUPERSEDED,
         };
 
         fn segment(text: &str) -> Vec<(i64, i64, String)> {
@@ -2409,6 +2534,59 @@ mod macos {
                 SessionOwner::Meeting,
                 10
             ));
+        }
+
+        // The first dictation after launch was cut off at a fixed 4 s: its
+        // model was still loading, or its first pass on that model ran cold.
+        #[test]
+        fn a_stop_waits_for_a_dictation_model_still_loading() {
+            let stopped = Instant::now();
+            assert_eq!(last_pass_deadline(stopped, None), stopped + MODEL_LOAD_WAIT);
+            assert!(MODEL_LOAD_WAIT > LAST_PASS_WAIT);
+        }
+
+        #[test]
+        fn a_cold_first_pass_gets_longer_than_a_warm_one() {
+            let ready = Instant::now();
+            let stopped = ready + Duration::from_millis(500);
+            let cold = ModelReady {
+                at: ready,
+                cold: true,
+            };
+            assert_eq!(
+                last_pass_deadline(stopped, Some(cold)),
+                ready + COLD_LAST_PASS_WAIT
+            );
+            assert!(last_pass_deadline(stopped, Some(cold)) > stopped + LAST_PASS_WAIT);
+        }
+
+        #[test]
+        fn a_warm_worker_keeps_the_four_second_wait() {
+            let ready = Instant::now();
+            let stopped = ready + Duration::from_millis(500);
+            let warm = ModelReady {
+                at: ready,
+                cold: false,
+            };
+            assert_eq!(
+                last_pass_deadline(stopped, Some(warm)),
+                stopped + LAST_PASS_WAIT
+            );
+            assert_eq!(LAST_PASS_WAIT, Duration::from_secs(4));
+        }
+
+        #[test]
+        fn a_long_dictation_after_a_cold_start_still_gets_the_warm_wait() {
+            let ready = Instant::now();
+            let stopped = ready + Duration::from_secs(30);
+            let cold = ModelReady {
+                at: ready,
+                cold: true,
+            };
+            assert_eq!(
+                last_pass_deadline(stopped, Some(cold)),
+                stopped + LAST_PASS_WAIT
+            );
         }
 
         #[test]

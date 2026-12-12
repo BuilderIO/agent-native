@@ -635,6 +635,11 @@ export function installDesktopVoiceDictation(
   // Whisper's stop answers once its last pass is done, but finals sent just
   // before can land after the answer.
   const WHISPER_STOP_SETTLE_MS = 250;
+  // Whisper's stop gives up on its own after at most 30 s: up to 20 s for a
+  // model still loading when the dictation began, then 10 s for the cold
+  // first pass on it (`whisper_speech.rs`). This only ends a stop that never
+  // answers.
+  const WHISPER_STOP_TIMEOUT_MS = 32_000;
   const unlistens: Array<() => void> = [];
   const registerListener = (listener: Promise<() => void>) => {
     listener
@@ -2254,11 +2259,10 @@ export function installDesktopVoiceDictation(
       endFinalization();
     };
     const heldSeconds = (stopAtMs - lingering.startedAt) / 1000;
-    const timeoutBaseMs = lingering.kind === "whisper" ? 4500 : 3000;
-    const finalizeTimeoutMs = Math.min(
-      8000,
-      Math.max(timeoutBaseMs, timeoutBaseMs + 100 * heldSeconds),
-    );
+    const finalizeTimeoutMs =
+      lingering.kind === "whisper"
+        ? WHISPER_STOP_TIMEOUT_MS
+        : Math.min(8000, Math.max(3000, 3000 + 100 * heldSeconds));
     const finalizeTimeout = window.setTimeout(() => {
       if (lingering.kind === "whisper") {
         console.warn(

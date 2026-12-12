@@ -271,6 +271,12 @@ function emitFinal(runId: number, text: string) {
   }
 }
 
+function emitPartial(runId: number, text: string) {
+  for (const callback of tauri.transcripts.partial) {
+    callback({ text, source: "mic", runId });
+  }
+}
+
 describe("desktop voice dictation runs", () => {
   let dispose: (() => void) | undefined;
   let restoreAudioContext: (() => void) | undefined;
@@ -1902,14 +1908,44 @@ describe("desktop voice dictation runs", () => {
       },
     );
 
+    // The first dictation after launch lost its last words: Whisper's stop
+    // answered only once its model had loaded and run a cold first pass, by
+    // which time the run had ended on the partial text.
+    it("pastes every word of a Whisper dictation whose stop answers late after a cold start", async () => {
+      let answer!: (stop: StopAnswer) => void;
+      engineStopAnswers(
+        () =>
+          new Promise((resolve) => {
+            answer = resolve;
+          }),
+      );
+      const runId = await startRun("whisper");
+      // The cold first pass has heard only the start of the dictation.
+      emitPartial(runId, "recognized");
+      await release();
+      await vi.advanceTimersByTimeAsync(12_000);
+      await settle();
+      expect(runStates(runId)).not.toContain("error");
+
+      emitFinal(runId, "recognized words and the rest");
+      answer({ failure: null, dictation: null, voice: "heard", words: "keep" });
+      await vi.advanceTimersByTimeAsync(250);
+      await settle();
+      expect(tauri.invoke).toHaveBeenCalledWith("complete_voice_dictation", {
+        text: "recognized words and the rest",
+      });
+      expect(runStates(runId)).not.toContain("error");
+    });
+
     it("ends a Whisper stop that never answers as a provider failure, not no speech", async () => {
       vi.spyOn(console, "warn").mockImplementation(() => {});
       engineStopAnswers(() => new Promise(() => {}));
       const runId = await startRun("whisper");
       emitFinal(runId, "recognized words");
       await release();
-      // Whisper's own stop gives up on its worker after 4 s.
-      await vi.advanceTimersByTimeAsync(4_000);
+      // Whisper's own stop gives up after at most 30 s, when its model was
+      // still loading and then ran cold.
+      await vi.advanceTimersByTimeAsync(31_000);
       await settle();
       expect(runStates(runId)).not.toContain("error");
 

@@ -105,6 +105,9 @@ struct CopyUse {
     holders: AtomicUsize,
     /// True once a warm-up has run on this copy.
     warm: AtomicBool,
+    /// True once a one-shot run has finished a pass on this copy. The first
+    /// pass on a newly loaded model is much slower than the rest.
+    passed: AtomicBool,
     /// Set when a release found runs holding this copy. The last of them to
     /// hand it back unloads it, unless [`ModelSlot::keep`] wanted it again.
     release_waiting: AtomicBool,
@@ -274,6 +277,16 @@ pub(crate) struct RunLease<'a, M: Clone = Model> {
 impl<'a, M: Clone> RunLease<'a, M> {
     pub(crate) fn model(&self) -> &M {
         &self.model
+    }
+
+    /// Whether a run has finished a pass on this copy yet. Until one has,
+    /// the next pass runs cold.
+    pub(crate) fn has_passed(&self) -> bool {
+        self.hold.copy.passed.load(Ordering::SeqCst)
+    }
+
+    pub(crate) fn note_pass(&self) {
+        self.hold.copy.passed.store(true, Ordering::SeqCst);
     }
 
     /// Another run lease on the same copy, for a second worker.
