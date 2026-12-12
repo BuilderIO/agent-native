@@ -5,6 +5,9 @@ import baseConfig from "../../vitest.shared";
 export default mergeConfig(
   baseConfig,
   defineConfig({
+    ssr: {
+      noExternal: ["@base-ui/react", "@base-ui/utils"],
+    },
     resolve: {
       dedupe: ["react", "react-dom"],
       alias: {

@@ -16,6 +16,8 @@ import {
   PopoverPopup,
   PopoverDescription,
   PopoverArrow,
+  PopoverBody,
+  PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
 } from "./popover.js";
@@ -59,6 +61,33 @@ describe("Popover", () => {
     expect(screen.getByText("Set the size.").className).toContain(
       "popover-description",
     );
+  });
+
+  it("renders the header with icon, title, accessory and actions regions", async () => {
+    render(
+      <Popover defaultOpen>
+        <PopoverPopup>
+          <PopoverHeader
+            icon={<svg data-testid="glyph" />}
+            accessory={<i>acc</i>}
+            actions={<button type="button">Close</button>}
+          >
+            <PopoverTitle>Effects</PopoverTitle>
+          </PopoverHeader>
+          <PopoverBody>Body</PopoverBody>
+        </PopoverPopup>
+      </Popover>,
+    );
+    const popup = await screen.findByRole("dialog");
+    const header = popup.querySelector(".popover-header");
+    expect(header?.querySelector(".popover-header-icon > svg")).not.toBeNull();
+    const title = header?.querySelector(".popover-header-title");
+    expect(title?.querySelector(".popover-title")?.textContent).toBe("Effects");
+    expect(title?.querySelector("i")?.textContent).toBe("acc");
+    expect(
+      header?.querySelector(".popover-header-actions button"),
+    ).not.toBeNull();
+    expect(popup.querySelector(".popover-body")?.textContent).toBe("Body");
   });
 
   it("composes the trigger through render, keeping the Button part", () => {
@@ -129,6 +158,44 @@ describe("Popover", () => {
     await screen.findByRole("dialog");
     await waitFor(() =>
       expect(document.activeElement).toBe(screen.getByLabelText("Second")),
+    );
+  });
+
+  it("sets its padding and width from props instead of utility classes", async () => {
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverPopup padding="none" width={272}>
+          Body
+        </PopoverPopup>
+      </Popover>,
+    );
+    const popup = await screen.findByRole("dialog");
+    expect(popup.dataset.padding).toBe("none");
+    expect(popup.style.getPropertyValue("--popover-width")).toBe("272px");
+  });
+
+  it("takes the 4px padding step", async () => {
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverPopup padding="1">Body</PopoverPopup>
+      </Popover>,
+    );
+    expect((await screen.findByRole("dialog")).dataset.padding).toBe("1");
+  });
+
+  it("defaults to the 16px padding and takes a CSS length for its width", async () => {
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverPopup width="var(--anchor-width)">Body</PopoverPopup>
+      </Popover>,
+    );
+    const popup = await screen.findByRole("dialog");
+    expect(popup.dataset.padding).toBe("4");
+    expect(popup.style.getPropertyValue("--popover-width")).toBe(
+      "var(--anchor-width)",
     );
   });
 });

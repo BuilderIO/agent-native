@@ -7,7 +7,7 @@ import {
   PROVIDER_MODEL_SELECTION_AUDIT_TARGET_TYPE,
   PROVIDER_MODEL_SELECTION_PROVIDERS,
   ProviderModelSelectionError,
-  recommendedProviderModels,
+  recommendedProviderModelsAsync,
   resetProviderModelSelection,
   resolveProviderModelSelectionScope,
   writeProviderModelSelection,
@@ -97,7 +97,9 @@ export default defineAction({
           : await resetProviderModelSelection(selectionCtx, provider, scope);
       return {
         ...row,
-        recommendedModels: [...recommendedProviderModels(provider)],
+        recommendedModels: [
+          ...(await recommendedProviderModelsAsync(provider)),
+        ],
       };
     } catch (err) {
       if (err instanceof ProviderModelSelectionError) {

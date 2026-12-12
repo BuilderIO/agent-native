@@ -1,6 +1,9 @@
+import {
+  deltaEOk,
+  parseWideColor,
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { deltaEOk, parseWideColor } from "./color-spaces";
 import {
   alphaToOpacity,
   hexToRgba,

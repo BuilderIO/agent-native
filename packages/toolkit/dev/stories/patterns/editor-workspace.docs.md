@@ -5,13 +5,26 @@ Keep stable layer IDs in the host. A click on a canvas object and a selection ch
 Give both splitters descriptive names, such as “Layers panel width” and “Properties panel width”. A keyboard user can focus a separator and resize its pane with the arrow keys. The mixed, locked and page-history examples exercise interactions that cross panel boundaries.
 
 ```tsx
+import type { ReactNode } from "react";
 import { SplitPane } from "@agent-native/toolkit/ui/base-ui/split-pane";
 
-<SplitPane side="start" label="Layers panel width" pane={filePanel}>
-  <SplitPane side="end" label="Properties panel width" pane={inspector}>
-    {canvas}
-  </SplitPane>
-</SplitPane>;
+export function EditorWorkspace({
+  filePanel,
+  canvas,
+  inspector,
+}: {
+  filePanel: ReactNode;
+  canvas: ReactNode;
+  inspector: ReactNode;
+}) {
+  return (
+    <SplitPane side="start" label="Layers panel width" pane={filePanel}>
+      <SplitPane side="end" label="Properties panel width" pane={inspector}>
+        {canvas}
+      </SplitPane>
+    </SplitPane>
+  );
+}
 ```
 
 See [Split Pane](?path=/docs/layout-split-pane--docs) for resizing the panels with keyboard or pointer.

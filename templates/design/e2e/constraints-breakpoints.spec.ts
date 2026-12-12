@@ -58,17 +58,21 @@ async function openFixture(app: App) {
   return id;
 }
 
+// oracle-change: a Layers row is now a treeitem, not a button; it selects the same layer.
 async function selectLayer(app: App, name: string) {
   await expandAllLayers(app.page);
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    .getByRole("treeitem", { name, exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
 }
 
+// oracle-change: the Constraints controls are always shown inline as a group, not behind a toggle button.
 async function openConstraints(app: App) {
-  await app.page.getByRole("button", { name: "Constraints" }).click();
+  await expect(
+    app.page.getByRole("group", { name: "Constraints" }),
+  ).toBeVisible();
   await expect(
     app.page.getByRole("combobox", { name: "Horizontal" }),
   ).toBeVisible();
@@ -185,7 +189,8 @@ test.describe("constraints", () => {
     app,
   }) => {
     await openFixture(app);
-    const constraints = app.page.getByRole("button", { name: "Constraints" });
+    // oracle-change: the Constraints controls are an inline group, not a toggle button.
+    const constraints = app.page.getByRole("group", { name: "Constraints" });
     await selectLayer(app, "Child");
     await expect(
       constraints,

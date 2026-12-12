@@ -107,6 +107,7 @@ import { AgentAttributionBadge, CommentEntry } from "./CommentEntry";
 import {
   CommentAvatar,
   CommentIconButton,
+  CommentQuietActions,
   CommentRow,
   renderCommentBody,
   useCommentTimestamp,
@@ -1314,6 +1315,7 @@ interface CommentsSidebarOptions {
   commentAi?: CommentAiController;
   alignToAnchors?: boolean;
   forceVisible?: boolean;
+  pendingFocusHolder?: HTMLElement | null;
   suggestions?: ResourceSuggestion[];
   /** Suggestions an agent's request names that the Page has not loaded yet. */
   awaitedSuggestionIds?: ReadonlySet<string>;
@@ -1441,6 +1443,7 @@ function CommentsSidebarBody({
   commentAi,
   alignToAnchors = true,
   forceVisible = false,
+  pendingFocusHolder,
   suggestions = NO_SUGGESTIONS,
   awaitedSuggestionIds = NO_SUGGESTION_IDS,
   unreadableSuggestionIds = NO_SUGGESTION_IDS,
@@ -2345,6 +2348,22 @@ function CommentsSidebarBody({
     threadPositions,
   ]);
 
+  const pendingFocusHolderRef = useRef(pendingFocusHolder);
+  pendingFocusHolderRef.current = pendingFocusHolder;
+  const refocusAfterFailureRef =
+    useRef<PendingCommentDraft["focus"]["current"]>(null);
+  useEffect(() => {
+    const caret = refocusAfterFailureRef.current;
+    if (pendingSubmitting || !caret) return;
+    refocusAfterFailureRef.current = null;
+    const input = pendingInputRef.current;
+    if (!input || document.activeElement !== pendingFocusHolderRef.current)
+      return;
+    input.focus();
+    if (caret.start !== undefined && caret.end !== undefined)
+      input.setSelection(caret.start, caret.end, caret.direction);
+  }, [pendingSubmitting]);
+
   const pendingFocus = displayedPendingComment?.focus;
   useEffect(() => {
     if (!pendingFocus || presentation !== "inline") return;
@@ -2355,9 +2374,14 @@ function CommentsSidebarBody({
     // takes focus nobody else holds.
     const isNew =
       pendingFocus.current !== null && pendingFocus.current.start === undefined;
+    const heldElsewhere = (node: Node) =>
+      node !== document.body &&
+      node !== document.documentElement &&
+      node !== pendingFocusHolderRef.current &&
+      !pendingCardRef.current?.contains(node);
     let movedAway = false;
     const relinquish = (event: FocusEvent) => {
-      if (!pendingCardRef.current?.contains(event.target as Node))
+      if (event.target instanceof Node && heldElsewhere(event.target))
         movedAway = true;
     };
     document.addEventListener("focusin", relinquish);
@@ -2371,14 +2395,7 @@ function CommentsSidebarBody({
       if (input && card) {
         if (card.contains(document.activeElement)) return;
         const active = document.activeElement;
-        if (
-          !isNew &&
-          active &&
-          active !== document.body &&
-          active !== document.documentElement &&
-          active.isConnected
-        )
-          return;
+        if (!isNew && active?.isConnected && heldElsewhere(active)) return;
         input.focus();
         if (saved.start !== undefined && saved.end !== undefined)
           input.setSelection(saved.start, saved.end, saved.direction);
@@ -2490,6 +2507,12 @@ function CommentsSidebarBody({
         ? retryOperationId(pendingDraft.draft, clipPayload)
         : undefined;
     const clientOperationId = retryId ?? crypto.randomUUID();
+    const holder = pendingFocusHolderRef.current;
+    const heldCaret =
+      holder && pendingCardRef.current?.contains(document.activeElement)
+        ? (pendingInputRef.current?.getSelection() ?? {})
+        : null;
+    if (holder && heldCaret) holder.focus({ preventScroll: true });
     pendingDraft.beginSubmission(clientOperationId);
     onPendingChange(id, () => ({ submitting: true }));
     setPendingHandoff({ id, operationId: clientOperationId });
@@ -2556,6 +2579,7 @@ function CommentsSidebarBody({
             : null,
         );
         setPendingHandoff(null);
+        refocusAfterFailureRef.current = heldCaret;
       }
       pendingDraft.finishSubmission(clientOperationId);
       if (isCurrentPendingComment) {
@@ -5205,6 +5229,7 @@ function SuggestionThreadView({
     ],
   };
   const error = comments.error ?? reply.error;
+  const decidable = canDecide && suggestion.status === "pending";
   return (
     <div
       ref={focusTarget}
@@ -5330,7 +5355,14 @@ function SuggestionThreadView({
         }
         renderCommentActions={(commentId) =>
           comments.data?.discussion && root ? (
-            <>
+            <CommentQuietActions
+              overlay={
+                decidable &&
+                commentId === thread.comments[0]?.id &&
+                surface === "rail" &&
+                !compact
+              }
+            >
               {comments.data.discussion.canReact ? (
                 <ReviewAddReactionButton
                   documentId={documentId}
@@ -5348,7 +5380,7 @@ function SuggestionThreadView({
                 commentId={commentId}
                 discussion={comments.data.discussion}
               />
-            </>
+            </CommentQuietActions>
           ) : null
         }
         renderCommentBadge={(commentId) =>
@@ -5407,7 +5439,7 @@ function SuggestionThreadView({
           </>
         }
         threadActions={
-          canDecide && suggestion.status === "pending" ? (
+          decidable ? (
             <SuggestionDecisionButtons
               disabled={deciding}
               acceptDisabled={acceptDisabled || unplaceable}
@@ -5501,16 +5533,19 @@ function bringEntryStartIntoView(
   body: HTMLElement,
   entryId: string,
   behavior: "smooth" | "instant",
+  whole = false,
 ) {
   if (body.scrollHeight <= body.clientHeight) return;
   const entry = body.querySelector<HTMLElement>(
     `[data-comment-entry="${cssEscape(entryId)}"]`,
   );
   if (!entry) return;
-  const entryTop =
-    entry.getBoundingClientRect().top - body.getBoundingClientRect().top;
-  if (entryTop >= 0 && entryTop <= body.clientHeight - NEW_ENTRY_MIN_VISIBLE)
-    return;
+  const entryBox = entry.getBoundingClientRect();
+  const entryTop = entryBox.top - body.getBoundingClientRect().top;
+  const shown = whole
+    ? Math.min(entryBox.height, body.clientHeight)
+    : NEW_ENTRY_MIN_VISIBLE;
+  if (entryTop >= 0 && entryTop <= body.clientHeight - shown) return;
   const padding = Number.parseFloat(getComputedStyle(body).paddingTop) || 0;
   const top = body.scrollTop + entryTop - padding;
   if (behavior === "instant") body.scrollTop = top;
@@ -5536,6 +5571,7 @@ function revealLastPendingSuggestionGroup(body: HTMLElement) {
 function useRevealThreadArrivals({
   bodyRef,
   open,
+  replyOpen,
   revealsPendingGroup,
   room,
   entryCount,
@@ -5544,6 +5580,7 @@ function useRevealThreadArrivals({
 }: {
   bodyRef: RefObject<HTMLDivElement | null>;
   open: boolean;
+  replyOpen: boolean;
   revealsPendingGroup: boolean;
   room: number | null;
   entryCount: number;
@@ -5551,8 +5588,10 @@ function useRevealThreadArrivals({
   pendingSuggestionGroups: string;
 }) {
   const readerTookOver = useRef(false);
-  const seen = useRef({ entryCount, open });
+  const seen = useRef({ entryCount, open, replyOpen: false });
   const arrivedEntryId = useRef<string | null>(null);
+  const pinsNewestEntry = replyOpen && !revealsPendingGroup;
+  const pinnedEntryId = useRef<string | null>(null);
   useEffect(() => {
     const body = bodyRef.current;
     if (!body) return;
@@ -5568,17 +5607,37 @@ function useRevealThreadArrivals({
       }
     };
   }, [bodyRef]);
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!pinsNewestEntry || !body || typeof ResizeObserver === "undefined") {
+      return;
+    }
+    const observer = new ResizeObserver(() => {
+      const entryId = pinnedEntryId.current;
+      if (entryId && !readerTookOver.current)
+        bringEntryStartIntoView(body, entryId, "instant", true);
+    });
+    observer.observe(body);
+    for (const entry of body.querySelectorAll("[data-comment-entry]")) {
+      observer.observe(entry);
+    }
+    return () => observer.disconnect();
+  }, [bodyRef, entryCount, pinsNewestEntry]);
   useLayoutEffect(() => {
     const entryArrived = entryCount > seen.current.entryCount;
     const opened = open && !seen.current.open;
-    seen.current = { entryCount, open };
-    if (entryArrived || opened) {
+    const replyOpened = replyOpen && !seen.current.replyOpen;
+    seen.current = { entryCount, open, replyOpen };
+    if (entryArrived || opened || replyOpened) {
       readerTookOver.current = false;
       arrivedEntryId.current = entryArrived ? (latestEntryId ?? null) : null;
     }
+    if (entryArrived || !pinsNewestEntry) pinnedEntryId.current = null;
+    else if (replyOpened) pinnedEntryId.current = latestEntryId ?? null;
     const body = bodyRef.current;
     if (!body || readerTookOver.current) {
       arrivedEntryId.current = null;
+      pinnedEntryId.current = null;
       return;
     }
     if (revealsPendingGroup && room === null) return;
@@ -5590,12 +5649,16 @@ function useRevealThreadArrivals({
         entryId,
         revealsPendingGroup ? "instant" : "smooth",
       );
+    else if (pinnedEntryId.current)
+      bringEntryStartIntoView(body, pinnedEntryId.current, "instant", true);
     if (revealsPendingGroup) revealLastPendingSuggestionGroup(body);
   }, [
     bodyRef,
     entryCount,
     latestEntryId,
     open,
+    pinsNewestEntry,
+    replyOpen,
     revealsPendingGroup,
     room,
     pendingSuggestionGroups,
@@ -5787,9 +5850,11 @@ function ThreadView({
     cardRef,
     bodyRef,
   );
+  const replyBoxShown = isExpanded && canComment && !resolved;
   useRevealThreadArrivals({
     bodyRef,
     open: isExpanded || isActive,
+    replyOpen: replyBoxShown,
     revealsPendingGroup: railBodyFitsSuggestionReview,
     room: railBodyRoom,
     entryCount: thread.comments.length,
@@ -5799,7 +5864,6 @@ function ThreadView({
 
   // A reply box opening low in Discussion comes fully into view, its Send
   // included; one already in view stays where it is.
-  const replyBoxShown = isExpanded && canComment && !resolved;
   useEffect(() => {
     if (!isPanel || !replyBoxShown) return;
     const box = replyBoxRef.current;
@@ -6175,6 +6239,7 @@ function ThreadView({
             ref={replyInputRef}
             className="flex-1"
             collapsible
+            t3Discussion={thread.threadId}
             value={replyText}
             onChange={onReplyChange}
             mentions={replyMentions}

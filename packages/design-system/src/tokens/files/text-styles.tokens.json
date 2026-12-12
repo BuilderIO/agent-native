@@ -99,6 +99,17 @@
         "letterSpacing": "{font.letter-spacing.2}"
       }
     },
+    "label-large-strong": {
+      "$type": "typography",
+      "$description": "A prominent label that names the selected object, such as an inspector header.",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.2}",
+        "fontWeight": "{font.weight.strong}",
+        "lineHeight": "{font.line-height.2}",
+        "letterSpacing": "{font.letter-spacing.2}"
+      }
+    },
     "label": {
       "$type": "typography",
       "$description": "Control and field labels; the text inside every control.",

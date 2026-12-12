@@ -59,7 +59,11 @@
     align-content: start;
     min-inline-size: 0;
   }
+  .inspector-field:has(> [role="alert"]:not(:empty)):has(.number-field) {
+    row-gap: var(--space-1);
+  }
   .inspector-field > :is(label, span):first-child {
+    margin-block-end: var(--space-1);
     font-size: var(--inspector-label-size, var(--font-size-1));
     line-height: var(--inspector-label-line-height, var(--size-1));
     color: var(--fg-muted);

@@ -37,6 +37,12 @@ export async function readLocalTableEntries(
     limit: options.limit ?? LOCAL_TABLE_SOURCE_READ_LIMIT,
     offset: options.offset ?? 0,
   });
+  const analyticsPropertyIds = new Set(
+    (response.sources ?? [])
+      .filter((source) => source.sourceType === "analytics-panel")
+      .flatMap((source) => source.fields.map((field) => field.propertyId))
+      .filter((propertyId): propertyId is string => !!propertyId),
+  );
 
   const entries: BuilderCmsSourceEntry[] = response.items.map((item, index) => {
     const sourceValues: Record<string, DocumentPropertyValue> = {
@@ -44,7 +50,7 @@ export async function readLocalTableEntries(
     };
     for (const property of item.properties) {
       const key = property.definition.id;
-      if (!key) continue;
+      if (!key || analyticsPropertyIds.has(key)) continue;
       sourceValues[key] = property.value;
     }
     return {
@@ -63,7 +69,7 @@ export async function readLocalTableEntries(
   ];
   for (const property of response.properties) {
     const name = property.definition.id;
-    if (!name || seen.has(name)) continue;
+    if (!name || seen.has(name) || analyticsPropertyIds.has(name)) continue;
     seen.add(name);
     modelFields.push({
       name,

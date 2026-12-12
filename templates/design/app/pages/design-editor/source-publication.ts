@@ -4,6 +4,7 @@ import {
   ensureCodeLayerNodeIdsInHtml,
   hasCanonicalCodeLayerNodeIds,
   mapCodeLayerSourceOffsetThroughEdits,
+  migrateOverflowingFixedTextHeightsInHtml,
   type CodeLayerProjection,
   type CodeLayerSource,
   type CodeLayerSourceEdit,
@@ -133,7 +134,7 @@ export function prepareCanonicalSourceContent(
     typeof location === "undefined" ? undefined : location.origin,
   );
   const restoredImageUrls = restored !== content;
-  content = restored;
+  content = migrateOverflowingFixedTextHeightsInHtml(restored);
 
   const cached = canonicalSourceCache.get(options.fileId);
   if (cached?.content === content) {

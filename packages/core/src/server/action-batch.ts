@@ -26,6 +26,7 @@ const NOT_FORWARDED_HEADERS = new Set([
 const ITEM_RESPONSE_HEADERS = [
   "retry-after",
   "x-agent-native-request-id",
+  "x-agent-native-action-message",
   "server-timing",
   "x-agent-native-browser-persist",
   "x-agent-native-change-marker",
@@ -77,6 +78,9 @@ export async function runActionBatch(
   // loopback-gated auth path (the desktop SSO dev fallback) would refuse it
   // even though the batch request itself came over loopback.
   const clientAddress = getRequestIsLoopback() ? "127.0.0.1" : undefined;
+  const directLoopback =
+    clientAddress !== undefined &&
+    getRequestContext()?.isDirectLoopbackRequest === true;
   const results = await mapWithConcurrency(
     input.requests,
     ITEM_CONCURRENCY,
@@ -86,6 +90,7 @@ export async function runActionBatch(
         base,
         headers,
         clientAddress,
+        directLoopback,
         bound,
         ctx?.omitFromPersistedHistory === true,
       ),
@@ -130,6 +135,7 @@ async function dispatchItem(
   base: string,
   headers: Headers,
   clientAddress: string | undefined,
+  directLoopback: boolean,
   bound: ActionBatchBinding,
   privateTurn: boolean,
 ): Promise<ActionBatchItemResult> {
@@ -150,7 +156,10 @@ async function dispatchItem(
   try {
     const request = new Request(url, { method: "GET", headers });
     if (clientAddress) {
-      (request as Request & { context?: object }).context = { clientAddress };
+      (request as Request & { context?: object }).context = {
+        clientAddress,
+        ...(directLoopback ? { directLoopback: true } : {}),
+      };
     }
     response = await bound.fetch(request);
     text = await response.text();

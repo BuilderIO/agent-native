@@ -26,7 +26,7 @@ Seiten-IDs sind stabile URL-Segmente (`/settings/<page>` und `/settings/<page>/<
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | Konto        | Profil (`profile`), Einstellungen (`preferences`), Sicherheit (`security`)                                                                                               | Alle                  |
 | Verbindungen | Integrationen (`integrations`, mit `integrations/builder` für Builder.io), API-Schlüssel (`api-keys`)                                                                    | Alle                  |
-| Agent        | Modell (`model`), Anweisungen (`instructions`), Gedächtnis (`memory`), Skills (`skills`), Dateien (`files`), Unteragenten (`sub-agents`)                                 | Alle                  |
+| Agent        | Modell (`model`), Freigaben (`approvals`), Anweisungen (`instructions`), Gedächtnis (`memory`), Skills (`skills`), Dateien (`files`), Unteragenten (`sub-agents`)        | Alle                  |
 | Organisation | Allgemein (`org`), Mitglieder (`members`), Nutzung (`usage`)                                                                                                             | Alle                  |
 | Organisation | Authentifizierung (`auth`), Apps (`apps`), Infrastruktur (`infra`), Auditprotokoll (`audit`)                                                                             | Eigentümer und Admins |
 | App-Name     | Allgemein (`app`), Benachrichtigungen (`notifications`), Automatisierungen (`automations`), Kanäle (`channels`), MCP-Server (`mcp`), Kreativkontext (`creative-context`) | Alle                  |
@@ -169,6 +169,12 @@ Die eigenen Zeilen einer App folgen derselben Regel: Jedes Steuerelement in `gen
 | Gemeinsames A2A-Geheimnis, Organisation löschen                                                     | Nein                           | Nein                                                        | Ja                    |
 
 Inhaber und Admins nutzen zuerst die Anbieterschlüssel und die Builder.io-Verbindung der Organisation; ihre eigenen dienen als Rückfall. Mitglieder nutzen zuerst ihre eigenen. Beim Speichern eines Schlüssels speichern Inhaber und Admins ihn standardmäßig für die Organisation und können **Persönlich** wählen; Mitglieder speichern persönlich.
+
+### Builder.io von einem eigenen Bildschirm aus verbinden {#builder-connect-flow}
+
+`useBuilderStatus` und `useBuilderConnectFlow` aus `@agent-native/toolkit/app/settings` ermöglichen es einer App, auf einem eigenen Bildschirm eine Builder.io-Verbindungsschaltfläche anzuzeigen. `useBuilderStatus` prüft, ob eine Verbindung eingerichtet ist; `useBuilderConnectFlow` liefert `start()`, das das Verbindungsfenster öffnet.
+
+Rufe `start()` ohne `scope` auf, außer du brauchst genau eine bestimmte Verbindung. Der Server wählt dann nach Rolle, gemäß der Tabelle oben: Inhaber und Admins verbinden für die Organisation, Mitglieder persönlich. Die Übergabe von `scope: "personal"` durch einen Inhaber oder Admin wird abgelehnt. In einer App, in der jeder Nutzer eine Ein-Personen-Organisation besitzt, ist jeder Nutzer Inhaber. Lass `scope` deshalb weg, dann wird die Verbindung jedes Nutzers zur Verbindung seiner Organisation.
 
 ## UX-Standard {#ux-standard}
 

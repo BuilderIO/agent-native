@@ -30,9 +30,9 @@ proof_requirements:
     "Human, agent, Rule, automation, API, and source mutation coverage",
     "Failure, retry, idempotency, access, and recovery evidence",
   ]
-evidence: []
+evidence: ["../../../actions/content-webhooks.db.test.ts"]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Committed Events
@@ -71,7 +71,9 @@ Given a mutation cannot persist its Event/outbox record, when the commit fails, 
 
 ## Current evidence
 
-Existing document actions, snapshots, source audit machinery, and action infrastructure are useful donors. The repository does not yet demonstrate one atomic actor-aware Event spine across mutation paths; this remains `in_progress`.
+Content records committed change events for one purpose today: outgoing webhooks. When a property changes on a row or page, through the editor, a row write, or an agent, or when a comment is created or resolved, the same transaction writes one delivery per matching webhook (a small outbox) with the actor, old and new values, and option labels. Deliveries are signed, sent right after commit, and retried by a recurring sweep for about 28 hours with the same event ID and body; delivery stops if the webhook's creator loses admin access. Database tests cover the outbox, retries, signatures, filters, and access loss.
+
+What is missing: these events exist only when a webhook asks for them and cover only property changes and comments. Page body, title, row creation and deletion, moves, Trash, and source-sync changes write no committed Event, there is no queryable Event log or causal chain for Rules to subscribe to, and human typing is not grouped into logical commits. This Capability remains `in_progress`.
 
 ## Proof plan
 

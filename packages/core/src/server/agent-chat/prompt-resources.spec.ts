@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildCompactSkillsSummary,
   promptResourceBlock,
+  promptResourceManifestSections,
   type PromptSection,
   resourceScopeForOwner,
   selectPromptSectionsWithinBudget,
@@ -163,6 +164,26 @@ describe("resourceScopeForOwner", () => {
 });
 
 describe("promptResourceBlock", () => {
+  it("records each injected skill as a required context-xray source", () => {
+    const path = "skills/reporting/SKILL.md";
+    const block = promptResourceBlock({
+      name: "reporting",
+      scope: "workspace",
+      path,
+      content: "Check the original query.",
+      requiredSkill: true,
+    });
+
+    expect(promptResourceManifestSections(block ?? "")).toEqual([
+      expect.objectContaining({
+        label: "Required skill: reporting",
+        governance: "required",
+        content: "\nCheck the original query.\n",
+        sourceRef: { scope: "workspace", path },
+      }),
+    ]);
+  });
+
   it("breaks a closing tag smuggled into the body", () => {
     const block = promptResourceBlock({
       name: "LEARNINGS.md",
@@ -217,6 +238,36 @@ describe("buildCompactSkillsSummary", () => {
     expect(summary).toContain('`docs-search --slug "skill-deep-review"`');
     expect(summary).toContain('`docs-search --slug "skill-no-description"`');
     expect(summary).toContain("Review risky changes.");
+  });
+
+  it("leaves out skills with disable-model-invocation and appends when_to_use", () => {
+    const summary = buildCompactSkillsSummary(
+      [
+        {
+          meta: {
+            name: "manual",
+            description: "Run by hand.",
+            disableModelInvocation: true,
+          },
+        },
+        {
+          meta: {
+            name: "auto",
+            description: "Review risky changes.",
+            whenToUse: "Before a merge.",
+          },
+        },
+      ],
+      "docs-search",
+    );
+    expect(summary).not.toContain("manual");
+    expect(summary).toContain("Review risky changes. Before a merge.");
+    expect(
+      buildCompactSkillsSummary(
+        [{ meta: { name: "manual", disableModelInvocation: true } }],
+        "docs-search",
+      ),
+    ).toBeNull();
   });
 
   it("returns nothing when there is no read tool or no skill", () => {

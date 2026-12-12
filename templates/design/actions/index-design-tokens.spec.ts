@@ -69,7 +69,38 @@ describe("index-design-tokens", () => {
     ]);
   });
 
-  it("includes raw CSS vars persisted in tweakSelections", async () => {
+  it("includes tokens saved in the design's token record", async () => {
+    const fakeDesign = {
+      id: "design_1",
+      data: JSON.stringify({
+        tweakSelections: { "--not-a-token-key": "ignored-by-record" },
+        tokens: {
+          items: { "--space-4": { value: "16px", source: "Brand kit" } },
+          order: [],
+          imports: [],
+          baseline: {},
+        },
+      }),
+    };
+    mockResolveAccess.mockResolvedValue({
+      role: "editor",
+      resource: fakeDesign,
+    });
+    mockFrom.mockReturnValue({ where: () => Promise.resolve([]) });
+
+    const result = await action.run({ designId: "design_1" });
+
+    expect(result.tokens).toEqual([
+      expect.objectContaining({
+        cssVar: "--space-4",
+        value: "16px",
+        source: "Brand kit",
+        type: "spacing",
+      }),
+    ]);
+  });
+
+  it("reads tokens an older design kept as raw CSS vars in tweakSelections", async () => {
     const glow = "0 0 24px rgba(14, 165, 233, 0.4)";
     const fakeDesign = {
       id: "design_1",
@@ -96,9 +127,9 @@ describe("index-design-tokens", () => {
 
     expect(token).toMatchObject({
       cssVar: "--shadow-glow",
-      isTweakOverride: true,
+      isTweakOverride: false,
       name: "Shadow Glow",
-      source: "Tweaks",
+      source: "Current design",
       type: "shadow",
       value: glow,
     });

@@ -24,7 +24,12 @@ import { runDuplicateSelection } from "./commands/duplicate-selection";
 import { prepareCanonicalSourceContent } from "./source-publication";
 import type { DesignFile } from "./types";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const subtree =
   '<section data-agent-native-node-id="frame"><div data-agent-native-node-id="child"></div></section>';

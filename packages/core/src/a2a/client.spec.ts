@@ -1656,6 +1656,51 @@ describe("A2AClient", () => {
     await assertion;
   });
 
+  it("signs the channel requester only from a verified Slack sender", async () => {
+    process.env.A2A_SECRET = "global-a2a-secret";
+    const decode = async (token: string) =>
+      (
+        await jose.jwtVerify(
+          token,
+          new TextEncoder().encode("global-a2a-secret"),
+        )
+      ).payload;
+    const forged = { extraClaims: { channel_requester: "ceo@builder.io" } };
+
+    const outside = await signA2AToken(
+      "integration@slack",
+      "builder.io",
+      undefined,
+      forged,
+    );
+    expect(await decode(outside)).not.toHaveProperty("channel_requester");
+
+    const inside = await runWithRequestContext(
+      {
+        userEmail: "integration@slack",
+        orgId: "org-builder",
+        integration: {
+          taskId: "task-1",
+          principalType: "service",
+          incoming: {
+            platform: "slack",
+            externalThreadId: "C1:1.0",
+            text: "add a row",
+            senderEmail: "Alice@Builder.io",
+            senderVerified: true,
+            actorTrust: { memberType: "member", verified: true },
+            platformContext: {},
+          },
+        },
+      },
+      () => signA2AToken("integration@slack", "builder.io", undefined, forged),
+    );
+    expect(await decode(inside)).toMatchObject({
+      sub: "integration@slack",
+      channel_requester: "alice@builder.io",
+    });
+  });
+
   it("can prefer the shared global A2A secret before an org secret", async () => {
     process.env.A2A_SECRET = "global-a2a-secret";
 
@@ -1738,6 +1783,9 @@ describe("A2AClient", () => {
     expect(payload.exp! - payload.iat!).toBeLessThanOrEqual(5 * 60);
     expect(payload).not.toHaveProperty("email");
     expect(payload).not.toHaveProperty("org_id");
+    expect(payload).not.toHaveProperty(
+      "agent_native_mcp_credential_issued_at_ms",
+    );
   });
 
   it("signs an organization-id-only token with the shared A2A secret", async () => {

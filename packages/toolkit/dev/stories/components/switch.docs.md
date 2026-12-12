@@ -4,11 +4,17 @@ Use `checked` and `onCheckedChange` to control the value, or `defaultChecked` to
 
 ```tsx
 import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import { useState } from "react";
 
-<label>
-  <Switch checked={showGuides} onCheckedChange={setShowGuides} />
-  Show guides
-</label>;
+export function SwitchExample() {
+  const [showGuides, setShowGuides] = useState(true);
+  return (
+    <label>
+      <Switch checked={showGuides} onCheckedChange={setShowGuides} />
+      Show guides
+    </label>
+  );
+}
 ```
 
 Pass a `SwitchThumb` as the child to customize the thumb. Its `className`, `style`, and `render` callbacks receive the switch state.

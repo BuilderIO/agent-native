@@ -65,6 +65,55 @@ describe("AISDKEngine Anthropic thinking-budget headroom", () => {
     vi.unstubAllEnvs();
   });
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("sends owned tool-result images as bytes to the provider", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+    const imageData =
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+    const imageUrl =
+      "https://cdn.builder.io/api/v1/image/assets%2Fspace-test%2Fai-sdk-shot";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(Buffer.from(imageData, "base64"), {
+            status: 200,
+            headers: { "content-type": "image/png" },
+          }),
+      ),
+    );
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    await drain(
+      createAISDKEngine("openai", { apiKey: "key" }).stream({
+        ...BASE_STREAM_OPTIONS,
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "tool-result",
+                toolCallId: "call_1",
+                toolName: "take-design-screenshot",
+                toolInput: "{}",
+                content: "Captured the page.",
+                images: [{ url: imageUrl }],
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const providerMessages = streamText.mock.calls[0][0].messages;
+    expect(JSON.stringify(providerMessages)).toContain(imageData);
+    expect(JSON.stringify(providerMessages)).not.toContain(imageUrl);
+  });
+
   it("clamps an explicit large thinking budget so it leaves headroom under maxOutputTokens", async () => {
     const { streamText } = mockAiSdk();
     mockAnthropicProvider();
@@ -857,6 +906,55 @@ describe("AISDKEngine OpenAI model selection", () => {
 
     const call = streamText.mock.calls[0]?.[0];
     expect(call.providerOptions?.openai?.reasoningEffort).toBe("none");
+  });
+
+  it.each([undefined, "auto", "none"] as const)(
+    "sends reasoning effort 'none' with tools on a forced Chat Completions base URL when effort is %s",
+    async (reasoningEffort) => {
+      const { streamText } = mockAiSdk();
+      const { provider, chatModel } = mockOpenAIProvider();
+
+      const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+      const engine = createAISDKEngine("openai", {
+        apiKey: "sk-test",
+        baseUrl: "http://127.0.0.1:43123/v1",
+      });
+
+      await drain(
+        engine.stream({
+          ...BASE_STREAM_OPTIONS,
+          model: "gpt-6-luna",
+          tools: [TEST_TOOL],
+          ...(reasoningEffort ? { reasoningEffort } : {}),
+        }),
+      );
+
+      const call = streamText.mock.calls[0]?.[0];
+      expect(provider.chat).toHaveBeenCalledWith("gpt-6-luna");
+      expect(call.model).toBe(chatModel);
+      expect(call.providerOptions?.openai).toMatchObject({
+        forceReasoning: true,
+        reasoningEffort: "none",
+      });
+    },
+  );
+
+  it("sends no reasoning effort on a forced Chat Completions base URL when effort is unset and there are no tools", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("openai", {
+      apiKey: "sk-test",
+      baseUrl: "http://127.0.0.1:43123/v1",
+    });
+
+    await drain(
+      engine.stream({ ...BASE_STREAM_OPTIONS, model: "gpt-6-luna", tools: [] }),
+    );
+
+    const call = streamText.mock.calls[0]?.[0];
+    expect(call.providerOptions?.openai?.reasoningEffort).toBeUndefined();
   });
 
   it("still applies reasoning effort on a forced Chat Completions base URL when there are no tools", async () => {

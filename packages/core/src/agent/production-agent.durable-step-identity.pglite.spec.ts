@@ -59,7 +59,7 @@ const { abortRunAndTurnDurably, startRun } = await import("./run-manager.js");
 const errorCapture = await import("../server/capture-error.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
 });
 
@@ -295,7 +295,7 @@ async function runCreateDecks(opts: {
   // The previous run's lease is gone, as it is after a crash or checkpoint.
   await pglite.query(
     `UPDATE agent_execution_leases
-        SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+        SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
       WHERE thread_id = ? AND turn_id = ?`,
     [opts.threadId, opts.turnId],
   );

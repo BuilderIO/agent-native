@@ -67,6 +67,14 @@ export const agentConfig = z.object({
     .meta({
       doc: "App-specific settings for the reusable question-intake experiment. Only new users created while enabled receive an assignment.",
     }),
+  builderGatewayBaseUrl: z
+    .string()
+    .url()
+    .optional()
+    .meta({
+      env: ["BUILDER_GATEWAY_BASE_URL"],
+      doc: "Base URL of the Builder.io LLM gateway. Unset uses https://api.builder.io/agent-native/gateway/v1.",
+    }),
   builtInEngines: z
     .array(z.string().min(1))
     .min(1)
@@ -90,6 +98,13 @@ export const agentConfig = z.object({
     .meta({
       env: ["AGENT_MODE"],
       doc: 'Runtime mode. "production" turns off development-only agent behavior.',
+    }),
+  runPipeline: z
+    .enum(["current", "resolved"])
+    .default("current")
+    .meta({
+      env: ["AGENT_RUN_PIPELINE"],
+      doc: 'Chat run pipeline. "resolved" loads the context a turn reads before the model call in one parallel step instead of read by read; "current" keeps the original handler.',
     }),
   interactiveChatTurns: z
     .boolean()

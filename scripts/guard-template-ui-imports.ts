@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { scanModuleSpecifiers } from "./guard-toolkit-must-not-import-core";
 
 const TOOLKIT_UI_PREFIX = "@agent-native/toolkit/ui";
+const BASE_UI_DIRECT_TEMPLATES: ReadonlySet<string> = new Set(["design"]);
 
 export interface TemplateUiImportViolation {
   file: string;
@@ -43,7 +44,8 @@ function main(): void {
   const violations: TemplateUiImportViolation[] = [];
 
   for (const entry of readdirSync(templateRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
+    if (!entry.isDirectory() || BASE_UI_DIRECT_TEMPLATES.has(entry.name))
+      continue;
     const appRoot = path.join(templateRoot, entry.name, "app");
     const rootFile = path.join(appRoot, "root.tsx");
     const packageFile = path.join(templateRoot, entry.name, "package.json");

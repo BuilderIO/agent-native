@@ -18,6 +18,10 @@ import { and, eq, sql } from "drizzle-orm";
 import { getDb, schema } from "../server/db/index.js";
 import { designDataForAccessRole } from "../server/lib/design-data-access.js";
 import { designFileOrder } from "../server/lib/design-file-order.js";
+import {
+  ensureDesignPages,
+  readDesignPages,
+} from "../server/lib/design-pages.js";
 import { isHumanCaller, trackDesign } from "../server/lib/design-tracking.js";
 import "../server/db/index.js";
 import { getDesignSchema } from "./get-design.schema.js";
@@ -187,6 +191,7 @@ export default defineAction({
       id: schema.designFiles.id,
       filename: schema.designFiles.filename,
       fileType: schema.designFiles.fileType,
+      pageId: schema.designFiles.pageId,
       contentBytes: sql<
         number | null
       >`octet_length(${schema.designFiles.content})`,
@@ -243,8 +248,12 @@ export default defineAction({
       trackDesignView(ctx, id, access.role, row.visibility);
     }
 
+    const pages = canPersistSource
+      ? await ensureDesignPages(id)
+      : await readDesignPages(id);
     return {
       id: row.id,
+      pages,
       title: row.title,
       description: row.description,
       projectType: row.projectType,
@@ -265,6 +274,7 @@ export default defineAction({
           id: f.id,
           filename: f.filename,
           fileType: f.fileType,
+          pageId: f.pageId,
           contentBytes: f.contentBytes,
           createdAt: f.createdAt,
           updatedAt: f.updatedAt,

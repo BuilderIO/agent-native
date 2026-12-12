@@ -11,7 +11,7 @@ Les skills sont des fichiers Markdown qui apportent à l'agent une connaissance 
 
 Skills en direct sur `.agents/skills/<name>/SKILL.md` et contient des conseils détaillés pour l'agent. Chaque compétence se concentre sur une préoccupation : comment stocker les données, comment synchroniser l'état, comment déléguer le travail au chat de l'agent.
 
-Les éléments `name` et `description` de chaque compétence sont toujours injectés dans le bloc skills de l'invite système afin que l'agent sache quels skills existent. Le corps complet des compétences est chargé à la demande lorsque l'agent décide qu'une compétence est pertinente pour la tâche (elle est également affichée via `docs-search`). C'est pourquoi il est important de garder les descriptions courtes et spécifiques au déclencheur : la description est la seule chose que l'agent lit avant de décider de charger ou non le reste.
+Les éléments `name` et `description` de chaque compétence sont injectés dans le bloc skills de l'invite système afin que l'agent sache quels skills existent. Seules les compétences qui définissent [`disable-model-invocation: true`](#claude-code-settings) en sont exclues. Le corps complet des compétences est chargé à la demande lorsque l'agent décide qu'une compétence est pertinente pour la tâche (elle est également affichée via `docs-search`). C'est pourquoi il est important de garder les descriptions courtes et spécifiques au déclencheur : la description est la seule chose que l'agent lit avant de décider de charger ou non le reste.
 
 <Diagram id="doc-block-1lt0gp4" title="Divulgation progressive" summary={"Seul le nom + la description de chaque compétence est toujours en contexte. Le corps entier se charge à la demande lorsque la tâche correspond."}>
 
@@ -141,6 +141,19 @@ Ne créez pas de compétence lorsque :
 - Les conseils existent déjà dans une autre compétence – étendez-les à la place
 - Le guide est unique : placez-le plutôt dans `AGENTS.md` ou dans la mémoire de l'agent
 
+### Ajouter une compétence dans les paramètres {#adding-skills}
+
+**Ajouter une compétence**, sur la page Compétences des paramètres, ouvre un champ unique qui accepte ce que vous avez :
+
+- **Un lien GitHub** vers un dépôt, un dossier ou un `SKILL.md`. Un dépôt qui contient plusieurs compétences les liste, et vous choisissez lesquelles ajouter. Les dépôts privés sont lus via votre connexion GitHub ; sans connexion, le champ propose d'en créer une.
+- **Un ZIP, un dossier ou un fichier :** un fichier `.skill` de Claude, une compétence téléchargée depuis ChatGPT, un dossier de compétence ou un seul `SKILL.md`. Déposez-le sur le champ ou choisissez-le.
+- **Du texte collé :** un `SKILL.md` avec son frontmatter, ou du Markdown avec un titre.
+- **Une description** de ce que la compétence doit faire. L'agent rédige la compétence.
+
+Avant tout ajout, le champ affiche chaque compétence trouvée avec ses fichiers et signale les lignes à lire : caractères cachés, texte demandant à l'agent d'ignorer ses instructions, et scripts qui accèdent à Internet. Les signalements avertissent sans jamais bloquer. Ils restent sur la compétence dans les paramètres, pour que les administrateurs les voient plus tard. Choisissez ensuite **Ajouter pour moi**, ou **Ajouter pour tous** si vous administrez l'organisation.
+
+Chaque compétence garde tous ses fichiers texte d'origine sous `skills/<name>/`, pour que l'agent puisse lire les fichiers indiqués par son `SKILL.md`. Les images, polices et autres fichiers binaires sont ignorés, et la boîte en donne la liste. Une importation compte au plus 300 fichiers et 10 Mo.
+
 ## Format de compétence {#skill-format}
 
 Chaque compétence est un fichier Markdown avec le thème principal YAML :
@@ -207,6 +220,41 @@ scope: dev
 ```
 
 Lorsque `scope` est absent (ou défini sur une valeur non reconnue), la valeur par défaut est `both`, de sorte que chaque compétence existante continue de se charger au moment de l'exécution — ce champ est entièrement rétrocompatible. Une compétence `scope: dev` est invisible partout pour l'agent d'exécution : elle est exclue du bloc skills injecté dans l'invite système et des résultats `docs-search`.
+
+### Paramètres de Claude Code {#claude-code-settings}
+
+Les compétences écrites pour Claude Code fonctionnent de la même façon ici. Ces champs du frontmatter ont le même sens que dans les [compétences de Claude Code](https://code.claude.com/docs/en/skills) :
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| Champ                      | Effet                                                                                                                                                                                                                                                                                       |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | `true` retire la compétence de la liste des compétences de l'agent, qui ne la choisit donc jamais de lui-même ; `/name` l'exécute toujours. Les paramètres l'affichent sous forme d'interrupteur **Utiliser automatiquement**.                                                              |
+| `when_to_use`              | Ajouté après `description` dans la liste des compétences de l'agent.                                                                                                                                                                                                                        |
+| `argument-hint`            | Affiché à côté de la compétence dans le menu `/`.                                                                                                                                                                                                                                           |
+| `arguments`                | Noms des arguments saisis après `/name`, sous forme de chaîne séparée par des espaces ou de liste YAML, de sorte que `$issue` reçoit le premier.                                                                                                                                            |
+| `model`                    | Le modèle du tour où la compétence s'exécute avec `/name` : un identifiant de modèle, ou une famille comme `opus`, `sonnet` ou `haiku` pour le plus récent que propose le moteur de l'application. Un modèle que le moteur ne propose pas est ignoré. `inherit` conserve le modèle du chat. |
+| `effort`                   | L'effort de raisonnement pour ce tour : `low`, `medium`, `high`, `xhigh` ou `max`, si le modèle le prend en charge.                                                                                                                                                                         |
+| `disallowed-tools`         | Actions retirées à l'agent pendant ce tour, par nom ou avec des motifs `*`, sous forme de chaîne séparée par des espaces ou des virgules ou de liste YAML. Une règle qui limite l'entrée d'un outil, comme `Bash(rm *)`, ne s'applique pas ici.                                             |
+| `allowed-tools`            | Lu et conservé, mais pas encore appliqué : une compétence ajoutée depuis ailleurs ne doit pas contourner les demandes d'approbation tant que la personne qui l'ajoute n'a pas confirmé la liste.                                                                                            |
+
+Les arguments saisis remplissent le texte de la compétence avant que l'agent le lise. `$ARGUMENTS` correspond à tout ce qui a été saisi ; `$ARGUMENTS[0]` ou `$0` est le premier argument, découpé sur les espaces, les guillemets regroupant des mots. Un espace réservé numéroté sans argument reste tel quel, et un espace réservé nommé devient vide. `\$` donne un signe dollar littéral avant un nombre ou un nom déclaré. Quand une compétence n'a aucun espace réservé, le texte saisi parvient quand même à l'agent comme message.
+
+Les booléens acceptent `true`/`false`, `yes`/`no`, `on`/`off` ou `1`/`0`. Les autres champs de Claude Code, comme `context`, `agent`, `hooks` et `paths`, restent intacts dans le fichier et ne sont pas encore utilisés.
 
 ### Exposer une compétence réservée aux développeurs à votre agent de codage {#dev-only-skills}
 

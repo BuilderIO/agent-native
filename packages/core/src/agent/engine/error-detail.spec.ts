@@ -324,6 +324,39 @@ describe("isProviderConnectionErrorMessage", () => {
     },
   );
 
+  it("classifies a structured invalid URL download as non-retryable", () => {
+    const providerError = Object.assign(new Error("Failed to download file"), {
+      statusCode: 400,
+      isRetryable: true,
+      data: {
+        error: {
+          code: "invalid_value",
+          message: "Failed to download file",
+          param: "url",
+        },
+      },
+    });
+
+    expect(classifyProviderError(providerError)).toEqual({
+      errorCode: "invalid_attachment",
+      statusCode: 400,
+      providerRetryable: false,
+    });
+  });
+
+  it("keeps an unqualified file download error retryable", () => {
+    const providerError = Object.assign(new Error("Failed to download file"), {
+      statusCode: 400,
+      isRetryable: true,
+    });
+
+    expect(classifyProviderError(providerError)).toEqual({
+      errorCode: "http_400",
+      statusCode: 400,
+      providerRetryable: true,
+    });
+  });
+
   it.each([
     [400, "Function tools with reasoning_effort are not supported."],
     [400, "Image generation is not supported for this model."],

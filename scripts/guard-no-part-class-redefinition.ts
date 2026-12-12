@@ -7,6 +7,10 @@ import {
   GUARD_EXIT_COULD_NOT_RUN,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
+import {
+  BUILD_OUTPUT_PATH,
+  MIN_OPT_OUT_REASON_LENGTH,
+} from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-part-class-redefinition";
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -14,10 +18,7 @@ const rootDir = path.resolve(import.meta.dirname, "..");
 const IN_SCOPE = /^(?:templates|packages)\/.+\.s?css$/;
 const OWNED_BY_DESIGN_SYSTEM =
   /^packages\/design-system\/css\/|^packages\/toolkit\/\.storybook\//;
-const SKIPPED_PATH =
-  /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
 const PRAGMA = /guard:allow-part-class\s+(.*?)\s*(?:\*\/)?$/;
-const MIN_REASON_LENGTH = 10;
 
 export interface PartClassFinding {
   file: string;
@@ -30,7 +31,7 @@ export function isInScope(relPath: string): boolean {
   return (
     IN_SCOPE.test(relPath) &&
     !OWNED_BY_DESIGN_SYSTEM.test(relPath) &&
-    !SKIPPED_PATH.test(relPath)
+    !BUILD_OUTPUT_PATH.test(relPath)
   );
 }
 
@@ -99,7 +100,7 @@ function stripComments(text: string): string {
 function hasPragma(lines: string[], lineNumber: number): boolean {
   for (const candidate of [lineNumber, lineNumber - 1]) {
     const match = PRAGMA.exec(lines[candidate - 1] ?? "");
-    if (match && match[1].length >= MIN_REASON_LENGTH) return true;
+    if (match && match[1].length >= MIN_OPT_OUT_REASON_LENGTH) return true;
   }
   return false;
 }

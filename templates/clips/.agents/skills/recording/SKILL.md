@@ -42,7 +42,7 @@ Builder uploads remain hidden. New hidden uploads record server-side ownership p
    The browser backup mirrors a recording that already has an opened upload row. If that upload cannot finish, keep the local copy available in the pending view with an in-browser preview and **Download a copy** while offering Builder/S3 for durable upload. Previewing or downloading must not delete the local copy.
 4. **Record.** Start a `MediaRecorder` with `mimeType: "video/webm;codecs=vp9,opus"` (fallback to vp8, then browser default). Use `timeslice: 2000` so chunks arrive every 2s.
 5. **Upload each chunk.** `ondataavailable` streams bytes to `/api/uploads/chunk` with headers `X-Recording-Id` and `X-Chunk-Index`, while independently mirroring every chunk to the `IndexedDB` local copy (`app/lib/recording-backup.ts`). The copy has a state (`recording` → `recorded-local` → `uploading` → `uploaded`) and is deleted only when the server reads the clip `ready`. Closing or reloading the tab releases capture but never discards the copy (the row is marked `recording_interrupted`); every app load offers **Finish upload** for copies no live tab owns (Web Locks), which uploads them as a fresh clip (`app/lib/local-recording-upload.ts`) and trashes the superseded rows. A full disk warns once and keeps the in-memory copy for upload or Download. Each copy is stamped with the account signed in at Stop and uploads only into that account (`create-recording` re-checks `expectedOwnerEmail`); an ownerless copy needs an explicit **Upload to my account** claim, and another account's copy stays in the browser for its owner. Nothing deletes a copy without a confirmation that says it will be deleted. A copy with no row yet is invisible to the agent: point the user to **Finish upload** in Clips, never to re-record.
-6. **Live transcription.** Alongside the MediaRecorder, `useLiveTranscription` runs the Web Speech API to accumulate transcript text in real time. On stop, the client calls `save-browser-transcript` to persist the result immediately — no API key needed. Desktop recordings use local Whisper/macOS speech first when available, and fall back to Web Speech in the webview on non-mac before relying on upload transcription.
+6. **Live transcription.** Alongside the MediaRecorder, `useLiveTranscription` runs the Web Speech API to accumulate transcript text in real time. On stop, the client calls `save-browser-transcript` to persist the result immediately — no API key needed. Desktop recordings use local Whisper/macOS speech first when available, and fall back to Web Speech in the webview on non-mac before relying on upload transcription. The local engine runs one session at a time, so a recording starts it with `yieldToActive`: while meeting notes hold it, the recording skips local transcription and relies on upload transcription instead of replacing the meeting's run.
 7. **Finalize.** On stop, send the final chunk to `/api/uploads/:id/chunk?isFinal=1`. The route calls `finalize-recording`, which stitches chunks, makes the media seekable (see below), uploads through the recording's pinned provider, verifies the stored media is playable, consumes the hosted grant, transitions `status` to `ready`, then kicks off `request-transcript` for higher-quality output (see `ai-video-tools`). Failed hosted uploads release their reservation only after stored media is removed; a consumed clip does not regain its grant when deleted. With no available storage it parks the row as `waiting_storage` for up to seven days (`WAITING_STORAGE_LEASE_MS`); after that, the upload reaper fails it and deletes its scratch chunks.
 8. **Navigate immediately.** Desktop recorders open `/r/:id` as soon as Stop
    starts finalization. The recording row already exists, so the page can show
@@ -322,8 +322,11 @@ the recorder recreates it on every start.
 
 ## Agent capture
 
-An agent can record only through a host a person armed in Clips Desktop or the
-Chrome extension: `get-capture-capabilities`, `start-capture`, `mark-capture`,
+An agent can record only through a host a person armed in Clips Desktop
+(Settings → Recording → Agent capture; the recorder shows a status line while
+it's armed) or the Chrome extension's toolbar icon (right-click → Arm agent
+capture, or Arm agent capture for Motion (60 fps); the popup shows a status line
+while it's armed): `get-capture-capabilities`, `start-capture`, `mark-capture`,
 `get-capture-session` and `stop-capture`. Arming does not start a recording,
 queued, starting or beginning is not READY, and an agent stops only its own
 session. The recorder begins only after the server's begin gate (`starting` to
@@ -336,10 +339,12 @@ the take as `cancelled` with no Clip, and a stop after READY keeps it.
   `region_capture_unsupported`), and the native recorder refuses a window or
   region request that carries an agent duration bound.
 - Motion (60 fps) takes record without the Rich recordings tracks. The lab
-  setting stays on for the next Normal take, the desktop shows a note while
-  Motion is selected, the native recorder refuses a request that asks for
-  both, and the Chrome extension records a Motion take without its page
-  track.
+  setting stays on for the next Normal take, the native recorder refuses a
+  request that asks for both, and the Chrome extension records a Motion take
+  without its page track. Neither recorder offers a person a Normal or Motion
+  choice: a person's recordings are Normal. A desktop agent take records at the
+  `captureMode` it asked for; an extension agent take records at the quality of
+  the menu item the person armed with, so ask for Motion before they arm.
 - Every agent-capture reply has a plain `message` with the state and the next
   step. One arm covers one take; after any take ends, the person arms again.
 - During an agent take the Chrome extension keeps its recording toolbar off
@@ -350,14 +355,14 @@ the take as `cancelled` with no Clip, and a stop after READY keeps it.
 
 ## Error recovery
 
-| Failure                        | Handling                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| Permission denied              | Mark the recording row `status: "failed"`, `failureReason: "permission"`.             |
-| Transient chunk upload failure | Pause delivery; replay the in-memory source only while the current tab remains open.  |
+| Failure                                             | Handling                                                                                                                                                                                                                                                                                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Permission denied                                   | Mark the recording row `status: "failed"`, `failureReason: "permission"`.                                                                                                                                                                                                                                                 |
+| Transient chunk upload failure                      | Pause delivery; replay the in-memory source only while the current tab remains open.                                                                                                                                                                                                                                      |
 | Gateway 500/502/503/504 at upload start or finalize | The Builder gateway calls retry with bounded backoff (3 attempts at start, 4 at finalize; never after finalize's own timeout), then fail as `BuilderGatewayError`; the `recording_failed` event carries `gateway_step`, `gateway_attempts` and `gateway_trace_id`, which finds the request in the upload function's logs. |
-| `IndexedDB` write failure      | Continue capture and upload; the local backup is unavailable for that specific chunk. |
-| `MediaRecorder` error event    | Stop, finalize what we have, set `failureReason`; let the user retry.                 |
-| User closes tab mid-recording  | No background resend or closed-tab recovery is promised.                              |
+| `IndexedDB` write failure                           | Continue capture and upload; the local backup is unavailable for that specific chunk.                                                                                                                                                                                                                                     |
+| `MediaRecorder` error event                         | Stop, finalize what we have, set `failureReason`; let the user retry.                                                                                                                                                                                                                                                     |
+| User closes tab mid-recording                       | No background resend or closed-tab recovery is promised.                                                                                                                                                                                                                                                                  |
 
 Failure events carry facts, not a verdict: `recorder_stage` (the recorder's state when it aborted; `pickingSources` covers the countdown) and `status_at_timeout` (on `upload_timed_out`). Classify user dropoff vs. technical failure from those in analytics, so a changed rule reclassifies history.
 

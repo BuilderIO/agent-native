@@ -1,6 +1,7 @@
 import { callAction } from "@agent-native/core/client/hooks";
-import { toast } from "sonner";
 import { beforeEach, expect, it, vi } from "vitest";
+
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { runApplyToSource, type ApplyToSourceArgs } from "./apply-to-source";
 
@@ -8,7 +9,12 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: vi.fn(),
   actionErrorCode: vi.fn(),
 }));
-vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn(), success: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const revision = {
   designId: "design",

@@ -481,7 +481,6 @@ function CreateMenu({
   const effectiveModelEngine = modelEngineLoad.engine;
   const modelLabels = {
     defaultModel: t("agentResources.defaultModel"),
-    builderFallback: t("agentResources.builderModelFallback"),
   };
   const agentModelOptions = getCustomAgentModelOptions(
     effectiveModelEngine,
@@ -1143,7 +1142,6 @@ The job will run automatically on the schedule. Make the instructions specific â
                         {getModelOptionLabel(
                           agentModel,
                           effectiveModelEngine ?? undefined,
-                          modelLabels.builderFallback,
                         )}
                       </option>
                     )}
@@ -2326,6 +2324,7 @@ export function ResourcesPanel({
                           ? "Hide agent scratch files"
                           : "Show agent scratch files"
                       }
+                      aria-pressed={showAgentScratch}
                       className={cn(
                         "flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/50",
                         showAgentScratch && "bg-accent/50 text-foreground",
@@ -2394,7 +2393,6 @@ export function ResourcesPanel({
                 hideToolbar
                 readOnly={selectedResourceReadOnly}
                 modelEngine={effectiveModelEngine}
-                builderFallbackLabel={t("agentResources.builderModelFallback")}
               />
             </div>
           ) : resourceQuery.isError ? (

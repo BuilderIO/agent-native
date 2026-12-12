@@ -6,7 +6,7 @@ import {
   defaultGradient,
   gradientToCss,
   parseGradientCss,
-} from "./GradientEditor";
+} from "./gradient-css";
 import {
   imageFillToCss,
   mergeImageFitDraft,

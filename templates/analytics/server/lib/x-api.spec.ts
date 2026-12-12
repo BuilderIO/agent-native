@@ -12,17 +12,15 @@ vi.mock("./credentials-context", () => ({
 const {
   listXUserPostsPage,
   lookupXPosts,
-  lookupXUsers,
+  lookupXUser,
+  parseXCreatedAt,
   parseXPost,
-  testXBearerToken,
+  testXApiKey,
   X_REQUEST_TIMEOUT_MS,
   xBearerToken,
 } = await import("./x-api");
 
 type Handler = (url: URL) => { status?: number; body: unknown };
-
-const NOT_FOUND = "https://api.x.com/2/problems/resource-not-found";
-const USAGE_CAPPED = "https://api.x.com/2/problems/usage-capped";
 
 function first<T>(items: readonly T[]): T {
   const [item] = items;
@@ -31,14 +29,14 @@ function first<T>(items: readonly T[]): T {
 }
 
 function serve(handler: Handler) {
-  const requests: Array<{ url: URL; authorization: string | null }> = [];
+  const requests: Array<{ url: URL; apiKey: string | null }> = [];
   vi.stubGlobal(
     "fetch",
     vi.fn(async (input: URL, init?: RequestInit) => {
       const url = new URL(input);
       requests.push({
         url,
-        authorization: new Headers(init?.headers).get("authorization"),
+        apiKey: new Headers(init?.headers).get("x-api-key"),
       });
       const { status = 200, body } = handler(url);
       return new Response(
@@ -52,22 +50,41 @@ function serve(handler: Handler) {
 
 function rawPost(id: string, extra: Record<string, unknown> = {}) {
   return {
+    type: "tweet",
     id,
+    url: `https://x.com/builderio/status/${id}`,
     text: `Post ${id}`,
-    created_at: "2026-11-20T12:00:00.000Z",
-    public_metrics: {
-      impression_count: 1000,
-      like_count: 10,
-      repost_count: 3,
-      reply_count: 2,
-      quote_count: 1,
-      bookmark_count: 4,
-    },
+    createdAt: "Fri Nov 20 12:00:00 +0000 2026",
+    viewCount: 1000,
+    likeCount: 10,
+    retweetCount: 3,
+    replyCount: 2,
+    quoteCount: 1,
+    bookmarkCount: 4,
+    isReply: false,
+    isRetweet: false,
+    isQuote: false,
+    author: { id: "1", userName: "builderio" },
+    entities: { urls: [] },
     ...extra,
   };
 }
 
-describe("X API client", () => {
+function timeline(
+  tweets: unknown[],
+  extra: { pin?: unknown; next?: string } = {},
+) {
+  return {
+    status: "success",
+    code: 0,
+    msg: "success",
+    data: { pin_tweet: extra.pin ?? null, tweets },
+    has_next_page: extra.next !== undefined,
+    next_cursor: extra.next ?? "",
+  };
+}
+
+describe("TwitterAPI.io client", () => {
   beforeEach(() => {
     credential.token = "test-token";
   });
@@ -76,363 +93,65 @@ describe("X API client", () => {
     vi.unstubAllGlobals();
   });
 
-  it("looks up accounts by username with the app's Bearer token, telling accounts X lacks from ones it held back", async () => {
-    const requests = serve(() => ({
-      body: {
-        data: [{ id: "111", username: "builderio", name: "Builder.io" }],
-        errors: [
-          { value: "nobody_here", title: "Not Found Error", type: NOT_FOUND },
-          {
-            value: "suspended_one",
-            title: "Forbidden",
-            type: "https://api.x.com/2/problems/resource-unavailable",
-          },
-        ],
-      },
-    }));
-    expect(
-      await lookupXUsers("test-token", [
-        "BuilderIO",
-        "nobody_here",
-        "suspended_one",
-      ]),
-    ).toEqual({
-      users: [{ id: "111", username: "builderio" }],
-      returned: 1,
-      missing: ["nobody_here"],
-      unavailable: ["suspended_one"],
-      problem: null,
-    });
-    expect(requests).toHaveLength(1);
-    expect(first(requests).url.origin).toBe("https://api.x.com");
-    expect(first(requests).url.pathname).toBe("/2/users/by");
-    expect(first(requests).url.searchParams.get("usernames")).toBe(
-      "BuilderIO,nobody_here,suspended_one",
+  it("parses TwitterAPI.io's createdAt format explicitly, offset included, and nothing else", () => {
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +0000 2024")).toBe(
+      "2024-12-10T07:00:30.000Z",
     );
-    expect(first(requests).authorization).toBe("Bearer test-token");
-  });
-
-  it("asks a timeline for a page without reposts or replies, from a since_id or a start time and up to an until_id", async () => {
-    const requests = serve(() => ({
-      body: {
-        data: [rawPost("9"), rawPost("8")],
-        meta: { result_count: 2, next_token: "page-2" },
-      },
-    }));
-    expect(
-      await listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).toEqual(
-      expect.objectContaining({
-        returned: 2,
-        newestId: "9",
-        oldestId: "8",
-        oldestAt: "2026-11-20T12:00:00.000Z",
-        nextToken: "page-2",
-        problem: null,
-      }),
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +0130 2024")).toBe(
+      "2024-12-10T05:30:30.000Z",
     );
-    await listXUserPostsPage(
-      "test-token",
-      "111",
-      { startTime: "2026-10-27T00:00:00Z", untilId: "10" },
-      33,
+    expect(parseXCreatedAt("2024-12-10T07:00:30.000Z")).toBeNull();
+    expect(parseXCreatedAt("Tue Feb 31 07:00:30 +0000 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Foo 10 07:00:30 +0000 2024")).toBeNull();
+    expect(parseXCreatedAt(undefined)).toBeNull();
+  });
+
+  it("refuses a createdAt offset with 60 or more minutes or more than 14 hours", () => {
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +1400 2024")).toBe(
+      "2024-12-09T17:00:30.000Z",
     );
-    await listXUserPostsPage(
-      "test-token",
-      "111",
-      { sinceId: "4", untilId: "10", paginationToken: "page-2" },
-      100,
-    );
-
-    expect(requests.map(({ url }) => url.pathname)).toEqual([
-      "/2/users/111/tweets",
-      "/2/users/111/tweets",
-      "/2/users/111/tweets",
-    ]);
-    expect(
-      requests.map(({ url }) => Object.fromEntries(url.searchParams)),
-    ).toEqual([
-      {
-        max_results: "100",
-        exclude: "retweets,replies",
-        "post.fields": "created_at,public_metrics,entities,note_post",
-        since_id: "4",
-      },
-      {
-        max_results: "33",
-        exclude: "retweets,replies",
-        "post.fields": "created_at,public_metrics,entities,note_post",
-        start_time: "2026-10-27T00:00:00Z",
-        until_id: "10",
-      },
-      {
-        max_results: "100",
-        exclude: "retweets,replies",
-        "post.fields": "created_at,public_metrics,entities,note_post",
-        since_id: "4",
-        until_id: "10",
-        pagination_token: "page-2",
-      },
-    ]);
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +0060 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 -0199 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +1500 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +1459 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 -1401 2024")).toBeNull();
   });
 
-  it("drops posts outside the asked range but counts them as read", async () => {
-    serve(() => ({
-      body: {
-        data: [rawPost("12"), rawPost("10"), rawPost("9"), rawPost("4")],
-        meta: { result_count: 4 },
-      },
-    }));
-    const page = await listXUserPostsPage(
-      "test-token",
-      "111",
-      { sinceId: "4", untilId: "10" },
-      100,
-    );
-    expect(page.posts.map((post) => post.id)).toEqual(["9"]);
-    expect(page.returned).toBe(4);
-    expect(page.newestId).toBe("9");
-    expect(page.oldestId).toBe("4");
-    expect(page.nextToken).toBeNull();
-  });
-
-  it("reads a page size of 5 to 100 posts only", async () => {
-    const requests = serve(() => ({ body: { meta: { result_count: 0 } } }));
-    for (const size of [4, 101, 7.5]) {
-      await expect(
-        listXUserPostsPage("test-token", "111", { sinceId: "4" }, size),
-      ).rejects.toMatchObject({ errorCode: "x_page_size_invalid", billed: 0 });
-    }
-    expect(requests).toEqual([]);
-  });
-
-  it("tells a confirmed empty timeline from an answer with neither posts nor a count, and names an account X lacks or holds back", async () => {
-    serve(() => ({ body: { meta: { result_count: 0 } } }));
-    expect(
-      await listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).toEqual({
-      posts: [],
-      returned: 0,
-      newestId: null,
-      oldestId: null,
-      oldestAt: null,
-      nextToken: null,
-      problem: null,
-    });
-    serve(() => ({ body: {} }));
-    await expect(
-      listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).rejects.toMatchObject({
-      errorCode: "x_unexpected_response",
-      billed: null,
-    });
-    serve(() => ({
-      body: {
-        errors: [
-          {
-            resource_id: "111",
-            title: "Not Found Error",
-            detail: "Could not find user with id: [111].",
-            type: NOT_FOUND,
-          },
-        ],
-      },
-    }));
-    await expect(
-      listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).rejects.toMatchObject({ errorCode: "x_account_not_found", billed: 0 });
-    serve(() => ({
-      body: {
-        errors: [
-          {
-            resource_id: "111",
-            title: "Authorization Error",
-            type: "https://api.x.com/2/problems/not-authorized-for-resource",
-          },
-        ],
-      },
-    }));
-    await expect(
-      listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).rejects.toMatchObject({ errorCode: "x_account_unavailable", billed: 0 });
-  });
-
-  it("hands back the token of an empty page that X says has more after it", async () => {
-    serve(() => ({
-      body: { meta: { result_count: 0, next_token: "page-3" } },
-    }));
-    expect(
-      await listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).toMatchObject({ returned: 0, nextToken: "page-3", problem: null });
-  });
-
-  it("keeps the whole reservation when a page's post count doesn't match its posts or an empty page's errors aren't ones that read nothing", async () => {
-    serve(() => ({ body: { meta: { result_count: 3 } } }));
-    await expect(
-      listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).rejects.toMatchObject({
-      errorCode: "x_unexpected_response",
-      billed: null,
-    });
-    serve(() => ({
-      body: { data: [rawPost("9")], meta: { result_count: 2 } },
-    }));
-    await expect(
-      listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).rejects.toMatchObject({
-      errorCode: "x_unexpected_response",
-      billed: null,
-    });
-    serve(() => ({
-      body: {
-        errors: [
-          { title: "Not Found Error", type: NOT_FOUND },
-          {
-            title: "Something new",
-            type: "https://api.x.com/2/problems/something-new",
-          },
-        ],
-        meta: { result_count: 0 },
-      },
-    }));
-    await expect(
-      listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).rejects.toMatchObject({ billed: null });
-  });
-
-  it("puts X's spending limit first wherever it falls among the errors", async () => {
-    const capped = { title: "Usage capped", type: USAGE_CAPPED };
-    const errors = [
-      {
-        title: "Something new",
-        type: "https://api.x.com/2/problems/something-new",
-      },
-      capped,
-    ];
-    serve(() => ({
-      body: { data: [rawPost("9")], errors, meta: { result_count: 1 } },
-    }));
-    const page = await listXUserPostsPage(
-      "test-token",
-      "111",
-      { sinceId: "4" },
-      100,
-    );
-    expect(page.posts.map((post) => post.id)).toEqual(["9"]);
-    expect(page.problem).toMatchObject({
-      errorCode: "x_spending_limit_reached",
-      billed: 1,
-    });
-    serve(() => ({
-      body: {
-        errors: [{ title: "Not Found Error", type: NOT_FOUND }, capped],
-        meta: { result_count: 0 },
-      },
-    }));
-    await expect(
-      listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-    ).rejects.toMatchObject({
-      errorCode: "x_spending_limit_reached",
-      billed: 0,
-    });
-    serve(() => ({ body: { data: [rawPost("1")], errors } }));
-    expect(
-      (await lookupXPosts("test-token", ["1", "2"])).problem,
-    ).toMatchObject({ errorCode: "x_spending_limit_reached", billed: 1 });
-    serve(() => ({ body: { errors } }));
-    await expect(
-      lookupXUsers("test-token", ["builderio"]),
-    ).rejects.toMatchObject({
-      errorCode: "x_spending_limit_reached",
-      billed: null,
-    });
-  });
-
-  it("keeps the posts of a page that came with X's spending limit and hands the limit back", async () => {
-    serve(() => ({
-      body: {
-        data: [rawPost("9")],
-        errors: [{ title: "Usage capped", type: USAGE_CAPPED }],
-        meta: { result_count: 1 },
-      },
-    }));
-    const page = await listXUserPostsPage(
-      "test-token",
-      "111",
-      { sinceId: "4" },
-      100,
-    );
-    expect(page.posts.map((post) => post.id)).toEqual(["9"]);
-    expect(page.problem).toMatchObject({
-      errorCode: "x_spending_limit_reached",
-      billed: 1,
-    });
-  });
-
-  it("fails visibly, naming post.fields, when posts lack the fields it asks for", async () => {
-    serve(() => ({
-      body: {
-        data: [rawPost("9"), { id: "8", text: "No metrics" }],
-        meta: { result_count: 2 },
-      },
-    }));
-    const failure = listXUserPostsPage(
-      "test-token",
-      "111",
-      { sinceId: "4" },
-      100,
-    );
-    await expect(failure).rejects.toMatchObject({
-      errorCode: "x_fields_missing",
-      billed: 2,
-    });
-    await expect(failure).rejects.toThrow(
-      "post.fields=created_at,public_metrics,entities,note_post",
-    );
-    const counts = rawPost("7").public_metrics;
-    for (const name of Object.keys(counts)) {
-      serve(() => ({
-        body: {
-          data: [
-            rawPost("7", { public_metrics: { ...counts, [name]: undefined } }),
-          ],
-          meta: { result_count: 1 },
-        },
-      }));
-      await expect(
-        listXUserPostsPage("test-token", "111", { sinceId: "4" }, 100),
-      ).rejects.toMatchObject({ errorCode: "x_fields_missing", billed: 1 });
-    }
-  });
-
-  it("reads a long post's note_post text and a link that only the note carries, and either name for reposts", () => {
+  it("maps the six counts and the links, with no unwound address, and links a quoted post", () => {
     expect(
       parseXPost(
-        rawPost("1", {
-          text: "The first 280 characters of a long post…",
-          note_post: {
-            text: "The whole long post, with the write-up at https://t.co/b",
-            entities: {
-              urls: [
-                {
-                  url: "https://t.co/b",
-                  expanded_url: "https://agent-native.com/docs",
-                  unwound_url: "https://agent-native.com/docs/start",
-                },
-              ],
-            },
+        rawPost("5", {
+          text: "Read https://www.builder.io/blog/fusion",
+          entities: {
+            urls: [
+              {
+                url: "https://t.co/a",
+                expanded_url: "https://www.builder.io/blog/fusion",
+                display_url: "builder.io/blog/fusion",
+                indices: [5, 28],
+              },
+            ],
           },
+          quoted_tweet: rawPost("4", {
+            author: { id: "1", userName: "builderio" },
+          }),
         }),
       ),
     ).toEqual({
-      id: "1",
+      id: "5",
       createdAt: "2026-11-20T12:00:00.000Z",
-      text: "The whole long post, with the write-up at https://t.co/b",
+      text: "Read https://www.builder.io/blog/fusion",
       links: [
         {
-          url: "https://t.co/b",
-          expandedUrl: "https://agent-native.com/docs",
-          unwoundUrl: "https://agent-native.com/docs/start",
+          url: "https://t.co/a",
+          expandedUrl: "https://www.builder.io/blog/fusion",
+          unwoundUrl: null,
+          displayUrl: "builder.io/blog/fusion",
+        },
+        {
+          url: null,
+          expandedUrl: "https://x.com/builderio/status/4",
+          unwoundUrl: null,
           displayUrl: null,
         },
       ],
@@ -445,169 +164,360 @@ describe("X API client", () => {
         bookmarks: 4,
       },
     });
-    expect(
-      parseXPost({
-        id: "2",
-        created_at: "2026-11-20T12:00:00.000Z",
-        note_tweet: { text: "Older note name" },
-        public_metrics: {
-          impression_count: 1000,
-          like_count: 10,
-          retweet_count: 7,
-          reply_count: 2,
-          quote_count: 1,
-          bookmark_count: 4,
-        },
-      }),
-    ).toEqual(
-      expect.objectContaining({
-        text: "Older note name",
-        metrics: expect.objectContaining({ reposts: 7, views: 1000 }),
-      }),
-    );
-    expect(
-      parseXPost(rawPost("4", { public_metrics: { retweet_count: 7 } })),
-    ).toBeNull();
-    expect(parseXPost({ id: "3", text: "No created_at" })).toBeNull();
+    // oracle-change: the client moved from X API v2 to TwitterAPI.io, so assertions on X's partial-error bodies, note_post and since_id ranges no longer apply
+    expect(parseXPost(rawPost("5", { viewCount: null }))).toBeNull();
+    expect(parseXPost(rawPost("5", { id: 5 }))).toBeNull();
   });
 
-  it("looks posts up by id, telling posts X reports gone from ones it held back", async () => {
-    const requests = serve(() => ({
-      body: {
-        data: [rawPost("1")],
-        errors: [
-          { resource_id: "2", title: "Not Found Error", type: NOT_FOUND },
-          {
-            resource_id: "3",
-            title: "Authorization Error",
-            type: "https://api.x.com/2/problems/not-authorized-for-resource",
+  it("looks up one account by username with the key in X-API-Key, telling a missing account from an unavailable one", async () => {
+    const requests = serve((url) => {
+      const name = url.searchParams.get("userName");
+      if (name === "builderio") {
+        return {
+          body: {
+            status: "success",
+            msg: "success",
+            data: { id: "1", userName: "builderio", name: "Builder.io" },
           },
-        ],
-      },
-    }));
-    const result = await lookupXPosts("test-token", ["1", "2", "3", "4"]);
-    expect(result.returned).toBe(1);
-    expect(result.posts.map((post) => post.id)).toEqual(["1"]);
-    expect(result.gone).toEqual(["2"]);
-    expect(result.unavailable).toEqual(["3", "4"]);
-    expect(result.problem).toBeNull();
-    expect(first(requests).url.pathname).toBe("/2/tweets");
-    expect(first(requests).url.searchParams.get("ids")).toBe("1,2,3,4");
-    expect(first(requests).url.searchParams.get("post.fields")).toBe(
-      "created_at,public_metrics,entities,note_post",
-    );
-  });
+        };
+      }
+      if (name === "gone") {
+        return {
+          body: {
+            status: "success",
+            msg: "success",
+            data: {
+              unavailable: true,
+              message: "User is suspended",
+              unavailableReason: "Suspended",
+            },
+          },
+        };
+      }
+      return { body: { status: "error", msg: "user not found" } };
+    });
 
-  it("keeps the posts of a lookup that came with X's spending limit, and fails one with nothing to show", async () => {
-    serve(() => ({
-      body: {
-        data: [rawPost("1")],
-        errors: [{ title: "Usage capped", type: USAGE_CAPPED }],
-      },
-    }));
-    const result = await lookupXPosts("test-token", ["1", "2"]);
-    expect(result.posts.map((post) => post.id)).toEqual(["1"]);
-    expect(result.problem).toMatchObject({
-      errorCode: "x_spending_limit_reached",
+    expect(await lookupXUser("test-token", "builderio")).toEqual({
+      user: { id: "1", username: "builderio" },
       billed: 1,
     });
-    serve(() => ({ body: {} }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_unexpected_response",
-      billed: null,
+    expect(await lookupXUser("test-token", "gone")).toEqual({
+      user: null,
+      missing: false,
+      reason: "Suspended",
+      billed: 1,
     });
-    await expect(
-      lookupXUsers("test-token", ["builderio"]),
-    ).rejects.toMatchObject({
-      errorCode: "x_unexpected_response",
-      billed: null,
+    expect(await lookupXUser("test-token", "nobody_here")).toEqual({
+      user: null,
+      missing: true,
+      reason: "user not found",
+      billed: 1,
     });
+    expect(first(requests).url.origin).toBe("https://api.twitterapi.io");
+    expect(first(requests).url.pathname).toBe("/twitter/user/info");
+    expect(first(requests).apiKey).toBe("test-token");
   });
 
-  it("stops a lookup of more posts than one request takes", async () => {
-    serve(() => ({ body: {} }));
-    await expect(
-      lookupXPosts(
-        "test-token",
-        Array.from({ length: 101 }, (_, index) => String(index)),
-      ),
-    ).rejects.toMatchObject({ errorCode: "x_too_many_posts", billed: 0 });
-  });
-
-  it("names a missing token as not set up", async () => {
-    credential.token = null;
-    await expect(xBearerToken()).rejects.toMatchObject({
-      errorCode: "x_bearer_token_missing",
-      statusCode: 424,
-    });
-  });
-
-  it("tells a spending limit apart from a rejected token and a rate limit", async () => {
-    serve(() => ({
-      status: 402,
-      body: { title: "Payment Required", detail: "Spend cap reached." },
-    }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_spending_limit_reached",
-      billed: 0,
-    });
-    serve(() => ({
-      status: 429,
-      body: {
-        title: "UsageCapExceeded",
-        type: "https://api.twitter.com/2/problems/usage-capped",
-        detail: "Usage cap exceeded.",
-      },
-    }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_spending_limit_reached",
-    });
-    serve(() => ({ status: 429, body: { title: "Too Many Requests" } }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_rate_limited",
-    });
-    serve(() => ({ status: 401, body: { title: "Unauthorized" } }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_token_rejected",
-      billed: 0,
-    });
-  });
-
-  it("releases a reservation only for a refusal X names, and keeps it for any other answer", async () => {
-    const refusals: Array<[number, unknown]> = [
-      [401, { title: "Unauthorized" }],
-      [402, { title: "Payment Required" }],
-      [429, { title: "Too Many Requests" }],
-      [
-        403,
-        {
-          title: "Forbidden",
-          type: "https://api.x.com/2/problems/client-forbidden",
-        },
-      ],
-    ];
-    for (const [status, body] of refusals) {
-      serve(() => ({ status, body }));
-      await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-        billed: 0,
+  it("names an account lookup problem unavailable only for account wording, and fails on any other reported problem", async () => {
+    for (const msg of ["User is suspended", "This account is protected"]) {
+      serve(() => ({ body: { status: "error", msg } }));
+      expect(await lookupXUser("test-token", "someone")).toEqual({
+        user: null,
+        missing: false,
+        reason: msg,
+        billed: 1,
       });
     }
-    const unread: Array<[number, unknown]> = [
-      [403, { title: "Forbidden" }],
-      [400, { title: "Invalid Request" }],
-      [404, { title: "Not Found" }],
-      [429, { data: [rawPost("1")], title: "Too Many Requests" }],
-      [402, "Payment Required"],
-    ];
-    for (const [status, body] of unread) {
-      serve(() => ({ status, body }));
-      await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
+    for (const msg of [
+      "upstream unavailable",
+      "Internal error",
+      "Upstream user lookup service unavailable",
+    ]) {
+      serve(() => ({ body: { status: "error", msg } }));
+      await expect(lookupXUser("test-token", "someone")).rejects.toMatchObject({
+        errorCode: "x_request_failed",
         billed: null,
       });
     }
   });
 
-  it("gives up on a request X hasn't answered in X_REQUEST_TIMEOUT_MS, leaving what it cost unknown", async () => {
+  it("reads a timeline page by user id and cursor without replies, telling posts from reposts and replies", async () => {
+    const requests = serve(() => ({
+      body: timeline(
+        [
+          rawPost("103"),
+          rawPost("102", { isRetweet: true, viewCount: undefined }),
+          rawPost("101", { isReply: true }),
+        ],
+        { next: "page-2" },
+      ),
+    }));
+
+    const page = await listXUserPostsPage("test-token", "1", "");
+
+    expect(Object.fromEntries(first(requests).url.searchParams)).toEqual({
+      userId: "1",
+      cursor: "",
+      includeReplies: "false",
+    });
+    expect(first(requests).url.pathname).toBe("/twitter/user/last_tweets");
+    expect(page.entries.map(({ kind, id }) => [kind, id])).toEqual([
+      ["post", "103"],
+      ["retweet", "102"],
+      ["reply", "101"],
+    ]);
+    expect(page.nextCursor).toBe("page-2");
+    expect(page.pinnedId).toBeNull();
+    expect(page.billed).toBe(3);
+  });
+
+  it("adds the pinned post once, names it, and charges for it only when it isn't already on the page", async () => {
+    serve(() => ({
+      body: timeline([rawPost("103")], {
+        pin: rawPost("50", { createdAt: "Thu Jan 01 08:00:00 +0000 2026" }),
+      }),
+    }));
+    const page = await listXUserPostsPage("test-token", "1", "");
+    expect(page.entries.map(({ id }) => id)).toEqual(["103", "50"]);
+    expect(page.pinnedId).toBe("50");
+    expect(page.billed).toBe(2);
+    expect(page.nextCursor).toBeNull();
+
+    serve(() => ({
+      body: timeline([rawPost("103"), rawPost("102")], {
+        pin: rawPost("103"),
+      }),
+    }));
+    const again = await listXUserPostsPage("test-token", "1", "");
+    expect(again.entries.map(({ id }) => id)).toEqual(["103", "102"]);
+    expect(again.pinnedId).toBe("103");
+    expect(again.billed).toBe(2);
+  });
+
+  it("charges the minimum of one post for an empty page", async () => {
+    serve(() => ({ body: timeline([]) }));
+    expect(await listXUserPostsPage("test-token", "1", "")).toEqual({
+      entries: [],
+      pinnedId: null,
+      nextCursor: null,
+      billed: 1,
+    });
+  });
+
+  it("fails visibly, naming the fields, when posts lack them", async () => {
+    serve(() => ({
+      body: timeline([rawPost("103"), rawPost("102", { viewCount: null })]),
+    }));
+    await expect(
+      listXUserPostsPage("test-token", "1", ""),
+    ).rejects.toMatchObject({
+      errorCode: "x_fields_missing",
+      billed: 2,
+      message: expect.stringContaining("viewCount"),
+    });
+    serve(() => ({
+      body: timeline([rawPost("103", { createdAt: "2026-11-20T12:00:00Z" })]),
+    }));
+    await expect(
+      listXUserPostsPage("test-token", "1", ""),
+    ).rejects.toMatchObject({ errorCode: "x_fields_missing", billed: 1 });
+  });
+
+  it("names an account TwitterAPI.io can't find or won't serve, and keeps other reported problems general", async () => {
+    for (const [msg, errorCode] of [
+      ["user not found", "x_account_not_found"],
+      ["This profile does not exist", "x_account_not_found"],
+      ["User is suspended", "x_account_unavailable"],
+      ["Internal error", "x_request_failed"],
+      ["upstream unavailable", "x_request_failed"],
+      ["Service temporarily unavailable", "x_request_failed"],
+      ["Upstream user lookup service unavailable", "x_request_failed"],
+    ]) {
+      serve(() => ({ body: { status: "error", msg } }));
+      await expect(
+        listXUserPostsPage("test-token", "1", ""),
+      ).rejects.toMatchObject({ errorCode, billed: null });
+    }
+  });
+
+  it("keeps the whole reservation of a page without posts, a status or a cursor it promised", async () => {
+    serve(() => ({ body: { status: "success", data: {} } }));
+    await expect(
+      listXUserPostsPage("test-token", "1", ""),
+    ).rejects.toMatchObject({
+      errorCode: "x_unexpected_response",
+      billed: null,
+    });
+    serve(() => ({ body: { data: { tweets: [] } } }));
+    await expect(
+      listXUserPostsPage("test-token", "1", ""),
+    ).rejects.toMatchObject({
+      errorCode: "x_unexpected_response",
+      billed: null,
+    });
+    serve(() => ({
+      body: { ...timeline([rawPost("1")]), has_next_page: true },
+    }));
+    await expect(
+      listXUserPostsPage("test-token", "1", ""),
+    ).rejects.toMatchObject({ errorCode: "x_unexpected_response", billed: 1 });
+  });
+
+  it("refuses a page whose has_next_page is missing or not a boolean, or true without a string cursor, billing the posts it returned", async () => {
+    const posts = [rawPost("1"), rawPost("2")];
+    for (const body of [
+      (({ has_next_page: _, ...rest }) => rest)(timeline(posts)),
+      { ...timeline(posts), has_next_page: "false" },
+      { ...timeline(posts), has_next_page: null },
+      { ...timeline(posts), has_next_page: true, next_cursor: 7 },
+    ]) {
+      serve(() => ({ body }));
+      await expect(
+        listXUserPostsPage("test-token", "1", ""),
+      ).rejects.toMatchObject({
+        errorCode: "x_unexpected_response",
+        billed: 2,
+      });
+    }
+    serve(() => ({
+      body: (({ next_cursor: _, ...rest }) => rest)(timeline(posts)),
+    }));
+    expect(
+      (await listXUserPostsPage("test-token", "1", "")).nextCursor,
+    ).toBeNull();
+  });
+
+  it("looks posts up by id, at most 50 a request, counting posts it left out as unavailable and skipping empty ids", async () => {
+    const requests = serve(() => ({
+      body: {
+        status: "success",
+        msg: "success",
+        code: 0,
+        tweets: [rawPost("2"), { ...rawPost("9"), id: "" }, rawPost("1")],
+      },
+    }));
+    expect(await lookupXPosts("test-token", ["1", "2", "3"])).toEqual({
+      posts: [
+        expect.objectContaining({ id: "2" }),
+        expect.objectContaining({ id: "1" }),
+      ],
+      unavailable: ["3"],
+      billed: 3,
+    });
+
+    serve(() => ({
+      body: { status: "success", msg: "success", tweets: [rawPost("1")] },
+    }));
+    expect(await lookupXPosts("test-token", ["1", "2", "3", "4"])).toEqual({
+      posts: [expect.objectContaining({ id: "1" })],
+      unavailable: ["2", "3", "4"],
+      billed: 4,
+    });
+    expect(first(requests).url.pathname).toBe("/twitter/tweets");
+    expect(first(requests).url.searchParams.get("tweet_ids")).toBe("1,2,3");
+
+    serve(() => ({ body: { status: "success", msg: "", tweets: [] } }));
+    expect(await lookupXPosts("test-token", ["1"])).toEqual({
+      posts: [],
+      unavailable: ["1"],
+      billed: 1,
+    });
+
+    await expect(
+      lookupXPosts(
+        "test-token",
+        Array.from({ length: 51 }, (_, n) => String(n + 1)),
+      ),
+    ).rejects.toMatchObject({ errorCode: "x_too_many_posts", billed: 0 });
+  });
+
+  it("keeps the whole reservation of a re-read TwitterAPI.io answers with a reported problem", async () => {
+    serve(() => ({ body: { status: "error", msg: "Internal error" } }));
+    await expect(
+      lookupXPosts(
+        "test-token",
+        Array.from({ length: 50 }, (_, n) => String(n + 1)),
+      ),
+    ).rejects.toMatchObject({ errorCode: "x_request_failed", billed: null });
+  });
+
+  it("names a missing key as not set up", async () => {
+    credential.token = null;
+    await expect(xBearerToken()).rejects.toMatchObject({
+      errorCode: "x_bearer_token_missing",
+      statusCode: 424,
+      message: expect.stringContaining("TwitterAPI.io API key"),
+    });
+  });
+
+  it("tells running out of credits from a refused key and a rate limit, and charges none of them", async () => {
+    const cases: Array<[number, unknown, string, string]> = [
+      [
+        402,
+        {
+          error: "Unauthorized",
+          message: "Credits is not enough.Please recharge",
+        },
+        "x_spending_limit_reached",
+        "TwitterAPI.io is out of credits",
+      ],
+      [
+        401,
+        { error: "Unauthorized", message: "API key is invalid" },
+        "x_token_rejected",
+        "TwitterAPI.io refused the saved API key",
+      ],
+      [
+        403,
+        { error: "Forbidden", message: "API key required." },
+        "x_token_rejected",
+        "TwitterAPI.io refused the saved API key",
+      ],
+      [
+        429,
+        { error: "Too Many Requests", message: "Too Many Requests." },
+        "x_rate_limited",
+        "rate-limited",
+      ],
+    ];
+    for (const [status, body, errorCode, message] of cases) {
+      serve(() => ({ status, body }));
+      await expect(
+        listXUserPostsPage("test-token", "1", ""),
+      ).rejects.toMatchObject({
+        errorCode,
+        statusCode: status,
+        billed: 0,
+        message: expect.stringContaining(message),
+      });
+    }
+  });
+
+  it("leaves what a request cost unknown when TwitterAPI.io's answer can't be read or it failed", async () => {
+    serve(() => ({ status: 503, body: { error: "Service Unavailable" } }));
+    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
+      errorCode: "x_request_failed",
+      billed: null,
+    });
+    serve(() => ({ status: 400, body: { detail: "tweet_ids is required" } }));
+    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
+      errorCode: "x_request_failed",
+      billed: null,
+      message: expect.stringContaining("tweet_ids is required"),
+    });
+    serve(() => ({ body: "<html>upstream reset</html>" }));
+    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
+      errorCode: "x_unexpected_response",
+      billed: null,
+    });
+    serve(() => ({ body: { status: "success", data: { id: "1" } } }));
+    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
+      errorCode: "x_unexpected_response",
+      billed: null,
+    });
+  });
+
+  it("gives up on a request TwitterAPI.io hasn't answered in X_REQUEST_TIMEOUT_MS, leaving what it cost unknown", async () => {
     const timeout = new AbortController();
     const timeoutSpy = vi
       .spyOn(AbortSignal, "timeout")
@@ -641,35 +551,26 @@ describe("X API client", () => {
     }
   });
 
-  it("leaves what a request cost unknown when X's answer can't be read or X failed", async () => {
-    serve(() => ({ status: 503, body: { title: "Service Unavailable" } }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_request_failed",
-      billed: null,
-    });
-    serve(() => ({ body: "<html>upstream reset</html>" }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_unexpected_response",
-      billed: null,
-    });
-    serve(() => ({ body: { data: { id: "1" } } }));
-    await expect(lookupXPosts("test-token", ["1"])).rejects.toMatchObject({
-      errorCode: "x_unexpected_response",
-      billed: null,
-    });
-  });
-
-  it("tests a token against the usage endpoint, which returns no posts", async () => {
-    const requests = serve(() => ({
-      body: { data: { project_usage: "0", project_cap: "3000000" } },
-    }));
-    await testXBearerToken("test-token");
+  it("tests a key against the account endpoint, which returns no posts, and hands back the credits left", async () => {
+    const requests = serve(() => ({ body: { recharge_credits: 250_000 } }));
+    expect(await testXApiKey("test-token")).toEqual({ credits: 250_000 });
     expect(requests).toHaveLength(1);
-    expect(first(requests).url.pathname).toBe("/2/usage/tweets");
-    expect(first(requests).url.searchParams.get("days")).toBe("1");
-    serve(() => ({ status: 401, body: { title: "Unauthorized" } }));
-    await expect(testXBearerToken("bad-token")).rejects.toMatchObject({
+    expect(first(requests).url.pathname).toBe("/oapi/my/info");
+    for (const body of [{}, { recharge_credits: "250000" }]) {
+      serve(() => ({ body }));
+      await expect(testXApiKey("test-token")).rejects.toMatchObject({
+        errorCode: "x_unexpected_response",
+      });
+    }
+    serve(() => ({
+      status: 401,
+      body: { error: "Unauthorized", message: "API key is invalid" },
+    }));
+    await expect(testXApiKey("bad-token")).rejects.toMatchObject({
       errorCode: "x_token_rejected",
+      message: expect.stringContaining(
+        "TwitterAPI.io refused the saved API key",
+      ),
     });
   });
 });

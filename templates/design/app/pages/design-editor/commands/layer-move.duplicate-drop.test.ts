@@ -12,15 +12,19 @@ import { analyzeComponentLinks } from "@shared/component-links";
 import { COMPONENT_REF_ATTR } from "@shared/component-model";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
-import { toast } from "sonner";
-
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 import type {
   ContentHistoryEntry,
   ContentHistorySelectionAfterMap,
 } from "@/pages/design-editor/history";
 import { prepareCanonicalSourceContent } from "@/pages/design-editor/source-publication";
 import type { DesignFile } from "@/pages/design-editor/types";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import {
   duplicateNodeForPanelDrop,

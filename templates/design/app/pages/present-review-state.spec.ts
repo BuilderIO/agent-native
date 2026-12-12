@@ -42,17 +42,17 @@ vi.mock("@shared/review-summary", () => ({
   readDesignReviewSummary: () => null,
 }));
 
-vi.mock("@tabler/icons-react", () => ({
-  IconMessageCircle: () => null,
-  // The review kit's comment box loads its formatting bar's icons.
-  IconBold: () => null,
-  IconCheck: () => null,
-  IconCode: () => null,
-  IconItalic: () => null,
-  IconLink: () => null,
-  IconStrikethrough: () => null,
-  IconUnlink: () => null,
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/drawer", () => {
+  const passthrough = ({ children }: { children?: ReactNode }) =>
+    children ?? null;
+  return {
+    Drawer: passthrough,
+    DrawerDescription: passthrough,
+    DrawerHeader: passthrough,
+    DrawerPopup: passthrough,
+    DrawerTitle: passthrough,
+  };
+});
 
 vi.mock("react-router", () => ({
   Link: () => null,

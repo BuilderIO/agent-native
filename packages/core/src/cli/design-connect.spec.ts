@@ -4564,6 +4564,10 @@ describe("design connect bridge endpoints", () => {
 
       // Vite watches the root through symlinks (macOS /var → /private/var).
       const watchedStylesheetPath = fs.realpathSync(stylesheetPath);
+      const nextStylesheet = ":root { --bridge-hmr-probe: after ; }";
+      expect(nextStylesheet.length).toBe(
+        (await fsPromises.readFile(stylesheetPath, "utf8")).length,
+      );
       const stylesheetChange = new Promise<void>((resolve, reject) => {
         const timeout = setTimeout(
           () => reject(new Error("Vite did not observe the stylesheet edit")),
@@ -4577,10 +4581,12 @@ describe("design connect bridge endpoints", () => {
         };
         vite.watcher.on("change", onChange);
       });
-      await fsPromises.writeFile(
-        stylesheetPath,
-        ":root { --bridge-hmr-probe: after; }",
-      );
+      const file = await fsPromises.open(stylesheetPath, "r+");
+      try {
+        await file.write(nextStylesheet, 0);
+      } finally {
+        await file.close();
+      }
       await stylesheetChange;
       try {
         await page.waitForFunction(
@@ -4605,6 +4611,7 @@ describe("design connect bridge endpoints", () => {
         }));
         throw new Error(
           `${String(error)}\n${JSON.stringify(state)}\n${diagnostics.join("\n")}`,
+          { cause: error },
         );
       }
 

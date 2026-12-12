@@ -16,6 +16,7 @@ import {
   MCP_TOOL_PREFIX,
 } from "./manager.js";
 import { InvalidMcpHeaderConfigurationError } from "./remote-store.js";
+import { allowDesktopChildComputerMcpLoopback } from "./remote-url.js";
 
 type FakeTool = {
   name: string;
@@ -378,6 +379,86 @@ describe("McpClientManager", () => {
       await mgr.stop();
     },
   );
+
+  describe("in a packaged Desktop run", () => {
+    const bridgeOrigin = "http://127.0.0.1:43123";
+
+    beforeEach(() => {
+      vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+      vi.stubEnv("NODE_ENV", "test");
+      vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+      vi.stubEnv(
+        "AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL",
+        `${bridgeOrigin}/mcp`,
+      );
+      vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", "x".repeat(43));
+      allowDesktopChildComputerMcpLoopback(true);
+    });
+
+    afterEach(() => {
+      allowDesktopChildComputerMcpLoopback(false);
+    });
+
+    async function fetchThroughManager(origin: string): Promise<unknown> {
+      const mgr = new McpClientManager({
+        servers: { computer: { type: "http", url: `${origin}/mcp` } },
+      });
+      await mgr.start();
+      try {
+        const transport = fakeClients[0]?.getTransport() as
+          | FakeHttp
+          | undefined;
+        const fetchImpl = transport?.fetchImpl;
+        if (!fetchImpl) throw new Error("No HTTP MCP transport was created");
+        return await fetchImpl(`${origin}/mcp`);
+      } finally {
+        await mgr.stop();
+      }
+    }
+
+    it("reaches the computer bridge origin Desktop handed the run", async () => {
+      await expect(fetchThroughManager(bridgeOrigin)).resolves.toHaveProperty(
+        "status",
+        204,
+      );
+    });
+
+    it.each(["http://127.0.0.1:43124", "http://localhost:43123"])(
+      "keeps blocking %s",
+      async (origin) => {
+        await expect(fetchThroughManager(origin)).rejects.toThrow(
+          "SSRF blocked",
+        );
+      },
+    );
+
+    it("keeps blocking the bridge origin in a hosted runtime", async () => {
+      vi.stubEnv("NETLIFY", "true");
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "SSRF blocked",
+      );
+    });
+
+    it("keeps blocking the bridge origin in a process Desktop's runner didn't start", async () => {
+      allowDesktopChildComputerMcpLoopback(false);
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "SSRF blocked",
+      );
+    });
+
+    it("doesn't follow a bridge redirect to localhost on the same port", async () => {
+      vi.mocked(globalThis.fetch).mockResolvedValueOnce(
+        new Response(null, {
+          status: 307,
+          headers: { location: "http://localhost:43123/mcp" },
+        }),
+      );
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "MCP destination changed origin",
+      );
+      expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+    });
+  });
 
   it("keeps first-party metadata from expanding private MCP fetch access", async () => {
     const origin = "https://10.0.0.8";

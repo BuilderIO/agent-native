@@ -26,7 +26,7 @@ async function sourceOf(db: Db, id: string) {
 
 describe("automation thread source_app_id backfill", () => {
   it("tags untagged automation threads from run history and leaves ambiguous ones", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await apply(db, CHAT_THREAD_SCHEMA_MIGRATIONS);
     await apply(db, AUTOMATION_RUN_MIGRATIONS);
     for (const id of ["t-a", "t-both", "t-user", "t-noapp"]) {
@@ -58,7 +58,7 @@ describe("automation thread source_app_id backfill", () => {
   });
 
   it("is a no-op when automation_runs does not exist", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await apply(db, CHAT_THREAD_SCHEMA_MIGRATIONS);
     await db.exec(AUTOMATION_THREAD_SOURCE_BACKFILL_SQL);
     expect(await sourceOf(db, "none")).toBeUndefined();

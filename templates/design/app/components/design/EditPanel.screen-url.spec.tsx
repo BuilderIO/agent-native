@@ -16,9 +16,14 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
@@ -254,9 +259,9 @@ it("lets a live-screen editor update only the URL", async () => {
     ),
   );
   expect(sourceTabs).toHaveLength(2);
-  expect(sourceTabs.every((tab) => (tab as HTMLButtonElement).disabled)).toBe(
-    true,
-  );
+  expect(
+    sourceTabs.every((tab) => tab.getAttribute("aria-disabled") === "true"),
+  ).toBe(true);
 });
 
 it("dispatches one source transition for one tab selection", async () => {
@@ -269,14 +274,7 @@ it("dispatches one source transition for one tab selection", async () => {
   expect(staticTab).toBeDefined();
 
   await act(() => {
-    staticTab!.dispatchEvent(
-      new MouseEvent("mousedown", {
-        bubbles: true,
-        button: 0,
-        ctrlKey: false,
-      }),
-    );
-    staticTab!.focus();
+    staticTab?.click();
   });
 
   expect(onScreenSourceChange).toHaveBeenCalledTimes(1);
@@ -294,14 +292,7 @@ it("dispatches one source transition for one tab selection", async () => {
     container.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
   ).find((tab) => tab.textContent === "editPanel.positionOptions.static");
   await act(() => {
-    retryStaticTab!.dispatchEvent(
-      new MouseEvent("mousedown", {
-        bubbles: true,
-        button: 0,
-        ctrlKey: false,
-      }),
-    );
-    retryStaticTab!.focus();
+    retryStaticTab?.click();
   });
   expect(onScreenSourceChange).toHaveBeenCalledTimes(2);
 });
@@ -327,14 +318,7 @@ it("allows retry when a source transition settles before pending renders", async
     ).find((tab) => tab.textContent === "editPanel.positionOptions.static");
     expect(staticTab).toBeDefined();
     await act(() => {
-      staticTab!.dispatchEvent(
-        new MouseEvent("mousedown", {
-          bubbles: true,
-          button: 0,
-          ctrlKey: false,
-        }),
-      );
-      staticTab!.focus();
+      staticTab?.click();
     });
   };
 
@@ -367,14 +351,7 @@ it("releases the transition guard when the source mutation rejects", async () =>
     ).find((tab) => tab.textContent === "editPanel.positionOptions.static");
     expect(staticTab).toBeDefined();
     await act(async () => {
-      staticTab!.dispatchEvent(
-        new MouseEvent("mousedown", {
-          bubbles: true,
-          button: 0,
-          ctrlKey: false,
-        }),
-      );
-      staticTab!.focus();
+      staticTab?.click();
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
   };
@@ -410,14 +387,7 @@ it("disables source tabs while the source mutation is pending", async () => {
     ).find((tab) => tab.textContent === "editPanel.positionOptions.static");
     expect(staticTab).toBeDefined();
     await act(async () => {
-      staticTab!.dispatchEvent(
-        new MouseEvent("mousedown", {
-          bubbles: true,
-          button: 0,
-          ctrlKey: false,
-        }),
-      );
-      staticTab!.focus();
+      staticTab?.click();
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
   };
@@ -435,9 +405,12 @@ it("disables source tabs while the source mutation is pending", async () => {
       async () => {
         await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
         expect(sourceTabs()).toHaveLength(2);
-        expect(sourceTabs().every((tab) => tab.disabled === disabled)).toBe(
-          true,
-        );
+        expect(
+          sourceTabs().every(
+            (tab) =>
+              (tab.getAttribute("aria-disabled") === "true") === disabled,
+          ),
+        ).toBe(true);
       },
       { timeout: 2_000, interval: 20 },
     );
@@ -488,10 +461,7 @@ it("activates the Static source tab only once for a pointer press", () => {
   expect(staticTab).toBeDefined();
 
   act(() => {
-    staticTab!.dispatchEvent(
-      new MouseEvent("mousedown", { bubbles: true, button: 0 }),
-    );
-    staticTab!.focus();
+    staticTab?.click();
   });
 
   expect(onScreenSourceChange).toHaveBeenCalledTimes(1);

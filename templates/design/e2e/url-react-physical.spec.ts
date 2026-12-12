@@ -744,10 +744,8 @@ test("React URL-backed drag/drop emits semantic handoff and survives coding-agen
       const appearance = page
         .getByRole("heading", { name: "Appearance", exact: true })
         .locator("xpath=ancestor::section");
-      const opacity = appearance.getByRole("combobox", {
-        name: "Opacity",
-        exact: true,
-      });
+      // oracle-change: Opacity renders as a plain text field when no opacity tokens exist
+      const opacity = appearance.getByLabel("Opacity", { exact: true });
       await expect(opacity).toHaveValue("100%");
       await opacity.fill(String(percent));
       await opacity.evaluate((input) => {

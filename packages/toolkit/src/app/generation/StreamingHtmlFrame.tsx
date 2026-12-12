@@ -24,6 +24,13 @@ export interface StreamingHtmlFrameProps {
    * surrounding `GeneratingFrame` accent.
    */
   accent?: string | undefined;
+  /**
+   * App-owned markup for the frame shell's head, ahead of the streaming
+   * script (for example a size-reporting bridge). Keep it stable: a
+   * change rebuilds the frame document. Inserted verbatim, so never pass
+   * streamed or user-authored content.
+   */
+  headMarkup?: string | undefined;
   className?: string | undefined;
   style?: CSSProperties | undefined;
 }
@@ -38,6 +45,7 @@ export function StreamingHtmlFrame({
   title,
   baseHref,
   accent,
+  headMarkup,
   className,
   style,
 }: StreamingHtmlFrameProps) {
@@ -53,8 +61,8 @@ export function StreamingHtmlFrame({
   // claim to be ready, not one the frame was navigated to.
   const token = useMemo(() => frameToken(), [baseHref]);
   const shell = useMemo(
-    () => buildStreamingFrameDocument({ baseHref, token }),
-    [baseHref, token],
+    () => buildStreamingFrameDocument({ baseHref, token, headMarkup }),
+    [baseHref, token, headMarkup],
   );
   // How many times the frame has loaded this document. The first load is the
   // document itself; any later one means a script navigated the frame away.

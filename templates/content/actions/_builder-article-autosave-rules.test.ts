@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import type { DocumentPropertyValue } from "../shared/api";
 import { builderArticleAutosaveOutcomeForError } from "./_builder-article-autosave";
 import {
+  BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
   builderArticleAutosaveAllowsEffect,
   builderArticleAutosaveAllowsPublication,
   builderArticleAutosaveLiveStop,
@@ -50,40 +52,53 @@ describe("Builder article autosave rules", () => {
     }
   });
 
+  const liveSavedAt = 1782328870774;
+  const editorSaving = {
+    ...liveDraft,
+    lastUpdated: liveSavedAt,
+    hasAutosaves: true,
+  };
+  const liveStop = (
+    liveState: BuilderCmsEntryLiveState,
+    options: {
+      baselineValues?: Record<string, DocumentPropertyValue>;
+      readAt?: number | string | null;
+      msSinceLiveSave?: number;
+    } = {},
+  ) =>
+    builderArticleAutosaveLiveStop({
+      liveState,
+      baselineValues: options.baselineValues ?? { published: "draft" },
+      baselineLastUpdated:
+        options.readAt === null
+          ? null
+          : String(options.readAt ?? liveSavedAt - 60_000),
+      now: new Date(
+        liveSavedAt + (options.msSinceLiveSave ?? 30_000),
+      ).toISOString(),
+    });
+
   it("lets a live draft save", () => {
-    expect(
-      builderArticleAutosaveLiveStop({
-        liveState: liveDraft,
-        baselineValues: { published: "draft" },
-      }),
-    ).toBeNull();
+    expect(liveStop(liveDraft, { readAt: liveSavedAt })).toBeNull();
   });
 
   it("stops once the live entry reads as published", () => {
-    expect(
-      builderArticleAutosaveLiveStop({
-        liveState: { ...liveDraft, published: "published" },
-        baselineValues: { published: "draft" },
-      }),
-    ).toMatchObject({
+    expect(liveStop({ ...liveDraft, published: "published" })).toMatchObject({
       errorCode: "builder_autosave_published",
       reason: "published",
     });
   });
 
-  it("waits for editor autosaves Content's own record doesn't account for", () => {
-    expect(
-      builderArticleAutosaveLiveStop({
-        liveState: { ...liveDraft, hasAutosaves: true },
-        baselineValues: { published: "draft" },
-      }),
-    ).toMatchObject({
+  it("waits while Builder's editor is saving a draft Content hasn't read", () => {
+    expect(liveStop(editorSaving)).toMatchObject({
       errorCode: "builder_autosave_editor_changes",
       reason: "builder_editor_changes",
     });
+    expect(liveStop(editorSaving, { readAt: null })).toMatchObject({
+      errorCode: "builder_autosave_editor_changes",
+    });
     expect(
-      builderArticleAutosaveLiveStop({
-        liveState: { ...liveDraft, hasAutosaves: true },
+      liveStop(editorSaving, {
         baselineValues: withBuilderCmsUnpublishedChanges(
           { published: "draft", "data.title": "Saved title" },
           { liveValues: { "data.title": "Draft title" } },
@@ -92,13 +107,54 @@ describe("Builder article autosave rules", () => {
     ).toBeNull();
   });
 
-  it("leaves a missing entry to the live preflight", () => {
+  it("saves once Builder's editor has been quiet for two minutes", () => {
     expect(
-      builderArticleAutosaveLiveStop({
-        liveState: { ...liveDraft, exists: false, published: null },
-        baselineValues: { published: "draft" },
+      liveStop(editorSaving, {
+        msSinceLiveSave: BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS - 1,
+      }),
+    ).not.toBeNull();
+    expect(
+      liveStop(editorSaving, {
+        msSinceLiveSave: BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
       }),
     ).toBeNull();
+  });
+
+  it("ignores a Builder save dated two minutes or more ahead of Content's clock", () => {
+    expect(liveStop(editorSaving, { msSinceLiveSave: -60_000 })).not.toBeNull();
+    expect(
+      liveStop(editorSaving, {
+        msSinceLiveSave: 1 - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+      }),
+    ).not.toBeNull();
+    expect(
+      liveStop(editorSaving, {
+        msSinceLiveSave: -BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+      }),
+    ).toBeNull();
+    expect(
+      liveStop(editorSaving, { msSinceLiveSave: -24 * 60 * 60_000 }),
+    ).toBeNull();
+  });
+
+  it("saves when Content has read Builder's last save, though Builder still marks editor changes", () => {
+    expect(
+      liveStop(editorSaving, { readAt: liveSavedAt, msSinceLiveSave: 1_000 }),
+    ).toBeNull();
+    expect(
+      liveStop(editorSaving, {
+        readAt: new Date(liveSavedAt).toISOString(),
+        msSinceLiveSave: 1_000,
+      }),
+    ).toBeNull();
+  });
+
+  it("leaves a missing entry or update time to the live preflight", () => {
+    expect(
+      liveStop({ ...liveDraft, exists: false, published: null }),
+    ).toBeNull();
+    expect(liveStop({ ...editorSaving, lastUpdated: null })).toBeNull();
+    expect(liveStop({ ...editorSaving, lastUpdated: "not a time" })).toBeNull();
   });
 });
 

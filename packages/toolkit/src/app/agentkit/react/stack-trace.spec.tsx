@@ -123,7 +123,7 @@ describe("StackTrace", () => {
 
     const own = Array.from(
       container.querySelectorAll(
-        ".agentkit-stack-trace-body > ol > .agentkit-stack-frame",
+        ".agentkit-stack-trace-body > div > ol > .agentkit-stack-frame",
       ),
       (frame) => frame.textContent,
     );

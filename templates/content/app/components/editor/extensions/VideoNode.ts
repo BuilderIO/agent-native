@@ -10,6 +10,7 @@ export interface ContentVideoOptions {
   HTMLAttributes: Record<string, unknown>;
   documentId?: string;
   canMutateMedia?: () => boolean;
+  refuseUpload?: () => boolean;
   /** Starts a comment on the whole video at `pos` in `view`. */
   onVideoComment?: (view: EditorView, pos: number, offsetTop: number) => void;
   /** Whether `onVideoComment` can start one on the video at `pos`. */
@@ -67,6 +68,7 @@ export const VideoNode = Node.create<ContentVideoOptions>({
       HTMLAttributes: {},
       documentId: undefined,
       canMutateMedia: undefined,
+      refuseUpload: undefined,
       onVideoComment: undefined,
     };
   },

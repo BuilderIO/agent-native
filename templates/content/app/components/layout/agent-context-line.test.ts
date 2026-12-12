@@ -3,7 +3,11 @@ import type { ContentContextPathEntry } from "@shared/api";
 import { describe, expect, it } from "vitest";
 
 import { SCREEN_DOCUMENT_PREVIEW_CHARS } from "../../../shared/screen-document-preview";
-import { buildAgentContextRows } from "./agent-context-line";
+import {
+  agentContextSendCount,
+  buildAgentContextRows,
+  summarizeAgentContextRows,
+} from "./agent-context-line";
 
 const t = (key: string, options?: Record<string, unknown>) =>
   options ? `${key} ${JSON.stringify(options)}` : key;
@@ -34,13 +38,19 @@ function section(
 const shortPage = { title: "Office hours are back", content: "We meet again." };
 
 describe("buildAgentContextRows", () => {
-  it("lists only the page when nothing else is sent", () => {
+  it("lists the page and the titles of your pages when nothing else is sent", () => {
     expect(buildAgentContextRows(shortPage, undefined, { t })).toEqual([
       {
         key: "page",
         name: "Office hours are back",
         meta: "agentContext.pageAll",
         detail: "agentContext.pageAllDetail",
+      },
+      {
+        key: "your-pages",
+        name: "agentContext.yourPages",
+        meta: "agentContext.yourPagesMeta",
+        detail: "agentContext.yourPagesDetail",
       },
     ]);
   });
@@ -104,6 +114,8 @@ describe("buildAgentContextRows", () => {
       name: "2026 · Blog",
       meta: `agentContext.pagesAbove ${JSON.stringify({ count: 2 })}`,
       detail: `agentContext.pagesAboveDetail ${JSON.stringify({ count: 2 })}`,
+      leaveOutItem: "pages-above",
+      leftOut: false,
     });
   });
 
@@ -125,7 +137,9 @@ describe("buildAgentContextRows", () => {
         { ...shortPage, contextPath, spaceDatabaseId: "files" },
         undefined,
         { t },
-      ).map((row) => row.name);
+      )
+        .filter((row) => row.key !== "your-pages")
+        .map((row) => row.name);
     expect(rowsFor([space])).toEqual(["Office hours are back"]);
     expect(rowsFor([blog, space])).toEqual(["Office hours are back", "Blog"]);
     expect(rowsFor([blog, { ...space, description: "Team notes." }])).toEqual([
@@ -154,6 +168,7 @@ describe("buildAgentContextRows", () => {
     });
     expect(rows.map((row) => [row.key, row.name])).toEqual([
       ["page", "Office hours are back"],
+      ["your-pages", "agentContext.yourPages"],
       ["workspace", "Pinecone Planner"],
       ["instructions", "agentContext.instructions"],
       ["memory", "agentContext.memory"],
@@ -183,7 +198,7 @@ describe("buildAgentContextRows", () => {
     };
     expect(
       buildAgentContextRows(shortPage, preview, { t }).map((row) => row.key),
-    ).toEqual(["page"]);
+    ).toEqual(["page", "your-pages"]);
   });
 
   it("falls back to a generic workspace name", () => {
@@ -199,9 +214,159 @@ describe("buildAgentContextRows", () => {
       t,
       workspaceName: "  ",
     });
-    expect(rows[1]).toMatchObject({
-      key: "workspace",
+    expect(rows.find((row) => row.key === "workspace")).toMatchObject({
       name: "agentContext.workspace",
     });
+  });
+
+  it("doesn’t count the memory rules as your instructions", () => {
+    const preview = {
+      sections: [
+        section("personal", {
+          scope: "personal",
+          path: "memory/INSTRUCTIONS.md",
+        }),
+      ],
+    };
+    expect(
+      buildAgentContextRows(shortPage, preview, { t }).map((row) => row.key),
+    ).toEqual(["page", "your-pages"]);
+  });
+});
+
+describe("leaving things out of a chat", () => {
+  const preview = {
+    sections: [
+      section("organization", { scope: "organization", path: "AGENTS.md" }),
+      section("personal", { scope: "personal", path: "AGENTS.md" }),
+      section("memory", { scope: "personal", path: "memory/MEMORY.md" }),
+    ],
+  };
+  const page = {
+    ...shortPage,
+    contextPath: [
+      { id: "blog", kind: "page", title: "Blog", description: "" },
+    ] as ContentContextPathEntry[],
+  };
+
+  it("offers Leave out on the pages it’s in, your instructions and your memory only", () => {
+    const rows = buildAgentContextRows(page, preview, { t });
+    expect(rows.map((row) => [row.key, row.leaveOutItem])).toEqual([
+      ["page", undefined],
+      ["pages-above", "pages-above"],
+      ["your-pages", undefined],
+      ["workspace", undefined],
+      ["instructions", "personal-instructions"],
+      ["memory", "memory"],
+    ]);
+    expect(summarizeAgentContextRows(rows)).toEqual({
+      more: 5,
+      left: 0,
+      pagesNotRead: false,
+    });
+  });
+
+  it("strikes out what this chat left out and counts it apart", () => {
+    const rows = buildAgentContextRows(page, preview, {
+      t,
+      leftOut: new Set(["pages-above", "memory"]),
+    });
+    expect(
+      rows.map((row) => [row.key, row.leftOut ?? false, row.meta]),
+    ).toEqual([
+      ["page", false, "agentContext.pageAll"],
+      ["pages-above", true, "agentContext.leftOut"],
+      ["your-pages", false, "agentContext.yourPagesMeta"],
+      ["workspace", false, "agentContext.workspaceMeta"],
+      ["instructions", false, "agentContext.instructionsMeta"],
+      ["memory", true, "agentContext.leftOut"],
+    ]);
+    expect(summarizeAgentContextRows(rows)).toEqual({
+      more: 3,
+      left: 2,
+      pagesNotRead: false,
+    });
+  });
+
+  it("locks the pages it’s in when the page it’s in isn’t shared, without naming it", () => {
+    const rows = buildAgentContextRows(
+      { ...shortPage, contextPath: [], parentNotShared: true },
+      undefined,
+      { t, leftOut: new Set(["pages-above"]) },
+    );
+    expect(rows[1]).toEqual({
+      key: "pages-above",
+      name: "agentContext.pagesAboveLocked",
+      meta: "agentContext.pagesAboveLockedMeta",
+      detail: "agentContext.pagesAboveLockedDetail",
+      locked: true,
+    });
+    expect(summarizeAgentContextRows(rows)).toEqual({
+      more: 1,
+      left: 0,
+      pagesNotRead: true,
+    });
+    expect(rows[2]).toMatchObject({
+      key: "your-pages",
+      detail: "agentContext.yourPagesDetail",
+    });
+  });
+
+  it("lists the pages it did read when it stopped higher up", () => {
+    const rows = buildAgentContextRows(
+      { ...page, parentNotShared: true },
+      undefined,
+      { t },
+    );
+    expect(rows[1]).toMatchObject({ key: "pages-above", name: "Blog" });
+    expect(rows[1]).not.toHaveProperty("locked");
+  });
+
+  it("lists the titles of your pages right after the pages it’s in, with no Leave out", () => {
+    const rows = buildAgentContextRows(page, preview, { t });
+    expect(rows[2]).toEqual({
+      key: "your-pages",
+      name: "agentContext.yourPages",
+      meta: "agentContext.yourPagesMeta",
+      detail: "agentContext.yourPagesDetail",
+    });
+  });
+
+  it("says the pages it’s in are out of your pages’ titles once this chat left them out", () => {
+    const detailWith = (leftOut: string[]) =>
+      buildAgentContextRows(page, preview, {
+        t,
+        leftOut: new Set(leftOut),
+      }).find((row) => row.key === "your-pages")?.detail;
+    expect(detailWith(["pages-above"])).toBe(
+      "agentContext.yourPagesDetailPagesAboveLeftOut",
+    );
+    expect(detailWith(["memory"])).toBe("agentContext.yourPagesDetail");
+    expect(
+      buildAgentContextRows(shortPage, preview, {
+        t,
+        leftOut: new Set(["pages-above"]),
+      }).find((row) => row.key === "your-pages")?.detail,
+    ).toBe("agentContext.yourPagesDetail");
+  });
+});
+
+describe("agentContextSendCount", () => {
+  const idle = { runs: { "run-1": {} } };
+
+  it("grows when a send starts a run", () => {
+    expect(agentContextSendCount(undefined)).toBe(0);
+    expect(agentContextSendCount(idle)).toBe(1);
+    expect(agentContextSendCount({ runs: { ...idle.runs, "run-2": {} } })).toBe(
+      2,
+    );
+  });
+
+  it("waits for a queued message to start its run", () => {
+    const queued = { ...idle, queuedMessages: [{ id: "message-3" }] };
+    expect(agentContextSendCount(queued)).toBe(agentContextSendCount(idle));
+    expect(agentContextSendCount({ runs: { ...idle.runs, "run-3": {} } })).toBe(
+      2,
+    );
   });
 });

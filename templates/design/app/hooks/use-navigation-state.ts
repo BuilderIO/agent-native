@@ -33,6 +33,7 @@ export interface NavigationState {
   leftPanel?: DesignLeftPanel | "tokens";
   panel?: DesignLeftPanel | "tokens";
   fileId?: string;
+  pageId?: string;
   screenId?: string;
   filename?: string;
   screen?: string;
@@ -40,6 +41,8 @@ export interface NavigationState {
   zoom?: number;
   tool?: string;
   interactDevice?: string;
+  interactFormat?: "responsive" | "fixed";
+  interactOrientation?: "portrait" | "landscape";
   interactTheme?: InteractThemeMode;
   path?: string;
   search?: string;
@@ -60,6 +63,8 @@ export interface DesignEditorCommand {
   zoom?: number;
   tool?: string;
   interactDevice?: string;
+  interactFormat?: "responsive" | "fixed";
+  interactOrientation?: "portrait" | "landscape";
   interactTheme?: InteractThemeMode;
   path?: string;
   issuedAt: number;
@@ -137,6 +142,7 @@ export function editorPathFromCommand(cmd: NavigationState): string | null {
   if (leftPanel) params.set("panel", leftPanel);
   const screen = cmd.fileId ?? cmd.screenId ?? cmd.filename ?? cmd.screen;
   if (screen) params.set("screen", screen);
+  if (cmd.pageId) params.set("page", cmd.pageId);
   if (cmd.selection) params.set("selection", cmd.selection);
   if (typeof cmd.zoom === "number" && Number.isFinite(cmd.zoom)) {
     params.set("zoom", String(cmd.zoom));
@@ -201,6 +207,10 @@ export function editorCommandFromNavigate(
   const tool = normalizeDesignTool(cmd.tool);
   if (tool) command.tool = tool;
   if (cmd.interactDevice) command.interactDevice = cmd.interactDevice;
+  if (cmd.interactFormat) command.interactFormat = cmd.interactFormat;
+  if (cmd.interactOrientation) {
+    command.interactOrientation = cmd.interactOrientation;
+  }
   if (cmd.interactTheme) command.interactTheme = cmd.interactTheme;
   return command;
 }
@@ -258,6 +268,8 @@ export function useNavigationState(enabled = true) {
         if (screen) state.screen = screen;
         const fileId = searchParams.get("fileId");
         if (fileId) state.fileId = fileId;
+        const pageId = searchParams.get("page");
+        if (pageId) state.pageId = pageId;
         const filename = searchParams.get("filename");
         if (filename) state.filename = filename;
         const selection = searchParams.get("selection");

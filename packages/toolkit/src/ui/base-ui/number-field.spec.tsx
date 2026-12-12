@@ -32,6 +32,26 @@ function scrub(movementX: number) {
 }
 
 describe("Number Field part", () => {
+  it("keeps the input render state and frame styling in sync when stepping", () => {
+    render(
+      <NumberField
+        aria-label="Columns"
+        defaultValue={1}
+        className={({ value }) => (value === 1 ? "single" : "multiple")}
+        style={({ value }) => ({ order: value ?? 0 })}
+        render={(props, state) => <input {...props} data-count={state.value} />}
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Columns" });
+    const frame = input.closest<HTMLElement>(".number-field");
+    expect(frame?.classList.contains("single")).toBe(true);
+    expect(frame?.style.order).toBe("1");
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(input.dataset.count).toBe("2");
+    expect(frame?.classList.contains("multiple")).toBe(true);
+    expect(frame?.style.order).toBe("2");
+  });
+
   it("draws Input's frame at surface by default, with the input bare inside it", () => {
     render(<NumberField aria-label="Quantity" defaultValue={2} />);
     const input = screen.getByRole("textbox", { name: "Quantity" });
@@ -335,6 +355,89 @@ describe("Number Field part", () => {
       27,
       expect.objectContaining({ reason: "scrub" }),
     );
+  });
+
+  it("measures a scrub by pointer travel when the reported movement disagrees with it", () => {
+    const commit = vi.fn();
+    render(
+      <NumberField
+        aria-label="Width"
+        defaultValue={40}
+        onValueCommitted={commit}
+      >
+        <NumberFieldScrubArea>
+          <label>Width</label>
+        </NumberFieldScrubArea>
+      </NumberField>,
+    );
+    fireEvent.pointerDown(screen.getByText("Width"), {
+      pointerId: 7,
+      button: 0,
+      clientX: 80,
+    });
+    fireEvent.pointerMove(window, {
+      pointerId: 7,
+      clientX: 85,
+      movementX: -1308,
+    });
+    fireEvent.pointerUp(window, { pointerId: 7, clientX: 85 });
+    expect(screen.getByRole("textbox", { name: "Width" })).toHaveProperty(
+      "value",
+      "45",
+    );
+  });
+
+  it("measures a locked scrub by reported movement because a locked pointer reports no position", () => {
+    let locked: Element | null = null;
+    Object.defineProperty(document, "pointerLockElement", {
+      configurable: true,
+      get: () => locked,
+    });
+    render(
+      <NumberField aria-label="Width" defaultValue={40}>
+        <NumberFieldScrubArea>
+          <label>Width</label>
+        </NumberFieldScrubArea>
+      </NumberField>,
+    );
+    fireEvent.pointerDown(screen.getByText("Width"), {
+      pointerId: 7,
+      button: 0,
+      clientX: 120,
+    });
+    locked = document.body;
+    fireEvent.pointerMove(window, { pointerId: 7, clientX: 0, movementX: 5 });
+    fireEvent.pointerMove(window, { pointerId: 7, clientX: 0, movementX: 6 });
+    fireEvent.pointerUp(window, { pointerId: 7, clientX: 0 });
+    Reflect.deleteProperty(document, "pointerLockElement");
+    expect(screen.getByRole("textbox", { name: "Width" })).toHaveProperty(
+      "value",
+      "51",
+    );
+  });
+
+  it("declines pointer lock for an automated browser so a drag is measured by pointer travel", () => {
+    Object.defineProperty(navigator, "webdriver", {
+      configurable: true,
+      value: true,
+    });
+    const lock = vi.fn(() => Promise.resolve());
+    document.body.requestPointerLock = lock;
+    render(
+      <NumberField aria-label="Width" defaultValue={40}>
+        <NumberFieldScrubArea>
+          <label>Width</label>
+        </NumberFieldScrubArea>
+      </NumberField>,
+    );
+    fireEvent.pointerDown(screen.getByText("Width"), {
+      pointerId: 7,
+      button: 0,
+    });
+    expect(document.body.requestPointerLock).not.toBe(lock);
+    fireEvent.pointerUp(window, { pointerId: 7 });
+    Reflect.deleteProperty(navigator, "webdriver");
+    expect(document.body.requestPointerLock).toBe(lock);
   });
 
   it("cancels once when a controlled field becomes read-only during a scrub", async () => {

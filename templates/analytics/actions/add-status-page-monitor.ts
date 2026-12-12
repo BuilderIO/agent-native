@@ -23,6 +23,7 @@ export default defineAction({
       .optional()
       .describe("Opt in to publicly showing this monitor's URL/host."),
   }),
+  mcpTool: false,
   run: async ({ id, monitorId, displayName, showUrl }) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

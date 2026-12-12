@@ -1,4 +1,5 @@
 import { Button as BaseButton } from "@base-ui/react/button";
+import { IconArrowsHorizontal, IconArrowsVertical } from "@tabler/icons-react";
 import type { ComponentPropsWithoutRef } from "react";
 
 import { cn } from "../../utils.js";
@@ -107,6 +108,7 @@ export function ConstraintPreview({
 }
 
 function AxisSelect<Mode extends Horizontal | Vertical>({
+  axis,
   options,
   value,
   name,
@@ -114,6 +116,7 @@ function AxisSelect<Mode extends Horizontal | Vertical>({
   disabled,
   onChange,
 }: {
+  axis: "horizontal" | "vertical";
   options: readonly Mode[];
   value: Mode | "mixed";
   name: string;
@@ -128,12 +131,16 @@ function AxisSelect<Mode extends Horizontal | Vertical>({
       items={items}
       value={value === "mixed" ? null : value}
       disabled={disabled}
-      size="sm"
       onValueChange={(mode) => {
         if (mode !== null) onChange(mode);
       }}
     >
-      <SelectTrigger variant="soft">
+      <SelectTrigger>
+        {axis === "horizontal" ? (
+          <IconArrowsHorizontal className="constraint-axis-icon" />
+        ) : (
+          <IconArrowsVertical className="constraint-axis-icon" />
+        )}
         <SelectValue placeholder={labels.mixed} />
       </SelectTrigger>
       <InspectorSelectPopup>
@@ -178,6 +185,7 @@ export function ConstraintControls({
     >
       <div className="constraint-axes">
         <AxisSelect
+          axis="horizontal"
           options={horizontal}
           value={value.horizontal}
           name={copy.horizontal}
@@ -186,6 +194,7 @@ export function ConstraintControls({
           onChange={(horizontal) => onChange({ horizontal })}
         />
         <AxisSelect
+          axis="vertical"
           options={vertical}
           value={value.vertical}
           name={copy.vertical}

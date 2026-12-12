@@ -80,6 +80,7 @@ const esES = {
   header: {
     docs: "Documentos",
     templates: "Apps",
+    download: "Descargar",
     skills: "Habilidades",
     searchAria: "Buscar en la documentación",
     searchPlaceholder: "Buscar docs...",
@@ -620,11 +621,40 @@ const esES = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Correo",
+        description: "Lee, organiza y responde a tus correos.",
+      },
+      calendar: {
+        name: "Calendario",
+        description: "Planifica tu semana y programa reuniones.",
+      },
+      content: {
+        name: "Documentos",
+        description: "Escribe y organiza documentos compartidos.",
+      },
+      "team-chat": {
+        name: "Chat de equipo",
+        description:
+          "Organiza las conversaciones del equipo en canales e hilos.",
+      },
+      design: {
+        name: "Diseño",
+        description: "Convierte una idea en un prototipo interactivo.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Graba tu pantalla y comparte la explicación.",
+      },
+    },
     title: "Aplicaciones nativas del agente de código abierto de su propiedad",
     eyebrow:
       "Empieza con una app funcional y deja que el agente la evolucione.",
     body: "Puedes personalizarlo todo.",
     firstPartyTitle: "Creado por Agent-Native",
+    downloadDesktopApp: "Descargar la aplicación de escritorio",
+    legacyApps: "Apps anteriores",
     community:
       "¿Prefieres una app en blanco? Empieza desde cero con la guía del framework.",
     createYourOwn: "Empezar desde cero",
@@ -2270,28 +2300,12 @@ const esES = {
     runFromSource: "Crea el tuyo",
     runFromSourceBody:
       "Crea una app de Agent-Native desde la línea de comandos y ejecútala localmente en macOS, Windows o Linux.",
+    comingSoon: "Próximamente",
     platforms: {
       mac: {
         primary: "Descargar para Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Descargar para Windows",
-        alternative: "ARM64",
-        gridPrimary: "Instalador x64",
-        gridAlternative: "Instalador Arm64",
-        note: "Windows 10 o posterior.",
-      },
-      linux: {
-        primary: "Descargar archivo de Linux",
-        appImage: "Descargar AppImage",
-        deb: "Descargar .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "El archivo comprimido funciona sin FUSE. AppImage puede requerir FUSE 2 en algunas distribuciones.",
       },
     },
   },
@@ -2686,6 +2700,7 @@ const esES = {
     databaseProviders: "Proveedores de bases de datos",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2693,6 +2708,7 @@ const esES = {
     internationalization: "Internacionalización",
     localFileMode: "Modo de archivos locales",
     fileUploads: "Subidas de archivos",
+    stagedUploads: "Subidas escalonadas",
     deployment: "Despliegue",
     deploymentOverview: "Resumen",
     deploymentProviders: "Proveedores de hosting",

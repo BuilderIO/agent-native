@@ -36,6 +36,15 @@ export const authConfig = z.object({
       env: "RUNNER_SESSION_ALLOWED_EMAILS",
       doc: "Comma-separated existing accounts the automated test-runner sign-in route may sign in. Empty keeps the route off.",
     }),
+  skipEmailVerification: z
+    .boolean()
+    .optional()
+    .meta({
+      env: "AUTH_SKIP_EMAIL_VERIFICATION",
+      envParse: (raw: string) =>
+        !["", "0", "false"].includes(raw.trim().toLowerCase()),
+      doc: "Override the local email verification default. An empty value, 0, or false disables the skip. Hosted signup uses requireEmailVerification instead.",
+    }),
   requireEmailVerification: z.boolean().optional().meta({
     env: "AUTH_REQUIRE_EMAIL_VERIFICATION",
     doc: "Whether password signup must verify email before a session. Unset: hosted deployments verify with a provider and skip verification without one; local development skips it. Setting false accepts unverified email in production. Email remains optional.",

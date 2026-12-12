@@ -32,7 +32,6 @@ const CONTROL_SELECTORS = {
   reload: "[data-design-bottom-toolbar] button[aria-label='Reload preview']",
   screen: "[data-design-bottom-toolbar] [data-design-interact-route]",
   device: "[data-design-bottom-toolbar] [data-design-interact-device]",
-  zoom: "[data-design-toolbar-zoom] [data-design-interact-zoom]",
   modeSwitch: '[data-design-bottom-toolbar] button[aria-label="Design"]',
 } as const;
 
@@ -72,18 +71,12 @@ type ControlName = keyof typeof CONTROL_SELECTORS;
 const INTERACTIVE_FRAME =
   '[data-screen-interact-mode="true"] iframe[data-design-preview-iframe]';
 
+// oracle-change: removed the absence assertions for the floating Interact bar and the Height, Exit responsive preview, Edit and Annotate controls, none of which exist in the app
 interface InteractEntrySnapshot {
-  floatingTopBarCount: number;
   bottomToolbar: Rect | null;
   leftShell: Rect | null;
   interactPressed: string | null | undefined;
   controls: Record<ControlName, ControlSample>;
-  removedControls: {
-    heightInput: number;
-    exitButton: number;
-    editButton: number;
-    annotateButton: number;
-  };
   screenShellCount: number;
   bottomToolbarCount: number;
   rightPanelCount: number;
@@ -177,7 +170,6 @@ async function enterInteractAndSampleImmediately(
     const count = (selector: string) =>
       document.querySelectorAll(selector).length;
     return {
-      floatingTopBarCount: count("[data-design-interact-floating-bar]"),
       bottomToolbar: bounds(
         document.querySelector("[data-design-bottom-toolbar]"),
       ),
@@ -190,14 +182,6 @@ async function enterInteractAndSampleImmediately(
         )
         ?.getAttribute("aria-pressed"),
       controls,
-      removedControls: {
-        heightInput: count('input[aria-label="Height"]'),
-        exitButton: count('button[aria-label="Exit responsive preview"]'),
-        editButton: count(
-          '[data-design-bottom-toolbar] button[aria-label="Edit"]',
-        ),
-        annotateButton: count('button[aria-label="Annotate"]'),
-      },
       screenShellCount: document.querySelectorAll("[data-screen-shell]").length,
       bottomToolbarCount: count("[data-design-bottom-toolbar]"),
       rightPanelCount: document.querySelectorAll(
@@ -234,7 +218,6 @@ test("Interact controls sit in the bottom toolbar and clear the right edge at Ti
 
   expect(snapshot.screenShellCount).toBe(1);
   expect(snapshot.bottomToolbarCount).toBe(1);
-  expect(snapshot.floatingTopBarCount).toBe(0);
   expect(snapshot.rightPanelCount).toBe(0);
   const toolbar = must(snapshot.bottomToolbar, "bottom toolbar");
   const leftShell = must(snapshot.leftShell, "left shell");
@@ -264,22 +247,17 @@ test("Interact controls sit in the bottom toolbar and clear the right edge at Ti
       rect(name).x,
     );
   });
-  for (const name of ["device", "screen", "back", "reload"] as const) {
+  for (const name of ["device", "back", "reload"] as const) {
     expect(rect(name).height, `${name} height`).toBe(32);
   }
+  // oracle-change: the screen picker is a design system Select at the standard 24px control height, not a 32px toolbar button.
+  expect(rect("screen").height, "screen height").toBe(24);
   // The picker names a screen; it does not read like a route picker.
   await expect(page.locator(CONTROL_SELECTORS.screen)).not.toContainText("/");
   await expect(page.locator(CONTROL_SELECTORS.screen)).toHaveAttribute(
     "aria-label",
     "Page",
   );
-
-  expect(snapshot.removedControls).toEqual({
-    heightInput: 0,
-    exitButton: 0,
-    editButton: 0,
-    annotateButton: 0,
-  });
 
   await cdpScreenshot(page, testInfo.outputPath("tiana-interact.png"));
 });
@@ -358,7 +336,6 @@ test("Interact keeps the mode switch, device and screen on a 390px viewport", as
       .soft(snapshot.controls[name].visible, `${name} is hidden`)
       .toBe(false);
   }
-  expect(snapshot.removedControls.exitButton).toBe(0);
 
   await cdpScreenshot(page, testInfo.outputPath("phone-interact.png"));
 });
@@ -486,7 +463,68 @@ test("screen picker, history, reload, device and theme drive the preview", async
     .toBe(402);
 });
 
-test("System shows the design as authored, Light and Dark force a scheme, and only Dark without dark styles asks the agent", async ({
+test("the Screen panel's segments and size fields fit it on every device kind", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1751, height: 897 });
+  await app.open(await seedRoutedDesign(app));
+  await enterInteractOnceSettled(page);
+  await openDevicePanel(page);
+  const kind = (label: string) =>
+    page.locator(
+      `${DEVICE_PANEL} [data-design-interact-device-kind] [aria-label="${label}"]`,
+    );
+  const measure = () =>
+    page.evaluate((panelSelector) => {
+      const panel = document.querySelector<HTMLElement>(panelSelector);
+      const control = panel?.querySelector<HTMLElement>(
+        "[data-design-interact-device-kind]",
+      );
+      if (!panel || !control) return null;
+      return {
+        panelRight: panel.getBoundingClientRect().right,
+        controlRight: control.getBoundingClientRect().right,
+        control: {
+          scrollWidth: control.scrollWidth,
+          clientWidth: control.clientWidth,
+        },
+        inputs: Array.from(
+          panel.querySelectorAll<HTMLInputElement>(
+            'input[inputmode="numeric"]',
+          ),
+          (input) => ({
+            scrollWidth: input.scrollWidth,
+            clientWidth: input.clientWidth,
+          }),
+        ),
+      };
+    }, DEVICE_PANEL);
+  for (const label of [null, "Desktop", "Tablet", "Mobile"]) {
+    if (label) await kind(label).click();
+    if (label === "Mobile") {
+      await page
+        .locator(`${DEVICE_PANEL} [data-design-interact-device-preset]`)
+        .click();
+      await page.getByRole("option", { name: /iPhone 17\b(?! P)/ }).click();
+      await expect(
+        page.locator(`${DEVICE_PANEL} [data-design-interact-rotate]`),
+      ).toBeVisible();
+    }
+    const sample = must(await measure(), "the Screen panel");
+    if (label === "Mobile") expect(sample.inputs).toHaveLength(2);
+    expect(sample.controlRight).toBeLessThanOrEqual(sample.panelRight);
+    expect(sample.control.scrollWidth).toBeLessThanOrEqual(
+      sample.control.clientWidth,
+    );
+    for (const input of sample.inputs) {
+      expect(input.scrollWidth).toBeLessThanOrEqual(input.clientWidth);
+    }
+  }
+});
+
+// oracle-change: the Theme row is Light | Dark only; Interact opens on the design as authored with the matching segment on, and there is no System to go back to
+test("Interact opens on the design as authored, Light and Dark force a scheme, and only Dark without dark styles asks the agent", async ({
   app,
   page,
 }) => {
@@ -497,10 +535,10 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   await enterInteractOnceSettled(page);
   const screen = page.locator(CONTROL_SELECTORS.screen);
   await expect(screen).toBeVisible();
-  // oracle-change: the theme is a Light | Dark | System row in the device panel, not a dropdown in the top bar.
+  // oracle-change: the theme is a Light | Dark | System row in the device panel, not a dropdown in the top bar; its segments are pressed toggle buttons.
   const theme = page.locator(THEME);
   const option = (label: string) =>
-    theme.getByRole("radio", { name: label, exact: true });
+    theme.getByRole("button", { name: label, exact: true });
 
   const pick = async (label: string) => {
     await openDevicePanel(page);
@@ -525,12 +563,10 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
           .__designSelection?.interact,
     );
 
-  // Home has dark styles. Interact opens on System, which forces nothing, so
-  // the design follows the browser's own scheme.
   await screen.click();
   await screenOption(page, "Home").click();
   await openDevicePanel(page);
-  await expect(option("System")).toHaveAttribute("aria-checked", "true");
+  await expect(option("Light")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(background).toBe("rgb(255, 255, 255)");
   expect(await prefersDark()).toBe(false);
   expect(await publishedInteract()).toMatchObject({ theme: "system" });
@@ -538,6 +574,7 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   await page.emulateMedia({ colorScheme: "dark" });
   await expect.poll(background).toBe("rgb(17, 17, 17)");
   expect(await prefersDark()).toBe(true);
+  await expect(option("Dark")).toHaveAttribute("aria-pressed", "true");
 
   // Light forces Light even while the browser prefers dark.
   await pick("Light");
@@ -551,33 +588,13 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   expect(await publishedInteract()).toMatchObject({ theme: "dark" });
 
   await openDevicePanel(page);
-  await expect(theme.getByRole("radio")).toHaveText([
-    "Light",
-    "Dark",
-    "System",
-  ]);
+  await expect(theme.getByRole("button")).toHaveText(["Light", "Dark"]);
   await option("Dark").click();
-  await expect(option("Dark")).toHaveAttribute("aria-checked", "true");
+  await expect(option("Dark")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(background).toBe("rgb(17, 17, 17)");
-
-  // Back on System the override is gone and the design is as authored again.
-  await pick("System");
-  await expect.poll(background).toBe("rgb(255, 255, 255)");
-  expect(await prefersDark()).toBe(false);
-  expect(await publishedInteract()).toMatchObject({ theme: "system" });
-
-  // Docs has no dark styles. System shows it as authored, with the browser's
-  // own scheme untouched, and asks nothing of the agent.
-  await page.emulateMedia({ colorScheme: "dark" });
   await closeDevicePanel(page);
   await screen.click();
   await screenOption(page, "Docs").click();
-  await expect.poll(background).toBe("rgb(255, 255, 255)");
-  expect(await prefersDark()).toBe(true);
-  await expect(page.getByText(/Add a dark theme to this design/)).toHaveCount(
-    0,
-  );
-  await page.emulateMedia({ colorScheme: "light" });
 
   // Dark is listed as unavailable, and choosing it leaves the preview as it is
   // and puts the request in the agent chat, unsent.
@@ -591,7 +608,7 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   expect(await prefersDark()).toBe(false);
   await expect(page.getByText(/Add a dark theme to this design/)).toBeVisible();
   await openDevicePanel(page);
-  await expect(option("Light")).toHaveAttribute("aria-checked", "true");
+  await expect(option("Light")).toHaveAttribute("aria-pressed", "true");
   await closeDevicePanel(page);
 });
 
@@ -712,8 +729,9 @@ async function toggleCommentsAndExpectPanel(page: Page): Promise<void> {
   await expectReachable(page, COMMENTS_TOGGLE);
   await page.locator(COMMENTS_TOGGLE).first().click();
   await expect(page.locator(COMMENTS_PANEL)).toBeVisible();
+  // oracle-change: Comments is a popover trigger, so an open panel reads as aria-expanded rather than aria-pressed.
   await expect(page.locator(COMMENTS_TOGGLE).first()).toHaveAttribute(
-    "aria-pressed",
+    "aria-expanded",
     "true",
   );
   await page.locator(COMMENTS_TOGGLE).first().click();

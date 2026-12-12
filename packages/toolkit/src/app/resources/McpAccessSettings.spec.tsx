@@ -339,7 +339,9 @@ describe("MCP client setup", () => {
     await open("Claude");
     expect(container.textContent).toContain("herramientas de Agent-Native");
     expect(link("Añadir a Claude")).toBeDefined();
-    expect(container.textContent).toContain("Haz clic en Añadir a Claude.");
+    expect(container.textContent).toContain(
+      "Selecciona Añadir a Claude para abrir Connectors.",
+    );
     await act(async () =>
       [...container.querySelectorAll("button")]
         .find((item) => item.textContent === "Configuración manual")

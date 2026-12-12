@@ -6,6 +6,7 @@ import {
   loadReviewAgentRequest,
   parseReviewAgentResult,
   postReviewAgentComment,
+  readReviewThreadRoot,
   refuse,
   requireRequesterEmail,
   requireScopedRequest,
@@ -15,6 +16,7 @@ import {
   transitionReviewAgentRequest,
 } from "../server/lib/review-agent.js";
 import { REVIEW_AGENT_INTENTS } from "../shared/review-agent.js";
+import { reviewNodeReference } from "../shared/review-node-reference.js";
 
 const errors = defineActionErrors(
   "sign_in_required",
@@ -64,8 +66,21 @@ export default defineAction({
   outputSchema: z.object({
     request: reviewAgentRequestSchema,
     commentId: z.string(),
+    targetNodeId: z
+      .string()
+      .nullable()
+      .describe(
+        "The node id the thread is attached to, or null for a thread on empty canvas.",
+      ),
   }),
   run: async (args, ctx) => {
+    const targetNodeIdFor = async (row: {
+      designId: string;
+      threadId: string;
+    }) => {
+      const root = await readReviewThreadRoot(row.designId, row.threadId);
+      return root ? reviewNodeReference(root).targetNodeId : null;
+    };
     const email = requireRequesterEmail();
     const needsInput = args.needsInput === true;
     const { row, run, replay } = await requireScopedRequest({
@@ -88,6 +103,7 @@ export default defineAction({
       return {
         request: serializeReviewAgentRequest(row, email),
         commentId: posted,
+        targetNodeId: await targetNodeIdFor(row),
       };
     }
 
@@ -121,11 +137,13 @@ export default defineAction({
       return {
         request: serializeReviewAgentRequest(current, email),
         commentId,
+        targetNodeId: await targetNodeIdFor(row),
       };
     }
     return {
       request: serializeReviewAgentRequest(finished, email),
       commentId,
+      targetNodeId: await targetNodeIdFor(row),
     };
   },
 });

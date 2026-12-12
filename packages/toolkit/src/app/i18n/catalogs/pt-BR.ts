@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Somente administradores podem convidar outras pessoas. Peça ajuda ao seu administrador para convidá-las ou peça que ele também torne você administrador.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Somente administradores podem convidar membros",
+  "settingsOrg.invitationPolicyInvalid":
+    "A configuração de convites salva é inválida, então só administradores podem convidar. Escolha uma opção para repará-la.",
   "settingsApiKeys.approvedOrigins": "Origens aprovadas",
   "settingsApiKeys.originsHint":
     "Uma origem HTTPS exata por linha. Vazio bloqueia o encaminhamento. HTTP local é permitido.",
@@ -30,6 +34,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "Não foi possível carregar o contexto.",
   "composer.contextLinkRequired": "Insira um link.",
   "composer.submitFailed": "Não foi possível enviar. Tente novamente.",
+  "composer.buildingDesignChanges": "Criando alterações de design",
+  "composer.cancelSend": "Cancelar",
   "composer.attachmentsRemainAfterSubmit":
     "A mensagem foi enviada, mas ainda há anexos. Remova-os antes de enviar novamente.",
   "composer.addContext": "Adicionar contexto",
@@ -68,6 +74,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Tempo esgotado",
   "agent.failureReason.response": "Sem resultado útil",
   "agent.closed": "encerrou",
+  "approvals.noApprovals": "Sem aprovações",
+  "approvals.noApprovalsDescription":
+    "Executar ações sem perguntar, no chat deste app e para agentes que você conecta de fora. Ações bloqueadas continuam perguntando, e agentes externos continuam passando pela página de revisão quando uma ação exige.",
+  "approvals.actionsTitle": "Ações que podem perguntar",
+  "approvals.actionsDescription":
+    "Escolha quais ações perguntam antes de rodar no chat deste app. Agentes que você conecta de fora, como o Claude Code, continuam perguntando, a menos que “Sem aprovações” esteja ativado.",
+  "approvals.ask": "Perguntar",
+  "approvals.dontAsk": "Não perguntar",
+  "approvals.someCalls": "Pergunta em algumas chamadas",
+  "approvals.locked": "Bloqueada",
+  "approvals.lockedReason":
+    "O app não deixa você desativar isso. Ele pergunta sempre que esta ação precisa de aprovação.",
+  "approvals.coveredByNoApprovals":
+    "Não pergunta enquanto “Sem aprovações” estiver ativado.",
+  "approvals.saveError": "Não foi possível salvar esta escolha. Tente de novo.",
+  "approvals.loadError": "Não foi possível carregar as ações.",
+  "approvals.retry": "Tentar de novo",
+  "approvals.empty": "Nenhuma ação deste app pede aprovação.",
+  "approvals.askLabel": "Perguntar antes de executar {{action}}",
   "approval.alwaysAllow": "Sempre permitir",
   "approval.alwaysAllowHint": "Aprovar e sempre permitir este comando exato",
   "approval.alwaysAllowAction": "Sempre permitir esta ação",
@@ -138,6 +163,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Ainda não apareceu um resumo. Você pode tentar novamente, mas o agente ainda pode estar trabalhando.",
   "onboarding.back": "Voltar",
+  "onboarding.authSocialSignInLabel": "Configurar o login social no host",
+  "onboarding.authSocialSignInDescription":
+    "Defina GOOGLE_SIGN_IN_CLIENT_ID e GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET, para o login com Google. Defina GITHUB_CLIENT_ID e GITHUB_CLIENT_SECRET para o login com GitHub.",
   "onboarding.chooseRole": "Escolha sua função",
   "onboarding.customizeRole": "Vamos personalizar isso para você.",
   "onboarding.roleQuestion": "O que melhor descreve sua função?",
@@ -254,6 +282,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Use o Builder.io (gratuito) ou configure seu próprio armazenamento de objetos compatível com S3.",
   "onboarding.fileStorage.reconnectBuilder": "Usar Builder.io",
   "onboarding.fileStorage.custom": "Usar chaves personalizadas",
+  "onboarding.fileStorage.setUp": "Configurar armazenamento",
   "onboarding.fileStorage.customDescription":
     "Configure um bucket compatível com S3 com uma URL pública estável.",
   "onboarding.capability.voiceInput.label": "Entrada de voz",
@@ -299,6 +328,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agente",
   "common.you": "Você",
   "agentPanel.mode": "Modo",
+  "agentPanel.hostChatFailed":
+    "Não foi possível enviar para o chat. Tente novamente.",
+  "agentPanel.hostChatDraft":
+    "Este chat não aceita rascunhos. Digite sua solicitação no chat.",
+  "agentPanel.hostChatAttachments": "Este chat não pode receber estes anexos.",
+  "agentPanel.hostChatTextOnly":
+    "Somente o texto foi enviado. Este chat não pode receber anexos.",
   "agentPanel.uiMode": "Interface",
   "agentPanel.keyScope": "Escopo da chave",
   "agentPanel.personalKeyScope": "Pessoal",
@@ -936,7 +972,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "Esta execução não pode mais ser continuada. Envie uma mensagem para seguir.",
   "errorMessages.invalidAttachmentNamed":
-    "O provedor do modelo rejeitou {{name}} porque o formato ou o tamanho não é compatível. Para imagens, exporte um PNG, JPEG, GIF ou WebP menor; para documentos, use um formato compatível ou cole o texto relevante e tente novamente.",
+    "O provedor do modelo não conseguiu ler {{name}}. Para imagens, use um PNG, JPEG, GIF ou WebP menor; para documentos, use um formato compatível ou cole o texto relevante. Se for uma URL, confira se ela está acessível publicamente e não expirou antes de anexá-la novamente.",
   "recovery.resendVerificationEmail":
     "Reenviar e-mail de verificação da conta do aplicativo",
   "recovery.sendingVerificationEmail": "Enviando...",
@@ -961,6 +997,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "Bifurcando...",
   "recovery.newChatHint":
     "Se a nova tentativa resultar no mesmo erro, inicie uma nova sessão de chat e continue a partir das alterações já realizadas.",
+  "recovery.peerEndpointBlocked": "Conexão com o outro agente bloqueada",
+  "recovery.peerEndpointBlockedHint":
+    "A política de rede bloqueou o endereço configurado do outro agente. Um administrador do espaço de trabalho pode verificar a conexão.",
+  "recovery.timeoutHistory": "Histórico de tempo limite excedido",
   "recovery.backgroundTimeout":
     "A execução anterior do agente em segundo plano atingiu o limite de tempo antes de terminar. O trabalho parcial foi preservado; continue ou tente novamente a partir daqui.",
   "recovery.noProgress":
@@ -1320,6 +1360,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agentes Conectados",
   "mentions.sections.files": "Arquivos",
   "mentions.sections.other": "Outro",
+  "mentions.keyHintClose": "esc fechar",
+  "mentions.keyHintMove": "↑↓ mover",
+  "mentions.keyHintPick": "↵ marcar",
   "mentions.skills": "Habilidades",
   "mentions.typeToSearch": "Digite para pesquisar...",
   "pastedText.characters": "{{formattedCount}} caracteres",
@@ -1463,7 +1506,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "O modelo rejeitou um arquivo anexado, então esta mensagem nunca foi enviada. Remova o anexo e tente novamente: um PDF, um arquivo de texto simples ou uma imagem JPEG, PNG, GIF ou WebP é lido diretamente; outros formatos precisam ser enviados e vinculados.",
   "errorMessages.invalidAttachment":
-    "O provedor do modelo rejeitou este anexo por causa do formato ou tamanho. Para imagens, exporte uma versão menor em PNG, JPEG, GIF ou WebP; para documentos, use um formato de arquivo compatível ou cole o texto relevante e anexe novamente.",
+    "O provedor do modelo não conseguiu ler este anexo. Para imagens, use um PNG, JPEG, GIF ou WebP menor; para documentos, use um formato compatível ou cole o texto relevante. Se for uma URL, confira se ela está acessível publicamente e não expirou antes de anexá-la novamente.",
   "errorMessages.noProviderConnected":
     "Nenhum provedor LLM está conectado. Abra Configurações > Agente > Provedores de IA e conecte o Builder.io ou adicione uma chave de provedor.",
   "errorMessages.openBuilderSpaceSettings":
@@ -3008,6 +3051,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Abrir menu de configurações",
   "settingsShell.page.apiKeys": "Chaves de API",
   "settingsShell.page.appGeneral": "Geral",
+  "settingsShell.page.approvals": "Aprovações",
   "settingsShell.page.apps": "Aplicativos",
   "settingsShell.page.audit": "Log de auditoria",
   "settingsShell.page.auth": "Autenticação",
@@ -3104,10 +3148,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.orgEmpty":
     "Ainda não há habilidades compartilhadas",
   "settingsResources.skills.add": "Adicionar habilidade",
-  "settingsResources.skills.describe": "Descrever para o agente",
-  "settingsResources.skills.upload": "Enviar um arquivo de habilidade",
-  "settingsResources.skills.describePlaceholder":
-    "Uma habilidade que revisa pull requests em busca de problemas de segurança",
   "settingsResources.skills.personalHint": "Só você tem estas.",
   "settingsResources.skills.orgHint":
     "Compartilhadas com todas as pessoas em {{org}}. Seus botões valem só para você.",
@@ -3155,6 +3195,84 @@ const messages: ToolkitAgentChatTranslation = {
     "Não foi possível mudar como {{name}} começa para as pessoas.",
   "settingsResources.skills.addForMe": "Adicionar para mim",
   "settingsResources.skills.addForEveryone": "Adicionar para todos",
+  "settingsResources.skills.import.title": "Adicionar uma habilidade",
+  "settingsResources.skills.import.intro":
+    "Cole um link do GitHub ou o texto de uma habilidade, diga o que você quer ou solte os arquivos dela.",
+  "settingsResources.skills.import.boxLabel":
+    "Link do GitHub, texto da habilidade ou descrição",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, um SKILL.md ou o que a habilidade deve fazer",
+  "settingsResources.skills.import.hintGithub":
+    "Lista as habilidades deste link para você escolher.",
+  "settingsResources.skills.import.hintSkill":
+    "Mostra a habilidade antes de adicioná-la.",
+  "settingsResources.skills.import.hintDescription":
+    "O agente vai escrever uma habilidade a partir desta descrição.",
+  "settingsResources.skills.import.dropHint":
+    "Solte aqui uma pasta, um ZIP, um arquivo .skill do Claude ou um SKILL.md",
+  "settingsResources.skills.import.chooseFiles": "Escolher arquivos",
+  "settingsResources.skills.import.chooseFolder": "Escolher uma pasta",
+  "settingsResources.skills.import.cancel": "Cancelar",
+  "settingsResources.skills.import.findSkills": "Encontrar habilidades",
+  "settingsResources.skills.import.preview": "Pré-visualizar",
+  "settingsResources.skills.import.askAgent": "Pedir ao agente para escrever",
+  "settingsResources.skills.import.yourFiles": "seus arquivos",
+  "settingsResources.skills.import.pastedText": "o texto colado",
+  "settingsResources.skills.import.found_one":
+    "{{count}} habilidade encontrada em {{source}}.",
+  "settingsResources.skills.import.found_many":
+    "{{count}} habilidades encontradas em {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "{{count}} habilidades encontradas em {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "Nenhuma habilidade encontrada em {{source}}. Uma habilidade é uma pasta com um arquivo SKILL.md.",
+  "settingsResources.skills.import.listLabel": "Habilidades encontradas",
+  "settingsResources.skills.import.files_one": "{{count}} arquivo",
+  "settingsResources.skills.import.files_many": "{{count}} arquivos",
+  "settingsResources.skills.import.files_other": "{{count}} arquivos",
+  "settingsResources.skills.import.flagsIntro":
+    "Leia as linhas sinalizadas antes de adicionar. Elas podem ser inofensivas, mas uma habilidade pode trazer instruções que você não escreveu.",
+  "settingsResources.skills.import.flagHidden":
+    "Caracteres ocultos em {{path}}, linha {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Texto mandando o agente ignorar suas instruções em {{path}}, linha {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "Um script que acessa a internet: {{path}}, linha {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "{{count}} arquivo ignorado porque não é texto.",
+  "settingsResources.skills.import.skippedBinary_many":
+    "{{count}} arquivos ignorados porque não são texto.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "{{count}} arquivos ignorados porque não são texto.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "{{count}} arquivo ignorado fora de qualquer habilidade.",
+  "settingsResources.skills.import.skippedOutside_many":
+    "{{count}} arquivos ignorados fora de qualquer habilidade.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "{{count}} arquivos ignorados fora de qualquer habilidade.",
+  "settingsResources.skills.import.back": "Voltar",
+  "settingsResources.skills.import.added": "{{name}} adicionada",
+  "settingsResources.skills.import.addedMany_one":
+    "{{count}} habilidade adicionada",
+  "settingsResources.skills.import.addedMany_many":
+    "{{count}} habilidades adicionadas",
+  "settingsResources.skills.import.addedMany_other":
+    "{{count}} habilidades adicionadas",
+  "settingsResources.skills.import.empty": "Nenhum arquivo encontrado aí.",
+  "settingsResources.skills.import.oneZip":
+    "Adicione um arquivo ZIP ou .skill por vez.",
+  "settingsResources.skills.import.readFailed":
+    "Não foi possível ler {{name}}.",
+  "settingsResources.skills.import.tooManyFiles":
+    "São {{files}} arquivos, acima do limite de 300.",
+  "settingsResources.skills.import.tooLarge":
+    "Esses arquivos somam {{size}}, acima do limite de 10 MB.",
+  "settingsResources.skills.import.connectGithub": "Conectar o GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} alerta",
+  "settingsResources.skills.flagged_many": "{{count}} alertas",
+  "settingsResources.skills.flagged_other": "{{count}} alertas",
+  "settingsResources.skills.flaggedHint":
+    "Sinalizada ao ser adicionada. Confira estas linhas antes de confiar nela.",
   "settingsResources.skills.offFor_one":
     "Desativada para {{off}} de {{count}} pessoa",
   "settingsResources.skills.offFor_many":
@@ -3804,6 +3922,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "Mostrar {{count}} linhas anteriores",
   "toolCells.showMoreLines": "Mostrar mais {{count}} linhas",
   "toolCells.partial": "Parcial",
+  "toolCells.callPeer": "Chamar {{agent}}",
+  "toolCells.notRun": "Não executado",
   "toolCells.timedOut": "Tempo esgotado",
   "toolCells.exitCode": "Código de saída {{code}}",
   "toolCells.copyOutput": "Copiar saída",
@@ -3945,9 +4065,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Usa o modelo padrão",
   "composer.modelDescription.claude-opus-5-5":
     "O modelo Claude mais capaz para trabalhos complexos",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "O modelo GPT mais capaz para raciocínio complexo",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "O modelo Gemini mais capaz para trabalhos complexos",
   "composer.modelDescription.claude-sonnet-5-5":
     "Velocidade e capacidade equilibradas para o dia a dia",
@@ -3957,7 +4077,7 @@ const messages: ToolkitAgentChatTranslation = {
     "O modelo Claude mais rápido para tarefas rápidas",
   "composer.modelDescription.gpt-6-luna":
     "Modelo GPT rápido e de menor custo para tarefas do dia a dia",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modelo Gemini rápido para tarefas do dia a dia",
   "composer.modelDescription.gpt-5-4-mini":
     "Modelo GPT pequeno e de baixo custo",
@@ -4113,6 +4233,22 @@ const messages: ToolkitAgentChatTranslation = {
     "Mostrando os últimos {{shown}} de {{total}} pontos",
   "sqlDashboard.chartPointLimitNewest":
     "Mostrando os {{shown}} pontos mais recentes de {{total}}",
+  "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.waterfallSubtotal": "Subtotal",
+  "sqlDashboard.waterfallIncrease": "Aumento",
+  "sqlDashboard.waterfallDecrease": "Redução",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "Linhas não desenhadas (x ou y não numérico): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "Linhas não desenhadas (valor ausente, zero ou negativo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "Linhas não desenhadas (ligação ao mesmo nó): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "Linhas não desenhadas (fechariam um ciclo): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "Linhas não desenhadas (valor não numérico): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "Linhas não desenhadas (sem colunas de origem e destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Recolher descrição",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moeda",
@@ -4332,7 +4468,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "Reconectar",
   "googleServices.retry": "Tentar novamente",
   "googleServices.loadFailed": "Não foi possível verificar o acesso ao Google.",
-  "connectAgent.pillLabel": "Conectar ao seu agente",
+  "connectAgent.pillLabel": "Conecte todos os seus agentes",
   "connectAgent.copiedLabel": "Prompt copiado",
   "connectAgent.copyFailed": "Não foi possível copiar o prompt",
   "connectAgent.menuItem": "Conectar ao seu agente",
@@ -4340,6 +4476,25 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — cole no Claude, ChatGPT, Codex ou no seu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar este app ao seu agente",
+  "approvalsTab.askBeforeRowChanges":
+    "Perguntar antes que agentes alterem linhas",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Os agentes perguntam a você antes de alterar linhas de uma coleção.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“Sem aprovações” está ativado, então os agentes não perguntam.",
+  "notifications.title": "Notificações",
+  "notifications.markAllRead": "Marcar tudo como lido",
+  "notifications.empty": "Nenhuma notificação ainda.",
+  "notifications.browserPrompt":
+    "Receba um alerta do sistema para novas notificações.",
+  "notifications.enableBrowser": "Ativar",
+  "notifications.dismiss": "Dispensar notificação",
+  "notifications.unread_one": "{{count}} não lida",
+  "notifications.unread_many": "{{count}} não lidas",
+  "notifications.unread_other": "{{count}} não lidas",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Aviso",
+  "notifications.severity.critical": "Crítico",
 };
 
 export default messages;

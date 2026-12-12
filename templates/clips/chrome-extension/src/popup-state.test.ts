@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  agentCaptureControlVisibility,
-  captureQualityControlDisabled,
+  agentCaptureLine,
   classifyAuthProbe,
-  normalizeCaptureQuality,
   popupStartAuthDecision,
   recordFirstUrl,
   recordingControlVisibility,
@@ -140,48 +138,47 @@ describe("popup start auth recheck", () => {
   });
 });
 
-describe("popup agent capture controls", () => {
-  it.each(["signed-out", "checking", "unavailable"] as const)(
-    "hides the arm control while the user is %s",
-    (authStatus) => {
-      expect(agentCaptureControlVisibility(authStatus, false, false)).toEqual({
-        armHidden: true,
-        disarmHidden: true,
-      });
-    },
-  );
-
-  it("offers arming only to a signed-in user with no capture running", () => {
-    expect(agentCaptureControlVisibility("signed-in", false, false)).toEqual({
-      armHidden: false,
-      disarmHidden: true,
-    });
-    expect(agentCaptureControlVisibility("signed-in", false, true)).toEqual({
-      armHidden: true,
+// oracle-change: the popup's Arm button and Normal/Motion menu are gone; arming moved to the toolbar icon's right-click menu, and the popup only shows a status line
+describe("popup agent capture line", () => {
+  it("stays out of the popup until a surface is armed", () => {
+    expect(agentCaptureLine(false, false, null)).toEqual({
+      hidden: true,
+      message: "",
+      isError: false,
       disarmHidden: true,
     });
   });
 
-  it("keeps disarm reachable for an armed capture even after sign-out", () => {
-    expect(agentCaptureControlVisibility("signed-out", true, false)).toEqual({
-      armHidden: true,
+  it("says a surface is armed and offers Disarm", () => {
+    expect(agentCaptureLine(true, false, null)).toEqual({
+      hidden: false,
+      message: "Armed for one agent capture.",
+      isError: false,
       disarmHidden: false,
     });
   });
-});
 
-describe("popup capture quality", () => {
-  it("keeps 24 fps unless Motion was chosen", () => {
-    expect(normalizeCaptureQuality(undefined)).toBe("normal");
-    expect(normalizeCaptureQuality("60")).toBe("normal");
-    expect(normalizeCaptureQuality("normal")).toBe("normal");
-    expect(normalizeCaptureQuality("motion")).toBe("motion");
+  it("keeps Disarm reachable while the agent take records", () => {
+    expect(agentCaptureLine(true, true, null)).toEqual({
+      hidden: false,
+      message: "Agent capture is recording.",
+      isError: false,
+      disarmHidden: false,
+    });
   });
 
-  it("freezes the choice while a surface is armed, arming or recording", () => {
-    expect(captureQualityControlDisabled(false, false, false)).toBe(false);
-    expect(captureQualityControlDisabled(true, false, false)).toBe(true);
-    expect(captureQualityControlDisabled(false, true, false)).toBe(true);
-    expect(captureQualityControlDisabled(false, false, true)).toBe(true);
+  it("shows why the last arm from the toolbar menu failed", () => {
+    expect(
+      agentCaptureLine(false, false, "Couldn't arm agent capture: Sign in."),
+    ).toEqual({
+      hidden: false,
+      message: "Couldn't arm agent capture: Sign in.",
+      isError: true,
+      disarmHidden: true,
+    });
+  });
+
+  it("prefers the armed state over an older error", () => {
+    expect(agentCaptureLine(true, false, "old error").isError).toBe(false);
   });
 });

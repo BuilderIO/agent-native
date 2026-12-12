@@ -8,8 +8,8 @@ order: 17
 roadmap_status: "partially_implemented"
 summary: "React to committed Events with visible, governed Actions, retries, notifications, and receipts."
 example_workflow: "When a qualified lead enters a Collection, a Rule assigns the owner, asks an agent for a bounded summary, sends the right notification, and leaves one receipt showing every action and retry."
-works_today: "Shared Actions, audit history, a framework scheduler, notifications, Automations, provider effects, and active Event and Rule work already cover much of the execution substrate."
-remains: "Content needs one durable Event spine and Rule model with atomic claims, retries, idempotency, agent effects, notification routing, receipts, and a humane inspection surface."
+works_today: "Collection and page admins can register a signed webhook that fires when a property changes or a comment is created or resolved; each change writes its deliveries in the same transaction, sends them after commit, and retries failures for about a day with the same event ID. A collection can freeze a row's tab while its status has chosen values, for people and agents alike, and Fill with AI runs one owner-scoped agent per row to fill a column. Behind the Rules Lab, a Collection can run Rules that set one column, or fill an empty one with AI, when a row is added or a column changes, as the Rule's owner, with one receipt per run, retries, a daily limit on AI fills, and a runs list people and agents can read. Shared Actions, the framework's scheduled automations, notifications, and audit history cover much of the execution substrate."
+remains: "Rules are still a Lab: their condition is a set of allowed values on one column rather than the shared expression language, their only Actions are setting one column and filling an empty one with AI, and there is no way to test one before saving it. Webhooks cover property changes and comments only, other mutation paths don't yet record one committed Event, and the only agent work a Rule can start is filling one cell."
 required_capabilities:
   [
     "content.event.committed",
@@ -25,7 +25,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-03"
 ---
 
 # Feature 17: When this happens, that follows

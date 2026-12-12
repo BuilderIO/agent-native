@@ -54,6 +54,7 @@ export default defineAction({
   readOnly: true,
   http: { method: "GET" },
   schema: z.object({}),
+  mcpTool: "search",
   run: async (_args, context) => {
     try {
       const scope = localComponentWorkspaceScope(context?.userEmail);

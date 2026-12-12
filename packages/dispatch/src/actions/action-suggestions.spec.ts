@@ -329,7 +329,8 @@ it("opens the pending Builder branch when the app is already being created", asy
   mocks.listWorkspaceApps.mockResolvedValue([
     {
       id: "equipment",
-      url: "https://builder.example.test/branches/equipment",
+      url: null,
+      builderUrl: "https://builder.example.test/branches/equipment",
       status: "pending",
     },
   ]);

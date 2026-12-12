@@ -570,9 +570,21 @@ function withoutLastChild(doc: ProseMirrorNode): ProseMirrorNode {
   return doc.copy(doc.content.cut(0, doc.content.size - last.nodeSize));
 }
 
+export interface SurgicalApplyOptions {
+  /**
+   * Whether an empty last line the editor shows stays when the new doc ends in
+   * a paragraph, as after pressing Enter at the end before the save catches
+   * up. Defaults to true. When false, the new doc decides, and an empty last
+   * line stays only after a last block that is not a paragraph, where the
+   * editor keeps one to type on.
+   */
+  keepTrailingBlankLine?: boolean;
+}
+
 function withPreservedTrailingParagraph(
   oldDoc: ProseMirrorNode,
   newDoc: ProseMirrorNode,
+  { keepTrailingBlankLine = true }: SurgicalApplyOptions,
 ): ProseMirrorNode {
   const oldLast =
     oldDoc.childCount > 0 ? oldDoc.child(oldDoc.childCount - 1) : null;
@@ -580,6 +592,9 @@ function withPreservedTrailingParagraph(
   const newLast =
     newDoc.childCount > 0 ? newDoc.child(newDoc.childCount - 1) : null;
   if (isEmptyParagraph(newLast)) return newDoc;
+  if (!keepTrailingBlankLine && newLast?.type.name === "paragraph") {
+    return newDoc;
+  }
   return newDoc.copy(newDoc.content.addToEnd(oldLast!.type.create()));
 }
 
@@ -627,6 +642,7 @@ function narrowestReplacements(
 export function surgicalApplyTarget(
   oldDoc: ProseMirrorNode,
   newDoc: ProseMirrorNode,
+  options: SurgicalApplyOptions = {},
 ): ProseMirrorNode | "noop" | "failed" {
   if (
     newDoc.type.schema !== oldDoc.type.schema ||
@@ -634,13 +650,14 @@ export function surgicalApplyTarget(
   ) {
     return "failed";
   }
-  const target = withPreservedTrailingParagraph(oldDoc, newDoc);
+  const target = withPreservedTrailingParagraph(oldDoc, newDoc, options);
   return diffTopLevel(oldDoc, target) ? target : "noop";
 }
 
 export function applyDocSurgically(
   editor: Editor,
   newDoc: ProseMirrorNode,
+  options: SurgicalApplyOptions = {},
 ): "applied" | "noop" | "failed" {
   try {
     const oldDoc = editor.state.doc;
@@ -648,7 +665,7 @@ export function applyDocSurgically(
       return "failed";
     }
 
-    const target = withPreservedTrailingParagraph(oldDoc, newDoc);
+    const target = withPreservedTrailingParagraph(oldDoc, newDoc, options);
     const diff = diffTopLevel(oldDoc, target);
     if (!diff) return "noop";
 

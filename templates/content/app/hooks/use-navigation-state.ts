@@ -6,6 +6,7 @@ interface NavigationState {
   documentId?: string;
   /** The Blocks field tab open on a row with several (`?field=`). */
   fieldId?: string;
+  databaseId?: string;
   path?: string;
 }
 
@@ -18,15 +19,18 @@ export function navigationStateForLocation({
 }): NavigationState {
   if (pathname === "/home" || pathname === "") return { view: "list" };
   if (pathname.startsWith("/local-files")) return { view: "local-files" };
+  if (pathname === "/working-copy") return { view: "working-copy" };
 
   const pageMatch = pathname.match(/^\/page\/(.+)/);
   const directMatch = pathname.match(/^\/([a-f0-9]+)$/);
   if (pageMatch) {
     const fieldId = searchParams.get("field");
+    const databaseId = searchParams.get("databaseId");
     return {
       view: "editor",
       documentId: pageMatch[1],
       ...(fieldId ? { fieldId } : {}),
+      ...(databaseId ? { databaseId } : {}),
     };
   }
   if (directMatch) return { view: "editor", documentId: directMatch[1] };

@@ -1,4 +1,5 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   type CodeLayerNode,
@@ -10,7 +11,6 @@ import {
 } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
 import { prettyScreenName } from "@/lib/screen-names";
@@ -260,9 +260,11 @@ export function runLayerRename(
           void queryClient.invalidateQueries({
             queryKey: metadataKey,
           });
-          toast.error(
-            error instanceof Error ? error.message : t("common.genericError"),
-          );
+          toast.add({
+            type: "error",
+            title:
+              error instanceof Error ? error.message : t("common.genericError"),
+          });
         },
       );
     return;

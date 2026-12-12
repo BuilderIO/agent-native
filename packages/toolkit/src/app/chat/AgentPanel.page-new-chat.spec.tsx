@@ -82,7 +82,8 @@ describe("AgentPanel page header new chat action", () => {
     const action = actions[0]!;
     expect(action.getAttribute("aria-label")).toBe("New chat");
     expect(action.textContent).toBe("");
-    expect(action.className).toContain("size-6");
+    expect(action.classList.contains("icon-button")).toBe(true);
+    expect(action.dataset.size).toBe("sm");
     expect(action.querySelector("svg")).not.toBeNull();
 
     await act(async () => action.click());

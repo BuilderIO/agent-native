@@ -38,6 +38,7 @@ on:
       - "packages/core/**"
       - "packages/creative-context/**"
       - "packages/design-system/**"
+      - "packages/design-system-react/**"
       - "packages/dispatch/**"
       - "packages/otel/**"
       - "packages/pinpoint/**"
@@ -192,6 +193,7 @@ jobs:
             packages/core/**
             packages/creative-context/**
             packages/design-system/**
+            packages/design-system-react/**
             packages/dispatch/**
             packages/otel/**
             packages/pinpoint/**
@@ -281,6 +283,14 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
+
+      # Moving a dist-tag over OIDC needs npm 11.21.0+, newer than the npm
+      # Node 24 bundles. A global self-upgrade is broken on the runner image
+      # (actions/runner-images#13883), so it goes in its own prefix.
+      - name: Install npm with trusted dist-tag support
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/npm-cli" --no-audit --no-fund --ignore-scripts npm@11.21.3
+          echo "$RUNNER_TEMP/npm-cli/bin" >> "$GITHUB_PATH"
 
       - name: Create nightly snapshot versions
         id: snapshot
@@ -380,6 +390,14 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
+
+      # Moving a dist-tag over OIDC needs npm 11.21.0+, newer than the npm
+      # Node 24 bundles. A global self-upgrade is broken on the runner image
+      # (actions/runner-images#13883), so it goes in its own prefix.
+      - name: Install npm with trusted dist-tag support
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/npm-cli" --no-audit --no-fund --ignore-scripts npm@11.21.3
+          echo "$RUNNER_TEMP/npm-cli/bin" >> "$GITHUB_PATH"
 
       - name: Reject conflicting snapshot inputs
         if: ${{ inputs.betaTag != '' && inputs.devTag != '' }}
@@ -584,6 +602,14 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Moving a dist-tag over OIDC needs npm 11.21.0+, newer than the npm
+      # Node 24 bundles. A global self-upgrade is broken on the runner image
+      # (actions/runner-images#13883), so it goes in its own prefix.
+      - name: Install npm with trusted dist-tag support
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/npm-cli" --no-audit --no-fund --ignore-scripts npm@11.21.3
+          echo "$RUNNER_TEMP/npm-cli/bin" >> "$GITHUB_PATH"
+
       - name: Create all-package release changeset
         if: github.event_name == 'workflow_dispatch'
         env:
@@ -632,6 +658,7 @@ jobs:
                 . == "@agent-native/core-corpus" or
                 . == "@agent-native/creative-context" or
                 . == "@agent-native/design-system" or
+                . == "@agent-native/design-system-react" or
                 . == "@agent-native/dispatch" or
                 . == "@agent-native/otel" or
                 . == "@agent-native/pinpoint" or
@@ -658,6 +685,7 @@ jobs:
           --filter '@agent-native/core-corpus...'
           --filter '@agent-native/creative-context...'
           --filter '@agent-native/design-system...'
+          --filter '@agent-native/design-system-react...'
           --filter '@agent-native/dispatch...'
           --filter '@agent-native/otel...'
           --filter '@agent-native/pinpoint...'
@@ -934,6 +962,8 @@ jobs:
             core_version="$(published_version @agent-native/core)"
             dispatch_version="$(published_version @agent-native/dispatch)"
             toolkit_version="$(published_version @agent-native/toolkit)"
+            agentkit_version="$(published_version @agent-native/agentkit)"
+            otel_version="$(published_version @agent-native/otel)"
             payload="$(jq -cn \
               --arg p "$packages" \
               --arg c "$RELEASE_CHANNEL" \
@@ -943,7 +973,9 @@ jobs:
               --arg core "$core_version" \
               --arg dispatch "$dispatch_version" \
               --arg toolkit "$toolkit_version" \
-              '{event_type:"agent-native-packages-published",client_payload:{channel:$c,releaseChannel:$rc,core_version:$core,dispatch_version:$dispatch,toolkit_version:$toolkit,publishedPackages:$p,sourceRepository:$r,sourceRunUrl:$u}}')"
+              --arg agentkit "$agentkit_version" \
+              --arg otel "$otel_version" \
+              '{event_type:"agent-native-packages-published",client_payload:{channel:$c,releaseChannel:$rc,core_version:$core,dispatch_version:$dispatch,toolkit_version:$toolkit,agentkit_version:$agentkit,otel_version:$otel,publishedPackages:$p,sourceRepository:$r,sourceRunUrl:$u}}')"
             dispatch "Builder workspace" "BuilderIO/builder-agent-native-workspace" "$WORKSPACE_TOKEN" "$payload" || rc=1
           else
             note "Builder workspace not notified: no package it consumes was published."

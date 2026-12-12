@@ -10,6 +10,16 @@ export interface LayerRecord {
   locked?: boolean;
   /** A document root can accept children while remaining fixed in place. */
   fixed?: boolean;
+  /** Children are built when the row first opens, so the row shows a disclosure while it has none. */
+  childrenPending?: boolean;
+  /** A heading row. It cannot be selected, dragged or dropped on, but it still expands. */
+  selectable?: boolean;
+  /** Overrides whether the layer can be renamed. Defaults to not fixed and not locked. */
+  renamable?: boolean;
+  /** Set to false to omit the lock toggle. */
+  lockable?: boolean;
+  /** Set to false to omit the visibility toggle. */
+  hideable?: boolean;
 }
 
 export type LayerPlacement = "before" | "inside" | "after";
@@ -38,7 +48,10 @@ function walkLayers<T extends LayerRecord>(
   }
 }
 
-export function indexLayers<T extends LayerRecord>(items: readonly T[]) {
+export function indexLayers<T extends LayerRecord>(
+  items: readonly T[],
+  cascadeLocks = true,
+) {
   const byId = new Map<string, T>();
   const children = new Map<string | null, T[]>();
   for (const item of items) {
@@ -74,7 +87,7 @@ export function indexLayers<T extends LayerRecord>(items: readonly T[]) {
     (item, depth, position) => {
       finishSubtrees(depth);
       const parent = indexedItem(ancestors, depth - 1);
-      const parentLocked = parent?.locked === true;
+      const parentLocked = cascadeLocks && parent?.locked === true;
       const location = {
         sibling: position - 1,
         start: order.length,
@@ -209,7 +222,13 @@ function movingRoots<T extends LayerRecord>(
     const item = index.byId.get(id);
     if (!item) return null;
     if (hasSelectedAncestor(item)) continue;
-    if (item.fixed || item.locked || index.hasLockedAncestor(item)) return null;
+    if (
+      item.selectable === false ||
+      item.fixed ||
+      item.locked ||
+      index.hasLockedAncestor(item)
+    )
+      return null;
     if (!moving.size) commonParent = item.parentId;
     else if (commonParent !== item.parentId) commonParent = undefined;
     const position = index.siblingIndex(item);
@@ -266,7 +285,13 @@ export function createLayerMovePlanner<T extends LayerRecord>(
   let roots: ReturnType<typeof movingRoots<T>> | undefined;
   return (targetId: string, placement: LayerPlacement) => {
     const target = index.byId.get(targetId);
-    if (!target || !selected.size || selected.has(targetId)) return null;
+    if (
+      !target ||
+      target.selectable === false ||
+      !selected.size ||
+      selected.has(targetId)
+    )
+      return null;
     const inside = placement === "inside";
     if (inside && (!target.container || target.locked)) return null;
     if (!inside && target.fixed) return null;

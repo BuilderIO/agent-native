@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { TokenColorPicker } from "./TokenColorPicker";
 
@@ -39,6 +38,12 @@ function setInputValue(input: HTMLInputElement, next: string) {
   )!.set!.call(input, next);
   input.dispatchEvent(new Event("input", { bubbles: true }));
 }
+
+const paint = (trigger: HTMLElement) => {
+  const swatch = trigger.querySelector<HTMLElement>(".color-swatch-paint");
+  if (!swatch) throw new Error("the color swatch did not render");
+  return swatch;
+};
 
 async function openAndCommitHex(
   onCommit: (value: string) => Promise<void>,
@@ -84,10 +89,10 @@ describe("TokenColorPicker", () => {
 
     expect(onCommit).toHaveBeenCalledTimes(1);
     expect(onCommit).toHaveBeenCalledWith("#3b82f6");
-    expect(trigger.style.backgroundColor).toBe("#3b82f6");
+    expect(paint(trigger).style.backgroundColor).toBe("#3b82f6");
 
     await act(async () => settle());
-    expect(trigger.style.backgroundColor).toBe("#ff0000");
+    expect(paint(trigger).style.backgroundColor).toBe("#ff0000");
   });
 
   it("falls back to the saved color and reports when the save fails", async () => {
@@ -98,7 +103,7 @@ describe("TokenColorPicker", () => {
     await act(async () => {});
     expect(onCommit).toHaveBeenCalledWith("#00ff00");
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(trigger.style.backgroundColor).toBe("#ff0000");
+    expect(paint(trigger).style.backgroundColor).toBe("#ff0000");
   });
 
   it("does not offer the Libraries tab", async () => {
