@@ -3617,6 +3617,9 @@ button.discussion-subject-quote:hover {
   background: hsl(var(--suggestion) / 0.12);
   box-shadow: inset 2px 0 hsl(var(--suggestion) / 0.55);
   color: hsl(var(--suggestion));
+  /* ProseMirror sets white-space: normal on uneditable nodes; code keeps its
+     spaces and the block's wrapping. */
+  white-space: inherit;
 }
 .content-editor
   .content-code-block[data-wrap="true"]
@@ -3625,6 +3628,20 @@ button.discussion-subject-quote:hover {
 }
 .content-editor .suggestion-code-line {
   display: block;
+}
+/* When the new lines end the code block, ProseMirror's caret helpers after
+   them would open an empty line under the diff. */
+.content-editor
+  .suggestion-code-lines[data-suggestion-widget]
+  + img.ProseMirror-separator,
+.content-editor
+  .suggestion-code-lines[data-suggestion-widget]
+  + img.ProseMirror-separator
+  + br.ProseMirror-trailingBreak,
+.content-editor
+  .suggestion-code-lines[data-suggestion-widget]
+  + br.ProseMirror-trailingBreak {
+  display: none !important;
 }
 .content-editor .suggestion-code-added-change {
   border-radius: 0.2em;
