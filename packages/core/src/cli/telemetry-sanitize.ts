@@ -84,7 +84,35 @@ export const CLI_EXCEPTION_EXTRA: ReadonlySet<string> = new Set([
   "signal",
   "stage",
   "durationMs",
+  "outputClass",
+  "tsCode",
+  "outputDrainTimedOut",
 ]);
+
+/** The only `outputClass` values that may be sent. */
+export const BUILD_OUTPUT_CLASS_LABELS = [
+  "native-crash-message",
+  "out-of-memory",
+  "disk-full",
+  "typescript-error",
+  "module-not-found",
+  "syntax-error",
+  "permission-denied",
+  "network-error",
+] as const;
+export type BuildOutputClassLabel = (typeof BUILD_OUTPUT_CLASS_LABELS)[number];
+
+const BUILD_OUTPUT_CLASS_SET: ReadonlySet<unknown> = new Set(
+  BUILD_OUTPUT_CLASS_LABELS,
+);
+// Plain-looking text passes SAFE_STRING_RE, so these fields need their exact shape.
+const FIELD_VALUE_CHECKS: Readonly<
+  Record<string, (value: unknown) => boolean>
+> = {
+  outputClass: (value) => BUILD_OUTPUT_CLASS_SET.has(value),
+  tsCode: (value) => typeof value === "string" && /^TS\d{4,5}$/.test(value),
+  outputDrainTimedOut: (value) => value === true,
+};
 
 const MAX_HINT_LENGTH = 20;
 const MAX_KNOWN_MESSAGE_LENGTH = 200;
@@ -267,6 +295,7 @@ export function pickSafeFields(
   const safe: Record<string, string | number | boolean> = {};
   for (const [key, value] of Object.entries(fields ?? {})) {
     if (!allowed.has(key)) continue;
+    if (FIELD_VALUE_CHECKS[key]?.(value) === false) continue;
     const clean = safeValue(value);
     if (clean !== undefined) safe[key] = clean;
   }

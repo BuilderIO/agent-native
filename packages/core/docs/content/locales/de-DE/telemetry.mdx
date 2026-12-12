@@ -155,7 +155,9 @@ Wenn ein Befehl fehlschlägt, meldet das Ereignis `$exception`, was im Code von 
 Diese beiden Felder enthalten nur diese Werte:
 
 - `exceptionTags`: `source` (der fehlgeschlagene Teil der CLI), `buildStep` (einer unserer Build-Schrittnamen), `template` (nur einer unserer eigenen Vorlagennamen), `command` und `handled` (eine Bezeichnung für die Prüfung, die es gemeldet hat).
-- `exceptionExtra`: `exitCode` und `signal` (wie ein Build-Schritt beendet wurde), `stage` und `durationMs`.
+- `exceptionExtra`: `exitCode` und `signal` (wie ein Build-Schritt beendet wurde), `outputClass` (wenn die Ausgabe eines fehlgeschlagenen Build-Schritts zu einer kurzen festen Liste bekannter Meldungen passt, etwa `typescript-error` oder `out-of-memory`, die passende Bezeichnung), `tsCode` (`TS` plus vier oder fünf Ziffern, etwa `TS2307`, wenn diese Ausgabe eine TypeScript-Diagnose enthält), `outputDrainTimedOut` (`true`, wenn die Ausgabe des Schritts vor dem Senden des Berichts nicht vollständig gelesen werden konnte), `stage` und `durationMs`.
+
+Die Ausgabe selbst wird nie gesendet. Auf deinem Rechner liest die CLI die letzten 8.192 Zeichen der Ausgabe eines fehlgeschlagenen Build-Schritts nur, um `outputClass` und `tsCode` zu bestimmen; jeder Wert, der nicht genau diese Formen hat, wird verworfen.
 
 Der Hinweis ist der Anfang der Nachricht, eine Nachricht, die mit einfachen Wörtern von Ihnen beginnt, etwa einem Projektnamen, könnte diese also enthalten. Eine Ziffer, ein Unterstrich, ein Schrägstrich oder ein anderes Symbol beendet den Hinweis, ebenso ein Wort, das zu lang ist, daher kommen Pfade, URLs, E-Mail-Adressen und die meisten Tokens nicht durch.
 

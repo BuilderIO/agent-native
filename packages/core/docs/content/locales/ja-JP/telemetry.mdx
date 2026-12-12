@@ -155,7 +155,9 @@ AGENT_NATIVE_TELEMETRY_DEBUG=1 npx @agent-native/core --version
 この 2 つのフィールドには次の値のみが含まれます。
 
 - `exceptionTags`: `source` (失敗した CLI の部分)、`buildStep` (当社のビルドステップ名のいずれか)、`template` (当社のテンプレート名のみ)、`command`、`handled` (報告したチェックのラベル)。
-- `exceptionExtra`: `exitCode` と `signal` (ビルドステップの終了状況)、`stage`、`durationMs`。
+- `exceptionExtra`: `exitCode` と `signal` (ビルドステップの終了状況)、`outputClass` (失敗したビルドステップの出力が、`typescript-error` や `out-of-memory` など、既知のメッセージを集めた短い固定リストのいずれかに一致した場合、そのラベル)、`tsCode` (`TS` に 4 桁または 5 桁の数字が続くもの。例: `TS2307`。その出力に TypeScript の診断が含まれる場合)、`outputDrainTimedOut` (レポートを送信するまでにステップの出力を最後まで読み取れなかった場合の `true`)、`stage`、`durationMs`。
+
+出力そのものは送信されません。あなたのマシン上で、CLI は失敗したビルドステップの出力の末尾 8,192 文字を `outputClass` と `tsCode` を選ぶためだけに読み取り、これらの厳密な形式でない値は破棄されます。
 
 ヒントはメッセージの冒頭部分なので、プロジェクト名のような単純な単語で始まるメッセージでは、その単語が含まれる可能性があります。数字、アンダースコア、スラッシュなどの記号があるとヒントはそこで終わり、長すぎる単語でも終わるため、パス、URL、メールアドレス、ほとんどのトークンは含まれません。
 

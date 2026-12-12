@@ -155,7 +155,9 @@ Quando um comando falha, o evento `$exception` informa o que quebrou no código 
 Esses dois campos contêm apenas estes valores:
 
 - `exceptionTags`: `source` (a parte da CLI que falhou), `buildStep` (um dos nossos nomes de etapa de build), `template` (apenas um dos nossos nomes de modelo), `command` e `handled` (um rótulo da verificação que informou).
-- `exceptionExtra`: `exitCode` e `signal` (como uma etapa de build terminou), `stage` e `durationMs`.
+- `exceptionExtra`: `exitCode` e `signal` (como uma etapa de build terminou), `outputClass` (quando a saída de uma etapa de build com falha corresponde a uma lista curta e fixa de mensagens conhecidas, como `typescript-error` ou `out-of-memory`, o rótulo correspondente), `tsCode` (`TS` mais quatro ou cinco dígitos, como `TS2307`, quando essa saída contém um diagnóstico do TypeScript), `outputDrainTimedOut` (`true` quando a saída da etapa não pôde ser lida por completo antes do envio do relatório), `stage` e `durationMs`.
+
+A saída em si nunca é enviada. Na sua máquina, a CLI lê os últimos 8.192 caracteres da saída de uma etapa de build com falha apenas para escolher `outputClass` e `tsCode`, e qualquer valor que não tenha exatamente essas formas é descartado.
 
 A dica é o início da mensagem, então uma mensagem que comece com palavras simples suas, como o nome de um projeto, pode levá-las. Um dígito, sublinhado, barra ou outro símbolo encerra a dica, assim como uma palavra longa demais, então caminhos, URLs, e-mails e a maioria dos tokens não passam.
 
