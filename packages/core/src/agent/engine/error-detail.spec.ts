@@ -7,6 +7,7 @@ import {
   classifyTerminalErrorCode,
   describeErrorWithCauses,
   isBareProviderRejectionMessage,
+  isBuilderCreditLimitErrorCode,
   isBuilderGatewayInternalErrorMessage,
   isGenericInternalServerErrorMessage,
   isInvalidAttachmentProviderMessage,
@@ -49,6 +50,13 @@ describe("describeErrorWithCauses", () => {
 
   it("handles non-Error values", () => {
     expect(describeErrorWithCauses("boom")).toBe("boom");
+  });
+});
+
+describe("isBuilderCreditLimitErrorCode", () => {
+  it("matches explicit Builder credit-limit codes but not generic HTTP 402", () => {
+    expect(isBuilderCreditLimitErrorCode("credits-limit-monthly")).toBe(true);
+    expect(isBuilderCreditLimitErrorCode("HTTP_402")).toBe(false);
   });
 });
 
