@@ -1006,7 +1006,9 @@ async function commitAcceptedContent(input: {
             propertyId: field.propertyId,
             previousMarkdown: currentContent,
             markdown: nextContent,
-            intermediateMarkdown: input.intermediateContents,
+            ...(input.intermediateContents === undefined
+              ? {}
+              : { intermediateMarkdown: input.intermediateContents }),
             now,
           });
         }
