@@ -125,6 +125,7 @@ import { FileStorageStatusGate } from "@/components/editor/FileStorageStatusGate
 import { Button } from "@/components/ui/button";
 import type { CommentThread } from "@/hooks/use-comments";
 import { useStableCallback } from "@/hooks/use-stable-callback";
+import { isApplePlatform } from "@/lib/platform";
 import {
   CONTENT_EDITABLE_MARK,
   markStartupMilestone,
@@ -5118,7 +5119,10 @@ export function VisualEditor({
             view.editable &&
             (event.metaKey || event.ctrlKey) &&
             !event.altKey &&
-            (historyKey === "z" || (historyKey === "y" && !event.shiftKey)) &&
+            (historyKey === "z" ||
+              (historyKey === "y" &&
+                !event.shiftKey &&
+                (isApplePlatform() ? event.metaKey : event.ctrlKey))) &&
             historyEditorRef.current
           ) {
             event.preventDefault();

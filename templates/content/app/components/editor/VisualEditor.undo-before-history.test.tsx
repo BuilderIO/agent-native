@@ -193,3 +193,24 @@ it("redoes through the editor's history on Ctrl+Y when nothing comes before it",
   expect(onRedoBeforeHistory).toHaveBeenCalledOnce();
   expect(editor().getText()).toBe("Saved body typed");
 });
+
+it("leaves Ctrl+Y to the browser on Apple devices, where Cmd+Y redoes", () => {
+  vi.stubGlobal("navigator", { platform: "MacIntel" });
+  onRedoBeforeHistory.mockReturnValue(true);
+
+  press("y");
+  expect(onRedoBeforeHistory).not.toHaveBeenCalled();
+
+  const redo = new KeyboardEvent("keydown", {
+    key: "y",
+    metaKey: true,
+    bubbles: true,
+    cancelable: true,
+  });
+  act(() => {
+    editor().view.dom.dispatchEvent(redo);
+  });
+
+  expect(redo.defaultPrevented).toBe(true);
+  expect(onRedoBeforeHistory).toHaveBeenCalledOnce();
+});
