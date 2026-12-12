@@ -62,6 +62,7 @@ const {
   appStateCompareAndSet,
   appStateCompareAndSetMany,
   appStateList,
+  appStateListByKeyPrefix,
   appStateListKeysByKeySuffixPrefix,
   appStateListUpdatedAt,
   appStateDeleteByPrefix,
@@ -153,6 +154,32 @@ describe("application-state store", () => {
     const rows = await appStateList(SESSION, "compose_");
 
     expect(rows).toEqual([{ key: "compose_draft", value: { id: "draft" } }]);
+  });
+
+  it("omits rows with the excluded status from a bounded prefix scan", async () => {
+    await appStatePut(SESSION, "receipt:old-1", { status: "committed" });
+    await appStatePut(SESSION, "receipt:old-2", { status: "committed" });
+    await appStatePut(SESSION, "receipt:staged", { status: "staged" });
+    await appStatePut(SESSION, "receipt:deleting", { status: "deleting" });
+    await appStatePut(SESSION, "receipt:none", { filename: "a.png" });
+
+    const rows = await appStateListByKeyPrefix("receipt:", 2, {
+      excludeStatus: "committed",
+    });
+    expect(rows).toHaveLength(2);
+    expect(rows.every((row) => row.value.status !== "committed")).toBe(true);
+
+    const all = await appStateListByKeyPrefix("receipt:", 10, {
+      excludeStatus: "committed",
+    });
+    expect(all.map((row) => row.key).sort()).toEqual([
+      "receipt:deleting",
+      "receipt:none",
+      "receipt:staged",
+    ]);
+    await expect(appStateListByKeyPrefix("receipt:", 10)).resolves.toHaveLength(
+      5,
+    );
   });
 
   it("lists the keys under a prefix with when each was written, from a given time on", async () => {

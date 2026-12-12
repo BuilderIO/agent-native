@@ -221,11 +221,6 @@ function relativeFramePositions({
   }));
 }
 
-/**
- * Uploads a rendered .fig's embedded images to file storage. Each upload is
- * held until `finalize` releases it or `cleanup` deletes it, so a failed
- * import or attachment leaves no orphaned images behind.
- */
 export function browserImageUploader(
   importId: string,
   events: { onStart?: () => void; onUploaded?: () => void } = {},
@@ -233,14 +228,36 @@ export function browserImageUploader(
   return async ({ data, filename, mimeType }) => {
     events.onStart?.();
     const idempotencyKey = `${importId}:${filename}`;
-    const uploaded = await callWithOneRetry<{ url?: string } | null>(
-      "upload-image",
-      {
-        data: `data:${mimeType};base64,${bytesToBase64(data)}`,
-        filename,
-        idempotencyKey,
-      },
-    );
+    let uploaded: { url?: string } | null;
+    try {
+      uploaded = await callWithOneRetry<{ url?: string } | null>(
+        "upload-image",
+        {
+          data: `data:${mimeType};base64,${bytesToBase64(data)}`,
+          filename,
+          idempotencyKey,
+        },
+      );
+    } catch (uploadError) {
+      try {
+        await callWithOneRetry("upload-image", {
+          idempotencyKey,
+          cleanup: "delete",
+        });
+      } catch (cleanupError) {
+        const uploadMessage =
+          uploadError instanceof Error
+            ? uploadError.message
+            : String(uploadError);
+        throw Object.assign(
+          new Error(
+            `${uploadMessage} Storage cleanup for the failed upload also failed.`,
+          ),
+          { errors: [uploadError, cleanupError], cause: uploadError },
+        );
+      }
+      throw uploadError;
+    }
     events.onUploaded?.();
     if (!uploaded?.url) return null;
     return {
