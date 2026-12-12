@@ -2097,8 +2097,7 @@ export function useSuggestSourceJoinKey(args: {
     | "mock-local"
     | "builder-cms"
     | "local-table"
-    | "notion-database"
-    | "analytics-panel";
+    | "notion-database";
   candidateSourceTable: string;
   enabled: boolean;
 }) {

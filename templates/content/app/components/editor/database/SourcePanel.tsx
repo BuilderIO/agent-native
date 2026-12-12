@@ -21,7 +21,7 @@ export function SourcePanel({
   provider,
   children,
 }: {
-  provider: SourceUnlinkProvider | "analytics";
+  provider: SourceUnlinkProvider;
   children: ReactNode;
 }) {
   return (

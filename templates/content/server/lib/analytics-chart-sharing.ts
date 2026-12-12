@@ -2,10 +2,7 @@ import { fail } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import { isOrgMember } from "@agent-native/core/org";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
-import {
-  checkEmbedAudience,
-  type EmbedVisibility,
-} from "@agent-native/core/shared";
+import type { EmbedVisibility } from "@agent-native/core/shared";
 
 import { analyticsChartsWiderThan } from "../../shared/analytics-chart-block.js";
 import { analyticsChartsInBody } from "../../shared/analytics-charts-in-body.js";
@@ -39,127 +36,6 @@ export async function assertAnalyticsTablesFitAudience(
     `This page has ${block.length === 1 ? "a table" : `${block.length} tables`} from ${titles.length === 1 ? `the ${titles[0]} dashboard` : `the ${titles.join(", ")} dashboards`}, which fewer people can open. A table can't reach more people than its dashboard. Remove it, or share the dashboard more widely in Analytics first.`,
     { errorCode: "analytics_table_wider_than_dashboard", statusCode: 409 },
   );
-}
-
-function storedDashboard(metadataJson: unknown): {
-  title: string;
-  audience: EmbedVisibility | null;
-} {
-  let metadata: unknown = null;
-  try {
-    metadata =
-      typeof metadataJson === "string" ? JSON.parse(metadataJson) : null;
-    // coercion-ok: unreadable metadata names no dashboard, which counts as the narrowest audience
-  } catch {
-    metadata = null;
-  }
-  const record =
-    metadata && typeof metadata === "object"
-      ? (metadata as Record<string, unknown>)
-      : {};
-  const dashboard =
-    record.dashboard && typeof record.dashboard === "object"
-      ? (record.dashboard as Record<string, unknown>)
-      : {};
-  const audience = record.dashboardAudience;
-  return {
-    title:
-      typeof dashboard.title === "string" && dashboard.title.trim()
-        ? dashboard.title.trim()
-        : "Analytics",
-    audience:
-      audience === "private" || audience === "org" || audience === "public"
-        ? audience
-        : null,
-  };
-}
-
-export async function assertAnalyticsSourcesFitAudience(
-  documentId: unknown,
-  audience: EmbedVisibility | (() => Promise<EmbedVisibility>),
-): Promise<void> {
-  if (typeof documentId !== "string") return;
-  // guard:allow-unscoped — reads the Analytics sources of the collection whose sharing is changing, after that change's own access check.
-  const { rows } = await getDbExec().execute({
-    sql: "SELECT s.metadata_json FROM content_database_sources s JOIN content_databases d ON d.id = s.database_id WHERE s.source_type = 'analytics-panel' AND (d.document_id = $1 OR d.id IN (SELECT i.database_id FROM content_database_items i WHERE i.document_id = $2))",
-    args: [documentId, documentId],
-  });
-  if (rows.length === 0) return;
-  const visibility =
-    typeof audience === "function" ? await audience() : audience;
-  if (visibility === "private") return;
-  const tooWide = rows
-    .map((row) => storedDashboard(row.metadata_json))
-    .filter(
-      (dashboard) =>
-        checkEmbedAudience({
-          action: "widen",
-          page: visibility,
-          source: dashboard.audience,
-          strict: true,
-        }).verdict !== "ok",
-    );
-  if (tooWide.length === 0) return;
-  const titles = [...new Set(tooWide.map((dashboard) => dashboard.title))];
-  fail(
-    `This collection keeps rows from ${titles.length === 1 ? `the ${titles[0]} dashboard` : `the ${titles.join(", ")} dashboards`}, which fewer people can open. A collection can't reach more people than its Analytics dashboards. Remove the Analytics source, or share the dashboard more widely in Analytics first.`,
-    {
-      errorCode: "analytics_source_wider_than_dashboard",
-      statusCode: 409,
-    },
-  );
-}
-
-export async function collectionRowPagesAudience(
-  documentId: string,
-): Promise<EmbedVisibility> {
-  const exec = getDbExec();
-  // guard:allow-unscoped — reads the sharing of the row pages of a collection whose editor access the caller already passed.
-  const { rows: pages } = await exec.execute({
-    sql: "SELECT p.id, p.org_id, p.visibility FROM documents p JOIN content_database_items i ON i.document_id = p.id JOIN content_databases d ON d.id = i.database_id WHERE d.document_id = $1",
-    args: [documentId],
-  });
-  let audience: EmbedVisibility = "private";
-  const pageOrgs = new Map<string, string | null>();
-  for (const page of pages) {
-    if (page.visibility === "public") return "public";
-    if (page.visibility === "org") audience = "org";
-    pageOrgs.set(
-      String(page.id),
-      typeof page.org_id === "string" ? page.org_id : null,
-    );
-  }
-  if (pageOrgs.size === 0) return audience;
-  // guard:allow-unscoped — reads the shares of the same row pages, for the same check.
-  const { rows: shares } = await exec.execute({
-    sql: "SELECT s.resource_id, s.principal_type, s.principal_id FROM document_shares s JOIN content_database_items i ON i.document_id = s.resource_id JOIN content_databases d ON d.id = i.database_id WHERE d.document_id = $1",
-    args: [documentId],
-  });
-  const sharesByOrg = new Map<
-    string | null,
-    Map<string, { principalType: string; principalId: string }>
-  >();
-  for (const share of shares) {
-    const pageId = String(share.resource_id);
-    if (!pageOrgs.has(pageId)) continue;
-    const orgId = pageOrgs.get(pageId) ?? null;
-    const principalType = String(share.principal_type);
-    const principalId = String(share.principal_id);
-    const orgShares = sharesByOrg.get(orgId) ?? new Map();
-    orgShares.set(`${principalType}:${principalId}`, {
-      principalType,
-      principalId,
-    });
-    sharesByOrg.set(orgId, orgShares);
-  }
-  for (const [orgId, orgShares] of sharesByOrg) {
-    audience = widerAudience(
-      audience,
-      await sharesAudience(orgId, [...orgShares.values()]),
-    );
-    if (audience === "public") return audience;
-  }
-  return audience;
 }
 
 const AUDIENCE_RANK: Record<EmbedVisibility, number> = {
@@ -265,19 +141,14 @@ export async function assertAnalyticsTablesFitSharingChange({
       await savedBody(resource),
       change.visibility,
     );
-    await assertAnalyticsSourcesFitAudience(resource?.id, change.visibility);
     return;
   }
   // Before the write the new share isn't saved yet, so a grant counts as at
   // least the organization; after it, the saved shares say who it reached.
-  const grantAudience = async () =>
+  await assertAnalyticsTablesFitAudience(await savedBody(resource), async () =>
     widerAudience(
       resource?.visibility === "public" ? "public" : "org",
       await savedSharesAudience(resource),
-    );
-  await assertAnalyticsTablesFitAudience(
-    await savedBody(resource),
-    grantAudience,
+    ),
   );
-  await assertAnalyticsSourcesFitAudience(resource?.id, grantAudience);
 }
