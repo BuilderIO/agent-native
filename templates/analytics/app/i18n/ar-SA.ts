@@ -2278,13 +2278,20 @@ export default {
     dbtDisabled: "معطّل",
     dbtAdminOnly: "يمكن لمسؤولي المؤسسة فقط تغيير هذا الاتصال.",
     dbtReadFailed: "تعذّر تحميل اتصال dbt.",
+    dbtConnectionRestricted:
+      "لدى Analytics اتصال dbt مقصور على أشخاص آخرين، لذلك لا يمكنك رؤيته أو تغييره هنا. يمكن للمسؤول تغيير صلاحية الوصول إليه في إعدادات الاتصالات لمساحة العمل.",
     dbtSeveralConnections:
       "تم منح Analytics عدة اتصالات dbt، لذلك لا يمكن لهذه اللوحة تحرير أي منها. أزل الاتصالات الإضافية من الإعدادات ← التكاملات للاحتفاظ باتصال واحد.",
     dbtSave: "حفظ الاتصال",
     dbtChecking: "جارٍ التحقق",
     dbtSaveFailed: "تعذّر حفظ اتصال dbt.",
-    dbtRestoreFailed:
-      "لم يُحفظ الرمز، وما زال اتصال dbt متوقفًا مؤقتًا. احفظ مرة أخرى لاستعادته.",
+    dbtDisconnect: "قطع الاتصال",
+    dbtDisconnectTitle: "هل تريد قطع الاتصال بـ dbt Cloud؟",
+    dbtDisconnectDescription:
+      "يتوقف Analytics عن استخدام حساب dbt هذا، ويُزال رمز dbt الخاص بالمؤسسة ما لم يكن اتصال dbt لتطبيق آخر لا يزال يستخدمه. لاستخدام حساب dbt مختلف، أعد إعداده بعد ذلك.",
+    dbtDisconnectFailed: "تعذّر قطع الاتصال بـ dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "تم قطع الاتصال بـ dbt Cloud، لكن تعذّرت إزالة الرمز المحفوظ. اقطع الاتصال مرة أخرى لإزالته.",
   },
   dataNotes: {
     since: "منذ {{date}}",

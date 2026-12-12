@@ -310,7 +310,10 @@ describe("a registered provider", () => {
         typeof connection.config.endpoint === "string"
           ? connection.config.endpoint
           : null,
-      headers: () => ({ "x-example-mode": "read-only" }),
+      headers: (connection) => ({
+        "x-example-mode": "read-only",
+        "x-example-account": String(connection.config.account ?? "acct-1"),
+      }),
       credentialProblem,
       description: "example through the organization's connection",
       connectionNoun: "example",
@@ -335,12 +338,16 @@ describe("a registered provider", () => {
     expect(server).toMatchObject({
       type: "http",
       url: ENDPOINT,
-      headers: { "x-example-mode": "read-only" },
+      headers: { "x-example-mode": "read-only", "x-example-account": "acct-1" },
       workspaceConnection: {
         provider: "example",
         connectionId: "example-org",
         token: "bearer",
         endpoint: ENDPOINT,
+        endpointHeaders: {
+          "x-example-mode": "read-only",
+          "x-example-account": "acct-1",
+        },
       },
     });
     expect(JSON.stringify(server)).not.toMatch(/authorization/i);
@@ -427,7 +434,7 @@ describe("a registered provider", () => {
     expect(servers).toEqual({});
   });
 
-  it("withholds the bearer once the connection points elsewhere or is not connected", async () => {
+  it("withholds the bearer once the connection points elsewhere, changes its headers, or is not connected", async () => {
     resolveProviderApiBearerToken.mockResolvedValue("service-token");
     const auth = {
       provider: "example" as ProviderApiId,
@@ -437,6 +444,10 @@ describe("a registered provider", () => {
       appId: "analytics",
       token: "bearer" as const,
       endpoint: ENDPOINT,
+      endpointHeaders: {
+        "x-example-mode": "read-only",
+        "x-example-account": "acct-1",
+      },
     };
     onlyExample([exampleConnection("example-org")]);
     await expect(resolveWorkspaceConnectionMcpBearer(auth)).resolves.toBe(
@@ -451,6 +462,18 @@ describe("a registered provider", () => {
     resolveProviderApiBearerToken.mockClear();
     onlyExample([
       exampleConnection("example-org", "https://mcp.example.test/account-2/"),
+    ]);
+    await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
+      "not connected to this MCP server",
+    );
+    expect(resolveProviderApiBearerToken).not.toHaveBeenCalled();
+
+    // Same endpoint, but the connection now derives other headers.
+    onlyExample([
+      {
+        ...exampleConnection("example-org"),
+        config: { endpoint: ENDPOINT, account: "acct-2" },
+      },
     ]);
     await expect(resolveWorkspaceConnectionMcpBearer(auth)).rejects.toThrow(
       "not connected to this MCP server",

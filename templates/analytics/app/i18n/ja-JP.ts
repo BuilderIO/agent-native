@@ -2338,13 +2338,20 @@ export default {
     dbtDisabled: "無効",
     dbtAdminOnly: "この接続を変更できるのは組織の管理者のみです。",
     dbtReadFailed: "dbt 接続を読み込めませんでした。",
+    dbtConnectionRestricted:
+      "Analytics には他のユーザーに限定された dbt 接続があるため、ここでは表示も変更もできません。管理者がワークスペースの接続設定でアクセスを変更できます。",
     dbtSeveralConnections:
       "Analytics に複数の dbt 接続が許可されているため、このパネルでは編集できません。設定 → 連携 で余分な接続を削除し、1 つだけ残してください。",
     dbtSave: "接続を保存",
     dbtChecking: "確認中",
     dbtSaveFailed: "dbt 接続を保存できませんでした。",
-    dbtRestoreFailed:
-      "トークンは保存されず、dbt 接続は一時停止したままです。復元するにはもう一度保存してください。",
+    dbtDisconnect: "接続を解除",
+    dbtDisconnectTitle: "dbt Cloud の接続を解除しますか？",
+    dbtDisconnectDescription:
+      "Analytics はこの dbt アカウントの使用を停止し、他のアプリの dbt 接続がまだ使用していない限り、組織の dbt トークンは削除されます。別の dbt アカウントを使うには、その後もう一度設定してください。",
+    dbtDisconnectFailed: "dbt Cloud の接続を解除できませんでした。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud の接続は解除されましたが、保存済みのトークンを削除できませんでした。もう一度接続を解除して削除してください。",
   },
   dataNotes: {
     since: "{{date}} から",

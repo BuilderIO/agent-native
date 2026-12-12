@@ -9,7 +9,8 @@ import type { CurlImportProvider } from "@/lib/workflow-editor/curl-import";
 export interface ApiProviderInfo {
   id: string;
   label: string;
-  defaultBaseUrl: string;
+  /** Null for providers whose URL comes from each connection. */
+  defaultBaseUrl: string | null;
   docsUrls: readonly string[];
 }
 
@@ -18,9 +19,11 @@ export function curlProvidersOf(
   catalog: readonly ApiProviderInfo[],
   supported: readonly string[],
 ): CurlImportProvider[] {
-  return catalog
-    .filter((entry) => supported.includes(entry.id))
-    .map((entry) => ({ id: entry.id, baseUrl: entry.defaultBaseUrl }));
+  return catalog.flatMap((entry) =>
+    supported.includes(entry.id) && entry.defaultBaseUrl
+      ? [{ id: entry.id, baseUrl: entry.defaultBaseUrl }]
+      : [],
+  );
 }
 
 /** The first docs page the catalog lists for a provider, if it is a web page. */

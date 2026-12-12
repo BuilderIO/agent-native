@@ -25,6 +25,8 @@ export interface McpWorkspaceConnectionAuth {
   token?: "oauth" | "bearer";
   /** Set when the endpoint comes from the connection: the token is sent only while the connection still names it. */
   endpoint?: string;
+  /** The connection-derived headers sent with that endpoint; the token is sent only while the connection still derives them. */
+  endpointHeaders?: Record<string, string>;
 }
 
 /** How one provider's workspace connection becomes a remote MCP server. */
@@ -213,15 +215,32 @@ export async function addWorkspaceConnectionMcpServers(
         orgId: principal.orgId,
         appId,
         token: entry.token,
-        ...(entry.fixedUrl ? {} : { endpoint: url }),
+        ...(entry.fixedUrl
+          ? {}
+          : {
+              endpoint: url,
+              ...(headers ? { endpointHeaders: headers } : {}),
+            }),
       },
     };
   }
 }
 
+function sameHeaders(
+  a: Record<string, string> | undefined,
+  b: Record<string, string> | undefined,
+): boolean {
+  const sorted = (headers: Record<string, string> | undefined) =>
+    JSON.stringify(
+      Object.entries(headers ?? {}).sort(([x], [y]) => x.localeCompare(y)),
+    );
+  return sorted(a) === sorted(b);
+}
+
 // The MCP manager keeps a server config for a while, so a connection edited to
-// another account must not have its new token sent to the old endpoint. A row
-// that is not connected may be mid-edit, with its token already replaced.
+// another account or environment must not have its token sent with the old
+// endpoint or headers. A row that is not connected may be mid-edit, with its
+// token already replaced.
 async function assertEndpointStillCurrent(
   auth: McpWorkspaceConnectionAuth,
   endpoint: string,
@@ -237,7 +256,13 @@ async function assertEndpointStillCurrent(
   ).find((candidate) => candidate.id === auth.connectionId);
   const current =
     connection?.status === "connected" && entry ? entry.url(connection) : null;
-  if (!current || normalizeMcpUrl(current) !== normalizeMcpUrl(endpoint)) {
+  if (
+    !connection ||
+    !entry ||
+    !current ||
+    normalizeMcpUrl(current) !== normalizeMcpUrl(endpoint) ||
+    !sameHeaders(entry.headers?.(connection), auth.endpointHeaders)
+  ) {
     throw new Error(
       `The ${auth.provider} connection is not connected to this MCP server right now, so its token was not sent. The MCP server list refreshes shortly.`,
     );

@@ -2189,12 +2189,20 @@ export default {
     dbtDisabled: "已停用",
     dbtAdminOnly: "只有組織管理員可以變更此連線。",
     dbtReadFailed: "無法載入 dbt 連線。",
+    dbtConnectionRestricted:
+      "Analytics 有一個僅限其他人使用的 dbt 連線，因此您無法在此檢視或變更它。管理員可以在工作區的連線設定中變更其存取權限。",
     dbtSeveralConnections:
       "Analytics 已獲授權多個 dbt 連線，因此此面板無法編輯其中任何一個。請在設定 → 整合中移除多餘的連線，只保留一個。",
     dbtSave: "儲存連線",
     dbtChecking: "檢查中",
     dbtSaveFailed: "無法儲存 dbt 連線。",
-    dbtRestoreFailed: "權杖未儲存，dbt 連線仍處於暫停狀態。請再次儲存以還原。",
+    dbtDisconnect: "中斷連線",
+    dbtDisconnectTitle: "要中斷 dbt Cloud 的連線嗎？",
+    dbtDisconnectDescription:
+      "Analytics 將停止使用此 dbt 帳戶，並會移除組織的 dbt 權杖，除非其他應用程式的 dbt 連線仍在使用。如需使用其他 dbt 帳戶，請之後重新設定。",
+    dbtDisconnectFailed: "無法中斷 dbt Cloud 的連線。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 已中斷連線，但無法移除其已儲存的權杖。請再次中斷連線以移除。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

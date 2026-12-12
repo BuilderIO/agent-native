@@ -2192,12 +2192,20 @@ export default {
     dbtDisabled: "已停用",
     dbtAdminOnly: "只有组织管理员可以更改此连接。",
     dbtReadFailed: "无法加载 dbt 连接。",
+    dbtConnectionRestricted:
+      "Analytics 有一个仅限其他人使用的 dbt 连接，因此您无法在此查看或更改它。管理员可以在工作区的连接设置中更改其访问权限。",
     dbtSeveralConnections:
       "Analytics 已被授权多个 dbt 连接，因此此面板无法编辑其中任何一个。请在设置 → 集成中移除多余的连接，只保留一个。",
     dbtSave: "保存连接",
     dbtChecking: "检查中",
     dbtSaveFailed: "无法保存 dbt 连接。",
-    dbtRestoreFailed: "令牌未保存，dbt 连接仍处于暂停状态。请再次保存以恢复。",
+    dbtDisconnect: "断开连接",
+    dbtDisconnectTitle: "要断开 dbt Cloud 的连接吗？",
+    dbtDisconnectDescription:
+      "Analytics 将停止使用此 dbt 账户，并会移除组织的 dbt 令牌，除非其他应用的 dbt 连接仍在使用它。如需使用其他 dbt 账户，请之后重新设置。",
+    dbtDisconnectFailed: "无法断开 dbt Cloud 的连接。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 已断开连接，但无法删除其已保存的令牌。请再次断开连接以删除它。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

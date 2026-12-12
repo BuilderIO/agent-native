@@ -2377,13 +2377,20 @@ export default {
     dbtAdminOnly:
       "Nur Organisationsadministratoren können diese Verbindung ändern.",
     dbtReadFailed: "Die dbt-Verbindung konnte nicht geladen werden.",
+    dbtConnectionRestricted:
+      "Analytics hat eine dbt-Verbindung, die auf andere Personen beschränkt ist, daher können Sie sie hier weder sehen noch ändern. Ein Admin kann ihren Zugriff in den Verbindungseinstellungen des Workspace ändern.",
     dbtSeveralConnections:
       "Mehrere dbt-Verbindungen sind für Analytics freigegeben, daher kann dieses Panel keine davon bearbeiten. Entfernen Sie die zusätzlichen Verbindungen unter Einstellungen → Integrationen, um eine zu behalten.",
     dbtSave: "Verbindung speichern",
     dbtChecking: "Wird geprüft",
     dbtSaveFailed: "Die dbt-Verbindung konnte nicht gespeichert werden.",
-    dbtRestoreFailed:
-      "Das Token wurde nicht gespeichert, und die dbt-Verbindung ist weiterhin pausiert. Speichere erneut, um sie wiederherzustellen.",
+    dbtDisconnect: "Trennen",
+    dbtDisconnectTitle: "dbt Cloud trennen?",
+    dbtDisconnectDescription:
+      "Analytics verwendet dieses dbt-Konto nicht mehr, und das dbt-Token der Organisation wird entfernt, sofern es keine dbt-Verbindung einer anderen App noch verwendet. Um ein anderes dbt-Konto zu verwenden, richte es danach neu ein.",
+    dbtDisconnectFailed: "dbt Cloud konnte nicht getrennt werden.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud ist getrennt, aber das gespeicherte Token konnte nicht entfernt werden. Trennen Sie erneut, um es zu entfernen.",
   },
   dataNotes: {
     since: "Seit {{date}}",
