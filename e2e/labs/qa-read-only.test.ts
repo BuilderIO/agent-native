@@ -147,6 +147,11 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
       href: "https://labs.agent-native.com/mail-2/settings/mail-settings-snippets",
     },
   ];
+  const writingSetting = settings.find(
+    ({ expectation }) => expectation === "/mail-2/settings/app/drafting",
+  );
+  assert.ok(writingSetting);
+  const writing = new URL(writingSetting.href);
 
   for (const { expectation, href } of settings) {
     await waitForQaUrl(page, "mail-2", expectation);
@@ -158,7 +163,7 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
     "mail-2",
     "/calendar-2/settings/mail-settings-writing",
   );
-  assert.equal(predicate?.(new URL(settings[0]!.href)), false);
+  assert.equal(predicate?.(writing), false);
 
   await waitForQaUrl(
     page,
@@ -182,7 +187,6 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
     false,
   );
 
-  const writing = new URL(settings[0]!.href);
   await waitForQaUrl(
     page,
     "mail-2",
