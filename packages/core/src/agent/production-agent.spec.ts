@@ -24343,7 +24343,7 @@ describe("runAgentLoop", () => {
     ]);
   });
 
-  it("clears streamed final-answer text when the guard throws", async () => {
+  it("replaces an unchecked final answer with a bounded fallback when the guard throws", async () => {
     const engine: AgentEngine = {
       name: "test",
       label: "Test",
@@ -24366,7 +24366,56 @@ describe("runAgentLoop", () => {
       },
     };
     const events: any[] = [];
+    const provider = vi.fn(() => "guard-error");
+    const unregister = registerErrorCaptureProvider(
+      "agent-final-response-guard-test",
+      provider,
+    );
+    onTestFinished(unregister);
 
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {},
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+      finalResponseGuard: async () => {
+        throw new Error("guard unavailable");
+      },
+    });
+
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(provider).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({
+        route: "agent-chat",
+        errorMessagePolicy: "omit",
+        tags: expect.objectContaining({
+          source: "agent-chat",
+          phase: "final-response-guard",
+        }),
+      }),
+    );
+
+    const visible = visibleEvents(events);
+    expect(visible.slice(0, 2)).toEqual([
+      { type: "text", text: "Unverified answer." },
+      { type: "clear" },
+    ]);
+    expect(visible.slice(2)).toEqual([
+      {
+        type: "text",
+        text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+      },
+      { type: "done" },
+    ]);
+
+    const abortController = new AbortController();
+    const abortEvents: any[] = [];
+    const abortError = new Error("guard cancelled");
     await expect(
       runAgentLoop({
         engine,
@@ -24375,18 +24424,20 @@ describe("runAgentLoop", () => {
         tools: [],
         messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
         actions: {},
-        send: (event) => events.push(event),
-        signal: new AbortController().signal,
-        finalResponseGuard: () => {
-          throw new Error("guard unavailable");
+        send: (event) => abortEvents.push(event),
+        signal: abortController.signal,
+        finalResponseGuard: async () => {
+          abortController.abort();
+          throw abortError;
         },
       }),
-    ).rejects.toThrow("guard unavailable");
-
-    expect(visibleEvents(events).slice(0, 2)).toEqual([
-      { type: "text", text: "Unverified answer." },
-      { type: "clear" },
-    ]);
+    ).rejects.toBe(abortError);
+    const abortedVisible = visibleEvents(abortEvents);
+    expect(abortedVisible).not.toContainEqual({
+      type: "text",
+      text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+    });
+    expect(abortedVisible).not.toContainEqual({ type: "done" });
   });
 
   it("uses the final-response guard fallback after one failed corrective retry", async () => {

@@ -9919,8 +9919,17 @@ async function runAgentLoopInternal(opts: {
             executionMode: opts.executionMode ?? "act",
           });
         } catch (err) {
-          await send({ type: "clear" });
-          throw err;
+          if (isSignalAborted(signal)) throw err;
+          captureError(err, {
+            route: "agent-chat",
+            errorMessagePolicy: "omit",
+            tags: { source: "agent-chat", phase: "final-response-guard" },
+          });
+          guard = {
+            retryMessage:
+              "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+            maxRetries: 0,
+          };
         }
       }
       if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
