@@ -317,6 +317,7 @@ export interface GenAiChatMetric {
 // closed trouble-cause set reach the label; everything else stays `_OTHER`.
 function boundedGenAiErrorType(errorCode: string | undefined): string {
   const normalized = errorCode?.trim().toLowerCase();
+  if (normalized?.startsWith("credits-limit")) return "quota_exhausted";
   if (normalized && /^http_[45]\d\d$/.test(normalized)) return normalized;
   return agentTroubleCauseForCode(normalized) ?? "_OTHER";
 }
