@@ -2,7 +2,7 @@ import { type FrameLocator, type Page } from "@playwright/test";
 
 import { PENDING_TEXT_INTERCEPT_CAP_MS } from "../app/components/design/design-canvas/pending-text-edit";
 import { FIXTURE_HTML } from "./global-setup";
-import { appPath, gotoEditor } from "./helpers";
+import { appPath, gotoEditor, expectToolArmed } from "./helpers";
 import { expect, expectOnlyChanged, test, type App } from "./rails";
 
 const MOD = process.platform === "darwin" ? "Meta" : "Control";
@@ -337,7 +337,7 @@ test("board target: abandoning a creation by pointing away, then creating anothe
   if (!leftShell) throw new Error("no left shell box");
   await page.mouse.click(
     leftShell.x + leftShell.width / 2,
-    leftShell.y + leftShell.height - 16,
+    leftShell.y + leftShell.height / 2,
   );
 
   await expect(
@@ -553,9 +553,8 @@ test("board target: undo before the board canvas mounts leaves no node and swall
   await page.keyboard.press(`${MOD}+z`);
   await page.keyboard.press("r");
 
-  await expect(
-    page.locator('button[aria-label="Rectangle"]').first(),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+  await expectToolArmed(page, "Rectangle");
 
   await outlastPendingCreation(app);
   const boardHtml = await fileContent(page, designId, "__board__.html");

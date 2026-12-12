@@ -1279,6 +1279,64 @@ describe("readCachedContentDatabaseResponse", () => {
     ).toBe(exact);
   });
 
+  it("starts a smaller read with only as many rows as it asked for", () => {
+    const whole = databaseResponse();
+    const queryClient = new QueryClient();
+    queryClient.setQueryData<ContentDatabaseResponse>(
+      contentDatabaseQueryKey("database-page"),
+      whole,
+    );
+
+    const seed = readCachedContentDatabaseResponse(
+      queryClient,
+      "database-page",
+      200,
+    );
+
+    expect(seed?.items.map((item) => item.id)).toEqual(
+      whole.items.slice(0, 200).map((item) => item.id),
+    );
+    expect(seed?.pagination).toEqual({
+      offset: 0,
+      limit: 200,
+      totalItems: 500,
+      returnedItems: 200,
+      hasMore: true,
+    });
+  });
+
+  it("starts a larger read from the most rows already read", () => {
+    const whole = databaseResponse();
+    const firstRows = (count: number): ContentDatabaseResponse => ({
+      ...whole,
+      items: whole.items.slice(0, count),
+      pagination: {
+        offset: 0,
+        limit: count,
+        totalItems: whole.items.length,
+        returnedItems: count,
+        hasMore: true,
+      },
+    });
+    const opening = firstRows(100);
+    const shown = firstRows(200);
+    const queryClient = new QueryClient();
+    for (const read of [opening, shown]) {
+      queryClient.setQueryData<ContentDatabaseResponse>(
+        [
+          "action",
+          "get-content-database",
+          { documentId: "database-page", limit: read.items.length },
+        ],
+        read,
+      );
+    }
+
+    expect(
+      readCachedContentDatabaseResponse(queryClient, "database-page", 300),
+    ).toBe(shown);
+  });
+
   it("skips a cached read without page text for a List that shows it", () => {
     const showingPageText = (
       excerpt: string | undefined,

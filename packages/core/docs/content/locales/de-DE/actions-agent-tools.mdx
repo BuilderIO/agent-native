@@ -126,6 +126,14 @@ bleiben vertrauenswürdige Fähigkeiten und erzwingen Authentifizierung und
 Autorisierung, während der Evaluator Gastressourcen und Brückenaufrufe begrenzt.
 laufen, die das Tool bereitstellt.
 
+### Schreibgeschützte Tool-Orchestrierung {#tool-orchestration}
+
+Sowohl `sandboxed` als auch `trusted` registrieren `tool-orchestration` und `get-code-execution` neben `run-code`. In der Entwicklung sind dieselben Tools bei aktiviertem Code-Modus verfügbar.
+
+Mit `tool-orchestration` können Sie mehrere Lesevorgänge zusammenfassen, ohne alle Zwischenergebnisse im Chat auszugeben. Anders als `run-code` ruft es nur geeignete schreibgeschützte Tools auf. Kennzeichnen Sie eine App-Action mit `readOnly: true`, einer HTTP-`GET`-Route, aus der Schreibschutz abgeleitet wird, oder dem `planMode`-Effekt `"read"`. Actions, die eine Genehmigung erfordern oder `agentTool: false`, `uiOnly: true`, `toolCallable: false` oder `allowInPlanMode: false` setzen, sind ausgeschlossen. Verwenden Sie die nativen Tools für Schreibvorgänge. Um auch die integrierten Datenbank-Tools zu deaktivieren, setzen Sie `frameworkTools: { database: "off" }`.
+
+Die Orchestrierungs-Sandbox stellt folgende Funktionen bereit: `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. Standardmäßig gelten 32 untergeordnete Tool-Aufrufe, 60 Sekunden und 50.000 Ausgabezeichen, maximal 128 Aufrufe, 120 Sekunden und 100.000 Zeichen. Ein `providerFetchAll`-Aufruf ist auf 20 Seiten begrenzt.
+
 ## Was kommt als nächstes?
 
 - [**Actions: Zugriff & Autorisierung**](/docs/actions-access-control) — die Zugriffskontroll-Achsen pro Action, die die Tool-Ebenen-Gates dieser Seite ergänzen

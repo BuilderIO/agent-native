@@ -111,3 +111,22 @@ export function importedPageNames(
   }
   return [...rows.values()];
 }
+
+export function givenPageNames(
+  documentId: string,
+  names: readonly string[],
+): Array<typeof schema.pageNames.$inferInsert> {
+  const rows = new Map<string, typeof schema.pageNames.$inferInsert>();
+  for (const name of names) {
+    const nameKey = wikiNameKey(name);
+    if (nameKey && !rows.has(nameKey)) {
+      rows.set(nameKey, {
+        documentId,
+        nameKey,
+        name: name.trim(),
+        kind: "alias",
+      });
+    }
+  }
+  return [...rows.values()];
+}

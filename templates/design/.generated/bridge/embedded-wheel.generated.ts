@@ -31,6 +31,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     var wheelSeq = 0;
     var hostAnswersWheels = false;
     var pendingAnimationCheck = null;
+    var awaitingParsedDocument = false;
     var refreshFrozenAnimations = false;
     var frozenAnimationTargets = /* @__PURE__ */ new Set();
     var frozenAnimationSlots = /* @__PURE__ */ new Set();
@@ -56,13 +57,21 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       }
       return ":root" + (parts.length ? ">" + parts.join(">") : "");
     }
-    function animationSafetyRules() {
+    var managedNamesCache = null;
+    function managedNames() {
+      if (managedNamesCache) return managedNamesCache;
       var managed = /* @__PURE__ */ new Set();
       var styles = document.querySelectorAll("style[data-agent-native-motion]");
       for (var i = 0; i < styles.length; i++) {
         var sheet = styles[i].sheet;
         if (sheet) managedAnimationNames(sheet.cssRules, managed);
       }
+      managedNamesCache = managed;
+      return managed;
+    }
+    function animationSafetyRules() {
+      managedNamesCache = null;
+      var managed = managedNames();
       var output = "";
       var inspected = /* @__PURE__ */ new Set();
       frozenAnimationTargets.clear();
@@ -132,7 +141,17 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     function checkAnimationsAfterLayout(refreshFrozen) {
       if (!editingSafetyEnabled) return;
       refreshFrozenAnimations || (refreshFrozenAnimations = refreshFrozen);
-      if (pendingAnimationCheck) return;
+      if (pendingAnimationCheck || awaitingParsedDocument) return;
+      if (document.readyState === "loading") {
+        awaitingParsedDocument = true;
+        document.addEventListener("readystatechange", function parsed() {
+          if (document.readyState === "loading") return;
+          document.removeEventListener("readystatechange", parsed);
+          awaitingParsedDocument = false;
+          checkAnimationsAfterLayout(false);
+        });
+        return;
+      }
       if (typeof ResizeObserver === "undefined") {
         refreshFrozenAnimations = false;
         syncEditingSafetyStyle();
@@ -150,12 +169,15 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       });
       pendingAnimationCheck.observe(document.documentElement);
     }
-    if (document.readyState === "loading") {
-      syncEditingSafetyStyle(false);
-      checkAnimationsAfterLayout(true);
-    } else {
-      syncEditingSafetyStyle();
+    function refreshEditingSafety() {
+      if (document.readyState === "loading") {
+        syncEditingSafetyStyle(false);
+        checkAnimationsAfterLayout(true);
+      } else {
+        syncEditingSafetyStyle();
+      }
     }
+    refreshEditingSafety();
     function inlineAnimationDeclarations(value) {
       return (value || "").split(";").filter(function(declaration) {
         return /^\\s*(?:--[\\w-]+|(?:-webkit-)?animation(?:-[\\w-]+)?)\\s*:/.test(
@@ -174,7 +196,10 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         var target = record.target instanceof Element ? record.target : record.target.parentElement;
         var style = target && target.closest("style");
         if (style) {
-          if (style !== freezeStyle) checkAnimationsAfterLayout(true);
+          if (style !== freezeStyle) {
+            managedNamesCache = null;
+            checkAnimationsAfterLayout(true);
+          }
           continue;
         }
         if (!target || target.closest("[data-agent-native-edit-overlay]"))
@@ -193,11 +218,16 @@ export const embeddedWheelBridgeScript: string = `"use strict";
           checkAnimationsAfterLayout(true);
           continue;
         }
+        if (freezeStyle && Array.from(record.removedNodes).includes(freezeStyle)) {
+          checkAnimationsAfterLayout(true);
+        }
         for (var node of [...record.addedNodes, ...record.removedNodes]) {
           if (!(node instanceof Element) || node === freezeStyle || node.hasAttribute("data-agent-native-edit-overlay"))
             continue;
+          var hasStyle = node.matches("style") || !!node.querySelector("style");
+          if (hasStyle) managedNamesCache = null;
           checkAnimationsAfterLayout(
-            node.matches("style") || !!node.querySelector("style") || containsFrozenAnimationTarget(node)
+            hasStyle || containsFrozenAnimationTarget(node)
           );
         }
       }
@@ -216,21 +246,26 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       "animationstart",
       function(event) {
         var target = event.target;
-        if (editingSafetyEnabled && target instanceof Element && !frozenAnimationSlots.has(
+        if (!editingSafetyEnabled || !(target instanceof Element) || frozenAnimationSlots.has(
           animationTargetSelector(target) + (event.pseudoElement || "")
-        ) && getComputedStyle(target, event.pseudoElement || null).animationIterationCount.split(",").some(function(count) {
-          return count.trim() === "infinite";
+        ))
+          return;
+        var style = getComputedStyle(target, event.pseudoElement || null);
+        var iterations = style.animationIterationCount.split(",");
+        var managed = managedNames();
+        if (style.animationName.split(",").some(function(name, index) {
+          return managed.has(name.trim()) || iterations[index % iterations.length].trim() === "infinite";
         }))
-          syncEditingSafetyStyle();
+          checkAnimationsAfterLayout(true);
       },
       true
     );
     document.addEventListener(
       "load",
       function(event) {
-        if (editingSafetyEnabled && event.target instanceof HTMLLinkElement) {
-          checkAnimationsAfterLayout(true);
-        }
+        if (!(event.target instanceof HTMLLinkElement)) return;
+        managedNamesCache = null;
+        checkAnimationsAfterLayout(true);
       },
       true
     );
@@ -575,8 +610,10 @@ export const embeddedWheelBridgeScript: string = `"use strict";
               });
             }
           }
-          editingSafetyEnabled = nextEditingSafetyEnabled;
-          syncEditingSafetyStyle();
+          if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
+            editingSafetyEnabled = nextEditingSafetyEnabled;
+            refreshEditingSafety();
+          }
         }
       }
     }

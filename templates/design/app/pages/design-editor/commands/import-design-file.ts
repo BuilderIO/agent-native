@@ -1,5 +1,5 @@
 import { callAction } from "@agent-native/core/client/hooks";
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import {
   MAX_FIG_UPLOAD_BYTES,
@@ -303,7 +303,9 @@ export async function runImportDesignFile(
   const deps: ImportDesignFileDeps = { ...defaultDeps, ...args.deps };
   const isFig = /\.fig$/i.test(file.name);
   if (!isFig && !/\.html?$/i.test(file.name)) {
-    toast.error(t("designEditor.import.errors.importFailed"), {
+    toast.add({
+      type: "error",
+      title: t("designEditor.import.errors.importFailed"),
       description: t("designEditor.import.errors.unsupportedFileType"),
     });
     return { status: "refused", reason: "unsupported" };
@@ -333,7 +335,9 @@ export async function runImportDesignFile(
     } else {
       const content = await file.text();
       if (!looksLikeStandaloneHtml(content)) {
-        toast.error(t("designEditor.import.errors.notHtml"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.import.errors.notHtml"),
           ...settledToast(owner),
           description: file.name,
         });
@@ -360,12 +364,16 @@ export async function runImportDesignFile(
     );
     const settled = settledToast(owner);
     if (notification.variant === "warning") {
-      toast.warning(notification.title, {
+      toast.add({
+        color: "warning",
+        title: notification.title,
         ...settled,
         description: notification.description ?? file.name,
       });
     } else {
-      toast.success(notification.title, {
+      toast.add({
+        type: "success",
+        title: notification.title,
         ...settled,
         description: file.name,
       });
@@ -375,7 +383,9 @@ export async function runImportDesignFile(
     const refusal = error instanceof FigFileRefusedError ? error.refusal : null;
     // Retrying after a partial save would duplicate the screens it kept.
     const retryable = !refusal && !remoteMutationStarted(error);
-    toast.error(t("designEditor.import.errors.importFailed"), {
+    const failedToastId = toast.add({
+      type: "error",
+      title: t("designEditor.import.errors.importFailed"),
       ...settledToast(owner),
       description: refusal
         ? figFileRefusalMessage(refusal, t)
@@ -383,7 +393,15 @@ export async function runImportDesignFile(
           ? error.message
           : t("common.genericError"),
       ...(retryable && args.onRetry
-        ? { action: { label: t("homeContext.retry"), onClick: args.onRetry } }
+        ? {
+            actionProps: {
+              children: t("homeContext.retry"),
+              onClick: () => {
+                toast.close(failedToastId);
+                args.onRetry?.();
+              },
+            },
+          }
         : {}),
     });
     return refusal

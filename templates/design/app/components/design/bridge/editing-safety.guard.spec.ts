@@ -27,6 +27,10 @@ describe("editing safety bridge", () => {
       await page.route(preview + "/deferred.js", (route) => {
         deferred = route;
       });
+      let parseGap: Route | undefined;
+      await page.route(preview + "/parse-gap.js", (route) => {
+        parseGap = route;
+      });
       await page.route(preview, (route) =>
         route.fulfill({
           contentType: "text/html",
@@ -51,10 +55,19 @@ describe("editing safety bridge", () => {
           #entrance { animation: fade .1s forwards; }
         </style></head><body>
         <div id="loop"></div><div id="entrance"></div>
+        <script src="/preview/parse-gap.js"></script>
       </body></html>`,
         }),
       );
       await page.goto(preview, { waitUntil: "commit" });
+      await expect.poll(() => parseGap).toBeDefined();
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+      await parseGap?.fulfill({ contentType: "text/javascript", body: "" });
 
       await expect
         .poll(() =>

@@ -716,7 +716,14 @@ export function EmojiPickerPanel({
   );
 }
 
-export function EmojiPicker({
+export function EmojiPicker(props: EmojiPickerProps) {
+  const [openedOnce, setOpenedOnce] = useState(false);
+  if (props.open && !openedOnce) setOpenedOnce(true);
+  if (props.anchored && !props.open && !openedOnce) return null;
+  return <MountedEmojiPicker {...props} />;
+}
+
+function MountedEmojiPicker({
   icon,
   assetScopeDocumentId,
   onSelect,

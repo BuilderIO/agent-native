@@ -1,27 +1,44 @@
-import { CheckIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
-import { IconChevronDown } from "@tabler/icons-react";
-import { createContext, Fragment, useContext, type ReactNode } from "react";
-
-import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrailing,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSubmenuPopup,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
+  MenuTrailing,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import {
+  SegmentedControlItem,
+  type SegmentedControlItemProps,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
+import {
+  ToolbarButton,
+  ToolbarGroup,
+} from "@agent-native/toolkit/ui/base-ui/toolbar";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  DotsHorizontalIcon,
+} from "@radix-ui/react-icons";
+import {
+  cloneElement,
+  createContext,
+  Fragment,
+  useContext,
+  type ReactNode,
+} from "react";
+
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 
 export type DesignToolbarOption = {
   key: string;
@@ -62,30 +79,6 @@ export function useDesignToolbarCompact() {
   return useContext(DesignToolbarCompactContext);
 }
 
-export function DesignPenToolIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      focusable="false"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-    >
-      <path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" />
-      <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" />
-      <path d="m2.3 2.3 7.286 7.286" />
-      <circle cx="11" cy="11" r="2" />
-    </svg>
-  );
-}
-
-const MENU_CONTENT_CLASS =
-  "min-w-[151px] border-border bg-popover text-popover-foreground shadow-md";
-
 function DesignToolbarOptionRows({
   options,
 }: {
@@ -93,28 +86,22 @@ function DesignToolbarOptionRows({
 }) {
   return options.map((option) => (
     <Fragment key={option.key}>
-      {option.separatorBefore ? <DropdownMenuSeparator /> : null}
-      <DropdownMenuItem
+      {option.separatorBefore ? <MenuSeparator /> : null}
+      <MenuItem
         disabled={option.disabled ?? false}
         aria-disabled={option.dimmed ? true : undefined}
         aria-current={option.active ? "true" : undefined}
         data-option={option.key}
-        onSelect={option.onSelect}
-        className={cn(
-          "text-popover-foreground data-[disabled]:text-muted-foreground",
-          option.dimmed && "opacity-50",
-        )}
+        onClick={option.onSelect}
+        className={option.dimmed ? "opacity-50" : undefined}
+        trailing={
+          option.shortcut ? (
+            <MenuShortcut>{option.shortcut}</MenuShortcut>
+          ) : null
+        }
       >
-        <span className="flex w-5 shrink-0 items-center justify-center p-0.5">
-          {option.icon}
-        </span>
-        <span className="min-w-0 flex-1 truncate">{option.label}</span>
-        {option.shortcut ? (
-          <DropdownMenuShortcut className="tracking-normal text-muted-foreground opacity-100">
-            {option.shortcut}
-          </DropdownMenuShortcut>
-        ) : null}
-      </DropdownMenuItem>
+        {option.label}
+      </MenuItem>
     </Fragment>
   ));
 }
@@ -126,18 +113,11 @@ function withDisabledReason(
   if (!disabledReason) return row;
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <span className="block">{row}</span>
-      </TooltipTrigger>
-      <TooltipContent side="left">{disabledReason}</TooltipContent>
+      <TooltipTrigger render={<span className="block" />}>{row}</TooltipTrigger>
+      <TooltipPopup side="left">{disabledReason}</TooltipPopup>
     </Tooltip>
   );
 }
-
-const TOOL_BUTTON_CLASS =
-  "flex size-8 cursor-pointer items-center justify-center rounded-lg text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const TOOL_BUTTON_IDLE_CLASS =
-  "hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent";
 
 export function DesignToolbarButton({
   label,
@@ -145,32 +125,36 @@ export function DesignToolbarButton({
   disabled,
   icon,
   onClick,
+  shortcut,
+  dialogShortcut,
 }: {
   label: string;
   description?: string | undefined;
   disabled?: boolean;
   icon: ReactNode;
   onClick: () => void;
+  shortcut?: string;
+  dialogShortcut?: string;
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          disabled={disabled}
-          aria-label={label}
-          onClick={onClick}
-          className={cn(
-            TOOL_BUTTON_CLASS,
-            TOOL_BUTTON_IDLE_CLASS,
-            "disabled:pointer-events-none disabled:opacity-35",
-          )}
-        >
-          {icon}
-        </button>
+      <TooltipTrigger
+        render={
+          <ToolbarButton
+            disabled={disabled}
+            focusableWhenDisabled={false}
+            aria-label={label}
+            aria-haspopup={dialogShortcut ? "dialog" : undefined}
+            aria-keyshortcuts={dialogShortcut}
+            onClick={onClick}
+          />
+        }
+      >
+        {icon}
       </TooltipTrigger>
       <ShortcutTooltipContent
         side="top"
+        shortcut={shortcut}
         label={label}
         description={description}
       />
@@ -198,60 +182,40 @@ export function DesignToolbarMenuTool({
   options: DesignToolbarOption[];
 }) {
   const explainDisabled = Boolean(disabled && disabledReason);
-  const trigger = (
-    <DropdownMenuTrigger asChild>
-      <button
-        type="button"
-        disabled={disabled}
-        aria-label={label}
-        className={cn(
-          TOOL_BUTTON_CLASS,
-          TOOL_BUTTON_IDLE_CLASS,
-          "disabled:pointer-events-none disabled:opacity-35",
-        )}
-      >
-        {icon}
-      </button>
-    </DropdownMenuTrigger>
+  const triggerButton = (
+    <ToolbarButton
+      disabled={disabled}
+      focusableWhenDisabled={false}
+      aria-label={label}
+      render={<MenuTrigger />}
+    />
   );
   return (
-    <div data-design-toolbar-group={groupId} className="flex h-8 items-center">
-      <DropdownMenu>
+    <ToolbarGroup data-design-toolbar-group={groupId}>
+      <Menu>
         <Tooltip>
-          <TooltipTrigger asChild>
-            {explainDisabled ? (
-              <span className="flex">{trigger}</span>
-            ) : (
-              trigger
-            )}
-          </TooltipTrigger>
+          {explainDisabled ? (
+            <TooltipTrigger render={<span className="flex" />}>
+              {cloneElement(triggerButton, undefined, icon)}
+            </TooltipTrigger>
+          ) : (
+            <TooltipTrigger render={triggerButton}>{icon}</TooltipTrigger>
+          )}
           <ShortcutTooltipContent
             side="top"
             label={label}
             description={explainDisabled ? disabledReason : description}
           />
         </Tooltip>
-        <DropdownMenuContent
-          side="top"
-          align="center"
-          sideOffset={12}
-          className={MENU_CONTENT_CLASS}
-        >
-          <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
-            {heading}
-          </DropdownMenuLabel>
+        <MenuPopup size="sm" side="top" align="center" sideOffset={12}>
+          <MenuGroupLabel>{heading}</MenuGroupLabel>
           <DesignToolbarOptionRows options={options} />
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </div>
+        </MenuPopup>
+      </Menu>
+    </ToolbarGroup>
   );
 }
 
-/**
- * One toolbar group as a split button: the 32px tool, a 1px seam and a 16px
- * chevron that opens the group's menu. A group with a single item has no
- * chevron. The tool fills with the accent while it is armed.
- */
 export function DesignToolbarTool({
   groupId,
   active,
@@ -264,9 +228,11 @@ export function DesignToolbarTool({
   description,
   disabled,
   disabledReason,
+  grouped,
 }: {
   groupId: string;
   active: boolean;
+  grouped?: boolean;
   label: string;
   icon: ReactNode;
   /** Accessible name of the chevron; the group's name, not the armed variant's. */
@@ -281,33 +247,32 @@ export function DesignToolbarTool({
 }) {
   const hasOptionsMenu = options.length > 1;
   const explainDisabled = Boolean(disabled && disabledReason);
-  const tool = (
-    <button
-      type="button"
+  const toolButton = (
+    <ToolbarButton
       disabled={disabled}
-      className={cn(
-        TOOL_BUTTON_CLASS,
-        active
-          ? "bg-[var(--design-editor-accent-color)] text-[var(--design-editor-accent-contrast-color)] hover:bg-[var(--design-editor-accent-hover-color)]"
-          : TOOL_BUTTON_IDLE_CLASS,
-        "disabled:pointer-events-none disabled:opacity-35",
-      )}
-      onClick={onPrimary}
+      focusableWhenDisabled={false}
       aria-label={label}
-      aria-pressed={active}
-    >
-      {icon}
-    </button>
+      render={
+        <Toggle
+          value={groupId}
+          {...(grouped ? {} : { pressed: active })}
+          onPressedChange={onPrimary}
+          variant={active ? "solid" : "ghost"}
+          color={active ? "accent" : "gray"}
+        />
+      }
+    />
   );
   return (
-    <div
-      data-design-toolbar-group={groupId}
-      className="flex h-8 items-center gap-px"
-    >
+    <ToolbarGroup data-design-toolbar-group={groupId}>
       <Tooltip>
-        <TooltipTrigger asChild>
-          {explainDisabled ? <span className="flex">{tool}</span> : tool}
-        </TooltipTrigger>
+        {explainDisabled ? (
+          <TooltipTrigger render={<span className="flex" />}>
+            {cloneElement(toolButton, undefined, icon)}
+          </TooltipTrigger>
+        ) : (
+          <TooltipTrigger render={toolButton}>{icon}</TooltipTrigger>
+        )}
         <ShortcutTooltipContent
           side="top"
           label={label}
@@ -317,27 +282,20 @@ export function DesignToolbarTool({
       </Tooltip>
 
       {hasOptionsMenu ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              className="flex h-8 w-4 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground"
-              aria-label={optionsLabel}
-            >
-              <IconChevronDown className="size-3" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            side="top"
-            align="center"
-            sideOffset={12}
-            className={MENU_CONTENT_CLASS}
+        <Menu>
+          <ToolbarButton
+            aria-label={optionsLabel}
+            data-toolbar-disclosure=""
+            render={<MenuTrigger />}
           >
+            <ChevronDownIcon />
+          </ToolbarButton>
+          <MenuPopup size="sm" side="top" align="center" sideOffset={12}>
             <DesignToolbarOptionRows options={options} />
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </MenuPopup>
+        </Menu>
       ) : null}
-    </div>
+    </ToolbarGroup>
   );
 }
 
@@ -349,125 +307,96 @@ export function DesignToolbarOverflowMenu({
   entries: DesignToolbarOverflowEntry[];
 }) {
   return (
-    <div data-design-toolbar-overflow className="flex h-8 items-center">
-      <DropdownMenu>
+    <ToolbarGroup data-design-toolbar-overflow>
+      <Menu>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label={label}
-                className={cn(TOOL_BUTTON_CLASS, TOOL_BUTTON_IDLE_CLASS)}
-              >
-                <DotsHorizontalIcon className="size-4" />
-              </button>
-            </DropdownMenuTrigger>
+          <TooltipTrigger
+            render={
+              <ToolbarButton aria-label={label} render={<MenuTrigger />} />
+            }
+          >
+            <DotsHorizontalIcon />
           </TooltipTrigger>
           <ShortcutTooltipContent side="top" label={label} />
         </Tooltip>
-        <DropdownMenuContent
-          side="top"
-          align="center"
-          sideOffset={12}
-          className={MENU_CONTENT_CLASS}
-        >
+        <MenuPopup size="sm" side="top" align="center" sideOffset={12}>
           {entries.map((entry) => {
-            const icon = (
-              <span className="flex w-5 shrink-0 items-center justify-center p-0.5">
-                {entry.icon}
-              </span>
-            );
             if (entry.options && entry.options.length > 1) {
               return (
-                <DropdownMenuSub key={entry.key}>
+                <MenuSubmenuRoot key={entry.key}>
                   {withDisabledReason(
-                    <DropdownMenuSubTrigger
+                    <MenuSubmenuTrigger
                       data-overflow-entry={entry.key}
                       disabled={entry.disabled ?? false}
                       aria-current={entry.active ? "true" : undefined}
-                      className="text-popover-foreground"
                     >
-                      {icon}
-                      <span className="min-w-0 flex-1 truncate">
-                        {entry.label}
-                      </span>
-                    </DropdownMenuSubTrigger>,
+                      {entry.label}
+                    </MenuSubmenuTrigger>,
                     entry.disabled ? entry.disabledReason : undefined,
                   )}
-                  <DropdownMenuSubContent className={MENU_CONTENT_CLASS}>
+                  <MenuSubmenuPopup>
                     <DesignToolbarOptionRows options={entry.options} />
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
+                  </MenuSubmenuPopup>
+                </MenuSubmenuRoot>
               );
             }
             return (
               <Fragment key={entry.key}>
                 {withDisabledReason(
-                  <DropdownMenuItem
+                  <MenuItem
                     data-overflow-entry={entry.key}
                     disabled={entry.disabled ?? false}
                     aria-current={entry.active ? "true" : undefined}
-                    {...(entry.onSelect ? { onSelect: entry.onSelect } : {})}
-                    className="text-popover-foreground"
+                    {...(entry.onSelect ? { onClick: entry.onSelect } : {})}
+                    trailing={
+                      <>
+                        {entry.shortcut ? (
+                          <MenuShortcut>{entry.shortcut}</MenuShortcut>
+                        ) : null}
+                        {entry.active ? (
+                          <MenuTrailing>
+                            <CheckIcon />
+                          </MenuTrailing>
+                        ) : null}
+                      </>
+                    }
                   >
-                    {icon}
-                    <span className="min-w-0 flex-1 truncate">
-                      {entry.label}
-                    </span>
-                    {entry.shortcut ? (
-                      <DropdownMenuShortcut className="tracking-normal text-muted-foreground opacity-100">
-                        {entry.shortcut}
-                      </DropdownMenuShortcut>
-                    ) : null}
-                    {entry.active ? (
-                      <DropdownMenuTrailing>
-                        <CheckIcon className="size-3.5" />
-                      </DropdownMenuTrailing>
-                    ) : null}
-                  </DropdownMenuItem>,
+                    {entry.label}
+                  </MenuItem>,
                   entry.disabled ? entry.disabledReason : undefined,
                 )}
               </Fragment>
             );
           })}
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </div>
+        </MenuPopup>
+      </Menu>
+    </ToolbarGroup>
   );
 }
 
 export function DesignModeTab({
-  active,
+  value,
   disabled,
   label,
   description,
   icon,
-  onClick,
-}: {
-  active: boolean;
-  disabled?: boolean;
+}: Pick<SegmentedControlItemProps, "value" | "disabled"> & {
   label: string;
   description?: string | undefined;
   icon: ReactNode;
-  onClick: () => void;
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          disabled={disabled}
-          aria-label={label}
-          aria-pressed={active}
-          onClick={onClick}
-          className={cn(
-            "flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
-            active &&
-              "bg-[var(--design-editor-panel-bg)] text-[var(--design-editor-accent-color)] shadow-sm hover:text-[var(--design-editor-accent-color)]",
-          )}
-        >
-          {icon}
-        </button>
+      <TooltipTrigger
+        render={
+          <SegmentedControlItem
+            value={value}
+            disabled={disabled}
+            aria-label={label}
+          />
+        }
+      >
+        {icon}
       </TooltipTrigger>
       <ShortcutTooltipContent
         side="top"

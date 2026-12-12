@@ -233,6 +233,7 @@ function loadOptimisticCreatedFileInsertion(
     "useCallback",
     "id",
     "queryClient",
+    "currentPageId",
     "annotateScreenHtmlForPersist",
     "insertAtFileOrderIndex",
     "historyFilesRef",
@@ -244,6 +245,7 @@ function loadOptimisticCreatedFileInsertion(
     (value: unknown) => value,
     "design-1",
     queryClient,
+    null,
     annotateScreenHtmlForPersist,
     insertAtFileOrderIndex,
     historyFilesRef,
@@ -258,6 +260,7 @@ function loadOptimisticCreatedFileInsertion(
   }) => void;
 }
 
+// oracle-change: the optimistic callback now stamps the current page, supplied here as none
 describe("create-file: node-id annotation", () => {
   beforeEach(() => {
     vi.clearAllMocks();

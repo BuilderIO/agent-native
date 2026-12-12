@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { getLineupFitOrigin, getLineupFitScale } from "./overview-layout";
+import {
+  anchorLineupPanOnContent,
+  getLineupFitOrigin,
+  getLineupFitScale,
+  SURFACE_PADDING,
+} from "./overview-layout";
 
 const EDITOR = { width: 1437, height: 780, insetLeft: 320, insetRight: 280 };
 
@@ -78,5 +83,79 @@ describe("getLineupFitOrigin", () => {
       anchorOverflowTopLeft: false,
     });
     expect(origin.x).toBeCloseTo(320 + (837 - 1638.4) / 2, 6);
+  });
+});
+
+describe("anchorLineupPanOnContent", () => {
+  const frames = Array.from({ length: 20 }, (_, i) => ({
+    geometry: {
+      x: (i % 5) * 1680,
+      y: Math.floor(i / 5) * 9667,
+      width: 1440,
+      height: 1000,
+    },
+  }));
+  const viewport = { width: 1280, height: 720, insetLeft: 0, insetRight: 0 };
+  const scale = 0.1;
+  const visibleFrames = (pan: { x: number; y: number }) =>
+    frames.filter(({ geometry: g }) => {
+      const left = pan.x + (SURFACE_PADDING + g.x) * scale;
+      const top = pan.y + (SURFACE_PADDING + g.y) * scale;
+      return (
+        left < viewport.width &&
+        left + g.width * scale > 0 &&
+        top < viewport.height &&
+        top + g.height * scale > 0
+      );
+    });
+
+  const centredPan = (atScale: number) => {
+    const origin = getLineupFitOrigin({
+      bounds: { width: 8160, height: 30_000 },
+      viewport,
+      scale: atScale,
+      anchorOverflowTopLeft: false,
+    });
+    return {
+      x: origin.x - SURFACE_PADDING * atScale,
+      y: origin.y - SURFACE_PADDING * atScale,
+    };
+  };
+
+  it("moves a camera centred on a gap down to the top row, keeping a board that fits across centred", () => {
+    const centred = centredPan(scale);
+    expect(visibleFrames(centred)).toHaveLength(0);
+    const pan = anchorLineupPanOnContent({
+      pan: centred,
+      scale,
+      viewport,
+      frames,
+    });
+    expect(visibleFrames(pan).length).toBeGreaterThan(0);
+    expect(pan.x).toBe(centred.x);
+    expect(pan.y).toBeCloseTo(48 - SURFACE_PADDING * scale, 6);
+  });
+
+  it("also moves sideways when the top row is off to the side", () => {
+    const corners = [
+      { geometry: { x: 0, y: 0, width: 1440, height: 1000 } },
+      { geometry: { x: 6720, y: 29_000, width: 1440, height: 1000 } },
+    ];
+    const centred = centredPan(1);
+    const pan = anchorLineupPanOnContent({
+      pan: centred,
+      scale: 1,
+      viewport,
+      frames: corners,
+    });
+    expect(pan.x).toBeCloseTo(90 - SURFACE_PADDING, 6);
+    expect(pan.y).toBeCloseTo(48 - SURFACE_PADDING, 6);
+  });
+
+  it("leaves a camera that already shows a frame alone", () => {
+    const pan = { x: 10, y: 20 };
+    expect(anchorLineupPanOnContent({ pan, scale, viewport, frames })).toBe(
+      pan,
+    );
   });
 });

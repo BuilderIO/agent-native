@@ -1,8 +1,7 @@
 ===================================================================
 --- a/actions/navigate.ts
 +++ b/actions/navigate.ts
-@@ -1,30 +1,44 @@
--import { defineAction } from "@agent-native/core/action";
+@@ -1,4 +1,18 @@
 +/**
 + * Navigate the UI to a view.
 + *
@@ -17,11 +16,11 @@
 + *   --path   URL path to navigate to
 + */
 +
-+import { defineAction, fail } from "@agent-native/core/action";
+ import { defineAction, fail } from "@agent-native/core/action";
  import {
    navigationIntentSchema,
    writeAppStateForCurrentTab,
- } from "@agent-native/core/application-state";
+@@ -6,27 +20,25 @@
  import { z } from "zod";
  
  export default defineAction({
@@ -38,10 +37,10 @@
    mcpTool: "search",
    run: async (args) => {
      if (!args.view && !args.path) {
--      throw new Error("At least --view or --path is required.");
-+      fail("At least --view or --path is required.", {
+       fail("At least --view or --path is required.", {
+-        errorCode: "action_invalid_parameters",
 +        errorCode: "navigate_target_required",
-+      });
+       });
      }
      const nav: Record<string, string> = {};
      if (args.view) nav.view = args.view;

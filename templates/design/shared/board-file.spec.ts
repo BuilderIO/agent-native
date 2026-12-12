@@ -6,6 +6,7 @@ import {
   boardObjectEntryToHtmlFragment,
   computeReparentedChildPosition,
   emptyBoardHtml,
+  boardFilenameForPage,
   isBoardFile,
   isBoardSurfacePoisonedCoord,
   normalizePoisonedBoardNestedCoords,
@@ -16,6 +17,15 @@ import type { BoardObjectEntry } from "./board-objects.js";
 describe("BOARD_FILENAME", () => {
   it("equals __board__.html", () => {
     expect(BOARD_FILENAME).toBe("__board__.html");
+  });
+});
+
+describe("page board files", () => {
+  it("names a page's board and recognises it as a board file", () => {
+    const filename = boardFilenameForPage("p2");
+    expect(filename).toBe("__board__-p2.html");
+    expect(isBoardFile(filename)).toBe(true);
+    expect(isBoardFile("__board__-p2.css")).toBe(false);
   });
 });
 

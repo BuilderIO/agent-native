@@ -190,14 +190,13 @@ describe("agent model config catalog", () => {
       "gpt-5-4",
       "gpt-5-5",
       "gpt-5-4-mini",
-      "gpt-5-1-codex-mini",
-      "gpt-6-1-sol",
-      "gpt-6-sol",
+      "gpt-6-2-sol",
       "gpt-6-1-terra",
-      "gpt-5-6-terra",
       "gpt-6-luna",
-      "gemini-3-1-pro",
-      "gemini-3-8-flash",
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-4-argon",
+      "gemini-4-carbon",
       "gemini-3-5-flash-lite",
       "gemini-3-1-flash-lite",
       "grok-code-fast",
@@ -237,15 +236,14 @@ describe("agent model config catalog", () => {
       "gpt-5-4",
       "gpt-5-5",
       "gpt-5-4-mini",
-      "gpt-5-1-codex-mini",
-      "gpt-6-1-sol",
-      "gpt-6-sol",
+      "gpt-6-2-sol",
       "gpt-6-1-terra",
-      "gpt-5-6-terra",
       "gpt-6-luna",
     ]);
     expect(AI_SDK_MODEL_CONFIG.openai.supportedModels).toEqual([
       "gpt-6-luna",
+      "gpt-6.2-sol",
+      "gpt-6.2-astra",
       "gpt-6.1-sol",
       "gpt-6-sol",
       "gpt-6.1-terra",
@@ -262,6 +260,8 @@ describe("agent model config catalog", () => {
     ).toEqual([
       "openai/gpt-6-luna",
       "openai/gpt-5.6-terra",
+      "openai/gpt-6.2-sol",
+      "openai/gpt-6.2-astra",
       "openai/gpt-6.1-sol",
       "openai/gpt-6-sol",
       "openai/gpt-6.1-terra",
@@ -281,6 +281,7 @@ describe("agent model config catalog", () => {
       "claude-sonnet-5-5",
       "claude-opus-5-5",
       "claude-opus-4-8",
+      "claude-fable-5-2",
       "claude-fable-5-1",
       "claude-fable-5",
     ]);
@@ -294,7 +295,10 @@ describe("agent model config catalog", () => {
       .supportedModels as readonly string[];
     expect(groqModels).not.toContain("llama-3.1-70b-versatile");
     expect(groqModels).not.toContain("mixtral-8x7b-32768");
-    expect(groqModels).toContain("llama-3.3-70b-versatile");
+    expect(groqModels).not.toContain("llama-3.3-70b-versatile");
+    expect(groqModels).not.toContain("llama3-8b-8192");
+    expect(groqModels).not.toContain("llama-3.1-8b-instant");
+    expect(groqModels).toContain("openai/gpt-oss-120b");
   });
 
   it("uses the current cohere model ID as default", () => {

@@ -1,13 +1,18 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CANVAS_TOOL_ARMED_EVENT } from "@/pages/design-editor/canvas-tool-armed-event";
 import type { SelectedLayerTarget } from "@/pages/design-editor/code-layer-state";
 import type { AskAgentSubmission } from "@/pages/design-editor/commands/ask-agent-submit";
 
-import { AskAgentDock, type AskAgentToolbarControl } from "./AskAgentBar";
+import {
+  AskAgentDock,
+  askAgentDraftScope,
+  type AskAgentToolbarControl,
+} from "./AskAgentBar";
 
 const chat = vi.hoisted(() => ({
   requestAgentChatThreadOpen: vi.fn(),
@@ -19,6 +24,8 @@ const promptBarProps = vi.hoisted(() => ({
     placeholder?: string;
     onSubmit: (text: string) => void;
     onEscape?: () => void;
+    headerSlot?: unknown;
+    draftScope?: string;
   },
 }));
 
@@ -27,11 +34,21 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: Record<string, unknown>) =>
     options ? `${key}|${Object.values(options).join("x")}` : key,
 }));
-vi.mock("sonner", () => ({ toast: { error: toastError } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: toastError } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
   PromptBar: (props: NonNullable<typeof promptBarProps.current>) => {
     promptBarProps.current = props;
-    return <div data-prompt-bar contentEditable="true" />;
+    return (
+      <div>
+        {props.headerSlot as ReactNode}
+        <div data-prompt-bar contentEditable="true" />
+      </div>
+    );
   },
 }));
 vi.mock("@/components/design/LayersPanel", () => ({
@@ -91,6 +108,7 @@ async function mount({
     root.render(
       <AskAgentDock
         available={available}
+        designId="design-1"
         selectedLayers={selectedLayers}
         onSubmit={onSubmit}
       >
@@ -165,6 +183,71 @@ describe("AskAgentDock", () => {
     input.blur();
     await pressKey("/");
     expect(bar()).not.toBeNull();
+  });
+
+  it("opens on / even when the focused Layers row consumes printable keys", async () => {
+    await mount();
+    const row = document.createElement("div");
+    row.setAttribute("role", "treeitem");
+    row.tabIndex = 0;
+    row.addEventListener("keydown", (event) => event.preventDefault());
+    document.body.append(row);
+    row.focus();
+    await pressKey("/", row);
+    expect(bar()).not.toBeNull();
+  });
+
+  it("keeps a separate saved draft per tool and per design", async () => {
+    await mount();
+    await clickButton();
+    const ask = promptBarProps.current?.draftScope;
+    await act(async () => control.onImage?.());
+    const image = promptBarProps.current?.draftScope;
+    expect(ask).toBe("design-ask-agent:design-1");
+    expect(image).toBe("design-create-image:design-1");
+    expect(askAgentDraftScope("ask", "design-2")).not.toBe(ask);
+    await act(async () => control.onAskAgent?.());
+    expect(promptBarProps.current?.draftScope).toBe(ask);
+  });
+
+  it("disarms the canvas tool when Image opens, and Image closes when a canvas tool is armed", async () => {
+    const onArmImage = vi.fn();
+    await act(async () =>
+      root.render(
+        <AskAgentDock
+          available
+          designId="design-1"
+          selectedLayers={[]}
+          onSubmit={vi.fn(() => submission(true))}
+          onArmImage={onArmImage}
+        >
+          {(next) => {
+            control = next;
+            return null;
+          }}
+        </AskAgentDock>,
+      ),
+    );
+    await act(async () => control.onImage?.());
+    expect(onArmImage).toHaveBeenCalledTimes(1);
+    expect(control.imageActive).toBe(true);
+    await act(async () => control.onAskAgent?.());
+    expect(control.imageActive).toBe(false);
+    await act(async () => control.onImage?.());
+    await act(async () => {
+      window.dispatchEvent(new Event(CANVAS_TOOL_ARMED_EVENT));
+    });
+    expect(control.imageActive).toBe(false);
+    expect(bar()).toBeNull();
+  });
+
+  it("moves focus into the composer as soon as the bar opens", async () => {
+    await mount();
+    await clickButton();
+    const editor = container.querySelector<HTMLElement>(
+      '[contenteditable="true"]',
+    );
+    expect(document.activeElement).toBe(editor);
   });
 
   it("closes on Escape from the canvas and from the composer", async () => {

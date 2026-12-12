@@ -205,6 +205,7 @@ function PlanChatsSection({
       className="an-chat-history-rail__collapse"
       data-state={open ? "open" : "closed"}
       aria-hidden={!open}
+      inert={!open || undefined}
     >
       <div className="ms-4">
         <OwnershipChatHistoryRail
@@ -546,7 +547,7 @@ export function Sidebar({
           >
             <AgentNativeIcon
               aria-hidden="true"
-              className="h-3.5 w-6 shrink-0 text-primary"
+              className="h-3.5 w-6 shrink-0 text-foreground"
             />
             {!collapsed && (
               <span className="truncate text-sm font-semibold text-primary">

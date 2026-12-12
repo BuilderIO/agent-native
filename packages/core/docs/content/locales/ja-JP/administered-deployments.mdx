@@ -27,6 +27,38 @@ AUTH_REQUIRE_EMAIL_VERIFICATION=1
 
 初期設定と復旧に備えて、検証済みのブートストラップ管理者アドレスを用意してください。
 
+## サインアップできる人をアプリで決める
+
+`AUTH_SIGNUP=app` では、支払い済みの人など、誰がアカウントを作成できるかを独自のコードで決められます。サーバープラグインでサインアップポリシーを登録します。
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+以下の例外を除き、アカウントは、ポリシーが `admitted` を返した場合にのみ作成されます。`undefined` は判断しないことを意味します。エラーや、5 秒以内に応答がない場合は拒否として扱われます。複数のポリシーを登録した場合は、1 つでも拒否すれば拒否されます。
+
+- **未確認のアドレス:** パスワードでのサインアップでは、本人がアドレスを確認する前にポリシーが実行されるため、`emailVerified` は `false` です。エンタープライズ SSO や別のアプリ経由のサインインでも `false` です。アドレスが確認されるまでパスワードのアカウントを使えないように、`AUTH_REQUIRE_EMAIL_VERIFICATION=1` のままにしてください。
+- **招待:** このモードでは、招待だけでは許可されません。例のように `hasPendingInvitation` を確認してください。
+- **ポリシーの対象外:** `AUTH_BOOTSTRAP_ADMINS` のアドレスと、SCIM で作成されたアカウントです。`AUTH_ALLOWED_EMAIL_DOMAINS` は引き続き先に適用されます。
+- **副作用:** 1 回のサインアップでポリシーが複数回呼ばれることがあるため、データを変更しないでください。
+- **拒否された人に表示される内容:** ワークスペースが招待制であるというメッセージです。パスワードでのサインアップにメール確認が必要な場合は、代わりに受信トレイの確認を求めます。どのアドレスにアカウントがあるかをページから知られないようにするためです。
+- **ローカル開発:** 自動作成される `dev@local.test` アカウントもポリシーの対象です。
+
+`open` または `invited` では、登録したポリシーは、その設定で許可される人を拒否できます。その設定で拒否される人を許可することはできません。
+
 ## 会社のキーとロール
 
 管理されたデプロイでは、組織のオーナーまたは管理者がプロバイダー設定から会社の LLM キーを組織用として保存し、**個人用 API キーを制限** (`manage-provider-key-policy`) を有効にして、メンバーが会社のプロバイダーを使用するようにします。この制限により、メンバーは個人用プロバイダーキーを保存または使用できなくなります。保存済みのキーは保持され、設定を無効にすると再び使えます。オーナーと管理者は引き続きフォールバックとして個人用キーを保持できます。

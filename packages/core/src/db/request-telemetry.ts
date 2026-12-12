@@ -100,6 +100,13 @@ function currentDatabaseTelemetry(): DatabaseRequestTelemetry | undefined {
   return undefined;
 }
 
+/** The current request's database telemetry, or `undefined` outside a measured request. */
+export function readDatabaseRequestTelemetry():
+  | Readonly<DatabaseRequestTelemetry>
+  | undefined {
+  return getStorage().getStore();
+}
+
 export function claimStartupDatabaseTelemetry():
   | DatabaseRequestTelemetry
   | undefined {

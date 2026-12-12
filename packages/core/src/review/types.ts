@@ -92,6 +92,12 @@ export interface ReviewableResourceRegistration {
    */
   commentsWrittenByApp?: string;
   /**
+   * Count a thread as unread for a person until they mark it read, whenever
+   * someone else or an agent has written in it. Their own comments never
+   * count. Off by default: only the stored unread flag applies.
+   */
+  unreadFromOthers?: boolean;
+  /**
    * What a comment can attach to, by anchor kind. Once a resource declares
    * any, every anchored comment on it names one, and its anchor must pass that
    * kind's check before anything is written.

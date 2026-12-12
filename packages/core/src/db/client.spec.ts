@@ -1,4 +1,10 @@
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -17,6 +23,7 @@ describe("PGlite dev reloads", () => {
     __agentNativePgliteClientsPendingClose?: Map<string, { client: unknown }>;
     __agentNativePgliteProcessLocks?: Map<string, unknown>;
     __agentNativePgliteProcessExitCleanupRegistered?: boolean;
+    __agentNativePgliteLockProbeAnswerer?: boolean;
   };
   let dataDir = "";
 
@@ -30,6 +37,7 @@ describe("PGlite dev reloads", () => {
     delete processState.__agentNativePgliteClientsPendingClose;
     delete processState.__agentNativePgliteProcessLocks;
     delete processState.__agentNativePgliteProcessExitCleanupRegistered;
+    delete processState.__agentNativePgliteLockProbeAnswerer;
     vi.doUnmock("@electric-sql/pglite");
     vi.resetModules();
     if (dataDir) rmSync(dataDir, { recursive: true, force: true });
@@ -78,6 +86,59 @@ describe("PGlite dev reloads", () => {
 
     expect(reloaded).toBe(first);
     expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it("reclaims an own-pid lock no live thread answers for, but not one that is answered", async () => {
+    dataDir = mkdtempSync(join(tmpdir(), "agent-native-pglite-thread-lock-"));
+    const lockPath = `${dataDir}.agent-native-pglite.lock`;
+    const create = vi.fn(async () => ({ close: vi.fn(async () => {}) }));
+    vi.doMock("@electric-sql/pglite", () => ({ PGlite: { create } }));
+    const { getPgliteClient } = await import("./client.js");
+    const { BroadcastChannel } = await import("node:worker_threads");
+    const liveThread = new BroadcastChannel(
+      "agent-native-pglite-process-locks",
+    );
+    const held = new Set(["live"]);
+    const writeLock = (token: string) =>
+      writeFileSync(lockPath, JSON.stringify({ pid: process.pid, token }));
+    const readLock = () => JSON.parse(readFileSync(lockPath, "utf8"));
+    let onHeld: (held: unknown) => void = () => {};
+    liveThread.onmessage = (event) => {
+      const data = (event as { data: { probe?: string; held?: string } }).data;
+      if (data.held) onHeld(data.held);
+      if (data.probe === "taken-while-probing") {
+        writeLock("racer");
+        held.add("racer");
+      } else if (data.probe && held.has(data.probe)) {
+        liveThread.postMessage({ held: data.probe });
+      }
+    };
+    try {
+      writeLock("live");
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
+      );
+      expect(readLock().token).toBe("live");
+
+      writeLock("taken-while-probing");
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
+      );
+      expect(readLock().token).toBe("racer");
+
+      writeLock("dead");
+      await getPgliteClient(`pglite:${dataDir}`);
+      const reclaimed = readLock();
+      expect(reclaimed.pid).toBe(process.pid);
+      expect(reclaimed.token).toMatch(new RegExp(`^${process.pid}:`));
+
+      const answer = new Promise((resolve) => (onHeld = resolve));
+      liveThread.postMessage({ probe: "not-held" });
+      liveThread.postMessage({ probe: reclaimed.token });
+      await expect(answer).resolves.toBe(reclaimed.token);
+    } finally {
+      liveThread.close();
+    }
   });
 
   it("keeps the process lock until an interrupted PGlite client closes", async () => {
@@ -602,6 +663,27 @@ describe("db/client Postgres URL handling", () => {
     vi.stubEnv("CF_PAGES", "");
     expect(pgPoolOptions("postgres://example.test/db").max).toBe(3);
     expect(neonPoolMax()).toBe(3);
+  });
+
+  it("keeps idle Neon connections between requests on long-running servers", async () => {
+    vi.stubEnv("NETLIFY", "");
+    vi.stubEnv("NETLIFY_FUNCTION_NAME", "");
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("AWS_LAMBDA_FUNCTION_NAME", "");
+    vi.stubEnv("LAMBDA_TASK_ROOT", "");
+    vi.stubEnv("CF_PAGES", "");
+    const { neonPoolOptions } = await import("./client.js");
+
+    expect(neonPoolOptions()).toMatchObject({
+      idleTimeoutMillis: 240_000,
+      maxLifetimeSeconds: 1800,
+    });
+    expect(neonPoolOptions()).not.toHaveProperty(
+      "idle_in_transaction_session_timeout",
+    );
+
+    vi.stubEnv("NETLIFY", "true");
+    expect(neonPoolOptions()).not.toHaveProperty("idleTimeoutMillis");
   });
 
   it("uses the runtime defaults when the database pool override is absent", async () => {

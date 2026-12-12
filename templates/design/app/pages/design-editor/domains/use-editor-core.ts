@@ -1,5 +1,6 @@
 import { useSession } from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   useIsMcpAppWidgetEmbed,
@@ -7,6 +8,7 @@ import {
 } from "@agent-native/core/client/mcp-app-host";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { useExternalAgentHost } from "@agent-native/toolkit/app/chat";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useState,
@@ -18,7 +20,6 @@ import {
   type SetStateAction,
 } from "react";
 import { useParams, useLocation } from "react-router";
-import { toast } from "sonner";
 
 import type { PreviewThemeStatus } from "@/components/design/design-canvas/preview-theme";
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
@@ -78,6 +79,7 @@ export function useEditorCore() {
   const t = useT();
   const fileUploadStatus = useFileUploadStatus();
   const externalAgentHost = useExternalAgentHost();
+  const hostChat = useHostChat() !== null;
   const applePlatform = useApplePlatform();
   const shortcut = (binding: string) =>
     formatShortcutLabel(binding, applePlatform);
@@ -356,8 +358,10 @@ export function useEditorCore() {
             requestTransactionId: next.transactionId ?? null,
           });
         }
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return;
       }
@@ -414,6 +418,7 @@ export function useEditorCore() {
           (status.kind === "unavailable" ||
             (previous.kind === "ready" &&
               previous.scheme === status.scheme &&
+              previous.authored === status.authored &&
               previous.darkStyles === status.darkStyles))
         ) {
           return current;
@@ -720,6 +725,7 @@ export function useEditorCore() {
     t,
     fileUploadStatus,
     externalAgentHost,
+    hostChat,
     shortcut,
     id,
     session,

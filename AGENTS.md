@@ -142,7 +142,8 @@ Code, and a human equally). `pnpm guards --list` prints the current set;
 `no-heavy-dashboard-list-reads`, `no-unbounded-table-reads`,
 `no-bare-error-in-actions`, `no-unobserved-writes`, `external-result-contract`,
 `no-source-reading-tests`, `no-oracle-loosening`, `no-wall-clock-assertions`,
-`no-raw-sql-interpolation`, `action-output-schema`, and `strict-lint` check
+`no-cold-setup-in-tests`, `no-raw-sql-interpolation`, `action-output-schema`,
+and `strict-lint` check
 only lines this branch added, each with a documented opt-out pragma reviewers
 see. `no-new-legacy-mcp-hints`, `no-new-mcp-parity-gaps`,
 `no-new-escape-hatches`, and `compiler-strictness` are ratchet-scoped with no

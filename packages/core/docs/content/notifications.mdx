@@ -334,6 +334,8 @@ export function HeaderBar() {
 
 Bell icon with unread badge. Clicking opens a dropdown of recent notifications. Uses shadcn semantic tokens, adapts to the host template's light/dark theme.
 
+For a sidebar menu, pass `variant="sidebar"` for a full-width row with an unread count, plus `collapsed` for the icon-only collapsed sidebar. Dismissing a notification archives it rather than deleting it.
+
 Pass `browserNotifications` to also fire system `new Notification(...)` popups for every new unread item — useful when the user's tab is in the background. The dropdown renders an "Enable" prompt until the user grants permission; duplicates are prevented per-id via the Notification `tag` field.
 
 ## Agent tools {#agent-tools}
@@ -344,6 +346,8 @@ A single `manage-notifications` tool is registered in every template. The `actio
 | ------ | ----------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `send` | `severity` (required), `title` (required), `body`, `metadataJson`, `channels` | Send a notification to the user's inbox and registered channels |
 | `list` | `unreadOnly`, `limit` (max 200, default 20)                                   | List recent notifications for context                           |
+
+To archive a notification, call the `archive-notification` action with an `id` from `list`. The notifications menu uses the same action when someone dismisses one, and the notification is kept, not deleted.
 
 Automations (see [Automations](/docs/automations)) can call `manage-notifications` with `action=send` in their body — this is the canonical pattern for turning an external event into a user-visible alert.
 

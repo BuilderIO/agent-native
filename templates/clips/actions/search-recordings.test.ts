@@ -101,6 +101,12 @@ async function seedMatch(
       updatedAt: now,
     });
 }
+it("searches without opening an app view in chat", () => {
+  expect((action as { mcpApp?: unknown }).mcpApp).toEqual({
+    compactCatalog: true,
+  });
+});
+
 describe("recording search with PostgreSQL queries", () => {
   beforeAll(async () => {
     db = drizzle(client, { schema });

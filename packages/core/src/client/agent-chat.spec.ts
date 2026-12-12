@@ -47,6 +47,8 @@ vi.mock("./frame.js", async (importOriginal) => ({
 
 vi.mock("./mcp-app-host.js", () => ({
   isOpenAiMcpAppHost: isOpenAiMcpAppHostMock,
+  isMcpAppWidgetEmbed: () => false,
+  useIsMcpAppWidgetEmbed: () => false,
   sendMcpAppHostMessage: sendMcpAppHostMessageMock,
 }));
 

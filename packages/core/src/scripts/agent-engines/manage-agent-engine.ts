@@ -6,6 +6,10 @@ import {
   resetAgentAppModelDefaultSettings,
   writeAgentAppModelDefaultSettings,
 } from "../../agent/app-model-defaults.js";
+import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+} from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import { listChatGPTSubscriptionModels } from "../../agent/engine/chatgpt-subscription-engine.js";
 import {
@@ -58,7 +62,7 @@ export const tool: ActionTool = {
       model: {
         type: "string",
         description:
-          "Model ID (e.g. 'gpt-6.1-sol', 'claude-sonnet-5-5', 'gemini-3-1-pro'). Required for \"set-app-default\"; optional for \"set\" and \"test\" where it defaults to the engine's default model.",
+          "Model ID (e.g. 'gpt-6.2-sol', 'claude-sonnet-5-5', 'gemini-4-argon'). Required for \"set-app-default\"; optional for \"set\" and \"test\" where it defaults to the engine's default model.",
       },
       baseUrl: {
         type: "string",
@@ -150,6 +154,14 @@ async function runSetAppDefault(args: Record<string, string>): Promise<string> {
     acceptsCustomModels,
     preserveCustomModels,
   });
+  if (engine === "builder") {
+    try {
+      await assertBuilderModelsSelectable([normalizedModel]);
+    } catch (error) {
+      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
+      return `Error: ${error.message}`;
+    }
+  }
 
   const canUpdate = await canUpdateAgentAppModelDefaultSettings(
     ctx.userEmail,

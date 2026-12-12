@@ -49,3 +49,5 @@ export const ImageCardMedia = createSlot("image-card-media");
 export const ImageCardBody = createSlot("image-card-body");
 /** Keeps links and buttons independently reachable above the card trigger. */
 export const ImageCardActions = createSlot("image-card-actions");
+/** A compact row under the body for a caption beside trailing content such as presence avatars. */
+export const ImageCardFooter = createSlot("image-card-footer");

@@ -307,10 +307,18 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
     credentialKeys: GOOGLE_CREDENTIAL_KEYS,
     capabilities: ["search"],
     recommendedTemplateUses: ["analytics"],
-    oauth: googleOAuth([
-      ...GOOGLE_IDENTITY_SCOPES,
-      "https://www.googleapis.com/auth/bigquery",
-    ]),
+    oauth: {
+      ...googleOAuth([
+        ...GOOGLE_IDENTITY_SCOPES,
+        "https://www.googleapis.com/auth/bigquery",
+        "https://www.googleapis.com/auth/bigquery.readonly",
+        "https://www.googleapis.com/auth/cloud-platform.read-only",
+      ]),
+      requiredScopes: [
+        ...GOOGLE_IDENTITY_SCOPES,
+        "https://www.googleapis.com/auth/bigquery",
+      ],
+    },
   }),
   defineWorkspaceConnectionProvider({
     id: "google_drive",

@@ -1,5 +1,9 @@
+import { readdirSync, readFileSync } from "node:fs";
+
 import type { ActionRunContext } from "@agent-native/core/action";
 import { describe, expect, it, vi } from "vitest";
+
+import { CLIPS_CONNECTOR_CATALOG } from "../server/lib/clips-connector-catalog.js";
 
 const stored = vi.hoisted(() => ({
   recording: null as Record<string, unknown> | null,
@@ -136,6 +140,13 @@ const IN_APP_ONLY = [
   "update-clips-notification-prefs",
   "update-clips-recording-defaults",
   "update-recording-context",
+] as const;
+
+const SCRIPT_READS = [
+  "get-recording-player-data",
+  "list-recordings",
+  "search-meetings",
+  "search-recordings",
 ] as const;
 
 const REDACTION = {
@@ -291,6 +302,8 @@ const CALLED_BY_DESKTOP_OVER_HTTP = [
 
 type Exposure = {
   mcpTool?: boolean | "search";
+  mcpScript?: "read" | "write";
+  readOnly?: boolean;
   needsApproval?:
     | boolean
     | ((args: unknown, ctx?: ActionRunContext) => boolean | Promise<boolean>);
@@ -376,6 +389,31 @@ describe("Clips actions over MCP", () => {
   it.each(IN_APP_ONLY)("keeps %s in the app, off MCP", async (name) => {
     expect((await load(name)).mcpTool).toBe(false);
   });
+
+  it("opens only its recording, transcript and meeting-search reads to MCP scripts", () => {
+    const dir = new URL("./", import.meta.url);
+    const declared = readdirSync(dir)
+      .filter(
+        (file) => file.endsWith(".ts") && !/\.(test|spec)\.ts$/.test(file),
+      )
+      .filter((file) =>
+        /^\s*mcpScript:/m.test(readFileSync(new URL(file, dir), "utf8")),
+      )
+      .map((file) => file.slice(0, -".ts".length))
+      .sort();
+    expect(declared).toEqual([...SCRIPT_READS]);
+  });
+
+  it.each(SCRIPT_READS)(
+    "lets MCP scripts call %s, a listed read that asks for no approval",
+    async (name) => {
+      const action = await load(name);
+      expect(CLIPS_CONNECTOR_CATALOG).toContain(name);
+      expect(action.mcpScript).toBe("read");
+      expect(action.readOnly).toBe(true);
+      expect(action.needsApproval).toBeUndefined();
+    },
+  );
 
   it.each(CALLED_BY_DESKTOP_OVER_HTTP)(
     "never asks before %s, which Clips' desktop app calls over HTTP and can't approve",

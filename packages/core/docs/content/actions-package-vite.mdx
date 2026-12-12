@@ -47,6 +47,8 @@ Run \`npx @agent-native/actions init\`, add agentNativeActionsPlugin() to vite.c
 
 ### 1. Add the Plugin to `vite.config.ts`
 
+Add the import and the plugin to the config you already have; keep everything else in it.
+
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
@@ -114,6 +116,25 @@ app.all("/api/agent-native/*", (c) => actions.handler(c.req.raw));
 
 export default app;
 ```
+
+### Node Server for a Vite SPA
+
+The servers in this section serve the actions only. For a single-page app, serve your built page from the same server:
+
+```ts
+// server/index.ts
+import { Hono } from "hono";
+import { serve } from "@hono/node-server";
+import { serveStatic } from "@hono/node-server/serve-static";
+import { actions } from "../.generated/actions";
+
+const app = new Hono();
+app.all("/api/agent-native/*", (c) => actions.handler(c.req.raw));
+app.use("/*", serveStatic({ root: "./dist" }));
+serve({ fetch: app.fetch, port: Number(process.env.PORT ?? 3001) });
+```
+
+Before you deploy, mount `actions.createHandler({ mcp: { authenticate } })` in place of `actions.handler` and give each action an `authorize` check (see [Quickstart → Require Auth](/docs/actions-package-quickstart#add-auth)).
 
 ### Express / Node
 

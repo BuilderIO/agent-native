@@ -74,8 +74,7 @@ const MARKUP_RE = new RegExp(
     `|<([a-zA-Z][^\\s/>]*)(${ATTRS})>`,
   "gi",
 );
-const ATTR_RE =
-  /(\s)([^\s"'<>\/=]+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
+const ATTR_RE = /(\s)([^\s"'<>/=]+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
 const CSS_DECLARATION_RE =
   /((?:-webkit-)?(?:background(?:-image|-size)?|border-image(?:-source)?|list-style(?:-image)?|mask(?:-image)?|content|--[\w-]+)\s*:)((?:url\([^)]*\)|[^;}])*)/gi;
 const CSS_URL_RE =
@@ -138,7 +137,7 @@ export function withCanvasImageSizing(
 }
 
 const RESTORE_RE = new RegExp(
-  `(https?:\\/\\/[^\\s"'()<>\\/]+)?(?:\\/[^\\s"'()<>?\\/]+)*${CANVAS_IMAGE_ROUTE.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&")}\\?src=([^&\\s"'()<>]*)&(amp;)?w=\\d+(?:&(?:amp;)?u=[\\w-]+&(?:amp;)?exp=\\d+&(?:amp;)?t=[\\w-]+)?`,
+  `(https?:\\/\\/[^\\s"'()<>\\/]+)?(?:\\/[^\\s"'()<>?\\/]+)*${CANVAS_IMAGE_ROUTE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}\\?src=([^&\\s"'()<>]*)&(amp;)?w=\\d+(?:&(?:amp;)?u=[\\w-]+&(?:amp;)?exp=\\d+&(?:amp;)?t=[\\w-]+)?`,
   "g",
 );
 

@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, asc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -11,6 +15,12 @@ import type {
   ContentDatabaseSourceType,
 } from "../shared/api.js";
 import { sanitizeNormalizationFormula } from "../shared/properties.js";
+import {
+  ANALYTICS_SOURCE_MAX_ROWS,
+  analyticsMatchColumnProblem,
+  analyticsSourceStillFits,
+  readAnalyticsPanelSource,
+} from "./_analytics-panel-source-adapter.js";
 import {
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
@@ -30,6 +40,7 @@ import {
   sourceSetupPayload,
   storeSecondarySourceRows,
   updateBuilderCmsSourceReadMetadata,
+  updateReadOnlySourceMetadata,
   writeSourceFederation,
 } from "./_database-source-utils.js";
 import {
@@ -118,7 +129,8 @@ function sourceType(value: string): ContentDatabaseSourceType {
   if (
     value === "builder-cms" ||
     value === "local-table" ||
-    value === "notion-database"
+    value === "notion-database" ||
+    value === "analytics-panel"
   )
     return value;
   return "mock-local";
@@ -312,12 +324,14 @@ async function readSourceEntries(args: {
   source: SourceRecord;
   limit: number;
   offset: number;
+  documentId: string;
 }): Promise<{
   entries: BuilderCmsSourceEntry[];
   modelFields: BuilderCmsModelFieldSummary[];
   readState: "live" | "unconfigured" | "error" | null;
   fetchedAt: string | null;
   message: string | null;
+  metadata?: Record<string, unknown>;
 }> {
   if (args.sourceType === "builder-cms") {
     const { read, modelFields } = await readBuilderCmsEntriesForRoleChange({
@@ -343,6 +357,22 @@ async function readSourceEntries(args: {
       readState: null,
       fetchedAt: null,
       message: null,
+    };
+  }
+  if (args.sourceType === "analytics-panel") {
+    const read = await readAnalyticsPanelSource({
+      sourceTable: args.source.sourceTable,
+      limit: ANALYTICS_SOURCE_MAX_ROWS,
+      offset: 0,
+      documentId: args.documentId,
+    });
+    return {
+      entries: read.entries,
+      modelFields: read.fields,
+      readState: read.state,
+      fetchedAt: read.fetchedAt,
+      message: read.message,
+      ...(read.metadata ? { metadata: read.metadata } : {}),
     };
   }
   if (args.sourceType === "notion-database") {
@@ -386,6 +416,9 @@ export default defineAction({
     limit: z.coerce.number().int().min(1).max(500).default(100),
     offset: z.coerce.number().int().min(0).default(0),
   }),
+  needsApproval: ({ relationshipMode }, ctx) =>
+    relationshipMode === "details" && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, context): Promise<ContentDatabaseResponsePayload> => {
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");
@@ -416,12 +449,46 @@ export default defineAction({
         throw new Error("Add an item source before adding source details.");
       }
 
-      const { entries, modelFields } = await readSourceEntries({
+      const read = await readSourceEntries({
         sourceType: normalizedType,
         source,
         limit: args.limit ?? 100,
         offset: args.offset ?? 0,
+        documentId: database.documentId,
       });
+      const { entries, modelFields } = read;
+      if (normalizedType === "analytics-panel") {
+        await updateReadOnlySourceMetadata({
+          sourceId: source.id,
+          sourceType: normalizedType,
+          sourceTable: source.sourceTable,
+          fetchedAt: read.fetchedAt ?? now,
+          now,
+          message: read.message,
+          metadata: read.metadata,
+        });
+        const tooWide = await analyticsSourceStillFits({
+          documentId: database.documentId,
+          metadata: read.metadata ?? {},
+        });
+        if (tooWide) {
+          fail(tooWide, {
+            errorCode: "analytics_source_too_wide",
+            statusCode: 403,
+          });
+        }
+        const missingKey = analyticsMatchColumnProblem({
+          fields: modelFields,
+          keyField: args.join.secondary.keyField,
+          metadata: read.metadata,
+        });
+        if (missingKey) {
+          fail(missingKey, {
+            errorCode: "analytics_source_key_missing",
+            statusCode: 400,
+          });
+        }
+      }
       await removeRowsOwnedOnlyBySource({
         databaseId: database.id,
         sourceId: source.id,
@@ -434,14 +501,16 @@ export default defineAction({
         entries,
         now,
       });
-      await seedSecondarySourceFields({
-        sourceId: source.id,
-        ownerEmail: database.ownerEmail,
-        sourceType: normalizedType,
-        modelFields,
-        sampleEntry: entries[0],
-        now,
-      });
+      if (normalizedType !== "analytics-panel" || modelFields.length > 0) {
+        await seedSecondarySourceFields({
+          sourceId: source.id,
+          ownerEmail: database.ownerEmail,
+          sourceType: normalizedType,
+          modelFields,
+          sampleEntry: entries[0],
+          now,
+        });
+      }
       await writeSourceFederation({
         sourceId: source.id,
         federation: identityFederation(

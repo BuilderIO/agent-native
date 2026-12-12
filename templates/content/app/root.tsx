@@ -67,9 +67,11 @@ import { shouldCaptureContentPath } from "./lib/content-tracking";
 import { CONTENT_STARTUP_PAGE_ICON_ROW_SCRIPT } from "./lib/page-icon-row-hint";
 import { startupPageReadScript } from "./lib/page-open-reads";
 import { CONTENT_STARTUP_PAGE_HINTS_SCRIPT } from "./lib/page-startup-hints";
+import { installWorkingCopyOpenRequests } from "./lib/working-copies";
 
 import stylesheet from "./global.css?url";
 import katexStylesheet from "katex/dist/katex.min.css?url";
+installWorkingCopyOpenRequests();
 configureTracking({
   getDefaultProps: (_name, properties) => ({
     ...properties,

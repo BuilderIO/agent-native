@@ -1,5 +1,7 @@
 import type { Editor } from "@tiptap/core";
+import { closeHistory, undoDepth } from "@tiptap/pm/history";
 import type { NodeViewProps } from "@tiptap/react";
+import { yUndoPluginKey } from "@tiptap/y-tiptap";
 
 import { LOCAL_FILE_USER_EDIT_META } from "./extensions/LocalMdxComponentNode";
 import { suggestionDecisionHoldsHistory } from "./extensions/SuggestionHighlight";
@@ -45,6 +47,22 @@ export function isActiveSlashCommandDraft(editor: Editor): boolean {
 // the editor doesn't take focus or scroll to its selection. A slash command
 // being typed is skipped as one step only in the body: the body's selection
 // says nothing about an edit made in a field.
+export function editorUndoMarker(editor: Editor): unknown {
+  const manager = yUndoPluginKey.getState(editor.state)?.undoManager;
+  if (manager) {
+    manager.stopCapturing();
+    return manager.undoStack[manager.undoStack.length - 1] ?? null;
+  }
+  editor.view.dispatch(closeHistory(editor.state.tr));
+  return undoDepth(editor.state);
+}
+
+export function currentEditorUndoMarker(editor: Editor): unknown {
+  const manager = yUndoPluginKey.getState(editor.state)?.undoManager;
+  if (manager) return manager.undoStack[manager.undoStack.length - 1] ?? null;
+  return undoDepth(editor.state);
+}
+
 export function runPersistableHistoryCommand(
   editor: Editor,
   command: "undo" | "redo",

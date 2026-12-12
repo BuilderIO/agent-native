@@ -265,7 +265,9 @@ the two copies from drifting.
   it for a push.
 - Because storage is canonical NFM, a no-op sync changes nothing: editing the
   same document in Notion and in the app will not create growing inconsistencies.
-- Always check `connect-notion-status` before attempting sync operations.
+- Inside Content, check `connect-notion-status` before attempting sync
+  operations. It isn't offered over MCP; there, a sync action without a
+  connected Notion account fails with "Connect your Notion account before …".
 - A Notion export is a one-time copy, not a sync. The Import dialog takes the
   export's `.zip` (Markdown & CSV, with subpages); `import-content` takes the
   files inside it and rebuilds the page tree, but lists databases as not

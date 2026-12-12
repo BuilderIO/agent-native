@@ -330,13 +330,22 @@ export async function startBuilderOAuthAuthorization(input: {
   ownerEmail: string;
   redirectUri: string;
   state: string;
+  scopes?: readonly string[];
 }): Promise<{ authorizationUrl: string; pending: BuilderOAuthPendingFlow }> {
   normalizeOwnerEmail(input.ownerEmail);
+  return startBuilderOAuthSignIn(input);
+}
+
+export async function startBuilderOAuthSignIn(input: {
+  redirectUri: string;
+  state: string;
+  scopes?: readonly string[];
+}): Promise<{ authorizationUrl: string; pending: BuilderOAuthPendingFlow }> {
   const started = await startMcpOAuthAuthorization({
     serverUrl: BUILDER_OAUTH_RESOURCE,
     redirectUrl: input.redirectUri,
     state: input.state,
-    scope: BUILDER_OAUTH_SCOPES.join(" "),
+    scope: (input.scopes ?? BUILDER_OAUTH_SCOPES).join(" "),
     resourceMetadataUrl: BUILDER_OAUTH_PROTECTED_RESOURCE_METADATA,
   });
   return {
@@ -352,6 +361,14 @@ export async function startBuilderOAuthAuthorization(input: {
 
 export async function exchangeBuilderOAuthAuthorization(input: {
   ownerEmail: string;
+  code: string;
+  iss?: string;
+  pending: BuilderOAuthPendingFlow;
+}): Promise<McpOAuthCredentialBundle> {
+  return exchangeBuilderOAuthSignIn(input);
+}
+
+export async function exchangeBuilderOAuthSignIn(input: {
   code: string;
   iss?: string;
   pending: BuilderOAuthPendingFlow;

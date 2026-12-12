@@ -202,7 +202,10 @@ test("component boolean and text prop controls persist through reload", async ({
     "data-agent-native-prop-disabled",
     "true",
   );
-  const labelInput = componentSection.locator("input").first();
+  const labelInput = componentSection.getByRole("textbox", {
+    name: "label",
+    exact: true,
+  });
   await expect(labelInput).toHaveValue("Initial label");
   await labelInput.fill("Updated label");
   await waitForAction(page, "apply-component-prop-edit", async () => {
@@ -229,7 +232,9 @@ test("component boolean and text prop controls persist through reload", async ({
     "Updated label",
   );
   await expect(
-    page.getByTestId("component-section").locator("input").first(),
+    page
+      .getByTestId("component-section")
+      .getByRole("textbox", { name: "label", exact: true }),
   ).toHaveValue("Updated label");
 });
 

@@ -1,14 +1,24 @@
-import { useActionMutation } from "@agent-native/core/client/hooks";
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
+import {
+  appFrameScope,
+  frameRoute,
+  routeWithState,
+} from "@shared/interact-location";
 import { type NodeRewriteProposal } from "@shared/node-rewrite";
 import { parsePenNodes } from "@shared/pen-path";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import { isShowKeyboardShortcutsHotkey } from "@/hooks/useDesignHotkeys";
+import { prettyScreenName } from "@/lib/screen-names";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   boardRenderOffset,
   penPathForVectorEdit,
@@ -28,6 +38,7 @@ import {
 import { runEscapeHotkey } from "../commands/escape-hotkey";
 import { runModeChange } from "../commands/mode-change";
 import { runRequestDarkStyles } from "../commands/request-dark-styles";
+import { runTrackUndoableEdit } from "../commands/track-undoable-edit";
 import {
   clearEditsDiscardedLocalEdits,
   runFencedVisualEditClear,
@@ -37,23 +48,21 @@ import {
   getFocusedScreenNavigationPlan,
 } from "../created-screen-navigation";
 import { isUrlBackedScreen } from "../derive/url-screen";
-import { isRadixOverlayOpen } from "../dom-guards";
+import { getDesignDataRecord } from "../design-data-geometry-utils";
+import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
 import { OVERVIEW_ZOOM_THRESHOLD } from "../editor-constants";
-import {
-  INTERACT_ZOOM_FIT,
-  resolveInteractZoom,
-  type InteractZoomChoice,
-} from "../interact-zoom";
 import {
   getAllScreenFrameEntries,
   getScreenFrameOriginCanvas,
   shouldPopToOverviewOnZoomChange,
 } from "../overview-camera";
-import { discardPendingLiveEditCollections } from "../pending-edits";
+import {
+  discardPendingLiveEditCollections,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
   computeInteractZoomToFit,
-  findInteractDevicePreset,
   resolveInteractPreviewSize,
 } from "../responsive-interact";
 import { hasSelectableCodeLayerParent } from "../selection-state";
@@ -62,6 +71,7 @@ import {
   resolveCommentModeExit,
 } from "../tool-state";
 import { type EditorMode } from "../types";
+import { useDesignBuildBatch } from "../use-design-build-batch";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
 import type { EditorContentAndComponents } from "./use-editor-content-and-components";
@@ -75,6 +85,7 @@ import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractControls } from "./use-interact-controls";
+import { useInteractLocation } from "./use-interact-location";
 
 export function useEditorModes({
   editorCore,
@@ -130,6 +141,8 @@ export function useEditorModes({
     activeFileId,
     setActiveFileId,
     previewThemeStatusByScreenId,
+    liveRoutePathsByScreenId,
+    handleLiveRoutePathChange,
   } = editorCore;
   const {
     pendingVisualStyleEdits,
@@ -137,7 +150,6 @@ export function useEditorModes({
     pendingVisualStyleEditsRef,
     pendingLiveNonStyleEditsRef,
     clearPendingLiveEditState,
-    setActiveLeftPanel,
     setMinimalUi,
     setExpandedLayerIds,
     selectedLayerIdsState,
@@ -157,6 +169,8 @@ export function useEditorModes({
     fileHistoryMutationPendingRef,
     pendingHistoryDirectionsRef,
     replayPendingHistoryRef,
+    historyOrderRef,
+    undoManagerRef,
   } = editorHistory;
   const {
     setRuntimeLayerSnapshotRequest,
@@ -176,6 +190,7 @@ export function useEditorModes({
     overviewScreens,
     remoteVisualEditPending,
     designSourceType,
+    designDataJson,
     visualEditPendingQuery,
     settlePendingTweakSaves,
     resetTweakSelectionsToSourceBaseline,
@@ -185,13 +200,13 @@ export function useEditorModes({
   const {
     pendingVisualEditPublicationQueueRef,
     pendingVisualEditClearFenceRef,
+    layersPanelRef,
   } = editorExportAndHandoff;
   const {
     setScreenZoom,
     setCameraCommand,
     cameraCommandNonceRef,
     screenZoomByIdRef,
-    interactDeviceName,
     setInteractDeviceName,
     interactDeviceSize,
     setInteractDeviceSize,
@@ -223,18 +238,12 @@ export function useEditorModes({
     () =>
       resolveInteractPreviewSize({
         format: interactFormat,
-        category: findInteractDevicePreset(interactDeviceName)?.category,
         device: interactDeviceSize,
         available: interactAvailableSize,
       }),
-    [
-      interactAvailableSize,
-      interactDeviceName,
-      interactDeviceSize,
-      interactFormat,
-    ],
+    [interactAvailableSize, interactDeviceSize, interactFormat],
   );
-  const interactFitZoom = interactAvailableSize
+  const interactZoom = interactAvailableSize
     ? computeInteractZoomToFit({
         availableWidth: interactAvailableSize.width,
         availableHeight: interactAvailableSize.height,
@@ -242,9 +251,6 @@ export function useEditorModes({
         deviceHeight: interactPreviewSize.height,
       })
     : 100;
-  const [interactZoomChoice, setInteractZoomChoice] =
-    useState<InteractZoomChoice>(INTERACT_ZOOM_FIT);
-  const interactZoom = resolveInteractZoom(interactZoomChoice, interactFitZoom);
   const [keyboardShortcutsOpen, setKeyboardShortcutsOpen] = useState(false);
   const [nudgeAmountOpen, setNudgeAmountOpen] = useState(false);
   const keyboardShortcutsReturnFocusRef = useRef<HTMLElement | null>(null);
@@ -282,7 +288,10 @@ export function useEditorModes({
     const pending = queue
       ? queue.dispatchHistory(queue.hasPending() ? () => flushSync(run) : run)
       : run();
-    if (pending) void pending.catch((error) => toast.error(String(error)));
+    if (pending)
+      void pending.catch((error) =>
+        toast.add({ type: "error", title: String(error) }),
+      );
   }, []);
   replayPendingHistoryRef.current = dispatchHistory;
   const handleUndo = useCallback(
@@ -292,6 +301,14 @@ export function useEditorModes({
   const handleRedo = useCallback(
     () => dispatchHistory("redo"),
     [dispatchHistory],
+  );
+  const trackUndoableEdit = useCallback(
+    (edit: () => void) =>
+      runTrackUndoableEdit(
+        { historyOrderRef, undoManagerRef, undo: handleUndo },
+        edit,
+      ),
+    [handleUndo],
   );
 
   const runEditorViewTransition = useCallback((update: () => void) => {
@@ -619,6 +636,166 @@ export function useEditorModes({
       }),
     [handleModeChange],
   );
+  const anStudioEnabled = useAnStudioEnabled();
+  const interactLocationEnabled =
+    anStudioEnabled && designSourceType === "fusion";
+  const screenMetadata = useMemo(
+    () => getDesignDataRecord(designDataJson, "screenMetadata"),
+    [designDataJson],
+  );
+  const { interactRoutePathFor, capturedFrameAtPage } = useInteractLocation({
+    enabled: interactLocationEnabled,
+    designId: id,
+    interactActive: responsiveInteractActive,
+    activeScreenId: activeFile?.id ?? null,
+    screens: overviewScreens,
+    screenMetadata,
+    liveRoutePathsByScreenId,
+    setLiveRoutePath: handleLiveRoutePathChange,
+    focusScreen: focusOverviewScreen,
+  });
+  const appScreenId = useMemo(
+    () =>
+      overviewScreens.find(
+        (screen) =>
+          resolveOverviewScreenSourceType(screen, designSourceType) ===
+            "fusion" && !appFrameScope(screenMetadata[screen.id]),
+      )?.id ?? null,
+    [overviewScreens, designSourceType, screenMetadata],
+  );
+  const openAppFrameInInteract = useCallback(
+    (frameId: string) => {
+      const frame = overviewScreens.find((screen) => screen.id === frameId);
+      const route = frame ? frameRoute(frame, screenMetadata[frameId]) : null;
+      if (!appScreenId || !route) return;
+      handleLiveRoutePathChange(appScreenId, routeWithState(route));
+      navigateInteractToScreen(appScreenId);
+    },
+    [
+      appScreenId,
+      overviewScreens,
+      screenMetadata,
+      handleLiveRoutePathChange,
+      navigateInteractToScreen,
+    ],
+  );
+  const [pendingRefreshFrameId, setPendingRefreshFrameId] = useState<
+    string | null
+  >(null);
+  const clearPendingRefreshFrame = useCallback(
+    () => setPendingRefreshFrameId(null),
+    [],
+  );
+  const refreshAppFrame = useCallback(
+    (frameId: string) => {
+      setPendingRefreshFrameId(frameId);
+      openAppFrameInInteract(frameId);
+    },
+    [openAppFrameInInteract],
+  );
+  const capturedFrames = useMemo(
+    () =>
+      interactLocationEnabled
+        ? overviewScreens.flatMap((screen) => {
+            const metadata = screenMetadata[screen.id] as
+              | {
+                  title?: unknown;
+                  appCapture?: {
+                    location?: { width?: unknown };
+                    capturedAt?: unknown;
+                  };
+                }
+              | undefined;
+            const route = appFrameScope(metadata)
+              ? frameRoute(screen, metadata)
+              : null;
+            if (!route) return [];
+            const width = metadata?.appCapture?.location?.width;
+            const capturedAt = metadata?.appCapture?.capturedAt;
+            return [
+              {
+                id: screen.id,
+                ...route,
+                page: route.state
+                  ? `${route.route} · ${route.state}`
+                  : route.route,
+                name:
+                  typeof metadata?.title === "string" && metadata.title
+                    ? metadata.title
+                    : prettyScreenName(screen.filename),
+                ...(typeof width === "number" ? { width } : {}),
+                ...(typeof capturedAt === "string" ? { capturedAt } : {}),
+              },
+            ];
+          })
+        : [],
+    [interactLocationEnabled, overviewScreens, screenMetadata],
+  );
+  const frameStatus = useActionQuery(
+    "read-app-frame-status",
+    { designId: id ?? "" },
+    { enabled: Boolean(id) && capturedFrames.length > 0 },
+  );
+  const pageFrameBuild = useActionQuery(
+    "read-build-batch",
+    { designId: id ?? "", frameId: capturedFrameAtPage ?? "" },
+    {
+      enabled: Boolean(id) && Boolean(capturedFrameAtPage),
+      refetchInterval: (query) => (query.state.data?.running ? 2000 : false),
+    },
+  );
+  const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
+  const appFrameLabels = useMemo(
+    () =>
+      Object.fromEntries(
+        capturedFrames.map((frame) => [
+          frame.id,
+          {
+            page: frame.page,
+            badge:
+              frameStatus.isError ||
+              (frameStatus.data?.truncated &&
+                !(frame.id in frameStatus.data.frames))
+                ? ("status-unknown" as const)
+                : designBuild.frameBadge[frame.id]
+                  ? designBuild.frameBadge[frame.id]
+                  : frameStatus.data?.frames[frame.id]?.codeChanged
+                    ? ("code-changed" as const)
+                    : frameStatus.data?.frames[frame.id]?.statusUnknown
+                      ? ("status-unknown" as const)
+                      : undefined,
+          },
+        ]),
+      ),
+    [
+      capturedFrames,
+      frameStatus.isError,
+      frameStatus.data,
+      designBuild.frameBadge,
+    ],
+  );
+  const appFrameRefresh = useMemo(() => {
+    const frame = capturedFrames.find(
+      (captured) => captured.id === capturedFrameAtPage,
+    );
+    const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
+    if (!frame || (scope !== "page" && scope !== "viewport")) return null;
+    const batch = pageFrameBuild.data?.batch;
+    const running = pageFrameBuild.data?.running ?? false;
+    return {
+      id: frame.id,
+      name: frame.name,
+      mode: scope === "page" ? ("page" as const) : ("visible" as const),
+      route: frame.route,
+      buildRunning: running,
+      ...(batch && !running ? { buildBatchId: batch.batchId } : {}),
+    };
+  }, [
+    capturedFrameAtPage,
+    capturedFrames,
+    screenMetadata,
+    pageFrameBuild.data,
+  ]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
@@ -626,10 +803,15 @@ export function useEditorModes({
       activeFile,
     });
   }, [activeFile, design?.title, id]);
+  // A captured copy is a snapshot of the running app, not another app to run.
+  const interactPickerScreens = useMemo(() => {
+    const copyIds = new Set(capturedFrames.map((frame) => frame.id));
+    return overviewScreens.filter((screen) => !copyIds.has(screen.id));
+  }, [capturedFrames, overviewScreens]);
   const interactControls = useInteractControls({
     active: responsiveInteractActive,
     activeScreenId: activeFile?.id ?? null,
-    screens: overviewScreens,
+    screens: interactPickerScreens,
     interactTheme,
     setInteractTheme,
     requestDarkStyles,
@@ -646,6 +828,24 @@ export function useEditorModes({
     (screenId: string) => focusOverviewScreen(screenId),
     [focusOverviewScreen],
   );
+  const pendingShowOnCanvasRef = useRef<string | null>(null);
+  const showScreenOnCanvas = useCallback(
+    (screenId: string) => {
+      if (files.some((file) => file.id === screenId)) {
+        pendingShowOnCanvasRef.current = null;
+        focusOverviewScreen(screenId);
+      } else {
+        pendingShowOnCanvasRef.current = screenId;
+      }
+    },
+    [files, focusOverviewScreen],
+  );
+  useEffect(() => {
+    const pending = pendingShowOnCanvasRef.current;
+    if (!pending || !files.some((file) => file.id === pending)) return;
+    pendingShowOnCanvasRef.current = null;
+    focusOverviewScreen(pending);
+  }, [files, focusOverviewScreen]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -655,10 +855,6 @@ export function useEditorModes({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [responsiveInteractActive, handleExitResponsiveInteract]);
-  // The zoom chosen in Interact lasts until Interact is left, then Fit again.
-  useEffect(() => {
-    if (!responsiveInteractActive) setInteractZoomChoice(INTERACT_ZOOM_FIT);
-  }, [responsiveInteractActive]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
@@ -797,7 +993,6 @@ export function useEditorModes({
       return;
     }
     showComments();
-    setActiveLeftPanel("threads");
     if (viewMode !== "overview") {
       enterOverviewFromZoom("comment");
       return;
@@ -992,7 +1187,10 @@ export function useEditorModes({
       const nodeId =
         owner.node.dataAttributes["data-agent-native-node-id"] ?? owner.node.id;
       if (!originCanvas) {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
       const iframe = getOverviewFrameIframe(owner.fileId);
@@ -1001,7 +1199,10 @@ export function useEditorModes({
         `[data-agent-native-node-id="${safeNodeId}"]`,
       );
       if (!iframe || !element) {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
 
@@ -1029,7 +1230,10 @@ export function useEditorModes({
             ? penPathForVectorEdit(svg, path, renderOffset)
             : null;
         if (!editable) {
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           return true;
         }
         if (
@@ -1050,12 +1254,18 @@ export function useEditorModes({
       }
 
       if (element.tagName.toLowerCase() === "svg") {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
       const source = primitiveVectorEditSource(element as HTMLElement);
       if (!source) {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
       if (
@@ -1125,20 +1335,7 @@ export function useEditorModes({
     const updateIframePointerEvents = () => {
       const iframe = getPreviewIframe();
       if (!iframe) return;
-      const wrappers = document.body.querySelectorAll(
-        "[data-radix-popper-content-wrapper]",
-      );
-      const hasOpenPopperOverlay = Array.from(wrappers).some((wrapper) =>
-        isRadixOverlayOpen(wrapper),
-      );
-      const hasOpenOverlay =
-        hasOpenPopperOverlay ||
-        Boolean(
-          document.querySelector(
-            "[data-radix-portal] [data-state='open']:not([data-agent-native-tooltip])",
-          ),
-        );
-      iframe.style.pointerEvents = hasOpenOverlay ? "none" : "";
+      iframe.style.pointerEvents = hasOpenOverlay() ? "none" : "";
     };
 
     const observer = new MutationObserver(updateIframePointerEvents);
@@ -1146,7 +1343,7 @@ export function useEditorModes({
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["data-state"],
+      attributeFilter: OVERLAY_STATE_ATTRIBUTES,
     });
 
     return () => {
@@ -1174,7 +1371,7 @@ export function useEditorModes({
       if (!siblingOrder) return false;
       const { index, siblingIds } = siblingOrder;
       const direction = backwards ? -1 : 1;
-      const tree = focusedRow?.closest('[role="tree"]');
+      const layersPanel = focusedRow ? layersPanelRef.current : null;
       for (let offset = 1; offset < siblingIds.length; offset += 1) {
         const nextIndex = index + direction * offset;
         if (focusedRow && (nextIndex < 0 || nextIndex >= siblingIds.length)) {
@@ -1183,10 +1380,7 @@ export function useEditorModes({
         const nextId =
           siblingIds[(nextIndex + siblingIds.length) % siblingIds.length];
         if (!nextId) continue;
-        const nextRow = tree?.querySelector<HTMLButtonElement>(
-          `[data-layer-row-button][data-layer-node-id="${CSS.escape(nextId)}"]:not(:disabled)`,
-        );
-        if (focusedRow && !nextRow?.getClientRects().length) continue;
+        if (focusedRow && !layersPanel?.canFocusRow(nextId)) continue;
         const nextOwner = codeLayerOwnerByNodeIdRef.current.get(nextId);
         if (!nextOwner || nextOwner.fileId !== owner.fileId) continue;
         const selected = selectCodeLayerNodesForHotkey(
@@ -1194,12 +1388,12 @@ export function useEditorModes({
           [nextOwner.node],
           collectCodeLayerAncestors(nextOwner.tree, nextId),
         );
-        if (selected) nextRow?.focus({ preventScroll: true });
+        if (selected) layersPanel?.focusRow(nextId);
         return selected;
       }
       return false;
     },
-    [selectCodeLayerNodesForHotkey, selectedLayerIdsState],
+    [layersPanelRef, selectCodeLayerNodesForHotkey, selectedLayerIdsState],
   );
 
   const handleSelectParentLayer = useCallback(() => {
@@ -1312,21 +1506,30 @@ export function useEditorModes({
           currentPending.pendingEditCount === 0)
       ) {
         clearCodingHandoffError();
-        toast.dismiss("design-visual-edit-pending-publication");
+        toast.close("design-visual-edit-pending-publication");
       }
       window.setTimeout(() => handleModeChange("edit"), 50);
       if (
         result.handoffPending ||
         (!result.resetTweakSelections && pendingTweakChanges.length > 0)
       ) {
-        toast.warning(
-          t("designEditor.pendingVisualStyles.localPreviewsClearedToast"),
-        );
+        toast.add({
+          color: "warning",
+          title: t(
+            "designEditor.pendingVisualStyles.localPreviewsClearedToast",
+          ),
+        });
       } else {
-        toast.success(t("designEditor.pendingVisualStyles.clearedToast"));
+        toast.add({
+          type: "success",
+          title: t("designEditor.pendingVisualStyles.clearedToast"),
+        });
       }
     } catch {
-      toast.error(t("designEditor.pendingVisualStyles.clearFailedToast"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.pendingVisualStyles.clearFailedToast"),
+      });
     }
   }, [
     clearEditsMutation,
@@ -1359,8 +1562,6 @@ export function useEditorModes({
   return {
     interactPreviewSize,
     interactZoom,
-    interactZoomChoice,
-    handleInteractZoomChange: setInteractZoomChoice,
     keyboardShortcutsOpen,
     nudgeAmountOpen,
     projectMenuTriggerRef,
@@ -1368,10 +1569,22 @@ export function useEditorModes({
     overviewCommentPinRequest,
     handleUndo,
     handleRedo,
+    trackUndoableEdit,
     responsiveInteractActive,
+    interactLocationEnabled,
+    interactRoutePathFor,
+    openAppFrameInInteract,
+    refreshAppFrame,
+    pendingRefreshFrameId,
+    clearPendingRefreshFrame,
+    appFrameRefresh,
+    appFrameLabels,
+    capturedFrames,
+    appScreenId,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,
+    showScreenOnCanvas,
     handleViewModeToggle,
     handleSidebarScreenSelect,
     handleReviewNodeRewrite,

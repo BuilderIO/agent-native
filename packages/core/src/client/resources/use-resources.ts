@@ -11,6 +11,12 @@ import type {
   ResourceKind as StoredResourceKind,
   SkillMetadata,
 } from "../../resources/metadata.js";
+import type {
+  SkillImportAdded,
+  SkillImportPreview,
+  SkillImportRequest,
+  SkillImportSource,
+} from "../../resources/skill-import.js";
 import { agentNativePath } from "../api-path.js";
 import { callActionWithRetry, useActionMutation } from "../use-action.js";
 import { useChangeVersion } from "../use-change-version.js";
@@ -19,6 +25,8 @@ import {
   type BuiltinCapability,
 } from "./use-builtin-capabilities.js";
 import type { McpServer } from "./use-mcp-servers.js";
+
+export type { SkillImportAdded, SkillImportPreview, SkillImportSource };
 
 export type ResourceKind = StoredResourceKind | "mcp-server" | "mcp-builtin";
 
@@ -511,6 +519,43 @@ export function useExportResourcePack() {
         method: "GET",
       }),
   });
+}
+
+async function postSkillImport<T>(body: SkillImportRequest): Promise<T> {
+  const res = await fetch(
+    agentNativePath("/_agent-native/resources/skills-import"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    },
+  );
+  if (!res.ok) {
+    throw await resourceWriteError(
+      res,
+      `Skill import failed: ${res.statusText}`,
+    );
+  }
+  return res.json() as Promise<T>;
+}
+
+export function useSkillImport() {
+  const queryClient = useQueryClient();
+  const preview = useMutation({
+    mutationFn: (source: SkillImportSource) =>
+      postSkillImport<SkillImportPreview>({ mode: "preview", source }),
+  });
+  const add = useMutation({
+    mutationFn: (input: Omit<SkillImportRequest, "mode">) =>
+      postSkillImport<{ added: SkillImportAdded[] }>({
+        mode: "add",
+        ...input,
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["resources"] });
+    },
+  });
+  return { preview, add };
 }
 
 export function useImportResourcePack() {

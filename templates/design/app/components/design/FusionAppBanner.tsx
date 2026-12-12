@@ -1,10 +1,17 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { ExclamationTriangleIcon, ReloadIcon } from "@radix-ui/react-icons";
 import { APP_STARTING_MESSAGE } from "@shared/full-app";
-import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef } from "react";
-
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
 
 const SYNC_POLL_INTERVAL_MS = 8000;
 
@@ -26,6 +33,7 @@ export function FusionAppBanner({
   built = false,
   canSync = true,
 }: FusionAppBannerProps) {
+  const t = useT();
   const syncMutation = useActionMutation("sync-builder-app", {
     errorNotification: "caller",
   });
@@ -38,6 +46,23 @@ export function FusionAppBanner({
     syncMutateRef.current(
       { designId },
       {
+        onSuccess: (result) => {
+          if (
+            result.status !== "ready" ||
+            !("firstPrompt" in result) ||
+            !result.firstPrompt
+          )
+            return;
+          sendToAgentChat({
+            message: result.firstPrompt,
+            context: JSON.stringify({
+              designId,
+              next: "send-builder-message with firstPrompt: true",
+            }),
+            submit: true,
+            openSidebar: true,
+          });
+        },
         onSettled: () => {
           syncInFlightRef.current = false;
         },
@@ -66,23 +91,23 @@ export function FusionAppBanner({
 
   if (status === "building") {
     return (
-      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-lg border border-border/60 bg-background/95 px-3 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur-sm">
-        <Spinner className="size-3.5 shrink-0" />
-        <span className="truncate">
-          {
-            built
-              ? "Starting your app…" /* i18n-ignore fusion app banner, flag-gated feature */
-              : "Building your app…" /* i18n-ignore fusion app banner, flag-gated feature */
-          }
-          {statusMessage && statusMessage !== APP_STARTING_MESSAGE
-            ? ` ${statusMessage}`
-            : ""}
-        </span>
-        {checkError ? (
-          <span className="min-w-0 truncate text-destructive">
-            {checkError}
-          </span>
-        ) : null}
+      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
+        <Callout variant="surface" color="gray">
+          <CalloutIcon>
+            <Spinner />
+          </CalloutIcon>
+          <CalloutText className="truncate">
+            {built
+              ? t("fusionApp.banner.starting")
+              : t("fusionApp.banner.building")}
+            {statusMessage && statusMessage !== APP_STARTING_MESSAGE
+              ? ` ${statusMessage}`
+              : ""}
+          </CalloutText>
+          {checkError ? (
+            <CalloutText className="min-w-0 truncate">{checkError}</CalloutText>
+          ) : null}
+        </Callout>
       </div>
     );
   }
@@ -90,31 +115,31 @@ export function FusionAppBanner({
   // A failed app, or a working one this editor's check couldn't reach.
   if (status === "error" || checkError) {
     return (
-      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-lg border border-border/60 bg-background/95 px-3 py-1.5 text-xs shadow-sm backdrop-blur-sm">
-        <IconAlertTriangle className="size-3.5 shrink-0 text-destructive" />
-        <span className="min-w-0 flex-1 truncate text-destructive">
-          {
-            checkError ||
-              statusMessage ||
-              "Couldn't build your app" /* i18n-ignore fusion app banner, flag-gated feature */
-          }
-        </span>
-        {canSync ? (
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-6 shrink-0 cursor-pointer gap-1 px-2 !text-[11px]"
-            disabled={syncMutation.isPending}
-            onClick={runSync}
-          >
-            {syncMutation.isPending ? (
-              <Spinner className="size-3" />
-            ) : (
-              <IconRefresh className="size-3" />
-            )}
-            {"Retry" /* i18n-ignore fusion app banner, flag-gated feature */}
-          </Button>
-        ) : null}
+      <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
+        <Callout variant="surface" color="danger">
+          <CalloutIcon>
+            <ExclamationTriangleIcon />
+          </CalloutIcon>
+          <CalloutText className="truncate">
+            {checkError || statusMessage || t("fusionApp.banner.buildFailed")}
+          </CalloutText>
+          {canSync ? (
+            <CalloutActions>
+              <Button
+                size="sm"
+                variant="outline"
+                loading={syncMutation.isPending}
+                onClick={() => {
+                  runSync();
+                }}
+                color="gray"
+              >
+                <ReloadIcon />
+                {t("fusionApp.banner.retry")}
+              </Button>
+            </CalloutActions>
+          ) : null}
+        </Callout>
       </div>
     );
   }

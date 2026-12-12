@@ -8,8 +8,8 @@ order: 21
 roadmap_status: "partially_implemented"
 summary: "Build Forms over the same schema, validation, and submission Actions as the Collection they populate."
 example_workflow: "A research team publishes an intake Form that validates required fields, lets an external participant submit without reading the Collection, creates exactly one record, and triggers the Collection's enrichment Rule."
-works_today: "Content already has a Form View, ordered and required questions, schema-backed controls, and an atomic Action that creates and verifies an ordinary Collection record. Only people who can edit the Collection can submit."
-remains: "Content needs its own public Form: a link people can answer anonymously or signed in without reading the Collection, answers saved as people type, idempotent submission with receipts, spam limits, one read-and-submit tool pair for agents, and dependable downstream Rule handoff. Conditional questions and an email confirmed by code follow that first version."
+works_today: "A Collection's Form View asks questions written on a form page, each saving to its own column, and one submission Action, shared by the Form View, Slack intake, and agents, validates every answer and writes the record and its receipt in one transaction. A collection editor can share a form by link: anyone the link lets in, even without a Content account, answers on a page that shows only the form, answers stay drafts until Submit, flood limits and one answer per person apply, and submitting grants the sender no access to the Collection."
+remains: "Forms still need a dependable handoff to Rules, which don't exist yet, and the whole answering flow needs real-interface acceptance. Conditional questions and an email confirmed by code follow that first version."
 required_capabilities:
   [
     "content.form.shared-engine",
@@ -21,7 +21,7 @@ enhancing_capabilities: ["content.rule.deterministic", "content.job.durable"]
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-11-23"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 21: Collect structured input

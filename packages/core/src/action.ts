@@ -24,6 +24,9 @@ import {
 } from "./action-call-classification.js";
 import {
   ACTION_EXECUTION_KEY,
+  actionEntryNotLoaded,
+  actionExecutionKey,
+  pendingActionEntryLoad,
   actionExecutionStorage,
   currentActionApproval,
   currentActionApprovalAskedAt,
@@ -32,6 +35,8 @@ import {
   endInvocationEvidence,
   holdInvocationEvidence,
   noteObservedWrite,
+  resolvedActionSchema,
+  rethrowLazyActionNotLoaded,
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
@@ -96,6 +101,8 @@ import {
   isProviderInteractiveScope,
   runWithProviderInteractiveScope,
 } from "./provider-api/interactive-scope.js";
+import { flattenUnionIssues } from "./schema-union-issues.js";
+import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.js";
 import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
@@ -173,11 +180,16 @@ export async function recordInvalidActionCall(
   ctx: ActionRunContext,
   error: unknown,
 ): Promise<boolean> {
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  const record =
-    key !== null && typeof key === "object"
-      ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
-      : undefined;
+  if (actionEntryNotLoaded(entry)) {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its action has not loaded: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
+  const key = actionExecutionKey(entry);
+  const record = key
+    ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
+    : undefined;
   if (typeof record !== "function") {
     console.error(
       `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its entry carries no action identity: its audit and tracking have no record of the call.`,
@@ -337,10 +349,13 @@ export interface AgentActionStopOptions {
 
 export { ActionPostCommitError, isActionError, isActionPostCommitError };
 
+const authoredActionErrors = new WeakSet<object>();
+
 export interface ActionContractErrorOptions {
   errorCode: string;
   details?: Record<string, unknown>;
   statusCode?: number;
+  authored?: boolean;
 }
 
 export class ActionContractError extends PortableActionError {
@@ -351,6 +366,14 @@ export class ActionContractError extends PortableActionError {
       ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "ActionContractError";
+    if (options.authored === true) {
+      if (this.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
+        throw new TypeError(
+          `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
+        );
+      }
+      authoredActionErrors.add(this);
+    }
   }
 }
 
@@ -368,6 +391,14 @@ export function isActionContractError(
   );
 }
 
+export function isAuthoredActionError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    authoredActionErrors.has(error)
+  );
+}
+
 export type FailOptions = ActionFailOptions;
 
 export function fail(message: string, options: FailOptions = {}): never {
@@ -375,6 +406,7 @@ export function fail(message: string, options: FailOptions = {}): never {
     errorCode: options.errorCode ?? "action_failed",
     statusCode: options.statusCode ?? options.status ?? 400,
     ...(options.details === undefined ? {} : { details: options.details }),
+    authored: true,
   });
 }
 
@@ -407,7 +439,11 @@ export function defineActionErrors<const TCode extends string>(
     fail: (message, errorCode, options = {}) =>
       fail(message, { ...options, errorCode }),
     noWrite: (message, errorCode, options = {}) => {
-      throw new NoWriteError(message, { ...options, errorCode });
+      throw new NoWriteError(message, {
+        ...options,
+        errorCode,
+        authored: true,
+      });
     },
   };
   return Object.freeze(errors);
@@ -426,11 +462,14 @@ export function defineActionErrors<const TCode extends string>(
 export class NoWriteError extends ActionContractError {
   readonly noWrite = true;
 
-  constructor(message: string, options: FailOptions = {}) {
+  constructor(
+    message: string,
+    options: FailOptions & Pick<ActionContractErrorOptions, "authored"> = {},
+  ) {
     super(message, {
+      ...options,
       errorCode: options.errorCode ?? "action_failed",
       statusCode: options.statusCode ?? 400,
-      ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "NoWriteError";
   }
@@ -919,6 +958,7 @@ function withCommittedEffect(error: unknown): unknown {
       errorCode: error.errorCode,
       statusCode: error.statusCode,
       ...(error.details === undefined ? {} : { details: error.details }),
+      authored: isAuthoredActionError(error),
     });
   }
   if (isActionOutputContractError(error)) {
@@ -1193,6 +1233,102 @@ export interface McpScriptWriteContract<TArgs = unknown> {
   destructive: boolean;
 }
 
+/** One change a paused script call would make, as its approval shows it. */
+export interface McpScriptApprovalChange {
+  /** The row or item it changes, as a person names it. */
+  target: string;
+  field: string;
+  /** Its value now and after, as text. */
+  now: string;
+  after: string;
+}
+
+/**
+ * What a script's read noted about one thing it read. `revision` is what a
+ * recheck compares, or null when nothing can be rechecked, such as a search
+ * result or which rows a query matched.
+ */
+export interface McpScriptReadNote {
+  key: string;
+  label: string;
+  revision: string | null;
+}
+
+/**
+ * Lets an action that asks for approval into scripts. A paused call is shown
+ * by `preview`, built from its prepared arguments, and before an approved
+ * call runs, the reads it may rest on are rechecked by `freshness`.
+ */
+export interface McpScriptApprovalContract<TArgs = unknown> {
+  /** The changes this call would make, from its prepared arguments, read as
+   *  the caller. A throw refuses the call before it pauses. */
+  preview(
+    args: TArgs,
+    ctx: ActionRunContext,
+  ):
+    | readonly McpScriptApprovalChange[]
+    | Promise<readonly McpScriptApprovalChange[]>;
+  freshness: {
+    /** The read actions an approval may rest on, by action name, and what
+     *  each one's result names. */
+    reads: Readonly<
+      Record<
+        string,
+        (result: unknown, args: unknown) => readonly McpScriptReadNote[]
+      >
+    >;
+    /** The current revision of each noted key, read as the caller; null
+     *  when it can no longer be read. */
+    recheck(
+      notes: readonly McpScriptReadNote[],
+      ctx: ActionRunContext,
+    ): Promise<ReadonlyArray<{ key: string; revision: string | null }>>;
+    /** What a committed call of this action leaves, so a run's own write
+     *  updates what its later approvals expect. */
+    written?(args: TArgs, result: unknown): readonly McpScriptReadNote[];
+  };
+}
+
+export function isMcpScriptApprovalContract(
+  value: unknown,
+): value is McpScriptApprovalContract {
+  if (typeof value !== "object" || value === null) return false;
+  const contract = value as Record<string, unknown>;
+  const freshness: unknown = contract.freshness;
+  if (typeof freshness !== "object" || freshness === null) return false;
+  const { reads, recheck, written } = freshness as Record<string, unknown>;
+  return (
+    typeof contract.preview === "function" &&
+    typeof reads === "object" &&
+    reads !== null &&
+    Object.values(reads).every((read) => typeof read === "function") &&
+    typeof recheck === "function" &&
+    (written === undefined || typeof written === "function")
+  );
+}
+
+function frozenMcpScriptApprovalContract(
+  contract: McpScriptApprovalContract,
+): McpScriptApprovalContract {
+  const { preview, freshness } = contract;
+  const { recheck, written } = freshness;
+  return Object.freeze({
+    preview: (args: unknown, ctx: ActionRunContext) =>
+      preview.call(contract, args, ctx),
+    freshness: Object.freeze({
+      reads: Object.freeze({ ...freshness.reads }),
+      recheck: (notes: readonly McpScriptReadNote[], ctx: ActionRunContext) =>
+        recheck.call(freshness, notes, ctx),
+      ...(written
+        ? {
+            written: (args: unknown, result: unknown) =>
+              written.call(freshness, args, result),
+          }
+        : {}),
+    }),
+  });
+}
+
 export function isMcpScriptWriteContract(
   value: unknown,
 ): value is McpScriptWriteContract {
@@ -1305,13 +1441,21 @@ interface DefineActionWithSchema<
   /** Lets an MCP connection on the script catalog call this action from
    *  `run-script`. Nothing is scriptable by default. `defineAction` throws
    *  when `"read"` is set on an action that is not read-only by
-   *  `isMcpReadOnlyTool`, or either value on one that asks for approval, so
-   *  the declaration can never loosen what the action really does. `"write"`
+   *  `isMcpReadOnlyTool`, or either value on one that asks for approval
+   *  without `mcpScriptApproval`, so the declaration can never loosen what
+   *  the action really does. `"write"`
    *  needs `mcpScriptWrite`, and scripts reach it only where the app turns on
    *  `mcp.scriptWrites`. */
   mcpScript?: "read" | "write";
   /** Required with `mcpScript: "write"`, and refused without it. */
   mcpScriptWrite?: McpScriptWriteContract<
+    StandardSchemaV1.InferOutput<TSchema>
+  >;
+  /** Lets a script write that asks for approval (`needsApproval` or
+   *  `mcpNeedsApproval`) into scripts: its calls pause and are asked about
+   *  together. Without it, any approval rule keeps the action out of
+   *  scripts. Needs `mcpScript: "write"`. */
+  mcpScriptApproval?: McpScriptApprovalContract<
     StandardSchemaV1.InferOutput<TSchema>
   >;
   deferLoading?: boolean;
@@ -1474,6 +1618,10 @@ interface DefineActionWithSchema<
    * the page, so `defineAction` refuses the two together.
    */
   approvalProof?: "review-page";
+  /**
+   * `false`: every call the `needsApproval` rule asks about asks again. The
+   * card offers no "Always allow", and no-approvals mode does not skip it.
+   */
   allowPersistentApproval?: boolean;
   /**
    * Authorization gate that runs before `run()` on **every** caller — agent
@@ -1548,6 +1696,7 @@ interface DefineActionWithParams<
   /** See `mcpScript` on the schema form above. */
   mcpScript?: "read" | "write";
   mcpScriptWrite?: McpScriptWriteContract<InferParams<TParams>>;
+  mcpScriptApproval?: McpScriptApprovalContract<InferParams<TParams>>;
   deferLoading?: boolean;
   /** See `searchHints` on the schema form above. */
   searchHints?: readonly string[];
@@ -1649,6 +1798,7 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly mcpAnnotations?: ActionMcpToolAnnotations;
   readonly mcpScript?: "read" | "write";
   readonly mcpScriptWrite?: McpScriptWriteContract;
+  readonly mcpScriptApproval?: McpScriptApprovalContract;
   readonly deferLoading?: boolean;
   readonly searchHints?: readonly string[];
   readonly eagerInputStreaming?: boolean;
@@ -2245,6 +2395,9 @@ export function defineAction(options: any) {
       if (options.mcpScriptWrite !== undefined) {
         throw new TypeError('mcpScriptWrite needs mcpScript: "write".');
       }
+      if (options.mcpScriptApproval !== undefined) {
+        throw new TypeError('mcpScriptApproval needs mcpScript: "write".');
+      }
       return undefined;
     }
     const mode: unknown = options.mcpScript;
@@ -2273,10 +2426,41 @@ export function defineAction(options: any) {
         'mcpScript: "read" cannot be set on an action annotated destructiveHint: true.',
       );
     }
-    if (
+    if (options.publicAgent?.isConsequential === true) {
+      throw new TypeError(
+        `mcpScript: "${mode}" cannot be set on an action that asks for approval or is consequential.`,
+      );
+    }
+    const asks =
       (options.needsApproval !== undefined &&
         options.needsApproval !== false) ||
-      options.publicAgent?.isConsequential === true
+      options.mcpNeedsApproval !== undefined;
+    if (options.mcpScriptApproval !== undefined) {
+      if (mode !== "write") {
+        throw new TypeError('mcpScriptApproval needs mcpScript: "write".');
+      }
+      if (!asks) {
+        throw new TypeError(
+          "mcpScriptApproval is for an action that asks for approval: needsApproval or mcpNeedsApproval.",
+        );
+      }
+      if (
+        options.userTurn !== undefined ||
+        options.requiresUserTurn === true ||
+        options.approvalProof === "review-page"
+      ) {
+        throw new TypeError(
+          "mcpScriptApproval asks in the client's own form, so it cannot be set on an action that needs a user turn or the review page.",
+        );
+      }
+      if (!isMcpScriptApprovalContract(options.mcpScriptApproval)) {
+        throw new TypeError(
+          "mcpScriptApproval needs a preview function and freshness with reads, recheck and an optional written function.",
+        );
+      }
+    } else if (
+      options.needsApproval !== undefined &&
+      options.needsApproval !== false
     ) {
       throw new TypeError(
         `mcpScript: "${mode}" cannot be set on an action that asks for approval or is consequential.`,
@@ -2398,6 +2582,13 @@ export function defineAction(options: any) {
           mcpScriptWrite: frozenMcpScriptWriteContract(
             options.mcpScriptWrite as McpScriptWriteContract,
           ),
+          ...(options.mcpScriptApproval !== undefined
+            ? {
+                mcpScriptApproval: frozenMcpScriptApprovalContract(
+                  options.mcpScriptApproval as McpScriptApprovalContract,
+                ),
+              }
+            : {}),
         }
       : {}),
     ...(typeof deferLoading === "boolean" ? { deferLoading } : {}),
@@ -2779,6 +2970,10 @@ export function stripUnsupportedSchemaKeywords<T>(
     obj.anyOf = [...existing, ...obj.oneOf];
     delete obj.oneOf;
   }
+  if (Array.isArray(obj.prefixItems)) {
+    if (obj.items === false) delete obj.items;
+    delete obj.maxItems;
+  }
   // OpenAI rejects an array with no `items` ("array schema missing items"),
   // which is how `z.tuple` emits, with `prefixItems` alone. Beside
   // `prefixItems`, `items` only covers elements past the tuple, so the
@@ -2933,7 +3128,8 @@ export function semanticInputSchema(schema: unknown): unknown {
       return plainJsonSnapshot(zodDefToJsonSchema(zod.def));
     }
     return undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: a schema that cannot be emitted leaves the declaration to
     // the parameters every caller already sees.
     return undefined;
@@ -3392,19 +3588,24 @@ export async function runActionWithExecutionOutcome(
   delete outcome.evidence;
   delete outcome.keyed;
   const vouched = takeVouchedEvidence(outcome);
+  const loading = entry ? pendingActionEntryLoad(entry) : undefined;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      outcome.refused = true;
+      throw error;
+    }
+  }
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
   if (!actionExecutionStorage) return run(args, ctx);
   const fetchStatus = observeOutboundWrites();
   const parent = actionExecutionStorage.getStore();
-  const entryKey = entry
-    ? (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]
-    : undefined;
-  const keyed = entryKey !== null && typeof entryKey === "object";
+  const entryKey = entry ? actionExecutionKey(entry) : undefined;
+  const keyed = entryKey !== undefined;
   const frame: ActionExecutionFrame = {
-    // The entry's own key lets its boundary adopt this frame when an app has
-    // wrapped `run`; an unkeyed entry gets a placeholder nothing can match.
-    key: keyed ? entryKey : {},
+    key: entryKey ?? {},
     run,
     parent: parent?.frame,
     handlerEntered: true,
@@ -3571,7 +3772,7 @@ async function validatedActionArgs(
     const other: string[] = [];
     const paths: string[] = [];
     const declared = inputIssueSchema(schema);
-    for (const issue of result.issues) {
+    for (const issue of flattenUnionIssues(result.issues)) {
       const pathStr = issue.path
         ? issue.path.map((p) => (typeof p === "object" ? p.key : p)).join(".")
         : "";
@@ -3694,12 +3895,13 @@ export async function actionCallIntent(
   },
   input: unknown,
 ): Promise<ActionCallIntent> {
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
   let args = input;
+  const entrySchema = resolvedActionSchema(entry.schema);
   const schema =
-    entry.schema &&
-    typeof entry.schema === "object" &&
-    "~standard" in entry.schema
-      ? (entry.schema as StandardSchemaV1)
+    entrySchema && typeof entrySchema === "object" && "~standard" in entrySchema
+      ? (entrySchema as StandardSchemaV1)
       : undefined;
   const rawNavigationIntent = extractNavigationIntent(input);
   let snapshot: ReturnType<typeof snapshotActionArguments>;
@@ -3734,10 +3936,10 @@ export async function actionCallIntent(
     argumentsHash: snapshot.hash,
     ...classifyActionCall(entry, copyActionArguments(snapshot.value)),
   } as PreparedActionCall;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
+  const key = actionExecutionKey(entry);
   preparedIntents.set(intent, {
     schema,
-    ...(key !== null && typeof key === "object" ? { key } : {}),
+    ...(key ? { key } : {}),
     snapshot: snapshot.value,
     ...(rawNavigationIntent !== undefined
       ? { navigationIntent: rawNavigationIntent }
@@ -3756,8 +3958,8 @@ export function preparedCallIsFor(
 ): boolean {
   const prepared = preparedIntents.get(call);
   if (!prepared) return false;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  return key !== null && typeof key === "object" ? prepared.key === key : true;
+  const key = actionExecutionKey(entry);
+  return key ? prepared.key === key : true;
 }
 
 /**
@@ -3783,7 +3985,13 @@ export interface ApprovalDecisionOptions {
   noApprovalsMode?: false;
 }
 
-async function isNoApprovalsForCall(ctx: ActionRunContext): Promise<boolean> {
+async function isNoApprovalsForCall(
+  entry: { allowPersistentApproval?: boolean },
+  ctx: ActionRunContext,
+  options: ApprovalDecisionOptions,
+): Promise<boolean> {
+  if (options.noApprovalsMode === false) return false;
+  if (entry.allowPersistentApproval === false) return false;
   const { isNoApprovalsMode } = await import("./approval/no-approvals-mode.js");
   return isNoApprovalsMode(ctx.userEmail);
 }
@@ -3791,13 +3999,16 @@ async function isNoApprovalsForCall(ctx: ActionRunContext): Promise<boolean> {
 /**
  * Whether `call` needs a person's approval before it runs, by the action's
  * `needsApproval`. Every surface that can run an action decides with this, so
- * a predicate means the same thing to the agent loop, MCP, and HTTP.
+ * a predicate means the same thing to the agent loop, MCP, and HTTP. Pass the
+ * whole entry: its `allowPersistentApproval` keeps no-approvals mode from
+ * skipping the question.
  */
 export async function preparedCallNeedsApproval(
   entry: {
     needsApproval?:
       | boolean
       | ((args: any, ctx?: ActionRunContext) => boolean | Promise<boolean>);
+    allowPersistentApproval?: boolean;
   },
   call: PreparedActionCall,
   ctx: ActionRunContext,
@@ -3805,9 +4016,7 @@ export async function preparedCallNeedsApproval(
 ): Promise<boolean> {
   const gate = entry.needsApproval;
   if (typeof gate !== "function" && gate !== true) return false;
-  if (options.noApprovalsMode !== false && (await isNoApprovalsForCall(ctx))) {
-    return false;
-  }
+  if (await isNoApprovalsForCall(entry, ctx, options)) return false;
   if (typeof gate !== "function") return true;
   try {
     return Boolean(await gate(preparedCallArguments(call), ctx));
@@ -3819,23 +4028,23 @@ export async function preparedCallNeedsApproval(
 
 /**
  * Whether the action's `needsApproval` predicate clears `call` of review: only
- * an answer of exactly `false` (or no-approvals mode). Anything else, a throw
- * or a non-boolean included, leaves the call to review, so a direct write
- * never runs on a predicate that could not decide.
+ * an answer of exactly `false` (or no-approvals mode, for an action that
+ * allows it). Anything else, a throw or a non-boolean included, leaves the
+ * call to review, so a direct write never runs on a predicate that could not
+ * decide.
  */
 export async function preparedCallClearsReview(
   entry: {
     needsApproval?:
       | boolean
       | ((args: never, ctx?: ActionRunContext) => unknown);
+    allowPersistentApproval?: boolean;
   },
   call: PreparedActionCall,
   ctx: ActionRunContext,
   options: ApprovalDecisionOptions = {},
 ): Promise<boolean> {
-  if (options.noApprovalsMode !== false && (await isNoApprovalsForCall(ctx))) {
-    return true;
-  }
+  if (await isNoApprovalsForCall(entry, ctx, options)) return true;
   const gate = entry.needsApproval;
   if (typeof gate !== "function") return false;
   try {
@@ -3872,7 +4081,8 @@ export function preparedCallApprovalLabel(
     );
     // coercion-ok: anything but text, a promise included, keeps the generic question.
     return typeof label === "string" ? label.trim() || undefined : undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: the approval still runs, with the generic question.
     return undefined;
   }
@@ -4044,3 +4254,5 @@ function outputValidator(
     return output;
   };
 }
+
+export { flattenUnionIssues } from "./schema-union-issues.js";

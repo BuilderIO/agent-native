@@ -69,7 +69,7 @@ export function CrossScreenDragGhostLayer({
   return (
     <span
       data-cross-screen-drag-ghost
-      className="pointer-events-none absolute z-40 rounded border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-color)]/20 shadow"
+      className="pointer-events-none absolute z-40 rounded-control border border-fill-brand bg-fill-brand/20 shadow-elevation-1"
       style={{
         ...getCrossScreenGhostStyle({ ghost, pan, scale }),
         opacity: ghost.dimmed ? 0.75 : 1,

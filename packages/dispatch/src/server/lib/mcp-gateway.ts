@@ -27,6 +27,7 @@ import {
 import { fail, NoWriteError } from "@agent-native/core/action";
 import { getAppConfig } from "@agent-native/core/app-config";
 import { isFeatureFlagEnabled } from "@agent-native/core/feature-flags";
+import { isValidDelegatedMcpCredentialIssuedAt } from "@agent-native/core/mcp";
 import {
   buildMcpToolName,
   getMcpOAuthAccessToken,
@@ -56,6 +57,7 @@ import {
   type DiscoveredAgent,
 } from "@agent-native/core/server/agent-discovery";
 import { EMBED_START_PATH } from "@agent-native/core/shared";
+import { resolveWorkspaceLink } from "@agent-native/core/shared/workspace-links";
 
 import { matchDispatchAppCandidates } from "../../lib/dispatch-app-identity.js";
 import { DISPATCH_CHILD_BROWSER_TAB_PARAM } from "../../shared/chat-first-pane.js";
@@ -922,32 +924,37 @@ function safeAppOrigin(
   }
 }
 
-function isDispatchAppPageUrl(url: string): boolean {
-  if (safeAppOrigin({ url }) === null) return false;
-  const { pathname } = new URL(url);
-  const basePath = getConfiguredAppBasePath();
-  return (
-    pathname.startsWith("/dispatch/apps/") ||
-    (basePath !== "" && pathname.startsWith(`${basePath}/dispatch/apps/`))
-  );
-}
-
 function mountedWorkspaceAppHomeUrl(app: {
+  id: string;
   path: string;
   url: string | null;
 }): string | null {
-  const appUrl = app.url;
-  const origin = appUrl ? safeAppOrigin({ url: appUrl }) : null;
-  const path = safeAppPath(app.path);
-  if (!origin || !path) return null;
-  const url = new URL(path, `${origin}/`);
-  url.search = "";
-  url.hash = "";
-  return url.toString().replace(/\/+$/, "");
+  const resolved = resolveWorkspaceLink(
+    { apps: [app] },
+    { kind: "app-base", appId: app.id },
+  );
+  return resolved.ok ? resolved.url : null;
+}
+
+function resolveAppAddressLink(
+  appId: string,
+  address: string,
+  kind: "app-base" | "app-mcp",
+): string {
+  const resolved = resolveWorkspaceLink(
+    { apps: [{ id: appId, url: address }] },
+    { kind, appId },
+  );
+  if (!resolved.ok) {
+    throw new Error(
+      `Cannot build the ${kind} link for app "${appId}": ${resolved.reason}.`,
+    );
+  }
+  return resolved.url;
 }
 
 function appBaseUrl(app: DispatchMcpAccessibleApp): string {
-  return app.url.replace(/\/+$/, "");
+  return resolveAppAddressLink(app.id, app.url, "app-base");
 }
 
 // The owner-bound bearer for a cross-app session goes to this endpoint, so it
@@ -970,87 +977,53 @@ function targetEndpointKeepsCredentialsPrivate(endpoint: string): boolean {
   }
 }
 
-function collapseRepeatedLeadingPathSegment(pathname: string): string {
-  const segments = pathname.split("/").filter(Boolean);
-  if (segments.length < 2) return pathname;
-  let start = 0;
-  while (start + 1 < segments.length) {
-    const current = segments[start];
-    const next = segments[start + 1];
-    if (!current || !next || current.toLowerCase() !== next.toLowerCase()) {
-      break;
-    }
-    start += 1;
-  }
-  if (start === 0) return pathname;
-  return `/${segments.slice(start).join("/")}`;
+function appHomeAddress(
+  app: Pick<DispatchMcpAccessibleApp, "url" | "homeUrl">,
+): string {
+  const configured = app.homeUrl?.trim();
+  return configured && safeAppOrigin({ url: configured })
+    ? configured
+    : app.url;
 }
 
 export function appHomeBaseUrl(
-  app: Pick<DispatchMcpAccessibleApp, "url" | "homeUrl">,
+  app: Pick<DispatchMcpAccessibleApp, "id" | "url" | "homeUrl">,
 ): string {
-  const normalize = (raw: string): string => {
-    const parsed = new URL(raw);
-    parsed.pathname = collapseRepeatedLeadingPathSegment(parsed.pathname);
-    return parsed.toString().replace(/\/+$/, "");
-  };
-  const configured = app.homeUrl?.trim();
-  if (configured) {
-    try {
-      const url = new URL(configured);
-      if (url.protocol === "http:" || url.protocol === "https:") {
-        return normalize(configured);
-      }
-    } catch {
-      // coercion-ok: invalid optional home URL falls back to endpoint.
-    }
-  }
-  try {
-    return normalize(app.url);
-  } catch {
-    // coercion-ok: fallback preserves pre-validated app base URL string.
-    return app.url.replace(/\/+$/, "");
-  }
+  return resolveAppAddressLink(app.id, appHomeAddress(app), "app-base");
+}
+
+function appHomeMcpUrl(
+  app: Pick<DispatchMcpAccessibleApp, "id" | "url" | "homeUrl">,
+): string {
+  return resolveAppAddressLink(app.id, appHomeAddress(app), "app-mcp");
 }
 
 export function joinAppBaseUrlAndPath(
   baseUrl: string,
   relPath: string,
 ): string {
-  const cleanBase = baseUrl.replace(/\/+$/, "");
-  let parsedBase: URL;
-  let parsedRel: URL;
-  try {
-    parsedBase = new URL(cleanBase);
-    parsedRel = new URL(relPath, "https://agent-native.invalid");
-  } catch {
-    // coercion-ok: fallback preserves direct concatenation for non-URL test inputs.
-    return `${cleanBase}${relPath}`;
-  }
-  const basePath = collapseRepeatedLeadingPathSegment(
-    parsedBase.pathname.replace(/\/+$/, "") || "/",
+  const apps = [{ id: "app", url: baseUrl }];
+  const base = resolveWorkspaceLink(
+    { apps },
+    { kind: "app-base", appId: "app" },
   );
-  const relPathname = collapseRepeatedLeadingPathSegment(
-    parsedRel.pathname || "/",
+  const joined = resolveWorkspaceLink(
+    { apps },
+    {
+      kind: "app-path",
+      appId: "app",
+      path: relPath.startsWith("/") ? relPath : `/${relPath}`,
+    },
   );
-  const normalizedBasePath = basePath === "/" ? "" : basePath;
-  const suffix = `${parsedRel.search}${parsedRel.hash}`;
-  if (!normalizedBasePath) {
-    return `${parsedBase.origin}${relPathname}${suffix}`;
+  if (!base.ok) {
+    throw new Error(`Cannot use app URL "${baseUrl}" (${base.reason}).`);
   }
-  const lowerBase = normalizedBasePath.toLowerCase();
-  const lowerRel = relPathname.toLowerCase();
-  const effectiveRel =
-    lowerRel === lowerBase
-      ? "/"
-      : lowerRel.startsWith(`${lowerBase}/`)
-        ? relPathname.slice(normalizedBasePath.length)
-        : relPathname;
-  const joinedPath =
-    effectiveRel === "/"
-      ? `${normalizedBasePath}/`
-      : `${normalizedBasePath}${effectiveRel.startsWith("/") ? effectiveRel : `/${effectiveRel}`}`;
-  return `${parsedBase.origin}${joinedPath}${suffix}`;
+  if (!joined.ok) {
+    throw new Error(
+      `Cannot join "${relPath}" onto "${baseUrl}" (${joined.reason}).`,
+    );
+  }
+  return joined.url === base.url ? `${joined.url}/` : joined.url;
 }
 
 function workspaceGatewayMcpUrl(appUrl: string): string | undefined {
@@ -1102,7 +1075,7 @@ function appMcpUrl(app: DispatchMcpAccessibleApp): string {
   return (
     explicit?.replace(/\/+$/, "") ??
     workspaceGatewayMcpUrl(app.url) ??
-    `${appHomeBaseUrl(app)}/mcp`
+    appHomeMcpUrl(app)
   );
 }
 
@@ -1248,8 +1221,7 @@ export async function listDispatchMcpApps(): Promise<{
               ? mountedWorkspaceAppHomeUrl(mountedApp)
               : null;
           if (homeUrl) return { ...accessible, homeUrl, workspaceMount: true };
-          return agent.source === "workspace" ||
-            isDispatchAppPageUrl(accessible.url)
+          return agent.source === "workspace"
             ? { ...accessible, mountedPathUnavailable: true }
             : accessible;
         }),
@@ -1345,8 +1317,6 @@ async function listWorkspaceSsoApps(): Promise<DispatchMcpAccessibleApp[]> {
       mode: "all-apps",
       selectedAppIds: [],
     });
-    // A Dispatch app-page URL is only routable through a verified mount.
-    if (isDispatchAppPageUrl(accessible.url)) continue;
     candidatesById.set(agent.id, {
       ...accessible,
       homeUrl: defaultWorkspaceSsoHomeUrl(accessible, builtinHomeUrls),
@@ -2345,6 +2315,11 @@ export async function listGrantedDispatchMcpAppActions(
     manager
       .getToolsForServer(serverId)
       .filter((tool) => !TARGET_APP_HIDDEN_ACTIONS.has(tool.originalName))
+      .filter(
+        (tool) =>
+          canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes) ||
+          tool.annotations?.readOnlyHint === true,
+      )
       .map((tool) => {
         const detailed = names?.includes(tool.originalName) === true;
         return {
@@ -2362,6 +2337,10 @@ export async function listGrantedDispatchMcpAppActions(
         };
       }),
   );
+}
+
+function canMcpOAuthWrite(scopes: string[] | null | undefined): boolean {
+  return !Array.isArray(scopes) || scopes.includes("mcp:write");
 }
 
 function approvalReviewFrom(
@@ -2402,6 +2381,15 @@ export async function callGrantedDispatchMcpAppAction(
           `The app has no action named "${action}". Call list_app_actions to see them.`,
           { errorCode: "app_action_not_found", statusCode: 404 },
         );
+      }
+      if (
+        manager.getTool(toolName)?.annotations?.readOnlyHint !== true &&
+        !canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes)
+      ) {
+        throw new NoWriteError("This MCP grant does not allow write actions.", {
+          errorCode: "insufficient_scope",
+          statusCode: 403,
+        });
       }
       let result: unknown;
       try {
@@ -2492,7 +2480,10 @@ async function createTargetMcpUserCredentials(input: {
     ? (await getOrgDomain(input.orgId))?.trim().toLowerCase() || undefined
     : undefined;
   if ((input.firstPartyMcp || input.runtime) && input.orgId && !orgDomain) {
-    throw new Error("Workspace organization domain is unavailable.");
+    fail("Workspace organization domain is unavailable.", {
+      errorCode: "workspace_organization_domain_unavailable",
+      statusCode: 409,
+    });
   }
   const credentials: TargetMcpCredential[] = [];
   if (getGlobalA2ASecret()) {
@@ -2516,6 +2507,16 @@ async function createTargetMcpUserCredentials(input: {
                         jti: globalThis.crypto.randomUUID(),
                         scope: "mcp-connect",
                         agent_native_first_party_mcp: true,
+                      }
+                    : {}),
+                  ...(typeof getRequestContext()?.userEmail === "string" &&
+                  !getRequestContext()?.verifiedServiceIdentity &&
+                  isValidDelegatedMcpCredentialIssuedAt({
+                    issuedAtMs: getRequestContext()?.mcpCredentialIssuedAtMs,
+                  })
+                    ? {
+                        agent_native_mcp_credential_issued_at_ms:
+                          getRequestContext()?.mcpCredentialIssuedAtMs,
                       }
                     : {}),
                   ...(input.runtime
@@ -2921,6 +2922,13 @@ async function createEmbedSessionForResolvedApp(input: {
 }): Promise<InternalEmbedSession> {
   const { ownerEmail, orgId, target, chrome } = input;
 
+  if (!canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes)) {
+    throw new NoWriteError("This MCP grant does not allow embed sessions.", {
+      errorCode: "insufficient_scope",
+      statusCode: 403,
+    });
+  }
+
   if (target.app.id === DISPATCH_APP_ID) {
     return {
       ...(await createDispatchSelfEmbedSession({
@@ -2937,7 +2945,7 @@ async function createEmbedSessionForResolvedApp(input: {
 
   const targetMcpUrl =
     input.runtime && target.app.workspaceMount
-      ? `${appHomeBaseUrl(target.app)}/mcp`
+      ? appHomeMcpUrl(target.app)
       : appMcpUrl(target.app);
   const firstPartyMcp = isWorkspaceSsoAppUrl(
     { id: target.app.id, url: targetMcpUrl },

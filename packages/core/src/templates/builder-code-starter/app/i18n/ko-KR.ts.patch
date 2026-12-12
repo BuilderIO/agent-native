@@ -1,0 +1,41 @@
+===================================================================
+--- a/app/i18n/ko-KR.ts
++++ b/app/i18n/ko-KR.ts
+@@ -1,5 +1,37 @@
+ const messages = {
++  agentPanel: {
++    connectBuilderIo: "AI 연결",
++    connectingBuilder: "연결 중…",
++    builderOrOwnKeys:
++      "포함된 크레딧을 사용하거나 직접 제공업체 키를 추가하세요.",
++  },
++  agentChat: {
++    composer: {
++      connectBuilder: "AI 연결",
++      connectingBuilder: "연결 중…",
++      billingBuilderCredits: "크레딧 사용",
++    },
++    setup: {
++      connectBuilder: "AI 연결",
++      reconnectBuilder: "AI 다시 연결",
++      builderCredits:
++        "무료 크레딧이 포함되어 있으며, 직접 API 키를 사용할 수도 있습니다.",
++      builderOrOwnKeys:
++        "포함된 크레딧을 사용하거나 직접 제공업체 키를 추가하세요.",
++    },
++    recovery: {
++      connectingBuilder: "연결 중…",
++      reconnectBuilder: "AI 다시 연결",
++    },
++    message: {
++      usageBuilderCredits: "사용한 크레딧 {{amount}}",
++      usageEstimatedBuilderCredits: "예상 크레딧 {{amount}}",
++      usageMixedBuilderCredits: "보고된 크레딧 및 예상 크레딧 {{amount}}",
++    },
++    usage: { builderCredits: "크레딧" },
++    errorMessages: { addCreditsInBuilder: "크레딧 추가" },
++  },
+   composerSources: {
+     reference: "대화 참조…",
+     group: "대화",
+     authentication: "참조를 추가하려면 로그인하세요.",

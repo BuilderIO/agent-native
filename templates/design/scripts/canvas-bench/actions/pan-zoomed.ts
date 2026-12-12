@@ -95,7 +95,7 @@ async function zoomIn(ctx: ActionContext) {
   return after.scale;
 }
 
-async function alignBoardCorner(ctx: ActionContext) {
+export async function alignBoardCorner(ctx: ActionContext) {
   const { page, run } = ctx;
   for (let step = 0; step < 60; step += 1) {
     const extent = await ctx.readBoardExtent();

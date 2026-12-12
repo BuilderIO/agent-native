@@ -9,8 +9,11 @@ import {
   cpSync,
   writeFileSync,
   existsSync,
+  utimesSync,
 } from "node:fs";
 import { join, relative } from "node:path";
+
+import { CLI_FRESHNESS_PAIRS } from "../bin/launcher.js";
 
 function pruneSpecArtifacts(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -186,3 +189,9 @@ writeFileSync(
   join("dist", FRAMEWORK_PACKAGE_VERSIONS_FILE),
   JSON.stringify(collectFrameworkPackageVersions(".."), null, 2) + "\n",
 );
+
+const packageRoot = join(import.meta.dirname, "..");
+const builtAt = new Date();
+for (const [, dist] of CLI_FRESHNESS_PAIRS) {
+  utimesSync(join(packageRoot, dist), builtAt, builtAt);
+}

@@ -989,6 +989,13 @@ export default {
     chartTypeFunnel: "Entonnoir",
     chartTypeHeatmap: "Carte thermique",
     chartTypeCallout: "Alerte",
+    chartTypeScatter: "Nuage de points",
+    chartTypeRadar: "Radar",
+    chartTypeRadialBar: "Barres radiales",
+    chartTypeTreemap: "Carte proportionnelle",
+    chartTypeSunburst: "Rayons de soleil",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Cascade",
     chartTypeSection: "Section",
     chartTypeExtension: "Visualisation personnalisée",
     failedToSavePanel: "Échec de l'enregistrement du panneau",
@@ -2340,12 +2347,7 @@ export default {
     scheduleFailed: "La planification n’a pas pu être enregistrée.",
     saving: "Enregistrement…",
     saveSchedule: "Enregistrer la planification",
-    dbtRepository: "dépôt dbt",
-    repository: "Dépôt",
-    repositoryReadFailed: "Le dépôt n’a pas pu être chargé.",
     notSet: "Non défini",
-    saveRepository: "Enregistrer le dépôt",
-    repositoryFailed: "Le dépôt n’a pas pu être enregistré.",
     runRunning: "En cours",
     runSucceeded: "Réussie",
     runFailed: "Échec",
@@ -2357,6 +2359,16 @@ export default {
     noRuns: "Aucune création d’index n’a encore été exécutée.",
     dictionary: "Dictionnaire",
     dbtStatus: "Statut",
+    dbtMcp: "MCP dbt",
+    dbtMcpEndpoint: "Point de terminaison",
+    dbtMcpAvailable: "Disponible pour l’agent",
+    dbtMcpUnavailable: "Indisponible",
+    dbtMcpNeedsConnection:
+      "Nécessite une connexion Semantic Layer fonctionnelle.",
+    dbtMcpUnsupportedHost:
+      "L’URL du Semantic Layer ne désigne pas un hôte de compte dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "Analytics dispose de plusieurs connexions dbt : l’agent ne sait donc pas quel MCP de compte utiliser. N’en gardez qu’une.",
     dbtEnvironmentId: "ID d’environnement",
     dbtEnvironmentPlaceholder: "Exemple : 123456",
     dbtSemanticLayerUrl: "URL de base de Semantic Layer",
@@ -2367,11 +2379,20 @@ export default {
     dbtAdminOnly:
       "Seuls les administrateurs de l’organisation peuvent modifier cette connexion.",
     dbtReadFailed: "La connexion dbt n’a pas pu être chargée.",
+    dbtConnectionRestricted:
+      "Analytics dispose d'une connexion dbt limitée à d'autres personnes, vous ne pouvez donc ni la voir ni la modifier ici. Un administrateur peut modifier son accès dans les paramètres de connexion de l'espace de travail.",
     dbtSeveralConnections:
       "Plusieurs connexions dbt sont accordées à Analytics, donc ce panneau ne peut en modifier aucune. Supprimez les connexions en trop dans Paramètres → Intégrations pour n'en garder qu'une.",
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
+    dbtDisconnect: "Déconnecter",
+    dbtDisconnectTitle: "Déconnecter dbt Cloud ?",
+    dbtDisconnectDescription:
+      "Analytics cesse d’utiliser ce compte dbt, et le jeton dbt de l’organisation est supprimé, sauf si la connexion dbt d’une autre app l’utilise encore. Pour utiliser un autre compte dbt, configurez-le à nouveau ensuite.",
+    dbtDisconnectFailed: "Impossible de déconnecter dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud est déconnecté, mais son jeton enregistré n'a pas pu être supprimé. Déconnectez à nouveau pour le supprimer.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",

@@ -21,7 +21,7 @@ component.
 
 The component is split three ways. `app/pages/DesignEditor.tsx` is a short
 shell that calls 21 `useEditor*` hooks in a fixed order and returns
-`renderDesignEditorView(...)`. The hooks (`design-editor/domains/use-editor-*.ts`)
+`useDesignEditorView(...)`. The hooks (`design-editor/domains/use-editor-*.ts`)
 hold the state declarations, effects, and the `useCallback` wrappers that
 gather arguments. `design-editor/design-editor-view.tsx` lays out the page and
 calls the render functions in `design-editor/view/` (menus, sidebars, canvas

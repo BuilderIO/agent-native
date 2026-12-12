@@ -18,14 +18,18 @@ export const databaseRowBatchSchema = z
       .describe("Content collection backing document ID"),
     itemIds: z
       .array(z.string())
-      .max(DATABASE_ROW_BATCH_LIMIT)
+      .max(DATABASE_ROW_BATCH_LIMIT, {
+        message: `Database row batch is limited to ${DATABASE_ROW_BATCH_LIMIT} rows.`,
+      })
       .optional()
       .describe(
         'Native JSON array of collection row item IDs to mutate in one batch, for example ["item_1", "item_2"].',
       ),
     documentIds: z
       .array(z.string())
-      .max(DATABASE_ROW_BATCH_LIMIT)
+      .max(DATABASE_ROW_BATCH_LIMIT, {
+        message: `Database row batch is limited to ${DATABASE_ROW_BATCH_LIMIT} rows.`,
+      })
       .optional()
       .describe(
         'Native JSON array of collection row document IDs to mutate in one batch, for example ["doc_1", "doc_2"].',

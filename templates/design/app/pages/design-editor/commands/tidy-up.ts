@@ -20,12 +20,60 @@ import { overviewSelectionTargetsElement } from "@/pages/design-editor/selection
 import type { DesignFile } from "@/pages/design-editor/types";
 
 import {
+  alignSelectionStructuralBlocker,
+  type AlignSelectionAvailabilityArgs,
   type CommitNodeStylePatches,
   type MeasureAlignSelection,
   runSharedLayoutMove,
   selectedElementLayerIds,
+  selectedLayerNodes,
   toastLayoutMoveRefusal,
 } from "./align-selection";
+
+export function tidyUpAvailable(args: AlignSelectionAvailabilityArgs): boolean {
+  if (!args.canEditDesign) return false;
+  if (
+    args.viewMode === "overview" &&
+    !overviewSelectionTargetsElement({
+      selectedElement: args.selectedElement,
+      selectedLayerIds: args.selectedLayerIds,
+      fileIds: args.fileIds,
+    })
+  ) {
+    return false;
+  }
+  const nodes = selectedLayerNodes(
+    args.selectedLayerIds,
+    args.fileIds,
+    args.resolveNodesById(),
+  );
+  if (
+    nodes.length < 2 ||
+    nodes.length <
+      selectedElementLayerIds(args.selectedLayerIds, args.fileIds).length
+  ) {
+    return false;
+  }
+  const measurement = args.measureSelection(nodes);
+  if (
+    measurement.status !== "measured" ||
+    alignSelectionStructuralBlocker(measurement.nodes)
+  ) {
+    return false;
+  }
+  const rects = measurement.nodes.map((node) => ({
+    id: node.id,
+    ...node.rect,
+  }));
+  const positions = computeTidyPositions(rects);
+  return rects.some((rect) => {
+    const target = positions.get(rect.id);
+    return (
+      target !== undefined &&
+      (Math.abs(target.x - rect.x) > 0.5 || Math.abs(target.y - rect.y) > 0.5)
+    );
+  });
+}
 
 export interface TidyUpArgs {
   activeFile: DesignFile;

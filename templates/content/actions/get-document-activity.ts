@@ -13,6 +13,7 @@ export default defineAction({
   schema: z.object({ id: z.string().min(1).describe("Page ID") }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async ({ id }) => {
     await assertAccess("document", id, "viewer");
     const [document] = await getDb()

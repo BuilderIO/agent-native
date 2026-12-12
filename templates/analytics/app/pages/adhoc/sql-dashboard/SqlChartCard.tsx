@@ -29,7 +29,15 @@ import {
   IconFlag,
   IconEyeOff,
 } from "@tabler/icons-react";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { toast } from "sonner";
 
 import { isPendingAnnotation } from "@/components/dashboard/annotation-mutations";
@@ -766,7 +774,10 @@ export function SqlChartCard({
           ) : null}
         </div>
         <Dialog open={expanded} onOpenChange={setExpanded}>
-          <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
+          <DialogContent
+            className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4"
+            style={{ "--table-surface": "var(--background)" } as CSSProperties}
+          >
             <DialogHeader className="shrink-0 pr-8 text-left">
               <DialogTitle className="truncate">{panel.title}</DialogTitle>
             </DialogHeader>
@@ -1082,7 +1093,10 @@ export function SqlChartCard({
       ) : null}
 
       <Dialog open={expanded} onOpenChange={setExpanded}>
-        <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
+        <DialogContent
+          className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4"
+          style={{ "--table-surface": "var(--background)" } as CSSProperties}
+        >
           <DialogHeader className="shrink-0 pr-8 text-left">
             <DialogTitle className="truncate">{panel.title}</DialogTitle>
           </DialogHeader>

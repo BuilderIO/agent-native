@@ -6,10 +6,14 @@ FieldLabel names the first entry and `inputLabel` can localize the other positio
 import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
 import { OTPField } from "@agent-native/toolkit/ui/base-ui/otp-field";
 
-<Field name="code">
-  <FieldLabel>Verification code</FieldLabel>
-  <OTPField length={6} />
-</Field>;
+export function Example() {
+  return (
+    <Field name="code">
+      <FieldLabel>Verification code</FieldLabel>
+      <OTPField length={6} />
+    </Field>
+  );
+}
 ```
 
 [Base UI behavior and API](https://base-ui.com/react/components/otp-field)

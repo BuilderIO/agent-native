@@ -24,20 +24,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
-vi.mock("@/components/ui/popover", () => ({
-  Popover: ({ children }: { children?: unknown }) => children as never,
-  PopoverTrigger: ({ children }: { children?: unknown }) => children as never,
-  PopoverAnchor: ({ children }: { children?: unknown }) => children as never,
-  PopoverContent: () => null,
-}));
-
 vi.mock("../inspector", () => ({
   DesignColorPicker: ({ trigger }: { trigger?: unknown }) => trigger as never,
   ScrubInput: () => null,

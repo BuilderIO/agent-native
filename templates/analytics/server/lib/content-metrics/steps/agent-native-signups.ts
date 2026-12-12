@@ -73,7 +73,7 @@ export function buildAgentNativeSignupsQuery(
   FROM \`${source.eventsTable}\`
   WHERE event_name = 'signup' AND org_id = '${source.orgId}'
     AND event_date BETWEEN DATE '${window.startDate}' AND DATE '${window.endDate}'
-    AND NOT ${testIdentitySql("user_id")}
+    AND NOT ${testIdentitySql("user_id", "bigquery")}
   QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY received_at DESC) = 1
 ), fresh AS (
   SELECT FORMAT_DATE('%F', MAX(event_date)) AS data_through

@@ -16,6 +16,7 @@ export default defineAction({
     requestId: z.string().trim().min(1).max(200),
     propertyValues: z.record(z.string(), z.unknown()).optional(),
   }),
+  mcpTool: "search",
   run: async ({ name, requestId, propertyValues }) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) throw new Error("no authenticated user");

@@ -1,8 +1,8 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { VisibleCanvasRect } from "@/components/design/multi-screen/types";
 import type { ElementInfo } from "@/components/design/types";
@@ -148,11 +148,13 @@ export function runPasteCopiedScreens(
       });
       return nextId;
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t("designEditor.toasts.screenDuplicateError"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error
+            ? error.message
+            : t("designEditor.toasts.screenDuplicateError"),
+      });
       return null;
     }
   });

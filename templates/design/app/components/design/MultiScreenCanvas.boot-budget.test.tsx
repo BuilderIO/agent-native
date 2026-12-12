@@ -927,8 +927,11 @@ describe("MultiScreenCanvas live boot budget", () => {
       source.content.length,
     );
     const demand = vi.fn(
-      (next: { pinned: readonly string[]; preview: readonly string[] }) =>
-        loader.setDemand(new Set(next.pinned), next.preview),
+      (next: {
+        pinned: readonly string[];
+        preview: readonly string[];
+        inView: readonly string[];
+      }) => loader.setDemand(new Set(next.pinned), next.preview, next.inView),
     );
     const geometry = {
       geometryById: Object.fromEntries(

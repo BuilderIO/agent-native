@@ -81,6 +81,7 @@ function fillOf(
     propertyId: "summary",
     instruction: "Summarize",
     rewrite: false,
+    ruleId: null,
     status,
     total: cells.length,
     settled: cells.filter(

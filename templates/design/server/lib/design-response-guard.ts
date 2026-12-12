@@ -1,16 +1,13 @@
 import {
   DEFAULT_LOCALE,
-  LOCALIZATION_SETTING_KEY,
-  isLocaleCode,
-  normalizeLocalizationPreference,
   type BuiltinLocaleCode,
 } from "@agent-native/core/localization";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import type {
   AgentLoopFinalResponseGuardContext,
   AgentLoopFinalResponseGuardResult,
 } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { getUserSetting } from "@agent-native/core/settings";
 import { splitAgentChatContextFromMessage } from "@agent-native/core/shared";
 
 import {
@@ -642,13 +639,7 @@ const noDesignChangesSavedLoaders: Record<
 
 async function noDesignChangesSavedLabel(): Promise<string> {
   try {
-    const email = getRequestUserEmail();
-    const preference = normalizeLocalizationPreference(
-      email ? await getUserSetting(email, LOCALIZATION_SETTING_KEY) : undefined,
-    );
-    const locale = isLocaleCode(preference.locale)
-      ? preference.locale
-      : DEFAULT_LOCALE;
+    const locale = await resolveUserLocale(getRequestUserEmail());
     return await noDesignChangesSavedLoaders[locale]();
   } catch (error) {
     // coercion-ok: label locale is cosmetic; the guard's decision is unaffected.
