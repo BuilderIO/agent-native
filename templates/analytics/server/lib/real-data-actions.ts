@@ -1438,6 +1438,14 @@ function valueHasIncompleteDataFlag(value: unknown, parentKey = ""): boolean {
       ) {
         return true;
       }
+      // A rate limit is incomplete wherever its status sits; the prose scan
+      // reads only string values, so it cannot see a numeric 429.
+      if (
+        ["status", "statuscode", "httpstatus"].includes(normalizedKey) &&
+        candidate === 429
+      ) {
+        return true;
+      }
       if (
         [
           "nextoffset",

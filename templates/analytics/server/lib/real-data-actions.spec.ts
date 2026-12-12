@@ -2103,6 +2103,14 @@ describe("incomplete evidence detection", () => {
         },
       ]),
     ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({ status: 429, message: "quota exhausted" }),
+        },
+      ]),
+    ).toBe(true);
   });
 
   it("detects structured truncation and pagination hints", () => {
