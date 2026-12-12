@@ -20,7 +20,7 @@ export function matchesQaUrlExpectation(
 export function normalizeQaTargetRoute(app: string, route: string): string {
   if (app !== "mail-2") return route;
   return route.replace(
-    /^(\^?\/(?:mail-2\/)?settings\/)mail-settings-writing(?=$|[?\\($])/,
+    /^(\^?\/?(?:mail-2\/)?settings\/?)?mail-settings-writing(?=$|[?\\(#\x2f$])/,
     "$1app/drafting",
   );
 }

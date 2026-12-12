@@ -828,7 +828,8 @@ async function main() {
       });
     }
     await timed("open app", async () => {
-      await page.goto(`${appBase}${target.path ?? "/"}`, {
+      const route = normalizeQaTargetRoute(target.app, target.path ?? "/");
+      await page.goto(`${appBase}${route}`, {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
       });

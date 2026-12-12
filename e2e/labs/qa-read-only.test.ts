@@ -71,12 +71,31 @@ await test("normalizes the legacy Mail Writing target to the current route", asy
     ),
     true,
   );
+  for (const [input, expected] of [
+    [
+      "^/mail-2/settings/mail-settings-writing$",
+      "^/mail-2/settings/app/drafting$",
+    ],
+    ["settings/mail-settings-writing", "settings/app/drafting"],
+    ["mail-settings-writing", "app/drafting"],
+    [
+      "/settings/mail-settings-writing?tab=writing",
+      "/settings/app/drafting?tab=writing",
+    ],
+    ["/settings/mail-settings-writing#draft", "/settings/app/drafting#draft"],
+    [
+      "/settings/mail-settings-writing/archive",
+      "/settings/app/drafting/archive",
+    ],
+  ] as const) {
+    assert.equal(normalizeQaTargetRoute("mail-2", input), expected);
+  }
   assert.equal(
     normalizeQaTargetRoute(
       "mail-2",
-      "^/mail-2/settings/mail-settings-writing$",
+      String.raw`^/settings/mail-settings-writing(\\?|$)`,
     ),
-    "^/mail-2/settings/app/drafting$",
+    String.raw`^/settings/app/drafting(\\?|$)`,
   );
   assert.equal(
     normalizeQaTargetRoute("calendar-2", "/settings/mail-settings-writing"),
@@ -124,8 +143,8 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
   } as unknown as Parameters<typeof waitForQaUrl>[0];
   const settings = [
     {
-      expectation: "/mail-2/settings/mail-settings-writing",
-      href: "https://labs.agent-native.com/mail-2/settings/mail-settings-writing",
+      expectation: "/mail-2/settings/app/drafting",
+      href: "https://labs.agent-native.com/mail-2/settings/app/drafting",
     },
     {
       expectation: "/mail-2/settings/mail-settings-snippets",
@@ -171,13 +190,16 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
   await waitForQaUrl(
     page,
     "mail-2",
-    "^/mail-2/settings/mail-settings-writing$",
+    normalizeQaTargetRoute(
+      "mail-2",
+      "^/mail-2/settings/mail-settings-writing$",
+    ),
   );
   assert.equal(predicate?.(writing), true);
   assert.equal(
     predicate?.(
       new URL(
-        "https://labs.agent-native.com/mail-2/settings/mail-settings-writing-archive",
+        "https://labs.agent-native.com/mail-2/settings/app/drafting-archive",
       ),
     ),
     false,
