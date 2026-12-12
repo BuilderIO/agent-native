@@ -10137,24 +10137,12 @@ export function AgentKitChat({
         .filter((message) => message.role === "assistant")
         .map((message) => message.id),
     );
+    // A replacement is judged by its parts alone: a whole-message renderer
+    // counts every message as visible, which would make an empty retry look
+    // like new output.
     const visible = (message: AgentMessage) =>
       messageHasVisibleAssistantOutput(
         message,
-        messageRenderer,
-        textRenderer,
-        dataRenderer,
-        widgetRenderer,
-        widgetRenderers,
-        messagePartRenderers,
-      );
-    // Judged by parts alone: a whole-message renderer counts every message as
-    // visible, which would make an empty retry look like new output.
-    const showsMoreThanText = (message: AgentMessage) =>
-      messageHasVisibleAssistantOutput(
-        {
-          ...message,
-          parts: message.parts.filter((part) => part.type !== "text"),
-        },
         undefined,
         textRenderer,
         dataRenderer,
@@ -10162,6 +10150,11 @@ export function AgentKitChat({
         widgetRenderers,
         messagePartRenderers,
       );
+    const showsMoreThanText = (message: AgentMessage) =>
+      visible({
+        ...message,
+        parts: message.parts.filter((part) => part.type !== "text"),
+      });
     for (const event of thread.events) {
       if (
         event.type === "message.created" &&
@@ -10183,12 +10176,12 @@ export function AgentKitChat({
         // to withdraw, what the replacement shows is output from here on, so
         // work after it stays after the reply.
         if (history === undefined) {
-          if (visible(event.message)) {
-            outputs.set(id, [
-              ...(outputs.get(id) ?? []),
-              { sequence: event.sequence, kind: "text", start: 0 },
-            ]);
-          }
+          outputs.set(id, [
+            ...(outputs.get(id) ?? []),
+            ...(visible(event.message)
+              ? [{ sequence: event.sequence, kind: "text" as const, start: 0 }]
+              : []),
+          ]);
           continue;
         }
         const prefix = history.startsWith(kept);
@@ -10269,8 +10262,10 @@ export function AgentKitChat({
     // A hydrated reply can show text that no streamed event carried. Its
     // creation is then the boundary, so earlier work stays above it instead
     // of jumping there when the first delta lands.
+    // A reply whose streamed output a replacement withdrew has an entry with
+    // nothing left, and must not be anchored at its creation again.
     for (const message of thread.messages) {
-      if (message.role !== "assistant" || result.has(message.id)) continue;
+      if (message.role !== "assistant" || outputs.has(message.id)) continue;
       if (
         !messageHasVisibleAssistantOutput(
           message,

@@ -601,10 +601,16 @@ describe("a draft a final-answer check withdraws", () => {
   });
 
   const DataCard = () => <div data-card="">card</div>;
+  // A host that draws whole messages itself, which counts every one visible.
+  const WholeMessage = () => <div data-whole-message="" />;
 
   async function renderThread(
     events: AgentEvent[],
-    slots?: { text: typeof MarkdownText; data?: typeof DataCard },
+    slots?: {
+      text?: typeof MarkdownText;
+      data?: typeof DataCard;
+      message?: typeof WholeMessage;
+    },
   ) {
     container = document.createElement("div");
     document.body.appendChild(container);
@@ -650,6 +656,7 @@ describe("a draft a final-answer check withdraws", () => {
       [{ type: "text", text: "" }],
       { text: MarkdownText },
     ],
+    ["no parts and a whole-message renderer", [], { message: WholeMessage }],
   ])(
     "keeps the finished steps on screen while it retries, leaving %s",
     async (_, parts, slots) => {
@@ -779,6 +786,24 @@ describe("a draft a final-answer check withdraws", () => {
     const row = liveRow();
     expect(row.textContent).toContain("orders");
     expect(follows(row, message)).toBe(true);
+  });
+
+  it("keeps the steps when a replacement without history leaves nothing, under a whole-message renderer", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        step(4, "orders", "running"),
+        step(5, "orders", "completed"),
+        withdraw(6, []),
+      ],
+      { message: WholeMessage },
+    );
+
+    const row = liveRow();
+    expect(row.dataset.running).toBe("true");
+    expect(row.textContent).toContain("orders");
   });
 
   it("orders the steps before a kept prefix that adds a card", async () => {
