@@ -717,4 +717,198 @@ describe("failed tool attempts", () => {
       ),
     ).toBe(true);
   });
+
+  describe("continuing after earlier attempts", () => {
+    type Attempt = "interrupted" | "rejected" | "timed_out";
+
+    const persistAttempt = async (
+      kind: Attempt,
+      attempt: number,
+      readOnly: boolean,
+    ): Promise<AgentChatEvent[]> => {
+      const controller = new AbortController();
+      const action = defineAction({
+        description: "Update a dashboard",
+        readOnly,
+        schema: z.object({ attempt: z.number() }),
+        ...(kind === "timed_out" ? { timeoutMs: 20 } : {}),
+        run: async () => {
+          if (kind === "rejected") throw new Error("panel SQL invalid");
+          if (kind === "interrupted") controller.abort("run_timeout");
+          return new Promise<string>(() => {});
+        },
+      });
+      const events: AgentChatEvent[] = [];
+      await runAgentLoop({
+        engine: singleCallEngine(attempt),
+        model: "test",
+        systemPrompt: "Test",
+        tools: [],
+        messages: [
+          { role: "user", content: [{ type: "text", text: "Update it" }] },
+        ],
+        actions: { "update-dashboard": action as unknown as ActionEntry },
+        send: (event) => events.push(event),
+        signal: controller.signal,
+      }).catch(() => {});
+      return events.filter(
+        (event) => event.type === "tool_start" || event.type === "tool_done",
+      );
+    };
+
+    const singleCallEngine = (attempt: number): AgentEngine => {
+      let step = 0;
+      return {
+        name: "test",
+        label: "Test",
+        defaultModel: "test",
+        supportedModels: ["test"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          if (step++ === 0) {
+            yield {
+              type: "tool-call",
+              id: `call-${attempt}`,
+              name: "update-dashboard",
+              input: { attempt },
+            };
+            yield { type: "stop", reason: "tool_use" };
+          } else {
+            yield {
+              type: "assistant-content",
+              parts: [{ type: "text", text: "Dashboard updated." }],
+            };
+            yield { type: "stop", reason: "end_turn" };
+          }
+        },
+      };
+    };
+
+    it.each<{
+      name: string;
+      readOnly: boolean;
+      prior: Attempt[];
+      attempt?: number;
+      invoked: boolean;
+      held?: true;
+      stop: string | undefined;
+    }>([
+      {
+        name: "a read continues after three interrupted calls",
+        readOnly: true,
+        prior: ["interrupted", "interrupted", "interrupted"],
+        invoked: true,
+        stop: undefined,
+      },
+      {
+        name: "a read continues with two failures among interrupted calls",
+        readOnly: true,
+        prior: [
+          "rejected",
+          "interrupted",
+          "interrupted",
+          "interrupted",
+          "rejected",
+        ],
+        invoked: true,
+        stop: undefined,
+      },
+      {
+        name: "interrupted calls do not hide or reset genuine failures",
+        readOnly: true,
+        prior: [
+          "rejected",
+          "interrupted",
+          "rejected",
+          "interrupted",
+          "rejected",
+        ],
+        invoked: false,
+        stop: "repeated_tool_failure",
+      },
+      {
+        name: "tool timeouts still count as failures",
+        readOnly: true,
+        prior: ["timed_out", "timed_out", "timed_out"],
+        invoked: false,
+        stop: "repeated_tool_failure",
+      },
+      {
+        name: "a different write is held back after interrupted writes",
+        readOnly: false,
+        prior: ["interrupted", "interrupted", "interrupted"],
+        invoked: false,
+        held: true,
+        stop: undefined,
+      },
+      {
+        name: "the same write stops the turn after interrupted writes",
+        readOnly: false,
+        prior: ["interrupted", "interrupted", "interrupted"],
+        attempt: 0,
+        invoked: false,
+        held: true,
+        stop: "write_tool_outcome_unknown",
+      },
+    ])(
+      "$name",
+      async ({ readOnly, prior, attempt = 99, invoked, held, stop }) => {
+        const priorEvents: AgentChatEvent[] = [];
+        for (const [index, kind] of prior.entries()) {
+          priorEvents.push(...(await persistAttempt(kind, index, readOnly)));
+        }
+        const run = vi.fn(async () => "saved");
+        const action = defineAction({
+          description: "Update a dashboard",
+          readOnly,
+          schema: z.object({ attempt: z.number() }),
+          run,
+        });
+        const read = vi
+          .spyOn(runStore, "getCurrentTurnEventsForThread")
+          .mockResolvedValue(priorEvents);
+        const events: AgentChatEvent[] = [];
+        try {
+          await runAgentLoop({
+            engine: singleCallEngine(attempt),
+            model: "test",
+            systemPrompt: "Test",
+            tools: [],
+            messages: [
+              { role: "user", content: [{ type: "text", text: "Update it" }] },
+            ],
+            threadId: "fixture-thread",
+            turnId: "fixture-turn",
+            internalContinuation: true,
+            actions: { "update-dashboard": action as unknown as ActionEntry },
+            send: (event) => events.push(event),
+            signal: new AbortController().signal,
+          });
+        } finally {
+          read.mockRestore();
+        }
+        expect(run).toHaveBeenCalledTimes(invoked ? 1 : 0);
+        expect(
+          events.some(
+            (event) =>
+              event.type === "tool_done" &&
+              /may have already applied|stopped without running it again/.test(
+                event.result,
+              ),
+          ),
+        ).toBe(held === true);
+        expect(
+          events.flatMap((event) =>
+            event.type === "error" ? [event.errorCode] : [],
+          ),
+        ).toEqual(stop ? [stop] : []);
+      },
+    );
+  });
 });

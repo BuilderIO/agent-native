@@ -25,4 +25,15 @@ describe("Plan action continuation guidance", () => {
     expect(guidance).toContain("replace-file");
     expect(guidance).not.toContain("update-visual-plan");
   });
+
+  it("sends interrupted dashboard saves to id-based mutate-dashboard edits, not JSON-pointer ops", () => {
+    const guidance = incrementalActionGuidance("update-dashboard");
+    const note = actionPreparationContinuationNote("update-dashboard");
+
+    expect(guidance).toContain("mutate-dashboard");
+    expect(guidance).not.toMatch(/incremental `ops`|one at a time/);
+    expect(guidance).toContain("do not use `update-dashboard` `ops`");
+    expect(note).toContain("mutate-dashboard");
+    expect(note).toContain("do not use `update-dashboard` `ops`");
+  });
 });
