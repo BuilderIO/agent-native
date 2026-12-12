@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   deleteAppSecret: vi.fn(async () => true),
   deleteWorkspaceConnection: vi.fn(async () => true),
+  listWorkspaceConnectionGrants: vi.fn(),
   listWorkspaceConnections: vi.fn(),
   resolveWorkspaceConnectionsForApp: vi.fn(),
   requireAnalyticsAdminContext: vi.fn(),
@@ -23,6 +24,7 @@ vi.mock("@agent-native/core/secrets", () => ({
 }));
 vi.mock("@agent-native/core/workspace-connections", () => ({
   deleteWorkspaceConnection: mocks.deleteWorkspaceConnection,
+  listWorkspaceConnectionGrants: mocks.listWorkspaceConnectionGrants,
   listWorkspaceConnections: mocks.listWorkspaceConnections,
   resolveWorkspaceConnectionsForApp: mocks.resolveWorkspaceConnectionsForApp,
 }));
@@ -32,7 +34,12 @@ vi.mock("../server/lib/db-admin-connections.js", () => ({
 
 const { default: action } = await import("./disconnect-dbt-connection");
 
-const row = { id: "conn_dbt_1", provider: "dbt", label: "dbt Cloud" };
+const row = {
+  id: "conn_dbt_1",
+  provider: "dbt",
+  label: "dbt Cloud",
+  allowedApps: ["analytics"],
+};
 
 describe("disconnect-dbt-connection", () => {
   beforeEach(() => {
@@ -44,6 +51,7 @@ describe("disconnect-dbt-connection", () => {
     });
     mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([row]);
     mocks.listWorkspaceConnections.mockResolvedValue([]);
+    mocks.listWorkspaceConnectionGrants.mockResolvedValue([]);
   });
 
   it("deletes the connection and the org token no other dbt row uses", async () => {
@@ -86,5 +94,43 @@ describe("disconnect-dbt-connection", () => {
     });
     expect(mocks.deleteWorkspaceConnection).not.toHaveBeenCalled();
     expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
+  });
+
+  it("refuses a connection other apps also use, keeping it and the token", async () => {
+    for (const shared of [
+      { allowedApps: [] },
+      { allowedApps: ["analytics", "content"] },
+    ]) {
+      mocks.resolveWorkspaceConnectionsForApp.mockResolvedValueOnce([
+        { ...row, ...shared },
+      ]);
+      await expect(action.run({}, {} as never)).rejects.toMatchObject({
+        errorCode: "dbt_connection_shared",
+      });
+    }
+    mocks.listWorkspaceConnectionGrants.mockResolvedValueOnce([
+      { connectionId: "conn_dbt_1", appId: "content" },
+    ]);
+    await expect(action.run({}, {} as never)).rejects.toMatchObject({
+      errorCode: "dbt_connection_shared",
+    });
+    expect(mocks.deleteWorkspaceConnection).not.toHaveBeenCalled();
+    expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
+  });
+
+  it("refuses a connection limited to other people instead of reporting nothing to do", async () => {
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([]);
+    mocks.listWorkspaceConnections.mockResolvedValue([row]);
+
+    await expect(action.run({}, {} as never)).rejects.toMatchObject({
+      errorCode: "dbt_connection_restricted",
+    });
+    expect(mocks.deleteWorkspaceConnection).not.toHaveBeenCalled();
+
+    mocks.listWorkspaceConnections.mockResolvedValue([]);
+    await expect(action.run({}, {} as never)).resolves.toEqual({
+      disconnected: false,
+      tokenRemoved: false,
+    });
   });
 });

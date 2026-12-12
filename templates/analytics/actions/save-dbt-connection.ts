@@ -5,14 +5,13 @@ import {
   getRequestUserEmail,
 } from "@agent-native/core/server";
 import {
-  listWorkspaceConnectionGrants,
-  listWorkspaceConnections,
   resolveWorkspaceConnectionsForApp,
   upsertWorkspaceConnection,
 } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
 import { requireAnalyticsAdminContext } from "../server/lib/db-admin-connections.js";
+import { listOrgDbtConnections } from "../server/lib/dbt-analytics-connections.js";
 import {
   DBT_BASE_URL_CONFIG_KEY,
   DBT_CONNECTION_LABEL,
@@ -58,7 +57,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN. Requires an organization owner or admin. A connection stays on its dbt account: to use another account, disconnect it with disconnect-dbt-connection and save again. Replaces the saved environment, keeps the connection's app access, scopes, and groups.",
+    "Save the organization's dbt Cloud Semantic Layer connection for Analytics: environment ID and GraphQL URL. The token is not an input; save it first as the org secret DBT_SEMANTIC_LAYER_TOKEN. Requires an organization owner or admin. The dbt account cannot change; to switch, run disconnect-dbt-connection first. Keeps the connection's app access, scopes, and groups.",
   schema: z.object({
     environmentId: z
       .string()
@@ -113,23 +112,7 @@ export default defineAction({
     });
     // A row granted to Analytics that this caller cannot use would be duplicated by
     // a new row. Rows granted only to other apps do not block setup here.
-    const orgRows = await listWorkspaceConnections({
-      provider: DBT_PROVIDER_ID,
-      includeDisabled: true,
-    });
-    const analyticsGrants = await listWorkspaceConnectionGrants({
-      appId: ANALYTICS_APP_ID,
-      provider: DBT_PROVIDER_ID,
-    });
-    const grantedIds = new Set(
-      analyticsGrants.map((grant) => grant.connectionId),
-    );
-    const analyticsRows = orgRows.filter(
-      (row) =>
-        row.allowedApps.length === 0 ||
-        row.allowedApps.includes(ANALYTICS_APP_ID) ||
-        grantedIds.has(row.id),
-    );
+    const { orgRows, analyticsRows } = await listOrgDbtConnections();
     if (visible.length === 0 && analyticsRows.length > 0) {
       fail(
         "A dbt connection already exists for this organization that you cannot manage. Ask an organization admin to change it in Settings → Integrations.",
@@ -172,7 +155,7 @@ export default defineAction({
     );
     if (otherAccount) {
       fail(
-        `The dbt connection "${otherAccount.label}" uses the organization's dbt token for a different dbt account. Disconnect it in Settings → Integrations before connecting this account.`,
+        "Another dbt connection in this organization uses its dbt token for a different dbt account. Disconnect it in Settings → Integrations before connecting this account.",
         { errorCode: "dbt_token_shared", statusCode: 409 },
       );
     }

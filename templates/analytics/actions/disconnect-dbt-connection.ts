@@ -6,12 +6,14 @@ import {
 } from "@agent-native/core/server";
 import {
   deleteWorkspaceConnection,
+  listWorkspaceConnectionGrants,
   listWorkspaceConnections,
   resolveWorkspaceConnectionsForApp,
 } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
 import { requireAnalyticsAdminContext } from "../server/lib/db-admin-connections.js";
+import { listOrgDbtConnections } from "../server/lib/dbt-analytics-connections.js";
 import {
   DBT_PROVIDER_ID,
   DBT_SEMANTIC_LAYER_TOKEN_KEY,
@@ -26,7 +28,7 @@ export default defineAction({
     idempotentHint: true,
   },
   description:
-    "Disconnect the organization's dbt Cloud connection from Analytics, so it can be set up again for another dbt account. Deletes the connection, and the org token DBT_SEMANTIC_LAYER_TOKEN when no other app's dbt connection still uses it. Requires an organization owner or admin.",
+    "Disconnect the organization's dbt Cloud connection from Analytics, so it can be set up again for another dbt account. Refuses a connection other apps also use. Deletes the connection, and the org token DBT_SEMANTIC_LAYER_TOKEN when no other app's dbt connection still uses it. Requires an organization owner or admin.",
   schema: z.object({}),
   outputSchema: z.object({
     disconnected: z.boolean(),
@@ -54,10 +56,32 @@ export default defineAction({
       );
     }
     const connection = visible.length === 1 ? visible[0] : undefined;
-    const disconnected = connection
-      ? await deleteWorkspaceConnection(connection.id)
-      : false;
-    if (connection && !disconnected) {
+    if (!connection) {
+      const { analyticsRows } = await listOrgDbtConnections();
+      if (analyticsRows.length > 0) {
+        fail(
+          "Analytics' dbt connection is limited to other people, so you cannot disconnect it here. Change its access in the workspace's connection settings.",
+          { errorCode: "dbt_connection_restricted", statusCode: 409 },
+        );
+      }
+      return { disconnected: false, tokenRemoved: false };
+    }
+    // Deleting the row also revokes every other app's access to it.
+    const otherAppGrants = (
+      await listWorkspaceConnectionGrants({ connectionId: connection.id })
+    ).filter((grant) => grant.appId !== ANALYTICS_APP_ID);
+    if (
+      connection.allowedApps.length === 0 ||
+      connection.allowedApps.some((app) => app !== ANALYTICS_APP_ID) ||
+      otherAppGrants.length > 0
+    ) {
+      fail(
+        "Other apps also use this dbt connection. Remove their access in the workspace's connection settings, then disconnect it here.",
+        { errorCode: "dbt_connection_shared", statusCode: 409 },
+      );
+    }
+    const disconnected = await deleteWorkspaceConnection(connection.id);
+    if (!disconnected) {
       fail("The dbt connection could not be deleted.", {
         errorCode: "dbt_disconnect_failed",
         statusCode: 409,

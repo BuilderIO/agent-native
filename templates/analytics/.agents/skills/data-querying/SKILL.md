@@ -2,7 +2,7 @@
 name: data-querying
 description: >-
   General guidance on querying data sources, using existing scripts vs ad-hoc
-  queries, filtering patterns, and generating charts for the analytics app.
+  queries, filtering patterns, and generating charts.
 ---
 
 # Data Querying
