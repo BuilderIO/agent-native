@@ -5,7 +5,6 @@ import { and, eq, inArray, isNull, ne, or, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  assertAnalyticsSourcesFitAudience,
   assertAnalyticsTablesFitAudience,
   sharesAudience,
   widerAudience,
@@ -532,7 +531,6 @@ export async function movePageToSpace(args: {
           ));
         for (const page of pages) {
           await assertAnalyticsTablesFitAudience(page.content, pageAudience);
-          await assertAnalyticsSourcesFitAudience(page.id, pageAudience);
         }
         // Under the mover's page-tree lock, which every move into the
         // mover's pages takes, so two appends can't take one position.
