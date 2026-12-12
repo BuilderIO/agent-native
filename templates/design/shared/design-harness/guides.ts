@@ -20,7 +20,7 @@ export const designGuides = {
   components:
     "Reuse supplied tokens and existing components. Define repeated shapes and behavior once. Keep labels, roles, focus and disabled states consistent. Expose meaningful CSS custom properties for the controls a user will actually adjust.",
   interaction:
-    "Trace the primary task from entry to a visible outcome. Bind controls to real navigation or state. Include a way back. Test pointer and keyboard activation, focus after transitions, validation and recovery. Use reduced motion for nonessential animation.",
+    "Trace the primary task from entry to a visible outcome. Bind controls to real navigation or state. Inline previews block form submission. For simulated forms, use a local button handler with validation and support Enter in single-line fields. Include a way back. Test pointer and keyboard activation, focus after transitions, validation and recovery. Use reduced motion for nonessential animation.",
   imagery:
     "Inspect supplied assets and reuse their identities. Choose crops that keep the subject recognizable at each size. Source new artwork through connected Assets tools when available. Keep UI text and annotations editable and out of image pixels. Never invent a successful asset request.",
   expressive:
@@ -28,7 +28,7 @@ export const designGuides = {
   reference:
     "Inspect the supplied source before building. Record the dominant regions, proportions, hierarchy, tokens and interaction states. Preserve supplied copy and vectors. Compare the result against the reference at matching dimensions and fix the largest structural discrepancy first.",
   "multi-screen":
-    "Map each requested screen or state to one named output. Reserve targets with generate-screens before authoring them. Use the returned filenames and placements. Share tokens and navigation, link screens, and check every named output. Device previews are not separate pages.",
+    "Map each requested screen or state to one named output. Reserve targets with generate-screens before authoring them. Use the returned filenames and placements. Share tokens, navigation and record data. Follow links from selection through confirmation and verify names, dates, quantities, totals and status match at each step. Check every named output. Device previews are not separate pages.",
   edit: "Read the current file with get-design-snapshot. For a local HTML change, pass the smallest non-overlapping targetNodeIds to edit-design with unique search and replacement text. Preserve all unrelated markup, IDs, tokens, scripts and locked subtrees. On conflict read the live source again and rebase only the intended change.",
 } as const;
 

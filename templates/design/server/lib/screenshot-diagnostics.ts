@@ -115,8 +115,6 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     el: HTMLElement,
     nodeId: string | null,
   ): ClippedText | undefined {
-    if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
-      return;
     const textNodes = Array.from(el.childNodes).filter(
       (child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
     );
@@ -163,6 +161,22 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     }
   }
 
+  function inHorizontalScroller(el: Element): boolean {
+    for (
+      let parent = el.parentElement;
+      parent && parent !== document.body;
+      parent = parent.parentElement
+    ) {
+      if (
+        parent.clientWidth > 0 &&
+        parent.scrollWidth > parent.clientWidth &&
+        /^(auto|scroll)$/.test(getComputedStyle(parent).overflowX)
+      )
+        return true;
+    }
+    return false;
+  }
+
   const docWidth = document.documentElement.scrollWidth;
   const docHeight = document.documentElement.scrollHeight;
   const viewportWidth = window.innerWidth;
@@ -195,6 +209,11 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
       target.status = target.status === "missing" ? "resolved" : "ambiguous";
       target.bounds = target.status === "resolved" ? bounds(rect) : null;
     }
+    // Measure the SVG viewport as a layout box. Geometry inside its viewBox
+    // can intentionally extend beyond the visible crop.
+    if (el instanceof SVGElement && el.ownerSVGElement) continue;
+    if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+      continue;
     if (
       clippedText.length < MAX_FINDINGS_PER_KIND &&
       el instanceof HTMLElement &&
@@ -208,7 +227,8 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     if (
       overflowCount < MAX_FINDINGS_PER_KIND &&
       rect.right > viewportWidth + 1 &&
-      rect.width > 0
+      rect.width > 0 &&
+      !inHorizontalScroller(el)
     ) {
       overflowingElements.push({
         selector: describeSelector(el),
@@ -236,13 +256,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     }
 
     if (zeroSizeCount < MAX_FINDINGS_PER_KIND) {
-      const hasText = (el.textContent || "").trim().length > 0;
-      const style = getComputedStyle(el);
-      const isDisplayed =
-        style.display !== "none" &&
-        style.visibility !== "hidden" &&
-        Number.parseFloat(style.opacity || "1") > 0;
-      if (hasText && isDisplayed && el.children.length === 0) {
+      if (el.children.length === 0 && el.textContent.trim()) {
         if (rect.width === 0 || rect.height === 0) {
           zeroSizeOrOffscreen.push({
             selector: describeSelector(el),
@@ -264,9 +278,14 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     }
 
     if (contrastCount < MAX_FINDINGS_PER_KIND) {
-      const isLeafWithText =
-        el.children.length === 0 && (el.textContent || "").trim().length >= 2;
-      if (isLeafWithText && rect.width > 0 && rect.height > 0) {
+      // An icon can be a sibling of the button's label. Measure text owned
+      // by this element without attributing descendant labels to it.
+      const label = Array.from(el.childNodes)
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent)
+        .join("")
+        .trim();
+      if (label.length >= 2 && rect.width > 0 && rect.height > 0) {
         const style = getComputedStyle(el);
         const fg = parseRgb(style.color);
         const bg = fg ? effectiveBackground(el) : null;
@@ -280,7 +299,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
           if (ratio < required) {
             lowContrastText.push({
               selector: describeSelector(el),
-              text: (el.textContent || "").trim().slice(0, 60),
+              text: label.slice(0, 60),
               ratio: Math.round(ratio * 100) / 100,
               requiredRatio: required,
               foreground: style.color,

@@ -62,3 +62,46 @@ test("measures clipped text and selected layers before and after a local repair"
     height: 24,
   });
 });
+
+test("distinguishes hidden panels, artwork and scrolling from lost content", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setContent(`
+    <style>
+      body {margin:0}
+      #schedule {overflow-x:auto;width:320px}
+      #lanes {width:1100px}
+      #export {color:navy;background:navy}
+      #missing {display:block;width:0;height:0}
+      #lost {position:absolute;left:400px;top:350px}
+    </style>
+    <dialog><button id="close">Close</button></dialog>
+    <div hidden><span>Desktop controls</span></div>
+    <svg width="28" height="18" viewBox="0 0 28 18">
+      <defs><rect id="shape" width="80" height="8"/></defs>
+      <use href="#shape"/>
+    </svg>
+    <div id="schedule"><div id="lanes"><span>Technicians</span></div></div>
+    <button id="export"><i aria-hidden="true"></i>Export</button>
+    <span id="missing">Unreachable</span>
+    <button id="lost">Save</button>
+  `);
+  const report = await page.evaluate(collectPageDiagnostics, [
+    "close",
+    "export",
+  ]);
+  expect(report.lowContrastText).toContainEqual(
+    expect.objectContaining({ selector: "#export", text: "Export", ratio: 1 }),
+  );
+  expect(report.zeroSizeOrOffscreen).toEqual([
+    { selector: "#missing", reason: "zero-size" },
+  ]);
+  expect(report.overflowingElements.map((issue) => issue.selector)).toEqual([
+    "#lost",
+  ]);
+  expect(report.targets.map((target) => target.status)).toEqual([
+    "resolved",
+    "resolved",
+  ]);
+});

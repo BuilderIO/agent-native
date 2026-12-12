@@ -74,7 +74,12 @@ export default defineAction({
       experiment,
       guides: Array.from(ids, (id) => ({ id, guidance: designGuides[id] })),
       ...(style ? { style } : canExplore ? { styles: listStyles() } : {}),
-      next: styleStep + routes[task],
+      next:
+        styleStep +
+        (canExplore
+          ? "Use --color-on-accent for labels on accent fills and --color-accent-text for accent ink on neutral surfaces. "
+          : "") +
+        routes[task],
       review: renderReview,
     };
   },
