@@ -3099,6 +3099,8 @@ const messages = {
   "settingsResources.skills.import.oneZip":
     "Add one ZIP or .skill file at a time.",
   "settingsResources.skills.import.readFailed": "Couldn't read {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "Reading that took too long. Try again, or link to one skill's folder.",
   "settingsResources.skills.import.tooManyFiles":
     "That's {{files}} files, over the 300-file limit.",
   "settingsResources.skills.import.tooLarge":
