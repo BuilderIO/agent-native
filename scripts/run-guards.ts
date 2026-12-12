@@ -52,6 +52,7 @@ const guards = [
   "guard:mcp-registry",
   "guard:no-pnpm-patches",
   "guard:template-layers",
+  "guard:template-test-environments",
   "guard:chat-first-shared-ui",
   "guard:chat-send-gate",
   "guard:no-empty-migrations",
