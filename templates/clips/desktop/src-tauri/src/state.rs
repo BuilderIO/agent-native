@@ -39,7 +39,7 @@ pub struct VoiceWakePopover(pub Mutex<bool>);
 pub struct VoiceTargetBundle(pub Mutex<Option<String>>);
 
 #[derive(Default)]
-pub struct VoiceTargetTextField(pub Mutex<Option<bool>>);
+pub struct VoiceTargetTextField(pub Mutex<Option<crate::accessibility::DictationDelivery>>);
 
 #[allow(dead_code)]
 #[derive(Default)]
