@@ -533,7 +533,8 @@ async function runStep(page: Page, step: Step): Promise<void> {
     await repeatSignIn(page);
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-  else if ("expectUrl" in s) await waitForQaUrl(page, target.app, s.expectUrl);
+  else if ("expectUrl" in s)
+    await waitForQaUrl(page, target.app, s.expectUrl, origin);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)

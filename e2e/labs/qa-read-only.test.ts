@@ -62,6 +62,28 @@ await test("matches anchored app-relative route patterns", () => {
   }
 });
 
+await test("matches the Settings page path with optional slash or query", () => {
+  const expectation = String.raw`^/settings(/|\?|$)`;
+  for (const href of [
+    "https://labs.agent-native.com/mail-2/settings",
+    "https://labs.agent-native.com/mail-2/settings/",
+    "https://labs.agent-native.com/mail-2/settings?tab=general",
+  ]) {
+    assert.equal(
+      matchesQaUrlExpectation(new URL(href), "mail-2", expectation),
+      true,
+    );
+  }
+  assert.equal(
+    matchesQaUrlExpectation(
+      new URL("https://labs.agent-native.com/mail-2/settingsish"),
+      "mail-2",
+      expectation,
+    ),
+    false,
+  );
+});
+
 await test("preserves unanchored route expectations", () => {
   assert.equal(
     matchesQaUrlExpectation(
