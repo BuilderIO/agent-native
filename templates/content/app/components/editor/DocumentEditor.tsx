@@ -489,6 +489,7 @@ import {
   reviewedInThread,
   reviewUnits,
   suggestionSourceThreadId,
+  withReviewUnits,
 } from "./thread-suggestions";
 import {
   normalizeTitleText,
@@ -9035,9 +9036,9 @@ function PageEditorSessionBody({
         ...queuedAcceptedPresentations(queuedDecisions),
       ],
     );
-    return proposalDecisionPresentations(
-      presentations,
-      pendingProposalDecision,
+    return withReviewUnits(
+      proposalDecisionPresentations(presentations, pendingProposalDecision),
+      displaySavedSuggestions,
     );
   }, [
     decidingSuggestionIds,
