@@ -6,7 +6,9 @@ export function matchesQaUrlExpectation(
   expectation: string | RegExp,
 ): boolean {
   const pattern =
-    typeof expectation === "string" ? new RegExp(expectation) : expectation;
+    typeof expectation === "string"
+      ? new RegExp(expectation)
+      : new RegExp(expectation.source, expectation.flags);
   const appPath = `/${app}`;
   const pathname =
     url.pathname === appPath
@@ -14,7 +16,19 @@ export function matchesQaUrlExpectation(
       : url.pathname.startsWith(`${appPath}/`)
         ? url.pathname.slice(appPath.length)
         : null;
-  return pathname !== null && pattern.test(pathname + url.search);
+  if (pathname === null) return false;
+  const mountedPrefix = String.raw`^\/${app}`;
+  const remainder = pattern.source.slice(mountedPrefix.length);
+  const isMountedExpectation =
+    pattern.source.startsWith(mountedPrefix) &&
+    (remainder.startsWith(String.raw`\/`) ||
+      remainder.startsWith(String.raw`\?`) ||
+      remainder === "$");
+  const paths = isMountedExpectation ? [url.pathname] : [pathname];
+  return paths.some((path) => {
+    pattern.lastIndex = 0;
+    return pattern.test(path + url.search);
+  });
 }
 
 export function waitForQaUrl(
