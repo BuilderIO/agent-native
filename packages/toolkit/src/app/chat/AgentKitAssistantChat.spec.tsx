@@ -1952,10 +1952,17 @@ describe("AgentKitAssistantChat host behavior", () => {
         occurredAt,
         ...body,
       }) as AgentEvent;
-    const tool: AgentToolCall = {
-      id: "host-work-tool",
+    const searchTool: AgentToolCall = {
+      id: "host-work-search",
       name: "search-docs",
       input: {},
+      status: "completed",
+      runId: "run-host-work",
+    };
+    const fileTool: AgentToolCall = {
+      id: "host-work-file",
+      name: "read-file",
+      input: { path: "src/results.md" },
       status: "completed",
       runId: "run-host-work",
     };
@@ -1966,8 +1973,13 @@ describe("AgentKitAssistantChat host behavior", () => {
       parts: [
         {
           type: "reasoning",
-          text: "**Searching the docs** Looking for the page.",
-          toolCallIds: ["host-work-tool"],
+          text: "**Searching the docs**\n\nLooking for the page.",
+          toolCallIds: [searchTool.id],
+        },
+        {
+          type: "reasoning",
+          text: "**Opening the page**\n\nReading the details.",
+          toolCallIds: [fileTool.id],
         },
         { type: "text", text: "Found it." },
       ],
@@ -1985,29 +1997,40 @@ describe("AgentKitAssistantChat host behavior", () => {
       },
       reply,
     ];
-    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.tools = {
+      [searchTool.id]: searchTool,
+      [fileTool.id]: fileTool,
+    };
     chatMocks.thread.runs = {
       "run-host-work": {
         id: "run-host-work",
         status: "completed",
-        lastSequence: 5,
+        lastSequence: 7,
       },
     };
     chatMocks.thread.events = [
       event(1, "2026-09-28T00:00:00.000Z", { type: "run.started" }),
       event(2, "2026-09-28T00:00:01.000Z", {
         type: "tool.started",
-        toolCall: { ...tool, status: "running" },
+        toolCall: { ...searchTool, status: "running" },
       }),
-      event(3, "2026-09-28T00:00:04.000Z", {
+      event(3, "2026-09-28T00:00:02.000Z", {
         type: "tool.updated",
-        toolCall: tool,
+        toolCall: searchTool,
       }),
-      event(4, "2026-09-28T00:00:05.000Z", {
+      event(4, "2026-09-28T00:00:03.000Z", {
+        type: "tool.started",
+        toolCall: { ...fileTool, status: "running" },
+      }),
+      event(5, "2026-09-28T00:00:04.000Z", {
+        type: "tool.updated",
+        toolCall: fileTool,
+      }),
+      event(6, "2026-09-28T00:00:05.000Z", {
         type: "message.completed",
         message: reply,
       }),
-      event(5, "2026-09-28T00:00:05.500Z", { type: "run.completed" }),
+      event(7, "2026-09-28T00:00:05.500Z", { type: "run.completed" }),
     ];
     chatMocks.callAction.mockImplementation(async (name: string) =>
       name === "get-usage-run"
@@ -2070,7 +2093,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       ),
     ).toEqual([
       ["agentChat.message.creditsUsed", "4.0"],
-      ["agentChat.message.toolCalls", "1"],
+      ["agentChat.message.toolCalls", "2"],
       ["agentChat.message.modelUsed", "model-host"],
     ]);
     // The details lead the expanded steps.
@@ -2078,22 +2101,34 @@ describe("AgentKitAssistantChat host behavior", () => {
       "agentkit-work-steps",
     );
     // The host's tool cell renders each call inside the shared step model.
-    const group = container.querySelector<HTMLElement>(
-      '.agentkit-work-steps .agentkit-work-group[data-verb="searched"]',
+    const workSteps = Array.from(
+      container.querySelectorAll<HTMLElement>(
+        ".agentkit-work-steps .agentkit-work-step",
+      ),
     );
     expect(
-      group?.querySelector(".agentkit-work-group-label")?.textContent,
-    ).toBe("agentChat.workSteps.searchedOne");
+      workSteps.map((workStep) => [
+        workStep.querySelector(".agentkit-work-step-label")?.textContent,
+        workStep
+          .querySelector(".agentkit-work-group")
+          ?.getAttribute("data-verb"),
+      ]),
+    ).toEqual([
+      ["Searching the docs", "searched"],
+      ["Opening the page", "readFiles"],
+    ]);
     expect(
-      group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
-    ).toBeTruthy();
-    expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
-    expect(
-      container.querySelector(".agentkit-work-step-label")?.textContent,
-    ).toBe("Searching the docs");
+      workSteps.map((workStep) =>
+        Boolean(
+          workStep.querySelector(
+            ".agentkit-activity-cluster-items .group\\/tool",
+          ),
+        ),
+      ),
+    ).toEqual([true, true]);
     expect(chatMocks.reasoningProps).toMatchObject({
       inline: true,
-      text: "**Searching the docs**\n\nLooking for the page.",
+      text: "**Opening the page**\n\nReading the details.",
     });
   });
 
