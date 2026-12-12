@@ -70,6 +70,17 @@ describe("disconnect-dbt-connection", () => {
     });
   });
 
+  it("reports a failed token cleanup apart from the committed disconnect", async () => {
+    mocks.deleteAppSecret.mockRejectedValueOnce(new Error("vault down"));
+
+    await expect(action.run({}, {} as never)).resolves.toEqual({
+      disconnected: true,
+      tokenRemoved: false,
+      tokenCleanupError: "vault down",
+    });
+    expect(mocks.deleteWorkspaceConnection).toHaveBeenCalledWith("conn_dbt_1");
+  });
+
   it("keeps the org token while another app's dbt row still uses it", async () => {
     mocks.listWorkspaceConnections.mockResolvedValue([
       { ...row, id: "conn_other_app", allowedApps: ["content"] },

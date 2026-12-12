@@ -36,6 +36,13 @@ registerWorkspaceConnectionLifecycleListener(async (event) => {
     event.provider === DBT_PROVIDER_ID &&
     event.orgId
   ) {
-    await clearUnusedDbtToken(event.orgId);
+    // The row is already deleted, so a failure here must not reject that
+    // delete; Disconnect retries the cleanup on its next run.
+    await clearUnusedDbtToken(event.orgId).catch((error: unknown) => {
+      console.error(
+        `[analytics] dbt token cleanup failed for org ${event.orgId}:`,
+        error instanceof Error ? error.message : error,
+      );
+    });
   }
 });

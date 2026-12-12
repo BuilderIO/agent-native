@@ -56,4 +56,16 @@ describe("dbt token cleanup on connection delete", () => {
 
     expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
   });
+
+  it("logs a cleanup failure instead of rejecting the committed delete", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    mocks.deleteAppSecret.mockRejectedValueOnce(new Error("vault down"));
+
+    await expect(mocks.listeners[0]?.(deleted("dbt"))).resolves.toBeUndefined();
+    expect(error).toHaveBeenCalledWith(
+      expect.stringContaining("dbt token cleanup failed for org org_test"),
+      "vault down",
+    );
+    error.mockRestore();
+  });
 });

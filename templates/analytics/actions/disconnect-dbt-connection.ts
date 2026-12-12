@@ -29,6 +29,7 @@ export default defineAction({
   outputSchema: z.object({
     disconnected: z.boolean(),
     tokenRemoved: z.boolean(),
+    tokenCleanupError: z.string().optional(),
   }),
   // It deletes a credential: every agent call needs the user's approval.
   needsApproval: true,
@@ -90,7 +91,18 @@ export default defineAction({
       });
     }
     // Another app's dbt row still resolves the org token, so it stays then.
-    const tokenRemoved = await clearUnusedDbtToken(admin.orgId);
-    return { disconnected, tokenRemoved };
+    // The row is already gone: a cleanup failure must not read as a failed
+    // disconnect, and the next Disconnect retries it.
+    try {
+      const tokenRemoved = await clearUnusedDbtToken(admin.orgId);
+      return { disconnected, tokenRemoved };
+    } catch (error) {
+      return {
+        disconnected,
+        tokenRemoved: false,
+        tokenCleanupError:
+          error instanceof Error ? error.message : String(error),
+      };
+    }
   },
 });
