@@ -535,7 +535,11 @@ export function GitHubLinkDialog({
     });
   }
 
-  async function check(nextUrl = url, into: GitHubLinkTarget = target) {
+  async function check(
+    nextUrl = url,
+    into: GitHubLinkTarget = target,
+    keepMode: GitHubSourceMode | null = null,
+  ) {
     const typed = nextUrl.trim();
     clearCheck();
     if (!typed) return;
@@ -576,6 +580,7 @@ export function GitHubLinkDialog({
         bot: response.bot,
         modes: response.modes,
       });
+      if (keepMode && response.modes.includes(keepMode)) setMode(keepMode);
     } catch (error) {
       if (run === checkRun.current) handleError(error, typed);
     } finally {
@@ -623,7 +628,7 @@ export function GitHubLinkDialog({
         typeof errorCode === "string" &&
         errorCode.startsWith("GITHUB_BOT_")
       ) {
-        void check(checked.url);
+        void check(checked.url, target, linkMode);
         return;
       }
       handleError(error, checked.url);

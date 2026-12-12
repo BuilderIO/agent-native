@@ -93,12 +93,15 @@ function GitHubConflictLine({
   const queryClient = useQueryClient();
   const [confirming, setConfirming] = useState(false);
   const resolve = useActionMutation<
-    { applied: boolean; heldAgain: boolean },
+    { pageStatus: "synced" | "taking-file" | "conflicted" | "not-linked" },
     { documentId: string }
   >("resolve-github-sync-conflict", {
     onSuccess: (result) => {
-      if (result.heldAgain) toast(t("editor.githubSourceUseFileHeldAgain"));
-      else if (!result.applied) toast(t("editor.githubSourceUseFileQueued"));
+      if (result.pageStatus === "conflicted") {
+        toast(t("editor.githubSourceUseFileHeldAgain"));
+      } else if (result.pageStatus === "taking-file") {
+        toast(t("editor.githubSourceUseFileQueued"));
+      }
     },
     onSettled: () =>
       queryClient.invalidateQueries(documentQueryFilter(documentId)),

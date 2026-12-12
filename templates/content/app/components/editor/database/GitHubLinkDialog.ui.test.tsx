@@ -629,6 +629,26 @@ describe("GitHub link dialog", () => {
     ).toContain("needs Content's GitHub bot on this repository");
   });
 
+  it("keeps Editable when the bot is ready again after a refused link", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    await click(radio("review"));
+    await click(button("Link 4 pages"));
+    await fail(
+      lastLink(),
+      Object.assign(new Error("GitHub didn't answer."), {
+        errorCode: "GITHUB_BOT_UNREACHABLE",
+      }),
+    );
+    await answer(
+      lastLink(),
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    expect(radio("review").getAttribute("aria-checked")).toBe("true");
+  });
+
   it("links to the bot's install page and checks again on return", async () => {
     renderDialog();
     await checkFolder(

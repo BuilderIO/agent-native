@@ -12,7 +12,7 @@ const collection = vi.hoisted(() => ({
 const resolver = vi.hoisted(() => ({
   action: "",
   options: {} as {
-    onSuccess?: (result: { applied: boolean; heldAgain: boolean }) => void;
+    onSuccess?: (result: { pageStatus: string }) => void;
   },
   mutate: vi.fn(),
   isPending: false,
@@ -187,13 +187,14 @@ describe("Synced page banner", () => {
     expect(resolver.mutate).toHaveBeenCalledWith({ documentId: "page-1" });
 
     toasts.shown.mockReset();
-    resolver.options.onSuccess?.({ applied: true, heldAgain: false });
+    resolver.options.onSuccess?.({ pageStatus: "synced" });
+    resolver.options.onSuccess?.({ pageStatus: "not-linked" });
     expect(toasts.shown).not.toHaveBeenCalled();
-    resolver.options.onSuccess?.({ applied: false, heldAgain: false });
+    resolver.options.onSuccess?.({ pageStatus: "taking-file" });
     expect(toasts.shown).toHaveBeenLastCalledWith(
       "Content will take GitHub's version at the next sync, unless someone edits the page first.",
     );
-    resolver.options.onSuccess?.({ applied: false, heldAgain: true });
+    resolver.options.onSuccess?.({ pageStatus: "conflicted" });
     expect(toasts.shown).toHaveBeenLastCalledWith(
       "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
     );

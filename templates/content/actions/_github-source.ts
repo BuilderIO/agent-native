@@ -802,7 +802,7 @@ async function widenColumnToText(tx: Db, column: GitHubColumn, now: string) {
       .update(schema.documentPropertyValues)
       .set({
         valueJson: serializePropertyValue(textFromStoredValue(column, parsed)),
-        updatedAt: now,
+        updatedAt: value.updatedAt > now ? value.updatedAt : now,
       })
       .where(eq(schema.documentPropertyValues.id, value.id));
   }
@@ -4085,7 +4085,11 @@ export async function takeGitHubFileVersion(documentId: string) {
       return { status: "no-conflict" as const };
     }
     const now = new Date().toISOString();
-    const next: RowState = { ...state, takeFile: true, takeFileAt: now };
+    const next: RowState = {
+      ...state,
+      takeFile: true,
+      takeFileAt: state.takeFileAt ?? now,
+    };
     delete next.conflict;
     await tx
       .update(schema.contentDatabaseSourceRows)

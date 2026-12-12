@@ -566,7 +566,7 @@ describe("a GitHub folder linked for review", () => {
     expect(resolved).toMatchObject({
       syncState: "synced",
       applied: true,
-      heldAgain: false,
+      pageStatus: "synced",
     });
     const taken = await guidePage(database.id);
     expect(taken.content).toContain("Second, as GitHub has it.");
@@ -839,10 +839,11 @@ describe("a GitHub folder linked for review", () => {
 
     await markTakeFile(guide.documentId, await pageUpdatedAt(guide.documentId));
     await edit(guide.documentId, "First paragraph.", "First, written later.");
-    expect(await sync(database.id)).toMatchObject({
-      updated: 0,
-      conflicted: 1,
-    });
+    const heldAgain = await sync(database.id);
+    expect(heldAgain).toMatchObject({ updated: 0, conflicted: 1 });
+    const { githubSyncChangedRows } =
+      await import("./_github-source-freshness.js");
+    expect(githubSyncChangedRows(heldAgain)).toBe(true);
     const kept = (await guidePage(database.id)).content;
     expect(kept).toContain("First, written later.");
     expect(kept).toContain("Second, as we like it.");
@@ -856,10 +857,31 @@ describe("a GitHub folder linked for review", () => {
 
     expect(
       await as(() => resolveConflict.run({ documentId: guide.documentId })),
-    ).toMatchObject({ applied: true, heldAgain: false });
+    ).toMatchObject({ applied: true, pageStatus: "synced" });
     expect((await guidePage(database.id)).content).toContain(
       "Second, as GitHub has it.",
     );
+  });
+
+  it("keeps the first request's time when someone asks again", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
+    github.commit(
+      guideWith((text) =>
+        text.replace("Second paragraph.", "Second, as GitHub has it."),
+      ),
+    );
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    await markTakeFile(guide.documentId, await pageUpdatedAt(guide.documentId));
+    await edit(guide.documentId, "First paragraph.", "First, written later.");
+    expect(
+      await as(() => resolveConflict.run({ documentId: guide.documentId })),
+    ).toMatchObject({ applied: false, pageStatus: "conflicted" });
+    const kept = (await guidePage(database.id)).content;
+    expect(kept).toContain("First, written later.");
+    expect(kept).toContain("Second, as we like it.");
+    expect(await rowState(guide.documentId)).not.toHaveProperty("takeFile");
   });
 
   it("dates a merged page after an edit saved since the sync began", async () => {

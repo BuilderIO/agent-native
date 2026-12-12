@@ -148,7 +148,14 @@ async function statusChanged(link: GitHubLink) {
 }
 
 export function githubSyncChangedRows(result: GitHubSyncResult) {
-  return result.created + result.updated + result.renamed + result.trashed > 0;
+  return (
+    result.created +
+      result.updated +
+      result.renamed +
+      result.trashed +
+      result.conflicted >
+    0
+  );
 }
 
 /**

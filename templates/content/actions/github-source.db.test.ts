@@ -1847,6 +1847,13 @@ describe("GitHub folder source", () => {
     await as(() =>
       linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
     );
+    const [first] = await liveRows(database.id);
+    assert(first);
+    const editedLater = new Date(Date.now() + 60_000).toISOString();
+    await getDb()
+      .update(schema.documentPropertyValues)
+      .set({ updatedAt: editedLater })
+      .where(eq(schema.documentPropertyValues.documentId, first.documentId));
     github.commit({
       "docs/one.md": "---\norder: 1\n---\n# One\n",
       "docs/two.md": "---\norder: TBD\n---\n# Two\n",
@@ -1861,6 +1868,13 @@ describe("GitHub folder source", () => {
     const [one, two] = await liveRows(database.id);
     expect(await value(one!.documentId, order.id)).toBe("1");
     expect(await value(two!.documentId, order.id)).toBe("TBD");
+    const widened = await getDb()
+      .select({ updatedAt: schema.documentPropertyValues.updatedAt })
+      .from(schema.documentPropertyValues)
+      .where(eq(schema.documentPropertyValues.documentId, first.documentId));
+    expect(widened.map((row) => row.updatedAt)).toEqual(
+      widened.map(() => editedLater),
+    );
   });
 
   /**
