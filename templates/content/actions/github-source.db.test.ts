@@ -1870,7 +1870,7 @@ describe("GitHub folder source", () => {
     expect(await value(two.documentId, team.id)).toBe("Support");
   });
 
-  it("adds a column beside one a person filled in, rather than take it over", async () => {
+  it("leaves a column a person added alone when a push brings its key", async () => {
     github.commit({ "docs/one.md": "# One\n" });
     const database = await newCollection();
     await as(() =>
@@ -1890,25 +1890,54 @@ describe("GitHub folder source", () => {
       createdAt: now,
       updatedAt: now,
     });
-    await getDb()
-      .insert(schema.documentPropertyValues)
-      .values({
-        id: "owner-by-hand-value",
-        ownerEmail: owner,
-        documentId: one.documentId,
-        propertyId: "owner-by-hand",
-        valueJson: JSON.stringify("Kept by hand"),
-        createdAt: now,
-        updatedAt: now,
-      });
-
     github.commit({ "docs/one.md": "---\nowner: Docs team\n---\n# One\n" });
     await as(() => syncFolder.run({ databaseId: database.id }));
     const owners = (await columns(database.id)).filter(
       (column) => column.name === "owner",
     );
     expect(owners).toHaveLength(2);
-    expect(await value(one.documentId, "owner-by-hand")).toBe("Kept by hand");
+    expect(await value(one.documentId, "owner-by-hand")).toBeUndefined();
+    const mapped = await getDb()
+      .select({ id: schema.contentDatabaseSourceFields.id })
+      .from(schema.contentDatabaseSourceFields)
+      .where(
+        eq(schema.contentDatabaseSourceFields.propertyId, "owner-by-hand"),
+      );
+    expect(mapped).toEqual([]);
+  });
+
+  it("keeps a collection's key column out of a link", async () => {
+    github.commit({ "docs/one.md": "---\nref: A-1\n---\n# One\n" });
+    const database = await newCollection();
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documentPropertyDefinitions).values({
+      id: "ref-key",
+      ownerEmail: owner,
+      databaseId: database.id,
+      name: "ref",
+      type: "text",
+      optionsJson: "{}",
+      position: 50,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await getDb()
+      .update(schema.contentDatabases)
+      .set({ naturalKeyPropertyId: "ref-key" })
+      .where(eq(schema.contentDatabases.id, database.id));
+
+    await as(() =>
+      linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
+    );
+    const refs = (await columns(database.id)).filter(
+      (column) => column.name === "ref",
+    );
+    expect(refs).toHaveLength(2);
+    const mapped = await getDb()
+      .select({ id: schema.contentDatabaseSourceFields.id })
+      .from(schema.contentDatabaseSourceFields)
+      .where(eq(schema.contentDatabaseSourceFields.propertyId, "ref-key"));
+    expect(mapped).toEqual([]);
   });
 
   it("widens a column to text when a value stops fitting, keeping earlier values", async () => {

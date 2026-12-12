@@ -667,8 +667,20 @@ async function unusedColumnNamed(tx: Db, args: ColumnArgs) {
         isNull(schema.documents.trashedAt),
       ),
     );
+  const naturalKey = firstRow(
+    await tx
+      .select({ id: schema.contentDatabases.naturalKeyPropertyId })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, args.database.id)),
+  )?.id;
   const taken = new Set([...owned, ...filled].map((row) => row.id));
-  return firstRow(fitting.filter((column) => !taken.has(column.id)));
+  const free = fitting.filter(
+    (column) => !taken.has(column.id) && column.id !== naturalKey,
+  );
+  return (
+    firstRow(free.filter((column) => column.type === args.type)) ??
+    firstRow(free)
+  );
 }
 
 async function insertColumnField(
@@ -701,18 +713,17 @@ async function insertColumnField(
   return fieldId;
 }
 
-async function insertColumn(tx: Db, args: ColumnArgs): Promise<GitHubColumn> {
+async function linkColumn(tx: Db, args: ColumnArgs) {
   const unused = await unusedColumnNamed(tx, args);
   if (unused) {
     const type = unused.type === args.type ? args.type : "text";
-    return {
-      fieldId: await insertColumnField(tx, args, unused.id, type),
-      propertyId: unused.id,
-      key: args.key,
-      type,
-      options: parsePropertyOptions(unused.optionsJson),
-    };
+    await insertColumnField(tx, args, unused.id, type);
+  } else {
+    await insertColumn(tx, args);
   }
+}
+
+async function insertColumn(tx: Db, args: ColumnArgs): Promise<GitHubColumn> {
   const [maxPosition] = await tx
     .select({ max: sql<unknown>`COALESCE(MAX(position), -1)` })
     .from(schema.documentPropertyDefinitions)
@@ -3975,7 +3986,7 @@ export async function createGitHubSourceLink(args: {
       updatedAt: now,
     });
     for (const field of preview.fields) {
-      await insertColumn(tx, {
+      await linkColumn(tx, {
         database,
         sourceId,
         key: field.key,
