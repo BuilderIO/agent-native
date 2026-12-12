@@ -11,6 +11,16 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { useEffect, useRef, useState } from "react";
 
 import { LiveWaveform } from "../components/live-waveform";
+import {
+  VOCAB_SAVE_RESULT_MS,
+  VOCAB_SAVE_TIMEOUT_MS,
+  VOCAB_SUGGESTION_ANSWER_EVENT,
+  VOCAB_SUGGESTION_ANSWER_GRACE_MS,
+  VOCAB_SUGGESTION_EVENT,
+  VOCAB_SUGGESTION_READY_EVENT,
+  VOCAB_SUGGESTION_SAVED_EVENT,
+  type VocabularySuggestion,
+} from "../lib/personal-vocabulary";
 
 type FlowState =
   | "idle"
@@ -80,6 +90,14 @@ export function FlowBar() {
   const [recoveryCopyFailed, setRecoveryCopyFailed] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const latestRunIdRef = useRef(0);
+  const [suggestion, setSuggestion] = useState<VocabularySuggestion | null>(
+    null,
+  );
+  const [saveStatus, setSaveStatus] = useState<
+    "saving" | "saved" | "failed" | null
+  >(null);
+  const activeSaveIdRef = useRef<number | null>(null);
+  const latestSuggestionIdRef = useRef(0);
   const transcript = payload.transcript?.trim() ?? "";
   const recoveryVisible =
     payload.state === "error" && payload.recoverable === true && !!transcript;
@@ -114,6 +132,9 @@ export function FlowBar() {
       setRecoveryCopyFailed(false);
       if (next.state === "recording") {
         setStartedAtMs(next.startedAtMs ?? Date.now());
+        setSuggestion(null);
+        setSaveStatus(null);
+        activeSaveIdRef.current = null;
       }
       if (
         next.state === "error" ||
@@ -136,6 +157,119 @@ export function FlowBar() {
       unlisten?.();
     };
   }, []);
+
+  useEffect(() => {
+    let unlisten: (() => void) | undefined;
+    let disposed = false;
+    let unlistenSaved: (() => void) | undefined;
+    void Promise.allSettled([
+      listen<VocabularySuggestion | undefined>(
+        VOCAB_SUGGESTION_EVENT,
+        (event) => {
+          const next = event.payload;
+          if (!next || !Number.isSafeInteger(next.id)) return;
+          if (next.id <= latestSuggestionIdRef.current) return;
+          if (next.expiresAt <= Date.now()) return;
+          latestSuggestionIdRef.current = next.id;
+          activeSaveIdRef.current = null;
+          setSaveStatus(null);
+          setSuggestion(next);
+        },
+      ),
+      listen<{ id: number; saved: boolean } | undefined>(
+        VOCAB_SUGGESTION_SAVED_EVENT,
+        (event) => {
+          const result = event.payload;
+          if (!result || result.id !== activeSaveIdRef.current) return;
+          activeSaveIdRef.current = null;
+          setSaveStatus(result.saved ? "saved" : "failed");
+        },
+      ),
+    ]).then(([suggestionResult, savedResult]) => {
+      const stops = [suggestionResult, savedResult].flatMap((result) =>
+        result.status === "fulfilled" ? [result.value] : [],
+      );
+      if (disposed || stops.length < 2) {
+        for (const stop of stops) stop();
+        return;
+      }
+      [unlisten, unlistenSaved] = stops;
+      void emit(VOCAB_SUGGESTION_READY_EVENT).catch(() => {});
+    });
+    return () => {
+      disposed = true;
+      unlisten?.();
+      unlistenSaved?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (saveStatus !== "saving") return;
+    const timer = window.setTimeout(
+      () => setSaveStatus("failed"),
+      VOCAB_SAVE_TIMEOUT_MS + VOCAB_SUGGESTION_ANSWER_GRACE_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [saveStatus]);
+
+  useEffect(() => {
+    if (saveStatus !== "saved" && saveStatus !== "failed") return;
+    const timer = window.setTimeout(
+      () => setSaveStatus(null),
+      VOCAB_SAVE_RESULT_MS[saveStatus],
+    );
+    return () => window.clearTimeout(timer);
+  }, [saveStatus]);
+
+  useEffect(() => {
+    if (!suggestion) return;
+    const timer = window.setTimeout(
+      () => {
+        setSuggestion((current) =>
+          current?.id === suggestion.id ? null : current,
+        );
+      },
+      Math.max(0, suggestion.expiresAt - Date.now()),
+    );
+    return () => window.clearTimeout(timer);
+  }, [suggestion]);
+
+  const suggestionVisible =
+    (suggestion !== null || saveStatus !== null) &&
+    payload.state !== "recording" &&
+    payload.state !== "processing";
+
+  const hadSuggestionRef = useRef(false);
+  useEffect(() => {
+    if (suggestion !== null || saveStatus !== null) {
+      hadSuggestionRef.current = true;
+      return;
+    }
+    if (!hadSuggestionRef.current) return;
+    hadSuggestionRef.current = false;
+    if (payload.state === "idle") {
+      void invoke("hide_flow_bar").catch(() => {});
+    }
+  }, [suggestion, saveStatus, payload.state]);
+
+  const answerSuggestion = (accept: boolean) => {
+    if (!suggestion) return;
+    if (suggestion.expiresAt <= Date.now()) {
+      setSuggestion(null);
+      return;
+    }
+    void emit(VOCAB_SUGGESTION_ANSWER_EVENT, {
+      id: suggestion.id,
+      accept,
+    }).catch(() => {
+      if (accept) setSaveStatus("failed");
+    });
+    if (accept) {
+      activeSaveIdRef.current = suggestion.id;
+      setSaveStatus("saving");
+    }
+    setSuggestion(null);
+  };
 
   useEffect(() => {
     void invoke("set_flow_bar_expanded", { expanded: recoveryVisible }).catch(
@@ -260,10 +394,70 @@ export function FlowBar() {
       aria-live="polite"
     >
       <div
-        className={`flow-bar flow-bar-${payload.state}${payload.state === "recording" ? " flow-bar-listening" : ""}${recoveryVisible ? " flow-bar-recovery" : ""}`}
+        className={`flow-bar flow-bar-${suggestionVisible ? "complete" : payload.state}${payload.state === "recording" ? " flow-bar-listening" : ""}${recoveryVisible ? " flow-bar-recovery" : ""}`}
         aria-label={stateLabel || undefined}
       >
-        {(payload.state === "recording" || payload.state === "idle") && (
+        {suggestionVisible && !suggestion && saveStatus ? (
+          <div
+            className="flow-bar-complete-content flow-bar-suggestion"
+            role={saveStatus === "failed" ? "alert" : undefined}
+          >
+            {saveStatus === "failed" ? (
+              <IconAlertTriangle size={14} stroke={2} aria-hidden="true" />
+            ) : (
+              <IconCheck size={14} stroke={2.25} aria-hidden="true" />
+            )}
+            <div className="flow-bar-result-copy">
+              <strong className="flow-bar-result-wrap">
+                {saveStatus === "saving"
+                  ? t("dictateRoute.flowLearnWordSaving")
+                  : saveStatus === "saved"
+                    ? t("dictateRoute.flowLearnWordSaved")
+                    : t("dictateRoute.flowLearnWordFailed")}
+              </strong>
+            </div>
+          </div>
+        ) : null}
+
+        {suggestionVisible && suggestion ? (
+          <div className="flow-bar-complete-content flow-bar-suggestion">
+            <div className="flow-bar-result-copy">
+              <strong>{t("dictateRoute.flowLearnWordQuestion")}</strong>
+              <span className="flow-bar-suggestion-pair">
+                <span className="flow-bar-suggestion-term">
+                  {suggestion.term}
+                </span>
+                <span className="flow-bar-suggestion-arrow">{" → "}</span>
+                <span className="flow-bar-suggestion-replacement">
+                  {suggestion.replacement}
+                </span>
+              </span>
+            </div>
+            <div className="flow-bar-suggestion-actions">
+              <button
+                type="button"
+                className="flow-bar-action flow-bar-icon-action"
+                aria-label={t("dictateRoute.flowLearnWordIgnore")}
+                title={t("dictateRoute.flowLearnWordIgnore")}
+                onClick={() => answerSuggestion(false)}
+              >
+                <IconX size={14} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="flow-bar-action flow-bar-icon-action flow-bar-copy-action"
+                aria-label={t("dictateRoute.flowLearnWordAdd")}
+                title={t("dictateRoute.flowLearnWordAdd")}
+                onClick={() => answerSuggestion(true)}
+              >
+                <IconCheck size={14} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        {(payload.state === "recording" ||
+          (payload.state === "idle" && !suggestionVisible)) && (
           <div className="flow-bar-recording">
             <LiveWaveform
               className="flow-bar-meter"
@@ -281,7 +475,8 @@ export function FlowBar() {
           </div>
         ) : null}
 
-        {payload.state === "complete" || payload.state === "copied" ? (
+        {!suggestionVisible &&
+        (payload.state === "complete" || payload.state === "copied") ? (
           <div className="flow-bar-complete-content">
             <IconCheck size={14} stroke={2.25} aria-hidden="true" />
             <div className="flow-bar-result-copy">
@@ -401,7 +596,7 @@ export function FlowBar() {
           </div>
         ) : null}
 
-        {payload.state === "cancelled" ? (
+        {!suggestionVisible && payload.state === "cancelled" ? (
           <div className="flow-bar-complete">
             <span>{t("dictateRoute.flowCancelled")}</span>
             <button

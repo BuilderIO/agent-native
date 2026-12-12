@@ -48,6 +48,7 @@ const PREPARING_LABEL: &str = "preparing";
 const FINALIZING_LABEL: &str = "finalizing";
 const FLOW_BAR_LABEL: &str = "flow-bar";
 static VOICE_FLOW_IDLE: AtomicBool = AtomicBool::new(true);
+static VOICE_FLOW_PROMPTED: AtomicBool = AtomicBool::new(false);
 const REGION_GUIDES_LABEL: &str = "region-guides";
 const REGION_GUIDE_EDITOR_LABEL: &str = "region-guide-editor";
 const REGION_RECORD_BORDER_LABEL: &str = "region-record-border";
@@ -2449,6 +2450,7 @@ pub async fn show_flow_bar(app: AppHandle) -> Result<(), String> {
     set_capture_excluded(&win);
     configure_overlay_behavior(&win);
     crate::util::show_without_activation(&win);
+    VOICE_FLOW_PROMPTED.store(false, Ordering::SeqCst);
     let app_for_timeout = app.clone();
     thread::spawn(move || {
         thread::sleep(Duration::from_secs(15));
@@ -2458,7 +2460,10 @@ pub async fn show_flow_bar(app: AppHandle) -> Result<(), String> {
             .unwrap_or(false);
         // Toggle-mode dictation runs with the key released, so key state alone
         // can't tell a live session from a stale overlay.
-        if !key_held && VOICE_FLOW_IDLE.load(Ordering::SeqCst) {
+        if !key_held
+            && VOICE_FLOW_IDLE.load(Ordering::SeqCst)
+            && !VOICE_FLOW_PROMPTED.load(Ordering::SeqCst)
+        {
             if let Some(w) = app_for_timeout.get_webview_window(FLOW_BAR_LABEL) {
                 eprintln!("[clips-tray] hiding stale voice overlay after timeout");
                 let _ = w.hide();
@@ -2501,6 +2506,9 @@ pub fn install_voice_flow_state_listener(app: &tauri::App) {
             })
             .unwrap_or(true);
         VOICE_FLOW_IDLE.store(idle, Ordering::SeqCst);
+    });
+    app.listen("voice:vocab-suggestion", |_| {
+        VOICE_FLOW_PROMPTED.store(true, Ordering::SeqCst);
     });
 }
 

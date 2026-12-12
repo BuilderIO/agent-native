@@ -8,7 +8,10 @@ import { isMediaConstraintFailure } from "./media-capture-constraints";
 import {
   configureVocabularyClient,
   currentVocabulary,
+  dismissVocabularySuggestion,
+  hasPendingVocabularySuggestion,
   loadVocabulary,
+  onVocabularySuggestionSettled,
   recordPasteForLearn,
 } from "./personal-vocabulary";
 import { isMacPlatform } from "./platform";
@@ -341,6 +344,7 @@ function setFlowState(
     ...details,
   };
   latestFlowStatePayload = payload;
+  if (state === "recording") dismissVocabularySuggestion();
   emit("voice:state-change", payload).catch(() => {});
 }
 
@@ -647,6 +651,13 @@ export function installDesktopVoiceDictation(
       })
       .catch(() => {});
   };
+  unlistens.push(
+    onVocabularySuggestionSettled(() => {
+      if (disposed || lifecycle.isBusy()) return;
+      if (latestFlowStatePayload.state !== "idle") return;
+      invoke("hide_flow_bar").catch(() => {});
+    }),
+  );
 
   // A hold shows nothing (flow bar, states, start sound) until it outlasts a
   // stray tap, so a tap leaves no trace. Capture starts at once regardless.
@@ -731,6 +742,7 @@ export function installDesktopVoiceDictation(
     window.setTimeout(() => {
       if (disposed || !lifecycle.isLatest(runId) || lifecycle.isBusy()) return;
       setFlowState("idle", undefined, { runId });
+      if (hasPendingVocabularySuggestion()) return;
       invoke("hide_flow_bar").catch(() => {});
     }, delayMs);
   };
@@ -889,6 +901,7 @@ export function installDesktopVoiceDictation(
     dropQuietRun(runId);
     if (!lifecycle.finish(runId, "cancelled")) return;
     setFlowState("idle", undefined, { runId });
+    if (hasPendingVocabularySuggestion()) return;
     invoke("hide_flow_bar").catch(() => {});
   };
 
