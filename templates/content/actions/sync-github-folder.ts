@@ -42,7 +42,7 @@ const syncGitHubFolderSchema = z
 
 export default defineAction({
   description:
-    "Sync a collection linked to a GitHub folder now: check the branch for new commits and bring rows up to date. An edited file replaces its page's body, and a deleted file moves its page to Trash. Returns what changed, the commit the rows match, and any problem reading GitHub. followUpFailed names any step after the sync that failed; the sync itself still stands.",
+    "Sync a collection linked to a GitHub folder now: check the branch for new commits and bring rows up to date. An edited file replaces its page's body, or in a collection linked for review merges with what people edited; a page whose edits overlap the push keeps them and is held back. A deleted file moves its page to Trash. Returns what changed, the commit the rows match, and any problem reading GitHub. followUpFailed names any step after the sync that failed; the sync itself still stands.",
   mcpTool: true,
   mcpAnnotations: {
     readOnlyHint: false,
