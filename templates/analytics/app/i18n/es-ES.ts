@@ -2367,6 +2367,8 @@ export default {
     dbtDisconnectDescription:
       "Analytics deja de usar esta cuenta de dbt y se elimina el token de dbt de la organización, salvo que la conexión de dbt de otra app lo siga usando. Para usar otra cuenta de dbt, vuelve a configurarla después.",
     dbtDisconnectFailed: "No se pudo desconectar dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud está desconectado, pero no se pudo eliminar su token guardado. Vuelve a desconectar para eliminarlo.",
   },
   dataNotes: {
     since: "Desde el {{date}}",

@@ -5,7 +5,10 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server";
-import { resolveWorkspaceConnectionsForApp } from "@agent-native/core/workspace-connections";
+import {
+  listWorkspaceConnections,
+  resolveWorkspaceConnectionsForApp,
+} from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
 import { resolveOrgRole } from "../server/lib/db-admin-connections.js";
@@ -58,6 +61,8 @@ export default defineAction({
     semanticLayerBaseUrl: z.string().nullable(),
     mcpUrl: z.string().nullable(),
     tokenConfigured: z.boolean(),
+    // The org token outlived every dbt row, e.g. after a failed cleanup.
+    tokenOrphaned: z.boolean(),
     canManage: z.boolean(),
     connections: z.array(
       z.object({
@@ -120,6 +125,16 @@ export default defineAction({
     // With several connections the caller must pick one by id, so the
     // top-level fields stay null rather than describing an arbitrary row.
     const selected = listed.length === 1 ? listed[0] : null;
+    // A row this user cannot see still owns the token, so check the whole org.
+    const tokenOrphaned =
+      tokenConfigured &&
+      listed.length === 0 &&
+      (
+        await listWorkspaceConnections({
+          provider: DBT_PROVIDER_ID,
+          includeDisabled: true,
+        })
+      ).length === 0;
     const semanticLayerBaseUrl = selected
       ? configString(selected.connection, DBT_BASE_URL_CONFIG_KEY)
       : null;
@@ -134,6 +149,7 @@ export default defineAction({
       semanticLayerBaseUrl,
       mcpUrl: dbtCloudHosts(semanticLayerBaseUrl)?.mcpUrl ?? null,
       tokenConfigured,
+      tokenOrphaned,
       canManage: role === "owner" || role === "admin",
       connections: listed.map(({ connection, readiness }) => ({
         id: connection.id,

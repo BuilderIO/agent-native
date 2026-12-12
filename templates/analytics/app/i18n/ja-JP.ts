@@ -2348,6 +2348,8 @@ export default {
     dbtDisconnectDescription:
       "Analytics はこの dbt アカウントの使用を停止し、他のアプリの dbt 接続がまだ使用していない限り、組織の dbt トークンは削除されます。別の dbt アカウントを使うには、その後もう一度設定してください。",
     dbtDisconnectFailed: "dbt Cloud の接続を解除できませんでした。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud の接続は解除されましたが、保存済みのトークンを削除できませんでした。もう一度接続を解除して削除してください。",
   },
   dataNotes: {
     since: "{{date}} から",

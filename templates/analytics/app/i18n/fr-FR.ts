@@ -2389,6 +2389,8 @@ export default {
     dbtDisconnectDescription:
       "Analytics cesse d’utiliser ce compte dbt, et le jeton dbt de l’organisation est supprimé, sauf si la connexion dbt d’une autre app l’utilise encore. Pour utiliser un autre compte dbt, configurez-le à nouveau ensuite.",
     dbtDisconnectFailed: "Impossible de déconnecter dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud est déconnecté, mais son jeton enregistré n'a pas pu être supprimé. Déconnectez à nouveau pour le supprimer.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",

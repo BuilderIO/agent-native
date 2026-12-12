@@ -61,6 +61,7 @@ interface DbtConnection {
   // dbt's MCP endpoint for the account; null when the URL names no dbt host.
   mcpUrl: string | null;
   tokenConfigured: boolean;
+  tokenOrphaned: boolean;
   canManage: boolean;
   // Several granted rows make the top-level fields null, so the page must say so.
   connections: Array<{ id: string; readiness: string }>;
@@ -230,11 +231,13 @@ function DbtConnectionGroup() {
   // The server keeps a connection on its dbt account; switching accounts is a
   // disconnect and a fresh setup, so the URL is not editable once saved.
   const accountLocked = connection.connections.length === 1;
+  // A token left behind by an earlier account must not set up the next one.
+  const tokenReusable = connection.tokenConfigured && !connection.tokenOrphaned;
   const canSave =
     !busy &&
     shown.environmentId.trim() !== "" &&
     shown.semanticLayerBaseUrl.trim() !== "" &&
-    (connection.tokenConfigured || token.trim() !== "");
+    (tokenReusable || token.trim() !== "");
 
   function refreshDbtQueries() {
     for (const name of [
@@ -249,10 +252,13 @@ function DbtConnectionGroup() {
   async function disconnectConnection() {
     setSaveError("");
     try {
-      await disconnect.mutateAsync({});
+      const result = await disconnect.mutateAsync({});
       setDraft(null);
       setToken("");
       refreshDbtQueries();
+      if (result.tokenCleanupError) {
+        setSaveError(t("indexPanel.dbtTokenCleanupFailed"));
+      }
     } catch (error) {
       setSaveError(
         actionErrorMessage(error) ?? t("indexPanel.dbtDisconnectFailed"),
@@ -361,7 +367,7 @@ function DbtConnectionGroup() {
               value={token}
               disabled={busy}
               placeholder={
-                connection.tokenConfigured
+                tokenReusable
                   ? t("indexPanel.dbtTokenStored")
                   : t("indexPanel.dbtTokenPlaceholder")
               }
@@ -377,7 +383,7 @@ function DbtConnectionGroup() {
             {saveError}
           </p>
         ) : null}
-        {accountLocked ? (
+        {accountLocked || connection.tokenOrphaned ? (
           <Button
             size="sm"
             variant="outline"

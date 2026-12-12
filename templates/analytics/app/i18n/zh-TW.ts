@@ -2199,6 +2199,8 @@ export default {
     dbtDisconnectDescription:
       "Analytics 將停止使用此 dbt 帳戶，並會移除組織的 dbt 權杖，除非其他應用程式的 dbt 連線仍在使用。如需使用其他 dbt 帳戶，請之後重新設定。",
     dbtDisconnectFailed: "無法中斷 dbt Cloud 的連線。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 已中斷連線，但無法移除其已儲存的權杖。請再次中斷連線以移除。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

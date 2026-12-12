@@ -2295,6 +2295,8 @@ export default {
     dbtDisconnectDescription:
       "Analytics가 이 dbt 계정 사용을 중단하며, 다른 앱의 dbt 연결이 아직 사용 중이 아니라면 조직의 dbt 토큰이 삭제됩니다. 다른 dbt 계정을 사용하려면 그 후에 다시 설정하세요.",
     dbtDisconnectFailed: "dbt Cloud 연결을 해제할 수 없습니다.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 연결이 해제되었지만 저장된 토큰을 삭제할 수 없습니다. 다시 연결 해제하여 삭제하세요.",
   },
   dataNotes: {
     since: "{{date}}부터",

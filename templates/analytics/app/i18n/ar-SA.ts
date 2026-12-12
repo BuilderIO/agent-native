@@ -2288,6 +2288,8 @@ export default {
     dbtDisconnectDescription:
       "يتوقف Analytics عن استخدام حساب dbt هذا، ويُزال رمز dbt الخاص بالمؤسسة ما لم يكن اتصال dbt لتطبيق آخر لا يزال يستخدمه. لاستخدام حساب dbt مختلف، أعد إعداده بعد ذلك.",
     dbtDisconnectFailed: "تعذّر قطع الاتصال بـ dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "تم قطع الاتصال بـ dbt Cloud، لكن تعذّرت إزالة الرمز المحفوظ. اقطع الاتصال مرة أخرى لإزالته.",
   },
   dataNotes: {
     since: "منذ {{date}}",

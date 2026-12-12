@@ -2202,6 +2202,8 @@ export default {
     dbtDisconnectDescription:
       "Analytics 将停止使用此 dbt 账户，并会移除组织的 dbt 令牌，除非其他应用的 dbt 连接仍在使用它。如需使用其他 dbt 账户，请之后重新设置。",
     dbtDisconnectFailed: "无法断开 dbt Cloud 的连接。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 已断开连接，但无法删除其已保存的令牌。请再次断开连接以删除它。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

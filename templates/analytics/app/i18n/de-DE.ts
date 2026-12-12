@@ -2387,6 +2387,8 @@ export default {
     dbtDisconnectDescription:
       "Analytics verwendet dieses dbt-Konto nicht mehr, und das dbt-Token der Organisation wird entfernt, sofern es keine dbt-Verbindung einer anderen App noch verwendet. Um ein anderes dbt-Konto zu verwenden, richte es danach neu ein.",
     dbtDisconnectFailed: "dbt Cloud konnte nicht getrennt werden.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud ist getrennt, aber das gespeicherte Token konnte nicht entfernt werden. Trennen Sie erneut, um es zu entfernen.",
   },
   dataNotes: {
     since: "Seit {{date}}",
