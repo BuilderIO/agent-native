@@ -99,6 +99,24 @@ await test("normalizes app-prefixed expectations before waiting for a URL", asyn
   );
 });
 
+await test("matches app-root expectations only at the app root", async () => {
+  let predicate: ((url: URL) => boolean) | undefined;
+  const page = {
+    waitForURL: (matcher: string | RegExp | ((url: URL) => boolean)) => {
+      predicate = matcher as (url: URL) => boolean;
+      return Promise.resolve();
+    },
+  } as unknown as Parameters<typeof waitForQaUrl>[0];
+  const root = new URL("https://labs.agent-native.com/mail-2");
+  const home = new URL("https://labs.agent-native.com/mail-2/home");
+
+  for (const expectation of ["/mail-2", "^/mail-2$"]) {
+    await waitForQaUrl(page, "mail-2", expectation);
+    assert.equal(predicate?.(root), true);
+    assert.equal(predicate?.(home), false);
+  }
+});
+
 await test("preserves unanchored route expectations", () => {
   assert.equal(
     matchesQaUrlExpectation(
