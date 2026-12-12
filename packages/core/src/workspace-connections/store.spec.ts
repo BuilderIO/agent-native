@@ -1073,6 +1073,61 @@ describe("workspace connection store", () => {
     unregister();
   });
 
+  it("refuses an exclusive delete once another app has access", async () => {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const {
+      deleteWorkspaceConnection,
+      listWorkspaceConnections,
+      revokeWorkspaceConnectionGrant,
+      upsertWorkspaceConnection,
+      upsertWorkspaceConnectionGrant,
+    } = await import("./store.js");
+    const context = { userEmail: "alice@example.com", orgId: "org-a" };
+
+    await runWithRequestContext(context, async () => {
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics"],
+      });
+      await upsertWorkspaceConnectionGrant({
+        connectionId: "conn-dbt",
+        appId: "analytics",
+      });
+      await upsertWorkspaceConnectionGrant({
+        connectionId: "conn-dbt",
+        appId: "dispatch",
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(false);
+
+      await revokeWorkspaceConnectionGrant("conn-dbt", "dispatch");
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics", "dispatch"],
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(false);
+
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics"],
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(true);
+      expect(await listWorkspaceConnections()).toEqual([]);
+    });
+  });
+
   it("uses active org scope when present", async () => {
     const { runWithRequestContext } =
       await import("../server/request-context.js");

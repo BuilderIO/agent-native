@@ -1,15 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  deleteAppSecret: vi.fn(async () => true),
+  deleteAppSecretIfVersion: vi.fn(async () => true),
   hasAppSecret: vi.fn(async () => false),
+  readAppSecretVersion: vi.fn(async (): Promise<string | null> => "v1"),
   listWorkspaceConnections: vi.fn(),
   listeners: [] as Array<(event: unknown) => Promise<void>>,
 }));
 
 vi.mock("@agent-native/core/secrets", () => ({
-  deleteAppSecret: mocks.deleteAppSecret,
+  deleteAppSecretIfVersion: mocks.deleteAppSecretIfVersion,
   hasAppSecret: mocks.hasAppSecret,
+  readAppSecretVersion: mocks.readAppSecretVersion,
 }));
 vi.mock("@agent-native/core/workspace-connections", () => ({
   listWorkspaceConnections: mocks.listWorkspaceConnections,
@@ -44,7 +46,22 @@ describe("dbt token cleanup on connection delete", () => {
 
   it("deletes the org token when any path removes the last dbt row", async () => {
     await mocks.listeners[0]?.(deleted("dbt"));
-    expect(mocks.deleteAppSecret).toHaveBeenCalledWith(tokenRef);
+    expect(mocks.deleteAppSecretIfVersion).toHaveBeenCalledWith(tokenRef, "v1");
+  });
+
+  it("deletes only the token version it read before checking for dbt rows", async () => {
+    const { clearUnusedDbtToken } = await import("./dbt-token-cleanup");
+    // A setup saved a new token after the read, so the versioned delete keeps it.
+    mocks.deleteAppSecretIfVersion.mockResolvedValueOnce(false);
+    mocks.hasAppSecret.mockResolvedValueOnce(true);
+    await expect(clearUnusedDbtToken("org_test")).resolves.toBe(false);
+    expect(mocks.readAppSecretVersion.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.listWorkspaceConnections.mock.invocationCallOrder[0] ?? 0,
+    );
+
+    mocks.readAppSecretVersion.mockResolvedValueOnce(null);
+    await expect(clearUnusedDbtToken("org_test")).resolves.toBe(true);
+    expect(mocks.deleteAppSecretIfVersion).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the token while another dbt row uses it, or for other providers", async () => {
@@ -54,12 +71,14 @@ describe("dbt token cleanup on connection delete", () => {
     await mocks.listeners[0]?.(deleted("hubspot"));
     await mocks.listeners[0]?.(deleted(null));
 
-    expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
+    expect(mocks.deleteAppSecretIfVersion).not.toHaveBeenCalled();
   });
 
   it("logs a cleanup failure instead of rejecting the committed delete", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    mocks.deleteAppSecret.mockRejectedValueOnce(new Error("vault down"));
+    mocks.deleteAppSecretIfVersion.mockRejectedValueOnce(
+      new Error("vault down"),
+    );
 
     await expect(mocks.listeners[0]?.(deleted("dbt"))).resolves.toBeUndefined();
     expect(error).toHaveBeenCalledWith(

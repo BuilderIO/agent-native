@@ -24,7 +24,6 @@ import {
   validateEnvironmentId,
   validateSemanticLayerBaseUrl,
 } from "../server/lib/dbt-connection.js";
-import { clearUnusedDbtToken } from "../server/lib/dbt-token-cleanup.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
 
 // The account a Semantic Layer URL belongs to; one org token serves one account.
@@ -90,7 +89,7 @@ export default defineAction({
       .boolean()
       .optional()
       .describe(
-        "Run every check except the saved-token check and save nothing; with no dbt connection left, it also deletes the unused org token so a new one can be entered. Returns { checked: true }.",
+        "Run every check except the saved-token check and change nothing. Returns { checked: true }.",
       ),
   }),
   outputSchema: z.union([
@@ -179,15 +178,7 @@ export default defineAction({
     }
     // The UI writes the org token before saving, so it checks first: a save
     // refused here after that write would leave a replaced token behind.
-    if (input.checkOnly) {
-      if (orgRows.length === 0 && !(await clearUnusedDbtToken(admin.orgId))) {
-        fail("The previous dbt token could not be removed. Try again.", {
-          errorCode: "dbt_token_cleanup_failed",
-          statusCode: 500,
-        });
-      }
-      return { checked: true as const };
-    }
+    if (input.checkOnly) return { checked: true as const };
 
     const tokenConfigured = await hasAppSecret(tokenRef);
     if (!tokenConfigured) {

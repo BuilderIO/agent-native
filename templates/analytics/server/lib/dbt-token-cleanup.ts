@@ -1,4 +1,8 @@
-import { deleteAppSecret, hasAppSecret } from "@agent-native/core/secrets";
+import {
+  deleteAppSecretIfVersion,
+  hasAppSecret,
+  readAppSecretVersion,
+} from "@agent-native/core/secrets";
 import {
   listWorkspaceConnections,
   registerWorkspaceConnectionLifecycleListener,
@@ -15,17 +19,21 @@ import {
  * deleted would be reused by the next setup, even for another dbt account.
  */
 export async function clearUnusedDbtToken(orgId: string): Promise<boolean> {
-  const remaining = await listWorkspaceConnections({
-    provider: DBT_PROVIDER_ID,
-    includeDisabled: true,
-  });
-  if (remaining.length > 0) return false;
   const ref = {
     key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
     scope: "org" as const,
     scopeId: orgId,
   };
-  await deleteAppSecret(ref);
+  // Read before the row check: a token saved after it belongs to a setup in
+  // progress, and the versioned delete leaves that token alone.
+  const version = await readAppSecretVersion(ref);
+  if (version === null) return true;
+  const remaining = await listWorkspaceConnections({
+    provider: DBT_PROVIDER_ID,
+    includeDisabled: true,
+  });
+  if (remaining.length > 0) return false;
+  await deleteAppSecretIfVersion(ref, version);
   return !(await hasAppSecret(ref));
 }
 

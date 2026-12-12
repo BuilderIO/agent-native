@@ -5,7 +5,6 @@ const mocks = vi.hoisted(() => ({
   getRequestUserEmail: vi.fn(() => "owner@example.test"),
   hasAppSecret: vi.fn(async () => true),
   listAppSecretSummaries: vi.fn(),
-  clearUnusedDbtToken: vi.fn(async () => true),
   listWorkspaceConnectionsForApp: vi.fn(),
   listWorkspaceConnections: vi.fn(),
   listWorkspaceConnectionGrants: vi.fn(),
@@ -28,10 +27,6 @@ vi.mock("@agent-native/core/server", () => ({
 vi.mock("@agent-native/core/secrets", () => ({
   hasAppSecret: mocks.hasAppSecret,
   listAppSecretSummaries: mocks.listAppSecretSummaries,
-}));
-
-vi.mock("../server/lib/dbt-token-cleanup.js", () => ({
-  clearUnusedDbtToken: mocks.clearUnusedDbtToken,
 }));
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
@@ -83,7 +78,6 @@ describe("save-dbt-connection", () => {
       role: "owner",
     });
     mocks.hasAppSecret.mockResolvedValue(true);
-    mocks.clearUnusedDbtToken.mockResolvedValue(true);
     mocks.listAppSecretSummaries.mockResolvedValue([
       { key: "DBT_SEMANTIC_LAYER_TOKEN", updatedAt: Date.now() },
     ]);
@@ -272,16 +266,12 @@ describe("save-dbt-connection", () => {
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
   });
 
-  it("removes a token no dbt row uses before a new setup, and refuses to reuse an old one", async () => {
+  // oracle-change: checkOnly no longer deletes an unused token; it changes nothing, so a credential is never removed without the approval Disconnect asks for.
+  it("checks a new setup without touching the token, and refuses to reuse an old one", async () => {
     await expect(
       action.run({ ...validInput, checkOnly: true }, {} as never),
     ).resolves.toEqual({ checked: true });
-    expect(mocks.clearUnusedDbtToken).toHaveBeenCalledWith("org_test");
-
-    mocks.clearUnusedDbtToken.mockResolvedValueOnce(false);
-    await expect(
-      action.run({ ...validInput, checkOnly: true }, {} as never),
-    ).rejects.toMatchObject({ errorCode: "dbt_token_cleanup_failed" });
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
 
     mocks.listAppSecretSummaries.mockResolvedValueOnce([
       {
@@ -316,7 +306,6 @@ describe("save-dbt-connection", () => {
     await expect(action.run(validInput, {} as never)).resolves.toMatchObject({
       connectionId: "conn_new",
     });
-    expect(mocks.clearUnusedDbtToken).not.toHaveBeenCalled();
   });
 
   // oracle-change: a connection no longer moves to another dbt account after a token replacement; switching accounts means disconnecting first, so the parking and account-move tests are replaced by this lock.

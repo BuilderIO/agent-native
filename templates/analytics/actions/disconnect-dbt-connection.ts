@@ -83,12 +83,17 @@ export default defineAction({
         { errorCode: "dbt_connection_shared", statusCode: 409 },
       );
     }
-    const disconnected = await deleteWorkspaceConnection(connection.id);
+    const disconnected = await deleteWorkspaceConnection(connection.id, {
+      exclusiveToApp: ANALYTICS_APP_ID,
+    });
     if (!disconnected) {
-      fail("The dbt connection could not be deleted.", {
-        errorCode: "dbt_disconnect_failed",
-        statusCode: 409,
-      });
+      fail(
+        "The dbt connection could not be deleted. If another app was just given access to it, remove that access first.",
+        {
+          errorCode: "dbt_disconnect_failed",
+          statusCode: 409,
+        },
+      );
     }
     // Another app's dbt row still resolves the org token, so it stays then.
     // The row is already gone: a cleanup failure must not read as a failed
