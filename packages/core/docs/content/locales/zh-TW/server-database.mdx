@@ -350,6 +350,14 @@ await db
   .where(eq(schema.tasks.id, taskId));
 ```
 
+## 取消資料庫操作 {#cancellation}
+
+action 取消時，`getDb()` 與 `getDbExec()` 會在驅動程式接受前阻止新的一般陳述式啟動。驅動程式已接受的陳述式不會被此保護中斷，仍可能完成。
+
+在交易佇列中等待的 Drizzle 陳述式會在取得佇列後再次檢查，因此若 action 在等待期間取消，陳述式就不會啟動。交易會在下一個受保護陳述式或提交前失敗。callback 失敗時，驅動程式可能會復原交易，但取消不保證撤銷已提交的工作。復原與逾時設定還原等必要清理仍會執行。
+
+這些保證適用於在 action 中呼叫的框架資料庫 helper。直接存取驅動程式，以及在 action 情境之外啟動的工作，不在保證範圍內。對於自訂的非資料庫副作用，請使用 `@agent-native/core/action` 的 `throwIfActionAborted(ctx)`；請參閱[執行情境](/docs/actions-run-context#cancellation)。
+
 ## 將資料範圍限定給使用者 {#scoping}
 
 所有針對面向使用者資料表的讀寫，都必須限定在經驗證的使用者範圍內。框架依資料是私有還是可共用，提供兩種模式。
