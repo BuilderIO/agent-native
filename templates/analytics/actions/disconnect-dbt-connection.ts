@@ -71,7 +71,8 @@ export default defineAction({
     if (!connection) {
       // A failed cleanup after an earlier delete leaves only the token behind.
       const tokenRemoved =
-        orgRows.length === 0 ? await clearUnusedDbtToken(admin.orgId) : false;
+        orgRows.length === 0 &&
+        (await clearUnusedDbtToken(admin.orgId)) === "removed";
       return { disconnected: false, tokenRemoved };
     }
     // Deleting the row also revokes every other app's access to it.

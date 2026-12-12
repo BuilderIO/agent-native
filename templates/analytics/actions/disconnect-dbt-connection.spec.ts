@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   deleteAppSecretIfVersion: vi.fn(async () => true),
   hasAppSecret: vi.fn(async () => false),
-  readAppSecretVersion: vi.fn(async () => "v1"),
+  readAppSecretVersion: vi.fn(async (): Promise<string | null> => "v1"),
   deleteWorkspaceConnection: vi.fn(async () => true),
   listWorkspaceConnectionGrants: vi.fn(),
   listWorkspaceConnections: vi.fn(),
@@ -184,6 +184,17 @@ describe("disconnect-dbt-connection", () => {
     mocks.listWorkspaceConnections.mockResolvedValue([
       { ...row, id: "conn_other_app", allowedApps: ["content"] },
     ]);
+    await expect(action.run({}, {} as never)).resolves.toEqual({
+      disconnected: false,
+      tokenRemoved: false,
+    });
+    expect(mocks.deleteAppSecretIfVersion).not.toHaveBeenCalled();
+  });
+
+  it("reports no token removed when there was none to remove", async () => {
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([]);
+    mocks.readAppSecretVersion.mockResolvedValueOnce(null);
+
     await expect(action.run({}, {} as never)).resolves.toEqual({
       disconnected: false,
       tokenRemoved: false,

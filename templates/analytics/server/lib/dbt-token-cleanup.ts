@@ -15,10 +15,12 @@ import {
 
 /**
  * Deletes the org's dbt token once no dbt row, disabled included, uses it.
- * Returns true when no token is left. A token kept after its last row is
- * deleted would be reused by the next setup, even for another dbt account.
+ * A token kept after its last row is deleted would be reused by the next
+ * setup, even for another dbt account.
  */
-export async function clearUnusedDbtToken(orgId: string): Promise<boolean> {
+export async function clearUnusedDbtToken(
+  orgId: string,
+): Promise<"absent" | "removed" | "kept"> {
   const ref = {
     key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
     scope: "org" as const,
@@ -27,14 +29,14 @@ export async function clearUnusedDbtToken(orgId: string): Promise<boolean> {
   // Read before the row check: a token saved after it belongs to a setup in
   // progress, and the versioned delete leaves that token alone.
   const version = await readAppSecretVersion(ref);
-  if (version === null) return true;
+  if (version === null) return "absent";
   const remaining = await listWorkspaceConnections({
     provider: DBT_PROVIDER_ID,
     includeDisabled: true,
   });
-  if (remaining.length > 0) return false;
+  if (remaining.length > 0) return "kept";
   await deleteAppSecretIfVersion(ref, version);
-  return !(await hasAppSecret(ref));
+  return (await hasAppSecret(ref)) ? "kept" : "removed";
 }
 
 // Covers deletes made in the Analytics server, the generic workspace-connection

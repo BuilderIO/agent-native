@@ -2377,6 +2377,8 @@ export default {
     dbtAdminOnly:
       "Nur Organisationsadministratoren können diese Verbindung ändern.",
     dbtReadFailed: "Die dbt-Verbindung konnte nicht geladen werden.",
+    dbtConnectionRestricted:
+      "Analytics hat eine dbt-Verbindung, die auf andere Personen beschränkt ist, daher können Sie sie hier weder sehen noch ändern. Ein Admin kann ihren Zugriff in den Verbindungseinstellungen des Workspace ändern.",
     dbtSeveralConnections:
       "Mehrere dbt-Verbindungen sind für Analytics freigegeben, daher kann dieses Panel keine davon bearbeiten. Entfernen Sie die zusätzlichen Verbindungen unter Einstellungen → Integrationen, um eine zu behalten.",
     dbtSave: "Verbindung speichern",

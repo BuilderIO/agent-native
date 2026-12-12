@@ -21,30 +21,18 @@ import {
   DBT_ENVIRONMENT_CONFIG_KEY,
   DBT_PROVIDER_ID,
   DBT_SEMANTIC_LAYER_TOKEN_KEY,
+  dbtAccountKey,
   validateEnvironmentId,
   validateSemanticLayerBaseUrl,
 } from "../server/lib/dbt-connection.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
-
-// The account a Semantic Layer URL belongs to; one org token serves one account.
-// An account host names the account before `semantic-layer`
-// (`ab123.semantic-layer.us1.dbt.com`). A shared host such as
-// `semantic-layer.cloud.getdbt.com` serves every account, so only its
-// environment tells the accounts apart.
-function accountKey(url: unknown, environmentId: unknown): string | null {
-  if (typeof url !== "string" || !URL.canParse(url.trim())) return null;
-  const host = new URL(url.trim()).host.toLowerCase();
-  return host.split(".").indexOf("semantic-layer") > 0
-    ? host
-    : `${host}#${String(environmentId ?? "").trim()}`;
-}
 
 // With no dbt row left, the saved token may be a previous account's, left by a
 // failed cleanup. A setup then needs a token saved during this setup.
 const FRESH_TOKEN_WINDOW_MS = 15 * 60_000;
 
 function rowAccountKey(row: { config: Record<string, unknown> }) {
-  return accountKey(
+  return dbtAccountKey(
     row.config[DBT_BASE_URL_CONFIG_KEY],
     row.config[DBT_ENVIRONMENT_CONFIG_KEY],
   );
@@ -152,7 +140,7 @@ export default defineAction({
       scope: "org" as const,
       scopeId: admin.orgId,
     };
-    const newAccount = accountKey(baseUrl.value, environment.value);
+    const newAccount = dbtAccountKey(baseUrl.value, environment.value);
 
     // The token is org-wide and belongs to one dbt account, so every dbt row
     // stays on that account. Moving a row would send the saved token to the

@@ -2379,6 +2379,8 @@ export default {
     dbtAdminOnly:
       "Seuls les administrateurs de l’organisation peuvent modifier cette connexion.",
     dbtReadFailed: "La connexion dbt n’a pas pu être chargée.",
+    dbtConnectionRestricted:
+      "Analytics dispose d'une connexion dbt limitée à d'autres personnes, vous ne pouvez donc ni la voir ni la modifier ici. Un administrateur peut modifier son accès dans les paramètres de connexion de l'espace de travail.",
     dbtSeveralConnections:
       "Plusieurs connexions dbt sont accordées à Analytics, donc ce panneau ne peut en modifier aucune. Supprimez les connexions en trop dans Paramètres → Intégrations pour n'en garder qu'une.",
     dbtSave: "Enregistrer la connexion",

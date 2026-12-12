@@ -2189,6 +2189,8 @@ export default {
     dbtDisabled: "已停用",
     dbtAdminOnly: "只有組織管理員可以變更此連線。",
     dbtReadFailed: "無法載入 dbt 連線。",
+    dbtConnectionRestricted:
+      "Analytics 有一個僅限其他人使用的 dbt 連線，因此您無法在此檢視或變更它。管理員可以在工作區的連線設定中變更其存取權限。",
     dbtSeveralConnections:
       "Analytics 已獲授權多個 dbt 連線，因此此面板無法編輯其中任何一個。請在設定 → 整合中移除多餘的連線，只保留一個。",
     dbtSave: "儲存連線",

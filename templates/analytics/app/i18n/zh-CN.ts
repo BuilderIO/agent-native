@@ -2192,6 +2192,8 @@ export default {
     dbtDisabled: "已停用",
     dbtAdminOnly: "只有组织管理员可以更改此连接。",
     dbtReadFailed: "无法加载 dbt 连接。",
+    dbtConnectionRestricted:
+      "Analytics 有一个仅限其他人使用的 dbt 连接，因此您无法在此查看或更改它。管理员可以在工作区的连接设置中更改其访问权限。",
     dbtSeveralConnections:
       "Analytics 已被授权多个 dbt 连接，因此此面板无法编辑其中任何一个。请在设置 → 集成中移除多余的连接，只保留一个。",
     dbtSave: "保存连接",

@@ -5,13 +5,11 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server";
-import {
-  listWorkspaceConnections,
-  resolveWorkspaceConnectionsForApp,
-} from "@agent-native/core/workspace-connections";
+import { resolveWorkspaceConnectionsForApp } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
 import { resolveOrgRole } from "../server/lib/db-admin-connections.js";
+import { listOrgDbtConnections } from "../server/lib/dbt-analytics-connections.js";
 import {
   DBT_BASE_URL_CONFIG_KEY,
   DBT_CONNECTION_READINESS,
@@ -63,6 +61,8 @@ export default defineAction({
     tokenConfigured: z.boolean(),
     // The org token outlived every dbt row, e.g. after a failed cleanup.
     tokenOrphaned: z.boolean(),
+    // A dbt row is granted to Analytics but limited to other users or groups.
+    restricted: z.boolean(),
     canManage: z.boolean(),
     connections: z.array(
       z.object({
@@ -126,15 +126,9 @@ export default defineAction({
     // top-level fields stay null rather than describing an arbitrary row.
     const selected = listed.length === 1 ? listed[0] : null;
     // A row this user cannot see still owns the token, so check the whole org.
-    const tokenOrphaned =
-      tokenConfigured &&
-      listed.length === 0 &&
-      (
-        await listWorkspaceConnections({
-          provider: DBT_PROVIDER_ID,
-          includeDisabled: true,
-        })
-      ).length === 0;
+    const org = listed.length === 0 ? await listOrgDbtConnections() : null;
+    const tokenOrphaned = tokenConfigured && org?.orgRows.length === 0;
+    const restricted = (org?.analyticsRows.length ?? 0) > 0;
     const semanticLayerBaseUrl = selected
       ? configString(selected.connection, DBT_BASE_URL_CONFIG_KEY)
       : null;
@@ -150,6 +144,7 @@ export default defineAction({
       mcpUrl: dbtCloudHosts(semanticLayerBaseUrl)?.mcpUrl ?? null,
       tokenConfigured,
       tokenOrphaned,
+      restricted,
       canManage: role === "owner" || role === "admin",
       connections: listed.map(({ connection, readiness }) => ({
         id: connection.id,

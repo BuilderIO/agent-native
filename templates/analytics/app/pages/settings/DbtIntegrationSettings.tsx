@@ -33,6 +33,7 @@ import { Spinner } from "@/components/ui/spinner";
 // Pure module (no server imports), so the client shares the server's checks.
 import {
   DBT_SEMANTIC_LAYER_TOKEN_KEY,
+  isSharedDbtHost,
   validateEnvironmentId,
   validateSemanticLayerBaseUrl,
 } from "../../../server/lib/dbt-connection";
@@ -62,6 +63,8 @@ interface DbtConnection {
   mcpUrl: string | null;
   tokenConfigured: boolean;
   tokenOrphaned: boolean;
+  // A dbt row granted to Analytics that this user cannot see.
+  restricted: boolean;
   canManage: boolean;
   // Several granted rows make the top-level fields null, so the page must say so.
   connections: Array<{ id: string; readiness: string }>;
@@ -169,14 +172,16 @@ function DbtConnectionGroup() {
   }
   // Blank fields here would read as "not connected" and invite a save that the
   // action refuses. With several rows, show the reason and no form.
-  if (connection.connections.length > 1) {
+  if (connection.connections.length > 1 || connection.restricted) {
     return (
       <SettingsGroup title={title}>
         <p
           role="alert"
           className="px-5 py-4 text-sm text-muted-foreground sm:px-6"
         >
-          {t("indexPanel.dbtSeveralConnections")}
+          {connection.restricted
+            ? t("indexPanel.dbtConnectionRestricted")
+            : t("indexPanel.dbtSeveralConnections")}
         </p>
       </SettingsGroup>
     );
@@ -322,16 +327,21 @@ function DbtConnectionGroup() {
           id="dbt-environment-id"
           label={t("indexPanel.dbtEnvironmentId")}
           control={
-            <Input
-              aria-label={t("indexPanel.dbtEnvironmentId")}
-              inputMode="numeric"
-              autoComplete="off"
-              value={shown.environmentId}
-              disabled={busy}
-              placeholder={t("indexPanel.dbtEnvironmentPlaceholder")}
-              onChange={(e) => update({ environmentId: e.target.value })}
-              className={FIELD_CLASS}
-            />
+            // On a shared host the environment names the dbt account.
+            accountLocked && isSharedDbtHost(saved.semanticLayerBaseUrl) ? (
+              <ReadOnlyValue>{saved.environmentId}</ReadOnlyValue>
+            ) : (
+              <Input
+                aria-label={t("indexPanel.dbtEnvironmentId")}
+                inputMode="numeric"
+                autoComplete="off"
+                value={shown.environmentId}
+                disabled={busy}
+                placeholder={t("indexPanel.dbtEnvironmentPlaceholder")}
+                onChange={(e) => update({ environmentId: e.target.value })}
+                className={FIELD_CLASS}
+              />
+            )
           }
         />
         <SettingsRow

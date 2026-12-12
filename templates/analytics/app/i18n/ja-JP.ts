@@ -2338,6 +2338,8 @@ export default {
     dbtDisabled: "無効",
     dbtAdminOnly: "この接続を変更できるのは組織の管理者のみです。",
     dbtReadFailed: "dbt 接続を読み込めませんでした。",
+    dbtConnectionRestricted:
+      "Analytics には他のユーザーに限定された dbt 接続があるため、ここでは表示も変更もできません。管理者がワークスペースの接続設定でアクセスを変更できます。",
     dbtSeveralConnections:
       "Analytics に複数の dbt 接続が許可されているため、このパネルでは編集できません。設定 → 連携 で余分な接続を削除し、1 つだけ残してください。",
     dbtSave: "接続を保存",

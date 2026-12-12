@@ -54,13 +54,13 @@ describe("dbt token cleanup on connection delete", () => {
     // A setup saved a new token after the read, so the versioned delete keeps it.
     mocks.deleteAppSecretIfVersion.mockResolvedValueOnce(false);
     mocks.hasAppSecret.mockResolvedValueOnce(true);
-    await expect(clearUnusedDbtToken("org_test")).resolves.toBe(false);
+    await expect(clearUnusedDbtToken("org_test")).resolves.toBe("kept");
     expect(mocks.readAppSecretVersion.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.listWorkspaceConnections.mock.invocationCallOrder[0] ?? 0,
     );
 
     mocks.readAppSecretVersion.mockResolvedValueOnce(null);
-    await expect(clearUnusedDbtToken("org_test")).resolves.toBe(true);
+    await expect(clearUnusedDbtToken("org_test")).resolves.toBe("absent");
     expect(mocks.deleteAppSecretIfVersion).toHaveBeenCalledTimes(1);
   });
 

@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   hasAppSecret: vi.fn(async () => true),
   listWorkspaceConnectionsForApp: vi.fn(),
   listWorkspaceConnections: vi.fn(),
+  listWorkspaceConnectionGrants: vi.fn(async () => []),
   resolveOrgRole: vi.fn(async () => "member" as string | null),
 }));
 
@@ -27,6 +28,7 @@ vi.mock("@agent-native/core/secrets", () => ({
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
   listWorkspaceConnections: mocks.listWorkspaceConnections,
+  listWorkspaceConnectionGrants: mocks.listWorkspaceConnectionGrants,
   listWorkspaceConnectionsForApp: mocks.listWorkspaceConnectionsForApp,
   resolveWorkspaceConnectionsForApp: mocks.listWorkspaceConnectionsForApp,
 }));
@@ -74,6 +76,7 @@ describe("get-dbt-connection", () => {
       mcpUrl: "https://cloud.getdbt.com/api/ai/v1/mcp/",
       tokenConfigured: true,
       tokenOrphaned: false,
+      restricted: false,
       canManage: false,
       connections: [
         {
@@ -157,6 +160,7 @@ describe("get-dbt-connection", () => {
       mcpUrl: null,
       tokenConfigured: true,
       tokenOrphaned: false,
+      restricted: false,
       canManage: false,
       connections: [
         {
@@ -188,6 +192,7 @@ describe("get-dbt-connection", () => {
       mcpUrl: null,
       tokenConfigured: true,
       tokenOrphaned: true,
+      restricted: false,
       canManage: false,
       connections: [],
     });
@@ -195,12 +200,25 @@ describe("get-dbt-connection", () => {
 
   it("does not call the token orphaned while a dbt row this user cannot see still exists", async () => {
     mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([]);
-    mocks.listWorkspaceConnections.mockResolvedValueOnce([connectedRow]);
+    mocks.listWorkspaceConnections.mockResolvedValueOnce([
+      { ...connectedRow, allowedApps: ["analytics"] },
+    ]);
 
     await expect(action.run({}, {} as never)).resolves.toMatchObject({
       readiness: "not_connected",
       tokenConfigured: true,
       tokenOrphaned: false,
+      restricted: true,
+    });
+
+    // Another app's row keeps the token, but Analytics has nothing hidden.
+    mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([]);
+    mocks.listWorkspaceConnections.mockResolvedValueOnce([
+      { ...connectedRow, allowedApps: ["content"] },
+    ]);
+    await expect(action.run({}, {} as never)).resolves.toMatchObject({
+      tokenOrphaned: false,
+      restricted: false,
     });
   });
 
