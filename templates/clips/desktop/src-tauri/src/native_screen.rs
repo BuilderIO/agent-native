@@ -41,6 +41,7 @@ use screencapturekit::stream::{
     output_type::SCStreamOutputType,
     sc_stream::SCStream,
 };
+use std::ops::Range;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 
 pub(crate) const QUICKTIME_RECORDING_MIME_TYPE: &str = "video/quicktime";
@@ -889,7 +890,7 @@ struct NativeFullscreenSession {
     width: Option<u32>,
     height: Option<u32>,
     segments: Vec<PathBuf>,
-    paused_total: Duration,
+    pause_intervals: Vec<Range<Instant>>,
     current_segment_started_at: Instant,
     lost_segment_duration: Duration,
     lost_segment_count: u32,
@@ -907,6 +908,26 @@ struct NativeFullscreenSession {
     #[cfg(target_os = "macos")]
     rich_recording: Option<RichRecording>,
     disk_monitor_stop: Option<Arc<AtomicBool>>,
+}
+
+impl NativeFullscreenSession {
+    fn complete_pause(&mut self, paused_at: Instant, resumed_at: Instant) {
+        self.pause_intervals.push(paused_at..resumed_at);
+        self.paused_at = None;
+    }
+
+    fn paused_duration_until(&self, ended_at: Instant) -> Duration {
+        // Stop may have captured its cutoff before the resume acquired or released the lock.
+        self.pause_intervals
+            .iter()
+            .map(|pause| {
+                pause
+                    .end
+                    .min(ended_at)
+                    .saturating_duration_since(pause.start)
+            })
+            .sum()
+    }
 }
 
 struct SegmentFinalize {
@@ -4467,6 +4488,7 @@ async fn stop_and_upload_take(
     has_camera: bool,
     expected_recording_id: Option<String>,
 ) -> Result<NativeFullscreenUploadResult, String> {
+    let stop_requested_at = Instant::now();
     let upload_mode = NativeUploadMode::from_option(upload_mode);
     emit_native_upload_progress(
         &app,
@@ -4482,9 +4504,14 @@ async fn stop_and_upload_take(
         stop_outcome,
         consolidate_outcome,
         multi_segment,
-    } = take_and_finalize_active_session(&state, expected_recording_id.as_deref(), |_session| {
-        let _ = app.emit("clips:native-recording-finalized", &recording_id);
-    })?;
+    } = take_and_finalize_active_session(
+        &state,
+        expected_recording_id.as_deref(),
+        stop_requested_at,
+        |_session| {
+            let _ = app.emit("clips:native-recording-finalized", &recording_id);
+        },
+    )?;
 
     #[cfg(target_os = "macos")]
     restore_camera_bubble_alignment(&app, &state, Some(session.restart.alignment_generation));
@@ -4955,7 +4982,12 @@ async fn stop_and_save_take(
         stop_outcome,
         consolidate_outcome,
         multi_segment,
-    } = take_and_finalize_active_session(&state, expected_recording_id.as_deref(), |_session| {})?;
+    } = take_and_finalize_active_session(
+        &state,
+        expected_recording_id.as_deref(),
+        Instant::now(),
+        |_session| {},
+    )?;
     #[cfg(target_os = "macos")]
     restore_camera_bubble_alignment(&app, &state, Some(session.restart.alignment_generation));
     #[cfg(target_os = "macos")]
@@ -5281,7 +5313,8 @@ pub async fn native_fullscreen_recording_pause(
             "Unable to pause recording safely: the capture backend is unavailable; the local recording was retained for recovery.",
         ));
     }
-    let pause_started = Instant::now();
+    let pause_started = recording_end_at(session, Instant::now());
+    session.paused_at = Some(pause_started);
     let Some((mut guard, stop_outcome)) = finalize_segment_unlocked(&state, guard) else {
         return Err("No native full-screen recording is active.".to_string());
     };
@@ -5311,7 +5344,7 @@ pub async fn native_fullscreen_recording_pause(
             ),
         ));
     }
-    if recover_from_unusable_current_segment(session, "pause", false) {
+    if recover_from_unusable_current_segment(session, "pause", false, pause_started) {
         return Err(mark_pause_failure(
             session,
             "Unable to pause recording safely: the current segment was unusable; earlier local segments were retained for recovery.",
@@ -5327,7 +5360,6 @@ pub async fn native_fullscreen_recording_pause(
             "Unable to pause recording safely: no usable local segment was finalized; the recording was retained for recovery.",
         ));
     }
-    session.paused_at = Some(pause_started);
     let current_segment_bytes = session
         .segments
         .last()
@@ -5362,7 +5394,8 @@ pub async fn native_fullscreen_recording_resume(
 
     #[cfg(target_os = "macos")]
     {
-        let paused_for = paused_at.elapsed();
+        let resumed_at = Instant::now();
+        let paused_for = resumed_at.saturating_duration_since(paused_at);
         let soft_resumed =
             if let Some(NativeFullscreenBackend::CustomScreenCaptureKit {
                 resume, writer, ..
@@ -5406,11 +5439,7 @@ pub async fn native_fullscreen_recording_resume(
                 false
             };
         if soft_resumed {
-            session.paused_total = session
-                .paused_total
-                .checked_add(paused_for)
-                .unwrap_or(session.paused_total);
-            session.paused_at = None;
+            session.complete_pause(paused_at, resumed_at);
             if let Some(rich) = session.rich_recording.as_mut() {
                 rich.resume(paused_for);
             }
@@ -5418,7 +5447,7 @@ pub async fn native_fullscreen_recording_resume(
                 "[clips-tray] soft-resumed {} after {}ms paused (single continuous file, paused_total={}ms)",
                 session.restart.safe_id,
                 paused_for.as_millis(),
-                session.paused_total.as_millis()
+                session.paused_duration_until(resumed_at).as_millis()
             );
             return Ok(());
         }
@@ -5494,18 +5523,15 @@ pub async fn native_fullscreen_recording_resume(
     session.backend = Some(backend);
     session.segments.push(segment_path);
     session.restart.segment_counter = next_counter;
-    session.current_segment_started_at = Instant::now();
-    session.paused_total = session
-        .paused_total
-        .checked_add(paused_at.elapsed())
-        .unwrap_or(session.paused_total);
-    session.paused_at = None;
+    let resumed_at = Instant::now();
+    session.current_segment_started_at = resumed_at;
+    session.complete_pause(paused_at, resumed_at);
     eprintln!(
         "[clips-tray] resumed {}: segment #{next_counter} live after {}ms paused (segments={}, paused_total={}ms)",
         restart.safe_id,
-        paused_at.elapsed().as_millis(),
+        resumed_at.saturating_duration_since(paused_at).as_millis(),
         session.segments.len(),
-        session.paused_total.as_millis()
+        session.paused_duration_until(resumed_at).as_millis()
     );
     Ok(())
 }
@@ -5570,7 +5596,7 @@ fn rotate_screencapturekit_segment<'a>(
         "[clips-tray] rotating ScreenCaptureKit recording segment -> {}",
         segment_path.display()
     );
-    let rotation_started = Instant::now();
+    let rotation_started = recording_end_at(session, Instant::now());
     let Some((mut guard, stop_outcome)) = finalize_segment_unlocked(state, guard) else {
         return Ok(());
     };
@@ -5580,7 +5606,7 @@ fn rotate_screencapturekit_segment<'a>(
     if let Err(err) = &stop_outcome {
         eprintln!("[clips-tray] segment rotation finalize reported an error: {err}");
     }
-    recover_from_unusable_current_segment(session, "segment rotation", true);
+    recover_from_unusable_current_segment(session, "segment rotation", true, rotation_started);
 
     let start_result = refuse_if_capture_stop_pending().and_then(|()| {
         if restart.include_camera_overlay {
@@ -5628,15 +5654,12 @@ fn rotate_screencapturekit_segment<'a>(
         }
     };
 
-    session.paused_total = session
-        .paused_total
-        .checked_add(rotation_started.elapsed())
-        .unwrap_or(session.paused_total);
+    let resumed_at = Instant::now();
     session.backend = Some(backend);
     session.segments.push(segment_path);
     session.restart.segment_counter = next_counter;
-    session.current_segment_started_at = Instant::now();
-    session.paused_at = None;
+    session.current_segment_started_at = resumed_at;
+    session.complete_pause(rotation_started, resumed_at);
     Ok(())
 }
 
@@ -5649,8 +5672,9 @@ struct StoppedSession {
 }
 
 fn take_and_finalize_active_session(
-    state: &State<'_, NativeFullscreenRecordingState>,
+    state: &NativeFullscreenRecordingState,
     expected_recording_id: Option<&str>,
+    stop_requested_at: Instant,
     on_capture_finalized: impl FnOnce(&NativeFullscreenSession),
 ) -> Result<StoppedSession, String> {
     let mut session = {
@@ -5669,6 +5693,7 @@ fn take_and_finalize_active_session(
     }
     .ok_or_else(|| "No native full-screen recording is active.".to_string())?;
 
+    let ended_at = recording_end_at(&session, stop_requested_at);
     if let Some(stop) = &session.disk_monitor_stop {
         stop.store(true, Ordering::Relaxed);
     }
@@ -5676,18 +5701,8 @@ fn take_and_finalize_active_session(
     if let Some(rich) = session.rich_recording.as_mut() {
         rich.stop_capture();
     }
-    let ended_at = session
-        .backend
-        .as_ref()
-        .and_then(stream_ended_at)
-        .or_else(|| {
-            session
-                .finalizing
-                .as_ref()
-                .map(|pending| pending.stopped_at)
-        });
     let stop_outcome = finalize_active_backend(&mut session, true);
-    recover_from_unusable_current_segment(&mut session, "final stop", false);
+    recover_from_unusable_current_segment(&mut session, "final stop", false, ended_at);
     println!(
         "[clips-tray] finalize backend done (ok={}); {}",
         stop_outcome.is_ok(),
@@ -5713,16 +5728,9 @@ fn take_and_finalize_active_session(
         );
     }
 
-    if let Some(paused_at) = session.paused_at.take() {
-        session.paused_total = session
-            .paused_total
-            .checked_add(paused_at.elapsed())
-            .unwrap_or(session.paused_total);
-    }
     let duration_ms = ended_at
-        .unwrap_or_else(Instant::now)
         .saturating_duration_since(session.started_at)
-        .saturating_sub(session.paused_total)
+        .saturating_sub(session.paused_duration_until(ended_at))
         .saturating_sub(session.lost_segment_duration)
         .as_millis();
     Ok(StoppedSession {
@@ -5732,6 +5740,24 @@ fn take_and_finalize_active_session(
         consolidate_outcome,
         multi_segment,
     })
+}
+
+// Closing and joining segments can take longer than the upload's duration tolerance.
+fn recording_end_at(session: &NativeFullscreenSession, requested_at: Instant) -> Instant {
+    let stopped_at = session
+        .backend
+        .as_ref()
+        .and_then(stream_ended_at)
+        .or_else(|| {
+            session
+                .finalizing
+                .as_ref()
+                .map(|pending| pending.stopped_at)
+        })
+        .map_or(requested_at, |ended_at| ended_at.min(requested_at));
+    session
+        .paused_at
+        .map_or(stopped_at, |paused_at| paused_at.min(stopped_at))
 }
 
 /// When macOS ended this backend's stream by itself, so the take isn't measured
@@ -6075,6 +6101,7 @@ fn finish_soft_pause(
     session: &mut NativeFullscreenSession,
     restore_camera_privacy: impl FnOnce() -> Result<(), String>,
 ) -> Result<(), String> {
+    session.paused_at = Some(Instant::now());
     if let Some(rich) = session.rich_recording.as_mut() {
         rich.pause();
     }
@@ -6084,7 +6111,6 @@ fn finish_soft_pause(
             format!("Unable to restore camera privacy after pausing: {error}"),
         ));
     }
-    session.paused_at = Some(Instant::now());
     eprintln!(
         "[clips-tray] soft-paused {} (writer/file/live upload kept alive)",
         session.restart.safe_id
@@ -6094,7 +6120,7 @@ fn finish_soft_pause(
 
 fn mark_pause_failure(session: &mut NativeFullscreenSession, message: impl Into<String>) -> String {
     let message = message.into();
-    session.paused_at = Some(Instant::now());
+    session.paused_at.get_or_insert_with(Instant::now);
     session.pause_failure = Some(message.clone());
     message
 }
@@ -6114,6 +6140,7 @@ fn recover_from_unusable_current_segment(
     session: &mut NativeFullscreenSession,
     reason: &str,
     allow_empty: bool,
+    ended_at: Instant,
 ) -> bool {
     let Some(current) = session.segments.last().cloned() else {
         return false;
@@ -6134,7 +6161,7 @@ fn recover_from_unusable_current_segment(
         session.lost_segment_count = session.lost_segment_count.saturating_add(1);
         session.lost_segment_duration = session
             .lost_segment_duration
-            .checked_add(session.current_segment_started_at.elapsed())
+            .checked_add(ended_at.saturating_duration_since(session.current_segment_started_at))
             .unwrap_or(session.lost_segment_duration);
         eprintln!(
             "[clips-tray] dropped unusable recording segment after {reason}; recovered {} earlier segment(s)",
@@ -6212,7 +6239,7 @@ mod detached_discard_tests {
             width: None,
             height: None,
             segments,
-            paused_total: Duration::ZERO,
+            pause_intervals: Vec::new(),
             current_segment_started_at: Instant::now(),
             lost_segment_duration: Duration::ZERO,
             lost_segment_count: 0,
@@ -9169,7 +9196,7 @@ fn new_fullscreen_session(
         width,
         height,
         segments: vec![path],
-        paused_total: Duration::ZERO,
+        pause_intervals: Vec::new(),
         current_segment_started_at: now,
         lost_segment_duration: Duration::ZERO,
         lost_segment_count: 0,
@@ -13578,11 +13605,14 @@ mod audio_track_probe_tests {
 #[cfg(test)]
 mod segment_recovery_tests {
     use super::{
-        mark_pause_failure, recover_from_unusable_current_segment, validate_recording_segment_file,
-        NativeFullscreenSession, RestartInfo, MP4_RECORDING_MIME_TYPE,
+        mark_pause_failure, media_durations_materially_match,
+        recover_from_unusable_current_segment, take_and_finalize_active_session,
+        validate_recording_segment_file, NativeFullscreenRecordingState, NativeFullscreenSession,
+        RestartInfo, SegmentFinalize, MP4_RECORDING_MIME_TYPE,
     };
     use std::io::Write;
     use std::path::PathBuf;
+    use std::sync::Arc;
     use std::time::{Duration, Instant};
 
     fn push_box(buf: &mut Vec<u8>, box_type: &[u8; 4], body: &[u8]) {
@@ -13631,7 +13661,7 @@ mod segment_recovery_tests {
             width: Some(1280),
             height: Some(720),
             segments,
-            paused_total: Duration::ZERO,
+            pause_intervals: Vec::new(),
             current_segment_started_at: now.checked_sub(Duration::from_millis(250)).unwrap_or(now),
             lost_segment_duration: Duration::ZERO,
             lost_segment_count: 0,
@@ -13670,12 +13700,98 @@ mod segment_recovery_tests {
     }
 
     #[test]
+    fn a_slow_save_accepts_the_complete_clip_and_still_rejects_a_short_file() {
+        let media_duration_ms = 257_677;
+        let now = Instant::now();
+        let started_at = now
+            .checked_sub(Duration::from_millis(273_010))
+            .unwrap_or(now);
+        let stop_requested_at = started_at + Duration::from_millis(media_duration_ms);
+        let path = temp_path("slow-save-duration");
+        write_mp4(&path, true);
+        let mut session = test_session(vec![path.clone()]);
+        session.started_at = started_at;
+        let state = NativeFullscreenRecordingState::default();
+        *state.inner.lock().unwrap() = Some(session);
+
+        let result =
+            take_and_finalize_active_session(&state, Some("test"), stop_requested_at, |_| {});
+        let _ = std::fs::remove_file(path);
+        let result = result.unwrap();
+        assert_eq!(result.stop_outcome, Ok(()));
+        assert_eq!(result.consolidate_outcome, Ok(()));
+        assert_eq!(result.duration_ms, u128::from(media_duration_ms));
+        assert!(media_durations_materially_match(
+            result.duration_ms,
+            u128::from(media_duration_ms)
+        ));
+        assert!(!media_durations_materially_match(
+            result.duration_ms,
+            220_000
+        ));
+    }
+
+    #[test]
+    fn stop_while_paused_or_finalizing_preserves_the_capture_boundary() {
+        let started_at = Instant::now();
+        let capture_ended_at = started_at + Duration::from_secs(30);
+        let stop_requested_at = capture_ended_at + Duration::from_secs(20);
+        for paused in [true, false] {
+            let path = temp_path("paused-or-finalizing");
+            write_mp4(&path, true);
+            let mut session = test_session(vec![path.clone()]);
+            session.started_at = started_at;
+            session.complete_pause(started_at, started_at + Duration::from_secs(5));
+            if paused {
+                session.paused_at = Some(capture_ended_at);
+            } else {
+                let mut pending = SegmentFinalize::new(false);
+                pending.stopped_at = capture_ended_at;
+                pending.finish(Ok(()));
+                session.finalizing = Some(Arc::new(pending));
+            }
+            let state = NativeFullscreenRecordingState::default();
+            *state.inner.lock().unwrap() = Some(session);
+
+            let result = take_and_finalize_active_session(&state, None, stop_requested_at, |_| {});
+            let _ = std::fs::remove_file(path);
+            assert_eq!(result.unwrap().duration_ms, 25_000);
+        }
+    }
+
+    #[test]
+    fn stop_requested_during_hard_resume_keeps_the_pre_pause_duration() {
+        let started_at = Instant::now();
+        let paused_at = started_at + Duration::from_secs(30);
+        let resumed_at = paused_at + Duration::from_secs(30);
+        let path = temp_path("stop-during-hard-resume");
+        write_mp4(&path, true);
+        let mut session = test_session(vec![path.clone()]);
+        session.started_at = started_at;
+        session.current_segment_started_at = resumed_at;
+        session.complete_pause(paused_at, resumed_at);
+        let state = NativeFullscreenRecordingState::default();
+        *state.inner.lock().unwrap() = Some(session);
+
+        // Stop was requested while resume still held the lock.
+        let stop_requested_at = paused_at + Duration::from_secs(10);
+        let result = take_and_finalize_active_session(&state, None, stop_requested_at, |_| {});
+        let _ = std::fs::remove_file(path);
+        let result = result.unwrap();
+        assert_eq!(result.stop_outcome, Ok(()));
+        assert_eq!(result.consolidate_outcome, Ok(()));
+        assert_eq!(result.duration_ms, 30_000);
+    }
+
+    #[test]
     fn failed_pause_enters_an_explicit_recoverable_state() {
         let mut session = test_session(Vec::new());
+        let pause_started = session.started_at;
+        session.paused_at = Some(pause_started);
         let message = mark_pause_failure(&mut session, "backend finalize failed");
 
         assert_eq!(message, "backend finalize failed");
-        assert!(session.paused_at.is_some());
+        assert_eq!(session.paused_at, Some(pause_started));
         assert_eq!(
             session.pause_failure.as_deref(),
             Some("backend finalize failed")
@@ -13691,14 +13807,16 @@ mod segment_recovery_tests {
         write_mp4(&bad, false);
 
         let mut session = test_session(vec![good.clone(), bad.clone()]);
+        let ended_at = session.current_segment_started_at + Duration::from_millis(250);
         assert!(recover_from_unusable_current_segment(
             &mut session,
             "test pause",
             true,
+            ended_at,
         ));
         assert_eq!(session.segments, vec![good.clone()]);
         assert_eq!(session.lost_segment_count, 1);
-        assert!(session.lost_segment_duration > Duration::ZERO);
+        assert_eq!(session.lost_segment_duration, Duration::from_millis(250));
         assert!(!bad.exists());
 
         let _ = std::fs::remove_file(good);
@@ -13714,6 +13832,7 @@ mod segment_recovery_tests {
             &mut session,
             "final stop",
             false,
+            Instant::now(),
         ));
         assert_eq!(session.segments, vec![bad.clone()]);
         assert_eq!(session.lost_segment_count, 0);
@@ -13734,6 +13853,7 @@ mod segment_recovery_tests {
             &mut session,
             "test pause",
             true,
+            Instant::now(),
         ));
         assert_eq!(session.segments, vec![first.clone(), second.clone()]);
         assert_eq!(session.lost_segment_count, 0);
