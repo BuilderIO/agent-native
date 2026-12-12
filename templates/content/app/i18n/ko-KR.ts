@@ -849,6 +849,11 @@ const editor = {
   githubSourceTakingFile: "GitHub 버전을 가져오는 중…",
   githubSourceUseFileFailed:
     "GitHub 버전을 가져오지 못했습니다. 다시 시도하세요.",
+  githubSourceUseFileQueued:
+    "다음 동기화 때 GitHub 버전을 사용합니다. 그 전에 누군가 페이지를 편집하면 사용하지 않습니다.",
+  githubSourceTryAgain: "다시 시도",
+  githubSourceUseFileHeldAgain:
+    "요청 후 페이지가 편집되어 그 편집을 유지했고 GitHub 버전은 사용하지 않았습니다.",
   syncedPageBuilder: "이 페이지는 Builder의 {{name}} 모델에서 가져왔습니다.",
   syncedPageBuilderReadOnly:
     "여기서 편집한 내용은 Builder로 보내지지 않습니다.",

@@ -862,6 +862,11 @@ const editor = {
   githubSourceTakingFile: "GitHub のバージョンを取り込んでいます…",
   githubSourceUseFileFailed:
     "GitHub のバージョンを取り込めませんでした。もう一度お試しください。",
+  githubSourceUseFileQueued:
+    "次の同期で GitHub のバージョンを使います。それまでに誰かがページを編集した場合は使いません。",
+  githubSourceTryAgain: "再試行",
+  githubSourceUseFileHeldAgain:
+    "依頼の後にページが編集されたため、その編集を残し、GitHub のバージョンは使いませんでした。",
   syncedPageBuilder: "このページは Builder の {{name}} モデルから来ています。",
   syncedPageBuilderReadOnly: "ここでの編集は Builder に送信されません。",
   syncedPageBuilderStageOnly:

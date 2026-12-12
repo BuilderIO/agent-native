@@ -873,6 +873,11 @@ const editor = {
   githubSourceTakingFile: "Usando a versão do GitHub…",
   githubSourceUseFileFailed:
     "Não foi possível usar a versão do GitHub. Tente de novo.",
+  githubSourceUseFileQueued:
+    "O Content vai usar a versão do GitHub na próxima sincronização, a menos que alguém edite a página antes.",
+  githubSourceTryAgain: "Tentar novamente",
+  githubSourceUseFileHeldAgain:
+    "A página foi editada depois do seu pedido, então o Content manteve essas edições e não usou a versão do GitHub.",
   syncedPageBuilder: "Esta página vem do modelo {{name}} no Builder.",
   syncedPageBuilderReadOnly:
     "As edições feitas aqui não são enviadas ao Builder.",

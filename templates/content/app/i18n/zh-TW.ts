@@ -583,6 +583,11 @@ const overrides = {
       "頁面的文字、標題和欄位會變成檔案中的內容。之前的文字和標題會保留在歷史記錄中，之前的欄位值不會。",
     githubSourceTakingFile: "正在使用 GitHub 版本…",
     githubSourceUseFileFailed: "無法使用 GitHub 版本。請重試。",
+    githubSourceUseFileQueued:
+      "下次同步時將使用 GitHub 版本，除非在此之前有人編輯了頁面。",
+    githubSourceTryAgain: "重試",
+    githubSourceUseFileHeldAgain:
+      "你提出請求後頁面又被編輯過，因此保留了這些編輯，沒有使用 GitHub 版本。",
     syncedPageBuilder: "此頁面來自 Builder 中的 {{name}} 模型。",
     syncedPageBuilderReadOnly: "在這裡所做的編輯不會傳送到 Builder。",
     syncedPageBuilderStageOnly:

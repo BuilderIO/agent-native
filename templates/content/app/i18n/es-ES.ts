@@ -874,6 +874,11 @@ const editor = {
   githubSourceTakingFile: "Tomando la versión de GitHub…",
   githubSourceUseFileFailed:
     "No se pudo tomar la versión de GitHub. Inténtalo de nuevo.",
+  githubSourceUseFileQueued:
+    "Content usará la versión de GitHub en la próxima sincronización, salvo que alguien edite la página antes.",
+  githubSourceTryAgain: "Reintentar",
+  githubSourceUseFileHeldAgain:
+    "La página se editó después de tu solicitud, así que Content conservó esos cambios y no usó la versión de GitHub.",
   syncedPageBuilder: "Esta página viene del modelo {{name}} en Builder.",
   syncedPageBuilderReadOnly:
     "Los cambios que hagas aquí no se envían a Builder.",

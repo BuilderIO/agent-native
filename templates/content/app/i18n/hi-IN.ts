@@ -826,6 +826,11 @@ const editor = {
     "पेज का टेक्स्ट, शीर्षक और कॉलम फ़ाइल वाले हो जाएँगे। पहले का टेक्स्ट और शीर्षक इतिहास में रहेंगे; कॉलम के पुराने मान नहीं।",
   githubSourceTakingFile: "GitHub का संस्करण लिया जा रहा है…",
   githubSourceUseFileFailed: "GitHub का संस्करण नहीं लिया जा सका। फिर से कोशिश करें।",
+  githubSourceUseFileQueued:
+    "Content अगले सिंक पर GitHub का संस्करण इस्तेमाल करेगा, जब तक कि उससे पहले कोई पेज संपादित न कर दे।",
+  githubSourceTryAgain: "फिर से कोशिश करें",
+  githubSourceUseFileHeldAgain:
+    "आपके अनुरोध के बाद पेज संपादित हुआ, इसलिए Content ने वे बदलाव रखे और GitHub का संस्करण इस्तेमाल नहीं किया।",
   syncedPageBuilder: "यह पेज Builder में {{name}} मॉडल से आता है।",
   syncedPageBuilderReadOnly: "यहाँ किए गए बदलाव Builder को नहीं भेजे जाते।",
   syncedPageBuilderStageOnly:

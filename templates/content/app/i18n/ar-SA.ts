@@ -827,6 +827,11 @@ const editor = {
     "يصبح نص الصفحة وعنوانها وأعمدتها مثل الملف. يبقى النص والعنوان السابقان في السجل، أما قيم الأعمدة السابقة فلا.",
   githubSourceTakingFile: "جارٍ أخذ نسخة GitHub…",
   githubSourceUseFileFailed: "تعذّر أخذ نسخة GitHub. حاول مرة أخرى.",
+  githubSourceUseFileQueued:
+    "سيستخدم Content نسخة GitHub في المزامنة التالية، ما لم يعدّل أحد الصفحة قبل ذلك.",
+  githubSourceTryAgain: "حاول مرة أخرى",
+  githubSourceUseFileHeldAgain:
+    "عُدّلت الصفحة بعد طلبك، لذا احتفظ Content بهذه التعديلات ولم يستخدم نسخة GitHub.",
   syncedPageBuilder: "تأتي هذه الصفحة من نموذج {{name}} في Builder.",
   syncedPageBuilderReadOnly: "لا تُرسل التعديلات هنا إلى Builder.",
   syncedPageBuilderStageOnly:

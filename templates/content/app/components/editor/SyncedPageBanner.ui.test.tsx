@@ -11,16 +11,26 @@ const collection = vi.hoisted(() => ({
 }));
 const resolver = vi.hoisted(() => ({
   action: "",
+  options: {} as {
+    onSuccess?: (result: { applied: boolean; heldAgain: boolean }) => void;
+  },
   mutate: vi.fn(),
   isPending: false,
 }));
+const toasts = vi.hoisted(() => ({ shown: vi.fn() }));
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
-  useActionMutation: (action: string) => {
+  useActionMutation: (action: string, options: typeof resolver.options) => {
     resolver.action = action;
+    resolver.options = options;
     return resolver;
   },
+}));
+
+vi.mock("sonner", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("sonner")>()),
+  toast: Object.assign(toasts.shown, { error: vi.fn() }),
 }));
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
@@ -145,6 +155,7 @@ describe("Synced page banner", () => {
     renderUi(
       <SyncedPageBanner
         document={rowPage({
+          canEdit: true,
           source: {
             mode: "github",
             writeMode: "review",
@@ -174,6 +185,56 @@ describe("Synced page banner", () => {
     await click(take);
     expect(resolver.action).toBe("resolve-github-sync-conflict");
     expect(resolver.mutate).toHaveBeenCalledWith({ documentId: "page-1" });
+
+    toasts.shown.mockReset();
+    resolver.options.onSuccess?.({ applied: true, heldAgain: false });
+    expect(toasts.shown).not.toHaveBeenCalled();
+    resolver.options.onSuccess?.({ applied: false, heldAgain: false });
+    expect(toasts.shown).toHaveBeenLastCalledWith(
+      "Content will take GitHub's version at the next sync, unless someone edits the page first.",
+    );
+    resolver.options.onSuccess?.({ applied: false, heldAgain: true });
+    expect(toasts.shown).toHaveBeenLastCalledWith(
+      "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
+    );
+  });
+
+  it("shows a held page to viewers without the offer", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          canEdit: false,
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "conflicted",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "this page kept its edits and skipped that version of the file",
+    );
+    expect(banner()?.querySelector("button")).toBe(null);
+  });
+
+  it("lets an editor ask again while a page waits for GitHub's version", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={rowPage({
+          canEdit: true,
+          source: {
+            mode: "github",
+            writeMode: "review",
+            syncState: "taking-file",
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain("Taking GitHub's version…");
+    expect(banner()?.querySelector("button")?.textContent).toBe("Try again");
   });
 
   it("says a held page is taking GitHub's version", () => {

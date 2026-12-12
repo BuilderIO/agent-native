@@ -795,6 +795,11 @@ const editor = {
     "页面的文本、标题和列会变成文件中的内容。之前的文本和标题会保留在历史记录中，之前的列值不会。",
   githubSourceTakingFile: "正在使用 GitHub 版本…",
   githubSourceUseFileFailed: "无法使用 GitHub 版本。请重试。",
+  githubSourceUseFileQueued:
+    "下次同步时将使用 GitHub 版本，除非在此之前有人编辑了页面。",
+  githubSourceTryAgain: "重试",
+  githubSourceUseFileHeldAgain:
+    "你提出请求后页面又被编辑过，因此保留了这些编辑，没有使用 GitHub 版本。",
   syncedPageBuilder: "此页面来自 Builder 中的 {{name}} 模型。",
   syncedPageBuilderReadOnly: "在这里所做的编辑不会发送到 Builder。",
   syncedPageBuilderStageOnly:

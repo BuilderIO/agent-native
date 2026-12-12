@@ -1959,6 +1959,11 @@ const enUS = {
       "The page's text, title and columns become the file's. Earlier text and the title stay in History; earlier column values don't.",
     githubSourceTakingFile: "Taking GitHub's version…",
     githubSourceUseFileFailed: "Couldn't take GitHub's version. Try again.",
+    githubSourceUseFileQueued:
+      "Content will take GitHub's version at the next sync, unless someone edits the page first.",
+    githubSourceTryAgain: "Try again",
+    githubSourceUseFileHeldAgain:
+      "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
     syncedPageBuilder: "This page comes from the {{name}} model in Builder.",
     syncedPageBuilderReadOnly: "Edits here aren’t sent to Builder.",
     syncedPageBuilderStageOnly:

@@ -81,42 +81,52 @@ function UnreadableSourceLine({ retry }: { retry: () => void }) {
 function GitHubConflictLine({
   documentId,
   takingFile,
+  canEdit,
   link,
 }: {
   documentId: string;
   takingFile: boolean;
+  canEdit: boolean;
   link: { href: string; label: string } | null;
 }) {
   const t = useT();
   const queryClient = useQueryClient();
   const [confirming, setConfirming] = useState(false);
   const resolve = useActionMutation<
-    { applied: boolean },
+    { applied: boolean; heldAgain: boolean },
     { documentId: string }
   >("resolve-github-sync-conflict", {
+    onSuccess: (result) => {
+      if (result.heldAgain) toast(t("editor.githubSourceUseFileHeldAgain"));
+      else if (!result.applied) toast(t("editor.githubSourceUseFileQueued"));
+    },
     onSettled: () =>
       queryClient.invalidateQueries(documentQueryFilter(documentId)),
     onError: () => {
       toast.error(t("editor.githubSourceUseFileFailed"));
     },
   });
-  if (takingFile || resolve.isPending) {
-    return (
-      <SyncedPageLine provider="github" link={link}>
-        {t("editor.githubSourceTakingFile")}
-      </SyncedPageLine>
-    );
-  }
+  const taking = takingFile || resolve.isPending;
   return (
     <SyncedPageLine provider="github" link={link}>
-      {t("editor.githubSourceConflict")}{" "}
-      <button
-        type="button"
-        className="underline underline-offset-2 hover:text-foreground"
-        onClick={() => setConfirming(true)}
-      >
-        {t("editor.githubSourceUseFile")}
-      </button>
+      {taking
+        ? t("editor.githubSourceTakingFile")
+        : t("editor.githubSourceConflict")}
+      {canEdit && !resolve.isPending ? (
+        <>
+          {" "}
+          <button
+            type="button"
+            className="underline underline-offset-2 hover:text-foreground"
+            onClick={() => setConfirming(true)}
+          >
+            {takingFile
+              ? t("editor.githubSourceTryAgain")
+              : t("editor.githubSourceUseFile")}
+          </button>
+          {link ? <span aria-hidden="true"> ·</span> : null}
+        </>
+      ) : null}
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -213,6 +223,7 @@ export function SyncedPageBanner({ document }: { document: Document }) {
         <GitHubConflictLine
           documentId={document.id}
           takingFile={document.source.syncState === "taking-file"}
+          canEdit={document.canEdit === true}
           link={fileLink}
         />
       );

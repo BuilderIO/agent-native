@@ -193,7 +193,7 @@ describe("The GitHub step in Sources", () => {
         onUnlinked={vi.fn()}
       />,
     );
-    const text = document.body.textContent ?? "";
+    const text = document.body.textContent;
     expect(text).toContain(
       "Edit these pages here. Edits stay in Content, and each push to GitHub merges with them.",
     );

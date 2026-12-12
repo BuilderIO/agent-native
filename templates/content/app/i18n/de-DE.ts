@@ -883,6 +883,11 @@ const editor = {
   githubSourceTakingFile: "GitHub-Version wird übernommen…",
   githubSourceUseFileFailed:
     "Die GitHub-Version konnte nicht übernommen werden. Versuche es erneut.",
+  githubSourceUseFileQueued:
+    "Content übernimmt die GitHub-Version bei der nächsten Synchronisierung, sofern niemand die Seite vorher bearbeitet.",
+  githubSourceTryAgain: "Erneut versuchen",
+  githubSourceUseFileHeldAgain:
+    "Die Seite wurde nach der Anfrage bearbeitet. Content hat diese Änderungen behalten und die GitHub-Version nicht übernommen.",
   syncedPageBuilder: "Diese Seite stammt aus dem Modell {{name}} in Builder.",
   syncedPageBuilderReadOnly:
     "Änderungen hier werden nicht an Builder gesendet.",

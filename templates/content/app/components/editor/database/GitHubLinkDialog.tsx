@@ -515,6 +515,7 @@ export function GitHubLinkDialog({
   function clearCheck() {
     checkRun.current += 1;
     setChecked(null);
+    setMode("view_only");
     setProblem(null);
     setChecking(false);
   }
@@ -617,6 +618,14 @@ export function GitHubLinkDialog({
       startPageOpenDocumentReads(queryClient, documentId);
       void navigate(`/page/${documentId}`);
     } catch (error) {
+      const errorCode = (error as { errorCode?: unknown } | null)?.errorCode;
+      if (
+        typeof errorCode === "string" &&
+        errorCode.startsWith("GITHUB_BOT_")
+      ) {
+        void check(checked.url);
+        return;
+      }
       handleError(error, checked.url);
     } finally {
       setLinking(false);

@@ -32,12 +32,13 @@ const resolveGitHubSyncConflictOutput = z.object({
   databaseDocumentId: z.string(),
   syncState: z.enum(["unchanged", "synced", "partial", "busy", "error"]),
   applied: z.boolean(),
+  heldAgain: z.boolean(),
   summary: z.string(),
 });
 
 export default defineAction({
   description:
-    "Resolve a GitHub sync conflict on a page by taking the file's version from GitHub: the page's text, title and columns become the file's, dropping the edits that overlapped the push. The page's earlier text and title stay in its History; earlier column values don't. `applied` is false when a sync already running kept this one from taking the file, which the next sync then does.",
+    "Resolve a GitHub sync conflict on a page by taking the file's version from GitHub: the page's text, title and columns become the file's, dropping the edits that overlapped the push. The page's earlier text and title stay in its History; earlier column values don't. `applied` is false when a sync already running kept this one from taking the file, which the next sync then does. `heldAgain` is true when someone edited the page after the request: those edits stay, nothing is taken, and the page is held for a new choice.",
   mcpTool: "search",
   mcpAnnotations: {
     readOnlyHint: false,
@@ -76,7 +77,9 @@ export default defineAction({
       await waitForGitHubSync(taken.sourceId, Date.now() + SYNC_BUDGET_MS);
       sync = await syncNow();
     }
-    const applied = (await readGitHubRowStatus(documentId)) === "synced";
+    const status = await readGitHubRowStatus(documentId);
+    const applied = status === "synced";
+    const heldAgain = status === "conflicted";
     await writeAppState("refresh-signal", { ts: Date.now() }).catch(
       (error: unknown) => {
         console.warn(
@@ -90,11 +93,14 @@ export default defineAction({
       databaseDocumentId: taken.databaseDocumentId,
       syncState: sync.state,
       applied,
+      heldAgain,
       summary: applied
         ? `The page took GitHub's version. ${githubSyncSummary("The collection", sync)}`
-        : sync.state === "busy"
-          ? "The page takes GitHub's version when the sync already running finishes."
-          : `The page takes GitHub's version at the next sync, since this one didn't get to it. ${githubSyncSummary("The collection", sync)}`,
+        : heldAgain
+          ? "Someone edited the page after the request, so it kept those edits and took nothing from GitHub. It's held until someone chooses again."
+          : sync.state === "busy"
+            ? "The page takes GitHub's version when the sync already running finishes."
+            : `The page takes GitHub's version at the next sync, since this one didn't get to it. ${githubSyncSummary("The collection", sync)}`,
     };
   },
   changeResource: (_input, result) =>
