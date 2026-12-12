@@ -635,11 +635,11 @@ export function installDesktopVoiceDictation(
   // Whisper's stop answers once its last pass is done, but finals sent just
   // before can land after the answer.
   const WHISPER_STOP_SETTLE_MS = 250;
-  // Whisper's stop gives up on its own after at most 30 s: up to 20 s for a
-  // model still loading when the dictation began, then 10 s for the cold
-  // first pass on it (`whisper_speech.rs`). This only ends a stop that never
-  // answers.
-  const WHISPER_STOP_TIMEOUT_MS = 32_000;
+  // Whisper's stop gives up on its own: when the dictation began before its
+  // model was ready, after up to 20 s for the load, then 4 s plus as long as
+  // the recording runs to catch up (`whisper_speech.rs`). This only ends a
+  // stop that never answers, so it allows that and a little more.
+  const WHISPER_STOP_TIMEOUT_BASE_MS = 26_000;
   const unlistens: Array<() => void> = [];
   const registerListener = (listener: Promise<() => void>) => {
     listener
@@ -2068,9 +2068,10 @@ export function installDesktopVoiceDictation(
       } else {
         discardEngineRecording(current, "cancel");
       }
-    } else if (current.kind === "parakeet") {
-      // A released Parakeet run is still transcribing on the model; without
-      // this it would keep the model busy for the next dictation.
+    } else if (current.kind === "parakeet" || current.kind === "whisper") {
+      // A released Parakeet run is still transcribing on the model, and a
+      // released Whisper run may still be waiting for its model; without this
+      // they would keep at it for a run that has ended.
       invoke("audio_transcription_stop", {
         owner: "dictation",
         runId: current.runId,
@@ -2261,7 +2262,7 @@ export function installDesktopVoiceDictation(
     const heldSeconds = (stopAtMs - lingering.startedAt) / 1000;
     const finalizeTimeoutMs =
       lingering.kind === "whisper"
-        ? WHISPER_STOP_TIMEOUT_MS
+        ? WHISPER_STOP_TIMEOUT_BASE_MS + 1000 * heldSeconds
         : Math.min(8000, Math.max(3000, 3000 + 100 * heldSeconds));
     const finalizeTimeout = window.setTimeout(() => {
       if (lingering.kind === "whisper") {
@@ -2650,6 +2651,12 @@ export function installDesktopVoiceDictation(
       }
       const text = current.browserTranscript.trim();
       if (!text) {
+        setHandsFreeActive(false);
+        // A Whisper dictation whose model failed to load has closed its own
+        // mic; this ends whatever else of it is left.
+        if (current.kind === "whisper") {
+          discardEngineRecording(current, "speech error");
+        }
         failRun(runId, speechFailure(error));
         cleanup(current);
         return;

@@ -1937,15 +1937,41 @@ describe("desktop voice dictation runs", () => {
       expect(runStates(runId)).not.toContain("error");
     });
 
+    it("tells a released Whisper dictation to drop its words when it is cancelled", async () => {
+      engineStopAnswers(() => new Promise(() => {}));
+      const runId = await startRun("whisper");
+      await release();
+      await settle();
+      await dispatch("voice:cancel");
+      await settle();
+
+      expectDiscarded("whisper", runId);
+    });
+
+    it("closes a Whisper dictation whose model failed to load while the key was held", async () => {
+      const runId = await startRun("whisper");
+      for (const callback of tauri.transcripts.error) {
+        callback({
+          error: "whisper model load failed: bad file",
+          source: "mic",
+          runId,
+        });
+      }
+      await settle();
+
+      expectDiscarded("whisper", runId);
+      expect(stateChanges().at(-1)).toMatchObject({ runId, state: "error" });
+    });
+
     it("ends a Whisper stop that never answers as a provider failure, not no speech", async () => {
       vi.spyOn(console, "warn").mockImplementation(() => {});
       engineStopAnswers(() => new Promise(() => {}));
       const runId = await startRun("whisper");
       emitFinal(runId, "recognized words");
       await release();
-      // Whisper's own stop gives up after at most 30 s, when its model was
-      // still loading and then ran cold.
-      await vi.advanceTimersByTimeAsync(31_000);
+      // Whisper's own stop gives up after at most 24 s plus the recording's
+      // length, when its model was still loading and then caught up.
+      await vi.advanceTimersByTimeAsync(26_000);
       await settle();
       expect(runStates(runId)).not.toContain("error");
 

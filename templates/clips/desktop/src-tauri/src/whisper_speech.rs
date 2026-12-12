@@ -234,6 +234,7 @@ pub fn shutdown(app: &AppHandle) {
     #[cfg(target_os = "macos")]
     {
         crate::transcribe_engine::quit_token().cancel();
+        macos::refuse_early_dictations();
         if let Err(error) = macos::stop(app, None, None, false, true) {
             eprintln!("[whisper] shutdown stop failed: {error}");
         }
@@ -545,6 +546,14 @@ mod macos {
             let _ = self.silent_verdict.set(possible_speech);
         }
 
+        /// Whether a pass could still find words worth keeping: there is no
+        /// silent verdict, or it heard possible speech for words to fall in.
+        fn may_find_words(&self) -> bool {
+            self.silent_verdict
+                .get()
+                .is_none_or(|possible_speech| !possible_speech.is_empty())
+        }
+
         fn runs(&self) -> bool {
             let Some(possible_speech) = self.silent_verdict.get() else {
                 return true;
@@ -581,37 +590,45 @@ mod macos {
         emit_partials: bool,
         echo_guard: Option<Arc<EchoGuard>>,
         failure: OnceLock<String>,
+        /// Set for a dictation that records while its model loads.
+        loads_late: bool,
         /// Set by the worker once its model is ready.
         model_ready: OnceLock<ModelReady>,
-        /// Set by a stop that throws the recording away.
+        /// Set once nobody wants the recording's words: a discard, or a stop
+        /// that gave up. A worker still waiting for its model then skips it.
         discarded: AtomicBool,
     }
 
-    /// When a stream's worker got its model, and whether its first pass on
-    /// it runs cold because nothing has finished a pass on that copy yet.
+    /// When a stream's worker got its model, and how much audio it had
+    /// recorded by then and so has to catch up on.
     #[derive(Clone, Copy, Debug)]
     struct ModelReady {
         at: Instant,
-        cold: bool,
+        backlog: Duration,
     }
 
-    /// How long a stop waits for a worker's last pass once its model is warm.
+    /// How long a stop waits for a worker's last pass once it has caught up.
     const LAST_PASS_WAIT: Duration = Duration::from_secs(4);
-    /// How long after its model is ready a worker that started cold may take:
-    /// the first pass on a newly loaded model is much slower than the rest.
-    const COLD_LAST_PASS_WAIT: Duration = Duration::from_secs(10);
     /// How long a stop waits for a dictation's model to finish loading, when
-    /// the dictation began before it was ready.
+    /// the dictation began before it was ready. Loading the large model
+    /// takes about 5 s once the file has dropped out of memory.
     const MODEL_LOAD_WAIT: Duration = Duration::from_secs(20);
 
     /// Until when a stop at `stopped_at` waits for a worker to finish its
-    /// last pass over the whole recording.
-    fn last_pass_deadline(stopped_at: Instant, model: Option<ModelReady>) -> Instant {
+    /// last pass over the whole recording. A worker whose model came late
+    /// gets as long as its backlog runs on top of the usual wait, counted
+    /// from when the model was ready; a pass runs several times faster than
+    /// real time.
+    fn last_pass_deadline(
+        stopped_at: Instant,
+        loads_late: bool,
+        model: Option<ModelReady>,
+    ) -> Instant {
         match model {
-            None => stopped_at + MODEL_LOAD_WAIT,
-            Some(ModelReady { cold: false, .. }) => stopped_at + LAST_PASS_WAIT,
-            Some(ModelReady { at, cold: true }) => {
-                (stopped_at + LAST_PASS_WAIT).max(at + COLD_LAST_PASS_WAIT)
+            None if loads_late => stopped_at + MODEL_LOAD_WAIT,
+            None => stopped_at + LAST_PASS_WAIT,
+            Some(ModelReady { at, backlog }) => {
+                (stopped_at + LAST_PASS_WAIT).max(at + LAST_PASS_WAIT + backlog)
             }
         }
     }
@@ -666,6 +683,7 @@ mod macos {
                 emit_partials,
                 echo_guard,
                 failure: OnceLock::new(),
+                loads_late: matches!(work, StreamWork::Pending(_)),
                 model_ready: OnceLock::new(),
                 discarded: AtomicBool::new(false),
             });
@@ -929,19 +947,6 @@ mod macos {
         Ok(segments)
     }
 
-    /// [`infer`] for a worker, noting on its model that a pass has finished.
-    fn worker_infer(
-        session: &mut transcribe_cpp::Session,
-        lease: &RunLease<'static>,
-        engine: LocalEngine,
-        samples: &[f32],
-        language: Option<&str>,
-    ) -> Result<Vec<(i64, i64, String)>, String> {
-        let result = infer(session, engine, samples, language);
-        lease.note_pass();
-        result
-    }
-
     fn live_worker(stream: &WhisperStream, live: &LiveDictation) {
         live.run(&stream.audio_tap(), |text| {
             let _ = stream.app.emit(
@@ -1026,8 +1031,19 @@ mod macos {
         }
     }
 
-    fn last_pass_due(had_voice: bool, last_pass: &LastPass, samples_16k: usize) -> bool {
-        had_voice && last_pass.runs() && samples_16k as f32 / SAMPLE_RATE_16K > 0.3
+    /// Whether the last pass runs. After a silent verdict it runs only if
+    /// earlier passes recognized words in possible speech, or if no pass has
+    /// run yet and there is possible speech for one to look in, as when the
+    /// key came up before the model was ready.
+    fn last_pass_due(
+        had_voice: bool,
+        last_pass: &LastPass,
+        inferred: bool,
+        samples_16k: usize,
+    ) -> bool {
+        had_voice
+            && (last_pass.runs() || (!inferred && last_pass.may_find_words()))
+            && samples_16k as f32 / SAMPLE_RATE_16K > 0.3
     }
 
     fn utterance_finalize_due(have_secs: f32, silence: Duration) -> bool {
@@ -1045,11 +1061,15 @@ mod macos {
                 return;
             }
         };
+        let backlog = stream.buf.lock().map_or(0, |buf| buf.len()) as f64
+            / f64::from(stream.src_rate.load(Ordering::SeqCst)).max(1.0);
         let _ = stream.model_ready.set(ModelReady {
             at: Instant::now(),
-            cold: !lease.has_passed(),
+            backlog: Duration::from_secs_f64(backlog),
         });
         let lang = stream.language.as_deref();
+        // Whether any pass has run, so a silent verdict has words to judge.
+        let mut inferred = false;
         let mut last_raw_len = 0usize;
         let mut last_infer = Instant::now() - Duration::from_secs(10);
         let mut last_voice = Instant::now();
@@ -1133,14 +1153,9 @@ mod macos {
                         stream.emit_inference(
                             FINAL_TRANSCRIPT,
                             heard,
-                            worker_infer(
-                                &mut session,
-                                &lease,
-                                stream.engine,
-                                resample_state.samples(),
-                                lang,
-                            ),
+                            infer(&mut session, stream.engine, resample_state.samples(), lang),
                         );
+                        inferred = true;
                     }
                 }
                 let mut pending = 0usize;
@@ -1184,14 +1199,9 @@ mod macos {
                     stream.emit_inference(
                         PARTIAL_TRANSCRIPT,
                         heard,
-                        worker_infer(
-                            &mut session,
-                            &lease,
-                            stream.engine,
-                            resample_state.samples(),
-                            lang,
-                        ),
+                        infer(&mut session, stream.engine, resample_state.samples(), lang),
                     );
+                    inferred = true;
                     true
                 };
                 last_infer = partial_inference_timestamp(last_infer, inference_ran, Instant::now());
@@ -1230,13 +1240,14 @@ mod macos {
                 mic_voice_activity.as_mut(),
             );
         let samples = resample_to_16k(&raw, src_rate);
-        if last_pass_due(had_voice, &stream.last_pass, samples.len())
+        if last_pass_due(had_voice, &stream.last_pass, inferred, samples.len())
+            && !stream.discarded.load(Ordering::SeqCst)
             && !stream.is_playback_echo(&samples)
         {
             stream.emit_inference(
                 FINAL_TRANSCRIPT,
                 heard,
-                worker_infer(&mut session, &lease, stream.engine, &samples, lang),
+                infer(&mut session, stream.engine, &samples, lang),
             );
         }
         eprintln!("[whisper-{}] worker stopped", stream.source);
@@ -1530,6 +1541,11 @@ mod macos {
         let run_authority = latest_run_id_slot()
             .lock()
             .map_err(|error| error.to_string())?;
+        // Checked under the run lock, which quitting's stop takes after
+        // setting the flag, so a session is either refused or stopped.
+        if QUITTING_EARLY_DICTATIONS.load(Ordering::SeqCst) {
+            return Err(QUITTING.into());
+        }
         if run_id.is_some_and(|id| !run_is_current(&run_authority, owner, id)) {
             return Err(START_SUPERSEDED.into());
         }
@@ -1566,10 +1582,54 @@ mod macos {
             }
             Err(error) => {
                 eprintln!("[whisper] the dictation's model did not load: {error}");
-                mic.report_failure(&error);
+                if !mic.discarded.load(Ordering::SeqCst) {
+                    mic.report_failure(&error);
+                    end_failed_early_dictation(&mic, run_id, error);
+                }
             }
         });
         Ok(())
+    }
+
+    /// Set while quitting, so no early dictation starts after quitting's stop.
+    static QUITTING_EARLY_DICTATIONS: AtomicBool = AtomicBool::new(false);
+
+    pub fn refuse_early_dictations() {
+        QUITTING_EARLY_DICTATIONS.store(true, Ordering::SeqCst);
+    }
+
+    /// The run and failure of an early dictation whose model failed to load,
+    /// for the stop that ends that run once its session is gone.
+    fn failed_early_slot() -> &'static Mutex<Option<(Option<u64>, String)>> {
+        static SLOT: OnceLock<Mutex<Option<(Option<u64>, String)>>> = OnceLock::new();
+        SLOT.get_or_init(|| Mutex::new(None))
+    }
+
+    /// Closes the mic of an early dictation whose model failed to load, if
+    /// its session is still live, and keeps the failure for its stop. The
+    /// session goes too, so it holds the capture from nobody.
+    fn end_failed_early_dictation(mic: &Arc<WhisperStream>, run_id: Option<u64>, error: String) {
+        let session = {
+            let mut slot = session_slot()
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner);
+            if !slot
+                .as_ref()
+                .is_some_and(|session| Arc::ptr_eq(&session.mic, mic))
+            {
+                return;
+            }
+            *failed_early_slot()
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner) = Some((run_id, error));
+            slot.take()
+        };
+        if let Some(mut session) = session {
+            if let Some(mic_cap) = session.mic_cap.take() {
+                let _ = mic_cap.stop();
+            }
+            session.mic.stop();
+        }
     }
 
     impl Drop for EarlyCapture {
@@ -2060,6 +2120,25 @@ mod macos {
         SLOT.get_or_init(|| Mutex::new(Vec::new()))
     }
 
+    /// Whisper dictations past release still waiting on their last pass,
+    /// which may first wait for their model. A cancel looks for them here.
+    fn finalizing_whisper_slot() -> &'static Mutex<Vec<(Option<u64>, Arc<WhisperStream>)>> {
+        static SLOT: OnceLock<Mutex<Vec<(Option<u64>, Arc<WhisperStream>)>>> = OnceLock::new();
+        SLOT.get_or_init(|| Mutex::new(Vec::new()))
+    }
+
+    /// Keeps one stream in [`finalizing_whisper_slot`] until its stop returns.
+    struct FinalizingWhisper(Arc<WhisperStream>);
+
+    impl Drop for FinalizingWhisper {
+        fn drop(&mut self) {
+            finalizing_whisper_slot()
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .retain(|(_, stream)| !Arc::ptr_eq(stream, &self.0));
+        }
+    }
+
     /// Keeps one dictation in [`finalizing_slot`] until its text is ready.
     struct Finalizing(Arc<LiveDictation>);
 
@@ -2099,6 +2178,15 @@ mod macos {
             {
                 if stop_reaches(run_id, *finalizing_run, replace_older) {
                     live.discard();
+                }
+            }
+            for (finalizing_run, stream) in finalizing_whisper_slot()
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .iter()
+            {
+                if stop_reaches(run_id, *finalizing_run, replace_older) {
+                    stream.discarded.store(true, Ordering::SeqCst);
                 }
             }
         }
@@ -2143,9 +2231,37 @@ mod macos {
                     .push((run_id, live.clone()));
                 Finalizing(live)
             });
+        let _finalizing_whisper = session
+            .as_ref()
+            .filter(|session| {
+                !discard && session.owner == SessionOwner::Dictation && session.mic.live.is_none()
+            })
+            .map(|session| {
+                finalizing_whisper_slot()
+                    .lock()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .push((session.run_id, session.mic.clone()));
+                FinalizingWhisper(session.mic.clone())
+            });
         drop(slot);
         drop(latest);
         let Some(mut session) = session else {
+            // An early dictation whose model failed to load has already
+            // closed its session; its stop still reports why.
+            let mut failed = failed_early_slot()
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner);
+            if !discard
+                && run_id.is_some()
+                && failed
+                    .as_ref()
+                    .is_some_and(|(failed_run, _)| *failed_run == run_id)
+            {
+                return Ok(super::WhisperStopResult {
+                    failure: failed.take().map(|(_, error)| error),
+                    ..Default::default()
+                });
+            }
             return Ok(super::WhisperStopResult::default());
         };
         // Captures go first: stopping one delivers the buffers it already
@@ -2240,18 +2356,29 @@ mod macos {
         };
         // A dictation that began before its model was ready gets its whole
         // recording transcribed once the model is: the wait covers the load
-        // and a cold first pass. A discarded one has no words to wait for.
+        // and catching up. A silent hold with nothing for a pass to look in
+        // has no words to wait for, so its worker skips it like a discard.
         let stopped_at = Instant::now();
-        let deadline = || match (discard, session.mic.model_ready.get().copied()) {
-            // Its worker skips a discarded recording whose model isn't ready.
-            (true, None) => stopped_at,
-            (true, Some(_)) => stopped_at + LAST_PASS_WAIT,
-            (false, model) => last_pass_deadline(stopped_at, model),
+        if session.mic.model_ready.get().is_none() && !session.mic.last_pass.may_find_words() {
+            session.mic.discarded.store(true, Ordering::SeqCst);
+        }
+        let deadline = || {
+            let model = session.mic.model_ready.get().copied();
+            match (session.mic.discarded.load(Ordering::SeqCst), model) {
+                (true, None) => stopped_at,
+                (true, Some(_)) => stopped_at + LAST_PASS_WAIT,
+                (false, model) => last_pass_deadline(stopped_at, session.mic.loads_late, model),
+            }
         };
         while !workers_done() && Instant::now() < deadline() {
             std::thread::sleep(Duration::from_millis(50));
         }
         let workers_done = workers_done();
+        if !workers_done {
+            // The run ends here, so a worker still waiting for its model
+            // must not transcribe it later.
+            session.mic.discarded.store(true, Ordering::SeqCst);
+        }
         eprintln!("[whisper] {:?} transcription stopped", session.owner);
         // Only a dictation has a verdict. Read once the worker is done, so a
         // pass it was still running has had its words noted.
@@ -2305,8 +2432,8 @@ mod macos {
             partial_inference_timestamp, resample_to_16k, run_is_current, session_start_error,
             should_use_combined_sck_capture, start_native_capture_without_authority_lock,
             stop_reaches, timeline_start_for_offset, utterance_finalize_due, IncrementalResample,
-            LastPass, LocalEngine, ModelReady, RunAuthority, SessionOwner, COLD_LAST_PASS_WAIT,
-            LAST_PASS_WAIT, MODEL_LOAD_WAIT, START_SUPERSEDED,
+            LastPass, LocalEngine, ModelReady, RunAuthority, SessionOwner, LAST_PASS_WAIT,
+            MODEL_LOAD_WAIT, START_SUPERSEDED,
         };
 
         fn segment(text: &str) -> Vec<(i64, i64, String)> {
@@ -2345,7 +2472,7 @@ mod macos {
                 .is_none());
             let tail_16k = 8_000;
             last_pass.note_silent_verdict(vec![ms(960..1_024)]);
-            assert!(last_pass_due(true, &last_pass, tail_16k));
+            assert!(last_pass_due(true, &last_pass, true, tail_16k));
         }
 
         #[test]
@@ -2362,7 +2489,24 @@ mod macos {
                 .is_some());
             last_pass.note_silent_verdict(vec![ms(1_600..1_632)]);
             assert!(!last_pass.runs());
-            assert!(!last_pass_due(true, &last_pass, 8_000));
+            assert!(!last_pass_due(true, &last_pass, true, 8_000));
+        }
+
+        // A key that comes up before the model is ready leaves no earlier
+        // pass to vouch for words, so one pass gets to look in possible
+        // speech; its words are then judged by where they were said.
+        #[test]
+        fn a_silent_verdict_lets_the_only_pass_run_when_it_heard_possible_speech() {
+            let quiet_word = LastPass::default();
+            quiet_word.note_silent_verdict(vec![ms(400..464)]);
+            assert!(!quiet_word.runs());
+            assert!(last_pass_due(true, &quiet_word, false, 8_000));
+            assert!(!last_pass_due(true, &quiet_word, true, 8_000));
+
+            let silent = LastPass::default();
+            silent.note_silent_verdict(Vec::new());
+            assert!(!silent.may_find_words());
+            assert!(!last_pass_due(true, &silent, false, 8_000));
         }
 
         #[test]
@@ -2536,55 +2680,70 @@ mod macos {
             ));
         }
 
-        // The first dictation after launch was cut off at a fixed 4 s: its
-        // model was still loading, or its first pass on that model ran cold.
+        // The first dictation after launch was cut off at a fixed 4 s while
+        // its model was still loading or catching up on what it had heard.
         #[test]
         fn a_stop_waits_for_a_dictation_model_still_loading() {
             let stopped = Instant::now();
-            assert_eq!(last_pass_deadline(stopped, None), stopped + MODEL_LOAD_WAIT);
+            assert_eq!(
+                last_pass_deadline(stopped, true, None),
+                stopped + MODEL_LOAD_WAIT
+            );
             assert!(MODEL_LOAD_WAIT > LAST_PASS_WAIT);
         }
 
         #[test]
-        fn a_cold_first_pass_gets_longer_than_a_warm_one() {
+        fn a_worker_whose_model_came_late_gets_time_to_catch_up() {
             let ready = Instant::now();
             let stopped = ready + Duration::from_millis(500);
-            let cold = ModelReady {
+            let late = ModelReady {
                 at: ready,
-                cold: true,
+                backlog: Duration::from_secs(6),
             };
             assert_eq!(
-                last_pass_deadline(stopped, Some(cold)),
-                ready + COLD_LAST_PASS_WAIT
+                last_pass_deadline(stopped, true, Some(late)),
+                ready + LAST_PASS_WAIT + Duration::from_secs(6)
             );
-            assert!(last_pass_deadline(stopped, Some(cold)) > stopped + LAST_PASS_WAIT);
+            // The model arrived after the key came up: the whole recording
+            // is still to transcribe.
+            let after_stop = ModelReady {
+                at: stopped + Duration::from_secs(3),
+                backlog: Duration::from_secs(5),
+            };
+            assert_eq!(
+                last_pass_deadline(stopped, true, Some(after_stop)),
+                stopped + Duration::from_secs(12)
+            );
         }
 
         #[test]
-        fn a_warm_worker_keeps_the_four_second_wait() {
+        fn a_caught_up_worker_keeps_the_four_second_wait() {
             let ready = Instant::now();
-            let stopped = ready + Duration::from_millis(500);
-            let warm = ModelReady {
+            let stopped = ready + Duration::from_secs(30);
+            let caught_up = ModelReady {
                 at: ready,
-                cold: false,
+                backlog: Duration::from_secs(2),
             };
             assert_eq!(
-                last_pass_deadline(stopped, Some(warm)),
+                last_pass_deadline(stopped, true, Some(caught_up)),
                 stopped + LAST_PASS_WAIT
+            );
+            let warm = ModelReady {
+                at: ready,
+                backlog: Duration::ZERO,
+            };
+            assert_eq!(
+                last_pass_deadline(ready + Duration::from_millis(500), true, Some(warm)),
+                ready + Duration::from_millis(500) + LAST_PASS_WAIT
             );
             assert_eq!(LAST_PASS_WAIT, Duration::from_secs(4));
         }
 
         #[test]
-        fn a_long_dictation_after_a_cold_start_still_gets_the_warm_wait() {
-            let ready = Instant::now();
-            let stopped = ready + Duration::from_secs(30);
-            let cold = ModelReady {
-                at: ready,
-                cold: true,
-            };
+        fn a_stream_with_its_model_from_the_start_never_waits_for_a_load() {
+            let stopped = Instant::now();
             assert_eq!(
-                last_pass_deadline(stopped, Some(cold)),
+                last_pass_deadline(stopped, false, None),
                 stopped + LAST_PASS_WAIT
             );
         }
