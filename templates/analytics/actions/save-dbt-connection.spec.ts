@@ -42,7 +42,7 @@ const { default: action } = await import("./save-dbt-connection");
 
 const validInput = {
   environmentId: "123456",
-  semanticLayerBaseUrl: "https://semantic-layer.cloud.getdbt.com/api/graphql",
+  semanticLayerBaseUrl: "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
 };
 
 const existingRow = {
@@ -56,7 +56,7 @@ const existingRow = {
   config: {
     // Same account as validInput: only the environment changes on re-save.
     semanticLayerBaseUrl:
-      "https://semantic-layer.cloud.getdbt.com/api/graphql?old=1",
+      "https://ab123.semantic-layer.us1.dbt.com/api/graphql?old=1",
     semanticLayerEnvironmentId: "999",
   },
   allowedApps: ["analytics", "design"],
@@ -148,7 +148,7 @@ describe("save-dbt-connection", () => {
       status: "connected",
       environmentId: "123456",
       semanticLayerBaseUrl:
-        "https://semantic-layer.cloud.getdbt.com/api/graphql",
+        "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
     });
     expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith({
       id: undefined,
@@ -160,7 +160,7 @@ describe("save-dbt-connection", () => {
       scopes: [],
       config: {
         semanticLayerBaseUrl:
-          "https://semantic-layer.cloud.getdbt.com/api/graphql",
+          "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
         semanticLayerEnvironmentId: "123456",
       },
       allowedApps: ["analytics"],
@@ -236,7 +236,7 @@ describe("save-dbt-connection", () => {
         status: "connected",
         config: {
           semanticLayerBaseUrl:
-            "https://semantic-layer.cloud.getdbt.com/api/graphql",
+            "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
           semanticLayerEnvironmentId: "123456",
         },
       }),
@@ -301,5 +301,34 @@ describe("save-dbt-connection", () => {
       });
     }
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+  });
+
+  it("keeps a connection on a shared dbt host on its environment, which names the account there", async () => {
+    const shared = "https://semantic-layer.cloud.getdbt.com/api/graphql";
+    mocks.listWorkspaceConnectionsForApp.mockResolvedValue([
+      {
+        ...existingRow,
+        status: "connected",
+        config: {
+          semanticLayerBaseUrl: shared,
+          semanticLayerEnvironmentId: "999",
+        },
+      },
+    ]);
+
+    await expect(
+      action.run(
+        { environmentId: "123456", semanticLayerBaseUrl: shared },
+        {} as never,
+      ),
+    ).rejects.toMatchObject({ errorCode: "dbt_account_locked" });
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+
+    await expect(
+      action.run(
+        { environmentId: "999", semanticLayerBaseUrl: shared },
+        {} as never,
+      ),
+    ).resolves.toMatchObject({ connectionId: "conn_dbt_1" });
   });
 });

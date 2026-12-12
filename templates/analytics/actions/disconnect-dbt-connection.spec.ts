@@ -69,7 +69,7 @@ describe("disconnect-dbt-connection", () => {
 
   it("keeps the org token while another app's dbt row still uses it", async () => {
     mocks.listWorkspaceConnections.mockResolvedValue([
-      { ...row, id: "conn_other_app" },
+      { ...row, id: "conn_other_app", allowedApps: ["content"] },
     ]);
 
     await expect(action.run({}, {} as never)).resolves.toEqual({
@@ -108,9 +108,12 @@ describe("disconnect-dbt-connection", () => {
         errorCode: "dbt_connection_shared",
       });
     }
-    mocks.listWorkspaceConnectionGrants.mockResolvedValueOnce([
-      { connectionId: "conn_dbt_1", appId: "content" },
-    ]);
+    mocks.listWorkspaceConnectionGrants.mockImplementation(
+      async (options: { connectionId?: string }) =>
+        options.connectionId === "conn_dbt_1"
+          ? [{ connectionId: "conn_dbt_1", appId: "content" }]
+          : [],
+    );
     await expect(action.run({}, {} as never)).rejects.toMatchObject({
       errorCode: "dbt_connection_shared",
     });
@@ -118,7 +121,7 @@ describe("disconnect-dbt-connection", () => {
     expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
   });
 
-  it("refuses a connection limited to other people instead of reporting nothing to do", async () => {
+  it("refuses while a connection limited to other people remains, alone or beside a visible one", async () => {
     mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([]);
     mocks.listWorkspaceConnections.mockResolvedValue([row]);
 
@@ -127,10 +130,39 @@ describe("disconnect-dbt-connection", () => {
     });
     expect(mocks.deleteWorkspaceConnection).not.toHaveBeenCalled();
 
-    mocks.listWorkspaceConnections.mockResolvedValue([]);
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([row]);
+    mocks.listWorkspaceConnections.mockResolvedValue([
+      row,
+      { ...row, id: "conn_hidden" },
+    ]);
+    await expect(action.run({}, {} as never)).rejects.toMatchObject({
+      errorCode: "dbt_connection_restricted",
+    });
+    expect(mocks.deleteWorkspaceConnection).not.toHaveBeenCalled();
+  });
+
+  it("removes a token an earlier disconnect left behind once no dbt row remains", async () => {
+    mocks.resolveWorkspaceConnectionsForApp.mockResolvedValue([]);
+
+    await expect(action.run({}, {} as never)).resolves.toEqual({
+      disconnected: false,
+      tokenRemoved: true,
+    });
+    expect(mocks.deleteWorkspaceConnection).not.toHaveBeenCalled();
+    expect(mocks.deleteAppSecret).toHaveBeenCalledWith({
+      key: "DBT_SEMANTIC_LAYER_TOKEN",
+      scope: "org",
+      scopeId: "org_test",
+    });
+
+    mocks.deleteAppSecret.mockClear();
+    mocks.listWorkspaceConnections.mockResolvedValue([
+      { ...row, id: "conn_other_app", allowedApps: ["content"] },
+    ]);
     await expect(action.run({}, {} as never)).resolves.toEqual({
       disconnected: false,
       tokenRemoved: false,
     });
+    expect(mocks.deleteAppSecret).not.toHaveBeenCalled();
   });
 });

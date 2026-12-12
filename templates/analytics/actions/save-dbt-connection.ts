@@ -24,10 +24,23 @@ import {
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
 
 // The account a Semantic Layer URL belongs to; one org token serves one account.
-function accountHost(value: unknown): string | null {
-  return typeof value === "string" && URL.canParse(value.trim())
-    ? new URL(value.trim()).host.toLowerCase()
-    : null;
+// An account host names the account before `semantic-layer`
+// (`ab123.semantic-layer.us1.dbt.com`). A shared host such as
+// `semantic-layer.cloud.getdbt.com` serves every account, so only its
+// environment tells the accounts apart.
+function accountKey(url: unknown, environmentId: unknown): string | null {
+  if (typeof url !== "string" || !URL.canParse(url.trim())) return null;
+  const host = new URL(url.trim()).host.toLowerCase();
+  return host.split(".").indexOf("semantic-layer") > 0
+    ? host
+    : `${host}#${String(environmentId ?? "").trim()}`;
+}
+
+function rowAccountKey(row: { config: Record<string, unknown> }) {
+  return accountKey(
+    row.config[DBT_BASE_URL_CONFIG_KEY],
+    row.config[DBT_ENVIRONMENT_CONFIG_KEY],
+  );
 }
 
 // upsertWorkspaceConnection replaces these lists and account fields outright,
@@ -132,26 +145,23 @@ export default defineAction({
       scope: "org" as const,
       scopeId: admin.orgId,
     };
-    const newAccount = accountHost(baseUrl.value);
+    const newAccount = accountKey(baseUrl.value, environment.value);
 
     // The token is org-wide and belongs to one dbt account, so every dbt row
     // stays on that account. Moving a row would send the saved token to the
     // new account, or a new token to rows still on the old one.
-    if (
-      existing &&
-      accountHost(existing.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount
-    ) {
+    if (existing && rowAccountKey(existing) !== newAccount) {
       fail(
-        "This dbt connection belongs to a different dbt account. Disconnect dbt in Settings → Integrations → dbt Cloud, then set it up again for the new account.",
+        newAccount?.includes("#")
+          ? "On a shared dbt host the environment identifies the dbt account, so this connection's environment cannot change. Disconnect dbt in Settings → Integrations → dbt Cloud, then set it up again."
+          : "This dbt connection belongs to a different dbt account. Disconnect dbt in Settings → Integrations → dbt Cloud, then set it up again for the new account.",
         { errorCode: "dbt_account_locked", statusCode: 409 },
       );
     }
     // Another app's row counts, disabled too, since re-enabling it would send
     // the token.
     const otherAccount = orgRows.find(
-      (row) =>
-        row.id !== existing?.id &&
-        accountHost(row.config[DBT_BASE_URL_CONFIG_KEY]) !== newAccount,
+      (row) => row.id !== existing?.id && rowAccountKey(row) !== newAccount,
     );
     if (otherAccount) {
       fail(

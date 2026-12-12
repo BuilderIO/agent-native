@@ -20,6 +20,14 @@ import {
 } from "../server/lib/dbt-connection.js";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials.js";
 
+function deleteOrgToken(orgId: string) {
+  return deleteAppSecret({
+    key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+    scope: "org",
+    scopeId: orgId,
+  });
+}
+
 export default defineAction({
   mcpAnnotations: {
     readOnlyHint: false,
@@ -56,15 +64,21 @@ export default defineAction({
       );
     }
     const connection = visible.length === 1 ? visible[0] : undefined;
+    const { orgRows, analyticsRows } = await listOrgDbtConnections();
+    // A row granted to Analytics but hidden from this admin would survive the
+    // delete and block setting dbt up again.
+    const visibleIds = new Set(visible.map((row) => row.id));
+    if (analyticsRows.some((row) => !visibleIds.has(row.id))) {
+      fail(
+        "Analytics has a dbt connection limited to other people, so you cannot disconnect it here. Change its access in the workspace's connection settings.",
+        { errorCode: "dbt_connection_restricted", statusCode: 409 },
+      );
+    }
     if (!connection) {
-      const { analyticsRows } = await listOrgDbtConnections();
-      if (analyticsRows.length > 0) {
-        fail(
-          "Analytics' dbt connection is limited to other people, so you cannot disconnect it here. Change its access in the workspace's connection settings.",
-          { errorCode: "dbt_connection_restricted", statusCode: 409 },
-        );
-      }
-      return { disconnected: false, tokenRemoved: false };
+      // A failed cleanup after an earlier delete leaves only the token behind.
+      const tokenRemoved =
+        orgRows.length === 0 ? await deleteOrgToken(admin.orgId) : false;
+      return { disconnected: false, tokenRemoved };
     }
     // Deleting the row also revokes every other app's access to it.
     const otherAppGrants = (
@@ -93,13 +107,7 @@ export default defineAction({
       includeDisabled: true,
     });
     const tokenRemoved =
-      remaining.length === 0
-        ? await deleteAppSecret({
-            key: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-            scope: "org",
-            scopeId: admin.orgId,
-          })
-        : false;
+      remaining.length === 0 ? await deleteOrgToken(admin.orgId) : false;
     return { disconnected, tokenRemoved };
   },
 });
