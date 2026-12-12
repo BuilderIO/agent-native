@@ -83,6 +83,21 @@ describe("agentNative client", () => {
     expect(result.responseText).toBe("ok");
   });
 
+  it("forwards timeout recovery options through the client", async () => {
+    const rt = runtime();
+    const client = createAgentNativeClient({ runtime: rt });
+
+    await client.invoke("briefs", "Create the account brief", {
+      returnRecoverableArtifactsOnTimeout: false,
+    });
+
+    expect(rt.invokeAgent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        returnRecoverableArtifactsOnTimeout: false,
+      }),
+    );
+  });
+
   it("supports object form with agent alias", async () => {
     const rt = runtime();
     const client = createAgentNativeClient({ runtime: rt });
