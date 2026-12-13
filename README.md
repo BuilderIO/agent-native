@@ -6,9 +6,9 @@ Download an open-source app, install a mod, or tell your agent what you want to 
 
 [Download for macOS](https://www.agent-native.com/download) · [Browse apps](https://www.agent-native.com/apps) · [Build an app](#create-an-app)
 
-![FigCraft demo showing an alignment grid being installed and Claude adding a palette switcher to the toolbar](.github/readme/figcraft.gif)
+![FigCraft turns one travel poster into three layouts, then Claude adds a French switcher to the toolbar](.github/readme/figcraft.gif)
 
-_Product preview · In FigCraft, install an alignment grid, then ask Claude to add a palette switcher. One click turns the poster from day to dusk._
+_Concept preview · Install Campaign sizes to make a post, story and cover. Ask Claude to add a language switcher, then translate all three designs in one click._
 
 ## Make an app yours
 
