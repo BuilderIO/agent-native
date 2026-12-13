@@ -1,16 +1,19 @@
 import { expect, it, vi } from "vitest";
 
 import { CouldNotRun } from "./run-outcomes.ts";
-import { ensureSignedIn } from "./run-sign-in.ts";
+import { ensureSignedIn, type SignInPage } from "./run-sign-in.ts";
 
 type Request = { url: string; method: string };
 
 function fakePage(respond: (request: Request, attempt: number) => object) {
   const requests: Request[] = [];
-  const page = {
-    evaluate: vi.fn(async (_fn: unknown, request: Request) => {
+  const page: SignInPage = {
+    evaluate: vi.fn(async (_fn, arg) => {
+      const request = arg as Request;
       requests.push({ url: request.url, method: request.method });
-      return respond(request, requests.length);
+      return respond(request, requests.length) as Awaited<
+        ReturnType<typeof _fn>
+      >;
     }),
   };
   return { page, requests };

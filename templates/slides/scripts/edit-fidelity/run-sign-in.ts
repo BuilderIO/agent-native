@@ -1,22 +1,28 @@
 import { retryInfraOnce } from "./retry-infra.ts";
 import { CouldNotRun } from "./run-outcomes.ts";
 
+type StatusRequest = { url: string; method: string; timeoutMs: number };
+type StatusResult = { status: number } | { timedOut: true };
+
 export type SignInPage = {
-  evaluate: (fn: (arg: any) => Promise<any>, arg: any) => Promise<any>;
+  evaluate: <Arg, Result>(
+    fn: (arg: Arg) => Promise<Result>,
+    arg: Arg,
+  ) => Promise<Result>;
 };
 
 export async function ensureSignedIn(page: SignInPage) {
   const requestStatus = async (url: string, method = "GET") => {
     const timeoutMs = 30_000;
-    const result = await page.evaluate(
-      async ({ url, method, timeoutMs }: any) => {
+    const result = await page.evaluate<StatusRequest, StatusResult>(
+      async ({ url, method, timeoutMs }) => {
         const controller = new AbortController();
         let timeoutId: number | undefined;
         const request = fetch(url, {
           method,
           signal: controller.signal,
-        }).then((response) => ({ status: response.status }));
-        const timeout = new Promise<{ timedOut: true }>((resolve) => {
+        }).then((response): StatusResult => ({ status: response.status }));
+        const timeout = new Promise<StatusResult>((resolve) => {
           timeoutId = window.setTimeout(() => {
             controller.abort();
             resolve({ timedOut: true });
