@@ -128,4 +128,28 @@ describe("designAppSelection", () => {
       })?.kind,
     ).toBe("element");
   });
+
+  it("never returns a blank id or title", () => {
+    expect(
+      designAppSelection({
+        ...base,
+        selectedElement: element({ textContent: undefined, id: "  " }),
+        selectedLayerName: "   ",
+      })?.title,
+    ).toBe("button");
+    expect(
+      designAppSelection({
+        ...base,
+        selectedElement: element({ sourceId: " ", selector: "#node-7" }),
+      })?.id,
+    ).toBe("#node-7");
+    expect(
+      designAppSelection({
+        ...base,
+        files: [{ id: "file-9", filename: " " }],
+        viewMode: "overview",
+        overviewSelectedScreenIds: ["file-9"],
+      })?.title,
+    ).toBe("file-9");
+  });
 });

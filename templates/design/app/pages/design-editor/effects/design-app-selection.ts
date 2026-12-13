@@ -29,10 +29,11 @@ export function designAppSelection({
   activeFileId: string | null | undefined;
 }): AppSelection | null {
   if (!designId) return null;
-  const elementId =
-    selectedElement?.sourceId ??
-    selectedElement?.selector ??
-    selectedElement?.id;
+  const elementId = [
+    selectedElement?.sourceId,
+    selectedElement?.selector,
+    selectedElement?.id,
+  ].find((value) => value?.trim());
   if (
     shouldMirrorSelectedElementToAgentChat(selectedElement) &&
     elementId &&
@@ -40,8 +41,8 @@ export function designAppSelection({
   ) {
     const label =
       selectedElement.textContent?.replace(/\s+/g, " ").trim() ||
-      selectedLayerName ||
-      selectedElement.id ||
+      selectedLayerName?.trim() ||
+      selectedElement.id?.trim() ||
       selectedElement.tagName.toLowerCase();
     const screen = files.find((file) => file.id === activeFileId);
     return {
@@ -66,7 +67,7 @@ export function designAppSelection({
   return {
     id: first.id,
     documentId: designId,
-    title: first.filename,
+    title: first.filename.trim() || first.id,
     kind: "screen",
     ...(overviewSelectedScreenIds.length > 1
       ? { metadata: { selectedScreenCount: overviewSelectedScreenIds.length } }
