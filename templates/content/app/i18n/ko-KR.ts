@@ -2095,6 +2095,9 @@ const overrides = {
     labDependencies: "종속성",
     labDependenciesDescription:
       "컬렉션에 ‘차단 원인’과 ‘차단 대상’ 열을 추가해 각 행이 어떤 행을 기다리는지 표시할 수 있게 합니다.",
+    labSaveCheck: "페이지 저장 확인",
+    labSaveCheckDescription:
+      "입력하는 동안 Content가 저장하는 내용을 새로운 저장 방식이 저장할 내용과 비교합니다. 페이지는 평소대로 저장되며 결과에는 작성한 내용이 포함되지 않습니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",

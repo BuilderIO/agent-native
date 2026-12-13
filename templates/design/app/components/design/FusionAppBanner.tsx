@@ -40,9 +40,6 @@ export function FusionAppBanner({
   const syncMutateRef = useRef(syncMutation.mutate);
   syncMutateRef.current = syncMutation.mutate;
   const syncInFlightRef = useRef(false);
-  const firstPromptHandedOffRef = useRef(false);
-  const tRef = useRef(t);
-  tRef.current = t;
   const runSync = useCallback((): void => {
     if (syncInFlightRef.current) return;
     syncInFlightRef.current = true;
@@ -52,14 +49,12 @@ export function FusionAppBanner({
         onSuccess: (result) => {
           if (
             result.status !== "ready" ||
-            !("firstPromptPending" in result) ||
-            !result.firstPromptPending ||
-            firstPromptHandedOffRef.current
+            !("firstPrompt" in result) ||
+            !result.firstPrompt
           )
             return;
-          firstPromptHandedOffRef.current = true;
           sendToAgentChat({
-            message: tRef.current("fusionApp.banner.firstPromptChat"),
+            message: result.firstPrompt,
             context: JSON.stringify({
               designId,
               next: "send-builder-message with firstPrompt: true",
@@ -135,7 +130,6 @@ export function FusionAppBanner({
                 variant="outline"
                 loading={syncMutation.isPending}
                 onClick={() => {
-                  firstPromptHandedOffRef.current = false;
                   runSync();
                 }}
                 color="gray"

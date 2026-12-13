@@ -123,6 +123,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Offre de l’espace de travail : {{plan}}. Gérer l’offre",
+    organizations: "Organisations",
     inviteCardTitle: "Ajoutez des membres à votre équipe",
     inviteCardDescription: "Invitez votre équipe à concevoir ensemble.",
     dismissInviteCard: "Fermer la carte d'invitation",
@@ -227,6 +228,7 @@ export default {
     },
   },
   common: {
+    cancel: "Annuler",
     loading: "Chargement...",
     genericError: "Quelque chose s'est mal passé",
     notifications: "Notifications",
@@ -1303,6 +1305,7 @@ export default {
       hideFilePanel: "Masquer le panneau des fichiers",
       showFilePanel: "Afficher le panneau des fichiers",
       switchPage: "Changer de page",
+      newPage: "Nouvelle page",
     },
     responsiveInteract: {
       deviceCustom: "Personnalisé · {{width}}×{{height}}",
@@ -1400,6 +1403,11 @@ export default {
       tooLarge:
         "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      liveMenu: {
+        selectForAgent: "Sélectionner pour l’agent",
+        comment: "Commenter",
+        copyToDesign: "Copier dans Design",
+      },
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
@@ -1410,14 +1418,21 @@ export default {
         "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
       codeChanged: "Code modifié",
       codeChangedHint:
-        "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+        "Un agent a modifié le code de ce cadre. Ouvrez-le dans Interact ou actualisez la copie du canevas.",
+      building: "Construction en cours",
+      buildFailed: "Échec de la construction",
       statusUnknown: "Statut inconnu",
+      notInPreview: "Absent de l'aperçu",
+      notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",
       origin: "Capturé depuis",
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
+      refreshFrame: "Actualiser depuis l'app",
+      refreshFrameWarning:
+        "Remplace ce cadre par la page actuelle de l'app. Les modifications faites sur la copie du canevas peuvent être perdues.",
       deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       showOnCanvas: "Afficher sur le canevas",
@@ -1761,6 +1776,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Ignorer la modification",
+      retry: "Réessayer",
       text: "Texte",
       loadError: "Impossible de charger vos modifications",
       truncated: "Seuls les 50 premiers frames sont vérifiés",
@@ -1777,7 +1793,7 @@ export default {
       files: "Fichiers modifiés : {{files}}",
       filesUnknown: "Les fichiers modifiés ne sont pas connus",
       statusLanded: "Appliqué",
-      statusMissed: "Manqué",
+      statusMissed: "Non reçu",
       statusSent: "En attente d'actualisation",
       statusFailed: "Non appliqué",
       switchTitle: "Quitter avec des modifications non construites ?",
@@ -1788,10 +1804,6 @@ export default {
       textFromData:
         "Ce texte provient de données. Demandez à l'agent de le modifier.",
       askAgent: "Demander à l'agent",
-      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
-      turnDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      cancel: "Annuler",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
@@ -3037,6 +3049,8 @@ export default {
     openingDesign: "Ouverture du design...",
     skipToEditor: "Accéder à l’éditeur",
     failedToCreateDesign: "Impossible de créer le design",
+    anStudioFlagUnavailable:
+      "Impossible de charger les paramètres du design. Réessayez dans un instant.",
     describeBuild: "Décrivez ce que vous voulez créer...",
     selected: "{{count}} sélectionné",
     clearVisibleSelection: "Effacer la sélection visible",
@@ -3481,7 +3495,6 @@ export default {
       starting: "Démarrage de votre app…",
       building: "Création de votre app…",
       buildFailed: "Impossible de créer votre app",
-      firstPromptChat: "L’app est lancée. Demande à Builder de la construire.",
       retry: "Réessayer",
     },
     menu: {

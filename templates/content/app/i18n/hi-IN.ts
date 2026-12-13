@@ -2057,6 +2057,9 @@ const overrides = {
     labDependencies: "निर्भरताएँ",
     labDependenciesDescription:
       "किसी संग्रह में “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम जोड़ता है, ताकि हर पंक्ति बता सके कि वह किन पंक्तियों का इंतज़ार कर रही है।",
+    labSaveCheck: "पेज सहेजने की जाँच",
+    labSaveCheckDescription:
+      "आपके लिखते समय Content जो सहेजता है, उसकी तुलना उससे करता है जो सहेजने का नया तरीका सहेजता। आपके पेज पहले की तरह ही सहेजे जाते हैं और नतीजों में आपका लिखा कभी शामिल नहीं होता।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",

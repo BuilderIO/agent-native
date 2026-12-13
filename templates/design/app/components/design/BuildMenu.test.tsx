@@ -62,6 +62,10 @@ async function openMenu(
           designSystemMarks: () => undefined,
           setVariant: () => false,
           dismissAll: () => true,
+          elementsByFrame: {},
+          captureRunIdByFrame: {},
+          capturedAtByFrame: {},
+          captureByFrame: {},
         }}
       />,
     );

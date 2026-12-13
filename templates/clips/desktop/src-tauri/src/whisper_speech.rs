@@ -142,6 +142,7 @@ pub async fn whisper_transcription_start(
     owner: Option<String>,
     run_id: Option<u64>,
     engine: Option<String>,
+    yield_to_active: Option<bool>,
 ) -> Result<(), String> {
     let dictation = owner.as_deref() != Some("meeting");
     let engine = resolve_local_engine(engine.as_deref(), dictation, || {
@@ -164,6 +165,7 @@ pub async fn whisper_transcription_start(
             macos::SessionOwner::from_param(owner),
             run_id,
             engine,
+            yield_to_active.unwrap_or(false),
         )
         .await
     }
@@ -179,6 +181,7 @@ pub async fn whisper_transcription_start(
             owner,
             run_id,
             engine,
+            yield_to_active,
         );
         Err("Whisper transcription is only supported on macOS.".into())
     }
@@ -278,7 +281,8 @@ mod macos {
     use crate::parakeet_live::{AudioTap, LiveDictation};
     use crate::silero_vad::{SpeechCheck, Verdict};
     use crate::speech_capture_ownership::{
-        claim as claim_speech_capture, SpeechCaptureEngine, SpeechCaptureLease, SpeechCaptureOwner,
+        claim as claim_speech_capture, claim_if_idle as claim_speech_capture_if_idle,
+        SpeechCaptureEngine, SpeechCaptureLease, SpeechCaptureOwner,
     };
     use crate::system_audio::macos::{
         start_raw_meeting_capture, start_raw_system_capture, supports_sck_microphone_capture,
@@ -1464,14 +1468,17 @@ mod macos {
         owner: SessionOwner,
         run_id: Option<u64>,
         engine: LocalEngine,
+        yield_to_active: bool,
     ) -> Result<(), String> {
-        let capture_lease = claim_speech_capture(
-            match owner {
-                SessionOwner::Dictation => SpeechCaptureOwner::Dictation,
-                SessionOwner::Meeting => SpeechCaptureOwner::Meeting,
-            },
-            SpeechCaptureEngine::Whisper,
-        )
+        let capture_owner = match owner {
+            SessionOwner::Dictation => SpeechCaptureOwner::Dictation,
+            SessionOwner::Meeting => SpeechCaptureOwner::Meeting,
+        };
+        let capture_lease = if yield_to_active {
+            claim_speech_capture_if_idle(capture_owner, SpeechCaptureEngine::Whisper)
+        } else {
+            claim_speech_capture(capture_owner, SpeechCaptureEngine::Whisper)
+        }
         .map_err(str::to_owned)?;
         {
             let slot = session_slot().lock().map_err(|e| e.to_string())?;

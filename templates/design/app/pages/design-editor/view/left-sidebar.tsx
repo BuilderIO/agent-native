@@ -47,7 +47,7 @@ import type { EditorSourceAndSync } from "../domains/use-editor-source-and-sync"
 import {
   agentPanelAvailable,
   isLeftPanelTab,
-  LEFT_PANEL_TABS,
+  leftPanelTabs,
   type LeftPanelTab,
   showsLeftPanelTabs,
   visibleLeftPanel,
@@ -137,6 +137,7 @@ export function renderLeftSidebar({
     isVisualEditSurface,
     shellMode,
     mode,
+    hostChat,
   } = editorCore;
   const {
     designLeftPanel,
@@ -157,6 +158,7 @@ export function renderLeftSidebar({
         isVisualEditSurface,
         canChatWithAgent: canApplyPendingVisualEditsWithAgent,
       }),
+      hostChat,
     ) ?? "file";
   const tabsShown = showsLeftPanelTabs(mode);
   const panelProps = (panel: DesignLeftPanel) =>
@@ -291,7 +293,7 @@ export function renderLeftSidebar({
                     aria-label={t("designEditor.leftTabs.label")}
                     className="w-full"
                   >
-                    {LEFT_PANEL_TABS.map((panel) => (
+                    {leftPanelTabs(hostChat).map((panel) => (
                       <SegmentedTabsTab
                         key={panel}
                         value={panel}
@@ -369,7 +371,7 @@ export function renderLeftSidebar({
                 activeLeftPanel === "agent" ? "flex" : "hidden",
               )}
             >
-              {hostEmbeddedEditor ? (
+              {hostChat ? null : hostEmbeddedEditor ? (
                 <div ref={attachHostChatSlot} className="min-h-0 flex-1" />
               ) : canApplyPendingVisualEditsWithAgent ? (
                 <MemoAgentChatSurface

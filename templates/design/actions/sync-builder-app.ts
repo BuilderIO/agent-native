@@ -10,6 +10,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { trackAppRunning } from "../server/lib/app-events.js";
 import "../server/db/index.js";
+import { surfaceFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
@@ -266,6 +267,11 @@ export default defineAction({
 
     const pendingEditCount = await countPendingEdits(design);
 
+    const firstPrompt =
+      fusionApp.pendingPrompt && fusionApp.firstPrompt
+        ? await surfaceFirstPrompt(designId, fusionApp.firstPrompt)
+        : null;
+
     return {
       status: "ready" as const,
       previewUrl,
@@ -276,7 +282,7 @@ export default defineAction({
         title: screen.title,
       })),
       pendingEditCount,
-      ...(fusionApp.pendingPrompt ? { firstPromptPending: true as const } : {}),
+      ...(firstPrompt ? { firstPrompt } : {}),
     };
   },
 });

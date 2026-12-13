@@ -2180,6 +2180,9 @@ const overrides = {
     labDependencies: "Dépendances",
     labDependenciesDescription:
       "Ajoute à une collection les colonnes « Bloqué par » et « Bloque », pour qu’une ligne puisse indiquer les lignes qu’elle attend.",
+    labSaveCheck: "Vérification de l’enregistrement",
+    labSaveCheckDescription:
+      "Compare ce que Content enregistre pendant que vous écrivez avec ce que sa nouvelle méthode enregistrerait. Vos pages s’enregistrent comme d’habitude, et les résultats ne contiennent jamais vos textes.",
     labSlashAdvancedCode: "Blocs de code avancés",
     labSlashAdvancedCodeDescription:
       "Ajoutez des blocs de code et d’onglets de code au menu slash.",

@@ -1,5 +1,17 @@
 # @agent-native/otel
 
+## 0.1.58
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.57
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.56
 
 ### Patch Changes

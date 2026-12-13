@@ -118,6 +118,7 @@ export default {
     planPro: "احترافي",
     planEnterprise: "للمؤسسات",
     workspacePlan: "خطة مساحة العمل: {{plan}}. إدارة الخطة",
+    organizations: "المنظمات",
     inviteCardTitle: "أضف أعضاء إلى فريقك",
     inviteCardDescription: "ادعُ زملاءك للتصميم معًا.",
     dismissInviteCard: "إغلاق بطاقة الدعوة",
@@ -220,6 +221,7 @@ export default {
     },
   },
   common: {
+    cancel: "إلغاء",
     loading: "جارٍ التحميل...",
     genericError: "حدث خطأ ما",
     notifications: "الإشعارات",
@@ -1277,6 +1279,7 @@ export default {
       hideFilePanel: "إخفاء لوحة الملفات",
       showFilePanel: "إظهار لوحة الملفات",
       switchPage: "تبديل الصفحة",
+      newPage: "صفحة جديدة",
     },
     responsiveInteract: {
       deviceCustom: "مخصص · {{width}}×{{height}}",
@@ -1384,6 +1387,11 @@ export default {
       tooLarge:
         "هذه الصفحة كبيرة جدًا على الالتقاط. جرّب What's on screen أو Pick a part.",
       nothingPicked: "اختر جزءًا من الصفحة أولًا.",
+      liveMenu: {
+        selectForAgent: "اختيار للوكيل",
+        comment: "تعليق",
+        copyToDesign: "نسخ إلى التصميم",
+      },
       unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
       failed: "تعذّر الالتقاط إلى اللوحة.",
       refreshed: "تم تحديث {{name}} من التطبيق",
@@ -1394,13 +1402,20 @@ export default {
         "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
       codeChanged: "تغيّر الكود",
       codeChangedHint:
-        "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
+        "غيّر وكيل شيفرة هذا الإطار. افتحه في Interact أو حدّث نسخة اللوحة.",
+      building: "جارٍ البناء",
+      buildFailed: "فشل البناء",
       statusUnknown: "الحالة غير معروفة",
+      notInPreview: "غير معروض في المعاينة",
+      notInPreviewAtWidth: "غير معروض في المعاينة بهذا العرض",
       statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
       origin: "تم الالتقاط من",
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
+      refreshFrame: "التحديث من التطبيق",
+      refreshFrameWarning:
+        "يستبدل هذا الإطار بالصفحة الحالية في التطبيق. قد تُفقد التعديلات التي أُجريت على نسخة اللوحة.",
       deleteFrame: "حذف الإطار",
       captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
       showOnCanvas: "إظهار على اللوحة",
@@ -1729,6 +1744,7 @@ export default {
     build: {
       trigger: "تنفيذ",
       dismiss: "تجاهل التغيير",
+      retry: "إعادة المحاولة",
       text: "النص",
       loadError: "تعذّر تحميل تغييراتك",
       truncated: "يتم فحص أول 50 إطارًا فقط بحثًا عن التغييرات",
@@ -1745,7 +1761,7 @@ export default {
       files: "الملفات المتغيرة: {{files}}",
       filesUnknown: "الملفات التي تغيرت غير معروفة",
       statusLanded: "تم التطبيق",
-      statusMissed: "لم يُطبَّق",
+      statusMissed: "لم يصل",
       statusSent: "بانتظار التحديث",
       statusFailed: "لم يُطبَّق",
       switchTitle: "المغادرة مع تغييرات غير مبنية؟",
@@ -1754,9 +1770,6 @@ export default {
       discard: "تجاهل",
       textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
       askAgent: "اسأل الوكيل",
-      turnTitle: "هل تريد بناء تغييراتك قبل سؤال الوكيل؟",
-      turnDescription: "تغييرات ليست في كود التطبيق بعد: {{count}}.",
-      cancel: "إلغاء",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:
@@ -2977,6 +2990,8 @@ export default {
     openingDesign: "جارٍ فتح التصميم...",
     skipToEditor: "الانتقال إلى المحرر",
     failedToCreateDesign: "تعذر إنشاء التصميم",
+    anStudioFlagUnavailable:
+      "تعذر تحميل إعدادات التصميم. حاول مرة أخرى بعد قليل.",
     describeBuild: "صف ما تريد إنشاءه...",
     selected: "تم تحديد {{count}}",
     clearVisibleSelection: "مسح التحديد المرئي",
@@ -3440,7 +3455,6 @@ export default {
       starting: "جارٍ تشغيل تطبيقك…",
       building: "جارٍ إنشاء تطبيقك…",
       buildFailed: "تعذّر إنشاء تطبيقك",
-      firstPromptChat: "التطبيق يعمل الآن. اطلب من Builder بناءه.",
       retry: "إعادة المحاولة",
     },
     menu: {

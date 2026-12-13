@@ -62,6 +62,7 @@ describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
     mocks.track.mockReset();
     mocks.getMissingDefaultPlugins.mockReset();
     resetAppConfigForTests();
+    vi.stubEnv("AGENT_NATIVE_ROUTE_READY_TIMEOUT_MS", "25000");
     defineAppConfig({
       app: { id: "agent-native-crm", slug: "crm" },
       onboarding: {

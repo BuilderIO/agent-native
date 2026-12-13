@@ -53,11 +53,57 @@ describe("createAnthropicEngine", () => {
     vi.stubEnv("AGENT_PROMPT_CACHE_TTL", "1h");
   });
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it("creates engine with correct metadata", () => {
     const engine = createAnthropicEngine({ apiKey: "test-key" });
     expect(engine.name).toBe("anthropic");
     expect(engine.defaultModel).toBe(ANTHROPIC_DEFAULT_MODEL);
     expect(engine.capabilities).toMatchObject(ANTHROPIC_CAPABILITIES);
+  });
+
+  it("sends owned tool-result images as bytes to Anthropic", async () => {
+    const imageData =
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+    const imageUrl =
+      "https://cdn.builder.io/api/v1/image/assets%2Fspace-test%2Fanthropic-shot";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(Buffer.from(imageData, "base64"), {
+            status: 200,
+            headers: { "content-type": "image/png" },
+          }),
+      ),
+    );
+
+    const params = await captureRequestParams({
+      model: "claude-sonnet-5",
+      systemPrompt: "",
+      messages: [
+        {
+          role: "user",
+          content: [
+            {
+              type: "tool-result",
+              toolCallId: "call_1",
+              toolName: "take-design-screenshot",
+              toolInput: "{}",
+              content: "Captured the page.",
+              images: [{ url: imageUrl }],
+            },
+          ],
+        },
+      ],
+      tools: [],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(JSON.stringify(params.messages)).toContain(imageData);
+    expect(JSON.stringify(params.messages)).not.toContain(imageUrl);
   });
 
   async function captureClientOptions(

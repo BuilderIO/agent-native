@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
   update: vi.fn(),
   limits: vi.fn(),
   record: vi.fn(),
+  track: vi.fn(),
+  requester: "pat@example.com",
   asServiceAccount: false,
 }));
 
@@ -17,6 +19,7 @@ vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "pat@example.com",
 }));
 vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: mocks.enabled }));
+vi.mock("./app-events.js", () => ({ trackAppEvent: mocks.track }));
 vi.mock("@agent-native/core/org", () => ({
   resolveOrgIdForEmail: async () => "org-1",
 }));
@@ -36,7 +39,7 @@ vi.mock("./owner-access.js", () => ({
     fn: (caller: string) => Promise<unknown>,
   ) => {
     mocks.asServiceAccount = true;
-    return fn("pat@example.com").finally(() => {
+    return fn(mocks.requester).finally(() => {
       mocks.asServiceAccount = false;
     });
   },
@@ -46,7 +49,9 @@ vi.mock("../db/index.js", () => ({
   getDb: () => ({
     insert: () => ({ values: mocks.insert }),
     update: () => ({
-      set: (row: unknown) => ({ where: () => mocks.update(row) }),
+      set: (row: unknown) => ({
+        where: () => ({ returning: () => mocks.update(row) }),
+      }),
     }),
   }),
 }));
@@ -55,6 +60,7 @@ import {
   outcomeForResult,
   rejectableRunId,
   runFusionAgent,
+  trackAppRunFinished,
   undoableRunIds,
 } from "./app-runs.js";
 
@@ -78,7 +84,12 @@ describe("runFusionAgent", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.enabled.mockResolvedValue(true);
+    mocks.update.mockResolvedValue([{ id: "run-1" }]);
+    mocks.requester = "pat@example.com";
   });
+
+  const tracked = (name: string) =>
+    mocks.track.mock.calls.filter(([event]) => event === name);
 
   it("refuses a run at a limit without sending it", async () => {
     mocks.limits.mockRejectedValueOnce(new Error("an_studio_limit_reached"));
@@ -149,6 +160,191 @@ describe("runFusionAgent", () => {
 
     expect(mocks.send).toHaveBeenCalledOnce();
     expect(mocks.insert).not.toHaveBeenCalled();
+  });
+
+  it("reports one start and one finish for a run, as the person who ran it", async () => {
+    sendWithSteps([]);
+
+    await runFusionAgent(
+      { designId: "d1", kind: "build", buildBatchId: "batch-1" },
+      args,
+    );
+
+    const started = tracked("app_run_started");
+    const finished = tracked("app_run_finished");
+    expect(started).toHaveLength(1);
+    expect(finished).toHaveLength(1);
+    expect(started[0]).toEqual([
+      "app_run_started",
+      expect.objectContaining({
+        output_id: "d1",
+        output_type: "design",
+        run_kind: "build",
+        build_batch_id: "batch-1",
+        is_owner: true,
+      }),
+      { userId: "pat@example.com" },
+    ]);
+    expect(finished[0]?.[1]).toMatchObject({
+      app_run_id: started[0]?.[1].app_run_id,
+      outcome: "completed",
+      ms: expect.any(Number),
+    });
+  });
+
+  it("reports the run with the action's caller and turn when it has them", async () => {
+    sendWithSteps([]);
+    const ctx = {
+      caller: "tool",
+      actionName: "send-builder-message",
+      runId: "agent-run-1",
+      turnId: "turn-1",
+      userEmail: "pat@example.com",
+    } as const;
+
+    await runFusionAgent({ designId: "d1", kind: "interact-chat", ctx }, args);
+
+    expect(
+      mocks.track.mock.calls.map(([name, , source]) => [name, source]),
+    ).toEqual([
+      ["app_run_started", ctx],
+      ["app_run_finished", ctx],
+    ]);
+  });
+
+  it("keeps the run's own user when the action ran as someone else", async () => {
+    sendWithSteps([]);
+    const ctx = {
+      caller: "tool",
+      actionName: "send-builder-message",
+      userEmail: "agent@example.com",
+    } as const;
+
+    await runFusionAgent({ designId: "d1", kind: "interact-chat", ctx }, args);
+
+    expect(mocks.track.mock.calls.map(([, , source]) => source)).toEqual([
+      { userId: "pat@example.com" },
+      { userId: "pat@example.com" },
+    ]);
+  });
+
+  it("leaves the app and run ids out of a private turn's run", async () => {
+    sendWithSteps([]);
+    const ctx = {
+      caller: "tool",
+      actionName: "build-frame-changes",
+      userEmail: "pat@example.com",
+      omitFromPersistedHistory: true,
+    } as const;
+
+    await runFusionAgent(
+      { designId: "d1", kind: "build", buildBatchId: "batch-1", ctx },
+      args,
+    );
+
+    const properties = mocks.track.mock.calls.map(([, props]) => props);
+    expect(properties).toHaveLength(2);
+    for (const props of properties) {
+      expect(props).toMatchObject({ run_kind: "build", is_owner: true });
+      expect(props).not.toHaveProperty("output_id");
+      expect(props).not.toHaveProperty("app_run_id");
+      expect(props).not.toHaveProperty("build_batch_id");
+    }
+  });
+
+  it("reports a run ended outside its own turn with ids unless that turn is private", () => {
+    const run = {
+      id: "run-9",
+      designId: "d1",
+      kind: "build" as const,
+      requestedBy: "sam@example.com",
+      startedAt: "2026-12-10T10:00:00.000Z",
+      buildBatchId: "batch-9",
+    };
+
+    trackAppRunFinished(run, "pat@example.com", "stopped");
+    trackAppRunFinished(run, "pat@example.com", "stopped", undefined, true);
+
+    expect(mocks.track.mock.calls).toEqual([
+      [
+        "app_run_finished",
+        {
+          output_id: "d1",
+          output_type: "design",
+          app_run_id: "run-9",
+          run_kind: "build",
+          is_owner: false,
+          build_batch_id: "batch-9",
+          outcome: "stopped",
+          ms: expect.any(Number),
+        },
+        { userId: "sam@example.com" },
+      ],
+      [
+        "app_run_finished",
+        {
+          output_type: "design",
+          run_kind: "build",
+          is_owner: false,
+          outcome: "stopped",
+          ms: expect.any(Number),
+        },
+        { userId: "sam@example.com" },
+      ],
+    ]);
+  });
+
+  it("marks a run by someone other than the owner", async () => {
+    mocks.requester = "sam@example.com";
+    sendWithSteps([]);
+
+    await runFusionAgent({ designId: "d1", kind: "interact-chat" }, args);
+
+    expect(tracked("app_run_started")[0]?.[1]).toMatchObject({
+      is_owner: false,
+    });
+    expect(tracked("app_run_started")[0]?.[2]).toEqual({
+      userId: "sam@example.com",
+    });
+  });
+
+  it("reports a run whose send threw as failed", async () => {
+    mocks.send.mockRejectedValueOnce(new Error("container unreachable"));
+
+    await expect(
+      runFusionAgent({ designId: "d1", kind: "prompt" }, args),
+    ).rejects.toThrow("container unreachable");
+
+    expect(tracked("app_run_finished")).toEqual([
+      [
+        "app_run_finished",
+        expect.objectContaining({ run_kind: "prompt", outcome: "failed" }),
+        { userId: "pat@example.com" },
+      ],
+    ]);
+  });
+
+  it("reports no finish when Stop already ended the run", async () => {
+    mocks.update.mockResolvedValue([]);
+    sendWithSteps([]);
+
+    await runFusionAgent({ designId: "d1", kind: "interact-chat" }, args);
+
+    expect(tracked("app_run_started")).toHaveLength(1);
+    expect(tracked("app_run_finished")).toEqual([]);
+  });
+
+  it("reports no run for a run refused at a limit or while an-studio is off", async () => {
+    mocks.limits.mockRejectedValueOnce(new Error("an_studio_limit_reached"));
+    await expect(
+      runFusionAgent({ designId: "d1", kind: "build" }, args),
+    ).rejects.toThrow("an_studio_limit_reached");
+
+    mocks.enabled.mockResolvedValue(false);
+    sendWithSteps([]);
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+
+    expect(mocks.track).not.toHaveBeenCalled();
   });
 
   it("logs a fire-and-forget run that reported an error as failed", () => {

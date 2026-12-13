@@ -2118,6 +2118,9 @@ const overrides = {
     labDependencies: "依存関係",
     labDependenciesDescription:
       "コレクションに「ブロック元」と「ブロック先」の列を追加し、各行がどの行を待っているかを示せるようにします。",
+    labSaveCheck: "ページ保存のチェック",
+    labSaveCheckDescription:
+      "入力中に Content が保存する内容を、新しい保存方法で保存される内容と比較します。ページは通常どおり保存され、結果に書いた内容が含まれることはありません。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",

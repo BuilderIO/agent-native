@@ -121,6 +121,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Plano do workspace: {{plan}}. Gerenciar plano",
+    organizations: "Organizações",
     inviteCardTitle: "Adicione membros à sua equipe",
     inviteCardDescription: "Convide colegas para criar juntos.",
     dismissInviteCard: "Dispensar cartão de convite",
@@ -226,6 +227,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancelar",
     loading: "Carregando...",
     genericError: "Algo deu errado",
     notifications: "Notificações",
@@ -1291,6 +1293,7 @@ export default {
       hideFilePanel: "Ocultar painel de arquivos",
       showFilePanel: "Mostrar painel de arquivos",
       switchPage: "Trocar de página",
+      newPage: "Nova página",
     },
     responsiveInteract: {
       deviceCustom: "Personalizado · {{width}}×{{height}}",
@@ -1388,6 +1391,11 @@ export default {
       tooLarge:
         "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
       nothingPicked: "Selecione primeiro uma parte da página.",
+      liveMenu: {
+        selectForAgent: "Selecionar para o agente",
+        comment: "Comentar",
+        copyToDesign: "Copiar para o Design",
+      },
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
       refreshed: "{{name}} atualizado a partir do app",
@@ -1398,14 +1406,21 @@ export default {
         "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
       codeChanged: "Código alterado",
       codeChangedHint:
-        "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
+        "Um agente alterou o código deste quadro. Abra-o no Interact ou atualize a cópia do canvas.",
+      building: "Compilando",
+      buildFailed: "Falha na compilação",
       statusUnknown: "Status desconhecido",
+      notInPreview: "Não está na prévia",
+      notInPreviewAtWidth: "Não está na prévia nesta largura",
       statusUnknownHint:
         "Não foi possível verificar se o código deste quadro mudou.",
       origin: "Capturado de",
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
+      refreshFrame: "Atualizar a partir do app",
+      refreshFrameWarning:
+        "Substitui este quadro pela página atual do app. As edições feitas na cópia do canvas podem ser perdidas.",
       deleteFrame: "Excluir quadro",
       captured: "Capturado no canvas como {{name}}",
       showOnCanvas: "Mostrar no canvas",
@@ -1748,6 +1763,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Descartar alteração",
+      retry: "Tentar novamente",
       text: "Texto",
       loadError: "Não foi possível carregar suas alterações",
       truncated: "Somente os primeiros 50 frames são verificados",
@@ -1764,7 +1780,7 @@ export default {
       files: "Arquivos alterados: {{files}}",
       filesUnknown: "Não se sabe quais arquivos mudaram",
       statusLanded: "Aplicada",
-      statusMissed: "Perdida",
+      statusMissed: "Não chegou",
       statusSent: "Aguardando atualização",
       statusFailed: "Não aplicada",
       switchTitle: "Sair com alterações não construídas?",
@@ -1774,10 +1790,6 @@ export default {
       discard: "Descartar",
       textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
       askAgent: "Perguntar ao agente",
-      turnTitle: "Executar o Build das alterações antes de falar com o agente?",
-      turnDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      cancel: "Cancelar",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:
@@ -3010,6 +3022,8 @@ export default {
     openingDesign: "Abrindo design...",
     skipToEditor: "Ir para o editor",
     failedToCreateDesign: "Não foi possível criar o design",
+    anStudioFlagUnavailable:
+      "Não foi possível carregar as configurações do design. Tente novamente em instantes.",
     describeBuild: "Descreva o que você quer criar...",
     selected: "{{count}} selecionado",
     clearVisibleSelection: "Limpar seleção visível",
@@ -3455,7 +3469,6 @@ export default {
       starting: "Iniciando seu app…",
       building: "Criando seu app…",
       buildFailed: "Não foi possível criar seu app",
-      firstPromptChat: "O app está no ar. Peça ao Builder para construí-lo.",
       retry: "Tentar novamente",
     },
     menu: {

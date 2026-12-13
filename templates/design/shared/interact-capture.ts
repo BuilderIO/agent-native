@@ -13,6 +13,8 @@ export const INTERACT_MARK_RECT = "agent-native:interact-mark-rect";
 export const INTERACT_CANCEL = "agent-native:interact-select-cancel";
 export const INTERACT_CAPTURE_RESULT = "agent-native:interact-capture-result";
 export const INTERACT_REVIEW_WATCH = "agent-native:interact-review-watch";
+export const INTERACT_ALT_STATE = "agent-native:alt-state";
+export const INTERACT_LIVE_CONTEXTMENU = "agent-native:live-contextmenu";
 
 export const CAPTURE_ROOT_ATTRIBUTE = "data-agent-native-capture-root";
 export const CAPTURE_FRAME_STYLE_ATTRIBUTE = "data-agent-native-capture-frame";
@@ -207,12 +209,14 @@ export function parseInteractCaptureApp(
       variant?: unknown;
       tokens?: unknown;
       dataBound?: unknown;
+      text?: unknown;
     };
     const tokens = parseTokens(marks.tokens);
     elements[nodeId] = {
       anchor: { file: anchor.file, line: anchor.line, column: anchor.column },
       ...(boundedString(marks.variant, 64) ? { variant: marks.variant } : {}),
       ...(tokens ? { tokens } : {}),
+      ...(boundedString(marks.text, 80) ? { text: marks.text } : {}),
       ...(Array.isArray(marks.dataBound) && marks.dataBound.includes("text")
         ? { dataBound: ["text"] }
         : {}),

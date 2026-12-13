@@ -3,6 +3,20 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-10
+
+### Improved
+
+- Agents connected over MCP can now query any BigQuery table Analytics' service account can read, including views, instead of a fixed list of datasets.
+- Analytics chats start answering about a second sooner, because data-catalog matching is reused between chats instead of redone each time.
+- Chats start sooner: Analytics no longer re-ranks its reference shortlist with embeddings before each answer.
+- The Analytics agent now sees your live dbt Semantic Layer metrics next to data-dictionary entries when choosing a source, and dbt repository entries are no longer labeled AI-generated.
+
+### Fixed
+
+- Breaking down a rolling dbt metric like weekly active builders for a period such as the 7 days ending a date no longer gets replaced with a date-range error.
+- The Analytics agent now sees every owner-defined dbt metric and the best matches from each data source, so questions like "how many weekly active builders do we have" answer from the dbt metric instead of similar dashboard charts.
+
 ## 2026-12-08
 
 ### Fixed
@@ -1300,13 +1314,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Fixed dashboards and analyses missing a copyable share link
 - Full-page chat keeps the active conversation when moving to and from the sidebar.
 - Show a useful error when saving a dashboard view fails
-
-## 2026-07-21
-
-### Fixed
-
-- Chart series controls stay open while moving from the legend
-- Daily dashboard emails now include every panel reliably, even for large dashboards.
-- Fixed extension updates failing before changes could be applied.
 
 For the full list of updates, see the [changelog folder](./changelog/).
