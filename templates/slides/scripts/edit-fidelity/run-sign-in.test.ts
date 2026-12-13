@@ -22,12 +22,23 @@ function fakePage(respond: (request: Request, attempt: number) => object) {
 type EnsureSignedIn = (page: SignInPage) => Promise<void>;
 
 async function loadEnsureSignedIn(): Promise<EnsureSignedIn> {
-  const module = await import("./run-sign-in.ts").catch(() => null);
-  expect(module?.ensureSignedIn).toBeTypeOf("function");
-  if (typeof module?.ensureSignedIn !== "function") {
+  const result = await import("./run-sign-in.ts").then(
+    (module) => ({ module }),
+    (error: unknown) => ({ error }),
+  );
+  if ("error" in result) {
+    expect(
+      result.error,
+      `could not load ./run-sign-in.ts: ${String(result.error)}`,
+    ).toBeUndefined();
+    throw result.error;
+  }
+  const ensureSignedIn = result.module.ensureSignedIn;
+  expect(ensureSignedIn).toBeTypeOf("function");
+  if (typeof ensureSignedIn !== "function") {
     throw new Error("unreachable: ensureSignedIn is not a function");
   }
-  return module.ensureSignedIn;
+  return ensureSignedIn;
 }
 
 it("retries a timed-out GET status probe once and succeeds", async () => {
