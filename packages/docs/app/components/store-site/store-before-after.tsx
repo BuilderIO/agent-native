@@ -6,22 +6,17 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 const scenes = {
-  riviera: "demo",
+  compact: "compact",
   photocraft: "photoEdit",
-  prompt: "focus",
 } as const;
-export function StoreDemo({
-  scene = "riviera",
-}: {
-  scene?: keyof typeof scenes;
-}) {
+export function StoreDemo({ scene }: { scene: keyof typeof scenes }) {
   const t = useT();
   const ref = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
   const description = t(`store.${scenes[scene]}`);
   const photo = scene === "photocraft";
-  const app = photo ? "PhotoCraft" : "FigCraft";
+  const app = photo ? "PhotoCraft" : "T3 Code";
   const [portrait, setPortrait] = useState(false);
   const src = "/store-preview/" + scene + (photo && portrait ? "-phone" : "");
 
@@ -78,9 +73,9 @@ export function StoreDemo({
         playsInline
         poster={src + (photo ? ".webp" : ".png")}
         src={src + ".mp4"}
-        width={photo ? (portrait ? 720 : 1440) : 1280}
-        height={photo ? (portrait ? 1280 : 900) : 720}
-        preload={scene === "riviera" ? "metadata" : "none"}
+        width={photo ? (portrait ? 720 : 1440) : 510}
+        height={photo ? (portrait ? 1280 : 900) : 780}
+        preload={scene === "compact" ? "metadata" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEmptied={() => setPlaying(false)}

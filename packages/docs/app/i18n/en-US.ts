@@ -2,17 +2,13 @@ const enUS = {
   store: {
     title: "Apps that adapt to every person",
     tagline: "Download and modify apps with agents.",
-    demo: "Concept preview · Change the tools you work with.",
-    steps: "Download. Mod. Prompt.",
+    compactTitle: "T3 Code · Compact rows",
+    demo: "Built into T3 Code in Agent-Native Desktop. Choose Get, review the patch and build a preview. Keep saves it across restarts. Roll back restores the previous layout. Tested on a Mac with the tools already set up.",
     start: "Start with an open-source app you already want to use.",
     browseAll: "Browse all apps",
     photoTitle: "Watch PhotoCraft in action.",
     photoEdit:
       "Use PhotoCraft’s built-in Hue/Saturation adjustment layer to turn the blues teal. Toggle the layer to compare the two versions.",
-    mods: "Mod Store preview",
-    ask: "Ask for the feature you wish you had.",
-    focus:
-      "“Move my toolbar to the top and add a Text only button so I can edit copy without grabbing the artwork.”",
     create: "Create your own app.",
     framework:
       "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
@@ -39,12 +35,7 @@ const enUS = {
     project: "Source project",
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
-    split: "Compare two pages side by side.",
-    dock: "Dock your tools at the top.",
-    textOnly: "Edit text with artwork locked.",
     compact: "Fit more chats in the sidebar.",
-    needsYou: "See only chats waiting on you.",
-    colors: "Color-code layers by type.",
     summaries: {
       figcraft: "Design interfaces and interactive prototypes.",
       photocraft: "Edit photos, masks and layered PSD files.",
