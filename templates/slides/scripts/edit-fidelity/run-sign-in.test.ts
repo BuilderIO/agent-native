@@ -1,0 +1,44 @@
+import { expect, it, vi } from "vitest";
+
+import { CouldNotRun } from "./run-outcomes.ts";
+import { ensureSignedIn } from "./run-sign-in.ts";
+
+type Request = { url: string; method: string };
+
+function fakePage(respond: (request: Request, attempt: number) => object) {
+  const requests: Request[] = [];
+  const page = {
+    evaluate: vi.fn(async (_fn: unknown, request: Request) => {
+      requests.push({ url: request.url, method: request.method });
+      return respond(request, requests.length);
+    }),
+  };
+  return { page, requests };
+}
+
+it("retries a timed-out GET status probe once and succeeds", async () => {
+  const { page, requests } = fakePage((_request, attempt) =>
+    attempt === 1 ? { timedOut: true } : { status: 200 },
+  );
+
+  await expect(ensureSignedIn(page)).resolves.toBeUndefined();
+  expect(requests.map((r) => r.method)).toEqual(["GET", "GET"]);
+});
+
+it("does not retry a timed-out sign-in POST", async () => {
+  const { page, requests } = fakePage((request) =>
+    request.method === "POST" ? { timedOut: true } : { status: 401 },
+  );
+
+  await expect(ensureSignedIn(page)).rejects.toThrow(
+    /POST \/_agent-native\/auth\/local-dev timed out/,
+  );
+  expect(requests.map((r) => r.method)).toEqual(["GET", "POST"]);
+});
+
+it("does not retry an HTTP auth failure after sign-in", async () => {
+  const { page, requests } = fakePage(() => ({ status: 401 }));
+
+  await expect(ensureSignedIn(page)).rejects.toThrow(CouldNotRun);
+  expect(requests.map((r) => r.method)).toEqual(["GET", "POST", "GET"]);
+});
