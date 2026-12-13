@@ -8,7 +8,6 @@ import { useState } from "react";
 
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { StoreDemo } from "./store-before-after";
 import { type App, apps } from "./store-content";
 
 const base = "/apps";
@@ -29,15 +28,6 @@ const panel =
   "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const tile =
   "group flex min-w-0 gap-4 text-[var(--b-text-primary)] no-underline";
-const mods = [
-  ["colors", "Layer colors", "figcraft"],
-  ["dock", "Toolbar position", "figcraft"],
-  ["textOnly", "Text only", "figcraft"],
-  ["split", "Split view", "figcraft"],
-  ["compact", "Compact rows", "t3"],
-  ["needsYou", "Needs you", "t3"],
-] as const;
-
 function appUrl(app: App) {
   return "/apps/store/" + app.id;
 }
@@ -92,51 +82,6 @@ export function AppGrid() {
       {featured
         .map((id) => apps.find((app) => app.id === id))
         .map((app) => app && <AppCard key={app.id} app={app} large />)}
-    </div>
-  );
-}
-
-export function ModGrid({ filter }: { filter?: string }) {
-  const t = useT();
-  return (
-    <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-      {mods
-        .filter((item) => !filter || item[2] === filter)
-        .map(([icon, name, target]) => {
-          const app = apps.find((a) => a.id === target);
-          if (!app) return null;
-          const content = (
-            <>
-              <img
-                loading="lazy"
-                decoding="async"
-                src={asset + "/icons/" + icon + ".svg"}
-                width={56}
-                height={56}
-                alt=""
-                className="size-14 shrink-0 rounded-[14px] shadow-sm"
-              />
-              <div>
-                <h3 className="m-0 mb-1 text-[17px] leading-tight font-medium tracking-[-0.015em] group-hover:underline underline-offset-4">
-                  {name}
-                </h3>
-                <p className={muted}>{t(`store.${icon}`)}</p>
-                <span className="mt-2 block text-[13px] text-[var(--b-text-secondary)]">
-                  {app.name}
-                </span>
-              </div>
-            </>
-          );
-          return filter ? (
-            <div key={icon} className="flex gap-4">
-              {content}
-            </div>
-          ) : (
-            <a key={icon} href={appUrl(app) + "#mods"} className={tile}>
-              {content}
-            </a>
-          );
-        })}
     </div>
   );
 }
@@ -206,14 +151,6 @@ export function StoreApps() {
           )}
         </GridInner>
       </PageSection>
-      {!term && (
-        <PageSection gridLines="edges" id="mods">
-          <GridInner className={panel}>
-            <h2 className={title}>{t("store.mods")}</h2>
-            <ModGrid />
-          </GridInner>
-        </PageSection>
-      )}
       <PageSection gridLines="edges">
         <GridInner className={panel}>
           <h2 className={title}>{t("store.make")}</h2>
@@ -234,7 +171,7 @@ export function StoreApps() {
 
 export function AppDetail({ app }: { app: App }) {
   const t = useT();
-  const hasMods = mods.some((m) => m[2] === app.id);
+
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
@@ -287,20 +224,6 @@ export function AppDetail({ app }: { app: App }) {
               alt={app.name}
               className="w-full h-auto rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
-          )}
-          {hasMods && (
-            <>
-              <h2 className={title + " scroll-mt-24"} id="mods">
-                {t("store.forApp", { app: app.name })}
-              </h2>
-              <ModGrid filter={app.id} />
-            </>
-          )}
-          {app.id === "figcraft" && (
-            <>
-              <p className={muted}>{t("store.demo")}</p>
-              <StoreDemo />
-            </>
           )}
           <h2 className={title}>{t("store.explore")}</h2>
           <div className="grid gap-6 md:grid-cols-3">

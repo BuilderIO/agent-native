@@ -4,17 +4,11 @@ const zhCN = {
   store: {
     title: "适合每个人的应用",
     tagline: "用智能体下载和修改应用。",
-    demo: "概念演示 · 定制你的工具。",
-    steps: "下载、改装、提需求。",
     start: "从你本来就想用的开源应用开始。",
     browseAll: "浏览所有应用",
     photoTitle: "看看 PhotoCraft 如何编辑照片。",
     photoEdit:
       "用 PhotoCraft 内置的色相和饱和度调整图层将蓝色变成青绿色。切换图层的显示状态，对比调整前后的效果。",
-    mods: "模组商店预览",
-    ask: "说出你想要的功能。",
-    focus:
-      "“把工具栏移到顶部，加一个仅文本按钮，这样修改文案时就不会误拖插画。”",
     create: "创建自己的应用。",
     framework:
       "使用 Agent-Native 框架，让人和智能体共享工具和数据，一起定制应用。",
@@ -33,7 +27,6 @@ const zhCN = {
     all: "所有应用",
     get: "下载 Agent-Native",
     source: "查看源码",
-    forApp: "{{app}} 的模组",
     explore: "探索更多",
     open: "打开 {{app}}",
     desktop: "桌面预览版",
@@ -41,12 +34,6 @@ const zhCN = {
     project: "源码项目",
     pause: "暂停 {{app}} 演示",
     play: "播放 {{app}} 演示",
-    split: "并排比较两个页面。",
-    dock: "将工具固定在顶部。",
-    textOnly: "锁定插画，只编辑文本。",
-    compact: "在侧栏中显示更多对话。",
-    needsYou: "只看等你处理的对话。",
-    colors: "按类型给图层着色。",
     summaries: {
       figcraft: "设计界面和交互原型。",
       photocraft: "编辑照片、蒙版和 PSD 图层。",
