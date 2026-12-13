@@ -35,7 +35,9 @@ See more conversations at once in T3 Code. The **Compact rows** mod turns each s
 2. Choose **Get**, review the patch, then select **Build preview**. Choose **Keep** to use the new layout after restarting Desktop.
 3. In **Mods**, choose **Roll back** to restore the previous layout.
 
-On a prepared Apple silicon Mac running signed Desktop 0.2.863, rows shrank from 78 to 28 pixels. Restart and rollback both worked. This test used an existing development setup and skipped the native file picker. First-time setup may require additional tools.
+At the default font size, T3 Code’s standard cards are 78 pixels tall with all details visible. Hiding extra details in T3 Code brings them down to 36 pixels. Compact rows uses 28 pixels per row, with 33 pixels between row starts.
+
+We verified restart and rollback on an Apple silicon Mac running signed Desktop 0.2.863. The test used an existing development setup and skipped the native file picker. First-time setup may require additional tools.
 
 ## Why build agents with UIs?
 
