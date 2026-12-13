@@ -8,9 +8,9 @@ const frFR = {
     steps: "Téléchargez. Modifiez. Demandez.",
     start: "Partez d’une application libre qui vous plaît déjà.",
     browseAll: "Voir toutes les applications",
-    find: "Trouvez le bon mod.",
-    install:
-      "Installez Layer colors pour distinguer textes, formes et illustrations dans le panneau des calques.",
+    photoTitle: "Découvrez PhotoCraft en action.",
+    photoEdit:
+      "Avec le calque de réglage Teinte/Saturation intégré à PhotoCraft, changez les bleus en turquoise. Masquez puis réaffichez le calque pour comparer.",
     mods: "Aperçu de la boutique de mods",
     ask: "Demandez la fonction qui vous manque.",
     focus:
@@ -40,8 +40,8 @@ const frFR = {
     desktop: "Aperçu sur ordinateur",
     web: "Application web",
     project: "Projet source",
-    pause: "Suspendre la démo FigCraft",
-    play: "Lire la démo FigCraft",
+    pause: "Suspendre la démo {{app}}",
+    play: "Lire la démo {{app}}",
     split: "Comparez deux pages côte à côte.",
     dock: "Ancrez vos outils en haut.",
     textOnly: "Modifiez le texte en verrouillant les images.",

@@ -6,9 +6,9 @@ const enUS = {
     steps: "Download. Mod. Prompt.",
     start: "Start with an open-source app you already want to use.",
     browseAll: "Browse all apps",
-    find: "Find a mod that fits.",
-    install:
-      "Install Layer colors. Spot text, shapes and illustrations at a glance in the Layers panel.",
+    photoTitle: "Watch PhotoCraft in action.",
+    photoEdit:
+      "Use PhotoCraft’s built-in Hue/Saturation adjustment layer to turn the blues teal. Toggle the layer to compare the two versions.",
     mods: "Mod Store preview",
     ask: "Ask for the feature you wish you had.",
     focus:
@@ -37,8 +37,8 @@ const enUS = {
     desktop: "Desktop preview",
     web: "Web app",
     project: "Source project",
-    pause: "Pause FigCraft demo",
-    play: "Play FigCraft demo",
+    pause: "Pause {{app}} demo",
+    play: "Play {{app}} demo",
     split: "Compare two pages side by side.",
     dock: "Dock your tools at the top.",
     textOnly: "Edit text with artwork locked.",

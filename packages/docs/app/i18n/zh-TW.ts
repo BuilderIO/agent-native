@@ -6,8 +6,9 @@ const messages = {
     steps: "下載、改裝、提需求。",
     start: "從你原本就想用的開源應用程式開始。",
     browseAll: "瀏覽所有應用程式",
-    find: "找到適合的模組。",
-    install: "安裝 Layer colors，在圖層面板中快速區分文字、形狀和插畫。",
+    photoTitle: "看看 PhotoCraft 如何編輯相片。",
+    photoEdit:
+      "用 PhotoCraft 內建的色相和飽和度調整圖層將藍色變成藍綠色。切換圖層的顯示狀態，比較調整前後的效果。",
     mods: "模組商店預覽",
     ask: "說出你想要的功能。",
     focus:
@@ -36,8 +37,8 @@ const messages = {
     desktop: "桌面預覽版",
     web: "網頁應用程式",
     project: "原始碼專案",
-    pause: "暫停 FigCraft 示範",
-    play: "播放 FigCraft 示範",
+    pause: "暫停 {{app}} 示範",
+    play: "播放 {{app}} 示範",
     split: "並排比較兩個頁面。",
     dock: "將工具固定在頂端。",
     textOnly: "鎖定插畫，只編輯文字。",

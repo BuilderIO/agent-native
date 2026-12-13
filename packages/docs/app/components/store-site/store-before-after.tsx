@@ -5,8 +5,12 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
-const scenes = { riviera: "demo", mod: "install", prompt: "focus" } as const;
-export function FigCraftBeforeAfter({
+const scenes = {
+  riviera: "demo",
+  photocraft: "photoEdit",
+  prompt: "focus",
+} as const;
+export function StoreDemo({
   scene = "riviera",
 }: {
   scene?: keyof typeof scenes;
@@ -16,7 +20,19 @@ export function FigCraftBeforeAfter({
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
   const description = t(`store.${scenes[scene]}`);
-  const src = "/store-preview/" + scene;
+  const photo = scene === "photocraft";
+  const app = photo ? "PhotoCraft" : "FigCraft";
+  const [portrait, setPortrait] = useState(false);
+  const src = "/store-preview/" + scene + (photo && portrait ? "-phone" : "");
+
+  useEffect(() => {
+    if (!photo) return;
+    const phone = window.matchMedia("(max-width: 639px)");
+    const update = () => setPortrait(phone.matches);
+    update();
+    phone.addEventListener("change", update);
+    return () => phone.removeEventListener("change", update);
+  }, [photo]);
 
   useEffect(() => {
     const video = ref.current;
@@ -45,28 +61,31 @@ export function FigCraftBeforeAfter({
 
       reduced.removeEventListener("change", sync);
     };
-  }, []);
+  }, [src]);
 
   return (
     <figure className="relative m-0 w-full min-w-0 overflow-hidden rounded-xl border border-solid border-[var(--b-border-default)] shadow-[0_18px_44px_-20px_rgba(28,30,36,0.26)]">
       <video
+        key={src}
         ref={ref}
         className="block h-auto w-full"
         aria-label={description}
         muted
         loop
         playsInline
-        poster={src + ".png"}
+        poster={src + (photo ? ".webp" : ".png")}
         src={src + ".mp4"}
-        width={1280}
-        height={720}
+        width={photo ? (portrait ? 720 : 1440) : 1280}
+        height={photo ? (portrait ? 1280 : 900) : 720}
         preload={scene === "riviera" ? "metadata" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
       <button
         type="button"
-        aria-label={playing ? t("store.pause") : t("store.play")}
+        aria-label={
+          playing ? t("store.pause", { app }) : t("store.play", { app })
+        }
         className="absolute bottom-3 left-3 grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-black/75 text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2"
         onClick={() => {
           const video = ref.current;
