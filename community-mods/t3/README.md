@@ -1,0 +1,28 @@
+# Community mods for the desktop app
+
+Reviewed source mods that the desktop app lists in its Store. Everything in this directory is public, and nothing here is published automatically.
+
+## Layout
+
+```
+community-mods/t3/<base>/<id>.t3mod.json
+```
+
+- `<base>` is the 40-character app revision the mod was made against. The app only lists mods whose base matches the revision it ships with.
+- `<id>` is the sha256 of the base plus the patch, as written by the app's export.
+
+## Submit a mod
+
+1. In the desktop app, open your mod and choose **Submit for review**. The app saves a `.t3mod.json` file and opens GitHub's upload page for this directory.
+2. Fork this repository from your own GitHub account, add the file under `community-mods/t3/<base>/`, and open a pull request.
+3. A maintainer reviews the patch. The app never uploads anything for you and never needs access to private code.
+
+## Review
+
+`.github/CODEOWNERS` assigns this directory to the maintainers, and normal pull request review applies.
+
+- Merged means listed. The next Refresh in the app shows the mod.
+- Closed means rejected. Nothing is listed.
+- A mod must be a plain git diff that touches only text files under `apps/web/src`, stay within the size limits the app enforces, and say what it changes in its `instructions`.
+
+The app validates every downloaded file again before showing it, so a malformed file is skipped rather than installed.
