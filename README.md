@@ -25,19 +25,13 @@ npx --yes @agent-native/core@latest create my-agent --standalone --template chat
 
 Follow the [getting started guide](https://agent-native.com/docs/getting-started?utm_source=github&utm_medium=referral&utm_content=readme) for a full intro to the framework.
 
-## Optional Desktop example
+## Explore apps on Desktop
 
-See more conversations at once in T3 Code. The **Compact rows** mod turns each sidebar card into a single line and keeps pending approvals visible.
+[Download Agent-Native for macOS](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme) to explore open-source apps. In PhotoCraft, toggle the built-in Hue/Saturation adjustment layer to compare two color treatments without changing the original artwork.
 
-<img src=".github/readme/compact-rows.gif" width="255" alt="The same T3 Code sidebar before and after Compact rows, using sample conversations" />
+![PhotoCraft’s Layers and Properties panels beside a poster as the editor toggles between blue and teal](.github/readme/photocraft.gif)
 
-1. In [Agent-Native for macOS](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme), open T3 Code and find **Compact rows** in its built-in mods.
-2. Choose **Get**, review the patch, then select **Build preview**. Choose **Keep** to use the new layout after restarting Desktop.
-3. In **Mods**, choose **Roll back** to restore the previous layout.
-
-At the default font size, T3 Code’s standard cards are 78 pixels tall with all details visible. Hiding extra details in T3 Code brings them down to 36 pixels. Compact rows uses 28 pixels per row, with 33 pixels between row starts.
-
-We verified restart and rollback on an Apple silicon Mac running signed Desktop 0.2.863. The test used an existing development setup and skipped the native file picker. First-time setup may require additional tools.
+_Manual edit in PhotoCraft 0.24.6 using its built-in tools._
 
 ## Why build agents with UIs?
 
