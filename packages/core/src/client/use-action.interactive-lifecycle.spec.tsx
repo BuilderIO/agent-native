@@ -179,9 +179,8 @@ it("does not request or mint UI proof for an initially hidden surface", async ()
 
 it("loads a rendering Desktop guest without treating a captured frame as interaction", async () => {
   visibility = "hidden";
-  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
-    "AgentNativeDesktop/1",
-  );
+  const userAgent = vi.spyOn(navigator, "userAgent", "get");
+  userAgent.mockReturnValue("AgentNativeDesktop/1");
   const original = Object.getOwnPropertyDescriptor(
     Document.prototype,
     "visibilityState",
@@ -195,6 +194,10 @@ it("loads a rendering Desktop guest without treating a captured frame as interac
     await mount("outside-pane");
     expect(requests("outside-pane")).toHaveLength(0);
     document.documentElement.dataset.agentNativeHostChat = "desktop";
+    userAgent.mockReturnValue("Chrome/156");
+    await mount("ordinary-browser");
+    expect(requests("ordinary-browser")).toHaveLength(0);
+    userAgent.mockReturnValue("AgentNativeDesktop/1");
     await mount("captured");
     expect(
       requests("captured").map(({ headers }) =>
