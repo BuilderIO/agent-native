@@ -2372,6 +2372,8 @@ const esES = {
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Descargar instalador",
     downloadStarted: "Descarga iniciada",
+    installMac:
+      "Abre el archivo .dmg descargado, arrastra Agent-Native a Aplicaciones y ábrelo desde allí.",
     downloadAgain: "¿No funcionó? Intenta descargar de nuevo",
     loadError: "No se pudo cargar el instalador de escritorio más reciente.",
     mountError:

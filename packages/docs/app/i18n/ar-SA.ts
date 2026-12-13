@@ -2329,6 +2329,8 @@ const arSA = {
     openDesktop: "افتح Agent-Native",
     downloadInstaller: "تنزيل المثبّت",
     downloadStarted: "بدأ التنزيل",
+    installMac:
+      "افتح ملف ‎.dmg الذي نزّلته، واسحب Agent-Native إلى مجلد التطبيقات ثم افتحه من هناك.",
     downloadAgain: "ألم ينجح؟ حاول التنزيل مرة أخرى",
     loadError: "تعذر تحميل أحدث مثبّت لسطح المكتب.",
     mountError:

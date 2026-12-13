@@ -2265,6 +2265,8 @@ const messages = {
     openDesktop: "開啟 Agent-Native",
     downloadInstaller: "下載安裝程式",
     downloadStarted: "已開始下載",
+    installMac:
+      "打開下載的 .dmg 檔案，將 Agent-Native 拖到「應用程式」檔案夾，再從該處開啟。",
     downloadAgain: "沒有成功？再試一次下載",
     loadError: "無法載入最新桌面安裝程式。",
     mountError:

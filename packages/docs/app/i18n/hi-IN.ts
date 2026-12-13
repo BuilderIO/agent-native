@@ -2322,6 +2322,8 @@ const hiIN = {
     openDesktop: "Agent-Native खोलें",
     downloadInstaller: "Installer डाउनलोड करें",
     downloadStarted: "डाउनलोड शुरू हो गया",
+    installMac:
+      "डाउनलोड की गई .dmg फ़ाइल खोलें, Agent-Native को Applications में खींचें और वहीं से खोलें।",
     downloadAgain: "काम नहीं किया? फिर से डाउनलोड करें",
     loadError: "नवीनतम desktop installer लोड नहीं हो सका।",
     mountError:

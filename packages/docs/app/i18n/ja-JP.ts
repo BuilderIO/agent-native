@@ -2340,6 +2340,8 @@ const jaJP = {
     openDesktop: "Agent-Native を開く",
     downloadInstaller: "インストーラーをダウンロード",
     downloadStarted: "ダウンロードを開始しました",
+    installMac:
+      "ダウンロードした .dmg ファイルを開き、Agent-Native を「アプリケーション」にドラッグして、そこから起動します。",
     downloadAgain: "うまくいきませんでしたか？もう一度ダウンロード",
     loadError: "最新のデスクトップインストーラーを読み込めませんでした。",
     mountError:

@@ -2361,6 +2361,8 @@ const ptBR = {
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Baixar instalador",
     downloadStarted: "Download iniciado",
+    installMac:
+      "Abra o arquivo .dmg baixado, arraste o Agent-Native para Aplicativos e abra o app nessa pasta.",
     downloadAgain: "Não funcionou? Tente baixar novamente",
     loadError: "Não foi possível carregar o instalador desktop mais recente.",
     mountError:

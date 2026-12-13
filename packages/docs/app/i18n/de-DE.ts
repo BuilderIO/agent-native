@@ -2375,6 +2375,8 @@ const deDE = {
     openDesktop: "Agent-Native öffnen",
     downloadInstaller: "Installer herunterladen",
     downloadStarted: "Download gestartet",
+    installMac:
+      "Öffne die heruntergeladene .dmg-Datei, ziehe Agent-Native in den Ordner „Programme“ und öffne die App dort.",
     downloadAgain: "Hat es nicht funktioniert? Erneut herunterladen",
     loadError: "Der neueste Desktop-Installer konnte nicht geladen werden.",
     mountError:
