@@ -8,8 +8,9 @@ const zhCN = {
     steps: "下载、改装、提需求。",
     start: "从你本来就想用的开源应用开始。",
     browseAll: "浏览所有应用",
-    find: "找到合适的模组。",
-    install: "安装 Layer colors，在图层面板中一眼区分文本、形状和插画。",
+    photoTitle: "看看 PhotoCraft 如何编辑照片。",
+    photoEdit:
+      "用 PhotoCraft 内置的色相和饱和度调整图层将蓝色变成青绿色。切换图层的显示状态，对比调整前后的效果。",
     mods: "模组商店预览",
     ask: "说出你想要的功能。",
     focus:
@@ -38,8 +39,8 @@ const zhCN = {
     desktop: "桌面预览版",
     web: "网页应用",
     project: "源码项目",
-    pause: "暂停 FigCraft 演示",
-    play: "播放 FigCraft 演示",
+    pause: "暂停 {{app}} 演示",
+    play: "播放 {{app}} 演示",
     split: "并排比较两个页面。",
     dock: "将工具固定在顶部。",
     textOnly: "锁定插画，只编辑文本。",

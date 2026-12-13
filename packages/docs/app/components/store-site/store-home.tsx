@@ -3,7 +3,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { AppGrid, ModGrid } from "./store-apps";
-import { FigCraftBeforeAfter } from "./store-before-after";
+import { StoreDemo } from "./store-before-after";
 import { StoreCtas } from "./store-parts";
 
 const section =
@@ -28,7 +28,7 @@ export function StoreHome() {
           <p className={body}>{t("store.tagline")}</p>
           <StoreCtas />
           <div className="mt-[var(--spacing-6)] w-full max-w-[1040px]">
-            <FigCraftBeforeAfter />
+            <StoreDemo />
             <p className="mt-4 mb-0 text-sm text-[var(--b-text-secondary)]">
               {t("store.demo")}
             </p>
@@ -53,20 +53,24 @@ export function StoreHome() {
         </GridInner>
       </PageSection>
 
+      <PageSection gridLines="edges" aria-labelledby="store-photo">
+        <GridInner className={section}>
+          <div className="flex flex-col gap-3">
+            <h2 className={heading} id="store-photo">
+              {t("store.photoTitle")}
+            </h2>
+            <p className={body}>{t("store.photoEdit")}</p>
+          </div>
+          <div className="mx-auto w-full max-w-[360px] sm:max-w-[1040px]">
+            <StoreDemo scene="photocraft" />
+          </div>
+        </GridInner>
+      </PageSection>
       <PageSection gridLines="edges" aria-labelledby="store-mods">
         <GridInner className={section}>
-          <div className="grid items-center gap-[var(--spacing-10)] md:grid-cols-[0.8fr_1.2fr]">
-            <div className="flex flex-col gap-4">
-              <h2 className={heading} id="store-mods">
-                {t("store.find")}
-              </h2>
-              <p className={body}>{t("store.install")}</p>
-            </div>
-            <FigCraftBeforeAfter scene="mod" />
-          </div>
-          <h3 className="mt-5 mb-0 text-[length:var(--b-t-heading-4)] font-medium tracking-[-0.02em] text-[var(--b-text-primary)]">
+          <h2 id="store-mods" className={heading}>
             {t("store.mods")}
-          </h3>
+          </h2>
           <ModGrid />
         </GridInner>
       </PageSection>
@@ -77,7 +81,7 @@ export function StoreHome() {
             <h2 className={heading}>{t("store.ask")}</h2>
             <p className={body}>{t("store.focus")}</p>
           </div>
-          <FigCraftBeforeAfter scene="prompt" />
+          <StoreDemo scene="prompt" />
         </GridInner>
       </PageSection>
 

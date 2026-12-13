@@ -8,9 +8,9 @@ const esES = {
     steps: "Descarga. Modifica. Pide.",
     start: "Empieza con una aplicación de código abierto que ya quieras usar.",
     browseAll: "Ver todas las aplicaciones",
-    find: "Encuentra tu mod ideal.",
-    install:
-      "Instala Layer colors para distinguir texto, formas e ilustraciones en el panel de capas.",
+    photoTitle: "Mira PhotoCraft en acción.",
+    photoEdit:
+      "Usa la capa de ajuste de tono y saturación de PhotoCraft para cambiar los azules a verde azulado. Oculta y muestra la capa para comparar.",
     mods: "Vista previa de la tienda de mods",
     ask: "Pide la función que te falta.",
     focus:
@@ -40,8 +40,8 @@ const esES = {
     desktop: "Vista previa de escritorio",
     web: "Aplicación web",
     project: "Proyecto original",
-    pause: "Pausar demo de FigCraft",
-    play: "Reproducir demo de FigCraft",
+    pause: "Pausar demo de {{app}}",
+    play: "Reproducir demo de {{app}}",
     split: "Compara dos páginas en paralelo.",
     dock: "Fija las herramientas arriba.",
     textOnly: "Edita texto con las imágenes bloqueadas.",

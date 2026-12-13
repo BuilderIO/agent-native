@@ -8,9 +8,9 @@ const jaJP = {
     steps: "ダウンロード。改造。リクエスト。",
     start: "使ってみたいオープンソースのアプリから始めましょう。",
     browseAll: "すべてのアプリを見る",
-    find: "ぴったりのModを探そう。",
-    install:
-      "Layer colors でレイヤーパネルの文字、図形、イラストを見分けられます。",
+    photoTitle: "PhotoCraft の操作を見てみよう。",
+    photoEdit:
+      "PhotoCraft 標準の色相・彩度調整レイヤーで青を青緑に変えます。レイヤーの表示を切り替えて違いを比べましょう。",
     mods: "Modストアのプレビュー",
     ask: "欲しかった機能を頼んでみよう。",
     focus:
@@ -40,8 +40,8 @@ const jaJP = {
     desktop: "デスクトッププレビュー",
     web: "ウェブアプリ",
     project: "元のプロジェクト",
-    pause: "FigCraft デモを一時停止",
-    play: "FigCraft デモを再生",
+    pause: "{{app}} デモを一時停止",
+    play: "{{app}} デモを再生",
     split: "2ページを並べて比較。",
     dock: "ツールを上部に固定。",
     textOnly: "画像をロックして文字を編集。",

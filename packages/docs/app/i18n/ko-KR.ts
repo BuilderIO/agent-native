@@ -8,8 +8,9 @@ const koKR = {
     steps: "다운로드하고 수정하고 요청하세요.",
     start: "이미 써 보고 싶었던 오픈 소스 앱으로 시작하세요.",
     browseAll: "모든 앱 보기",
-    find: "나에게 맞는 모드를 찾아보세요.",
-    install: "Layer colors로 레이어 패널에서 텍스트와 도형, 그림을 구분하세요.",
+    photoTitle: "PhotoCraft 편집 과정 보기",
+    photoEdit:
+      "PhotoCraft에 내장된 색조·채도 조정 레이어로 파란색을 청록색으로 바꿔 보세요. 레이어를 켜고 끄며 비교할 수 있습니다.",
     mods: "모드 스토어 미리보기",
     ask: "원하던 기능을 요청하세요.",
     focus:
@@ -39,8 +40,8 @@ const koKR = {
     desktop: "데스크톱 미리보기",
     web: "웹 앱",
     project: "원본 프로젝트",
-    pause: "FigCraft 데모 일시 정지",
-    play: "FigCraft 데모 재생",
+    pause: "{{app}} 데모 일시 정지",
+    play: "{{app}} 데모 재생",
     split: "두 페이지 나란히 비교.",
     dock: "도구를 상단에 고정.",
     textOnly: "그림을 잠그고 글만 편집.",

@@ -8,7 +8,7 @@ import { useState } from "react";
 
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { FigCraftBeforeAfter } from "./store-before-after";
+import { StoreDemo } from "./store-before-after";
 import { type App, apps } from "./store-content";
 
 const base = "/apps";
@@ -299,7 +299,7 @@ export function AppDetail({ app }: { app: App }) {
           {app.id === "figcraft" && (
             <>
               <p className={muted}>{t("store.demo")}</p>
-              <FigCraftBeforeAfter />
+              <StoreDemo />
             </>
           )}
           <h2 className={title}>{t("store.explore")}</h2>

@@ -8,9 +8,9 @@ const deDE = {
     steps: "Laden. Anpassen. Fragen.",
     start: "Starte mit einer Open-Source-App, die du ohnehin nutzen möchtest.",
     browseAll: "Alle Apps ansehen",
-    find: "Finde den passenden Mod.",
-    install:
-      "Installiere Layer colors, um Text, Formen und Illustrationen in der Ebenenliste sofort zu erkennen.",
+    photoTitle: "PhotoCraft in Aktion",
+    photoEdit:
+      "Mit der Einstellungsebene für Farbton und Sättigung in PhotoCraft wird Blau zu Türkis. Blende die Ebene zum Vergleich aus und wieder ein.",
     mods: "Vorschau des Mod-Katalogs",
     ask: "Wünsch dir eine Funktion.",
     focus:
@@ -40,8 +40,8 @@ const deDE = {
     desktop: "Desktop-Vorschau",
     web: "Webanwendung",
     project: "Quellprojekt",
-    pause: "FigCraft-Demo pausieren",
-    play: "FigCraft-Demo abspielen",
+    pause: "{{app}}-Demo pausieren",
+    play: "{{app}}-Demo abspielen",
     split: "Zwei Seiten nebeneinander vergleichen.",
     dock: "Werkzeuge oben andocken.",
     textOnly: "Text bei gesperrten Bildern bearbeiten.",

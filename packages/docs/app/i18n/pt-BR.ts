@@ -8,9 +8,9 @@ const ptBR = {
     steps: "Baixe. Modifique. Peça.",
     start: "Comece com um aplicativo de código aberto que você já quer usar.",
     browseAll: "Ver todos os aplicativos",
-    find: "Encontre o mod ideal.",
-    install:
-      "Instale Layer colors para distinguir textos, formas e ilustrações no painel de camadas.",
+    photoTitle: "Veja o PhotoCraft em ação.",
+    photoEdit:
+      "Use a camada de ajuste de matiz e saturação do PhotoCraft para transformar os azuis em verde-azulado. Oculte e exiba a camada para comparar.",
     mods: "Prévia da loja de mods",
     ask: "Peça o recurso que você queria.",
     focus:
@@ -40,8 +40,8 @@ const ptBR = {
     desktop: "Prévia para desktop",
     web: "Aplicativo web",
     project: "Projeto original",
-    pause: "Pausar demonstração do FigCraft",
-    play: "Reproduzir demonstração do FigCraft",
+    pause: "Pausar demonstração do {{app}}",
+    play: "Reproduzir demonstração do {{app}}",
     split: "Compare duas páginas lado a lado.",
     dock: "Fixe as ferramentas no topo.",
     textOnly: "Edite o texto com a arte bloqueada.",
