@@ -4,8 +4,6 @@ const koKR = {
   store: {
     title: "한 사람 한 사람에게 맞춰지는 앱",
     tagline: "에이전트와 함께 앱을 다운로드하고 수정하세요.",
-    compactTitle: "T3 Code의 간결한 행 보기",
-    demo: "Agent-Native Desktop의 T3 Code에 내장되어 있습니다. Get을 선택하고 패치를 확인한 후 미리 보기를 빌드하세요. Keep은 재시작 후에도 레이아웃을 유지하고 Roll back은 이전 상태로 복원합니다. 도구가 설치된 Mac에서 테스트했습니다.",
     start: "이미 써 보고 싶었던 오픈 소스 앱으로 시작하세요.",
     browseAll: "모든 앱 보기",
     photoTitle: "PhotoCraft 편집 과정 보기",
@@ -30,7 +28,6 @@ const koKR = {
     all: "모든 앱",
     get: "Agent-Native 다운로드",
     source: "소스 보기",
-    forApp: "{{app}} 모드",
     explore: "더 둘러보기",
     open: "{{app}} 열기",
     desktop: "데스크톱 미리보기",
@@ -38,7 +35,6 @@ const koKR = {
     project: "원본 프로젝트",
     pause: "{{app}} 데모 일시 정지",
     play: "{{app}} 데모 재생",
-    compact: "사이드바에 더 많은 대화 표시.",
     summaries: {
       figcraft: "인터페이스와 인터랙티브 프로토타입 설계.",
       photocraft: "사진과 마스크, PSD 레이어 편집.",

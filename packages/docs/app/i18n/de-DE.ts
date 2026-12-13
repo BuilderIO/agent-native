@@ -4,8 +4,6 @@ const deDE = {
   store: {
     title: "Apps, die sich jedem Menschen anpassen",
     tagline: "Apps mit Agenten herunterladen und anpassen.",
-    compactTitle: "Kompakte Zeilen in T3 Code",
-    demo: "In T3 Code auf Agent-Native Desktop integriert. Wähle „Get“, prüfe den Patch und erstelle eine Vorschau. „Keep“ speichert das Layout über Neustarts hinweg. „Roll back“ stellt das vorige Layout wieder her. Auf einem bereits eingerichteten Mac getestet.",
     start: "Starte mit einer Open-Source-App, die du ohnehin nutzen möchtest.",
     browseAll: "Alle Apps ansehen",
     photoTitle: "PhotoCraft in Aktion",
@@ -30,7 +28,6 @@ const deDE = {
     all: "Alle Apps",
     get: "Agent-Native herunterladen",
     source: "Quellcode ansehen",
-    forApp: "Mods für {{app}}",
     explore: "Mehr entdecken",
     open: "{{app}} öffnen",
     desktop: "Desktop-Vorschau",
@@ -38,7 +35,6 @@ const deDE = {
     project: "Quellprojekt",
     pause: "{{app}}-Demo pausieren",
     play: "{{app}}-Demo abspielen",
-    compact: "Mehr Chats in der Seitenleiste anzeigen.",
     summaries: {
       figcraft: "Gestalte Oberflächen und interaktive Prototypen.",
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",

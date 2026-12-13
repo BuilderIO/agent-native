@@ -2,8 +2,6 @@ const messages = {
   store: {
     title: "適合每個人的應用程式",
     tagline: "用代理下載及修改應用程式。",
-    compactTitle: "T3 Code 精簡列高",
-    demo: "Agent-Native Desktop 的 T3 Code 已內建此功能。選擇 Get，檢查修補程式並建置預覽。Keep 可在重新啟動後保留版面，Roll back 可還原先前的版面。測試使用已設定好工具的 Mac。",
     start: "從你原本就想用的開源應用程式開始。",
     browseAll: "瀏覽所有應用程式",
     photoTitle: "看看 PhotoCraft 如何編輯相片。",
@@ -27,7 +25,6 @@ const messages = {
     all: "所有應用程式",
     get: "下載 Agent-Native",
     source: "檢視原始碼",
-    forApp: "{{app}} 的模組",
     explore: "探索更多",
     open: "開啟 {{app}}",
     desktop: "桌面預覽版",
@@ -35,7 +32,6 @@ const messages = {
     project: "原始碼專案",
     pause: "暫停 {{app}} 示範",
     play: "播放 {{app}} 示範",
-    compact: "在側欄顯示更多對話。",
     summaries: {
       figcraft: "設計介面和互動原型。",
       photocraft: "編輯相片、遮色片和 PSD 圖層。",

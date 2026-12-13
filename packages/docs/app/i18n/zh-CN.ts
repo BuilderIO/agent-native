@@ -4,8 +4,6 @@ const zhCN = {
   store: {
     title: "适合每个人的应用",
     tagline: "用智能体下载和修改应用。",
-    compactTitle: "T3 Code 紧凑行布局",
-    demo: "Agent-Native Desktop 中的 T3 Code 已内置此功能。选择 Get，检查补丁并构建预览。Keep 可在重启后保留布局，Roll back 可恢复之前的布局。测试在已配置好工具的 Mac 上完成。",
     start: "从你本来就想用的开源应用开始。",
     browseAll: "浏览所有应用",
     photoTitle: "看看 PhotoCraft 如何编辑照片。",
@@ -29,7 +27,6 @@ const zhCN = {
     all: "所有应用",
     get: "下载 Agent-Native",
     source: "查看源码",
-    forApp: "{{app}} 的模组",
     explore: "探索更多",
     open: "打开 {{app}}",
     desktop: "桌面预览版",
@@ -37,7 +34,6 @@ const zhCN = {
     project: "源码项目",
     pause: "暂停 {{app}} 演示",
     play: "播放 {{app}} 演示",
-    compact: "在侧栏中显示更多对话。",
     summaries: {
       figcraft: "设计界面和交互原型。",
       photocraft: "编辑照片、蒙版和 PSD 图层。",

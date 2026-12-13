@@ -4,8 +4,6 @@ const frFR = {
   store: {
     title: "Des applications qui s’adaptent à chacun",
     tagline: "Téléchargez et modifiez des applications avec des agents.",
-    compactTitle: "Lignes compactes dans T3 Code",
-    demo: "Inclus dans T3 Code sur Agent-Native Desktop. Choisissez Get, vérifiez le correctif et créez un aperçu. Keep conserve la disposition au redémarrage. Roll back rétablit la précédente. Testé sur un Mac déjà configuré.",
     start: "Partez d’une application libre qui vous plaît déjà.",
     browseAll: "Voir toutes les applications",
     photoTitle: "Découvrez PhotoCraft en action.",
@@ -30,7 +28,6 @@ const frFR = {
     all: "Toutes les applications",
     get: "Télécharger Agent-Native",
     source: "Voir le code source",
-    forApp: "Mods pour {{app}}",
     explore: "À découvrir aussi",
     open: "Ouvrir {{app}}",
     desktop: "Aperçu sur ordinateur",
@@ -38,7 +35,6 @@ const frFR = {
     project: "Projet source",
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
-    compact: "Affichez plus de discussions dans le volet latéral.",
     summaries: {
       figcraft: "Créez des interfaces et prototypes interactifs.",
       photocraft: "Retouchez photos, masques et calques PSD.",

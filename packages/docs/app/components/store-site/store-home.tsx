@@ -2,8 +2,8 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight } from "@tabler/icons-react";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { AppGrid, CompactExample } from "./store-apps";
-import { StoreDemo } from "./store-before-after";
+import { AppGrid } from "./store-apps";
+import { PhotoCraftDemo } from "./store-before-after";
 import { StoreCtas } from "./store-parts";
 
 const section =
@@ -29,12 +29,6 @@ export function StoreHome() {
           <StoreCtas />
         </GridInner>
       </PageSection>
-      <PageSection gridLines="edges" aria-labelledby="mods">
-        <GridInner className={section}>
-          <CompactExample />
-        </GridInner>
-      </PageSection>
-
       <PageSection gridLines="edges" aria-labelledby="store-apps">
         <GridInner className={section}>
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -61,7 +55,7 @@ export function StoreHome() {
             <p className={body}>{t("store.photoEdit")}</p>
           </div>
           <div className="mx-auto w-full max-w-[360px] sm:max-w-[1040px]">
-            <StoreDemo scene="photocraft" />
+            <PhotoCraftDemo />
           </div>
         </GridInner>
       </PageSection>

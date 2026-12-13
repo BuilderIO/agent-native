@@ -2,8 +2,6 @@ const enUS = {
   store: {
     title: "Apps that adapt to every person",
     tagline: "Download and modify apps with agents.",
-    compactTitle: "T3 Code · Compact rows",
-    demo: "Built into T3 Code in Agent-Native Desktop. Choose Get, review the patch and build a preview. Keep saves it across restarts. Roll back restores the previous layout. Tested on a Mac with the tools already set up.",
     start: "Start with an open-source app you already want to use.",
     browseAll: "Browse all apps",
     photoTitle: "Watch PhotoCraft in action.",
@@ -27,7 +25,6 @@ const enUS = {
     all: "All apps",
     get: "Download Agent-Native",
     source: "View source",
-    forApp: "Mods for {{app}}",
     explore: "More to explore",
     open: "Open {{app}}",
     desktop: "Desktop preview",
@@ -35,7 +32,6 @@ const enUS = {
     project: "Source project",
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
-    compact: "Fit more chats in the sidebar.",
     summaries: {
       figcraft: "Design interfaces and interactive prototypes.",
       photocraft: "Edit photos, masks and layered PSD files.",

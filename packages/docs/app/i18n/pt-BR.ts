@@ -4,8 +4,6 @@ const ptBR = {
   store: {
     title: "Aplicativos que se adaptam a cada pessoa",
     tagline: "Baixe e modifique aplicativos com agentes.",
-    compactTitle: "Linhas compactas no T3 Code",
-    demo: "Incluído no T3 Code no Agent-Native Desktop. Escolha Get, revise o patch e gere uma prévia. Keep mantém o layout após reiniciar. Roll back restaura o anterior. Testado em um Mac já configurado.",
     start: "Comece com um aplicativo de código aberto que você já quer usar.",
     browseAll: "Ver todos os aplicativos",
     photoTitle: "Veja o PhotoCraft em ação.",
@@ -30,7 +28,6 @@ const ptBR = {
     all: "Todos os aplicativos",
     get: "Baixar Agent-Native",
     source: "Ver código-fonte",
-    forApp: "Mods para {{app}}",
     explore: "Explore mais",
     open: "Abrir {{app}}",
     desktop: "Prévia para desktop",
@@ -38,7 +35,6 @@ const ptBR = {
     project: "Projeto original",
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
-    compact: "Veja mais conversas na barra lateral.",
     summaries: {
       figcraft: "Crie interfaces e protótipos interativos.",
       photocraft: "Edite fotos, máscaras e camadas PSD.",

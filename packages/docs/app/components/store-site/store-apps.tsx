@@ -8,28 +8,19 @@ import { useState } from "react";
 
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { StoreDemo } from "./store-before-after";
 import { type App, apps } from "./store-content";
 
 const base = "/apps";
 const asset = "/store-preview";
 const featured = [
-  "t3",
   "figcraft",
-  "photocraft",
   "filmcraft",
-  "designcraft",
-  "lightcraft",
-];
-const captures = [
-  "figcraft",
   "photocraft",
-  "filmcraft",
   "designcraft",
   "lightcraft",
   "effectcraft",
-  "wordcraft",
 ];
+const captures = [...featured, "wordcraft"];
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
 const muted = "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
@@ -91,33 +82,6 @@ export function AppGrid() {
       {featured
         .map((id) => apps.find((app) => app.id === id))
         .map((app) => app && <AppCard key={app.id} app={app} large />)}
-    </div>
-  );
-}
-
-export function CompactExample({ detail = false }: { detail?: boolean }) {
-  const t = useT();
-  return (
-    <div className="mx-auto grid w-full max-w-[800px] items-center justify-items-center gap-8 md:grid-cols-[1fr_260px]">
-      <div className="flex flex-col gap-4">
-        <h2 className={title} id="mods">
-          {t("store.compactTitle")}
-        </h2>
-        <p className={muted}>{t("store.compact")}</p>
-        <p className={muted}>{t("store.demo")}</p>
-        {!detail && (
-          <a
-            className="inline-flex items-center gap-2 self-start underline"
-            href="/apps/store/t3#mods"
-          >
-            {t("store.forApp", { app: "T3 Code" })}
-            <IconArrowUpRight size={16} aria-hidden />
-          </a>
-        )}
-      </div>
-      <div className="w-full max-w-[260px]">
-        <StoreDemo scene="compact" />
-      </div>
     </div>
   );
 }
@@ -261,7 +225,6 @@ export function AppDetail({ app }: { app: App }) {
               className="w-full h-auto rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
           )}
-          {app.id === "t3" && <CompactExample detail />}
           <h2 className={title}>{t("store.explore")}</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {apps

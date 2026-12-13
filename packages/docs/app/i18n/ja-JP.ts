@@ -4,8 +4,6 @@ const jaJP = {
   store: {
     title: "一人ひとりに合わせて変わるアプリ",
     tagline: "エージェントとアプリをダウンロードしてカスタマイズ。",
-    compactTitle: "T3 Code のコンパクト表示",
-    demo: "Agent-Native Desktop の T3 Code に標準搭載。Get でパッチを確認し、プレビューをビルドします。Keep で再起動後も設定が残り、Roll back で元の配置に戻せます。ツールを設定済みの Mac で検証しました。",
     start: "使ってみたいオープンソースのアプリから始めましょう。",
     browseAll: "すべてのアプリを見る",
     photoTitle: "PhotoCraft の操作を見てみよう。",
@@ -30,7 +28,6 @@ const jaJP = {
     all: "すべてのアプリ",
     get: "Agent-Native をダウンロード",
     source: "ソースを見る",
-    forApp: "{{app}} のMod",
     explore: "さらに見る",
     open: "{{app}} を開く",
     desktop: "デスクトッププレビュー",
@@ -38,7 +35,6 @@ const jaJP = {
     project: "元のプロジェクト",
     pause: "{{app}} デモを一時停止",
     play: "{{app}} デモを再生",
-    compact: "サイドバーにより多くのチャットを表示。",
     summaries: {
       figcraft: "画面と対話型プロトタイプを設計。",
       photocraft: "写真、マスク、PSDレイヤーを編集。",

@@ -4,8 +4,6 @@ const arSA = {
   store: {
     title: "تطبيقات تتكيف مع كل شخص",
     tagline: "نزّل التطبيقات وعدّلها بمساعدة الوكلاء.",
-    compactTitle: "صفوف مضغوطة في T3 Code",
-    demo: "مدمج في T3 Code ضمن Agent-Native Desktop. اختر Get وراجع التعديل ثم أنشئ معاينة. يحفظ Keep التخطيط بعد إعادة التشغيل ويستعيد Roll back التخطيط السابق. اختُبر على جهاز Mac مُعدّ مسبقًا.",
     start: "ابدأ بتطبيق مفتوح المصدر ترغب في استخدامه.",
     browseAll: "تصفّح كل التطبيقات",
     photoTitle: "شاهد التحرير في PhotoCraft.",
@@ -30,7 +28,6 @@ const arSA = {
     all: "كل التطبيقات",
     get: "تنزيل Agent-Native",
     source: "عرض المصدر",
-    forApp: "تعديلات {{app}}",
     explore: "استكشف المزيد",
     open: "فتح {{app}}",
     desktop: "معاينة سطح المكتب",
@@ -38,7 +35,6 @@ const arSA = {
     project: "المشروع الأصلي",
     pause: "إيقاف عرض {{app}} مؤقتًا",
     play: "تشغيل عرض {{app}}",
-    compact: "اعرض محادثات أكثر في الشريط الجانبي.",
     summaries: {
       figcraft: "صمّم واجهات ونماذج تفاعلية.",
       photocraft: "حرّر الصور والأقنعة وطبقات PSD.",
