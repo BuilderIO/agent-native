@@ -64,7 +64,6 @@ const deDE = {
       gridcraft: "Verwalte Daten und Formeln in Tabellen.",
       texturecraft: "Male Texturen auf 3D-Modelle.",
       materialcraft: "Erstelle prozedurale 3D-Materialien.",
-      "craft-anything": "Bestimme Dateiformate.",
       solidcraft: "Modelliere parametrische 3D-Bauteile.",
       notecraft:
         "Importiere OneNote-Dateien. Beim Schließen des Tabs gehen Änderungen verloren.",

@@ -64,7 +64,6 @@ const esES = {
       gridcraft: "Organiza datos y fórmulas en hojas de cálculo.",
       texturecraft: "Pinta texturas sobre modelos 3D.",
       materialcraft: "Crea materiales procedurales en 3D.",
-      "craft-anything": "Identifica formatos de archivo.",
       solidcraft: "Modela piezas 3D paramétricas.",
       notecraft:
         "Importa OneNote. Los cambios se pierden al cerrar la pestaña.",

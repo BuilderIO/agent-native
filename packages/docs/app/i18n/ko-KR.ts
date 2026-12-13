@@ -63,7 +63,6 @@ const koKR = {
       gridcraft: "스프레드시트 데이터와 수식 관리.",
       texturecraft: "3D 모델에 텍스처 그리기.",
       materialcraft: "절차적 3D 재질 제작.",
-      "craft-anything": "파일 형식 식별.",
       solidcraft: "파라메트릭 3D 부품 설계.",
       notecraft: "OneNote 가져오기. 탭을 닫으면 변경 사항이 사라집니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",

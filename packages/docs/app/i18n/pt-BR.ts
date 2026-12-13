@@ -64,7 +64,6 @@ const ptBR = {
       gridcraft: "Organize dados e fórmulas em planilhas.",
       texturecraft: "Pinte texturas em modelos 3D.",
       materialcraft: "Crie materiais procedurais em 3D.",
-      "craft-anything": "Identifique formatos de arquivos.",
       solidcraft: "Modele peças 3D paramétricas.",
       notecraft:
         "Importe arquivos do OneNote. Fechar a aba descarta as alterações.",
