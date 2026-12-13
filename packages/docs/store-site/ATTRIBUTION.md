@@ -1,0 +1,6 @@
+# Preview artwork
+
+- Application names, project links and descriptions are based on the Agent Native desktop catalog and openApps list. Each detail page links to its source.
+- The ArtCraft application icons come from the desktop launcher. The original MIT notice and upstream URLs accompany them in public/store-preview/icons/LICENSE.txt. Other SVG icons are the launcher's hosted app and mod artwork.
+- Editor screenshots were captured locally from FigCraft 0.20.0, PhotoCraft 0.24.6, DesignCraft 0.22.0, EffectCraft 0.26.0, FilmCraft 0.21.1, LightCraft 0.22.0 and WordCraft 0.21.0. The MIT license notices from those packages accompany the screenshots in public/store-preview/apps/LICENSE.txt. Third-party names identify the individual projects. No affiliation is implied.
+- The Tidal posters, animated FigCraft mockups and README GIF were created for this proposal. The Device frame demo uses the desktop mod icons. The videos illustrate proposed interactions and are separate from signed build QA recordings.
