@@ -66,9 +66,12 @@ export function StoreDemo({
   return (
     <figure className="relative m-0 w-full min-w-0 overflow-hidden rounded-xl border border-solid border-[var(--b-border-default)] shadow-[0_18px_44px_-20px_rgba(28,30,36,0.26)]">
       <video
-        key={src}
         ref={ref}
-        className="block h-auto w-full"
+        className={
+          photo
+            ? "block h-auto w-full aspect-[9/16] sm:aspect-[8/5] object-contain bg-[#252525]"
+            : "block h-auto w-full"
+        }
         aria-label={description}
         muted
         loop
@@ -80,6 +83,7 @@ export function StoreDemo({
         preload={scene === "riviera" ? "metadata" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
+        onEmptied={() => setPlaying(false)}
       />
       <button
         type="button"
