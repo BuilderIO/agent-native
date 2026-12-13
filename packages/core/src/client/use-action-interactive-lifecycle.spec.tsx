@@ -81,6 +81,7 @@ async function mount(
   enabled = true,
   interactive = true,
   refetchIntervalInBackground?: boolean,
+  method?: "GET" | "POST",
 ) {
   if (!clients.includes(client)) clients.push(client);
   function Probe() {
@@ -89,6 +90,7 @@ async function mount(
       {},
       {
         interactive,
+        method,
         refetchInterval: 60_000,
         refetchIntervalInBackground,
         refetchOnWindowFocus: true,
@@ -173,6 +175,58 @@ it("does not request or mint UI proof for an initially hidden surface", async ()
   });
   await advance(180_100);
   expect(sent).toEqual([]);
+});
+
+it("loads a rendering Desktop guest without treating a captured frame as interaction", async () => {
+  visibility = "hidden";
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
+    "AgentNativeDesktop/1",
+  );
+  const original = Object.getOwnPropertyDescriptor(
+    Document.prototype,
+    "visibilityState",
+  );
+  let frame: DocumentVisibilityState = "visible";
+  Object.defineProperty(Document.prototype, "visibilityState", {
+    configurable: true,
+    get: () => frame,
+  });
+  try {
+    await mount("outside-pane");
+    expect(requests("outside-pane")).toHaveLength(0);
+    document.documentElement.dataset.agentNativeHostChat = "desktop";
+    await mount("captured");
+    expect(
+      requests("captured").map(({ headers }) =>
+        headers.get("X-Agent-Native-Interactive"),
+      ),
+    ).toEqual([null]);
+    await mount("post", undefined, undefined, true, true, false, "POST");
+    expect(requests("post")).toHaveLength(0);
+    await mount("host-hid-before-send", undefined, async () => {
+      frame = "hidden";
+    });
+    expect(requests("host-hid-before-send")).toHaveLength(0);
+    frame = "hidden";
+    await mount("occluded");
+    expect(requests("occluded")).toHaveLength(0);
+    frame = "visible";
+    (window as unknown as Record<string, unknown>)[SURFACE_HIDDEN_FLAG] = true;
+    await mount("inactive-tab");
+    expect(requests("inactive-tab")).toHaveLength(0);
+    delete (window as unknown as Record<string, unknown>)[SURFACE_HIDDEN_FLAG];
+    Object.defineProperty(Document.prototype, "visibilityState", {
+      configurable: true,
+      value: undefined,
+    });
+    await mount("no-native-visibility");
+    expect(requests("no-native-visibility")).toHaveLength(0);
+  } finally {
+    delete document.documentElement.dataset.agentNativeHostChat;
+    if (original)
+      Object.defineProperty(Document.prototype, "visibilityState", original);
+    else Reflect.deleteProperty(Document.prototype, "visibilityState");
+  }
 });
 
 it("keeps a hidden surface silent through intervals, invalidation, and manual refetch", async () => {
