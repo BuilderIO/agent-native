@@ -64,7 +64,6 @@ const frFR = {
       gridcraft: "Gérez données et formules dans un tableur.",
       texturecraft: "Peignez des textures sur des modèles 3D.",
       materialcraft: "Créez des matériaux procéduraux en 3D.",
-      "craft-anything": "Identifiez les formats de fichiers.",
       solidcraft: "Modélisez des pièces 3D paramétriques.",
       notecraft:
         "Importez des fichiers OneNote. Fermer l’onglet efface les modifications.",

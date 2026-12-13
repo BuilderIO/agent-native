@@ -64,7 +64,6 @@ const jaJP = {
       gridcraft: "表計算でデータと数式を管理。",
       texturecraft: "3Dモデルにテクスチャを描画。",
       materialcraft: "3D用のプロシージャル素材を作成。",
-      "craft-anything": "ファイル形式を判別。",
       solidcraft: "パラメトリックな3D部品を設計。",
       notecraft: "OneNoteを読み込み。タブを閉じると変更は失われます。",
       mailcraft: "サンプルのメール、予定、連絡先をオフラインで確認。",

@@ -60,7 +60,6 @@ const messages = {
       gridcraft: "用試算表管理資料和公式。",
       texturecraft: "在 3D 模型上繪製紋理。",
       materialcraft: "建立程序化 3D 材質。",
-      "craft-anything": "辨識檔案格式。",
       solidcraft: "建立參數化 3D 零件。",
       notecraft: "匯入 OneNote 檔案。關閉分頁後變更會遺失。",
       mailcraft: "離線瀏覽範例收件匣、行事曆和聯絡人。",

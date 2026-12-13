@@ -144,15 +144,6 @@ export const apps: App[] = [
     icon: "materialcraft.png",
   },
   {
-    id: "craft-anything",
-    name: "Craft Anything", // i18n-ignore: upstream product name
-    category: "Development",
-    source: "https://github.com/storytold/craft-anything",
-    url: "",
-    version: "0.7.0",
-    icon: "craft-anything.svg",
-  },
-  {
     id: "solidcraft",
     name: "SolidCraft",
     category: "3D",

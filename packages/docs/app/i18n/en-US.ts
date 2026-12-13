@@ -61,7 +61,6 @@ const enUS = {
       gridcraft: "Organize data and calculate formulas in spreadsheets.",
       texturecraft: "Paint textures directly onto 3D models.",
       materialcraft: "Build procedural materials for 3D surfaces.",
-      "craft-anything": "Inspect files and identify their formats.",
       solidcraft: "Model 3D parts with parametric constraints.",
       notecraft:
         "Import OneNote files. Edits last only while this tab stays open.",

@@ -62,7 +62,6 @@ const zhCN = {
       gridcraft: "用电子表格管理数据和公式。",
       texturecraft: "在 3D 模型上绘制纹理。",
       materialcraft: "创建程序化 3D 材质。",
-      "craft-anything": "识别文件格式。",
       solidcraft: "创建参数化 3D 零件。",
       notecraft: "导入 OneNote 文件。关闭标签页后更改会丢失。",
       mailcraft: "离线浏览示例收件箱、日历和联系人。",
