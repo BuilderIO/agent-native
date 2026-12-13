@@ -24,13 +24,19 @@ it("retries a timed-out sign-in probe once and returns the second result", async
 });
 
 it("retries only once when the probe keeps timing out", async () => {
-  const error = new Error(
+  const firstError = new Error(
     "GET /_agent-native/actions/list-decks?limit=1 timed out after 30000ms",
   );
-  const probe = vi.fn<() => Promise<number>>().mockRejectedValue(error);
+  const secondError = new Error(
+    "GET /_agent-native/actions/list-decks?limit=1 timed out after 30000ms",
+  );
+  const probe = vi
+    .fn<() => Promise<number>>()
+    .mockRejectedValueOnce(firstError)
+    .mockRejectedValueOnce(secondError);
 
   const retryInfraOnce = await loadRetryInfraOnce();
-  await expect(retryInfraOnce(probe)).rejects.toBe(error);
+  await expect(retryInfraOnce(probe)).rejects.toBe(secondError);
   expect(probe).toHaveBeenCalledTimes(2);
 });
 
