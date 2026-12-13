@@ -243,7 +243,7 @@ describe("DownloadPage", () => {
     const retry = screen.getByRole("link", {
       name: "Didn't work? Try downloading again",
     });
-    expect(retry.getAttribute("href")).toBe(productionManifest.assets[0].url);
+    expect(retry.getAttribute("href")).toBe(productionManifest.assets[0]?.url);
     expect(gridLink.nextElementSibling?.contains(retry)).toBe(true);
     expect(screen.getByText(/Open the disk image/)).toBeTruthy();
     fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
