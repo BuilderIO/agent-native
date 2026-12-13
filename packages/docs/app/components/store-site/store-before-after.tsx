@@ -30,7 +30,8 @@ export function FigCraftBeforeAfter({
       else void video.play().catch(() => setPlaying(false));
     }
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries.at(-1);
         visible =
           !!entry && entry.isIntersecting && entry.intersectionRatio >= 0.2;
         sync();
