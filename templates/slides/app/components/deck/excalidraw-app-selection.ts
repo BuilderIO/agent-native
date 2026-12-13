@@ -17,6 +17,7 @@ interface SceneElement {
 function labelFor(
   primary: SceneElement,
   elements: readonly SceneElement[],
+  count: number,
 ): string {
   const text =
     primary.type === "text"
@@ -27,11 +28,12 @@ function labelFor(
             el.type === "text" &&
             el.containerId === primary.id,
         )?.text;
-  const label = text?.replace(/\s+/g, " ").trim();
-  if (!label) return primary.type;
-  return label.length > MAX_TITLE_LENGTH
-    ? `${label.slice(0, MAX_TITLE_LENGTH - 3)}...`
-    : label;
+  const label = text?.replace(/\s+/g, " ").trim() || primary.type;
+  const suffix = count > 1 ? ` +${count - 1}` : "";
+  const limit = MAX_TITLE_LENGTH - suffix.length;
+  return (
+    (label.length > limit ? `${label.slice(0, limit - 3)}...` : label) + suffix
+  );
 }
 
 /**
@@ -52,19 +54,25 @@ export function excalidrawAppSelection({
 }): AppSelection | null {
   if (!deckId || !slideId || !selectedElementIds) return null;
   const picked = elements.filter(
-    (el) => !el.isDeleted && selectedElementIds[el.id] && el.id.trim(),
+    (el) => !el.isDeleted && selectedElementIds[el.id] === true && el.id.trim(),
   );
   const primary = picked.at(0);
   if (!primary) return null;
+  const ids: string[] = [];
+  for (const el of picked.slice(0, 5)) {
+    if (el.id.includes(",") || [...ids, el.id].join(",").length > 256) break;
+    ids.push(el.id);
+  }
   return {
     id: primary.id,
     documentId: deckId,
-    title: labelFor(primary, elements),
+    title: labelFor(primary, elements, picked.length),
     kind: "element",
     metadata: {
       slideId,
       elementType: primary.type,
       selectedCount: picked.length,
+      ...(ids.length > 1 ? { elementIds: ids.join(",") } : {}),
     },
   };
 }

@@ -79,6 +79,10 @@ describe("excalidrawAppSelection", () => {
     });
     expect(selection?.id).toBe("t");
     expect(selection?.title).toHaveLength(60);
-    expect(selection?.metadata?.selectedCount).toBe(2);
+    expect(selection?.title.endsWith(" +1")).toBe(true);
+    expect(selection?.metadata).toMatchObject({
+      selectedCount: 2,
+      elementIds: "t,b",
+    });
   });
 });

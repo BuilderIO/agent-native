@@ -27,7 +27,7 @@ describe("tasksAppSelection", () => {
     }));
     const selection = tasksAppSelection(tasks);
     expect(selection?.title).toHaveLength(60);
-    expect(selection?.title.endsWith("...")).toBe(true);
+    expect(selection?.title.endsWith("... +8")).toBe(true);
     expect(selection?.metadata).toMatchObject({
       selectedCount: 9,
       taskIds: "t0,t1,t2,t3,t4",

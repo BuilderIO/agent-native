@@ -16,16 +16,18 @@ interface SelectedTask {
 export function tasksAppSelection(
   selectedTasks: readonly SelectedTask[],
 ): AppSelection | null {
-  const primary = selectedTasks.at(0);
+  const primary = selectedTasks.values().next().value;
   if (!primary) return null;
   const title = primary.title.replace(/\s+/g, " ").trim() || "Untitled task";
+  const suffix =
+    selectedTasks.length > 1 ? ` +${selectedTasks.length - 1}` : "";
+  const limit = MAX_TITLE_LENGTH - suffix.length;
   return {
     id: primary.id,
     documentId: "tasks",
     title:
-      title.length > MAX_TITLE_LENGTH
-        ? `${title.slice(0, MAX_TITLE_LENGTH - 3)}...`
-        : title,
+      (title.length > limit ? `${title.slice(0, limit - 3)}...` : title) +
+      suffix,
     kind: "task",
     metadata: {
       done: primary.done,
