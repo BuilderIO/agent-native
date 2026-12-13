@@ -145,3 +145,16 @@ describe("inspector Tab handling", () => {
     expect(document.activeElement).toBe(field);
   });
 });
+
+describe("inspector scroll region", () => {
+  it("is a named landmark that keyboard users can focus and scroll", () => {
+    renderPageInspector();
+    const scroll = inspectorScroll();
+
+    expect(scroll.getAttribute("aria-label")).toBe(
+      "designEditor.columnHead.inspector",
+    );
+    act(() => scroll.focus());
+    expect(document.activeElement).toBe(scroll);
+  });
+});

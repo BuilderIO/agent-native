@@ -139,4 +139,46 @@ test("puts the header and every section header on one shared grid box", async ({
   }
 });
 
+test("scrolls the inspector from the keyboard and keeps the selection header legible", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 600 });
+  await gotoEditor(page, designId);
+  await selectByText(page, "E2E Hero Heading");
+  await expectHeaderThenSections(page);
+
+  const scroller = inspector(page).locator(".design-property-inspector");
+  const header = scroller.locator("[data-design-inspector-header]").first();
+  expect(
+    await scroller.evaluate((el) => el.scrollHeight - el.clientHeight),
+  ).toBeGreaterThan(0);
+
+  await scroller.focus();
+  await expect(scroller).toBeFocused();
+  await page.keyboard.press("PageDown");
+  await expect
+    .poll(() => scroller.evaluate((el) => el.scrollTop))
+    .toBeGreaterThan(0);
+
+  const frame = await scroller.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    return { top: rect.top, bottom: rect.bottom };
+  });
+  const box = await header.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.y).toBeGreaterThanOrEqual(frame.top - 1);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(frame.bottom + 1);
+
+  // Sticky content must not show the scrolled sections through the header.
+  const headerAlpha = await header.evaluate((el) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = getComputedStyle(el).backgroundColor;
+    ctx.fillRect(0, 0, 1, 1);
+    return ctx.getImageData(0, 0, 1, 1).data[3];
+  });
+  expect(headerAlpha).toBe(255);
+});
+
 // oracle-change(templates/design/e2e/local-svg-file-import.spec.ts): clipboard SVG File paste, recolor and reload are owned by pasted-svg-image-inspector "clipboard SVG File paste in the parent editor stays editable after reload"

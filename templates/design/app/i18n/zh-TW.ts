@@ -1627,6 +1627,7 @@ export default {
       shareAndPeople: "分享與成員",
       resizeLeftPanel: "調整左側面板大小",
       resizeInspector: "調整檢查器大小",
+      inspector: "檢查器",
       whatsNew: "新功能",
       search: "搜尋",
       hideFilePanel: "隱藏檔案面板",

@@ -1274,6 +1274,7 @@ export default {
       shareAndPeople: "المشاركة والأشخاص",
       resizeLeftPanel: "تغيير حجم اللوحة اليسرى",
       resizeInspector: "تغيير حجم المفتش",
+      inspector: "المفتش",
       whatsNew: "ما الجديد",
       search: "بحث",
       hideFilePanel: "إخفاء لوحة الملفات",

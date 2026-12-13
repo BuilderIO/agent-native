@@ -1253,6 +1253,7 @@ export default {
       shareAndPeople: "分享与成员",
       resizeLeftPanel: "调整左侧面板大小",
       resizeInspector: "调整检查器大小",
+      inspector: "检查器",
       whatsNew: "新功能",
       search: "搜索",
       hideFilePanel: "隐藏文件面板",
