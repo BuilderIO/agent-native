@@ -1,7 +1,6 @@
 export type App = {
   id: string;
   name: string;
-  summary: string;
   category: string;
   source: string;
   url: string;
@@ -12,7 +11,6 @@ export const apps: App[] = [
   {
     id: "figcraft",
     name: "FigCraft",
-    summary: "Design interfaces and interactive prototypes.",
     category: "Design",
     source: "https://github.com/storytold/figcraft",
     url: "",
@@ -22,7 +20,6 @@ export const apps: App[] = [
   {
     id: "photocraft",
     name: "PhotoCraft",
-    summary: "Edit photos, masks and layered PSD files.",
     category: "Photography",
     source: "https://github.com/storytold/photocraft",
     url: "",
@@ -32,7 +29,6 @@ export const apps: App[] = [
   {
     id: "vectorcraft",
     name: "VectorCraft",
-    summary: "Draw vector illustrations and refine paths.",
     category: "Design",
     source: "https://github.com/storytold/vectorcraft",
     url: "",
@@ -42,7 +38,6 @@ export const apps: App[] = [
   {
     id: "filmcraft",
     name: "FilmCraft",
-    summary: "Cut video and adjust color and sound.",
     category: "Video",
     source: "https://github.com/storytold/filmcraft",
     url: "",
@@ -52,7 +47,6 @@ export const apps: App[] = [
   {
     id: "lightcraft",
     name: "LightCraft",
-    summary: "Develop raw photos and adjust light and color.",
     category: "Photography",
     source: "https://github.com/storytold/lightcraft",
     url: "",
@@ -62,7 +56,6 @@ export const apps: App[] = [
   {
     id: "pdfcraft",
     name: "PdfCraft",
-    summary: "Read, organize and protect PDFs.",
     category: "Productivity",
     source: "https://github.com/storytold/pdfcraft",
     url: "",
@@ -72,7 +65,6 @@ export const apps: App[] = [
   {
     id: "effectcraft",
     name: "EffectCraft",
-    summary: "Compose motion graphics and visual effects.",
     category: "Video",
     source: "https://github.com/storytold/effectcraft",
     url: "",
@@ -82,7 +74,6 @@ export const apps: App[] = [
   {
     id: "designcraft",
     name: "DesignCraft",
-    summary: "Lay out pages for print and publishing.",
     category: "Design",
     source: "https://github.com/storytold/designcraft",
     url: "",
@@ -92,7 +83,6 @@ export const apps: App[] = [
   {
     id: "wordcraft",
     name: "WordCraft",
-    summary: "Write and format documents.",
     category: "Productivity",
     source: "https://github.com/storytold/wordcraft",
     url: "",
@@ -102,7 +92,6 @@ export const apps: App[] = [
   {
     id: "soundcraft",
     name: "SoundCraft",
-    summary: "Record and edit audio tracks.",
     category: "Audio",
     source: "https://github.com/storytold/soundcraft",
     url: "",
@@ -112,7 +101,6 @@ export const apps: App[] = [
   {
     id: "deckcraft",
     name: "DeckCraft",
-    summary: "Build slide decks and presentations.",
     category: "Productivity",
     source: "https://github.com/storytold/deckcraft",
     url: "",
@@ -122,7 +110,6 @@ export const apps: App[] = [
   {
     id: "cadcraft",
     name: "CADCraft",
-    summary: "Draft technical drawings.",
     category: "Design",
     source: "https://github.com/storytold/cadcraft",
     url: "",
@@ -132,7 +119,6 @@ export const apps: App[] = [
   {
     id: "gridcraft",
     name: "GridCraft",
-    summary: "Organize data and calculate formulas in spreadsheets.",
     category: "Productivity",
     source: "https://github.com/storytold/gridcraft",
     url: "",
@@ -142,7 +128,6 @@ export const apps: App[] = [
   {
     id: "texturecraft",
     name: "TextureCraft",
-    summary: "Paint textures directly onto 3D models.",
     category: "3D",
     source: "https://github.com/storytold/texturecraft",
     url: "",
@@ -152,7 +137,6 @@ export const apps: App[] = [
   {
     id: "materialcraft",
     name: "MaterialCraft",
-    summary: "Build procedural materials for 3D surfaces.",
     category: "3D",
     source: "https://github.com/storytold/materialcraft",
     url: "",
@@ -161,8 +145,7 @@ export const apps: App[] = [
   },
   {
     id: "craft-anything",
-    name: "Craft Anything",
-    summary: "Inspect files and identify their formats.",
+    name: "Craft Anything", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/storytold/craft-anything",
     url: "",
@@ -172,7 +155,6 @@ export const apps: App[] = [
   {
     id: "solidcraft",
     name: "SolidCraft",
-    summary: "Model 3D parts with parametric constraints.",
     category: "3D",
     source: "https://github.com/tangency-labs/solidcraft",
     url: "https://app.solidcraft.io/",
@@ -182,7 +164,6 @@ export const apps: App[] = [
   {
     id: "notecraft",
     name: "NoteCraft",
-    summary: "Import OneNote files. Edits last only while this tab stays open.",
     category: "Productivity",
     source: "https://github.com/AlienTechSoftware/notecraft",
     url: "",
@@ -192,7 +173,6 @@ export const apps: App[] = [
   {
     id: "mailcraft",
     name: "MailCraft",
-    summary: "Explore a sample inbox, calendars and contacts offline.",
     category: "Productivity",
     source: "https://github.com/UCSLabs/mailcraft",
     url: "",
@@ -202,7 +182,6 @@ export const apps: App[] = [
   {
     id: "artcraft",
     name: "ArtCraft",
-    summary: "Create images and video with AI.",
     category: "Video",
     source: "https://github.com/storytold/artcraft",
     url: "https://app.getartcraft.com/",
@@ -210,8 +189,7 @@ export const apps: App[] = [
   },
   {
     id: "craft-launcher",
-    name: "ArtCraft Launcher",
-    summary: "Browse an offline snapshot of the ArtCraft catalog.",
+    name: "ArtCraft Launcher", // i18n-ignore: upstream product name
     category: "Utilities",
     source: "https://github.com/storytold/craft-launcher",
     url: "",
@@ -221,7 +199,6 @@ export const apps: App[] = [
   {
     id: "anicraft",
     name: "AniCraft",
-    summary: "Animate 2D vector artwork.",
     category: "Video",
     source: "https://github.com/storytold/anicraft",
     url: "",
@@ -230,7 +207,6 @@ export const apps: App[] = [
   {
     id: "fontcraft",
     name: "FontCraft",
-    summary: "Browse, compare and organize fonts.",
     category: "Design",
     source: "https://github.com/storytold/fontcraft",
     url: "",
@@ -239,7 +215,6 @@ export const apps: App[] = [
   {
     id: "loopcraft",
     name: "LoopCraft",
-    summary: "Sequence beats and arrange songs.",
     category: "Audio",
     source: "https://github.com/storytold/loopcraft",
     url: "",
@@ -248,7 +223,6 @@ export const apps: App[] = [
   {
     id: "stencilcraft",
     name: "StencilCraft",
-    summary: "Design stencils and prepare cuts.",
     category: "Design",
     source: "https://github.com/storytold/stencilcraft",
     url: "",
@@ -256,8 +230,7 @@ export const apps: App[] = [
   },
   {
     id: "t3",
-    name: "T3 Code",
-    summary: "Manage coding agents and projects in one workspace.",
+    name: "T3 Code", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/pingdotgg/t3code",
     url: "",
@@ -266,7 +239,6 @@ export const apps: App[] = [
   {
     id: "excalidraw",
     name: "Excalidraw",
-    summary: "Sketch ideas and diagrams on a shared whiteboard.",
     category: "Drawing",
     source: "https://github.com/excalidraw/excalidraw",
     url: "https://excalidraw.com/",
@@ -274,8 +246,7 @@ export const apps: App[] = [
   },
   {
     id: "mermaid",
-    name: "Mermaid Live Editor",
-    summary: "Turn text into flowcharts and sequence diagrams.",
+    name: "Mermaid Live Editor", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/mermaid-js/mermaid-live-editor",
     url: "https://mermaid.live/edit",
@@ -284,7 +255,6 @@ export const apps: App[] = [
   {
     id: "squoosh",
     name: "Squoosh",
-    summary: "Compress images and compare quality side by side.",
     category: "Photography",
     source: "https://github.com/GoogleChromeLabs/squoosh",
     url: "https://squoosh.app/",
@@ -292,8 +262,7 @@ export const apps: App[] = [
   },
   {
     id: "jsoncrack",
-    name: "JSON Crack",
-    summary: "Explore JSON as an interactive graph.",
+    name: "JSON Crack", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/AykutSarac/jsoncrack.com",
     url: "https://jsoncrack.com/editor",
@@ -302,7 +271,6 @@ export const apps: App[] = [
   {
     id: "stackedit",
     name: "StackEdit",
-    summary: "Write Markdown with a live preview.",
     category: "Writing",
     source: "https://github.com/benweet/stackedit",
     url: "https://stackedit.io/app#",
@@ -310,8 +278,7 @@ export const apps: App[] = [
   },
   {
     id: "svgedit",
-    name: "SVG-Edit",
-    summary: "Draw vector icons and edit SVG files.",
+    name: "SVG-Edit", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/SVG-Edit/svgedit",
     url: "https://svgedit.netlify.app/",
@@ -319,8 +286,7 @@ export const apps: App[] = [
   },
   {
     id: "jspaint",
-    name: "JS Paint",
-    summary: "Paint with pixel brushes and a classic toolbox.",
+    name: "JS Paint", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/1j01/jspaint",
     url: "https://jspaint.app/",
@@ -328,8 +294,7 @@ export const apps: App[] = [
   },
   {
     id: "graphviz",
-    name: "Graphviz Online",
-    summary: "Render DOT graphs and export diagrams.",
+    name: "Graphviz Online", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/dreampuf/GraphvizOnline",
     url: "https://dreampuf.github.io/GraphvizOnline/",

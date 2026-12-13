@@ -1,3 +1,4 @@
+import { useT } from "@agent-native/core/client/i18n";
 import { useState } from "react";
 import {
   IconArrowLeft,
@@ -28,37 +29,12 @@ const panel =
 const tile =
   "group flex min-w-0 gap-4 text-[var(--b-text-primary)] no-underline";
 const mods = [
-  [
-    "device-frame",
-    "Device frame",
-    "Preview your layout on a phone.",
-    "figcraft",
-  ],
-  [
-    "alignment-grid",
-    "Alignment grid",
-    "Check spacing against a grid.",
-    "photocraft",
-  ],
-  [
-    "layout-guides",
-    "Layout guides",
-    "Drag guides onto the canvas.",
-    "figcraft",
-  ],
-  [
-    "original-tabs",
-    "Use Agent Native tabs",
-    "Open each file in its own tab.",
-    "figcraft",
-  ],
-  [
-    "independent-theme",
-    "Match launcher theme",
-    "Sync light and dark modes.",
-    "t3",
-  ],
-  ["stay", "Stay put", "Keep threads in your main list.", "t3"],
+  ["device-frame", "Device frame", "device", "figcraft"],
+  ["campaign", "Campaign sizes", "campaign", "figcraft"],
+  ["layout-guides", "Layout guides", "guides", "figcraft"],
+  ["original-tabs", "Use Agent Native tabs", "tabs", "figcraft"],
+  ["independent-theme", "Match launcher theme", "theme", "t3"],
+  ["stay", "Stay put", "stay", "t3"],
 ] as const;
 
 function appUrl(app: App) {
@@ -78,6 +54,7 @@ function Icon({ app }: { app: App }) {
 }
 
 function AppCard({ app, large = false }: { app: App; large?: boolean }) {
+  const t = useT();
   return (
     <a href={appUrl(app)} className={tile + " flex-col"}>
       {large && (
@@ -86,7 +63,7 @@ function AppCard({ app, large = false }: { app: App; large?: boolean }) {
             src={asset + "/apps/" + app.id + ".webp"}
             width={1280}
             height={800}
-            alt={app.name + " workspace"}
+            alt={app.name}
             className="block aspect-[8/5] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.025]"
           />
         </div>
@@ -97,7 +74,7 @@ function AppCard({ app, large = false }: { app: App; large?: boolean }) {
           <h3 className="m-0 mb-1 text-[18px] font-medium leading-tight tracking-[-0.02em] underline-offset-4 group-hover:underline">
             {app.name}
           </h3>
-          <p className={muted}>{app.summary}</p>
+          <p className={muted}>{t(`store.summaries.${app.id}`)}</p>
         </div>
       </div>
     </a>
@@ -115,6 +92,7 @@ export function AppGrid() {
 }
 
 export function ModGrid({ filter }: { filter?: string }) {
+  const t = useT();
   return (
     <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {mods
@@ -135,7 +113,7 @@ export function ModGrid({ filter }: { filter?: string }) {
                 <h3 className="m-0 mb-1 text-[17px] leading-tight font-medium tracking-[-0.015em] group-hover:underline underline-offset-4">
                   {name}
                 </h3>
-                <p className={muted}>{note}</p>
+                <p className={muted}>{t(`store.${note}`)}</p>
                 <span className="mt-2 block text-[13px] text-[var(--b-text-secondary)]">
                   {app.name}
                 </span>
@@ -157,12 +135,13 @@ export function ModGrid({ filter }: { filter?: string }) {
 }
 
 export function StoreApps() {
+  const t = useT();
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
   const results = apps
     .filter((app) =>
       term
-        ? [app.name, app.summary, app.category]
+        ? [app.name, t(`store.summaries.${app.id}`), app.category]
             .join(" ")
             .toLowerCase()
             .includes(term)
@@ -176,21 +155,20 @@ export function StoreApps() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
-                Apps
+                {t("store.apps")}
               </h1>
               <p className={muted}>
-                Explore {apps.length} open-source apps. Desktop support varies
-                by app.
+                {t("store.intro", { total: apps.length })}
               </p>
             </div>
             <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
               <IconSearch size={20} aria-hidden />
               <input
-                aria-label="Search apps"
+                aria-label={t("store.search")}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search apps"
+                placeholder={t("store.search")}
                 className="w-full border-0 bg-transparent text-base outline-none"
               />
             </label>
@@ -201,7 +179,9 @@ export function StoreApps() {
       <PageSection gridLines="edges">
         <GridInner className={panel}>
           <h2 aria-live="polite" className={title}>
-            {term ? results.length + " results" : "More apps"}
+            {term
+              ? t("store.results") + " · " + results.length
+              : t("store.more")}
           </h2>
           {results.length ? (
             <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -214,7 +194,7 @@ export function StoreApps() {
               className="cursor-pointer self-start bg-transparent underline"
               onClick={() => setQuery("")}
             >
-              Clear search
+              {t("store.clear")}
             </button>
           )}
         </GridInner>
@@ -222,22 +202,22 @@ export function StoreApps() {
       {!term && (
         <PageSection gridLines="edges" id="mods">
           <GridInner className={panel}>
-            <h2 className={title}>Mod Store</h2>
+            <h2 className={title}>{t("store.mods")}</h2>
             <ModGrid />
           </GridInner>
         </PageSection>
       )}
       <PageSection gridLines="edges">
         <GridInner className={panel}>
-          <h2 className={title}>Build an app with the framework</h2>
+          <h2 className={title}>{t("store.make")}</h2>
           <p className={muted}>
-            Start with a working template for <a href="/apps/mail">Mail</a>,{" "}
+            {t("store.templates")} · <a href="/apps/mail">Mail</a>,{" "}
             <a href="/apps/calendar">Calendar</a>,{" "}
-            <a href="/apps/content">Content</a> or{" "}
+            <a href="/apps/content">Content</a>,{" "}
             <a href="/apps/design">Design</a>.
           </p>
           <a href="/docs/getting-started" className="self-start underline">
-            Get started
+            {t("store.begin")}
           </a>
         </GridInner>
       </PageSection>
@@ -246,6 +226,7 @@ export function StoreApps() {
 }
 
 export function AppDetail({ app }: { app: App }) {
+  const t = useT();
   const hasMods = mods.some((m) => m[3] === app.id);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -256,7 +237,7 @@ export function AppDetail({ app }: { app: App }) {
             href={base}
           >
             <IconArrowLeft size={16} />
-            All apps
+            {t("store.all")}
           </a>
           <div className="flex items-center gap-4">
             <Icon app={app} />
@@ -264,29 +245,29 @@ export function AppDetail({ app }: { app: App }) {
               {app.name}
             </h1>
           </div>
-          <p className="m-0 text-xl">{app.summary}</p>
+          <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
           <p className={muted}>
             {app.category} ·{" "}
             {app.version
-              ? "Desktop preview · " + app.version
+              ? t("store.desktop") + " · " + app.version
               : app.url
-                ? "Web app"
+                ? t("store.web")
                 : app.id === "t3"
-                  ? "Desktop preview"
-                  : "Source project"}
+                  ? t("store.desktop")
+                  : t("store.project")}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             {app.url ? (
               <Button href={app.url} variant="cta">
-                Open {app.name}
+                {t("store.open", { app: app.name })}
               </Button>
             ) : app.version || app.id === "t3" ? (
               <Button href="/download" variant="cta" icon={null}>
-                Download Agent Native
+                {t("store.get")}
               </Button>
             ) : null}
             <a className="inline-flex gap-2 items-center" href={app.source}>
-              View source <IconArrowUpRight size={16} />
+              {t("store.source")} <IconArrowUpRight size={16} />
             </a>
           </div>
           {captures.includes(app.id) && (
@@ -294,27 +275,25 @@ export function AppDetail({ app }: { app: App }) {
               src={asset + "/apps/" + app.id + ".webp"}
               width={1280}
               height={800}
-              alt={app.name + " editor"}
+              alt={app.name}
               className="w-full h-auto rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
           )}
           {hasMods && (
             <>
               <h2 className={title + " scroll-mt-24"} id="mods">
-                Mods for {app.name}
+                {t("store.forApp", { app: app.name })}
               </h2>
               <ModGrid filter={app.id} />
             </>
           )}
           {app.id === "figcraft" && (
             <>
-              <p className={muted}>
-                Product preview · Add a palette switcher with Claude.
-              </p>
+              <p className={muted}>{t("store.demo")}</p>
               <FigCraftBeforeAfter />
             </>
           )}
-          <h2 className={title}>More to explore</h2>
+          <h2 className={title}>{t("store.explore")}</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {apps
               .filter((a) => a.id !== app.id)

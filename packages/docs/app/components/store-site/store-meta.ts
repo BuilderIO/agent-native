@@ -1,12 +1,9 @@
-const DESCRIPTION = "Download and modify apps with agents.";
-
+import enUS from "../../i18n/en-US";
+const { title, tagline, apps } = enUS.store;
+function pageMeta(title: string) {
+  return [{ title }, { name: "description", content: tagline }];
+}
 export const STORE_META = {
-  home: [
-    { title: "Agent Native — Apps that adapt to every person" },
-    { name: "description", content: DESCRIPTION },
-  ],
-  apps: [
-    { title: "Apps — Agent Native" },
-    { name: "description", content: DESCRIPTION },
-  ],
+  home: pageMeta("Agent Native — " + title),
+  apps: pageMeta(apps + " — Agent Native"),
 };

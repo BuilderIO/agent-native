@@ -1,3 +1,4 @@
+import enUS from "../i18n/en-US";
 import {
   useLoaderData,
   type LoaderFunctionArgs,
@@ -17,7 +18,13 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
   data
     ? [
         { title: data.app.name + " · Agent Native" },
-        { name: "description", content: data.app.summary },
+        {
+          name: "description",
+          content:
+            enUS.store.summaries[
+              data.app.id as keyof typeof enUS.store.summaries
+            ],
+        },
       ]
     : [];
 export default function Detail() {

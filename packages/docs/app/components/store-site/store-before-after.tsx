@@ -1,36 +1,21 @@
+import { useT } from "@agent-native/core/client/i18n";
 import {
   IconPlayerPauseFilled,
   IconPlayerPlayFilled,
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
-const scenes = {
-  tidal: [
-    1280,
-    740,
-    "Install an alignment grid in FigCraft, then ask Claude for a palette switcher and try the dusk colors.",
-  ],
-  mod: [
-    1000,
-    580,
-    "The Device frame mod places a mobile layout inside a phone frame in FigCraft.",
-  ],
-  prompt: [
-    1000,
-    680,
-    "Claude adds a Focus button to hide the panels and expand the canvas.",
-  ],
-} as const;
-
+const scenes = { riviera: "demo", mod: "phone", prompt: "focus" } as const;
 export function FigCraftBeforeAfter({
-  scene = "tidal",
+  scene = "riviera",
 }: {
   scene?: keyof typeof scenes;
 }) {
+  const t = useT();
   const ref = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
-  const [width, height, description] = scenes[scene];
+  const description = t(`store.${scenes[scene]}`);
   const src = "/store-preview/" + scene;
 
   useEffect(() => {
@@ -71,15 +56,15 @@ export function FigCraftBeforeAfter({
         playsInline
         poster={src + ".png"}
         src={src + ".mp4"}
-        width={width}
-        height={height}
-        preload={scene === "tidal" ? "metadata" : "none"}
+        width={1280}
+        height={720}
+        preload={scene === "riviera" ? "metadata" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
       <button
         type="button"
-        aria-label={(playing ? "Pause" : "Play") + " FigCraft demo"}
+        aria-label={playing ? t("store.pause") : t("store.play")}
         className="absolute bottom-3 left-3 grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-black/75 text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2"
         onClick={() => {
           const video = ref.current;

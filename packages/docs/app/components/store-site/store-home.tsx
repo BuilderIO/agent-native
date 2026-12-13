@@ -1,3 +1,4 @@
+import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight } from "@tabler/icons-react";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -16,19 +17,20 @@ const link =
 const appsUrl = "/apps";
 
 export function StoreHome() {
+  const t = useT();
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)]">
       <PageSection gridLines="edges">
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] pt-[clamp(48px,6vw,84px)] pb-[var(--spacing-12)] text-center">
           <h1 className="m-0 text-balance text-[length:var(--b-hero-title-size)] leading-[1.04] font-medium tracking-[-0.04em] text-[var(--b-text-primary)]">
-            Apps that adapt to every person
+            {t("store.title")}
           </h1>
-          <p className={body}>Download and modify apps with agents.</p>
+          <p className={body}>{t("store.tagline")}</p>
           <StoreCtas />
           <div className="mt-[var(--spacing-6)] w-full max-w-[1040px]">
             <FigCraftBeforeAfter />
             <p className="mt-4 mb-0 text-sm text-[var(--b-text-secondary)]">
-              Product preview · Claude adds a palette switcher to FigCraft.
+              {t("store.demo")}
             </p>
           </div>
         </GridInner>
@@ -39,14 +41,12 @@ export function StoreHome() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-3">
               <h2 className={heading} id="store-apps">
-                Download. Mod. Prompt.
+                {t("store.steps")}
               </h2>
-              <p className={body}>
-                Start with an open-source app you already want to use.
-              </p>
+              <p className={body}>{t("store.start")}</p>
             </div>
             <a className={link} href={appsUrl}>
-              Browse all apps <IconArrowRight size={18} aria-hidden />
+              {t("store.browseAll")} <IconArrowRight size={18} aria-hidden />
             </a>
           </div>
           <AppGrid />
@@ -58,17 +58,14 @@ export function StoreHome() {
           <div className="grid items-center gap-[var(--spacing-10)] md:grid-cols-[0.8fr_1.2fr]">
             <div className="flex flex-col gap-4">
               <h2 className={heading} id="store-mods">
-                Find a mod that fits.
+                {t("store.find")}
               </h2>
-              <p className={body}>
-                Want to see how a design feels on a phone? Install Device frame
-                to preview it right on the canvas.
-              </p>
+              <p className={body}>{t("store.phone")}</p>
             </div>
             <FigCraftBeforeAfter scene="mod" />
           </div>
           <h3 className="mt-5 mb-0 text-[length:var(--b-t-heading-4)] font-medium tracking-[-0.02em] text-[var(--b-text-primary)]">
-            Mod Store
+            {t("store.mods")}
           </h3>
           <ModGrid />
         </GridInner>
@@ -77,11 +74,8 @@ export function StoreHome() {
       <PageSection gridLines="edges">
         <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] md:grid-cols-[1.2fr_0.8fr]">
           <div className="flex flex-col gap-4 md:order-2">
-            <h2 className={heading}>Ask for the feature you wish you had.</h2>
-            <p className={body}>
-              “Add a Focus button to hide the panels.” Watch Claude change the
-              toolbar, then try it in your own design.
-            </p>
+            <h2 className={heading}>{t("store.ask")}</h2>
+            <p className={body}>{t("store.focus")}</p>
           </div>
           <FigCraftBeforeAfter scene="prompt" />
         </GridInner>
@@ -89,14 +83,10 @@ export function StoreHome() {
 
       <PageSection gridLines="edges">
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">
-          <h2 className={heading}>Create your own app.</h2>
-          <p className={body}>
-            Build with the Agent Native framework so people and agents can use
-            the same tools, work on the same data, and customize the app
-            together.
-          </p>
+          <h2 className={heading}>{t("store.create")}</h2>
+          <p className={body}>{t("store.framework")}</p>
           <a className={link} href="/docs/getting-started">
-            Start building <IconArrowRight size={18} aria-hidden />
+            {t("store.build")} <IconArrowRight size={18} aria-hidden />
           </a>
         </GridInner>
       </PageSection>
