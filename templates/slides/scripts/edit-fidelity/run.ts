@@ -91,7 +91,7 @@ import {
   type Status,
   type StyleDiff,
 } from "./lib/metrics.ts";
-import { isRetryableInfraError } from "./retry-infra.ts";
+import { isRetryableInfraError, retryInfraOnce } from "./retry-infra.ts";
 import {
   authoringFilterError,
   parseShard,
@@ -915,7 +915,9 @@ async function ensureSignedIn(page: Page) {
     return result.status;
   };
   const status = () =>
-    requestStatus("/_agent-native/actions/list-decks?limit=1");
+    retryInfraOnce(() =>
+      requestStatus("/_agent-native/actions/list-decks?limit=1"),
+    );
   if ((await status()) === 200) return;
   await requestStatus("/_agent-native/auth/local-dev", "POST");
   const after = await status();
