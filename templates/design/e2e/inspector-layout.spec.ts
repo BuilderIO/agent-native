@@ -8,7 +8,11 @@ import {
   selectByText,
 } from "./helpers";
 
-test.use({ viewport: { width: 1440, height: 1000 } });
+test.use({
+  viewport: { width: 1440, height: 1000 },
+  // Headless Chromium hides scrollbars by default, leaving none to click.
+  launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] },
+});
 
 let designId: string;
 
@@ -139,7 +143,7 @@ test("puts the header and every section header on one shared grid box", async ({
   }
 });
 
-test("scrolls the inspector from the keyboard and keeps the selection header legible", async ({
+test("reaches the inspector by Tab, scrolls it by keyboard, and keeps the sticky header opaque", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 600 });
@@ -153,7 +157,13 @@ test("scrolls the inspector from the keyboard and keeps the selection header leg
     await scroller.evaluate((el) => el.scrollHeight - el.clientHeight),
   ).toBeGreaterThan(0);
 
-  await scroller.focus();
+  // Keyboard users reach the scroller with Tab from the toolbar above it.
+  const share = page
+    .locator('[data-design-chrome-region="right-toolbar"]')
+    .getByRole("button", { name: "Share", exact: true });
+  await share.focus();
+  await expect(share).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(scroller).toBeFocused();
   await page.keyboard.press("PageDown");
   await expect
@@ -179,6 +189,33 @@ test("scrolls the inspector from the keyboard and keeps the selection header leg
     return ctx.getImageData(0, 0, 1, 1).data[3];
   });
   expect(headerAlpha).toBe(255);
+});
+
+test.describe("native scrollbar", () => {
+  test("pages the inspector when its scrollbar track is clicked", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 600 });
+    await gotoEditor(page, designId);
+    await selectByText(page, "E2E Hero Heading");
+    await expectHeaderThenSections(page);
+
+    const scroller = inspector(page).locator(".design-property-inspector");
+    const scrollTop = () => scroller.evaluate((el) => el.scrollTop);
+    expect(await scrollTop()).toBe(0);
+    const track = await scroller.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const gutter = el.offsetWidth - el.clientWidth;
+      const x = rect.right - gutter / 2;
+      const y = rect.bottom - 8;
+      return { gutter, x, y, hit: document.elementFromPoint(x, y) === el };
+    });
+    // A grabbable track, not the 5px sliver of the app-wide scrollbar.
+    expect(track.gutter).toBeGreaterThanOrEqual(8);
+    expect(track.hit).toBe(true);
+    await page.mouse.click(track.x, track.y);
+    await expect.poll(scrollTop).toBeGreaterThan(0);
+  });
 });
 
 // oracle-change(templates/design/e2e/local-svg-file-import.spec.ts): clipboard SVG File paste, recolor and reload are owned by pasted-svg-image-inspector "clipboard SVG File paste in the parent editor stays editable after reload"
