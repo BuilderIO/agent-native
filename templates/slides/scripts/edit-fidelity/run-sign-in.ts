@@ -44,8 +44,12 @@ export async function ensureSignedIn(page: SignInPage) {
     return result.status;
   };
   const status = () =>
-    retryInfraOnce(() =>
-      requestStatus("/_agent-native/actions/list-decks?limit=1"),
+    retryInfraOnce(
+      () => requestStatus("/_agent-native/actions/list-decks?limit=1"),
+      (error) =>
+        console.warn(
+          `retrying list-decks status probe after infra error: ${error instanceof Error ? error.message : String(error)}`,
+        ),
     );
   if ((await status()) === 200) return;
   await requestStatus("/_agent-native/auth/local-dev", "POST");

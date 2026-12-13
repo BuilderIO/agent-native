@@ -28,6 +28,18 @@ it("retries a timed-out GET status probe once and succeeds", async () => {
   expect(requests.map((r) => r.method)).toEqual(["GET", "GET"]);
 });
 
+it("propagates the second timeout when both GET probes time out", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const { page, requests } = fakePage(() => ({ timedOut: true }));
+
+  await expect(ensureSignedIn(page)).rejects.toThrow(
+    /GET \/_agent-native\/actions\/list-decks\?limit=1 timed out/,
+  );
+  expect(requests.map((r) => r.method)).toEqual(["GET", "GET"]);
+  expect(warn).toHaveBeenCalledTimes(1);
+  warn.mockRestore();
+});
+
 it("does not retry a timed-out sign-in POST", async () => {
   const { page, requests } = fakePage((request) =>
     request.method === "POST" ? { timedOut: true } : { status: 401 },

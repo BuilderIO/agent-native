@@ -6,11 +6,15 @@ export function isRetryableInfraError(error: unknown) {
   return INFRA.test(message);
 }
 
-export async function retryInfraOnce<T>(run: () => Promise<T>): Promise<T> {
+export async function retryInfraOnce<T>(
+  run: () => Promise<T>,
+  onRetry?: (error: unknown) => void,
+): Promise<T> {
   try {
     return await run();
   } catch (error) {
     if (!isRetryableInfraError(error)) throw error;
+    onRetry?.(error);
     return run();
   }
 }
