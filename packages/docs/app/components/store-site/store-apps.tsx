@@ -1,14 +1,15 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { useState } from "react";
 import {
   IconArrowLeft,
   IconArrowUpRight,
   IconSearch,
 } from "@tabler/icons-react";
-import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { useState } from "react";
+
 import { Button } from "../website-redesign/ds/button";
-import { type App, apps } from "./store-content";
+import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { FigCraftBeforeAfter } from "./store-before-after";
+import { type App, apps } from "./store-content";
 
 const base = "/apps";
 const asset = "/store-preview";
@@ -29,12 +30,12 @@ const panel =
 const tile =
   "group flex min-w-0 gap-4 text-[var(--b-text-primary)] no-underline";
 const mods = [
-  ["device-frame", "Device frame", "device", "figcraft"],
-  ["campaign", "Campaign sizes", "campaign", "figcraft"],
-  ["layout-guides", "Layout guides", "guides", "figcraft"],
-  ["original-tabs", "Use Agent Native tabs", "tabs", "figcraft"],
-  ["independent-theme", "Match launcher theme", "theme", "t3"],
-  ["stay", "Stay put", "stay", "t3"],
+  ["colors", "Layer colors", "figcraft"],
+  ["dock", "Toolbar position", "figcraft"],
+  ["textOnly", "Text only", "figcraft"],
+  ["split", "Split view", "figcraft"],
+  ["compact", "Compact rows", "t3"],
+  ["needsYou", "Needs you", "t3"],
 ] as const;
 
 function appUrl(app: App) {
@@ -44,6 +45,8 @@ function appUrl(app: App) {
 function Icon({ app }: { app: App }) {
   return (
     <img
+      loading="lazy"
+      decoding="async"
       src={asset + "/icons/" + app.icon}
       width={42}
       height={42}
@@ -60,6 +63,8 @@ function AppCard({ app, large = false }: { app: App; large?: boolean }) {
       {large && (
         <div className="overflow-hidden rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]">
           <img
+            loading="lazy"
+            decoding="async"
             src={asset + "/apps/" + app.id + ".webp"}
             width={1280}
             height={800}
@@ -96,13 +101,15 @@ export function ModGrid({ filter }: { filter?: string }) {
   return (
     <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {mods
-        .filter((item) => !filter || item[3] === filter)
-        .map(([icon, name, note, target]) => {
+        .filter((item) => !filter || item[2] === filter)
+        .map(([icon, name, target]) => {
           const app = apps.find((a) => a.id === target);
           if (!app) return null;
           const content = (
             <>
               <img
+                loading="lazy"
+                decoding="async"
                 src={asset + "/icons/" + icon + ".svg"}
                 width={56}
                 height={56}
@@ -113,7 +120,7 @@ export function ModGrid({ filter }: { filter?: string }) {
                 <h3 className="m-0 mb-1 text-[17px] leading-tight font-medium tracking-[-0.015em] group-hover:underline underline-offset-4">
                   {name}
                 </h3>
-                <p className={muted}>{t(`store.${note}`)}</p>
+                <p className={muted}>{t(`store.${icon}`)}</p>
                 <span className="mt-2 block text-[13px] text-[var(--b-text-secondary)]">
                   {app.name}
                 </span>
@@ -227,7 +234,7 @@ export function StoreApps() {
 
 export function AppDetail({ app }: { app: App }) {
   const t = useT();
-  const hasMods = mods.some((m) => m[3] === app.id);
+  const hasMods = mods.some((m) => m[2] === app.id);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
@@ -272,6 +279,8 @@ export function AppDetail({ app }: { app: App }) {
           </div>
           {captures.includes(app.id) && (
             <img
+              loading="lazy"
+              decoding="async"
               src={asset + "/apps/" + app.id + ".webp"}
               width={1280}
               height={800}

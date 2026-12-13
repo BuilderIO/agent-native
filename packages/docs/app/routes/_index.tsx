@@ -1,6 +1,7 @@
 import type { MetaFunction } from "react-router";
-import { STORE_META } from "../components/store-site/store-meta";
+
 import { StoreHome } from "../components/store-site/store-home";
+import { STORE_META } from "../components/store-site/store-meta";
 import { STORE_SITE_ENABLED } from "../components/store-site/store-site-flag";
 import { BottomCta } from "../components/website-redesign/bottom-cta";
 import { BuiltInFeatures } from "../components/website-redesign/built-in-features";

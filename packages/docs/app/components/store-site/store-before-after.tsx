@@ -5,7 +5,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
-const scenes = { riviera: "demo", mod: "phone", prompt: "focus" } as const;
+const scenes = { riviera: "demo", mod: "install", prompt: "focus" } as const;
 export function FigCraftBeforeAfter({
   scene = "riviera",
 }: {
@@ -31,7 +31,8 @@ export function FigCraftBeforeAfter({
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+        visible =
+          !!entry && entry.isIntersecting && entry.intersectionRatio >= 0.2;
         sync();
       },
       { threshold: 0.2 },

@@ -60,7 +60,7 @@ export function StoreHome() {
               <h2 className={heading} id="store-mods">
                 {t("store.find")}
               </h2>
-              <p className={body}>{t("store.phone")}</p>
+              <p className={body}>{t("store.install")}</p>
             </div>
             <FigCraftBeforeAfter scene="mod" />
           </div>
