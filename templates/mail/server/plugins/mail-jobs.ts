@@ -9,6 +9,7 @@ import {
   registerRecurringSweepHandler,
   startIntervalJob,
   type RecurringSweepContext,
+  type RecurringSweepFailureSteps,
 } from "@agent-native/core/server";
 import {
   readSetting,
@@ -66,6 +67,13 @@ const JOB_PROCESSING_LEASE_GRACE_MS = 30_000;
 const MAX_DUE_JOBS_PER_TICK = 20;
 const MAX_AUTOMATION_ACCOUNTS_PER_TICK = 5;
 const MAX_WATCH_ACCOUNTS_PER_TICK = 5;
+const MAIL_BACKGROUND_JOB_STEPS = {
+  processJobs: "processJobs",
+  processAutomations: "processAutomations",
+  renewAllWatches: "renewAllWatches",
+  undoCleanup: "AI-filter undo cleanup",
+  backfillCleanup: "AI-filter backfill cleanup",
+} as const;
 const TICK_ABORT_MS = Math.max(10_000, INTERVAL_MS * 4);
 let skippingLogged = false;
 
@@ -533,22 +541,35 @@ async function processMailBackgroundJobs(
     }
   };
 
-  await runStep("processJobs", () => processJobs(context));
-  await runStep("processAutomations", () => processAutomations(context));
-  await runStep("renewAllWatches", () => renewAllWatches(context));
+  await runStep(MAIL_BACKGROUND_JOB_STEPS.processJobs, () =>
+    processJobs(context),
+  );
+  await runStep(MAIL_BACKGROUND_JOB_STEPS.processAutomations, () =>
+    processAutomations(context),
+  );
+  await runStep(MAIL_BACKGROUND_JOB_STEPS.renewAllWatches, () =>
+    renewAllWatches(context),
+  );
   await runStep(
-    "AI-filter undo cleanup",
+    MAIL_BACKGROUND_JOB_STEPS.undoCleanup,
     purgeExpiredMailAiFilterRuleUndoSnapshots,
   );
   await runStep(
-    "AI-filter backfill cleanup",
+    MAIL_BACKGROUND_JOB_STEPS.backfillCleanup,
     purgeExpiredMailAiFilterBackfills,
   );
 
   if (failures.length > 0) {
-    throw makeAggregateError(
-      failures,
-      `One or more Mail background jobs failed: ${failedSteps.join(", ")}.`,
+    // Step names are static literals above; never put account or job ids here.
+    const steps: RecurringSweepFailureSteps = {
+      recurringSweepFailureSteps: [...failedSteps],
+    };
+    throw Object.assign(
+      makeAggregateError(
+        failures,
+        `One or more Mail background jobs failed: ${failedSteps.join(", ")}.`,
+      ),
+      steps,
     );
   }
 }
@@ -645,7 +666,10 @@ export default () => {
     registerRecurringSweepHandler(
       "mail-background-jobs",
       processMailBackgroundJobs,
-      { nextDueAt: getNextScheduledJobDueAt },
+      {
+        nextDueAt: getNextScheduledJobDueAt,
+        failureStepLabels: Object.values(MAIL_BACKGROUND_JOB_STEPS),
+      },
     );
   }
   if (!enabled) {
