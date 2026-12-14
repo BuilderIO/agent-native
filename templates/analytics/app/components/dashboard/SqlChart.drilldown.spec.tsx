@@ -582,7 +582,7 @@ describe("SqlChart drilldown clicks", () => {
         );
       });
 
-      const exportCsv = handlers.at(-1);
+      const exportCsv = handlers[handlers.length - 1];
       expect(exportCsv).toBeTypeOf("function");
       exportCsv?.();
 
