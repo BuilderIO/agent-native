@@ -75,7 +75,7 @@ export function createPolicyRegistry<
         process.env.NODE_ENV !== "development"
       ) {
         throw new Error(
-          `${label[0].toUpperCase()}${label.slice(1)} "${policy.id}" is already registered by another module.`,
+          `${label.charAt(0).toUpperCase()}${label.slice(1)} "${policy.id}" is already registered by another module.`,
         );
       }
       policies.set(policy.id, policy);

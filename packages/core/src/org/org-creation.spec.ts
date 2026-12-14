@@ -1,3 +1,4 @@
+import type { H3Event } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockExecute = vi.hoisted(() => vi.fn());
@@ -5,6 +6,9 @@ vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: mockExecute }),
 }));
+
+const mockGetSession = vi.hoisted(() => vi.fn());
+vi.mock("../server/auth.js", () => ({ getSession: mockGetSession }));
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { ForbiddenError } from "../sharing/errors.js";
@@ -16,7 +20,6 @@ import {
 import {
   assertRestrictedOrgCreationAllowed,
   canCreateOrganization,
-  ORG_CREATION_REFUSED_MESSAGE,
 } from "./org-creation.js";
 
 const originalEnv = { ...process.env };
@@ -36,6 +39,7 @@ function policy(id: string, decide: () => unknown) {
 beforeEach(() => {
   configure({ ORG_CREATION: "restricted" });
   mockExecute.mockReset();
+  mockGetSession.mockReset();
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
@@ -90,6 +94,23 @@ describe("restricted organization creation", () => {
       canCreateOrganization({ email: "operator@example.test" }),
     ).resolves.toBe(false);
     expect(allow).not.toHaveBeenCalled();
+  });
+
+  it("refuses an account without an email", async () => {
+    const allow = policy("owners", () => ({ status: "allowed" }));
+    await expect(
+      canCreateOrganization({ email: null, emailVerified: true }),
+    ).resolves.toBe(false);
+    await expect(canCreateOrganization({ emailVerified: true })).resolves.toBe(
+      false,
+    );
+    expect(allow).not.toHaveBeenCalled();
+  });
+
+  it("names the policy kind when one is registered without an id", () => {
+    expect(() =>
+      registerOrgCreationPolicy({ id: "", allow: () => undefined }),
+    ).toThrow("An organization creation policy needs an id.");
   });
 
   it("lets a bootstrap admin create whatever the policies say", async () => {
@@ -164,15 +185,18 @@ describe("organization creation outside restricted mode", () => {
 });
 
 describe("assertRestrictedOrgCreationAllowed", () => {
+  const event = { context: {} } as H3Event;
+
   it("reads whether the account confirmed its email before asking", async () => {
     mockExecute.mockResolvedValue({ rows: [{ 1: 1 }] });
     const allow = policy("owners", () => ({ status: "allowed" }));
     await expect(
-      assertRestrictedOrgCreationAllowed("Owner@Example.test"),
+      assertRestrictedOrgCreationAllowed(" Owner@Example.test "),
     ).resolves.toBeUndefined();
     expect(mockExecute).toHaveBeenCalledWith(
       expect.objectContaining({ args: ["owner@example.test"] }),
     );
+    expect(mockGetSession).not.toHaveBeenCalled();
     expect(allow).toHaveBeenCalledWith({ email: "owner@example.test" });
   });
 
@@ -181,8 +205,68 @@ describe("assertRestrictedOrgCreationAllowed", () => {
     const allow = policy("owners", () => ({ status: "allowed" }));
     const refused = assertRestrictedOrgCreationAllowed("owner@example.test");
     await expect(refused).rejects.toBeInstanceOf(ForbiddenError);
-    await expect(refused).rejects.toThrow(ORG_CREATION_REFUSED_MESSAGE);
+    await expect(refused).rejects.toThrow(
+      "Organization creation is disabled. Ask an administrator for access.",
+    );
     expect(allow).not.toHaveBeenCalled();
+  });
+
+  it("takes the confirmed email from the request's session without reading the account", async () => {
+    mockGetSession.mockResolvedValue({
+      email: " Owner@Example.test",
+      emailVerified: true,
+    });
+    const allow = policy("owners", () => ({ status: "allowed" }));
+
+    await expect(
+      assertRestrictedOrgCreationAllowed("owner@example.test", event),
+    ).resolves.toBeUndefined();
+    expect(mockGetSession).toHaveBeenCalledWith(event);
+    expect(mockExecute).not.toHaveBeenCalled();
+    expect(allow).toHaveBeenCalledWith({ email: "owner@example.test" });
+  });
+
+  it("refuses when the request's session has not confirmed the email, whatever the account says", async () => {
+    mockGetSession.mockResolvedValue({
+      email: "owner@example.test",
+      emailVerified: false,
+    });
+    mockExecute.mockResolvedValue({ rows: [{ 1: 1 }] });
+    policy("owners", () => ({ status: "allowed" }));
+
+    await expect(
+      assertRestrictedOrgCreationAllowed("owner@example.test", event),
+    ).rejects.toBeInstanceOf(ForbiddenError);
+    expect(mockExecute).not.toHaveBeenCalled();
+  });
+
+  it("doesn't lend another account's confirmed session", async () => {
+    mockGetSession.mockResolvedValue({
+      email: "other@example.test",
+      emailVerified: true,
+    });
+    mockExecute.mockResolvedValue({ rows: [] });
+    policy("owners", () => ({ status: "allowed" }));
+
+    await expect(
+      assertRestrictedOrgCreationAllowed("owner@example.test", event),
+    ).rejects.toBeInstanceOf(ForbiddenError);
+    expect(mockExecute).toHaveBeenCalledWith(
+      expect.objectContaining({ args: ["owner@example.test"] }),
+    );
+  });
+
+  it("reads the account row when the request has no session", async () => {
+    mockGetSession.mockResolvedValue(null);
+    mockExecute.mockResolvedValue({ rows: [{ 1: 1 }] });
+    policy("owners", () => ({ status: "allowed" }));
+
+    await expect(
+      assertRestrictedOrgCreationAllowed("owner@example.test", event),
+    ).resolves.toBeUndefined();
+    expect(mockExecute).toHaveBeenCalledWith(
+      expect.objectContaining({ args: ["owner@example.test"] }),
+    );
   });
 
   it("reads nothing outside restricted mode", async () => {
