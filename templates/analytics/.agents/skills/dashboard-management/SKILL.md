@@ -894,8 +894,8 @@ To color table cells by value, set `config.columns[].conditionalFormat`:
   `op` is `>`, `>=`, `<`, `<=`, `=`, or `!=`; `tone` is `"positive"`,
   `"negative"`, or `"warning"`. Comparisons use the value the query
   returned, not the displayed one: a `"percent"` column holding `0.12` needs
-  a threshold of `0.1`, not `10`. `=` and `!=` also match text, such as a
-  status.
+  a threshold of `0.1`, not `10`. With a text `value`, `=` and `!=` match
+  the text exactly, such as a status or an id; use a number to compare numbers.
 
 For example, `{ "key": "margin", "format": "percent", "conditionalFormat":
 { "rules": [{ "op": "<", "value": 0, "tone": "negative" }] } }`. Editors can

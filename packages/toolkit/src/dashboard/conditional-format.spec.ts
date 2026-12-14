@@ -34,6 +34,17 @@ describe("conditional table formatting", () => {
     expect(conditionalCellTint("Churned", format, null)?.tone).toBe("warning");
     expect(conditionalCellTint("Active", format, null)).toBeNull();
     expect(conditionalCellTint(null, format, null)).toBeNull();
+
+    const ids = {
+      rules: [{ op: "=" as const, value: "001", tone: "warning" as const }],
+    };
+    expect(conditionalCellTint("001", ids, null)?.tone).toBe("warning");
+    expect(conditionalCellTint("1", ids, null)).toBeNull();
+
+    const count = {
+      rules: [{ op: "=" as const, value: 1200, tone: "positive" as const }],
+    };
+    expect(conditionalCellTint("1,200", count, null)?.tone).toBe("positive");
   });
 
   it("splits a scale into five bands and leaves the middle plain", () => {

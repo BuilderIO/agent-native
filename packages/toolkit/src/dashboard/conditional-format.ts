@@ -75,10 +75,11 @@ function ruleMatches(value: unknown, rule: ConditionalFormatRule): boolean {
   const target =
     typeof rule.value === "number" ? rule.value : tableQuantity(rule.value);
   if (rule.op === "=" || rule.op === "!=") {
+    // A text value is an exact match, so ids like "001" and "1" stay apart.
     const equal =
-      cell !== null && target !== null
-        ? cell === target
-        : String(value).trim() === String(rule.value).trim();
+      typeof rule.value === "number"
+        ? cell === rule.value
+        : String(value).trim() === rule.value.trim();
     return rule.op === "=" ? equal : !equal;
   }
   if (cell === null || target === null) return false;
