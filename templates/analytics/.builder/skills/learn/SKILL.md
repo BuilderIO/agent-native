@@ -25,8 +25,8 @@ Learnings are stored as personal memory: an index at `memory/MEMORY.md` plus one
 
 ## Save Rules
 
-- **Save without another prompt** when the user explicitly asked to save or remember it (including `/learn`), when the user directly corrected you, or when the user already confirmed a metric definition in this conversation.
-- **Confirm first** when you inferred a new fact the user did not state. Show the exact proposed name, description, and content, say that it will be saved to personal memory, and wait for an affirmative reply before calling `save-memory`. A silent turn or a change of topic is not confirmation.
+- **Save without another prompt** only for explicit items: a specific fact the user asked you to save or remember, a direct correction the user gave you, or a metric definition the user already confirmed in this conversation. A `/learn` request on its own authorizes reviewing the thread and saving those explicit items. It does not approve anything the agent inferred.
+- **Confirm first** when you inferred a new fact the user did not state, even during `/learn`. Show the exact proposed name, description, and content, say that it will be saved to personal memory, and wait for an affirmative reply before calling `save-memory`. A silent turn or a change of topic is not confirmation.
 - **Never save organization-chat content to personal memory.** If the current thread belongs to an organization, do not save its content as personal memory, even when the user asks. Say that it stays out of personal memory.
 
 ## Saving
