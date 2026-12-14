@@ -472,6 +472,29 @@ describe("runMigrations – release-owned long-running server", () => {
     );
   });
 
+  it("treats a pending DO block as a schema change", async () => {
+    const exec = makeNamedExec({ version: 0, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    const exit = vi
+      .spyOn(process, "exit")
+      .mockImplementation((() => undefined) as never);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await runMigrations(
+      [
+        {
+          version: 1,
+          name: "guarded-column",
+          sql: "DO $$ BEGIN ALTER TABLE t1 ADD COLUMN label TEXT; EXCEPTION WHEN duplicate_column THEN NULL; END $$",
+        },
+      ],
+      { table: "node_do_migrations" },
+    )(null);
+
+    expect(writes(exec)).toEqual([]);
+    expect(exit).toHaveBeenCalledWith(1);
+  });
+
   it("leaves a pending data migration to the release step", async () => {
     const exec = makeNamedExec({ version: 0, appliedNames: [] });
     vi.mocked(getDbExec).mockReturnValue(exec);
@@ -481,9 +504,17 @@ describe("runMigrations – release-owned long-running server", () => {
       .mockImplementation((() => undefined) as never);
     vi.spyOn(console, "info").mockImplementation(() => {});
 
-    await runMigrations([{ version: 1, name: "repair", sql: {}, run }], {
-      table: "node_data_migrations",
-    })(null);
+    await runMigrations(
+      [
+        { version: 1, name: "repair", sql: {}, run },
+        {
+          version: 2,
+          name: "backfill",
+          sql: "UPDATE t1 SET label = 'x' WHERE label IS NULL; INSERT INTO t1 (id) SELECT 1 WHERE false",
+        },
+      ],
+      { table: "node_data_migrations" },
+    )(null);
 
     expect(run).not.toHaveBeenCalled();
     expect(writes(exec)).toEqual([]);

@@ -1,8 +1,5 @@
 import { getAppConfig } from "../app-config/index.js";
-import {
-  isHostedFunctionInvocationRuntime,
-  isProductionServerlessFunctionRuntime,
-} from "./migration-runtime.js";
+import { isProductionServerlessFunctionRuntime } from "./migration-runtime.js";
 import {
   isLocalPlatformEmulator,
   isProductionServerBuild,
@@ -31,12 +28,7 @@ export function appMigratesAtRelease(): boolean {
  */
 export function releaseOwnedSchemaRuntime(): "serverless" | "server" | null {
   if (!appMigratesAtRelease()) return null;
-  if (
-    isHostedFunctionInvocationRuntime() ||
-    isProductionServerlessFunctionRuntime()
-  ) {
-    return "serverless";
-  }
+  if (isProductionServerlessFunctionRuntime()) return "serverless";
   if (isProductionServerBuild() && !isLocalPlatformEmulator()) return "server";
   return null;
 }

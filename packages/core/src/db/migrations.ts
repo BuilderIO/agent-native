@@ -256,6 +256,21 @@ export class ReleaseSchemaNotAppliedError extends Error {
   }
 }
 
+// Only these leave the schema alone. Anything else, a `DO` block included, may
+// change it.
+const DATA_ONLY_STATEMENT = /^\s*(?:INSERT|UPDATE|DELETE|SELECT|WITH)\b/i;
+
+function changesSchema(migration: MigrationEntry): boolean {
+  if (migration.changesSchema === true) return true;
+  const raw = resolveMigrationSql(migration.sql);
+  return (
+    raw !== null &&
+    !splitSqlStatements(raw).every((statement) =>
+      DATA_ONLY_STATEMENT.test(statement),
+    )
+  );
+}
+
 function migrationLabel(migration: MigrationEntry): string {
   return migration.name
     ? `"${migration.name}" (v${migration.version})`
@@ -366,11 +381,7 @@ export function runMigrations(
       );
       if (pendingFast.length === 0) return;
       if (verifyOnly) {
-        const schemaPending = pendingFast.filter(
-          (migration) =>
-            resolveMigrationSql(migration.sql) !== null ||
-            migration.changesSchema === true,
-        );
+        const schemaPending = pendingFast.filter(changesSchema);
         if (schemaPending.length > 0) {
           throw new ReleaseSchemaNotAppliedError(
             table,
