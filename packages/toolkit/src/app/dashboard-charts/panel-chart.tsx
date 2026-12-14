@@ -1796,7 +1796,7 @@ export function MetricRenderer({
       type="button"
       title={showRows}
       onClick={() => onDatumClick({ x: "", value: raw })}
-      className="flex flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md py-2 text-center transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="-mx-2 flex flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md px-2 py-2 text-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {content}
     </button>
