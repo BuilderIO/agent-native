@@ -1586,9 +1586,11 @@ const rawLiterals = {
   publicDocument: {
     chat: "聊天",
     freeAndOpenSource: "在 GitHub 上免费开源",
+    openToRead: "在 Content 中打开此页面即可阅读。",
     pagePath: "页面路径",
     privateDescription: "打开此链接前，请让所有者将其共享给你的账户或工作区。",
     privateTitle: "此文档为私密文档",
+    restInContent: "这是页面的开头部分，其余内容在 Content 中。",
     signIn: "登录",
     signUp: "注册",
     signUpFree: "免费注册",

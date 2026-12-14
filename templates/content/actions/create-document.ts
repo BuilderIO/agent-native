@@ -56,8 +56,11 @@ import {
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
+import { boundPrivateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
 import { givenPageNames } from "../server/lib/wiki-link-targets.js";
 import { isLocalSourceDirectoryId } from "../shared/local-source-directory.js";
+import { requirePageView } from "../shared/page-view.js";
+import { privateMediaIdsInContent } from "../shared/private-media.js";
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import { observeRecoveryDocumentCreate } from "./_content-save-outcomes.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
@@ -510,13 +513,30 @@ export default defineAction({
   }),
   mcpApp: {
     compactCatalog: true,
+    structuredContent: true,
     resource: embedApp({
+      source: "result",
       title: "Open document",
       description:
-        "Open the generated draft in the real Content editor so the user can revise, format, organize, and publish it.",
+        "Shows the new page and opens it in Content, where the user can revise, format, organize, and publish it.",
       iframeTitle: "Agent-Native Content",
       openLabel: "Open in Content",
       height: 900,
+      route: "/view/page",
+      data: async ({ result }) => {
+        const page = requirePageView(result);
+        const links = await boundPrivateMediaAgentLinks({
+          documentId: page.id,
+          mediaIds: privateMediaIdsInContent(page.content),
+        });
+        return links
+          ? { ...page, privateMediaLinks: { links: links.links } }
+          : page;
+      },
+      read: {
+        tool: "get-document",
+        args: { id: ["input.id", "result.id", "link.documentId"] },
+      },
     }),
   },
   mcpAnnotations: {

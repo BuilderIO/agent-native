@@ -20,6 +20,7 @@ import { IconLayoutBoard, IconRefresh } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { useFormMediaSrc } from "@/components/editor/form-canvas/form-media-links";
 import { ImageLightbox, usePageImage } from "@/components/editor/ImageLightbox";
 import { imageDisplaySrc } from "@/components/editor/private-media-src";
 import { Button } from "@/components/ui/button";
@@ -73,7 +74,7 @@ function ScreenPicture({
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [pageImage, setPageImage] = usePageImage(focusScreenButton);
-  const src = imageDisplaySrc(image.src);
+  const src = imageDisplaySrc(useFormMediaSrc(image.src));
   if (failed) {
     return (
       <div
@@ -273,6 +274,17 @@ function DesignScreenRead({ data, ctx }: BlockReadProps<DesignScreenData>) {
   const screen = useMemo(() => readDesignScreenData(data), [data]);
   return screen ? (
     <DesignScreenReader data={screen} ctx={ctx} />
+  ) : (
+    <UnreadableScreen />
+  );
+}
+
+export function SavedDesignScreenRead({
+  data,
+}: BlockReadProps<DesignScreenData>) {
+  const screen = useMemo(() => readDesignScreenData(data), [data]);
+  return screen ? (
+    <DesignScreenView data={screen} status={null} />
   ) : (
     <UnreadableScreen />
   );

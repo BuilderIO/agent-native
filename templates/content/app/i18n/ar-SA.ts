@@ -1513,10 +1513,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "الدردشة",
     freeAndOpenSource: "مجاني ومفتوح المصدر على GitHub",
+    openToRead: "افتح هذه الصفحة في Content لقراءتها.",
     pagePath: "مسار الصفحة",
     privateDescription:
       "اطلب من المالك مشاركته مع حسابك أو مساحة عملك قبل فتح هذا الرابط.",
     privateTitle: "هذا المستند خاص",
+    restInContent: "هذه بداية الصفحة. البقية في Content.",
     signIn: "تسجيل الدخول",
     signUp: "إنشاء حساب",
     signUpFree: "أنشئ حسابًا مجانًا",

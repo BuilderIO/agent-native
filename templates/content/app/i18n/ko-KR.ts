@@ -1549,10 +1549,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "채팅",
     freeAndOpenSource: "무료 오픈 소스(GitHub)",
+    openToRead: "이 페이지를 읽으려면 Content에서 여세요.",
     pagePath: "페이지 경로",
     privateDescription:
       "이 링크를 열기 전에 소유자에게 내 계정이나 워크스페이스와 공유해 달라고 요청하세요.",
     privateTitle: "이 문서는 비공개입니다",
+    restInContent: "페이지의 앞부분입니다. 나머지는 Content에 있습니다.",
     signIn: "로그인",
     signUp: "가입하기",
     signUpFree: "무료로 가입하기",

@@ -67,11 +67,13 @@ import { shouldCaptureContentPath } from "./lib/content-tracking";
 import { CONTENT_STARTUP_PAGE_ICON_ROW_SCRIPT } from "./lib/page-icon-row-hint";
 import { startupPageReadScript } from "./lib/page-open-reads";
 import { CONTENT_STARTUP_PAGE_HINTS_SCRIPT } from "./lib/page-startup-hints";
+import { turnOffApiOnPageView } from "./lib/page-view-api";
 import { installWorkingCopyOpenRequests } from "./lib/working-copies";
 
 import stylesheet from "./global.css?url";
 import katexStylesheet from "katex/dist/katex.min.css?url";
 installWorkingCopyOpenRequests();
+turnOffApiOnPageView();
 configureTracking({
   getDefaultProps: (_name, properties) => ({
     ...properties,
@@ -357,8 +359,10 @@ export default function Root() {
     target.focus();
   }, []);
 
-  const isFormLinkPath = location.pathname.startsWith("/form/");
-  const isPublicPath = location.pathname.startsWith("/p/") || isFormLinkPath;
+  const hasNoChat =
+    location.pathname.startsWith("/form/") ||
+    location.pathname.startsWith("/view/");
+  const isPublicPath = location.pathname.startsWith("/p/") || hasNoChat;
 
   const contentToaster = <Sonner closeButton position="bottom-left" />;
 
@@ -379,7 +383,7 @@ export default function Root() {
           }}
         >
           <Toaster />
-          {isFormLinkPath ? (
+          {hasNoChat ? (
             <Outlet />
           ) : (
             <PublicAgentShell>

@@ -1600,10 +1600,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Gratuit et open source sur GitHub",
+    openToRead: "Ouvrez cette page dans Content pour la lire.",
     pagePath: "Chemin de la page",
     privateDescription:
       "Demandez au propriétaire de le partager avec votre compte ou votre espace de travail avant d’ouvrir ce lien.",
     privateTitle: "Ce document est privé",
+    restInContent: "Voici le début de la page. La suite est dans Content.",
     signIn: "Connexion",
     signUp: "S’inscrire",
     signUpFree: "Inscription gratuite",

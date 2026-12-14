@@ -658,6 +658,9 @@ describe("private media references", () => {
       new Uint8Array([1, 2, 3]),
     );
     expect(opened.headers.get("cache-control")).toBe("private, no-store");
+    const policy = "cross-origin-resource-policy";
+    expect(opened.headers.get(policy)).toBe("cross-origin");
+    expect((await get(id, OWNER)).headers.get(policy)).toBeNull();
     expect((await get(`${unbound}?agent_access=${token}`)).status).toBe(404);
     expect(
       (await get(`${id}?agent_access=${token.slice(0, -2)}AA`)).status,

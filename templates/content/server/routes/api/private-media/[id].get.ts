@@ -56,8 +56,9 @@ export default defineEventHandler(async (event) => {
     async () => {
       const query = getQuery(event)[AGENT_ACCESS_PARAM];
       const token = typeof query === "string" ? query : "";
+      const openedByLink = agentLinkOpensPrivateMedia(token, id);
       const readable =
-        agentLinkOpensPrivateMedia(token, id) ||
+        openedByLink ||
         (!!token &&
           (await liveCommentCarriesPrivateMedia(id, (documentId) =>
             agentLinkOpensCommentImage(token, documentId, id),
@@ -66,6 +67,13 @@ export default defineEventHandler(async (event) => {
         (await canReadPrivateMediaThroughComment(id)) ||
         (await ownsPrivateMedia(id, session?.email));
       if (!readable) throw notFound();
+      if (openedByLink) {
+        setResponseHeader(
+          event,
+          "Cross-Origin-Resource-Policy",
+          "cross-origin",
+        );
+      }
       const opened = await openPrivateMediaForAuthorizedReader(id);
       if (!opened) throw notFound();
       const bytes = getQuery(event).bytes === "1";
