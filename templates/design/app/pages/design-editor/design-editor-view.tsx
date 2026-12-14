@@ -19,7 +19,6 @@ import { maxPenCornerRadius } from "@shared/pen-path";
 import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
 import { BuildMenu } from "@/components/design/BuildMenu";
-import { CodeViewButton } from "@/components/design/CodeViewDialog";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
@@ -699,7 +698,6 @@ export function useDesignEditorView(editor: {
           />
         ) : null}
         <FusionAppEditsMenu designId={id} />
-        <CodeViewButton designId={id} />
       </>
     ) : null;
   const presenceControl = hostEmbeddedEditor ? null : (
