@@ -147,4 +147,14 @@ describe("a page shown in a chat", () => {
     await open("/page/page-1");
     expect(agentNativeApiDisabledReason()).toBe("signed out");
   });
+
+  it("keeps the reason something else gave first, on a page view and after it", async () => {
+    setAgentNativeApiDisabled("signed out");
+    const { go } = await open("/view/page");
+    expect(route()).toBe("view");
+    expect(agentNativeApiDisabledReason()).toBe("signed out");
+
+    await go("/page/page-1");
+    expect(agentNativeApiDisabledReason()).toBe("signed out");
+  });
 });

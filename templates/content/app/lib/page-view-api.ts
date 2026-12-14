@@ -20,11 +20,14 @@ export function loadsPageView(): boolean {
 }
 
 // The API is off while the window shows a page view and on again once it
-// leaves one, unless something else turned it off.
+// leaves one. When something else turned it off first, its reason stays,
+// through the page view and after it.
 export function syncPageViewApi(onPageView: boolean): void {
   if (typeof window === "undefined") return;
   if (onPageView) {
-    setAgentNativeApiDisabled(PAGE_VIEW_API_OFF);
+    if (agentNativeApiDisabledReason() === null) {
+      setAgentNativeApiDisabled(PAGE_VIEW_API_OFF);
+    }
   } else if (agentNativeApiDisabledReason() === PAGE_VIEW_API_OFF) {
     setAgentNativeApiDisabled(null);
   }
