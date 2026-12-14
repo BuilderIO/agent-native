@@ -2920,18 +2920,27 @@ esac
       });
       const skills = publishPackage("skills");
       const moves: string[] = [];
+      const errors: string[] = [];
+      const originalError = console.error;
+      console.error = (...args) => errors.push(args.join(" "));
+      try {
+        const result = await promoteDistTags(
+          [toolkit, skills],
+          new Set([core.name]),
+          async (pkg) => {
+            moves.push(pkg.name);
+          },
+        );
 
-      const result = await promoteDistTags(
-        [toolkit, skills],
-        new Set([core.name]),
-        async (pkg) => {
-          moves.push(pkg.name);
-        },
-      );
-
-      // oracle-change: Any publish failure now holds every stable tag, including unrelated packages.
-      assert.deepEqual(moves, []);
-      assert.deepEqual(result, { moved: [], failures: [] });
+        // oracle-change: Any publish failure now holds every stable tag, including unrelated packages.
+        assert.deepEqual(moves, []);
+        assert.deepEqual(result, { moved: [], failures: [] });
+        assert.deepEqual(errors, [
+          "Not moving any latest dist-tag because @agent-native/core failed to publish or become fetchable; leaving @agent-native/toolkit, @agent-native/skills staged for a retry",
+        ]);
+      } finally {
+        console.error = originalError;
+      }
     });
 
     it("holds back the dependents of a package whose own tag move fails", async () => {
