@@ -82,7 +82,6 @@ const messages = {
       notecraft: "匯入 OneNote 檔案。關閉分頁後變更會遺失。",
       mailcraft: "離線瀏覽範例收件匣、行事曆和聯絡人。",
       artcraft: "用 AI 產生圖片和影片。",
-      "craft-launcher": "離線瀏覽 ArtCraft 目錄快照。",
       anicraft: "製作二維向量動畫。",
       fontcraft: "比較和管理字型。",
       loopcraft: "編排節拍和歌曲。",

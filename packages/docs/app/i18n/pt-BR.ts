@@ -86,7 +86,6 @@ const ptBR = {
         "Importe arquivos do OneNote. Fechar a aba descarta as alterações.",
       mailcraft: "Explore exemplos de e-mails, calendários e contatos offline.",
       artcraft: "Crie imagens e vídeos com IA.",
-      "craft-launcher": "Veja uma cópia offline do catálogo ArtCraft.",
       anicraft: "Anime vetores 2D.",
       fontcraft: "Compare e organize fontes.",
       loopcraft: "Programe batidas e arranje músicas.",

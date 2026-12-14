@@ -83,7 +83,6 @@ const enUS = {
         "Import OneNote files. Edits last only while this tab stays open.",
       mailcraft: "Explore a sample inbox, calendars and contacts offline.",
       artcraft: "Create images and video with AI.",
-      "craft-launcher": "Browse an offline snapshot of the ArtCraft catalog.",
       anicraft: "Animate 2D vector artwork.",
       fontcraft: "Browse, compare and organize fonts.",
       loopcraft: "Sequence beats and arrange songs.",

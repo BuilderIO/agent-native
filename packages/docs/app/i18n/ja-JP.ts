@@ -85,7 +85,6 @@ const jaJP = {
       notecraft: "OneNoteを読み込み。タブを閉じると変更は失われます。",
       mailcraft: "サンプルのメール、予定、連絡先をオフラインで確認。",
       artcraft: "AIで画像と動画を生成。",
-      "craft-launcher": "ArtCraftのカタログをオフラインで閲覧。",
       anicraft: "2Dベクターをアニメーション化。",
       fontcraft: "フォントを比較、整理。",
       loopcraft: "ビートを組み曲をアレンジ。",
