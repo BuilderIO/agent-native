@@ -4238,6 +4238,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "صفوف لم تُرسم (لا توجد أعمدة للمصدر والهدف): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "طي الوصف",
+  "sqlDashboard.columnConditionalFormat": "التلوين حسب القيمة",
+  "sqlDashboard.columnConditionalFormatOff": "إيقاف",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "الأعلى أفضل",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "الأدنى أفضل",
+  "sqlDashboard.columnConditionalFormatRules": "قواعد مخصصة",
   "sqlDashboard.columnFormat": "التنسيق",
   "sqlDashboard.columnFormatCurrency": "عملة",
   "sqlDashboard.columnFormatDate": "تاريخ",

@@ -114,6 +114,30 @@ export const CHART_VALUE_FORMATTERS = [
 
 export type ChartValueFormatter = (typeof CHART_VALUE_FORMATTERS)[number];
 
+/** How a matched or scaled table cell is tinted. */
+export type ConditionalTone = "positive" | "negative" | "warning";
+
+export interface ConditionalFormatRule {
+  /**
+   * Comparisons read the cell as a number ("$1,200", "12%" and durations
+   * included). "=" and "!=" also match text exactly.
+   */
+  op: ">" | ">=" | "<" | "<=" | "=" | "!=";
+  value: number | string;
+  tone: ConditionalTone;
+}
+
+/** Table only: tint a column's cells by their value. */
+export interface ColumnConditionalFormat {
+  /** Checked in order; the first rule that matches tints the cell. */
+  rules?: ConditionalFormatRule[];
+  /**
+   * Tints every number from the column's lowest to its highest value. Rules
+   * win over the scale for the cells they match.
+   */
+  scale?: "higher-is-better" | "lower-is-better";
+}
+
 export interface TableColumnConfig {
   key: string;
   label?: string;
@@ -121,6 +145,7 @@ export interface TableColumnConfig {
   linkKey?: string;
   hidden?: boolean;
   width?: number;
+  conditionalFormat?: ColumnConditionalFormat | undefined;
 }
 
 export interface PivotConfig {

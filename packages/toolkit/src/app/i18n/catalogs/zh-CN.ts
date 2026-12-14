@@ -3675,6 +3675,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "未绘制的行（没有来源列和目标列）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折叠说明",
+  "sqlDashboard.columnConditionalFormat": "按值着色",
+  "sqlDashboard.columnConditionalFormatOff": "关闭",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "越高越好",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "越低越好",
+  "sqlDashboard.columnConditionalFormatRules": "自定义规则",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "货币",
   "sqlDashboard.columnFormatDate": "日期",

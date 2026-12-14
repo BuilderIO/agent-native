@@ -4030,6 +4030,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "描画されなかった行（ソース列とターゲット列がない）: {{formattedCount}}",
   "sqlDashboard.collapseDescription": "説明を折りたたむ",
+  "sqlDashboard.columnConditionalFormat": "値で色分け",
+  "sqlDashboard.columnConditionalFormatOff": "オフ",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "高いほど良い",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "低いほど良い",
+  "sqlDashboard.columnConditionalFormatRules": "カスタムルール",
   "sqlDashboard.columnFormat": "形式",
   "sqlDashboard.columnFormatCurrency": "通貨",
   "sqlDashboard.columnFormatDate": "日付",

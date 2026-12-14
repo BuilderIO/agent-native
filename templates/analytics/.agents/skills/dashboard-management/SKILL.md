@@ -885,6 +885,19 @@ Metric tiles, chart axes and tooltips take `config.yFormatter` (and
 Table columns take `config.columns[].format`: `"number"`, `"currency"`,
 `"percent"`, `"delta"`, `"date"`, `"link"`, `"text"`, or `"duration"`.
 
+To color table cells by value, set `config.columns[].conditionalFormat`:
+
+- `scale`: `"higher-is-better"` or `"lower-is-better"` tints numbers green to
+  red across the column's lowest-to-highest range; the middle stays plain.
+- `rules`: `[{ op, value, tone }]`, first match wins and beats the scale.
+  `op` is `>`, `>=`, `<`, `<=`, `=`, or `!=`; `tone` is `"positive"`,
+  `"negative"`, or `"warning"`. Comparisons read formatted numbers such as
+  `"$1,200"` or `"12%"`; `=` and `!=` also match text, such as a status.
+
+For example, `{ "key": "margin", "format": "percent", "conditionalFormat":
+{ "rules": [{ "op": "<", "value": 0, "tone": "negative" }] } }`. Editors can
+also set a scale from the column header's right-click menu.
+
 For a time span (time to merge, CI run time, session length), return a number
 of **seconds** and use `"duration"`. It shows "45 sec", "16 min", "7.4 hours"
 or "3.1 days", a table sorts it by the number, and an empty cell shows "–".
