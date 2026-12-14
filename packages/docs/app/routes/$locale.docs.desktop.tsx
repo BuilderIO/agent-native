@@ -1,1 +1,1 @@
-export { default, loader, meta } from "./docs.desktop";
+export { clientLoader, default, loader, meta } from "./docs.desktop";

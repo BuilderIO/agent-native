@@ -22,7 +22,7 @@ import {
   sitePathForLocale,
 } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
-import { STORE_SITE_ENABLED } from "../store-site/store-site-flag";
+import { useStoreSite } from "../store-site/store-site-flag";
 import { useSearchModal } from "../use-search-modal";
 import { Button } from "./ds/button";
 import { IconButton, ThemeIconButton } from "./ds/icon-button";
@@ -108,26 +108,21 @@ function SearchTrigger({
   onClick: () => void;
   label: string;
 }) {
+  const storeSite = useStoreSite();
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`${STORE_SITE_ENABLED ? "w-10 xl:w-[280px]" : "w-[280px]"} inline-flex h-10 shrink-0 cursor-pointer items-center justify-between gap-[var(--spacing-2)] rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border-dim)] bg-[var(--b-bg-raised)] px-[var(--spacing-3)] py-0 font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] text-[var(--b-text-secondary)] outline-none transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]`}
+      className={`${storeSite ? "w-10 xl:w-[280px]" : "w-[280px]"} inline-flex h-10 shrink-0 cursor-pointer items-center justify-between gap-[var(--spacing-2)] rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border-dim)] bg-[var(--b-bg-raised)] px-[var(--spacing-3)] py-0 font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] text-[var(--b-text-secondary)] outline-none transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]`}
     >
       <span className="inline-flex items-center gap-[var(--spacing-2)]">
         <IconSearch size={16} stroke={1.75} />
-        <span
-          className={
-            STORE_SITE_ENABLED ? "hidden xl:inline" : "hidden sm:inline"
-          }
-        >
+        <span className={storeSite ? "hidden xl:inline" : "hidden sm:inline"}>
           {label}
         </span>
       </span>
-      <span
-        className={STORE_SITE_ENABLED ? "hidden xl:inline" : "hidden sm:inline"}
-      >
+      <span className={storeSite ? "hidden xl:inline" : "hidden sm:inline"}>
         <Kbd>⌘K</Kbd>
       </span>
     </button>
@@ -151,6 +146,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const appsCutover = useAppsDomainCutover();
+  const storeSite = useStoreSite();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -170,7 +166,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
 
   const apps = {
-    label: STORE_SITE_ENABLED ? t("store.apps") : t("header.templates"),
+    label: storeSite ? t("store.apps") : t("header.templates"),
     href: localizedPath("/apps"),
     analyticsEvent: "nav_apps_click",
   };
@@ -182,14 +178,14 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   };
   const docs = {
     label: t("header.docs"),
-    href: localizedPath(STORE_SITE_ENABLED ? "/docs/desktop" : "/docs"),
+    href: localizedPath(storeSite ? "/docs/desktop" : "/docs"),
     analyticsEvent: "nav_docs_click",
   };
   const navLinks: (typeof apps & {
     external?: boolean;
     showArrow?: boolean;
   })[] = [
-    ...(STORE_SITE_ENABLED
+    ...(storeSite
       ? [
           apps,
           download,
@@ -212,7 +208,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   const slug = docsSlugFromPathname(location.pathname);
   const showFrameworkMenu =
     isDocsPath(location.pathname) &&
-    !(STORE_SITE_ENABLED && (slug === "desktop" || slug === "mods"));
+    !(storeSite && (slug === "desktop" || slug === "mods"));
 
   const searchLabel = t("header.searchAria");
 
