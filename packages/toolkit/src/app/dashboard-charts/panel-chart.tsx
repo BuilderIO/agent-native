@@ -2959,15 +2959,15 @@ export function TableRenderer({
                           return;
                         const offset = event.key === "ArrowDown" ? 1 : -1;
                         // Subtotal rows take no focus; step over them.
-                        let target = i + offset;
-                        while (
-                          target >= 0 &&
-                          target < displayRows.length &&
-                          rowLevel(displayRows[target]) > 0
-                        )
-                          target += offset;
-                        if (target < 0 || target >= displayRows.length) return;
-                        const next = displayRows[target];
+                        const ahead =
+                          offset === 1
+                            ? displayRows.slice(i + 1)
+                            : displayRows.slice(0, i).reverse();
+                        const next = ahead.find(
+                          (candidate) => rowLevel(candidate) === 0,
+                        );
+                        if (next === undefined) return;
+                        const target = displayRows.indexOf(next);
                         const sibling =
                           event.currentTarget.parentElement?.children[target];
                         if (!(sibling instanceof HTMLElement)) return;
