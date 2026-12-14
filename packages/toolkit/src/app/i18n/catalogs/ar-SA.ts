@@ -4222,6 +4222,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "عرض أحدث {{shown}} من أصل {{total}} نقطة",
   "sqlDashboard.waterfallTotal": "الإجمالي",
+  "sqlDashboard.subtotalLabel": "الإجمالي",
   "sqlDashboard.waterfallSubtotal": "الإجمالي الفرعي",
   "sqlDashboard.waterfallIncrease": "زيادة",
   "sqlDashboard.waterfallDecrease": "انخفاض",
