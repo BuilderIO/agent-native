@@ -59,6 +59,7 @@ function PageViewReader({ page, cut }: { page: PageView; cut: boolean }) {
               clipsAppUrl={null}
               pageLinks={NO_PAGE_LINKS}
               interactiveHtml={null}
+              drawInteractiveHtml={false}
               basePath=""
               registry={pageViewBlockRegistry}
             />

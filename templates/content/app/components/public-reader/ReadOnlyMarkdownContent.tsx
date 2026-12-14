@@ -228,6 +228,7 @@ export function ReadOnlyMarkdownContent({
   interactiveHtml,
   basePath,
   registry = publicContentBlockRegistry,
+  drawInteractiveHtml = true,
 }: {
   documentId: string;
   content: string;
@@ -236,6 +237,8 @@ export function ReadOnlyMarkdownContent({
   interactiveHtml: PublicReaderContext["interactiveHtml"];
   basePath: string;
   registry?: BlockRegistry;
+  /** Off, interactive HTML blocks show their source, with no Run. */
+  drawInteractiveHtml?: boolean;
 }) {
   const [mounted, setMounted] = useState(false);
   const location = useLocation();
@@ -312,6 +315,7 @@ export function ReadOnlyMarkdownContent({
         onChange={() => {}}
         editable={false}
         drawDiagrams={false}
+        drawInteractiveHtml={drawInteractiveHtml}
         {...(publicInteractiveHtml && { publicInteractiveHtml })}
         linkedBlockId={linkedBlockId}
         linkedBlockFullScreen={blockLink.fullScreen}

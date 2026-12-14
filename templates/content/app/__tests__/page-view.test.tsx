@@ -336,6 +336,23 @@ describe("the page view", () => {
     expect(document.querySelector("a[download]")).toBeNull();
   });
 
+  it("shows an interactive HTML block as its source, with nothing to run or load", async () => {
+    const script = '<script src="https://cdn.example.test/app.js"></script>';
+    await draw(
+      page({
+        content: ["```html interactive", "<p>Hi</p>", script, "```"].join("\n"),
+      }),
+    );
+
+    expect(container.querySelector("pre")?.textContent).toContain(script);
+    expect(
+      container.querySelector("[data-interactive-html-control]"),
+    ).toBeNull();
+    expect(container.textContent).not.toContain("Run");
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(requests).toEqual([]);
+  });
+
   it("draws pieces of other apps from what the page saved, with no request", async () => {
     await draw(
       page({
