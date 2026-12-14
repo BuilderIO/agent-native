@@ -1,6 +1,7 @@
 import {
   MAX_PUBLIC_FOLLOWERS,
   MAX_SHARE_FOLLOWERS,
+  type ShareFollower,
 } from "@agent-native/core/sharing";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 
@@ -19,17 +20,18 @@ async function subPageIds(
     keep: (visibility: Visibility) => boolean;
     limit: number;
   },
-): Promise<string[]> {
+): Promise<ShareFollower[]> {
   const db = getDb();
-  const ids: string[] = [];
+  const found: ShareFollower[] = [];
   const seen = new Set([page.id]);
   let frontier = [page.id];
-  while (frontier.length > 0 && ids.length < options.limit) {
+  while (frontier.length > 0 && found.length < options.limit) {
     const next: string[] = [];
     for (let index = 0; index < frontier.length; index += PARENT_GROUP) {
       const children = await db
         .select({
           id: schema.documents.id,
+          parentId: schema.documents.parentId,
           visibility: schema.documents.visibility,
         })
         .from(schema.documents)
@@ -52,12 +54,14 @@ async function subPageIds(
         if (seen.has(child.id)) continue;
         seen.add(child.id);
         next.push(child.id);
-        if (options.keep(child.visibility as Visibility)) ids.push(child.id);
+        if (options.keep(child.visibility as Visibility)) {
+          found.push({ id: child.id, parentId: child.parentId ?? page.id });
+        }
       }
     }
     frontier = next;
   }
-  return ids.slice(0, options.limit);
+  return found.slice(0, options.limit);
 }
 
 export async function publicSubPageIds(
@@ -71,17 +75,18 @@ export async function publicSubPageIds(
   const visibilities =
     options.visibilities ??
     (options.isPublic ? ["public"] : (["private", "org"] as Visibility[]));
-  return subPageIds(page, {
+  const found = await subPageIds(page, {
     includeRemoved: options.narrowing ?? options.isPublic,
     keep: (visibility) => visibilities.includes(visibility),
     limit: MAX_PUBLIC_FOLLOWERS + 1,
   });
+  return found.map((follower) => follower.id);
 }
 
 export async function sharedSubPageIds(
   page: { id: string; ownerEmail: string },
   options: { removing: boolean },
-): Promise<string[]> {
+): Promise<ShareFollower[]> {
   return subPageIds(page, {
     includeRemoved: options.removing,
     keep: () => true,

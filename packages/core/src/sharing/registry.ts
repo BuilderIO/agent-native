@@ -20,6 +20,12 @@ export const MAX_PUBLIC_FOLLOWERS = 500;
  */
 export const MAX_SHARE_FOLLOWERS = 5000;
 
+/** A resource that takes a share along, and the one it sits under. */
+export interface ShareFollower {
+  id: string;
+  parentId: string;
+}
+
 export interface ShareableResourceRegistration {
   type: string;
   resourceTable: any;
@@ -128,19 +134,21 @@ export interface ShareableResourceRegistration {
    * with this one, such as a page's sub-pages. `share-resource` gives each
    * one the caller can manage the same principal and role, and
    * `unshare-resource` takes that principal off them (see
-   * `share-followers.ts` for which ones). Without it, a share reaches only
-   * the one resource.
+   * `share-followers.ts` for which ones). A follower's share given on it
+   * directly keeps at least its role, and so do the followers under it.
+   * Without this, a share reaches only the one resource.
    *
-   * Return every follower, whatever it is shared with. `removing` says the
-   * share is being taken away, so a follower a new share would skip, such as
-   * one in the trash, is included. Stop one past `MAX_SHARE_FOLLOWERS` when
-   * adding, since a share that would carry more is refused; return all of
-   * them when removing.
+   * Return every follower, whatever it is shared with, with the resource or
+   * follower it sits under as `parentId`. `removing` says the share is being
+   * taken away, so a follower a new share would skip, such as one in the
+   * trash, is included. Stop one past `MAX_SHARE_FOLLOWERS` when adding,
+   * since a share that would carry more is refused; return all of them when
+   * removing.
    */
   shareFollowers?: (
     resource: AccessProjectedResource,
     options: { removing: boolean },
-  ) => Promise<string[]>;
+  ) => Promise<ShareFollower[]>;
   /**
    * Ask before a private resource opens to the whole organization. For types
    * whose content is easy to overlook, such as a chat's messages and files;

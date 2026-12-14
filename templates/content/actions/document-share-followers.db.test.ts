@@ -104,17 +104,21 @@ async function collection(
   return { tracker, firstRow, secondRow, rowNotes };
 }
 
-async function shareDirectly(resourceId: string, role: Role) {
+async function insertShare(
+  resourceId: string,
+  role: Role,
+  createdAt = new Date().toISOString(),
+) {
   await getDb()
     .insert(schema.documentShares)
     .values({
-      id: `share-direct-${resourceId}`,
+      id: `share-copy-${resourceId}`,
       resourceId,
       principalType: "user",
       principalId: READER,
       role,
       createdBy: OWNER,
-      createdAt: new Date().toISOString(),
+      createdAt,
     });
 }
 
@@ -230,7 +234,7 @@ describe("sharing a page with a person", () => {
       parentId: tracker,
       trashedAt: new Date().toISOString(),
     });
-    await shareDirectly(trashed, "viewer");
+    await insertShare(trashed, "viewer");
 
     const result = await unshare(tracker);
 
@@ -257,9 +261,38 @@ describe("sharing a page with a person", () => {
       ),
     ).toEqual(["viewer", null, null, null]);
 
-    await shareDirectly(deleted.secondRow, "viewer");
+    await insertShare(deleted.secondRow, "viewer");
     await unshare(parent);
     expect(await rolesOf(parent, deleted.secondRow)).toEqual([null, null]);
+  });
+
+  it("keeps a row shared on its own, and its sub-pages, when the page's share comes off", async () => {
+    const { tracker, firstRow, secondRow, rowNotes } = await collection();
+    await share(tracker, "editor");
+    await share(firstRow, "viewer");
+
+    await unshare(tracker);
+
+    expect(await rolesOf(tracker, firstRow, secondRow, rowNotes)).toEqual([
+      null,
+      "viewer",
+      null,
+      "viewer",
+    ]);
+  });
+
+  it("keeps a row's share from before rows followed the page, at its own role", async () => {
+    const { tracker, firstRow, secondRow } = await collection();
+    await insertShare(secondRow, "commenter", "2020-01-01T00:00:00.000Z");
+    await share(tracker, "editor");
+
+    await unshare(tracker);
+
+    expect(await rolesOf(tracker, firstRow, secondRow)).toEqual([
+      null,
+      null,
+      "commenter",
+    ]);
   });
 
   it("refuses a share that would carry more rows than the limit, writing nothing", async () => {

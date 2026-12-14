@@ -35,7 +35,9 @@ const rawClient: Exec = {
     const run = afterShareRead.run;
     if (
       run &&
-      /^select "id", "role" from "qa_request_doc_shares"/.test(input.sql)
+      /^select "id", "role"(, "created_at")? from "qa_request_doc_shares"/.test(
+        input.sql,
+      )
     ) {
       afterShareRead.run = null;
       await run();
@@ -144,7 +146,7 @@ const closedType = "qa-request-closed";
 const orgOnlyType = "qa-request-org-only";
 const selectiveType = "qa-request-selective";
 const familyType = "qa-request-family";
-const followersOf = new Map<string, string[]>();
+const followersOf = new Map<string, Array<{ id: string; parentId: string }>>();
 const refusedAfterWrite: { id: string | null; checks: number } = {
   id: null,
   checks: 0,
@@ -981,7 +983,10 @@ describe("reviewing a request", () => {
     await insertDoc("row-1");
     await insertDoc("row-2");
     await insertDoc("row-3");
-    followersOf.set("doc", ["row-1", "row-2", "row-3"]);
+    followersOf.set(
+      "doc",
+      ["row-1", "row-2", "row-3"].map((row) => ({ id: row, parentId: "doc" })),
+    );
     await shareWith("row-2", outsiderEmail, "viewer");
     await shareWith("row-3", outsiderEmail, "admin");
     const { id, generation } = await openRequest("doc", familyType);
@@ -1001,7 +1006,10 @@ describe("reviewing a request", () => {
     await insertDoc("doc");
     await insertDoc("row-1");
     await insertDoc("row-2");
-    followersOf.set("doc", ["row-1", "row-2"]);
+    followersOf.set(
+      "doc",
+      ["row-1", "row-2"].map((row) => ({ id: row, parentId: "doc" })),
+    );
     refusedAfterWrite.id = "row-2";
     const { id, generation } = await openRequest("doc", familyType);
 

@@ -9,6 +9,13 @@ import {
   type AccessProjectedResource,
 } from "./access.js";
 import {
+  directShareRoles,
+  directSharesSince,
+  noDirectRoleAbove,
+  recordDirectShares,
+  shareRowPredates,
+} from "./direct-shares.js";
+import {
   newShareId,
   normalizePrincipalId,
   principalIdMatches,
@@ -23,20 +30,27 @@ import { ROLE_RANK, type PrincipalType, type ShareRole } from "./schema.js";
 
 const FOLLOWERS_PER_QUERY = 200;
 const FOLLOWER_CHECKS_AT_ONCE = 20;
-const SHARE_ROLES: ShareRole[] = ["viewer", "commenter", "editor", "admin"];
 
 interface ShareRow {
   id: string;
   role: ShareRole;
+  direct: ShareRole | null;
+  unrecorded: boolean;
+}
+
+interface RoleChange {
+  id: string;
+  from: ShareRole;
+  to: ShareRole;
 }
 
 interface FollowerChange {
   resourceId: string;
   resource: AccessProjectedResource;
-  /** The principal's share rows on the follower, all of which change. */
-  rows: ShareRow[];
-  /** The strongest of `rows`, or null when it has none. */
-  from: ShareRole | null;
+  /** The follower has no share row for the principal, so one is added. */
+  insert: boolean;
+  updates: RoleChange[];
+  record: Array<{ id: string; role: ShareRole }>;
 }
 
 export interface FollowerGrantPlan {
@@ -47,50 +61,88 @@ export interface FollowerGrantPlan {
   changes: FollowerChange[];
 }
 
-function strongest(rows: ShareRow[]): ShareRole | null {
+function stronger(a: ShareRole | null, b: ShareRole | null): ShareRole | null {
+  if (!a) return b;
+  if (!b) return a;
+  return ROLE_RANK[b] > ROLE_RANK[a] ? b : a;
+}
+
+function strongest(roles: Array<ShareRole | null>): ShareRole | null {
   let role: ShareRole | null = null;
-  for (const row of rows) {
-    if (!role || ROLE_RANK[row.role] > ROLE_RANK[role]) role = row.role;
-  }
+  for (const each of roles) role = stronger(role, each);
   return role;
 }
 
-async function principalShares(
+async function shareRowsOf(
   reg: ShareableResourceRegistration,
   resourceIds: string[],
   principalType: PrincipalType,
   principalId: string,
-): Promise<Map<string, ShareRow[]>> {
+): Promise<
+  Array<{ id: string; resourceId: string; role: ShareRole; createdAt: unknown }>
+> {
   const db = sharesDb(reg);
-  const byResource = new Map<string, ShareRow[]>();
+  const found: Array<{
+    id: string;
+    resourceId: string;
+    role: ShareRole;
+    createdAt: unknown;
+  }> = [];
   for (
     let start = 0;
     start < resourceIds.length;
     start += FOLLOWERS_PER_QUERY
   ) {
-    const rows: Array<ShareRow & { resourceId: string }> = await db
-      .select({
-        id: reg.sharesTable.id,
-        resourceId: reg.sharesTable.resourceId,
-        role: reg.sharesTable.role,
-      })
-      .from(reg.sharesTable)
-      .where(
-        and(
-          inArray(
-            reg.sharesTable.resourceId,
-            resourceIds.slice(start, start + FOLLOWERS_PER_QUERY),
+    found.push(
+      ...(await db
+        .select({
+          id: reg.sharesTable.id,
+          resourceId: reg.sharesTable.resourceId,
+          role: reg.sharesTable.role,
+          createdAt: reg.sharesTable.createdAt,
+        })
+        .from(reg.sharesTable)
+        .where(
+          and(
+            inArray(
+              reg.sharesTable.resourceId,
+              resourceIds.slice(start, start + FOLLOWERS_PER_QUERY),
+            ),
+            eq(reg.sharesTable.principalType, principalType),
+            principalIdMatches(reg.sharesTable, principalType, principalId),
           ),
-          eq(reg.sharesTable.principalType, principalType),
-          principalIdMatches(reg.sharesTable, principalType, principalId),
-        ),
-      );
-    for (const row of rows) {
-      byResource.set(row.resourceId, [
-        ...(byResource.get(row.resourceId) ?? []),
-        { id: row.id, role: row.role },
-      ]);
-    }
+        )),
+    );
+  }
+  return found;
+}
+
+async function principalShares(
+  reg: ShareableResourceRegistration,
+  resourceType: string,
+  resourceIds: string[],
+  principalType: PrincipalType,
+  principalId: string,
+): Promise<Map<string, ShareRow[]>> {
+  const since = await directSharesSince();
+  const rows = await shareRowsOf(reg, resourceIds, principalType, principalId);
+  const recorded = await directShareRoles(
+    resourceType,
+    rows.map((row) => row.id),
+  );
+  const byResource = new Map<string, ShareRow[]>();
+  for (const row of rows) {
+    const record = recorded.get(row.id);
+    const unrecorded = !record && shareRowPredates(row.createdAt, since);
+    const shareRow: ShareRow = {
+      id: row.id,
+      role: row.role,
+      direct: record ?? (unrecorded ? row.role : null),
+      unrecorded,
+    };
+    const list = byResource.get(row.resourceId);
+    if (list) list.push(shareRow);
+    else byResource.set(row.resourceId, [shareRow]);
   }
   return byResource;
 }
@@ -103,13 +155,18 @@ export async function sharedRole(input: {
   principalId: string;
 }): Promise<ShareRole | null> {
   const reg = requireShareableResource(input.resourceType);
-  const shares = await principalShares(
+  const rows = await shareRowsOf(
     reg,
     [input.resourceId],
     input.principalType,
     normalizePrincipalId(input.principalType, input.principalId),
   );
-  return strongest(shares.get(input.resourceId) ?? []);
+  return strongest(rows.map((row) => row.role));
+}
+
+interface Followers {
+  managed: Map<string, AccessProjectedResource>;
+  parents: Map<string, string>;
 }
 
 async function managedFollowers(
@@ -117,26 +174,81 @@ async function managedFollowers(
   resourceType: string,
   resource: AccessProjectedResource,
   removing: boolean,
-): Promise<Map<string, AccessProjectedResource>> {
+): Promise<Followers> {
   const managed = new Map<string, AccessProjectedResource>();
-  if (!reg.shareFollowers) return managed;
-  const ids = await reg.shareFollowers(resource, { removing });
-  if (!removing && ids.length > MAX_SHARE_FOLLOWERS) {
+  const parents = new Map<string, string>();
+  if (!reg.shareFollowers) return { managed, parents };
+  const followers = await reg.shareFollowers(resource, { removing });
+  if (!removing && followers.length > MAX_SHARE_FOLLOWERS) {
     fail(
       `This would share more than ${MAX_SHARE_FOLLOWERS} sub-pages along with it, which is too many at once. Share a few sections on their own first.`,
       { errorCode: "too_many_followers", statusCode: 409 },
     );
   }
-  if (ids.length === 0) return managed;
-  const access = await resolveAccessMany(resourceType, ids, undefined, {
-    skipResourceBody: true,
-  });
+  for (const follower of followers) {
+    if (follower.id !== resource.id)
+      parents.set(follower.id, follower.parentId);
+  }
+  if (parents.size === 0) return { managed, parents };
+  const access = await resolveAccessMany(
+    resourceType,
+    [...parents.keys()],
+    undefined,
+    { skipResourceBody: true },
+  );
   for (const [id, entry] of access) {
     if (ROLE_RANK[entry.role] < ROLE_RANK.admin) continue;
     if ((entry.resource.orgId ?? null) !== (resource.orgId ?? null)) continue;
     managed.set(id, entry.resource);
   }
-  return managed;
+  return { managed, parents };
+}
+
+function keptRole(row: ShareRow, rows: ShareRow[], floor: ShareRole | null) {
+  if (row.direct) return row.direct;
+  return rows.some((each) => each.direct) ? null : floor;
+}
+
+function mergeFollowers(a: Followers, b: Followers): Followers {
+  return {
+    managed: new Map([...a.managed, ...b.managed]),
+    parents: new Map([...a.parents, ...b.parents]),
+  };
+}
+
+function floorsUnder(
+  rootId: string,
+  parents: Map<string, string>,
+  shares: Map<string, ShareRow[]>,
+): Map<string, ShareRole | null> {
+  const floors = new Map<string, ShareRole | null>();
+  const ownDirect = (id: string) =>
+    strongest((shares.get(id) ?? []).map((row) => row.direct));
+  for (const start of parents.keys()) {
+    const chain: string[] = [];
+    const inChain = new Set<string>();
+    let above: string | undefined = start;
+    while (
+      above !== undefined &&
+      above !== rootId &&
+      parents.has(above) &&
+      !floors.has(above) &&
+      !inChain.has(above)
+    ) {
+      chain.push(above);
+      inChain.add(above);
+      above = parents.get(above);
+    }
+    let floor: ShareRole | null =
+      above !== undefined && floors.has(above)
+        ? (ownDirect(above) ?? floors.get(above) ?? null)
+        : null;
+    for (const id of chain.reverse()) {
+      floors.set(id, floor);
+      floor = ownDirect(id) ?? floor;
+    }
+  }
+  return floors;
 }
 
 async function checkEach(
@@ -184,6 +296,12 @@ async function checkEach(
  * earlier in the same change loaded it, for a plan made after its grant is
  * written. `check: false` leaves out the sharing rule's checks, for a caller
  * that refuses any plan with changes.
+ *
+ * A follower with no share for the principal gets the role, and a weaker one
+ * is raised to it. When the resource's role goes down, a follower that had
+ * its old role or a weaker one goes down with it, trashed ones included, but
+ * never below a role given directly on the follower, or, for a follower with
+ * none, on the nearest follower above it that has one.
  */
 export async function planFollowerGrant(input: {
   resourceType: string;
@@ -220,35 +338,108 @@ export async function planFollowerGrant(input: {
         { skipResourceBody: true },
       )
     ).resource;
-  const followers = await managedFollowers(
+  const carried = await managedFollowers(
     reg,
     input.resourceType,
     resource,
     false,
   );
-  if (followers.size === 0) return plan;
-  const shares = await principalShares(
-    reg,
-    [input.resourceId, ...followers.keys()],
-    input.principalType,
-    principalId,
-  );
   const previousRole =
     input.previousRole !== undefined
       ? input.previousRole
-      : strongest(shares.get(input.resourceId) ?? []);
-  for (const [resourceId, follower] of followers) {
+      : strongest(
+          (
+            await shareRowsOf(
+              reg,
+              [input.resourceId],
+              input.principalType,
+              principalId,
+            )
+          ).map((row) => row.role),
+        );
+  const rank = ROLE_RANK[input.role];
+  const lowerFrom =
+    !input.keepStrongerRole &&
+    previousRole !== null &&
+    ROLE_RANK[previousRole] > rank
+      ? previousRole
+      : null;
+  const { managed, parents } =
+    lowerFrom === null
+      ? carried
+      : mergeFollowers(
+          carried,
+          await managedFollowers(reg, input.resourceType, resource, true),
+        );
+  if (managed.size === 0) return plan;
+  const shares = await principalShares(
+    reg,
+    input.resourceType,
+    [...managed.keys()],
+    input.principalType,
+    principalId,
+  );
+  const floors = floorsUnder(input.resourceId, parents, shares);
+  for (const [resourceId, follower] of managed) {
     const rows = shares.get(resourceId) ?? [];
-    const from = strongest(rows);
-    if (from === input.role) continue;
-    const follows =
-      from === null ||
-      ROLE_RANK[from] < ROLE_RANK[input.role] ||
-      (!input.keepStrongerRole &&
-        previousRole !== null &&
-        ROLE_RANK[from] <= ROLE_RANK[previousRole]);
-    if (!follows) continue;
-    plan.changes.push({ resourceId, resource: follower, rows, from });
+    const from = strongest(rows.map((row) => row.role));
+    const carries = carried.managed.has(resourceId);
+    if (from === null) {
+      if (carries) {
+        plan.changes.push({
+          resourceId,
+          resource: follower,
+          insert: true,
+          updates: [],
+          record: [],
+        });
+      }
+      continue;
+    }
+    if (ROLE_RANK[from] < rank) {
+      if (!carries) continue;
+      const raised = rows.filter((row) => ROLE_RANK[row.role] < rank);
+      plan.changes.push({
+        resourceId,
+        resource: follower,
+        insert: false,
+        updates: raised.map((row) => ({
+          id: row.id,
+          from: row.role,
+          to: input.role,
+        })),
+        record: raised
+          .filter((row) => row.unrecorded)
+          .map((row) => ({ id: row.id, role: row.role })),
+      });
+      continue;
+    }
+    if (
+      lowerFrom === null ||
+      ROLE_RANK[from] === rank ||
+      ROLE_RANK[from] > ROLE_RANK[lowerFrom]
+    ) {
+      continue;
+    }
+    const floor = floors.get(resourceId) ?? null;
+    const updates: RoleChange[] = [];
+    for (const row of rows) {
+      if (ROLE_RANK[row.role] <= rank) continue;
+      const to =
+        strongest([input.role, keptRole(row, rows, floor)]) ?? input.role;
+      if (ROLE_RANK[to] < ROLE_RANK[row.role]) {
+        updates.push({ id: row.id, from: row.role, to });
+      }
+    }
+    if (updates.length > 0) {
+      plan.changes.push({
+        resourceId,
+        resource: follower,
+        insert: false,
+        updates,
+        record: [],
+      });
+    }
   }
   if (input.check !== false) {
     await checkEach(reg, plan.changes, input.principalType, principalId);
@@ -263,14 +454,31 @@ export interface FollowerGrantWrite {
   undo: () => Promise<void>;
 }
 
-function groupByRole<T extends { from: ShareRole }>(
+function groupByChange<T extends { from: ShareRole; to: ShareRole }>(
   rows: T[],
-): Map<ShareRole, T[]> {
-  const byRole = new Map<ShareRole, T[]>();
+): Array<{ from: ShareRole; to: ShareRole; rows: T[] }> {
+  const byChange = new Map<
+    string,
+    { from: ShareRole; to: ShareRole; rows: T[] }
+  >();
   for (const row of rows) {
-    byRole.set(row.from, [...(byRole.get(row.from) ?? []), row]);
+    const key = `${row.from}:${row.to}`;
+    const group = byChange.get(key);
+    if (group) group.rows.push(row);
+    else byChange.set(key, { from: row.from, to: row.to, rows: [row] });
   }
-  return byRole;
+  return [...byChange.values()];
+}
+
+function lowersOnly(
+  resourceType: string,
+  shareId: unknown,
+  from: ShareRole,
+  to: ShareRole,
+) {
+  return ROLE_RANK[to] < ROLE_RANK[from]
+    ? noDirectRoleAbove(resourceType, shareId, to)
+    : undefined;
 }
 
 /**
@@ -288,11 +496,7 @@ export async function writeFollowerGrant(
   const actor = getRequestUserEmail() ?? "";
   const now = new Date().toISOString();
   const inserted: Array<{ id: string; change: FollowerChange }> = [];
-  const updated: Array<{
-    id: string;
-    from: ShareRole;
-    change: FollowerChange;
-  }> = [];
+  const updated: Array<RoleChange & { change: FollowerChange }> = [];
   const undo = async () => {
     const steps: Array<() => PromiseLike<unknown>> = [];
     for (let start = 0; start < inserted.length; start += FOLLOWERS_PER_QUERY) {
@@ -306,11 +510,12 @@ export async function writeFollowerGrant(
             and(
               inArray(reg.sharesTable.id, ids),
               eq(reg.sharesTable.role, plan.role),
+              noDirectRoleAbove(plan.resourceType, reg.sharesTable.id, null),
             ),
           ),
       );
     }
-    for (const [from, writes] of groupByRole(updated)) {
+    for (const { from, to, rows: writes } of groupByChange(updated)) {
       for (let start = 0; start < writes.length; start += FOLLOWERS_PER_QUERY) {
         const ids = writes
           .slice(start, start + FOLLOWERS_PER_QUERY)
@@ -322,7 +527,8 @@ export async function writeFollowerGrant(
             .where(
               and(
                 inArray(reg.sharesTable.id, ids),
-                eq(reg.sharesTable.role, plan.role),
+                eq(reg.sharesTable.role, to),
+                lowersOnly(plan.resourceType, reg.sharesTable.id, to, from),
               ),
             ),
         );
@@ -343,7 +549,12 @@ export async function writeFollowerGrant(
     if (failures.length > 0) throw failures[0];
   };
   try {
-    const toInsert = plan.changes.filter((change) => change.rows.length === 0);
+    await recordDirectShares(
+      plan.resourceType,
+      plan.changes.flatMap((change) => change.record),
+      { keepExisting: true },
+    );
+    const toInsert = plan.changes.filter((change) => change.insert);
     for (let start = 0; start < toInsert.length; start += FOLLOWERS_PER_QUERY) {
       const rows = toInsert
         .slice(start, start + FOLLOWERS_PER_QUERY)
@@ -367,16 +578,14 @@ export async function writeFollowerGrant(
       inserted.push(...rows.filter((row) => ids.has(row.id)));
     }
     const toUpdate = plan.changes.flatMap((change) =>
-      change.rows
-        .filter((row) => row.role !== plan.role)
-        .map((row) => ({ id: row.id, from: row.role, change })),
+      change.updates.map((update) => ({ ...update, change })),
     );
-    for (const [from, rows] of groupByRole(toUpdate)) {
+    for (const { from, to, rows } of groupByChange(toUpdate)) {
       for (let start = 0; start < rows.length; start += FOLLOWERS_PER_QUERY) {
         const batch = rows.slice(start, start + FOLLOWERS_PER_QUERY);
         const written: Array<{ id: string }> = await db
           .update(reg.sharesTable)
-          .set({ role: plan.role })
+          .set({ role: to })
           .where(
             and(
               inArray(
@@ -384,6 +593,7 @@ export async function writeFollowerGrant(
                 batch.map((row) => row.id),
               ),
               eq(reg.sharesTable.role, from),
+              lowersOnly(plan.resourceType, reg.sharesTable.id, from, to),
             ),
           )
           .returning({ id: reg.sharesTable.id });
@@ -422,6 +632,11 @@ export async function writeFollowerGrant(
  * more after, for a follower a concurrent share or a new sub-page gave the
  * principal meanwhile. `previousRole` is the role the resource gave the
  * principal; null carries nothing. Returns the followers it changed.
+ *
+ * Only share rows no stronger than `previousRole` change. One given on the
+ * follower directly keeps its own role. A follower with none keeps the role
+ * given directly on the nearest follower above it that has one, if any, and
+ * otherwise loses the share.
  */
 export async function removeShareFromFollowers(input: {
   resourceType: string;
@@ -437,35 +652,79 @@ export async function removeShareFromFollowers(input: {
     input.principalType,
     input.principalId,
   );
-  const followers = await managedFollowers(
+  const { managed, parents } = await managedFollowers(
     reg,
     input.resourceType,
     input.resource,
     true,
   );
-  if (followers.size === 0) return [];
-  const roles = SHARE_ROLES.filter((role) => ROLE_RANK[role] <= previousRank);
+  if (managed.size === 0) return [];
+  const shares = await principalShares(
+    reg,
+    input.resourceType,
+    [...managed.keys()],
+    input.principalType,
+    principalId,
+  );
+  const floors = floorsUnder(input.resource.id, parents, shares);
+  const deletes: string[] = [];
+  const lowers: RoleChange[] = [];
+  for (const resourceId of managed.keys()) {
+    const floor = floors.get(resourceId) ?? null;
+    const rows = shares.get(resourceId) ?? [];
+    for (const row of rows) {
+      if (ROLE_RANK[row.role] > previousRank) continue;
+      const keep = keptRole(row, rows, floor);
+      if (!keep) {
+        deletes.push(row.id);
+      } else if (ROLE_RANK[keep] < ROLE_RANK[row.role]) {
+        lowers.push({ id: row.id, from: row.role, to: keep });
+      }
+    }
+  }
   const db = sharesDb(reg);
   const removed: string[] = [];
-  const resourceIds = [...followers.keys()];
-  for (
-    let start = 0;
-    start < resourceIds.length;
-    start += FOLLOWERS_PER_QUERY
-  ) {
-    const batch = resourceIds.slice(start, start + FOLLOWERS_PER_QUERY);
+  for (let start = 0; start < deletes.length; start += FOLLOWERS_PER_QUERY) {
     const rows: Array<{ resourceId: string }> = await db
       .delete(reg.sharesTable)
       .where(
         and(
-          inArray(reg.sharesTable.resourceId, batch),
-          eq(reg.sharesTable.principalType, input.principalType),
-          principalIdMatches(reg.sharesTable, input.principalType, principalId),
-          inArray(reg.sharesTable.role, roles),
+          inArray(
+            reg.sharesTable.id,
+            deletes.slice(start, start + FOLLOWERS_PER_QUERY),
+          ),
+          inArray(
+            reg.sharesTable.role,
+            (Object.keys(ROLE_RANK) as Array<ShareRole | "owner">).filter(
+              (role): role is ShareRole =>
+                role !== "owner" && ROLE_RANK[role] <= previousRank,
+            ),
+          ),
+          noDirectRoleAbove(input.resourceType, reg.sharesTable.id, null),
         ),
       )
       .returning({ resourceId: reg.sharesTable.resourceId });
     removed.push(...rows.map((row) => row.resourceId));
+  }
+  for (const { from, to, rows } of groupByChange(lowers)) {
+    for (let start = 0; start < rows.length; start += FOLLOWERS_PER_QUERY) {
+      const batch = rows.slice(start, start + FOLLOWERS_PER_QUERY);
+      const written: Array<{ resourceId: string }> = await db
+        .update(reg.sharesTable)
+        .set({ role: to })
+        .where(
+          and(
+            inArray(
+              reg.sharesTable.id,
+              batch.map((row) => row.id),
+            ),
+            eq(reg.sharesTable.role, from),
+            noDirectRoleAbove(input.resourceType, reg.sharesTable.id, to),
+          ),
+        )
+        .returning({ resourceId: reg.sharesTable.resourceId });
+      removed.push(...written.map((row) => row.resourceId));
+    }
   }
   const changed = [...new Set(removed)];
   announceFollowerChange(input.resourceType, changed);

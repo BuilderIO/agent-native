@@ -175,8 +175,12 @@ own sharing, and a change that's refused puts back what it wrote.
   page's old role or a weaker one. Approving an access request on a page
   gives its sub-pages the role too. `unshare-resource` takes the principal off
   the sub-pages, trashed ones included, keeping a stronger role set on a
-  sub-page itself. A share that would carry more than 5000 sub-pages is refused
-  with `too_many_followers`; removing one has no limit.
+  sub-page itself. A sub-page shared on its own (`share-resource` or an
+  approved access request on that sub-page, or a share from before sub-pages
+  followed their page) keeps that role when the page's share comes off or is
+  lowered, and so do the sub-pages under it that weren't shared on their own.
+  A share that would carry more than 5000 sub-pages is refused with
+  `too_many_followers`; removing one has no limit.
 
 `followersChanged` in the result says how many sub-pages changed: tell the
 user. Sub-pages created later copy their parent's visibility and shares when

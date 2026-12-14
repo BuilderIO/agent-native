@@ -11,6 +11,7 @@ import unshareResource from "./actions/unshare-resource.js";
 import {
   MAX_SHARE_FOLLOWERS,
   registerShareableResource,
+  type ShareFollower,
   type ShareableResourceRegistration,
 } from "./registry.js";
 import { createSharesTable, type ShareRole } from "./schema.js";
@@ -25,12 +26,28 @@ vi.mock("../db/client.js", () => {
   };
 });
 
+vi.mock("../db/store-registry.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../db/store-registry.js")>();
+  return {
+    ...actual,
+    defineStore: ((input) => ({
+      ...actual.defineStore(input),
+      ready: async () => undefined,
+    })) as typeof actual.defineStore,
+  };
+});
+
 interface FrameworkClient {
   execute(arg: string | { sql: string; args: unknown[] }): Promise<{
     rows: unknown[];
     rowsAffected: number;
   }>;
 }
+
+const afterDirectRead: { run: (() => Promise<unknown>) | null } = {
+  run: null,
+};
 
 let sharedClient: FrameworkClient = {
   async execute() {
@@ -61,8 +78,8 @@ let db: ReturnType<typeof drizzle>;
 async function walk(
   resource: { id: string; ownerEmail: string },
   { removing }: { removing: boolean },
-): Promise<string[]> {
-  const found: string[] = [];
+): Promise<ShareFollower[]> {
+  const found: ShareFollower[] = [];
   let frontier = [resource.id];
   while (frontier.length > 0) {
     const next: string[] = [];
@@ -78,7 +95,7 @@ async function walk(
         );
       for (const child of children) {
         if (child.trashedAt && !removing) continue;
-        found.push(child.id);
+        found.push({ id: child.id, parentId });
         next.push(child.id);
       }
     }
@@ -126,6 +143,18 @@ beforeEach(async () => {
     -- principal.
     CREATE INDEX family_doc_shares_principal
       ON family_doc_shares (resource_id, principal_type, principal_id);
+    CREATE TABLE resource_direct_shares (
+      resource_type TEXT NOT NULL,
+      share_id TEXT NOT NULL,
+      role TEXT NOT NULL,
+      PRIMARY KEY (resource_type, share_id)
+    );
+    CREATE TABLE resource_direct_shares_since (
+      id INTEGER PRIMARY KEY,
+      since BIGINT NOT NULL
+    );
+    INSERT INTO resource_direct_shares_since (id, since)
+      VALUES (1, ${Date.now() - 60_000});
     CREATE TABLE org_members (
       id TEXT PRIMARY KEY,
       org_id TEXT NOT NULL,
@@ -152,6 +181,14 @@ beforeEach(async () => {
       const stmt = await pglite.prepare(sql);
       if (/^\s*select/i.test(sql)) {
         const rows: unknown[] = await stmt.all(...args);
+        const run = afterDirectRead.run;
+        if (
+          run &&
+          /^SELECT share_id, role FROM resource_direct_shares/.test(sql)
+        ) {
+          afterDirectRead.run = null;
+          await run();
+        }
         return { rows, rowsAffected: 0 };
       }
       const result = await stmt.run(...args);
@@ -162,6 +199,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  afterDirectRead.run = null;
   await pglite.close();
 });
 
@@ -192,6 +230,7 @@ async function shareRow(
   email: string,
   role: ShareRole,
   id = `share-${resourceId}-${email}`,
+  createdAt = new Date().toISOString(),
 ) {
   await db.insert(docShares).values({
     id,
@@ -200,7 +239,7 @@ async function shareRow(
     principalId: email,
     role,
     createdBy: ownerEmail,
-    createdAt: new Date().toISOString(),
+    createdAt,
   });
 }
 
@@ -243,6 +282,16 @@ async function rowRolesOf(email: string, resourceId: string) {
       ),
     );
   return rows.map((row) => row.role).sort();
+}
+
+async function directShares() {
+  const { rows } = await pglite.query<{ resource: string; role: string }>(
+    `SELECT COALESCE(s.resource_id, d.share_id) AS resource, d.role
+       FROM resource_direct_shares d
+       LEFT JOIN family_doc_shares s ON s.id = d.share_id
+      ORDER BY resource`,
+  );
+  return rows.map((row) => `${row.resource}:${row.role}`);
 }
 
 const unshare = (resourceId: string) =>
@@ -343,7 +392,13 @@ describe("share-resource with share followers", () => {
 
   it("raises a weaker role a sub-page had of its own", async () => {
     await insertFamily();
-    await shareRow("row-1", readerEmail, "viewer");
+    await shareRow(
+      "row-1",
+      readerEmail,
+      "viewer",
+      "share-row-1-old",
+      "2020-01-01T00:00:00.000Z",
+    );
 
     await share("page", "editor");
 
@@ -351,6 +406,7 @@ describe("share-resource with share followers", () => {
       "editor",
       "editor",
     ]);
+    expect(await directShares()).toEqual(["page:editor", "row-1:viewer"]);
   });
 
   it("finishes the sub-pages when the same share is made again", async () => {
@@ -533,6 +589,7 @@ describe("share-resource with share followers", () => {
     expect(
       await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
     ).toEqual([null, null, null, null]);
+    expect(await directShares()).toEqual([]);
   });
 
   it("checks the sub-pages in batches when the type can", async () => {
@@ -561,10 +618,10 @@ describe("share-resource with share followers", () => {
   it("refuses a share that would carry too many sub-pages", async () => {
     register({
       shareFollowers: async () =>
-        Array.from(
-          { length: MAX_SHARE_FOLLOWERS + 1 },
-          (_, index) => `row-many-${index}`,
-        ),
+        Array.from({ length: MAX_SHARE_FOLLOWERS + 1 }, (_, index) => ({
+          id: `row-many-${index}`,
+          parentId: "page",
+        })),
     });
     await insertDoc("page");
 
@@ -738,5 +795,177 @@ describe("unshare-resource with share followers", () => {
 
     expect(await rolesOf(readerEmail, "row-1")).toEqual(["viewer"]);
     expect(result).not.toHaveProperty("followersChanged");
+  });
+});
+
+describe("sub-pages shared on their own", () => {
+  const legacy = "2020-01-01T00:00:00.000Z";
+
+  it("keeps a sub-page shared on its own, and the pages under it, when the page's share comes off", async () => {
+    await insertFamily();
+    await share("page", "viewer");
+    await share("row-1", "viewer");
+
+    const result = await unshare("page");
+
+    expect(
+      await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
+    ).toEqual([null, "viewer", null, "viewer"]);
+    expect(result.followersChanged).toBe(1);
+    expect(await directShares()).toEqual(["row-1:viewer"]);
+  });
+
+  it("keeps a sub-page shared on its own at a weaker role than the page's", async () => {
+    await insertFamily();
+    await share("page", "editor");
+    await share("row-1", "viewer");
+
+    await unshare("page");
+
+    expect(
+      await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
+    ).toEqual([null, "viewer", null, "viewer"]);
+  });
+
+  it("puts a sub-page back to its own role when the page's stronger share comes off", async () => {
+    await insertFamily();
+    await share("row-1", "viewer");
+    await share("page", "editor");
+    expect(
+      await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
+    ).toEqual(["editor", "editor", "editor", "editor"]);
+
+    await unshare("page");
+
+    expect(
+      await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
+    ).toEqual([null, "viewer", null, "viewer"]);
+  });
+
+  it("stops lowering at the role a sub-page was given on its own", async () => {
+    await insertFamily();
+    await share("page", "viewer");
+    await share("row-1", "editor");
+    await share("page", "admin");
+
+    await share("page", "viewer");
+
+    expect(
+      await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
+    ).toEqual(["viewer", "editor", "viewer", "editor"]);
+  });
+
+  it("treats a share made before sub-pages followed as given on its own", async () => {
+    await insertFamily();
+    await shareRow("row-1", readerEmail, "viewer", "share-row-1-old", legacy);
+    await shareRow(
+      "row-2",
+      readerEmail,
+      "commenter",
+      "share-row-2-old",
+      legacy,
+    );
+    await share("page", "editor");
+
+    await unshare("page");
+
+    expect(
+      await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
+    ).toEqual([null, "viewer", "commenter", "viewer"]);
+  });
+
+  it("takes a sub-page's share off once it's no longer its own", async () => {
+    await insertFamily();
+    await share("page", "viewer");
+    await share("row-1", "viewer");
+    await unshare("row-1");
+    await share("page", "viewer");
+
+    await unshare("page");
+
+    expect(
+      await rolesOf(readerEmail, "page", "row-1", "row-2", "row-1-notes"),
+    ).toEqual([null, null, null, null]);
+    expect(await directShares()).toEqual([]);
+  });
+
+  it("keeps a sub-page shared on its own while the page's share comes off", async () => {
+    await insertFamily();
+    await share("page", "viewer");
+    afterDirectRead.run = () => share("row-1", "viewer");
+
+    await unshare("page");
+
+    expect(afterDirectRead.run).toBeNull();
+    expect(await rolesOf(readerEmail, "page", "row-1", "row-2")).toEqual([
+      null,
+      "viewer",
+      null,
+    ]);
+  });
+
+  it("keeps a sub-page's own role given while the page's share is planned", async () => {
+    await insertFamily();
+    await shareRow("row-1", readerEmail, "editor", "share-row-1-old", legacy);
+    afterDirectRead.run = () => share("row-1", "viewer");
+    await share("page", "admin");
+
+    await unshare("page");
+
+    expect(afterDirectRead.run).toBeNull();
+    expect(await rolesOf(readerEmail, "page", "row-1", "row-2")).toEqual([
+      null,
+      "viewer",
+      null,
+    ]);
+  });
+
+  it("lowers a trashed sub-page along with the page", async () => {
+    await insertFamily();
+    await share("page", "editor");
+    await db
+      .update(docs)
+      .set({ trashedAt: new Date().toISOString() })
+      .where(eq(docs.id, "row-2"));
+
+    await share("page", "viewer");
+
+    expect(await rolesOf(readerEmail, "page", "row-1", "row-2")).toEqual([
+      "viewer",
+      "viewer",
+      "viewer",
+    ]);
+  });
+
+  it("keeps a page's role from the nearest page above it shared on its own", async () => {
+    await insertFamily();
+    await insertDoc("deep", { parentId: "row-1-notes" });
+    await share("row-1", "editor");
+    await share("row-1-notes", "viewer");
+    await share("page", "admin");
+
+    await unshare("page");
+
+    expect(
+      await rolesOf(
+        readerEmail,
+        "page",
+        "row-1",
+        "row-2",
+        "row-1-notes",
+        "deep",
+      ),
+    ).toEqual([null, "editor", null, "viewer", "viewer"]);
+  });
+
+  it("doesn't treat a sub-page's copy of the page's share as its own", async () => {
+    await insertFamily();
+    await share("page", "viewer");
+    await insertDoc("row-3", { parentId: "page" });
+    await shareRow("row-3", readerEmail, "viewer");
+
+    await unshare("page");
+
+    expect(await rolesOf(readerEmail, "row-1", "row-3")).toEqual([null, null]);
   });
 });

@@ -1107,6 +1107,12 @@
       "checksum": null
     }
   ],
+  "resource_direct_shares": [
+    {
+      "name": "baseline",
+      "checksum": "1a07b5d14903a178"
+    }
+  ],
   "resource_versions": [
     {
       "name": "baseline",

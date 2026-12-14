@@ -4,6 +4,7 @@ import { z } from "zod";
 import { defineAction, isOutsideAgentCall } from "../../action.js";
 import { invalidateCollabAccessCache } from "../../server/poll.js";
 import { assertAccess } from "../access.js";
+import { forgetDirectShares } from "../direct-shares.js";
 import { normalizePrincipalId, principalIdMatches } from "../grant.js";
 import { requireShareableResource } from "../registry.js";
 import { ROLE_RANK, type ShareRole } from "../schema.js";
@@ -17,7 +18,7 @@ import {
 
 export default defineAction({
   description:
-    "Revoke a previously granted share. Owner or admin role required. Some types carry related resources with it, such as a Content page's sub-pages: the principal also comes off each one the caller can manage, unless it gives them a stronger role of its own, and `followersChanged` says how many changed.",
+    "Revoke a previously granted share. Owner or admin role required. Some types carry related resources with it, such as a Content page's sub-pages: the principal also comes off each one the caller can manage, unless it gives them a stronger role, or was shared with them on its own or under a sub-page that was, and `followersChanged` says how many changed.",
   toolCallable: false,
   schema: z.object({
     resourceType: z.string(),
@@ -73,6 +74,12 @@ export default defineAction({
       .returning({ id: reg.sharesTable.id, role: reg.sharesTable.role });
     const deleted = deletedRows.length > 0;
     invalidateCollabAccessCache(args.resourceType, args.resourceId);
+    if (reg.shareFollowers) {
+      await forgetDirectShares(
+        args.resourceType,
+        deletedRows.map((row) => row.id),
+      );
+    }
     const removedRole = deletedRows.reduce<ShareRole | null>(
       (strongest, row) =>
         !strongest || ROLE_RANK[row.role] > ROLE_RANK[strongest]
