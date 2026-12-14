@@ -6,9 +6,11 @@ Reviewed source mods that the desktop app lists in its Store. Everything in this
 
 ```
 community-mods/t3/<base>/<id>.t3mod.json
+community-mods/t3/<base>/guest-preview-picker-v1/<id>.t3mod.json
 ```
 
 - `<base>` is the 40-character app revision the mod was made against. The app only lists mods whose base matches the revision it ships with.
+- Use the `guest-preview-picker-v1` folder only for edits that require the Desktop browser picker bridge. Earlier clients skip this folder even when their app revision matches.
 - `<id>` is the sha256 of the base plus the patch, as written by the app's export.
 - `manifest.json` lists every reviewed file with its size and git blob id. The app reads it from `raw.githubusercontent.com`, so Refresh works on shared networks without GitHub API limits. A file that is not listed is never shown.
 
@@ -23,7 +25,7 @@ community-mods/t3/<base>/<id>.t3mod.json
 `.github/CODEOWNERS` assigns this directory to the maintainers, and normal pull request review applies.
 
 - Before merging, run `node community-mods/t3/build-manifest.ts` on the pull request branch and commit the updated `manifest.json`.
-- Merged means listed. The next Refresh in the app shows the mod.
+- Merged means listed. The next Refresh in a compatible app shows the mod.
 - Closed means rejected. Nothing is listed.
 - A mod must be a plain git diff that touches only text files under `apps/web/src`, stay within the size limits the app enforces, and say what it changes in its `instructions`.
 
