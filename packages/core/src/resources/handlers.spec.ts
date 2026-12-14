@@ -2714,6 +2714,35 @@ Legacy webhook.`,
       );
     });
 
+    it("refuses to restore a whole deployment's skill for one organization", async () => {
+      mockGetOrgContext.mockResolvedValue({
+        email: "test@test.com",
+        orgId: "org-1",
+        orgName: "Org One",
+        role: "admin",
+      });
+      mockResourceGet.mockResolvedValue({
+        id: "skill-1",
+        path: "trash/skills/skill-1/skills/review/SKILL.md",
+        owner: "__shared__",
+        content: "Review the current task",
+        metadata: null,
+      });
+
+      await expect(
+        handleUpdateResource({
+          _params: { id: "skill-1" },
+          _body: { restoreSkill: true },
+          context: {},
+        }),
+      ).resolves.toEqual({
+        error:
+          "This is an inherited app default, so an organization can't restore it.",
+      });
+      expect(lastStatus).toBe(403);
+      expect(mockResourceMoveSkillIfCurrent).not.toHaveBeenCalled();
+    });
+
     it("deletes a skill with its folder only when asked to", async () => {
       const skill = {
         id: "skill-1",
