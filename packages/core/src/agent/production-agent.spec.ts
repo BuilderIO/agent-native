@@ -27799,6 +27799,113 @@ describe("runAgentLoop", () => {
     }
   });
 
+  it("shows the exact stored content and organization audience when approving shared writes", async () => {
+    const entries = await createResourceScriptEntries();
+    const content =
+      "# Learnings\n\n- Intake goes to the Ops board\n- Line  with  spaces\n";
+    const cases = [
+      {
+        name: "resources",
+        input: { action: "write", path: "LEARNINGS.md", content },
+        stored: [content],
+      },
+      {
+        name: "write-resource",
+        input: { path: "LEARNINGS.md", content, scope: "" },
+        stored: [content],
+      },
+      {
+        name: "save-memory",
+        input: {
+          name: "intake",
+          type: "reference",
+          description: "Where intake goes",
+          content,
+          scope: "current-org",
+        },
+        stored: [
+          "type: reference\ndescription: Where intake goes\nupdated: ",
+          `---\n\n${content}`,
+          "- [intake](intake.md) — Where intake goes",
+        ],
+      },
+    ] as const;
+
+    for (const { name, input, stored } of cases) {
+      const entry = entries[name];
+      if (!entry) throw new Error(`Missing ${name} action entry`);
+      const { engine } = approvalEngine(input, name);
+      const events: any[] = [];
+
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: { [name]: { ...entry, run: vi.fn(async () => "saved") } },
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+      });
+
+      const approval = events.find(
+        (event) => event.type === "approval_required",
+      );
+      expect(approval?.label).toContain("active organization");
+      expect(approval?.label).toContain("Every member");
+      for (const part of stored) expect(approval?.label).toContain(part);
+    }
+  });
+
+  it("does not ask or label personal resource and memory writes as shared", async () => {
+    const entries = await createResourceScriptEntries();
+    const cases = [
+      {
+        name: "resources",
+        input: {
+          action: "write",
+          path: "LEARNINGS.md",
+          content: "Private note",
+          scope: "personal",
+        },
+      },
+      {
+        name: "save-memory",
+        input: {
+          name: "coding-style",
+          type: "user",
+          description: "A private preference",
+          content: "Private note",
+        },
+      },
+    ] as const;
+
+    for (const { name, input } of cases) {
+      const entry = entries[name];
+      if (!entry) throw new Error(`Missing ${name} action entry`);
+      const { engine } = approvalEngine(input, name);
+      const run = vi.fn(async () => "saved");
+      const events: any[] = [];
+
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: { [name]: { ...entry, run } },
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+      });
+
+      expect(events.some((event) => event.type === "approval_required")).toBe(
+        false,
+      );
+      expect(run).toHaveBeenCalled();
+      expect(entry.approvalLabel?.(input as never)).toBeFalsy();
+    }
+  });
+
   it("does not run later tool calls in the same message while approval is pending", async () => {
     let streamCalls = 0;
     const engine: AgentEngine = {

@@ -39,6 +39,7 @@ function wrapCliScript(
     readOnly?: boolean;
     needsApproval?: ActionEntry["needsApproval"];
     allowPersistentApproval?: ActionEntry["allowPersistentApproval"];
+    approvalLabel?: (args: Record<string, unknown>) => string;
   },
 ): ActionEntry {
   return {
@@ -47,6 +48,7 @@ function wrapCliScript(
     ...(opts?.needsApproval !== undefined
       ? { needsApproval: opts.needsApproval }
       : {}),
+    ...(opts?.approvalLabel ? { approvalLabel: opts.approvalLabel } : {}),
     ...(opts?.allowPersistentApproval !== undefined
       ? { allowPersistentApproval: opts.allowPersistentApproval }
       : {}),
@@ -400,6 +402,65 @@ function requiresSharedResourceApproval(
   );
 }
 
+const SHARED_AUDIENCE =
+  "Audience: the active organization. Every member of the active organization can see this.";
+
+function sharedResourceWriteApprovalLabel(
+  args: Record<string, unknown>,
+): string {
+  const { path, content } = args;
+  if (args.action !== "write") return "";
+  if (typeof path !== "string" || typeof content !== "string") return "";
+  const shared =
+    args.scope === "shared" ||
+    (args.scope == null && shouldDefaultResourceWriteToShared(path));
+  if (!shared) return "";
+  return [
+    `Write this to the shared organization file ${path}?`,
+    SHARED_AUDIENCE,
+    "",
+    "Exact content that will be stored:",
+    content === "" ? "(empty: this clears the file)" : content,
+    "",
+    "(End of content.)",
+  ].join("\n");
+}
+
+function sharedMemoryApprovalLabel(
+  args: Record<string, unknown>,
+  memory: Pick<
+    typeof import("../../scripts/resources/save-memory.js"),
+    "memoryFileContent" | "memoryIndexLine"
+  >,
+): string {
+  const { name, type, description, content } = args;
+  if (args.scope !== "current-org") return "";
+  if (
+    typeof name !== "string" ||
+    typeof type !== "string" ||
+    typeof description !== "string" ||
+    typeof content !== "string"
+  ) {
+    return "";
+  }
+  const entry = {
+    name,
+    type: type as "user" | "feedback" | "project" | "reference",
+    description,
+    content,
+  };
+  return [
+    `Save this memory for the active organization as memory/${name}.md?`,
+    SHARED_AUDIENCE,
+    "",
+    "Exact file that will be stored (the updated date is today's):",
+    memory.memoryFileContent(entry, new Date().toISOString().slice(0, 10)),
+    "",
+    "It is also listed in the organization memory index (memory/MEMORY.md) as:",
+    memory.memoryIndexLine(entry),
+  ].join("\n");
+}
+
 export async function createResourceScriptEntries(): Promise<
   Record<string, ActionEntry>
 > {
@@ -538,6 +599,7 @@ export async function createResourceScriptEntries(): Promise<
             "Plan mode allows listing and reading workspace resources.",
         },
         needsApproval: requiresSharedResourceApproval,
+        approvalLabel: sharedResourceWriteApprovalLabel,
         allowPersistentApproval: false,
         run: async (args: Record<string, string>, context) => {
           const { action: a, ...rest } = args;
@@ -681,6 +743,7 @@ export async function createResourceScriptEntries(): Promise<
         {
           needsApproval: (args: Record<string, unknown>) =>
             args.scope === "current-org",
+          approvalLabel: (args) => sharedMemoryApprovalLabel(args, saveMem),
           allowPersistentApproval: false,
         },
       ),
