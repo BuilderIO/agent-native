@@ -1740,6 +1740,7 @@ export default {
       justThisOneFailed: "यह सेटिंग बदली नहीं जा सकी",
       run: "बदलाव बिल्ड करें",
       finished: "बिल्ड पूरा हुआ",
+      nothingToBuild: "बनाने के लिए कोई बदलाव लंबित नहीं है",
       result:
         "{{landed}} लागू हुए, {{missed}} छूटे, {{waiting}} रीफ़्रेश की प्रतीक्षा में",
       files: "बदली गई फ़ाइलें: {{files}}",

@@ -46,11 +46,15 @@ export function useRunFrameBuild(designId: string) {
     build.mutate(
       { designId, frameIds },
       {
-        onSuccess: () =>
-          toast.add({
-            type: "success",
-            title: t("designEditor.build.finished"),
-          }),
+        onSuccess: (result) =>
+          toast.add(
+            result.sentCount > 0
+              ? { type: "success", title: t("designEditor.build.finished") }
+              : {
+                  type: "warning",
+                  title: t("designEditor.build.nothingToBuild"),
+                },
+          ),
         onError: (error) => {
           if (!reportLimit(error))
             toast.add({ type: "error", title: error.message });

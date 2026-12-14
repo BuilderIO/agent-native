@@ -1776,6 +1776,7 @@ export default {
       justThisOneFailed: "Não foi possível alterar esta configuração",
       run: "Executar Build",
       finished: "Build concluído",
+      nothingToBuild: "Nenhuma mudança pendente para compilar",
       result:
         "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
       files: "Arquivos alterados: {{files}}",

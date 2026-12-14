@@ -1757,6 +1757,7 @@ export default {
       justThisOneFailed: "تعذّر تغيير هذا الإعداد",
       run: "بناء التغييرات",
       finished: "اكتمل البناء",
+      nothingToBuild: "لا توجد تغييرات معلقة للبناء",
       result:
         "{{landed}} تم تطبيقها، {{missed}} لم تُطبَّق، {{waiting}} بانتظار التحديث",
       files: "الملفات المتغيرة: {{files}}",

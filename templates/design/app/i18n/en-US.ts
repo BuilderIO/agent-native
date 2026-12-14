@@ -1689,6 +1689,7 @@ export default {
       justThisOneFailed: "Couldn't change this setting",
       run: "Build changes",
       finished: "Build finished",
+      nothingToBuild: "No pending changes to build",
       result:
         "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
       files: "Changed files: {{files}}",

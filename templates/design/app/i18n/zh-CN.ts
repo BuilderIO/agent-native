@@ -1706,6 +1706,7 @@ export default {
       justThisOneFailed: "无法更改此设置",
       run: "构建更改",
       finished: "构建完成",
+      nothingToBuild: "没有待构建的更改",
       result:
         "{{landed}} 项已生效，{{missed}} 项未生效，{{waiting}} 项等待刷新",
       files: "已更改的文件：{{files}}",

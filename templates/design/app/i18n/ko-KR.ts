@@ -1747,6 +1747,7 @@ export default {
       justThisOneFailed: "이 설정을 변경하지 못했습니다",
       run: "변경 사항 빌드",
       finished: "빌드 완료",
+      nothingToBuild: "빌드할 보류 중인 변경 사항이 없습니다",
       result:
         "{{landed}}개 반영됨, {{missed}}개 누락됨, {{waiting}}개 새로 고침 대기 중",
       files: "변경된 파일: {{files}}",

@@ -1789,6 +1789,7 @@ export default {
       justThisOneFailed: "Impossible de modifier ce réglage",
       run: "Lancer le Build",
       finished: "Build terminé",
+      nothingToBuild: "Aucune modification en attente à compiler",
       result:
         "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
       files: "Fichiers modifiés : {{files}}",

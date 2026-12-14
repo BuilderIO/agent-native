@@ -1768,6 +1768,7 @@ export default {
       justThisOneFailed: "この設定を変更できませんでした",
       run: "変更をビルド",
       finished: "ビルドが完了しました",
+      nothingToBuild: "ビルドする保留中の変更はありません",
       result:
         "{{landed}} 件反映、{{missed}} 件未反映、{{waiting}} 件は更新待ち",
       files: "変更されたファイル: {{files}}",

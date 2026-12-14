@@ -1783,6 +1783,7 @@ export default {
       justThisOneFailed: "No se pudo cambiar este ajuste",
       run: "Ejecutar Build",
       finished: "Build terminado",
+      nothingToBuild: "No hay cambios pendientes para compilar",
       result:
         "{{landed}} aplicados, {{missed}} fallidos, {{waiting}} esperando actualización",
       files: "Archivos modificados: {{files}}",

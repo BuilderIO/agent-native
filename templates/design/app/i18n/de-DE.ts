@@ -1788,6 +1788,7 @@ export default {
       justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
       run: "Build starten",
       finished: "Build abgeschlossen",
+      nothingToBuild: "Keine ausstehenden Änderungen zum Bauen",
       result:
         "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
       files: "Geänderte Dateien: {{files}}",

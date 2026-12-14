@@ -1921,6 +1921,7 @@ export default {
       justThisOneFailed: "無法變更此設定",
       run: "建置變更",
       finished: "建置完成",
+      nothingToBuild: "沒有待建置的變更",
       result:
         "{{landed}} 項已生效，{{missed}} 項未生效，{{waiting}} 項等待重新整理",
       files: "已變更的檔案：{{files}}",
