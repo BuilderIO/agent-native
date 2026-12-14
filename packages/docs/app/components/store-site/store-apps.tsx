@@ -4,15 +4,15 @@ import {
   IconArrowUpRight,
   IconSearch,
 } from "@tabler/icons-react";
-import { Link } from "react-router";
-import { storeDetailPath } from "./store-site-flag";
-import { StoreMods } from "./store-mods";
 import { useState } from "react";
+import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { type App, apps } from "./store-content";
+import { StoreMods } from "./store-mods";
+import { storeDetailPath } from "./store-site-flag";
 
 const asset = "/store-preview";
 const features = {

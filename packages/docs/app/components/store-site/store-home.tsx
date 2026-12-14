@@ -1,12 +1,12 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { Link } from "react-router";
-import { StoreMods } from "./store-mods";
 import { AppGrid } from "./store-apps";
 import { StoreDemo } from "./store-before-after";
+import { StoreMods } from "./store-mods";
 import { StoreCtas } from "./store-parts";
 
 const section =

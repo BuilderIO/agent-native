@@ -1,7 +1,8 @@
-import { apps } from "./store-content";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
+
 import { sitePathForLocale } from "../docs-locale";
+import { apps } from "./store-content";
 
 const mods = [
   ["simple-sidebar", "Simple Sidebar", "sidebarMod"],
