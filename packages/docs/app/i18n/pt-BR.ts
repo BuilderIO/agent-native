@@ -1,6 +1,120 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const ptBR = {
+  guides: {
+    mods: "Mods",
+    appTitle: "Use seu primeiro aplicativo de desktop",
+    appIntro:
+      "Experimente o FigCraft em um Mac com chip da Apple. Você pode desenhar e salvar sem conectar um provedor de IA.",
+    install: "Instale o Agent-Native",
+    installBody:
+      "Abra o DMG, arraste o Agent-Native para Aplicativos e abra-o nessa pasta. Para pular a configuração, selecione Set up later e depois Start without an agent.",
+    open: "Abra o FigCraft",
+    openBody:
+      "Na App Store, procure FigCraft e escolha Get. Abra o aplicativo em My Apps, crie um arquivo e desenhe um retângulo.",
+    save: "Salve e abra de novo",
+    saveBody:
+      "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
+    modTitle: "Teste um mod e reverta a mudança",
+    modIntro:
+      "Um mod altera o próprio aplicativo. Experimente Squarer controls no T3 Code sem fazer login.",
+    review: "Confira a alteração",
+    reviewBody:
+      "Na Mod Store, escolha Refresh e depois Get ao lado de Squarer controls. Abra View code para ver quais estilos serão alterados.",
+    preview: "Gere uma prévia",
+    previewBody:
+      "Selecione Build preview. A primeira compilação pode exigir pnpm e cerca de 6 GB livres. Se cancelar, volte à revisão e tente novamente. Veja os cantos menos arredondados de New thread.",
+    keep: "Mantenha ou desfaça",
+    keepBody:
+      "Escolha Keep e reabra o T3 Code em My Apps. Para restaurar o visual anterior, abra Mods, selecione Roll back e confirme.",
+    custom: "Crie seu próprio mod",
+    customBody:
+      "Em um aplicativo compatível, escolha Make your own mod e descreva a alteração. Use Connect AI antes de enviar. Se faltar uma ferramenta, siga as instruções de instalação do provedor e selecione Retry. Confira as alterações antes de mantê-las.",
+  },
+  store: {
+    title: "Descreva uma mudança. Veja o resultado no app.",
+    tagline:
+      "Baixe apps gratuitos de código aberto. Personalize com um prompt ou instale mods da comunidade.",
+    demo: "Mova a barra de ferramentas do FigCraft para cima e veja mais camadas na lateral.",
+    steps: "Explore {{total}} apps de código aberto.",
+    start:
+      "Desenhe fluxos no Excalidraw, edite fotos no PhotoCraft ou programe com o T3 Code.",
+    browseAll: "Ver todos os aplicativos",
+    mods: "Prévia da loja de mods",
+    create: "Crie seu próprio aplicativo.",
+    framework:
+      "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
+    build: "Começar a criar",
+    download: "Baixar para macOS",
+    browse: "Explorar aplicativos",
+    apps: "Aplicativos",
+    intro:
+      "Explore {{total}} aplicativos de código aberto. O suporte no desktop varia.",
+    search: "Buscar aplicativos",
+    results: "Resultados",
+    more: "Mais aplicativos",
+    clear: "Limpar busca",
+    make: "Crie um aplicativo com o framework",
+    templates: "Comece com um modelo funcional",
+    begin: "Primeiros passos",
+    all: "Todos os aplicativos",
+    get: "Baixar Agent-Native",
+    source: "Ver código-fonte",
+    concept: "Prévia do conceito",
+    explore: "Explore mais",
+    open: "Abrir {{app}}",
+    desktop: "Prévia para desktop",
+    web: "Aplicativo web",
+    project: "Projeto original",
+    pause: "Pausar demonstração do {{app}}",
+    play: "Reproduzir demonstração do {{app}}",
+    view: "Ver app",
+    selectionTitle: "Edite com um comentário.",
+    selectionBody:
+      "Selecione o sol no FigCraft e peça ao @Claude para deixá-lo violeta. O resto do pôster fica intacto.",
+    installTitle: "Instale mods da comunidade.",
+    installBody:
+      "Com o Simple Sidebar no T3 Code, fixe conversas e veja quais precisam de resposta.",
+    sidebarMod: "Fixe conversas e veja respostas rapidamente.",
+    pickerMod: "Mostre ao agente qual elemento da página alterar.",
+    cornersMod: "Deixe os cantos de botões e campos mais retos.",
+    scrollMod: "Agarre as barras de rolagem com mais facilidade.",
+    summaries: {
+      figcraft: "Crie interfaces e protótipos interativos.",
+      photocraft: "Edite fotos, máscaras e camadas PSD.",
+      vectorcraft: "Desenhe vetores e ajuste caminhos.",
+      filmcraft: "Edite vídeos, cores e áudio.",
+      lightcraft: "Revele fotos RAW e ajuste luz e cor.",
+      pdfcraft: "Leia, organize e proteja PDFs.",
+      effectcraft: "Crie animações e efeitos visuais.",
+      designcraft: "Diagrame páginas para impressão.",
+      wordcraft: "Escreva e formate documentos.",
+      soundcraft: "Grave e edite faixas de áudio.",
+      deckcraft: "Crie apresentações.",
+      cadcraft: "Faça desenhos técnicos.",
+      gridcraft: "Organize dados e fórmulas em planilhas.",
+      texturecraft: "Pinte texturas em modelos 3D.",
+      materialcraft: "Crie materiais procedurais em 3D.",
+      solidcraft: "Modele peças 3D paramétricas.",
+      notecraft:
+        "Importe arquivos do OneNote. Fechar a aba descarta as alterações.",
+      mailcraft: "Explore exemplos de e-mails, calendários e contatos offline.",
+      artcraft: "Crie imagens e vídeos com IA.",
+      anicraft: "Anime vetores 2D.",
+      fontcraft: "Compare e organize fontes.",
+      loopcraft: "Programe batidas e arranje músicas.",
+      stencilcraft: "Crie moldes para corte.",
+      t3: "Gerencie agentes de programação e projetos.",
+      excalidraw: "Desenhe em um quadro compartilhado.",
+      mermaid: "Transforme texto em fluxogramas e diagramas de sequência.",
+      squoosh: "Comprima imagens e compare a qualidade.",
+      jsoncrack: "Explore JSON como um grafo interativo.",
+      stackedit: "Escreva Markdown com prévia ao vivo.",
+      svgedit: "Desenhe ícones e edite SVG.",
+      jspaint: "Pinte com pincéis clássicos de pixels.",
+      graphviz: "Renderize grafos DOT e exporte diagramas.",
+    },
+  },
   siteContent: {
     recipeWhen: "Quando",
     howOften: "Com que frequência",
@@ -2277,6 +2391,8 @@ const ptBR = {
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Baixar instalador",
     downloadStarted: "Download iniciado",
+    installMac:
+      "Abra o arquivo .dmg baixado, arraste o Agent-Native para Aplicativos e abra o app nessa pasta.",
     downloadAgain: "Não funcionou? Tente baixar novamente",
     loadError: "Não foi possível carregar o instalador desktop mais recente.",
     mountError:

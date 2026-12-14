@@ -491,17 +491,19 @@ describe("CommentsPanel reply composer", () => {
           );
         }),
     );
-    const responses: Array<(status: number) => void> = [];
+    const responses: Array<(reply: { status: number; body: unknown }) => void> =
+      [];
     const fetch = vi.fn<typeof globalThis.fetch>(
       () =>
         new Promise((resolve) => {
-          responses.push((status) =>
+          responses.push(({ status, body }) =>
             resolve(
               new Response(
                 JSON.stringify(
-                  status === 200
-                    ? { id: "comment-sent" }
-                    : { error: "Forbidden" },
+                  body ??
+                    (status === 200
+                      ? { id: "comment-sent" }
+                      : { error: "Forbidden" }),
                 ),
                 { status, headers: { "Content-Type": "application/json" } },
               ),
@@ -523,7 +525,8 @@ describe("CommentsPanel reply composer", () => {
       getCommentAccessToken,
       fetch,
       renew: (proof: string | Error) => settle(renewals, proof),
-      respond: (status: number) => settle(responses, status),
+      respond: (status: number, body?: unknown) =>
+        settle(responses, { status, body }),
       sent: (call: number) => {
         const init = fetch.mock.calls[call]?.[1];
         return {
@@ -657,6 +660,7 @@ describe("CommentsPanel reply composer", () => {
       recordingId: "recording-1",
       content: "Fake fullscreen comment",
       videoTimestampMs: 12000,
+      idempotencyKey: expect.stringMatching(/^[A-Za-z0-9_-]{16,64}$/),
     });
   });
 
@@ -1601,11 +1605,17 @@ describe("CommentsPanel reply composer", () => {
       pressSend("ctrlKey");
     });
     expect(fetch).toHaveBeenCalledTimes(2);
+    const firstKey = JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))
+      .idempotencyKey as unknown;
     expect(JSON.parse(String(fetch.mock.calls[1]?.[1]?.body))).toEqual({
       recordingId: "recording-1",
       content: "Fake follow-up comment",
       videoTimestampMs: 12000,
+      idempotencyKey: expect.any(String),
     });
+    expect(
+      JSON.parse(String(fetch.mock.calls[1]?.[1]?.body)).idempotencyKey,
+    ).not.toBe(firstKey);
     expect(onAdded).toHaveBeenCalledTimes(2);
   });
 
@@ -1825,8 +1835,12 @@ describe("CommentsPanel reply composer", () => {
           recordingId: "recording-1",
           content: "Fake first comment",
           videoTimestampMs: 12_000,
+          idempotencyKey: expect.any(String),
         },
       });
+      expect(transport.sent(posts).body.idempotencyKey).toBe(
+        transport.sent(0).body.idempotencyKey,
+      );
       await transport.respond(200);
       expect(onAdded).toHaveBeenCalledTimes(1);
       expect(onClose).toHaveBeenCalledTimes(2);
@@ -1845,8 +1859,12 @@ describe("CommentsPanel reply composer", () => {
           recordingId: "recording-1",
           content: "Fake newer draft",
           videoTimestampMs: 50_000,
+          idempotencyKey: expect.any(String),
         },
       });
+      expect(transport.sent(posts + 1).body.idempotencyKey).not.toBe(
+        transport.sent(posts).body.idempotencyKey,
+      );
       await transport.respond(200);
       expect(onAdded).toHaveBeenCalledTimes(2);
       expect(isOpen()).toBe(false);
@@ -2005,13 +2023,238 @@ describe("CommentsPanel reply composer", () => {
         recordingId: "recording-1",
         content: "Fake second comment",
         videoTimestampMs: 20_000,
+        idempotencyKey: transport.sent(0).body.idempotencyKey,
       },
+    });
+    expect(transport.sent(0).body).toMatchObject({
+      content: "Fake second comment",
+      idempotencyKey: expect.any(String),
     });
     await transport.respond(200);
     expect(onAdded).toHaveBeenCalledTimes(1);
     expect(rows()).toHaveLength(0);
     expect(pageAlerts()).toHaveLength(0);
     expect(boxText(bar().composer)).toBe("Fake third draft");
+  });
+
+  it("sends a fullscreen comment that failed again with its first key, and edited text with a new one", async () => {
+    const transport = deferredCommentTransport();
+    const { bar } = renderFullscreenCommentPage({
+      recordingId: "recording-1",
+      atMs: 12_000,
+      initialDraft: "Fake lost reply comment",
+      onAdded: vi.fn(),
+      onClose: vi.fn(),
+      commentAccessToken: "fake-proof",
+      getCommentAccessToken: transport.getCommentAccessToken,
+    });
+    const sendAndFail = async (status: number) => {
+      await act(async () => {
+        bar().send.click();
+      });
+      await transport.renew("fake-proof");
+      await transport.respond(status);
+    };
+
+    await sendAndFail(500);
+    expect(bar().alert?.textContent).toBe("notificationsRoute.sendFailed");
+    expect(boxText(bar().composer)).toBe("Fake lost reply comment");
+    await sendAndFail(500);
+    replaceBoxText(bar().composer, "Fake edited comment");
+    await sendAndFail(200);
+
+    const keys = [0, 1, 2].map(
+      (call) => transport.sent(call).body.idempotencyKey as unknown,
+    );
+    expect(keys[0]).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
+    expect(keys[2]).not.toBe(keys[0]);
+    expect(transport.sent(2).body.content).toBe("Fake edited comment");
+  });
+
+  it("closes a fullscreen comment whose resend finds it already posted and since changed", async () => {
+    const transport = deferredCommentTransport();
+    const onAdded = vi.fn();
+    const onClose = vi.fn();
+    const { bar } = renderFullscreenCommentPage({
+      recordingId: "recording-1",
+      atMs: 12_000,
+      initialDraft: "Fake lost reply comment",
+      onAdded,
+      onClose,
+      commentAccessToken: "fake-proof",
+      getCommentAccessToken: transport.getCommentAccessToken,
+    });
+    const send = async (status: number, body?: unknown) => {
+      await act(async () => {
+        bar().send.click();
+      });
+      await transport.renew("fake-proof");
+      await transport.respond(status, body);
+    };
+
+    await send(500);
+    expect(bar().alert?.textContent).toBe("notificationsRoute.sendFailed");
+    await send(409, {
+      error: "Fake key already used",
+      errorCode: "comment_key_used",
+    });
+
+    expect(transport.sent(1).body.idempotencyKey).toBe(
+      transport.sent(0).body.idempotencyKey,
+    );
+    expect(onAdded).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(pageAlerts()).toHaveLength(0);
+  });
+
+  it.each(["comment", "reply"] as const)(
+    "sends a %s put back in its box after a failed send with its first key, and edited text with a new one",
+    async (kind) => {
+      act(() => root.render(null));
+      actionMocks.realMutations = true;
+      onTestFinished(() => {
+        actionMocks.realMutations = false;
+      });
+      const transport = deferredCommentTransport();
+      renderPanel();
+      if (kind === "reply") {
+        const reply = Array.from(container.querySelectorAll("button")).find(
+          (button) => button.textContent.trim() === "commentsPanel.reply",
+        );
+        assert.isDefined(reply);
+        act(() => reply.click());
+      }
+      const composer = () =>
+        findCommentBox(
+          kind === "reply"
+            ? "commentsPanel.writeReply"
+            : "commentsPanel.leaveComment",
+          container,
+        );
+      const sendAndFail = async (status: number) => {
+        await act(async () => {
+          sendButton(
+            kind === "reply"
+              ? "commentsPanel.reply"
+              : "commentsPanel.commentButton",
+            container,
+          )?.click();
+        });
+        await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+        await transport.respond(status);
+      };
+      const field = composer();
+      assert.isNotNull(field);
+      replaceBoxText(field, "Fake lost reply comment");
+
+      await sendAndFail(500);
+      expect(boxText(composer())).toBe("Fake lost reply comment");
+      await sendAndFail(500);
+      const edited = composer();
+      assert.isNotNull(edited);
+      expect(boxText(edited)).toBe("Fake lost reply comment");
+      replaceBoxText(edited, "Fake edited comment");
+      await sendAndFail(200);
+
+      expect(transport.fetch).toHaveBeenCalledTimes(3);
+      const keys = [0, 1, 2].map(
+        (call) => transport.sent(call).body.idempotencyKey as unknown,
+      );
+      expect(keys[0]).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
+      expect(keys[1]).toBe(keys[0]);
+      expect(keys[2]).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
+      expect(keys[2]).not.toBe(keys[0]);
+      expect(transport.sent(2).body.content).toBe("Fake edited comment");
+    },
+  );
+
+  it("shows a resent comment once when a share read already brought in the saved copy", async () => {
+    act(() => root.render(null));
+    actionMocks.realMutations = true;
+    onTestFinished(() => {
+      actionMocks.realMutations = false;
+    });
+    const transport = deferredCommentTransport();
+    renderPanel();
+    const send = async () => {
+      await act(async () => {
+        sendButton("commentsPanel.commentButton", container)?.click();
+      });
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+    };
+    const field = findCommentBox("commentsPanel.leaveComment", container);
+    assert.isNotNull(field);
+    replaceBoxText(field, "Fake lost reply comment");
+    await send();
+    await transport.respond(500);
+    renderPanel("viewer@example.com", [
+      rootComment,
+      {
+        ...rootComment,
+        id: "comment-sent",
+        threadId: "comment-sent",
+        authorEmail: "viewer@example.com",
+        authorName: "Viewer",
+        content: "Fake lost reply comment",
+      },
+    ]);
+    await send();
+    await transport.respond(200);
+
+    expect(transport.sent(1).body.idempotencyKey).toBe(
+      transport.sent(0).body.idempotencyKey,
+    );
+    expect(
+      container.textContent.split("Fake lost reply comment").length - 1,
+    ).toBe(1);
+  });
+
+  it("clears a comment whose resend finds it already posted and since changed, without a failure toast", async () => {
+    act(() => root.render(null));
+    actionMocks.realMutations = true;
+    const failures = vi.fn();
+    window.addEventListener("agent-native:write-failure", failures);
+    onTestFinished(() => {
+      actionMocks.realMutations = false;
+      window.removeEventListener("agent-native:write-failure", failures);
+    });
+    const transport = deferredCommentTransport();
+    renderPanel();
+    const invalidateQueries = vi.spyOn(queryClient, "invalidateQueries");
+    const send = async (status: number, body?: unknown) => {
+      await act(async () => {
+        sendButton("commentsPanel.commentButton", container)?.click();
+      });
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+      await transport.respond(status, body);
+    };
+    const field = findCommentBox("commentsPanel.leaveComment", container);
+    assert.isNotNull(field);
+    replaceBoxText(field, "Fake lost reply comment");
+
+    await send(500);
+    expect(failures).toHaveBeenCalledTimes(1);
+    expect(
+      boxText(findCommentBox("commentsPanel.leaveComment", container)),
+    ).toBe("Fake lost reply comment");
+    await send(409, {
+      error: "Fake key already used",
+      errorCode: "comment_key_used",
+    });
+
+    expect(transport.sent(1).body.idempotencyKey).toBe(
+      transport.sent(0).body.idempotencyKey,
+    );
+    expect(failures).toHaveBeenCalledTimes(1);
+    expect(
+      boxText(findCommentBox("commentsPanel.leaveComment", container)),
+    ).toBe("");
+    expect(container.textContent).not.toContain("Fake lost reply comment");
+    expect(invalidateQueries).toHaveBeenCalledWith({
+      queryKey: ["recording", "recording-1"],
+    });
   });
 
   it.each(["active", "resumed"])(
@@ -2533,6 +2776,7 @@ describe("CommentsPanel reply composer", () => {
       content: "Hi @Member",
       videoTimestampMs: 34_000,
       mentions: [{ email: "member@example.com", name: "Member" }],
+      idempotencyKey: expect.any(String),
     });
   });
 
@@ -2565,6 +2809,7 @@ describe("CommentsPanel reply composer", () => {
       videoTimestampMs: 12_000,
       threadId: "thread-1",
       parentId: "comment-1",
+      idempotencyKey: expect.any(String),
     });
     expect(container.textContent).toContain("Inline response");
   });
@@ -2960,6 +3205,7 @@ describe("CommentsPanel reply composer", () => {
       recordingId: "recording-1",
       content: "Viewer note",
       videoTimestampMs: 34_000,
+      idempotencyKey: expect.any(String),
     });
   });
 
@@ -3009,6 +3255,7 @@ describe("CommentsPanel reply composer", () => {
       recordingId: "recording-1",
       content: "Live timestamp note",
       videoTimestampMs: 72_000,
+      idempotencyKey: expect.any(String),
     });
   });
 
@@ -3036,6 +3283,7 @@ describe("CommentsPanel reply composer", () => {
       recordingId: "recording-1",
       content: "Viewer note",
       videoTimestampMs: 34_000,
+      idempotencyKey: expect.any(String),
     });
 
     actionMocks.addComment.mockClear();

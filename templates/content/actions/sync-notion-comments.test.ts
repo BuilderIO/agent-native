@@ -1,20 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-type Row = {
-  id: string;
-  ownerEmail: string;
-  documentId: string;
-  threadId: string;
-  parentId: string | null;
-  content: string;
-  authorEmail: string;
-  authorName: string | null;
-  notionCommentId: string | null;
-  notionDiscussionId: string | null;
-  resolved: number;
-  fieldId?: string | null;
-};
-
 const state = vi.hoisted(() => ({
   rows: [] as any[],
 }));
@@ -33,97 +18,22 @@ const notionSyncMocks = vi.hoisted(() => ({
   getSyncLink: vi.fn(),
 }));
 
-vi.mock("../server/lib/document-comment-mirror.js", () => ({
-  prepareDocumentCommentMirror: vi.fn(),
-  mirrorDocumentComments: vi.fn(),
-  deleteMirroredDocumentComments: vi.fn(),
-}));
+vi.mock("../server/lib/document-comment-store.js", async () => {
+  const { commentStoreInMemory } =
+    await import("../server/lib/document-comment-store.test-fixture.js");
+  return commentStoreInMemory({
+    rows: () => state.rows,
+  });
+});
 vi.mock("./_notion-action-utils.js", () => notionActionUtilsMocks);
 vi.mock("../server/lib/notion.js", () => notionLibMocks);
 vi.mock("../server/lib/notion-sync.js", () => notionSyncMocks);
 
-vi.mock("drizzle-orm", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("drizzle-orm")>();
-  return {
-    ...actual,
-    and: (...conds: unknown[]) => ({ __and: conds }),
-    eq: (col: unknown, value: unknown) => ({ __eq: [col, value] }),
-    isNull: (col: unknown) => ({ __isNull: col }),
-  };
-});
-
-function matches(row: Row, cond: any): boolean {
-  if (cond.__and) return cond.__and.every((c: any) => matches(row, c));
-  if (cond.__eq) {
-    const [col, value] = cond.__eq;
-    const key = String(col).split(".").pop() as keyof Row;
-    return row[key] === value;
-  }
-  if (cond.__isNull) {
-    const key = String(cond.__isNull).split(".").pop() as keyof Row;
-    return row[key] === null || row[key] === undefined;
-  }
-  return true;
-}
-
 vi.mock("../server/db/index.js", () => {
-  const col = (table: string, name: string) => `${table}.${name}`;
-  const schema = {
-    documentComments: {
-      id: col("documentComments", "id"),
-      ownerEmail: col("documentComments", "ownerEmail"),
-      documentId: col("documentComments", "documentId"),
-      threadId: col("documentComments", "threadId"),
-      parentId: col("documentComments", "parentId"),
-      content: col("documentComments", "content"),
-      authorEmail: col("documentComments", "authorEmail"),
-      authorName: col("documentComments", "authorName"),
-      notionCommentId: col("documentComments", "notionCommentId"),
-      notionDiscussionId: col("documentComments", "notionDiscussionId"),
-      resolved: col("documentComments", "resolved"),
-      fieldId: col("documentComments", "fieldId"),
-    },
-  };
-
   const db = {
     transaction: async (run: (tx: unknown) => Promise<unknown>) => run(db),
-    select: (projection?: Record<string, unknown>) => ({
-      from: () => ({
-        where: (cond: any) => {
-          const matched = state.rows.filter((r) => matches(r, cond));
-          const project = (row: Row) => {
-            if (!projection) return row;
-            const out: Record<string, unknown> = {};
-            for (const key of Object.keys(projection)) {
-              out[key] = (row as any)[key];
-            }
-            return out;
-          };
-          const result: any = matched.map(project);
-          result.limit = (_n: number) => matched.slice(0, _n).map(project);
-          return result;
-        },
-      }),
-    }),
-    insert: () => ({
-      values: (row: Row) => {
-        state.rows.push({ ...row });
-        return Promise.resolve();
-      },
-    }),
-    update: () => ({
-      set: (patch: Partial<Row>) => ({
-        where: (cond: any) => {
-          for (const row of state.rows) {
-            if (matches(row, cond)) Object.assign(row, patch);
-          }
-          return Promise.resolve();
-        },
-      }),
-    }),
   };
-
-  return { getDb: () => db, schema };
+  return { getDb: () => db, schema: {} };
 });
 
 import syncNotionComments from "./sync-notion-comments";

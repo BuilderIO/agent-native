@@ -14,11 +14,11 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { Cross2Icon, ExternalLinkIcon, Link2Icon } from "@radix-ui/react-icons";
+import type { AppFramePreview } from "@shared/live-patch";
 import { maxPenCornerRadius } from "@shared/pen-path";
 import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
 import { BuildMenu } from "@/components/design/BuildMenu";
-import { CodeViewButton } from "@/components/design/CodeViewDialog";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
@@ -165,6 +165,7 @@ export function useDesignEditorView(editor: {
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
   pendingChanges: PendingChangesState;
+  appFramePreview: Readonly<Record<string, AppFramePreview>>;
   switchTarget: EditorMode | null;
   setSwitchTarget: (next: EditorMode | null) => void;
   bootLoading: boolean;
@@ -193,6 +194,7 @@ export function useDesignEditorView(editor: {
     editorScreenRendering,
     canvasImagesReady,
     pendingChanges,
+    appFramePreview,
     switchTarget,
     setSwitchTarget,
     bootLoading,
@@ -210,6 +212,7 @@ export function useDesignEditorView(editor: {
     minimalUiLocked,
     hostOwnsChrome,
     hostEmbeddedEditor,
+    hostChat,
     liveRoutePathsByScreenId,
     mode,
     activeTool,
@@ -695,7 +698,6 @@ export function useDesignEditorView(editor: {
           />
         ) : null}
         <FusionAppEditsMenu designId={id} />
-        <CodeViewButton designId={id} />
       </>
     ) : null;
   const presenceControl = hostEmbeddedEditor ? null : (
@@ -772,7 +774,11 @@ export function useDesignEditorView(editor: {
     ) {
       return (
         <div className="flex shrink-0 items-center">
-          <BuildMenu designId={id} pending={pendingChanges} />
+          <BuildMenu
+            designId={id}
+            pending={pendingChanges}
+            agentBusy={generating}
+          />
         </div>
       );
     }
@@ -1382,6 +1388,7 @@ export function useDesignEditorView(editor: {
                   isSignedIn &&
                   !hostEmbeddedEditor &&
                   !widgetEmbed &&
+                  !hostChat &&
                   !isDesignHostChatEmbed()
                 }
                 selectedLayers={editorLayerModels.selectedLayerTargets}
@@ -1593,6 +1600,7 @@ export function useDesignEditorView(editor: {
             leftChromeOverlayInset,
             rightSidebarVisible,
             chromeInsetLeft,
+            appFramePreview,
             pendingCounts:
               pendingChanges.status === "error"
                 ? "unknown"
@@ -1629,7 +1637,7 @@ export function useDesignEditorView(editor: {
       <DesignFirstOutputNextStep
         key={id}
         outputId={id}
-        actionsAvailable={firstOutputActionsAvailable}
+        actionsAvailable={firstOutputActionsAvailable && !hostChat}
         {...(session && (session.userId ?? session.email)
           ? { userScope: session.userId ?? session.email }
           : {})}

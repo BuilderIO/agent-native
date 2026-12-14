@@ -226,6 +226,7 @@ export default {
     },
   },
   common: {
+    cancel: "キャンセル",
     loading: "読み込み中...",
     genericError: "何か問題が発生しました",
     notifications: "通知",
@@ -1397,14 +1398,21 @@ export default {
         "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
       codeChanged: "コード変更あり",
       codeChangedHint:
-        "エージェントがこのフレームのコードを変更しました。このページでアプリを開き、キャプチャから更新を選んでください。",
+        "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
+      building: "ビルド中",
+      buildFailed: "ビルド失敗",
       statusUnknown: "状態不明",
+      notInPreview: "プレビューにありません",
+      notInPreviewAtWidth: "この幅ではプレビューにありません",
       statusUnknownHint:
         "このフレームのコードが変更されたか確認できませんでした。",
       origin: "キャプチャ元",
       originWidth: "幅 {{width}} px",
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",
+      refreshFrame: "アプリから更新",
+      refreshFrameWarning:
+        "このフレームをアプリの現在のページに置き換えます。キャンバス上のコピーに加えた編集は失われる場合があります。",
       deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       showOnCanvas: "キャンバスに表示",
@@ -1747,6 +1755,7 @@ export default {
     build: {
       trigger: "ビルド",
       dismiss: "変更を破棄",
+      retry: "再試行",
       text: "テキスト",
       loadError: "変更を読み込めませんでした",
       truncated: "変更の確認は最初の50フレームのみです",
@@ -1763,13 +1772,17 @@ export default {
       files: "変更されたファイル: {{files}}",
       filesUnknown: "変更されたファイルは不明です",
       statusLanded: "反映済み",
-      statusMissed: "未反映",
+      statusMissed: "反映されず",
       statusSent: "更新待ち",
       statusFailed: "適用されていません",
       switchTitle: "ビルドしていない変更を残して移動しますか？",
       switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
       stay: "とどまる",
       discard: "破棄",
+      checkAppTitle: "この変更を再試行しますか?",
+      checkAppDescription:
+        "Builder がまだこの変更を適用している可能性があります。先にアプリを確認してください。",
+      checkAppCancel: "キャンセル",
       textFromData:
         "このテキストはデータから来ています。変更はエージェントに依頼してください。",
       askAgent: "エージェントに依頼",
@@ -2633,6 +2646,9 @@ export default {
     decideDescription: "判断して進めてください。",
   },
   promptDialog: {
+    experiment: "発想を広げる",
+    experimentHint:
+      "要件を守りながら、より大胆なレイアウトや操作方法を探ります。",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 画像ピッカー",
     loadingAssetsPicker: "Assets ピッカーをロード中",

@@ -15,6 +15,7 @@ import {
   type SuggestionPresentationContext,
   type SuggestionPresentationNode,
 } from "@shared/suggestion-text";
+import { inOneCodeBlock } from "@shared/suggestion-units";
 import { Fragment, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -479,7 +480,14 @@ function operationChange(
       said(insertedText, insertedContext),
     );
     if (format) return { change: format, narrowed: false };
-    const markdown = /[<>*_~`\[\]]/.test(removedText + insertedText);
+    const inCode =
+      !!removedContext &&
+      inOneCodeBlock(
+        removedContext.source,
+        removedContext.from,
+        removedContext.to,
+      );
+    const markdown = !inCode && /[<>*_~`\[\]]/.test(removedText + insertedText);
     const formatted =
       markdown ||
       styledIn(removedText, removedContext) ||
@@ -504,7 +512,9 @@ function operationChange(
       operation.kind !== "replace_text" && !widened
         ? null
         : (!wordLevel && letterDiff(removedText, insertedText)) ||
-          (markdown ? null : reviewUnitDiffParts(removedText, insertedText));
+          (markdown
+            ? null
+            : reviewUnitDiffParts(removedText, insertedText, inCode));
     const marked = diff?.some((part) => part.type === "equal") ? diff : null;
     const pieces = (
       type: "delete" | "insert",
@@ -533,6 +543,7 @@ function operationChange(
     const markedRemoved = pieces("delete", removedContext);
     const markedInserted = pieces("insert", insertedContext);
     const rewritten =
+      !inCode &&
       (changedStretches(markedRemoved) > 1 ||
         changedStretches(markedInserted) > 1) &&
       mostlyRewritten(removedText, insertedText);

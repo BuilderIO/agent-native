@@ -5,16 +5,33 @@ time from the command menu (Cmd+K → "What's new").
 
 ## 2026-12-11
 
+### Added
+
+- Page saving check, a new Lab: compare what Content saves as you type with what its new way of saving would save, without changing how your pages save.
+
 ### Improved
 
+- A suggestion that rewrites code now shows its old and new lines whole on the page, like a code review: the lines it changes are struck through where they stand, and its new lines follow them. Before, old and new words were woven together, with a ↵ for each new line break. A rename of one name per line still marks just the renamed words.
+- Analytics tables in a page keep their first column in view while you scroll sideways, so each row's name stays next to its numbers on a phone.
+- A table cell's menu opens without a pause on pages with several tables, and picking a choice closes it at once instead of after the save.
 - A page's ⋮ menu is easier to scan, with fewer dividers, Undo and Redo just above Move to Trash, and Connect Notion beside Export and Import, where the arrow keys now reach it.
 
 ### Fixed
 
+- A suggested edit inside a code block now marks just the words it changes on its card. Before, a rename across several lines struck through all the code between the renamed words, so unchanged code looked like it would be deleted.
+- An agent's suggested edit inside a code block now accepts as one change, even when it touches several lines. Before, each changed line got its own Accept, so taking only some of a rename could leave code that doesn't run.
+- Choosing how the AI responds to a comment keeps your cursor in the reply, without a stray focus ring
+- Opening a comment thread shows its newest message whole above the reply box
+- Redo now works after Ctrl+Z takes back an Accept: Ctrl+Shift+Z, Ctrl+Y or Redo in the page's More menu accepts the suggestion again, and Ctrl+Z takes it back again. Before, Redo left the suggestion pending. If the suggestion was edited, accepted or rejected in between, Redo leaves it as it is and says why.
+- Reopening a column's icon picker starts with an empty search instead of the last one.
 - Comment cards keep the author's name, Agent badge and time on one line, and a suggestion's Accept and Reject line up with the buttons on other cards.
 - Table cells with several choices show whole ones and count the rest, and column headings start where their values do.
 
 ## 2026-12-09
+
+### Added
+
+- A collection can now show an Analytics panel's columns on the rows it already has, such as each article's pageviews next to the article. In the collection's sources, pick Analytics, paste the panel's copied link, and choose the key that matches its rows to yours. Content keeps up to 5,000 of the panel's rows, read-only, and reads them again when someone who can edit the collection opens it and they're over an hour old. A collection can't be shared more widely than the dashboard its panel comes from.
 
 ### Fixed
 

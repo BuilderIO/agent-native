@@ -268,12 +268,13 @@ function resolveFamily(
   if (options.resolveEmbeddingFamily) {
     return options.resolveEmbeddingFamily(identity);
   }
-  if (!identity) return resolveDefaultEmbeddingFamily();
+  const resolve = () => resolveDefaultEmbeddingFamily({ textOnly: true });
+  if (!identity) return resolve();
   const { userEmail, orgId } = identity;
   return Promise.resolve(
     runWithRequestContext(
       { ...(userEmail ? { userEmail } : {}), ...(orgId ? { orgId } : {}) },
-      resolveDefaultEmbeddingFamily,
+      resolve,
     ),
   );
 }

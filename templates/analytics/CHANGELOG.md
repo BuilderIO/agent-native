@@ -3,6 +3,32 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-14
+
+### Added
+
+- Click a KPI tile to see the records behind its number, or its own query result when the tile has no record query.
+- Every chart's panel menu now has Download CSV, which exports the chart's query rows.
+
+### Improved
+
+- Export any dashboard panel, not just tables, to Google Sheets, with up to 100,000 rows per export.
+- Dashboard results now refresh after an hour instead of 24 hours, so panels pick up new warehouse data the same morning it lands.
+
+## 2026-12-11
+
+### Added
+
+- A saved dbt Cloud connection now also gives the agent dbt's read-only MCP tools, and data searches include matching dbt models with their tables and column descriptions.
+- Dashboards can now draw scatter, radar, radial bar, treemap, sunburst, Sankey and waterfall charts, plus horizontal bars, 100% stacks, donuts, curve styles, error bars and a zoom brush.
+- Settings → Integrations → dbt Cloud now has a Disconnect button; to switch dbt accounts, disconnect and set the connection up again.
+
+### Improved
+
+- dbt Cloud's Semantic Layer connection now lives in Settings → Integrations → dbt Cloud instead of inside the Semantic Layer's source index.
+- Replay uploads wait before retrying when the server reports temporary trouble
+- Table panels keep their first column in view while you scroll sideways, so each row's name stays next to its numbers on a phone.
+
 ## 2026-12-10
 
 ### Improved
@@ -1268,57 +1294,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Analytics dashboards and scheduled reports are faster and more reliable with large event histories.
 - App branding now uses the product name without the Agent-Native prefix.
 - Settings navigation now keeps Manage agent as a dedicated linked destination at the bottom.
-
-## 2026-07-24
-
-### Improved
-
-- Analytics charts now explain slow loads and offer a direct retry action.
-- Analytics finds saved dashboards and queries far more reliably, and answers list and cohort questions in one query instead of grinding for minutes
-- Secondary controls and dashboard surfaces now use quieter borderless styling.
-- Manage agent is clearly marked as a link to its dedicated page
-- Sidebar utility controls now follow a consistent footer order.
-
-### Fixed
-
-- Daily dashboard emails now load signed reports more reliably instead of falling back to a link-only message
-- Notion access errors now explain that a page needs sharing with the integration, instead of naming an unrelated integration label
-
-## 2026-07-23
-
-### Improved
-
-- Ask Analytics is better centered, with a quieter chat rail and a sidebar that stays closed until an active Ask conversation hands it off.
-- Dashboard chart loading placeholders are easier to see in dark mode.
-- Dashboard menus show who created and last updated each dashboard, with admin usage sorting by views or edits.
-- Routine analytics lookups now search existing dashboard queries and dictionary definitions, then stop after one successful authoritative query.
-
-### Fixed
-
-- Daily dashboard emails now give read-heavy panels enough time to load and preserve completed image sections when a later section is unavailable.
-- Dashboard usage now loads reliably for organizations with many tracked events
-- Long dashboard-building requests now continue without stopping mid-run
-
-### Changed
-
-- Analytics now groups saved analyses and embedded extensions under dashboards
-
-## 2026-07-22
-
-### Added
-
-- Export table panels directly to Google Sheets
-
-### Improved
-
-- Recent chats can now expand from five to fifteen items directly in the sidebar.
-
-### Fixed
-
-- Ask stays current in background tabs and keeps its latest tool visibly active without covering the first message.
-- Daily dashboard emails now give each chart-query batch its full render window, preventing slow charts from forcing a text-only report.
-- Fixed dashboards and analyses missing a copyable share link
-- Full-page chat keeps the active conversation when moving to and from the sidebar.
-- Show a useful error when saving a dashboard view fails
 
 For the full list of updates, see the [changelog folder](./changelog/).

@@ -1,5 +1,48 @@
 # @agent-native/dispatch
 
+## 0.43.16
+
+### Patch Changes
+
+- 2167fd5: Show a live, scaled-down preview of each app on its Apps page tile instead of only its icon.
+- 90b9084: Search pinned and workspace apps from an empty chat.
+- 05cafd3: Clear the saved app pane when switching chats so new conversations open without a false restore warning.
+- Release all public npm packages with a patch version bump.
+- d59e218: Keep sonner toasts from picking up the design system's `.toast` styles, which collapsed top-positioned toasts to their padding.
+- Updated dependencies [329a214]
+- Updated dependencies [c06cf4a]
+- Updated dependencies [1ffe092]
+- Updated dependencies [bff0172]
+- Updated dependencies [e419d7f]
+- Updated dependencies [329a214]
+- Updated dependencies [936e9fd]
+- Updated dependencies [2756e5e]
+- Updated dependencies [d5fb1dc]
+- Updated dependencies [a2ab717]
+- Updated dependencies
+- Updated dependencies [0be3ef7]
+- Updated dependencies [e419d7f]
+- Updated dependencies [e419d7f]
+- Updated dependencies [fcddfd8]
+- Updated dependencies [34512ab]
+- Updated dependencies [d59e218]
+- Updated dependencies [02aff73]
+- Updated dependencies [57cc356]
+- Updated dependencies [ed2988f]
+  - @agent-native/toolkit@0.242.0
+  - @agent-native/design-system@0.242.0
+  - @agent-native/agentkit@0.242.0
+
+## 0.43.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.241.1
+  - @agent-native/design-system@0.241.1
+  - @agent-native/toolkit@0.241.1
+
 ## 0.43.14
 
 ### Patch Changes
@@ -1916,47 +1959,5 @@
 - Updated dependencies
 - Updated dependencies [0566ce9]
   - @agent-native/toolkit@0.19.2
-
-## 0.33.0
-
-### Minor Changes
-
-- 1fc5184: Add friendly automation schedules and webhook triggers.
-
-### Patch Changes
-
-- 4d86bff: Update shared auth pages with per-app product previews and learn-more links.
-- bbbac69: Keep pending Builder app reservations visible for 30 days.
-- Release all public npm packages with a patch version bump.
-- 4deb8a1: Make hosted ask_app submissions retry-safe and return before the MCP transport deadline.
-- Updated dependencies [e74593d]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.1
-
-## 0.32.0
-
-### Minor Changes
-
-- d7d12c0: Add owner-scoped app adoption metrics to the Dispatch admin.
-
-### Patch Changes
-
-- 46abef1: Declare managed Google OAuth capability in app health contracts so deploy verification checks only apps that own the managed connection.
-- d142c4f: Fix workspace app embed session mint returning a 500 for apps whose discovered agent URL is a deep link (e.g. Clips share links). The target MCP connection and A2A audience now resolve through the app's home origin instead of the raw discovered URL.
-- b89ceb2: Hide empty optional sidebar slots when organization controls are unavailable.
-- Release all public npm packages with a patch version bump.
-- 307bd64: Match the Dispatch sidebar mark to its text color and tighten its size.
-- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
-- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
-- 7c1565b: Register the workspace connection catalog action in Dispatch's server action surface.
-- 01d2112: Retry transient 502–504 gateway responses from workspace app MCP hosts, including HTML error pages.
-- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
-- Updated dependencies
-- Updated dependencies [349ce5c]
-- Updated dependencies [353f95a]
-- Updated dependencies [a1869cc]
-- Updated dependencies [f0fb6c5]
-- Updated dependencies [03711a6]
-  - @agent-native/toolkit@0.19.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

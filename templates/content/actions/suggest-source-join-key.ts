@@ -7,6 +7,10 @@ import type {
   SuggestSourceJoinKeyResponse,
 } from "../shared/api.js";
 import {
+  ANALYTICS_SOURCE_BATCH_ROWS,
+  readAnalyticsPanelSource,
+} from "./_analytics-panel-source-adapter.js";
+import {
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
 } from "./_builder-cms-read-client.js";
@@ -30,6 +34,7 @@ export default defineAction({
       "builder-cms",
       "local-table",
       "notion-database",
+      "analytics-panel",
     ]),
     candidateSourceTable: z
       .string()
@@ -78,6 +83,14 @@ export default defineAction({
       secondaryValues = read.entries
         .map((entry) => entry.sourceValues)
         .slice(0, args.sampleLimit);
+    } else if (args.candidateSourceType === "analytics-panel") {
+      const read = await readAnalyticsPanelSource({
+        sourceTable: args.candidateSourceTable,
+        limit: ANALYTICS_SOURCE_BATCH_ROWS,
+        offset: 0,
+        documentId: database.documentId,
+      });
+      secondaryValues = read.entries.map((entry) => entry.sourceValues);
     } else if (args.candidateSourceType === "builder-cms") {
       const modelFields = await readBuilderCmsModelFields({
         model: args.candidateSourceTable,

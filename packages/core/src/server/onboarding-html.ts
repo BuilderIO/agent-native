@@ -1336,7 +1336,9 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   const socialPageUrl = opts.requestOrigin
     ? `${opts.requestOrigin}${appBasePath || "/"}`
     : undefined;
-  const t = (key: keyof typeof EN_AUTH_COPY) => EN_AUTH_COPY[key];
+  const t = (
+    key: Exclude<keyof typeof EN_AUTH_COPY, "builderSignupCombinedPrefix">,
+  ) => EN_AUTH_COPY[key];
   const hostedSignupLegalNotice: SignupLegalNoticeOptions | undefined =
     opts.signupLegalNotice === undefined &&
     isAgentNativeHostedHost(opts.requestHost)
@@ -2088,13 +2090,16 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   @media (prefers-reduced-motion: reduce) {
     .animate-spin { animation: none; }
   }
+  .social-signin-providers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
   .google-signin,
   .chatgpt-signin {
     position: relative;
     width: 100%;
-  }
-  .google-signin + .chatgpt-signin {
-    margin-top: 0.625rem;
   }
   .google-error { margin-top: 0.5rem; font-size: 0.8125rem; color: #f87171; display: none; }
   .google-error.show { display: block; }
